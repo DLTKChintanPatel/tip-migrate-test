@@ -1,41 +1,52 @@
+<!-- --ignore-html-conversion -->
 <div role="tabpanel" class="tab-pane active" id="fai_inspect" style="margin-bottom: 100px">
     <div class="white-bk">
         <div class="white-bk">
-            <div class="tipitem margin-betn-divs" ng-model="vm.criticalView">
-                <div class="form-group col-xs-12 col-sm-6 col-md-4" ng-repeat="element in vm.criticalView">
-                    <tipqaui element="element" lang="vm.vari[0]"></tipqaui>
+            <div class="tipitem margin-betn-divs">
+                <div *ngFor="let element of criticalView; let i = index">
+                    <div class="form-group col-xs-12 col-sm-6 col-md-4">
+                        <tip-qa-ui [(element)]="criticalView[i]" [lang]="vari[0]"></tip-qa-ui>
+                    </div>
                 </div>
                 <div style="clear: both;"></div>
             </div>
         </div>
         <div class="white-bk">
-            <div class="tipitem margin-betn-divs" ng-model="vm.eventView">
-                <div class="form-group col-xs-12 col-sm-6 col-md-4" ng-repeat="element in vm.eventView">
-                    <tipqaui element="element" lang="vm.vari[0]"></tipqaui>
+            <div class="tipitem margin-betn-divs">
+                <div *ngFor="let element of eventView; let i = index">
+                    <div class="form-group col-xs-12 col-sm-6 col-md-4">
+                        <tip-qa-ui [(element)]="eventView[i]" [lang]="vari[0]"></tip-qa-ui>
+                    </div>
                 </div>
                 <div style="clear: both;"></div>
             </div>
         </div>
         <div class="white-bk">
-            <div class="tipitem margin-betn-divs" ng-model="vm.mfgView">
-                <div class="form-group col-xs-12 col-sm-6 col-md-4" ng-repeat="element in vm.mfgView">
-                    <tipqaui element="element" lang="vm.vari[0]"></tipqaui>
+            <div class="tipitem margin-betn-divs">
+                <div *ngFor="let element of mfgView; let i = index">
+                    <div class="form-group col-xs-12 col-sm-6 col-md-4">
+                        <tip-qa-ui [(element)]="mfgView[i]" [lang]="vari[0]"></tip-qa-ui>
+                    </div>
                 </div>
                 <div style="clear: both;"></div>
             </div>
         </div>
         <div class="white-bk">
-            <div class="tipitem margin-betn-divs" ng-model="vm.customerView">
-                <div class="form-group col-xs-12 col-sm-6 col-md-4" ng-repeat="element in vm.customerView">
-                    <tipqaui element="element" lang="vm.vari[0]"></tipqaui>
+            <div class="tipitem margin-betn-divs">
+                <div *ngFor="let element of customerView; let i = index">
+                    <div class="form-group col-xs-12 col-sm-6 col-md-4">
+                        <tip-qa-ui [(element)]="customerView[i]" [lang]="vari[0]"></tip-qa-ui>
+                    </div>
                 </div>
                 <div style="clear: both;"></div>
             </div>
         </div>
         <div class="white-bk">
-            <div class="tipitem margin-betn-divs" ng-model="vm.standardView">
-                <div class="form-group col-xs-12 col-sm-6 col-md-4" ng-repeat="element in vm.standardView">
-                    <tipqaui element="element" lang="vm.vari[0]"></tipqaui>
+            <div class="tipitem margin-betn-divs">
+                <div *ngFor="let element of standardView; let i = index">
+                    <div class="form-group col-xs-12 col-sm-6 col-md-4">
+                        <tip-qa-ui [(element)]="standardView[i]" [lang]="vari[0]"></tip-qa-ui>
+                    </div>
                 </div>
                 <div style="clear: both;"></div>
             </div>
@@ -46,61 +57,41 @@
     </div>
 </div>
 
-<!-- General warning model -->
-<div class="modal" id="warningMess" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
-    <div class="modal-dialog" role="document" style="margin-top: 160px;">
-        <div class="modal-content">
-            <div class="modal-body" style="white-space:pre-line;">
-                {{vm.warningMessage}}
-            </div>
-            <div class="modal-footer">
-                <button type="button" class="btn btn-primary" data-dismiss="modal" ng-attr-title="{{vm.vari[0].OK }}" ng-click="vm.warningClickOk()"><div class="fixed-length" style="width: 30px;">{{vm.vari[0].OK }}</div></button>
-            </div>
-        </div>
-    </div>
-</div>
+<tip-standard-text-find-form 
+    *ngIf="standardTextFindForm.componentLoaded"
+    [lang]="vari[0]" [businessUnit]="userData.businessUnit" 
+    [module]="'IP'" (onOkClicked)="standardTextFindFormGridClickOK($event)">
+</tip-standard-text-find-form>
 
-<!-- Yes/No Warning Modal -->
-<div class="modal" id="warningMessYesNo" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
-    <div class="modal-dialog" role="document" style="margin-top: 160px;">
-        <div class="modal-content">
-            <div class="modal-body" style="white-space:pre-line;">
-                {{vm.warningMessage}}
-            </div>
-            <div class="modal-footer">
-                <button type="button" class="btn btn-default"  ng-attr-title="{{vm.vari[0].YES}}" ng-click="vm.clickWarningYes()"><div class="fixed-length" style="width: 55px;">{{ vm.vari[0].YES}}</div></button>
-                <button type="button" class="btn btn-primary" ng-attr-title="{{vm.vari[0].NO}}" ng-click="vm.clickWarningNo()"><div class="fixed-length" style="width: 30px;" >{{vm.vari[0].NO}}</div></button>
-            </div>
-        </div>
-    </div>
-</div>
+<tip-part-number-find-form 
+    [lang]="vari[0]" 
+    *ngIf="partNumberFindForm.componentLoaded" 
+    (onOkClicked)="partNumberFindFormGridClickOK($event)">
+</tip-part-number-find-form>
 
-<!--Warn on leaving screen-->
-<div class="modal" id="warnOnUnSavedData" tabindex="-1" role="dialog"  aria-labelledby="myModalLabel">
-    <div class="modal-dialog"  style="margin-top: 200px;width:700px;height:500px;" role="document">
-        <div class="modal-content">
-            <div class="modal-body" style="font-size:16px;" ng-attr-title="{{vm.vari[0].WARN_ON_NAVIGATION }}">
-                {{vm.warningMessage}}
-                <br/>
-            </div>
-            <div class="modal-footer">
-                <button class="btn btn-primary" type="button" data-dismiss="modal" ng-click="vm.changeState()" ng-attr-title="{{vm.vari[0].YES}}"><div class="fixed-length" style="width: 35px;">{{vm.vari[0].YES}}</div></button>
-                <button class="btn btn-primary" type="button" data-dismiss="modal" ng-click="" ng-attr-title="{{vm.vari[0].NO}}"><div class="fixed-length" style="width: 35px;">{{vm.vari[0].NO}}</div></button>
-            </div>
-        </div>
-    </div>
-</div>
+<tip-work-order-find-form 
+    [lang]="vari[0]" 
+    *ngIf="workOrderFindForm.componentLoaded" 
+    (onOkClicked)="selectWorkOrderFind($event)">
+</tip-work-order-find-form>
 
-<tipstandardtextfindform lang="vm.vari[0]" pagescope="vm"></tipstandardtextfindform>
+<tip-operation-find-form 
+    [lang]="vari[0]" 
+    *ngIf="operationFindForm.componentLoaded" 
+    [lookupParams]="domain.lookUpParams"
+    (onOkClicked)="selectOperationFind($event)">
+</tip-operation-find-form>
 
-<tippartnumberfindform lang="vm.vari[0]" pagescope="vm"></tippartnumberfindform>
+<tip-factory-find-form 
+    *ngIf="factoryFindForm.componentLoaded"
+    [lang]="lang" 
+    (onOkClicked)="factoryFindFormGridClickOK($event)"> 
+</tip-factory-find-form>
 
-<tipworkorderfindform lang="vm.vari[0]" pagescope="vm"></tipworkorderfindform>
+<tip-login-id-find-form 
+    [lang]="vari[0]" 
+    *ngIf="loginIdFindForm.componentLoaded"
+    (onOkClicked)="loginIdFindFormGridClickOK($event)">
+</tip-login-id-find-form>
 
-<tipoperationfindform lang="vm.vari[0]" pagescope="vm"></tipoperationfindform>
-
-<tipfactoryfindform lang="vm.vari[0]" pagescope="vm"></tipfactoryfindform>
-
-<tiploginidfindform lang="vm.vari[0]" pagescope="vm"></tiploginidfindform>
-
-<tipzoommemoform lang="vm.vari[0]" pagescope='vm'></tipzoommemoform>
+<tip-zoom-memo-form [lang]="vari[0]"></tip-zoom-memo-form>

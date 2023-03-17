@@ -1,6 +1,6 @@
 // LINT_TAG 552FCC53B32DCA7A6310B0E435ED10A1145DE48B317086B539FF113C38076C07
 'use strict';
-import { Component, OnDestroy, OnInit, Inject, ViewChild, AfterViewInit } from '@angular/core';
+import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import DataService from '../../../../common/dataservice/dataService';
 import {UIRouter} from '@uirouter/angular';
@@ -12,9 +12,8 @@ import { LoginIdFindFormComponent, LoginIdFindFormEvent } from '../../../common/
 import { WorkOrderFindFormComponent, WorkOrderFindFormEvent } from '../../../common/findFormAngular/workOrderFindForm/workOrderFindForm.component';
 import { AssetNumberFindFormComponent, AssetNumberFindFormResponseType } from '../../../common/findFormAngular/assetNumberFindForm/assetNumberFindForm.component';
 import { PoNumberFindFormComponent, PoNumberFindFormEvent } from "../../../common/findFormAngular/poNumberFindForm/poNumberFindForm.component"
-import { openLinkedNcCreationPrompt } from '../../../common/linkedNcCreationPrompt/linkedNcCreationPrompt.controller';
 import { GtMasterRequestDTO } from '../../../../common/dataservice/dto/gtMasterRequestDTO.model';
-import {CODE_MAINTENANCE_TABS, DOMAIN_EVENT_TYPES, MESSAGE_DIALOG_BOX} from '../../../common/enums-angular';
+import { DOMAIN_EVENT_TYPES } from '../../../common/enums-angular';
 import { GenericCodeMaintenanceFormViewComponent } from '../../genericCodeMaintenance/genericCodeMaintenanceFormView/genericCodeMaintenanceFormView.component';
 import { TipAttachmentBarComponent,TipAttachmentSettings } from '../../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
 import { DxHtmlEditorComponent } from 'devextreme-angular';
@@ -25,6 +24,7 @@ import { isObjectNullOrEmpty } from 'src/sm_client/app/utils/objectUtils';
 import { MemoRequestDTO } from 'src/sm_client/app/common/dataservice/dto/memoRequestDTO.model';
 import { AssetRepairRequestDTO } from '../../../../common/dataservice/dto/assetRepairRequestDTO.model';
 import { GtRepairCdRequestDTO } from '../../../../common/dataservice/dto/gtRepairCdRequestDTO.model';
+import { LinkedNcCreationParams, TipLinkedNcCreationPromptComponent } from "../../../tipProcessComponents/linkedNcCreationPrompt/linkedNcCreationPrompt.component";
 
 @Component({
     selector: 'asset-repair-form-view',
@@ -49,6 +49,7 @@ export class AssetRepairFormView extends BaseComponentController implements OnIn
     @ViewChild(PoNumberFindFormComponent) poNumberFindForm: PoNumberFindFormComponent;
     @ViewChild("commentsAttachment") commentsAttachmentBar: TipAttachmentBarComponent;
     @ViewChild("commentsHtmlEditor") commentsHtmlEditorComponent: DxHtmlEditorComponent;
+    @ViewChild(TipLinkedNcCreationPromptComponent) linkedNcCreationPrompt: TipLinkedNcCreationPromptComponent;
 
     constructor(assetRepairFormViewService: AssetRepairFormViewService, dataService: DataService, assetRepairDomain: AssetRepairDomain, 
         messageDialogBoxService: MessageDialogBoxService, uiRouter: UIRouter, tipSharedService: TipSharedService) {
@@ -82,7 +83,11 @@ export class AssetRepairFormView extends BaseComponentController implements OnIn
             TipAttachmentBarComponent.cancelAttachmentBars([this.commentsAttachmentBar]);
         });
 
-        this.uiRouter.globals
+        if (this.domain.currentSelectedRecord && this.domain.recordEdited == false) {
+            this.record = {...this.domain.currentSelectedRecord};
+            this.updateDateFormatsToJSFormat(this);
+        }
+
         if (this.domain.recordEdited && !this.uiRouter.globals.params.ncsn) {
             this.record = {
                 "businessUnit": this.userData.businessUnit,
@@ -416,15 +421,15 @@ export class AssetRepairFormView extends BaseComponentController implements OnIn
             });
         }
         this.domain.recordToSave = this.record;
-        let propertyMap = {
-            "ncPn":         "partNumber",
-            "ncToolNum":    "toolNum",
-            "gtCommRefNum": "commRefNum",
-            "modLinkSn":    "repairSn",
-            "ncLotQty":     "1",
-            "ncQtyNc":      "1",
-            "ncQtyInsp":    "0"
-        };
+        let propertyMap: Map<string, string> = new Map( [
+            ["ncPn",         "partNumber"],
+            ["ncToolNum",    "toolNum"],
+            ["gtCommRefNum", "commRefNum"],
+            ["modLinkSn",    "repairSn"],
+            ["ncLotQty",     "1"],
+            ["ncQtyNc",      "1"],
+            ["ncQtyInsp",    "0"]
+        ]);
 
         let evaluations: any = [];
         if (evaluations.length == 0) {
@@ -438,7 +443,7 @@ export class AssetRepairFormView extends BaseComponentController implements OnIn
             evaluations[0].letter = 'A';
         }
 
-        let params = {
+        let params: LinkedNcCreationParams = {
             "parentRecord":                record, //Object from where you want to copy data to NC identification
             "parentLines":                 evaluations, //Object(s) from where you want to copy data to NC Discrepancy
             "propertyMap":                 propertyMap, //Map which map properties of two module
@@ -446,15 +451,16 @@ export class AssetRepairFormView extends BaseComponentController implements OnIn
             //letterFieldName: 'ncLetter',    //Filled name of letter eg: ncLetter, chLetter
             "allowLetterSelect":           false, //If you want to create CA using multiple letter then true, else false
             "defaultLine":                 evaluations[0], //allowLetterSelect is false than set the current line as default line
-            "serialList":                  null,
+            "serialList":                  [],
             "ncDataField":                 'ncsn', //ncsn or ncnumber in defaultLine/serialList
             "isSerialized":                false,
             "lotControlled":               false,
             "selectLinesNotSerialNumbers": true,
             "screenName":                  "GT_REPAIR"
         };
-        //TODO: This needs to be implemented after TWJ-8909 is complete
-        //openLinkedNcCreationPrompt(this, params);
+        setTimeout(() => {
+            this.linkedNcCreationPrompt.openLinkedNcCreationPrompt(params)
+        }, 0);
     }
 
     navigateToNc (record) {

@@ -128,6 +128,8 @@ import { SupplierCategoryModule } from "./supplierCategoryAngular/supplierCatego
 import { CheckOutTransactionModule } from "./gageAndTool/process/transactions/checkOutTransaction/checkOutTransaction.module";
 import { RskTypeModule } from "./riskManagement/rskAdministration/rskModuleSetup/rskType/rskType.module";
 import { SerialAssignModule } from "./serialAssign/serialAssign.module";
+import { FaiModule } from "./fai/fai.module";
+import { ConfigurationInterfaceModule } from "./configurationInterface/configurationInterface.module";
 
 @NgModule({
   imports: [
@@ -252,6 +254,7 @@ import { SerialAssignModule } from "./serialAssign/serialAssign.module";
     CommonCalibrationModule,
     IpInspectModule,
 CharManagementModule,
+    FaiModule,
     FailureModeEffectsModule,
     ItemMasterModule,
     RiCommonCriteriaModule,
@@ -263,6 +266,7 @@ CharManagementModule,
     RiMaintenanceModule,
     CheckOutTransactionModule,
     SerialAssignModule,
+    ConfigurationInterfaceModule,
     SupplierCategoryModule,
   ],
   entryComponents: []
