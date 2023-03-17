@@ -118,7 +118,7 @@ import './codeMaintenance/gtInTransaction/gtInTransaction';
 import './codeMaintenance/dmHeaderPage/dmHeaderPage';
 import './gtProcess/gtProcess';
 // import './workOrderTraveller/workOrderTraveller';
-import './configurationInterface/configurationInterface';
+// import './configurationInterface1/configurationInterface';
 //import approvalGroup from './codeMaintenance/approvalGroup/approvalGroup';
 //import recordToolUsage from './gageAndTool/process/transactions/recordToolUsage/recordToolUsage';
 //import issuedToUpdate from './gageAndTool/process/transactions/issuedToUpdate/issuedToUpdate';
@@ -275,7 +275,7 @@ export default angular.module('app.components', [
     'app.gtprocess',
     // 'workordertraveller',
     // 'app.massdocreassignment',
-    'app.configurationInterface',
+    // 'app.configurationInterface',
     // tcSessionVariables.name,
     'app.viewdpmresults',
     'app.snparams',

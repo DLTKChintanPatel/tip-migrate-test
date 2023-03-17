@@ -1328,6 +1328,7 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
   CONSUMABLE_TRANSACTION_IN_GRID_CONTAINER = "consumableTransactionInListGridContainer",
   CONSUMABLE_TRANSACTION_IN_GENERIC_NAME = "consumableTransactionInListGenericName",
 
+
   //GT Asset Transaction Grid
   GT_ASSET_TRANS_GRID_CONTAINER = 'gtAssetTransGridContainter',
   GT_ASSET_TRANS_GENERIC_NAME = 'gtAssetTransactionsList',
@@ -1395,6 +1396,33 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
 
     // char management part num/part rev grid
     PART_NUM_PART_REV_CONTAINER = "charMangCritPartNumPartRevGridContainer",
+
+ //Agent log
+  AGENT_LOG_GRID_CONTAINER = "agentLogGridContainer",
+  AGENT_LOG_GRID_GENERIC_NAME = "agentLogGridGenericName2",
+
+  //Interface Configuration Maintenance container
+  GRID_AGENT_MAINTENANCE_CONTAINER = 'gridAgentMaintenanceContainer',
+
+  // Email Integration Event Viewer
+  EVENT_VIEWER_EMAIL_RECORD_GRID_CONTAINER = 'eventViewerEmailRecordGridContainer',
+  EVENT_VIEWER_EMAIL_RECORD_GENERIC_NAME = 'eventViewerEmailRecordGenericName',
+
+  GRID_AGENT_WIP_OPERATION_CONTAINER = 'gridAgentWipOperationContainer',
+  GRID_AGENT_OVERWRITE_SETTINGS_CONTAINER = 'gridAgentOverwriteSettingsContainer',
+  GRID_AGENT_SAP_VENDOR_CONTAINER = 'gridAgentSAPVendorContainer',
+
+  // Personnel Agent Active directory and Database Mapping grid
+  ACTIVE_DIR_AND_AGENT_DB_FIELD_MAP_GRID_CONTAITER = 'activeDirectoryAgentDBMappingGridContainer',
+  ACTIVE_DIR_AND_AGENT_DB_FIELD_MAP_GRID_GENERIC_NAME = 'activeDirectoryAgentDBMappingGridGenName',
+
+  GRID_AGENT_ORGANIZATION_ID_CONTAINER = 'gridAgentOrganizationIdContainer',
+  GRID_AGENT_WAREHOUSE_ID_CONTAINER = 'gridAgentwarehouseIdContainer',
+
+ // AC Business Unit Setup
+  BUSINESS_UNIT_LIST_GRID_CONTAINER = "businessUnitSetupListGridContainer",
+  BUSINESS_UNIT_LIST_GENERIC_NAME = "businessUnitSetupGenericName",
+
 }
 
 export enum FIND_FORM_USE_CASES {

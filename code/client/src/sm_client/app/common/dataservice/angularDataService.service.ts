@@ -2436,6 +2436,16 @@ import { SerialAssignGetRequestDTO } from './dto/serialAssignGetRequestDTO.model
 import { SerialAssignGetResponseDTO } from './dto/serialAssignGetResponseDTO.model';
 import { CharManagementCompleteResponseDTO } from './dto/charManagementCompleteResponseDTO.model';
 import { CharManagementDrawingUploadRequestDTO } from './dto/charManagementDrawingUploadRequestDTO.model';
+import { UpdateHostOrganizationRequestDTO } from './dto/updateHostOrganizationRequestDTO.model';
+import { AgentsAdministrationSaveRequestDTO } from './dto/agentsAdministrationSaveRequestDTO.model';
+import { ResendErroredEmailRequest } from './dto/resendErroredEmailRequest.model';
+import { EmailMsgResponseDTO } from './dto/emailMsgResponseDTO.model';
+import { EmailMsgRequestDTO } from './dto/emailMsgRequestDTO.model';
+import { ActiveDirectoryConnectionTestReqDTO } from './dto/activeDirectoryConnectionTestReqDTO.model';
+import { ActiveDirectoryStgTableMapRespDTO } from './dto/activeDirectoryStgTableMapRespDTO.model';
+import { ActiveDirectoryStgTableMapReqDTO } from './dto/activeDirectoryStgTableMapReqDTO.model';
+import { GetAgentOverwriteSettingsResponseDTO } from './dto/getAgentOverwriteSettingsResponseDTO.model';
+import { GetAgentOverwriteSettingsRequestDTO } from './dto/getAgentOverwriteSettingsRequestDTO.model';
 import { FaiDTO } from './dto/faiDTO.model';
 import { FaiListDTO } from './dto/faiListDTO.model';
 
@@ -10061,7 +10071,7 @@ export class AngularDataService {
         return this.doPut<GetCustomElementsResponseDTO>('dataCapture/getCustomElementsByPkList', params);
     }
 
-    saveUpdateAssetTransaction(params: GtTransSaveRequestDTO) {
+  saveUpdateAssetTransaction(params: GtTransSaveRequestDTO) {
         return this.doPut<GtTransSaveResponseDTO>("cm/saveOrUpdateAssetTransaction", params);
     }
 
@@ -10373,6 +10383,7 @@ export class AngularDataService {
         return this.doPut<GetToolsForLabelResponseDTO>('gt/getToolForLabelPrinting', params);
     }
 
+
     saveImCustomElementData(params: CustomDataSaveRequestDTO) {
         return this.doPut<CustomElementSaveResponseDTO>("im/dataCapture/saveData", params);
     }
@@ -10529,7 +10540,59 @@ export class AngularDataService {
         return this.uploadFileMultipart<BaseDTO>('uploadCharManagementDrawing', file, additionalAttributes);
     }
 
-    deleteFirstReceipt(params: FaiDTO) {
+ getAgentInfo(params: UpdateAgentStatusViewRequestDTO) {
+        return this.doPut<AgentInfoListResponseDTO>("interface/getAgentInfo", params);
+    }
+
+    getAgentsInfo(params: AgentsInfoRequestDTO) {
+        return this.doPut<AgentInfoListResponseDTO>('interface/getAgentsInfo', params);
+    }
+
+    updateHostOrganizationForAgents(params: UpdateHostOrganizationRequestDTO) {
+        return this.doPut<AgentInfoListResponseDTO>("interface/updateHostOrganizationForAgents", params);
+    }
+
+    fetchSoapMethodXml() {
+        return this.doPut<BaseDTO>('interface/fetchSoapMethodXml');
+    }
+
+    saveAgentsAdministrationInfo(params: AgentsAdministrationSaveRequestDTO) {
+        return this.doPut<BaseDTO>('interface/saveAgentsAdministrationInfo', params);
+    }
+
+    resendErroredEmail(params: ResendErroredEmailRequest) {
+        return this.doPut<EmailMsgResponseDTO>("interface/resendErroredEmail", params);
+    }
+
+    getEmailMsg(params: EmailMsgRequestDTO) {
+        return this.doPut<EmailMsgResponseDTO>("interface/getEmailMsg", params);
+    }
+
+    getActiveDirectoryAttributesList(params: ActiveDirectoryConnectionTestReqDTO) {
+        return this.doPut<ActiveDirectoryStgTableMapRespDTO>('interface/getActiveDirectoryAttributesList', params);
+    }
+
+    getStgTableColumnsAndActiveDirMapping(params: ActiveDirectoryStgTableMapReqDTO) {
+        return this.doPut<ActiveDirectoryStgTableMapRespDTO>('interface/getStgTableMappingWithActiveDir', params);
+    }
+
+    testActiveDirectoryConnection(params: ActiveDirectoryConnectionTestReqDTO) {
+        return this.doPut<BaseDTO>('interface/testActiveDirectoryConnection', params);
+    }
+
+    saveAgentOverwriteSettings(params: GetAgentOverwriteSettingsResponseDTO) {
+        return this.doPut<GetAgentOverwriteSettingsResponseDTO>("interface/saveAgentOverwriteSettings", params);
+    }
+
+    getAgentOverwriteSettings(params: GetAgentOverwriteSettingsRequestDTO) {
+        return this.doPut<GetAgentOverwriteSettingsResponseDTO>("interface/getAgentOverwriteSettings", params);
+    }
+
+    forStopBackgroundProcessdAgent(params: AgentProcessRequestDTO) {
+        return this.doPut<BaseDTO>("interface/forceStopAgent", params, true);
+    }
+
+ deleteFirstReceipt(params: FaiDTO) {
         return this.doPut<FaiDTO>('fai/deleteFirstReceipt', params);
     }
     
@@ -10540,5 +10603,6 @@ export class AngularDataService {
     saveFirstReceipt(params: FaiDTO) {
         return this.doPut<FaiDTO>('fai/saveFirstReceipt', params);
     }
+
 }
 
