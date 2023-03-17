@@ -17,7 +17,7 @@ import { DOMAIN_EVENT_TYPES } from '../../../common/enums-angular';
 import { GenericCodeMaintenanceFormViewComponent } from '../../genericCodeMaintenance/genericCodeMaintenanceFormView/genericCodeMaintenanceFormView.component';
 import { TipAttachmentBarComponent,TipAttachmentSettings } from '../../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
 import { DxHtmlEditorComponent } from 'devextreme-angular';
-import { dateToFrmtDate, frmtDateToDate } from 'src/sm_client/app/utils/dateUtils';
+import { dateToFrmtDate, frmtDateToDate, dateToFrmtDateYyyyMmDd } from 'src/sm_client/app/utils/dateUtils';
 import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent } from '../../../../../../../src/sm_client/app/utils/dxUtils/dxHtmlUtils';
 import { CategoryCodeFindFormComponent } from '../../../common/findFormAngular/categoryCodeFindForm/categoryCodeFindForm.component'
 import { isObjectNullOrEmpty } from 'src/sm_client/app/utils/objectUtils';
@@ -85,7 +85,7 @@ export class AssetRepairFormView extends BaseComponentController implements OnIn
 
         if (this.domain.currentSelectedRecord && this.domain.recordEdited == false) {
             this.record = {...this.domain.currentSelectedRecord};
-            this.updateDateFormatsToJSFormat(this);
+            this.updateDateFormat(this);
         }
 
         if (this.domain.recordEdited && !this.uiRouter.globals.params.ncsn) {
@@ -254,9 +254,9 @@ export class AssetRepairFormView extends BaseComponentController implements OnIn
         this.domain.recordEdited = true;
     }
 
-    updateDateFormatsToJSFormat(selfRef) {
-        selfRef.record.repairStartDate = frmtDateToDate(selfRef.record.repairStartDate);
-        selfRef.record.repairEndDate = frmtDateToDate(selfRef.record.repairEndDate);
+    updateDateFormat(selfRef) {
+        selfRef.record.repairStartDate = dateToFrmtDateYyyyMmDd(frmtDateToDate(selfRef.record.repairStartDate));
+        selfRef.record.repairEndDate = dateToFrmtDateYyyyMmDd(frmtDateToDate(selfRef.record.repairEndDate));
     }
 
     saveRecord () {
@@ -543,7 +543,7 @@ export class AssetRepairFormView extends BaseComponentController implements OnIn
 
     recordChanged(record: any) {
         this.record = record;
-        this.updateDateFormatsToJSFormat(this);
+        this.updateDateFormat(this);
         this.initializeAttachmentBar();
         this.getCommentsText();
     }
