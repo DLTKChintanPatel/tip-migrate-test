@@ -2446,6 +2446,8 @@ import { ActiveDirectoryStgTableMapRespDTO } from './dto/activeDirectoryStgTable
 import { ActiveDirectoryStgTableMapReqDTO } from './dto/activeDirectoryStgTableMapReqDTO.model';
 import { GetAgentOverwriteSettingsResponseDTO } from './dto/getAgentOverwriteSettingsResponseDTO.model';
 import { GetAgentOverwriteSettingsRequestDTO } from './dto/getAgentOverwriteSettingsRequestDTO.model';
+import { FaiDTO } from './dto/faiDTO.model';
+import { FaiListDTO } from './dto/faiListDTO.model';
 
 
 const HTTP = new WeakMap();
@@ -10588,6 +10590,18 @@ export class AngularDataService {
 
     forStopBackgroundProcessdAgent(params: AgentProcessRequestDTO) {
         return this.doPut<BaseDTO>("interface/forceStopAgent", params, true);
+    }
+
+ deleteFirstReceipt(params: FaiDTO) {
+        return this.doPut<FaiDTO>('fai/deleteFirstReceipt', params);
+    }
+    
+    queryFai(params: FaiDTO) {
+        return this.doPut<FaiListDTO>('fai/queryFai', params);
+    }
+
+    saveFirstReceipt(params: FaiDTO) {
+        return this.doPut<FaiDTO>('fai/saveFirstReceipt', params);
     }
 
 }
