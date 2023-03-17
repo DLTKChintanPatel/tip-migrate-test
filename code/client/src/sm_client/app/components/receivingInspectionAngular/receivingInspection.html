@@ -899,6 +899,7 @@
 
 <!-- Initiation Modal -->
 <!-- <riinitiationmodal parentscope="vm" okfunction="RIInitiationClickOK" *ngIf="findFormLoaded.riinitiationmodal"></riinitiationmodal>
+    ri-initiation-modal
 <ritraceableelementselectmodal pagescope="vm"></ritraceableelementselectmodal>
 <riskiplotmodal parentscope="vm" lang="vari[0]"></riskiplotmodal>
 <rinchistorymodal pagescope='vm' *ngIf="findFormLoaded.rinchistorymodal"></rinchistorymodal>
@@ -913,7 +914,8 @@
 <!-- <ritraceabilitymodal></ritraceabilitymodal>  -->
 
 <!-- <tipsourcecreate lang="vari[0]" pagescope="vm" *ngIf="findFormLoaded.tipsourcecreate"></tipsourcecreate> -->
-
+<ri-initiation-modal [lang]="vari[0]" (okfunction)="RIInitiationClickOK($event)"></ri-initiation-modal>
+<!-- <ri-select-si-modal [lang]="vari[0]" (okfunction)="riSelectSIClickOk($event)" (cancelfunction)="riSelectSIClickCancel($event)"></ri-select-si-modal> -->
 <tip-part-number-find-form [lang]="vari[0]" *ngIf="domain.partNumberFindForm.componentLoaded" style="z-index: 1090;" (onOkClicked)="partNumberFindFormGridClickOK($event)"></tip-part-number-find-form>
 <tip-part-group-find-form [lang]="vari[0]" *ngIf="domain.partGroupFindForm.componentLoaded" style="z-index: 1090;" (onOkClicked)="partGroupFindFormGridClickOK($event)"></tip-part-group-find-form>
 <tip-commodity-find-form [lang]="vari[0]" *ngIf="domain.commodityFindForm.componentLoaded" style="z-index: 1090;" (onOkClicked)="commodityFindFormGridClickOK($event)"></tip-commodity-find-form>

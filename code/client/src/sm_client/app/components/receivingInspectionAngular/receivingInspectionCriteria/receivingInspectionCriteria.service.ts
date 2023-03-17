@@ -266,10 +266,10 @@ export  class ReceivingInspectionCriteriaService {
             "minWidth":     100,
             "dataField":    'defectCode',
             "caption":      lang['DEFECT_CODE'],
-            "visible":      (riSetup.allowDefectCode == 'T') ? true : false,
+         
             "lookup": {
                 "dataSource": (options) => {
-                    let defectCodeList = lodash.cloneDeep(self.inspectionData.defectCodeList) ?? [];
+                    let defectCodeList = lodash.cloneDeep(self.inspectionData.defectCodes) ?? [];
                     defectCodeList.push({ "defectCode": '' });
                     let dataSourceConfiguration = {
                         "store": defectCodeList
@@ -297,10 +297,11 @@ export  class ReceivingInspectionCriteriaService {
             "alignment":    'center',
             "minWidth":     100,
             "dataField":    'operationStatus',
+            "visible": true,
             "caption":      lang['CRITERIA_STATUS'],
             "lookup": {
                 "dataSource": (options) => {
-                    let gOperationStatusList = lodash.cloneDeep(self.inspectionData.gOperationStatusList) ?? [];
+                    let gOperationStatusList = lodash.cloneDeep(self.inspectionData.operationStati) ?? [];
                     gOperationStatusList.push({ "statusCode": '' });
                     let dataSourceConfiguration = {
                         "store": gOperationStatusList

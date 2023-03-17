@@ -3,7 +3,7 @@
         <div class="modal-content">
             <div class="modal-header">
                 <h4 class="modal-title text-center">{{vari[0].SET_INSPECTION_PARAMETERS}}</h4>
-                <h5 *ngIf="!isSourceInspRecord()" class="{{ inspectionParams.iitype == 'L' ? 'text-center' : 'red-color text-center'}}">**{{modalHeader}}**</h5>
+                <h5 *ngIf="!isSourceInspRecord()" class="{{ inspectionParams?.iitype == 'L' ? 'text-center' : 'red-color text-center'}}">**{{modalHeader}}**</h5>
             </div>
             <div *ngIf="!isSourceInspRecord()" id="RIInitiationParentId" class="modal-body">
                 <tip-ui-sortable
@@ -59,7 +59,7 @@
                         <button type="button" class="btn btn-md btn-sm btn-primary" (mousedown)="cancelChanges()" data-dismiss="modal">{{vari[0].CANCEL}}</button>
                     </div>
                     <div class="col-sm-12 col-md-2">
-                            <button type="submit" class="btn btn-md btn-sm btn-primary" (click)="clickOK()">{{vari[0].OK}}</button>
+                            <button type="submit" class="btn btn-md btn-sm btn-primary" data-dismiss="modal" (click)="clickOK()">{{vari[0].OK}}</button>
                     </div>
                 </div>
             </div>

@@ -23,6 +23,8 @@ import { RICriteriaRecordDTO } from '../../common/dataservice/dto/rICriteriaReco
 import { RIIdentificationRecordDTO } from '../../common/dataservice/dto/rIIdentificationRecordDTO.model';
 import { RiSetup } from '../../common/dataservice/domain/riSetup.model';
 import { ReceivingInspectionRecordDTO } from '../../common/dataservice/dto/receivingInspectionRecordDTO.model';
+import { RIInitiation } from './receivingInspectionModals/RIInitiation/RIInitiation.component';
+import { TipAttachmentBarComponent } from '../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
 
 export type ReceivingInspectionDomainEventTypes = 
 "CUSTOM_DATE_TIME_MODIFIED" 
@@ -133,7 +135,7 @@ export class ReceivingInspectionDomain extends EventQueueService<ReceivingInspec
     manufacturerFindForm = new LazyLoadedChildHelper<ManufacturerFindFormComponent>();
     partFamilyFindForm = new LazyLoadedChildHelper<PartFamilyFindFormComponent>();
     dataSegmentFindForm = new LazyLoadedChildHelper<DataSegmentFindFormComponent>();
-
+    riInitiationModal = new LazyLoadedChildHelper<RIInitiation>();
     // Criteria tab data
     riFirstArticle: RiFirstArticle;
     riFirstArticleTransact: RiFirstArticleTransact[];
@@ -146,11 +148,13 @@ export class ReceivingInspectionDomain extends EventQueueService<ReceivingInspec
     modifiedRiIdentRec: ExtendedRIIdentificationRecordDTO;
     initiationCriteria: boolean;
     previewCriteria: boolean;
-    performNextStepParams: any[];
+    allAttachmentBarComponent: TipAttachmentBarComponent[];  
+      performNextStepParams: any[];
 
     constructor() {
         
         super();
+        this.allAttachmentBarComponent = [];
         this.isScreenReadOnly = true;
         this.riSetup = {};
         this.riPwAdmin = {};
@@ -200,6 +204,7 @@ export class ReceivingInspectionDomain extends EventQueueService<ReceivingInspec
         this.customElementData = {};
         this.lookUpUIElementById = {};
         this.allAttachmentBarSettings = [];
+        this.allAttachmentBarComponent = [];
         this.displayLabelID = {
             "supplier":            'SUPPLIER',
             "siteCode":            'SITE_CODE',

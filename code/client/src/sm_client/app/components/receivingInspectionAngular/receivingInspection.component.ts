@@ -57,6 +57,8 @@ import { TipAttachmentBarComponent } from '../tipBasicComponents/tip-attachment-
 import { RITransactListRequestDTO } from '../../common/dataservice/dto/rITransactListRequestDTO.model';
 import { RiTransactDTO } from '../../common/dataservice/dto/riTransactDTO.model';
 import { DataSegmentFindFormComponent } from '../common/findFormAngular/dataSegmentFindForm/dataSegmentFindForm.component';
+import { RIInitiation } from './receivingInspectionModals/RIInitiation/RIInitiation.component';
+import { LazyLoadedChildHelper } from '../../sharedTools/LazyLoadedChildHelper';
 @Component({
     selector: 'receiving-inspection',
     templateUrl: './receivinginspection.html'
@@ -70,12 +72,12 @@ inspectionTypeList:any;
 resolveInventoryPromise: any;
 invalidInventoryListGridContainer:string;
 riSubTierAssociationsToSave:any;
-riSelectSIModalHasClosed: boolean;
+
 isModifyKeyDataOkClicked: boolean;
-validMatchingSiWithReceiver: boolean;
-selectedSIRecord: any;
-selectSIDefer: any;
-autoFillWithSelectedSI: boolean;
+
+
+
+
 skipUsingSourceInspection: boolean;
 skipUsingCertifiedSupPart: boolean;
 sourceInspectionUsed: string;
@@ -131,6 +133,10 @@ state: string;
 }
 @ViewChild(DataSegmentFindFormComponent) set dataSegmentFindFormInit(element: DataSegmentFindFormComponent) {
     this.domain.dataSegmentFindForm.componentSetter(element);
+}
+
+@ViewChild(RIInitiation) set RIInitiationInit(element: RIInitiation) {
+    this.domain.riInitiationModal.componentSetter(element);
 }
 
 @ViewChild(TipDownloadFileComponent) tipDownloadFileComponent: TipDownloadFileComponent;
@@ -301,7 +307,7 @@ setTimeout(() => {
 openInitiationModal() {
     this.lockRecord(this.domain.currentSelectedRI.risn).then(data => {
         if (this.domain.lockedSn == this.domain.currentSelectedRI.risn && !this.domain.lockedByOther) {
-            if (this.tipShardService.stateInfoService.stateInfo.currentState.includes('receivinginspectionlist')) {
+            if (this.tipShardService.stateInfoService.getCurrentState().includes('receivinginspectionlist')) {
                 let params: any = {};
                 params.risn = this.domain.currentSelectedRI.risn;
                 params.businessUnit = this.userData.businessUnit;
@@ -333,6 +339,9 @@ openInitiationModal() {
         setTimeout(() => {
                 //todo
             // openRIInitiationModal(this);
+            this.domain.riInitiationModal.loadComponent().then((element)=>{
+                element.openRIInitiationModal();
+            })
             }, 0);
         } else if (this.objectIsEmpty(data) || (data.isLocked && data.lockedBy != this.userData.loginId)) {
             this.tipShardService.messageDialogBoxAngularService.show("UNABLE_TO_GET_LOCK", this.enums.MESSAGE_DIALOG_BOX.OK);
@@ -492,7 +501,7 @@ riAssocaitedSubTierSuppliersCLickOk() {
     this.riSubTierAssociationsToSave =  [];
     if ( !this.domain.saveRiSubTiersFromInitiation ) {
         return new Promise((resolve, reject) => {
-            resolve("");
+            resolve([]);
         });
     }
 
@@ -515,7 +524,7 @@ RIInitiationClickCancel() {
     this.hideRiInitiationModal();
 }
 
-RIInitiationClickOK() {
+RIInitiationClickOK(e?:any) {
     this.riAssocaitedSubTierSuppliersCLickOk().then(() => {
         if (this.domain.modifiedRiIdentRec.riRecord.inspOrigin == "R") {
             this.selectSI().then(() => {
@@ -571,7 +580,8 @@ selectSI () {
     this.selectSIDefer =  $.Deferred();
     if (!this.riSelectSIModalHasClosed) {
         if (this.domain.riSetup.activateSrcInsp == 'T') {
-            openRiSelectSIModal();
+            //todo
+            //openRiSelectSIModal();
         } else {
             this.selectedSIRecord = null;
             this.autoFillWithSelectedSI = false;
@@ -580,119 +590,20 @@ selectSI () {
     } else {
         this.selectSIDefer.resolve([]);
     }
-    return this.selectSIDefer.promise;
+    //TODO
+   //return this.selectSIDefer.promise();
+     return this.selectSIDefer.resolve([]);
 }
 
-validateSiAndReceiverCombination() {
-    let params: any = {};
-    params.risn = this.selectedSIRecord.risn;
-    params.businessUnit = this.userData.businessUnit;
-    this.receivingInspectionService.getRIIdent(params).subscribe(data => {
-        $log.info("getRIIdent results: ", data);
-        if (data.message) {
-            this.warningMessage = this.getVariMessage(data.message);
-            //angular.element('#warningMessRiIdent').modal('show');
-            this.tipShardService.messageDialogBoxAngularService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK)
-            this.validMatchingSiWithReceiver = false;
-            this.selectSIDefer.resolve([]);
-        } else {
-            let serialOrTraceabilityFailureMessage = this.validatingMatchingSiRecord(data.transactList);
-            if (isNullOrEmpty(serialOrTraceabilityFailureMessage)) {
-                this.validMatchingSiWithReceiver = true;
-                this.selectSIDefer.resolve([]);
-            } else {
-                this.tipShardService.messageDialogBoxAngularService.show(this.getVariMessage(serialOrTraceabilityFailureMessage), this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
-                    this.validMatchingSiWithReceiver = false;
-                    this.selectSIDefer.resolve([]);
-                });
-            }
-        }
-    });
-}
 
-compareSerialsNumbersWithMatchingSi(siRecTransactList) {
-    let siSerials = siRecTransactList.map( siTrans => {
-        if (!isNullOrEmpty(siTrans.beginningSn)) {
-            return siTrans.beginningSn;
-        }
-    });
 
-    let receiverTransactList = _.get(this.domain, 'modifiedRiIdentRec.transactList', []);
 
-    let receiverSerials = receiverTransactList.map( receiverSerial => {
-        if (!isNullOrEmpty(receiverSerial.beginningSn)) {
-            return receiverSerial.beginningSn;
-        }
-    });
 
-    if (siSerials.length == 0 || receiverSerials.length == 0) {
-        return "";
-    }
 
-    return receiverSerials.every( serial => {
-        return siSerials.includes(serial);
-    } ) ? "" : "THE_RECEIVER_SERIALS_DOES_NOT_MATCH_WITH_LINKED_SI_SERIAL" ;
-}
 
-compareTraceabilityWithMatchingSi(siRecTransactList) {
-    let receiverTransactList = _.get(this.domain, 'modifiedRiIdentRec.transactList', []);
-    if (receiverTransactList.length == 0 || siRecTransactList.length == 0) {
-        return "";
-    }
-    return receiverTransactList.every((receiverTrans) => {
-        return siRecTransactList.some( (siRecTrans) => {
-            return this.isMatchingTraceableRec(receiverTrans, siRecTrans);
-        });
-    }) ? "" : "THE_RECEIVER_TRACEABILITY_DOES_NOT_MATCH_WITH_LINKED_SI_TRACEABILITY";
-}
 
-isMatchingTraceableRec(receiverTrans, siRecordTrans) {
-    return receiverTrans.beginningSn == siRecordTrans.beginningSn
-            && receiverTrans.traceCode == siRecordTrans.traceCode
-            && receiverTrans.heatCode == siRecordTrans.heatCode
-            && receiverTrans.lotCode == siRecordTrans.lotCode
-            && receiverTrans.dateCode == siRecordTrans.dateCode;
-}
 
-validatingMatchingSiRecord(siRecTransactList) {
-    let warningMessage = this.compareSerialsNumbersWithMatchingSi(siRecTransactList);
-    if (isNullOrEmpty(warningMessage)) {
-        return warningMessage;
-    }
-    warningMessage = this.compareTraceabilityWithMatchingSi(siRecTransactList);
-    return warningMessage;
-}
 
-riSelectSIClickOk (siRecord) {
-    this.riSelectSIModalHasClosed = true;
-    this.selectedSIRecord = siRecord;
-    if (siRecord) {
-        if (this.domain.riSetup.autofillRcvrCrit == 'M') {
-            this.tipShardService.messageDialogBoxAngularService.show(this.getVariMessage('AUTOFILL_RI_CRITERIA_WITH_SI_CRITERIA'), this.enums.MESSAGE_DIALOG_BOX.YESNO).then(choice => {
-                this.autoFillWithSelectedSI = choice == this.enums.MESSAGE_DIALOG_BOX.YES;
-            });
-        } else if (this.domain.riSetup.autofillRcvrCrit == 'A') {
-            this.autoFillWithSelectedSI = true;
-        } else {
-            this.autoFillWithSelectedSI = false;
-        }
-        if (this.autoFillWithSelectedSI) {
-            this.validateSiAndReceiverCombination();
-        } else {
-            this.selectSIDefer.resolve([]);
-        }
-    } else {
-        this.autoFillWithSelectedSI = false;
-        this.selectSIDefer.resolve([]);
-    }
-}
-
-riSelectSIClickCancel () {
-    this.riSelectSIModalHasClosed = true;
-    this.selectedSIRecord = null;
-    this.autoFillWithSelectedSI = false;
-    this.selectSIDefer.resolve([]);
-}
 
 doInitiation() {
     if (this.domain.initiationData.faiIncomplete == 'T') {

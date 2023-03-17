@@ -290,7 +290,7 @@ export class ReceivingInspectionCriteria extends ReceivingInspectionCommonContro
             }, reason => {
                 $log.info("reason: ", reason);
                 if (reason) {
-                    this.tipSharedService.messageDialogBoxService.show(reason, this.enums.MESSAGE_DIALOG_BOX.OK);
+                    this.tipSharedService.messageDialogBoxAngularService.show(this.getVariMessage(reason), this.enums.MESSAGE_DIALOG_BOX.OK);
                 }
             });
         });
@@ -341,7 +341,7 @@ export class ReceivingInspectionCriteria extends ReceivingInspectionCommonContro
     ngAfterViewInit(): void {
         this.getAttachmentSettingsLocal();
         this.getEditorConfigForIns();
-        this.getEditorConfigForResult()
+        this.getEditorConfigForResult();
         this.receivingInspectionCriteriaGridHelper = new GridHelper(this.dataService,this.receivingInspectionCriteriaGridContainer, this.receivingInspectionCriteriaGridGenericName, this.dataGrid.getGridInstance());
         this.riCriteriaGridDataSource = new TipGridDataSource(
             this.domain.getOriginalRiCriteriaGridDataList.bind(this.domain),
@@ -352,6 +352,7 @@ export class ReceivingInspectionCriteria extends ReceivingInspectionCommonContro
             this.domain.setSelectedCriteriaRecord.bind(this.domain),
             this.domain.setSelectedCriteriaIndex.bind(this.domain)
         );
+        this.domain.allAttachmentBarComponent.push(this.instructionsCommentsAttachment);
         this.receivingInspectionCriteriaGridConfig = this.getGridConfig();
         this.customDataCalcGridConfig = this.getCustomDataCalcGridConfig(this);
     }
@@ -732,8 +733,9 @@ export class ReceivingInspectionCriteria extends ReceivingInspectionCommonContro
         },
         gridConfig.editing = {
             "mode":          'cell',
-            "allowUpdating": this.receivingInspectionCriteriaGridCanEdit,
+           // "allowUpdating": this.receivingInspectionCriteriaGridCanEdit,
         };
+        gridConfig.editing.allowUpdating = this.canEditCriteriaGridAndResults;
         gridConfig.paging = {
             "pageSize": 10
         };
@@ -814,7 +816,7 @@ export class ReceivingInspectionCriteria extends ReceivingInspectionCommonContro
                     e.cancel = true;
                 } else {
                     if (e.dataField == "attribute" || e.dataField == "operationStatus" || e.dataField == "defectCode") {
-                        e.editorOptions.onFocusIn = function (e1) {
+                        e.editorOptions.onFocusIn =  (e1) => {
                             if (!(e1.component.option("opened")) && !this.hasValidationFailed(e.row.data.critCode, e.row.data.riResultPk)) {
                                 e1.component.open();
                                 if (this.getInspStatus() != 'W' && !this.hasValidationPassed(e.row.data.critCode, e.row.data.riResultPk)) {
@@ -2590,7 +2592,7 @@ export class ReceivingInspectionCriteria extends ReceivingInspectionCommonContro
             this.tipSharedService.messageDialogBoxAngularService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK);
             return new Promise<void>(resolve => resolve());
         } else {
-            return TipAttachmentBarComponent.saveAttachmentBars(this.domain.allAttachmentBarSettings).then(() => {
+            return TipAttachmentBarComponent.saveAttachmentBars(this.domain.allAttachmentBarComponent).then(() => {
                 if (!rowData || rowData.length == 0) {
                     return;
                 }

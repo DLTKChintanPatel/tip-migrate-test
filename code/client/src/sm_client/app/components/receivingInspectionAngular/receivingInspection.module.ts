@@ -29,6 +29,8 @@ import { DataSegmentFindFormModule } from "../common/findFormAngular/dataSegment
 import { ReceivingInspectionIdentificationModule } from "./receivingInspectionIdentification/receivingInspectionIdentification.module";
 import { NonTraceableResultModule } from "./receivingInspectionResult/nonTraceableResult/nonTraceableResult.module";
 import { TraceableResultModule } from "./receivingInspectionResult/traceableResult/traceableResult.module";
+import { RIInitiationModule } from "./receivingInspectionModals/RIInitiation/RIInitiation.module";
+import { RiSelectSIModule } from "./receivingInspectionModals/riSelectSI/riSelectSI.module";
 
 @NgModule({
   imports: [
@@ -63,6 +65,8 @@ import { TraceableResultModule } from "./receivingInspectionResult/traceableResu
   ReceivingInspectionListModule,
   ReceivingInspectionIdentificationModule,
   NonTraceableResultModule,
+  RIInitiationModule,
+  RiSelectSIModule,
   ],
   entryComponents: [],
   declarations: [ReceivingInspection]

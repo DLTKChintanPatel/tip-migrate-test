@@ -592,9 +592,10 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
                     operationStati.push({ "statusCode": '' });
                     col.lookup = {
                         "dataSource": function (options) {
-                            return {
+                            let dataSourceConfiguration =  {
                                 "store": operationStati
                             };
+                            return  dataSourceConfiguration; 
                         },
                         "valueExpr":   'statusCode',
                         "displayExpr": 'statusCode'
