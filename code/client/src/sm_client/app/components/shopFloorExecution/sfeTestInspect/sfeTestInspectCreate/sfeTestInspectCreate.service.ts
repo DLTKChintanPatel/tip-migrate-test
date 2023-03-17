@@ -8,9 +8,6 @@ import { ComponentRefDesFromBOMRequestDTO } from 'src/sm_client/app/common/datas
 import { ComponentPartFromBOMRequestDTO } from 'src/sm_client/app/common/dataservice/dto/componentPartFromBOMRequestDTO.model';
 import { CustomElementGetRequestDTO } from 'src/sm_client/app/common/dataservice/dto/customElementGetRequestDTO.model';
 import { MemoRequestDTO } from 'src/sm_client/app/common/dataservice/dto/memoRequestDTO.model';
-import { SerialReworkRequestDTO } from 'src/sm_client/app/common/dataservice/dto/serialReworkRequestDTO.model';
-import { SerialReworkRequestDTO } from 'src/sm_client/app/common/dataservice/dto/serialReworkRequestDTO.model';
-import { SerialReworkRequestDTO } from 'src/sm_client/app/common/dataservice/dto/serialReworkRequestDTO.model';
 import { OpenNcSnListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/openNcSnListRequestDTO.model';
 import { SupplierFromReceiverRequestDTO } from 'src/sm_client/app/common/dataservice/dto/supplierFromReceiverRequestDTO.model';
 import { SupplierSiteCodesRequestDTO } from 'src/sm_client/app/common/dataservice/dto/supplierSiteCodesRequestDTO.model';
@@ -23,6 +20,9 @@ import { TipGridColumn } from '../../../tipBasicComponents/grid/grid.types';
 import { ShopFloorExecutionDomain } from '../../shopFloorExecution.domain';
 import { SfeTestInspCreateSetup, ShopFloorWorkOrderStep } from '../../shopFloorExecution.types';
 import lodash from 'lodash';
+import { WorkOrderOperationRequestDTO } from 'src/sm_client/app/common/dataservice/dto/workOrderOperationRequestDTO.model';
+import { ValidatePNReqestDTO } from 'src/sm_client/app/common/dataservice/dto/validatePNReqestDTO.model';
+import { SerialReworkRequestDTO } from 'src/sm_client/app/common/dataservice/dto/serialReworkRequestDTO.model';
 
 
 @Injectable({
@@ -31,7 +31,7 @@ import lodash from 'lodash';
 export class SfeTestInspectCreateService {
     constructor(private angularDataService: AngularDataService) {}
 
-    getTestInspectCreateSetup(domain: ShopFloorExecutionDomain, entryStateParams: StateParams, parms: TestInspectCreateSetupRequestDTO) {
+    getTestInspectCreateSetup(domain: ShopFloorExecutionDomain, entryStateParams: StateParams, parms: TestInspectCreateSetupRequestDTO): Promise<SfeTestInspCreateSetup> {
         return new Promise(resolve => {
             let data = domain.getData();
             if (data && data.gWorkOrders) {
@@ -111,36 +111,12 @@ export class SfeTestInspectCreateService {
         };
         return this.angularDataService.getStandardRemarkMemo(parms);
     }
-    validateToolNumber(toolNum: string, toolUsage: any[], skillsToEmpList: any, gageValidate: string) {
-       return new Promise( resolve => {
-           let validation = {} as any;
-           const dupExits = toolUsage.some((row: { toolNum: any; }) => {
-               return (row.toolNum === toolNum);
-           });
-   
-           if (dupExits) {
-               validation.validated = false;
-               validation.message = "ERROR: The Asset Number, " + toolNum + ", has already been entered.";
-               validation.askToContinue = false;
-               validation.toolNumDesc = "";
-               resolve(validation);
-           } else {
-               this.angularDataService.validateToolNumber(toolNum, gageValidate).pipe(map(response => response.body)).subscribe(result => {
-                   resolve({
-                       "validated":     tempResponseData.validated,
-                       "message":       tempResponseData.message,
-                       "askToContinue": tempResponseData.askToContinue,
-                       "toolNumDesc":   tempResponseData.toolNumDesc
-                   });
-               });
-           }
-       })
-    }
+    
 
-    appendStandardRemarkModalValue(standardRemarkAttachSettings: { moduleType: any; businessUnit: any; attachmentGrp: any; }, resultAttachSettings: { moduleType: any; businessUnit: any; attachmentGrp: number; }, resultAttachmentGrp: number) {
+    appendStandardRemarkModalValue(standardRemarkAttachSettings: any, resultAttachSettings: any, resultAttachmentGrp: number) {
         let copyAttachmentsDTO = {
-            "copyFromAttachmentDTO": {},
-            "copyToAttachmentDTO":   {}
+            "copyFromAttachmentDTO": {} as any,
+            "copyToAttachmentDTO":   {} as any
         };
 
         copyAttachmentsDTO.copyFromAttachmentDTO.moduleType = standardRemarkAttachSettings.moduleType;
@@ -207,102 +183,38 @@ export class SfeTestInspectCreateService {
     saveTestInspect(params: TestInspectSaveRequestDTO) {
         return this.angularDataService.saveTestInspect(params).pipe(map(response => response.body));
     }
+
+    getOperationsList(params: WorkOrderOperationRequestDTO) {
+        return this.angularDataService.getOperationsList(params).pipe(map(response => response.body));
+    }
+
+    checkPartNumber(params: ValidatePNReqestDTO) {
+        return this.angularDataService.checkPartNumber(params).pipe(map(response => response.body));
+    }
     
 
     //******************************************************************************************************
     // misc functions from controller
-    defectToCase(item: { refDesignator: string; partNumber: string; serialNumber: string; lotCode: string; heatCode: string; dateCode: string; supplier: string; traceCode: string; siteCode: string; operatorResponsible: string; }) {
-        if (item.refDesignator) {
-            item.refDesignator = item.refDesignator.toUpperCase();
-        }
-        if (item.partNumber) {
-            item.partNumber = item.partNumber.toUpperCase();
-        }
-        if (item.serialNumber) {
-            item.serialNumber = item.serialNumber.toUpperCase();
-        }
-        if (item.lotCode) {
-            item.lotCode = item.lotCode.toUpperCase();
-        }
-        if (item.heatCode) {
-            item.heatCode = item.heatCode.toUpperCase();
-        }
-        if (item.dateCode) {
-            item.dateCode = item.dateCode.toUpperCase();
-        }
-        if (item.supplier) {
-            item.supplier = item.supplier.toUpperCase();
-        }
-        if (item.traceCode) {
-            item.traceCode = item.traceCode.toUpperCase();
-        }
-        if (item.siteCode) {
-            item.siteCode = item.siteCode.toUpperCase();
-        }
-        if (item.operatorResponsible) {
-            item.operatorResponsible = item.operatorResponsible.toLowerCase();
-        }
-    }
-    setRetestReinspect(serials: any, setRetstReinspct: string, dataObj: { partNumber?: any; }, currentOperationInfo: ShopFloorWorkOrderStep) {
-        let deferred = this.$q.defer();
-        let userData = this.angularDataService.getUser().getUserData();
-        if (setRetstReinspct === 'T') {
-            let parms = {
-                "serialNums":   serials,
-                "partNumber":   dataObj.partNumber,
-                "operation":    currentOperationInfo.operationCode,
-                "businessUnit": userData.businessUnit,
-                "stepOrder":    currentOperationInfo.stepOrder,
-                "stepOrderSub": currentOperationInfo.stepOrderSub
-            };
-            userData = '';
-            this.getSerialRework(parms).then((result: { rework: any; }) => {
-                deferred.resolve(tempResponseData.rework);
-            });
-        } else {
-            deferred.resolve(false);
-        }
-
-        return deferred.promise;
-    }
-
-    getAttachSettings() {
-        return {
-            "instructionAttachSettings": {
-                "isViewOnly":          true,
-                "moduleType":          "SN",
-                "canInsertAttachment": false,
-                "maxAttachmentSize":   0,
-                "allowProprietary":    false,
-                "canShowProprietary":  false,
-                "businessUnit":        "",
-                "attachmentGrp":       0,
-                "viewingDoc":          false
-            },
-            "resultAttachSettings": {
-                "isViewOnly":          false,
-                "moduleType":          "SN",
-                "canInsertAttachment": false,
-                "maxAttachmentSize":   0,
-                "allowProprietary":    false,
-                "canShowProprietary":  false,
-                "businessUnit":        "",
-                "attachmentGrp":       0,
-                "viewingDoc":          false,
-                "reuseAttachGrp":      true
-            },
-            "standardRemarkAttachSettings": {
-                "isViewOnly":          true,
-                "moduleType":          "G",
-                "canInsertAttachment": false,
-                "maxAttachmentSize":   0,
-                "allowProprietary":    false,
-                "canShowProprietary":  false,
-                "businessUnit":        "",
-                "attachmentGrp":       0,
-                "viewingDoc":          false
+    setRetestReinspect(serials: any, setRetstReinspct: string, dataObj: SfeTestInspCreateSetup, currentOperationInfo: ShopFloorWorkOrderStep): Promise<boolean> {
+        return new Promise<boolean>(resolve => {
+            let userData = this.angularDataService.getUser().getUserData();
+            if (setRetstReinspct === 'T') {
+                let parms: SerialReworkRequestDTO = {
+                    "serialNums":   serials,
+                    "partNumber":   dataObj.partNumber,
+                    "operation":    currentOperationInfo.operationCode,
+                    "businessUnit": userData.businessUnit,
+                    "stepOrder":    currentOperationInfo.stepOrder,
+                    "stepOrderSub": currentOperationInfo.stepOrderSub
+                };
+                userData = '';
+                firstValueFrom(this.getSerialRework(parms)).then((result) => {
+                    resolve(result.rework);
+                });
+            } else {
+                resolve(false);
             }
-        };
+        })
     }
 
     
@@ -416,41 +328,6 @@ export class SfeTestInspectCreateService {
                 "visible": dataObject.snSetup.componentDateValidate === 'D' ? false : true,
             }
         ];
-    }
-    getTiToolUsageColumns() {
-        return [
-            {
-                "alignment":    "center",
-                "allowEditing": false,
-                "caption":      'Tool Number',
-                "dataField":    'toolNum'
-            }, {
-                "alignment":    "center",
-                "allowEditing": false,
-                "caption":      'Description',
-                "dataField":    'toolNumDesc'
-            }
-        ];
-    }
-    renderTIRecordToolsGrid(user: any) {
-        let gridConfig = {
-            "bindingOptions": {
-                "dataSource": 'vm.dataObject.toolUsageData'
-            },
-            "columns":               this.getTiToolUsageColumns(),
-            "allowColumnReordering": true,
-            "allowColumnResizing":   true,
-            "columnAutoWidth":       true,
-            "editing":               { "mode": 'batch' },
-            "paging":                { "pageSize": 7 },
-            "pager":                 {
-                "showNavigationButtons": false,
-                "visible":               true
-            },
-            "wordWrapEnabled": true,
-            "selection":       { "mode": 'single' }
-        };
-        return gridConfig;
     }
 
     // end grid configurations

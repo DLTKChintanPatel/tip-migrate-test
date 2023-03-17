@@ -2402,6 +2402,7 @@ import { TestInspectValidationRequestDTO } from './dto/testInspectValidationRequ
 import { TestInspectValidationResponseDTO } from './dto/testInspectValidationResponseDTO.model';
 import { TestInspectSaveRequestDTO } from './dto/testInspectSaveRequestDTO.model';
 import { TestInspectSaveResponseDTO } from './dto/testInspectSaveResponseDTO.model';
+import { ValidatePNReqestDTO } from './dto/validatePNReqestDTO.model';
 
 
 const HTTP = new WeakMap();
@@ -10362,6 +10363,10 @@ export class AngularDataService {
 
     saveTestInspect(params: TestInspectSaveRequestDTO) {
         return this.doPut<TestInspectSaveResponseDTO>('testInspect/saveTestInspect', params, false);
+    }
+
+    checkPartNumber(params: ValidatePNReqestDTO) {
+        return this.doPut<PartNumberValidationResponseDTO>('validatePartNumber ', params);
     }
 
 }

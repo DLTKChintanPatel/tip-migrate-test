@@ -151,10 +151,10 @@ export type ShopDataInfoType = {
 }
 
 export type ValidateToolNumberPromiseType = {
-    validated: boolean;
-    message: string;
-    askToContinue: boolean;
-    toolNumDesc: string;
+    validated?: boolean;
+    message?: string;
+    askToContinue?: boolean;
+    toolNumDesc?: string;
 }
 
 export interface WOIPRecordsExtendedDTO extends WOIPRecordsDTO {
@@ -286,6 +286,10 @@ export type SfeTestInspCreateSetup = TestInspectCreateSetupResponseDTO & {
     loginId?: string;
     password?: string;
     ncsn?: number;
-    serialNumberList?: any[];
+    serialNumberList?: string[];
     defectFCChildNum?: number;
+    multipleDefectFailureParentSerialNumber?: any;
+    parentSerialNumber?: any;
+    multipleDefectFailureParentPartNumber?: string
+    parentPartNumber?: string
 }

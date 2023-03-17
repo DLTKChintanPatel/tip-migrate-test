@@ -2800,33 +2800,6 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
         }
     }
 
-    validateToolNumber(toolNum, toolUsage, gageValidate): Promise<ValidateToolNumberPromiseType> {
-        return new Promise((resolve) => {
-            let validation: ValidateToolNumberPromiseType = {} as ValidateToolNumberPromiseType;
-            const dupExits = toolUsage.some(row => {
-                return (row.toolNum === toolNum);
-            });
-            if (dupExits) {
-                validation.validated = false;
-                validation.message = "The Asset Number " + toolNum + ", has already been entered.";
-                validation.askToContinue = false;
-                validation.toolNumDesc = "";
-                resolve(validation);
-            } else {
-                this.doToolValidation(toolNum, gageValidate).then(result => {
-                    resolve(result);
-                });
-            }
-        })
-    }
-
-    doToolValidation(toolNum: string, gageValidate: string): Promise<ValidateToolNumberPromiseType> {
-        //call server to validate tool and skill.
-        return firstValueFrom(this.shopFloorExecutionService.validateToolNumber(toolNum, gageValidate)).then(result => {
-            return { "validated": result.validated, "message": result.message, "askToContinue": result.askToContinue, "toolNumDesc": result.toolNumDesc };
-        });
-    }
-
     saveToolNumEntered(toolNumEntry: ToolNumberEntryType, shopToolsGridData: SFEToolUsageDTO[]): Promise<void> {
         if (!this.validateLessSerialNumerOnWorkOrder()) {
             return;
@@ -3377,16 +3350,6 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
                         $('#inputAssignedSerial').val("");
                     }
                 }
-            }
-        }
-    }
-
-    manageAssignedUnassignedSerialsInput(arrayFrom: string[], arrayTo: string[], selectedOpts: HTMLOptionElement): void {
-        if (selectedOpts) {
-            let elementIndex: number = arrayFrom.indexOf(selectedOpts.value);
-            if (elementIndex > -1) {
-                arrayTo.push(arrayFrom[elementIndex]);
-                arrayFrom.splice(elementIndex, 1);
             }
         }
     }
@@ -5688,44 +5651,6 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
 
     dismissPushUpdate() {
         hideModal('#sfeModal');
-    }
-
-    orderCloseValidation(woOperationStepRecord?: ShopFloorWorkOrderStep, ignoreTakingConfirmationToCloseWO?: boolean): void {
-        let params: WorkOrderCompleteRequest = {
-            "orderNum":     this.domain.selectedWorkOrderData.workOrder,
-            "businessUnit": this.domain.selectedWorkOrderData.businessUnit
-        };
-        this.shopFloorExecutionService.woCloseValidation(params)
-            .subscribe(data => {
-                if (data.message) {
-                    this.showWarningMessageOk(data.message);
-                } else {
-                    let orderCloseValidationResultsList = data.results;
-                    let woCanClose = data.canClose;
-                    if (woCanClose == "N" &&  orderCloseValidationResultsList.length > 0) {
-                        let message;
-                        let finalMessage = "";
-                        for (let i = 0; i < orderCloseValidationResultsList.length; i++) {
-                            message = orderCloseValidationResultsList[i];
-                            finalMessage = finalMessage + "\n" + message;
-                        }
-                        this.warningMessage = finalMessage;
-                        this.showWarningMessageOk(this.warningMessage);
-                    } else {
-                        if (ignoreTakingConfirmationToCloseWO) {
-                            let params1 = this.getRequestParmasToCloseWorkOrder(woOperationStepRecord, false);
-                            this.workOrderCompleteFunction(params1);
-                        } else {
-                            this.messageDialogBoxService.show(this.getVariMessage('DO_YOU_WANT_TO_UPDATE_THE_WORK_ORDER_STATUS_TO_COMPLETE'), MESSAGE_DIALOG_BOX.YESNO).then(choice => {
-                                if (choice == MESSAGE_DIALOG_BOX.YES) {
-                                    let params1 = this.getRequestParmasToCloseWorkOrder(this.domain.currentOperationInfo.woOperationStepRecord, true);
-                                    this.workOrderCompleteFunction(params1);
-                                }
-                            });
-                        }
-                    }
-                }
-            });
     }
 
     printTraveler(): void {
@@ -12005,37 +11930,6 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
         gridConfig.height = 500;
 
         return gridConfig;
-    }
-
-    takeConfirmationToCloseWO(woOperationStepRecord: ShopFloorWorkOrderStep): void {
-        let message = this.getVariMessage("ALL_OPERATIONS_ARE_NOW_COMPLETE_DO_YOU_WANT_TO_UPDATE_THE_WORK_ORDER_STATUS_TO_COMPLETE");
-        this.messageDialogBoxService.show(message, MESSAGE_DIALOG_BOX.YESNO).then(res => {
-            if (res == MESSAGE_DIALOG_BOX.YES) {
-                this.orderCloseValidation(woOperationStepRecord, true);
-            }
-        });
-    }
-
-    getRequestParmasToCloseWorkOrder(woOperationStepRecord: ShopFloorWorkOrderStep, forceClose: boolean): WoOperationStepCompletionQtyUpdateRequestDTO {
-        let serialNumbers = [];
-        if (this.domain.workOrderSerialNumbers && this.domain.workOrderSerialNumbers.length) {
-            serialNumbers = this.domain.workOrderSerialNumbers.map(x => x.serialnum);
-        }
-        let params: WoOperationStepCompletionQtyUpdateRequestDTO = {
-            "workOrderOperationStep": woOperationStepRecord,
-            "currentWoOperationStep": woOperationStepRecord,
-            "nextWoOperationStep":    this.getNextWoOperationRecord(),
-            "serializedWorkOrder":    (this.domain.workOrderSerialNumbers && this.domain.workOrderSerialNumbers.length > 0) ? true : false,
-            "serialNumbers":          serialNumbers,
-            "customElementsData":     this.customElementsDataFromDb,
-            "routeRev":               this.domain.selectedWorkOrderData.routeRev,
-            "planNumber":             this.domain.selectedWorkOrderData.planNumber,
-            "planRevision":           this.domain.selectedWorkOrderData.planRevision,
-            "batchNumber":            null,
-            "allocationToCure":       this.failedMatAllocs,
-            "forceClose":             forceClose
-        };
-        return params;
     }
 
     completeAllClicked(): void {
