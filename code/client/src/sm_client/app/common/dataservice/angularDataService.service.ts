@@ -2448,6 +2448,8 @@ import { GetAgentOverwriteSettingsResponseDTO } from './dto/getAgentOverwriteSet
 import { GetAgentOverwriteSettingsRequestDTO } from './dto/getAgentOverwriteSettingsRequestDTO.model';
 import { FaiDTO } from './dto/faiDTO.model';
 import { FaiListDTO } from './dto/faiListDTO.model';
+import { IpRecordRequestDTO } from './dto/ipRecordRequestDTO.model';
+import { IpRecordResponseDTO } from './dto/ipRecordResponseDTO.model';
 
 
 const HTTP = new WeakMap();
@@ -10602,6 +10604,10 @@ export class AngularDataService {
 
     saveFirstReceipt(params: FaiDTO) {
         return this.doPut<FaiDTO>('fai/saveFirstReceipt', params);
+    }
+
+    getIpRecord(params: IpRecordRequestDTO) {
+        return this.doPut<IpRecordResponseDTO>("ip/getIpRecord", params);
     }
 
 }

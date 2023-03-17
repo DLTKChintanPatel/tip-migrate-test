@@ -160,7 +160,7 @@ import logEvents from './logEvents/logEvents';
 // import './dataSegmentExport/dataSegmentExport';
 
 import dmViewer from './unAuthorized/dmViewer/dmViewer';
-import ipLotCertificationLetter from './ipInspect/ipReport/ipLotCertificationLetter/ipLotCertificationLetter';
+//import ipLotCertificationLetter from './ipInspect/ipReport/ipLotCertificationLetter/ipLotCertificationLetter';
 import stepOrderFindFormModule from './common/stepOrderFindForm/stepOrderFindForm';
 
 export default angular.module('app.components', [
@@ -325,6 +325,6 @@ export default angular.module('app.components', [
     //cmReports.name,
     //consumableTransaction.name,
     //reorderPoint.name,
-    ipLotCertificationLetter.name,
+    //ipLotCertificationLetter.name,
 ])
     .controller('ComponentController', ComponentController);
