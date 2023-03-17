@@ -11,6 +11,9 @@ import { CustomElementDataDTO } from "../../common/dataservice/dto/customElement
 import { isNullOrEmpty } from "../../utils/objectUtils";
 import { SrCategoryDTO } from "../../common/dataservice/dto/srCategoryDTO.model";
 import { TipQaUiElement } from "../tipBasicComponents/tip-qa-ui/tip-qa-ui.types";
+import { firstValueFrom } from "../../utils/observableUtils";
+import { SrCategoryRequestDTO } from "../../common/dataservice/dto/srCategoryRequestDTO.model";
+import { SupplierSiteCodeRequestDTO } from "../../common/dataservice/dto/supplierSiteCodeRequestDTO.model";
 
 export interface SrCategoryList extends SrCategoryDTO {
     'displayName'?: string;
@@ -33,32 +36,32 @@ export class SupplierMasterCommonController extends BaseComponentController {
         this.uiRouter = tipSharedService.uiRouter;
         this.messageDialogBoxService = tipSharedService.messageDialogBoxAngularService;
         this.tipSharedService = tipSharedService;
+        this.buildAccessMap();
         this.domain.userHasEditAccess = lodash.get(this, 'userData.menuAccessMap.CMfrmCmProcess1130.accessType') == 'E';
     }
 
     buildAccessMap(): void {
-        if ( !this.domain.accessMap ) {
-            this.domain.accessMap = {};
-            this.domain.accessMap.tsGeneralInfo7 = this.checkUserPermission("tsGeneralInfo7");
-            this.domain.accessMap.tsAddress7 = this.checkUserPermission("tsAddress7");
-            this.domain.accessMap.tsRatingHistory7 = this.checkUserPermission("tsRatingHistory7");
-            this.domain.accessMap.tsSurveyResults7 = this.checkUserPermission("tsSurveyResults7");
-            this.domain.accessMap.tsSupplierRecovery7 = this.checkUserPermission("tsSupplierRecovery7");
-            this.domain.accessMap.tsProcessCapability7 = this.checkUserPermission("tsProcessCapability7");
-            this.domain.accessMap.tsCurrentRatings7 = this.checkUserPermission("tsCurrentRatings7");
-            this.domain.accessMap.tsStatusUpdates7 = this.checkUserPermission("tsStatusUpdates7");
-            this.domain.accessMap.tsReportSetup7 = this.checkUserPermission("tsReportSetup7");
-            this.domain.accessMap.tsPartStatus7 = this.checkUserPermission("tsPartStatus7");
-            this.domain.accessMap.tsCommCodeStatus7 = this.checkUserPermission("tsCommCodeStatus7");
-            this.domain.accessMap.tsPnCertifications7 = this.checkUserPermission("tsPnCertifications7");
-            this.domain.accessMap.tsAssocDox7 = this.checkUserPermission("tsAssocDox7");
-            this.domain.accessMap.tsSubtierlist7 = this.checkUserPermission("tsSubtierlist7");
-            if ( this.userData.menuAccessMap.SRfrmSupplier3.accessType == "V" ) {
-                this.domain.accessMap.qic = "V";
-            } else {
-                this.domain.accessMap.qic = "E";
-            }
+        this.domain.accessMap = {};
+        this.domain.accessMap.tsGeneralInfo7 = this.checkUserPermission("tsGeneralInfo7");
+        this.domain.accessMap.tsAddress7 = this.checkUserPermission("tsAddress7");
+        this.domain.accessMap.tsRatingHistory7 = this.checkUserPermission("tsRatingHistory7");
+        this.domain.accessMap.tsSurveyResults7 = this.checkUserPermission("tsSurveyResults7");
+        this.domain.accessMap.tsSupplierRecovery7 = this.checkUserPermission("tsSupplierRecovery7");
+        this.domain.accessMap.tsProcessCapability7 = this.checkUserPermission("tsProcessCapability7");
+        this.domain.accessMap.tsCurrentRatings7 = this.checkUserPermission("tsCurrentRatings7");
+        this.domain.accessMap.tsStatusUpdates7 = this.checkUserPermission("tsStatusUpdates7");
+        this.domain.accessMap.tsReportSetup7 = this.checkUserPermission("tsReportSetup7");
+        this.domain.accessMap.tsPartStatus7 = this.checkUserPermission("tsPartStatus7");
+        this.domain.accessMap.tsCommCodeStatus7 = this.checkUserPermission("tsCommCodeStatus7");
+        this.domain.accessMap.tsPnCertifications7 = this.checkUserPermission("tsPnCertifications7");
+        this.domain.accessMap.tsAssocDox7 = this.checkUserPermission("tsAssocDox7");
+        this.domain.accessMap.tsSubtierlist7 = this.checkUserPermission("tsSubtierlist7");
+        if ( this.userData.menuAccessMap.SRfrmSupplier3.accessType == "V" ) {
+            this.domain.accessMap.qic = "V";
+        } else {
+            this.domain.accessMap.qic = "E";
         }
+
     }
 
     goDone(): void {
@@ -85,11 +88,11 @@ export class SupplierMasterCommonController extends BaseComponentController {
     }
 
     getSrSetupRecord(categoryInfo): Promise<any> {
-        let request = {
+        let request: SrCategoryRequestDTO = {
             "supplierCategory": categoryInfo.srCategory,
             "businessUnit":     categoryInfo.businessUnit
         };
-        return this.dataService.getSrSetup(request).then(result => result.data.supplierCategory);
+        return firstValueFrom(this.supplierMasterService.getSrSetup(request)).then(data => data.supplierCategory);
     }
 
     setupDomainValues(newSup): void {
@@ -214,15 +217,15 @@ export class SupplierMasterCommonController extends BaseComponentController {
             let selectedRows = this.domain.getSmRecord();
             if (selectedRows && !this.domain.siteCodes) { //If site code is already exist in domain, then don't call server to get sitecode every time we go to different tab in supplier master
                 // if(selectedRows){
-                let params = {
+                let params: SupplierSiteCodeRequestDTO = {
                     "supplierNumber": selectedRows.supplier,
                     "businessUnit":   selectedRows.businessUnit,
                     "loginId":        this.userData.loginId,
                 };
-                this.dataService.getSupplierSites(params)
-                    .then(data => {
+                this.supplierMasterService.getSupplierSites(params)
+                    .subscribe(data => {
                         $log.info('Received: ', data);
-                        this.domain.setSiteCodeList(data.data.siteCodeList ? data.data.siteCodeList : []);
+                        this.domain.setSiteCodeList(data.siteCodeList ? data.siteCodeList : []);
                         this.domain.setCurrentSiteCode(selectedRows.siteCode);
                         this.domain.currentSiteCode = this.domain.getCurrentSiteCode() ? this.domain.getCurrentSiteCode() :  (!this.activateBySiteCode ? this.userData.businessUnitObj.defaultSiteCode : "N/A") ;
                     });
@@ -672,7 +675,7 @@ export class SupplierMasterCommonController extends BaseComponentController {
             "businessUnit": userData.businessUnit,
             "loginId":      this.userData.loginId
         };
-        return this.dataService.getSupplierList(request).then(result => result.data);
+        return firstValueFrom( this.supplierMasterService.getSupplierList(request) ).then(result => result);
     }
 
     populateSrCategoryListForCreatingSmRecord(): Promise<any> {

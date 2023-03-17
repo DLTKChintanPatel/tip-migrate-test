@@ -7,6 +7,8 @@ import { SupplierMasterService } from "./supplierMaster.svc";
 import { SupplierMasterCommonController } from "./supplierMasterCommon.controller";
 import { SupplierMasterDomainNew } from "./supplierMasterNew.domain";
 import $log from 'hlog';
+import { BaseSupplierRequestDTO } from "../../common/dataservice/dto/baseSupplierRequestDTO.model";
+import { pwAdminRequestDTO } from "../../common/dataservice/dto/pwAdminRequestDTO.model";
 @Component({
     selector: 'supplier-master',
     templateUrl: './supplierMaster.html'
@@ -27,14 +29,9 @@ export class SupplierMasterComponent extends SupplierMasterCommonController impl
         this.domain.allAttachmentBarSettings = [];
         this.userData = this.dataService.getUser().getUserData();
         this.activateBySiteCode = this.userData.businessUnitObj.activateSupplierBySiteCode == 'T' ? true : false;
-        this.buildAccessMap();
         super.activate();
 
         let self = this;
-
-        this.tipSharedService.rootScope.$on('UPDATE_LANG', () => {
-            this.vari = this.dataService.returnLanguage();
-        });
 
         this.getSuppliers();
 
@@ -42,14 +39,16 @@ export class SupplierMasterComponent extends SupplierMasterCommonController impl
     }
 
     ngAfterViewInit(): void {
-        
+        this.tipSharedService.rootScope.$on('UPDATE_LANG', () => {
+            this.vari = this.dataService.returnLanguage();
+        });
     }
 
     ngOnDestroy(): void {
         
     }
 
-    viewReactivateButton() {
+    viewReactivateButton(): boolean {
         let canReactivate = false;
         if (this.domain.getCurrentSupplier() && this.domain.getCurrentSupplier().businessUnit == this.userData.businessUnit && this.domain.getCurrentSupplier().rstatus == 'I') {
             canReactivate = true;
@@ -59,11 +58,11 @@ export class SupplierMasterComponent extends SupplierMasterCommonController impl
 
     reactivateSupplier(confirmed?: boolean): void {
         if (confirmed) {
-            let params = {
+            let params: BaseSupplierRequestDTO = {
                 "supplierNumber": this.domain.getCurrentSupplier().supplier,
                 "businessUnit":   this.domain.getCurrentSupplier().businessUnit
             };
-            this.dataService.reactivateSupplier(params).then(data => {
+            this.supplierMasterService.reactivateSupplier(params).subscribe(data => {
                 if (data.message) {
                     this.warningMessage = data.message;
                     this.uiRouter.stateService.go('error', { "data": this.warningMessage });
@@ -78,19 +77,19 @@ export class SupplierMasterComponent extends SupplierMasterCommonController impl
     }
 
     getPwadmin (): void {
-        let params = {
+        let params: pwAdminRequestDTO = {
             "loginId":      this.userData.loginId,
             "businessUnit": this.userData.businessUnit
         };
 
-        this.dataService.getDmPwAdmin( params )
-            .then( data => {
+        this.supplierMasterService.getDmPwAdmin( params )
+            .subscribe( data => {
                 $log.info( 'get pwadmin: ', data );
                 if ( data.message ) {
                     this.uiRouter.stateService.go( 'error', { "data": data.message } );
                 } else {
-                    this.domain.setDmPwadmin( data.data.dmPwadmin );
-                    this.domain.dmPwadmin = data.data.dmPwadmin;
+                    this.domain.setDmPwadmin( data.dmPwadmin );
+                    this.domain.dmPwadmin = data.dmPwadmin;
                 }
             } );
     }
@@ -195,13 +194,12 @@ export class SupplierMasterComponent extends SupplierMasterCommonController impl
     }
 
     deleteSegment() {
-        let params = {
+        let params: BaseSupplierRequestDTO = {
             "supplierNumber": this.domain.currentSupplier.supplier,
             "businessUnit":   this.domain.currentSupplier.businessUnit
         };
-        this.dataService.deleteSmRecord(params).then(data => {
+        this.supplierMasterService.deleteSmRecord(params).subscribe(data => {
             $log.info('Received: ', data);
-            data = data.data;
             if (data.message) {
                 this.domain.dispatchEvent("SET_WARNING_MESS", data.message);
                 showModal('#warningMess');
@@ -225,9 +223,6 @@ export class SupplierMasterComponent extends SupplierMasterCommonController impl
             }
         });
     }
-
-
-
 
     isAuditHistoryDisabled() {
         const supplier = this.domain.getCurrentSupplier();

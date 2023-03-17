@@ -2428,6 +2428,12 @@ import { RskSubscriptionSaveUpdateResponseDTO } from './dto/rskSubscriptionSaveU
 import { RskSubscriptionDeleteRequestDTO } from './dto/rskSubscriptionDeleteRequestDTO.model';
 import { RskListResponseDTO } from './dto/rskListResponseDTO.model';
 import { SupplierListResponseDTO } from './dto/supplierListResponseDTO.model';
+import { SrCategoryRequestDTO } from './dto/srCategoryRequestDTO.model';
+import { SrCategoryResponseDTO } from './dto/srCategoryResponseDTO.model';
+import { SupplierSiteCodeRequestDTO } from './dto/supplierSiteCodeRequestDTO.model';
+import { SupplierSiteCodeListDTO } from './dto/supplierSiteCodeListDTO.model';
+import { BaseSupplierRequestDTO } from './dto/baseSupplierRequestDTO.model';
+import { SmCreateOrUpdateResponseDTO } from './dto/smCreateOrUpdateResponseDTO.model';
 
 
 const HTTP = new WeakMap();
@@ -10462,8 +10468,24 @@ export class AngularDataService {
         return this.doPut<FmeSaveMemoResponseDTO>('fme/saveMemo', params);
     }
 
-    getSupplierListData(params) {
+    getSupplierListData(params: QueryRequestDTO) {
         return this.doPut<SupplierListResponseDTO>('supplierMaster/getSupplierList', params);
+    }
+
+    getSrSetup(params: SrCategoryRequestDTO) {
+        return this.doPut<SrCategoryResponseDTO>('configuration/suppliercategory/byName', params);
+    }
+
+    getSupplierSites(request: SupplierSiteCodeRequestDTO) {
+        return this.doPut<SupplierSiteCodeListDTO>('sm/getSupplierSites', request);
+    }
+
+    reactivateSupplier(params: BaseSupplierRequestDTO) {
+        return this.doPut<SmCreateOrUpdateResponseDTO>('sm/reactivateSupplier', params);
+    }
+
+    deleteSmRecord(params: BaseSupplierRequestDTO) {
+        return this.doPut<SmCreateOrUpdateResponseDTO>('sm/supplier/delete', params);
     }
 
 }
