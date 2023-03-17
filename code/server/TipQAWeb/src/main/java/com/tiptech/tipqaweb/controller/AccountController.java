@@ -12,6 +12,7 @@ import com.tiptech.tipqadatamodel.dto.MenuItemDTO;
 import com.tiptech.tipqadatamodel.dto.SaveLoginIdSecurityGroupListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.SaveLoginIdSecurityGroupRequest;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
+import com.tiptech.tipqadatamodel.util.StringHelper;
 import com.tiptech.tipqaservices.domain.AcIdAssociationAuditResponseDTO;
 import com.tiptech.tipqaservices.dto.AcIdCountryCodeRelAuditResponseDTO;
 import com.tiptech.tipqaservices.dto.AcIdsAuditResponseDTO;
@@ -78,7 +79,10 @@ public class AccountController {
 
         Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
         try {
-            response = accessControlService.getLoginIdQueryResult(request);
+            String[] menuAccessMapValues = {"ACfrmLoginIdSetup318", "IPfrmIpInspect4", "RIfrmRIInspect2", "SFEfrmSfeProcess822"};
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                response = accessControlService.getLoginIdQueryResult(request);
+            }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
             response = new LoginIdQueryResponseDTO();
@@ -95,7 +99,10 @@ public class AccountController {
 
         Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
         try {
-            response = accessControlService.getLoginIdSupplierAccess(request);
+            if (StringHelper.doesUserHaveAccess(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS,
+                    (menuAccessMap != null && menuAccessMap.containsKey("ACtsSupplierAccess319")) ? menuAccessMap.get("ACtsSupplierAccess319").getAccessType() : null)) {
+                response = accessControlService.getLoginIdSupplierAccess(request);
+            }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
             response = new LoginIdSupplierAccessResponseDTO();
@@ -112,7 +119,10 @@ public class AccountController {
 
         Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
         try {
-            response = accessControlService.saveOrUpdateLoginIdSupplierAccess(request);
+            if (StringHelper.doesUserHaveAccess(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS,
+                    (menuAccessMap != null && menuAccessMap.containsKey("ACtsSupplierAccess319")) ? menuAccessMap.get("ACtsSupplierAccess319").getAccessType() : null)) {
+                response = accessControlService.saveOrUpdateLoginIdSupplierAccess(request);
+            }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
             response = new SaveOrUpdateLoginIdSupplierAccessResponseDTO();
@@ -130,7 +140,10 @@ public class AccountController {
 
         Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
         try {
-            accessControlService.deleteLoginIdSupplierAccess(request);
+            if (StringHelper.doesUserHaveAccess(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS,
+                    (menuAccessMap != null && menuAccessMap.containsKey("ACtsSupplierAccess319")) ? menuAccessMap.get("ACtsSupplierAccess319").getAccessType() : null)) {
+                accessControlService.deleteLoginIdSupplierAccess(request);
+            }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
             response = new DeleteLoginIdSupplierAccessResponseDTO();
@@ -147,7 +160,10 @@ public class AccountController {
 
         Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
         try {
-            response = accessControlService.getLoginIdSupplierAccessHistory(request);
+            if (StringHelper.doesUserHaveAccess(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS,
+                    (menuAccessMap != null && menuAccessMap.containsKey("ACtsSupplierAccess319")) ? menuAccessMap.get("ACtsSupplierAccess319").getAccessType() : null)) {
+                response = accessControlService.getLoginIdSupplierAccessHistory(request);
+            }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
             response = new LoginIdSupplierAccessHistoryResponseDTO();
@@ -165,7 +181,10 @@ public class AccountController {
 
         Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
         try {
-            response = accessControlService.getLoginIdSupplierAccessAllBusinessUnits(request);
+            if (StringHelper.doesUserHaveAccess(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS,
+                    (menuAccessMap != null && menuAccessMap.containsKey("ACtsSupplierAccess319")) ? menuAccessMap.get("ACtsSupplierAccess319").getAccessType() : null)) {
+                response = accessControlService.getLoginIdSupplierAccessAllBusinessUnits(request);
+            }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
             response = new LoginIdSupplierAccessAllBusinessUnitsResponseDTO();
@@ -183,7 +202,10 @@ public class AccountController {
 
         Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
         try {
-            accessControlService.setDefaultLoginIdSupplierAccess(request);
+            if (StringHelper.doesUserHaveAccess(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS,
+                    (menuAccessMap != null && menuAccessMap.containsKey("ACtsSupplierAccess319")) ? menuAccessMap.get("ACtsSupplierAccess319").getAccessType() : null)) {
+                accessControlService.setDefaultLoginIdSupplierAccess(request);
+            }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
             response = new BaseDTO();
@@ -200,7 +222,10 @@ public class AccountController {
 
         Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
         try {
-            accessControlService.massUpdateAcIdsBum(request);
+            if (StringHelper.doesUserHaveAccess(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS,
+                    (menuAccessMap != null && menuAccessMap.containsKey("ACfrmLoginIdSetup318")) ? menuAccessMap.get("ACfrmLoginIdSetup318").getAccessType() : null)) {
+                accessControlService.massUpdateAcIdsBum(request);
+            }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
             response = new BaseDTO();
@@ -217,7 +242,10 @@ public class AccountController {
 
         Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
         try {
-            response = accessControlService.getLoginIdSecurityGroupListAllBusinessUnitsData(request);
+            if (StringHelper.doesUserHaveAccess(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS,
+                    (menuAccessMap != null && menuAccessMap.containsKey("ACtsSecurityGroups319")) ? menuAccessMap.get("ACtsSecurityGroups319").getAccessType() : null)) {
+                response = accessControlService.getLoginIdSecurityGroupListAllBusinessUnitsData(request);
+            }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
             response = new SecurityGroupAllBusinessUnitResponseDTO();
@@ -234,7 +262,11 @@ public class AccountController {
 
         Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
         try {
-            response = accessControlService.getLoginIdSecurityGroupListAuditTrailData(request);
+            // DMfrmDmProcess646 Access Control String not currently in use but coded in iframe, including in case developer uses function in future.
+            String[] menuAccessMapValues = { "ACtsSecurityGroups319", "DMfrmDmProcess646" };
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                response = accessControlService.getLoginIdSecurityGroupListAuditTrailData(request);
+            }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
             response = new SecurityGroupAuditTrailResponseDTO();
@@ -251,7 +283,11 @@ public class AccountController {
 
         Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
         try {
-            response = accessControlService.getLoginIdSecurityGroupListData(request);
+            // TODO TWJ-9437 - ACfrmLoginIdSetup318 -> loginId.controller.js - more than likely the Access Control String check userCanEditPage(...)
+            String[] menuAccessMapValues = { "ACfrmLoginIdSetup318", "ACtsSecurityGroups319" };
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                response = accessControlService.getLoginIdSecurityGroupListData(request);
+            }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
             response = new LoginIdSecurityGroupListResponseDTO();
@@ -268,7 +304,10 @@ public class AccountController {
 
         Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
         try {
-            response = accessControlService.saveLoginIdSecurityGroupListData(request);
+            if (StringHelper.doesUserHaveAccess(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS,
+                    (menuAccessMap != null && menuAccessMap.containsKey("ACtsSecurityGroups319")) ? menuAccessMap.get("ACtsSecurityGroups319").getAccessType() : null)) {
+                response = accessControlService.saveLoginIdSecurityGroupListData(request);
+            }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
             response = new SaveLoginIdSecurityGroupListResponseDTO();
@@ -285,7 +324,10 @@ public class AccountController {
 
         Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
         try {
-            response = accessControlService.getLoginIdExportLicenseList(request);
+            if (StringHelper.doesUserHaveAccess(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS,
+                    (menuAccessMap != null && menuAccessMap.containsKey("ACtsExportLicense319")) ? menuAccessMap.get("ACtsExportLicense319").getAccessType() : null)) {
+                response = accessControlService.getLoginIdExportLicenseList(request);
+            }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
             response = new LoginIdExportLicenseResponseDTO();
@@ -301,6 +343,7 @@ public class AccountController {
 
         Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
         try {
+            // TODO TWJ-9437 - Many Access Control Strings that appear to affect this endpoint. Unsure of which to choose.
             response = accessControlService.getLoginIdData(request);
         } catch(Exception e) {
             logger.error(e.getMessage(), e);
@@ -317,6 +360,7 @@ public class AccountController {
 
         Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
         try {
+            // TODO TWJ-9437 - Many Access Control Strings that appear to affect this endpoint. Unsure of which to choose.
             response = accessControlService.saveOrUpdateLoginId(request);
         } catch(Exception e) {
             logger.error(e.getMessage(), e);
@@ -333,6 +377,7 @@ public class AccountController {
 
         Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
         try {
+            // TODO TWJ-9437 - Many Access Control Strings that appear to affect this endpoint. Unsure of which to choose.
             response = accessControlService.activateOrDeleteLoginId(request);
         } catch(Exception e) {
             logger.error(e.getMessage(), e);
@@ -349,6 +394,7 @@ public class AccountController {
 
         Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
         try {
+            // TODO TWJ-9437 - Many Access Control Strings that appear to affect this endpoint. Unsure of which to choose.
             response = accessControlService.clearFailedLoginCount(request);
         } catch(Exception e) {
             logger.error(e.getMessage(), e);
@@ -366,6 +412,7 @@ public class AccountController {
 
         Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
         try {
+            // TODO TWJ-9437 - Many Access Control Strings that appear to affect this endpoint. Unsure of which to choose.
             response = accessControlService.getLoginIdCountryCodeAuditTrail(request);
         } catch(Exception e) {
             logger.error(e.getMessage(), e);
@@ -382,6 +429,7 @@ public class AccountController {
 
         Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
         try {
+            // TODO TWJ-9437 - Many Access Control Strings that appear to affect this endpoint. Unsure of which to choose.
             response = accessControlService.getLoginIdAuditTrail(request);
         } catch(Exception e) {
             logger.error(e.getMessage(), e);
@@ -398,7 +446,10 @@ public class AccountController {
 
         Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
         try {
-            response = accessControlService.getCurrentBusinessUnitAuditTrail(request);
+            if (StringHelper.doesUserHaveAccess(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS,
+                    (menuAccessMap != null && menuAccessMap.containsKey("ACtsAccessControlPrivileges319")) ? menuAccessMap.get("ACtsAccessControlPrivileges319").getAccessType() : null)) {
+                response = accessControlService.getCurrentBusinessUnitAuditTrail(request);
+            }
         } catch(Exception e) {
             logger.error(e.getMessage(), e);
             response = new AcIdsBumAuditResponseDTO();
@@ -414,7 +465,10 @@ public class AccountController {
 
         Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
         try {
-            response = accessControlService.getLoginIdProjectAccess(request);
+            if (StringHelper.doesUserHaveAccess(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS,
+                    (menuAccessMap != null && menuAccessMap.containsKey("ACtsProjAccess319")) ? menuAccessMap.get("ACtsProjAccess319").getAccessType() : null)) {
+                response = accessControlService.getLoginIdProjectAccess(request);
+            }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
             response = new LoginIdProjectAccessResponseDTO();
@@ -434,7 +488,10 @@ public class AccountController {
 
         Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
         try {
-            response = accessControlService.getLoginIdProjectAccessHistory(request);
+            if (StringHelper.doesUserHaveAccess(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS,
+                    (menuAccessMap != null && menuAccessMap.containsKey("ACtsProjAccess319")) ? menuAccessMap.get("ACtsProjAccess319").getAccessType() : null)) {
+                response = accessControlService.getLoginIdProjectAccessHistory(request);
+            }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
             response = new LoginIdProjectAccessHistoryResponseDTO();
@@ -452,7 +509,10 @@ public class AccountController {
 
         Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
         try {
-            response = accessControlService.getLoginIdProjectAccessAllBusinessUnits(request);
+            if (StringHelper.doesUserHaveAccess(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS,
+                    (menuAccessMap != null && menuAccessMap.containsKey("ACtsProjAccess319")) ? menuAccessMap.get("ACtsProjAccess319").getAccessType() : null)) {
+                response = accessControlService.getLoginIdProjectAccessAllBusinessUnits(request);
+            }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
             response = new LoginIdProjectAccessAllBusinessUnitsResponseDTO();
@@ -470,7 +530,10 @@ public class AccountController {
 
         Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
         try {
-            accessControlService.deleteLoginIdProjectAccess(request);
+            if (StringHelper.doesUserHaveAccess(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS,
+                    (menuAccessMap != null && menuAccessMap.containsKey("ACtsProjAccess319")) ? menuAccessMap.get("ACtsProjAccess319").getAccessType() : null)) {
+                accessControlService.deleteLoginIdProjectAccess(request);
+            }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
             response = new DeleteLoginIdSupplierAccessResponseDTO();
@@ -486,7 +549,11 @@ public class AccountController {
 
         Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
         try {
-            accessControlService.saveLoginIdProjectAccess(request);
+            // ACtsProjAccess319
+            if (StringHelper.doesUserHaveAccess(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS,
+                    (menuAccessMap != null && menuAccessMap.containsKey("ACtsProjAccess319")) ? menuAccessMap.get("ACtsProjAccess319").getAccessType() : null)) {
+                accessControlService.saveLoginIdProjectAccess(request);
+            }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
             response = new SaveOrUpdateLoginIdSupplierAccessResponseDTO();
@@ -502,7 +569,10 @@ public class AccountController {
 
         Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
         try {
-            response = accessControlService.getAllBusinessUnits(request);
+            if (StringHelper.doesUserHaveAccess(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS,
+                    (menuAccessMap != null && menuAccessMap.containsKey("ACtsAccessControlPrivileges319")) ? menuAccessMap.get("ACtsAccessControlPrivileges319").getAccessType() : null)) {
+                response = accessControlService.getAllBusinessUnits(request);
+            }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
             response = new AllBusinessUnitResponseDTO();
@@ -519,6 +589,7 @@ public class AccountController {
 
         Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
         try {
+            // TODO TWJ-9437 - Many Access Control Strings that appear to affect this endpoint. Unsure of which to choose.
             response = accessControlService.getLoginIdAssociationAuditTrail(request);
         } catch(Exception e) {
             logger.error(e.getMessage(), e);
@@ -534,8 +605,11 @@ public class AccountController {
 
         Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
         try {
-            if (request != null && request.validate()) {
-                accessControlService.saveLoginIdProgramCodeAccess(request);
+            if (StringHelper.doesUserHaveAccess(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS,
+                    (menuAccessMap != null && menuAccessMap.containsKey("ACtsProgAccess319")) ? menuAccessMap.get("ACtsProgAccess319").getAccessType() : null)) {
+                if (request != null && request.validate()) {
+                    accessControlService.saveLoginIdProgramCodeAccess(request);
+                }
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
@@ -554,8 +628,11 @@ public class AccountController {
 
         Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
         try {
-            if (request != null && request.validate()) {
-                response = accessControlService.getLoginIdProgramCodeAccessAllBusinessUnits(request);
+            if (StringHelper.doesUserHaveAccess(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS,
+                    (menuAccessMap != null && menuAccessMap.containsKey("ACtsProgAccess319")) ? menuAccessMap.get("ACtsProgAccess319").getAccessType() : null)) {
+                if (request != null && request.validate()) {
+                    response = accessControlService.getLoginIdProgramCodeAccessAllBusinessUnits(request);
+                }
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
@@ -573,8 +650,11 @@ public class AccountController {
 
         Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
         try {
-            if (request != null && request.validate()) {
-                response = accessControlService.getLoginIdProgramCodeAccessHistory(request);
+            if (StringHelper.doesUserHaveAccess(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS,
+                    (menuAccessMap != null && menuAccessMap.containsKey("ACtsProgAccess319")) ? menuAccessMap.get("ACtsProgAccess319").getAccessType() : null)) {
+                if (request != null && request.validate()) {
+                    response = accessControlService.getLoginIdProgramCodeAccessHistory(request);
+                }
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
@@ -591,8 +671,11 @@ public class AccountController {
 
         Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
         try {
-            if (request != null && request.validate()) {
-                response = accessControlService.getLoginIdProgramCodeAccess(request);
+            if (StringHelper.doesUserHaveAccess(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS,
+                    (menuAccessMap != null && menuAccessMap.containsKey("ACtsProgAccess319")) ? menuAccessMap.get("ACtsProgAccess319").getAccessType() : null)) {
+                if (request != null && request.validate()) {
+                    response = accessControlService.getLoginIdProgramCodeAccess(request);
+                }
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
@@ -610,6 +693,7 @@ public class AccountController {
 
         Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
         try {
+            // TODO TWJ-9437 - No Access Control String.
             if (request != null && request.validate()) {
                 response = accessControlService.getSupervisedLoginIdList(request);
             }
