@@ -154,6 +154,7 @@ export class TraceableResult extends RIResultController implements OnInit, OnDes
         this.initializeFaiCompleteGrid = this.initializeFaiCompleteGridLocal.bind(this);
         this.getSelectedMrbSerials = this.getSelectedMrbSerialsLocal.bind(this);
         this.initUISortingOptions = this.initUISortingOptionsLocal.bind(this);
+        this.setRIResultScreenViewOnly = this.setScreenViewOnly.bind(this);
         this.riFirstArticle = {};
         this.criticalView = [];
         this.quantityView = [];
