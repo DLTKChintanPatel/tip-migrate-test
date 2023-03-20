@@ -34,11 +34,11 @@ export class BusinessUnitAutoSamplingComponent extends BaseComponentController i
 
         super.onInit();
         this.onConstructor();
-        this.subscribeToEventQueueService(this.domain, 'UPDATE_LANG',  () => {
+        this.subscribeToEventQueueService(this.businessSetupDomain, 'UPDATE_LANG',  () => {
             this.vari = this.dataService.returnLanguage();
         });
       
-        this.subscribeToEventQueueService(this.domain,"RECORD_CHANGED", () => {
+        this.subscribeToEventQueueService(this.businessSetupDomain,"RECORD_CHANGED", () => {
             this.domain.clear();
             this.initializeComponent();
         } )

@@ -128,6 +128,8 @@ import { CheckOutTransactionModule } from "./gageAndTool/process/transactions/ch
 import { RskTypeModule } from "./riskManagement/rskAdministration/rskModuleSetup/rskType/rskType.module";
 import { SerialAssignModule } from "./serialAssign/serialAssign.module";
 import { FaiModule } from "./fai/fai.module";
+import { ConfigurationInterfaceModule } from "./configurationInterface/configurationInterface.module";
+import { IpLotCertificationLetterModule } from "./ipInspect/ipReport/ipLotCertificationLetter/ipLotCertificationLetter.module";
 import { DefaultCalibrationModule } from "./codeMaintenance/defaultCalibration/defaultCalibration.module";
 
 @NgModule({
@@ -264,7 +266,9 @@ CharManagementModule,
     GtTypeModule,
     RiMaintenanceModule,
     CheckOutTransactionModule,
-    SerialAssignModule,
+ SerialAssignModule,
+    ConfigurationInterfaceModule,
+    IpLotCertificationLetterModule
     DefaultCalibrationModule,
   ],
   entryComponents: []

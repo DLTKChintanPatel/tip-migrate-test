@@ -3,7 +3,7 @@
     <div class="row">
         <div class="col-md-3 col-sm-3" style="padding-top: 20px">
             <div class="equal-margin">
-                <input type="checkbox" [(ngModel)]="enableCustomDataCapture"  (change)="dataModified()" attr.title="{{vari[0].ENABLE_CUSTOM_DATA_CAPTURE_OPERATION}}" [disabled]="screenIsViewOnly || domain.currentSelectedOperationRecord.launchExternalType != 'N'" (change)="dataModified()"/> <label> {{vari[0].ENABLE_CUSTOM_DATA_CAPTURE_OPERATION}}</label>
+                <input type="checkbox" [(ngModel)]="enableCustomDataCapture"  (ngModelChange)="dataModified()" attr.title="{{vari[0].ENABLE_CUSTOM_DATA_CAPTURE_OPERATION}}" [disabled]="screenIsViewOnly || domain.currentSelectedOperationRecord.launchExternalType != 'N'" /> <label> {{vari[0].ENABLE_CUSTOM_DATA_CAPTURE_OPERATION}}</label>
             </div>
         </div>   
         <div class="col-md-4 col-sm-4">
@@ -53,12 +53,12 @@
         <hr style="margin-top: 0px;"/>
         
         <tip-ui-sortable  className="row tipitem margin-betn-divs" [options]="sortableOptionsCustomDataCaptureView" [(list)]="customDataCaptureView" *ngIf="customDataCaptureView?.length > 0">
-            <div [ngClass]="{'form-group col-xs-12 col-sm-6 col-md-4': element.width == null && element.isVisible && element.elementType != 'customDataCalculation','form-group {{element.width}}': element.width != null && element.isVisible, 'col-xs-12 col-sm-12 col-md-12' : element.elementType === 'customDataCalculation','unsortable': (element.elementType == 'timeLapseEvent') || screenIsViewOnly}" [hidden]="!element.isVisible" *ngFor="let element of customDataCaptureView;">
+            <div  *ngFor="let element of customDataCaptureView" [ngClass]="{'form-group col-xs-12 col-sm-6 col-md-4': element.width == null && element.isVisible && element.elementType != 'customDataCalculation','form-group {{element.width}}': element.width != null && element.isVisible, 'col-xs-12 col-sm-12 col-md-12' : element.elementType === 'customDataCalculation','unsortable': (element.elementType == 'timeLapseEvent') || screenIsViewOnly}" [hidden]="!element.isVisible" class="tip-ui-sortable-item">
                 <div class="row">
                     <div class="col-sm-12">
-                        <div *ngIf="element.elementType != 'recordAsset' || element.assetInputType == 'undefined'">
+                        <div *ngIf="element.elementType != 'recordAsset'">
                             
-                            <input type="checkbox" [disabled]="(element.elementType == 'sectionHeader' && !element.isRequired) || screenIsViewOnly" [(ngModel)]="element.isRequired" (change)="dataModified();"/>
+                            <input type="checkbox" [disabled]="(element.elementType == 'sectionHeader' && !element.isRequired) || screenIsViewOnly" [(ngModel)]="element.isRequired" (ngModelChange)="dataModified();"/>
                             <label>{{vari[0].REQUIRED}}</label>
                         </div>
                         <span class="form-control-feedback glyphicon glyphicon-remove" [hidden]="screenIsViewOnly" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" (click)="deleteElement(element)"></span>
@@ -66,7 +66,6 @@
                 </div>
                 <div>
                     <div class="col-sm-12 tipqaui-dotted-border">
-                        {{element.elementType}}
                         <tip-qa-ui [element]="element" [lang]="vari[0]"></tip-qa-ui>
                         
                         <div class="equal-margin" *ngIf="element.elementType == 'timeLapseEvent'">
@@ -200,7 +199,7 @@
         </tip-ui-sortable>
 
         <label class="wrap-lablel" style="font-size: large;" attr.title="{{vari[0].PIECE_LEVEL_DATA}}">{{vari[0].PIECE_LEVEL_DATA}}</label>
-        <input type="checkbox" [(ngModel)]="operationRecord.allowEditPieceLevelData" style="margin-left: 100px;"  (change)="dataModified()" attr.title="{{vari[0].ALLOW_USER_TO_ADD_DELETE_PIECE_LEVEL_DATA_ROW}}" [disabled]="screenIsViewOnly || domain.currentSelectedOperationRecord.allowGroupOpCompletion === 'T' || enableCustomDataCapture != true || disableEditPieceLevelData == true" (change)="dataModified()"/>
+        <input type="checkbox" [(ngModel)]="operationRecord.allowEditPieceLevelData" style="margin-left: 100px;"  (ngModelChange)="dataModified()" attr.title="{{vari[0].ALLOW_USER_TO_ADD_DELETE_PIECE_LEVEL_DATA_ROW}}" [disabled]="screenIsViewOnly || domain.currentSelectedOperationRecord.allowGroupOpCompletion === 'T' || enableCustomDataCapture != true || disableEditPieceLevelData == true" />
         <label> {{vari[0].ALLOW_USER_TO_ADD_DELETE_PIECE_LEVEL_DATA_ROW}}</label>
         <hr style="margin-top: 0px;"/>
         <div [hidden]="!viewPieceGrid">
@@ -322,7 +321,7 @@
     <div class="modal-dialog" role="document" style="margin-top: 160px;">
         <div class="modal-content">
             <div class="modal-body" >
-                <input type="checkbox" [disabled]="screenIsViewOnly" [(ngModel)]="clickedElement.isRequired" (change)="dataModified()"/> {{vari[0].REQUIRED}}
+                <input type="checkbox" [disabled]="screenIsViewOnly" [(ngModel)]="clickedElement.isRequired" (ngModelChange)="dataModified()"/> {{vari[0].REQUIRED}}
             </div>
             <div class="modal-footer">
                 <button type="button" class="btn btn-primary" data-dismiss="modal" attr.title="{{vari[0].OK}}"><div class="fixed-length" style="width: 30px;">{{vari[0].OK}}</div></button>
@@ -427,7 +426,7 @@
 
 
 <!-- Operation update form -->
-<tip-operation-update-form lang='vari[0]'></tip-operation-update-form>
+<tip-operation-update-form [lang]='vari[0]'></tip-operation-update-form>
 
 <!-- Data segment find form -->
 <tip-data-segment-find-form [lang]='vari[0]' (onOkClicked)="dataSegmentFindFormGridClickOK($event)"></tip-data-segment-find-form>
