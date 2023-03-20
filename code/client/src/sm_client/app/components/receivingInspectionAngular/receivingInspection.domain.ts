@@ -202,6 +202,8 @@ export class ReceivingInspectionDomain extends EventQueueService<ReceivingInspec
         this.RIIdentDeliveryDateDetailListData = [];
         this.riIdentRec = {};
         this.modifiedRiIdentRec = {};
+        this.riIdentRec.riRecord = {};
+        this.modifiedRiIdentRec.riRecord = {};
         this.isIdentificationTabEdited = false;
         this.isResultsTabEdited = false;
         this.drawRedBorderRiIdent = {};

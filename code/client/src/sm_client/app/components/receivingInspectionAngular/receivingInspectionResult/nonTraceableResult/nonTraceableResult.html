@@ -21,19 +21,21 @@
                                 </div>
                             </div>
                         </div> -->
-                        <tip-ui-sortable
-                            connectWith="#RINonTraceableResultParentId .tipitem"
-                            className="row tipitem margin-betn-divs"
-                            [(list)]="inspectedQuantityView"
-                            [options]="sortableOptionsInspQualityView">
-                            <div *ngFor="let element of inspectedQuantityView"
-                                    class="tip-ui-sortable-item"
-                                    [ngClass]="{'col-xs-12 col-sm-6 col-md-4 col-lg-4': element.width == null && element.isVisible}"
-                                    >
-                                <tip-qa-ui [lang]="vari[0]" [element]="element" *ngIf="element.isVisible && element.dataSource"></tip-qa-ui>
-                            </div>
-                            <div style="clear: both;"></div>
-                        </tip-ui-sortable>
+                        <div class="col-xs-12 col-md-12" style="padding-top:10px">
+                            <tip-ui-sortable
+                                connectWith="#RINonTraceableResultParentId .tipitem"
+                                className="row tipitem margin-betn-divs"
+                                [(list)]="inspectedQuantityView"
+                                [options]="sortableOptionsInspQualityView">
+                                <div *ngFor="let element of inspectedQuantityView"
+                                        class="tip-ui-sortable-item"
+                                        [ngClass]="{'col-xs-4': element.isVisible}"
+                                        >
+                                    <tip-qa-ui [lang]="vari[0]" [element]="element" *ngIf="element.isVisible && element.dataSource"></tip-qa-ui>
+                                </div>
+                                <div style="clear: both;"></div>
+                            </tip-ui-sortable>
+                        </div>
                     </div>
                     
 
@@ -45,20 +47,21 @@
                                 </div>
                             </div>
                         </div> -->
-
-                        <tip-ui-sortable
-                            connectWith="#RINonTraceableResultParentId .tipitem"
-                            className="row tipitem margin-betn-divs"
-                            [(list)]="quantityView"
-                            [options]="sortableOptionsQualityView">
-                            <div *ngFor="let element of quantityView"
-                                    class="tip-ui-sortable-item"
-                                    [ngClass]="{'col-xs-12 col-sm-6 col-md-4 col-lg-4': element.width == null && element.isVisible}"
-                                    >
-                                <tip-qa-ui [lang]="vari[0]" [element]="element" *ngIf="element.isVisible && element.dataSource"></tip-qa-ui>
-                            </div>
-                            <div style="clear: both;"></div>
-                        </tip-ui-sortable>
+                        <div class="col-xs-12 col-md-12" style="padding-top:10px">
+                            <tip-ui-sortable
+                                connectWith="#RINonTraceableResultParentId .tipitem"
+                                className="row tipitem margin-betn-divs"
+                                [(list)]="quantityView"
+                                [options]="sortableOptionsQualityView">
+                                <div *ngFor="let element of quantityView"
+                                        class="tip-ui-sortable-item"
+                                        [ngClass]="{'col-xs-4': element.isVisible}"
+                                        >
+                                    <tip-qa-ui [lang]="vari[0]" [element]="element" *ngIf="element.isVisible && element.dataSource"></tip-qa-ui>
+                                </div>
+                                <div style="clear: both;"></div>
+                            </tip-ui-sortable>
+                        </div>
                     </div>
 
                     <div style="margin-top:5px; margin-bottom:5px;">
@@ -120,19 +123,21 @@
                             </div>
                         </div>
                     </div> -->
+                <div class="col-xs-12 col-md-12" style="padding-top:10px">
                     <tip-ui-sortable
-                            connectWith="#RINonTraceableResultParentId .tipitem"
-                            className="row tipitem margin-betn-divs"
-                            [(list)]="criticalView"
-                            [options]="sortableOptionsCriticalView">
-                            <div *ngFor="let element of criticalView"
-                                    class="tip-ui-sortable-item"
-                                    [ngClass]="{'col-xs-12 col-sm-6 col-md-4 col-lg-4': element.width == null && element.isVisible}"
-                                    >
-                                <tip-qa-ui [lang]="vari[0]" [element]="element" *ngIf="element.isVisible && element.dataSource"></tip-qa-ui>
-                            </div>
-                            <div style="clear: both;"></div>
-                        </tip-ui-sortable>
+                        connectWith="#RINonTraceableResultParentId .tipitem"
+                        className="row tipitem margin-betn-divs"
+                        [(list)]="criticalView"
+                        [options]="sortableOptionsCriticalView">
+                        <div *ngFor="let element of criticalView"
+                                class="tip-ui-sortable-item"
+                                [ngClass]="{'col-xs-6': element.isVisible}"
+                                >
+                            <tip-qa-ui [lang]="vari[0]" [element]="element" *ngIf="element.isVisible && element.dataSource"></tip-qa-ui>
+                        </div>
+                        <div style="clear: both;"></div>
+                    </tip-ui-sortable>
+                </div>
             </div>
             <div class="row">
                     <div class="col-sm-12">
@@ -693,7 +698,7 @@
 <!-- <tiplocationfindform lang="vari[0]" pagescope="vm"></tiplocationfindform> -->
 <!-- <tipoperationfindform lang="vari[0]" pagescope="vm" ></tipoperationfindform> -->
 <!--  -->
-<tip-operation-find-form [lang]="vari[0]" [lookupParams]="opFindParams"></tip-operation-find-form>
+<tip-operation-find-form [lang]="vari[0]" [lookupParams]="opFindParams" *ngIf="operationFindForm.componentLoaded"></tip-operation-find-form>
 <tip-info-drill-down *ngIf="findFormLoaded.tipinfodrilldownform" [lang]="vari[0]">
 </tip-info-drill-down>
 <tip-login-id-find-form [lang]="vari[0]" *ngIf="findFormLoaded.loginId" (onOkClicked)="loginIdFindFormGridClickOK($event)" >

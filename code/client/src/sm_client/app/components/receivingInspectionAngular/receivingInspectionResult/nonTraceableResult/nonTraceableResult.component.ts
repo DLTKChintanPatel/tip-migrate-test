@@ -134,6 +134,7 @@ export class NonTraceableResult extends RIResultController implements OnInit, On
     }
 
     ngOnInit(): void {
+        super.ngOnInit();
         this.previousState = this.tipSharedService.stateInfoService.getPreviousState();
         this.canCreateConfig = false;
         this.RINonTraceableResultGridContainer = this.enums.RI_NON_TRACEABLE_RESULT_LIST_GRID_CONTAINER;
@@ -141,6 +142,12 @@ export class NonTraceableResult extends RIResultController implements OnInit, On
         let self = this;
         this.selectBOMPartRevContainer = this.enums.SELECT_BOM_PART_REVISION_CONTAINER;
         
+        if (!this.domain.modifiedRiIdentRec) {
+            this.domain.modifiedRiIdentRec = {};
+        }
+        if (!this.domain.modifiedRiIdentRec.riRecord) {
+            this.domain.modifiedRiIdentRec.riRecord = {};
+        }
 
         //
         this.loadGridData = this.loadNonTraceableResultGridData.bind(this);
@@ -161,8 +168,10 @@ export class NonTraceableResult extends RIResultController implements OnInit, On
             this.isFromRiUIConfig = true;
             this.domain.clear();
             this.domain.setRiSetup(this.riParametersDomain.currentSelectedRevision);
-            this.setLanguageFromUiConfiguration();
+            // this.setLanguageFromUiConfiguration();
         }
+
+        this.findFormLoaded = {};
         
         this.subscribeToEventQueueService(this.domain, 'RI_SETUP_LOADED', (saved) => {
             self.domain.setRiSetup(self.riParametersDomain.currentSelectedRevision);
@@ -198,8 +207,8 @@ export class NonTraceableResult extends RIResultController implements OnInit, On
         this.failedCriteriaListGridHelper = new GridHelper(this.dataService, this.failedCriteriaListGridContainer, 
             this.failedCriteriaGenericName, this.failedCriteriaListGrid.getGridInstance());
         
-            if (this.uiRouter.globals.params && this.uiRouter.globals.params.ncsn > 0 
-            && this.tipSharedService.stateInfoService.getPreviousState().includes("app.nonconformance")) {
+        if (this.uiRouter.globals.params && this.uiRouter.globals.params.ncsn > 0 
+        && this.tipSharedService.stateInfoService.getPreviousState().includes("app.nonconformance")) {
             this.initializeRiIdentificationFields().then(() => {
                 this.loadNonTraceableResultGridData();
                 this.loadData();
@@ -215,6 +224,13 @@ export class NonTraceableResult extends RIResultController implements OnInit, On
     
         //
         this.RiResultControllerFunctionalities();
+
+        if (this.tipSharedService.stateInfoService.getCurrentState().includes('uiconfiguration')) {
+            // this.isFromRiUIConfig = true;
+            // this.domain.clear();
+            // this.domain.setRiSetup(this.riParametersDomain.currentSelectedRevision);
+            this.setLanguageFromUiConfiguration();
+        }
     }
 
     ngOnDestroy(): void {

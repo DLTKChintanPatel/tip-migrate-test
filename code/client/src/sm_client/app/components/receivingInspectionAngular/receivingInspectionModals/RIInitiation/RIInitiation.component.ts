@@ -41,7 +41,7 @@ export class RIInitiation extends  ReceivingInspectionCommonController implement
     headerList:any;
     inspectionTypeList: any;
     savedManufacturer:any;
-    inspectionParams: any;
+    inspectionParams: any = {};
     okOrCancelClickedInInitiationModal: boolean;
     sortableOptionsCriticalView: TipUiSortableOptions;
     criticalView: TipQaUiElement[];
