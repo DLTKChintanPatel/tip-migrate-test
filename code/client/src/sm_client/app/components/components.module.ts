@@ -268,7 +268,7 @@ CharManagementModule,
     CheckOutTransactionModule,
  SerialAssignModule,
     ConfigurationInterfaceModule,
-    IpLotCertificationLetterModule
+    IpLotCertificationLetterModule,
     DefaultCalibrationModule,
   ],
   entryComponents: []
