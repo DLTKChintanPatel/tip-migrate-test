@@ -204,7 +204,14 @@ public class AccessController {
 //        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
         try {
             /**
-             * TODO TWJ-9437 - Access control string present for most uses, some have no access control string
+             * TODO TWJ-9437 - Identified following Access Control Strings
+             * ACfrmAcAccessSetup318
+             * SFEfrmSfeProcess822
+             * TCMfrmInventoryMaster998
+             * TCMfrmViewAllocations998
+             *
+             * usage in components.controller.js has no access control string
+             * usage in masterDataModule.controller.js has no access control string
              */
 //            if(StringHelper.doesUserHaveAccess(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS,
 //                    (menuAccessMap != null && menuAccessMap.containsKey("")) ? menuAccessMap.get("").getAccessType() : null)) {
@@ -588,7 +595,9 @@ public class AccessController {
         Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
         try {
             /**
-             * TODO TWJ-9437 - no access control string in iframe controller.
+             * TODO TWJ-9437
+             *
+             * usage in masterDataModule.controller.js has no access control string
              */
 //            if(StringHelper.doesUserHaveAccess(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS,
 //                    (menuAccessMap != null && menuAccessMap.containsKey("")) ? menuAccessMap.get("").getAccessType() : null)) { }
@@ -630,10 +639,13 @@ public class AccessController {
         Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
         try {
             /**
-             * TODO TWJ-9437 - ACtsAcBumInterface487 exists for one use, other through loginId.controller am unsure of which to use.
+             * TWJ-9437 USE CASE
              */
-            if (request != null && request.validate()) {
-                response = accessService.getPwadmin(request);
+            String[] menuAccessMapValues = { "ACtsAcBumInterface487", "ACfrmLoginIdSetup318" };
+            if (StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (request != null && request.validate()) {
+                    response = accessService.getPwadmin(request);
+                }
             }
         } catch (Exception e) {
             response = new AcPwadminResponseDTO();
@@ -652,6 +664,9 @@ public class AccessController {
         try {
             /**
              * TODO TWJ-9437 - exists in app controller w/o access control string. Using GTfrmGtMaintBase231 for now.
+             * GTfrmGtMaintBase231
+             *
+             * usage in app.controller.js has no access control string.
              */
             if(StringHelper.doesUserHaveAccess(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS,
                     (menuAccessMap != null && menuAccessMap.containsKey("GTfrmGtMaintBase231")) ? menuAccessMap.get("GTfrmGtMaintBase231").getAccessType() : null)) {
@@ -699,6 +714,8 @@ public class AccessController {
         try {
             /**
              * TODO TWJ-9437 - no access control string present
+             *
+             * usage in components.controller.js has no access control string
              */
 //            if(StringHelper.doesUserHaveAccess(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS,
 //                    (menuAccessMap != null && menuAccessMap.containsKey("")) ? menuAccessMap.get("").getAccessType() : null)) { }
@@ -991,7 +1008,17 @@ public class AccessController {
 
         Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
         try {
-            // TODO TWJ-9437 - AMfrmAMAudit384, CMfrmCmProcess1130, CAfrmCaType416, FMEfrmFmeProcess, NCfrmNcProcess65, RSKfrmRskProcess1114. Multiple without
+            /** TODO TWJ-9437 -
+             * APQfrmApqProcess1075
+             * AMfrmAMAudit384
+             * CMfrmCmProcess1130
+             * CAfrmCaType416
+             * FMEfrmFmeProcess
+             * NCfrmNcProcess65
+             * RSKfrmRskProcess1114
+             *
+             * ReassigneeFindFormController - more than likely need to add Access Control String for each controller that uses this find form.
+             */
             response.setValid(accessControlService.validateDocumentReassignmentUser(request));
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
@@ -1006,6 +1033,12 @@ public class AccessController {
     public ValidateFieldsResponseDTO validateDmDocumentReassignmentUser(@RequestBody PortalRequestDTO request) {
         ValidateFieldsResponseDTO response = new ValidateFieldsResponseDTO();
 
+        /**
+         * TODO TWJ-9437
+         * DMfrmDmType651
+         *
+         * ReassigneeFindFormController - more than likely need to add Access Control String for Each controller that uses this find form.
+         */
         Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
         try {
             response.setValid(accessControlService.validateDmDocumentReassignmentUser(request));
