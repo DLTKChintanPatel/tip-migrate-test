@@ -5,9 +5,6 @@ import { SrCategoryDTO } from '../../common/dataservice/dto/srCategoryDTO.model'
 import { SrCategoryListResponseDTO } from '../../common/dataservice/dto/srCategoryListResponseDTO.model';
 import { SrCategoryResponseDTO } from '../../common/dataservice/dto/srCategoryResponseDTO.model';
 import { LocalizationService } from '../../common/localizationServiceAngular/localizationService';
-import { DOMAIN_EVENT_TYPES } from '../common/enums-angular';
-import { TipAttachmentBarComponent } from '../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
-
 export type SupplierCategoryDomainEventTypes = 'UI_CONFIG_LANGUAGE_CHANGED_BROADCAST' | 'CANCEL_SR_CATEGORY_UI_CONFIG_CHANGES' | 'SR_CATEGORY_UI_CONFIG_LOADED';
 
 @Injectable({
@@ -28,11 +25,10 @@ export class SupplierCategoryDomain extends EventQueueService<SupplierCategoryDo
     saveDataDisable: boolean;
     createNewDisable: boolean;
     deleteDisable: boolean;
+    isHeaderDisabled: boolean;
     dataEdited: boolean;
     shouldUpdateCategoryList: boolean;
-    allAttachmentBars: TipAttachmentBarComponent[];
     localizationService: LocalizationService;
-    isHeaderDisabled: boolean;
     
     constructor() {
         super();
@@ -49,18 +45,37 @@ export class SupplierCategoryDomain extends EventQueueService<SupplierCategoryDo
 
     clear(): void {
         this.gridSettings = {};
-        this.srCategorySpecificData = null;
+        this.srCategorySpecificData = {};
         this.originalSrCategorySpecificData = {};
         this.categoryListGridData = [];
         this.originalCategoryListGridData = [];
-        this.currentSelectedCategoryRecord = null;
+        this.currentSelectedCategoryRecord = {};
         this.currentRecordIndex = -1;
         this.lastCheckedSupplierCategory = '';
         this.isSrSetupReadOnly = false;
         this.isCategoryCreating = false;
-        this.allAttachmentBars = [];
-        this.localizationService = null;
         this.resetDataModifiedFlags();
+    }
+
+    dataModified(): void {
+        this.saveDataDisable = false;
+        this.createNewDisable = true;
+        this.deleteDisable = true;
+        this.dataEdited = true;
+        this.lastCheckedSupplierCategory = '';
+    }
+
+    resetDataModifiedFlags(): void {
+        this.saveDataDisable = true;
+        this.createNewDisable = false;
+        this.deleteDisable = false;
+        this.dataEdited = false;
+        this.shouldUpdateCategoryList = false;
+        this.lastCheckedSupplierCategory = '';
+    }
+
+    setOriginalSrCategorySpecificData(record: SrCategoryListResponseDTO): void {
+        this.originalSrCategorySpecificData = record;
     }
 
     getOriginalGridData(): SrCategoryDTO[] {
@@ -101,30 +116,5 @@ export class SupplierCategoryDomain extends EventQueueService<SupplierCategoryDo
 
     setGridSetting(gridSetting: any): void {
         this.gridSettings = gridSetting;
-    }
-
-    dataModified(): void {
-        this.saveDataDisable = false;
-        this.createNewDisable = true;
-        this.deleteDisable = true;
-        this.dataEdited = true;
-        this.lastCheckedSupplierCategory = '';
-    }
-
-    resetDataModifiedFlags(): void {
-        this.saveDataDisable = true;
-        this.createNewDisable = false;
-        this.deleteDisable = false;
-        this.dataEdited = false;
-        this.shouldUpdateCategoryList = false;
-        this.lastCheckedSupplierCategory = '';
-    }
-
-    setOriginalSrCategorySpecificData(record: SrCategoryListResponseDTO): void {
-        this.originalSrCategorySpecificData = record;
-    }
-
-    clearOriginalSrCategorySpecificData(): void {
-        this.originalSrCategorySpecificData = {};
     }
 }

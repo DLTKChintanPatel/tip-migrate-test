@@ -10610,7 +10610,7 @@ export class AngularDataService {
     }
 
     getSupplierHistoryComments(params: MemoRequestDTO) {
-        return this.doPut<MemoResponseDTO>('configuration/suppliercategory/get', params);
+        return this.doPut<MemoResponseDTO>('memo', params);
     }
 
     getSrCategoryData(params: SrCategoryRequestDTO) {
@@ -10618,15 +10618,15 @@ export class AngularDataService {
     }
 
     saveSrCategory(params: SrCategoryUpdateRequestDTO) {
-        return this.doPut<SrCategoryUpdateResponseDTO>('configuration/suppliercategory/get', params);
+        return this.doPut<SrCategoryUpdateResponseDTO>('configuration/suppliercategory/update', params);
     }
 
     deleteSrCategory(params: SrCategoryUpdateRequestDTO) {
-        return this.doPut<SrCategoryUpdateResponseDTO>('configuration/suppliercategory/get', params);
+        return this.doPut<SrCategoryUpdateResponseDTO>('configuration/suppliercategory/delete', params);
     }
 
     checkForDupplicateCategory(params: SrCategoryRequestDTO) {
-        return this.doPut<DuplicateSrCategoryResponseDTO>('configuration/suppliercategory/get', params);
+        return this.doPut<DuplicateSrCategoryResponseDTO>('configuration/suppliercategory/getduplicatecategory', params);
     }
 
 }
