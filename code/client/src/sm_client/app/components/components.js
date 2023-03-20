@@ -38,7 +38,7 @@ import './supplierMaster/supplierMaster';
 import './supplierManagement/supplierManagement';
 import './dashboard/dataManager/dataManager';
 import './dashboard/chartWizard/chartWizard';
-import './fai/fai';
+// import './fai/fai';
 import './snTestInspectionTracebleConfigMaintenance/snTestInspTcMaintenance';
 import './documentViewer/documentViewer';
 import './traceableConfiguration/traceableConfiguration';
@@ -49,7 +49,7 @@ import './masterData/masterData';
 //import './partGroupToCommonRelation/partGroupToCommonRelation';
 // import './ipCommodityToCommonRelation1/ipCommodityToCommonRelation';
 //import './processToCommonRelation/processToCommonRelation';
-import serialAssign from './serialAssign/serialAssign';
+// import serialAssign from './serialAssign/serialAssign';
 import './codeMaintenance/dataSegment/dataSegment';
 // import './codeMaintenance/approvalGroup/approvalGroup';
 import './workInstruction/workInstruction';
@@ -118,7 +118,7 @@ import './codeMaintenance/gtInTransaction/gtInTransaction';
 import './codeMaintenance/dmHeaderPage/dmHeaderPage';
 import './gtProcess/gtProcess';
 // import './workOrderTraveller/workOrderTraveller';
-import './configurationInterface/configurationInterface';
+// import './configurationInterface1/configurationInterface';
 //import approvalGroup from './codeMaintenance/approvalGroup/approvalGroup';
 //import recordToolUsage from './gageAndTool/process/transactions/recordToolUsage/recordToolUsage';
 //import issuedToUpdate from './gageAndTool/process/transactions/issuedToUpdate/issuedToUpdate';
@@ -142,7 +142,6 @@ import temperatureControlledMaterial from './temperatureControlledMaterial/tempe
 import apqEscalation from './advProductQuality/apqAdministration/apqGeneral/apqEscalation/apqEscalation';
 // import ipSkipLot from './ipInspectAdministration/ipSkipLot/ipSkipLot';
 import './sfeDashboard/sfeDashboard';
-import rskType from './riskManagement/rskAdministration/rskModuleSetup/rskType/rskType';
 //import rskReports from './riskManagement/rskReports/rskReports';
 // import failureModeEffects from './failureModeEffects/failureModeEffects';
 // import fmeType from './failureModeEffects/fmeAdministration/moduleSetup/fmeType/fmeType';
@@ -161,7 +160,7 @@ import logEvents from './logEvents/logEvents';
 // import './dataSegmentExport/dataSegmentExport';
 
 import dmViewer from './unAuthorized/dmViewer/dmViewer';
-import ipLotCertificationLetter from './ipInspect/ipReport/ipLotCertificationLetter/ipLotCertificationLetter';
+//import ipLotCertificationLetter from './ipInspect/ipReport/ipLotCertificationLetter/ipLotCertificationLetter';
 import stepOrderFindFormModule from './common/stepOrderFindForm/stepOrderFindForm';
 import { NotificationService } from './../common/notification/notification.svc';
 
@@ -195,8 +194,8 @@ export default angular.module('app.components', [
     // 'app.shopfloorexecution',
     'app.sfedashboard',
     stepOrderFindFormModule.name, // added to ignore stepOrderFindFormModule not found in ipInspect
-    'app.fai',
-    serialAssign.name,
+    // 'app.fai',
+    // serialAssign.name,
     'app.documentviewer',
     // 'app.ipcommoncriteria',
     'app.masterdata',
@@ -277,7 +276,7 @@ export default angular.module('app.components', [
     'app.gtprocess',
     // 'workordertraveller',
     // 'app.massdocreassignment',
-    'app.configurationInterface',
+    // 'app.configurationInterface',
     // tcSessionVariables.name,
     'app.viewdpmresults',
     'app.snparams',
@@ -309,7 +308,6 @@ export default angular.module('app.components', [
     //aqpReports.name,
     // apqEscalation.name,
     // ipSkipLot.name,
-    rskType.name,
     //rskReports.name,
     // ipSkipLot.name,
     // "app.datasegmentexport",
@@ -328,7 +326,7 @@ export default angular.module('app.components', [
     //cmReports.name,
     //consumableTransaction.name,
     //reorderPoint.name,
-    ipLotCertificationLetter.name,
+    //ipLotCertificationLetter.name,
 ])
     .controller('ComponentController', ComponentController)
     .factory('notificationService', NotificationService.factory);

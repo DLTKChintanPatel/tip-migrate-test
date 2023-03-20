@@ -10,6 +10,10 @@ export type TipQaUiDateChangeEvent = (event?: Event, element?: TipQaUiElement, f
 export type TipQaUiElementId = number | string;
 
 export type TipQaUiElement = {
+    isDataModified?: boolean;
+    dataCaptureLevel?: string;
+    customGrid?: any;
+    recordAssetGroupsGrid?: any;
     id?: TipQaUiElementId;
     elementId?: number | string;
     guiElementsPk?: number;

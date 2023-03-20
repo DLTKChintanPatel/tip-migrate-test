@@ -1,4 +1,4 @@
-// LINT_TAG 85794C45228F3DAD17441D3DA8C44822877810940DEF3E359C5BDC31F659755
+// LINT_TAG 85794C45228F3DAD17441D3DA8C44822877810940DEF3E3RSK59C5BDC31F659755
 'use strict';
 
 import { BasicDropdownElement } from "../../types/tipBasicTypes";
@@ -202,9 +202,13 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
     PREVENTION_CONTROL_LIST_GRID_CONTAINER = 'preventionControlListGridContainer',
     PREVENTION_CONTROL_LIST_GENERIC_NAME = 'preventionControlListGenericName',
 
-   //FME Action Grid
-   FME_ACTION_HISTORY_GRID_CONTAINER = "fmeActionHistoryGridContainer",
-   FME_ACTION_HISTORY_GENERIC_NAME = "fmeActionHistoryGenericName",
+    // FME Approvals
+    FME_APPROVALS_GRID_CONTAINER = "fmeApprovalsGridContainer",
+    FME_APPROVALS_GRID_GENERIC_NAME = "fmeApprovalsGridGenericName",
+
+    // FME History Grid
+    FME_ACTION_HISTORY_GRID_CONTAINER = "fmeActionHistoryGridContainer",
+    FME_ACTION_HISTORY_GENERIC_NAME = "fmeActionHistoryGenericName",
 
     // CH -> Environment List Grid
     ENVIRONMENT_GRID_CONTAINER = 'environmentGridContainer',
@@ -408,6 +412,10 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
     //FME Void Grid
     FME_VOID_LIST_GRID_CONTAINER = "fmeVoidListGridContainer",
     FME_VOID_LIST_GENERIC_NAME = "fmeVoidListGenericName",
+
+    //FME Subscription grid
+    FME_SUBSCRIPTION_GRID_CONTAINER = "fmeSubscriptionGridContainer",
+    FME_SUBSCRIPTION_GRID_GENERIC_NAME = "fmeSubscriptionGridGenericName",
 
     //DM > DM Escalation
     DM_ESCALATION_GRID_CONTAINER = "dmEscalationListGridContainer",
@@ -1289,8 +1297,17 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
     RI_COMMON_CRIT_LIST_GENERIC_NAME = "riCommonCriteriaListGenericName",
     RI_COMMON_CRITERIA_HISTORY_LIST_GRID_CONTAINER = "riCommonCriteriaHistListGridContainer",
     RI_COMMON_CRITERIA_HISTORY_LIST_GENERIC_NAME = "riCommonCriteriaHistListGenericName",
+    
 
-    // RSK Type List
+  // RSK Process
+  RISK_MANAGEMENT_LIST_GRID_CONTAINER = "rskListGridContainer",
+  RISK_MANAGEMENT_LIST_GRID_GENERIC_NAME = "rskListGridGenericName",
+  RISK_MANAGEMENT_PIVOT_CONTAINER = "riskManagementPivotContainer",
+  RISK_MANAGEMENT_PIVOT_GENERIC_NAME = "riskManagementPivotGenName",
+  //RSK Subscription Grid
+  RSK_SUBSCRIPTION_GRID_CONTAINER = "rskSubscriptionGridContainer",
+  RSK_SUBSCRIPTION_GRID_GENERIC_NAME = "rskSubscriptionGridGenericName",
+  // RSK Type List
   RSK_TYPE_LIST_GRID_CONTAINER = "rskTypeListGridContainer",
   RSK_TYPE_LIST_GRID_GENERIC_NAME = "rskTypeListGridGenericName",
 
@@ -1316,6 +1333,7 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
   // Consumable Transaction In Grid
   CONSUMABLE_TRANSACTION_IN_GRID_CONTAINER = "consumableTransactionInListGridContainer",
   CONSUMABLE_TRANSACTION_IN_GENERIC_NAME = "consumableTransactionInListGenericName",
+
 
   //GT Asset Transaction Grid
   GT_ASSET_TRANS_GRID_CONTAINER = 'gtAssetTransGridContainter',
@@ -1363,6 +1381,22 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
     // SFE Test Inspect
     SOURCE_NC_GENERIC_NAME = 'sourcenccriteriaselect',
 
+  //RSK Task Plan Grid
+  RSK_TASK_PLAN_GRID_CONTAINER = "rskTaskPlanGridContainer",
+  RSK_TASK_PLAN_GRID_GENERIC_NAME = "rskTaskPlanGridGenericName",
+
+  //RSK Task Plan Records for CA Grid
+  RSK_TASK_PLAN_RECORDS_FOR_CA_GRID_CONTAINER = "rskTaskPlanForCaGridContainer",
+  RSK_TASK_PLAN_RECORDS_FOR_CA_GRID_GENERIC_NAME = "rskTaskPlanForCaGridGenericName",
+
+  // RSK Approvals
+  RSK_APPROVALS_GRID_CONTAINER = "rskApprovalsGridContainer",
+  RSK_APPROVALS_GRID_GENERIC_NAME = "rskApprovalsGridGenericName",
+  
+  // RSK Action History
+  RSK_ACTION_HISTORY_GRID_CONTAINER = "rskActionHistoryGridContainer",
+  RSK_ACTION_HISTORY_GENERIC_NAME = "rskActionHistoryGenericName",
+
   //TM > Class Scheduling
   TM_TRAINING_CLASS_LIST_GRID_CONTAINER = "tmTrainingClassListGridContainer",
   TM_TRAINING_CLASS_LIST_GENERIC_NAME = "tmTrainingClassListGenericName",
@@ -1372,6 +1406,49 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
   TM_CLASS_SCHEDULING_LIST_GENERIC_NAME = "tmClassSchedulingListGenericName",
 
   UID_FORM_SERIAL_NUMBER_LIST_GRID_CONTAINER = 'uidFormSerialNumberListGridContainer',
+
+  // FME Task Plan Grids
+  FME_TASK_PLAN_GRID_CONTAINER = 'fmeTaskPlanGridContainer',
+  FME_TASK_PLAN_GRID_GENERIC_NAME = 'fmeTaskPlanGridGenericName',
+  FME_TASK_PLAN_RECORDS_FOR_CA_GRID_CONTAINER = 'fmeTaskPlanRecordsForCaGridContainer',
+  FME_TASK_PLAN_RECORDS_FOR_CA_GRID_GENERIC_NAME = 'fmeTaskPlanRecordsForCaGridGenericName',
+
+  SELECT_BOM_PART_REVISION_CONTAINER = 'selectBomPartRevisionContainer',
+    //IP/RI Charecteristic Management Criteria List
+    CHAR_MANAGEMENT_CRIT_LIST_CONTAINER = "charManagementCritListContainer",
+    CHAR_MANAGEMENT_CRIT_LIST_GENERIC_NAME = "charManagementCritListGenericName",
+    CHAR_MNG_PART_NUMBER_HEADER_GRID_CONTAINER = "charMngPartNumberHeaderGridContainer",
+    CHAR_MNG_PART_NUMBER_HEADER_TO_MAP_GRID_CONTAINER = "charMngPartNumberHeaderToMapGridContainer",
+
+    // char management part num/part rev grid
+    PART_NUM_PART_REV_CONTAINER = "charMangCritPartNumPartRevGridContainer",
+
+ //Agent log
+  AGENT_LOG_GRID_CONTAINER = "agentLogGridContainer",
+  AGENT_LOG_GRID_GENERIC_NAME = "agentLogGridGenericName2",
+
+  //Interface Configuration Maintenance container
+  GRID_AGENT_MAINTENANCE_CONTAINER = 'gridAgentMaintenanceContainer',
+
+  // Email Integration Event Viewer
+  EVENT_VIEWER_EMAIL_RECORD_GRID_CONTAINER = 'eventViewerEmailRecordGridContainer',
+  EVENT_VIEWER_EMAIL_RECORD_GENERIC_NAME = 'eventViewerEmailRecordGenericName',
+
+  GRID_AGENT_WIP_OPERATION_CONTAINER = 'gridAgentWipOperationContainer',
+  GRID_AGENT_OVERWRITE_SETTINGS_CONTAINER = 'gridAgentOverwriteSettingsContainer',
+  GRID_AGENT_SAP_VENDOR_CONTAINER = 'gridAgentSAPVendorContainer',
+
+  // Personnel Agent Active directory and Database Mapping grid
+  ACTIVE_DIR_AND_AGENT_DB_FIELD_MAP_GRID_CONTAITER = 'activeDirectoryAgentDBMappingGridContainer',
+  ACTIVE_DIR_AND_AGENT_DB_FIELD_MAP_GRID_GENERIC_NAME = 'activeDirectoryAgentDBMappingGridGenName',
+
+  GRID_AGENT_ORGANIZATION_ID_CONTAINER = 'gridAgentOrganizationIdContainer',
+  GRID_AGENT_WAREHOUSE_ID_CONTAINER = 'gridAgentwarehouseIdContainer',
+
+ // AC Business Unit Setup
+  BUSINESS_UNIT_LIST_GRID_CONTAINER = "businessUnitSetupListGridContainer",
+  BUSINESS_UNIT_LIST_GENERIC_NAME = "businessUnitSetupGenericName",
+
 }
 
 export enum FIND_FORM_USE_CASES {

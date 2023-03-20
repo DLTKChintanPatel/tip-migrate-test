@@ -2403,6 +2403,76 @@ import { TestInspectValidationResponseDTO } from './dto/testInspectValidationRes
 import { TestInspectSaveRequestDTO } from './dto/testInspectSaveRequestDTO.model';
 import { TestInspectSaveResponseDTO } from './dto/testInspectSaveResponseDTO.model';
 import { ValidatePNReqestDTO } from './dto/validatePNReqestDTO.model';
+import { FmeTypeApprGroupRelUpdateSaveRequestDTO } from './dto/fmeTypeApprGroupRelUpdateSaveRequestDTO.model';
+import { FmeTypeApprGroupRelUpdateSaveResponseDTO } from './dto/fmeTypeApprGroupRelUpdateSaveResponseDTO.model';
+import { FmeTypeApprGroupRelListResponseDTO } from './dto/fmeTypeApprGroupRelListResponseDTO.model';
+import { FmeCaTypeRelListRequestDTO } from './dto/fmeCaTypeRelListRequestDTO.model';
+import { FmeCaTypeRelListResponseDTO } from './dto/fmeCaTypeRelListResponseDTO.model';
+import { FmeCaTypeRelSaveUpdateResponseDTO } from './dto/fmeCaTypeRelSaveUpdateResponseDTO.model';
+import { FmeCaTypeRelSaveUpdateRequestDTO } from './dto/fmeCaTypeRelSaveUpdateRequestDTO.model';
+import { FmeProcessReportTypeRelSaveUpdateResponseDTO } from './dto/fmeProcessReportTypeRelSaveUpdateResponseDTO.model';
+import { FmeProcessReportTypeRelSaveUpdateRequestDTO } from './dto/fmeProcessReportTypeRelSaveUpdateRequestDTO.model';
+import { FmeProcessReportTypeRelListResponseDTO } from './dto/fmeProcessReportTypeRelListResponseDTO.model';
+import { FmeProcessReportTypeRelListRequestDTO } from './dto/fmeProcessReportTypeRelListRequestDTO.model';
+import { FmeListResponseDTO } from './dto/fmeListResponseDTO.model';
+import { FmeSubscriptionListRequestDTO } from './dto/fmeSubscriptionListRequestDTO.model';
+import { FmeSubscriptionListResponseDTO } from './dto/fmeSubscriptionListResponseDTO.model';
+import { FmeSubscriptionSaveUpdateRequestDTO } from './dto/fmeSubscriptionSaveUpdateRequestDTO.model';
+import { FmeSubscriptionSaveUpdateResponseDTO } from './dto/fmeSubscriptionSaveUpdateResponseDTO.model';
+import { FmeSubscriptionDeleteRequestDTO } from './dto/fmeSubscriptionDeleteRequestDTO.model';
+import { FmeApprovalCommentsAttachRequestDTO } from './dto/fmeApprovalCommentsAttachRequestDTO.model';
+import { FmeApprovalCommentsAttachResponseDTO } from './dto/fmeApprovalCommentsAttachResponseDTO.model';
+import { FmeApprovalsCreateOrUpdateRequestDTO } from './dto/fmeApprovalsCreateOrUpdateRequestDTO.model';
+import { FmeApprovalsCreateOrUpdateResponseDTO } from './dto/fmeApprovalsCreateOrUpdateResponseDTO.model';
+import { FmeApprovalsListResponseDTO } from './dto/fmeApprovalsListResponseDTO.model';
+import { FmeApprovalsListRequestDTO } from './dto/fmeApprovalsListRequestDTO.model';
+import { FmeApprovalsListSaveRequestDTO } from './dto/fmeApprovalsListSaveRequestDTO.model';
+import { FmeTaskPlanListRequestDTO } from './dto/fmeTaskPlanListRequestDTO.model';
+import { FmeTaskPlanListResponseDTO } from './dto/fmeTaskPlanListResponseDTO.model';
+import { FmeActionHistoryListRequestDTO } from './dto/fmeActionHistoryListRequestDTO.model';
+import { FmeActionHistoryListResponseDTO } from './dto/fmeActionHistoryListResponseDTO.model';
+import { FmeTaskPlanSaveRequestDTO } from './dto/fmeTaskPlanSaveRequestDTO.model';
+import { FmeSaveMemoRequestDTO } from './dto/fmeSaveMemoRequestDTO.model';
+import { FmeSaveMemoResponseDTO } from './dto/fmeSaveMemoResponseDTO.model';
+import { RskApprovalCommentsAttachRequestDTO } from './dto/rskApprovalCommentsAttachRequestDTO.model';
+import { RskApprovalCommentsAttachResponseDTO } from './dto/rskApprovalCommentsAttachResponseDTO.model';
+import { RskApprovalsCreateOrUpdateRequestDTO } from './dto/rskApprovalsCreateOrUpdateRequestDTO.model';
+import { RskApprovalsCreateOrUpdateResponseDTO } from './dto/rskApprovalsCreateOrUpdateResponseDTO.model';
+import { RskApprovalsListRequestDTO } from './dto/rskApprovalsListRequestDTO.model';
+import { RskApprovalsListResponseDTO } from './dto/rskApprovalsListResponseDTO.model';
+import { RskTaskPlanSaveRequestDTO } from './dto/rskTaskPlanSaveRequestDTO.model';
+import { RskApprovalListSaveRequestDTO } from './dto/rskApprovalListSaveRequestDTO.model';
+import { RskActionHistoryListRequestDTO } from './dto/rskActionHistoryListRequestDTO.model';
+import { RskActionHistoryListResponseDTO } from './dto/rskActionHistoryListResponseDTO.model';
+import { RskSubscriptionListRequestDTO } from './dto/rskSubscriptionListRequestDTO.model';
+import { RskSubscriptionListResponseDTO } from './dto/rskSubscriptionListResponseDTO.model';
+import { RskSubscriptionSaveUpdateRequestDTO } from './dto/rskSubscriptionSaveUpdateRequestDTO.model';
+import { RskSubscriptionSaveUpdateResponseDTO } from './dto/rskSubscriptionSaveUpdateResponseDTO.model';
+import { RskSubscriptionDeleteRequestDTO } from './dto/rskSubscriptionDeleteRequestDTO.model';
+import { RskListResponseDTO } from './dto/rskListResponseDTO.model';
+import { GCustomerPartRequestDTO } from './dto/gCustomerPartRequestDTO.model';
+import { GCustomerPartResponseDTO } from './dto/gCustomerPartResponseDTO.model';
+import { SerialAssignRequestDTO } from './dto/serialAssignRequestDTO.model';
+import { SerialAssignResponseDTO } from './dto/serialAssignResponseDTO.model';
+import { TcBOMLowerRequestDTO } from './dto/tcBOMLowerRequestDTO.model';
+import { SerialAssignGetRequestDTO } from './dto/serialAssignGetRequestDTO.model';
+import { SerialAssignGetResponseDTO } from './dto/serialAssignGetResponseDTO.model';
+import { CharManagementCompleteResponseDTO } from './dto/charManagementCompleteResponseDTO.model';
+import { CharManagementDrawingUploadRequestDTO } from './dto/charManagementDrawingUploadRequestDTO.model';
+import { UpdateHostOrganizationRequestDTO } from './dto/updateHostOrganizationRequestDTO.model';
+import { AgentsAdministrationSaveRequestDTO } from './dto/agentsAdministrationSaveRequestDTO.model';
+import { ResendErroredEmailRequest } from './dto/resendErroredEmailRequest.model';
+import { EmailMsgResponseDTO } from './dto/emailMsgResponseDTO.model';
+import { EmailMsgRequestDTO } from './dto/emailMsgRequestDTO.model';
+import { ActiveDirectoryConnectionTestReqDTO } from './dto/activeDirectoryConnectionTestReqDTO.model';
+import { ActiveDirectoryStgTableMapRespDTO } from './dto/activeDirectoryStgTableMapRespDTO.model';
+import { ActiveDirectoryStgTableMapReqDTO } from './dto/activeDirectoryStgTableMapReqDTO.model';
+import { GetAgentOverwriteSettingsResponseDTO } from './dto/getAgentOverwriteSettingsResponseDTO.model';
+import { GetAgentOverwriteSettingsRequestDTO } from './dto/getAgentOverwriteSettingsRequestDTO.model';
+import { FaiDTO } from './dto/faiDTO.model';
+import { FaiListDTO } from './dto/faiListDTO.model';
+import { IpRecordRequestDTO } from './dto/ipRecordRequestDTO.model';
+import { IpRecordResponseDTO } from './dto/ipRecordResponseDTO.model';
 
 
 const HTTP = new WeakMap();
@@ -2412,6 +2482,7 @@ const Q = new WeakMap();
 })
 
 export class AngularDataService {
+    serverIpAddress: string;
     dataService: DataService;
     gridLayoutConfigCache: any = {};
     xhr: number;
@@ -8373,6 +8444,10 @@ export class AngularDataService {
         return this.doPut<RiskManagementResponseDTO>('rsk/getRiskManagementData', params);
     }
 
+    queryRskList(params: QueryRequestDTO) {
+        return this.doPut<RskListResponseDTO>('rsk/queryRskList', params);
+    }
+
     getRskAuxiliaryData(params: BaseRequestDTO) {
         return this.doPut<RskAuxiliaryDataResponseDTO>('rsk/getRskAuxiliaryData', params);
     }
@@ -10025,7 +10100,7 @@ export class AngularDataService {
         return this.doPut<GetCustomElementsResponseDTO>('dataCapture/getCustomElementsByPkList', params);
     }
 
-    saveUpdateAssetTransaction(params: GtTransSaveRequestDTO) {
+  saveUpdateAssetTransaction(params: GtTransSaveRequestDTO) {
         return this.doPut<GtTransSaveResponseDTO>("cm/saveOrUpdateAssetTransaction", params);
     }
 
@@ -10143,6 +10218,42 @@ export class AngularDataService {
 
     updateSecGrpToNcTypeRel(params: SecGrpToNcTypeRelSaveRequestDTO) {
         return this.doPut<SecGrpToNcTypeRelResponseDTO>("securityGroup/ncTypeRel/update", params);
+    }
+
+     saveRskTaskPlans(params: RskTaskPlanSaveRequestDTO) {
+        return this.doPut<RskTaskPlanListResponseDTO>('rsk/saveRskTaskPlans', params);
+    }
+
+    getRskApprovalsList(params: RskApprovalsListRequestDTO) {
+        return this.doPut<RskApprovalsListResponseDTO>('rsk/getRskApprovalsList', params);
+    }
+
+    createOrUpdateRskApproval(params: RskApprovalsCreateOrUpdateRequestDTO) {
+        return this.doPut<RskApprovalsCreateOrUpdateResponseDTO>('rsk/createOrUpdateRskApproval', params);
+    }
+
+    updateRskApprovalCommentsAndAttach(params: RskApprovalCommentsAttachRequestDTO) {
+        return this.doPut<RskApprovalCommentsAttachResponseDTO>('rsk/updateRskApprovalCommentsAndAttach', params);
+    }
+
+    saveRskApprovalList(params: RskApprovalListSaveRequestDTO) {
+        return this.doPut<RskApprovalsListResponseDTO>('rsk/saveRskApprovalList', params);
+    }
+
+    getRskActionHistoryList(params: RskActionHistoryListRequestDTO) {
+        return this.doPut<RskActionHistoryListResponseDTO>('rsk/getRskActionHistoryList', params);
+    }
+
+    getRskSubscriptionList(params: RskSubscriptionListRequestDTO) {
+        return this.doPut<RskSubscriptionListResponseDTO>("subscription/getRskSubscriptionList", params);
+    }
+
+    updateSaveRskSubscriptionRelation(params: RskSubscriptionSaveUpdateRequestDTO) {
+        return this.doPut<RskSubscriptionSaveUpdateResponseDTO>("subscription/updateSaveRskSubscriptionRelation", params);
+    }
+
+    deleteRskSubscriptionRelation(params: RskSubscriptionDeleteRequestDTO) {
+        return this.doPut<BaseDTO>("subscription/deleteRskSubscriptionRelation", params);
     }
 
     getSecGrpToGtTypeRelList(params: SecGrpRelListRequestDTO) {
@@ -10305,6 +10416,7 @@ export class AngularDataService {
         return this.doPut<GetToolsForLabelResponseDTO>('gt/getToolForLabelPrinting', params);
     }
 
+
     saveImCustomElementData(params: CustomDataSaveRequestDTO) {
         return this.doPut<CustomElementSaveResponseDTO>("im/dataCapture/saveData", params);
     }
@@ -10319,6 +10431,214 @@ export class AngularDataService {
 
     updateTcBomRecordsForItemMasterTcReqChange(params: UpdateTcBomRecordsRequestDTO) {
         return this.doPut<BaseDTO>('tc/updateTcBomRecordsForItemMasterTcReqChange', params);
+    }
+
+    queryFmeList(params: QueryRequestDTO) {
+        return this.doPut<FmeListResponseDTO>('fme/queryFmeList', params);
+    }
+
+    getFmeTypeApprGroupRelList(params: FmeTypeRequestDTO) {
+        return this.doPut<FmeTypeApprGroupRelListResponseDTO>('fme/getFmeTypeApprGroupRelList', params);
+    }
+
+    updateSaveFmeApprGroupRelRecord(params: FmeTypeApprGroupRelUpdateSaveRequestDTO) {
+        return this.doPut<FmeTypeApprGroupRelUpdateSaveResponseDTO>('fme/updateSaveFmeApprGroupRelRecord', params);
+    }
+
+    deleteFmeTypeApprGroupRelRecord(params: FmeTypeApprGroupRelUpdateSaveRequestDTO) {
+        return this.doPut<BaseDTO>('fme/deleteFmeTypeApprGroupRelRecord', params);
+    }
+
+    getFmeTypeCaTypeRelList(params: FmeCaTypeRelListRequestDTO) {
+        return this.doPut<FmeCaTypeRelListResponseDTO>('fme/getFmeTypeCaTypeRelList', params);
+    }
+
+    updateSaveFmeCaTypeRelRecord(params: FmeCaTypeRelSaveUpdateRequestDTO) {
+        return this.doPut<FmeCaTypeRelSaveUpdateResponseDTO>('fme/updateSaveFmeCaTypeRelRecord', params);
+    }
+
+    deleteFmeTypeCaTypeRelRecord(params: FmeCaTypeRelSaveUpdateRequestDTO) {
+        return this.doPut<BaseDTO>('fme/deleteFmeTypeCaTypeRelRecord', params);
+    }
+
+    getFmeTypeReportTypeRelList(params: FmeProcessReportTypeRelListRequestDTO) {
+        return this.doPut<FmeProcessReportTypeRelListResponseDTO>('fme/getFmeTypeReportTypeRelList', params);
+    }
+
+    updateSaveFmeReportTypeRelRecord(params: FmeProcessReportTypeRelSaveUpdateRequestDTO) {
+        return this.doPut<FmeProcessReportTypeRelSaveUpdateResponseDTO>('fme/updateSaveFmeReportTypeRelRecord', params);
+    }
+
+    deleteFmeTypeReportTypeRelRecord(params: FmeProcessReportTypeRelSaveUpdateRequestDTO) {
+        return this.doPut<BaseDTO>('fme/deleteFmeTypeReportTypeRelRecord', params);
+    }
+    
+    getFmeSubscriptionList(params: FmeSubscriptionListRequestDTO) {
+        return this.doPut<FmeSubscriptionListResponseDTO>('subscription/getFmeSubscriptionList', params);
+    }
+
+    updateSaveFmeSubscriptionRelation(params: FmeSubscriptionSaveUpdateRequestDTO) {
+        return this.doPut<FmeSubscriptionSaveUpdateResponseDTO>('subscription/updateSaveFmeSubscriptionRelation', params);
+    }
+
+    deleteFmeSubscriptionRelation(params: FmeSubscriptionDeleteRequestDTO) {
+        return this.doPut<BaseDTO>('subscription/deleteFmeSubscriptionRelation', params);
+    }
+
+    getFmeApprovalsList(params: FmeApprovalsListRequestDTO) {
+        return this.doPut<FmeApprovalsListResponseDTO>('fme/getFmeApprovalsList', params);
+    }
+
+    createOrUpdateFmeApproval(params: FmeApprovalsCreateOrUpdateRequestDTO) {
+        return this.doPut<FmeApprovalsCreateOrUpdateResponseDTO>('fme/createOrUpdateFmeApproval', params);
+    }
+
+    updateFmeApprovalCommentsAndAttach(params: FmeApprovalCommentsAttachRequestDTO) {
+        return this.doPut<FmeApprovalCommentsAttachResponseDTO>('fme/updateFmeApprovalCommentsAndAttach', params);
+    }
+
+    saveFmeApprovalList(params: FmeApprovalsListSaveRequestDTO) {
+        return this.doPut<FmeApprovalsListResponseDTO>('fme/saveApprovalList', params);
+    }
+
+    getFmeTaskPlanList(params: FmeTaskPlanListRequestDTO) {
+        return this.doPut<FmeTaskPlanListResponseDTO>('fme/getFmeTaskPlanList', params);
+    }
+
+    saveFmeTaskPlans(params: FmeTaskPlanSaveRequestDTO) {
+        return this.doPut<FmeTaskPlanListResponseDTO>('fme/saveFmeTaskPlans', params);
+    }
+
+    getFmeActionHistoryList(params: FmeActionHistoryListRequestDTO) {
+        return this.doPut<FmeActionHistoryListResponseDTO>('fme/getFmeActionHistoryList', params);
+    }
+
+    fmeSaveMemo(params: FmeSaveMemoRequestDTO) {
+        return this.doPut<FmeSaveMemoResponseDTO>('fme/saveMemo', params);
+    }
+
+    getCustomerPartRel(params: GCustomerPartRequestDTO) {
+        return this.doPut<GCustomerPartResponseDTO>("customer/getCustomerPartRel", params);
+    }
+
+    assignSerialNumbersToWO(params: SerialAssignRequestDTO) {
+        return this.doPut<AssignedSerialNumberForWorkOrderResponseDTO>('sf/assignSerialNumbersToWO', params);
+    }
+
+    autoGenerateSerialNumbers(params: SerialAssignRequestDTO) {
+        return this.doPut<SerialAssignResponseDTO>('sf/autoGenerateSerialNumbers', params);
+    }
+
+    autoAssignCustSerialNumbers(params: SerialAssignRequestDTO) {
+        return this.doPut<AssignedSerialNumberForWorkOrderResponseDTO>('sf/autoAssignCustSerialNumbers', params);
+    }
+
+    reassignSerialNumbersToWO(params: SerialAssignRequestDTO) {
+        return this.doPut<AssignedSerialNumberForWorkOrderResponseDTO>('sf/reassignSerialNumbersToWO', params);
+    }
+
+    unassignSerialNumbersFromWO(params: SerialAssignRequestDTO) {
+        return this.doPut<AssignedSerialNumberForWorkOrderResponseDTO>('sf/unassignSerialNumbersFromWO', params);
+    }
+
+    getTraceableBOMLower(params: TcBOMLowerRequestDTO) {
+        return this.doPut<TcBOMLowerResponseDTO>('tc/getTraceableBOMLower', params);
+    }
+
+    getGSerialAssignRecord(params: SerialAssignGetRequestDTO) {
+        return this.doPut<SerialAssignGetResponseDTO>('sf/getGSerialAssignRecord', params); // returns single record based off SN, PN & BU
+    }
+
+    getCharManagementBubbles(params: CharManagementDataRequestDTO) {
+        return this.doPut<CharManagementBubblesDTO>('getCharManagementBubbles', params);
+    }
+
+    
+    completeCharManagement(params: CharManagementSaveRequestDTO) {
+        return this.doPut<CharManagementCompleteResponseDTO>('completeCharManagement', params);
+    }
+
+    setServerIpAddress(address: string) {
+        this.serverIpAddress = address;
+    }
+    getServerIpAddress() {
+        return this.serverIpAddress;
+    }
+
+    getCharManagementDrawingFile(params: CharManagementDataRequestDTO) {
+        return this.doPutBlob('getCharManagementDrawingFile', params);
+    }
+
+    updateCharManagementDrawing(file, additionalAttributes: CharManagementDrawingUploadRequestDTO) {
+        return this.uploadFileMultipart<BaseDTO>('uploadCharManagementDrawing', file, additionalAttributes);
+    }
+
+ getAgentInfo(params: UpdateAgentStatusViewRequestDTO) {
+        return this.doPut<AgentInfoListResponseDTO>("interface/getAgentInfo", params);
+    }
+
+    getAgentsInfo(params: AgentsInfoRequestDTO) {
+        return this.doPut<AgentInfoListResponseDTO>('interface/getAgentsInfo', params);
+    }
+
+    updateHostOrganizationForAgents(params: UpdateHostOrganizationRequestDTO) {
+        return this.doPut<AgentInfoListResponseDTO>("interface/updateHostOrganizationForAgents", params);
+    }
+
+    fetchSoapMethodXml() {
+        return this.doPut<BaseDTO>('interface/fetchSoapMethodXml');
+    }
+
+    saveAgentsAdministrationInfo(params: AgentsAdministrationSaveRequestDTO) {
+        return this.doPut<BaseDTO>('interface/saveAgentsAdministrationInfo', params);
+    }
+
+    resendErroredEmail(params: ResendErroredEmailRequest) {
+        return this.doPut<EmailMsgResponseDTO>("interface/resendErroredEmail", params);
+    }
+
+    getEmailMsg(params: EmailMsgRequestDTO) {
+        return this.doPut<EmailMsgResponseDTO>("interface/getEmailMsg", params);
+    }
+
+    getActiveDirectoryAttributesList(params: ActiveDirectoryConnectionTestReqDTO) {
+        return this.doPut<ActiveDirectoryStgTableMapRespDTO>('interface/getActiveDirectoryAttributesList', params);
+    }
+
+    getStgTableColumnsAndActiveDirMapping(params: ActiveDirectoryStgTableMapReqDTO) {
+        return this.doPut<ActiveDirectoryStgTableMapRespDTO>('interface/getStgTableMappingWithActiveDir', params);
+    }
+
+    testActiveDirectoryConnection(params: ActiveDirectoryConnectionTestReqDTO) {
+        return this.doPut<BaseDTO>('interface/testActiveDirectoryConnection', params);
+    }
+
+    saveAgentOverwriteSettings(params: GetAgentOverwriteSettingsResponseDTO) {
+        return this.doPut<GetAgentOverwriteSettingsResponseDTO>("interface/saveAgentOverwriteSettings", params);
+    }
+
+    getAgentOverwriteSettings(params: GetAgentOverwriteSettingsRequestDTO) {
+        return this.doPut<GetAgentOverwriteSettingsResponseDTO>("interface/getAgentOverwriteSettings", params);
+    }
+
+    forStopBackgroundProcessdAgent(params: AgentProcessRequestDTO) {
+        return this.doPut<BaseDTO>("interface/forceStopAgent", params, true);
+    }
+
+ deleteFirstReceipt(params: FaiDTO) {
+        return this.doPut<FaiDTO>('fai/deleteFirstReceipt', params);
+    }
+    
+    queryFai(params: FaiDTO) {
+        return this.doPut<FaiListDTO>('fai/queryFai', params);
+    }
+
+    saveFirstReceipt(params: FaiDTO) {
+        return this.doPut<FaiDTO>('fai/saveFirstReceipt', params);
+    }
+
+    getIpRecord(params: IpRecordRequestDTO) {
+        return this.doPut<IpRecordResponseDTO>("ip/getIpRecord", params);
     }
 
     getTestInspectList(qryParms: TestInspectListRequestDTO) {
