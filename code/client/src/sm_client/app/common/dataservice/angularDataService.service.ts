@@ -2434,6 +2434,13 @@ import { SupplierSiteCodeRequestDTO } from './dto/supplierSiteCodeRequestDTO.mod
 import { SupplierSiteCodeListDTO } from './dto/supplierSiteCodeListDTO.model';
 import { BaseSupplierRequestDTO } from './dto/baseSupplierRequestDTO.model';
 import { SmCreateOrUpdateResponseDTO } from './dto/smCreateOrUpdateResponseDTO.model';
+import { SmCreateOrUpdateRequestDTO } from './dto/smCreateOrUpdateRequestDTO.model';
+import { SrCustomDataGetResponseDTO } from './dto/srCustomDataGetResponseDTO.model';
+import { SrCustomDataGetRequestDTO } from './dto/srCustomDataGetRequestDTO.model';
+import { SupplierListRequestDTO } from './dto/supplierListRequestDTO.model';
+import { SubtierSupplierResponseDTO } from './dto/subtierSupplierResponseDTO.model';
+import { SrQICRanksPreviewRequestDTO } from './dto/srQICRanksPreviewRequestDTO.model';
+import { SrQICRanksPreviewResponseDTO } from './dto/srQICRanksPreviewResponseDTO.model';
 
 
 const HTTP = new WeakMap();
@@ -4286,7 +4293,7 @@ export class AngularDataService {
 
     getSupplierTypeList(params : CodeRequestDTO) {
         return this.doPut<SupplierTypeListingResponseDTO>('configuration/supplierType/list', params);
-    }
+    } 
 
     voidCorrectiveAction(params: CaVoidDTO) {
         return this.doPut<ResultDTO>('ca/voidCorrectiveAction', params);
@@ -10486,6 +10493,26 @@ export class AngularDataService {
 
     deleteSmRecord(params: BaseSupplierRequestDTO) {
         return this.doPut<SmCreateOrUpdateResponseDTO>('sm/supplier/delete', params);
+    }
+
+    saveSmRecord(params: SmCreateOrUpdateRequestDTO) {
+        return this.doPut<SmCreateOrUpdateResponseDTO>('sm/createOrUpdate', params);
+    }
+
+    getSavedCustomElementDataForSr(params: SrCustomDataGetRequestDTO) {
+        return this.doPut<SrCustomDataGetResponseDTO>('sr/dataCapture/getSavedData', params);
+    }
+
+    getSupplierType(params: CodeRequestDTO) {
+        return this.doPut<SupplierTypeListingResponseDTO>('configuration/supplierType/list', params);
+    }
+
+    getSupplierSubtiers(request: SupplierListRequestDTO) {
+        return this.doPut<SubtierSupplierResponseDTO>('supplierMaster/getSubtierSuppliers', request);
+    }
+
+    previewSrQICRanks(params: SrQICRanksPreviewRequestDTO) {
+        return this.doPut<SrQICRanksPreviewResponseDTO>('sm/previewSrQICRanks', params);
     }
 
 }
