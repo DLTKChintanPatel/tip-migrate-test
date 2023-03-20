@@ -2434,6 +2434,7 @@ import { SerialAssignResponseDTO } from './dto/serialAssignResponseDTO.model';
 import { TcBOMLowerRequestDTO } from './dto/tcBOMLowerRequestDTO.model';
 import { SerialAssignGetRequestDTO } from './dto/serialAssignGetRequestDTO.model';
 import { SerialAssignGetResponseDTO } from './dto/serialAssignGetResponseDTO.model';
+import { CaTaskPlanTemplateRequestDTO } from './dto/caTaskPlanTemplateRequestDTO.model';
 
 
 const HTTP = new WeakMap();
@@ -6159,6 +6160,10 @@ export class AngularDataService {
         } else {
             return this.doPut<CaTaskPlanListDTO>('ca/saveTaskPlans',  params, hideLoadPanel);
         }
+    }
+
+    getCaTaskPlanTemplate(params: CaTaskPlanTemplateRequestDTO) {
+        return this.doPut<CaTaskPlanTemplateDTO>('ca/getCaTaskPlanTemplate', params);
     }
 
     getCorrectHistList(params: CorrectHistListRequestDTO) {
