@@ -25,6 +25,8 @@ import { RiSetup } from '../../common/dataservice/domain/riSetup.model';
 import { ReceivingInspectionRecordDTO } from '../../common/dataservice/dto/receivingInspectionRecordDTO.model';
 import { RIInitiation } from './receivingInspectionModals/RIInitiation/RIInitiation.component';
 import { TipAttachmentBarComponent } from '../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
+import { RISerialNumber } from './receivingInspectionModals/RISerialNumber/RISerialNumber.component';
+import { RITraceability } from './receivingInspectionModals/RITraceability/RITraceability.component';
 
 export type ReceivingInspectionDomainEventTypes = 
 "CUSTOM_DATE_TIME_MODIFIED" 
@@ -136,6 +138,8 @@ export class ReceivingInspectionDomain extends EventQueueService<ReceivingInspec
     partFamilyFindForm = new LazyLoadedChildHelper<PartFamilyFindFormComponent>();
     dataSegmentFindForm = new LazyLoadedChildHelper<DataSegmentFindFormComponent>();
     riInitiationModal = new LazyLoadedChildHelper<RIInitiation>();
+    riSerialModal = new LazyLoadedChildHelper<RISerialNumber>();
+    riTraceabilityModal = new LazyLoadedChildHelper<RITraceability>();
     // Criteria tab data
     riFirstArticle: RiFirstArticle;
     riFirstArticleTransact: RiFirstArticleTransact[];

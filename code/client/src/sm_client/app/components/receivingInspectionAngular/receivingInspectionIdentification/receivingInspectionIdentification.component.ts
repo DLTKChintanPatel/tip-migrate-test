@@ -234,6 +234,7 @@ export class ReceivingInspectionIdentification extends ReceivingInspectionCommon
         this.isFromRiUIConfig = false;
         this.findFormLoaded = {};
         this.savedManufacturer = null;
+        this.state = this.tipSharedService.stateInfoService.stateInfo.currentState;
         
         this.editAccessBasedOnModuleSetup = this.domain.allowViewEditInspections || (!this.objectIsEmpty(this.domain.currentSelectedRI)  && this.domain.currentSelectedRI.startedBy == this.userData.loginId);
 

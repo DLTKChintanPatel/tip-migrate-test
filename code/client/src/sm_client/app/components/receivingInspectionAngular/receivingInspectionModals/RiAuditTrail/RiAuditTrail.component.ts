@@ -96,7 +96,7 @@ export class RiAuditTrail  extends BaseComponentController implements OnInit, On
     getRiIdentAuditGridConfig(self) {
         //Load default config from Grid Component
         let gridConfig = GridComponent.getGridDefaultConfig(this.riIdentAuditGridContainer);
-        gridConfig.columns = self.RiAuditTrailService.getRiIdentAuditTrailListGridColumns(self.vari[0]);
+        gridConfig.columns = self.riAuditTrailService.getRiIdentAuditTrailListGridColumns(self.vari[0]);
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.allowColumnReordering = true;
@@ -135,7 +135,7 @@ export class RiAuditTrail  extends BaseComponentController implements OnInit, On
     getRiTransactAuditGridConfig(self) {
         //Load default config from Grid Component
         let gridConfig = GridComponent.getGridDefaultConfig(this.riTransactAuditGridContainer);
-        gridConfig.columns = self.RiAuditTrailService.getRiTransactAuditTrailListGridColumns(self.vari[0]);
+        gridConfig.columns = self.riAuditTrailService.getRiTransactAuditTrailListGridColumns(self.vari[0]);
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.allowColumnReordering = true;

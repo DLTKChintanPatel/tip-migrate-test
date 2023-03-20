@@ -18,6 +18,9 @@ import { RiAuditTrailModule } from "../../receivingInspectionModals/RiAuditTrail
 import { OperationFindFormModule } from "../../../common/findFormAngular/operationFindForm/operationFindForm.module";
 import { RiLabelModule } from "../../receivingInspectionModals/riLabel/riLabel.module";
 import { LocationFindFormModule } from "../../../common/findFormAngular/locationFindForm/locationFindForm.module";
+import { RiNcHistoryModule } from "../../receivingInspectionModals/RiNcHistory/RiNcHistory.module";
+import { TipUidFormModule } from "../../../common/uidFormAngular/tipUidForm.module";
+import { MemoTextFindFormModule } from "../../../common/findFormAngular/memoTextFindForm/memoTextFindForm.module";
 
 
 @NgModule({
@@ -37,6 +40,9 @@ import { LocationFindFormModule } from "../../../common/findFormAngular/location
         OperationFindFormModule,
         RiLabelModule,
         LocationFindFormModule,
+        RiNcHistoryModule,
+        TipUidFormModule,
+        MemoTextFindFormModule,
         UIRouterModule.forChild({
             states: [
                 TraceableResultState

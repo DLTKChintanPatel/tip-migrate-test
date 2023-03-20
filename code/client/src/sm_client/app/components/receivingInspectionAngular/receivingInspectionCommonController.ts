@@ -68,9 +68,10 @@ import { saveAttachmentBars } from '../attachmentBar/attachmentBar';
     clauseAttachSettings: any;
     clauseIdNotesText: any;
     saveKeyDataToDbFunction: Function;
-  
+    state: string;
     poLineText: any;
     poLineHeaderText: any;
+    riSubTierAssociationsToSave:any;
 
     constructor( name: string, public receivingInspectionService: ReceivingInspectionService,  public domain: ReceivingInspectionDomain, 
         public notificationService: NotificationService, public tipSharedService: TipSharedService, public loadRiSetupData?: boolean) {
@@ -88,7 +89,7 @@ import { saveAttachmentBars } from '../attachmentBar/attachmentBar';
         this.domain.allAttachmentBarSettings = [];
 
       
-
+       
         if (!this.domain.riPwadmin) {
             this.getRiPwadmin();
         }
@@ -1325,7 +1326,9 @@ import { saveAttachmentBars } from '../attachmentBar/attachmentBar';
         });
     }
 
-    updateTransactList(data, deleteMissing) {
+    updateTransactList(e) {
+        let data = e.data;
+        let deleteMissing = e.deleteMissing;
         this.transactList = lodash.cloneDeep(data);
         this.transactList.forEach(item => {
             item.shelfLifeExpire =dateToFrmtDate(item.shelfLifeExpire);
@@ -1509,8 +1512,10 @@ import { saveAttachmentBars } from '../attachmentBar/attachmentBar';
     
     saveChanges() {
         //todo 
-        let promise = new Promise<string>((resolve)=>{});
-        if (!this.tipSharedService.stateInfoService.stateInfo.currentState.includes('receivinginspectioncriteria')) {
+        let promise = new Promise<any>((resolve)=>{
+             resolve([]);
+        });
+        if (!this.tipSharedService.stateInfoService.getCurrentState().includes('receivinginspectioncriteria')) {
             promise = saveAttachmentBars(this.domain.allAttachmentBarSettings);
         }
         promise.then(() => {
@@ -1674,6 +1679,28 @@ import { saveAttachmentBars } from '../attachmentBar/attachmentBar';
                 this.performNextStep(...this.domain.performNextStepParams);
             }
         }
+    }
+
+    riAssocaitedSubTierSuppliersCLickOk() {
+        this.riSubTierAssociationsToSave =  [];
+        if ( !this.domain.saveRiSubTiersFromInitiation ) {
+            return new Promise((resolve, reject) => {
+                resolve([]);
+            });
+        }
+    
+        return this.validateAssociatedSubTierSuppliers().then(response => {
+            if (response) {
+                for (let i = 0; i < this.domain.currentSelectedAssociatedSubTierSuppliers.length; i++) {
+                    let associatedSubTier: any = {};
+                    associatedSubTier.riRecordPk = this.domain.currentSelectedRI.riRecordPk;
+                    associatedSubTier.businessUnit = this.userData.businessUnit;
+                    associatedSubTier.subTierName = this.domain.currentSelectedAssociatedSubTierSuppliers[i].supplierName;
+                    associatedSubTier.subTierNumber = this.domain.currentSelectedAssociatedSubTierSuppliers[i].supplierNumber;
+                    this.riSubTierAssociationsToSave.push(associatedSubTier);
+                }
+            }
+        });
     }
 
     warningClickOk() {

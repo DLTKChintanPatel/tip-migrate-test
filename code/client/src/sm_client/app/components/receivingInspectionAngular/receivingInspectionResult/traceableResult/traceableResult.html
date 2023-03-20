@@ -650,3 +650,12 @@
 <riaudittrailmodal lang="vari[0]" parentscope="vm" ng-if="findFormLoaded.riaudittrailmodal"></riaudittrailmodal>
 <tipuidform lang="vari[0]" parentscope="vm" ng-if="findFormLoaded.tipuidform"></tipuidform>
 <rilabelmodal lang="vari[0]" parentscope="vm" ng-if="findFormLoaded.rilabelmodal"></rilabelmodal> -->
+
+<tip-memo-text-find-form [lang]="vari[0]" [moduleType]="moduleType" [isStandardText]="true" (onOkClicked)="memoTextFindFormGridClickOK($event)"></tip-memo-text-find-form>
+<tip-uid-form
+    [lang]="vari[0]"
+    *ngIf="uidForm.componentLoaded"
+></tip-uid-form>
+<ri-nc-history-modal
+    *ngIf="riNcHistoryModal.componentLoaded"
+></ri-nc-history-modal>

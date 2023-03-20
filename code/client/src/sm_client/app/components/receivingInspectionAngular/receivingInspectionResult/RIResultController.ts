@@ -48,7 +48,7 @@ import { RiNcHistory } from '../receivingInspectionModals/RiNcHistory/RiNcHistor
 export class RIResultController extends ReceivingInspectionCommonController implements OnInit, OnDestroy {
     messageDialogBoxService: MessageDialogBoxAngularService;
     isInspectionComplete: boolean;
-    findFormLoaded: any;
+    findFormLoaded: any= {};
     resultAcceptedWarnings: string[];
     failedCriteriaListGridContainer: string;
     failedCriteriaGenericName: string;
@@ -101,7 +101,7 @@ export class RIResultController extends ReceivingInspectionCommonController impl
     failedCriteriaListGrid: GridComponent;
     failedCriteriaQtyInsp: number;
     failedCriteriaQtyMrb: number;
-    memoTextFindForm: MemoTextFindFormComponent;
+    //memoTextFindForm: MemoTextFindFormComponent;
     memoTextModuleType: string;
     zoomMemo: TipZoomMemoFormComponent;
     inspectorRemarkElement: ZoomElementDataType;
@@ -109,10 +109,13 @@ export class RIResultController extends ReceivingInspectionCommonController impl
     linkedNcCreationPrompt: TipLinkedNcCreationPromptComponent;
     riNcHistory: RiNcHistory;
 
+    riNcHistoryModal = new LazyLoadedChildHelper<RiNcHistory>();
+    memoTextFindForm = new LazyLoadedChildHelper<MemoTextFindFormComponent>();
+
     constructor(public receivingInspectionService: ReceivingInspectionService, 
-        public receivingInspectionDomain: ReceivingInspectionDomain, public riParametersDomain: RiParametersDomain,
+        public domain: ReceivingInspectionDomain, public riParametersDomain: RiParametersDomain,
         notificationService: NotificationService, public tipSharedService: TipSharedService) {
-        super('resultRi', receivingInspectionService, receivingInspectionDomain, notificationService, tipSharedService, true);
+        super('resultRi', receivingInspectionService, domain, notificationService, tipSharedService, true);
         this.receivingInspectionService = receivingInspectionService;
         this.messageDialogBoxService = tipSharedService.messageDialogBoxAngularService;
         this.riFirstArticle = {};
@@ -1159,7 +1162,10 @@ export class RIResultController extends ReceivingInspectionCommonController impl
         // setTimeout(() => {
         //     openRiNcHistoryModal();
         // }, 0);
-        this.riNcHistory.openRiNcHistoryModal();
+        //this.riNcHistory.openRiNcHistoryModal();
+        this.riNcHistoryModal.loadComponent().then(element=>{
+                element.openRiNcHistoryModal();
+        });
     }
 
     showWarningMessages(message) {
@@ -1842,12 +1848,19 @@ export class RIResultController extends ReceivingInspectionCommonController impl
         //     angular.element('#memoTextQuery').modal('show');
         //     openMemoTextFindForm(this, "appliesToRiResult");
         // }, 0);
-        this.memoTextModuleType = "appliesToRiResult";
-        this.memoTextFindForm.showFindForm();
+        //this.memoTextModuleType = "appliesToRiResult";
+        //this.memoTextFindForm.showFindForm();
+        this.memoTextFindForm.loadComponent().then(element=>{
+            element.showFindForm(false);
+        })
+
     }
 
-    memoTextFindFormGridClickOK(data, attachmentGrp, attachSetting) {
+    memoTextFindFormGridClickOK(e) {
         // angular.element("#memoTextQuery").modal("hide");
+        let data = e.memoText;
+        let attachmentGrp= e.attachmentGrp;
+        let attachSetting = e.attachmentSettings;
         if (this.domain.modifiedRiIdentRec.riRecord.resultText) {
             this.domain.modifiedRiIdentRec.riRecord.resultText = data + this.domain.modifiedRiIdentRec.riRecord.resultText;
         } else {

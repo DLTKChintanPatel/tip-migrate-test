@@ -221,7 +221,7 @@ export class RiAssociatedSubTierSuppliersListing  extends  ReceivingInspectionCo
 
     deleteDisable() {
         let currentSelectedRecord = [];
-        let dataGrid = this.dataGrid.getGridInstance();
+        let dataGrid = this.dataGrid?.getGridInstance();
         if (dataGrid) {
             currentSelectedRecord = dataGrid.getSelectedRowsData();
         }

@@ -42,6 +42,9 @@ import { LocationFindFormComponent, LocationFindFormEvent } from '../../../commo
 import { isNullOrEmpty } from 'src/sm_client/app/utils/objectUtils';
 import { firstValueFrom } from 'src/sm_client/app/utils/observableUtils';
 import Query from "devextreme/data/query"
+import { RiNcHistory } from '../../receivingInspectionModals/RiNcHistory/RiNcHistory.component';
+import { TipUidFormComponent } from '../../../common/uidFormAngular/tipUidForm.component';
+import { MemoTextFindFormComponent } from '../../../common/findFormAngular/memoTextFindForm/memoTextFindForm.component';
 
 @Component({
     selector: 'traceable-result',
@@ -129,6 +132,22 @@ export class TraceableResult extends RIResultController implements OnInit, OnDes
         this.locationFindForm.componentSetter(element);
     }
 
+    uidForm = new LazyLoadedChildHelper<TipUidFormComponent>();
+    @ViewChild(TipUidFormComponent) set uidFormInit(element: TipUidFormComponent) {
+        this.uidForm.componentSetter(element);
+    }
+
+
+    riNcHistoryModal = new LazyLoadedChildHelper<RiNcHistory>();
+    @ViewChild(RiNcHistory) set riNcHistoryModalInit(element: RiNcHistory) {
+        this.riNcHistoryModal.componentSetter(element);
+    }
+
+   
+    @ViewChild(MemoTextFindFormComponent) set MemoTextFindFormInit(e: MemoTextFindFormComponent) {
+        this.memoTextFindForm.componentSetter(e);
+    }
+
     @ViewChild("resultsCommentsTextEditor") resultsCommentsTextEditor: DxHtmlEditorComponent;
     @ViewChild("scopeFaiCommentsTextEditor") scopeFaiCommentsTextEditor: DxHtmlEditorComponent;
     @ViewChild("RiTraceableResultDataGrid") traceableResultDataGrid: GridComponent;
@@ -140,7 +159,7 @@ export class TraceableResult extends RIResultController implements OnInit, OnDes
     @ViewChild('assignTraceabilityModal', { static: false }) assignTraceabilityModal: ElementRef;
     @ViewChild('sfeSnCreateConfigModal', { static: false }) sfeSnCreateConfigModal: ElementRef;
     @ViewChild('bomPartRevisionModal', { static: false }) bomPartRevisionModal: ElementRef;
-
+    moduleType:string= "appliesToRiResult";
 
     constructor ( public traceableResultService: TraceableResultService, public receivingInspectionService: ReceivingInspectionService, 
         public receivingInspectionDomain: ReceivingInspectionDomain, public riParametersDomain: RiParametersDomain,
@@ -749,6 +768,7 @@ export class TraceableResult extends RIResultController implements OnInit, OnDes
                 dataGrid.selectRows(selectedRows, false);
             } else {
                 dataGrid.selectRows(selectedRows[0], false);
+                dataGrid.refresh();
                 dataGrid.repaint();
             }
             this.domain.setFlagChange(true);
@@ -1229,13 +1249,13 @@ export class TraceableResult extends RIResultController implements OnInit, OnDes
             this.tccData.operationCode = this.defaultOperationCode;
         }
         this.assignViewDataSourcesTc(this.tccTopView, this.tccMiddleView, this.tccBottomView);
-        this.tipSharedService.messageDialogBoxAngularService.show(this.defaultOperationWarningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then((res) => {
-            if (res == this.enums.MESSAGE_DIALOG_BOX.YES) {
-                this.useDefaultOpCode(true);
-            } else{
-                this.useDefaultOpCode(false);
-            }
-        });
+        // this.tipSharedService.messageDialogBoxAngularService.show(this.defaultOperationWarningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then((res) => {
+        //     if (res == this.enums.MESSAGE_DIALOG_BOX.YES) {
+        //         this.useDefaultOpCode(true);
+        //     } else{
+        //         this.useDefaultOpCode(false);
+        //     }
+        // });
     }
 
     createTCConfig() {
@@ -1510,6 +1530,10 @@ export class TraceableResult extends RIResultController implements OnInit, OnDes
         this.findFormLoaded.tipuidform = true;
         // Todo: need to do this after migrating openUidForm
         // openUidForm(this, rows, true, "RI", this.domain.modifiedRiIdentRec.riRecord.supplier, this.domain.modifiedRiIdentRec.riRecord.siteCode);
+        this.uidForm.loadComponent().then(element=>{
+            element.openUidForm(this, rows, true, "RI", this.domain.modifiedRiIdentRec.riRecord.supplier, this.domain.modifiedRiIdentRec.riRecord.siteCode);
+        })
+
     }
 
     saveUidRow(row: any) {

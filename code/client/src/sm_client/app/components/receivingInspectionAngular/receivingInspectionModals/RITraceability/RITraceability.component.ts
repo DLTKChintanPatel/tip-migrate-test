@@ -29,7 +29,7 @@ import { GRID_CONTAINERS_GENERIC_NAMES } from '../../../common/enums-angular';
 })
 export class RITraceability extends  ReceivingInspectionCommonController implements OnInit, OnDestroy, AfterViewInit {
     @Input() lang: any;
-    @Output() saveevent= new EventEmitter<any>();
+    @Output() saveEvent= new EventEmitter<any>();
     @Output() cancelTraceableModal= new EventEmitter<any>();
     riTraceabilityGridContainer: string;
     RIAddRemoveTraceabilityGridGenericNameNonSerialized: string;
@@ -130,7 +130,7 @@ export class RITraceability extends  ReceivingInspectionCommonController impleme
     }
 
     refreshMainGrid() {
-        let grid = this.dataGrid.getGridInstance();
+        let grid = this.dataGrid?.getGridInstance();
         if (grid) {
             grid.refresh();
         }
@@ -169,7 +169,7 @@ export class RITraceability extends  ReceivingInspectionCommonController impleme
             promise.then(() => {
                 this.populateGridIfMultipleShipment();
                 setTimeout(function () {
-                    let dataGrid = this.dataGrid.getGridInstance();
+                    let dataGrid = this.dataGrid?.getGridInstance();
 
                     if (dataGrid) {
                         dataGrid.beginUpdate();
@@ -255,18 +255,18 @@ export class RITraceability extends  ReceivingInspectionCommonController impleme
     }
 
     clickOK() {
-        let dataGrid = this.dataGrid.getGridInstance();
+        let dataGrid = this.dataGrid?.getGridInstance();
         dataGrid.saveEditData().then(() => {
             if (this.validateQty()) {
                 if (this.domain.initiationRecordsSavedLocally) {
                     this.saveTransactListLocally();
                     this.updateRiRecordLocally(this.riTraceGridData, false);
                 } else {
-                   let data = {
-                    "riTraceGridData": lodash.cloneDeep(this.riTraceGridData),
+                   let response = {
+                    "data": lodash.cloneDeep(this.riTraceGridData),
                     "deleteMissing": true
                    }
-                   this.saveevent.emit(data);
+                   this.saveEvent.emit(response);
 
                 }
             }
@@ -280,7 +280,7 @@ export class RITraceability extends  ReceivingInspectionCommonController impleme
     clickCancel() {
         this.riTraceGridData = [];
         this.clearTraceableFields();
-        let dataGrid = this.dataGrid.getGridInstance();
+        let dataGrid = this.dataGrid?.getGridInstance();
         dataGrid.refresh();
         if (this.cancelTraceableModal && !this.domain.initiationRecordsSavedLocally) {
             this.cancelTraceableModal.emit();
@@ -325,7 +325,7 @@ export class RITraceability extends  ReceivingInspectionCommonController impleme
     defaultTraceable() {
         let inventoryItemNumberCount = this.riTraceGridData.filter((f) => f.inventoryItemNumber == this.inventoryItemNumber);
         if ( inventoryItemNumberCount.length > 0 ) {
-            let dataGrid = this.dataGrid.getGridInstance();
+            let dataGrid = this.dataGrid?.getGridInstance();
             let row = dataGrid.getSelectedRowsData();
             if (row[0].inventoryItemNumber != this.inventoryItemNumber) {
                 this.warningMessage = this.vari[0].RI_INVENTORY_ITEM_NUMBER_DUPLICATE;
@@ -334,7 +334,7 @@ export class RITraceability extends  ReceivingInspectionCommonController impleme
             }
         }
         if (this.riTraceGridData) {
-            let dataGrid = this.dataGrid.getGridInstance();
+            let dataGrid = this.dataGrid?.getGridInstance();
             let rows = dataGrid.getSelectedRowsData();
             for (let i = 0; i < rows.length; i++) {
                 let row = rows[i];
@@ -479,7 +479,7 @@ export class RITraceability extends  ReceivingInspectionCommonController impleme
     }
 
     addTraceRow() {
-        let dataGrid = this.dataGrid.getGridInstance();
+        let dataGrid = this.dataGrid?.getGridInstance();
 
         if (!this.shelfLifeExpire) {
             this.shelfLifeExpire =
@@ -498,7 +498,7 @@ export class RITraceability extends  ReceivingInspectionCommonController impleme
     }
 
     removeTraceRow() {
-        let dataGrid = this.dataGrid.getGridInstance();
+        let dataGrid = this.dataGrid?.getGridInstance();
         let selectedRows = dataGrid.getSelectedRowsData();
         let idx = this.riTraceGridData.findIndex(function (tran) {
             return tran === selectedRows[0];
@@ -538,7 +538,7 @@ export class RITraceability extends  ReceivingInspectionCommonController impleme
     }
 
     cantDeleteTrace() {
-        let dataGrid = this.dataGrid.getGridInstance();
+        let dataGrid = this.dataGrid?.getGridInstance();
         let selectedRows = isNullOrUndefined(dataGrid) ? [] : dataGrid.getSelectedRowsData();
         if (isNullOrUndefined(selectedRows) || selectedRows.length < 1) {
             return true;
@@ -558,7 +558,7 @@ export class RITraceability extends  ReceivingInspectionCommonController impleme
         let traceFromHost = this.domain.modifiedRiIdentRec.riRecord.traceFromHost.split(',');
         return traceFromHost.find(item => item.trim() == "LOT") && this.domain.modifiedRiIdentRec.traceByInventoryItemNumber === "T";
     }
-    openRITraceabilityModal(childModal, parentDomain) {
+    openRITraceabilityModal(childModal, parentDomain?:any) {
            this.riTraceGridData = [];
            if (childModal) {
                ($(this.riTraceabilityModal.nativeElement) as any).modal({ "backdrop": false } );

@@ -44,7 +44,7 @@
 
     <div class="pull-right">
         <button class="btn btn-primary" type="button" title="{{vari[0].INITIATE }}" attr.title="{{vari[0].INITIATE }}"
-            [disabled]= "domain.isScreenReadOnly || domain.isIdentificationTabEdited || domain.readOnlyRiRecord || getInspStatus() != 'W' || domain.lockedByOther || state == 'app.receivinginspection.receivinginspectionlist'"
+            [disabled]= "disabledInitiate()"
             (click)="openInitiationModal()">
             <div class="fixed-length" style="width: 70px;">{{vari[0].INITIATE }}</div>
         </button>
@@ -914,7 +914,7 @@
 <!-- <ritraceabilitymodal></ritraceabilitymodal>  -->
 
 <!-- <tipsourcecreate lang="vari[0]" pagescope="vm" *ngIf="findFormLoaded.tipsourcecreate"></tipsourcecreate> -->
-<ri-initiation-modal [lang]="vari[0]" (okfunction)="RIInitiationClickOK($event)"></ri-initiation-modal>
+<ri-initiation-modal [lang]="vari[0]" *ngIf="domain.riInitiationModal.componentLoaded" (okfunction)="RIInitiationClickOK($event)"></ri-initiation-modal>
 <!-- <ri-select-si-modal [lang]="vari[0]" (okfunction)="riSelectSIClickOk($event)" (cancelfunction)="riSelectSIClickCancel($event)"></ri-select-si-modal> -->
 <tip-part-number-find-form [lang]="vari[0]" *ngIf="domain.partNumberFindForm.componentLoaded" style="z-index: 1090;" (onOkClicked)="partNumberFindFormGridClickOK($event)"></tip-part-number-find-form>
 <tip-part-group-find-form [lang]="vari[0]" *ngIf="domain.partGroupFindForm.componentLoaded" style="z-index: 1090;" (onOkClicked)="partGroupFindFormGridClickOK($event)"></tip-part-group-find-form>
@@ -929,3 +929,17 @@
 <!-- Data segment find form -->
 <tip-data-segment-find-form [lang]="vari[0]"  *ngIf="domain.dataSegmentFindForm.componentLoaded" (onOkClicked)="dataSegmentFindFormGridClickOK($event)">
 </tip-data-segment-find-form>
+
+<ri-serial-number-modal [lang]="vari[0]"  
+*ngIf="domain.riSerialModal.componentLoaded" 
+(saveEvent)="updateSerialList($event)"
+(confirmModalYesEvent)="reinspectRecord($event)"
+(warningModalOkEvent)="reinspectRecord($event)"
+></ri-serial-number-modal>
+
+<ri-traceability-modal
+[lang]="vari[0]"
+*ngIf="domain.riTraceabilityModal.componentLoaded" 
+(saveEvent) ="updateTransactList($event)"
+
+></ri-traceability-modal>

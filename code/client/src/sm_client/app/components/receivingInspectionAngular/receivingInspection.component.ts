@@ -59,6 +59,8 @@ import { RiTransactDTO } from '../../common/dataservice/dto/riTransactDTO.model'
 import { DataSegmentFindFormComponent } from '../common/findFormAngular/dataSegmentFindForm/dataSegmentFindForm.component';
 import { RIInitiation } from './receivingInspectionModals/RIInitiation/RIInitiation.component';
 import { LazyLoadedChildHelper } from '../../sharedTools/LazyLoadedChildHelper';
+import { RISerialNumber } from './receivingInspectionModals/RISerialNumber/RISerialNumber.component';
+import { RITraceability } from './receivingInspectionModals/RITraceability/RITraceability.component';
 @Component({
     selector: 'receiving-inspection',
     templateUrl: './receivinginspection.html'
@@ -71,7 +73,7 @@ keyDataGridContainer: string;
 inspectionTypeList:any;
 resolveInventoryPromise: any;
 invalidInventoryListGridContainer:string;
-riSubTierAssociationsToSave:any;
+
 
 isModifyKeyDataOkClicked: boolean;
 
@@ -89,7 +91,6 @@ keyDataModifiedRow: any;
 keyDataSavedRow: any;
 keyDataGridConfig: TipGridConfig<RiTransactDTO>;
 receivingInspectionModifyKeyResultRowData: any[];
-state: string;
 @ViewChild('previewCriteria', { static: false }) previewCriteriaModal: ElementRef;
 @ViewChild('modifyKeyDataModal', { static: false }) modifyKeyDataModal: ElementRef;
 @ViewChild('purchasingDetails', { static: false }) purchasingDetails: ElementRef;
@@ -138,6 +139,15 @@ state: string;
 @ViewChild(RIInitiation) set RIInitiationInit(element: RIInitiation) {
     this.domain.riInitiationModal.componentSetter(element);
 }
+
+@ViewChild(RISerialNumber) set RISerialNumberInit(element: RISerialNumber) {
+    this.domain.riSerialModal.componentSetter(element);
+}
+
+@ViewChild(RITraceability) set RITraceabilityInit(element: RITraceability) {
+    this.domain.riTraceabilityModal.componentSetter(element);
+}
+
 
 @ViewChild(TipDownloadFileComponent) tipDownloadFileComponent: TipDownloadFileComponent;
 @ViewChild("ClauseNoteEditor") clauseIdNotesHtmlEditorComponent: DxHtmlEditorComponent;   
@@ -199,6 +209,11 @@ ngAfterViewInit(): void {
 ngOnDestroy(): void {
 super.onDestroy();
 
+}
+
+disabledInitiate(){
+   // return this.domain.isScreenReadOnly || this.domain.isIdentificationTabEdited || this.domain.readOnlyRiRecord || this.getInspStatus() != 'W' || this.domain.lockedByOther || this.state == 'app.receivinginspection.receivinginspectionlist';
+    return this.domain.isScreenReadOnly || this.domain.isIdentificationTabEdited || this.domain.readOnlyRiRecord || this.getInspStatus() != 'W' || this.domain.lockedByOther;
 }
 
 activate() {
@@ -497,27 +512,7 @@ riInventoryMasterClickCancel() {
     this.resolveInventoryPromise();
 }
 
-riAssocaitedSubTierSuppliersCLickOk() {
-    this.riSubTierAssociationsToSave =  [];
-    if ( !this.domain.saveRiSubTiersFromInitiation ) {
-        return new Promise((resolve, reject) => {
-            resolve([]);
-        });
-    }
 
-    return this.validateAssociatedSubTierSuppliers().then(response => {
-        if (response) {
-            for (let i = 0; i < this.domain.currentSelectedAssociatedSubTierSuppliers.length; i++) {
-                let associatedSubTier: any = {};
-                associatedSubTier.riRecordPk = this.domain.currentSelectedRI.riRecordPk;
-                associatedSubTier.businessUnit = this.userData.businessUnit;
-                associatedSubTier.subTierName = this.domain.currentSelectedAssociatedSubTierSuppliers[i].supplierName;
-                associatedSubTier.subTierNumber = this.domain.currentSelectedAssociatedSubTierSuppliers[i].supplierNumber;
-                this.riSubTierAssociationsToSave.push(associatedSubTier);
-            }
-        }
-    });
-}
 
 RIInitiationClickCancel() {
     this.unlockRecord(this.domain.currentSelectedRI.risn);

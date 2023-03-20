@@ -22,6 +22,7 @@ import { TipUiSortableOptions } from '../../../tipBasicComponents/tip-ui-sortabl
 import { ReceivingInspectionDomain } from '../../receivingInspection.domain';
 import { ReceivingInspectionService } from '../../receivingInspection.service';
 import { ReceivingInspectionCommonController } from '../../receivingInspectionCommonController';
+import { RiAssociatedSubTierSuppliersListing } from '../riAssociatedSubTierSuppliersListing/riAssociatedSubTierSuppliersListing.component';
 import { openRISerialNumberModal } from '../RISerialNumber/RISerialNumber.controller';
 import { openRITraceabilityModal } from '../RITraceability/RITraceability.controller';
 import { openRIAssociatedSubTierSuppliersListingModal } from './../riAssociatedSubTierSuppliersListing/riAssociatedSubTierSuppliersListing.controller';
@@ -32,7 +33,7 @@ import { RIInitiationService } from './RIInitiation.service';
     selector: 'ri-initiation-modal',
     templateUrl: './RIInitiation.html'
 })
-export class RIInitiation extends  ReceivingInspectionCommonController implements OnInit, OnDestroy, AfterViewInit{
+export class RIInitiation extends  ReceivingInspectionCommonController implements OnInit, OnDestroy{
     @Input() lang: any;
     @Output() okfunction= new EventEmitter<any>();
     @Output() RIInitiationClickCancel= new EventEmitter<any>();
@@ -71,6 +72,11 @@ export class RIInitiation extends  ReceivingInspectionCommonController implement
     @ViewChild(TipInfoDrilldownComponent) set infoDrillDownInit(element: TipInfoDrilldownComponent) {
         this.infoDrillDown.componentSetter(element);
     }
+
+    subTierModal: LazyLoadedChildHelper<RiAssociatedSubTierSuppliersListing> = new LazyLoadedChildHelper();
+    @ViewChild(RiAssociatedSubTierSuppliersListing) set subTierModalInit(element: RiAssociatedSubTierSuppliersListing) {
+        this.subTierModal.componentSetter(element);
+    }
     
     constructor(public riInitiationService: RIInitiationService, public domain: ReceivingInspectionDomain, public receivingInspectionService:ReceivingInspectionService, public notificationService: NotificationService, public tipSharedService: TipSharedService ) {
         super("RIInitiation", receivingInspectionService, domain, notificationService, tipSharedService);
@@ -99,9 +105,6 @@ export class RIInitiation extends  ReceivingInspectionCommonController implement
     }
     ngOnDestroy(): void {
         super.onDestroy();
-    }
-    ngAfterViewInit(): void {
-        throw new Error('Method not implemented.');
     }
 
     clickOK() {
@@ -496,7 +499,7 @@ export class RIInitiation extends  ReceivingInspectionCommonController implement
                 "isReadOnly":              this.isFieldsReadOnly || this.domain.riSetup.allowModPartRev == 'F',
                 "isRequired":              false,
                 "drawRedBorder":           this.domain.drawRedBorderRiIdent['partRevision'],
-                "dataSourceName":          "inspectionParams",
+                "dataSource":         this.inspectionParams,
                 "maxlength":               20,
                 "bindValue":               "partRevision",
                 "isLockIconVisible":       false,
@@ -513,7 +516,7 @@ export class RIInitiation extends  ReceivingInspectionCommonController implement
                 "isReadOnly":              this.isFieldsReadOnly,
                 "isRequired":              this.domain.riSetup.manufactrValidate == 'V',
                 "drawRedBorder":           this.domain.drawRedBorderRiIdent['manufacturer'],
-                "dataSourceName":          "inspectionParams",
+                "dataSource":          this.inspectionParams,
                 "maxlength":               255,
                 "bindValue":               "manufacturer",
                 "ngBlurEvent":         this.manufacturerChanged.bind(this),
@@ -532,7 +535,7 @@ export class RIInitiation extends  ReceivingInspectionCommonController implement
                 "isReadOnly":              this.isFieldsReadOnly,
                 "isRequired":              this.domain.riSetup.factoryValidate == 'V',
                 "drawRedBorder":           this.domain.drawRedBorderRiIdent['factoryCode'],
-                "dataSourceName":          "inspectionParams",
+                "dataSource":          this.inspectionParams,
                 "maxlength":               255,
                 "bindValue":               "factoryCode",
                 "isLockIconVisible":       false,
@@ -550,7 +553,7 @@ export class RIInitiation extends  ReceivingInspectionCommonController implement
                 "isReadOnly":              this.isFieldsReadOnly,
                 "isRequired":              this.domain.riSetup.locationValidate == 'V',
                 "drawRedBorder":           this.domain.drawRedBorderRiIdent['location'],
-                "dataSourceName":          "inspectionParams",
+                "dataSource":          this.inspectionParams,
                 "maxlength":               255,
                 "bindValue":               "location",
                 "isLockIconVisible":       false,
@@ -568,7 +571,7 @@ export class RIInitiation extends  ReceivingInspectionCommonController implement
                 "isReadOnly":              true,
                 "isRequired":              this.domain.riSetup.supplierValidate == 'V',
                 "drawRedBorder":           this.domain.drawRedBorderRiIdent['supplier'],
-                "dataSourceName":          "inspectionParams",
+                "dataSource":          this.inspectionParams,
                 "maxlength":               255,
                 "bindValue":               "supplier",
                 "isLockIconVisible":       false,
@@ -587,7 +590,7 @@ export class RIInitiation extends  ReceivingInspectionCommonController implement
                 "isReadOnly":              this.isFieldsReadOnly || this.domain.riSetup.lockSiteCode == 'T',
                 "isRequired":              this.domain.riSetup.supplierValidate == 'V' && this.userData.businessUnitObj.activateSupplierBySiteCode == 'T',
                 "drawRedBorder":           this.domain.drawRedBorderRiIdent['siteCode'],
-                "dataSourceName":          "inspectionParams",
+                "dataSource":          this.inspectionParams,
                 "maxlength":               255,
                 "bindValue":               "siteCode",
                 "isLockIconVisible":       false,
@@ -605,7 +608,7 @@ export class RIInitiation extends  ReceivingInspectionCommonController implement
                 "isReadOnly":              false,
                 "isRequired":              false,
                 "drawRedBorder":           false,
-                "dataSourceName":          "inspectionParams",
+                "dataSource":          this.inspectionParams,
                 "maxlength":               255,
                 "bindValue":               "iitype",
                 "ngChangeEvent":       this.inspectionTypeChanged.bind(this),
@@ -624,7 +627,7 @@ export class RIInitiation extends  ReceivingInspectionCommonController implement
                 "isReadOnly":              false,
                 "isRequired":              false,
                 "drawRedBorder":           false,
-                "dataSourceName":          "inspectionParams",
+                "dataSource":          this.inspectionParams,
                 "maxlength":               255,
                 "bindValue":               "reinspect",
                 "isLockIconVisible":       false,
@@ -774,11 +777,21 @@ export class RIInitiation extends  ReceivingInspectionCommonController implement
                     }
                 });
             } else {
-                openRISerialNumberModal({ "parentscope":          this,
-                    "saveevent":            "updateSerialList",
-                    "confirmModalYesEvent": "reinspectRecord",
-                    "confirmModalNoEvent":  "",
-                    "warningModalOkEvent":  "reinspectRecord" });
+                let RiSerialNumberRequest={
+                    "parentscope":this,
+                    "saveEvent": this.updateSerialList,
+                    "confirmModalYesEvent": this.reinspectRecord,
+                    "confirmModalNoEven": "",
+                   "warningModalOkEvent": this.reinspectRecord
+                };
+                // openRISerialNumberModal({ "parentscope":          this,
+                //     "saveevent":            "updateSerialList",
+                //     "confirmModalYesEvent": "reinspectRecord",
+                //     "confirmModalNoEvent":  "",
+                //     "warningModalOkEvent":  "reinspectRecord" });
+                this.domain.riSerialModal.loadComponent().then(element =>{
+                    element.openRISerialNumberModal(RiSerialNumberRequest);
+                });
             }
         } else {
             this.tipSharedService.messageDialogBoxAngularService.show(this.getVariMessage("SERIAL_NUMBERS_CANNOT_BE_ASSIGNED_WITH_ONLY_PARTIAL_TRACEABLE_ELEMENTS"), this.enums.MESSAGE_DIALOG_BOX.OK);
@@ -789,7 +802,10 @@ export class RIInitiation extends  ReceivingInspectionCommonController implement
         if (this.isEligibleToOpenTraceabilityModal()) {
             //TODO add after testing traceable modal.
            // openRITraceabilityModal(true, { "parentscope": this, "saveevent": 'updateTransactList' });
-           openRITraceabilityModal(true);
+           //openRITraceabilityModal(true);
+           this.domain.riTraceabilityModal.loadComponent().then(element =>{
+                element.openRITraceabilityModal(true);
+           })
         } else {
             this.tipSharedService.messageDialogBoxAngularService.show(this.getVariMessage("TRACEABLE_ELEMENTS_CANNOT_BE_ADDED_WITH_ONLY_PARTIAL_SERIAL_NUMBER_ASSIGNMENT"), this.enums.MESSAGE_DIALOG_BOX.OK);
         }
@@ -805,7 +821,10 @@ export class RIInitiation extends  ReceivingInspectionCommonController implement
     openRIAssociatedSubTierModal() {
         if (this.domain.riAssociatedSubTierSuppliersGridData && this.domain.riAssociatedSubTierSuppliersGridData.length > 0) {
             
-            this.openRiAssociatedSubTierSuppliersModal();
+            //this.openRiAssociatedSubTierSuppliersModal();
+            this.subTierModal.loadComponent().then(element=>{
+                element.openRIAssociatedSubTierSuppliersListingModal();
+            })
             return;
         }
 

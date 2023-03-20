@@ -31,6 +31,9 @@ import { NonTraceableResultModule } from "./receivingInspectionResult/nonTraceab
 import { TraceableResultModule } from "./receivingInspectionResult/traceableResult/traceableResult.module";
 import { RIInitiationModule } from "./receivingInspectionModals/RIInitiation/RIInitiation.module";
 import { RiSelectSIModule } from "./receivingInspectionModals/riSelectSI/riSelectSI.module";
+import { RISerialNumber } from "./receivingInspectionModals/RISerialNumber/RISerialNumber.component";
+import { RISerialNumberModule } from "./receivingInspectionModals/RISerialNumber/RISerialNumber.module";
+import { RITraceabilityModule } from "./receivingInspectionModals/RITraceability/RITraceability.module";
 
 @NgModule({
   imports: [
@@ -67,6 +70,8 @@ import { RiSelectSIModule } from "./receivingInspectionModals/riSelectSI/riSelec
   NonTraceableResultModule,
   RIInitiationModule,
   RiSelectSIModule,
+  RISerialNumberModule,
+  RITraceabilityModule,
   ],
   entryComponents: [],
   declarations: [ReceivingInspection]
