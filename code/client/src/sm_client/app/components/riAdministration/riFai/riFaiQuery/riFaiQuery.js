@@ -12,7 +12,7 @@ import supplierFindForm from '../../../common/supplierFindForm/supplierFindForm'
 import manufacturerFindForm from '../../../common/manufacturerFindForm/manufacturerFindForm';
 
 import riFaiQueryComponent from './riFaiQuery.component';
-import riFaiQueryService from './riFaiQuery.svc';
+import riFaiQueryService from './riFaiQuery.service';
 
 let riFaiQuery = angular.module( 'rifaiquery', [
     'ui.router', 'dx', 'ngSanitize', 'app.common', 'grid','partnumberfindform', 'supplierfindform', 'manufacturerfindform',

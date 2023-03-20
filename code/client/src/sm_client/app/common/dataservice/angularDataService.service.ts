@@ -2450,6 +2450,11 @@ import { FaiDTO } from './dto/faiDTO.model';
 import { FaiListDTO } from './dto/faiListDTO.model';
 import { IpRecordRequestDTO } from './dto/ipRecordRequestDTO.model';
 import { IpRecordResponseDTO } from './dto/ipRecordResponseDTO.model';
+import { RiFaiTransactRequestDTO } from './dto/riFaiTransactRequestDTO.model';
+import { RiFaiTransactResponseDTO } from './dto/riFaiTransactResponseDTO.model';
+import { RiFaiSaveUpdateDTO } from './dto/riFaiSaveUpdateDTO.model';
+import { RiFaiResultDTO } from './dto/riFaiResultDTO.model';
+import { RiFaiRequestDTO } from './dto/riFaiRequestDTO.model';
 
 
 const HTTP = new WeakMap();
@@ -10608,6 +10613,22 @@ export class AngularDataService {
 
     getIpRecord(params: IpRecordRequestDTO) {
         return this.doPut<IpRecordResponseDTO>("ip/getIpRecord", params);
+    }
+
+    getRiFaiTransact(params: RiFaiTransactRequestDTO) {
+        return this.doPut<RiFaiTransactResponseDTO>('ri/getRiFaiTransact', params);
+    }
+
+    deleteRiFAI(params: RiFaiSaveUpdateDTO) {
+        return this.doPut<RiFaiSaveUpdateDTO>('ri/deleteRiFAI', params);
+    }
+
+    queryRiFai(params: RiFaiRequestDTO) {
+        return this.doPut<RiFaiResultDTO>('ri/queryRiFai', params);
+    }
+
+    riFaiSaveUpdate(params: RiFaiSaveUpdateDTO) {
+        return this.doPut<RiFaiSaveUpdateDTO>('ri/riFaiSaveUpdate', params);
     }
 
 }

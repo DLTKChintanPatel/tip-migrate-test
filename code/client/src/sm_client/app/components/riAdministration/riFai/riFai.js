@@ -13,7 +13,7 @@ import infoDrilldownForm from '../../common/infoDrilldownForm/infoDrilldownForm'
 
 import riFaiComponent from './riFai.component';
 import riFaiDomain from './riFai.domain';
-import riFaiService from './riFai.svc';
+import riFaiService from './riFai.state';
 
 import riFaiQuery from './riFaiQuery/riFaiQuery';
 import riFaiList from './riFaiList/riFaiList';
