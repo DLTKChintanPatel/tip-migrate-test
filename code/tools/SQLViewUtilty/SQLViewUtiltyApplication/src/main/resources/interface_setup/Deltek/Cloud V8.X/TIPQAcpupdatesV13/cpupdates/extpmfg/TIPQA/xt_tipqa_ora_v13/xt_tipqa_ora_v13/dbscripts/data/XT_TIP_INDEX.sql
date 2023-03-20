@@ -518,7 +518,7 @@ BEGIN
                  sysdate,
                  :old.COMPANY_ID
                 );
-END
+END;
 /
 
 
@@ -586,7 +586,7 @@ CREATE OR REPLACE TRIGGER TIPQA_RI_SERIAL_LOT_DELETE_TR
                      (to_date(sysdate, 'yyyy/mm/dd hh24:mi:ss')),
                      :old.SUB_LN_KEY
                     );
-         END
+         END;
 /
 
 DROP PROCEDURE TIPQA_CREATE_TBL_IF_NOT_EXIST
