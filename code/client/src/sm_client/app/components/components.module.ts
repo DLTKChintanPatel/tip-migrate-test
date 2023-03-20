@@ -127,6 +127,10 @@ import { RiMaintenanceModule } from "./riMaintenance/riMaintenance.module";
 import { CheckOutTransactionModule } from "./gageAndTool/process/transactions/checkOutTransaction/checkOutTransaction.module";
 import { RskTypeModule } from "./riskManagement/rskAdministration/rskModuleSetup/rskType/rskType.module";
 import { SerialAssignModule } from "./serialAssign/serialAssign.module";
+import { FaiModule } from "./fai/fai.module";
+import { ConfigurationInterfaceModule } from "./configurationInterface/configurationInterface.module";
+import { IpLotCertificationLetterModule } from "./ipInspect/ipReport/ipLotCertificationLetter/ipLotCertificationLetter.module";
+import { DefaultCalibrationModule } from "./codeMaintenance/defaultCalibration/defaultCalibration.module";
 
 @NgModule({
   imports: [
@@ -251,6 +255,7 @@ import { SerialAssignModule } from "./serialAssign/serialAssign.module";
     CommonCalibrationModule,
     IpInspectModule,
 CharManagementModule,
+    FaiModule,
     FailureModeEffectsModule,
     ItemMasterModule,
     RiCommonCriteriaModule,
@@ -261,7 +266,10 @@ CharManagementModule,
     GtTypeModule,
     RiMaintenanceModule,
     CheckOutTransactionModule,
-    SerialAssignModule,
+ SerialAssignModule,
+    ConfigurationInterfaceModule,
+    IpLotCertificationLetterModule,
+    DefaultCalibrationModule,
   ],
   entryComponents: []
 })

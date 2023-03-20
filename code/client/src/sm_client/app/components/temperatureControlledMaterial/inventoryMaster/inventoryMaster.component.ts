@@ -981,7 +981,7 @@ export class InventoryMasterComponent extends InventoryMasterCommonController im
             let createMethod = this.domain.containerCreateMethod;
             for (let noOfRecord = 1; noOfRecord <= this.domain.numberOfCopies; noOfRecord++) {
                 let container = createMethod == "I" ? nextAutoIncrementContainer : this.domain.currentSelectedIM.container;
-                let nextRecord = {
+                let nextRecord:any = {
                     "recordNumber":        noOfRecord,
                     "initialContainerQty": this.domain.currentSelectedIM.initialContainerQty,
                     "container":           container
