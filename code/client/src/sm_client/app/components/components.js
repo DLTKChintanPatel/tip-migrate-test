@@ -103,7 +103,7 @@ import './statisticalProcessControl/statisticalProcessControl';
 import ComponentController from './components.controller';
 import 'angularjs-dropdown-multiselect';
 // import './documentManagement/documentManagement';
-import './codeMaintenance/gtMaster/gtMaster';
+// import './codeMaintenance/gtMaster/gtMaster';
 //import './codeMaintenance/assetInventory/assetInventory';
 //import './codeMaintenance/assetRepair/assetRepair';
 import './codeMaintenance/gtTransaction/gtTransaction';
@@ -256,7 +256,7 @@ export default angular.module('app.components', [
     // 'app.defaultcalibration',
     // 'app.gttype',
     // 'app.documentmanagement',
-    'app.gtmaster',
+    // 'app.gtmaster',
     //'app.assetrepair',
     //'app.assetinventory',
     'app.gttransaction',

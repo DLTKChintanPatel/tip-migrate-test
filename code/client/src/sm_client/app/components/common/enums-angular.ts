@@ -1427,6 +1427,13 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
   BUSINESS_UNIT_LIST_GRID_CONTAINER = "businessUnitSetupListGridContainer",
   BUSINESS_UNIT_LIST_GENERIC_NAME = "businessUnitSetupGenericName",
 
+  // GT grids
+  GT_MASTER_LIST_GRID_CONTAINER = 'gtMasterListGridContainer',
+  GT_MASTER_LIST_GENERIC_NAME = 'gtMasterList',
+
+  GT_MASTER_LIST_PIVOT_CONTAINER = 'gtMasterListPivotContainer',
+  GT_MASTER_LIST_PIVOT_GENERIC_NAME = 'gtMasterListPivotGenericName',
+
 }
 
 export enum FIND_FORM_USE_CASES {
