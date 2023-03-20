@@ -38,6 +38,7 @@ import { OperationFindFormComponent, OperationFindFormEvent } from '../../../com
 import { openRIAssociatedSubTierSuppliersListingModal } from '../../receivingInspectionModals/riAssociatedSubTierSuppliersListing/riAssociatedSubTierSuppliersListing.controller';
 import { RiAssociatedSubTierSuppliersListing } from '../../receivingInspectionModals/riAssociatedSubTierSuppliersListing/riAssociatedSubTierSuppliersListing.component';
 import { RiLabel } from '../../receivingInspectionModals/riLabel/riLabel.component';
+import { DataSegmentFindFormComponent } from '../../../common/findFormAngular/dataSegmentFindForm/dataSegmentFindForm.component';
 @Component({
     templateUrl: './nonTraceableResult.html',
     selector: 'non-traceable-result'
@@ -124,6 +125,9 @@ export class NonTraceableResult extends RIResultController implements OnInit, On
     NO_TRACEABLE_BOM_FOR_PN: boolean;
     opFindParams: any;
     bomPartRevGridConfig: TipGridConfig<any>;
+    @ViewChild(DataSegmentFindFormComponent) set dataSegmentFindFormInit(element: DataSegmentFindFormComponent) {
+        this.dataSegmentFindForm.componentSetter(element);
+    }
     
     constructor(public nonTraceableResultService: NonTraceableResultService, public domain: ReceivingInspectionDomain, 
         public receivingInspectionService: ReceivingInspectionService, public riParametersDomain: RiParametersDomain, 

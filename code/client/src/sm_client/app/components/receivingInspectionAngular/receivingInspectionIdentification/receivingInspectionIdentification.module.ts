@@ -59,6 +59,7 @@ import { ReceivingInspectionCriteriaModule } from "../receivingInspectionCriteri
     TipModelNumberInfoFormModule,
     RiAuditTrailModule,
     ReceivingInspectionCriteriaModule,
+    DataSegmentFindFormModule,
   ],
   entryComponents: [],
   declarations: [ReceivingInspectionIdentification]

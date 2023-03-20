@@ -21,6 +21,7 @@ import { LocationFindFormModule } from "../../../common/findFormAngular/location
 import { RiNcHistoryModule } from "../../receivingInspectionModals/RiNcHistory/RiNcHistory.module";
 import { TipUidFormModule } from "../../../common/uidFormAngular/tipUidForm.module";
 import { MemoTextFindFormModule } from "../../../common/findFormAngular/memoTextFindForm/memoTextFindForm.module";
+import { DataSegmentFindFormModule } from "../../../common/findFormAngular/dataSegmentFindForm/dataSegmentFindForm.module";
 
 
 @NgModule({
@@ -43,6 +44,7 @@ import { MemoTextFindFormModule } from "../../../common/findFormAngular/memoText
         RiNcHistoryModule,
         TipUidFormModule,
         MemoTextFindFormModule,
+        DataSegmentFindFormModule,
         UIRouterModule.forChild({
             states: [
                 TraceableResultState

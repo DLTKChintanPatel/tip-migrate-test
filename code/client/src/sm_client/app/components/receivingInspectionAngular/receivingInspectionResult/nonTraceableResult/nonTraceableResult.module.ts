@@ -56,6 +56,7 @@ import { LinkedNcCreationPromptModule } from "../../../tipProcessComponents/link
     SpcPastResultsDetailsModule,
     LinkedNcCreationPromptModule,
     DxHtmlEditorModule,
+    DataSegmentFindFormModule,
   ],
   entryComponents: [],
   declarations: [NonTraceableResult]

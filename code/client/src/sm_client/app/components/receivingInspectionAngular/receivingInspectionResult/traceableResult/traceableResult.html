@@ -659,3 +659,6 @@
 <ri-nc-history-modal
     *ngIf="riNcHistoryModal.componentLoaded"
 ></ri-nc-history-modal>
+
+<tip-data-segment-find-form [lang]="vari[0]"  *ngIf="dataSegmentFindForm.componentLoaded" (onOkClicked)="dataSegmentFindFormGridClickOK($event)">
+</tip-data-segment-find-form>

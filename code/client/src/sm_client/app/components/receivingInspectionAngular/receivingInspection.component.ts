@@ -133,7 +133,7 @@ receivingInspectionModifyKeyResultRowData: any[];
     this.domain.partFamilyFindForm.componentSetter(element);
 }
 @ViewChild(DataSegmentFindFormComponent) set dataSegmentFindFormInit(element: DataSegmentFindFormComponent) {
-    this.domain.dataSegmentFindForm.componentSetter(element);
+    this.dataSegmentFindForm.componentSetter(element);
 }
 
 @ViewChild(RIInitiation) set RIInitiationInit(element: RIInitiation) {

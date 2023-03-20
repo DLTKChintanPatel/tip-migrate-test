@@ -25,6 +25,8 @@ import { RiClauseDTO } from '../../common/dataservice/dto/riClauseDTO.model';
 import { RiPoLineItem } from '../../common/dataservice/domain/riPoLineItem.model';
 import { RecordLockingRequestDTO } from '../../common/dataservice/dto/recordLockingRequestDTO.model';
 import { saveAttachmentBars } from '../attachmentBar/attachmentBar';
+import { LazyLoadedChildHelper } from '../../sharedTools/LazyLoadedChildHelper';
+import { DataSegmentFindFormComponent } from '../common/findFormAngular/dataSegmentFindForm/dataSegmentFindForm.component';
 
  export class ReceivingInspectionCommonController extends BaseComponentController{
     loading: boolean;
@@ -72,7 +74,8 @@ import { saveAttachmentBars } from '../attachmentBar/attachmentBar';
     poLineText: any;
     poLineHeaderText: any;
     riSubTierAssociationsToSave:any;
-
+    dataSegmentFindForm = new LazyLoadedChildHelper<DataSegmentFindFormComponent>();
+    
     constructor( name: string, public receivingInspectionService: ReceivingInspectionService,  public domain: ReceivingInspectionDomain, 
         public notificationService: NotificationService, public tipSharedService: TipSharedService, public loadRiSetupData?: boolean) {
         super(name,  tipSharedService.dataService, tipSharedService.uiRouter, domain, tipSharedService);
@@ -221,7 +224,7 @@ import { saveAttachmentBars } from '../attachmentBar/attachmentBar';
         let findFormParams = {
             "appliesTo": "RI"
         };
-        this.domain.dataSegmentFindForm.loadComponent().then(element=>{
+        this.dataSegmentFindForm.loadComponent().then(element=>{
             element.showFindForm(findFormParams);
         })
         // openDataSegmentFindForm(this, false, findFormParams, this.timeout);

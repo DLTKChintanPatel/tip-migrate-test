@@ -45,6 +45,7 @@ import Query from "devextreme/data/query"
 import { RiNcHistory } from '../../receivingInspectionModals/RiNcHistory/RiNcHistory.component';
 import { TipUidFormComponent } from '../../../common/uidFormAngular/tipUidForm.component';
 import { MemoTextFindFormComponent } from '../../../common/findFormAngular/memoTextFindForm/memoTextFindForm.component';
+import { DataSegmentFindFormComponent } from '../../../common/findFormAngular/dataSegmentFindForm/dataSegmentFindForm.component';
 
 @Component({
     selector: 'traceable-result',
@@ -160,7 +161,10 @@ export class TraceableResult extends RIResultController implements OnInit, OnDes
     @ViewChild('sfeSnCreateConfigModal', { static: false }) sfeSnCreateConfigModal: ElementRef;
     @ViewChild('bomPartRevisionModal', { static: false }) bomPartRevisionModal: ElementRef;
     moduleType:string= "appliesToRiResult";
-
+    @ViewChild(DataSegmentFindFormComponent) set dataSegmentFindFormInit(element: DataSegmentFindFormComponent) {
+        this.dataSegmentFindForm.componentSetter(element);
+    }
+    
     constructor ( public traceableResultService: TraceableResultService, public receivingInspectionService: ReceivingInspectionService, 
         public receivingInspectionDomain: ReceivingInspectionDomain, public riParametersDomain: RiParametersDomain,
         notificationService: NotificationService, public tipSharedService: TipSharedService) {

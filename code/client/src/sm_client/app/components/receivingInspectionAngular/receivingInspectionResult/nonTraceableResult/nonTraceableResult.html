@@ -715,3 +715,5 @@
 
 <!-- Data segment find form -->
 <!-- <tipdatasegmentfindform lang='vari[0]' pagescope='vm'></tipdatasegmentfindform> -->
+<tip-data-segment-find-form [lang]="vari[0]"  *ngIf="dataSegmentFindForm.componentLoaded" (onOkClicked)="dataSegmentFindFormGridClickOK($event)">
+</tip-data-segment-find-form>

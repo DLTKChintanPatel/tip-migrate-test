@@ -136,7 +136,6 @@ export class ReceivingInspectionDomain extends EventQueueService<ReceivingInspec
     customerFindForm = new LazyLoadedChildHelper<CustomerFindFormComponent>();
     manufacturerFindForm = new LazyLoadedChildHelper<ManufacturerFindFormComponent>();
     partFamilyFindForm = new LazyLoadedChildHelper<PartFamilyFindFormComponent>();
-    dataSegmentFindForm = new LazyLoadedChildHelper<DataSegmentFindFormComponent>();
     riInitiationModal = new LazyLoadedChildHelper<RIInitiation>();
     riSerialModal = new LazyLoadedChildHelper<RISerialNumber>();
     riTraceabilityModal = new LazyLoadedChildHelper<RITraceability>();

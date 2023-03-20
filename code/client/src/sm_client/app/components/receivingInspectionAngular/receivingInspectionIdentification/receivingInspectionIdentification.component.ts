@@ -107,6 +107,7 @@ import { TipModelNumberInfoFormComponent } from '../../common/tipModelNumberInfo
 import { FindFormModelNumberRequestDTO } from 'src/sm_client/app/common/dataservice/dto/findFormModelNumberRequestDTO.model';
 import { InfoDrilldownRequestDTO } from 'src/sm_client/app/common/dataservice/dto/infoDrilldownRequestDTO.model';
 import { RiAuditTrail } from '../receivingInspectionModals/RiAuditTrail/RiAuditTrail.component';
+import { DataSegmentFindFormComponent } from '../../common/findFormAngular/dataSegmentFindForm/dataSegmentFindForm.component';
 
 @Component({
     templateUrl: './receivingInspectionIdentification.html',
@@ -216,6 +217,9 @@ export class ReceivingInspectionIdentification extends ReceivingInspectionCommon
     riAuditTrail = new LazyLoadedChildHelper<RiAuditTrail>();
     @ViewChild(RiAuditTrail) set riAuditTrailInit(element: RiAuditTrail) {
         this.riAuditTrail.componentSetter(element);
+    }
+    @ViewChild(DataSegmentFindFormComponent) set dataSegmentFindFormInit(element: DataSegmentFindFormComponent) {
+        this.dataSegmentFindForm.componentSetter(element);
     }
 
     constructor(public domain: ReceivingInspectionDomain, public receivingInspectionIdentificationService: ReceivingInspectionIdentificationService, 
