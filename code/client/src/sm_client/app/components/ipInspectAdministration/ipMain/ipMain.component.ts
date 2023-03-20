@@ -1,0 +1,25 @@
+import { Component, OnDestroy, OnInit } from "@angular/core";
+import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
+import { IpMainDomain } from "./ipMain.domain";
+import { IpMainService } from "./ipMain.service";
+import { IpMainCommonController } from "./ipMainCommon.controller";
+
+
+@Component({
+    selector: 'ip-main',
+    templateUrl: './ipMain.html'
+})
+export class IpMainComponent extends IpMainCommonController implements OnInit, OnDestroy {
+
+    constructor(ipMainService: IpMainService, domain: IpMainDomain, tipSharedService: TipSharedService) {
+
+        super('ipMain', ipMainService, domain, tipSharedService);
+    }
+    ngOnInit(): void {
+        super.onInit();
+        super.activate();
+    }
+    ngOnDestroy(): void {
+       super.onDestroy();
+    }
+}

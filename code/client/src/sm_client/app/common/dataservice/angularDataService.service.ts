@@ -10592,7 +10592,7 @@ export class AngularDataService {
         return this.doPut<BaseDTO>("interface/forceStopAgent", params, true);
     }
 
- deleteFirstReceipt(params: FaiDTO) {
+    deleteFirstReceipt(params: FaiDTO) {
         return this.doPut<FaiDTO>('fai/deleteFirstReceipt', params);
     }
     
@@ -10603,6 +10603,7 @@ export class AngularDataService {
     saveFirstReceipt(params: FaiDTO) {
         return this.doPut<FaiDTO>('fai/saveFirstReceipt', params);
     }
+
 
 }
 

@@ -77,8 +77,8 @@ import './codeMaintenance/specificCalibration/specificCalibration';
 // import './ipInspectAdministration/ipGlobalParams1/ipGlobalParams';
 // import './ipInspectAdministration/ipTypeParams/ipTypeParams';
 // import './ipInspectAdministration/ipDefaultCriteria2/ipDefaultCriteria';
-import './ipInspectAdministration/ipMaintenance/ipMaintenance';
-import './ipInspectAdministration/ipMain/ipMain';
+// import './ipInspectAdministration/ipMaintenance/ipMaintenance';
+// import './ipInspectAdministration/ipMain1/ipMain';
 import './statisticalProcessControl/statisticalProcessControl';
 //import './codeMaintenance/assetStatus/assetStatus';
 import './codeMaintenance/defaultCalibration/defaultCalibration';
@@ -232,8 +232,8 @@ export default angular.module('app.components', [
     // 'app.ipglobalparams',
     // 'app.iptypeparams',
     // 'app.ipdefaultcriteria',
-    'app.ipmaintenance',
-    'app.ipmain',
+    // 'app.ipmaintenance',
+    // 'app.ipmain',
     'app.statisticalprocesscontrol',
     'app.trainingmanagement',
     //'app.approvalgroup',

@@ -129,6 +129,7 @@ import { RskTypeModule } from "./riskManagement/rskAdministration/rskModuleSetup
 import { SerialAssignModule } from "./serialAssign/serialAssign.module";
 import { FaiModule } from "./fai/fai.module";
 import { ConfigurationInterfaceModule } from "./configurationInterface/configurationInterface.module";
+import { IpMainModule } from "./ipInspectAdministration/ipMain/ipMain.module";
 
 @NgModule({
   imports: [
@@ -264,8 +265,9 @@ CharManagementModule,
     GtTypeModule,
     RiMaintenanceModule,
     CheckOutTransactionModule,
- SerialAssignModule,
+    SerialAssignModule,
     ConfigurationInterfaceModule,
+    IpMainModule,
   ],
   entryComponents: []
 })

@@ -1423,6 +1423,14 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
   BUSINESS_UNIT_LIST_GRID_CONTAINER = "businessUnitSetupListGridContainer",
   BUSINESS_UNIT_LIST_GENERIC_NAME = "businessUnitSetupGenericName",
 
+  
+ //Ip inspection maintenance
+ IP_MAIN_LIST_GRID_CONTAINER = 'ipMainListGridContainer',
+ IP_MAIN_LIST_GRID_GENERIC_NAME = 'ipMainListGridGenericName',
+ IP_MAIN_SERIAL_GRID_CONTAINER = 'ipMainSerialGridContainer',
+ IP_MAIN_SERIAL_GRID_GENERIC_NAME = 'ipMainSerialGridGenericName',
+
+
 }
 
 export enum FIND_FORM_USE_CASES {
