@@ -73,6 +73,10 @@ export class TraceableElementTransactions extends BaseComponentController implem
 
         this.subscribeToEventQueueService(this.domain, DOMAIN_EVENT_TYPES.SAVE_CHANGES, ()=> {
         });
+
+        this.subscribeToEventQueueService(this.domain, 'UPDATE_RECORD_AND_SAVE', ()=> {
+            this.saveDataToDb(false, false);
+        });
     }
 
     ngOnDestroy(): void {

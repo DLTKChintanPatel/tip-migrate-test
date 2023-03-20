@@ -11,7 +11,7 @@ import { GenericCodeMaintenanceUtils } from 'src/sm_client/app/components/codeMa
 import { GridComponent } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
 import { CodeMaintenanceDomainInterface } from 'src/sm_client/app/interfaces/codeMaintenanceDomain.interface';
 
-export type TraceableElementTransactionsDomainEventTypes = DomainEventTypes | 'OPERATION_CHANGED' | 'DELETE_RECORD';
+export type TraceableElementTransactionsDomainEventTypes = DomainEventTypes | 'OPERATION_CHANGED' | 'DELETE_RECORD' | 'UPDATE_RECORD_AND_SAVE';
 
 @Injectable({
   providedIn: 'root',
@@ -39,6 +39,19 @@ export class TraceableElementTransactionsDomain extends EventQueueService<Tracea
     ncPwAdmin: NcPwadmin;
     accessType: string;
     siteCodeList: string[];
+    hasCustomElement: any;
+
+    sfeViewOnly: boolean;//TODO
+    isTimeLapseElementInStep: boolean;
+    timeLapseOperationBatchData: any;
+    timeLapseElementIndex: number;
+    timeLapseBatchSelectGridData: any;
+    selectedWorkOrderData: any;
+    currentOperationInfo: any;
+    recordAssetGroupsGridData: any;
+    customElementsUpdated: boolean;
+    recordAssetSavedData: any;
+    currentSelectedBatch: any;
 
     constructor () {
         super();

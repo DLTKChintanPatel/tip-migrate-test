@@ -3,10 +3,15 @@
 import { Injectable } from '@angular/core';
 import { map } from 'rxjs/operators';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
+import { CustomElementGetSaveDataRequestDTO } from 'src/sm_client/app/common/dataservice/dto/customElementGetSaveDataRequestDTO.model';
 import { GetTraceStatusInternCustSnRelHistRequestDTO } from 'src/sm_client/app/common/dataservice/dto/getTraceStatusInternCustSnRelHistRequestDTO.model';
 import { MemoRequestDTO } from 'src/sm_client/app/common/dataservice/dto/memoRequestDTO.model';
+import { MinStepSnRequestDTO } from 'src/sm_client/app/common/dataservice/dto/minStepSnRequestDTO.model';
+import { SFEToolUsageDTO } from 'src/sm_client/app/common/dataservice/dto/sFEToolUsageDTO.model';
+import { SFEToolUsageRequestDTO } from 'src/sm_client/app/common/dataservice/dto/sFEToolUsageRequestDTO.model';
 import { SnSpecInstructionsRequestDTO } from 'src/sm_client/app/common/dataservice/dto/snSpecInstructionsRequestDTO.model';
 import { SupplierNameRequestDTO } from 'src/sm_client/app/common/dataservice/dto/supplierNameRequestDTO.model';
+import { TimeLapseOperationDataRequestDTO } from 'src/sm_client/app/common/dataservice/dto/timeLapseOperationDataRequestDTO.model';
 import { TipGridColumn } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
 
 @Injectable({
@@ -40,6 +45,48 @@ export class TraceableElementTransactionsFormViewService {
 
     getSupplierName(params: SupplierNameRequestDTO) {
         return  this.angularDataService.getSupplierName(params).pipe(
+            map(response => response.body)
+        )
+    }
+
+    sfeDeleteTool(params: SFEToolUsageDTO) {
+        return  this.angularDataService.sfeDeleteTool(params).pipe(
+            map(response => response.body)
+        )
+    }
+
+    sfeSaveTool(params: SFEToolUsageDTO) {
+        return  this.angularDataService.sfeSaveTool(params).pipe(
+            map(response => response.body)
+        )
+    }
+
+    validateToolNumber(toolNum: string, gageValidate: string) {
+        return  this.angularDataService.validateToolNumber(toolNum, gageValidate).pipe(
+            map(response => response.body)
+        )
+    }
+
+    getShopRecordToolsData(params: SFEToolUsageRequestDTO) {
+        return  this.angularDataService.getShopRecordToolsData(params).pipe(
+            map(response => response.body)
+        )
+    }
+
+    getTimeLapseInfoGridData(params: TimeLapseOperationDataRequestDTO) {
+        return  this.angularDataService.getTimeLapseOperationData(params).pipe(
+            map(response => response.body)
+        )
+    }
+
+    getMinStepSn(params: MinStepSnRequestDTO) {
+        return  this.angularDataService.getMinStepSn(params).pipe(
+            map(response => response.body)
+        )
+    }
+
+    getSavedCustomElementDataForSn(params: CustomElementGetSaveDataRequestDTO) {
+        return  this.angularDataService.getSavedCustomElementDataForSn(params).pipe(
             map(response => response.body)
         )
     }
@@ -434,6 +481,22 @@ export class TraceableElementTransactionsFormViewService {
         }
 
         return "";
+    }
+
+    getShopDataCollectionGridColumns(lang) {
+        let columns: Array<TipGridColumn> = [
+            {
+                "alignment": 'center',
+                "dataField": 'toolNum',
+                "caption":   lang.TOOL_NUMBER
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'toolNumDesc',
+                "caption":   lang.DESCRIPTION
+            },
+        ];
+        return columns;
     }
 }
 
