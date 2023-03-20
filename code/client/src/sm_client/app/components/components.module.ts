@@ -128,6 +128,7 @@ import { CheckOutTransactionModule } from "./gageAndTool/process/transactions/ch
 import { RskTypeModule } from "./riskManagement/rskAdministration/rskModuleSetup/rskType/rskType.module";
 import { SerialAssignModule } from "./serialAssign/serialAssign.module";
 import { FaiModule } from "./fai/fai.module";
+import { DefaultCalibrationModule } from "./codeMaintenance/defaultCalibration/defaultCalibration.module";
 
 @NgModule({
   imports: [
@@ -264,6 +265,7 @@ CharManagementModule,
     RiMaintenanceModule,
     CheckOutTransactionModule,
     SerialAssignModule,
+    DefaultCalibrationModule,
   ],
   entryComponents: []
 })
