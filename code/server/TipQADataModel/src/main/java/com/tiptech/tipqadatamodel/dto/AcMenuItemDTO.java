@@ -117,4 +117,22 @@ public class AcMenuItemDTO {
         this.moduleSeq = moduleSeq;
     }
 
+    @Override
+    public String toString() {
+        return "AcMenuItemDTO{" +
+                "accessType='" + accessType + '\'' +
+                ", acModuleAccessPk=" + acModuleAccessPk +
+                ", menuId=" + menuId +
+                ", menuItem='" + menuItem + '\'' +
+                ", menuItemDesc='" + menuItemDesc + '\'' +
+                ", menuType='" + menuType + '\'' +
+                ", moduleType='" + moduleType + '\'' +
+                ", parentMenuId=" + parentMenuId +
+                ", securityGroup='" + securityGroup + '\'' +
+                ", businessUnit='" + businessUnit + '\'' +
+                ", acGtsn=" + acGtsn +
+                ", moduleSeq=" + moduleSeq +
+                '}';
+    }
+    
 }

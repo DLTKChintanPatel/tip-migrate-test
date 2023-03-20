@@ -449,6 +449,7 @@ public class SecurityDAO extends BaseDAO {
 
             bd = ((BigDecimal) row[11]);
             menuItemDTO.setModuleSeq(bd.longValue());
+            System.out.println("Menu Item DTO Strings for TWJ-9437 are : " + menuItemDTO);
             menuItemList.add(menuItemDTO);
         }
         return menuItemList;
