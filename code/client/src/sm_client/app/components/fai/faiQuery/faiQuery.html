@@ -1,51 +1,62 @@
+<!-- --ignore-html-conversion -->
 <div role="tabpanel" class="tab-pane active" id="fai_query" style="margin-bottom: 100px">
     <div class="white-bk">
         <div class="row">
             <div class="col-md-12" style="padding-right: 20px;">
                 <div class="row">
                     <div class="pull-right">
-                        <button class="btn btn-md btn-primary"ng-click="vm.clearFaiQuery()">{{vm.vari[0].CLEAR}}</button>
-                        <button class="btn btn-md btn-primary" ng-click="vm.runFaiQuery()">{{vm.vari[0].OK}}</button>
+                        <button class="btn btn-md btn-primary" (click)="clearFaiQuery()">{{vari[0].CLEAR}}</button>
+                        <button class="btn btn-md btn-primary" (click)="runFaiQuery()">{{vari[0].OK}}</button>
                     </div>
                 </div>
             </div>
         </div>
         <div class="white-bk">
-            <div class="tipitem margin-betn-divs" ng-model="vm.criticalView">
-                <div class="form-group col-xs-12 col-sm-6 col-md-4" ng-repeat="element in vm.criticalView">
-                    <tipqaui element="element" lang="vm.vari[0]"></tipqaui>
+            <div class="tipitem margin-betn-divs">
+                <div *ngFor="let element of criticalView; let i = index">
+                    <div class="form-group col-xs-12 col-sm-6 col-md-4">
+                        <tip-qa-ui [(element)]="criticalView[i]" [lang]="vari[0]"></tip-qa-ui>
+                    </div>
                 </div>
                 <div style="clear: both;"></div>
             </div>
         </div>
         <div class="white-bk">
-            <div class="tipitem margin-betn-divs" ng-model="vm.eventView">
-                <div class="form-group col-xs-12 col-sm-6 col-md-4" ng-repeat="element in vm.eventView">
-                    <tipqaui element="element" lang="vm.vari[0]"></tipqaui>
+            <div class="tipitem margin-betn-divs">
+                <div *ngFor="let element of eventView; let i = index">
+                    <div class="form-group col-xs-12 col-sm-6 col-md-4">
+                        <tip-qa-ui [(element)]="eventView[i]" [lang]="vari[0]"></tip-qa-ui>
+                    </div>
                 </div>
                 <div style="clear: both;"></div>
             </div>
         </div>
         <div class="white-bk">
-            <div class="tipitem margin-betn-divs" ng-model="vm.mfgView">
-                <div class="form-group col-xs-12 col-sm-6 col-md-4" ng-repeat="element in vm.mfgView">
-                    <tipqaui element="element" lang="vm.vari[0]"></tipqaui>
+            <div class="tipitem margin-betn-divs">
+                <div *ngFor="let element of mfgView; let i = index">
+                    <div class="form-group col-xs-12 col-sm-6 col-md-4">
+                        <tip-qa-ui [(element)]="mfgView[i]" [lang]="vari[0]"></tip-qa-ui>
+                    </div>
                 </div>
                 <div style="clear: both;"></div>
             </div>
         </div>
         <div class="white-bk">
-            <div class="tipitem margin-betn-divs" ng-model="vm.customerView">
-                <div class="form-group col-xs-12 col-sm-6 col-md-4" ng-repeat="element in vm.customerView">
-                    <tipqaui element="element" lang="vm.vari[0]"></tipqaui>
+            <div class="tipitem margin-betn-divs">
+                <div *ngFor="let element of customerView; let i = index">
+                    <div class="form-group col-xs-12 col-sm-6 col-md-4">
+                        <tip-qa-ui [(element)]="customerView[i]" [lang]="vari[0]"></tip-qa-ui>
+                    </div>
                 </div>
                 <div style="clear: both;"></div>
             </div>
         </div>
         <div class="white-bk">
-            <div class="tipitem margin-betn-divs" ng-model="vm.standardView">
-                <div class="form-group col-xs-12 col-sm-6 col-md-4" ng-repeat="element in vm.standardView">
-                    <tipqaui element="element" lang="vm.vari[0]"></tipqaui>
+            <div class="tipitem margin-betn-divs">
+                <div *ngFor="let element of standardView; let i = index">
+                    <div class="form-group col-xs-12 col-sm-6 col-md-4">
+                        <tip-qa-ui [(element)]="standardView[i]" [lang]="vari[0]"></tip-qa-ui>
+                    </div>
                 </div>
                 <div style="clear: both;"></div>
             </div>
@@ -53,26 +64,8 @@
     </div>
 </div>
 
-<!-- General warning model -->
-<div class="modal" id="warningMess" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
-    <div class="modal-dialog" role="document" style="margin-top: 160px;">
-        <div class="modal-content">
-            <div class="modal-body" style="white-space:pre-line;">
-                {{vm.warningMessage}}
-            </div>
-            <div class="modal-footer">
-                <button type="button" class="btn btn-primary" data-dismiss="modal" ng-attr-title="{{vm.vari[0].OK }}"><div class="fixed-length" style="width: 30px;">{{vm.vari[0].OK }}</div></button>
-            </div>
-        </div>
-    </div>
-</div>
-
-<tippartnumberfindform lang="vm.vari[0]" pagescope="vm"></tippartnumberfindform>
-
-<tipworkorderfindform lang="vm.vari[0]" pagescope="vm"></tipworkorderfindform>
-
-<tipoperationfindform lang="vm.vari[0]" pagescope="vm"></tipoperationfindform>
-
-<tipfactoryfindform lang="vm.vari[0]" pagescope="vm"></tipfactoryfindform>
-
-<tiploginidfindform lang="vm.vari[0]" pagescope="vm"></tiploginidfindform>
+<tip-part-number-find-form [lang]="vari[0]" *ngIf="partNumberFindForm.componentLoaded" (onOkClicked)="partNumberFindFormGridClickOK($event)"></tip-part-number-find-form>
+<tip-work-order-find-form [lang]="vari[0]" *ngIf="workOrderFindFormComponent.componentLoaded" (onOkClicked)="selectWorkOrderFind($event)"></tip-work-order-find-form>
+<tip-operation-find-form [lang]="vari[0]" *ngIf="operationFindForm.componentLoaded" [lookupParams]="domain.lookUpParams" (onOkClicked)="selectOperationFind($event)"></tip-operation-find-form>
+<tip-factory-find-form [lang]="vari[0]" *ngIf="factoryFindForm.componentLoaded" (onOkClicked)="factoryFindFormGridClickOK($event)"></tip-factory-find-form>
+<tip-login-id-find-form [lang]="vari[0]" *ngIf="loginIdFindForm.componentLoaded" (onOkClicked)="loginIdFindFormGridClickOK($event)"></tip-login-id-find-form>
