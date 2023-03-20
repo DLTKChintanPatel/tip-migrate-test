@@ -6,7 +6,9 @@ import { UIRouter } from "@uirouter/core";
 import angular from "angular";
 import DataService from "src/sm_client/app/common/dataservice/dataService";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
+import { showModal } from "src/sm_client/app/utils/htmlComponentUtils";
 import BaseComponentController from "../../baseComponent.controller";
+import EventsDomain from "../../codeMaintenance/events/events.domain";
 import { LogEventsDomain } from "../logEvents.domain";
 import { LogEventsViewEventService } from "./logEventsViewEvent.service";
 
@@ -29,13 +31,16 @@ export class LogEventsViewEvent extends BaseComponentController implements OnIni
     customElementData: any;
     stateParams: any;
     stateName: any;
+    eventsDomain: EventsDomain;
+    recordViewOnly: any;
 
     constructor(
         logEventsViewEventService : LogEventsViewEventService,
         dataService : DataService,
         logEventsDomain: LogEventsDomain,
         uiRouter: UIRouter,
-        tipSharedService: TipSharedService
+        tipSharedService: TipSharedService,
+        eventsDomain : EventsDomain
     ){
         super("logEventsViewEvent", dataService, uiRouter, logEventsDomain, tipSharedService );
         this.logEventsViewEventService = logEventsViewEventService;
@@ -45,6 +50,7 @@ export class LogEventsViewEvent extends BaseComponentController implements OnIni
         this.uiRouter = uiRouter;
         this.stateParams = this.tipSharedService.uiRouter.globals.params;
         this.stateName = this.tipSharedService.stateInfoService.getCurrentState();
+        this.eventsDomain = eventsDomain;
         
     }
 
@@ -149,19 +155,66 @@ export class LogEventsViewEvent extends BaseComponentController implements OnIni
             this.saveConfiguration();
         });
 
-        
-
-        this.subscribeToEventQueueService(this.domain,"OPEN_VIEW_LOG_EVEN", (event: any, arg) => {
-            angular.element('#eventDetails').modal('show');
+    
+        this.subscribeToEventQueueService(this.domain,"OPEN_VIEW_LOG_EVEN", (value) => {
+            let arg = value.payload;
+            showModal('#eventDetails');
             this.setup(arg.logEvent, arg.event, false,undefined, undefined, undefined);
         });
 
 
-        this.subscribeToEventQueueService(this.domain,"PEN_NEW_LOG_EVENT", (event, arg) => {
-            
-            angular.element('#eventDetails').modal('show');
-            this.setup({}, arg.event, true, arg.partNumber, arg.serialNumber, arg.workOrder);
+        this.subscribeToEventQueueService(this.domain,"OPEN_NEW_LOG_EVENT", (value) => {
+            let arg = value.payload;
+            showModal('#eventDetails');
+             this.setup({}, arg.event, true, arg.partNumber, arg.serialNumber, arg.workOrder);
         });
+
+        if (this.stateName.includes('uiconfig')) {
+            this.isFromUIConfig = true;
+            this.domain.clear();
+            this.uiconfigdomain = this.eventsDomain;
+            this.eventRecord = this.uiconfigdomain.currentSelectedRecord;
+            this.updateUiConfigFromUiConfig();
+            this.manageAccess(this.record);
+            this.initAttachmentBars();
+        }
+
+        if (this.isFromUIConfig) {
+            setTimeout(() => {
+                this.loadDataOnScreen();
+                let displayAdminPane = false;
+                this.handleAdminUIPaneOpenClose("LogEventsViewEventParentId", displayAdminPane);
+                this.initUISortingOptions();
+            }, 0);
+        }
+
+        /*
+        setTimeout(() => {
+            $('#eventDetails').find('.modal-content').resizable({ "minWidth": 800, "handles": 'e' });
+            $('#eventDetails').find('.modal-dialog').draggable({ "handle": '.modal-header' });
+            $('#eventDetails').on('show.bs.modal', function () {
+                $(this).find('.modal-body').css({
+                    'max-height': '100%'
+                });
+            });
+            $('#eventDetails').on('shown.bs.modal', function () {
+                $(document).off('focusin.modal');
+            });
+
+            $('#infoModal').find('.modal-content').resizable({ "minWidth": 400, "handles": 'e' });
+            $('#infoModal').find('.modal-dialog').draggable({ "handle": '.modal-body' });
+            $('#infoModal').on('show.bs.modal', function () {
+                $(this).find('.modal-body').css({
+                    'max-height': '100%'
+                });
+            });
+            $('#infoModal').on('shown.bs.modal', function () {
+                $(document).off('focusin.modal');
+            });
+        }, 0);
+        */
+
+
 
     }
 
@@ -374,7 +427,7 @@ export class LogEventsViewEvent extends BaseComponentController implements OnIni
         }
         this.loadUILayout();
         this.manageAccess(this.record);
-        this.timeout(() => {
+        setTimeout(() => {
             this.dataLoading = false;
         }, 300);
     }
