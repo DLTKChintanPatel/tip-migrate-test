@@ -19,7 +19,7 @@ export class BusinessUnitPoDetailCommonController extends BaseComponentControlle
     
     screenIsViewOnly: boolean;
 
-    constructor(name: string,private  businessUnitPoDetailService: BusinessUnitPoDetailService,
+    constructor(name: string,public  businessUnitPoDetailService: BusinessUnitPoDetailService,
         public domain: BusinessUnitPoDetailDomain,public businessSetupDomain: BusinessUnitSetupDomain,
         tipSharedService: TipSharedService) {
         super(name, tipSharedService.dataService, tipSharedService.uiRouter, domain, tipSharedService);
@@ -53,7 +53,7 @@ export class BusinessUnitPoDetailCommonController extends BaseComponentControlle
                 } else {
                     this.domain.agentData = {};
                 }
-                this.domain.dispatchEvent('INITIALIZE_LABOR_DATA_SYNC_CRON');
+                this.domain.dispatchEvent('INITIALIZE_PO_DETAIL_CRON');
             });
     }
 
@@ -62,12 +62,12 @@ export class BusinessUnitPoDetailCommonController extends BaseComponentControlle
     }
 
     saveChanges(): void {
-        this.domain.dispatchEvent('SAVE_LABOR_DATA_SYNC_CHANGES');
+        this.domain.dispatchEvent('SAVE_PO_DETAIL_CHANGES');
     }
 
     cancelChanges(): void {
         this.domain.recordEdited = false;
-        this.domain.dispatchEvent('CANCEL_LABOR_DATA_SYNC_CHANGES');
+        this.domain.dispatchEvent('CANCEL_PO_DETAIL_CHANGES');
     }
 
     showWarningMessage(message: string): Promise<string> {
@@ -78,8 +78,8 @@ export class BusinessUnitPoDetailCommonController extends BaseComponentControlle
         const agent = this.domain.agentData;
         let params: ChangeAgentStatusRequestDTO = {
             "agentStatusPk":    agent.agentStatusPk,
-            "scheduleInterval": agent.agentOptions['PoDetailOptionsData'].ScheduleInterval,
-            "scheduleType":     agent.agentOptions['PoDetailOptionsData'].ScheduleType,
+            "scheduleInterval": agent.agentOptions['TPODetailOptions.Data'].ScheduleInterval,
+            "scheduleType":     agent.agentOptions['TPODetailOptions.Data'].ScheduleType,
             "businessUnit":     this.userData.businessUnit,
             "mrpType":          agent.mrpType,
             "status":           agent.agentStatus,

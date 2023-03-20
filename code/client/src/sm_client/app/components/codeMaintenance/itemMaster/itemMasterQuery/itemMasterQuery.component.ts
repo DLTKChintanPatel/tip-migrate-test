@@ -46,6 +46,8 @@ import {uiLayoutUtils} from "../../../../utils/uiLayoutUtils";
 import {LoadLayoutRequestDTO} from "../../../../common/dataservice/dto/loadLayoutRequestDTO.model";
 import {SaveLayoutRequestDTO} from "../../../../common/dataservice/dto/saveLayoutRequestDTO.model";
 import {GetItemMasterQueryResponseDTO} from "../../../../common/dataservice/dto/getItemMasterQueryResponseDTO.model";
+import { ItemMasterUiConfigDomain } from '../../../accessControl/acAdministration/acGeneral/acSecurityGroup/itemMasterUiConfig/itemMasterUiConfig.domain';
+import { AcSecurityGroupDomain } from '../../../accessControl/acAdministration/acGeneral/acSecurityGroup/acSecurityGroup.domain';
 
 type cureType = {
     displayValue: string,
@@ -94,8 +96,8 @@ export class ItemMasterQuery extends ItemMasterCommonController implements OnIni
     generalView: TipQaUiElement[] = [];
     adminDrawerView: TipQaUiElement[] = [];
 
-    itemmasteruiconfigdomain: any; /// this need to update after migrate AC > Security Group TWJ-8949
-    acsecuritygroupdomain: any; /// this need to update after migrate AC > Security Group
+    itemmasteruiconfigdomain: ItemMasterUiConfigDomain; /// this need to update after migrate AC > Security Group TWJ-8949
+    acsecuritygroupdomain: AcSecurityGroupDomain; /// this need to update after migrate AC > Security Group
 
     uiConfig: AcItemMasterUiConfig;
     isScreenReadOnly: boolean;
@@ -103,6 +105,7 @@ export class ItemMasterQuery extends ItemMasterCommonController implements OnIni
     stateInfoService: StateInfoService;
 
     partNumberFindForm = new LazyLoadedChildHelper<PartNumberFindFormComponent>();
+    vari: any[];
 
     @ViewChild(PartNumberFindFormComponent) set partNumberFindFormInit(e: PartNumberFindFormComponent) {
         this.partNumberFindForm.componentSetter(e);
@@ -158,12 +161,14 @@ export class ItemMasterQuery extends ItemMasterCommonController implements OnIni
 
     @ViewChild(TipAdminUiDrawerComponent) adminUiDrawer: TipAdminUiDrawerComponent;
 
-    constructor(itemMasterQueryService: ItemMasterQueryService, itemMasterDomain: ItemMasterDomain, tipSharedService: TipSharedService) { /// inject uiMasterDomain and acsecuritydomain after migrate ac > security group
+    constructor(itemMasterQueryService: ItemMasterQueryService, itemMasterDomain: ItemMasterDomain, tipSharedService: TipSharedService, itemmasteruiconfigdomain: ItemMasterUiConfigDomain, acsecuritygroupdomain: AcSecurityGroupDomain) { /// inject uiMasterDomain and acsecuritydomain after migrate ac > security group
         super("itemMasterQuery", itemMasterDomain, tipSharedService);
         this.itemMasterQueryService = itemMasterQueryService;
         this.domain = itemMasterDomain;
         this.stateInfoService = tipSharedService.stateInfoService;
         this.uiRouter = tipSharedService.uiRouter;
+        this.itemmasteruiconfigdomain = itemmasteruiconfigdomain;
+        this.acsecuritygroupdomain = acsecuritygroupdomain;
     }
 
     ngOnInit(): void {
@@ -201,8 +206,7 @@ export class ItemMasterQuery extends ItemMasterCommonController implements OnIni
         if (this.isFromUIConfig) {
             this.domain.clear();
             /// this need to update after migrate AC > Security Group TWJ-8949
-            //this.itemmasteruiconfigdomain = itemmasteruiconfigdomain;
-            //this.acsecuritygroupdomain = acsecuritygroupdomain;
+           
             this.updateUiConfigFromUiConfig();
             this.setLanguageFromUiConfiguration();
             this.adminUiDrawer.handleAdminUIPaneOpenClose("ItemMasterQueryParentId", false);
@@ -2826,7 +2830,7 @@ export class ItemMasterQuery extends ItemMasterCommonController implements OnIni
             ]
                 .forEach(element => {
                     if (element) {
-                        element.localizationService = "acsecuritygroupdomain.localizationService";
+                        element.localizationService = this.acsecuritygroupdomain.localizationService;
                         element.labelEditEnabled = this.userData.isWebAdmin;
                     }
                 });
