@@ -7,7 +7,8 @@ import { LanguageOptionsModule } from 'src/sm_client/app/components/common/langu
 import { UiConfiguration } from "./uiConfiguration.component";
 import { UiConfigurationState } from "./uiConfiguration.state";
 import { RiSetupUiConfigIdentificationModule } from "./riSetupUiConfigIdentification/riSetupUiConfigIdentification.module";
-import { RiSetupUiConfigNonTraceableResultStateModule } from "./riSetupUiConfigNonTraceableResult/riSetupUiConfigNonTraceableResult.module";
+import { RiSetupUiConfigNonTraceableResultModule } from "./riSetupUiConfigNonTraceableResult/riSetupUiConfigNonTraceableResult.module";
+import { RiSetupUiConfigTraceableResultModule } from "./riSetupUiConfigTraceableResult/riSetupUiConfigTraceableResult.module";
 
 @NgModule({
   imports: [
@@ -20,7 +21,8 @@ import { RiSetupUiConfigNonTraceableResultStateModule } from "./riSetupUiConfigN
       ]
     }),
     RiSetupUiConfigIdentificationModule,
-    RiSetupUiConfigNonTraceableResultStateModule,
+    RiSetupUiConfigNonTraceableResultModule,
+    RiSetupUiConfigTraceableResultModule
   ],
   declarations: [ UiConfiguration ],
   entryComponents: []

@@ -16,6 +16,6 @@ import { riSetupUiConfigNonTraceableResultState } from "./riSetupUiConfigNonTrac
     }),
   ],
 })
-class RiSetupUiConfigNonTraceableResultStateModule { }
+class RiSetupUiConfigNonTraceableResultModule { }
 
-export { RiSetupUiConfigNonTraceableResultStateModule };
+export { RiSetupUiConfigNonTraceableResultModule };
