@@ -9,6 +9,7 @@ import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService
 import { showModal } from "src/sm_client/app/utils/htmlComponentUtils";
 import BaseComponentController from "../../baseComponent.controller";
 import EventsDomain from "../../codeMaintenance/events/events.domain";
+import { TipQaUiElement } from "../../tipBasicComponents/tip-qa-ui/tip-qa-ui.types";
 import { LogEventsDomain } from "../logEvents.domain";
 import { LogEventsViewEventService } from "./logEventsViewEvent.service";
 
@@ -33,6 +34,15 @@ export class LogEventsViewEvent extends BaseComponentController implements OnIni
     stateName: any;
     eventsDomain: EventsDomain;
     recordViewOnly: any;
+
+    logEventTextElement: TipQaUiElement = {
+        "id" : "logeventtext",
+        "isReadOnly" : true, 
+        "dataSource": this,
+        "bindValue": "standardLogEventModleValue"
+    }
+
+    standardLogEventModleValue: string;
 
     constructor(
         logEventsViewEventService : LogEventsViewEventService,
