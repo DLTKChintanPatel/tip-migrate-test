@@ -27,6 +27,8 @@ export class LogEventsViewEvent extends BaseComponentController implements OnIni
     dataLoading: boolean;
     eventRecord: any;
     customElementData: any;
+    stateParams: any;
+    stateName: any;
 
     constructor(
         logEventsViewEventService : LogEventsViewEventService,
@@ -41,9 +43,12 @@ export class LogEventsViewEvent extends BaseComponentController implements OnIni
         this.dataService = dataService;
         this.vari = this.dataService.returnLanguage();
         this.uiRouter = uiRouter;
+        this.stateParams = this.tipSharedService.uiRouter.globals.params;
+        this.stateName = this.tipSharedService.stateInfoService.getCurrentState();
+        
     }
 
-    
+    /*
     constructor(logEventsViewEventService, dataService, $state, logeventsdomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService, $compile, eventsdomain) {
         super(logEventsViewEventService, dataService, $state, logeventsdomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService, $compile, eventsdomain);
         this.scope = $scope;
@@ -132,10 +137,32 @@ export class LogEventsViewEvent extends BaseComponentController implements OnIni
             });
         }, 0);
     }
-    
+    */
 
     ngOnInit(): void {
         super.onInit();
+        if(this.stateName.includes('uiconfig')){
+            this.refreshUiConfig();
+        }
+
+        this.subscribeToEventQueueService(this.domain,"SAVE_CONFIGURATION", () => {
+            this.saveConfiguration();
+        });
+
+        
+
+        this.subscribeToEventQueueService(this.domain,"OPEN_VIEW_LOG_EVEN", (event: any, arg) => {
+            angular.element('#eventDetails').modal('show');
+            this.setup(arg.logEvent, arg.event, false,undefined, undefined, undefined);
+        });
+
+
+        this.subscribeToEventQueueService(this.domain,"PEN_NEW_LOG_EVENT", (event, arg) => {
+            
+            angular.element('#eventDetails').modal('show');
+            this.setup({}, arg.event, true, arg.partNumber, arg.serialNumber, arg.workOrder);
+        });
+
     }
 
     ngOnDestroy(): void {
@@ -532,7 +559,7 @@ export class LogEventsViewEvent extends BaseComponentController implements OnIni
     }
 
     /** Save UI layout configuration into the database */
-    /*
+
     saveConfiguration() {
         if (!this.uiconfigdomain.currentSelectedRecord.eventType) {
             return;

@@ -9,7 +9,7 @@ import { DomainEventTypes, TabInfo } from "../codeMaintenance/genericCodeMainten
 import { GenericCodeMaintenanceUtils } from "../codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.utils";
 import { GridComponent } from "../tipBasicComponents/grid/grid.component";
 
-export type LogEventsDomainEventTypes = DomainEventTypes;
+export type LogEventsDomainEventTypes = DomainEventTypes | "SAVE_CONFIGURATION" | "OPEN_VIEW_LOG_EVENT" | "OPEN_VIEW_LOG_EVENT" | "OPEN_NEW_LOG_EVENT";
 
 @Injectable({
     providedIn: 'root',
