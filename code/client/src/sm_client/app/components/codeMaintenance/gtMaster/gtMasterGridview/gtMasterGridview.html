@@ -13,7 +13,7 @@
     <div class="row equal-margin">
         <div class="col-sm-12 col-md-12">
             <button class="btn btn-md  btn-primary pull-right" attr.title="{{vari[0].MASS_UPDATE}}" [disabled]="domain.viewOnly" 
-                [hidden]="domain.currentSelectedRecord.rstatus == 'I'" (click)="openGtMassUpdateModal()">{{ vari[0].MASS_UPDATE }}</button>
+                [hidden]="domain.currentSelectedRecord?.rstatus == 'I'" (click)="openGtMassUpdateModal()">{{ vari[0].MASS_UPDATE }}</button>
         </div>
     </div>
     <div class="row">
@@ -51,7 +51,7 @@
                             </div>
                         </div>
                         <div class="col-md-4">
-                            <dx-check-box [disabled]="domain.gtType.contractValidate == 'V'" [(ngModel)]="owningContractClean"
+                            <dx-check-box [disabled]="domain.gtType?.contractValidate == 'V'" [(ngModel)]="owningContractClean"
                                 (focus)="helpModalListener(vari[0].CLEAR_EXISTING, 'Clear_Existing', 'ce807e7ebc466908bbff92ece7de2533acfe8a7513d9adafbe0f2e93f1a153d4:1')"></dx-check-box>
                             <label>{{vari[0].CLEAR_EXISTING}}</label>
                         </div>
@@ -119,7 +119,7 @@
                             </div>
                         </div>
                         <div class="col-md-4">
-                            <dx-check-box [disabled]="domain.gtType.locValidate == 'V'" [(ngModel)]="stockRoomLocationClean"
+                            <dx-check-box [disabled]="domain.gtType?.locValidate == 'V'" [(ngModel)]="stockRoomLocationClean"
                                 (focus)="helpModalListener(vari[0].CLEAR_EXISTING, 'Clear_Existing', 'ce807e7ebc466908bbff92ece7de2533acfe8a7513d9adafbe0f2e93f1a153d4:9')" ></dx-check-box>
                             <label>{{vari[0].CLEAR_EXISTING}}</label>
                         </div>
@@ -141,7 +141,7 @@
                             </div>
                         </div>
                         <div class="col-md-4">
-                            <dx-check-box [disabled]="domain.gtType.pnValidate" [(ngModel)]="partNumClean"
+                            <dx-check-box [disabled]="domain.gtType?.pnValidate" [(ngModel)]="partNumClean"
                                 (focus)="helpModalListener(vari[0].CLEAR_EXISTING, 'Clear_Existing', 'ce807e7ebc466908bbff92ece7de2533acfe8a7513d9adafbe0f2e93f1a153d4:11')" ></dx-check-box>
                             <label>{{vari[0].CLEAR_EXISTING}}</label>
                         </div>
@@ -160,7 +160,7 @@
                             </div>
                         </div>
                         <div class="col-md-4">
-                            <dx-check-box [disabled]="domain.gtType.toolFamilyValidate" [(ngModel)]="assetFamilyClean"
+                            <dx-check-box [disabled]="domain.gtType?.toolFamilyValidate" [(ngModel)]="assetFamilyClean"
                                 (focus)="helpModalListener(vari[0].CLEAR_EXISTING, 'Clear_Existing', 'ce807e7ebc466908bbff92ece7de2533acfe8a7513d9adafbe0f2e93f1a153d4:13')" ></dx-check-box>
                             <label>{{vari[0].CLEAR_EXISTING}}</label>
                         </div>
@@ -211,7 +211,7 @@
     [lang]="vari[0]">
 </tip-pivot-grid>
 
-<tip-contract-find-form [lang]="vari[0]" *ngIf="contractFindForm.componentLoaded"></tip-contract-find-form>
-<tip-customer-find-form [lang]="vari[0]" *ngIf="customerFindForm.componentLoaded"></tip-customer-find-form>
-<tip-part-number-find-form [lang]="vari[0]" *ngIf="partNumberFindForm.componentLoaded"  ></tip-part-number-find-form>
-<tip-asset-family-find-form [lang]="vari[0]" *ngIf="assetFamilyFindForm.componentLoaded"></tip-asset-family-find-form>
+<tip-contract-find-form [lang]="vari[0]" *ngIf="contractFindForm.componentLoaded" (onOkClicked)="contractFindFormGridClickOK($event)"></tip-contract-find-form>
+<tip-customer-find-form [lang]="vari[0]" *ngIf="customerFindForm.componentLoaded" (onOkClicked)="customerFindFormGridClickOK($event)"></tip-customer-find-form>
+<tip-part-number-find-form [lang]="vari[0]" *ngIf="partNumberFindForm.componentLoaded" (onOkClicked)="partNumberFindFormGridClickOK($event)"  ></tip-part-number-find-form>
+<tip-asset-family-find-form [lang]="vari[0]" *ngIf="assetFamilyFindForm.componentLoaded" (onOkClicked)="assetFamilyFindFormGridClickOK($event)"></tip-asset-family-find-form>

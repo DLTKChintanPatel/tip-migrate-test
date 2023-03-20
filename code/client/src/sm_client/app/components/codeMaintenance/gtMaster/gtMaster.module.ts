@@ -4,6 +4,7 @@ import { FormsModule } from "@angular/forms";
 import { UIRouterModule } from "@uirouter/angular";
 import { GtMasterComponent } from "./gtMaster.component";
 import { gtMasterState } from "./gtMaster.state";
+import { GtMasterGridViewModule } from "./gtMasterGridview/gtMasterGridview.module";
 
 @NgModule({
     imports: [
@@ -12,6 +13,7 @@ import { gtMasterState } from "./gtMaster.state";
         UIRouterModule.forChild({
             states: [gtMasterState]
         }),
+        GtMasterGridViewModule,
     ],
     declarations: [GtMasterComponent],
 })

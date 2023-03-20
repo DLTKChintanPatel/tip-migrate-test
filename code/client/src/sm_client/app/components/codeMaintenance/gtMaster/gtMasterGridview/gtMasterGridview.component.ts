@@ -67,7 +67,7 @@ export class GtMasterGridViewComponent extends GtMasterCommonController implemen
     loadPivotGrid: boolean;
     pivotGridContainer: string;
     pivotGridGenericName: string;
-    pivotGridConfig: TipPivotGridConfig;
+    pivotGridConfig: TipPivotGridConfig = {};
     pivotDataSource: PivotGridDataSource;
     pivotGridHelper: TipPivotGridHelper;
 
@@ -136,7 +136,7 @@ export class GtMasterGridViewComponent extends GtMasterCommonController implemen
             "addCol":       this.domain.addCol
         };
 
-        this.partNumberMRUValues = this.tipSharedService.angularDataService.getMRUList("partNumberMRU");
+        this.partNumberMRUValues = this.tipSharedService.dataService.getMRUList("partNumberMRU");
         this.routingListGridData = [];
         if (this.domain.originalGridData) {
             this.routingListGridData = this.domain.originalGridData;
@@ -169,11 +169,11 @@ export class GtMasterGridViewComponent extends GtMasterCommonController implemen
 
     ngAfterViewInit(): void {
         this.gtMasterListGridHelper = new GridHelper(this.tipSharedService.dataService, this.gridListContainer, this.gridListGenericName, this.gtMasterListGridComponent.getGridInstance());
-        this.pivotGridHelper = new TipPivotGridHelper(this.tipSharedService.dataService, this.pivotGridContainer, this.pivotGridGenericName, this.pivotGridComponent.getPivotInstance());
         this.gridListConfig = this.getListGridConfigs();
-        // this.timeout(() => {
+        this.pivotGridHelper = new TipPivotGridHelper(this.tipSharedService.dataService, this.pivotGridContainer, this.pivotGridGenericName, this.pivotGridComponent.getPivotInstance());
+        setTimeout(() => {
             this.setPivotGridConfig();
-        // }, 100);
+        }, 100);
     }
 
     getStockRoomLocation () {
@@ -503,7 +503,7 @@ export class GtMasterGridViewComponent extends GtMasterCommonController implemen
     }
 
     assetFamilyFindFormGridClickOK(selectedRows: AssetFamilyFindFormEvent) {
-        if (selectedRows && selectedRows[0].toolFamily) {
+        if (selectedRows &&  selectedRows[0] && selectedRows[0].toolFamily) {
             this.massUpdateAssetFamily = selectedRows[0].toolFamily;
         }
     }

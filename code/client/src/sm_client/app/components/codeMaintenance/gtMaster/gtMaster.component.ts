@@ -13,6 +13,11 @@ import { dateToFrmtDate, dateToFrmtDateDetailedWithoutAmPm, frmtDateDetailedToDa
 import { firstValueFrom } from 'src/sm_client/app/utils/observableUtils';
 import { RecordLockingRequestDTO } from 'src/sm_client/app/common/dataservice/dto/recordLockingRequestDTO.model';
 
+type ProcessReportOption = {
+    reportOption?: string;
+    showSqlQueryOnReport?: boolean;
+}
+
 @Component({
     selector: 'gt-master',
     templateUrl: './gtMaster.html'
@@ -29,7 +34,7 @@ export class GtMasterComponent extends GtMasterCommonController implements OnIni
     userAcceptedAllWarnings: boolean;
     lookUpUIElementById: any;
     scope: any;
-    processReport: { reportOption: string; showSqlQueryOnReport: boolean; };
+    processReport: ProcessReportOption = {};
     customElementData: any;
     customElementMemoUpdating: any;
     hasCustomElement: any;
