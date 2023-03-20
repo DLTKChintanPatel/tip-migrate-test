@@ -135,6 +135,8 @@ export type SfeTipQaUiElement = Omit<TipQaUiElement, "subElements"> & {
     toleranceValidation?: string;
     ovenAutoclave?: string;
     subElements?: SfeTipQaUiElement[];
+    machineEventName?: string;
+    acceptPolingValueEventName?: string;
 }
 
 export type TransactMaterialGridData = SnTransactMaterialGridDataDTO & GLotTransactMaterialGridDataDTO & {

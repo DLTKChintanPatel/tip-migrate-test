@@ -2438,7 +2438,7 @@
                             <tip-grid-angular #materialExpirationViewOverrideGrid
                                 [gridContainer]="materialExpirViewOverrideGridContainer" 
                                 [gridConfig]="materialExpirViewOverrideGridConfig"
-                                [results]="materialExpirViewOverrideGridData" 
+                                [results]="domain.materialExpirViewOverrideGridData" 
                                 [stateGenericName]="materialExpirViewOverrideGridGenericName" 
                                 [gridHelper]="materialExpirationViewOverrideGridHelper"
                                 [lang]="vari[0]">
@@ -3308,7 +3308,7 @@
                         <div class="col-md-4">
                         </div>
                         <div class="col-md-4 text-center" style="margin-top: 10px;">
-                            <button type="button" class="btn btn-primary center-block" attr.title="{{vari[0].OBTAIN}}" (click)="initiateMachineFunction(currentMachineElement)"
+                            <button type="button" class="btn btn-primary center-block" attr.title="{{vari[0].OBTAIN}}" (click)="initiateMachineFunctionForCustomElement(currentMachineElement)"
                             [disabled]="(deviceId == null || deviceId.length == 0)"><div class="fixed-length" style="width: 60px;">{{ vari[0].OBTAIN }}</div></button>
                         </div>
                         <div class="col-md-4">
@@ -6831,7 +6831,7 @@
                         <div class="col-md-4">
                         </div>
                         <div class="col-md-4 text-center" style="margin-top: 10px;">
-                            <button type="button" class="btn btn-primary center-block" attr.title="{{vari[0].OBTAIN}}" (click)="initiateMachineFunction(currentMachineElement)"
+                            <button type="button" class="btn btn-primary center-block" attr.title="{{vari[0].OBTAIN}}" (click)="initiateMachineFunctionForCustomElement(currentMachineElement)"
                             [disabled]="(deviceId == null || deviceId.length == 0)"><div class="fixed-length" style="width: 60px;">{{ vari[0].OBTAIN }}</div></button>
                         </div>
                         <div class="col-md-4">

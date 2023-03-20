@@ -98,20 +98,6 @@ export class SfeListComponent extends ShopFloorExecutionCommonController impleme
         this.domain.stepsToDisable = [];
         this.domain.stepsToColorGroups = [];
         let self = this;
-        //TODO: Chinmoy: Need to move it to cleanup
-        // $scope.$on('tip:logout', () => {
-        //     $log.info("sfeList tip:logout");
-        //     self.removeOrAddListeners(false);
-        //     var doLogout = self.cleanup("tip:logout");
-        //     if (angular.isUndefined(doLogout)) {
-        //         doLogout = true;
-        //     }
-        //     if (doLogout) {
-        //         self.logout(true);
-        //     } else {
-        //         self.springlogout();
-        //     }
-        // });
 
         this.stateParams = this.stateParams = this.tipSharedService.uiRouter.globals.params;
         let queryParams: any = lodash.get(this.stateParams, "data.params", null);

@@ -17,7 +17,7 @@ import { LazyLoadedChildHelper } from "../../sharedTools/LazyLoadedChildHelper";
 import { ItemMasterControlFindFormComponent } from "../common/findFormAngular/itemMasterControlForm/itemMasterControlForm.component";
 import { ActionItem } from "../../common/dataservice/domain/actionItem.model";
 import { OperationStepBatchDTO } from "../../common/dataservice/dto/operationStepBatchDTO.model";
-import { TipAttachmentBarComponent } from "../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
+import { TipAttachmentBarComponent, TipAttachmentSettings } from "../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
 import { WorkOrderFindFormComponent } from "../common/findFormAngular/workOrderFindForm/workOrderFindForm.component";
 import { PartNumberFindFormComponent } from "../common/findFormAngular/partNumberFindForm/partNumberFindForm.component";
 import { OperationFindFormComponent } from "../common/findFormAngular/operationFindForm/operationFindForm.component";
@@ -49,10 +49,13 @@ import { SnBomLower } from "../../common/dataservice/domain/snBomLower.model";
 import DataSource from "devextreme/data/data_source";
 import { SfeClockSubDTO } from "../../common/dataservice/domain/SfeClockSubDTO.model";
 import { TipSfeClockComponent } from "../common/tipSfeClockAngular/tipSfeClock.component";
+import { DataSegmentSupOverride } from "../../common/dataservice/domain/dataSegmentSupOverride.model";
+import { MaterialExpirSupOverride } from "../../common/dataservice/domain/materialExpirSupOverride.model";
 
 
 export type DmDomainEvents = "PROCESS_DM" | "BATCH_LOCKED" | "OP_STEP_READONLY_LOGIC_CHANGED" | "LOAD_OPERATIONS" | "GROUP_MANAGEMENT_MODAL_CLOSED" | "FOCUS_ON_INSTRUCTION_DATA_SEGMENT"
-      | "CHECK_OP_VALIDATION" | "LAUNCH_GROUP_MANAGEMENT" | "BATCH_RECORD_CANCELED"  | "SFE_RECORD_CHANGED" | "OPERATION_CHANGED" | "BATCH_NUMBER_UPDATE" | "UPDATED_INSPECTION_FOR_OPERATION";
+      | "CHECK_OP_VALIDATION" | "LAUNCH_GROUP_MANAGEMENT" | "BATCH_RECORD_CANCELED"  | "SFE_RECORD_CHANGED" | "OPERATION_CHANGED" | "BATCH_NUMBER_UPDATE" | "UPDATED_INSPECTION_FOR_OPERATION" 
+      | "UPDATE_OP_NOTES" | "UPDATE_OP_STATUS";
 
 const TIC: WeakMap<any, any> = new WeakMap();
 
@@ -326,10 +329,17 @@ export class ShopFloorExecutionDomain extends EventQueueService<DmDomainEvents,a
     copyOfSelectedTimeLapseBatchRec: SfeTimeLapseBatchSelectListRecordDTO;
     sfeGroupListingGridConfig: TipGridConfig<OperationStepBatchDTO>;
     multipleOperationClockOnWarningGridData: SfeClockSubDTO[];
+    materialExpirViewOverrideGridData: DataSegmentSupOverride[] | MaterialExpirSupOverride[];
+    viewOverrideAttachSettings: TipAttachmentSettings;
+    currentSelectedViewOverrideRecord: DataSegmentSupOverride | MaterialExpirSupOverride;
     disableTraceabilityAndShopData: boolean;
     firstPaneVisible: boolean;
     secondPaneVisible: boolean;
     tipSfeClockComponent: TipSfeClockComponent;
+    timeLapseNonSerializedBatchSelectDataGrid: GridComponent;
+    pieceLevelDataCaptureDataGrid: GridComponent;
+    timeLapseSerializedBatchSelectDataGrid: GridComponent;
+    refreshPromise: Promise<void>;
     timeLapseWarningResolveFunc: () => void;
     groupManagementCompleteBatchDeferred: (groupManagementCompletionStatus: GroupManagementCompletionStatus) => void;
     timeLapsePromptCheckDeferred: (currentSetWorkingQuantityParams?: SetWorkingQuantityParam) => void;
