@@ -21,6 +21,7 @@ import { LocationFindFormModule } from "../../../common/findFormAngular/location
 import { RiNcHistoryModule } from "../../receivingInspectionModals/RiNcHistory/RiNcHistory.module";
 import { TipUidFormModule } from "../../../common/uidFormAngular/tipUidForm.module";
 import { MemoTextFindFormModule } from "../../../common/findFormAngular/memoTextFindForm/memoTextFindForm.module";
+import { TipValidationTypeInfoModule } from "../../../tipBasicComponents/tip-validation-type-info/tip-validation-type-info.module";
 import { DataSegmentFindFormModule } from "../../../common/findFormAngular/dataSegmentFindForm/dataSegmentFindForm.module";
 
 
@@ -45,6 +46,7 @@ import { DataSegmentFindFormModule } from "../../../common/findFormAngular/dataS
         TipUidFormModule,
         MemoTextFindFormModule,
         DataSegmentFindFormModule,
+        TipValidationTypeInfoModule,
         UIRouterModule.forChild({
             states: [
                 TraceableResultState

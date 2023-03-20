@@ -1116,7 +1116,7 @@ export class RIResultController extends ReceivingInspectionCommonController impl
                 } else {
                     this.resultAcceptedWarnings = [];
                     // angular.element('#faiCompletionModal').modal('hide');
-                    hideModal(this.faiCompletionModal.nativeElement);
+                    //hideModal(this.faiCompletionModal.nativeElement);
                     this.domain.setFlagChange(false);
                     if (this.domain.currentSelectedRI && this.domain.currentSelectedRI.risn > 0) {
                         this.unlockRecord(this.domain.currentSelectedRI.risn);

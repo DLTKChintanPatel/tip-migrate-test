@@ -190,6 +190,7 @@ export class TraceableResult extends RIResultController implements OnInit, OnDes
     }
 
     ngOnInit(): void {
+        super.ngOnInit();
         this.uidEnabled = false;
         this.RITraceableResultGridContainer = GRID_CONTAINERS_GENERIC_NAMES.RI_TRACEABLE_RESULT_LIST_GRID_CONTAINER;
         this.RITraceableResultGenericName = GRID_CONTAINERS_GENERIC_NAMES.RI_TRACEABLE_RESULT_LIST_GENERIC_NAME;
@@ -206,6 +207,7 @@ export class TraceableResult extends RIResultController implements OnInit, OnDes
     }
 
     ngAfterViewInit(): void {
+
         this.getSnSetup(); // Added from IP Inspect Result
         this.getPwadmin(); // Added from IP Inspect Result
         this.initGrids(); // Added from IP Inspect Result
@@ -268,6 +270,7 @@ export class TraceableResult extends RIResultController implements OnInit, OnDes
         if (!this.domain.modifiedRiIdentRec.riRecord) {
             this.domain.modifiedRiIdentRec.riRecord = {};
         }
+
     }
 
 
