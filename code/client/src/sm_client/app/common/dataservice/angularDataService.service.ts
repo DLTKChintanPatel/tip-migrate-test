@@ -2437,6 +2437,8 @@ import { SerialAssignGetResponseDTO } from './dto/serialAssignGetResponseDTO.mod
 import { CharManagementCompleteResponseDTO } from './dto/charManagementCompleteResponseDTO.model';
 import { CharManagementDrawingUploadRequestDTO } from './dto/charManagementDrawingUploadRequestDTO.model';
 import { ProgramNcrApprovalDataResponseDTO } from './dto/programNcrApprovalDataResponseDTO.model';
+import { ProgramNcrApprovalRelDeleteRequestDTO } from './dto/programNcrApprovalRelDeleteRequestDTO.model';
+import { ProgramNcrApprovalRelSaveRequestDTO } from './dto/programNcrApprovalRelSaveRequestDTO.model';
 
 
 const HTTP = new WeakMap();
@@ -10531,6 +10533,14 @@ export class AngularDataService {
 
     getProgramNcrApprovalData(params: ProgramListRequestDTO) {
         return this.doPut<ProgramNcrApprovalDataResponseDTO>('ncGeneral/getProgramNcrApprovalData', params);
+    }
+
+    deleteProgramToNcrApprovalCode(params: ProgramNcrApprovalRelDeleteRequestDTO) {
+        return this.doPut<ProgramNcrApprovalDataResponseDTO>('ncGeneral/deleteProgramToNcrApprovalCode', params);
+    }
+
+    saveProgramToNcrApprovalCode(params: ProgramNcrApprovalRelSaveRequestDTO) {
+        return this.doPut<ProgramNcrApprovalDataResponseDTO>('ncGeneral/saveProgramToNcrApprovalCode', params);
     }
 }
 

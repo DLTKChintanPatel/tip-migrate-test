@@ -3,9 +3,11 @@
 
 import { Injectable } from '@angular/core';
 import { EventQueueService } from 'src/sm_client/app/appEvent/event.queue.service';
-import { TempEmptyModel } from 'src/sm_client/app/common/dataservice/domain/tempEmptyModel.model';
+import { NcGeneralProgramDataDTO } from 'src/sm_client/app/common/dataservice/dto/ncGeneralProgramDataDTO.model';
+import { ProgramLoginRelDTO } from 'src/sm_client/app/common/dataservice/dto/programLoginRelDTO.model';
 import { DomainEventTypes, TabInfo } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.types';
 import { GenericCodeMaintenanceUtils } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.utils';
+import { CODE_MAINTENANCE_TABS } from 'src/sm_client/app/components/common/enums-angular';
 import { GridComponent } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
 import { CodeMaintenanceDomainInterface } from 'src/sm_client/app/interfaces/codeMaintenanceDomain.interface';
 
@@ -15,12 +17,12 @@ export type ProgramToNcrApprovalRelationDomainEventTypes = DomainEventTypes;
 @Injectable({
   providedIn: 'root',
 })
-export class ProgramToNcrApprovalRelationDomain extends EventQueueService<ProgramToNcrApprovalRelationDomainEventTypes, any> implements DomainInterface, CodeMaintenanceDomainInterface<TempEmptyModel, ProgramToNcrApprovalRelationDomainEventTypes> {
+export class ProgramToNcrApprovalRelationDomain extends EventQueueService<ProgramToNcrApprovalRelationDomainEventTypes, any> implements DomainInterface, CodeMaintenanceDomainInterface<NcGeneralProgramDataDTO, ProgramToNcrApprovalRelationDomainEventTypes> {
     currentRecordIndex: number;
-    currentGridResults: (TempEmptyModel) [];
+    currentGridResults: NcGeneralProgramDataDTO[];
     recordEdited: boolean;
-    currentSelectedRecord: TempEmptyModel;
-    originalGridData: (TempEmptyModel) [];
+    currentSelectedRecord: NcGeneralProgramDataDTO;
+    originalGridData: NcGeneralProgramDataDTO[];
     newRecord: boolean;
     queryData: ProgramToNcrApprovalRelationQueryType; //Add properties, or create a separate type for queryData
     businessUnit: string;
@@ -30,11 +32,8 @@ export class ProgramToNcrApprovalRelationDomain extends EventQueueService<Progra
     menuAccessKey: string;
     tabInfoList: TabInfo[];
     viewOnly: boolean;
-    programCodeList: any[];
-    selectedFactory: any;
     usingChildren: boolean;
-    selectedProgram: any;
-    programCodeNcrApprovalData: any;
+    programCodeNcrApprovalData: ProgramLoginRelDTO[];
     screenIsViewOnly: boolean;
 
     constructor () {
@@ -47,8 +46,31 @@ export class ProgramToNcrApprovalRelationDomain extends EventQueueService<Progra
 
         // Returns tab list of 3 tabs - Query, List, Form View - Check method info
         // In case your tabs are different add to the default list or prepare your own list.
-        this.tabInfoList = GenericCodeMaintenanceUtils.getDefaultTabInfoList("app.programtoncrapprovalrelation", "NCR_APPROVAL_REL");
+        this.tabInfoList = this.getDefaultTabInfoList("app.programtoncrapprovalrelation", "NCR_APPROVAL_REL","result");
         this.clear();
+    }
+
+    getDefaultTabInfoList(baseUrl: string, formViewTitle?: string, formViewUrl?: string) {
+        let baseScreenName = baseUrl.split(".").pop();
+        baseUrl = baseUrl + "." + baseScreenName;
+        formViewUrl = formViewUrl ? formViewUrl : "formview";
+        return [
+            {
+                "name":     CODE_MAINTENANCE_TABS.QUERY,
+                "url":      baseUrl + "query",
+                "title":    "QUERY"
+            },
+            {
+                "name":     CODE_MAINTENANCE_TABS.LIST,
+                "url":      baseUrl + "list",
+                "title":    "LIST"
+            },
+            {
+                "name":     CODE_MAINTENANCE_TABS.FORM_VIEW,
+                "url":      baseUrl + formViewUrl,
+                "title":    formViewTitle ? formViewTitle : "FORM_VIEW"
+            }
+        ]
     }
 
     onBusinessUnitUpdated(userData: any) {
@@ -60,10 +82,7 @@ export class ProgramToNcrApprovalRelationDomain extends EventQueueService<Progra
     }
 
     clear () {
-        this.programCodeList = [];
         this.originalGridData = [];
-        this.selectedFactory = null;
-        this.selectedProgram = {};
         this.usingChildren = false;
         this.queryData = {
             active: true,
@@ -96,15 +115,15 @@ export class ProgramToNcrApprovalRelationDomain extends EventQueueService<Progra
         return this.gridSettings;
     }
 
-    setOriginalGridData(originalGridData: TempEmptyModel[]) {
+    setOriginalGridData(originalGridData: NcGeneralProgramDataDTO[]) {
         this.originalGridData = originalGridData;
     }
 
-    setCurrentGridResults(currentGridResults: TempEmptyModel[]) {
+    setCurrentGridResults(currentGridResults: NcGeneralProgramDataDTO[]) {
         this.currentGridResults = currentGridResults;
     }
 
-    setCurrentSelectedRecord(currentSelectedRecord: TempEmptyModel) {
+    setCurrentSelectedRecord(currentSelectedRecord: NcGeneralProgramDataDTO) {
         this.currentSelectedRecord = currentSelectedRecord;
     }
 

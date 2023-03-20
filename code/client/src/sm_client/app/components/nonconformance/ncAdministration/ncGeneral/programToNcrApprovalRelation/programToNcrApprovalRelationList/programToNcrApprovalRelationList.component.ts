@@ -5,7 +5,6 @@ import { Component, OnDestroy, OnInit, Inject, ViewChild, AfterViewInit } from '
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { ProgramToNcrApprovalRelationListService } from './programToNcrApprovalRelationList.service';
 import {ProgramToNcrApprovalRelationDomain, ProgramToNcrApprovalRelationDomainEventTypes} from '../programToNcrApprovalRelation.domain';
-import {UIRouter} from '@uirouter/angular';
 import { TempEmptyModel } from 'src/sm_client/app/common/dataservice/domain/tempEmptyModel.model';
 import DataService from 'src/sm_client/app/common/dataservice/dataService';
 import BaseComponentController from 'src/sm_client/app/components/baseComponent.controller';
@@ -38,8 +37,6 @@ export class ProgramToNcrApprovalRelationList extends BaseComponentController im
 
         this.domain = programToNcrApprovalRelationDomain;
         this.dataService = tipSharedService.dataService;
-
-        this.vari = this.dataService.languageObject;
     }
     
     ngOnInit(): void {

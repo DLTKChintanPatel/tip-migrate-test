@@ -1,7 +1,10 @@
 // LINT_TAG 844590BE7C5BC94E76731EB79338BE855FAB0BBAE377F4C511398A90EF9789BE
 'use strict';
 import { Injectable } from '@angular/core';
+import { map } from 'rxjs/operators';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
+import { ProgramNcrApprovalRelDeleteRequestDTO } from 'src/sm_client/app/common/dataservice/dto/programNcrApprovalRelDeleteRequestDTO.model';
+import { ProgramNcrApprovalRelSaveRequestDTO } from 'src/sm_client/app/common/dataservice/dto/programNcrApprovalRelSaveRequestDTO.model';
 import { TipGridColumn } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
 
 @Injectable({
@@ -14,13 +17,34 @@ export class ProgramToNcrApprovalRelationResultService {
     constructor(angularDataService: AngularDataService) {
         this.angularDataService = angularDataService;
     }
+
+    deleteProgramToNcrApprovalCode(params: ProgramNcrApprovalRelDeleteRequestDTO) {
+        return this.angularDataService.deleteProgramToNcrApprovalCode(params).pipe(
+          map(response => response.body)
+        );
+      }
+
+      saveProgramToNcrApprovalCode(params: ProgramNcrApprovalRelSaveRequestDTO) {
+        return this.angularDataService.saveProgramToNcrApprovalCode(params).pipe(
+          map(response => response.body)
+        );
+      }
+
     getListGridColumns(lang: Map<string, string>) {
         // Add grid columns here
         let columns : Array<TipGridColumn> = [
         {
             "alignment":    'center',
             "dataField":    'loginid',
-            "caption":      lang["LOGIN_ID"]
+            "caption":      lang["LOGIN_ID"],
+            "cellTemplate": "programToNcrApprovalRelationViewTemplate",
+            "editCellTemplate": "programToNcrApprovalRelationEditTemplate",
+            "validationRules": [
+                {
+                    "type": "required",
+                    "message": lang["ENTER_VALID_LOGIN_ID"]
+                },
+            ]
         },
         {
             "alignment":    'center',

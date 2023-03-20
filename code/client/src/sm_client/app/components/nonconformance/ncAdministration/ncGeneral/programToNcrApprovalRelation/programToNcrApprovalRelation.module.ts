@@ -11,6 +11,7 @@ import { GenericCodeMaintenanceModule } from "src/sm_client/app/components/codeM
 import { GenericCodeMaintenanceHeaderButtonRowModule } from "src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceHeaderButtonRow/genericCodeMaintenanceHeaderButtonRow.module";
 import { GenericCodeMaintenanceTabsModule } from "src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceTabs/genericCodeMaintenanceTabs.module";
 import { FormsModule } from "@angular/forms";
+import { ProgramToNcrApprovalRelationResultModule } from "./programToNcrApprovalRelationResult/programToNcrApprovalRelationResult.module";
 
 @NgModule({
   imports: [
@@ -23,6 +24,7 @@ import { FormsModule } from "@angular/forms";
     }),
     ProgramToNcrApprovalRelationQueryModule,
     ProgramToNcrApprovalRelationListModule,
+    ProgramToNcrApprovalRelationResultModule,
     GenericCodeMaintenanceModule,
     GenericCodeMaintenanceHeaderButtonRowModule,
     GenericCodeMaintenanceTabsModule

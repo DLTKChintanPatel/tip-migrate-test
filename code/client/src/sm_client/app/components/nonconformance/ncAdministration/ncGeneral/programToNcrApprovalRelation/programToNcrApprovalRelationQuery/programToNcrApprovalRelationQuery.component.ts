@@ -12,9 +12,7 @@ import BaseComponentController from 'src/sm_client/app/components/baseComponent.
 import { GenericCodeMaintenanceQueryComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQuery.component';
 import { CODE_MAINTENANCE_TABS, MESSAGE_DIALOG_BOX } from 'src/sm_client/app/components/common/enums-angular';
 import { MessageDialogBoxAngularService } from 'src/sm_client/app/components/messageDialogBoxAngular/messageDialogBoxAngular.service';
-import angular from 'angular';
 import { ProgramFindFormComponent, ProgramFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/programFindForm/programFindForm.component';
-import { openProgramFindForm } from 'src/sm_client/app/components/common/programFindForm/programFindForm.controller';
 import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
 import { ProgramListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/programListRequestDTO.model';
 import { triStateCheckBoxToggled } from 'src/sm_client/app/utils/dxUtils/dxCheckboxUtils';
@@ -46,8 +44,6 @@ export class ProgramToNcrApprovalRelationQuery extends BaseComponentController i
         this.dataService = tipSharedService.dataService;
         this.domain = programToNcrApprovalRelationDomain;
         this.messageDialogBoxService = tipSharedService.messageDialogBoxAngularService;
-        this.uiRouter = tipSharedService.uiRouter;
-        this.vari = this.dataService.languageObject;
     }
 
     ngOnInit(): void {
