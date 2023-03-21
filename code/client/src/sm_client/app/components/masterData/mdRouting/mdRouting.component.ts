@@ -1,51 +1,85 @@
 // LINT_TAG 7FDFF05528676F1B8755AFE528BD6881FB8A3C12EE75984A3A8D870FB22475F9
 'use strict';
-import masterDataController from '../masterData.controller';
-import GridController from '../../grid/grid.controller';
-import { getToolBarConfig, initGridStateStoring, getGridInstance } from '../../grid/grid.controller';
 import $log from 'hlog';
 import lodash from 'lodash';
+import BaseComponentController from '../../baseComponent.controller';
+import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
+import { MdRoutingService } from './mdRouting.service';
+import DataService from '../../../common/dataservice/dataService';
+import { MdRoutingDomain } from './mdRouting.domain';
+import { UIRouter } from '@uirouter/core';
+import { TipSharedService } from '../../../sharedTools/tipSharedService.service';
+import { AngularDataService } from '../../../common/dataservice/angularDataService.service';
+import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
+import { map } from 'rxjs/operators';
+import { hideModal, showModal } from '../../../utils/htmlComponentUtils';
+import { isNullOrEmptyString } from '../../../utils/objectUtils';
+import { pwAdminRequestDTO } from '../../../common/dataservice/dto/pwAdminRequestDTO.model';
+import { TipGridColumn, TipGridConfig } from '../../tipBasicComponents/grid/grid.types';
+import { GRID_CONTAINERS_GENERIC_NAMES } from '../../common/enums-angular';
+import { GridComponent } from '../../tipBasicComponents/grid/grid.component';
+import { GridHelper } from '../../tipBasicComponents/grid/gridHelper.util';
 
-class mdRoutingController extends masterDataController {
-    constructor ( dataService, mdroutingdomain, mdroutingservice, $state, $stateParams, $q, $scope, $timeout, $compile, messageDialogBoxService ) {
-        super( 'mdRouting', dataService, mdroutingdomain, mdroutingservice, $state, $stateParams, $q, $scope, $timeout );
-        this.domain = mdroutingdomain;
-        this.Scope = $scope;
+@Component({
+    selector: 'md-routing',
+    templateUrl: './mdRouting.html',
+})
+export class MdRoutingComponent extends BaseComponentController implements OnInit, OnDestroy {
+    domain: MdRoutingDomain;
+    mdRoutingService: MdRoutingService;
+    angularDataService: AngularDataService;
+    messageDialogBoxService: MessageDialogBoxService;
+    tipSharedService: TipSharedService;
+    selectFirstRouteHistory: boolean;
+    continueModelGen: any[];
+    isBUOracleERPIntegrated: Promise<boolean>;
+    newRouteCode: any;
+    newRouteCodeNumber: any;
+    copyRoute: any;
+    newRouteCodeDesc: any;
+    mrpRouteRev: any;
+    historyRouteCodeGridData: any[];
+    historyRouteCodeGridContainer: string;
+    historyRouteCodeGenericName: string;
+    historyRouteCodeGridConfig: TipGridConfig<any>;
+    historyOpStepsGridData: any[];
+    historyOpStepsGridContainer: GRID_CONTAINERS_GENERIC_NAMES;
+    historyOpStepsGenericName: GRID_CONTAINERS_GENERIC_NAMES;
+    historyOpStepsGridConfig: TipGridConfig<any>;
+    @ViewChild('historyRouteCodeGridComponent')  historyRouteCodeGridComponent: GridComponent;
+    @ViewChild('historyOpStepGridComponent') historyOpStepGridComponent: GridComponent;
+    historyGridRouteHelper: GridHelper;
+    historyGridOpStepHelper: GridHelper;
+
+    constructor(mdRoutingService : MdRoutingService, dataService: DataService, mdRoutingDomain: MdRoutingDomain, uiRouter: UIRouter, tipSharedService: TipSharedService, angularDataService: AngularDataService){
+        super("mdRouting", dataService, uiRouter, mdRoutingDomain,  tipSharedService);
+   
+        this.domain = mdRoutingDomain;
+        this.angularDataService = angularDataService;
         // this.$stateParams = $stateParams;
         this.dataService = dataService;
-        this.userData = this.dataService.getUser().getUserData();
-        this.mdRoutingService = mdroutingservice;
-        this.vari = this.dataService.returnLanguage();
-        this.messageDialogBoxService = messageDialogBoxService;
+        this.userData = this.angularDataService.getUser().getUserData();
+        this.mdRoutingService = mdRoutingService;
+        this.vari = this.angularDataService.returnLanguage();
+        this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
         this.selectFirstRouteHistory = false;
-        this.$stateParams = $stateParams;
-
-        this.continueModelGen = [];
-
-        if ( !this.vari ) {
-            this.initLanguage( $timeout );
+       
+        if(!this.domain.routingData){
+            this.domain.routingData = {};
         }
 
-        if (!$state.previousState.name.includes("app.masterdata.mdrouting")) {
+        if ( !this.vari ) {
+            this.initLanguage();
+        }
+
+        if (!this.tipSharedService.stateInfoService.getPreviousState().includes("app.masterdata.mdrouting")){
             this.getSfeSetup();
         }
 
         this.isBUOracleERPIntegrated = this.getBUIntegratedInterfaceInfo("ORACLE");
 
         var self = this;
-        $scope.$on( 'tip:logout', () => {
-            $log.info( "mdRouting tip:logout" );
-            self.removeOrAddListeners( false );
-            var doLogout = self.cleanup( "tip:logout" );
-            if ( angular.isUndefined( doLogout ) ) {
-                doLogout = true;
-            }
-            if ( doLogout ) {
-                self.logout( true );
-            } else {
-                self.springlogout();
-            }
-        } );
+       
         this.validateUnAuthorizedAccess("MDfrmRouting953", "NOT_AUTHORIZED_ROUTING");
 
         this.getAccessTypeForCurrentModule();
@@ -53,20 +87,35 @@ class mdRoutingController extends masterDataController {
             this.domain.screenIsViewOnly = true;
         }
 
-        if (!this.$state.previousState.name.includes("app.masterdata.mdrouting")) {
+        if (!this.tipSharedService.stateInfoService.getPreviousState().includes("app.masterdata.mdrouting")) {
             this.domain.recordEdited = false;
             this.domain.newRecord = false;
         }
     }
 
+    ngOnDestroy(): void {
+        super.onDestroy();
+    }
+
+    ngOnInit(): void {
+        super.onInit();
+    }
+
+    ngAfterViewInit(): void{
+        this.historyGridRouteHelper = new GridHelper(this.dataService, this.historyRouteCodeGridContainer, this.historyRouteCodeGenericName, this.historyRouteCodeGridComponent.getGridInstance());
+        this.historyGridOpStepHelper = new GridHelper(this.dataService, this.historyOpStepsGridContainer, this.historyOpStepsGenericName, this.historyOpStepGridComponent.getGridInstance());
+    }
+
+
     getAccessTypeForCurrentModule() {
         this.domain.screenIsViewOnly = false;
-        if (this.$stateParams && this.$stateParams.accessType) {
-            this.domain.accessType = this.$stateParams.accessType;
+        let stateParams = this.tipSharedService.uiRouter.globals.params;
+        if (stateParams && stateParams.accessType) {
+            this.domain.accessType = stateParams.accessType;
         }
     }
 
-    getRouteCodeData(routeData, onClick) {
+    getRouteCodeData(routeData, onClick?) {
         if ( routeData ) {
             let params = {
                 "businessUnit":      routeData.businessUnit,
@@ -80,14 +129,14 @@ class mdRoutingController extends masterDataController {
                 "rStatus":           this.domain.active ? "A" : "I",
                 "mrpRouteRev":       routeData.mrpRouteRev
             };
-            this.dataService.getRoutingData(params)
-                .then(data => {
+            this.angularDataService.getRoutingData(params).pipe(map(response => response.body ))
+                .subscribe(data => {
                     $log.info('routingList: ', data);
-                    if (data.data.message) {
-                        this.warningMessage = data.data.message;
-                        angular.element('#generalRoutingWarningModal').modal('show');
+                    if (data.message) {
+                        this.warningMessage = data.message;
+                        showModal("#generalRoutingWarningModal");
                     } else {
-                        this.domain.routingData = data.data;
+                        this.domain.routingData = data;
                         if (this.domain.accessType == "V" || (this.domain.routingData && this.domain.routingData.routeCode && this.domain.routingData.routeCode.businessUnit != this.userData.businessUnit)) {
                             this.domain.screenIsViewOnly = true;
                         } else {
@@ -97,7 +146,7 @@ class mdRoutingController extends masterDataController {
                         if (onClick) {
                             this.navigateToRouteTab();
                         } else {
-                            this.Scope.$broadcast('ROUTING_CHANGED');
+                            this.domain.dispatchEvent('ROUTING_CHANGED');
                         }
                     }
                 });
@@ -105,9 +154,13 @@ class mdRoutingController extends masterDataController {
     }
 
     getSfeSetup() {
-        return this.getSfePwadmin(this.messageDialogBoxService)
-            .then(data => {
-                if (this.isNullOrEmptyString(data.message)) {
+        let params: pwAdminRequestDTO = {
+            "loginId":      this.userData.loginId,
+            "businessUnit": this.userData.businessUnit,
+        };
+        return this.angularDataService.getSFEPwAdmin(params).pipe(map(response => response.body ))
+            .subscribe(data => {
+                if (isNullOrEmptyString(data.message)) {
                     this.domain.sfeSetup = data.sfePwAdmin;
                     this.domain.alwEditRouteInspStepOnly = lodash.get(this.domain, "sfeSetup.alwEditRouteInspStepOnly", "F") == "T";
                 }
@@ -115,11 +168,11 @@ class mdRoutingController extends masterDataController {
     }
 
     navigateToListTab() {
-        this.$state.go('app.masterdata.mdrouting.mdroutinglist');
+        this.uiRouter.stateService.go('app.masterdata.mdrouting.mdroutinglist');
     }
 
     navigateToRouteTab() {
-        this.$state.go('app.masterdata.mdrouting.mdroutingroute');
+        this.uiRouter.stateService.go('app.masterdata.mdrouting.mdroutingroute');
     }
 
     //navigation
@@ -221,7 +274,7 @@ class mdRoutingController extends masterDataController {
         }
         if (warningMessage) {
             this.warningMessage = warningMessage;
-            angular.element("#generalRoutingWarningModal").modal("show");
+            showModal("#generalRoutingWarningModal");
             return false;
         }
         return true;
@@ -231,7 +284,7 @@ class mdRoutingController extends masterDataController {
         if (this.validateNewRouteCodeData()) {
             this.domain.newRecord = true;
             this.domain.recordEdited = true;
-            this.domain.selectedRouting = null;
+            this.domain.selectedRouting = {};
             this.copyRoute.routeRev = 1;
             this.copyRoute.whoModified = this.userData.loginId;
             this.copyRoute.routingSequenceId = 0;
@@ -255,15 +308,16 @@ class mdRoutingController extends masterDataController {
         this.newRouteCode = "";
         this.newRouteCodeDesc = "";
         this.newRouteCodeNumber = "";
-        this.mrpRouteRev = null;
-        this.copyRoute = angular.copy(this.domain.routingData.routeCode);
-        this.copyRoute.planNumber = null;
-        this.copyRoute.planRevision = null;
-        angular.element('#copyRouteCodeModal').modal('show');
+        this.mrpRouteRev = {};
+        this.copyRoute = lodash.cloneDeep(this.domain.routingData.routeCode);
+        this.copyRoute.planNumber = {};
+        this.copyRoute.planRevision = {};
+        showModal("#copyRouteCodeModal");
+       // angular.element('#copyRouteCodeModal').modal('show');
     }
 
     saveCopy () {
-        let copyOperationSteps = angular.copy(this.domain.routingData.operationSteps);
+        let copyOperationSteps = lodash.cloneDeep(this.domain.routingData.operationSteps);
         if (copyOperationSteps != null && copyOperationSteps.length > 0) {
             copyOperationSteps.forEach(item => {
                 item.planNumber = null;
@@ -276,22 +330,22 @@ class mdRoutingController extends masterDataController {
             "routeCode":      this.copyRoute,
             "operationSteps": copyOperationSteps
         };
-        this.dataService.saveUpdateRouting( params )
-            .then( data => {
+        this.angularDataService.saveUpdateRouting( params ).pipe(map(response => response.body ))
+            .subscribe( data => {
                 $log.info( 'routingList: ', data );
-                if ( data.data.message ) {
-                    if ( data.data.message == "DUPLICATE_ROUTING" ) {
+                if ( data.message ) {
+                    if ( data.message == "DUPLICATE_ROUTING" ) {
                         this.warningMessage = this.vari[0].DUPLICATE_ROUTING;
-                        angular.element( '#generalRoutingWarningModal' ).modal( 'show' );
-                    } else if ( data.data.message == "ROUTING_HISTORY_EXISTS" ) {
+                        showModal("#generalRoutingWarningModal");
+                    } else if ( data.message == "ROUTING_HISTORY_EXISTS" ) {
                         this.warningMessage = this.vari[0].ROUTING_HISTORY_EXISTS;
-                        angular.element( '#generalRoutingWarningModal' ).modal( 'show' );
+                        showModal("#generalRoutingWarningModal");
                     } else {
-                        this.warningMessage = this.getVariMessage(data.data.message);
-                        angular.element( '#generalRoutingWarningModal' ).modal( 'show' );
+                        this.warningMessage = this.getVariMessage(data.message);
+                        showModal("#generalRoutingWarningModal");
                     }
                 } else {
-                    let routeCode = data.data.routeCode;
+                    let routeCode = data.routeCode;
                     if (this.domain.newRecord) {
                         this.domain.routingList.push(routeCode);
                         this.domain.gridDataResults.push(routeCode);
@@ -306,15 +360,15 @@ class mdRoutingController extends masterDataController {
                     this.domain.selectedRouting = routeCode;
                     this.domain.newRecord = false;
                     this.domain.recordEdited = false;
-                    angular.element('#copyRouteCodeModal').modal('hide');
-                    this.Scope.$broadcast('ROUTING_CHANGED_AND_GRID_UPDATED');
+                    hideModal("#copyRouteCodeModal");
+                    this.domain.dispatchEvent('ROUTING_CHANGED_AND_GRID_UPDATED');
                 }
             } );
     }
 
     createRouting() {
         this.domain.selectedRouting = null;
-        this.domain.routingData = [];
+        this.domain.routingData = {};
         this.domain.newRecord = true;
         this.domain.recordEdited = true;
         this.domain.routingData.routeCode = {
@@ -330,7 +384,7 @@ class mdRoutingController extends masterDataController {
             "planApprovalStatus": "APPROVED"
         };
         // this.setScreenViewOnly(this.domain.routingData.routeCode);
-        this.Scope.$broadcast('ROUTING_CREATE');
+        this.domain.dispatchEvent("ROUTING_CREATE");
     }
 
     requestSave() {
@@ -338,23 +392,30 @@ class mdRoutingController extends masterDataController {
             this.saveRouting();
         } else {
             this.warningMessage = this.vari[0].APPLY_SESSION_CHANGES;
-            this.continueModelGen = this.saveRouting;
-            angular.element('#yesRoutingWarningModal').modal('show');
+           // this.continueModelGen = this.saveRouting;
+            this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
+                if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                    this.saveRouting();
+                } 
+            });
         }
     }
 
     requestDelete() {
         this.warningMessage = this.vari[0].DELETE_ROUTING;
-        this.continueModelGen = this.deleteRouting;
-        angular.element('#yesRoutingWarningModal').modal('show');
+        this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
+            if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                this.deleteRouting();
+            } 
+        });
     }
 
     modelYes() {
-        this.continueModelGen();
+      //  this.continueModelGen();
     }
 
     saveRouting() {
-        this.Scope.$broadcast('ROUTING_SAVE');
+        this.domain.dispatchEvent('ROUTING_SAVE');
     }
 
     deleteRouting() {
@@ -368,12 +429,12 @@ class mdRoutingController extends masterDataController {
             "planRevision":      this.domain.selectedRouting.planRevision,
             "mrpRouteRev":       this.domain.selectedRouting.mrpRouteRev
         };
-        this.dataService.deleteRoutingData(params)
-            .then(data => {
+        this.angularDataService.deleteRoutingData(params).pipe(map(response => response.body ))
+            .subscribe(data => {
                 $log.info('routingList: ', data);
-                if (data.data.message) {
-                    this.warningMessage = data.data.message;
-                    angular.element('#generalRoutingWarningModal').modal('show');
+                if (data.message) {
+                    this.warningMessage = data.message;
+                    showModal('#generalRoutingWarningModal');
                 } else {
                     this.removeFromGrid();
                 }
@@ -381,9 +442,13 @@ class mdRoutingController extends masterDataController {
     }
 
     reactivateRoutingInit() {
-        this.continueModelGen = this.reactivateRouting;
+        //this.continueModelGen = this.reactivateRouting;
         this.warningMessage = this.vari[0].REACTIVATE_ROUTING;
-        angular.element('#yesRoutingWarningModal').modal('show');
+        this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
+            if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                this.reactivateRouting();
+            } 
+        });
     }
 
     reactivateRouting() {
@@ -391,12 +456,14 @@ class mdRoutingController extends masterDataController {
             "businessUnit": this.userData.businessUnit,
             "routeCode":    this.domain.selectedRouting,
         };
-        this.dataService.reactivateRouting( params )
-            .then( data => {
+        //marker
+        this.angularDataService.reactivateRouting( params ).pipe(map(response => response.body ))
+            .subscribe( data => {
                 $log.info('routingList: ', data);
-                if (data.data.message) {
-                    this.warningMessage = data.data.message;
-                    angular.element('#generalRoutingWarningModal').modal('show');
+                if (data.message) {
+                    this.warningMessage = data.message;
+                    showModal('#generalRoutingWarningModal');
+                    //angular.element('#generalRoutingWarningModal').modal('show');
                 } else {
                     this.removeFromGrid();
                 }
@@ -413,12 +480,13 @@ class mdRoutingController extends masterDataController {
             if (this.domain.selectedRoutingIndex > 0) {
                 this.domain.selectedRoutingIndex--;
             } else {
-                this.domain.routingData = [];
+                this.domain.routingData = {};
             }
             this.domain.selectedRouting = this.domain.gridDataResults[this.domain.selectedRoutingIndex];
         }
-        if (this.$state && this.$state.current && this.$state.current.name.includes("app.masterdata.mdrouting.mdroutinglist")) {
-            this.Scope.$broadcast('ROUTING_CHANGED_AND_GRID_UPDATED');
+        if (this.uiRouter.globals && this.uiRouter.globals.current && this.uiRouter.globals.current.name?.includes("app.masterdata.mdrouting.mdroutinglist")) {
+           // this.Scope.$broadcast('ROUTING_CHANGED_AND_GRID_UPDATED');
+            this.domain.dispatchEvent('ROUTING_CHANGED_AND_GRID_UPDATED');
         } else {
             this.navigateToListTab();
         }
@@ -433,15 +501,15 @@ class mdRoutingController extends masterDataController {
 
     openAuditHistory() {
         this.historyRouteCodeGridData = [];
-        this.historyRouteCodeGridContainer = this.enums.HISTORY_ROUTE_CODE_GRID_CONTAINER;
-        this.historyRouteCodeGenericName = this.enums.HISTORY_ROUTE_CODE_GENERIC_NAME;
+        this.historyRouteCodeGridContainer = GRID_CONTAINERS_GENERIC_NAMES.HISTORY_ROUTE_CODE_GRID_CONTAINER;
+        this.historyRouteCodeGenericName = GRID_CONTAINERS_GENERIC_NAMES.HISTORY_ROUTE_CODE_GENERIC_NAME;
         if (!this.historyRouteCodeGridConfig) {
             this.historyRouteCodeGridConfig = this.getHistoryRouteCodeGridConfig(this);
         }
 
         this.historyOpStepsGridData = [];
-        this.historyOpStepsGridContainer = this.enums.HISTORY_OP_STEPS_GRID_CONTAINER;
-        this.historyOpStepsGenericName = this.enums.HISTORY_OP_STEPS_GENERIC_NAME;
+        this.historyOpStepsGridContainer = GRID_CONTAINERS_GENERIC_NAMES.HISTORY_OP_STEPS_GRID_CONTAINER;
+        this.historyOpStepsGenericName = GRID_CONTAINERS_GENERIC_NAMES.HISTORY_OP_STEPS_GENERIC_NAME;
         if (!this.historyOpStepsGridConfig) {
             this.historyOpStepsGridConfig = this.getHistoryOpStepsGridConfig(this);
         }
@@ -457,26 +525,26 @@ class mdRoutingController extends masterDataController {
             "planRevision":      routeData.planRevision,
             "mrpRouteRev":       routeData.mrpRouteRev
         };
-        this.dataService.getRoutingAuditList(params)
-            .then(data => {
+        this.angularDataService.getRoutingAuditList(params).pipe(map(response => response.body ))
+            .subscribe(data => {
                 $log.info('routingList: ', data);
-                if (data.data.message) {
-                    this.warningMessage = data.data.message;
-                    angular.element('#generalRoutingWarningModal').modal('show');
+                if (data.message) {
+                    this.warningMessage = data.message;
+                    showModal('#generalRoutingWarningModal');
                 } else {
                     this.selectFirstRouteHistory = true;
-                    let historyGrid = getGridInstance(this.historyRouteCodeGridContainer);
+                    let historyGrid = this.historyRouteCodeGridComponent.getGridInstance();
                     if (historyGrid) {
                         historyGrid.deselectAll();
                     }
-                    this.historyRouteCodeGridData = data.data.routeCodeList;
-                    angular.element('#auditModal').modal('show');
+                    this.historyRouteCodeGridData = data.routeCodeList;
+                    showModal("#auditModal");
                 }
             });
     }
 
     getHistoryRouteCodeGridConfig (self) {
-        let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
+        let gridConfig = GridComponent.getGridDefaultConfig(this.historyRouteCodeGridContainer); //Load default config from Grid Component
         gridConfig.columns = this.getHistoryRouteCodeColumns( this.vari[0] );
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
@@ -487,7 +555,7 @@ class mdRoutingController extends masterDataController {
             var keys = e.component.getSelectedRowKeys();
             if ( keys.length == 0 || this.selectFirstRouteHistory) {
                 this.selectFirstRouteHistory = false;
-                e.component.selectRowsByIndexes( 0 );
+                e.component.selectRowsByIndexes( [0] );
             }
         };
         gridConfig.onSelectionChanged = ( e ) => {
@@ -499,13 +567,13 @@ class mdRoutingController extends masterDataController {
         gridConfig.onRowClick = ( e ) => {
             $log.info( 'onRowClick', e );
         };
-        gridConfig.stateStoring = initGridStateStoring(self, self.historyRouteCodeGridContainer, self.historyRouteCodeGenericName);
-        gridConfig.onToolbarPreparing = (e) => getToolBarConfig(e, self, self.historyRouteCodeGridContainer, self.historyRouteCodeGenericName, self.gridConfigList, self.vari[0], self.qyeryButton);
+        gridConfig.stateStoring = this.historyGridRouteHelper.initGridStateStoring();
+        gridConfig.toolbar =  this.historyGridRouteHelper.getToolBarConfig(gridConfig.columns);
         return gridConfig;
     }
 
     getHistoryOpStepsGridConfig (self) {
-        let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
+        let gridConfig = GridComponent.getGridDefaultConfig(this.historyOpStepsGridContainer); //Load default config from Grid Component
         gridConfig.columns = this.getHistoryOpStepsColumns( this.vari[0] );
         gridConfig.columnMinWidth = 100;
         gridConfig.columnAutoWidth = true;
@@ -516,7 +584,7 @@ class mdRoutingController extends masterDataController {
             superOnContentReady(e);
             var keys = e.component.getSelectedRowKeys();
             if ( keys.length == 0 ) {
-                e.component.selectRowsByIndexes( 0 );
+                e.component.selectRowsByIndexes( [0] );
             }
         };
         gridConfig.onSelectionChanged = ( e ) => {
@@ -525,8 +593,8 @@ class mdRoutingController extends masterDataController {
         gridConfig.onRowClick = ( e ) => {
             $log.info( 'onRowClick', e );
         };
-        gridConfig.stateStoring = initGridStateStoring(self, self.historyOpStepsGridContainer, self.historyOpStepsGenericName);
-        gridConfig.onToolbarPreparing = (e) => getToolBarConfig(e, self, self.historyOpStepsGridContainer, self.historyOpStepsGenericName, self.gridConfigList, self.vari[0], self.qyeryButton);
+        gridConfig.stateStoring = this.historyGridOpStepHelper.initGridStateStoring();
+        gridConfig.toolbar = this.historyGridOpStepHelper.getToolBarConfig(gridConfig.columns);
         return gridConfig;
     }
 
@@ -543,146 +611,148 @@ class mdRoutingController extends masterDataController {
             "routeNumber":       routeData.routeNumber,
             "mrpRouteRev":       routeData.mrpRouteRev
         };
-        this.dataService.getRoutingData(params)
-            .then(data => {
+        //marker 612
+        this.angularDataService.getRoutingData(params).pipe(map(response => response.body ))
+            .subscribe(data => {
                 $log.info('routingList: ', data);
-                if (data.data.message) {
-                    this.warningMessage = data.data.message;
-                    angular.element('#generalRoutingWarningModal').modal('show');
+                if (data.message) {
+                    this.warningMessage = data.message;
+                    showModal('#generalRoutingWarningModal');
+                    //angular.element('#generalRoutingWarningModal').modal('show');
                 } else {
-                    this.historyOpStepsGridData = data.data.operationSteps;
+                    this.historyOpStepsGridData = data.operationSteps;
                 }
             });
     }
 
-    getHistoryRouteCodeColumns(lang) {
-        let columns = [
+    getHistoryRouteCodeColumns(lang : Map<string, string>) {
+        let columns: Array<TipGridColumn>  = [
             {
                 "alignment": 'center',
                 "dataField": 'routeCode',
-                "caption":   lang.ROUTE_CODE
+                "caption":   lang["ROUTE_CODE"]
             },
             {
                 "alignment": 'center',
                 "dataField": 'routeDesc',
-                "caption":   lang.DESCRIPTION
+                "caption":   lang["DESCRIPTION"]
             },
             {
                 "alignment": 'center',
                 "dataField": 'routeRev',
-                "caption":   lang.ROUTING_REVISION
+                "caption":   lang["ROUTING_REVISION"]
             },
             {
                 "alignment": 'center',
                 "dataField": 'routeReleased',
-                "caption":   lang.ROUTING_RELEASED
+                "caption":   lang["ROUTING_RELEASED"]
             },
             {
                 "alignment": 'center',
                 "dataField": 'mrpRouteRev',
-                "caption":   lang.MRP_REVISION
+                "caption":   lang["MRP_REVISION"]
             },
             {
                 "alignment": 'center',
                 "dataField": 'routeType',
-                "caption":   lang.ROUTING_TYPE
+                "caption":   lang["ROUTING_TYPE"]
             },
             {
                 "alignment": 'center',
                 "dataField": 'alternate',
-                "caption":   lang.ALTERNATE
+                "caption":   lang["ALTERNATE"]
             },
             {
                 "alignment": 'center',
                 "dataField": 'hostOrganization',
-                "caption":   lang.HOST_ORG
+                "caption":   lang["HOST_ORG"]
             },
             {
                 "alignment": 'center',
                 "dataField": 'routingSequenceId',
-                "caption":   lang.ROUTE_SEQ_ID
+                "caption":   lang["ROUTE_SEQ_ID"]
             },
             {
                 "alignment": 'center',
                 "dataField": 'origRouteCode',
-                "caption":   lang.ORIGINAL_ROUTE_CODE
+                "caption":   lang["ORIGINAL_ROUTE_CODE"]
             },
             {
                 "alignment": 'center',
                 "dataField": 'supersedePrev',
-                "caption":   lang.SUPERSEDE_PREVIOUS_REVISIONS
+                "caption":   lang["SUPERSEDE_PREVIOUS_REVISIONS"]
             },
             {
                 "alignment": 'center',
                 "dataField": 'ncnumber',
-                "caption":   lang.NC_NUMBER
+                "caption":   lang["NC_NUMBER"]
             },
             {
                 "alignment": 'center',
                 "dataField": 'ncsn',
-                "caption":   lang.NCSN
+                "caption":   lang["NCSN"]
             },
             {
                 "alignment": 'center',
                 "dataField": 'ncLetter',
-                "caption":   lang.NC_LETTER
+                "caption":   lang["NC_LETTER"]
             },
             {
                 "alignment": 'center',
                 "dataField": 'lineNumber',
-                "caption":   lang.LINE_NUMBER
+                "caption":   lang["LINE_NUMBER"]
             },
             {
                 "alignment": 'center',
                 "dataField": 'whoModified',
-                "caption":   lang.REVISED_BY
+                "caption":   lang["REVISED_BY"]
             },
             {
                 "alignment": 'center',
                 "dataField": 'dateModified',
                 "dataType":  'date',
-                "caption":   lang.DATE_REVISED
+                "caption":   lang["DATE_REVISED"]
             },
             {
                 "alignment": 'center',
                 "dataField": 'businessUnit',
-                "caption":   lang.BUSINESS_UNIT
+                "caption":   lang["BUSINESS_UNIT"]
             },
         ];
         return columns;
     }
 
-    getHistoryOpStepsColumns(lang) {
-        let columns = [
+    getHistoryOpStepsColumns(lang : Map<string, string>) {
+        let columns: Array<TipGridColumn>  = [
             {
                 "alignment": 'center',
                 "dataField": 'stepOrder',
-                "caption":   lang.STEP_ORDER
+                "caption":   lang["STEP_ORDER"]
             },
             {
                 "alignment": 'center',
                 "dataField": 'stepOrderDesc',
-                "caption":   lang.STEP_ORDER_DESCRIPTION
+                "caption":   lang["STEP_ORDER_DESCRIPTION"]
             },
             {
                 "alignment": 'center',
                 "dataField": 'stepOrderSub',
-                "caption":   lang.SUB_STEP_ORDER
+                "caption":   lang["SUB_STEP_ORDER"]
             },
             {
                 "alignment": 'center',
                 "dataField": 'operationCode',
-                "caption":   lang.OPERATION_CODE
+                "caption":   lang["OPERATION_CODE"]
             },
             {
                 "alignment": 'center',
                 "dataField": 'launchExternalType',
-                "caption":   lang.OPERATION_METHOD
+                "caption":   lang["OPERATION_METHOD"]
             },
             {
                 "alignment":          'center',
                 "dataField":          'opControlInspection',
-                "caption":            lang.INSPECTION,
+                "caption":            lang["INSPECTION"],
                 "dataType":           'boolean',
                 "calculateCellValue": function (data) {
                     let cellvalue = (data.opControlInspection == 'T' || data.opControlInspection == true) ? true : false;
@@ -692,7 +762,7 @@ class mdRoutingController extends masterDataController {
             {
                 "alignment":          'center',
                 "dataField":          'opControlManufacturing',
-                "caption":            lang.MANUFACTURING,
+                "caption":            lang["MANUFACTURING"],
                 "dataType":           'boolean',
                 "calculateCellValue": function (data) {
                     let cellvalue = (data.opControlManufacturing == 'T' || data.opControlManufacturing == true) ? true : false;
@@ -702,7 +772,7 @@ class mdRoutingController extends masterDataController {
             {
                 "alignment":          'center',
                 "dataField":          'opControlOsp',
-                "caption":            lang.OSP,
+                "caption":            lang["OSP"],
                 "dataType":           'boolean',
                 "calculateCellValue": function (data) {
                     let cellvalue = (data.opControlOsp == 'T' || data.opControlOsp == true) ? true : false;
@@ -712,17 +782,17 @@ class mdRoutingController extends masterDataController {
             {
                 "alignment": 'center',
                 "dataField": 'deptCode',
-                "caption":   lang.DEPARTMENT_CODE
+                "caption":   lang["DEPARTMENT_CODE"]
             },
             {
                 "alignment": 'center',
                 "dataField": 'workCenter',
-                "caption":   lang.WORK_CENTER
+                "caption":   lang["WORK_CENTER"]
             },
             {
                 "alignment":          'center',
                 "dataField":          'reworkStep',
-                "caption":            lang.REWORK_STEP,
+                "caption":            lang["REWORK_STEP"],
                 "dataType":           'boolean',
                 "calculateCellValue": function (data) {
                     let cellvalue = (data.reworkStep == 'T' || data.reworkStep == true) ? true : false;
@@ -732,34 +802,34 @@ class mdRoutingController extends masterDataController {
             {
                 "alignment": 'center',
                 "dataField": 'reworkType',
-                "caption":   lang.REWORK_TYPE
+                "caption":   lang["REWORK_TYPE"]
             },
             {
                 "alignment": 'center',
                 "dataField": 'operationHours',
-                "caption":   lang.OPERATION_HOURS
+                "caption":   lang["OPERATION_HOURS"]
             },
             {
                 "alignment": 'center',
                 "dataField": 'altOperation',
-                "caption":   lang.ALTERNATE_OPERATION
+                "caption":   lang["ALTERNATE_OPERATION"]
             },
             {
                 "alignment": 'center',
                 "dataField": 'priorityOverrideType',
-                "caption":   lang.PRIORITY_OVERRIDE_TYPE
+                "caption":   lang["PRIORITY_OVERRIDE_TYPE"]
             },
             {
                 "alignment":    'center',
                 "dataField":    'opcodeRevision',
-                "caption":      lang.OPERATION_CODE_REVISION,
+                "caption":      lang["OPERATION_CODE_REVISION"],
                 "allowEditing": false,
                 "cssClass":     'readonly'
             },
             {
                 "alignment":          'center',
                 "dataField":          'fromHost',
-                "caption":            lang.FROM_HOST,
+                "caption":            lang["FROM_HOST"],
                 "dataType":           'boolean',
                 "calculateCellValue": function (data) {
                     let cellvalue = (data.fromHost == 'T' || data.fromHost == true) ? true : false;
@@ -771,14 +841,14 @@ class mdRoutingController extends masterDataController {
             {
                 "alignment":    'center',
                 "dataField":    'hostMrpType',
-                "caption":      lang.HOST_MRP_TYPE,
+                "caption":      lang["HOST_MRP_TYPE"],
                 "allowEditing": false,
                 "cssClass":     'readonly'
             },
             {
                 "alignment":    'center',
                 "dataField":    'hostOrganization',
-                "caption":      lang.HOST_ORG,
+                "caption":      lang["HOST_ORG"],
                 "allowEditing": false,
                 "cssClass":     'readonly'
             },
@@ -786,25 +856,24 @@ class mdRoutingController extends masterDataController {
                 "alignment":    'center',
                 "dataField":    'hostLastImportDate',
                 "dataType":     'date',
-                "caption":      lang.HOST_IMPORT_DATE,
+                "caption":      lang["HOST_IMPORT_DATE"],
                 "allowEditing": false,
                 "cssClass":     'readonly'
             },
             {
                 "alignment":    'center',
                 "dataField":    'routeNumber',
-                "caption":      lang.ROUTING_NUMBER,
+                "caption":      lang["ROUTING_NUMBER"],
                 "allowEditing": false,
                 "cssClass":     'readonly'
             },
             {
                 "alignment": 'center',
                 "dataField": 'routingSequenceId',
-                "caption":   lang.ROUTE_SEQ_ID
+                "caption":   lang["ROUTE_SEQ_ID"]
             },
         ];
         return columns;
     }
 }
 
-export default mdRoutingController;
