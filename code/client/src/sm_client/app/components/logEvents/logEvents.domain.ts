@@ -5,9 +5,12 @@ import { Injectable } from "@angular/core";
 import { EventQueueService } from "../../appEvent/event.queue.service";
 import { TempEmptyModel } from "../../common/dataservice/domain/tempEmptyModel.model";
 import { CodeMaintenanceDomainInterface } from "../../interfaces/codeMaintenanceDomain.interface";
+import { LazyLoadedChildHelper } from "../../sharedTools/LazyLoadedChildHelper";
 import { DomainEventTypes, TabInfo } from "../codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.types";
 import { GenericCodeMaintenanceUtils } from "../codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.utils";
+import { TipInfoDrilldownComponent } from "../common/tipInfoDrilldown/tipInfoDrilldown.component";
 import { GridComponent } from "../tipBasicComponents/grid/grid.component";
+import { TipAttachmentBarComponent } from "../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
 
 export type LogEventsDomainEventTypes = DomainEventTypes | "SAVE_CONFIGURATION" | "OPEN_VIEW_LOG_EVENT" | "OPEN_VIEW_LOG_EVENT" | "OPEN_NEW_LOG_EVENT";
 
@@ -41,7 +44,8 @@ export class LogEventsDomain extends EventQueueService<LogEventsDomainEventTypes
     activeQuery = true;
     saveDataDisable = true;
     recordCreationInProcess = false;
-
+    allAttachmentBarComponents: TipAttachmentBarComponent[];
+    infoDrillDown = new LazyLoadedChildHelper<TipInfoDrilldownComponent>();
     /*
     constructor () {
         AP.set( this, {} );
@@ -85,7 +89,7 @@ export class LogEventsDomain extends EventQueueService<LogEventsDomainEventTypes
         return !this.isBuIndependent() && (!userData || !this.businessUnit || this.businessUnit !== userData.businessUnit);
     }
 
-    clear () {
+    clear (): void {
 
         /* todo: clear query data 
         
@@ -108,6 +112,7 @@ export class LogEventsDomain extends EventQueueService<LogEventsDomainEventTypes
         this.currentGridResults = [];
         this.currentRecordIndex = 0;
         this.currentSelectedRecord = null;
+        this.allAttachmentBarComponents = [];
     }
 
     getOriginalGridData() {

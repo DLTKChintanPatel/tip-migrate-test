@@ -1,11 +1,79 @@
 // LINT_TAG 914BF7B959D5DC06AFD6B1D6EFCE57E1754B669D1709B98C27DB3C209F83967C
 'use strict';
+import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
+import { UIRouter } from '@uirouter/core';
 import $log from 'hlog';
-import LogEventsController from '../logEvents.controller';
-import GridController from '../../grid/grid.controller';
-import { getGridInstance, getToolBarConfig, initGridStateStoring, gridDoubleClick } from '../../grid/grid.controller';
+import DataService from 'src/sm_client/app/common/dataservice/dataService';
+import { TempEmptyModel } from 'src/sm_client/app/common/dataservice/domain/tempEmptyModel.model';
+import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import BaseComponentController from '../../baseComponent.controller';
+import dataSegment from '../../codeMaintenance/dataSegment/dataSegment';
+import { CodeMaintenanceGridInfo } from '../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.types';
+import { GenericCodeMaintenanceUtils } from '../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.utils';
+import { GenericCodeMaintenanceListComponent } from '../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceList/genericCodeMaintenanceList.component';
+import { GRID_CONTAINERS_GENERIC_NAMES } from '../../common/enums-angular';
+import { TipInfoDrilldownComponent } from '../../common/tipInfoDrilldown/tipInfoDrilldown.component';
+import GridController, { gridDoubleClick, initGridStateStoring, getToolBarConfig, getGridInstance } from '../../grid/grid.controller';
+import { TipGridColumn } from '../../tipBasicComponents/grid/grid.types';
+import { LogEventsDomain, LogEventsDomainEventTypes } from '../logEvents.domain';
+import { LogEventsListService } from './logEventsList.service';
 
-class LogEventsListController extends LogEventsController {
+@Component({
+	selector: 'log-events-list',
+	templateUrl: './logEventsList.html'
+  })
+
+
+export class LogEventsList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit  {
+    
+    logEventsListService : LogEventsListService;
+    domain : LogEventsDomain;
+    dataService : DataService;
+    vari: any[];
+    gridInfo: CodeMaintenanceGridInfo<TempEmptyModel> = {};
+    
+    @ViewChild(GenericCodeMaintenanceListComponent) codeMaintenanceListComponent: GenericCodeMaintenanceListComponent;
+
+    @ViewChild(TipInfoDrilldownComponent) set infoDrillDownInit(element: TipInfoDrilldownComponent) {
+        this.domain.infoDrillDown.componentSetter(element);
+    }
+
+    constructor(
+        logEventsListService : LogEventsListService,
+        dataService : DataService,
+        logEventsDomain : LogEventsDomain,
+        uiRouter : UIRouter, tipSharedService: TipSharedService
+
+    ){
+        super("listEventsList", dataService, uiRouter,logEventsDomain,tipSharedService )
+        
+        this.logEventsListService = logEventsListService;
+        this.domain = logEventsDomain;
+        this.dataService = dataService;
+        this.vari = this.dataService.languageObject;
+        
+        this.gridInfo.gridContainer = GRID_CONTAINERS_GENERIC_NAMES.LOG_EVENTS_GRID_CONTAINER;
+        this.gridInfo.gridGenericName = GRID_CONTAINERS_GENERIC_NAMES.LOG_EVENTS_GRID_GENERIC_NAME;
+
+    }
+
+    ngOnInit(): void {
+        super.onInit();
+    }
+    
+    ngAfterViewInit() {
+        this.gridInfo = GenericCodeMaintenanceUtils.prepareDefaultCodeMaintenanceGrid<TempEmptyModel, LogEventsDomainEventTypes>(this.gridInfo, this.dataService, this.domain,
+            this.codeMaintenanceListComponent.changeSelectedRow.bind(this.codeMaintenanceListComponent), 
+            this.getListGridColumns(this.vari[0]), 
+            this.codeMaintenanceListComponent.navToTab.bind(this.codeMaintenanceListComponent));
+    }
+
+    ngOnDestroy(): void {
+        super.onDestroy();
+    }
+
+
+    /*
     constructor(logEventsListService, dataService, $state, logeventsdomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService, $compile, eventsdomain) {
         super(logEventsListService, dataService, $state, logeventsdomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService, $compile, eventsdomain);
         this.scope = $scope;
@@ -35,7 +103,9 @@ class LogEventsListController extends LogEventsController {
             self.changeSelectedRow();
         } );
     }
+    */
 
+    /*
     getListGridConfigs (self) {
         let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
         gridConfig.columns = this.getListGridColumns( this.vari[0] );
@@ -136,6 +206,8 @@ class LogEventsListController extends LogEventsController {
         }
     }
 
+    */
+
     drilldownPlanner(partPlanner) {
         this.domain.findFormLoaded.infoDrillDown = true;
         setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
@@ -143,6 +215,77 @@ class LogEventsListController extends LogEventsController {
         }, 100);
     }
 
+    getListGridColumns(lang: Map<string, string>) {
+        let columns : Array<TipGridColumn> = [
+            {
+                "alignment": 'center',
+                "dataField": 'partNumber',
+                "dataType":  'string',
+                "caption":   lang["PART_NUMBER"]
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'partDesc',
+                "dataType":  'string',
+                "caption":   lang["DESCRIPTION"]
+            },
+            {
+                "alignment":          'center',
+                "dataField":          'traceBySerialNumber',
+                "dataType":           'boolean',
+                "caption":            lang["TRACE_BY_SERIAL_NUMBER"],
+                "calculateCellValue": (data) => {
+                    return (data.traceBySerialNumber == 'T' || data.traceBySerialNumber == true) ? true : false;
+                }
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'serialNumber',
+                "dataType":  'string',
+                "caption":   lang["SERIAL_NUMBER"]
+            },
+            {
+                "alignment":    'center',
+                "dataField":    'partPlanner',
+                "dataType":     'string',
+                "caption":      lang["PLANNER"],
+                "cellTemplate": (container, options) => {
+                    if (options.data.partPlanner) {
+                        container.append(`${options.data.partPlanner} `);
+                         container.append(this.$compile(`<i class="glyphicon glyphicon-info-sign" (click)="drilldownPlanner('${options.data.partPlanner}')"></i>`)(this.scope));
+                        // todo: check $compile 
+                    }
+                }
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'commRefNum',
+                "dataType":  'string',
+                "caption":   lang["COMMODITY_CODE"]
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'prodGroup',
+                "dataType":  'string',
+                "caption":   lang["PRODUCT_GROUP"]
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'whoModified',
+                "caption":   lang["REVISED_BY"]
+            },
+            {
+                "alignment": 'center',
+                "dataType":  'date',
+                "dataField": 'dateModified',
+                "format":    'MM/dd/yyyy HH:mm:ss',
+                "caption":   lang["DATE_REVISED"]
+            }
+        ];
+        return columns;
+    }
+
+    /*
     getListGridColumns(lang) {
         let columns = [
             {
@@ -211,6 +354,6 @@ class LogEventsListController extends LogEventsController {
         ];
         return columns;
     }
+    */
 }
 
-export default LogEventsListController;

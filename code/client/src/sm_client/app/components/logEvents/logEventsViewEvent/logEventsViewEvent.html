@@ -114,7 +114,6 @@
                                 *ngIf="isFromUIConfig || (generalView && generalView.length > 0)">
                                 <div [ngClass]="{'form-group col-md-12': element.width == null && element.isVisible,'form-group {{element.width}}': element.width != null && element.isVisible}"
                                     *ngIf="element.isVisible" *ngFor="let element in generalView">
-                                    <tipqaui element="element" lang="vm.vari[0]"></tipqaui>
                                     <tip-qa-ui [lang]="vari[0]" [element]="element"></tip-qa-ui>
                                 </div>
 
@@ -151,7 +150,7 @@
                                 <div class="col-md-11">
                                     <label
                                         attr.title="{{vari[0].INCREMENT_INTERVAL_ITEM_USE}}">{{vari[0].INCREMENT_INTERVAL_ITEM_USE}}</label>
-                                    <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'"
+                                    <input tipTrueFalseValue trueValue="T" falseValue="F"
                                         [disabled]="recordViewOnly || !eventRecord.incrIntervalItems || !eventRecord.incrIntItemUse"
                                         [(ngModel)]="record.incrIntervalItemUse" (blur)="dataChanged()" name="none"
                                         autocomplete="off" />
@@ -203,7 +202,7 @@
                                 <label class="wrap-lablel"
                                     attr.title="{{vari[0].DATE_REVISED}}">{{vari[0].DATE_REVISED}}</label>
                                 <input type="text" class="form-control"
-                                [(value)]="dateToFrmtDateDetailedWithoutAmPm(vm.record.dateModified)" readonly
+                                    [(value)]="dateToFrmtDateDetailedWithoutAmPm(vm.record.dateModified)" readonly
                                     name="none"
                                     (focus)="helpModalListener(vari[0].DATE_REVISED, 'Date_Revised_or_Date_Reviewed')">
                             </div>
@@ -227,7 +226,7 @@
                         </div>
                         <div class="col-sm-3">
                             <button type="button" class="btn btn-primary"
-                            [disabled]="vm.domain.newRecord || vm.isFromUIConfig" (click)="auditTrail()"
+                                [disabled]="domain.newRecord || vm.isFromUIConfig" (click)="auditTrail()"
                                 attr.title="{{vari[0].AUDIT_TRAIL}}">{{vari[0].AUDIT_TRAIL}}</button>
                         </div>
                     </div>
@@ -239,7 +238,7 @@
 
 <!--View Event modal-->
 <div class="modal" id="eventDetails" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel"
-*ngIf="!standalone">
+    *ngIf="!standalone">
     <div class="modal-dialog" role="document" style="width: 1000px; margin-top: 5px !important; margin-bottom: 5px">
         <div class="modal-content">
             <div class="modal-header text-center">
@@ -252,64 +251,68 @@
                             <div class="div-display-inline">
                                 <div class="pull-right">
                                     <button class="btn btn-sm btn-primary" type="button" name="button"
-                                    [hidden]="!isFromUIConfig"
-                                    [disabled]="!userData.isWebAdmin || (uiconfigdomain && uiconfigdomain.viewOnly)"
+                                        [hidden]="!isFromUIConfig"
+                                        [disabled]="!userData.isWebAdmin || (uiconfigdomain && uiconfigdomain.viewOnly)"
                                         (click)="addDataSegment()">{{vari[0].ADD_DATA_SEGMENT}}</button>
                                 </div>
                             </div>
                         </div>
+                        <!--
                         <tipadminuidrawer ng-show="vm.isFromUIConfig && vm.userData.isWebAdmin"
                             sortable-obptions="vm.sortableOptionsAdminDrawer" elements-array="vm.adminDrawerView"
                             lang="vm.vari[0]" is-visible="true"></tipadminuidrawer>
+                        -->
 
-                            
+                        <tip-admin-ui-drawer connectWith="#NCClosureId .tipitem" [elementsArray]="adminDrawerView"
+                            [isVisible]="true" [lang]="vari[0]" *ngIf="isFromUIConfig && userData.isWebAdmin"
+                            [sortableOptions]="sortableOptionsAdminDrawer">
+                        </tip-admin-ui-drawer>
+
+
 
                         <div class="row">
                             <div class="col-sm-12">
                                 <fieldset class="scheduler-border">
-                                    <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].ASSEMBLY_DETAILS}}">
-                                        {{vm.vari[0].ASSEMBLY_DETAILS}}</legend>
+                                    <legend class="scheduler-border" attr.title="{{vari[0].ASSEMBLY_DETAILS}}">
+                                        {{vari[0].ASSEMBLY_DETAILS}}</legend>
                                     <div class="row">
                                         <div class="col-md-6 has-feedback">
-                                            <label
-                                                ng-attr-title="{{vm.vari[0].PART_NUMBER}}">{{vm.vari[0].PART_NUMBER}}<span
-                                                    ng-show="vm.domain.newRecord" class="required">*</span></label>
+                                            <label attr.title="{{vari[0].PART_NUMBER}}">{{vari[0].PART_NUMBER}}<span
+                                                    *ngIf="domain.newRecord" class="required">*</span></label>
                                             <input type="text" id="logEventPartNumber" class="form-control"
-                                                maxlength="50" ng-disabled="vm.recordViewOnly || vm.lockTraceability"
-                                                ng-class="{'required-field': vm.domain.newRecord}"
-                                                ng-model="vm.record.partNumber" ng-blur="vm.partNumberChanged()"
+                                                maxlength="50" [disabled]="recordViewOnly || lockTraceability"
+                                                [ngClass]="{'required-field': domain.newRecord}"
+                                                [(ngModel)]="record.partNumber" (blur)="partNumberChanged()"
                                                 capitalize="true" name="none" autocomplete="off" />
-                                            <span ng-click="vm.openPartNumberFindForm()"
+                                            <span (click)="openPartNumberFindForm()"
                                                 style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);"
                                                 class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                                         </div>
                                         <div class="col-md-6">
-                                            <label
-                                                ng-attr-title="{{vm.vari[0].DESCRIPTION}}">{{vm.vari[0].DESCRIPTION}}</label>
+                                            <label attr.title="{{vari[0].DESCRIPTION}}">{{vari[0].DESCRIPTION}}</label>
                                             <input type="text" class="form-control" maxlength="255" readonly
-                                                ng-model="vm.record.partDesc" name="none" autocomplete="off" />
+                                                [(ngModel)]="record.partDesc" name="none" autocomplete="off" />
                                         </div>
                                         <div class="col-md-6 has-feedback">
                                             <label
-                                                ng-attr-title="{{vm.vari[0].SERIAL_NUMBER}}">{{vm.vari[0].SERIAL_NUMBER}}<span
-                                                    ng-show="vm.domain.newRecord" class="required">*</span></label>
+                                                attr.title="{{vm.vari[0].SERIAL_NUMBER}}">{{vari[0].SERIAL_NUMBER}}<span
+                                                    *ngIf="domain.newRecord" class="required">*</span></label>
                                             <input type="text" id="logEventSerialNumber" class="form-control"
-                                                maxlength="40" ng-disabled="vm.recordViewOnly || vm.lockTraceability"
-                                                ng-class="{'required-field': vm.domain.newRecord}"
-                                                ng-model="vm.record.serialNumber" capitalize="true" name="none"
+                                                maxlength="40" [disabled]="recordViewOnly || lockTraceability"
+                                                [ngClass]="{'required-field': domain.newRecord}"
+                                                [(ngModel)]="record.serialNumber" capitalize="true" name="none"
                                                 autocomplete="off" />
-                                            <span ng-click="vm.openSerialAssignFindForm()"
+                                            <span (click)="openSerialAssignFindForm()"
                                                 style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);"
                                                 class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                                         </div>
                                         <div class="col-md-6 has-feedback">
-                                            <label
-                                                ng-attr-title="{{vm.vari[0].WORK_ORDER}}">{{vm.vari[0].WORK_ORDER}}</label>
+                                            <label attr.title="{{vari[0].WORK_ORDER}}">{{vari[0].WORK_ORDER}}</label>
                                             <input type="text" id="logEventWorkOrder" class="form-control"
-                                                maxlength="50" ng-disabled="vm.recordViewOnly || vm.lockTraceability"
-                                                ng-model="vm.record.workOrder" ng-blur="vm.workOrderChanged()"
-                                                name="none" autocomplete="off" />
-                                            <span ng-click="vm.openWorkOrderFindForm()"
+                                                maxlength="50" [disabled]="recordViewOnly || lockTraceability"
+                                                [(ngModel)]="record.workOrder" (blur)="workOrderChanged()" name="none"
+                                                autocomplete="off" />
+                                            <span (click)="openWorkOrderFindForm()"
                                                 style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);"
                                                 class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                                         </div>
@@ -320,34 +323,31 @@
                         <div class="row">
                             <div class="col-sm-12">
                                 <fieldset class="scheduler-border">
-                                    <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].EVENT_DETAILS}}">
-                                        {{vm.vari[0].EVENT_DETAILS}}</legend>
+                                    <legend class="scheduler-border" attr.title="{{vari[0].EVENT_DETAILS}}">
+                                        {{vari[0].EVENT_DETAILS}}</legend>
                                     <div class="row">
                                         <div class="col-md-6">
-                                            <label
-                                                ng-attr-title="{{vm.vari[0].EVENT_TYPE}}">{{vm.vari[0].EVENT_TYPE}}</label>
+                                            <label attr.title="{{vari[0].EVENT_TYPE}}">{{vari[0].EVENT_TYPE}}</label>
                                             <input type="text" class="form-control" id="eventType" maxlength="50"
-                                                readonly ng-model="vm.record.eventType" name="none"
+                                                readonly [(ngModel)]="record.eventType" name="none"
+                                                autocomplete="off" />
+                                        </div>
+                                        <div class="col-md-6">
+                                            <label attr.title="{{vari[0].DESCRIPTION}}">{{vari[0].DESCRIPTION}}</label>
+                                            <input type="text" class="form-control" maxlength="255" readonly
+                                                [(ngModel)]="record.eventDescription" name="none" autocomplete="off" />
+                                        </div>
+                                        <div class="col-md-6">
+                                            <label attr.title="{{vari[0].EVENT_DATE}}">{{vari[0].EVENT_DATE}}</label>
+                                            <input type="datetime-local" class="form-control" max="2999-12-31T23:59:59"
+                                                [disabled]="recordViewOnly" [(ngModel)]="record.eventDate" name="none"
                                                 autocomplete="off" />
                                         </div>
                                         <div class="col-md-6">
                                             <label
-                                                ng-attr-title="{{vm.vari[0].DESCRIPTION}}">{{vm.vari[0].DESCRIPTION}}</label>
-                                            <input type="text" class="form-control" maxlength="255" readonly
-                                                ng-model="vm.record.eventDescription" name="none" autocomplete="off" />
-                                        </div>
-                                        <div class="col-md-6">
-                                            <label
-                                                ng-attr-title="{{vm.vari[0].EVENT_DATE}}">{{vm.vari[0].EVENT_DATE}}</label>
-                                            <input type="datetime-local" class="form-control" max="2999-12-31T23:59:59"
-                                                ng-disabled="vm.recordViewOnly" ng-model="vm.record.eventDate"
-                                                name="none" autocomplete="off" />
-                                        </div>
-                                        <div class="col-md-6">
-                                            <label
-                                                ng-attr-title="{{vm.vari[0].EVENT_REVISION}}">{{vm.vari[0].EVENT_REVISION}}</label>
+                                                attr.title="{{vari[0].EVENT_REVISION}}">{{vari[0].EVENT_REVISION}}</label>
                                             <input type="number" class="form-control" readonly
-                                                ng-model="vm.record.eventRevision" name="none" autocomplete="off" />
+                                                [(ngModel)]="record.eventRevision" name="none" autocomplete="off" />
                                         </div>
                                     </div>
                                 </fieldset>
@@ -356,13 +356,14 @@
                         <div class="row">
                             <div class="col-md-6">
                                 <fieldset class="scheduler-border">
-                                    <legend class="scheduler-border"
-                                        ng-attr-title="{{vm.vari[0].EVENT_SEGMENT_CAPTURE}}">
-                                        {{vm.vari[0].EVENT_SEGMENT_CAPTURE}}</legend>
+                                    <legend class="scheduler-border" attr.title="{{vari[0].EVENT_SEGMENT_CAPTURE}}">
+                                        {{vari[0].EVENT_SEGMENT_CAPTURE}}</legend>
                                     <div class="row">
                                         <div id="eventSegmentCapture" class="col-md-12"
                                             style="resize: both; overflow: auto; max-width: 100%;"
                                             on-resize="vm.handleUiResize(width, height)">
+
+                                            <!--
                                             <div class="tipitem margin-betn-divs"
                                                 ui-sortable="vm.sortableOptionsGeneralView" ng-model="vm.generalView"
                                                 ng-if="vm.isFromUIConfig || (vm.generalView && vm.generalView.length > 0)">
@@ -372,6 +373,21 @@
                                                 </div>
                                                 <div style="clear: both;"></div>
                                             </div>
+                                            -->
+
+                                            <tip-ui-sortable connectWith="#NCClosureId .tipitem"
+                                                className="row tipitem margin-betn-divs" [(list)]="generalView"
+                                                [options]="sortableOptionsGeneralView"
+                                                *ngIf="isFromUIConfig || (generalView && generalView.length > 0)">
+                                                <div [ngClass]="{'form-group col-md-12': element.width == null && element.isVisible,'form-group {{element.width}}': element.width != null && element.isVisible}"
+                                                    *ngIf="element.isVisible" *ngFor="let element in generalView">
+                                                    <tip-qa-ui [lang]="vari[0]" [element]="element"></tip-qa-ui>
+                                                </div>
+
+                                                <div style="clear: both;"></div>
+                                            </tip-ui-sortable>
+
+
                                         </div>
                                     </div>
                                 </fieldset>
@@ -381,20 +397,20 @@
                                     <div class="col-md-12">
                                         <fieldset class="scheduler-border">
                                             <legend class="scheduler-border"
-                                                ng-attr-title="{{vm.vari[0].INTERVAL_ITEM_CONTROL}}">
-                                                {{vm.vari[0].INTERVAL_ITEM_CONTROL}}</legend>
+                                                attr.title="{{vari[0].INTERVAL_ITEM_CONTROL}}">
+                                                {{vari[0].INTERVAL_ITEM_CONTROL}}</legend>
                                             <div class="row">
                                                 <div class="col-md-10">
                                                     <label
-                                                        ng-attr-title="{{vm.vari[0].INTERVAL_ITEM_HOURS}}">{{vm.vari[0].INTERVAL_ITEM_HOURS}}</label>
+                                                        attr.title="{{vari[0].INTERVAL_ITEM_HOURS}}">{{vari[0].INTERVAL_ITEM_HOURS}}</label>
                                                     <input type="text" validate-number class="form-control"
                                                         max="999999999" min="0"
-                                                        ng-disabled="vm.recordViewOnly || vm.eventRecord.incrIntervalItems != 'T' || vm.eventRecord.incrIntItemHours != 'T'"
-                                                        ng-model="vm.record.intervalItemHours"
-                                                        ng-blur="vm.dataChanged()" name="none" autocomplete="off" />
+                                                        [disabled]="recordViewOnly || eventRecord.incrIntervalItems != 'T' || eventRecord.incrIntItemHours != 'T'"
+                                                        [(ngModel)]="record.intervalItemHours" (blur)="dataChanged()"
+                                                        name="none" autocomplete="off" />
                                                 </div>
                                                 <div class="col-md-2">
-                                                    <span ng-click="vm.showEventInfo()" ng-disabled="vm.uiconfigdomain"
+                                                    <span (click)="showEventInfo()" [disabled]="uiconfigdomain"
                                                         style="pointer-events: auto;cursor:pointer">
                                                         <i class="glyphicon glyphicon-info-sign" />
                                                     </span>
@@ -403,11 +419,11 @@
                                             <div class="row">
                                                 <div class="col-md-11">
                                                     <label
-                                                        ng-attr-title="{{vm.vari[0].INCREMENT_INTERVAL_ITEM_USE}}">{{vm.vari[0].INCREMENT_INTERVAL_ITEM_USE}}</label>
-                                                    <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'"
-                                                        ng-disabled="vm.recordViewOnly || vm.eventRecord.incrIntervalItems != 'T' || vm.eventRecord.incrIntItemUse != 'T'"
-                                                        ng-model="vm.record.incrIntervalItemUse"
-                                                        ng-blur="vm.dataChanged()" name="none" autocomplete="off" />
+                                                        attr.title="{{vari[0].INCREMENT_INTERVAL_ITEM_USE}}">{{vari[0].INCREMENT_INTERVAL_ITEM_USE}}</label>
+                                                    <input tipTrueFalseValue trueValue="T" falseValue="F"
+                                                        [disabled]="recordViewOnly || eventRecord.incrIntervalItems != 'T' || vm.eventRecord.incrIntItemUse != 'T'"
+                                                        [(ngModel)]="record.incrIntervalItemUse" (blur)="dataChanged()"
+                                                        name="none" autocomplete="off" />
                                                 </div>
                                             </div>
                                         </fieldset>
@@ -416,19 +432,29 @@
                                 <div class="row">
                                     <div class="col-md-12">
                                         <fieldset class="scheduler-border">
-                                            <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].COMMENTS}}">
-                                                {{vm.vari[0].COMMENTS}}</legend>
+                                            <legend class="scheduler-border" attr.title="{{vari[0].COMMENTS}}">
+                                                {{vari[0].COMMENTS}}</legend>
                                             <div class="row">
                                                 <div class="col-sm-12">
+                                                    <!--
                                                     <div id="comments"
                                                         dx-html-editor="vm.getEditorConfigForComments(true)"></div>
+                                                    -->
+
+                                                    <dx-html-editor #standardLogEventsComments
+                                                        [(value)]="standardLogEventModleValue" [readOnly]="true"
+                                                        [height]="250"></dx-html-editor>
                                                 </div>
                                             </div>
                                             <div class="row">
                                                 <div class="col-sm-12">
+                                                    <!--
                                                     <attachmentbar settings="vm.commentsAttachSettings"
                                                         save-parent="vm.commentAttachmentSaveEvent(attachmentGrp)">
                                                     </attachmentbar>
+                                                    -->
+                                                    <tip-attachment-bar #standardLogEventsAttachment [vari]="vari"
+                                                        [(settings)]="commentsAttachSettings"></tip-attachment-bar>
                                                 </div>
                                             </div>
                                         </fieldset>
@@ -439,26 +465,26 @@
                         <div class="row">
                             <div class="col-sm-12">
                                 <fieldset class="scheduler-border">
-                                    <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].REVISION}}">
-                                        {{vm.vari[0].REVISION}}</legend>
+                                    <legend class="scheduler-border" attr.title="{{vari[0].REVISION}}">
+                                        {{vari[0].REVISION}}</legend>
                                     <div class="row">
                                         <div class="col-sm-3">
                                             <div class="equal-margin has-feedback form-group">
                                                 <label class="wrap-lablel"
-                                                    ng-attr-title="{{vm.vari[0].DATE_REVISED}}">{{vm.vari[0].DATE_REVISED}}</label>
+                                                    attr.title="{{vari[0].DATE_REVISED}}">{{vari[0].DATE_REVISED}}</label>
                                                 <input type="text" class="form-control"
-                                                    ng-value="vm.dateToFrmtDateDetailedWithoutAmPm(vm.record.dateModified)"
+                                                    [(value)]="dateToFrmtDateDetailedWithoutAmPm(record.dateModified)"
                                                     readonly name="none"
-                                                    ng-focus="vm.helpModalListener(vm.vari[0].DATE_REVISED, 'Date_Revised_or_Date_Reviewed')">
+                                                    (focus)="helpModalListener(vari[0].DATE_REVISED, 'Date_Revised_or_Date_Reviewed')">
                                             </div>
                                         </div>
                                         <div class="col-sm-2">
                                             <div class="equal-margin has-feedback form-group">
                                                 <label class="wrap-lablel"
-                                                    ng-attr-title="{{vm.vari[0].REVISED_BY}}">{{vm.vari[0].REVISED_BY}}</label>
-                                                <input type="text" class="form-control" ng-model="vm.record.whoModified"
+                                                    attr.title="{{vari[0].REVISED_BY}}">{{vari[0].REVISED_BY}}</label>
+                                                <input type="text" class="form-control" [(ngModel)]="record.whoModified"
                                                     readonly name="none"
-                                                    ng-focus="vm.helpModalListener(vm.vari[0].REVISED_BY, 'Revised_By_or_Reviewed_By')">
+                                                    (focus)="helpModalListener(vari[0].REVISED_BY, 'Revised_By_or_Reviewed_By')">
                                             </div>
                                         </div>
                                         <!-- <div class="col-sm-2">
@@ -477,67 +503,74 @@
                     </div>
                 </div>
 
-                <div id="tab_identification" class="white-bk" style="padding:20px" ng-if="vm.standalone">
+                <div id="tab_identification" class="white-bk" style="padding:20px" *ngIf="standalone">
                     <div id="LogEventsViewEventParentId" class="white-bk">
                         <div class="row margin-btn-rows" style="margin-left: 0px;margin-right: 0px">
                             <div class="div-display-inline">
                                 <div class="pull-right">
                                     <button class="btn btn-sm btn-primary" type="button" name="button"
-                                        ng-hide="!vm.isFromUIConfig"
-                                        ng-disabled="!vm.userData.isWebAdmin || (vm.uiconfigdomain && vm.uiconfigdomain.viewOnly)"
-                                        ng-click="vm.addDataSegment()">{{vm.vari[0].ADD_DATA_SEGMENT}}</button>
+                                        [hidden]="!isFromUIConfig"
+                                        [disabled]="!userData.isWebAdmin || (uiconfigdomain && uiconfigdomain.viewOnly)"
+                                        (click)="addDataSegment()">{{vari[0].ADD_DATA_SEGMENT}}</button>
                                 </div>
                             </div>
                         </div>
+                        <!--
                         <tipadminuidrawer ng-show="vm.isFromUIConfig && vm.userData.isWebAdmin"
                             sortable-obptions="vm.sortableOptionsAdminDrawer" elements-array="vm.adminDrawerView"
                             lang="vm.vari[0]" is-visible="true"></tipadminuidrawer>
+                        -->
+
+                        <tip-admin-ui-drawer connectWith="#NCClosureId .tipitem" [elementsArray]="adminDrawerView"
+                            [isVisible]="true" [lang]="vari[0]" *ngIf="isFromUIConfig && userData.isWebAdmin"
+                            [sortableOptions]="sortableOptionsAdminDrawer">
+                        </tip-admin-ui-drawer>
 
                         <div class="row">
                             <div class="col-sm-12">
                                 <fieldset class="scheduler-border">
-                                    <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].ASSEMBLY_DETAILS}}">
-                                        {{vm.vari[0].ASSEMBLY_DETAILS}}</legend>
+                                    <legend class="scheduler-border" attr.title="{{vari[0].ASSEMBLY_DETAILS}}">
+                                        {{vari[0].ASSEMBLY_DETAILS}}</legend>
                                     <div class="row">
                                         <div class="col-md-6 has-feedback">
                                             <label
-                                                ng-attr-title="{{vm.vari[0].PART_NUMBER}}">{{vm.vari[0].PART_NUMBER}}<span
-                                                    ng-show="vm.domain.newRecord" class="required">*</span></label>
+                                                attr.title="{{vari[0].PART_NUMBER}}">{{vari[0].PART_NUMBER}}<span
+                                                *ngIf="domain.newRecord" class="required">*</span></label>
                                             <input type="text" id="partNumber" class="form-control" maxlength="50"
-                                                ng-disabled="vm.recordViewOnly"
-                                                ng-class="{'required-field': vm.domain.newRecord}"
-                                                ng-model="vm.record.partNumber" ng-blur="vm.partNumberChanged()"
+                                                [disabled]="recordViewOnly"
+                                                [ngClass]="{'required-field': domain.newRecord}"
+                                                [(ngModel)]="record.partNumber" (blur)="partNumberChanged()"
                                                 capitalize="true" name="none" autocomplete="off" />
-                                            <span ng-click="vm.openPartNumberFindForm()"
+                                            <span (click)="openPartNumberFindForm()"
                                                 style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);"
                                                 class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                                         </div>
                                         <div class="col-md-6">
                                             <label
-                                                ng-attr-title="{{vm.vari[0].DESCRIPTION}}">{{vm.vari[0].DESCRIPTION}}</label>
+                                                attr.title="{{vari[0].DESCRIPTION}}">{{vari[0].DESCRIPTION}}</label>
                                             <input type="text" class="form-control" maxlength="255" readonly
-                                                ng-model="vm.record.partDesc" name="none" autocomplete="off" />
+                                            [(ngModel)]="record.partDesc" name="none" autocomplete="off" />
                                         </div>
                                         <div class="col-md-6 has-feedback">
                                             <label
-                                                ng-attr-title="{{vm.vari[0].SERIAL_NUMBER}}">{{vm.vari[0].SERIAL_NUMBER}}<span
-                                                    ng-show="vm.domain.newRecord" class="required">*</span></label>
+                                                attr.title="{{vari[0].SERIAL_NUMBER}}">{{vari[0].SERIAL_NUMBER}}<span
+                                                *ngIf="domain.newRecord" class="required">*</span></label>
                                             <input type="text" id="serialNumber" class="form-control" maxlength="40"
-                                                ng-disabled="vm.recordViewOnly"
-                                                ng-class="{'required-field': vm.domain.newRecord}"
-                                                ng-model="vm.record.serialNumber" capitalize="true" name="none"
+                                                [disabled]="recordViewOnly"
+                                                [ngClass]="{'required-field': vm.domain.newRecord}"
+                                                [(ngModel)]="record.serialNumber" capitalize="true" name="none"
                                                 autocomplete="off" />
-                                            <span ng-click="vm.openSerialAssignFindForm()"
+                                            <span (click)="openSerialAssignFindForm()"
                                                 style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);"
                                                 class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                                         </div>
                                         <div class="col-md-6 has-feedback">
                                             <label
-                                                ng-attr-title="{{vm.vari[0].WORK_ORDER}}">{{vm.vari[0].WORK_ORDER}}</label>
+                                                attr.title="{{vari[0].WORK_ORDER}}">{{vari[0].WORK_ORDER}}</label>
                                             <input type="text" class="form-control" maxlength="50"
-                                                ng-disabled="vm.recordViewOnly" ng-model="vm.record.workOrder"
-                                                ng-blur="vm.workOrderChanged()" name="none" autocomplete="off" />
-                                            <span ng-click="vm.openWorkOrderFindForm()"
+                                                [disabled]="recordViewOnly" [(ngModel)]="record.workOrder"
+                                                (blur)="workOrderChanged()" name="none" autocomplete="off" />
+                                            <span (click)="openWorkOrderFindForm()"
                                                 style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);"
                                                 class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                                         </div>
@@ -548,27 +581,27 @@
                         <div class="row">
                             <div class="col-sm-12">
                                 <fieldset class="scheduler-border">
-                                    <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].EVENT_DETAILS}}">
-                                        {{vm.vari[0].EVENT_DETAILS}}</legend>
+                                    <legend class="scheduler-border" attr.title="{{vari[0].EVENT_DETAILS}}">
+                                        {{vari[0].EVENT_DETAILS}}</legend>
                                     <div class="row">
                                         <div class="col-md-6">
                                             <label
-                                                ng-attr-title="{{vm.vari[0].EVENT_TYPE}}">{{vm.vari[0].EVENT_TYPE}}</label>
+                                                attr.title="{{vari[0].EVENT_TYPE}}">{{vari[0].EVENT_TYPE}}</label>
                                             <input type="text" class="form-control" id="eventType" maxlength="50"
-                                                readonly ng-model="vm.record.eventType" name="none"
+                                                readonly [(ngModel)]="record.eventType" name="none"
                                                 autocomplete="off" />
                                         </div>
                                         <div class="col-md-6">
                                             <label
-                                                ng-attr-title="{{vm.vari[0].DESCRIPTION}}">{{vm.vari[0].DESCRIPTION}}</label>
+                                                attr.title="{{vari[0].DESCRIPTION}}">{{vari[0].DESCRIPTION}}</label>
                                             <input type="text" class="form-control" maxlength="255" readonly
-                                                ng-model="vm.record.eventDescription" name="none" autocomplete="off" />
+                                            [(ngModel)]="record.eventDescription" name="none" autocomplete="off" />
                                         </div>
                                         <div class="col-md-6">
                                             <label
-                                                ng-attr-title="{{vm.vari[0].EVENT_DATE}}">{{vm.vari[0].EVENT_DATE}}</label>
+                                                attr.title="{{vari[0].EVENT_DATE}}">{{vari[0].EVENT_DATE}}</label>
                                             <input type="datetime-local" class="form-control" max="2999-12-31T23:59:59"
-                                                ng-disabled="vm.recordViewOnly" ng-model="vm.record.eventDate"
+                                                [disabled]="recordViewOnly" [(ngModel)]="record.eventDate"
                                                 name="none" autocomplete="off" />
                                         </div>
                                     </div>
@@ -579,12 +612,14 @@
                             <div class="col-md-6">
                                 <fieldset class="scheduler-border">
                                     <legend class="scheduler-border"
-                                        ng-attr-title="{{vm.vari[0].EVENT_SEGMENT_CAPTURE}}">
-                                        {{vm.vari[0].EVENT_SEGMENT_CAPTURE}}</legend>
+                                        attr.title="{{vari[0].EVENT_SEGMENT_CAPTURE}}">
+                                        {{vari[0].EVENT_SEGMENT_CAPTURE}}</legend>
                                     <div class="row">
                                         <div id="eventSegmentCapture" class="col-md-12"
                                             style="resize: both; overflow: auto"
-                                            on-resize="vm.handleUiResize(width, height)">
+                                            on-resize="handleUiResize(width, height)">
+
+                                            <!--
                                             <div class="tipitem margin-betn-divs"
                                                 ui-sortable="vm.sortableOptionsGeneralView" ng-model="vm.generalView"
                                                 ng-if="vm.isFromUIConfig || (vm.generalView && vm.generalView.length > 0)">
@@ -594,6 +629,20 @@
                                                 </div>
                                                 <div style="clear: both;"></div>
                                             </div>
+                                            -->
+
+                                            <tip-ui-sortable connectWith="#NCClosureId .tipitem"
+                                                className="row tipitem margin-betn-divs" [(list)]="generalView"
+                                                [options]="sortableOptionsGeneralView"
+                                                *ngIf="isFromUIConfig || (generalView && generalView.length > 0)">
+                                                <div [ngClass]="{'form-group col-md-12': element.width == null && element.isVisible,'form-group {{element.width}}': element.width != null && element.isVisible}"
+                                                    *ngIf="element.isVisible" *ngFor="let element in generalView">
+                                                    <tip-qa-ui [lang]="vari[0]" [element]="element"></tip-qa-ui>
+                                                </div>
+
+                                                <div style="clear: both;"></div>
+                                            </tip-ui-sortable>
+
                                         </div>
                                     </div>
                                 </fieldset>
@@ -603,20 +652,20 @@
                                     <div class="col-md-12">
                                         <fieldset class="scheduler-border">
                                             <legend class="scheduler-border"
-                                                ng-attr-title="{{vm.vari[0].INTERVAL_ITEM_CONTROL}}">
-                                                {{vm.vari[0].INTERVAL_ITEM_CONTROL}}</legend>
+                                                attr.title="{{vari[0].INTERVAL_ITEM_CONTROL}}">
+                                                {{vari[0].INTERVAL_ITEM_CONTROL}}</legend>
                                             <div class="row">
                                                 <div class="col-md-10">
                                                     <label
-                                                        ng-attr-title="{{vm.vari[0].INTERVAL_ITEM_HOURS}}">{{vm.vari[0].INTERVAL_ITEM_HOURS}}</label>
+                                                        attr.title="{{vari[0].INTERVAL_ITEM_HOURS}}">{{vari[0].INTERVAL_ITEM_HOURS}}</label>
                                                     <input type="text" validate-number class="form-control"
                                                         max="999999999" min="0"
-                                                        ng-disabled="vm.recordViewOnly || !vm.eventRecord.incrIntervalItems || !vm.eventRecord.incrIntItemHours"
-                                                        ng-model="vm.record.intervalItemHours"
-                                                        ng-blur="vm.dataChanged()" name="none" autocomplete="off" />
+                                                        [disabled]="recordViewOnly || !eventRecord.incrIntervalItems || !eventRecord.incrIntItemHours"
+                                                        [(ngModel)]="record.intervalItemHours"
+                                                        (blur)="dataChanged()" name="none" autocomplete="off" />
                                                 </div>
                                                 <div class="col-md-2">
-                                                    <span ng-click="vm.showEventInfo()" ng-disabled="vm.uiconfigdomain"
+                                                    <span (click)="showEventInfo()" [disabled]="uiconfigdomain"
                                                         style="pointer-events: auto;cursor:pointer">
                                                         <i class="glyphicon glyphicon-info-sign" />
                                                     </span>
@@ -625,11 +674,11 @@
                                             <div class="row">
                                                 <div class="col-md-11">
                                                     <label
-                                                        ng-attr-title="{{vm.vari[0].INCREMENT_INTERVAL_ITEM_USE}}">{{vm.vari[0].INCREMENT_INTERVAL_ITEM_USE}}</label>
-                                                    <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'"
-                                                        ng-disabled="vm.recordViewOnly || !vm.eventRecord.incrIntervalItems || !vm.eventRecord.incrIntItemUse"
-                                                        ng-model="vm.record.incrIntervalItemUse"
-                                                        ng-blur="vm.dataChanged()" name="none" autocomplete="off" />
+                                                        attr.title="{{vari[0].INCREMENT_INTERVAL_ITEM_USE}}">{{vari[0].INCREMENT_INTERVAL_ITEM_USE}}</label>
+                                                    <input tipTrueFalseValue trueValue="T" falseValue="F"
+                                                        [disabled]="recordViewOnly || !eventRecord.incrIntervalItems || !eventRecord.incrIntItemUse"
+                                                        [(ngModel)]="record.incrIntervalItemUse"
+                                                        (blur)="dataChanged()" name="none" autocomplete="off" />
                                                 </div>
                                             </div>
                                         </fieldset>
@@ -638,19 +687,27 @@
                                 <div class="row">
                                     <div class="col-md-12">
                                         <fieldset class="scheduler-border">
-                                            <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].COMMENTS}}">
-                                                {{vm.vari[0].COMMENTS}}</legend>
+                                            <legend class="scheduler-border" attr.title="{{vari[0].COMMENTS}}">
+                                                {{vari[0].COMMENTS}}</legend>
                                             <div class="row">
                                                 <div class="col-sm-12">
+                                                    <!--
                                                     <div id="comments"
                                                         dx-html-editor="vm.getEditorConfigForComments(true)"></div>
+                                                        -->
+                                                        <dx-html-editor #standardLogEventsComments [(value)]="standardLogEventModleValue"
+                                        [readOnly]="true" [height]="250"></dx-html-editor>
                                                 </div>
                                             </div>
                                             <div class="row">
                                                 <div class="col-sm-12">
+                                                    <!--
                                                     <attachmentbar settings="vm.commentsAttachSettings"
                                                         save-parent="vm.commentAttachmentSaveEvent(attachmentGrp)">
                                                     </attachmentbar>
+                                                    -->
+                                                    <tip-attachment-bar #standardLogEventsAttachment [vari]="vari"
+                                        [(settings)]="commentsAttachSettings"></tip-attachment-bar>
                                                 </div>
                                             </div>
                                         </fieldset>
@@ -661,41 +718,41 @@
                         <div class="row">
                             <div class="col-sm-12">
                                 <fieldset class="scheduler-border">
-                                    <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].REVISION}}">
-                                        {{vm.vari[0].REVISION}}</legend>
+                                    <legend class="scheduler-border" attr.title="{{vari[0].REVISION}}">
+                                        {{vari[0].REVISION}}</legend>
                                     <div class="row">
                                         <div class="col-sm-3">
                                             <div class="equal-margin has-feedback form-group">
                                                 <label class="wrap-lablel"
-                                                    ng-attr-title="{{vm.vari[0].DATE_REVISED}}">{{vm.vari[0].DATE_REVISED}}</label>
+                                                    attr.title="{{vari[0].DATE_REVISED}}">{{vari[0].DATE_REVISED}}</label>
                                                 <input type="text" class="form-control"
-                                                    ng-value="vm.dateToFrmtDateDetailedWithoutAmPm(vm.record.dateModified)"
+                                                [(value)]="dateToFrmtDateDetailedWithoutAmPm(record.dateModified)"
                                                     readonly name="none"
-                                                    ng-focus="vm.helpModalListener(vm.vari[0].DATE_REVISED, 'Date_Revised_or_Date_Reviewed')">
+                                                    (focus)="helpModalListener(vari[0].DATE_REVISED, 'Date_Revised_or_Date_Reviewed')">
                                             </div>
                                         </div>
                                         <div class="col-sm-2">
                                             <div class="equal-margin has-feedback form-group">
                                                 <label class="wrap-lablel"
-                                                    ng-attr-title="{{vm.vari[0].REVISED_BY}}">{{vm.vari[0].REVISED_BY}}</label>
-                                                <input type="text" class="form-control" ng-model="vm.record.whoModified"
+                                                    attr.title="{{vari[0].REVISED_BY}}">{{vari[0].REVISED_BY}}</label>
+                                                <input type="text" class="form-control"[(ngModel)]="record.whoModified"
                                                     readonly name="none"
-                                                    ng-focus="vm.helpModalListener(vm.vari[0].REVISED_BY, 'Revised_By_or_Reviewed_By')">
+                                                    (focus)="helpModalListener(vari[0].REVISED_BY, 'Revised_By_or_Reviewed_By')">
                                             </div>
                                         </div>
                                         <div class="col-sm-2">
                                             <div class="equal-margin has-feedback form-group">
                                                 <label class="wrap-lablel"
-                                                    ng-attr-title="{{vm.vari[0].REVISION}}">{{vm.vari[0].REVISION}}</label>
-                                                <input type="number" class="form-control" ng-model="vm.record.revision"
+                                                    attr.title="{{vari[0].REVISION}}">{{vari[0].REVISION}}</label>
+                                                <input type="number" class="form-control" [(ngModel)]="record.revision"
                                                     readonly name="none">
                                             </div>
                                         </div>
                                         <div class="col-sm-3">
                                             <button type="button" class="btn btn-primary"
-                                                ng-disabled="vm.domain.newRecord || vm.isFromUIConfig"
-                                                ng-click="vm.auditTrail()"
-                                                ng-attr-title="{{vm.vari[0].AUDIT_TRAIL}}">{{vm.vari[0].AUDIT_TRAIL}}</button>
+                                                [disabled]="domain.newRecord || isFromUIConfig"
+                                                (click)="auditTrail()"
+                                                attr.title="{{vari[0].AUDIT_TRAIL}}">{{vari[0].AUDIT_TRAIL}}</button>
                                         </div>
                                     </div>
                                 </fieldset>
@@ -705,13 +762,13 @@
                 </div>
             </div>
             <div class="modal-footer">
-                <button type="button" ng-show="vm.domain.newRecord" class="btn btn-sm btn-default"
-                    ng-attr-title="{{vm.vari[0].CANCEL}}" ng-click="vm.cancelLogEvent()"
-                    data-dismiss="modal">{{vm.vari[0].CANCEL}}</button>
-                <button type="button" ng-show="vm.domain.newRecord" class="btn btn-sm btn-primary"
-                    ng-attr-title="{{vm.vari[0].OK}}" ng-click="vm.saveLogEvent()">{{vm.vari[0].OK}}</button>
-                <button type="button" ng-show="!vm.domain.newRecord" class="btn btn-sm btn-primary"
-                    ng-attr-title="{{vm.vari[0].OK}}" data-dismiss="modal">{{vm.vari[0].OK}}</button>
+                <button type="button" *ngIf="domain.newRecord" class="btn btn-sm btn-default"
+                    attr.title="{{vari[0].CANCEL}}" (click)="cancelLogEvent()"
+                    data-dismiss="modal">{{vari[0].CANCEL}}</button>
+                <button type="button" *ngIf="domain.newRecord" class="btn btn-sm btn-primary"
+                    attr.title="{{vari[0].OK}}" (click)="saveLogEvent()">{{vari[0].OK}}</button>
+                <button type="button" *ngIf="!domain.newRecord" class="btn btn-sm btn-primary"
+                    attr.title="{{vari[0].OK}}" data-dismiss="modal">{{vari[0].OK}}</button>
             </div>
         </div>
     </div>
@@ -724,63 +781,63 @@
             <div class="modal-body">
                 <div class="col-sm-4">
                     <fieldset class="scheduler-border">
-                        <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].INTERVAL_ITEMS}}">
-                            {{vm.vari[0].INTERVAL_ITEMS}}</legend>
+                        <legend class="scheduler-border" attr.title="{{vari[0].INTERVAL_ITEMS}}">
+                            {{vari[0].INTERVAL_ITEMS}}</legend>
                         <div class="col-sm-12">
                             <div class="row">
                                 <div class="col-sm-12">
-                                    <input type="checkbox" ng-model="vm.eventRecord.incrIntervalItems"
-                                        ng-disabled="true" readonly ng-true-value="'T'" ng-false-value="'F'"
-                                        ng-change="vm.domain.recordIsEdited()"
-                                        nng-attr-title="{{vm.vari[0].INCREMENT_INTERVAL_ITEMS}}">
+                                    <input type="checkbox" [(ngModel)]="eventRecord.incrIntervalItems"
+                                        [disabled]="true" readonly tipTrueFalseValue trueValue="T" falseValue="F"
+                                        (change)="domain.recordIsEdited()"
+                                        attr.title="{{vari[0].INCREMENT_INTERVAL_ITEMS}}">
                                     <label
-                                        ng-attr-title="{{vm.vari[0].INCREMENT_INTERVAL_ITEMS}}">{{vm.vari[0].INCREMENT_INTERVAL_ITEMS}}</label>
+                                        attr.title="{{vari[0].INCREMENT_INTERVAL_ITEMS}}">{{vari[0].INCREMENT_INTERVAL_ITEMS}}</label>
                                 </div>
                             </div>
                             <div class="row">
                                 <div class="col-sm-2"></div>
                                 <div class="col-sm-10">
-                                    <input type="checkbox" ng-model="vm.eventRecord.incrIntItemHours" ng-disabled="true"
-                                        readonly ng-true-value="'T'" ng-false-value="'F'"
-                                        ng-change="vm.domain.recordIsEdited()" nng-attr-title="{{vm.vari[0].HOURS}}">
-                                    <label ng-attr-title="{{vm.vari[0].HOURS}}">{{vm.vari[0].HOURS}}</label>
+                                    <input type="checkbox" [(ngModel)]="eventRecord.incrIntItemHours" [disabled]="true"
+                                        readonly tipTrueFalseValue trueValue="T" falseValue="F"
+                                        (change)="domain.recordIsEdited()" attr.title="{{vm.vari[0].HOURS}}">
+                                    <label attr.title="{{vari[0].HOURS}}">{{vari[0].HOURS}}</label>
                                 </div>
                             </div>
                             <div class="row">
                                 <div class="col-sm-2"></div>
                                 <div class="col-sm-10">
-                                    <input type="checkbox" ng-model="vm.eventRecord.incrIntItemUse" ng-disabled="true"
-                                        readonly ng-true-value="'T'" ng-false-value="'F'"
-                                        ng-change="vm.domain.recordIsEdited()" nng-attr-title="{{vm.vari[0].USE}}">
-                                    <label ng-attr-title="{{vm.vari[0].USE}}">{{vm.vari[0].USE}}</label>
+                                    <input type="checkbox" [(ngModel)]="eventRecord.incrIntItemUse" [disabled]="true"
+                                        readonly tipTrueFalseValue trueValue="T" falseValue="F"
+                                        (change)="domain.recordIsEdited()" attr.title="{{vari[0].USE}}">
+                                    <label attr.title="{{vari[0].USE}}">{{vari[0].USE}}</label>
                                 </div>
                             </div>
                             <div class="row">
                                 <div class="col-sm-12">
-                                    <input type="checkbox" ng-model="vm.eventRecord.resetIntervalItems"
-                                        ng-disabled="true" readonly ng-true-value="'T'" ng-false-value="'F'"
-                                        ng-change="vm.domain.recordIsEdited()"
-                                        nng-attr-title="{{vm.vari[0].RESET_INTEVAL}}">
+                                    <input type="checkbox" [(ngModel)]="eventRecord.resetIntervalItems"
+                                        [disabled]="true" readonly tipTrueFalseValue trueValue="T" falseValue="F"
+                                        (change)="domain.recordIsEdited()"
+                                        attr.title="{{vari[0].RESET_INTEVAL}}">
                                     <label
-                                        ng-attr-title="{{vm.vari[0].RESET_INTERVAL}}">{{vm.vari[0].RESET_INTERVAL}}</label>
+                                        attr.title="{{vari[0].RESET_INTERVAL}}">{{vari[0].RESET_INTERVAL}}</label>
                                 </div>
                             </div>
                             <div class="row">
                                 <div class="col-sm-2"></div>
                                 <div class="col-sm-10">
-                                    <input type="checkbox" ng-model="vm.eventRecord.resetIntItemHours"
-                                        ng-disabled="true" readonly ng-true-value="'T'" ng-false-value="'F'"
-                                        ng-change="vm.domain.recordIsEdited()" nng-attr-title="{{vm.vari[0].HOURS}}">
-                                    <label ng-attr-title="{{vm.vari[0].HOURS}}">{{vm.vari[0].HOURS}}</label>
+                                    <input type="checkbox" [(ngModel)]="eventRecord.resetIntItemHours"
+                                        [disabled]="true" readonly tipTrueFalseValue trueValue="T" falseValue="F"
+                                        (change)="domain.recordIsEdited()" attr.title="{{vari[0].HOURS}}">
+                                    <label attr.title="{{vari[0].HOURS}}">{{vari[0].HOURS}}</label>
                                 </div>
                             </div>
                             <div class="row">
                                 <div class="col-sm-2"></div>
                                 <div class="col-sm-10">
-                                    <input type="checkbox" ng-model="vm.eventRecord.resetIntItemUse" ng-disabled="true"
-                                        readonly ng-true-value="'T'" ng-false-value="'F'"
-                                        ng-change="vm.domain.recordIsEdited()" nng-attr-title="{{vm.vari[0].USE}}">
-                                    <label ng-attr-title="{{vm.vari[0].USE}}">{{vm.vari[0].USE}}</label>
+                                    <input type="checkbox" [(ngModel)]="eventRecord.resetIntItemUse" [disabled]="true"
+                                        readonly tipTrueFalseValue trueValue="T" falseValue="F"
+                                        (change)="domain.recordIsEdited()" attr.title="{{vari[0].USE}}">
+                                    <label attr.title="{{vari[0].USE}}">{{vari[0].USE}}</label>
                                 </div>
                             </div>
                         </div>
@@ -788,35 +845,35 @@
                 </div>
                 <div class="col-sm-8">
                     <fieldset class="scheduler-border">
-                        <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].RELATED_SEGMENTS}}">
-                            {{vm.vari[0].RELATED_SEGMENTS}}</legend>
+                        <legend class="scheduler-border" attr.title="{{vari[0].RELATED_SEGMENTS}}">
+                            {{vari[0].RELATED_SEGMENTS}}</legend>
                         <div class="col-sm-6">
                             <div class="row">
                                 <div class="col-sm-12">
                                     <label
-                                        ng-attr-title="{{vm.vari[0].INCREMENT_USE_SEGMENTS}}">{{vm.vari[0].INCREMENT_USE_SEGMENTS}}</label>
+                                        attr.title="{{vari[0].INCREMENT_USE_SEGMENTS}}">{{vari[0].INCREMENT_USE_SEGMENTS}}</label>
                                 </div>
                             </div>
                             <div class="row">
                                 <div class="col-sm-2"></div>
                                 <div class="col-sm-10">
-                                    <input type="checkbox" ng-model="vm.eventRecord.incrUseSegAdvInterval"
-                                        ng-disabled="true" readonly ng-true-value="'T'" ng-false-value="'F'"
-                                        ng-change="vm.domain.recordIsEdited()"
-                                        nng-attr-title="{{vm.vari[0].ADVANCE_INTERVAL}}">
+                                    <input type="checkbox"[(ngModel)]="eventRecord.incrUseSegAdvInterval"
+                                        [disabled]="true" readonly tipTrueFalseValue trueValue="T" falseValue="F"
+                                        (change)="domain.recordIsEdited()"
+                                        attr.title="{{vari[0].ADVANCE_INTERVAL}}">
                                     <label
-                                        ng-attr-title="{{vm.vari[0].ADVANCE_INTERVAL}}">{{vm.vari[0].ADVANCE_INTERVAL}}</label>
+                                        attr.title="{{vari[0].ADVANCE_INTERVAL}}">{{vari[0].ADVANCE_INTERVAL}}</label>
                                 </div>
                             </div>
                             <div class="row">
                                 <div class="col-sm-2"></div>
                                 <div class="col-sm-10">
-                                    <input type="checkbox" ng-model="vm.eventRecord.incrUseSegResetInterval"
-                                        ng-disabled="true" readonly ng-true-value="'T'" ng-false-value="'F'"
-                                        ng-change="vm.domain.recordIsEdited()"
-                                        nng-attr-title="{{vm.vari[0].RESET_INTERVAL}}">
+                                    <input type="checkbox"[(ngModel)]="eventRecord.incrUseSegResetInterval"
+                                        [disabled]="true" readonly tipTrueFalseValue trueValue="T" falseValue="F"
+                                        (change)="domain.recordIsEdited()"
+                                        attr.title="{{vari[0].RESET_INTERVAL}}">
                                     <label
-                                        ng-attr-title="{{vm.vari[0].RESET_INTERVAL}}">{{vm.vari[0].RESET_INTERVAL}}</label>
+                                        attr.title="{{vari[0].RESET_INTERVAL}}">{{vari[0].RESET_INTERVAL}}</label>
                                 </div>
                             </div>
                         </div>
@@ -824,29 +881,30 @@
                             <div class="row">
                                 <div class="col-sm-12">
                                     <label
-                                        ng-attr-title="{{vm.vari[0].INCREMENT_HOURS_SEGMENTS}}">{{vm.vari[0].INCREMENT_HOURS_SEGMENTS}}</label>
+                                        attr.title="{{vari[0].INCREMENT_HOURS_SEGMENTS}}">{{vari[0].INCREMENT_HOURS_SEGMENTS}}</label>
                                 </div>
                             </div>
                             <div class="row">
                                 <div class="col-sm-2"></div>
                                 <div class="col-sm-10">
-                                    <input type="checkbox" ng-model="vm.eventRecord.incrHoursSegAdvInterval"
-                                        ng-disabled="true" readonly ng-true-value="'T'" ng-false-value="'F'"
-                                        ng-change="vm.domain.recordIsEdited()"
-                                        nng-attr-title="{{vm.vari[0].ADVANCE_INTERVAL}}">
+                                    <input type="checkbox" [(ngModel)]="eventRecord.incrHoursSegAdvInterval"
+                                        [disabled]="true" readonly tipTrueFalseValue trueValue="T" falseValue="F"
+                                        (change)="domain.recordIsEdited()"
+                                        attr.title="{{vari[0].ADVANCE_INTERVAL}}">
                                     <label
-                                        ng-attr-title="{{vm.vari[0].ADVANCE_INTERVAL}}">{{vm.vari[0].ADVANCE_INTERVAL}}</label>
+                                        attr.title="{{vari[0].ADVANCE_INTERVAL}}">{{vari[0].ADVANCE_INTERVAL}}</label>
                                 </div>
                             </div>
                             <div class="row">
                                 <div class="col-sm-2"></div>
                                 <div class="col-sm-10">
-                                    <input type="checkbox" ng-model="vm.eventRecord.incrHoursSegResetInterval"
-                                        ng-disabled="true" readonly ng-true-value="'T'" ng-false-value="'F'"
-                                        ng-change="vm.domain.recordIsEdited()"
-                                        nng-attr-title="{{vm.vari[0].RESET_INTERVAL}}">
+                                    <input type="checkbox" [(ngModel)]="eventRecord.incrHoursSegResetInterval"
+                                        [disabled]="true" readonly 
+                                        tipTrueFalseValue trueValue="T" falseValue="F"
+                                        (change)="domain.recordIsEdited()"
+                                        attr.title="{{vari[0].RESET_INTERVAL}}">
                                     <label
-                                        ng-attr-title="{{vm.vari[0].RESET_INTERVAL}}">{{vm.vari[0].RESET_INTERVAL}}</label>
+                                        attr.title="{{vari[0].RESET_INTERVAL}}">{{vari[0].RESET_INTERVAL}}</label>
                                 </div>
                             </div>
                         </div>
@@ -855,7 +913,7 @@
             </div>
             <div class="modal-footer">
                 <button type="button" class="btn btn-primary pull-right" data-dismiss="modal"
-                    ng-attr-title="{{vm.vari[0].OK}}">{{vm.vari[0].OK}}</button>
+                    attr.title="{{vari[0].OK}}">{{vari[0].OK}}</button>
             </div>
         </div>
     </div>
@@ -866,13 +924,13 @@
     <div class="modal-dialog" role="document" style="margin-top: 5px; margin-bottom: 5px">
         <div class="modal-content">
             <div class="modal-header text-center">
-                <h4 class="modal-title">{{vm.vari[0].AUDIT_TRAIL}}</h4>
+                <h4 class="modal-title">{{vari[0].AUDIT_TRAIL}}</h4>
             </div>
             <div class="modal-body">
                 <div class="row">
                     <div class="col-sm-12">
                         <button type="button" class="btn btn-primary pull-right" data-dismiss="modal"
-                            ng-attr-title="{{vm.vari[0].OK}}">{{vm.vari[0].OK}}</button>
+                            attr.title="{{vari[0].OK}}">{{vari[0].OK}}</button>
                     </div>
                 </div>
                 <div class="row">
@@ -884,8 +942,15 @@
     </div>
 </div>
 
+<!--
 <tipdatasegmentfindform lang='vm.vari[0]' pagescope='vm' ng-if="vm.findFormLoaded.dataSegment"></tipdatasegmentfindform>
 <tippartnumberfindform lang="vm.vari[0]" pagescope="vm" ng-if="vm.findFormLoaded.partNumber"></tippartnumberfindform>
 <tipworkorderfindform lang="vm.vari[0]" pagescope="vm" ng-if="vm.findFormLoaded.workOrder"></tipworkorderfindform>
 <tipserialassignfindform lang='vm.vari[0]' pagescope='vm' ng-if="vm.findFormLoaded.serialAssign">
 </tipserialassignfindform>
+-->
+
+<tip-data-segment-find-form [lang]="vari[0]" *ngIf="dataSegmentFindForm.componentLoaded" (onOkClicked)="dataSegmentFindFormGridClickOK($event)"></tip-data-segment-find-form>
+<tip-part-number-find-form [lang]="vari[0]" *ngIf="partNumberFindForm.componentLoaded" (onOkClicked)="partNumberFindFormGridClickOK($event)"></tip-part-number-find-form>
+<tip-work-order-find-form [lang]="vari[0]" *ngIf="workOrderFindFormComponent.componentLoaded" (onOkClicked)="selectWorkOrderFind($event)"></tip-work-order-find-form>
+<tip-serial-assign-find-form [lang]="vari[0]" [partNumValue]="" [woValue]="" *ngIf="serialAssignFindForm.componentLoaded" (onOkClicked)="serialAssignFindFormGridClickOK($event)"></tip-serial-assign-find-form>

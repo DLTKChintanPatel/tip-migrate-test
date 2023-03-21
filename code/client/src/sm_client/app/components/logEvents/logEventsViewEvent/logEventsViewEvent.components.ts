@@ -1,17 +1,33 @@
 // LINT_TAG E97E07D7DC3853843E7ED05C2B65112759FE82AEFF87BED7004BCE082590DD9C
 'use strict';
 
-import { Component, OnDestroy, OnInit } from "@angular/core";
-import { UIRouter } from "@uirouter/core";
+import { Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
+import { any, UIRouter } from "@uirouter/core";
 import angular from "angular";
+import { DxHtmlEditorComponent } from "devextreme-angular";
 import DataService from "src/sm_client/app/common/dataservice/dataService";
+import { LazyLoadedChildHelper } from "src/sm_client/app/sharedTools/LazyLoadedChildHelper";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
-import { showModal } from "src/sm_client/app/utils/htmlComponentUtils";
+import { hideModal, showModal } from "src/sm_client/app/utils/htmlComponentUtils";
 import BaseComponentController from "../../baseComponent.controller";
 import EventsDomain from "../../codeMaintenance/events/events.domain";
+import { DataSegmentFindFormComponent, DataSegmentFindFormEvent } from "../../common/findFormAngular/dataSegmentFindForm/dataSegmentFindForm.component";
+import { PartNumberFindFormComponent } from "../../common/findFormAngular/partNumberFindForm/partNumberFindForm.component";
+import { PoNumberFindFormComponent } from "../../common/findFormAngular/poNumberFindForm/poNumberFindForm.component";
+import { TipAdminUiDrawerComponent } from "../../tipBasicComponents/tip-admin-ui-drawer/tip-admin-ui-drawer.component";
+import { TipAttachmentBarComponent } from "../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
 import { TipQaUiElement } from "../../tipBasicComponents/tip-qa-ui/tip-qa-ui.types";
 import { LogEventsDomain } from "../logEvents.domain";
 import { LogEventsViewEventService } from "./logEventsViewEvent.service";
+import lodash from "lodash";
+import $log from 'hlog';
+import { WorkOrderFindFormComponent } from "../../common/findFormAngular/workOrderFindForm/workOrderFindForm.component";
+import { SerialAssignFindFormComponent } from "../../common/findFormAngular/serialAssignFindForm/serialAssignFindForm.component";
+import { dateToFrmtDateDetailedWithoutAmPm } from "src/sm_client/app/utils/dateUtils";
+
+interface LooseObject {
+    [key: string]: any
+}
 
 @Component({
     selector : 'log-events-view-even',
@@ -34,6 +50,7 @@ export class LogEventsViewEvent extends BaseComponentController implements OnIni
     stateName: any;
     eventsDomain: EventsDomain;
     recordViewOnly: any;
+    record:LooseObject =  {};
 
     logEventTextElement: TipQaUiElement = {
         "id" : "logeventtext",
@@ -43,6 +60,44 @@ export class LogEventsViewEvent extends BaseComponentController implements OnIni
     }
 
     standardLogEventModleValue: string;
+    isScreenReadOnly: boolean;
+    lookUpUIElementById: Map<TipQaUiElement, TipQaUiElement>;
+
+
+    @ViewChild(TipAdminUiDrawerComponent) adminUiDrawer: TipAdminUiDrawerComponent;
+    @ViewChild("standardLogEventsAttachment") standardLogEventsAttachment: TipAttachmentBarComponent;
+    @ViewChild("standardLogEventsComments") standardLogEventsComments: DxHtmlEditorComponent;
+
+
+    lockTraceability: boolean;
+    hasCustomElement: boolean;
+    isCustomElementUpdated: boolean;
+    validCustomaData: boolean;
+    
+
+    workOrderFindForm = new LazyLoadedChildHelper<WorkOrderFindFormComponent>();
+    adminDrawerView: TipQaUiElement[] = [];
+    displayErrorMessage: any;
+    customDataDivArray: any[];
+    @ViewChild(WorkOrderFindFormComponent) set workOrderFindFormInit(e: WorkOrderFindFormComponent) {
+        this.workOrderFindForm.componentSetter(e);
+    }
+
+    partNumberFindForm = new LazyLoadedChildHelper<PartNumberFindFormComponent>();
+    @ViewChild(PartNumberFindFormComponent) set partNumberFindFormInit(e: PartNumberFindFormComponent) {
+        this.partNumberFindForm.componentSetter(e);
+    }
+
+    dataSegmentFindForm = new LazyLoadedChildHelper<DataSegmentFindFormComponent>();
+    @ViewChild(DataSegmentFindFormComponent) set dataSegmentFindFormInit(element: DataSegmentFindFormComponent) {
+		this.dataSegmentFindForm.componentSetter(element)
+	}
+
+    SerialAssignFindForm = new LazyLoadedChildHelper<SerialAssignFindFormComponent>();
+    @ViewChild(SerialAssignFindFormComponent) set SerialAssignFindFormInit(e: SerialAssignFindFormComponent) {
+        this.SerialAssignFindForm.componentSetter(e);
+    }
+
 
     constructor(
         logEventsViewEventService : LogEventsViewEventService,
@@ -198,10 +253,10 @@ export class LogEventsViewEvent extends BaseComponentController implements OnIni
             }, 0);
         }
 
-        /*
+        
         setTimeout(() => {
-            $('#eventDetails').find('.modal-content').resizable({ "minWidth": 800, "handles": 'e' });
-            $('#eventDetails').find('.modal-dialog').draggable({ "handle": '.modal-header' });
+            ($('#eventDetails').find('.modal-content') as any).resizable({ "minWidth": 800, "handles": 'e' });
+            ($('#eventDetails').find('.modal-dialog') as any).draggable({ "handle": '.modal-header' });
             $('#eventDetails').on('show.bs.modal', function () {
                 $(this).find('.modal-body').css({
                     'max-height': '100%'
@@ -211,8 +266,8 @@ export class LogEventsViewEvent extends BaseComponentController implements OnIni
                 $(document).off('focusin.modal');
             });
 
-            $('#infoModal').find('.modal-content').resizable({ "minWidth": 400, "handles": 'e' });
-            $('#infoModal').find('.modal-dialog').draggable({ "handle": '.modal-body' });
+            ($('#infoModal').find('.modal-content') as any).resizable({ "minWidth": 400, "handles": 'e' });
+            ($('#infoModal').find('.modal-dialog') as any).draggable({ "handle": '.modal-body' });
             $('#infoModal').on('show.bs.modal', function () {
                 $(this).find('.modal-body').css({
                     'max-height': '100%'
@@ -222,7 +277,7 @@ export class LogEventsViewEvent extends BaseComponentController implements OnIni
                 $(document).off('focusin.modal');
             });
         }, 0);
-        */
+        
 
 
 
@@ -247,7 +302,7 @@ export class LogEventsViewEvent extends BaseComponentController implements OnIni
         this.eventRecord = event;
         if (!newRecord) {
             this.record = logEvent;
-            this.record.eventDescription = event.description;
+            this.record.eventDescription= event.description;
             this.record.eventDate = new Date(this.record.eventDate);
         } else {
             this.createNewRecord(partNumber, serialNumber, workOrder);
@@ -282,7 +337,9 @@ export class LogEventsViewEvent extends BaseComponentController implements OnIni
         }
     }
 
-    addDataSegment() {
+    addDataSegment(): void {
+
+        /*
         this.findFormLoaded.dataSegment = true;
         this.timeout(() => { //Timeout will push the execution until find form is loaded in DOM
             let findFormParams = {
@@ -293,17 +350,29 @@ export class LogEventsViewEvent extends BaseComponentController implements OnIni
             openDataSegmentFindForm(this, false, findFormParams, this.timeout);
             focusBackModalWhenDataSegmentFindFormHide();
         }, 0);
+        */
+       
+        this.dataSegmentFindForm.loadComponent()
+            .then(element => {
+                let findFormParams = {
+                    "forEventType":              this.uiconfigdomain.currentSelectedRecord.eventType,
+                    "forEventBusinessUnit":      this.uiconfigdomain.currentSelectedRecord.businessUnit,
+                    "disableAppliesToOperation": true
+                };
+                element.showFindForm(findFormParams, false, false, false, true);
+            });
+        
     }
 
-    dataSegmentFindFormGridClickOK(selectedRow) {
+    dataSegmentFindFormGridClickOK(selectedRow: DataSegmentFindFormEvent) {
         let selectedElements = selectedRow.length > 0 ? selectedRow : null;
         if (selectedElements) {
             for (let i = 0; i < selectedElements.length; i++) {
                 let duplicateElement = this.lookUpUIElementById[selectedElements[i].elementId];
                 if (duplicateElement) {
-                    this.messageDialogBoxService.show(this.getVariMessage("DUPLICATE_DATA_SEGMENT_IN_TAB"), this.enums.MESSAGE_DIALOG_BOX.OK);
+                    this.tipSharedService.messageDialogBoxAngularService.show(this.getVariMessage("DUPLICATE_DATA_SEGMENT_IN_TAB"), this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
-                    let newElementToAdd = angular.copy(selectedElements[i]);
+                    let newElementToAdd = lodash.cloneDeep(selectedElements[i]);
                     this.prepareElementToDisplay(newElementToAdd, true);
                     this.adminDrawerView.push(newElementToAdd);
                     this.lookUpUIElementById[newElementToAdd.id] = newElementToAdd;
@@ -441,21 +510,26 @@ export class LogEventsViewEvent extends BaseComponentController implements OnIni
             this.dataLoading = false;
         }, 300);
     }
+
+    /*
     record(record: any) {
         throw new Error("Method not implemented.");
     }
+    */
 
     cancelLogEvent () {
-        return cancelAttachmentBars(this.allAttachmentBarSettings).then(() => {
-            angular.element('#eventDetails').modal('hide');
+        return TipAttachmentBarComponent.cancelAttachmentBars(this.domain.allAttachmentBarComponents).then(() => {
+            // angular.element('#eventDetails').modal('hide');
+            hideModal('#eventDetails');
         });
     }
 
     saveLogEvent () {
-        return saveAttachmentBars(this.allAttachmentBarSettings).then(() => {
+        return TipAttachmentBarComponent.saveAttachmentBars(this.domain.allAttachmentBarComponents).then(() => {
             if (this.record) {
                 let record = angular.copy(this.record);
-                record.eventDate = this.dateToFrmtDateDetailedWithoutAmPm(record.eventDate);
+
+                record.eventDate = dateToFrmtDateDetailedWithoutAmPm(record.eventDate);
                 let params = {
                     "logEvent":           record,
                     "customElementsData": this.createCustomElementDataDto(),
@@ -465,8 +539,8 @@ export class LogEventsViewEvent extends BaseComponentController implements OnIni
                 if (this.validCustomaData) {
                     return this.dataService.createLogEvent(params).then(result => result.data).then(data => {
                         if (data.message) {
-                            this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
-                                this.timeout(() => {
+                            this.tipSharedService.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
+                                setTimeout(() => {
                                     switch (data.message) {
                                         case "PLEASE_FILL_IN_ALL_REQUIRED_FIELDS": {
                                             if (!this.record.partNumber) {
@@ -489,14 +563,16 @@ export class LogEventsViewEvent extends BaseComponentController implements OnIni
                                 }, 100);
                             });
                         } else {
-                            angular.element('#eventDetails').modal('hide');
+                            // angular.element('#eventDetails').modal('hide');
+                            hideModal('#eventDetails');
                             this.scope.$emit('REQUEST_RELOAD_EVENT_HISTORY');
                             return true;
                         }
                     });
                 }
             } else {
-                angular.element('#eventDetails').modal('hide');
+                // angular.element('#eventDetails').modal('hide');
+                hideModal('#eventDetails');
                 return this.$q.resolve(true);
             }
         });
@@ -512,8 +588,8 @@ export class LogEventsViewEvent extends BaseComponentController implements OnIni
             if (element.isCustomElement) {
                 if (element.isRequired && (self.isNullOrEmpty(self.customElementData[element.elementId]))) {
                     self.validCustomaData = false;
-                    self.messageDialogBoxService.show(self.vari[0].PLEASE_FILL_IN_ALL_REQUIRED_FIELDS, self.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
-                        self.timeout(() => {
+                    self.tipSharedService.messageDialogBoxService.show(self.vari[0].PLEASE_FILL_IN_ALL_REQUIRED_FIELDS, self.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
+                        setTimeout(() => {
                             angular.element("#" + element.elementId).focus();
                             return false;
                         }, 100);
@@ -570,7 +646,7 @@ export class LogEventsViewEvent extends BaseComponentController implements OnIni
             }
             for ( let key in this.customElementData ) {
                 if (!key.includes('ev2') && !key.includes('ev3')) {
-                    let data = {};
+                    let data: LooseObject = {};
                     data.elementId = key;
                     data.carryForwardData = this.lookUpUIElementById[key].carryForwardData;
                     if (!data.carryForwardData || data.carryForwardData == "F") {
@@ -741,7 +817,7 @@ export class LogEventsViewEvent extends BaseComponentController implements OnIni
         let elementSpecData = [];
         for (let element in this.lookUpUIElementById) {
             if ( this.lookUpUIElementById[element].isCustomElement ) {
-                let spec = {};
+                let spec:LooseObject = {};
                 spec.elementId = this.lookUpUIElementById[element].elementId;
                 spec.isRequired = this.lookUpUIElementById[element].isRequired ? "T" : "F";
                 spec.isLocked = this.lookUpUIElementById[element].isLocked ? "T" : "F";
@@ -791,7 +867,7 @@ export class LogEventsViewEvent extends BaseComponentController implements OnIni
             if (params.moduleFk && params.moduleFk != 0 && params.moduleRev && params.moduleRev != 0) {
                 return this.dataService.getAllCustomElements(params).then(result => result.data).then(data => {
                     if (data.message) {
-                        this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
+                        this.tipSharedService.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
                     } else {
                         let elements = data.elements ? data.elements : [];
                         if (!this.isFromUIConfig && !this.domain.newRecord) {
@@ -803,7 +879,7 @@ export class LogEventsViewEvent extends BaseComponentController implements OnIni
                             this.dataService.getRelatedSegmentList(params1).then(result => result.data).then(data1 => {
                                 if (data1.message) {
                                     elements = [];
-                                    this.messageDialogBoxService.show(this.getVariMessage(data1.message), this.enums.MESSAGE_DIALOG_BOX.OK);
+                                    this.tipSharedService.messageDialogBoxService.show(this.getVariMessage(data1.message), this.enums.MESSAGE_DIALOG_BOX.OK);
                                 } else {
                                     let params2 = {
                                         "businessUnit": this.userData.businessUnit,
@@ -814,7 +890,7 @@ export class LogEventsViewEvent extends BaseComponentController implements OnIni
                                     this.dataService.getEventSegmentRelList(params2).then(result => result.data).then(data2 =>{
                                         if (data2.message) {
                                             elements = [];
-                                            this.messageDialogBoxService.show(this.getVariMessage(data2.message), this.enums.MESSAGE_DIALOG_BOX.OK);
+                                            this.tipSharedService.messageDialogBoxService.show(this.getVariMessage(data2.message), this.enums.MESSAGE_DIALOG_BOX.OK);
                                         } else {
                                             let relatedSegments = data1.relatedSegmentList.filter(segment => {
                                                 return data2.eventSegmentRelList.findIndex(segment1 => segment.elementId == segment1.elementId && segment.origBusinessUnit == segment1.origBusinessUnit) != -1;
@@ -1180,8 +1256,8 @@ export class LogEventsViewEvent extends BaseComponentController implements OnIni
                 } else {
                     let savedWorkOrder = this.record.workOrder;
                     this.record.workOrder = null;
-                    this.messageDialogBoxService.show(this.getVariMessage('WORK_ORDER_DOES_NOT_EXIST').replace('%1%', savedWorkOrder), this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
-                        this.timeout(() => {
+                    this.tipSharedService.messageDialogBoxService.show(this.getVariMessage('WORK_ORDER_DOES_NOT_EXIST').replace('%1%', savedWorkOrder), this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
+                        setTimeout(() => {
                             $(`#logEventWorkOrder`).focus();
                         }, 100);
                         return false;
@@ -1230,7 +1306,8 @@ export class LogEventsViewEvent extends BaseComponentController implements OnIni
     }
 
     partNumberFindFormGridClickOK(selectedRow) {
-        angular.element('#partNumberQuery').modal('hide');
+        //angular.element('#partNumberQuery').modal('hide');
+        showModal('#partNumberQuery');
         if (selectedRow && selectedRow.length > 0 && selectedRow[0]) {
             this.updateFromItemMaster(selectedRow[0]);
         }
@@ -1249,7 +1326,8 @@ export class LogEventsViewEvent extends BaseComponentController implements OnIni
     }
 
     selectWorkOrderFind(row) {
-        angular.element('#WorkOrderFind').modal('hide');
+        //angular.element('#WorkOrderFind').modal('hide');
+        showModal('#WorkOrderFind');
         if (row && row.workOrder) {
             this.updateFromWorkOrder(row);
         }
@@ -1351,19 +1429,20 @@ export class LogEventsViewEvent extends BaseComponentController implements OnIni
     }
 
     showEventInfo () {
-        angular.element("#infoModal").modal('show');
+        //angular.element("#infoModal").modal('show');
+        showModal("#infoModal");
     }
 
     cleanup ( eventType, event ) {
-        $log.info( "cleanup eventType =" + eventType );
+        //$log.info( "cleanup eventType =" + eventType );
         var doLogout = true;
         switch ( eventType ) {
             case "stateChange":
                 super.cleanup();
-                $log.info( "goingtostate=", super.getGoingToState() );
+                //$log.info( "goingtostate=", super.getGoingToState() );
                 if (this.isFromUIConfig && this.uiconfigdomain.recordEdited) {
                     event.preventDefault();
-                    this.messageDialogBoxService.show(this.getVariMessage('SAVE_DATA_WARNING'), this.enums.MESSAGE_DIALOG_BOX.OK);
+                    this.tipSharedService.messageDialogBoxAngularService.show(this.getVariMessage('SAVE_DATA_WARNING'), this.enums.MESSAGE_DIALOG_BOX.OK);
                 }
                 doLogout = false;
 
@@ -1375,7 +1454,7 @@ export class LogEventsViewEvent extends BaseComponentController implements OnIni
                 super.cleanup("unloadHandler");
                 break;
             case "tip:logout":
-                $log.info( "unloadHandler" );
+                //$log.info( "unloadHandler" );
                 doLogout = false;
                 break;
         }
