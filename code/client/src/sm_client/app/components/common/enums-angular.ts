@@ -1423,11 +1423,17 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
   BUSINESS_UNIT_LIST_GRID_CONTAINER = "businessUnitSetupListGridContainer",
   BUSINESS_UNIT_LIST_GENERIC_NAME = "businessUnitSetupGenericName",
 
-    // Program To Ncr Approval Relation
-    PROGRAM_TO_NCR_APPROVAL_RELATION_GRID_CONTAINER = "programToNcrApprovalRelationListGridContainer",
-    PROGRAM_TO_NCR_APPROVAL_RELATION_GRID_GENERIC_NAME = "programToNcrApprovalRelationListGridGenericName",
-    PROGRAM_TO_NCR_APPROVAL_RELATION_RESULT_GRID_CONTAINER = "programToNcrApprovalRelationResultGridContainer",
-    PROGRAM_TO_NCR_APPROVAL_RELATION_RESULT_GRID_GENERIC_NAME = "programToNcrApprovalRelationResultGridGenericName",
+  // Program To Ncr Approval Relation
+  PROGRAM_TO_NCR_APPROVAL_RELATION_GRID_CONTAINER = "programToNcrApprovalRelationListGridContainer",
+  PROGRAM_TO_NCR_APPROVAL_RELATION_GRID_GENERIC_NAME = "programToNcrApprovalRelationListGridGenericName",
+  PROGRAM_TO_NCR_APPROVAL_RELATION_RESULT_GRID_CONTAINER = "programToNcrApprovalRelationResultGridContainer",
+  PROGRAM_TO_NCR_APPROVAL_RELATION_RESULT_GRID_GENERIC_NAME = "programToNcrApprovalRelationResultGridGenericName",
+
+  // Project to Ncr Approval Relation
+  PROJECT_TO_NCR_APPROVAL_RELATION_GRID_CONTAINER = "projectToNcrApprovalRelationListGridContainer",
+  PROJECT_TO_NCR_APPROVAL_RELATION_GRID_GENERIC_NAME = "projectToNcrApprovalRelationListGridGenericName",
+  PROJECT_TO_NCR_APPROVAL_RELATION_RESULT_GRID_CONTAINER = "projectToNcrApprovalRelationResultGridContainer",
+  PROJECT_TO_NCR_APPROVAL_RELATION_RESULT_GRID_GENERIC_NAME = "projectToNcrApprovalRelationResultGridGenericName",
 
 }
 

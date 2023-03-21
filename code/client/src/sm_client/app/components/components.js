@@ -1,4 +1,4 @@
-// LINT_TAG 61A4D75668885E92748E9877B2624A756C1D3467FB9A7BF19F6D26358ED3FF5F
+// LINT_TAG F3493B62151AB2E09B5A37E6426D15E474B8899301E70BBAE8D31C488C16B159
 // import '../../styles/devExTheme.css!';
 import angular from 'angular';
 
@@ -7,7 +7,6 @@ import 'devextreme/dist/js/dx.all';
 //import './nonconformance/ncAdministration/ncGeneral/defectLocationToDefectRelation/defectLocationToDefectRelation';
 // import './nonconformance/ncAdministration/ncGeneral/processToDefectRelation/processToDefectRelation';
 //import './nonconformance/ncAdministration/ncGeneral/projectToProgramRelation/projectToProgramRelation';
-import './nonconformance/ncAdministration/ncGeneral/projectToNcrApprovalRelation/projectToNcrApprovalRelation';
 // import './nonconformance/ncAdministration/ncGeneral/dayOfWeek/dayOfWeek';
 import './serializedTestInspection/snGeneral/traceableElementTransactions/traceableElementTransactions';
 import testInspection  from './serializedTestInspection/TestInspect/testInspect';
@@ -169,7 +168,6 @@ export default angular.module('app.components', [
     //'app.defectlocationtodefectrelation',
     // 'app.processtodefectrelation',
     //'app.projecttoprogramrelation',
-    'app.projecttoncrapprovalrelation',
     // 'dayofweek',
     'app.traceableelementtransactions',
     // 'app.auditprocess',

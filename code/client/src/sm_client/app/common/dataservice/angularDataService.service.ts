@@ -2453,6 +2453,9 @@ import { IpRecordResponseDTO } from './dto/ipRecordResponseDTO.model';
 import { ProgramNcrApprovalDataResponseDTO } from './dto/programNcrApprovalDataResponseDTO.model';
 import { ProgramNcrApprovalRelDeleteRequestDTO } from './dto/programNcrApprovalRelDeleteRequestDTO.model';
 import { ProgramNcrApprovalRelSaveRequestDTO } from './dto/programNcrApprovalRelSaveRequestDTO.model';
+import { ProjectNcrApprovalDataResponseDTO } from './dto/projectNcrApprovalDataResponseDTO.model';
+import { ProjectNcrApprovalRelDeleteRequestDTO } from './dto/projectNcrApprovalRelDeleteRequestDTO.model';
+import { ProjectNcrApprovalRelSaveRequestDTO } from './dto/projectNcrApprovalRelSaveRequestDTO.model';
 
 
 const HTTP = new WeakMap();
@@ -10623,6 +10626,18 @@ export class AngularDataService {
 
     saveProgramToNcrApprovalCode(params: ProgramNcrApprovalRelSaveRequestDTO) {
         return this.doPut<ProgramNcrApprovalDataResponseDTO>('ncGeneral/saveProgramToNcrApprovalCode', params);
+    }
+
+    getProjectNcrApprovalData(params: ProjectListRequestDTO) {
+        return this.doPut<ProjectNcrApprovalDataResponseDTO>('ncGeneral/getProjectNcrApprovalData', params);
+    }
+
+    saveProjectToNcrApprovalCode(params: ProjectNcrApprovalRelSaveRequestDTO) {
+        return this.doPut<ProjectNcrApprovalDataResponseDTO>('ncGeneral/saveProjectToNcrApprovalCode', params);
+    }
+
+    deleteProjectToNcrApprovalCode(params: ProjectNcrApprovalRelDeleteRequestDTO) {
+        return this.doPut<ProjectNcrApprovalDataResponseDTO>('ncGeneral/deleteProjectToNcrApprovalCode', params);
     }
 
 }

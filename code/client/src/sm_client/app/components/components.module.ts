@@ -131,6 +131,7 @@ import { FaiModule } from "./fai/fai.module";
 import { ConfigurationInterfaceModule } from "./configurationInterface/configurationInterface.module";
 import { IpLotCertificationLetterModule } from "./ipInspect/ipReport/ipLotCertificationLetter/ipLotCertificationLetter.module";
 import { ProgramToNcrApprovalRelationModule } from "./nonconformance/ncAdministration/ncGeneral/programToNcrApprovalRelation/programToNcrApprovalRelation.module";
+import { ProjectToNcrApprovalRelationModule } from "./nonconformance/ncAdministration/ncGeneral/projectToNcrApprovalRelation/projectToNcrApprovalRelation.module";
 
 @NgModule({
   imports: [
@@ -270,6 +271,7 @@ CharManagementModule,
     ConfigurationInterfaceModule,
     IpLotCertificationLetterModule,
     ProgramToNcrApprovalRelationModule,
+    ProjectToNcrApprovalRelationModule,
   ],
   entryComponents: []
 })
