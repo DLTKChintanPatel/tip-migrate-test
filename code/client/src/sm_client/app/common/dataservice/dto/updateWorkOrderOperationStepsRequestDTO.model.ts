@@ -25,4 +25,6 @@ export interface UpdateWorkOrderOperationStepsRequestDTO extends BaseRequestDTO 
     qtyAccepted?: number;
     altOperation?: string;
     fromHost?: string;
+    isStepReversedFromComplete?: string;
+    mfgPercentageCmplt?: number;
 }

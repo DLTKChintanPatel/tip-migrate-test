@@ -11,7 +11,7 @@ export class GridHelper extends TipDxListHelper{
     constructor(dataService: DataService, gridContainer: string, genericConfigName: string, gridInstance: dxDataGrid) {
         super(dataService, gridContainer, genericConfigName, gridInstance)
     }
-    static scrollToSelectedListRowAndPage (dataGrid: dxDataGrid, rowIndex: number, rowKey: any) {
+    static scrollToSelectedListRowAndPage (dataGrid: dxDataGrid, rowIndex: number, rowKey?: any) {
         if ( rowIndex >= 0 ) {
             let pgSize = dataGrid.pageSize();
             let pageIndex = Math.floor( rowIndex / pgSize );
@@ -130,7 +130,7 @@ export class GridHelper extends TipDxListHelper{
         };
     }
 
-    static getConditionFormatConfig(lang: Map<string, string>, openConditionFormat?: Function): ToolbarItem {
+    static getConditionFormatConfig(lang: Map<string, string>, openConditionFormat?: Function, initializeConditionFormat?: Function): ToolbarItem {
         return {
             "location": "after",
             "widget":   "dxButton",
@@ -140,6 +140,11 @@ export class GridHelper extends TipDxListHelper{
                 "icon":     "fa fa-dashboard",
                 "onClick":  () => {
                     openConditionFormat();
+                },
+                "onInitialized": (e) => {
+                    if(initializeConditionFormat) {
+                        initializeConditionFormat(e);
+                    }
                 },
             }
         };
@@ -159,7 +164,46 @@ export class GridHelper extends TipDxListHelper{
         };
     }
 
+    static getSfeQueryBuilderConfig(lang: Map<string, string>, openQueryPopup: Function): ToolbarItem {
+        return {
+            "location": "before",
+            "widget":   "dxButton",
+            "options":  {
+                "hint":        lang["QUERY_BUILDER"],
+                "stylingMode": "contained",
+                "text":        lang["QUERY_BUILDER"],
+                "type":        "default",
+                "width":       120,
+                "onClick":     () => {
+                    openQueryPopup();
+                },
+            },
+           
+        };
+    }
+
+
+    static getSfeShowRouteOperationCheckboxConfig(lang: Map<string, string>, showRouteOperations: boolean, onValueChangedFunction: Function): ToolbarItem {
+        return {
+            "location": "after",
+            "widget":   "dxCheckBox",
+            "options":  {
+                "value":          showRouteOperations,
+                "text":           lang["SHOW_ROUTE_OPERATIONS"],
+                "onValueChanged":  (data) => {
+                    onValueChangedFunction(data);
+                }
+            }
+        }
+    }
+
     static gridGetRowIndexByKey(dataGrid: dxDataGrid, row: any) {
         return dataGrid.getRowIndexByKey(row);
+    }
+
+    static focusGridCell(dataGrid: dxDataGrid, rowIndex: number, dataField: string): void {
+        if (dataGrid) {
+            dataGrid.focus(dataGrid.getCellElement(rowIndex, dataField));
+        }
     }
 }

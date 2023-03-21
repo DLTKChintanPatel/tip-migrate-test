@@ -28,6 +28,7 @@ import { SFEWitnessTransRequestDTO } from "../../common/dataservice/dto/sFEWitne
 import { SFEWitnessTransSaveRequestDTO } from "../../common/dataservice/dto/sFEWitnessTransSaveRequestDTO.model";
 import { SpcCriteriaListRequestDTO } from "../../common/dataservice/dto/spcCriteriaListRequestDTO.model";
 import { SpcNumResultsRegisterRequestDTO } from "../../common/dataservice/dto/spcNumResultsRegisterRequestDTO.model";
+import { SpcNumResultRegisterRequestDTO } from "../../common/dataservice/dto/spcNumResultRegisterRequestDTO.model";
 import { SpcSessionUpdateRequestDTO } from "../../common/dataservice/dto/spcSessionUpdateRequestDTO.model";
 import { SpcSetupListRequestDTO } from "../../common/dataservice/dto/spcSetupListRequestDTO.model";
 import { TcListRequestDTO } from "../../common/dataservice/dto/tcListRequestDTO.model";
@@ -86,6 +87,8 @@ import { TCMInventorySaveOrUpdateRequestDTO } from "../../common/dataservice/dto
 import { TraceableConfigurationLotCodeRequestDTO } from "../../common/dataservice/dto/traceableConfigurationLotCodeRequestDTO.model";
 import { UpperLowerPartRevRequestDTO } from "../../common/dataservice/dto/upperLowerPartRevRequestDTO.model";
 import { ValidateAllRecordAssetElementDataRequestDTO } from "../../common/dataservice/dto/validateAllRecordAssetElementDataRequestDTO.model";
+import { GetWorkOrderOperationStepsForMassUpdateRequestDTO } from "../../common/dataservice/dto/getWorkOrderOperationStepsForMassUpdateRequestDTO.model";
+import { ShopFloorExecutionDomain } from "./shopFloorExecution.domain";
 
 @Injectable({
     providedIn: "root"
@@ -101,6 +104,10 @@ export class ShopFloorExecutionService {
 
     registerSpcNumResults(request: SpcNumResultsRegisterRequestDTO) {
         return this.angularDataService.registerSpcNumResults(request).pipe(map(response => response.body));
+    }
+
+    registerSpcNumResult(request: SpcNumResultRegisterRequestDTO) {
+        return this.angularDataService.registerSpcNumResult(request).pipe(map(response => response.body));
     }
 
     getSpcSetup(request: SpcSetupListRequestDTO) {
@@ -418,7 +425,7 @@ export class ShopFloorExecutionService {
     }
 
     sfeCureMaterialAllocationRecord(params: CureMaterialAllocationRecordRequestDTO) { 
-        this.angularDataService.sfeCureMaterialAllocationRecord(params).pipe(map(response => response.body));
+        return this.angularDataService.sfeCureMaterialAllocationRecord(params).pipe(map(response => response.body));
     }
 
     getOperationNotes(params: SFEOperationNotesRequestDTO) { 
@@ -558,6 +565,304 @@ export class ShopFloorExecutionService {
         return this.angularDataService.getSFSessionVars(params).pipe(map(response => response.body));
     }
 
+    changeWorkOrderStatusToWIPIfRel(params: GetWorkOrderOperationStepsForMassUpdateRequestDTO) {
+        return this.angularDataService.changeWorkOrderStatusToWIPIfRel(params).pipe(map(response => response.body));
+    }
+    
+    getTimeLapseNonSerializedBatchSelectGridColumns(lang: Map<string, string>): TipGridColumn[] {
+        return [
+            {
+                "alignment": "center",
+                "dataField": 'status',
+                "caption":   lang["BATCH_STATUS"]
+            },
+            {
+                "alignment": "center",
+                "dataField": 'startDateTime',
+                "dataType":  'datetime',
+                "caption":   lang["START_DATE_TIME"]
+            },
+            {
+                "alignment": "center",
+                "dataField": 'quantity',
+                "caption":   lang["QUANTITY"]
+            },
+            {
+                "alignment": "center",
+                "dataField": 'batchNumber',
+                "caption":   lang["BATCH_NO"]
+            }
+        ];
+    }
+
+    getBomPartRevListColumns(lang: Map<string, string>): TipGridColumn[] {
+        return [
+            {
+                "alignment": "center",
+                "dataField": 'ulPartNumber',
+                "caption":   lang["PART_NUMBER"]
+            },
+            {
+                "alignment": "center",
+                "dataField": 'ulPartRev',
+                "caption":   lang["PART_REVISION"]
+            },
+            {
+                "alignment": "center",
+                "dataField": 'workOrder',
+                "caption":   lang["WORK_ORDER"]
+            }
+
+        ];
+    }
+
+    getTimeLapseSerializedBatchSelectGridColumns(lang: Map<string, string>): TipGridColumn[] {
+        return [
+            {
+                "alignment": "center",
+                "dataField": 'status',
+                "caption":   lang["BATCH_STATUS"]
+            },
+            {
+                "alignment": "center",
+                "dataField": 'startDateTime',
+                "dataType":  'datetime',
+                "caption":   lang["START_DATE_TIME"]
+            },
+            {
+                "alignment": "center",
+                "dataField": 'serialNumber',
+                "caption":   lang["SERIAL_NUMBER"]
+            },
+            {
+                "alignment": "center",
+                "dataField": 'batchNumber',
+                "caption":   lang["BATCH_NO"]
+            }
+        ];
+    }
+
+    getSerialGroupStepSelectGridColumns(lang: Map<string, string>): TipGridColumn[] {
+        let columns: TipGridColumn[] = [
+            {
+                "alignment": 'center',
+                "dataField": 'workOrder',
+                "caption":   lang["WORK_ORDER"]
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'stepOrder',
+                "caption":   lang["STEP_ORDER"]
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'stepOrderSub',
+                "caption":   lang["STEP_ORDER_SUB"]
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'operationCode',
+                "caption":   lang["OPERATION_CODE"]
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'operationDesc',
+                "caption":   lang["OPERATION_CODE_DESCRIPTION"]
+            },
+        ];
+        return columns;
+    }
+
+    getActionItemsGridColumns(lang: Map<string, string>): TipGridColumn[] {
+        let columns: TipGridColumn[] = [
+            {
+                "alignment": 'center',
+                "dataField": 'actionItemNumber',
+                "caption":   lang["ACTION_ITEM_NUMBER"]
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'status',
+                "caption":   lang["STATUS"]
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'workOrder',
+                "caption":   lang["WORK_ORDER"]
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'project',
+                "caption":   lang["PROJECT"]
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'contract',
+                "caption":   lang["CONTRACT"]
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'category',
+                "caption":   lang["CATEGORY_CODE"]
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'operationCode',
+                "caption":   lang["OPERATION_CODE"]
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'stepOrder',
+                "caption":   lang["STEP_ORDER"]
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'stepOrderSub',
+                "caption":   lang["STEP_ORDER_SUB"]
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'author',
+                "caption":   lang["AUTHOR"]
+            },
+            {
+                "alignment": 'center',
+                "dataType":  'date',
+                "dataField": 'dateCreated',
+                "format":    'MM/dd/yyyy',
+                "caption":   lang["DATE_CREATED"]
+            },
+            {
+                "alignment": 'center',
+                "dataType":  'date',
+                "dataField": 'dateResolved',
+                "format":    'MM/dd/yyyy',
+                "caption":   lang["DATE_RESOLVED"]
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'resolvedBy',
+                "caption":   lang["RESOLVED_BY"]
+            },
+            {
+                "alignment": 'center',
+                "dataType":  'date',
+                "dataField": 'dateRevised',
+                "format":    'MM/dd/yyyy',
+                "caption":   lang["DATE_REVISED"]
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'revisedBy',
+                "caption":   lang["REVISED_BY"]
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'revision',
+                "caption":   lang["REVISION"]
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'assignedTo',
+                "caption":   lang["ASSIGNED_TO"]
+            }
+        ];
+        return columns;
+    }
+
+    getSerialListingForGroupCreationGridColumns(lang: Map<string, string>): TipGridColumn[] {
+        let columns: TipGridColumn[] = [
+            {
+                "alignment":    'center',
+                "dataField":    'workOrder',
+                "allowEditing": true,
+                "caption":      lang["WORK_ORDER"]
+            },
+            {
+                "alignment":    'center',
+                "dataField":    'serialNumber',
+                "allowEditing": true,
+                "caption":      lang["SERIAL_NUMBER"]
+            },
+            {
+                "alignment":    'center',
+                "dataField":    'stepOrder',
+                "allowEditing": true,
+                "caption":      lang["STEP_ORDER"]
+            },
+            {
+                "alignment":    'center',
+                "dataField":    'stepOrderSub',
+                "allowEditing": true,
+                "caption":      lang["STEP_ORDER_SUB"]
+            },
+            {
+                "alignment":    'center',
+                "dataField":    'dataSegments',
+                "allowEditing": false,
+                "caption":      lang["DATA_SEGMENTS"]
+            },
+        ];
+        return columns;
+    }
+
+    getSfeClock(params: SFEClockRequestDTO) {
+        return this.angularDataService.getSfeClock(params).pipe(map(response => response.body));
+    }
+
+    getShopDataCollectionGridColumns(lang: Map<string, string>): TipGridColumn[]  {
+        let columns: TipGridColumn[] = [
+            {
+                "alignment": 'center',
+                "dataField": 'toolNum',
+                "caption":   lang["TOOL_NUMBER"]
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'toolNumDesc',
+                "caption":   lang["DESCRIPTION"]
+            },
+        ];
+        return columns;
+    }
+
+    getSkillLevelInfoGridColumns(lang: Map<string, string>): TipGridColumn[] {
+        let columns: TipGridColumn[] = [
+            {
+                "alignment": 'center',
+                "dataField": 'skillLevel',
+                "caption":   lang["SKILL_LEVEL"]
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'skillDesc',
+                "caption":   lang["SKILL_DESCRIPTION"]
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'skillCurrent',
+                "caption":   lang["SKILL_CURRENT"]
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'hasSkillObtained',
+                "caption":   lang["OBTAINED"]
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'hasSkillExpired',
+                "caption":   lang["EXPIRED"]
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'dateExpired',
+                "dataType":  'date',
+                "caption":   lang["DATE_EXPIRED"]
+            }
+        ];
+        return columns;
+    }
+
 
     getWitnessHistListGridColumns(lang: Map<string, string>): TipGridColumn[] {
         let columns: TipGridColumn[] = [
@@ -621,40 +926,23 @@ export class ShopFloorExecutionService {
                 "alignment":    'center',
                 "dataField":    'operationStatus',
                 "caption":      lang["OPERATION_STATUS"],
-                //TODO: Migration: Move cell template to ng template
-                "cellTemplate": function (container, options) {
-                    if (options.data.ncFlagCount > 0) {
-                        container.addClass('tip-red-background');
-                    } else if (options.data.ncClosedFlagCount > 0) {
-                        container.addClass('tip-purple-background');
-                    } else if (options.data.operationStatus == "W") {
-                        if (options.data.launchExternalType == "P") {
-                            container.addClass('tip-light-gray-background');
+                "setCellValue": function ( rowData, value ) {
+                    let newValue;
+                    if (rowData.operationStatus  && rowData.operationStatus == "W") {
+                        if (rowData.launchExternalType == "P") {
+                            newValue = lang["PARENT_OPERATION"];
                         } else {
-                            container.addClass('tip-light-blue-background');
+                            newValue = lang["WAITING"];
                         }
-                    } else if (options.data.operationStatus == "C") {
-                        container.addClass('tip-green-background');
-                    } else if (options.data.operationStatus == "S" && (options.data.openFailchainNcCount > 0)) {
-                        container.addClass('tip-orange-background');
-                    } else if (options.data.operationStatus == "S") {
-                        container.addClass('tip-yellow-background');
+                    } else if (rowData.operationStatus  && rowData.operationStatus == "S") {
+                        newValue = lang["STARTED"];
+                    } else if (rowData.operationStatus  && rowData.operationStatus == "C") {
+                        newValue = lang["COMPLETED"];
+                    } else if (rowData.operationStatus  && rowData.operationStatus == "A") {
+                        newValue = lang["ALTERNATE"];
                     }
-                    //container[0].innerText = options.data.operationStatus ? options.data.operationStatus : "";
-                    if (options.data.operationStatus  && options.data.operationStatus == "W") {
-                        if (options.data.launchExternalType == "P") {
-                            container[0].innerText = lang["PARENT_OPERATION"];
-                        } else {
-                            container[0].innerText = lang["WAITING"];
-                        }
-                    } else if (options.data.operationStatus  && options.data.operationStatus == "S") {
-                        container[0].innerText = lang["STARTED"];
-                    } else if (options.data.operationStatus  && options.data.operationStatus == "C") {
-                        container[0].innerText = lang["COMPLETED"];
-                    } else if (options.data.operationStatus  && options.data.operationStatus == "A") {
-                        container[0].innerText = lang["ALTERNATE"];
-                    }
-                },
+                    this.defaultSetCellValue( rowData, newValue );
+                }
             },
             {
                 "alignment": 'center',
@@ -840,7 +1128,6 @@ export class ShopFloorExecutionService {
     // merge problem?
     getLowerLevelGridColumns(self: any, userCanEdit: boolean, isSerialized: boolean, sendWoMaterialTransactToOracle: boolean): TipGridColumn[] {
         let lang: Map<string, string> = self.vari[0];
-        $log.info("getLowerLevelGridColumns: ", userCanEdit);
         let businessUnitObj = this.angularDataService.getUser().getUserData().businessUnitObj;
         let serialNumberLookup = {
             "dataSource":    null,
@@ -922,30 +1209,14 @@ export class ShopFloorExecutionService {
                 "dataField":    'llSerialNumber',
                 "allowEditing": userCanEdit && !sendWoMaterialTransactToOracle,
                 "caption":      lang["LOWER_LEVEL_SERIAL_NUMBER"],
-                "lookup":       businessUnitObj.usePickListCreateConfig == 'T' ? serialNumberLookup : undefined,
-                "cellTemplate": function (container, options) {
-                    container[0].innerText = options.data.llSerialNumber;
-                    if (options.data.traceBySerialNumber === 'T') {
-                        container.addClass('tip-required-traceability-blue-background');
-                    } else if (self.isTraceabilityReadOnly(options.data)) {
-                        container.addClass('readonly');
-                    }
-                },
+                "lookup":       businessUnitObj.usePickListCreateConfig == 'T' ? serialNumberLookup : undefined
             },
             {
                 "alignment":    'center',
                 "dataField":    'lotCode',
                 "allowEditing": userCanEdit && !sendWoMaterialTransactToOracle,
                 "caption":      lang["LOT_CODE"],
-                "lookup":       businessUnitObj.usePickListCreateConfig == 'T' ? lotCodeLookup : undefined,
-                "cellTemplate": function (container, options) {
-                    container[0].innerText = options.data.lotCode;
-                    if (options.data.traceByLotCode === 'T') {
-                        container.addClass('tip-required-traceability-blue-background');
-                    } else if (self.isTraceabilityReadOnly(options.data)) {
-                        container.addClass('readonly');
-                    }
-                },
+                "lookup":       businessUnitObj.usePickListCreateConfig == 'T' ? lotCodeLookup : undefined
             },
             {
                 "alignment":    'center',
@@ -972,67 +1243,25 @@ export class ShopFloorExecutionService {
                 "alignment":    'center',
                 "dataField":    'dateCode',
                 "allowEditing": userCanEdit,
-                "caption":      lang["DATE_CODE"],
-                "cellTemplate": function (container, options) {
-                    container[0].innerText = options.data.dateCode;
-                    if (options.data.traceByDateCode === 'T') {
-                        container.addClass('tip-required-traceability-blue-background');
-                    } else if (self.isTraceabilityReadOnly(options.data)) {
-                        container.addClass('readonly');
-                    }
-                }
+                "caption":      lang["DATE_CODE"]
             },
             {
                 "alignment":    'center',
                 "dataField":    'heatCode',
                 "allowEditing": userCanEdit,
-                "caption":      lang["HEAT_CODE"],
-                "cellTemplate": function (container, options) {
-                    container[0].innerText = options.data.heatCode;
-                    if (options.data.traceByHeatCode === 'T') {
-                        container.addClass('tip-required-traceability-blue-background');
-                    } else if (self.isTraceabilityReadOnly(options.data)) {
-                        container.addClass('readonly');
-                    }
-                }
+                "caption":      lang["HEAT_CODE"]
             },
             {
                 "alignment":    'center',
                 "dataField":    'traceCode',
                 "allowEditing": userCanEdit,
-                "caption":      lang["TRACE_CODE"],
-                "cellTemplate": function (container, options) {
-                    container[0].innerText = options.data.traceCode;
-                    if (options.data.traceByTraceCode === 'T') {
-                        container.addClass('tip-required-traceability-blue-background');
-                    } else if (self.isTraceabilityReadOnly(options.data)) {
-                        container.addClass('readonly');
-                    }
-                }
-            },
-            {
-                "alignment":    'center',
-                "dataField":    'receiverNumber',
-                "allowEditing": userCanEdit,
-                "caption":      lang["RECEIVER_NUMBER"],
-                "cellTemplate": function (container, options) {
-                    container[0].innerText = options.data.receiverNumber;
-                    if (options.data.traceByReceiverNumber === 'T') {
-                        container.addClass('tip-required-traceability-blue-background');
-                    }
-                }
+                "caption":      lang["TRACE_CODE"]
             },
             {
                 "alignment":    'center',
                 "dataField":    'workOrder',
                 "allowEditing": userCanEdit,
-                "caption":      lang["WORK_ORDER"],
-                "cellTemplate": function (container, options) {
-                    container[0].innerText = options.data.workOrder;
-                    if (options.data.traceByWorkOrder === 'T') {
-                        container.addClass('tip-required-traceability-blue-background');
-                    }
-                }
+                "caption":      lang["WORK_ORDER"]
             },
             {
                 "alignment":          'center',
@@ -1079,40 +1308,20 @@ export class ShopFloorExecutionService {
                 "alignment":    'center',
                 "dataField":    'softwareCscName',
                 "allowEditing": userCanEdit,
-                "caption":      lang["SOFTWARE_NAME"],
-                "cellTemplate": function (container, options) {
-                    container[0].innerText = options.data.softwareCscName;
-                    if (options.data.softwareRequired === 'T') {
-                        container.addClass('tip-required-traceability-blue-background');
-                    }
-                }
+                "caption":      lang["SOFTWARE_NAME"]
             },
             {
                 "alignment":    'center',
                 "dataField":    'softwareVersion',
                 "allowEditing": userCanEdit,
-                "caption":      lang["SOFTWARE_VERSION"],
-                "cellTemplate": function (container, options) {
-                    container[0].innerText = options.data.softwareVersion;
-                    if (options.data.softwareRequired === 'T') {
-                        container.addClass('tip-required-traceability-blue-background');
-                    }
-                }
+                "caption":      lang["SOFTWARE_VERSION"]
             },
             {
                 "alignment":    'center',
                 "dataType":     'date',
                 "allowEditing": userCanEdit && !sendWoMaterialTransactToOracle,
                 "dataField":    'shelfLifeExpiration',
-                "caption":      lang["SHELF_LIFE_EXPIRATION"],
-                "cellTemplate": function (container, options) {
-                    container[0].innerText = options.data.shelfLifeExpiration;
-                    if (options.data.traceByShelfLife === 'T') {
-                        container.addClass('tip-required-traceability-blue-background');
-                    } else if (self.isTraceabilityReadOnly(options.data)) {
-                        container.addClass('readonly');
-                    }
-                }
+                "caption":      lang["SHELF_LIFE_EXPIRATION"]
             },
             {
                 "alignment":    'center',
@@ -1120,17 +1329,11 @@ export class ShopFloorExecutionService {
                 "allowEditing": userCanEdit,
                 "dataField":    'shelfLifeWipExpiration',
                 "caption":      lang["SHELF_LIFE_WIP_EXPIRATION"],
-                "cellTemplate": function (container, options) {
+                "setCellValue": function ( rowData, value ) {
                     let formattedDateTime = '';
-                    if (options.data.shelfLifeWipExpiration) {
-                        let dateObj = new Date(options.data.shelfLifeWipExpiration);
-                        formattedDateTime = moment(dateObj).format("MM/DD/YYYY, hh:mm A");
-                    }
-
-                    container[0].innerText = formattedDateTime;
-                    if (self.isTraceabilityReadOnly(options.data)) {
-                        container.addClass('readonly');
-                    }
+                    let dateObj = new Date(value);
+                    formattedDateTime = moment(dateObj).format("MM/DD/YYYY, hh:mm A");
+                    this.defaultSetCellValue( rowData, formattedDateTime );
                 }
             },
             {
@@ -1138,28 +1341,15 @@ export class ShopFloorExecutionService {
                 "dataField":    'inventoryItemNumber',
                 "allowEditing": userCanEdit && !sendWoMaterialTransactToOracle,
                 "caption":      lang["INVENTORY_ITEM_NUMBER"],
-                "cellTemplate": function (container, options) {
-                    container[0].innerText = options.data.inventoryItemNumber;
-                    if (options.data.traceByInventoryItemNumber === 'T') {
-                        container.addClass('tip-required-traceability-blue-background');
-                    } else if (self.isTraceabilityReadOnly(options.data)) {
-                        container.addClass('readonly');
-                    }
-                }
+                "cellTemplate": "inventoryItemNumberViewTemplate",
+                "editCellTemplate": "inventoryItemNumberEditTemplate"
+
             },
             {
                 "alignment":    'center',
                 "dataField":    'container',
                 "allowEditing": userCanEdit && !sendWoMaterialTransactToOracle,
-                "caption":      lang["CONTAINER"],
-                "cellTemplate": function (container, options) {
-                    container[0].innerText = options.data.container;
-                    if (options.data.traceByInventoryItemNumber === 'T') {
-                        container.addClass('tip-required-traceability-blue-background');
-                    } else if (self.isTraceabilityReadOnly(options.data)) {
-                        container.addClass('readonly');
-                    }
-                }
+                "caption":      lang["CONTAINER"]
             },
             {
                 "alignment":    'center',
@@ -1370,9 +1560,9 @@ export class ShopFloorExecutionService {
                 "allowEditing": true,
                 "visible":      true,
                 "caption":      lang["VARIABLE"],
-                "cellTemplate": (container, options) => {
-                    container.addClass(this.getSpcDataEntryCellClass(options.data.variable, element.minimum, element.maximum));
-                    container[0].innerText = options.data.variable || "";
+                "setCellValue": function (rowData, value) {
+                    var newValue = (value ? value : '');
+                    this.defaultSetCellValue(rowData, newValue);
                 }
             },
             {
@@ -1439,7 +1629,7 @@ export class ShopFloorExecutionService {
         return columns;
     }
 
-    getMaterialExpirViewOverrideGridColumns(lang: Map<string, string>) {
+    getMaterialExpirViewOverrideGridColumns(lang: Map<string, string>): TipGridColumn[] {
         let columns: TipGridColumn[] = [
             {
                 "alignment": 'center',
@@ -1460,10 +1650,96 @@ export class ShopFloorExecutionService {
         ];
         return columns;
     }
+
+    getCustomDataCalcGridColumns(lang: Map<string, string>, retrievalMethods: {Method: string}[]): TipGridColumn[] {
+        let columns: TipGridColumn[] = [
+            {
+                "alignment":    'center',
+                "dataField":    'identifier',
+                "cssClass":     'readonly',
+                "allowEditing": false,
+                "caption":      lang["IDENTIFIER"]
+            },
+            {
+                "alignment":    'center',
+                "dataField":    'testName',
+                "cssClass":     'readonly',
+                "allowEditing": false,
+                "caption":      lang["TEST_NAME"]
+            },
+            {
+                "alignment":          'center',
+                "dataField":          'finalChekbox',
+                "dataType":           "boolean",
+                "cssClass":           'readonly',
+                "allowEditing":       false,
+                "caption":            lang["FINAL"],
+                "calculateCellValue": function (data) {
+                    let cellvalue = data.finalChekbox == 'T' ? true : false;
+                    return cellvalue;
+                },
+                "setCellValue": function (rowData, value) {
+                    var newValue = (value == true ? 'T' : 'F');
+                    this.defaultSetCellValue(rowData, newValue);
+                },
+            },
+            {
+                "alignment":    'center',
+                "dataField":    'valueDesc',
+                "cssClass":     'readonly',
+                "allowEditing": false,
+                "caption":      lang["VALUE_DESCRIPTION"]
+            },
+            {
+                "alignment":    "center",
+                "dataField":    'measure',
+                "caption":      lang["VARIABLE_ACTUAL"],
+                "setCellValue": function (rowData, value) {
+                    let newValue = Number(value).toFixed(4);
+                    this.defaultSetCellValue(rowData, newValue);
+                },
+            },
+            {
+                "alignment":    'center',
+                "dataField":    "retrievalMethod",
+                "cssClass":     'readonly',
+                "allowEditing": false,
+                "caption":      lang["RETRIEVAL_METHOD"],
+                "lookup":       {
+                    "dataSource":  retrievalMethods,
+                    "valueExpr":   "Method",
+                    "displayExpr": "Method"
+                },
+            },
+            {
+                "alignment":    'center',
+                "dataField":    'toleranceMin',
+                "cssClass":     'readonly',
+                "allowEditing": false,
+                "caption":      lang["TOLERANCE_MIN"]
+            },
+            {
+                "alignment":    'center',
+                "dataField":    'toleranceMax',
+                "cssClass":     'readonly',
+                "allowEditing": false,
+                "caption":      lang["TOLERANCE_MAX"]
+            },
+            {
+                "alignment":    'center',
+                "dataField":    'formula',
+                "cssClass":     'readonly',
+                "allowEditing": false,
+                "caption":      lang["FORMULA"],
+                "minWidth":     300
+            }
+        ];
+        return columns;
+    }
     
 
-    getTimeLapseInfoGridColumns(lang: Map<string, string>) {
-        var columns = [
+    getTimeLapseInfoGridColumns(lang: Map<string, string>): TipGridColumn[] {
+        var columns: TipGridColumn[] = [
             {
                 "alignment": 'center',
                 "dataField": 'operationCode',
@@ -1491,10 +1767,9 @@ export class ShopFloorExecutionService {
                 "dataField":    'duration',
                 "dataType":     'number',
                 "caption":      lang["DURATION_IN_MINUTES"],
-                "cellTemplate": (container, options) => {
-                    container.addClass(this.getTimeLapseCellBackgroundColor(options.data.duration,
-                        options.data.minDuration, options.data.maxDuration, options.data.warnMinutes));
-                    container[0].innerText = options.data.duration || "";
+                "setCellValue": function (rowData, value) {
+                    let newValue = value || "";
+                    this.defaultSetCellValue(rowData, newValue);
                 }
             },
             {
@@ -1558,8 +1833,8 @@ export class ShopFloorExecutionService {
         return "";
     }
 
-    getTimeLapseCompletionGridColumns(lang: Map<string, string>) {
-        var columns = [
+    getTimeLapseCompletionGridColumns(lang: Map<string, string>): TipGridColumn[] {
+        var columns: TipGridColumn[] = [
             {
                 "alignment": 'center',
                 "dataField": 'operationCode',
@@ -1587,10 +1862,9 @@ export class ShopFloorExecutionService {
                 "dataField":    'elapsedTime',
                 "dataType":     'number',
                 "caption":      lang["ELAPSED_TIME"],
-                "cellTemplate": (container, options) => {
-                    container.addClass(this.getTimeLapseCellBackgroundColor(options.data.elapsedTime,
-                        options.data.minDuration, options.data.maxDuration, options.data.warnMinutes));
-                    container[0].innerText = options.data.elapsedTime || "";
+                "setCellValue": function (rowData, value) {
+                    let newValue = value || "";
+                    this.defaultSetCellValue(rowData, newValue);
                 }
             },
             {
@@ -1616,8 +1890,8 @@ export class ShopFloorExecutionService {
         return columns;
     }
 
-    getTimeLapseCommencementGridColumns(lang: Map<string, string>) {
-        var columns = [
+    getTimeLapseCommencementGridColumns(lang: Map<string, string>): TipGridColumn[] {
+        var columns: TipGridColumn[] = [
             {
                 "alignment": 'center',
                 "dataField": 'operationCode',
@@ -1676,7 +1950,7 @@ export class ShopFloorExecutionService {
         }
     }
 
-    getLowerLevelTransactionMaterialGridColumns (lang: Map<string, string>) {
+    getLowerLevelTransactionMaterialGridColumns (lang: Map<string, string>): TipGridColumn[] {
         return [
             {
                 "alignment": "center",
@@ -1784,7 +2058,7 @@ export class ShopFloorExecutionService {
     }
 
 
-    getSfeBatchPartialCompletionGridColumns(lang: Map<string, string>) {
+    getSfeBatchPartialCompletionGridColumns(lang: Map<string, string>): TipGridColumn[] {
         let columns: TipGridColumn[] = [
             {
                 "alignment":          "center",
@@ -1810,7 +2084,22 @@ export class ShopFloorExecutionService {
         return columns;
     }
 
-    getDuplicateInventoryWarningGridConfigColumns(lang: Map<string, string>) {
+    getSfeRequiredToolListingGridColumns(lang: Map<string, string>): TipGridColumn[] {
+        let columns: TipGridColumn[] = [
+            {
+                "alignment": 'center',
+                "dataField": 'assetName',
+                "caption":   lang["ASSET_NUMBER_ASSET_FAMILY"]
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'req_satisfied',
+                "caption":   lang["REQ_SATISFIED"]
+            } ];
+        return columns;
+    }
+
+    getDuplicateInventoryWarningGridConfigColumns(lang: Map<string, string>): TipGridColumn[] {
         return [ {
             "alignment":    "center",
             "dataField":    "ulPartNumber",
@@ -1984,4 +2273,590 @@ export class ShopFloorExecutionService {
         return columns;
     }
 
+    getSerialNumbersGridColumns(lang: Map<string, string>): TipGridColumn[] {
+        let columns: TipGridColumn[] = [
+            {
+                "alignment":          'center',
+                "dataField":          'configCreated',
+                "caption":            lang['CONFIG_CREATED'],
+                "dataType":           'boolean',
+                "calculateCellValue": function (data) {
+                    let cellvalue = (data.configCreated == 'T' || data.configCreated == true) ? true : false;
+                    return cellvalue;
+                }
+            },
+            {
+                "alignment":    'center',
+                "dataField":    'serialNum',
+                "caption":      lang['ASSIGNED_SERIAL_NUMBERS'],
+                "setCellValue": function (rowData, value) {
+                    let newValue = value || "";
+                    this.defaultSetCellValue(rowData, newValue);
+                },
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'partNumber',
+                "caption":   lang['PART_NUMBER']
+            },
+            {
+                "alignment":          'center',
+                "dataField":          'labelPrinted',
+                "caption":            lang['LABEL_PRINTED'],
+                "dataType":           'boolean',
+                "calculateCellValue": function (data) {
+                    let cellvalue = (data.labelPrinted == 'T' || data.labelPrinted == true) ? true : false;
+                    return cellvalue;
+                }
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'itemType',
+                "caption":   lang['ITEM_TYPE']
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'storedUid',
+                "caption":   lang['STORED_UID']
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'custSerialNumber',
+                "caption":   lang['CUSTOMER_SERIAL_NUMBER']
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'assetId',
+                "caption":   lang['ASSET_IDENTIFIER']
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'contract',
+                "caption":   lang['CONTRACT']
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'contractLine',
+                "caption":   lang['CONTRACT_LINE']
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'customer',
+                "caption":   lang['CUSTOMER']
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'locationCode',
+                "caption":   lang['LOCATION_CODE']
+            },
+        ];
+        return columns;
+    }
+    getViewTimeGridColumns(lang: Map<string, string>): TipGridColumn[] {
+        let columns: TipGridColumn[] =  [
+            {
+                "alignment": 'center',
+                "dataField": 'loginid',
+                "caption":   lang['LOGIN_ID']
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'transactType',
+                "caption":   lang['TRANSACTION_TYPE']
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'clockInOutTime',
+                "dataType":  'datetime',
+                "caption":   lang['CLOCK_IN_OUT']
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'laborType',
+                "caption":   lang['LABOR_TYPE']
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'rejectDocument',
+                "caption":   lang['REJECTION_DOC']
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'workCenter',
+                "caption":   lang['WORK_CENTER']
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'deptNum',
+                "caption":   lang['DEPARTMENT_NUMBER']
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'operationCode',
+                "caption":   lang['OPERATION_CODE']
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'stepOrder',
+                "caption":   lang['STEP_ORDER']
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'stepOrderSub',
+                "caption":   lang['SUB_STEP_ORDER']
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'workShift',
+                "caption":   lang['WORK_SHIFT']
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'revisedBy',
+                "dataType":  'string',
+                "caption":   lang['REVISED_BY']
+            }
+        ];
+        return columns;
+    }
+
+    getDefaultColumnsForPieceLevelDataSegments(lang: Map<string, string>): TipGridColumn[] {
+        let columns: TipGridColumn[] =  [
+            {
+                "alignment":       'center',
+                "dataField":       'serialNum',
+                "allowReordering": false,
+                "caption":         lang['PIECE']
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'whoModified',
+                "caption":   lang['REVISED_BY'],
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'dateModified',
+                "caption":   lang['DATE_REVISED'],
+                "dataType":  'date'
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'revision',
+                "caption":   lang['REVISION'],
+                "dataType":  'number'
+            }
+        ];
+        return columns;
+    }
+
+    getOperationQuickGridColumns(lang: Map<string, string>): TipGridColumn[] {
+        let columns: TipGridColumn[] =  [
+            {
+                "alignment": 'center',
+                "dataField": 'stepOrder',
+                "caption":   lang['STEP_ORDER']
+            },
+            {
+                "alignment":    'center',
+                "dataField":    'operationStatus',
+                "caption":      lang['OPERATION_STATUS'],
+                "setCellValue": function ( rowData, value ) {
+                    let newValue;
+                    if (rowData.operationStatus  && rowData.operationStatus == "W") {
+                        if (rowData.launchExternalType == "P") {
+                            newValue = lang["PARENT_OPERATION"];
+                        } else {
+                            newValue = lang["WAITING"];
+                        }
+                    } else if (rowData.operationStatus  && rowData.operationStatus == "S") {
+                        newValue = lang["STARTED"];
+                    } else if (rowData.operationStatus  && rowData.operationStatus == "C") {
+                        newValue = lang["COMPLETED"];
+                    } else if (rowData.operationStatus  && rowData.operationStatus == "A") {
+                        newValue = lang["ALTERNATE"];
+                    }
+                    this.defaultSetCellValue( rowData, newValue );
+                }
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'launchExternalType',
+                "caption":   lang['OPERATION_METHOD']
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'stepOrderSub',
+                "caption":   lang['SUB_STEP_ORDER'],
+                "visible":   false
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'stepOrderDesc',
+                "caption":   lang['STEP_ORDER_DESC'],
+                "visible":   false
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'operationCode',
+                "caption":   lang['OPERATION_CODE'],
+                "visible":   false
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'qtyMfg',
+                "caption":   lang['MFG_COMPLETION_QTY'],
+                "visible":   false
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'qtyAccepted',
+                "caption":   lang['ACCEPTED_QTY'],
+                "visible":   false
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'qtyScrap',
+                "caption":   lang['SCRAPPED_QTY'],
+                "visible":   false
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'qtyNcr',
+                "caption":   lang['NCR_QTY'],
+                "visible":   false
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'workOrderQty',
+                "caption":   lang['TOTAL_QTY'],
+                "visible":   false
+            },
+            {
+                "alignment":          'center',
+                "dataField":          'reqToolUsage',
+                "caption":            lang['REQUIRE_TOOL_NUMBER_ENTRY'],
+                "dataType":           'boolean',
+                "visible":            false,
+                "calculateCellValue": function (data) {
+                    let cellvalue = (data.reqToolUsage == 'T' || data.reqToolUsage == true) ? true : false;
+                    return cellvalue;
+                },
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'minToolsRequired',
+                "caption":   lang['MINIMUM_NUMBER_OF_TOOL_REQUIRED'],
+                "visible":   false
+            },
+            {
+                "alignment":          'center',
+                "dataField":          'opControlInspection',
+                "caption":            lang['INSPECTION'],
+                "dataType":           'boolean',
+                "visible":            false,
+                "calculateCellValue": function (data) {
+                    let cellvalue = (data.opControlInspection == 'T' || data.opControlInspection == true) ? true : false;
+                    return cellvalue;
+                },
+            },
+            {
+                "alignment":          'center',
+                "dataField":          'opControlManufacturing',
+                "caption":            lang['MANUFACTURING'],
+                "dataType":           'boolean',
+                "visible":            false,
+                "calculateCellValue": function (data) {
+                    let cellvalue = (data.opControlManufacturing == 'T' || data.opControlManufacturing == true) ? true : false;
+                    return cellvalue;
+                },
+            },
+            {
+                "alignment":          'center',
+                "dataField":          'opControlOsp',
+                "caption":            lang['OSP'],
+                "dataType":           'boolean',
+                "visible":            false,
+                "calculateCellValue": function (data) {
+                    let cellvalue = (data.opControlOsp == 'T' || data.opControlOsp == true) ? true : false;
+                    return cellvalue;
+                },
+            },
+            {
+                "alignment":          'center',
+                "dataField":          'reworkStep',
+                "caption":            lang['REWORK_STEP'],
+                "dataType":           'boolean',
+                "visible":            false,
+                "calculateCellValue": function (data) {
+                    let cellvalue = (data.reworkStep == 'T' || data.reworkStep == true) ? true : false;
+                    return cellvalue;
+                }
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'reworkType',
+                "visible":   false,
+                "caption":   lang['REWORK_TYPE']
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'deptCode',
+                "visible":   false,
+                "caption":   lang['DEPARTMENT_CODE']
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'workCenter',
+                "visible":   false,
+                "caption":   lang['WORK_CENTER']
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'operationHours',
+                "visible":   false,
+                "caption":   lang['OPERATION_HOURS']
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'altOperation',
+                "visible":   false,
+                "caption":   lang['ALTERNATE_OPERATION']
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'priorityOverrideType',
+                "visible":   false,
+                "caption":   lang['PRIORITY_OVERRIDE_TYPE']
+            },
+            {
+                "alignment":          'center',
+                "dataField":          'preventIfPriorIncomplete',
+                "caption":            lang['PREVENT_PROCESSING_IF_PRIOR_OPERATIONS_ARE_INCOMPLETE'],
+                "allowEditing":       false,
+                "dataType":           'boolean',
+                "width":              190,
+                "calculateCellValue": function (data) {
+                    let cellvalue = (data.preventIfPriorIncomplete == 'T' || data.preventIfPriorIncomplete == true) ? true : false;
+                    return cellvalue;
+                }
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'alternateGrp',
+                "caption":   lang['ALTERNATE_GROUP']
+            },
+            {
+                "alignment":    'center',
+                "dataField":    'operator',
+                "caption":      lang['OPERATOR_ASSIGNED'],
+                "allowEditing": false,
+                "cssClass":     'readonly'
+            },
+            {
+                "alignment":    'center',
+                "dataField":    'totalRunHours',
+                "caption":      lang['TOTAL_RUN_HOURS'],
+                "allowEditing": false,
+                "cssClass":     'readonly'
+            },
+            {
+                "alignment":    'center',
+                "dataField":    'mfgPercentageCmplt',
+                "caption":      lang['MFG_PERCENTAGE_COMPLETE'],
+                "allowEditing": false,
+                "cssClass":     'readonly'
+            }
+        ];
+        return columns;
+    }
+
+    getGroupManagementListGridColumns(lang: Map<string, string>, domain: ShopFloorExecutionDomain): TipGridColumn[] {
+        let columns: TipGridColumn[] = [
+            {
+                "alignment": 'center',
+                "dataField": 'groupNumber',
+                "caption":   lang["GROUP_NUMBER"]
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'workOrder',
+                "caption":   lang["WO_NUMBER"]
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'partNumber',
+                "caption":   lang["PART_NUMBER"]
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'serialNum',
+                "caption":   lang["SERIAL_NUMBER"],
+                "visible":   domain.serializedGroup
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'partDesc',
+                "caption":   lang["DESCRIPTION"]
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'stepOrder',
+                "caption":   lang["STEP_ORDER"]
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'stepOrderSub',
+                "caption":   lang["SUB_DASH_STEP_ORDER"]
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'stepOrderDesc',
+                "caption":   lang["STEP_ORDER_DESC"]
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'operationCode',
+                "caption":   lang["OPERATION"]
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'operationDesc',
+                "caption":   lang["DESCRIPTION"]
+            },
+            {
+                "alignment":    'center',
+                "dataField":    'operationStatus',
+                "caption":      lang["OPERATION_STATUS"],
+                "setCellValue": function ( rowData, value ) {
+                    let newValue;
+                    if (rowData.operationStatus  && rowData.operationStatus == "W") {
+                        if (rowData.launchExternalType == "P") {
+                            newValue = lang["PARENT_OPERATION"];
+                        } else {
+                            newValue = lang["WAITING"];
+                        }
+                    } else if (rowData.operationStatus  && rowData.operationStatus == "S") {
+                        newValue = lang["STARTED"];
+                    } else if (rowData.operationStatus  && rowData.operationStatus == "C") {
+                        newValue = lang["COMPLETED"];
+                    } else if (rowData.operationStatus  && rowData.operationStatus == "A") {
+                        newValue = lang["ALTERNATE"];
+                    }
+                    this.defaultSetCellValue( rowData, newValue );
+                }
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'groupQuantity',
+                "caption":   lang["GROUP_QUANTITY"]
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'workOrderQty',
+                "caption":   lang["WO_QUANTITY"]
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'qtyMfg',
+                "caption":   lang["MANUFACTURING_COMPLETION_QUANTITY"]
+            },
+        ];
+        return columns;
+    }
+
+    getGroupManagementWoGridColumns(lang: Map<string, string>, domain: ShopFloorExecutionDomain): TipGridColumn[] {
+        let columns: TipGridColumn[] = [
+            {
+                "alignment": 'center',
+                "dataField": 'groupNumber',
+                "caption":   lang["GROUP_NUMBER"]
+            },
+            {
+                "alignment":    'center',
+                "dataField":    'operationStatus',
+                "caption":      lang["OPERATION_STATUS"],
+                "setCellValue": function ( rowData, value ) {
+                    let newValue;
+                    if (rowData.operationStatus  && rowData.operationStatus == "W") {
+                        if (rowData.launchExternalType == "P") {
+                            newValue = lang["PARENT_OPERATION"];
+                        } else {
+                            newValue = lang["WAITING"];
+                        }
+                    } else if (rowData.operationStatus  && rowData.operationStatus == "S") {
+                        newValue = lang["STARTED"];
+                    } else if (rowData.operationStatus  && rowData.operationStatus == "C") {
+                        newValue = lang["COMPLETED"];
+                    } else if (rowData.operationStatus  && rowData.operationStatus == "A") {
+                        newValue = lang["ALTERNATE"];
+                    }
+                    this.defaultSetCellValue( rowData, newValue );
+                }
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'groupQuantity',
+                "caption":   lang["GROUP_QUANTITY"]
+            },
+            {
+                "alignment":    'center',
+                "dataField":    'serialNum',
+                "caption":      lang["SERIAL_NUMBER"],
+                "visible":      domain.serializedGroup,
+                "allowEditing": true
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'workOrderQty',
+                "caption":   lang["WO_QUANTITY"]
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'qtyMfg',
+                "caption":   lang["MANUFACTURING_COMPLETION_QUANTITY"]
+            },
+            {
+                "alignment":    'center',
+                "dataField":    'workOrder',
+                "caption":      lang["WO_NUMBER"],
+                "allowEditing": true
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'partNumber',
+                "caption":   lang["PART_NUMBER"]
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'partDesc',
+                "caption":   lang["DESCRIPTION"]
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'stepOrder',
+                "caption":   lang["STEP_ORDER"]
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'stepOrderSub',
+                "caption":   lang["SUB_DASH_STEP_ORDER"]
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'stepOrderDesc',
+                "caption":   lang["STEP_ORDER_DESC"]
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'operationCode',
+                "caption":   lang["OPERATION"]
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'operationDesc',
+                "caption":   lang["DESCRIPTION"]
+            },
+        ];
+        return columns;
+    }
 }

@@ -1,26 +1,67 @@
-import { Injectable } from "@angular/core";
+import { Injectable, QueryList } from "@angular/core";
 import { EventQueueService } from "../../appEvent/event.queue.service";
 import { GRID_CONTAINERS_GENERIC_NAMES } from "../common/enums-angular";
 import { TipGridConfig } from "../tipBasicComponents/grid/grid.types";
 import lodash from "lodash";
 import $log from 'hlog';
 import { SfeClock } from "../../common/dataservice/domain/sfeClock.model";
-import { TipQaUiElement } from "../tipBasicComponents/tip-qa-ui/tip-qa-ui.types";
-import { SfeListInfo, ListQueryType, ShopFloorWorkOrderStep, ShopFloorOperationInfo, ShopFloorWorkOrderItem } from "./shopFloorExecution.types";
+import { TipQaUiElement, TipQaUiElementId } from "../tipBasicComponents/tip-qa-ui/tip-qa-ui.types";
+import { SfeListInfo, ListQueryType, ShopFloorWorkOrderStep, ShopFloorOperationInfo, ShopFloorWorkOrderItem, GroupManagementCompletionStatus, TimeLapseGridFetchInfo, OpCritRequiredToolsExtended , ShopDataInfoType, SfeCustomElementsInfo, SfeTipQaUiElement, SetWorkingQuantityParam, SfeTimeLapseBatchSelectListRecordDTO} from "./shopFloorExecution.types";
 import { BasicDropdownElement } from "../../types/tipBasicTypes";
 import { TipGridDataSource } from "../tipBasicComponents/grid/gridDataSource.util";
 import { GridHelper } from "../tipBasicComponents/grid/gridHelper.util";
 import { WORK_ORDER_FIND_FORM_CONTEXT } from "./shopFloorExecution.enums";
 import { ShopFloorExecutionComponent } from "./shopFloorExecution.component";
-import { GridHelper } from "../tipBasicComponents/grid/gridHelper.util";
 import { GridComponent } from "../tipBasicComponents/grid/grid.component";
 import { LazyLoadedChildHelper } from "../../sharedTools/LazyLoadedChildHelper";
 import { ItemMasterControlFindFormComponent } from "../common/findFormAngular/itemMasterControlForm/itemMasterControlForm.component";
+import { ActionItem } from "../../common/dataservice/domain/actionItem.model";
+import { OperationStepBatchDTO } from "../../common/dataservice/dto/operationStepBatchDTO.model";
+import { TipAttachmentBarComponent, TipAttachmentSettings } from "../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
+import { WorkOrderFindFormComponent } from "../common/findFormAngular/workOrderFindForm/workOrderFindForm.component";
+import { PartNumberFindFormComponent } from "../common/findFormAngular/partNumberFindForm/partNumberFindForm.component";
+import { OperationFindFormComponent } from "../common/findFormAngular/operationFindForm/operationFindForm.component";
+import { TipInfoDrilldownComponent } from "../common/tipInfoDrilldown/tipInfoDrilldown.component";
+import { InventoryItemNumberFindFormComponent } from "../common/findFormAngular/inventoryItemNumberFindForm/inventoryItemNumberFindForm.component";
+import { MaterialExpirationWarningMessagesComponent } from "../common/materialExpirationWarningMessagesAngular/materialExpirationWarningMessages.component";
+import { AssetNumberFindFormComponent } from "../common/findFormAngular/assetNumberFindForm/assetNumberFindForm.component";
+import { NcWorkFlowHoldStatusPromptComponent } from "../tipCommonComponents/nc-work-flow-hold-status-prompt/nc-work-flow-hold-status-prompt.component";
+import { ReassigneeFindFormComponent } from "../common/findFormAngular/reassigneeFindForm/reassigneeFindForm.component";
+import { ItemMasterDTO } from "../../common/dataservice/dto/itemMasterDTO.model";
+import { MessageDialogBoxAngularService } from "../messageDialogBoxAngular/messageDialogBoxAngular.service";
+import { SfeBatchRecords } from "../../common/dataservice/domain/sfeBatchRecords.model";
+import { GSerialAssign } from "../../common/dataservice/domain/gSerialAssign.model";
+import { MemoResponseDTO } from "../../common/dataservice/dto/memoResponseDTO.model";
+import { SfeBatchToSerialNums } from "../../common/dataservice/dto/sfeBatchToSerialNums.model";
+import { TimeLapseOperationDataForAllBatchesResponseDTO } from "../../common/dataservice/dto/timeLapseOperationDataForAllBatchesResponseDTO.model";
+import { GUiAssetSpecData } from "../../common/dataservice/domain/gUiAssetSpecData.model";
+import { CustomElementGetResponseDTO } from "../../common/dataservice/dto/customElementGetResponseDTO.model";
+import { SFEInstructionDataResponseDTO } from "../../common/dataservice/dto/sFEInstructionDataResponseDTO.model";
+import { SnAssetCustomData } from "../../common/dataservice/domain/snAssetCustomData.model";
+import { SFEClockOnValidationsResponseDTO } from "../../common/dataservice/dto/sfeClockOnValidationsResponseDTO.model";
+import { SFEToolUsageDTO } from "../../common/dataservice/dto/sFEToolUsageDTO.model";
+import { OpCodeSpecificSerializedGroupCreateInfoDTO } from "../../common/dataservice/dto/opCodeSpecificSerializedGroupCreateInfoDTO.model";
+import { StepCustomElementSaveDataDTO } from "../../common/dataservice/dto/stepCustomElementSaveDataDTO.model";
+import { SnCustomData } from "../../common/dataservice/domain/snCustomData.model";
+import { GOperation } from "../../common/dataservice/domain/gOperation.model";
+import { GWorkOrderOperationSteps } from "../../common/dataservice/domain/gWorkOrderOperationSteps.model";
+import { SnBomLower } from "../../common/dataservice/domain/snBomLower.model";
+import DataSource from "devextreme/data/data_source";
+import { SfeClockSubDTO } from "../../common/dataservice/domain/SfeClockSubDTO.model";
+import { TipSfeClockComponent } from "../common/tipSfeClockAngular/tipSfeClock.component";
+import { DataSegmentSupOverride } from "../../common/dataservice/domain/dataSegmentSupOverride.model";
+import { MaterialExpirSupOverride } from "../../common/dataservice/domain/materialExpirSupOverride.model";
+import { TipSfeQueryBuilderModuleType } from "../tipBasicComponents/sfe-query-builder/sfe-query-builder.types";
+import { TipDownloadFileComponent } from "../tipBasicComponents/tip-download-file/tip-download-file.component";
 
 
-export type DmDomainEvents = "PROCESS_DM" | "BATCH_LOCKED" | "OP_STEP_READONLY_LOGIC_CHANGED";
+export type DmDomainEvents = "PROCESS_DM" | "BATCH_LOCKED" | "OP_STEP_READONLY_LOGIC_CHANGED" | "LOAD_OPERATIONS" | "GROUP_MANAGEMENT_MODAL_CLOSED" | "FOCUS_ON_INSTRUCTION_DATA_SEGMENT"
+      | "CHECK_OP_VALIDATION" | "LAUNCH_GROUP_MANAGEMENT" | "BATCH_RECORD_CANCELED"  | "SFE_RECORD_CHANGED" | "OPERATION_CHANGED" | "BATCH_NUMBER_UPDATE" | "UPDATED_INSPECTION_FOR_OPERATION" 
+      | "UPDATE_OP_NOTES" | "UPDATE_OP_STATUS" | "UPDATE_STEP_NC_STATUS";
 
 const TIC: WeakMap<any, any> = new WeakMap();
+
+export type ShopFloorInternalOpenTabId = 'operationNotes' | 'actionItems' | 'customElements' | 'actionItemList' | 'actionItemFormView';
 
 @Injectable({
     providedIn: "root"
@@ -34,6 +75,7 @@ export class ShopFloorExecutionDomain extends EventQueueService<DmDomainEvents,a
     spcModalLoaded: boolean;
     ncSerailMasterList: any;
     ncType: any;
+    tab: string;
     highestLetter: string;
     woNotificationSet: any;
     customElementAttachmentBarSettings: any;
@@ -41,8 +83,12 @@ export class ShopFloorExecutionDomain extends EventQueueService<DmDomainEvents,a
     showSfeHeader: boolean;
     isOperationAccesible: boolean;
     fullScreenDisable: boolean;
+    isFromDashboard: boolean;
+    moduleSetup: boolean;
+    allowAlternateGrpInTheList: boolean;
     currentOperationInfo: ShopFloorOperationInfo;
     selectedWorkOrderData: ShopFloorWorkOrderItem;
+    messageDialogBoxService: MessageDialogBoxAngularService;
     currentTestInspection: any;
     failedOpSerialNumbers: any;
     openNcSerialNumbers: any;
@@ -72,7 +118,7 @@ export class ShopFloorExecutionDomain extends EventQueueService<DmDomainEvents,a
     QEChoices: BasicDropdownElement[];
     quickQueryEntry: boolean;
     opGridContainer: string;
-    travelerReportGridConfig: TipGridConfig<any>;
+    travelerReportGridConfig: TipGridConfig<ShopFloorWorkOrderStep>;
     sfeOperationsgridCanEdit: boolean;
     sfeOperationsGenericName: string;
     travelerReportSelectedSteps: any[];
@@ -86,14 +132,14 @@ export class ShopFloorExecutionDomain extends EventQueueService<DmDomainEvents,a
     isAllocateSerialModalOpenFromAddButton: boolean;
     isFromSfeInstruction: boolean;
     minStepSnMap: any;
-    customInstViewNBatchInfoDeferredForSingleQtyWo: any;
-    completionsStepSnFetchPromises: any;
+    customInstViewNBatchInfoDeferredForSingleQtyWo: (elementList: SfeTipQaUiElement[]) => void;
+    completionsStepSnFetchPromises: Map<string, Promise<number>>;
     operationNotes: any;
     userHasSkill: boolean;
     disableWOButtons: boolean;
     showGroupOp: any;
     ncData: any;
-    workOrderSerialNumbers: any[];
+    workOrderSerialNumbers: GSerialAssign[];
     preventionMessageForLessSerialInWoThenRequired: string;
     sfeClockState: SfeClock;
     serialNumbers: string[];
@@ -115,7 +161,7 @@ export class ShopFloorExecutionDomain extends EventQueueService<DmDomainEvents,a
     sfeOperationQuickGridConfig: any
     opQuickGridDoNotSelectRow: boolean;
     sfeClockWarningShownOnStateChange: boolean;
-    completionMemoTextCache: any;
+    completionMemoTextCache: Map<string, MemoResponseDTO> = new Map();
     isMultipleOperationStepSelected: boolean;
     refreshData: boolean;
     showGroupManagementFooter: boolean;
@@ -125,7 +171,7 @@ export class ShopFloorExecutionDomain extends EventQueueService<DmDomainEvents,a
     currentGroupManagementModalState: string;
     batchRecordLockStatusMessage: string;
     selectedWoRows: any;
-    currentSelectedBatch: any;
+    currentSelectedBatch: SfeBatchRecords;
     readonlyOpSteps: boolean;
     readonlyGroupOpStep: boolean;
     batchLockedByOther: boolean;
@@ -149,7 +195,7 @@ export class ShopFloorExecutionDomain extends EventQueueService<DmDomainEvents,a
     headerOrderQuantity: number;
     headerPartNumber: string;
     clockStatePromise: Promise<void>;
-    assignedSerialNumbers: any[];
+    assignedSerialNumbers: string[];
     stepsToDisable: any[];
     opGridDataSource: TipGridDataSource<ShopFloorWorkOrderStep>;
     opGridHelper: GridHelper;
@@ -162,12 +208,191 @@ export class ShopFloorExecutionDomain extends EventQueueService<DmDomainEvents,a
     prevWo: string;
     parentScope: ShopFloorExecutionComponent;
     orderQty: number;
+    sfeOperationQuickGridData: ShopFloorWorkOrderStep[];
+    timeLapsePrevCheck: string;
+    workOrderSerializable: boolean;
+    preventCompletionInGroup: boolean;
+    clockOnValidationPerformedForThisOpStep: boolean;
+    groupManagementCompletionStatusAndMsg: GroupManagementCompletionStatus[];
+    groupManagementWoGridData: OperationStepBatchDTO[];
+    completionMemoTextFetchPromises: Map<string, Promise<MemoResponseDTO>> = new Map();
+    batchList: SfeBatchRecords[];
+    hasCustomDataCapure: boolean;
+    workOrderActionItemList: ActionItem[];
+    timeLapseGridFetchInfo: TimeLapseGridFetchInfo;
+    warningMessage: string;
+    lockedBatchPk: number;
+    selectedGroupManagementWoTabListingRow: OperationStepBatchDTO;
+    submitData: any;
+    partNumberRecordWithExtention: ItemMasterDTO;
+    opListResPromise: Promise<void>;
+    showGroupOperationList: boolean;
+    selectedGroupOperationListRows: ShopFloorWorkOrderItem[];
+    operationListModifiedNotApproved: any[];
+    batchToSerialNumsMap: Map<string, SfeBatchToSerialNums[]>;
+    currentBatchSerialNumbers: any[];
+    serialNumbersInfoFetchedForCompletion: boolean;
+    notCompletedSerials: string[];
+    currentSelectedBatchIndex: number;
+    batchNumbers: string[];
+    totalBatchQty: number;
+    timeLapseOperationBatchData: TimeLapseOperationDataForAllBatchesResponseDTO;
+    timeLapseBatchSelectGridData: SfeTimeLapseBatchSelectListRecordDTO[];
+    currentSelectedTimeLapseBatchRecords: SfeTimeLapseBatchSelectListRecordDTO[];
+    timeLapseSerializedBatchSelectGridConfig: TipGridConfig<SfeTimeLapseBatchSelectListRecordDTO>; 
+    timeLapseNonSerializedBatchSelectGridConfig: TipGridConfig<SfeTimeLapseBatchSelectListRecordDTO>; 
+    currentSelectedTimeLapseBatchRecord: SfeTimeLapseBatchSelectListRecordDTO;
+    isTimeLapseElementInStep: boolean;
+    timeLapseElementIndex: number;
+    isNewBatch: boolean;
+    completingMultipleSteps: boolean;
+    hasCustomElement: {moduleFk: number, moduleRev: number, moduleName: string};
+    recordAssetGroupsGridData: GUiAssetSpecData[];
+    sfeInstEnableCustomDataCapture: boolean;
+    customElementsAssociatedToTheGroupOp: SfeCustomElementsInfo;
+    instructionDataList: SFEInstructionDataResponseDTO[];
+    showSpecInstIdx: number;
+    scrapQty: number;
+    recordAssetSavedData: SnAssetCustomData[];
+    opChngEventBroadcastedFromOpSelChange: boolean;
+    clockOnValidationResponseForOpCompletion: SFEClockOnValidationsResponseDTO;
+    savedAttachmentGroupForCurrentOpStep: number;
+    scrapStatusBySerial: Map<string, boolean>;
+    ClockOffCompletingSFEOP: boolean;
+    enableDefaultOperationCodeForNewTC: boolean;
+    defaultOperationCode: string;
+    promptWhenSNAssignTCCreateIsInited: boolean;
+    isFromPartialComplete: boolean;
+    isSerializedPartialComplete: boolean;
+    fromGroupManagement: boolean;
+    completeGroupRow: OperationStepBatchDTO;
+    selectedOps: string[];
+    tempSerialNumbers: string[];
+    tempAssignedSerialNumbers: string[];
+    serialsForExtendCheck: string[];
+    tempCompleteWitnessSerials: string[];
+    offClockOffWarn: boolean;
+    stepOrderChangeNotification: boolean;
+    tabSaved: boolean;
+    isStepInfoListForGroupCreationWoSpecific: boolean;
+    timeLapseSerializedBatchPromptFirstLoad: boolean;
+    allShopToolsGridData: SFEToolUsageDTO[];
+    critReqToolListingData: OpCritRequiredToolsExtended[];
+    groupCreationStepsCandidateDetailInfo: OpCodeSpecificSerializedGroupCreateInfoDTO[];
+    saveElementDataForGroupManagment: StepCustomElementSaveDataDTO[];
+    customElementsInstDataFromDb: SnCustomData[];
+    timeLapseSerializedBatchSelectGenericName: GRID_CONTAINERS_GENERIC_NAMES;
+    workOrderHasBatch: Map<string, boolean>;
+    completeGroupListingData: OperationStepBatchDTO[];
+    groupListingGridData: OperationStepBatchDTO[];
+    groupManagementInfoForSaveCustomData: OperationStepBatchDTO;
+    shopDataOpenedFromGroupManagement: boolean;
+    batchInfoFetchedAfterSaving: boolean;
+    shopDataInfo: ShopDataInfoType;
+    snTransHistSnList: number[];
+    customElementDtoList: SfeCustomElementsInfo[][];
+    groupManagementWoTabListingSelectedIdx: number;
+    serializedGroup: boolean;
+    focusWoTabWoCell: boolean;
+    focusWoTabSerialCell: boolean;
+    groupInfoSet: boolean;
+    serializedGroupOpVerified: boolean;
+    allowGroupManagementWoGridCellEdit: boolean;
+    woTabWoCellFocusCount: number;
+    lastEditedWoTabGridCell: string;
+    sfeGroupManagementWoGridConfig: TipGridConfig<OperationStepBatchDTO>;
+    newGroupRowCount: number;
+    startLoginId: string;
+    startDateTime: string;
+    stopLoginId: string;
+    stopDateTime: string;
+    currentlySelectedGroupManagementRow: OperationStepBatchDTO;
+    selectedOperationRecordForGroupCreation: GOperation;
+    preserveGroupManageWoTabRowSelection: boolean;
+    currentlySelectedGroupManagementRowIndex: number;
+    serialNumToSerialPkForGroupCreation: Map<string, number>;
+    sfeSerialListingForGroupCreationGridData: OperationStepBatchDTO[];
+    newlyCreatedGroup: OperationStepBatchDTO;
+    focusWorkOrderCell: boolean;
+    focusSerialNumberCell: boolean;
+    currentSelectedSerailListingForGroupCreationIdx: number;
+    newRowWoCellFocusCount: number;
+    currentSelectedSerialListingForGroupCreationRow: OperationStepBatchDTO;
+    lastEditedSerializedGridCell: string;
+    validStepsCandidateForGroupCreate: GWorkOrderOperationSteps[];
+    woOpStepToDataSegmentListMap: Map<string, string>;
+    sfeSerialListingForGroupCreationGridConfig: TipGridConfig<OperationStepBatchDTO>;
+    rowIdentifierForGroupCreationRow: number;
+    woBOMGridData: SnBomLower[];
+    woBOMGridContainer: GRID_CONTAINERS_GENERIC_NAMES;
+    woBOMGridGenericName: GRID_CONTAINERS_GENERIC_NAMES;
+    woBOMGridConfig: TipGridConfig<SnBomLower>;
+    isBatchSelectForWarning: boolean;
+    copyOfSelectedTimeLapseBatchRec: SfeTimeLapseBatchSelectListRecordDTO;
+    sfeGroupListingGridConfig: TipGridConfig<OperationStepBatchDTO>;
+    multipleOperationClockOnWarningGridData: SfeClockSubDTO[];
+    materialExpirViewOverrideGridData: DataSegmentSupOverride[] | MaterialExpirSupOverride[];
+    viewOverrideAttachSettings: TipAttachmentSettings;
+    currentSelectedViewOverrideRecord: DataSegmentSupOverride | MaterialExpirSupOverride;
+    disableTraceabilityAndShopData: boolean;
+    firstPaneVisible: boolean;
+    secondPaneVisible: boolean;
+    tipSfeClockComponent: TipSfeClockComponent;
+    timeLapseNonSerializedBatchSelectDataGrid: GridComponent;
+    pieceLevelDataCaptureDataGrid: GridComponent;
+    timeLapseSerializedBatchSelectDataGrid: GridComponent;
+    refreshPromise: Promise<void>;
+    focusId: string;
+    savedDataWarningMsgs: string[][];
+    userAcceptedWarnings: string[];
+    sfeOperation: ShopFloorOperationInfo;
+    step: ShopFloorWorkOrderStep;
+    woInfo: ShopFloorWorkOrderItem;
+    clockState: SfeClock;
+    timeLapseWarningResolveFunc: () => void;
+    groupManagementCompleteBatchDeferred: (groupManagementCompletionStatus: GroupManagementCompletionStatus) => void;
+    timeLapsePromptCheckDeferred: (currentSetWorkingQuantityParams?: SetWorkingQuantityParam) => void;
+    singleStepCompletionPromise: (resolve: boolean) => void;
+    workingQtyModalDeffer: (resolve: boolean) => void;
+    setRecordDataCapture: Function;
     
     sfeOperationQuickGridHelper: GridHelper;
+    traverReportGridHelper: GridHelper;
+    timeLapseNonSerializedSelectGridHelper: GridHelper;
+    timeLapseNonSerializedBatchSelectGridHelper: GridHelper;
+    timeLapseSerializedBatchSelectGridHelper: GridHelper;
+    sfeSerialListingForGroupCreationGridHelper: GridHelper;
+    sfeGroupListingGridHelper: GridHelper;
+    sfeGroupManagementWoGridHelper: GridHelper;
+    woBOMGridHelper: GridHelper;
+    sfeOperationsGridHelper: GridHelper;
     sfeOperationQuickDataGrid: GridComponent;
+    sfeOperationsDataGrid: GridComponent;
+    customElementGridComponents: Map<TipQaUiElementId, GridComponent>;
 
     itemMasterControlFindFormComponent = new LazyLoadedChildHelper<ItemMasterControlFindFormComponent>();
+    workOrderFindFormComponent = new LazyLoadedChildHelper<WorkOrderFindFormComponent>();
+    partNumberFindFormComponent = new LazyLoadedChildHelper<PartNumberFindFormComponent>();
+    operationFindFormComponent = new LazyLoadedChildHelper<OperationFindFormComponent>();
+    infoDrillDownComponent = new LazyLoadedChildHelper<TipInfoDrilldownComponent>();
+    inventoryItemNumberFindFormComponent = new LazyLoadedChildHelper<InventoryItemNumberFindFormComponent>();
+    materialExpirationWarningMessageComponent = new LazyLoadedChildHelper<MaterialExpirationWarningMessagesComponent>();
+    assetNumberFindFormComponent = new LazyLoadedChildHelper<AssetNumberFindFormComponent>();
+    ncWorkFlowHoldStatusComponent = new LazyLoadedChildHelper<NcWorkFlowHoldStatusPromptComponent>();
+    reassignFindFormComponent = new LazyLoadedChildHelper<ReassigneeFindFormComponent>();
 
+    operationFindFormParams: any;
+    reassignFindFormSettings: any;
+
+    allAttachmentBarComponents: TipAttachmentBarComponent[];
+    opMapSource: DataSource;
+    preventOpStepSelectionChangeDueToLinkedNCInProgress: boolean;
+    serialNumbersClickOK: Function;
+    tipDownloadFileComponent: TipDownloadFileComponent;
+
+    customDatCalcDataGridsOnShopData: QueryList<GridComponent>;
+    invItemNumberDataGridsOnShopData: QueryList<GridComponent>;
+    sfeTimeLapseDataGridsOnShopData: QueryList<GridComponent>;
 
     constructor() {
         super();
@@ -207,6 +432,7 @@ export class ShopFloorExecutionDomain extends EventQueueService<DmDomainEvents,a
         this.failedOpSerialNumbers = {};
         this.openNcSerialNumbers = {};
         this.failedPreReleaseMaterialSerialNumbers = {};
+        this.submitData = {};
         
         this.snPwadmin = {};
         this.tcmSetup = {};
@@ -275,7 +501,7 @@ export class ShopFloorExecutionDomain extends EventQueueService<DmDomainEvents,a
         this.isFromSfeInstruction = false;
         this.minStepSnMap = {};
         this.customInstViewNBatchInfoDeferredForSingleQtyWo = null;
-        this.completionsStepSnFetchPromises = {};
+        this.completionsStepSnFetchPromises = new Map();
         this.operationNotes = null;
     }
 
@@ -345,11 +571,11 @@ export class ShopFloorExecutionDomain extends EventQueueService<DmDomainEvents,a
         this.current.selectedListRow = selectedListRow;
     }
 
-    getQueryType(): string {
+    getQueryType(): TipSfeQueryBuilderModuleType {
         return this.current.queryType;
     }
 
-    setQueryType(qt: string) {
+    setQueryType(qt: TipSfeQueryBuilderModuleType) {
         if (qt == "SFE_WO" && this.current != this.infoWO) {
             this.current = this.infoWO;
         }
@@ -501,9 +727,9 @@ export class ShopFloorExecutionDomain extends EventQueueService<DmDomainEvents,a
             "gridController": "sfeListGridContainerWO",
             "gridConfig":     {},
             "gridData":       [],
-            "gridContainer":  'gridContainerWO',
+            "gridContainer":  GRID_CONTAINERS_GENERIC_NAMES.SFE_LIST_GRID_CONTAINER_WO,
             "gridResults":    [],
-            "genericName":    GRID_CONTAINERS_GENERIC_NAMES.SFE_LIST_GENERIC_NAME_WO
+            "genericName":    GRID_CONTAINERS_GENERIC_NAMES.SFE_LIST_GENERIC_NAME_WO,
         };
     }
     

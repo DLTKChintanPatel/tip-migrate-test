@@ -11,7 +11,7 @@ import './nonconformance/ncAdministration/ncGeneral/programToNcrApprovalRelation
 import './nonconformance/ncAdministration/ncGeneral/projectToNcrApprovalRelation/projectToNcrApprovalRelation';
 // import './nonconformance/ncAdministration/ncGeneral/dayOfWeek/dayOfWeek';
 import './serializedTestInspection/snGeneral/traceableElementTransactions/traceableElementTransactions';
-import testInspection  from './serializedTestInspection/TestInspect/testInspect';
+// import testInspection  from './serializedTestInspection/TestInspect/testInspect';
 import './serializedTestInspection/snGeneral/traceElementStatus/traceElementStatus';
 import './serializedTestInspection/snGeneral/serialNumAssignments/serialNumAssignments';
 import './serializedTestInspection/snProcess/viewDpmResults/viewDpmResults';
@@ -34,7 +34,7 @@ import './auditAdministration/auditAdministration';
 import './sourceInspection/sourceInspection';
 //import './processMonthlyResults/processMonthlyResults';
 import './supplierMaster/supplierMaster';
-import './shopFloorExecution/shopFloorExecution';
+// import './shopFloorExecution/shopFloorExecution';
 import './supplierManagement/supplierManagement';
 import './dashboard/dataManager/dataManager';
 import './dashboard/chartWizard/chartWizard';
@@ -162,6 +162,7 @@ import logEvents from './logEvents/logEvents';
 import dmViewer from './unAuthorized/dmViewer/dmViewer';
 //import ipLotCertificationLetter from './ipInspect/ipReport/ipLotCertificationLetter/ipLotCertificationLetter';
 import stepOrderFindFormModule from './common/stepOrderFindForm/stepOrderFindForm';
+import { NotificationService } from './../common/notification/notification.svc';
 
 export default angular.module('app.components', [
     // 'app.complainthandling',
@@ -190,7 +191,7 @@ export default angular.module('app.components', [
     'ui.bootstrap',
     'dataManager',
     'chartWizard',
-    'app.shopfloorexecution',
+    // 'app.shopfloorexecution',
     'app.sfedashboard',
     stepOrderFindFormModule.name, // added to ignore stepOrderFindFormModule not found in ipInspect
     // 'app.fai',
@@ -300,7 +301,7 @@ export default angular.module('app.components', [
     // "app.ipfai",
     // "app.firstpassyield",
     "app.rifai",
-    testInspection.name,
+    // testInspection.name,
     // 'app.advproductquality',
     // apqNotificationTemplate.name,
     // apqType.name,
@@ -327,4 +328,5 @@ export default angular.module('app.components', [
     //reorderPoint.name,
     //ipLotCertificationLetter.name,
 ])
-    .controller('ComponentController', ComponentController);
+    .controller('ComponentController', ComponentController)
+    .factory('notificationService', NotificationService.factory);
