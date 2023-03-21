@@ -21,6 +21,7 @@ import { MdRoutingDomain } from '../mdRouting.domain';
 import { MdRoutingOpStepService } from './mdRoutingOpStep.service';
 import { ValueChangedEvent } from 'devextreme/ui/text_box';
 import { ColumnEditCellTemplateData } from 'devextreme/ui/data_grid';
+import { MassUpdateWorkOrderComponent } from './massUpdateWorkOrder/massUpdateWorkOrder.component';
 
 @Component({
     selector: 'md-routing-op-step',
@@ -44,7 +45,8 @@ export class MdRoutingOpStepComponent extends BaseComponentController implements
     @ViewChild('opStepGridListComponent') opStepGridListComponent: GridComponent;
     @ViewChild(OperationFindFormComponent) operationFindFormComponent: OperationFindFormComponent;
     @ViewChild(DepartmentFindFormComponent) departmentFindFormComponent: DepartmentFindFormComponent;
-    @ViewChild(WorkCenterFindFormComponent) workCenterFindFormComponent: WorkCenterFindFormComponent
+    @ViewChild(WorkCenterFindFormComponent) workCenterFindFormComponent: WorkCenterFindFormComponent;
+    @ViewChild(MassUpdateWorkOrderComponent) massUpdateWorkOrderComponent : MassUpdateWorkOrderComponent;
     opStepGridHelper: GridHelper;
     selectedStepIndex: number;
     selectedStep: any;
@@ -411,7 +413,7 @@ export class MdRoutingOpStepComponent extends BaseComponentController implements
                         this.domain.applyOrCancelShow = false;
                         this.selectedStep = this.opStepListGridData[this.selectedStepIndex];
                         this.fillOpCodeDesc();
-                       // this.openMassUpdate();
+                        this.openMassUpdate();
                     }
                 });
         }
@@ -1071,7 +1073,7 @@ export class MdRoutingOpStepComponent extends BaseComponentController implements
     }
 
     openMassUpdate() {
-        //openMassUpdateWorkOrder(this, this.oldRouteCode, this.domain.routingData.routeCode.routeRev, true);
+        this.massUpdateWorkOrderComponent.openMassUpdateWorkOrder(this, this.oldRouteCode, this.domain.routingData.routeCode?.routeRev, true);
     }
 
     openOperationFindForm(index) {

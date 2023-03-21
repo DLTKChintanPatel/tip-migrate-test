@@ -233,7 +233,7 @@ export class MdRoutingRouteComponent extends BaseComponentController implements 
     }
 
     openMassUpdate() {
-        this.massUpdateWorkOrderComponent.openMassUpdateWorkOrder(this.oldRouteCode, this.domain.routingData.routeCode.routeRev, true);
+        this.massUpdateWorkOrderComponent.openMassUpdateWorkOrder(this.oldRouteCode, this.domain.routingData.routeCode?.routeRev, true);
     }
 }
 
