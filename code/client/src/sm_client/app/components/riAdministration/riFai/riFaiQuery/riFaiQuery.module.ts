@@ -2,6 +2,7 @@ import { CommonModule } from "@angular/common";
 import { NgModule } from "@angular/core";
 import { FormsModule } from "@angular/forms";
 import { UIRouterModule } from "@uirouter/angular";
+import { DxCheckBoxModule } from "devextreme-angular";
 import { ManufacturerFindFormModule } from "../../../common/findFormAngular/manufacturerFindForm/manufacturerFindForm.module";
 import { PartNumberFindFormModule } from "../../../common/findFormAngular/partNumberFindForm/partNumberFindForm.module";
 import { SupplierFindFormModule } from "../../../common/findFormAngular/supplierFindForm/supplierFindForm.module";
@@ -15,6 +16,7 @@ import { riFaiQueryState } from "./riFaiQuery.state";
       PartNumberFindFormModule,
       SupplierFindFormModule,
       ManufacturerFindFormModule,
+      DxCheckBoxModule,
       UIRouterModule.forChild({
           states: [
             riFaiQueryState

@@ -8,6 +8,9 @@ import { TipInfoDrilldownModule } from "../../common/tipInfoDrilldown/tipInfoDri
 import { TipAuditTrailModule } from "../../tipProcessComponents/tip-audit-trail/tip-audit-trail.module";
 import { RiFai } from "./riFai.component";
 import { riFaiState } from "./riFai.state";
+import { RiFaiListModule } from "./riFaiList/riFaiList.module";
+import { RiFaiQueryModule } from "./riFaiQuery/riFaiQuery.module";
+
 
 @NgModule({
     imports: [
@@ -17,6 +20,8 @@ import { riFaiState } from "./riFai.state";
       SupplierFindFormModule,
       TipInfoDrilldownModule,
       TipAuditTrailModule,
+      RiFaiQueryModule,
+      RiFaiListModule,
       UIRouterModule.forChild({
           states: [
             riFaiState

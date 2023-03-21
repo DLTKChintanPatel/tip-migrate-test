@@ -6,7 +6,7 @@ import { BusinessUnitOnlyRequestDTO } from 'src/sm_client/app/common/dataservice
 import { pwAdminRequestDTO } from 'src/sm_client/app/common/dataservice/dto/pwAdminRequestDTO.model';
 import { SupplierNameRequestDTO } from 'src/sm_client/app/common/dataservice/dto/supplierNameRequestDTO.model';
 
-Injectable({
+@Injectable({
     providedIn: 'root'
 })
 export class RiFaiQueryService {

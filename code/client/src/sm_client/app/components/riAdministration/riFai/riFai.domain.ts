@@ -20,16 +20,21 @@ export interface QueryType extends Omit<RiFaiRequestDTO, ModifiedType> {
     faiTypeChoice?: { id?: string, name?: string }[]
 }
 
+export interface ExtdRiFirstArticle extends RiFirstArticle {
+    faiScope?: string;
+    configEffectiveDate?: Date | string;
+}
+
 @Injectable({
     providedIn: 'root',
 })
 
 export class RiFaiDomain  extends EventQueueService<RiFaiDomainEvents, any>  implements DomainInterface {
 
-    riFaiListData: RiFirstArticle[];
+    riFaiListData: ExtdRiFirstArticle[];
     riFaiListIdx: number;
-    selectedRow: any;
-    gridResults: any[];
+    selectedRow: ExtdRiFirstArticle;
+    currentGridResults: ExtdRiFirstArticle[];
     currentRecord: any;
     currentModified: boolean;
     mapSource: any;
@@ -44,6 +49,8 @@ export class RiFaiDomain  extends EventQueueService<RiFaiDomainEvents, any>  imp
     queryData: QueryType;
     riSetup: RiSetup;
     riPwAdmin: RiPwadmin;
+    gridSettings: any;
+    businessUnit: string;
 
     constructor () {
         super();
@@ -52,18 +59,18 @@ export class RiFaiDomain  extends EventQueueService<RiFaiDomainEvents, any>  imp
     }
 
     onBusinessUnitUpdated(userData: any) {
-        throw new Error('Method not implemented.');
+        this.businessUnit = userData.businessUnit;
     }
 
     shouldClear(userData: any): boolean {
-        throw new Error('Method not implemented.');
+        return userData.businessUnit != this.businessUnit;
     }
 
     clear() {
         this.riFaiListData = [];
         this.riFaiListIdx = -1;
         this.selectedRow = null;
-        this.gridResults = [];
+        this.currentGridResults = [];
         this.currentRecord = {};
         this.currentModified = false;
         this.mapSource;
@@ -78,30 +85,15 @@ export class RiFaiDomain  extends EventQueueService<RiFaiDomainEvents, any>  imp
         this.opCodeRequired = false;
     }
 
-    getSelectedListRow () {
-        return this.selectedRow;
-    }
-
-    setSelectedListRow ( row ) {
-        this.selectedRow = row;
-    }
-
     getUserCanEdit () {
         return this.userCanEdit;
     }
-
+    
     getUserViewOnly () {
         return !this.getUserCanEdit();
     }
 
-    setCurrentGridResults ( results ) {
-        this.gridResults = results;
-    }
-
-    getCurrentGridResults () {
-        return this.gridResults;
-    }
-
+    
     setCurrentModified () {
         $log.info( "setCurrentModified" );
         this.currentModified = true;
@@ -111,32 +103,46 @@ export class RiFaiDomain  extends EventQueueService<RiFaiDomainEvents, any>  imp
         return this.currentModified;
     }
 
-    setCurrentRecordToNew () {
+    setCurrentRecordToNew(): void {
         this.currentRecord = {};
         this.isNewRecord = true;
     }
-
-    processTypesForFAI () {
-        if ( this.ipTypes && this.ipTypes.length > 0 ) {
-            let typeOcnt = 0;
-            let typePcnt = 0;
-            let limit = this.ipTypes.length;
-            for ( let i = 0 ; i < limit ; i++ ) {
-                if ( this.ipTypes[i].firstReceipt == 'T' ) {
-                    if ( this.ipTypes[i].firstArticleKeyRel == 'O' ) {
-                        typeOcnt++;
-                    }
-                    if ( this.ipTypes[i].firstArticleKeyRel == 'P' ) {
-                        typePcnt++;
-                    }
-                }
-            }
-            this.opCodeRequired = ( typePcnt == 0 && typeOcnt > 0 ) ? true : false;
-        } else {
-            this.opCodeRequired = false;
-        }
+    
+    getSelectedListRow() : ExtdRiFirstArticle{
+        return this.selectedRow;
+    }
+    
+    setSelectedListRow ( row: ExtdRiFirstArticle ): void {
+        this.selectedRow = row;
+    }
+    
+    setCurrentGridResults ( results: ExtdRiFirstArticle[] ): void {
+        this.currentGridResults = results;
+    }
+    
+    getCurrentGridResults(): ExtdRiFirstArticle[] {
+        return this.currentGridResults;
     }
 
+    getSelectedRowIndex(): number {
+        return this.riFaiListIdx;
+    }
+
+    setSelectedRowIndex(index: number): void {
+        this.riFaiListIdx = index;
+    }
+
+    getOriginalGridData(): ExtdRiFirstArticle[] {
+        return this.riFaiListData;
+    }
+
+    setGridSetting(gridSettings: any): void {
+        this.gridSettings = gridSettings;
+    }
+
+    getGridSetting(): any { 
+        return this.gridSettings;
+    }
 }
 
 

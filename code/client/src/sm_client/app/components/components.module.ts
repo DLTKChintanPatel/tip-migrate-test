@@ -131,6 +131,7 @@ import { FaiModule } from "./fai/fai.module";
 import { ConfigurationInterfaceModule } from "./configurationInterface/configurationInterface.module";
 import { IpLotCertificationLetterModule } from "./ipInspect/ipReport/ipLotCertificationLetter/ipLotCertificationLetter.module";
 import { DefaultCalibrationModule } from "./codeMaintenance/defaultCalibration/defaultCalibration.module";
+import { RiFaiModule } from "./riAdministration/riFai/riFai.module";
 
 @NgModule({
   imports: [
@@ -254,7 +255,7 @@ import { DefaultCalibrationModule } from "./codeMaintenance/defaultCalibration/d
     AuditProcessModule,
     CommonCalibrationModule,
     IpInspectModule,
-CharManagementModule,
+    CharManagementModule,
     FaiModule,
     FailureModeEffectsModule,
     ItemMasterModule,
@@ -266,10 +267,11 @@ CharManagementModule,
     GtTypeModule,
     RiMaintenanceModule,
     CheckOutTransactionModule,
- SerialAssignModule,
+    SerialAssignModule,
     ConfigurationInterfaceModule,
     IpLotCertificationLetterModule,
     DefaultCalibrationModule,
+    RiFaiModule,
   ],
   entryComponents: []
 })

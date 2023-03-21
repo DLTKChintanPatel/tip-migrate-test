@@ -1,136 +1,130 @@
-// LINT_TAG CF0E104C8C552AA06AEC3BB0904CAE510A81020B3D9F16B5252A42D59033148A
-'use strict';
-import $log from 'hlog';
+import { Injectable } from '@angular/core';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
+import { TipGridColumn } from '../../../tipBasicComponents/grid/grid.types';
 
-class riFaiListService {
-    constructor ( dataService ) {
-        $log.info( "riFaiListService" );
-        this.dataService = dataService;
-    }
+@Injectable({
+    providedIn: 'root'
+})
+export class RiFaiListService {
+    constructor ( ) {}
 
-    getFaiListColumns ( lang ) {
+    getFaiListColumns ( lang: Map<string, string> ): TipGridColumn[] {
         return [
             {
                 "alignment": "center",
                 "dataField": 'partNumber',
-                "caption":   lang.PART_NUMBER
+                "caption":   lang['PART_NUMBER']
             },
             {
                 "alignment": "center",
                 "dataField": 'partRevision',
-                "caption":   lang.PART_REVISION
+                "caption":   lang['PART_REVISION']
             },
             {
                 "alignment": "center",
                 "dataField": 'vnumber',
-                "caption":   lang.SUPPLIER
+                "caption":   lang['SUPPLIER']
             },
             {
                 "alignment": "center",
                 "dataField": 'siteCode',
-                "caption":   lang.SITE_CODE
+                "caption":   lang['SITE_CODE']
             },
             {
                 "alignment": "center",
                 "dataField": 'manufacturer',
-                "caption":   lang.MANUFACTURER
+                "caption":   lang['MANUFACTURER']
             },
             {
                 "alignment": "center",
                 "dataField": 'firstDate',
-                "caption":   lang.DATE_FAI,
+                "caption":   lang['DATE_FAI'],
                 "dataType":  "date"
             },
             {
                 "alignment": "center",
                 "dataField": 'forceFiOnNextR',
-                "caption":   lang.REACTIVATE_FAI
+                "caption":   lang['REACTIVATE_FAI']
             },
             {
                 "alignment": "center",
                 "dataField": 'revision',
-                "caption":   lang.REVISION
+                "caption":   lang['REVISION']
             },
             {
                 "alignment": "center",
                 "dataField": 'whoModified',
-                "caption":   lang.REVISED_BY,
+                "caption":   lang['REVISED_BY'],
             },
             {
                 "alignment": "center",
                 "dataField": 'dateModified',
-                "caption":   lang.DATE_REVISED,
+                "caption":   lang['DATE_REVISED'],
                 "dataType":  "date"
             },
             {
                 "alignment": "center",
                 "dataField": 'partType',
-                "caption":   lang.PART_TYPE
+                "caption":   lang['PART_TYPE']
             },
             {
                 "alignment": "center",
                 "dataField": 'faiType',
-                "caption":   lang.FAI_TYPE
+                "caption":   lang['FAI_TYPE']
             },
             {
                 "alignment": "center",
                 "dataField": 'reason',
-                "caption":   lang.PARTIAL_REASON
+                "caption":   lang['PARTIAL_REASON']
             },
             {
                 "alignment": "center",
                 "dataField": 'reviewedBy',
-                "caption":   lang.REVIEWED_BY
+                "caption":   lang['REVIEWED_BY']
             },
             {
                 "alignment": "center",
                 "dataField": 'reviewDate',
-                "caption":   lang.DATE_REVIEW,
+                "caption":   lang['DATE_REVIEW'],
                 "dataType":  "date"
             },
             {
                 "alignment": "center",
                 "dataField": 'faiOrgCode',
-                "caption":   lang.SUPPLIER_CODE
+                "caption":   lang['SUPPLIER_CODE']
             },
             {
                 "alignment": "center",
                 "dataField": 'poNumber',
-                "caption":   lang.PO_NUMBER
+                "caption":   lang['PO_NUMBER']
             },
             {
                 "alignment": "center",
                 "dataField": 'ipsn',
-                "caption":   lang.SEQUENCE_NUMBER
+                "caption":   lang['SEQUENCE_NUMBER']
             },
             {
                 "alignment": "center",
                 "dataField": 'faiComplete',
-                "caption":   lang.FIRST_ARTICLE_INSPECTION_COMPLETE
+                "caption":   lang['FIRST_ARTICLE_INSPECTION_COMPLETE']
             },
             {
                 "alignment": "center",
                 "dataField": 'completedBy',
-                "caption":   lang.COMPLETED_BY,
+                "caption":   lang['COMPLETED_BY'],
             },
             {
                 "alignment": "center",
                 "dataField": 'dateCompleted',
-                "caption":   lang.DATE_COMPLETED,
+                "caption":   lang['DATE_COMPLETED'],
                 "dataType":  "date"
             },
             {
                 "alignment": "center",
                 "dataField": 'hardCopy',
-                "caption":   lang.HARD_COPY_PRINTOUT_ON_FILE,
+                "caption":   lang['HARD_COPY_PRINTOUT_ON_FILE'],
             }
         ];
     }
-
-    static factory ( dataService ) {
-        return new riFaiListService( dataService );
-    }
 }
 
-riFaiListService.factory.$inject = [ 'dataService' ];
-export default riFaiListService;

@@ -13,6 +13,8 @@ import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedC
 import { ManufacturerFindFormComponent, ManufacturerFindFormEvent } from '../../../common/findFormAngular/manufacturerFindForm/manufacturerFindForm.component';
 import { PartNumberFindFormComponent, PartNumberFindFormEvent } from '../../../common/findFormAngular/partNumberFindForm/partNumberFindForm.component';
 import { SupplierFindFormComponent, SupplierFindFormEvent } from '../../../common/findFormAngular/supplierFindForm/supplierFindForm.component';
+import { RiFaiService } from '../riFai.service';
+import { triStateCheckBoxToggled } from 'src/sm_client/app/utils/dxUtils/dxCheckboxUtils';
 
 @Component({
 	selector: 'ri-fai-query',
@@ -39,8 +41,8 @@ export class RiFaiQuery extends RiFaiCommonController implements OnInit, OnDestr
         this.manufacturerFindForm.componentSetter(e);
     }
     
-    constructor (private riFaiQueryService: RiFaiQueryService, riFaiDomain: RiFaiDomain, tipSharedService: TipSharedService) {
-        super( 'riFaiQuery', riFaiDomain, tipSharedService);
+    constructor (private riFaiQueryService: RiFaiQueryService, riFaiDomain: RiFaiDomain, tipSharedService: TipSharedService, riFaiService: RiFaiService) {
+        super( 'riFaiQuery', riFaiDomain, tipSharedService, riFaiService);
     }
     ngOnInit(): void {
         super.onInit();
@@ -73,6 +75,7 @@ export class RiFaiQuery extends RiFaiCommonController implements OnInit, OnDestr
 
         let pwAdminParams: pwAdminRequestDTO = {
             "loginId":      this.userData.loginId,
+            "businessUnit": this.userData.businessUnit
         };
         this.riFaiQueryService.getSiPwAdmin(pwAdminParams).subscribe( data => {
             $log.info( "getSiPwAdmin: ", data );
@@ -199,5 +202,9 @@ export class RiFaiQuery extends RiFaiCommonController implements OnInit, OnDestr
         if (rows && rows.length > 0 && rows[0] && rows[0].manufacturer) {
             this.domain.queryData.manufacturer = rows[0].manufacturer;
         }
+    }
+
+    checkBoxToggled(event : any) : void {
+        triStateCheckBoxToggled(event);
     }
 }

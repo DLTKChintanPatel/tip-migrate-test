@@ -48,10 +48,21 @@
                 <div class="col-md-5 has-feedback">
                     <input type="text" list="partNumberMRUList" maxlength="50" class="form-control uppercase" [(ngModel)]="domain.currentRecord.partNumber" [disabled]="!domain.isNewRecord" name="none"
                     autocomplete="off" (focus)="helpModalListener(vari[0].PART_NUMBER, 'Part_Number', '38e3b039aaf0faaf25ca92fa4dbfe2aa5ac39e9f78005422fb3785ec5276c4f5:0')" >
-                    <datalist id="partNumberMRUList" [disabled]="!domain.isNewRecord">
+                    <!-- <datalist id="partNumberMRUList" [disabled]="!domain.isNewRecord"> -->
+                    <datalist id="partNumberMRUList">
                         <option *ngFor="let partNumberMRUData of partNumberMRUValues" value="{{partNumberMRUData}}"></option>
                     </datalist>
-                    <span (click)="openPartFind()" [hidden]="!domain.isNewRecord" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span><span [disabled]="!domain.currentRecord" (click)="showInfoDrilldownFrom(domain.currentRecord.partNumber, vari[0].PART_NUMBER, enums.INFO_DRILLDOWN_TYPE.PARTNUMBER)" [hidden]="domain.isNewRecord" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="glyphicon glyphicon-info-sign"></i></span>
+                    <span (click)="openPartFind()" [hidden]="!domain.isNewRecord" 
+                        style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback">
+                        <i class="fa fa-ellipsis-v"></i>
+                    </span>
+                    <!-- <span [disabled]="!domain.currentRecord"  -->
+                    <span  
+                        (click)="showInfoDrilldownFrom(domain.currentRecord.partNumber, vari[0].PART_NUMBER, enums.INFO_DRILLDOWN_TYPE.PARTNUMBER)"
+                        [hidden]="domain.isNewRecord" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)"
+                        class="form-control-feedback">
+                      <i class="glyphicon glyphicon-info-sign"></i>
+                    </span>
                 </div>
             </div>
             <div class="row margin-btn-rows">
@@ -70,12 +81,18 @@
                 <div class="col-md-5 has-feedback">
                     <input type="text" list="supplierMRUList" maxlength="30" class="form-control" [(ngModel)]="domain.currentRecord.vnumber" (blur)="validateSupplierAndGetSiteCodes()" capitalize="true"
                     [disabled]="!domain.isNewRecord" name="none" autocomplete="off" (focus)="helpModalListener(vari[0].SUPPLIER, 'Supplier', '38e3b039aaf0faaf25ca92fa4dbfe2aa5ac39e9f78005422fb3785ec5276c4f5:2')" >
-                    <datalist id="supplierMRUList" [disabled]="!domain.isNewRecord">
+                    <!-- <datalist id="supplierMRUList" [disabled]="!domain.isNewRecord"> -->
+                    <datalist id="supplierMRUList" >
                         <option *ngFor="let supplierMRUData of supplierMRUValues" value="{{supplierMRUData}}"></option>
                     </datalist>
                     <span (click)="openSupplierFindForm()" [hidden]="!domain.isNewRecord" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
-                    <span [disabled]="!domain.currentRecord" (click)="showInfoDrilldownFrom(domain.currentRecord.vnumber, vari[0].SUPPLIER, enums.INFO_DRILLDOWN_TYPE.SUPPLIER, domain.currentRecord.siteCode)" 
-                    [hidden]="domain.isNewRecord" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="glyphicon glyphicon-info-sign"></i></span>
+                    <!-- <span [disabled]="!domain.currentRecord"  -->
+                    <span 
+                    (click)="showInfoDrilldownFrom(domain.currentRecord.vnumber, vari[0].SUPPLIER, enums.INFO_DRILLDOWN_TYPE.SUPPLIER, domain.currentRecord.siteCode)" 
+                    [hidden]="domain.isNewRecord" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)"
+                     class="form-control-feedback">
+                     <i class="glyphicon glyphicon-info-sign"></i>
+                    </span>
                 </div>
             </div>
         </div>

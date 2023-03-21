@@ -1,23 +1,13 @@
 import $log from 'hlog';
-import ComponentController from '../../components.controller';
-import { openPartNumberFindForm } from '../../common/partNumberFindForm/partNumberFindForm.controller';
-import { openSupplierFindForm } from '../../common/supplierFindForm/supplierFindForm.controller';
-import { showInfoDrilldown } from '../../common/infoDrilldownForm/infoDrilldownForm.controller';
-import { saveAttachmentBars, cancelAttachmentBars } from '../../attachmentBar/attachmentBar';
 import { RiFaiCommonController } from './riFaiCommon.controller';
-import angular from 'angular';
-import messageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
-import RiFaiController from './riFai.controller';
 import { RiFaiDomain } from './riFai.domain';
 import { RiFaiService } from './riFai.service';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
-import { RiFaiTransactRequestDTO } from 'src/sm_client/app/common/dataservice/dto/riFaiTransactRequestDTO.model';
 import { TipAttachmentBarComponent } from '../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
 import { MESSAGE_DIALOG_BOX } from '../../common/enums-angular';
 import { dateToFrmtDate } from 'src/sm_client/app/utils/dateUtils';
 import { RiFaiSaveUpdateDTO } from 'src/sm_client/app/common/dataservice/dto/riFaiSaveUpdateDTO.model';
-import { SupplierNameRequestDTO } from 'src/sm_client/app/common/dataservice/dto/supplierNameRequestDTO.model';
 import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
 import { PartNumberFindFormComponent, PartNumberFindFormEvent } from '../../common/findFormAngular/partNumberFindForm/partNumberFindForm.component';
 import { SupplierFindFormComponent, SupplierFindFormEvent } from '../../common/findFormAngular/supplierFindForm/supplierFindForm.component';
@@ -59,8 +49,8 @@ export class RiFai extends RiFaiCommonController implements OnInit, OnDestroy {
         this.infoDrillDown.componentSetter(element);
     }
 
-    constructor( private riFaiService: RiFaiService, riFaiDomain: RiFaiDomain, tipSharedService: TipSharedService) {
-        super( "riFai", riFaiDomain, tipSharedService);
+    constructor( public riFaiService: RiFaiService, riFaiDomain: RiFaiDomain, tipSharedService: TipSharedService) {
+        super( "riFai", riFaiDomain, tipSharedService, riFaiService);
         this.domain = riFaiDomain;
     }
 
@@ -77,6 +67,7 @@ export class RiFai extends RiFaiCommonController implements OnInit, OnDestroy {
         this.domain.allAttachmentBarComponents = [];
 
         this.activate();
+        this.domain.onBusinessUnitUpdated(this.userData);
     }
 
     ngOnDestroy(): void {
@@ -97,50 +88,6 @@ export class RiFai extends RiFaiCommonController implements OnInit, OnDestroy {
         }
     }
 
-    setCurrentRecordFromSelected(): void {
-        if ( this.domain.selectedRow ) {
-            this.domain.currentRecord = angular.copy( this.domain.selectedRow );
-            this.validateSupplierAndGetSiteCodes();
-        } else {
-            this.domain.currentRecord = {};
-        }
-
-        //Get RiFAITransact
-        let params: RiFaiTransactRequestDTO = {
-            "riFirstArticleId": this.domain.currentRecord.riFirstArticleId,
-            "revision":         this.domain.currentRecord.revision,
-            "businessUnit":     this.domain.currentRecord.businessUnit
-        };
-        this.riFaiService.getRiFaiTransact(params).subscribe( data => {
-            $log.info( "getRiFaiTransact: ", data );
-            if ( data.message ) {
-                this.showOkWarningMessage(data.message);
-            } else {
-                this.domain.currentRecord.riFAITransactList = data.riFAITransactList;
-            }
-        } );
-
-        // handle dates
-        let sr = this.domain.selectedRow;
-        let cr = this.domain.currentRecord;
-        if ( sr && sr.firstDate ) {
-            cr.firstDate = new Date( sr.firstDate );
-        }
-        if ( sr && sr.dateModified ) {
-            cr.dateModified = new Date( sr.dateModified );
-        }
-        if ( sr && sr.reviewDate ) {
-            cr.reviewDate = new Date( sr.reviewDate );
-        }
-        if ( sr && sr.dateCompleted ) {
-            cr.dateCompleted = new Date( sr.dateCompleted );
-        }
-        if ( sr && sr.configEffectiveDate ) {
-            cr.configEffectiveDate = new Date( sr.configEffectiveDate );
-        }
-        this.currentModified = false;
-        this.isNewRecord = false;
-    }
 
     canDeleteFai(): boolean {
         if ( this.tipSharedService.stateInfoService.getCurrentState() != 'app.rifai.rifaiquery' && this.domain.userCanEdit &&
@@ -188,7 +135,7 @@ export class RiFai extends RiFaiCommonController implements OnInit, OnDestroy {
     }
 
     allowPrevFai(): boolean {
-        if ( this.domain.gridResults.length > 0 && this.domain.riFaiListIdx > 0 &&
+        if ( this.domain.currentGridResults.length > 0 && this.domain.riFaiListIdx > 0 &&
                 this.tipSharedService.stateInfoService.getCurrentState() != 'app.rifai.rifaiquery' && !this.domain.currentModified &&
                 !this.domain.isNewRecord ) {
             return true;
@@ -198,8 +145,8 @@ export class RiFai extends RiFaiCommonController implements OnInit, OnDestroy {
     }
 
     allowNextFai(): boolean {
-        if ( this.domain.gridResults.length > 0 &&
-                this.domain.riFaiListIdx < this.domain.gridResults.length - 1 &&
+        if ( this.domain.currentGridResults.length > 0 &&
+                this.domain.riFaiListIdx < this.domain.currentGridResults.length - 1 &&
                 this.tipSharedService.stateInfoService.getCurrentState() != 'app.rifai.rifaiquery' && !this.domain.currentModified &&
                 !this.domain.isNewRecord ) {
             return true;
@@ -295,28 +242,28 @@ export class RiFai extends RiFaiCommonController implements OnInit, OnDestroy {
 
     firstFai(): void {
         this.domain.riFaiListIdx = 0;
-        this.domain.selectedRow = this.domain.gridResults[this.domain.riFaiListIdx];
+        this.domain.selectedRow = this.domain.currentGridResults[this.domain.riFaiListIdx];
         this.setCurrentRecordFromSelected();
         this.domain.dispatchEvent( 'FAI_RECORD_CHANGED' );
     }
 
     prevFai(): void {
         this.domain.riFaiListIdx--;
-        this.domain.selectedRow = this.domain.gridResults[this.domain.riFaiListIdx];
+        this.domain.selectedRow = this.domain.currentGridResults[this.domain.riFaiListIdx];
         this.setCurrentRecordFromSelected();
         this.domain.dispatchEvent( 'FAI_RECORD_CHANGED' );
     }
 
     nextFai(): void {
         this.domain.riFaiListIdx++;
-        this.domain.selectedRow = this.domain.gridResults[this.domain.riFaiListIdx];
+        this.domain.selectedRow = this.domain.currentGridResults[this.domain.riFaiListIdx];
         this.setCurrentRecordFromSelected();
         this.domain.dispatchEvent( 'FAI_RECORD_CHANGED' );
     }
 
     lastFai(): void {
-        this.domain.riFaiListIdx = this.domain.gridResults.length - 1;
-        this.domain.selectedRow = this.domain.gridResults[this.domain.riFaiListIdx];
+        this.domain.riFaiListIdx = this.domain.currentGridResults.length - 1;
+        this.domain.selectedRow = this.domain.currentGridResults[this.domain.riFaiListIdx];
         this.setCurrentRecordFromSelected();
         this.domain.dispatchEvent( 'FAI_RECORD_CHANGED' );
     }
@@ -343,22 +290,6 @@ export class RiFai extends RiFaiCommonController implements OnInit, OnDestroy {
     supplierFindFormGridClickOK(selectedRow: SupplierFindFormEvent): void {
         if (selectedRow && selectedRow.length > 0 && selectedRow[0].supplierNumber) {
             this.domain.currentRecord.vnumber = selectedRow[0].supplierNumber;
-        }
-    }
-
-    validateSupplierAndGetSiteCodes(): void {
-        if (this.domain.currentRecord && this.domain.currentRecord.vnumber) {
-            let params: SupplierNameRequestDTO = {
-                "businessUnit": this.userData.businessUnit,
-                "supplier":     this.domain.currentRecord.vnumber
-            };
-            this.riFaiService.getSupplierName(params).subscribe(data => {
-                this.domain.siteCodeList = data.siteCodeList ? data.siteCodeList : [];
-                if (this.domain.siteCodeList && this.domain.currentRecord.siteCode && this.domain.siteCodeList.indexOf(this.domain.currentRecord.siteCode) < 0) {
-                    this.domain.queryData.siteCode = "";
-                }
-                this.domain.siteCodeList.sort();
-            });
         }
     }
 
