@@ -29,6 +29,7 @@ import { map } from 'rxjs/operators';
 import { InterfaceProfileRequestDTO } from '../common/dataservice/dto/interfaceProfileRequestDTO.model';
 import { InterfaceProfileListResponseDTO } from '../common/dataservice/dto/interfaceProfileListResponseDTO.model';
 import { dateToFrmtDateDetailed, dateToFrmtDateDetailedCorrectHours, frmtDateToDate } from '../utils/dateUtils';
+import { RecordLockingRequestDTO } from '../common/dataservice/dto/recordLockingRequestDTO.model';
 
 
 export type StateTransitionInfo = {
@@ -1004,7 +1005,7 @@ class BaseComponentController {
     }
 
     doFocus(focusId) {
-        if (focusId) {
+        if (focusId && document.getElementById(focusId)) {
             document.getElementById(focusId).focus();
         }
     }
@@ -1721,6 +1722,29 @@ class BaseComponentController {
                 return address;
             });
         }
+    }
+
+    updateRecordLockWithNewSession(moduleCode: string, lockSn: number, {
+        updateMethod,
+        messageDialogBoxService
+    }): Promise<void> {
+        let params: RecordLockingRequestDTO = {
+            "businessUnit": this.userData.businessUnit,
+            "loginId":      this.userData.loginId,
+            "lockSN":       lockSn,
+            "moduleCode":   moduleCode
+        };
+
+        return firstValueFrom(this.tipSharedService.angularDataService.updateRecordLockWithNewSession(params).pipe(map(response => response.body))).then(data => {
+            if (data) {
+                if (data.message && messageDialogBoxService) {
+                    messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
+                } else if (data.recordLock) {
+                    //sends the whole data object to the parent, the parent will fetch necessary info from data
+                    updateMethod(data);
+                }
+            }
+        });
     }
 
 }
