@@ -28,25 +28,27 @@ import { CustomElementGetRequestDTO } from 'src/sm_client/app/common/dataservice
 import { GtCustomDataGetRequestDTO } from 'src/sm_client/app/common/dataservice/dto/gtCustomDataGetRequestDTO.model';
 import { CustomElementDataDTO } from 'src/sm_client/app/common/dataservice/dto/customElementDataDTO.model';
 import { ElementSpecificDataDTO } from 'src/sm_client/app/common/dataservice/dto/elementSpecificDataDTO.model';
+import { GtType } from 'src/sm_client/app/common/dataservice/domain/gtType.model';
+import { GtMasterRequestDTO } from 'src/sm_client/app/common/dataservice/dto/gtMasterRequestDTO.model';
 
 export class GtMasterCommonController extends BaseComponentController  {
-    gtType: any;
+    gtType: GtType;
     messageDialogBoxService: MessageDialogBoxAngularService;
-    recalStatusList: any[];
+    recalStatusList: string[];
     focusId: string;
     userAcceptedAllWarnings: boolean;
     validData: boolean;
     lookUpUIElementById: Map<TipQaUiElementId, TipQaUiElement>;
     savedDataWarningMsgs: any[];
     customElementData: any;
-    currentScreenName: any;
-    customElementMemoUpdating: any;
+    currentScreenName: string;
+    customElementMemoUpdating: boolean;
     zoomElement: TipQaUiElement;
     zoomMemoForm: TipZoomMemoFormComponent;
     isFromGtMasterUIConfig: boolean;
     gttypedomain: any;
-    hasCustomElement: any;
-    isCustomElementUpdated: any;
+    hasCustomElement: boolean;
+    isCustomElementUpdated: boolean;
     GTDrawerView: TipQaUiElement[];
 
 
@@ -146,11 +148,11 @@ export class GtMasterCommonController extends BaseComponentController  {
         }
 
         if (this.domain.newRecord || this.domain.recordEdited || cleanup) {
-            let gtMasterParams = lodash.cloneDeep(this.domain.gtMaster);
+            let gtMasterParams = lodash.cloneDeep(this.domain.gtMaster) as GtMasterRequestDTO;
             this.changeDateFormatForSaving(gtMasterParams);
             gtMasterParams.userAcceptedAllWarnings = this.userAcceptedAllWarnings;
             gtMasterParams.isNew = this.domain.newRecord;
-            if (!cleanup || !gtMasterParams.newRecord) {
+            if (!cleanup || !gtMasterParams.isNew) {
                 this.gtMasterService.saveUpdateGTMaster(gtMasterParams)
                     .subscribe(data => {
                         $log.info('Received: ', data);
@@ -168,7 +170,6 @@ export class GtMasterCommonController extends BaseComponentController  {
                         } else {
                             this.saveCustomElementsData().then(() => {
                                 this.unlockGtMaster(this.domain.gtMaster.toolNum);
-                                // this.domain.gtMaster = data.data; TODO: check
                                 this.domain.gtMaster = data;
                                 this.domain.currentSelectedRecord = lodash.cloneDeep(this.domain.gtMaster);
                                 this.domain.gtMasterOrig = lodash.cloneDeep(this.domain.gtMaster);
@@ -199,7 +200,7 @@ export class GtMasterCommonController extends BaseComponentController  {
         }
     }
 
-    changeDateFormatForSaving(newGtMasterRecord) {
+    changeDateFormatForSaving(newGtMasterRecord: GtMasterRequestDTO) {
         newGtMasterRecord.lastActivityDate = dateToFrmtDate(newGtMasterRecord.lastActivityDate);
         newGtMasterRecord.lastCalDate = dateToFrmtDate(newGtMasterRecord.lastCalDate);
         newGtMasterRecord.calDueDate = dateToFrmtDate(newGtMasterRecord.calDueDate);

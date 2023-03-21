@@ -6,7 +6,7 @@ import { GtMasterCommonController } from "../gtMasterCommon.controller";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import { NotificationService } from "src/sm_client/app/common/notification/notification.svc";
 import { GtMasterService } from "../gtMaster.service";
-import { GtMasterDomain } from "../gtMaster.domain";
+import { ExtendedGtMaster, GtMasterDomain } from "../gtMaster.domain";
 import { GtMasterGridViewService } from "./gtMasterGridview.service";
 import DataSource from 'devextreme/data/data_source';
 import { GRID_CONTAINERS_GENERIC_NAMES } from '../../../common/enums-angular';
@@ -30,6 +30,7 @@ import { TipPivotGridConfig } from '../../../tipBasicComponents/tip-pivot-grid/t
 import PivotGridDataSource from 'devextreme/ui/pivot_grid/data_source';
 import { TipPivotGridHelper } from '../../../tipBasicComponents/tip-pivot-grid/tip-pivot-grid-helper';
 import { TipGridConfig } from '../../../tipBasicComponents/grid/grid.types';
+import { AcGtAccess } from 'src/sm_client/app/common/dataservice/domain/acGtAccess.model';
 
 @Component({
     selector: 'gt-master-grid-view',
@@ -38,32 +39,30 @@ import { TipGridConfig } from '../../../tipBasicComponents/grid/grid.types';
 export class GtMasterGridViewComponent extends GtMasterCommonController implements OnInit, OnDestroy, AfterViewInit {
     gridListContainer: string;
     gridListGenericName: string;
-    gridListConfig: TipGridConfig<any>;
+    gridListConfig: TipGridConfig<ExtendedGtMaster>;
     gtTypeList: string[];
     stockroomList: string[];
-    partNumberMRUValues: any[];
-    routingListGridData: any[];
-    gtStockRoomListWithDups: any[];
+    partNumberMRUValues: string[];
+    routingListGridData: ExtendedGtMaster[];
+    gtStockRoomListWithDups: AcGtAccess[];
     stockRoomMap: {};
-    gtStockRoomList: any[];
-    selectedGtMasters: any;
-    massUpdatePartNumber: any;
-    massUpdateOwningContract: any;
-    massUpdateContractAuthDoc: any;
-    massUpdateContractAuthDate: any;
-    massUpdateOwningOrganization: any;
-    massUpdateLocation: any;
-    massUpdateAssetFamily: any;
-    owningContractClean: any;
-    contractAuthDocClean: any;
-    dateAuthDocClean: any;
-    customerClean: any;
-    stockRoomLocationClean: any;
-    partNumClean: any;
-    assetFamilyClean: any;
+    gtStockRoomList: AcGtAccess[];
+    selectedGtMasters: ExtendedGtMaster[];
+    massUpdatePartNumber: string;
+    massUpdateOwningContract: string;
+    massUpdateContractAuthDoc: string;
+    massUpdateContractAuthDate: Date;
+    massUpdateOwningOrganization: string;
+    massUpdateLocation: string;
+    massUpdateAssetFamily: string;
+    owningContractClean: boolean;
+    contractAuthDocClean: boolean;
+    dateAuthDocClean: boolean;
+    customerClean: boolean;
+    stockRoomLocationClean: boolean;
+    partNumClean: boolean;
+    assetFamilyClean: boolean;
     gtMasterListGridHelper: GridHelper;
-
-    
     loadPivotGrid: boolean;
     pivotGridContainer: string;
     pivotGridGenericName: string;
@@ -222,7 +221,7 @@ export class GtMasterGridViewComponent extends GtMasterCommonController implemen
 
     updateGridRow() {
         let dataGrid = this.gtMasterListGridComponent.getGridInstance();
-        dataGrid.selectRows(this.domain.currentSelectedRecord, false);
+        dataGrid.selectRows([this.domain.currentSelectedRecord], false);
     }
 
     getListGridConfigs() {
@@ -254,7 +253,7 @@ export class GtMasterGridViewComponent extends GtMasterCommonController implemen
                     this.domain.currentSelectedRecord = e.component.getSelectedRowsData()[0];
                     this.checkIfSelectedGtMasterHasReadOnlyToolStatus();
                 } else {
-                    e.component.selectRows(this.domain.currentSelectedRecord, false);
+                    e.component.selectRows([this.domain.currentSelectedRecord], false);
                 }
 
                 this.domain.mapSource.filter(filter ? filter : null);
@@ -389,9 +388,9 @@ export class GtMasterGridViewComponent extends GtMasterCommonController implemen
 
     massUpdateClickOk() {
         if (this.massUpdatePartNumber) {
-            this.tipSharedService.angularDataService.addMRUEntry('partNumberMRU', this.massUpdatePartNumber);
+            this.tipSharedService.dataService.addMRUEntry('partNumberMRU', this.massUpdatePartNumber);
         }
-        let params = {
+        let params: GTMasterMassUpdateRequestDTO = {
             "selectedGtMasters": this.selectedGtMasters ? this.selectedGtMasters.map(gtMasters => {
                 return {
                     "toolNum":      gtMasters.toolNum,

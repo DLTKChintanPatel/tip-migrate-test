@@ -6,7 +6,7 @@ import { AfterViewInit, Component, OnDestroy, OnInit, QueryList, ViewChild, View
 import { GtMasterCommonController } from "../gtMasterCommon.controller";
 import { GtMasterService } from "../gtMaster.service";
 import { GtMasterIdentificationService } from "./gtMasterIdentification.service";
-import { GtMasterDomain } from "../gtMaster.domain";
+import { GtMasterDomain, StroageType } from "../gtMaster.domain";
 import { NotificationService } from "src/sm_client/app/common/notification/notification.svc";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import { TipQaUiElement } from '../../../tipBasicComponents/tip-qa-ui/tip-qa-ui.types';
@@ -2457,7 +2457,7 @@ export class GtMasterIdentificationComponent extends GtMasterCommonController im
     }
 
     getStorageTypeList() {
-        let storageTypeList = [
+        let storageTypeList: StroageType[] = [
             {
                 'storageType':     'N/A',
                 'storageTypeDesc': 'N/A'

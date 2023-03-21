@@ -5,10 +5,93 @@ import DataSource from "devextreme/data/data_source";
 import { TipInfoDrilldownComponent } from "../../common/tipInfoDrilldown/tipInfoDrilldown.component";
 import { LazyLoadedChildHelper } from "src/sm_client/app/sharedTools/LazyLoadedChildHelper";
 import { GtCategoryResponseDTO } from "src/sm_client/app/common/dataservice/dto/gtCategoryResponseDTO.model";
+import { GtMasterResponseDTO } from "src/sm_client/app/common/dataservice/dto/gtMasterResponseDTO.model";
+import { GtMasterRequestDTO } from "src/sm_client/app/common/dataservice/dto/gtMasterRequestDTO.model";
+import { GtIndustrialSecClassResponseDTO } from "src/sm_client/app/common/dataservice/dto/gtIndustrialSecClassResponseDTO.model";
+import { GtFedSupplyClassResponseDTO } from "src/sm_client/app/common/dataservice/dto/gtFedSupplyClassResponseDTO.model";
+import { GtFedSupplyCodeResponseDTO } from "src/sm_client/app/common/dataservice/dto/gtFedSupplyCodeResponseDTO.model";
+import { GtToolClass } from "src/sm_client/app/common/dataservice/domain/gtToolClass.model";
+import { GtToolClassResponseDTO } from "src/sm_client/app/common/dataservice/dto/gtToolClassResponseDTO.model";
+import { GtStatus } from "src/sm_client/app/common/dataservice/domain/gtStatus.model";
+import { GtLocationResponseDTO } from "src/sm_client/app/common/dataservice/dto/gtLocationResponseDTO.model";
+import { TipAttachmentSettings } from "../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
+import { GtType } from "src/sm_client/app/common/dataservice/domain/gtType.model";
+import { GtTransRecordDTO } from "src/sm_client/app/common/dataservice/dto/gtTransRecordDTO.model";
 
-export type GtMasterDomainEventType = "SAVE_DATA" | "CANCEL_DATA" | "DELETE_DATA" | "RECORD_CHANGED" 
-    | "GT_MASTER_PRINT_LABELS" | "SET_WARNING_MESS";
+export type GtMasterDomainEventType = "SAVE_DATA" | "CANCEL_DATA" | "DELETE_DATA" | "RECORD_CHANGED" | "GT_MASTER_PRINT_LABELS" | "SET_WARNING_MESS";
 
+
+type modifiedProperties = "dateModified" | "lastActivityDate" | "lastCalDate" | "calDueDate" | "purchaseDate" | "contractAuthDate" | "contractPostDate" 
+    | "invDate" | "invRefDocDate" | "invPostDate" | "dateService" | "dueDate" | "freqChangeDate" | "recalcCalStatusDate" | "pmDueDate"
+    | "statusCodeDate" | "delinqNoticeDate" | "escCalibDate" | "escTransDate" | "dateConfirmed";
+
+
+// type modifiedPropertiesForGtMaster = "statusCodeDate" | "delinqNoticeDate" | "escCalibDate" | "escTransDate" | "dateConfirmed";
+
+export interface StroageType {
+    storageType: string;
+    storageTypeDesc: string;
+}
+
+// export interface ExtendedGtMasterResponseDTO extends Omit<GtMasterResponseDTO, modifiedProperties> {
+//     dateModified?: string | Date;
+//     lastActivityDate?: string | Date;
+//     lastCalDate?: string | Date;
+//     calDueDate?: string | Date;
+//     purchaseDate?: string | Date;
+//     contractAuthDate?: string | Date;
+//     contractPostDate?: string | Date;
+//     invDate?: string | Date;
+//     invRefDocDate?: string | Date;
+//     invPostDate?: string | Date;
+//     dateService?: string | Date;
+//     dueDate?: string | Date;
+//     freqChangeDate?: string | Date;
+//     recalcCalStatusDate?: string | Date;
+//     pmDueDate?: string | Date;
+// }
+
+export interface ExtendedGtMaster extends Omit<GtMasterResponseDTO, modifiedProperties> {
+    dateModified?: string | Date;
+    lastActivityDate?: string | Date;
+    lastCalDate?: string | Date;
+    calDueDate?: string | Date;
+    purchaseDate?: string | Date;
+    contractAuthDate?: string | Date;
+    contractPostDate?: string | Date;
+    invDate?: string | Date;
+    invRefDocDate?: string | Date;
+    invPostDate?: string | Date;
+    dateService?: string | Date;
+    dueDate?: string | Date;
+    freqChangeDate?: string | Date;
+    recalcCalStatusDate?: string | Date;
+    pmDueDate?: string | Date;
+    isInitilized?: boolean;
+    gtLocations?: GtLocationResponseDTO[];
+    commentText?: string;
+    gtMasterMtsnLoaded?: number;
+    catalogText?: string;
+    catalogMtsnLoaded?: number;
+    storageTypeList?: StroageType[];
+    siteCodeList?: string[];
+    statusCodeDate?: string | Date;
+    delinqNoticeDate?: string | Date;
+    escCalibDate?: string | Date;
+    escTransDate?: string | Date;
+    dateConfirmed?: string | Date;
+    gtCategoryList?: GtCategoryResponseDTO[];
+    isCommentUpdated?: boolean;
+    isCatalogUpdated?: boolean;
+    isAttachmentUpdated?: boolean;
+    securityClassificationList?: GtIndustrialSecClassResponseDTO[];
+    fedSupplyClassificationList?: GtFedSupplyClassResponseDTO[];
+    fedSupplyCodeList?: GtFedSupplyCodeResponseDTO[];
+    assetClassificationList?:  GtToolClass[] | GtToolClassResponseDTO[];
+    assetStatusList?: GtStatus[];
+    gtStatusCodeUpdated?: boolean;
+    gtDescriptionList?: string[];
+}
 
 @Injectable({
     providedIn: 'root'
@@ -17,46 +100,45 @@ export class GtMasterDomain extends EventQueueService<GtMasterDomainEventType, a
     userData: any;
     mapSource: DataSource;
     active: boolean;
-    queryData: any[];
     recordEdited: boolean;
     newRecord: boolean;
     saveDataDisable: boolean;
-    originalGridData: any[];
-    currentGridResults: any[];
-    currentSelectedRecord: any;
+    originalGridData: ExtendedGtMaster[];
+    currentGridResults: ExtendedGtMaster[];
+    currentSelectedRecord: ExtendedGtMaster;
     activeRecords: boolean;
     isGtMasterRecReadOnly: boolean;
     copyWizardNewRecordAssetNumber: string;
-    copyWizardNewRecordList: any[];
+    copyWizardNewRecordList: GtMasterRequestDTO[];
     lockedToolNum: number | string;
     enablePrintLable: boolean;
-    gtMaster: any;
-    allAttachmentBarSettings: any[];
+    gtMaster: ExtendedGtMaster;
+    allAttachmentBarSettings: TipAttachmentSettings[];
     commentUpdated: boolean;
     attachmentUpdated: boolean;
-    lookUpField: { stockRoom: string; location: string; category: string; partNumber: string; manufacturer: string; toolClass: string; fedSupplyCode: string; fedSupplyClass: string; commRefNum: string; toolFamily: string; };
-    gtType: any;
+    lookUpField: {[key: string]: string};
+    gtType: GtType;
     viewOnly: boolean;
     userHasEditAccess: boolean;
     userHasViewAccess: boolean;
     userHasViewAccessGtType: boolean;
-    gtDescriptionList: any;
+    gtDescriptionList: string[];
     addCol: any;
-    assetClassificationList: any;
-    assetStatusList: any;
-    fedSupplyCodeList: any;
-    fedSupplyClassificationList: any;
-    securityClassificationList: any;
-    multipleSelectedRecords: any[];
+    assetClassificationList: GtToolClass[] | GtToolClassResponseDTO[];;
+    assetStatusList: GtStatus[];
+    fedSupplyCodeList: GtFedSupplyCodeResponseDTO[];
+    fedSupplyClassificationList: GtFedSupplyClassResponseDTO[];
+    securityClassificationList: GtIndustrialSecClassResponseDTO[];
+    multipleSelectedRecords: ExtendedGtMaster[];
     currentRecordIndex: number;
-    gtMasterOrig: any;
+    gtMasterOrig: ExtendedGtMaster;
     lockedByOther: boolean;
     recordLockStatusMessage: any;
-    gtLocations: any;
+    gtLocations: GtLocationResponseDTO[];
     queryArg: QueryBuilderConfig;
     lastQuery: QueryBuilderQueryType;
-    qfQuery: any;
-    viewTransactionListGridData: any;
+    qfQuery: QueryBuilderQueryType;
+    viewTransactionListGridData: GtTransRecordDTO[];
     isGtMasterUpdating: boolean;
     gtCategoryList: GtCategoryResponseDTO[];
     infoDrillDown = new LazyLoadedChildHelper<TipInfoDrilldownComponent>();
@@ -81,9 +163,8 @@ export class GtMasterDomain extends EventQueueService<GtMasterDomainEventType, a
     clear() {}
 
     initialize() {
-        this.mapSource = null; //TODO:
+        this.mapSource = null;
         this.active = true;
-        this.queryData = [];
         this.recordEdited = false;
         this.newRecord = false;
         this.saveDataDisable = true;
@@ -139,7 +220,7 @@ export class GtMasterDomain extends EventQueueService<GtMasterDomainEventType, a
         };
     }
 
-    setGtType ( type ) {
+    setGtType ( type: GtType ) {
         this.gtType = type;
     }
 

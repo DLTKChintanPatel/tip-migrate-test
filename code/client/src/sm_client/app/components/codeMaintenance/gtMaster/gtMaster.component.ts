@@ -14,6 +14,7 @@ import { firstValueFrom } from 'src/sm_client/app/utils/observableUtils';
 import { RecordLockingRequestDTO } from 'src/sm_client/app/common/dataservice/dto/recordLockingRequestDTO.model';
 import { GtMasterDeleteReactivetDTO } from 'src/sm_client/app/common/dataservice/dto/gtMasterDeleteReactiveDTO.model';
 import { CopyWizardGtmasterRecordsSaveRequestDTO } from 'src/sm_client/app/common/dataservice/dto/copyWizardGtmasterRecordsSaveRequestDTO.model';
+import { GtMasterRequestDTO } from 'src/sm_client/app/common/dataservice/dto/gtMasterRequestDTO.model';
 
 type ProcessReportOption = {
     reportOption?: string;
@@ -29,7 +30,6 @@ export class GtMasterComponent extends GtMasterCommonController implements OnIni
     segmentScope: any;
     gtTypeDomain: any;
     creationDisabled: boolean;
-    isFromGtMasterUIConfig: any;
     scope: any;
     processReport: ProcessReportOption = {};
     findFormLoaded: any;
@@ -440,7 +440,7 @@ export class GtMasterComponent extends GtMasterCommonController implements OnIni
 
     storeNewCopy() {
         if (this.validNewGtMasterRecord()) {
-            let newGtMasterRecord = lodash.cloneDeep(this.domain.currentSelectedRecord);
+            let newGtMasterRecord = lodash.cloneDeep(this.domain.currentSelectedRecord) as GtMasterRequestDTO;
             newGtMasterRecord.toolNum = this.domain.copyWizardNewRecordAssetNumber.toUpperCase();
             newGtMasterRecord.isNew = true;
             newGtMasterRecord.calStatus = "N";
@@ -506,13 +506,13 @@ export class GtMasterComponent extends GtMasterCommonController implements OnIni
                     } else {
                         if (data.message && data.message.length > 0) {
                             let message = this.vari[0].COPY_STATUS + "\n";
-                            // TODO:
-                            // data.message.forEach(response => {
-                            //     message += "\n" + this.vari[0].TOOL_NUMBER;
-                            //     message += ": " + response.toolNum;
-                            //     message += "  Status: ";
-                            //     message += response.message ? this.vari[0].FAIL : this.vari[0].PASS;
-                            // });
+                            let errorMsg = JSON.parse(data.message);
+                            errorMsg.forEach(response => {
+                                message += "\n" + this.vari[0].TOOL_NUMBER;
+                                message += ": " + response.toolNum;
+                                message += "  Status: ";
+                                message += response.message ? this.vari[0].FAIL : this.vari[0].PASS;
+                            });
                             this.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK);
                             this.clearAllCopy();
                             this.tipSharedService.uiRouter.stateService.go("app.gtmaster.gtmastergridview", { "refreshData": true }, { "reload": "app.gtmaster.gtmastergridview" } );
