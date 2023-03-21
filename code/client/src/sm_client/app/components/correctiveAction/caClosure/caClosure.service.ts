@@ -4,6 +4,7 @@ import { map } from "rxjs/operators";
 import { AngularDataService } from "../../../common/dataservice/angularDataService.service";
 import { CaCreateOrUpdateRequestDTO } from "../../../common/dataservice/dto/caCreateOrUpdateRequestDTO.model";
 import { CalineCaCoListDTO } from "../../../common/dataservice/dto/calineCaCoListDTO.model";
+import { CorrectiveActionRequestDTO } from "../../../common/dataservice/dto/correctiveActionRequestDTO.model";
 import { MemoRequestDTO } from "../../../common/dataservice/dto/memoRequestDTO.model";
 import { SupplierDefaultContactRequestDTO } from "../../../common/dataservice/dto/supplierDefaultContactRequestDTO.model";
 import { TipSharedService } from "../../../sharedTools/tipSharedService.service";
@@ -30,5 +31,20 @@ export class CaClosureService {
 
     saveCaClosure(request: CalineCaCoListDTO) {
         return this.angularDataService.saveCaClosure(request).pipe(map(result => result.body));
+    }
+
+    getCaData(data) {
+        if (data) {
+            let request: CorrectiveActionRequestDTO = {
+                "businessUnit": data.businessUnit,
+                "casn": data.casn,
+                "typeRev": data.typeRev,
+                "caType": data.caType,
+                "loginId": data.loginId,
+            };
+            return this.angularDataService.getCaRecord(request, false).pipe(map(result => result.body));
+        } else {
+            return;
+        }
     }
 }

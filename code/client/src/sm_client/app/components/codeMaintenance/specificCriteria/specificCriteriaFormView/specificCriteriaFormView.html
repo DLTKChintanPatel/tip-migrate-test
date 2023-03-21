@@ -6,12 +6,12 @@
             <div class="col-md-3">
                 <label>{{vari[0].SPECIFIC_CRIT_CODE }}</label>
                 <input type="text" maxlength="20" id="critCode" [disabled]="!domain.isRecordEdited()" [(ngModel)]="domain.record.critCode" class="form-control"
-                (ngModelChange)="codeMaintenanceFormViewComponent.valueChanged()" ngClass="{'required-field': element.drawRedBorder}" capitalize="true" name="critCode" autocomplete="off"
+                (ngModelChange)="dataChanged()" ngClass="{'required-field': element.drawRedBorder}" capitalize="true" name="critCode" autocomplete="off"
                 (focus)="helpModalListener(vari[0].SPECIFIC_CRIT_CODE, 'Specific_Criteria_Code', 'c1f4020a14cb2c9fcbe76759bef0ccccd739b8dc183039b72576cafa9755e33d:0')"/>
             </div>
             <div class="col-md-3">
                 <label>{{vari[0].DESCRIPTION }}</label>
-                <input type="text" maxlength="30" [(ngModel)]="domain.record.critDesc" [disabled]="readOnly" class="form-control" (ngModelChange)="codeMaintenanceFormViewComponent.valueChanged()"
+                <input type="text" maxlength="30" [(ngModel)]="domain.record.critDesc" [disabled]="readOnly" class="form-control" (ngModelChange)="dataChanged()"
                 ngClass="{'required-field': element.drawRedBorder}" name="critDesc" autocomplete="off"
                 (focus)="helpModalListener(vari[0].DESCRIPTION, 'Description', 'c1f4020a14cb2c9fcbe76759bef0ccccd739b8dc183039b72576cafa9755e33d:1')" />
             </div>
@@ -32,7 +32,7 @@
                 <span *ngIf="isRequired" class="required">*</span>
                 <div class="row no-gutters">
                     <div class="col-xs-12 col-sm-12 col-lg-12 col-md-12">
-                        <select [(ngModel)]="domain.record.skillLevel" (ngModelChange)="codeMaintenanceFormViewComponent.valueChanged()" name="skillLevel" class="form-control" ngClass="{'required-field': element.drawRedBorder}"
+                        <select [(ngModel)]="domain.record.skillLevel" (ngModelChange)="dataChanged()" name="skillLevel" class="form-control" ngClass="{'required-field': element.drawRedBorder}"
                             [disabled]="readOnly" (focus)="helpModalListener(vari[0].CLASSIFICATION_CODE, 'Classification_Code', 'c1f4020a14cb2c9fcbe76759bef0ccccd739b8dc183039b72576cafa9755e33d:3')" >
                             <option *ngFor="let skillLevel of skillLevelElementArrayList" name="skillLevelSelect" [value]="skillLevel.value">{{ skillLevel.label }}</option>
                         </select>
@@ -44,26 +44,26 @@
             <div class="col-md-3">
                 <label>{{vari[0].DISPLAY_ORDER }}</label>
                 <input type="number" validateNumber max="9999999999" min="0" [(ngModel)]="domain.record.displayOrder" [disabled]="readOnly" class="form-control"
-                (ngModelChange)="codeMaintenanceFormViewComponent.valueChanged()" ngClass="{'required-field': drawRedBorder}" name="displayOrder" autocomplete="off"
+                (ngModelChange)="dataChanged()" ngClass="{'required-field': drawRedBorder}" name="displayOrder" autocomplete="off"
                 (focus)="helpModalListener(vari[0].DISPLAY_ORDER, 'Display_Order_global', 'c1f4020a14cb2c9fcbe76759bef0ccccd739b8dc183039b72576cafa9755e33d:4')"/>
             </div>
             <div class="col-md-3">
                 <label>{{vari[0].DEFECT_LOCATION }}</label>
-                <select [(ngModel)]="domain.record.defectLocation" (ngModelChange)="codeMaintenanceFormViewComponent.valueChanged()" class="form-control" name="defectLocation" ngClass="{'required-field': element.drawRedBorder}"
+                <select [(ngModel)]="domain.record.defectLocation" (ngModelChange)="dataChanged()" class="form-control" name="defectLocation" ngClass="{'required-field': element.drawRedBorder}"
                     [disabled]="readOnly" (focus)="helpModalListener(vari[0].CLASSIFICATION_CODE, 'Classification_Code', 'c1f4020a14cb2c9fcbe76759bef0ccccd739b8dc183039b72576cafa9755e33d:5')" >
                     <option *ngFor="let defectLocation of defectLocationElementArrayList" name="defectLocationSelect" [value]="defectLocation.value">{{ defectLocation.label }}</option>
                 </select>
             </div>
             <div class="col-md-3">
                 <label>{{vari[0].REFERENCE_LOCATION }}</label>
-                <input type="text" maxlength="20" [(ngModel)]="domain.record.referenceLocation" [disabled]="readOnly" class="form-control" (ngModelChange)="codeMaintenanceFormViewComponent.valueChanged()"
+                <input type="text" maxlength="20" [(ngModel)]="domain.record.referenceLocation" [disabled]="readOnly" class="form-control" (ngModelChange)="dataChanged()"
                 ngClass="{'required-field': drawRedBorder}" name="referenceLocation" autocomplete="off"
                 (focus)="helpModalListener(vari[0].REFERENCE_LOCATION, 'Reference_Location', 'c1f4020a14cb2c9fcbe76759bef0ccccd739b8dc183039b72576cafa9755e33d:6')" />
             </div>
             <div class="col-md-3">
                 <label>{{vari[0].COMPONENT_PART_NUMBER }}</label>
                 <div class="input-group" style="width: 100%;">
-                    <input maxlength="50" type="text" [(ngModel)]="domain.record.componentPartNumber" [disabled]="readOnly" class="form-control" (ngModelChange)="codeMaintenanceFormViewComponent.valueChanged()"
+                    <input maxlength="50" type="text" [(ngModel)]="domain.record.componentPartNumber" [disabled]="readOnly" class="form-control" (ngModelChange)="dataChanged()"
                     ngClass="{'required-field': drawRedBorder}" name="componentPartNumber" autocomplete="off"
                     (focus)="helpModalListener(vari[0].COMPONENT_PART_NUMBER, 'Component', 'c1f4020a14cb2c9fcbe76759bef0ccccd739b8dc183039b72576cafa9755e33d:7')" />
                     <span (click)="!readOnly && openPartNumberFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback">
@@ -76,12 +76,12 @@
             <div class="col-md-3">
                 <label>{{vari[0].FORCE_COMPONENT_REPLACEMENT_VALUE }}</label>
                 <input type="number" maxlength="10" validateNumber [(ngModel)]="domain.record.forceCompReplacementCount" [disabled]="readOnly" class="form-control"
-                (ngModelChange)="codeMaintenanceFormViewComponent.valueChanged()" ngClass="{'required-field': drawRedBorder}" name="forceCompReplacementCount"
+                (ngModelChange)="dataChanged()" ngClass="{'required-field': drawRedBorder}" name="forceCompReplacementCount"
                 (focus)="helpModalListener(vari[0].FORCE_COMPONENT_REPLACEMENT_VALUE, 'Force_Component_Replacement', 'c1f4020a14cb2c9fcbe76759bef0ccccd739b8dc183039b72576cafa9755e33d:8')" />
             </div>
             <div class="col-md-3">
                     <label>{{vari[0].ACCOUNTABILITY_TYPE }}</label>
-                    <select [(ngModel)]="domain.record.accountability" (ngModelChange)="codeMaintenanceFormViewComponent.valueChanged()" class="form-control" name="accountability" ngClass="{'required-field': element.drawRedBorder}"
+                    <select [(ngModel)]="domain.record.accountability" (ngModelChange)="dataChanged()" class="form-control" name="accountability" ngClass="{'required-field': element.drawRedBorder}"
                         [disabled]="readOnly" (focus)="helpModalListener(vari[0].ACCOUNTABILITY_TYPE, 'Accountablitity_Type', '77e4837be3b36659f9cd4de875f317ca13adb78f0f1f04f3bccc03a02918b842:9')" >
                         <option *ngFor="let accountability of accountabilityValues" name="accountabilitySelect" [value]="accountability.value">{{ accountability.label }}</option>
                     </select>           
@@ -94,7 +94,7 @@
             <div class="col-md-3">
                 <div style="margin-top:14px">
                     <label>
-                        <input type="checkbox" [disabled]="readOnly" [(ngModel)]="domain.record.requireRevision" tipTrueFalseValue trueValue="T" falseValue="F" (ngModelChange)="codeMaintenanceFormViewComponent.valueChanged()" 
+                        <input type="checkbox" [disabled]="readOnly" [(ngModel)]="domain.record.requireRevision" tipTrueFalseValue trueValue="T" falseValue="F" (ngModelChange)="dataChanged()" 
                         name="requireRevision" (focus)="helpModalListener(vari[0].REVISION_REQUIRED, 'Revision_Required', 'c1f4020a14cb2c9fcbe76759bef0ccccd739b8dc183039b72576cafa9755e33d:10')" >
                         {{vari[0].REVISION_REQUIRED}}
                     </label>
@@ -103,7 +103,7 @@
             <div class="col-md-3">
                 <div style="margin-top:14px">
                     <label>
-                        <input type="checkbox" [disabled]="readOnly" [(ngModel)]="domain.record.prvntIfPriorCritIncmp" tipTrueFalseValue trueValue="T" falseValue="F" (ngModelChange)="codeMaintenanceFormViewComponent.valueChanged()" 
+                        <input type="checkbox" [disabled]="readOnly" [(ngModel)]="domain.record.prvntIfPriorCritIncmp" tipTrueFalseValue trueValue="T" falseValue="F" (ngModelChange)="dataChanged()" 
                         name="prvntIfPriorCritIncmp" (focus)="helpModalListener(vari[0].PREVENT_PROCESSING_PRIOR_CRIT_CODE_INCOMP, 'Prevent_Processing_if_Prior_Ops', 'c1f4020a14cb2c9fcbe76759bef0ccccd739b8dc183039b72576cafa9755e33d:11')" >
                         {{vari[0].PREVENT_PROCESSING_PRIOR_CRIT_CODE_INCOMP}}
                     </label>
@@ -112,7 +112,7 @@
             <div class="col-md-3">
                 <div style="margin-top:14px">
                     <label>
-                        <input type="checkbox" [disabled]="readOnly" [(ngModel)]="domain.record.configurationReportable" tipTrueFalseValue trueValue="T" falseValue="F" (ngModelChange)="codeMaintenanceFormViewComponent.valueChanged()" 
+                        <input type="checkbox" [disabled]="readOnly" [(ngModel)]="domain.record.configurationReportable" tipTrueFalseValue trueValue="T" falseValue="F" (ngModelChange)="dataChanged()" 
                         name="configurationReportable" (focus)="helpModalListener(vari[0].CONFIGURATION_REPORTABLE, 'Configuration_Reportable', 'c1f4020a14cb2c9fcbe76759bef0ccccd739b8dc183039b72576cafa9755e33d:12')" />
                         {{vari[0].CONFIGURATION_REPORTABLE}}
                     </label>
@@ -127,7 +127,7 @@
                         <div class="col-md-6 col-sm-6 col-xs-12">
                             <div>
                                 <label>
-                                    <input type="checkbox" [disabled]="readOnly" [(ngModel)]="domain.record.firstarticle" tipTrueFalseValue trueValue="T" falseValue="F" (ngModelChange)="codeMaintenanceFormViewComponent.valueChanged()" 
+                                    <input type="checkbox" [disabled]="readOnly" [(ngModel)]="domain.record.firstarticle" tipTrueFalseValue trueValue="T" falseValue="F" (ngModelChange)="dataChanged()" 
                                     name="firstarticle" (focus)="helpModalListener(vari[0].FIRST_ARTICLE, 'First_Article', 'c1f4020a14cb2c9fcbe76759bef0ccccd739b8dc183039b72576cafa9755e33d:13')" >
                                     {{vari[0].FIRST_ARTICLE}}</label>
                             </div>
@@ -135,7 +135,7 @@
                         <div class="col-md-6 col-sm-6 col-xs-12">
                             <div>
                                 <label>
-                                    <input type="checkbox" [disabled]="readOnly" [(ngModel)]="domain.record.lotByLot" tipTrueFalseValue trueValue="T" falseValue="F" (ngModelChange)="codeMaintenanceFormViewComponent.valueChanged()" 
+                                    <input type="checkbox" [disabled]="readOnly" [(ngModel)]="domain.record.lotByLot" tipTrueFalseValue trueValue="T" falseValue="F" (ngModelChange)="dataChanged()" 
                                     name="lotByLot" (focus)="helpModalListener(vari[0].STANDARD_LOT, 'Standard_Lot', 'c1f4020a14cb2c9fcbe76759bef0ccccd739b8dc183039b72576cafa9755e33d:14')" >
                                     {{vari[0].STANDARD_LOT}}
                                 </label>
@@ -146,7 +146,7 @@
                         <div class="col-md-6 col-sm-6 col-xs-12">
                             <div>
                                 <label>
-                                    <input type="checkbox" [disabled]="readOnly" [(ngModel)]="domain.record.rework" tipTrueFalseValue trueValue="T" falseValue="F" (ngModelChange)="codeMaintenanceFormViewComponent.valueChanged()" 
+                                    <input type="checkbox" [disabled]="readOnly" [(ngModel)]="domain.record.rework" tipTrueFalseValue trueValue="T" falseValue="F" (ngModelChange)="dataChanged()" 
                                     name="rework" (focus)="helpModalListener(vari[0].REWORK, 'Rework', 'c1f4020a14cb2c9fcbe76759bef0ccccd739b8dc183039b72576cafa9755e33d:15')" >
                                     {{vari[0].REWORK}}
                                 </label>
@@ -155,7 +155,7 @@
                         <div class="col-md-6 col-sm-6 col-xs-12">
                             <div>
                                 <label>
-                                    <input type="checkbox" [disabled]="readOnly" [(ngModel)]="domain.record.engineering" tipTrueFalseValue trueValue="T" falseValue="F" (ngModelChange)="codeMaintenanceFormViewComponent.valueChanged()" 
+                                    <input type="checkbox" [disabled]="readOnly" [(ngModel)]="domain.record.engineering" tipTrueFalseValue trueValue="T" falseValue="F" (ngModelChange)="dataChanged()" 
                                     name="engineering" (focus)="helpModalListener(vari[0].ENGINEERING, 'Engineering', 'c1f4020a14cb2c9fcbe76759bef0ccccd739b8dc183039b72576cafa9755e33d:16')" >
                                     {{vari[0].ENGINEERING}}
                                 </label>
@@ -211,14 +211,14 @@
                         <div class="col-md-6 col-sm-6 col-xs-12">
                             <label>{{vari[0].QUANTITY_OR_PERCENTAGE }}</label>
                             <input type="number" validateNumber max="9999999999" min="0" [(ngModel)]="domain.record.percentQty" name="percentQty"
-                            [disabled]="readOnly || percentQtyDisable" (ngModelChange)="codeMaintenanceFormViewComponent.valueChanged()" class="form-control" ngClass="{'required-field': drawRedBorder}"
+                            [disabled]="readOnly || percentQtyDisable" (ngModelChange)="dataChanged()" class="form-control" ngClass="{'required-field': drawRedBorder}"
                             (focus)="helpModalListener(vari[0].QUANTITY_OR_PERCENTAGE, 'Quantity_Percent', 'c1f4020a14cb2c9fcbe76759bef0ccccd739b8dc183039b72576cafa9755e33d:20')"/>                
                         </div>
                     </div>
                     <div class="row margin-btn-rows">
                         <div class="col-md-6 col-sm-6 col-xs-12">
                             <label>{{vari[0].AQL }}</label>
-                            <select [(ngModel)]="domain.record.aql" (ngModelChange)="codeMaintenanceFormViewComponent.valueChanged()" class="form-control" name="aql" ngClass="{'required-field': element.drawRedBorder}"
+                            <select [(ngModel)]="domain.record.aql" (ngModelChange)="dataChanged()" class="form-control" name="aql" ngClass="{'required-field': element.drawRedBorder}"
                                 [disabled]="readOnly || aqlDisable" (focus)="helpModalListener(vari[0].AQL, 'AQL', 'c1f4020a14cb2c9fcbe76759bef0ccccd739b8dc183039b72576cafa9755e33d:21')" >
                                 <option *ngFor="let aqlRecord of aqlArrayList" name="aqlSelect" [value]="aqlRecord.aql">{{ aqlRecord.aql }}</option>
                             </select>
@@ -228,7 +228,7 @@
                             <span *ngIf="isRequired" class="required">*</span>
                             <div class="row no-gutters">
                                 <div class="col-xs-12 col-sm-12 col-lg-12 col-md-12">
-                                    <select [(ngModel)]="domain.record.inspectionLevel" (ngModelChange)="codeMaintenanceFormViewComponent.valueChanged()" class="form-control" ngClass="{'required-field': element.drawRedBorder}" name="inspectionLevel"
+                                    <select [(ngModel)]="domain.record.inspectionLevel" (ngModelChange)="dataChanged()" class="form-control" ngClass="{'required-field': element.drawRedBorder}" name="inspectionLevel"
                                         [disabled]="readOnly || inspectionLevelDisable" (focus)="helpModalListener(vari[0].INSPECTION_LEVEL, 'Inspection_Level', 'c1f4020a14cb2c9fcbe76759bef0ccccd739b8dc183039b72576cafa9755e33d:22')" >
                                         <option *ngFor="let inspectionLevel of levelElementArrayList" name="inspectionLevelSelect" [value]="inspectionLevel.value">{{ inspectionLevel.label }}</option>
                                     </select>
@@ -288,7 +288,7 @@
                             </div>
                             <div class="col-sm-6">
                                 <label class="wrap-lablel">{{ vari[0].TEST_NAME }}</label>
-                                <input type="text" [(ngModel)]="domain.record.machineDataTestName" [disabled]="readOnly || domain.record.machineCapable != 'T'" (ngModelChange)="codeMaintenanceFormViewComponent.valueChanged()" capitalize="true" class="form-control"
+                                <input type="text" [(ngModel)]="domain.record.machineDataTestName" [disabled]="readOnly || domain.record.machineCapable != 'T'" (ngModelChange)="dataChanged()" capitalize="true" class="form-control"
                                 name="machineDataTestName" (focus)="helpModalListener(vari[0].TEST_NAME, 'TEST_NAME', 'c1f4020a14cb2c9fcbe76759bef0ccccd739b8dc183039b72576cafa9755e33d:29')"/>
                             </div>
                         </div>
@@ -296,21 +296,21 @@
                         <div class="tipitem margin-betn-divs">
                             <div class="col-sm-4" >
                                 <label class="fixed-length">
-                                    <input type="radio" [disabled]="domain.record.machineCapable != 'T' || readOnly " [(ngModel)]="domain.record.machineDataRetrievalMethod" value="S" (ngModelChange)="codeMaintenanceFormViewComponent.valueChanged()"
+                                    <input type="radio" [disabled]="domain.record.machineCapable != 'T' || readOnly " [(ngModel)]="domain.record.machineDataRetrievalMethod" value="S" (ngModelChange)="dataChanged()"
                                     (focus)="helpModalListener(vari[0].STATIC, 'STATIC', 'c1f4020a14cb2c9fcbe76759bef0ccccd739b8dc183039b72576cafa9755e33d:30')" name="machineDataRetrievalMethodS">
                                     {{ vari[0].STATIC }}
                                 </label>                
                             </div>
                             <div class="col-sm-4" >
                                 <label class="fixed-length">
-                                    <input type="radio" [disabled]="domain.record.machineCapable != 'T' || readOnly" [(ngModel)]="domain.record.machineDataRetrievalMethod" value="P" (ngModelChange)="codeMaintenanceFormViewComponent.valueChanged()"
+                                    <input type="radio" [disabled]="domain.record.machineCapable != 'T' || readOnly" [(ngModel)]="domain.record.machineDataRetrievalMethod" value="P" (ngModelChange)="dataChanged()"
                                     (focus)="helpModalListener(vari[0].POLLING, 'POLLING', 'c1f4020a14cb2c9fcbe76759bef0ccccd739b8dc183039b72576cafa9755e33d:31')" name="machineDataRetrievalMethodP">
                                     {{ vari[0].POLLING }}
                                 </label>                
                             </div>
                             <div class="col-sm-4" >
                                 <label class="fixed-length">
-                                    <input type="radio" [disabled]="domain.record.machineCapable != 'T' || readOnly" [(ngModel)]="domain.record.machineDataRetrievalMethod" value="A" (ngModelChange)="codeMaintenanceFormViewComponent.valueChanged()"
+                                    <input type="radio" [disabled]="domain.record.machineCapable != 'T' || readOnly" [(ngModel)]="domain.record.machineDataRetrievalMethod" value="A" (ngModelChange)="dataChanged()"
                                     (focus)="helpModalListener(vari[0].AUTO_ACCEPT, 'AUTO_ACCEPT', 'c1f4020a14cb2c9fcbe76759bef0ccccd739b8dc183039b72576cafa9755e33d:32')" name="machineDataRetrievalMethodA">
                                     {{ vari[0].AUTO_ACCEPT }}
                                 </label>                
@@ -318,7 +318,7 @@
                         </div>
                         <div>
                             <label class="wrap-lablel">{{ vari[0].DEVICE_ID }}</label>
-                            <input type="text" [(ngModel)]="domain.record.machineDataDeviceId" name="machineDataDeviceId" [disabled]="readOnly ||domain.record.machineCapable != 'T'" (ngModelChange)="codeMaintenanceFormViewComponent.valueChanged()" class="form-control"
+                            <input type="text" [(ngModel)]="domain.record.machineDataDeviceId" name="machineDataDeviceId" [disabled]="readOnly ||domain.record.machineCapable != 'T'" (ngModelChange)="dataChanged()" class="form-control"
                             maxlength="40" (focus)="helpModalListener(vari[0].DEVICE_ID, 'DEVICE_ID', 'c1f4020a14cb2c9fcbe76759bef0ccccd739b8dc183039b72576cafa9755e33d:33')"/>
                         </div>
                     </div>
@@ -344,13 +344,13 @@
                     <div class="row margin-btn-rows">
                         <div class="col-md-6 col-sm-6 col-xs-12">
                             <label class="fixed-length">
-                                <input type="radio" [disabled]="readOnly" [(ngModel)]="domain.record.preloadQtyType" value="1" name="preloadQtyType1" (ngModelChange)="codeMaintenanceFormViewComponent.valueChanged()"
+                                <input type="radio" [disabled]="readOnly" [(ngModel)]="domain.record.preloadQtyType" value="1" name="preloadQtyType1" (ngModelChange)="dataChanged()"
                                 (focus)="helpModalListener(vari[0].ONE_ROW_PER_CRITERIA, 'Preload_Data_Capture_Grid', 'c1f4020a14cb2c9fcbe76759bef0ccccd739b8dc183039b72576cafa9755e33d:35')" > {{ vari[0].ONE_ROW_PER_CRITERIA }}
                             </label>  
                         </div>
                         <div class="col-md-6 col-sm-6 col-xs-12"> 
                             <label class="fixed-length">
-                                <input type="radio" [disabled]="readOnly" [(ngModel)]="domain.record.preloadQtyType" value="M" name="preloadQtyTypeM" (ngModelChange)="codeMaintenanceFormViewComponent.valueChanged()"
+                                <input type="radio" [disabled]="readOnly" [(ngModel)]="domain.record.preloadQtyType" value="M" name="preloadQtyTypeM" (ngModelChange)="dataChanged()"
                                 (focus)="helpModalListener(vari[0].MINIMUM_SMAPLE_QUANTITY, 'Preload_Data_Capture_Grid', 'c1f4020a14cb2c9fcbe76759bef0ccccd739b8dc183039b72576cafa9755e33d:36')"> {{ vari[0].MINIMUM_SMAPLE_QUANTITY }}
                             </label>                     
                         </div>
@@ -358,13 +358,13 @@
                     <div class="row margin-btn-rows">
                         <div class="col-md-6 col-sm-6 col-xs-12">
                             <label class="fixed-length">
-                                <input type="radio" [disabled]="readOnly" [(ngModel)]="domain.record.preloadQtyType" value="S" name="preloadQtyTypeS" (ngModelChange)="codeMaintenanceFormViewComponent.valueChanged()"
+                                <input type="radio" [disabled]="readOnly" [(ngModel)]="domain.record.preloadQtyType" value="S" name="preloadQtyTypeS" (ngModelChange)="dataChanged()"
                                 (focus)="helpModalListener(vari[0].SPECIFIC_NUMBER_OF_ROWS_PER_PIECE, 'Preload_Data_Capture_Grid', 'c1f4020a14cb2c9fcbe76759bef0ccccd739b8dc183039b72576cafa9755e33d:37')" > {{ vari[0].SPECIFIC_NUMBER_OF_ROWS_PER_PIECE }}
                             </label> 
                         </div>
                         <div class="col-md-6 col-sm-6 col-xs-12">
                             <input type="number" validateNumber max="9999999999" min="1" step="1" id="numberRowsPerPiece" [disabled]="readOnly || domain.record.preloadQtyType != 'S'" [(ngModel)]="domain.record.numberRowsPerPiece" 
-                            (ngModelChange)="codeMaintenanceFormViewComponent.valueChanged()" class="form-control" ngClass="{'required-field': drawRedBorder}" name="numberRowsPerPiece" autocomplete="off"/>
+                            (ngModelChange)="dataChanged()" class="form-control" ngClass="{'required-field': drawRedBorder}" name="numberRowsPerPiece" autocomplete="off"/>
                         </div>
                     </div>          
                 </div>
@@ -381,7 +381,7 @@
                             <div class="col-sm-12" >
                                 <label class="fixed-length">{{vari[0].MINIMUM_NUMBER_OF_TOOL_REQUIRED }}</label>
                                 <input type="number" validateNumber max="9999999999" min="0" [(ngModel)]="domain.record.minimumNumberToolsRequired" [disabled]="readOnly || isToolNumberDisable" class="form-control" 
-                                (ngModelChange)="codeMaintenanceFormViewComponent.valueChanged()" ngClass="{'required-field': drawRedBorder}" name="minimumNumberToolsRequired"
+                                (ngModelChange)="dataChanged()" ngClass="{'required-field': drawRedBorder}" name="minimumNumberToolsRequired"
                                 (focus)="helpModalListener(vari[0].MINIMUM_NUMBER_OF_TOOL_REQUIRED, 'Tool_Usage_Control_GB', 'c1f4020a14cb2c9fcbe76759bef0ccccd739b8dc183039b72576cafa9755e33d:40')" />                     
                             </div>
                         </div>
@@ -531,14 +531,14 @@
                             <label>{{vari[0].MINIMUM }}</label>
                             <input type="number" validateNumber max="9999999.999999" min="-9999999.999999" step="stepValue"
                             [disabled]="readOnly ||specMinDisable || toleranceControlDisable" (blur)="calculateToleranceFieldValues()" [(ngModel)]="domain.record.specMin"
-                            class="form-control" ngClass="{'required-field': drawRedBorder}" name="specMin" autocomplete="off" (ngModelChange)="codeMaintenanceFormViewComponent.valueChanged()"
+                            class="form-control" ngClass="{'required-field': drawRedBorder}" name="specMin" autocomplete="off" (ngModelChange)="dataChanged()"
                             (focus)="helpModalListener(vari[0].MINIMUM, 'Minimum_Measurement', 'c1f4020a14cb2c9fcbe76759bef0ccccd739b8dc183039b72576cafa9755e33d:51')"/>                      
                         </div>
                         <div class="col-md-6 col-sm-6 col-xs-12">
                             <label>{{vari[0].NEGATIVE_TOLERANCE }}</label>
                             <input type="number" validateNumber max="9999999.999999" min="-9999999.999999" step="stepValue"
                             [disabled]="readOnly || negativeToleranceDisable || toleranceControlDisable" (blur)="calculateToleranceFieldValues()" [(ngModel)]="domain.record.negativeTolerance" 
-                            class="form-control" ngClass="{'required-field': drawRedBorder}" name="negativeTolerance" autocomplete="off" (ngModelChange)="codeMaintenanceFormViewComponent.valueChanged()"
+                            class="form-control" ngClass="{'required-field': drawRedBorder}" name="negativeTolerance" autocomplete="off" (ngModelChange)="dataChanged()"
                             (focus)="helpModalListener(vari[0].NEGATIVE_TOLERANCE, 'Tolerance', 'c1f4020a14cb2c9fcbe76759bef0ccccd739b8dc183039b72576cafa9755e33d:52')" />                      
                         </div>
                     </div>    
@@ -547,14 +547,14 @@
                             <label>{{vari[0].TARGET }}</label>
                             <input type="number" validateNumber max="9999999.999999" min="-9999999.999999" step="stepValue"
                             [disabled]="readOnly ||targetDisable || toleranceControlDisable" (blur)="calculateToleranceFieldValues()"  [(ngModel)]="domain.record.target"
-                            class="form-control" ngClass="{'required-field': drawRedBorder}" name="target" autocomplete="off" (ngModelChange)="codeMaintenanceFormViewComponent.valueChanged()"
+                            class="form-control" ngClass="{'required-field': drawRedBorder}" name="target" autocomplete="off" (ngModelChange)="dataChanged()"
                             (focus)="helpModalListener(vari[0].TARGET, 'Target', 'c1f4020a14cb2c9fcbe76759bef0ccccd739b8dc183039b72576cafa9755e33d:53')" />                      
                         </div>
                         <div class="col-md-6 col-sm-6 col-xs-12">
                             <label>{{vari[0].BILETERAL_TOLERANCE }}</label>
                             <input type="number" validateNumber max="9999999.999999" min="-9999999.999999" step="stepValue" 
                             oninput = "makeValidFloatingPointData(this,7,6)" [disabled]="readOnly ||bilateralToleranceDisable || toleranceControlDisable" (blur)="calculateToleranceFieldValues()"
-                            [(ngModel)]="domain.record.bilateralTolerance" class="form-control" ngClass="{'required-field': drawRedBorder}" name="bilateralTolerance" autocomplete="off" (ngModelChange)="codeMaintenanceFormViewComponent.valueChanged()"
+                            [(ngModel)]="domain.record.bilateralTolerance" class="form-control" ngClass="{'required-field': drawRedBorder}" name="bilateralTolerance" autocomplete="off" (ngModelChange)="dataChanged()"
                             (focus)="helpModalListener(vari[0].BILETERAL_TOLERANCE, 'Tolerance', 'c1f4020a14cb2c9fcbe76759bef0ccccd739b8dc183039b72576cafa9755e33d:54')" />                      
                         </div>
                     </div>      
@@ -563,14 +563,14 @@
                             <label>{{vari[0].MAXIMUM }}</label>
                             <input type="number" validateNumber max="9999999.999999" min="-9999999.999999" step="stepValue"
                             [disabled]="readOnly ||specMaxDisable || toleranceControlDisable" (blur)="calculateToleranceFieldValues()"
-                            [(ngModel)]="domain.record.specMax" class="form-control" ngClass="{'required-field': drawRedBorder}" name="specMax" autocomplete="off" (ngModelChange)="codeMaintenanceFormViewComponent.valueChanged()"
+                            [(ngModel)]="domain.record.specMax" class="form-control" ngClass="{'required-field': drawRedBorder}" name="specMax" autocomplete="off" (ngModelChange)="dataChanged()"
                             (focus)="helpModalListener(vari[0].MAXIMUM, 'Maximum_Measurement', 'c1f4020a14cb2c9fcbe76759bef0ccccd739b8dc183039b72576cafa9755e33d:55')" />                      
                         </div>
                         <div class="col-md-6 col-sm-6 col-xs-12">
                             <label>{{vari[0].POSITIVE_TOLERANCE }}</label>
                             <input type="number" validateNumber max="9999999.999999" min="-9999999.999999" step="stepValue"
                             [disabled]="readOnly ||positiveToleranceDisable || toleranceControlDisable" (blur)="calculateToleranceFieldValues()"
-                            [(ngModel)]="domain.record.positiveTolerance" class="form-control" ngClass="{'required-field': drawRedBorder}" name="positiveTolerance" autocomplete="off" (ngModelChange)="codeMaintenanceFormViewComponent.valueChanged()"
+                            [(ngModel)]="domain.record.positiveTolerance" class="form-control" ngClass="{'required-field': drawRedBorder}" name="positiveTolerance" autocomplete="off" (ngModelChange)="dataChanged()"
                             (focus)="helpModalListener(vari[0].POSITIVE_TOLERANCE, 'Tolerance', 'c1f4020a14cb2c9fcbe76759bef0ccccd739b8dc183039b72576cafa9755e33d:56')"/>                      
                         </div>
                     </div>   
@@ -579,13 +579,13 @@
                             <label>
                                 <input type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F"
                                     [disabled]="readOnly || domain.record.toleranceType != 'A'"
-                                    [(ngModel)]="domain.record.validateAlphanumVal" name="validateAlphanumVal" autocomplete="off" (ngModelChange)="codeMaintenanceFormViewComponent.valueChanged()"/>{{vari[0].VALIDATE_ALPHA_NUMERIC}}
+                                    [(ngModel)]="domain.record.validateAlphanumVal" name="validateAlphanumVal" autocomplete="off" (ngModelChange)="dataChanged()"/>{{vari[0].VALIDATE_ALPHA_NUMERIC}}
                             </label>
                         </div>
                         <div class="col-md-6 col-sm-6 col-xs-12">
                             <label>{{vari[0].ALPHA_NUMERIC_TARGET }}</label>
                             <input type="text" maxlength="50" [disabled]="readOnly || domain.record.toleranceType != 'A' || domain.record.validateAlphanumVal != 'T'"
-                                [(ngModel)]="domain.record.alphaNumericTarget" class="form-control" name="alphaNumericTarget" autocomplete="off" (ngModelChange)="codeMaintenanceFormViewComponent.valueChanged()"/>                      
+                                [(ngModel)]="domain.record.alphaNumericTarget" class="form-control" name="alphaNumericTarget" autocomplete="off" (ngModelChange)="dataChanged()"/>                      
                         </div>
                     </div>  
                     <div class="row margin-btn-rows">
@@ -621,14 +621,14 @@
                             <div class="row margin-btn-rows">
                                 <div class="col-sm-6">
                                     <label>{{vari[0].GD_AND_T }}</label>
-                                    <select [(ngModel)]="domain.record.gdtPrimary" (ngModelChange)="codeMaintenanceFormViewComponent.valueChanged()" class="form-control" name="gdtPrimary" ngClass="{'required-field': element.drawRedBorder}" style="font-family: verisurfgdt;"
+                                    <select [(ngModel)]="domain.record.gdtPrimary" (ngModelChange)="dataChanged()" class="form-control" name="gdtPrimary" ngClass="{'required-field': element.drawRedBorder}" style="font-family: verisurfgdt;"
                                         [disabled]="readOnly || toleranceControlDisable" (focus)="helpModalListener(vari[0].GD_AND_T, 'GD_AND_T', 'c1f4020a14cb2c9fcbe76759bef0ccccd739b8dc183039b72576cafa9755e33d:57')" >
                                         <option *ngFor="let gd_t of gdtPrimaryList" name="gdtPrimarySelect" [value]="gd_t">{{ gd_t }}</option>
                                     </select>
                                 </div>
                                 <div class="col-sm-6">
                                     <label>{{vari[0].DESCRIPTION }}</label>
-                                    <input type="text" [(ngModel)]="domain.record.gdtDescription" (ngModelChange)="codeMaintenanceFormViewComponent.valueChanged()" style="font-family: verisurfgdt;"
+                                    <input type="text" [(ngModel)]="domain.record.gdtDescription" (ngModelChange)="dataChanged()" style="font-family: verisurfgdt;"
                                     maxlength="30" [disabled]="readOnly || toleranceControlDisable" class="form-control" ngClass="{'required-field': drawRedBorder}" name="gdtDescription"
                                     autocomplete="off" (focus)="helpModalListener(vari[0].DESCRIPTION, 'Description', 'c1f4020a14cb2c9fcbe76759bef0ccccd739b8dc183039b72576cafa9755e33d:58')" /> 
                                 </div>
@@ -636,7 +636,7 @@
                             <div class="row margin-btn-rows">
                                 <div class="col-sm-6">
                                     <label>{{vari[0].UNIT_OF_MEASURE }}</label>
-                                    <input type="text" [disabled]="readOnly || toleranceControlDisable" [(ngModel)]="domain.record.units2" (ngModelChange)="codeMaintenanceFormViewComponent.valueChanged()"
+                                    <input type="text" [disabled]="readOnly || toleranceControlDisable" [(ngModel)]="domain.record.units2" (ngModelChange)="dataChanged()"
                                     maxlength="2" class="form-control" ngClass="{'required-field': drawRedBorder}" name="units2" autocomplete="off"
                                     (focus)="helpModalListener(vari[0].UNIT_OF_MEASURE, 'Unit_of_Measure', 'c1f4020a14cb2c9fcbe76759bef0ccccd739b8dc183039b72576cafa9755e33d:59')"/> 
                                 </div>
@@ -706,7 +706,7 @@
                     <div class="row margin-btn-rows">
                         <div class="col-sm-6">
                             <label>{{vari[0].FREQUENCY_TYPE }}</label>
-                            <select [(ngModel)]="domain.record.frequencyType" class="form-control" (ngModelChange)="codeMaintenanceFormViewComponent.valueChanged()" name="frequencyType"
+                            <select [(ngModel)]="domain.record.frequencyType" class="form-control" (ngModelChange)="dataChanged()" name="frequencyType"
                                 [disabled]="readOnly || frequencyTypeDisable" (focus)="helpModalListener(vari[0].FREQUENCY_TYPE, 'Frequency_Type', 'c1f4020a14cb2c9fcbe76759bef0ccccd739b8dc183039b72576cafa9755e33d:66')" >
                                 <option *ngFor="let frequency of frequencyTypeList" name="frequencyTypeSelect" [value]="frequency">{{ frequency }}</option>
                             </select>              
@@ -719,7 +719,7 @@
                         </div>
                         <div class="col-sm-6">
                             <label>{{vari[0].PEICES_AND_LOTS }}</label>
-                            <select [(ngModel)]="domain.record.quantityType" class="form-control" (ngModelChange)="codeMaintenanceFormViewComponent.valueChanged()" name="quantityType"
+                            <select [(ngModel)]="domain.record.quantityType" class="form-control" (ngModelChange)="dataChanged()" name="quantityType"
                                 [disabled]="readOnly || quantityTypeDisable" (focus)="helpModalListener(vari[0].PEICES_AND_LOTS, 'Pieces_Lots', 'c1f4020a14cb2c9fcbe76759bef0ccccd739b8dc183039b72576cafa9755e33d:68')" >
                                 <option *ngFor="let qtyType of qtyTypeList" name="quantityTypeSelect" [value]="qtyType">{{ qtyType }}</option>
                             </select>               
@@ -732,7 +732,7 @@
                         <div class="col-sm-6">
                             <label>{{vari[0].DATE_EXPIRES }}</label>
                             <input type="date" [(ngModel)]="domain.record.dateExpires" [disabled]="readOnly || dateExpiresDisable" class="form-control" ngClass="{'required-field': drawRedBorder}" name="dateExpires"
-                            (ngModelChange)="codeMaintenanceFormViewComponent.valueChanged()" (focus)="helpModalListener(vari[0].DATE_EXPIRES, 'Date_Expires', 'c1f4020a14cb2c9fcbe76759bef0ccccd739b8dc183039b72576cafa9755e33d:70')"/>                
+                            (ngModelChange)="dataChanged()" (focus)="helpModalListener(vari[0].DATE_EXPIRES, 'Date_Expires', 'c1f4020a14cb2c9fcbe76759bef0ccccd739b8dc183039b72576cafa9755e33d:70')"/>                
                         </div>
                     </div>       
                 </div>

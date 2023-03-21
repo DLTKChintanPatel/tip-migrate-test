@@ -11,7 +11,7 @@ import './nonconformance/ncAdministration/ncGeneral/programToNcrApprovalRelation
 import './nonconformance/ncAdministration/ncGeneral/projectToNcrApprovalRelation/projectToNcrApprovalRelation';
 // import './nonconformance/ncAdministration/ncGeneral/dayOfWeek/dayOfWeek';
 //import './serializedTestInspection/snGeneral/traceableElementTransactions/traceableElementTransactions';
-import testInspection  from './serializedTestInspection/TestInspect/testInspect';
+// import testInspection  from './serializedTestInspection/TestInspect/testInspect';
 import './serializedTestInspection/snGeneral/traceElementStatus/traceElementStatus';
 import './serializedTestInspection/snGeneral/serialNumAssignments/serialNumAssignments';
 import './serializedTestInspection/snProcess/viewDpmResults/viewDpmResults';
@@ -34,11 +34,11 @@ import './auditAdministration/auditAdministration';
 import './sourceInspection/sourceInspection';
 //import './processMonthlyResults/processMonthlyResults';
 import './supplierMaster/supplierMaster';
-import './shopFloorExecution/shopFloorExecution';
+// import './shopFloorExecution/shopFloorExecution';
 import './supplierManagement/supplierManagement';
 import './dashboard/dataManager/dataManager';
 import './dashboard/chartWizard/chartWizard';
-import './fai/fai';
+// import './fai/fai';
 import './snTestInspectionTracebleConfigMaintenance/snTestInspTcMaintenance';
 import './documentViewer/documentViewer';
 import './traceableConfiguration/traceableConfiguration';
@@ -49,7 +49,7 @@ import './masterData/masterData';
 //import './partGroupToCommonRelation/partGroupToCommonRelation';
 // import './ipCommodityToCommonRelation1/ipCommodityToCommonRelation';
 //import './processToCommonRelation/processToCommonRelation';
-import serialAssign from './serialAssign/serialAssign';
+// import serialAssign from './serialAssign/serialAssign';
 import './codeMaintenance/dataSegment/dataSegment';
 // import './codeMaintenance/approvalGroup/approvalGroup';
 import './workInstruction/workInstruction';
@@ -81,7 +81,7 @@ import './ipInspectAdministration/ipMaintenance/ipMaintenance';
 import './ipInspectAdministration/ipMain/ipMain';
 import './statisticalProcessControl/statisticalProcessControl';
 //import './codeMaintenance/assetStatus/assetStatus';
-import './codeMaintenance/defaultCalibration/defaultCalibration';
+// import './codeMaintenance/defaultCalibration/defaultCalibration';
 //import './codeMaintenance/assetInventory/assetInventory';
 //import './codeMaintenance/assetRepair/assetRepair';
 //import './codeMaintenance/gtPMSchedule/gtPMSchedule';
@@ -115,10 +115,10 @@ import './codeMaintenance/gtInTransaction/gtInTransaction';
 // import './complaintHandling/chAdministration/chModuleSetup/chLetterType/chLetterType';
 // import chEscalation from './complaintHandling/chAdministration/chGeneral/chEscalation/chEscalation';
 // import './complaintHandling/chAdministration/chReports/chReports';
-import './codeMaintenance/dmHeaderPage/dmHeaderPage';
+//import './codeMaintenance/dmHeaderPage/dmHeaderPage';
 import './gtProcess/gtProcess';
 // import './workOrderTraveller/workOrderTraveller';
-import './configurationInterface/configurationInterface';
+// import './configurationInterface1/configurationInterface';
 //import approvalGroup from './codeMaintenance/approvalGroup/approvalGroup';
 //import recordToolUsage from './gageAndTool/process/transactions/recordToolUsage/recordToolUsage';
 //import issuedToUpdate from './gageAndTool/process/transactions/issuedToUpdate/issuedToUpdate';
@@ -160,8 +160,9 @@ import logEvents from './logEvents/logEvents';
 // import './dataSegmentExport/dataSegmentExport';
 
 import dmViewer from './unAuthorized/dmViewer/dmViewer';
-import ipLotCertificationLetter from './ipInspect/ipReport/ipLotCertificationLetter/ipLotCertificationLetter';
+//import ipLotCertificationLetter from './ipInspect/ipReport/ipLotCertificationLetter/ipLotCertificationLetter';
 import stepOrderFindFormModule from './common/stepOrderFindForm/stepOrderFindForm';
+import { NotificationService } from './../common/notification/notification.svc';
 
 export default angular.module('app.components', [
     // 'app.complainthandling',
@@ -190,11 +191,11 @@ export default angular.module('app.components', [
     'ui.bootstrap',
     'dataManager',
     'chartWizard',
-    'app.shopfloorexecution',
+    // 'app.shopfloorexecution',
     'app.sfedashboard',
     stepOrderFindFormModule.name, // added to ignore stepOrderFindFormModule not found in ipInspect
-    'app.fai',
-    serialAssign.name,
+    // 'app.fai',
+    // serialAssign.name,
     'app.documentviewer',
     // 'app.ipcommoncriteria',
     'app.masterdata',
@@ -253,7 +254,7 @@ export default angular.module('app.components', [
     // 'app.gtpmhistory',
     //'app.gtassetscurrentlyinuse',
     // 'app.gtassethistory',
-    'app.defaultcalibration',
+    // 'app.defaultcalibration',
     // 'app.gttype',
     // 'app.documentmanagement',
     'app.gtmaster',
@@ -271,11 +272,11 @@ export default angular.module('app.components', [
     // 'app.tmskilllevel',
     'app.tmpersonneltoskillrelation',
     // chEscalation.name,
-    'app.dmheaderpage',
+    //'app.dmheaderpage',
     'app.gtprocess',
     // 'workordertraveller',
     // 'app.massdocreassignment',
-    'app.configurationInterface',
+    // 'app.configurationInterface',
     // tcSessionVariables.name,
     'app.viewdpmresults',
     'app.snparams',
@@ -300,7 +301,7 @@ export default angular.module('app.components', [
     // "app.ipfai",
     // "app.firstpassyield",
     "app.rifai",
-    testInspection.name,
+    // testInspection.name,
     // 'app.advproductquality',
     // apqNotificationTemplate.name,
     // apqType.name,
@@ -325,6 +326,7 @@ export default angular.module('app.components', [
     //cmReports.name,
     //consumableTransaction.name,
     //reorderPoint.name,
-    ipLotCertificationLetter.name,
+    //ipLotCertificationLetter.name,
 ])
-    .controller('ComponentController', ComponentController);
+    .controller('ComponentController', ComponentController)
+    .factory('notificationService', NotificationService.factory);

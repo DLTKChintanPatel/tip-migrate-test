@@ -24,7 +24,7 @@ class SfeOperationNotesController extends ShopFloorExecutionController {
             "viewingDoc":          false
         };
 
-        this.tabSaved = true;
+        this.domain.tabSaved = true;
 
         this.activate();
 
@@ -67,7 +67,7 @@ class SfeOperationNotesController extends ShopFloorExecutionController {
         // if(this.domain.getSfeOperationNotesData() != null){
         //    this.operationNotes = this.domain.getSfeOperationNotesData();
         // }else{
-        this.tabSaved = true;
+        this.domain.tabSaved = true;
         this.getOperationNotesData();
         // };
     }
@@ -107,7 +107,7 @@ class SfeOperationNotesController extends ShopFloorExecutionController {
                 } else {
                     this.domain.operationNotes = data;
                     this.domain.setSfeOperationNotesData( data );
-                    this.tabSaved = true;
+                    this.domain.tabSaved = true;
                 }
             } );
     }
@@ -120,7 +120,7 @@ class SfeOperationNotesController extends ShopFloorExecutionController {
                 case "stateChange":
                     super.cleanup();
                     $log.info( "goingtostate=", super.getGoingToState() );
-                    if ( !this.tabSaved ) {
+                    if ( !this.domain.tabSaved ) {
                         this.warningMessage = this.vari[0].OPERATION_NOTES_MODIFIED;
                         angular.element( "#warningModalOperationNotes" ).modal( "show" );
                         event.preventDefault();
@@ -137,7 +137,7 @@ class SfeOperationNotesController extends ShopFloorExecutionController {
                 case "tip:logout":
                     $log.info( "unloadHandler" );
                     super.cleanup();
-                    if ( !this.tabSaved ) {
+                    if ( !this.domain.tabSaved ) {
                         this.warningMessage = this.vari[0].OPERATION_NOTES_MODIFIED;
                         angular.element( "#warningModalOperationNotes" ).modal( "show" );
                         event.preventDefault();

@@ -1,5 +1,5 @@
-import { DomainBase } from '../domain/domainBase.model';
-export interface CaTaskPlanTemplateLower extends DomainBase {
+import { BaseInterface } from './baseInterface.model';
+export interface CaTaskPlanTemplateLower extends BaseInterface {
     caTaskPlanTemplateLowPk?: number;
     templateLlsn?: number;
     businessUnit?: string;

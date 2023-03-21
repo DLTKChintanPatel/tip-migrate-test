@@ -2085,19 +2085,19 @@ export class CaCauseCorrectiveActionComponent extends CorrectiveActionCommonCont
     }
 
     openTaskPlanning () {
-        // let params = {
-        //     "currentLetter":  this.caLineItem.caLetter,
-        //     "fromState":      this.$state.current.name,
-        //     "screenReadOnly": !this.domain.userHasEditAccess || !this.domain.relatedCaTypeAllowsEdit || this.domain.lockedByOther
-        // };
+        let params = {
+            "currentLetter":  this.caLineItem.caLetter,
+            "fromState":      this.tipSharedService.stateInfoService.getCurrentState(),
+            "screenReadOnly": !this.domain.userHasEditAccess || !this.domain.relatedCaTypeAllowsEdit || this.domain.lockedByOther
+        };
 
-        // if (this.isEditingRecord()) {
-        //     this.saveData().then(() => {
-        //         this.$state.go('app.correctiveaction.cataskplan', params);
-        //     });
-        // } else {
-        //     this.$state.go('app.correctiveaction.cataskplan', params);
-        // }
+        if (this.isEditingRecord()) {
+            this.saveData().then(() => {
+                this.tipSharedService.uiRouter.stateService.go('app.correctiveaction.cataskplan', params);
+            });
+        } else {
+            this.tipSharedService.uiRouter.stateService.go('app.correctiveaction.cataskplan', params);
+        }
     }
 
 
