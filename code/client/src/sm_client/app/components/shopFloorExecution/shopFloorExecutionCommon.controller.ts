@@ -35,7 +35,7 @@ import { dateToFrmtDate, frmtDateToDate } from "../../utils/dateUtils";
 import { UpdateWorkOrderOperationStepsRequestDTO } from "../../common/dataservice/dto/updateWorkOrderOperationStepsRequestDTO.model";
 import { TipQaUiElementId } from "../tipBasicComponents/tip-qa-ui/tip-qa-ui.types";
 import { GetMaterialAllocationListRequestDTO } from "../../common/dataservice/dto/getMaterialAllocationListRequestDTO.model";
-import { GridComponent } from "../tipBasicComponents/grid/grid.component";
+import { findDataGridByContainerName, GridComponent } from "../tipBasicComponents/grid/grid.component";
 import { MaterialAllocationDTO } from "../../common/dataservice/dto/materialAllocationDTO.model";
 import { TipGridColumn, TipGridConfig } from '../tipBasicComponents/grid/grid.types';
 import { LoadLayoutRequestDTO } from "../../common/dataservice/dto/loadLayoutRequestDTO.model";
@@ -7196,6 +7196,8 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
                                     this.domain.timeLapseBatchSelectGridData = data.timeLapseBatchSelectList;
                                     this.setStatusTimeLapseBatchSelectList(data.timeLapseOperationDataList, data.timeLapseBatchSelectList);
                                     this.updateTimeLapseView(this.customDataCaptureInstView, this.customInstElementsDataFromDb, this.customElementData, groupManagementInfo);
+                                    element.dataGrid = findDataGridByContainerName(this.domain.sfeTimeLapseDataGridsOnShopData, 
+                                        this.sfeTimeLapseInfoGridContainer + element.elementId.toString());
                                     if (element.dataGrid) {
                                         this.sfeTimeLapseInfoGridHelper.set(element.elementId, new GridHelper(this.tipSharedService.dataService, 
                                             this.sfeTimeLapseInfoGridContainer + element.elementId.toString(), this.sfeTimeLapseInfoGridGenericName, 
@@ -7236,6 +7238,7 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
                     this.numOfCustomRows.set(element.id, this.currentCustomGrid.get(element.id).length);
                     this.customDataCalculationElements.push(element);
                     this.elementIdtoCustomElement.set(element.id, this.customDataCalculationElements.length - 1);
+                    element.dataGrid = findDataGridByContainerName(this.domain.customDatCalcDataGridsOnShopData, this.customDataCalcGridContainer + element.elementId.toString());
                     if (element.dataGrid) {
                         this.customDataCalcGridHelper.set(element.elementId, new GridHelper(this.tipSharedService.dataService, 
                             this.customDataCalcGridContainer + element.elementId.toString(), this.customDataCalcGridGenericName + element.elementId.toString(), 

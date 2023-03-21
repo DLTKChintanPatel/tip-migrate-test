@@ -537,10 +537,27 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
     @ViewChild(TipInfoDrilldownComponent) tipInfoDrilldownComponent: TipInfoDrilldownComponent;
     @ViewChild(TipRiTraceSelectComponent) tipRiTraceSelectComponent: TipRiTraceSelectComponent;
     @ViewChild(TipSfeClockComponent) tipSfeClockComponent: TipSfeClockComponent;
-    
-    @ViewChildren('customDataCalcGridOnShopData') customDatCalcDataGridsOnShopData!: QueryList<GridComponent>;
-    @ViewChildren('invItemNumberGridOnShopData') invItemNumberDataGridsOnShopData!: QueryList<GridComponent>;
-    @ViewChildren('sfeTimeLapseInfoGridOnShopData') sfeTimeLapseDataGridsOnShopData!: QueryList<GridComponent>;
+    customDatCalcDataGridsOnShopData: QueryList<GridComponent>;
+    @ViewChildren('customDataCalcGridOnShopData') set customDataCalcGridInit(elements: QueryList<GridComponent>) {
+        if(elements && elements.length > 0 ) {
+            this.customDatCalcDataGridsOnShopData = elements;
+            this.domain.customDatCalcDataGridsOnShopData = elements;
+        }
+    };
+    invItemNumberDataGridsOnShopData: QueryList<GridComponent>;
+    @ViewChildren('invItemNumberGridOnShopData') set invItemNumberDataGridInit(elements: QueryList<GridComponent>) {
+        if(elements && elements.length > 0) {
+            this.invItemNumberDataGridsOnShopData = elements;
+            this.domain.invItemNumberDataGridsOnShopData  = elements;
+        }
+    };
+    sfeTimeLapseDataGridsOnShopData: QueryList<GridComponent>;
+    @ViewChildren('sfeTimeLapseInfoGridOnShopData') set sfeTimeLapseDataGridInit(elements: QueryList<GridComponent>) {
+        if(elements && elements.length) {
+            this.sfeTimeLapseDataGridsOnShopData = elements;
+            this.domain.sfeTimeLapseDataGridsOnShopData = elements;
+        }
+    };
 
     @ViewChild(ItemMasterControlFindFormComponent) set itemMasterControlFindFormInit(element: ItemMasterControlFindFormComponent) {
         this.domain.itemMasterControlFindFormComponent.componentSetter(element);

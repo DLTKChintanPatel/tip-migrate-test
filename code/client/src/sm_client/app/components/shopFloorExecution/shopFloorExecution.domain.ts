@@ -1,4 +1,4 @@
-import { Injectable } from "@angular/core";
+import { Injectable, QueryList } from "@angular/core";
 import { EventQueueService } from "../../appEvent/event.queue.service";
 import { GRID_CONTAINERS_GENERIC_NAMES } from "../common/enums-angular";
 import { TipGridConfig } from "../tipBasicComponents/grid/grid.types";
@@ -378,6 +378,10 @@ export class ShopFloorExecutionDomain extends EventQueueService<DmDomainEvents,a
     opMapSource: DataSource;
     preventOpStepSelectionChangeDueToLinkedNCInProgress: boolean;
     serialNumbersClickOK: Function;
+
+    customDatCalcDataGridsOnShopData: QueryList<GridComponent>;
+    invItemNumberDataGridsOnShopData: QueryList<GridComponent>;
+    sfeTimeLapseDataGridsOnShopData: QueryList<GridComponent>;
 
     constructor() {
         super();
