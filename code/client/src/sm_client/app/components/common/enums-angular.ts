@@ -1427,6 +1427,10 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
   BUSINESS_UNIT_LIST_GRID_CONTAINER = "businessUnitSetupListGridContainer",
   BUSINESS_UNIT_LIST_GENERIC_NAME = "businessUnitSetupGenericName",
 
+  // DM module setup
+  DM_HEADER_PAGE_LIST_GRID_CONTAINER = "dmHeaderPageListGridContainer",
+  DM_HEADER_PAGE_LIST_GRID_GENERIC_NAME = "dmHeaderPageListGridGenericName"
+
 }
 
 export enum FIND_FORM_USE_CASES {

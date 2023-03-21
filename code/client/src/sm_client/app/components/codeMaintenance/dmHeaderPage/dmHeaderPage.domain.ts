@@ -1,12 +1,43 @@
 // LINT_TAG FFC06A22A6E9606BEB47599FE6BB735B55FC0570E8A25926D93675084042C623
 'use strict';
-import $log from 'hlog';
+import { Injectable } from '@angular/core';
+import { EventQueueService } from 'src/sm_client/app/appEvent/event.queue.service';
+import { DmProcessReport } from '../../../common/dataservice/domain/dmProcessReport.model';
+import DataSource from 'devextreme/data/data_source';
+
+export type DmHeaderPageDomainEventTypes = 'DM_HEADER_PAGE_RECORD_CHANGED';
 
 const AP = new WeakMap();
 
-class DmHeaderPageDomain {
-    constructor() {
+@Injectable({
+  providedIn: 'root'
+})
+
+export class DmHeaderPageDomain extends EventQueueService<DmHeaderPageDomainEventTypes, any> implements DomainInterface {
+    recordEdited: boolean;
+    newRecord: boolean;
+    saveDataDisable: boolean;
+    isScreenReadOnly: boolean;
+    currentRecordIndex: number;
+    firstLoad: boolean;
+    currentSelectedRecord: any;
+    currentSelectedRecordOriginalData: any;
+    dmHeaderPageGridData: DmProcessReport[];
+    dmHeaderPageGridResults: DmProcessReport[];
+    mapSource: any;
+    businessUnit: string;
+
+    constructor () {
+        super();
         this.clear();
+    }
+
+    onBusinessUnitUpdated(userData: any) {
+        this.businessUnit = userData.businessUnit;
+    }
+
+    shouldClear(userData: any): boolean {
+        return false;
     }
 
     clear() {
@@ -82,9 +113,9 @@ class DmHeaderPageDomain {
     }
 
     createMapSource() {
-        this.mapSource = new DevExpress.data.DataSource({
-            store: this.dmHeaderPageGridData.slice(),
-            paginate: false
+        this.mapSource = new DataSource({
+            "store":    this.dmHeaderPageGridData.slice(),
+            "paginate": false
         });
     }
 
@@ -95,12 +126,21 @@ class DmHeaderPageDomain {
     }
 
     dumpToLog() {
-        $log.info('dmHeaderPageDomain ', AP.get(this));
+        console.info('dmHeaderPageDomain ', AP.get(this));
     }
 
-    static factory() {
-        return new DmHeaderPageDomain();
+    dataModified() {
+        this.recordEdited = true;
+        this.saveDataDisable = false;
+    }
+
+    setIsReadOnlyValue(userData: any) {
+        if (userData.menuAccessMap.DMfrmDMRptSetup651 &&
+            userData.menuAccessMap.DMfrmDMRptSetup651.accessType == 'E' && this.currentSelectedRecord
+            && userData.businessUnit == this.currentSelectedRecord.businessUnit) {
+            this.isScreenReadOnly = false;
+        } else {
+            this.isScreenReadOnly = true;
+        }
     }
 }
-
-export default DmHeaderPageDomain;

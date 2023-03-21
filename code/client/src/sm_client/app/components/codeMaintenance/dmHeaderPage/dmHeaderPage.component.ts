@@ -1,49 +1,57 @@
 // LINT_TAG B85E68A3587CEE1459B9DB1A5F5319773BE3B2B7638D3BB9F2740D756F85D602
 'use strict';
-import $log from 'hlog';
-import ComponentController from '../../components.controller';
+import { Component, OnDestroy, OnInit, Inject, ViewChild, AfterViewInit } from '@angular/core';
+import BaseComponentController from '../../baseComponent.controller';
+import { DmHeaderPageService } from './dmHeaderPage.service';
+import DataService from '../../../common/dataservice/dataService';
+import { DmHeaderPageDomain } from './dmHeaderPage.domain';
+import { MessageDialogBoxAngularService } from '../../messageDialogBoxAngular/messageDialogBoxAngular.service';
+import {UIRouter} from '@uirouter/angular';
+import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { DmProcessReport } from '../../../common/dataservice/domain/dmProcessReport.model';
+import { DmProcessReportRequestDTO } from '../../../common/dataservice/dto/dmProcessReportRequestDTO.model';
+import { CleanUpEvents, StateTransitionInfo } from 'src/sm_client/app/components/baseComponent.controller';
 
-class DmHeaderPageController extends ComponentController {
-    constructor(name, dmHeaderPageService, dataService, $state, dmHeaderPageDomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService) {
-        super(name, dataService, $state, $q, $scope);
+@Component({
+    selector: 'dm-header-page',
+    templateUrl: './dmHeaderPage.html'
+})
+
+export class DmHeaderPage extends BaseComponentController implements OnInit, OnDestroy {
+    dmHeaderPageService: DmHeaderPageService;
+    dataService: DataService;
+    domain: DmHeaderPageDomain;
+    messageDialogBoxService: MessageDialogBoxAngularService;
+    uiRouter: UIRouter;
+    vari: any[];
+    
+    constructor(dmHeaderPageService: DmHeaderPageService, dataService: DataService,
+                dmHeaderPageDomain: DmHeaderPageDomain, messageDialogBoxService: MessageDialogBoxAngularService,
+                uiRouter: UIRouter, tipSharedService: TipSharedService) {
+        super("dmHeaderPage", dataService, uiRouter, dmHeaderPageDomain, tipSharedService);
+
         this.dmHeaderPageService = dmHeaderPageService;
         this.dataService = dataService;
-        this.$state = $state;
         this.domain = dmHeaderPageDomain;
-        this.Scope = $scope;
         this.messageDialogBoxService = messageDialogBoxService;
         this.userData = this.dataService.getUser().getUserData();
         this.vari = this.dataService.returnLanguage();
+    }
+
+    ngOnInit(): void {
+        super.onInit();
 
         this.setIsReadOnlyValue();
 
-        if (!this.vari) {
-            this.initLanguage($timeout);
-        }
-
         this.validateUnAuthorizedAccess("DMfrmDMRptSetup651", "NOT_AUTHORIZED");
 
-        let self = this;
-        $scope.$on('UPDATE_LANG', function (event, arg) {
-            self.vari = self.dataService.returnLanguage();
-        });
-
-        $scope.$on('tip:logout', (event) => {
-            this.removeOrAddListeners(false);
-            let doLogout = this.cleanup('tip:logout');
-            if (angular.isUndefined(doLogout)) {
-                doLogout = true;
-            }
-            if (doLogout) {
-                this.logout(true);
-            } else {
-                this.springlogout();
-            }
-        });
-
-        if (!this.$state.previousState.name.includes('app.dmheaderpage')) {
+        if (!this.uiRouter.globals.$current.name.includes('app.dmheaderpage')) {
             this.domain.clear();
         }
+    }
+
+    ngOnDestroy(): void {
+        super.onDestroy();
     }
 
     setIsReadOnlyValue() {
@@ -59,8 +67,8 @@ class DmHeaderPageController extends ComponentController {
     setRecord(record) {
         this.domain.currentSelectedRecord = record;
         this.setIsReadOnlyValue();
-        this.domain.currentSelectedRecordOriginalData = angular.copy(this.domain.currentSelectedRecord);
-        this.Scope.$broadcast('DM_HEADER_PAGE_RECORD_CHANGED');
+        this.domain.currentSelectedRecordOriginalData = {...this.domain.currentSelectedRecord};
+        this.domain.dispatchEvent('DM_HEADER_PAGE_RECORD_CHANGED');
     }
 
     dataModified() {
@@ -108,7 +116,7 @@ class DmHeaderPageController extends ComponentController {
         this.domain.newRecord = true;
         this.dataModified();
         this.domain.currentSelectedRecord = this.getNewDmHeaderPage();
-        this.$state.go('app.dmheaderpage.dmheaderpagegeneral');
+        this.uiRouter.stateService.go('app.dmheaderpage.dmheaderpagegeneral');
     }
 
     getNewDmHeaderPage() {
@@ -155,13 +163,13 @@ class DmHeaderPageController extends ComponentController {
     }
 
     deleteSelectedRecord() {
-        let params = {
+        let params: DmProcessReport = {
             "dmProcessReportPk": this.domain.currentSelectedRecord.dmProcessReportPk,
             "rptHeader":         this.domain.currentSelectedRecord.rptHeader,
             "businessUnit":      this.domain.currentSelectedRecord.businessUnit
         };
-        this.dmHeaderPageService.deleteDmHeaderPage(params).then(data => {
-            if (data.message && data.message !== 'RECORD_DELETED') {
+        this.dmHeaderPageService.deleteDmHeaderPage(params).subscribe(data => {
+            if (data && data.message && data.message !== 'RECORD_DELETED') {
                 let warningMessage = data.message;
                 this.messageDialogBoxService.show(warningMessage, this.vari[0].DELETE_RECORD_CONFIRM);
             } else {
@@ -194,38 +202,40 @@ class DmHeaderPageController extends ComponentController {
 
     saveChanges() {
         this.domain.convertDataForServer(this.domain.currentSelectedRecord);
-        let params = this.domain.currentSelectedRecord;
+        let params: DmProcessReportRequestDTO = this.domain.currentSelectedRecord;
         if (!params.rptHeader) {
             this.messageDialogBoxService.show(this.vari[0].ENTER_DOCUMENT_HEADER_PAGE, this.enums.MESSAGE_DIALOG_BOX.OK);
         } else if (params.rptOrder == null) {
             this.messageDialogBoxService.show(this.vari[0].PLEASE_ENTER_A_REPORT_SETUP_ORDER_BEFORE_CONTINUING, this.enums.MESSAGE_DIALOG_BOX.OK);
-        } else if (params.dfltLinesHeader > 7 || params.dfltLinesFooter > 7 || params.dfltLinesBody > 7) {
+        } else if ((params.dfltLinesHeader && params.dfltLinesHeader > 7) || (params.dfltLinesFooter && params.dfltLinesFooter > 7) || 
+        (params.dfltLinesBody && params.dfltLinesBody > 7)) {
             this.messageDialogBoxService.show(this.vari[0].HEADER_BODY_FOOTER_BLANK_LINES, this.enums.MESSAGE_DIALOG_BOX.OK);
         } else {
-            this.dmHeaderPageService.updateSaveDmHeaderPage(params).then(data => {
-                if (data.message && data.message !== 'RECORD_UPDATE' && data.message !== 'RECORD_SAVE') {
+            this.dmHeaderPageService.updateSaveDmHeaderPage(params).subscribe(data => {
+                if (data && data.message && data.message !== 'RECORD_UPDATE' && data.message !== 'RECORD_SAVE') {
                     this.messageDialogBoxService.show(this.vari[0].DUPLICATE, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
-                    this.domain.currentSelectedRecordOriginalData = data.dmProcessReport;
-                    this.domain.convertDataForUi(this.domain.currentSelectedRecordOriginalData);
-                    this.domain.currentSelectedRecord = angular.copy(this.domain.currentSelectedRecordOriginalData);
-                    this.domain.updateDmHeaderPageGridData();
-                    this.domain.clearFlags();
-                    this.scope.$broadcast('DM_HEADER_PAGE_RECORD_CHANGED');
+                    if (data) {
+                        this.domain.currentSelectedRecordOriginalData = data.dmProcessReport;
+                        this.domain.convertDataForUi(this.domain.currentSelectedRecordOriginalData);
+                        this.domain.currentSelectedRecord = {...this.domain.currentSelectedRecordOriginalData};
+                        this.domain.updateDmHeaderPageGridData();
+                        this.domain.clearFlags();
+                        this.domain.dispatchEvent('DM_HEADER_PAGE_RECORD_CHANGED');
+                    }
                 }
             });
         }
     }
 
     cancelChanges() {
-        this.domain.currentSelectedRecord = angular.copy(this.domain.currentSelectedRecordOriginalData);
+        this.domain.currentSelectedRecord = {...this.domain.currentSelectedRecordOriginalData};
         this.domain.clearFlags();
-        this.scope.$broadcast('DM_HEADER_PAGE_RECORD_CHANGED');
+        this.domain.dispatchEvent('DM_HEADER_PAGE_RECORD_CHANGED');
     }
 
-    checkShouldPreventStateChange() {
+    checkShouldPreventStateChange(goingToState) {
         let shouldPreventStateChange = false;
-        let goingToState = super.getGoingToState();
         let dmHeaderPageTabList = [
             'dmHeaderPageGeneral',
             'dmHeaderPageBody'
@@ -240,30 +250,24 @@ class DmHeaderPageController extends ComponentController {
         return shouldPreventStateChange;
     }
 
-    cleanup(eventType, event) {
-        $log.info('cleanup eventType =' + eventType);
-        let doLogout = true;
+    cleanup(eventType: CleanUpEvents, transitionInfo?: StateTransitionInfo): boolean {
+        console.info("cleanup eventType =" + eventType);
         switch (eventType) {
             case "stateChange":
-            {
-                super.cleanup();
-                $log.info('goingtostate=', super.getGoingToState());
-                let shouldPreventStateChange = this.checkShouldPreventStateChange();
+                super.cleanup()
+                console.info("goingtostate=", transitionInfo.goingToState);
+                let shouldPreventStateChange = this.checkShouldPreventStateChange(transitionInfo.goingToState);
                 if (shouldPreventStateChange) {
-                    event.preventDefault();
                     let warningMessage = this.vari[0].SAVE_DATA_WARNING;
                     this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                    return false;
                 }
-                doLogout = false;
                 break;
-            }
-            case "unloadHandler": {
-                super.cleanup("unloadHandler");
+            case "unloadHandler":
+            case "tip:logout":
+                super.cleanup(eventType);
                 break;
-            }
         }
-        return doLogout;
+        return true;
     }
 }
-
-export default DmHeaderPageController;

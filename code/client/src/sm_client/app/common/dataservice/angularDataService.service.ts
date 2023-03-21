@@ -7521,6 +7521,10 @@ export class AngularDataService {
         return this.doPut<DmProcessReportResponseDTO>('dm/saveOrUpdateDmProcessReport', params);
     }
 
+    getDmProcessReportList(params: DmProcessReportRequestDTO) {
+        return this.doPut<DmProcessReportResponseDTO>('dm/getDmProcessReportList', params);
+    }
+
     saveOrUpdateDmTypeToApprovals(params: DmTypeToAprovalsRequestDTO) {
         return this.doPut<ResultDTO>("dm/saveOrUpdateDmTypeToApprovals", params);
     }
