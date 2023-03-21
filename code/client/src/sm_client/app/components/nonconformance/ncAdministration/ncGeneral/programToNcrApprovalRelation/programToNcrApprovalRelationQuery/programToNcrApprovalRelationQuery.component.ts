@@ -60,7 +60,7 @@ export class ProgramToNcrApprovalRelationQuery extends BaseComponentController i
             "programCode":       this.domain.queryData.programCode ? this.domain.queryData.programCode.toUpperCase() : "",
             "programDesc":       this.domain.queryData.programDesc ? this.domain.queryData.programDesc : "",
             "useProgramMrbAppr": this.domain.queryData.useProgramMrbAppr == true ? 'T' : (this.domain.queryData.useProgramMrbAppr == false ? 'F' : this.domain.queryData.useProgramMrbAppr),
-            "queryLbu":          this.domain.usingChildren
+            "queryLbu":          this.domain.queryData.usingChildren
         };
         this.programToNcrApprovalRelationQueryService.getNCProgramList(params)
             .subscribe( data => {
