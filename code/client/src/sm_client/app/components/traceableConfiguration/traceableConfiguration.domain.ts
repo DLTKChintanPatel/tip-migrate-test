@@ -1,0 +1,90 @@
+// LINT_TAG 40557E5B27EF075DCDC833D188FFEFC266A10D2548C26826A4E43DA4C35A68D2
+'use strict';
+import { Injectable } from '@angular/core';
+import $log from 'hlog';
+import { EventQueueService } from '../../appEvent/event.queue.service';
+import { TipAttachmentBarCameraComponent } from '../tipBasicComponents/tip-attachment-bar/tip-attachment-bar-camera/tip-attachment-bar-camera.component';
+import { TipAttachmentBarComponent } from '../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
+
+export type TraceableConfigurationDomainEventTypes = "TRIGGER_DEVICE_APPROVAL" | "PREP_QUERYBUILDER"
+@Injectable({
+    providedIn: 'root' 
+  })
+export class TraceableConfigurationDomain extends EventQueueService<TraceableConfigurationDomainEventTypes, any>  implements DomainInterface {
+    memoMap: any;
+    fullView: boolean;
+    showTraceCodes: boolean;
+    partNumberList: any[];
+    snPwadmin: any;
+    partList: any[];
+    snUpperLevel: any;
+    lockedSn: number;
+    currentGridResults: any;
+    currentRowIndex: number;
+    tcSelectedRow: any;
+    isRowUpdated: boolean;
+    navigatingFromTcCompletionApprovalModal: boolean;
+    snUpperLevelFromModal: any;
+    allSelectedListRows: any[];
+    tcListLoadedFromSFE: boolean;
+    listRefreshForDetail: boolean;
+    allAttachmentBarComponent: TipAttachmentBarComponent;
+    allAttachmentBarSettings: any;
+    showEventIntervalSegments: boolean;
+    businessUnit: string;
+    userData: any;
+    isShopFloorTc: boolean;
+    reportTypeList: any[];
+    snSetup: any;
+    externalDomain: any;
+    sfeClockState: any;
+    test: any;
+    gtLocationList: any;
+    currentRecordIndex: number;
+    tcList: any[];
+    accessType: string;
+    tcCompletionApprovalGridData: any[];
+    traceableConfigList: any[];
+    lastQuery: any;
+    gridSettings: any;
+    qfQuery: any;
+    tcDetailListForUpperLevel: any;
+    constructor () {
+        super();
+        this.clear();
+    }
+    onBusinessUnitUpdated(userData: any) {
+        this.businessUnit = userData.businessUnit
+    }
+    shouldClear(userData: any): boolean {
+        return (userData && this.userData && this.userData.businessUnit !== userData.businessUnit)
+    }
+    
+
+    clear () {
+        this.memoMap = new Map();
+        this.fullView = true;
+        this.showTraceCodes = true;
+        this.partNumberList = [];
+        this.snPwadmin = null;
+        this.partList = [];
+        this.snUpperLevel = {};
+        this.lockedSn = 0;
+        this.currentGridResults = [];
+        this.currentRowIndex = 0;
+        this.tcSelectedRow = null;
+        this.isRowUpdated = false;
+        this.navigatingFromTcCompletionApprovalModal = false;
+        this.snUpperLevelFromModal = {};
+        this.allSelectedListRows = [];
+        this.tcListLoadedFromSFE = false;
+        this.listRefreshForDetail = false;
+        this.allAttachmentBarSettings = [];
+        this.showEventIntervalSegments = false;
+    }
+    
+
+   
+}
+
+   

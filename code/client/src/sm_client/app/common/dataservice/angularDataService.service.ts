@@ -2455,6 +2455,24 @@ import { GtCalCriteriaSpecificCalibrationResponseDTO } from './dto/gtCalCriteria
 import { GtCalCriteriahstRequestDTO } from './dto/gtCalCriteriahstRequestDTO.model';
 import { GtCalCriteriahstResponseListDTO } from './dto/gtCalCriteriahstResponseListDTO.model';
 import { CaTaskPlanTemplateRequestDTO } from './dto/caTaskPlanTemplateRequestDTO.model';
+import { TcCheckUlValidationRequestDTO } from './dto/tcCheckUlValidationRequestDTO.model';
+import { TcCheckUlValidationResponseDTO } from './dto/tcCheckUlValidationResponseDTO.model';
+import { TcInventoryUpdateRequestDTO } from './dto/tcInventoryUpdateRequestDTO.model';
+import { TcLatestInventoryShelfLifeDataRequestDTO } from './dto/tcLatestInventoryShelfLifeDataRequestDTO.model';
+import { TcLatestInventoryShelfLifeDataResponseDTO } from './dto/tcLatestInventoryShelfLifeDataResponseDTO.model';
+import { TcShelfLifeUpdateDataRequestDTO } from './dto/tcShelfLifeUpdateDataRequestDTO.model';
+import { TcShelfLifeUpdateDataResponseDTO } from './dto/tcShelfLifeUpdateDataResponseDTO.model';
+import { TcmInventoryListMassCompeletionRequestDTO } from './dto/tcmInventoryListMassCompeletionRequestDTO.model';
+import { ConfigHistReportRequestDTO } from './dto/configHistReportRequestDTO.model';
+import { TraceableConfigurationSetupRequestDTO } from './dto/traceableConfigurationSetupRequestDTO.model';
+import { TraceableConfigurationSetupResponseDTO } from './dto/traceableConfigurationSetupResponseDTO.model';
+import { SnUpperLevelListRepsonseDTO } from './dto/snUpperLevelListRepsonseDTO.model';
+import { TcCompletionApprovalRecordsRequestDTO } from './dto/tcCompletionApprovalRecordsRequestDTO.model';
+import { TcMassApproveRequestDTO } from './dto/tcMassApproveRequestDTO.model';
+import { TcMassApproveCompleteResponseDTO } from './dto/tcMassApproveCompleteResponseDTO.model';
+import { TcMassCompleteRequestDTO } from './dto/tcMassCompleteRequestDTO.model';
+import { TcLowerLevelListsForMassCompleteResponseDTO } from './dto/tcLowerLevelListsForMassCompleteResponseDTO.model';
+import { TcLowerLevelListsForMassCompleteRequestDTO } from './dto/tcLowerLevelListsForMassCompleteRequestDTO.model';
 
 
 const HTTP = new WeakMap();
@@ -10629,6 +10647,55 @@ export class AngularDataService {
 
     getSpecificCalibrationHist(params: GtCalCriteriahstRequestDTO) {
         return this.doPut<GtCalCriteriahstResponseListDTO>("cm/getSpecificCalibrationHist", params);
+    }
+
+    tcUlCompletionValidation(params: TcCheckUlValidationRequestDTO) {
+        return this.doPut<TcCheckUlValidationResponseDTO>('tc/checkUlValidation', params);
+    }
+
+    getTcShelfLifeUpdateData(params: TcShelfLifeUpdateDataRequestDTO) {
+        return this.doPut<TcShelfLifeUpdateDataResponseDTO>('tc/getTcShelfLifeUpdateData', params);
+    }
+
+    getLatestInventoryShelfLifeData(params: TcLatestInventoryShelfLifeDataRequestDTO) {
+        return this.doPut<TcLatestInventoryShelfLifeDataResponseDTO>('tc/getLatestInventoryShelfLifeData', params);
+    }
+
+    updateInventoryFromTC(params: TcInventoryUpdateRequestDTO) {
+        return this.doPut<BaseDTO>('tc/updateInventoryFromTC', params);
+    }
+
+    getTcmInventoryListByInventories(params: TcmInventoryListMassCompeletionRequestDTO) {
+        return this.doPut<TCMInventoryListResponseDTO>('tcm/getTcmInventoryListMassCompletion', params);
+    }
+
+    getValidationResultForUpplorLevel(params: ConfigHistReportRequestDTO) {
+        return this.doPut<BaseDTO>('tc/getValidationResultForUpplorLevel', params);
+    }
+
+    getTcSetup(qryParms: TraceableConfigurationSetupRequestDTO) {
+        return this.doPut<TraceableConfigurationSetupResponseDTO>('traceableConfiguration/setup', qryParms);
+    }
+
+    queryTraceableList(params: QueryRequestDTO) {
+        return this.doPut<TcConfigListResponseDTO>('tc/queryTcList', params);
+    }
+
+    getTcCompletionApprovalRecords(params: TcCompletionApprovalRecordsRequestDTO) {
+        return this.doPut<SnUpperLevelListRepsonseDTO>('tc/getTcCompletionApprovalRecords', params);
+    }
+
+    
+    massApproveTc(params: TcMassApproveRequestDTO) {
+        return this.doPut<TcMassApproveCompleteResponseDTO>('tc/massApproveTc', params);
+    }
+
+    massCompleteTc(params: TcMassCompleteRequestDTO) {
+        return this.doPut<TcMassApproveCompleteResponseDTO>('tc/massCompleteTc', params);
+    }
+
+    getLowerLevelListByUlsnList(params: TcLowerLevelListsForMassCompleteRequestDTO) {
+        return this.doPut<TcLowerLevelListsForMassCompleteResponseDTO>('tc/getLowerLevelListByUlsnList', params);
     }
 }
 

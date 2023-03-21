@@ -1,0 +1,509 @@
+// LINT_TAG C21268CAF099B46D9C7F170FE2FB48B388B20B11F00DD2CEB388F4EB91DBE07
+'use strict';
+import $log from 'hlog';
+import lodash from 'lodash';
+import { TipSharedService } from '../../sharedTools/tipSharedService.service';
+import { isNullOrEmpty, isNullOrUndefined } from '../../utils/objectUtils';
+import BaseComponentController from '../baseComponent.controller';
+import { TraceableConfigurationDomain } from './traceableConfiguration.domain';
+import { TraceableConfigurationService } from './traceableConfiguration.service';
+
+//This controller is used by the documentViewer directive.  It just passes the name to documentViewerController
+//Place any required functionality for documentViewer state in documentViewerController, not here.
+export class TraceableConfigurationCommonController extends BaseComponentController {
+    inventoryItems: any;
+    uniqueWorkOrders: any;
+    workOrderListForShelfLifeUpdateModal: any[];
+    inventoryAndWorkOrderDtoList: any[];
+    imSetup: any;
+    gtLocationList: any;
+    messageDialogBoxService: any;
+    shelfLifeUpdateModalData: any;
+    findFormLoaded: any;
+    clockStatePromise: any;
+    constructor ( name, public domain: TraceableConfigurationDomain,public  traceableConfigurationService: TraceableConfigurationService, public tipSharedService: TipSharedService ) {
+       //super( 'traceableconfiguration', dataService, traceableconfigurationdomain, traceableconfigurationservice, $state, $stateParams, $q, $scope, $timeout );
+        super( name,tipSharedService.dataService,tipSharedService.uiRouter,  domain, tipSharedService );
+        this.activate();
+        if( this.userData.moduleId == this.enums.MODULE_NAME.SFE ){
+            //TODO
+           //this.scope.$emit('SFE_SPLITTER_LOAD');
+        }
+        this.messageDialogBoxService =  this.tipSharedService.messageDialogBoxAngularService;
+    }
+    activate () {
+        super.activate();
+    }
+
+    isDisabledFromSFE() {
+        return (this.domain.isShopFloorTc && (lodash.get(this, 'domain.externalDomain.sfeViewOnly', true) || !lodash.get(this, 'domain.externalDomain.userHasSkill', false)));
+    }
+
+    getSnSetup () {
+        if ( this.domain.isShopFloorTc && this.domain.externalDomain && this.domain.externalDomain.snSetup ) {
+            this.domain.snSetup = this.domain.externalDomain.snSetup;
+        }
+        if ( !this.domain.snSetup ) {
+            let self = this;
+            return this.dataService.getSnSetup().then( data => {
+                $log.info( 'getSnSetup: ', data );
+                let message = data.data.message;
+                if ( message ) {
+                    self.warningMessage = self.vari[0][message] ? self.vari[0][message] : message;
+                    this.tipSharedService.messageDialogBoxAngularService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                } else {
+                    self.domain.snSetup = data.data.snSetup;
+                    if ( this.domain.externalDomain ) {
+                        this.domain.externalDomain.setSnSetup( data.data.snSetup );
+                    }
+                }
+            } );
+        } else {
+            return Promise.resolve();
+        }
+    }
+
+    getSnPwadmin () {
+        if ( this.domain.isShopFloorTc && this.domain.externalDomain && this.domain.externalDomain.snPwadmin ) {
+            this.domain.snPwadmin = this.domain.externalDomain.snPwadmin;
+        }
+        if ( !this.domain.snPwadmin ) {
+            let params = {
+                "businessUnit": this.userData.businessUnit
+            };
+            return this.dataService.getSnPwAdmin( params ).then( data => {
+                $log.info( 'getSnPwAdmin: ', data );
+                let message = data.data.message;
+                if ( message ) {
+                    let warningMessage = this.getVariMessage(message);
+                    this.tipSharedService.messageDialogBoxAngularService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                } else {
+                    this.domain.snPwadmin = data.data.snPwadmin;
+                    if ( this.domain.externalDomain ) {
+                        this.domain.externalDomain.snPwadmin = data.data.snPwadmin;
+                    }
+                }
+            } );
+        } else {
+            let deferred = $.Deferred();
+            return deferred.resolve();
+        }
+    }
+
+    completeValidations (self, snUpperLevel, massComplete, singleComplete) {
+        let deferred = $.Deferred();
+        let failSilent = !singleComplete;
+        let list = [];
+        if (singleComplete) {
+            list = self.getValidationList();
+        } else if (!massComplete) {
+            list = self.getValidationListForUpperLevel(snUpperLevel);
+        } else {
+            list = self.getTcLowerLevelListForUpperLevel(snUpperLevel.ulsn);
+        }
+
+        this.ulValInvokeTrace( self, list, failSilent ).then( a => {
+            if (a) {
+                this.ulValQaCOnfirmation( self, list, failSilent ).then( b => {
+                    if (b) {
+                        this.ulValRevDiffernce( self, list, failSilent ).then( c => {
+                            if (c) {
+                                this.ulValSoftwareReq( self, list, massComplete ).then( d => {
+                                    if (d) {
+                                        this.ulValLlConfigsComp( self, snUpperLevel, massComplete ).then( e => {
+                                            deferred.resolve(e);
+                                        });
+                                    } else {
+                                        deferred.resolve(false);
+                                    }
+                                });
+                            } else {
+                                deferred.resolve(false);
+                            }
+                        });
+                    } else {
+                        deferred.resolve(false);
+                    }
+                });
+            } else {
+                deferred.resolve(false);
+            }
+        });
+        return deferred.promise();
+    }
+
+    ulValInvokeTrace ( self, list, failSilent ) {
+        //Invoke Traceability Control in Configuration Management
+        return self.$q( ( resolve, reject ) => {
+            if ( self.domain.snSetup.invokeTraceControl == "M" || self.domain.snSetup.invokeTraceControl == "P" ) {
+                var traceByList = [];
+                list.forEach( ( element ) => {
+                    if (!element.alterOperation) {
+                        if ( element.llSupplyType == 'Bulk' ) {
+                            return;
+                        }
+                        if ( element.traceBySerialNumber == "T" && self.isNullOrEmptyString(element.llSerialNumber) ) {
+                            let traceby = element.llPartNumber + ": " + self.vari[0].TRACE_BY_SERIAL_NUMBER;
+                            traceByList.push( traceby );
+                        }
+                        if ( element.traceByLotCode == "T" && self.isNullOrEmptyString(element.lotCode) ) {
+                            let traceby = element.llPartNumber + ": " + self.vari[0].TRACE_BY_LOT_CODE;
+                            traceByList.push( traceby );
+                        }
+                        if ( element.traceByDateCode == "T" && self.isNullOrEmptyString(element.dateCode) ) {
+                            let traceby = element.llPartNumber + ": " + self.vari[0].TRACE_BY_DATE_CODE;
+                            traceByList.push( traceby );
+                        }
+                        if ( element.traceByReceiverNumber == "T" && self.isNullOrEmptyString(element.receiverNumber) ) {
+                            let traceby = element.llPartNumber + ": " + self.vari[0].TRACE_BY_RECEIVER_NUMBER;
+                            traceByList.push( traceby );
+                        }
+                        if ( element.traceByHeatCode == "T" && self.isNullOrEmptyString(element.heatCode) ) {
+                            let traceby = element.llPartNumber + ": " + self.vari[0].TRACE_BY_HEAT_CODE;
+                            traceByList.push( traceby );
+                        }
+                        if ( element.traceByTraceCode == "T" && self.isNullOrEmptyString(element.traceCode) ) {
+                            let traceby = element.llPartNumber + ": " + self.vari[0].TRACE_BY_TRACE_CODE;
+                            traceByList.push( traceby );
+                        }
+                        if ( element.traceByWorkOrder == "T" && self.isNullOrEmptyString(element.workOrder) ) {
+                            let traceby = element.llPartNumber + ": " + self.vari[0].TRACE_BY_WORK_ORDER;
+                            traceByList.push( traceby );
+                        }
+                        // if(self.snSetup.ignoreTraceByUid == "F" && element.traceByUid == "T" && element. == null){
+                        //     let traceby = element.llPartNumber + ": " + self.vari[0].TRACE_BY_UID;
+                        //     traceByList.push(traceby);
+                        // }
+                        if ( element.traceByShelfLife == "T" && self.isNullOrEmptyString(element.shelfLifeExpiration) ) {
+                            let traceby = element.llPartNumber + ": " + self.vari[0].TRACE_BY_SHELF_LIFE;
+                            traceByList.push( traceby );
+                        }
+                        if ( element.traceByInventoryItemNumber == "T" && self.isNullOrEmptyString(element.inventoryItemNumber) ) {
+                            let traceby = element.llPartNumber + ": " + self.vari[0].INVENTORY_ITEM_NUMBER;
+                            traceByList.push( traceby );
+                        }
+                    }
+                } );
+
+                if ( traceByList.length > 0 ) {
+                    if (!failSilent) {
+                        self.warningMessage = self.domain.snSetup.invokeTraceControl == "M" ?  self.vari[0].TC_REQUIRED_ASSOCIATED_FIELD_YES_NO : self.vari[0].TC_REQUIRED_ASSOCIATED_FIELD;
+                        self.warningMessage += '\n\n';
+                        for (let item of traceByList) {
+                            self.warningMessage += '    - ' + item + '\n';
+                        }
+
+                        if ( self.domain.snSetup.invokeTraceControl == "M" ) {
+                            self.modalYesEvent = self.llInvokeTraceContinue;
+                            self.modalNoEvent = self.llInvokeTraceCancel;
+                            //TODO: SFE
+                            //angular.element( '#continueMessageTcDetail' ).modal( 'show' );
+                            //defer continue message click
+                            self.UlCompleteDefer.llInvokeTraceDefer = $.Deferred();
+                            self.UlCompleteDefer.llInvokeTraceDefer.done( e => {
+                                resolve( true );
+                            } );
+                        } else {
+                            //angular.element( '#warningMessageTcDetail' ).modal( 'show' );
+                            this.tipSharedService.messageDialogBoxAngularService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                            self.$timeout(() => {}, 0);
+                            // reject( self.warningMessage );
+                        }
+                    } else {
+                        resolve(false);
+                    }
+                } else {
+                    resolve( true );
+                }
+            } else {
+                resolve( true );
+            }
+        } );
+    }
+
+    ulValQaCOnfirmation ( self, list, failSilent ) {
+        //Enable Lower Level QA Confirmation
+        return self.$q( function ( resolve, reject ) {
+            var lowerQaConfList = [];
+            if ( self.domain.snSetup.enableLowerQaConfirm == "T" ) {
+                list.forEach( function ( element ) {
+                    if (element.alterOperation) {
+                        return;
+                    }
+                    if ( element.llSupplyType == 'Bulk' ) {
+                        return;
+                    }
+                    if ( element.qaConfirmed == "F" ) {
+                        lowerQaConfList.push( element.llPartNumber );
+                    }
+                } );
+                if ( lowerQaConfList.length > 0 ) {
+                    if (!failSilent) {
+                        self.warningMessage = self.vari[0].QA_NOT_CONFIRMED;
+                        this.tipSharedService.messageDialogBoxAngularService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                        // reject( self.warningMessage );
+                    } else {
+                        resolve(false);
+                    }
+                } else {
+                    resolve( true );
+                }
+            } else {
+                resolve( true );
+            }
+        } );
+    }
+
+    ulValRevDiffernce ( self, list, failSilent ) {
+        //Allow Revision Difference
+        return self.$q( function ( resolve, reject ) {
+            if ( self.domain.snSetup.activateRevDiffCheck == "T" ) {
+                let elementList = [];
+                list.forEach( function ( element ) {
+                    if (element.alterOperation) {
+                        return;
+                    }
+                    if ( element.llSupplyType == 'Bulk' ) {
+                        return;
+                    }
+                    if ( element.allowRevDifference == "F" ) {
+                        if ( element.llDesignRevision != element.llPartRevision ) {
+                            elementList.push( element.llPartNumber );
+                        }
+                    }
+                } );
+                if ( elementList.length > 0 ) {
+                    if (!failSilent) {
+                        self.warningMessage = self.vari[0].DESIGN_AND_BUILD_REV_MISMATCH;
+                        self.warningMessage = self.warningMessage.replace( "%1%", elementList );
+                        this.tipSharedService.messageDialogBoxAngularService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                        // reject( self.warningMessage );
+                    } else {
+                        resolve(false);
+                    }
+                } else {
+                    resolve( true );
+                }
+            } else {
+                resolve( true );
+            }
+        } );
+    }
+
+    ulValSoftwareReq ( self, list, failSilent ) {
+        //softwareReqired
+        return self.$q( function ( resolve, reject ) {
+            var softwareList = [];
+            list.forEach( function ( element ) {
+                if (element.alterOperation) {
+                    return;
+                }
+                if ( element.llSupplyType == 'Bulk' ) {
+                    return;
+                }
+                if ( element.softwareRequired == "T" && element.softwareCscName == null && element.softwareVersion == null ) {
+                    softwareList.push( element.llPartNumber );
+                }
+            } );
+            if ( softwareList.length > 0 ) {
+                if (!failSilent) {
+                    self.warningMessage = self.vari[0].TC_SOFTWARE_NAME_AND_VERSION_REQUIRED;
+                    self.modalYesEvent = self.llSoftwareReqContinue;
+                    self.modalNoEvent = self.llSoftwareReqCancel;
+                    //TODO: SFE
+                    //.element( '#continueMessageTcDetail' ).modal( 'show' );
+                    //defer continue message click
+                    self.UlCompleteDefer.llSoftwareReqDefer = $.Deferred();
+                    self.UlCompleteDefer.llSoftwareReqDefer.done( e => {
+                        resolve( true );
+                    } );
+                } else {
+                    resolve( false );
+                }
+            } else {
+                resolve( true );
+            }
+        } );
+    }
+
+    ulValLlConfigsComp ( self, snUpperLevel, failSilent ) {
+        //All lower level configurations are complete
+        return self.$q( function ( resolve, reject ) {
+            if ( self.domain.snSetup.validateLowerLevelComplete == "M" || self.domain.snSetup.validateLowerLevelComplete == "P" ) {
+                if (!self.massDataEntry && !failSilent) {
+                    let params = {
+                        "ulsn":         snUpperLevel.ulsn,
+                        "businessUnit": self.userData.businessUnit,
+                    };
+                    self.traceableConfigurationService.tcUlCompletionValidation( params ).then( data => {
+                        if (data.message) {
+                            self.warningMessage = data.message;
+                            //self.warningMessage = self.vari[0].self.warningMessage;
+                            this.tipSharedService.messageDialogBoxAngularService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                        } else if ( data.lowerLevelCompleted == true ) {
+                            resolve( true );
+                        } else {
+                            if ( self.domain.snSetup.validateLowerLevelComplete == "M" ) {
+                                self.warningMessage = self.vari[0].ONE_OR_MORE_LL_TC_IS_NOT_COMPLETED;
+                                self.warningMessage = self.warningMessage.replace( "%1%", data.records );
+                                self.modalYesEvent = self.llCompleteContinue;
+                                self.modalNoEvent = self.llCompleteCancel;
+                                //TODO: SFE
+                               // angular.element( '#continueMessageTcDetail' ).modal( 'show' );
+                                //defer continue message click
+                                self.UlCompleteDefer.llCompleteDefer = $.Deferred();
+                                self.UlCompleteDefer.llCompleteDefer.done( e => {
+                                    resolve( true );
+                                } );
+                            } else {
+                                self.warningMessage = self.vari[0].TC_LL_TC_NOT_COMPLETED;
+                                self.warningMessage = self.warningMessage.replace( "%1%", data.records );
+                                this.tipSharedService.messageDialogBoxAngularService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                                // reject( self.warningMessage );
+                            }
+                        }
+                    } );
+                } else {
+                    let params = {
+                        "ulsn":         snUpperLevel.ulsn,
+                        "businessUnit": snUpperLevel.businessUnit,
+                    };
+                    self.traceableConfigurationService.tcUlCompletionValidation(params).then(data => {
+                        resolve(data.lowerLevelCompleted ? true : false);
+                    });
+                }
+            } else {
+                resolve( true );
+            }
+        } );
+    }
+
+    
+    triggerShelfLifeUpdateFromTcList(tcToCompleteList) {
+        this.clearFieldsForShelfLifeUpdateModal();
+        this.setFieldsForShelfLifeUpdateModal(tcToCompleteList);
+        let snUpperLevel = lodash.cloneDeep(tcToCompleteList[0]);
+        if (this.uniqueWorkOrders.size > 1) {
+            snUpperLevel.workOrder = null;
+        }
+        if (this.inventoryItems.size > 1) {
+            snUpperLevel.inventoryItemNumber = null;
+        }
+        if (this.inventoryItems.size > 0) {
+            this.triggerShelfLifeUpdate(snUpperLevel);
+        }
+    }
+
+    clearFieldsForShelfLifeUpdateModal() {
+        this.inventoryItems = new Set();
+        this.uniqueWorkOrders = new Set();
+        this.workOrderListForShelfLifeUpdateModal = [];
+        this.inventoryAndWorkOrderDtoList = [];
+    }
+
+    setFieldsForShelfLifeUpdateModal(tcToCompleteList) {
+        tcToCompleteList.forEach(item => {
+            this.inventoryAndWorkOrderDtoList.push({
+                "workOrder":           item.workOrder,
+                "inventoryItemNumber": item.inventoryItemNumber,
+                "businessUnit":        item.businessUnit
+            });
+            if (!isNullOrEmpty(item.inventoryItemNumber)) {
+                this.inventoryItems.add(item.inventoryItemNumber);
+            }
+            this.uniqueWorkOrders.add(item.workOrder);
+            this.workOrderListForShelfLifeUpdateModal.push(item.workOrder);
+        });
+    }
+
+    triggerShelfLifeUpdate(snUpperLevel) {
+        this.getImSetup().then(() => {
+            let params = {
+                "businessUnit":        this.userData.businessUnit,
+                "workOrder":           snUpperLevel.workOrder,
+                "partNumber":          snUpperLevel.ulPartNumber,
+                "inventoryItemNumber": snUpperLevel.inventoryItemNumber
+            };
+            this.traceableConfigurationService.getTcShelfLifeUpdateData(params).subscribe(data => {
+                if (data.message) {
+                    let warningMessage = this.getVariMessage(data.message);
+                    this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                } else {
+                    this.shelfLifeUpdateModalData = data;
+                    this.shelfLifeUpdateModalData.manufactureDate = new Date();
+                    this.calculateShelfLifeExpirationDate();
+                    this.findStorageLocationOnBlur();
+                    //TODO: SFE
+                    //angular.element('#shelfLifeUpdateModal').modal('show');
+                }
+            });
+        });
+    }
+
+    getImSetup() {
+        var deferred = $.Deferred();
+        let params = {
+            "businessUnit": this.userData.businessUnit
+        };
+        if (isNullOrUndefined(this.imSetup)) {
+            this.dataService.getTcmImSetup(params)
+                .then(data => {
+                    if (data.data.message) {
+                        this.messageDialogBoxService.show(data.data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
+                    } else {
+                        this.imSetup = data.data.imSetup;
+                    }
+                    deferred.resolve();
+                });
+        } else {
+            deferred.resolve();
+        }
+        return deferred.promise();
+    }
+
+    calculateShelfLifeExpirationDate() {
+        this.shelfLifeUpdateModalData.shelfLifeExpirationDate = lodash.cloneDeep(this.shelfLifeUpdateModalData.manufactureDate);
+        this.shelfLifeUpdateModalData.shelfLifeExpirationDate.setDate(this.shelfLifeUpdateModalData.manufactureDate.getDate()
+                                                + this.shelfLifeUpdateModalData.shelfLife);
+    }
+
+    
+    findStorageLocationOnBlur() {
+        this.shelfLifeUpdateModalData.stockRoomLocation = null;
+        if (this.shelfLifeUpdateModalData && this.shelfLifeUpdateModalData.toolNum) {
+            let params = {
+                "toolNum":      this.shelfLifeUpdateModalData.toolNum,
+                "businessUnit": this.userData.businessUnit
+            };
+            this.dataService.findAssetNumberList(params).then(data => {
+                if (data.data.message) {
+                    this.tipSharedService.messageDialogBoxAngularService.show(this.getVariMessage(data.data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
+                    return;
+                }
+                let valid = (data.data.gtMasterList && data.data.gtMasterList.length > 0);
+                //TODO
+                //this.filterStockRoomLocationDropDownList(valid ? data.data.gtMasterList[0] : null);
+            });
+        } else {
+            this.gtLocationList = [];
+        }
+    }
+
+    
+    getClockState() {
+        let self = this;
+        this.clockStatePromise = this.dataService.getSfeClockState().then(data => {
+            $log.info('getClockState: ', data);
+            if (data.data.message) {
+                self.warningMessage = self.getVariMessage(data.data.message);
+                this.tipSharedService.messageDialogBoxAngularService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+            } else {
+                self.domain.sfeClockState = data.data.clock;
+                self.domain.externalDomain.sfeClockState = data.data.clock;
+            }
+        });
+    }
+
+
+}
+
