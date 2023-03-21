@@ -595,7 +595,7 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
 	/** Load Ui layout from database. If there is not configuration exist in database it will load default config. */
 	loadUILayoutIdentification(): void {
 		this.defaultUiFields();
-		let loadCustomElementPromise = this.loadCustomElements();
+		let loadCustomElementPromise = this.loadCustomElements(this.getIsStatusViewOnly() || this.isFromCaUIConfig);
 		Promise.all([loadCustomElementPromise]).then(() => {
 			let caType = (this.caRecord && this.caRecord.caType) ? this.caRecord.caType : (this.domain.getCaType() ? this.domain.getCaType().type : null);
 			let caTypeRev = (this.caRecord && this.caRecord.typeRev) ? this.caRecord.typeRev : (this.domain.getCaType() ? this.domain.getCaType().typeRev : null);
@@ -763,7 +763,7 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
 			this.setElementState("customerDueDate", "F", this.caType.custDueDateValidate == "P" ? "V" : this.caType.custDueDateValidate, "F", this.caType.editCustDueDateWoReverse);
 			this.setElementState("customerNumber", !this.userData.restrictCustomer ? this.caType.lockCustomerNumber : "T", this.caType.customerNumberValidate, "F");
 			this.setElementState("dateSubmitToCust", "F", this.caType.dateSubmitToCustValidate == "P" ? "V" : this.caType.dateSubmitToCustValidate, 'F', this.caType.editDateSubCustWoReverse);
-			this.setElementState("fracasIdentifier", "F'", this.domain.getCaPwadmin().allowFracasReporting == 'T' ? this.caType.validateFracasIdentifier : "D", "F", this.caType.editFracasWoReverse);
+			this.setElementState("fracasIdentifier", "F'", this.domain.getCaPwadmin()?.allowFracasReporting == 'T' ? this.caType.validateFracasIdentifier : "D", "F", this.caType.editFracasWoReverse);
 			this.setElementState("lotNumber", "F", this.caType.lotNumValidate, "F");
 			this.setElementState("mfgPartNumber", "F", this.caType.manPartNumValidate, "F");
 			this.setElementState("mslLevel", "T", this.caType.mslLevelIdentifier, "F");
@@ -778,8 +778,8 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
 			this.setElementState("workOrder", "F", this.caType.woValidate, "F", this.caType.editWorkOrderWoReverse);
 			this.setElementState("workSupervisor", this.caType.lockWorkSupervisorFld, this.caType.workSupervisorValidate, "F");
 			this.setElementState("dateResponseReceived", "F", "F", "F", this.caType.editDateRespRecWoReverse);
-			this.setElementState("caDateReq", this.domain.getCaPwadmin().allowDateResponseEdit == 'T' ? 'F' : 'T', "F", "F", this.caType.editDateRespDueWoReverse);
-			this.setElementState("caExtension", this.domain.getCaPwadmin().allowDateExtendedEdit == 'T' ? 'F' : 'T', "F", "F", this.caType.editDateExtendedWoReverse);
+			this.setElementState("caDateReq", this.domain.getCaPwadmin()?.allowDateResponseEdit == 'T' ? 'F' : 'T', "F", "F", this.caType.editDateRespDueWoReverse);
+			this.setElementState("caExtension", this.domain.getCaPwadmin()?.allowDateExtendedEdit == 'T' ? 'F' : 'T', "F", "F", this.caType.editDateExtendedWoReverse);
 			this.setElementState("dateIdentified", "F", "F", this.caType.forceCaDateIdentified);
 			let canViewCost = this.userData.showPartCost == "T" ? this.caType.costValidate : "D";
 			this.setElementState("partStdCost", "F", canViewCost, "F");
@@ -955,7 +955,7 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
 		this.lookUpUIElementById.get(element).isViewOnlyUser = this.domain.userHasViewAccessCaType;
 
 		//If field is disabled then move that field to side drawer instead of hiding it completely
-		if (validateValue == 'D' && !(element == "fracasIdentifier" && this.caPwadmin.allowFracasReporting != 'T')) {
+		if (validateValue == 'D' && !(element == "fracasIdentifier" && this.domain.getCaPwadmin()?.allowFracasReporting != 'T')) {
 			let alreadyHidden = false;
 			for (let i = 0; i < this.adminDrawerView.length; i++) {
 				let hiddenElement = this.adminDrawerView[i];
@@ -1038,6 +1038,7 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
 				// this.$state.go('error', { "data": this.warningMessage });
 			}
 		} else {
+			this.setIsStatusViewOnly(true);
 			this.domain.userHasEditAccess = !this.caTypeDomain.isScreenReadOnly;
 		}
 	}
@@ -4345,7 +4346,7 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
             return !this.caLinkedDocumentModified &&
                     this.caRecord &&
                     this.domain.getCaPwadmin() && this.domain.getCaPwadmin().allowEditCaAssocDocs === "T" &&
-                    (this.caRecord.caStatus == 'NEW' || this.caRecord.caStatus == 'NA' || (this.canEditWithoutReverse && this.caType.editAssocDocsWoReverse === "T")) &&
+                    (this.caRecord.caStatus == 'NEW' || this.caRecord.caStatus == 'NA' || (this.canEditWithoutReverse && this.caType?.editAssocDocsWoReverse === "T")) &&
                     !this.isStatusViewOnly;
         }
     }
@@ -4355,7 +4356,7 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
             !this.caLinkedDocumentModified &&
             this.domain.getCaPwadmin() && this.domain.getCaPwadmin().allowEditCaAssocDocs === "T" &&
             this.caRecord &&
-            (this.caRecord.caStatus == 'NEW' || this.caRecord.caStatus == 'NA' || (this.canEditWithoutReverse && this.caType.editAssocDocsWoReverse === "T")) &&
+            (this.caRecord.caStatus == 'NEW' || this.caRecord.caStatus == 'NA' || (this.canEditWithoutReverse && this.caType?.editAssocDocsWoReverse === "T")) &&
             !this.isStatusViewOnly) {
             let row = this.getCurrentCaLinkedDocument();
             if (row && !(this.conditionalModules.includes(row.modLinkFrom) && row.ismaster == 'T')) {
@@ -4430,7 +4431,7 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
             return false;
         } else {
             return (
-                this.caRecord && (this.caRecord.caStatus == 'NEW' || this.caRecord.caStatus == 'NA' || (this.canEditWithoutReverse && this.caType.editAssocDocsWoReverse === "T")) &&
+                this.caRecord && (this.caRecord.caStatus == 'NEW' || this.caRecord.caStatus == 'NA' || (this.canEditWithoutReverse && this.caType?.editAssocDocsWoReverse === "T")) &&
                 this.domain.getCaPwadmin() && this.domain.getCaPwadmin().allowEditCaAssocDocs === "T" &&
                 this.caLinkedDocumentModified &&
                 !this.isStatusViewOnly &&
