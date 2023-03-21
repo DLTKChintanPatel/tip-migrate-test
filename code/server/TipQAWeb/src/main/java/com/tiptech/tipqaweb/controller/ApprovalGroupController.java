@@ -4,7 +4,9 @@ package com.tiptech.tipqaweb.controller;
 import com.tiptech.tipqadatamodel.dto.ApprGrSuppRelAddDeleteRequestDTO;
 import com.tiptech.tipqadatamodel.dto.ApprovalGroupSuppRelRequestDTO;
 import com.tiptech.tipqadatamodel.dto.ApprovalGroupSuppRelResponseDTO;
+import com.tiptech.tipqadatamodel.dto.MenuItemDTO;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
+import com.tiptech.tipqadatamodel.util.StringHelper;
 import com.tiptech.tipqaservices.dto.ApprGroupsListResponseDTO;
 import com.tiptech.tipqaservices.dto.ApprGroupsLoginRelationResponseDTO;
 import com.tiptech.tipqaservices.dto.ApprGroupsOverviewResponseDTO;
@@ -25,6 +27,9 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestMethod;
 import org.springframework.web.bind.annotation.RestController;
 
+import javax.servlet.http.HttpSession;
+import java.util.Map;
+
 /**
  *
  * @author Paul
@@ -37,12 +42,21 @@ public class ApprovalGroupController {
     @Autowired
     private ApprovalGroupService approvalGroupService;
 
+    @Autowired
+    HttpSession httpSession;
+
     @RequestMapping(value = "ac/getApprovalGroupsList", method = RequestMethod.PUT)
     public ApprGroupsListResponseDTO getApprovalGroupsList(@RequestBody ApprGroupsRequestDTO req) {
         ApprGroupsListResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
         try {
-            if(req != null && req.validate()) {
-                response = approvalGroupService.getApprovalGroupsList(req);
+            String[] menuAccessMapValues = { "ACfrmGApprGroups330" };
+            if (StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if(req != null && req.validate()) {
+                    response = approvalGroupService.getApprovalGroupsList(req);
+                }
+            } else {
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Throwable e) {
             logger.error(e.getMessage(), e);
@@ -56,9 +70,16 @@ public class ApprovalGroupController {
     @RequestMapping(value = "ac/getApprGroupsRelationList", method = RequestMethod.PUT)
     public ApprGroupsLoginRelationResponseDTO getApprovalGroupsToLoginRelList(@RequestBody ApprGroupsRequestDTO req) {
         ApprGroupsLoginRelationResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
         try {
-            if(req != null && req.validate()) {
-                response = approvalGroupService.getApprovalGroupsToLoginRelList(req);
+            // TODO TWJ-9437
+            String[] menuAccessMapValues = { "" };
+            if (StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if(req != null && req.validate()) {
+                    response = approvalGroupService.getApprovalGroupsToLoginRelList(req);
+                }
+            } else {
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Throwable e) {
             logger.error(e.getMessage(), e);
@@ -72,9 +93,15 @@ public class ApprovalGroupController {
     @RequestMapping(value = "ac/updateApprovalGroup", method = RequestMethod.PUT)
     public ResultDTO updateApprovalGroup(@RequestBody ApprGroupsRequestDTO req) {
         ResultDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
         try {
-            if(req != null && req.validate()) {
-                response = approvalGroupService.updateApprovalGroup(req);
+            String[] menuAccessMapValues = { "" };
+            if (StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if(req != null && req.validate()) {
+                    response = approvalGroupService.updateApprovalGroup(req);
+                }
+            } else {
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception ex) {
             logger.error(ex.getMessage(), ex);
@@ -88,9 +115,15 @@ public class ApprovalGroupController {
     @RequestMapping(value = "ac/removeApprovalGroupRel", method = RequestMethod.PUT)
     public ResultDTO removeGApprGroupsToLoginRel(@RequestBody removeApprGroupRelRequestDTO req) {
         ResultDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
         try {
-            if(req != null && req.validate()) {
-                response = approvalGroupService.removeGApprGroupsToLoginRel(req);
+            String[] menuAccessMapValues = { "" };
+            if (StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if(req != null && req.validate()) {
+                    response = approvalGroupService.removeGApprGroupsToLoginRel(req);
+                }
+            } else {
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Throwable e) {
             logger.error(e.getMessage(), e);
@@ -104,9 +137,15 @@ public class ApprovalGroupController {
     @RequestMapping(value = "ac/updateApprovalGroupRel", method = RequestMethod.PUT)
     public ApprGroupsLoginRelationResponseDTO updateGApprGroupsToLoginRel(@RequestBody ApprGroupsRelUpdateRequestDTO req) {
         ApprGroupsLoginRelationResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
         try {
-            if(req != null && req.validate()) {
-                response = approvalGroupService.updateGApprGroupsToLoginRel(req);
+            String[] menuAccessMapValues = { "" };
+            if (StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if(req != null && req.validate()) {
+                    response = approvalGroupService.updateGApprGroupsToLoginRel(req);
+                }
+            } else {
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Throwable e) {
             logger.error(e.getMessage(), e);
@@ -120,9 +159,15 @@ public class ApprovalGroupController {
     @RequestMapping(value = "ac/getApprGrpRelationOverview", method = RequestMethod.PUT)
     public ApprGroupsOverviewResponseDTO getApprGroupsOverview(@RequestBody ApprGroupsRequestDTO req) {
         ApprGroupsOverviewResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
         try {
-            if(req != null && req.validate()) {
-                response = approvalGroupService.getApprGroupsOverview(req);
+            String[] menuAccessMapValues = { "" };
+            if (StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if(req != null && req.validate()) {
+                    response = approvalGroupService.getApprGroupsOverview(req);
+                }
+            } else {
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Throwable e) {
             logger.error(e.getMessage(), e);
@@ -136,9 +181,15 @@ public class ApprovalGroupController {
     @RequestMapping(value = "ac/getApprGroupsIds", method = RequestMethod.PUT)
     public ApprGroupsOverviewResponseDTO getApprGroupsIds(@RequestBody ApprGroupsRequestDTO req) {
         ApprGroupsOverviewResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
         try {
-            if(req != null) {
-                response = approvalGroupService.getApprGroupsIds(req);
+            String[] menuAccessMapValues = { "" };
+            if (StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if(req != null) {
+                    response = approvalGroupService.getApprGroupsIds(req);
+                }
+            } else {
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Throwable e) {
             logger.error(e.getMessage(), e);
@@ -152,9 +203,15 @@ public class ApprovalGroupController {
     @RequestMapping(value = "ac/checkApprForceLoginId", method = RequestMethod.PUT)
     public ApprovalGroupResponseDTO checkApprForceLoginId(@RequestBody ApprovalGroupRequestDTO req) {
         ApprovalGroupResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
         try {
-            if(req != null) {
-                response = approvalGroupService.checkApprForceLoginId(req, false);
+            String[] menuAccessMapValues = { "" };
+            if (StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if(req != null) {
+                    response = approvalGroupService.checkApprForceLoginId(req, false);
+                }
+            } else {
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Throwable e) {
             logger.error(e.getMessage(), e);
@@ -168,9 +225,15 @@ public class ApprovalGroupController {
     @RequestMapping(value = "ac/validatePermissionToDelete", method = RequestMethod.PUT)
     public ValidatePermissionToDeleteResponseDTO validatePermissionToDelete(@RequestBody ValidatePermissionToDeleteRequestDTO request) {
         ValidatePermissionToDeleteResponseDTO response = new ValidatePermissionToDeleteResponseDTO();
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
         try {
-            if(request.validate()) {
-                response = approvalGroupService.getApprovalGroupsForLoginId(request);
+            String[] menuAccessMapValues = { "" };
+            if (StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if(request.validate()) {
+                    response = approvalGroupService.getApprovalGroupsForLoginId(request);
+                }
+            } else {
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Throwable e) {
             logger.error(e.getMessage(), e);
@@ -183,9 +246,15 @@ public class ApprovalGroupController {
     @RequestMapping(value = "ac/addOrDeleteApprGrSuppRel", method = RequestMethod.PUT)
     public ApprovalGroupSuppRelResponseDTO addOrDeleteApprGrSuppRel(@RequestBody ApprGrSuppRelAddDeleteRequestDTO request) {
         ApprovalGroupSuppRelResponseDTO response = new ApprovalGroupSuppRelResponseDTO();
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
         try {
-            if(request != null && request.validate()) {
-                response = approvalGroupService.addOrDeleteApprGroupSuppRel(request);
+            String[] menuAccessMapValues = { "" };
+            if (StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if(request != null && request.validate()) {
+                    response = approvalGroupService.addOrDeleteApprGroupSuppRel(request);
+                }
+            } else {
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Throwable th) {
             logger.error(th.getMessage(), th);
@@ -198,9 +267,15 @@ public class ApprovalGroupController {
     @RequestMapping(value = "ac/apprGroupSuppAccessList", method = RequestMethod.PUT)
     public ApprovalGroupSuppRelResponseDTO getApprGroupSuppAccessList(@RequestBody ApprovalGroupSuppRelRequestDTO request) {
         ApprovalGroupSuppRelResponseDTO response = new ApprovalGroupSuppRelResponseDTO();
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
         try {
-            if(request != null && request.validate()) {
-                response = approvalGroupService.getApprGroupSuppAccessList(request);
+            String[] menuAccessMapValues = { "" };
+            if (StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if(request != null && request.validate()) {
+                    response = approvalGroupService.getApprGroupSuppAccessList(request);
+                }
+            } else {
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Throwable th) {
             logger.error(th.getMessage(), th);
@@ -213,9 +288,15 @@ public class ApprovalGroupController {
     @RequestMapping(value = "ac/apprGroupSuppAccessAuditList", method = RequestMethod.PUT)
     public ApprovalGroupSuppRelResponseDTO getApprGroupSuppAccessAuditList(@RequestBody ApprovalGroupSuppRelRequestDTO request) {
         ApprovalGroupSuppRelResponseDTO response = new ApprovalGroupSuppRelResponseDTO();
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
         try {
-            if(request != null && request.validate()) {
-                response = approvalGroupService.getApprGroupSuppAccessAuditList(request);
+            String[] menuAccessMapValues = { "" };
+            if (StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if(request != null && request.validate()) {
+                    response = approvalGroupService.getApprGroupSuppAccessAuditList(request);
+                }
+            } else {
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Throwable th) {
             logger.error(th.getMessage(), th);
