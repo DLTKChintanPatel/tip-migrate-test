@@ -1,5 +1,11 @@
-import angular from "angular";
+
 import lodash from "lodash";
+import { IPInspectDetailRequestDTO } from "src/sm_client/app/common/dataservice/dto/iPInspectDetailRequestDTO.model";
+import { IPInspectionResponseDTO } from "src/sm_client/app/common/dataservice/dto/iPInspectionResponseDTO.model";
+import { IpRecordDeleteRequestDTO } from "src/sm_client/app/common/dataservice/dto/ipRecordDeleteRequestDTO.model";
+import { IpReverseRequestDTO } from "src/sm_client/app/common/dataservice/dto/ipReverseRequestDTO.model";
+import { IPWorkOrderSerialListRequestDTO } from "src/sm_client/app/common/dataservice/dto/iPWorkOrderSerialListRequestDTO.model";
+import { SerialDTO } from "src/sm_client/app/common/dataservice/dto/serialDTO.model";
 import { frmtDateToDate } from "src/sm_client/app/utils/dateUtils";
 import { copyProperties } from "src/sm_client/app/utils/objectUtils";
 import BaseComponentController from "../../baseComponent.controller";
@@ -11,7 +17,7 @@ import { IpMainService } from "./ipMain.service";
 
 export class IpMainCommonController extends BaseComponentController {
 
-    scrapStatusBySerial: any;
+    scrapStatusBySerial: Map<String, Boolean>;
 
     constructor(name: string,private ipMainService: IpMainService,public domain: IpMainDomain, tipSharedService) {
 
@@ -30,18 +36,18 @@ export class IpMainCommonController extends BaseComponentController {
 
 
     
-    createIPInspect() {
+    createIPInspect(): void {
         this.domain.createIP = true;
         this.domain.recordEdited = true;
         this.domain.dispatchEvent("IP_RECORD_CREATE");
         this.navToFormViewTab();
     }
 
-    canEditIP() {
+    canEditIP(): boolean {
         return (this.domain.readOnly || this.domain.recordEdited) ? false : true;
     }
 
-    canDeleteIP() {
+    canDeleteIP(): boolean {
         if (this.domain.ipMaintenanceListGridData.length == 0) {
             return false;
         } else {
@@ -49,15 +55,15 @@ export class IpMainCommonController extends BaseComponentController {
         }
     }
 
-    noSaveCancel() {
+    noSaveCancel(): boolean {
         return this.domain.recordEdited ? false : true;
     }
 
-    cancelIPChanges() {
+    cancelIPChanges(): void {
         this.domain.dispatchEvent("IP_RECORD_CANCEL");
     }
 
-    navToFormViewTab() {
+    navToFormViewTab(): void {
         this.tipSharedService.uiRouter.stateService.go("app.ipmain.ipmainident");
     }
 
@@ -65,7 +71,7 @@ export class IpMainCommonController extends BaseComponentController {
         return (this.domain.currentIpGridResults && this.domain.currentIpRecordIndex > 0 && !this.domain.recordEdited) ? true : false;
     }
 
-    allowNextIP() {
+    allowNextIP(): boolean {
         if (this.domain.currentIpGridResults && this.domain.currentIpRecordIndex < (this.domain.currentIpGridResults.length - 1)  && !this.domain.recordEdited) {
             return true;
         } else {
@@ -73,27 +79,27 @@ export class IpMainCommonController extends BaseComponentController {
         }
     }
 
-    firstIP() {
+    firstIP(): void {
         this.domain.currentIpRecordIndex = 0;
         this.doRecordChange();
     }
 
-    prevIP() {
+    prevIP(): void {
         this.domain.currentIpRecordIndex--;
         this.doRecordChange();
     }
 
-    nextIP() {
+    nextIP(): void {
         this.domain.currentIpRecordIndex++;
         this.doRecordChange();
     }
 
-    lastIP() {
+    lastIP(): void {
         this.domain.currentIpRecordIndex = this.domain.currentIpGridResults.length - 1;
         this.doRecordChange();
     }
 
-    doRecordChange() {
+    doRecordChange(): void {
         if (this.domain.currentIpRecordIndex >= 0) {
             this.domain.ipSelectRow = this.domain.currentIpGridResults[this.domain.currentIpRecordIndex];
             this.getInspectionData();
@@ -104,11 +110,11 @@ export class IpMainCommonController extends BaseComponentController {
         this.domain.dispatchEvent('IP_RECORD_CHANGED');
     }
 
-    saveIPChanges() {
+    saveIPChanges(): void {
         this.domain.dispatchEvent("IP_RECORD_SAVE");
     }
 
-    deleteIP() {
+    deleteIP(): void {
         this.tipSharedService.messageDialogBoxAngularService.show(this.vari[0].DELETE_RECORD_CONFIRM, this.enums.MESSAGE_DIALOG_BOX.YESNO).then((result) => {
             if (result == this.enums.MESSAGE_DIALOG_BOX.YES) {
                 this.deleteOrReactivateIP();
@@ -116,21 +122,21 @@ export class IpMainCommonController extends BaseComponentController {
         });
     }
 
-    deleteOrReactivateIP() {
-        let params = {
+    deleteOrReactivateIP(): void {
+        let params: IpRecordDeleteRequestDTO = {
             "ipsn":         this.domain.inspectDetails.ipRec.ipsn,
             "businessUnit": this.domain.inspectDetails.ipRec.businessUnit
         };
-        this.dataService.deleteIpRecord(params).then(data => {
-            if (data.data.message) {
-                this.tipSharedService.messageDialogBoxAngularService.show(this.getVariMessage(data.data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
+        this.ipMainService.deleteIpRecord(params).subscribe(data => {
+            if (data.message) {
+                this.tipSharedService.messageDialogBoxAngularService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
                 this.removeFromGrid();
             }
         });
     }
 
-    updateOrAddInGrid() {
+    updateOrAddInGrid(): void {
         let index = this.domain.ipMaintenanceListGridData.findIndex(item => item.ipsn == this.domain.inspectDetails.ipRec.ipsn);
         if (index != -1) {
             this.domain.ipMaintenanceListGridData[index] = this.domain.inspectDetails.ipRec;
@@ -150,7 +156,7 @@ export class IpMainCommonController extends BaseComponentController {
         this.domain.dispatchEvent('IP_RECORD_CHANGED');
     }
 
-    removeFromGrid() {
+    removeFromGrid(): void {
         let index = this.domain.ipMaintenanceListGridData.findIndex(item => item.ipsn == this.domain.inspectDetails.ipRec.ipsn);
         if (index != -1) {
             this.domain.ipMaintenanceListGridData.splice(index, 1);
@@ -166,38 +172,37 @@ export class IpMainCommonController extends BaseComponentController {
         this.doRecordChange();
     }
 
-    getIPTypeList() {
-        this.dataService.getIPTypeList().then(data => {
+    getIPTypeList(): void {
+        this.ipMainService.getIPTypeList().subscribe(data => {
             if (data.message) {
                 let warningMessage = this.getVariMessage(data.message);
                 this.tipSharedService.messageDialogBoxAngularService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
-                this.domain.ipTypes = data.data.types;
+                this.domain.ipTypes = data.types;
             }
         });
     }
 
-    getInspectionData() {
+    getInspectionData(): void {
         if (this.domain.ipSelectRow && this.domain.ipSelectRow.ipRecordPk) {
-            let params = {
+            let params: IPInspectDetailRequestDTO = {
                 "ipRecordPk": this.domain.ipSelectRow.ipRecordPk,
                 "lockRecord": this.canEditIP()
             };
-            this.dataService.getIpInspectionDetails(params).then(data => {
+            this.ipMainService.getIpInspectionDetails(params).subscribe(data => {
                 if (data.message) {
                     let warningMessage = this.getVariMessage(data.message);
                     this.tipSharedService.messageDialogBoxAngularService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
-                    this.domain.inspectDetails = data.data;
+                    this.domain.inspectDetails = data as IPInspectionResponseDTO;
 
                     this.domain.inspectDetails.ipRec.orderDate = frmtDateToDate(this.domain.inspectDetails.ipRec.orderDate);
                     this.domain.inspectDetails.ipRec.dueDate = frmtDateToDate(this.domain.inspectDetails.ipRec.dueDate);
                     this.domain.inspectDetails.ipRec.dateInsp = frmtDateToDate(this.domain.inspectDetails.ipRec.dateInsp);
                     this.domain.inspectDetails.ipRec.dateCompleted = frmtDateToDate(this.domain.inspectDetails.ipRec.dateCompleted);
-
-                    copyProperties(this.domain.inspectDetails, this.domain.origDetails);
+                    this.domain.origDetails = lodash.cloneDeep(this.domain.inspectDetails);
                     this.domain.recordEdited = false;
-                    this.domain.selectedWO = data.data.workOrder;
+                    this.domain.selectedWO = data.workOrder;
                     this.getSerialNumbers();
                     this.domain.dispatchEvent("IP_RECORD_CHANGED");
                 }
@@ -205,14 +210,14 @@ export class IpMainCommonController extends BaseComponentController {
         }
     }
 
-    getSerialNumbers() {
-        this.domain.inspectDetails.assignedSerialNumbers = this.domain.inspectDetails.serialList.map(serial => {
+    getSerialNumbers(): void {
+        this.domain.inspectDetails.assignedSerialNumbers = (this.domain.inspectDetails.serialList as SerialDTO[]).map(serial => {
             if (serial.mrpStatus == "0") {
                 return serial;
             }
         });
         if (this.domain.inspectDetails.ipRec.workOrder) {
-            let params = {
+            let params: IPWorkOrderSerialListRequestDTO = {
                 "workOrder":     this.domain.inspectDetails.ipRec.workOrder,
                 "businessUnit":  this.userData.businessUnit,
                 "partNumber":    this.domain.inspectDetails.ipRec.partNumber,
@@ -221,19 +226,19 @@ export class IpMainCommonController extends BaseComponentController {
                 "stepOrderSub":  this.domain.inspectDetails.ipRec.stepOrderSub,
                 "reinspect":     this.domain.inspectDetails.ipRec.reinspect
             };
-            this.dataService.getWorkOrderSerialList(params).then(data => {
-                if (data.data.message) {
-                    let warningMessage = this.getVariMessage(data.data.message);
+            this.ipMainService.getWorkOrderSerialList(params).subscribe(data => {
+                if (data.message) {
+                    let warningMessage = this.getVariMessage(data.message);
                     this.tipSharedService.messageDialogBoxAngularService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
-                    this.scrapStatusBySerial = data.data.serialList;
-                    this.domain.serialNumbers = Object.keys(data.data.serialList);
+                    this.scrapStatusBySerial = data.serialList;
+                    this.domain.serialNumbers = Object.keys(data.serialList);
                 }
             });
         }
     }
 
-    reverseIP() {
+    reverseIP(): void {
         if (this.domain.inspectDetails.ipRec && this.domain.inspectDetails.ipRec.ipRecordPk) {
             if (this.domain.inspectDetails.ipRec.inspStatus == "C") {
                 this.tipSharedService.messageDialogBoxAngularService.show("DO_YOU_WANT_TO_REVERSE_IP_TO_A_STARTED_STATUS", this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
@@ -260,16 +265,16 @@ export class IpMainCommonController extends BaseComponentController {
         }
     }
 
-    statusChange(ipStatusChange) {
+    statusChange(ipStatusChange: string): void {
         if (this.domain.inspectDetails.ipRec && this.domain.inspectDetails.ipRec.ipRecordPk) {
-            let params = {
+            let params: IpReverseRequestDTO = {
                 "ipRecordNewStatus": ipStatusChange,
                 "ipsn":              this.domain.inspectDetails.ipRec.ipsn,
                 "businessUnit":      this.domain.inspectDetails.ipRec.businessUnit
             };
-            this.dataService.reverseInspectionRecord(params).then(data =>{
-                if (data.data.message) {
-                    let warningMessage = data.data.message;
+            this.ipMainService.reverseInspectionRecord(params).subscribe(data =>{
+                if (data.message) {
+                    let warningMessage = data.message;
                     this.tipSharedService.messageDialogBoxAngularService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
                     if (this.tipSharedService.uiRouter.stateService.current.name.includes("shopfloorexecution.sfeipinspect")) {

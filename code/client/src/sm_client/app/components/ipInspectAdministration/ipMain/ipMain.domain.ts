@@ -1,23 +1,31 @@
 import { Injectable } from "@angular/core";
 import DataSource from "devextreme/data/data_source";
 import { EventQueueService } from "src/sm_client/app/appEvent/event.queue.service";
-import { TipQaUiElement } from "../../tipBasicComponents/tip-qa-ui/tip-qa-ui.types";
+import { GWorkOrders } from "src/sm_client/app/common/dataservice/domain/gWorkOrders.model";
+import { IpType } from "src/sm_client/app/common/dataservice/domain/ipType.model";
+import { IPInspectionResponseDTO } from "src/sm_client/app/common/dataservice/dto/iPInspectionResponseDTO.model";
+import { IPInspectRecord } from "src/sm_client/app/common/dataservice/dto/iPInspectRecord.model";
+import { ItemMasterDTO } from "src/sm_client/app/common/dataservice/dto/itemMasterDTO.model";
+import { OperationCodeResponseDTO } from "src/sm_client/app/common/dataservice/dto/operationCodeResponseDTO.model";
+import { SerialDTO } from "src/sm_client/app/common/dataservice/dto/serialDTO.model";
+import { QueryBuilderQueryType } from "../../tipBasicComponents/query-builder/query-builder.types";
+import {  TipQaUiElement } from "../../tipBasicComponents/tip-qa-ui/tip-qa-ui.types";
 
 
-
+type IpMainEventType = "PREP_QUERYBUILDER" | "IP_RECORD_CREATE"
+                      | "IP_RECORD_CHANGED" | "IP_RECORD_SAVE" | "IP_RECORD_CANCEL";
 @Injectable({
     providedIn: 'root'
 })
-export class IpMainDomain extends EventQueueService<any,any> implements DomainInterface {
+export class IpMainDomain extends EventQueueService<IpMainEventType,any> implements DomainInterface {
    
-    ipTypes: any;
-    inspectDetails: any;
-    origDetails: any;
-    ipSelectRow: any;
-    ipMaintenanceListGridData: any;
-    currentIpGridResults: any;
+    ipTypes: IpType[];
+    inspectDetails: IpInspectDetailsType;
+    origDetails: IpInspectDetailsType;
+    ipSelectRow: IpInspectRecordType;
+    ipMaintenanceListGridData: IpInspectRecordType[];
+    currentIpGridResults: IpInspectRecordType[];
     flagChange : boolean;
-    gSerialAssign: any;
     createIP : boolean;
     readOnly : boolean;
     inactiveList : boolean;
@@ -25,14 +33,14 @@ export class IpMainDomain extends EventQueueService<any,any> implements DomainIn
     ipMapSource: DataSource;
     currentIpRecordIndex: number;
     recordEdited: boolean;
-    selectedWO: any;
-    serialNumbers: any;
-    qfQuery: any;
-    part: any;
-    operation: any;
+    selectedWO: GWorkOrders;
+    serialNumbers: string[];
+    qfQuery: QueryBuilderQueryType;
+    part: ItemMasterDTO;
+    operation: OperationCodeResponseDTO;
     focusId: string;
     lookupObj: Map<string|number, TipQaUiElement>;
-    savedDataWarningMsgs: any;
+    savedDataWarningMsgs: string[][];
 
     constructor() {
         super();
@@ -43,7 +51,6 @@ export class IpMainDomain extends EventQueueService<any,any> implements DomainIn
         this.ipMaintenanceListGridData = [];
         this.currentIpGridResults = [];
         this.flagChange = false;
-        this.gSerialAssign = null;
         this.createIP = false;
         this.readOnly = false;
         this.inactiveList = false;
@@ -81,4 +88,28 @@ export class IpMainDomain extends EventQueueService<any,any> implements DomainIn
         this.inactiveList = false;
         this.currentIpRecordIndex = 0;
     }
+}
+
+type dateType = "orderDate" | "dueDate" | "dateInsp" | "dateCompleted";
+
+export interface IpInspectRecordType extends Omit<IPInspectRecord, dateType> {
+    orderDate?: Date | string;
+    dueDate?: Date | string;
+    dateInsp?: Date | string;
+    dateCompleted?: Date | string;
+    priority?: string
+    lotCode?: string;
+    ipTypes?: {id: string, name: string}[];
+    qtyRejected?: number
+    ipTypeSelectionList?: string[]
+
+}
+
+type omitType = "ipRec" | "serialList";
+export interface IpInspectDetailsType extends Omit<IPInspectionResponseDTO, omitType> {
+    ipRec?: IpInspectRecordType;
+    assignedSerialNumbers?: SerialDTO[];
+    serialList?: SerialDTO[] | { serialNum?: SerialDTO, quantity?: number}[];
+    assigned?: any;
+
 }

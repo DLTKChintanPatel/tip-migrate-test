@@ -4,21 +4,21 @@ import { LazyLoadedChildHelper } from "src/sm_client/app/sharedTools/LazyLoadedC
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import { showModal } from "src/sm_client/app/utils/htmlComponentUtils";
 import { isNullOrEmpty, isNullOrEmptyString } from "src/sm_client/app/utils/objectUtils";
-import { CommodityFindFormComponent } from "../../../common/findFormAngular/commodityFindForm/commodityFindForm.component";
-import { ContractFindFormComponent } from "../../../common/findFormAngular/contractFindForm/contractFindForm.component";
-import { CustomerFindFormComponent } from "../../../common/findFormAngular/customerFindForm/customerFindForm.component";
-import { FracasIdentifierFindFormComponent } from "../../../common/findFormAngular/fracasIdentifierFindForm/fracasIdentifierFindForm.component";
-import { LoginIdFindFormComponent } from "../../../common/findFormAngular/loginIdFindForm/loginIdFindForm.component";
-import { OperationFindFormComponent } from "../../../common/findFormAngular/operationFindForm/operationFindForm.component";
-import { PartCriticalityFindFormComponent } from "../../../common/findFormAngular/partCriticalityFindForm/partCriticalityFindForm.component";
-import { PartGroupFindFormComponent } from "../../../common/findFormAngular/partGroupFindForm/partGroupFindForm.component";
-import { PartNumberFindFormComponent } from "../../../common/findFormAngular/partNumberFindForm/partNumberFindForm.component";
-import { ProductGroupFindFormComponent } from "../../../common/findFormAngular/productGroupFindForm/productGroupFindForm.component";
-import { ProductSubGroupFindFormComponent } from "../../../common/findFormAngular/productSubGroupFindForm/productSubGroupFindForm.component";
-import { ProgramFindFormComponent } from "../../../common/findFormAngular/programFindForm/programFindForm.component";
-import { ProjectFindFormComponent } from "../../../common/findFormAngular/projectFindForm/projectFindForm.component";
-import { SupplierFindFormComponent } from "../../../common/findFormAngular/supplierFindForm/supplierFindForm.component";
-import { WorkOrderFindFormComponent } from "../../../common/findFormAngular/workOrderFindForm/workOrderFindForm.component";
+import { CommodityFindFormComponent, CommodityFindFormEvent } from "../../../common/findFormAngular/commodityFindForm/commodityFindForm.component";
+import { ContractFindFormComponent, ContractFindFormEvent } from "../../../common/findFormAngular/contractFindForm/contractFindForm.component";
+import { CustomerFindFormComponent, CustomerFindFormEvent } from "../../../common/findFormAngular/customerFindForm/customerFindForm.component";
+import { FracasIdentifierFindFormComponent, fracasIdentifierFindFormEvent } from "../../../common/findFormAngular/fracasIdentifierFindForm/fracasIdentifierFindForm.component";
+import { LoginIdFindFormComponent, LoginIdFindFormEvent } from "../../../common/findFormAngular/loginIdFindForm/loginIdFindForm.component";
+import { OperationFindFormComponent, OperationFindFormEvent } from "../../../common/findFormAngular/operationFindForm/operationFindForm.component";
+import { PartCriticalityFindFormComponent, PartCriticalityFindFormEvent } from "../../../common/findFormAngular/partCriticalityFindForm/partCriticalityFindForm.component";
+import { PartGroupFindFormComponent, PartGroupFindFormEvent } from "../../../common/findFormAngular/partGroupFindForm/partGroupFindForm.component";
+import { PartNumberFindFormComponent, PartNumberFindFormEvent } from "../../../common/findFormAngular/partNumberFindForm/partNumberFindForm.component";
+import { ProductGroupFindFormComponent, ProductGroupFindFormEvent } from "../../../common/findFormAngular/productGroupFindForm/productGroupFindForm.component";
+import { ProductSubGroupFindFormComponent, ProductSubGroupFindFormEvent } from "../../../common/findFormAngular/productSubGroupFindForm/productSubGroupFindForm.component";
+import { ProgramFindFormComponent, ProgramFindFormEvent } from "../../../common/findFormAngular/programFindForm/programFindForm.component";
+import { ProjectFindFormComponent, ProjectFindFormEvent } from "../../../common/findFormAngular/projectFindForm/projectFindForm.component";
+import { SupplierFindFormComponent, SupplierFindFormEvent } from "../../../common/findFormAngular/supplierFindForm/supplierFindForm.component";
+import { WorkOrderFindFormComponent, WorkOrderFindFormEvent } from "../../../common/findFormAngular/workOrderFindForm/workOrderFindForm.component";
 import { GridComponent } from "../../../tipBasicComponents/grid/grid.component";
 import { TipGridConfig } from "../../../tipBasicComponents/grid/grid.types";
 import { IpMainDomain } from "../ipMain.domain";
@@ -34,6 +34,12 @@ import { TipAuditTrailComponent } from "../../../tipProcessComponents/tip-audit-
 import { TipUiSortableOptions } from "../../../tipBasicComponents/tip-ui-sortable/tip-ui-sortable.component";
 import { uiLayoutUtils } from "src/sm_client/app/utils/uiLayoutUtils";
 import { TipQaUiElement } from "../../../tipBasicComponents/tip-qa-ui/tip-qa-ui.types";
+import { TipZoomMemoFormComponent, ZoomElementDataType, ZoomMemoFormResponse } from "../../../common/tipZoomMemoForm/tipZoomMemoForm.component";
+import { WorkCenterFindFormComponent, WorkCenterFindFormEvent } from "../../../common/findFormAngular/workCenterFindForm/workCenterFindForm.component";
+import { IpType } from "src/sm_client/app/common/dataservice/domain/ipType.model";
+import { CleanUpEvents, StateTransitionInfo } from "../../../baseComponent.controller";
+import { InfoDrilldownRequestDTO, InfoDrillDownType } from "src/sm_client/app/common/dataservice/dto/infoDrilldownRequestDTO.model";
+import { IpRecordToProcDTO } from "src/sm_client/app/common/dataservice/dto/ipRecordToProcDTO.model";
 
 
 @Component({
@@ -43,15 +49,14 @@ import { TipQaUiElement } from "../../../tipBasicComponents/tip-qa-ui/tip-qa-ui.
 export class IpMainIdentComponent extends IpMainCommonController implements OnInit, OnDestroy {
     
     inspectionIdentProcessCodeGridContainer: string;
-    zoomElement: any;
-    criticalView: any;
+    criticalView: TipQaUiElement[];
     adminDrawerView: any;
     idSwitch: string;
-    myType: any;
+    myType: IpType;
     disableProcessCodeDelete: boolean;
-    inspectionIdentProcessCodeGridConfig: TipGridConfig<any>;
+    inspectionIdentProcessCodeGridConfig: TipGridConfig<IpRecordToProcDTO>;
     lookUpCreateElementById:  Map<string|number, TipQaUiElement>;
-    selectedProcessCodeIndex: any;
+    selectedProcessCodeIndex: number;
     ynSelect: string;
     ipInspectYesNoMessage: string;
     workOrderModified: boolean;
@@ -60,6 +65,7 @@ export class IpMainIdentComponent extends IpMainCommonController implements OnIn
     auditTrailWarningMessage: string;
     processCodeEditing: boolean;
     sortableOptionsCriticalView: TipUiSortableOptions;
+    lookUpParams: any = {};
 
     loginIdFindForm = new LazyLoadedChildHelper<LoginIdFindFormComponent>();
     @ViewChild(LoginIdFindFormComponent) set loginIdFindFormInit(element: LoginIdFindFormComponent) {
@@ -116,8 +122,8 @@ export class IpMainIdentComponent extends IpMainCommonController implements OnIn
         this.supplierFindForm.componentSetter(element);
     }
 
-    workCenterFindForm = new LazyLoadedChildHelper<WorkOrderFindFormComponent>();
-    @ViewChild(WorkOrderFindFormComponent) set workCenterFindFormInit(element: WorkOrderFindFormComponent) {
+    workCenterFindForm = new LazyLoadedChildHelper<WorkCenterFindFormComponent>();
+    @ViewChild(WorkCenterFindFormComponent) set workCenterFindFormInit(element: WorkCenterFindFormComponent) {
         this.workCenterFindForm.componentSetter(element);
     }
 
@@ -132,7 +138,7 @@ export class IpMainIdentComponent extends IpMainCommonController implements OnIn
     }
 
     operationFindForm = new LazyLoadedChildHelper<OperationFindFormComponent>();
-    @ViewChild(FracasIdentifierFindFormComponent) set operationFindFormInit(element: OperationFindFormComponent) {
+    @ViewChild(OperationFindFormComponent) set operationFindFormInit(element: OperationFindFormComponent) {
         this.operationFindForm.componentSetter(element);
     }
 
@@ -155,6 +161,8 @@ export class IpMainIdentComponent extends IpMainCommonController implements OnIn
     @ViewChild(TipAuditTrailComponent) set auditTrailComponentInit(element: TipAuditTrailComponent) {
         this.auditTrailComponent.componentSetter(element);
     }
+
+    @ViewChild(TipZoomMemoFormComponent) zoomMemoForm: TipZoomMemoFormComponent;
 
     constructor(private ipMainIdentService: IpMainIdentService,public domain: IpMainDomain, tipSharedService: TipSharedService
         , ipMainService: IpMainService) {
@@ -182,7 +190,7 @@ export class IpMainIdentComponent extends IpMainCommonController implements OnIn
 
     }
 
-    onConstructor() {
+    onConstructor(): void {
        
        this.inspectionIdentProcessCodeGridContainer = "inspectionIdentProcessCodeGridContainer";
        this.activate();
@@ -193,21 +201,21 @@ export class IpMainIdentComponent extends IpMainCommonController implements OnIn
     }
 
 
-    activate() {
+    activate(): void {
         super.activate();
         if (!this.domain.createIP) {
             this.getData();
         }
     }
 
-    createNewIpSetup() {
+    createNewIpSetup(): void {
         this.domain.createIP = true;
         this.domain.recordEdited = true;
         this.setDataForNewRecord();
         this.getData();
     }
 
-    setDataForNewRecord() {
+    setDataForNewRecord(): void {
         this.domain.inspectDetails.ipRec = {};
         this.domain.inspectDetails.ipRec.ipsn = 0;
         this.domain.inspectDetails.ipRec.revision = 0;
@@ -242,7 +250,7 @@ export class IpMainIdentComponent extends IpMainCommonController implements OnIn
         }
     }
 
-    getIPType(findType) {
+    getIPType(findType: string) {
         for (let i = 0; i < this.domain.ipTypes.length; i++) {
             if (this.domain.ipTypes[i].typeCode === findType) {
                 return this.domain.ipTypes[i];
@@ -250,34 +258,33 @@ export class IpMainIdentComponent extends IpMainCommonController implements OnIn
         }
     }
 
-    openZoomMemoForm(element) {
-        this.zoomElement = element;
-        // angular.element("#zoomMemo").modal("show");
-        // openZoomMemoForm(this); to do
+    openZoomMemoForm = (e, element: ZoomElementDataType) => {
+        this.zoomMemoForm.openZoomMemoForm(element);
     }
 
-    getData() {
+
+    getData(): void {
         this.loadIPUILayout();
     }
 
-    drilldownStartedBy() {
+    drilldownStartedBy(): void {
         this.viewInfoDrilldown(this.domain.inspectDetails.ipRec.startedBy, this.vari[0].STARTED_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
     }
 
-    drilldownWorkSupervisor() {
+    drilldownWorkSupervisor(): void {
         this.viewInfoDrilldown(this.domain.inspectDetails.ipRec.workSupervisor, this.vari[0].WORK_SUPERVISOR, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
     }
 
-    viewInfoDrilldown(value, caption, type) {
+    viewInfoDrilldown(value: string, caption: string, type: InfoDrillDownType) {
         //caption is the title for said drilldown
         if (!isNullOrEmpty(value) && type != null) {
             let userData = this.dataService.getUser().getUserData();
-            let params = {
+            let params: InfoDrilldownRequestDTO = {
                 "drilldownValue": value,
                 "businessUnit":   userData.businessUnit,
                 "drilldownType":  type
             };
-            // showInfoDrilldown(this, caption, params, id);
+            
 
             this.infoDrillDown.loadComponent().then(element => {
                 element.showInfoDrilldown(caption, params);
@@ -285,33 +292,33 @@ export class IpMainIdentComponent extends IpMainCommonController implements OnIn
         }
     }
 
-    setScreenViewOnly() {
+    setScreenViewOnly(): void {
         let combinedArrayOfAllSection = [ this.criticalView, this.adminDrawerView ];
         super.setScreenViewOnly(combinedArrayOfAllSection);
     }
 
-    findPlanner() {
+    findPlanner(): void {
         this.idSwitch = 'planner';
         this.loginIdFindForm.loadComponent().then(element => {
             element.showFindForm();
         })
     }
 
-    findStartBy() {
+    findStartBy(): void {
         this.idSwitch = 'started';
         this.loginIdFindForm.loadComponent().then(element => {
             element.showFindForm();
         })
     }
 
-    findSuper() {
+    findSuper(): void {
         this.idSwitch = 'super';
         this.loginIdFindForm.loadComponent().then(element => {
             element.showFindForm();
         })
     }
 
-    loginIdFindFormGridClickOK(rowData) {
+    loginIdFindFormGridClickOK(rowData: LoginIdFindFormEvent) {
         
         switch (this.idSwitch) {
             case 'planner':
@@ -327,13 +334,13 @@ export class IpMainIdentComponent extends IpMainCommonController implements OnIn
         }
     }
 
-    openPartFind() {
+    openPartFind(): void {
         this.partNumberFindForm.loadComponent().then(element => {
             element.showFindForm();
         })
     }
 
-    partNumberFindFormGridClickOK(rowData) {
+    partNumberFindFormGridClickOK(rowData: PartNumberFindFormEvent) {
         
         this.domain.inspectDetails.ipRec.partNumber = rowData[0].partNumber;
         this.domain.inspectDetails.ipRec.partDesc = rowData[0].partDesc;
@@ -343,14 +350,14 @@ export class IpMainIdentComponent extends IpMainCommonController implements OnIn
         this.valChanged();
     }
 
-    partSubLoad() {
+    partSubLoad(): void {
         this.domain.inspectDetails.ipRec.partDesc = null;
         this.domain.inspectDetails.ipRec.partRevision = null;
         this.autoFillProcessCodes();
         this.getPartNumberData();
     }
 
-    getPartNumberData() {
+    getPartNumberData(): void {
         if (this.domain.inspectDetails.ipRec.partNumber) {
             let params = {
                 "partNumber":   this.domain.inspectDetails.ipRec.partNumber,
@@ -369,7 +376,7 @@ export class IpMainIdentComponent extends IpMainCommonController implements OnIn
         }
     }
 
-    openProgramFind() {
+    openProgramFind(): void {
         let params: any = {};
         params.moduleType = 'IP';
         if (this.domain.inspectDetails.ipRec.contract) {
@@ -383,65 +390,65 @@ export class IpMainIdentComponent extends IpMainCommonController implements OnIn
         })
     }
 
-    programFindFormGridClickOK(rowData) {
+    programFindFormGridClickOK(rowData: ProgramFindFormEvent) {
        
         this.domain.inspectDetails.ipRec.programCode = rowData[0].programCode;
         this.valChanged();
     }
 
-    openCommodityFind() {
+    openCommodityFind(): void {
         this.commodityFindForm.loadComponent().then(element => {
             element.showFindForm();
         })
     }
 
-    commodityFindFormGridClickOK(rowData) {
+    commodityFindFormGridClickOK(rowData: CommodityFindFormEvent) {
        
         this.domain.inspectDetails.ipRec.commRefNum = rowData[0].commRefNum;
         this.valChanged();
     }
 
-    openPartGroupFind() {
+    openPartGroupFind(): void {
         this.partGroupFindForm.loadComponent().then(element => {
             element.showFindForm();
         })
     }
 
-    partGroupFindFormGridClickOK(rowData) {
+    partGroupFindFormGridClickOK(rowData: PartGroupFindFormEvent) {
         this.domain.inspectDetails.ipRec.partGroup = rowData[0].partGroup;
         this.valChanged();
     }
 
-    openProdGroupFind() {
+    openProdGroupFind(): void {
         this.productGroupFindForm.loadComponent().then(element => {
             element.showFindForm();
         })
     }
 
-    productGroupFindFormGridClickOK(rowData) {
+    productGroupFindFormGridClickOK(rowData: ProductGroupFindFormEvent) {
         this.domain.inspectDetails.ipRec.productGroup = rowData[0].productGroup;
         this.valChanged();
     }
 
-    openProdSubGroupFind() {
+    openProdSubGroupFind(): void {
         this.productSubGroupFindForm.loadComponent().then(element => {
             element.showFindForm();
         })
     }
 
-    productSubGroupFindFormGridClickOK(rowData) {
+    productSubGroupFindFormGridClickOK(rowData: ProductSubGroupFindFormEvent) {
       
         this.domain.inspectDetails.ipRec.productSubgroup = rowData[0].productSubgroup;
         this.valChanged();
     }
 
-    openWorkOrderFind() {
+    openWorkOrderFind(): void {
         this.workOrderFindForm.loadComponent().then(element => {
-            element.showFindForm();
+            element.showFindForm(false, false, 'parent');
         })
     }
 
-    selectWorkOrderFind(rowData) {
+    selectWorkOrderFind(rowData: WorkOrderFindFormEvent) {
 
         if (rowData) {
             this.setWorkOrderRelatedData(rowData);
@@ -449,7 +456,7 @@ export class IpMainIdentComponent extends IpMainCommonController implements OnIn
         }
     }
 
-    setWorkOrderRelatedData(woRec) {
+    setWorkOrderRelatedData(woRec: WorkOrderFindFormEvent) {
         this.domain.selectedWO = woRec;
         this.domain.inspectDetails.ipRec.workOrder = woRec.workOrder;
         this.domain.inspectDetails.ipRec.partNumber = woRec.partNumber;
@@ -460,7 +467,7 @@ export class IpMainIdentComponent extends IpMainCommonController implements OnIn
         this.getPartNumberData();
     }
 
-    openContractFind() {
+    openContractFind(): void {
         // openContractFindForm(this, 'IP');
         // angular.element('#contractQuery').modal('show');
 
@@ -469,13 +476,13 @@ export class IpMainIdentComponent extends IpMainCommonController implements OnIn
         })
     }
 
-    contractFindFormGridClickOK(rowData) {
+    contractFindFormGridClickOK(rowData: ContractFindFormEvent) {
        
         this.domain.inspectDetails.ipRec.contract = rowData[0].contract;
         this.valChanged();
     }
 
-    openProjectFind() {
+    openProjectFind(): void {
         let params: any = {};
         params.programCode = this.domain.inspectDetails.ipRec.programCode;
       
@@ -484,7 +491,7 @@ export class IpMainIdentComponent extends IpMainCommonController implements OnIn
         })
     }
 
-    projectFindFormGridClickOK(rowData) {
+    projectFindFormGridClickOK(rowData: ProjectFindFormEvent) {
 
         this.domain.inspectDetails.ipRec.project = rowData[0].project;
         this.domain.inspectDetails.ipRec.contract = rowData[0].contract;
@@ -493,7 +500,7 @@ export class IpMainIdentComponent extends IpMainCommonController implements OnIn
         this.valChanged();
     }
 
-    getProjectData() {
+    getProjectData(): void {
         if (!isNullOrEmpty(this.domain.inspectDetails.ipRec.project)) {
             let params = {
                 "project":      this.domain.inspectDetails.ipRec.project,
@@ -520,82 +527,82 @@ export class IpMainIdentComponent extends IpMainCommonController implements OnIn
         }
     }
 
-    openWorkCenterFind() {
+    openWorkCenterFind(): void {
         this.workCenterFindForm.loadComponent().then(element => {
             element.showFindForm();
         })
     }
 
-    workCenterFindFormGridClickOK(rowData) {
+    workCenterFindFormGridClickOK(rowData: WorkCenterFindFormEvent) {
      
-        this.domain.inspectDetails.ipRec.workCenter = rowData.workCenter;
+        this.domain.inspectDetails.ipRec.workCenter = rowData[0].workCenter;
         this.valChanged();
     }
 
-    openCustomerFind() {
+    openCustomerFind(): void {
         // openCustomerFindForm(this, "IP");
         this.customerFindForm.loadComponent().then(element => {
             element.showFindForm("IP");
         })
     }
 
-    customerFindFormGridClickOK(rowData) {
+    customerFindFormGridClickOK(rowData :CustomerFindFormEvent) {
        
         this.domain.inspectDetails.ipRec.customerNumber = rowData[0].customer;
         this.valChanged();
     }
 
-    openSupplierFind() {
+    openSupplierFind(): void {
         this.supplierFindForm.loadComponent().then(element => {
             element.showFindForm();
         })
     }
 
-    supplierFindFormGridClickOK(rowData) {
+    supplierFindFormGridClickOK(rowData: SupplierFindFormEvent) {
 
-        this.domain.inspectDetails.ipRec.supplier = rowData.supplierNumber;
+        this.domain.inspectDetails.ipRec.supplier = rowData[0].supplierNumber;
         this.valChanged();
     }
 
-    openFracasIdentifierFind() {
+    openFracasIdentifierFind(): void {
         this.fracasIdentifierFindForm.loadComponent().then(element => {
             element.showFindForm();
         })
     }
 
-    fracasIdentifierFindFormGridClickOK(rowData) {
+    fracasIdentifierFindFormGridClickOK(rowData: fracasIdentifierFindFormEvent) {
       
         this.domain.inspectDetails.ipRec.fracasIdentifier = rowData[0].fracasIdentifier;
         this.valChanged();
     }
 
-    openPartCriticalityForm() {
+    openPartCriticalityForm(): void {
         this.partCriticalityFindForm.loadComponent().then(element => {
             element.showFindForm();
         })
     }
 
-    partCriticalityFindFormGridClickOK(rowData) {
+    partCriticalityFindFormGridClickOK(rowData: PartCriticalityFindFormEvent) {
     
-        this.domain.inspectDetails.ipRec.partCriticalityCode = rowData.partCriticalityCode;
+        this.domain.inspectDetails.ipRec.partCriticalityCode = rowData[0].partCriticalityCode;
         this.valChanged();
     }
 
-    openOperationFind() {
-        let findFormParams: any = {};
-        findFormParams.appliesTo = [];
+    openOperationFind(): void {
+      
+        this.lookUpParams.appliesTo = [];
         if (this.myType && this.myType.filterOpcodeFindForm === 'T') {
-            findFormParams.filterOpcodeFindForm = "T";
+            this.lookUpParams.filterOpcodeFindForm = "T";
         }
-        findFormParams.appliesTo.push("APPLIES_TO_IP");
-        findFormParams.workOrder = this.domain.inspectDetails.ipRec.workOrder;
+        this.lookUpParams.appliesTo.push("APPLIES_TO_IP");
+        this.lookUpParams.workOrder = this.domain.inspectDetails.ipRec.workOrder;
         // openOperationFindForm(this, findFormParams);
         this.operationFindForm.loadComponent().then(element => {
             element.showFindForm();
         })
     }
 
-    selectOperationFind(rowData) {
+    selectOperationFind(rowData: OperationFindFormEvent) {
       
         if (rowData && rowData.length > 0) {
             this.domain.inspectDetails.ipRec.operationCode = rowData[0].operationCode;
@@ -604,7 +611,7 @@ export class IpMainIdentComponent extends IpMainCommonController implements OnIn
         }
     }
 
-    getOperationCodeData() {
+    getOperationCodeData(): void {
         this.domain.inspectDetails.processCodeRel = [];
         let oparm = {
             "operation":    this.domain.inspectDetails.ipRec.operationCode,
@@ -620,11 +627,11 @@ export class IpMainIdentComponent extends IpMainCommonController implements OnIn
         });
     }
 
-    operationCodeChanged() {
+    operationCodeChanged(): void {
         this.populateStepSubStep();
     }
 
-    populateStepSubStep() {
+    populateStepSubStep(): void {
         if (!isNullOrEmpty(this.domain.inspectDetails.ipRec.workOrder) && !isNullOrEmpty(this.domain.inspectDetails.ipRec.operationCode)) {
             this.getStepSubStep().then(data => {
                 if (data && data.length > 0) {
@@ -635,7 +642,7 @@ export class IpMainIdentComponent extends IpMainCommonController implements OnIn
         }
     }
 
-    getStepSubStep() {
+    getStepSubStep(): Promise<any> {
         let params = {
             "workOrder":     this.domain.inspectDetails.ipRec.workOrder,
             "operationCode": this.domain.inspectDetails.ipRec.operationCode,
@@ -651,19 +658,19 @@ export class IpMainIdentComponent extends IpMainCommonController implements OnIn
         });
     }
 
-    cancelIpIdent() {
+    cancelIpIdent(): void {
         this.domain.inspectDetails = lodash.cloneDeep(this.domain.origDetails);
         this.domain.recordEdited = false;
         this.domain.createIP = false;
         this.loadIPUILayout();
     }
 
-    valChanged() {
+    valChanged(): void {
         this.domain.recordEdited = true;
     }
 
    
-    inpspectionIdentProcessCodeModal() {
+    inpspectionIdentProcessCodeModal(): void {
         if (this.domain.inspectDetails.processCodeRel.length == 0) {
             this.disableProcessCodeDelete = true;
         }
@@ -672,9 +679,9 @@ export class IpMainIdentComponent extends IpMainCommonController implements OnIn
         this.inspectionIdentProcessCodeGridConfig = this.getInspectionIdentProcessCodeConfig();
     }
 
-    getInspectionIdentProcessCodeConfig(this) {
+    getInspectionIdentProcessCodeConfig(): TipGridConfig<any> {
         let gridConfig = GridComponent.getGridDefaultConfig(this.inspectionIdentProcessCodeGridContainer); //Load default config from Grid Component
-        gridConfig.columns = this.getInspectionIdentProcessCodeColumns(this.vari[0]);
+        gridConfig.columns = this.ipMainIdentService.getInspectionIdentProcessCodeColumns(this.vari[0]);
         gridConfig.height = 400;
         gridConfig.scrolling = {
             "mode": 'virtual',
@@ -710,7 +717,7 @@ export class IpMainIdentComponent extends IpMainCommonController implements OnIn
         }
     }
 
-    openProcessCodeGridFindForm() {
+    openProcessCodeGridFindForm(): void {
       
         this.processCodeFindForm.loadComponent().then(element => {
             element.showFindForm();
@@ -747,13 +754,13 @@ export class IpMainIdentComponent extends IpMainCommonController implements OnIn
         }
     }
 
-    removeProcessCode() {
+    removeProcessCode(): void {
         this.domain.inspectDetails.processCodeRel.splice(this.selectedProcessCodeIndex, 1);
         this.valChanged();
     }
 
-    autoFillProcessCodes() {
-        if (!this.isNullOrEmpty(this.domain.inspectDetails.ipRec.operationCode) && !this.isNullOrEmpty(this.domain.inspectDetails.ipRec.partNumber)) {
+    autoFillProcessCodes(): void {
+        if (!isNullOrEmpty(this.domain.inspectDetails.ipRec.operationCode) && !isNullOrEmpty(this.domain.inspectDetails.ipRec.partNumber)) {
             this.domain.inspectDetails.processCodeRel = [];
             let ipType = this.getIPType(this.domain.inspectDetails.ipRec.typeCode);
             let params = {
@@ -779,7 +786,7 @@ export class IpMainIdentComponent extends IpMainCommonController implements OnIn
         }
     }
 
-    validateIpChanges() {
+    validateIpChanges(): boolean {
         if (this.domain.inspectDetails.ipRec.lotQty === 0 ||
             (!isNullOrEmpty(this.domain.inspectDetails.ipRec.workOrder) && this.domain.inspectDetails.ipRec.lotQty > this.domain.selectedWO.orderQty)) {
             let warningMessage = this.getVariMessage("INSP_QTY_WARNING_IP_CREATE");
@@ -819,7 +826,7 @@ export class IpMainIdentComponent extends IpMainCommonController implements OnIn
         return true;
     }
 
-    saveIpIdent() {
+    saveIpIdent(): void {
         if (!this.validateIpChanges()) {
             return;
         }
@@ -860,9 +867,15 @@ export class IpMainIdentComponent extends IpMainCommonController implements OnIn
                         let warningMessage = data.traceableWarningMessage;
                         this.tipSharedService.messageDialogBoxAngularService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                     } else {
-                        this.ipInspectYesNoMessage = data.traceableWarningMessage;
+                        let ipInspectYesNoMessage = data.traceableWarningMessage;
                         this.ynSelect = "traceableWarn";
-                        // angular.element( '#warningMessYesNo' ).modal( 'show' ); to do
+                        this.tipSharedService.messageDialogBoxAngularService.show(ipInspectYesNoMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(res => {
+                            if(res == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                                this.clickWarningYes();
+                            } else {
+                                this.clickWarningNo();
+                            }
+                        })
                     }
                 } else {
                     this.setLookupObj(this.lookUpCreateElementById);
@@ -874,7 +887,7 @@ export class IpMainIdentComponent extends IpMainCommonController implements OnIn
                 this.domain.inspectDetails.ipRec.dueDate = frmtDateToDate(this.domain.inspectDetails.ipRec.dueDate);
                 this.domain.inspectDetails.ipRec.dateInsp = frmtDateToDate(this.domain.inspectDetails.ipRec.dateInsp);
                 this.domain.inspectDetails.ipRec.dateCompleted = frmtDateToDate(this.domain.inspectDetails.ipRec.dateCompleted);
-                // lodash.cloneDeep(this.domain.inspectDetails, this.domain.origDetails); to do
+                this.domain.origDetails = lodash.cloneDeep(this.domain.inspectDetails);
                 if (this.domain.createIP) {
                     this.updateOrAddInGrid();
                 }
@@ -885,7 +898,9 @@ export class IpMainIdentComponent extends IpMainCommonController implements OnIn
         });
     }
 
-    defaultUiFields() {
+    defaultUiFields(): void {
+
+        this.domain.inspectDetails.ipRec.ipTypeSelectionList = ['F', 'L', 'E', 'P']
         this.criticalView = [
             {
                 "id":             "ipsn",
@@ -895,7 +910,7 @@ export class IpMainIdentComponent extends IpMainCommonController implements OnIn
                 "isReadOnly":     true,
                 "isRequired":     false,
                 "drawRedBorder":  false,
-                "dataSource": this.domain.inspectDetails.ipRec,
+                "dataSource":      this.domain.inspectDetails.ipRec,
                 "bindValue":      "ipsn",
                 "helpdoc_key":    "SEQUENCE_NUMBER"
             },
@@ -923,7 +938,7 @@ export class IpMainIdentComponent extends IpMainCommonController implements OnIn
                 "dataSource":    this.domain.inspectDetails.ipRec,
                 "bindValue":         "iptype",
                 "ngChangeEvent": this.valChanged.bind(this),
-                "dropdownselection": [ 'F', 'L', 'P', 'E' ],
+                "dropdownselection": "ipTypeSelectionList",
                 "helpdoc_key":       "INSPECTION_TYPE"
             },
             {
@@ -992,7 +1007,7 @@ export class IpMainIdentComponent extends IpMainCommonController implements OnIn
                 "dataSource":        this.domain.inspectDetails.ipRec,
                 "bindValue":         "partRevision",
                 "maxlength":         20,
-                "ngChangeEvent":  this.valChanged.bind(this),
+                "ngChangeEvent":     this.valChanged.bind(this),
                 "helpdoc_key":       "PART_REVISION"
             },
             {
@@ -1536,12 +1551,12 @@ export class IpMainIdentComponent extends IpMainCommonController implements OnIn
                 "isReadOnly":              false,
                 "isRequired":              false,
                 "drawRedBorder":           false,
-                "dataSource":          this.domain.inspectDetails.ipRec,
+                "dataSource":               this.domain.inspectDetails.ipRec,
                 "bindValue":               "workSupervisor",
-                "ngClickEvent":         this.findSuper.bind(this),
-                "ngChangeEvent":        this.valChanged.bind(this),
+                "ngClickEvent":            this.findSuper.bind(this),
+                "ngChangeEvent":          this.valChanged.bind(this),
                 "isDrilldown":             true,
-                "drilldownClickEventName": "drilldownWorkSupervisor",
+                "drilldownClickEvent":   this.drilldownWorkSupervisor.bind(this),
                 "helpdoc_key":             "WORK_SUPERVISOR"
             },
             {
@@ -1585,7 +1600,7 @@ export class IpMainIdentComponent extends IpMainCommonController implements OnIn
                 "bindValue":               "startedBy",
                 "ngChangeEvent":        this.valChanged.bind(this),
                 "isDrilldown":             true,
-                "drilldownClickEventName": "drilldownStartedBy",
+                "drilldownClickEvent": this.drilldownStartedBy.bind(this),
                 "helpdoc_key":             "STARTED_BY"
             },
             {
@@ -1596,14 +1611,31 @@ export class IpMainIdentComponent extends IpMainCommonController implements OnIn
                 "isReadOnly":        false,
                 "isRequired":        true,
                 "drawRedBorder":     false,
-                "dataSource":    this.domain.inspectDetails.ipRec,
+                "dataSource":         this.domain.inspectDetails.ipRec,
                 "maxlength":         255,
                 "bindValue":         "comments",
-                "ngChangeEvent":  this.valChanged.bind(this),
-                "zoomMemoEventName": "openZoomMemoForm",
+                "ngChangeEvent":     this.valChanged.bind(this),
+                "zoomMemoEvent":     this.openZoomMemoForm.bind(this),
                 "isSummaryElement":  true,
                 "helpdoc_key":       "COMMENTS_GLOBAL"
             },
+            // {
+            //     "id":                      "comments",
+            //     "elementType":             "textarea",
+            //     "displayLabelID":          "SCHEDULE_COMMENTS",
+            //     "isVisible":               true,
+            //     "isReadOnly":              false,
+            //     "dataSource":              this.domain.inspectDetails.ipRec,
+            //     "ngChangeEvent":           this.valChanged.bind(this),
+            //     "bindValue":               "scheduleComments",
+            //     "zoomMemoEvent":           this.openZoomMemoForm.bind(this),
+            //     "isLockIconVisible":       false,
+            //     "isRequiredIconVisible":   false,
+            //     "isLookupIconVisible":     false,
+            //     "isNullIconVisible":       false,
+            //     "isValidationIconVisible": false,
+            //     "helpdoc_key":             "COMMENTS_GLOBAL"
+            // },
             {
                 "id":                "reinspect",
                 "elementType":       "checkbox",
@@ -1633,7 +1665,7 @@ export class IpMainIdentComponent extends IpMainCommonController implements OnIn
         ];
     }
 
-    typeCodesShift() {
+    typeCodesShift(): void {
         this.domain.inspectDetails.ipTypeObj = this.getIPType(this.domain.inspectDetails.ipRec.typeCode);
         this.myType = this.domain.inspectDetails.ipTypeObj;
         this.domain.inspectDetails.ipRec.typeRev = this.myType.typeRev;
@@ -1641,7 +1673,7 @@ export class IpMainIdentComponent extends IpMainCommonController implements OnIn
         this.setConditionalValues();
     }
 
-    loadIPUILayout() {
+    loadIPUILayout(): void {
         this.defaultUiFields();
         uiLayoutUtils.setEmptyDataSourceIfNullAndDefaultValues(this.criticalView);
         let combinedArrayOfAllSection = [ this.criticalView ];
@@ -1798,14 +1830,12 @@ export class IpMainIdentComponent extends IpMainCommonController implements OnIn
             }
         }
 
- 
-        Object.keys(this.lookUpCreateElementById).forEach((key) => {
-            let item = this.lookUpCreateElementById[key];
-            item.isReadOnly = (this.domain.readOnly || this.domain.inactiveList || this.domain.inspectDetails.ipRec.ipsn == null) ? true : item.isReadOnly;
-        });
+        this.lookUpCreateElementById.forEach((value, key) => {
+            value.isReadOnly = (this.domain.readOnly || this.domain.inactiveList || this.domain.inspectDetails.ipRec.ipsn == null) ? true : value.isReadOnly;
+        })
     }
 
-    setConditionalValues () {
+    setConditionalValues (): void {
         if (this.domain.inspectDetails.ipRec.ipsn) {
             this.myType = this.getIPType(this.domain.inspectDetails.ipRec.typeCode);
             if (this.myType && this.myType.defaultManProcRefToWo === 'T') {
@@ -1814,17 +1844,17 @@ export class IpMainIdentComponent extends IpMainCommonController implements OnIn
         }
     }
 
-    setLookupObj(val) {
+    setLookupObj(val: Map<string|number, TipQaUiElement>) {
         this.domain.lookupObj = val;
     }
 
-    workOrderChanged() {
+    workOrderChanged(): void {
         this.workOrderModified = true;
         this.domain.recordEdited = true;
         this.populateStepSubStep();
     }
 
-    getWorkOrderData() {
+    getWorkOrderData(): void {
         let ipType = this.getIPType(this.domain.inspectDetails.ipRec.typeCode);
         if (this.domain.inspectDetails.ipRec.workOrder && this.workOrderModified) {
             let params = {
@@ -1834,8 +1864,8 @@ export class IpMainIdentComponent extends IpMainCommonController implements OnIn
             this.ipMainIdentService.getWorkOrder(params).subscribe(data => {
                 if (data.message) {
                     if (ipType.woValidate == "V" || ipType.woValidate == "N") {
-                        this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
-                        // angular.element('#warningMessage').modal('show'); to do
+                        let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
+                        this.tipSharedService.messageDialogBoxAngularService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                     }
                 } else {
                     if (data.workOrder) {
@@ -1846,17 +1876,18 @@ export class IpMainIdentComponent extends IpMainCommonController implements OnIn
             });
         } else {
             if (ipType.woValidate == "V" || ipType.woValidate == "N") {
-                this.warningMessage = this.vari[0].ENTER_VALID_WORK_ORDER;
-                // angular.element('#warningMessage').modal('show'); to do
+                let warningMessage = this.vari[0].ENTER_VALID_WORK_ORDER;
+                this.tipSharedService.messageDialogBoxAngularService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+
             }
         }
     }
 
-    getLookupObj () {
+    getLookupObj (): Map<string|number, TipQaUiElement> {
         return this.domain.lookupObj;
     }
 
-    handleValidationErrors (message) {
+    handleValidationErrors (message: string): void {
         let errors;
         let isJson = true;
       
@@ -1915,7 +1946,7 @@ export class IpMainIdentComponent extends IpMainCommonController implements OnIn
         }
     }
 
-    showNextWarningMessage () {
+    showNextWarningMessage (): boolean {
        
         if (this.domain.savedDataWarningMsgs.length) {
             let key = this.domain.savedDataWarningMsgs[0][0];
@@ -1948,8 +1979,7 @@ export class IpMainIdentComponent extends IpMainCommonController implements OnIn
         }
     }
 
-    clickWarningYes () {
-        // angular.element( '#warningMessYesNo' ).modal( 'hide' ); to do
+    clickWarningYes (): void {
         switch ( this.ynSelect ) {
             case "traceableWarn":
                 this.domain.inspectDetails.userAcceptedWarnings.push("TRACEABLE_WARNING");
@@ -1961,8 +1991,7 @@ export class IpMainIdentComponent extends IpMainCommonController implements OnIn
         this.ynSelect = "";
     }
 
-    clickWarningNo () {
-        // angular.element( '#warningMessYesNo' ).modal( 'hide' ); to do
+    clickWarningNo (): void {
         switch ( this.ynSelect ) {
             default:
                 this.doFocusOnField();
@@ -1971,19 +2000,39 @@ export class IpMainIdentComponent extends IpMainCommonController implements OnIn
         this.ynSelect = "";
     }
 
-    doFocusOnField() {
+    doFocusOnField(): void {
         if (this.domain.focusId) {
             this.doFocus('#' + this.domain.focusId)
         }
     }
 
     
-    showAuditTrail() {
+    showAuditTrail(): void {
         this.auditTrailComponent.loadComponent()
             .then(element => {
                 element.showAuditTrail("IP", this.domain.inspectDetails.ipRec.ipsn, this.domain.inspectDetails.ipRec.businessUnit)
             })
         
+    }
+
+    cleanup(eventType: CleanUpEvents, transitionInfo?: StateTransitionInfo): boolean {
+        $log.info("cleanup eventType =" + eventType);
+        switch (eventType) {
+            case "stateChange":
+                super.cleanup()
+                $log.info("goingtostate=", transitionInfo.goingToState);
+                if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
+                    let warningMessage = this.vari[0].SAVE_DATA_WARNING;
+                    this.tipSharedService.messageDialogBoxAngularService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                    return false;
+                }
+                break;
+            case "unloadHandler":
+            case "tip:logout":
+                super.cleanup(eventType);
+                break;
+        }
+        return true;
     }
 
 }

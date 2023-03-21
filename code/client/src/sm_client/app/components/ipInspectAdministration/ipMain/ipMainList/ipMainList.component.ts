@@ -1,6 +1,6 @@
 import { Component, OnInit, AfterViewInit, OnDestroy, ViewChild } from "@angular/core";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
-import { IpMainDomain } from "../ipMain.domain";
+import { IpInspectRecordType, IpMainDomain } from "../ipMain.domain";
 import { IpMainService } from "../ipMain.service";
 import { IpMainCommonController } from "../ipMainCommon.controller";
 import { IpMainListService } from "./ipMainList.service";
@@ -10,7 +10,7 @@ import { TipGridConfig } from "../../../tipBasicComponents/grid/grid.types";
 import lodash from "lodash";
 import { GridComponent, gridDoubleClick } from "../../../tipBasicComponents/grid/grid.component";
 import { GridHelper } from "../../../tipBasicComponents/grid/gridHelper.util";
-import { QueryParamsType } from "../../../tipBasicComponents/query-builder/query-builder.types";
+import { QueryBuilderConfig, QueryBuilderField, QueryBuilderQueryType, QueryParamsType, QuerySourceType } from "../../../tipBasicComponents/query-builder/query-builder.types";
 
 
 @Component({
@@ -20,11 +20,11 @@ import { QueryParamsType } from "../../../tipBasicComponents/query-builder/query
 export class IpMainListComponent extends IpMainCommonController implements OnInit, AfterViewInit, OnDestroy {
     gridContainer: string;
     ipListGenericName: string;
-    results: any;
-    ipMaintenanceListGridConfig: TipGridConfig<any>;
-    addCol: any;
-    queryArg: any;
+    ipMaintenanceListGridConfig: TipGridConfig<IpInspectRecordType>;
+    addCol: {[key: string]: QueryBuilderField;};
+    queryArg: QueryBuilderConfig;
     gridHelper: GridHelper;
+    firstLoad: boolean;
 
     @ViewChild(GridComponent) gridComponent: GridComponent;
     
@@ -62,12 +62,9 @@ export class IpMainListComponent extends IpMainCommonController implements OnIni
     onConstructor(): void {
         this.gridContainer = GRID_CONTAINERS_GENERIC_NAMES.IP_MAIN_LIST_GRID_CONTAINER;
         this.ipListGenericName = GRID_CONTAINERS_GENERIC_NAMES.IP_MAIN_LIST_GRID_GENERIC_NAME;
-        this.results = null;
+        this.firstLoad = true;
      
-       
-        // if (this.$stateParams.data) {
-        //     this.passedQuery = this.$stateParams.data.params;
-        // } // to do
+
         this.addCol = {};
         this.addCol.active = {
             "display": 'ACTIVE',
@@ -85,7 +82,7 @@ export class IpMainListComponent extends IpMainCommonController implements OnIni
   
     }
 
-    activate() {
+    activate(): void {
         super.activate();
     }
 
@@ -94,11 +91,11 @@ export class IpMainListComponent extends IpMainCommonController implements OnIni
         this.loadIpListGrid($event.params, $event.querySource);
     }
 
-    clearIpQuery() {
+    clearIpQuery(): void {
         this.domain.qfQuery = {};
     }
 
-    loadIpListGrid(params, qsource) {
+    loadIpListGrid(params: QueryBuilderQueryType, qsource: QuerySourceType): void {
         if (!params) {
             return;
         }
@@ -137,7 +134,7 @@ export class IpMainListComponent extends IpMainCommonController implements OnIni
         });
     }
 
-    getListGridConfig() {
+    getListGridConfig(): TipGridConfig<IpInspectRecordType> {
         let gridConfig = GridComponent.getGridDefaultConfig(this.gridContainer);
         gridConfig.columns = this.ipMainListService.getIpMaintenanceListColumns(this.vari[0]);
         gridConfig.columnAutoWidth = true;
@@ -151,7 +148,7 @@ export class IpMainListComponent extends IpMainCommonController implements OnIni
             "pageSize": 8
         };
         gridConfig.scrolling = {
-            "mode": 'standard'
+            "mode": 'virtual'
         };
 
         gridConfig.height = 500;
@@ -166,9 +163,11 @@ export class IpMainListComponent extends IpMainCommonController implements OnIni
                 let filter = dataGrid.getCombinedFilter();
                 let sortOptions = dataGrid.getDataSource() ? dataGrid.getDataSource().sort() : null;
 
-                if (this.domain.ipSelectRow) {
+                if (this.domain.ipSelectRow && this.firstLoad) {
                     dataGrid.selectRowsByIndexes([dataGrid.getRowIndexByKey(this.domain.ipSelectRow)]);
+                    this.changeSelectedRow();
                 }
+                this.firstLoad = false;
 
                 this.domain.ipMapSource.filter(filter ? filter : null);
                 this.domain.ipMapSource.sort(sortOptions ? sortOptions : null);
@@ -185,10 +184,6 @@ export class IpMainListComponent extends IpMainCommonController implements OnIni
             }
         };
 
-        // let superOnRowScroll = gridConfig.onRowScroll; // to do
-        gridConfig.onSelectionChanged = (e) => {
-            // superOnRowScroll(e);
-        };
 
         gridConfig.onRowClick = (e) => {
             if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
@@ -207,10 +202,12 @@ export class IpMainListComponent extends IpMainCommonController implements OnIni
         return gridConfig;
     }
 
-    changeSelectedRow() {
+    changeSelectedRow(): void {
         let dataGrid = this.gridComponent.getGridInstance();
         if (this.domain.ipSelectRow) {
-            dataGrid.selectRows(this.domain.ipSelectRow, false);
+            dataGrid.selectRows([this.domain.ipSelectRow], false);
+            GridHelper.scrollToSelectedListRowAndPage(dataGrid, this.domain.currentIpRecordIndex, this.domain.ipSelectRow); // Updated
+            
         }
         if (!(this.domain.inspectDetails.ipRec.ipsn && this.domain.inspectDetails.ipRec.ipsn == this.domain.ipSelectRow.ipsn)) {
             this.getInspectionData();

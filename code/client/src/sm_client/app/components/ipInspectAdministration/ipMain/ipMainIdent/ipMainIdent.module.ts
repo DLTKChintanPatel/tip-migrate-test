@@ -7,11 +7,14 @@ import { UIRouterModule } from "@uirouter/angular";
 import { DxCheckBoxModule } from "devextreme-angular";
 import { GridModule } from "src/sm_client/app/components/tipBasicComponents/grid/grid.module";
 import { CommodityFindFormModule } from "../../../common/findFormAngular/commodityFindForm/commodityFindForm.module";
+import { ContractFindFormModule } from "../../../common/findFormAngular/contractFindForm/contractFindForm.module";
 import { CustomerFindFormModule } from "../../../common/findFormAngular/customerFindForm/customerFindForm.module";
 import { FracasIdentifierFindFormModule } from "../../../common/findFormAngular/fracasIdentifierFindForm/fracasIdentifierFindForm.module";
 import { LoginIdFindFormModule } from "../../../common/findFormAngular/loginIdFindForm/loginIdFindForm.module";
 import { OperationFindFormModule } from "../../../common/findFormAngular/operationFindForm/operationFindForm.module";
 import { PartCriticalityFindFormModule } from "../../../common/findFormAngular/partCriticalityFindForm/partCriticalityFindForm.module";
+import { PartGroupFindFormModule } from "../../../common/findFormAngular/partGroupFindForm/partGroupFindForm.module";
+import { PartNumberFindFormModule } from "../../../common/findFormAngular/partNumberFindForm/partNumberFindForm.module";
 import { ProcessFindFormModule } from "../../../common/findFormAngular/processFindForm/processFindForm.module";
 import { ProductGroupFindFormModule } from "../../../common/findFormAngular/productGroupFindForm/productGroupFindForm.module";
 import { ProductSubGroupFindFormModule } from "../../../common/findFormAngular/productSubGroupFindForm/productSubGroupFindForm.module";
@@ -42,13 +45,16 @@ import { ipMainIdentState } from "./ipMainIdent.state";
         FracasIdentifierFindFormModule,
         WorkCenterFindFormModule,
         SupplierFindFormModule,
+        PartGroupFindFormModule,
         CustomerFindFormModule,
         ProjectFindFormModule,
         ProductGroupFindFormModule,
         ProductSubGroupFindFormModule,
         PartCriticalityFindFormModule,
+        PartNumberFindFormModule,
         ProcessFindFormModule,
         CommodityFindFormModule,
+        ContractFindFormModule,
         TipInfoDrilldownModule,
         TipZoomMemoFormModule,
         TipQaUiModule,

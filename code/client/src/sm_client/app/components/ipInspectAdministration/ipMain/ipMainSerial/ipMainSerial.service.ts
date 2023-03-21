@@ -1,6 +1,9 @@
 import { Injectable } from "@angular/core";
 import { map } from "rxjs/operators";
 import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
+import { IPInspectionResponseDTO } from "src/sm_client/app/common/dataservice/dto/iPInspectionResponseDTO.model";
+import { SerialDispositionRequestDTO } from "src/sm_client/app/common/dataservice/dto/serialDispositionRequestDTO.model";
+import { SerialNumberRangeRequestDTO } from "src/sm_client/app/common/dataservice/dto/serialNumberRangeRequestDTO.model";
 import { TipGridColumn } from "../../../tipBasicComponents/grid/grid.types";
 
 @Injectable({
@@ -37,9 +40,21 @@ export class IpMainSerialService {
         return column;
     }
 
-    saveIpIdent(params) {
+    saveIpIdent(params: IPInspectionResponseDTO) {
         return this.angularDataService.updateIpRecord(params).pipe(
             map(response => response.body)
         );
+    }
+
+    getSerialDispositionFail(params: SerialDispositionRequestDTO) {
+        return this.angularDataService.getSerialDispositionFail(params).pipe(
+            map(response => response.body)
+        )
+    }
+
+    getSerialNumberRange(params: SerialNumberRangeRequestDTO) {
+        return this.angularDataService.getSerialNumberRange(params).pipe(
+            map(response => response.body)
+        )
     }
 }

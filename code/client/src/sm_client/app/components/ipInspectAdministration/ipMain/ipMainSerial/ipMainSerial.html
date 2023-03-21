@@ -2,15 +2,15 @@
     <div class="row">
         <div class="col-md-2">
             <label>{{vari[0].SERIALIZED_RECEIPT}}</label>
-            <input type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F" (ngModelChange)="valChanged()" [disabled]="domain.inspectDetails.ipRec.serializedFrmHst == 'T' || domain.inspectDetails.serialList.length> 0 || domain.readOnly" [(ngModel)]="domain.inspectDetails.ipRec.isSerialized" (focus)="helpModalListener(vari[0].SERIALIZED_RECEIPT, 'Serialized_Receipt_Inspection')" />
+            <input type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F" (ngModelChange)="valChanged()" [disabled]="isReadOnly() || domain.inspectDetails.ipRec.serializedFrmHst == 'T' || domain.inspectDetails.serialList.length> 0 || domain.readOnly" [(ngModel)]="domain.inspectDetails.ipRec.isSerialized" (focus)="helpModalListener(vari[0].SERIALIZED_RECEIPT, 'Serialized_Receipt_Inspection')" />
         </div>
         <div class="col-md-3">
             <label>{{vari[0].SERIAL_NUMBERS_FROM_HOST}}</label>
-            <input type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F" [disabled]="domain.inspectDetails.ipRec.isSerialized != 'T' || domain.readOnly" (ngModelChange)="valChanged()" [(ngModel)]="domain.inspectDetails.ipRec.serializedFrmHst" (focus)="helpModalListener(vari[0].SERIAL_NUMBERS_FROM_HOST, 'Serial_Number_From_Host')" />
+            <input type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F" [disabled]="isReadOnly() || domain.inspectDetails.ipRec.isSerialized != 'T' || domain.readOnly" (ngModelChange)="valChanged()" [(ngModel)]="domain.inspectDetails.ipRec.serializedFrmHst" (focus)="helpModalListener(vari[0].SERIAL_NUMBERS_FROM_HOST, 'Serial_Number_From_Host')" />
         </div>
         <div class="col-md-7">
             <div class="pull-right">
-                <button class="btn btn-md btn-primary" [disabled]="domain.inspectDetails.ipRec.isSerialized != 'T' || domain.readOnly" (click)="addRemoveSerialNum()">{{vari[0].ADD_REMOVE_SERIAL}}</button>
+                <button class="btn btn-md btn-primary" [disabled]="isReadOnly() || domain.inspectDetails.ipRec.isSerialized != 'T' || domain.readOnly" (click)="addRemoveSerialNum()">{{vari[0].ADD_REMOVE_SERIAL}}</button>
             </div>
         </div>
     </div>
@@ -105,7 +105,7 @@
                                 </button>
                             </div>
                             <div class="col-sm-3">
-                                <button type="button" class="btn btn-default" [disabled]="disOkRemoveSerialBtn"
+                                <button type="button" class="btn btn-default" [disabled]="isReadOnly() || disOkRemoveSerialBtn"
                                     attr.title="{{vari[0].REMOVE}}" (click)="removeSerialNum()">{{vari[0].REMOVE}} </button>
                             </div>
                         </div>
@@ -137,4 +137,4 @@
 </div>
 
 
-<tip-two-pane-form [lang]="vari[0]"></tip-two-pane-form>
+<tip-two-pane-form [lang]="vari[0]" (onOkClicked)="twoPaneDone()"></tip-two-pane-form>
