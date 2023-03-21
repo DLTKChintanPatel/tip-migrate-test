@@ -1,10 +1,10 @@
 
 export interface SnDefectPopupDTO {
-    chamber?: Byte;
+    chamber?: number;
     testSet?: string;
-    system?: Byte;
+    system?: number;
     station?: string;
-    channel?: Byte;
+    channel?: number;
     cycle?: string;
     temp?: string;
     voltage?: string;

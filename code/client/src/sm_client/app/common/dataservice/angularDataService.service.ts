@@ -8510,15 +8510,25 @@ export class AngularDataService {
 
     getMRUList(mapname: string): string[] {
         if (!this.mruMapLoaded) {
-            this.readMRUItems();
-        }
-        if (mapname) {
-            let rmap = this.mruMap.get(mapname);
-            if (!rmap) {
-                rmap = [];
-                this.mruMap.set(mapname, rmap);
+            this.readMRUItems().then(() => {
+                if (mapname) {
+                    let rmap = this.mruMap.get(mapname);
+                    if (!rmap) {
+                        rmap = [];
+                        this.mruMap.set(mapname, rmap);
+                    }
+                    return rmap;
+                }
+            });
+        } else {
+            if (mapname) {
+                let rmap = this.mruMap.get(mapname);
+                if (!rmap) {
+                    rmap = [];
+                    this.mruMap.set(mapname, rmap);
+                }
+                return rmap;
             }
-            return rmap;
         }
     }
 
@@ -8549,13 +8559,13 @@ export class AngularDataService {
         }
     }
 
-    readMRUItems(): void {
+    readMRUItems(): Promise<void> {
         let req: UserSettingsRequestDTO = {
             "loginId": this.getUser().getUserData().loginId,
             "lData":   JSON.stringify([])
         };
         this.mruMapLoaded = true;
-        this.doPut<UserSettingsResponseDTO>("web/getMRUItems", req).pipe(map(response => response.body)).subscribe(resp => {
+        return firstValueFrom(this.doPut<UserSettingsResponseDTO>("web/getMRUItems", req).pipe(map(response => response.body))).then(resp => {
             if (resp.ldata !== undefined && resp.ldata !== null && resp.ldata !== "") {
                 let pairArray = JSON.parse(resp.ldata);
                 for (let pair of pairArray) {

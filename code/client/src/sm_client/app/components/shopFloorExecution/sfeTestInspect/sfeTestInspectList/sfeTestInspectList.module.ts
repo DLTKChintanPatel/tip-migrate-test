@@ -6,6 +6,7 @@ import { UIRouterModule } from "@uirouter/angular";
 import { TipInfoDrilldownModule } from "../../../common/tipInfoDrilldown/tipInfoDrilldown.module";
 import { GridModule } from "../../../tipBasicComponents/grid/grid.module";
 import { SfeTestInspectListComponent } from "./sfeTestInspectList.component";
+import { sfeTestInspectListState } from "./sfeTestInspectList.state";
 
 @NgModule({
     imports: [
@@ -16,10 +17,11 @@ import { SfeTestInspectListComponent } from "./sfeTestInspectList.component";
         TipInfoDrilldownModule,
         UIRouterModule.forChild({
             states: [
+                sfeTestInspectListState
             ]
           }),
     ],
     declarations: [SfeTestInspectListComponent],
 })
 
-export class SfeTestInspectNcCreateModule {};
+export class SfeTestInspectListModule {};

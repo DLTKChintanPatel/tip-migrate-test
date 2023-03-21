@@ -11,7 +11,7 @@ import './nonconformance/ncAdministration/ncGeneral/programToNcrApprovalRelation
 import './nonconformance/ncAdministration/ncGeneral/projectToNcrApprovalRelation/projectToNcrApprovalRelation';
 // import './nonconformance/ncAdministration/ncGeneral/dayOfWeek/dayOfWeek';
 import './serializedTestInspection/snGeneral/traceableElementTransactions/traceableElementTransactions';
-import testInspection  from './serializedTestInspection/TestInspect/testInspect';
+// import testInspection  from './serializedTestInspection/TestInspect/testInspect';
 import './serializedTestInspection/snGeneral/traceElementStatus/traceElementStatus';
 import './serializedTestInspection/snGeneral/serialNumAssignments/serialNumAssignments';
 import './serializedTestInspection/snProcess/viewDpmResults/viewDpmResults';
@@ -301,7 +301,7 @@ export default angular.module('app.components', [
     // "app.ipfai",
     // "app.firstpassyield",
     "app.rifai",
-    testInspection.name,
+    // testInspection.name,
     // 'app.advproductquality',
     // apqNotificationTemplate.name,
     // apqType.name,

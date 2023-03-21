@@ -5,6 +5,7 @@ import { BrowserModule } from "@angular/platform-browser";
 import { UIRouterModule } from "@uirouter/angular";
 import { GridModule } from "../../../tipBasicComponents/grid/grid.module";
 import { SfeTestInspectNcCreateComponent } from "./sfeTestInspectNcCreate.component";
+import { sfeTestInspectNcCreateState } from "./sfeTestInspectNcCreate.state";
 
 @NgModule({
     imports: [
@@ -14,6 +15,7 @@ import { SfeTestInspectNcCreateComponent } from "./sfeTestInspectNcCreate.compon
         GridModule,
         UIRouterModule.forChild({
             states: [
+                sfeTestInspectNcCreateState
             ]
           }),
     ],

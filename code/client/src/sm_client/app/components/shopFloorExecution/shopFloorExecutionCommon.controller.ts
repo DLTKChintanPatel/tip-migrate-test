@@ -16,7 +16,7 @@ import { WorkOrderOperationRequestDTO } from "../../common/dataservice/dto/workO
 import { ShopFloorExecutionComponent } from "./shopFloorExecution.component";
 import { WorkOrderOperationsListResponseDTO } from "../../common/dataservice/dto/workOrderOperationsListResponseDTO.model";
 import { WorkOrderOperationStepModifiedResponseDTO } from "../../common/dataservice/dto/workOrderOperationStepModifiedResponseDTO.model";
-import { GRID_CONTAINERS_GENERIC_NAMES, ITEM_MASTER_HOLD, MESSAGE_DIALOG_BOX } from "../common/enums-angular";
+import { GRID_CONTAINERS_GENERIC_NAMES, INFO_DRILLDOWN_TYPE, ITEM_MASTER_HOLD, MESSAGE_DIALOG_BOX } from "../common/enums-angular";
 import { ActionItem } from "../../common/dataservice/domain/actionItem.model";
 import { OperationStepBatchDTO } from "../../common/dataservice/dto/operationStepBatchDTO.model";
 import { SFEToolUsageDTO } from "../../common/dataservice/dto/sFEToolUsageDTO.model";
@@ -108,6 +108,7 @@ import { GridHelper } from "../tipBasicComponents/grid/gridHelper.util";
 import { DataSegmentOverrideRequestDTO } from "../../common/dataservice/dto/dataSegmentOverrideRequestDTO.model";
 import { AssignedSerialNumberForWorkOrderDTO } from "../../common/dataservice/dto/assignedSerialNumberForWorkOrderDTO.model";
 import { Column, DataType } from "devextreme/ui/data_grid";
+import { InfoDrilldownRequestDTO } from "../../common/dataservice/dto/infoDrilldownRequestDTO.model";
 
 export const TRANSPARENT_IMAGE = "R0lGODlhAQABAPAAAP///wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw==";
 export class ShopFloorExecutionCommonController extends BaseComponentController {
@@ -1459,7 +1460,7 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
                     .then(() => {
                         if (this.domain.workOrderSerializable) {
                             if (completeAll) {
-                                this.domain.notCompletedSerials = this.domain.notCompletedSerials.filter(function (x) {
+                                this.domain.notCompletedSerials = this.domain.notCompletedSerials.filter((x) => {
                                     return !this.domain.scrapStatusBySerial[x];
                                 });
                                 if (!this.isStepAlreadyReversedFromComplete
@@ -8364,7 +8365,7 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
     showSideBar(): void {
         $('body').addClass("page-sidebar-closed");
         $('#sideBarMenu').addClass("page-sidebar-menu-closed");
-        document.getElementById("operationQuickView").style.width = "";
+        // document.getElementById("operationQuickView").style.width = "";
         this.domain.firstPaneVisible = true;
         let dataGrid = this.domain.sfeOperationQuickDataGrid.getGridInstance();
         if (dataGrid && this.domain.currentOperationInfo.woOperationStepRecord) {
@@ -8378,8 +8379,8 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
 
     hideSideBar(): void {
         this.domain.firstPaneVisible = false;
-        document.getElementById("operationQuickView").style.width = "0px";
-        document.getElementById("shopFloorUi").style.marginLeft = "0px";
+        // document.getElementById("operationQuickView").style.width = "0px";
+        // document.getElementById("shopFloorUi").style.marginLeft = "0px";
     }
 
     hideFirstPane(): void {
@@ -8856,6 +8857,15 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
                 resolve();
             }
         });
+    }
+    
+    viewInfoDrilldown(value: string, caption: string, drilldownType: string): void {
+        let params: InfoDrilldownRequestDTO = {
+            drilldownType: INFO_DRILLDOWN_TYPE[drilldownType],
+            drilldownValue: value,
+            businessUnit: this.userData.businessUnit
+        }
+        this.domain.infoDrillDownComponent.loadComponent().then(element => element.showInfoDrilldown(caption, params));
     }
 
 }

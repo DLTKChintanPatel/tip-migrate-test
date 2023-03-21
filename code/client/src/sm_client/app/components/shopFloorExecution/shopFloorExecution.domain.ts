@@ -51,11 +51,13 @@ import { SfeClockSubDTO } from "../../common/dataservice/domain/SfeClockSubDTO.m
 import { TipSfeClockComponent } from "../common/tipSfeClockAngular/tipSfeClock.component";
 import { DataSegmentSupOverride } from "../../common/dataservice/domain/dataSegmentSupOverride.model";
 import { MaterialExpirSupOverride } from "../../common/dataservice/domain/materialExpirSupOverride.model";
+import { TipSfeQueryBuilderModuleType } from "../tipBasicComponents/sfe-query-builder/sfe-query-builder.types";
+import { TipDownloadFileComponent } from "../tipBasicComponents/tip-download-file/tip-download-file.component";
 
 
 export type DmDomainEvents = "PROCESS_DM" | "BATCH_LOCKED" | "OP_STEP_READONLY_LOGIC_CHANGED" | "LOAD_OPERATIONS" | "GROUP_MANAGEMENT_MODAL_CLOSED" | "FOCUS_ON_INSTRUCTION_DATA_SEGMENT"
       | "CHECK_OP_VALIDATION" | "LAUNCH_GROUP_MANAGEMENT" | "BATCH_RECORD_CANCELED"  | "SFE_RECORD_CHANGED" | "OPERATION_CHANGED" | "BATCH_NUMBER_UPDATE" | "UPDATED_INSPECTION_FOR_OPERATION" 
-      | "UPDATE_OP_NOTES" | "UPDATE_OP_STATUS";
+      | "UPDATE_OP_NOTES" | "UPDATE_OP_STATUS" | "UPDATE_STEP_NC_STATUS";
 
 const TIC: WeakMap<any, any> = new WeakMap();
 
@@ -340,6 +342,13 @@ export class ShopFloorExecutionDomain extends EventQueueService<DmDomainEvents,a
     pieceLevelDataCaptureDataGrid: GridComponent;
     timeLapseSerializedBatchSelectDataGrid: GridComponent;
     refreshPromise: Promise<void>;
+    focusId: string;
+    savedDataWarningMsgs: string[][];
+    userAcceptedWarnings: string[];
+    sfeOperation: ShopFloorOperationInfo;
+    step: ShopFloorWorkOrderStep;
+    woInfo: ShopFloorWorkOrderItem;
+    clockState: SfeClock;
     timeLapseWarningResolveFunc: () => void;
     groupManagementCompleteBatchDeferred: (groupManagementCompletionStatus: GroupManagementCompletionStatus) => void;
     timeLapsePromptCheckDeferred: (currentSetWorkingQuantityParams?: SetWorkingQuantityParam) => void;
@@ -378,6 +387,7 @@ export class ShopFloorExecutionDomain extends EventQueueService<DmDomainEvents,a
     opMapSource: DataSource;
     preventOpStepSelectionChangeDueToLinkedNCInProgress: boolean;
     serialNumbersClickOK: Function;
+    tipDownloadFileComponent: TipDownloadFileComponent;
 
     customDatCalcDataGridsOnShopData: QueryList<GridComponent>;
     invItemNumberDataGridsOnShopData: QueryList<GridComponent>;
@@ -560,11 +570,11 @@ export class ShopFloorExecutionDomain extends EventQueueService<DmDomainEvents,a
         this.current.selectedListRow = selectedListRow;
     }
 
-    getQueryType(): string {
+    getQueryType(): TipSfeQueryBuilderModuleType {
         return this.current.queryType;
     }
 
-    setQueryType(qt: string) {
+    setQueryType(qt: TipSfeQueryBuilderModuleType) {
         if (qt == "SFE_WO" && this.current != this.infoWO) {
             this.current = this.infoWO;
         }

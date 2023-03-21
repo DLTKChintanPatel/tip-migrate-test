@@ -6,7 +6,7 @@ import { ShopFloorExecutionService } from "./shopFloorExecution.service";
 import { TipSharedService } from '../../sharedTools/tipSharedService.service';
 import { GRID_CONTAINERS_GENERIC_NAMES, INFO_DRILLDOWN_TYPE, ITEM_MASTER_HOLD, MESSAGE_DIALOG_BOX } from "../common/enums-angular";
 import $log from 'hlog';
-import { hideModal, showModal } from '../../utils/htmlComponentUtils';
+import { hideModal, openTabFunction, showModal } from '../../utils/htmlComponentUtils';
 import { TipQaUiElement, TipQaUiElementId } from '../tipBasicComponents/tip-qa-ui/tip-qa-ui.types';
 import { TipAttachmentBarComponent, TipAttachmentSettings } from '../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
 import lodash from 'lodash';
@@ -354,7 +354,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
     actionItemLockStatusMessage: string;
     actionItemLockedNum: number;
     actionItemlockedByOther: boolean;
-    selectedActionItem: ActionItem;
+    selectedActionItem: ActionItem = {};
     originalActionItem: ActionItem;
     actionItemHistoryList: ActionItem[];
     actionItemRecordsList: ActionItem[];
@@ -886,6 +886,13 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
             this.domain.sfeOperationQuickListGenericName, this.sfeOperationQuickDataGrid.getGridInstance());
         this.domain.sfeOperationQuickGridConfig = this.OperationQuickGetGridConfig();
         this.domain.tipSfeClockComponent = this.tipSfeClockComponent;
+        this.domain.tipDownloadFileComponent = this.tipDownloadFileComponent;
+        this.domain.timeLapseSerializedBatchSelectGridHelper = new GridHelper(this.tipSharedService.dataService, this.domain.timeLapseSerializedBatchSelectGridContainer, 
+            this.domain.timeLapseSerializedBatchSelectGenericName, this.timeLapseSerializedBatchSelectDataGrid.getGridInstance());
+        this.actionItemGridHelper = new GridHelper(this.tipSharedService.dataService, this.actionItemsGridContainer, 
+            this.actionItemsListGridGenericName, this.actionItemDataGrid.getGridInstance());
+        this.tcLowerLevelGridHelper = new GridHelper(this.tipSharedService.dataService, this.tcLowerLevelGridContainer, 
+            this.tcLowerLevelConfigGenericName, this.tcLowerLevelDataGrid.getGridInstance());
     }
 
     activate(): void {
@@ -1330,8 +1337,6 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
         }
     }
     
-    
-    // TODO Migration: will add onOkClickMultiple event for work order find form
     selectWorkOrderFind(selectedRows: WorkOrderFindFormListEvent): void {
         $log.info("selectWorkOrderFind");
         if (selectedRows) {
@@ -1372,7 +1377,6 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
         }
     }
     
-    // TODO Migration after find form components are viewed using view child
     openQEFind(): void {
         $log.info("openQEFind");
         // TODO
@@ -2161,6 +2165,20 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
         // }
     }
 
+    loadPieceLevelDataCaptureGrid(groupManagementInfo: OperationStepBatchDTO): void {
+        this.pieceLevelElementsGridCanEdit = !this.recordIsViewOnly;
+        this.showPieceDataHistory = false;
+        this.pieceLevelElementsConfigGenericName = 'pieceLevelDataCapture' + (!this.objectIsEmpty(groupManagementInfo) ? groupManagementInfo.operationCode : this.domain.currentOperationInfo.woOperationStepRecord.operationCode);
+        this.pieceLevelGridFirstRender = true;
+        this.pieceLevelElementsGridConfig = this.getPieceLevelElementsGridConfig(this);
+        if (this.pieceLevelDataCaptureDataGrid) {
+            let dataGrid = this.pieceLevelDataCaptureDataGrid.getGridInstance();
+            if (dataGrid) {
+                dataGrid.refresh();
+            }
+        }
+    }
+
     getSavedPieceLevelData(): void {
         this.pieceLevelGridDataChanged = true;
         this.getSavedElementsData();
@@ -2220,7 +2238,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
             batchNumber = batchRecord.batchNumber;
         }
         let pieceDataForCurrentBatch: SnCustomData[] = dataFromDb.filter(item => item.batchNumber == batchNumber);
-        let maxRevision = Math.max.apply(Math, pieceDataForCurrentBatch.map(item => item.revision)); //! ToDo Type
+        let maxRevision = Math.max.apply(Math, pieceDataForCurrentBatch.map(item => item.revision)); 
         let qty = this.domain.currentSelectedBatch ? this.domain.currentSelectedBatch.quantity : this.domain.currentOperationInfo.woOperationStepRecord.workOrderQty;
         for (let revision = maxRevision; revision >= 1; revision--) {
             let savedData = pieceDataForCurrentBatch.filter(row => row.revision === revision);
@@ -2506,7 +2524,6 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
         return (this.domain.batchList && this.domain.batchList.length > 1 && this.domain.currentSelectedBatchIndex < (this.domain.batchList.length - 1) && !this.domain.isNewBatch);
     }
 
-    //! TODO Migration
     fullScreenModal() {
         if (angular.element('#pageContent').hasClass("no-margin")) {
             angular.element("#stickySidebar").show();
@@ -2676,7 +2693,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
 
     sideBar(): void {
         $log.info("sideBar");
-        if (document.getElementById("operationQuickView").style.width == "0px") {
+        if (!this.domain.firstPaneVisible) {
             this.showSideBar();
         } else {
             this.hideSideBar();
@@ -3313,7 +3330,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
     clockOffWitness(): void {
         if (this.userData.businessUnitObj.gBusinessUnitExt.sfeClockOnAutoPrompt === "T"
                 && this.witnessClockState && this.witnessClockState.transactType == 'I' && this.isWitnessClockStateCurrentOp()) {
-            this.tipSfeClockComponent.runClockOff(this.witnessLoginId, this.domain, this).then(result => {
+            this.tipSfeClockComponent.runClockOff(this.witnessLoginId, this.domain, this.userData).then(result => {
                 if (result.loggedOff) {
                     this.getClockState(this.witnessLoginId);
                 }
@@ -3326,7 +3343,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
             this.warningMessage = this.vari[0].WARN_ENTER_WITNESS_COMMENT;
             this.showWarningMessageOk(this.warningMessage);
         } else {
-            TipAttachmentBarComponent.saveAttachmentBars([ this.witnessCommentAttachmentComponent ]).then(() => { //! TODO Migrate latter
+            TipAttachmentBarComponent.saveAttachmentBars([ this.witnessCommentAttachmentComponent ]).then(() => { 
                 setTimeout(() => {
                     this.validateWitnessSkillLevel();
                 }, 0);
@@ -3665,7 +3682,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
         let failed: boolean = false;
         let customElementSource: SfeTipQaUiElement[] = objectIsEmpty(groupManagementInfo) ? this.customDataCaptureView : this.customDataCaptureInstView;
         this.customeDataWarningMessage = "";
-        for (let  i = 0; i <= dataToSave.length - 1; i++) { //! TODO Migrate latter
+        for (let  i = 0; i <= dataToSave.length - 1; i++) { 
             if ( (dataToSave[i].numberValue || dataToSave[i].numberValue == 0) && ((dataToSave[i].numberValue > dataToSave[i].numMaxValue) || (dataToSave[i].numberValue < dataToSave[i].numMinValue))) {
                 if (this.elementMap && this.elementMap.get(dataToSave[i].elementId)) {
                     let range = dataToSave[i].numMinValue + " to " + dataToSave[i].numMaxValue;
@@ -4053,12 +4070,12 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
                         case 'datetime':
                         case 'datetimewithstamp':
                         case 'timeLapseEvent': {
-                            data.dateValue = this.customElementData[key] ? frmtDateDetailedToDate(this.customElementData[key], true) : null;
+                            data.dateValue = this.customElementData[key] ? dateToFrmtDateDetailedWithoutAmPm(this.customElementData[key], true) : null;
                             break;
                         }
                         case 'timeControlled': {//TODO
-                            data.startTime = this.customElementData[key + 'ev2'] ? frmtDateDetailedToDate(this.customElementData[key + 'ev2'], true) : null;
-                            data.endTime = this.customElementData[key + 'ev3'] ? frmtDateDetailedToDate(this.customElementData[key + 'ev3'], true) : null;
+                            data.startTime = this.customElementData[key + 'ev2'] ? dateToFrmtDateDetailedWithoutAmPm(this.customElementData[key + 'ev2'], true) : null;
+                            data.endTime = this.customElementData[key + 'ev3'] ? dateToFrmtDateDetailedWithoutAmPm(this.customElementData[key + 'ev3'], true) : null;
                             data.elapsedTime = this.customElementData[key];
                             data.textValue = this.customElementData[key + 'oven'];
                             break;
@@ -4665,7 +4682,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
 
     getLowerLevelGridConfig(userCanEdit: boolean, isSerialized: boolean, sendWoMaterialTransactToOracle: boolean): TipGridConfig<SfeTcLowerLevel> {
         let gridConfig = GridComponent.getGridDefaultConfig(this.tcLowerLevelGridContainer); //Load default config from Grid Component
-        gridConfig.columns = this.shopFloorExecutionService.getLowerLevelGridColumns(self, userCanEdit, isSerialized, sendWoMaterialTransactToOracle);
+        gridConfig.columns = this.shopFloorExecutionService.getLowerLevelGridColumns(this, userCanEdit, isSerialized, sendWoMaterialTransactToOracle);
         gridConfig.columnAutoWidth = true;
         gridConfig.keyExpr = "id";
         gridConfig.editing = {
@@ -5338,7 +5355,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
     }
 
     assetNumberFindFormGridClickOK(data: AssetNumberFindFormResponseType): void {
-        this.toolNumEntry.toolNum = data[0].toolNum;
+        this.toolNumEntry.toolNum = data.selectedRows[0].toolNum;
     }
 
     dismissPushUpdate() {
@@ -5367,7 +5384,6 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
 
     getTravelerReportGridConfig(): TipGridConfig<ShopFloorWorkOrderStep> {
         let travelerReportGridConfig = GridComponent.getGridDefaultConfig(this.domain.opGridContainer);   //Load default config from Grid Component
-        // TODO Migration need to on cell prepared
         travelerReportGridConfig['columns'] =  [
             {
                 "alignment":    'center',
@@ -5619,14 +5635,14 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
     }
 
     createTc() {
-        this.tccTopView = this.getTccTop();
-        this.tccMiddleView = this.getTccMiddle();
-        this.tccBottomView = this.getTccBottom();
         let combinedArrayOfAllSection = [ this.tccTopView, this.tccMiddleView, this.tccBottomView ];
         this.lookUpUIElementById = uiLayoutUtils.createAndLoadLookUpMap(combinedArrayOfAllSection);
         let dataGrid = this.serialNumbersDataGrid.getGridInstance();;
         let selectedRows = dataGrid.getSelectedRowsData();
         this.initCreateConfig(selectedRows);
+        this.tccTopView = this.getTccTop();
+        this.tccMiddleView = this.getTccMiddle();
+        this.tccBottomView = this.getTccBottom();
         this.assignViewDataSourcesTc(this.tccTopView, this.tccMiddleView, this.tccBottomView);
         showModal('#sfeSnCreateConfigModal');
     }
@@ -6296,7 +6312,8 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
         return true;
     }
 
-    dataCollectionClicked(): void {
+    dataCollectionClicked(event: Event): void {
+        this.openTabFunction(event, 'customElements', 'shopDataTabContent', 'shopDataTabLink')
         this.triggerAutomaticBatchCreationForSingleQtyWO(this.customDataCaptureView, false);
         if (this.selectedTab == '') {
             let element = this.customDataCaptureView.find(x => x.elementType == 'timeControlled');
@@ -8711,7 +8728,8 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
         }
     }
 
-    groupManagementWorkOrderTabClicked(): void {
+    groupManagementWorkOrderTabClicked(event?: Event): void {
+        this.openTabFunction(event, 'batchManagemetnWorkOrder')
         this.domain.showGroupManagementFooter = false;
         this.goToGroupManagementWorkOrderTab(this.domain.preserveGroupManageWoTabRowSelection);
         this.domain.preserveGroupManageWoTabRowSelection = false;
@@ -8735,7 +8753,8 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
         this.getSavedElementsInstData(null, this.domain.selectedGroupManagementWoTabListingRow);
     }
 
-    goToGroupListingTab(): void {
+    goToGroupListingTab(event?: Event): void {
+        this.openTabFunction(event, 'groupListing')
         //Syncing group listing tab to work order tab
         if (this.domain.groupManagementWoGridData) {
             this.domain.groupManagementWoGridData.forEach(woTabRow => {
@@ -10941,19 +10960,22 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
         lowerLevel.dateQaConfirmed = null;
     }
 
-    // TODO Migration will handle tab related changes later
-    witnessModalTabChange(event, tabId) {
-        // if (tabId == 'witnessHistory') {
-        //     this.getWitnessTransQuantityWithLoginIdDetails();
-        // } else if (tabId == 'witnessAuthenticate') {
-        //     $("#witnessLoginId").trigger("focus");
-        // }
-        // openTab(event, tabId);
+    witnessModalTabChange(event: Event, tabId: string): void {
+        if (tabId == 'witnessHistory') {
+            this.getWitnessTransQuantityWithLoginIdDetails();
+        } else if (tabId == 'witnessAuthenticate') {
+            $("#witnessLoginId").trigger("focus");
+        }
+        openTabFunction(event, tabId);
     }
 
-    witnessHistClickOk(event) {
+    witnessHistClickOk(event: Event): void {
         hideModal("#witnessModal");
-        // openTab(event, 'witnessAuthenticate');
+        openTabFunction(event, 'witnessAuthenticate');
+    }
+
+    openTabFunction(evt, idName, specificTab?, specificTabLinks?) {
+        openTabFunction(evt, idName, specificTab, specificTabLinks);
     }
 
     getWitnessHistConfig(): TipGridConfig<SfeWitnessTrans> {
@@ -11115,7 +11137,6 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
         return isNullOrEmpty(this.updatePctCmplt) && isNullOrEmpty(this.completionQty);
     }
 
-    //TODO: Migration: this method needs to be called when shop data function is clicked
     setEditorConfigForActionItemText(): void {
         let editorConfig = getDefaultHtmlEditorConfig();
         editorConfig.height = 83;
@@ -11133,7 +11154,6 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
         setHtmlConfigToComponent(this.actionItemTextEditorComponent, editorConfig);
     }
 
-    //TODO: Migration: this method needs to be called when shop data function is clicked
     setEditorConfigForResolutionText(): void {
         let editorConfig = getDefaultHtmlEditorConfig();
         editorConfig.height = 83;
@@ -11151,7 +11171,6 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
         setHtmlConfigToComponent(this.resolutionTextEditorComponent, editorConfig);
     }
 
-    //TODO: Migration: this method needs to be called when shop data function is clicked
     setEditorConfigForActionItemHistText(): void {
         let editorConfig = getDefaultHtmlEditorConfig();
         editorConfig.height = 83;
@@ -11162,7 +11181,6 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
         setHtmlConfigToComponent(this.actionItemHistTextEditorComponent, editorConfig);
     }
 
-    //TODO: Migration: this method needs to be called when shop data function is clicked
     setEditorConfigForResolutionHistText(): void {
         let editorConfig = getDefaultHtmlEditorConfig();
         editorConfig.height = 83;
@@ -11824,7 +11842,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
                             "caption":            this.lowerLevelIdToElementMap[key].label,
                             "allowEditing":       !this.recordIsViewOnly,
                             "visible":            true,
-                            "calculateCellValue": function (data) {
+                            "calculateCellValue": (data) => {
                                 let cellvalue = (data[key] == 'T' || data[key] == true) ? true : false;
                                 return cellvalue;
                             },
@@ -11915,7 +11933,6 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
         return lowerLevel.customElementDataMap;
     }
 
-    // TODO Migration use html component
     getEditorConfigSfHeaderText(): void  {
         let editorConfig = getDefaultHtmlEditorConfig();
         editorConfig.height = 83;
@@ -11967,7 +11984,8 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
         this.updateActionItemLockStatus(0, false);
     }
 
-    clickActionItemListViewTab(): void {
+    clickActionItemListViewTab(event?: Event, idName?: any, specificTab?: any, specificTabLinks?: any): void {
+        this.openTabFunction(event, idName, specificTab, specificTabLinks)
         if (this.recordEditedActionItem) {
             document.getElementById('actionItemFormViewTab').click();
             this.messageDialogBoxService.show(this.getVariMessage("WARN_ON_NAVIGATION"), MESSAGE_DIALOG_BOX.OK);
@@ -12088,7 +12106,6 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
 
     changeActionItemSelectedRow(): void {
         let dataGrid = this.actionItemDataGrid.getGridInstance();
-        // TODO Migration scroll ??
         dataGrid.selectRows([this.selectedActionItem], false).then(() => {
             GridHelper.scrollToSelectedListRowAndPage(dataGrid, this.currentActionItemIndex);
         });

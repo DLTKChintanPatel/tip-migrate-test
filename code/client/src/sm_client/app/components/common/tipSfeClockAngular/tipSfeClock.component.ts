@@ -61,7 +61,7 @@ export class TipSfeClockComponent implements OnInit, AfterViewInit {
     externalApiEnabled: boolean;
     isForExternalDataSend: boolean;
     sfeClockGridData: any;
-    sfeClockGridOldData: any;
+    sfeClockGridOldData: any = [];
     clockState: any;
     onFlag: boolean;
     ynBranch: string;

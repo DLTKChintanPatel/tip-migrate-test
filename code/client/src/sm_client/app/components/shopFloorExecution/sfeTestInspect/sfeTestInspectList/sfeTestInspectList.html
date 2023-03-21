@@ -53,7 +53,7 @@
                     <div class="row margin-btn-rows">
                         <div class="col-sm-5 has-feedback">
                             <label>{{vari[0].NC_NUMBER}}</label>
-                            <input type="text" [(ngModel)]="ncNumber" class="form-control input-sm" [disabled]="isNcNumberDisabled" name="none" autocomplete="off"/><span (click)="!isNcNumberDisabled && openNcNumberFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"/></span>
+                            <input type="text" [(ngModel)]="ncNumber" class="form-control input-sm" [disabled]="isNcNumberDisabled" name="none" autocomplete="off"/><span  style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                         </div>
                     </div>
                 </div>
@@ -65,13 +65,12 @@
         </div>
     </div>
 
-    <tipitemmastercontrolform lang="vari[0]" pagescope="vm"></tipitemmastercontrolform>
 </div>
 
 <ng-template #operatorViewTemplate let-options="options">
     <div class="cell-findform-editbox">
         {{options.data.operator}}
-        <i *ngIf="options.data.operator" class="glyphicon glyphicon-info-sign show-pointer" (click)="viewInfoDrillDown(options.data.operator, vari[0].COMPLETED_BY, enums.INFO_DRILLDOWN_TYPE.ASSIGNTO)"></i>
+        <i *ngIf="options.data.operator" class="glyphicon glyphicon-info-sign show-pointer" (click)="viewInfoDrillDown(options.data.operator, vari[0].COMPLETED_BY, 'ASSIGNTO')"></i>
     </div>
 </ng-template>
 

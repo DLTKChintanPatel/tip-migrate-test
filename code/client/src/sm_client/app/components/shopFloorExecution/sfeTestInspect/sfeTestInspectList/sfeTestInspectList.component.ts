@@ -1,26 +1,17 @@
 // LINT_TAG 5F25E861B9A3CA60A5FCF695C7252A288A7A3652A7CDB1EE7A4CC8D78B16B3B4
 'use strict';
 import $log from 'hlog';
-import SfeTestInspectController from '../sfetestinspect.controller';
-import GridController from '../../../grid/grid.controller';
-import { gridGetSelectedRowKeys, getGridInstance, gridDoubleClick, getQueryConfig, getToolBarConfig, initGridStateStoring } from '../../../grid/grid.controller';
-import { checkItemMasterControl } from '../../../common/itemMasterControlForm/itemMasterControlForm.controller';
-import WorkOrderFindForm from '../../../common/workOrderFindForm/workOrderFindForm';
-import PartNumberFindForm from '../../../common/partNumberFindForm/partNumberFindForm';
 import lodash from 'lodash';
 import { OnInit, OnDestroy, AfterViewInit, ViewChild, Component } from '@angular/core';
-import angular from 'angular';
 import { ShopFloorExecutionCommonController } from '../../shopFloorExecutionCommon.controller';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { ShopFloorExecutionDomain } from '../../shopFloorExecution.domain';
 import { ShopFloorExecutionService } from '../../shopFloorExecution.service';
 import { SfeTestInspectListService } from './sfeTestInspectList.service';
-import { TipGanttConfig } from '../../../tipBasicComponents/tip-gantt/tip-gantt.types';
 import { GridComponent } from '../../../tipBasicComponents/grid/grid.component';
 import { TipGridConfig } from '../../../tipBasicComponents/grid/grid.types';
 import { TestInspectListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/testInspectListRequestDTO.model';
 import { MESSAGE_DIALOG_BOX } from '../../../common/enums-angular';
-import { TestInspectListResponseDTO } from 'src/sm_client/app/common/dataservice/dto/testInspectListResponseDTO.model';
 import { hideModal, showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
 import { SaveDataClockOnClockOffRequestDTO } from 'src/sm_client/app/common/dataservice/dto/saveDataClockOnClockOffRequestDTO.model';
 import { SfeClock } from 'src/sm_client/app/common/dataservice/domain/sfeClock.model';
@@ -145,28 +136,6 @@ export class SfeTestInspectListComponent extends ShopFloorExecutionCommonControl
         gridConfig['paging'] = {
             "pageSize": 10
         };
-        let superCustomizeColumns = gridConfig.customizeColumns;
-        gridConfig.customizeColumns = (columns, refreshColumnOnly) => {
-            superCustomizeColumns(columns);
-            if (refreshColumnOnly) {
-                return;
-            }
-            let self1 = this;
-            $.each(columns, function (index, col) { //! TODO Migrate Latter
-                if (col.dataField === 'operator') {
-                    col.cellTemplate = (container, options) => {
-                        if (options.data.operator) {
-                            container.append(`${options.data.operator} `);
-                        } else {
-                            container.append(`${""} `);
-                        }
-                        if (options.data.operator) {
-                            container.append(self1.$compile(`<i class="glyphicon glyphicon-info-sign pull-right" style="right: 5px" ng-click="vm.drilldownCompletedBy(${options.rowIndex})"></i>`)(self1.currentScope));
-                        }
-                    };
-                }
-            });
-        };
         gridConfig['onSelectionChanged'] = (e) => {
             $log.info('onSelectionChanged', e);
         };
@@ -217,13 +186,15 @@ export class SfeTestInspectListComponent extends ShopFloorExecutionCommonControl
 						this.messageDialogBoxService.show(this.warningMessage, MESSAGE_DIALOG_BOX.YESNO).then(res => {
 							if(res == MESSAGE_DIALOG_BOX.YES) {
                                 // Allow user to click & view current Part Hold details
-								checkItemMasterControl(this, this.selectedPartNumber, null, true); //! TODO Migrate Latter
+								this.domain.itemMasterControlFindFormComponent.loadComponent().then(element => {
+                                    element.getItemMasterHold(this.selectedPartNumber, null, true); //! TODO Migrate Latter
+                                });
 							}
 						})
                     }
 
                     if ((data.testInspectList && data.testInspectList.length === 0) && (!this.selectedPartOnHold) && !this.domain.sfeViewOnly) {
-                        this.navToTestInspectDetail(data, false);
+                        this.navToTestInspectDetail();
                     }
 
                     return (data.testInspectList.length > 1);
@@ -234,7 +205,7 @@ export class SfeTestInspectListComponent extends ShopFloorExecutionCommonControl
         }
     }
 
-    navToTestInspectDetail(data: TestInspectListResponseDTO, autoNavigated: boolean): void {
+    navToTestInspectDetail(): void {
         if (this.userData.businessUnitObj.gBusinessUnitExt.sfeClockOnAutoPrompt === "T" && this.userHasSkillLevel && !this.preventNonHostStepLaborCharging()) {
             if (this.domain.clockState) {
                 //this.checkClockOn();this.checkClockOn();

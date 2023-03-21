@@ -1005,7 +1005,7 @@ class BaseComponentController {
     }
 
     doFocus(focusId) {
-        if (focusId) {
+        if (focusId && document.getElementById(focusId)) {
             document.getElementById(focusId).focus();
         }
     }

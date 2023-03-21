@@ -236,8 +236,8 @@ export class SfeTestInspectNcCreateComponent extends ShopFloorExecutionCommonCon
             }
         };
         gridConfig['onKeyDown'] = (e) => {
-            $log.info('onKeyDown', e.jQueryEvent.key);
-            switch (e.jQueryEvent.key) {
+            $log.info('onKeyDown', e.event.key);
+            switch (e.event.key) {
                 case "Enter":
                     e.handled = true;
                     this.ncTypeSelectOkClick();
@@ -361,7 +361,7 @@ export class SfeTestInspectNcCreateComponent extends ShopFloorExecutionCommonCon
                                 this.domain.preventOpStepSelectionChangeDueToLinkedNCInProgress = true; // User should not be able to change the Op Step selection until the 'Done' button is clicked from NC screen.
                                 this.dataService.setNcData(ncData);
                                 this.ncRecord = ncData.ncRecord;
-                                this.scope.$emit("UPDATE_STEP_NC_STATUS"); //! TODO Migrate latter
+                                this.domain.dispatchEvent("UPDATE_STEP_NC_STATUS"); //! TODO Migrate latter
                                 this.uiRouter.stateService.go('app.shopfloorexecution.sfenonconformance.sfencdiscrepancy');
                             }
                         });
@@ -445,10 +445,10 @@ export class SfeTestInspectNcCreateComponent extends ShopFloorExecutionCommonCon
     softWarningMessageClickYes(): void {
         switch ( this.warningYesNoMessage ) {
             case this.vari[0].NO_CRITERIA_LIMITATIONS_HAVE_BEEN_PROVIDED_WILL_APPLY_TO_ALL_INSPECTION:
-                this.saveDataToDb(); //! TODO No function definition
+                // this.saveDataToDb(); //! TODO Migration No function definition Need to test
                 break;
             case this.vari[0].DELETE_RECORD_CONFIRM:
-                this.deleteDataFromDb(); //! TODO No function definition
+                // this.deleteDataFromDb(); //! TODO Migration No function definition Need to test
                 break;
             default:
             {
@@ -472,7 +472,7 @@ export class SfeTestInspectNcCreateComponent extends ShopFloorExecutionCommonCon
             case this.vari[0].NO_CRITERIA_LIMITATIONS_HAVE_BEEN_PROVIDED_WILL_APPLY_TO_ALL_INSPECTION:
                 break;
             default:
-                this.doFocus();
+                this.doFocus('#' + this.domain.focusId);
                 break;
         }
     }
