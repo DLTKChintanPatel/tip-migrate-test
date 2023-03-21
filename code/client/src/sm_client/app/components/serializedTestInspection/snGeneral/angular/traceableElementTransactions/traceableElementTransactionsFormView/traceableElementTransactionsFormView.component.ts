@@ -119,6 +119,7 @@ export class TraceableElementTransactionsFormView extends BaseComponentControlle
     groupToRequiredAssetValMap: any;
     timeLapseInfoGridDataCollection: any;
     timeLapseInfoGridConfig: any;
+    record: any;
 
    
     partNumberFindForm = new LazyLoadedChildHelper<PartNumberFindFormComponent>();
@@ -213,7 +214,7 @@ export class TraceableElementTransactionsFormView extends BaseComponentControlle
         this.domain = traceableElementTransactionsDomain;
         this.dataService = tipSharedService.dataService;
         this.messageDialogBoxAngularService = tipSharedService.messageDialogBoxAngularService;
-        this.domain.originalRecord = {};
+        this.record = {};
     }
 
     ngAfterViewInit(): void {
@@ -441,7 +442,7 @@ export class TraceableElementTransactionsFormView extends BaseComponentControlle
     }
 
     recordChanged(record: any) {
-        this.domain.originalRecord = record;
+        this.record = record;
         this.readOnly = this.domain.isViewOnly() || (objectIsEmpty(record) && !this.domain.isNewRecord());
     }
 
@@ -449,24 +450,24 @@ export class TraceableElementTransactionsFormView extends BaseComponentControlle
     loadData() {
         this.isSfeReadOnly = false;
         if (this.domain.currentSelectedRecord) {
-            this.domain.originalRecord = this.domain.currentSelectedRecord;
-            this.commentsAttachSettings.attachmentGrp = this.domain.originalRecord.attachmentGrp;
-            this.convertDate(this.domain.originalRecord);
+            this.record = this.domain.currentSelectedRecord;
+            this.commentsAttachSettings.attachmentGrp = this.record.attachmentGrp;
+            this.convertDate(this.record);
         } else {
-            this.domain.originalRecord = {};
+            this.record = {};
             this.commentsAttachSettings.attachmentGrp = 0;
         }
         if (this.domain.isShopFloorTransaction) {
             this.isSfeReadOnly = true;
         }
         this.commentsAttachSettings.isViewOnly = this.isSfeReadOnly || this.isTraceElemTransactionsViewOnly();
-        if (this.domain.originalRecord.overrideBy) {
-            this.overrideAttachSettings.attachmentGrp = this.domain.originalRecord.overrideAttachmentGrp;
+        if (this.record.overrideBy) {
+            this.overrideAttachSettings.attachmentGrp = this.record.overrideAttachmentGrp;
         } else {
             this.overrideAttachSettings.attachmentGrp = 0;
         }
-        if (this.domain.originalRecord.partNumber) {
-            this.getItemType(this.domain.originalRecord.partNumber);
+        if (this.record.partNumber) {
+            this.getItemType(this.record.partNumber);
         }
         this.loadCommentsData();
         this.loadOverrideTextData();
@@ -476,24 +477,24 @@ export class TraceableElementTransactionsFormView extends BaseComponentControlle
     convertDate(record) {
         this.dateUidConfirmed = dateToFrmtDateDetailed( record.dateUidConfirmed );
         this.dateModifiedString = dateToFrmtDateDetailed(record.dateModified) ;
-        this.domain.originalRecord.opdatetime = frmtDateToDate( record.opdatetime );//*TODO
+        this.record.opdatetime = frmtDateToDate( record.opdatetime );//*TODO
     }
 
     loadCommentsData() {
-        if (this.domain.originalRecord) {
+        if (this.record) {
             let memoTextReqDto = {
                 "moduleType":   "SN",
                 "rStatus":      "A",
-                "mtsn":         this.domain.originalRecord.transHistMtsn,
-                "businessUnit": this.domain.originalRecord.businessUnit
+                "mtsn":         this.record.transHistMtsn,
+                "businessUnit": this.record.businessUnit
             };
 
-            if (this.domain.originalRecord.businessUnit && memoTextReqDto.mtsn != null && memoTextReqDto.mtsn != 0) {
+            if (this.record.businessUnit && memoTextReqDto.mtsn != null && memoTextReqDto.mtsn != 0) {
                 return this.traceableElementTransactionsFormViewService.getMemoText(memoTextReqDto)
                     .subscribe(data => {
                         if (data && data.memoHtml !== null && data.memoHtml !== "") {
                             this.snComments = data.memoHtml;
-                            this.domain.originalRecord.commentText = this.snComments;
+                            this.record.commentText = this.snComments;
                         } else {
                             this.snComments = "";
                         }
@@ -507,50 +508,50 @@ export class TraceableElementTransactionsFormView extends BaseComponentControlle
     }
 
     loadOverrideTextData() {
-        if (this.domain.originalRecord && this.domain.originalRecord.overrideBy) {
+        if (this.record && this.record.overrideBy) {
             let memoTextReqDto = {
                 "moduleType":   "SN",
                 "rStatus":      "A",
-                "mtsn":         this.domain.originalRecord.overrideMtsn,
-                "businessUnit": this.domain.originalRecord.businessUnit
+                "mtsn":         this.record.overrideMtsn,
+                "businessUnit": this.record.businessUnit
             };
 
-            if (this.domain.originalRecord.businessUnit && memoTextReqDto.mtsn != null && memoTextReqDto.mtsn != 0) {
+            if (this.record.businessUnit && memoTextReqDto.mtsn != null && memoTextReqDto.mtsn != 0) {
                 return this.traceableElementTransactionsFormViewService.getMemoText(memoTextReqDto)
                     .subscribe(data => {
                         if (data && data.memoHtml !== null && data.memoHtml !== "") {
-                            this.domain.originalRecord.overrideText = data.text;
+                            this.record.overrideText = data.text;
                         } else {
-                            this.domain.originalRecord.overrideText = "";
+                            this.record.overrideText = "";
                         }
                     });
             } else {
-                this.domain.originalRecord.overrideText = "";
+                this.record.overrideText = "";
             }
         } else {
-            this.domain.originalRecord.overrideText = "";
+            this.record.overrideText = "";
         }
     }
 
     snCommentAttachmentSaveEvent(attachmentGrp) {
-        this.domain.originalRecord.attachmentGrp = attachmentGrp;
+        this.record.attachmentGrp = attachmentGrp;
         this.domain.recordIsEdited();
     }
 
     commentChanged() {
-        this.domain.originalRecord.commentText = this.snComments;
-        this.domain.originalRecord.isCommentRevised = "T";
+        this.record.commentText = this.snComments;
+        this.record.isCommentRevised = "T";
         this.domain.recordIsEdited();
     }
 
     loadSpecInsData() {
         this.snSpecInstAttachSettings.attachmentGrpList = [0];
         this.visibleAttachmentSettings.attachmentGrpList = [0];
-        if (this.domain.originalRecord && this.domain.originalRecord.snsn && this.domain.originalRecord.businessUnit) {
+        if (this.record && this.record.snsn && this.record.businessUnit) {
             let params = {
-                "revision":     this.domain.originalRecord.revision,
-                "businessUnit": this.domain.originalRecord.businessUnit,
-                "snsn":         this.domain.originalRecord.snsn
+                "revision":     this.record.revision,
+                "businessUnit": this.record.businessUnit,
+                "snsn":         this.record.snsn
             };
             this.traceableElementTransactionsFormViewService.getSnSpecInstructionsForSnTransHist(params).subscribe(data =>{
                 if (data.message) {
@@ -577,7 +578,7 @@ export class TraceableElementTransactionsFormView extends BaseComponentControlle
             } else {
                 this.setHasCustomElementData(0, 0, "SNS"); // No custom Element
             }
-            this.getSavedElementsInstData(this.domain.originalRecord.snsn);
+            this.getSavedElementsInstData(this.record.snsn);
         }
     }
 
@@ -653,7 +654,7 @@ export class TraceableElementTransactionsFormView extends BaseComponentControlle
                 "businessUnit": this.selectedHistRec.businessUnit
             };
 
-            if (this.domain.originalRecord.businessUnit && memoTextReqDto.mtsn != null && memoTextReqDto.mtsn != 0) {
+            if (this.record.businessUnit && memoTextReqDto.mtsn != null && memoTextReqDto.mtsn != 0) {
                 return this.traceableElementTransactionsFormViewService.getMemoText(memoTextReqDto)
                     .subscribe(data => {
                         if (data && data.memoHtml !== null && data.memoHtml !== "") {
@@ -680,12 +681,12 @@ export class TraceableElementTransactionsFormView extends BaseComponentControlle
     partNumberFindFormGridClickOK(selectedRows: PartNumberFindFormEvent) {
         if (selectedRows && selectedRows.length > 0) {
             if (this.fldName == "PN") {
-                this.domain.originalRecord.partNumber = selectedRows[0].partNumber;
-                this.domain.originalRecord.itemType = selectedRows[0].itemType;
+                this.record.partNumber = selectedRows[0].partNumber;
+                this.record.itemType = selectedRows[0].itemType;
                 this.fldName = "";
                 this.domain.recordIsEdited();
             } else if ( this.fldName == "COMP") {
-                this.domain.originalRecord.component = selectedRows[0].partNumber;
+                this.record.component = selectedRows[0].partNumber;
                 this.fldName = "";
                 this.domain.recordIsEdited();
             }
@@ -702,12 +703,12 @@ export class TraceableElementTransactionsFormView extends BaseComponentControlle
     selectWorkOrderFind(selectedListRow: WorkOrderFindFormEvent) {
         if (selectedListRow) {
             if (this.fldName == "WO") {
-                this.domain.originalRecord.workOrder = selectedListRow.workOrder;
-                this.domain.originalRecord.partNumber = selectedListRow.partNumber;
+                this.record.workOrder = selectedListRow.workOrder;
+                this.record.partNumber = selectedListRow.partNumber;
                 this.fldName = "";
                 this.domain.recordIsEdited();
             } else if ( this.fldName == "PWO") {
-                this.domain.originalRecord.prevWorkOrder = selectedListRow.workOrder;
+                this.record.prevWorkOrder = selectedListRow.workOrder;
                 this.fldName = "";
                 this.domain.recordIsEdited();
             }
@@ -727,14 +728,14 @@ export class TraceableElementTransactionsFormView extends BaseComponentControlle
     selectOperationFind(selectedListRows: OperationFindFormEvent) {
         if (selectedListRows && selectedListRows.length > 0) {
             if (this.fldName == "OC") {
-                this.domain.originalRecord.operation = selectedListRows[0].operationCode;
-                this.domain.originalRecord.opControlInspection = selectedListRows[0].opControlInspection;
-                this.domain.originalRecord.opControlManufacturing = selectedListRows[0].opControlManufacturing;
-                this.domain.originalRecord.opControlOsp = selectedListRows[0].opControlOsp;
+                this.record.operation = selectedListRows[0].operationCode;
+                this.record.opControlInspection = selectedListRows[0].opControlInspection;
+                this.record.opControlManufacturing = selectedListRows[0].opControlManufacturing;
+                this.record.opControlOsp = selectedListRows[0].opControlOsp;
                 this.fldName = "";
                 this.domain.recordIsEdited();
             } else if ( this.fldName == "NOC") {
-                this.domain.originalRecord.operation = selectedListRows[0].operationCode;
+                this.record.operation = selectedListRows[0].operationCode;
                 this.fldName = "";
                 this.domain.recordIsEdited();
             }
@@ -750,7 +751,7 @@ export class TraceableElementTransactionsFormView extends BaseComponentControlle
 
     locationFindFormGridClickOK(selectedRows: LocationFindFormEvent) {
         if (selectedRows && selectedRows.length > 0) {
-            this.domain.originalRecord.locateCode = selectedRows[0].locateCode;
+            this.record.locateCode = selectedRows[0].locateCode;
             this.domain.recordIsEdited();
         }
     }
@@ -763,9 +764,9 @@ export class TraceableElementTransactionsFormView extends BaseComponentControlle
 
     projectFindFormGridClickOK(selectedRows: ProjectFindFormEvent) {
         if (selectedRows && selectedRows.length > 0) {
-            this.domain.originalRecord.project = selectedRows[0].project;
-            this.domain.originalRecord.contract = selectedRows[0].contract;
-            this.domain.originalRecord.priorityRating = selectedRows[0].priorityRating;
+            this.record.project = selectedRows[0].project;
+            this.record.contract = selectedRows[0].contract;
+            this.record.priorityRating = selectedRows[0].priorityRating;
             this.domain.recordIsEdited();
         }
     }
@@ -778,7 +779,7 @@ export class TraceableElementTransactionsFormView extends BaseComponentControlle
 
     workCenterFindFormGridClickOK(selectedListRow: WorkCenterFindFormEvent) {
         if (selectedListRow) {
-            this.domain.originalRecord.workCenter = selectedListRow[0].workCenter;
+            this.record.workCenter = selectedListRow[0].workCenter;
             this.domain.recordIsEdited();
         }
     }
@@ -791,7 +792,7 @@ export class TraceableElementTransactionsFormView extends BaseComponentControlle
 
     workShiftFindFormGridClickOK(selectedRows:  WorkShiftFindFormEvent) {
         if (selectedRows && selectedRows.length > 0) {
-            this.domain.originalRecord.workShift = selectedRows[0].workShift;
+            this.record.workShift = selectedRows[0].workShift;
             this.domain.recordIsEdited();
         }
     }
@@ -804,7 +805,7 @@ export class TraceableElementTransactionsFormView extends BaseComponentControlle
 
     factoryFindFormGridClickOK(selectedRows: FactoryFindFormEvent) {
         if (selectedRows && selectedRows.length > 0) {
-            this.domain.originalRecord.factoryCode = selectedRows[0].factoryCode;
+            this.record.factoryCode = selectedRows[0].factoryCode;
             this.domain.recordIsEdited();
         }
     }
@@ -817,7 +818,7 @@ export class TraceableElementTransactionsFormView extends BaseComponentControlle
 
     defectCodeFindFormGridClickOK(selectedRows: DefectCodeFindFormEvent) {
         if (selectedRows && selectedRows.length > 0) {
-            this.domain.originalRecord.defectnum = selectedRows[0].defectCode;
+            this.record.defectnum = selectedRows[0].defectCode;
             this.domain.recordIsEdited();
         }
     }
@@ -830,29 +831,29 @@ export class TraceableElementTransactionsFormView extends BaseComponentControlle
 
     supplierFindFormGridClickOK(supplierRowData: SupplierFindFormEvent) {
         if (supplierRowData) {
-            this.domain.originalRecord.compvend = supplierRowData[0].supplierNumber;
+            this.record.compvend = supplierRowData[0].supplierNumber;
             this.updateSiteCode();
             this.domain.recordIsEdited();
         }
     }
 
     updateSiteCode () {
-        if (this.domain.originalRecord.compvend) {
+        if (this.record.compvend) {
             this.siteCodeList = [];
             this.validateSupplierAndGetSiteCodes();
         }
     }
 
     validateSupplierAndGetSiteCodes() {
-        if (this.domain.originalRecord && this.domain.originalRecord.compvend) {
+        if (this.record && this.record.compvend) {
             let params = {
                 "businessUnit": this.userData.businessUnit,
-                "supplier":     this.domain.originalRecord.compvend
+                "supplier":     this.record.compvend
             };
             this.traceableElementTransactionsFormViewService.getSupplierName(params).subscribe(data => {
                 this.siteCodeList = data.siteCodeList ? data.siteCodeList : [];
-                if (this.siteCodeList && this.domain.originalRecord.siteCode && this.siteCodeList.indexOf(this.domain.originalRecord.siteCode) < 0) {
-                    this.domain.originalRecord.siteCode = "";
+                if (this.siteCodeList && this.record.siteCode && this.siteCodeList.indexOf(this.record.siteCode) < 0) {
+                    this.record.siteCode = "";
                 }
                 this.siteCodeList.sort();
             });
@@ -1442,10 +1443,10 @@ export class TraceableElementTransactionsFormView extends BaseComponentControlle
         }
 
         if ((this.isFromSfe && this.sfeDomain.currentOperationInfo.woOperationStepRecord && this.sfeDomain.currentOperationInfo.woOperationStepRecord.stepSn)
-        || (!this.isFromSfe && this.domain.originalRecord.operationStepSn)) {
+        || (!this.isFromSfe && this.record.operationStepSn)) {
             let params = {
                 "businessUnit": this.userData.businessUnit,
-                "stepSn":       this.isFromSfe ? this.sfeDomain.currentOperationInfo.woOperationStepRecord.stepSn : this.domain.originalRecord.operationStepSn
+                "stepSn":       this.isFromSfe ? this.sfeDomain.currentOperationInfo.woOperationStepRecord.stepSn : this.record.operationStepSn
             };
             return this.traceableElementTransactionsFormViewService.getMinStepSn(params).subscribe(data => {
                 let message = data.message;
@@ -1503,7 +1504,7 @@ export class TraceableElementTransactionsFormView extends BaseComponentControlle
             };
             this.dataService.getItemMaster(params).then(data => {
                 if (data.data.itemMaster) {
-                    this.domain.originalRecord.itemType = data.data.itemMaster.itemType;
+                    this.record.itemType = data.data.itemMaster.itemType;
                 }
             });
         }
@@ -1677,7 +1678,7 @@ export class TraceableElementTransactionsFormView extends BaseComponentControlle
     }
 
     updateRecordAndSave(ncsn) {
-        this.domain.originalRecord.ncsn = ncsn;
+        this.record.ncsn = ncsn;
         this.domain.dispatchEvent('UPDATE_RECORD_AND_SAVE'); //TODO
         //this.saveDataToDb(false, false);
     }
@@ -1693,13 +1694,13 @@ export class TraceableElementTransactionsFormView extends BaseComponentControlle
     }
 
     shopData() {
-        if (this.domain.originalRecord && (this.domain.originalRecord.workOrder || this.domain.originalRecord.partNumber)) {
+        if (this.record && (this.record.workOrder || this.record.partNumber)) {
             let params: SFEToolUsageRequestDTO = {
-                "operationCode": this.domain.originalRecord.operation ? this.domain.originalRecord.operation : null,
-                "stepOrder":     this.domain.originalRecord.stepOrder ? this.domain.originalRecord.stepOrder : null,
-                "stepOrderSub":  this.domain.originalRecord.stepOrderSub ? this.domain.originalRecord.stepOrderSub : null,
-                "partNumber":    this.domain.originalRecord.partNumber ? this.domain.originalRecord.partNumber : null,
-                "workOrder":     this.domain.originalRecord.workOrder,
+                "operationCode": this.record.operation ? this.record.operation : null,
+                "stepOrder":     this.record.stepOrder ? this.record.stepOrder : null,
+                "stepOrderSub":  this.record.stepOrderSub ? this.record.stepOrderSub : null,
+                "partNumber":    this.record.partNumber ? this.record.partNumber : null,
+                "workOrder":     this.record.workOrder,
                 "businessUnit":  this.userData.businessUnit
             };
             this.traceableElementTransactionsFormViewService.getShopRecordToolsData(params)
@@ -1811,11 +1812,11 @@ export class TraceableElementTransactionsFormView extends BaseComponentControlle
             "loginid":         this.userData.loginId,
             "dateUsed":        null, //TODO
             "businessUnit":    this.userData.businessUnit,
-            "partNumber":      this.domain.originalRecord.partNumber ? this.domain.originalRecord.partNumber : null,
-            "workOrder":       this.domain.originalRecord.workOrder ? this.domain.originalRecord.workOrder : null,
-            "operation":       this.domain.originalRecord.operation ? this.domain.originalRecord.operation : null,
-            "stepOrder":       this.domain.originalRecord.stepOrder ? this.domain.originalRecord.stepOrder : null,
-            "stepOrderSub":    this.domain.originalRecord.stepOrderSub ? this.domain.originalRecord.stepOrderSub : null,
+            "partNumber":      this.record.partNumber ? this.record.partNumber : null,
+            "workOrder":       this.record.workOrder ? this.record.workOrder : null,
+            "operation":       this.record.operation ? this.record.operation : null,
+            "stepOrder":       this.record.stepOrder ? this.record.stepOrder : null,
+            "stepOrderSub":    this.record.stepOrderSub ? this.record.stepOrderSub : null,
             "gtMasterUsagePk": 0
         };
         $log.info('New Tool entered. ', newTool);
@@ -1864,9 +1865,9 @@ export class TraceableElementTransactionsFormView extends BaseComponentControlle
         if (index > -1) {
             let params: SFEToolUsageDTO = {
                 "toolNum":      shopToolsGridData[index].toolNum,
-                "operation":    this.domain.originalRecord.operation ? this.domain.originalRecord.operation : null,
-                "stepOrder":    this.domain.originalRecord.stepOrder ? this.domain.originalRecord.stepOrder : null,
-                "stepOrderSub": this.domain.originalRecord.stepOrderSub ? this.domain.originalRecord.stepOrderSub : null,
+                "operation":    this.record.operation ? this.record.operation : null,
+                "stepOrder":    this.record.stepOrder ? this.record.stepOrder : null,
+                "stepOrderSub": this.record.stepOrderSub ? this.record.stepOrderSub : null,
                 "businessUnit": this.userData.businessUnit
             };
             this.traceableElementTransactionsFormViewService.sfeDeleteTool(params).subscribe(result => result); //Delete from database. //TODO

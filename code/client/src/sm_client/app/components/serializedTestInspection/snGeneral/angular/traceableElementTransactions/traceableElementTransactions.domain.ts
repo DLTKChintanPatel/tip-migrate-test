@@ -52,6 +52,7 @@ export class TraceableElementTransactionsDomain extends EventQueueService<Tracea
     customElementsUpdated: boolean;
     recordAssetSavedData: any;
     currentSelectedBatch: any;
+    createNewDisable: boolean;
 
     constructor () {
         super();
