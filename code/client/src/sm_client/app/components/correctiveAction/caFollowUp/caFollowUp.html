@@ -3,9 +3,9 @@
     <div id="CAFollowUpParentId" class="white-bk">
         <div class="row margin-btn-rows" style="margin-left: 0px;margin-right: 0px">
             <div class="pull-right">
-                <button class="btn btn-primary btn-md has-feedback" type="button" name="button" (click)="showFlwPopUp()" [ngClass]="{'required-field': caData.caTypes.typeFlwPopup != null && caData.caTypes.typeFlwPopup > 0 && caData.caTypes.frcCmpltFlwPop == 'T'}" [disabled]="caData.caTypes.typeFlwPopup == null || (caData.caTypes.typeFlwPopup != null && caData.caTypes.typeFlwPopup == 0)" *ngIf="!isStatusViewOnly">{{vari[0].POP_UP}}</button>
+                <button class="btn btn-primary btn-md has-feedback" type="button" name="button" (click)="showFlwPopUp()" [ngClass]="{'required-field': caData?.caTypes?.typeFlwPopup != null && caData?.caTypes?.typeFlwPopup > 0 && caData?.caTypes?.frcCmpltFlwPop == 'T'}" [disabled]="caData?.caTypes?.typeFlwPopup == null || (caData?.caTypes?.typeFlwPopup != null && caData?.caTypes?.typeFlwPopup == 0)" *ngIf="!isStatusViewOnly">{{vari[0].POP_UP}}</button>
                 <button class="btn btn-primary btn-sm" type="button" name="button" (click)="showStandardText()" [disabled]="shouldDisableStandardTextButton()" *ngIf="!isStatusViewOnly">{{vari[0].STANDARD_TEXT}}</button>
-                <button class="btn btn-primary btn-sm" type="button" name="button" (click)="openTaskPlanning()" *ngIf="caType.disableTaskPlan == 'F'" [disabled]="!hasTaskPlans">{{vari[0].TASK_PLANNING}}</button>
+                <button class="btn btn-primary btn-sm" type="button" name="button" (click)="openTaskPlanning()" *ngIf="caData?.caTypes?.disableTaskPlan == 'F'" [disabled]="!hasTaskPlans">{{vari[0].TASK_PLANNING}}</button>
                 <button class="btn btn-sm btn-primary" type="button" name="button" [hidden]="!isFromCaUIConfig || !userData.isWebAdmin || !caTypeDomain || caTypeDomain.isScreenReadOnly"
                         (click)="addDataSegment()">{{vari[0].ADD_DATA_SEGMENT}}</button>
             </div>
@@ -26,7 +26,7 @@
             [(list)]="followUpView"
             [options]="sortableOptionsFollowUpView"
             *ngIf="followUpView && (isFromCaUIConfig || ( followUpView.length > 0))">
-            <b><span *ngIf="caType.typeStyle === 'T'">D7 </span>{{vari[0].FOLLOW_UP}}</b><br/><br/>
+            <b><span *ngIf="caType?.typeStyle === 'T'">D7 </span>{{vari[0].FOLLOW_UP}}</b><br/><br/>
             <div *ngFor="let element of followUpView"
                 class="tip-ui-sortable-item"
                 [ngClass]="{'form-group col-xs-12 col-sm-6 col-md-4 col-lg-3': element.isVisible}" >

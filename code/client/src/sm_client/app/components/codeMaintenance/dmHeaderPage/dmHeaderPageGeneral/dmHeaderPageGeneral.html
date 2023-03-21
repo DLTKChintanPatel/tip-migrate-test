@@ -1,63 +1,63 @@
+<!-- --ignore-html-conversion -->
 <div class=" white-bk" style="padding:20px">
     <div class="row">
         <div class="col-md-3 col-lg-4">
             <div class="form-group">
-                <label class="control-label">{{vm.vari[0].DOCUMENT_HEADER_PAGE}}</label>
+                <label class="control-label">{{vari[0].DOCUMENT_HEADER_PAGE}}</label>
                 <input type="text" maxlength="20" class="form-control uppercase"
-                       ng-model="vm.domain.currentSelectedRecord.rptHeader" ng-disabled="!vm.domain.newRecord"
-                       ng-change="vm.dataModified()" capitalize="true" name="none" autocomplete="off"
-                       ng-focus="vm.helpModalListener(vm.vari[0].DOCUMENT_HEADER_PAGE, 'Document_Header_Page', '1ef04cb49756ea216f47672ef5eb8d9e1659ec9ee9034ce241452c533bcd32d3:0')" >
+                       [(ngModel)]="domain.currentSelectedRecord.rptHeader" [disabled]="!domain.newRecord"
+                       (ngModelChange)="domain.dataModified()" capitalize="true" name="none" autocomplete="off"
+                       (focus)="helpModalListener(vari[0].DOCUMENT_HEADER_PAGE, 'Document_Header_Page', '1ef04cb49756ea216f47672ef5eb8d9e1659ec9ee9034ce241452c533bcd32d3:0')" >
             </div>
         </div>
         <div class="col-md-1 col-lg-4">
             <div class="form-group">
-                <label class="control-label">{{vm.vari[0].REPORT_SETUP_ORDER}}</label>
-                <input type="text" validate-number class="form-control" ng-model="vm.domain.currentSelectedRecord.rptOrder" ng-disabled="vm.domain.isScreenReadOnly"
-                       ng-change="vm.dataModified()" max="9999999999"
+                <label class="control-label">{{vari[0].REPORT_SETUP_ORDER}}</label>
+                <input type="text" validate-number class="form-control" [(ngModel)]="domain.currentSelectedRecord.rptOrder" [disabled]="domain.isScreenReadOnly"
+                       (ngModelChange)="domain.dataModified()" max="9999999999"
                        onkeypress="if(this.value.length == 10){return false;}"
-                       ng-focus="vm.helpModalListener(vm.vari[0].REPORT_SETUP_ORDER, 'Report_Setup_Order', '1ef04cb49756ea216f47672ef5eb8d9e1659ec9ee9034ce241452c533bcd32d3:1')" >
+                       (focus)="helpModalListener(vari[0].REPORT_SETUP_ORDER, 'Report_Setup_Order', '1ef04cb49756ea216f47672ef5eb8d9e1659ec9ee9034ce241452c533bcd32d3:1')" >
             </div>
         </div>
         <div class="col-md-2 col-lg-3">
             <div class="form-group">
-                <label class="control-label">{{vm.vari[0].BUSINESS_UNIT}}</label>
-                <input type="text" class="form-control" ng-model="vm.domain.currentSelectedRecord.businessUnit"
-                       readonly name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].BUSINESS_UNIT, 'Business_Unit', '1ef04cb49756ea216f47672ef5eb8d9e1659ec9ee9034ce241452c533bcd32d3:2')">
+                <label class="control-label">{{vari[0].BUSINESS_UNIT}}</label>
+                <input type="text" class="form-control" [(ngModel)]="domain.currentSelectedRecord.businessUnit"
+                       readonly name="none" autocomplete="off" (focus)="helpModalListener(vari[0].BUSINESS_UNIT, 'Business_Unit', '1ef04cb49756ea216f47672ef5eb8d9e1659ec9ee9034ce241452c533bcd32d3:2')">
             </div>
         </div>
     </div>
-
     <div class="row">
         <div class="col-sm-12">
             <fieldset class="scheduler-border">
-                <legend class="scheduler-border">{{vm.vari[0].BLANK_LINES}}</legend>
+                <legend class="scheduler-border">{{vari[0].BLANK_LINES}}</legend>
                 <div class="row">
                     <div class="col-sm-2 text-right">
-                        <label>{{vm.vari[0].IN_HEADER}}</label>
+                        <label>{{vari[0].IN_HEADER}}</label>
                     </div>
                     <div class="col-sm-2">
                         <input type="text" validate-number class="form-control"
-                               ng-model="vm.domain.currentSelectedRecord.dfltLinesHeader" ng-change="vm.dataModified()" ng-disabled="vm.domain.isScreenReadOnly"
+                               [(ngModel)]="domain.currentSelectedRecord.dfltLinesHeader" (ngModelChange)="domain.dataModified()" [disabled]="domain.isScreenReadOnly"
                                max="9" onkeypress="if(this.value.length == 1){return false;}"
-                               ng-focus="vm.helpModalListener(vm.vari[0].IN_HEADER, 'In_Header', '1ef04cb49756ea216f47672ef5eb8d9e1659ec9ee9034ce241452c533bcd32d3:3')" >
+                               (focus)="helpModalListener(vari[0].IN_HEADER, 'In_Header', '1ef04cb49756ea216f47672ef5eb8d9e1659ec9ee9034ce241452c533bcd32d3:3')" >
                     </div>
                     <div class="col-sm-2 text-right">
-                        <label>{{vm.vari[0].IN_BODY}}</label>
+                        <label>{{vari[0].IN_BODY}}</label>
                     </div>
                     <div class="col-sm-2">
                         <input type="text" validate-number class="form-control"
-                               ng-model="vm.domain.currentSelectedRecord.dfltLinesBody" ng-change="vm.dataModified()" ng-disabled="vm.domain.isScreenReadOnly"
+                               [(ngModel)]="domain.currentSelectedRecord.dfltLinesBody" (ngModelChange)="domain.dataModified()" [disabled]="domain.isScreenReadOnly"
                                max="9" onkeypress="if(this.value.length == 1){return false;}"
-                               ng-focus="vm.helpModalListener(vm.vari[0].IN_BODY, 'In_Body', '1ef04cb49756ea216f47672ef5eb8d9e1659ec9ee9034ce241452c533bcd32d3:4')" >
+                               (focus)="helpModalListener(vari[0].IN_BODY, 'In_Body', '1ef04cb49756ea216f47672ef5eb8d9e1659ec9ee9034ce241452c533bcd32d3:4')" >
                     </div>
                     <div class="col-sm-2 text-right">
-                        <label>{{vm.vari[0].IN_FOOTER}}</label>
+                        <label>{{vari[0].IN_FOOTER}}</label>
                     </div>
                     <div class="col-sm-2">
                         <input type="text" validate-number class="form-control"
-                               ng-model="vm.domain.currentSelectedRecord.dfltLinesFooter" ng-change="vm.dataModified()" ng-disabled="vm.domain.isScreenReadOnly"
+                               [(ngModel)]="domain.currentSelectedRecord.dfltLinesFooter" (ngModelChange)="domain.dataModified()" [disabled]="domain.isScreenReadOnly"
                                max="9" onkeypress="if(this.value.length == 1){return false;}"
-                               ng-focus="vm.helpModalListener(vm.vari[0].IN_FOOTER, 'In_Footer', '1ef04cb49756ea216f47672ef5eb8d9e1659ec9ee9034ce241452c533bcd32d3:5')">
+                               (focus)="helpModalListener(vari[0].IN_FOOTER, 'In_Footer', '1ef04cb49756ea216f47672ef5eb8d9e1659ec9ee9034ce241452c533bcd32d3:5')">
                     </div>
                 </div>
             </fieldset>
@@ -66,51 +66,54 @@
     <div class="row">
         <div class="col-md-12">
             <fieldset>
-                <legend>{{vm.vari[0].REPORT_HEADER}}</legend>
+                <legend>{{vari[0].REPORT_HEADER}}</legend>
                 <div class="row">
                     <div class="col-md-2 col-lg-2">
                         <div class="form-group">
-                            <label>{{vm.vari[0].SHOW_HEADER}}</label>
-                            <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}"
-                                 ng-change="vm.dataModified()"
-                                 ng-model="vm.domain.currentSelectedRecord.addPageHeader"
-                                 ng-focus="vm.helpModalListener(vm.vari[0].SHOW_HEADER, 'Show_Header', '1ef04cb49756ea216f47672ef5eb8d9e1659ec9ee9034ce241452c533bcd32d3:6')" ></div>
+                            <label>{{vari[0].SHOW_HEADER}}</label>
+                            <input type="checkbox" [disabled]="domain.isScreenReadOnly"
+                                tipTrueFalseValue trueValue="T" falseValue="F"
+                                (ngModelChange)="domain.dataModified()"
+                                [(ngModel)]="domain.currentSelectedRecord.addPageHeader"
+                                (focus)="helpModalListener(vari[0].SHOW_HEADER, 'Show_Header', '1ef04cb49756ea216f47672ef5eb8d9e1659ec9ee9034ce241452c533bcd32d3:6')" >
                         </div>
                     </div>
                     <div class="col-sm-9">
-                        <div id="headerMemo" dx-html-editor="vm.getEditorConfig()"></div>
+                        <dx-html-editor #headerHtmlEditor
+                            [(value)]="domain.currentSelectedRecord.pageHeaderText"
+                            [readOnly]="domain.isScreenReadOnly"
+                        ></dx-html-editor>
                     </div>
-                    <div class="col-md-1">
-                        <label ng-click="vm.openZoomMemo()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);line-height: 20px" class="form-control-feedback glyphicon glyphicon-fullscreen"></label>
+                    <div class="col-sm-1">
+                        <label (click)="openZoomMemoFooter()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);line-height: 20px" class="form-control-feedback glyphicon glyphicon-fullscreen"></label>
                     </div>
                 </div>
             </fieldset>
-
         </div>
     </div>
     <div class="row">
         <div class="col-md-12">
             <fieldset>
-                <legend>{{vm.vari[0].TITLE}}</legend>
+                <legend>{{vari[0].TITLE}}</legend>
                 <div class="row">
                     <div class="col-md-4 col-lg-4">
                         <div class="form-group">
-                            <label>{{vm.vari[0].SHOW_REPORT_TITLE}}</label>
-                            <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}"
-                                 ng-change="vm.dataModified()"
-                                 ng-model="vm.domain.currentSelectedRecord.showReportTitle"
-                                 ng-focus="vm.helpModalListener(vm.vari[0].SHOW_REPORT_TITLE, 'Show_Report_Title', '1ef04cb49756ea216f47672ef5eb8d9e1659ec9ee9034ce241452c533bcd32d3:7')" ></div>
+                            <label>{{vari[0].SHOW_REPORT_TITLE}}</label>
+                            <input type="checkbox" [disabled]="domain.isScreenReadOnly"
+                                tipTrueFalseValue trueValue="T" falseValue="F"
+                                (ngModelChange)="domain.dataModified()"
+                                [(ngModel)]="domain.currentSelectedRecord.showReportTitle"
+                                (focus)="helpModalListener(vari[0].SHOW_REPORT_TITLE, 'Show_Report_Title', '1ef04cb49756ea216f47672ef5eb8d9e1659ec9ee9034ce241452c533bcd32d3:7')" >
                         </div>
                     </div>
                     <div class="col-md-8 col-lg-8">
-                        <label>{{vm.vari[0].TITLE}}</label>
-                        <textarea rows="6" class="form-control" ng-disabled="vm.domain.isScreenReadOnly" ng-model="vm.domain.currentSelectedRecord.reportTitle"
-                        ng-change="vm.dataModified()" ng-focus="vm.helpModalListener(vm.vari[0].TITLE, 'Title', '1ef04cb49756ea216f47672ef5eb8d9e1659ec9ee9034ce241452c533bcd32d3:8')" ></textarea>
+                        <label>{{vari[0].TITLE}}</label>
+                        <textarea rows="6" class="form-control" [disabled]="domain.isScreenReadOnly" [(ngModel)]="domain.currentSelectedRecord.reportTitle"
+                        (ngModelChange)="domain.dataModified()" (focus)="helpModalListener(vari[0].TITLE, 'Title', '1ef04cb49756ea216f47672ef5eb8d9e1659ec9ee9034ce241452c533bcd32d3:8')" ></textarea>
                     </div>
                 </div>
             </fieldset>
-
         </div>
     </div>
 </div>
-<tipzoommemoform lang='vm.vari[0]' pagescope='vm'></tipzoommemoform>
+<tip-zoom-memo-form [lang]='vari[0]' ></tip-zoom-memo-form>

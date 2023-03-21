@@ -346,7 +346,7 @@ export class WorkOrderFindFormComponent implements OnInit {
         triStateCheckBoxToggled(event);
     }
 
-    showFindForm(multiSelect?: boolean, excludeWorkOrderOpSteps?: boolean, context?:string, traceMethod?:string, forcedPartNumber?:string, fromScreen?:any) {
+    showFindForm(multiSelect?: boolean, excludeWorkOrderOpSteps?: boolean, context?:string, traceMethod?:string, forcedPartNumber?:string, fromScreen?:any, findFormParams?: any) {
         this.clearFields();
         this.findFormComponent.showFindForm();
         this.multiSelect = multiSelect ? multiSelect : false;
@@ -362,6 +362,7 @@ export class WorkOrderFindFormComponent implements OnInit {
         ];
 
         this.toggleBtn = this.lang.CLEAR;
+        this.findFormData = {...findFormParams};
     }
 
     drilldownFormWorkSupervisor() {

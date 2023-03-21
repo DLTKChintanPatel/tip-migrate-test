@@ -135,7 +135,7 @@ export class CaClosureComponent extends CorrectiveActionCommonController impleme
 			});
 		});
 
-		this.subscribeToEventQueueService(this.domain, "SAVE_CONFIGURATION", () => {
+		this.subscribeToEventQueueService(this.caTypeDomain, "SAVE_CONFIGURATION", () => {
 			this.saveConfiguration();
 		});
 
@@ -348,8 +348,8 @@ export class CaClosureComponent extends CorrectiveActionCommonController impleme
 					});
 				}
 				let userCanEdit = (this.domain.userHasEditAccess && this.caRecord && this.caRecord.caStatus && !this.caData.recordAlreadyLocked && this.domain.relatedCaTypeAllowsEdit);
-				let canEditWithoutReverse = this.caRecord && this.caRecord.caStatus != 'VD' && ((this.caRecord.caStatus != 'CLS' && this.domain.getCaPwadmin().alwEditWoRev == 'T') ||
-					(this.caRecord.caStatus == 'CLS' && this.domain.getCaPwadmin().alwEditWoRevCls == 'T'));
+				let canEditWithoutReverse = this.caRecord && this.caRecord.caStatus != 'VD' && ((this.caRecord.caStatus != 'CLS' && this.domain.getCaPwadmin()?.alwEditWoRev == 'T') ||
+					(this.caRecord.caStatus == 'CLS' && this.domain.getCaPwadmin()?.alwEditWoRevCls == 'T'));
 				this.canEditThisStatus = userCanEdit && (this.caRecord.caStatus == "WCL" || canEditWithoutReverse);
 
 				this.enableDisableFields();
@@ -441,7 +441,7 @@ export class CaClosureComponent extends CorrectiveActionCommonController impleme
 				"dataSource": 	  		   this.caRecord,
                 "dataSourceName":          "caRecord",
                 "bindValue":               "effectVerified",
-                "isRequired":              this.caType && this.caType.effectiveness === 'T',
+                "isRequired":              this.caType && this.caType?.effectiveness === 'T',
                 "drawRedBorder":           false,
                 "ngChangeEvent":       	   this.setResetEffectiveness.bind(this),
                 "isLockIconVisible":       false,
@@ -697,14 +697,14 @@ export class CaClosureComponent extends CorrectiveActionCommonController impleme
 
 	/**Set typeCodeSetup to true for each element so that user can value validationType icons such as lock, validate, lookup... */
 	activateTypeCodeSetup() {
-		// let combinedArrayOfAllSection = [this.criticalView, this.quantityView, this.standardView, this.partView, this.NCDrawerView];
-		// super.activateTypeCodeSetup(combinedArrayOfAllSection);
+		let combinedArrayOfAllSection = [this.adminDrawerView, this.generalView, this.teamRecognitionView, this.d7EffectivenessView];
+		uiLayoutUtils.activateTypeCodeSetup(combinedArrayOfAllSection);
 	}
 
 	/**Assign typeCodeChange event so the when user click on validation icons, we can update the ncType in domain. Somehow two way binding doesn't work*/
 	assignTypeCodeChangeEvent() {
-		// let combinedArrayOfAllSection = [this.criticalView, this.quantityView, this.standardView, this.partView, this.NCDrawerView];
-		// super.assignTypeCodeChangeEvent(combinedArrayOfAllSection, this.updateCaType);
+		let combinedArrayOfAllSection = [this.adminDrawerView, this.generalView, this.teamRecognitionView, this.d7EffectivenessView];
+		uiLayoutUtils.assignTypeCodeChangeEvent(combinedArrayOfAllSection, this.updateCaType.bind(this));
 	}
 
 	/**This function will update the properties in UI layout based on setup*/
@@ -733,7 +733,7 @@ export class CaClosureComponent extends CorrectiveActionCommonController impleme
 		//         });
 		//     }
 		// });
-		let combinedArrayOfAllSection = [this.adminDrawerView, this.generalView, this.teamRecognitionView, this.d7EffectivenessView,];
+		let combinedArrayOfAllSection = [this.adminDrawerView, this.generalView, this.teamRecognitionView, this.d7EffectivenessView];
 		uiLayoutUtils.setScreenViewOnly(combinedArrayOfAllSection);
 	}
 
@@ -860,7 +860,7 @@ export class CaClosureComponent extends CorrectiveActionCommonController impleme
 	setIsStatusViewOnly(disabled?: boolean) {
 		disabled = disabled || !this.domain.relatedCaTypeAllowsEdit;
 		this.isCaViewOnly = disabled;
-		if ((this.caRecord && this.caRecord.caStatus != "WCL") || this.domain.getCaPwadmin().allowProcWcl != "T") {
+		if ((this.caRecord && this.caRecord.caStatus != "WCL") || this.domain.getCaPwadmin()?.allowProcWcl != "T") {
 			disabled = true;
 		}
 		this.domain.setProcessEnabled(!disabled);

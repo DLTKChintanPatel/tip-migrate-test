@@ -123,12 +123,18 @@ import { CheckInTransactionModule } from "./gageAndTool/process/transactions/che
 import { AssetTransactionModule } from "./codeMaintenance/assetTransaction/assetTransaction.module";
 import { GtTypeModule } from "./codeMaintenance/gtType/gtType.module";
 import { RiMaintenanceModule } from "./riMaintenance/riMaintenance.module";
+import { ShopFloorExecutionModule } from "./shopFloorExecution/shopFloorExecution.module";
 
 import { CheckOutTransactionModule } from "./gageAndTool/process/transactions/checkOutTransaction/checkOutTransaction.module";
 import { RskTypeModule } from "./riskManagement/rskAdministration/rskModuleSetup/rskType/rskType.module";
 import { SerialAssignModule } from "./serialAssign/serialAssign.module";
 import { FaiModule } from "./fai/fai.module";
 import { ConfigurationInterfaceModule } from "./configurationInterface/configurationInterface.module";
+import { IpLotCertificationLetterModule } from "./ipInspect/ipReport/ipLotCertificationLetter/ipLotCertificationLetter.module";
+import { DefaultCalibrationModule } from "./codeMaintenance/defaultCalibration/defaultCalibration.module";
+import { DmHeaderPageModule } from "./codeMaintenance/dmHeaderPage/dmHeaderPage.module";
+import { ProgramToNcrApprovalRelationModule } from "./nonconformance/ncAdministration/ncGeneral/programToNcrApprovalRelation/programToNcrApprovalRelation.module";
+import { ProjectToNcrApprovalRelationModule } from "./nonconformance/ncAdministration/ncGeneral/projectToNcrApprovalRelation/projectToNcrApprovalRelation.module";
 
 @NgModule({
   imports: [
@@ -252,7 +258,7 @@ import { ConfigurationInterfaceModule } from "./configurationInterface/configura
     AuditProcessModule,
     CommonCalibrationModule,
     IpInspectModule,
-CharManagementModule,
+    CharManagementModule,
     FaiModule,
     FailureModeEffectsModule,
     ItemMasterModule,
@@ -264,8 +270,14 @@ CharManagementModule,
     GtTypeModule,
     RiMaintenanceModule,
     CheckOutTransactionModule,
- SerialAssignModule,
+    SerialAssignModule,
     ConfigurationInterfaceModule,
+    IpLotCertificationLetterModule,
+    ShopFloorExecutionModule,
+    DefaultCalibrationModule,
+    DmHeaderPageModule,
+    ProgramToNcrApprovalRelationModule,
+    ProjectToNcrApprovalRelationModule,
   ],
   entryComponents: []
 })
