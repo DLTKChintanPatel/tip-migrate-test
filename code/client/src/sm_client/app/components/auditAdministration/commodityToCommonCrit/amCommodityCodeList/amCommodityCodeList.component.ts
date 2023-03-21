@@ -1,14 +1,8 @@
-// LINT_TAG 360656CA0BF1311A9FA6D35994489FF5E0F6D43E83D0E4783EBF30E36FA5D8DB
 'use strict';
+
 import $log from 'hlog';
-import CommodityToCommonRelation from '../amCommodityToCommonRelation.controller';
-import GridController from '../../../grid/grid.controller';
-import { gridGetSelectedRowKeys, getGridInstance, gridDoubleClick } from '../../../grid/grid.controller';
+import { gridDoubleClick } from '../../../grid/grid.controller';
 import { Component, OnInit, OnDestroy, AfterViewInit, ViewChild } from '@angular/core';
-import DevExpress from 'devextreme';
-import { data } from 'jquery';
-import { isEmpty } from 'lodash';
-import dataService from 'src/sm_client/app/common/dataservice/dataService';
 import { AmCommodityToCommoncritCommonController } from '../amCommdityToCommonCritCommon.controller';
 import DataSource from 'devextreme/data/data_source';
 import { GCommCode } from 'src/sm_client/app/common/dataservice/domain/gCommCode.model';
@@ -27,7 +21,7 @@ export class AmCommodityCodeList extends AmCommodityToCommoncritCommonController
     amCommodityCodeListGenericName: string;
     amCommodityCodeListGridConfig: TipGridConfig<any>;
     amCommodityCodeListGridContainer: string;
-    amCommodityListGridData: GCommCode[];
+    amCommodityListGridData: GCommCode[] = [];
     amCommodityCodeListService: AmCommodityCodeListService;
     domain: AmCommodityToCommonRealtionDomain;
     firstLoad: boolean;
@@ -48,12 +42,7 @@ export class AmCommodityCodeList extends AmCommodityToCommoncritCommonController
         this.amCommodityCodeListGridContainer = 'amCommodityCodeListGridContainer';
         this.amCommodityCodeListService = amCommodityCodeListService;
         this.domain = domain;
-        this.userData = this.dataService.getUser().getUserData();
-
-        this.mapSource = new DataSource({
-            "store":    this.amCommodityListGridData,
-            "paginate": false
-        });
+        //this.userData = this.dataService.getUser().getUserData();
         this.gridcanedit = false;
         this.firstLoad = true;
     }
@@ -67,6 +56,10 @@ export class AmCommodityCodeList extends AmCommodityToCommoncritCommonController
         super.onDestroy();
     }
     ngAfterViewInit(): void {
+        this.mapSource = new DataSource({
+            "store":    this.amCommodityListGridData,
+            "paginate": false
+        });
         this.gridHelper = new GridHelper(
             this.tipSharedService.dataService,
             this.amCommodityCodeListGridContainer,
@@ -81,7 +74,6 @@ export class AmCommodityCodeList extends AmCommodityToCommoncritCommonController
         let gridConfig = GridComponent.getGridDefaultConfig(this.amCommodityCodeListGridContainer);
         gridConfig['columns'] = this.amCommodityCodeListService.getCommodityListGridColumns(this.vari[0]);
         gridConfig['height'] = 500;
-        gridConfig['bindingOptions'] =  { "dataSource": 'vm.results', };
         gridConfig.scrolling = {
             "mode"              : 'standard',
             "showScrollbar"     : 'always',
@@ -101,7 +93,7 @@ export class AmCommodityCodeList extends AmCommodityToCommoncritCommonController
         gridConfig['onContentReady'] = (e) => {
             superOnContentReady(e);
             $log.info('onContentReady', e);
-            let dataGrid = this.domain.dataGrid.getGridInstance();
+            let dataGrid = this.dataGrid.getGridInstance();
             if( this.firstLoad ) {
                 this.firstLoad = false;
                 let filter =  dataGrid.getCombinedFilter();
@@ -165,7 +157,7 @@ export class AmCommodityCodeList extends AmCommodityToCommoncritCommonController
     }
 
     changeSelectedRow() {
-        let dataGrid = this.domain.dataGrid.getGridInstance();
+        let dataGrid = this.dataGrid.getGridInstance();
         dataGrid.selectRows([this.domain.currentCommodityCodeData], false);
     }
 

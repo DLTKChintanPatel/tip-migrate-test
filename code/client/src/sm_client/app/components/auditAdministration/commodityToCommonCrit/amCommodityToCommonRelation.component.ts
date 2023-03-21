@@ -16,7 +16,6 @@ import { AmCommodityToCommonRelationService } from './amCommodityToCommonRelatio
 export class CommodityToCommonRelation extends AmCommodityToCommoncritCommonController implements OnInit, OnDestroy {
     amCommodityToCommonRelationService: AmCommodityToCommonRelationService;
     domain: AmCommodityToCommonRealtionDomain;
-    userData: any;
 
     constructor (
         tipSharedService: TipSharedService,
@@ -28,8 +27,7 @@ export class CommodityToCommonRelation extends AmCommodityToCommoncritCommonCont
 
         this.amCommodityToCommonRelationService = amCommodityToCommonRelationService;
         this.domain = domain;
-        this.userData = this.amCommodityToCommonRelationService.getUserData();
-        this.vari = this.dataService.returnLanguage();
+        this.vari = tipSharedService.angularDataService.returnLanguage();
 
         if (!this.vari) this.initLanguage();
     }

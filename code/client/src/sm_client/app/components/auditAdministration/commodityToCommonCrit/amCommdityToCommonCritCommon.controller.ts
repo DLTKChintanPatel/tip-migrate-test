@@ -4,6 +4,7 @@ import { AmCommodityToCommonRealtionDomain } from './amCommodityToCommonRelation
 
 export class AmCommodityToCommoncritCommonController extends BaseComponentController {
     domain: AmCommodityToCommonRealtionDomain;
+    userData: any;
     constructor(
         name: string,
         commodityToCommonCritDomain: AmCommodityToCommonRealtionDomain,
@@ -11,5 +12,6 @@ export class AmCommodityToCommoncritCommonController extends BaseComponentContro
     ) {
         super(name, tipSharedService.dataService, tipSharedService.uiRouter, commodityToCommonCritDomain, tipSharedService);
         this.domain = commodityToCommonCritDomain;
+        this.userData = tipSharedService.angularDataService.getUser().getUserData();
     }
 }

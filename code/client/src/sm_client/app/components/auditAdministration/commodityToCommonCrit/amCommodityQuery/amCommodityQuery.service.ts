@@ -17,7 +17,7 @@ export class AmCommodityQueryService {
 
     getCommodityListForCommToCommonRel(request: GetCommodityCodesRequestDTO) {
         return this.dataService.getCommodityList(request).pipe(
-            map(result => result) // result does not have the property "body"
+            map(result => result)
         );
     }
     getCommodityCodeMRUList() {

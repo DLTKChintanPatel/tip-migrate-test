@@ -11,11 +11,11 @@
             <label>Commodity Code</label>
         </div>
         <div class="col-sm-2">
-            <input type="text" id="commodityCode" class="form-control" [(ngModel)]="domain.currentCommodityCodeData.commRefNum" readonly name="commodityCode" name="commodityCode"
+            <input type="text" id="commodityCode" class="form-control" [value]="domain.currentCommodityCodeData?.commRefNum" readonly name="commodityCode" name="commodityCode"
             autocomplete="off" (focus)="helpModalListener('Commodity Code', 'Commodity_Code', 'f70e52a7132e37f39f7f0716bc915ba4ceb2601c469dd4d08a759385301fdc52:0')" >
         </div>
         <div class="col-sm-2">
-            <input type="text" id="commCodeDesc" class="form-control" [(ngModel)]="domain.currentCommodityCodeData.commDesc" readonly name="commCodeDesc" name="commCodeDesc"
+            <input type="text" id="commCodeDesc" class="form-control" [value]="domain.currentCommodityCodeData?.commDesc" readonly name="commCodeDesc" name="commCodeDesc"
             autocomplete="off" (focus)="helpModalListener('Commodity Code', 'Commodity_Code', 'f70e52a7132e37f39f7f0716bc915ba4ceb2601c469dd4d08a759385301fdc52:1')" >
         </div>
         <div class="col-md-4 col-sm-4">

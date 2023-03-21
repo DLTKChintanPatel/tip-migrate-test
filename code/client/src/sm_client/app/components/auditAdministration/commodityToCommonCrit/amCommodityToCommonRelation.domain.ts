@@ -48,7 +48,7 @@ export class AmCommodityToCommonRealtionDomain extends EventQueueService<AmCommo
     }
 
     onBusinessUnitUpdated(userData: any) {
-        this.businessUnit = userData.businessUnit
+        this.businessUnit = userData.businessUnit;
     }
 
     setViewOnly(viewOnly: boolean) {

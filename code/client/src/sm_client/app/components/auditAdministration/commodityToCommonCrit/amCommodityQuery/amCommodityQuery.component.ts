@@ -16,23 +16,24 @@ export class AmCommodityQuery extends AmCommodityToCommoncritCommonController im
     commodityCode: string;
     commodityCodeMRUValues: string[];
     description: string;
+    domain: AmCommodityToCommonRealtionDomain;
 
     constructor(
         amCommodityQueryService: AmCommodityQueryService,
-        amCommodityToCommonCriteriaDomain: AmCommodityToCommonRealtionDomain,
+        domain: AmCommodityToCommonRealtionDomain,
         tipSharedService: TipSharedService,
         @Inject('$rootScope') rootScope: any
     ) {
-        super('amCommodityQuery', amCommodityToCommonCriteriaDomain, tipSharedService);
+        super('amCommodityQuery', domain, tipSharedService);
 
         this.amCommodityQueryService = amCommodityQueryService;
-        this.domain = amCommodityToCommonCriteriaDomain;
-        this.userData = this.dataService.getUser().getUserData();
-        this.commodityCodeMRUValues = this.amCommodityQueryService.getCommodityCodeMRUList();
+        this.domain = domain;
+        //this.userData = this.dataService.getUser().getUserData();
     }
     ngOnInit(): void {
         super.onInit();
-
+        
+        this.commodityCodeMRUValues = this.amCommodityQueryService.getCommodityCodeMRUList();
         this.rootScope.$broadcast('STATE_LOADED', this);
         $("#processCode").val("");
         $("#procCodeDesc").val("");

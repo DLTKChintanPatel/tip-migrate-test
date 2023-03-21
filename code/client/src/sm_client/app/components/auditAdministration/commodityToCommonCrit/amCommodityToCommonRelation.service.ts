@@ -10,8 +10,4 @@ export class AmCommodityToCommonRelationService{
     constructor(dataService: AngularDataService) {
         this.dataService = dataService;
     }
-
-    getUserData(){
-        return this.dataService.getUser().getUserData();
-    }
 }
