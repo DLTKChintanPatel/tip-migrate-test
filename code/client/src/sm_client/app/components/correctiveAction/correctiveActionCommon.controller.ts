@@ -54,6 +54,7 @@ import { CaHumanFactorCategory } from "../../common/dataservice/domain/caHumanFa
 import { SupplierRestrictionObj } from "../../types/tipBasicTypes";
 import { uiLayoutUtils } from "../../utils/uiLayoutUtils";
 import { CaPwadmin } from "../../common/dataservice/domain/caPwadmin.model";
+import { CaTaskPlanDTO } from "../../common/dataservice/dto/caTaskPlanDTO.model";
 
 export type CaLineAny = CalineD & CalineCaCo & CalineCls;
 
@@ -75,6 +76,16 @@ export type CaLineItem = CalineD & CalineCaCo & CalineCls & {
     correctCodeDescription?: string;
     effectVerifiedBy?: string;
 };
+
+export interface CaTaskPlanExtended extends CaTaskPlanDTO {
+    inspectCompleteBool?: boolean;
+    taskCompleteBool?: boolean;
+    isEditable?: boolean;
+    taskCompleteIsEditable?: boolean;
+    inspectCompleteIsEditable?: boolean;
+    isTaskCompleting?: boolean;
+    isTaskReopening?: boolean;
+}
 
 
 export class CorrectiveActionCommonController extends BaseComponentController {
