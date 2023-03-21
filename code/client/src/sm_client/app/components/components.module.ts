@@ -133,6 +133,8 @@ import { ConfigurationInterfaceModule } from "./configurationInterface/configura
 import { IpLotCertificationLetterModule } from "./ipInspect/ipReport/ipLotCertificationLetter/ipLotCertificationLetter.module";
 import { DefaultCalibrationModule } from "./codeMaintenance/defaultCalibration/defaultCalibration.module";
 import { DmHeaderPageModule } from "./codeMaintenance/dmHeaderPage/dmHeaderPage.module";
+import { ProgramToNcrApprovalRelationModule } from "./nonconformance/ncAdministration/ncGeneral/programToNcrApprovalRelation/programToNcrApprovalRelation.module";
+import { ProjectToNcrApprovalRelationModule } from "./nonconformance/ncAdministration/ncGeneral/projectToNcrApprovalRelation/projectToNcrApprovalRelation.module";
 
 @NgModule({
   imports: [
@@ -273,7 +275,9 @@ import { DmHeaderPageModule } from "./codeMaintenance/dmHeaderPage/dmHeaderPage.
     IpLotCertificationLetterModule,
     ShopFloorExecutionModule,
     DefaultCalibrationModule,
-    DmHeaderPageModule
+    DmHeaderPageModule,
+    ProgramToNcrApprovalRelationModule,
+    ProjectToNcrApprovalRelationModule,
   ],
   entryComponents: []
 })

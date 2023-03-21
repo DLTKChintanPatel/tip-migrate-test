@@ -2478,6 +2478,12 @@ import { GtCalCriteriaSpecificCalibrationResponseDTO } from './dto/gtCalCriteria
 import { GtCalCriteriahstRequestDTO } from './dto/gtCalCriteriahstRequestDTO.model';
 import { GtCalCriteriahstResponseListDTO } from './dto/gtCalCriteriahstResponseListDTO.model';
 import { CaTaskPlanTemplateRequestDTO } from './dto/caTaskPlanTemplateRequestDTO.model';
+import { ProgramNcrApprovalDataResponseDTO } from './dto/programNcrApprovalDataResponseDTO.model';
+import { ProgramNcrApprovalRelDeleteRequestDTO } from './dto/programNcrApprovalRelDeleteRequestDTO.model';
+import { ProgramNcrApprovalRelSaveRequestDTO } from './dto/programNcrApprovalRelSaveRequestDTO.model';
+import { ProjectNcrApprovalDataResponseDTO } from './dto/projectNcrApprovalDataResponseDTO.model';
+import { ProjectNcrApprovalRelDeleteRequestDTO } from './dto/projectNcrApprovalRelDeleteRequestDTO.model';
+import { ProjectNcrApprovalRelSaveRequestDTO } from './dto/projectNcrApprovalRelSaveRequestDTO.model';
 
 
 const HTTP = new WeakMap();
@@ -5033,7 +5039,8 @@ export class AngularDataService {
     deleteProcessToDefectCode(params: ProcessDefectRelDeleteRequestDTO) {
         return this.doPut<ProcessDefectDataResponseDTO>('ncGeneral/deleteProcessToDefectCode', params);
     }
-  getNCProgramList(params: ProgramListRequestDTO) {
+
+    getNCProgramList(params: ProgramListRequestDTO) {
         return this.doPut<ProgramListResponseDTO>('ncGeneral/getProgramList', params);
     }
 
@@ -10663,9 +10670,8 @@ export class AngularDataService {
     getIpRecord(params: IpRecordRequestDTO) {
         return this.doPut<IpRecordResponseDTO>("ip/getIpRecord", params);
     }
-
-    saveOrUpdateDefaultCalibration(params: GtCalCriteriaSpecificCalibrationRequestDTO) {
-        return this.doPut<GtCalCriteriaSpecificCalibrationResponseDTO>("cm/saveOrUpdateSpecificCalibration", params);
+    getProgramNcrApprovalData(params: ProgramListRequestDTO) {
+        return this.doPut<ProgramNcrApprovalDataResponseDTO>('ncGeneral/getProgramNcrApprovalData', params);
     }
 
     getSpecificCalibrationList(params: GtCalCriteriaSpecificCalibrationRequestDTO) {
@@ -10722,6 +10728,26 @@ export class AngularDataService {
 
     checkPartNumber(params: ValidatePNReqestDTO) {
         return this.doPut<PartNumberValidationResponseDTO>('validatePartNumber ', params);
+    }
+
+    deleteProgramToNcrApprovalCode(params: ProgramNcrApprovalRelDeleteRequestDTO) {
+        return this.doPut<ProgramNcrApprovalDataResponseDTO>('ncGeneral/deleteProgramToNcrApprovalCode', params);
+    }
+
+    saveProgramToNcrApprovalCode(params: ProgramNcrApprovalRelSaveRequestDTO) {
+        return this.doPut<ProgramNcrApprovalDataResponseDTO>('ncGeneral/saveProgramToNcrApprovalCode', params);
+    }
+
+    getProjectNcrApprovalData(params: ProjectListRequestDTO) {
+        return this.doPut<ProjectNcrApprovalDataResponseDTO>('ncGeneral/getProjectNcrApprovalData', params);
+    }
+
+    saveProjectToNcrApprovalCode(params: ProjectNcrApprovalRelSaveRequestDTO) {
+        return this.doPut<ProjectNcrApprovalDataResponseDTO>('ncGeneral/saveProjectToNcrApprovalCode', params);
+    }
+
+    deleteProjectToNcrApprovalCode(params: ProjectNcrApprovalRelDeleteRequestDTO) {
+        return this.doPut<ProjectNcrApprovalDataResponseDTO>('ncGeneral/deleteProjectToNcrApprovalCode', params);
     }
 
 }
