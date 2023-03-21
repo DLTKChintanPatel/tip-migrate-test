@@ -81,7 +81,7 @@ import './ipInspectAdministration/ipMaintenance/ipMaintenance';
 import './ipInspectAdministration/ipMain/ipMain';
 import './statisticalProcessControl/statisticalProcessControl';
 //import './codeMaintenance/assetStatus/assetStatus';
-import './codeMaintenance/defaultCalibration/defaultCalibration';
+// import './codeMaintenance/defaultCalibration/defaultCalibration';
 //import './codeMaintenance/assetInventory/assetInventory';
 //import './codeMaintenance/assetRepair/assetRepair';
 //import './codeMaintenance/gtPMSchedule/gtPMSchedule';
@@ -115,7 +115,7 @@ import './codeMaintenance/gtInTransaction/gtInTransaction';
 // import './complaintHandling/chAdministration/chModuleSetup/chLetterType/chLetterType';
 // import chEscalation from './complaintHandling/chAdministration/chGeneral/chEscalation/chEscalation';
 // import './complaintHandling/chAdministration/chReports/chReports';
-import './codeMaintenance/dmHeaderPage/dmHeaderPage';
+//import './codeMaintenance/dmHeaderPage/dmHeaderPage';
 import './gtProcess/gtProcess';
 // import './workOrderTraveller/workOrderTraveller';
 // import './configurationInterface1/configurationInterface';
@@ -254,7 +254,7 @@ export default angular.module('app.components', [
     // 'app.gtpmhistory',
     //'app.gtassetscurrentlyinuse',
     // 'app.gtassethistory',
-    'app.defaultcalibration',
+    // 'app.defaultcalibration',
     // 'app.gttype',
     // 'app.documentmanagement',
     'app.gtmaster',
@@ -272,7 +272,7 @@ export default angular.module('app.components', [
     // 'app.tmskilllevel',
     'app.tmpersonneltoskillrelation',
     // chEscalation.name,
-    'app.dmheaderpage',
+    //'app.dmheaderpage',
     'app.gtprocess',
     // 'workordertraveller',
     // 'app.massdocreassignment',

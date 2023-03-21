@@ -131,6 +131,8 @@ import { SerialAssignModule } from "./serialAssign/serialAssign.module";
 import { FaiModule } from "./fai/fai.module";
 import { ConfigurationInterfaceModule } from "./configurationInterface/configurationInterface.module";
 import { IpLotCertificationLetterModule } from "./ipInspect/ipReport/ipLotCertificationLetter/ipLotCertificationLetter.module";
+import { DefaultCalibrationModule } from "./codeMaintenance/defaultCalibration/defaultCalibration.module";
+import { DmHeaderPageModule } from "./codeMaintenance/dmHeaderPage/dmHeaderPage.module";
 
 @NgModule({
   imports: [
@@ -269,7 +271,9 @@ import { IpLotCertificationLetterModule } from "./ipInspect/ipReport/ipLotCertif
     SerialAssignModule,
     ConfigurationInterfaceModule,
     IpLotCertificationLetterModule,
-    ShopFloorExecutionModule
+    ShopFloorExecutionModule,
+    DefaultCalibrationModule,
+    DmHeaderPageModule
   ],
   entryComponents: []
 })

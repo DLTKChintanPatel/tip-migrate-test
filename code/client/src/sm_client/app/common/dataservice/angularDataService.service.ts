@@ -2473,6 +2473,11 @@ import { FaiDTO } from './dto/faiDTO.model';
 import { FaiListDTO } from './dto/faiListDTO.model';
 import { IpRecordRequestDTO } from './dto/ipRecordRequestDTO.model';
 import { IpRecordResponseDTO } from './dto/ipRecordResponseDTO.model';
+import { GtCalCriteriaSpecificCalibrationRequestDTO } from './dto/gtCalCriteriaSpecificCalibrationRequestDTO.model';
+import { GtCalCriteriaSpecificCalibrationResponseDTO } from './dto/gtCalCriteriaSpecificCalibrationResponseDTO.model';
+import { GtCalCriteriahstRequestDTO } from './dto/gtCalCriteriahstRequestDTO.model';
+import { GtCalCriteriahstResponseListDTO } from './dto/gtCalCriteriahstResponseListDTO.model';
+import { CaTaskPlanTemplateRequestDTO } from './dto/caTaskPlanTemplateRequestDTO.model';
 
 
 const HTTP = new WeakMap();
@@ -6201,6 +6206,10 @@ export class AngularDataService {
         }
     }
 
+    getCaTaskPlanTemplate(params: CaTaskPlanTemplateRequestDTO) {
+        return this.doPut<CaTaskPlanTemplateDTO>('ca/getCaTaskPlanTemplate', params);
+    }
+
     getCorrectHistList(params: CorrectHistListRequestDTO) {
         return this.doPut<CorrectHistListResponseDTO>('ca/getCorrectHistList', params);
     }
@@ -7533,6 +7542,10 @@ export class AngularDataService {
 
     saveUpdateDmHeaderPage(params: DmProcessReportRequestDTO) {
         return this.doPut<DmProcessReportResponseDTO>('dm/saveOrUpdateDmProcessReport', params);
+    }
+
+    getDmProcessReportList(params: DmProcessReportRequestDTO) {
+        return this.doPut<DmProcessReportResponseDTO>('dm/getDmProcessReportList', params);
     }
 
     saveOrUpdateDmTypeToApprovals(params: DmTypeToAprovalsRequestDTO) {
@@ -10635,7 +10648,7 @@ export class AngularDataService {
         return this.doPut<BaseDTO>("interface/forceStopAgent", params, true);
     }
 
- deleteFirstReceipt(params: FaiDTO) {
+    deleteFirstReceipt(params: FaiDTO) {
         return this.doPut<FaiDTO>('fai/deleteFirstReceipt', params);
     }
     
@@ -10649,6 +10662,18 @@ export class AngularDataService {
 
     getIpRecord(params: IpRecordRequestDTO) {
         return this.doPut<IpRecordResponseDTO>("ip/getIpRecord", params);
+    }
+
+    saveOrUpdateDefaultCalibration(params: GtCalCriteriaSpecificCalibrationRequestDTO) {
+        return this.doPut<GtCalCriteriaSpecificCalibrationResponseDTO>("cm/saveOrUpdateSpecificCalibration", params);
+    }
+
+    getSpecificCalibrationList(params: GtCalCriteriaSpecificCalibrationRequestDTO) {
+        return this.doPut<GtCalCriteriaSpecificCalibrationResponseDTO>("cm/getSpecificCalibration", params);
+    }
+
+    getSpecificCalibrationHist(params: GtCalCriteriahstRequestDTO) {
+        return this.doPut<GtCalCriteriahstResponseListDTO>("cm/getSpecificCalibrationHist", params);
     }
 
     getTestInspectList(qryParms: TestInspectListRequestDTO) {

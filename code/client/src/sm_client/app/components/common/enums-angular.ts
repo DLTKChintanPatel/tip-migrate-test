@@ -521,6 +521,10 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
     GT_PREVENTIVE_MAINTENANCE_GRID_CONTAINER = "gtPreventiveMaintenanceGridContainer",
     GT_PREVENTIVE_MAINTENANCE_GRID_GENERIC_NAME = "gtPreventiveMaintenanceGridGenericName",
 
+    // GT > Default Calibration Detail
+    DEFAULT_CALIBRATION_LIST_GRID_CONTAINER = "defaultCalibrationListGridContainer",
+    DEFAULT_CALIBRATION_HISTORY_LIST_GENERIC_NAME = "defaultCalibrationHistoryListGenericName",
+
     //MD> Project To Program Relation List grid
     PROJECT_TO_PROGRAM_RELATION_GRID_CONTAINER = 'projectToProgramListGridContainer',
     PROJECT_TO_PROGRAM_RELATION_GRID_GENERIC_NAME = 'projectToProgramListGridGenericName',
@@ -1447,6 +1451,10 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
  // AC Business Unit Setup
   BUSINESS_UNIT_LIST_GRID_CONTAINER = "businessUnitSetupListGridContainer",
   BUSINESS_UNIT_LIST_GENERIC_NAME = "businessUnitSetupGenericName",
+
+  // DM module setup
+  DM_HEADER_PAGE_LIST_GRID_CONTAINER = "dmHeaderPageListGridContainer",
+  DM_HEADER_PAGE_LIST_GRID_GENERIC_NAME = "dmHeaderPageListGridGenericName"
 
 }
 
