@@ -2306,6 +2306,9 @@ import { PurchasingDetailUpdateRequestDTO } from './dto/purchasingDetailUpdateRe
 import { PurchasingDetailAuditTrailResponseDTO } from './dto/purchasingDetailAuditTrailResponseDTO.model';
 import { InspectionPlanRequestDTO } from './dto/inspectionPlanRequestDTO.model';
 import { InspectionPlanResponseDTO } from './dto/inspectionPlanResponseDTO.model';
+import { GetAmCommodityCodeToCommonCritListRequestDTO } from './dto/getAmCommodityCodeToCommonCritListRequestDTO.model';
+import { GetAmCommodityCodeToCommonCritListResponseDTO } from './dto/getAmCommodityCodeToCommonCritListResponseDTO.model';
+import { AmCommToCritSaveOrUpdateRequestDTO } from './dto/amCommToCritSaveOrUpdateRequestDTO.model';
 
 
 const HTTP = new WeakMap();
@@ -3253,6 +3256,14 @@ export class AngularDataService {
 
     getCommodityList(params: GetCommodityCodesRequestDTO) {
         return this.doPut<GetCommodityCodesResponseDTO>('audit/getCommodityList', params).pipe(map(response => response.body));
+    }
+
+    getCommodityToCommonCriteriaList(params: GetAmCommodityCodeToCommonCritListRequestDTO) {
+        return this.doPut<GetAmCommodityCodeToCommonCritListResponseDTO>('audit/getAmCommtoCommonCritRelList', params);
+    }
+
+    saveCommodityToCommonCritData(params: AmCommToCritSaveOrUpdateRequestDTO) {
+        return this.doPut<AmCommToCritSaveOrUpdateRequestDTO>('audit/amCommToCommonCritSaveOrUpdate', params);
     }
 
     findProductGroupList(params: FindFormProductGroupRequestDTO) {

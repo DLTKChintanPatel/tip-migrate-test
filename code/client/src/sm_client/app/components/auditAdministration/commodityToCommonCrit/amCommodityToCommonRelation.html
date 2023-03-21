@@ -1,7 +1,9 @@
+<!-- --ignore-html-conversion -->
+
 <div>
     <div class="row white-bk" style="margin: 0">
         <div class="col-md-12">
-            <label>{{ vm.vari[0].COMMODITY_TO_COMMON_CRITERIA }}</label>
+            <label>{{ vari[0].COMMODITY_TO_COMMON_CRITERIA }}</label>
         </div>
     </div>
     <div class="row white-bk" style="margin:0">
@@ -9,37 +11,37 @@
             <label>Commodity Code</label>
         </div>
         <div class="col-sm-2">
-            <input type="text" id="commodityCode" class="form-control" ng-model="vm.domain.currentCommodityCodeData.commRefNum" readonly name="commodityCode" name="commodityCode"
-            autocomplete="off" ng-focus="vm.helpModalListener('Commodity Code', 'Commodity_Code', 'f70e52a7132e37f39f7f0716bc915ba4ceb2601c469dd4d08a759385301fdc52:0')" >
+            <input type="text" id="commodityCode" class="form-control" [(ngModel)]="domain.currentCommodityCodeData.commRefNum" readonly name="commodityCode" name="commodityCode"
+            autocomplete="off" (focus)="helpModalListener('Commodity Code', 'Commodity_Code', 'f70e52a7132e37f39f7f0716bc915ba4ceb2601c469dd4d08a759385301fdc52:0')" >
         </div>
         <div class="col-sm-2">
-            <input type="text" id="commCodeDesc" class="form-control" ng-model="vm.domain.currentCommodityCodeData.commDesc" readonly name="commCodeDesc" name="commCodeDesc"
-            autocomplete="off" ng-focus="vm.helpModalListener('Commodity Code', 'Commodity_Code', 'f70e52a7132e37f39f7f0716bc915ba4ceb2601c469dd4d08a759385301fdc52:1')" >
+            <input type="text" id="commCodeDesc" class="form-control" [(ngModel)]="domain.currentCommodityCodeData.commDesc" readonly name="commCodeDesc" name="commCodeDesc"
+            autocomplete="off" (focus)="helpModalListener('Commodity Code', 'Commodity_Code', 'f70e52a7132e37f39f7f0716bc915ba4ceb2601c469dd4d08a759385301fdc52:1')" >
         </div>
         <div class="col-md-4 col-sm-4">
-            <button class="btn" title="Beginning" ng-disabled="!vm.allowPrev()" ng-click="vm.firstRecord()"><i class="glyphicon glyphicon-step-backward noMargin"></i></button>
-            <button class="btn" title="Back" ng-disabled="!vm.allowPrev()" ng-click="vm.prevRecord()"><i class="glyphicon glyphicon-backward noMargin"></i></button>
-            <button class="btn" title="Forward" ng-disabled="!vm.allowNext()" ng-click="vm.nextRecord()"><i class="glyphicon glyphicon-forward noMargin"></i></button>
-            <button class="btn" title="End" ng-disabled="!vm.allowNext()"  ng-click="vm.lastRecord()"><i class="glyphicon glyphicon-step-forward noMargin"></i></button>
+            <button class="btn" title="Beginning" [disabled]="!allowPrev()" (click)="firstRecord()"><i class="glyphicon glyphicon-step-backward noMargin"></i></button>
+            <button class="btn" title="Back" [disabled]="!allowPrev()" (click)="prevRecord()"><i class="glyphicon glyphicon-backward noMargin"></i></button>
+            <button class="btn" title="Forward" [disabled]="!allowNext()" (click)="nextRecord()"><i class="glyphicon glyphicon-forward noMargin"></i></button>
+            <button class="btn" title="End" [disabled]="!allowNext()"  (click)="lastRecord()"><i class="glyphicon glyphicon-step-forward noMargin"></i></button>
         </div>
 
     </div>
     <div class="Header-drawable-wrapper white-bk">
         <ul class="nav nav-tabs" role="tablist">
-            <li id="commonCriteriaRelation" role="presentation" ui-sref-active="active" style="max-width:6em">
-                <a id="tab_0" ng-attr-title="" class="inner_tab wrap-lablel" ui-sref="app.amcommoditytocommonrelation.amcommodityquery"
+            <li id="commonCriteriaRelation" role="presentation" uiSrefActive="active" style="max-width:6em">
+                <a id="tab_0" attr.title="" class="inner_tab wrap-lablel" uiSref="app.amcommoditytocommonrelation.amcommodityquery"
                     aria-controls="" role="tab">
                     Query
                 </a>
             </li>
-            <li id="query" role="presentation" ui-sref-active="active" style="max-width:14em">
-                <a id="tab_1" ng-attr-title="" class="inner_tab wrap-lablel" ui-sref="app.amcommoditytocommonrelation.amcommoditycodelist"
+            <li id="query" role="presentation" uiSrefActive="active" style="max-width:14em">
+                <a id="tab_1" attr.title="" class="inner_tab wrap-lablel" uiSref="app.amcommoditytocommonrelation.amcommoditycodelist"
                     aria-controls="" role="tab">
                         Commodity Code List
                     </a>
             </li>
-            <li id="comodityCodeList" role="presentation" ui-sref-active="active" style="max-width:15em">
-                <a id="tab_2" ng-attr-title="" class="inner_tab wrap-lablel" ui-sref="app.amcommoditytocommonrelation.amcommoditytocommoncrit"
+            <li id="comodityCodeList" role="presentation" uiSrefActive="active" style="max-width:15em">
+                <a id="tab_2" attr.title="" class="inner_tab wrap-lablel" uiSref="app.amcommoditytocommonrelation.amcommoditytocommoncrit"
                     aria-controls="" role="tab">
                         Common Criteria Relation
                     </a>
