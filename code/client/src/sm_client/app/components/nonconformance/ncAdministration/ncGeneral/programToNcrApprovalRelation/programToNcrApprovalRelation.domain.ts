@@ -6,7 +6,6 @@ import { EventQueueService } from 'src/sm_client/app/appEvent/event.queue.servic
 import { NcGeneralProgramDataDTO } from 'src/sm_client/app/common/dataservice/dto/ncGeneralProgramDataDTO.model';
 import { ProgramLoginRelDTO } from 'src/sm_client/app/common/dataservice/dto/programLoginRelDTO.model';
 import { DomainEventTypes, TabInfo } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.types';
-import { GenericCodeMaintenanceUtils } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.utils';
 import { CODE_MAINTENANCE_TABS } from 'src/sm_client/app/components/common/enums-angular';
 import { GridComponent } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
 import { CodeMaintenanceDomainInterface } from 'src/sm_client/app/interfaces/codeMaintenanceDomain.interface';
@@ -32,7 +31,6 @@ export class ProgramToNcrApprovalRelationDomain extends EventQueueService<Progra
     menuAccessKey: string;
     tabInfoList: TabInfo[];
     viewOnly: boolean;
-    usingChildren: boolean;
     programCodeNcrApprovalData: ProgramLoginRelDTO[];
     screenIsViewOnly: boolean;
 
@@ -83,7 +81,6 @@ export class ProgramToNcrApprovalRelationDomain extends EventQueueService<Progra
 
     clear () {
         this.originalGridData = [];
-        this.usingChildren = false;
         this.queryData = {
             active: true,
             usingChildren: false

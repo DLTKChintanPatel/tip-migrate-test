@@ -123,7 +123,7 @@ export class ProgramToNcrApprovalRelationResult extends BaseComponentController 
         let params : ProgramListRequestDTO = {
             "businessUnit": this.userData.businessUnit,
             "programCode":  this.domain.currentSelectedRecord.programCode,
-            "queryLbu":     this.domain.usingChildren
+            "queryLbu":     this.domain.queryData.usingChildren
         };
         this.programToNcrApprovalRelationService.getProgramNcrApprovalData(params)
             .subscribe(data => {
@@ -177,7 +177,7 @@ export class ProgramToNcrApprovalRelationResult extends BaseComponentController 
         let params : ProgramNcrApprovalRelDeleteRequestDTO = {
             "ncProgramToLoginPk": this.selectedRelation.ncProgramToLoginPk,
             "programCode":        this.domain.currentSelectedRecord.programCode,
-            "queryLbu":           this.domain.usingChildren,
+            "queryLbu":           this.domain.queryData.usingChildren,
             "businessUnit":       this.userData.businessUnit == this.userData.masterBusinessUnit ? this.domain.currentSelectedRecord.businessUnit : this.userData.businessUnit,
 
         };
@@ -336,17 +336,19 @@ export class ProgramToNcrApprovalRelationResult extends BaseComponentController 
     }
 
     loginIdFindFormGridClickOK(data: LoginIdFindFormEvent) {
-        if (this.multiSelectloginidFindForm) {
-            this.saveProgramToNcrApprovalRel(data);
-        } else {
-            this.LocationGridkey.loginid = data[0].loginId;
-            this.LocationGridkey.firstname = data[0].firstName;
-            this.LocationGridkey.lastname = data[0].lastName;
-            this.LocationGridkey.whoModified = this.userData.loginId;
-            this.LocationGridkey.dateRevised = this.getCurrentDate();
-            this.LocationGridkey.businessUnit = data[0].businessUnit;
-            this.LocationGridkey.origBusinessUnit = data[0].businessUnit;
-            this.relationDataEdited = true;
+        if (data && data.length > 0) {
+            if (this.multiSelectloginidFindForm) {
+                this.saveProgramToNcrApprovalRel(data);
+            } else {
+                this.LocationGridkey.loginid = data[0].loginId;
+                this.LocationGridkey.firstname = data[0].firstName;
+                this.LocationGridkey.lastname = data[0].lastName;
+                this.LocationGridkey.whoModified = this.userData.loginId;
+                this.LocationGridkey.dateRevised = this.getCurrentDate();
+                this.LocationGridkey.businessUnit = data[0].businessUnit;
+                this.LocationGridkey.origBusinessUnit = data[0].businessUnit;
+                this.relationDataEdited = true;
+            }
         }
     }
     //Find Form End
@@ -411,7 +413,7 @@ export class ProgramToNcrApprovalRelationResult extends BaseComponentController 
         }
         if (!exists) {
             params.businessUnit = this.userData.businessUnit == this.userData.masterBusinessUnit ? this.domain.currentSelectedRecord.businessUnit : this.userData.businessUnit;
-            params.queryLbu = this.domain.usingChildren;
+            params.queryLbu = this.domain.queryData.usingChildren;
             this.programToNcrApprovalRelationResultService.saveProgramToNcrApprovalCode(params).subscribe(result => {
                 if (result.message) {
                     if (result.message == "ENTER_VALID_LOGIN_ID") {
@@ -481,7 +483,7 @@ export class ProgramToNcrApprovalRelationResult extends BaseComponentController 
         let params : ProgramListRequestDTO = {
             "businessUnit": this.userData.businessUnit == this.userData.masterBusinessUnit ? programData.businessUnit : this.userData.businessUnit,
             "programCode":  programData.programCode,
-            "queryLbu":     this.domain.usingChildren
+            "queryLbu":     this.domain.queryData.usingChildren
         };
         this.programToNcrApprovalRelationService.getProgramNcrApprovalData(params)
             .subscribe(data => {
