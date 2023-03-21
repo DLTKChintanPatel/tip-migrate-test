@@ -66,6 +66,7 @@ export class SpecificCalibrationQueryComponent extends SpecificCalibrationCommon
         }
         this.domain.saveDataDisable = true;
         this.domain.allowCopyWizardInCurrentScreen = false;
+        this.domain.allowCopyHeader = false;
     }
     ngOnDestroy(): void {
         super.onDestroy();

@@ -3,33 +3,33 @@
     <div class="modal-dialog modal-lg modal-dialog-fullscreen" role="document" style="margin-top: 160px;">
         <div class="modal-content modal-content-fullscreen">
             <div class="modal-header">
-                <span class="modal-title">{{vm.vari[0].COPY_CRITERIA_WIZARD}}</span>
+                <span class="modal-title">{{vari[0].COPY_CRITERIA_WIZARD}}</span>
             </div>
             <div class="modal-body">
                 <ul class="nav nav-tabs" id="gtSpecificCriteriaCopyWizardModal-tab" role="tablist">
-                    <li class="nav-item" ng-show="vm.visibleTabs.query">
+                    <li class="nav-item" [hidden]="!visibleTabs.query">
                         <a class="nav-link active" id="gtSpecificCriteriaCopyWizardModal-query-tab" data-toggle="tab"
                             data-target="#gtSpecificCriteriaCopyWizardModal-query" role="tab"
                             aria-controls="gtSpecificCriteriaCopyWizardModal-query"
-                            aria-selected="true">{{vm.vari[0].QUERY}}</a>
+                            aria-selected="true">{{vari[0].QUERY}}</a>
                     </li>
-                    <li class="nav-item" ng-show="vm.visibleTabs.copyFrom">
+                    <li class="nav-item" [hidden]="!visibleTabs.copyFrom">
                         <a class="nav-link" id="gtSpecificCriteriaCopyWizardModal-copy-from-tab" data-toggle="tab"
                             data-target="#gtSpecificCriteriaCopyWizardModal-copy-from" role="tab"
                             aria-controls="gtSpecificCriteriaCopyWizardModal-copy-from"
-                            aria-selected="false">{{vm.vari[0].QUERY_RESULT_COPY_FROM}}</a>
+                            aria-selected="false">{{vari[0].QUERY_RESULT_COPY_FROM}}</a>
                     </li>
-                    <li class="nav-item" ng-show="vm.visibleTabs.copyTo">
+                    <li class="nav-item" [hidden]="!visibleTabs.copyTo">
                         <a class="nav-link" id="gtSpecificCriteriaCopyWizardModal-copy-to-tab" data-toggle="tab"
                             data-target="#gtSpecificCriteriaCopyWizardModal-copy-to" role="tab"
                             aria-controls="gtSpecificCriteriaCopyWizardModal-copy-to"
-                            aria-selected="false">{{vm.vari[0].NEW_HEADER_ENTRY_COPY_TO}}</a>
+                            aria-selected="false">{{vari[0].NEW_HEADER_ENTRY_COPY_TO}}</a>
                     </li>
-                    <li class="nav-item" ng-show="vm.visibleTabs.result">
+                    <li class="nav-item" [hidden]="!visibleTabs.result">
                         <a class="nav-link" id="gtSpecificCriteriaCopyWizardModal-result-tab" data-toggle="tab"
                             data-target="#gtSpecificCriteriaCopyWizardModal-result" role="tab"
                             aria-controls="gtSpecificCriteriaCopyWizardModal-result"
-                            aria-selected="false">{{vm.vari[0].COPY_CRITERIA_RESULTS}}</a>
+                            aria-selected="false">{{vari[0].COPY_CRITERIA_RESULTS}}</a>
                     </li>
                 </ul>
                 <div class="tab-content" id="gtSpecificCriteriaCopyWizardModal-tabContent">
@@ -38,38 +38,38 @@
                         <div class="row margin-btn-rows">
                             <div class="pull-right">
                                 <button type="button" class="btn btn-default" data-dismiss="modal"
-                                    ng-attr-title="{{vm.vari[0].CANCEL}}">{{vm.vari[0].CANCEL }}</button>
-                                <button type="button" class="btn btn-default" ng-attr-title="{{vm.vari[0].CLEAR}}"
-                                    ng-click="vm.clearWizQuery()">{{vm.vari[0].CLEAR }}</button>
-                                <button type="button" class="btn btn-primary" ng-disabled="true"
-                                    ng-attr-title="{{vm.vari[0].BACK}}">{{vm.vari[0].BACK_ARROW }}</button>
-                                <button type="button" class="btn btn-primary" ng-click="vm.queryCriteria()"
-                                    ng-attr-title="{{vm.vari[0].NEXT}}">{{vm.vari[0].NEXT_ARROW }}</button>
+                                    attr.title="{{vari[0].CANCEL}}">{{vari[0].CANCEL }}</button>
+                                <button type="button" class="btn btn-default" attr.title="{{vari[0].CLEAR}}"
+                                    (click)="clearWizQuery()">{{vari[0].CLEAR }}</button>
+                                <button type="button" class="btn btn-primary" [disabled]="true"
+                                    attr.title="{{vari[0].BACK}}">{{vari[0].BACK_ARROW }}</button>
+                                <button type="button" class="btn btn-primary" (click)="queryCriteria()"
+                                    attr.title="{{vari[0].NEXT}}">{{vari[0].NEXT_ARROW }}</button>
                             </div>
                         </div>
-                        </br>
+                        <br>
                         <div class="row">
                             <div class="col-md-12">
-                                {{vm.vari[0].USE_THESE_QUERY_CRITERIA_TO_SELECT_A_GROUP_OF_SPECIFIC_CRITERIA_RECORDS_TO_COPY_AS_A_NEW_SET}}
+                                {{vari[0].USE_THESE_QUERY_CRITERIA_TO_SELECT_A_GROUP_OF_SPECIFIC_CRITERIA_RECORDS_TO_COPY_AS_A_NEW_SET}}
                             </div>
                         </div>
                         <div class="row margin-btn-rows">
                             <div class="col-md-3">
-                                <label>{{vm.vari[0].CRITERIA_CODE}}</label>
+                                <label>{{vari[0].CRITERIA_CODE}}</label>
                             </div>
                             <div class="col-md-6 col-sm-6 has-feedback margin-btn-rows">
-                                <input type="text" ng-model="vm.queryCriteriaCode" class="form-control"
+                                <input type="text" [(ngModel)]="queryCriteriaCode" class="form-control"
                                     capitalize="true" name="none" autocomplete="off" maxlength="20" />
                             </div>
                         </div>
                         <div class="row margin-btn-rows">
                             <div class="col-md-3">
-                                <label>{{vm.vari[0].ASSET_NUMBER}}</label>
+                                <label>{{vari[0].ASSET_NUMBER}}</label>
                             </div>
                             <div class="col-md-6 col-sm-6 has-feedback margin-btn-rows">
-                                <input type="text" ng-model="vm.queryToolNumber" class="form-control" capitalize="true"
+                                <input type="text" [(ngModel)]="queryToolNumber" class="form-control" capitalize="true"
                                     name="none" autocomplete="off" maxlength="32" /><span
-                                    ng-click="vm.openAssetFindForm('queryToolNumber')"
+                                    (click)="openAssetFindForm('queryToolNumber')"
                                     style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);"
                                     class="form-control-feedback">
                                     <i class="fa fa-ellipsis-v"></i>
@@ -82,29 +82,23 @@
                         aria-labelledby="gtSpecificCriteriaCopyWizardModal-copy-from-tab">
                         <div class="row margin-btn-rows">
                             <div class="pull-right">
-                                    <button type="button" class="btn btn-default" data-dismiss="modal" ng-attr-title="{{vm.vari[0].CANCEL}}">{{vm.vari[0].CANCEL }}</button>
-                                    <button type="button" class="btn btn-default" ng-disabled="true" ng-attr-title="{{vm.vari[0].CLEAR}}" >{{vm.vari[0].CLEAR }}</button>
-                                    <button type="button" class="btn btn-primary" ng-attr-title="{{vm.vari[0].BACK}}" ng-click="vm.navBackToTab(vm.screenNames.query)">{{vm.vari[0].BACK_ARROW }}</button>
-                                    <button type="button" class="btn btn-primary" ng-click="vm.openNewHeader()" ng-attr-title="{{vm.vari[0].NEXT}}">{{vm.vari[0].NEXT_ARROW }}</button>
-                                </div>
+                                <button type="button" class="btn btn-default" data-dismiss="modal" attr.title="{{vari[0].CANCEL}}">{{vari[0].CANCEL }}</button>
+                                <button type="button" class="btn btn-default" [disabled]="true" attr.title="{{vari[0].CLEAR}}" >{{vari[0].CLEAR }}</button>
+                                <button type="button" class="btn btn-primary" attr.title="{{vari[0].BACK}}" (click)="navBackToTab(screenNames.query)">{{vari[0].BACK_ARROW }}</button>
+                                <button type="button" class="btn btn-primary" (click)="openNewHeader()" attr.title="{{vari[0].NEXT}}">{{vari[0].NEXT_ARROW }}</button>
+                            </div>
                         </div>
-                        </br>
+                        <br>
                         <div class="row">   
                             <div class="col-md-12 col-sm-12 col-xs-12">
-                                <tipgrid 
-                                    gridcontainer= "vm.specCalCopyWizListGridContainer" 
-                                    gridconfig= "vm.specCalCopyWizListGridConfig" 
-                                    results= "vm.critListGridData" 
-                                    gridcanedit= "false"
-                                    stategenericname= "vm.specCalCopyWizListGenericName"
-                                    selectedgridlayoutconfig= "vm.selectedGridLayoutConfig[vm.specCalCopyWizListGridContainer]" 
-                                    lang= "vm.vari[0]"
-                                    securitygroups= "vm.securityGroups"
-                                    savestate= "vm.saveGridConfigOkClick"
-                                    deletestate= "vm.onGridConfigDeleteClick"
-                                    pagescope= "vm"
-                                    >
-                                </tipgrid>
+                                <tip-grid-angular #listGridContainer
+                                    [gridContainer]= "specCalCopyWizListGridContainer" 
+                                    [gridConfig]= "specCalCopyWizListGridConfig" 
+                                    [results]= "critListGridData" 
+                                    [stateGenericName]= "specCalCopyWizListGenericName" 
+                                    [lang]= "vari[0]"
+                                    [gridHelper]="listGridHelper">
+                                </tip-grid-angular>
                             </div>
                         </div>
                     </div>
@@ -113,26 +107,26 @@
                         aria-labelledby="gtSpecificCriteriaCopyWizardModal-copy-to-tab">
                         <div class="row margin-btn-rows">
                             <div class="pull-right">
-                                <button type="button" class="btn btn-default" data-dismiss="modal" ng-attr-title="{{vm.vari[0].CANCEL}}">{{vm.vari[0].CANCEL }}</button>
-                                <button type="button" class="btn btn-default" ng-attr-title="{{vm.vari[0].CLEAR}}" ng-click="vm.clearNewHeader()" >{{vm.vari[0].CLEAR }}</button>
-                                <button type="button" class="btn btn-primary" ng-click="vm.navBackToTab(vm.screenNames.copyFrom)" ng-attr-title="{{vm.vari[0].BACK}}">{{vm.vari[0].BACK_ARROW }}</button>
-                                <button type="button" class="btn btn-primary" ng-click="vm.openCopyCritResult()" ng-attr-title="{{vm.vari[0].NEXT}}">{{vm.vari[0].NEXT_ARROW }}</button>
+                                <button type="button" class="btn btn-default" data-dismiss="modal" attr.title="{{vari[0].CANCEL}}">{{vari[0].CANCEL }}</button>
+                                <button type="button" class="btn btn-default" attr.title="{{vari[0].CLEAR}}" (click)="clearNewHeader()" >{{vari[0].CLEAR }}</button>
+                                <button type="button" class="btn btn-primary" (click)="navBackToTab(screenNames.copyFrom)" attr.title="{{vari[0].BACK}}">{{vari[0].BACK_ARROW }}</button>
+                                <button type="button" class="btn btn-primary" (click)="openCopyCritResult()" attr.title="{{vari[0].NEXT}}">{{vari[0].NEXT_ARROW }}</button>
                             </div>
                         </div>
-                        </br>
+                        <br>
                         <div class="row">
                             <div class="col-md-12">
-                                {{vm.vari[0].ENTER_VALUES_IN_THESE_FIELDS_TO_BE_ASSIGNED_TO_ALL_RECORDS_IN_THE_NEW_SET}}
+                                {{vari[0].ENTER_VALUES_IN_THESE_FIELDS_TO_BE_ASSIGNED_TO_ALL_RECORDS_IN_THE_NEW_SET}}
                             </div>
                         </div>
                         <div class="row margin-btn-rows">
                             <div class="col-md-3">
-                                <label>{{vm.vari[0].ASSET_NUMBER}}</label>
+                                <label>{{vari[0].ASSET_NUMBER}}</label>
                             </div>
                             <div class="col-md-6 col-sm-6 has-feedback margin-btn-rows">
-                                <input type="text" ng-model="vm.newHeaderToolNumber" class="form-control" capitalize="true"
+                                <input type="text" [(ngModel)]="newHeaderToolNumber" class="form-control" capitalize="true"
                                     name="none" autocomplete="off" maxlength="32" /><span
-                                    ng-click="vm.openAssetFindForm('newHeaderToolNumber')"
+                                    (click)="openAssetFindForm('newHeaderToolNumber')"
                                     style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);"
                                     class="form-control-feedback">
                                     <i class="fa fa-ellipsis-v"></i>
@@ -140,53 +134,40 @@
                             </div>
                         </div>
                     </div>
-
                     <div class="tab-pane fade" id="gtSpecificCriteriaCopyWizardModal-result" role="tabpanel"
                         aria-labelledby="gtSpecificCriteriaCopyWizardModal-result-tab">
                         <div class="row margin-btn-rows">
                             <div class="pull-right">
-                                <button type="button" class="btn btn-default" ng-attr-title="{{vm.vari[0].CANCEL}}" ng-click="vm.confirmCancelWithoutSaving()">{{vm.vari[0].CANCEL}}</button>
-                                <button type="button" class="btn btn-primary" ng-attr-title="{{vm.vari[0].BACK}}" ng-click="vm.navBackToTab(vm.screenNames.copyTo)">{{vm.vari[0].BACK_ARROW }}</button>
-                                <button type="button" class="btn btn-primary" ng-disabled="vm.isCritCreated" ng-click="vm.createCritFromWizard()" ng-attr-title="{{vm.vari[0].DONE}}">{{vm.vari[0].DONE }}</button>
-                                <button type="button" class="btn btn-primary" ng-click="vm.againFunction()" ng-attr-title="{{vm.vari[0].AGAIN}}">{{vm.vari[0].AGAIN }}</button>
+                                <button type="button" class="btn btn-default" attr.title="{{vari[0].CANCEL}}" (click)="confirmCancelWithoutSaving()">{{vari[0].CANCEL}}</button>
+                                <button type="button" class="btn btn-primary" attr.title="{{vari[0].BACK}}" (click)="navBackToTab(screenNames.copyTo)">{{vari[0].BACK_ARROW }}</button>
+                                <button type="button" class="btn btn-primary" [disabled]="isCritCreated" (click)="createCritFromWizard()" attr.title="{{vari[0].DONE}}">{{vari[0].DONE }}</button>
+                                <button type="button" class="btn btn-primary" (click)="againFunction()" attr.title="{{vari[0].AGAIN}}">{{vari[0].AGAIN }}</button>
                             </div>
                         </div>
                         <div class="row">   
                             <div class="col-md-12 col-sm-12 col-xs-12">
-                                <label style="margin-top: 10px;">{{vm.vari[0].NEWLY_CREATED_CRITERIA}}</label>
-                                <tipgrid 
-                                    gridcontainer= "vm.specCalCopyWizCurrSelectGridContainer" 
-                                    gridconfig= "vm.specCalCopyWizCurrSelectGridConfig" 
-                                    results= "vm.selectedCritFromList" 
-                                    gridcanedit= "false"
-                                    stategenericname= "vm.specCalCopyWizCurrSelectGenericName"
-                                    selectedgridlayoutconfig= "vm.selectedGridLayoutConfig[vm.specCalCopyWizCurrSelectGridContainer]" 
-                                    lang= "vm.vari[0]"
-                                    securitygroups= "vm.securityGroups"
-                                    savestate= "vm.saveGridConfigOkClick"
-                                    deletestate= "vm.onGridConfigDeleteClick"
-                                    pagescope= "vm"
-                                    >
-                                </tipgrid>
+                                <label style="margin-top: 10px;">{{vari[0].NEWLY_CREATED_CRITERIA}}</label>
+                                <tip-grid-angular  #currSelectGridContainer
+                                    [gridContainer]= "specCalCopyWizCurrSelectGridContainer" 
+                                    [gridConfig]= "specCalCopyWizCurrSelectGridConfig" 
+                                    [results]= "selectedCritFromList"
+                                    [stateGenericName]= "specCalCopyWizCurrSelectGenericName"
+                                    [lang]= "vari[0]"
+                                    [gridHelper]="currentSelectedGridHelper">
+                                </tip-grid-angular>
                             </div>
                         </div>
                         <div class="row">   
                             <div class="col-md-12 col-sm-12 col-xs-12">
-                                <label style="margin-top: 10px;">{{vm.vari[0].EXISTING_CRITERIA}}</label>
-                                <tipgrid 
-                                    gridcontainer= "vm.specCalCopyWizPrevDataGridContainer" 
-                                    gridconfig= "vm.specCalCopyWizPrevDataGridConfig" 
-                                    results= "vm.prevCritListGridData" 
-                                    gridcanedit= "false"
-                                    stategenericname= "vm.specCalCopyWizPrevDataGenericName"
-                                    selectedgridlayoutconfig= "vm.selectedGridLayoutConfig[vm.specCalCopyWizPrevDataGridContainer]" 
-                                    lang= "vm.vari[0]"
-                                    securitygroups= "vm.securityGroups"
-                                    savestate= "vm.saveGridConfigOkClick"
-                                    deletestate= "vm.onGridConfigDeleteClick"
-                                    pagescope= "vm"
-                                    >
-                                </tipgrid>
+                                <label style="margin-top: 10px;">{{vari[0].EXISTING_CRITERIA}}</label>
+                                <tip-grid-angular #prevDataGridContainer
+                                    [gridContainer]= "specCalCopyWizPrevDataGridContainer" 
+                                    [gridConfig]= "specCalCopyWizPrevDataGridConfig" 
+                                    [results]= "prevCritListGridData"
+                                    [stateGenericName]= "specCalCopyWizPrevDataGenericName"
+                                    [lang]= "vari[0]"
+                                    [gridHelper]="prevGridHelper">
+                                </tip-grid-angular>
                             </div>
                         </div>
                     </div>
@@ -195,3 +176,5 @@
         </div>
     </div>
 </div>
+
+<tip-asset-number-find-form [lang]="vari[0]" *ngIf="assetNumberFindFormComponent.componentLoaded" (onOkClicked)="assetNumberFindFormGridClickOK($event)"></tip-asset-number-find-form>

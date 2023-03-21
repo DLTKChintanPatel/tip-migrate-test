@@ -6,6 +6,8 @@ import { TipAttributeDirectivesModule } from "src/sm_client/app/common/tipAttrib
 import { AssetNumberFindFormModule } from "../../common/findFormAngular/assetNumberFindForm/assetNumberFindForm.module";
 import { SpecificCalibrationComponent } from "./specificCalibration.component";
 import { specificCalibrationState } from "./specificCalibration.state";
+import { SpecificCalibrationCopyWizardModalModule } from "./specificCalibrationCopyWizardModal/specificCalibrationCopyWizardModal.module";
+import { SpecificCalibrationDetailModule } from "./specificCalibrationDetail/specificCalibrationDetail.module";
 import { SpecificCalibrationListModule } from "./specificCalibrationList/specificCalibrationList.module";
 import { SpecificCalibrationQueryModule } from "./specificCalibrationQuery/specificCalibrationQuery.module";
 
@@ -21,6 +23,8 @@ import { SpecificCalibrationQueryModule } from "./specificCalibrationQuery/speci
         }),
         SpecificCalibrationQueryModule,
         SpecificCalibrationListModule,
+        SpecificCalibrationDetailModule,
+        SpecificCalibrationCopyWizardModalModule,
         AssetNumberFindFormModule,
 
     ],

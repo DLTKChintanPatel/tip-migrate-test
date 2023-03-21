@@ -63,6 +63,7 @@ export class SpecificCalibrationListComponent extends SpecificCalibrationCommonC
             this.domain.deleteDisable = false;
         }
         this.domain.saveDataDisable = true;
+        this.domain.allowCopyWizardInCurrentScreen = true;
 
         this.subscribeToEventQueueService(this.domain, 'LANGUAGE_READY', () => {
             this.vari = this.angularDataService.returnLanguage();
@@ -99,6 +100,8 @@ export class SpecificCalibrationListComponent extends SpecificCalibrationCommonC
 
     loadListData () {
         this.specificCalibrationList = this.domain.criteriaGridData ? this.domain.criteriaGridData : [];
+        
+        this.domain.allowCopyHeader = this.domain.criteriaGridData ? true : false;
 
         if ( this.domain.newQueryExecuted ) {
             this.firstLoad = true;

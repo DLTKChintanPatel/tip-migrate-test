@@ -2,7 +2,6 @@
 'use strict';
 import $log from 'hlog';
 import { openAssetNumberFindForm } from '../../common/assetNumberFindForm/assetNumberFindForm.controller';
-import { openSpecificCalibrationCopyWizard } from './specificCalibrationCopyWizardModal/specificCalibrationCopyWizardModal.controller';
 import { saveAttachmentBars, cancelAttachmentBars } from '../../attachmentBar/attachmentBar';
 import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { SpecificCalibrationCommonController } from './specificCalibrationCommon.controller';
@@ -18,6 +17,7 @@ import { TipAttachmentBarComponent } from '../../tipBasicComponents/tip-attachme
 import { StateTransitionInfo } from '../../baseComponent.controller';
 import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
 import { AssetNumberFindFormComponent, AssetNumberFindFormResponseType } from '../../common/findFormAngular/assetNumberFindForm/assetNumberFindForm.component';
+import { openSpecificCalibrationCopyWizard } from './specificCalibrationCopyWizardModal/specificCalibrationCopyWizardModal.component';
 
 @Component({
     selector: 'specific-calibration',
@@ -49,8 +49,8 @@ export class SpecificCalibrationComponent extends SpecificCalibrationCommonContr
         this.domain.requiredToolsList = [];
         this.domain.requiredToolChanged = false;
         this.domain.saveDisable = false;
-        this.domain.allowCopyHeader = false;
-        this.domain.allowCopyWizardInCurrentScreen = true;
+        // this.domain.allowCopyHeader = false;
+        // this.domain.allowCopyWizardInCurrentScreen = true;
         this.domain.allAttachmentBarSettings = [];
         if (!lodash.isEmpty(this.userData.gtData.gtAccessMap.GTfrmGtCalCrit477) && !lodash.isEmpty(this.userData.gtData.gtAccessMap.GTfrmGtCalCrit477.accessType)) {
             this.domain.accessType = this.userData.gtData.gtAccessMap.GTfrmGtCalCrit477.accessType;
@@ -61,10 +61,6 @@ export class SpecificCalibrationComponent extends SpecificCalibrationCommonContr
     }
     ngOnDestroy(): void {
         super.onDestroy();
-    }
-
-    showWarningMessage(msg: string, decision: any): Promise<string> {
-        return this.messageDialogBoxService.show(this.getVariMessage(msg), decision);
     }
 
     isSaveDisabled (): boolean {
@@ -227,7 +223,7 @@ export class SpecificCalibrationComponent extends SpecificCalibrationCommonContr
     }
 
     cancelRecordChanges (): void {
-        cancelAttachmentBars(this.domain.allAttachmentBarSettings).then(() => {
+        TipAttachmentBarComponent.cancelAttachmentBars(this.domain.allAttachmentBarComponents).then(() => {
             this.domain.modifiedCritRecord = null;
             this.domain.saveDataDisable = true;
             this.domain.createNewDisable = false;
@@ -546,10 +542,10 @@ export class SpecificCalibrationComponent extends SpecificCalibrationCommonContr
     canOpenCopyWizard(): boolean {
         return this.domain.accessType == 'E' &&
             this.domain.allowCopyWizardInCurrentScreen &&
-            this.domain.criteriaGridData &&
-            this.domain.criteriaGridData.length &&
+            !lodash.isEmpty(this.domain.criteriaGridData) &&
+            lodash.size(this.domain.criteriaGridData) > 0 &&
             !this.domain.createNewDisable &&
-            !this.objectIsEmpty(this.domain.selectedListRow);
+            !lodash.isEmpty(this.domain.selectedListRow);
     }
 
     openCopyWizard(): void {

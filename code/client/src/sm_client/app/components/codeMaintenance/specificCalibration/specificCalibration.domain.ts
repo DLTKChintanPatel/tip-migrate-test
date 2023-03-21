@@ -4,6 +4,8 @@ import { Injectable } from '@angular/core';
 import $log from 'hlog';
 import { EventQueueService } from 'src/sm_client/app/appEvent/event.queue.service';
 import { GtCalCriteria } from 'src/sm_client/app/common/dataservice/domain/gtCalCriteria.model';
+import { GtCritRequiredTools } from 'src/sm_client/app/common/dataservice/domain/gtCritRequiredTools.model';
+import { OpCritRequiredTools } from 'src/sm_client/app/common/dataservice/domain/opCritRequiredTools.model';
 import { GtCalCriteriaSpecificCalibrationRequestDTO } from 'src/sm_client/app/common/dataservice/dto/gtCalCriteriaSpecificCalibrationRequestDTO.model';
 import { TipAttachmentBarComponent, TipAttachmentSettings } from '../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
 
@@ -13,7 +15,8 @@ export type SpecificCalibrationDomainEventType =
     'CRIT_RECORD_CHANGED_OR_SAVED_OR_CANCELED' |
     'UPDATE_DOMAIN_OBJ' |
     'CREATE_NEW_CRIT' |
-    'CRIT_RECORD_CHANGED_OR_SAVED_OR_CANCELED'
+    'LANGUAGE_READY' |
+    'COMMODITY_RECORD_CHANGED'
 ;
 
 export type HeaderDataType =
@@ -27,6 +30,18 @@ export type ModifiedCritRecordType =
     GtCalCriteriaSpecificCalibrationRequestDTO &
     {
         reviewText?: string;
+        isVisibleAttachmentRevised?: string;
+        isDmAttachmentRevised?: string;
+        isInstAttachmentRevised?: string;
+        forceCompReplacementCount?: number;
+        partNumber?: string;
+        operationCode?: string;
+        processCode?: string;
+        customerNumber?: string;
+        requireRevision?: string;
+        isReviewTextRevised?: string;
+        prvntIfPriorCritIncmp?: string;
+        accountability?: string;
     }
 ;
 
@@ -38,6 +53,14 @@ export type GridDataType =
         critStatus?: string;
     }
 ;
+
+export interface stringToBoolean {
+    [index: string]: boolean;
+}
+
+export interface stringToString {
+    [index: string]: string;
+}
 
 @Injectable({
     providedIn: 'root',
@@ -69,7 +92,7 @@ export class SpecificCalibrationDomain extends EventQueueService<SpecificCalibra
     query: any; // TODO: type check after migration list tab
     businessUnit: string;
     saveDisable: boolean;
-    requiredToolsList: any[];
+    requiredToolsList: OpCritRequiredTools[];
     requiredToolChanged: boolean;
     accessType: string;
     toolNum: string;
@@ -79,6 +102,9 @@ export class SpecificCalibrationDomain extends EventQueueService<SpecificCalibra
     ipDto: any;/* TODO: type check */
     screenIsViewOnly: boolean;
     gridState: any;
+    customDataEdited: boolean;
+    historyGridState: any;
+    currentSelectedCommodityRecord: any;
 
     constructor () {
         super();
@@ -171,6 +197,7 @@ export class SpecificCalibrationDomain extends EventQueueService<SpecificCalibra
         this.savedDataWarningMsgs = [];
         this.focusId = null;
         this.screenIsViewOnly = false;
+        this.customDataEdited = false;
     }
 
     getSelectedListRow () {
@@ -207,6 +234,14 @@ export class SpecificCalibrationDomain extends EventQueueService<SpecificCalibra
 
     getGridState(): any {
         return this.gridState;
+    }
+
+    setHistoryGridState(state: any): void {
+        this.historyGridState = state;
+    }
+
+    getHistoryGridState(): any {
+        return this.historyGridState;
     }
 
     dumpToLog () {
