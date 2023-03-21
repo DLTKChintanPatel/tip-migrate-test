@@ -9,7 +9,9 @@ import { TipInfoDrilldownModule } from "../common/tipInfoDrilldown/tipInfoDrilld
 import { GridModule } from "../tipBasicComponents/grid/grid.module";
 import { TipDownloadFileModule } from "../tipBasicComponents/tip-download-file/tip-download-file.module";
 import { TipAuditTrailModule } from "../tipProcessComponents/tip-audit-trail/tip-audit-trail.module";
+import { SmAddressModule } from "./smAddress/smAddress.module";
 import { SmGeneralModule } from "./smGeneral/smGeneral.module";
+import { SmStatusUpdateModule } from "./smStatusUpdate/smStatusUpdate.module";
 import { SupplierMasterComponent } from "./supplierMaster.component";
 import { supplierMasterState } from "./supplierMaster.state";
 import { SupplierQueryModule } from "./supplierQuery/supplierQuery.module";
@@ -27,6 +29,8 @@ import { SupplierQueryModule } from "./supplierQuery/supplierQuery.module";
         DxHtmlEditorModule,
         SupplierQueryModule,
         SmGeneralModule,
+        SmStatusUpdateModule,
+        SmAddressModule,
         UIRouterModule.forChild({
             states: [
               supplierMasterState
