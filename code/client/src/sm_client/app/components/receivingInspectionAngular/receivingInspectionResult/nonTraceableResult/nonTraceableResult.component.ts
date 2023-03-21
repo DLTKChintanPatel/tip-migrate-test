@@ -200,6 +200,10 @@ export class NonTraceableResult extends RIResultController implements OnInit, On
         this.subscribeToEventQueueService(this.domain, 'UI_CONFIG_LANGUAGE_CHANGED', () => {
             this.setLanguageFromUiConfiguration();
         });
+
+        this.subscribeToEventQueueService(this.domain, 'ADD_RI_DATA_SEGMENT', () => {
+            this.updateRINonTraceResult(this);
+        });
         
     }
 

@@ -84,7 +84,7 @@
                         <div class="pull-right">
                             <button class="btn btn-md btn-sm btn-primary" data-dismiss="modal" (click)="clickOK()">{{vari[0].SAVE}}</button>
                             <button class="btn btn-md btn-sm btn-primary" data-dismiss="modal" (click)="clickCancel()">{{vari[0].CANCEL}}</button>
-                            <button class="btn" [disabled]="isViewOnly" attr.title="{{vari[0].NEW}}" (click)="addTraceRow()" *ngIf="true || !isSerialized()"> <!-- TODO: -->
+                            <button class="btn" [disabled]="isViewOnly" attr.title="{{vari[0].NEW}}" (click)="addTraceRow()" *ngIf="true || !isSerialized()"> 
                                 <i class="glyphicon glyphicon-plus noMargin"></i>
                             </button>
                             <button class="btn" [disabled]="isViewOnly" attr.title="{{vari[0].DELETE}}" (click)="removeTraceRow()"

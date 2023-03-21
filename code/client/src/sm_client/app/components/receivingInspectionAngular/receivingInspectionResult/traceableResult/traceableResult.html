@@ -181,8 +181,6 @@
                 </tip-grid-angular>
             </div> 
         </div>
-        <!-- ToDo: need to find better way of doing this in Angular -->
-        <!-- <div ng-include="'./app/common/html/global/validationTypeInfo.html'" *ngIf="isFromRiUIConfig && userData.isWebAdmin"></div> -->
         <tip-validation-type-info [vari]="vari" *ngIf="userData.isWebAdmin && isFromRiUIConfig"></tip-validation-type-info>
     </div>
 </div>

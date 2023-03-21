@@ -43,7 +43,6 @@ export  class TraceableResultService {
 
 
     getListGridColumns(lang: Map<string, string>, flag: boolean, riSetup: RiSetup) {
-        // TODO: update unknown fields with correct data fields
         let columns: TipGridColumn[] = [ {
             "alignment":          'center',
             "dataField":          'configCreated',

@@ -127,8 +127,7 @@
                 </div>
             </div>
             <div class="modal-footer">
-                <!-- TODO: inNaN is not working -->
-                <!-- <button type="button" class="btn btn-sm btn-primary" [disabled]="form.completeLabelCount == null || isNaN(form.completeLabelCount) || form.qtyAccepted == null || isNaN(form.qtyAccepted) || form.qtyPerLabel == null || isNaN(form.qtyPerLabel) || form.completeLabelCount > form.qtyAccepted" attr.title="{{vari[0].OK}}" data-dismiss="modal" (click)="qtyPerLabelOk()">{{vari[0].OK}}</button> -->
+                <button type="button" class="btn btn-sm btn-primary" [disabled]="form.completeLabelCount == null || checkIfIsNaN(form.completeLabelCount) || form.qtyAccepted == null || checkIfIsNaN(form.qtyAccepted) || form.qtyPerLabel == null || checkIfIsNaN(form.qtyPerLabel) || form.completeLabelCount > form.qtyAccepted" attr.title="{{vari[0].OK}}" data-dismiss="modal" (click)="qtyPerLabelOk()">{{vari[0].OK}}</button>
                 <button type="button" class="btn btn-sm btn-default" attr.title="{{vari[0].CANCEL}}" data-dismiss="modal" >{{vari[0].CANCEL}}</button>
             </div>
         </div>

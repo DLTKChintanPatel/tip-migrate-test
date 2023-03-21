@@ -352,8 +352,6 @@ openInitiationModal() {
             this.domain.initiationRecordsSavedLocally = true;
             this.domain.modifiedRiIdentRec.userAcceptedWarnings = [];
         setTimeout(() => {
-                //todo
-            // openRIInitiationModal(this);
             this.domain.riInitiationModal.loadComponent().then((element)=>{
                 element.openRIInitiationModal();
             })
@@ -585,8 +583,6 @@ selectSI () {
     } else {
         this.selectSIDefer.resolve([]);
     }
-    //TODO
-   //return this.selectSIDefer.promise();
      return this.selectSIDefer.resolve([]);
 }
 

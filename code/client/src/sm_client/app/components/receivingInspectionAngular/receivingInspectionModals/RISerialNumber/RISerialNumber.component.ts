@@ -217,7 +217,6 @@ export class RISerialNumber extends ReceivingInspectionCommonController implemen
     }
 
     generateSerialNums() {
-        // TODO:
 
         if ( this.userData.businessUnitObj.activateSnSpecialChars == "T" && !( this.itemMaster.allowSnSpecialChars == 'T' ) ) {
             // check against forbidden characters

@@ -304,6 +304,10 @@ export class RiLabel extends  ReceivingInspectionCommonController implements OnI
     openRiLabelModal(serialList?) {
         this.createRiLabels(serialList);
     }
+
+    checkIfIsNaN(value) {
+        return isNaN(value);
+    }
 }
 
 

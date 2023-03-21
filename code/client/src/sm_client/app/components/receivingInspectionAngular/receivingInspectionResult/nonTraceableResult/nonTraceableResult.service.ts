@@ -26,7 +26,6 @@ export class NonTraceableResultService {
     }
 
     getListGridColumns(lang: Map<string, string>) {
-        // TODO: update unknown fields with correct data fields
         let columns: TipGridColumn[] = [ {
             "alignment": 'center',
             "dataField": 'ncnumber',

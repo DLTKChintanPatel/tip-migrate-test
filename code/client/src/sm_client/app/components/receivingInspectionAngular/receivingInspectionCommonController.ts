@@ -119,7 +119,6 @@ import { DataSegmentFindFormComponent } from '../common/findFormAngular/dataSegm
         this.domain.readOnlyRiRecord = this.isReadOnlyInspectionRecord();
 
         if (this.objectIsEmpty(this.domain.riSetup)) {
-            //todo
             if (this.loadRiSetupData) {
                this.riSetupData();
            }
@@ -218,16 +217,16 @@ import { DataSegmentFindFormComponent } from '../common/findFormAngular/dataSegm
         });
         uiLayoutUtils.setEmptyDataSourceIfNullAndDefaultValues(this.criticalView);
     }
-//todo
+
     /**Called when user click on Add Data segment from NC Type setup */
     addDataSegment() {
         let findFormParams = {
             "appliesTo": "RI"
         };
-        this.dataSegmentFindForm.loadComponent().then(element=>{
+
+        this.dataSegmentFindForm.loadComponent().then(element => {
             element.showFindForm(findFormParams);
-        })
-        // openDataSegmentFindForm(this, false, findFormParams, this.timeout);
+        });
     }
 
     /**Called when user click on Ok button in data segment find form*/
@@ -246,15 +245,7 @@ import { DataSegmentFindFormComponent } from '../common/findFormAngular/dataSegm
                     this.domain.lookUpUIElementById[newElementToAdd.id] = newElementToAdd;
                     this.hasCustomElement = true;
                     this.isCustomElementUpdated = true;
-                    //todo
-                    if (this.name == "receivingInspectionIdentification") {
-                        // this.updateRIIdentification(this);
-                        this.domain.dispatchEvent("ADD_RI_DATA_SEGMENT");
-                    } else if (this.name == "nonTraceableResultRI") {
-                       // this.updateRINonTraceResult(this);
-                    } else if (this.name == "traceableResultRI") {
-                       // this.updateRITraceResult(this);
-                    }
+                    this.domain.dispatchEvent("ADD_RI_DATA_SEGMENT");
                 }
             }
         }
@@ -390,8 +381,6 @@ import { DataSegmentFindFormComponent } from '../common/findFormAngular/dataSegm
                 let message = data.message;
                 if (message) {
                     this.warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
-                    //todo
-                    //his.displayErrorMessage(this.warningMessage);
                     this.tipSharedService.messageDialogBoxAngularService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
                     this.customDataDivArray = [];
@@ -409,8 +398,6 @@ import { DataSegmentFindFormComponent } from '../common/findFormAngular/dataSegm
                 return new Promise<any> ((resolve)=>{ resolve([])})
             });
         } else {
-            //turn this.$q.resolve([]);
-            //todo
             return new Promise<any> ((resolve)=>{ resolve([])})
         }
     }
@@ -447,8 +434,6 @@ import { DataSegmentFindFormComponent } from '../common/findFormAngular/dataSegm
                 let message = data.message;
                 if ( message ) {
                     this.warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
-                    //todo
-                   // this.displayErrorMessage( this.warningMessage );
                    this.tipSharedService.messageDialogBoxAngularService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
                     if ( data.customElementsData && data.customElementsData.length > 0) {
@@ -553,8 +538,6 @@ import { DataSegmentFindFormComponent } from '../common/findFormAngular/dataSegm
                     let message = data.message;
                     if (message) {
                         this.warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
-                        //todo
-                        //this.displayErrorMessage(this.warningMessage);
                         this.tipSharedService.messageDialogBoxAngularService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                     }
                     resolve([]);
@@ -569,7 +552,6 @@ import { DataSegmentFindFormComponent } from '../common/findFormAngular/dataSegm
     createCustomElemenetDataDto () {
         let customElementDataDTO = [];
         if ( this.domain.customElementData ) {
-            //TODO: Time duration element for RI
             for ( let key in this.domain.customElementData ) {
                 if ( key.includes('ev2') && !this.domain.customElementData[key.replace('ev2', '')]) {
                     let newKey = key.replace('ev2', '');
@@ -611,12 +593,12 @@ import { DataSegmentFindFormComponent } from '../common/findFormAngular/dataSegm
                         case 'date':
                         case 'datetime':
                         case 'datetimewithstamp':
-                            data.dateValue = this.domain.customElementData[key] ? frmtDateDetailedToDate( this.domain.customElementData[key], true ) : null;
+                            data.dateValue = this.domain.customElementData[key] ? dateToFrmtDateDetailedWithoutAmPm( this.domain.customElementData[key], true ) : null;
                             break;
-                        case 'timeControlled'://TODO
-                            // data.startTime = this.domain.customElementData[key + 'ev2']? this.frmtDateDetailedToDate( this.domain.customElementData[key + 'ev2'], true ) : null;
-                            // data.endTime = this.domain.customElementData[key + 'ev3']? this.frmtDateDetailedToDate( this.domain.customElementData[key + 'ev3'], true ) : null;
-                            // data.elapsedTime = this.domain.customElementData[key]? this.frmtDateDetailedToDate( this.domain.customElementData[key], true ) : null;
+                        case 'timeControlled':
+                            data.startTime = this.domain.customElementData[key + 'ev2']? frmtDateToDate( this.domain.customElementData[key + 'ev2'], true ) : null;
+                            data.endTime = this.domain.customElementData[key + 'ev3']? frmtDateToDate( this.domain.customElementData[key + 'ev3'], true ) : null;
+                            data.elapsedTime = this.domain.customElementData[key]? frmtDateToDate( this.domain.customElementData[key], true ) : null;
                             break;
                         default:
                             break;
@@ -778,8 +760,6 @@ import { DataSegmentFindFormComponent } from '../common/findFormAngular/dataSegm
                 "lockSN":       risn,
                 "moduleCode":   "RI"
             };
-            //todo
-           // this.receivingInspectionService.unLockRecord( params, cleanup, hideLoadPanel );
            this.receivingInspectionService.unLockRecord( params, cleanup );
             this.updateLockStatus(0, false);
         }
@@ -1514,7 +1494,6 @@ import { DataSegmentFindFormComponent } from '../common/findFormAngular/dataSegm
 
     
     saveChanges() {
-        //todo 
         let promise = new Promise<any>((resolve)=>{
              resolve([]);
         });

@@ -194,9 +194,6 @@ export class RIResultController extends ReceivingInspectionCommonController impl
 
     // Being called from child ngAfterInit function
     RiResultControllerFunctionalities() {
-        // TODO: Appears to be redundant call - verify
-        // this.getRIResultAttachmentSettings();
-
         if (!this.objectIsEmpty(this.domain.currentSelectedRI) && (this.objectIsEmpty(this.domain.modifiedRiIdentRec) || this.domain.modifiedRiIdentRec.riRecord.risn != this.domain.currentSelectedRI.risn)) {
             if (this.objectIsEmpty(this.domain.riPwAdmin)) {
                 this.getPwAdmin().then(()=> {
@@ -559,7 +556,6 @@ export class RIResultController extends ReceivingInspectionCommonController impl
                         if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                             if (this.domain.modifiedRiIdentRec.riRecord.iitype == 'F' &&
                                 "T" == this.domain.riSetup.activateFirstArticle) {
-                                // TODO:
                                 this.openFaiCompletion();
                             } else {
                                 this.submitSpcData().then(() => {
@@ -574,7 +570,6 @@ export class RIResultController extends ReceivingInspectionCommonController impl
                 } else {
                     if (this.domain.modifiedRiIdentRec.riRecord.iitype == 'F' &&
                         "T" == this.domain.riSetup.activateFirstArticle) {
-                        // TODO:
                         this.openFaiCompletion();
                     } else {
                         if (ignoreRequiredToolValidation || this.domain.riSetup.toolNumbersEntered == "N" || this.validateRequiredTools()) {
@@ -944,9 +939,6 @@ export class RIResultController extends ReceivingInspectionCommonController impl
         this.updateSiteCode();
         showModal(this.faiCompletionModal.nativeElement);
         this.scopeMemoTextEditor.instance.repaint();
-        // TODO: test
-        // angular.element('#faiCompletionModal').modal('show');
-        // $('#scopeMemoTextContainer').dxHtmlEditor('instance').repaint();
     }
 
     updateSiteCode () {
@@ -1371,7 +1363,6 @@ export class RIResultController extends ReceivingInspectionCommonController impl
         }
         for (let i = 0; i < rowData.length; i++) {
             if (rowData[i]) {
-                //TODO: See if necessary
                 saveInspectionRowRequestDTO.isCriteriaRowSaving = true;
                 
                 saveInspectionRowRequestDTO.riCriteriaRecords.push(lodash.merge({}, saveChecks, rowData[i]));

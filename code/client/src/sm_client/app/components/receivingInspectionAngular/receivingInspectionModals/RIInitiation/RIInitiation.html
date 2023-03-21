@@ -87,8 +87,6 @@
 <tip-factory-find-form [lang]="vari[0]" *ngIf="factoryFindFormComponent.componentLoaded" (onOkClicked)="factoryFindFormOkClicked($event)"></tip-factory-find-form>
 <tip-info-drill-down [lang]="vari[0]" *ngIf="infoDrillDown.componentLoaded" ></tip-info-drill-down>
 
-<!-- TODO: this modal should be add and test. -->
-<!-- <riassociatedsubtiersupplierslistingmodal parentscope="vm" okfunction="RIAssocaitedSubTierSuppliersCLickOk" cancelfunction ="RIAssociatedSubTierSuppliersClickCancel"></riassociatedsubtiersupplierslistingmodal> -->
 <ri-associated-subtier-suppliers-listing-modal
 [lang]="vari[0]"
 (okfunction) = "riAssocaitedSubTierSuppliersCLickOk()"

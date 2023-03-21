@@ -339,7 +339,7 @@ export class RISkipLot extends ReceivingInspectionCommonController implements On
 
     clickSkip() {
         let params: any = {};
-        params.inspectorMemoText = this.resultText ? this.resultText.trim() : ""; //TODO - Remove in future if not used at other place
+        params.inspectorMemoText = this.resultText ? this.resultText.trim() : "";
         params.lotResultText = this.resultText ? this.resultText.trim() : "";
         params.inspectorMemoChanged = false;
 

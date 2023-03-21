@@ -200,6 +200,10 @@ export class TraceableResult extends RIResultController implements OnInit, OnDes
         this.traceGridGenericName = GRID_CONTAINERS_GENERIC_NAMES.RI_FAI_COMP_TRACE_GRID_GENERIC_NAME;
         this.assignGridContainer = GRID_CONTAINERS_GENERIC_NAMES.RI_FAI_COMP_ASSIGNED__GRID_CONTAINER;
         this.assignGridGenericName = GRID_CONTAINERS_GENERIC_NAMES.RI_FAI_COMP_ASSIGNED__GRID_GENERIC_NAME;
+    
+        this.subscribeToEventQueueService(this.domain, 'ADD_RI_DATA_SEGMENT', () => {
+            this.updateRITraceResult();
+        });
     }
 
     ngOnDestroy(): void {
@@ -1535,8 +1539,6 @@ export class TraceableResult extends RIResultController implements OnInit, OnDes
             row.whoUidConfirmed = row.whoConfirmed;
         }
         this.findFormLoaded.tipuidform = true;
-        // Todo: need to do this after migrating openUidForm
-        // openUidForm(this, rows, true, "RI", this.domain.modifiedRiIdentRec.riRecord.supplier, this.domain.modifiedRiIdentRec.riRecord.siteCode);
         this.uidForm.loadComponent().then(element=>{
             element.openUidForm(this, rows, true, "RI", this.domain.modifiedRiIdentRec.riRecord.supplier, this.domain.modifiedRiIdentRec.riRecord.siteCode);
         })

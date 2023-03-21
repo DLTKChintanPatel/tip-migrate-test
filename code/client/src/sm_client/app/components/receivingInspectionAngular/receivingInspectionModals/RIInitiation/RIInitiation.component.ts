@@ -800,9 +800,6 @@ export class RIInitiation extends  ReceivingInspectionCommonController implement
 
     openRITraceabilityModal() {
         if (this.isEligibleToOpenTraceabilityModal()) {
-            //TODO add after testing traceable modal.
-           // openRITraceabilityModal(true, { "parentscope": this, "saveevent": 'updateTransactList' });
-           //openRITraceabilityModal(true);
            this.domain.riTraceabilityModal.loadComponent().then(element =>{
                 element.openRITraceabilityModal(true);
            })
