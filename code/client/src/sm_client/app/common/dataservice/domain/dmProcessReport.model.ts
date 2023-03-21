@@ -30,4 +30,8 @@ export interface DmProcessReport extends DomainBase {
     dateRevised?: string;
     pageHeaderText?: string;
     pageFooterText?: string;
+
+    /// Non DB field
+    pageHeaderTextUpdated?: boolean;
+    pageFooterTextUpdated?: boolean;
 }
