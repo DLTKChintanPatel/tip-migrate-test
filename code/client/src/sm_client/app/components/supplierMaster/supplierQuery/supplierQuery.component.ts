@@ -412,7 +412,7 @@ export class SupplierQueryComponent extends SupplierMasterCommonController imple
             query.rStatus = this.addCol.active.val ? 'A' : 'I';
             this.domain.setQuery(query);
             var self = this;
-            this.supplierQueryService.getSupplierListData(query)
+            this.supplierMasterService.getSupplierListData(query)
                 .subscribe(data => {
                     $log.info('Received: ', data);
                     if (data.message && !self.isMessageTypeInfo(data.message, data.messageType)) {

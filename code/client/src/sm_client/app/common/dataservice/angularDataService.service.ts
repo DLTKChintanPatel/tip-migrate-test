@@ -2441,6 +2441,8 @@ import { SupplierListRequestDTO } from './dto/supplierListRequestDTO.model';
 import { SubtierSupplierResponseDTO } from './dto/subtierSupplierResponseDTO.model';
 import { SrQICRanksPreviewRequestDTO } from './dto/srQICRanksPreviewRequestDTO.model';
 import { SrQICRanksPreviewResponseDTO } from './dto/srQICRanksPreviewResponseDTO.model';
+import { SupplierStatusListResponseDTO } from './dto/supplierStatusListResponseDTO.model';
+import { SupplierStatusUpdateRequestDTO } from './dto/supplierStatusUpdateRequestDTO.model';
 
 
 const HTTP = new WeakMap();
@@ -10513,6 +10515,14 @@ export class AngularDataService {
 
     previewSrQICRanks(params: SrQICRanksPreviewRequestDTO) {
         return this.doPut<SrQICRanksPreviewResponseDTO>('sm/previewSrQICRanks', params);
+    }
+
+    getSupplierStatus(request: BaseSupplierRequestDTO) {
+        return this.doPut<SupplierStatusListResponseDTO>('supplierMaster/supplierStatus/list', request);
+    }
+
+    saveSupplierStatus(request: SupplierStatusUpdateRequestDTO, hideLoadPanel) {
+        return this.doPut<SupplierStatusListResponseDTO>('supplierMaster/supplierStatus/update', request, hideLoadPanel);
     }
 
 }

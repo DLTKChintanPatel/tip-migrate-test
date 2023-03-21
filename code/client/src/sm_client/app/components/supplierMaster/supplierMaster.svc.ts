@@ -2,10 +2,13 @@ import { Injectable } from "@angular/core";
 import { map } from "rxjs/operators";
 import { AngularDataService } from "../../common/dataservice/angularDataService.service";
 import DataService from "../../common/dataservice/dataService";
+import { BaseRequestDTO } from "../../common/dataservice/dto/baseRequestDTO.model";
 import { BaseSupplierRequestDTO } from "../../common/dataservice/dto/baseSupplierRequestDTO.model";
+import { CodeRequestDTO } from "../../common/dataservice/dto/codeRequestDTO.model";
 import { CustomElementGetRequestDTO } from "../../common/dataservice/dto/customElementGetRequestDTO.model";
 import { MemoRequestDTO } from "../../common/dataservice/dto/memoRequestDTO.model";
 import { pwAdminRequestDTO } from "../../common/dataservice/dto/pwAdminRequestDTO.model";
+import { QueryRequestDTO } from "../../common/dataservice/dto/queryRequestDTO.model";
 import { SrCategoryListRequestDTO } from "../../common/dataservice/dto/srCategoryListRequestDTO.model";
 import { SrCategoryRequestDTO } from "../../common/dataservice/dto/srCategoryRequestDTO.model";
 import { SrCustomDataGetRequestDTO } from "../../common/dataservice/dto/srCustomDataGetRequestDTO.model";
@@ -52,6 +55,19 @@ export class SupplierMasterService {
 
     getMemoText(params: MemoRequestDTO) {
         return this.angularDataService.getMemoText(params).pipe(map(result => result.body));
+    }
+
+    
+    getSupplierListData(query: QueryRequestDTO) {
+        return this.angularDataService.getSupplierListData(query).pipe(map(result => result.body));
+    }
+
+    getSupplierStatus(query: BaseSupplierRequestDTO) {
+        return this.angularDataService.getSupplierStatus(query).pipe(map(result => result.body));
+    }
+
+    getSupplierStatusList(query: CodeRequestDTO) {
+        return this.angularDataService.getSupplierStatusList(query).pipe(map(result => result.body));
     }
 
 }

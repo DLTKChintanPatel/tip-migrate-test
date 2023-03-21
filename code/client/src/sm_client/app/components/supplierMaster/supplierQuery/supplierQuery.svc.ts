@@ -303,8 +303,4 @@ export class SupplierQueryService {
         return columns;
     }
 
-    getSupplierListData(query: QueryRequestDTO) {
-        return this.angularDataService.getSupplierListData(query).pipe(map(result => result.body));
-    }
-
 }
