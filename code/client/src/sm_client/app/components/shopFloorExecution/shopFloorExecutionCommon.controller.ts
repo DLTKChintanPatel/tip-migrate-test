@@ -277,6 +277,7 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
     retrievalMethods: {Method: string}[];
     customCalcNeedToBeSaved: boolean;
     dataToSave: SfeSnCustomElementDataDTO[];
+    viewSerialValue: string;
 
     
     constructor(public name: string, public domain: ShopFloorExecutionDomain, public tipSharedService: TipSharedService, 
@@ -8615,7 +8616,7 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
         }
     }
 
-    initiateMachineFunction(element: SfeTipQaUiElement, customElementUpdateFunction: Function): void {
+    initiateMachineFunction(element: SfeTipQaUiElement, customElementUpdateFunction?: Function): void {
         if (this.vari[0].GET_REQUEST_URL_PREFIX && this.vari[0].GET_REQUEST_URL_PREFIX != null) {
             let url = this.vari[0].GET_REQUEST_URL_PREFIX;
             let params = this.getMachineDataParams(element);
@@ -8630,7 +8631,7 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
         }
     }
 
-    machineFunction(element: SfeTipQaUiElement, url: string, params: any, index: number, customElementUpdateFunction: Function): void {
+    machineFunction(element: SfeTipQaUiElement, url: string, params: any, index: number, customElementUpdateFunction?: Function): void {
         this.shopFloorExecutionService.getInspectMachineFuncResponse(url, params).then(data=>{
             if (data.message) {
                 this.messageDialogBoxService.show(data.message, MESSAGE_DIALOG_BOX.OK);
@@ -8639,7 +8640,7 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
                     if (element.isInPollingMode || params.machineDataRetrievalMethod == 'S') {
                         if (element.elementType === 'input' || element.elementType === 'number') {
                             this.customElementData[element.id] = data.value || data[params.testName];
-                            if (!element.isInPollingMode)  {
+                            if (!element.isInPollingMode && customElementUpdateFunction)  {
                                 customElementUpdateFunction();
                             }
                         } else if (element.elementType === 'spcDataEntry') {
@@ -8647,7 +8648,9 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
                             if (!element.isInPollingMode)  {
                                 this.setEditInfoInSpcDataGrid(element, index);
                                 element.dataGrid.getGridInstance().saveEditData();
-                                customElementUpdateFunction();
+                                if (customElementUpdateFunction) {
+                                    customElementUpdateFunction();
+                                }
                             }
                         } else {
                             this.machineVariableActual = data.value ? data.value : data[params.testName];
@@ -8866,6 +8869,74 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
             businessUnit: this.userData.businessUnit
         }
         this.domain.infoDrillDownComponent.loadComponent().then(element => element.showInfoDrilldown(caption, params));
+    }
+
+    allowPrevDataCapture(): boolean {
+        return (this.domain.batchList && this.domain.batchList.length > 1 && this.domain.currentSelectedBatchIndex > 0 && !this.domain.isNewBatch);
+    }
+
+    allowNextDataCapture(): boolean {
+        return (this.domain.batchList && this.domain.batchList.length > 1 && this.domain.currentSelectedBatchIndex < (this.domain.batchList.length - 1) && !this.domain.isNewBatch);
+    }
+
+    batchRecordChanged(): void {
+        this.lockBatchRecord(this.domain.currentSelectedBatch.sfeBatchRecordsPk).then(data => {
+            if (this.domain.lockedBatchPk == this.domain.currentSelectedBatch.sfeBatchRecordsPk && !this.domain.batchLockedByOther) {
+                this.domain.isBatchRecordEdited = true;
+                this.updateDataSegmentsAccordingToBatchQuantity();
+            }
+        });
+    }
+
+    disableBatchWorkingQuantity(groupManagementInfo?: OperationStepBatchDTO): boolean {
+        let groupManagementEditionalCondition = false;
+        if (!objectIsEmpty(groupManagementInfo)) {
+            groupManagementEditionalCondition = !this.domain.isNewBatch;
+        }
+        let isOperationStepAlreadyReversedFromComplete = this.getIsStepAlreadyReversedFromComplete(groupManagementInfo);
+        let sfeViewOnly = this.isSfeViewOnlyConsideringGroupManagement(groupManagementInfo);
+        return this.domain.workOrderSerializable || sfeViewOnly || objectIsEmpty(this.domain.currentSelectedBatch) || this.domain.currentSelectedBatch.status == 'C' || groupManagementEditionalCondition || (this.domain.currentOperationInfo && this.domain.currentOperationInfo.woOperationStepRecord && this.domain.currentOperationInfo.woOperationStepRecord.commonOperation == 'T' && this.domain.currentOperationInfo.woOperationStepRecord.cloneAssociatedSpecInst == 'F')
+        || this.domain.batchLockedByOther || this.domain.readonlyOpSteps || this.domain.readonlyGroupOpStep || isOperationStepAlreadyReversedFromComplete || !this.doesUserHaveSkill();
+    }
+
+    viewSerialNumber() {
+        if (isNullOrEmpty(this.viewSerialValue)) {
+            return;
+        }
+        let showPrevMsg = false;
+        if (this.domain.workOrderSerialNumbers && this.domain.workOrderSerialNumbers.length > 0
+            && this.domain.batchList && this.domain.batchList.length > 0 && !objectIsEmpty(this.domain.batchToSerialNumsMap)) {
+            let serial = this.viewSerialValue;
+            let serialRecord = this.domain.workOrderSerialNumbers.find(x => x.serialnum == serial);
+            if (serialRecord != null) {
+                for (let index in this.domain.batchList) {
+                    let batchSerials = this.domain.batchToSerialNumsMap[this.domain.batchList[index].batchNumber];
+                    if (batchSerials && batchSerials.length > 0) {
+                        let serialRelation = batchSerials.find(x => x.gSerialAssignPk == serialRecord.gserialAssignPk);
+                        if (serialRelation != null) {
+                            this.domain.currentSelectedBatchIndex = Number(index);
+                            this.domain.setRecordDataCapture();
+                            return;
+                        }
+                    }
+                }
+            }
+            showPrevMsg = true;
+        } else  {
+            showPrevMsg = true;
+        }
+
+        if (showPrevMsg) {
+            let preventionMsg = this.getVariMessage("NO_INFORMATION_IS_AVAILABLE_FOR_SERIAL_NUMBER_ENTERED");
+            this.messageDialogBoxService.show(preventionMsg, MESSAGE_DIALOG_BOX.OK);
+        }
+    }
+
+    disableSelectSerialButton(groupManagementInfo?: OperationStepBatchDTO): boolean {
+        let sfeViewOnly = this.isSfeViewOnlyConsideringGroupManagement(groupManagementInfo);
+        return (sfeViewOnly && ((!this.domain.selectedWorkOrderData)
+            || (this.domain.selectedWorkOrderData && !this.checkWorkOrderNotOpen(this.domain.selectedWorkOrderData))))
+            || objectIsEmpty(this.domain.currentSelectedBatch) || this.domain.batchLockedByOther || !this.doesUserHaveSkill();
     }
 
 }

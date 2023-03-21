@@ -36,6 +36,7 @@ import { GetCustomDataCalcRunTimeDataForSnRequestDTO } from "src/sm_client/app/c
 import { createRecordLockSubscriptionTopic } from "src/sm_client/app/utils/recordLockUtils";
 import { CustomElementSaveRequestDto } from "src/sm_client/app/common/dataservice/dto/customElementSaveRequestDto.model";
 import { SfeBatchRecordsDTO } from "src/sm_client/app/common/dataservice/dto/sfeBatchRecordsDTO.model";
+import { GridHelper } from "../../tipBasicComponents/grid/gridHelper.util";
 
 @Component({
     selector: "sfe-instructions",
@@ -65,7 +66,8 @@ export class SfeInstructionsComponent extends ShopFloorExecutionCommonController
         Method: string
     }[];
     customeDatawarningMessage:  string;
-    customElementInstSaveData: SfeSnCustomElementDataDTO[]
+    customElementInstSaveData: SfeSnCustomElementDataDTO[];
+    dataSegmentSupOverrideGridHelper: GridHelper;
 
     constructor(public sfeInstructionsService: SfeInstructionsService, public domain: ShopFloorExecutionDomain, public shopFloorExecutionService: ShopFloorExecutionService,
         public tipSharedService: TipSharedService) {
@@ -98,6 +100,7 @@ export class SfeInstructionsComponent extends ShopFloorExecutionCommonController
         
 
         var self = this;
+        this.domain.setRecordDataCapture = this.setRecordDataCapture.bind(this);
         this.subscribeToEventQueueService(this.domain, "OPERATION_CHANGED", (arg) => {
             $log.info( "specificInstructions OPERATION_CHANGED" );
             let doNotResetBatch: boolean = lodash.get(arg, "payload.doNotResetBatch", false);

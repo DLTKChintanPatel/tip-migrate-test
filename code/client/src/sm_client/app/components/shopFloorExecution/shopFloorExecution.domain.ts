@@ -354,6 +354,7 @@ export class ShopFloorExecutionDomain extends EventQueueService<DmDomainEvents,a
     timeLapsePromptCheckDeferred: (currentSetWorkingQuantityParams?: SetWorkingQuantityParam) => void;
     singleStepCompletionPromise: (resolve: boolean) => void;
     workingQtyModalDeffer: (resolve: boolean) => void;
+    setRecordDataCapture: Function;
     
     sfeOperationQuickGridHelper: GridHelper;
     traverReportGridHelper: GridHelper;

@@ -407,7 +407,6 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
     isDateContainerOpenedEdit: boolean;
     disableToalQtyToAllocate: boolean;
     overConsumptionWarningDetail: string;
-    viewSerialValue: string;
     traceableItemOptions: {value: string, label: string}[];
     tcGridLoaded: boolean;
     showCurrentOperationSelected: boolean;
@@ -766,6 +765,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
         if (this.name == "shopfloorexecution" && this.notificationService) { // should be subscribed by only parent controller, no problem happened before because notification service allowed only one subscription in a sfe screen in a session which is also a bug reported under TWJ-4465
             this.notificationService.subscribe(this.userData.businessUnit, this);
         }
+        this.domain.setRecordDataCapture = this.setRecordDataCapture.bind(this);
         
         // TODO Migration: Need to change these broadcasts using rootscope. We may need to create a global event service
         this.tipSharedService.rootScope.$on('UPDATE_LANG',() => {
@@ -2514,14 +2514,6 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
                 });
             }, 0);
         });
-    }
-
-    allowPrevDataCapture(): boolean {
-        return (this.domain.batchList && this.domain.batchList.length > 1 && this.domain.currentSelectedBatchIndex > 0 && !this.domain.isNewBatch);
-    }
-
-    allowNextDataCapture(): boolean {
-        return (this.domain.batchList && this.domain.batchList.length > 1 && this.domain.currentSelectedBatchIndex < (this.domain.batchList.length - 1) && !this.domain.isNewBatch);
     }
 
     fullScreenModal() {
@@ -7837,15 +7829,6 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
         }
     }
 
-    batchRecordChanged(): void {
-        this.lockBatchRecord(this.domain.currentSelectedBatch.sfeBatchRecordsPk).then(data => {
-            if (this.domain.lockedBatchPk == this.domain.currentSelectedBatch.sfeBatchRecordsPk && !this.domain.batchLockedByOther) {
-                this.domain.isBatchRecordEdited = true;
-                this.updateDataSegmentsAccordingToBatchQuantity();
-            }
-        });
-    }
-
     setElementReadOnly(element: SfeTipQaUiElement): void {
         let batchViewOnly =  false;
         if (objectIsEmpty(this.domain.currentSelectedBatch) || !this.domain.currentSelectedBatch.batchNumber
@@ -7862,57 +7845,6 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
         } else if (element.elementType == 'attachmentbarWithTextarea') {
             element.attachmentSettings.isViewOnly = element.isReadOnlyOrig || batchViewOnly || this.priorStepIncompleteForSingleQtyWO();
         }
-    }
-
-    disableBatchWorkingQuantity(groupManagementInfo?: OperationStepBatchDTO): boolean {
-        let groupManagementEditionalCondition = false;
-        if (!objectIsEmpty(groupManagementInfo)) {
-            groupManagementEditionalCondition = !this.domain.isNewBatch;
-        }
-        let isOperationStepAlreadyReversedFromComplete = this.getIsStepAlreadyReversedFromComplete(groupManagementInfo);
-        let sfeViewOnly = this.isSfeViewOnlyConsideringGroupManagement(groupManagementInfo);
-        return this.domain.workOrderSerializable || sfeViewOnly || objectIsEmpty(this.domain.currentSelectedBatch) || this.domain.currentSelectedBatch.status == 'C' || groupManagementEditionalCondition || (this.domain.currentOperationInfo && this.domain.currentOperationInfo.woOperationStepRecord && this.domain.currentOperationInfo.woOperationStepRecord.commonOperation == 'T' && this.domain.currentOperationInfo.woOperationStepRecord.cloneAssociatedSpecInst == 'F')
-        || this.domain.batchLockedByOther || this.domain.readonlyOpSteps || this.domain.readonlyGroupOpStep || isOperationStepAlreadyReversedFromComplete || !this.doesUserHaveSkill();
-    }
-
-    viewSerialNumber() {
-        if (isNullOrEmpty(this.viewSerialValue)) {
-            return;
-        }
-        let showPrevMsg = false;
-        if (this.domain.workOrderSerialNumbers && this.domain.workOrderSerialNumbers.length > 0
-            && this.domain.batchList && this.domain.batchList.length > 0 && !objectIsEmpty(this.domain.batchToSerialNumsMap)) {
-            let serial = this.viewSerialValue;
-            let serialRecord = this.domain.workOrderSerialNumbers.find(x => x.serialnum == serial);
-            if (serialRecord != null) {
-                for (let index in this.domain.batchList) {
-                    let batchSerials = this.domain.batchToSerialNumsMap[this.domain.batchList[index].batchNumber];
-                    if (batchSerials && batchSerials.length > 0) {
-                        let serialRelation = batchSerials.find(x => x.gSerialAssignPk == serialRecord.gserialAssignPk);
-                        if (serialRelation != null) {
-                            this.domain.currentSelectedBatchIndex = Number(index);
-                            this.setRecordDataCapture();
-                            return;
-                        }
-                    }
-                }
-            }
-            showPrevMsg = true;
-        } else  {
-            showPrevMsg = true;
-        }
-
-        if (showPrevMsg) {
-            let preventionMsg = this.getVariMessage("NO_INFORMATION_IS_AVAILABLE_FOR_SERIAL_NUMBER_ENTERED");
-            this.messageDialogBoxService.show(preventionMsg, MESSAGE_DIALOG_BOX.OK);
-        }
-    }
-
-    disableSelectSerialButton(groupManagementInfo?: OperationStepBatchDTO): boolean {
-        let sfeViewOnly = this.isSfeViewOnlyConsideringGroupManagement(groupManagementInfo);
-        return (sfeViewOnly && ((!this.domain.selectedWorkOrderData)
-            || (this.domain.selectedWorkOrderData && !this.checkWorkOrderNotOpen(this.domain.selectedWorkOrderData))))
-            || objectIsEmpty(this.domain.currentSelectedBatch) || this.domain.batchLockedByOther || !this.doesUserHaveSkill();
     }
 
     disableSaveDataCollection(groupManagementInfo?: OperationStepBatchDTO): boolean {

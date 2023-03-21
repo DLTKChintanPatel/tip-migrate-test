@@ -30,6 +30,7 @@ import { AngularSplitModule } from "angular-split";
 import { SfeNonconformanceModule } from "./sfeNonconformance/sfeNonconformance.module";
 import { SfeTestInspectModule } from "./sfeTestInspect/sfeTestInspect.module";
 import { TipQaUiModule } from "../tipBasicComponents/tip-qa-ui/tip-qa-ui.module";
+import { SfeInstructionsModule } from "./sfeInstructions/sfeInstructions.module";
 
 @NgModule({
     imports: [
@@ -61,6 +62,7 @@ import { TipQaUiModule } from "../tipBasicComponents/tip-qa-ui/tip-qa-ui.module"
         SfeNonconformanceModule,
         SfeTestInspectModule,
         TipQaUiModule,
+        SfeInstructionsModule,
         UIRouterModule.forChild({
             states: [
                 shopFloorExecutionState
