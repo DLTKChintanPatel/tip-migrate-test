@@ -4,7 +4,7 @@ import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService
 import $log from 'hlog';
 import lodash from "lodash";
 import { CaLineItem, CorrectiveActionCommonController } from "../correctiveActionCommon.controller";
-import { CorrectiveActionDomain, ExtendedCaRecord } from "../correctiveAction.domain";
+import { CaData, CorrectiveActionDomain, ExtendedCaRecord } from "../correctiveAction.domain";
 import { NotificationService } from "src/sm_client/app/common/notification/notification.svc";
 import { CorrectiveActionService } from "../correctiveAction.service";
 import { CaClosureService } from "./caClosure.service";
@@ -62,6 +62,8 @@ export class CaClosureComponent extends CorrectiveActionCommonController impleme
 	changeDetectorRef: ChangeDetectorRef;
 	continueWithoutSaving: boolean;
 	caLineItemOrig: CaLineItem;
+	caData: CaData;
+	updateHeader : boolean = true;
 
 	@ViewChildren(TipQaUiComponent) elementComponentList!: QueryList<TipQaUiComponent>;
 	@ViewChild(TipAdminUiDrawerComponent) adminUiDrawer: TipAdminUiDrawerComponent;
@@ -133,7 +135,7 @@ export class CaClosureComponent extends CorrectiveActionCommonController impleme
 			});
 		});
 
-		this.subscribeToEventQueueService(this.domain, "SAVE_CONFIGURATION", () => {
+		this.subscribeToEventQueueService(this.caTypeDomain, "SAVE_CONFIGURATION", () => {
 			this.saveConfiguration();
 		});
 
@@ -346,8 +348,8 @@ export class CaClosureComponent extends CorrectiveActionCommonController impleme
 					});
 				}
 				let userCanEdit = (this.domain.userHasEditAccess && this.caRecord && this.caRecord.caStatus && !this.caData.recordAlreadyLocked && this.domain.relatedCaTypeAllowsEdit);
-				let canEditWithoutReverse = this.caRecord && this.caRecord.caStatus != 'VD' && ((this.caRecord.caStatus != 'CLS' && this.domain.getCaPwadmin().alwEditWoRev == 'T') ||
-					(this.caRecord.caStatus == 'CLS' && this.domain.getCaPwadmin().alwEditWoRevCls == 'T'));
+				let canEditWithoutReverse = this.caRecord && this.caRecord.caStatus != 'VD' && ((this.caRecord.caStatus != 'CLS' && this.domain.getCaPwadmin()?.alwEditWoRev == 'T') ||
+					(this.caRecord.caStatus == 'CLS' && this.domain.getCaPwadmin()?.alwEditWoRevCls == 'T'));
 				this.canEditThisStatus = userCanEdit && (this.caRecord.caStatus == "WCL" || canEditWithoutReverse);
 
 				this.enableDisableFields();
@@ -439,7 +441,7 @@ export class CaClosureComponent extends CorrectiveActionCommonController impleme
 				"dataSource": 	  		   this.caRecord,
                 "dataSourceName":          "caRecord",
                 "bindValue":               "effectVerified",
-                "isRequired":              this.caType && this.caType.effectiveness === 'T',
+                "isRequired":              this.caType && this.caType?.effectiveness === 'T',
                 "drawRedBorder":           false,
                 "ngChangeEvent":       	   this.setResetEffectiveness.bind(this),
                 "isLockIconVisible":       false,
@@ -695,14 +697,14 @@ export class CaClosureComponent extends CorrectiveActionCommonController impleme
 
 	/**Set typeCodeSetup to true for each element so that user can value validationType icons such as lock, validate, lookup... */
 	activateTypeCodeSetup() {
-		// let combinedArrayOfAllSection = [this.criticalView, this.quantityView, this.standardView, this.partView, this.NCDrawerView];
-		// super.activateTypeCodeSetup(combinedArrayOfAllSection);
+		let combinedArrayOfAllSection = [this.adminDrawerView, this.generalView, this.teamRecognitionView, this.d7EffectivenessView];
+		uiLayoutUtils.activateTypeCodeSetup(combinedArrayOfAllSection);
 	}
 
 	/**Assign typeCodeChange event so the when user click on validation icons, we can update the ncType in domain. Somehow two way binding doesn't work*/
 	assignTypeCodeChangeEvent() {
-		// let combinedArrayOfAllSection = [this.criticalView, this.quantityView, this.standardView, this.partView, this.NCDrawerView];
-		// super.assignTypeCodeChangeEvent(combinedArrayOfAllSection, this.updateCaType);
+		let combinedArrayOfAllSection = [this.adminDrawerView, this.generalView, this.teamRecognitionView, this.d7EffectivenessView];
+		uiLayoutUtils.assignTypeCodeChangeEvent(combinedArrayOfAllSection, this.updateCaType.bind(this));
 	}
 
 	/**This function will update the properties in UI layout based on setup*/
@@ -731,7 +733,7 @@ export class CaClosureComponent extends CorrectiveActionCommonController impleme
 		//         });
 		//     }
 		// });
-		let combinedArrayOfAllSection = [this.adminDrawerView, this.generalView, this.teamRecognitionView, this.d7EffectivenessView,];
+		let combinedArrayOfAllSection = [this.adminDrawerView, this.generalView, this.teamRecognitionView, this.d7EffectivenessView];
 		uiLayoutUtils.setScreenViewOnly(combinedArrayOfAllSection);
 	}
 
@@ -858,7 +860,7 @@ export class CaClosureComponent extends CorrectiveActionCommonController impleme
 	setIsStatusViewOnly(disabled?: boolean) {
 		disabled = disabled || !this.domain.relatedCaTypeAllowsEdit;
 		this.isCaViewOnly = disabled;
-		if ((this.caRecord && this.caRecord.caStatus != "WCL") || this.domain.getCaPwadmin().allowProcWcl != "T") {
+		if ((this.caRecord && this.caRecord.caStatus != "WCL") || this.domain.getCaPwadmin()?.allowProcWcl != "T") {
 			disabled = true;
 		}
 		this.domain.setProcessEnabled(!disabled);
@@ -955,7 +957,7 @@ export class CaClosureComponent extends CorrectiveActionCommonController impleme
 				return Promise.resolve();
 			} else {
 				return firstValueFrom(this.caClosureService.saveCaClosure(params))
-					.then(data => {
+					.then(async data => {
 						$log.info('Received: ', data);
 						let message = data?.message;
 						if (message) {
@@ -977,6 +979,7 @@ export class CaClosureComponent extends CorrectiveActionCommonController impleme
 							this.saveCAData().then(() => {
 								this.resetMemoTextFlags();
 							});
+							Promise.resolve([]);
 						}
 					});
 			}
@@ -999,8 +1002,8 @@ export class CaClosureComponent extends CorrectiveActionCommonController impleme
             coRecordParams.businessUnit = this.userData.businessUnit;
             coRecordParams.followupText = this.caRecord.followupText;
             coRecordParams.effectivenessText = this.caRecord.effectivenessText;
-            this.caClosureService.saveCaRecord( coRecordParams )
-                .subscribe( data => {
+            return firstValueFrom(this.caClosureService.saveCaRecord( coRecordParams ))
+                .then( data => {
                     let message = data?.message;
                     if ( message ) {
                         if (this.vari[0][message]) {
@@ -1009,7 +1012,6 @@ export class CaClosureComponent extends CorrectiveActionCommonController impleme
                             this.warningMessage = message;
                         }
                         this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
-                        reject('unable to save CA Closure');
                     } else {
                         this.domain.setIsCaCreating( false );
                         this.domain.setIsCaUpdating( false );
@@ -1019,28 +1021,35 @@ export class CaClosureComponent extends CorrectiveActionCommonController impleme
                         if (this.domain.getCaRecord() && this.domain.getCaRecord().casn && !this.domain.lockedByOther) {
                             this.unlockCa(this.domain.getCaRecord().casn);
                         }
-                        this.domain.setHeaderInfo( this.caRecord);
-                        this.updateViews();
-                        resolve([]);
+						if (this.updateHeader) {
+							this.domain.setHeaderInfo( this.caRecord);
+							this.updateViews();
+						}
+						this.updateHeader = true;
+						Promise.resolve([]);
                     }
                 } );
         });
     }
 
-	process (reassignTo?: string): Promise<void> {
-        if (this.validateCaData()) {
-            this.saveData().then( () =>{
-                let promise1 = this.loadCustomElementsDataForValidation(this.caData.caClosure);
-                Promise.all( [ promise1 ] ).then( () => {
-                    if ( this.validateCaLines() ) {
-                        this.processToCLS(reassignTo);
-                    }
+	async process(reassignTo?: string): Promise<void> {
+		if (this.validateCaData()) {
+			this.updateHeader = false;
+			let promiseSaveData = this.saveData()
+			Promise.all([promiseSaveData]).then(async () => {
+				await new Promise(resolve => setTimeout(resolve, 1000));
+				let promise1 = this.loadCustomElementsDataForValidation(this.caData.caClosure);
+				Promise.all([promise1]).then(async () => {
+					if (this.validateCaLines()) {
+						await new Promise(resolve => setTimeout(resolve, 500));
+						await this.processToCLS(reassignTo);
+					}
 					return Promise.resolve();
-                });
-            } );
-        }
+				});
+			});
+		}
 		return Promise.resolve();
-    }
+	}
 
 	isElementValid(element) {
         $log.info("isElementValid");
@@ -1151,7 +1160,7 @@ export class CaClosureComponent extends CorrectiveActionCommonController impleme
                 }
             } else {
                 this.caData.caResults = data?.caRecord;
-                this.caRecord = data.caRecord;
+                this.caRecord = data?.caRecord;
                 this.setScreenViewOnly();
                 this.domain.setIsCaCreating(false);
                 this.domain.setIsCaUpdating(false);
@@ -1161,9 +1170,6 @@ export class CaClosureComponent extends CorrectiveActionCommonController impleme
                 this.domain.currentGridResults[this.domain.currentCaRecordIndex] = this.caData.caResults;
                 this.domain.setSelectedListRow(this.caData.caResults);
                 this.domain.setHeaderInfo( this.caData.caResults);
-                // if (this.domain.getCaReturnState()) {
-                //     super.returnToParent();
-                // }
             }
         } );
     }

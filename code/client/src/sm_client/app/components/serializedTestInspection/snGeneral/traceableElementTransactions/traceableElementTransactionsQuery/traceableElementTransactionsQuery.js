@@ -12,7 +12,7 @@ import operationFindForm from '../../../../common/operationFindForm/operationFin
 import factoryFindForm from '../../../../common/factoryFindForm/factoryFindForm';
 import locationFindForm from '../../../../common/locationFindForm/locationFindForm';
 import workCenterFind from '../../../../common/workCenterFind/workCenterFind';
-import reassigneeFindForm from '../../../../common/reassigneeFindForm/reassigneeFindForm';
+import reassigneeFindFormModule from '../../../../common/reassigneeFindForm/reassigneeFindForm';
 import routeCodeFindForm from '../../../../common/routeCodeFindForm/routeCodeFindForm';
 import supplierFindForm from '../../../../common/supplierFindForm/supplierFindForm';
 import DefectcodefindformModule from '../../../../common/defectCodeFindForm/defectCodeFindForm';
@@ -25,7 +25,7 @@ let traceableelementtransactionsquery = angular.module( 'traceableelementtransac
     'ui.router',
     'ui.bootstrap',
     'partnumberfindform', 'operationfindform', 'workorderfindform',
-    'factoryfindform', 'workcenterfind', 'locationfindform', 'reassigneefindform',
+    'factoryfindform', 'workcenterfind', 'locationfindform', reassigneeFindFormModule.name,
     'routecodefindform', 'supplierfindform', DefectcodefindformModule.name, 'nonconformancefindform', 'projectfindform',
     workShiftFindFormModule.name, assetNumberFindForm.name
 ] )

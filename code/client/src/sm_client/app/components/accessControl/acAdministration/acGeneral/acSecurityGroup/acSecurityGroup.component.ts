@@ -13,6 +13,9 @@ import MessageDialogBoxService from '../../../../messageDialogBox/messageDialogB
 import { map } from 'rxjs/operators';
 import { Component, OnDestroy, OnInit } from '@angular/core';
 import { SecurityGroupSaveRequestDTO } from '../../../../../common/dataservice/dto/securityGroupSaveRequestDTO.model';
+import { LocalizationServiceType } from '../../../../../common/localizationServiceAngular/localizationService.type';
+import { LocalizationService } from '../../../../../common/localizationServiceAngular/localizationService';
+
 
 @Component({
     selector: 'ac-security-group',
@@ -46,13 +49,48 @@ export class AcSecurityGroupComponent extends BaseComponentController implements
         //     this.domain.viewOnly = true;
         // }
         
-        super.activate();
+       this.activate();
 
         this.subscribeToEventQueueService(this.domain, 'UPDATE_LANG', () => {
             self.vari = self.angularDataService.returnLanguage();
         });
 
     }
+
+    activate(): void {
+        super.activate();
+        if (!this.uiRouter.globals.current.name.includes('app.accesscontrol.acsecuritygroup.itemmasteruiconfig')) {
+            this.domain.localizationService = this.createLocalizationService(this.dataService);
+            this.domain.localizationService.initialize(true);
+        }
+    }
+
+    createLocalizationService(dataService) {
+        let options: LocalizationServiceType = {
+            "labelEditEnabled":     this.isUiLabelEditEnabled(),
+            "exceptionOccurred":    (message) => this.showWarningMessage(message),
+            "selectingNewLanguage": () => {
+                return this.isSelectingNewLanguageAllowed();
+            },
+            "onNewLangSelected": () => {
+                this.domain.dispatchEvent('UI_CONFIG_LANGUAGE_CHANGED');
+            }
+        }
+        return new LocalizationService(this.tipSharedService, options);
+    }
+
+	isSelectingNewLanguageAllowed() {
+        if (!this.domain.saveDataDisable || this.isLanguageEdited()) {
+            this.showWarningMessage("SAVE_DATA_WARNING");
+            return false;
+        }
+        return true;
+    }
+
+	isUiLabelEditEnabled() {
+        return this.userData.isWebAdmin;
+    }
+
 
     ngOnDestroy(): void {
         super.onDestroy();
@@ -67,7 +105,7 @@ export class AcSecurityGroupComponent extends BaseComponentController implements
             if (this.domain.orignalSelectedData) {
                 this.domain.saveCancel();
                 this.domain.currentSelectedRecord = lodash.cloneDeep(this.domain.orignalSelectedData);
-                this.domain.localizationService.cancelChanges();
+                this.domain.localizationService?.cancelChanges();
                 this.domain.dispatchEvent('RECORD_CHANGED');
             } else {
                 this.domain.saveCancel();
@@ -76,7 +114,7 @@ export class AcSecurityGroupComponent extends BaseComponentController implements
         } else {
             this.domain.saveCancel();
             this.domain.currentSelectedRecord = lodash.cloneDeep(this.domain.orignalSelectedData);
-            this.domain.localizationService.cancelChanges();
+            this.domain.localizationService?.cancelChanges();
             this.domain.dispatchEvent('RECORD_CHANGED');
         }
     }
@@ -84,7 +122,7 @@ export class AcSecurityGroupComponent extends BaseComponentController implements
     saveAllChanges() {
         let languageUpdatePromise = Promise.resolve(!this.domain.saveDataDisable);
         if (this.isLanguageEdited()) {
-            languageUpdatePromise = this.domain.localizationService.saveChanges();
+            languageUpdatePromise = this.domain.localizationService?.saveChanges();
         }
         if (!this.domain.saveDataDisable) {
             languageUpdatePromise.then(moveForward => moveForward && this.triggerSave());
@@ -352,7 +390,7 @@ export class AcSecurityGroupComponent extends BaseComponentController implements
     }
 
     isLanguageEdited() {
-        return this.domain.localizationService.edited;
+        return this.domain.localizationService?.edited;
     }
 
     showWarningMessage(msg) {
