@@ -1,43 +1,71 @@
 // LINT_TAG 3E45256C9C4A03C3B93E2907415FA1907DC6D07C64DB22E9B13DE87AABA3E252
 'use strict';
-import mdRoutingController from '../mdRouting.controller';
-import GridController from '../../../grid/grid.controller';
-import { getGridInstance, gridDoubleClick, getToolBarConfig, getAllSortOptions, initGridStateStoring } from '../../../grid/grid.controller';
-import $log from 'hlog';
 
-class mdRoutingListController extends mdRoutingController {
-    constructor ( dataService, mdroutingdomain, mdroutingListservice, $state, $stateParams, $q, $scope, $timeout, $compile ) {
-        super( dataService, mdroutingdomain, mdroutingListservice, $state, $stateParams, $q, $scope, $timeout, $compile );
-        this.domain = mdroutingdomain;
-        this.Scope = $scope;
-        this.$timeout = $timeout;
-        $scope.name = "mdRoutingList";
-        // this.$stateParams = $stateParams;
+import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
+import { UIRouter } from '@uirouter/core';
+import DataSource from 'devextreme/data/data_source';
+import $log from 'hlog';
+import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
+import DataService from '../../../../common/dataservice/dataService';
+import { TipSharedService } from '../../../../sharedTools/tipSharedService.service';
+import BaseComponentController from '../../../baseComponent.controller';
+import { getAllSortOptions, GridComponent, gridDoubleClick } from '../../../tipBasicComponents/grid/grid.component';
+import { TipGridColumn, TipGridConfig } from '../../../tipBasicComponents/grid/grid.types';
+import { GridHelper } from '../../../tipBasicComponents/grid/gridHelper.util';
+import { MdRoutingComponent } from '../mdRouting.component';
+import { MdRoutingDomain } from '../mdRouting.domain';
+import { MdRoutingListService } from './mdRoutingList.service';
+
+@Component({
+    selector: 'md-routing-list',
+    templateUrl: './mdRoutingList.html',
+})
+export class MdRoutingListComponent extends BaseComponentController implements OnInit, OnDestroy{
+    domain: MdRoutingDomain;
+    angularDataService: AngularDataService;
+    mdRoutingListService: MdRoutingListService;
+    routingListGridData: any[];
+    gridListContainer: string;
+    routingListGenericName: string;
+    gridListConfig: TipGridConfig<any>;
+    mdRoutingComponent: MdRoutingComponent;
+    doubleClicked: boolean;
+    firstLoad: boolean;
+    sortOptions: any;
+    filter: any;
+    gridListHelper: GridHelper;
+    @ViewChild('gridListComponent') gridListComponent: GridComponent;
+
+    constructor(mdRoutingListService : MdRoutingListService, dataService: DataService, mdRoutingDomain: MdRoutingDomain, uiRouter: UIRouter, tipSharedService: TipSharedService, angularDataService: AngularDataService, mdRoutingComponent: MdRoutingComponent){
+        super("mdRoutingList", dataService, uiRouter, mdRoutingDomain,  tipSharedService);
+        this.domain = mdRoutingDomain;
+        this.angularDataService = angularDataService;
+        this.mdRoutingComponent = mdRoutingComponent;
         this.dataService = dataService;
-        this.userData = this.dataService.getUser().getUserData();
-        this.mdRoutingListService = mdroutingListservice;
-        this.vari = this.dataService.returnLanguage();
+        this.userData = this.angularDataService.getUser().getUserData();
+        this.mdRoutingListService = mdRoutingListService;
+        this.vari = this.angularDataService.returnLanguage();
 
         this.routingListGridData = [];
         this.gridListContainer = 'opRoutingGridListContainer';
         this.routingListGenericName = 'opRoutingListGenericName';
-        this.gridListConfig = this.getListGridConfigs(this);
+       
 
         if ( !this.vari ) {
-            this.initLanguage( $timeout );
+            this.initLanguage();
         }
 
         var self = this;
 
-        $scope.$on('ROUTING_CREATE', function(event, arg) {
-            self.navigateToRouteTab();
+        this.subscribeToEventQueueService(this.domain, 'ROUTING_CREATE', () => {
+            self.mdRoutingComponent.navigateToRouteTab();
         });
 
-        $scope.$on('ROUTING_CHANGED', function(event, arg) {
+        this.subscribeToEventQueueService(this.domain, 'ROUTING_CHANGED', () => {
             self.updateGridRow();
         });
 
-        $scope.$on('ROUTING_CHANGED_AND_GRID_UPDATED', function(event, arg) {
+        this.subscribeToEventQueueService(this.domain, 'ROUTING_CHANGED_AND_GRID_UPDATED', () => {
             self.createMapSource();
             self.updateGridRow();
         });
@@ -45,6 +73,19 @@ class mdRoutingListController extends mdRoutingController {
         this.doubleClicked = false;
 
         this.activate();
+    }
+
+    ngOnDestroy(): void {
+        super.onDestroy();
+    }
+
+    ngOnInit(): void {
+        super.onInit();
+    }
+
+    ngAfterViewInit(): void{
+        this.gridListHelper = new GridHelper(this.dataService, this.gridListContainer, this.routingListGenericName, this.gridListComponent.getGridInstance());
+        this.gridListConfig = this.getListGridConfigs(this);
     }
 
     activate() {
@@ -56,7 +97,7 @@ class mdRoutingListController extends mdRoutingController {
     }
 
     createMapSource() {
-        this.domain.mapSource = new DevExpress.data.DataSource({
+        this.domain.mapSource = new DataSource({
             "store":    this.domain.routingList.slice(),
             "paginate": false
         });
@@ -66,7 +107,7 @@ class mdRoutingListController extends mdRoutingController {
     }
 
     getListGridConfigs (self) {
-        let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
+        let gridConfig = GridComponent.getGridDefaultConfig(this.gridListContainer); //Load default config from Grid Component
         gridConfig.columns = this.getListGridColumns( this.vari[0],  self.isBUOracleERPIntegrated);
         gridConfig.editing = {
             "mode": 'row'
@@ -126,7 +167,7 @@ class mdRoutingListController extends mdRoutingController {
             if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
                 if (gridDoubleClick(e)) {
                     self.doubleClicked = true;
-                    self.getRouteCodeData(self.domain.selectedRouting, true);
+                    self.mdRoutingComponent.getRouteCodeData(self.domain.selectedRouting, true);
                 } else {
                     self.domain.selectedRouting = e.data;
                     self.domain.selectedRoutingIndex = self.domain.gridDataResults.indexOf(e.data);
@@ -134,17 +175,16 @@ class mdRoutingListController extends mdRoutingController {
                 }
             }
         };
-        gridConfig.stateStoring = initGridStateStoring(self, self.gridListContainer, self.routingListGenericName);
-        gridConfig.onToolbarPreparing = (e) => {
-            getToolBarConfig(e, self, self.gridListContainer, self.routingListGenericName, self.gridConfigList, self.vari[0]);
-        };
+        gridConfig.stateStoring = this.gridListHelper.initGridStateStoring();
+        gridConfig.toolbar = this.gridListHelper.getToolBarConfig(gridConfig.columns);
+    
         return gridConfig;
     }
 
     getRouteCodeDataIfNotDoubleClicked() {
-        this.$timeout(() => {
+        setTimeout(() => {
             if (!this.doubleClicked) {
-                this.getRouteCodeData(this.domain.selectedRouting, false);
+                this.mdRoutingComponent.getRouteCodeData(this.domain.selectedRouting, false);
             }
         }, 310); // since double click counts if user clicks twice within 300ms
     }
@@ -152,7 +192,7 @@ class mdRoutingListController extends mdRoutingController {
     clearGridSelection() {
         this.domain.selectedRoutingIndex = -1;
         this.domain.selectedRouting = null;
-        let dataGrid = getGridInstance(this.gridListContainer);
+        let dataGrid = this.gridListComponent.getGridInstance();
         if (dataGrid) {
             let selectedKeys = dataGrid.getSelectedRowKeys();
             dataGrid.deselectRows(selectedKeys);
@@ -173,100 +213,100 @@ class mdRoutingListController extends mdRoutingController {
     }
 
     updateGridRow() {
-        let dataGrid = getGridInstance( this.gridListContainer );
+        let dataGrid = this.gridListComponent.getGridInstance();
         dataGrid.selectRows(this.domain.selectedRouting, false).then(() => {
             this.scrollToSelectedListRow(dataGrid, this.domain.selectedRoutingIndex);
         });
     }
 
-    getListGridColumns(lang, isBUOracleERPIntegrated) {
-        let columns = [
+    getListGridColumns(lang : Map<string, string>, isBUOracleERPIntegrated) {
+        let columns: Array<TipGridColumn> = [
             {
                 "alignment": 'center',
                 "dataField": 'routeCode',
-                "caption":   lang.ROUTE_CODE
+                "caption":   lang["ROUTE_CODE"]
             },
             {
                 "alignment": 'center',
                 "dataField": 'routeDesc',
-                "caption":   lang.DESCRIPTION
+                "caption":   lang["DESCRIPTION"]
             },
             {
                 "alignment": 'center',
                 "dataField": 'routeRev',
-                "caption":   lang.ROUTING_REVISION
+                "caption":   lang["ROUTING_REVISION"]
             },
             {
                 "alignment": 'center',
                 "dataField": 'routeNumber',
-                "caption":   lang.ROUTING_NUMBER
+                "caption":   lang["ROUTING_NUMBER"]
             },
             {
                 "alignment": 'center',
                 "dataField": 'mrpRouteRev',
-                "caption":   lang.MRP_REVISION
+                "caption":   lang["MRP_REVISION"]
             },
             {
                 "alignment": 'center',
                 "dataField": 'routeType',
-                "caption":   lang.ROUTING_TYPE
+                "caption":   lang["ROUTING_TYPE"]
             },
             {
                 "alignment": 'center',
                 "dataField": 'alternate',
-                "caption":   lang.ALTERNATE
+                "caption":   lang["ALTERNATE"]
             },
             {
                 "alignment": 'center',
                 "dataField": 'hostOrganization',
-                "caption":   lang.HOST_ORG
+                "caption":   lang['HOST_ORG']
             },
             {
                 "alignment": 'center',
                 "dataField": 'routingSequenceId',
-                "caption":   lang.ROUTE_SEQ_ID
+                "caption":   lang["ROUTE_SEQ_ID"]
             },
             {
                 "alignment": 'center',
                 "dataField": 'origRouteCode',
-                "caption":   lang.ORIGINAL_ROUTE_CODE
+                "caption":   lang["ORIGINAL_ROUTE_CODE"]
             },
             {
                 "alignment": 'center',
                 "dataField": 'supersedePrev',
-                "caption":   lang.SUPERSEDE_PREVIOUS_REVISIONS
+                "caption":   lang["SUPERSEDE_PREVIOUS_REVISIONS"]
             },
             {
                 "alignment": 'center',
                 "dataField": 'ncnumber',
-                "caption":   lang.NC_NUMBER
+                "caption":   lang["NC_NUMBER"]
             },
             {
                 "alignment": 'center',
                 "dataField": 'ncsn',
-                "caption":   lang.NCSN
+                "caption":   lang["NCSN"]
             },
             {
                 "alignment": 'center',
                 "dataField": 'ncLetter',
-                "caption":   lang.NC_LETTER
+                "caption":   lang["NC_LETTER"]
             },
             {
                 "alignment": 'center',
                 "dataField": 'lineNumber',
-                "caption":   lang.LINE_NUMBER
+                "caption":   lang["LINE_NUMBER"]
             },
             {
                 "alignment": 'center',
                 "dataField": 'whoModified',
-                "caption":   lang.REVISED_BY
+                "caption":   lang["REVISED_BY"]
             },
             {
                 "alignment": 'center',
                 "dataField": 'dateModified',
                 "dataType":  'date',
                 "format":    'MM/dd/yyyy hh:mm',
-                "caption":   lang.DATE_REVISED
+                "caption":   lang["DATE_REVISED"]
             },
             // {
             //     "alignment": 'center',
@@ -281,28 +321,28 @@ class mdRoutingListController extends mdRoutingController {
             {
                 "alignment": 'center',
                 "dataField": 'businessUnit',
-                "caption":   lang.BUSINESS_UNIT
+                "caption":   lang["BUSINESS_UNIT"]
             },
             {
                 "alignment": 'center',
                 "dataField": 'planNumber',
-                "caption":   lang.PLAN_NUMBER
+                "caption":   lang["PLAN_NUMBER"]
             },
             {
                 "alignment": 'center',
                 "dataField": 'planRevision',
-                "caption":   lang.PLAN_REVISION
+                "caption":   lang["PLAN_REVISION"]
             }
         ];
         if (!isBUOracleERPIntegrated) {
             columns.push({
                 "alignment": 'center',
                 "dataField": 'routeReleased',
-                "caption":   lang.ROUTING_RELEASED
+                "caption":   lang["ROUTING_RELEASED"]
             });
         }
         return columns;
     }
 }
 
-export default mdRoutingListController;
+

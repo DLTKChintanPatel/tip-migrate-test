@@ -1423,6 +1423,13 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
   BUSINESS_UNIT_LIST_GRID_CONTAINER = "businessUnitSetupListGridContainer",
   BUSINESS_UNIT_LIST_GENERIC_NAME = "businessUnitSetupGenericName",
 
+  HISTORY_ROUTE_CODE_GRID_CONTAINER = "historyRouteCodeGridContainer",
+  HISTORY_ROUTE_CODE_GENERIC_NAME = "historyRouteCodeGenericName",
+  HISTORY_OP_STEPS_GRID_CONTAINER = "historyOpStepsGridContainer",
+  HISTORY_OP_STEPS_GENERIC_NAME = "historyOpStepsGenericName",
+
+  MASS_UPDATE_WO_WORK_INSTRUCTION_GRID_CONTAINER = "massUpdateWoWorkInstructionGridContainer",
+  MASS_UPDATE_WO_OPERATION_STEPS_WORK_INSTRUCTION_GRID_CONTAINER = "massUpdateWoOperationStepsWorkInstructionGridContainer",
 }
 
 export enum FIND_FORM_USE_CASES {

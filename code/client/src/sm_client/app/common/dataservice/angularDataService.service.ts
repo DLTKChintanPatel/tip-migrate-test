@@ -2448,6 +2448,10 @@ import { GetAgentOverwriteSettingsResponseDTO } from './dto/getAgentOverwriteSet
 import { GetAgentOverwriteSettingsRequestDTO } from './dto/getAgentOverwriteSettingsRequestDTO.model';
 import { FaiDTO } from './dto/faiDTO.model';
 import { FaiListDTO } from './dto/faiListDTO.model';
+import { RoutingListResponseDTO } from './dto/routingListResponseDTO.model';
+import { GetOpenWorkOrdersResponseDTO } from './dto/getOpenWorkOrdersResponseDTO.model';
+import { GetWorkOrderOperationStepsForMassUpdateResponseDTO } from './dto/getWorkOrderOperationStepsForMassUpdateResponseDTO.model';
+import { MassUpdateRoutingWorkOrderRequestDTO } from './dto/massUpdateRoutingWorkOrderRequestDTO.model';
 
 
 const HTTP = new WeakMap();
@@ -10592,7 +10596,7 @@ export class AngularDataService {
         return this.doPut<BaseDTO>("interface/forceStopAgent", params, true);
     }
 
- deleteFirstReceipt(params: FaiDTO) {
+    deleteFirstReceipt(params: FaiDTO) {
         return this.doPut<FaiDTO>('fai/deleteFirstReceipt', params);
     }
     
@@ -10603,6 +10607,27 @@ export class AngularDataService {
     saveFirstReceipt(params: FaiDTO) {
         return this.doPut<FaiDTO>('fai/saveFirstReceipt', params);
     }
+
+    deleteRoutingData(params: RoutingDataRequestDTO) {
+        return this.doPut<BaseDTO>('deleteRoutingData', params);
+    }
+
+    getRoutingList(params: RoutingListRequestDTO) {
+        return this.doPut<RoutingListResponseDTO>('getRoutingList', params);
+    }
+
+    getOpenWorkOrdersForRoutingScreenMassUpdate(params: GetRouteOperationStepsForMassUpdateRequestDTO) {
+        return this.doPut<GetOpenWorkOrdersResponseDTO>('getOpenWorkOrdersForRoutingScreenMassUpdate', params);
+    }
+
+    getWoOpStepRelForWorkInstrcutionMassUpdate(params: GetWorkOrderOperationStepsForMassUpdateRequestDTO) {
+        return this.doPut<GetWorkOrderOperationStepsForMassUpdateResponseDTO>('getWoOpStepRelForWorkInstrcutionMassUpdate', params);
+    }
+
+    massUpdateRoutingForWorkOrder(params: MassUpdateRoutingWorkOrderRequestDTO) {
+        return this.doPut<GetWorkOrderOperationStepsForMassUpdateResponseDTO>('massUpdateRoutingForWorkOrder', params);
+    }
+
 
 }
 
