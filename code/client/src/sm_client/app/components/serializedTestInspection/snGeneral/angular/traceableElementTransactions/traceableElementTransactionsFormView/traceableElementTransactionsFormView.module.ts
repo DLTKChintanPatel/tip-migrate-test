@@ -22,6 +22,11 @@ import { NonconformanceFindFormModule } from 'src/sm_client/app/components/commo
 import infoDrilldownFormModule from 'src/sm_client/app/components/common/infoDrilldownForm/infoDrilldownForm';
 import { TipInfoDrilldownModule } from 'src/sm_client/app/components/common/tipInfoDrilldown/tipInfoDrilldown.module';
 import { LinkedNcCreationPromptModule } from 'src/sm_client/app/components/tipProcessComponents/linkedNcCreationPrompt/linkedNcCreationPrompt.module';
+import { DxHtmlEditorModule } from 'devextreme-angular';
+import { TipAttachmentBarModule } from 'src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.module';
+import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicComponents/tip-date-field/tip-date-field.module';
+import { TipQaUiModule } from 'src/sm_client/app/components/tipBasicComponents/tip-qa-ui/tip-qa-ui.module';
+import { GridModule } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.module';
 
 @NgModule({
   imports: [
@@ -48,7 +53,12 @@ import { LinkedNcCreationPromptModule } from 'src/sm_client/app/components/tipPr
     AssetNumberFindFormModule,
     NonconformanceFindFormModule,
     TipInfoDrilldownModule,
-    LinkedNcCreationPromptModule
+    LinkedNcCreationPromptModule,
+    DxHtmlEditorModule,
+    TipAttachmentBarModule,
+    TipDateFieldModule,
+    TipQaUiModule,
+    GridModule
   ],
   declarations: [TraceableElementTransactionsFormView]
 })

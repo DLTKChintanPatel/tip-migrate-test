@@ -11,7 +11,7 @@ import DataService from 'src/sm_client/app/common/dataservice/dataService';
 import { GenericCodeMaintenanceFormViewComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceFormView/genericCodeMaintenanceFormView.component';
 import BaseComponentController, { CleanUpEvents, StateTransitionInfo } from 'src/sm_client/app/components/baseComponent.controller';
 import { MESSAGE_DIALOG_BOX } from 'src/sm_client/app/components/common/enums-angular';
-import { TipAttachmentSettings } from 'src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
+import { TipAttachmentBarComponent, TipAttachmentSettings } from 'src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
 import lodash from 'lodash';
 import { dateToFrmtDateDetailed, frmtDateToDate } from 'src/sm_client/app/utils/dateUtils';
 import { MessageDialogBoxAngularService } from 'src/sm_client/app/components/messageDialogBoxAngular/messageDialogBoxAngular.service';
@@ -47,6 +47,12 @@ import { SFEToolUsageRequestDTO } from 'src/sm_client/app/common/dataservice/dto
 import { LinkedNcCreationParams, SerialListType, TipLinkedNcCreationPromptComponent } from 'src/sm_client/app/components/tipProcessComponents/linkedNcCreationPrompt/linkedNcCreationPrompt.component';
 import { of } from 'rxjs';
 import { MinStepSnRequestDTO } from 'src/sm_client/app/common/dataservice/dto/minStepSnRequestDTO.model';
+import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent } from 'src/sm_client/app/utils/dxUtils/dxHtmlUtils';
+import { DxHtmlEditorComponent } from 'devextreme-angular';
+import { MemoRequestDTO } from 'src/sm_client/app/common/dataservice/dto/memoRequestDTO.model';
+import { firstValueFrom } from 'src/sm_client/app/utils/observableUtils';
+import { uiLayoutUtils } from 'src/sm_client/app/utils/uiLayoutUtils';
+import { SnTransHistAudit } from 'src/sm_client/app/common/dataservice/domain/snTransHistAudit.model';
 
 @Component({
     selector: 'traceable-element-transactions-form-view',
@@ -75,8 +81,8 @@ export class TraceableElementTransactionsFormView extends BaseComponentControlle
     @ViewChild("sfeTimeLapseInfoDataGrid") sfeTimeLapseInfoDataGrid: GridComponent;
     sfeTimeLapseInfoGridHelper: GridHelper;
     shopToolsGridContainer: string;
-    historyList: any[];
-    shopToolsGridData: any[];
+    historyList: SnTransHistAudit[];
+    shopToolsGridData: SFEToolUsageDTO[];
     @ViewChild("shopToolsDataGrid") shopToolsDataGrid: GridComponent;
     toolNumEntry: any;
     tempPercent: number;
@@ -103,7 +109,7 @@ export class TraceableElementTransactionsFormView extends BaseComponentControlle
     siteCodeList: string[];
     focusId: string;
     modalYesEvent: any;
-    shopToolsGridConfig: TipGridConfig<any>;
+    shopToolsGridConfig: TipGridConfig<SFEToolUsageDTO>;
     customElementInstData: any;
     recordIsViewOnly: boolean;
     currentSnCustomData: any;
@@ -120,8 +126,15 @@ export class TraceableElementTransactionsFormView extends BaseComponentControlle
     timeLapseInfoGridDataCollection: any;
     timeLapseInfoGridConfig: any;
     record: any;
-
-   
+    warningMessOkEvent: any;
+    @ViewChild("snCommentsContainer") snCommentsContainer: DxHtmlEditorComponent;
+    @ViewChild("snCommentsHistContainer") snCommentsHistContainer: DxHtmlEditorComponent;
+    @ViewChild("commentsAttachComponent") commentsAttachComponent: TipAttachmentBarComponent;
+    @ViewChild("snSpecInstAttachComponent") snSpecInstAttachComponent: TipAttachmentBarComponent;
+    @ViewChild("visibleAttachmentComponent") visibleAttachmentComponent: TipAttachmentBarComponent;
+    @ViewChild("overrideAttachComponent") overrideAttachComponent: TipAttachmentBarComponent;
+    @ViewChild("commentsHistAttachComponent") commentsHistAttachComponent: TipAttachmentBarComponent;
+    
     partNumberFindForm = new LazyLoadedChildHelper<PartNumberFindFormComponent>();
     @ViewChild(PartNumberFindFormComponent) set partNumberFindFormInit(e: PartNumberFindFormComponent) {
         this.partNumberFindForm.componentSetter(e);
@@ -215,12 +228,17 @@ export class TraceableElementTransactionsFormView extends BaseComponentControlle
         this.dataService = tipSharedService.dataService;
         this.messageDialogBoxAngularService = tipSharedService.messageDialogBoxAngularService;
         this.record = {};
+        this.toolNumEntry = this.getToolNumEntry();
+        this.sfeDomain = {}; //TODO
     }
 
     ngAfterViewInit(): void {
         this.historyListGridHelper = new GridHelper(this.dataService, this.historyListGridContainer, this.historyListGenericName, this.historyListDataGrid.getGridInstance());
 
         this.sfeTimeLapseInfoGridHelper = new GridHelper(this.dataService, this.sfeTimeLapseInfoGridContainer, this.sfeTimeLapseInfoGridGenericName, this.sfeTimeLapseInfoDataGrid.getGridInstance());
+
+        this.setEditorConfigSnComm();
+        this.setEditorConfigCommHist();
     }
 
     ngOnInit(): void {
@@ -235,7 +253,6 @@ export class TraceableElementTransactionsFormView extends BaseComponentControlle
         this.shopToolsGridContainer = "shopToolsGridContainer";
         this.historyList = [];
         this.shopToolsGridData = [];
-        this.toolNumEntry = this.getToolNumEntry();
         this.tempPercent = 100.00
 
         if (!this.vari) {
@@ -442,7 +459,7 @@ export class TraceableElementTransactionsFormView extends BaseComponentControlle
     }
 
     recordChanged(record: any) {
-        this.record = record;
+        this.domain.originalGridData = record;
         this.readOnly = this.domain.isViewOnly() || (objectIsEmpty(record) && !this.domain.isNewRecord());
     }
 
@@ -860,28 +877,22 @@ export class TraceableElementTransactionsFormView extends BaseComponentControlle
         }
     }
 
-    // getEditorConfigSnComm() {//TODO
-    //     let self = this;
-    //     let editorConfig = this.getDefaultHtmlEditorConfig();
-    //     editorConfig.height = 250;
-    //     // editorConfig.readOnly = 'zoomElement.isReadOnly';
-    //     editorConfig.onContentReady = (e) => {
-    //         let instance = e.component;
-    //         let quillInstane = instance.getQuillInstance();
-    //         quillInstane.on('text-change', function(delta, oldDelta, source) {
-    //             if (source == 'user') {
-    //                 self.commentChanged();
-    //             }
-    //         });
-    //     };
-    //     editorConfig.readOnly = 'isCommentsReadOnly()';
-    //     editorConfig.bindingOptions = {
-    //         "value":    'snComments',
-    //         "readOnly": 'isCommentsReadOnly()',
-    //         "disabled": 'false'
-    //     };
-    //     return editorConfig;
-    // }
+    setEditorConfigSnComm(){
+        let self = this;
+        let editorConfig = getDefaultHtmlEditorConfig();
+        editorConfig.height = 250;
+        // editorConfig.readOnly = 'zoomElement.isReadOnly';
+        editorConfig.onContentReady = (e) => {
+            let instance = e.component;
+            let quillInstane = instance.getQuillInstance();
+            quillInstane.on('text-change', function(delta, oldDelta, source) {
+                if (source == 'user') {
+                    self.commentChanged();
+                }
+            });
+        };
+        setHtmlConfigToComponent(this.snCommentsContainer, editorConfig);
+    }
 
     isCommentsReadOnly() {
         return this.isSfeReadOnly || this.isTraceElemTransactionsViewOnly();
@@ -969,7 +980,7 @@ export class TraceableElementTransactionsFormView extends BaseComponentControlle
                 //this.customElementData[element.bindValue4] = element.maxLimitTc;
                 }
                 if (element.elementType === 'attachmentbarWithTextarea') {
-                    //element.attachmentSettings = this.getAttachmentSettings(); //*TODO
+                    element.attachmentSettings = this.getAttachmentSettings(); //*TODO
                 }
                 if (element.elementType === 'spcDataEntry') {
                     element.startSessionEventName = 'startSessionEvent';
@@ -990,6 +1001,7 @@ export class TraceableElementTransactionsFormView extends BaseComponentControlle
                     element.spcDataEntryGenericName = this.enums.SPC_DATA_ENTRY_GENERIC_NAME + element.label;
                     element.spcDataEntryList = element.spcDataEntryList || [];
                     //element.spcDataEntryListConfig = this.getSpcDataEntryGridConfig(element);//*TODO
+                    element.spcDataEntryListConfig = GridComponent.getGridDefaultConfig(element.spcDataEntryListContainer);
                     element.spcDataEntryCanEdit = this.sfeDomain.currentOperationInfo.woOperationStepRecord.operationStatus != 'C';
                 }
 
@@ -1128,7 +1140,7 @@ export class TraceableElementTransactionsFormView extends BaseComponentControlle
                                 elem.label = '""';
                                 subElements.push(element);
                             }
-                            setEmptyDataSourceIfNullAndDefaultValues(subElements);
+                            uiLayoutUtils.setEmptyDataSourceIfNullAndDefaultValues(subElements);
                             element.subElements = subElements;
                         }
                     });
@@ -1173,10 +1185,37 @@ export class TraceableElementTransactionsFormView extends BaseComponentControlle
                 //     element.append(html);
                 //     html = self.$compile(html)(self.$scope);
                 // }
+
+                if (this.getElementIdFromID(fillElements[n].id) != 0) { //*TODO
+                    let html = `<span *ngFor="let element of customDataCaptureInstView | filter:{elementId:${fillElements[n].id}}"><tip-qa-ui [lang]="vari[0]" [element]="element"></tip-qa-ui>${this.extraElementArguments()}</span>`;
+                    if (isNaN(this.getElementIdFromID(fillElements[n].id))) {
+                        html = `<span *ngFor="let element of customDataCaptureInstView | filter:{id:'${fillElements[n].id}'}:true">
+                        <button class="btn btn-primary" *ngIf="element.toleranceValidation == 'P'" (click)="getDataSegmentSupOverrideList(element, true)">{{vari[0].VIEW_OVERRIDE}}</button><br>
+                        <tip-qa-ui [lang]="vari[0]" [element]="element"></tip-qa-ui>${this.extraElementArguments()}</span>`;
+                    }
+                    let element = document.getElementById(fillElements[n].id);
+                    element.append(html);
+                }
             }
             this.domain.customElementsUpdated = false;
-            setEmptyDataSourceIfNullAndDefaultValues(this.customDataCaptureInstView);
+            uiLayoutUtils.setEmptyDataSourceIfNullAndDefaultValues(this.customDataCaptureInstView);
         }
+    }
+
+    getAttachmentSettings() { //TODO
+        let attachmentSetting = {
+            "isViewOnly":          true,
+            "moduleType":          "G",
+            "canInsertAttachment": false,
+            "maxAttachmentSize":   0,
+            "allowProprietary":    false,
+            "canShowProprietary":  false,
+            "businessUnit":        "",
+            "attachmentGrp":       0,
+            "viewingDoc":          false
+        };
+        this.setupAttachBars(attachmentSetting);
+        return attachmentSetting;
     }
 
     getElementIdFromID(id) {//TODO
@@ -1279,15 +1318,15 @@ export class TraceableElementTransactionsFormView extends BaseComponentControlle
             <div class="row" style="padding-top: 5px;">
                 <div class='col-xs-12 col-sm-12 margin-btn-rows'>
                     <!--+ element.id-->
-                    <tipgrid 
-                        gridcontainer="sfeTimeLapseInfoGridContainer + element.id"
-                        gridconfig="timeLapseInfoGridConfig"
-                        results="timeLapseInfoGridDataCollection[element.id]" 
-                        gridcanedit="false"
-                        stategenericname="sfeTimeLapseInfoGridGenericName" 
-                        lang="vari[0]" 
-                        pagescope="vm">
-                    </tipgrid>
+                    <tip-grid-angular
+                        [gridContainer]="sfeTimeLapseInfoGridContainer + element.id"
+                        [gridConfig]="timeLapseInfoGridConfig"
+                        [results]="timeLapseInfoGridDataCollection[element.id]" 
+                        [stateGenericName]="sfeTimeLapseInfoGridGenericName" 
+                        [lang]="vari[0]"
+                        [gridHelper]="sfeTimeLapseInfoGridHelper"
+                    >
+                    </tip-grid-angular>
                 </div>
             </div>
         </div>`;
@@ -1528,10 +1567,10 @@ export class TraceableElementTransactionsFormView extends BaseComponentControlle
                             case 'attachmentbarWithTextarea': {
                                 if (dataFromDb[i].textMtsn) {
                                     this.customElementInstData[dataFromDb[i].elementId] = dataFromDb[i].textMtsn;
-                                    // this.getMemoTextByMtsn(dataFromDb[i].textMtsn).then(data => {
-                                    //     this.customElementInstData[dataFromDb[i].elementId] = data.text;
-                                    //     this.customDataCaptureInstView[j].memoTextOriginal = lodash.cloneDeep(this.customElementInstData[dataFromDb[i].elementId]);
-                                    // }); //TODO
+                                    this.getMemoTextByMtsn(dataFromDb[i].textMtsn).then(data => {
+                                        this.customElementInstData[dataFromDb[i].elementId] = data.text;
+                                        this.customDataCaptureInstView[j].memoTextOriginal = lodash.cloneDeep(this.customElementInstData[dataFromDb[i].elementId]);
+                                    }); //TODO
                                 } else {
                                     this.customElementInstData[dataFromDb[i].elementId] = "";
                                 }
@@ -1543,13 +1582,13 @@ export class TraceableElementTransactionsFormView extends BaseComponentControlle
                             case 'spcDataEntry': {
                                 if (dataFromDb[i].textMtsn) {
                                     this.customElementInstData[dataFromDb[i].elementId] = dataFromDb[i].textMtsn;
-                                    // this.getMemoTextByMtsn(dataFromDb[i].textMtsn).then(data => {
-                                    //     this.customElementInstData[dataFromDb[i].elementId] = data.text;
-                                    //     this.customDataCaptureInstView[j].memoTextOriginal = lodash.cloneDeep(this.customElementInstData[dataFromDb[i].elementId]);
-                                    //     let fields = JSON.parse(data.text);
-                                    //     this.customDataCaptureInstView[j].showSpcDataEntryGrid = fields.showSpcDataEntryGrid || false;
-                                    //     this.customDataCaptureInstView[j].spcDataEntryList = fields.spcDataEntryList || [];
-                                    // }); //TODO
+                                    this.getMemoTextByMtsn(dataFromDb[i].textMtsn).then(data => {
+                                        this.customElementInstData[dataFromDb[i].elementId] = data.text;
+                                        this.customDataCaptureInstView[j].memoTextOriginal = lodash.cloneDeep(this.customElementInstData[dataFromDb[i].elementId]);
+                                        let fields = JSON.parse(data.text);
+                                        this.customDataCaptureInstView[j].showSpcDataEntryGrid = fields.showSpcDataEntryGrid || false;
+                                        this.customDataCaptureInstView[j].spcDataEntryList = fields.spcDataEntryList || [];
+                                    }); //TODO
                                 }
                                 break;
                             }
@@ -1606,12 +1645,26 @@ export class TraceableElementTransactionsFormView extends BaseComponentControlle
                 }
             }
         }
-        setEmptyDataSourceIfNullAndDefaultValues(this.customDataCaptureInstView);
+        uiLayoutUtils.setEmptyDataSourceIfNullAndDefaultValues(this.customDataCaptureInstView);
 
         super.setScreenViewOnly([ this.customDataCaptureInstView ]);
 
         // this.customDataCalcIndex = 0;
         // this.customDataCalc();
+    }
+
+    getMemoTextByMtsn(mtsn: number) {//TODO
+        let params: MemoRequestDTO = {
+            "businessUnit": this.userData.businessUnit,
+            "moduleType": 'SI',
+            "rStatus": 'A',
+            "mtsn": mtsn
+        };
+        return firstValueFrom(this.traceableElementTransactionsFormViewService.getMemoText(params)).then(data => {
+            if (data) {
+                return data;
+            }
+        });
     }
 
     // getEditorConfigCommHist() { TODO
@@ -1626,6 +1679,12 @@ export class TraceableElementTransactionsFormView extends BaseComponentControlle
     //     };
     //     return editorConfig;
     // }
+
+    setEditorConfigCommHist() {
+        let editorConfig = getDefaultHtmlEditorConfig();
+        editorConfig.height = 250;
+        setHtmlConfigToComponent(this.snCommentsHistContainer, editorConfig);
+    }
 
     generateNcStart(record) {
         let propertyMap: Map<string, string> = new Map( [
@@ -1685,11 +1744,11 @@ export class TraceableElementTransactionsFormView extends BaseComponentControlle
 
     getToolNumEntry() {
         return {
-            "toolNumEntry": {
+            //"toolNumEntry": {//TODO
                 "toolNumDesc":        "",
                 "toolNum":            "",
                 "toolBeingValidated": false
-            }
+            //}
         };
     }
 
@@ -1888,6 +1947,12 @@ export class TraceableElementTransactionsFormView extends BaseComponentControlle
         // }
         // this.warningMessOkEvent();
         // this.warningMessOkEvent = this.defaultWarningOkEvent;
+
+        let action = this.warningMessOkEvent;
+        this.warningMessOkEvent = null;
+        if (action) {
+            action();
+        }
     }
 
     showInfoDrilldownFrom(fieldData, caption, type) {
@@ -1927,8 +1992,5 @@ export class TraceableElementTransactionsFormView extends BaseComponentControlle
         }
         return isViewOnly;
     }
-}
-function setEmptyDataSourceIfNullAndDefaultValues(customDataCaptureInstView: any[]) {
-    throw new Error('Function not implemented.');
 }
 
