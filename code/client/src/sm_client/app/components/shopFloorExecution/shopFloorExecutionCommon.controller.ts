@@ -2249,7 +2249,7 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
                                 "snsn":           minStepSn,
                                 "screenName":     "shopData"
                             };
-                            this.fetchTimeLapseGridInfoAndUpdateView(dataFetchParams, i, groupManagementInfo);
+                            this.fetchTimeLapseGridInfoAndUpdateView(dataFetchParams, i, groupManagementInfo, this.customDataCaptureView[i]);
                         });
                     }
                     if (this.customDataCaptureView[i].elementType === 'customDataCalculation') {
@@ -2275,6 +2275,8 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
                         this.currentCustomGrid.set(this.customDataCaptureView[i].id, lodash.cloneDeep(this.customDataCalcGridData.get(this.customDataCaptureView[i].id)));
                         this.editCustomDataRow.set(this.customDataCaptureView[i].id as number, false);
                         this.numOfCustomRows.set(this.customDataCaptureView[i].id, this.currentCustomGrid.get(this.customDataCaptureView[i].id).length);
+                        this.customDataCaptureView[i].dataGrid = findDataGridByContainerName(this.domain.customDatCalcDataGridsOnShopData, 
+                            this.customDataCalcGridContainer + this.customDataCaptureView[i].elementId.toString)
                         this.customDataCalculationElements.push(this.customDataCaptureView[i]);
                         this.elementIdtoCustomElement.set(this.customDataCaptureView[i].id as number, this.customDataCalculationElements.length - 1);
                     }
@@ -3651,7 +3653,7 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
         }
     }
 
-    fetchTimeLapseGridInfoAndUpdateView(dataFetchParams: TimeLapseGridFetchInfo, timeLapseElemIdx: number, groupManagementInfo: OperationStepBatchDTO): void {
+    fetchTimeLapseGridInfoAndUpdateView(dataFetchParams: TimeLapseGridFetchInfo, timeLapseElemIdx: number, groupManagementInfo: OperationStepBatchDTO, element?: SfeTipQaUiElement): void {
         this.shopFloorExecutionService.getTimeLapseInfoGridData(dataFetchParams).subscribe(data => {
             if (data.message) {
                 this.showWarningMessageOk(data.message);
@@ -3660,6 +3662,15 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
                     this.domain.timeLapseOperationBatchData = data;
                     this.domain.isTimeLapseElementInStep = true;
                     this.domain.timeLapseElementIndex = timeLapseElemIdx;
+                    if(!lodash.isEmpty(element)) {
+                        element.dataGrid = findDataGridByContainerName(this.domain.sfeTimeLapseDataGridsOnShopData, 
+                            this.sfeTimeLapseInfoGridContainer + element.elementId.toString());
+                        if (element.dataGrid) {
+                            this.sfeTimeLapseInfoGridHelper.set(element.elementId, new GridHelper(this.tipSharedService.dataService, 
+                                this.sfeTimeLapseInfoGridContainer + element.elementId.toString(), this.sfeTimeLapseInfoGridGenericName, 
+                                element.dataGrid.getGridInstance()));
+                        }
+                    }
                     this.domain.timeLapseBatchSelectGridData = data.timeLapseBatchSelectList;
                     this.setStatusTimeLapseBatchSelectList(data.timeLapseOperationDataList, data.timeLapseBatchSelectList);
                     this.updateTimeLapseView(this.customDataCaptureView, this.customElementsDataFromDb, this.customElementData, groupManagementInfo);
@@ -7198,7 +7209,7 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
                                     this.domain.timeLapseBatchSelectGridData = data.timeLapseBatchSelectList;
                                     this.setStatusTimeLapseBatchSelectList(data.timeLapseOperationDataList, data.timeLapseBatchSelectList);
                                     this.updateTimeLapseView(this.customDataCaptureInstView, this.customInstElementsDataFromDb, this.customElementData, groupManagementInfo);
-                                    element.dataGrid = findDataGridByContainerName(this.domain.sfeTimeLapseDataGridsOnShopData, 
+                                    element.dataGrid = findDataGridByContainerName(this.domain.sfeTimeLapseInfoDataGridsOnGroup, 
                                         this.sfeTimeLapseInfoGridContainer + element.elementId.toString());
                                     if (element.dataGrid) {
                                         this.sfeTimeLapseInfoGridHelper.set(element.elementId, new GridHelper(this.tipSharedService.dataService, 
@@ -7240,7 +7251,7 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
                     this.numOfCustomRows.set(element.id, this.currentCustomGrid.get(element.id).length);
                     this.customDataCalculationElements.push(element);
                     this.elementIdtoCustomElement.set(element.id, this.customDataCalculationElements.length - 1);
-                    element.dataGrid = findDataGridByContainerName(this.domain.customDatCalcDataGridsOnShopData, this.customDataCalcGridContainer + element.elementId.toString());
+                    element.dataGrid = findDataGridByContainerName(this.domain.customDataCalcDataGridsOnGroup, this.customDataCalcGridContainer + element.elementId.toString());
                     if (element.dataGrid) {
                         this.customDataCalcGridHelper.set(element.elementId, new GridHelper(this.tipSharedService.dataService, 
                             this.customDataCalcGridContainer + element.elementId.toString(), this.customDataCalcGridGenericName + element.elementId.toString(), 
@@ -7344,9 +7355,9 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
             //     var fillElements = document.getElementsByClassName("customElement");
             //     for (var n = 0; n < fillElements.length; n++) {
             //         if (fillElements[n].id != 0) {
-            //             let html = angular.element(`<span ng-repeat="element in vm.customDataCaptureInstView | filter:{elementId:${fillElements[n].id}}"><tipqaui element="element" lang="vm.vari[0]"></tipqaui>${this.extraElementArguments()}</span>`);
+            //             let html = angular.element(`<span ng-repeat="element in customDataCaptureInstView | filter:{elementId:${fillElements[n].id}}"><tipqaui element="element" lang="vari[0]"></tipqaui>${this.extraElementArguments()}</span>`);
             //             if (isNaN(fillElements[n].id)) {
-            //                 html = angular.element(`<span ng-repeat="element in vm.customDataCaptureInstView | filter:{id:'${fillElements[n].id}'}:true"><tipqaui element="element" lang="vm.vari[0]"></tipqaui>${this.extraElementArguments()}</span>`);
+            //                 html = angular.element(`<span ng-repeat="element in customDataCaptureInstView | filter:{id:'${fillElements[n].id}'}:true"><tipqaui element="element" lang="vari[0]"></tipqaui>${this.extraElementArguments()}</span>`);
             //             }
             //             let element = document.getElementById(fillElements[n].id);
             //             element = angular.element(element);
@@ -8937,6 +8948,147 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
         return (sfeViewOnly && ((!this.domain.selectedWorkOrderData)
             || (this.domain.selectedWorkOrderData && !this.checkWorkOrderNotOpen(this.domain.selectedWorkOrderData))))
             || objectIsEmpty(this.domain.currentSelectedBatch) || this.domain.batchLockedByOther || !this.doesUserHaveSkill();
+    }
+
+    // TODO Migration: need to find out how to apply this html string
+    extraElementArguments(): string {
+        let string = `
+        <div class="row" style="margin-bottom: 10px;" [hidden]="element.elementType != 'customDataCalculation'" >
+            <div class='col-sm-3 text-left'>
+                <label>{{vari[0].CUSTOM_DATA_CALCULATION}}</label>
+            </div>
+            <div class="col-sm-3">
+                <label (mouseenter)="openHelpInfo('Description', vm)" (mouseleave)="cleanHelpTimer(timer)">{{vari[0].CHARACTERISTIC_DESCRIPTION}}</label>
+                <div class="row">
+                    <div class="col-sm-12">
+                        <input type="text" class="form-control" readonly [(ngModel)]="element.label"  name="none" autocomplete="off"/>
+                    </div>
+                </div>
+            </div>
+            <div class = "col-sm-3">
+                <button class="btn btn-md btn-sm btn-primary" [hidden] = "!hideAcceptForMachine(element) || element.elementType != 'customDataCalculation'" [disabled]="isMachineDisabled(element)" (click)="machine(element)"> {{ vari[0].MACHINE }}</button>
+                <button class="btn btn-md btn-sm btn-primary" [hidden] = "hideAcceptForMachine(element)" (click)="acceptPolingValueForMachineFunction(element)"> {{ vari[0].ACCEPT }}</button>
+            </div>
+            <div class="col-sm-3">
+                <button class="btn" attr.title="{{vari[0].BEGINNING}}" [disabled]="disableBackCustom(element)" (click)="goFirstCustom(element)">
+                    <i class="glyphicon glyphicon-step-backward noMargin"></i>
+                </button>
+                <button class="btn" attr.title="{{vari[0].BACK}}" [disabled]="disableBackCustom(element)" (click)="goBackCustom(element)">
+                    <i class="glyphicon glyphicon-backward noMargin"></i>
+                </button>
+                <button class="btn" attr.title="{{vari[0].FORWARD}}" [disabled]="disableForwardCustom(element)" (click)="goForwardCustom(element)">
+                    <i class="glyphicon glyphicon-forward noMargin"></i>
+                </button>
+                <button class="btn" attr.title="{{vari[0].END}}" [disabled]="disableForwardCustom(element)" (click)="goLastCustom(element)">
+                    <i class="glyphicon glyphicon-step-forward noMargin"></i>
+                </button>
+                <button class="btn" title="Save" [disabled]="!editCustomDataRow.get(element.id as number) ||objectIsEmpty(domain.currentSelectedBatch)" (click)="saveCustomDataChanges(element)"><i class="glyphicon glyphicon-ok noMargin"></i></button>
+                <button class="btn" title="Cancel" [disabled]="!editCustomDataRow(element.id as number) ||objectIsEmpty(domain.currentSelectedBatch)" (click)="cancelCustomDataChanges(element)"><i class="glyphicon glyphicon-remove noMargin"></i></button>
+                <!-- <button type="button" class="btn btn-primary center-block" attr.title="{{vari[0].OK }}" (click) = "customModalClickOk()"><div class="fixed-length" style="width: 60px;">{{ vari[0].OK }}</div></button> -->
+            </div>
+        </div>
+        <div class="row margin-btn-rows" *ngIf="element.elementType === 'customDataCalculation'" >
+            <div class='col-xs-12 margin-btn-rows' style="height: 400px">
+                    <tip-grid-angular #customDataCalcInstGridOnGroup
+                        [gridContainer]="customDataCalcGridContainer + element.id" 
+                        [gridConfig]="customDataCalcGridConfig"
+                        [results]="customDataCalcGridData.get(element.id)" 
+                        [stateGenericName]="customDataCalcGridGenericName + element.id" 
+                        [gridHelper]="customDataCalcGridHelper.get(element.id)"
+                        [lang]="vari[0]">
+                    </tip-grid-angular>
+            </div>
+        </div>
+        <div class="margin-btn-rows" style="margin:5px;" *ngIf="element.elementType === 'timeLapseEvent'">
+            <div class="row">
+                <div class="col-sm-9">
+                    <h3><strong>{{vari[0].TIME_LAPSE_EVENT}}</strong></h3>
+                </div>
+                <div class="col-sm-3">
+                    <div class="row">
+                        <label>{{vari[0].BATCH_NUMBER}}</label>
+                    </div>
+                    <div class="row">
+                        <input class="col-sm-12" type="text" readonly [(ngModel)]="element.dateTimeRow.opCollectionBatchNumber" />
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-sm-3">
+                    <label (mouseenter)="openHelpInfo('Operation_Code', vm)" (mouseleave)="cleanHelpTimer(timer)">{{vari[0].OPERATION_CODE}}</label>
+                </div>
+                <div class="col-sm-3" style="padding: 0px">
+                    <div class="col-sm-6">
+                        <label (mouseenter)="openHelpInfo('Step_Order_Sub_Step_Order', vm)" (mouseleave)="cleanHelpTimer(timer)">{{vari[0].STEP_ORDER}}</label>
+                    </div>
+                    <div class="col-sm-6">
+                        <label>{{vari[0].SUB_DASH_STEP_ORDER}}</label>
+                    </div>
+                </div>
+                <div class="col-sm-3">
+                    <label>{{vari[0].SEGMENT_NAME}}</label>
+                </div>
+                <div class="col-sm-3">
+                    <label>{{vari[0].COMPLETION_DATE_TIME}}</label>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-sm-3">
+                    <input class="col-sm-12" type="text" readonly [(ngModel)]="element.dateTimeRow.operationCode" />
+                </div>
+                <div class="col-sm-3" style="padding: 0px">
+                    <div class="col-sm-6">
+                        <input class="col-sm-12" type="text" readonly [(ngModel)]="element.dateTimeRow.stepOrder" />
+                    </div>
+                    <div class="col-sm-6">
+                        <input class="col-sm-12" type="text" readonly [(ngModel)]="element.dateTimeRow.subStepOrder" />
+                    </div>
+                </div>
+                <div class="col-sm-3">
+                    <input class="col-sm-12" type="text" readonly [(ngModel)]="element.dateTimeRow.segmentName" />
+                </div>
+                <div class="col-sm-3">
+                    <input class="col-sm-12" type="datetime-local" placeholder="dd/mm/yy hh:mm:ss AM/PM" readonly [(ngModel)]="element.dateTimeRow.completionDate" />
+                </div>
+            </div>
+            <hr class="sqm-hr">
+            <div class="row">
+                <div class="col-sm-8">
+                    <div class="row">
+                        <div class="col-sm-12">
+                            <label (mouseenter)="openHelpInfo('End_Time', vm)" (mouseleave)="cleanHelpTimer(timer)">{{vari[0].END_TIME}}</label>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-sm-6">
+                            <input class="col-sm-12" type="datetime-local" placeholder="dd/mm/yy hh:mm:ss AM/PM" [disabled]="!element.dateTimeRow.completionDate" [(ngModel)]="customElementData[element.id]" />
+                        </div>
+                        <div class="col-sm-1">
+                            <button class="btn btn-default btn-sm" *ngIf="!customElementData[element.id]" [disabled]="isTimeLapseEndTimeStampDisabled() || !element.dateTimeRow.completionDate" (click)="element.startStampClickEvent(element)">
+                                {{vari[0].STAMP}}
+                            </button>
+                            <button class="btn btn-default btn-sm" *ngIf="customElementData[element.id]" [disabled]="isTimeLapseEndTimeStampDisabled()" (click)="element.startStampClickEvent(element)">
+                                {{vari[0].UN_STAMP}}
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="row" style="padding-top: 5px;">
+                <div class='col-xs-12 col-sm-12 margin-btn-rows'>
+                    <!--+ element.id-->
+                    <tip-grid-angular #sfeTimeLapseGridOnGroup
+                        [gridContainer]="sfeTimeLapseInfoGridContainer + element.id"
+                        [gridConfig]="timeLapseInfoGridConfig"
+                        [results]="timeLapseInfoGridDataCollection.get(element.id)" 
+                        [stateGenericName]="sfeTimeLapseInfoGridGenericName" 
+                        [gridHelper]="sfeTimeLapseInfoGridHelper.get(element.id)"
+                        [lang]="vari[0]">
+                    </tip-grid-angular>
+                </div>
+            </div>
+        </div>`;
+        return string;
     }
 
 }

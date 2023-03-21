@@ -1,4 +1,4 @@
-import { AfterViewInit, Component, OnDestroy, OnInit } from "@angular/core";
+import { AfterViewInit, Component, OnDestroy, OnInit, QueryList, ViewChild, ViewChildren } from "@angular/core";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import { ShopFloorExecutionDomain } from "../shopFloorExecution.domain";
 import { ShopFloorExecutionService } from "../shopFloorExecution.service";
@@ -23,7 +23,7 @@ import { SfeSnCustomElementDataDTO, SfeTipQaUiElement } from "../shopFloorExecut
 import { frmtDateDetailedToDate, frmtDateToDate } from "src/sm_client/app/utils/dateUtils";
 import { hideModal, showModal } from "src/sm_client/app/utils/htmlComponentUtils";
 import { TimeLapseOperationDataRowDTO } from "src/sm_client/app/common/dataservice/dto/timeLapseOperationDataRowDTO.model";
-import { GridComponent } from "../../tipBasicComponents/grid/grid.component";
+import { findDataGridByContainerName, GridComponent } from "../../tipBasicComponents/grid/grid.component";
 import { SnAssetCustomDataSaveDTO } from "src/sm_client/app/common/dataservice/dto/snAssetCustomDataSaveDTO.model";
 import { firstValueFrom } from "src/sm_client/app/utils/observableUtils";
 import { CustomElementGetSaveDataRequestDTO } from "src/sm_client/app/common/dataservice/dto/customElementGetSaveDataRequestDTO.model";
@@ -37,6 +37,8 @@ import { createRecordLockSubscriptionTopic } from "src/sm_client/app/utils/recor
 import { CustomElementSaveRequestDto } from "src/sm_client/app/common/dataservice/dto/customElementSaveRequestDto.model";
 import { SfeBatchRecordsDTO } from "src/sm_client/app/common/dataservice/dto/sfeBatchRecordsDTO.model";
 import { GridHelper } from "../../tipBasicComponents/grid/gridHelper.util";
+import { TipQaUiComponent } from "../../tipBasicComponents/tip-qa-ui/tip-qa-ui.component";
+import { TipZoomZoomImageComponent } from "../../common/tipZoomZoomImage/tipZoomZoomImage.component";
 
 @Component({
     selector: "sfe-instructions",
@@ -68,6 +70,28 @@ export class SfeInstructionsComponent extends ShopFloorExecutionCommonController
     customeDatawarningMessage:  string;
     customElementInstSaveData: SfeSnCustomElementDataDTO[];
     dataSegmentSupOverrideGridHelper: GridHelper;
+
+    @ViewChildren(TipQaUiComponent) elementComponentList!: QueryList<TipQaUiComponent>;
+    @ViewChild("instructionAttachment") instructionAttachmentComponent: TipAttachmentBarComponent;
+    @ViewChild(TipZoomZoomImageComponent)  instructionImageComponent: TipZoomZoomImageComponent;
+    @ViewChild("dataSegmentSupOverrideGrid") dataSegmentSupOverrideDataGrid: GridComponent;
+    @ViewChild("viewOverrideAttachment") viewOverrideAttahmentComponent: GridComponent;
+
+    customDataCalcDataGridsOnInstruction: QueryList<GridComponent>;
+    @ViewChildren("customDataCalcInstGrid") set customDataCalGridOnGroupInit(elements: QueryList<GridComponent>) {
+        if(elements && elements.length) {
+            this.customDataCalcDataGridsOnInstruction = elements;
+            this.domain.customDataCalcDataGridsOnInstruction = elements;
+        }
+    }
+
+    sfeTimeLapseInfoDataGridsOnInstruction: QueryList<GridComponent>;
+    @ViewChildren("sfeTimeLapseInstGrid") set timeLapseInfoGridOnGroupInit(elements: QueryList<GridComponent>) {
+        if(elements && elements.length) {
+            this.sfeTimeLapseInfoDataGridsOnInstruction = elements;
+            this.domain.sfeTimeLapseInfoDataGridsOnInstruction = elements;
+        }
+    }
 
     constructor(public sfeInstructionsService: SfeInstructionsService, public domain: ShopFloorExecutionDomain, public shopFloorExecutionService: ShopFloorExecutionService,
         public tipSharedService: TipSharedService) {
@@ -158,6 +182,8 @@ export class SfeInstructionsComponent extends ShopFloorExecutionCommonController
 
     ngAfterViewInit(): void {
         this.initAttach();
+        this.dataSegmentSupOverrideGridHelper = new GridHelper(this.tipSharedService.dataService, this.dataSegmentSupOverrideViewOverrideGridContainer, this.dataSegmentSupOverrideGridGenericName,
+            this.dataSegmentSupOverrideDataGrid.getGridInstance());
         this.materialExpirViewOverrideGridConfig = this.getMaterialExpirViewOverrideGridConfig(this, this.dataSegmentSupOverrideViewOverrideGridContainer);
         this.activate();
         this.initializeCustomDataMeasurementVariables();
@@ -494,6 +520,13 @@ export class SfeInstructionsComponent extends ShopFloorExecutionCommonController
                                     this.domain.isTimeLapseElementInStep = true;
                                     this.domain.timeLapseElementIndex = this.customDataCaptureInstView.indexOf(element);
                                     this.domain.timeLapseBatchSelectGridData = data.timeLapseBatchSelectList;
+                                    element.dataGrid = findDataGridByContainerName(this.domain.sfeTimeLapseInfoDataGridsOnInstruction, 
+                                        this.sfeTimeLapseInfoGridContainer + element.elementId.toString());
+                                    if (element.dataGrid) {
+                                        this.sfeTimeLapseInfoGridHelper.set(element.elementId, new GridHelper(this.tipSharedService.dataService, 
+                                            this.sfeTimeLapseInfoGridContainer + element.elementId.toString(), this.sfeTimeLapseInfoGridGenericName, 
+                                            element.dataGrid.getGridInstance()));
+                                    }
                                     this.setStatusTimeLapseBatchSelectList(data.timeLapseOperationDataList, data.timeLapseBatchSelectList);
                                     this.updateTimeLapseView();
                                 }
@@ -525,6 +558,13 @@ export class SfeInstructionsComponent extends ShopFloorExecutionCommonController
                     this.editCustomDataRow[element.id] = false;
                     this.numOfCustomRows[element.id] = this.currentCustomGrid[element.id].length;
                     this.customDataCalculationElements.push(element);
+                    element.dataGrid = findDataGridByContainerName(this.domain.customDataCalcDataGridsOnInstruction, this.customDataCalcGridContainer + element.elementId.toString());
+                    if (element.dataGrid) {
+                        this.customDataCalcGridHelper.set(element.elementId, new GridHelper(this.tipSharedService.dataService, 
+                            this.customDataCalcGridContainer + element.elementId.toString(), this.customDataCalcGridGenericName + element.elementId.toString(), 
+                            element.dataGrid.getGridInstance()));
+                        this.domain.customElementGridComponents.set(element.elementId, element.dataGrid);
+                    }
                     this.elementIdtoCustomElement[element.id] = this.customDataCalculationElements.length - 1;
                 }
 
@@ -630,9 +670,9 @@ export class SfeInstructionsComponent extends ShopFloorExecutionCommonController
             //     //TODO: Migration: This whole section of codes need to be tested
             //     if (fillElements[n].id != "0" ) {
             //         this.elementIdToCustomInstElemMap[fillElements[n].id] = this.customDataCaptureInstView.filter(elem => elem.elementId as unknown as string == fillElements[n].id);
-            //         let html = angular.element(`<span ng-repeat="element in vm.elementIdToCustomInstElemMap['${fillElements[n].id}']">
-            //         <button class="btn btn-primary" ng-if="element.toleranceValidation == 'P'" ng-click="vm.getDataSegmentSupOverrideList(element, true)">{{vm.vari[0].VIEW_OVERRIDE}}</button><br>
-            //         <tipqaui element="element" lang="vm.vari[0]"></tipqaui>${this.extraElementArguments()}</span>`);
+            //         let html = angular.element(`<span ng-repeat="element in elementIdToCustomInstElemMap['${fillElements[n].id}']">
+            //         <button class="btn btn-primary" ng-if="element.toleranceValidation == 'P'" (click)="getDataSegmentSupOverrideList(element, true)">{{vari[0].VIEW_OVERRIDE}}</button><br>
+            //         <tipqaui element="element" lang="vari[0]"></tipqaui>${this.extraElementArguments()}</span>`);
             //         let element = document.getElementById(fillElements[n].id);
             //         element = angular.element(element);
             //         element.append(html);
@@ -756,99 +796,102 @@ export class SfeInstructionsComponent extends ShopFloorExecutionCommonController
 
     extraElementArguments(): string {
         let string = `
-        <div class="row" style="margin-bottom: 10px;" ng-show="element.elementType === 'customDataCalculation'" >
+        <div class="row" style="margin-bottom: 10px;" *ngIf="element.elementType === 'customDataCalculation'" >
             <div class='col-sm-3 text-left'>
-                <label>{{vm.vari[0].CUSTOM_DATA_CALCULATION}}</label>
+                <label>{{vari[0].CUSTOM_DATA_CALCULATION}}</label>
             </div>
             <div class="col-sm-3">
-                <label ng-focus="vm.helpModalListener(vm.vari[0].CHARACTERISTIC_DESCRIPTION, 'Description', 'Description_1')" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].CHARACTERISTIC_DESCRIPTION}}</label>
+                <label (focus)="helpModalListener(vari[0].CHARACTERISTIC_DESCRIPTION, 'Description', 'Description_1')" (mouseleave)="cleanHelpTimer(timer)">{{vari[0].CHARACTERISTIC_DESCRIPTION}}</label>
                 <div class="row">
                     <div class="col-sm-12">
-                        <input type="text" class="form-control" readonly ng-model="element.label"  name="none" autocomplete="off"/>
+                        <input type="text" class="form-control" readonly [(ngModel)]="element.label"  name="none" autocomplete="off"/>
                     </div>
                 </div>
             </div>
             <div class = "col-sm-3">
-                <button class="btn btn-md btn-sm btn-primary" ng-hide = "!vm.hideAcceptForMachine(element) || element.elementType != 'customDataCalculation'" ng-disabled="vm.isMachineDisabled(element)" ng-click="vm.machine(element)"> {{ vm.vari[0].MACHINE }}</button>
-                <button class="btn btn-md btn-sm btn-primary" ng-hide = "vm.hideAcceptForMachine(element)" ng-click="vm.acceptPolingValueForMachineFunction(element)"> {{ vm.vari[0].ACCEPT }}</button>
+                <button class="btn btn-md btn-sm btn-primary" [hidden]="!hideAcceptForMachine(element) || element.elementType != 'customDataCalculation'" [disabled]="isMachineDisabled(element)" (click)="machine(element)"> {{ vari[0].MACHINE }}</button>
+                <button class="btn btn-md btn-sm btn-primary" [hidden]="hideAcceptForMachine(element)" (click)="acceptPolingValueForMachineFunction(element)"> {{ vari[0].ACCEPT }}</button>
             </div>
             <div class="col-sm-3">
-                <button class="btn" ng-attr-title="{{vm.vari[0].BEGINNING}}" ng-disabled="vm.disableBackCustom(element)" ng-click="vm.goFirstCustom(element)">
+                <button class="btn" ng-attr-title="{{vari[0].BEGINNING}}" [disabled]="disableBackCustom(element)" (click)="goFirstCustom(element)">
                     <i class="glyphicon glyphicon-step-backward noMargin"></i>
                 </button>
-                <button class="btn" ng-attr-title="{{vm.vari[0].BACK}}" ng-disabled="vm.disableBackCustom(element)" ng-click="vm.goBackCustom(element)">
+                <button class="btn" ng-attr-title="{{vari[0].BACK}}" [disabled]="disableBackCustom(element)" (click)="goBackCustom(element)">
                     <i class="glyphicon glyphicon-backward noMargin"></i>
                 </button>
-                <button class="btn" ng-attr-title="{{vm.vari[0].FORWARD}}" ng-disabled="vm.disableForwardCustom(element)" ng-click="vm.goForwardCustom(element)">
+                <button class="btn" ng-attr-title="{{vari[0].FORWARD}}" [disabled]="disableForwardCustom(element)" (click)="goForwardCustom(element)">
                     <i class="glyphicon glyphicon-forward noMargin"></i>
                 </button>
-                <button class="btn" ng-attr-title="{{vm.vari[0].END}}" ng-disabled="vm.disableForwardCustom(element)" ng-click="vm.goLastCustom(element)">
+                <button class="btn" ng-attr-title="{{vari[0].END}}" [disabled]="disableForwardCustom(element)" (click)="goLastCustom(element)">
                     <i class="glyphicon glyphicon-step-forward noMargin"></i>
                 </button>
-                <button class="btn" title="Save" ng-disabled="!vm.editCustomDataRow[element.id] ||vm.objectIsEmpty(vm.domain.currentSelectedBatch)" ng-click="vm.saveCustomDataChanges(element)"><i class="glyphicon glyphicon-ok noMargin"></i></button>
-                <button class="btn" title="Cancel" ng-disabled="!vm.editCustomDataRow[element.id] ||vm.objectIsEmpty(vm.domain.currentSelectedBatch)" ng-click="vm.cancelCustomDataChanges(element)"><i class="glyphicon glyphicon-remove noMargin"></i></button>
-                <!-- <button type="button" class="btn btn-primary center-block" ng-attr-title="{{vm.vari[0].OK }}" ng-click = "vm.customModalClickOk()"><div class="fixed-length" style="width: 60px;">{{ vm.vari[0].OK }}</div></button> -->
+                <button class="btn" title="Save" [disabled]="!editCustomDataRow[element.id] ||objectIsEmpty(domain.currentSelectedBatch)" (click)="saveCustomDataChanges(element)"><i class="glyphicon glyphicon-ok noMargin"></i></button>
+                <button class="btn" title="Cancel" [disabled]="!editCustomDataRow[element.id] ||objectIsEmpty(domain.currentSelectedBatch)" (click)="cancelCustomDataChanges(element)"><i class="glyphicon glyphicon-remove noMargin"></i></button>
+                <!-- <button type="button" class="btn btn-primary center-block" ng-attr-title="{{vari[0].OK }}" (click) = "customModalClickOk()"><div class="fixed-length" style="width: 60px;">{{ vari[0].OK }}</div></button> -->
             </div>
         </div>
-        <div class="row margin-btn-rows" ng-show="element.elementType === 'customDataCalculation'" >
+        <div class="row margin-btn-rows" *ngIf="element.elementType === 'customDataCalculation'" >
             <div class='col-xs-12 margin-btn-rows' style="height: 400px">
-                    <tipgrid gridcontainer="vm.customDataCalcGridContainer + element.id"
-                    gridconfig="vm.customDataCalcGridConfig"
-                    results="vm.customDataCalcGridData[element.id]"
-                    lang= "vm.vari[0]"
-                    pagescope= "vm"></tipgrid>
+                    <tip-grid-angular #customDataCalcInstGrid
+                        [gridContainer]="customDataCalcGridContainer + element.id" 
+                        [gridConfig]="customDataCalcGridConfig"
+                        [results]="customDataCalcGridData.get(element.id)" 
+                        [stateGenericName]="customDataCalcGridGenericName + element.id" 
+                        [gridHelper]="customDataCalcGridHelper.get(element.id)"
+                        [lang]="vari[0]">
+                    </tip-grid-angular>
             </div>
         </div>
         <div class="margin-btn-rows" style="margin:5px;" ng-if="element.elementType === 'timeLapseEvent'">
             <div class="row">
                 <div class="col-sm-9">
-                    <h3><strong>{{vm.vari[0].TIME_LAPSE_EVENT}}</strong></h3>
+                    <h3><strong>{{vari[0].TIME_LAPSE_EVENT}}</strong></h3>
                 </div>
                 <div class="col-sm-3">
                     <div class="row">
-                        <label>{{vm.vari[0].BATCH_NUMBER}}</label>
+                        <label>{{vari[0].BATCH_NUMBER}}</label>
                     </div>
                     <div class="row">
-                        <input class="col-sm-12" type="text" ng-readonly="true" ng-model="element.dateTimeRow.opCollectionBatchNumber" ng-click="vm.element.ngClickEvent()"/>
+                        <input class="col-sm-12" type="text" ng-readonly="true" [(ngModel)]="element.dateTimeRow.opCollectionBatchNumber" (click)="element.ngClickEvent()"/>
                     </div>
                 </div>
             </div>
             <div class="row">
                 <div class="col-sm-3">
-                    <label ng-focus="vm.helpModalListener(vm.vari[0].OPERATION_CODE, 'Operation_Code', 'Operation_Code_1')" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].OPERATION_CODE}}</label>
+                    <label (focus)="helpModalListener(vari[0].OPERATION_CODE, 'Operation_Code', 'Operation_Code_1')" (mouseleave)="cleanHelpTimer(timer)">{{vari[0].OPERATION_CODE}}</label>
                 </div>
                 <div class="col-sm-2" style="padding: 0px">
                     <div class="col-sm-6">
-                        <label ng-focus="vm.helpModalListener(vm.vari[0].STEP_ORDER, 'Step_Order_Sub_Step_Order', 'Step_Order_Sub_Step_Order_1')" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].STEP_ORDER}}</label>
+                        <label (focus)="helpModalListener(vari[0].STEP_ORDER, 'Step_Order_Sub_Step_Order', 'Step_Order_Sub_Step_Order_1')" (mouseleave)="cleanHelpTimer(timer)">{{vari[0].STEP_ORDER}}</label>
                     </div>
                     <div class="col-sm-6">
-                        <label>{{vm.vari[0].SUB_DASH_STEP_ORDER}}</label>
+                        <label>{{vari[0].SUB_DASH_STEP_ORDER}}</label>
                     </div>
                 </div>
                 <div class="col-sm-3">
-                    <label>{{vm.vari[0].SEGMENT_NAME}}</label>
+                    <label>{{vari[0].SEGMENT_NAME}}</label>
                 </div>
                 <div class="col-sm-4">
-                    <label>{{vm.vari[0].COMPLETION_DATE_TIME}}</label>
+                    <label>{{vari[0].COMPLETION_DATE_TIME}}</label>
                 </div>
             </div>
             <div class="row">
                 <div class="col-sm-3">
-                    <input class="col-sm-12" type="text" ng-readonly="true" ng-model="element.dateTimeRow.operationCode" ng-click="vm.element.ngClickEvent()"/>
+                    <input class="col-sm-12" type="text" ng-readonly="true" [(ngModel)]="element.dateTimeRow.operationCode" (click)="element.ngClickEvent()"/>
                 </div>
                 <div class="col-sm-2" style="padding: 0px">
                     <div class="col-sm-6">
-                        <input class="col-sm-12" type="text" ng-readonly="true" ng-model="element.dateTimeRow.stepOrder" ng-click="vm.element.ngClickEvent()"/>
+                        <input class="col-sm-12" type="text" ng-readonly="true" [(ngModel)]="element.dateTimeRow.stepOrder" (click)="element.ngClickEvent()"/>
                     </div>
                     <div class="col-sm-6">
-                        <input class="col-sm-12" type="text" ng-readonly="true" ng-model="element.dateTimeRow.subStepOrder" ng-click="vm.element.ngClickEvent()"/>
+                        <input class="col-sm-12" type="text" ng-readonly="true" [(ngModel)]="element.dateTimeRow.subStepOrder" (click)="element.ngClickEvent()"/>
                     </div>
                 </div>
                 <div class="col-sm-3">
-                    <input class="col-sm-12" type="text" ng-readonly="true" ng-model="element.dateTimeRow.segmentName" ng-click="vm.element.ngClickEvent()"/>
+                    <input class="col-sm-12" type="text" ng-readonly="true" [(ngModel)]="element.dateTimeRow.segmentName" (click)="element.ngClickEvent()"/>
                 </div>
                 <div class="col-sm-4">
-                    <input class="col-sm-12" type="datetime-local" placeholder="dd/mm/yy hh:mm:ss AM/PM" ng-readonly="true" ng-model="element.dateTimeRow.completionDate" ng-click="vm.element.ngClickEvent()"/>
+                    <input class="col-sm-12" type="datetime-local" placeholder="dd/mm/yy hh:mm:ss AM/PM" ng-readonly="true" [(ngModel)]="element.dateTimeRow.completionDate" (click)="element.ngClickEvent()"/>
                 </div>
             </div>
             <hr class="sqm-hr">
@@ -856,19 +899,19 @@ export class SfeInstructionsComponent extends ShopFloorExecutionCommonController
                 <div class="col-sm-8">
                     <div class="row">
                         <div class="col-sm-12">
-                            <label ng-mouseenter="vm.openHelpInfo('End_Time', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].END_TIME}}</label>
+                            <label ng-mouseenter="openHelpInfo('End_Time', vm)" (mouseleave)="cleanHelpTimer(timer)">{{vari[0].END_TIME}}</label>
                         </div>
                     </div>
                     <div class="row">
                         <div class="col-sm-6">
-                            <input class="col-sm-12" type="datetime-local" placeholder="dd/mm/yy hh:mm:ss AM/PM" ng-readonly="!element.dateTimeRow.completionDate" ng-model="vm.customElementInstData[element.id]" ng-click="vm.element.ngClickEvent()"/>
+                            <input class="col-sm-12" type="datetime-local" placeholder="dd/mm/yy hh:mm:ss AM/PM" ng-readonly="!element.dateTimeRow.completionDate" [(ngModel)]="customElementInstData[element.id]" (click)="element.ngClickEvent()"/>
                         </div>
                         <div class="col-sm-1">
-                            <button class="btn btn-default btn-sm" ng-if="!vm.customElementInstData[element.id]" ng-disabled="vm.isTimeLapseEndTimeStampDisabled() || !element.dateTimeRow.completionDate" ng-click="element.startStampClickEvent(element)">
-                                {{vm.vari[0].STAMP}}
+                            <button class="btn btn-default btn-sm" ng-if="!customElementInstData[element.id]" [disabled]="isTimeLapseEndTimeStampDisabled() || !element.dateTimeRow.completionDate" (click)="element.startStampClickEvent(element)">
+                                {{vari[0].STAMP}}
                             </button>
-                            <button class="btn btn-default btn-sm" ng-if="vm.customElementInstData[element.id]" ng-disabled="vm.isTimeLapseEndTimeStampDisabled()" ng-click="element.startStampClickEvent(element)">
-                                {{vm.vari[0].UN_STAMP}}
+                            <button class="btn btn-default btn-sm" ng-if="customElementInstData[element.id]" [disabled]="isTimeLapseEndTimeStampDisabled()" (click)="element.startStampClickEvent(element)">
+                                {{vari[0].UN_STAMP}}
                             </button>
                         </div>
                     </div>
@@ -877,15 +920,14 @@ export class SfeInstructionsComponent extends ShopFloorExecutionCommonController
             <div class="row" style="padding-top: 5px;">
                 <div class='col-xs-12 col-sm-12 margin-btn-rows'>
                     <!--+ element.id-->
-                    <tipgrid 
-                        gridcontainer="vm.sfeTimeLapseInfoGridContainer + element.id"
-                        gridconfig="vm.timeLapseInfoGridConfig"
-                        results="vm.timeLapseInfoGridDataCollection[element.id]" 
-                        gridcanedit="false"
-                        stategenericname="vm.sfeTimeLapseInfoGridGenericName" 
-                        lang="vm.vari[0]" 
-                        pagescope="vm">
-                    </tipgrid>
+                    <tip-grid-angular #sfeTimeLapseInstGrid
+                        [gridContainer]="sfeTimeLapseInfoGridContainer + element.id"
+                        [gridConfig]="timeLapseInfoGridConfig"
+                        [results]="timeLapseInfoGridDataCollection.get(element.id)" 
+                        [stateGenericName]="sfeTimeLapseInfoGridGenericName" 
+                        [gridHelper]="sfeTimeLapseInfoGridHelper.get(element.id)"
+                        [lang]="vari[0]">
+                    </tip-grid-angular>
                 </div>
             </div>
         </div>`;
@@ -1102,7 +1144,7 @@ export class SfeInstructionsComponent extends ShopFloorExecutionCommonController
     //     editorConfig.height = this.memoHeight;
     //     editorConfig.readOnly = 'true';
     //     editorConfig.bindingOptions = {
-    //         "value":    'vm.memoText',
+    //         "value":    'memoText',
     //         "readOnly": 'true',
     //         "disabled": 'false'
     //     };
@@ -2133,8 +2175,8 @@ export class SfeInstructionsComponent extends ShopFloorExecutionCommonController
     //         "mode": 'cell'
     //     };
     //     gridConfig.bindingOptions = {
-    //         'editing.allowUpdating': 'vm.gridcanedit',
-    //         'dataSource':            'vm.results'
+    //         'editing.allowUpdating': 'gridcanedit',
+    //         'dataSource':            'results'
     //     };
     //     gridConfig.height = 300;
     //     gridConfig.width = "100%";

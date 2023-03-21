@@ -393,6 +393,10 @@ export class ShopFloorExecutionDomain extends EventQueueService<DmDomainEvents,a
     customDatCalcDataGridsOnShopData: QueryList<GridComponent>;
     invItemNumberDataGridsOnShopData: QueryList<GridComponent>;
     sfeTimeLapseDataGridsOnShopData: QueryList<GridComponent>;
+    customDataCalcDataGridsOnGroup: QueryList<GridComponent>;
+    sfeTimeLapseInfoDataGridsOnGroup: QueryList<GridComponent>;
+    customDataCalcDataGridsOnInstruction: QueryList<GridComponent>;
+    sfeTimeLapseInfoDataGridsOnInstruction: QueryList<GridComponent>;
 
     constructor() {
         super();
