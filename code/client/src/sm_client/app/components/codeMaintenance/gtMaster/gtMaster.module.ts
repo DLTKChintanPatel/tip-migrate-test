@@ -6,6 +6,7 @@ import { GtMasterComponent } from "./gtMaster.component";
 import { gtMasterState } from "./gtMaster.state";
 import { GtMasterGridViewModule } from "./gtMasterGridview/gtMasterGridview.module";
 import { GtMasterIdentificationModule } from "./gtMasterIdentification/gtMasterIdentification.module";
+import { TipInfoDrilldownModule } from "../../common/tipInfoDrilldown/tipInfoDrilldown.module";
 
 @NgModule({
     imports: [
@@ -14,6 +15,7 @@ import { GtMasterIdentificationModule } from "./gtMasterIdentification/gtMasterI
         UIRouterModule.forChild({
             states: [gtMasterState]
         }),
+        TipInfoDrilldownModule,
         GtMasterGridViewModule,
         GtMasterIdentificationModule,
     ],
