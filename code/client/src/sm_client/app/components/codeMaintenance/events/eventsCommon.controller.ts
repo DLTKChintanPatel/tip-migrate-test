@@ -50,7 +50,7 @@ export class EventsCommonController extends BaseComponentController {
         return this.tipSharedService.messageDialogBoxAngularService.show(this.getVariMessage(msg), this.enums.MESSAGE_DIALOG_BOX.OK);
     }
 
-    triggerSave() {
+    triggerSave() : void {
         if (!this.tipSharedService.stateInfoService.getCurrentState().includes('uiconfig')) {
             this.domain.dispatchEvent('SAVE_DATA');
         } else {
@@ -62,7 +62,7 @@ export class EventsCommonController extends BaseComponentController {
         }
     }
 
-    saveData(record) {
+    saveData(record) : Promise<boolean|void> {
         let params : EventUpdateRequestDTO = {
             "isNew":        this.domain.newRecord,
             "event":        record,

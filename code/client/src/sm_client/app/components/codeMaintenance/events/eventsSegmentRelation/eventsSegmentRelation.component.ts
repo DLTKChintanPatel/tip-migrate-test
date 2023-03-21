@@ -24,7 +24,7 @@ import {DOMAIN_EVENT_TYPES} from "../../../common/enums-angular";
     selector: 'events-segment-relation',
     templateUrl: './eventsSegmentRelation.html'
 })
-export class EventsSegmentRelation extends EventsCommonController implements OnInit, OnDestroy, AfterViewInit {
+export class EventsSegmentRelationComponent extends EventsCommonController implements OnInit, OnDestroy, AfterViewInit {
     domain: EventsDomain;
     eventsSegmentRelationService: EventsSegmentRelationService;
 
@@ -141,15 +141,15 @@ export class EventsSegmentRelation extends EventsCommonController implements OnI
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.editing = {
-            "mode": 'cell'
+            "mode": 'cell',
+            "allowUpdating": !this.isFieldReadOnly()
         };
         gridConfig.height = 500;
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
             $log.info('onContentReady', e);
             superOnContentReady(e);
-            let dataGrid = this.segmentRelationDataGrid.getGridInstance();
-            let keys = dataGrid.getSelectedRowKeys();
+            let keys = e.component.getSelectedRowKeys();
             if (keys.length == 0) {
                 e.component.selectRowsByIndexes([0]);
             }
@@ -197,8 +197,8 @@ export class EventsSegmentRelation extends EventsCommonController implements OnI
                 e.component.selectRowsByIndexes( [0] );
             }
         };
-        gridConfig.stateStoring = this.segRelationGridHelper.initGridStateStoring(this.getPartRelationGridSetting());
-        gridConfig.toolbar = this.segRelationGridHelper.getToolBarConfig(gridConfig.columns);
+        gridConfig.stateStoring = this.partRelationGridHelper.initGridStateStoring(this.getPartRelationGridSetting());
+        gridConfig.toolbar = this.partRelationGridHelper.getToolBarConfig(gridConfig.columns);
         return gridConfig;
     }
 
@@ -238,6 +238,7 @@ export class EventsSegmentRelation extends EventsCommonController implements OnI
     manageScreenAccess(): void {
         this.isScreenReadOnly = false;
         this.domain.saveDataDisable = !this.isDataModified;
+        this.domain.recordEdited = !this.domain.saveDataDisable;
         if ( this.domain.accessType != "E" || (this.eventRecord && (this.eventRecord.businessUnit != this.userData.businessUnit || this.eventRecord.RStatus != "A"))) {
             this.isScreenReadOnly = true;
             this.domain.deleteDisable = true;
@@ -281,7 +282,7 @@ export class EventsSegmentRelation extends EventsCommonController implements OnI
     }
 
     openEventSegmentRelPartsModal (rowIndex) : void {
-        let dataGrid = this.partRelationDataGrid.getGridInstance();
+        let dataGrid = this.segmentRelationDataGrid.getGridInstance();
         if (dataGrid) {
             let row = dataGrid.getVisibleRows()[rowIndex];
             if (row) {
@@ -301,7 +302,7 @@ export class EventsSegmentRelation extends EventsCommonController implements OnI
         }
     }
 
-    getEventSegmentRelListGridColumns(lang: Map<string, string>) {
+    getEventSegmentRelListGridColumns(lang: Map<string, string>) : Array<TipGridColumn> {
         let columns : Array<TipGridColumn> = [
             {
                 "alignment":    'center',
@@ -358,8 +359,13 @@ export class EventsSegmentRelation extends EventsCommonController implements OnI
                 "alignment":          'center',
                 "dataField":          'appliesToEvent',
                 "dataType":           'boolean',
+                "allowEditing":       true,
                 "calculateCellValue": (data) => {
-                    return (data.appliesToEvent == 'T' || data.appliesToEvent == true);
+                    return (data.appliesToEvent == 'T' || data.appliesToEvent == true) ? true : false;
+                },
+                "setCellValue": function (rowData, value) {
+                    let newValue = (value == true ? 'T' : 'F');
+                    this.defaultSetCellValue(rowData, newValue);
                 },
                 "caption": lang['APPLIES_TO_EVENT']
             },
@@ -388,7 +394,7 @@ export class EventsSegmentRelation extends EventsCommonController implements OnI
         return columns;
     }
 
-    getEventSegmentRelPartsListGridColumns(lang: Map<string, string>) {
+    getEventSegmentRelPartsListGridColumns(lang: Map<string, string>) : Array<TipGridColumn> {
         let columns : Array<TipGridColumn> = [
             {
                 "alignment": 'center',

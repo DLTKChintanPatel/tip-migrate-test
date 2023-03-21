@@ -8,16 +8,16 @@ import {UIRouter} from '@uirouter/angular';
 import { EventsQueryService } from './eventsQuery.service';
 import {EventsDomain} from '../events.domain';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
-import {CODE_MAINTENANCE_TABS, MESSAGE_DIALOG_BOX} from '../../../../components/common/enums-angular';
-import BaseComponentController from '../../../baseComponent.controller';
+import {CODE_MAINTENANCE_TABS} from '../../../common/enums-angular';
 import { GenericCodeMaintenanceQueryComponent } from '../../genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQuery.component';
 import {EventsCommonController} from "../eventsCommon.controller";
+import {EventListRequestDTO} from "../../../../common/dataservice/dto/eventListRequestDTO.model";
 
 @Component({
     selector: 'events-query',
     templateUrl: './eventsQuery.html'
 })
-export class EventsQuery extends EventsCommonController implements OnInit, OnDestroy {
+export class EventsQueryComponent extends EventsCommonController implements OnInit, OnDestroy {
     eventsQueryService: EventsQueryService;
     dataService: DataService;
     vari: any[];
@@ -48,8 +48,8 @@ export class EventsQuery extends EventsCommonController implements OnInit, OnDes
         super.onDestroy();
     }
 
-    queryData(){
-        let params = {
+    queryData() : void {
+        let params : EventListRequestDTO = {
             "eventType":    this.domain.queryData.eventType,
             "description":  this.domain.queryData.description,
             "rStatus":      this.domain.queryData.active == true ? "A" : "I",

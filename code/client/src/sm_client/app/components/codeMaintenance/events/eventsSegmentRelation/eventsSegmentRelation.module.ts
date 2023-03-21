@@ -3,11 +3,13 @@ import {FormsModule} from "@angular/forms";
 import {UIRouterModule} from "@uirouter/angular";
 import {GridModule} from "../../../tipBasicComponents/grid/grid.module";
 import {eventsSegmentRelationState} from "./eventsSegmentRelation.state";
-import {EventsSegmentRelation} from "./eventsSegmentRelation.component";
+import {EventsSegmentRelationComponent} from "./eventsSegmentRelation.component";
+import {CommonModule} from "@angular/common";
 
 @NgModule({
     imports: [
         FormsModule,
+        CommonModule,
         UIRouterModule.forChild({
             states: [
                 eventsSegmentRelationState
@@ -15,7 +17,7 @@ import {EventsSegmentRelation} from "./eventsSegmentRelation.component";
         }),
         GridModule,
     ],
-    declarations: [EventsSegmentRelation]
+    declarations: [EventsSegmentRelationComponent]
 })
 class EventsSegmentRelationModule {
 }

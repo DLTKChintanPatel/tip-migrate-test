@@ -4,7 +4,7 @@ import {CommonModule} from "@angular/common";
 import {UIRouterModule} from "@uirouter/angular";
 import {GridModule} from "../../../tipBasicComponents/grid/grid.module";
 import {eventsPartNumberRelationState} from "./eventsPartNumberRelation.state";
-import {EventsPartNumberRelation} from "./eventsPartNumberRelation.component";
+import {EventsPartNumberRelationComponent} from "./eventsPartNumberRelation.component";
 import {TipAttributeDirectivesModule} from "../../../../common/tipAttributeDirectives/tipAttributeDirectives.module";
 import {PartNumberFindFormModule} from "../../../common/findFormAngular/partNumberFindForm/partNumberFindForm.module";
 
@@ -21,7 +21,7 @@ import {PartNumberFindFormModule} from "../../../common/findFormAngular/partNumb
         TipAttributeDirectivesModule,
         PartNumberFindFormModule,
     ],
-    declarations: [EventsPartNumberRelation]
+    declarations: [EventsPartNumberRelationComponent]
 })
 class EventsPartNumberRelationModule {
 }

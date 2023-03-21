@@ -1,9 +1,9 @@
 import {Ng2StateDeclaration} from "@uirouter/angular";
-import {Events} from './events.component';
+import {EventsComponent} from './events.component';
 
 export const eventsState: Ng2StateDeclaration = {
     name: "app.codemaintenance.events",
     url: "/events",
-    component: Events,
+    component: EventsComponent,
     abstract: true
 };

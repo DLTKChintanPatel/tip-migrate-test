@@ -37,7 +37,7 @@ export class EventsPartNumberRelationService {
         );
     }
 
-    getListGridColumns(lang: Map<string, string>) {
+    getListGridColumns(lang: Map<string, string>) : Array<TipGridColumn> {
         let columns : Array<TipGridColumn> = [
             {
                 "alignment": 'center',

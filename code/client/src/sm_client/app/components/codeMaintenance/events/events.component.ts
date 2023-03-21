@@ -20,7 +20,7 @@ import {EventsCommonController} from "./eventsCommon.controller";
     selector: 'events',
     templateUrl: './events.html'
 })
-export class Events extends EventsCommonController implements OnInit, OnDestroy{
+export class EventsComponent extends EventsCommonController implements OnInit, OnDestroy{
     eventsService: EventsService;
     dataService: DataService;
     vari: any[];
@@ -56,7 +56,7 @@ export class Events extends EventsCommonController implements OnInit, OnDestroy{
         super.onDestroy();
     }
 
-    reactivateSelectedRecord() {
+    reactivateSelectedRecord() : void {
         let warningMessage = this.vari[0].REACTIVATE_CONFIRMATION_MESSAGE;
         warningMessage = warningMessage.replace("%1%", this.vari[0].EVENTS);
         this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.YESNO)
@@ -67,17 +67,11 @@ export class Events extends EventsCommonController implements OnInit, OnDestroy{
             });
     }
 
-    deleteSelectedRecord() {
-        this.messageDialogBoxService.show(this.vari[0].DELETE_RECORD_CONFIRM, MESSAGE_DIALOG_BOX.YESNO)
-            .then(response => {
-                if (response == MESSAGE_DIALOG_BOX.YES) {
-                    this.deleteOrReactivateSelectedRecord(false);
-                }
-            });
+    deleteSelectedRecord() : void {
+        this.deleteOrReactivateSelectedRecord(false);
     }
 
-
-    deleteOrReactivateSelectedRecord(isReactivating: boolean) {
+    deleteOrReactivateSelectedRecord(isReactivating: boolean) : void {
         let params : EventUpdateRequestDTO = {
             "isNew":        false,
             "event":        this.domain.currentSelectedRecord,

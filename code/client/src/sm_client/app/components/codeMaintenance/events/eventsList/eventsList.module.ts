@@ -2,7 +2,7 @@ import { NgModule } from "@angular/core";
 import { UIRouterModule } from "@uirouter/angular";
 
 import { eventsListState } from './eventsList.state';
-import { EventsList } from './eventsList.component';
+import { EventsListComponent } from './eventsList.component';
 import { GenericCodeMaintenanceListModule } from "../../genericCodeMaintenance/genericCodeMaintenanceList/genericCodeMaintenanceList.module";
 
 @NgModule({
@@ -14,7 +14,7 @@ import { GenericCodeMaintenanceListModule } from "../../genericCodeMaintenance/g
             ]
         }),
     ],
-    declarations: [EventsList]
+    declarations: [EventsListComponent]
 })
 class EventsListModule { }
 

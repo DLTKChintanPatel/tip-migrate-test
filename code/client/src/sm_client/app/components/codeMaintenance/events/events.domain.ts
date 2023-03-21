@@ -4,7 +4,6 @@
 import { Injectable } from '@angular/core';
 import { GridComponent } from '../../tipBasicComponents/grid/grid.component';
 import { EventQueueService } from '../../../appEvent/event.queue.service';
-import { GenericCodeMaintenanceUtils } from '../genericCodeMaintenance/genericCodeMaintenance.utils';
 import { DomainEventTypes, TabInfo } from '../genericCodeMaintenance/genericCodeMaintenance.types';
 import { CodeMaintenanceDomainInterface } from '../../../interfaces/codeMaintenanceDomain.interface';
 import {SnEvent} from "../../../common/dataservice/domain/snEvent.model";
@@ -23,7 +22,7 @@ export class EventsDomain extends EventQueueService<EventsDomainEventTypes, any>
     currentSelectedRecord: SnEvent;
     originalGridData: (SnEvent) [];
     newRecord: boolean;
-    queryData: { active: boolean; usingChildren: boolean;eventType: string; description: string;}; //Add properties, or create a separate type for queryData
+    queryData: { active: boolean; usingChildren: boolean;eventType: string; description: string;};
     businessUnit: string;
     dataGrid: GridComponent;
     gridSettings: any;
@@ -41,10 +40,7 @@ export class EventsDomain extends EventQueueService<EventsDomainEventTypes, any>
         super();
         this.buIndependent = true;
         this.menuAccessKey = 'SNfrmSnEvents214';
-
-        // Returns tab list of 3 tabs - Query, List, Form View - Check method info
-        // In case your tabs are different add to the default list or prepare your own list.
-        this.tabInfoList = GenericCodeMaintenanceUtils.getDefaultTabInfoList("app.codemaintenance.events", "EVENTS");
+        this.tabInfoList = this.getCustomTabInfoList();
         this.clear();
     }
 
@@ -54,6 +50,41 @@ export class EventsDomain extends EventQueueService<EventsDomainEventTypes, any>
 
     shouldClear(userData: any): boolean {
         return !this.isBuIndependent() && (!userData || !this.businessUnit || this.businessUnit !== userData.businessUnit);
+    }
+
+    getCustomTabInfoList() {
+        return [
+            {
+                "name": "query",
+                "url": "app.codemaintenance.events.eventsquery",
+                "title": "QUERY"
+            },
+            {
+                "name": "list",
+                "url": "app.codemaintenance.events.eventslist",
+                "title": "LIST"
+            },
+            {
+                "name": "formView",
+                "url": "app.codemaintenance.events.eventsformview",
+                "title": "EVENTS"
+            },
+            {
+                "name": "partNumberRelation",
+                "url": "app.codemaintenance.events.eventspartnumberrelation",
+                "title": "PART_NUMBER_RELATION"
+            },
+            {
+                "name": "segmentRelation",
+                "url": "app.codemaintenance.events.eventssegmentrelation",
+                "title": "SEGMENT_RELATION"
+            },
+            {
+                "name": "eventsUiConfig",
+                "url": "app.codemaintenance.events.eventsuiconfig",
+                "title": "UI_CONFIG"
+            }
+        ]
     }
 
     clear () {
@@ -68,8 +99,6 @@ export class EventsDomain extends EventQueueService<EventsDomainEventTypes, any>
         this.originalGridData = [];
         this.currentGridResults = [];
         this.currentSelectedRecord = null;
-        // this.activeQuery = true;
-        //this.queryData = {};
         this.saveDataDisable = true;
         this.originalGridData = [];
         this.currentGridResults = [];

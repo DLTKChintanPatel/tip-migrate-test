@@ -24,7 +24,7 @@ import {dateToFrmtDateDetailedWithoutAmPm} from 'src/sm_client/app/utils/dateUti
     selector: 'events-form-view',
     templateUrl: './eventsFormView.html'
 })
-export class EventsFormView extends EventsCommonController implements OnInit, OnDestroy, AfterViewInit {
+export class EventsFormViewComponent extends EventsCommonController implements OnInit, OnDestroy, AfterViewInit {
     eventsFormViewService: EventsFormViewService;
     domain: EventsDomain;
     messageDialogBoxService: MessageDialogBoxAngularService;
@@ -199,11 +199,6 @@ export class EventsFormView extends EventsCommonController implements OnInit, On
                 }
                 this.firstLoad = true;
             }
-            // let dataGrid = this.dataGrid.getGridInstance();
-            // let keys = dataGrid.getSelectedRowKeys();
-            // if (keys.length == 0) {
-            //     e.component.selectRowsByIndexes([0]);
-            // }
         };
         gridConfig.stateStoring = this.gridHelper.initGridStateStoring(this.getAuditGridSettings());
         gridConfig.toolbar = this.gridHelper.getToolBarConfig(gridConfig.columns);

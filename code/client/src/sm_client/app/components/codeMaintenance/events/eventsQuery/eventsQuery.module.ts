@@ -1,7 +1,7 @@
 import { NgModule } from "@angular/core";
 import { UIRouterModule } from "@uirouter/angular";
 import { eventsQueryState } from './eventsQuery.state';
-import { EventsQuery } from './eventsQuery.component';
+import {EventsQueryComponent} from './eventsQuery.component';
 import { TipAttributeDirectivesModule } from '../../../../common/tipAttributeDirectives/tipAttributeDirectives.module';
 import { FormsModule } from "@angular/forms";
 import { CommonModule } from '@angular/common';
@@ -21,7 +21,7 @@ import { GenericCodeMaintenanceQueryButtonRowModule } from "../../genericCodeMai
             ]
         }),
     ],
-    declarations: [EventsQuery]
+    declarations: [EventsQueryComponent]
 })
 class EventsQueryModule { }
 

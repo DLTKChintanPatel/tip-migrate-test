@@ -2,7 +2,7 @@ import { FormsModule } from '@angular/forms';
 import { NgModule } from "@angular/core";
 import { UIRouterModule } from "@uirouter/angular";
 import { eventsFormViewState } from './eventsFormView.state';
-import { EventsFormView } from './eventsFormView.component';
+import { EventsFormViewComponent } from './eventsFormView.component';
 import { TipAttributeDirectivesModule } from '../../../../common/tipAttributeDirectives/tipAttributeDirectives.module';
 import { GenericCodeMaintenanceFormViewModule } from "../../genericCodeMaintenance/genericCodeMaintenanceFormView/genericCodeMaintenanceFormView.module";
 import {GridModule} from "../../../tipBasicComponents/grid/grid.module";
@@ -19,7 +19,7 @@ import {GridModule} from "../../../tipBasicComponents/grid/grid.module";
         }),
         GridModule,
     ],
-    declarations: [EventsFormView]
+    declarations: [EventsFormViewComponent]
 })
 class EventsFormViewModule { }
 

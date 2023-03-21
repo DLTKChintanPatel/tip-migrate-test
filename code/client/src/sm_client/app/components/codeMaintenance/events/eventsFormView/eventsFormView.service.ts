@@ -26,8 +26,7 @@ export class EventsFormViewService {
         );
     }
 
-    getAuditListGridColumns(lang: Map<string, string>) {
-        // Add grid columns here
+    getAuditListGridColumns(lang: Map<string, string>) : Array<TipGridColumn> {
         let columns : Array<TipGridColumn> = [
             {
                 "alignment": 'center',

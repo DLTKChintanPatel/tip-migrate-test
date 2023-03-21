@@ -22,12 +22,13 @@ import {GetIntervalControlRequestDTO} from "../../../../common/dataservice/dto/g
 import {
     GetEventPartNumberRelListRequestDTO
 } from "../../../../common/dataservice/dto/getEventPartNumberRelListRequestDTO.model";
+import {firstValueFrom} from "../../../../utils/observableUtils";
 
 @Component({
     selector: 'events-part-number-relation',
     templateUrl: './eventsPartNumberRelation.html'
 })
-export class EventsPartNumberRelation extends EventsCommonController implements OnInit, OnDestroy, AfterViewInit {
+export class EventsPartNumberRelationComponent extends EventsCommonController implements OnInit, OnDestroy, AfterViewInit {
     domain: EventsDomain;
     eventsPartNumberRelationService: EventsPartNumberRelationService;
 
@@ -138,7 +139,7 @@ export class EventsPartNumberRelation extends EventsCommonController implements 
         }, 0);
     }
 
-    partNumberFindFormGridClickOK (rows) {
+    partNumberFindFormGridClickOK (rows) : void {
         if (rows && rows.length > 0) {
             rows = rows.filter(row => this.allEventPartNumberRelList.findIndex(row1 => row1.partNumber == row.partNumber && row1.origBusinessUnit == row.businessUnit) == -1);
             let promises = rows.map(row => {
@@ -146,7 +147,7 @@ export class EventsPartNumberRelation extends EventsCommonController implements 
                     "businessUnit": row.businessUnit,
                     "partNumber":   row.partNumber
                 };
-                return this.eventsPartNumberRelationService.getIntervalControl(params).subscribe(data => {
+                return firstValueFrom(this.eventsPartNumberRelationService.getIntervalControl(params)).then(data => {
                     let eventPartNumberRel = {
                         "eventType":        this.eventRecord.eventType,
                         "businessUnit":     this.userData.businessUnit,
@@ -190,7 +191,7 @@ export class EventsPartNumberRelation extends EventsCommonController implements 
         }
     }
 
-    deleteClick () {
+    deleteClick () : void {
         this.messageDialogBoxService.show(this.getVariMessage('CONFIRM_DELETE_RELATION_RECORD'), this.enums.MESSAGE_DIALOG_BOX.YESNO).then(choice => {
             if (choice == this.enums.MESSAGE_DIALOG_BOX.YES) {
                 this.deleteRecord(false);
@@ -198,7 +199,7 @@ export class EventsPartNumberRelation extends EventsCommonController implements 
         });
     }
 
-    reactivateClick () {
+    reactivateClick () : void {
         this.messageDialogBoxService.show(this.getVariMessage('CONFIRM_REACTIVATE_RELATION_RECORD'), this.enums.MESSAGE_DIALOG_BOX.YESNO).then(choice => {
             if (choice == this.enums.MESSAGE_DIALOG_BOX.YES) {
                 this.deleteRecord(true);
@@ -277,7 +278,8 @@ export class EventsPartNumberRelation extends EventsCommonController implements 
     manageScreenAccess(): void {
         this.isScreenReadOnly = false;
         this.domain.saveDataDisable = !this.isDataModified;
-        if ( this.domain.accessType != "E" || (this.eventRecord && (this.eventRecord.businessUnit != this.userData.businessUnit || this.eventRecord.RStatus != "A"))) {
+        this.domain.recordEdited = !this.domain.saveDataDisable;
+        if ( this.isFieldReadOnly() ) {
             this.isScreenReadOnly = true;
             this.domain.deleteDisable = true;
             if (this.domain.accessType != "E") {
@@ -295,7 +297,7 @@ export class EventsPartNumberRelation extends EventsCommonController implements 
         }
     }
 
-    saveEventPartNumberRel () {
+    saveEventPartNumberRel () : void {
         this.saveData(this.domain.currentSelectedRecord).then(success => {
             if (success) {
                 this.eventRecord = this.domain.currentSelectedRecord;

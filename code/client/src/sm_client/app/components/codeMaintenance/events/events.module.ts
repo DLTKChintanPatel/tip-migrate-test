@@ -5,7 +5,7 @@ import { UIRouterModule } from "@uirouter/angular";
 import { EventsQueryModule } from './eventsQuery/eventsQuery.module';
 import { EventsListModule } from './eventsList/eventsList.module';
 import { EventsFormViewModule } from './eventsFormView/eventsFormView.module';
-import { Events }  from './events.component';
+import { EventsComponent }  from './events.component';
 import { eventsState } from './events.state';
 import { GenericCodeMaintenanceModule } from "../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.module";
 import { GenericCodeMaintenanceHeaderButtonRowModule } from "../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceHeaderButtonRow/genericCodeMaintenanceHeaderButtonRow.module";
@@ -31,7 +31,7 @@ import {EventsUiConfigModule} from "./eventsUiConfig/eventsUiConfig.module";
         GenericCodeMaintenanceHeaderButtonRowModule,
         GenericCodeMaintenanceTabsModule
     ],
-    declarations: [ Events ],
+    declarations: [ EventsComponent ],
     entryComponents: []
 })
 class EventsModule { }
