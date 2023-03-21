@@ -735,7 +735,7 @@ export class SupplierMasterCommonController extends BaseComponentController {
             .then(() => this.doFocus());
     }
 
-    showMessageBox(message: string, option: any) {
+    showMessageBox(message: string, option: string): Promise<string> {
         return this.messageDialogBoxService.show(this.getVariMessage(message), option);
     }
 
