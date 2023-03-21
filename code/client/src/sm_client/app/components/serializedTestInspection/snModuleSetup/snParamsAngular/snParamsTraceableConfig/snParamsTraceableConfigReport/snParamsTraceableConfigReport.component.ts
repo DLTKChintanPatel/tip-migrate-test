@@ -2,69 +2,69 @@ import { AfterViewInit, Component, ViewChild } from '@angular/core';
 import $log from 'hlog';
 import { OnInit, OnDestroy } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { GtTypeDomain } from '../gtType.domain';
-import { GtTypeCommonController } from '../gtTypeCommon.controller';
-import { GtTypeHistoryService } from './gtTypeHistory.service';
+import { SnParamsDomain } from '../snParams.domain';
+import { SnParamsCommonController } from '../snParamsCommon.controller';
+import { SnParamsHistoryService } from './snParamsHistory.service';
 import { TipAttachmentBarComponent, TipAttachmentSettings } from '../../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
 import { GridComponent } from '../../../tipBasicComponents/grid/grid.component';
 import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent } from 'src/sm_client/app/utils/dxUtils/dxHtmlUtils';
 import { DxHtmlEditorComponent } from 'devextreme-angular';
 import { TipGridConfig } from '../../../tipBasicComponents/grid/grid.types';
-import { GtTypeHist } from 'src/sm_client/app/common/dataservice/domain/gtTypeHist.model';
+import { SnParamsHist } from 'src/sm_client/app/common/dataservice/domain/snParamsHist.model';
 import { GridHelper } from '../../../tipBasicComponents/grid/gridHelper.util';
-import { GtTypeService } from '../gtType.service';
+import { SnParamsService } from '../snParams.service';
 import { GRID_CONTAINERS_GENERIC_NAMES } from '../../../common/enums-angular';
 
 
 @Component({
-	selector: 'gt-type-history',
-    templateUrl: './gtTypeHistory.html'
+	selector: 'sn-params-history',
+    templateUrl: './snParamsHistory.html'
   })
-export class GtTypeHistory extends GtTypeCommonController implements OnInit, OnDestroy, AfterViewInit {
-	gtTypeHistoryListGridContainer: string;
-	gtTypeHistoryListGenericName: string;
-	gtTypeHistoryList: GtTypeHist[];
-	gtTypeHistoryListGridConfig: TipGridConfig<GtTypeHist>;
+export class SnParamsHistory extends SnParamsCommonController implements OnInit, OnDestroy, AfterViewInit {
+	snParamsHistoryListGridContainer: string;
+	snParamsHistoryListGenericName: string;
+	snParamsHistoryList: SnParamsHist[];
+	snParamsHistoryListGridConfig: TipGridConfig<SnParamsHist>;
 	commentAttachmentSetting: TipAttachmentSettings;
 	commentsForType: string;
     certificationReportForType: string;
 	gridHelper: GridHelper;
-	@ViewChild("gtTypeHistoryGrid") dataGrid: GridComponent;
-	@ViewChild("gtTypeHistoryAttachment") gtTypeHistoryAttachmentComponent: TipAttachmentBarComponent;
+	@ViewChild("snParamsHistoryGrid") dataGrid: GridComponent;
+	@ViewChild("snParamsHistoryAttachment") snParamsHistoryAttachmentComponent: TipAttachmentBarComponent;
     @ViewChild("commentsTextContainer") commentsHtmlEditorComponent: DxHtmlEditorComponent;
     @ViewChild("certificationReportTextContainer") ertificationReportHtmlEditorComponent: DxHtmlEditorComponent;
 
 
-    constructor(domain: GtTypeDomain, public tipSharedService: TipSharedService, 
-        private gtTypeHistoryService: GtTypeHistoryService, gtTypeService: GtTypeService) {
-		super("gtTypeHistory", domain, tipSharedService, gtTypeService);
+    constructor(domain: SnParamsDomain, public tipSharedService: TipSharedService, 
+        private snParamsHistoryService: SnParamsHistoryService, snParamsService: SnParamsService) {
+		super("snParamsHistory", domain, tipSharedService, snParamsService);
         this.certificationReportForType = "";
     }
 	ngOnInit(): void {
 		super.onInit();
-		this.gtTypeHistoryListGridContainer = GRID_CONTAINERS_GENERIC_NAMES.GT_TYPE_HISTORY_LIST_GRID_CONTAINER;
-        this.gtTypeHistoryListGenericName = GRID_CONTAINERS_GENERIC_NAMES.GT_TYPE_HISTORY_LIST_GRID_GENERIC_NAME;
+		this.snParamsHistoryListGridContainer = GRID_CONTAINERS_GENERIC_NAMES.SN_PARAMS_HISTORY_LIST_GRID_CONTAINER;
+        this.snParamsHistoryListGenericName = GRID_CONTAINERS_GENERIC_NAMES.SN_PARAMS_HISTORY_LIST_GRID_GENERIC_NAME;
 
-        this.gtTypeHistoryList = [];
+        this.snParamsHistoryList = [];
 		this.subscribeToEventQueueService(this.domain, "LANGUAGE_READY", () => {
             this.vari = this.dataService.returnLanguage();
-			this.gtTypeHistoryListGridConfig = this.getHistoryGridConfig();
+			this.snParamsHistoryListGridConfig = this.getHistoryGridConfig();
         });
 		this.subscribeToEventQueueService(this.domain, "RECORD_CHANGED", () => {
-			this.loadGtTypeHistory();
+			this.loadSnParamsHistory();
         });
 		this.subscribeToEventQueueService(this.domain, "CANCEL_DATA", () => {
-            this.loadGtTypeHistory();
+            this.loadSnParamsHistory();
         });
 		this.subscribeToEventQueueService(this.domain, "SAVE_DATA", () => {
-            this.loadGtTypeHistory();
+            this.loadSnParamsHistory();
         });
-        this.loadGtTypeHistory();
+        this.loadSnParamsHistory();
 	}
     
 	ngAfterViewInit(): void {
-        this.gridHelper = new GridHelper(this.dataService, this.gtTypeHistoryListGridContainer, this.gtTypeHistoryListGenericName, this.dataGrid.getGridInstance());
-        this.gtTypeHistoryListGridConfig = this.getHistoryGridConfig();
+        this.gridHelper = new GridHelper(this.dataService, this.snParamsHistoryListGridContainer, this.snParamsHistoryListGenericName, this.dataGrid.getGridInstance());
+        this.snParamsHistoryListGridConfig = this.getHistoryGridConfig();
 		this.setEditorConfig();
 		this.initAttachmentBars();
 	}
@@ -73,18 +73,18 @@ export class GtTypeHistory extends GtTypeCommonController implements OnInit, OnD
 		super.onDestroy();
 	}
 
-    loadGtTypeHistory(): void {
-        if (this.domain.gtType && this.domain.gtType.businessUnit && this.domain.gtType.gtype) {
+    loadSnParamsHistory(): void {
+        if (this.domain.snParams && this.domain.snParams.businessUnit && this.domain.snParams.gtype) {
             let params = {
-                "businessUnit": this.domain.gtType.businessUnit,
-                "gtype":        this.domain.gtType.gtype,
+                "businessUnit": this.domain.snParams.businessUnit,
+                "gtype":        this.domain.snParams.gtype,
             };
-            this.gtTypeHistoryService.gtTypeHistoryList(params).subscribe(data => {
+            this.snParamsHistoryService.snParamsHistoryList(params).subscribe(data => {
                 if (data.message) {
                     this.warningMessage = this.getVariMessage(data.message);
                     this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
-                    this.gtTypeHistoryList = data.gtTypeHistList ? data.gtTypeHistList : [];
+                    this.snParamsHistoryList = data.snParamsHistList ? data.snParamsHistList : [];
                 }
             });
         }
@@ -106,9 +106,9 @@ export class GtTypeHistory extends GtTypeCommonController implements OnInit, OnD
         this.setupAttachBars(this.commentAttachmentSetting);
     }
 
-    getHistoryGridConfig(): TipGridConfig<GtTypeHist> {
-        let gridConfig = GridComponent.getGridDefaultConfig(this.gtTypeHistoryListGridContainer); //Load default config from Grid Component
-        gridConfig.columns = this.gtTypeHistoryService.getGTTypeHistoryListGridColumns(this.vari[0]);
+    getHistoryGridConfig(): TipGridConfig<SnParamsHist> {
+        let gridConfig = GridComponent.getGridDefaultConfig(this.snParamsHistoryListGridContainer); //Load default config from Grid Component
+        gridConfig.columns = this.snParamsHistoryService.getSnParamsHistoryListGridColumns(this.vari[0]);
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.height = 500;
@@ -117,8 +117,8 @@ export class GtTypeHistory extends GtTypeCommonController implements OnInit, OnD
 		};
         gridConfig.onContentReady = (e) => {
             $log.info('onContentReady', e);
-            if (this.gtTypeHistoryList.length > 0) {
-                this.loadHistoryData(this.gtTypeHistoryList[0]);
+            if (this.snParamsHistoryList.length > 0) {
+                this.loadHistoryData(this.snParamsHistoryList[0]);
                 let keys = e.component.getSelectedRowKeys();
                 if (keys.length == 0) {
                     e.component.selectRowsByIndexes([0]);
@@ -137,7 +137,7 @@ export class GtTypeHistory extends GtTypeCommonController implements OnInit, OnD
         return gridConfig;
     }
 
-    loadHistoryData(data: GtTypeHist): void {
+    loadHistoryData(data: SnParamsHist): void {
         if (data) {
             this.loadCommentData(data);
             this.loadCertReportCommentData(data);
@@ -145,7 +145,7 @@ export class GtTypeHistory extends GtTypeCommonController implements OnInit, OnD
         }
     }
 
-    loadCommentData(gridData: GtTypeHist): void {
+    loadCommentData(gridData: SnParamsHist): void {
         if (gridData && gridData.commentsMtsn > 0) {
             let memoRequestDto = {
                 "moduleType":   "GT",
@@ -154,7 +154,7 @@ export class GtTypeHistory extends GtTypeCommonController implements OnInit, OnD
                 "businessUnit": gridData.businessUnit
             };
             if (memoRequestDto.mtsn != null && memoRequestDto.mtsn != 0) {
-                this.gtTypeHistoryService.getMemo(memoRequestDto)
+                this.snParamsHistoryService.getMemo(memoRequestDto)
                     .subscribe(data => {
                         $("#commentsText").html(data.memoHtml);
                         this.commentsForType = data.memoHtml;
@@ -167,7 +167,7 @@ export class GtTypeHistory extends GtTypeCommonController implements OnInit, OnD
         }
     }
 
-    loadCertReportCommentData(gridData: GtTypeHist): void {
+    loadCertReportCommentData(gridData: SnParamsHist): void {
         if (gridData && gridData.certReportMtsn > 0) {
             let memoRequestDto = {
                 "moduleType":   "GT",
@@ -176,7 +176,7 @@ export class GtTypeHistory extends GtTypeCommonController implements OnInit, OnD
                 "businessUnit": gridData.businessUnit
             };
             if ( memoRequestDto.mtsn != null && memoRequestDto.mtsn != 0 ) {
-                this.gtTypeHistoryService.getMemo( memoRequestDto )
+                this.snParamsHistoryService.getMemo( memoRequestDto )
                     .subscribe( data => {
                         this.certificationReportForType = data.memoHtml;
                     } );

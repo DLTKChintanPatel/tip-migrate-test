@@ -1,8 +1,8 @@
 import { Ng2StateDeclaration } from "@uirouter/angular";
-import { GtTypeValidation } from "./gtTypeValidation.component";
+import { SnParamsValidation } from "./snParamsValidation.component";
 
-export const gtTypeValidationState: Ng2StateDeclaration = { 
-    name: "app.gttype.gttypevalidation",
-    url: "/gttypevalidation",
-    component: GtTypeValidation,
+export const snParamsValidationState: Ng2StateDeclaration = { 
+    name: "app.snparams.snparamsvalidation",
+    url: "/snparamsvalidation",
+    component: SnParamsValidation,
 };

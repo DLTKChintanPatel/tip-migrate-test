@@ -4,8 +4,8 @@ import { LocalizationService } from "src/sm_client/app/common/localizationServic
 import { RelationTabDomainInterface } from "src/sm_client/app/interfaces/relationTabInterfaces/relationTabDomain.interface";
 import { TipAttachmentBarComponent } from "../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
 import lodash from 'lodash';
-import { GtTypeExt } from "src/sm_client/app/common/dataservice/domain/gtTypeExt.model";
-import { GtType } from "src/sm_client/app/common/dataservice/domain/gtType.model";
+import { SnParamsExt } from "src/sm_client/app/common/dataservice/domain/snParamsExt.model";
+import { SnParams } from "src/sm_client/app/common/dataservice/domain/snParams.model";
 import { dateToFrmtDateYyyyMmDd } from "src/sm_client/app/utils/dateUtils";
 
 export type NcTypeDomainEventTypes = 
@@ -15,7 +15,7 @@ export type NcTypeDomainEventTypes =
     'UI_CONFIG_LANGUAGE_CHANGED' |
     'SAVE_CONFIGURATION';
 
-export interface ExtendedGtType extends Omit<GtType, "revisionDate"> {
+export interface ExtendedSnParams extends Omit<SnParams, "revisionDate"> {
     revisionDate?: string|Date;
     requireCompleteCmRecord?: string;
     isAttachmentModified?: string;
@@ -23,13 +23,13 @@ export interface ExtendedGtType extends Omit<GtType, "revisionDate"> {
     commentsText?: string;
     certReportTextEdited?: boolean;
     certReportText?: string;
-    gtTypeExt?: GtTypeExt
+    snParamsExt?: SnParamsExt
 }
 
 @Injectable({
     providedIn: 'root',
   })
-export class GtTypeDomain extends EventQueueService<NcTypeDomainEventTypes, any> implements DomainInterface, RelationTabDomainInterface {
+export class SnParamsDomain extends EventQueueService<NcTypeDomainEventTypes, any> implements DomainInterface, RelationTabDomainInterface {
     businessUnit: string;
     userData: any;
     screenIsViewOnly: boolean;
@@ -37,16 +37,16 @@ export class GtTypeDomain extends EventQueueService<NcTypeDomainEventTypes, any>
     deleteDisable: boolean;
     saveDataDisable: boolean;
     localizationService: LocalizationService;
-    gtType: ExtendedGtType;
-    editedGTType: ExtendedGtType;
+    snParams: ExtendedSnParams;
+    editedSnParams: ExtendedSnParams;
     edited: boolean;
-    originalGridData: ExtendedGtType[];
-    gtTypeListGridData: ExtendedGtType[];
+    originalGridData: ExtendedSnParams[];
+    snParamsListGridData: ExtendedSnParams[];
     validNotificationTemplate: boolean;
     allAttachmentBarComponent: TipAttachmentBarComponent[];
     saveDataWarningModalActive: boolean;
     relationDataEdited: boolean;
-    gtTypeOriginal: ExtendedGtType;
+    snParamsOriginal: ExtendedSnParams;
     currentRecordIndex: number;
     accessType: string;
     rptHeaderList: string[];
@@ -63,7 +63,7 @@ export class GtTypeDomain extends EventQueueService<NcTypeDomainEventTypes, any>
     }
 
     shouldClear(userData: any): boolean {
-        return (userData && this.gtType?.businessUnit !== userData.businessUnit)
+        return (userData && this.snParams?.businessUnit !== userData.businessUnit)
     }
 
     clear(): void {
@@ -71,12 +71,12 @@ export class GtTypeDomain extends EventQueueService<NcTypeDomainEventTypes, any>
         this.createNewDisable = false;
         this.deleteDisable = false;
         this.saveDataDisable = true;
-        this.gtType = {};
-        this.editedGTType = {};
+        this.snParams = {};
+        this.editedSnParams = {};
         this.edited = false;
         this.saveDataDisable = true;
         this.originalGridData = [];
-        this.gtTypeListGridData = [];
+        this.snParamsListGridData = [];
         this.validNotificationTemplate = true;
         this.allAttachmentBarComponent = [];
         this.saveDataWarningModalActive = false;
@@ -86,7 +86,7 @@ export class GtTypeDomain extends EventQueueService<NcTypeDomainEventTypes, any>
     
     /**Call on new DM Type creation */
     setDefaults(userData: any): void {
-        this.gtType = {
+        this.snParams = {
             "activateApp":                "T",
             "activateCls":                "T",
             "activateDis":                "F",
@@ -195,7 +195,7 @@ export class GtTypeDomain extends EventQueueService<NcTypeDomainEventTypes, any>
             "chkOutVCaldue":              "N",
             "chkOutVIfCalFail":           "T",
             "chkOutVPmdue":               "N",
-            "classKGTType":               "F",
+            "classKSnParams":               "F",
             "clearCalEscDue":             "F",
             "clearTransEscDue":           "F",
             "commentText":                "",
@@ -276,8 +276,8 @@ export class GtTypeDomain extends EventQueueService<NcTypeDomainEventTypes, any>
             "escOverdueWcl":              null,
             "escOverdueWd":               null,
             "escOverdueWpd":              null,
-            "excessiveDeliddingGTType":   "F",
-            "excessiveReworkGTType":      "F",
+            "excessiveDeliddingSnParams":   "F",
+            "excessiveReworkSnParams":      "F",
             "excludeManufacturerSn":      "T",
             "factryCdValidate":           "O",
             "failureChainValidate":       "O",
@@ -334,7 +334,7 @@ export class GtTypeDomain extends EventQueueService<NcTypeDomainEventTypes, any>
             "frcDsplyIdnPop":             "F",
             "frcDsplyPrePop":             "F",
             "gageValidate":               "O",
-            "gtTypePk":                   0,
+            "snParamsPk":                   0,
             "heatCodeValidate":           "O",
             "hidePropertyRecordTab":      "F",
             "historyDuration":            0,
@@ -455,7 +455,7 @@ export class GtTypeDomain extends EventQueueService<NcTypeDomainEventTypes, any>
             "snValidate":                 "O",
             "splitNcWithTaskPlan":        "P",
             "srCauseCodeUsedFromTab":     "D",
-            "srUseGTTypeStatus":          "WCL",
+            "srUseSnParamsStatus":          "WCL",
             "statusForTaskEmail":         "P",
             "statusRequired":             "T",
             "statusValidate":             "F",
@@ -539,7 +539,7 @@ export class GtTypeDomain extends EventQueueService<NcTypeDomainEventTypes, any>
             "workSupervisorValidate":     "O",
             "isNew":                      true,
             "dfltNumDysCkO":              10,
-            "gtTypeExt":                  {
+            "snParamsExt":                  {
                 'notiTempltWarnUser':   'Default CA Notification Template',
                 'notiTempltEscalation': 'Default CA Escalation Template',
                 'gtPrgNotifTemplt':     'Default GT Program Notification Template',
@@ -547,17 +547,17 @@ export class GtTypeDomain extends EventQueueService<NcTypeDomainEventTypes, any>
         };
     }
 
-    setGTType(gtType: ExtendedGtType): void {
-        this.gtType = gtType;
-        this.gtTypeOriginal = lodash.cloneDeep( gtType );
-        this.editedGTType = {};
+    setSnParams(snParams: ExtendedSnParams): void {
+        this.snParams = snParams;
+        this.snParamsOriginal = lodash.cloneDeep( snParams );
+        this.editedSnParams = {};
         this.edited = false;
         this.saveDataDisable = true;
     }
 
-    resetGTType() {
-        this.gtType = lodash.cloneDeep(this.gtTypeOriginal);
-        this.editedGTType = {};
+    resetSnParams() {
+        this.snParams = lodash.cloneDeep(this.snParamsOriginal);
+        this.editedSnParams = {};
         this.edited = false;
         this.saveDataDisable = true;
         this.createNewDisable = false;
@@ -565,39 +565,39 @@ export class GtTypeDomain extends EventQueueService<NcTypeDomainEventTypes, any>
     }
 
     //used to set message on save
-    setEditedGTType(param: string, value: any): void {
-        this.editedGTType[param] = value;
+    setEditedSnParams(param: string, value: any): void {
+        this.editedSnParams[param] = value;
         this.edited = true;
         this.saveDataDisable = false;
     }
 
-    setGTTypeAndEditedType(param: string, value: any): void {
-        this.gtType[param] = value;
-        this.setEditedGTType(param, value);
+    setSnParamsAndEditedType(param: string, value: any): void {
+        this.snParams[param] = value;
+        this.setEditedSnParams(param, value);
     }
 
-    getOriginalGridData(): ExtendedGtType[] {
+    getOriginalGridData(): ExtendedSnParams[] {
         return this.originalGridData;
     }
 
-    getCurrentGtTypeGridResults(): ExtendedGtType[] {
-        return this.gtTypeListGridData;
+    getCurrentSnParamsGridResults(): ExtendedSnParams[] {
+        return this.snParamsListGridData;
     }
 
-    getCurrentSelectedRecord(): ExtendedGtType {
-        return this.gtType;
+    getCurrentSelectedRecord(): ExtendedSnParams {
+        return this.snParams;
     }
 
     getCurrentRecordIndex(): number {
         return this.currentRecordIndex;
     }
 
-    setCurrentGridResults(gridResults: ExtendedGtType[]): void {
-        this.gtTypeListGridData = gridResults;
+    setCurrentGridResults(gridResults: ExtendedSnParams[]): void {
+        this.snParamsListGridData = gridResults;
     }
 
-    setCurrentSelectedRecord(record: ExtendedGtType): void {
-        this.gtType = record;
+    setCurrentSelectedRecord(record: ExtendedSnParams): void {
+        this.snParams = record;
     }
 
     setCurrentRecordIndex(index: number): void {

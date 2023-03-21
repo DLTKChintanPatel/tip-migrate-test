@@ -1,10 +1,10 @@
 import { Ng2StateDeclaration } from "@uirouter/angular";
-import { GtTypeList } from "./gtTypeList.component";
+import { SnParamsList } from "./snParamsList.component";
 
-export const gtTypeListState: Ng2StateDeclaration = { 
-    name: "app.gttype.gttypelist",
-    url: "/gttypelist",
-    component: GtTypeList,
+export const snParamsListState: Ng2StateDeclaration = { 
+    name: "app.snparams.snparamslist",
+    url: "/snparamslist",
+    component: SnParamsList,
     params: {
         accessType : null,  
     },

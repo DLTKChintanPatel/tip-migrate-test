@@ -1,38 +1,35 @@
 'use strict';
 import { Component, OnInit, OnDestroy } from "@angular/core";
-import { GtTypeCommonController } from "./gtTypeCommon.controller";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
-import { GtTypeDomain, ExtendedGtType } from "./gtType.domain";
-import { GtTypeService } from "./gtType.service";
-import { GRID_CONTAINERS_GENERIC_NAMES, MESSAGE_DIALOG_BOX } from "../../common/enums-angular";
+import { SnParamsDomain, ExtendedSnParams } from "./snParams.domain";
+import { SnParamsService } from "./snParams.service";
 import { dateToFrmtDate } from "src/sm_client/app/utils/dateUtils";
 import { getVariMessage } from "src/sm_client/app/utils/tipUtils";
-import { TipAttachmentBarComponent } from "../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
 import lodash from "lodash";
 import $log from 'hlog';
 import { LocalizationServiceType } from "src/sm_client/app/common/localizationServiceAngular/localizationService.type";
 import { LocalizationService } from "src/sm_client/app/common/localizationServiceAngular/localizationService";
-import { StateTransitionInfo } from "../../baseComponent.controller";
 import { GtToolFamilyRequestDTO } from "src/sm_client/app/common/dataservice/dto/gtToolFamilyRequestDTO.model";
-import { GtTypeRequestDTO } from "src/sm_client/app/common/dataservice/dto/gtTypeRequestDTO.model";
+import { SnParamsCommonController } from "./snParamsCommon.controller";
+import { GRID_CONTAINERS_GENERIC_NAMES } from "../../../common/enums-angular";
 
 @Component({
-	selector: 'gt-type',
-    templateUrl: './gtType.html'
+	selector: 'sn-params',
+    templateUrl: './snParams.html'
   })
-export class GtType extends GtTypeCommonController implements OnInit, OnDestroy {
-    gtTypeListGridContainer: GRID_CONTAINERS_GENERIC_NAMES;
-    gtTypeListGenericName: GRID_CONTAINERS_GENERIC_NAMES;
+export class SnParams extends SnParamsCommonController implements OnInit, OnDestroy {
+    snParamsListGridContainer: GRID_CONTAINERS_GENERIC_NAMES;
+    snParamsListGenericName: GRID_CONTAINERS_GENERIC_NAMES;
     useHistory: boolean;
 
-    constructor(domain: GtTypeDomain, public tipSharedService: TipSharedService, gtTypeService: GtTypeService) {
-        super("gtType", domain, tipSharedService, gtTypeService);
+    constructor(domain: SnParamsDomain, public tipSharedService: TipSharedService, snParamsService: SnParamsService) {
+        super("snParams", domain, tipSharedService, snParamsService);
 
         this.dataService = tipSharedService.dataService;
         this.userData = this.dataService.getUser().getUserData();
         this.vari = this.dataService.returnLanguage();
-        this.gtTypeListGridContainer = GRID_CONTAINERS_GENERIC_NAMES.GT_TYPE_LIST_GRID_CONTAINER;
-        this.gtTypeListGenericName = GRID_CONTAINERS_GENERIC_NAMES.GT_TYPE_LIST_GRID_GENERIC_NAME;
+        this.snParamsListGridContainer = GRID_CONTAINERS_GENERIC_NAMES.SN_PARAMS_LIST_GRID_CONTAINER;
+        this.snParamsListGenericName = GRID_CONTAINERS_GENERIC_NAMES.SN_PARAMS_LIST_GRID_GENERIC_NAME;
         this.domain.allAttachmentBarComponent = [];
         this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
         this.domain = domain;
@@ -45,12 +42,12 @@ export class GtType extends GtTypeCommonController implements OnInit, OnDestroy 
             this.initLanguage();
         }
         this.domain.onBusinessUnitUpdated(this.userData);
-        this.domain.gtType = {};
-        if (this.userData.menuAccessMap.GTfrmGtType475) {
-            if (this.userData.menuAccessMap.GTfrmGtType475.accessType == "E") {
+        this.domain.snParams = {};
+        if (this.userData.menuAccessMap.GTfrmSnParams475) {
+            if (this.userData.menuAccessMap.GTfrmSnParams475.accessType == "E") {
                 this.domain.screenIsViewOnly = false;
                 this.domain.createNewDisable = false;
-            } else if (this.userData.menuAccessMap.GTfrmGtType475.accessType == "V") {
+            } else if (this.userData.menuAccessMap.GTfrmSnParams475.accessType == "V") {
                 this.domain.screenIsViewOnly = true;
                 this.domain.createNewDisable = true;
             }
@@ -66,7 +63,7 @@ export class GtType extends GtTypeCommonController implements OnInit, OnDestroy 
     
     activate() {
         super.activate();
-        if (!this.uiRouter.globals.current.name.includes('app.gttype.gttypeuiconfig')) {
+        if (!this.uiRouter.globals.current.name.includes('app.snparams.snparamsuiconfig')) {
             this.domain.localizationService = this.createLocalizationService();
             this.domain.localizationService.initialize(true);
         }
@@ -77,7 +74,7 @@ export class GtType extends GtTypeCommonController implements OnInit, OnDestroy 
             businessUnit:   this.userData.businessUnit,
             rstatus:        "A",
         };
-        this.gtTypeService.getToolFamilyList(params).subscribe( data => {
+        this.snParamsService.getToolFamilyList(params).subscribe( data => {
             $log.info("getToolFamilyList result: ", data);
             if (data.message) {
                 let warningMessage = this.getVariMessage(data.message);
@@ -127,31 +124,31 @@ export class GtType extends GtTypeCommonController implements OnInit, OnDestroy 
     // save data
     saveData(): void {
         this.formateDateToFrmtDate();
-        if (!this.domain.gtType.gtTypePk) {
-            if (!this.domain.gtType.gtype || this.domain.gtType.gtype.length < 2) {
-                this.showWarningMessage("PLEASE_ENTER_VALID_GT_TYPE").then(() => {
-                    this.doFocus("#gtTypeCode");
+        if (!this.domain.snParams.snParamsPk) {
+            if (!this.domain.snParams.gtype || this.domain.snParams.gtype.length < 2) {
+                this.showWarningMessage("PLEASE_ENTER_VALID_SN_PARAMS").then(() => {
+                    this.doFocus("#snParamsCode");
                 });
                 return;
             }
         }
         TipAttachmentBarComponent.saveAttachmentBars(this.domain.allAttachmentBarComponent).then(() => {
-            let params: GtTypeRequestDTO = this.domain.gtType;
-            params.gtTypePk = this.domain.gtType.gtTypePk ? this.domain.gtType.gtTypePk : 0;
+            let params: SnParamsRequestDTO = this.domain.snParams;
+            params.snParamsPk = this.domain.snParams.snParamsPk ? this.domain.snParams.snParamsPk : 0;
 
             //set comments text
-            params.commentsTextEdited = this.domain.gtType.commentsTextEdited;
-            if (this.domain.gtType && this.domain.gtType.commentsTextEdited) {
-                params.commentsText = this.removeHeadAndBodyTagsFromHTML(this.domain.gtType.commentsText);
+            params.commentsTextEdited = this.domain.snParams.commentsTextEdited;
+            if (this.domain.snParams && this.domain.snParams.commentsTextEdited) {
+                params.commentsText = this.removeHeadAndBodyTagsFromHTML(this.domain.snParams.commentsText);
             }
-            params.certReportTextEdited = this.domain.gtType.certReportTextEdited;
-            if (this.domain.gtType && this.domain.gtType.certReportTextEdited) {
-                params.certReportText = this.removeHeadAndBodyTagsFromHTML(this.domain.gtType.certReportText);
+            params.certReportTextEdited = this.domain.snParams.certReportTextEdited;
+            if (this.domain.snParams && this.domain.snParams.certReportTextEdited) {
+                params.certReportText = this.removeHeadAndBodyTagsFromHTML(this.domain.snParams.certReportText);
             }
             params.useHistory = this.useHistory;
-            this.gtTypeService.saveOrUpdateGtType(params).subscribe(data => {
-                if (data.message == "DUPLICATE_GT_TYPE_USE_HISTORY") {
-                    let warningMessage = this.vari[0].DUPLICATE_GT_TYPE_USE_HISTORY;
+            this.snParamsService.saveOrUpdateSnParams(params).subscribe(data => {
+                if (data.message == "DUPLICATE_SN_PARAMS_USE_HISTORY") {
+                    let warningMessage = this.vari[0].DUPLICATE_SN_PARAMS_USE_HISTORY;
                     this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
                         .then(response => {
                             if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
@@ -166,25 +163,25 @@ export class GtType extends GtTypeCommonController implements OnInit, OnDestroy 
                     let warningMessage =this.getVariMessage(data.message);
                     this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
-                    if (data.gtType) {
+                    if (data.snParams) {
                         this.useHistory = null;
-                        this.domain.gtType = lodash.cloneDeep(data.gtType);
-                        this.domain.gtType.commentsTextEdited = false;
-                        this.domain.gtType.certReportTextEdited = false;
-                        this.domain.gtTypeOriginal = lodash.cloneDeep(this.domain.gtType);
-                        if (!this.domain.gtType.isNew) {
-                            this.domain.gtTypeListGridData[this.domain.currentRecordIndex] = data.gtType;
-                            let index = this.domain.originalGridData.findIndex(x => x.gtTypePk === this.domain.gtTypeOriginal.gtTypePk);
-                            this.domain.originalGridData[index] = data.gtType;
+                        this.domain.snParams = lodash.cloneDeep(data.snParams);
+                        this.domain.snParams.commentsTextEdited = false;
+                        this.domain.snParams.certReportTextEdited = false;
+                        this.domain.snParamsOriginal = lodash.cloneDeep(this.domain.snParams);
+                        if (!this.domain.snParams.isNew) {
+                            this.domain.snParamsListGridData[this.domain.currentRecordIndex] = data.snParams;
+                            let index = this.domain.originalGridData.findIndex(x => x.snParamsPk === this.domain.snParamsOriginal.snParamsPk);
+                            this.domain.originalGridData[index] = data.snParams;
                         } else {
-                            this.domain.gtTypeListGridData.push(data.gtType);
-                            this.domain.currentRecordIndex = this.domain.gtTypeListGridData.length - 1;
-                            this.domain.originalGridData = lodash.cloneDeep(this.domain.gtTypeListGridData);
+                            this.domain.snParamsListGridData.push(data.snParams);
+                            this.domain.currentRecordIndex = this.domain.snParamsListGridData.length - 1;
+                            this.domain.originalGridData = lodash.cloneDeep(this.domain.snParamsListGridData);
                         }
                         this.domain.createNewDisable = false;
                         this.domain.deleteDisable = false;
                         this.domain.saveDataDisable = true;
-                        this.domain.gtType.isNew = false;
+                        this.domain.snParams.isNew = false;
                         this.domain.dispatchEvent('SAVE_CONFIGURATION');
                     }
                 }
@@ -194,7 +191,7 @@ export class GtType extends GtTypeCommonController implements OnInit, OnDestroy 
 
     cancelData(): void {
         TipAttachmentBarComponent.cancelAttachmentBars(this.domain.allAttachmentBarComponent).then(() => {
-            this.domain.resetGTType();
+            this.domain.resetSnParams();
             this.domain.localizationService.cancelChanges();
             this.useHistory = false;
             this.domain.validNotificationTemplate = true;
@@ -203,62 +200,62 @@ export class GtType extends GtTypeCommonController implements OnInit, OnDestroy 
         });
     }
 
-    createNewGTType(): void {
+    createNewSnParams(): void {
         this.domain.setDefaults(this.userData);
         this.dataModified();
-        this.uiRouter.stateService.go('app.gttype.gttypeactivation', { "focus": "gtTypeCode" }, { "reload": 'app.gttype.gttypeactivation' });
+        this.uiRouter.stateService.go('app.snparams.snparamsactivation', { "focus": "snParamsCode" }, { "reload": 'app.snparams.snparamsactivation' });
     }
 
     deleteRecord(): void {
-        if (this.domain.gtType && this.domain.gtType.gtTypePk > 0) {
+        if (this.domain.snParams && this.domain.snParams.snParamsPk > 0) {
             this.messageDialogBoxService.show(getVariMessage(this.vari, "DELETE_TYPE_WITH_RELATIONS_CONFIRM"), MESSAGE_DIALOG_BOX.YESNO).then(response => {
                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
-                    this.deleteGTType();
+                    this.deleteSnParams();
                 }
             });
         }
     }
 
     prevRecord(): void {
-        if (this.domain.gtTypeListGridData && this.domain.gtTypeListGridData.length > 1 && this.domain.currentRecordIndex > 0) {
+        if (this.domain.snParamsListGridData && this.domain.snParamsListGridData.length > 1 && this.domain.currentRecordIndex > 0) {
             this.domain.currentRecordIndex--;
-            this.setRecord(this.domain.gtTypeListGridData[this.domain.currentRecordIndex]);
+            this.setRecord(this.domain.snParamsListGridData[this.domain.currentRecordIndex]);
         }
     }
 
     nextRecord(): void {
-        if (this.domain.gtTypeListGridData && this.domain.gtTypeListGridData.length > 1 && this.domain.currentRecordIndex < this.domain.gtTypeListGridData.length - 1) {
+        if (this.domain.snParamsListGridData && this.domain.snParamsListGridData.length > 1 && this.domain.currentRecordIndex < this.domain.snParamsListGridData.length - 1) {
             this.domain.currentRecordIndex++;
-            this.setRecord(this.domain.gtTypeListGridData[this.domain.currentRecordIndex]);
+            this.setRecord(this.domain.snParamsListGridData[this.domain.currentRecordIndex]);
         }
     }
 
     firstRecord(): void {
-        if (this.domain.gtTypeListGridData && this.domain.gtTypeListGridData.length > 1) {
+        if (this.domain.snParamsListGridData && this.domain.snParamsListGridData.length > 1) {
             this.domain.currentRecordIndex = 0;
-            this.setRecord(this.domain.gtTypeListGridData[this.domain.currentRecordIndex]);
+            this.setRecord(this.domain.snParamsListGridData[this.domain.currentRecordIndex]);
         }
     }
 
     lastRecord(): void {
-        if (this.domain.gtTypeListGridData && this.domain.gtTypeListGridData.length > 1) {
-            this.domain.currentRecordIndex = this.domain.gtTypeListGridData.length - 1;
-            this.setRecord(this.domain.gtTypeListGridData[this.domain.currentRecordIndex]);
+        if (this.domain.snParamsListGridData && this.domain.snParamsListGridData.length > 1) {
+            this.domain.currentRecordIndex = this.domain.snParamsListGridData.length - 1;
+            this.setRecord(this.domain.snParamsListGridData[this.domain.currentRecordIndex]);
         }
     }
 
-    setRecord(record: ExtendedGtType): void {
-        this.domain.setGTType(record);
-        this.isGTTypeModuleViewOnly();
+    setRecord(record: ExtendedSnParams): void {
+        this.domain.setSnParams(record);
+        this.isSnParamsModuleViewOnly();
         this.domain.dispatchEvent('RECORD_CHANGED');
     }
 
     allowPrev(): boolean {
-        return (this.domain.gtTypeListGridData && this.domain.saveDataDisable && !this.isLanguageEdited() && this.domain.currentRecordIndex > 0) ? true : false;
+        return (this.domain.snParamsListGridData && this.domain.saveDataDisable && !this.isLanguageEdited() && this.domain.currentRecordIndex > 0) ? true : false;
     }
 
     allowNext(): boolean {
-        return (this.domain.gtTypeListGridData && this.domain.saveDataDisable && !this.isLanguageEdited() && this.domain.currentRecordIndex < (this.domain.gtTypeListGridData.length - 1)) ? true : false;
+        return (this.domain.snParamsListGridData && this.domain.saveDataDisable && !this.isLanguageEdited() && this.domain.currentRecordIndex < (this.domain.snParamsListGridData.length - 1)) ? true : false;
     }
 
     removeHeadAndBodyTagsFromHTML(memoText: string): string {
@@ -277,16 +274,16 @@ export class GtType extends GtTypeCommonController implements OnInit, OnDestroy 
     }
 
     formateDateToFrmtDate(): void {
-        this.domain.gtType.revisionDate = this.domain.gtType.revisionDate ? dateToFrmtDate( this.domain.gtType.revisionDate ) : null;
+        this.domain.snParams.revisionDate = this.domain.snParams.revisionDate ? dateToFrmtDate( this.domain.snParams.revisionDate ) : null;
     }
 
     validateDispositionForce(): boolean {
         let isValidationPassed = true;
-        if (this.domain.gtType.reqReviewScheduled == "T") {
-            if (this.domain.gtType.gtype === '' || this.domain.gtType.gtype === null || this.domain.gtType.gtype === undefined ) {
+        if (this.domain.snParams.reqReviewScheduled == "T") {
+            if (this.domain.snParams.gtype === '' || this.domain.snParams.gtype === null || this.domain.snParams.gtype === undefined ) {
                 this.warningMessage = this.vari[0].PLEASE_ENTER_TYPE_CODE;
                 this.showWarningMessage("PLEASE_ENTER_TYPE_CODE").then(() => {
-                    this.doFocus("#gtTypeCode");
+                    this.doFocus("#snParamsCode");
                 });
                 isValidationPassed = false;
             }
@@ -298,8 +295,8 @@ export class GtType extends GtTypeCommonController implements OnInit, OnDestroy 
         let shouldPreventStateChange = false;
         let leavingState = transitionInfo.leavingState;
         let goingToState = transitionInfo.goingToState;
-        let allowedState = [ 'app.gttype.gttypeactivation', 'app.gttype.gttypecodeusage', 'app.gttype.gttypecomments', 'app.gttype.gttypeescalation', 'app.gttype.gttypeintegration', 'app.gttype.gttypevalidation', 'app.gttype.gttypevoidrevreassign' ];
-        shouldPreventStateChange = (this.domain.edited || !this.domain.saveDataDisable || this.isLanguageEdited()) && (!allowedState.includes(goingToState) || leavingState.startsWith('app.gttype.gttypeuiconfig'));
+        let allowedState = [ 'app.snparams.snparamsactivation', 'app.snparams.snparamscodeusage', 'app.snparams.snparamscomments', 'app.snparams.snparamsescalation', 'app.snparams.snparamsintegration', 'app.snparams.snparamsvalidation', 'app.snparams.snparamsvoidrevreassign' ];
+        shouldPreventStateChange = (this.domain.edited || !this.domain.saveDataDisable || this.isLanguageEdited()) && (!allowedState.includes(goingToState) || leavingState.startsWith('app.snparams.snparamsuiconfig'));
         return shouldPreventStateChange;
     }
 }

@@ -3,17 +3,17 @@ import { Injectable } from '@angular/core';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { TipGridColumn } from '../../../tipBasicComponents/grid/grid.types';
 import { MemoRequestDTO } from 'src/sm_client/app/common/dataservice/dto/memoRequestDTO.model';
-import { GtTypeRequestDTO } from 'src/sm_client/app/common/dataservice/dto/gtTypeRequestDTO.model';
+import { SnParamsRequestDTO } from 'src/sm_client/app/common/dataservice/dto/snParamsRequestDTO.model';
 
 @Injectable({
     providedIn: 'root',
 })
-export class GtTypeHistoryService {
+export class SnParamsHistoryService {
     constructor (private angularDataService: AngularDataService) {
     }
 
-    gtTypeHistoryList(request: GtTypeRequestDTO){
-        return this.angularDataService.gtTypeHistoryList(request).pipe(
+    snParamsHistoryList(request: SnParamsRequestDTO){
+        return this.angularDataService.snParamsHistoryList(request).pipe(
             map(response => response.body)
         )
     }
@@ -24,7 +24,7 @@ export class GtTypeHistoryService {
         );
     }
 
-    getGTTypeHistoryListGridColumns(lang){
+    getSnParamsHistoryListGridColumns(lang){
         let columns: TipGridColumn[] = [
             {
                 "alignment": 'center',

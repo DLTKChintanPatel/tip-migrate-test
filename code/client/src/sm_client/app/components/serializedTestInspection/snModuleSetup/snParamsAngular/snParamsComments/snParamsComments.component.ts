@@ -1,33 +1,33 @@
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import $log from 'hlog';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { GtTypeDomain, ExtendedGtType } from '../gtType.domain';
-import { GtTypeCommonController } from '../gtTypeCommon.controller';
-import { GtTypeCommentsService } from './gtTypeComments.service';
+import { SnParamsDomain, ExtendedSnParams } from '../snParams.domain';
+import { SnParamsCommonController } from '../snParamsCommon.controller';
+import { SnParamsCommentsService } from './snParamsComments.service';
 import { TipAttachmentBarComponent, TipAttachmentSettings } from '../../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
 import { CleanUpEvents, StateTransitionInfo } from '../../../baseComponent.controller';
 import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent } from 'src/sm_client/app/utils/dxUtils/dxHtmlUtils';
 import { DxHtmlEditorComponent } from 'devextreme-angular';
-import { GtTypeService } from '../gtType.service';
+import { SnParamsService } from '../snParams.service';
 
 @Component({
-	selector: 'gt-type-comments',
-    templateUrl: './gtTypeComments.html'
+	selector: 'sn-params-comments',
+    templateUrl: './snParamsComments.html'
   })
-export class GtTypeComments extends GtTypeCommonController implements OnInit, OnDestroy, AfterViewInit {
+export class SnParamsComments extends SnParamsCommonController implements OnInit, OnDestroy, AfterViewInit {
 	hasSavedAttachmentBars: boolean;
     commentAttachmentSetting: TipAttachmentSettings;
     screenIsViewOnly: boolean;
     gridCanEdit: boolean;
     isScreenReadOnlyGrid: boolean;
     commentsForType: string;
-    @ViewChild("gtTypeCommentsAttachment") gtTypeCommentsAttachmentComponent: TipAttachmentBarComponent;
+    @ViewChild("snParamsCommentsAttachment") snParamsCommentsAttachmentComponent: TipAttachmentBarComponent;
     @ViewChild("commentsTextContainer") commentsHtmlEditorComponent: DxHtmlEditorComponent;
 
 
-    constructor(domain: GtTypeDomain, public tipSharedService: TipSharedService, 
-        private gtTypeCommentsService: GtTypeCommentsService, gtTypeService: GtTypeService) {
-		super("gtTypeComments", domain, tipSharedService, gtTypeService);
+    constructor(domain: SnParamsDomain, public tipSharedService: TipSharedService, 
+        private snParamsCommentsService: SnParamsCommentsService, snParamsService: SnParamsService) {
+		super("snParamsComments", domain, tipSharedService, snParamsService);
 			this.dataService = tipSharedService.dataService;
 			this.hasSavedAttachmentBars = false;
 		}
@@ -38,23 +38,23 @@ export class GtTypeComments extends GtTypeCommonController implements OnInit, On
 
 			this.subscribeToEventQueueService(this.domain, 'RECORD_CHANGED', () => {
 				this.commentAttachmentSetting.attachmentGrp = 0;
-				this.domain.gtType.isAttachmentModified = "F";
-				this.domain.gtType.commentsTextEdited = false;
-				this.loadCommentData(this.domain.gtType);
+				this.domain.snParams.isAttachmentModified = "F";
+				this.domain.snParams.commentsTextEdited = false;
+				this.loadCommentData(this.domain.snParams);
 			} );
 
 			this.subscribeToEventQueueService(this.domain, 'CANCEL_DATA', () => {
 				this.commentAttachmentSetting.attachmentGrp = 0;
-				this.domain.gtType.isAttachmentModified = "F";
-				this.domain.gtType.commentsTextEdited = false;
-				this.loadCommentData(this.domain.gtType);
+				this.domain.snParams.isAttachmentModified = "F";
+				this.domain.snParams.commentsTextEdited = false;
+				this.loadCommentData(this.domain.snParams);
 			} );
 
 			this.subscribeToEventQueueService(this.domain, 'SAVE_CONFIGURATION', () => {
 				this.commentAttachmentSetting.attachmentGrp = 0;
-				this.domain.gtType.isAttachmentModified = "F";
-				this.domain.gtType.commentsTextEdited =false;
-				this.loadCommentData(this.domain.gtType);
+				this.domain.snParams.isAttachmentModified = "F";
+				this.domain.snParams.commentsTextEdited =false;
+				this.loadCommentData(this.domain.snParams);
 			} );
 	}
 
@@ -65,7 +65,7 @@ export class GtTypeComments extends GtTypeCommonController implements OnInit, On
 	ngAfterViewInit(): void {
 		this.initAttachmentBars();
         this.setEditorConfig();
-		this.loadCommentData(this.domain.gtType);
+		this.loadCommentData(this.domain.snParams);
 	}
 
     manageScreenAccess(): boolean {
@@ -87,21 +87,21 @@ export class GtTypeComments extends GtTypeCommonController implements OnInit, On
         };
 
         this.setupAttachBars( this.commentAttachmentSetting );
-        this.domain.allAttachmentBarComponent = [ this.gtTypeCommentsAttachmentComponent ];
+        this.domain.allAttachmentBarComponent = [ this.snParamsCommentsAttachmentComponent ];
     }
 
-    loadCommentData(gtType: ExtendedGtType): void {
-        this.commentAttachmentSetting.attachmentGrp = gtType.attachmentGrp;
-        this.commentAttachmentSetting.businessUnit = gtType.businessUnit;
-        if (gtType && gtType.commentsMtsn > 0) {
+    loadCommentData(snParams: ExtendedSnParams): void {
+        this.commentAttachmentSetting.attachmentGrp = snParams.attachmentGrp;
+        this.commentAttachmentSetting.businessUnit = snParams.businessUnit;
+        if (snParams && snParams.commentsMtsn > 0) {
             let memoRequestDto = {
                 "moduleType":   "GT",
                 "rStatus":      "A",
-                "mtsn":         gtType.commentsMtsn,
-                "businessUnit": gtType.businessUnit
+                "mtsn":         snParams.commentsMtsn,
+                "businessUnit": snParams.businessUnit
             };
             if ( memoRequestDto.mtsn != null && memoRequestDto.mtsn != 0 ) {
-                this.gtTypeCommentsService.getMemo( memoRequestDto )
+                this.snParamsCommentsService.getMemo( memoRequestDto )
                     .subscribe( data => {
                         this.commentsForType = data.memoHtml;
                     } );
@@ -114,14 +114,14 @@ export class GtTypeComments extends GtTypeCommonController implements OnInit, On
     }
 
     commentAttachmentSaveEvent(attachmentGrp: number): void {
-        this.domain.gtType.attachmentGrp = attachmentGrp;
-        this.domain.gtType.isAttachmentModified = "T";
+        this.domain.snParams.attachmentGrp = attachmentGrp;
+        this.domain.snParams.isAttachmentModified = "T";
         this.dataModified();
     }
 
     commentChanged(): void {
-        this.domain.gtType.commentsText = this.commentsForType;
-        this.domain.gtType.commentsTextEdited = true;
+        this.domain.snParams.commentsText = this.commentsForType;
+        this.domain.snParams.commentsTextEdited = true;
         this.dataModified();
     }
 

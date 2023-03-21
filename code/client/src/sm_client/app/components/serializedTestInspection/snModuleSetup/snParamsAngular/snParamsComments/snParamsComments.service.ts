@@ -7,7 +7,7 @@ import { MemoRequestDTO } from "src/sm_client/app/common/dataservice/dto/memoReq
 @Injectable({
     providedIn: 'root',
 })
-export class GtTypeCommentsService {
+export class SnParamsCommentsService {
     constructor (private angularDataService: AngularDataService) {
     }
 

@@ -1,8 +1,8 @@
 import {Ng2StateDeclaration} from "@uirouter/angular";
-import { GtTypeHistory } from "./gtTypeHistory.component";
+import { SnParamsHistory } from "./snParamsHistory.component";
 
-export const gtTypeHistoryState: Ng2StateDeclaration = { 
-  name: "app.gttype.gttypehistory",
-  url: "/gttypehistory",
-  component: GtTypeHistory,
+export const snParamsHistoryState: Ng2StateDeclaration = { 
+  name: "app.snparams.snparamshistory",
+  url: "/snparamshistory",
+  component: SnParamsHistory,
 };

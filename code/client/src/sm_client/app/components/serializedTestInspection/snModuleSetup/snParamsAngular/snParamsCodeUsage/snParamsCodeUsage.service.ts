@@ -5,7 +5,7 @@ import { AngularDataService } from "src/sm_client/app/common/dataservice/angular
     providedIn: 'root',
 })
 
-export class GtTypeIntegrationService {
+export class SnParamsIntegrationService {
     constructor (private angularDataService: AngularDataService) {
     }
 }

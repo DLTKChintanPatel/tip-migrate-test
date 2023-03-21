@@ -3,37 +3,37 @@ import $log from 'hlog';
 import { gridDoubleClick } from '../../../grid/grid.controller';
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { GtTypeDomain, ExtendedGtType } from '../gtType.domain';
-import { GtTypeCommonController } from '../gtTypeCommon.controller';
-import { GtTypeListService } from './gtTypeList.service';
+import { SnParamsDomain, ExtendedSnParams } from '../snParams.domain';
+import { SnParamsCommonController } from '../snParamsCommon.controller';
+import { SnParamsListService } from './snParamsList.service';
 import { StateParams } from '@uirouter/core';
 import { TipGridConfig } from '../../../tipBasicComponents/grid/grid.types';
 import lodash from 'lodash';
 import { TipGridDataSource } from '../../../tipBasicComponents/grid/gridDataSource.util';
 import { GridHelper } from '../../../tipBasicComponents/grid/gridHelper.util';
 import { GridComponent } from '../../../tipBasicComponents/grid/grid.component';
-import { GtTypeService } from '../gtType.service';
+import { SnParamsService } from '../snParams.service';
 import { GRID_CONTAINERS_GENERIC_NAMES } from '../../../common/enums-angular';
-import { GtTypeRequestDTO } from 'src/sm_client/app/common/dataservice/dto/gtTypeRequestDTO.model';
+import { SnParamsRequestDTO } from 'src/sm_client/app/common/dataservice/dto/snParamsRequestDTO.model';
 
 @Component({
-	selector: 'gt-type-list',
-    templateUrl: './gtTypeList.html'
+	selector: 'sn-params-list',
+    templateUrl: './snParamsList.html'
   })
-export class GtTypeList extends GtTypeCommonController implements OnInit, OnDestroy, AfterViewInit {
+export class SnParamsList extends SnParamsCommonController implements OnInit, OnDestroy, AfterViewInit {
 	stateParams: StateParams;
-	gtTypeListGridContainer: GRID_CONTAINERS_GENERIC_NAMES;
-	gtTypeListGenericName: GRID_CONTAINERS_GENERIC_NAMES;
-	gtTypeListGridConfig: TipGridConfig<ExtendedGtType>;
-	gtTypeListGridData: ExtendedGtType[];
-	@ViewChild("gtTypeListGrid") dataGrid: GridComponent;
+	snParamsListGridContainer: GRID_CONTAINERS_GENERIC_NAMES;
+	snParamsListGenericName: GRID_CONTAINERS_GENERIC_NAMES;
+	snParamsListGridConfig: TipGridConfig<ExtendedSnParams>;
+	snParamsListGridData: ExtendedSnParams[];
+	@ViewChild("snParamsListGrid") dataGrid: GridComponent;
     gridHelper: GridHelper;
-    gridDataSource: TipGridDataSource<ExtendedGtType>;
+    gridDataSource: TipGridDataSource<ExtendedSnParams>;
 	screenIsViewOnly: boolean;
 	
-    constructor(domain: GtTypeDomain, public tipSharedService: TipSharedService, 
-        private gtTypeListService: GtTypeListService, gtTypeService: GtTypeService) {
-		super("gtTypeList", domain, tipSharedService, gtTypeService);
+    constructor(domain: SnParamsDomain, public tipSharedService: TipSharedService, 
+        private snParamsListService: SnParamsListService, snParamsService: SnParamsService) {
+		super("snParamsList", domain, tipSharedService, snParamsService);
     }
 	ngOnInit(): void {
 		super.onInit();
@@ -41,8 +41,8 @@ export class GtTypeList extends GtTypeCommonController implements OnInit, OnDest
 		if (this.stateParams && this.stateParams.accessType) {
             this.domain.accessType = this.stateParams.accessType;
         }
-        this.gtTypeListGridContainer = GRID_CONTAINERS_GENERIC_NAMES.GT_TYPE_LIST_GRID_CONTAINER;
-        this.gtTypeListGenericName = GRID_CONTAINERS_GENERIC_NAMES.GT_TYPE_LIST_GRID_GENERIC_NAME;
+        this.snParamsListGridContainer = GRID_CONTAINERS_GENERIC_NAMES.SN_PARAMS_LIST_GRID_CONTAINER;
+        this.snParamsListGenericName = GRID_CONTAINERS_GENERIC_NAMES.SN_PARAMS_LIST_GRID_GENERIC_NAME;
         this.subscribeToEventQueueService(this.domain, 'RECORD_CHANGED', (  ) => {
             this.changeSelectedRow();
         });
@@ -51,54 +51,54 @@ export class GtTypeList extends GtTypeCommonController implements OnInit, OnDest
 		super.onDestroy();
 	}
 	ngAfterViewInit(): void {
-		this.gridHelper = new GridHelper(this.dataService, this.gtTypeListGridContainer, this.gtTypeListGenericName, this.dataGrid.getGridInstance());
+		this.gridHelper = new GridHelper(this.dataService, this.snParamsListGridContainer, this.snParamsListGenericName, this.dataGrid.getGridInstance());
         this.gridDataSource = new TipGridDataSource(
             this.domain.getOriginalGridData.bind(this.domain),
-            this.domain.getCurrentGtTypeGridResults.bind(this.domain),
+            this.domain.getCurrentSnParamsGridResults.bind(this.domain),
             this.domain.getCurrentSelectedRecord.bind(this.domain),
             this.domain.getCurrentRecordIndex.bind(this.domain),
             this.domain.setCurrentGridResults.bind(this.domain),
             this.domain.setCurrentSelectedRecord.bind(this.domain),
             this.domain.setCurrentRecordIndex.bind(this.domain),
         );
-		this.gtTypeListGridConfig = this.getGtTypeListGridConfigs();
+		this.snParamsListGridConfig = this.getSnParamsListGridConfigs();
 		this.gridDataSource.refreshMapSource();
-        this.getGTTypeList();
+        this.getSnParamsList();
 	}
 
-    getGTTypeList(): void {
-        if (!this.domain.gtTypeListGridData || this.domain.gtTypeListGridData.length == 0 || !this.tipSharedService.rootScope.previousState.includes("app.gttype")) {
-			let params: GtTypeRequestDTO = {
+    getSnParamsList(): void {
+        if (!this.domain.snParamsListGridData || this.domain.snParamsListGridData.length == 0 || !this.tipSharedService.rootScope.previousState.includes("app.snparams")) {
+			let params: SnParamsRequestDTO = {
 				businessUnit: this.userData.businessUnit
 			};
-			this.gtTypeListService.getGTTypeList(params)
+			this.snParamsListService.getSnParamsList(params)
                 .subscribe( data => {
                     $log.info( 'Received: ', data );
                     if ( data.message ) {
 						this.uiRouter.stateService.go( 'error', { "data": data.message } );
                     } else {
-                        if (data.gtTypeList.length > 0) {
-                            this.gtTypeListGridData = lodash.cloneDeep(data.gtTypeList);
-                            this.domain.gtTypeListGridData = lodash.cloneDeep(data.gtTypeList);
-                            this.domain.originalGridData = lodash.cloneDeep(data.gtTypeList);
+                        if (data.snParamsList.length > 0) {
+                            this.snParamsListGridData = lodash.cloneDeep(data.snParamsList);
+                            this.domain.snParamsListGridData = lodash.cloneDeep(data.snParamsList);
+                            this.domain.originalGridData = lodash.cloneDeep(data.snParamsList);
                         } else {
-                            this.gtTypeListGridData = [];
-                            this.domain.gtTypeListGridData = [];
+                            this.snParamsListGridData = [];
+                            this.domain.snParamsListGridData = [];
                             this.domain.originalGridData = [];
-                            this.domain.gtType = {};
+                            this.domain.snParams = {};
                         }
 						this.gridDataSource.refreshMapSource();
                     }
                 });
         } else {
-            this.gtTypeListGridData = this.domain.gtTypeListGridData;
+            this.snParamsListGridData = this.domain.snParamsListGridData;
 			this.gridDataSource.refreshMapSource();
         }
     }
 
-    getGtTypeListGridConfigs(): TipGridConfig<ExtendedGtType> {
-        let gridConfig = GridComponent.getGridDefaultConfig(this.gtTypeListGridContainer); //Load default config from Grid Component
-        gridConfig.columns = this.gtTypeListService.getGTTypeListGridColumns(this.vari[0]);
+    getSnParamsListGridConfigs(): TipGridConfig<ExtendedSnParams> {
+        let gridConfig = GridComponent.getGridDefaultConfig(this.snParamsListGridContainer); //Load default config from Grid Component
+        gridConfig.columns = this.snParamsListService.getSnParamsListGridColumns(this.vari[0]);
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.height = 500;
@@ -126,13 +126,13 @@ export class GtTypeList extends GtTypeCommonController implements OnInit, OnDest
         gridConfig.onRowClick = (e) => {
             $log.info('onRowClick', e);
             if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
-                this.domain.currentRecordIndex = this.domain.gtTypeListGridData.findIndex(row => row.gtTypePk == e.data.gtTypePk);
-                this.domain.gtType = this.domain.gtTypeListGridData[this.domain.currentRecordIndex];
-                this.domain.gtTypeOriginal = lodash.cloneDeep(this.domain.gtType);
+                this.domain.currentRecordIndex = this.domain.snParamsListGridData.findIndex(row => row.snParamsPk == e.data.snParamsPk);
+                this.domain.snParams = this.domain.snParamsListGridData[this.domain.currentRecordIndex];
+                this.domain.snParamsOriginal = lodash.cloneDeep(this.domain.snParams);
                 this.manageScreenAccess();
                 this.formatDate();
                 if (gridDoubleClick(e)) {
-                    this.uiRouter.stateService.go("app.gttype.gttypeactivation");
+                    this.uiRouter.stateService.go("app.snparams.snparamsactivation");
                 }
             }
         };
@@ -143,11 +143,11 @@ export class GtTypeList extends GtTypeCommonController implements OnInit, OnDest
 
     changeSelectedRow(): void {		
 		let dataGrid = this.dataGrid.getGridInstance();
-        dataGrid.selectRows([this.domain.gtType], false);
-        GridHelper.scrollToSelectedListRowAndPage(dataGrid,  this.domain.currentRecordIndex, this.domain.gtType);
+        dataGrid.selectRows([this.domain.snParams], false);
+        GridHelper.scrollToSelectedListRowAndPage(dataGrid,  this.domain.currentRecordIndex, this.domain.snParams);
 		this.formatDate();
-		this.isGTTypeModuleViewOnly();
-        this.domain.setGTType(this.domain.gtType);
+		this.isSnParamsModuleViewOnly();
+        this.domain.setSnParams(this.domain.snParams);
     }
 
     manageScreenAccess(): boolean {

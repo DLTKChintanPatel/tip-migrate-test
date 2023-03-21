@@ -1,25 +1,25 @@
 import $log from 'hlog';
 import { OnInit, OnDestroy, Component } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { GtTypeDomain } from '../gtType.domain';
-import { GtTypeCommonController } from '../gtTypeCommon.controller';
-import { GtTypeValidationService } from './gtTypeValidation.service';
+import { SnParamsDomain } from '../snParams.domain';
+import { SnParamsCommonController } from '../snParamsCommon.controller';
+import { SnParamsValidationService } from './snParamsValidation.service';
 import { CleanUpEvents, StateTransitionInfo } from '../../../baseComponent.controller';
-import { GtTypeService } from '../gtType.service';
+import { SnParamsService } from '../snParams.service';
 
 @Component({
-	selector: 'gt-type-validation',
-    templateUrl: './gtTypeValidation.html'
+	selector: 'sn-params-validation',
+    templateUrl: './snParamsValidation.html'
   })
-export class GtTypeValidation extends GtTypeCommonController implements OnInit, OnDestroy  {
+export class SnParamsValidation extends SnParamsCommonController implements OnInit, OnDestroy  {
     validationTypes: string[];
     screenIsViewOnly: boolean;
     cdbOptions: string[];
     validationTypes2: { id: string; name: string; }[];
     nmpOptions: { id: string; name: string; }[];
-    constructor(domain: GtTypeDomain, public tipSharedService: TipSharedService, 
-        private gtTypeValidationService: GtTypeValidationService,  gtTypeService: GtTypeService) {
-        super("gtTypeValidation", domain, tipSharedService, gtTypeService);
+    constructor(domain: SnParamsDomain, public tipSharedService: TipSharedService, 
+        private snParamsValidationService: SnParamsValidationService,  snParamsService: SnParamsService) {
+        super("snParamsValidation", domain, tipSharedService, snParamsService);
     }
     ngOnInit(): void {
         super.onInit();
@@ -72,7 +72,7 @@ export class GtTypeValidation extends GtTypeCommonController implements OnInit, 
     }
 
     activateSprEdit(fieldName: string) {
-        this.domain.setEditedGTType(fieldName, this.domain.gtType[fieldName]);
+        this.domain.setEditedSnParams(fieldName, this.domain.snParams[fieldName]);
     }
 
     cleanup(eventType?: CleanUpEvents, transitionInfo?: StateTransitionInfo): boolean {

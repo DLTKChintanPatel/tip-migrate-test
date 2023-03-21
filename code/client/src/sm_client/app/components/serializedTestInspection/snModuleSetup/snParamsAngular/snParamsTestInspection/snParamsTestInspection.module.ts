@@ -3,8 +3,8 @@ import { NgModule } from "@angular/core";
 import { FormsModule } from "@angular/forms";
 import { UIRouterModule } from "@uirouter/angular";
 import { NotificationTemplateFindFormModule } from "../../../common/findFormAngular/notificationTemplateFindForm/notificationTemplateFindForm.module";
-import { GtTypeEscalation } from "./gtTypeEscalation.component";
-import { gtTypeEscalationState } from "./gtTypeEscalation.state";
+import { SnParamsEscalation } from "./snParamsEscalation.component";
+import { snParamsEscalationState } from "./snParamsEscalation.state";
 import { TipAttributeDirectivesModule } from "src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module";
 
 @NgModule({
@@ -15,12 +15,12 @@ import { TipAttributeDirectivesModule } from "src/sm_client/app/common/tipAttrib
       TipAttributeDirectivesModule,
       UIRouterModule.forChild({
         states: [
-            gtTypeEscalationState
+            snParamsEscalationState
         ]
       })
     ],
-    declarations: [ GtTypeEscalation ],
+    declarations: [ SnParamsEscalation ],
   })
-  class GtTypeEscalationModule { }
+  class SnParamsEscalationModule { }
   
-  export { GtTypeEscalationModule };
+  export { SnParamsEscalationModule };

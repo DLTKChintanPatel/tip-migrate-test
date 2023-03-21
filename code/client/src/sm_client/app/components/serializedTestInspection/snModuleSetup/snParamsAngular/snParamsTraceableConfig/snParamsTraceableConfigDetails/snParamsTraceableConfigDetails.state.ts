@@ -1,8 +1,8 @@
 import {Ng2StateDeclaration} from "@uirouter/angular";
-import { GtTypeActivation } from './gtTypeActivation.component';
+import { SnParamsActivation } from './snParamsActivation.component';
 
-export const gtTypeActivationState: Ng2StateDeclaration = { 
-  name: "app.gttype.gttypeactivation",
-  url: "/gttypeactivation",
-  component: GtTypeActivation,
+export const snParamsActivationState: Ng2StateDeclaration = { 
+  name: "app.snparams.snparamsactivation",
+  url: "/snparamsactivation",
+  component: SnParamsActivation,
 };

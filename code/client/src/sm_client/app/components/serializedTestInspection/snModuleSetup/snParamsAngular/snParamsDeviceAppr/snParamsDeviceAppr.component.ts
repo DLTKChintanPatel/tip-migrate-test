@@ -1,19 +1,19 @@
 import $log from 'hlog';
-import { GtTypeCommonController } from '../gtTypeCommon.controller';
-import { GtTypeEscalationService } from './gtTypeEscalation.service';
+import { SnParamsCommonController } from '../snParamsCommon.controller';
+import { SnParamsEscalationService } from './snParamsEscalation.service';
 import { OnInit, OnDestroy, ViewChild, Component } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { GtTypeDomain } from '../gtType.domain';
+import { SnParamsDomain } from '../snParams.domain';
 import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
 import { NotificationTemplateFindFormComponent, NotificationTemplateFindFormEvent } from '../../../common/findFormAngular/notificationTemplateFindForm/notificationTemplateFindForm.component';
 import { CleanUpEvents, StateTransitionInfo } from '../../../baseComponent.controller';
-import { GtTypeService } from '../gtType.service';
+import { SnParamsService } from '../snParams.service';
 
 @Component({
-	selector: 'gt-type-escalation',
-    templateUrl: './gtTypeEscalation.html'
+	selector: 'sn-params-escalation',
+    templateUrl: './snParamsEscalation.html'
   })
-export class GtTypeEscalation extends GtTypeCommonController implements OnInit, OnDestroy {
+export class SnParamsEscalation extends SnParamsCommonController implements OnInit, OnDestroy {
     screenIsViewOnly: boolean;
     isScreenReadOnlyGrid: boolean;
     gridCanEdit: boolean;
@@ -24,9 +24,9 @@ export class GtTypeEscalation extends GtTypeCommonController implements OnInit, 
         this.notificationTemplateFindForm.componentSetter(element);
     }
 
-    constructor(domain: GtTypeDomain, public tipSharedService: TipSharedService, 
-        private gtTypeEscalationService: GtTypeEscalationService, gtTypeService: GtTypeService) {
-        super("gtTypeEscalation", domain, tipSharedService, gtTypeService);
+    constructor(domain: SnParamsDomain, public tipSharedService: TipSharedService, 
+        private snParamsEscalationService: SnParamsEscalationService, snParamsService: SnParamsService) {
+        super("snParamsEscalation", domain, tipSharedService, snParamsService);
         
     }
     ngOnInit(): void {
@@ -56,7 +56,7 @@ export class GtTypeEscalation extends GtTypeCommonController implements OnInit, 
 
     openNotificationTemplateFindForm(dataField?: string): void {
         this.templateFindFormDataField = dataField;
-        this.alreadySelectedTemplateDescription = this.domain.gtType.gtTypeExt[this.templateFindFormDataField];
+        this.alreadySelectedTemplateDescription = this.domain.snParams.snParamsExt[this.templateFindFormDataField];
 		this.notificationTemplateFindForm.loadComponent().then(element => {
 			element.showFindForm();
 		})
@@ -64,7 +64,7 @@ export class GtTypeEscalation extends GtTypeCommonController implements OnInit, 
 
     notificationTemplateGridClickOK(template: NotificationTemplateFindFormEvent): void {
         if (template) {
-            this.domain.gtType.gtTypeExt[this.templateFindFormDataField] = template.description;
+            this.domain.snParams.snParamsExt[this.templateFindFormDataField] = template.description;
             this.dataModified();
         }
     }

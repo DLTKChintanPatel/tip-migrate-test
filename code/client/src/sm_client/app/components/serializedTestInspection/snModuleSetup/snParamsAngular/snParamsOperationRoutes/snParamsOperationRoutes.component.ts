@@ -1,23 +1,23 @@
 import $log from 'hlog';
 import { OnInit, OnDestroy, Component } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { GtTypeDomain } from '../gtType.domain';
-import { GtTypeCommonController } from '../gtTypeCommon.controller';
+import { SnParamsDomain } from '../snParams.domain';
+import { SnParamsCommonController } from '../snParamsCommon.controller';
 import { CleanUpEvents, StateTransitionInfo } from '../../../baseComponent.controller';
-import { GtTypeIntegrationService } from './gtTypeIntegration.service';
-import { GtTypeService } from '../gtType.service';
+import { SnParamsIntegrationService } from './snParamsIntegration.service';
+import { SnParamsService } from '../snParams.service';
 
 
 @Component({
-	selector: 'gt-type-integration',
-    templateUrl: './gtTypeIntegration.html'
+	selector: 'sn-params-integration',
+    templateUrl: './snParamsIntegration.html'
   })
-export class GtTypeIntegration extends GtTypeCommonController implements OnInit, OnDestroy  {
+export class SnParamsIntegration extends SnParamsCommonController implements OnInit, OnDestroy  {
     screenIsViewOnly: boolean;
 
-   constructor(domain: GtTypeDomain, public tipSharedService: TipSharedService, 
-    private gtTypeIntegrationService: GtTypeIntegrationService, gtTypeService: GtTypeService) {
-        super("gtTypeIntegrationModule", domain, tipSharedService, gtTypeService);
+   constructor(domain: SnParamsDomain, public tipSharedService: TipSharedService, 
+    private snParamsIntegrationService: SnParamsIntegrationService, snParamsService: SnParamsService) {
+        super("snParamsIntegrationModule", domain, tipSharedService, snParamsService);
     }
 
     ngOnInit(): void {

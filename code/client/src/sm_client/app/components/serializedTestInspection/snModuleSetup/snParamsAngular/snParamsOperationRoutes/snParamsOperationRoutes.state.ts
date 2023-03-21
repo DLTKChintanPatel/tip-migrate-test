@@ -1,8 +1,8 @@
 import { Ng2StateDeclaration } from "@uirouter/angular";
-import { GtTypeIntegration } from "./gtTypeIntegration.component";
+import { SnParamsIntegration } from "./snParamsIntegration.component";
 
-export const gtTypeIntegrationState: Ng2StateDeclaration = { 
-    name: "app.gttype.gttypeintegration",
-    url: "/gttypeintegration",
-    component: GtTypeIntegration,
+export const snParamsIntegrationState: Ng2StateDeclaration = { 
+    name: "app.snparams.snparamsintegration",
+    url: "/snparamsintegration",
+    component: SnParamsIntegration,
 };

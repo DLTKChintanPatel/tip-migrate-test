@@ -1,8 +1,8 @@
 import {Ng2StateDeclaration} from "@uirouter/angular";
-import { GtTypeComments } from "./gtTypeComments.component";
+import { SnParamsComments } from "./snParamsComments.component";
 
-export const gtTypeCommentsState: Ng2StateDeclaration = { 
-  name: "app.gttype.gttypecomments",
-  url: "/gttypecomments",
-  component: GtTypeComments,
+export const snParamsCommentsState: Ng2StateDeclaration = { 
+  name: "app.snparams.snparamscomments",
+  url: "/snparamscomments",
+  component: SnParamsComments,
 };

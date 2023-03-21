@@ -1,8 +1,8 @@
 import { Ng2StateDeclaration } from "@uirouter/angular";
-import { GtTypeEscalation } from "./gtTypeEscalation.component";
+import { SnParamsEscalation } from "./snParamsEscalation.component";
 
-export const gtTypeEscalationState: Ng2StateDeclaration = { 
-    name: "app.gttype.gttypeescalation",
-    url: "/gttypeescalation",
-    component: GtTypeEscalation,
+export const snParamsEscalationState: Ng2StateDeclaration = { 
+    name: "app.snparams.snparamsescalation",
+    url: "/snparamsescalation",
+    component: SnParamsEscalation,
 };

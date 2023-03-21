@@ -13,12 +13,12 @@ import { OperationFindFormModule } from "src/sm_client/app/components/common/fin
       OperationFindFormModule,
       UIRouterModule.forChild({
         states: [
-            gtTypeIntegrationState
+            snParamsIntegrationState
         ]
       })
     ],
-    declarations: [ GtTypeIntegration ],
+    declarations: [ SnParamsIntegration ],
   })
-  class GtTypeIntegrationModule { }
+  class SnParamsIntegrationModule { }
   
-  export { GtTypeIntegrationModule };
+  export { SnParamsIntegrationModule };

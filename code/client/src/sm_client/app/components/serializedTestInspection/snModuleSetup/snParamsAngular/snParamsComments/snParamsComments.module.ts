@@ -4,8 +4,8 @@ import { FormsModule } from "@angular/forms";
 import { UIRouterModule } from "@uirouter/angular";
 import { DxHtmlEditorModule } from "devextreme-angular";
 import { TipAttachmentBarModule } from "../../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.module";
-import { GtTypeComments } from "./gtTypeComments.component";
-import { gtTypeCommentsState } from "./gtTypeComments.state";
+import { SnParamsComments } from "./snParamsComments.component";
+import { snParamsCommentsState } from "./snParamsComments.state";
 
 @NgModule({
     imports: [
@@ -15,13 +15,13 @@ import { gtTypeCommentsState } from "./gtTypeComments.state";
       DxHtmlEditorModule,
       UIRouterModule.forChild({
         states: [
-            gtTypeCommentsState
+            snParamsCommentsState
         ]
       })
     ],
-    declarations: [ GtTypeComments ],
+    declarations: [ SnParamsComments ],
   })
-  class GtTypeCommentsModule { }
+  class SnParamsCommentsModule { }
   
-  export { GtTypeCommentsModule };
+  export { SnParamsCommentsModule };
   

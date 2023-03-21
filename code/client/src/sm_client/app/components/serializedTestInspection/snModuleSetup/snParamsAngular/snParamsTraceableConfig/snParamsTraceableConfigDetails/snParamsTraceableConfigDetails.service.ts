@@ -6,7 +6,7 @@ import { BusinessUnitOnlyRequestDTO } from 'src/sm_client/app/common/dataservice
 @Injectable({
   providedIn: 'root',
 })
-export class GtTypeActivationService {
+export class SnParamsActivationService {
 
     constructor(private angularDataService: AngularDataService) {
     }

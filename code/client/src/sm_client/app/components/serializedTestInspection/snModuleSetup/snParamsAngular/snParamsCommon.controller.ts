@@ -1,82 +1,32 @@
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
-import BaseComponentController, { StateTransitionInfo } from "../../baseComponent.controller";
-import { GtTypeService } from "./gtType.service";
-import MessageDialogBoxService from "../../messageDialogBox/messageDialogBox.service";
-import { GtTypeDomain } from "./gtType.domain";
+import { SnParamsService } from "./snParams.service";
+import { SnParamsDomain } from "./snParams.domain";
 import { frmtDateToDate } from "src/sm_client/app/utils/dateUtils";
-import { GtTypeRequestDTO } from "src/sm_client/app/common/dataservice/dto/gtTypeRequestDTO.model";
+import BaseComponentController, { StateTransitionInfo } from "../../../baseComponent.controller";
+import MessageDialogBoxService from "../../../messageDialogBox/messageDialogBox.service";
 
-export class GtTypeCommonController extends BaseComponentController {
+export class SnParamsCommonController extends BaseComponentController {
     messageDialogBoxService: MessageDialogBoxService;
-    domain: GtTypeDomain;
-    gtTypeService: GtTypeService;
+    domain: SnParamsDomain;
+    snParamsService: SnParamsService;
 
-    constructor(public name: string, domain: GtTypeDomain, public tipSharedService: TipSharedService,
-            gtTypeService: GtTypeService) {
+    constructor(public name: string, domain: SnParamsDomain, public tipSharedService: TipSharedService,
+            snParamsService: SnParamsService) {
         super(name, tipSharedService.dataService, tipSharedService.uiRouter, domain, tipSharedService);
         this.domain = domain;
-        this.gtTypeService = gtTypeService;
+        this.snParamsService = snParamsService;
         this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
     }
 
     manageScreenAccess(): boolean {
-        return this.isGTTypeModuleViewOnly();
-    }
-    
-    deleteGTType(changeSelectedRow?: Function): void {
-        let params: GtTypeRequestDTO = {
-            businessUnit:   this.domain.gtType.businessUnit,
-            gtype:          this.domain.gtType.gtype,
-        };
-        this.gtTypeService.deleteGtType(params).subscribe(data => {
-            if (data.message) {
-                this.showWarningMessage(data.message);
-            } else {
-                if (this.domain.gtTypeListGridData && this.domain.gtTypeListGridData.length > 0) {
-                    let rowIndex = this.domain.gtTypeListGridData.indexOf(this.domain.gtType);
-                    if (rowIndex > -1) {
-                        this.domain.gtTypeListGridData.splice(rowIndex, 1);
-                    }
-                    let index = this.domain.originalGridData.findIndex(x => x.gtTypePk === this.domain.gtType.gtTypePk);
-                    if (index > -1) {
-                        this.domain.originalGridData.splice(index, 1);
-                    }
-                    if (this.domain.originalGridData.length) {
-                        if (this.domain.currentRecordIndex > 0) {
-                            this.domain.currentRecordIndex--;
-                        } else {
-                            this.domain.currentRecordIndex = 0;
-                        }
-                        this.domain.setGTType(this.domain.gtTypeListGridData[this.domain.currentRecordIndex]);
-                        if (changeSelectedRow) {
-                            changeSelectedRow();
-                        }
-                    } else {
-                        this.domain.gtType = null;
-                    }
-                    this.uiRouter.stateService.go('app.gttype.gttypelist', {}, { "reload": 'app.gttype.gttypelist' });
-                }
-            }
-        });
+        return this.isSnParamsModuleViewOnly();
     }
 
     checkGoingIsTotallyNewState(transitionInfo: StateTransitionInfo): boolean {
         let goingToState = transitionInfo.goingToState;
-        if (!goingToState.includes("app.gttype")) {
+        if (!goingToState.includes("app.snparams")) {
             return true;
         }
-        return false;
-    }
-
-    validateDispositionForce(): boolean {
-        if (this.domain.gtType.fillDisNew == "T" || this.domain.gtType.fillDisWpd == "T" ||
-            this.domain.gtType.fillDisSpr == "T" || this.domain.gtType.fillDisWd == "T") {
-            return true;
-        }
-        let warningMessage = this.vari[0].DISPOSITION_CODE_REQUIRED;
-        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
-            this.uiRouter.stateService.go('app.gttype.gttypecodeusage.force');
-        });
         return false;
     }
 
@@ -84,12 +34,12 @@ export class GtTypeCommonController extends BaseComponentController {
         this.domain.saveDataDisable = false;
     }
 
-    isGTTypeModuleViewOnly(): boolean {
-        if (this.domain.gtType.gtTypePk != 0 && this.domain.saveDataDisable == true) {
+    isSnParamsModuleViewOnly(): boolean {
+        if (this.domain.snParams.snParamsPk != 0 && this.domain.saveDataDisable == true) {
             if (this.domain.accessType != "E") {
                 this.domain.createNewDisable = false;
             }
-            if (this.domain.accessType != "E" || this.domain.gtType.businessUnit != this.userData.businessUnit) {
+            if (this.domain.accessType != "E" || this.domain.snParams.businessUnit != this.userData.businessUnit) {
                 this.domain.screenIsViewOnly = true;
                 this.domain.deleteDisable = true;
                 this.domain.saveDataDisable = true;
@@ -111,7 +61,7 @@ export class GtTypeCommonController extends BaseComponentController {
     }
 
     formatDate(): void {
-        this.domain.gtType.revisionDate = this.domain.gtType.revisionDate ? frmtDateToDate( this.domain.gtType.revisionDate ) : null;
+        this.domain.snParams.revisionDate = this.domain.snParams.revisionDate ? frmtDateToDate( this.domain.snParams.revisionDate ) : null;
     }
 
     isLanguageEdited(): boolean {

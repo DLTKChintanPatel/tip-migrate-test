@@ -2,16 +2,8 @@ import { NgModule } from "@angular/core";
 import { CommonModule } from "@angular/common";
 import { FormsModule } from '@angular/forms';
 import { UIRouterModule } from "@uirouter/angular";
-import { GtType }  from './gtType.component';
-import { gtTypeState } from './gtType.state';
-import { GtTypeActivationModule } from "./gtTypeActivation/gtTypeActivation.module";
-import { GtTypeCommentsModule } from "./gtTypeComments/gtTypeComments.module";
-import { GtTypeEscalationModule } from "./gtTypeEscalation/gtTypeEscalation.module";
-import { GtTypeHistoryModule } from "./gtTypeHistory/gtTypeHistory.module";
-import { GtTypeIntegrationModule } from "./gtTypeIntegration/gtTypeIntegration.module";
-import { GtTypeListModule } from "./gtTypeList/gtTypeList.module";
-import { GtTypeValidationModule } from "./gtTypeValidation/gtTypeValidation.module";
-import { GtTypeCalibrationModule } from "./gtTypeCalibration/gtTypeCalibration.module";
+import { SnParams }  from './snParams.component';
+import { snParamsState } from './snParams.state';
 
 @NgModule({
   imports: [
@@ -19,22 +11,22 @@ import { GtTypeCalibrationModule } from "./gtTypeCalibration/gtTypeCalibration.m
     FormsModule,
     UIRouterModule.forChild({
       states: [
-        gtTypeState
+        snParamsState
       ]
     }),
-    GtTypeValidationModule,
-    GtTypeListModule,
-    GtTypeIntegrationModule,
-    GtTypeHistoryModule,
-    GtTypeEscalationModule,
-    GtTypeCommentsModule,
-    GtTypeActivationModule,
-    GtTypeCalibrationModule,
-    // GtTypeUiConfigModule,
+    // SnParamsValidationModule,
+    // SnParamsListModule,
+    // SnParamsIntegrationModule,
+    // SnParamsHistoryModule,
+    // SnParamsEscalationModule,
+    // SnParamsCommentsModule,
+    // SnParamsActivationModule,
+    // SnParamsCalibrationModule,
+    // SnParamsUiConfigModule,
   ],
-  declarations: [ GtType ],
+  declarations: [ SnParams ],
   entryComponents: []
 })
-class GtTypeModule { }
+class SnParamsModule { }
 
-export { GtTypeModule };
+export { SnParamsModule };

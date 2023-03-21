@@ -1,25 +1,25 @@
 import { Injectable } from "@angular/core";
 import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
-import { GtTypeRequestDTO } from "src/sm_client/app/common/dataservice/dto/gtTypeRequestDTO.model";
+import { SnParamsRequestDTO } from "src/sm_client/app/common/dataservice/dto/snParamsRequestDTO.model";
 import { TipGridColumn } from "../../../tipBasicComponents/grid/grid.types";
 
 @Injectable({
     providedIn: 'root',
 })
-export class GtTypeListService {
+export class SnParamsListService {
     constructor (private angularDataService: AngularDataService) {
     }
 
-    getGTTypeList (params: GtTypeRequestDTO) {
-        return this.angularDataService.getGTTypeList( params );
+    getSnParamsList (params: SnParamsRequestDTO) {
+        return this.angularDataService.getSnParamsList( params );
     }
 
-    getGTTypeListGridColumns ( lang ): TipGridColumn[] {
+    getSnParamsListGridColumns ( lang ): TipGridColumn[] {
         let columns: TipGridColumn[] = [
             {
                 "alignment": 'center',
                 "dataField": 'gtype',
-                "caption":   lang['GT_TYPE']
+                "caption":   lang['SN_PARAMS']
             },
             {
                 "alignment": 'center',

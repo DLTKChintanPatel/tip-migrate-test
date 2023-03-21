@@ -1,8 +1,8 @@
 import { Component, OnInit, OnDestroy, ViewChild } from "@angular/core";
-import { GtTypeCommonController } from "../gtTypeCommon.controller";
+import { SnParamsCommonController } from "../snParamsCommon.controller";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
-import { GtTypeDomain } from "../gtType.domain";
-import { GtTypeActivationService } from "./gtTypeActivation.service";
+import { SnParamsDomain } from "../snParams.domain";
+import { SnParamsActivationService } from "./snParamsActivation.service";
 import { frequencyTypeList } from "../../../common/enums-angular";
 import { BasicDropdownElement } from "src/sm_client/app/types/tipBasicTypes";
 import $log from 'hlog';
@@ -10,13 +10,13 @@ import { LazyLoadedChildHelper } from "src/sm_client/app/sharedTools/LazyLoadedC
 import { NotificationTemplateFindFormComponent, NotificationTemplateFindFormEvent } from "../../../common/findFormAngular/notificationTemplateFindForm/notificationTemplateFindForm.component";
 import { CleanUpEvents, StateTransitionInfo } from "../../../baseComponent.controller";
 import { getAllowTypeList } from "src/sm_client/app/utils/tipUtils";
-import { GtTypeService } from "../gtType.service";
+import { SnParamsService } from "../snParams.service";
 
 @Component({
-	selector: 'gt-type-activation',
-    templateUrl: './gtTypeActivation.html'
+	selector: 'sn-params-activation',
+    templateUrl: './snParamsActivation.html'
   })
-export class GtTypeActivation extends GtTypeCommonController implements OnInit, OnDestroy {
+export class SnParamsActivation extends SnParamsCommonController implements OnInit, OnDestroy {
 	frequencyNumberStatus: boolean;
 	frequencyTypeList: BasicDropdownElement[];
 	allowTypeList: BasicDropdownElement[];
@@ -30,9 +30,9 @@ export class GtTypeActivation extends GtTypeCommonController implements OnInit, 
         this.notificationTemplateFindForm.componentSetter(element);
     }
 
-    constructor(domain: GtTypeDomain, public tipSharedService: TipSharedService, 
-        private gtTypeActivationService: GtTypeActivationService, gtTypeService: GtTypeService) {
-        super("gtType", domain, tipSharedService, gtTypeService);
+    constructor(domain: SnParamsDomain, public tipSharedService: TipSharedService, 
+        private snParamsActivationService: SnParamsActivationService, snParamsService: SnParamsService) {
+        super("snParams", domain, tipSharedService, snParamsService);
 		
         this.frequencyNumberStatus = true;
         this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
@@ -83,7 +83,7 @@ export class GtTypeActivation extends GtTypeCommonController implements OnInit, 
 
     notificationTemplateGridClickOK(template: NotificationTemplateFindFormEvent): void {
         if (template) {
-            this.domain.gtType.gtTypeExt[this.templateFindFormDataField] = template.description;
+            this.domain.snParams.snParamsExt[this.templateFindFormDataField] = template.description;
             this.dataModified();
         }
     }

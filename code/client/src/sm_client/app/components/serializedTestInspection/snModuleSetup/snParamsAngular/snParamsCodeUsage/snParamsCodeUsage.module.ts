@@ -2,8 +2,8 @@ import { CommonModule } from "@angular/common";
 import { NgModule } from "@angular/core";
 import { FormsModule } from "@angular/forms";
 import { UIRouterModule } from "@uirouter/angular";
-import { GtTypeIntegration } from "./gtTypeIntegration.component";
-import { gtTypeIntegrationState } from "./gtTypeIntegration.state";
+import { SnParamsIntegration } from "./snParamsIntegration.component";
+import { snParamsIntegrationState } from "./snParamsIntegration.state";
 import { TipAttributeDirectivesModule } from "src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module";
 
 @NgModule({
@@ -13,12 +13,12 @@ import { TipAttributeDirectivesModule } from "src/sm_client/app/common/tipAttrib
       TipAttributeDirectivesModule,
       UIRouterModule.forChild({
         states: [
-            gtTypeIntegrationState
+            snParamsIntegrationState
         ]
       })
     ],
-    declarations: [ GtTypeIntegration ],
+    declarations: [ SnParamsIntegration ],
   })
-  class GtTypeIntegrationModule { }
+  class SnParamsIntegrationModule { }
   
-  export { GtTypeIntegrationModule };
+  export { SnParamsIntegrationModule };

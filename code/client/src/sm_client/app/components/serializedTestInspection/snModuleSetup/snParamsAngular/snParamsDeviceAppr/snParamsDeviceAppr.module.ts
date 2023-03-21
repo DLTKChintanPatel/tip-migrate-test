@@ -14,12 +14,12 @@ import { SkillLevelFindFormModule } from "src/sm_client/app/components/common/fi
       SkillLevelFindFormModule,
       UIRouterModule.forChild({
         states: [
-            gtTypeEscalationState
+            snParamsEscalationState
         ]
       })
     ],
-    declarations: [ GtTypeEscalation ],
+    declarations: [ SnParamsEscalation ],
   })
-  class GtTypeEscalationModule { }
+  class SnParamsEscalationModule { }
   
-  export { GtTypeEscalationModule };
+  export { SnParamsEscalationModule };

@@ -2,8 +2,8 @@ import { CommonModule } from "@angular/common";
 import { NgModule } from "@angular/core";
 import { FormsModule } from "@angular/forms";
 import { UIRouterModule } from "@uirouter/angular";
-import { GtTypeList } from "./gtTypeList.component";
-import { gtTypeListState } from "./gtTypeList.state";
+import { SnParamsList } from "./snParamsList.component";
+import { snParamsListState } from "./snParamsList.state";
 import { GridModule } from "../../../tipBasicComponents/grid/grid.module";
 
 @NgModule({
@@ -13,12 +13,12 @@ import { GridModule } from "../../../tipBasicComponents/grid/grid.module";
       GridModule,
       UIRouterModule.forChild({
         states: [
-            gtTypeListState
+            snParamsListState
         ]
       })
     ],
-    declarations: [ GtTypeList ],
+    declarations: [ SnParamsList ],
   })
-  class GtTypeListModule { }
+  class SnParamsListModule { }
   
-  export { GtTypeListModule };
+  export { SnParamsListModule };
