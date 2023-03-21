@@ -2,6 +2,7 @@ import { Injectable } from "@angular/core";
 import { map } from "rxjs/operators";
 import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
 import { GtToolClassRequestDTO } from "src/sm_client/app/common/dataservice/dto/GtToolClassRequestDTO.model";
+import { CopyWizardGtmasterRecordsSaveRequestDTO } from "src/sm_client/app/common/dataservice/dto/copyWizardGtmasterRecordsSaveRequestDTO.model";
 import { CustomElementGetRequestDTO } from "src/sm_client/app/common/dataservice/dto/customElementGetRequestDTO.model";
 import { EnableCustomDataCaptureRequestDTO } from "src/sm_client/app/common/dataservice/dto/enableCustomDataCaptureRequestDTO.model";
 import { GetAssetStatusListRequestDTO } from "src/sm_client/app/common/dataservice/dto/getAssetStatusListRequestDTO.model";
@@ -24,7 +25,7 @@ import { RecordLockingRequestDTO } from "src/sm_client/app/common/dataservice/dt
 export class GtMasterService {
     constructor(private angularDataService: AngularDataService) {}
 
-    saveCopyWizardGtMasterRecords(params) {
+    saveCopyWizardGtMasterRecords(params: CopyWizardGtmasterRecordsSaveRequestDTO) {
         return this.angularDataService.saveCopyWizardGtMasterRecords(params).pipe(
             map(res => res.body)
         );

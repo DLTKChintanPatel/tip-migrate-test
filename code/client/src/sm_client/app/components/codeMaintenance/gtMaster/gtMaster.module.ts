@@ -5,6 +5,7 @@ import { UIRouterModule } from "@uirouter/angular";
 import { GtMasterComponent } from "./gtMaster.component";
 import { gtMasterState } from "./gtMaster.state";
 import { GtMasterGridViewModule } from "./gtMasterGridview/gtMasterGridview.module";
+import { GtMasterIdentificationModule } from "./gtMasterIdentification/gtMasterIdentification.module";
 
 @NgModule({
     imports: [
@@ -14,6 +15,7 @@ import { GtMasterGridViewModule } from "./gtMasterGridview/gtMasterGridview.modu
             states: [gtMasterState]
         }),
         GtMasterGridViewModule,
+        GtMasterIdentificationModule,
     ],
     declarations: [GtMasterComponent],
 })

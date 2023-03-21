@@ -5,5 +5,8 @@ export const gtMasterState: Ng2StateDeclaration = {
     name: 'app.gtmaster',
     url: '/gtmaster',
     component: GtMasterComponent,
+    params: {
+        "accessType": null,
+    },
     abstract: true
 }
