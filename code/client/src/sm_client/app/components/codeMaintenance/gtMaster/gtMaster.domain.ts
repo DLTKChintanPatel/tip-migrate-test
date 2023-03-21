@@ -2,8 +2,12 @@ import { Injectable } from "@angular/core";
 import { EventQueueService } from "src/sm_client/app/appEvent/event.queue.service";
 import { QueryBuilderConfig, QueryBuilderQueryType } from "../../tipBasicComponents/query-builder/query-builder.types";
 import DataSource from "devextreme/data/data_source";
+import { TipInfoDrilldownComponent } from "../../common/tipInfoDrilldown/tipInfoDrilldown.component";
+import { LazyLoadedChildHelper } from "src/sm_client/app/sharedTools/LazyLoadedChildHelper";
+import { GtCategoryResponseDTO } from "src/sm_client/app/common/dataservice/dto/gtCategoryResponseDTO.model";
 
-export type GtMasterDomainEventType = "SAVE_DATA" | "CANCEL_DATA" | "CANCEL_DATA" | "DELETE_DATA" | "DELETE_DATA" | "RECORD_CHANGED" | "RECORD_CHANGED" | "GT_MASTER_PRINT_LABELS";
+export type GtMasterDomainEventType = "SAVE_DATA" | "CANCEL_DATA" | "DELETE_DATA" | "RECORD_CHANGED" 
+    | "GT_MASTER_PRINT_LABELS" | "SET_WARNING_MESS";
 
 
 @Injectable({
@@ -24,7 +28,7 @@ export class GtMasterDomain extends EventQueueService<GtMasterDomainEventType, a
     isGtMasterRecReadOnly: boolean;
     copyWizardNewRecordAssetNumber: string;
     copyWizardNewRecordList: any[];
-    lockedToolNum: number;
+    lockedToolNum: number | string;
     enablePrintLable: boolean;
     gtMaster: any;
     allAttachmentBarSettings: any[];
@@ -53,6 +57,9 @@ export class GtMasterDomain extends EventQueueService<GtMasterDomainEventType, a
     lastQuery: QueryBuilderQueryType;
     qfQuery: any;
     viewTransactionListGridData: any;
+    isGtMasterUpdating: boolean;
+    gtCategoryList: GtCategoryResponseDTO[];
+    infoDrillDown = new LazyLoadedChildHelper<TipInfoDrilldownComponent>();
 
     constructor() {
         super();   
