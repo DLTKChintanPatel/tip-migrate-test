@@ -10670,6 +10670,11 @@ export class AngularDataService {
     getIpRecord(params: IpRecordRequestDTO) {
         return this.doPut<IpRecordResponseDTO>("ip/getIpRecord", params);
     }
+    
+    saveOrUpdateDefaultCalibration(params: GtCalCriteriaSpecificCalibrationRequestDTO) {
+        return this.doPut<GtCalCriteriaSpecificCalibrationResponseDTO>("cm/saveOrUpdateSpecificCalibration", params);
+    }
+
     getProgramNcrApprovalData(params: ProgramListRequestDTO) {
         return this.doPut<ProgramNcrApprovalDataResponseDTO>('ncGeneral/getProgramNcrApprovalData', params);
     }
