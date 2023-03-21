@@ -143,7 +143,7 @@ export class CaFollowUpComponent extends CorrectiveActionCommonController implem
 			this.setLanguageFromUiConfiguration();
 		}
 
-		this.subscribeToEventQueueService(this.domain, "SAVE_CONFIGURATION", () => {
+		this.subscribeToEventQueueService(this.caTypeDomain, "SAVE_CONFIGURATION", () => {
 			this.saveConfiguration();
 		});
 
@@ -379,8 +379,8 @@ export class CaFollowUpComponent extends CorrectiveActionCommonController implem
                     }
                     // rjw: following NC pattern as we will be layering in other things like edit without reversing soon
                     let userCanEdit = (this.domain.userHasEditAccess && this.caRecord && this.caRecord.caStatus && !this.caData.recordAlreadyLocked && this.domain.relatedCaTypeAllowsEdit);
-                    let canEditWithoutReverse = this.caRecord.caStatus != 'VD' && ((this.caRecord.caStatus != 'CLS' && this.domain.getCaPwadmin().alwEditWoRev == 'T') ||
-                    (this.caRecord.caStatus == 'CLS' && this.domain.getCaPwadmin().alwEditWoRevCls == 'T'));
+                    let canEditWithoutReverse = this.caRecord.caStatus != 'VD' && ((this.caRecord.caStatus != 'CLS' && this.domain.getCaPwadmin()?.alwEditWoRev == 'T') ||
+                    (this.caRecord.caStatus == 'CLS' && this.domain.getCaPwadmin()?.alwEditWoRevCls == 'T'));
                     this.canEditThisStatus = userCanEdit && (this.caRecord.caStatus == "WFL" || canEditWithoutReverse);
                     this.setIsStatusViewOnly(!this.canEditThisStatus);
                     this.canEditWithoutReverse = canEditWithoutReverse;
@@ -764,7 +764,7 @@ export class CaFollowUpComponent extends CorrectiveActionCommonController implem
             this.setElementState( "caDateEff", "F", "O", "F", this.caType.editDateEffOnFlwTab );
             this.setElementState( "caEffectQty", "F", "O", "F", this.caType.editQtyEffOnFlwTab );
             this.setElementState( "caEffectUnit", "F", "O", "F", this.caType.editUnitEffOnFlwTab );
-            this.setElementState( "caFlwActionDue", this.domain.getCaPwadmin().allowDateActionEdit == 'T' ? 'F' : 'T', "O", this.caType.forceDateActionDue, this.caType.editDateActDueOnFlwTab );
+            this.setElementState( "caFlwActionDue", this.domain.getCaPwadmin()?.allowDateActionEdit == 'T' ? 'F' : 'T', "O", this.caType.forceDateActionDue, this.caType.editDateActDueOnFlwTab );
             this.setElementState( "followupText", this.shouldDisableStandardTextButton() ? "T" : "F", "O", this.caType.reqFollowupComment == "P" ? "T" : "F", this.caType.editFlwCommOnFlwTab );
             // setTimeout(() =>{
             //     $('#followupText').attr('contenteditable', !this.lookUpUIElementById.get("followupText").isReadOnly);
@@ -892,13 +892,13 @@ export class CaFollowUpComponent extends CorrectiveActionCommonController implem
     /**Assign typeCodeChange event so the when user click on validation icons, we can update the caType in domain. Somehow two way binding doesn't work*/
     assignTypeCodeChangeEvent(): void {
         let combinedArrayOfAllSection = [ this.followUpView, this.reinspectionResultView, this.effectivityView, this.d6PermanentCorrectiveView, this.adminDrawerView, this.popupView ];
-        uiLayoutUtils.assignTypeCodeChangeEvent(combinedArrayOfAllSection, this.updateCaType);
+        uiLayoutUtils.assignTypeCodeChangeEvent(combinedArrayOfAllSection, this.updateCaType.bind(this));
     }
 
 	setIsStatusViewOnly(disabled?: boolean): void {
 		disabled = disabled || !this.domain.relatedCaTypeAllowsEdit;
 		this.isStatusViewOnly = disabled;
-		if (this.caRecord && this.caRecord.caStatus != "WFL" || this.domain.getCaPwadmin().allowProcWfl !== "T") {
+		if (this.caRecord && this.caRecord.caStatus != "WFL" || this.domain.getCaPwadmin()?.allowProcWfl !== "T") {
 			disabled = true;
 		}
 		this.domain.setProcessEnabled(!disabled);
@@ -1529,7 +1529,7 @@ export class CaFollowUpComponent extends CorrectiveActionCommonController implem
 
 	shouldDisableStandardTextButton(): boolean {
         return this.isStatusViewOnly || !this.caRecord || this.isCaStatusInWflPrevStatus(this.caRecord.caStatus)
-            || !(this.caRecord.caStatus == "WFL" || (this.caType.editFlwCommOnFlwTab == "T" && this.canEditWithoutReverse));
+            || !(this.caRecord.caStatus == "WFL" || (this.caType?.editFlwCommOnFlwTab == "T" && this.canEditWithoutReverse));
     }
 
     isCaStatusInWflPrevStatus(caStatus): boolean {
