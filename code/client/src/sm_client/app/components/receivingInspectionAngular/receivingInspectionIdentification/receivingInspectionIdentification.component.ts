@@ -66,7 +66,12 @@ export class ReceivingInspectionIdentification extends ReceivingInspectionCommon
     receiving: boolean;
     updating: boolean;
     parentScope: ReceivingInspectionIdentification;
-    @ViewChild(TipAdminUiDrawerComponent) adminUiDrawer: TipAdminUiDrawerComponent;
+    // @ViewChild(TipAdminUiDrawerComponent) adminUiDrawer: TipAdminUiDrawerComponent;
+    @ViewChild(TipAdminUiDrawerComponent) set adminUiDrawerInit(element: TipAdminUiDrawerComponent) {
+        if(element) {
+            element.handleAdminUIPaneOpenClose('RIIdentificationParentId', false);
+        }
+    }
     
     loginIdFindForm = new LazyLoadedChildHelper<LoginIdFindFormComponent>();
     @ViewChild(LoginIdFindFormComponent) set LoginIdFindFormInit(e: LoginIdFindFormComponent) {
@@ -185,13 +190,13 @@ export class ReceivingInspectionIdentification extends ReceivingInspectionCommon
             }
         });
 
-        this.subscribeToEventQueueService(this.domain, 'CANCEL_RI_PARAMETERS_CHANGES', () => {
+        this.subscribeToEventQueueService(this.riParametersDomain, 'CANCEL_RI_PARAMETERS_CHANGES', () => {
             this.domain.clear();
             this.domain.setRiSetup(this.riParametersDomain.currentSelectedRevision);
             this.initializeUILayout();
         });
 
-        this.subscribeToEventQueueService(this.domain, 'CREATE_RI_PARAMETER_REVISION', () => {
+        this.subscribeToEventQueueService(this.riParametersDomain, 'CREATE_RI_PARAMETER_REVISION', () => {
             this.domain.setRiSetup(this.riParametersDomain.currentSelectedRevision);
             this.initializeUILayout();
         });
@@ -203,7 +208,7 @@ export class ReceivingInspectionIdentification extends ReceivingInspectionCommon
             });
         });
 
-        this.subscribeToEventQueueService(this.domain, 'UI_CONFIG_LANGUAGE_CHANGED', () => {
+        this.subscribeToEventQueueService(this.riParametersDomain, 'UI_CONFIG_LANGUAGE_CHANGED', () => {
             this.setLanguageFromUiConfiguration();
         });
 
@@ -221,11 +226,6 @@ export class ReceivingInspectionIdentification extends ReceivingInspectionCommon
         super.onDestroy();
     }
     ngAfterViewInit(): void {
-        // this.riIdentAuditGridHelper = new GridHelper(this.dataService, this.riIdentAuditGridContainer, this.riIdentAuditGenericName, this.riIdentAuditGrid.getGridInstance());
-        // this.riTransactAuditGridHelper = new GridHelper(this.dataService, this.riTransactAuditGridContainer, this.riTransactAuditGenericName, this.riTransactAuditGrid.getGridInstance());
-        // this.riTransactAuditGridConfig = this.getRiTransactAuditGridConfig(this);
-        // this.riIdentAuditGridConfig = this.getRiIdentAuditGridConfig(this);
-
         this.initializeUILayout();
         if (!this.objectIsEmpty(this.domain.currentSelectedRI) && this.domain.isIdentificationTabEdited == false) {
             this.initializeRiIdentificationFields();
@@ -236,16 +236,9 @@ export class ReceivingInspectionIdentification extends ReceivingInspectionCommon
         if (this.stateInfoService.getCurrentState().includes('uiconfiguration')) {
             this.isFromRiUIConfig = true;
             this.domain.clear();
-            // this.riParametersDomain = riParametersDomain;
             this.domain.setRiSetup(this.riParametersDomain.currentSelectedRevision);
             this.setLanguageFromUiConfiguration();
         }
-        
-        if (this.isFromRiUIConfig && this.userData.isWebAdmin) {
-            let displayAdminPane = false;
-            this.adminUiDrawer.handleAdminUIPaneOpenClose("RIIdentificationParentId", displayAdminPane);
-        }
-
     }
 
     setLanguageFromUiConfiguration() {

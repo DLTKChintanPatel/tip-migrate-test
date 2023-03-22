@@ -180,18 +180,18 @@ export class NonTraceableResult extends RIResultController implements OnInit, On
             }
         });
 
-        this.subscribeToEventQueueService(this.domain, 'CANCEL_RI_PARAMETERS_CHANGES', () => {
+        this.subscribeToEventQueueService(this.riParametersDomain, 'CANCEL_RI_PARAMETERS_CHANGES', () => {
             self.domain.clear();
             self.domain.setRiSetup(self.riParametersDomain.currentSelectedRevision);
             self.loadRIResultUILayout();
         });
 
-        this.subscribeToEventQueueService(this.domain, 'CREATE_RI_PARAMETER_REVISION', () => {
+        this.subscribeToEventQueueService(this.riParametersDomain, 'CREATE_RI_PARAMETER_REVISION', () => {
             self.domain.setRiSetup(self.riParametersDomain.currentSelectedRevision);
             self.loadRIResultUILayout();
         });
 
-        this.subscribeToEventQueueService(this.domain, 'UI_CONFIG_LANGUAGE_CHANGED', () => {
+        this.subscribeToEventQueueService(this.riParametersDomain, 'UI_CONFIG_LANGUAGE_CHANGED', () => {
             this.setLanguageFromUiConfiguration();
         });
 
