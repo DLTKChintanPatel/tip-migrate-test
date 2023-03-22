@@ -17,7 +17,7 @@ import { pwAdminRequestDTO } from "src/sm_client/app/common/dataservice/dto/pwAd
     selector: 'md-work-order',
     templateUrl: './mdWorkOrder.html'
 })
-export class  MdWorkOrderComponent extends MdWorkOrderCommonController implements OnInit, AfterViewInit, OnDestroy {
+export class  MdWorkOrderComponent extends MdWorkOrderCommonController implements OnInit, OnDestroy {
     
     constructor(public mdWorkOrderService: MdWorkOrderService,public domain: MdWorkOrderDomain, tipSharedService: TipSharedService) {
         super('mdWorkOrder', domain, tipSharedService);
@@ -33,11 +33,10 @@ export class  MdWorkOrderComponent extends MdWorkOrderCommonController implement
         if (this.domain.loadPriorityList) {
             this.getSfeWorkOrderPriorityList();
         }
+        this.domain.onBusinessUnitUpdated(this.userData);
     }
 
-    ngAfterViewInit(): void {
-     
-    }
+
 
     ngOnDestroy(): void {
         super.onDestroy();

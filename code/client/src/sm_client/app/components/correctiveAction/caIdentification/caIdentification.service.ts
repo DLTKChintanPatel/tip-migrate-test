@@ -1,5 +1,6 @@
 // LINT_TAG D9839E283AF929DA47068A0FF75B736AA8FB4ADB0E4B60ADC806E4E6AC6831A2
 import { Injectable } from "@angular/core";
+import { Observable } from "rxjs";
 import { map } from "rxjs/operators";
 import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
 import { BaseRequestDTO } from "src/sm_client/app/common/dataservice/dto/baseRequestDTO.model";
@@ -20,6 +21,12 @@ import { SupplierDefaultContactRequestDTO } from "src/sm_client/app/common/datas
 import { SupplierNameRequestDTO } from "src/sm_client/app/common/dataservice/dto/supplierNameRequestDTO.model";
 import { WorkCenterListRequestDTO } from "src/sm_client/app/common/dataservice/dto/workCenterListRequestDTO.model";
 import { WorkOrderRequestDTO } from "src/sm_client/app/common/dataservice/dto/workOrderRequestDTO.model";
+import { ChProductComplaintListDTO } from "../../../common/dataservice/dto/chProductComplaintListDTO.model";
+import { CmCreateOrUpdateRequestDTO } from "../../../common/dataservice/dto/cmCreateOrUpdateRequestDTO.model";
+import { FmeTaskPlanSaveRequestDTO } from "../../../common/dataservice/dto/fmeTaskPlanSaveRequestDTO.model";
+import { NclineListDTO } from "../../../common/dataservice/dto/nclineListDTO.model";
+import { RskTaskPlanListResponseDTO } from "../../../common/dataservice/dto/rskTaskPlanListResponseDTO.model";
+import { RskTaskPlanSaveRequestDTO } from "../../../common/dataservice/dto/rskTaskPlanSaveRequestDTO.model";
 import { TipGridColumn } from "../../tipBasicComponents/grid/grid.types";
 
 @Injectable({
@@ -116,6 +123,26 @@ export class CaIdentificationService {
     getPartNumberList(params: FindPartNumberRequestDTO) {
         return this.angularDataService.getPartNumberList(params);
       }
+    
+    saveNcDiscrepancy(request: NclineListDTO) {
+        return this.angularDataService.saveNcDiscrepancy(request).pipe(map(result => result.body));
+    }
+
+    saveChProductComplaint(params: ChProductComplaintListDTO) {
+        return this.angularDataService.saveChProductComplaint(params).pipe(map(response => response.body));
+    }
+
+    saveFmeTaskPlans(request: FmeTaskPlanSaveRequestDTO) {
+        return this.angularDataService.saveFmeTaskPlans(request).pipe(map(res => res.body));
+    }
+
+    saveRskTaskPlans(params: RskTaskPlanSaveRequestDTO): Observable<RskTaskPlanListResponseDTO> {
+        return this.angularDataService.saveRskTaskPlans(params).pipe(map(response => response.body));
+    }
+    
+    saveOrUpdateCmRecord(params: CmCreateOrUpdateRequestDTO) {
+        return this.angularDataService.saveOrUpdateCmRecord(params).pipe(map(result => result.body));
+    }
 
     getAssociatedPartNumbersColumns(lang: Map<string, string>, self: any): TipGridColumn[] {
         let columns: TipGridColumn[] = [
