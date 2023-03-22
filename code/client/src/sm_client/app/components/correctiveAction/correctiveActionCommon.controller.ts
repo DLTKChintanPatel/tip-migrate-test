@@ -54,6 +54,7 @@ import { CaHumanFactorCategory } from "../../common/dataservice/domain/caHumanFa
 import { SupplierRestrictionObj } from "../../types/tipBasicTypes";
 import { uiLayoutUtils } from "../../utils/uiLayoutUtils";
 import { CaPwadmin } from "../../common/dataservice/domain/caPwadmin.model";
+import { CaTaskPlanDTO } from "../../common/dataservice/dto/caTaskPlanDTO.model";
 
 export type CaLineAny = CalineD & CalineCaCo & CalineCls;
 
@@ -75,6 +76,16 @@ export type CaLineItem = CalineD & CalineCaCo & CalineCls & {
     correctCodeDescription?: string;
     effectVerifiedBy?: string;
 };
+
+export interface CaTaskPlanExtended extends CaTaskPlanDTO {
+    inspectCompleteBool?: boolean;
+    taskCompleteBool?: boolean;
+    isEditable?: boolean;
+    taskCompleteIsEditable?: boolean;
+    inspectCompleteIsEditable?: boolean;
+    isTaskCompleting?: boolean;
+    isTaskReopening?: boolean;
+}
 
 
 export class CorrectiveActionCommonController extends BaseComponentController {
@@ -826,13 +837,13 @@ export class CorrectiveActionCommonController extends BaseComponentController {
     /**Save screen to custom elements relation in database */
     updateRecordsToElementsRelation(): void {
         let elementSpecData: ElementSpecificDataDTO[] = [];
-        for (let element in this.lookUpUIElementById) {
-            if (this.lookUpUIElementById[element].isCustomElement) {
+        for (let value of this.lookUpUIElementById.values()) {
+            if (value.isCustomElement) {
                 let spec: ElementSpecificDataDTO = {};
-                spec.elementId = this.lookUpUIElementById[element].elementId;
-                spec.isRequired = this.lookUpUIElementById[element].isRequired ? "T" : "F";
-                spec.isLocked = this.lookUpUIElementById[element].isLocked ? "T" : "F";
-                spec.canFlowOver = this.lookUpUIElementById[element].canFlowOver ? "T" : "F";
+                spec.elementId = (value.elementId) as number;
+                spec.isRequired = value.isRequired ? "T" : "F";
+                spec.isLocked = value.isLocked ? "T" : "F";
+                spec.canFlowOver = value.canFlowOver ? "T" : "F";
                 elementSpecData.push(spec);
             }
         }
@@ -1397,11 +1408,13 @@ export class CorrectiveActionCommonController extends BaseComponentController {
                 if (duplicateElement) {
                     this.tipSharedService.messageDialogBoxService.show(this.getVariMessage("DUPLICATE_DATA_SEGMENT_IN_TAB"), this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
-                    let newElementToAdd =  lodash.cloneDeep(selectedElements[i]);
+                    // let newElementToAdd =  lodash.cloneDeep(selectedElements[i]);
                     // newElementToAdd.isRequired = 'T';
-                    this.prepareElementToDisplay(newElementToAdd, true);
+                    // this.prepareElementToDisplay(newElementToAdd, true);
+                    let newElement = lodash.cloneDeep(selectedElements[i]);
+                    let newElementToAdd = this.prepareElementToDisplay(newElement, true);
                     this.adminDrawerView.push(newElementToAdd);
-                    this.lookUpUIElementById[newElementToAdd.id] = newElementToAdd;
+                    this.lookUpUIElementById.set(newElementToAdd.id, newElementToAdd);
                     this.hasCustomElement = true;
                     this.isCustomElementUpdated = true;
                     this.caTypeDomain.saveDataDisable = false;

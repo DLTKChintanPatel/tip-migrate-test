@@ -44,6 +44,7 @@ import {
     GetItemMasterQueryResponseObject
 } from "../../../../common/dataservice/dto/getItemMasterQueryResponseObject.model";
 import {listNullOrEmpty} from "../../../../utils/listUtils";
+import lodash from 'lodash';
 
 @Component({
     selector: 'item-master-list',
@@ -404,6 +405,7 @@ export class ItemMasterList extends ItemMasterCommonController implements OnInit
                             this.domain.currentGridResults[dataGrid.getRowIndexByKey(keys[i])] = data.itemMasterList[i] as unknown as GetItemMasterQueryResponseObject;
                             this.updatePivotDataSource();
                         }
+                        this.domain.originalGridData = lodash.cloneDeep(this.domain.currentGridResults);
                         this.domain.currentSelectedRecord = this.domain.currentGridResults[this.domain.currentRecordIndex];
                     }
                 }
