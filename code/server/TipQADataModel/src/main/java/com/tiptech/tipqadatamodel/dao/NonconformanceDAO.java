@@ -6507,4 +6507,24 @@ public class NonconformanceDAO extends BaseDAO {
         return response;
     }
 
+    public Boolean getMarkNoNaAppr(Session session, long ncsn, String businessUnit, List<String> buList) {
+        if(session == null){
+            session = sessionFactory.getCurrentSession();
+        }
+        StringBuilder sql = new StringBuilder(2048);
+        sql.append(
+                " SELECT 1 FROM G_DISP_CODES GDC, NCLINE_D NC  " +
+                        " WHERE GDC.BUSINESS_UNIT IN (:buList) " +
+                        " AND NC.BUSINESS_UNIT = :businessUnit " +
+                        " AND NC.NCSN = :ncsn " +
+                        " AND NC.DISPOSITION = GDC.DIS_CODE " +
+                        " AND GDC.MARK_NO_NA_APPR = 'T' "
+        );
+        NativeQuery query = session.createNativeQuery(sql.toString());
+        query.setParameter("ncsn", ncsn);
+        query.setParameter("businessUnit", businessUnit);
+        query.setParameter("buList", buList);
+        return !query.list().isEmpty();
+    }
+
 }
