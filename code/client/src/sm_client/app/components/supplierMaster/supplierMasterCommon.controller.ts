@@ -20,6 +20,7 @@ import { CustomElementDTO } from "../../common/dataservice/dto/customElementDTO.
 import { SrCustomDataGetRequestDTO } from "../../common/dataservice/dto/srCustomDataGetRequestDTO.model";
 import { MemoRequestDTO } from "../../common/dataservice/dto/memoRequestDTO.model";
 import { AngularDataService } from "../../common/dataservice/angularDataService.service";
+import { SrCustomDataSaveRequestDTO } from "../../common/dataservice/dto/srCustomDataSaveRequestDTO.model";
 
 export interface SrCategoryList extends SrCategoryDTO {
     'displayName'?: string;
@@ -510,23 +511,23 @@ export class SupplierMasterCommonController extends BaseComponentController {
     }
 
      /**Save custom element data in DB*/
-     saveCustomElementsData(smRecord: any): Promise<[]> {
-        // let dataToSave: CustomElementDataDTO[] = this.createCustomElementDataDto();
-        // if (rskRecord && rskRecord.rsksn) {
-        //     let params: RskCustomDataSaveRequestDTO = {
-        //         "customElementsData": dataToSave,
-        //         "loginId":            this.userData.loginId,
-        //         "businessUnit":       this.userData.businessUnit,
-        //         "rsksn":              rskRecord.rsksn,
-        //         "screenName":         this.name
-        //     };
-        //     firstValueFrom(this.riskManagementService.saveCustomElementDataForRsk(params)).then(data => {
-        //         if (data.message) {
-        //             this.showWarningMessage(data.message);
-        //         }
-        //         return [];
-        //     });
-        // }
+     saveCustomElementsData(smRecord: any, isVendorLevelSegment?: boolean): Promise<[]> {
+        let dataToSave: CustomElementDataDTO[] = this.createCustomElementDataDto();
+        if (smRecord) {
+            let params: SrCustomDataSaveRequestDTO = {
+                "customElementsData": dataToSave,
+                "loginId":            this.userData.loginId,
+                "businessUnit":       this.userData.businessUnit,
+                "vnumber":            isVendorLevelSegment ? smRecord.supplier : smRecord.supplier + '|' + smRecord.siteCode,
+                "screenName":         this.name
+            };
+            firstValueFrom(this.supplierMasterService.saveCustomElementDataForSr(params)).then(data => {
+                if (data.message) {
+                    this.showWarningMessage(data.message);
+                }
+                return [];
+            });
+        }
         return Promise.resolve([]);
     }
 

@@ -2535,6 +2535,12 @@ import { SupplierPartCertificationListDTO } from './dto/supplierPartCertificatio
 import { SupplierProcessCapabilityListResponseDTO } from './dto/supplierProcessCapabilityListResponseDTO.model';
 import { ResultAndMessage } from './util/resultAndMessage.model';
 import { SubtierSupplierAddDTO } from './dto/subtierSupplierAddDTO.model';
+import { SiteDetailsCreateOrUpdateRequestDTO } from './dto/siteDetailsCreateOrUpdateRequestDTO.model';
+import { SiteDetailsCreateOrUpdateResponseDTO } from './dto/siteDetailsCreateOrUpdateResponseDTO.model';
+import { SrCustomDataSaveRequestDTO } from './dto/srCustomDataSaveRequestDTO.model';
+import { SiteDetailsRequestDTO } from './dto/siteDetailsRequestDTO.model';
+import { SiteDetailsResultDTO } from './dto/siteDetailsResultDTO.model';
+import { SiteDetailsListResultDTO } from './dto/siteDetailsListResultDTO.model';
 
 
 const HTTP = new WeakMap();
@@ -10877,6 +10883,10 @@ export class AngularDataService {
     validatePartAndMfgPart(params: PartValidateRequestDTO, hideLoadPanel: boolean) {
         return this.doPut<ResultAndMessage>('sm/validatePart', params, hideLoadPanel);
     }
+    
+    saveSmAddress(params: SiteDetailsCreateOrUpdateRequestDTO) {
+        return this.doPut<SiteDetailsCreateOrUpdateResponseDTO>('sm/createOrUpdateSiteDetails', params);
+    }
 
     getSMPartCertification(params: BaseSupplierRequestDTO) {
         return this.doPut<SrPnCertListDTO>('sm/supplierPartCertifications/list', params);
@@ -10972,6 +10982,18 @@ export class AngularDataService {
 
     getCapabilities(params: CodeRequestDTO) {
         return this.doPut<CapabilityCodesListResponseDTO>('configuration/capability/list', params);
+    }
+
+   saveCustomElementDataForSr(params: SrCustomDataSaveRequestDTO) {
+        return this.doPut<CustomElementSaveResponseDTO>('sr/dataCapture/saveData', params);
+    }
+
+    getSiteDetails(params: SiteDetailsRequestDTO) {
+        return this.doPut<SiteDetailsResultDTO>('supplierMaster/getSiteDetails', params);
+    }
+
+    getSiteDetailsList(params: BaseSupplierRequestDTO) {
+        return this.doPut<SiteDetailsListResultDTO>('sm/getSiteDetailsList', params);
     }
 }
 

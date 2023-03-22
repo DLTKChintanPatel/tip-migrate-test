@@ -1,1 +1,68 @@
 <!-- --ignore-html-conversion -->
+<div role="tabpanel" class="tab-pane active" id="tab_identification">
+    <div id="SMAddressParentId" class="white-bk">
+        <div class="row" ngIf*="!activateBySiteCode && !isFromSupplierCategoryUIConfig">
+            <span style="display:inline-block">
+                <button class="btn btn-default" [disabled]="addressEdited || !hasPrevious()" (click)="first()"><i class="glyphicon glyphicon-step-backward noMargin"></i></button>
+                <button class="btn btn-default" [disabled]="addressEdited || !hasPrevious()" (click)="prev()"><i class="glyphicon glyphicon-chevron-left noMargin"></i></button>
+                <button class="btn btn-default" [disabled]="addressEdited || !hasNext()" (click)="next()"><i class="glyphicon glyphicon-chevron-right noMargin"></i></button>
+                <button class="btn btn-default" [disabled]="addressEdited || !hasNext()" (click)="last()"><i class="glyphicon glyphicon-step-forward noMargin"></i></button>
+                <button class="btn btn-default" [disabled]="addressEdited || isSmAddressViewOnly" (click)="createAddress()"><span class="glyphicon glyphicon-plus"></span></button>
+                <button class="btn btn-default" [disabled]="isSmAddressViewOnly || addressEdited || smRecord.useForReports == 'T'" (click)="clickDeleteAddress()"><span class="glyphicon glyphicon-minus"></span></button>
+            </span>
+        </div>
+        <div class="row" ngIf*="activateBySiteCode && !isFromSupplierCategoryUIConfig">
+            <span style="display:inline-block" class="pull-left">
+                <!-- <button class="btn btn-default" [disabled]="isSmAddressViewOnly || addressEdited" (click)="createAddress()"><span class="glyphicon glyphicon-plus"></span></button> -->
+                <!-- <button class="btn btn-primary btn-md" type="button" name="button" (click)="createAddress()" [hidden]="isSmAddressViewOnly">{{vari[0].NEW}}</button> -->
+                <button class="btn btn-default" [disabled]="isSmAddressViewOnly || addressEdited" (click)="createAddress()"><span class="glyphicon glyphicon-plus"></span></button>
+                <button class="btn btn-default" [disabled]="isSmAddressViewOnly || addressEdited || smRecord.useForReports == 'T'" (click)="clickDeleteAddress()"><span class="glyphicon glyphicon-minus"></span></button>
+            </span>
+        </div>
+        <div class="row" [hidden]="!isFromSupplierCategoryUIConfig">
+            <div class="col-sm-12">
+                <div class="pull-right">
+                    <button [hidden]="!userData.isWebAdmin || supplierCategoryDomain.isSrSetupReadOnly" class="btn btn-sm btn-primary" type="button" name="button"
+                        (click)="addDataSegment()">{{vari[0].ADD_DATA_SEGMENT}}
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- <div class="row">
+            <span style="white-space:nowrap; display:inline-block" class="pull-left">
+                <button class="btn btn-default" [disabled]="isSmAddressViewOnly || addressEdited" (click)="createAddress()"><span class="glyphicon glyphicon-plus"></span></button>
+                <button class="btn btn-default" [disabled]="isSmAddressViewOnly || addressEdited || smRecord.useForReports == 'T'" (click)="clickDeleteAddress()"><span class="glyphicon glyphicon-minus"></span></button>
+            </span>
+        </div> -->
+        <tip-admin-ui-drawer 
+            connectWith="#SMAddressParentId .tipitem"
+            [elementsArray]="adminDrawerView"
+            [isVisible]="true"
+            [lang]="vari[0]"
+            *ngIf="isFromSupplierCategoryUIConfig && userData.isWebAdmin"
+            [sortableOptions]="sortableOptionsAdminDrawer">
+        </tip-admin-ui-drawer>
+        <div>
+            <tip-ui-sortable
+                connectWith="#SMAddressParentId .tipitem" 
+                className="row tipitem margin-betn-divs"
+                [(list)]="criticalView"
+                [options]="sortableOptionsCriticalView"
+                *ngIf="isFromSupplierCategoryUIConfig || (criticalView && criticalView.length > 0)">
+                <div *ngFor="let element of criticalView"
+                    class="tip-ui-sortable-item"
+                    [ngClass]="{'form-group col-xs-12 col-sm-6 col-md-4 col-lg-3': element.isVisible}" >
+                    <tip-qa-ui [lang]="vari[0]" [element]="element"></tip-qa-ui>
+                </div>
+                <div style="clear: both;"></div>
+            </tip-ui-sortable>
+        </div>
+    
+        
+    </div>
+</div>
+
+<!-- <tiploginidfindform lang="vari[0]" pagescope="vm" ngIf*="findFormLoaded.loginId"></tiploginidfindform>
+
+<tipinfodrilldownform lang='vari[0]' pagescope='vm' ngIf*="findFormLoaded.infoDrillDown"></tipinfodrilldownform> -->

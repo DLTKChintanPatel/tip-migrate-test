@@ -14,7 +14,6 @@ import { SupplierMasterDomainNew } from "../supplierMasterNew.domain";
 import { LoadLayoutRequestDTO } from "src/sm_client/app/common/dataservice/dto/loadLayoutRequestDTO.model";
 import { SmGeneralService } from "./smGeneral.svc";
 import { showModal } from "src/sm_client/app/utils/htmlComponentUtils";
-import { LoadLayoutResponseDTO } from "src/sm_client/app/common/dataservice/dto/loadLayoutResponseDTO.model";
 import { SaveLayoutRequestDTO } from "src/sm_client/app/common/dataservice/dto/saveLayoutRequestDTO.model";
 import { MESSAGE_DIALOG_BOX } from "../../common/enums-angular";
 import { firstValueFrom } from "src/sm_client/app/utils/observableUtils";
@@ -154,7 +153,6 @@ export class SmGeneralComponent extends SupplierMasterCommonController implement
 
         /** initUISortingOptions sets the bootstrap ui-sortable options. these allow ui fields to be dragged and dropped. */
     initUISortingOptions() {
-        let self = this;
         this.sortableOptionsSMDrawer = this.getSortableOptionsProperties("adminDrawerView")
         this.sortableOptionsCriticalView = this.getSortableOptionsProperties("criticalView")
         this.sortableOptionsQuantityView = this.getSortableOptionsProperties("quantityView");
@@ -513,7 +511,6 @@ export class SmGeneralComponent extends SupplierMasterCommonController implement
         }
     }
 
-
     loadSMGeneralData() {
         $log.info("loadSMGeneralData");
         this.bindDataToScreen();
@@ -851,9 +848,8 @@ export class SmGeneralComponent extends SupplierMasterCommonController implement
         }
 
         this.defaultUiFields();
-        let loadCustomElementPromise = this.loadCustomElements();
         return this.loadCustomElements().then(() => {
-            let params = {
+            let params: LoadLayoutRequestDTO = {
                 "loginId":      this.userData.loginId,
                 "screenName":   'smGeneral',
                 "typeCode":     srCategory,
@@ -1461,7 +1457,6 @@ export class SmGeneralComponent extends SupplierMasterCommonController implement
         // }, 0);
     }
 
-    // cleanup(eventType, event) {
     cleanup ( eventType?: CleanUpEvents, transitionInfo ?: StateTransitionInfo ): boolean {
         $log.info("cleanup eventType =" + eventType);
         var doLogout = true;

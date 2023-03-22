@@ -4,10 +4,14 @@ import { Injectable } from '@angular/core';
 import $log from 'hlog';
 import lodash from 'lodash';
 import { EventQueueService } from '../../appEvent/event.queue.service';
+import { GVendorSites } from '../../common/dataservice/domain/gVendorSites.model';
 import { QueryBuilderQueryType } from '../tipBasicComponents/query-builder/query-builder.types';
 const AP = new WeakMap();
 export type SmDomainEvents = "DELETE_DATA" | "SET_WARNING_MESS" | "SR_RECORD_CANCEL" | "SR_RECORD_CREATE" | "CREATE_SM" | "SR_RECORD_SAVE" | "SUPPLIER_CHANGED" | "MAKE_SCREEN_VIEW_ONLY"| "PROCESS_TO_NEXT_STATUS" | 'SITE_CODE_CHANGED';
 
+export interface GVendorSitesExt extends GVendorSites {
+    supplier?: string;
+}
 @Injectable({
     providedIn: 'root',
 })
