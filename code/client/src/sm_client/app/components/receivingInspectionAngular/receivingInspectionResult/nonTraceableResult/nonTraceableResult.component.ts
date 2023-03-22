@@ -6,7 +6,7 @@ import { AfterViewInit, Component, ElementRef, OnDestroy, OnInit, ViewChild } fr
 
 import { RIResultController } from '../RIResultController';
 import { NonTraceableResultService } from './nonTraceableResult.service';
-import { ReceivingInspectionDomain } from '../../receivingInspection.domain';
+import { ExtendedLinkedNcDTO, ReceivingInspectionDomain } from '../../receivingInspection.domain';
 import { NotificationService } from 'src/sm_client/app/common/notification/notification.svc';
 import { RiParametersDomain } from '../../../riAdministration/riParameters/riParameters.domain';
 import { ReceivingInspectionService } from '../../receivingInspection.service';
@@ -16,12 +16,10 @@ import { TipGridConfig } from '../../../tipBasicComponents/grid/grid.types';
 import { GridComponent, gridDoubleClick } from '../../../tipBasicComponents/grid/grid.component';
 import { GridHelper } from '../../../tipBasicComponents/grid/gridHelper.util';
 import { getSnFromNumber } from 'src/sm_client/app/utils/stringUtils';
-// import DevExpress from 'devextreme';
 import Query from "devextreme/data/query";
 import { TipQaUiElement } from '../../../tipBasicComponents/tip-qa-ui/tip-qa-ui.types';
 import { uiLayoutUtils } from 'src/sm_client/app/utils/uiLayoutUtils';
 import { hideModal, showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
-import { ReceivingInspectionRecordDTO } from 'src/sm_client/app/common/dataservice/dto/receivingInspectionRecordDTO.model';
 import { SaveRiSubTierAssociationRequestDTO } from 'src/sm_client/app/common/dataservice/dto/saveRiSubTierAssociationRequestDTO.model';
 import { RiSubTierAssociation } from 'src/sm_client/app/common/dataservice/domain/riSubTierAssociation.model';
 import { RiAuditTrail } from '../../receivingInspectionModals/RiAuditTrail/RiAuditTrail.component';
@@ -29,13 +27,11 @@ import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent } from 'src/sm_cli
 import { DxHtmlEditorComponent } from 'devextreme-angular';
 import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
 import { LocationFindFormComponent, LocationFindFormEvent } from '../../../common/findFormAngular/locationFindForm/locationFindForm.component';
-import { TipAdminUiDrawerComponent } from '../../../tipBasicComponents/tip-admin-ui-drawer/tip-admin-ui-drawer.component';
 import { TipUiSortableOptions } from '../../../tipBasicComponents/tip-ui-sortable/tip-ui-sortable.component';
 import { firstValueFrom } from 'src/sm_client/app/utils/observableUtils';
 import { SnBomUpper } from 'src/sm_client/app/common/dataservice/domain/snBomUpper.model';
 import { SnSetupDTO } from 'src/sm_client/app/common/dataservice/dto/snSetupDTO.model';
 import { OperationFindFormComponent, OperationFindFormEvent } from '../../../common/findFormAngular/operationFindForm/operationFindForm.component';
-import { openRIAssociatedSubTierSuppliersListingModal } from '../../receivingInspectionModals/riAssociatedSubTierSuppliersListing/riAssociatedSubTierSuppliersListing.controller';
 import { RiAssociatedSubTierSuppliersListing } from '../../receivingInspectionModals/riAssociatedSubTierSuppliersListing/riAssociatedSubTierSuppliersListing.component';
 import { RiLabel } from '../../receivingInspectionModals/riLabel/riLabel.component';
 import { DataSegmentFindFormComponent } from '../../../common/findFormAngular/dataSegmentFindForm/dataSegmentFindForm.component';
@@ -49,7 +45,7 @@ export class NonTraceableResult extends RIResultController implements OnInit, On
     RINonTraceableResultGridContainer: string;
     RINonTraceableResultGenericName: string;
     mapSource: DataSource;
-    RINonTraceableResultGridConfig: TipGridConfig<any>;
+    RINonTraceableResultGridConfig: TipGridConfig<ExtendedLinkedNcDTO>;
     @ViewChild("RINonTraceableResultGrid") RINonTraceableResultGrid: GridComponent;
     RINonTraceableResultGridHelper: GridHelper;
     RIDrawerView: TipQaUiElement[] = [];
@@ -101,8 +97,6 @@ export class NonTraceableResult extends RIResultController implements OnInit, On
     receiving: boolean;
     updating: boolean;
     snSetup: SnSetupDTO;
-    snPwadmin: any;
-    tccData: any;
     defaultOperationWarningMessage: string;
     enableDefaultOperationCodeForNewTC: boolean;
     promptWhenSNAssignTCCreateIsInited: boolean;
@@ -119,12 +113,14 @@ export class NonTraceableResult extends RIResultController implements OnInit, On
     skipOperationCodeValidation: boolean;
     skipBomUpperLevelValidation: boolean;
     operationCodeField: boolean;
-    BOMPartRevRowSelectedData: any;
+    bomPartRevGridConfig: TipGridConfig<SnBomUpper>;
+    BOMPartRevRowSelectedData: SnBomUpper;
     failedSerialList: string[];
     validationWarningMessage: string;
     NO_TRACEABLE_BOM_FOR_PN: boolean;
     opFindParams: any;
-    bomPartRevGridConfig: TipGridConfig<any>;
+    snPwadmin: any;
+    tccData: any;
     @ViewChild(DataSegmentFindFormComponent) set dataSegmentFindFormInit(element: DataSegmentFindFormComponent) {
         this.dataSegmentFindForm.componentSetter(element);
     }
@@ -153,7 +149,6 @@ export class NonTraceableResult extends RIResultController implements OnInit, On
             this.domain.modifiedRiIdentRec.riRecord = {};
         }
 
-        //
         this.loadGridData = this.loadNonTraceableResultGridData.bind(this);
         this.cancelChanges = this.cancelNonTraceableResultChanges.bind(this);
         this.updateGrid = this.updateNonTraceableResultGrid.bind(this);
@@ -163,7 +158,7 @@ export class NonTraceableResult extends RIResultController implements OnInit, On
         this.defaultUiFields = this.defaultNonTraceableResultUiFields.bind(this);
         this.getSelectedMrbSerials = this.getNonTraceableResultSelectedMrbSerials.bind(this);
         this.initUISortingOptions = this.initNonTraceableResultUISortingOptions.bind(this);
-        //
+        
         this.getSnSetup().then(() => {
             this.canCreateConfig = this.canCreateConfiguration();
         });
@@ -172,7 +167,6 @@ export class NonTraceableResult extends RIResultController implements OnInit, On
             this.isFromRiUIConfig = true;
             this.domain.clear();
             this.domain.setRiSetup(this.riParametersDomain.currentSelectedRevision);
-            // this.setLanguageFromUiConfiguration();
         }
 
         this.findFormLoaded = {};
@@ -229,14 +223,10 @@ export class NonTraceableResult extends RIResultController implements OnInit, On
         this.setEditorConfigForScopeFai();
         this.bomPartRevGridConfig = this.getBomPartRevisionGrid(this.vari[0]);
         this.failedCriteriaListGridConfig = this.getFailedCriteriaListGridConfigs();
-    
-        //
+        
         this.RiResultControllerFunctionalities();
 
         if (this.tipSharedService.stateInfoService.getCurrentState().includes('uiconfiguration')) {
-            // this.isFromRiUIConfig = true;
-            // this.domain.clear();
-            // this.domain.setRiSetup(this.riParametersDomain.currentSelectedRevision);
             this.setLanguageFromUiConfiguration();
         }
     }
@@ -300,7 +290,7 @@ export class NonTraceableResult extends RIResultController implements OnInit, On
 
     changeSelectedRow() {
         let dataGrid = this.RINonTraceableResultGrid.getGridInstance();
-        dataGrid.selectRows(this.domain.currentRINonTraceableResultRecord, false);
+        dataGrid.selectRows([this.domain.currentRINonTraceableResultRecord], false);
     }
 
     updateNonTraceableResultGrid() {
@@ -363,6 +353,7 @@ export class NonTraceableResult extends RIResultController implements OnInit, On
                 }
             }
         };
+        
         gridConfig.stateStoring = this.RINonTraceableResultGridHelper.initGridStateStoring();
         gridConfig.toolbar = this.RINonTraceableResultGridHelper.getToolBarConfig(gridConfig.columns);
 
@@ -380,25 +371,6 @@ export class NonTraceableResult extends RIResultController implements OnInit, On
                 }
             }
         };
-        //TODO: Grid Template
-        // let superCustomizeColumns = gridConfig.customizeColumns;
-        // gridConfig.customizeColumns = (columns, index) => {
-        //     superCustomizeColumns(columns, index);
-        //     $.each(columns, (index_, col) => {
-        //         if (col.dataField === 'ncnumber') {
-        //             col.cellTemplate = (container, options) => {
-        //                 if (options.data.ncnumber) {
-        //                     container.append(`${options.data.ncnumber} `);
-        //                 } else {
-        //                     container.append(`${""} `);
-        //                 }
-        //                 if (options.data.ncnumber) {
-        //                     container.append(this.$compile(`<i class="fa fa-external-link pull-right cell-external-link" ng-click="vm.navigateToLinkedDocument(${options.rowIndex})"></i>`)(this.scope));
-        //                 }
-        //             };
-        //         }
-        //     });
-        // };
 
         return gridConfig;
     }
@@ -1001,7 +973,7 @@ export class NonTraceableResult extends RIResultController implements OnInit, On
     }
 
     RIAssociatedSubTierSuppliersClickCancel() {
-
+        // do nothing here
     }
 
     disableAddToSupplier() {
@@ -1228,7 +1200,6 @@ export class NonTraceableResult extends RIResultController implements OnInit, On
         this.lookUpUIElementById = uiLayoutUtils.createAndLoadLookUpMap(combinedArrayOfAllSection);
         this.startCreateConfig();
         this.assignViewDataSourcesTc(this.tccTopView, this.tccMiddleView, this.tccBottomView);
-        // angular.element('#sfeSnCreateConfigModal').modal('show');
         showModal(this.sfeSnCreateConfigModal.nativeElement);
     }
 
@@ -1432,7 +1403,6 @@ export class NonTraceableResult extends RIResultController implements OnInit, On
                     self.messageDialogBoxService.show(self.getVariMessage(data.message), self.enums.MESSAGE_DIALOG_BOX.OK);
                 }
             } else {
-                // angular.element( '#sfeSnCreateConfigModal' ).modal( 'hide' );
                 for (let responseRows in data.receiverSerialNumberList) {
                     for (let rows in self.domain.RINonTraceableResultData) {
                         if (self.domain.RINonTraceableResultData[rows].beginningSn === data.receiverSerialNumberList[responseRows].beginningSn) {

@@ -27,6 +27,7 @@ import { RIInitiation } from './receivingInspectionModals/RIInitiation/RIInitiat
 import { TipAttachmentBarComponent } from '../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
 import { RISerialNumber } from './receivingInspectionModals/RISerialNumber/RISerialNumber.component';
 import { RITraceability } from './receivingInspectionModals/RITraceability/RITraceability.component';
+import { LinkedNcDTO } from '../../common/dataservice/dto/linkedNcDTO.model';
 
 export type ReceivingInspectionDomainEventTypes = 
 "CUSTOM_DATE_TIME_MODIFIED" 
@@ -49,6 +50,11 @@ export interface ExtendedRIIdentificationRecordDTO extends RIIdentificationRecor
 }
 export interface keyDataType extends RiTransactDTO{
     fromHost?: boolean;
+}
+
+export interface ExtendedLinkedNcDTO extends LinkedNcDTO{
+    beginningSn?: string;
+    configCreated?: string;
 }
 @Injectable({
     providedIn: 'root',
@@ -92,40 +98,34 @@ export class ReceivingInspectionDomain extends EventQueueService<ReceivingInspec
     associatedSubtiersIndices: any[];
     qfQuery: QueryBuilderQueryType;
     userData: any;
-  
     allSelectedListRows: any[];
 
+    // non-traceable Result
+    RINonTraceableResultData: ExtendedLinkedNcDTO[];
+    currentRINonTraceableResultRecord:ExtendedLinkedNcDTO;
+    currentRINonTraceableResultResults: ExtendedLinkedNcDTO[];
+    firstRINonTraceableResultLoad: boolean;
+    currentRINonTraceableResultIndex: number;
 
-     // non-traceable Result
-        RINonTraceableResultData: any[];
-        currentRINonTraceableResultRecord:any;
-        currentRINonTraceableResultResults: any[];
-        firstRINonTraceableResultLoad: boolean;
-        currentRINonTraceableResultIndex: number;
+    // Traceable Result
+    originalRiTraceableResultList : RiTransactDTO [];
+    currentRITraceableResultList: RiTransactDTO[];
+    currentRiTraceableResultRecord : RiTransactDTO;
+    currentRITraceableResultIndex : number;
+    firstRITraceableResultLoad: boolean;
 
+    // Initiation Modal
+    initiationData : any;
 
-         // Traceable Result
-         originalRiTraceableResultList : RiTransactDTO [];
-         currentRITraceableResultList: RiTransactDTO[];
-         currentRiTraceableResultRecord : RiTransactDTO;
-         currentRITraceableResultIndex : number;
-         firstRITraceableResultLoad: boolean
+    //AssociatedSubTierSupplier Modal
+    riAssociatedSubTierSuppliersGridData : any[];
+    currentSelectedAssociatedSubTierSuppliers : any[];
 
-            // Initiation Modal
-        initiationData : any;
-
-        //AssociatedSubTierSupplier Modal
-        riAssociatedSubTierSuppliersGridData : any[];
-        currentSelectedAssociatedSubTierSuppliers : any[];
-
-
-       //keyData grid
-            keyDataCurrentData: keyDataType[];
-            currentKeyDataResults: keyDataType[];
-            currentSelectedKeyData: keyDataType;
-            currentSelectedKeyDataIndex: number;
-
-
+    //keyData grid
+    keyDataCurrentData: keyDataType[];
+    currentKeyDataResults: keyDataType[];
+    currentSelectedKeyData: keyDataType;
+    currentSelectedKeyDataIndex: number;
 
     partNumberFindForm = new LazyLoadedChildHelper<PartNumberFindFormComponent>();
     warehouseFindForm = new LazyLoadedChildHelper<WarehouseFindFormComponent>();

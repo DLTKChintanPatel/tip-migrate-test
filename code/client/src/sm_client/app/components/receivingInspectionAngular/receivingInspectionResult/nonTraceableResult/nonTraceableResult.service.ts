@@ -29,7 +29,8 @@ export class NonTraceableResultService {
         let columns: TipGridColumn[] = [ {
             "alignment": 'center',
             "dataField": 'ncnumber',
-            "caption":   lang["NC_NUMBER"]
+            "caption":   lang["NC_NUMBER"],
+            "cellTemplate": "ncNumberViewTemplate"
         },
         {
             "alignment": 'center',
