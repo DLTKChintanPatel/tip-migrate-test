@@ -29,7 +29,7 @@ export class IpMainDomain extends EventQueueService<IpMainEventType,any> impleme
     createIP : boolean;
     readOnly : boolean;
     inactiveList : boolean;
-    queryCheckBoxData: any;
+    queryCheckBoxData: {waitingInspection?: boolean, startedInspection?: boolean, completedInspection?: boolean};
     ipMapSource: DataSource;
     currentIpRecordIndex: number;
     recordEdited: boolean;
@@ -41,6 +41,7 @@ export class IpMainDomain extends EventQueueService<IpMainEventType,any> impleme
     focusId: string;
     lookupObj: Map<string|number, TipQaUiElement>;
     savedDataWarningMsgs: string[][];
+    businessUnit: string;
 
     constructor() {
         super();
@@ -57,11 +58,13 @@ export class IpMainDomain extends EventQueueService<IpMainEventType,any> impleme
         this.queryCheckBoxData = {};
         this.clearQueryCheckBoxData();
     }
+
     onBusinessUnitUpdated(userData: any) {
+        this.businessUnit = userData.businessUnit;
         
     }
     shouldClear(userData: any): boolean {
-       return false;
+       return this.businessUnit && userData && this.businessUnit != userData.businessUnit;
     }
   
     createMapSource() {
@@ -109,7 +112,9 @@ type omitType = "ipRec" | "serialList";
 export interface IpInspectDetailsType extends Omit<IPInspectionResponseDTO, omitType> {
     ipRec?: IpInspectRecordType;
     assignedSerialNumbers?: SerialDTO[];
-    serialList?: SerialDTO[] | { serialNum?: SerialDTO, quantity?: number}[];
+    serialList?: SerialListType;
     assigned?: any;
 
 }
+
+export type SerialListType =  SerialDTO[] | { serialNum?: SerialDTO, quantity?: number}[]

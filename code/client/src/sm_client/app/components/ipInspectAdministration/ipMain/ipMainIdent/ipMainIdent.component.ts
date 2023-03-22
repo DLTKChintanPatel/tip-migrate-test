@@ -275,7 +275,7 @@ export class IpMainIdentComponent extends IpMainCommonController implements OnIn
         this.viewInfoDrilldown(this.domain.inspectDetails.ipRec.workSupervisor, this.vari[0].WORK_SUPERVISOR, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
     }
 
-    viewInfoDrilldown(value: string, caption: string, type: InfoDrillDownType) {
+    viewInfoDrilldown(value: string, caption: string, type: InfoDrillDownType): void {
         //caption is the title for said drilldown
         if (!isNullOrEmpty(value) && type != null) {
             let userData = this.dataService.getUser().getUserData();

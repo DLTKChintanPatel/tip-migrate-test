@@ -4,7 +4,7 @@ import lodash from "lodash";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import { GridComponent } from "../../../tipBasicComponents/grid/grid.component";
 import { TipGridConfig } from "../../../tipBasicComponents/grid/grid.types";
-import { IpMainDomain } from "../ipMain.domain";
+import { IpMainDomain, SerialListType } from "../ipMain.domain";
 import { IpMainService } from "../ipMain.service";
 import { IpMainCommonController } from "../ipMainCommon.controller";
 import { IpMainSerialService } from "./ipMainSerial.service";
@@ -31,7 +31,7 @@ import { SerialNumberRangeRequestDTO } from "src/sm_client/app/common/dataservic
 export class IpMainSerialComponent extends IpMainCommonController implements OnInit, AfterViewInit, OnDestroy {
     gridContainer: string;
     ipSerialGenericName: string;
-    ipMaintenanceSerialGridConfig: TipGridConfig<any>;
+    ipMaintenanceSerialGridConfig: TipGridConfig<SerialDTO>;
     traceBySerialGridContainer: string;
     gridHelper: GridHelper;
     partNumber: string;
@@ -39,12 +39,12 @@ export class IpMainSerialComponent extends IpMainCommonController implements OnI
     serialPattern: string;
     startSerialNum: string;
     endSerialNum: string;
-    traceBySerialGridConfig: TipGridConfig<any>;
-    traceBySerialGridData: SerialDTO[] | { serialNum?: SerialDTO, quantity?: number}[];
+    traceBySerialGridConfig: TipGridConfig<SerialDTO>;
+    traceBySerialGridData: SerialListType;
     assigned: string[];
     invalidSerialRangeMessage: string;
     selectedRowIndex: number;
-    traceBySerialGridSelectedData: any;
+    traceBySerialGridSelectedData: SerialDTO;
     invalidSerialRange: boolean;
     disOkRemoveSerialBtn: boolean;
 
@@ -99,7 +99,7 @@ export class IpMainSerialComponent extends IpMainCommonController implements OnI
         this.domain.recordEdited = false;
     }
 
-    getSerialGridConfig(): TipGridConfig<any> {
+    getSerialGridConfig(): TipGridConfig<SerialDTO> {
         let gridConfig = GridComponent.getGridDefaultConfig(this.gridContainer); //Load default config from Grid Component
         gridConfig.columns = this.ipMainSerialService.getIpMaintenanceSerialColumns(this.vari[0]);
         gridConfig.columnAutoWidth = true;
@@ -209,7 +209,7 @@ export class IpMainSerialComponent extends IpMainCommonController implements OnI
         });
     }
 
-    getTraceBySerialGridConfig(): TipGridConfig<any> {
+    getTraceBySerialGridConfig(): TipGridConfig<SerialDTO> {
         let gridConfig = GridComponent.getGridDefaultConfig(this.traceBySerialGridContainer); //Load default config from Grid Component
         gridConfig.columns = this.ipMainSerialService.getSerialColumn(this.vari[0]);
         gridConfig.editing = {
@@ -222,7 +222,7 @@ export class IpMainSerialComponent extends IpMainCommonController implements OnI
             superOnContentReady(e);
             if (this.traceBySerialGridData.length > 0) {
                 this.selectedRowIndex = 0;
-                this.traceBySerialGridSelectedData = this.traceBySerialGridData[0].serialNum;
+                this.traceBySerialGridSelectedData = this.traceBySerialGridData[0].serialNum as SerialDTO;
             }
         };
         gridConfig.onEditingStart = (e) => {

@@ -18,6 +18,7 @@ export class IpMainComponent extends IpMainCommonController implements OnInit, O
     ngOnInit(): void {
         super.onInit();
         super.activate();
+        this.domain.onBusinessUnitUpdated(this.userData);
     }
     ngOnDestroy(): void {
        super.onDestroy();
