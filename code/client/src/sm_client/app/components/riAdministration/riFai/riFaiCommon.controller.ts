@@ -9,6 +9,7 @@ import { RiFaiDomain } from "./riFai.domain";
 import { RiFaiService } from "./riFai.service";
 import $log from 'hlog';
 import lodash from "lodash";
+import { dateToFrmtDateYyyyMmDd } from "src/sm_client/app/utils/dateUtils";
 
 
 export class RiFaiCommonController extends BaseComponentController {
@@ -54,19 +55,19 @@ export class RiFaiCommonController extends BaseComponentController {
         let sr = this.domain.selectedRow;
         let cr = this.domain.currentRecord;
         if ( sr && sr.firstDate ) {
-            cr.firstDate = new Date( sr.firstDate );
+            cr.firstDate = dateToFrmtDateYyyyMmDd( sr.firstDate );
         }
         if ( sr && sr.dateModified ) {
-            cr.dateModified = new Date( sr.dateModified );
+            cr.dateModified = dateToFrmtDateYyyyMmDd( sr.dateModified );
         }
         if ( sr && sr.reviewDate ) {
-            cr.reviewDate = new Date( sr.reviewDate );
+            cr.reviewDate = dateToFrmtDateYyyyMmDd( sr.reviewDate );
         }
         if ( sr && sr.dateCompleted ) {
-            cr.dateCompleted = new Date( sr.dateCompleted );
+            cr.dateCompleted = dateToFrmtDateYyyyMmDd( sr.dateCompleted );
         }
         if ( sr && sr.configEffectiveDate ) {
-            cr.configEffectiveDate = new Date( sr.configEffectiveDate );
+            cr.configEffectiveDate = dateToFrmtDateYyyyMmDd( sr.configEffectiveDate );
         }
         this.currentModified = false;
         this.isNewRecord = false;

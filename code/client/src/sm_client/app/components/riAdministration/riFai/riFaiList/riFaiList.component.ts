@@ -94,15 +94,11 @@ export class RiFaiList extends RiFaiCommonController implements OnInit, OnDestro
         gridConfig.onRowClick = ( e ) => {
             $log.info( 'onRowClick', e );
             if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter' && e.key) {
+                this.domain.selectedRow = e.key;
+                this.domain.riFaiListIdx = e.component.getRowIndexByKey(e.key);
+                this.setCurrentRecordFromSelected();
                 if (gridDoubleClick(e)) {
-                    this.domain.selectedRow = e.key;
-                    this.domain.riFaiListIdx = e.component.getRowIndexByKey(e.key);
-                    this.setCurrentRecordFromSelected();
                     this.uiRouter.stateService.go("app.rifai.rifaiinspect");
-                } else {
-                    this.domain.selectedRow = e.key;
-                    this.domain.riFaiListIdx = e.component.getRowIndexByKey(e.key);
-                    this.setCurrentRecordFromSelected();
                 }
             }
         };
@@ -116,6 +112,7 @@ export class RiFaiList extends RiFaiCommonController implements OnInit, OnDestro
         let dataGrid = this.riFaiListDataGrid.getGridInstance();
         dataGrid.selectRows([this.domain.selectedRow], false);
         GridHelper.scrollToSelectedListRowAndPage(dataGrid,  this.domain.riFaiListIdx, this.domain.selectedRow);
+        this.setCurrentRecordFromSelected();
     }
 }
 

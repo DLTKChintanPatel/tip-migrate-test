@@ -130,8 +130,8 @@ export class RiFaiQuery extends RiFaiCommonController implements OnInit, OnDestr
             } else {
                 this.domain.riFaiListData = data.riFaiList;
                 if (this.domain.riFaiListData.length === 0) {
-                    this.domain.currentRecord = null;
-                    this.domain.setSelectedListRow(null);
+                    this.domain.currentRecord = {};
+                    this.domain.setSelectedListRow({});
                 }
                 this.uiRouter.stateService.go( 'app.rifai.rifailist' );
             }

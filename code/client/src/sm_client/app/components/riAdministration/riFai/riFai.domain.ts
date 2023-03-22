@@ -4,9 +4,11 @@ import $log from 'hlog';
 import { omit } from 'lodash';
 import { EventQueueService } from 'src/sm_client/app/appEvent/event.queue.service';
 import { RiFirstArticle } from 'src/sm_client/app/common/dataservice/domain/riFirstArticle.model';
+import { RiFirstArticleTransact } from 'src/sm_client/app/common/dataservice/domain/riFirstArticleTransact.model';
 import { RiPwadmin } from 'src/sm_client/app/common/dataservice/domain/riPwadmin.model';
 import { RiSetup } from 'src/sm_client/app/common/dataservice/domain/riSetup.model';
 import { RiFaiRequestDTO } from 'src/sm_client/app/common/dataservice/dto/riFaiRequestDTO.model';
+import { RiFaiSaveUpdateDTO } from 'src/sm_client/app/common/dataservice/dto/riFaiSaveUpdateDTO.model';
 import { TipAttachmentBarComponent } from '../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
 
 export type RiFaiDomainEvents = "FAI_RECORD_CHANGED" | "FAI_NEW_RECORD" | "FAI_SAVE_RECORD";
@@ -16,13 +18,22 @@ type ModifiedType = "faiComplete" | "hardCopy";
 export interface QueryType extends Omit<RiFaiRequestDTO, ModifiedType> {
     faiComplete?: string | boolean;
     hardCopy?: string | boolean;
-    partTypeChoice?: { id?: string, name?: string }[]
-    faiTypeChoice?: { id?: string, name?: string }[]
+    partTypeChoice?: { id?: string, name?: string }[];
+    faiTypeChoice?: { id?: string, name?: string }[];
 }
 
-export interface ExtdRiFirstArticle extends RiFirstArticle {
-    faiScope?: string;
+type MultiType = "dateCompleted" | "dateModified" | "firstDate" | "reviewDate";
+export interface ExtdRiFirstArticle extends Omit<RiFaiSaveUpdateDTO, MultiType> {
+    riFAITransactList?: RiFirstArticleTransact[];
     configEffectiveDate?: Date | string;
+    isFaiAttachmentRevised?: boolean | string;
+    dateCompleted?: any;
+    firstDate?: any;
+    dateModified?: any;
+    reviewDate?: any;
+    operationCode?: string;
+    partTypeChoice?: { id?: string, name?: string }[];
+    faiTypeChoice?: { id?: string, name?: string }[];
 }
 
 @Injectable({
@@ -35,7 +46,7 @@ export class RiFaiDomain  extends EventQueueService<RiFaiDomainEvents, any>  imp
     riFaiListIdx: number;
     selectedRow: ExtdRiFirstArticle;
     currentGridResults: ExtdRiFirstArticle[];
-    currentRecord: any;
+    currentRecord: ExtdRiFirstArticle;
     currentModified: boolean;
     mapSource: any;
     userCanEdit: boolean;
