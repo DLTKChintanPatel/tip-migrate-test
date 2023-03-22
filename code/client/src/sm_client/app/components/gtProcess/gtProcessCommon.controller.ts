@@ -1,0 +1,930 @@
+
+import { StateParams, UIRouter } from '@uirouter/core';
+import lodash from 'lodash';
+import DataService from '../../common/dataservice/dataService';
+import $log from 'hlog';
+import { GetAssetStatusListRequestDTO } from '../../common/dataservice/dto/getAssetStatusListRequestDTO.model';
+import { GtTypeGetRequestDTO } from '../../common/dataservice/dto/gtTypeGetRequestDTO.model';
+import { TipSharedService } from '../../sharedTools/tipSharedService.service';
+import { hideModal, showModal } from '../../utils/htmlComponentUtils';
+import BaseComponentController from '../baseComponent.controller';
+import { GRID_CONTAINERS_GENERIC_NAMES, MESSAGE_DIALOG_BOX } from '../common/enums-angular';
+import { GtProcessService } from './gtProcess.service';
+import { getGridInstance, GridComponent, gridGetSelectedRowsDataAll } from '../tipBasicComponents/grid/grid.component';
+import { SaveUpdateGtProcessRequestDTO } from '../../common/dataservice/dto/saveUpdateGtProcessRequestDTO.model';
+import { GtProcessRequestDTO } from '../../common/dataservice/dto/gtProcessRequestDTO.model';
+import { GtPreventMaintenanceRequestDTO } from '../../common/dataservice/dto/gtPreventMaintenanceRequestDTO.model';
+import { map } from 'rxjs/operators';
+import { pwAdminRequestDTO } from '../../common/dataservice/dto/pwAdminRequestDTO.model';
+import { GtReverseRequestDTO } from '../../common/dataservice/dto/gtReverseRequestDTO.model';
+import { ViewChild } from '@angular/core';
+import { downloadFileFromServer } from '../common/downloadFile/downloadFile.controller';
+import { openEmailReport } from '../common/emailReport/emailReport.controller';
+import { TipEmailReportComponent } from '../tipBasicComponents/tip-email-report/tip-email-report.component';
+import { firstValueFrom } from '../../utils/observableUtils';
+ 
+ 
+export class GtProcessCommonController extends BaseComponentController {
+    domain: any;
+    procedureCodeGridContainer: string;
+    calibrationTypeList: { id: string; name: any; }[];
+    defaultPmType: any;
+    temperature: any;
+    humidity: any;
+    allPreventMaintenanceData: any[];
+    procedureCodeList: any[];
+    pmTypeList: { id?: string; name?: string; selected?: boolean;available?: boolean;alreadyStarted?: boolean}[];
+    messageDialogBoxService: any;
+    isInit: boolean;
+    assetNumber: any;
+    dynamicPrefixType: any;
+    initModalLabel: any;
+    typeLabel: string;
+    procedureListGridConfig: any;
+    enableInitOk: boolean;
+    segmentScope: any;
+    notificationService: any;
+    processReport: any;
+    gtPreviewCritGridContainer: string;
+    gtPreviewCritGridConfig: any;
+    gtInspectMessage: any;
+    gtProcessYesNoMessage: any;
+    ynSelect: string;
+    detailedMeasurementDisable: boolean;
+    stateParams: StateParams;
+    @ViewChild(TipEmailReportComponent) tipEmailReportComponent: TipEmailReportComponent;
+ 
+    constructor(name: string, dataService: DataService, uiRouter : UIRouter, tipSharedService: TipSharedService,public gtProcessService: GtProcessService) {
+        super(name, dataService, uiRouter, null, tipSharedService);
+    }
+
+    onInit() {
+        super.onInit();
+        this.name = "gtProcess";
+        this.domain.allAttachmentBarSettings = [];
+        this.procedureCodeGridContainer = GRID_CONTAINERS_GENERIC_NAMES.PROCEDURE_CODE_LIST_GRID_CONTAINER;
+        this.stateParams = this.tipSharedService.uiRouter.globals.params;
+        this.domain.stateToReturn = this.domain.stateToReturn ? this.domain.stateToReturn : this.stateParams.stateToReturn;
+        if (this.stateParams && this.stateParams.accessType && this.stateParams.accessType == "E") {
+            this.domain.viewOnlyUser = false;
+        } else {
+            this.domain.viewOnlyUser = true;
+        }
+
+        this.getNcPwadmin();
+        this.activate();
+    }
+
+    init() {
+        this.calibrationTypeList = [
+            { "id": 'I', "name": this.vari[0].INSPECTION_CALIBRATION },
+            { "id": 'N', "name": this.vari[0].NEW_ARTICLE },
+        ];
+        this.resetPmTypeList();
+        this.defaultPmType = null;
+        this.temperature = null;
+        this.humidity = null;
+        this.allPreventMaintenanceData = [];
+        this.procedureCodeList = [];
+    }
+
+    resetPmTypeList() {
+        this.pmTypeList = [
+            { "id": 'newArticle', "name": 'New Article' },
+            { "id": 'semiAnnual', "name": 'Semi-Annual' },
+            { "id": 'weekly', "name": 'Weekly' },
+            { "id": 'annual', "name": 'Annual' },
+            { "id": 'monthly', "name": 'Monthly' },
+            { "id": 'uses', "name": 'Uses' },
+            { "id": 'quarterly', "name": 'Quarterly' },
+            { "id": 'interval', "name": 'Interval' }
+        ];
+    }
+
+    activate() {
+        super.activate();
+        this.init();
+        this.getGtType();
+        this.getToolStatusList();
+    }
+
+    getGtType() {
+        if (this.userData.gtData && this.userData.gtData.gtype) {
+            let params : GtTypeGetRequestDTO = {
+                "gtType":       this.userData.gtData.gtype,
+                "businessUnit": this.userData.businessUnit
+            };
+            return this.gtProcessService.getGtType(params).subscribe(data => {
+                data = lodash.cloneDeep(data);
+                if (data.message) {
+                    this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
+                    this.messageDialogBoxService.show(this.warningMessage, MESSAGE_DIALOG_BOX.OK);
+                } else {
+                    this.domain.gtType = data.gtType;
+                    this.domain.criteriaTabName = this.domain.gtType && this.domain.gtType.calScreenDesc
+                        ?  (this.domain.gtType.calScreenDesc + " " + this.vari[0].CRITERIA) : this.vari[0].TOOL_CRITERIA;
+                    this.domain.resultTabName = this.domain.gtType && this.domain.gtType.calScreenDesc
+                        ?  (this.domain.gtType.calScreenDesc + " " + this.vari[0].RESULTS) : this.vari[0].CALIBRATION_RESULTS;
+                }
+            });
+        }
+    }
+
+    getToolStatusList() {
+        if (!this.domain.statusList || this.domain.statusList.length == 0) {
+            let params : GetAssetStatusListRequestDTO = {
+                "businessUnit": this.userData.businessUnit
+            };
+            this.gtProcessService.getAssetStatusList(params).subscribe(data => {
+                if (data.message) {
+                    this.messageDialogBoxService.show(data.message, MESSAGE_DIALOG_BOX.OK);
+                } else {
+                    this.domain.statusList = data.statusList || [];
+                    if (this.domain.statusList && this.domain.statusList.length) {
+                        this.domain.statusList.sort((a, b) => (a.gtStatusCode > b.gtStatusCode) ? 1 : -1);
+                        this.domain.listOfPreventStatusCode = this.domain.statusList.filter(row =>  row.preventCalib == 'T').map(ele => ele.gtStatusCode);
+                    }
+                }
+            });
+        }
+    }
+
+    canInitiate() {
+        return (this.domain && this.domain.gtSelectRow && this.domain.gtSelectRow.toolNum && this.domain.gtSelectRow.inspStatus == 'W' && !this.domain.viewOnlyUser);
+    }
+
+    initiate() {
+        this.init();
+        this.isInit = true;
+        this.assetNumber = this.domain.gtSelectRow.toolNum;
+        if (this.domain.processChoice == 'C') { //Calibration
+            if (this.checkIfCalibrationAllowed()) {
+                this.dynamicPrefixType = this.calibrationTypeList.find(x => x.id === 'I');
+                this.initModalLabel = this.vari[0].SET_DYNAMIC_PARAMETERS.replace( "%1%", this.domain.gtType.calScreenDesc ? this.domain.gtType.calScreenDesc : "" );
+                this.typeLabel = (this.domain.gtType.calScreenDesc ? this.domain.gtType.calScreenDesc + " " : "") + this.vari[0].TYPE;
+                showModal('#initCalModal');
+            }
+        } else { //PM
+            this.defaultPmType = this.pmTypeList.find(x => x.name === this.domain.gtSelectRow.pmType);
+            this.procedureListGridConfig = this.getProcedureListGridConfigs(null);
+            this.getMasterPreventiveMaintenance().then(data => {
+                //Prepare the procedure code list
+                this.procedureCodeList = this.allPreventMaintenanceData.filter(item => item.pmStatus == 'N');
+                this.enableDisablePmType();
+            });
+            showModal('#initCalModal');
+        }
+    }
+
+    checkIfCalibrationAllowed() {
+        let gtTypeCalibParam = this.domain.gtType.manageCalibByStatus;
+        let gtStatusIn = [ 'IE', 'IS', 'IC' ];
+        if (gtTypeCalibParam == "N" || !gtTypeCalibParam) {
+            return true;
+        } else if (gtTypeCalibParam == "I" && !gtStatusIn.includes(this.domain.gtSelectRow.gtStatusCode)) {
+            let warning = this.vari[0].CANNOT_PERFORM_CALIBRATION_NOT_IN_STATUS;
+            this.messageDialogBoxService.show(warning, MESSAGE_DIALOG_BOX.OK);
+            return false;
+        }  else if (gtTypeCalibParam == "P" && this.domain.listOfPreventStatusCode.includes(this.domain.gtSelectRow.gtStatusCode)) {
+            let warning = this.vari[0].CANNOT_PERFORM_CALIBRATION_FOR_PREVENT_STATUS;
+            this.messageDialogBoxService.show(warning.replace("%1%", this.domain.gtSelectRow.gtStatusCode), MESSAGE_DIALOG_BOX.OK);
+            return false;
+        }
+        return true;
+    }
+
+    initOkClick() {
+        let params : SaveUpdateGtProcessRequestDTO = {
+            "businessUnit": this.userData.businessUnit,
+            "assetNumber":  this.assetNumber,
+            "processInit":  {
+                "calType":     this.domain.processChoice,
+                "temperature": this.temperature,
+                "humidity":    this.humidity,
+            }
+        };
+        if (this.domain.processChoice == 'C') { //Calibration
+            hideModal('#initCalModal');
+            params.processInit.toolsType = this.dynamicPrefixType.id;
+            if (!this.isInit) {
+                this.runPreviewCrit(params);
+                return;
+            }
+        } else {
+            hideModal('#initCalModal');
+            params.processInit.prevMaintenanceList = gridGetSelectedRowsDataAll(this.procedureCodeGridContainer);
+            for (let i = 0; i < this.pmTypeList.length; i++) {
+                params.processInit[this.pmTypeList[i].id] = this.pmTypeList[i].selected;
+            }
+        }
+        let self = this;
+        this.gtProcessService.saveUpdateGtProcess(params).subscribe( data => {
+            $log.info("saveUpdateGtProcess: ", data);
+            if (data.message) {
+                this.messageDialogBoxService.show(this.getVariMessage(data.message), MESSAGE_DIALOG_BOX.OK);
+            } else {
+                if (data.warning && data.warning.length > 0) {
+                    let warnings = [];
+                    for (let warning of data.warning) {
+                        if (warning && warning.includes("STD_TOOL_INVALID_FAILED=")) {
+                            warnings.push(this.formatFailedValidation(warning, this.vari[0].FOLLOWING_TOOLS_ARE_INVALID_PLEASE_ENTER_VALID_TOOL_NUM));
+                        } else if (warning && warning.includes("STD_TOOL_DUE_DATE_FAILED=")) {
+                            warnings.push(this.formatFailedValidation(warning, this.vari[0].STD_TOOL_OVERDUEW_OR_ASSET_STATUS_MARKED_PREVENT_USAGE));
+                        }
+                    }
+                    this.messageDialogBoxService.show(warnings.join("\n"), MESSAGE_DIALOG_BOX.OK);
+                }
+                self.domain.toolCriteria = data.toolCriteria;
+                self.domain.selectedGtProcessData = data;
+                self.domain.gtCalRecord = data.gtCalRecord;
+                self.domain.setToolCriteria(data.toolCriteria);
+                this.domain.gtSelectRow.inspStatus = "S";
+                this.domain.gtSelectRow.gtsn = data.gtCalRecord.gtsn;
+                // if (data.toolCriteria.length > 0) {
+                //     this.reloadData(data.toolCriteria[0]);
+                // }
+                this.domain.dispatchEvent('GT_PROCESS_CHANGED');
+                if (this.isInit) {
+                    this.isInit = false;
+                    this.navigateToState('app.gtprocess.gtprocesstoolcriteria', {}, true);
+                }
+            }
+        });
+    }
+
+    formatFailedValidation(message, warningLangValue) {
+        let failedValueString = message.split("=")[1];
+        let errorMessage = "";
+        errorMessage = warningLangValue;
+        errorMessage = errorMessage.replace("%1%", failedValueString);
+        return errorMessage;
+    }
+
+    reloadData(crit) {
+        let self = this;
+        let request : GtProcessRequestDTO = {
+            "businessUnit": self.userData.businessUnit,
+            "gtsn":         crit.gtsn,
+        };
+        this.gtProcessService.getgtProcessData(request)
+            .subscribe(data => {
+                if ( data.message ) {
+                    this.messageDialogBoxService.show(data.message, MESSAGE_DIALOG_BOX.OK);
+                } else {
+                    self.domain.selectedGtProcessData = data;
+                    self.domain.gtCalRecord = data.gtCalRecord;
+                    self.domain.setToolCriteria(data.toolCriteria);
+                    self.domain.setOperationStatusList(data.operationStatusList);
+                    self.domain.gtToolUsageData = data.gtToolUsage == null ? [] : data.gtToolUsage;
+                    self.domain.gtCritRequiredTools = data.requiredTools == null ? [] : data.requiredTools;
+                    this.domain.gtSelectRow.inspStatus = "S";
+                    this.domain.gtSelectRow.gtsn = crit.gtsn;
+                    //this.navigateToState('app.gtprocess.gtprocessident');
+                    this.navigateToState('app.gtprocess.gtprocesstoolcriteria', null, true);
+                }
+            });
+    }
+
+    getProcedureListGridConfigs (self) {
+        let gridConfig = GridComponent.getGridDefaultConfig(); //Load default config from Grid Component
+        gridConfig.columns = this.gtProcessService.getProcedureListGridColumns( this.vari[0] );
+        gridConfig.selection = {
+            "mode": 'multiple'
+        };
+        gridConfig.onSelectionChanged = (e) => {
+            $log.info('onSelectionChanged', e);
+            let selectedKeys = e.selectedRowKeys;
+            let pmTypesToBeCheckedSet = new Set(selectedKeys.map(item => item.pmType));
+            let pmTypesToBeChecked = [ ...pmTypesToBeCheckedSet ];
+            this.checkPmTypes(pmTypesToBeChecked);
+        };
+        gridConfig.height = 260;
+        return gridConfig;
+    }
+
+    enableDisablePmType() {
+        for (let i = 0; i < this.allPreventMaintenanceData.length; i++) {
+            for (let j = 0; j < this.pmTypeList.length; j++) {
+                if (this.pmTypeList[j].name == this.allPreventMaintenanceData[i].pmType && (this.allPreventMaintenanceData[i].pmStatus == 'N' || this.allPreventMaintenanceData[i].pmStatus == 'C')) {
+                    this.pmTypeList[j].available = true;
+                } else if (this.pmTypeList[j].name == this.allPreventMaintenanceData[i].pmType && this.allPreventMaintenanceData[i].pmStatus == 'S') {
+                    this.pmTypeList[j].alreadyStarted = true;
+                }
+            }
+        }
+        for (let i = 0; i < this.pmTypeList.length; i++) {
+            if (this.pmTypeList[i].name == this.defaultPmType.name) {
+                this.pmTypeList[i].selected = true;
+            }
+        }
+        this.changeSelectionForInitGird();
+    }
+
+    performAllPmDue() {
+        for (let i = 0; i < this.pmTypeList.length; i++) {
+            if (this.pmTypeList[i].available) {
+                this.pmTypeList[i].selected = true;
+            }
+        }
+        this.changeSelectionForInitGird();
+    }
+
+    resetToSelectedPm() {
+        this.resetPmTypeList();
+        this.enableDisablePmType();
+    }
+
+    changeSelectionForInitGird() {
+        let selectedRowsInInitModal = [];
+        let hasCheckedPmType = false;
+        this.pmTypeList.forEach(pmType => {
+            if (pmType.selected) {
+                let matchedPMs = this.allPreventMaintenanceData.filter(item => item.pmType == pmType.name);
+                selectedRowsInInitModal.push(...matchedPMs);
+            }
+            hasCheckedPmType = hasCheckedPmType || pmType.selected;
+        });
+        this.enableInitOk = hasCheckedPmType;
+        let dataGrid = getGridInstance(this.procedureCodeGridContainer);
+        if (dataGrid) {
+            dataGrid.selectRows([selectedRowsInInitModal], false);
+        }
+    }
+
+    checkPmTypes(pmTypesToBeChecked) {
+        this.pmTypeList.forEach(pmType => {
+            let found = pmTypesToBeChecked.find(item => item == pmType.name);
+            pmType.selected = found ? true : false;
+        });
+        this.changeSelectionForInitGird();
+    }
+
+    getMasterPreventiveMaintenance() {
+        let params : GtPreventMaintenanceRequestDTO = {
+            "toolNum":      this.domain.gtSelectRow.toolNum,
+            "businessUnit": this.domain.gtSelectRow.businessUnit
+        };
+        return firstValueFrom(this.gtProcessService.getgtMasterPreventiveMaintenance(params))
+            .then(data=>{
+                if (data.message) {
+                    this.warningMessage = this.getVariMessage(data.message);
+                    this.messageDialogBoxService.show(this.warningMessage, MESSAGE_DIALOG_BOX.OK);
+                } else {
+                    this.allPreventMaintenanceData = data.gtPreventMaintenanceList;
+                }
+            });
+    }
+
+    cancelData() {
+        //cancelAttachmentBars(this.domain.allAttachmentBarSettings).then(() => {
+            if (this.domain.newRecord) {
+                if (this.domain.gtSelectRow) {
+                    this.domain.saveCancel();
+                    this.segmentScope.$broadcast('CANCEL_DATA');
+                } else {
+                    this.domain.saveCancel();
+                    this.navigateToState('app.gtprocess.gtprocesslist');
+                }
+            } else {
+                this.domain.saveCancel();
+                this.segmentScope.$broadcast('CANCEL_DATA');
+            }
+            if (this.domain.gtSelectRow && this.domain.gtSelectRow.gtsn > 0) {
+                this.unlockRecord(this.domain.gtSelectRow.gtsn);
+            }
+        //});
+    }
+
+    subscribeRecordLockUpdate(gtRecord) {
+        //GT process is implemented differently than other module.
+        if (this.notificationService) {
+            if (gtRecord && gtRecord.gtsn > 0) {
+                //First unsubscribe existing topics so we don't have user subscribed to duplicate topic.
+                this.notificationService.unsubscribe("GT" + gtRecord.gtsn + this.userData.businessUnit, this);
+            }
+            this.notificationService.subscribe("GT" + gtRecord.gtsn + this.userData.businessUnit, this);
+        }
+    }
+
+    triggerSave() {
+        //saveAttachmentBars(this.domain.allAttachmentBarSettings).then(() => {
+            this.domain.dispatchEvent('RECORD_CHANGED');
+        //});
+    }
+
+    saveGtProcessDataToDb() {
+        if (this.tipSharedService.stateInfoService.getCurrentState().includes("gtprocess.gtprocesspmresults") || this.tipSharedService.stateInfoService.getCurrentState().includes("gtprocess.gtprocesscaliresults")) {
+            this.domain.dispatchEvent('RECORD_CHANGED');
+        } else {
+            if (this.domain.recordEdited && this.domain.gtSelectRow.toolNum) {
+                let gtProcessParams : SaveUpdateGtProcessRequestDTO = {};
+                gtProcessParams.businessUnit = this.domain.gtSelectRow.businessUnit;
+                gtProcessParams.gtCalRecord = this.domain.gtProcessIdent;
+                gtProcessParams.assetNumber = this.domain.gtSelectRow.toolNum;
+                this.gtProcessService.saveUpdateGtProcess(gtProcessParams).subscribe(data => {
+                    $log.info("saveUpdateGtProcess: ", data);
+                    if (data.message) {
+                        this.messageDialogBoxService.show(data.message, MESSAGE_DIALOG_BOX.OK);
+                    } else {
+                        if (data.toolCriteria) {
+                            this.domain.toolCriteria = data.toolCriteria;
+                        } else if (data.gtCalRecord) {
+                            this.domain.gtCalRecord = data.gtCalRecord;
+                        }
+                        this.domain.recordEdited = false;
+                        if (this.domain.gtSelectRow && this.domain.gtSelectRow.gtsn > 0) {
+                            this.unlockRecord(this.domain.gtSelectRow.gtsn);
+                        }
+                    }
+                });
+            }
+        }
+    }
+
+    navigateToState(stateName, params?, reloadPage?) {
+        if (reloadPage) {
+            this.uiRouter.stateService.go(stateName,params,{ "reload": stateName });
+        } else {
+            this.uiRouter.stateService.go(stateName,params);
+        }
+    }
+
+    getNcPwadmin() {
+        if (this.objectIsEmpty(this.domain.ncPwadmin)) {
+            let params : pwAdminRequestDTO = {
+                "loginId":      this.userData.loginId,
+                "businessUnit": this.userData.businessUnit
+            };
+            this.tipSharedService.angularDataService.getNcPwAdmin(params).pipe(
+                map(response => response.body)
+                ).subscribe(data => {
+                $log.info('get pwadmin: ', data);
+                if (data.message) {
+                    this.messageDialogBoxService.show(this.getVariMessage(data.message), MESSAGE_DIALOG_BOX.OK);
+                } else {
+                    this.domain.ncPwadmin = data.ncPwAdmin;
+                }
+            });
+        }
+    }
+
+    getPreviewCrit() {
+        if (!this.objectIsEmpty(this.domain.gtSelectRow)) {
+            if (this.domain.processChoice == 'C') { //Calibration
+                this.isInit = false;
+                this.assetNumber = this.domain.gtSelectRow.toolNum;
+                this.dynamicPrefixType = this.calibrationTypeList.find(x => x.id === 'I');
+                this.initModalLabel = this.vari[0].SET_DYNAMIC_PARAMETERS.replace( "%1%", this.domain.gtType.calScreenDesc ? this.domain.gtType.calScreenDesc : "" );
+                this.typeLabel = (this.domain.gtType.calScreenDesc ? this.domain.gtType.calScreenDesc + " " : "") + this.vari[0].TYPE;
+                showModal('#initCalModal');
+            } else {
+                this.runPreviewCrit();
+            }
+        }
+    }
+
+    runPreviewCrit(iobj?) {
+        this.processReport = {
+            'reportOption':                           'currentToolNumber',
+            'measurements':                           'printWithCriteria',
+            'includeDetailedMeasurement':             false,
+            'includeInspectionCriteria':              true,
+            'includeImageOnHeader':                   true,
+            'printRelatedAttachments':                false,
+            'showSqlQueryOnReport':                   false,
+            'printResGrpBoxBeforeInspectionCriteria': false,
+            'calType':                                this.domain.processChoice,
+            'previewCriteria':                        true,
+            'toolsType':                              iobj ? iobj.processInit.toolsType : null
+        };
+        this.downloadReport();
+    }
+
+    IsCritSelected() {
+        if (!this.objectIsEmpty(this.domain.gtSelectRow)) {
+            return true;
+        } else {
+            return false;
+        }
+    }
+
+    getGtPreviewCritGridConfig(self) {
+        //Load default config from Grid Component
+        let gridConfig = GridComponent.getGridDefaultConfig();
+        gridConfig.columns = self.gtProcessService.getGtCriteriaColumns(self.vari[0]);
+        gridConfig.columnAutoWidth = true;
+        gridConfig.wordWrapEnabled = true;
+        gridConfig.allowColumnReordering = true;
+        gridConfig.export = {
+            "enabled": false
+        };
+        gridConfig.grouping = {
+            "autoExpandAll": false
+        };
+        gridConfig.groupPanel = {
+            "visible": false
+        };
+        gridConfig.scrolling = {
+            "mode": 'infinite'
+        };
+        gridConfig.height = 250;
+        gridConfig.width = "100%";
+        let superOnContentReady = gridConfig.onContentReady;
+        gridConfig.onContentReady = (e) => {
+            $log.info('onContentReady');
+            superOnContentReady(e);
+            let dataGrid = getGridInstance(self.gtPreviewCritGridContainer);
+            let selectedRows = dataGrid.getSelectedRowsData();
+            if (!selectedRows || selectedRows.length == 0) {
+                dataGrid.selectRows(self.domain.gtPreviewCriteria[0], false);
+            }
+        };
+
+        return gridConfig;
+    }
+
+    openPreviewCriteriaModal() {
+        if (this.domain.gtSelectRow.inspStatus == 'W') {
+            this.gtPreviewCritGridContainer = GRID_CONTAINERS_GENERIC_NAMES.GT_PREVIEW_CRIT_GRID_CONTAINER;
+            this.gtPreviewCritGridConfig = this.getGtPreviewCritGridConfig(this);
+            this.getPreviewCrit();
+        } else {
+            this.gtInspectMessage = this.vari[0].ONLY_WAITING_INSP_PREVIEW_WARRING;
+            this.messageDialogBoxService.show(this.getVariMessage(this.gtInspectMessage), MESSAGE_DIALOG_BOX.OK);
+        }
+    }
+
+    allowPrevGT() {
+        if (this.domain.recordEdited) {
+            return false;
+        }
+        let result = (this.domain.currentGtRecordIndex > 0 ? true : false);
+        return result;
+    }
+
+    allowNextGT() {
+        if (this.domain.recordEdited) {
+            return false;
+        }
+        let result = false;
+        if ( this.domain.currentGtGridResults ) {
+            result = (this.domain.currentGtRecordIndex < (this.domain.currentGtGridResults.length - 1) ? true : false);
+        }
+        return result;
+    }
+
+    //navigation
+    prevGT() {
+        if (this.domain.currentGtGridResults && this.domain.currentGtGridResults.length > 1 && this.domain.currentGtRecordIndex > 0) {
+            this.domain.currentGtRecordIndex--;
+            this.changeRecord();
+        }
+    }
+
+    nextGT() {
+        if (this.domain.currentGtGridResults && this.domain.currentGtGridResults.length > 1 && this.domain.currentGtRecordIndex < this.domain.currentGtGridResults.length - 1) {
+            this.domain.currentGtRecordIndex++;
+            this.changeRecord();
+        }
+    }
+
+    firstGT() {
+        if (this.domain.currentGtGridResults && this.domain.currentGtGridResults.length > 1) {
+            this.domain.currentGtRecordIndex = 0;
+            this.changeRecord();
+        }
+    }
+
+    lastGT() {
+        if (this.domain.currentGtGridResults && this.domain.currentGtGridResults.length > 1) {
+            this.domain.currentGtRecordIndex = this.domain.currentGtGridResults.length - 1;
+            this.changeRecord();
+        }
+    }
+
+    unlockRecord ( gtsn, cleanup?, hideLoadPanel? ) {
+        if (gtsn != 0) {
+            let params = {
+                "businessUnit": this.userData.businessUnit,
+                "loginId":      this.userData.loginId,
+                "lockSN":       gtsn,
+                "moduleCode":   "GT"
+            };
+            this.tipSharedService.angularDataService.unLockRecord( params, cleanup);
+            this.updateLockStatus(0, false);
+        }
+    }
+
+    lockRecord ( lockSn ) {
+        if (lockSn) {
+            let params = {
+                "businessUnit": this.userData.businessUnit,
+                "loginId":      this.userData.loginId,
+                "lockSN":       lockSn,
+                "moduleCode":   "GT"
+            };
+            this.tipSharedService.angularDataService.lockRecord(params).pipe(
+                map(response => response.body)
+                ).subscribe( result => {
+                if (result && result && result.lockStatus) {
+                    if (result.lockStatus.lockedBy == this.userData.loginId) {
+                        this.domain.recordLockStatusMessage = this.generateRecordLockInfoMessage(result.lockStatus);
+                        if (result.lockStatus.lockedInOtherSession === 'T') {
+                            return this.messageDialogBoxService.show("LOCKED_BY_SAME_USER_IN_OTHER_SESSION_DO_YOU_WANT_TO_CONTINUE", MESSAGE_DIALOG_BOX.YESNO).then(response => {
+                                if (response == MESSAGE_DIALOG_BOX.YES) {
+                                    return this.updateRecordLockWithNewSession("GT", lockSn,{updateMethod: null, messageDialogBoxService: this.messageDialogBoxService});
+                                } else {
+                                    this.updateLockStatus(0, true);
+                                }
+                            });
+                        } else {
+                            this.updateLockStatus(lockSn, false);
+                        }
+                    } else {
+                        this.updateLockStatus(0, true);
+                    }
+                }
+                // this.domain.setSelectedViewOnlyStatus( false );
+                // this.setReassignButton();
+            });
+        }
+    }
+
+    checkRecordLockStatus(lockSn) {
+        this.domain.lockedByOther = false;
+        this.domain.recordLockStatusMessage = "";
+        let params = {
+            "businessUnit": this.userData.businessUnit,
+            "loginId":      this.userData.loginId,
+            "lockSN":       lockSn,
+            "moduleCode":   "GT"
+        };
+        return this.tipSharedService.angularDataService.recordLockStatus(params).pipe(
+            map(response => response.body)
+            ).subscribe( result => {
+            if (result && result) {
+                if ( result.isLocked && result.lockedBy != this.userData.loginId) {
+                    this.domain.recordLockStatusMessage = this.generateRecordLockInfoMessage(result);
+                    this.updateLockStatus(0, true);
+                } else if ( result.isLocked && result.lockedBy == this.userData.loginId) {
+                    this.domain.recordLockStatusMessage = this.generateRecordLockInfoMessage(result);
+                    if (result.lockedInOtherSession === 'T') {
+                        return this.messageDialogBoxService.show("LOCKED_BY_SAME_USER_IN_OTHER_SESSION_DO_YOU_WANT_TO_CONTINUE", MESSAGE_DIALOG_BOX.YESNO).then(response => {
+                            if (response == MESSAGE_DIALOG_BOX.YES) {
+                                return this.updateRecordLockWithNewSession("GT", lockSn,{updateMethod: null, messageDialogBoxService: this.messageDialogBoxService}).then(() => {
+                                    return result;
+                                });
+                            } else {
+                                this.updateLockStatus(0, true);
+                            }
+                            return result;
+                        });
+                    } else {
+                        this.updateLockStatus(lockSn, false);
+                    }
+                } else {
+                    this.updateLockStatus(0, false);
+                }
+                return result;
+            }
+
+            return null;
+        });
+    }
+
+    onNotificationArrived(data) {
+        if ( data.isLocked && data.lockedBy != this.userData.loginId) {
+            this.setScreenViewOnly(true);
+            let message = this.generateRecordLockInfoMessage(data);
+            this.domain.recordLockStatusMessage = lodash.cloneDeep(message);
+            this.domain.lockedByOther = true;
+            this.messageDialogBoxService.show(message, MESSAGE_DIALOG_BOX.OK).then(() => {
+            });
+        } else if (data.isLocked && data.lockedBy == this.userData.loginId) {
+            this.domain.recordLockStatusMessage = this.generateRecordLockInfoMessage(data);
+            this.handleRecordLockForSameUserOnNotificationArrived(data, "GT", {
+                "showPromptIfLockedInOtherSession": true,
+                "messageDialogBoxService":          this.messageDialogBoxService,
+                "handleLockInSameSession":          () => {
+                    this.updateLockStatus(data.lockSn, false);
+                },
+                "handleLockInOtherSession": () => {
+                    this.setScreenViewOnly(true);
+                    this.updateLockStatus(0, true);
+                },
+                "onClickOkInPrompt": () => this.clearRecordChanged()
+            });
+        }
+    }
+
+    clearRecordChanged() {
+        this.domain.recordEdited = false;
+        this.domain.newRecord = false;
+    }
+
+    reverseGT() {
+        if (this.domain.gtSelectRow && this.domain.gtSelectRow.inspStatus) {
+            if (this.domain.gtSelectRow.inspStatus == "C") {
+                this.gtInspectMessage = this.vari[0].COMPLETED_CALIBRATION_REVERSE_WARN;
+                this.messageDialogBoxService.show(this.gtInspectMessage, MESSAGE_DIALOG_BOX.OK);
+                return;
+            } else if (this.domain.gtSelectRow.inspStatus == "S") {
+                if (this.domain.gtSelectRow.ncsn) {
+                    this.gtInspectMessage = this.vari[0].LINKED_NC_REVERSE_WARN;
+                    this.messageDialogBoxService.show(this.gtInspectMessage, MESSAGE_DIALOG_BOX.OK);
+                    return;
+                } else if (this.domain.gtSelectRow.ncsn == null || this.domain.gtSelectRow.ncsn == 0) {
+                    this.gtProcessYesNoMessage = this.vari[0].REVERSE_CALIBRATION_TO_W_WARNING;
+                    this.ynSelect = "statusSToWWarn";
+                    this.messageDialogBoxService.show(this.warningMessage, MESSAGE_DIALOG_BOX.YESNO)
+                    .then(response => {
+                        if (response == MESSAGE_DIALOG_BOX.YES) {
+                            this.clickWarningYes();
+                        } else {
+                            this.clickWarningNo();
+                        }
+                    });
+                    return;
+                }
+            }
+        }
+    }
+
+    clickWarningYes () {
+        switch ( this.ynSelect ) {
+            case "statusSToWWarn":
+                this.statusChange("W");
+                break;
+            default: {
+                var self = this;
+                break;
+            }
+        }
+        this.ynSelect = "";
+    }
+
+    clickWarningNo () {
+        switch ( this.ynSelect ) {
+            case "statusSToWWarn":
+                break;
+            default:
+                //this.doFocus();
+                break;
+        }
+        this.ynSelect = "";
+    }
+
+    statusChange(gtStatusChange) {
+        if (this.domain.gtSelectRow && this.domain.gtSelectRow.gtsn) {
+            let params : GtReverseRequestDTO = {
+                "gtRecordNewStatus": gtStatusChange,
+                "calType":           this.domain.currentProcessChoice,
+                "gtsn":              this.domain.gtSelectRow.gtsn,
+                "toolNum":           this.domain.gtSelectRow.toolNum,
+                "businessUnit":      this.domain.gtSelectRow.businessUnit
+            };
+            this.gtProcessService.reverseCalibrationRecord(params).subscribe(data =>{
+                if (data.message) {
+                    this.gtInspectMessage = data.message;
+                    this.messageDialogBoxService.show(data.message, MESSAGE_DIALOG_BOX.OK);
+                } else {
+                    if (this.tipSharedService.stateInfoService.getCurrentState().includes("app.gtprocess")) {
+                        let gtsn = lodash.cloneDeep(this.domain.gtSelectRow.gtsn);
+                        this.domain.gtProcessListGridData = this.domain.gtProcessListGridData.filter(element => element.gtsn != gtsn);
+                        // this.domain.gtSelectRow.inspStatus = "W";
+                        // this.domain.gtSelectRow.gtsn = "";
+                        this.uiRouter.stateService.go( "app.gtprocess.gtprocesslist", {},  { "reload": 'app.gtprocess.gtprocesslist' } );
+                    }
+                }
+            });
+        }
+    }
+
+    changeRecord() {
+        let self = this;
+        this.domain.gtSelectRow = this.domain.currentGtGridResults[this.domain.currentGtRecordIndex];
+
+        let request : GtProcessRequestDTO = {
+            "businessUnit": self.userData.businessUnit,
+            "gtsn":         this.domain.gtSelectRow.gtsn,
+        };
+        this.gtProcessService.getgtProcessData(request)
+            .subscribe(data => {
+                $log.info("changeRecord getgtProcessData: ", data);
+                if ( data.message ) {
+                    this.messageDialogBoxService.show(data.message, MESSAGE_DIALOG_BOX.OK);
+                } else {
+                    self.domain.selectedGtProcessData = data;
+                    self.domain.gtCalRecord = data.gtCalRecord;
+                    self.domain.gtToolUsageData = data.gtToolUsage == null ? [] : data.gtToolUsage;
+                    self.domain.gtCritRequiredTools = data.requiredTools == null ? [] : data.requiredTools;
+                    //self.domain.toolCriteria = data.toolCriteria;
+                    self.domain.setToolCriteria(data.toolCriteria);
+                    self.domain.setOperationStatusList(data.operationStatusList);
+                    // super.setHeaderInfo(data.ncRecord, this.parentScope);
+                    self.domain.dispatchEvent('GT_PROCESS_CHANGED');
+                }
+            });
+    }
+
+    openReportModal() {
+        this.processReport = {
+            'reportOption':                           'currentToolNumber',
+            'measurements':                           'printWithCriteria',
+            'includeDetailedMeasurement':             true,
+            'includeInspectionCriteria':              true,
+            'includeImageOnHeader':                   true,
+            'printRelatedAttachments':                false,
+            'showSqlQueryOnReport':                   false,
+            'printResGrpBoxBeforeInspectionCriteria': false,
+            'calType':                                this.domain.currentProcessChoice
+        };
+        this.includeInspectionCriteriaChanged();
+        showModal('#GtProcessReportModal');
+    }
+
+    includeInspectionCriteriaChanged() {
+        if (this.processReport.includeInspectionCriteria == false) {
+            this.processReport.includeDetailedMeasurement = false;
+            this.detailedMeasurementDisable = true;
+        } else {
+            this.detailedMeasurementDisable = false;
+        }
+    }
+
+    downloadReport() {
+        if (this.validateRequestData()) {
+            let params = this.prepParamsForReport();
+            if (params && params.toolNumList && params.toolNumList.length) {
+                downloadFileFromServer('POST', 'gt/getGtProcessReport', params);
+            }
+        }
+        return;
+    }
+
+    validateRequestData() {
+        let isValid = true;
+        if (!this.userData.businessUnit) {
+            isValid = false;
+        }
+        return isValid;
+    }
+
+    emailReport() {
+        this.tipEmailReportComponent.openEmailReport({emailClass: "GtProcessReportRequestDTO", emailParams: this.prepParamsForReport()});
+    }
+
+    prepParamsForReport() {
+        let params = {
+            ...this.processReport,
+            'businessUnit': this.userData.businessUnit
+        };
+        if (this.processReport.reportOption == "currentToolNumber") {
+            params.toolNumList = [];
+            params.toolNumList.push(this.domain.gtSelectRow.toolNum);
+            params.gtsnList = [];
+            params.gtsnList.push(this.domain.gtSelectRow.gtsn);
+        } else if (this.processReport.reportOption == "selectedToolNumbers") {
+            let selectedRows = this.domain.allSelectedListRows;
+            params.toolNumList = selectedRows.map(item => item.toolNum);
+            if (this.domain.gtSelectRow.inspStatus != 'W') {
+                params.gtsnList = selectedRows.map(item => item.gtsn);
+            }
+        } else {
+            params.toolNumList = this.domain.allSelectedListRows.map(item => item.toolNum);
+            if (this.domain.gtSelectRow.inspStatus != 'W') {
+                params.gtsnList = this.domain.allSelectedListRows.map(item => item.gtsn);
+            }
+        }
+        return params;
+    }
+
+    clearStatusList() {
+        this.domain.statusList = [];
+    }
+
+    updateLockStatus(lockSn, lockByOther) {
+        this.domain.lockedSn = lockSn;
+        this.domain.lockedByOther = lockByOther;
+    }
+
+    // updateRecordLockWithNewSession(moduleCode, lockSn) {
+    //     let params = {
+    //         "businessUnit": this.userData.businessUnit,
+    //         "loginId":      this.userData.loginId,
+    //         "lockSN":       lockSn,
+    //         "moduleCode":   moduleCode
+    //     };
+
+    //     return this.tipSharedService.angularDataService.updateRecordLockWithNewSession(params).pipe(map(result => result.body)).subscribe(data => {
+    //         if (data && data) {
+    //             if (data.message) {
+    //                 this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
+    //                 this.messageDialogBoxService.show(this.warningMessage, MESSAGE_DIALOG_BOX.OK);
+    //             } else  if (data.recordLock) {
+    //                 this.updateLockStatus(data.recordLock.lockSn, false);
+    //             }
+    //         }
+    //     });
+    // }
+}

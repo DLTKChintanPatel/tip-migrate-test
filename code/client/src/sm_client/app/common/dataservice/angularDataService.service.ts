@@ -2488,6 +2488,10 @@ import { RoutingListResponseDTO } from './dto/routingListResponseDTO.model';
 import { GetOpenWorkOrdersResponseDTO } from './dto/getOpenWorkOrdersResponseDTO.model';
 import { GetWorkOrderOperationStepsForMassUpdateResponseDTO } from './dto/getWorkOrderOperationStepsForMassUpdateResponseDTO.model';
 import { MassUpdateRoutingWorkOrderRequestDTO } from './dto/massUpdateRoutingWorkOrderRequestDTO.model';
+import { GtProcessResponseDTO } from './dto/gtProcessResponseDTO.model';
+import { SaveUpdateGtProcessRequestDTO } from './dto/saveUpdateGtProcessRequestDTO.model';
+import { GtProcessRequestDTO } from './dto/gtProcessRequestDTO.model';
+import { GtReverseRequestDTO } from './dto/gtReverseRequestDTO.model';
 
 
 const HTTP = new WeakMap();
@@ -10779,6 +10783,17 @@ export class AngularDataService {
         return this.doPut<GetWorkOrderOperationStepsForMassUpdateResponseDTO>('massUpdateRoutingForWorkOrder', params);
     }
 
+    saveUpdateGtProcess(params: SaveUpdateGtProcessRequestDTO) {
+        return this.doPut<GtProcessResponseDTO>('gt/saveUpdateGtProcess', params);
+    }
+
+    getgtProcessData(params: GtProcessRequestDTO) {
+        return this.doPut<GtProcessResponseDTO>('gt/gtProcessData', params);
+    }
+
+    reverseCalibrationRecord(params: GtReverseRequestDTO) {
+        return this.doPut<BaseDTO>('gt/reverseCalibrationRecord', params);
+    }
 
 }
 

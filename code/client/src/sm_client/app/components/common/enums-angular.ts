@@ -1474,6 +1474,12 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
 
   MASS_UPDATE_WO_WORK_INSTRUCTION_GRID_CONTAINER = "massUpdateWoWorkInstructionGridContainer",
   MASS_UPDATE_WO_OPERATION_STEPS_WORK_INSTRUCTION_GRID_CONTAINER = "massUpdateWoOperationStepsWorkInstructionGridContainer",
+
+  // procedure Code action
+  PROCEDURE_CODE_LIST_GENERIC_NAME = "procedureCodeListGenericName",
+  PROCEDURE_CODE_LIST_GRID_CONTAINER = "procedureCodeGridContainer",
+
+  GT_PREVIEW_CRIT_GRID_CONTAINER = "gtPreviewCritGridContainer",
 }
 
 export enum FIND_FORM_USE_CASES {
