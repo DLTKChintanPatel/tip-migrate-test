@@ -125,6 +125,7 @@ import { AssetRepairModule } from './assetRepair/assetRepair.module';
 import { CustomerMasterModule } from "./customerMaster/customerMaster.module";
 import { PartGroupModule } from "./partGroup/partGroup.module";
 import { SpecificInstructionModule } from "./specificInstruction/specificInstruction.module";
+import { DataSegmentModule } from "./dataSegment/dataSegment.module";
 
 @NgModule({
   imports: [
@@ -252,7 +253,8 @@ import { SpecificInstructionModule } from "./specificInstruction/specificInstruc
     AssetRepairModule,
     CustomerMasterModule,
     PartGroupModule,
-    SpecificInstructionModule
+    SpecificInstructionModule,
+    DataSegmentModule
   ],
   entryComponents: []
 })
