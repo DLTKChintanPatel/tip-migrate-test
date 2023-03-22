@@ -1,27 +1,96 @@
 // LINT_TAG 79A2E9343AF1FA5470B58FE5BB7A156537D1B915F50718A0767CD4B5604C99CB
 'use strict';
-import GridController from '../../../../grid/grid.controller';
-import {
-    getGridInstance
-} from '../../../../grid/grid.controller';
+import { Component, OnInit, ViewChild } from "@angular/core";
+import { UIRouter } from "@uirouter/core";
+import { DxHtmlEditorComponent } from "devextreme-angular";
+import { map } from "rxjs/operators";
+import { AngularDataService } from "../../../../../common/dataservice/angularDataService.service";
+import DataService from "../../../../../common/dataservice/dataService";
+import { SFEInstructionDataResponseDTO } from "../../../../../common/dataservice/dto/sFEInstructionDataResponseDTO.model";
+import { TipSharedService } from "../../../../../sharedTools/tipSharedService.service";
+import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent } from "../../../../../utils/dxUtils/dxHtmlUtils";
+import { hideModal, showModal } from "../../../../../utils/htmlComponentUtils";
 import Enums from "../../../../common/enums";
+import { GRID_CONTAINERS_GENERIC_NAMES } from "../../../../common/enums-angular";
+import { GridComponent } from "../../../../tipBasicComponents/grid/grid.component";
+import { TipGridColumn, TipGridConfig } from "../../../../tipBasicComponents/grid/grid.types";
 
 let childScope = {};
 let parentScope = {};
-class MassUpdateWorkOrderController {
-    constructor($stateParams, $state, $timeout, $scope, dataService, messageDialogBoxService) {
+@Component({
+    selector: 'sfe-routing-mass-update-work-order',
+    templateUrl: './massUpdateWorkOrder.html'
+  })
+export class MassUpdateWorkOrderComponent implements OnInit{
+    dataService: DataService;
+    userData: any;
+    angularDataService: AngularDataService;
+    vari: any;
+    messageDialogBoxService: any;
+    tipSharedService: TipSharedService;
+    upperGridContainer: string;
+    lowerGridContainer: string;
+    specificInstruction: any;
+    routeCode: any;
+    showWarningMessageFirst: boolean;
+    currentStep: any;
+    currentWorkOrder: any;
+    instructionData: SFEInstructionDataResponseDTO ;
+    enums: Enums;
+    specificInstructionText: string ;
+    attachmentSettings: any;
+    stepOrderAttachmentSettings: any;
+    upperGridData: any[];
+    applyOnce: boolean;
+    upperGridConfig: TipGridConfig<any>;
+    lowerGridData: any[];
+    lowerGridConfig: TipGridConfig<any>;
+    upperToLowerMap: {};
+    mtsnToHtmlMap: {};
+    currentStepSn: any;
+    @ViewChild('upperGridComponent') upperGridComponent: GridComponent;
+    @ViewChild('lowerGridComponent') lowerGridComponent: GridComponent;
+    @ViewChild('specificInstructionMassUpdateWorkOrderContainer') specificInstructionMassUpdateWorkOrderContainer: DxHtmlEditorComponent;
+    @ViewChild('notesMassUpdateWorkOrderContainer') notesMassUpdateWorkOrderContainer: DxHtmlEditorComponent;
+    stepOrderNoteText: string;
+    newRouteCodeRev: any;
+
+
+    constructor(dataService: DataService, uiRouter: UIRouter, tipSharedService: TipSharedService, angularDataService: AngularDataService){
         this.dataService = dataService;
-        this.userData = this.dataService.getUser().getUserData();
-        this.vari = this.dataService.returnLanguage();
-        this.timeout = $timeout;
-        this.enums = new Enums();
-        this.messageDialogBoxService = messageDialogBoxService;
-        this.upperGridContainer = this.enums.MASS_UPDATE_WO_WORK_INSTRUCTION_GRID_CONTAINER;
-        this.lowerGridContainer = this.enums.MASS_UPDATE_WO_OPERATION_STEPS_WORK_INSTRUCTION_GRID_CONTAINER;
+        this.angularDataService = angularDataService;
+        this.userData = this.angularDataService.getUser().getUserData();
+        this.vari = this.angularDataService.returnLanguage();
+    
+        this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
+        this.upperGridContainer = GRID_CONTAINERS_GENERIC_NAMES.MASS_UPDATE_WO_WORK_INSTRUCTION_GRID_CONTAINER;
+        this.lowerGridContainer = GRID_CONTAINERS_GENERIC_NAMES.MASS_UPDATE_WO_OPERATION_STEPS_WORK_INSTRUCTION_GRID_CONTAINER;
         childScope = this;
         this.specificInstruction = {};
         this.routeCode = {};
         this.showWarningMessageFirst = false;
+    }
+
+    ngOnInit(): void {
+    }
+
+
+    ngAfterViewInit(): void {
+      
+        this.setSpecificInstructionMassUpdateWorkOrderConfig();
+        this.setNotesMassUpdateWorkOrderConfig();
+    }
+
+    setSpecificInstructionMassUpdateWorkOrderConfig(){
+        let editorConfig = getDefaultHtmlEditorConfig();
+        editorConfig.height = 350;
+        setHtmlConfigToComponent(this.specificInstructionMassUpdateWorkOrderContainer, editorConfig);
+    }
+    
+    setNotesMassUpdateWorkOrderConfig(){
+        let editorConfig = getDefaultHtmlEditorConfig();
+        editorConfig.height = 350;
+        setHtmlConfigToComponent(this.notesMassUpdateWorkOrderContainer, editorConfig);
     }
 
     getSpecificInstructions() {
@@ -38,16 +107,14 @@ class MassUpdateWorkOrderController {
             "businessUnit":   this.userData.businessUnit
         };
 
-        this.dataService.getSFEInstructionData(request).then(result => result.data)
-            .then(data => {
+        this.angularDataService.getSFEInstructionData(request).pipe(map(response => response.body))
+            .subscribe(data => {
                 if (data.message && data.messageType == 'ERROR') {
                     this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else if (data.instructionConcatenated) {
                     this.instructionData = data;
                     this.setAttachment();
-                    this.timeout(() => {
-                        this.specificInstructionText = this.instructionData.instructionConcatenated.memoText;
-                    }, 0);
+                    this.specificInstructionText = this.instructionData.instructionConcatenated.memoText;
                     this.attachmentSettings.attachmentGrp = 0;
                     this.attachmentSettings.businessUnit = this.userData.businessUnit;
                     this.attachmentSettings.attachmentGrpList = this.instructionData.instructionConcatenated.attatchmentGrp;
@@ -58,9 +125,7 @@ class MassUpdateWorkOrderController {
                     }
                 } else {
                     this.setAttachment();
-                    this.timeout(() => {
-                        this.specificInstructionText = "";
-                    }, 0);
+                    this.specificInstructionText = "";
                 }
             });
     }
@@ -104,16 +169,13 @@ class MassUpdateWorkOrderController {
         this.mtsnToHtmlMap = {};
         this.specificInstructionText = "";
         this.loadWorkOrder();
-        this.setAttachment(0, this.userData.businessUnit);
+        this.setAttachment();
     }
 
     getWorkOrderGridConfig() {
-        let gridConfig = new GridController().getGridDefaultConfig();
+        let gridConfig = GridComponent.getGridDefaultConfig(this.upperGridContainer);
         gridConfig.height = 300;
         gridConfig.columns = this.getWorkOrderGridColumns(this.vari[0]);
-        gridConfig.bindingOptions = {
-            "dataSource": 'vm.results'
-        };
         gridConfig.editing = {
             "mode":          'cell',
             "allowUpdating": true
@@ -154,8 +216,8 @@ class MassUpdateWorkOrderController {
             "routeNumber":  this.routeCode.routeNumber,
             "businessUnit": this.routeCode.businessUnit
         };
-        return this.dataService.getOpenWorkOrdersForRoutingScreenMassUpdate(params).then(result => result.data)
-            .then(data => {
+        return this.angularDataService.getOpenWorkOrdersForRoutingScreenMassUpdate(params).pipe(map(response => response.body))
+            .subscribe(data => {
                 if (data.message) {
                     this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else if (data.workOrderList && data.workOrderList.length) {
@@ -169,13 +231,11 @@ class MassUpdateWorkOrderController {
                     if (this.showWarningMessageFirst) {
                         this.messageDialogBoxService.show(this.getVariMessage("DO_YOU_WANT_TO_SEARCH_FOR_AND_UPDATE_ANY_RELATED_OPEN_WORK_ORDERS_TO_INCORPORATE_THIS_CHANGE"), this.enums.MESSAGE_DIALOG_BOX.YESNO).then(resKey => {
                             if (resKey == this.enums.MESSAGE_DIALOG_BOX.YES) {
-                                this.timeout(() => {
-                                    angular.element('#massUpdateWorkOrderRoutingScreen').modal('show');
-                                }, 300);
+                              showModal("#massUpdateWorkOrderRoutingScreen");
                             }
                         });
                     } else {
-                        angular.element('#massUpdateWorkOrderRoutingScreen').modal('show');
+                        showModal("#massUpdateWorkOrderRoutingScreen");
                     }
                 }
             });
@@ -191,8 +251,8 @@ class MassUpdateWorkOrderController {
                 "fromRoutingScreen": true,
                 "businessUnit":      this.userData.businessUnit
             };
-            this.dataService.getWoOpStepRelForWorkInstrcutionMassUpdate(params).then(result => result.data)
-                .then(data => {
+            //marker
+            this.angularDataService.getWoOpStepRelForWorkInstrcutionMassUpdate(params).pipe(map(response => response.body)).subscribe(data => {
                     if (data.message) {
                         this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
                     } else if (data.workOrderOperationStepList) {
@@ -201,28 +261,23 @@ class MassUpdateWorkOrderController {
                         this.currentStepSn = null;
                         this.currentStep = {};
                     }
-                    this.timeout(() => {
-                        this.specificInstructionText = "";
-                    }, 0);
+                    this.specificInstructionText = "";
                     this.setAttachment();
                 });
         }
     }
 
     refreshDataGrids() {
-        let dataGrid = getGridInstance(this.upperGridContainer);
+        let dataGrid = this.upperGridComponent.getGridInstance();
         dataGrid.refresh();
-        dataGrid = getGridInstance(this.lowerGridContainer);
+        dataGrid = this.lowerGridComponent.getGridInstance();
         dataGrid.refresh();
     }
 
     getWorkOrderOperationStepsGridConfig() {
-        let gridConfig = new GridController().getGridDefaultConfig();
+        let gridConfig = GridComponent.getGridDefaultConfig(this.lowerGridContainer);
         gridConfig.height = 300;
         gridConfig.columns = this.getWorkOrderOperationStepsColumns(this.vari[0]);
-        gridConfig.bindingOptions = {
-            "dataSource": 'vm.results'
-        };
         let superContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
             superContentReady(e);
@@ -248,13 +303,9 @@ class MassUpdateWorkOrderController {
             let mtsn = this.currentStep.stepOrderMtsn;
             let businessUnit = this.currentStep.businessUnit;
             if (mtsn == 0 || !mtsn) {
-                this.timeout(() => {
-                    this.stepOrderNoteText = "";
-                }, 0);
+                this.stepOrderNoteText = "";
             } else if (this.mtsnToHtmlMap[mtsn]) {
-                this.timeout(() => {
-                    this.stepOrderNoteText = this.mtsnToHtmlMap[mtsn];
-                }, 0);
+                this.stepOrderNoteText = this.mtsnToHtmlMap[mtsn];
             } else {
                 let params = {
                     "moduleType":   "G",
@@ -262,29 +313,28 @@ class MassUpdateWorkOrderController {
                     "mtsn":         mtsn,
                     "businessUnit": businessUnit
                 };
-                this.dataService.getMemo(params).then(result => result.data)
-                    .then(data => {
+                //marker3
+                this.angularDataService.getMemo(params).pipe(map(response => response.body))
+                    .subscribe(data => {
                         if (data.message) {
                             this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
                         } else {
                             this.mtsnToHtmlMap[mtsn] = data.memoHtml;
                             if (this.currentStepSn == stepSn) {
-                                this.timeout(() => {
-                                    this.stepOrderNoteText = data.memoHtml;
-                                }, 0);
+                               this.stepOrderNoteText = data.memoHtml;
                             }
                         }
                     });
             }
-            angular.element('#massUpdateWorkOrderRoutingScreenStepNotes').modal('show');
+            showModal("#massUpdateWorkOrderRoutingScreenStepNotes");
         }
     }
 
-    getWorkOrderGridColumns(lang) {
-        let columns = [ {
+    getWorkOrderGridColumns(lang : Map<string, string>) {
+        let columns: Array<TipGridColumn> = [ {
             "alignment":    'center',
             "dataField":    'selected',
-            "caption":      lang.SELECTED,
+            "caption":      lang["SELECTED"],
             "dataType":     'boolean',
             "allowEditing": true
         },
@@ -292,44 +342,44 @@ class MassUpdateWorkOrderController {
             "alignment":    'center',
             "dataField":    'updated',
             "dataType":     'boolean',
-            "caption":      lang.UPDATED,
+            "caption":      lang["UPDATED"],
             "allowEditing": false
         }, {
             "alignment":    'center',
             "dataField":    'workOrder',
-            "caption":      lang.WORK_ORDER,
+            "caption":      lang["WORK_ORDER"],
             "allowEditing": false
         }, {
             "alignment":    'center',
             "dataField":    'partNumber',
-            "caption":      lang.PART_NUMBER,
+            "caption":      lang["PART_NUMBER"],
             "allowEditing": false
         }, {
             "alignment":    'center',
             "dataField":    'partRevision',
-            "caption":      lang.PART_REVISION,
+            "caption":      lang["PART_REVISION"],
             "allowEditing": false
         }, {
             "alignment":    'center',
             "dataField":    'orderQty',
-            "caption":      lang.ORDER_QTY,
+            "caption":      lang["ORDER_QTY"],
             "allowEditing": false
         }, {
             "alignment":          'center',
             "dataField":          'workOrderStatus',
-            "caption":            lang.WO_STATUS,
+            "caption":            lang["WO_STATUS"],
             "allowEditing":       false,
             //This function will be reformed to a util in migration time
             "calculateCellValue": function (data) {
                 switch (data.workOrderStatus) {
                     case "REL":
-                        return lang.RELEASED;
+                        return lang["RELEASED"];
                     case "WIP":
-                        return lang.STARTED;
+                        return lang["STARTED"];
                     case "CMP":
-                        return lang.COMPLETE;
+                        return lang["COMPLETE"];
                     case "CLS":
-                        return lang.CANCELLED;
+                        return lang["CANCELLED"];
                     default:
                         return "";
                 }
@@ -337,83 +387,83 @@ class MassUpdateWorkOrderController {
         }, {
             "alignment":    'center',
             "dataField":    'project',
-            "caption":      lang.PROJECT,
+            "caption":      lang["PROJECT"],
             "allowEditing": false
         }, {
             "alignment":    'center',
             "dataField":    'jobdate',
-            "caption":      lang.DATE_RELEASED,
+            "caption":      lang["DATE_RELEASED"],
             "allowEditing": false
         }, {
             "alignment":    'center',
             "dataField":    'schCompleteDate',
-            "caption":      lang.DATE_COMPLETE_SCHED,
+            "caption":      lang["DATE_COMPLETE_SCHED"],
             "allowEditing": false
         }, {
             "alignment":    'center',
             "dataField":    'planner',
-            "caption":      lang.PLANNER,
+            "caption":      lang["PLANNER"],
             "allowEditing": false
         }, {
             "alignment":    'center',
             "dataField":    'customerId',
-            "caption":      lang.CUSTOMER,
+            "caption":      lang["CUSTOMER"],
             "allowEditing": false
         }, {
             "alignment":    'center',
             "dataField":    'templateRouteCodeUsed',
-            "caption":      lang.ROUTING_TEMPLATE_USED,
+            "caption":      lang["ROUTING_TEMPLATE_USED"],
             "allowEditing": false
         }, {
             "alignment":    'center',
             "dataField":    'templateRouteRevUsed',
-            "caption":      lang.ROUTE_TEMPLATE_REV,
+            "caption":      lang["ROUTE_TEMPLATE_REV"],
             "allowEditing": false
         }, {
             "alignment":    'center',
             "dataField":    'woRoutingTemplateRev',
-            "caption":      lang.WO_TEMPLATE_REV,
+            "caption":      lang["WO_TEMPLATE_REV"],
             "allowEditing": false
         }, {
             "alignment":    'center',
             "dataField":    'productGroup',
-            "caption":      lang.PRODUCT_GROUP,
+            "caption":      lang["PRODUCT_GROUP"],
             "allowEditing": false
         }, {
             "alignment":    'center',
             "dataField":    'businessUnit',
-            "caption":      lang.BUSINESS_UNIT,
+            "caption":      lang["BUSINESS_UNIT"],
             "allowEditing": false
         },
         ];
         return columns;
     }
 
-    getWorkOrderOperationStepsColumns(lang) {
-        let columns = [ {
+    getWorkOrderOperationStepsColumns(lang : Map<string, string>) {
+        let columns: Array<TipGridColumn> = [ {
             "alignment": 'center',
             "dataField": 'stepOrder',
-            "caption":   lang.STEP_ORDER
+            "caption":   lang["STEP_ORDER"]
         },
         {
             "alignment": 'center',
             "dataField": 'stepOrderDesc',
-            "caption":   lang.STEP_ORDER_DESCRIPTION
+            "caption":   lang["STEP_ORDER_DESCRIPTION"]
         },
         {
             "alignment": 'center',
             "dataField": 'stepOrderSub',
-            "caption":   lang.SUB_STEP_ORDER
+            "caption":   lang["SUB_STEP_ORDER"]
         },
         {
             "alignment": 'center',
             "dataField": 'operationCode',
-            "caption":   lang.OPERATION_CODE
+            "caption":   lang["OPERATION_CODE"]
         },
         {
             "alignment":    'center',
             "dataField":    'operationStatus',
-            "caption":      lang.OPERATION_STATUS,
+            "caption":      lang["OPERATION_STATUS"],
             "cellTemplate": function (container, options) {
                 container[0].innerText = options.data.operationStatus;
                 if (options.data.operationStatus == 'W') {
@@ -428,32 +478,32 @@ class MassUpdateWorkOrderController {
         {
             "alignment": 'center',
             "dataField": 'launchExternalType',
-            "caption":   lang.OPERATION_METHOD
+            "caption":   lang["OPERATION_METHOD"]
         },
         {
             "alignment": 'center',
             "dataField": 'qtyAccepted',
-            "caption":   lang.ACCEPTED_QTY
+            "caption":   lang["ACCEPTED_QTY"]
         },
         {
             "alignment": 'center',
             "dataField": 'qtyScrap',
-            "caption":   lang.SCRAPPED_QTY
+            "caption":   lang["SCRAPPED_QTY"]
         },
         {
             "alignment": 'center',
             "dataField": 'qtyNcr',
-            "caption":   lang.NCR_QTY
+            "caption":   lang["NCR_QTY"]
         },
         {
             "alignment": 'center',
             "dataField": 'qtyMfg',
-            "caption":   lang.MFG_COMPLETION_QTY
+            "caption":   lang["MFG_COMPLETION_QTY"]
         },
         {
             "alignment":          'center',
             "dataField":          'opControlInspection',
-            "caption":            lang.INSPECTION,
+            "caption":            lang["INSPECTION"],
             "calculateCellValue": function (data) {
                 let cellvalue = (data.opControlInspection == 'T' || data.opControlInspection == true) ? true : false;
                 return cellvalue;
@@ -462,7 +512,7 @@ class MassUpdateWorkOrderController {
         {
             "alignment":          'center',
             "dataField":          'opControlManufacturing',
-            "caption":            lang.MANUFACTURING,
+            "caption":            lang["MANUFACTURING"],
             "calculateCellValue": function (data) {
                 let cellvalue = (data.opControlManufacturing == 'T' || data.opControlManufacturing == true) ? true : false;
                 return cellvalue;
@@ -471,7 +521,7 @@ class MassUpdateWorkOrderController {
         {
             "alignment":          'center',
             "dataField":          'opControlOsp',
-            "caption":            lang.OSP,
+            "caption":            lang["OSP"],
             "calculateCellValue": function (data) {
                 let cellvalue = (data.opControlOsp == 'T' || data.opControlOsp == true) ? true : false;
                 return cellvalue;
@@ -480,12 +530,12 @@ class MassUpdateWorkOrderController {
         {
             "alignment": 'center',
             "dataField": 'opcodeRevision',
-            "caption":   lang.OPERATION_CODE_REVISION,
+            "caption":   lang["OPERATION_CODE_REVISION"],
         },
         {
             "alignment":          'center',
             "dataField":          'preventIfPriorInComplete',
-            "caption":            lang.PREVENT_PROCESSING_IF_PRIOR_OPERATIONS_ARE_INCOMPLETE,
+            "caption":            lang["PREVENT_PROCESSING_IF_PRIOR_OPERATIONS_ARE_INCOMPLETE"],
             "calculateCellValue": function (data) {
                 let cellvalue = (data.preventIfPriorInComplete == 'T' || data.preventIfPriorInComplete == true) ? true : false;
                 return cellvalue;
@@ -504,11 +554,11 @@ class MassUpdateWorkOrderController {
 
     done() {
         if (this.applyOnce) {
-            angular.element('#massUpdateWorkOrderRoutingScreen').modal('hide');
+            hideModal("#massUpdateWorkOrderRoutingScreen");
         } else {
             this.messageDialogBoxService.show(this.getVariMessage('NO_CHANGES_HAVE_BEEN_APPLIED_DO_YOU_WISH_TO_CONTINUE'), this.enums.MESSAGE_DIALOG_BOX.YESNO).then(res => {
                 if (res == this.enums.MESSAGE_DIALOG_BOX.YES) {
-                    angular.element('#massUpdateWorkOrderRoutingScreen').modal('hide');
+                    hideModal("#massUpdateWorkOrderRoutingScreen");
                 }
             });
         }
@@ -536,10 +586,11 @@ class MassUpdateWorkOrderController {
             "workOrderList":   selectedRows,
             "routeCode":       this.routeCode,
             "businessUnit":    this.userData.businessUnit,
-            "newRouteCodeRev": childScope.newRouteCodeRev
+            "newRouteCodeRev": this.newRouteCodeRev
         };
-        this.dataService.massUpdateRoutingForWorkOrder(params).then(result => result.data)
-            .then(data => {
+        //marker3
+        this.angularDataService.massUpdateRoutingForWorkOrder(params).pipe(map(response => response.body))
+            .subscribe(data => {
                 if (data.message) {
                     this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
@@ -560,41 +611,26 @@ class MassUpdateWorkOrderController {
         return this.upperGridData && this.upperGridData.filter(row => row.selected == true).length;
     }
 
-    getEditorConfigSpecIns() {
-        let self = this;
-        let editorConfig = getDefaultHtmlEditorConfig();
-        editorConfig.height = 250;
-        editorConfig.readOnly = 'true';
-        editorConfig.bindingOptions = {
-            "value":    'vm.specificInstructionText',
-            "readOnly": 'true',
-            "disabled": 'false'
-        };
-        return editorConfig;
+    openMassUpdateWorkOrder(pageScope?, routeCode?, newRouteCodeRev?, showWarningMessageFirst?) {
+        parentScope = pageScope;
+        this.specificInstruction = {};
+        this.routeCode = routeCode;
+        this.newRouteCodeRev = newRouteCodeRev;
+        this.showWarningMessageFirst = showWarningMessageFirst ? showWarningMessageFirst : false;
+        this.initialize();
+        this.refreshDataGrids();
     }
-
-    getEditorConfigStepNotes() {
-        let self = this;
-        let editorConfig = getDefaultHtmlEditorConfig();
-        editorConfig.height = 250;
-        editorConfig.readOnly = 'true';
-        editorConfig.bindingOptions = {
-            "value":    'vm.stepOrderNoteText',
-            "readOnly": 'true',
-            "disabled": 'false'
-        };
-        return editorConfig;
-    }
+   
 }
 
 export function openMassUpdateWorkOrder(pageScope, routeCode, newRouteCodeRev, showWarningMessageFirst) {
     parentScope = pageScope;
-    childScope.specificInstruction = {};
-    childScope.routeCode = routeCode;
-    childScope.newRouteCodeRev = newRouteCodeRev;
-    childScope.showWarningMessageFirst = showWarningMessageFirst ? showWarningMessageFirst : false;
-    childScope.initialize();
-    childScope.refreshDataGrids();
+    this.specificInstruction = {};
+    this.routeCode = routeCode;
+    this.newRouteCodeRev = newRouteCodeRev;
+    this.showWarningMessageFirst = showWarningMessageFirst ? showWarningMessageFirst : false;
+    this.initialize();
+    this.refreshDataGrids();
 }
 
-export default MassUpdateWorkOrderController;
+

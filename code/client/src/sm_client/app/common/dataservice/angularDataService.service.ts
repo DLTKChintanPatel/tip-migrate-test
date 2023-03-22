@@ -2484,6 +2484,10 @@ import { ProgramNcrApprovalRelSaveRequestDTO } from './dto/programNcrApprovalRel
 import { ProjectNcrApprovalDataResponseDTO } from './dto/projectNcrApprovalDataResponseDTO.model';
 import { ProjectNcrApprovalRelDeleteRequestDTO } from './dto/projectNcrApprovalRelDeleteRequestDTO.model';
 import { ProjectNcrApprovalRelSaveRequestDTO } from './dto/projectNcrApprovalRelSaveRequestDTO.model';
+import { RoutingListResponseDTO } from './dto/routingListResponseDTO.model';
+import { GetOpenWorkOrdersResponseDTO } from './dto/getOpenWorkOrdersResponseDTO.model';
+import { GetWorkOrderOperationStepsForMassUpdateResponseDTO } from './dto/getWorkOrderOperationStepsForMassUpdateResponseDTO.model';
+import { MassUpdateRoutingWorkOrderRequestDTO } from './dto/massUpdateRoutingWorkOrderRequestDTO.model';
 
 
 const HTTP = new WeakMap();
@@ -10670,6 +10674,11 @@ export class AngularDataService {
     getIpRecord(params: IpRecordRequestDTO) {
         return this.doPut<IpRecordResponseDTO>("ip/getIpRecord", params);
     }
+    
+    saveOrUpdateDefaultCalibration(params: GtCalCriteriaSpecificCalibrationRequestDTO) {
+        return this.doPut<GtCalCriteriaSpecificCalibrationResponseDTO>("cm/saveOrUpdateSpecificCalibration", params);
+    }
+
     getProgramNcrApprovalData(params: ProgramListRequestDTO) {
         return this.doPut<ProgramNcrApprovalDataResponseDTO>('ncGeneral/getProgramNcrApprovalData', params);
     }
@@ -10749,6 +10758,27 @@ export class AngularDataService {
     deleteProjectToNcrApprovalCode(params: ProjectNcrApprovalRelDeleteRequestDTO) {
         return this.doPut<ProjectNcrApprovalDataResponseDTO>('ncGeneral/deleteProjectToNcrApprovalCode', params);
     }
+
+    deleteRoutingData(params: RoutingDataRequestDTO) {
+        return this.doPut<BaseDTO>('deleteRoutingData', params);
+    }
+
+    getRoutingList(params: RoutingListRequestDTO) {
+        return this.doPut<RoutingListResponseDTO>('getRoutingList', params);
+    }
+
+    getOpenWorkOrdersForRoutingScreenMassUpdate(params: GetRouteOperationStepsForMassUpdateRequestDTO) {
+        return this.doPut<GetOpenWorkOrdersResponseDTO>('getOpenWorkOrdersForRoutingScreenMassUpdate', params);
+    }
+
+    getWoOpStepRelForWorkInstrcutionMassUpdate(params: GetWorkOrderOperationStepsForMassUpdateRequestDTO) {
+        return this.doPut<GetWorkOrderOperationStepsForMassUpdateResponseDTO>('getWoOpStepRelForWorkInstrcutionMassUpdate', params);
+    }
+
+    massUpdateRoutingForWorkOrder(params: MassUpdateRoutingWorkOrderRequestDTO) {
+        return this.doPut<GetWorkOrderOperationStepsForMassUpdateResponseDTO>('massUpdateRoutingForWorkOrder', params);
+    }
+
 
 }
 
