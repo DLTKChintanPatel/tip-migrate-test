@@ -2,9 +2,9 @@ import { CommonModule } from "@angular/common";
 import { NgModule } from "@angular/core";
 import { FormsModule } from "@angular/forms";
 import { UIRouterModule } from "@uirouter/angular";
-import { SnParamsList } from "./snParamsList.component";
-import { snParamsListState } from "./snParamsList.state";
-import { GridModule } from "../../../tipBasicComponents/grid/grid.module";
+import { GridModule } from "src/sm_client/app/components/tipBasicComponents/grid/grid.module";
+import { snParamsHistListState } from "./snParamsHistList.state";
+import { SnParamsHistList } from "./snParamsHistList.component";
 
 @NgModule({
     imports: [
@@ -13,12 +13,12 @@ import { GridModule } from "../../../tipBasicComponents/grid/grid.module";
       GridModule,
       UIRouterModule.forChild({
         states: [
-            snParamsListState
+            snParamsHistListState
         ]
       })
     ],
-    declarations: [ SnParamsList ],
+    declarations: [ SnParamsHistList ],
   })
-  class SnParamsListModule { }
+  class SnParamsHistListModule { }
   
-  export { SnParamsListModule };
+  export { SnParamsHistListModule };

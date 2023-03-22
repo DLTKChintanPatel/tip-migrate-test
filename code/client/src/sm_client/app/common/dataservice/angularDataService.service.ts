@@ -2456,6 +2456,7 @@ import { GtCalCriteriahstRequestDTO } from './dto/gtCalCriteriahstRequestDTO.mod
 import { GtCalCriteriahstResponseListDTO } from './dto/gtCalCriteriahstResponseListDTO.model';
 import { CaTaskPlanTemplateRequestDTO } from './dto/caTaskPlanTemplateRequestDTO.model';
 import { UpdateSnSetupRequestDTO } from './dto/updateSnSetupRequestDTO.model';
+import { SnParamsHistListResponseDTO } from './dto/snParamsHistListResponseDTO.model';
 
 
 const HTTP = new WeakMap();
@@ -10638,6 +10639,10 @@ export class AngularDataService {
 
     updateSnSetup(params: UpdateSnSetupRequestDTO) {
         return this.doPut<UpdateSnSetupRequestDTO>('sn/updateSnSetup', params);
+    }
+
+    getSnParamsHistList() {
+        return this.doPut<SnParamsHistListResponseDTO>('sn/snParamsHistList');
     }
 }
 

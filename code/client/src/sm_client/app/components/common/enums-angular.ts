@@ -1429,7 +1429,11 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
 
   // DM module setup
   DM_HEADER_PAGE_LIST_GRID_CONTAINER = "dmHeaderPageListGridContainer",
-  DM_HEADER_PAGE_LIST_GRID_GENERIC_NAME = "dmHeaderPageListGridGenericName"
+  DM_HEADER_PAGE_LIST_GRID_GENERIC_NAME = "dmHeaderPageListGridGenericName",
+
+  // SN Parameters grid
+  SN_PARAMS_LIST_GRID_CONTAINER = "snParametersListGridContainer",
+  SN_PARAMS_LIST_GRID_GENERIC_NAME = "snParametersListGridGenericName",
 
 }
 

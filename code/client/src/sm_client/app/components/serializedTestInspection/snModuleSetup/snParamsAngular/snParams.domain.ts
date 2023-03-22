@@ -62,6 +62,31 @@ export class SnParamsDomain extends EventQueueService<SnParamsDomainEventTypes, 
         this.saveDataDisable = true;
         this.allAttachmentBarSettings = [];
     }
+
+    getSnParamsGridData(): ExtendedSnSetupDTO[] {
+        return this.snParamsGridData;
+    }
+    setSnParamsGridData(data: ExtendedSnSetupDTO[]): void {
+        this.snParamsGridData = data;
+    }
+    getCurrentGridResults(): ExtendedSnSetupDTO[] {
+        return this.currentGridResults;
+    }
+    setCurrentGridResults(data: ExtendedSnSetupDTO[]): void {
+        this.currentGridResults = data;
+    }
+    getSelectedListRow(): ExtendedSnSetupDTO {
+        return this.selectedListRow;
+    }
+    setSelectedListRow(data: ExtendedSnSetupDTO): void {
+        this.selectedListRow = data;
+    }
+    getCurrentSnParamsRecordIndex(): number {
+        return this.currentSnParamsRecordIndex;
+    }
+    setCurrentSnParamsRecordIndex(index: number): void {
+        this.currentSnParamsRecordIndex = index;
+    }
     
     getDefaults(): any {
         return {

@@ -1,10 +1,10 @@
 import { Ng2StateDeclaration } from "@uirouter/angular";
-import { SnParamsList } from "./snParamsList.component";
+import { SnParamsHistList } from "./snParamsHistList.component";
 
-export const snParamsListState: Ng2StateDeclaration = { 
-    name: "app.snparams.snparamslist",
-    url: "/snparamslist",
-    component: SnParamsList,
+export const snParamsHistListState: Ng2StateDeclaration = { 
+    name: "app.snparams.snparamshistlist",
+    url: "/snparamshistlist",
+    component: SnParamsHistList,
     params: {
         accessType : null,  
     },
