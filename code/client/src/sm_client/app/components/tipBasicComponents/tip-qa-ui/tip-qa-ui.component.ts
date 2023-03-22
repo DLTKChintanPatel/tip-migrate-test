@@ -37,6 +37,7 @@ export class TipQaUiComponent implements AfterViewInit {
 
     ngAfterViewInit(): void {
         this.element.dataGrid = this.gridComponent;
+        this.element.attachmentBarComponent = this.attachmentBarComponent;
     }
 
     //Create listeners for the modal help and calls the help. Only one will run at a time (the last thing the user gets into focus).

@@ -19,7 +19,7 @@ export class BusinessUnitRiRoutingsCommonController extends BaseComponentControl
     
     screenIsViewOnly: boolean;
 
-    constructor(name: string,private  businessUnitRiRoutingsService: BusinessUnitRiRoutingsService,
+    constructor(name: string,public  businessUnitRiRoutingsService: BusinessUnitRiRoutingsService,
         public domain: BusinessUnitRiRoutingsDomain,public businessSetupDomain: BusinessUnitSetupDomain,
         tipSharedService: TipSharedService) {
         super(name, tipSharedService.dataService, tipSharedService.uiRouter, domain, tipSharedService);
@@ -53,7 +53,7 @@ export class BusinessUnitRiRoutingsCommonController extends BaseComponentControl
                 } else {
                     this.domain.agentData = {};
                 }
-                this.domain.dispatchEvent('INITIALIZE_LABOR_DATA_SYNC_CRON');
+                this.domain.dispatchEvent('INITIALIZE_RI_ROUTINGS_CRON');
             });
     }
 
@@ -62,12 +62,12 @@ export class BusinessUnitRiRoutingsCommonController extends BaseComponentControl
     }
 
     saveChanges(): void {
-        this.domain.dispatchEvent('SAVE_LABOR_DATA_SYNC_CHANGES');
+        this.domain.dispatchEvent('SAVE_RI_ROUTINGS_CHANGES');
     }
 
     cancelChanges(): void {
         this.domain.recordEdited = false;
-        this.domain.dispatchEvent('CANCEL_LABOR_DATA_SYNC_CHANGES');
+        this.domain.dispatchEvent('CANCEL_RI_ROUTINGS_CHANGES');
     }
 
     showWarningMessage(message: string): Promise<string> {
@@ -78,8 +78,8 @@ export class BusinessUnitRiRoutingsCommonController extends BaseComponentControl
         const agent = this.domain.agentData;
         let params: ChangeAgentStatusRequestDTO = {
             "agentStatusPk":    agent.agentStatusPk,
-            "scheduleInterval": agent.agentOptions['RiRoutingsOptionsData'].ScheduleInterval,
-            "scheduleType":     agent.agentOptions['RiRoutingsOptionsData'].ScheduleType,
+            "scheduleInterval": agent.agentOptions['TRIRoutingsOptions.Data'].ScheduleInterval,
+            "scheduleType":     agent.agentOptions['TRIRoutingsOptions.Data'].ScheduleType,
             "businessUnit":     this.userData.businessUnit,
             "mrpType":          agent.mrpType,
             "status":           agent.agentStatus,

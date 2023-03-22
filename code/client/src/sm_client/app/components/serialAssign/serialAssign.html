@@ -36,15 +36,15 @@
         }
     
     </script>
-
+<!-- --ignore-html-conversion -->
 <div class="page-bar">
     <ul class="page-breadcrumb">
         <li>
-            <a ui-sref="app.dashboard">{{vm.vari[0].HOME}}</a>
+            <a uiSref="app.dashboard">{{vari[0].HOME}}</a>
             <i class="fa fa-circle"></i>
         </li>
         <li>
-            <a ui-sref="app.serialassign">{{vm.vari[0].SERIAL_NUMBER_ASSIGNMENT}}</a>
+            <a uiSref="app.serialassign">{{vari[0].SERIAL_NUMBER_ASSIGNMENT}}</a>
         </li>
     </ul>
 </div>
@@ -52,34 +52,34 @@
 <div class="active" style="padding: 10px">
     <div class="row white-bk">
         <div id="sfeSnAssignParentId">
-            <div class="tipitem margin-betn-divs" ng-model="vm.criticalView">
-                <div class="form-group col-xs-12 col-sm-6 col-md-4 col-lg-3" ng-repeat="element in vm.criticalView">
-                    <tipqaui element="element" lang="vm.vari[0]"></tipqaui>
+            <div class="tipitem margin-betn-divs" [(ngModel)]="criticalView">
+                <div class="form-group col-xs-12 col-sm-6 col-md-4 col-lg-3" *ngFor="let element of criticalView">
+                    <tip-qa-ui [element]="element" [lang]="vari[0]"></tip-qa-ui>
                 </div>
                 <div style="clear: both;"></div>
-                <div ng-if="vm.partIsOnHold" class="bold-red">{{vm.vari[0].PART_NUMBER_IS_ON_HOLD}}</div>
+                <div *ngIf="partIsOnHold" class="bold-red">{{vari[0].PART_NUMBER_IS_ON_HOLD}}</div>
             </div>
         </div>
     </div>
-    <div ng-if="vm.buildUid">
+    <div *ngIf="buildUid">
         <div class="row white-bk">
-            <div style="font-size:170%">{{vm.vari[0].UID_GENERATION}} - {{vm.vari[0].ENTERPRISE_IDENTIFIER}}</div>
+            <div style="font-size:170%">{{vari[0].UID_GENERATION}} - {{vari[0].ENTERPRISE_IDENTIFIER}}</div>
             <div>
                 <label>
-                    <input type="radio" ng-change="vm.uidChange()" ng-model="vm.choice" value="B"
-                    ng-focus="vm.helpModalListener(vm.vari[0].BUSINESS_UNIT, 'Business_Unit', '6fe9bf40a2c26a6505bfdc846cf26954d6879b6e82fed6fcb45ba0c6a202a8c0:0')" />
-                    {{vm.vari[0].BUSINESS_UNIT}} </label>
+                    <input type="radio" (ngModelChange)="uidChange()" [(ngModel)]="choice" value="B"
+                    (focus)="helpModalListener(vari[0].BUSINESS_UNIT, 'Business_Unit', '6fe9bf40a2c26a6505bfdc846cf26954d6879b6e82fed6fcb45ba0c6a202a8c0:0')" />
+                    {{vari[0].BUSINESS_UNIT}} </label>
                 <label>
-                    <input type="radio" ng-change="vm.uidChange()" ng-model="vm.choice" value="C"
-                    ng-focus="vm.helpModalListener(vm.vari[0].CUSTOMER, 'Customer', '6fe9bf40a2c26a6505bfdc846cf26954d6879b6e82fed6fcb45ba0c6a202a8c0:1')" />
-                    {{vm.vari[0].CUSTOMER}} </label>
+                    <input type="radio" (ngModelChange)="uidChange()" [(ngModel)]="choice" value="C"
+                    (focus)="helpModalListener(vari[0].CUSTOMER, 'Customer', '6fe9bf40a2c26a6505bfdc846cf26954d6879b6e82fed6fcb45ba0c6a202a8c0:1')" />
+                    {{vari[0].CUSTOMER}} </label>
             </div>
         </div>
         <div class="row white-bk">
             <div id="sfeUidParentId">
-                <div class="tipitem margin-betn-divs" ng-model="vm.standardView">
-                    <div class="form-group col-xs-12 col-sm-6 col-md-4 col-lg-3" ng-repeat="element in vm.standardView">
-                        <tipqaui element="element" lang="vm.vari[0]"></tipqaui>
+                <div class="tipitem margin-betn-divs" [(ngModel)]="standardView">
+                    <div class="form-group col-xs-12 col-sm-6 col-md-4 col-lg-3" *ngFor="let element of standardView">
+                        <tip-qa-ui [element]="element" [lang]="vari[0]"></tip-qa-ui>
                     </div>
                     <div style="clear: both;"></div>
                 </div>
@@ -88,40 +88,39 @@
     </div>
     <div class="row white-bk">
         <ul class="nav nav-tabs" role="tablist">
-            <li id="serialAssignTab" role="presentation" class="tablinks-serialassign active" onclick="openTab(event, 'serialAssign', 'tabcontent-serialassign', 'tablinks-serialassign')">
-                <a id="snAssign" ng-attr-title="{{vm.vari[0].ASSIGNMENT}}" class="inner_tab wrap-lablel " aria-controls="">
-                    {{vm.vari[0].ASSIGNMENT}}
+            <li id="serialAssignTab" role="presentation" class="tablinks-serialassign active" (click)="openTab($event, 'serialAssign', 'tabcontent-serialassign')">
+                <a id="snAssign" attr.title="{{vari[0].ASSIGNMENT}}" class="inner_tab wrap-lablel " aria-controls="">
+                    {{vari[0].ASSIGNMENT}}
                 </a>
             </li>
-            <li id="serialReassignTab" role="presentation" class="tablinks-serialassign" onclick="openTab(event, 'serialReassign', 'tabcontent-serialassign', 'tablinks-serialassign')"  ng-if="vm.userCanEdit">
-                <a id="snReassign" ng-attr-title="{{vm.vari[0].REASSIGN}}" class="inner_tab wrap-lablel " aria-controls="">
-                    {{vm.vari[0].REASSIGN}}
+            <li id="serialReassignTab" role="presentation" class="tablinks-serialassign" (click)="openTab($event, 'serialReassign', 'tabcontent-serialassign')"  *ngIf="userCanEdit">
+                <a id="snReassign" attr.title="{{vari[0].REASSIGN}}" class="inner_tab wrap-lablel " aria-controls="">
+                    {{vari[0].REASSIGN}}
                 </a>
             </li>
         </ul>
         <div id="serialAssign" class="tabcontent-serialassign white-bk" style="display: block;">
             <div class="row">
                 <span>
-                    <button type="button" class="btn btn-sm btn-primary" ng-disabled="!vm.canUnAssign" ng-attr-title="{{vm.vari[0].UNASSIGN}}" ng-click="vm.unassignSerials()" >{{vm.vari[0].UNASSIGN }}</button>
-                    <button type="button" class="btn btn-sm btn-primary" ng-disabled="!vm.canAutoAssign" ng-attr-title="{{vm.vari[0].AUTOASSIGN}}" ng-click="vm.autoAssignSerials()" >{{vm.vari[0].AUTOASSIGN }}</button>
-                    <button type="button" class="btn btn-sm btn-primary" ng-disabled="!vm.canManualAssign" ng-attr-title="{{vm.vari[0].MANUAL_ASSIGN}}" ng-click="vm.openManualAssign('assign')" >{{vm.vari[0].MANUAL_ASSIGN }}</button>
-                    <button type="button" class="btn btn-sm btn-primary" ng-disabled="!vm.canAutoCustAssign" ng-if="vm.seeAutoCustAssign" ng-attr-title="{{vm.vari[0].AUTO_ASSIGN_CUST}}" ng-click="vm.autoCustGen()" >{{vm.vari[0].AUTO_ASSIGN_CUST }}</button>
-                    <button type="button" class="btn btn-sm btn-primary" ng-disabled="vm.viewOnly || !vm.canCreateConfig" ng-attr-title="{{vm.vari[0].CREATECONFIG}}" ng-click="vm.openCreateConfigManual()" >{{vm.vari[0].CREATECONFIG }}</button>
-                    <!-- <button type="button" class="btn btn-sm btn-primary" ng-disabled="vm.viewOnly" ng-attr-title="{{vm.vari[0].PRINT_LABEL}}" ng-click="vm.printSerialLabels()" >{{vm.vari[0].PRINT_LABEL }}</button> -->
+                    <button type="button" class="btn btn-sm btn-primary" [disabled]="!canUnAssign" attr.title="{{vari[0].UNASSIGN}}" (click)="unassignSerials()" >{{vari[0].UNASSIGN }}</button>
+                    <button type="button" class="btn btn-sm btn-primary" [disabled]="!canAutoAssign" attr.title="{{vari[0].AUTOASSIGN}}" (click)="autoAssignSerials()" >{{vari[0].AUTOASSIGN }}</button>
+                    <button type="button" class="btn btn-sm btn-primary" [disabled]="!canManualAssign" attr.title="{{vari[0].MANUAL_ASSIGN}}" (click)="openManualAssign()" >{{vari[0].MANUAL_ASSIGN }}</button>
+                    <button type="button" class="btn btn-sm btn-primary" [disabled]="!canAutoCustAssign" *ngIf="seeAutoCustAssign" attr.title="{{vari[0].AUTO_ASSIGN_CUST}}" (click)="autoCustGen()" >{{vari[0].AUTO_ASSIGN_CUST }}</button>
+                    <button type="button" class="btn btn-sm btn-primary" [disabled]="viewOnly || !canCreateConfig" attr.title="{{vari[0].CREATECONFIG}}" (click)="openCreateConfigManual()" >{{vari[0].CREATECONFIG }}</button>
+                    <!-- <button type="button" class="btn btn-sm btn-primary" [disabled]="viewOnly" attr.title="{{vari[0].PRINT_LABEL}}" (click)="printSerialLabels()" >{{vari[0].PRINT_LABEL }}</button> -->
                     <!-- DDD 4/16/2019: commenting print label since there is no code and release is tomorrow -->
                 </span>
             </div>
             <div class="row">
                 <div class="white-bk">
-                    <tipgrid
-                        gridcontainer="vm.sfeSnAssignGridContainer"
-                        gridconfig="vm.assignGridConfig"
-                        results="vm.assignGridData"
-                        stategenericname="vm.sfeSnAssignGenericName"
-                        gridcanedit="vm.assignGridCanEdit"
-                        lang="vm.vari[0]"
-                        pagescope="vm">
-                    </tipgrid>
+                    <tip-grid-angular #sfeSnAssignGridComponent
+                        [gridContainer]="sfeSnAssignGridContainer"
+                        [gridConfig]="assignGridConfig"
+                        [results]="assignGridData"
+                        [stateGenericName]="sfeSnAssignGenericName"
+                        [lang]="vari[0]"
+                        >
+                    </tip-grid-angular>
                 </div>
             </div>
         </div>
@@ -129,28 +128,27 @@
         <div id="serialReassign" class="tabcontent-serialassign white-bk" style="display: block;">
             <div class="row white-bk">
                 <span>
-                    <label for="reassignCnt">{{vm.vari[0].REASSIGNED_CNT}}</label>
-                    <input id="reassignCnt" type="text" ng-disabled="true" ng-model="vm.reassignCount" style="text-align: right;" name="reassignCnt" autocomplete="off"
-                    ng-focus="vm.helpModalListener(vm.vari[0].REASSIGNED_CNT, 'Reassigned_Count', '6fe9bf40a2c26a6505bfdc846cf26954d6879b6e82fed6fcb45ba0c6a202a8c0:2')">
+                    <label for="reassignCnt">{{vari[0].REASSIGNED_CNT}}</label>
+                    <input id="reassignCnt" type="text" [disabled]="true" [(ngModel)]="reassignCount" style="text-align: right;" name="reassignCnt" autocomplete="off"
+                    (focus)="helpModalListener(vari[0].REASSIGNED_CNT, 'Reassigned_Count', '6fe9bf40a2c26a6505bfdc846cf26954d6879b6e82fed6fcb45ba0c6a202a8c0:2')">
                 </span>
                 <span class="pull-right">
-                        <button type="button" class="btn btn-sm btn-primary" ng-disabled="!vm.reassignModified || vm.viewOnly || !vm.userCanEdit" ng-click="vm.reassignCancelClick()" data-dismiss="modal" ng-attr-title="{{vm.vari[0].CANCEL}}">{{vm.vari[0].CANCEL }}</button>
-                        <button type="button" class="btn btn-sm btn-primary" ng-disabled="!vm.reassignModified || vm.viewOnly || !vm.userCanEdit" ng-click="vm.reassignApplyClick()" ng-attr-title="{{vm.vari[0].APPLY}}">{{vm.vari[0].APPLY }}</button>
+                        <button type="button" class="btn btn-sm btn-primary" [disabled]="!reassignModified || viewOnly || !userCanEdit" (click)="reassignCancelClick()" data-dismiss="modal" attr.title="{{vari[0].CANCEL}}">{{vari[0].CANCEL }}</button>
+                        <button type="button" class="btn btn-sm btn-primary" [disabled]="!reassignModified || viewOnly || !userCanEdit" (click)="reassignApplyClick()" attr.title="{{vari[0].APPLY}}">{{vari[0].APPLY }}</button>
                         <!-- ToDo: rjw 6/21/18 requirements missing for the functionality of this button.  Discuss w/Badri & Jim, deferred. Unsure if we even need this any longer -->
-                        <!-- <button type="button" class="btn btn-sm btn-primary" ng-attr-title="{{vm.vari[0].SERIALRANGE}}" ng-click="vm.openSerialRangeReassign()" >{{vm.vari[0].SERIALRANGE }}</button> -->
+                        <!-- <button type="button" class="btn btn-sm btn-primary" attr.title="{{vari[0].SERIALRANGE}}" (click)="openSerialRangeReassign()" >{{vari[0].SERIALRANGE }}</button> -->
                 </span>
             </div>
             <div class="row">
                 <div class="white-bk">
-                    <tipgrid
-                        gridcontainer="vm.sfeSnReassignGridContainer"
-                        gridconfig="vm.reassignGridConfig"
-                        results="vm.reassignGridData"
-                        stategenericname="vm.sfeSnReassignGenericName"
-                        gridcanedit="vm.reassignGridCanEdit"
-                        lang="vm.vari[0]"
-                        pagescope="vm">
-                    </tipgrid>
+                    <tip-grid-angular
+                        [gridContainer]="sfeSnReassignGridContainer"
+                        [gridConfig]="reassignGridConfig"
+                        [results]="reassignGridData"
+                        [stateGenericName]="sfeSnReassignGenericName"
+                        [lang]="vari[0]"
+                        >
+                    </tip-grid-angular>
                </div>
             </div>
         </div>
@@ -162,10 +160,10 @@
     <div class="modal-dialog" role="document" style="margin-top: 160px;">
         <div class="modal-content">
             <div class="modal-body" style="white-space:pre-line;">
-                {{vm.warningMessage}}
+                {{warningMessage}}
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-primary" data-dismiss="modal" ng-click="vm.clickWarningOk()" ng-attr-title="{{vm.vari[0].OK }}"><div class="fixed-length" style="width: 30px;">{{ vm.vari[0].OK }}</div></button>
+                <button type="button" class="btn btn-primary" data-dismiss="modal" (click)="clickWarningOk()" attr.title="{{vari[0].OK }}"><div class="fixed-length" style="width: 30px;">{{ vari[0].OK }}</div></button>
             </div>
         </div>
     </div>
@@ -176,11 +174,11 @@
     <div class="modal-dialog" role="document">
         <div class="modal-content">
             <div class="modal-body" style="white-space:pre-line;">
-                {{vm.warningMessage}}
+                {{warningMessage}}
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-default"  ng-attr-title="{{vm.vari[0].YES}}" ng-click="vm.clickWarningYes()"><div class="fixed-length" style="width: 55px;">{{ vm.vari[0].YES}}</div></button>
-                <button type="button" class="btn btn-primary" ng-attr-title="{{vm.vari[0].NO}}" ng-click="vm.clickWarningNo()"><div class="fixed-length" style="width: 30px;" >{{vm.vari[0].NO}}</div></button>
+                <button type="button" class="btn btn-default"  attr.title="{{vari[0].YES}}" (click)="clickWarningYes()"><div class="fixed-length" style="width: 55px;">{{ vari[0].YES}}</div></button>
+                <button type="button" class="btn btn-primary" attr.title="{{vari[0].NO}}" (click)="clickWarningNo()"><div class="fixed-length" style="width: 30px;" >{{vari[0].NO}}</div></button>
             </div>
         </div>
     </div>
@@ -193,80 +191,79 @@
                 <div class="tipitem">
                     <div class="col-sm-8">
                         <div class="row">
-                            <label>{{vm.vari[0].PART_NUMBER}}
-                                <input type="text" class="form-control" size="45" ng-model="vm.itemMaster.partNumber" readonly name="none" autocomplete="off"
-                                ng-focus="vm.helpModalListener(vm.vari[0].PART_NUMBER, 'Part_Number', '6fe9bf40a2c26a6505bfdc846cf26954d6879b6e82fed6fcb45ba0c6a202a8c0:3')" >
+                            <label>{{vari[0].PART_NUMBER}}
+                                <input type="text" class="form-control" size="45" [(ngModel)]="itemMaster.partNumber" readonly name="none" autocomplete="off"
+                                (focus)="helpModalListener(vari[0].PART_NUMBER, 'Part_Number', '6fe9bf40a2c26a6505bfdc846cf26954d6879b6e82fed6fcb45ba0c6a202a8c0:3')" >
                             </label>
                         </div>
                         <div class="row">
-                            <label>{{vm.vari[0].LOT_QTY}}
-                                <input type="text" class="form-control" ng-model="vm.assignableSerialLotQty" readonly name="none" autocomplete="off"
-                                ng-focus="vm.helpModalListener(vm.vari[0].LOT_QTY, 'Lot_Quantity', '6fe9bf40a2c26a6505bfdc846cf26954d6879b6e82fed6fcb45ba0c6a202a8c0:4')" >
+                            <label>{{vari[0].LOT_QTY}}
+                                <input type="text" class="form-control" [(ngModel)]="assignableSerialLotQty" readonly name="none" autocomplete="off"
+                                (focus)="helpModalListener(vari[0].LOT_QTY, 'Lot_Quantity', '6fe9bf40a2c26a6505bfdc846cf26954d6879b6e82fed6fcb45ba0c6a202a8c0:4')" >
                             </label>
-                            <label>{{vm.vari[0].TOTAL_SNS}}
-                                <input type="text" class="form-control" ng-model="vm.totalSerialAssign" readonly name="none" autocomplete="off"
-                                ng-focus="vm.helpModalListener(vm.vari[0].TOTAL_SNS, 'replace', '6fe9bf40a2c26a6505bfdc846cf26954d6879b6e82fed6fcb45ba0c6a202a8c0:5')" >
-                            </label>
-                        </div>
-                        <div class="row">
-                            <label>{{vm.vari[0].SN_PATTERN_FORMAT}}
-                                <input id="ARM_SnPattern" type="text" size="45" class="form-control" ng-disabled="vm.currentSerialPattern" ng-model="vm.rangePattern"
-                                    name="ARM_SnPattern" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].SN_PATTERN_FORMAT, 'SN_Pattern_Format', '6fe9bf40a2c26a6505bfdc846cf26954d6879b6e82fed6fcb45ba0c6a202a8c0:6')" >
+                            <label>{{vari[0].TOTAL_SNS}}
+                                <input type="text" class="form-control" [(ngModel)]="totalSerialAssign" readonly name="none" autocomplete="off"
+                                (focus)="helpModalListener(vari[0].TOTAL_SNS, 'replace', '6fe9bf40a2c26a6505bfdc846cf26954d6879b6e82fed6fcb45ba0c6a202a8c0:5')" >
                             </label>
                         </div>
                         <div class="row">
-                            <label>{{vm.vari[0].STARTING_SERIAL_NUMBER}}
-                                <input id="ARM_StartSn" type="text" size="45" class="form-control" ng-model="vm.rangeStart" name="ARM_StartSn" autocomplete="off"
-                                ng-focus="vm.helpModalListener(vm.vari[0].STARTING_SERIAL_NUMBER, 'Starting_Serial_Number', '6fe9bf40a2c26a6505bfdc846cf26954d6879b6e82fed6fcb45ba0c6a202a8c0:7')" >
+                            <label>{{vari[0].SN_PATTERN_FORMAT}}
+                                <input id="ARM_SnPattern" type="text" size="45" class="form-control" [disabled]="currentSerialPattern" [(ngModel)]="rangePattern"
+                                    name="ARM_SnPattern" autocomplete="off" (focus)="helpModalListener(vari[0].SN_PATTERN_FORMAT, 'SN_Pattern_Format', '6fe9bf40a2c26a6505bfdc846cf26954d6879b6e82fed6fcb45ba0c6a202a8c0:6')" >
                             </label>
                         </div>
                         <div class="row">
-                            <label>{{vm.vari[0].ENDING_SN}}
-                                <input id="ARM_EndSn" type="text" size="45" class="form-control" ng-model="vm.rangeEnd" name="ARM_EndSn" autocomplete="off"
-                                ng-focus="vm.helpModalListener(vm.vari[0].ENDING_SN, 'Ending_Serial_Number', '6fe9bf40a2c26a6505bfdc846cf26954d6879b6e82fed6fcb45ba0c6a202a8c0:8')" >
+                            <label>{{vari[0].STARTING_SERIAL_NUMBER}}
+                                <input id="ARM_StartSn" type="text" size="45" class="form-control" [(ngModel)]="rangeStart" name="ARM_StartSn" autocomplete="off"
+                                (focus)="helpModalListener(vari[0].STARTING_SERIAL_NUMBER, 'Starting_Serial_Number', '6fe9bf40a2c26a6505bfdc846cf26954d6879b6e82fed6fcb45ba0c6a202a8c0:7')" >
                             </label>
                         </div>
                         <div class="row">
-                            <div ng-show="vm.invalidSerialRange" class="alert alert-danger">
-                                <strong>{{vm.invalidSerialRangeMessage}}</strong>
+                            <label>{{vari[0].ENDING_SN}}
+                                <input id="ARM_EndSn" type="text" size="45" class="form-control" [(ngModel)]="rangeEnd" name="ARM_EndSn" autocomplete="off"
+                                (focus)="helpModalListener(vari[0].ENDING_SN, 'Ending_Serial_Number', '6fe9bf40a2c26a6505bfdc846cf26954d6879b6e82fed6fcb45ba0c6a202a8c0:8')" >
+                            </label>
+                        </div>
+                        <div class="row">
+                            <div [hidden]="!invalidSerialRange" class="alert alert-danger">
+                                <strong>{{invalidSerialRangeMessage}}</strong>
                             </div>
                         </div>
                         <div class="row">
-                            <button type="button" class="btn btn-default" ng-click="vm.serialRangeClear()" ng-attr-title="{{vm.vari[0].CLEAR}}">{{
-                                vm.vari[0].CLEAR }}</button>
-                            <button type="button" class="btn btn-default" ng-click="vm.serialRangeRemove()" ng-attr-title="{{vm.vari[0].REMOVE}}">{{
-                                vm.vari[0].REMOVE }}</button>
-                            <button type="button" class="btn btn-default" ng-click="vm.serialRangeAdd()" ng-attr-title="{{vm.vari[0].ADD}}">{{
-                                vm.vari[0].ADD }}</button>
+                            <button type="button" class="btn btn-default" (click)="serialRangeClear()" attr.title="{{vari[0].CLEAR}}">{{
+                                vari[0].CLEAR }}</button>
+                            <button type="button" class="btn btn-default" (click)="serialRangeRemove()" attr.title="{{vari[0].REMOVE}}">{{
+                                vari[0].REMOVE }}</button>
+                            <button type="button" class="btn btn-default" (click)="serialRangeAdd()" attr.title="{{vari[0].ADD}}">{{
+                                vari[0].ADD }}</button>
                         </div>
                         <div class="row" style="margin-top: 5px">
-                            <button type="button" class="btn btn-default" ng-attr-title="{{vm.vari[0].ADD_SERIALS_FROM_FILE}}" ng-click="vm.addSerialsFromFile()">
-                                {{vm.vari[0].ADD_SERIALS_FROM_FILE}}
+                            <button type="button" class="btn btn-default" attr.title="{{vari[0].ADD_SERIALS_FROM_FILE}}" (click)="addSerialsFromFile()">
+                                {{vari[0].ADD_SERIALS_FROM_FILE}}
                             </button>
                         </div>
                         <div class="row">
-                            <label class="smallText" ng-attr-title="{{vm.vari[0].TXT_FILES_ONLY}}">{{vm.vari[0].TXT_FILES_ONLY}}</label>
+                            <label class="smallText" attr.title="{{vari[0].TXT_FILES_ONLY}}">{{vari[0].TXT_FILES_ONLY}}</label>
                         </div>
                     </div>
 
                     <div class="col-sm-4">
-                        <tipgrid
-							gridcontainer="vm.sfeSnRangeGridContainer"
-							gridconfig="vm.snRangeGridConfig"
-							results="vm.snRangeGridData"
-							stategenericname="vm.sfeSnRangeGenericName"
-                            gridcanedit="vm.snRangeGridCanEdit"
-							lang="vm.vari[0]"
-							pagescope="vm">
-                        </tipgrid>
+                        <tip-grid-angular #sfeSnRangeGridComponent
+							[gridContainer]="sfeSnRangeGridContainer"
+							[gridConfig]="snRangeGridConfig"
+							[results]="snRangeGridData"
+							[stateGenericName]="sfeSnRangeGenericName"
+							[lang]="vari[0]"
+							>
+                        </tip-grid-angular>
                     </div>
                     <div style="clear: both;"></div>
                 </div>
             </div>
 
             <div class="modal-footer">
-                <button type="button" class="btn btn-default" ng-click="vm.manualAssignCancelClick()" ng-attr-title="{{vm.vari[0].CANCEL}}">{{ vm.vari[0].CANCEL }}</button>
-                <button id="manualAssignOK" type="button" class="btn btn-primary" ng-click="vm.manualAssignOkClick()" ng-attr-title="{{vm.vari[0].OK}}">{{ vm.vari[0].OK }}</button>
+                <button type="button" class="btn btn-default" (click)="manualAssignCancelClick()" attr.title="{{vari[0].CANCEL}}">{{ vari[0].CANCEL }}</button>
+                <button id="manualAssignOK" type="button" class="btn btn-primary" (click)="manualAssignOkClick()" attr.title="{{vari[0].OK}}">{{ vari[0].OK }}</button>
             </div>
         </div>
     </div>
@@ -276,31 +273,31 @@
     <div class="modal-dialog" role="document">
         <div class="modal-content">
             <div class="modal-header" >
-                <span style="font-size:170%">{{vm.vari[0].TRACE_CONFIG_CREATE}}</span>
+                <span style="font-size:170%">{{vari[0].TRACE_CONFIG_CREATE}}</span>
             </div>
             <div class="modal-body">
                 <div class="row">
                 <div class="col-sm-12">
-                    <div class="tipitem margin-betn-divs" ng-model="vm.tccTopView">
-                        <div class="form-group col-xs-12 col-sm-6" ng-repeat="element in vm.tccTopView">
-                            <tipqaui element="element" lang="vm.vari[0]"></tipqaui>
+                    <div class="tipitem margin-betn-divs" [(ngModel)]="tccTopView">
+                        <div class="form-group col-xs-12 col-sm-6" *ngFor="let element of tccTopView">
+                            <tip-qa-ui [element]="element" [lang]="vari[0]"></tip-qa-ui>
                         </div>
                         <div style="clear: both;"></div>
                     </div>
                 </div>
-                <div class="col-sm-12">{{vm.vari[0].NONSER_TRACE_MSG1}}</div>
+                <div class="col-sm-12">{{vari[0].NONSER_TRACE_MSG1}}</div>
                 <div class="col-sm-12">
-                    <div class="tipitem margin-betn-divs" ng-model="vm.tccMiddleView">
-                        <div class="form-group col-xs-12 col-sm-6" ng-repeat="element in vm.tccMiddleView">
-                            <tipqaui element="element" lang="vm.vari[0]"></tipqaui>
+                    <div class="tipitem margin-betn-divs" [(ngModel)]="tccMiddleView">
+                        <div class="form-group col-xs-12 col-sm-6" *ngFor="let element of tccMiddleView">
+                            <tip-qa-ui [element]="element" [lang]="vari[0]"></tip-qa-ui>
                         </div>
                         <div style="clear: both;"></div>
                     </div>
                 </div>
                 <div class="col-sm-12">
-                    <div class="tipitem margin-betn-divs" ng-model="vm.tccBottomView">
-                        <div class="form-group col-xs-12" ng-repeat="element in vm.tccBottomView">
-                            <tipqaui element="element" lang="vm.vari[0]"></tipqaui>
+                    <div class="tipitem margin-betn-divs" [(ngModel)]="tccBottomView">
+                        <div class="form-group col-xs-12" *ngFor="let element of tccBottomView">
+                            <tip-qa-ui [element]="element" [lang]="vari[0]"></tip-qa-ui>
                         </div>
                         <div style="clear: both;"></div>
                     </div>
@@ -308,8 +305,8 @@
                 </div>
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-default" data-dismiss="modal" ng-attr-title="{{vm.vari[0].CANCEL}}">{{ vm.vari[0].CANCEL }}</button>
-                <button type="button" class="btn btn-primary" ng-click="vm.retrievePartRev()" ng-attr-title="{{vm.vari[0].OK}}">{{ vm.vari[0].APPLY }}</button>
+                <button type="button" class="btn btn-default" data-dismiss="modal" attr.title="{{vari[0].CANCEL}}">{{ vari[0].CANCEL }}</button>
+                <button type="button" class="btn btn-primary" (click)="retrievePartRev()" attr.title="{{vari[0].OK}}">{{ vari[0].APPLY }}</button>
             </div>
         </div>
     </div>
@@ -319,26 +316,25 @@
     <div class="modal-dialog modal-lg" role="document" style="margin-top: 160px;">
         <div class="modal-content">
             <div class="modal-header">
-                <span style="font-size:170%">{{vm.vari[0].SN_ASSIGN_INT_CUST_DATA}}</span>
+                <span style="font-size:170%">{{vari[0].SN_ASSIGN_INT_CUST_DATA}}</span>
             </div>
 
             <div class="modal-body">
                 <div class="col-sm-12">
-                    <tipgrid
-                        gridcontainer="vm.sfeSnIntCustGridContainer"
-                        gridconfig="vm.snIntCustGridConfig"
-                        results= "vm.snRangeGridData"
-                        stategenericname="vm.sfeSnIntCustGenericName"
-                        gridcanedit="true"
-                        lang="vm.vari[0]"
-                        pagescope="vm">
-                    </tipgrid>
+                    <tip-grid-angular
+                        [gridContainer]="sfeSnIntCustGridContainer"
+                        [gridConfig]="snIntCustGridConfig"
+                        [results]= "snRangeGridData"
+                        [stateGenericName]="sfeSnIntCustGenericName"
+                        [lang]="vari[0]"
+                        >
+                    </tip-grid-angular>
                 </div>
             </div>
             <div class="modal-footer">
                 <div class="col-sm-12">
-                    <button type="button" class="btn btn-default" data-dismiss="modal" ng-attr-title="{{vm.vari[0].CANCEL}}">{{ vm.vari[0].CANCEL }}</button>
-                    <button type="button" class="btn btn-primary" ng-click="vm.internalCustomerOkClick()" ng-attr-title="{{vm.vari[0].OK}}">{{ vm.vari[0].OK }}</button>
+                    <button type="button" class="btn btn-default" data-dismiss="modal" attr.title="{{vari[0].CANCEL}}">{{ vari[0].CANCEL }}</button>
+                    <button type="button" class="btn btn-primary" (click)="internalCustomerOkClick()" attr.title="{{vari[0].OK}}">{{ vari[0].OK }}</button>
                 </div>
             </div>
         </div>
@@ -350,39 +346,39 @@
     <div class="modal-dialog" role="document" style="margin-top: 5px; margin-bottom: 5px">
         <div class="modal-content">
             <div class="modal-header">
-                <h5 class="modal-title text-center">{{vm.vari[0].BOM_PART_REV}}</h5>
+                <h5 class="modal-title text-center">{{vari[0].BOM_PART_REV}}</h5>
             </div>
             <div class="modal-body">
                 <div class="row">
                     <div class="col-sm-4"> 
-                        <label>{{vm.vari[0].UPPER_LEVEL_PART_REVISION}}</label>
+                        <label>{{vari[0].UPPER_LEVEL_PART_REVISION}}</label>
                     </div>
                     <div class="col-sm-3"> 
-                        <input type="text" class="form-control" ng-model="vm.configurationPartRev" name="none" autocomplete="off">
+                        <input type="text" class="form-control" [(ngModel)]="configurationPartRev" name="none" autocomplete="off">
                     </div>
                 </div>
                 <br/>
                 <div class="row">
                     <div class="col-sm-12"> 
-                        <label>{{vm.vari[0].INFO_SELECT_PART_REV_FROM_LIST}}</label>
+                        <label>{{vari[0].INFO_SELECT_PART_REV_FROM_LIST}}</label>
                     </div>
                 </div>
                 <br/>
                 <div class="row">
                     <div class="col-sm-12"> 
-                        <tipgrid
-                            gridcontainer="vm.selectBOMPartRevContainer"
-                            gridconfig="vm.bomPartRevGridConfig"
-                            results= "vm.snBOMUpperList"
-                            lang="vm.vari[0]"
-                            pagescope="vm">
-                        </tipgrid>
+                        <tip-grid-angular #bomPartRevGridComponent
+                            [gridContainer]="selectBOMPartRevContainer"
+                            [gridConfig]="bomPartRevGridConfig"
+                            [results]= "snBOMUpperList"
+                            [lang]="vari[0]"
+                            >
+                        </tip-grid-angular>
                     </div>
                 </div>
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-md btn-sm btn-primary" ng-mousedown="vm.cancelPartRevSelect()">{{vm.vari[0].CANCEL}}</button>
-                <button type="button" class="btn btn-md btn-sm btn-primary" data-dismiss="modal" ng-click="vm.partRevFromModal()">{{vm.vari[0].OK}}</button>
+                <button type="button" class="btn btn-md btn-sm btn-primary" (mousedown)="cancelPartRevSelect()">{{vari[0].CANCEL}}</button>
+                <button type="button" class="btn btn-md btn-sm btn-primary" data-dismiss="modal" (click)="partRevFromModal()">{{vari[0].OK}}</button>
             </div>
         </div>
     </div>
@@ -393,11 +389,11 @@
     <div class="modal-dialog" role="document">
         <div class="modal-content">
             <div class="modal-body" style="white-space:pre-line;">
-                {{vm.warningMessage}}
+                {{warningMessage}}
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-default"  ng-attr-title="{{vm.vari[0].YES}}" ng-click="vm.useDefaultOpCode(true)"><div class="fixed-length" style="width: 55px;">{{ vm.vari[0].YES}}</div></button>
-                <button type="button" class="btn btn-primary" ng-attr-title="{{vm.vari[0].NO}}" ng-click="vm.useDefaultOpCode(false)"><div class="fixed-length" style="width: 30px;" >{{vm.vari[0].NO}}</div></button>
+                <button type="button" class="btn btn-default"  attr.title="{{vari[0].YES}}" (click)="useDefaultOpCode(true)"><div class="fixed-length" style="width: 55px;">{{ vari[0].YES}}</div></button>
+                <button type="button" class="btn btn-primary" attr.title="{{vari[0].NO}}" (click)="useDefaultOpCode(false)"><div class="fixed-length" style="width: 30px;" >{{vari[0].NO}}</div></button>
             </div>
         </div>
     </div>
@@ -408,11 +404,11 @@
     <div class="modal-dialog" role="document">
         <div class="modal-content">
             <div class="modal-body" style="white-space:pre-line;">
-                {{vm.warningMessage}}
+                {{warningMessage}}
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-default"  ng-attr-title="{{vm.vari[0].YES}}" ng-click="vm.useTraceableBOM(true)"><div class="fixed-length" style="width: 55px;">{{ vm.vari[0].YES}}</div></button>
-                <button type="button" class="btn btn-primary" ng-attr-title="{{vm.vari[0].NO}}" ng-click="vm.useTraceableBOM(false)"><div class="fixed-length" style="width: 30px;" >{{vm.vari[0].NO}}</div></button>
+                <button type="button" class="btn btn-default"  attr.title="{{vari[0].YES}}" (click)="useTraceableBOM(true)"><div class="fixed-length" style="width: 55px;">{{ vari[0].YES}}</div></button>
+                <button type="button" class="btn btn-primary" attr.title="{{vari[0].NO}}" (click)="useTraceableBOM(false)"><div class="fixed-length" style="width: 30px;" >{{vari[0].NO}}</div></button>
             </div>
         </div>
     </div>
@@ -423,10 +419,10 @@
     <div class="modal-dialog" role="document">
         <div class="modal-content">
             <div class="modal-body" style="white-space:pre-line;">
-                {{vm.warningMessage}}
+                {{warningMessage}}
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-md btn-sm btn-primary" data-dismiss="modal">{{vm.vari[0].OK}}</button>
+                <button type="button" class="btn btn-md btn-sm btn-primary" data-dismiss="modal">{{vari[0].OK}}</button>
             </div>
         </div>
     </div>
@@ -437,10 +433,10 @@
     <div class="modal-dialog" role="document">
         <div class="modal-content">
             <div class="modal-body" style="white-space:pre-line;">
-                {{vm.validationWarningMessage}}
+                {{validationWarningMessage}}
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-md btn-sm btn-primary" data-dismiss="modal" ng-click="vm.warningResponse()">{{vm.vari[0].OK}}</button>
+                <button type="button" class="btn btn-md btn-sm btn-primary" data-dismiss="modal" (click)="warningResponse()">{{vari[0].OK}}</button>
             </div>
         </div>
     </div>
@@ -449,11 +445,11 @@
     <div class="modal-dialog" role="document">
         <div class="modal-content">
             <div class="modal-body" style="white-space:pre-line;">
-                {{vm.validationWarningMessage}}
+                {{validationWarningMessage}}
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-md btn-sm btn-primary" data-dismiss="modal" ng-click="vm.modalResponseYes()">{{vm.vari[0].YES}}</button>
-                <button type="button" class="btn btn-md btn-sm btn-primary" data-dismiss="modal" ng-click="vm.warningResponse()">{{vm.vari[0].NO}}</button>
+                <button type="button" class="btn btn-md btn-sm btn-primary" data-dismiss="modal" (click)="modalResponseYes()">{{vari[0].YES}}</button>
+                <button type="button" class="btn btn-md btn-sm btn-primary" data-dismiss="modal" (click)="warningResponse()">{{vari[0].NO}}</button>
             </div>
         </div>
     </div>
@@ -464,11 +460,11 @@
     <div class="modal-dialog" role="document">
         <div class="modal-content">
             <div class="modal-body" style="white-space:pre-line;">
-                {{vm.partRevWarningMessage}}
+                {{partRevWarningMessage}}
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-md btn-sm btn-primary" data-dismiss="modal" ng-click="vm.noTcBomModalResponseYes()">{{vm.vari[0].YES}}</button>
-                <button type="button" class="btn btn-md btn-sm btn-primary" ng-click="vm.noTcBomWarningResponse()">{{vm.vari[0].NO}}</button>
+                <button type="button" class="btn btn-md btn-sm btn-primary" data-dismiss="modal" (click)="noTcBomModalResponseYes()">{{vari[0].YES}}</button>
+                <button type="button" class="btn btn-md btn-sm btn-primary" (click)="noTcBomWarningResponse()">{{vari[0].NO}}</button>
             </div>
         </div>
     </div>
@@ -479,24 +475,24 @@
     <div class="modal-dialog" role="document">
         <div class="modal-content">
             <div class="modal-body" style="white-space:pre-line;">
-                {{vm.partRevWarningMessage}}
+                {{partRevWarningMessage}}
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-md btn-sm btn-primary" data-dismiss="modal" ng-click="vm.singleTcBomModalResponseYes()">{{vm.vari[0].YES}}</button>
-                <button type="button" class="btn btn-md btn-sm btn-primary" ng-click="vm.singleTcBomWarningResponse()">{{vm.vari[0].NO}}</button>
+                <button type="button" class="btn btn-md btn-sm btn-primary" data-dismiss="modal" (click)="singleTcBomModalResponseYes()">{{vari[0].YES}}</button>
+                <button type="button" class="btn btn-md btn-sm btn-primary" (click)="singleTcBomWarningResponse()">{{vari[0].NO}}</button>
             </div>
         </div>
     </div>
 </div>
 
-<tipworkorderfindform lang="vm.vari[0]" ng-if="vm.findFormLoaded.workOrderFindForm" pagescope="vm"></tipworkorderfindform>
+<tip-work-order-find-form (onOkClicked)="selectWorkOrderFind($event)" [lang]="vari[0]"></tip-work-order-find-form>
 
-<tippartnumberfindform lang="vm.vari[0]" ng-if="vm.findFormLoaded.partNumberFindForm" pagescope="vm"></tippartnumberfindform>
+<tip-part-number-find-form (onOkClicked)="partNumberFindFormGridClickOK($event)" [lang]="vari[0]"></tip-part-number-find-form>
 
-<tipcustomerfindform lang="vm.vari[0]" ng-if="vm.findFormLoaded.customerFindForm" pagescope="vm"></tipcustomerfindform>
+<tip-customer-find-form (onOkClicked)="customerFindFormGridClickOK($event)" [lang]="vari[0]"></tip-customer-find-form>
 
-<tipoperationfindform lang="vm.vari[0]" ng-if="vm.findFormLoaded.operationFindForm" pagescope="vm"></tipoperationfindform>
+<tip-operation-find-form (onOkClicked)="selectOperationFind($event)" [lang]="vari[0]" [lookupParams]="lookupParams"></tip-operation-find-form>
 
-<tipitemmastercontrolform lang="vm.vari[0]" ng-if="vm.findFormLoaded.itemMasterControlForm" pagescope="vm"></tipitemmastercontrolform>
+<tip-item-master-control-find-form [lang]="vari[0]"></tip-item-master-control-find-form>
 
-<tipzoommemoform lang='vm.vari[0]' pagescope='vm'></tipzoommemoform>
+<tip-zoom-memo-form [lang]='vari[0]'></tip-zoom-memo-form>

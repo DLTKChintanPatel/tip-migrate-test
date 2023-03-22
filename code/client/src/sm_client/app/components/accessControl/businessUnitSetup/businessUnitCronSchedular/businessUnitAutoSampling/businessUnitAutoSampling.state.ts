@@ -5,4 +5,5 @@ export const businessUnitAutoSamplingState : Ng2StateDeclaration = {
     name: 'app.accesscontrol.businessunitsetup.businessunitcronscheduler.businessunitautosampling',
     url: '/businessunitautosampling',
     component: BusinessUnitAutoSamplingComponent,
+    abstract: true
 }

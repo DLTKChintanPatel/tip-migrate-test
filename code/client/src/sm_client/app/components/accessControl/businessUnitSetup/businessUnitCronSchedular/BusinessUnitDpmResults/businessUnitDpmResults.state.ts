@@ -5,4 +5,5 @@ export const businessUnitDpmResultsState : Ng2StateDeclaration = {
     name: 'app.accesscontrol.businessunitsetup.businessunitcronscheduler.businessunitdpmresults',
     url: '/businessunitdpmresults',
     component: BusinessUnitDpmResultsComponent,
+    abstract: true
 }
