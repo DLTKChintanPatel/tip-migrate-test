@@ -2455,6 +2455,7 @@ import { GtCalCriteriaSpecificCalibrationResponseDTO } from './dto/gtCalCriteria
 import { GtCalCriteriahstRequestDTO } from './dto/gtCalCriteriahstRequestDTO.model';
 import { GtCalCriteriahstResponseListDTO } from './dto/gtCalCriteriahstResponseListDTO.model';
 import { CaTaskPlanTemplateRequestDTO } from './dto/caTaskPlanTemplateRequestDTO.model';
+import { UpdateSnSetupRequestDTO } from './dto/updateSnSetupRequestDTO.model';
 
 
 const HTTP = new WeakMap();
@@ -10633,6 +10634,10 @@ export class AngularDataService {
 
     getSpecificCalibrationHist(params: GtCalCriteriahstRequestDTO) {
         return this.doPut<GtCalCriteriahstResponseListDTO>("cm/getSpecificCalibrationHist", params);
+    }
+
+    updateSnSetup(params: UpdateSnSetupRequestDTO) {
+        return this.doPut<UpdateSnSetupRequestDTO>('sn/updateSnSetup', params);
     }
 }
 

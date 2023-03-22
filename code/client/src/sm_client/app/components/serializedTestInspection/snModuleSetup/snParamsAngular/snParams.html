@@ -14,7 +14,7 @@
                     <label style="float:right" >{{ vari[0].DATE_REVISED}}</label>
                 </div>
                 <div class="col-md-2 col-sm-6">
-                    <input type="text" [ngModel]="domain.selectedListRow.revisionDateString" class="form-control" readonly name="none" autocomplete="off" 
+                    <input type="text" [ngModel]="domain.selectedListRow.revisionDateObject" class="form-control" readonly name="none" autocomplete="off" 
                     (focus)="helpModalListener(vari[0].DATE_REVISED, 'Date_Revised_or_Date_Reviewed', 'ebfe349944a7816d26d542b7efb610dd16db89917b71c0958e5fed0d91e3806b:1')" >
                 </div>
                 <div class="col-md-2 col-sm-6">
@@ -98,33 +98,3 @@
     </ul>
     <ui-view></ui-view>
 </div>
-
-<!-- Warning Modal -->
-<div class="modal2" id="snParamsParentWarningModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
-    <div class="modal-dialog" role="document" style="margin-top: 160px;">
-        <div class="modal-content">
-            <div class="modal-body" style="white-space:pre-line;">
-                {{warningMessage}}
-            </div>
-            <div class="modal-footer">
-                <button type="button" class="btn btn-primary" data-dismiss="modal" [attr.title]="vari[0].OK" (click)="preventWarningMessageClickOk()"><div class="fixed-length" >{{vari[0].OK}}</div></button>
-            </div>
-        </div>
-    </div>
-</div>
-
-<!-- Yes/No Modal -->
-<div class="modal2" id="snParamsYesNoParentWarningModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
-    <div class="modal-dialog" role="document" style="margin-top: 160px;">
-        <div class="modal-content">
-            <div class="modal-body" style="white-space:pre-line;">
-                {{warningYesNoMessage}}
-            </div>
-            <div class="modal-footer">
-                <button type="button" class="btn btn-default" data-dismiss="modal" [attr.title]="vari[0].NO" (click)="softWarningMessageClickNo()"><div class="fixed-length" >{{vari[0].NO}}</div></button>
-                <button type="button" class="btn btn-primary" data-dismiss="modal" [attr.title]="vari[0].YES" (click)="softWarningMessageClickYes()"><div class="fixed-length" >{{vari[0].YES}}</div></button>
-            </div>
-        </div>
-    </div>
-</div>
-

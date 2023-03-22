@@ -87,7 +87,7 @@ export class SnParamsComments extends SnParamsCommonController implements OnInit
         };
 
         this.setupAttachBars( this.commentAttachmentSetting );
-        this.domain.allAttachmentBarComponent = [ this.snParamsCommentsAttachmentComponent ];
+        this.domain.allAttachmentBarSettings = [ this.snParamsCommentsAttachmentComponent ];
     }
 
     loadCommentData(snParams: ExtendedSnParams): void {
@@ -154,7 +154,7 @@ export class SnParamsComments extends SnParamsCommonController implements OnInit
                     if (!this.hasSavedAttachmentBars) {
                         let goingToState = transitionInfo.goingToState;
                         let goingToStateParams = transitionInfo.goingToStateParams;
-                        TipAttachmentBarComponent.saveAttachmentBars(this.domain.allAttachmentBarComponent).then(() => {
+                        TipAttachmentBarComponent.saveAttachmentBars(this.domain.allAttachmentBarSettings).then(() => {
                             this.hasSavedAttachmentBars = true;
                             this.uiRouter.stateService.go(goingToState, goingToStateParams);
                         });
