@@ -871,7 +871,7 @@ export class GtMasterCommonController extends BaseComponentController  {
         // this.dataModified(); TODO: check it. fouond no dataModiified method
     }
 
-    checkRecordLockStatus(toolNum) {
+    checkRecordLockStatus(toolNum: string) {
         this.domain.lockedByOther = false;
         this.domain.recordLockStatusMessage = "";
         let params: RecordLockingRequestDTO = {
