@@ -126,7 +126,7 @@
                                     <label style="float:right" >{{ vari[0].USE_SPECIFIC_INSTRUCTIONS}}</label>
                                 </div>
                                 <div class="col-md-2 col-sm-6 col-xs-6 ">
-                                    <input type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F"  (ngModelChange)="dataChanged()" [disabled]="!domain.setScreenAccess()" [(ngModel)]="domain.selectedListRow.useSpecInstructions" (focus)="helpModalListener(vari[0].USE_SPECIFIC_INSTRUCTIONS, 'Use_Specific_Instructions', 'f446639b3f20cb58f4d48a1eb44fce9a05ce49df90b921ce949ef95521b6641d:14')"/>
+                                    <input type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F"  (ngModelChange)="dataChanged()" [disabled]="!domain.setScreenAccess()" [(ngModel)]="domain.selectedListRow.usingSpecInstructions" (focus)="helpModalListener(vari[0].USE_SPECIFIC_INSTRUCTIONS, 'Use_Specific_Instructions', 'f446639b3f20cb58f4d48a1eb44fce9a05ce49df90b921ce949ef95521b6641d:14')"/>
                                 </div>
                             </div>
                             <div class="row margin-btn-rows">
@@ -198,9 +198,3 @@
         </div>
     </div>
 </div>
-
-<tip-notification-template-find-form 
-    [lang]="vari[0]"  moduleType="GT" [templateDescriptionFromParent]="alreadySelectedTemplateDescription"
-    (onOkClicked)="notificationTemplateGridClickOK($event)" 
-    *ngIf="notificationTemplateFindForm.componentLoaded">
-</tip-notification-template-find-form>

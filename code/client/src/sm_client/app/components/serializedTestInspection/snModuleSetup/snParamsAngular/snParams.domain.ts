@@ -63,6 +63,14 @@ export class SnParamsDomain extends EventQueueService<SnParamsDomainEventTypes, 
         this.allAttachmentBarSettings = [];
     }
 
+    setScreenAccess() {
+        let isEditable = true;
+        if (!this.selectedListRow || this.accessType != 'E' || this.recordNotEditing) {
+            isEditable = false;
+        }
+        return isEditable;
+    }
+
     getSnParamsGridData(): ExtendedSnSetupDTO[] {
         return this.snParamsGridData;
     }

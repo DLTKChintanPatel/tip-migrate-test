@@ -3,43 +3,27 @@ import { OnInit, OnDestroy, Component } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { SnParamsDomain } from '../snParams.domain';
 import { SnParamsCommonController } from '../snParamsCommon.controller';
-import { CleanUpEvents, StateTransitionInfo } from '../../../baseComponent.controller';
-import { SnParamsIntegrationService } from './snParamsIntegration.service';
 import { SnParamsService } from '../snParams.service';
-
+import { SnParamsCodeUsageService } from './snParamsCodeUsage.service';
+import { CleanUpEvents, StateTransitionInfo } from 'src/sm_client/app/components/baseComponent.controller';
 
 @Component({
-	selector: 'sn-params-integration',
-    templateUrl: './snParamsIntegration.html'
+	selector: 'sn-params-code-usage',
+    templateUrl: './snParamsCodeUsage.html'
   })
-export class SnParamsIntegration extends SnParamsCommonController implements OnInit, OnDestroy  {
+export class SnParamsCodeUsage extends SnParamsCommonController implements OnInit, OnDestroy  {
     screenIsViewOnly: boolean;
 
    constructor(domain: SnParamsDomain, public tipSharedService: TipSharedService, 
-    private snParamsIntegrationService: SnParamsIntegrationService, snParamsService: SnParamsService) {
-        super("snParamsIntegrationModule", domain, tipSharedService, snParamsService);
+    private snParamsCodeUsageService: SnParamsCodeUsageService, snParamsService: SnParamsService) {
+        super("snParamsCodeUsageModule", domain, tipSharedService, snParamsService);
     }
 
     ngOnInit(): void {
         super.onInit();
-        this.manageScreenAccess();
-		this.subscribeToEventQueueService(this.domain, "RECORD_CHANGED", () => {
-            this.manageScreenAccess();
-        });
-		this.subscribeToEventQueueService(this.domain, "CANCEL_DATA", () => {
-            this.manageScreenAccess();
-        });
-		this.subscribeToEventQueueService(this.domain, "SAVE_DATA", () => {
-            this.manageScreenAccess();
-        });
     }
     ngOnDestroy(): void {
         super.onDestroy();
-    }
-
-    manageScreenAccess(): boolean {
-        this.screenIsViewOnly = super.manageScreenAccess();
-        return this.screenIsViewOnly;
     }
 
     cleanup(eventType?: CleanUpEvents, transitionInfo?: StateTransitionInfo): boolean {

@@ -1,8 +1,8 @@
 import { Ng2StateDeclaration } from "@uirouter/angular";
-import { SnParamsEscalation } from "./snParamsEscalation.component";
+import { SnParamsTestInspection } from "./snParamsTestInspection.component";
 
-export const snParamsEscalationState: Ng2StateDeclaration = { 
-    name: "app.snparams.snparamsescalation",
-    url: "/snparamsescalation",
-    component: SnParamsEscalation,
+export const snParamsTestInspectionState: Ng2StateDeclaration = { 
+    name: "app.snparams.snparamstestinspection",
+    url: "/snparamstestinspection",
+    component: SnParamsTestInspection,
 };

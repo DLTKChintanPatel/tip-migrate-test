@@ -9,7 +9,7 @@
                         <label style="float:right" >{{ vari[0].SKILL_LEVEL_NEEDED_TO_PERFORM_DEVICE_APPROVAL}}</label>
                     </div>
                     <div class="col-md-2 col-sm-6 col-xs-6 ">
-                        <input type="text" class="form-control" capitalize="true" maxlength="10" (ngModelChange)="dataChanged()" [disabled]="!domain.setScreenAccess()" [(ngModel)]="domain.selectedListRow.deviceApprSkillLevel" name="none" autocomplete="off" (focus)="helpModalListener(vari[0].SKILL_LEVEL_NEEDED_TO_PERFORM_DEVICE_APPROVAL, 'Skill_Level_needed_to_perform', 'ee07eb78bc05f28263430cf12c9b383e0f2d53d8c87117de4f2d396c02f43a7f:0')"><span [ngClick]="domain.setScreenAccess() && openSkillLevelFindFormModal()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                        <input type="text" class="form-control" capitalize="true" maxlength="10" (ngModelChange)="dataChanged()" [disabled]="!domain.setScreenAccess()" [(ngModel)]="domain.selectedListRow.deviceApprSkillLevel" name="none" autocomplete="off" (focus)="helpModalListener(vari[0].SKILL_LEVEL_NEEDED_TO_PERFORM_DEVICE_APPROVAL, 'Skill_Level_needed_to_perform', 'ee07eb78bc05f28263430cf12c9b383e0f2d53d8c87117de4f2d396c02f43a7f:0')"><span *ngIf="domain.setScreenAccess()" (click)="openSkillLevelFindFormModal()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                     </div>
                 </div>
                 <div class="row margin-btn-rows">

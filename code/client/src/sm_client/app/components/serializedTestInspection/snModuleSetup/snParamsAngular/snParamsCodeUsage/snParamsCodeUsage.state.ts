@@ -1,8 +1,8 @@
 import { Ng2StateDeclaration } from "@uirouter/angular";
-import { SnParamsIntegration } from "./snParamsIntegration.component";
+import { SnParamsCodeUsage } from "./snParamsCodeUsage.component";
 
-export const snParamsIntegrationState: Ng2StateDeclaration = { 
-    name: "app.snparams.snparamsintegration",
-    url: "/snparamsintegration",
-    component: SnParamsIntegration,
+export const snParamsCodeUsageState: Ng2StateDeclaration = { 
+    name: "app.snparams.snparamscodeusage",
+    url: "/snparamscodeusage",
+    component: SnParamsCodeUsage,
 };

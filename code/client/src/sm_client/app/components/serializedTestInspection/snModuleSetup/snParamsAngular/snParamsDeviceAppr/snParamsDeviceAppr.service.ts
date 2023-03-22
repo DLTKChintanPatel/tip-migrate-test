@@ -4,7 +4,7 @@ import { AngularDataService } from "src/sm_client/app/common/dataservice/angular
 @Injectable({
     providedIn: 'root',
 })
-export class SnParamsEscalationService {
+export class SnParamsDeviceApprService {
     constructor (private angularDataService: AngularDataService) {
     }
 }

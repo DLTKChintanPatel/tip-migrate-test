@@ -1,71 +1,63 @@
 import $log from 'hlog';
 import { SnParamsCommonController } from '../snParamsCommon.controller';
-import { SnParamsEscalationService } from './snParamsEscalation.service';
 import { OnInit, OnDestroy, ViewChild, Component } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { SnParamsDomain } from '../snParams.domain';
 import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
-import { NotificationTemplateFindFormComponent, NotificationTemplateFindFormEvent } from '../../../common/findFormAngular/notificationTemplateFindForm/notificationTemplateFindForm.component';
-import { CleanUpEvents, StateTransitionInfo } from '../../../baseComponent.controller';
 import { SnParamsService } from '../snParams.service';
+import { SkillLevelFindFormComponent, SkillLevelFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/skillLevelFindForm/skillLevelFindForm.component';
+import { SnParamsDeviceApprService } from './snParamsDeviceAppr.service';
+import { CleanUpEvents, StateTransitionInfo } from 'src/sm_client/app/components/baseComponent.controller';
 
 @Component({
-	selector: 'sn-params-escalation',
-    templateUrl: './snParamsEscalation.html'
+	selector: 'sn-params-device-appr',
+    templateUrl: './snParamsDeviceAppr.html'
   })
-export class SnParamsEscalation extends SnParamsCommonController implements OnInit, OnDestroy {
+export class SnParamsDeviceAppr extends SnParamsCommonController implements OnInit, OnDestroy {
     screenIsViewOnly: boolean;
     isScreenReadOnlyGrid: boolean;
     gridCanEdit: boolean;
     templateFindFormDataField: string;
     alreadySelectedTemplateDescription: string;
-    notificationTemplateFindForm = new LazyLoadedChildHelper<NotificationTemplateFindFormComponent>();
-    @ViewChild(NotificationTemplateFindFormComponent) set causeCorrectiveFindFormInit(element: NotificationTemplateFindFormComponent) {
-        this.notificationTemplateFindForm.componentSetter(element);
+    skillLevelFindForm = new LazyLoadedChildHelper<SkillLevelFindFormComponent>();
+    nmpOptions: { id: string; name: string; }[];
+    @ViewChild(SkillLevelFindFormComponent) set skillLevelFindFormInit(element: SkillLevelFindFormComponent) {
+        this.skillLevelFindForm.componentSetter(element);
     }
 
     constructor(domain: SnParamsDomain, public tipSharedService: TipSharedService, 
-        private snParamsEscalationService: SnParamsEscalationService, snParamsService: SnParamsService) {
-        super("snParamsEscalation", domain, tipSharedService, snParamsService);
+        private snParamsDeviceApprService: SnParamsDeviceApprService, snParamsService: SnParamsService) {
+        super("snParamsDeviceAppr", domain, tipSharedService, snParamsService);
         
     }
     ngOnInit(): void {
         super.onInit();
-        this.manageScreenAccess();
-        this.domain.validNotificationTemplate = true;
-
-		this.subscribeToEventQueueService(this.domain, "RECORD_CHANGED", () => {
-            this.manageScreenAccess();
-        });
-		this.subscribeToEventQueueService(this.domain, "CANCEL_DATA", () => {
-            this.manageScreenAccess();
-        });
-		this.subscribeToEventQueueService(this.domain, "SAVE_DATA", () => {
-            this.manageScreenAccess();
-        });
+        this.nmpOptions = [ {
+            "id":   'N',
+            "name": this.vari[0].NMP_NO_MESSAGE
+        }, {
+            "id":   'M',
+            "name": this.vari[0].NMP_MESSAGE
+        }, {
+            "id":   'P',
+            "name": this.vari[0].NMP_PREVENT
+        } ];
     }
     
     ngOnDestroy(): void {
         super.onDestroy();
     }
 
-    manageScreenAccess(): boolean {
-        this.screenIsViewOnly = super.manageScreenAccess();
-        return this.screenIsViewOnly;
+    openSkillLevelFindFormModal() {
+        this.skillLevelFindForm.loadComponent().then(element => {
+            element.showFindForm();
+        });
     }
 
-    openNotificationTemplateFindForm(dataField?: string): void {
-        this.templateFindFormDataField = dataField;
-        this.alreadySelectedTemplateDescription = this.domain.snParams.snParamsExt[this.templateFindFormDataField];
-		this.notificationTemplateFindForm.loadComponent().then(element => {
-			element.showFindForm();
-		})
-    }
-
-    notificationTemplateGridClickOK(template: NotificationTemplateFindFormEvent): void {
-        if (template) {
-            this.domain.snParams.snParamsExt[this.templateFindFormDataField] = template.description;
-            this.dataModified();
+    skillLevelFindFormGridClickOK(selectedRow: SkillLevelFindFormEvent) {
+        if (selectedRow && selectedRow[0].skillLevel) {
+            this.domain.selectedListRow.deviceApprSkillLevel = selectedRow[0].skillLevel;
+            this.dataChanged();
         }
     }
 

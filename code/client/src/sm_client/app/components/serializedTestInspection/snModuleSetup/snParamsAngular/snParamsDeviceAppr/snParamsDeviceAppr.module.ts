@@ -4,22 +4,23 @@ import { FormsModule } from "@angular/forms";
 import { UIRouterModule } from "@uirouter/angular";
 import { TipAttributeDirectivesModule } from "src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module";
 import { SkillLevelFindFormModule } from "src/sm_client/app/components/common/findFormAngular/skillLevelFindForm/skillLevelFindForm.module";
+import { snParamsDeviceApprState } from "./snParamsDeviceAppr.state";
+import { SnParamsDeviceAppr } from "./snParamsDeviceAppr.component";
 
 @NgModule({
     imports: [
       CommonModule,
       FormsModule,
-      NotificationTemplateFindFormModule,
       TipAttributeDirectivesModule,
       SkillLevelFindFormModule,
       UIRouterModule.forChild({
         states: [
-            snParamsEscalationState
+            snParamsDeviceApprState
         ]
       })
     ],
-    declarations: [ SnParamsEscalation ],
+    declarations: [ SnParamsDeviceAppr ],
   })
-  class SnParamsEscalationModule { }
+  class SnParamsDeviceApprModule { }
   
-  export { SnParamsEscalationModule };
+  export { SnParamsDeviceApprModule };
