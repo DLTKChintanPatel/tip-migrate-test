@@ -147,10 +147,7 @@ export class IpMainListComponent extends IpMainCommonController implements OnIni
             "enabled":  false,
             "pageSize": 8
         };
-        // gridConfig.scrolling = {
-        //     "mode": 'standard'
-        // };
-
+      
         gridConfig.height = 500;
 
         let superOnContentReady = gridConfig.onContentReady;
@@ -163,7 +160,7 @@ export class IpMainListComponent extends IpMainCommonController implements OnIni
                 let filter = dataGrid.getCombinedFilter();
                 let sortOptions = dataGrid.getDataSource() ? dataGrid.getDataSource().sort() : null;
 
-                if (this.domain.ipSelectRow) {
+                if (this.domain.ipSelectRow && this.firstLoad) {
                     dataGrid.selectRowsByIndexes([dataGrid.getRowIndexByKey(this.domain.ipSelectRow)]);
                     this.changeSelectedRow();
                 }
@@ -206,7 +203,7 @@ export class IpMainListComponent extends IpMainCommonController implements OnIni
         let dataGrid = this.gridComponent.getGridInstance();
         if (this.domain.ipSelectRow) {
             dataGrid.selectRows([this.domain.ipSelectRow], false);
-            GridHelper.scrollToSelectedListRowStandard(dataGrid, this.domain.currentIpRecordIndex); // Updated
+            GridHelper.scrollToSelectedListRowAndPage(dataGrid, this.domain.currentIpRecordIndex, this.domain.ipSelectRow); // Updated
             
         }
         if (!(this.domain.inspectDetails.ipRec.ipsn && this.domain.inspectDetails.ipRec.ipsn == this.domain.ipSelectRow.ipsn)) {
