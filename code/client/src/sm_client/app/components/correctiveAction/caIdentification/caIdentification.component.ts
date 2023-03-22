@@ -73,6 +73,8 @@ import { ChangeManagementDomain } from "../../changeManagement/changeManagement.
 
 export interface ExtendedCaLinkedDocuments extends CaLinkedDocuments {
 	ncLetters?: any[];
+	modLinkFrom?: string;
+	modLinkNum?: any;
 }
 
 @Component({
@@ -4138,6 +4140,33 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
         return firstLetter + secondLetter;
     }
 
+	navigateToLinkedDocument (rowIndex) {
+        let row = this.getFilteredCaLinkedDocumentData()[rowIndex];
+        if (row.caLinkedDocumentsPk &&
+           row.modLinkSn &&
+           row.modLinkFrom) {
+            if (row.modLinkFrom == 'CA') {
+                let casn = row.modLinkSn;
+				this.tipSharedService.uiRouter.stateService.go('app.correctiveaction.caidentification', { "casn": casn, "caReturnState": this.tipSharedService.uiRouter.stateService.current.name, "caReturnStateCasn": this.caRecord.casn }, { "reload": 'app.correctiveaction.caidentification' });
+            } else if (row.modLinkFrom == 'NC') {
+                let ncsn = row.modLinkSn;
+                this.tipSharedService.uiRouter.stateService.go('app.nonconformance.ncidentification', { "ncsn": ncsn, "stateToReturn": this.tipSharedService.uiRouter.stateService.current.name });
+            } else if (row.modLinkFrom == 'CH') {
+                let chsn = row.modLinkSn;
+                this.tipSharedService.uiRouter.stateService.go('app.complainthandling.chidentification', { "chsn": chsn, "stateToReturn": this.tipSharedService.uiRouter.stateService.current.name });
+            } else if (row.modLinkFrom == 'AM') {
+                let amsn = row.modLinkSn;
+                this.tipSharedService.uiRouter.stateService.go('app.auditprocess.auditidentification', { "amsn": amsn, "stateToReturn": this.tipSharedService.uiRouter.stateService.current.name });
+            } else if (row.modLinkFrom == 'CM') {
+                let cmsn = row.modLinkSn;
+                this.tipSharedService.uiRouter.stateService.go('app.changemanagement.cmidentification', { "cmsn": cmsn, "stateToReturn": this.tipSharedService.uiRouter.stateService.current.name });
+            } else if (row.modLinkFrom == 'RSK') {
+                let rsksn = row.modLinkSn;
+                this.tipSharedService.uiRouter.stateService.go('app.riskmanagement.rskidentification', { "rsksn": rsksn, "stateToReturn": this.tipSharedService.uiRouter.stateService.current.name });
+            }
+        }
+    }
+
 	handleCreatedCaRecordFromOtherMods(caRecord: Correct, selectedLetters: any): void {
         switch (this.stateParams.fromModule) {
             case "NC":
@@ -4740,6 +4769,159 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
             super.doFocus(this.focusId);
             this.focusId = "";
         }
+    }
+
+	updateCaDataFromMaster () {
+        if (!this.newMaster.modLinkNum) {
+            return;
+        }
+        switch (this.newMaster.modLinkFrom) {
+            case "NC":
+                this.getNcDataForCa(this.newMaster.modLinkNum);
+                break;
+            case "CA":
+                this.getCaDataForCa(this.newMaster.modLinkNum);
+                break;
+            case "CH":
+                this.getChDataForCa(this.newMaster.modLinkNum);
+                break;
+            case "AM":
+                this.getAmDataForCa(this.newMaster.modLinkNum);
+                break;
+        }
+    }
+
+    getNcDataForCa(ncNumber) {
+        let params = {
+            "ncNumber":     ncNumber,
+            "businessUnit": this.userData.businessUnit
+        };
+        this.tipSharedService.angularDataService.findNonconformanceListFindForm(params).subscribe(data =>{
+            if (data?.nonconformanceList && data?.nonconformanceList?.length == 1 && data?.nonconformanceList[0]) {
+                this.caRecord.caPn =              data.nonconformanceList[0].ncPn;
+                this.caRecord.caPnRev =           data.nonconformanceList[0].ncPnRev;
+                this.caRecord.caSupplier =        data.nonconformanceList[0].ncSupplier;
+                this.caRecord.siteCode =          data.nonconformanceList[0].siteCode;
+                this.caRecord.workOrder =         data.nonconformanceList[0].workOrder;
+                this.caRecord.caCommodity =       data.nonconformanceList[0].ncCommodity;
+                this.caRecord.caContract =        data.nonconformanceList[0].ncContract;
+                this.caRecord.caModelNumber =     data.nonconformanceList[0].ncModelNumber;
+                this.caRecord.caProject =         data.nonconformanceList[0].ncProject;
+                this.caRecord.caPo =              data.nonconformanceList[0].ncPo;
+                this.caRecord.caQtyNc =           data.nonconformanceList[0].ncQtyNc;
+                this.caRecord.caLotQty =          data.nonconformanceList[0].ncLotQty;
+                this.caRecord.caQtyInsp =         data.nonconformanceList[0].ncQtyInsp;
+                this.caRecord.caLn =              data.nonconformanceList[0].ncLn;
+                this.caRecord.releaseNum =        data.nonconformanceList[0].releaseNum;
+                this.caRecord.mslLevel =          data.nonconformanceList[0].mslLevel;
+                this.caRecord.caPartCriticality = data.nonconformanceList[0].ncPartCriticality;
+                this.caRecord.caPriority =        data.nonconformanceList[0].ncPriority;
+                this.caRecord.modLinkSn =         data.nonconformanceList[0].ncsn;
+                this.caRecord.caLocation =        data.nonconformanceList[0].ncLocation;
+                this.caRecord.caFactoryCode =     data.nonconformanceList[0].ncFactoryCode;
+                this.caRecord.fracasIdentifier =  data.nonconformanceList[0].fracasIdentifier;
+                this.caRecord.caProgramCode =     data.nonconformanceList[0].ncProgramcode;
+                this.caRecord.caSummary =         data.nonconformanceList[0].ncSummary;
+                this.caRecord.caBuyer =           data.nonconformanceList[0].ncBuyer;
+                this.caRecord.caSupPn =           data.nonconformanceList[0].ncSupPn;
+                this.caRecord.mfgPartNumber =     data.nonconformanceList[0].mfgPartNumber;
+                this.caRecord.caDrawNum =         data.nonconformanceList[0].ncDrawNum;
+                this.caRecord.caDrawRev =         data.nonconformanceList[0].ncDrawRev;
+                this.caRecord.workCenter =        data.nonconformanceList[0].workCenter;
+                this.caRecord.planner =           data.nonconformanceList[0].planner;
+                this.caRecord.lotNumber =         data.nonconformanceList[0].lotNumber;
+                this.caRecord.productGroup =      data.nonconformanceList[0].productGroup;
+                this.caRecord.productSubgroup =   data.nonconformanceList[0].productSubgroup;
+                this.caRecord.customerNumber =    data.nonconformanceList[0].customerNumber;
+                this.caRecord.salesOrderNumber =  data.nonconformanceList[0].salesOrderNumber;
+                this.caRecord.salesOrderLineNumber = data.nonconformanceList[0].salesOrderLineNumber;
+                this.caRecord.workSupervisor =    data.nonconformanceList[0].workSupervisor;
+                this.lookupPartNumber();
+                this.onSupplierChange();
+            }
+        });
+    }
+
+    getCaDataForCa (caNumber) {
+        let params = {
+            "caNumber":     caNumber,
+            "businessUnit": this.userData.businessUnit
+        };
+
+        this.tipSharedService.angularDataService.findCorrectiveAction(params).subscribe(data =>{
+            if (data?.correctiveActionList && data?.correctiveActionList?.length == 1 && data?.correctiveActionList[0]) {
+                this.caRecord.caPn =              data.correctiveActionList[0].caPn;
+                this.caRecord.caPnRev =           data.correctiveActionList[0].caPnRev;
+                this.caRecord.caSupplier =        data.correctiveActionList[0].caSupplier;
+                this.caRecord.siteCode =          data.correctiveActionList[0].siteCode;
+                this.caRecord.workOrder =         data.correctiveActionList[0].workOrder;
+                this.caRecord.caCommodity =       data.correctiveActionList[0].caCommodity;
+                this.caRecord.caContract =        data.correctiveActionList[0].caContract;
+                this.caRecord.caModelNumber =     data.correctiveActionList[0].caModelNumber;
+                this.caRecord.caProject =         data.correctiveActionList[0].caProject;
+                this.caRecord.caPo =              data.correctiveActionList[0].caPo;
+                this.caRecord.caQtyNc =           data.correctiveActionList[0].caQtyNc;
+                this.caRecord.caLotQty =          data.correctiveActionList[0].caLotQty;
+                this.caRecord.caQtyInsp =         data.correctiveActionList[0].caQtyInsp;
+                this.caRecord.caLn =              data.correctiveActionList[0].caLn;
+                this.caRecord.releaseNum =        data.correctiveActionList[0].releaseNum;
+                this.caRecord.mslLevel =          data.correctiveActionList[0].mslLevel;
+                this.caRecord.caPartCriticality = data.correctiveActionList[0].caPartCriticality;
+                this.caRecord.caPriority =        data.correctiveActionList[0].caPriority;
+                this.caRecord.caLocation =        data.correctiveActionList[0].caLocation;
+                this.caRecord.caFactoryCode =     data.correctiveActionList[0].caFactoryCode;
+                this.caRecord.fracasIdentifier =  data.correctiveActionList[0].fracasIdentifier;
+                this.caRecord.caProgramCode =     data.correctiveActionList[0].caProgramCode;
+                this.caRecord.caSummary =         data.correctiveActionList[0].caSummary;
+                this.caRecord.caBuyer =           data.correctiveActionList[0].caBuyer;
+                this.caRecord.caSupPn =           data.correctiveActionList[0].caSupPn;
+                this.caRecord.mfgPartNumber =     data.correctiveActionList[0].mfgPartNumber;
+                this.caRecord.caDrawNum =         data.correctiveActionList[0].caDrawNum;
+                this.caRecord.caDrawRev =         data.correctiveActionList[0].caDrawRev;
+                this.caRecord.workCenter =        data.correctiveActionList[0].workCenter;
+                this.caRecord.planner =           data.correctiveActionList[0].planner;
+                this.caRecord.lotNumber =         data.correctiveActionList[0].lotNumber;
+                this.caRecord.productGroup =      data.correctiveActionList[0].productGroup;
+                this.caRecord.productSubgroup =   data.correctiveActionList[0].productSubgroup;
+                this.caRecord.customerNumber =    data.correctiveActionList[0].customerNumber;
+                this.caRecord.salesOrderNumber =  data.correctiveActionList[0].salesOrderNumber;
+                this.caRecord.salesOrderLineNumber = data.correctiveActionList[0].salesOrderLineNumber;
+                this.caRecord.workSupervisor =    data.correctiveActionList[0].workSupervisor;
+                this.lookupPartNumber();
+                this.onSupplierChange();
+            }
+        });
+    }
+
+    getChDataForCa(chnumber) {
+        let params = {
+            "chnumber":     chnumber,
+            "businessUnit": this.userData.businessUnit
+        };
+        this.tipSharedService.angularDataService.findFormGetComplaintList(params).subscribe(data =>{
+            if (data?.complaintList && data?.complaintList.length == 1 && data?.complaintList[0]) {
+                this.caRecord.customerNumber = data.complaintList[0].customerNumber;
+            }
+        });
+    }
+
+    getAmDataForCa(sequenceNumber) {
+        let params = {
+            "amsn":         sequenceNumber,
+            "businessUnit": this.userData.businessUnit
+        };
+        this.tipSharedService.angularDataService.getAuditListFindForm(params).subscribe(data => {
+            if (data?.auditList && data?.auditList.length == 1 && data?.auditList[0]) {
+                this.caRecord.caSupplier = data.auditList[0].supplier,
+                this.caRecord.siteCode = data.auditList[0].siteCode,
+                this.caRecord.caLocation = data.auditList[0].location,
+                this.caRecord.caFactoryCode = data.auditList[0].factoryCode,
+                this.caRecord.fracasIdentifier = data.auditList[0].fracasIdentifier,
+                this.caRecord.caProject = data.auditList[0].project;
+                this.caRecord.caProgramcode = data.auditList[0].programCode;
+                this.onSupplierChange();
+            }
+        });
     }
 
 	cleanup(eventType?: CleanUpEvents, transitionInfo?: StateTransitionInfo): boolean {
