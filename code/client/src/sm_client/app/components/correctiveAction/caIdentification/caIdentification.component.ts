@@ -66,6 +66,10 @@ import { AuditFindFormComponent } from "../../common/findFormAngular/auditFindFo
 import { ChangeManagementFindFormComponent } from "../../common/findFormAngular/changeManagementFindForm/changeManagementFindForm.component";
 import { DataSegmentFindFormComponent } from "../../common/findFormAngular/dataSegmentFindForm/dataSegmentFindForm.component";
 import { TipQaUiComponent } from "../../tipBasicComponents/tip-qa-ui/tip-qa-ui.component";
+import NonconformanceDomain from "../../nonconformance/nonconformance.domain";
+import { firstValueFrom } from "../../../utils/observableUtils";
+import { ComplaintHandlingDomain } from "../../complaintHandling/complaintHandling.domain";
+import { ChangeManagementDomain } from "../../changeManagement/changeManagement.domain";
 
 export interface ExtendedCaLinkedDocuments extends CaLinkedDocuments {
 	ncLetters?: any[];
@@ -244,14 +248,15 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
 	constructor(public domain: CorrectiveActionDomain, public tipSharedService: TipSharedService,
 		public notificationService: NotificationService, public caTypeDomain: CaTypeDomain,
 		public correctiveActionService: CorrectiveActionService,
-		private caIdentificationService: CaIdentificationService) {
+		private caIdentificationService: CaIdentificationService, public nonconformancedomain: NonconformanceDomain,
+		public complainthandlingdomain: ComplaintHandlingDomain, public changeManagementDomain: ChangeManagementDomain) {
 		super('caIdentification', domain, tipSharedService, notificationService, correctiveActionService);
 
 		this.isFromCaUIConfig = false;
 		this.caTypeDomain = caTypeDomain;
-		// this.complainthandlingdomain = complainthandlingdomain;
-		// this.nonconformancedomain = nonconformancedomain;
-		// this.changeManagementDomain = changeManagementDomain;
+		this.complainthandlingdomain = complainthandlingdomain;
+		this.nonconformancedomain = nonconformancedomain;
+		this.changeManagementDomain = changeManagementDomain;
 	}
 
 	ngOnInit(): void {
@@ -655,7 +660,7 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
 					}
 					// rjw: following NC pattern as we will be layering in other things like edit without reversing soon
 					let userCanEdit = (this.domain.userHasEditAccess && this.caRecord && this.caRecord.caStatus && (this.domain.getIsCaCreating() || !this.caData.recordAlreadyLocked) && this.domain.relatedCaTypeAllowsEdit);
-					let canEditWithoutReverse = this.caRecord.caStatus != 'VD' && ((this.caRecord.caStatus != 'CLS' && this.domain.getCaPwadmin().alwEditWoRev == 'T') ||
+					let canEditWithoutReverse = this.caRecord.caStatus != 'VD' && ((this.caRecord.caStatus != 'CLS' && this.domain.getCaPwadmin()?.alwEditWoRev == 'T') ||
 						(this.caRecord.caStatus == 'CLS' && this.domain.getCaPwadmin().alwEditWoRevCls == 'T'));
 					this.canEditWithoutReverse = canEditWithoutReverse;
 					this.canEditThisStatus = userCanEdit && (this.caRecord.caStatus == "NEW" || this.caRecord.caStatus == "NA" || canEditWithoutReverse);
@@ -4134,210 +4139,207 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
     }
 
 	handleCreatedCaRecordFromOtherMods(caRecord: Correct, selectedLetters: any): void {
-        // switch (this.stateParams.fromModule) {
-        //     case "NC":
-        //         this.createLinkedCaFromNCCallback(caRecord, selectedLetters);
-        //         break;
-        //     case "CH":
-        //         this.createLinkedCaFromCHCallback(caRecord, selectedLetters);
-        //         break;
-        //     case "FME":
-        //         this.createLinkedCaFromFMECallback(caRecord, selectedLetters);
-        //         break;
-        //     case "RSK":
-        //         this.createLinkedCaFromRSKCallback(caRecord, selectedLetters);
-        //         break;
-        //     case "CM":
-        //         this.createLinkedCaFromCMCallback(caRecord);
-        //         break;
-        //     default:
-        //         break;
-        // }
+        switch (this.stateParams.fromModule) {
+            case "NC":
+                this.createLinkedCaFromNCCallback(caRecord, selectedLetters);
+                break;
+            case "CH":
+                this.createLinkedCaFromCHCallback(caRecord, selectedLetters);
+                break;
+            case "FME":
+                this.createLinkedCaFromFMECallback(caRecord, selectedLetters);
+                break;
+            case "RSK":
+                this.createLinkedCaFromRSKCallback(caRecord, selectedLetters);
+                break;
+            case "CM":
+                this.createLinkedCaFromCMCallback(caRecord);
+                break;
+            default:
+                break;
+        }
     }
 
-	// createLinkedCaFromNCCallback(caRecord, selectedLetters) {
-    //     let parentLines = this.stateParams.caDataInfo.parentLines;
-    //     for (let j = 0; j < parentLines.length; j++) {
-    //         for (let i = 0; i < selectedLetters.length; i++) {
-    //             if (parentLines[j].ncLetter == selectedLetters[i].ncLetter) {
-    //                 parentLines[j].isTextRevised = "F";
-    //                 parentLines[j].isInvestTextRevised = "F";
-    //                 parentLines[j].canumber = caRecord.canumber;
-    //             }
-    //         }
-    //     }
-    //     let params_C = {
-    //         "ncLineList":   parentLines,
-    //         "ncsn":         caRecord.modLinkSn,
-    //         "businessUnit": this.userData.businessUnit,
-    //         "loginId":      this.userData.loginId
-    //     };
-    //     return this.dataService.saveNcDiscrepancy( params_C )
-    //         .then( data2 => {
-    //             data2 = data2.data;
-    //             if (data2.message) {
-    //                 let warningMessage = this.vari[0][data2.message] ? this.vari[0][data2.message] : data2.message;
-	// 				this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
-    //             } else {
-    //                 if (this.nonconformancedomain) {
-    //                     this.ncData = this.nonconformancedomain.getNcData();
-    //                     this.ncData.nclines = data2.ncLineList;
-    //                 }
-    //                 this.getCaRecordInfoAfterDescrpCreation().then(() => {
-    //                     if (!this.objectIsEmpty(this.userData.menuAccessMap.CAtsDiscrepancy336) && this.userData.menuAccessMap.CAtsDiscrepancy336 != 'N') {
-    //                         this.tipSharedService.uiRouter.stateService.go('app.correctiveaction.cadiscrepancy');
-    //                     }
-    //                 });
-    //             }
-    //         });
-    // }
+	createLinkedCaFromNCCallback(caRecord, selectedLetters) {
+        let parentLines = this.stateParams.caDataInfo.parentLines;
+        for (let j = 0; j < parentLines.length; j++) {
+            for (let i = 0; i < selectedLetters.length; i++) {
+                if (parentLines[j].ncLetter == selectedLetters[i].ncLetter) {
+                    parentLines[j].isTextRevised = "F";
+                    parentLines[j].isInvestTextRevised = "F";
+                    parentLines[j].canumber = caRecord.canumber;
+                }
+            }
+        }
+        let params_C = {
+            "ncLineList":   parentLines,
+            "ncsn":         caRecord.modLinkSn,
+            "businessUnit": this.userData.businessUnit,
+            "loginId":      this.userData.loginId
+        };
+        return this.caIdentificationService.saveNcDiscrepancy( params_C )
+            .subscribe( data2 => {
+                if (data2?.message) {
+                    let warningMessage = this.vari[0][data2.message] ? this.vari[0][data2.message] : data2.message;
+					this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                } else {
+                    if (this.nonconformancedomain) {
+                        this.ncData = this.nonconformancedomain.getNcData();
+                        this.ncData.nclines = data2.ncLineList;
+                    }
+                    this.getCaRecordInfoAfterDescrpCreation().then(() => {
+                        if (!this.objectIsEmpty(this.userData.menuAccessMap.CAtsDiscrepancy336) && this.userData.menuAccessMap.CAtsDiscrepancy336 != 'N') {
+                            this.tipSharedService.uiRouter.stateService.go('app.correctiveaction.cadiscrepancy');
+                        }
+                    });
+                }
+            });
+    }
 
-	// createLinkedCaFromCHCallback(caRecord, selectedLetters) {
-    //     if (this.complainthandlingdomain) {
-    //         this.chData = this.complainthandlingdomain.getChData();
-    //         let chProductComplaint = this.chData.chProductComplaint;
-    //         for (let j = 0; j < chProductComplaint.length; j++) {
-    //             for (let i = 0; i < selectedLetters.length; i++) {
-    //                 if (chProductComplaint[j].product.chLetter == selectedLetters[i].chLetter) {
-    //                     chProductComplaint[j].product.casn = caRecord.casn;
-    //                 }
-    //             }
-    //         }
-    //         let params_C = {
-    //             "chProductComplaint": chProductComplaint,
-    //             "chsn":               caRecord.modLinkSn,
-    //             "businessUnit":       this.userData.businessUnit,
-    //             "loginId":            this.userData.loginId
-    //         };
-    //         return this.dataService.saveChProductComplaint( params_C )
-    //             .then( data2 => {
-    //                 data2 = data2.data;
-    //                 if (data2.message) {
-    //                     let warningMessage = this.vari[0][data2.message] ? this.vari[0][data2.message] : data2.message;
-    //                     this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
-    //                 } else {
-    //                     this.chData.chProductComplaint = data2.chProductComplaint;
-    //                     this.getCaRecordInfoAfterDescrpCreation().then(() => {
-    //                         if (!this.objectIsEmpty(this.userData.menuAccessMap.CAtsDiscrepancy336) && this.userData.menuAccessMap.CAtsDiscrepancy336 != 'N') {
-    //                             this.tipSharedService.uiRouter.stateService.go('app.correctiveaction.cadiscrepancy');
-    //                         }
-    //                     });
-    //                     // this.$state.go('app.correctiveaction.caidentification', { "casn": caRecord.casn, "caReturnState": this.$state.current.name });
-    //                 }
-    //             });
-    //     }
-    // }
+	createLinkedCaFromCHCallback(caRecord, selectedLetters) {
+        if (this.complainthandlingdomain) {
+            this.chData = this.complainthandlingdomain.getChData();
+            let chProductComplaint = this.chData.chProductComplaint;
+            for (let j = 0; j < chProductComplaint.length; j++) {
+                for (let i = 0; i < selectedLetters.length; i++) {
+                    if (chProductComplaint[j].product.chLetter == selectedLetters[i].chLetter) {
+                        chProductComplaint[j].product.casn = caRecord.casn;
+                    }
+                }
+            }
+            let params_C = {
+                "chProductComplaint": chProductComplaint,
+                "chsn":               caRecord.modLinkSn,
+                "businessUnit":       this.userData.businessUnit,
+                "loginId":            this.userData.loginId
+            };
+            return this.caIdentificationService.saveChProductComplaint( params_C )
+                .subscribe( data2 => {
+                    if (data2.message) {
+                        let warningMessage = this.vari[0][data2.message] ? this.vari[0][data2.message] : data2.message;
+                        this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                    } else {
+                        this.chData.chProductComplaint = data2.chProductComplaint;
+                        this.getCaRecordInfoAfterDescrpCreation().then(() => {
+                            if (!this.objectIsEmpty(this.userData.menuAccessMap.CAtsDiscrepancy336) && this.userData.menuAccessMap.CAtsDiscrepancy336 != 'N') {
+                                this.tipSharedService.uiRouter.stateService.go('app.correctiveaction.cadiscrepancy');
+                            }
+                        });
+                        // this.$state.go('app.correctiveaction.caidentification', { "casn": caRecord.casn, "caReturnState": this.$state.current.name });
+                    }
+                });
+        }
+    }
 
-	// createLinkedCaFromFMECallback(caRecord, selectedLetters) {
-    //     this.stateParams.caDataInfo.parentRecord.fmeTaskPlanRecordsForCaList.forEach(item => {
-    //         let foundItem = this.stateParams.caDataInfo.parentRecord.fmeTaskPlanGridData.find(item1 => item1.fmeTaskPlanPk == item.fmeTaskPlanPk);
-    //         if (foundItem) {
-    //             foundItem.canumber = caRecord.canumber;
-    //         }
-    //     });
-    //     let request = {
-    //         "fmesn":              this.stateParams.caDataInfo.parentRecord.fmesn,
-    //         "loginId":            this.userData.loginId,
-    //         "businessUnit":       this.userData.businessUnit,
-    //         "recordBusinessUnit": this.stateParams.caDataInfo.parentRecord.businessUnit,
-    //         "fmeTaskPlans":       this.stateParams.caDataInfo.parentRecord.fmeTaskPlanGridData,
-    //     };
-    //     return this.dataService.saveFmeTaskPlans(request).then(response => response.data).then(data => {
-    //         if (data.message) {
-    //             this.tipSharedService.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
-    //         } else {
-    //             this.getCaRecordInfoAfterDescrpCreation().then(() => {
-    //                 if (!this.objectIsEmpty(this.userData.menuAccessMap.CAtsDiscrepancy336) && this.userData.menuAccessMap.CAtsDiscrepancy336 != 'N') {
-    //                     this.tipSharedService.uiRouter.stateService.go('app.correctiveaction.cadiscrepancy');
-    //                 }
-    //             });
-    //         }
-    //     });
-    // }
+	createLinkedCaFromFMECallback(caRecord, selectedLetters) {
+        this.stateParams.caDataInfo.parentRecord.fmeTaskPlanRecordsForCaList.forEach(item => {
+            let foundItem = this.stateParams.caDataInfo.parentRecord.fmeTaskPlanGridData.find(item1 => item1.fmeTaskPlanPk == item.fmeTaskPlanPk);
+            if (foundItem) {
+                foundItem.canumber = caRecord.canumber;
+            }
+        });
+        let request = {
+            "fmesn":              this.stateParams.caDataInfo.parentRecord.fmesn,
+            "loginId":            this.userData.loginId,
+            "businessUnit":       this.userData.businessUnit,
+            "recordBusinessUnit": this.stateParams.caDataInfo.parentRecord.businessUnit,
+            "fmeTaskPlans":       this.stateParams.caDataInfo.parentRecord.fmeTaskPlanGridData,
+        };
+        return this.caIdentificationService.saveFmeTaskPlans(request).subscribe(data => {
+            if (data.message) {
+                this.tipSharedService.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
+            } else {
+                this.getCaRecordInfoAfterDescrpCreation().then(() => {
+                    if (!this.objectIsEmpty(this.userData.menuAccessMap.CAtsDiscrepancy336) && this.userData.menuAccessMap.CAtsDiscrepancy336 != 'N') {
+                        this.tipSharedService.uiRouter.stateService.go('app.correctiveaction.cadiscrepancy');
+                    }
+                });
+            }
+        });
+    }
 
-    // createLinkedCaFromRSKCallback(caRecord, selectedLetters) {
-    //     this.stateParams.caDataInfo.parentRecord.rskTaskPlanRecordsForCaList.forEach(item => {
-    //         let foundItem = this.stateParams.caDataInfo.parentRecord.rskTaskPlanGridData.find(item1 => item1.rskTaskPlanPk == item.rskTaskPlanPk);
-    //         if (foundItem) {
-    //             foundItem.caNumber = caRecord.canumber;
-    //         }
-    //     });
-    //     let request = {
-    //         "rsksn":              this.stateParams.caDataInfo.parentRecord.rsksn,
-    //         "loginId":            this.userData.loginId,
-    //         "businessUnit":       this.userData.businessUnit,
-    //         "recordBusinessUnit": this.stateParams.caDataInfo.parentRecord.businessUnit,
-    //         "rskTaskPlans":       this.stateParams.caDataInfo.parentRecord.rskTaskPlanGridData,
-    //     };
-    //     return this.dataService.saveRskTaskPlans(request).then(response => response.data).then(data => {
-    //         if (data.message) {
-	// 			this.tipSharedService.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
-    //         } else {
-    //             this.getCaRecordInfoAfterDescrpCreation().then(() => {
-    //                 if (!this.objectIsEmpty(this.userData.menuAccessMap.CAtsDiscrepancy336) && this.userData.menuAccessMap.CAtsDiscrepancy336 != 'N') {
-    //                     this.tipSharedService.uiRouter.stateService.go('app.correctiveaction.cadiscrepancy');
-    //                 }
-    //             });
-    //         }
-    //     });
-    // }
+    createLinkedCaFromRSKCallback(caRecord, selectedLetters) {
+        this.stateParams.caDataInfo.parentRecord.rskTaskPlanForCaList.forEach(item => {
+            let foundItem = this.stateParams.caDataInfo.parentRecord.rskTaskPlanGridData.find(item1 => item1.rskTaskPlanPk == item.rskTaskPlanPk);
+            if (foundItem) {
+                foundItem.caNumber = caRecord.canumber;
+            }
+        });
+        let request = {
+            "rsksn":              this.stateParams.caDataInfo.parentRecord.rsksn,
+            "loginId":            this.userData.loginId,
+            "businessUnit":       this.userData.businessUnit,
+            "recordBusinessUnit": this.stateParams.caDataInfo.parentRecord.businessUnit,
+            "rskTaskPlans":       this.stateParams.caDataInfo.parentRecord.rskTaskPlanGridData,
+        };
+        return firstValueFrom(this.caIdentificationService.saveRskTaskPlans(request)).then(data => {
+            if (data?.message) {
+				this.tipSharedService.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
+            } else {
+                this.getCaRecordInfoAfterDescrpCreation().then(() => {
+                    if (!this.objectIsEmpty(this.userData.menuAccessMap.CAtsDiscrepancy336) && this.userData.menuAccessMap.CAtsDiscrepancy336 != 'N') {
+                        this.tipSharedService.uiRouter.stateService.go('app.correctiveaction.cadiscrepancy');
+                    }
+                });
+            }
+        });
+    }
 
-    // createLinkedCaFromCMCallback(caRecord) {
-    //     let cmRecord = this.stateParams.caDataInfo.parentRecord;
-    //     cmRecord.caNum = caRecord.canumber;
-    //     let request = {
-    //         "cmRecord":     cmRecord,
-    //         "isCreating":   false,
-    //         "isUpdating":   true,
-    //         "isDeleting":   false,
-    //         "businessUnit": this.stateParams.caDataInfo.parentRecord.businessUnit
-    //     };
-    //     this.formatDatesToString(request.cmRecord, this.getAllDateFieldsOfCmRecord());
+    createLinkedCaFromCMCallback(caRecord) {
+        let cmRecord = this.stateParams.caDataInfo.parentRecord;
+        cmRecord.caNum = caRecord.canumber;
+        let request = {
+            "cmRecord":     cmRecord,
+            "isCreating":   false,
+            "isUpdating":   true,
+            "isDeleting":   false,
+            "businessUnit": this.stateParams.caDataInfo.parentRecord.businessUnit
+        };
+        this.formatDatesToString(request.cmRecord, this.getAllDateFieldsOfCmRecord());
 
-    //     this.dataService.saveOrUpdateCmRecord(request).then(data => {
-    //         let data2 = data.data;
-    //         $log.info('Received: ', data2);
-    //         let message = data2.message;
-    //         if (message) {
-    //             this.tipSharedService.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
-    //         } else {
-    //             if (this.changeManagementDomain) {
-    //                 let cmRecord = this.changeManagementDomain.getCmRecord();
-    //                 cmRecord.caNum = data2.cmData.cmRecord.caNum;
-    //             }
-    //             this.getCaRecordInfoAfterDescrpCreation().then(() => {
-    //                 if (!this.objectIsEmpty(this.userData.menuAccessMap.CAtsDiscrepancy336) && this.userData.menuAccessMap.CAtsDiscrepancy336 != 'N') {
-	// 					this.tipSharedService.uiRouter.stateService.go('app.correctiveaction.cadiscrepancy');
-    //                 }
-    //             });
-    //         }
-    //     });
-    // }
+        this.caIdentificationService.saveOrUpdateCmRecord(request).subscribe(data => {
+            $log.info('Received: ', data);
+            let message = data?.message;
+            if (message) {
+                this.tipSharedService.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
+            } else {
+                if (this.changeManagementDomain) {
+                    let cmRecord = this.changeManagementDomain.getCmRecord();
+                    cmRecord.caNum = data?.cmData?.cmRecord?.caNum;
+                }
+                this.getCaRecordInfoAfterDescrpCreation().then(() => {
+                    if (!this.objectIsEmpty(this.userData.menuAccessMap.CAtsDiscrepancy336) && this.userData.menuAccessMap.CAtsDiscrepancy336 != 'N') {
+						this.tipSharedService.uiRouter.stateService.go('app.correctiveaction.cadiscrepancy');
+                    }
+                });
+            }
+        });
+    }
 
-	// getCaRecordInfoAfterDescrpCreation() {
-    //     let params = {
-    //         "casn":         this.caRecord.casn,
-    //         "businessUnit": this.userData.businessUnit,
-    //         "loginId":      this.userData.loginId,
-    //         "isCaViewOnly": true,
-    //     };
-    //     return this.caIdentificationService.getCaData(params)
-    //         .then(data => {
-    //             if (data.message) {
-    //                 this.warningMessage = data.message;
-    //                 this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
-    //             } else {
-    //                 if (data) {
-    //                     // this.domain.setDomainData( data );
-    //                     super.updateDomainData(data);
-    //                     this.caData = data;
-    //                     this.caRecord = this.caData.caResults;
-    //                     this.domain.currentCaRecordIndex = 0;
-    //                     this.domain.setCaRecord(this.caRecord);
-    //                 }
-    //             }
-    //         });
-    // }
+	getCaRecordInfoAfterDescrpCreation(): Promise<any> {
+        let params = {
+            "casn":         this.caRecord.casn,
+            "businessUnit": this.userData.businessUnit,
+            "loginId":      this.userData.loginId,
+            "isCaViewOnly": true,
+        };
+        return firstValueFrom(this.caIdentificationService.getCaData(params))
+            .then(data => {
+                if (data?.message) {
+                    this.warningMessage = data.message;
+                    this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                } else {
+                    if (data) {
+                        // this.domain.setDomainData( data );
+                        super.updateDomainData(data);
+                        this.caData = data;
+                        this.caRecord = this.caData.caResults;
+                        this.domain.currentCaRecordIndex = 0;
+                        this.domain.setCaRecord(this.caRecord);
+                    }
+                }
+            });
+    }
 
 	canCreateCaLinkedDocument(): boolean {
         if (this.isFromCaUIConfig || !this.caRecord) {
