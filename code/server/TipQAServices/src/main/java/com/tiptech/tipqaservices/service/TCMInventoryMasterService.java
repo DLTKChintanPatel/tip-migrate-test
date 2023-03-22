@@ -1864,7 +1864,9 @@ public class TCMInventoryMasterService {
                 .add("TCM_TRANSACTION.TRANSACTION_SN, ")
                 .add("TCM_INVENTORY.COMMENT_MTSN, ")
                 .add("TCM_INVENTORY.DATE_RECEIVER_COMPLETED, ")
-                .add("TCM_TRANSACTION.TOOL_NUM ");
+                .add("TCM_TRANSACTION.TOOL_NUM, ")
+                .add("TCM_INVENTORY.REQUALIFICATION_LIMIT, ")
+                .add("TCM_INVENTORY.REQUALIFICATION_PERFORMED ");
 
         sql.add("FROM TCM_TRANSACTION");
 
@@ -2111,6 +2113,18 @@ public class TCMInventoryMasterService {
         qrCodeString += "R/T S/L:" + label.getRemainingRoomMinutes() + " Min";
         label.setQrCode(qrCodeString);
         label.setWorkOrder(isNullorEmpty(request.getWorkOrder()) ? "-" : request.getWorkOrder());
+
+        if(!isNullorEmpty(request.getRequalificationLimit())){
+            label.setRequalificationLimit(request.getRequalificationLimit());
+        }else{
+            label.setRequalificationLimit("");
+        }
+
+        if(isNullorEmpty(request.getRequalificationPerformed())){
+            label.setRequalificationPerformed(request.getRequalificationPerformed());
+        }else{
+            label.setRequalificationPerformed("0");
+        }
 
         List<String> businessUnitList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
 
@@ -2567,7 +2581,17 @@ public class TCMInventoryMasterService {
         }
         label.setDateReceiverCompleted(dateReceiverCompleted);
 
+        if(!isNull(materialLabelInfo.getRequalificationLimit())){
+            label.setRequalificationLimit(String.valueOf(materialLabelInfo.getRequalificationLimit().longValue()));
+        }else{
+            label.setRequalificationLimit("");
+        }
 
+        if(!isNull(materialLabelInfo.getRequalificationPerformed())){
+            label.setRequalificationPerformed(String.valueOf(materialLabelInfo.getRequalificationPerformed().longValue()));
+        }else{
+            label.setRequalificationPerformed("0");
+        }
         labelContents.add(label);
         JRBeanCollectionDataSource materialLabelDataSource = new JRBeanCollectionDataSource(labelContents);
         Map parameters = new HashMap();
@@ -2721,6 +2745,18 @@ public class TCMInventoryMasterService {
             dateReceiverCompleted = df.format(getTimeZoneConvertedDate(materialLabelInfo.getDateReceiverCompleted()));
         }
         label.setDateReceiverCompleted(dateReceiverCompleted);
+
+        if(!isNull(materialLabelInfo.getRequalificationLimit()))
+        {
+            label.setRequalificationLimit(String.valueOf(materialLabelInfo.getRequalificationLimit().longValue()));
+        }else{
+            label.setRequalificationLimit("");
+        }
+        if(!isNull(materialLabelInfo.getRequalificationPerformed())){
+            label.setRequalificationPerformed(String.valueOf(materialLabelInfo.getRequalificationPerformed().longValue()));
+        }else{
+            label.setRequalificationPerformed("0");
+        }
 
         labelContents.add(label);
         JRBeanCollectionDataSource materialLabelDataSource = new JRBeanCollectionDataSource(labelContents);

@@ -31,6 +31,8 @@
 	<field name="transactionSN" class="java.lang.String"/>
 	<field name="comments" class="java.lang.String"/>
 	<field name="dateReceiverCompleted" class="java.lang.String"/>
+	<field name="requalificationLimit" class="java.lang.String"/>
+	<field name="requalificationPerformed" class="java.lang.String"/>
 	<background>
 		<band splitType="Stretch"/>
 	</background>
@@ -484,7 +486,7 @@ com.google.zxing.BarcodeFormat.QR_CODE, 1000, 1000))]]></imageExpression>
 				<textElement textAlignment="Center" verticalAlignment="Middle">
 					<font size="14" isBold="false"/>
 				</textElement>
-				<text><![CDATA[Date of Receipt]]></text>
+				<text><![CDATA[Requalification Limit]]></text>
 			</staticText>
 			<staticText>
 				<reportElement mode="Opaque" x="400" y="441" width="160" height="21" backcolor="#A7A8A3" uuid="1c21baed-6a3e-41ed-bbbf-56a0f3eefd50"/>
@@ -497,7 +499,7 @@ com.google.zxing.BarcodeFormat.QR_CODE, 1000, 1000))]]></imageExpression>
 				<textElement textAlignment="Center" verticalAlignment="Middle">
 					<font size="12" isBold="false" isItalic="false"/>
 				</textElement>
-				<text><![CDATA[Date of Receipt Completion]]></text>
+				<text><![CDATA[Requalifications Performed]]></text>
 			</staticText>
 			<staticText>
 				<reportElement mode="Opaque" x="0" y="441" width="170" height="21" backcolor="#A7A8A3" uuid="8a86ecbf-3e66-468c-86c1-b600b4a39259"/>
@@ -536,7 +538,7 @@ com.google.zxing.BarcodeFormat.QR_CODE, 1000, 1000))]]></imageExpression>
 				<textElement textAlignment="Center" verticalAlignment="Middle">
 					<font size="14" isBold="false"/>
 				</textElement>
-				<textFieldExpression><![CDATA[$F{dateOfReceipt}]]></textFieldExpression>
+				<textFieldExpression><![CDATA[$F{requalificationLimit}]]></textFieldExpression>
 			</textField>
 			<textField textAdjust="ScaleFont">
 				<reportElement isPrintRepeatedValues="false" x="400" y="462" width="160" height="22" uuid="1137d9cf-7907-4789-ad78-5e585ee40845"/>
@@ -549,7 +551,7 @@ com.google.zxing.BarcodeFormat.QR_CODE, 1000, 1000))]]></imageExpression>
 				<textElement textAlignment="Center" verticalAlignment="Middle">
 					<font size="14" isBold="false"/>
 				</textElement>
-				<textFieldExpression><![CDATA[$F{dateReceiverCompleted}]]></textFieldExpression>
+				<textFieldExpression><![CDATA[$F{requalificationPerformed}]]></textFieldExpression>
 			</textField>
 			<staticText>
 				<reportElement positionType="Float" mode="Opaque" x="170" y="484" width="230" height="20" backcolor="#A7A8A3" uuid="89a3b93e-b0b2-44fb-bd4f-529dfd6dbc8a"/>

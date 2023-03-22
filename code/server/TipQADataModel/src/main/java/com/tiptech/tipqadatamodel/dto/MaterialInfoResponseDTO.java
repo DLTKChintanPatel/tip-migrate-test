@@ -49,6 +49,8 @@ public class MaterialInfoResponseDTO {
     private BigDecimal commentMtsn;
     private Date dateReceiverCompleted;
     private String toolNum;
+    private BigDecimal requalificationLimit;
+    private BigDecimal requalificationPerformed;
 
     public MaterialInfoResponseDTO(Object[] rawQResult) {
         setDescription((String)rawQResult[1]);
@@ -73,5 +75,7 @@ public class MaterialInfoResponseDTO {
         this.setCommentMtsn((BigDecimal) rawQResult[20]);
         this.setDateReceiverCompleted((Date) rawQResult[21]);
         this.setToolNum((String) rawQResult[22]);
+        this.setRequalificationLimit((BigDecimal) rawQResult[23]);
+        this.setRequalificationPerformed((BigDecimal) rawQResult[24]);
     }
 }

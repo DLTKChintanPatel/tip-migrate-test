@@ -26,6 +26,10 @@ public class MaterialLabel {
     private String comments;
     private String dateReceiverCompleted;
 
+    private String requalificationLimit;
+
+    private String requalificationPerformed;
+
     public MaterialLabel() {
     }
 
@@ -226,5 +230,21 @@ public class MaterialLabel {
 
     public void setDateReceiverCompleted(String dateReceiverCompleted) {
         this.dateReceiverCompleted = dateReceiverCompleted;
+    }
+
+    public String getRequalificationLimit() {
+        return requalificationLimit;
+    }
+
+    public void setRequalificationLimit(String requalificationLimit) {
+        this.requalificationLimit = requalificationLimit;
+    }
+
+    public String getRequalificationPerformed() {
+        return requalificationPerformed;
+    }
+
+    public void setRequalificationPerformed(String requalificationPerformed) {
+        this.requalificationPerformed = requalificationPerformed;
     }
 }
