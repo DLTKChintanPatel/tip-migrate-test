@@ -51,8 +51,8 @@ export class LoggedInUsersList extends BaseComponentController implements OnInit
         super("loggedInUsersList", dataService, uiRouter, loggedInUsersDomain, tipSharedService);
         
         this.loggedInUsersListService = loggedInUsersListService;
-        this.gridInfo.gridContainer = GRID_CONTAINERS_GENERIC_NAMES.LOGGED_IN_USERS_GRID_CONTAINER; // todo: 've to change 
-        this.gridInfo.gridGenericName = GRID_CONTAINERS_GENERIC_NAMES.LOGGED_IN_USERS_GRID_GENERIC_NAME; // todo: 've to change
+        this.gridInfo.gridContainer = GRID_CONTAINERS_GENERIC_NAMES.LOGGED_IN_USERS_GRID_CONTAINER; 
+        this.gridInfo.gridGenericName = GRID_CONTAINERS_GENERIC_NAMES.LOGGED_IN_USERS_GRID_GENERIC_NAME; 
         
         this.domain = loggedInUsersDomain;
         this.dataService = dataService;
