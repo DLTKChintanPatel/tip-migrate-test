@@ -2,9 +2,11 @@ import { Injectable } from '@angular/core';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { Observable } from 'rxjs';
 import { map } from 'rxjs/operators';
-import { SupplierNameRequestDTO } from 'src/sm_client/app/common/dataservice/dto/supplierNameRequestDTO.model';
-import { SupplierNameResponseDTO } from 'src/sm_client/app/common/dataservice/dto/supplierNameResponseDTO.model';
 import { TipGridColumn } from '../../tipBasicComponents/grid/grid.types';
+import { SubtierSupplierAddDTO } from 'src/sm_client/app/common/dataservice/dto/subtierSupplierAddDTO.model';
+import { SubtierSupplierDeleteDTO } from 'src/sm_client/app/common/dataservice/dto/subtierSupplierDeleteDTO.model';
+import { SubtierSupplierListResponseDTO } from 'src/sm_client/app/common/dataservice/dto/subtierSupplierListResponseDTO.model';
+import { SupplierListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/supplierListRequestDTO.model';
 
 @Injectable({
     providedIn: 'root',
@@ -12,8 +14,16 @@ import { TipGridColumn } from '../../tipBasicComponents/grid/grid.types';
 export class SmAssociatedSubtiersService {
     constructor(public angularDataService: AngularDataService) {}
 
-    validateSupplier(params: SupplierNameRequestDTO): Observable<SupplierNameResponseDTO> {
-        return this.angularDataService.getSupplierName(params).pipe(map(response => response.body));
+    getSupplierSubtiersList(params: SupplierListRequestDTO): Observable<SubtierSupplierListResponseDTO> {
+        return this.angularDataService.getSupplierSubtiersList(params).pipe(map(response => response.body));
+    }
+
+    addSupplierSubtier(params: SubtierSupplierAddDTO): Observable<SubtierSupplierListResponseDTO> {
+        return this.angularDataService.addSupplierSubtier(params).pipe(map(response => response.body));
+    }
+
+    delSupplierSubtier(params: SubtierSupplierDeleteDTO): Observable<SubtierSupplierListResponseDTO> {
+        return this.angularDataService.delSupplierSubtier(params).pipe(map(response => response.body));
     }
 
     getListGridColumns(lang: Map<string, string>): TipGridColumn[] {

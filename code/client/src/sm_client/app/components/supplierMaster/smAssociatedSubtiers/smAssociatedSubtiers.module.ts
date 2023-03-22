@@ -13,8 +13,6 @@ import { smAssociatedSubtiersState } from "./smAssociatedSubtiers.state";
         CommonModule,
         FormsModule,
         GridModule,
-        DxTextBoxModule,
-        TipInfoDrilldownModule,
         UIRouterModule.forChild({
           states: [smAssociatedSubtiersState]
         }),

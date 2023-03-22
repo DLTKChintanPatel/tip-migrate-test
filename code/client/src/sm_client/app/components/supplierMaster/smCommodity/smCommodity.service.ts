@@ -37,12 +37,7 @@ export class SmCommodityService {
                 "dataField":    'whoModified',
                 "caption":      lang['REVISED_BY'],
                 "allowEditing": false,
-                // "cellTemplate": (container, options) => {
-                //     if (options.data.whoModified) {
-                //         container.append(`${options.data.whoModified} `);
-                //         container.append($compile(`<i class="glyphicon glyphicon-info-sign show-pointer" ng-click="vm.drilldownRevisedBy(${options.rowIndex})"></i>`)($scope));
-                //     }
-                // }
+                "cellTemplate": 'whoModifiedViewTemplate'
             },
             {
                 "alignment":    'center',

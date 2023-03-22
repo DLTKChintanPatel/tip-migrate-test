@@ -75,7 +75,7 @@ export class SmAssociatedDocumentsComponent extends SupplierMasterCommonControll
     @ViewChild(DmDocumentFindFormComponent) set dmDocumentFindFormInit(element: DmDocumentFindFormComponent) {
         this.dmDocumentFindForm.componentSetter(element);
     }
-    @ViewChild(TipInfoDrilldownComponent) set infoDrillDownComponentInit(element: TipInfoDrilldownComponent) {
+    @ViewChild(TipInfoDrilldownComponent) set infoDrillDownInit(element: TipInfoDrilldownComponent) {
         this.infoDrillDown.componentSetter(element);
     }
     @ViewChild(TipDownloadFileComponent) tipDownloadFileComponent: TipDownloadFileComponent;
@@ -104,7 +104,7 @@ export class SmAssociatedDocumentsComponent extends SupplierMasterCommonControll
         if (!this.domain.accessMap.tsAssocDox7) {
             // should never get here as this tab should have been hidden
             this.userCanEdit = false;
-            this.warningMessage = this.vari[0].NOT_AUTHORIZED;
+            this.warningMessage = this.getVariMessage('NOT_AUTHORIZED');
             this.uiRouter.stateService.go('error', { "data": this.warningMessage });
         } else if (this.domain.accessMap.tsAssocDox7 == "E" && this.domain.accessMap.qic == "E") {
             this.userCanEdit = true;

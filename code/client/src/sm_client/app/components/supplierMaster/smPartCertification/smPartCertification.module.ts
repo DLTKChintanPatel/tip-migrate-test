@@ -2,9 +2,9 @@ import { CommonModule } from "@angular/common";
 import { NgModule } from "@angular/core";
 import { FormsModule } from "@angular/forms";
 import { UIRouterModule } from "@uirouter/angular";
-import { DxTextBoxModule } from "devextreme-angular";
-import { TipInfoDrilldownModule } from "../../common/tipInfoDrilldown/tipInfoDrilldown.module";
+import { DxHtmlEditorModule } from "devextreme-angular";
 import { GridModule } from "../../tipBasicComponents/grid/grid.module";
+import { TipAttachmentBarModule } from "../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.module";
 import { SmPartCertificationComponent } from "./smPartCertification.component";
 import { smPartCertificationState } from "./smPartCertification.state";
 
@@ -13,8 +13,8 @@ import { smPartCertificationState } from "./smPartCertification.state";
         CommonModule,
         FormsModule,
         GridModule,
-        DxTextBoxModule,
-        TipInfoDrilldownModule,
+        DxHtmlEditorModule,
+        TipAttachmentBarModule,
         UIRouterModule.forChild({
           states: [smPartCertificationState]
         }),

@@ -7,14 +7,37 @@ import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService
 import { SupplierMasterService } from "../supplierMaster.svc";
 import { SupplierMasterDomainNew } from "../supplierMasterNew.domain";
 import { SmQualitativeAnalysisService } from "./smQualitativeAnalysis.service";
+import { GRID_CONTAINERS_GENERIC_NAMES } from '../../common/enums-angular';
+import { GridComponent } from '../../tipBasicComponents/grid/grid.component';
+import { TipGridConfig } from '../../tipBasicComponents/grid/grid.types';
+import { GridHelper } from '../../tipBasicComponents/grid/gridHelper.util';
+import { TipAttachmentBarComponent } from '../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
 
 @Component({
     selector: 'sm-qualitative-analysis',
-    template: ''
+    template: '',
     // templateUrl: './smQualitativeAnalysis.html'
 })
 export class SmQualitativeAnalysisComponent extends SupplierMasterCommonController implements OnInit, OnDestroy, AfterViewInit {
-
+    smQAGridContainer: GRID_CONTAINERS_GENERIC_NAMES;
+    smQAGenericName: GRID_CONTAINERS_GENERIC_NAMES;
+    smQAGridConfig: TipGridConfig<any>;
+    smQAGridHelper: GridHelper;
+    smQAGridData: any[];
+    smQAAuditGridContainer: GRID_CONTAINERS_GENERIC_NAMES;
+    smQAAuditGenericName: GRID_CONTAINERS_GENERIC_NAMES;
+    smQAAuditGridConfig: TipGridConfig<any>;
+    smQAAuditGridHelper: GridHelper;
+    smQAAuditGridData: any[];
+    smRowData: any;
+    stateName: any;
+    gridCanEdit: boolean;
+    userCanEdit: boolean;
+    isSmQualitativeViewOnly: boolean;
+    @ViewChild("commentAttachment") commentAttachment: TipAttachmentBarComponent;
+    @ViewChild('smQAGrid') smQAGrid: GridComponent;
+    @ViewChild('smQAAudittGrid') smQAAudit: GridComponent;
+    
     constructor(public smQualitativeAnalysisService: SmQualitativeAnalysisService, domain: SupplierMasterDomainNew,
         tipSharedService: TipSharedService, notificationService: NotificationService, supplierMasterService: SupplierMasterService) {
         super("smQualitativeAnalysis", domain, tipSharedService, notificationService, supplierMasterService);

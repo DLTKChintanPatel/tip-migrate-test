@@ -2541,6 +2541,7 @@ import { SrCustomDataSaveRequestDTO } from './dto/srCustomDataSaveRequestDTO.mod
 import { SiteDetailsRequestDTO } from './dto/siteDetailsRequestDTO.model';
 import { SiteDetailsResultDTO } from './dto/siteDetailsResultDTO.model';
 import { SiteDetailsListResultDTO } from './dto/siteDetailsListResultDTO.model';
+import { SubtierSupplierDeleteDTO } from './dto/subtierSupplierDeleteDTO.model';
 
 
 const HTTP = new WeakMap();
@@ -10964,6 +10965,10 @@ export class AngularDataService {
         return this.doPut<PartStatusMassUpdateResponseDTO>('sm/partStatusMassUpdate', params);
     }
 
+    getCapabilities(params: CodeRequestDTO) {
+        return this.doPut<CapabilityCodesListResponseDTO>('configuration/capability/list', params);
+    }
+
     getProcessCapabilities(params: BaseSupplierRequestDTO) {
         return this.doPut<SupplierProcessCapabilityListResponseDTO>('supplierMaster/supplierProcessCapability/list', params);
     }
@@ -10980,8 +10985,8 @@ export class AngularDataService {
         return this.doPut<SubtierSupplierListResponseDTO>('supplierMaster/addSubtierSupplier', params);
     }
 
-    getCapabilities(params: CodeRequestDTO) {
-        return this.doPut<CapabilityCodesListResponseDTO>('configuration/capability/list', params);
+    delSupplierSubtier(params: SubtierSupplierDeleteDTO) {
+        return this.doPut<SubtierSupplierListResponseDTO>('supplierMaster/delSubtierSupplier', params);
     }
 
    saveCustomElementDataForSr(params: SrCustomDataSaveRequestDTO) {

@@ -2,9 +2,8 @@ import { CommonModule } from "@angular/common";
 import { NgModule } from "@angular/core";
 import { FormsModule } from "@angular/forms";
 import { UIRouterModule } from "@uirouter/angular";
-import { DxTextBoxModule } from "devextreme-angular";
-import { TipInfoDrilldownModule } from "../../common/tipInfoDrilldown/tipInfoDrilldown.module";
 import { GridModule } from "../../tipBasicComponents/grid/grid.module";
+import { TipAttachmentBarModule } from "../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.module";
 import { SmQualitativeAnalysisComponent } from "./smQualitativeAnalysis.component";
 import { smQualitativeAnalysisState } from "./smQualitativeAnalysis.state";
 
@@ -13,8 +12,7 @@ import { smQualitativeAnalysisState } from "./smQualitativeAnalysis.state";
         CommonModule,
         FormsModule,
         GridModule,
-        DxTextBoxModule,
-        TipInfoDrilldownModule,
+        TipAttachmentBarModule,
         UIRouterModule.forChild({
           states: [smQualitativeAnalysisState]
         }),

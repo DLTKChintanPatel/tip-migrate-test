@@ -3,50 +3,46 @@
     <div id="SMListParentId" class="white-bk">
         <div class="row">
             <div class="col-sm-7" style="margin-bottom:5px;">
-                <button class="btn btn-default" ng-disabled="vm.consolidatedSecurityGroup.itarAllowFindProcessForm == 'F' || vm.isSmProcessViewOnly" ng-click="vm.openProcessCodeSelectGrid()">
+                <button class="btn btn-default" [disabled]="consolidatedSecurityGroup.itarAllowFindProcessForm == 'F' || isSmProcessViewOnly" (click)="openProcessCodeSelectGrid()">
                     <span class="glyphicon glyphicon-plus"></span>
                 </button>
-                <button class="btn btn-default" ng-disabled="vm.consolidatedSecurityGroup.itarAllowFindProcessForm == 'F' || vm.isSmProcessViewOnly" ng-click="vm.clickDeleteModal()">
+                <button class="btn btn-default" [disabled]="consolidatedSecurityGroup.itarAllowFindProcessForm == 'F' || isSmProcessViewOnly" (click)="clickDeleteModal()">
                     <span class="glyphicon glyphicon-minus"></span>
                 </button>
             </div>
         </div>
-        <tipgrid 
-            gridcontainer="vm.smProcessCapabilityGridContainer" 
-            gridconfig="vm.smProcessCapabilityGridConfig" 
-            results="vm.smProcessCapabilityGridData" 
-            gridcanedit="vm.gridCanEdit"
-            stategenericname= "vm.smProcessCapabilityGridGenericName"
-            selectedgridlayoutconfig= "vm.selectedGridLayoutConfig[vm.smProcessCapabilityGridContainer]" 
-            lang= "vm.vari[0]"
-            securitygroups= "vm.securityGroups"
-            savestate= "vm.saveGridConfigOkClick"
-            deletestate= "vm.onGridConfigDeleteClick"
-            pagescope= "vm">
-        </tipgrid>
+        <tip-grid-angular #smProcessCapabilityGrid
+            [gridContainer]="smProcessCapabilityGridContainer"
+            [gridConfig]="smProcessCapabilityGridConfig"
+            [stateGenericName]="smProcessCapabilityGenericName"
+            [gridHelper]="smProcessCapabilityGridHelper"
+            [results]="smProcessCapabilityGridData"
+            [lang]="vari[0]">
+        </tip-grid-angular>
         <div>
             <div class="row">
                 <div class="col-sm-12">
-                    {{vm.vari[0].COMMENTS}}
+                    {{vari[0].COMMENTS}}
                 </div>
             </div>
             <div class="row">
                 <div class="col-sm-12">
-                    <div id="commentContainer" dx-html-editor="vm.getEditorConfig()"></div>
-                    <attachmentbar class="dropdown" settings="vm.commentAttachSettings" save-parent="vm.saveCommentAttachments(attachmentGrp)" ng-disabled="vm.isSmProcessViewOnly"></attachmentbar>                    
+                    <dx-html-editor #commentEditor
+                        [(value)]="commentText" 
+                        [readOnly]="isSmProcessViewOnly">
+                    </dx-html-editor>
+                    <tip-attachment-bar #commentAttachment
+                        [vari]="vari"
+                        [(settings)]="commentAttachSettings"
+                        (saveAttachmentGrp)="commentAttachmentSaveEvent($event)"
+                        [disabled]="isSmProcessViewOnly">
+                    </tip-attachment-bar>               
                 </div>
             </div>
         </div>
-        <div class="fixed-footer-button">
-            <!-- <div class="div-display-inline">
-                <button class="btn btn-primary btn-md" type="button" name="button" ng-click="vm.saveProcessCapability()"  ng-hide="!vm.gridCanEdit" ng-attr-title="{{vm.vari[0].SAVE}}">{{vm.vari[0].SAVE}}</button>
-            </div>
-            <div class="div-display-inline">
-                <button class="btn btn-primary btn-md" type="button" name="button" ng-mousedown="vm.cancelProcessCapability()"  ng-hide="!vm.gridCanEdit" ng-attr-title="{{vm.vari[0].CANCEL}}">{{vm.vari[0].CANCEL}}</button>
-            </div> -->
-        </div>
     </div>
 </div> 
+
 <!-- Insert single process code -->
 <div class="modal" id="InsertProcessCode" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
     <div class="modal-dialog" role="document" style="margin-top: 160px;">
@@ -54,66 +50,63 @@
             <div class="modal-body">
                 <div class="row">
                     <div class="col-sm-4">
-                        <label ng-attr-title="{{vm.vari[0].PROCESS_CODE}}" class="wrap-lablel" style="width:25px">{{vm.vari[0].PROCESS_CODE}}</label>
+                        <label attr.title="{{vari[0].PROCESS_CODE}}" class="wrap-lablel" style="width:25px">{{vari[0].PROCESS_CODE}}</label>
                     </div>
                     <div class="col-sm-8">
-                        <input type="text" ng-model="vm.newProcessCode" name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].PROCESS_CODE, 'Process_Code', 'af590f81161edbc39bc07848a7dbee93a53384a5c473dc75cd6bdcd345b9769d:0')" />
+                        <input type="text" [(ngModel)]="newProcessCode" name="none" autocomplete="off" (focus)="helpModalListener(vari[0].PROCESS_CODE, 'Process_Code', 'af590f81161edbc39bc07848a7dbee93a53384a5c473dc75cd6bdcd345b9769d:0')" />
                     </div>
                 </div>
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn-sm" data-dismiss="modal">{{vm.vari[0].CANCEL}}</button>
-                <button type="button" class="btn-sm btn-primary" data-dismiss="modal" ng-click="vm.insertSingleProcessCode()">{{vm.vari[0].INSERT}}</button>
+                <button type="button" class="btn-sm" data-dismiss="modal">{{vari[0].CANCEL}}</button>
+                <button type="button" class="btn-sm btn-primary" data-dismiss="modal" (click)="insertSingleProcessCode()">{{vari[0].INSERT}}</button>
             </div>
         </div>
     </div>
 </div>
+
 <!-- Process code select model -->
 <div class="modal" id="ProcessCodesSelect" tabindex="-1" role="dialog" data-backdrop="static">
     <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">
         <div class="modal-content">
             <div class="modal-header">
-                <h5 class="modal-title text-center">{{vm.vari[0].SELECT_PROCESS_CODES}}</h5>
+                <h5 class="modal-title text-center">{{vari[0].SELECT_PROCESS_CODES}}</h5>
             </div>
             <div class="modal-body">
                 <div class="row">
                     <div class="col-sm-12">
                         <div class="row">
                             <div class="col-sm-12">
-                                <tipgrid 
-                                    gridcontainer="vm.processCodesSelectGridContainer" 
-                                    gridconfig="vm.processCodesSelectGridConfig" 
-                                    results="vm.processCodes"
-                                    stategenericname= "vm.processCodesSelectGridGenericName"
-                                    selectedgridlayoutconfig= "vm.selectedGridLayoutConfig[vm.processCodesSelectGridContainer]" 
-                                    lang= "vm.vari[0]"
-                                    securitygroups= "vm.securityGroups"
-                                    savestate= "vm.saveGridConfigOkClick"
-                                    deletestate= "vm.onGridConfigDeleteClick"
-                                    pagescope= "vm">
-                                </tipgrid>
+                                <tip-grid-angular #processCodesSelectGrid
+                                    [gridContainer]="processCodesSelectGridContainer"
+                                    [gridConfig]="processCodesSelectGridConfig"
+                                    [stateGenericName]="processCodesSelectGenericName"
+                                    [gridHelper]="processCodesSelectGridHelper"
+                                    [results]="processCodesSelectGridData"
+                                    [lang]="vari[0]">
+                                </tip-grid-angular>
                             </div>
                         </div>
                     </div>
                 </div>
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn-sm" data-dismiss="modal">{{vm.vari[0].CANCEL}}</button>
-                <button type="button" class="btn-sm btn-primary" data-dismiss="modal" ng-click="vm.insertProcessCodes()">{{vm.vari[0].INSERT}}</button>
+                <button type="button" class="btn-sm" data-dismiss="modal">{{vari[0].CANCEL}}</button>
+                <button type="button" class="btn-sm btn-primary" data-dismiss="modal" (click)="insertProcessCodes()">{{vari[0].INSERT}}</button>
             </div>
         </div>
     </div>
 </div> 
 <!-- General warning model -->
-<div class="modal" id="warningMess" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+<!-- <div class="modal" id="warningMess" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
     <div class="modal-dialog" role="document" style="margin-top: 160px;">
         <div class="modal-content">
             <div class="modal-body" style="white-space:pre-line;">
-                {{vm.warningMessage}}
+                {{warningMessage}}
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-primary" data-dismiss="modal" ng-attr-title="{{vm.vari[0].OK }}" ng-click="vm.clickedOk()"><div class="fixed-length" style="width: 30px;">{{vm.vari[0].OK }}</div></button>
+                <button type="button" class="btn btn-primary" data-dismiss="modal" attr.title="{{vari[0].OK }}" (click)="clickedOk()"><div class="fixed-length" style="width: 30px;">{{vari[0].OK }}</div></button>
             </div>
         </div>
     </div>
-</div>
+</div> -->

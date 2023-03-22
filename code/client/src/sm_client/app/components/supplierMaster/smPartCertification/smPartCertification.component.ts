@@ -7,14 +7,39 @@ import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService
 import { SupplierMasterService } from "../supplierMaster.svc";
 import { SupplierMasterDomainNew } from "../supplierMasterNew.domain";
 import { SmPartCertificationService } from "./smPartCertification.service";
+import { DxHtmlEditorComponent } from 'devextreme-angular';
+import { GRID_CONTAINERS_GENERIC_NAMES } from '../../common/enums-angular';
+import { GridComponent } from '../../tipBasicComponents/grid/grid.component';
+import { TipGridConfig } from '../../tipBasicComponents/grid/grid.types';
+import { GridHelper } from '../../tipBasicComponents/grid/gridHelper.util';
+import { TipAttachmentBarComponent } from '../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
 
 @Component({
     selector: 'sm-part-certification',
-    template: ''
+    template: '',
     // templateUrl: './smPartCertification.html'
 })
 export class SmPartCertificationComponent extends SupplierMasterCommonController implements OnInit, OnDestroy, AfterViewInit {
-
+    smPartCertificationGridContainer: GRID_CONTAINERS_GENERIC_NAMES;
+    smPartCertificationGenericName: GRID_CONTAINERS_GENERIC_NAMES;
+    smPartCertificationGridConfig: TipGridConfig<any>;
+    smPartCertificationGridHelper: GridHelper;
+    smPartCertificationGridData: any[];
+    partListGridContainer: GRID_CONTAINERS_GENERIC_NAMES;
+    partListGenericName: GRID_CONTAINERS_GENERIC_NAMES;
+    partListGridConfig: TipGridConfig<any>;
+    partListGridHelper: GridHelper;
+    partListGridData: any[];
+    smRowData: any;
+    stateName: any;
+    gridCanEdit: boolean;
+    userCanEdit: boolean;
+    isSmPartCertiViewOnly: boolean;
+    @ViewChild("commentAttachment") commentAttachment: TipAttachmentBarComponent;
+    @ViewChild("commentEditor") commentEditor: DxHtmlEditorComponent;
+    @ViewChild('smPartCertificationGrid') smPartCertificationGrid: GridComponent;
+    @ViewChild('partListtGrid') partList: GridComponent;
+    
     constructor(public smPartCertificationService: SmPartCertificationService, domain: SupplierMasterDomainNew,
         tipSharedService: TipSharedService, notificationService: NotificationService, supplierMasterService: SupplierMasterService) {
         super("smPartCertification", domain, tipSharedService, notificationService, supplierMasterService);

@@ -73,12 +73,7 @@ export class SmPartStatusService {
                 "caption":      lang['REVISED_BY'],
                 "allowEditing": false,
                 "cssClass":     'readonly',
-                // "cellTemplate": (container, options) => {
-                //     if (options.data.whoModified) {
-                //         container.append(`${options.data.whoModified} `);
-                //         container.append($compile(`<i class="glyphicon glyphicon-info-sign show-pointer" ng-click="vm.drilldownRevisedBy(${options.rowIndex})"></i>`)($scope));
-                //     }
-                // }
+                "cellTemplate": 'whoModifiedViewTemplate'
             },
             {
                 "alignment":    'center',

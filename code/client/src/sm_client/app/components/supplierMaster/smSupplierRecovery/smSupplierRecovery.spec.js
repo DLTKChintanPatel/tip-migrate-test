@@ -1,3 +1,4 @@
+// Delete file
 // Have to import angular first before angular-mocks
 // https://github.com/Workiva/karma-jspm/issues/23
 'use strict';
