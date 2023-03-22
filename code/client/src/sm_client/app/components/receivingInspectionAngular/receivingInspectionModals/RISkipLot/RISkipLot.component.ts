@@ -398,12 +398,12 @@ export class RISkipLot extends ReceivingInspectionCommonController implements On
         this.saveRITransactList(false).then((res: RITransactListRequestDTO) => {
             this.domain.modifiedRiIdentRec.transactList = res.transactList;
             this.domain.modifiedRiIdentRec.riRecord.isLotControlled = (data.length) ? 'T' : 'F';
-            // angular.element('#riTraceabilityModal').modal('hide');
+            this.riTraceability.unloadComponent();
         }).catch(err => {
             if (err == this.enums.MESSAGE_DIALOG_BOX.NO) {
-                // angular.element('#riTraceabilityModal').modal('hide');
+                this.riTraceability.unloadComponent();
             } else if (err == this.enums.MESSAGE_DIALOG_BOX.OK) {
-                // angular.element('#riTraceabilityModal').modal('hide');
+                this.riTraceability.unloadComponent();
             }
         });
     }

@@ -7,7 +7,7 @@ import { RiNcHistory } from "./RiNcHistory.component";
   imports: [
     CommonModule,
     FormsModule,
-    GridModule
+    GridModule,
 ],
   declarations: [RiNcHistory],
   entryComponents: [],
