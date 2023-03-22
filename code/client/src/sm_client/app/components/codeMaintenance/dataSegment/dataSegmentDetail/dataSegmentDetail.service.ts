@@ -6,8 +6,7 @@ import { AngularDataService } from '../../../../common/dataservice/angularDataSe
 @Injectable({
     providedIn: 'root',
 })
-  
-export class DataSegmentFormViewService {
+export class DataSegmentDetailService {
     angularDataService: AngularDataService;
 
     constructor(angularDataService: AngularDataService) {

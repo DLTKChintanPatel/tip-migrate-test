@@ -2306,6 +2306,11 @@ import { PurchasingDetailUpdateRequestDTO } from './dto/purchasingDetailUpdateRe
 import { PurchasingDetailAuditTrailResponseDTO } from './dto/purchasingDetailAuditTrailResponseDTO.model';
 import { InspectionPlanRequestDTO } from './dto/inspectionPlanRequestDTO.model';
 import { InspectionPlanResponseDTO } from './dto/inspectionPlanResponseDTO.model';
+import { CustomElementCreateResponseDTO } from './dto/customElementCreateResponseDTO.model';
+import { CustomElementDeleteReactivateRequestDTO } from './dto/customElementDeleteReactivateRequestDTO.model';
+import { CustomElementDeleteReactivateResponseDTO } from './dto/customElementDeleteReactivateResponseDTO.model';
+import { CustomElementGetByPkDTO } from './dto/customElementGetByPkDTO.model';
+import { CustomElementResponseDTO } from './dto/customElementResponseDTO.model';
 
 
 const HTTP = new WeakMap();
@@ -3653,6 +3658,19 @@ export class AngularDataService {
     findCustomElement(params: FindCustomElementsRequestDTO) {
         return this.doPut<FindCustomElementsResponseDTO>('dataCapture/findElements', params).pipe(map(response => response.body));
 
+    }
+
+    getCustomElementByPk(params: CustomElementGetByPkDTO) {
+        return this.doPut<CustomElementResponseDTO>('dataCapture/getElementByPk', params);
+    }
+    createOrUpdateCustomElement(params: CustomElementCreateRequestDTO) {
+        return this.doPut<CustomElementCreateResponseDTO>('dataCapture/createOrUpdateCustomElement', params);
+    }
+    deleteCustomElement(params: CustomElementDeleteReactivateRequestDTO) {
+        return this.doPut<CustomElementDeleteReactivateResponseDTO>('dataCapture/deleteCustomElement', params);
+    }
+    reactivateCustomElement(params: CustomElementDeleteReactivateRequestDTO) {
+        return this.doPut<CustomElementDeleteReactivateResponseDTO>('dataCapture/reactivateCustomElement', params);
     }
 
     getInspectionSkillLevelList(params: FindFormInspectionSkillLevelRequestDTO) {

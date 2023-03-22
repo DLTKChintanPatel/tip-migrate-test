@@ -3,7 +3,7 @@ import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import DataService from '../../../../common/dataservice/dataService';
 import { UIRouter } from '@uirouter/angular';
-import { DataSegmentFormViewService } from './dataSegmentFormView.service';
+import { DataSegmentDetailService } from './dataSegmentDetail.service';
 import { DataSegmentDomain } from '../dataSegment.domain';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import { GenericCodeMaintenanceFormViewComponent } from '../../genericCodeMaintenance/genericCodeMaintenanceFormView/genericCodeMaintenanceFormView.component';
@@ -14,11 +14,11 @@ import { objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
 import { MESSAGE_DIALOG_BOX } from '../../../common/enums-angular';
 
 @Component({
-    selector: 'data-segment-form-view',
-    templateUrl: './dataSegmentFormView.html'
+    selector: 'data-segment-detail',
+    templateUrl: './dataSegmentDetail.html'
 })
-export class DataSegmentFormView extends BaseComponentController implements OnInit, OnDestroy {
-    dataSegmentFormViewService: DataSegmentFormViewService;
+export class DataSegmentDetail extends BaseComponentController implements OnInit, OnDestroy {
+    dataSegmentDetailService: DataSegmentDetailService;
     dataService: DataService;
     domain: DataSegmentDomain;
     messageDialogBoxService: MessageDialogBoxService;
@@ -30,11 +30,11 @@ export class DataSegmentFormView extends BaseComponentController implements OnIn
 
     @ViewChild(GenericCodeMaintenanceFormViewComponent) codeMaintenanceFormViewComponent: GenericCodeMaintenanceFormViewComponent;
 
-    constructor(dataSegmentFormViewService: DataSegmentFormViewService,
+    constructor(dataSegmentDetailService: DataSegmentDetailService,
             dataSegmentDomain: DataSegmentDomain, tipSharedService: TipSharedService) {
-        super("dataSegmentFormView", tipSharedService.dataService, tipSharedService.uiRouter, dataSegmentDomain, tipSharedService);
+        super("dataSegmentDetail", tipSharedService.dataService, tipSharedService.uiRouter, dataSegmentDomain, tipSharedService);
 
-        this.dataSegmentFormViewService = dataSegmentFormViewService;
+        this.dataSegmentDetailService = dataSegmentDetailService;
         this.domain = dataSegmentDomain;
         this.dataService = tipSharedService.dataService;
         this.messageDialogBoxService = tipSharedService.messageDialogBoxService;

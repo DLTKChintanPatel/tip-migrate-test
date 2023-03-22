@@ -1,8 +1,8 @@
 import { FormsModule } from '@angular/forms';
 import { NgModule } from "@angular/core";
 import { UIRouterModule } from "@uirouter/angular";
-import { dataSegmentFormViewState } from './dataSegmentFormView.state';
-import { DataSegmentFormView } from './dataSegmentFormView.component';
+import { dataSegmentDetailState } from './dataSegmentDetail.state';
+import { DataSegmentDetail } from './dataSegmentDetail.component';
 import { TipAttributeDirectivesModule } from '../../../../common/tipAttributeDirectives/tipAttributeDirectives.module';
 import { GenericCodeMaintenanceFormViewModule } from "../../genericCodeMaintenance/genericCodeMaintenanceFormView/genericCodeMaintenanceFormView.module";
 
@@ -13,12 +13,12 @@ import { GenericCodeMaintenanceFormViewModule } from "../../genericCodeMaintenan
     GenericCodeMaintenanceFormViewModule,
     UIRouterModule.forChild({
       states: [
-        dataSegmentFormViewState
+        dataSegmentDetailState
       ]
     }),
   ],
-  declarations: [DataSegmentFormView]
+  declarations: [DataSegmentDetail]
 })
-class DataSegmentFormViewModule { }
+class DataSegmentDetailModule { }
 
-export { DataSegmentFormViewModule };
+export { DataSegmentDetailModule };
