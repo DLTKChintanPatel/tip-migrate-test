@@ -3,14 +3,6 @@ import {Injectable} from "@angular/core";
 import {AngularDataService} from "../../../../common/dataservice/angularDataService.service";
 import {map} from "rxjs/operators";
 import {TipGridColumn, TipGridDropdownDTO} from "../../../tipBasicComponents/grid/grid.types";
-import {ItemMasterRequestDTO} from "../../../../common/dataservice/dto/itemMasterRequestDTO.model";
-import {
-    CustomerMasterSavePartNumberRelRequestDTO
-} from "../../../../common/dataservice/dto/customerMasterSavePartNumberRelRequestDTO.model";
-import {
-    CustomerMasterDeletePartNumberRelRequestDTO
-} from "../../../../common/dataservice/dto/customerMasterDeletePartNumberRelRequestDTO.model";
-import {SerialNumberRangeRequestDTO} from "../../../../common/dataservice/dto/serialNumberRangeRequestDTO.model";
 import {
     GetPnToOpeationRelListRequestDTO
 } from "../../../../common/dataservice/dto/getPnToOpeationRelListRequestDTO.model";
