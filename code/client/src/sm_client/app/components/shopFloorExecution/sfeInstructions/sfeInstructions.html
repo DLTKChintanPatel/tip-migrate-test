@@ -122,7 +122,7 @@
                     [vari]="vari"
                     [(settings)]="instructionAttachSettings"
                 ></tip-attachment-bar>
-                <div *ngFor="item of instructionImage">
+                <div *ngFor="let item of instructionImage">
                     <!--Should we send vari or vari[0]-->
                     <tip-zoom-zoom-image [lang]="vari[0]" [fieldName]="item.critAttachPk" [visibleImage]="item.attachment"></tip-zoom-zoom-image>
                 </div>

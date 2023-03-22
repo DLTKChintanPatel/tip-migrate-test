@@ -33,7 +33,7 @@ import { hideModal, openTabFunction, showModal } from "../../utils/htmlComponent
 import { MessageDialogBoxAngularService } from "../messageDialogBoxAngular/messageDialogBoxAngular.service";
 import { dateToFrmtDate, frmtDateToDate } from "../../utils/dateUtils";
 import { UpdateWorkOrderOperationStepsRequestDTO } from "../../common/dataservice/dto/updateWorkOrderOperationStepsRequestDTO.model";
-import { TipQaUiElementId } from "../tipBasicComponents/tip-qa-ui/tip-qa-ui.types";
+import { TipQaDropDownSelectOptions, TipQaUiElementId } from "../tipBasicComponents/tip-qa-ui/tip-qa-ui.types";
 import { GetMaterialAllocationListRequestDTO } from "../../common/dataservice/dto/getMaterialAllocationListRequestDTO.model";
 import { findDataGridByContainerName, GridComponent } from "../tipBasicComponents/grid/grid.component";
 import { MaterialAllocationDTO } from "../../common/dataservice/dto/materialAllocationDTO.model";
@@ -1226,7 +1226,6 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
         this.setStatusTimeLapseWarningBatchSelectList(this.timeLapseWarningResponseData.timeLapseEventsData[0].timeLapseOperationDataList, this.domain.timeLapseBatchSelectGridData);
         if (firstData.gridRows && firstData.gridRows.length > 0) {
             this.setTimeLapseAttributeValuesToGridRows(firstData.gridRows, this.timeLapseWarningResponseData.timeLapseEventsData[0].attribute);
-            // TODO Migration need to get back to this
             if (dateTimeRow.completionDate) {
                 var elapsedTime = this.getTimeLapseDuration(this.timeLapseWarningData.currentTime, dateTimeRow.completionDate);
                 var maxDurationRow = firstData.gridRows.find(x => x.maxDuration);
@@ -1381,6 +1380,9 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
                 e.rowElement.classList.add('tip-light-gray-background');
             }
         };
+        
+        this.domain.timeLapseSerializedBatchSelectGridHelper = new GridHelper(this.tipSharedService.dataService, this.domain.timeLapseSerializedBatchSelectGridContainer, 
+            this.domain.timeLapseSerializedBatchSelectGenericName, this.domain.timeLapseSerializedBatchSelectDataGrid.getGridInstance());
         gridConfig.stateStoring = this.domain.timeLapseSerializedBatchSelectGridHelper.initGridStateStoring();
         gridConfig.toolbar = this.domain.timeLapseSerializedBatchSelectGridHelper.getToolBarConfig(gridConfig.columns);
 
@@ -2394,15 +2396,7 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
         let failedOpCodeList = this.getIncompleteOperationsList(groupManagementInfo, completeAll);
         if (failedOpCodeList && failedOpCodeList.length > 0) {
             this.domain.warningMessage = this.vari[0].WARN_COMPLETE_PRIOR_OPERATION_SIMPLE;
-            // TODO Migration need to incorporate TipSfeIncompleteOperationComponent
-            // this.getOpCodeFailiedDataGridConfig("incompOpGridContainer");
-            // $("#incompOpGridContainer").dxDataGrid({
-            //     "dataSource": {
-            //         "store": {
-            //             "data": failedOpCodeList
-            //         }
-            //     }
-            // });
+            this.domain.sfeIncompleteOpGridData = failedOpCodeList;
             if (!objectIsEmpty(groupManagementInfo)) {
                 this.checkForGroupCompletionDeferResolve(groupManagementInfo, GROUP_MANAGEMENT_VALIDATION.FAILED, this.warningMessage, true);
             } else {
@@ -4851,15 +4845,7 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
             }
             if (preventIfPriorIncomplete == "T" && clockOnValidationResponseData.failedOpList.length > 0) {
                 this.domain.warningMessage = this.vari[0].WARN_PREVENT_PRIOR_SERIALIZED_SIMPLE;
-                // TODO Migration need to get back to this and check how this grid works
-                // this.getOpCodeFailiedDataGridConfig("incompOpGridContainer");
-                // $("#incompOpGridContainer").dxDataGrid({
-                //     "dataSource": {
-                //         "store": {
-                //             "data": clockOnValidationResponseData.failedOpList
-                //         }
-                //     }
-                // });
+                this.domain.sfeIncompleteOpGridData = clockOnValidationResponseData.failedOpList;
                 if (!objectIsEmpty(groupManagementInfo)) {
                     this.checkForGroupCompletionDeferResolve(groupManagementInfo, GROUP_MANAGEMENT_VALIDATION.FAILED, this.domain.warningMessage, true);
                 } else {
@@ -8051,7 +8037,6 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
                 });
     
                 //add dynamic column from current piece capture view
-                // TODO Migration need to check how to put dropDownListItems, displaySelectBox, headerCellTemplate
                 let customDataCaptureView: SfeTipQaUiElement[] = this.pieceLevelDataCaptureView;
                 for (let i: number = 0; i < customDataCaptureView.length; i++) {
                     if (customDataCaptureView[i].dataCaptureLevel == 'P') {
@@ -8060,15 +8045,6 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
                             "dataField":          (customDataCaptureView[i].elementId).toString(),
                             "caption":            customDataCaptureView[i].label,
                             "dataType":           this.getColumnDataTypeByElement(customDataCaptureView[i].elementType) as DataType,
-                            // "dropDownListItems":  customDataCaptureView[i].elementType == 'dropdown' ? customDataCaptureView[i].dropdownselection : null,
-                            // "displaySelectBox":   customDataCaptureView[i].elementType == 'dropdown' ? true : false,
-                            // "headerCellTemplate": (columnHeader) => {
-                            //     if (!customDataCaptureView[i].isRequired) {
-                            //         columnHeader.append(customDataCaptureView[i].label);
-                            //     } else {
-                            //         columnHeader.append(`${customDataCaptureView[i].label}<span class="red-color">*</div>`);
-                            //     }
-                            // },
                             "calculateCellValue": function (data) {
                                 let cellField = (customDataCaptureView[i].elementId).toString();
                                 if (self.getColumnDataTypeByElement(customDataCaptureView[i].elementType) == "boolean") {
@@ -8077,6 +8053,19 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
                                 return  data[cellField];
                             }
                         };
+                        if (customDataCaptureView[i].elementType == 'dropdown') {
+                            column.lookup = {
+                                "dataSource": function () {
+                                    let dropDownOptions = {
+                                        "store": customDataCaptureView[i].dropdownselection as TipQaDropDownSelectOptions[]
+                                    };
+                                    return dropDownOptions;
+                                },
+                            }
+                        }
+                        if (customDataCaptureView[i].isRequired) {
+                            column.cssClass = "required";
+                        }
                         e.component.addColumn(column as Column);
                     }
                 }
@@ -8097,28 +8086,6 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
                     e.component.selectRows(this.currentSelectedPieceRecord, false);
                 }
             }
-        };
-    
-        let superCustomizeColumns = gridConfig.customizeColumns;
-        gridConfig['customizeColumns'] = (columns, refreshColumnOnly) => {
-            superCustomizeColumns(columns);
-            if (refreshColumnOnly) {
-                return;
-            }
-            // TODO Migration need to check how to put dropDownListItems, displaySelectBox, headerCellTemplate
-            // $.each(columns, function (index, col) {
-            //     if (col.displaySelectBox == true) {
-            //         let dropDownListItems = col.dropDownListItems;
-            //         col.lookup = {
-            //             "dataSource": function() {
-            //                 var dropDownOptions = {
-            //                     "store": dropDownListItems
-            //                 };
-            //                 return dropDownOptions;
-            //             },
-            //         };
-            //     }
-            // });
         };
         gridConfig['onRowUpdated'] = (e) => {
             this.customeElementDataUpdated();
@@ -8373,7 +8340,6 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
         }
     }
 
- // TODO Migration
     showSideBar(): void {
         $('body').addClass("page-sidebar-closed");
         $('#sideBarMenu').addClass("page-sidebar-menu-closed");

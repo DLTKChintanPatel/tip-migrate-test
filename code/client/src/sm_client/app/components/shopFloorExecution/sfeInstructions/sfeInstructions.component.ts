@@ -6,7 +6,6 @@ import { ShopFloorExecutionCommonController } from "../shopFloorExecutionCommon.
 import { SfeInstructionsService } from "./sfeInstructions.service";
 import lodash from 'lodash';
 import { TipAttachmentBarComponent, TipAttachmentSettings } from "../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
-import { SFEInstructionDTO } from "src/sm_client/app/common/dataservice/dto/sFEInstructionDTO.model";
 import { GRID_CONTAINERS_GENERIC_NAMES, MESSAGE_DIALOG_BOX } from "../../common/enums-angular";
 import { TipGridConfig } from "../../tipBasicComponents/grid/grid.types";
 import $log from 'hlog';

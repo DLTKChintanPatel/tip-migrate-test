@@ -31,6 +31,8 @@ import { SfeNonconformanceModule } from "./sfeNonconformance/sfeNonconformance.m
 import { SfeTestInspectModule } from "./sfeTestInspect/sfeTestInspect.module";
 import { TipQaUiModule } from "../tipBasicComponents/tip-qa-ui/tip-qa-ui.module";
 import { SfeInstructionsModule } from "./sfeInstructions/sfeInstructions.module";
+import { TipSfeIncompleteOperationModule } from "../common/tipSfeIncompleteOperation/tipSfeIncompleteOperation.module";
+import { SfeOrderStatusModule } from "./sfeOrderStatus/sfeOrderStatus.module";
 
 @NgModule({
     imports: [
@@ -63,6 +65,8 @@ import { SfeInstructionsModule } from "./sfeInstructions/sfeInstructions.module"
         SfeTestInspectModule,
         TipQaUiModule,
         SfeInstructionsModule,
+        TipSfeIncompleteOperationModule,
+        SfeOrderStatusModule,
         UIRouterModule.forChild({
             states: [
                 shopFloorExecutionState

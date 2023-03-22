@@ -266,22 +266,10 @@
             </div>            
         </div>
     </div>
-        <!-- <div class="example-6 white-bk">
-            <div id="oprationGridView1" class="split split-vertical">
-                pane1
-            </div>
-            <div id="oprationGridView" class="split split-horizontal">
-                pane2
-            </div>
-        </div> -->
-    </div>
-    <!--TODO: Migration: Add splitter related code-->
    
     <div style="height: 700px; width: 100%">
         <as-split direction="horizontal" (dragEnd)="afterSplitterDrag()">
             <as-split-area minSize="10" [visible]="domain.firstPaneVisible" [order]="0">
-        <!-- <tip-splitter orientation="horizontal" pagescope="vm" id="ShopFloorSplitter" after-drag="afterSplitterDrag()">
-            <tip-pane min-size="10">-->
                 <div id="operationQuickView"><!--</div> style="height:100%;z-index: 1;overflow-x: hidden;"> -->
                     <div class="col-sm-12" style="padding-right: 0px; padding-left: 0px">
                         <tip-grid-angular #sfeOperationQuickGrid
@@ -295,13 +283,9 @@
                     </div>
                 </div>
             </as-split-area>
-            <!-- </tip-pane>
-            <tip-pane min-size="10"> -->
             <as-split-area minSize="10" [visible]="domain.secondPaneVisible" [order]="2">
                 <ui-view></ui-view>
             </as-split-area>
-            <!-- </tip-pane>
-        </tip-splitter> -->
         </as-split>
     </div>
     <!-- Warning Modal -->
@@ -1477,7 +1461,9 @@
                     <div class="row">
                         <div class="col-sm-12">
                             <!--This grid previously did not have any othe configuration, for consistency we kept it as it is while migrating-->
-                            <tip-grid-angular #incompOpGridContainer></tip-grid-angular>
+                            <tip-sfe-incomplete-operation [lang]="vari[0]" gridId="incompOpGridContainer" 
+                                [gridData]="domain.sfeIncompleteOpGridData">
+                            </tip-sfe-incomplete-operation>
                         </div>
                     </div>
                 </div>
@@ -2537,10 +2523,9 @@
                                     <label >{{vari[0].TRANSACTION_TYPE}}</label>
                                 </div>
                                 <div class="col-sm-8">
-                                    <!--TODO: Migration: order by-->
-                                    <!-- <select [(ngModel)]="lowerLevelTransactionType" ng-options="allocationStatus.allocStatus as (allocationStatus.allocStatus | uppercase) for allocationStatus in lowerLevelTransactionTypeList | orderBy: 'allocStatus'"     
-                                            (ngModelChange)="transactionTypeDropDownChange()" class="form-control" (focus)="helpModalListener(vari[0].TRANSACTION_TYPE, 'Transaction_Type', '5e5b04a1eaaffc2c855736dbbc6700231bc45581ccf348ad76548cc817bfe751:35')">
-                                    </select> -->
+                                    <select [(ngModel)]="lowerLevelTransactionType">
+                                        <option *ngFor="let allocationStatus of getOrderedLowerLevelTransactionTypeList()" [value]="allocationStatus.allocStatus" style="text-transform:uppercase">{{allocationStatus.allocStatus}}</option>
+                                    </select>
                                 </div>
                             </div>
                         </div>
@@ -3769,14 +3754,12 @@
         (onEditReceiverNumber)="editReceiverNumber()">
     </tip-ri-trace-select>  <!-- Note: no formLoaded because this has to be able to be opened from within Traceable Configuration-->
 
-    <!--TODO: Migration: need to figure out the onReassign function and replace-->
     <tip-reassignee-find-form *ngIf="domain.reassignFindFormComponent.componentLoaded" [lang]="vari[0]"
     [fromModuleScreen]="domain.reassignFindFormSettings.fromModule"
     [approvalOnly]="domain.reassignFindFormSettings.approvalOnly"
     [supplierRestObj]="domain.reassignFindFormSettings.supplierRestObj"
     [parentType]="domain.reassignFindFormSettings.parentType"
     [showCCLoginFld]="domain.reassignFindFormSettings.showCCLoginFld"
-    (onReassign)="domain.reassignNc($event)"
     [parentScope]="domain.reassignFindFormSettings.thisContext"></tip-reassignee-find-form>
 
     <ng-template #inventoryItemNumberViewTemplate let-options="options">
@@ -3801,3 +3784,4 @@
     <tip-download-file [vari]="vari"></tip-download-file>
     <tip-sfe-clock [lang]="vari[0]" (refreshMultiClockState)="refreshMultiClockState()" 
         (startOperationIfNotStarted)="startOperationIfNotStarted()"></tip-sfe-clock>
+    <tip-sfe-incomplete-operation [lang]="vari[0]" gridId="incompOpGridContainer" [gridData]="domain.sfeIncompleteOpGridData"></tip-sfe-incomplete-operation>

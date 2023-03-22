@@ -10,12 +10,14 @@ import { TipQaUiModule } from "../../tipBasicComponents/tip-qa-ui/tip-qa-ui.modu
 import { TipAttributeDirectivesModule } from "src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module";
 import { DxHtmlEditorModule } from "devextreme-angular";
 import { TipZoomZoomImageModule } from "../../common/tipZoomZoomImage/tipZoomZoomImage.module";
+import { BrowserModule } from "@angular/platform-browser";
 
 @NgModule({
   imports: [
       CommonModule,
       GridModule,
       FormsModule,
+      BrowserModule,
       TipAttachmentBarModule,
       TipQaUiModule,
       TipAttributeDirectivesModule,

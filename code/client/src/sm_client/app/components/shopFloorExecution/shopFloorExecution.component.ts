@@ -27,7 +27,7 @@ import { UserSettingsRequestDTO } from '../../common/dataservice/dto/userSetting
 import { pwAdminRequestDTO } from '../../common/dataservice/dto/pwAdminRequestDTO.model';
 import { SfePwadmin } from '../../common/dataservice/domain/sfePwadmin.model';
 import { DxHtmlEditorComponent } from 'devextreme-angular';
-import { getGridInstance, GridComponent, gridDoubleClick, gridGetSelectedRowsDataAll } from '../tipBasicComponents/grid/grid.component';
+import { getGridInstance, GridComponent, gridDoubleClick} from '../tipBasicComponents/grid/grid.component';
 import { ItemMasterControlFindFormComponent } from '../common/findFormAngular/itemMasterControlForm/itemMasterControlForm.component';
 import { GridHelper } from '../tipBasicComponents/grid/gridHelper.util';
 import { ShopFloorExecutionDomain } from './shopFloorExecution.domain';
@@ -148,6 +148,7 @@ import { TipZoomMemoFormComponent } from '../common/tipZoomMemoForm/tipZoomMemoF
 import { MemoRequestDTO } from '../../common/dataservice/dto/memoRequestDTO.model';
 import { TipSfeClockComponent } from '../common/tipSfeClockAngular/tipSfeClock.component';
 import { SpcNumResultRegisterRequestDTO } from '../../common/dataservice/dto/spcNumResultRegisterRequestDTO.model';
+import { TipSfeIncompleteOperationComponent } from '../common/tipSfeIncompleteOperation/tipSfeIncompleteOperation.component';
 
 
 @Component({
@@ -504,7 +505,6 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
     @ViewChild('actionItemGrid') actionItemDataGrid: GridComponent;
     @ViewChild('actionItemHistoryGrid') actionItemHistoryDataGrid: GridComponent;
     @ViewChild('promptInvItemNumberGrid') promptInvItemNumberDataGrid: GridComponent;
-    @ViewChild('incompOpGridContainer') incompleteOpDataGrid: GridComponent;
     @ViewChild('witnessHistGrid') witnessHistDataGrid: GridComponent;
     @ViewChild('travelerReportGrid') traverReportDataGrid: GridComponent;
     @ViewChild('materialExpirationViewOverrideGrid') materialExpirationViewOverrideDataGrid: GridComponent;
@@ -904,12 +904,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
         this.domain.sfeOperationQuickGridConfig = this.OperationQuickGetGridConfig();
         this.domain.tipSfeClockComponent = this.tipSfeClockComponent;
         this.domain.tipDownloadFileComponent = this.tipDownloadFileComponent;
-        this.domain.timeLapseSerializedBatchSelectGridHelper = new GridHelper(this.tipSharedService.dataService, this.domain.timeLapseSerializedBatchSelectGridContainer, 
-            this.domain.timeLapseSerializedBatchSelectGenericName, this.timeLapseSerializedBatchSelectDataGrid.getGridInstance());
-        this.actionItemGridHelper = new GridHelper(this.tipSharedService.dataService, this.actionItemsGridContainer, 
-            this.actionItemsListGridGenericName, this.actionItemDataGrid.getGridInstance());
-        this.tcLowerLevelGridHelper = new GridHelper(this.tipSharedService.dataService, this.tcLowerLevelGridContainer, 
-            this.tcLowerLevelConfigGenericName, this.tcLowerLevelDataGrid.getGridInstance());
+        
     }
 
     activate(): void {
@@ -2158,7 +2153,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
     }
 
     applyInventoryItemNumber(inventoryItem: TCMInventoryListFindFormRecordDTO, fromTransact?: any): void {
-        for (let row of gridGetSelectedRowsDataAll(this.tcLowerLevelGridContainer)) {
+        for (let row of this.tcLowerLevelDataGrid.getGridInstance().getSelectedRowsData()) {
             this.handleLotCodeChange(row, fromTransact ? row.lotCode : inventoryItem.lotCode);
             row.lotCode = fromTransact ? row.lotCode : inventoryItem.lotCode;
             row.inventoryItemNumber = this.selectedInventoryItemNumber;
@@ -2171,7 +2166,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
     }
     
     applyTraceability(selectedRow) {
-        // for (let row of gridGetSelectedRowsDataAll(this.tcLowerLevelGridContainer)) {
+        // for (let row of this.tcLowerLevelDataGrid.getGridInstance().getSelectedRowsData()) {
         //     // row.inventoryItemNumber = selectedRow.inventoryItemNumber;
         //     row.lotCode = selectedRow.lotNumber;
         //     // row.container = selectedRow.container;
@@ -4691,6 +4686,8 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
 
     getLowerLevelGridConfig(userCanEdit: boolean, isSerialized: boolean, sendWoMaterialTransactToOracle: boolean): TipGridConfig<SfeTcLowerLevel> {
         let gridConfig = GridComponent.getGridDefaultConfig(this.tcLowerLevelGridContainer); //Load default config from Grid Component
+        this.tcLowerLevelGridHelper = new GridHelper(this.tipSharedService.dataService, this.tcLowerLevelGridContainer, 
+            this.tcLowerLevelConfigGenericName, this.tcLowerLevelDataGrid.getGridInstance());
         gridConfig.columns = this.shopFloorExecutionService.getLowerLevelGridColumns(this, userCanEdit, isSerialized, sendWoMaterialTransactToOracle);
         gridConfig.columnAutoWidth = true;
         gridConfig.keyExpr = "id";
@@ -5644,15 +5641,16 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
     }
 
     createTc() {
-        let combinedArrayOfAllSection = [ this.tccTopView, this.tccMiddleView, this.tccBottomView ];
-        this.lookUpUIElementById = uiLayoutUtils.createAndLoadLookUpMap(combinedArrayOfAllSection);
+        this.tccData = {};
         let dataGrid = this.serialNumbersDataGrid.getGridInstance();;
         let selectedRows = dataGrid.getSelectedRowsData();
-        this.initCreateConfig(selectedRows);
         this.tccTopView = this.getTccTop();
         this.tccMiddleView = this.getTccMiddle();
         this.tccBottomView = this.getTccBottom();
+        let combinedArrayOfAllSection = [ this.tccTopView, this.tccMiddleView, this.tccBottomView ];
+        this.lookUpUIElementById = uiLayoutUtils.createAndLoadLookUpMap(combinedArrayOfAllSection);
         this.assignViewDataSourcesTc(this.tccTopView, this.tccMiddleView, this.tccBottomView);
+        this.initCreateConfig(selectedRows);
         showModal('#sfeSnCreateConfigModal');
     }
 
@@ -5669,7 +5667,6 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
     }
 
     startCreateConfig(): void {
-        this.tccData = {};
         let selectedRows = this.createConfigRowsData;
         this.tccData.workOrder =  this.domain.selectedWorkOrderData.workOrder ? this.domain.selectedWorkOrderData.workOrder : (this.snSetup ? this.snSetup.substWorkOrder : 'N/A');
         this.tccData.partNumber = this.domain.selectedWorkOrderData.partNumber;
@@ -6453,8 +6450,8 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
             if (this.currentLowerRecord.traceByInventoryItemNumber == 'T') { // TODO: what will happen for multiple traceable record with trace by inventory = checked and unchecked
                 this.appliedThroughInventoryItemNumber = true;
                 this.openInventoryItemNumberPrompt();
-            } else if (gridGetSelectedRowsDataAll(this.tcLowerLevelGridContainer).filter(item => item.traceBySerialNumber == 'T').length >= 1 && this.userData.businessUnitObj.materialTransaction == 'T') {
-                if (gridGetSelectedRowsDataAll(this.tcLowerLevelGridContainer).length == 1) {
+            } else if (this.tcLowerLevelDataGrid.getGridInstance().getSelectedRowsData().filter(item => item.traceBySerialNumber == 'T').length >= 1 && this.userData.businessUnitObj.materialTransaction == 'T') {
+                if (this.tcLowerLevelDataGrid.getGridInstance().getSelectedRowsData().length == 1) {
                     this.openTransactMaterialSerialLotCodePrompt();
                 } else {
                     this.messageDialogBoxService.show(this.getVariMessage('ONLY_A_SINGLE_LOWER_LEVEL_CONFIGURATION_CAN_BE_SELECTED_FOR_TRANSACT_MATERIAL_WITH_TRACE_BY_SERIAL'), MESSAGE_DIALOG_BOX.OK);
@@ -11876,6 +11873,8 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
                 }
             }
         };
+        this.actionItemGridHelper = new GridHelper(this.tipSharedService.dataService, this.actionItemsGridContainer, 
+            this.actionItemsListGridGenericName, this.actionItemDataGrid.getGridInstance());
         
         gridConfig.stateStoring = this.actionItemGridHelper.initGridStateStoring();
         gridConfig.toolbar = this.actionItemGridHelper.getToolBarConfig(gridConfig.columns);
@@ -12545,5 +12544,10 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
 
     getDateToFrmtDateDetailed(date: Date): string {
         return dateToFrmtDateDetailed(date);
+    }
+
+    getOrderedLowerLevelTransactionTypeList(): TCMAllocationStatusDTO[] {
+        return this.lowerLevelTransactionTypeList ? 
+            this.lowerLevelTransactionTypeList.sort((a, b) => a["allocStatus"] > b["allocStatus"] ? 1 : a["allocStatus"] === b["allocStatus"] ? 0 : -1) : [];
     }
 }

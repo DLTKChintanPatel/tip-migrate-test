@@ -53,6 +53,7 @@ import { DataSegmentSupOverride } from "../../common/dataservice/domain/dataSegm
 import { MaterialExpirSupOverride } from "../../common/dataservice/domain/materialExpirSupOverride.model";
 import { TipSfeQueryBuilderModuleType } from "../tipBasicComponents/sfe-query-builder/sfe-query-builder.types";
 import { TipDownloadFileComponent } from "../tipBasicComponents/tip-download-file/tip-download-file.component";
+import { TipSfeIncompleteOperationComponent } from "../common/tipSfeIncompleteOperation/tipSfeIncompleteOperation.component";
 
 
 export type DmDomainEvents = "PROCESS_DM" | "BATCH_LOCKED" | "OP_STEP_READONLY_LOGIC_CHANGED" | "LOAD_OPERATIONS" | "GROUP_MANAGEMENT_MODAL_CLOSED" | "FOCUS_ON_INSTRUCTION_DATA_SEGMENT"
@@ -171,7 +172,7 @@ export class ShopFloorExecutionDomain extends EventQueueService<DmDomainEvents,a
     currentGroupManagementModalState: string;
     batchRecordLockStatusMessage: string;
     selectedWoRows: any;
-    currentSelectedBatch: SfeBatchRecords;
+    currentSelectedBatch: SfeBatchRecords = {};
     readonlyOpSteps: boolean;
     readonlyGroupOpStep: boolean;
     batchLockedByOther: boolean;
@@ -349,6 +350,7 @@ export class ShopFloorExecutionDomain extends EventQueueService<DmDomainEvents,a
     step: ShopFloorWorkOrderStep;
     woInfo: ShopFloorWorkOrderItem;
     clockState: SfeClock;
+    sfeIncompleteOpGridData: any[];
     timeLapseWarningResolveFunc: () => void;
     groupManagementCompleteBatchDeferred: (groupManagementCompletionStatus: GroupManagementCompletionStatus) => void;
     timeLapsePromptCheckDeferred: (currentSetWorkingQuantityParams?: SetWorkingQuantityParam) => void;

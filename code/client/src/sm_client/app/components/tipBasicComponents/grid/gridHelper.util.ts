@@ -191,6 +191,7 @@ export class GridHelper extends TipDxListHelper{
                 "value":          showRouteOperations,
                 "text":           lang["SHOW_ROUTE_OPERATIONS"],
                 "onValueChanged":  (data) => {
+                    data.setValue(data.value);
                     onValueChangedFunction(data);
                 }
             }
