@@ -53,6 +53,7 @@ import { MemoRequestDTO } from 'src/sm_client/app/common/dataservice/dto/memoReq
 import { firstValueFrom } from 'src/sm_client/app/utils/observableUtils';
 import { uiLayoutUtils } from 'src/sm_client/app/utils/uiLayoutUtils';
 import { SnTransHistAudit } from 'src/sm_client/app/common/dataservice/domain/snTransHistAudit.model';
+import { ShopFloorExecutionDomain } from 'src/sm_client/app/components/shopFloorExecution/shopFloorExecution.domain';
 
 @Component({
     selector: 'traceable-element-transactions-form-view',
@@ -117,7 +118,7 @@ export class TraceableElementTransactionsFormView extends BaseComponentControlle
     currentCustomGrid: any;
     editCustomDataRow: any;
     elementIdSn: any;
-    sfeDomain: any; //*TODO Need to inject shopfloorexecutiondomain
+    sfeDomain: ShopFloorExecutionDomain; //*TODO Need to inject shopfloorexecutiondomain
     numOfCustomRows: any;
     customDataCalculationElements: any;
     elementIdtoCustomElement: any;
@@ -220,7 +221,7 @@ export class TraceableElementTransactionsFormView extends BaseComponentControlle
     lookupParams: any;
     
     constructor(traceableElementTransactionsFormViewService: TraceableElementTransactionsFormViewService,
-            traceableElementTransactionsDomain: TraceableElementTransactionsDomain, tipSharedService: TipSharedService) {
+            traceableElementTransactionsDomain: TraceableElementTransactionsDomain, tipSharedService: TipSharedService, sfeDomain: ShopFloorExecutionDomain) {
         super("traceableElementTransactionsFormView", tipSharedService.dataService, tipSharedService.uiRouter, traceableElementTransactionsDomain, tipSharedService);
 
         this.traceableElementTransactionsFormViewService = traceableElementTransactionsFormViewService;
@@ -229,16 +230,30 @@ export class TraceableElementTransactionsFormView extends BaseComponentControlle
         this.messageDialogBoxAngularService = tipSharedService.messageDialogBoxAngularService;
         this.record = {};
         this.toolNumEntry = this.getToolNumEntry();
-        this.sfeDomain = {}; //TODO
+        this.sfeDomain = sfeDomain;
     }
 
     ngAfterViewInit(): void {
+        let self = this;
         this.historyListGridHelper = new GridHelper(this.dataService, this.historyListGridContainer, this.historyListGenericName, this.historyListDataGrid.getGridInstance());
 
         this.sfeTimeLapseInfoGridHelper = new GridHelper(this.dataService, this.sfeTimeLapseInfoGridContainer, this.sfeTimeLapseInfoGridGenericName, this.sfeTimeLapseInfoDataGrid.getGridInstance());
 
         this.setEditorConfigSnComm();
         this.setEditorConfigCommHist();
+
+        this.setupAttachBars(self.commentsAttachSettings);
+        this.setupAttachBars(self.snSpecInstAttachSettings);
+        this.setupAttachBars(self.visibleAttachmentSettings);
+        this.setupAttachBars(self.commentsHistAttachSettings);
+        this.setupAttachBars(self.overrideAttachSettings);
+        this.domain.allAttachmentBarSettings = [
+            this.commentsAttachComponent
+            // this.snSpecInstAttachSettings,
+            // this.visibleAttachmentSettings,
+            // this.commentsHistAttachSettings,
+            // this.overrideAttachSettings
+        ];
     }
 
     ngOnInit(): void {
@@ -340,19 +355,6 @@ export class TraceableElementTransactionsFormView extends BaseComponentControlle
             "viewingDoc":          false
         };
 
-        this.setupAttachBars(self.commentsAttachSettings);
-        this.setupAttachBars(self.snSpecInstAttachSettings);
-        this.setupAttachBars(self.visibleAttachmentSettings);
-        this.setupAttachBars(self.commentsHistAttachSettings);
-        this.setupAttachBars(self.overrideAttachSettings);
-        this.domain.allAttachmentBarSettings = [
-            this.commentsAttachSettings,
-            // this.snSpecInstAttachSettings,
-            // this.visibleAttachmentSettings,
-            // this.commentsHistAttachSettings,
-            // this.overrideAttachSettings
-        ];
-
         // $scope.checkBoxToggled = function (e) { //*TODO
         //     $log.info(e);
         //     if (e.value == undefined) {
@@ -421,8 +423,9 @@ export class TraceableElementTransactionsFormView extends BaseComponentControlle
 
         // use following methods to update/push data in grid and change record after saving
         // record is the record which has been just saved
-        //this.codeMaintenanceFormViewComponent.updateRecordInGrid(record, this.filterBy.bind(this));
-        //this.codeMaintenanceFormViewComponent.changeRecordTo(record);
+        //this.codeMaintenanceFormViewComponent.updateRecordInGrid(this.record, this.filterBy.bind(this));
+        //this.codeMaintenanceFormViewComponent.changeRecordTo(this.record);
+        this.domain.currentSelectedRecord = lodash.cloneDeep(this.record);
         this.domain.clearFlags();
     }
 
@@ -459,7 +462,7 @@ export class TraceableElementTransactionsFormView extends BaseComponentControlle
     }
 
     recordChanged(record: any) {
-        this.domain.originalGridData = record;
+        this.domain.originalRecord = record;
         this.readOnly = this.domain.isViewOnly() || (objectIsEmpty(record) && !this.domain.isNewRecord());
     }
 
@@ -467,7 +470,7 @@ export class TraceableElementTransactionsFormView extends BaseComponentControlle
     loadData() {
         this.isSfeReadOnly = false;
         if (this.domain.currentSelectedRecord) {
-            this.record = this.domain.currentSelectedRecord;
+            this.record = lodash.cloneDeep(this.domain.currentSelectedRecord);//TODO
             this.commentsAttachSettings.attachmentGrp = this.record.attachmentGrp;
             this.convertDate(this.record);
         } else {
@@ -885,7 +888,7 @@ export class TraceableElementTransactionsFormView extends BaseComponentControlle
         editorConfig.onContentReady = (e) => {
             let instance = e.component;
             let quillInstane = instance.getQuillInstance();
-            quillInstane.on('text-change', function(delta, oldDelta, source) {
+            quillInstane.on('text-change', (delta, oldDelta, source) => {
                 if (source == 'user') {
                     self.commentChanged();
                 }
@@ -1289,7 +1292,7 @@ export class TraceableElementTransactionsFormView extends BaseComponentControlle
                     <input class="col-sm-12" type="text" [readonly]="true" [(ngModel)]="element.dateTimeRow.segmentName" />
                 </div>
                 <div class="col-sm-4">
-                    <input class="col-sm-12" type="datetime-local" placeholder="dd/mm/yy hh:mm:ss AM/PM" [readonly]="true" [(ngModel)]="element.dateTimeRow.completionDate" />
+                    <tip-date-field className="col-sm-12" type="datetime" [readOnly]="true" [(value)]="element.dateTimeRow.completionDate"></tip-date-field>
                 </div>
             </div>
             <hr class="sqm-hr">
@@ -1302,7 +1305,7 @@ export class TraceableElementTransactionsFormView extends BaseComponentControlle
                     </div>
                     <div class="row">
                         <div class="col-sm-6">
-                            <input class="col-sm-12" type="datetime-local" placeholder="dd/mm/yy hh:mm:ss AM/PM" [readonly]="!element.dateTimeRow.completionDate" [(ngModel)]="customElementInstData[element.id]" />
+                            <tip-date-field className="col-sm-12" type="datetime" [readOnly]="!element.dateTimeRow.completionDate" [(value)]="customElementInstData[element.id]" min="1900-01-01" max="9999-12-31"></tip-date-field>
                         </div>
                         <div class="col-sm-1">
                             <button class="btn btn-default btn-sm" *ngIf="!customElementInstData[element.id]" [disabled]="isTimeLapseEndTimeStampDisabled() || !element.dateTimeRow.completionDate" (click)="element.startStampClickEvent(element)">
@@ -1318,7 +1321,7 @@ export class TraceableElementTransactionsFormView extends BaseComponentControlle
             <div class="row" style="padding-top: 5px;">
                 <div class='col-xs-12 col-sm-12 margin-btn-rows'>
                     <!--+ element.id-->
-                    <tip-grid-angular
+                    <tip-grid-angular #sfeTimeLapseInfoDataGrid
                         [gridContainer]="sfeTimeLapseInfoGridContainer + element.id"
                         [gridConfig]="timeLapseInfoGridConfig"
                         [results]="timeLapseInfoGridDataCollection[element.id]" 
@@ -1738,6 +1741,7 @@ export class TraceableElementTransactionsFormView extends BaseComponentControlle
 
     updateRecordAndSave(ncsn) {
         this.record.ncsn = ncsn;
+        this.domain.currentSelectedRecord = lodash.cloneDeep(this.record);
         this.domain.dispatchEvent('UPDATE_RECORD_AND_SAVE'); //TODO
         //this.saveDataToDb(false, false);
     }
@@ -1985,6 +1989,7 @@ export class TraceableElementTransactionsFormView extends BaseComponentControlle
     }
 
     isTraceElemTransactionsViewOnly() {
+        this.sfeDomain.userHasSkill = true; //TODO
         let isViewOnly = false;
         if ((this.domain.accessType != null && this.domain.accessType != 'E') || !this.domain.currentSelectedRecord || this.domain.currentSelectedRecord.rstatus != 'A'
             || this.domain.currentSelectedRecord.businessUnit != this.userData.businessUnit || !this.sfeDomain.userHasSkill) {

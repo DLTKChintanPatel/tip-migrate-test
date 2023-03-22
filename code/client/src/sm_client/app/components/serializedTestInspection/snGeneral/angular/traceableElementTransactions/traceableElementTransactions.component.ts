@@ -72,11 +72,16 @@ export class TraceableElementTransactions extends BaseComponentController implem
         });
 
         this.subscribeToEventQueueService(this.domain, DOMAIN_EVENT_TYPES.SAVE_CHANGES, ()=> {
+            this.saveDataToDb(false, false);
         });
 
         this.subscribeToEventQueueService(this.domain, 'UPDATE_RECORD_AND_SAVE', ()=> {
             this.saveDataToDb(false, false);
         });
+
+        if(!this.domain.currentSelectedRecord) {
+            this.domain.currentSelectedRecord = {};
+        }
     }
 
     ngOnDestroy(): void {
@@ -167,7 +172,7 @@ export class TraceableElementTransactions extends BaseComponentController implem
             this.domain.clearFlags();
             // this.domain.recordCreationInProcess = false;
             this.domain.currentSelectedRecord = lodash.cloneDeep(this.domain.originalRecord);
-            this.domain.dispatchEvent(DOMAIN_EVENT_TYPES.RECORD_CHANGED);
+            this.domain.dispatchEvent(DOMAIN_EVENT_TYPES.RECORD_CHANGED);//TODO
         });
     }
 
@@ -259,24 +264,24 @@ export class TraceableElementTransactions extends BaseComponentController implem
                 // if((params.isUpdating) && !this.validateData()){
                 //     return;
                 // }
-                this.dataService.updateDelTraceElemTransactions( params ).then( data =>{
+                this.traceableElementTransactionsService.updateDelTraceElemTransactions( params ).subscribe( data =>{
                     $log.info( "saveDataToDb result: ", data );
-                    if ( data.data.message ) {
-                        if (data.data.message != "NO_CHANGES_MADE") {
-                            this.warningMessage = this.vari[0][data.data.message] ? this.vari[0][data.data.message] : data.data.message;
+                    if ( data.message ) {
+                        if (data.message != "NO_CHANGES_MADE") {
+                            this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
                             this.messageDialogBoxAngularService.show(this.warningMessage, MESSAGE_DIALOG_BOX.OK);
                         }
                     } else {
                         if (params.isCreating) {
-                            this.domain.originalGridData.push(data.data.snTransHistRecord);
-                            this.domain.currentGridResults.push(data.data.snTransHistRecord);
+                            this.domain.originalGridData.push(data.snTransHistRecord);
+                            this.domain.currentGridResults.push(data.snTransHistRecord);
                             this.domain.currentRecordIndex = this.domain.currentGridResults.length - 1;
                         } else if ( params.isUpdating && !params.isReactivating) {
                             let rowIndex = this.domain.originalGridData.findIndex(row => row.snTransHistPk == this.domain.currentSelectedRecord.snTransHistPk);
                             if ( rowIndex > -1 ) {
-                                this.domain.originalGridData[rowIndex] = data.data.snTransHistRecord;
+                                this.domain.originalGridData[rowIndex] = data.snTransHistRecord;
                             }
-                            this.domain.currentGridResults[this.domain.currentRecordIndex] = data.data.snTransHistRecord;
+                            this.domain.currentGridResults[this.domain.currentRecordIndex] = data.snTransHistRecord;
                         } else if (params.isDeleting || params.isReactivating) {
                             if ( this.domain.originalGridData && this.domain.originalGridData.length > 0 ) {
                                 let rowIndex = this.domain.originalGridData.findIndex(row => row.snTransHistPk == this.domain.currentSelectedRecord.snTransHistPk);
@@ -294,7 +299,7 @@ export class TraceableElementTransactions extends BaseComponentController implem
                                     if (this.domain.currentRecordIndex > 0) {
                                         this.domain.currentRecordIndex--;
                                     }
-                                    this.domain.currentSelectedRecord = this.domain.currentGridResults[this.domain.currentRecordIndex];
+                                    this.domain.currentSelectedRecord = this.domain.currentGridResults[this.domain.currentRecordIndex]
                                     this.domain.originalRecord = lodash.cloneDeep(this.domain.currentSelectedRecord);
                                 } else {
                                     this.domain.currentSelectedRecord = {};
@@ -307,7 +312,7 @@ export class TraceableElementTransactions extends BaseComponentController implem
                             this.domain.dispatchEvent('DELETE_RECORD');
                             return;
                         }
-                        this.setRecord( data.data.snTransHistRecord);
+                        this.setRecord( data.snTransHistRecord);
                     }
                 });
             }

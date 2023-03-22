@@ -118,7 +118,7 @@ export class TraceableElementTransactionsDomain extends EventQueueService<Tracea
     }
 
     setCurrentSelectedRecord(currentSelectedRecord: TraceElemTransactionsQueryResponseObj) {
-        this.currentSelectedRecord = currentSelectedRecord;
+        this.currentSelectedRecord = currentSelectedRecord || {};
     }
 
     setCurrentRecordIndex(currentRecordIndex: number) {
@@ -244,7 +244,6 @@ export class TraceableElementTransactionsDomain extends EventQueueService<Tracea
     }
 
     recordIsEdited() {
-
+        this.recordEdited = true;
     }
-
 }

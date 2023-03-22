@@ -2490,6 +2490,7 @@ import { SnTransactionsResponseDTO } from './dto/snTransactionsResponseDTO.model
 import { SnTransactionsRequestDTO } from './dto/snTransactionsRequestDTO.model';
 import { SnSpecInstructionsResponseDTO } from './dto/snSpecInstructionsResponseDTO.model';
 import { SnSpecInstructionsRequestDTO } from './dto/snSpecInstructionsRequestDTO.model';
+import { SnTransHistUpdateDelRequestDTO } from './dto/snTransHistUpdateDelRequestDTO.model';
 
 
 const HTTP = new WeakMap();
@@ -10775,6 +10776,10 @@ export class AngularDataService {
 
     getTraceElementTransactionsAuditTrail(params: GetTraceStatusInternCustSnRelHistRequestDTO) {
         return this.doPut<GetTraceStatusInternCustSnRelHistResponseDTO>('sn/getTraceElementTransactionsAuditTrail', params);
+    }
+
+    updateDelTraceElemTransactions(params: SnTransHistUpdateDelRequestDTO) {
+        return this.doPut<SnTransHistUpdateDelRequestDTO>('sn/updateDelTraceElemTransactions', params);
     }
 
 }

@@ -15,6 +15,7 @@ import { GRID_CONTAINERS_GENERIC_NAMES } from 'src/sm_client/app/components/comm
 import { GenericCodeMaintenanceUtils } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.utils';
 import { TraceElemTransactionsQueryResponseObj } from 'src/sm_client/app/common/dataservice/dto/traceElemTransactionsQueryResponseObj.model';
 import lodash from 'lodash';
+import { ShopFloorExecutionDomain } from 'src/sm_client/app/components/shopFloorExecution/shopFloorExecution.domain';
 
 @Component({
 	selector: 'traceable-element-transactions-list',
@@ -23,13 +24,14 @@ import lodash from 'lodash';
 export class TraceableElementTransactionsList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
     traceableElementTransactionsListService: TraceableElementTransactionsListService;
     domain: TraceableElementTransactionsDomain;
+    sfeDomain: ShopFloorExecutionDomain;
     dataService: DataService;
     vari: any[];
     gridInfo: CodeMaintenanceGridInfo<TraceElemTransactionsQueryResponseObj> = {};
     @ViewChild(GenericCodeMaintenanceListComponent) codeMaintenanceListComponent: GenericCodeMaintenanceListComponent;
 
     constructor(traceableElementTransactionsListService: TraceableElementTransactionsListService, 
-            traceableElementTransactionsDomain: TraceableElementTransactionsDomain, tipSharedService: TipSharedService) {
+            traceableElementTransactionsDomain: TraceableElementTransactionsDomain, tipSharedService: TipSharedService, sfeDomain: ShopFloorExecutionDomain) {
         super("traceableElementTransactionsList", tipSharedService.dataService, tipSharedService.uiRouter, traceableElementTransactionsDomain, tipSharedService);
 
         this.traceableElementTransactionsListService = traceableElementTransactionsListService;
@@ -41,6 +43,7 @@ export class TraceableElementTransactionsList extends BaseComponentController im
         this.dataService = tipSharedService.dataService;
 
         this.vari = this.dataService.languageObject;
+        this.sfeDomain = sfeDomain;
     }
     
     ngOnInit(): void {
@@ -52,6 +55,10 @@ export class TraceableElementTransactionsList extends BaseComponentController im
         } );
 
         self.activateList();
+
+        if(!this.domain.currentSelectedRecord) {
+            this.domain.currentSelectedRecord = {};
+        }
     }
 
     activateList() {
@@ -59,7 +66,7 @@ export class TraceableElementTransactionsList extends BaseComponentController im
         //this.transGridConfig = this.listGetGridConfig( this );
         //this.currentSelectedRecord = {};
 
-        if (this.domain.isShopFloorTransaction) {
+        if (this.domain.isShopFloorTransaction) {//TODO
             this.getTransactionsData( );
         } else {
             //TODO for Standalone.
@@ -71,13 +78,13 @@ export class TraceableElementTransactionsList extends BaseComponentController im
     }
 
     getTransactionsData () {
-        let workOrderOperationRecord = lodash.get(this, 'sfeDomain.currentOperationInfo.woOperationStepRecord', null);
+        let workOrderOperationRecord = this.sfeDomain.currentOperationInfo.woOperationStepRecord|| null;
         if (workOrderOperationRecord != null) {
             let params = {
-                "partNumber":   lodash.get(this, 'sfeDomain.selectedWorkOrderData.partNumber', null),
-                "workOrder":    lodash.get(this, 'sfeDomain.currentOperationInfo.woOperationStepRecord.workOrder', null),
-                "stepOrder":    lodash.get(this, 'sfeDomain.currentOperationInfo.woOperationStepRecord.stepOrder', null),
-                "subStepOrder": lodash.get(this, 'sfeDomain.currentOperationInfo.woOperationStepRecord.stepOrderSub', null),
+                "partNumber":   this.sfeDomain.selectedWorkOrderData.partNumber|| null,
+                "workOrder":    this.sfeDomain.currentOperationInfo.woOperationStepRecord.workOrder|| null,
+                "stepOrder":    this.sfeDomain.currentOperationInfo.woOperationStepRecord.stepOrder|| null,
+                "subStepOrder": this.sfeDomain.currentOperationInfo.woOperationStepRecord.stepOrderSub|| null,
                 "businessUnit": this.userData.businessUnit
             };
             this.traceableElementTransactionsListService.getTransactionsHistory( params )

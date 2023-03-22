@@ -27,9 +27,11 @@ import { TipAttachmentBarModule } from 'src/sm_client/app/components/tipBasicCom
 import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicComponents/tip-date-field/tip-date-field.module';
 import { TipQaUiModule } from 'src/sm_client/app/components/tipBasicComponents/tip-qa-ui/tip-qa-ui.module';
 import { GridModule } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.module';
+import { CommonModule } from '@angular/common';
 
 @NgModule({
   imports: [
+    CommonModule,
     FormsModule,
     TipAttributeDirectivesModule,
     GenericCodeMaintenanceFormViewModule,

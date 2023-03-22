@@ -5,6 +5,7 @@ import { map } from 'rxjs/operators';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { pwAdminRequestDTO } from 'src/sm_client/app/common/dataservice/dto/pwAdminRequestDTO.model';
 import { snSetupResponseDTO } from 'src/sm_client/app/common/dataservice/dto/snSetupResponseDTO.model';
+import { SnTransHistUpdateDelRequestDTO } from 'src/sm_client/app/common/dataservice/dto/snTransHistUpdateDelRequestDTO.model';
 
 @Injectable({
   providedIn: 'root',
@@ -25,6 +26,12 @@ export class TraceableElementTransactionsService {
 
   getNcPwAdmin(params: pwAdminRequestDTO) {
     return  this.angularDataService.getNcPwAdmin(params).pipe(
+        map(response => response.body)
+    )
+  }
+
+  updateDelTraceElemTransactions(params: SnTransHistUpdateDelRequestDTO) {
+    return  this.angularDataService.updateDelTraceElemTransactions(params).pipe(
         map(response => response.body)
     )
   }

@@ -1,7 +1,7 @@
 <!-- --ignore-html-conversion -->
-<tip-code-maintenance-form-view [lang]="vari[0]" [domain]="domain" [record]="domain.originalRecord" (recordChange)="recordChanged($event)" (onSave)="saveData()">
+<tip-code-maintenance-form-view [lang]="vari[0]" [domain]="domain" [record]="record" (recordChange)="recordChanged($event)" (onSave)="saveData()">
     <!-- Add all formView fields here -->
-    <div role="tabpanel" class="tab-pane active white-bk" ng-class="{'max-sfe-screen-height': $state.current.name.includes('sfetransactions')}" id="tab_contractToLocation">
+    <div role="tabpanel" class="tab-pane active white-bk" [ngClass]="{'max-sfe-screen-height': tipSharedService.stateInfoService.stateInfo.currentState.includes('sfetransactions')}" id="tab_contractToLocation">
         <div class="row">
             <fieldset class="scheduler-border">
                 <legend class="scheduler-border" attr.title="{{vari[0].REVISION}}">{{vari[0].REVISION}}</legend>
@@ -185,18 +185,34 @@
                             <legend class="scheduler-border" attr.title="{{vari[0].OPERATION_CONTROL}}">{{vari[0].OPERATION_CONTROL}}</legend>
                             <div class="col-md-4 col-md-12">
                                 <label class="wrap-lablel" attr.title="{{vari[0].INSPECTION}}" >{{vari[0].INSPECTION}}</label>
-                                <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'" [disabled] ="isSfeReadOnly || isTraceElemTransactionsViewOnly()" (ngModelChange)="domain.recordIsEdited()"
-                                    [(ngModel)]="record.opControlInspection" (focus)="helpModalListener(vari[0].INSPECTION, 'Operation_Control_GB', '1c5fe66ed56fbe1221ca055dec2d0f3b56d74cbec6dfefb8fcb4aea68dedb7d6:27')">
+                                <input 
+                                    type="checkbox" 
+                                    tipTrueFalseValue trueValue="T" falseValue="F" 
+                                    [disabled] ="isSfeReadOnly || isTraceElemTransactionsViewOnly()" 
+                                    (ngModelChange)="domain.recordIsEdited()"
+                                    [(ngModel)]="record.opControlInspection" 
+                                    (focus)="helpModalListener(vari[0].INSPECTION, 'Operation_Control_GB', '1c5fe66ed56fbe1221ca055dec2d0f3b56d74cbec6dfefb8fcb4aea68dedb7d6:27')"
+                                >
                             </div>
                             <div class="col-md-5 col-md-12">
                                 <label class="wrap-lablel" attr.title="{{vari[0].MANUFACTURING}}" >{{vari[0].MANUFACTURING}}</label>
-                                <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'" [disabled] ="isSfeReadOnly || isTraceElemTransactionsViewOnly()" (ngModelChange)="domain.recordIsEdited()"
-                                    [(ngModel)]="record.opControlManufacturing" (focus)="helpModalListener(vari[0].MANUFACTURING, 'Operation_Control_GB', '1c5fe66ed56fbe1221ca055dec2d0f3b56d74cbec6dfefb8fcb4aea68dedb7d6:28')">
+                                <input 
+                                    type="checkbox" 
+                                    tipTrueFalseValue trueValue="T" falseValue="F"  
+                                    [disabled] ="isSfeReadOnly || isTraceElemTransactionsViewOnly()" 
+                                    (ngModelChange)="domain.recordIsEdited()"
+                                    [(ngModel)]="record.opControlManufacturing" 
+                                    (focus)="helpModalListener(vari[0].MANUFACTURING, 'Operation_Control_GB', '1c5fe66ed56fbe1221ca055dec2d0f3b56d74cbec6dfefb8fcb4aea68dedb7d6:28')">
                             </div>
                             <div class="col-md-3 col-md-12">
                                 <label class="wrap-lablel" attr.title="{{vari[0].OSP}}" >{{vari[0].OSP}}</label>
-                                <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'" [disabled] ="isSfeReadOnly || isTraceElemTransactionsViewOnly()" (ngModelChange)="domain.recordIsEdited()"
-                                    [(ngModel)]="record.opControlOsp" (focus)="helpModalListener(vari[0].OSP, 'Operation_Control_GB', '1c5fe66ed56fbe1221ca055dec2d0f3b56d74cbec6dfefb8fcb4aea68dedb7d6:29')">
+                                <input 
+                                    type="checkbox" 
+                                    tipTrueFalseValue trueValue="T" falseValue="F" 
+                                    [disabled] ="isSfeReadOnly || isTraceElemTransactionsViewOnly()" 
+                                    (ngModelChange)="domain.recordIsEdited()"
+                                    [(ngModel)]="record.opControlOsp" 
+                                    (focus)="helpModalListener(vari[0].OSP, 'Operation_Control_GB', '1c5fe66ed56fbe1221ca055dec2d0f3b56d74cbec6dfefb8fcb4aea68dedb7d6:29')">
                             </div>
                         </fieldset>
                     </div>
@@ -268,8 +284,13 @@
                         <div class="row">
                             <div class="col-sm-12">
                                 <label class="wrap-lablel" attr.title="{{vari[0].ACCEPTED}}" >{{vari[0].ACCEPTED}}</label>
-                                <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'" [disabled] ="isSfeReadOnly || isTraceElemTransactionsViewOnly()" (ngModelChange)="domain.recordIsEdited()"
-                                    [(ngModel)]="record.accepted" (focus)="helpModalListener(vari[0].ACCEPTED, 'Accepted', '1c5fe66ed56fbe1221ca055dec2d0f3b56d74cbec6dfefb8fcb4aea68dedb7d6:37')">
+                                <input 
+                                    type="checkbox" 
+                                    tipTrueFalseValue trueValue="T" falseValue="F" 
+                                    [disabled] ="isSfeReadOnly || isTraceElemTransactionsViewOnly()" 
+                                    (ngModelChange)="domain.recordIsEdited()"
+                                    [(ngModel)]="record.accepted" 
+                                    (focus)="helpModalListener(vari[0].ACCEPTED, 'Accepted', '1c5fe66ed56fbe1221ca055dec2d0f3b56d74cbec6dfefb8fcb4aea68dedb7d6:37')">
                             </div>
                         </div>
                         <div class="row">
@@ -304,8 +325,12 @@
                         <div class="row">
                             <div class="col-md-12 col-sm-12">
                                 <label class="wrap-lablel" attr.title="{{vari[0].RETEST_INSPECTION}}" >{{vari[0].RETEST_INSPECTION}}</label>
-                                <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'" [disabled] ="isSfeReadOnly || isTraceElemTransactionsViewOnly()" (ngModelChange)="domain.recordIsEdited()"
-                                    [(ngModel)]="record.retestInsp" (focus)="helpModalListener(vari[0].RETEST_INSPECTION, 'Retest_Inspection', '1c5fe66ed56fbe1221ca055dec2d0f3b56d74cbec6dfefb8fcb4aea68dedb7d6:39')">
+                                <input type="checkbox" 
+                                tipTrueFalseValue trueValue="T" falseValue="F" 
+                                [disabled] ="isSfeReadOnly || isTraceElemTransactionsViewOnly()" 
+                                (ngModelChange)="domain.recordIsEdited()"
+                                [(ngModel)]="record.retestInsp" 
+                                (focus)="helpModalListener(vari[0].RETEST_INSPECTION, 'Retest_Inspection', '1c5fe66ed56fbe1221ca055dec2d0f3b56d74cbec6dfefb8fcb4aea68dedb7d6:39')">
                             </div>
                         </div>
                         <div class="row">
@@ -434,8 +459,12 @@
                 <div class="row">
                     <div class="col-md-4 col-md-12">
                         <label class="wrap-lablel" attr.title="{{vari[0].UID_CONFIRMED}}" >{{vari[0].UID_CONFIRMED}}</label>
-                        <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'" [disabled] ="true"
-                            [(ngModel)]="record.uidConfirmed" (focus)="helpModalListener(vari[0].UID_CONFIRMED, 'UID_Confirmed', '1c5fe66ed56fbe1221ca055dec2d0f3b56d74cbec6dfefb8fcb4aea68dedb7d6:48')">
+                        <input type="checkbox" 
+                            tipTrueFalseValue trueValue="T" falseValue="F" 
+                            [disabled] ="true"
+                            [(ngModel)]="record.uidConfirmed" 
+                            (focus)="helpModalListener(vari[0].UID_CONFIRMED, 'UID_Confirmed', '1c5fe66ed56fbe1221ca055dec2d0f3b56d74cbec6dfefb8fcb4aea68dedb7d6:48')"
+                        >
                     </div>
                     <div class="col-md-4 col-md-12">
                         <label class="wrap-lablel" attr.title="{{vari[0].UID_CONFIRMED_BY}}">{{vari[0].UID_CONFIRMED_BY}}</label>
@@ -514,7 +543,7 @@
             <div class="modal-body" >
                 <div class="row margin-btn-rows">   
                     <div class="col-md-12 col-sm-12 col-xs-12">
-                        <tip-grid-angular
+                        <tip-grid-angular #historyListDataGrid
                             [gridContainer]= "historyListGridContainer" 
                             [gridConfig]= "traceElementTransHistoryListGridConfig" 
                             [results]= "historyList" 
@@ -569,7 +598,7 @@
             </div>
             <div class="row margin-btn-rows">
                 <div class="col-sm-12" style="height: 300px">
-                    <tip-grid-angular
+                    <tip-grid-angular #shopToolsDataGrid
                         [gridContainer]="shopToolsGridContainer" 
                         [gridConfig]="shopToolsGridConfig" 
                         [results]="shopToolsGridData">
@@ -614,5 +643,5 @@
 <tip-defect-code-find-form *ngIf="defectCodeFindFormComponent.componentLoaded" [lang]="vari[0]" (onOkClicked)="defectCodeFindFormGridClickOK($event)"></tip-defect-code-find-form>
 <tip-asset-number-find-form [lang]="vari[0]" *ngIf="assetNumberFindForm.componentLoaded" (onOkClicked)="assetNumberFindFormGridClickOK($event)"></tip-asset-number-find-form>
 <tip-nonconformance-find-form [lang]="vari[0]" *ngIf="nonconformanceFindForm.componentLoaded" (onOkClicked)="nonconformanceFindFormGridClickOK($event)"></tip-nonconformance-find-form>
-
 <tip-linked-nc-creation-prompt [lang]="vari[0]" *ngIf="linkedNcCreationPrompt.componentLoaded" (createLinkedNcCallback)="createLinkedNcCallback($event)"></tip-linked-nc-creation-prompt>
+<tip-info-drill-down [lang]="vari[0]" *ngIf="infoDrillDown.componentLoaded" ></tip-info-drill-down>

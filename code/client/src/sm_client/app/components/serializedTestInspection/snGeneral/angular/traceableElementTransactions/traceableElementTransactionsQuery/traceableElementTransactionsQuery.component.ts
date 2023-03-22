@@ -242,7 +242,7 @@ export class TraceableElementTransactionsQuery extends BaseComponentController i
         }
         let params:TraceElemTransactionsQueryRequestDTO = {
             "businessUnit":                this.userData.businessUnit,
-            "rStatus":                     this.domain.queryData.rstatus == "T" ? "A" : "I",
+            "rStatus":                     this.domain.queryData.active ? "A" : "I",
             "serialNumber":                this.domain.queryData.serialNumber,
             "dateCode":                    this.domain.queryData.dateCode,
             "lotCode":                     this.domain.queryData.lotCode,
