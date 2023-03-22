@@ -3,8 +3,10 @@
 import $log from 'hlog';
 import lodash from 'lodash';
 import { TipSharedService } from '../../sharedTools/tipSharedService.service';
+import { dateToFrmtDate, frmtDateToDate } from '../../utils/dateUtils';
 import { isNullOrEmpty, isNullOrUndefined } from '../../utils/objectUtils';
 import BaseComponentController from '../baseComponent.controller';
+import { openPartNumberFindForm } from '../common/partNumberFindForm/partNumberFindForm.controller';
 import { TraceableConfigurationDomain } from './traceableConfiguration.domain';
 import { TraceableConfigurationService } from './traceableConfiguration.service';
 
@@ -21,6 +23,16 @@ export class TraceableConfigurationCommonController extends BaseComponentControl
     shelfLifeUpdateModalData: any;
     findFormLoaded: any;
     clockStatePromise: any;
+    disableConfigManagementReportOpt: boolean;
+    massDataEntry: boolean;
+    partNumberMRUValues: any;
+    printRelAttachDisable: boolean;
+    reportTypeDisable: boolean;
+
+    
+    processReport: any;
+    disableLimitInput: boolean;
+    disableDeviceHistoryReportOpt: boolean;
     constructor ( name, public domain: TraceableConfigurationDomain,public  traceableConfigurationService: TraceableConfigurationService, public tipSharedService: TipSharedService ) {
        //super( 'traceableconfiguration', dataService, traceableconfigurationdomain, traceableconfigurationservice, $state, $stateParams, $q, $scope, $timeout );
         super( name,tipSharedService.dataService,tipSharedService.uiRouter,  domain, tipSharedService );
@@ -502,6 +514,239 @@ export class TraceableConfigurationCommonController extends BaseComponentControl
                 self.domain.externalDomain.sfeClockState = data.data.clock;
             }
         });
+    }
+
+    
+    shelfLifeUpdateModalClickUpdate() {
+        let params = {
+            "businessUnit":   this.userData.businessUnit,
+            "workOrderList":  this.workOrderListForShelfLifeUpdateModal,
+            "tcmInventoryPk": this.shelfLifeUpdateModalData.tcmInventoryPk
+        };
+        this.traceableConfigurationService.getLatestInventoryShelfLifeData(params).subscribe(data => {
+            if (data.message) {
+                let warningMessage = this.getVariMessage(data.message);
+                this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+            } else if (data.latestFound) {
+                this.shelfLifeUpdateModalData.manufactureDate = frmtDateToDate(data.manufactureDate);
+                this.shelfLifeUpdateModalData.shelfLifeExpirationDate = frmtDateToDate(data.shelfLifeExpirationDate);
+                this.shelfLifeUpdateModalData.remainingRoomMinutes = data.remainingRoomMinutes;
+                this.shelfLifeUpdateModalData.toolNum = data.toolNum;
+            }
+        });
+    }
+
+    shelfLifeUpdateModalClickOk() {
+        this.validateInventoryUpdate()
+            .then(() => this.getTcmInventoryPks())
+            .then((inventoryPkList) => {
+                let params = {
+                    "businessUnit":            this.userData.businessUnit,
+                    "tcmInventoryPkList":      inventoryPkList,
+                    "manufactureDate":         dateToFrmtDate(this.shelfLifeUpdateModalData.manufactureDate),
+                    "shelfLifeExpirationDate": dateToFrmtDate(this.shelfLifeUpdateModalData.shelfLifeExpirationDate),
+                    "remainingRoomMinutes":    this.shelfLifeUpdateModalData.remainingRoomMinutes,
+                    "toolNum":                 this.shelfLifeUpdateModalData.toolNum,
+                    "stockRoomLocation":       this.shelfLifeUpdateModalData.stockRoomLocation
+                };
+                this.traceableConfigurationService.updateInventoryFromTC(params).subscribe(data => {
+                    if (data.message) {
+                        let warningMessage = this.getVariMessage(data.message);
+                        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                    }
+                    //TODO
+                    //.element('#shelfLifeUpdateModal').modal('hide');
+                    if (this.name == 'tcDetail') {
+                        this.domain.dispatchEvent('TRIGGER_DEVICE_APPROVAL');
+                    }
+                });
+            });
+    }
+
+    validateInventoryUpdate() {
+        let self = this;
+        var deferred = $.Deferred();
+        if (!self.shelfLifeUpdateModalData.toolNum) {
+            if (self.imSetup.reqToolNum === 'T') {
+                self.messageDialogBoxService.show(self.getVariMessage("TOOL_NUM_REQUIRED"), self.enums.MESSAGE_DIALOG_BOX.OK);
+                deferred.reject();
+            } else {
+                deferred.resolve();
+            }
+        } else {
+            self.dataService.toolNumLookUp({
+                "toolNum":      self.shelfLifeUpdateModalData.toolNum,
+                "businessUnit": this.userData.businessUnit
+            }).then(data =>{
+                if (data.data.valid === false) {
+                    if (self.imSetup.toolNumValidate === 'V') {
+                        self.messageDialogBoxService.show(self.getVariMessage("ENTER_A_VALID_STORAGE_LOCATION"), self.enums.MESSAGE_DIALOG_BOX.OK);
+                        deferred.reject();
+                    } else if (self.imSetup.toolNumValidate === 'O') {
+                        deferred.resolve();
+                    } else {
+                        let warningMessage = self.getVariMessage("ENTER_A_VALID_STORAGE_LOCATION");
+                        return self.messageDialogBoxService.show(warningMessage, self.enums.MESSAGE_DIALOG_BOX.YESNO)
+                            .then(response => {
+                                if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                                    deferred.resolve();
+                                } else {
+                                    deferred.reject();
+                                }
+                            });
+                    }
+                } else {
+                    return self.validateStockRoomLocation()
+                        .then(response => {
+                            if (response) {
+                                deferred.resolve();
+                            } else {
+                                deferred.reject();
+                            }
+                        });
+                }
+            });
+        }
+        return deferred.promise();
+    }
+
+    getTcmInventoryPks() {
+        let deferred = $.Deferred();
+        let inventoryPkList = [];
+        let inventoryPkSet = new Set();
+        if (isNullOrEmpty(this.shelfLifeUpdateModalData.tcmInventoryPk) && this.inventoryItems.size > 0) {
+            let params = {
+                "inventoryWorkOrderDataDTOList": this.inventoryAndWorkOrderDtoList,
+                "businessUnit":                  this.userData.businessUnit
+            };
+            this.traceableConfigurationService.getTcmInventoryListByInventories(params).subscribe(data => {
+                if (data.message) {
+                    this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
+                    deferred.resolve([]);
+                } else {
+                    //TODO: CHECK DTO
+                    //data.inventoryList.forEach(item => inventoryPkSet.add(item.tcmInventoryPk));
+                    inventoryPkList = [ ...inventoryPkSet ];
+                    deferred.resolve(inventoryPkList);
+                }
+            });
+        } else {
+            inventoryPkList.push(this.shelfLifeUpdateModalData.tcmInventoryPk);
+            deferred.resolve(inventoryPkList);
+        }
+        return deferred.promise;
+    }
+
+    
+    validateStockRoomLocation() {
+        if (this.shelfLifeUpdateModalData && !this.shelfLifeUpdateModalData.toolNum) {
+            return new Promise((resolve) => {
+                resolve(true);
+            });
+        }
+        let params = {
+            "toolNum":           this.shelfLifeUpdateModalData.toolNum,
+            "businessUnit":      this.userData.businessUnit,
+            'stockRoomLocation': this.shelfLifeUpdateModalData.stockRoomLocation
+        };
+        return this.dataService.validateStockRoomLocation(params)
+            .then(data => {
+                if (data.data.message === "PLEASE_ENTER_A_VALID_STOCK_ROOM_LOCATION" || data.data.message === "LOCATION_RELATION_INVALID") {
+                    let warningMessage = this.vari[0][data.data.message];
+                    warningMessage = warningMessage.replace("(%1%)", this.shelfLifeUpdateModalData.toolNum);
+                    return  this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then( () => {
+                        //TODO
+                        //angular.element('#stockRoomLocation').focus();
+                        return false;
+                    });
+                } else if (data.data.message === "STOCK_ROOM_LOCATION_LOOKUP_WARN") {
+                    let warningMessage = this.vari[0][data.data.message];
+                    return this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then( response => {
+                        if (response === this.enums.MESSAGE_DIALOG_BOX.YES) {
+                            return true;
+                        } else {
+                            //TODO
+                            //angular.element('#stockRoomLocation').focus();
+                            return false;
+                        }
+                    });
+                }
+                return true;
+            });
+    }
+
+    downloadReport() {
+        let params = this.prepParamsForReport();
+        this.traceableConfigurationService.getValidationResultForUpplorLevel(params).subscribe( data => {
+            if (data.message) {
+                this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
+              this.tipSharedService.messageDialogBoxAngularService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+            } else {
+                if (this.validateReportRequestData()) {
+                    this.domain.tipDownloadFileComponent.downloadFileFromServer({method: 'POST', name: 'tc/getConfigurationOrHistoryReport', fields: this.prepParamsForReport()});
+                }
+            }
+        });
+        return;
+    }
+
+    prepParamsForReport() {
+        if (this.processReport.partNumber) {
+            this.dataService.addMRUEntry('partNumberMRU', this.processReport.partNumber);
+        }
+        let params = {
+            ...this.processReport,
+            'businessUnit': this.userData.businessUnit
+        };
+        return params;
+    }
+
+
+    validateReportRequestData() {
+        let isValid = true;
+        if (!this.userData.businessUnit) {
+            $log.info("Select Nonconformance before continue.");
+            isValid = false;
+        }
+        return isValid;
+    }
+
+    openPartNumberFindForm() {
+        this.findFormLoaded.partNumber = true;
+        setTimeout(() => {
+            openPartNumberFindForm(this, true);
+        }, 0);
+    }
+
+    partNumberFindFormGridClickOK(row) {
+        //TODO
+        //angular.element( '#partNumberQuery' ).modal( 'hide' );
+        if (row && row[0].partNumber) {
+            this.processReport.partNumber = row[0].partNumber;
+        }
+    }
+
+    
+    triggerLimitInput() {
+        if (this.processReport.limitNoOfLvls) {
+            this.disableLimitInput = !(this.processReport.limitNoOfLvls == true);
+        } else {
+            this.disableLimitInput = true;
+        }
+    }
+
+    reportTypeChanged() {
+        if (this.processReport.reportType != 'configManagement') {
+            this.disableDeviceHistoryReportOpt = false;
+            this.disableConfigManagementReportOpt = true;
+        } else {
+            this.disableDeviceHistoryReportOpt = true;
+            this.disableConfigManagementReportOpt = false;
+        }
+    }
+
+    useSupplierEmailChanged(){
+
     }
 
 

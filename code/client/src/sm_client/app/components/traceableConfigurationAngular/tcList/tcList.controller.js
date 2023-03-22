@@ -8,59 +8,30 @@ import { getGridInstance, gridDoubleClick, getToolBarConfig,
     initGridStateStoring, getAllSortOptions } from '../../grid/grid.controller';
 import { openAssetNumberFindForm } from '../../common/assetNumberFindForm/assetNumberFindForm.controller';
 import { runClockOn } from '../../common/sfeClock/sfeClock.controller';
-import { AfterViewInit, Component, OnDestroy, OnInit } from '@angular/core';
-import BaseComponentController from '../../baseComponent.controller';
-import { DocumentViewerQueryService } from './tcList.service';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { TraceableConfigurationService } from '../traceableConfiguration.service';
-import { TraceableConfigurationDomain } from '../traceableConfiguration.domain';
-import { TipGridConfig } from '../../tipBasicComponents/grid/grid.types';
-import { TraceableConfigurationCommonController } from '../traceableConfigurationCommon';
-import { firstValueFrom } from 'src/sm_client/app/utils/observableUtils';
-import { isNullOrUndefined } from 'src/sm_client/app/utils/objectUtils';
 
-@Component({
-	selector: 'tc-list',
-    templateUrl: './tcList.html'
-})
-export class TcListController extends TraceableConfigurationCommonController  implements OnInit, OnDestroy, AfterViewInit{
-    tcListGridContainer: string;
-    tcListConfigGenericName: string;
-    tcCompletionApprovalGridContainer: string;
-    tcCompletionApprovalGridGenericName: string;
-    messageDialogBoxService: any;
-    isScreenViewOnly: boolean;
-    needListRefresh: boolean;
-    tcListGridConfig: TipGridConfig<any>;
-    traceableConfigList: any[];
-    addCol: any;
-    queryArg: any;
-    firstLoad: boolean;
-    filter: any;
-    sortOptions: any;
-    customElementIds: any;
-    tcCompletionApprovalGridConfig: TipGridConfig<any>;
-  
-    goingToStateParam: any;
-    goingToStateWithoutSaving: string;
-    alreadyWarnedForClockOn: any;
-    constructor ( public tcListService: DocumentViewerQueryService, public traceableConfigurationService: TraceableConfigurationService , public domain: TraceableConfigurationDomain , shopfloorexecutiondomain, tipSharedService: TipSharedService ) {
-        super( "tcList", domain, traceableConfigurationService, tipSharedService )
+class TcListController extends TraceableConfigurationController {
+    constructor ( tcListService, traceableconfigurationservice, dataService, $state, traceableconfigurationdomain, $stateParams, $q, $scope, $location, $timeout, shopfloorexecutiondomain, messageDialogBoxService ) {
+        super( 'tcList', dataService, traceableconfigurationdomain, traceableconfigurationservice, $state, $stateParams, $q, $scope, $timeout, $location );
+        this.scope = $scope;
+        this.location = $location;
+        this.fromState = $stateParams.fromState;
+        this.$timeout = $timeout;
         this.domain.clear();
+        // this.tcdomain = traceableconfigurationdomain;
         this.tcListService = tcListService;
-        //this.parentScope = $scope.$parent.$parent.vm;
+        this.parentScope = $scope.$parent.$parent.vm;
         this.tcListGridContainer = this.enums.TC_LIST_GRID_CONTAINER;
         this.tcListConfigGenericName = this.enums.TC_LIST_GRID_GENERIC_NAME;
         this.tcCompletionApprovalGridContainer = this.enums.TC_LIST_GRID_CONTAINER;
         this.tcCompletionApprovalGridGenericName = this.enums.TC_LIST_GRID_GENERIC_NAME;
-        this.messageDialogBoxService = this.tipSharedService.messageDialogBoxAngularService;
-        let stateParams = this.tipSharedService.uiRouter.globals.params;
-        if (stateParams && stateParams.accessType) {
-            this.domain.accessType = stateParams.accessType;
+        this.messageDialogBoxService = messageDialogBoxService;
+
+        if ($stateParams && $stateParams.accessType) {
+            this.domain.accessType = $stateParams.accessType;
         }
 
         this.isScreenViewOnly = this.domain.accessType != "E" || this.isDisabledFromSFE();
-      
+        this.traceableConfigurationService = traceableconfigurationservice;
         this.needListRefresh = false;
 
         if (this.domain.tcListLoadedFromSFE != this.domain.isShopFloorTc) {
@@ -80,31 +51,34 @@ export class TcListController extends TraceableConfigurationCommonController  im
         }
 
         //user to navigate between Traceable Configuration records using the navigation function
-        // $scope.$on('OPERATION_CHANGED', function(event, arg) {
-        //     $log.info("getTcList OPERATION_CHANGED");
-        //     self.getTcList();
-        // });
-        this.subscribeToEventQueueService(this.domain, "OPERATION_CHANGED", (event) => {
+        $scope.$on('OPERATION_CHANGED', function(event, arg) {
             $log.info("getTcList OPERATION_CHANGED");
             self.getTcList();
         });
 
         this.traceableConfigList = [];
 
+        $scope.$on( 'tip:logout', () => {
+            $log.info( "tcList tip:logout" );
+            self.removeOrAddListeners( false );
+            var doLogout = self.cleanup( "tip:logout" );
+            if ( angular.isUndefined( doLogout ) ) {
+                doLogout = true;
+            }
+            if ( doLogout ) {
+                self.logout( true );
+            } else {
+                self.springlogout();
+            }
+        } );
 
         if ( this.vari ) {
             this.tcListGridConfig = this.getListGridConfig( this.vari );
         } else {
-            // $scope.$on( 'LANGUAGE_READY', function () {
-            //     self.vari = self.dataService.returnLanguage();
-            //     self.tcListGridConfig = self.getListGridConfig( self.vari );
-            // } );
-            this.subscribeToEventQueueService(this.domain, "LANGUAGE_READY", (event) => {
+            $scope.$on( 'LANGUAGE_READY', function () {
                 self.vari = self.dataService.returnLanguage();
                 self.tcListGridConfig = self.getListGridConfig( self.vari );
-            });
-    
-
+            } );
         }
 
         if ( this.domain.isShopFloorTc ) {
@@ -145,14 +119,9 @@ export class TcListController extends TraceableConfigurationCommonController  im
             this.domain.listRefreshForDetail = false;
         }
 
-        // $scope.$on('SEND_QB_PREP', function (event, arg) {
-        //     $log.info("Broadcast for prep_querybuilder");
-        //     $scope.$broadcast("PREP_QUERYBUILDER", self.queryArg);
-        // });
-
-        this.subscribeToEventQueueService(this.domain, "SEND_QB_PREP", (event) => {
-            $log.info("Broadcast for prep_querybuilder")
-            this.domain.dispatchEvent("PREP_QUERYBUILDER", self.queryArg);
+        $scope.$on('SEND_QB_PREP', function (event, arg) {
+            $log.info("Broadcast for prep_querybuilder");
+            $scope.$broadcast("PREP_QUERYBUILDER", self.queryArg);
         });
 
         // this.tcListGridConfig = this.getListGridConfig( self.vari );
@@ -169,29 +138,15 @@ export class TcListController extends TraceableConfigurationCommonController  im
         this.filter = null;
     }
 
-    ngOnInit(): void {
-       super.onInit();
-
-
-    }
-    ngOnDestroy(): void {
-       super.onDestroy();
-    }
-    ngAfterViewInit(): void {
-        
-    }
-   
-
     loadMapSource() {
         if (!this.domain.tcList) {
             this.domain.tcList = [];
         }
-        //TODO
-        // this.mapSource = new DevExpress.data.DataSource({
-        //     "store":    this.domain.tcList.slice(),
-        //     "paginate": false
-        // });
-        //this.domain.currentGridResults = this.mapSource.store()._array.slice();
+        this.mapSource = new DevExpress.data.DataSource({
+            "store":    this.domain.tcList.slice(),
+            "paginate": false
+        });
+        this.domain.currentGridResults = this.mapSource.store()._array.slice();
     }
 
     // Navigation
@@ -254,9 +209,8 @@ export class TcListController extends TraceableConfigurationCommonController  im
     changeSelectedRow () {
         let dataGrid = getGridInstance(this.tcListGridContainer);
         dataGrid.selectRows(this.domain.tcSelectedRow, false).then(()=>{
-            setTimeout(()=> {
-                //TODO
-                //this.scrollToSelectedListRow(dataGrid, this.domain.currentRecordIndex);
+            this.$timeout(()=> {
+                this.scrollToSelectedListRow(dataGrid, this.domain.currentRecordIndex);
             }, 100);
         });
     }
@@ -284,63 +238,63 @@ export class TcListController extends TraceableConfigurationCommonController  im
             e.component.beginUpdate();
             superOnContentReady( e, true );
 
-            // if (self.domain.tcList && self.domain.tcList.length > 0 && self.firstLoad) {
-            //     self.firstLoad = false;
-            //     if (!lodash.isEqual(self.domain.gridSettings, {})) {
-            //         self.domain.gridSettings.selectedRowKeys = [];
-            //         e.component.state(self.domain.gridSettings);
-            //     }
+            if (self.domain.tcList && self.domain.tcList.length > 0 && self.firstLoad) {
+                self.firstLoad = false;
+                if (!lodash.isEqual(self.domain.gridSettings, {})) {
+                    self.domain.gridSettings.selectedRowKeys = [];
+                    e.component.state(self.domain.gridSettings);
+                }
 
-            //     if (this.domain.allSelectedListRows.length == 0) {
-            //         if (this.domain.currentRecordIndex == -1) {
-            //             this.domain.currentRecordIndex = 0;
-            //         }
-            //         this.domain.tcSelectedRow = this.domain.currentGridResults[this.domain.currentRecordIndex];
-            //         this.domain.partNumberList = [];
-            //         this.domain.partList = [];
-            //         if (this.domain.tcSelectedRow) {
-            //             this.domain.partNumberList.push(this.domain.tcSelectedRow.ulPartNumber);
-            //             this.domain.partList.push({
-            //                 "partNo":   this.domain.tcSelectedRow.ulPartNumber,
-            //                 "ulsn":     this.domain.tcSelectedRow.ulsn,
-            //                 "ulRev":    this.domain.tcSelectedRow.ulRev,
-            //                 "partDesc": this.domain.tcSelectedRow.partDescription
-            //             });
-            //         }
-            //         this.changeSelectedRow();
-            //     } else {
-            //         e.component.selectRows(this.domain.allSelectedListRows, false);
-            //     }
-            // }
+                if (this.domain.allSelectedListRows.length == 0) {
+                    if (this.domain.currentRecordIndex == -1) {
+                        this.domain.currentRecordIndex = 0;
+                    }
+                    this.domain.tcSelectedRow = this.domain.currentGridResults[this.domain.currentRecordIndex];
+                    this.domain.partNumberList = [];
+                    this.domain.partList = [];
+                    if (this.domain.tcSelectedRow) {
+                        this.domain.partNumberList.push(this.domain.tcSelectedRow.ulPartNumber);
+                        this.domain.partList.push({
+                            "partNo":   this.domain.tcSelectedRow.ulPartNumber,
+                            "ulsn":     this.domain.tcSelectedRow.ulsn,
+                            "ulRev":    this.domain.tcSelectedRow.ulRev,
+                            "partDesc": this.domain.tcSelectedRow.partDescription
+                        });
+                    }
+                    this.changeSelectedRow();
+                } else {
+                    e.component.selectRows(this.domain.allSelectedListRows, false);
+                }
+            }
 
-            // self.domain.allSelectedListRows = e.component.getSelectedRowsData();
+            self.domain.allSelectedListRows = e.component.getSelectedRowsData();
 
-            // self.mapSource.filter(self.filter ? self.filter : null);
-            // self.mapSource.sort(self.sortOptions ? self.sortOptions : null);
-            // let newFilter = e.component.getCombinedFilter();
-            // let newSortOptions = getAllSortOptions(e.component);
+            self.mapSource.filter(self.filter ? self.filter : null);
+            self.mapSource.sort(self.sortOptions ? self.sortOptions : null);
+            let newFilter = e.component.getCombinedFilter();
+            let newSortOptions = getAllSortOptions(e.component);
 
-            // let isFilterOrSortChanged = self.isNewFilterOrSortApplied(self.filter, newFilter, self.sortOptions, newSortOptions);
+            let isFilterOrSortChanged = self.isNewFilterOrSortApplied(self.filter, newFilter, self.sortOptions, newSortOptions);
 
-            // if (isFilterOrSortChanged) {
-            //     self.filter = newFilter;
-            //     self.sortOptions = newSortOptions;
-            //     self.mapSource.filter(self.filter ? self.filter : null);
-            //     self.mapSource.sort(self.sortOptions ? self.sortOptions : null);
-            //     self.domain.currentGridResults = self.mapSource.store()._array.slice();
+            if (isFilterOrSortChanged) {
+                self.filter = newFilter;
+                self.sortOptions = newSortOptions;
+                self.mapSource.filter(self.filter ? self.filter : null);
+                self.mapSource.sort(self.sortOptions ? self.sortOptions : null);
+                self.domain.currentGridResults = self.mapSource.store()._array.slice();
 
-            //     if (self.filter || self.sortOptions) {
-            //         self.mapSource.load().done((items) => {
-            //             $log.info('My filtered datasource', items);
-            //             self.domain.currentGridResults = items;
-            //             self.setRecordAfterSortOrFilterChanged();
-            //         });
-            //     } else {
-            //         self.setRecordAfterSortOrFilterChanged();
-            //     }
-            // }
-            // self.domain.gridSettings = e.component.state();
-            // e.component.endUpdate();
+                if (self.filter || self.sortOptions) {
+                    self.mapSource.load().done((items) => {
+                        $log.info('My filtered datasource', items);
+                        self.domain.currentGridResults = items;
+                        self.setRecordAfterSortOrFilterChanged();
+                    });
+                } else {
+                    self.setRecordAfterSortOrFilterChanged();
+                }
+            }
+            self.domain.gridSettings = e.component.state();
+            e.component.endUpdate();
         };
         gridConfig.onRowClick = ( e ) => {
             $log.info( 'onRowClick', e );
@@ -395,9 +349,9 @@ export class TcListController extends TraceableConfigurationCommonController  im
         this.changeSelectedRow();
     }
 
-    getTcList(params?:any, qsource?:any) {
+    getTcList(params, qsource) {
         if (qsource == 'QF') {
-            this.domain.qfQuery = lodash.cloneDeep(params);
+            this.domain.qfQuery = angular.copy(params);
         }
         if (qsource == 'QF' || qsource == 'QB') {
             this.clearGridSelection();
@@ -408,15 +362,14 @@ export class TcListController extends TraceableConfigurationCommonController  im
                     "workOrder":    this.domain.externalDomain.selectedWorkOrderData.workOrder,
                     "businessUnit": this.userData.businessUnit
                 };
-                this.tcListService.getTraceableConfigList(wparams).subscribe(data => {
+                this.tcListService.getTraceableConfigList(wparams).then(data => {
                     this.domain.tcSelectedRow = null;
                     this.domain.allSelectedListRows = [];
                     this.domain.currentRecordIndex = -1;
                     let message = data.message;
                     if (message) {
                         this.warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
-                        //angular.element('#warningMessageTcList').modal('show');
-                        this.tipSharedService.messageDialogBoxAngularService.show(this.warningMessage,this.enums.MESSAGE_DIALOG_BOX.OK);
+                        angular.element('#warningMessageTcList').modal('show');
                         this.domain.tcList = [];
                         this.loadMapSource();
                     } else {
@@ -433,11 +386,11 @@ export class TcListController extends TraceableConfigurationCommonController  im
             this.domain.lastQuery = params;
             if (params) {
                 params.rStatus = this.addCol.active.val ? 'A' : 'D';
-                this.tcListService.queryTraceableList(params).subscribe(data => {
+                this.tcListService.queryTraceableList(params).then(data => {
                     let message = data.message;
-                    if (message && !this.isMessageTypeInfo(message, data.messageType)) {
+                    if (message && !this.isMessageTypeInfo(message, data.messageType, this.messageDialogBoxService)) {
                         this.warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
-                        this.tipSharedService.messageDialogBoxAngularService.show(this.warningMessage,this.enums.MESSAGE_DIALOG_BOX.OK);
+                        angular.element('#warningMessageTcList').modal('show');
                     } else {
                         this.domain.tcList = data.tcList;
                         this.domain.tcSelectedRow = null;
@@ -453,9 +406,9 @@ export class TcListController extends TraceableConfigurationCommonController  im
 
     navigateDetailsPage() {
         if (this.domain.isShopFloorTc ) {
-            this.tipSharedService.uiRouter.stateService.go( 'app.shopfloorexecution.sfetraceableconfiguration.sfetcdetail' );
+            this.$state.go( 'app.shopfloorexecution.sfetraceableconfiguration.sfetcdetail' );
         } else {
-            this.tipSharedService.uiRouter.stateService.go( 'app.traceableconfiguration.tcdetail' );
+            this.$state.go( 'app.traceableconfiguration.tcdetail' );
         }
     }
 
@@ -547,7 +500,7 @@ export class TcListController extends TraceableConfigurationCommonController  im
             "snUpperLevelPkList": snUpperLevelPkList
         };
 
-        this.tcListService.getTcCompletionApprovalRecords(params).subscribe(data => {
+        this.tcListService.getTcCompletionApprovalRecords(params).then(data => {
             if (data.message) {
                 this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
@@ -601,7 +554,7 @@ export class TcListController extends TraceableConfigurationCommonController  im
                 "deviceApprovalListToApprove": tcToApproveList,
                 "businessUnit":                this.userData.businessUnit
             };
-            this.tcListService.massApproveTc(params).subscribe(data => {
+            this.tcListService.massApproveTc(params).then(data => {
                 if (data.message) {
                     this.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
@@ -659,7 +612,7 @@ export class TcListController extends TraceableConfigurationCommonController  im
                         "snSetupSn":                this.domain.snSetup.snsetupSn,
                         "businessUnit":             this.userData.businessUnit
                     };
-                    this.tcListService.massCompleteTc(params).subscribe(data => {
+                    this.tcListService.massCompleteTc(params).then(data => {
                         if (data.message) {
                             this.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
                         } else {
@@ -695,7 +648,7 @@ export class TcListController extends TraceableConfigurationCommonController  im
             "ulsnList":     listToComplete.map(row => row.ulsn),
             "businessUnit": this.userData.businessUnit
         };
-        return firstValueFrom(this.tcListService.getLowerLevelListByUlsnList(params)).then(data =>{
+        return this.tcListService.getLowerLevelListByUlsnList(params).then(data =>{
             if (data.message) {
                 this.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else if (data.tcDetailListForUpperLevel && data.tcDetailListForUpperLevel.length > 0) {
@@ -742,7 +695,7 @@ export class TcListController extends TraceableConfigurationCommonController  im
     getPartNumberAndTraceByInventorySetFromSelectedUpperLevels() {
         let partNumberSet = new Set();
         let traceByInventorySet = new Set();
-        if (!isNullOrUndefined(this.domain.allSelectedListRows)) {
+        if (!this.isNullOrUndefined(this.domain.allSelectedListRows)) {
             this.domain.allSelectedListRows.forEach(item => {
                 partNumberSet.add(item.ulPartNumber);
                 traceByInventorySet.add(item.traceByInventoryItemNumber ? item.traceByInventoryItemNumber : "F");
@@ -776,7 +729,7 @@ export class TcListController extends TraceableConfigurationCommonController  im
             "readOnly":  false
         };
         this.findFormLoaded.assetNumber = true;
-        setTimeout(() => {
+        this.$timeout(() => {
             openAssetNumberFindForm(this, false, gtData);
             angular.element('#assetNumberQuery').modal('show');
             // angular.element('#assetNumberQuery').on('hide.bs.modal', () => {
@@ -802,14 +755,14 @@ export class TcListController extends TraceableConfigurationCommonController  im
         dataGrid.deselectRows(keys);
     }
 
-    cleanup ( eventType, transitionInfo ) {
+    cleanup ( eventType, event ) {
         $log.info( "cleanup eventType =" + eventType );
         var doLogout = true;
         switch ( eventType ) {
             case "stateChange":
-                this.goingToStateWithoutSaving = transitionInfo.getGoingToState();
-                this.goingToStateParam = transitionInfo.getGoingToStateParams();
-                if (transitionInfo && this.domain.isShopFloorTc &&
+                this.goingToStateWithoutSaving = super.getGoingToState();
+                this.goingToStateParam = super.getGoingToStateParams();
+                if (event && this.domain.isShopFloorTc &&
                 !this.alreadyWarnedForClockOn &&
                 (this.goingToStateWithoutSaving.includes("app.shopfloorexecution.sfetraceableconfiguration"))) {
                     if (this.userData.businessUnitObj.gBusinessUnitExt.sfeClockOnAutoPrompt === "T" && !this.isDisabledFromSFE()) {
@@ -821,8 +774,8 @@ export class TcListController extends TraceableConfigurationCommonController  im
                             if ( result.clockedOn ) {
                                 this.getClockState();
                             }
-                            setTimeout(() => {
-                                this.tipSharedService.uiRouter.stateService.go(this.goingToStateWithoutSaving, this.goingToStateParam);
+                            this.$timeout(() => {
+                                this.$state.go(this.goingToStateWithoutSaving, this.goingToStateParam);
                             }, 100);
                         });
                         event.preventDefault();
@@ -855,12 +808,12 @@ export class TcListController extends TraceableConfigurationCommonController  im
             "typeRev":      this.domain.snSetup.snsetupSn,
             "businessUnit": this.userData.businessUnit
         };
-        return super.loadUILayout(params).then((result:any) => {
+        return super.loadUILayout(params).then(result => {
             if (result & result.mesasge) {
                 this.messageDialogBoxService.show(this.getVariMessage(result.message), this.enums.MESSAGE_DIALOG_BOX.OK);
-            } else if (result && lodash.isString(result.layoutObject)) {
+            } else if (result && angular.isString(result.layoutObject)) {
                 this.customElementIds = [];
-                let uiLayoutObj = JSON.parse(result.layoutObject);
+                let uiLayoutObj = angular.fromJson(result.layoutObject);
                 if (uiLayoutObj) {
                     uiLayoutObj.lowerLevelView.forEach(item => {
                         if (item.isCustomElement) {
@@ -878,4 +831,4 @@ export class TcListController extends TraceableConfigurationCommonController  im
     }
 }
 
-
+export default TcListController;

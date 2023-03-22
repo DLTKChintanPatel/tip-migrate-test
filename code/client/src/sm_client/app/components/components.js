@@ -41,7 +41,7 @@ import './dashboard/chartWizard/chartWizard';
 // import './fai/fai';
 import './snTestInspectionTracebleConfigMaintenance/snTestInspTcMaintenance';
 import './documentViewer/documentViewer';
-import './traceableConfiguration/traceableConfiguration';
+//import './traceableConfiguration/traceableConfiguration';
 // import tcSessionVariables from './traceableConfiguration/tcSessionVariables1/tcSessionVariables';
 import './traceableConfiguration/traceConfigMassDataEntry/traceConfigMassDataEntry';
 import './masterData/masterData';
@@ -198,7 +198,7 @@ export default angular.module('app.components', [
     'app.documentviewer',
     // 'app.ipcommoncriteria',
     'app.masterdata',
-    'app.traceableconfiguration',
+    //'app.traceableconfiguration',
     // 'app.deviceapproval',
     'app.sntestinsptcmaintenance',
     // 'app.operationtocommonrelation',

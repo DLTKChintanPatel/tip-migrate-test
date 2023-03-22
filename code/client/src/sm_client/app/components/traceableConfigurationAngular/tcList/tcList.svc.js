@@ -1,64 +1,49 @@
 // LINT_TAG 32A936D37E760869D30F109857A812100AD0AF47A61E672E9888F708C841E386
 'use strict';
 
-import { Injectable } from "@angular/core";
-import angular from "angular";
-import { map } from "rxjs/operators";
-import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
-import { ConfigHistReportRequestDTO } from "src/sm_client/app/common/dataservice/dto/configHistReportRequestDTO.model";
-import { QueryRequestDTO } from "src/sm_client/app/common/dataservice/dto/queryRequestDTO.model";
-import { TcCompletionApprovalRecordsRequestDTO } from "src/sm_client/app/common/dataservice/dto/tcCompletionApprovalRecordsRequestDTO.model";
-import { TcListRequestDTO } from "src/sm_client/app/common/dataservice/dto/tcListRequestDTO.model";
-import { TcLowerLevelListsForMassCompleteRequestDTO } from "src/sm_client/app/common/dataservice/dto/tcLowerLevelListsForMassCompleteRequestDTO.model";
-import { TcMassApproveRequestDTO } from "src/sm_client/app/common/dataservice/dto/tcMassApproveRequestDTO.model";
-import { TcMassCompleteRequestDTO } from "src/sm_client/app/common/dataservice/dto/tcMassCompleteRequestDTO.model";
-import { TraceableConfigurationSetupRequestDTO } from "src/sm_client/app/common/dataservice/dto/traceableConfigurationSetupRequestDTO.model";
-import { TipGridColumn } from "../../tipBasicComponents/grid/grid.types";
-@Injectable({
-    providedIn: 'root' 
-})
-export class DocumentViewerQueryService {
-    
-    constructor ( public angularDataService: AngularDataService ) {}
-
-    getTcSetup ( params: TraceableConfigurationSetupRequestDTO ) {
-       return this.angularDataService.getTcSetup(params).pipe(map(response => response.body));
+class documentViewerQueryService {
+    constructor ( dataService ) {
+        this.dataService = dataService;
     }
 
-    getTraceableConfigList ( params: TcListRequestDTO ) {
-        return this.angularDataService.getTraceableConfigList(params).pipe(map(response => response.body));
+    getTcSetup ( params ) {
+        return this.dataService.getTcSetup( params ).then( result => result.data );
     }
 
-    queryTraceableList ( params: QueryRequestDTO ) {
-        return this.angularDataService.queryTraceableList(params).pipe(map(response => response.body));
+    getTraceableConfigList ( params ) {
+        return this.dataService.getTraceableConfigList( params ).then( result => result.data );
     }
 
-    getValidationResultForUpplorLevel (params: ConfigHistReportRequestDTO ) {
-       return this.angularDataService.getValidationResultForUpplorLevel(params).pipe(map(response => response.body));
+    queryTraceableList ( params ) {
+        return this.dataService.queryTraceableList( params ).then( result => result.data );
     }
 
-    getTcListGridColumns ( lang: Map<string, string> ) {
-        let columns: Array<TipGridColumn> = [
+    getValidationResultForUpplorLevel (params ) {
+        return this.dataService.getValidationResultForUpplorLevel(params).then( result => result.data );
+    }
+
+    getTcListGridColumns ( lang ) {
+        let columns = [
             {
                 "alignment": 'center',
                 "dataField": 'ulSerialNumber',
-                "caption":  lang['UPPER_LEVEL_SERIAL_NUMBER']
+                "caption":   lang.UPPER_LEVEL_SERIAL_NUMBER
             },
             {
                 "alignment": 'center',
                 "dataField": 'ulLotCode',
-                "caption":  lang['LOT_CODE']
+                "caption":   lang.LOT_CODE
             },
             {
                 "alignment": 'center',
                 "dataField": 'ulOperation',
-                "caption":  lang['OPERATION_CODE']
+                "caption":   lang.OPERATION_CODE
             },
             {
                 "alignment":          'center',
                 "dataField":          'isConfigComplete',
                 "dataType":           "boolean",
-                "caption":           lang['CONFIGURATION_COMPLETE'],
+                "caption":            lang.CONFIGURATION_COMPLETE,
                 "calculateCellValue": function ( data ) {
                     let cellvalue = ( data.isConfigComplete == 'T' || data.isConfigComplete == true ) ? true : false;
                     return cellvalue;
@@ -72,7 +57,7 @@ export class DocumentViewerQueryService {
                 "alignment":          'center',
                 "dataField":          'deviceApproved',
                 "dataType":           "boolean",
-                "caption":           lang['DEVICE_APPROVED'],
+                "caption":            lang.DEVICE_APPROVED,
                 "calculateCellValue": function ( data ) {
                     let cellvalue = ( data.deviceApproved == 'T' || data.deviceApproved == true ) ? true : false;
                     return cellvalue;
@@ -86,48 +71,48 @@ export class DocumentViewerQueryService {
                 "alignment": 'center',
                 "dataType":  "date",
                 "dataField": 'dateModified',
-                "caption":  lang['DATE_REVISED']
+                "caption":   lang.DATE_REVISED
             },
             {
                 "alignment": 'center',
                 "dataField": 'whoModified',
-                "caption":  lang['REVISED_BY']
+                "caption":   lang.REVISED_BY
             },
             {
                 "alignment": 'center',
                 "dataField": 'ulPartNumber',
-                "caption":  lang['UPPER_LEVEL_PART_NUMBER']
+                "caption":   lang.UPPER_LEVEL_PART_NUMBER
             },
             {
                 "alignment": 'center',
                 "dataField": 'partDescription',
-                "caption":  lang['DESCRIPTION']
+                "caption":   lang.DESCRIPTION
             },
             {
                 "alignment": 'center',
                 "dataField": 'partCriticality',
-                "caption":  lang['PART_CRITICALITY_CODE']
+                "caption":   lang.PART_CRITICALITY_CODE
             },
             {
                 "alignment": 'center',
                 "dataField": 'ulPartRev',
-                "caption":  lang['PART_REVISION']
+                "caption":   lang.PART_REVISION
             },
             {
                 "alignment": 'center',
                 "dataField": 'workOrder',
-                "caption":  lang['UPPER_LEVEL_WORK_ORDER']
+                "caption":   lang.UPPER_LEVEL_WORK_ORDER
             },
             {
                 "alignment": 'center',
                 "dataField": 'ulReceiverNumber',
-                "caption":  lang['UPPER_LEVEL_RECEIVER_NUMBER']
+                "caption":   lang.UPPER_LEVEL_RECEIVER_NUMBER
             },
             {
                 "alignment":          'center',
                 "dataType":           "boolean",
                 "dataField":          'externallyManaged',
-                "caption":           lang['EXTERNALLY_MANAGED'],
+                "caption":            lang.EXTERNALLY_MANAGED,
                 "calculateCellValue": function ( data ) {
                     let cellvalue = ( data.externallyManaged == 'T' || data.externallyManaged == true ) ? true : false;
                     return cellvalue;
@@ -140,75 +125,75 @@ export class DocumentViewerQueryService {
             {
                 "alignment": 'center',
                 "dataField": 'customerSerialNumber',
-                "caption":  lang['CUSTOMER_SERIAL_NUMBER']
+                "caption":   lang.CUSTOMER_SERIAL_NUMBER
             },
             {
                 "alignment": 'center',
                 "dataField": 'ulRev',
-                "caption":  lang['CONFIGURATION_REVISION']
+                "caption":   lang.CONFIGURATION_REVISION
             },
             {
                 "alignment": 'center',
                 "dataField": 'ulQuantity',
-                "caption":  lang['QUANTITY']
+                "caption":   lang.QUANTITY
             },
             {
                 "alignment": 'center',
                 "dataField": 'ulDateCode',
                 "dataType":  'date',
-                "caption":  lang['DATE_CODE']
+                "caption":   lang.DATE_CODE
             },
             {
                 "alignment": 'center',
                 "dataField": 'ulHeatCode',
-                "caption":  lang['HEAT_CODE']
+                "caption":   lang.HEAT_CODE
             },
             {
                 "alignment": 'center',
                 "dataField": 'ulTraceCode',
-                "caption":  lang['TRACE_CODE']
+                "caption":   lang.TRACE_CODE
             },
             {
                 "alignment": 'center',
                 "dataType":  "date",
                 "dataField": 'configEffDate',
-                "caption":  lang['DATE_CONFIGURATION_EFFECTIVE']
+                "caption":   lang.DATE_CONFIGURATION_EFFECTIVE
             },
             {
                 "alignment": 'center',
                 "dataField": 'storedUid',
-                "caption":  lang['STORED_UID']
+                "caption":   lang.STORED_UID
             },
             {
                 "alignment": 'center',
                 "dataField": 'concatenatedUid',
-                "caption":  lang['CONCATENATED_UID']
+                "caption":   lang.CONCATENATED_UID
             },
             {
                 "alignment": 'center',
                 "dataField": 'drawingRev',
-                "caption":  lang['DRAWING_REVISION']
+                "caption":   lang.DRAWING_REVISION
             },
             {
                 "alignment": 'center',
                 "dataField": 'drawingNumber',
-                "caption":  lang['DRAWING_NUMBER']
+                "caption":   lang.DRAWING_NUMBER
             },
             {
                 "alignment": 'center',
                 "dataField": 'systemVersion',
-                "caption":  lang['SYSTEM_VERSION']
+                "caption":   lang.SYSTEM_VERSION
             },
             {
                 "alignment": 'center',
                 "dataField": 'systemRevision',
-                "caption":  lang['SYSTEM_REVISION']
+                "caption":   lang.SYSTEM_REVISION
             },
             {
                 "alignment":          'center',
                 "dataType":           "boolean",
                 "dataField":          'lineReplaceableUnit',
-                "caption":           lang['LINE_REPLACEMENT_UNIT'],
+                "caption":            lang.LINE_REPLACEMENT_UNIT,
                 "calculateCellValue": function ( data ) {
                     let cellvalue = ( data.lineReplaceableUnit == 'T' || data.lineReplaceableUnit == true ) ? true : false;
                     return cellvalue;
@@ -222,7 +207,7 @@ export class DocumentViewerQueryService {
                 "alignment":          'center',
                 "dataType":           "boolean",
                 "dataField":          'customerReportable',
-                "caption":           lang['CUSTOMER_REPORTABLE'],
+                "caption":            lang.CUSTOMER_REPORTABLE,
                 "calculateCellValue": function ( data ) {
                     let cellvalue = ( data.customerReportable == 'T' || data.customerReportable == true ) ? true : false;
                     return cellvalue;
@@ -235,43 +220,43 @@ export class DocumentViewerQueryService {
             {
                 "alignment": 'center',
                 "dataField": 'ulPartPlanner',
-                "caption":  lang['PART_PLANNER']
+                "caption":   lang.PART_PLANNER
             },
             {
                 "alignment": 'center',
                 "dataField": 'inventoryItemNumber',
-                "caption":  lang['UPPER_LEVEL_INVENTORY_ITEM_NUMBER']
+                "caption":   lang.UPPER_LEVEL_INVENTORY_ITEM_NUMBER
             }
         ];
         return columns;
     }
 
-    getTcCompletionApprovalGridColumns(lang: Map<string, string>, self ) {
-        let columns: Array<TipGridColumn> = [
+    getTcCompletionApprovalGridColumns(lang, self) {
+        let columns = [
             {
                 "alignment": 'center',
                 "dataField": 'ulSerialNumber',
-                "caption":  lang['SERIAL_NUMBER']
+                "caption":   lang.SERIAL_NUMBER
             },
             {
                 "alignment": 'center',
                 "dataField": 'ulLotCode',
-                "caption":  lang['LOT_CODE']
+                "caption":   lang.LOT_CODE
             },
             {
                 "alignment": 'center',
                 "dataField": 'inventoryItemNumber',
-                "caption":  lang['INVENTORY_ITEM_NUMBER']
+                "caption":   lang.INVENTORY_ITEM_NUMBER
             },
             {
                 "alignment": 'center',
                 "dataField": 'workOrder',
-                "caption":  lang['WORK_ORDER']
+                "caption":   lang.WORK_ORDER
             },
             {
                 "alignment":    'center',
                 "dataField":    'ulPartNumber',
-                "caption":     lang['PART_NUMBER'],
+                "caption":      lang.PART_NUMBER,
                 "cellTemplate": (container, options) => {
                     container.append(options.data.ulPartNumber);
                     if (options.data.ulPartNumber) {
@@ -301,7 +286,7 @@ export class DocumentViewerQueryService {
                 "alignment":          'center',
                 "dataField":          'isConfigComplete',
                 "dataType":           "boolean",
-                "caption":           lang['CONFIGURATION_COMPLETE'],
+                "caption":            lang.CONFIGURATION_COMPLETE,
                 "calculateCellValue": function ( data ) {
                     let cellvalue = ( data.isConfigComplete == 'T' || data.isConfigComplete == true ) ? true : false;
                     return cellvalue;
@@ -315,7 +300,7 @@ export class DocumentViewerQueryService {
                 "alignment":          'center',
                 "dataField":          'deviceApproved',
                 "dataType":           "boolean",
-                "caption":           lang['DEVICE_APPROVED'],
+                "caption":            lang.DEVICE_APPROVED,
                 "calculateCellValue": function ( data ) {
                     let cellvalue = ( data.deviceApproved == 'T' || data.deviceApproved == true ) ? true : false;
                     return cellvalue;
@@ -328,27 +313,32 @@ export class DocumentViewerQueryService {
             {
                 "alignment": 'center',
                 "dataField": 'passFail',
-                "caption":  lang['PASS_FAIL']
+                "caption":   lang.PASS_FAIL
             }
         ];
         return columns;
     }
 
-    getTcCompletionApprovalRecords (params: TcCompletionApprovalRecordsRequestDTO) {
-       return this.angularDataService.getTcCompletionApprovalRecords(params).pipe(map(response => response.body));
+    getTcCompletionApprovalRecords (params) {
+        return this.dataService.getTcCompletionApprovalRecords(params).then( result => result.data );
     }
 
-    massApproveTc (params: TcMassApproveRequestDTO) {
-       return this.angularDataService.massApproveTc(params).pipe(map(response => response.body));
+    massApproveTc (params) {
+        return this.dataService.massApproveTc(params).then( result => result.data );
     }
 
-    massCompleteTc (params: TcMassCompleteRequestDTO) {
-       return this.angularDataService.massCompleteTc(params).pipe(map(response => response.body));
+    massCompleteTc (params) {
+        return this.dataService.massCompleteTc(params).then( result => result.data );
     }
 
-    getLowerLevelListByUlsnList (params: TcLowerLevelListsForMassCompleteRequestDTO ) {
-       return this.angularDataService.getLowerLevelListByUlsnList(params).pipe(map(response => response.body));
+    getLowerLevelListByUlsnList (params ) {
+        return this.dataService.getLowerLevelListByUlsnList(params).then( result => result.data );
     }
 
+    static factory ( dataService ) {
+        return new documentViewerQueryService( dataService );
+    }
 }
 
+documentViewerQueryService.factory.$inject = [ 'dataService' ];
+export default documentViewerQueryService;

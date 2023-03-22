@@ -5,6 +5,7 @@ import $log from 'hlog';
 import { EventQueueService } from '../../appEvent/event.queue.service';
 import { TipAttachmentBarCameraComponent } from '../tipBasicComponents/tip-attachment-bar/tip-attachment-bar-camera/tip-attachment-bar-camera.component';
 import { TipAttachmentBarComponent } from '../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
+import { TipDownloadFileComponent } from '../tipBasicComponents/tip-download-file/tip-download-file.component';
 
 export type TraceableConfigurationDomainEventTypes = "TRIGGER_DEVICE_APPROVAL" | "PREP_QUERYBUILDER"
 @Injectable({
@@ -48,6 +49,7 @@ export class TraceableConfigurationDomain extends EventQueueService<TraceableCon
     lastQuery: any;
     gridSettings: any;
     qfQuery: any;
+    tipDownloadFileComponent: TipDownloadFileComponent;
     tcDetailListForUpperLevel: any;
     constructor () {
         super();
@@ -81,6 +83,34 @@ export class TraceableConfigurationDomain extends EventQueueService<TraceableCon
         this.listRefreshForDetail = false;
         this.allAttachmentBarSettings = [];
         this.showEventIntervalSegments = false;
+    }
+
+    getOriginalTcListGridResults(){
+        return this.tcList;
+    }
+
+    getCurrentTcListGridResults(){
+        return this.currentGridResults;
+    }
+
+    getSelectedListRow(){
+        return this.tcSelectedRow;
+    }
+
+    getSelectedRowIndex(){
+        return this.currentRecordIndex;
+    }
+
+    setCurrentTcListGridResults(data){
+        this.currentGridResults = data;
+    }
+
+    setSelectedListRow(data){
+        this.tcSelectedRow = data;
+    }
+
+    setSelectedRowIndex(index) {
+        this.currentRecordIndex = index;
     }
     
 

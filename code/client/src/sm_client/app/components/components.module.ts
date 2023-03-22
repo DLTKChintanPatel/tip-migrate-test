@@ -131,6 +131,8 @@ import { FaiModule } from "./fai/fai.module";
 import { ConfigurationInterfaceModule } from "./configurationInterface/configurationInterface.module";
 import { IpLotCertificationLetterModule } from "./ipInspect/ipReport/ipLotCertificationLetter/ipLotCertificationLetter.module";
 import { DefaultCalibrationModule } from "./codeMaintenance/defaultCalibration/defaultCalibration.module";
+import { TraceableConfigurationModule } from "./traceableConfigurationAngular/traceableConfiguration.module";
+//import { TraceableConfigurationModule } from "./traceableConfiguration/traceableConfiguration.module";
 
 @NgModule({
   imports: [
@@ -270,6 +272,7 @@ CharManagementModule,
     ConfigurationInterfaceModule,
     IpLotCertificationLetterModule,
     DefaultCalibrationModule,
+    TraceableConfigurationModule,
   ],
   entryComponents: []
 })
