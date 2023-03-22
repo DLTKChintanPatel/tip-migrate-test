@@ -24,7 +24,7 @@ export class LoggedInUsersDomain extends EventQueueService<LoggedInUsersDomainEv
     currentRecordIndex: number;
     currentGridResults: (TempEmptyModel) [];
     recordEdited: boolean;
-    currentSelectedRecord: TempEmptyModel;
+    currentSelectedRecord: TempEmptyModel; // todo: response dto object type 
     originalGridData: (TempEmptyModel) [];
     newRecord: boolean;
     queryData: queryDataType; 
@@ -37,7 +37,7 @@ export class LoggedInUsersDomain extends EventQueueService<LoggedInUsersDomainEv
     viewOnly: boolean;
     showAllBu: boolean;
     customTabInfoListSettings: CustomTabInfoListSettings;
-    loggedInUsersListGridData : any[];
+    loggedInUsersListGridData : any[]; // todo: delcear data type 
 
     constructor(){
         super();
@@ -65,7 +65,7 @@ export class LoggedInUsersDomain extends EventQueueService<LoggedInUsersDomainEv
         ]
     }
 
-    onBusinessUnitUpdated(userData: any) {
+    onBusinessUnitUpdated(userData: any) { // todo: add return type 
         this.businessUnit = userData.businessUnit
     }
 
