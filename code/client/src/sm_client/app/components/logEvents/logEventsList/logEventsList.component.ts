@@ -45,7 +45,7 @@ export class LogEventsList extends BaseComponentController implements OnInit, On
         uiRouter : UIRouter, tipSharedService: TipSharedService
 
     ){
-        super("listEventsList", dataService, uiRouter,logEventsDomain,tipSharedService )
+        super("logEventsList", dataService, uiRouter,logEventsDomain,tipSharedService )
         
         this.logEventsListService = logEventsListService;
         this.domain = logEventsDomain;

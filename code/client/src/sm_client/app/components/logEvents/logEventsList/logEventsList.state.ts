@@ -6,8 +6,8 @@ import { LogEventsList } from "./logEventsList.component";
 
 
 export const logEventsListState: Ng2StateDeclaration = {
-    name: "app.nonconformance",
-    url: "/nonconformance",
+    name: "app.logevents.logeventslist",
+    url: "/logeventslist",
     component: LogEventsList
 }
 

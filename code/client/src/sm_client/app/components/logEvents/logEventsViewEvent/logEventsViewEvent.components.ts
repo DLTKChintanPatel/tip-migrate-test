@@ -15,7 +15,7 @@ import { DataSegmentFindFormComponent, DataSegmentFindFormEvent } from "../../co
 import { PartNumberFindFormComponent } from "../../common/findFormAngular/partNumberFindForm/partNumberFindForm.component";
 import { PoNumberFindFormComponent } from "../../common/findFormAngular/poNumberFindForm/poNumberFindForm.component";
 import { TipAdminUiDrawerComponent } from "../../tipBasicComponents/tip-admin-ui-drawer/tip-admin-ui-drawer.component";
-import { TipAttachmentBarComponent } from "../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
+import { TipAttachmentBarComponent, TipAttachmentSettings } from "../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
 import { TipQaUiElement } from "../../tipBasicComponents/tip-qa-ui/tip-qa-ui.types";
 import { LogEventsDomain } from "../logEvents.domain";
 import { LogEventsViewEventService } from "./logEventsViewEvent.service";
@@ -24,6 +24,7 @@ import $log from 'hlog';
 import { WorkOrderFindFormComponent } from "../../common/findFormAngular/workOrderFindForm/workOrderFindForm.component";
 import { SerialAssignFindFormComponent } from "../../common/findFormAngular/serialAssignFindForm/serialAssignFindForm.component";
 import { dateToFrmtDateDetailedWithoutAmPm } from "src/sm_client/app/utils/dateUtils";
+import { TipUiSortableOptions } from "../../tipBasicComponents/tip-ui-sortable/tip-ui-sortable.component";
 
 interface LooseObject {
     [key: string]: any
@@ -62,6 +63,7 @@ export class LogEventsViewEvent extends BaseComponentController implements OnIni
     standardLogEventModleValue: string;
     isScreenReadOnly: boolean;
     lookUpUIElementById: Map<TipQaUiElement, TipQaUiElement>;
+    generalView: TipQaUiElement[] = [];
 
 
     @ViewChild(TipAdminUiDrawerComponent) adminUiDrawer: TipAdminUiDrawerComponent;
@@ -79,6 +81,11 @@ export class LogEventsViewEvent extends BaseComponentController implements OnIni
     adminDrawerView: TipQaUiElement[] = [];
     displayErrorMessage: any;
     customDataDivArray: any[];
+    receiving: boolean;
+    sortableOptionsAdminDrawer: TipUiSortableOptions;
+    sortableOptionsGeneralView: TipUiSortableOptions;
+    commentsAttachSettings: TipAttachmentSettings;
+
     @ViewChild(WorkOrderFindFormComponent) set workOrderFindFormInit(e: WorkOrderFindFormComponent) {
         this.workOrderFindForm.componentSetter(e);
     }
@@ -807,7 +814,7 @@ export class LogEventsViewEvent extends BaseComponentController implements OnIni
         }
     }
 
-    defaultUiFields() {
+    defaultUiFields(): void {
         this.adminDrawerView = [];
         this.generalView = [];
     }
@@ -1126,9 +1133,9 @@ export class LogEventsViewEvent extends BaseComponentController implements OnIni
     initUISortingOptions() {
         let self = this;
         this.sortableOptionsAdminDrawer = {
-            "connectWith": '#LogEventsViewEventParentId .tipitem',
-            'ui-floating': true,
-            "helper":      'clone',
+            //"connectWith": '#LogEventsViewEventParentId .tipitem',
+            //'ui-floating': true,
+           // "helper":      'clone',
             "receive":     () => {
                 this.receiving = true;
             },
@@ -1142,9 +1149,9 @@ export class LogEventsViewEvent extends BaseComponentController implements OnIni
             }
         };
         this.sortableOptionsGeneralView = {
-            "connectWith": '#LogEventsViewEventParentId .tipitem',
-            'ui-floating': true,
-            "helper":      'clone',
+            //"connectWith": '#LogEventsViewEventParentId .tipitem',
+            //'ui-floating': true,
+            //"helper":      'clone',
             "receive":     () => {
                 this.receiving = true;
             },
@@ -1220,8 +1227,8 @@ export class LogEventsViewEvent extends BaseComponentController implements OnIni
                     } else {
                         this.record.partNumber = null;
                         this.record.partDesc = null;
-                        return this.messageDialogBoxService.show(this.getVariMessage('PART_NUMBER_IS_NOT_TRACEABLE_BY_SERIAL_NUMBER').replace('%1%', data.data.itemMaster.partNumber), this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
-                            this.timeout(() => {
+                        return this.tipSharedService.messageDialogBoxService.show(this.getVariMessage('PART_NUMBER_IS_NOT_TRACEABLE_BY_SERIAL_NUMBER').replace('%1%', data.data.itemMaster.partNumber), this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
+                            setTimeout(() => {
                                 $(`#${fromElse}`).focus();
                             }, 100);
                             return false;
@@ -1231,8 +1238,8 @@ export class LogEventsViewEvent extends BaseComponentController implements OnIni
                     let savedPartNumber = this.record.partNumber;
                     this.record.partNumber = null;
                     this.record.partDesc = null;
-                    return this.messageDialogBoxService.show(this.getVariMessage('PART_NUMBER_DOES_NOT_EXIST').replace('%1%', savedPartNumber), this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
-                        this.timeout(() => {
+                    return this.tipSharedService.messageDialogBoxService.show(this.getVariMessage('PART_NUMBER_DOES_NOT_EXIST').replace('%1%', savedPartNumber), this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
+                        setTimeout(() => {
                             $(`#${fromElse}`).focus();
                         }, 100);
                         return false;
@@ -1384,8 +1391,8 @@ export class LogEventsViewEvent extends BaseComponentController implements OnIni
         return this.$q((resolve, reject) => {
             for (let field of fields) {
                 if (!field.value) {
-                    this.messageDialogBoxService.show(this.getVariMessage('PLEASE_ENTER_A_VALUE_BEFORE_CONTINUING'), this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
-                        this.timeout(() => {
+                    this.tipSharedService.messageDialogBoxService.show(this.getVariMessage('PLEASE_ENTER_A_VALUE_BEFORE_CONTINUING'), this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
+                        setTimeout(() => {
                             $(`#${field.field}`).focus();
                             resolve(false);
                         }, 100);

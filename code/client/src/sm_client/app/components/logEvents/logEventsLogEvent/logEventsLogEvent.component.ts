@@ -1,13 +1,73 @@
 // LINT_TAG EA75868389FA80B24B22E703418A99F7DA48BAEBEBFB60232D19835CD5DF1659
 'use strict';
+import { Component, OnInit, OnDestroy, AfterViewInit, ViewChild } from '@angular/core';
+import { UIRouter } from '@uirouter/core';
+import DevExpress from 'devextreme';
 import $log from 'hlog';
-import LogEventsController from '../logEvents.controller';
-import GridController from '../../grid/grid.controller';
-import { getGridInstance, getToolBarConfig, initGridStateStoring, gridDoubleClick } from '../../grid/grid.controller';
+import DataService from 'src/sm_client/app/common/dataservice/dataService';
+import { TempEmptyModel } from 'src/sm_client/app/common/dataservice/domain/tempEmptyModel.model';
+import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import BaseComponentController from '../../baseComponent.controller';
+import { CodeMaintenanceGridInfo } from '../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.types';
+import { GenericCodeMaintenanceUtils } from '../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.utils';
+import { GenericCodeMaintenanceListComponent } from '../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceList/genericCodeMaintenanceList.component';
+import { GRID_CONTAINERS_GENERIC_NAMES } from '../../common/enums-angular';
+import GridController, { getGridInstance, gridDoubleClick, initGridStateStoring, getToolBarConfig } from '../../grid/grid.controller';
+import { TipGridColumn } from '../../tipBasicComponents/grid/grid.types';
+import { LogEventsDomain, LogEventsDomainEventTypes } from '../logEvents.domain';
+import { LogEventsLogEventService } from './logEventsLogEvent.service';
 
-var controller = null;
+@Component({
+	selector: 'log-events-log-event',
+	templateUrl: './logEventsLogEvent.html'
+  })
 
-class LogEventsLogEventController extends LogEventsController {
+export class LogEventsLogEvent extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit  {
+    
+    logEventsLogEventService : LogEventsLogEventService;
+    domain : LogEventsDomain;
+    dataService : DataService;
+    vari: any[];
+    gridInfo: CodeMaintenanceGridInfo<TempEmptyModel> = {};
+    
+    @ViewChild(GenericCodeMaintenanceListComponent) codeMaintenanceListComponent: GenericCodeMaintenanceListComponent;
+
+    constructor(
+        logEventsLogEventService : LogEventsLogEventService,
+        dataService : DataService,
+        logEventsDomain : LogEventsDomain,
+        uiRouter : UIRouter, tipSharedService: TipSharedService
+
+    ){
+        super("listEventsList", dataService, uiRouter,logEventsDomain,tipSharedService )
+        
+        this.logEventsLogEventService = logEventsLogEventService;
+        this.domain = logEventsDomain;
+        this.dataService = dataService;
+        this.vari = this.dataService.languageObject;
+        
+        this.gridInfo.gridContainer = GRID_CONTAINERS_GENERIC_NAMES.LOG_EVENTS_GRID_CONTAINER;
+        this.gridInfo.gridGenericName = GRID_CONTAINERS_GENERIC_NAMES.LOG_EVENTS_GRID_GENERIC_NAME;
+
+    }
+
+    ngOnInit(): void {
+        super.onInit();
+    }
+    
+    ngAfterViewInit() {
+        this.gridInfo = GenericCodeMaintenanceUtils.prepareDefaultCodeMaintenanceGrid<TempEmptyModel, LogEventsDomainEventTypes>(this.gridInfo, this.dataService, this.domain,
+            this.codeMaintenanceListComponent.changeSelectedRow.bind(this.codeMaintenanceListComponent), 
+            this.getListGridColumns(this.vari[0]), 
+            this.codeMaintenanceListComponent.navToTab.bind(this.codeMaintenanceListComponent));
+    }
+
+    ngOnDestroy(): void {
+        super.onDestroy();
+    }
+
+    /*
+
     constructor(logEventsLogEventService, dataService, $state, logeventsdomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService, $compile, eventsdomain) {
         super(logEventsLogEventService, dataService, $state, logeventsdomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService, $compile, eventsdomain);
         this.scope = $scope;
@@ -46,6 +106,8 @@ class LogEventsLogEventController extends LogEventsController {
             this.loadLogEvents ();
         }, 0);
     }
+
+    */
 
     loadLogEvents () {
         let promise = this.$q.resolve([]);
@@ -318,13 +380,13 @@ class LogEventsLogEventController extends LogEventsController {
         }
     }
 
-    getListGridColumns(lang) {
-        let columns = [
+    getListGridColumns(lang: Map<string, string>) {
+        let columns : Array<TipGridColumn> = [
             {
                 "alignment":    'center',
                 "dataField":    'unused',
                 "dataType":     'string',
-                "caption":      lang.VIEW_EVENT,
+                "caption":      lang["VIEW_EVENT"],
                 "cellTemplate": (container, options) => {
                     container.append(this.$compile(`<i class="glyphicon glyphicon-info-sign" ng-click="vm.viewEvent(${options.rowIndex})"></i>`)(this.scope));
                 }
@@ -334,25 +396,25 @@ class LogEventsLogEventController extends LogEventsController {
                 "dataField": 'eventDate',
                 "dataType":  'date',
                 "format":    'MM/dd/yyyy HH:mm:ss',
-                "caption":   lang.EVENT_DATE
+                "caption":   lang["EVENT_DATE"]
             },
             {
                 "alignment": 'center',
                 "dataField": 'eventType',
                 "dataType":  'string',
-                "caption":   lang.EVENT_TYPE
+                "caption":   lang["EVENT_TYPE"]
             },
             {
                 "alignment": 'center',
                 "dataField": 'eventDescription',
                 "dataType":  'string',
-                "caption":   lang.EVENT_TYPE_DESCRIPTION
+                "caption":   lang["EVENT_TYPE_DESCRIPTION"]
             },
             {
                 "alignment":          'center',
                 "dataField":          'cascadeEvent',
                 "dataType":           'boolean',
-                "caption":            lang.CASCADE_EVENT,
+                "caption":            lang["CASCADE_EVENT"],
                 "calculateCellValue": (data) => {
                     return (data.cascadeEvent == 'T' || data.cascadeEvent == true) ? true : false;
                 }
@@ -361,7 +423,7 @@ class LogEventsLogEventController extends LogEventsController {
                 "alignment":          'center',
                 "dataField":          'incrIntervalItems',
                 "dataType":           'boolean',
-                "caption":            lang.INCREMENT_INTERVAL_ITEMS,
+                "caption":            lang["INCREMENT_INTERVAL_ITEMS"],
                 "calculateCellValue": (data) => {
                     return (data.incrIntervalItems == 'T' || data.incrIntervalItems == true) ? true : false;
                 }
@@ -370,7 +432,7 @@ class LogEventsLogEventController extends LogEventsController {
                 "alignment":          'center',
                 "dataField":          'incrIntItemHours',
                 "dataType":           'boolean',
-                "caption":            lang.INCREMENT_INTERVAL_ITEMS_HOURS,
+                "caption":            lang["INCREMENT_INTERVAL_ITEMS_HOURS"],
                 "calculateCellValue": (data) => {
                     return (data.incrIntItemHours == 'T' || data.incrIntItemHours == true) ? true : false;
                 }
@@ -379,7 +441,7 @@ class LogEventsLogEventController extends LogEventsController {
                 "alignment":          'center',
                 "dataField":          'incrIntItemUse',
                 "dataType":           'boolean',
-                "caption":            lang.INCREMENT_INTERVAL_ITEMS_USE,
+                "caption":            lang["INCREMENT_INTERVAL_ITEMS_USE"],
                 "calculateCellValue": (data) => {
                     return (data.incrIntItemUse == 'T' || data.incrIntItemUse == true) ? true : false;
                 }
@@ -388,7 +450,7 @@ class LogEventsLogEventController extends LogEventsController {
                 "alignment":          'center',
                 "dataField":          'resetIntItemHours',
                 "dataType":           'boolean',
-                "caption":            lang.RESET_INTERVAL_ITEM_HOURS,
+                "caption":            lang["RESET_INTERVAL_ITEM_HOURS"],
                 "calculateCellValue": (data) => {
                     return (data.resetIntItemHours == 'T' || data.resetIntItemHours == true) ? true : false;
                 }
@@ -397,7 +459,7 @@ class LogEventsLogEventController extends LogEventsController {
                 "alignment":          'center',
                 "dataField":          'resetIntItemUse',
                 "dataType":           'boolean',
-                "caption":            lang.RESET_INTERVAL_ITEM_USE,
+                "caption":            lang["RESET_INTERVAL_ITEM_USE"],
                 "calculateCellValue": (data) => {
                     return (data.resetIntItemUse == 'T' || data.resetIntItemUse == true) ? true : false;
                 }
@@ -406,7 +468,7 @@ class LogEventsLogEventController extends LogEventsController {
                 "alignment":          'center',
                 "dataField":          'incrUseSegAdvInterval',
                 "dataType":           'boolean',
-                "caption":            lang.ADVANCE_USE_SEGMENT_INTERVAL,
+                "caption":            lang["ADVANCE_USE_SEGMENT_INTERVAL"],
                 "calculateCellValue": (data) => {
                     return (data.incrUseSegAdvInterval == 'T' || data.incrUseSegAdvInterval == true) ? true : false;
                 }
@@ -415,7 +477,7 @@ class LogEventsLogEventController extends LogEventsController {
                 "alignment":          'center',
                 "dataField":          'incrHoursSegAdvInterval',
                 "dataType":           'boolean',
-                "caption":            lang.ADVANCE_HOURS_SEGMENT_INTERVAL,
+                "caption":            lang["ADVANCE_HOURS_SEGMENT_INTERVAL"],
                 "calculateCellValue": (data) => {
                     return (data.incrHoursSegAdvInterval == 'T' || data.incrHoursSegAdvInterval == true) ? true : false;
                 }
@@ -424,7 +486,7 @@ class LogEventsLogEventController extends LogEventsController {
                 "alignment":          'center',
                 "dataField":          'incrUseSegResetInterval',
                 "dataType":           'boolean',
-                "caption":            lang.RESET_USE_SEGMENT_INTERVAL,
+                "caption":            lang["RESET_USE_SEGMENT_INTERVAL"],
                 "calculateCellValue": (data) => {
                     return (data.incrUseSegResetInterval == 'T' || data.incrUseSegResetInterval == true) ? true : false;
                 }
@@ -433,7 +495,7 @@ class LogEventsLogEventController extends LogEventsController {
                 "alignment":          'center',
                 "dataField":          'incrHoursSegResetInterval',
                 "dataType":           'boolean',
-                "caption":            lang.RESET_HOURS_SEGMENT_INTERVAL,
+                "caption":            lang["RESET_HOURS_SEGMENT_INTERVAL"],
                 "calculateCellValue": (data) => {
                     return (data.incrHoursSegResetInterval == 'T' || data.incrHoursSegResetInterval == true) ? true : false;
                 }
@@ -442,36 +504,36 @@ class LogEventsLogEventController extends LogEventsController {
                 "alignment": 'center',
                 "dataField": 'intervalItemHours',
                 "dataType":  'number',
-                "caption":   lang.EVENT_INTERVAL_HOURS
+                "caption":   lang["EVENT_INTERVAL_HOURS"]
             },
             {
                 "alignment": 'center',
                 "dataField": 'currentIntervalHours',
                 "dataType":  'number',
-                "caption":   lang.CURRENT_INTERVAL_HOURS
+                "caption":   lang["CURRENT_INTERVAL_HOURS"]
             },
             {
                 "alignment": 'center',
                 "dataField": 'totalIntervalHours',
                 "dataType":  'number',
-                "caption":   lang.TOTAL_INTERVAL_HOURS
+                "caption":   lang["TOTAL_INTERVAL_HOURS"]
             },
             {
                 "alignment": 'center',
                 "dataField": 'currentIntervalUse',
                 "dataType":  'number',
-                "caption":   lang.CURRENT_INTERVAL_USE
+                "caption":   lang["CURRENT_INTERVAL_USE"]
             },
             {
                 "alignment": 'center',
                 "dataField": 'totalIntervalUse',
                 "dataType":  'number',
-                "caption":   lang.TOTAL_INTERVAL_USE
+                "caption":   lang["TOTAL_INTERVAL_USE"]
             },
             {
                 "alignment": 'center',
                 "dataField": 'whoModified',
-                "caption":   lang.REVISED_BY
+                "caption":   lang["REVISED_BY"]
             },
         ];
         return columns;
@@ -519,4 +581,3 @@ class LogEventsLogEventController extends LogEventsController {
     }
 }
 
-export default LogEventsLogEventController;
