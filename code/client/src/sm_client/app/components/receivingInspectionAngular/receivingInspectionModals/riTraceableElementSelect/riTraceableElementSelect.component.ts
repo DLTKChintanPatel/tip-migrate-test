@@ -2,13 +2,8 @@
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
-// import ReceivingInspectionController from '../../receivingInspection.controller';
-// import GridController, { getGridInstance, getToolBarConfig, initGridStateStoring } from '../../../grid/grid.controller';
-// import { openRISerialNumberModal } from '../RISerialNumber/RISerialNumber.controller';
-// var thisScope;
-// var parentScope = {};
 
-import { AfterViewInit, Component, ElementRef, EventEmitter, Input, OnDestroy, OnInit, Output, ViewChild } from '@angular/core';
+import { AfterViewInit, Component, ElementRef, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { ReceivingInspectionCommonController } from '../../receivingInspectionCommonController';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { ReceivingInspectionDomain } from '../../receivingInspection.domain';
@@ -18,13 +13,11 @@ import { MessageDialogBoxAngularService } from '../../../messageDialogBoxAngular
 import { hideModal, showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
 import { TipGridConfig } from '../../../tipBasicComponents/grid/grid.types';
 import { GridComponent } from '../../../tipBasicComponents/grid/grid.component';
-import { firstValueFrom } from 'src/sm_client/app/utils/observableUtils';
-import { getSerialsFromFile } from "src/sm_client/app/utils/fileReadUtils";
-import { isNullOrEmptyString } from 'src/sm_client/app/utils/objectUtils';
 import { RiTracebleElementSelectService } from './riTraceableElementSelect.service';
 import { GridHelper } from '../../../tipBasicComponents/grid/gridHelper.util';
 import { RISerialNumber } from '../RISerialNumber/RISerialNumber.component';
 import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
+import { ExtendedRiTransctDTO, RiTransactDTO } from 'src/sm_client/app/common/dataservice/dto/riTransactDTO.model';
 
 @Component({
     selector: 'ri-traceable-element-select-modal',
@@ -32,15 +25,15 @@ import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedC
 })
 export class RiTraceableElementSelect extends ReceivingInspectionCommonController implements OnInit, OnDestroy, AfterViewInit {
     messageDialogBoxService: MessageDialogBoxAngularService;
-    @Input() parentScope: any;
+    parentScope: any;
     @ViewChild(GridComponent) dataGrid: GridComponent;
     riTraceableElementSelectGridContainer: string;
     riTraceableElementSelectGridGenericName: string;
-    uniqueTraceableElementList: any[];
-    riTraceableSelectGridData: any[];
-    riTraceableElementSelectGridConfig: TipGridConfig<any>;
-    currentSelectedTraceableElement: any;
-    originalTransactList: any[];
+    uniqueTraceableElementList: ExtendedRiTransctDTO[];
+    riTraceableSelectGridData: RiTransactDTO[];
+    riTraceableElementSelectGridConfig: TipGridConfig<RiTransactDTO>;
+    currentSelectedTraceableElement: RiTransactDTO;
+    originalTransactList: RiTransactDTO[];
     @ViewChild('riTraceableElementSelectId') riTraceableElementSelectId: ElementRef;
     riTraceableElementSelectGridHelper: GridHelper;
     lotCode: string;
@@ -86,7 +79,6 @@ export class RiTraceableElementSelect extends ReceivingInspectionCommonControlle
 
     clickOk() {
         if (this.isSerialAssignedForAllTraceabilityRows()) {
-            // angular.element('#riTraceableElementSelectId').modal('hide');
             hideModal(this.riTraceableElementSelectId.nativeElement);
             let transactList = lodash.cloneDeep(this.domain.modifiedRiIdentRec.transactList);
             this.updateRiRecordLocally(transactList, true);
@@ -98,7 +90,6 @@ export class RiTraceableElementSelect extends ReceivingInspectionCommonControlle
 
     clickCancel() {
         this.domain.modifiedRiIdentRec.transactList = lodash.cloneDeep(this.originalTransactList);
-        // angular.element('#riTraceableElementSelectId').modal('hide');
         hideModal(this.riTraceableElementSelectId.nativeElement);
         if (this.isFromRiIdentification()) {
             this.parentScope.cancelSerialModal();
@@ -114,8 +105,8 @@ export class RiTraceableElementSelect extends ReceivingInspectionCommonControlle
                 .replace("%1%", failedTraceableElements[0].lotCode ? failedTraceableElements[0].lotCode : '')
                 .replace("%2%", failedTraceableElements[0].heatCode ? failedTraceableElements[0].heatCode : '')
                 .replace("%3%", failedTraceableElements[0].dateCode ? failedTraceableElements[0].dateCode : '')
-                .replace("%4%", failedTraceableElements[0].serialsAdded ? failedTraceableElements[0].serialsAdded.length : 0)
-                .replace("%5%", failedTraceableElements[0].qtySn);
+                .replace("%4%", failedTraceableElements[0].serialsAdded ? failedTraceableElements[0].serialsAdded.length.toString() : "0")
+                .replace("%5%", failedTraceableElements[0].qtySn.toString());
             this.messageDialogBoxService.show(warnMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
             isValid = false;
         }
@@ -182,10 +173,6 @@ export class RiTraceableElementSelect extends ReceivingInspectionCommonControlle
             }
         };
 
-        // gridConfig.stateStoring = initGridStateStoring(this, this.riTraceableElementSelectGridContainer, this.riTraceableElementSelectGridGenericName);
-        // gridConfig.onToolbarPreparing = (e) => {
-        //     getToolBarConfig(e, this, this.riTraceableElementSelectGridContainer, this.riTraceableElementSelectGridGenericName, this.gridConfigList, this.vari[0]);
-        // };
         gridConfig.stateStoring = this.riTraceableElementSelectGridHelper.initGridStateStoring();
         gridConfig.toolbar = this.riTraceableElementSelectGridHelper.getToolBarConfig(gridConfig.columns);
         
@@ -204,19 +191,16 @@ export class RiTraceableElementSelect extends ReceivingInspectionCommonControlle
         if (this.parentScope.name != "RIInitiation") {
             this.parentScope.findFormLoaded.riserialnumbermodal = true;
         }
-        // setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
-        //     openRISerialNumberModal({ "parentscope": this });
-        // }, 0);
         this.riSerialNumber.loadComponent().then(element => {
-            element.openRISerialNumberModal({ "parentscope": this });
+            element.openRISerialNumberModal();
         })
     }
 
     isFromRiIdentification() {
         return this.parentScope && this.parentScope.name == "receivingInspectionIdentification";
     }
+
     openTraceableElementSelectModal(pageScope, uniqueTraceableElementList) {
-        // angular.element('#riTraceableElementSelectId').modal('show');
         showModal(this.riTraceableElementSelectId.nativeElement);
         this.parentScope = pageScope;
         this.uniqueTraceableElementList = uniqueTraceableElementList;

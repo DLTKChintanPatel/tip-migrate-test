@@ -24,10 +24,14 @@ import { RIIdentificationRecordDTO } from '../../common/dataservice/dto/rIIdenti
 import { RiSetup } from '../../common/dataservice/domain/riSetup.model';
 import { ReceivingInspectionRecordDTO } from '../../common/dataservice/dto/receivingInspectionRecordDTO.model';
 import { RIInitiation } from './receivingInspectionModals/RIInitiation/RIInitiation.component';
-import { TipAttachmentBarComponent } from '../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
+import { TipAttachmentBarComponent, TipAttachmentSettings } from '../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
 import { RISerialNumber } from './receivingInspectionModals/RISerialNumber/RISerialNumber.component';
 import { RITraceability } from './receivingInspectionModals/RITraceability/RITraceability.component';
 import { LinkedNcDTO } from '../../common/dataservice/dto/linkedNcDTO.model';
+import { RISkipLot } from './receivingInspectionModals/RISkipLot/RISkipLot.component';
+import { RiNcHistory } from './receivingInspectionModals/RiNcHistory/RiNcHistory.component';
+import { RIInventoryMaster } from './receivingInspectionModals/RIInventoryMaster/RIInventoryMaster.component';
+import { RiSelectSI } from './receivingInspectionModals/riSelectSI/riSelectSI.component';
 
 export type ReceivingInspectionDomainEventTypes = 
 "CUSTOM_DATE_TIME_MODIFIED" 
@@ -81,7 +85,7 @@ export class ReceivingInspectionDomain extends EventQueueService<ReceivingInspec
     drawRedBorderRiIdent: any;
     customElementData: any;
     lookUpUIElementById: any;
-    allAttachmentBarSettings: any[];
+    
     displayLabelID: any;
     savedDataConfirmMsgs: any;
     suffixFocusId: string;
@@ -139,6 +143,10 @@ export class ReceivingInspectionDomain extends EventQueueService<ReceivingInspec
     riInitiationModal = new LazyLoadedChildHelper<RIInitiation>();
     riSerialModal = new LazyLoadedChildHelper<RISerialNumber>();
     riTraceabilityModal = new LazyLoadedChildHelper<RITraceability>();
+    riSkipLotModal = new LazyLoadedChildHelper<RISkipLot>();
+    riNcHistoryModal = new LazyLoadedChildHelper<RiNcHistory>();
+    riInventoryMasterModal = new LazyLoadedChildHelper<RIInventoryMaster>();
+    riSelectSIModal = new LazyLoadedChildHelper<RiSelectSI>();
     // Criteria tab data
     riFirstArticle: RiFirstArticle;
     riFirstArticleTransact: RiFirstArticleTransact[];
@@ -151,13 +159,13 @@ export class ReceivingInspectionDomain extends EventQueueService<ReceivingInspec
     modifiedRiIdentRec: ExtendedRIIdentificationRecordDTO;
     initiationCriteria: boolean;
     previewCriteria: boolean;
-    allAttachmentBarComponent: TipAttachmentBarComponent[];  
-      performNextStepParams: any[];
+    allAttachmentBarSettings: TipAttachmentSettings[];
+    allAttachmentBarComponents: TipAttachmentBarComponent[];  
+    performNextStepParams: any[];
 
     constructor() {
-        
         super();
-        this.allAttachmentBarComponent = [];
+        this.allAttachmentBarComponents = [];
         this.isScreenReadOnly = true;
         this.riSetup = {};
         this.riPwAdmin = {};
@@ -209,7 +217,7 @@ export class ReceivingInspectionDomain extends EventQueueService<ReceivingInspec
         this.customElementData = {};
         this.lookUpUIElementById = {};
         this.allAttachmentBarSettings = [];
-        this.allAttachmentBarComponent = [];
+        this.allAttachmentBarComponents = [];
         this.displayLabelID = {
             "supplier":            'SUPPLIER',
             "siteCode":            'SITE_CODE',

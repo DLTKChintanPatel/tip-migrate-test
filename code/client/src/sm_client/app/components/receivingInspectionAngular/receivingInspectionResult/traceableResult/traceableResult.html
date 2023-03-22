@@ -47,14 +47,9 @@
                                     </div>
                                     <div class="col-md-7">
                                         <div class="equal-margin has-feedback">
-                                            <input id="riApproved" type="checkbox" readonly name="riApproved" class="form-control"
-                                            tipTrueFalseValue trueValue="T" falseValue="F" [ngModel]="domain.modifiedRiIdentRec.riRecord.riApproved"/>
-                                            <tip-qa-ui-label [element]="inspectionApprovedLabelElement" 
-                                                [lang]="vari[0]" 
-                                                parentSelector=".col-sm-12" 
-                                                class="tipui-label tipui-checkbox-label"
-                                                sibling-selector-to-negate="#riApproved">
-                                            </tip-qa-ui-label>
+                                            <input id="riApproved" type="checkbox" [disabled]="true" [readOnly]="true"
+                                                tipTrueFalseValue trueValue="T" falseValue="F" [(ngModel)]="domain.modifiedRiIdentRec.riRecord.riApproved"/>
+                                            <tip-qa-ui-label *ngIf="inspectionApprovedLabelElement" [element]="inspectionApprovedLabelElement" [lang]="vari[0]" parentSelector=".col-sm-12" class="tipui-label tipui-checkbox-label" sibling-selector-to-negate="#riApproved"></tip-qa-ui-label>
                                         </div>
                                     </div>
                                 </div>

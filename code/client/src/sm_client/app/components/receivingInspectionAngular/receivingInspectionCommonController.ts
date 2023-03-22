@@ -1,19 +1,15 @@
 // LINT_TAG BFAE5FCF68B93A9D5699CCF90B88E7419D257480A15A9CDF2DC81B36496E9DE7
 'use strict';
 import $log from 'hlog';
-import ComponentController from '../components.controller';
-import { openDataSegmentFindForm } from './../common/dataSegmentFindForm/dataSegmentFindForm.controller';
 import { openEmailReport } from './../common/emailReport/emailReport.controller';
-//import { downloadFileFromServer } from '../common/downloadFile/downloadFile.controller';
 import { NotificationService } from '../../common/notification/notification.svc';
 import { ReceivingInspectionService } from './receivingInspection.service';
 import { ReceivingInspectionDomain } from './receivingInspection.domain';
 import { TipSharedService } from '../../sharedTools/tipSharedService.service';
 import lodash from 'lodash';
 import { isNullOrEmpty, isNullOrUndefined } from '../../utils/objectUtils';
-import { dateToFrmtDate, dateToFrmtDateDetailed, dateToFrmtDateDetailedWithoutAmPm, frmtDateDetailedToDate, frmtDateToDate } from '../../utils/dateUtils';
+import { dateToFrmtDate, dateToFrmtDateDetailed, dateToFrmtDateDetailedWithoutAmPm, frmtDateToDate } from '../../utils/dateUtils';
 import BaseComponentController, { CleanUpEvents, StateTransitionInfo } from '../baseComponent.controller';
-import { OnDestroy, OnInit } from '@angular/core';
 import { TipQaUiElement } from '../tipBasicComponents/tip-qa-ui/tip-qa-ui.types';
 import { uiLayoutUtils } from '../../utils/uiLayoutUtils';
 import { TipGridConfig } from '../tipBasicComponents/grid/grid.types';
@@ -24,9 +20,9 @@ import { PartStatusResponseDTO } from '../../common/dataservice/dto/partStatusRe
 import { RiClauseDTO } from '../../common/dataservice/dto/riClauseDTO.model';
 import { RiPoLineItem } from '../../common/dataservice/domain/riPoLineItem.model';
 import { RecordLockingRequestDTO } from '../../common/dataservice/dto/recordLockingRequestDTO.model';
-import { saveAttachmentBars } from '../attachmentBar/attachmentBar';
 import { LazyLoadedChildHelper } from '../../sharedTools/LazyLoadedChildHelper';
 import { DataSegmentFindFormComponent } from '../common/findFormAngular/dataSegmentFindForm/dataSegmentFindForm.component';
+import { TipAttachmentBarComponent } from '../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
 
  export class ReceivingInspectionCommonController extends BaseComponentController{
     loading: boolean;
@@ -90,7 +86,7 @@ import { DataSegmentFindFormComponent } from '../common/findFormAngular/dataSegm
      
        
         this.domain.allAttachmentBarSettings = [];
-
+        this.domain.allAttachmentBarComponents = [];
       
        
         if (!this.domain.riPwadmin) {
@@ -1498,7 +1494,7 @@ import { DataSegmentFindFormComponent } from '../common/findFormAngular/dataSegm
              resolve([]);
         });
         if (!this.tipSharedService.stateInfoService.getCurrentState().includes('receivinginspectioncriteria')) {
-            promise = saveAttachmentBars(this.domain.allAttachmentBarSettings);
+            promise = TipAttachmentBarComponent.saveAttachmentBars(this.domain.allAttachmentBarComponents);
         }
         promise.then(() => {
             let Promises = [];

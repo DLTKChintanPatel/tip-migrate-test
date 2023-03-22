@@ -7,7 +7,7 @@ import { TraceableResultState } from "./traceableResult.state";
 import { TraceableResultService } from "./traceableResult.service";
 import { TraceableResult } from "./traceableResult.component";
 import { TipQaUiLabelModule } from "../../../tipBasicComponents/tip-qa-ui/tip-qa-ui-label/tip-qa-ui-label.module";
-import { DxHtmlEditorModule } from "devextreme-angular";
+import { DxCheckBoxModule, DxHtmlEditorModule } from "devextreme-angular";
 import { TipAttachmentBarModule } from "../../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.module";
 import { TipQaUiModule } from "../../../tipBasicComponents/tip-qa-ui/tip-qa-ui.module";
 import { TipUiSortableModule } from "../../../tipBasicComponents/tip-ui-sortable/tip-ui-sortable.module";
@@ -30,6 +30,7 @@ import { DataSegmentFindFormModule } from "../../../common/findFormAngular/dataS
         CommonModule,
         FormsModule,
         GridModule,
+        DxCheckBoxModule,
         TipAttributeDirectivesModule,
         TipQaUiLabelModule,
         TipQaUiModule,

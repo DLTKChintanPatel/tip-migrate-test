@@ -23,11 +23,11 @@ import { ReceivingInspectionDomain } from '../../receivingInspection.domain';
 import { ReceivingInspectionService } from '../../receivingInspection.service';
 import { ReceivingInspectionCommonController } from '../../receivingInspectionCommonController';
 import { RiAssociatedSubTierSuppliersListing } from '../riAssociatedSubTierSuppliersListing/riAssociatedSubTierSuppliersListing.component';
-import { openRISerialNumberModal } from '../RISerialNumber/RISerialNumber.controller';
-import { openRITraceabilityModal } from '../RITraceability/RITraceability.controller';
-import { openRIAssociatedSubTierSuppliersListingModal } from './../riAssociatedSubTierSuppliersListing/riAssociatedSubTierSuppliersListing.controller';
-import { openTraceableElementSelectModal } from './../riTraceableElementSelect/riTraceableElementSelect.controller';
 import { RIInitiationService } from './RIInitiation.service';
+import { RiTransactDTO } from 'src/sm_client/app/common/dataservice/dto/riTransactDTO.model';
+import { RISerialNumber } from '../RISerialNumber/RISerialNumber.component';
+import { RiTraceableElementSelect } from '../riTraceableElementSelect/riTraceableElementSelect.component';
+import { hideModal } from 'src/sm_client/app/utils/htmlComponentUtils';
 
 @Component({
     selector: 'ri-initiation-modal',
@@ -37,26 +37,28 @@ export class RIInitiation extends  ReceivingInspectionCommonController implement
     @Input() lang: any;
     @Output() okfunction= new EventEmitter<any>();
     @Output() RIInitiationClickCancel= new EventEmitter<any>();
+    parentScope: RIInitiation;
     modalHeader: string;
     headerList:any;
     inspectionTypeList: any;
-    savedManufacturer:any;
+    savedManufacturer:string;
     inspectionParams: any = {};
     okOrCancelClickedInInitiationModal: boolean;
     sortableOptionsCriticalView: TipUiSortableOptions;
     criticalView: TipQaUiElement[];
     receiving: boolean;
-    transactList: any[];
+    transactList: RiTransactDTO[];
     isFieldsReadOnly:boolean;
     oldIitype:string;
     oldIiType: string;
-    originalTransactList: any[];
+    originalTransactList: RiTransactDTO[];
     defaultInspectionTypeSet: boolean;
     @ViewChild('riinitiationmodal', { static: false }) riinitiationmodal: ElementRef;
     locationFindForm = new LazyLoadedChildHelper<LocationFindFormComponent>();
     @ViewChild(LocationFindFormComponent) set locationFindFormInit(e: LocationFindFormComponent) {
         this.locationFindForm.componentSetter(e);
     }
+    // @ViewChild(RiSerialMod)
 
     manufacturerFindFormComponent = new LazyLoadedChildHelper<ManufacturerFindFormComponent>();
     @ViewChild(ManufacturerFindFormComponent) set manufacturerFindFormComponentInit(element: ManufacturerFindFormComponent) {
@@ -77,6 +79,16 @@ export class RIInitiation extends  ReceivingInspectionCommonController implement
     @ViewChild(RiAssociatedSubTierSuppliersListing) set subTierModalInit(element: RiAssociatedSubTierSuppliersListing) {
         this.subTierModal.componentSetter(element);
     }
+
+    riSerialNumberModal = new LazyLoadedChildHelper<RISerialNumber>();
+    @ViewChild(RISerialNumber) set riSerialModalInit(e: RISerialNumber) {
+        this.riSerialNumberModal.componentSetter(e);
+    }
+    
+    riTraceabilityModal = new LazyLoadedChildHelper<RiTraceableElementSelect>();
+    @ViewChild(RiTraceableElementSelect) set riTraceabilityModalInit(e: RiTraceableElementSelect) {
+        this.riTraceabilityModal.componentSetter(e);
+    }
     
     constructor(public riInitiationService: RIInitiationService, public domain: ReceivingInspectionDomain, public receivingInspectionService:ReceivingInspectionService, public notificationService: NotificationService, public tipSharedService: TipSharedService ) {
         super("RIInitiation", receivingInspectionService, domain, notificationService, tipSharedService);
@@ -86,6 +98,7 @@ export class RIInitiation extends  ReceivingInspectionCommonController implement
     }
     ngOnInit(): void {
         super.onInit();
+        this.parentScope = this;
         this.modalHeader = '';
         this.headerList = {
             'F': 'FIRST_ARTICLE_INSPECTION_REQUIRED',
@@ -426,7 +439,8 @@ export class RIInitiation extends  ReceivingInspectionCommonController implement
                 "siteCode":      this.domain.currentSelectedRI.siteCode,
                 "iitype":        this.domain.currentSelectedRI.iitype ? this.domain.currentSelectedRI.iitype : (this.domain.riSetup.inspTypeDflt ? this.domain.riSetup.inspTypeDflt : 'L'),
                 "reinspect":     this.domain.currentSelectedRI.reinspect == 'T' ? true : false,
-                "faiIncomplete": 'F'
+                "faiIncomplete": 'F',
+                "inspectionTypeList": this.inspectionTypeList,
             };
             this.savedManufacturer = this.domain.currentSelectedRI.manufacturer;
             this.oldIitype = this.inspectionParams.iitype;
@@ -467,11 +481,11 @@ export class RIInitiation extends  ReceivingInspectionCommonController implement
             this.domain.modifiedRiIdentRec.transactList = res.transactList;
             this.domain.modifiedRiIdentRec.riRecord.isSerialized = (data.length) ? 'T' : 'F';
             this.domain.modifiedRiIdentRec.riRecord.isLotSerial = (data.length) ? 'T' : 'F';
-            //angular.element('#riserialnumber').modal('hide');
+            this.riSerialNumberModal.unloadComponent();
             this.saveRiRecord();
         }).catch(err => {
             if (err == this.enums.MESSAGE_DIALOG_BOX.NO) {
-               // angular.element('#riserialnumber').modal('hide');
+               this.riSerialNumberModal.unloadComponent();
             } else if (err == this.enums.MESSAGE_DIALOG_BOX.OK) {
                 this.reinspectRecord();
             }
@@ -499,7 +513,7 @@ export class RIInitiation extends  ReceivingInspectionCommonController implement
                 "isReadOnly":              this.isFieldsReadOnly || this.domain.riSetup.allowModPartRev == 'F',
                 "isRequired":              false,
                 "drawRedBorder":           this.domain.drawRedBorderRiIdent['partRevision'],
-                "dataSource":         this.inspectionParams,
+                "dataSource":              this.inspectionParams,
                 "maxlength":               20,
                 "bindValue":               "partRevision",
                 "isLockIconVisible":       false,
@@ -516,16 +530,16 @@ export class RIInitiation extends  ReceivingInspectionCommonController implement
                 "isReadOnly":              this.isFieldsReadOnly,
                 "isRequired":              this.domain.riSetup.manufactrValidate == 'V',
                 "drawRedBorder":           this.domain.drawRedBorderRiIdent['manufacturer'],
-                "dataSource":          this.inspectionParams,
+                "dataSource":              this.inspectionParams,
                 "maxlength":               255,
                 "bindValue":               "manufacturer",
-                "ngBlurEvent":         this.manufacturerChanged.bind(this),
+                "ngBlurEvent":             this.manufacturerChanged.bind(this),
                 "isLockIconVisible":       false,
                 "isRequiredIconVisible":   false,
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
                 "isValidationIconVisible": false,
-                "ngClickEvent":        this.openManufacturerFindForm.bind(this)
+                "ngClickEvent":            this.openManufacturerFindForm.bind(this)
             },
             {
                 "id":                      "factoryCodeInitiation",
@@ -535,7 +549,7 @@ export class RIInitiation extends  ReceivingInspectionCommonController implement
                 "isReadOnly":              this.isFieldsReadOnly,
                 "isRequired":              this.domain.riSetup.factoryValidate == 'V',
                 "drawRedBorder":           this.domain.drawRedBorderRiIdent['factoryCode'],
-                "dataSource":          this.inspectionParams,
+                "dataSource":              this.inspectionParams,
                 "maxlength":               255,
                 "bindValue":               "factoryCode",
                 "isLockIconVisible":       false,
@@ -543,7 +557,7 @@ export class RIInitiation extends  ReceivingInspectionCommonController implement
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
                 "isValidationIconVisible": false,
-                "ngClickEvent":        this.openFactoryFindForm.bind(this)
+                "ngClickEvent":            this.openFactoryFindForm.bind(this)
             },
             {
                 "id":                      "locationInitiation",
@@ -553,7 +567,7 @@ export class RIInitiation extends  ReceivingInspectionCommonController implement
                 "isReadOnly":              this.isFieldsReadOnly,
                 "isRequired":              this.domain.riSetup.locationValidate == 'V',
                 "drawRedBorder":           this.domain.drawRedBorderRiIdent['location'],
-                "dataSource":          this.inspectionParams,
+                "dataSource":              this.inspectionParams,
                 "maxlength":               255,
                 "bindValue":               "location",
                 "isLockIconVisible":       false,
@@ -561,7 +575,7 @@ export class RIInitiation extends  ReceivingInspectionCommonController implement
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
                 "isValidationIconVisible": false,
-                "ngClickEvent":        this.openLocationFindForm.bind(this)
+                "ngClickEvent":            this.openLocationFindForm.bind(this)
             },
             {
                 "id":                      "supplierInitiation",
@@ -571,7 +585,7 @@ export class RIInitiation extends  ReceivingInspectionCommonController implement
                 "isReadOnly":              true,
                 "isRequired":              this.domain.riSetup.supplierValidate == 'V',
                 "drawRedBorder":           this.domain.drawRedBorderRiIdent['supplier'],
-                "dataSource":          this.inspectionParams,
+                "dataSource":              this.inspectionParams,
                 "maxlength":               255,
                 "bindValue":               "supplier",
                 "isLockIconVisible":       false,
@@ -580,7 +594,7 @@ export class RIInitiation extends  ReceivingInspectionCommonController implement
                 "isNullIconVisible":       false,
                 "isValidationIconVisible": false,
                 "isDrilldown":             true,
-                "drilldownClickEvent": this.supplierDrillDownOpen.bind(this)
+                "drilldownClickEvent":     this.supplierDrillDownOpen.bind(this)
             },
             {
                 "id":                      "siteCodeInitiation",
@@ -590,7 +604,7 @@ export class RIInitiation extends  ReceivingInspectionCommonController implement
                 "isReadOnly":              this.isFieldsReadOnly || this.domain.riSetup.lockSiteCode == 'T',
                 "isRequired":              this.domain.riSetup.supplierValidate == 'V' && this.userData.businessUnitObj.activateSupplierBySiteCode == 'T',
                 "drawRedBorder":           this.domain.drawRedBorderRiIdent['siteCode'],
-                "dataSource":          this.inspectionParams,
+                "dataSource":              this.inspectionParams,
                 "maxlength":               255,
                 "bindValue":               "siteCode",
                 "isLockIconVisible":       false,
@@ -608,16 +622,16 @@ export class RIInitiation extends  ReceivingInspectionCommonController implement
                 "isReadOnly":              false,
                 "isRequired":              false,
                 "drawRedBorder":           false,
-                "dataSource":          this.inspectionParams,
+                "dataSource":              this.inspectionParams,
                 "maxlength":               255,
                 "bindValue":               "iitype",
-                "ngChangeEvent":       this.inspectionTypeChanged.bind(this),
+                "ngChangeEvent":           this.inspectionTypeChanged.bind(this),
                 "isLockIconVisible":       false,
                 "isRequiredIconVisible":   false,
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
                 "isValidationIconVisible": false,
-                "dropdownselection":       this.inspectionTypeList,
+                "dropdownselection":       "inspectionTypeList",
             },
             {
                 "id":                      "reinspectInitiation",
@@ -627,7 +641,7 @@ export class RIInitiation extends  ReceivingInspectionCommonController implement
                 "isReadOnly":              false,
                 "isRequired":              false,
                 "drawRedBorder":           false,
-                "dataSource":          this.inspectionParams,
+                "dataSource":              this.inspectionParams,
                 "maxlength":               255,
                 "bindValue":               "reinspect",
                 "isLockIconVisible":       false,
@@ -773,24 +787,14 @@ export class RIInitiation extends  ReceivingInspectionCommonController implement
             if (uniqueTraceableElementList.length > 0) {
                 this.takeConfirmationToOpenTraceableElementSelectModal().then(confirm => {
                     if (confirm) {
-                        openTraceableElementSelectModal(this, uniqueTraceableElementList);
+                        this.riTraceabilityModal.loadComponent().then(element =>{
+                            element.openTraceableElementSelectModal(this, uniqueTraceableElementList);
+                        });
                     }
                 });
             } else {
-                let RiSerialNumberRequest={
-                    "parentscope":this,
-                    "saveEvent": this.updateSerialList,
-                    "confirmModalYesEvent": this.reinspectRecord,
-                    "confirmModalNoEven": "",
-                   "warningModalOkEvent": this.reinspectRecord
-                };
-                // openRISerialNumberModal({ "parentscope":          this,
-                //     "saveevent":            "updateSerialList",
-                //     "confirmModalYesEvent": "reinspectRecord",
-                //     "confirmModalNoEvent":  "",
-                //     "warningModalOkEvent":  "reinspectRecord" });
-                this.domain.riSerialModal.loadComponent().then(element =>{
-                    element.openRISerialNumberModal(RiSerialNumberRequest);
+                this.riSerialNumberModal.loadComponent().then(element =>{
+                    element.openRISerialNumberModal();
                 });
             }
         } else {
@@ -818,10 +822,7 @@ export class RIInitiation extends  ReceivingInspectionCommonController implement
     openRIAssociatedSubTierModal() {
         if (this.domain.riAssociatedSubTierSuppliersGridData && this.domain.riAssociatedSubTierSuppliersGridData.length > 0) {
             
-            //this.openRiAssociatedSubTierSuppliersModal();
-            this.subTierModal.loadComponent().then(element=>{
-                element.openRIAssociatedSubTierSuppliersListingModal();
-            })
+            this.openRiAssociatedSubTierSuppliersModal();
             return;
         }
 
@@ -844,8 +845,9 @@ export class RIInitiation extends  ReceivingInspectionCommonController implement
     openRiAssociatedSubTierSuppliersModal() {
         this.domain.associatedSubtiersIndices = [];
         ($(this.riinitiationmodal.nativeElement) as any).modal('hide');
-        //TODO: migrate after RIAssociatedSubTierSuppliersListingModal testing.
-        openRIAssociatedSubTierSuppliersListingModal('RIInitiation');
+        this.subTierModal.loadComponent().then(element=>{
+            element.openRIAssociatedSubTierSuppliersListingModal('RIInitiation');
+        })
     }
 
     RIAssociatedSubTierSuppliersClickCancel() {

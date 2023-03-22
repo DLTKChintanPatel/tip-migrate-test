@@ -66,4 +66,4 @@
 </div>
 
 <tip-info-drill-down [lang]="vari[0]" *ngIf="infoDrillDown.componentLoaded" ></tip-info-drill-down>
-<ri-traceability-modal [lang]="vari[0]"></ri-traceability-modal>
+<ri-traceability-modal *ngIf="riTraceability.componentLoaded" [lang]="vari[0]" (saveEvent)="updateTransactList($event)"></ri-traceability-modal>

@@ -7,9 +7,11 @@ import { ManufacturerFindFormModule } from "../../../common/findFormAngular/manu
 import { GridModule } from "../../../tipBasicComponents/grid/grid.module";
 import { TipQaUiModule } from "../../../tipBasicComponents/tip-qa-ui/tip-qa-ui.module";
 import { TipUiSortableModule } from "../../../tipBasicComponents/tip-ui-sortable/tip-ui-sortable.module";
-import { RiAssociatedSubTierSuppliersListing } from "../riAssociatedSubTierSuppliersListing/riAssociatedSubTierSuppliersListing.component";
 import { RIAssociatedSubTierSuppliersListingModule } from "../riAssociatedSubTierSuppliersListing/riAssociatedSubTierSuppliersListing.module";
 import { RIInitiation } from "./RIInitiation.component";
+import { RISerialNumberModule } from "../RISerialNumber/RISerialNumber.module";
+import { RiTraceableElementSelectModule } from "../riTraceableElementSelect/riTraceableElementSelect.module";
+
 @NgModule({
   imports: [
     CommonModule,
@@ -21,7 +23,8 @@ import { RIInitiation } from "./RIInitiation.component";
     LocationFindFormModule,
     FactoryFindFormModule,
     RIAssociatedSubTierSuppliersListingModule,
-    
+    RISerialNumberModule,
+    RiTraceableElementSelectModule,
 ],
   declarations: [RIInitiation],
   entryComponents: [],

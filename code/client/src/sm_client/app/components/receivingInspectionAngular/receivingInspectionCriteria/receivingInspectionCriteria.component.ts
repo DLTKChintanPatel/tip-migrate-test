@@ -352,7 +352,7 @@ export class ReceivingInspectionCriteria extends ReceivingInspectionCommonContro
             this.domain.setSelectedCriteriaRecord.bind(this.domain),
             this.domain.setSelectedCriteriaIndex.bind(this.domain)
         );
-        this.domain.allAttachmentBarComponent.push(this.instructionsCommentsAttachment);
+        this.domain.allAttachmentBarComponents.push(this.instructionsCommentsAttachment);
         this.receivingInspectionCriteriaGridConfig = this.getGridConfig();
         this.customDataCalcGridConfig = this.getCustomDataCalcGridConfig(this);
     }
@@ -2592,7 +2592,7 @@ export class ReceivingInspectionCriteria extends ReceivingInspectionCommonContro
             this.tipSharedService.messageDialogBoxAngularService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK);
             return new Promise<void>(resolve => resolve());
         } else {
-            return TipAttachmentBarComponent.saveAttachmentBars(this.domain.allAttachmentBarComponent).then(() => {
+            return TipAttachmentBarComponent.saveAttachmentBars(this.domain.allAttachmentBarComponents).then(() => {
                 if (!rowData || rowData.length == 0) {
                     return;
                 }

@@ -2,7 +2,7 @@
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
-import { AfterViewInit, Component, ElementRef, OnDestroy, OnInit, ViewChild } from '@angular/core';
+import { AfterViewInit, Component, ElementRef, OnDestroy, OnInit, QueryList, ViewChild, ViewChildren } from '@angular/core';
 
 import { RIResultController } from '../RIResultController';
 import { NonTraceableResultService } from './nonTraceableResult.service';
@@ -35,6 +35,7 @@ import { OperationFindFormComponent, OperationFindFormEvent } from '../../../com
 import { RiAssociatedSubTierSuppliersListing } from '../../receivingInspectionModals/riAssociatedSubTierSuppliersListing/riAssociatedSubTierSuppliersListing.component';
 import { RiLabel } from '../../receivingInspectionModals/riLabel/riLabel.component';
 import { DataSegmentFindFormComponent } from '../../../common/findFormAngular/dataSegmentFindForm/dataSegmentFindForm.component';
+import { TipQaUiComponent } from '../../../tipBasicComponents/tip-qa-ui/tip-qa-ui.component';
 @Component({
     templateUrl: './nonTraceableResult.html',
     selector: 'non-traceable-result'
@@ -48,8 +49,6 @@ export class NonTraceableResult extends RIResultController implements OnInit, On
     RINonTraceableResultGridConfig: TipGridConfig<ExtendedLinkedNcDTO>;
     @ViewChild("RINonTraceableResultGrid") RINonTraceableResultGrid: GridComponent;
     RINonTraceableResultGridHelper: GridHelper;
-    RIDrawerView: TipQaUiElement[] = [];
-    criticalView: TipQaUiElement[] = [];
     inspectionRemarksLabelElement: TipQaUiElement = {};
     inspectionApprovedLabelElement: TipQaUiElement = {};
     approvedByLabelElement: TipQaUiElement = {};
@@ -124,6 +123,7 @@ export class NonTraceableResult extends RIResultController implements OnInit, On
     @ViewChild(DataSegmentFindFormComponent) set dataSegmentFindFormInit(element: DataSegmentFindFormComponent) {
         this.dataSegmentFindForm.componentSetter(element);
     }
+    @ViewChildren(TipQaUiComponent) elementComponentList!: QueryList<TipQaUiComponent>;
     
     constructor(public nonTraceableResultService: NonTraceableResultService, public domain: ReceivingInspectionDomain, 
         public receivingInspectionService: ReceivingInspectionService, public riParametersDomain: RiParametersDomain, 
@@ -228,7 +228,10 @@ export class NonTraceableResult extends RIResultController implements OnInit, On
 
         if (this.tipSharedService.stateInfoService.getCurrentState().includes('uiconfiguration')) {
             this.setLanguageFromUiConfiguration();
+            this.domain.clear();
         }
+
+        this.domain.allAttachmentBarComponents = uiLayoutUtils.getAllAttachmentBarComponents(this.elementComponentList);
     }
 
     ngOnDestroy(): void {
@@ -678,7 +681,7 @@ export class NonTraceableResult extends RIResultController implements OnInit, On
             "displayLabelID":    "DATE_INSP_STARTED",
             "isVisible":         true,
             "isReadOnly":        this.fieldReadOnly || this.domain.riSetup.alwDtEntOnLot != 'T',
-            "dataSourceName":    "domain.modifiedRiIdentRec.riRecord",
+            "dataSource":        this.domain.modifiedRiIdentRec.riRecord,
             "bindValue":         "dateInsp",
             "ngChangeEvent":     this.valueChanged.bind(this),
             "helpdoc_key":       "DATE_STARTED"
@@ -688,7 +691,7 @@ export class NonTraceableResult extends RIResultController implements OnInit, On
             "displayLabelID":    "DATE_INSP_COMPLETE",
             "isVisible":         true,
             "isReadOnly":        true,
-            "dataSourceName":    "domain.modifiedRiIdentRec.riRecord",
+            "dataSource":        this.domain.modifiedRiIdentRec.riRecord,
             "bindValue":         "dateCompleted",
             "ngChangeEvent":     this.valueChanged.bind(this),
             "helpdoc_key":       "DATE_COMPLETED"
@@ -698,7 +701,7 @@ export class NonTraceableResult extends RIResultController implements OnInit, On
             "displayLabelID":          "INSPECTED_BY",
             "isVisible":               true,
             "isReadOnly":              true,
-            "dataSourceName":          "domain.modifiedRiIdentRec.riRecord",
+            "dataSource":              this.domain.modifiedRiIdentRec.riRecord,
             "bindValue":               "inspBy",
             "isDrilldown":             true,
             "drilldownClickEvent":     this.drilldownInspectedBy.bind(this),
@@ -711,7 +714,7 @@ export class NonTraceableResult extends RIResultController implements OnInit, On
             "maxlength":         3,
             "isVisible":         true,
             "isReadOnly":        this.fieldReadOnly,
-            "dataSourceName":    "domain.modifiedRiIdentRec.riRecord",
+            "dataSource":        this.domain.modifiedRiIdentRec.riRecord,
             "bindValue":         "country",
             "ngChangeEvent":     this.valueChanged.bind(this),
             "helpdoc_key":       "COUNTRY_OF_ORIGIN"
@@ -722,7 +725,7 @@ export class NonTraceableResult extends RIResultController implements OnInit, On
             "maxlength":         3,
             "isVisible":         true,
             "isReadOnly":        this.fieldReadOnly,
-            "dataSourceName":    "domain.modifiedRiIdentRec.riRecord",
+            "dataSource":        this.domain.modifiedRiIdentRec.riRecord,
             "bindValue":         "countryOfMelt",
             "ngChangeEvent":     this.valueChanged.bind(this),
             "helpdoc_key":       "COUNTRY_OF_MELT"
@@ -732,7 +735,7 @@ export class NonTraceableResult extends RIResultController implements OnInit, On
             "displayLabelID":    "ADDITIONAL_CHANGES",
             "isVisible":         true,
             "isReadOnly":        this.fieldReadOnly,
-            "dataSourceName":    "domain.modifiedRiIdentRec.riRecord",
+            "dataSource":        this.domain.modifiedRiIdentRec.riRecord,
             "bindValue":         "additionalChanges",
             "ngChangeEvent":     this.valueChanged.bind(this),
             "helpdoc_key":       "ADDITIONAL_CHANGES"
@@ -742,7 +745,7 @@ export class NonTraceableResult extends RIResultController implements OnInit, On
             "displayLabelID":      "ACCEPTANCE_LOCATION",
             "isVisible":           true,
             "isReadOnly":          this.fieldReadOnly || this.getInspStatus() == "C",
-            "dataSourceName":      "domain.modifiedRiIdentRec.riRecord",
+            "dataSource":          this.domain.modifiedRiIdentRec.riRecord,
             "isLookupIconVisible": this.getInspStatus() == "C" ? false : true,
             "bindValue":           "locationAccept",
             "ngChangeEvent":       this.valueChanged.bind(this),

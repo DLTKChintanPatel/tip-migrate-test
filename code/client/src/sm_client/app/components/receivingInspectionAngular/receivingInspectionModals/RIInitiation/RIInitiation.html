@@ -92,3 +92,5 @@
 (okfunction) = "riAssocaitedSubTierSuppliersCLickOk()"
 (cancelfunction) ="RIAssociatedSubTierSuppliersClickCancel()"
 ></ri-associated-subtier-suppliers-listing-modal>
+
+<ri-serial-number-modal *ngIf="riSerialNumberModal.componentLoaded" [parentScope]="parentScope" (saveEvent)="updateSerialList($event)" (confirmModalYesEvent)="reinspectRecord()" (warningModalOkEvent)="reinspectRecord()"></ri-serial-number-modal>

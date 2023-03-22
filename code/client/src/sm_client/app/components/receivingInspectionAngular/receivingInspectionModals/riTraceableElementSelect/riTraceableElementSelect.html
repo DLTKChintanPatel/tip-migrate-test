@@ -44,18 +44,6 @@
                 <div class="container-fluid white-bk">
                     <div class="row">
                         <div class="col-xs-12">
-                            <!-- <tipgrid 
-                                gridcontainer="riTraceableElementSelectGridContainer" 
-                                gridconfig="riTraceableElementSelectGridConfig" 
-                                results="riTraceableSelectGridData"
-                                stategenericname="riTraceableElementSelectGridGenericName"
-                                selectedgridlayoutconfig="selectedGridLayoutConfig[riTraceableElementSelectGridContainer]" 
-                                lang="vari[0]"
-                                securitygroups="securityGroups" 
-                                savestate="saveGridConfigOkClick"
-                                deletestate="onGridConfigDeleteClick"
-                                pagescope="vm">
-                            </tipgrid> -->
                             <tip-grid-angular #riTraceableElementSelectGrid
                                 [gridContainer]="riTraceableElementSelectGridContainer" 
                                 [gridConfig]="riTraceableElementSelectGridConfig" 
@@ -71,4 +59,4 @@
     </div>
 </div>
 
-<ri-serial-number-modal [parentscope]="currentScope"></ri-serial-number-modal>
+<ri-serial-number-modal [parentScope]="currentScope"></ri-serial-number-modal>

@@ -1,31 +1,6 @@
 // LINT_TAG 6B3ADEAEAE1FF7A4634DDFF1A0189F055918BFDD5B4E624291B99A4F2757FF86
 'use strict';
 import $log from 'hlog';
-import ReceivingInspectionController from './receivingInspection.controller';
-import { openRIInitiationModal } from './receivingInspectionModals/RIInitiation/RIInitiation.controller';
-import { openRISkipLotModal } from './receivingInspectionModals/RISkipLot/RISkipLot.controller';
-import { openRiNcHistoryModal } from "./receivingInspectionModals/RiNcHistory/RiNcHistory.controller";
-import { openRISerialNumberModal } from './receivingInspectionModals/RISerialNumber/RISerialNumber.controller';
-
-import { openPartNumberFindForm } from '../common/partNumberFindForm/partNumberFindForm.controller';
-import { openPartGroupFindForm } from '../common/partGroupFindForm/partGroupFindForm.controller';
-import { openCommodityFindForm } from '../common/commodityFindForm/commodityFindForm.controller';
-import { openSupplierFindForm } from '../common/supplierFindForm/supplierFindForm.controller';
-import { openManufacturerFindForm } from '../common/manufacturerFindForm/manufacturerFindForm.controller';
-import { openCustomerFindForm } from '../common/customerFindForm/customerFindForm.controller';
-import { openWarehouseFindForm } from '../common/warehouseFindForm/warehouseFindForm.controller';
-import { openPartFamilyFindForm } from '../common/partFamilyFindForm/partFamilyFindForm.controller';
-
-// import { openSourceCreateModal } from '../sourceInspection/sourceCreate/sourceCreate.controller';
-import GridController from '../grid/grid.controller';
-import { getGridInstance } from '../grid/grid.controller';
-
-import { openRIInventoryMasterModal } from './receivingInspectionModals/RIInventoryMaster/RIInventoryMaster.controller';
-import { openRiSelectSIModal } from './receivingInspectionModals/riSelectSI/riSelectSI.controller';
-import { saveAttachmentBars, cancelAttachmentBars } from '../attachmentBar/attachmentBar';
-import moment from 'moment';
-import _ from 'lodash';
-import BaseComponentController from '../baseComponent.controller';
 import { TipSharedService } from '../../sharedTools/tipSharedService.service';
 import { ReceivingInspectionDomain } from './receivingInspection.domain';
 import { ReceivingInspectionService } from './receivingInspection.service';
@@ -35,7 +10,6 @@ import { ReceivingInspectionCommonController } from './receivingInspectionCommon
 import lodash from 'lodash';
 import { dateToFrmtDate, dateToFrmtDateDetailed } from '../../utils/dateUtils';
 import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent } from '../../utils/dxUtils/dxHtmlUtils';
-import { isNullOrEmpty } from '../../utils/objectUtils';
 import { TipGridConfig } from '../tipBasicComponents/grid/grid.types';
 import { PartNumberFindFormComponent } from '../common/findFormAngular/partNumberFindForm/partNumberFindForm.component';
 import { WarehouseFindFormComponent } from '../common/findFormAngular/warehouseFindForm/warehouseFindForm.component';
@@ -58,9 +32,12 @@ import { RITransactListRequestDTO } from '../../common/dataservice/dto/rITransac
 import { RiTransactDTO } from '../../common/dataservice/dto/riTransactDTO.model';
 import { DataSegmentFindFormComponent } from '../common/findFormAngular/dataSegmentFindForm/dataSegmentFindForm.component';
 import { RIInitiation } from './receivingInspectionModals/RIInitiation/RIInitiation.component';
-import { LazyLoadedChildHelper } from '../../sharedTools/LazyLoadedChildHelper';
 import { RISerialNumber } from './receivingInspectionModals/RISerialNumber/RISerialNumber.component';
 import { RITraceability } from './receivingInspectionModals/RITraceability/RITraceability.component';
+import { RISkipLot } from './receivingInspectionModals/RISkipLot/RISkipLot.component';
+import { RiNcHistory } from './receivingInspectionModals/RiNcHistory/RiNcHistory.component';
+import { RIInventoryMaster } from './receivingInspectionModals/RIInventoryMaster/RIInventoryMaster.component';
+import { RiSelectSI } from './receivingInspectionModals/riSelectSI/riSelectSI.component';
 @Component({
     selector: 'receiving-inspection',
     templateUrl: './receivinginspection.html'
@@ -148,6 +125,21 @@ receivingInspectionModifyKeyResultRowData: any[];
     this.domain.riTraceabilityModal.componentSetter(element);
 }
 
+@ViewChild(RISkipLot) set RISkipLotModalInit(element: RISkipLot) {
+    this.domain.riSkipLotModal.componentSetter(element);
+}
+
+@ViewChild(RiNcHistory) set RiNcHistoryModalInit(element: RiNcHistory) {
+    this.domain.riNcHistoryModal.componentSetter(element);
+}
+
+@ViewChild(RIInventoryMaster) set RiInventoryMasterModalInit(element: RIInventoryMaster) {
+    this.domain.riInventoryMasterModal.componentSetter(element);
+}
+
+@ViewChild(RiSelectSI) set RiSelectSIModalModalInit(element: RiSelectSI) {
+    this.domain.riSelectSIModal.componentSetter(element);
+}
 
 @ViewChild(TipDownloadFileComponent) tipDownloadFileComponent: TipDownloadFileComponent;
 @ViewChild("ClauseNoteEditor") clauseIdNotesHtmlEditorComponent: DxHtmlEditorComponent;   
@@ -303,7 +295,7 @@ showPreviewCriteria() {
 }
 
 cancelChanges() {
-    cancelAttachmentBars(this.domain.allAttachmentBarSettings).then(() => {
+    TipAttachmentBarComponent.cancelAttachmentBars(this.domain.allAttachmentBarComponents).then(() => {
         this.domain.cancelChanges();
         if (this.domain.currentSelectedRI && this.domain.currentSelectedRI.risn > 0) {
             this.unlockRecord(this.domain.currentSelectedRI.risn);
@@ -314,9 +306,9 @@ cancelChanges() {
 
 openSkipLotModal() {
     this.findFormLoaded.riskiplotmodal = true;
-setTimeout(() => {
-        openRISkipLotModal();
-    }, 0);
+    this.domain.riSkipLotModal.loadComponent().then(element => {
+        element.openRISkipLotModal();
+    })
 }
 
 openInitiationModal() {
@@ -392,9 +384,9 @@ updateSiSerialList(data) {
 openRiNcHistoryModal() {
     if (this.domain.riSetup.dispRiNcBthHst != 'N') {
         this.findFormLoaded.rinchistorymodal = true;
-    setTimeout(() => {
-            openRiNcHistoryModal();
-        }, 0);
+        this.domain.riNcHistoryModal.loadComponent().then(element => {
+            element.openRiNcHistoryModal();
+        })
     }
 }
 
@@ -404,12 +396,10 @@ integrateInventory() {
             resolve("");
         } else {
             //Some reason riinventorymaster constructor is not getting call before calling openRIInventoryMasterModal
-            // this.findFormLoaded.riinventorymaster = true;
-            //setTimeout(() => {
-                //todo
-            //openRIInventoryMasterModal(this);
+            this.domain.riInventoryMasterModal.loadComponent().then(element => {
+                element.openRIInventoryMasterModal();
+            })
             this.resolveInventoryPromise = resolve;
-            // }, 500);
         }
     });
 }
@@ -433,8 +423,8 @@ validateAndGroupInventories(selectedRows) {
 
     transactList.forEach(transact => {
         let currentTransact = transact;
-        const firstIndex = _.findIndex(sortedInventories, [ 'lotCode', transact.lotCode ]);
-        const lastIndex = _.findLastIndex(sortedInventories, [ 'lotCode', transact.lotCode ]);
+        const firstIndex = lodash.findIndex(sortedInventories, [ 'lotCode', transact.lotCode ]);
+        const lastIndex = lodash.findLastIndex(sortedInventories, [ 'lotCode', transact.lotCode ]);
         const inventoriesToTake = lastIndex - firstIndex + 1;
         if (transact.qtySn < inventoriesToTake) {
             qtySnError = true;
@@ -538,23 +528,10 @@ RIInitiationClickOK(e?:any) {
                             if (qlotComplete >= qlotReq && lotsSkipped < skipLots && (dateInspected == null || overrideDays == null || overrideDays == 0 || differenceInDays <= overrideDays)) {
                                 // show skip lot screen
                                 this.openSkipLotModal();
-                            // } else if (qlotComplete < qlotReq) {
-                            //     // increment qualLotsCompl then initiate
-                            //     qlotComplete++;
-                            //     this.domain.skipMaster.qualLotsCompl = qlotComplete;
-                            //     let params = {
-                            //         "riMaster": this.domain.skipMaster
-                            //     };
-                            //     this.receivingInspectionService.saveRiMaster(params);
-                            //     // this.openRiNcHistoryModal();
-                            //     this.doInitiation();
                             } else {
-                                // this.openRiNcHistoryModal();
                                 this.doInitiation();
                             }
                         } else {
-                            // need to inspect, initiate
-                            // this.openRiNcHistoryModal();
                             this.doInitiation();
                         }
                     });
@@ -573,8 +550,9 @@ selectSI () {
     this.selectSIDefer =  $.Deferred();
     if (!this.riSelectSIModalHasClosed) {
         if (this.domain.riSetup.activateSrcInsp == 'T') {
-            //todo
-            //openRiSelectSIModal();
+            this.domain.riSelectSIModal.loadComponent().then(element => {
+                element.openRiSelectSIModal();
+            })
         } else {
             this.selectedSIRecord = null;
             this.autoFillWithSelectedSI = false;
@@ -869,7 +847,6 @@ previewCriteria() {
         $log.info("previewCriteria results: ", data);
         if (data.message) {
             this.warningMessage = this.getVariMessage(data.message);
-            //angular.element('#riinspwarningmodal').modal('show');
             this.tipShardService.messageDialogBoxAngularService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then((res:any)=>{
                 if(res.OK){
                     this.warningClickOk();
@@ -887,8 +864,7 @@ previewCriteria() {
                 }
             } else {
                 this.warningMessage = this.vari[0].NO_CRIT_FOUND;
-            // angular.element('#riinspwarningmodal').modal('show');
-            this.tipShardService.messageDialogBoxAngularService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then((res:any)=>{
+                this.tipShardService.messageDialogBoxAngularService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then((res:any)=>{
                 if(res.OK){
                     this.warningClickOk();
                 }

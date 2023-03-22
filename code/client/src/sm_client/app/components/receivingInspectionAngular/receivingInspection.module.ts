@@ -34,6 +34,9 @@ import { RiSelectSIModule } from "./receivingInspectionModals/riSelectSI/riSelec
 import { RISerialNumber } from "./receivingInspectionModals/RISerialNumber/RISerialNumber.component";
 import { RISerialNumberModule } from "./receivingInspectionModals/RISerialNumber/RISerialNumber.module";
 import { RITraceabilityModule } from "./receivingInspectionModals/RITraceability/RITraceability.module";
+import { RiNcHistoryModule } from "./receivingInspectionModals/RiNcHistory/RiNcHistory.module";
+import { RISkipLotModule } from "./receivingInspectionModals/RISkipLot/RISkipLot.module";
+import { RIInventoryMasterModule } from "./receivingInspectionModals/RIInventoryMaster/RIInventoryMaster.module";
 
 @NgModule({
   imports: [
@@ -72,6 +75,9 @@ import { RITraceabilityModule } from "./receivingInspectionModals/RITraceability
   RiSelectSIModule,
   RISerialNumberModule,
   RITraceabilityModule,
+  RISkipLotModule,
+  RiNcHistoryModule,
+  RIInventoryMasterModule,
   ],
   entryComponents: [],
   declarations: [ReceivingInspection]

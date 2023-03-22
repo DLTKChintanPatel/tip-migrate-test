@@ -28,6 +28,8 @@ import { LoginIdFindFormModule } from "../../common/findFormAngular/loginIdFindF
 import { TipModelNumberInfoFormModule } from "../../common/tipModelNumberInfoForm/tipModelNumberInfoForm.module";
 import { RiAuditTrailModule } from "../receivingInspectionModals/RiAuditTrail/RiAuditTrail.module";
 import { ReceivingInspectionCriteriaModule } from "../receivingInspectionCriteria/receivingInspectionCriteria.module";
+import { RISerialNumberModule } from "../receivingInspectionModals/RISerialNumber/RISerialNumber.module";
+import { RITraceabilityModule } from "../receivingInspectionModals/RITraceability/RITraceability.module";
 
 
 @NgModule({
@@ -60,6 +62,8 @@ import { ReceivingInspectionCriteriaModule } from "../receivingInspectionCriteri
     RiAuditTrailModule,
     ReceivingInspectionCriteriaModule,
     DataSegmentFindFormModule,
+    RISerialNumberModule,
+    RITraceabilityModule,
   ],
   entryComponents: [],
   declarations: [ReceivingInspectionIdentification]

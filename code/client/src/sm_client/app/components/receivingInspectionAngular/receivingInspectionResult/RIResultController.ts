@@ -2,9 +2,6 @@
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
-// import { openRiNcHistoryModal } from "../receivingInspectionModals/RiNcHistory/RiNcHistory.controller";
-// import { openStandaloneSpcPastResultsDetails } from '../../statisticalProcessControl/spcProcess/spcPastResults/spcPastResultsDetails/spcPastResultsDetailsStandalone.controller';
-// import { openLinkedNcCreationPrompt } from '../../common/linkedNcCreationPrompt/linkedNcCreationPrompt.controller';
 import moment from 'moment';
 import { ReceivingInspectionCommonController } from '../receivingInspectionCommonController';
 import { MessageDialogBoxAngularService } from '../../messageDialogBoxAngular/messageDialogBoxAngular.service';
@@ -39,6 +36,7 @@ import { TipZoomMemoFormComponent, ZoomElementDataType } from '../../common/tipZ
 import { LinkedNcCreationParams, TipLinkedNcCreationPromptComponent } from '../../tipProcessComponents/linkedNcCreationPrompt/linkedNcCreationPrompt.component';
 import { openStandaloneSpcPastResultsDetails } from '../../statisticalProcessControl/spcProcess/spcPastResultsAngular/spcPastResultsDetails/spcPastResultsDetailsStandalone.component';
 import { RiNcHistory } from '../receivingInspectionModals/RiNcHistory/RiNcHistory.component';
+import { TipUiSortableOptions } from '../../tipBasicComponents/tip-ui-sortable/tip-ui-sortable.component';
 
 // For handling the common functionality
 @Component({
@@ -85,8 +83,10 @@ export class RIResultController extends ReceivingInspectionCommonController impl
     //
     editAccessBasedOnModuleSetup: boolean;
     fieldReadOnly: boolean;
-    inspectedQuantityView: TipQaUiElement[];
-    quantityView: TipQaUiElement[];
+    inspectedQuantityView: TipQaUiElement[] = [];
+    quantityView: TipQaUiElement[] = [];
+    RIDrawerView: TipQaUiElement[] = [];
+    criticalView: TipQaUiElement[] = [];
     inspectorsRemarksSettings: TipAttachmentSettings;
     faiScopeSettings: TipAttachmentSettings;
     infoDrillDown = new LazyLoadedChildHelper<TipInfoDrilldownComponent>();

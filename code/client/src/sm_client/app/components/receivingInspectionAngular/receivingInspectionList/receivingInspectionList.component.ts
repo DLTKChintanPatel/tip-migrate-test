@@ -1,18 +1,6 @@
 // LINT_TAG F191D41ADA624E8162FD3631E45FA7480551D017E5E01F6C4D216BE11DD8D5BC
 'use strict';
 import $log from 'hlog';
-// import ReceivingInspectionController from '../receivingInspection.controller';
-// import GridController from '../../grid/grid.controller';
-// import {
-//     getGridInstance,
-//     getToolBarConfig,
-//     initGridStateStoring,
-//     gridDoubleClick,
-//     activatePivotGrid,
-//     updatePivotGridConfig
-// } from '../../grid/grid.controller';
-// import { openReassignModal } from '../../common/reassigneeFindForm/reassigneeFindForm.controller';
-// import { forEach } from 'lodash';
 import lodash from 'lodash';
 import { AfterViewInit, Component, ElementRef, OnDestroy, OnInit, ViewChild } from '@angular/core';
 
@@ -22,15 +10,9 @@ import { GridComponent, gridDoubleClick } from '../../tipBasicComponents/grid/gr
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { StateInfoService } from 'src/sm_client/app/common/stateInfoService/stateInfoService.service';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { QueryBuilderConfig, QueryBuilderField, QueryBuilderQueryType, QueryParamsType, QuerySourceType } from '../../tipBasicComponents/query-builder/query-builder.types';
-import { TipGridDataSource } from '../../tipBasicComponents/grid/gridDataSource.util';
-// import { RiMaintenanceDomain } from '../riMaintenance.domain';
-// import { RiMaintenanceListService } from './riMaintenanceList.service';
-// import { ReceivingMaintenanceService } from '../riMaintenance.service';
-// import { RiMaintenanceCommonController } from '../riMaintenanceCommon.controller';
+import { QueryBuilderConfig, QueryBuilderField, QueryBuilderQueryType, QueryParamsType } from '../../tipBasicComponents/query-builder/query-builder.types';
 import { triStateCheckBoxToggled } from 'src/sm_client/app/utils/dxUtils/dxCheckboxUtils';
 import { UIRouter } from '@uirouter/core';
-import { ReceivingInspectionRecordDTO } from 'src/sm_client/app/common/dataservice/dto/receivingInspectionRecordDTO.model';
 import { MessageDialogBoxAngularService } from '../../messageDialogBoxAngular/messageDialogBoxAngular.service';
 import { ReceivingInspectionCommonController } from '../receivingInspectionCommonController';
 import { ReceivingInspectionService } from '../receivingInspection.service';

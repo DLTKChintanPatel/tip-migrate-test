@@ -1,11 +1,6 @@
 // LINT_TAG 479A0F6106A3A90015D423EF20FFDAE721AC2E4CB33A9058BC796F8D7B7C07DA
 'use strict';
 import $log from 'hlog';
-import ReceivingInspectionController from '../../receivingInspection.controller';
-import GridController from '../../../grid/grid.controller';
-import { getGridInstance, getToolBarConfig, initGridStateStoring, } from '../../../grid/grid.controller';
-import { openManufacturerFindForm } from '../../../common/manufacturerFindForm/manufacturerFindForm.controller';
-import BaseComponentController from '../../../baseComponent.controller';
 import { AfterViewInit, Component, ElementRef, EventEmitter, Input, OnDestroy, OnInit, Output, ViewChild } from '@angular/core';
 import { ReceivingInspectionDomain } from '../../receivingInspection.domain';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';

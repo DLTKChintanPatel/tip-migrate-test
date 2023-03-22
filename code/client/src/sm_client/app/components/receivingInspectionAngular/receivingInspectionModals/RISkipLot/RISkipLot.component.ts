@@ -389,7 +389,7 @@ export class RISkipLot extends ReceivingInspectionCommonController implements On
 
     openRITraceabilityModal() {
         this.riTraceability.loadComponent().then(element => {
-            element.openRITraceabilityModal(null, this.domain);
+            element.openRITraceabilityModal(false, this.domain);
         })
     }
 

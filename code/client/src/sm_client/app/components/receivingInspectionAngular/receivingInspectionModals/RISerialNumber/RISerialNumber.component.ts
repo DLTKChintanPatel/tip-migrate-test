@@ -16,7 +16,6 @@ import { GridComponent } from '../../../tipBasicComponents/grid/grid.component';
 import { firstValueFrom } from 'src/sm_client/app/utils/observableUtils';
 import { getSerialsFromFile } from "src/sm_client/app/utils/fileReadUtils";
 import { isNullOrEmptyString } from 'src/sm_client/app/utils/objectUtils';
-
 @Component({
     selector: 'ri-serial-number-modal',
     templateUrl: './RISerialNumber.html'
@@ -27,7 +26,7 @@ export class RISerialNumber extends ReceivingInspectionCommonController implemen
     currentSelectedSNRecord: any;
     itemMaster: any;
     RISerialGridContainer: string;
-    @Input() parentscope: any;
+    @Input() parentScope: any;
     @Output() saveEvent= new EventEmitter<any>();
     @Output() confirmModalYesEvent= new EventEmitter<any>();
     @Output() confirmModalNoEvent= new EventEmitter<any>();
@@ -35,7 +34,6 @@ export class RISerialNumber extends ReceivingInspectionCommonController implemen
     serialGridConfig: TipGridConfig<any>;
     RISerialData: any[] = [];
     @ViewChild(GridComponent) dataGrid: GridComponent;
-    // warningMessRiSerial: string;
     @ViewChild('riSerialNumber') riSerialNumber: ElementRef;
     @ViewChild('confirmModalRiSerial') confirmModalRiSerial: ElementRef;
     @ViewChild('warningMessRiSerial') warningMessRiSerial: ElementRef;
@@ -71,19 +69,14 @@ export class RISerialNumber extends ReceivingInspectionCommonController implemen
     }
 
     clearScopeAttributes() {
-        this.parentscope = null;
+        this.parentScope = null;
         this.saveEvent = null;
         this.confirmModalYesEvent = null;
         this.confirmModalNoEvent = null;
         this.warningModalOkEvent = null;
     }
 
-    loadSerialGrid(parentscope?, saveEvent?, confirmModalYesEvent?, confirmModalNoEvent?, warningModalOkEvent?) {
-        // this.parentscope = parentscope;
-        // this.saveEvent = saveEvent;
-        // this.confirmModalYesEvent = confirmModalYesEvent;
-        // this.confirmModalNoEvent = confirmModalNoEvent;
-        // this.warningModalOkEvent = warningModalOkEvent;
+    loadSerialGrid() {
         this.serialGridConfig = this.getSerialGridConfig();
         this.RISerialData = this.getRiSerialData();
         this.clearSerialFields();
@@ -102,7 +95,6 @@ export class RISerialNumber extends ReceivingInspectionCommonController implemen
         return firstValueFrom(this.riSerialNumberService.getItemMaster( params )).then( data => {
             if ( data.message ) {
                 this.warningMessage = this.getVariMessage( data.message );
-                // showModal(this.warningMessRiSerial.nativeElement);
                 showModal(this.warningMessRiSerial.nativeElement);
             } else {
                 if ( data.itemMaster ) {
@@ -129,29 +121,26 @@ export class RISerialNumber extends ReceivingInspectionCommonController implemen
     clickOK() {
         if (this.validateSerialList()) {
             if (this.isFromRiTraceableElementSelectModal()) {
-                this.parentscope.serialNumberModalClickOk(lodash.cloneDeep(this.RISerialData));
-                // angular.element('#riserialnumber').modal('hide');
+                this.parentScope.serialNumberModalClickOk(lodash.cloneDeep(this.RISerialData));
                 hideModal(this.riSerialNumber.nativeElement);
             } else if (this.domain.initiationRecordsSavedLocally) {
                 this.saveTransactListLocally();
                 this.updateRiRecordLocally(this.RISerialData, true);
             } else {
                 this.saveEvent.emit(lodash.cloneDeep(this.RISerialData));
-                // this.parentscope[this.saveEvent](lodash.cloneDeep(this.RISerialData));
             }
         }
     }
 
     clickCancel() {
-        if (this.parentscope.cancelSerialModal && !this.isFromRiTraceableElementSelectModal()) {
-            this.parentscope.cancelSerialModal();
+        if (this.parentScope.cancelSerialModal && !this.isFromRiTraceableElementSelectModal()) {
+            this.parentScope.cancelSerialModal();
         }
     }
 
     saveTransactListLocally() {
         this.domain.modifiedRiIdentRec.transactList = lodash.cloneDeep(this.RISerialData);
         this.domain.modifiedRiIdentRec.transactList.forEach(item => item.qtySn = 1);
-        // angular.element('#riserialnumber').modal('hide');
         hideModal(this.riSerialNumber.nativeElement);
     }
 
@@ -177,13 +166,11 @@ export class RISerialNumber extends ReceivingInspectionCommonController implemen
                                 if (this.domain.riSetup.checkDupPnSn == "M") {
                                     this.invalidInput = false;
                                     this.infoMessage = this.vari[0].DUPLICATE_SERIAL_M;
-                                    // angular.element('#confirmModalRiSerial').modal('show');
                                     showModal(this.confirmModalRiSerial.nativeElement);
                                 }
                                 if (this.domain.riSetup.checkDupPnSn == "P") {
                                     this.invalidInput = true;
                                     this.warningMessage = this.vari[0].DUPLICATE_SERIAL_P;
-                                    // angular.element('#warningMessRiSerial').modal('show');
                                     showModal(this.warningMessRiSerial.nativeElement);
                                 }
                                 break;
@@ -274,13 +261,11 @@ export class RISerialNumber extends ReceivingInspectionCommonController implemen
                         if (this.domain.riSetup.checkDupPnSn == "M") {
                             this.invalidInput = false;
                             this.infoMessage = this.vari[0].DUPLICATE_SERIAL_M;
-                            // angular.element('#confirmModalRiSerial').modal('show');
                             showModal(this.confirmModalRiSerial.nativeElement);
                         }
                         if (this.domain.riSetup.checkDupPnSn == "P") {
                             this.invalidInput = true;
                             this.warningMessage = this.vari[0].DUPLICATE_SERIAL_P;
-                            // angular.element('#warningMessRiSerial').modal('show');
                             showModal(this.warningMessRiSerial.nativeElement);
                         }
                         break;
@@ -359,7 +344,6 @@ export class RISerialNumber extends ReceivingInspectionCommonController implemen
             this.warningMessage = this.warningMessage.replace("%1%", this.RISerialData.length).replace("%2%", this.serialNumberParams.lotQty);
         }
         if (!isNullOrEmptyString(this.warningMessage)) {
-            // angular.element('#warningModalRiSerial').modal('show');
             showModal(this.warningModalRiSerial.nativeElement);
             return false;
         }
@@ -369,7 +353,7 @@ export class RISerialNumber extends ReceivingInspectionCommonController implemen
     getRiSerialData() {
         let riSerialData = lodash.get(this, 'domain.modifiedRiIdentRec.transactList', []);
         if (this.isFromRiTraceableElementSelectModal()) {
-            let selectedUniqueTraceElement = this.parentscope.currentSelectedTraceableElement;
+            let selectedUniqueTraceElement = this.parentScope.currentSelectedTraceableElement;
             riSerialData = this.getSerialsForCurSelectedUniqueTrace(selectedUniqueTraceElement);
         }
         return riSerialData;
@@ -383,24 +367,23 @@ export class RISerialNumber extends ReceivingInspectionCommonController implemen
     }
 
     getLotQuantity() {
-        return this.isFromRiTraceableElementSelectModal() ? this.parentscope.lotQty : this.domain.currentSelectedRI.lotQty;
+        return this.isFromRiTraceableElementSelectModal() ? this.parentScope.lotQty : this.domain.currentSelectedRI.lotQty;
     }
 
     isFromRiTraceableElementSelectModal() {
-        return this.parentscope && this.parentscope.name == "riTraceableElementSelect";
+        return this.parentScope && this.parentScope.name == "riTraceableElementSelect";
     }
     
-    openRISerialNumberModal(params: RiSerialNumberRequest = {}) {
+    openRISerialNumberModal() {
         this.RISerialData = [];
-        this.loadSerialGrid(params.parentscope, params.saveEvent, params.confirmModalYesEvent, params.confirmModalNoEvent, params.warningModalOkEvent);
+        this.loadSerialGrid();
         this.loadItemMaster();
-        // angular.element('#riserialnumber').modal('show');
         showModal(this.riSerialNumber.nativeElement);
     }
 }
 
 export interface RiSerialNumberRequest {
-    parentscope?: any;
+    parentScope?: any;
     saveEvent?: any;
     confirmModalYesEvent?: any;
     confirmModalNoEvent?: any;

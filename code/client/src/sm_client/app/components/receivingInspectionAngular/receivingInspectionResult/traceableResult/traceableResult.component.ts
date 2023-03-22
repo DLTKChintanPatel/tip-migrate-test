@@ -1,6 +1,6 @@
 // LINT_TAG 3CA7F3BA61195440C804BCC4BCB36EAFBE0914A86C3D719BF17A2C4D93B778D4
 import $log from 'hlog';
-import { AfterViewInit, Component, ElementRef, OnDestroy, OnInit, ViewChild } from "@angular/core";
+import { AfterViewInit, Component, ElementRef, OnDestroy, OnInit, QueryList, ViewChild, ViewChildren } from "@angular/core";
 import { GRID_CONTAINERS_GENERIC_NAMES } from "../../../common/enums-angular";
 import { RIResultController } from "../RIResultController";
 import { TraceableResultService } from "./traceableResult.service";
@@ -46,6 +46,8 @@ import { RiNcHistory } from '../../receivingInspectionModals/RiNcHistory/RiNcHis
 import { TipUidFormComponent } from '../../../common/uidFormAngular/tipUidForm.component';
 import { MemoTextFindFormComponent } from '../../../common/findFormAngular/memoTextFindForm/memoTextFindForm.component';
 import { DataSegmentFindFormComponent } from '../../../common/findFormAngular/dataSegmentFindForm/dataSegmentFindForm.component';
+import { uiLayoutUtils } from 'src/sm_client/app/utils/uiLayoutUtils';
+import { TipQaUiComponent } from '../../../tipBasicComponents/tip-qa-ui/tip-qa-ui.component';
 
 @Component({
     selector: 'traceable-result',
@@ -164,11 +166,26 @@ export class TraceableResult extends RIResultController implements OnInit, OnDes
     @ViewChild(DataSegmentFindFormComponent) set dataSegmentFindFormInit(element: DataSegmentFindFormComponent) {
         this.dataSegmentFindForm.componentSetter(element);
     }
+    @ViewChildren(TipQaUiComponent) elementComponentList!: QueryList<TipQaUiComponent>;
     
     constructor ( public traceableResultService: TraceableResultService, public receivingInspectionService: ReceivingInspectionService, 
         public receivingInspectionDomain: ReceivingInspectionDomain, public riParametersDomain: RiParametersDomain,
         notificationService: NotificationService, public tipSharedService: TipSharedService) {
         super(receivingInspectionService, receivingInspectionDomain, riParametersDomain, notificationService, tipSharedService);
+    }
+    
+    ngOnInit(): void {
+        super.ngOnInit();
+        this.uidEnabled = false;
+        this.RITraceableResultGridContainer = GRID_CONTAINERS_GENERIC_NAMES.RI_TRACEABLE_RESULT_LIST_GRID_CONTAINER;
+        this.RITraceableResultGenericName = GRID_CONTAINERS_GENERIC_NAMES.RI_TRACEABLE_RESULT_LIST_GENERIC_NAME;
+        this.riFaiCompleteGridContainer = GRID_CONTAINERS_GENERIC_NAMES.RI_FAI_COMPLETE_SERIAL_GRID_CONTAINER;
+        this.riFaiCompleteGridGenericName = GRID_CONTAINERS_GENERIC_NAMES.RI_FAI_COMPLETE_SERIAL_GRID_GENERIC_NAME;
+        this.traceGridContainer = GRID_CONTAINERS_GENERIC_NAMES.RI_FAI_COMP_TRACE_GRID_CONTAINER;
+        this.traceGridGenericName = GRID_CONTAINERS_GENERIC_NAMES.RI_FAI_COMP_TRACE_GRID_GENERIC_NAME;
+        this.assignGridContainer = GRID_CONTAINERS_GENERIC_NAMES.RI_FAI_COMP_ASSIGNED__GRID_CONTAINER;
+        this.assignGridGenericName = GRID_CONTAINERS_GENERIC_NAMES.RI_FAI_COMP_ASSIGNED__GRID_GENERIC_NAME;
+        
         this.loadGridData = this.loadGridDataLocal.bind(this);
         this.updateGrid = this.updateGridLocal.bind(this);
         this.getUILayoutView = this.getUILayoutViewLocal.bind(this);
@@ -187,22 +204,33 @@ export class TraceableResult extends RIResultController implements OnInit, OnDes
         if (!this.domain.modifiedRiIdentRec.riRecord) {
             this.domain.modifiedRiIdentRec.riRecord = {};
         }
-    }
 
-    ngOnInit(): void {
-        super.ngOnInit();
-        this.uidEnabled = false;
-        this.RITraceableResultGridContainer = GRID_CONTAINERS_GENERIC_NAMES.RI_TRACEABLE_RESULT_LIST_GRID_CONTAINER;
-        this.RITraceableResultGenericName = GRID_CONTAINERS_GENERIC_NAMES.RI_TRACEABLE_RESULT_LIST_GENERIC_NAME;
-        this.riFaiCompleteGridContainer = GRID_CONTAINERS_GENERIC_NAMES.RI_FAI_COMPLETE_SERIAL_GRID_CONTAINER;
-        this.riFaiCompleteGridGenericName = GRID_CONTAINERS_GENERIC_NAMES.RI_FAI_COMPLETE_SERIAL_GRID_GENERIC_NAME;
-        this.traceGridContainer = GRID_CONTAINERS_GENERIC_NAMES.RI_FAI_COMP_TRACE_GRID_CONTAINER;
-        this.traceGridGenericName = GRID_CONTAINERS_GENERIC_NAMES.RI_FAI_COMP_TRACE_GRID_GENERIC_NAME;
-        this.assignGridContainer = GRID_CONTAINERS_GENERIC_NAMES.RI_FAI_COMP_ASSIGNED__GRID_CONTAINER;
-        this.assignGridGenericName = GRID_CONTAINERS_GENERIC_NAMES.RI_FAI_COMP_ASSIGNED__GRID_GENERIC_NAME;
-    
         this.subscribeToEventQueueService(this.domain, 'ADD_RI_DATA_SEGMENT', () => {
             this.updateRITraceResult();
+        });
+        this.subscribeToEventQueueService(this.domain, 'RECEIVING_INSPECTION_RECORD_CHANGED', () => {
+            this.loadGridDataLocal();
+        });
+    
+        this.subscribeToEventQueueService(this.domain, 'RI_SETUP_LOADED', (event: AppEvent<ReceivingInspectionDomainEventTypes | "RI_SETUP_LOADED", any>) => {
+            this.domain.setRiSetup(this.riParametersDomain.currentSelectedRevision);
+            if (event.payload) {
+                this.saveConfiguration();
+            } else {
+                this.loadRIResultUILayout();
+            }
+        });
+        this.subscribeToEventQueueService(this.domain, 'CANCEL_RI_PARAMETERS_CHANGES', () => {
+            this.domain.clear();
+            this.domain.setRiSetup(this.riParametersDomain.currentSelectedRevision);
+            this.loadRIResultUILayout();
+        });
+        this.subscribeToEventQueueService(this.domain, 'CREATE_RI_PARAMETER_REVISION', () => {
+            this.domain.setRiSetup(this.riParametersDomain.currentSelectedRevision);
+            this.loadRIResultUILayout();
+        });
+        this.subscribeToEventQueueService(this.domain, "UI_CONFIG_LANGUAGE_CHANGED", () => {
+            this.setLanguageFromUiConfiguration();
         });
     }
 
@@ -233,31 +261,6 @@ export class TraceableResult extends RIResultController implements OnInit, OnDes
         }
         this.loadRIResultUILayout();
 
-        this.subscribeToEventQueueService(this.domain, 'RECEIVING_INSPECTION_RECORD_CHANGED', () => {
-            this.loadGridDataLocal();
-        });
-
-        this.subscribeToEventQueueService(this.domain, 'RI_SETUP_LOADED', (event: AppEvent<ReceivingInspectionDomainEventTypes | "RI_SETUP_LOADED", any>) => {
-            this.domain.setRiSetup(this.riParametersDomain.currentSelectedRevision);
-            if (event.payload) {
-                this.saveConfiguration();
-            } else {
-                this.loadRIResultUILayout();
-            }
-        });
-        this.subscribeToEventQueueService(this.domain, 'CANCEL_RI_PARAMETERS_CHANGES', () => {
-            this.domain.clear();
-            this.domain.setRiSetup(this.riParametersDomain.currentSelectedRevision);
-            this.loadRIResultUILayout();
-        });
-        this.subscribeToEventQueueService(this.domain, 'CREATE_RI_PARAMETER_REVISION', () => {
-            this.domain.setRiSetup(this.riParametersDomain.currentSelectedRevision);
-            this.loadRIResultUILayout();
-        });
-        this.subscribeToEventQueueService(this.domain, "UI_CONFIG_LANGUAGE_CHANGED", () => {
-            this.setLanguageFromUiConfiguration();
-        });
-
         this.RITraceableResultGridHelper = new GridHelper(this.dataService, this.RITraceableResultGridContainer, this.RITraceableResultGenericName, this.traceableResultDataGrid.getGridInstance());
         this.riTraceableResultGridDataSource = new TipGridDataSource(
             this.domain.getOriginalRiTraceableResultList.bind(this.domain),
@@ -275,6 +278,8 @@ export class TraceableResult extends RIResultController implements OnInit, OnDes
             this.domain.modifiedRiIdentRec.riRecord = {};
         }
 
+        this.RiResultControllerFunctionalities();
+        this.domain.allAttachmentBarComponents = uiLayoutUtils.getAllAttachmentBarComponents(this.elementComponentList);
     }
 
 

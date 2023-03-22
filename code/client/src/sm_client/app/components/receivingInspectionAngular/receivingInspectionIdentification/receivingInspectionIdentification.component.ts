@@ -1,94 +1,25 @@
 // LINT_TAG CEC2F5FDE4E5A5850531BE63BC1049174CF94FFA001AB65D580CF82B7CEF1B73
 'use strict';
 import $log from 'hlog';
-// import ReceivingInspectionController from '../receivingInspection.controller';
-// import GridController from '../../grid/grid.controller';
-// import lodash from 'lodash';
-// import {
-//     getGridInstance,
-//     getToolBarConfig,
-//     initGridStateStoring,
-//     activatePivotGrid,
-//     updatePivotGridConfig,
-//     updateGridColumns
-// } from '../../grid/grid.controller';
-
-// import {
-//     openPartCriticalityFindForm
-// } from '../../common/partCriticalityFindForm/partCriticalityFindForm.controller';
-// import {
-//     openProjectFindForm
-// } from '../../common/projectFindForm/projectFindForm.controller';
-// import {
-//     openContractFindForm
-// } from '../../common/contractFindForm/contractFindForm.controller';
-// import {
-//     openFactoryFindForm
-// } from '../../common/factoryFindForm/factoryFindForm.controller';
-// import {
-//     openProgramFindForm
-// } from '../../common/programFindForm/programFindForm.controller';
-// import {
-//     openWarehouseFindForm
-// } from '../../common/warehouseFindForm/warehouseFindForm.controller';
-// import {
-//     openLocationFindForm
-// } from '../../common/locationFindForm/locationFindForm.controller';
-// import {
-//     showInfoDrilldown
-// } from '../../common/infoDrilldownForm/infoDrilldownForm.controller';
-
-// import {
-//     openLoginIdFindForm
-// } from '../../common/loginIdFindForm/loginIdFindForm.controller';
-
-// import {
-//     showModelNumberInfoForm
-// } from '../../common/modelNumberInfoForm/modelNumberInfoForm.controller';
-// import { openZoomMemoForm } from '../../common/zoomMemoForm/zoomMemoForm.controller';
-// import { openPartGroupFindForm } from '../../common/partGroupFindForm/partGroupFindForm.controller';
-
-// import { openRISerialNumberModal } from '../receivingInspectionModals/RISerialNumber/RISerialNumber.controller';
-// import { openRITraceabilityModal } from '../receivingInspectionModals/RITraceability/RITraceability.controller';
-// import { openRiAuditTrailModal } from '../receivingInspectionModals/RiAuditTrail/RiAuditTrail.controller';
-// import { openTraceableElementSelectModal } from '../receivingInspectionModals/riTraceableElementSelect/riTraceableElementSelect.controller';
 import lodash from 'lodash';
-import { AfterViewInit, Component, ElementRef, OnDestroy, OnInit, ViewChild } from '@angular/core';
+import { AfterViewInit, Component, OnDestroy, OnInit, QueryList, ViewChild, ViewChildren } from '@angular/core';
 
 import { TipGridConfig } from '../../tipBasicComponents/grid/grid.types';
 import { GridHelper } from '../../tipBasicComponents/grid/gridHelper.util';
-import { GridComponent, gridDoubleClick } from '../../tipBasicComponents/grid/grid.component';
+import { GridComponent } from '../../tipBasicComponents/grid/grid.component';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { StateInfoService } from 'src/sm_client/app/common/stateInfoService/stateInfoService.service';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { QueryBuilderConfig, QueryBuilderField, QueryBuilderQueryType, QueryParamsType, QuerySourceType } from '../../tipBasicComponents/query-builder/query-builder.types';
-import { TipGridDataSource } from '../../tipBasicComponents/grid/gridDataSource.util';
-// import { RiMaintenanceDomain } from '../riMaintenance.domain';
-// import { RiMaintenanceListService } from './riMaintenanceList.service';
-// import { ReceivingMaintenanceService } from '../riMaintenance.service';
-// import { RiMaintenanceCommonController } from '../riMaintenanceCommon.controller';
-import { triStateCheckBoxToggled } from 'src/sm_client/app/utils/dxUtils/dxCheckboxUtils';
-import { UIRouter } from '@uirouter/core';
-import { ReceivingInspectionRecordDTO } from 'src/sm_client/app/common/dataservice/dto/receivingInspectionRecordDTO.model';
 import { MessageDialogBoxAngularService } from '../../messageDialogBoxAngular/messageDialogBoxAngular.service';
 import { ReceivingInspectionCommonController } from '../receivingInspectionCommonController';
 import { ReceivingInspectionService } from '../receivingInspection.service';
 import { ReceivingInspectionDomain } from '../receivingInspection.domain';
-import DataSource from 'devextreme/data/data_source';
 import { ReceivingInspectionIdentificationService } from './receivingInspectionIdentification.service';
 import { NotificationService } from 'src/sm_client/app/common/notification/notification.svc';
-import { TipPivotGridConfig } from '../../tipBasicComponents/tip-pivot-grid/tip-pivot-grid.types';
-import { TipPivotGridHelper } from '../../tipBasicComponents/tip-pivot-grid/tip-pivot-grid-helper';
-import PivotGridDataSource from 'devextreme/ui/pivot_grid/data_source';
-import { RiMassReassignRequestDTO } from 'src/sm_client/app/common/dataservice/dto/riMassReassignRequestDTO.model';
 import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
-import { ReassigneeFindFormComponent } from '../../common/findFormAngular/reassigneeFindForm/reassigneeFindForm.component';
-import { hideModal, showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
-import { TipPivotGridComponent } from '../../tipBasicComponents/tip-pivot-grid/tip-pivot-grid.component';
 import { RiParametersDomain } from '../../riAdministration/riParameters/riParameters.domain';
 import { RIIdentificationRequestDTO } from 'src/sm_client/app/common/dataservice/dto/rIIdentificationRequestDTO.model';
 import { uiLayoutUtils } from 'src/sm_client/app/utils/uiLayoutUtils';
-import { TipQaUiElement } from '../../tipBasicComponents/tip-qa-ui/tip-qa-ui.types';
 import { TipUiSortableOptions } from '../../tipBasicComponents/tip-ui-sortable/tip-ui-sortable.component';
 import { LoginIdFindFormComponent, LoginIdFindFormEvent } from '../../common/findFormAngular/loginIdFindForm/loginIdFindForm.component';
 import { PartCriticalityFindFormComponent, PartCriticalityFindFormEvent } from '../../common/findFormAngular/partCriticalityFindForm/partCriticalityFindForm.component';
@@ -108,55 +39,21 @@ import { FindFormModelNumberRequestDTO } from 'src/sm_client/app/common/dataserv
 import { InfoDrilldownRequestDTO } from 'src/sm_client/app/common/dataservice/dto/infoDrilldownRequestDTO.model';
 import { RiAuditTrail } from '../receivingInspectionModals/RiAuditTrail/RiAuditTrail.component';
 import { DataSegmentFindFormComponent } from '../../common/findFormAngular/dataSegmentFindForm/dataSegmentFindForm.component';
+import { RiTraceableElementSelect } from '../receivingInspectionModals/riTraceableElementSelect/riTraceableElementSelect.component';
+import { RISerialNumber } from '../receivingInspectionModals/RISerialNumber/RISerialNumber.component';
+import { TipQaUiComponent } from '../../tipBasicComponents/tip-qa-ui/tip-qa-ui.component';
+import { RITraceability } from '../receivingInspectionModals/RITraceability/RITraceability.component';
+import { TipAdminUiDrawerComponent } from '../../tipBasicComponents/tip-admin-ui-drawer/tip-admin-ui-drawer.component';
 
 @Component({
     templateUrl: './receivingInspectionIdentification.html',
     selector: 'receiving-inspection-identification'
 })
 export class ReceivingInspectionIdentification extends ReceivingInspectionCommonController implements OnInit, OnDestroy, AfterViewInit {
-    @ViewChild("receivingInspectionGrid") dataGrid: GridComponent;
-    @ViewChild("riAssigneeGrid") riAssigneeGrid: GridComponent;
-    receivingInspectionGridHelper: GridHelper;
-    savedQuery: QueryBuilderQueryType;
-    qfQuery: QueryBuilderQueryType;
+    isFieldsReadOnly: boolean;
     angularDataService: AngularDataService;
     messageDialogBoxService: MessageDialogBoxAngularService;
     stateInfoService: StateInfoService;
-    addCol: {[key: string]: QueryBuilderField;};
-    queryArg: QueryBuilderConfig;
-    uiRouter: UIRouter;
-    passedQuery: any;
-    receivingInspectionGridContainer: string;
-    receivingInspectionGenericName: string;
-    riAssigneeGridContainer: string;
-    pivotGridContainer: string;
-    pivotGridGenericName: string;
-    loadPivotGrid: boolean;
-    autoLoad: boolean;
-    receivingInspectionGridConfig: TipGridConfig<any>;
-    mapSource: DataSource;
-    assigneeChanged: boolean;
-    shouldPreventStateChange: boolean;
-    pivotGridConfig: TipPivotGridConfig = {};
-    pivotGridHelper: TipPivotGridHelper;
-    pivotDataSource: PivotGridDataSource;
-    filter: any = null;
-    sortOptions: any = null;
-    assignee: string;
-    riAssigneeListData: any[];
-    reAssigneeFindForm = new LazyLoadedChildHelper<ReassigneeFindFormComponent>();
-    @ViewChild(ReassigneeFindFormComponent) set reAssigneeFindFormInit(element: ReassigneeFindFormComponent) {
-        this.reAssigneeFindForm.componentSetter(element);
-    }
-    @ViewChild('massReassign') massReassign: ElementRef;
-    @ViewChild(TipPivotGridComponent) pivotGridComponent: TipPivotGridComponent;
-    selectedAssigneeRows: any[];
-    isFieldsReadOnly: boolean;
-    riAssigneeGridConfig: any;
-    fromModuleScreen: string;
-    parentType: ReceivingInspectionIdentification;
-
-    //
     findFormLoaded: any;
     savedManufacturer: any;
     editAccessBasedOnModuleSetup: boolean;
@@ -168,6 +65,8 @@ export class ReceivingInspectionIdentification extends ReceivingInspectionCommon
     sortableOptionsRevisionView: TipUiSortableOptions;
     receiving: boolean;
     updating: boolean;
+    parentScope: ReceivingInspectionIdentification;
+    @ViewChild(TipAdminUiDrawerComponent) adminUiDrawer: TipAdminUiDrawerComponent;
     
     loginIdFindForm = new LazyLoadedChildHelper<LoginIdFindFormComponent>();
     @ViewChild(LoginIdFindFormComponent) set LoginIdFindFormInit(e: LoginIdFindFormComponent) {
@@ -222,6 +121,22 @@ export class ReceivingInspectionIdentification extends ReceivingInspectionCommon
         this.dataSegmentFindForm.componentSetter(element);
     }
 
+    traceableElementSelectModal = new LazyLoadedChildHelper<RiTraceableElementSelect>();
+    @ViewChild(RiTraceableElementSelect) set traceableElementSelectModalInit(element: RiTraceableElementSelect) {
+        this.traceableElementSelectModal.componentSetter(element);
+    }
+
+    riSerialNumberModal = new LazyLoadedChildHelper<RISerialNumber>();
+    @ViewChild(RISerialNumber) set riSerialNumberModalInit(element: RISerialNumber) {
+        this.riSerialNumberModal.componentSetter(element);
+    }
+
+    riTraceabilityModal = new LazyLoadedChildHelper<RITraceability>();
+    @ViewChild(RITraceability) set riTraceabilityModalInit(element: RITraceability) {
+        this.riTraceabilityModal.componentSetter(element);
+    }
+    @ViewChildren(TipQaUiComponent) elementComponentList!: QueryList<TipQaUiComponent>;
+
     constructor(public domain: ReceivingInspectionDomain, public receivingInspectionIdentificationService: ReceivingInspectionIdentificationService, 
         public receivingInspectionService: ReceivingInspectionService, public notificationService: NotificationService, public tipSharedService: TipSharedService,
         public riParametersDomain: RiParametersDomain) {
@@ -235,6 +150,7 @@ export class ReceivingInspectionIdentification extends ReceivingInspectionCommon
     }
 
     ngOnInit(): void {
+        this.parentScope = this;
         this.isFromRiUIConfig = false;
         this.findFormLoaded = {};
         this.savedManufacturer = null;
@@ -316,9 +232,7 @@ export class ReceivingInspectionIdentification extends ReceivingInspectionCommon
         }
 
         this.RIIdentDeliveryDateDetailGridConfig = this.listGetDeliveryDateDetailGridConfig(this);
-        let displayAdminPane = false;
-        this.handleAdminUIPaneOpenClose("RIIdentificationParentId", displayAdminPane);
-    
+        
         if (this.stateInfoService.getCurrentState().includes('uiconfiguration')) {
             this.isFromRiUIConfig = true;
             this.domain.clear();
@@ -326,6 +240,12 @@ export class ReceivingInspectionIdentification extends ReceivingInspectionCommon
             this.domain.setRiSetup(this.riParametersDomain.currentSelectedRevision);
             this.setLanguageFromUiConfiguration();
         }
+        
+        if (this.isFromRiUIConfig && this.userData.isWebAdmin) {
+            let displayAdminPane = false;
+            this.adminUiDrawer.handleAdminUIPaneOpenClose("RIIdentificationParentId", displayAdminPane);
+        }
+
     }
 
     setLanguageFromUiConfiguration() {
@@ -351,7 +271,7 @@ export class ReceivingInspectionIdentification extends ReceivingInspectionCommon
                 this.formatDate(data.riRecord);
                 this.domain.riIdentRec = data;
                 if (this.domain.riIdentRec.calculatedShelfLifeExpirationDate) {
-                    // this.domain.riIdentRec.calculatedShelfLifeExpirationDate = new Date(this.domain.riIdentRec.calculatedShelfLifeExpirationDate);
+                    this.domain.riIdentRec.calculatedShelfLifeExpirationDate = new Date(this.domain.riIdentRec.calculatedShelfLifeExpirationDate).toDateString();
                 }
                 this.domain.modifiedRiIdentRec = lodash.cloneDeep(this.domain.riIdentRec);
                 this.deliveryDateDetailGrid.getGridInstance().refresh();
@@ -417,6 +337,7 @@ export class ReceivingInspectionIdentification extends ReceivingInspectionCommon
                 this.uiConfigSetup(); //Only for Ri Setup
             }
             this.domain.allAttachmentBarSettings = this.getAllAttachmentBarSettings();
+            this.domain.allAttachmentBarComponents = uiLayoutUtils.getAllAttachmentBarComponents(this.elementComponentList);
         });
     }
 
@@ -2444,31 +2365,24 @@ export class ReceivingInspectionIdentification extends ReceivingInspectionCommon
                 if (confirm) {
                     this.findFormLoaded.riserialnumbermodal = true;
                     this.findFormLoaded.riTraceableElementSelectModal = true;
-                    setTimeout(() => {
-                        //TODO: Not migrated yet
-                        // openTraceableElementSelectModal(this, uniqueTraceableElementList);
-                    }, 0);
+                    this.traceableElementSelectModal.loadComponent().then(element => {
+                        element.openTraceableElementSelectModal(this, uniqueTraceableElementList);
+                    });
                 } else {
                     this.unlockRecord(this.domain.lockedSn);
                 }
             });
         } else {
             this.findFormLoaded.riserialnumbermodal = true;
-            // setTimeout(() => {
-                //TODO: Not migrated yet
-            //     openRISerialNumberModal({ "parentscope":          this,
-            //         "saveevent":            'updateSerialList',
-            //         "confirmModalYesEvent": 'reinspectRecord',
-            //         "confirmModalNoEvent":  "",
-            //         "warningModalOkEvent":  "reinspectRecord" });
-            // }, 0);
+            this.riSerialNumberModal.loadComponent().then(element => {
+                element.openRISerialNumberModal();
+            })
         }
     }
 
     cancelSerialModal() {
         this.unlockRecord(this.domain.lockedSn);
-        //TODO: Not migrated yet
-        // angular.element('#riserialnumber').modal('hide');
+        this.riSerialNumberModal.unloadComponent();
         this.findFormLoaded.riTraceableElementSelectModal = false;
         this.findFormLoaded.riserialnumbermodal = false;
     }
@@ -2482,14 +2396,12 @@ export class ReceivingInspectionIdentification extends ReceivingInspectionCommon
             this.domain.modifiedRiIdentRec.transactList = res["transactList"];
             this.domain.modifiedRiIdentRec.riRecord.isSerialized = (data.length) ? 'T' : 'F';
             this.domain.modifiedRiIdentRec.riRecord.isLotSerial = (data.length) ? 'T' : 'F';
-            //TODO: Not migrated yet
-            // angular.element('#riserialnumber').modal('hide');
+            this.riSerialNumberModal.unloadComponent();
             this.findFormLoaded.riTraceableElementSelectModal = false;
             this.findFormLoaded.riserialnumbermodal = false;
         }).catch(err => {
             if (err == this.enums.MESSAGE_DIALOG_BOX.NO) {
-                //TODO: Not migrated yet
-                // angular.element('#riserialnumber').modal('hide');
+                this.riSerialNumberModal.unloadComponent();
                 this.findFormLoaded.riTraceableElementSelectModal = false;
                 this.findFormLoaded.riserialnumbermodal = false;
             } else if (err == this.enums.MESSAGE_DIALOG_BOX.OK) {
@@ -2515,8 +2427,9 @@ export class ReceivingInspectionIdentification extends ReceivingInspectionCommon
                 if (this.domain.lockedSn == this.domain.modifiedRiIdentRec.riRecord.risn && !this.domain.lockedByOther) {
                     this.findFormLoaded.ritraceabilitymodal = true;
                     setTimeout(() => {
-                        //TODO: Not migrated yet
-                        // openRITraceabilityModal(false, { "parentscope": this, "saveevent": 'updateTransactList' });
+                        this.riTraceabilityModal.loadComponent().then(element => {
+                            element.openRITraceabilityModal(false, this.domain);
+                        })
                     }, 0);
                 } else if (this.objectIsEmpty(data) || (data.isLocked && data.lockedBy != this.userData.loginId)) {
                     this.messageDialogBoxService.show("UNABLE_TO_GET_LOCK", this.enums.MESSAGE_DIALOG_BOX.OK);
@@ -2527,8 +2440,7 @@ export class ReceivingInspectionIdentification extends ReceivingInspectionCommon
 
     cancelTraceableModal() {
         this.unlockRecord(this.domain.lockedSn);
-        //TODO: Not migrated yet
-        // angular.element('#riTraceabilityModal').modal('hide');
+        this.riTraceabilityModal.unloadComponent();
     }
 
     canAddOrRemoveTraceability() {
@@ -2538,19 +2450,6 @@ export class ReceivingInspectionIdentification extends ReceivingInspectionCommon
 
     canAddOrRemoveSerial() {
         return !this.domain.isScreenReadOnly && !this.domain.lockedByOther && this.domain.modifiedRiIdentRec.riRecord && this.domain.modifiedRiIdentRec.riRecord.inspStatus != "W" && this.domain.currentSelectedRI.inspStatus != "C" ;
-    }
-
-    // Change size based on Admin UI Pan open/close
-    handleAdminUIPaneOpenClose(parentId, panShowHide) {
-        $("#openCloseAdminPaneAnchor").click(function () {
-            if (panShowHide) {
-                panShowHide = false;
-                $("#" + parentId).css("width", "100%");
-            } else {
-                panShowHide = true;
-                $("#" + parentId).css("width", "100%").css("width", "-=240px");
-            }
-        });
     }
 
     updateSiteCode() {
