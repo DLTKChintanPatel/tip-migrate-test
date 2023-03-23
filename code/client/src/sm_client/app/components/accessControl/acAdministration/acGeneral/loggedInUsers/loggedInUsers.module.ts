@@ -8,7 +8,7 @@ import { GenericCodeMaintenanceModule } from "src/sm_client/app/components/codeM
 import { GenericCodeMaintenanceHeaderButtonRowModule } from "src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceHeaderButtonRow/genericCodeMaintenanceHeaderButtonRow.module";
 import { GenericCodeMaintenanceTabsModule } from "src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceTabs/genericCodeMaintenanceTabs.module";
 import { LoggedInUsers } from "./loggedInUsers.component";
-import { LoggedInUsersState } from "./loggedInUsers.state";
+import { loggedInUsersState } from "./loggedInUsers.state";
 import { LoggedInUsersChartModule } from "./loggedInUsersChart/loggedInUsersChart.module";
 import { LoggedInUsersListModule } from "./loggedInUsersList/loggedInUsersList.module";
 
@@ -17,7 +17,7 @@ import { LoggedInUsersListModule } from "./loggedInUsersList/loggedInUsersList.m
         CommonModule,
         UIRouterModule.forChild({
             states:[
-                LoggedInUsersState
+                loggedInUsersState
             ]
         }),
         LoggedInUsersChartModule,

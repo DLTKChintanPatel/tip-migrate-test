@@ -65,7 +65,7 @@ export class LoggedInUsersDomain extends EventQueueService<LoggedInUsersDomainEv
         ]
     }
 
-    onBusinessUnitUpdated(userData: any) { // todo: add return type 
+    onBusinessUnitUpdated(userData: any): void { // todo: add return type 
         this.businessUnit = userData.businessUnit
     }
 
@@ -73,11 +73,11 @@ export class LoggedInUsersDomain extends EventQueueService<LoggedInUsersDomainEv
         return !this.isBuIndependent() && (!userData || !this.businessUnit || this.businessUnit !== userData.businessUnit);
     }
 
-    isBuIndependent() {
+    isBuIndependent(): boolean {
         return this.buIndependent;
     }
 
-    clear () {
+    clear (): void {
         this.queryData = {
             active: true,
             usingChildren: false
@@ -101,7 +101,7 @@ export class LoggedInUsersDomain extends EventQueueService<LoggedInUsersDomainEv
         return this.currentSelectedRecord;
     }
 
-    getCurrentRecordIndex() {
+    getCurrentRecordIndex(): number {
         return this.currentRecordIndex;
     }
 
@@ -131,15 +131,15 @@ export class LoggedInUsersDomain extends EventQueueService<LoggedInUsersDomainEv
 
     
 
-    getMenuAccessKey() {
+    getMenuAccessKey(): string {
         return this.menuAccessKey;
     }
 
-    getTabInfoList() {
+    getTabInfoList(): TabInfo[] {
         return this.tabInfoList;
     }
 
-    clearFlags() {
+    clearFlags(): void {
         this.recordEdited = false;
         this.newRecord = false;
     }

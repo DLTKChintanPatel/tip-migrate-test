@@ -5,7 +5,7 @@ import { UIRouter } from "@uirouter/core";
 import { DxCheckBoxModule } from "devextreme-angular";
 import { GenericCodeMaintenanceListModule } from "src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceList/genericCodeMaintenanceList.module";
 import { LoggedInUsersList } from "./loggedInUsersList.component";
-import { LoggedInUsersListState } from "./loggedInUsersList.state";
+import { loggedInUsersListState } from "./loggedInUsersList.state";
 
 @NgModule({
     imports: [
@@ -14,7 +14,7 @@ import { LoggedInUsersListState } from "./loggedInUsersList.state";
         DxCheckBoxModule,
         UIRouterModule.forChild({
             states:[
-                LoggedInUsersListState
+                loggedInUsersListState
             ]
         })
       ],

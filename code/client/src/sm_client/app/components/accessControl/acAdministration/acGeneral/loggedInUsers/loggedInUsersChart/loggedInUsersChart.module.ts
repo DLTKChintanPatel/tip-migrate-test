@@ -6,7 +6,7 @@ import { DxChartModule, DxRadioGroupModule, DxTemplateModule } from "devextreme-
 import { TipAttributeDirectivesModule } from "src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module";
 import { GenericCodeMaintenanceFormViewModule } from "src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceFormView/genericCodeMaintenanceFormView.module";
 import { LoggedInUsersChart } from "./loggedInUsersChart.component";
-import { LoggedInUsersChartState } from "./loggedInUsersChart.state";
+import { loggedInUsersChartState } from "./loggedInUsersChart.state";
 
 @NgModule({
     imports: [
@@ -20,7 +20,7 @@ import { LoggedInUsersChartState } from "./loggedInUsersChart.state";
         
         UIRouterModule.forChild({
           states:[
-            LoggedInUsersChartState
+            loggedInUsersChartState
           ]
         })
       ],
