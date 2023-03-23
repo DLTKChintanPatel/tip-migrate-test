@@ -63,6 +63,10 @@ public class TcmBondingMaterialLabelDTO extends BaseRequestDTO {
     private BigDecimal commentMtsn;
     private String locationCode;
 
+    private BigDecimal requalificationLimit;
+
+    private BigDecimal requalificationPerformed;
+
     public TcmBondingMaterialLabelDTO() {
     }
 
@@ -98,5 +102,7 @@ public class TcmBondingMaterialLabelDTO extends BaseRequestDTO {
         this.locationCode = (String) element[i++];
         this.transactionSN = (BigDecimal) element[i++];
         this.commentMtsn = (BigDecimal) element[i++];
+        this.requalificationLimit = (BigDecimal) element[i++];
+        this.requalificationPerformed = (BigDecimal) element[i++];
     }
 }

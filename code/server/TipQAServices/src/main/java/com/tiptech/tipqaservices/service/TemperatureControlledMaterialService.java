@@ -1314,6 +1314,18 @@ public class TemperatureControlledMaterialService {
         String comment = tcmInventoryMasterService.getMemoHtmlForTCM(bondingMaterialInfo.getCommentMtsn(), request.getBusinessUnit());
         label.setComments(isNullorEmpty(comment) ? "-" : comment);
 
+        if(!isNull(bondingMaterialInfo.getRequalificationLimit())){
+            label.setRequalificationLimit(String.valueOf(bondingMaterialInfo.getRequalificationLimit().longValue()));
+        }else{
+           label.setRequalificationLimit("");
+        }
+
+        if(!isNull(bondingMaterialInfo.getRequalificationPerformed())){
+            label.setRequalificationPerformed(String.valueOf(bondingMaterialInfo.getRequalificationPerformed().longValue()));
+        }else{
+            label.setRequalificationPerformed("0");
+        }
+
         labelContents.add(label);
         JRBeanCollectionDataSource bondingMaterialLabelDataSource = new JRBeanCollectionDataSource(labelContents);
         Map parameters = new HashMap();

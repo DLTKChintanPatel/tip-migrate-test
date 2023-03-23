@@ -392,7 +392,8 @@ public class SecurityDAO extends BaseDAO {
             BigDecimal bd = ((BigDecimal) j[3]);
             menuItemDTO.setParentMenuId(bd.longValue());
             // TWJ-9437 -- uncomment below to print access control map.
-            // System.out.println("TWJ-9437 DEBUG: " + menuItemDTO);
+//            System.out.println("TWJ-9437 DEBUG: " + menuItemDTO);
+//            System.out.println(menuItemDTO.getModuleType() + menuItemDTO.getMenuItem() + menuItemDTO.getParentMenuId());
             menuItemList.add(menuItemDTO);
         }
         menuAccessDataDTO.setMenuItem(menuItemList);
@@ -449,6 +450,7 @@ public class SecurityDAO extends BaseDAO {
 
             bd = ((BigDecimal) row[11]);
             menuItemDTO.setModuleSeq(bd.longValue());
+            System.out.println("Menu Item DTO Strings for TWJ-9437 are : " + menuItemDTO);
             menuItemList.add(menuItemDTO);
         }
         return menuItemList;

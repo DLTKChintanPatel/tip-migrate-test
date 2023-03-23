@@ -5161,11 +5161,14 @@ public class NonconformanceService {
                     }
                     boolean initialGroupWasAdded = false;
                     if(!isNullorEmpty(req.getNcWhoResp()) && !isNullorEmpty(req.getGroupId())){
+                        Boolean markNoNaAppr = nonconformanceDAO.getMarkNoNaAppr(null, aNonconformance.getNcsn(),
+                                aNonconformance.getBusinessUnit(), businessUnitList);
                         NcAppr ncAppr = new NcAppr();
                         ncAppr.setNcsn(aNonconformance.getNcsn());
                         ncAppr.setPresp(req.getGroupId());
                         ncAppr.setRevision(aNonconformance.getNcRev());
                         ncAppr.setBusinessUnit(aNonconformance.getBusinessUnit());
+                        ncAppr.setMarkNoNaAppr(markNoNaAppr ? "T" : "F");
                         nonconformanceDAO.saveNcAppr(ncAppr);
                         initialGroupWasAdded = true;
                         //ncApprList.put(req.getGroupId(),ncAppr);
@@ -7124,8 +7127,11 @@ public class NonconformanceService {
         ncAppr.setBusinessUnit(nonconform.getBusinessUnit());
         ncAppr.setAsmntOrder(req.getAsmntOrder());
         ncAppr.setMarkNoNaAppr(req.getMarkNoNaAppr());
-        
+
+        Boolean markNoNaAppr = false;
         if(req.isIsCreateApprovalGroup()){
+            markNoNaAppr = nonconformanceDAO.getMarkNoNaAppr(null, req.getNcsn(), req.getBusinessUnit(), businessUnitList);
+            ncAppr.setMarkNoNaAppr(markNoNaAppr ? "T" : "F");
             nonconformanceDAO.saveNcAppr(ncAppr);
         }
         
@@ -7157,6 +7163,8 @@ public class NonconformanceService {
             ncApprNew.setRevision(isNullorEmpty(req.getRevision())? nonconform.getNcRev() : req.getRevision());
             ncApprNew.setBusinessUnit(nonconform.getBusinessUnit());
             ncApprNew.setAsmntOrder(req.getAsmntOrder());
+            markNoNaAppr = nonconformanceDAO.getMarkNoNaAppr(null, req.getNcsn(), req.getBusinessUnit(), businessUnitList);
+            ncApprNew.setMarkNoNaAppr(markNoNaAppr ? "T" : "F");
             nonconformanceDAO.saveOrUpdate(ncApprNew);
         }
         

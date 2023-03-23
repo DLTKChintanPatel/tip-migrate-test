@@ -19,6 +19,10 @@ public class TcmLabelDTO extends BaseRequestDTO{
     private String dateOfReceiptCompletion;
     private String storageLocation;
 
+    private String requalificationLimit;
+
+    private String requalificationPerformed;
+
     public String getInventoryItemNumber() {
         return inventoryItemNumber;
     }
@@ -144,5 +148,21 @@ public class TcmLabelDTO extends BaseRequestDTO{
 
     public void setStorageLocation(String storageLocation) {
         this.storageLocation = storageLocation;
+    }
+
+    public String getRequalificationLimit() {
+        return requalificationLimit;
+    }
+
+    public void setRequalificationLimit(String requalificationLimit) {
+        this.requalificationLimit = requalificationLimit;
+    }
+
+    public String getRequalificationPerformed() {
+        return requalificationPerformed;
+    }
+
+    public void setRequalificationPerformed(String requalificationPerformed) {
+        this.requalificationPerformed = requalificationPerformed;
     }
 }

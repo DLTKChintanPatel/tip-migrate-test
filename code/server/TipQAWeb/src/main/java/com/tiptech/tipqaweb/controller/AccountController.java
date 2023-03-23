@@ -82,6 +82,8 @@ public class AccountController {
             String[] menuAccessMapValues = {"ACfrmLoginIdSetup318", "IPfrmIpInspect4", "RIfrmRIInspect2", "SFEfrmSfeProcess822"};
             if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
                 response = accessControlService.getLoginIdQueryResult(request);
+            } else {
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
@@ -102,6 +104,8 @@ public class AccountController {
             if (StringHelper.doesUserHaveAccess(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS,
                     (menuAccessMap != null && menuAccessMap.containsKey("ACtsSupplierAccess319")) ? menuAccessMap.get("ACtsSupplierAccess319").getAccessType() : null)) {
                 response = accessControlService.getLoginIdSupplierAccess(request);
+            } else {
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
@@ -122,6 +126,8 @@ public class AccountController {
             if (StringHelper.doesUserHaveAccess(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS,
                     (menuAccessMap != null && menuAccessMap.containsKey("ACtsSupplierAccess319")) ? menuAccessMap.get("ACtsSupplierAccess319").getAccessType() : null)) {
                 response = accessControlService.saveOrUpdateLoginIdSupplierAccess(request);
+            } else {
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
@@ -143,6 +149,8 @@ public class AccountController {
             if (StringHelper.doesUserHaveAccess(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS,
                     (menuAccessMap != null && menuAccessMap.containsKey("ACtsSupplierAccess319")) ? menuAccessMap.get("ACtsSupplierAccess319").getAccessType() : null)) {
                 accessControlService.deleteLoginIdSupplierAccess(request);
+            } else {
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
@@ -163,6 +171,8 @@ public class AccountController {
             if (StringHelper.doesUserHaveAccess(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS,
                     (menuAccessMap != null && menuAccessMap.containsKey("ACtsSupplierAccess319")) ? menuAccessMap.get("ACtsSupplierAccess319").getAccessType() : null)) {
                 response = accessControlService.getLoginIdSupplierAccessHistory(request);
+            } else {
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
@@ -184,6 +194,8 @@ public class AccountController {
             if (StringHelper.doesUserHaveAccess(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS,
                     (menuAccessMap != null && menuAccessMap.containsKey("ACtsSupplierAccess319")) ? menuAccessMap.get("ACtsSupplierAccess319").getAccessType() : null)) {
                 response = accessControlService.getLoginIdSupplierAccessAllBusinessUnits(request);
+            } else {
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
@@ -205,6 +217,8 @@ public class AccountController {
             if (StringHelper.doesUserHaveAccess(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS,
                     (menuAccessMap != null && menuAccessMap.containsKey("ACtsSupplierAccess319")) ? menuAccessMap.get("ACtsSupplierAccess319").getAccessType() : null)) {
                 accessControlService.setDefaultLoginIdSupplierAccess(request);
+            } else {
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
@@ -225,6 +239,8 @@ public class AccountController {
             if (StringHelper.doesUserHaveAccess(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS,
                     (menuAccessMap != null && menuAccessMap.containsKey("ACfrmLoginIdSetup318")) ? menuAccessMap.get("ACfrmLoginIdSetup318").getAccessType() : null)) {
                 accessControlService.massUpdateAcIdsBum(request);
+            } else {
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
@@ -245,6 +261,8 @@ public class AccountController {
             if (StringHelper.doesUserHaveAccess(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS,
                     (menuAccessMap != null && menuAccessMap.containsKey("ACtsSecurityGroups319")) ? menuAccessMap.get("ACtsSecurityGroups319").getAccessType() : null)) {
                 response = accessControlService.getLoginIdSecurityGroupListAllBusinessUnitsData(request);
+            } else {
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
@@ -266,6 +284,8 @@ public class AccountController {
             String[] menuAccessMapValues = { "ACtsSecurityGroups319", "DMfrmDmProcess646" };
             if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
                 response = accessControlService.getLoginIdSecurityGroupListAuditTrailData(request);
+            } else {
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
@@ -287,6 +307,8 @@ public class AccountController {
             String[] menuAccessMapValues = { "ACfrmLoginIdSetup318", "ACtsSecurityGroups319" };
             if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
                 response = accessControlService.getLoginIdSecurityGroupListData(request);
+            } else {
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
@@ -307,6 +329,8 @@ public class AccountController {
             if (StringHelper.doesUserHaveAccess(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS,
                     (menuAccessMap != null && menuAccessMap.containsKey("ACtsSecurityGroups319")) ? menuAccessMap.get("ACtsSecurityGroups319").getAccessType() : null)) {
                 response = accessControlService.saveLoginIdSecurityGroupListData(request);
+            } else {
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
@@ -327,6 +351,8 @@ public class AccountController {
             if (StringHelper.doesUserHaveAccess(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS,
                     (menuAccessMap != null && menuAccessMap.containsKey("ACtsExportLicense319")) ? menuAccessMap.get("ACtsExportLicense319").getAccessType() : null)) {
                 response = accessControlService.getLoginIdExportLicenseList(request);
+            } else {
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
@@ -449,6 +475,8 @@ public class AccountController {
             if (StringHelper.doesUserHaveAccess(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS,
                     (menuAccessMap != null && menuAccessMap.containsKey("ACtsAccessControlPrivileges319")) ? menuAccessMap.get("ACtsAccessControlPrivileges319").getAccessType() : null)) {
                 response = accessControlService.getCurrentBusinessUnitAuditTrail(request);
+            } else {
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch(Exception e) {
             logger.error(e.getMessage(), e);
@@ -468,6 +496,8 @@ public class AccountController {
             if (StringHelper.doesUserHaveAccess(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS,
                     (menuAccessMap != null && menuAccessMap.containsKey("ACtsProjAccess319")) ? menuAccessMap.get("ACtsProjAccess319").getAccessType() : null)) {
                 response = accessControlService.getLoginIdProjectAccess(request);
+            } else {
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
@@ -491,6 +521,8 @@ public class AccountController {
             if (StringHelper.doesUserHaveAccess(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS,
                     (menuAccessMap != null && menuAccessMap.containsKey("ACtsProjAccess319")) ? menuAccessMap.get("ACtsProjAccess319").getAccessType() : null)) {
                 response = accessControlService.getLoginIdProjectAccessHistory(request);
+            } else {
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
@@ -512,6 +544,8 @@ public class AccountController {
             if (StringHelper.doesUserHaveAccess(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS,
                     (menuAccessMap != null && menuAccessMap.containsKey("ACtsProjAccess319")) ? menuAccessMap.get("ACtsProjAccess319").getAccessType() : null)) {
                 response = accessControlService.getLoginIdProjectAccessAllBusinessUnits(request);
+            } else {
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
@@ -533,6 +567,8 @@ public class AccountController {
             if (StringHelper.doesUserHaveAccess(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS,
                     (menuAccessMap != null && menuAccessMap.containsKey("ACtsProjAccess319")) ? menuAccessMap.get("ACtsProjAccess319").getAccessType() : null)) {
                 accessControlService.deleteLoginIdProjectAccess(request);
+            } else {
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
@@ -549,10 +585,11 @@ public class AccountController {
 
         Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
         try {
-            // ACtsProjAccess319
             if (StringHelper.doesUserHaveAccess(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS,
                     (menuAccessMap != null && menuAccessMap.containsKey("ACtsProjAccess319")) ? menuAccessMap.get("ACtsProjAccess319").getAccessType() : null)) {
                 accessControlService.saveLoginIdProjectAccess(request);
+            } else {
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
@@ -572,6 +609,8 @@ public class AccountController {
             if (StringHelper.doesUserHaveAccess(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS,
                     (menuAccessMap != null && menuAccessMap.containsKey("ACtsAccessControlPrivileges319")) ? menuAccessMap.get("ACtsAccessControlPrivileges319").getAccessType() : null)) {
                 response = accessControlService.getAllBusinessUnits(request);
+            } else {
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
@@ -610,6 +649,8 @@ public class AccountController {
                 if (request != null && request.validate()) {
                     accessControlService.saveLoginIdProgramCodeAccess(request);
                 }
+            } else {
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
@@ -633,6 +674,8 @@ public class AccountController {
                 if (request != null && request.validate()) {
                     response = accessControlService.getLoginIdProgramCodeAccessAllBusinessUnits(request);
                 }
+            } else {
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
@@ -655,6 +698,8 @@ public class AccountController {
                 if (request != null && request.validate()) {
                     response = accessControlService.getLoginIdProgramCodeAccessHistory(request);
                 }
+            } else {
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
@@ -676,6 +721,8 @@ public class AccountController {
                 if (request != null && request.validate()) {
                     response = accessControlService.getLoginIdProgramCodeAccess(request);
                 }
+            } else {
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
