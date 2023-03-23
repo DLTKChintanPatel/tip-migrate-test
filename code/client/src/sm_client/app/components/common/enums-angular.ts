@@ -1519,6 +1519,9 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
 
   SELECT_BOM_PART_REVISION = "selectBomPartRevision",
   
+  //SI -> View DPM Results
+  VIEW_DPM_RESULTS_GRID_CONTAINER = "viewDpmResultsListGridContainer",
+  VIEW_DPM_RESULTS_GRID_GENERIC_NAME = "viewDpmResultsListGenericName",
 }
 
 export enum FIND_FORM_USE_CASES {

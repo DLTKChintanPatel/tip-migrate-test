@@ -1,13 +1,18 @@
-// LINT_TAG 410FBF32F805A6A12B2C444E90CD465F25C8472DFFC535EE8977B22A6F6F37CC
+// LINT_TAG FCD26C4277EA46429F9F9905DCDBE8FE149DE3BF11695ECB677AD5CD2F4DA240
 'use strict';
+import { Injectable } from '@angular/core';
+import { TipGridColumn } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
 
-class viewDpmResultsListService {
-    constructor ( dataService ) {
-        this.dataService = dataService;
+@Injectable({
+  providedIn: 'root',
+})
+
+export class ViewDpmResultsListService {
+    constructor() {
     }
 
-    getListGridColumns(lang){
-        let columns = [
+    getListGridColumns(lang) {
+        let columns : Array<TipGridColumn> = [
             {
                 alignment: 'center',
                 dataField: 'partNumber',
@@ -18,7 +23,6 @@ class viewDpmResultsListService {
                 dataField: 'operationCode',
                 caption: lang.OPERATION_CODE
             },
-          
             {
                 alignment: 'center',
                 dataField: 'partGroup',
@@ -62,25 +66,9 @@ class viewDpmResultsListService {
                 alignment: 'center',
                 dataField: 'businessUnit',
                 caption: lang.BUSINESS_UNIT
-            },
-            // {            
-            //     alignment: 'center',
-            //     dataField: 'proprietary',
-            //     caption: lang.PROPRIETARY
-            // },
-            // {            
-            //     alignment: 'center',
-            //     dataField: 'countryCode',
-            //     caption: lang.COUNTRY_CODE
-            // }
-        ];
+            }
+        ]
         return columns;
-    }
-
-    static factory ( dataService ) {
-        return new viewDpmResultsListService( dataService );
     }
 }
 
-viewDpmResultsListService.factory.$inject = [ 'dataService' ];
-export default viewDpmResultsListService;

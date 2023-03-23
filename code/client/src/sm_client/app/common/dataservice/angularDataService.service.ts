@@ -2529,6 +2529,10 @@ import { RIBlankCritModRequestDTO } from './dto/rIBlankCritModRequestDTO.model';
 import { RIDeleteCriteriaRequestDTO } from './dto/rIDeleteCriteriaRequestDTO.model';
 import { SaveRiNumCustomDataCalcHistRequestDTO } from './dto/saveRiNumCustomDataCalcHistRequestDTO.model';
 import { RITransactSplitRequestDTO } from './dto/rITransactSplitRequestDTO.model';
+import { ViewDPMResultsQueryRequestDTO } from './dto/viewDPMResultsQueryRequestDTO.model';
+import { ViewDpmResultsQueryResponseDTO } from './dto/viewDpmResultsQueryResponseDTO.model';
+import { IpRecordListResponseDTO } from './dto/ipRecordListResponseDTO.model';
+import { IpRecordsByDpmSnRequestDTO } from './dto/ipRecordsByDpmSnRequestDTO.model';
 
 
 const HTTP = new WeakMap();
@@ -10971,6 +10975,12 @@ export class AngularDataService {
         return this.doPut<RITransactListResponseDTO>("ri/splitRiTransact", params);
     }
 
+    getViewDpmResultsQueryResult(params: ViewDPMResultsQueryRequestDTO) {
+        return this.doPut<ViewDpmResultsQueryResponseDTO>('sn/viewDpmResultsQuery', params);
+    }
 
+    getInspectionRecordsList(params: IpRecordsByDpmSnRequestDTO) {
+        return this.doPut<IpRecordListResponseDTO>('sn/getIpRecordsByDpmSn', params);
+    }
 }
 

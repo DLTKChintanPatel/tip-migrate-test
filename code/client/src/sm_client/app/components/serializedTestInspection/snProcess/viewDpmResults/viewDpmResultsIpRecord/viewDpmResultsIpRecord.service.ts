@@ -1,17 +1,27 @@
-// LINT_TAG EF72513701075143E6CC08BB6ECAD67C54131011CE0C7E0BF3C36B8C7B641BC3
-'use strict';
+import { map } from 'rxjs/operators';
+import { Injectable } from "@angular/core";
+import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
+import { TipGridColumn } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
+import { IpRecordsByDpmSnRequestDTO } from 'src/sm_client/app/common/dataservice/dto/ipRecordsByDpmSnRequestDTO.model';
 
-class viewDpmResultsListService {
-    constructor ( dataService ) {
-        this.dataService = dataService;
+@Injectable({
+    providedIn: 'root',
+})
+
+export class ViewDpmResultsIpRecordService {
+    angularDataService: AngularDataService;
+    constructor(angularDataService: AngularDataService) {
+        this.angularDataService = angularDataService;
     }
 
-    getInspectionRecordsList(request){
-        return this.dataService.getInspectionRecordsList(request).then(result => result.data);
+    getInspectionRecordsList(params: IpRecordsByDpmSnRequestDTO) {
+        return  this.angularDataService.getInspectionRecordsList(params).pipe(
+            map(response => response.body)
+        )
     }
 
     getListGridColumns(lang){
-        let columns = [
+        let columns: Array<TipGridColumn> = [
             {
                 alignment: 'center',
                 dataField: 'partNumber',
@@ -165,11 +175,4 @@ class viewDpmResultsListService {
         ];
         return columns;
     }
-
-    static factory ( dataService ) {
-        return new viewDpmResultsListService( dataService );
-    }
 }
-
-viewDpmResultsListService.factory.$inject = [ 'dataService' ];
-export default viewDpmResultsListService;
