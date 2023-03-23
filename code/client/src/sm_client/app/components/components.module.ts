@@ -137,6 +137,7 @@ import { ProgramToNcrApprovalRelationModule } from "./nonconformance/ncAdministr
 import { ProjectToNcrApprovalRelationModule } from "./nonconformance/ncAdministration/ncGeneral/projectToNcrApprovalRelation/projectToNcrApprovalRelation.module";
 import { IpMainModule } from "./ipInspectAdministration/ipMain/ipMain.module";
 import { ViewDpmResultsModule } from "./serializedTestInspection/snProcess/viewDpmResults/viewDpmResults.module";
+import { LoggedInUsersModule } from "./accessControl/acAdministration/acGeneral/loggedInUsers/loggedInUsers.module";
 
 @NgModule({
   imports: [
@@ -230,6 +231,7 @@ import { ViewDpmResultsModule } from "./serializedTestInspection/snProcess/viewD
     RiDefaultCriteriaModule,
     IpTypeParamsModule,
     OperationToCommonRelationModule,
+    LoggedInUsersModule,
     MotdModule,
     WorkOrderTravellerModule,
     // SampleMethodToSampleSizeModule,

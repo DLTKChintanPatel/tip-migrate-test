@@ -2533,6 +2533,9 @@ import { ViewDPMResultsQueryRequestDTO } from './dto/viewDPMResultsQueryRequestD
 import { ViewDpmResultsQueryResponseDTO } from './dto/viewDpmResultsQueryResponseDTO.model';
 import { IpRecordListResponseDTO } from './dto/ipRecordListResponseDTO.model';
 import { IpRecordsByDpmSnRequestDTO } from './dto/ipRecordsByDpmSnRequestDTO.model';
+import { LoggedInUsersRequestDTO } from './dto/loggedInUsersRequestDTO.model';
+import { LoggedInUsersHistResponseDTO } from './dto/loggedInUsersHistResponseDTO.model';
+import { LoggedInUsersResponseDTO } from './dto/loggedInUsersResponseDTO.model';
 
 
 const HTTP = new WeakMap();
@@ -10259,15 +10262,24 @@ export class AngularDataService {
         return this.doPut<SecurityGroupSaveResponseDTO>("securityGroup/saveOrUpdate", params);
     }
 
-    updateItemMasterUiConfig(params: UpdateItemMasterUiConfigRequestDTO) {
+    getLoggedInUsersHist(params: LoggedInUsersRequestDTO) {
+        return this.doPut<LoggedInUsersHistResponseDTO>('getLoggedInUsersHist', params);
+    }
+updateItemMasterUiConfig(params: UpdateItemMasterUiConfigRequestDTO) {
         return this.doPut<GetItemMasterUiConfigResponseDTO>('securityGroup/updateItemMasterUiConfig', params);
     }
 
     getSecurityGroupQueryResult(params: SecurityGroupFindFormRequestDTO) {
         return this.doPut<SecurityGroupQueryResponseDTO>("securityGroup/query", params);
     }
+getLoggedInUsersList(params: LoggedInUsersRequestDTO) {
+        return this.doPut<LoggedInUsersResponseDTO>('getLoggedInUsersList', params);
+    }
 
-    getSecGrpToRskTypeRelList(params: SecGrpRelListRequestDTO) {
+    getModuleLicenseUsageData() {
+        return this.doPut<LoggedInUsersResponseDTO>("getModuleLicenseUsageData");
+    }
+getSecGrpToRskTypeRelList(params: SecGrpRelListRequestDTO) {
         return this.doPut<SecGrpToRskTypeRelResponseDTO>("securityGroup/rskTypeRel/list", params);
     }
 
