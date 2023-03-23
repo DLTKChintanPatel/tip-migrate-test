@@ -183,11 +183,6 @@ export class SupplierMasterComponent extends SupplierMasterCommonController impl
         }
     }
 
-    navToAddressTab(warningMess: string): void {
-        hideModal("#" + warningMess);
-        this.uiRouter.stateService.go('app.suppliermaster.smaddress');
-    }
-
     triggerDelete(): void {
         this.warningMessage = this.vari[0].DELETE_RECORD_CONFIRM;
         showModal('#smWarningDelete');

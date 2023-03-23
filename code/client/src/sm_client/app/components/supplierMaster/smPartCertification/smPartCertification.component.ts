@@ -31,14 +31,14 @@ export class SmPartCertificationComponent extends SupplierMasterCommonController
     partListGridHelper: GridHelper;
     partListGridData: any[];
     smRowData: any;
-    stateName: any;
+    stateName: string;
     gridCanEdit: boolean;
     userCanEdit: boolean;
     isSmPartCertiViewOnly: boolean;
     @ViewChild("commentAttachment") commentAttachment: TipAttachmentBarComponent;
     @ViewChild("commentEditor") commentEditor: DxHtmlEditorComponent;
     @ViewChild('smPartCertificationGrid') smPartCertificationGrid: GridComponent;
-    @ViewChild('partListtGrid') partList: GridComponent;
+    @ViewChild('partListGrid') partList: GridComponent;
     
     constructor(public smPartCertificationService: SmPartCertificationService, domain: SupplierMasterDomainNew,
         tipSharedService: TipSharedService, notificationService: NotificationService, supplierMasterService: SupplierMasterService) {

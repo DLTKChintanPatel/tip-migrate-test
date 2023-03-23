@@ -2,9 +2,20 @@ import { Injectable } from '@angular/core';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { Observable } from 'rxjs';
 import { map } from 'rxjs/operators';
+import { TipGridColumn } from '../../tipBasicComponents/grid/grid.types';
 import { ValidatePartNumberRequestDTO } from 'src/sm_client/app/common/dataservice/dto/validatePartNumberRequestDTO.model';
 import { ValidatePartNumberResponseDTO } from 'src/sm_client/app/common/dataservice/dto/validatePartNumberResponseDTO.model';
-import { TipGridColumn } from '../../tipBasicComponents/grid/grid.types';
+import { CodeRequestDTO } from 'src/sm_client/app/common/dataservice/dto/codeRequestDTO.model';
+import { GBusinessUnitResponseDTO } from 'src/sm_client/app/common/dataservice/dto/gBusinessUnitResponseDTO.model';
+import { GVendorRequestDTO } from 'src/sm_client/app/common/dataservice/dto/gVendorRequestDTO.model';
+import { GVendorResultDTO } from 'src/sm_client/app/common/dataservice/dto/gVendorResultDTO.model';
+import { PartStatusListResponseDTO } from 'src/sm_client/app/common/dataservice/dto/partStatusListResponseDTO.model';
+import { PartStatusMassUpdateRequestDTO } from 'src/sm_client/app/common/dataservice/dto/partStatusMassUpdateRequestDTO.model';
+import { PartStatusMassUpdateResponseDTO } from 'src/sm_client/app/common/dataservice/dto/partStatusMassUpdateResponseDTO.model';
+import { PartStatusRequestDTO } from 'src/sm_client/app/common/dataservice/dto/partStatusRequestDTO.model';
+import { PartStatusSaveRequestDTO } from 'src/sm_client/app/common/dataservice/dto/partStatusSaveRequestDTO.model';
+import { SupplierStatusCodesListResponseDTO } from 'src/sm_client/app/common/dataservice/dto/supplierStatusCodesListResponseDTO.model';
+import { SmPartStatusComponent } from './smPartStatus.component';
 
 @Injectable({
     providedIn: 'root',
@@ -16,7 +27,31 @@ export class SmPartStatusService {
         return this.angularDataService.validatePartNum(params).pipe(map(response => response.body));
     }
 
-    getListGridColumns(lang: Map<string, string>, srSetup: any): TipGridColumn[] {
+    getGVendor(params: GVendorRequestDTO): Observable<GVendorResultDTO> {
+        return this.angularDataService.getGVendor(params).pipe(map(response => response.body));
+    }
+
+    getSupplierStatusList(params: CodeRequestDTO): Observable<SupplierStatusCodesListResponseDTO> {
+        return this.angularDataService.getSupplierStatusList(params).pipe(map(response => response.body));
+    }
+
+    getHostOrganizationList(params: CodeRequestDTO): Observable<GBusinessUnitResponseDTO> {
+        return this.angularDataService.getHostOrganizationList(params).pipe(map(response => response.body));
+    }
+
+    getPartStatusList(params: PartStatusRequestDTO): Observable<PartStatusListResponseDTO> {
+        return this.angularDataService.getPartStatusList(params).pipe(map(response => response.body));
+    }
+
+    deletePartStatus(params: PartStatusSaveRequestDTO): Observable<boolean> {
+        return this.angularDataService.deletePartStatus(params).pipe(map(response => response.body));
+    }
+
+    processPartStatusMassUpdate(params: PartStatusMassUpdateRequestDTO): Observable<PartStatusMassUpdateResponseDTO> {
+        return this.angularDataService.processPartStatusMassUpdate(params).pipe(map(response => response.body));
+    }
+
+    getListGridColumns(lang: Map<string, string>, self: SmPartStatusComponent): TipGridColumn[] {
         let columns: TipGridColumn[] = [
             {
                 "allowEditing": false,
@@ -51,20 +86,25 @@ export class SmPartStatusService {
                 "caption":      lang['PART_SUPPLIER_STATUS'],
                 "cellTemplate": (container, options) => {
                     container[0].innerText = options.data.supplierStatus ? options.data.supplierStatus : "";
+                },
+                "lookup": {
+                    "dataSource":  self.supplierStatusList,
+                    "valueExpr":   'supplierStatus',
+                    "displayExpr": 'supplierStatus'
                 }
             },
             {
                 "alignment":    'center',
                 "dataField":    'effectiveFrom',
                 "dataType":     'date',
-                "allowEditing": srSetup.partStatusEffectiveFrom  == "F" ? true : false,
+                "allowEditing": self.srSetup.partStatusEffectiveFrom  == "F" ? true : false,
                 "caption":      lang['PART_STATUS_EFFECTIVE_FROM']
             },
             {
                 "alignment":    'center',
                 "dataField":    'effectiveTo',
                 "dataType":     'date',
-                "allowEditing": srSetup.partStatusEffectiveTo == "F" ? true : false,
+                "allowEditing": self.srSetup.partStatusEffectiveTo == "F" ? true : false,
                 "caption":      lang['PART_STATUS_EFFECTIVE_TO']
             },
             {
@@ -89,6 +129,11 @@ export class SmPartStatusService {
                 "caption":      lang['HOST_ORGANIZATION'],
                 "cellTemplate": (container, options) => {
                     container[0].innerText = options.data.hostOrganization ? options.data.hostOrganization : "";
+                },
+                "lookup": {
+                    "dataSource":  self.hostOrganizationList,
+                    "valueExpr":   'name',
+                    "displayExpr": 'name'
                 }
             },
             {

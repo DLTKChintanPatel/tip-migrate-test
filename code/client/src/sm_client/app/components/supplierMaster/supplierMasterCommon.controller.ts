@@ -21,6 +21,7 @@ import { SrCustomDataGetRequestDTO } from "../../common/dataservice/dto/srCustom
 import { MemoRequestDTO } from "../../common/dataservice/dto/memoRequestDTO.model";
 import { AngularDataService } from "../../common/dataservice/angularDataService.service";
 import { SrCustomDataSaveRequestDTO } from "../../common/dataservice/dto/srCustomDataSaveRequestDTO.model";
+import { hideModal } from "../../utils/htmlComponentUtils";
 
 export interface SrCategoryList extends SrCategoryDTO {
     'displayName'?: string;
@@ -761,5 +762,10 @@ export class SupplierMasterCommonController extends BaseComponentController {
             });
             this.srCategoryList = lodash.sortBy(this.srCategoryList, [ 'srCategory' ]);
         });
+    }
+
+    navToAddressTab(warningMess?: string): void {
+        hideModal("#" + warningMess);
+        this.uiRouter.stateService.go('app.suppliermaster.smaddress');
     }
 }

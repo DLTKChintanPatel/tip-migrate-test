@@ -45,7 +45,7 @@ export class SmAssociatedDocumentsComponent extends SupplierMasterCommonControll
     smDocumentsSubmittalGridHelper: GridHelper;
     smDocumentsSubmittalGridData: any[];
     smRowData: any;
-    stateName: any;
+    stateName: string;
     gridCanEdit: boolean;
     internalUser: boolean;
     restrictCustomer: boolean;
@@ -289,23 +289,6 @@ export class SmAssociatedDocumentsComponent extends SupplierMasterCommonControll
         gridConfig.onRowInserted = (e) => {
             $log.info('onRowInserted', e);
             this.loadSMAssociatedDocumentsGrid();
-        };
-
-        gridConfig.onRowUpdating = (e) => {
-            $.each(e, function (index, col) {
-                if (col.dataField === 'hostOrganization') {
-                    col.lookup = {
-                        "dataSource": function (options) {
-                            let dataSourceConfiguration = {
-                                "store": this.hostOrganizationList
-                            };
-                            return dataSourceConfiguration;
-                        },
-                        "valueExpr":   'pfCode',
-                        "displayExpr": 'pfCode'
-                    };
-                }
-            });
         };
         gridConfig.onRowPrepared = (e) => {
             $log.info('onRowPrepared', e);
@@ -585,7 +568,7 @@ export class SmAssociatedDocumentsComponent extends SupplierMasterCommonControll
             this.inputElem.setAttribute("type", "file");
             this.inputElem.setAttribute("ng-model", "file");
             this.inputElem.setAttribute("multiple", "true");
-            this.inputElem.addEventListener('change', function (evt) {
+            this.inputElem.addEventListener('change', (evt) => {
                 let selectedFiles: any = evt.target.files;
                 this.fileRef = selectedFiles;
                 this.loadFileNames();

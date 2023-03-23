@@ -29,7 +29,7 @@ export class SmAssociatedSubtiersComponent extends SupplierMasterCommonControlle
     smAssociatedSubtiersGridConfig: TipGridConfig<SubtierSupplierListItemDTO>;
     smAssociatedSubtiersGridHelper: GridHelper;
     smAssociatedSubtiersGridData: SubtierSupplierListItemDTO[];
-    stateName: any;
+    stateName: string;
     gridCanEdit: boolean;
     userCanEdit: boolean;
     isSmAssocSubViewOnly: boolean;

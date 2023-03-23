@@ -10977,8 +10977,8 @@ export class AngularDataService {
         return this.doPut<SupplierProcessCapabilityListResponseDTO>('supplierMaster/supplierProcessCapability/list', params);
     }
 
-    updateProcessCapabilities(params: ProcessCapabilityUpdateRequestDTO) {
-        return this.doPut<ProcessCapabilityUpdateResponseDTO>('supplierMaster/supplierProcessCapability/update', params);
+    updateProcessCapabilities(params: ProcessCapabilityUpdateRequestDTO, hideLoadPanel: boolean) {
+        return this.doPut<ProcessCapabilityUpdateResponseDTO>('supplierMaster/supplierProcessCapability/update', params, hideLoadPanel);
     }
 
     getSupplierSubtiersList(params: SupplierListRequestDTO) {

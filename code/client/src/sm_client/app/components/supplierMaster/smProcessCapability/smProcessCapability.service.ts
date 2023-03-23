@@ -12,6 +12,7 @@ import { ProcessCapabilityUpdateResponseDTO } from 'src/sm_client/app/common/dat
 import { ProcessCodeListDTO } from 'src/sm_client/app/common/dataservice/dto/processCodeListDTO.model';
 import { SupplierProcessCapabilityListResponseDTO } from 'src/sm_client/app/common/dataservice/dto/supplierProcessCapabilityListResponseDTO.model';
 import { TipGridColumn } from '../../tipBasicComponents/grid/grid.types';
+import { SrPCodeStatus } from 'src/sm_client/app/common/dataservice/domain/srPCodeStatus.model';
 
 @Injectable({
     providedIn: 'root',
@@ -35,11 +36,11 @@ export class SmProcessCapabilityService {
         return this.angularDataService.getSrProcessCodes().pipe(map(response => response.body));
     }
 
-    saveProcessCapability(params: ProcessCapabilityUpdateRequestDTO): Observable<ProcessCapabilityUpdateResponseDTO> {
-        return this.angularDataService.updateProcessCapabilities(params).pipe(map(response => response.body));
+    saveProcessCapability(params: ProcessCapabilityUpdateRequestDTO, hideLoadPanel: boolean): Observable<ProcessCapabilityUpdateResponseDTO> {
+        return this.angularDataService.updateProcessCapabilities(params, hideLoadPanel).pipe(map(response => response.body));
     }
 
-    getListGridColumns(lang: Map<string, string>): TipGridColumn[] {
+    getListGridColumns(lang: Map<string, string>, capabilityCodes: SrPCodeStatus[]): TipGridColumn[] {
         let columns: TipGridColumn[] = [
             {
                 "allowEditing": false,
@@ -61,6 +62,11 @@ export class SmProcessCapabilityService {
                 "caption":      lang['CAPABILITY'],
                 "cellTemplate": (container, options) => {
                     container[0].innerText = options.data.status ? options.data.status : "";
+                },
+                "lookup": {
+                    "dataSource":  capabilityCodes,
+                    "valueExpr":   'statusCode',
+                    "displayExpr": 'statusCode'
                 }
             },
             {

@@ -31,21 +31,8 @@
 <ng-template #whoModifiedViewTemplate let-options="options">
     <div *ngIf="options.data.whoModified">
         {{options.data.whoModified}}
-        <i class="glyphicon glyphicon-info-sign show-pointer" (click)="drilldownRevisedBy(options.rowIndex)"></i>
+        <i class="glyphicon glyphicon-info-sign show-pointer" (click)="drilldownRevisedBy(options.value)"></i>
     </div>
 </ng-template>
-
-<!-- <div class="modal" id="warningMess" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
-    <div class="modal-dialog" role="document" style="margin-top: 160px;">
-        <div class="modal-content">
-            <div class="modal-body" style="white-space:pre-line;">
-                {{warningMessage}}
-            </div>
-            <div class="modal-footer">
-                <button type="button" class="btn btn-primary" (click)="clickHideWarning()">{{vari[0].OK}}</button>
-            </div>
-        </div>
-    </div>
-</div> -->
 
 <tip-info-drill-down [lang]="vari[0]" *ngIf="infoDrillDown.componentLoaded"></tip-info-drill-down>

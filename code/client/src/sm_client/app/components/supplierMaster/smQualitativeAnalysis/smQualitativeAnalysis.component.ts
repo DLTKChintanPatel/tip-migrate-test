@@ -29,14 +29,15 @@ export class SmQualitativeAnalysisComponent extends SupplierMasterCommonControll
     smQAAuditGridConfig: TipGridConfig<any>;
     smQAAuditGridHelper: GridHelper;
     smQAAuditGridData: any[];
-    smRowData: any;
-    stateName: any;
+    stateName: string;
     gridCanEdit: boolean;
     userCanEdit: boolean;
     isSmQualitativeViewOnly: boolean;
+    totalScore: number;
+    totalWeigh: number;
     @ViewChild("commentAttachment") commentAttachment: TipAttachmentBarComponent;
     @ViewChild('smQAGrid') smQAGrid: GridComponent;
-    @ViewChild('smQAAudittGrid') smQAAudit: GridComponent;
+    @ViewChild('smQAAuditGrid') smQAAudit: GridComponent;
     
     constructor(public smQualitativeAnalysisService: SmQualitativeAnalysisService, domain: SupplierMasterDomainNew,
         tipSharedService: TipSharedService, notificationService: NotificationService, supplierMasterService: SupplierMasterService) {
