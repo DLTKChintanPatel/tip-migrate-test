@@ -10983,4 +10983,4 @@ getSecGrpToRskTypeRelList(params: SecGrpRelListRequestDTO) {
         return this.doPut<RITransactListResponseDTO>("ri/splitRiTransact", params);
     }
 
-
+}
