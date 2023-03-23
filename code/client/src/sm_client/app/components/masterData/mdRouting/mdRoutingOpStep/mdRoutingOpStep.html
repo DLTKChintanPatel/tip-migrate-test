@@ -1,19 +1,20 @@
+<!-- --ignore-html-conversion -->
 <div class="white-bk">
     <div class="row">
         <div class="col-md-12">
             <div style="padding-bottom: 10px" class="pull-right">
-                <button class="btn btn-md btn-primary" ng-disabled=" !vm.opStepListGridData || vm.domain.active == false || !vm.domain.applyOrCancelShow" ng-mousedown="vm.cancelRequest()">{{vm.vari[0].CANCEL}}</button>
-                <button class="btn btn-md btn-primary" ng-disabled="!vm.domain.applyOrCancelShow || !vm.opStepListGridData || vm.domain.active == false || vm.domain.screenIsViewOnly || vm.domain.isRouteReadOnly" ng-click="vm.applyRequest()">{{vm.vari[0].APPLY}}</button>
-                <button class="btn" ng-attr-title="{{vm.vari[0].NEW}}" ng-disabled="(!vm.domain.routingData || vm.domain.active == false || vm.domain.screenIsViewOnly || vm.domain.isRouteReadOnly) || vm.opRecordedEdited || !vm.domain.selectedRouting" ng-click="vm.addStepRelation()">
+                <button class="btn btn-md btn-primary" [disabled]=" !opStepListGridData || domain.active == false || !domain.applyOrCancelShow" (mousedown)="cancelRequest()">{{vari[0].CANCEL}}</button>
+                <button class="btn btn-md btn-primary" [disabled]="!domain.applyOrCancelShow || !opStepListGridData || domain.active == false || domain.screenIsViewOnly || domain.isRouteReadOnly" (click)="applyRequest()">{{vari[0].APPLY}}</button>
+                <button class="btn" attr.title="{{vari[0].NEW}}" [disabled]="(!domain.routingData || domain.active == false || domain.screenIsViewOnly || domain.isRouteReadOnly) || opRecordedEdited || !domain.selectedRouting" (click)="addStepRelation()">
                     <i class="glyphicon glyphicon-plus noMargin"></i>
                 </button>
-                <button class="btn" ng-attr-title="{{vm.vari[0].DELETE}}" ng-disabled="(!vm.selectedStep || (!vm.domain.routingData) || vm.opRecordedEdited == true || vm.domain.active == false || vm.domain.screenIsViewOnly || vm.domain.isRouteReadOnly || !vm.canEditOpStep(vm, vm.selectedStep))" ng-click="vm.deleteStepRelation()">
+                <button class="btn" attr.title="{{vari[0].DELETE}}" [disabled]="(!selectedStep || (!domain.routingData) || opRecordedEdited == true || domain.active == false || domain.screenIsViewOnly || domain.isRouteReadOnly || !canEditOpStep(selectedStep))" (click)="deleteStepRelation()">
                     <i class="glyphicon glyphicon-minus noMargin"></i>
                 </button>
-                <button class="btn" ng-attr-title="{{vm.vari[0].SAVE}}" ng-disabled="!vm.selectedStep || vm.opRecordedEdited == false || vm.domain.active == false || vm.domain.screenIsViewOnly || vm.domain.isRouteReadOnly" ng-click="vm.saveStepRelation()">
+                <button class="btn" attr.title="{{vari[0].SAVE}}" [disabled]="!selectedStep || opRecordedEdited == false || domain.active == false || domain.screenIsViewOnly || domain.isRouteReadOnly" (click)="saveStepRelation()">
                     <i class="glyphicon glyphicon-ok noMargin"></i>
                 </button>
-                <button class="btn" ng-attr-title="{{vm.vari[0].CANCEL}}" ng-disabled="!vm.selectedStep || vm.opRecordedEdited == false || vm.domain.active == false || vm.domain.screenIsViewOnly || vm.domain.isRouteReadOnly" ng-click="vm.rowCancelChanges()">
+                <button class="btn" attr.title="{{vari[0].CANCEL}}" [disabled]="!selectedStep || opRecordedEdited == false || domain.active == false || domain.screenIsViewOnly || domain.isRouteReadOnly" (click)="rowCancelChanges()">
                     <i class="glyphicon glyphicon-remove noMargin"></i>
                 </button>
             </div>
@@ -21,18 +22,24 @@
     </div>
     <div class="row">
         <div class='col-xs-12'>
-            <tipgrid 
-            gridcontainer="vm.gridListContainer" 
-            gridconfig="vm.gridListConfig" 
-            results="vm.opStepListGridData"
-            stategenericname= "vm.opStepListGenericName"
-            selectedgridlayoutconfig= "vm.selectedGridLayoutConfig[vm.gridListContainer]" 
-            gridcanedit= "vm.domain.active != false"
-            lang= "vm.vari[0]"
-            securitygroups= "vm.securityGroups"
-            savestate= "vm.saveGridConfigOkClick"
-            deletestate= "vm.onGridConfigDeleteClick"
-            pagescope= "vm"></tipgrid>     
+            <tip-grid-angular #opStepGridListComponent
+            [gridContainer]="gridListContainer" 
+            [gridConfig]="gridListConfig" 
+            [results]="opStepListGridData"
+            [stateGenericName]= "opStepListGenericName"
+            [lang]= "vari[0]"
+            [templates]="[
+                    {templateName: 'operationCodeViewTemplate', template: operationCodeViewTemplate},
+                    {templateName: 'operationCodeEditTemplate', template: operationCodeEditTemplate},
+                    {templateName: 'deptCodeViewTemplate', template: deptCodeViewTemplate},
+                    {templateName: 'deptCodeEditTemplate', template: deptCodeEditTemplate},
+                    {templateName: 'workCenterViewTemplate', template: workCenterViewTemplate},
+                    {templateName: 'workCenterEditTemplate', template: workCenterEditTemplate},
+                    {templateName: 'stepOrderDescEditCellTemplate', template: stepOrderDescEditCellTemplate},
+                    {templateName: 'reworkTypeEditCellTemplate', template: reworkTypeEditCellTemplate},
+                    {templateName: 'priorityOverrideTypeEditTemplate', template: priorityOverrideTypeEditTemplate}
+                ]"
+            ></tip-grid-angular>     
         </div>
     </div>
 </div>
@@ -42,10 +49,10 @@
     <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">
         <div class="modal-content">
             <div class="modal-body">
-                {{vm.warningMessage}}
+                {{warningMessage}}
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn-sm btn-primary" data-dismiss="modal">{{vm.vari[0].OK}}</button>
+                <button type="button" class="btn-sm btn-primary" data-dismiss="modal">{{vari[0].OK}}</button>
             </div>
         </div>
     </div>
@@ -55,11 +62,11 @@
     <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">
         <div class="modal-content">
             <div class="modal-body">
-                {{vm.warningMessage}}
+                {{warningMessage}}
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn-sm btn-primary" data-dismiss="modal">{{vm.vari[0].NO}}</button>
-                <button type="button" class="btn-sm btn-primary" ng-click="vm.deleteStepRelation(true)" data-dismiss="modal">{{vm.vari[0].YES}}</button>
+                <button type="button" class="btn-sm btn-primary" data-dismiss="modal">{{vari[0].NO}}</button>
+                <button type="button" class="btn-sm btn-primary" (click)="deleteStepRelation(true)" data-dismiss="modal">{{vari[0].YES}}</button>
             </div>
         </div>
     </div>
@@ -69,16 +76,92 @@
     <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">
         <div class="modal-content">
             <div class="modal-body">
-                {{vm.warningMessage}}
+                {{warningMessage}}
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn-sm btn-primary" data-dismiss="modal">{{vm.vari[0].NO}}</button>
-                <button type="button" class="btn-sm btn-primary" ng-click="vm.modelClickYes()" data-dismiss="modal">{{vm.vari[0].YES}}</button>
+                <button type="button" class="btn-sm btn-primary" data-dismiss="modal">{{vari[0].NO}}</button>
+                <button type="button" class="btn-sm btn-primary" (click)="modelClickYes()" data-dismiss="modal">{{vari[0].YES}}</button>
             </div>
         </div>
     </div>
 </div>
-<sferoutingmassupdateworkorder lang="vm.lang" pagescope="vm"></sferoutingmassupdateworkorder>
-<tipoperationfindform lang="vm.lang" pagescope="vm" ng-if="vm.findFormLoaded.operationFindForm"></tipoperationfindform>
-<tipworkcenterfind lang="vm.lang" pagescope="vm" ng-if="vm.findFormLoaded.workCenterFindForm"></tipworkcenterfind>
-<tipdepartmentfindform lang="vm.lang" pagescope="vm" ng-if="vm.findFormLoaded.departmentFindForm"></tipdepartmentfindform>
+<ng-template #operationCodeViewTemplate let-options="options">
+    <div class="cell-findform-editbox">
+        {{options.value}}
+        <i *ngIf="!this.domain.screenIsViewOnly" class="fa fa-ellipsis-v pull-right cell-findform" (click)="openOperationFindForm(options.rowIndex)"></i>  
+    </div>
+</ng-template>
+
+<ng-template #operationCodeEditTemplate let-options="options" class="cell-findform-editbox">
+    <div class="cell-findform-editbox">
+        <dx-text-box [value]="options.data.operationCode" [maxLength]="8"
+            [inputAttr]="{'style': 'text-transform: uppercase'}" (onValueChanged)="onTemplateNameValueChangedOperationCode($event)">
+        </dx-text-box>
+        <i  *ngIf="!this.domain.screenIsViewOnly" class="fa fa-ellipsis-v absolute-icon-middle-right"
+            (click)="openOperationFindForm(options.rowIndex)"></i> 
+    </div>
+</ng-template>
+
+<ng-template #deptCodeViewTemplate let-options="options">
+    <div class="cell-findform-editbox">
+        {{options.value}}
+        <i  *ngIf="!this.domain.screenIsViewOnly" class="fa fa-ellipsis-v pull-right cell-findform" (click)="openDepartmentFind(options.rowIndex)"></i> 
+    </div>
+</ng-template>
+
+<ng-template #deptCodeEditTemplate let-options="options" class="cell-findform-editbox">
+    <div class="cell-findform-editbox">
+        <dx-text-box [value]="options.data.deptCode" [maxLength]="8"
+            [inputAttr]="{'style': 'text-transform: uppercase'}" (onValueChanged)="onTemplateNameValueChangedDeptCode($event)">
+        </dx-text-box>
+        <i  *ngIf="!this.domain.screenIsViewOnly" class="fa fa-ellipsis-v absolute-icon-middle-right"
+            (click)="openDepartmentFind(options.rowIndex)"></i> 
+    </div>
+</ng-template>
+
+<ng-template #workCenterViewTemplate let-options="options">
+    <div class="cell-findform-editbox">
+        {{options.value}}
+        <i  *ngIf="!this.domain.screenIsViewOnly" class="fa fa-ellipsis-v pull-right cell-findform" (click)="workCenterFind(options.rowIndex)"></i>
+    </div>
+</ng-template>
+
+<ng-template #workCenterEditTemplate let-options="options" class="cell-findform-editbox">
+    <div class="cell-findform-editbox">
+        <dx-text-box [value]="options.data.workCenter" [maxLength]="8"
+            [inputAttr]="{'style': 'text-transform: uppercase'}" (onValueChanged)="onTemplateNameValueChangedWorkCenter($event)">
+        </dx-text-box>
+        <i *ngIf="!this.domain.screenIsViewOnly"  class="fa fa-ellipsis-v absolute-icon-middle-right"
+            (click)="workCenterFind(options.rowIndex)"></i> 
+    </div>
+</ng-template>
+
+<ng-template #stepOrderDescEditCellTemplate let-options="options" class="cell-findform-editbox">
+    <div class="cell-findform-editbox">
+        <dx-text-box [value]="options.data.stepOrderDesc" [maxLength]="8"
+            [inputAttr]="{'style': 'text-transform: uppercase'}" (onValueChanged)="onTemplateNameValueChangedStepOrder($event)">
+        </dx-text-box>
+    </div>
+</ng-template>
+
+<ng-template #reworkTypeEditCellTemplate let-options="options" class="cell-findform-editbox">
+    <div class="cell-findform-editbox">
+        <dx-text-box [value]="options.data.reworkType" [maxLength]="8"
+            [inputAttr]="{'style': 'text-transform: uppercase'}" (onValueChanged)="onTemplateNameValueChangedReworkType($event)">
+        </dx-text-box>
+    </div>
+</ng-template>
+
+<ng-template #priorityOverrideTypeEditTemplate let-options="options" class="cell-findform-editbox">
+    <div class="cell-findform-editbox">
+        <dx-text-box [value]="options.data.priorityOverrideType" [maxLength]="8"
+            [inputAttr]="{'style': 'text-transform: uppercase'}" (onValueChanged)="onTemplateNameValueChangedPriorityOverrideType($event)">
+        </dx-text-box>
+    </div>
+</ng-template>
+
+
+<sfe-routing-mass-update-work-order [lang]="vari[0]"></sfe-routing-mass-update-work-order>
+<tip-operation-find-form [lang]="vari[0]" [lookupParams]="opFindFormParams"></tip-operation-find-form>
+<tip-work-center-find-form [lang]="vari[0]" (onOkClicked)="workCenterFindFormGridClickOK($event)"></tip-work-center-find-form>
+<tip-department-find-form [lang]="vari[0]" (onOkClicked)="departmentFindFormGridClickOK($event)"></tip-department-find-form>

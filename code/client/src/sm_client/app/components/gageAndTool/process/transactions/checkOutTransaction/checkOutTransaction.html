@@ -1,58 +1,57 @@
+<!-- --ignore-html-conversion -->
 <div class="white-bk">
     <div class="row margin-btn-rows">
         <div class="col-md-4 col-sm-4">
-            <h4>{{ vm.vari[0].TRANSACTION_OUT}}</h4>
+            <h4>{{ vari[0].TRANSACTION_OUT}}</h4>
         </div>
     </div>
     <div class="row margin-btn-rows">
         <div class="col-md-2 has-feedback"> 
-            <label ng-attr-title="{{vm.vari[0].REQUESTING_EMPLOYEE}}">{{vm.vari[0].REQUESTING_EMPLOYEE}}</label>
-            <span ng-show="vm.domain.gtSetup.employeeValidateTrans == 'T' || vm.domain.gtSetup.employeeValidate == 'V'" class="required">*</span>
-            <input id="checkOutTransactionRequestEmployee" tabindex=1 type="text" class="form-control" maxlength="8" ng-model="vm.domain.header.loginId"
-                ng-blur="vm.getRequestEmployee()" ng-change="vm.requestEmployeeChanged()" name="checkOutTransactionRequestEmployee" autocomplete="off"
-                ng-focus="vm.helpModalListener(vm.vari[0].REQUESTING_EMPLOYEE, 'Requesting_Employee_Login_ID', 'f40c76c4948607051eb3eb81667b954d8f80e577591543007480b792dcefd13a:0')">
-            <span ng-click="vm.showLoginIdFindForm()"
-                style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);" class="form-control-feedback">
+            <label attr.title="{{vari[0].REQUESTING_EMPLOYEE}}">{{vari[0].REQUESTING_EMPLOYEE}}</label>
+            <span [hidden]="domain.gtSetup.employeeValidateTrans != 'T' && domain.gtSetup.employeeValidate != 'V'" class="required">*</span>
+            <input id="checkOutTransactionRequestEmployee" tabindex=1 type="text" class="form-control" maxlength="8" [(ngModel)]="domain.header.loginId"
+                (blur)="getRequestEmployee()" (ngModelChange)="requestEmployeeChanged()" name="checkOutTransactionRequestEmployee" autocomplete="off"
+                (focus)="helpModalListener(vari[0].REQUESTING_EMPLOYEE, 'Requesting_Employee_Login_ID', 'f40c76c4948607051eb3eb81667b954d8f80e577591543007480b792dcefd13a:0')">
+            <span (click)="showLoginIdFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);" class="form-control-feedback">
                 <i class="fa fa-ellipsis-v"></i>
             </span>
         </div>
         <div class="col-md-2">
-            <label ng-attr-title="{{vm.vari[0].FIRST_NAME}}">{{vm.vari[0].FIRST_NAME}}</label>
-            <input type="text" class="form-control" ng-model="vm.domain.header.firstName" readonly name="none" autocomplete="off">
+            <label attr.title="{{vari[0].FIRST_NAME}}">{{vari[0].FIRST_NAME}}</label>
+            <input type="text" class="form-control" [ngModel]="domain.header.firstName" readonly name="none" autocomplete="off">
         </div>
         <div class="col-md-2">
-            <label ng-attr-title="{{vm.vari[0].LAST_NAME}}">{{vm.vari[0].LAST_NAME}}</label>
-            <input type="text" class="form-control" ng-model="vm.domain.header.lastName" readonly name="none" autocomplete="off">
+            <label attr.title="{{vari[0].LAST_NAME}}">{{vari[0].LAST_NAME}}</label>
+            <input type="text" class="form-control" [ngModel]="domain.header.lastName" readonly name="none" autocomplete="off">
         </div>
         <div class="col-md-2">
-            <label ng-attr-title="{{vm.vari[0].DEPARTMENT_NUMBER}}">{{vm.vari[0].DEPARTMENT_NUMBER}}</label>
-            <input type="text" class="form-control" ng-model="vm.domain.header.deptNum" readonly name="none" autocomplete="off">
+            <label attr.title="{{vari[0].DEPARTMENT_NUMBER}}">{{vari[0].DEPARTMENT_NUMBER}}</label>
+            <input type="text" class="form-control" [ngModel]="domain.header.deptNum" readonly name="none" autocomplete="off">
         </div>
         <div class="col-md-2">
-            <label ng-attr-title="{{vm.vari[0].WORK_SHIFT}}">{{vm.vari[0].WORK_SHIFT}}</label>
-            <input type="text" class="form-control" ng-model="vm.domain.header.workShift" readonly name="none" autocomplete="off">
+            <label attr.title="{{vari[0].WORK_SHIFT}}">{{vari[0].WORK_SHIFT}}</label>
+            <input type="text" class="form-control" [ngModel]="domain.header.workShift" readonly name="none" autocomplete="off">
         </div>
     </div>
     <div class="row margin-btn-rows" style="margin-top:5px">
         <div class="col-xs-6 has-feedback">
             <div class="equal-margin form-group">
-                <button type="button" class="btn btn-primary" ng-click="vm.findMultipleAsset()">{{vm.vari[0].FIND_MULTIPLE}}</button>
+                <button type="button" class="btn btn-primary" (click)="findMultipleAsset()">{{vari[0].FIND_MULTIPLE}}</button>
             </div>
         </div>
         <div class="col-xs-6">
-            <label ng-attr-title="{{vm.vari[0].ASSET_NUMBER}}">{{vm.vari[0].ASSET_NUMBER}}</label>
+            <label attr.title="{{vari[0].ASSET_NUMBER}}">{{vari[0].ASSET_NUMBER}}</label>
             <div>
                 <div class="row">
                     <div class="col-xs-11 col-md-11 col-sm-11 has-feedback ">
-                        <input type="text" id="gtTransactionOutAssetNumber" tabindex=2 class="form-control" capitalize="true" ng-model="vm.domain.header.toolNum" name="none" autocomplete="off" ng-keydown="vm.keypressOnAssetNumber($event)"
-                        ng-focus="vm.helpModalListener(vm.vari[0].ASSET_NUMBER, 'Asset_Number', 'f40c76c4948607051eb3eb81667b954d8f80e577591543007480b792dcefd13a:1')" >
-                        <span ng-click="vm.openAssetNumberFindFormModal()"
-                            style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);" class="form-control-feedback">
+                        <input type="text" id="gtTransactionOutAssetNumber" tabindex=2 class="form-control" capitalize="true" [(ngModel)]="domain.header.toolNum" name="none" autocomplete="off" (keydown)="keypressOnAssetNumber($event)"
+                        (focus)="helpModalListener(vari[0].ASSET_NUMBER, 'Asset_Number', 'f40c76c4948607051eb3eb81667b954d8f80e577591543007480b792dcefd13a:1')" >
+                        <span (click)="openAssetNumberFindFormModal()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);" class="form-control-feedback">
                             <i class="fa fa-ellipsis-v"></i>
                         </span>
                     </div>
                     <span class="input-group-btn">
-                        <button class="btn btn-default" style="line-height: inherit;margin-left:-17px" title="New" ng-disabled="!vm.allowCreate()" ng-click="vm.createRecord()"><i class="glyphicon glyphicon-plus noMargin"></i></button>
+                        <button class="btn btn-default" style="line-height: inherit;margin-left:-17px" title="New" [disabled]="!allowCreate()" (click)="createRecord()"><i class="glyphicon glyphicon-plus noMargin"></i></button>
                     </span>
                 </div>
             </div>
@@ -62,31 +61,32 @@
 <div id="print-view-container">
     <div class="Header-drawable-wrapper">
         <ul class="nav nav-tabs" role="tablist">
-            <li role="presentation" ui-sref-active="active" ng-hide="!vm.userData.gtData || !vm.userData.gtData.gtAccessMap.GTfrmCheckOutEmp233 || vm.userData.gtData.gtAccessMap.GTfrmCheckOutEmp233.accessType != 'E'">
-                <a id="nav_tab_checkouttransaction_2" ng-attr-title="{{vm.vari[0].OUT_BY_EMPLOYEE}}"
-                    class="inner_tab wrap-lablel" ui-sref="app.gtcheckouttransaction.outbyemployee"
+            <li role="presentation" uiSrefActive="active" [hidden]="!userData.gtData || !userData.gtData.gtAccessMap.GTfrmCheckOutEmp233 || userData.gtData.gtAccessMap.GTfrmCheckOutEmp233.accessType != 'E'">
+                <a id="nav_tab_checkouttransaction_2" attr.title="{{vari[0].OUT_BY_EMPLOYEE}}"
+                    class="inner_tab wrap-lablel" uiSref="app.gtcheckouttransaction.outbyemployee"
                     aria-controls="tab_disposition" role="tab">
-                    {{vm.vari[0].OUT_BY_EMPLOYEE}}
+                    {{vari[0].OUT_BY_EMPLOYEE}}
                 </a>
             </li>
-            <li role="presentation" ui-sref-active="active" ng-hide="!vm.userData.gtData || !vm.userData.gtData.gtAccessMap.GTfrmCheckOutSupplier233 || vm.userData.gtData.gtAccessMap.GTfrmCheckOutSupplier233.accessType != 'E'">
-                <a id="nav_tab_checkouttransaction_3" ng-attr-title="{{vm.vari[0].OUT_TO_SUPPLIER}}"
-                    class="inner_tab wrap-lablel" ui-sref="app.gtcheckouttransaction.outtosupplier"
+            <li role="presentation" uiSrefActive="active" [hidden]="!userData.gtData || !userData.gtData.gtAccessMap.GTfrmCheckOutSupplier233 || userData.gtData.gtAccessMap.GTfrmCheckOutSupplier233.accessType != 'E'">
+                <a id="nav_tab_checkouttransaction_3" attr.title="{{vari[0].OUT_TO_SUPPLIER}}"
+                    class="inner_tab wrap-lablel" uiSref="app.gtcheckouttransaction.outtosupplier"
                     aria-controls="tab_disposition" role="tab">
-                    {{vm.vari[0].OUT_TO_SUPPLIER}}
+                    {{vari[0].OUT_TO_SUPPLIER}}
                 </a>
             </li>
-            <li role="presentation" ui-sref-active="active" ng-hide="!vm.userData.gtData || !vm.userData.gtData.gtAccessMap.GTfrmCheckOutCustomer233 || vm.userData.gtData.gtAccessMap.GTfrmCheckOutCustomer233.accessType != 'E'">
-                <a id="nav_tab_checkouttransaction_1" ng-attr-title="{{vm.vari[0].OUT_TO_CUSTOMER}}"
-                    class="inner_tab wrap-lablel" ui-sref="app.gtcheckouttransaction.outtocustomer"
+            <li role="presentation" uiSrefActive="active" [hidden]="!userData.gtData || !userData.gtData.gtAccessMap.GTfrmCheckOutCustomer233 || userData.gtData.gtAccessMap.GTfrmCheckOutCustomer233.accessType != 'E'">
+                <a id="nav_tab_checkouttransaction_1" attr.title="{{vari[0].OUT_TO_CUSTOMER}}"
+                    class="inner_tab wrap-lablel" uiSref="app.gtcheckouttransaction.outtocustomer"
                     aria-controls="tab_disposition" role="tab">
-                    {{vm.vari[0].OUT_TO_CUSTOMER}}
+                    {{vari[0].OUT_TO_CUSTOMER}}
                 </a>
             </li>
-            <li role="presentation" ui-sref-active="active" ng-hide="!vm.userData.gtData || !vm.userData.gtData.gtAccessMap.GTfrmTransferOutEmp233 || vm.userData.gtData.gtAccessMap.GTfrmTransferOutEmp233.accessType != 'E'">
-                <a id="nav_tab_checkouttransaction_4" ng-attr-title="{{vm.vari[0].TRANSFER_OUT}}" class="inner_tab wrap-lablel" ui-sref="app.gtcheckouttransaction.outtotransfer" aria-controls="tab_disposition"
-                    role="tab">
-                    {{vm.vari[0].TRANSFER_OUT}}
+            <li role="presentation" uiSrefActive="active" [hidden]="!userData.gtData || !userData.gtData.gtAccessMap.GTfrmTransferOutEmp233 || userData.gtData.gtAccessMap.GTfrmTransferOutEmp233.accessType != 'E'">
+                <a id="nav_tab_checkouttransaction_4" attr.title="{{vari[0].TRANSFER_OUT}}"
+                    class="inner_tab wrap-lablel" uiSref="app.gtcheckouttransaction.outtotransfer"
+                    aria-controls="tab_disposition" role="tab">
+                    {{vari[0].TRANSFER_OUT}}
                 </a>
             </li>
         </ul>
@@ -95,29 +95,21 @@
 </div>
 
 <div class="white-bk">
-    <!-- <div class="row margin-btn-rows">
-        <div class="col-md-offset-4 col-md-2 text-center">
-            <label ng-attr-title="{{vm.vari[0].TRANSACTION_DATE}}">{{vm.vari[0].TRANSACTION_DATE}}</label>
-        </div>
-        <div class="col-md-2 text-center">
-            <input class="form-control" ng-model="vm.transactionDate" type="date">
-        </div>
-    </div> -->
     <div class="row margin-btn-rows">
         <div class="col-md-4">
-            <label
-                >{{vm.vari[0].NOTE_ONLY_ITEMS_WHICH_ARE_HIGHLIGHTED_SELECTED_ON_THE_GRID_WILL_BE_PROCESSED_AT_CHECK_OUT_OR_CHECK_IN }}</label>
+            <label>{{vari[0].NOTE_ONLY_ITEMS_WHICH_ARE_HIGHLIGHTED_SELECTED_ON_THE_GRID_WILL_BE_PROCESSED_AT_CHECK_OUT_OR_CHECK_IN }}</label>
         </div>
         <div class="col-md-4">
-            <button type="button" class="btn btn-md btn-primary" ng-click="vm.checkOutTransactionData()" ng-disabled="!vm.allowCheckOut()">
-                <i class="glyphicon glyphicon-ok noMargin"></i> {{vm.domain.screenName == 'OutToTransfer' ? vm.vari[0].TRANSFER_OUT : vm.vari[0].CHECK_OUT}}</button>
-            <button type="button" class="btn btn-md btn-primary" ng-mousedown="vm.cancelCheckOutTransaction()" ng-disabled="!vm.allowCancelCheckOut()">
-                <i class="glyphicon glyphicon-remove noMargin"></i> {{vm.domain.screenName == 'OutToTransfer' ? vm.vari[0].CANCEL_TRANSACTION : vm.vari[0].CANCEL_CHECK_OUT}}</button>
-            <button type="button" class="btn btn-md btn-primary" ng-click="vm.printLabel()" ng-disabled="vm.domain.toolListForLabelPrinting.length < 1" ng-if="vm.domain.screenName == 'OutByEmployee'">
-                   {{vm.vari[0].PRINT_LABELS}}</button>
+            <button type="button" class="btn btn-md btn-primary" (click)="checkOutTransactionData()" [disabled]="!allowCheckOut()">
+                <i class="glyphicon glyphicon-ok noMargin"></i> {{domain.screenName == 'OutToTransfer' ? vari[0].TRANSFER_OUT : vari[0].CHECK_OUT}}</button>
+            <button type="button" class="btn btn-md btn-primary" (mousedown)="cancelCheckOutTransaction()" [disabled]="!allowCancelCheckOut()">
+                <i class="glyphicon glyphicon-remove noMargin"></i> {{domain.screenName == 'OutToTransfer' ? vari[0].CANCEL_TRANSACTION : vari[0].CANCEL_CHECK_OUT}}</button>
+            <button type="button" class="btn btn-md btn-primary" (click)="printLabel()" [disabled]="domain.toolListForLabelPrinting.length < 1" *ngIf="domain.screenName == 'OutByEmployee'">
+                {{vari[0].PRINT_LABELS}}</button>
         </div>
-        <div class="col-md-3" ng-if="vm.domain.screenName == 'OutToCustomer'">
-            <label>{{vm.vari[0].SEND_NOTIFICATION_TO_PROGRAM}}</label><input type="checkbox" ng-model="vm.domain.outToCustomerInfo.sendNotifToProgram">
+        <div class="col-md-3" *ngIf="domain.screenName == 'OutToCustomer'">
+            <label>{{vari[0].SEND_NOTIFICATION_TO_PROGRAM}}</label>
+            <input type="checkbox" [(ngModel)]="domain.outToCustomerInfo.sendNotifToProgram">
         </div>
     </div>
 </div>
@@ -127,41 +119,41 @@
     <div class="modal-dialog" role="document" style="margin-top: 165px;">
         <div class="modal-content" style="height:220px;width:500px;">
             <div class="modal-header">
-                <h5 class="modal-title " ng-attr-title="{{vm.vari[0].CHANGE_APPROVAL}}">
-                    <div class="fixed-length" style="width: 270px;">{{vm.vari[0].CHANGE_APPROVAL}}</div>
+                <h5 class="modal-title " attr.title="{{vari[0].CHANGE_APPROVAL}}">
+                    <div class="fixed-length" style="width: 270px;">{{vari[0].CHANGE_APPROVAL}}</div>
                 </h5>
             </div>
             <div class="modal-body">
                 <div id="repo" class="row">
                     <div class="col-sm-12">
                         <div class="row">
-                            <div class="col-sm-5" align="right">
-                                <label for="userId">{{vm.vari[0].USER_ID}}</label>
+                            <div class="col-sm-5 pull-right">
+                                <label for="userId">{{vari[0].USER_ID}}</label>
                             </div>
                             <div class="col-sm-7">
-                                <input type="text" id="userId" ng-model="vm.domain.requestingEmployee.loginId" readonly  name="userId" name="userId" autocomplete="off"
-                                ng-focus="vm.helpModalListener(vm.vari[0].USER_ID, 'USER_ID', 'f40c76c4948607051eb3eb81667b954d8f80e577591543007480b792dcefd13a:2')" />
+                                <input type="text" id="userId" [ngModel]="domain.requestingEmployee.loginId" readonly  name="userId" name="userId" autocomplete="off"
+                                (focus)="helpModalListener(vari[0].USER_ID, 'USER_ID', 'f40c76c4948607051eb3eb81667b954d8f80e577591543007480b792dcefd13a:2')" />
                             </div>
                         </div>
                         <div class="row margin-btn-rows">
-                            <div class="col-sm-5" align="right">
-                                <label for="password">{{vm.vari[0].PASSWORD}}</label>
+                            <div class="col-sm-5 pull-right">
+                                <label for="password">{{vari[0].PASSWORD}}</label>
                             </div>
                             <div class="col-sm-7">
-                                <input type="password" id="password" ng-model="vm.domain.requestingEmployee.password"
-                                ng-focus="vm.helpModalListener(vm.vari[0].PASSWORD, 'Password', 'f40c76c4948607051eb3eb81667b954d8f80e577591543007480b792dcefd13a:3')" />
+                                <input type="password" id="password" [(ngModel)]="domain.requestingEmployee.password"
+                                (focus)="helpModalListener(vari[0].PASSWORD, 'Password', 'f40c76c4948607051eb3eb81667b954d8f80e577591543007480b792dcefd13a:3')" />
                             </div>
                         </div>
                     </div>
                 </div>
             </div>
             <div class="modal-footer">
-                <div style="margin-top:10px" align="center">
-                    <button class="btn btn-primary" type="button" ng-click="vm.validatePassword()" ng-attr-title="{{vm.vari[0].OK}}">
-                        <div class="fixed-length" style="width: 60px;">{{vm.vari[0].OK}} </div>
+                <div style="margin-top:10px" text-align="center">
+                    <button class="btn btn-primary" type="button" (click)="validatePassword()" attr.title="{{vari[0].OK}}">
+                        <div class="fixed-length" style="width: 60px;">{{vari[0].OK}} </div>
                     </button>
-                    <button class="btn btn-default" type="button" ng-click="vm.closePasswordValidationModal()" ng-attr-title="{{vm.vari[0].CANCEL}}">
-                        <div class="fixed-length" style="width: 60px;">{{vm.vari[0].CANCEL}} </div>
+                    <button class="btn btn-default" type="button" (click)="closePasswordValidationModal()" attr.title="{{vari[0].CANCEL}}">
+                        <div class="fixed-length" style="width: 60px;">{{vari[0].CANCEL}} </div>
                     </button>
                 </div>
             </div>
@@ -173,22 +165,17 @@
 <div class="modal" id="preventToolModal" role="dialog" data-backdrop="static">
     <div class="modal-dialog" role="document">
         <div class="modal-content" style="width:500px;">
-            <!-- <div class="modal-header">
-                <h5 class="modal-title " ng-attr-title="{{vm.vari[0].MAINTENANCE_DETAILS}}">
-                    <div class="fixed-length" style="width: 270px;">{{vm.vari[0].MAINTENANCE_DETAILS}}</div>
-                </h5>
-            </div> -->
             <div class="modal-body">
-                <label for="">{{ vm.vari[0].FOLLOWING_TOOL_FAILED_VALIDATIONS_WHILE_PERFORMING_CHECK_OUT}}</label>
+                <label for="">{{ vari[0].FOLLOWING_TOOL_FAILED_VALIDATIONS_WHILE_PERFORMING_CHECK_OUT}}</label>
                 <div class="row">
                     <div class='col-sm-12'>
-                        <textarea class="form-control" ng-model="vm.warningToolFailedMsg" readonly style="overflow-y: auto;height:400px"></textarea>
+                        <textarea class="form-control" [ngModel]="warningToolFailedMsg" readonly style="overflow-y: auto;height:400px"></textarea>
                     </div>
                 </div>
             </div>
             <div class="modal-footer">
-                <button class="btn btn-primary" type="button" data-dismiss="modal" ng-attr-title="{{vm.vari[0].OK}}">
-                    <div class="fixed-length" style="width: 60px;">{{vm.vari[0].OK}} </div>
+                <button class="btn btn-primary" type="button" data-dismiss="modal" attr.title="{{vari[0].OK}}">
+                    <div class="fixed-length" style="width: 60px;">{{vari[0].OK}} </div>
                 </button>
             </div>
         </div>
@@ -199,22 +186,17 @@
 <div class="modal" id="checkedOutToolMessageModal" role="dialog" data-backdrop="static">
     <div class="modal-dialog" role="document">
         <div class="modal-content" style="width:500px;">
-            <!-- <div class="modal-header">
-                <h5 class="modal-title " ng-attr-title="{{vm.vari[0].MAINTENANCE_DETAILS}}">
-                    <div class="fixed-length" style="width: 270px;">{{vm.vari[0].MAINTENANCE_DETAILS}}</div>
-                </h5>
-            </div> -->
             <div class="modal-body">
-                <label for="">{{ vm.vari[0].FOLLOWING_ARE_THE_MESSAGES_FOR_CHECKED_OUT_TOOLS}}</label>
+                <label for="">{{ vari[0].FOLLOWING_ARE_THE_MESSAGES_FOR_CHECKED_OUT_TOOLS}}</label>
                 <div class="row">
                     <div class='col-sm-12'>
-                        <textarea class="form-control" ng-model="vm.warningToolFailedMsg" readonly style="overflow-y: auto;height:400px"></textarea>
+                        <textarea class="form-control" [ngModel]="warningToolFailedMsg" readonly style="overflow-y: auto;height:400px"></textarea>
                     </div>
                 </div>
             </div>
             <div class="modal-footer">
-                <button class="btn btn-primary" type="button" ng-click="vm.checkOutToolMessageClickOk()" data-dismiss="modal" ng-attr-title="{{vm.vari[0].OK}}">
-                    <div class="fixed-length" style="width: 60px;">{{vm.vari[0].OK}} </div>
+                <button class="btn btn-primary" type="button" (click)="checkOutToolMessageClickOk()" data-dismiss="modal" attr.title="{{vari[0].OK}}">
+                    <div class="fixed-length" style="width: 60px;">{{vari[0].OK}} </div>
                 </button>
             </div>
         </div>
@@ -225,31 +207,26 @@
 <div class="modal" id="yesNoToolModal" role="dialog" data-backdrop="static">
     <div class="modal-dialog" role="document">
         <div class="modal-content" style="width:500px;">
-            <!-- <div class="modal-header">
-                <h5 class="modal-title " ng-attr-title="{{vm.vari[0].MAINTENANCE_DETAILS}}">
-                    <div class="fixed-length" style="width: 270px;">{{vm.vari[0].MAINTENANCE_DETAILS}}</div>
-                </h5>
-            </div> -->
             <div class="modal-body">
-                <label for="">{{ vm.vari[0].FOLLOWING_TOOL_FAILED_VALIDATIONS_WHILE_PERFORMING_CHECK_OUT_DO_YOU_WANT_TO_CONTINUE}}</label>
+                <label for="">{{ vari[0].FOLLOWING_TOOL_FAILED_VALIDATIONS_WHILE_PERFORMING_CHECK_OUT_DO_YOU_WANT_TO_CONTINUE}}</label>
                 <div class="row">
                     <div class='col-sm-12'>
-                        <textarea class="form-control" ng-model="vm.warningToolFailedMsg" readonly style="overflow-y: auto;height:400px"></textarea>
+                        <textarea class="form-control" [ngModel]="warningToolFailedMsg" readonly style="overflow-y: auto;height:400px"></textarea>
                     </div>
                 </div>
             </div>
             <div class="modal-footer">
-                <button class="btn btn-default" type="button" data-dismiss="modal" ng-attr-title="{{vm.vari[0].NO}}">
-                    <div class="fixed-length" style="width: 60px;">{{vm.vari[0].NO}} </div>
+                <button class="btn btn-default" type="button" data-dismiss="modal" attr.title="{{vari[0].NO}}">
+                    <div class="fixed-length" style="width: 60px;">{{vari[0].NO}} </div>
                 </button>
-                <button class="btn btn-primary" type="button" data-dismiss="modal" ng-click="vm.checkOutTransactionData([], true, true)" ng-attr-title="{{vm.vari[0].YES}}">
-                    <div class="fixed-length" style="width: 60px;">{{vm.vari[0].YES}} </div>
+                <button class="btn btn-primary" type="button" data-dismiss="modal" (click)="checkOutTransactionData([], true, true)" attr.title="{{vari[0].YES}}">
+                    <div class="fixed-length" style="width: 60px;">{{vari[0].YES}} </div>
                 </button>
             </div>
         </div>
     </div>
 </div>
 
-<tiploginidfindform lang="vm.vari[0]" pagescope="vm"> </tiploginidfindform>
-<tipassetnumberfindform lang="vm.vari[0]" pagescope="vm"> </tipassetnumberfindform>
-<maintenancedetails lang="vm.vari[0]" pagescope="vm"></maintenancedetails>
+<tip-login-id-find-form [lang]="vari[0]" *ngIf="loginIdFindFormComponent.componentLoaded" (onOkClicked)="loginIdFindFormGridClickOK($event)"></tip-login-id-find-form>
+<tip-asset-number-find-form [lang]="vari[0]" *ngIf="assetNumberFindFormComponent.componentLoaded" (onOkClicked)="assetNumberFindFormGridClickOK($event)"></tip-asset-number-find-form>
+<!-- <maintenancedetails lang="vari[0]" pagescope="vm"></maintenancedetails> -->

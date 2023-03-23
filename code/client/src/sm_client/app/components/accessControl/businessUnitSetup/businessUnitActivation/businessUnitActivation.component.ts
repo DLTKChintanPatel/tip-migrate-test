@@ -1,13 +1,14 @@
 import { Component, OnInit, ViewChild, OnDestroy } from "@angular/core";
 import { LazyLoadedChildHelper } from "src/sm_client/app/sharedTools/LazyLoadedChildHelper";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
-import { NotificationTemplateFindFormComponent } from "../../../common/findFormAngular/notificationTemplateFindForm/notificationTemplateFindForm.component";
+import { NotificationTemplateFindFormComponent, NotificationTemplateFindFormEvent } from "../../../common/findFormAngular/notificationTemplateFindForm/notificationTemplateFindForm.component";
 import { ReassigneeFindFormComponent } from "../../../common/findFormAngular/reassigneeFindForm/reassigneeFindForm.component";
 import { BusinessUnitSetupDomain } from "../businessUnitSetup.domain";
 import { BusinessUnitSetupService } from "../businessUnitSetup.service";
 import { BusinessUnitSetupCommonController } from "../businessUnitSetupCommon.controller";
 import { BusinessUnitActivationService } from "./businessUnitActivation.service";
-
+import $log from 'hlog';
+import { CleanUpEvents, StateTransitionInfo } from "../../../baseComponent.controller";
 @Component({
     selector: 'business-unit-activation',
     templateUrl: './businessUnitActivation.html',
@@ -18,8 +19,8 @@ export class BusinessUnitActivationComponent extends BusinessUnitSetupCommonCont
     agencyCodeList: any;
     currentBuType: string;
     modalType: string;
-    fromModuleScreen: string;
     thisContext: any; // storing this for reassignee find form
+    approvalOnly : boolean;
     
 
     reassigneeFindForm  = new LazyLoadedChildHelper<ReassigneeFindFormComponent>();
@@ -151,21 +152,20 @@ export class BusinessUnitActivationComponent extends BusinessUnitSetupCommonCont
     openApprovalGroupFindForm(modalType: string): void {
         this.modalType = modalType;
         if (modalType == 'APPROVAL_FIND_FORM') {
-            // openPersonApprovalGroupModal(this, "APPROVAL_FIND_FORM", true); // to do
-            this.fromModuleScreen = 'APPROVAL_FIND_FORM';
+            this.approvalOnly = true;
             this.reassigneeFindForm.loadComponent().then(element => {
-                element.showPersonApprovalFindForm(true);
+                element.showPersonApprovalFindForm(false);
             })
         } else if (modalType == 'ESC_LIMIT_EXC_CONTACT') {
-            // openPersonApprovalGroupModal(this, "ESC_LIMIT_EXC_CONTACT", false);
-            this.fromModuleScreen = 'ESC_LIMIT_EXC_CONTACT';
+            this.approvalOnly = false;
             this.reassigneeFindForm.loadComponent().then(element => {
                 element.showPersonApprovalFindForm(false);
             })
         }
     }
 
-    approvalGroupClickOk(selectedRowData): void {
+
+    approvalGroupClickOk(selectedRowData: any): void {
         if (this.modalType == 'APPROVAL_FIND_FORM') {
             if (selectedRowData && selectedRowData.apprGrp) {
                 this.domain.currentBuRecord.approvalGroup = selectedRowData.apprGrp;
@@ -175,6 +175,7 @@ export class BusinessUnitActivationComponent extends BusinessUnitSetupCommonCont
             this.domain.currentBuRecord.escLimitExcContact = selectedRowData;
             this.dataModified();
         }
+        
     }
 
     controlInspectionsAtMbuModified(): void {
@@ -182,13 +183,12 @@ export class BusinessUnitActivationComponent extends BusinessUnitSetupCommonCont
         this.dataModified();
     }
     openNotificationTemplateFindForm() {
-        // openNotificationTemplateFindForm(this, 'SFE', this.enums.SFE_ACTION_ITEM_EMAIL_TEMPLATE);
         this.notificationTemplateFindForm.loadComponent().then(element => {
             element.showFindForm();
         })
     }
 
-    notificationTemplateGridClickOK(template): void {
+    notificationTemplateGridClickOK(template: NotificationTemplateFindFormEvent): void {
         if (template) {
             this.domain.currentBuRecord.gBusinessUnitExt.sfeActionItemEmailTemplate = template.description;
             this.dataModified();
@@ -200,5 +200,25 @@ export class BusinessUnitActivationComponent extends BusinessUnitSetupCommonCont
             this.tipSharedService.messageDialogBoxAngularService.show(this.getVariMessage("ALERT_MESSAGE_FOR_ENABLE_EXTERNAL_LINK"), this.enums.MESSAGE_DIALOG_BOX.OK);
         }
         this.dataModified();
+    }
+
+    cleanup(eventType: CleanUpEvents, transitionInfo?: StateTransitionInfo) {
+        $log.info("cleanup eventType =" + eventType);
+        switch (eventType) {
+            case "stateChange":
+                super.cleanup()
+                $log.info("goingtostate=", transitionInfo.goingToState);
+                if (!this.domain.saveDataDisable && transitionInfo.goingToState != transitionInfo.leavingState) {
+                    let warningMessage = this.vari[0].SAVE_DATA_WARNING;
+                    this.tipSharedService.messageDialogBoxAngularService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                    return false;
+                }
+                break;
+            case "unloadHandler":
+            case "tip:logout":
+                super.cleanup(eventType);
+                break;
+        }
+        return true;
     }
 }

@@ -1,5 +1,6 @@
 import { DomainBase } from '../domain/domainBase.model';
 export interface GCharManagement extends DomainBase {
+    gCharMngmntPartNumRel?: any;
     gCharManagementPk?: number;
     drawingNo?: string;
     drawingRev?: string;

@@ -9,7 +9,7 @@ import { BusinessUnitSetupCommonController } from "./businessUnitSetupCommon.con
     selector: 'business-unit-setup',
     templateUrl: './businessUnitSetup.html',
 })
-export class BusinessUnitSetupComponent extends BusinessUnitSetupCommonController implements OnInit, AfterViewInit, OnDestroy {
+export class BusinessUnitSetupComponent extends BusinessUnitSetupCommonController implements OnInit, OnDestroy {
 
     gridGtHelper: GridHelper;
 
@@ -18,15 +18,12 @@ export class BusinessUnitSetupComponent extends BusinessUnitSetupCommonControlle
         super.activate();
     }
     ngOnInit(): void {
-        
-    }
-
-    ngAfterViewInit(): void {
+        super.onInit();
     }
 
 
     ngOnDestroy(): void {
-        
+        super.onDestroy();
     }
 
 

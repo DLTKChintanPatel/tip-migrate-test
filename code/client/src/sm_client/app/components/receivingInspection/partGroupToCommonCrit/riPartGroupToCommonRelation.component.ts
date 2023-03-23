@@ -1,13 +1,10 @@
 // LINT_TAG AFE8BE37AB2F208FBCAC14EAEA4EDEFA5B2EE0F861730A25A124C449AB2BCA09
 'use strict';
-import $log from 'hlog';
-import ComponentController from '../../components.controller';
 import DataService from "../../../common/dataservice/dataService";
-import MessageDialogBoxService from "../../messageDialogBox/messageDialogBox.service";
 import {UIRouter} from "@uirouter/angular";
 import BaseComponentController from "../../baseComponent.controller";
 import {TipSharedService} from "../../../sharedTools/tipSharedService.service";
-import {AfterViewInit, Component, Inject, OnDestroy, OnInit} from "@angular/core";
+import { Component, OnDestroy, OnInit} from "@angular/core";
 import {RiPartGroupToCommonRelationService} from "./riPartGroupToCommonRelation.service";
 import {
     PartGroupToCommonRelationDomain,
@@ -18,7 +15,6 @@ import {
     selector: 'ri-part-group-to-common-relation',
     templateUrl: './riPartGroupToCommonRelation.html'
 })
-
 
 export class PartGroupToCommonRelation extends BaseComponentController implements OnInit, OnDestroy{
     domain: PartGroupToCommonRelationDomain;

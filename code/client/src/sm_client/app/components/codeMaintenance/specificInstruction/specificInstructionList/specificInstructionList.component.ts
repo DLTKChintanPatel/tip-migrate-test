@@ -86,8 +86,6 @@ export class SpecificInstructionListComponent extends BaseComponentController im
             this.domain.clearDomain();
         }
 
-
-
         this.subscribeToEventQueueService(this.domain, 'SPECIFIC_INSTRUCTION_RECORD_CHANGED', () => {
             self1.changeSelectedRow();
         });

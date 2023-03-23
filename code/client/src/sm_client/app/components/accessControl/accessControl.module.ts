@@ -1,5 +1,6 @@
 import { CommonModule } from "@angular/common";
 import { NgModule } from "@angular/core";
+import { AcSecurityGroupModule } from "./acAdministration/acGeneral/acSecurityGroup/acSecurityGroup.module";
 import { LoggedInUsersModule } from "./acAdministration/acGeneral/loggedInUsers/loggedInUsers.module";
 import { TransactionLogModule } from "./acAdministration/acGeneral/transactionLog/transactionLog.module";
 import { AcWorkDayModule } from "./acAdministration/acProductSetup/acWorkDay/acWorkDay.module";
@@ -14,7 +15,8 @@ import { MenuItemAccessModule } from "./menuItemAccessAngular/menuItemAccess.mod
         AcWorkDayModule,
         LoginIdModule,
         MenuItemAccessModule,
-        BusinessUnitSetupModule
+        BusinessUnitSetupModule,
+        AcSecurityGroupModule,
     ],
     declarations: [],
 })

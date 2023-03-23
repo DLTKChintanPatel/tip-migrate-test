@@ -163,7 +163,7 @@ export class CaCauseCorrectiveActionComponent extends CorrectiveActionCommonCont
 			this.saveData();
 		});
 
-		this.subscribeToEventQueueService(this.domain, "SAVE_CONFIGURATION", () => {
+		this.subscribeToEventQueueService(this.caTypeDomain, "SAVE_CONFIGURATION", () => {
 			this.saveConfiguration();
 		});
 
@@ -223,7 +223,7 @@ export class CaCauseCorrectiveActionComponent extends CorrectiveActionCommonCont
 		if (!canEditThisStatus) {
 			this.isStatusViewOnly = disabled;
 		}
-		if (this.caRecord && this.caRecord.caStatus != "WCA" || this.domain.getCaPwadmin().allowProcWca !== "T") {
+		if (this.caRecord && this.caRecord.caStatus != "WCA" || this.domain.getCaPwadmin()?.allowProcWca !== "T") {
 			disabled = true;
 		}
 		this.domain.setProcessEnabled(!disabled);
@@ -468,8 +468,9 @@ export class CaCauseCorrectiveActionComponent extends CorrectiveActionCommonCont
 				}
 
 				this.applyMenuItemAccess();
-				this.setEmptyDataSourceIfNullAndDefaultValues(this.generalView, this.subTierSupplierView, this.causeDescriptionView, this.correctiveActionDescView, this.preventiveActionDescView, this.rootCauseView, this.humanFactorView, this.firstPassYieldView, this.permanentView, this.adminDrawerView, this.popupView);
-				let combinedArrayOfAllSection = [this.generalView, this.subTierSupplierView, this.causeDescriptionView, this.correctiveActionDescView, this.preventiveActionDescView, this.rootCauseView, this.humanFactorView, this.firstPassYieldView, this.permanentView, this.adminDrawerView, this.popupView];
+				// this.setEmptyDataSourceIfNullAndDefaultValues(this.generalView, this.subTierSupplierView, this.causeDescriptionView, this.correctiveActionDescView, this.preventiveActionDescView, this.rootCauseView, this.humanFactorView, this.firstPassYieldView, this.permanentView, this.adminDrawerView, this.popupView);
+                this.assingViewDataSources(this.generalView, this.subTierSupplierView, this.causeDescriptionView, this.correctiveActionDescView, this.preventiveActionDescView, this.rootCauseView, this.humanFactorView, this.firstPassYieldView, this.permanentView, this.adminDrawerView, this.popupView);
+                let combinedArrayOfAllSection = [this.generalView, this.subTierSupplierView, this.causeDescriptionView, this.correctiveActionDescView, this.preventiveActionDescView, this.rootCauseView, this.humanFactorView, this.firstPassYieldView, this.permanentView, this.adminDrawerView, this.popupView];
 				this.lookUpUIElementById = uiLayoutUtils.createAndLoadLookUpMap(combinedArrayOfAllSection);
 				if (this.isFromCaUIConfig) {
 					// this.setScreenViewOnly();
@@ -481,8 +482,8 @@ export class CaCauseCorrectiveActionComponent extends CorrectiveActionCommonCont
 					}
 					// rjw: following NC pattern as we will be layering in other things like edit without reversing soon
 					let userCanEdit = (this.domain.userHasEditAccess && this.caRecord && this.caRecord.caStatus && !this.caData.recordAlreadyLocked && this.domain.relatedCaTypeAllowsEdit);
-					let canEditWithoutReverse = this.caRecord.caStatus != 'VD' && ((this.caRecord.caStatus != 'CLS' && this.domain.getCaPwadmin().alwEditWoRev == 'T') ||
-						(this.caRecord.caStatus == 'CLS' && this.domain.getCaPwadmin().alwEditWoRevCls == 'T'));
+					let canEditWithoutReverse = this.caRecord.caStatus != 'VD' && ((this.caRecord.caStatus != 'CLS' && this.domain.getCaPwadmin()?.alwEditWoRev == 'T') ||
+						(this.caRecord.caStatus == 'CLS' && this.domain.getCaPwadmin()?.alwEditWoRevCls == 'T'));
 					this.canEditThisStatus = userCanEdit && (this.caRecord.caStatus == "WCA" || canEditWithoutReverse);
 					this.canEditWithoutReverse = canEditWithoutReverse;
 					this.setIsStatusViewOnly(!this.canEditThisStatus);
@@ -555,9 +556,24 @@ export class CaCauseCorrectiveActionComponent extends CorrectiveActionCommonCont
         if (this.caLineItem.detailTaskPlanReq == 'T') {
             this.activateTaskPlanning();
         }
-        this.setEmptyDataSourceIfNullAndDefaultValues( this.generalView, this.subTierSupplierView, this.causeDescriptionView, this.correctiveActionDescView, this.preventiveActionDescView, this.rootCauseView, this.humanFactorView, this.firstPassYieldView, this.permanentView, this.adminDrawerView, this.popupView );
-        this.updateUiElementDataSource();
+        // this.setEmptyDataSourceIfNullAndDefaultValues( this.generalView, this.subTierSupplierView, this.causeDescriptionView, this.correctiveActionDescView, this.preventiveActionDescView, this.rootCauseView, this.humanFactorView, this.firstPassYieldView, this.permanentView, this.adminDrawerView, this.popupView );
+        // this.updateUiElementDataSource();
+        this.assingViewDataSources(this.generalView, this.subTierSupplierView, this.causeDescriptionView, this.correctiveActionDescView, this.preventiveActionDescView, this.rootCauseView, this.humanFactorView, this.firstPassYieldView, this.permanentView, this.adminDrawerView, this.popupView);
 		this.domain.allAttachmentBarSettings = this.getAllAttachmentBarSettings();
+    }
+
+    assingViewDataSources(generalView, subTierSupplierView, causeDescriptionView, correctiveActionDescView, preventiveActionDescView, rootCauseView, humanFactorView, firstPassYieldView, permanentView, adminDrawerView, popupView) {
+        this.assignUILayoutDataSources(generalView);
+        this.assignUILayoutDataSources(subTierSupplierView);
+        this.assignUILayoutDataSources(causeDescriptionView);
+        this.assignUILayoutDataSources(correctiveActionDescView);
+        this.assignUILayoutDataSources(preventiveActionDescView);
+        this.assignUILayoutDataSources(rootCauseView);
+        this.assignUILayoutDataSources(humanFactorView);
+        this.assignUILayoutDataSources(firstPassYieldView);
+        this.assignUILayoutDataSources(permanentView);
+        this.assignUILayoutDataSources(adminDrawerView);
+        this.assignUILayoutDataSources(popupView);
     }
 
 	updateUiElementDataSource(): void {
@@ -580,7 +596,7 @@ export class CaCauseCorrectiveActionComponent extends CorrectiveActionCommonCont
 	/**Assign typeCodeChange event so the when user click on validation icons, we can update the caType in domain. Somehow two way binding doesn't work*/
 	assignTypeCodeChangeEvent(): void {
 		let combinedArrayOfAllSection = [this.generalView, this.subTierSupplierView, this.causeDescriptionView, this.correctiveActionDescView, this.preventiveActionDescView, this.rootCauseView, this.humanFactorView, this.firstPassYieldView, this.permanentView, this.adminDrawerView, this.popupView];
-		uiLayoutUtils.assignTypeCodeChangeEvent(combinedArrayOfAllSection, this.updateCaType);
+		uiLayoutUtils.assignTypeCodeChangeEvent(combinedArrayOfAllSection, this.updateCaType.bind(this));
 	}
 
 	applyMenuItemAccess() {
@@ -607,7 +623,7 @@ export class CaCauseCorrectiveActionComponent extends CorrectiveActionCommonCont
 			this.caType.typeStyle === 'T' ? this.lookUpUIElementById.get("correctiveActionDescription").displayLabelID = "D5_CORRECTIVE_ACTION_DESCRIPTION" : this.lookUpUIElementById.get("correctiveActionDescription").displayLabelID = "CORRECTIVE_ACTION_DESCRIPTION";
 			this.caType.typeStyle === 'T' ? this.lookUpUIElementById.get("preventiveActionDescription").displayLabelID = "D7_PREVENTIVE_ACTION_DESCRIPTION" : this.lookUpUIElementById.get("preventiveActionDescription").displayLabelID = "PREVENTIVE_ACTION_DESCRIPTION";
 
-			this.setElementState("detailTaskPlanReq", (this.caPwadmin.allowEditTaskPlanReq == 'T' && this.caType.allowTypeEditTaskPlanReq == 'T') ? 'F' : 'T', this.caType.disableTaskPlan == "T" ? "D" : "O", "F");
+			this.setElementState("detailTaskPlanReq", (this.caPwadmin?.allowEditTaskPlanReq == 'T' && this.caType?.allowTypeEditTaskPlanReq == 'T') ? 'F' : 'T', this.caType?.disableTaskPlan == "T" ? "D" : "O", "F");
 			this.setElementState("causeCode", "F", "O", this.caType.fillCcWca == "T" ? "T" : "F", this.caType.editCauseOnCauseTab);
 			this.setElementState("correctCode", this.caLineItem.detailTaskPlanReq, "O", this.caType.fillCaWca == "T" ? "T" : "F", this.caType.editCaOnCauseTab);
 			this.setElementState("subtierSupplier", "F", this.caType.subtierSupplierValidate, "F");
@@ -617,9 +633,9 @@ export class CaCauseCorrectiveActionComponent extends CorrectiveActionCommonCont
 			this.setElementState("causeDescription", "F", "O", this.caType.mustEnterCauseDesc == "P" ? "T" : "F", this.caType.editCauseDescOnCauseTab);
 			this.setElementState("correctiveActionDescription", "F", "O", this.caType.mustEnterCaDesc == "P" ? "T" : "F", this.caType.editCaDescOnCauseTab);
 			this.setElementState("preventiveActionDescription", "F", "O", this.caType.mustEnterPaDesc == "P" ? "T" : "F", this.caType.editPrevDescOnCauseTab);
-			this.setElementState("firstPassYield", this.caPwadmin.allowFirstPassYield == "F" ? "T" : "F", this.caType.activateFirstPass == "F" ? "D" : "O", "F");
-			this.setElementState("firstPassApprovalDate", this.caPwadmin.allowFirstPassYield == "F" ? "T" : "F", this.caType.activateFirstPass == "F" ? "D" : "O", "F");
-			this.setElementState("actionDueDate", this.domain.getCaPwadmin().allowDateActionEdit == 'T' ? 'F' : 'T', "O", this.caType.caTypeExt.forceActionDueDate);
+			this.setElementState("firstPassYield", this.caPwadmin?.allowFirstPassYield == "F" ? "T" : "F", this.caType?.activateFirstPass == "F" ? "D" : "O", "F");
+			this.setElementState("firstPassApprovalDate", this.caPwadmin?.allowFirstPassYield == "F" ? "T" : "F", this.caType?.activateFirstPass == "F" ? "D" : "O", "F");
+			this.setElementState("actionDueDate", this.domain.getCaPwadmin()?.allowDateActionEdit == 'T' ? 'F' : 'T', "O", this.caType?.caTypeExt?.forceActionDueDate);
 		}
 		if (this.isFromCaUIConfig) {
 			this.lookUpUIElementById.get("rcaDefined").isReadOnly = true;
@@ -1740,7 +1756,7 @@ export class CaCauseCorrectiveActionComponent extends CorrectiveActionCommonCont
 
 	/**When user click on validation icons for NcType setup, it doesn't update the actual value in NcType object. So we have to manualy update the NcType in domain object */
 	updateCaType(): void {
-		if (this.userData.isWebAdmin && this.caTypeDomain && !this.caTypeDomain.isScreenReadOnly) {
+		if (this.caTypeDomain && !this.caTypeDomain.isScreenReadOnly) {
 			this.updateCustomElementsValidations();
 			this.caType.lockHumanFactorCategory = this.lookUpUIElementById.get("humanFactorCategory").isLocked ? "T" : "F";
 			this.caType.validateHumanFactorCategory = this.lookUpUIElementById.get("humanFactorCategory").validationType;
@@ -2085,19 +2101,19 @@ export class CaCauseCorrectiveActionComponent extends CorrectiveActionCommonCont
     }
 
     openTaskPlanning () {
-        // let params = {
-        //     "currentLetter":  this.caLineItem.caLetter,
-        //     "fromState":      this.$state.current.name,
-        //     "screenReadOnly": !this.domain.userHasEditAccess || !this.domain.relatedCaTypeAllowsEdit || this.domain.lockedByOther
-        // };
+        let params = {
+            "currentLetter":  this.caLineItem.caLetter,
+            "fromState":      this.tipSharedService.stateInfoService.getCurrentState(),
+            "screenReadOnly": !this.domain.userHasEditAccess || !this.domain.relatedCaTypeAllowsEdit || this.domain.lockedByOther
+        };
 
-        // if (this.isEditingRecord()) {
-        //     this.saveData().then(() => {
-        //         this.$state.go('app.correctiveaction.cataskplan', params);
-        //     });
-        // } else {
-        //     this.$state.go('app.correctiveaction.cataskplan', params);
-        // }
+        if (this.isEditingRecord()) {
+            this.saveData().then(() => {
+                this.tipSharedService.uiRouter.stateService.go('app.correctiveaction.cataskplan', params);
+            });
+        } else {
+            this.tipSharedService.uiRouter.stateService.go('app.correctiveaction.cataskplan', params);
+        }
     }
 
 

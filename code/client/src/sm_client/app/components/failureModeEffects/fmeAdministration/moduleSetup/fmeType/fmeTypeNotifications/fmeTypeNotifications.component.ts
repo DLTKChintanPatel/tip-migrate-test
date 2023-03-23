@@ -6,7 +6,7 @@ import { Component, OnDestroy, OnInit } from "@angular/core";
 import { FmeTypeCommonController } from './../fmeTypeCommon.controller';
 
 @Component({
-    selector: 'fme-type-notifications-component',
+    selector: 'fme-type-notifications',
     templateUrl: './fmeTypeNotifications.html' 
 })
 export class FmeTypeNotificationsComponent extends FmeTypeCommonController implements OnInit, OnDestroy {

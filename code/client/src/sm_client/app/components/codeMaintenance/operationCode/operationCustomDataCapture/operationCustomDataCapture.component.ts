@@ -8,8 +8,8 @@ import DataService from '../../../../common/dataservice/dataService';
 
 import {UIRouter} from '@uirouter/angular';
 import BaseComponentController from '../../../baseComponent.controller';
-import { openOperationUpdateForm } from '../../../common/operationUpdateForm/operationUpdateForm.controller';
-import { uiLayoutUtils } from 'src/sm_client/app/utils/uiLayoutUtils';
+
+
 import { OperationCustomDataCaptureService } from './operationCustomDataCapture.service';
 import { OperationCodeDomain } from '../operationCode.domain';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
@@ -32,6 +32,10 @@ import { CustomElementDTO } from '../../../../common/dataservice/dto/customEleme
 import { DataSegmentFindFormComponent } from '../../../common/findFormAngular/dataSegmentFindForm/dataSegmentFindForm.component';
 import { TipUiSortableOptions } from '../../../tipBasicComponents/tip-ui-sortable/tip-ui-sortable.component';
 import { TipQaUiElement } from '../../../tipBasicComponents/tip-qa-ui/tip-qa-ui.types';
+import { TipOperationUpdateFormComponent } from '../../../common/tipOperationUpdateForm/tipOperationUpdateForm.component';
+import { firstValueFrom } from '../../../../utils/observableUtils';
+import { dateToFrmtDateDetailedWithoutAmPm } from '../../../../utils/dateUtils';
+import { uiLayoutUtils } from '../../../../utils/uiLayoutUtils';
 
 
 @Component({
@@ -59,11 +63,10 @@ export class OperationCustomDataCaptureComponent extends OperationCodeCommonCont
     recordAssetGroupsGridConfig: any;
     operationRecord: any;
     isDataModified: boolean;
-    customDataCaptureView: any[];
+    customDataCaptureView: TipQaUiElement[];
     messageDialogBoxService : MessageDialogBoxService;
     segmentRecord: any;
     enableCustomDataCaptureOriginal: boolean;
-    dateToFrmtDateDetailedWithoutAmPm: any;
     requiredToolsList: any;
     originalOperationRecord: any;
     isNew: boolean;
@@ -114,6 +117,7 @@ export class OperationCustomDataCaptureComponent extends OperationCodeCommonCont
     angularDataService : AngularDataService;
     @ViewChild('pieceLevelDataCaptureGrid') pieceLevelDataCaptureGrid: GridComponent;
     @ViewChild(DataSegmentFindFormComponent) dataSegmentFindForm: DataSegmentFindFormComponent;
+    @ViewChild(TipOperationUpdateFormComponent) tipOperationUpdateForm: TipOperationUpdateFormComponent;
     receiving: boolean;
     updating: boolean;
    // @ViewChild('testGrid') customDataCalcDataGrid: GridComponent;
@@ -302,7 +306,7 @@ export class OperationCustomDataCaptureComponent extends OperationCodeCommonCont
 
                             if ( data.customRecordDetail ) {
                                 this.enableCustomDataCaptureOriginal = data.customRecordDetail.enableCustomDataCapture === 'T' ? true : false;
-                                this.dateModified = data.customRecordDetail.dateModified ? this.dateToFrmtDateDetailedWithoutAmPm(data.customRecordDetail.dateModified) : null;
+                                this.dateModified = data.customRecordDetail.dateModified ? dateToFrmtDateDetailedWithoutAmPm(data.customRecordDetail.dateModified) : null;
                                 this.whoModified = data.customRecordDetail.whoModified;
                                 this.customRecordRev = data.customRecordDetail.revision;
                             }
@@ -381,7 +385,7 @@ export class OperationCustomDataCaptureComponent extends OperationCodeCommonCont
                     } else {
                         this.operationRecord = data.operationRecord;
                         this.operationRecord.allowEditPieceLevelData = data.operationRecord.allowEditPieceLevelData == 'T' ? true : false;
-                        this.dateModified = this.operationRecord.dateModified ? this.dateToFrmtDateDetailedWithoutAmPm(this.operationRecord.dateModified) : null;
+                        this.dateModified = this.operationRecord.dateModified ? dateToFrmtDateDetailedWithoutAmPm(this.operationRecord.dateModified) : null;
                         this.requiredToolsList = data.requiredToolsList;
                         this.domain.currentSelectedOperationRecord = this.operationRecord;
                         this.originalOperationRecord = lodash.cloneDeep(this.operationRecord);
@@ -432,7 +436,8 @@ export class OperationCustomDataCaptureComponent extends OperationCodeCommonCont
                 "isFromMfgPlan":   this.isFromMfgPlan,
                 "operationRecord": operationRecord
             };
-            openOperationUpdateForm(this, formParams);
+            this.tipOperationUpdateForm.openOperationUpdateForm(formParams);
+            //openOperationUpdateForm(this, formParams);
         }
     }
 
@@ -497,6 +502,7 @@ export class OperationCustomDataCaptureComponent extends OperationCodeCommonCont
                         });
 
                         this.customDataCaptureView = data.elements;
+                       
                         for (let i = 0; i < this.customDataCaptureView.length; i++) {
                             if (this.customDataCaptureView[i].elementType == "recordAsset") {
                                 this.processRecordAssetGroupInfo(this.customDataCaptureView[i]);
@@ -613,6 +619,7 @@ export class OperationCustomDataCaptureComponent extends OperationCodeCommonCont
     }
 
     prepareElementToDisplay( elementToView ) {
+        
         elementToView.id = elementToView.elementId;
         elementToView.isRequired = elementToView.isRequired === "T" ? true : false;
         elementToView.mruCapable = elementToView.mruCapable === "T" ? true : false;
@@ -620,6 +627,13 @@ export class OperationCustomDataCaptureComponent extends OperationCodeCommonCont
         elementToView.isVisible = elementToView.dataCaptureLevel == "O" ? true : false; //Hide piece level elements from screen. we need to display it in grid instead
         elementToView.canDelete = false;
         elementToView.isDataModified = false;
+        elementToView.drawRedBorder = false;
+        if (!elementToView.dataSource) {
+            elementToView.dataSource = {};
+        }
+        if (elementToView.defaultValue && elementToView.bindValue && elementToView.dataSource) {
+            elementToView.dataSource[elementToView.bindValue] = elementToView.defaultValue;
+        }
         if (elementToView.elementType === 'timeControlled') {
             elementToView.width = "col-xs-12 col-sm-8 col-md-8"; //default is 'col-xs-12 col-sm-6 col-md-4'
         } else if (elementToView.elementType === 'timeLapseEvent') {
@@ -985,14 +999,7 @@ export class OperationCustomDataCaptureComponent extends OperationCodeCommonCont
                         }
                         this.loadUILayoutOerationCustomDataCapture();
                         this.loadPieceLevelDataCaptureGrid();
-                        // let updatedColumns = this.generateColumnsFromElements();
-                        // let dataGrid = getGridInstance(this.pieceLevelDataCaptureGridContainer);
-                        // if (!dataGrid) {
-                        //     // TODO
-                        //     this.loadPieceLevelDataCaptureGrid();
-                        //     dataGrid = getGridInstance(this.pieceLevelDataCaptureGridContainer);
-                        // }
-                        // dataGrid.option("columns", updatedColumns);
+                       
                         this.dataModified();
                     }
                 }
@@ -1215,6 +1222,7 @@ export class OperationCustomDataCaptureComponent extends OperationCodeCommonCont
                     let allDefaultElements = uiLayoutUtils.createAndLoadLookUpMap( [ this.customDataCaptureView ] );
                     if ( uiLayoutObj.customDataCaptureView ) {
                         this.customDataCaptureView = uiLayoutUtils.mergeUiLayout( uiLayoutObj.customDataCaptureView, this.customDataCaptureView, allSavedElements, allDefaultElements );
+                        uiLayoutUtils.setEmptyDataSourceIfNullAndDefaultValues(this.customDataCaptureView);
                     }
                 }
             }
@@ -1427,19 +1435,16 @@ export class OperationCustomDataCaptureComponent extends OperationCodeCommonCont
             "timeLapseEventData": operationTimeLapseDataList
         };
 
-        return new Promise( resolve =>{ this.angularDataService.saveOperationTimeLapseData(params).pipe( map(response => response.body)).subscribe(data => {
+        return firstValueFrom(this.angularDataService.saveOperationTimeLapseData(params).pipe( map(response => response.body))).then(data => {
             $log.info('routingList: ', data);
             if (data.message) {
                 this.warningMessage = this.getVariMessage(data.message);
                 showModal("#generalRoutingOpWarningModal");
                // angular.element('#generalRoutingOpWarningModal').modal('show');
-               resolve(false);
             } else {
-                resolve(true);
                 return data;
             }
         });
-    });
 }
 
     getDataSegments() {
@@ -1447,21 +1452,21 @@ export class OperationCustomDataCaptureComponent extends OperationCodeCommonCont
             "businessUnit": this.userData.businessUnit,
         };
 
-        return new Promise(resolve => {  this.angularDataService.findCustomElement(params).subscribe(data =>{
-            let dataSegmentListGridData = [];
+        return firstValueFrom(this.angularDataService.findCustomElement(params)).then(data =>{
+            let dataSegmentListGridData:CustomElementDTO[] = [];
             if (data.message) {
                 this.warningMessage = data.message;
                 showModal("#warningMess");
-                resolve(false);
+               
                // angular.element('#warningMess').modal('show');
             } else {
                 dataSegmentListGridData = data.customElements;
-                resolve(true);
+                
             }
             return dataSegmentListGridData;
         });
-    });
-}
+    }
+
 
     getOperationCodes() {
         let params: any = {
@@ -1477,16 +1482,14 @@ export class OperationCustomDataCaptureComponent extends OperationCodeCommonCont
             params.planRevision = this.mdManufacturingPlanDomain.currentSelectedRecord.planRevision;
         }
 
-        return new Promise(resolve => {  this.angularDataService.getRoutingOpCodes(params).pipe( map(response => response.body ) ).subscribe(data => {
+        return firstValueFrom(this.angularDataService.getRoutingOpCodes(params).pipe( map(response => response.body ) )).then(data => {
             $log.info('routingList: ', data);
             let temp : GOperation[] = [];
             if (data.message) {
                 this.warningMessage = this.getVariMessage(data.message);
                 showModal("#generalRoutingOpWarningModal");
-                resolve(false);
                // angular.element('#generalRoutingOpWarningModal').modal('show');
             } else {
-                resolve(true);
                 temp = data.operationList.map(item => {
                     item.operationCodeCollectionPk = item.goperationPk;
                     delete item.goperationPk;
@@ -1496,7 +1499,6 @@ export class OperationCustomDataCaptureComponent extends OperationCodeCommonCont
             }
             return temp;
         });
-    });
 }
 
     getOperationTimeLapseData(gOperationPk, gUiElementPk) {
@@ -1512,18 +1514,15 @@ export class OperationCustomDataCaptureComponent extends OperationCodeCommonCont
             params.planRevision = this.mdManufacturingPlanDomain.currentSelectedRecord.planRevision;
         }
 
-        return new Promise( resolve =>{ this.operationCustomDataCaptureService.getOperationTimeLapseData(params).subscribe(data => {
+        return firstValueFrom(this.operationCustomDataCaptureService.getOperationTimeLapseData(params)).then(data => {
             if (data.message) {
                 this.warningMessage = this.getVariMessage(data.message);
                 showModal("#generalRoutingOpWarningModal");
-                resolve(false);
                 //angular.element('#generalRoutingOpWarningModal').modal('show');
             } else {
-                resolve(true);
                 return data.timeLapseEventData;
             }
         });
-    });
 }
 
     initializeCustomVariable() {

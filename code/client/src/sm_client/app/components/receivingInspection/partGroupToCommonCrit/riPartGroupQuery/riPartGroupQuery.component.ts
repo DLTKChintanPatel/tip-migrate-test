@@ -1,17 +1,13 @@
 // LINT_TAG D521509A705AB4A988B0F5A9D888853C4488C0F8AF807507EDFC6EE88B57FCAB
 'use strict';
 import {RiPartGroupQueryService} from "./riPartGroupQuery.service";
-import MessageDialogBoxService from "../../../messageDialogBox/messageDialogBox.service";
-import {UIRouter} from "@uirouter/angular";
 import DataService from "../../../../common/dataservice/dataService";
 import BaseComponentController from "../../../baseComponent.controller";
-import {AfterViewInit, Component, Inject, OnDestroy, OnInit, ViewChild} from "@angular/core";
+import { Component, OnDestroy, OnInit } from "@angular/core";
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 
 import { RiPartGroupQueryRequestDTO } from '../../../../common/dataservice/dto/riPartGroupQueryRequestDTO.model';
-import {CODE_MAINTENANCE_TABS, MESSAGE_DIALOG_BOX} from "../../../common/enums-angular";
-import {GenericCodeMaintenanceQueryComponent} from "../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQuery.component";
-import {StateParams} from "@uirouter/core";
+import { MESSAGE_DIALOG_BOX} from "../../../common/enums-angular";
 import {PartGroupToCommonRelationDomain} from "../riPartGroupToCommonRelation.domain";
 @Component({
     selector: 'ri-part-group-query',

@@ -6,4 +6,16 @@ export interface FmePwadmin extends DomainBase {
     modSpecificMotd?: string;
     allowDocumentCreation?: string;
     allowCaDocumentCreation?: string;
+    alwApprGroupAdd?: string;
+    apprOverride?: string;
+    alwReassign?: string;
+    alwRvrsRvsOther?: string;
+    alwRvrsRvsCls?: string;
+    allowProcNew?: string;
+    allowProcWp?: string;
+    allowProcWcl?: string;
+    allowSubscribeOwnLogin?: string;
+    allowSubscribeAllLogin?: string;
+    allowReassignEmailCc?: string;
+    alwOverrideCaReq?: string;
 }
