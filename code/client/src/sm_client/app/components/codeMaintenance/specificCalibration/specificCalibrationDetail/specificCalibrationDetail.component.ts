@@ -6,7 +6,6 @@ import dxDataGrid from 'devextreme/ui/data_grid';
 import dxHtmlEditor from 'devextreme/ui/html_editor';
 import $log from 'hlog';
 import lodash from 'lodash';
-import { Promise } from 'q';
 import { Subscription } from 'rxjs';
 import { AppEvent } from 'src/sm_client/app/appEvent/event.class';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
@@ -19,6 +18,7 @@ import { GtCritRequiredTools } from 'src/sm_client/app/common/dataservice/domain
 import { OpCritRequiredTools } from 'src/sm_client/app/common/dataservice/domain/opCritRequiredTools.model';
 import { DefaultListsForCriteriaRequestDTO } from 'src/sm_client/app/common/dataservice/dto/defaultListsForCriteriaRequestDTO.model';
 import { GtCalCriteriahstRequestDTO } from 'src/sm_client/app/common/dataservice/dto/gtCalCriteriahstRequestDTO.model';
+import { GtCalCriteriahstResponseDTO } from 'src/sm_client/app/common/dataservice/dto/gtCalCriteriahstResponseDTO.model';
 import { GtCriteriaReqToolListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/gtCriteriaReqToolListRequestDTO.model';
 import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
@@ -34,7 +34,7 @@ import { GridComponent, gridDoubleClick } from '../../../tipBasicComponents/grid
 import { TipGridConfig } from '../../../tipBasicComponents/grid/grid.types';
 import { GridHelper } from '../../../tipBasicComponents/grid/gridHelper.util';
 import { TipAttachmentBarComponent, TipAttachmentSettings } from '../../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
-import { GridDataType, ModifiedCritRecordType, SpecificCalibrationDomain, SpecificCalibrationDomainEventType, stringToBoolean } from '../specificCalibration.domain';
+import { GtCalCriteriaExt, GtCalCriteriaSpecificCalibrationRequestDTOExt, SpecificCalibrationDomain, SpecificCalibrationDomainEventType, stringToBoolean } from '../specificCalibration.domain';
 import { SpecificCalibrationService } from '../specificCalibration.service';
 import { SpecificCalibrationCommonController } from '../specificCalibrationCommon.controller';
 import { SpecificCalibrationDetailService } from './specificCalibrationDetail.service';
@@ -47,9 +47,9 @@ import { SpecificCalibrationDetailService } from './specificCalibrationDetail.se
 export class SpecificCalibrationDetailComponent extends SpecificCalibrationCommonController implements OnInit, OnDestroy, AfterViewInit {
     gdtPrimaryList: string[];
     getValue: any;
-    critRecord: ModifiedCritRecordType;
+    critRecord: GtCalCriteriaSpecificCalibrationRequestDTOExt;
     numberRowsPerPiece: boolean;
-    toolNumberBtnDisable: stringToBoolean;
+    toolNumberBtnDisable: stringToBoolean/* Map<string, boolean> */;
     searchOnAssetType: string;
     searchOnAssetNumber: boolean;
     searchOnAssetFamily: boolean;
@@ -80,7 +80,7 @@ export class SpecificCalibrationDetailComponent extends SpecificCalibrationCommo
     isToolNumberDisable: boolean;
     isScreenReadOnly: boolean;
     specificCalibrationHistoryListGridConfig: TipGridConfig<any>;
-    specificCalibrationHistoryList: any[]; // TODO: type check
+    specificCalibrationHistoryList: GtCalCriteriahstResponseDTO[]; // TODO: type check
     classCodeList: GClassCode[];
     historyGridHelper: GridHelper;
     @ViewChild('memoTextContainer') memoTextContainerComponent: DxHtmlEditorComponent;
@@ -133,8 +133,7 @@ export class SpecificCalibrationDetailComponent extends SpecificCalibrationCommo
     }
     ngOnInit(): void {
         super.onInit();
-        this.critRecord = {} /* this.domain.modifiedCritRecord ? lodash.cloneDeep( this.domain.modifiedCritRecord ) : lodash.cloneDeep( this.domain.selectedListRow ) */;
-        //this.critRecord.preloadQtyType=true;
+        this.critRecord = {} 
         this.gdtPrimaryList = [ "", "~", "!", "#", "$", "%", "^", "&", "*", "_", "{", "}", "|", ":", "<", ">", "?", ";", "[", "]", "\\" ];
         let self = this;
         this.getValue = () => {
@@ -143,9 +142,6 @@ export class SpecificCalibrationDetailComponent extends SpecificCalibrationCommo
             else
                 this.numberRowsPerPiece = true;
         };
-        // this.EnableDataCapture = function() {
-        //     alert(this.DataCapture);
-        // };
 
         this.toolNumberBtnDisable = {
             "add":    true,
@@ -188,41 +184,12 @@ export class SpecificCalibrationDetailComponent extends SpecificCalibrationCommo
             self.emptyDescriptionFields();
             self.loadDataOnScreen();
             self.updateSaveDisable();
-        })
+        });
 
-        //this.frequencyTypeList = [ "", "D", "W", "M", "Y" ];
         this.qtyTypeList = [ "", "P", "L" ];
-
         this.domain.createNewDisable = false;
         this.domain.deleteDisable = false;
-
-        // $( '#frequency' ).on( 'input', function () {
-        //     var value = $( this ).val();
-        //     if ( ( value !== '' ) && ( value.indexOf( '.' ) === -1 ) ) {
-        //         $( this ).val( Math.max( Math.min( value, 9999 ), 0 ) );
-        //         self.dataChanged();
-        //     }
-        // } );
-
-        // $( '#quantity' ).on( 'input', function () {
-        //     var value = $( this ).val();
-        //     if ( ( value !== '' ) ) {
-        //         $( this ).val( parseFloat( value ).toFixed( 4 ) );
-        //         self.dataChanged();
-        //     }
-        // } );
-
-        // TODO: type convertion done with 'as' keyword
-        $( '#minimumDecimalPrecision' ).on( 'input', () => {
-            let value = $( this ).val();
-            if ( ( value !== '' ) && ( (value as string).indexOf( '.' ) === -1 ) ) {
-                $( this ).val( Math.max( Math.min( (value as number), 6 ), 1 ) );
-                self.dataChanged();
-            }
-        } );
-
-        // TODO: below properties are only used in html
-        this.isRequired = false;
+        this.isRequired = false; // only used in html
 
         this.updateSaveDisable();
     }
@@ -231,9 +198,8 @@ export class SpecificCalibrationDetailComponent extends SpecificCalibrationCommo
     }
     ngAfterViewInit(): void {
         this.historyGridHelper = new GridHelper(this.tipSharedService.dataService, this.specificCalibrationHistoryListGridContainer, this.specificCalibrationHistoryListGenericName, this.historyGrid.getGridInstance());
-        this.requiredToolsGridConfig = this.requiredToolsListGridConfig(this);
+        this.requiredToolsGridConfig = this.requiredToolsListGridConfig();
         this.initAttachmentBars();
-        // this.loadDataOnScreen();
         this.updateButtons();
 
         this.loadDescriptionListsData().then( ()=>{
@@ -253,7 +219,7 @@ export class SpecificCalibrationDetailComponent extends SpecificCalibrationCommo
         // this.domain.saveDisable = this.domain.saveDataDisable || this.domain.requiredToolChanged;
     }
 
-    getRequiredToolsGridList(critRecord: GridDataType): void {
+    getRequiredToolsGridList(critRecord: GtCalCriteriaExt): void {
         let params: GtCriteriaReqToolListRequestDTO = {
             "critSn":       critRecord.critSn,
             "critCode":     critRecord.critCode,
@@ -271,7 +237,6 @@ export class SpecificCalibrationDetailComponent extends SpecificCalibrationCommo
     }
 
     assetNumberFindFormGridClickOK(response: AssetNumberFindFormResponseType): boolean {
-        // angular.element('#assetNumberQuery').modal("hide");
         hideModal('#assetNumberQuery');
         if (!lodash.isEmpty(response) && lodash.size(response.selectedRows) > 0) {
             if (this.domain.requiredToolsList.filter((data)=> {
@@ -288,7 +253,6 @@ export class SpecificCalibrationDetailComponent extends SpecificCalibrationCommo
     }
 
     assetFamilyFindFormGridClickOK(selectedRows: AssetFamilyFindFormEvent): boolean {
-        // angular.element('#assetFamilyQuery').modal("hide");
         hideModal('#assetFamilyQuery');
         if (selectedRows && selectedRows.length > 0) {
             if (this.domain.requiredToolsList.filter((data)=> {
@@ -307,7 +271,6 @@ export class SpecificCalibrationDetailComponent extends SpecificCalibrationCommo
     openSearchOnTypeFindForm(showOrHide: string): void {
         if (showOrHide == "hideOkay") {
             if (this.searchOnAssetType == "assetNumber") {
-                // angular.element("#assetNumberQuery").modal("show");
                 showModal('#assetNumberQuery');
                 let gtData: any = {
                     "gtype":         this.userData.gtData.gtype,
@@ -316,22 +279,17 @@ export class SpecificCalibrationDetailComponent extends SpecificCalibrationCommo
                     "readOnly":      true,
                     "screenName":    "specificCalibrationDetail"
                 };
-                // openAssetNumberFindForm(this, false, gtData, null);
                 this.assetNumberFindFormComponent.loadComponent().then(component => {
                     component.showFindForm(false, gtData, null);
                 })
             } else {
-                // angular.element("#assetFamilyQuery").modal("show");
                 showModal('#assetFamilyQuery');
-                // openAssetFamilyFindForm(this, false);
                 this.assetFamilyFindFormComponent.loadComponent().then(component => {
                     component.showFindForm(false);
                 })
             }
-            // angular.element('#assetTypeModal').modal('hide');
             hideModal('#assetTypeModal');
         } else {
-            // angular.element('#assetTypeModal').modal(showOrHide); // TODO: what is the replacement for showHide
             showModal('#assetTypeModal');
         }
     }
@@ -346,7 +304,7 @@ export class SpecificCalibrationDetailComponent extends SpecificCalibrationCommo
         }
     }
 
-    requiredToolsListGridConfig(self): TipGridConfig<any> {
+    requiredToolsListGridConfig(): TipGridConfig<any> {
         let gridConfig: TipGridConfig<any> = GridComponent.getGridDefaultConfig(this.requiredToolsGridContainer); //Load default config from Grid Component
         gridConfig.columns = this.specificCalibrationDetailService.getrequiredToolsGridColumns(this.vari[0]);
         let superCustomizeColumns = gridConfig.customizeColumns;
@@ -355,19 +313,6 @@ export class SpecificCalibrationDetailComponent extends SpecificCalibrationCommo
             if (refreshColumnOnly) {
                 return;
             }
-            /* $.each(columns, (index, col) => {
-                if (col.dataField === 'assetName') {
-                    col.editCellTemplate = (container, options) => {
-                        let template: string = `<div class="row"><div class="col-sm-10"><input type="text" class="form-control"`;
-                        template += `class="form-control input-sm" `;
-                        template += `[(ngModel)]="customEditField.assetName" [disabled] = "true"/>`;
-                        template += `</div><div class="col-sm-1 text-center">`;
-                        template += `<i class="fa fa-ellipsis-v text-center cell-findform" (click) = "openSearchOnTypeFindForm('show')">`;
-                        template += `</i></div>`;
-                        container.append(this.$compile(template)(this.scope)); // TODO: migrate later
-                    };
-                }
-            }); */
         };
 
         gridConfig['editing'] = {
@@ -388,7 +333,7 @@ export class SpecificCalibrationDetailComponent extends SpecificCalibrationCommo
                 if (this.critRecord.toolNumbersRequired === 'F') return;
                 if (gridDoubleClick(e)) {
                     this.requiredToolsEdit = true;
-                    self.customEditField.assetName = e.data.assetName;
+                    this.customEditField.assetName = e.data.assetName;
                     e.component.editRow(e.rowIndex);
                     this.toolNumberBtnDisable.add = true;
                     this.toolNumberBtnDisable.delete = true;
@@ -407,7 +352,6 @@ export class SpecificCalibrationDetailComponent extends SpecificCalibrationCommo
             superOnContentReady(e);
         };
         gridConfig.height = 300;
-        // gridConfig.pageSize = 10;
 
         gridConfig['paging'] = {
             'enabled': true, // TODO: check if value is true of false
@@ -427,7 +371,6 @@ export class SpecificCalibrationDetailComponent extends SpecificCalibrationCommo
         let datagrid: dxDataGrid = this.dataGrid.getGridInstance();
         datagrid.addRow();
         this.domain.saveDataDisable = false;
-        // this.dataChanged();
     }
 
     deleteRequiredTool(): void {
@@ -441,7 +384,7 @@ export class SpecificCalibrationDetailComponent extends SpecificCalibrationCommo
 
     saveRequiredToolRecord(): void {
         if (!this.requiredToolsEdit) {
-            let NewRecord: OpCritRequiredTools;
+            let NewRecord: OpCritRequiredTools = {};
             NewRecord.assetName = this.customEditField.assetName;
             NewRecord.assetType = this.assetRecordType;
             NewRecord.saveItem = true;
@@ -593,7 +536,6 @@ export class SpecificCalibrationDetailComponent extends SpecificCalibrationCommo
     manageScreenAccess (): void {
         this.isToolNumberDisable = false;
         this.isScreenReadOnly = false;
-        //this.critRecord.preloadQtyType=true;
         this.domain.saveDataDisable = this.domain.modifiedCritRecord || this.isDataModified ? false : true;
         if ( this.domain.accessType != "E" || ( this.critRecord && this.critRecord.businessUnit != this.userData.businessUnit ) ) {
             this.isScreenReadOnly = true;this.preloadQtyType = true;
@@ -644,25 +586,17 @@ export class SpecificCalibrationDetailComponent extends SpecificCalibrationCommo
         this.classCodeElementArrayList = [];
         this.classCodeList = [];
         this.defectLocationList = [];
-        // this.defectLocationElementArrayList = [];
         this.methodList = [];
-        // this.methodElementArrayList = [];
         this.levelList = [];
-        // this.inspectionLevelList = [];
         let resolveFunc;
         let rejectFunc;
-        let deferred = $.Deferred(); // TODO: how to migrate $q ?!!
-        /* let deferred = Promise<any>((resolve , reject) => {
-            resolveFunc = resolve;
-            rejectFunc = reject;
-        }); */
+        let deferred = $.Deferred();
         let params: DefaultListsForCriteriaRequestDTO = {
             "appliesToModule": "GT"
         };
-        this.specificCalibrationDetailService.getIpCommCritDescriptionListsData(/* params */).subscribe( data =>{
+        this.specificCalibrationDetailService.getIpCommCritDescriptionListsData().subscribe( data =>{
             if ( !lodash.isEmpty(data.message) ) {
                 this.warningMessage = this.getVariMessage(data.message);
-                // angular.element( "#specificCalibrationDetailWarningModal" ).modal( "show" );
                 showModal('#specificCalibrationDetailWarningModal');
                 deferred.reject();
             } else {
@@ -716,13 +650,8 @@ export class SpecificCalibrationDetailComponent extends SpecificCalibrationCommo
         this.dataChanged();
     }
 
-    loadInstructionMemoText (): any { // TODO: what will be return type!! 
-        let resolveFunc;
-        // let deferred = this.$q.defer(); // TODO: how to migrate $q ?!!
-        let deferred = Promise<any>((resolve) => {
-            resolveFunc = resolve;
-        });
-        // crit instruction
+    loadInstructionMemoText (): any {
+        let deferred = $.Deferred();
         let memoTextReqDto = {
             "moduleType":   "GT",
             "rStatus":      "A",
@@ -740,14 +669,14 @@ export class SpecificCalibrationDetailComponent extends SpecificCalibrationCommo
                         this.critRecord.instText = "";
                     }
                     this.dataLoading = false;
-                    /* deferred. */resolveFunc();
+                    deferred.resolve();
                 } );
         } else {
             this.critRecord.instText = "";
-            /* deferred. */resolveFunc();
+            deferred.resolve();
         }
 
-        return deferred;
+        return deferred.promise();
     }
 
     generateElementArrayFromObjects ( objectArrayToBeConverted, resultElementArrayList, fieldName: string ): void {
@@ -761,7 +690,7 @@ export class SpecificCalibrationDetailComponent extends SpecificCalibrationCommo
         }
     }
 
-    getFieldValue ( fieldName, value, indexField, listOfObjects ): any { // TODO: find return type
+    getFieldValue ( fieldName: string, value: any, indexField: string, listOfObjects: any[] ): any {
         let val = null;
         if ( listOfObjects && value ) {
             let row = listOfObjects.find( ( item ) => {
@@ -775,7 +704,7 @@ export class SpecificCalibrationDetailComponent extends SpecificCalibrationCommo
         return val;
     }
 
-    populateDescriptionField ( descToBeSet, descProperty, codePropertyNeedToBeMatched, listOfObjects ): void {
+    populateDescriptionField ( descToBeSet: string, descProperty: string, codePropertyNeedToBeMatched: string, listOfObjects ): void {
         console.log();
         let value = this.getFieldValue( descProperty, this.critRecord[codePropertyNeedToBeMatched], codePropertyNeedToBeMatched, listOfObjects );
         $log.info( "populateDescriptionField: ", value );
@@ -803,10 +732,7 @@ export class SpecificCalibrationDetailComponent extends SpecificCalibrationCommo
 
     updateDomainCritObjectOnTabChange (): void {
         if ( !lodash.isEmpty(this.critRecord) ) {
-            //if ( this.isDataModified && !this.isScreenReadOnly ) {
             if ( this.isDataModified) {
-                // this.assignBooleanFieldToStringProperty();
-                // this.critRecord.dateExpires = this.dateToFrmtDate( this.critRecord.dateExpires );
                 this.domain.modifiedCritRecord = this.critRecord;
                 this.domain.modifiedCritRecord.toolNum = this.domain.toolNum;
                 this.critRecord.requiredToolsList = this.domain.requiredToolsList;
@@ -818,18 +744,6 @@ export class SpecificCalibrationDetailComponent extends SpecificCalibrationCommo
             }
         }
     }
-
-    // assignBooleanFieldToStringProperty(){
-    //     this.critRecord.prvntIfPriorCritIncmp = this.convertBooleanPropertiesToString(this.prvntIfPriorCritIncmp);
-    //     this.critRecord.requireRevision = this.convertBooleanPropertiesToString(this.requireRevision);
-    //     this.critRecord.firstarticle = this.convertBooleanPropertiesToString(this.firstarticle);
-    //     this.critRecord.rework = this.convertBooleanPropertiesToString(this.rework);
-    //     this.critRecord.engineering = this.convertBooleanPropertiesToString(this.engineering);
-    //     this.critRecord.lotByLot =  this.convertBooleanPropertiesToString(this.lotByLot);
-    //     this.critRecord.measurementReq = this.convertBooleanPropertiesToString(this.measurementReq);
-    //     this.critRecord.allowAttributeSpecs = this.convertBooleanPropertiesToString(this.allowAttributeSpecs);
-    //     this.critRecord.toolNumbersRequired = this.convertBooleanPropertiesToString(this.toolNumbersRequired);
-    // }
 
     convertBooleanPropertiesToString ( property ): string {
         return property == true ? "T" : "F";
@@ -846,7 +760,6 @@ export class SpecificCalibrationDetailComponent extends SpecificCalibrationCommo
     }
 
     dataChanged (): void {
-        //if ( !this.dataLoading && !this.isScreenReadOnly ) {
         if ( !this.dataLoading ) {
             this.isDataModified = true;
             this.domain.saveDataDisable = false;
@@ -901,11 +814,8 @@ export class SpecificCalibrationDetailComponent extends SpecificCalibrationCommo
         this.critRecord.appliesToPmUses = "F";
         this.critRecord.measurementReq = "F";
         this.critRecord.businessUnit = this.userData.businessUnit;
-        //this.critRecord.periodType = "N";
         this.critRecord.accountability = "C";
         this.critRecord.toleranceType = "T";
-        // this.critRecord.dateExpires = null;
-        // this.dateExpires = null;
         this.critRecord.critDate = null;
         this.critDate = null;
         this.dmTemplateAttachmentSettings.attachmentGrp = 0;
@@ -914,7 +824,7 @@ export class SpecificCalibrationDetailComponent extends SpecificCalibrationCommo
         this.isToolNumberDisable = true;
         this.critRecord.instText = "";
         this.emptyDescriptionFields();
-        /* this.enableDisableFrequencyFields(); */ this.measurementReqDisable = true; //TODO: discuss
+        this.measurementReqDisable = true;
         this.defaultPreloadDataCaptureInfo();
         this.handleTolearenceTypeSelection();
         this.enableDisableMeasurmentReq();
@@ -1019,8 +929,8 @@ export class SpecificCalibrationDetailComponent extends SpecificCalibrationCommo
         }
     }
 
-    convertToDecimalPlaces ( fieldValue: any/* TODO: type check */ ): any { // TODO: return type check
-        if ( fieldValue !== null && fieldValue !== undefined && !isNaN(fieldValue) && fieldValue !== '' && this.critRecord.minimumDecimalPrecision != null && this.critRecord.minimumDecimalPrecision > 0 ) {
+    convertToDecimalPlaces ( fieldValue: number ): any {
+        if ( fieldValue !== null && fieldValue !== undefined && !isNaN(fieldValue) && fieldValue.toString() !== '' && this.critRecord.minimumDecimalPrecision != null && this.critRecord.minimumDecimalPrecision > 0 ) {
             return parseFloat( fieldValue.toString() ).toFixed( this.critRecord.minimumDecimalPrecision );
         }
         return fieldValue;
@@ -1035,13 +945,11 @@ export class SpecificCalibrationDetailComponent extends SpecificCalibrationCommo
             this.specificCalibrationDetailService.getSpecificCalibrationHist( params ).subscribe( data =>{
                 if ( !lodash.isEmpty(data.message) ) {
                     this.warningMessage = data.message;
-                    // angular.element( "#specificCalibrationDetailWarningModal" ).modal( "show" );
                     showModal('#specificCalibrationDetailWarningModal');
                 } else {
-                    // angular.element( "#specificCalibrationAuditTrailModal" ).modal( "show" );
                     showModal('#specificCalibrationAuditTrailModal');
                     this.auditMemoText = "";
-                    this.specificCalibrationHistoryListGridConfig = this.listGetGridConfig( this );
+                    this.specificCalibrationHistoryListGridConfig = this.listGetGridConfig();
                     this.specificCalibrationHistoryList = [];
                     if ( data.gtCalCriteriahst ) {
                         this.specificCalibrationHistoryList = data.gtCalCriteriahst;
@@ -1051,7 +959,7 @@ export class SpecificCalibrationDetailComponent extends SpecificCalibrationCommo
         }
     }
 
-    listGetGridConfig ( self ): TipGridConfig<any> {
+    listGetGridConfig (): TipGridConfig<any> {
         let gridConfig: TipGridConfig<any> = GridComponent.getGridDefaultConfig(this.specificCalibrationHistoryListGridContainer); //Load default config from Grid Component
         gridConfig.columns = this.specificCalibrationDetailService.getListGridColumns( this.vari[0] );
         gridConfig.columnAutoWidth = true;
@@ -1066,40 +974,38 @@ export class SpecificCalibrationDetailComponent extends SpecificCalibrationCommo
             "mode": "virtual"
         };
         gridConfig.height = 300;
-        // gridConfig.pageSize = 10;
         gridConfig['paging'] = {
             'enabled': true,
             'pageSize': 10,
         }
-        gridConfig['bindingOptions'] = {
+        /* gridConfig['bindingOptions'] = {
             'dataSource':            'results',
             'editing.allowUpdating': false,
             'editing.allowDeleting': false,
             'editing.allowAdding':   false,
-        };
+        }; */
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = ( e ) => {
             $log.info( 'onContentReady', e );
             superOnContentReady( e );
             let dataGrid: dxDataGrid = this.historyGrid.getGridInstance();
             let keys = dataGrid.getSelectedRowKeys();
-            if ( keys.length == 0 && lodash.size(self.specificCalibrationHistoryList) > 0 ) {
+            if ( keys.length == 0 && lodash.size(this.specificCalibrationHistoryList) > 0 ) {
                 e.component.selectRowsByIndexes( [0] );
                 let rowData = e.component.getSelectedRowsData()[0];
                 if (rowData) {
-                    self.loadAuditInstructionMemoText(rowData);
+                    this.loadAuditInstructionMemoText(rowData);
                 }
             } else {
-                self.loadAuditInstructionMemoText(keys[0]);
+                this.loadAuditInstructionMemoText(keys[0]);
             }
         };
         gridConfig.onSelectionChanged = ( e ) => {
             $log.info( 'onSelectionChanged', e );
-            // self.domain.clear();
         };
         gridConfig.onRowClick = ( e ) => {
             if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
-                self.loadAuditInstructionMemoText(e.data);
+                this.loadAuditInstructionMemoText(e.data);
             }
         };
         gridConfig.onRowRemoved = ( e ) => {
@@ -1108,7 +1014,7 @@ export class SpecificCalibrationDetailComponent extends SpecificCalibrationCommo
         gridConfig.onInitNewRow = ( e ) => {
             $log.info( 'onInitNewRow', e );
         };
-        gridConfig.stateStoring = this.historyGridHelper.initGridStateStoring( self.domain.getHistoryGridState() );
+        gridConfig.stateStoring = this.historyGridHelper.initGridStateStoring( this.domain.getHistoryGridState() );
         gridConfig.toolbar = this.historyGridHelper.getToolBarConfig(gridConfig.columns);
         return gridConfig;
     }
@@ -1159,7 +1065,6 @@ export class SpecificCalibrationDetailComponent extends SpecificCalibrationCommo
                 $log.info( "goingtostate=", transitionInfo.goingToState );
                 if ((this.isDataModified || this.domain.requiredToolChanged) && transitionInfo.goingToState != transitionInfo.leavingState) {
                     this.warningMessage = this.getVariMessage('SAVE_DATA_WARNING');
-                    // angular.element( '#specificCalibrationDetailWarningModal' ).modal( 'show' );
                     showModal('#specificCalibrationDetailWarningModal');
                     doLogout = false;
                 } else {
@@ -1193,7 +1098,6 @@ export class SpecificCalibrationDetailComponent extends SpecificCalibrationCommo
     }
 
     openPartNumberFindForm(): void {
-        // openPartNumberFindForm(this);
         this.partNumberFindFormComponent.loadComponent().then(component => {
             component.showFindForm(false);
         })
@@ -1206,12 +1110,11 @@ export class SpecificCalibrationDetailComponent extends SpecificCalibrationCommo
         }
     }
 
-    setEditorConfig() {
+    setEditorConfig(): void {
         let self = this;
         let editorConfig = getDefaultHtmlEditorConfig();
         editorConfig.height = 250;
         editorConfig.width = '100%';
-        // editorConfig.readOnly = 'vm.zoomElement.isReadOnly';
         editorConfig.onContentReady = (e) => {
             let instance: dxHtmlEditor = e.component;
             self.htmlEditor = instance;
@@ -1231,7 +1134,7 @@ export class SpecificCalibrationDetailComponent extends SpecificCalibrationCommo
         setHtmlConfigToComponent(this.instructionsMemoContainerComponent, editorConfig);
     }
 
-    changeExpand() {
+    changeExpand(): void {
         this.expanded = this.expanded ? false : true;
         if (this.expanded) {
             this.htmlEditor.option('height', '1000px');
@@ -1243,5 +1146,12 @@ export class SpecificCalibrationDetailComponent extends SpecificCalibrationCommo
     enableDisableMeasurmentReq(): void {
         this.measurementReqDisable = this.critRecord.measurementType == 'A';
         this.dataChanged();
+    }
+
+    minimumDecimalPrecisionValueChanged(value: number) {
+        if ( ( value.toString() !== '' ) && ( (value.toString()).indexOf( '.' ) === -1 ) ) {
+            $( this ).val( Math.max( Math.min( value, 6 ), 1 ) );
+            this.dataChanged();
+        }
     }
 }

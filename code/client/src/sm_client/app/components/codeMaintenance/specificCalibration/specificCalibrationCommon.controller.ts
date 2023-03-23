@@ -1,8 +1,7 @@
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import BaseComponentController from "../../baseComponent.controller";
-import { MessageDialogBoxAngular } from "../../messageDialogBoxAngular/messageDialogBoxAngular.component";
 import { MessageDialogBoxAngularService } from "../../messageDialogBoxAngular/messageDialogBoxAngular.service";
-import { GridDataType, SpecificCalibrationDomain } from "./specificCalibration.domain";
+import { GtCalCriteriaExt, SpecificCalibrationDomain } from "./specificCalibration.domain";
 import { SpecificCalibrationService } from "./specificCalibration.service";
 
 export class SpecificCalibrationCommonController extends BaseComponentController {
@@ -23,7 +22,7 @@ export class SpecificCalibrationCommonController extends BaseComponentController
         $( '#cancelRecordChangesButton' ).prop( 'disabled', this.domain.saveDataDisable );
     }
 
-    updateHeaderInfo ( critRecord?: GridDataType ): void {
+    updateHeaderInfo ( critRecord?: GtCalCriteriaExt ): void {
         this.domain.headerData.critCode = critRecord ? critRecord.critCode : "";
         this.domain.headerData.critStatus = critRecord ? critRecord.critStatus : "";
         this.domain.headerData.businessUnit = critRecord ? critRecord.businessUnit : "";

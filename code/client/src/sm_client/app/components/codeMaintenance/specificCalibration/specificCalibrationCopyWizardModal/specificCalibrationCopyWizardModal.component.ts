@@ -84,8 +84,7 @@ export class SpecificCalibrationCopyWizardModalComponent extends SpecificCalibra
             "result":   "result",
         };
         childScope = this;
-        
-        // TODO: only used in html
+
         this.isCritCreated = false;
         this.visibleTabs = {
             "query":    true,
@@ -113,7 +112,6 @@ export class SpecificCalibrationCopyWizardModalComponent extends SpecificCalibra
             "calStandard":   true,
             "readOnly":      true
         };
-        // openAssetNumberFindForm(this, false, gtData, null);
         this.assetNumberFindFormComponent.loadComponent().then(component => {
             component.showFindForm(false, gtData, null);
         })
@@ -124,7 +122,6 @@ export class SpecificCalibrationCopyWizardModalComponent extends SpecificCalibra
         if (!lodash.isEmpty(assetNumberObj) && lodash.size(assetNumberObj.selectedRows) > 0) {
             this[this.assetNumberFindFormDataField] = assetNumberObj.selectedRows[0].toolNum;
         }
-        // angular.element('#assetNumberQuery').modal('hide');
         hideModal('#assetNumberQuery');
     }
 
@@ -189,9 +186,6 @@ export class SpecificCalibrationCopyWizardModalComponent extends SpecificCalibra
             default:
                 break;
         }
-        // if (screenName == this.screenNames.copyFrom) {
-        //     this.clearSelection();
-        // }
         this.triggerTab(screenName);
     }
 
@@ -283,7 +277,6 @@ export class SpecificCalibrationCopyWizardModalComponent extends SpecificCalibra
     }
 
     hideCopyWizardModal(): void {
-        // angular.element('#gtSpecificCriteriaCopyWizardModal').modal('hide');
         hideModal('#gtSpecificCriteriaCopyWizardModal');
     }
 
@@ -311,12 +304,6 @@ export class SpecificCalibrationCopyWizardModalComponent extends SpecificCalibra
     }
 
     showSaveHistPrompt(): any {
-        /* let resolveFunc;
-        let rejectFunc;
-        let deferred = new Promise<any>((resolve, reject) => {
-            resolveFunc = resolve;
-            rejectFunc = reject;
-        }); */
         let deferred  = $.Deferred();
         this.messageDialogBoxService.show(this.getVariMessage('DO_YOU_WANT_TO_SAVE_THIS_NEW_SET_OF_CRITERIA_RECORDS'), MESSAGE_DIALOG_BOX.YESNO).then(response => {
             if (response == MESSAGE_DIALOG_BOX.YES) {
@@ -362,27 +349,7 @@ export class SpecificCalibrationCopyWizardModalComponent extends SpecificCalibra
         });
     }
 
-    // loadPrevCritGridData() {
-    //     let params = {
-    //         "toolNum": this.newHeaderToolNumber || ''
-    //     }
-    //     this.dataService.getSpecificCalibrationList(params).then(result => result.data).then(data => {
-    //         if(data.message) {
-    //             let message = this.vari[0][data.message] || data.message;
-    //             this.messageDialogBoxService.show(message, MESSAGE_DIALOG_BOX.OK);
-    //         } else {
-    //             this.prevCritListGridData = data.gtCalCriteriaList || [];
-    //         }
-    //     });
-    // }
-
     validateCritsForTool(): any {
-        /* let resolveFunc: any;
-        let rejectFunc: any;
-        let deferred = new Promise<any>((resolve, reject) => {
-            resolveFunc = resolve;
-            rejectFunc = reject;
-        }); */
         let deferred  = $.Deferred();
         let params: CopyGtCalCritsRequestDTO = {
             "toolNum":      this.newHeaderToolNumber || '',
@@ -411,7 +378,7 @@ export class SpecificCalibrationCopyWizardModalComponent extends SpecificCalibra
 
     getSpecCalCopyWizListGridConfig(): TipGridConfig<any> {
         let gridConfig: TipGridConfig<any> = GridComponent.getGridDefaultConfig(this.specCalCopyWizListGridContainer); //Load default config from Grid Component
-        gridConfig.columns = this.getGridColumns( this.vari[0], null/* TODO: not sure if it will be true or false */);
+        gridConfig.columns = this.getGridColumns( this.vari[0], null);
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.export = {
@@ -439,7 +406,6 @@ export class SpecificCalibrationCopyWizardModalComponent extends SpecificCalibra
         };
         gridConfig.onSelectionChanged = ( e ) => {
             $log.info( 'onSelectionChanged', e );
-            // self.domain.clear();
             this.selectedCritFromList = e.selectedRowsData || [];
         };
         gridConfig.stateStoring = this.listGridHelper.initGridStateStoring();
@@ -639,12 +605,6 @@ export class SpecificCalibrationCopyWizardModalComponent extends SpecificCalibra
     }
 
     saveSelectedCritCodes(): any {
-        /* let resolveFunc: any;
-        let rejectFunc: any;
-        let deferred  = new Promise<any>((resolve, reject) => {
-            resolveFunc = resolve;
-            rejectFunc = reject;
-        }); */
         let deferred  = $.Deferred();
         let params: CopyGtCalCritsRequestDTO = {
             "toolNum":      this.newHeaderToolNumber || '',
@@ -675,7 +635,6 @@ export class SpecificCalibrationCopyWizardModalComponent extends SpecificCalibra
 
 export function openSpecificCalibrationCopyWizard(pageScope: any): void {
     parentScope = pageScope;
-    // angular.element('#gtSpecificCriteriaCopyWizardModal').modal('show');
     showModal('#gtSpecificCriteriaCopyWizardModal');
     childScope.initializeScope();
 }

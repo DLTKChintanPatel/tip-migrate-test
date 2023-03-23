@@ -1,4 +1,3 @@
-<!-- <div id="specificCritDetailScreen" class=" white-bk" style="padding:20px"> -->
 <div role="tabpanel" class="tab-pane" id="">
     <div class="white-bk">
         <div class="row margin-btn-rows">
@@ -31,7 +30,7 @@
                     </div>
                     <div class="col-xs-7 col-sm-7 col-lg-7 col-md-7">
                         <input type="text" class="form-control" [(ngModel)]="classificationCodeDesc" readonly name="none" autocomplete="off"
-                        (focus)="helpModalListener(vari[0].CLASSIFICATION_CODE, 'Classification_Code', '297dd83b0414220b88c58379b2b29cb9a4a1482171375906ef412e01fda926c9:3')"/>
+                            (focus)="helpModalListener(vari[0].CLASSIFICATION_CODE, 'Classification_Code', '297dd83b0414220b88c58379b2b29cb9a4a1482171375906ef412e01fda926c9:3')"/>
                     </div>
                 </div>
             </div>
@@ -74,7 +73,7 @@
         <div class="col-sm-6 form-group has-feedback">
             <label>{{vari[0].COMPONENT_PART_NUMBER}}</label>
             <input type="text" class="form-control  has-feedback" [(ngModel)]="critRecord.componentPartNumber" [disabled]="isScreenReadOnly" (change)="dataChanged()"
-            name="none" autocomplete="off" (focus)="helpModalListener(vari[0].COMPONENT_PART_NUMBER, 'Component', '297dd83b0414220b88c58379b2b29cb9a4a1482171375906ef412e01fda926c9:8')" >
+                name="none" autocomplete="off" (focus)="helpModalListener(vari[0].COMPONENT_PART_NUMBER, 'Component', '297dd83b0414220b88c58379b2b29cb9a4a1482171375906ef412e01fda926c9:8')" >
             <span (click)="openPartNumberFindForm()" *ngIf="!isScreenReadOnly" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);" class="form-control-feedback">
                 <i class="fa fa-ellipsis-v"></i>
             </span>
@@ -194,7 +193,6 @@
                 </div>
             </div>
         </div>
-
         <div class="row margin-btn-rows">
             <div class="col-sm-12">
                 <div class="row margin-btn-rows">
@@ -237,9 +235,6 @@
                 <div class="row margin-btn-rows">
                     <div class="col-sm-6" style="height:58px;">
                         <label>{{ vari[0].VISIBLE_ATTACHMENT }}</label>
-                        <!-- <attachmentbar id="visibleAttachmentToolbar" class="dropdown" settings="visibleAttachmentSettings"
-                            save-parent="visibleAttachmentSaveEvent(attachmentGrp)" [disabled]="AttributeReadOnly"
-                            (focus)="helpModalListener(vari[0].VISIBLE_ATTACHMENT, 'Visible_Attachment', '297dd83b0414220b88c58379b2b29cb9a4a1482171375906ef412e01fda926c9:23')" ></attachmentbar> -->
                         <tip-attachment-bar #visibleAttachmentToolbar
                             class="dropdown"
                             [vari]="vari"
@@ -254,14 +249,14 @@
                 <div class="row margin-btn-rows">
                     <div class="col-sm-6">
                         <label attr.title="{{vari[0].ATTRIBUTE }}" class="fixed-length">
-                            <input type="radio" (change)="enableDisableMeasurmentReq()" [disabled]="isScreenReadOnly"
+                            <input type="radio" name="dataCapture" (change)="enableDisableMeasurmentReq()" [disabled]="isScreenReadOnly"
                                 [(ngModel)]="critRecord.measurementType" [value]="'A'" (focus)="helpModalListener(vari[0].ATTRIBUTE, 'Attribute_Variable', '297dd83b0414220b88c58379b2b29cb9a4a1482171375906ef412e01fda926c9:24')" >
                             {{vari[0].ATTRIBUTE}}
                         </label>
                     </div>
                     <div class="col-sm-6">
                         <label attr.title="{{vari[0].VARIABLE }}" class="fixed-length">
-                            <input type="radio" (change)="enableDisableMeasurmentReq()" [disabled]="isScreenReadOnly"
+                            <input type="radio" name="dataCapture" (change)="enableDisableMeasurmentReq()" [disabled]="isScreenReadOnly"
                                 [(ngModel)]="critRecord.measurementType" [value]="'V'" (focus)="helpModalListener(vari[0].VARIABLE, 'Attribute_Variable', '297dd83b0414220b88c58379b2b29cb9a4a1482171375906ef412e01fda926c9:25')" >
                             {{vari[0].VARIABLE}}
                         </label>
@@ -277,7 +272,7 @@
                     <div class="row margin-btn-rows">
                         <div class="col-md-6 col-sm-6 col-xs-12">
                             <label attr.title="{{vari[0].ONE_ROW_PER_CRITERIA }}" class="fixed-length">
-                                <input type="radio" (change)="preloadChanged()" [disabled]="isScreenReadOnly"
+                                <input type="radio" name="preloadDataCaptureGrid" (change)="preloadChanged()" [disabled]="isScreenReadOnly"
                                     [(ngModel)]="critRecord.preloadQtyType" [value]="1" (click)="getValue()"
                                     (focus)="helpModalListener(vari[0].ONE_ROW_PER_CRITERIA, 'Preload_Data_Capture_Grid', '297dd83b0414220b88c58379b2b29cb9a4a1482171375906ef412e01fda926c9:27')" >
                                 {{vari[0].ONE_ROW_PER_CRITERIA}}
@@ -287,7 +282,7 @@
                     <div class="row margin-btn-rows">
                         <div class="col-md-6 col-sm-6 col-xs-12">
                             <label attr.title="{{vari[0].SPECIFIC_NUMBER_OF_ROWS_PER_PIECE }}" class="fixed-length">
-                                <input type="radio" (change)="preloadChanged()" [disabled]="isScreenReadOnly"
+                                <input type="radio" name="preloadDataCaptureGrid" (change)="preloadChanged()" [disabled]="isScreenReadOnly"
                                     [(ngModel)]="critRecord.preloadQtyType" [value]="'S'" (click)="getValue()"
                                     (focus)="helpModalListener(vari[0].SPECIFIC_NUMBER_OF_ROWS_PER_PIECE, 'Preload_Data_Capture_Grid', '297dd83b0414220b88c58379b2b29cb9a4a1482171375906ef412e01fda926c9:29')" >
                                 {{vari[0].SPECIFIC_NUMBER_OF_ROWS_PER_PIECE}}
@@ -311,14 +306,14 @@
                         </div>
                         <div class="col-md-3 col-sm-3 col-xs-6">
                             <label attr.title="{{vari[0].BI_LATETERAL }}">
-                                <input type="radio" (change)="handleTolearenceTypeSelection()" [disabled]="toleranceControlDisable || isScreenReadOnly"
+                                <input type="radio" name="toleranceControl" (change)="handleTolearenceTypeSelection()" [disabled]="toleranceControlDisable || isScreenReadOnly"
                                     [(ngModel)]="critRecord.toleranceType" [value]="'B'" (focus)="helpModalListener(vari[0].BI_LATETERAL, 'Tolerance_Control_GB', '297dd83b0414220b88c58379b2b29cb9a4a1482171375906ef412e01fda926c9:32')" >
                                     {{ vari[0].BI_LATETERAL }}
                             </label>
                         </div>
                         <div class="col-md-3 col-sm-3 col-xs-6">
                             <label attr.title="{{vari[0].UNILATERAL }}">
-                                <input type="radio" (change)="handleTolearenceTypeSelection()" [disabled]="toleranceControlDisable || isScreenReadOnly"
+                                <input type="radio" name="toleranceControl" (change)="handleTolearenceTypeSelection()" [disabled]="toleranceControlDisable || isScreenReadOnly"
                                     [(ngModel)]="critRecord.toleranceType" [value]="'U'" (focus)="helpModalListener(vari[0].UNILATERAL, 'Tolerance_Control_GB', '297dd83b0414220b88c58379b2b29cb9a4a1482171375906ef412e01fda926c9:33')" >
                                     {{ vari[0].UNILATERAL }}
                             </label>
@@ -326,7 +321,7 @@
                         </div>
                         <div class="col-md-3 col-sm-3 col-xs-6">
                             <label attr.title="{{vari[0].UNILATERAL_MAX_ONLY }}">
-                                <input type="radio" (change)="handleTolearenceTypeSelection()" [disabled]="toleranceControlDisable || isScreenReadOnly"
+                                <input type="radio" name="toleranceControl" (change)="handleTolearenceTypeSelection()" [disabled]="toleranceControlDisable || isScreenReadOnly"
                                     [(ngModel)]="critRecord.toleranceType" [value]="'X'" (focus)="helpModalListener(vari[0].UNILATERAL_MAX_ONLY, 'Tolerance_Control_GB', '297dd83b0414220b88c58379b2b29cb9a4a1482171375906ef412e01fda926c9:34')" >
                                     {{ vari[0].UNILATERAL_MAX_ONLY
                                 }}
@@ -336,7 +331,7 @@
                     <div class="row margin-btn-rows">
                         <div class="col-md-3 col-sm-3 col-xs-6">
                             <label attr.title="{{vari[0].UNILATERAL_MIN_ONLY }}">
-                                <input type="radio" (change)="handleTolearenceTypeSelection()" [disabled]="toleranceControlDisable ||isScreenReadOnly"
+                                <input type="radio" name="toleranceControl" (change)="handleTolearenceTypeSelection()" [disabled]="toleranceControlDisable ||isScreenReadOnly"
                                     [(ngModel)]="critRecord.toleranceType" [value]="'N'" (focus)="helpModalListener(vari[0].UNILATERAL_MIN_ONLY, 'Tolerance_Control_GB', '297dd83b0414220b88c58379b2b29cb9a4a1482171375906ef412e01fda926c9:35')" >
                                     {{ vari[0].UNILATERAL_MIN_ONLY
                                 }}
@@ -344,7 +339,7 @@
                         </div>
                         <div class="col-md-3 col-sm-3 col-xs-6">
                             <label attr.title="{{vari[0].UNILATERAL_MIN_MAX }}">
-                                <input type="radio" (change)="handleTolearenceTypeSelection()" [disabled]="toleranceControlDisable || isScreenReadOnly"
+                                <input type="radio" name="toleranceControl" (change)="handleTolearenceTypeSelection()" [disabled]="toleranceControlDisable || isScreenReadOnly"
                                     [(ngModel)]="critRecord.toleranceType" [value]="'M'" (focus)="helpModalListener(vari[0].UNILATERAL_MIN_MAX, 'Tolerance_Control_GB', '297dd83b0414220b88c58379b2b29cb9a4a1482171375906ef412e01fda926c9:36')" >
                                     {{ vari[0].UNILATERAL_MIN_MAX
                                 }}
@@ -352,14 +347,14 @@
                         </div>
                         <div class="col-md-3 col-sm-3 col-xs-6">
                             <label attr.title="{{vari[0].TARGET_ONLY }}">
-                                <input type="radio" (change)="handleTolearenceTypeSelection()" [disabled]="toleranceControlDisable || isScreenReadOnly"
+                                <input type="radio" name="toleranceControl" (change)="handleTolearenceTypeSelection()" [disabled]="toleranceControlDisable || isScreenReadOnly"
                                     [(ngModel)]="critRecord.toleranceType" [value]="'T'" (focus)="helpModalListener(vari[0].TARGET_ONLY, 'Tolerance_Control_GB', '297dd83b0414220b88c58379b2b29cb9a4a1482171375906ef412e01fda926c9:37')" >
                                     {{ vari[0].TARGET_ONLY }}
                             </label>
                         </div>
                         <div class="col-md-3 col-sm-3 col-xs-6">
                             <label attr.title="{{vari[0].DATA_COLLECTION }}">
-                                <input type="radio" (change)="handleTolearenceTypeSelection()" [disabled]="toleranceControlDisable || isScreenReadOnly"
+                                <input type="radio" name="toleranceControl" (change)="handleTolearenceTypeSelection()" [disabled]="toleranceControlDisable || isScreenReadOnly"
                                     [(ngModel)]="critRecord.toleranceType" [value]="'D'" (focus)="helpModalListener(vari[0].DATA_COLLECTION, 'Tolerance_Control_GB', '297dd83b0414220b88c58379b2b29cb9a4a1482171375906ef412e01fda926c9:38')" >
                                     {{ vari[0].DATA_COLLECTION }}
                             </label>
@@ -379,7 +374,6 @@
                                     [disabled]="measurementReqDisable || isScreenReadOnly" tipTrueFalseValue trueValue="T" falseValue="F"
                                     (change)="changeMeasurementReq()" class="ng-pristine ng-untouched ng-valid ng-empty"
                                     (focus)="helpModalListener('Measurement Require', 'Measurements_Required', '297dd83b0414220b88c58379b2b29cb9a4a1482171375906ef412e01fda926c9:39')" >
-                                    <!-- disabled="disabled"> -->
                                 Measurement Required
                             </label>
 
@@ -403,7 +397,7 @@
                         </div>
                         <div class="col-md-6 col-sm-6 col-xs-12">
                             <label class="wrap-lablel" style="width:160px;" attr.title="{{vari[0].MINIMUM_DECIMAL_PRECISION}}">{{vari[0].MINIMUM_DECIMAL_PRECISION}}</label>
-                            <input type="text" validateNumber (change)="dataChanged()" id="minimumDecimalPrecision" [disabled]="toleranceControlDisable || isScreenReadOnly"
+                            <input type="text" validateNumber (change)="minimumDecimalPrecisionValueChanged(critRecord.minimumDecimalPrecision)" id="minimumDecimalPrecision" [disabled]="toleranceControlDisable || isScreenReadOnly"
                                 [(ngModel)]="critRecord.minimumDecimalPrecision" class="form-control" ngClass="{'required-field':element.drawRedBorder}"
                                 (focus)="helpModalListener(vari[0].MINIMUM_DECIMAL_PRECISION, 'Minimum_Decimal_Precision', '297dd83b0414220b88c58379b2b29cb9a4a1482171375906ef412e01fda926c9:42')"/>
                         </div>
@@ -483,7 +477,6 @@
                                     <label class="wrap-lablel" style="width:160px;" attr.title="{{vari[0].DESCRIPTION}}">{{vari[0].DESCRIPTION}}</label>
                                     <input type="text" (change)="dataChanged()" style="font-family: verisurfgdt;" [(ngModel)]="critRecord.gdtDescription" [disabled]="toleranceControlDisable || isScreenReadOnly" class="form-control" 
                                     ngClass="{'required-field':element.drawRedBorder}"  name="none" autocomplete="off" (focus)="helpModalListener(vari[0].DESCRIPTION, 'Description', '297dd83b0414220b88c58379b2b29cb9a4a1482171375906ef412e01fda926c9:52')" />
-                                    <!-- ngClass="{'required-field':element.drawRedBorder}" readonly /> -->
                                 </div>
                             </div>
                         </div>
@@ -496,7 +489,6 @@
                             <div class="row margin-btn-rows">
                                 <div class="col-sm-6">
                                     <div class="col-sm-12">
-                                        <!-- <label><div dx-check-box="checkBoxState" (change)="dataChanged()" [(ngModel)]="toolNumbersRequired" ></div> {{vari[0].REQUIRE_TOOL_NUMBER_ENTRY}}</label> -->
                                         <label>
                                             <input type="checkbox" [(ngModel)]="critRecord.toolNumbersRequired"  [disabled]="isScreenReadOnly"
                                                 tipTrueFalseValue trueValue="T" falseValue="F" (change)="handleRequiredToolChanged()"
@@ -530,11 +522,6 @@
                                         </div>
                                         <div class="row">
                                             <div class="col-md-12 col-sm-12 col-xs-12">
-                                                <!-- <tipgrid id="requiredToolsGrid" gridcontainer="requiredToolsGridContainer" gridconfig="requiredToolsGridConfig"
-                                                    results="specificcalibrationdomain.requiredToolsList" stategenericname="requiredToolsGenericName"
-                                                    selectedgridlayoutconfig="selectedGridLayoutConfig[requiredToolsGridContainer]" lang="vari[0]"
-                                                    securitygroups="securityGroups" pagescope="vm">
-                                                </tipgrid> -->
                                                 <tip-grid-angular #requiredToolsGrid
                                                     [gridContainer]="requiredToolsGridContainer"
                                                     [gridConfig]="requiredToolsGridConfig"
@@ -561,10 +548,6 @@
                     <div class="row margin-btn-rows">
                         <div class="col-sm-6" style="height:58px;">
                             <span [hidden]="!isRequired" class="required">*</span>
-                            <!-- <attachmentbar id="dmTemplateToolbar" class="dropdown" settings="dmTemplateAttachmentSettings"
-                                save-parent="dmTemplateAttachmentSaveEvent(attachmentGrp)" [disabled]="isScreenReadOnly"
-                                (focus)="helpModalListener(vari[0].DM_TEMPLATE_TOOLBAR, 'DM_Template_Toolbar', '297dd83b0414220b88c58379b2b29cb9a4a1482171375906ef412e01fda926c9:56')">
-                            </attachmentbar> -->
                             <tip-attachment-bar #dmTemplateToolbar
                                 class="dropdown"
                                 [vari]="vari"
@@ -588,8 +571,6 @@
                             <span *ngIf="expanded"><i class="fa fa-compress noMargin"></i></span>
                         </button>
                     </span>
-                    <!-- <div id="instructionsMemoContainer" dx-html-editor="getEditorConfig()"
-                    (focus)="helpModalListener(vari[0].CRITERIA_INSTRUCTION, 'Criteria_Instructions', '297dd83b0414220b88c58379b2b29cb9a4a1482171375906ef412e01fda926c9:57')"></div> -->
                     <dx-html-editor #instructionsMemoContainer
                         [(value)]="critRecord.instText"
                         [readOnly]="isScreenReadOnly">
@@ -598,9 +579,6 @@
             </div>
             <div class="row">
                 <div class="col-sm-12" style="height:24px;">
-                    <!-- <attachmentbar id="instructionsAttachmentToolbar" class="dropdown" settings="instructionAttachSettings" save-parent="instAttachmentSaveEvent(attachmentGrp)"
-                        [disabled]="element.isReadOnly || isScreenReadOnly"
-                        (focus)="helpModalListener(vari[0].CRITERIA_INSTRUCTION, 'Criteria_Instructions', '297dd83b0414220b88c58379b2b29cb9a4a1482171375906ef412e01fda926c9:58')"></attachmentbar> -->
                         <tip-attachment-bar #instructionsAttachmentToolbar
                             class="dropdown"
                             [(settings)]="instructionAttachSettings"
@@ -613,9 +591,8 @@
     </div>
 </div>
 
-<!-- <tip-part-family-find-form [lang]="vari[0]" ></tip-part-family-find-form> -->
 <tip-asset-family-find-form [lang]="vari[0]" *ngIf="assetFamilyFindFormComponent.componentLoaded" (onOkClicked)="assetFamilyFindFormGridClickOK($event)"></tip-asset-family-find-form>
-<!-- <tip-asset-number-find-from [lang]="vari[0]" *ngIf="assetNumberFindFormComponent.componentLoaded" (onOkClicked)="assetNumberFindFormGridClickOK($event)"></tip-asset-number-find-from> -->
+<tip-asset-number-find-from [lang]="vari[0]" *ngIf="assetNumberFindFormComponent.componentLoaded" (onOkClicked)="assetNumberFindFormGridClickOK($event)"></tip-asset-number-find-from>
 
 <!-- Search Asset Type Modal -->
 <div class="modal2" id="assetTypeModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
@@ -682,12 +659,6 @@
             <div class="modal-body">
                 <div class="row">
                     <div class="col-md-12 col-sm-12 col-xs-12">
-                        <!-- <tipgrid id="specificCalibrationHistoryGrid" gridcontainer="specificCalibrationHistoryListGridContainer" gridconfig="specificCalibrationHistoryListGridConfig"
-                            results="specificCalibrationHistoryList" gridcanedit="false" stategenericname="specificCalibrationHistoryListGenericName"
-                            selectedgridlayoutconfig="selectedGridLayoutConfig[specificCalibrationHistoryListGridContainer]"
-                            lang="vari[0]" securitygroups="securityGroups" savestate="saveGridConfigOkClick"
-                            deletestate="onGridConfigDeleteClick" pagescope="vm">
-                        </tipgrid> -->
                         <tip-grid-angular #specificCalibrationHistoryGrid
                             [gridContainer]="specificCalibrationHistoryListGridContainer"
                             [gridConfig]="specificCalibrationHistoryListGridConfig"
@@ -700,14 +671,12 @@
                 </div>
                 <div class="row">
                     <div class="col-sm-12">
-                        <!-- <div id="memoTextContainer" dx-html-editor="getAuditEditorConfig()"></div> -->
                         <dx-html-editor #memoTextContainer
                             [(value)]="auditMemoText"
                             [readOnly]="true">
                         </dx-html-editor>
                     </div>
                     <div class="col-sm-12">
-                        <!-- <attachmentbar id="auditTextAttachmentToolbar" settings="auditTextAttachSettings"></attachmentbar> -->
                         <tip-attachment-bar #auditTextAttachmentToolbar
                             [vari]="vari"
                             [(settings)]="auditTextAttachSettings">

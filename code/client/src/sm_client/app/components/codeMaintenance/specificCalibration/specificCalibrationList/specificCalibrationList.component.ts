@@ -11,7 +11,7 @@ import { GridComponent, gridDoubleClick } from "../../../tipBasicComponents/grid
 import { TipGridConfig } from "../../../tipBasicComponents/grid/grid.types";
 import { TipGridDataSource } from "../../../tipBasicComponents/grid/gridDataSource.util";
 import { GridHelper } from "../../../tipBasicComponents/grid/gridHelper.util";
-import { GridDataType, SpecificCalibrationDomain } from "../specificCalibration.domain";
+import { GtCalCriteriaExt, SpecificCalibrationDomain } from "../specificCalibration.domain";
 import { SpecificCalibrationService } from "../specificCalibration.service";
 import { SpecificCalibrationCommonController } from "../specificCalibrationCommon.controller";
 import { SpecificCalibrationListService } from "./specificCalibrationList.service";
@@ -28,16 +28,16 @@ export class SpecificCalibrationListComponent extends SpecificCalibrationCommonC
     specificCalibrationListGenericName: GRID_CONTAINERS_GENERIC_NAMES;
     specificCalibrationHistoryListGridContainer: GRID_CONTAINERS_GENERIC_NAMES;
     specificCalibrationHistoryListGenericName: GRID_CONTAINERS_GENERIC_NAMES;
-    specificCalibrationList: GridDataType[];
+    specificCalibrationList: GtCalCriteriaExt[];
     gridCanEdit: boolean;
     queryButton: boolean;
     repaintGrid: boolean;
     firstLoad: boolean;
-    specificCalibrationListGridConfig: TipGridConfig<GridDataType>;
+    specificCalibrationListGridConfig: TipGridConfig<GtCalCriteriaExt>;
     angularDataService: AngularDataService;
     gridHelper: GridHelper;
-    dataSource: TipGridDataSource<GridDataType>;
-    critRowData: GridDataType;
+    dataSource: TipGridDataSource<GtCalCriteriaExt>;
+    critRowData: GtCalCriteriaExt;
 
     @ViewChild(GridComponent) dataGrid: GridComponent;
 
@@ -64,6 +64,7 @@ export class SpecificCalibrationListComponent extends SpecificCalibrationCommonC
         }
         this.domain.saveDataDisable = true;
         this.domain.allowCopyWizardInCurrentScreen = true;
+        this.domain.allowCopyHeader = false;
 
         this.subscribeToEventQueueService(this.domain, 'LANGUAGE_READY', () => {
             this.vari = this.angularDataService.returnLanguage();
@@ -100,9 +101,7 @@ export class SpecificCalibrationListComponent extends SpecificCalibrationCommonC
 
     loadListData () {
         this.specificCalibrationList = this.domain.criteriaGridData ? this.domain.criteriaGridData : [];
-        
         this.domain.allowCopyHeader = this.domain.criteriaGridData ? true : false;
-
         if ( this.domain.newQueryExecuted ) {
             this.firstLoad = true;
             this.repaintGrid = true;
@@ -110,13 +109,13 @@ export class SpecificCalibrationListComponent extends SpecificCalibrationCommonC
             this.domain.currentRecordIndex = 0;
             this.domain.currentGridResults = lodash.cloneDeep(this.domain.criteriaGridData);
         }
-        if (lodash.isEmpty(this.domain.currentGridResults/* specificCalibrationList */) || lodash.size(this.domain.currentGridResults/* specificCalibrationList */) == 0) {
+        if (lodash.isEmpty(this.domain.currentGridResults) || lodash.size(this.domain.currentGridResults) == 0) {
             this.domain.deleteDisable = true;
         }
     }
 
-    listGetGridConfig (): TipGridConfig<GridDataType> {
-        let gridConfig: TipGridConfig<GridDataType> = GridComponent.getGridDefaultConfig(this.specificCalibrationListGridContainer); //Load default config from Grid Component
+    listGetGridConfig (): TipGridConfig<GtCalCriteriaExt> {
+        let gridConfig: TipGridConfig<GtCalCriteriaExt> = GridComponent.getGridDefaultConfig(this.specificCalibrationListGridContainer); //Load default config from Grid Component
         gridConfig.columns = this.specificCalibrationListService.getListGridColumns( this.vari[0] );
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
@@ -127,18 +126,18 @@ export class SpecificCalibrationListComponent extends SpecificCalibrationCommonC
             "mode": "virtual"
         };
         gridConfig.height = 500;
-        gridConfig['bindingOptions'] = { // TODO: check if needed or not
+        /* gridConfig['bindingOptions'] = { // TODO: check if needed or not
             'dataSource':            'results',
             'editing.allowUpdating': false,
             'editing.allowDeleting': false,
             'editing.allowAdding':   false,
-        };
+        }; */
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = ( e ) => {
             $log.info( 'onContentReady', e );
             superOnContentReady( e );
 
-            if ( lodash.size(this.domain.criteriaGridData) > 0 /* && this.firstLoad */ ) {
+            if ( lodash.size(this.domain.criteriaGridData) > 0 ) {
                 this.firstLoad = false;
                 this.dataSource.initializeSelectionOnContentReady(e.component, {
                     forceSelection: true,
@@ -152,45 +151,6 @@ export class SpecificCalibrationListComponent extends SpecificCalibrationCommonC
 
                 // TODO: below code will be checked and and removed if not needed
                 let gridData: dxDataGrid = this.dataGrid.getGridInstance();
-                /* let filter = gridData.getCombinedFilter(); // TODO: no need
-                $log.info( 'filter', filter );
-                let sortOptions = dataGrid.getDataSource() ? dataGrid.getDataSource().sort() : null; */
-
-                /* let lastSelectedRow: GridDataType = this.domain.getSelectedListRow();
-                let keys: string[] = gridData.getSelectedRowKeys();
-                if ( keys.length == 0 && lastSelectedRow == null ) {
-                    e.component.selectRowsByIndexes( [0] );
-                    this.critRowData = e.component.getSelectedRowsData()[0];
-                    this.domain.setSelectedListRow( this.critRowData );
-                    this.domain.toolNum = this.critRowData.toolNum;
-                    this.domain.currentCritRecordIndex = this.domain.currentGridResults.indexOf( this.critRowData );
-                } else if ( !lodash.isEmpty(lastSelectedRow) ) {
-                    this.changeSelectedRow();
-                } */
-
-                /* this.mapSource.filter( filter ? filter : null ); // TODO: no need
-                this.mapSource.sort( sortOptions ? sortOptions : null ); */
-
-                /* if ( filter || sortOptions ) { // TODO: no need
-                    this.mapSource.load()
-                        .done( items => {
-                            $log.info( 'My filtered datasource', items );
-                            this.domain.setCurrentGridResults( items );
-                            if ( !this.firstLoad ) {
-                                this.domain.currentRecordIndex = 0;
-                                this.setRecord( ( this.domain.getCurrentGridResults()[this.domain.currentRecordIndex] ), this.parentScope );
-                                this.changeSelectedRow();
-                            // } else {
-                            //     this.firstLoad = false;
-                            }
-                        } );
-                // } else {
-                //     this.firstLoad = false;
-                } */
-
-                // if ( Object.keys( this.domain.getNcData() ).length == 0 ) {
-                //     this.loadSelectedListRow( this.domain.selectedListRow );
-                // }
 
                 if ( this.repaintGrid ) { // grid isn't always loading showing all data
                     this.repaintGrid = false;
@@ -200,12 +160,10 @@ export class SpecificCalibrationListComponent extends SpecificCalibrationCommonC
         };
         gridConfig.onSelectionChanged = ( e ) => {
             $log.info( 'onSelectionChanged', e );
-            // this.domain.clear();
         };
         gridConfig.onRowClick = ( e ) => {
             if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
                 if (gridDoubleClick(e)) {
-                    // this.$state.go('app.specificcalibration.specificcalibrationdetail');
                     this.uiRouter.stateService.go('app.specificcalibration.specificcalibrationdetail');
                 } else {
                     this.domain.currentCritRecordIndex = this.domain.currentGridResults.indexOf( e.data );
@@ -232,15 +190,8 @@ export class SpecificCalibrationListComponent extends SpecificCalibrationCommonC
     changeSelectedRow () {
         let dataGrid: dxDataGrid = this.dataGrid.getGridInstance();
         dataGrid.selectRows( [this.domain.selectedListRow], false );
-        // this.scrollToSelectedListRow( this.domain.currentCritRecordIndex );
         GridHelper.scrollToSelectedListRowAndPage(dataGrid, this.domain.currentCritRecordIndex, this.domain.getSelectedListRow());
         this.updateHeaderInfo( this.domain.selectedListRow );
     }
 
-    // www.devexpress.com/Support/Center/Question/Details/T501746/dxdatagrid-how-to-scroll-to-the-selected-row-on-another-page
-    /* scrollToSelectedListRow ( rowIndex ) { // TODO: no need
-        if ( rowIndex >= 0 ) {
-            gridScrollToRow ( this.specificCalibrationListGridContainer, rowIndex );
-        }
-    } */
 }

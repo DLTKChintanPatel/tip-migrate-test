@@ -68,7 +68,7 @@ export class SpecificCalibrationDetailService {
                 "alignment": 'center',
                 "dataField": 'assetName',
                 "caption":   lang['ASSET_NUMBER_ASSET_FAMILY'],
-                "cellTemplate": 'assetNameFieldTemplate'
+                "editCellTemplate": 'assetNameFieldTemplate',
             },
             {
                 "alignment":    'center',

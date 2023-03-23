@@ -17,7 +17,7 @@
                     <div class="col-sm-6 form-group has-feedback">
                         <label>{{vari[0].ASSET_NUMBER}}</label>
                         <input type="text" class="form-control  has-feedback" maxlength="32" [(ngModel)]="domain.queryData.toolNum" [disabled]="domain.screenIsViewOnly"
-                        name="none" autocomplete="off" capitalize="true" (focus)="helpModalListener(vari[0].ASSET_NUMBER, 'Asset_Number', '0bab4acc315301199673269481984bfe9649597b5542eaa83bd8b9df2b2550f3:0')">
+                            name="none" autocomplete="off" capitalize="true" (focus)="helpModalListener(vari[0].ASSET_NUMBER, 'Asset_Number', '0bab4acc315301199673269481984bfe9649597b5542eaa83bd8b9df2b2550f3:0')">
                         <span (click)="openAssetFindFormQuery()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);" class="form-control-feedback">
                             <i class="fa fa-ellipsis-v"></i>
                         </span>
@@ -27,7 +27,7 @@
                         <input type="text" maxlength="10" class="form-control  has-feedback" [(ngModel)]="domain.queryData.skillLevel"
                             [disabled]="domain.screenIsViewOnly" name="none" autocomplete="off" capitalize="true"
                             (focus)="helpModalListener(vari[0].SKILL_LEVEL, 'Skill_Level', '0bab4acc315301199673269481984bfe9649597b5542eaa83bd8b9df2b2550f3:1')">
-                            <span (click)="openSkillLevelFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);"
+                        <span (click)="openSkillLevelFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);"
                             class="form-control-feedback">
                             <i class="fa fa-ellipsis-v"></i>
                         </span>

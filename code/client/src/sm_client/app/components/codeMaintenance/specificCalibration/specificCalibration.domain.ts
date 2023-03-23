@@ -4,10 +4,10 @@ import { Injectable } from '@angular/core';
 import $log from 'hlog';
 import { EventQueueService } from 'src/sm_client/app/appEvent/event.queue.service';
 import { GtCalCriteria } from 'src/sm_client/app/common/dataservice/domain/gtCalCriteria.model';
-import { GtCritRequiredTools } from 'src/sm_client/app/common/dataservice/domain/gtCritRequiredTools.model';
+import { IpCriteria } from 'src/sm_client/app/common/dataservice/domain/ipCriteria.model';
 import { OpCritRequiredTools } from 'src/sm_client/app/common/dataservice/domain/opCritRequiredTools.model';
 import { GtCalCriteriaSpecificCalibrationRequestDTO } from 'src/sm_client/app/common/dataservice/dto/gtCalCriteriaSpecificCalibrationRequestDTO.model';
-import { TipAttachmentBarComponent, TipAttachmentSettings } from '../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
+import { TipAttachmentBarComponent } from '../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
 
 const CC = new WeakMap();
 
@@ -19,14 +19,7 @@ export type SpecificCalibrationDomainEventType =
     'COMMODITY_RECORD_CHANGED'
 ;
 
-export type HeaderDataType =
-    GtCalCriteria &
-    {
-        critStatus?: string;
-    }
-;
-
-export type ModifiedCritRecordType = 
+export type GtCalCriteriaSpecificCalibrationRequestDTOExt = 
     GtCalCriteriaSpecificCalibrationRequestDTO &
     {
         reviewText?: string;
@@ -45,7 +38,7 @@ export type ModifiedCritRecordType =
     }
 ;
 
-export type GridDataType = 
+export type GtCalCriteriaExt = 
     GtCalCriteria &
     {
         isReviewTextRevised?: string,
@@ -73,23 +66,19 @@ export class SpecificCalibrationDomain extends EventQueueService<SpecificCalibra
     recordCreationInProcess: boolean;
     doCreateNew: boolean;
     queryData: GtCalCriteriaSpecificCalibrationRequestDTO;
-    criteriaGridData: GridDataType[]; // TODO: type check
-    originalSelectedListRow: GridDataType; // TODO: type same as criteriaGridData
-    selectedListRow: GridDataType;
-    selectedRowIndex: number;
+    criteriaGridData: GtCalCriteriaExt[];
+    selectedListRow: GtCalCriteriaExt;
     currentCritRecordIndex: number;
     currentRecordIndex: number;
-    originalGridData: GridDataType[];
-    currentGridResults: GridDataType[]; // TODO: type same as criteriaGridData
-    headerData: HeaderDataType; // TODO: type check again
-    modifiedCritRecord: ModifiedCritRecordType; // TODO: type same as criteriaGridData
+    currentGridResults: GtCalCriteriaExt[];
+    headerData: GtCalCriteriaExt;
+    modifiedCritRecord: GtCalCriteriaSpecificCalibrationRequestDTOExt;
     locus: string;
-    allAttachmentBarSettings: TipAttachmentSettings[];
     allAttachmentBarComponents: TipAttachmentBarComponent[];
     allowCopyHeader: boolean;
     doCopyHeader: boolean;
     allowCopyWizardInCurrentScreen: boolean;
-    query: any; // TODO: type check after migration list tab
+    query: IpCriteria; // TODO: type check after migration list tab
     businessUnit: string;
     saveDisable: boolean;
     requiredToolsList: OpCritRequiredTools[];
@@ -99,12 +88,11 @@ export class SpecificCalibrationDomain extends EventQueueService<SpecificCalibra
     userAcceptedWarnings: string[];
     savedDataWarningMsgs: string[][];
     focusId: string;
-    ipDto: any;/* TODO: type check */
+    ipDto: any;
     screenIsViewOnly: boolean;
     gridState: any;
     customDataEdited: boolean;
     historyGridState: any;
-    currentSelectedCommodityRecord: any;
 
     constructor () {
         super();
@@ -120,17 +108,16 @@ export class SpecificCalibrationDomain extends EventQueueService<SpecificCalibra
         return !userData || !this.businessUnit || this.businessUnit !== userData.businessUnit;
     }
 
-    clearAttachmentBarData() {
+    clearAttachmentBarData(): void {
         this.allAttachmentBarComponents = [];
-        this.allAttachmentBarSettings = [];
     }
 
-    clearRequiredToolDataAndFlags() {
+    clearRequiredToolDataAndFlags(): void {
         this.requiredToolChanged = false;
         this.requiredToolsList = [];
     }
 
-    clearQuery() {
+    clearQuery(): void {
         this.queryData = {};
         this.query = {
             "critCode":          null,
@@ -140,12 +127,12 @@ export class SpecificCalibrationDomain extends EventQueueService<SpecificCalibra
             "critDate":          null,
             "whoModified":       null,
             "critStatus":        null,
-            "revisionRequired":  undefined,
-            "active":            false
+            // "revisionRequired":  undefined,
+            // "active":            false
         };
     }
     
-    clearFlags() {
+    clearFlags(): void {
         this.newQueryExecuted = false;
 
         this.createNewDisable = false;
@@ -155,29 +142,27 @@ export class SpecificCalibrationDomain extends EventQueueService<SpecificCalibra
         this.doCreateNew = false;
     }
 
-    clearGridData() {
+    clearGridData(): void {
         this.criteriaGridData = [];
-        this.originalSelectedListRow = null;
         this.selectedListRow = null;
         this.currentCritRecordIndex = 0;
         this.currentRecordIndex = 0;
-        this.selectedRowIndex = -1;
         this.currentGridResults = [];
     }
 
-    clearHeaderDataAndFlags() {
+    clearHeaderDataAndFlags(): void {
         this.headerData = {};
         this.allowCopyHeader = false;
         this.doCopyHeader = false;
     }
 
-    clear () { // TODO: previous clear function
+    clear (): void { // previous clear function
         this.clearGridData();
         this.clearHeaderDataAndFlags();
         this.allowCopyWizardInCurrentScreen = false;
     }
 
-    clearAll() { // TODO: my clear function. clear all data
+    clearAll(): void { // clear all data
         this.clearHeaderDataAndFlags();
         this.clearGridData();
         this.clearFlags();
@@ -188,9 +173,7 @@ export class SpecificCalibrationDomain extends EventQueueService<SpecificCalibra
 
         this.modifiedCritRecord = null;
 
-
         this.locus = 'IP';
-
 
         this.toolNum = null;
         this.userAcceptedWarnings = [];
@@ -200,23 +183,23 @@ export class SpecificCalibrationDomain extends EventQueueService<SpecificCalibra
         this.customDataEdited = false;
     }
 
-    getSelectedListRow () {
+    getSelectedListRow (): GtCalCriteriaExt {
         return this.selectedListRow;
     }
 
-    setSelectedListRow ( selectedListRow ) {
+    setSelectedListRow ( selectedListRow: GtCalCriteriaExt ): void {
         this.selectedListRow = selectedListRow;
     }
 
-    getOriginalGridData(): GridDataType[] {
+    getOriginalGridData(): GtCalCriteriaExt[] {
         return this.criteriaGridData;
     }
 
-    getCurrentGridResults () {
+    getCurrentGridResults (): GtCalCriteriaExt[] {
         return this.currentGridResults;
     }
 
-    setCurrentGridResults ( data ) {
+    setCurrentGridResults ( data: GtCalCriteriaExt[] ): void {
         this.currentGridResults = data;
     }
 

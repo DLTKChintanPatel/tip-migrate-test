@@ -1,10 +1,5 @@
 // LINT_TAG EE7646194F424878835FA77D9C4F5FE7D2D5354ED66272C5576903E6006AE2EF
 'use strict';
-import $log from 'hlog';
-import SpecificCalibrationController from '../specificCalibration.controller';
-import { openSkillLevelFindForm } from '../../../common/skillLevelFindForm/skillLevelFindForm.controller';
-import { openToolTypeFindForm } from '../../../common/toolTypeFindForm/toolTypeFindForm.controller';
-import { openAssetNumberFindForm } from '../../../common/assetNumberFindForm/assetNumberFindForm.controller';
 import { SpecificCalibrationCommonController } from '../specificCalibrationCommon.controller';
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { SpecificCalibrationService } from '../specificCalibration.service';
@@ -19,7 +14,6 @@ import { SkillLevelFindFormComponent, SkillLevelFindFormEvent } from '../../../c
 import { ToolTypeFindFormComponent, ToolTypeFindFormEvent } from '../../../common/findFormAngular/toolTypeFindForm/toolTypeFindForm.component';
 import { AssetNumberFindFormComponent, AssetNumberFindFormResponseType } from '../../../common/findFormAngular/assetNumberFindForm/assetNumberFindForm.component';
 import { triStateCheckBoxToggled } from 'src/sm_client/app/utils/dxUtils/dxCheckboxUtils';
-//import { classificationCodeFindForm } from '../../../common/classificationCodeFindForm/classificationCodeFindForm.controller';
 
 @Component({
     selector: 'specific-calibration-query',
@@ -81,12 +75,6 @@ export class SpecificCalibrationQueryComponent extends SpecificCalibrationCommon
 
     queryOk(): void {
         this.domain.toolNum = "";
-        /* if (this.domain.query.skillLevel) {
-            this.dataService.addMRUEntry("skillLevelMRU", this.domain.query.skillLevel);
-        }
-        if (this.domain.query.defectLocation) {
-            this.dataService.addMRUEntry("defectLocationMRU", this.domain.query.defectLocation);
-        }*/
         this.domain.queryData = this.domain.queryData ? this.domain.queryData : {};
         let params: GtCalCriteriaSpecificCalibrationRequestDTO = {
             "businessUnit":          this.userData.businessUnit,
@@ -108,7 +96,6 @@ export class SpecificCalibrationQueryComponent extends SpecificCalibrationCommon
         this.specificCalibrationService.getSpecificCalibrationList(params).subscribe(data => {
             if (!lodash.isEmpty(data.message)) {
                 this.specificCalibrationQueryWarningMessage = this.vari[0][data.message] || data.message;
-                // angular.element('#specificCalibrationQueryWarningMess').modal('show');
                 showModal('#specificCalibrationQueryWarningMess');
             } else {
                 this.domain.clear();
@@ -121,7 +108,6 @@ export class SpecificCalibrationQueryComponent extends SpecificCalibrationCommon
                 }
                 this.domain.newQueryExecuted = true;
                 this.domain.modifiedCritRecord = null;
-                // this.$state.go('app.specificcalibration.specificcalibrationlist');
                 this.uiRouter.stateService.go('app.specificcalibration.specificcalibrationlist');
             }
         });
@@ -148,16 +134,13 @@ export class SpecificCalibrationQueryComponent extends SpecificCalibrationCommon
 
     /** openSkillLevelFindForm */
     openSkillLevelFindForm(): void {
-        // angular.element('#skillLevelQuery').modal('show');
         showModal('#skillLevelQuery');
-        // openSkillLevelFindForm(this);
         this.skillLevelFindFormComponent.loadComponent().then(component => {
             component.showFindForm(false);
         })
     }
 
     skillLevelFindFormGridClickOK(rowData: SkillLevelFindFormEvent): void {
-        // angular.element('#skillLevelQuery').modal('hide');
         hideModal('#skillLevelQuery');
         if(!lodash.isEmpty(rowData) && !lodash.isEmpty(rowData[0])) {
             this.domain.queryData.skillLevel = rowData[0].skillLevel;
@@ -165,26 +148,13 @@ export class SpecificCalibrationQueryComponent extends SpecificCalibrationCommon
         
     }
 
-    // /** classificationCodeFindForm */
-    // classificationCodeFindForm() {
-    //     angular.element('#classificationCodeQuery').modal('show');
-    //     classificationCodeFindForm(this);
-    //  }
-
-    //  classificationCodeGridClickOK()(rowData){
-    //      angular.element('#classificationCodeQuery').modal('hide');
-    //      //this.queryData.skillLevel = rowData[0].skillLevel;
-    //  }
     openToolTypeFindForm(): void {
-        // angular.element('#toolTypeFindFormQuery').modal('show');////
         showModal('#toolTypeFindFormQuery');
-        // openToolTypeFindForm(this);
         this.toolTypeFindFormComponent.loadComponent().then(component => {
             component.showFindForm(false);
         })
     }
     toolTypeFindFormGridClickOK(response: ToolTypeFindFormEvent): void {
-        // angular.element('#toolTypeFindFormQuery').modal('hide');
         hideModal('#toolTypeFindFormQuery');
         if(!lodash.isEmpty(response) && !lodash.isEmpty(response[0])) {
             this.domain.toolNum = response[0].toolNum;
@@ -192,6 +162,7 @@ export class SpecificCalibrationQueryComponent extends SpecificCalibrationCommon
     }
     
     clickWarningOk(): void {
+        // placeholder function fro General Warning Modal Ok Button
     }
 
     checkBoxToggled(event: any): void {
@@ -199,7 +170,6 @@ export class SpecificCalibrationQueryComponent extends SpecificCalibrationCommon
     }
 
     openAssetFindFormQuery(): void {
-        // angular.element("#assetNumberQuery").modal("show");
         showModal('#assetNumberQuery');
         let gtData: any = {
             "gtype":         this.userData.gtData.gtype,
@@ -207,14 +177,12 @@ export class SpecificCalibrationQueryComponent extends SpecificCalibrationCommon
             "stockRoomList": this.userData.gtData.stockRoomList,
             "readOnly":      true
         };
-        // openAssetNumberFindForm(this, false, gtData, null);
         this.assetNumberFindFormComponent.loadComponent().then(component => {
             component.showFindForm(false, gtData, null);
         })
     }
 
     assetNumberFindFormGridClickOK(response: AssetNumberFindFormResponseType): void {
-        // angular.element('#assetNumberQuery').modal('hide');
         hideModal('#assetNumberQuery');
         if (lodash.size(response.selectedRows) > 0) {
             this.domain.queryData.toolNum = response.selectedRows[0].toolNum;

@@ -1,15 +1,12 @@
 // LINT_TAG 6C705CFD5B3FE5C0ECB272D53A77C37B7F0546EB86DFB9E3D71E2CC5E687BB32
 'use strict';
 import $log from 'hlog';
-import { openAssetNumberFindForm } from '../../common/assetNumberFindForm/assetNumberFindForm.controller';
-import { saveAttachmentBars, cancelAttachmentBars } from '../../attachmentBar/attachmentBar';
 import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { SpecificCalibrationCommonController } from './specificCalibrationCommon.controller';
 import { SpecificCalibrationService } from './specificCalibration.service';
-import { SpecificCalibrationDomain } from './specificCalibration.domain';
+import { GtCalCriteriaExt, GtCalCriteriaSpecificCalibrationRequestDTOExt, SpecificCalibrationDomain } from './specificCalibration.domain';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import lodash from 'lodash';
-import { MessageDialogBoxAngular } from '../../messageDialogBoxAngular/messageDialogBoxAngular.component';
 import { MessageDialogBoxAngularService } from '../../messageDialogBoxAngular/messageDialogBoxAngular.service';
 import { hideModal, showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
 import { GtCalCriteriaSpecificCalibrationRequestDTO } from 'src/sm_client/app/common/dataservice/dto/gtCalCriteriaSpecificCalibrationRequestDTO.model';
@@ -28,8 +25,8 @@ export class SpecificCalibrationComponent extends SpecificCalibrationCommonContr
     messageDialogBoxService: MessageDialogBoxAngularService;
     warningYesNoMessage: string;
     focusId: string;
-    yesAction: any;/* TODO: type check */
-    saveFunc: any;/* TODO: type check */
+    yesAction: any;
+    saveFunc: any;
     validData: boolean;
     lookupObj: any;
     assetNumberFindFormComponent = new LazyLoadedChildHelper<AssetNumberFindFormComponent>();
@@ -49,9 +46,6 @@ export class SpecificCalibrationComponent extends SpecificCalibrationCommonContr
         this.domain.requiredToolsList = [];
         this.domain.requiredToolChanged = false;
         this.domain.saveDisable = false;
-        // this.domain.allowCopyHeader = false;
-        // this.domain.allowCopyWizardInCurrentScreen = true;
-        this.domain.allAttachmentBarSettings = [];
         if (!lodash.isEmpty(this.userData.gtData.gtAccessMap.GTfrmGtCalCrit477) && !lodash.isEmpty(this.userData.gtData.gtAccessMap.GTfrmGtCalCrit477.accessType)) {
             this.domain.accessType = this.userData.gtData.gtAccessMap.GTfrmGtCalCrit477.accessType;
         }
@@ -69,7 +63,7 @@ export class SpecificCalibrationComponent extends SpecificCalibrationCommonContr
         return mySaveDisabled;
     }
 
-    setRecord ( record: any/* , scope */ ): void {
+    setRecord ( record: GtCalCriteriaExt ): void {
         this.domain.modifiedCritRecord = null;
         this.domain.selectedListRow = record;
         this.domain.recordCreationInProcess = false;
@@ -78,11 +72,9 @@ export class SpecificCalibrationComponent extends SpecificCalibrationCommonContr
             this.domain.createNewDisable = false;
         }
         this.domain.toolNum = record ? record.toolNum : '';
-        //this.domain.createNewDisable = false;
         this.updateButtons();
         this.updateHeaderInfo( record );
         this.updateTextRevision();
-        // this.critCodeScope.$broadcast( 'CRIT_RECORD_CHANGED_OR_SAVED_OR_CANCELED' );
         this.domain.dispatchEvent('CRIT_RECORD_CHANGED_OR_SAVED_OR_CANCELED');
     }
 
@@ -112,11 +104,9 @@ export class SpecificCalibrationComponent extends SpecificCalibrationCommonContr
     }
 
     checkIfUnsavedDataAvailable (): boolean {
-        // this.critCodeScope.$broadcast( 'UPDATE_DOMAIN_OBJ' );
         this.domain.dispatchEvent('UPDATE_DOMAIN_OBJ');
         if ( this.domain.modifiedCritRecord && Object.keys( this.domain.modifiedCritRecord ).length > 0 ) {
             this.warningMessage = this.getVariMessage('SAVE_DATA_WARNING');
-            // angular.element( "#specificCalibrationParentWarningModal" ).modal( "show" );
             showModal('#specificCalibrationParentWarningModal');
             return true;
         }
@@ -129,7 +119,7 @@ export class SpecificCalibrationComponent extends SpecificCalibrationCommonContr
         if ( !this.checkIfUnsavedDataAvailable() ) {
             if ( lodash.size(this.domain.currentGridResults) > 1 && this.domain.currentCritRecordIndex > 0 ) {
                 this.domain.currentCritRecordIndex--;
-                this.setRecord( this.domain.currentGridResults[this.domain.currentCritRecordIndex]/* , this.Scope */ );
+                this.setRecord( this.domain.currentGridResults[this.domain.currentCritRecordIndex]);
             }
         }
     }
@@ -139,7 +129,7 @@ export class SpecificCalibrationComponent extends SpecificCalibrationCommonContr
         if ( !this.checkIfUnsavedDataAvailable() ) {
             if ( lodash.size(this.domain.currentGridResults) > 1 && this.domain.currentCritRecordIndex < lodash.size(this.domain.currentGridResults) - 1 ) {
                 this.domain.currentCritRecordIndex++;
-                this.setRecord( this.domain.currentGridResults[this.domain.currentCritRecordIndex]/* , this.Scope */ );
+                this.setRecord( this.domain.currentGridResults[this.domain.currentCritRecordIndex]);
             }
         }
     }
@@ -149,7 +139,7 @@ export class SpecificCalibrationComponent extends SpecificCalibrationCommonContr
         if ( !this.checkIfUnsavedDataAvailable() ) {
             if ( lodash.size(this.domain.currentGridResults) > 1 ) {
                 this.domain.currentCritRecordIndex = 0;
-                this.setRecord( this.domain.currentGridResults[this.domain.currentCritRecordIndex]/* , this.Scope */ );
+                this.setRecord( this.domain.currentGridResults[this.domain.currentCritRecordIndex]);
             }
         }
     }
@@ -159,7 +149,7 @@ export class SpecificCalibrationComponent extends SpecificCalibrationCommonContr
         if ( !this.checkIfUnsavedDataAvailable() ) {
             if ( lodash.size(this.domain.currentGridResults) > 1 ) {
                 this.domain.currentCritRecordIndex = this.domain.currentGridResults.length - 1;
-                this.setRecord( this.domain.currentGridResults[this.domain.currentCritRecordIndex]/* , this.Scope */ );
+                this.setRecord( this.domain.currentGridResults[this.domain.currentCritRecordIndex]);
             }
         }
     }
@@ -171,16 +161,13 @@ export class SpecificCalibrationComponent extends SpecificCalibrationCommonContr
 
     createNewCrit (): void {
         this.domain.doCreateNew = true;
-        // this.critCodeScope.$broadcast( 'CREATE_NEW_CRIT' );
         this.domain.dispatchEvent('CREATE_NEW_CRIT');
-        // this.$state.go('app.specificcalibration.specificcalibrationdetail');
         this.uiRouter.stateService.go('app.specificcalibration.specificcalibrationdetail');
     }
 
     deleteRecord (): void {
         if ( !this.domain.deleteDisable && !this.domain.recordCreationInProcess && this.domain.selectedListRow ) {
             this.warningYesNoMessage = this.getVariMessage('DELETE_RECORD_CONFIRM');
-            // angular.element( '#specificCalibrationYesNoParentWarningModal' ).modal( 'show' );
             showModal('#specificCalibrationYesNoParentWarningModal');
         }
     }
@@ -196,7 +183,6 @@ export class SpecificCalibrationComponent extends SpecificCalibrationCommonContr
                 if ( !lodash.isEmpty(data.message) ) {
                     this.warningMessage = this.getVariMessage(data.message);
                     this.focusId = null;
-                    // angular.element( '#specificCalibrationParentWarningModal' ).modal( 'show' );
                     showModal('#specificCalibrationParentWarningModal');
                 } else {
                     if ( lodash.size(this.domain.criteriaGridData) > 0 ) {
@@ -215,7 +201,6 @@ export class SpecificCalibrationComponent extends SpecificCalibrationCommonContr
                     this.domain.modifiedCritRecord = null;
                     this.updateHeaderInfo();
                     console.log( "GOING TO LIST!" );
-                    // this.$state.go( 'app.specificcalibration.specificcalibrationlist' );
                     this.uiRouter.stateService.go('app.specificcalibration.specificcalibrationlist');
                 }
             } );
@@ -231,12 +216,11 @@ export class SpecificCalibrationComponent extends SpecificCalibrationCommonContr
             this.domain.recordCreationInProcess = false;
             this.updateButtons();
             this.updateTextRevision();
-            // this.critCodeScope.$broadcast( 'CRIT_RECORD_CHANGED_OR_SAVED_OR_CANCELED' );
             this.domain.dispatchEvent('CRIT_RECORD_CHANGED_OR_SAVED_OR_CANCELED');
         });
     }
 
-    copyCommonCriterion ( commonCriterion: any/* TODO: type check */ ): any/* TODO: type check */ {
+    copyCommonCriterion ( commonCriterion: any ): any {// TODO: no use
         let newCommonCriterion = {};
         for ( let key in commonCriterion ) {
             newCommonCriterion[key] = commonCriterion[key];
@@ -273,13 +257,11 @@ export class SpecificCalibrationComponent extends SpecificCalibrationCommonContr
                     this.mergeHeaderInfoToDataToBeSaved( this.domain.headerData, this.domain.modifiedCritRecord );
                     if ( !this.domain.modifiedCritRecord.critCode || this.domain.modifiedCritRecord.critCode.trim() == '') {
                         this.warningMessage = this.getVariMessage('ENTER_CRIT_CODE_BEFORE_CONTINUING');
-                        // angular.element( "#specificCalibrationParentWarningModal" ).modal( "show" );
                         showModal('#specificCalibrationParentWarningModal');
                         return;
                     }
                     if (!this.domain.modifiedCritRecord.toolNum || this.domain.modifiedCritRecord.toolNum.trim() == '' ) {
                         this.warningMessage = this.getVariMessage('TOOL_NUM_REQUIRED');
-                        // angular.element( "#specificCalibrationParentWarningModal" ).modal( "show" );
                         showModal('#specificCalibrationParentWarningModal');
                         return;
                     }
@@ -290,7 +272,7 @@ export class SpecificCalibrationComponent extends SpecificCalibrationCommonContr
         });
     }
 
-    mergeHeaderInfoToDataToBeSaved ( objToBeMerged: any, objToBeMergedWith: any ): any {/* TODO: type check */
+    mergeHeaderInfoToDataToBeSaved ( objToBeMerged: GtCalCriteriaExt, objToBeMergedWith: GtCalCriteriaSpecificCalibrationRequestDTOExt ): GtCalCriteriaSpecificCalibrationRequestDTOExt {
         $log.info( "mergeHeaderInfoToDataToBeSaved" );
         Object.keys( objToBeMerged ).forEach( key => {
             if (key != "critCode") {
@@ -300,7 +282,7 @@ export class SpecificCalibrationComponent extends SpecificCalibrationCommonContr
         return objToBeMergedWith;
     }
 
-    saveDataToDb (useHist?: any/* TODO: type check */): void {
+    saveDataToDb (useHist?: string): void {
         $log.info( "saveDataToDb" );
         let params: GtCalCriteriaSpecificCalibrationRequestDTO = lodash.cloneDeep(this.domain.modifiedCritRecord);
         if (params.critSn == 0) {
@@ -312,28 +294,23 @@ export class SpecificCalibrationComponent extends SpecificCalibrationCommonContr
             params.useHist = useHist;
         }
         params.requiredToolsList = this.domain.requiredToolsList;
-        //this.specificCalibrationService.SaveOrUpdateSpecificCalibration( params ).then( data =>{
         this.specificCalibrationService.SaveOrUpdateSpecificCalibration( params ).subscribe( data =>{
             $log.info( "saveDataToDb result: ", data );
             if ( !lodash.isEmpty(data.message) ) {
                 if ( data.message == "DUPLICATE_CRITERIA_RECORD" ) {
                     this.warningMessage = this.vari[0][data.message];
-                    // angular.element( "#specificCalibrationParentWarningModal" ).modal( "show" );
                     showModal('#specificCalibrationParentWarningModal');
                 } else if ( data.message == "IP_CRIT_NOT_FOUND" ) {
                     this.warningMessage = this.vari[0][data.message];
-                    // angular.element( "#specificCalibrationParentWarningModal" ).modal( "show" );
                     showModal('#specificCalibrationParentWarningModal');
                 } else if ( data.message == "USE_COMM_HISTORY" ) {
                     this.warningYesNoMessage = this.vari[0].USE_COMM_HISTORY;
-                    // angular.element( '#specificCalibrationYesNoParentWarningModal' ).modal( 'show' );
                     showModal('#specificCalibrationYesNoParentWarningModal');
                 } else {
                     this.saveFunc = this.saveDataToDb;
                     this.handleValidationErrors( data.message );
                 }
             } else {
-                // this.domain.modifiedCritRecord = null;
                 if ( !params.isNew ) {
                     let index: number = this.domain.criteriaGridData.indexOf( this.domain.selectedListRow );
                     if ( index != -1 ) {
@@ -345,7 +322,7 @@ export class SpecificCalibrationComponent extends SpecificCalibrationCommonContr
                     this.domain.currentGridResults.push( data.gtCalCriteria );
                     this.domain.currentCritRecordIndex = this.domain.currentGridResults.length - 1;
                 }
-                this.setRecord( data.gtCalCriteria/* , this.Scope */ );
+                this.setRecord( data.gtCalCriteria);
             }
         } );
     }
@@ -408,7 +385,7 @@ export class SpecificCalibrationComponent extends SpecificCalibrationCommonContr
     }
 
     handleValidationErrors ( message: string ): void {
-        let errors: any;
+        let errors: any = null;
         let isJson: boolean = true;
         let self = this;
         try {
@@ -418,7 +395,6 @@ export class SpecificCalibrationComponent extends SpecificCalibrationCommonContr
         }
         if ( message.indexOf( "exception" ) >= 0 || !isJson ) {
             this.warningMessage = this.getVariMessage( message );
-            // angular.element( '#specificCalibrationParentWarningModal' ).modal( 'show' );
             showModal('#specificCalibrationParentWarningModal');
         } else {
             this.warningMessage = '' ;
@@ -452,14 +428,12 @@ export class SpecificCalibrationComponent extends SpecificCalibrationCommonContr
             } );
 
             if ( !this.validData ) {
-                // If there are Errors, user cannot continue.
                 this.domain.savedDataWarningMsgs = [];
                 this.warningMessage = errorMsg;
-                // angular.element( '#specificCalibrationParentWarningModal' ).modal( 'show' );
                 showModal('#specificCalibrationParentWarningModal');
             } else {
                 // If there are Warnings, user must accept them to continue
-                if ( !lodash.isEmpty(this.domain.savedDataWarningMsgs)/* TODO: is it a 2D array? */ ) {
+                if ( !lodash.isEmpty(this.domain.savedDataWarningMsgs)) {
                     this.showNextWarningMessage();
                 }
             }
@@ -475,7 +449,6 @@ export class SpecificCalibrationComponent extends SpecificCalibrationCommonContr
             this.domain.focusId = key;
             let createWarningMessage = this.vari[0][ekey];
             this.warningYesNoMessage = createWarningMessage.replace( "%1%", this.vari[0][dkey] );
-            // angular.element( '#specificCalibrationYesNoParentWarningModal' ).modal( 'show' );
             showModal('#specificCalibrationYesNoParentWarningModal');
             return false;
         } else {
@@ -487,18 +460,10 @@ export class SpecificCalibrationComponent extends SpecificCalibrationCommonContr
 
     doFocus (): void {
         if ( this.domain.focusId ) { //set focus for validation.
-            $( '#' + this.domain.focusId ).focus();
+            $( '#' + this.domain.focusId ).trigger('focus');
             this.domain.focusId = "";
         }
     }
-
-    // checkIfHeaderValuesEmpty () {
-    //     $log.info( "checkIfHeaderValuesEmpty" );
-    //     if ( !this.domain.headerData || this.isEmptyOrNull( this.domain.headerData.critCode ) ) {
-    //         return true;
-    //     }
-    //     return false;
-    // }
 
     isEmptyOrNull ( fieldValue: string ): boolean {
         if ( !fieldValue || fieldValue.trim() == "" ) {
@@ -507,7 +472,7 @@ export class SpecificCalibrationComponent extends SpecificCalibrationCommonContr
     }
 
     checkGoingToStateToSaveModifiedData (transitionInfo: StateTransitionInfo): boolean {
-        let goingToState: string = transitionInfo.goingToState;/* TODO: replace getGoingToState() */
+        let goingToState: string = transitionInfo.goingToState;
         if ( goingToState == "app.specificcalibration.specificcalibrationdetail"
             || goingToState == "app.specificcalibration.specificcalibrationreview" ) {
             return false;
@@ -524,7 +489,6 @@ export class SpecificCalibrationComponent extends SpecificCalibrationCommonContr
                 "stockRoomList": this.userData.gtData.stockRoomList,
                 "readOnly":      true
             };
-            // openAssetNumberFindForm(this, false, gtData, null);
             this.assetNumberFindFormComponent.loadComponent().then(component => {
                 component.showFindForm(false, gtData, null);
             })
@@ -532,7 +496,6 @@ export class SpecificCalibrationComponent extends SpecificCalibrationCommonContr
     }
 
     assetNumberFindFormGridClickOK(response: AssetNumberFindFormResponseType): void {
-        // angular.element('#assetNumberQuery').modal('hide');
         hideModal('#assetNumberQuery');
         if (lodash.size(response.selectedRows) > 0) {
             this.domain.toolNum = response.selectedRows[0].toolNum;
