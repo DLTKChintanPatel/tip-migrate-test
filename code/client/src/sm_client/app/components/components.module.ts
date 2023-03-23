@@ -135,6 +135,9 @@ import { DefaultCalibrationModule } from "./codeMaintenance/defaultCalibration/d
 import { DmHeaderPageModule } from "./codeMaintenance/dmHeaderPage/dmHeaderPage.module";
 import { ProgramToNcrApprovalRelationModule } from "./nonconformance/ncAdministration/ncGeneral/programToNcrApprovalRelation/programToNcrApprovalRelation.module";
 import { ProjectToNcrApprovalRelationModule } from "./nonconformance/ncAdministration/ncGeneral/projectToNcrApprovalRelation/projectToNcrApprovalRelation.module";
+import { IpMainModule } from "./ipInspectAdministration/ipMain/ipMain.module";
+import { ViewDpmResultsModule } from "./serializedTestInspection/snProcess/viewDpmResults/viewDpmResults.module";
+import { LoggedInUsersModule } from "./accessControl/acAdministration/acGeneral/loggedInUsers/loggedInUsers.module";
 import { TraceableElementTransactionsModule } from "./serializedTestInspection/snGeneral/traceableElementTransactions/traceableElementTransactions.module";
 
 @NgModule({
@@ -229,6 +232,7 @@ import { TraceableElementTransactionsModule } from "./serializedTestInspection/s
     RiDefaultCriteriaModule,
     IpTypeParamsModule,
     OperationToCommonRelationModule,
+    LoggedInUsersModule,
     MotdModule,
     WorkOrderTravellerModule,
     // SampleMethodToSampleSizeModule,
@@ -279,6 +283,9 @@ import { TraceableElementTransactionsModule } from "./serializedTestInspection/s
     DmHeaderPageModule,
     ProgramToNcrApprovalRelationModule,
     ProjectToNcrApprovalRelationModule,
+    IpMainModule,
+
+    ViewDpmResultsModule,
     TraceableElementTransactionsModule
   ],
   entryComponents: []

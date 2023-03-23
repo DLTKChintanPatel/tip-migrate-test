@@ -365,7 +365,8 @@ export class CaFollowUpComponent extends CorrectiveActionCommonController implem
                 }
 
                 this.applyMenuItemAccess();
-                this.setEmptyDataSourceIfNullAndDefaultValues(this.followUpView, this.reinspectionResultView, this.effectivityView, this.d6PermanentCorrectiveView,  this.adminDrawerView, this.popupView);
+                this.assingViewDataSources(this.followUpView, this.reinspectionResultView, this.effectivityView, this.d6PermanentCorrectiveView,  this.adminDrawerView, this.popupView);
+                // this.setEmptyDataSourceIfNullAndDefaultValues(this.followUpView, this.reinspectionResultView, this.effectivityView, this.d6PermanentCorrectiveView,  this.adminDrawerView, this.popupView);
                 let combinedArrayOfAllSection = [ this.followUpView, this.reinspectionResultView, this.effectivityView, this.d6PermanentCorrectiveView, this.adminDrawerView, this.popupView ];
 				this.disableIconsForViewOnlyUsers(combinedArrayOfAllSection);
 				this.lookUpUIElementById = uiLayoutUtils.createAndLoadLookUpMap(combinedArrayOfAllSection);
@@ -838,9 +839,19 @@ export class CaFollowUpComponent extends CorrectiveActionCommonController implem
         this.formatDatesUX( this.caRecord );
         this.loadMemoText();
         this.resetMemoTextFlags();
-        this.setEmptyDataSourceIfNullAndDefaultValues( this.followUpView, this.reinspectionResultView, this.effectivityView, this.d6PermanentCorrectiveView, this.adminDrawerView, this.popupView );
-		this.updateUiElementDataSource();
+        this.assingViewDataSources(this.followUpView, this.reinspectionResultView, this.effectivityView, this.d6PermanentCorrectiveView,  this.adminDrawerView, this.popupView);
+        // this.setEmptyDataSourceIfNullAndDefaultValues( this.followUpView, this.reinspectionResultView, this.effectivityView, this.d6PermanentCorrectiveView, this.adminDrawerView, this.popupView );
+		// this.updateUiElementDataSource();
 		this.domain.allAttachmentBarSettings = this.getAllAttachmentBarSettings();
+    }
+
+    assingViewDataSources(followUpView, reinspectionResultView, effectivityView, d6PermanentCorrectiveView, adminDrawerView, popupView) {
+        this.assignUILayoutDataSources(followUpView);
+        this.assignUILayoutDataSources(reinspectionResultView);
+        this.assignUILayoutDataSources(effectivityView);
+        this.assignUILayoutDataSources(d6PermanentCorrectiveView);
+        this.assignUILayoutDataSources(adminDrawerView);
+        this.assignUILayoutDataSources(popupView);
     }
 
 	updateUiElementDataSource(): void {
@@ -952,7 +963,7 @@ export class CaFollowUpComponent extends CorrectiveActionCommonController implem
         this.warningMessage = '';
         if ( this.caRecord.caFlwOk !== 'T' ) {
             this.warningMessage = this.vari[0].CHECK_VERIFIED_WARN;
-            this.lookUpUIElementById['caFlwOk'].drawRedBorder = true;
+            this.lookUpUIElementById.get("caFlwOk").drawRedBorder = true;
         }  else if ( this.caRecord.pcaEffectivityVerified === 'F' && this.caType.effectiveness === 'T' && this.caType.typeStyle === 'T' ) {
             this.warningMessage = this.vari[0].CHECK_PCA_VERIFIED_WARN;
         }

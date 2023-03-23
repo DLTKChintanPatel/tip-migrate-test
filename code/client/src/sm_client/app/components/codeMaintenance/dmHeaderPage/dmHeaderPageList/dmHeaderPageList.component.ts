@@ -130,7 +130,7 @@ export class DmHeaderPageList extends BaseComponentController implements OnInit,
                     e.component.selectRowsByIndexes([0]);
                     self.dmHeaderPageRowData = e.component.getSelectedRowsData();
                     if (self.dmHeaderPageRowData) {
-                        this.domain.currentSelectedRecord = self.dmHeaderPageRowData;
+                        this.domain.currentSelectedRecord = self.dmHeaderPageRowData[0];
                         this.domain.currentSelectedRecordOriginalData = lodash.cloneDeep(this.domain.currentSelectedRecord);
                     }
                 } else if (lastSelectedRow) {

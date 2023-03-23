@@ -1,11 +1,12 @@
+<!-- --ignore-html-conversion -->
 <div class="page-bar">
     <ul class="page-breadcrumb">
         <li>
-            <a ui-sref="app.dashboard">{{vm.vari[0].HOME}}</a>
+            <a uiSref="app.dashboard">{{vari[0].HOME}}</a>
             <i class="fa fa-circle"></i>
         </li>
         <li>
-            <a ui-sref="app.masterdata.mdrouting.mdroutingquery">{{vm.vari[0].ROUTING}}</a>
+            <a uiSref="app.masterdata.mdrouting.mdroutingquery">{{vari[0].ROUTING}}</a>
         </li>
     </ul>
 </div>
@@ -14,39 +15,39 @@
 <div class="white-bk">
     <div class="row">
         <div class="col-md-6">
-            <label class="sr-cat-header-fontsize wrap-lablel" style="width:160px" ng-attr-title="{{vm.vari[0].ROUTING}}">{{vm.vari[0].ROUTING}}</label>
+            <label class="sr-cat-header-fontsize wrap-lablel" style="width:160px" attr.title="{{vari[0].ROUTING}}">{{vari[0].ROUTING}}</label>
         </div>
         <div class="col-md-6">
             <div class="pull-right">
-                <button class="btn btn-md btn-primary" ng-disabled="!vm.allowCopy() || vm.domain.screenIsViewOnly" ng-click="vm.openCopyRouting()" >{{vm.vari[0].COPY_ROUTING}}</button>
-                <button class="btn" ng-attr-title="{{vm.vari[0].BEGINNING}}" ng-disabled="!vm.allowFirst()" ng-click="vm.firstRecord()">
+                <button class="btn btn-md btn-primary" [disabled]="!allowCopy() || domain.screenIsViewOnly" (click)="openCopyRouting()" >{{vari[0].COPY_ROUTING}}</button>
+                <button class="btn" attr.title="{{vari[0].BEGINNING}}" [disabled]="!allowFirst()" (click)="firstRecord()">
                     <i class="glyphicon glyphicon-step-backward noMargin"></i>
                 </button>
-                <button class="btn" ng-attr-title="{{vm.vari[0].BACK}}" ng-disabled="!vm.allowPrev()" ng-click="vm.prevRecord()">
+                <button class="btn" attr.title="{{vari[0].BACK}}" [disabled]="!allowPrev()" (click)="prevRecord()">
                     <i class="glyphicon glyphicon-backward noMargin"></i>
                 </button>
-                <button class="btn" ng-attr-title="{{vm.vari[0].FORWARD}}" ng-disabled="!vm.allowNext()" ng-click="vm.nextRecord()">
+                <button class="btn" attr.title="{{vari[0].FORWARD}}" [disabled]="!allowNext()" (click)="nextRecord()">
                     <i class="glyphicon glyphicon-forward noMargin"></i>
                 </button>
-                <button class="btn" ng-attr-title="{{vm.vari[0].END}}" ng-disabled="!vm.allowLast()" ng-click="vm.lastRecord()">
+                <button class="btn" attr.title="{{vari[0].END}}" [disabled]="!allowLast()" (click)="lastRecord()">
                     <i class="glyphicon glyphicon-step-forward noMargin"></i>
                 </button>
-                <button class="btn" ng-attr-title="{{vm.vari[0].NEW}}" ng-hide="vm.domain.routingData.routeCode.rstatus == 'I'" ng-disabled="!vm.allowCreate()" ng-click="vm.createRouting()" >
+                <button class="btn" attr.title="{{vari[0].NEW}}" [hidden]="domain.routingData?.routeCode?.rstatus == 'I'" [disabled]="!allowCreate()" (click)="createRouting()" >
                     <i class="glyphicon glyphicon-plus noMargin"></i>
                 </button>
-                <button class="btn" ng-attr-title="{{vm.vari[0].DELETE}}" ng-hide="vm.domain.routingData.routeCode.rstatus == 'I'" ng-disabled="!vm.domain.selectedRouting || !vm.allowDelete() || vm.domain.screenIsViewOnly || vm.domain.isRouteReadOnly" ng-click="vm.requestDelete()">
+                <button class="btn" attr.title="{{vari[0].DELETE}}" [hidden]="domain.routingData?.routeCode?.rstatus == 'I'" [disabled]="!domain.selectedRouting || !allowDelete() || domain.screenIsViewOnly || domain.isRouteReadOnly" (click)="requestDelete()">
                     <i class="glyphicon glyphicon-minus noMargin"></i>
                 </button>
-                <button class="btn" ng-attr-title="{{vm.vari[0].SAVE}}" ng-hide="vm.domain.routingData.routeCode.rstatus == 'I'" ng-disabled="!vm.domain.recordEdited == true" ng-click="vm.requestSave()">
+                <button class="btn" attr.title="{{vari[0].SAVE}}" [hidden]="domain.routingData?.routeCode?.rstatus == 'I'" [disabled]="!domain.recordEdited == true" (click)="requestSave()">
                     <i class="glyphicon glyphicon-ok noMargin"></i>
                 </button>
-                <button class="btn" ng-attr-title="{{vm.vari[0].CANCEL}}" ng-hide="vm.domain.routingData.routeCode.rstatus == 'I'" ng-disabled="!vm.domain.recordEdited == true" ng-mousedown="vm.cancelRouting()">
+                <button class="btn" attr.title="{{vari[0].CANCEL}}" [hidden]="domain.routingData?.routeCode?.rstatus == 'I'" [disabled]="!domain.recordEdited == true" (mousedown)="cancelRouting()">
                     <i class="glyphicon glyphicon-remove noMargin"></i>
                 </button>
-                <button class="btn btn-primary" ng-attr-title="{{vm.vari[0].REACTIVATE}}" ng-disabled = 'vm.domain.screenIsViewOnly' ng-hide="vm.domain.routingData.routeCode.rstatus != 'I' || vm.domain.routingData.routeCode.planNumber != 0" ng-click="vm.reactivateRoutingInit()">
-                    {{vm.vari[0].REACTIVATE}}
+                <button class="btn btn-primary" attr.title="{{vari[0].REACTIVATE}}" [disabled] = 'domain.screenIsViewOnly' [hidden]="domain.routingData?.routeCode?.rstatus != 'I' || domain.routingData?.routeCode?.planNumber != 0" (click)="reactivateRoutingInit()">
+                    {{vari[0].REACTIVATE}}
                 </button>
-                <button class="btn" ng-attr-title="{{vm.vari[0].AUDIT_HISTORY}}" ng-disabled="!vm.domain.selectedRouting" ng-click="vm.openAuditHistory()">
+                <button class="btn" attr.title="{{vari[0].AUDIT_HISTORY}}" [disabled]="!domain.selectedRouting" (click)="openAuditHistory()">
                     <i class="fa fa-history noMargin"></i>
                 </button>
             </div>
@@ -54,51 +55,51 @@
     </div>
     <div class="row">
         <div class="col-md-3">
-            <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].ROUTE_CODE}}">{{vm.vari[0].ROUTE_CODE}}</label>
-            <input type="text" class="form-control" ng-model="vm.domain.routingData.routeCode.routeCode" readonly name="none" autocomplete="off"
-            ng-focus="vm.helpModalListener(vm.vari[0].ROUTE_CODE, 'Route_Code', '655f5868b0bfa326f5091f8bb236bdd78c168c072c7bf90583fd98bd6957f9f6:0')" >
+            <label class="wrap-lablel" attr.title="{{vari[0].ROUTE_CODE}}">{{vari[0].ROUTE_CODE}}</label>
+            <input type="text" class="form-control" [(ngModel)]="domain.routingData.routeCode.routeCode" readonly name="none" autocomplete="off"
+            (focus)="helpModalListener(vari[0].ROUTE_CODE, 'Route_Code', '655f5868b0bfa326f5091f8bb236bdd78c168c072c7bf90583fd98bd6957f9f6:0')" >
         </div>
         <div class="col-md-2">
-            <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].ROUTE_REVISION}}">{{vm.vari[0].ROUTE_REVISION}}</label>
-            <input type="text" class="form-control" ng-model="vm.domain.routingData.routeCode.routeRev" readonly name="none" autocomplete="off"
-            ng-focus="vm.helpModalListener(vm.vari[0].ROUTE_REVISION, 'Route_Revision', '655f5868b0bfa326f5091f8bb236bdd78c168c072c7bf90583fd98bd6957f9f6:1')" >
+            <label class="wrap-lablel" attr.title="{{vari[0].ROUTE_REVISION}}">{{vari[0].ROUTE_REVISION}}</label>
+            <input type="text" class="form-control" [(ngModel)]="domain.routingData.routeCode.routeRev" readonly name="none" autocomplete="off"
+            (focus)="helpModalListener(vari[0].ROUTE_REVISION, 'Route_Revision', '655f5868b0bfa326f5091f8bb236bdd78c168c072c7bf90583fd98bd6957f9f6:1')" >
         </div>
         <div class="col-md-2">
-            <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].ROUTING_NUMBER}}">{{vm.vari[0].ROUTING_NUMBER}}</label>
-            <input type="text" class="form-control" ng-model="vm.domain.routingData.routeCode.routeNumber" readonly name="none" autocomplete="off"
-            ng-focus="vm.helpModalListener(vm.vari[0].ROUTING_NUMBER, 'Routing_Number', '655f5868b0bfa326f5091f8bb236bdd78c168c072c7bf90583fd98bd6957f9f6:2')" >
+            <label class="wrap-lablel" attr.title="{{vari[0].ROUTING_NUMBER}}">{{vari[0].ROUTING_NUMBER}}</label>
+            <input type="text" class="form-control" [(ngModel)]="domain.routingData.routeCode.routeNumber" readonly name="none" autocomplete="off"
+            (focus)="helpModalListener(vari[0].ROUTING_NUMBER, 'Routing_Number', '655f5868b0bfa326f5091f8bb236bdd78c168c072c7bf90583fd98bd6957f9f6:2')" >
         </div>
         <div class="col-md-3">
-            <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].MRP_REVISION}}">{{vm.vari[0].MRP_REVISION}}</label>
-            <input type="text" class="form-control" ng-model="vm.domain.routingData.routeCode.mrpRouteRev" readonly name="none" autocomplete="off"
-            ng-focus="vm.helpModalListener(vm.vari[0].MRP_REVISION, 'MRP_Revision', '655f5868b0bfa326f5091f8bb236bdd78c168c072c7bf90583fd98bd6957f9f6:3')" >
+            <label class="wrap-lablel" attr.title="{{vari[0].MRP_REVISION}}">{{vari[0].MRP_REVISION}}</label>
+            <input type="text" class="form-control" [(ngModel)]="domain.routingData.routeCode.mrpRouteRev" readonly name="none" autocomplete="off"
+            (focus)="helpModalListener(vari[0].MRP_REVISION, 'MRP_Revision', '655f5868b0bfa326f5091f8bb236bdd78c168c072c7bf90583fd98bd6957f9f6:3')" >
         </div>
         <div class="col-md-2">
-            <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].PLAN_NUMBER}}">{{vm.vari[0].PLAN_NUMBER}}</label>
-            <input type="text" class="form-control" ng-model="vm.domain.routingData.routeCode.planNumber" readonly name="none" autocomplete="off"
-            ng-focus="vm.helpModalListener(vm.vari[0].PLAN_NUMBER, 'PLAN_NUMBER', '655f5868b0bfa326f5091f8bb236bdd78c168c072c7bf90583fd98bd6957f9f6:4')" >
+            <label class="wrap-lablel" attr.title="{{vari[0].PLAN_NUMBER}}">{{vari[0].PLAN_NUMBER}}</label>
+            <input type="text" class="form-control" [(ngModel)]="domain.routingData.routeCode.planNumber" readonly name="none" autocomplete="off"
+            (focus)="helpModalListener(vari[0].PLAN_NUMBER, 'PLAN_NUMBER', '655f5868b0bfa326f5091f8bb236bdd78c168c072c7bf90583fd98bd6957f9f6:4')" >
         </div>
     </div>
     <div class="row">
         <div class="col-md-5">
-            <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DESCRIPTION}}">{{vm.vari[0].DESCRIPTION}}</label>
-            <input type="text" class="form-control" ng-model="vm.domain.routingData.routeCode.routeDesc" readonly name="none" autocomplete="off"
-            ng-focus="vm.helpModalListener(vm.vari[0].DESCRIPTION, 'Description', '655f5868b0bfa326f5091f8bb236bdd78c168c072c7bf90583fd98bd6957f9f6:5')" >
+            <label class="wrap-lablel" attr.title="{{vari[0].DESCRIPTION}}">{{vari[0].DESCRIPTION}}</label>
+            <input type="text" class="form-control" [(ngModel)]="domain.routingData.routeCode.routeDesc" readonly name="none" autocomplete="off"
+            (focus)="helpModalListener(vari[0].DESCRIPTION, 'Description', '655f5868b0bfa326f5091f8bb236bdd78c168c072c7bf90583fd98bd6957f9f6:5')" >
         </div>
         <div class="col-md-2">
-            <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].ALTERNATE}}">{{vm.vari[0].ALTERNATE}}</label>
-            <input type="text" maxlength = "60" class="form-control" ng-model="vm.domain.routingData.routeCode.alternate" readonly name="none" autocomplete="off"
-            ng-focus="vm.helpModalListener(vm.vari[0].ALTERNATE, 'Alternate_Routing', '655f5868b0bfa326f5091f8bb236bdd78c168c072c7bf90583fd98bd6957f9f6:6')" >
+            <label class="wrap-lablel" attr.title="{{vari[0].ALTERNATE}}">{{vari[0].ALTERNATE}}</label>
+            <input type="text" maxlength = "60" class="form-control" [(ngModel)]="domain.routingData.routeCode.alternate" readonly name="none" autocomplete="off"
+            (focus)="helpModalListener(vari[0].ALTERNATE, 'Alternate_Routing', '655f5868b0bfa326f5091f8bb236bdd78c168c072c7bf90583fd98bd6957f9f6:6')" >
         </div>
         <div class="col-md-3">
-            <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].HOST_ORGANIZATION}}">{{vm.vari[0].HOST_ORGANIZATION}}</label>
-            <input type="text" class="form-control" ng-model="vm.domain.routingData.routeCode.hostOrganization" readonly name="none" autocomplete="off"
-            ng-focus="vm.helpModalListener(vm.vari[0].HOST_ORGANIZATION, 'Host_Organization', '655f5868b0bfa326f5091f8bb236bdd78c168c072c7bf90583fd98bd6957f9f6:7')" >
+            <label class="wrap-lablel" attr.title="{{vari[0].HOST_ORGANIZATION}}">{{vari[0].HOST_ORGANIZATION}}</label>
+            <input type="text" class="form-control" [(ngModel)]="domain.routingData.routeCode.hostOrganization" readonly name="none" autocomplete="off"
+            (focus)="helpModalListener(vari[0].HOST_ORGANIZATION, 'Host_Organization', '655f5868b0bfa326f5091f8bb236bdd78c168c072c7bf90583fd98bd6957f9f6:7')" >
         </div>
         <div class="col-md-2">
-            <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].PLAN_REVISION}}">{{vm.vari[0].PLAN_REVISION}}</label>
-            <input type="text" class="form-control" ng-model="vm.domain.routingData.routeCode.planRevision" readonly name="none" autocomplete="off"
-            ng-focus="vm.helpModalListener(vm.vari[0].PLAN_REVISION, 'PLAN_REVISION', '655f5868b0bfa326f5091f8bb236bdd78c168c072c7bf90583fd98bd6957f9f6:8')" >
+            <label class="wrap-lablel" attr.title="{{vari[0].PLAN_REVISION}}">{{vari[0].PLAN_REVISION}}</label>
+            <input type="text" class="form-control" [(ngModel)]="domain.routingData.routeCode.planRevision" readonly name="none" autocomplete="off"
+            (focus)="helpModalListener(vari[0].PLAN_REVISION, 'PLAN_REVISION', '655f5868b0bfa326f5091f8bb236bdd78c168c072c7bf90583fd98bd6957f9f6:8')" >
         </div>
     </div>
 </div>
@@ -106,28 +107,28 @@
     <div class="row"> 
         <div class="col-md-12">  
             <ul class="nav nav-tabs" role="tablist">
-                <li id="query" role="presentation" ui-sref-active="active" style="max-width:18em">
-                    <a id="tab_0" ng-attr-title="{{vm.vari[0].QUERY}}" class="inner_tab wrap-lablel" ui-sref="app.masterdata.mdrouting.mdroutingquery"
+                <li id="query" role="presentation" uiSrefActive="active" style="max-width:18em">
+                    <a id="tab_0" attr.title="{{vari[0].QUERY}}" class="inner_tab wrap-lablel" uiSref="app.masterdata.mdrouting.mdroutingquery"
                         aria-controls="" role="tab">
-                            {{vm.vari[0].QUERY}}
+                            {{vari[0].QUERY}}
                         </a>
                 </li>
-                <li id="list" role="presentation" ui-sref-active="active" style="max-width:18em">
-                    <a id="tab_1" ng-attr-title="{{vm.vari[0].LIST}}" class="inner_tab wrap-lablel" ui-sref="app.masterdata.mdrouting.mdroutinglist"
+                <li id="list" role="presentation" uiSrefActive="active" style="max-width:18em">
+                    <a id="tab_1" attr.title="{{vari[0].LIST}}" class="inner_tab wrap-lablel" uiSref="app.masterdata.mdrouting.mdroutinglist"
                         aria-controls="" role="tab">
-                            {{vm.vari[0].LIST}}
+                            {{vari[0].LIST}}
                         </a>
                 </li>
-                <li id="routing" role="presentation" ui-sref-active="active" style="max-width:18em">
-                    <a id="tab_2" ng-attr-title="{{vm.vari[0].ROUTING}}" class="inner_tab wrap-lablel" ui-sref="app.masterdata.mdrouting.mdroutingroute"
+                <li id="routing" role="presentation" uiSrefActive="active" style="max-width:18em">
+                    <a id="tab_2" attr.title="{{vari[0].ROUTING}}" class="inner_tab wrap-lablel" uiSref="app.masterdata.mdrouting.mdroutingroute"
                         aria-controls="" role="tab">
-                            {{vm.vari[0].ROUTING}}
+                            {{vari[0].ROUTING}}
                         </a>
                 </li>
-                <li id="stepRelation" role="presentation" ui-sref-active="active" style="max-width:18em">
-                    <a id="tab_3" ng-attr-title="{{vm.vari[0].OPERATION_STEP_RELATION}}" class="inner_tab wrap-lablel" ui-sref="app.masterdata.mdrouting.mdroutingopstep"
+                <li id="stepRelation" role="presentation" uiSrefActive="active" style="max-width:18em">
+                    <a id="tab_3" attr.title="{{vari[0].OPERATION_STEP_RELATION}}" class="inner_tab wrap-lablel" uiSref="app.masterdata.mdrouting.mdroutingopstep"
                         aria-controls="" role="tab">
-                            {{vm.vari[0].OPERATION_STEP_RELATION}}
+                            {{vari[0].OPERATION_STEP_RELATION}}
                         </a>
                 </li>
             </ul>
@@ -142,10 +143,10 @@
     <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">
         <div class="modal-content">
             <div class="modal-body">
-                {{vm.warningMessage}}
+                {{warningMessage}}
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn-sm btn-primary" data-dismiss="modal">{{vm.vari[0].OK}}</button>
+                <button type="button" class="btn-sm btn-primary" data-dismiss="modal">{{vari[0].OK}}</button>
             </div>
         </div>
     </div>
@@ -156,11 +157,11 @@
     <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">
         <div class="modal-content">
             <div class="modal-body">
-                {{vm.warningMessage}}
+                {{warningMessage}}
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn-sm btn-primary" data-dismiss="modal">{{vm.vari[0].NO}}</button>
-                <button type="button" class="btn-sm btn-primary" ng-click="vm.modelYes()" data-dismiss="modal">{{vm.vari[0].YES}}</button>
+                <button type="button" class="btn-sm btn-primary" data-dismiss="modal">{{vari[0].NO}}</button>
+                <button type="button" class="btn-sm btn-primary" (click)="modelYes()" data-dismiss="modal">{{vari[0].YES}}</button>
             </div>
         </div>
     </div>
@@ -171,18 +172,18 @@
     <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px; width: 80%;">
         <div class="modal-content">
             <div class="modal-header">
-                <h5 class="modal-title text-center">{{vm.vari[0].ROUTING_HISTORY}}</h5>
+                <h5 class="modal-title text-center">{{vari[0].ROUTING_HISTORY}}</h5>
             </div>
             <div class="modal-body">
                 <ul class="nav nav-tabs" role="tablist">
-                    <li role="presentation" class="active"  ui-sref-active="active" style="max-width:14em">
-                        <a ng-attr-title="{{vm.vari[0].ROUTE_CODE_HISTORY}}" href="#historyRouteCode" data-toggle="tab" class="inner_tab wrap-lablel" aria-controls="tab_disposition" role="tab">
-                            {{vm.vari[0].ROUTE_CODE_HISTORY}}
+                    <li role="presentation" class="active"  uiSrefActive="active" style="max-width:14em">
+                        <a attr.title="{{vari[0].ROUTE_CODE_HISTORY}}" href="#historyRouteCode" data-toggle="tab" class="inner_tab wrap-lablel" aria-controls="tab_disposition" role="tab">
+                            {{vari[0].ROUTE_CODE_HISTORY}}
                         </a>
                     </li>
-                    <li role="presentation"  ui-sref-active="active" style="max-width:14em">
-                        <a ng-attr-title="{{vm.vari[0].OPERATION_STEP_RELATION}}" href="#historyOpSteps" data-toggle="tab" class="inner_tab wrap-lablel" aria-controls="tab_disposition" role="tab">
-                            {{vm.vari[0].OPERATION_STEP_RELATION}}
+                    <li role="presentation"  uiSrefActive="active" style="max-width:14em">
+                        <a attr.title="{{vari[0].OPERATION_STEP_RELATION}}" href="#historyOpSteps" data-toggle="tab" class="inner_tab wrap-lablel" aria-controls="tab_disposition" role="tab">
+                            {{vari[0].OPERATION_STEP_RELATION}}
                         </a>
                     </li>
                 </ul>
@@ -191,27 +192,35 @@
                     <div id="historyRouteCode" class="tab-pane fade in active">
                         <div class="row">
                             <div class="col-sm-12">
-                                <tipgrid gridcontainer="vm.historyRouteCodeGridContainer" gridconfig="vm.historyRouteCodeGridConfig" results="vm.historyRouteCodeGridData" stategenericname="vm.historyRouteCodeGenericName"
-                                    selectedgridlayoutconfig="vm.selectedGridLayoutConfig[vm.historyRouteCodeGridContainer]" lang="vm.vari[0]" securitygroups="vm.securityGroups"
-                                    savestate="vm.saveGridConfigOkClick" deletestate="vm.onGridConfigDeleteClick" pagescope="vm">
-                                </tipgrid>
+                                <tip-grid-angular #historyRouteCodeGridComponent
+                                    [gridContainer]="historyRouteCodeGridContainer" 
+                                    [gridConfig]="historyRouteCodeGridConfig" 
+                                    [results]="historyRouteCodeGridData" 
+                                    [stateGenericName]="historyRouteCodeGenericName"
+                                    [lang]="vari[0]"
+                                    >
+                                </tip-grid-angular>
                             </div>
                         </div>
                     </div>
                     <div id="historyOpSteps" class="tab-pane">
                         <div class="row">
                             <div class="col-sm-12">
-                                <tipgrid gridcontainer="vm.historyOpStepsGridContainer" gridconfig="vm.historyOpStepsGridConfig" results="vm.historyOpStepsGridData" stategenericname="vm.historyOpStepsGenericName"
-                                    selectedgridlayoutconfig="vm.selectedGridLayoutConfig[vm.historyOpStepsGridContainer]" lang="vm.vari[0]" securitygroups="vm.securityGroups"
-                                    savestate="vm.saveGridConfigOkClick" deletestate="vm.onGridConfigDeleteClick" pagescope="vm">
-                                </tipgrid>
+                                <tip-grid-angular #historyOpStepGridComponent
+                                    [gridContainer]="historyOpStepsGridContainer" 
+                                    [gridConfig]="historyOpStepsGridConfig" 
+                                    [results]="historyOpStepsGridData" 
+                                    [stateGenericName]="historyOpStepsGenericName"
+                                    [lang]="vari[0]" 
+                                    >
+                                </tip-grid-angular>
                             </div>
                         </div>
                     </div>
                 </div>
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn-sm btn-primary" data-dismiss="modal">{{vm.vari[0].OK}}</button>
+                <button type="button" class="btn-sm btn-primary" data-dismiss="modal">{{vari[0].OK}}</button>
             </div>
         </div>
     </div>
@@ -222,83 +231,83 @@
     <div class="modal-dialog mode-lg" role="document" style="margin-top: 160px;">
         <div class="modal-content">
             <div class="modal-header">
-                <h5 class="modal-title">{{vm.vari[0].COPY_ROUTE_CODE}}</h5>
+                <h5 class="modal-title">{{vari[0].COPY_ROUTE_CODE}}</h5>
             </div>
             <div class="modal-body">
                 <div class="margin-btn-rows">
-                    <label>{{ vm.vari[0].COPY_FROM }}</label>
+                    <label>{{ vari[0].COPY_FROM }}</label>
                 </div>
                 <div class="row margin-btn-rows">
                     <div class="col-md-offset-1 col-sm-3">
-                        <label>{{ vm.vari[0].OLD_ROUTE_CODE }}</label>
+                        <label>{{ vari[0].OLD_ROUTE_CODE }}</label>
                     </div>
                     <div class="col-sm-7">
-                        <input type="text" class="form-control" readonly ng-model="vm.domain.routingData.routeCode.routeCode" name="none" autocomplete="off">
-                    </div>
-                </div>
-                <div class="row margin-btn-rows">
-                    <div class="col-md-offset-1 col-sm-3">
-                        <label>{{ vm.vari[0].OLD_DESCRIPTION }}</label>
-                    </div>
-                    <div class="col-sm-7">
-                        <input type="text" class="form-control" readonly ng-model="vm.domain.routingData.routeCode.routeDesc" name="none" autocomplete="off">
+                        <input type="text" class="form-control" readonly [(ngModel)]="domain.routingData.routeCode.routeCode" name="none" autocomplete="off">
                     </div>
                 </div>
                 <div class="row margin-btn-rows">
                     <div class="col-md-offset-1 col-sm-3">
-                        <label>{{ vm.vari[0].OLD_ROUTING_NUMBER }}</label>
+                        <label>{{ vari[0].OLD_DESCRIPTION }}</label>
                     </div>
                     <div class="col-sm-7">
-                        <input type="text" class="form-control" readonly ng-model="vm.domain.routingData.routeCode.routeNumber" name="none" autocomplete="off">
+                        <input type="text" class="form-control" readonly [(ngModel)]="domain.routingData.routeCode.routeDesc" name="none" autocomplete="off">
                     </div>
                 </div>
                 <div class="row margin-btn-rows">
                     <div class="col-md-offset-1 col-sm-3">
-                        <label>{{ vm.vari[0].OLD_MRP_REVISION }}</label>
+                        <label>{{ vari[0].OLD_ROUTING_NUMBER }}</label>
                     </div>
                     <div class="col-sm-7">
-                        <input type="text" class="form-control" readonly ng-model="vm.domain.routingData.routeCode.mrpRouteRev" name="none" autocomplete="off">
+                        <input type="text" class="form-control" readonly [(ngModel)]="domain.routingData.routeCode.routeNumber" name="none" autocomplete="off">
+                    </div>
+                </div>
+                <div class="row margin-btn-rows">
+                    <div class="col-md-offset-1 col-sm-3">
+                        <label>{{ vari[0].OLD_MRP_REVISION }}</label>
+                    </div>
+                    <div class="col-sm-7">
+                        <input type="text" class="form-control" readonly [(ngModel)]="domain.routingData.routeCode.mrpRouteRev" name="none" autocomplete="off">
                     </div>
                 </div>
                 <div class="margin-btn-rows">
-                    <label>{{ vm.vari[0].COPY_TO }}</label>
+                    <label>{{ vari[0].COPY_TO }}</label>
                 </div>
                 <div class="row margin-btn-rows">
                     <div class="col-md-offset-1 col-sm-3">
-                        <label>{{ vm.vari[0].NEW_ROUTE_CODE }}</label>
+                        <label>{{ vari[0].NEW_ROUTE_CODE }}</label>
                     </div>
                     <div class="col-sm-7">
-                        <input maxlength="32" type="text" class="form-control uppercase"   ng-model="vm.newRouteCode" capitalize="true" name="none" autocomplete="off">
-                    </div>
-                </div>
-                <div class="row margin-btn-rows">
-                    <div class="col-md-offset-1 col-sm-3">
-                        <label>{{ vm.vari[0].NEW_DESCRIPTION }}</label>
-                    </div>
-                    <div class="col-sm-7">
-                        <input maxlength="60" type="text" class="form-control"  ng-model="vm.newRouteCodeDesc" name="none" autocomplete="off">
+                        <input maxlength="32" type="text" class="form-control uppercase"   [(ngModel)]="newRouteCode" capitalize="true" name="none" autocomplete="off">
                     </div>
                 </div>
                 <div class="row margin-btn-rows">
                     <div class="col-md-offset-1 col-sm-3">
-                        <label>{{ vm.vari[0].NEW_ROUTING_NUMBER }}</label>
+                        <label>{{ vari[0].NEW_DESCRIPTION }}</label>
                     </div>
                     <div class="col-sm-7">
-                        <input type="number" max="9999999999" onKeyPress="if(this.value.length==10) return false;" class="form-control"  ng-model="vm.newRouteCodeNumber" name="none" autocomplete="off">
+                        <input maxlength="60" type="text" class="form-control"  [(ngModel)]="newRouteCodeDesc" name="none" autocomplete="off">
                     </div>
                 </div>
                 <div class="row margin-btn-rows">
                     <div class="col-md-offset-1 col-sm-3">
-                        <label>{{ vm.vari[0].NEW_MRP_REVISION }}</label>
+                        <label>{{ vari[0].NEW_ROUTING_NUMBER }}</label>
                     </div>
                     <div class="col-sm-7">
-                        <input type="text" maxlength="6" class="form-control"  ng-model="vm.mrpRouteRev" capitalize="true" maxlength="6" name="none" autocomplete="off">
+                        <input type="number" max="9999999999" onKeyPress="if(this.value.length==10) return false;" class="form-control"  [(ngModel)]="newRouteCodeNumber" name="none" autocomplete="off">
+                    </div>
+                </div>
+                <div class="row margin-btn-rows">
+                    <div class="col-md-offset-1 col-sm-3">
+                        <label>{{ vari[0].NEW_MRP_REVISION }}</label>
+                    </div>
+                    <div class="col-sm-7">
+                        <input type="text" maxlength="6" class="form-control"  [(ngModel)]="mrpRouteRev" capitalize="true" maxlength="6" name="none" autocomplete="off">
                     </div>
                 </div>
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-default" ng-mousedown="vm.cancelRouting()" data-dismiss="modal" ng-attr-title="{{vm.vari[0].CANCEL}}"><div class="fixed-length" style="width: 50px;">{{vm.vari[0].CANCEL}}</div></button>
-                <button type="button" class="btn btn-primary" ng-attr-title="{{vm.vari[0].OK}}" ng-click="vm.copyRouting()"><div class="fixed-length" style="width: 30px;">{{vm.vari[0].OK}}</div></button>
+                <button type="button" class="btn btn-default" (mousedown)="cancelRouting()" data-dismiss="modal" attr.title="{{vari[0].CANCEL}}"><div class="fixed-length" style="width: 50px;">{{vari[0].CANCEL}}</div></button>
+                <button type="button" class="btn btn-primary" attr.title="{{vari[0].OK}}" (click)="copyRouting()"><div class="fixed-length" style="width: 30px;">{{vari[0].OK}}</div></button>
             </div>
         </div>
     </div>

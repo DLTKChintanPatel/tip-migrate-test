@@ -12,7 +12,7 @@ import 'devextreme/dist/js/dx.all';
 // import testInspection  from './serializedTestInspection/TestInspect/testInspect';
 import './serializedTestInspection/snGeneral/traceElementStatus/traceElementStatus';
 import './serializedTestInspection/snGeneral/serialNumAssignments/serialNumAssignments';
-import './serializedTestInspection/snProcess/viewDpmResults/viewDpmResults';
+//import './serializedTestInspection/snProcess/viewDpmResults/viewDpmResults';
 //import './serializedTestInspection/snProcess/internalCustSerialNumRel/internalCustSerialNumRel';
 import './serializedTestInspection/snModuleSetup/snParams/snParams';
 // import './serializedTestInspection/snModuleSetup/snNotificationTemplate1/snNotificationTemplate';
@@ -53,8 +53,8 @@ import './codeMaintenance/dataSegment/dataSegment';
 import './workInstruction/workInstruction';
 import './accessControl/accessControl';
 // import './accessControl/acAdministration/acGeneral/massDocReassignment/massDocReassignment';
-import './receivingInspection/receivingInspection';
-import './receivingInspection/riReports/riWarning/riWarning.state';
+//import './receivingInspection/receivingInspection';
+//import './receivingInspection/riReports/riWarning/riWarning.state';
 // import './auditAdministration/auditTypeToCommonCrit/amAuditTypeToCommonRelation';
 import './auditAdministration/commodityToCommonCrit/amCommodityToCommonRelation';
 import './riAdministration/riFai/riFai.js';
@@ -75,8 +75,8 @@ import './codeMaintenance/specificCalibration/specificCalibration';
 // import './ipInspectAdministration/ipGlobalParams1/ipGlobalParams';
 // import './ipInspectAdministration/ipTypeParams/ipTypeParams';
 // import './ipInspectAdministration/ipDefaultCriteria2/ipDefaultCriteria';
-import './ipInspectAdministration/ipMaintenance/ipMaintenance';
-import './ipInspectAdministration/ipMain/ipMain';
+// import './ipInspectAdministration/ipMaintenance/ipMaintenance';
+// import './ipInspectAdministration/ipMain1/ipMain';
 import './statisticalProcessControl/statisticalProcessControl';
 //import './codeMaintenance/assetStatus/assetStatus';
 // import './codeMaintenance/defaultCalibration/defaultCalibration';
@@ -209,7 +209,7 @@ export default angular.module('app.components', [
     // error.name,
     'angularjs-dropdown-multiselect',
     'app.accessControl',
-    'app.receivinginspection',
+   // 'app.receivinginspection',
     // 'app.amaudittypetocommonrelation',
     'app.amcommoditytocommonrelation',
     //'app.assetstatus',
@@ -229,8 +229,8 @@ export default angular.module('app.components', [
     // 'app.ipglobalparams',
     // 'app.iptypeparams',
     // 'app.ipdefaultcriteria',
-    'app.ipmaintenance',
-    'app.ipmain',
+    // 'app.ipmaintenance',
+    // 'app.ipmain',
     'app.statisticalprocesscontrol',
     'app.trainingmanagement',
     //'app.approvalgroup',
@@ -274,7 +274,7 @@ export default angular.module('app.components', [
     // 'app.massdocreassignment',
     // 'app.configurationInterface',
     // tcSessionVariables.name,
-    'app.viewdpmresults',
+    //'app.viewdpmresults',
     'app.snparams',
     // 'app.snnotificationtemplate',
     'app.traceelementstatus',

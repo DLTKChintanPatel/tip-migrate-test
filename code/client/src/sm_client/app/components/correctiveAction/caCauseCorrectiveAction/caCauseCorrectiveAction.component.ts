@@ -468,8 +468,9 @@ export class CaCauseCorrectiveActionComponent extends CorrectiveActionCommonCont
 				}
 
 				this.applyMenuItemAccess();
-				this.setEmptyDataSourceIfNullAndDefaultValues(this.generalView, this.subTierSupplierView, this.causeDescriptionView, this.correctiveActionDescView, this.preventiveActionDescView, this.rootCauseView, this.humanFactorView, this.firstPassYieldView, this.permanentView, this.adminDrawerView, this.popupView);
-				let combinedArrayOfAllSection = [this.generalView, this.subTierSupplierView, this.causeDescriptionView, this.correctiveActionDescView, this.preventiveActionDescView, this.rootCauseView, this.humanFactorView, this.firstPassYieldView, this.permanentView, this.adminDrawerView, this.popupView];
+				// this.setEmptyDataSourceIfNullAndDefaultValues(this.generalView, this.subTierSupplierView, this.causeDescriptionView, this.correctiveActionDescView, this.preventiveActionDescView, this.rootCauseView, this.humanFactorView, this.firstPassYieldView, this.permanentView, this.adminDrawerView, this.popupView);
+                this.assingViewDataSources(this.generalView, this.subTierSupplierView, this.causeDescriptionView, this.correctiveActionDescView, this.preventiveActionDescView, this.rootCauseView, this.humanFactorView, this.firstPassYieldView, this.permanentView, this.adminDrawerView, this.popupView);
+                let combinedArrayOfAllSection = [this.generalView, this.subTierSupplierView, this.causeDescriptionView, this.correctiveActionDescView, this.preventiveActionDescView, this.rootCauseView, this.humanFactorView, this.firstPassYieldView, this.permanentView, this.adminDrawerView, this.popupView];
 				this.lookUpUIElementById = uiLayoutUtils.createAndLoadLookUpMap(combinedArrayOfAllSection);
 				if (this.isFromCaUIConfig) {
 					// this.setScreenViewOnly();
@@ -555,9 +556,24 @@ export class CaCauseCorrectiveActionComponent extends CorrectiveActionCommonCont
         if (this.caLineItem.detailTaskPlanReq == 'T') {
             this.activateTaskPlanning();
         }
-        this.setEmptyDataSourceIfNullAndDefaultValues( this.generalView, this.subTierSupplierView, this.causeDescriptionView, this.correctiveActionDescView, this.preventiveActionDescView, this.rootCauseView, this.humanFactorView, this.firstPassYieldView, this.permanentView, this.adminDrawerView, this.popupView );
-        this.updateUiElementDataSource();
+        // this.setEmptyDataSourceIfNullAndDefaultValues( this.generalView, this.subTierSupplierView, this.causeDescriptionView, this.correctiveActionDescView, this.preventiveActionDescView, this.rootCauseView, this.humanFactorView, this.firstPassYieldView, this.permanentView, this.adminDrawerView, this.popupView );
+        // this.updateUiElementDataSource();
+        this.assingViewDataSources(this.generalView, this.subTierSupplierView, this.causeDescriptionView, this.correctiveActionDescView, this.preventiveActionDescView, this.rootCauseView, this.humanFactorView, this.firstPassYieldView, this.permanentView, this.adminDrawerView, this.popupView);
 		this.domain.allAttachmentBarSettings = this.getAllAttachmentBarSettings();
+    }
+
+    assingViewDataSources(generalView, subTierSupplierView, causeDescriptionView, correctiveActionDescView, preventiveActionDescView, rootCauseView, humanFactorView, firstPassYieldView, permanentView, adminDrawerView, popupView) {
+        this.assignUILayoutDataSources(generalView);
+        this.assignUILayoutDataSources(subTierSupplierView);
+        this.assignUILayoutDataSources(causeDescriptionView);
+        this.assignUILayoutDataSources(correctiveActionDescView);
+        this.assignUILayoutDataSources(preventiveActionDescView);
+        this.assignUILayoutDataSources(rootCauseView);
+        this.assignUILayoutDataSources(humanFactorView);
+        this.assignUILayoutDataSources(firstPassYieldView);
+        this.assignUILayoutDataSources(permanentView);
+        this.assignUILayoutDataSources(adminDrawerView);
+        this.assignUILayoutDataSources(popupView);
     }
 
 	updateUiElementDataSource(): void {

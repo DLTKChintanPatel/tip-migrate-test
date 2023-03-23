@@ -301,8 +301,8 @@ export class CaClosureComponent extends CorrectiveActionCommonController impleme
 						$log.warn("Error from server on uiLoad: ", result.message);
 					}
 				}
-
-				this.setEmptyDataSourceIfNullAndDefaultValues(this.generalView, this.teamRecognitionView, this.adminDrawerView, this.d7EffectivenessView);
+				this.assingViewDataSources(this.generalView, this.teamRecognitionView, this.adminDrawerView, this.d7EffectivenessView);
+				// this.setEmptyDataSourceIfNullAndDefaultValues(this.generalView, this.teamRecognitionView, this.adminDrawerView, this.d7EffectivenessView);
 				let combinedArrayOfAllSection = [this.generalView, this.teamRecognitionView, this.adminDrawerView, this.d7EffectivenessView];
 				this.lookUpUIElementById = uiLayoutUtils.createAndLoadLookUpMap(combinedArrayOfAllSection);
 				if (this.isFromCaUIConfig) {
@@ -752,8 +752,9 @@ export class CaClosureComponent extends CorrectiveActionCommonController impleme
 				this.loadMemoTextForLetter();
 			}, 100);
 		}
-		this.setEmptyDataSourceIfNullAndDefaultValues(this.adminDrawerView, this.generalView, this.teamRecognitionView, this.d7EffectivenessView);
-		this.updateUiElementDataSource();
+		// this.setEmptyDataSourceIfNullAndDefaultValues(this.adminDrawerView, this.generalView, this.teamRecognitionView, this.d7EffectivenessView);
+		// this.updateUiElementDataSource();
+		this.assingViewDataSources(this.generalView, this.teamRecognitionView, this.adminDrawerView, this.d7EffectivenessView);
 		this.domain.allAttachmentBarSettings = this.getAllAttachmentBarSettings();
 	}
 
@@ -894,6 +895,13 @@ export class CaClosureComponent extends CorrectiveActionCommonController impleme
 		uiLayoutUtils.setEmptyDataSourceIfNullAndDefaultValues(generalView);
 		uiLayoutUtils.setEmptyDataSourceIfNullAndDefaultValues(teamRecognitionView);
 		uiLayoutUtils.setEmptyDataSourceIfNullAndDefaultValues(d7EffectivenessView);
+	}
+
+	assingViewDataSources(adminDrawerView, generalView, teamRecognitionView, d7EffectivenessView) {
+		this.assignUILayoutDataSources(adminDrawerView);
+		this.assignUILayoutDataSources(generalView);
+		this.assignUILayoutDataSources(teamRecognitionView);
+		this.assignUILayoutDataSources(d7EffectivenessView);
 	}
 
 	/**When user click on validation icons for NcType setup, it doesn't update the actual value in NcType object. So we have to manualy update the NcType in domain object */
@@ -1053,7 +1061,7 @@ export class CaClosureComponent extends CorrectiveActionCommonController impleme
 
 	isElementValid(element) {
         $log.info("isElementValid");
-        if (element.isRequired && (element.isCustomElement && this.isNullOrEmpty(this.customElementData[element.bindValue]))) {
+        if (element.isRequired && (element.isCustomElement && isNullOrEmpty(this.customElementData[element.bindValue]))) {
             this.lookUpUIElementById.get(element.id).drawRedBorder = true;
             this.validData = false;
             if (element.elementType == 'number') {
