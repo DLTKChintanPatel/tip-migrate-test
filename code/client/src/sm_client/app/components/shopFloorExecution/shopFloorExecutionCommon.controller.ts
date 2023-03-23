@@ -1037,7 +1037,7 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
         if (dataGrid) {
             dataGrid.refresh();
         }
-        dataGrid = this.domain.sfeOperationsDataGrid.getGridInstance();
+        dataGrid = this.domain.sfeOperationQuickDataGrid.getGridInstance();
         if (dataGrid) {
             dataGrid.refresh();
         }
@@ -5812,7 +5812,7 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
     changeSelectedOpRow(selectedRow: ShopFloorWorkOrderStep): void {
         $log.info("changeSelectedOpRow enter");
         if (this.domain.originalOperationGridData) {
-            let dataGrid = this.domain.sfeOperationsDataGrid.getGridInstance();
+            let dataGrid = this.domain.sfeOperationQuickDataGrid.getGridInstance();
             if (dataGrid) {
                 var keys = dataGrid.getSelectedRowKeys();
                 //Select only if currently not selected
