@@ -189,7 +189,7 @@ export class RiFai extends RiFaiCommonController implements OnInit, OnDestroy {
     deleteFaiButton(): void {
         // confirm delete
         this.faiWarningMessage = this.vari[0].DELETE_RECORD_CONFIRM;
-        this.showYesNoWarningMessage(this.faiWarningMessage, this.deleteRecord);
+        this.showYesNoWarningMessage(this.faiWarningMessage, this.deleteRecord.bind(this));
 
         //?? should maybe just call delete from here.
     }

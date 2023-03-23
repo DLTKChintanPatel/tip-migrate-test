@@ -18,7 +18,7 @@ import { RiFaiService } from '../riFai.service';
 import { GRID_CONTAINERS_GENERIC_NAMES, MESSAGE_DIALOG_BOX } from '../../../common/enums-angular';
 import { GridComponent } from '../../../tipBasicComponents/grid/grid.component';
 import { MemoRequestDTO } from 'src/sm_client/app/common/dataservice/dto/memoRequestDTO.model';
-import { dateToFrmtDate, frmtDateToDate } from 'src/sm_client/app/utils/dateUtils';
+import { dateToFrmtDate, dateToFrmtDateYyyyMmDd, frmtDateToDate } from 'src/sm_client/app/utils/dateUtils';
 import { RiFaiSaveUpdateDTO } from 'src/sm_client/app/common/dataservice/dto/riFaiSaveUpdateDTO.model';
 import lodash from 'lodash';
 import { CleanUpEvents, StateTransitionInfo } from '../../../baseComponent.controller';
@@ -214,7 +214,7 @@ export class RiFaiInspect extends RiFaiCommonController implements OnInit, OnDes
         this.domain.setCurrentModified();
     }
 
-    saveRecord () {
+    saveRecord(): void {
         // validate required fields
         if ( this.validateRecord() ) {
             $log.info( "saveRecord" );
@@ -434,7 +434,7 @@ export class RiFaiInspect extends RiFaiCommonController implements OnInit, OnDes
     setReview(): void {
         this.domain.currentRecord.reviewedBy = this.userData.loginId;
         this.riFaiInspectService.getCurrentDBTime().subscribe( result => {
-            this.domain.currentRecord.reviewDate = new Date( result.currentDate );
+            this.domain.currentRecord.reviewDate = dateToFrmtDateYyyyMmDd( result.currentDate );
             this.valChanged();
         } );
     }
