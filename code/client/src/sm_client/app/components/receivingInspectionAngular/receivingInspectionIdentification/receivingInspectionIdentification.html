@@ -101,7 +101,7 @@
  *ngIf="findFormLoaded.tiplocationfindform"></tip-location-find-form>
  <tip-part-group-find-form [lang]="vari[0]" *ngIf="findFormLoaded.partgroup" (onOkClicked)="partGroupFindFormGridClickOK($event)">
  </tip-part-group-find-form>
-<tip-info-drill-down *ngIf="findFormLoaded.tipinfodrilldownform" [lang]="vari[0]">
+<tip-info-drill-down *ngIf="infoDrillDown.componentLoaded" [lang]="vari[0]">
 </tip-info-drill-down>
 
 <ri-audit-trail-modal [lang]="vari[0]" *ngIf="findFormLoaded.riaudittrailmodal"></ri-audit-trail-modal>

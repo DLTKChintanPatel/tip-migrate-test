@@ -347,11 +347,10 @@ openInitiationModal() {
             this.findFormLoaded.riinitiationmodal = true;
             this.domain.initiationRecordsSavedLocally = true;
             this.domain.modifiedRiIdentRec.userAcceptedWarnings = [];
-        setTimeout(() => {
+            
             this.domain.riInitiationModal.loadComponent().then((element)=>{
                 element.openRIInitiationModal();
             })
-            }, 0);
         } else if (this.objectIsEmpty(data) || (data.isLocked && data.lockedBy != this.userData.loginId)) {
             this.tipShardService.messageDialogBoxAngularService.show("UNABLE_TO_GET_LOCK", this.enums.MESSAGE_DIALOG_BOX.OK);
         }

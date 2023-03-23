@@ -11,6 +11,7 @@ import { RIAssociatedSubTierSuppliersListingModule } from "../riAssociatedSubTie
 import { RIInitiation } from "./RIInitiation.component";
 import { RISerialNumberModule } from "../RISerialNumber/RISerialNumber.module";
 import { RiTraceableElementSelectModule } from "../riTraceableElementSelect/riTraceableElementSelect.module";
+import { TipInfoDrilldownModule } from "../../../common/tipInfoDrilldown/tipInfoDrilldown.module";
 
 @NgModule({
   imports: [
@@ -25,6 +26,7 @@ import { RiTraceableElementSelectModule } from "../riTraceableElementSelect/riTr
     RIAssociatedSubTierSuppliersListingModule,
     RISerialNumberModule,
     RiTraceableElementSelectModule,
+    TipInfoDrilldownModule
 ],
   declarations: [RIInitiation],
   entryComponents: [],
