@@ -5,6 +5,7 @@
             <tip-query-builder 
                 [queryBuilderConfig]="domain.queryArg" 
                 [lang]="vari[0]" 
+                [quickFindQuery]="domain.qfQuery"
                 (query)="queryData($event)">
             </tip-query-builder>
         </div>
@@ -180,26 +181,6 @@
     </div>
 
 </div>
-
-<!-- Pivot Grid Modal -->
-<!-- <tippivotgrid
-    pivotgridcontainer="pivotGridConfig.pivotgridcontainer"
-    stategenericname="pivotGridConfig.stategenericname"
-    pivotgridconfig="pivotGridConfig.gridConfig"
-    pivotchartconfig="pivotGridConfig.chartConfig"
-    pivotgridfieldchooser="pivotGridConfig.fieldChooserOptions"
-    securitygroups= "securityGroups"
-    savestate="saveGridConfigOkClick"
-    savepivotconfig="pivotGridConfig.savePivConfig"
-    deletestate="onGridConfigDeleteClick"
-    deletepivotconfig="pivotGridConfig.deletePivConfig"
-    selectedgridlayoutconfig="selectedGridLayoutConfig[pivotGridConfig.pivotgridcontainer]"
-    gridlayoutselect="pivotGridConfig.gridLayoutSelectConfig"
-    lang= "vari[0]"
-    pagescope= "vm"
-    ng-if= "findFormLoaded.pivotGrid && loadPivotGrid">
-</tippivotgrid> -->
-
 
 <!-- Pivot Grid Modal -->
 <tip-pivot-grid

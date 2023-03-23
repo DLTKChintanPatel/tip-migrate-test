@@ -56,10 +56,8 @@ type ProcessReportOption = {
 	templateUrl: './correctiveAction.html'
 })
 export class CorrectiveActionComponent extends CorrectiveActionCommonController implements OnInit, OnDestroy, AfterViewInit {
-	infoDrillDown: TipInfoDrilldownComponent
 	nextTaskAfterApprovalGroupFindFormClickOk: string;
 	findFormLoaded = { infoDrillDown: false, };
-	infoDrillDownAfterInit: Function;
 	processReport: ProcessReportOption;
 	reportTypeList: CaTypeRptTypeRel[];
     caProcessReport: CaProcessReport;
@@ -94,13 +92,9 @@ export class CorrectiveActionComponent extends CorrectiveActionCommonController 
     reassignmentSiteCode: string;
     reassignmentSupplier: string;
 
-	@ViewChild(TipInfoDrilldownComponent) set infoDrillDownInit(element: TipInfoDrilldownComponent) {
-		this.infoDrillDown = element;
-		if (this.infoDrillDownAfterInit) {
-			this.infoDrillDownAfterInit();
-			this.infoDrillDownAfterInit = null;
-		}
-	}
+    @ViewChild(TipInfoDrilldownComponent) set infoDrillDownInit(element: TipInfoDrilldownComponent) {
+        this.domain.infoDrillDown.componentSetter(element);
+    }
     @ViewChild(TipDownloadFileComponent) tipDownloadFileComponent: TipDownloadFileComponent;
     @ViewChild('caTypeGrid') caTypeGrid: GridComponent;
     @ViewChild('caSubscriptionGrid') caSubscriptionGrid: GridComponent;
@@ -541,14 +535,22 @@ export class CorrectiveActionComponent extends CorrectiveActionCommonController 
 	drilldownAssignedTo() {
         this.findFormLoaded.infoDrillDown = true;
         setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
-            this.infoDrillDown.viewInfoDrilldown(this.domain.headerInfo?.caWhoResp, this.vari[0].ASSIGNED_TO, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
+            this.showInfoDrillDown(this.vari[0].ASSIGNED_TO, {
+                drilldownType: this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO,
+                drilldownValue: this.domain.headerInfo?.caWhoResp,
+                businessUnit: this.userData.businessUnit
+            });
         }, 0);
     }
 
     drilldownRevisedBy() {
         this.findFormLoaded.infoDrillDown = true;
         setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
-            this.infoDrillDown.viewInfoDrilldown(this.domain.headerInfo?.caWhoResp, this.vari[0].REVISED_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
+            this.showInfoDrillDown(this.vari[0].REVISED_BY, {
+                drilldownType: this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO,
+                drilldownValue: this.domain.headerInfo.caWhoResp,
+                businessUnit: this.userData.businessUnit
+            });
         }, 0);
     }
 

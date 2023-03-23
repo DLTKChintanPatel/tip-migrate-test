@@ -177,7 +177,7 @@ export class CaDiscrepancyComponent extends CorrectiveActionCommonController imp
 			}
 		});
 
-		this.subscribeToEventQueueService(this.domain, "SAVE_CONFIGURATION", () => {
+		this.subscribeToEventQueueService(this.caTypeDomain, "SAVE_CONFIGURATION", () => {
 			this.saveConfiguration();
 		});
 
@@ -214,6 +214,7 @@ export class CaDiscrepancyComponent extends CorrectiveActionCommonController imp
 
 	activate(): void {
 		super.activate();
+		this.userData = this.dataService.getUser().getUserData();
 		this.initAttachmentBars();
 		this.initUISortingOptions();
 		this.loadCADiscrepancyData();
@@ -340,7 +341,7 @@ export class CaDiscrepancyComponent extends CorrectiveActionCommonController imp
 
 	/**When user click on validation icons for CaType setup, it doesn't update the actual value in CaType object. So we have to manualy update the CaType in domain object */
 	updateCaType(): void {
-		if (this.userData.isWebAdmin && this.caTypeDomain && !this.caTypeDomain.isScreenReadOnly) {
+		if (this.caTypeDomain && !this.caTypeDomain.isScreenReadOnly) {
 			this.updateCustomElementsValidations();
 			this.caType.categoryValidate = this.lookUpUIElementById.get("caCategory").validationType;
 			this.caType.defLocValidate = this.lookUpUIElementById.get("defectLocation").validationType;
@@ -357,7 +358,7 @@ export class CaDiscrepancyComponent extends CorrectiveActionCommonController imp
 		disabled = disabled || !this.domain.relatedCaTypeAllowsEdit;
 		this.isStatusViewOnly = disabled;
 		disabled = !allowProcess && disabled;
-		if (this.caRecord && this.caRecord.caStatus != "NEW" || this.domain.getCaPwadmin().allowProcNew !== "T") {
+		if (this.caRecord && this.caRecord.caStatus != "NEW" || this.domain.getCaPwadmin()?.allowProcNew !== "T") {
 			disabled = true;
 		}
 		this.domain.setProcessEnabled(!disabled);
@@ -450,7 +451,8 @@ export class CaDiscrepancyComponent extends CorrectiveActionCommonController imp
 				}
 
 				this.applyMenuItemAccess();
-				this.setEmptyDataSourceIfNullAndDefaultValues(this.generalView, this.responseActionView, this.containmentActionView, this.riskAssessmentView, this.adminDrawerView, this.popupView);
+				this.assingViewDataSources(this.generalView, this.responseActionView, this.containmentActionView, this.riskAssessmentView, this.adminDrawerView, this.popupView);
+				// this.setEmptyDataSourceIfNullAndDefaultValues(this.generalView, this.responseActionView, this.containmentActionView, this.riskAssessmentView, this.adminDrawerView, this.popupView);
 				let combinedArrayOfAllSection = [this.generalView, this.responseActionView, this.containmentActionView, this.riskAssessmentView, this.adminDrawerView, this.popupView];
 				this.lookUpUIElementById = uiLayoutUtils.createAndLoadLookUpMap(combinedArrayOfAllSection);
 				if (this.isFromCaUIConfig) {
@@ -463,8 +465,8 @@ export class CaDiscrepancyComponent extends CorrectiveActionCommonController imp
 					}
 					// rjw: following NC pattern as we will be layering in other things like edit without reversing soon
 					let userCanEdit = (this.domain.userHasEditAccess && this.caRecord && this.caRecord.caStatus && (this.domain.getIsCaCreating() || !this.caData.recordAlreadyLocked) && this.domain.relatedCaTypeAllowsEdit);
-					let canEditWithoutReverse = this.caRecord.caStatus != 'VD' && ((this.caRecord.caStatus != 'CLS' && this.domain.getCaPwadmin().alwEditWoRev == 'T') ||
-						(this.caRecord.caStatus == 'CLS' && this.domain.getCaPwadmin().alwEditWoRevCls == 'T'));
+					let canEditWithoutReverse = this.caRecord.caStatus != 'VD' && ((this.caRecord.caStatus != 'CLS' && this.domain.getCaPwadmin()?.alwEditWoRev == 'T') ||
+						(this.caRecord.caStatus == 'CLS' && this.domain.getCaPwadmin()?.alwEditWoRevCls == 'T'));
 					this.canEditThisStatus = userCanEdit && (this.caRecord.caStatus == "NEW" || this.caRecord.caStatus == "NA" || canEditWithoutReverse);
 					this.setIsStatusViewOnly(!this.canEditThisStatus || this.hasEditAccessForContainmentOnly(), this.canEditThisStatus);
 					this.canEditWithoutReverse = canEditWithoutReverse;
@@ -530,8 +532,9 @@ export class CaDiscrepancyComponent extends CorrectiveActionCommonController imp
 		this.eraAttachSettings.attachmentGrp = this.caLineItem.eraAttachmentGrp;
 		this.containmentAttachSettings.attachmentGrp = this.caLineItem.containAttachmentGrp;
 		this.riskAssessmentAttachSettings.attachmentGrp = this.caLineItem.riskAttachmentGrp;
-		this.setEmptyDataSourceIfNullAndDefaultValues(this.generalView, this.responseActionView, this.containmentActionView, this.riskAssessmentView, this.adminDrawerView, this.popupView);
-		this.updateUiElementDataSource();
+		// this.setEmptyDataSourceIfNullAndDefaultValues(this.generalView, this.responseActionView, this.containmentActionView, this.riskAssessmentView, this.adminDrawerView, this.popupView);
+		// this.updateUiElementDataSource();
+		this.assingViewDataSources(this.generalView, this.responseActionView, this.containmentActionView, this.riskAssessmentView, this.adminDrawerView, this.popupView);
 		this.domain.allAttachmentBarSettings = this.getAllAttachmentBarSettings();
 		setTimeout(() => {
 			this.loadMemoTextForLetter(this.caLineItem);
@@ -554,9 +557,19 @@ export class CaDiscrepancyComponent extends CorrectiveActionCommonController imp
 		this.eraAttachSettings.attachmentGrp = 	 this.caLineItem.eraAttachmentGrp;
 		this.containmentAttachSettings.attachmentGrp = this.caLineItem.containAttachmentGrp;
 		this.riskAssessmentAttachSettings.attachmentGrp = this.caLineItem.riskAttachmentGrp;
-		this.setEmptyDataSourceIfNullAndDefaultValues(this.generalView, this.responseActionView, this.containmentActionView, this.riskAssessmentView, this.adminDrawerView, this.popupView);
-		this.updateUiElementDataSource();
+		this.assingViewDataSources( this.generalView, this.responseActionView, this.containmentActionView, this.riskAssessmentView, this.adminDrawerView, this.popupView );
+		// this.setEmptyDataSourceIfNullAndDefaultValues(this.generalView, this.responseActionView, this.containmentActionView, this.riskAssessmentView, this.adminDrawerView, this.popupView);
+		// this.updateUiElementDataSource();
 		// this.loadMemoTextForLetter( this.caLineItem );
+	}
+
+	assingViewDataSources(generalView, responseActionView, containmentActionView, riskAssessmentView, adminDrawerView, popupView) {
+		this.assignUILayoutDataSources(generalView);
+		this.assignUILayoutDataSources(responseActionView);
+		this.assignUILayoutDataSources(containmentActionView);
+		this.assignUILayoutDataSources(riskAssessmentView);
+		this.assignUILayoutDataSources(adminDrawerView);
+		this.assignUILayoutDataSources(popupView);
 	}
 
 	updateUiElementDataSource(): void {
@@ -1226,7 +1239,7 @@ export class CaDiscrepancyComponent extends CorrectiveActionCommonController imp
 
 			this.setElementState("descriptionText", "F", "O", caType.mustEnterDiscrepancyDesc == "P" ? "T" : "F", this.caType.editDiscDescOnDiscrepTab);
 			this.setElementState("d2ProblemDefined", "F", this.caType.typeStyle == "T" ? "O" : "D", "F");
-			this.setElementState("dateContainmentDue", this.caPwadmin.allowDateContainEdit == "F" ? "T" : "F", "O", "F");
+			this.setElementState("dateContainmentDue", this.caPwadmin?.allowDateContainEdit == "F" ? "T" : "F", "O", "F");
 			this.setElementState("caCategory", caType.lockCategoryFld, caType.categoryValidate, caType.fillCatNew, this.caType.editCatOnDiscrepTab);
 			this.setElementState("processCode", caType.lockProcessFld, caType.processValidate, caType.fillPcNew, this.caType.editProcessOnDiscrepTab);
 			this.setElementState("defectLocation", caType.lockDefLocFld, caType.defLocValidate, "F", this.caType.editDefLocOnDiscrepTab);
@@ -1234,8 +1247,8 @@ export class CaDiscrepancyComponent extends CorrectiveActionCommonController imp
 				this.setElementState("containmentText", "F", "O", caType.mustEnterContainmentText);
 			}
 			if (caType.useRiskAssessment === 'T') {
-				this.setElementState("riskAssessmentLevel", this.caPwadmin.allowEditRiskAssessment == "F" ? "T" : "F", "O", "T");
-				this.setElementState("riskCompleted", this.caPwadmin.allowEditRiskAssessment == "F" ? "T" : "F", "O", "T");
+				this.setElementState("riskAssessmentLevel", this.caPwadmin?.allowEditRiskAssessment == "F" ? "T" : "F", "O", "T");
+				this.setElementState("riskCompleted", this.caPwadmin?.allowEditRiskAssessment == "F" ? "T" : "F", "O", "T");
 			}
 			// setTimeout(() => {
 			// 	$('#descriptionText').attr('contenteditable', !this.lookUpUIElementById["descriptionText"].isReadOnly);
@@ -1251,7 +1264,7 @@ export class CaDiscrepancyComponent extends CorrectiveActionCommonController imp
 			// }
 		}
 		this.setElementState("eraText", "F", "O", "F");
-		this.setElementState("riskAssessmentText", this.caPwadmin.allowEditRiskAssessment == "F" ? "T" : "F", "O", "F");
+		this.setElementState("riskAssessmentText", this.caPwadmin?.allowEditRiskAssessment == "F" ? "T" : "F", "O", "F");
 		//set containment element state - due to allowFullAccessDiscrep pwadmin param
 		if (this.domain.userHasEditAccess && this.hasEditAccessForContainmentOnly() && this.domain.relatedCaTypeAllowsEdit) {
 			this.setContainmentFieldsEditable();
@@ -1284,7 +1297,7 @@ export class CaDiscrepancyComponent extends CorrectiveActionCommonController imp
 	/**Assign typeCodeChange event so the when user click on validation icons, we can update the caType in domain. Somehow two way binding doesn't work*/
 	assignTypeCodeChangeEvent(): void {
 		let combinedArrayOfAllSection = [this.generalView, this.responseActionView, this.containmentActionView, this.riskAssessmentView, this.adminDrawerView, this.popupView];
-		uiLayoutUtils.assignTypeCodeChangeEvent(combinedArrayOfAllSection, this.updateCaType);
+		uiLayoutUtils.assignTypeCodeChangeEvent(combinedArrayOfAllSection, this.updateCaType.bind(this));
 	}
 
 	setEmptyDataSourceIfNullAndDefaultValues(generalView: TipQaUiElement[], responseActionView: TipQaUiElement[], containmentActionView: TipQaUiElement[], riskAssessmentView: TipQaUiElement[], adminDrawerView: TipQaUiElement[], popupView: TipQaUiElement[]): void {
@@ -1342,7 +1355,7 @@ export class CaDiscrepancyComponent extends CorrectiveActionCommonController imp
 
 	hasEditAccessForContainmentOnly() {
 		const caType = this.domain.getCaType();
-		return caType && caType.containment == 'T' && this.caPwadmin.allowFullAccessDiscrep == "F";
+		return caType && caType.containment == 'T' && this.caPwadmin?.allowFullAccessDiscrep == "F";
 	}
 
 	setContainmentFieldsEditable() {
@@ -1993,6 +2006,7 @@ export class CaDiscrepancyComponent extends CorrectiveActionCommonController imp
 			this.saveData(false, true).then((flag) => {
 				if (flag) {
 					this.currentLetterScope.currentNumber = this.currentLetterScope.currentNumber != -1 ? this.getNumberFromLetter(this.currentLetterScope.letterHighest) + 1 : 0;
+					this.customElementData = {};
 					this.caLineItem =
 					{
 						"casn": this.caRecord.casn,
@@ -2039,7 +2053,6 @@ export class CaDiscrepancyComponent extends CorrectiveActionCommonController imp
 					};
 
 					this.updateDateContainmentDueInGridList(date);
-
 					if (this.shouldLoadDefaultDiscrepancyText()) {
 						this.handleCaDiscrepancyLineLoad();
 						this.handleDefaultDiscrepanyDesc(this.caType.caTypeExt).then(() => {
@@ -2094,17 +2107,19 @@ export class CaDiscrepancyComponent extends CorrectiveActionCommonController imp
 
 	updateDateContainmentDueInGridList(date) {
 		let gridListData = this.domain.getGridResults();
-		let index = gridListData.findIndex(caData => caData.casn == this.caRecord.casn);
-		if (index != -1) {
-			gridListData[index].dateContainmentDue = dateToFrmtDate(date);
-		}
-		this.domain.setGridResults(gridListData);
+		if (gridListData) {
+			let index = gridListData.findIndex(caData => caData.casn == this.caRecord.casn);
+			if (index != -1) {
+				gridListData[index].dateContainmentDue = dateToFrmtDate(date);
+			}
+			this.domain.setGridResults(gridListData);
 		let currentGridList = this.domain.getCurrentGridResults();
 		index = currentGridList.findIndex(caData => caData.casn == this.caRecord.casn);
 		if (index != -1) {
 			currentGridList[index].dateContainmentDue = dateToFrmtDate(date);
 		}
 		this.domain.setCurrentGridResults(currentGridList);
+		}
 	}
 
 	getNextDateInRange() {

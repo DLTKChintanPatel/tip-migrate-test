@@ -1,6 +1,6 @@
 import { DomainBase } from '../domain/domainBase.model';
 export interface SnCustomData extends DomainBase {
-    SnCustomDataPk?: number;
+    snCustomDataPk?: number;
     textValue?: string;
     numberValue?: number;
     dateValue?: string;

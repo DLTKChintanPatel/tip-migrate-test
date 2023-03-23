@@ -1,7 +1,7 @@
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
-import { AfterViewInit, Component, OnDestroy, OnInit } from "@angular/core";
+import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
 import { GtMasterCommonController } from "./gtMasterCommon.controller";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import { GtMasterService } from "./gtMaster.service";
@@ -15,6 +15,7 @@ import { RecordLockingRequestDTO } from 'src/sm_client/app/common/dataservice/dt
 import { GtMasterDeleteReactivetDTO } from 'src/sm_client/app/common/dataservice/dto/gtMasterDeleteReactiveDTO.model';
 import { CopyWizardGtmasterRecordsSaveRequestDTO } from 'src/sm_client/app/common/dataservice/dto/copyWizardGtmasterRecordsSaveRequestDTO.model';
 import { GtMasterRequestDTO } from 'src/sm_client/app/common/dataservice/dto/gtMasterRequestDTO.model';
+import { TipInfoDrilldownComponent } from '../../common/tipInfoDrilldown/tipInfoDrilldown.component';
 
 type ProcessReportOption = {
     reportOption?: string;
@@ -33,6 +34,10 @@ export class GtMasterComponent extends GtMasterCommonController implements OnIni
     scope: any;
     processReport: ProcessReportOption = {};
     findFormLoaded: any;
+
+    @ViewChild(TipInfoDrilldownComponent) set infoDrillDownInit(element: TipInfoDrilldownComponent) {
+        this.domain.infoDrillDown.componentSetter(element);
+    }
     
     constructor(public gtMasterService: GtMasterService, 
         public domain: GtMasterDomain, 

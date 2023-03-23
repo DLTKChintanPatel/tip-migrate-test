@@ -1,0 +1,29 @@
+import { CommonModule } from "@angular/common";
+import { NgModule } from "@angular/core";
+import { FormsModule } from "@angular/forms";
+import { BrowserModule } from "@angular/platform-browser";
+import { UIRouterModule } from "@uirouter/angular";
+import { GridModule } from "../../../tipBasicComponents/grid/grid.module";
+import { SfeTestInspectCreateComponent } from "./sfeTestInspectCreate.component";
+import { TipAttachmentBarModule } from "../../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.module";
+import { NcWorkFlowHoldStatusPromptModule } from "../../../tipCommonComponents/nc-work-flow-hold-status-prompt/nc-work-flow-hold-status-prompt.module";
+import { sfeTestInspectCreateState } from "./sfeTestInspectCreate.state";
+
+@NgModule({
+    imports: [
+        CommonModule,
+        FormsModule,
+        BrowserModule,
+        GridModule,
+        TipAttachmentBarModule,
+        NcWorkFlowHoldStatusPromptModule,
+        UIRouterModule.forChild({
+            states: [
+                sfeTestInspectCreateState
+            ]
+          }),
+    ],
+    declarations: [SfeTestInspectCreateComponent],
+})
+
+export class SfeTestInspectCreateModule {};

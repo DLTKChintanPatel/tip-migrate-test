@@ -2363,7 +2363,7 @@ export class GtMasterIdentificationComponent extends GtMasterCommonController im
 
     openManufacturerFindForm() {
         this.manufacturerFindForm.loadComponent().then(component => {
-            component.showFindForm
+            component.showFindForm()
         });
     }
 
@@ -2376,7 +2376,7 @@ export class GtMasterIdentificationComponent extends GtMasterCommonController im
 
     openPoNumberFindForm() {
         this.poNumberFindForm.loadComponent().then(component => {
-            component.showFindForm
+            component.showFindForm()
         });
     }
 

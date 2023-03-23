@@ -45,7 +45,6 @@ export class GtMasterGridViewComponent extends GtMasterCommonController implemen
     partNumberMRUValues: string[];
     routingListGridData: ExtendedGtMaster[];
     gtStockRoomListWithDups: AcGtAccess[];
-    stockRoomMap: {};
     gtStockRoomList: AcGtAccess[];
     selectedGtMasters: ExtendedGtMaster[];
     massUpdatePartNumber: string;
@@ -187,20 +186,20 @@ export class GtMasterGridViewComponent extends GtMasterCommonController implemen
                     this.tipSharedService.uiRouter.stateService.go('error', { "data": data.message });
                 } else {
                     this.gtStockRoomListWithDups = data.gtAccess; // list of AcGtAccess records
-                    this.stockRoomMap = {};
+                    let stockRoomMap = {};
                     for (let i = 0; i < this.gtStockRoomListWithDups.length; i++) {
                         let key = this.gtStockRoomListWithDups[i].gtype + this.gtStockRoomListWithDups[i].stockRoom;
-                        if (!this.stockRoomMap[key]) {
-                            this.stockRoomMap[key] = [];
+                        if (!stockRoomMap[key]) {
+                            stockRoomMap[key] = [];
                             gtStockRoomList.push(this.gtStockRoomListWithDups[i]);
-                            this.stockRoomMap[key].push(this.gtStockRoomListWithDups[i].acGtsn);
+                            stockRoomMap[key].push(this.gtStockRoomListWithDups[i].acGtsn);
                         } else {
-                            this.stockRoomMap[key].push(this.gtStockRoomListWithDups[i].acGtsn);
+                            stockRoomMap[key].push(this.gtStockRoomListWithDups[i].acGtsn);
                         }
                     }
                     for (let i = 0; i < gtStockRoomList.length; i++) {
                         let groupKey = gtStockRoomList[i].gtype + gtStockRoomList[i].stockRoom;
-                        gtStockRoomList[i].gtsnGroup = this.stockRoomMap[groupKey];
+                        gtStockRoomList[i].gtsnGroup = stockRoomMap[groupKey];
                     }
                     this.gtStockRoomList = gtStockRoomList;
                     for (let item of this.gtStockRoomList) {
@@ -221,7 +220,9 @@ export class GtMasterGridViewComponent extends GtMasterCommonController implemen
 
     updateGridRow() {
         let dataGrid = this.gtMasterListGridComponent.getGridInstance();
-        dataGrid.selectRows([this.domain.currentSelectedRecord], false);
+        dataGrid.selectRows([this.domain.currentSelectedRecord], false).then(() => {
+            GridHelper.scrollToSelectedListRowAndPage(dataGrid, this.domain.currentRecordIndex, this.domain.currentSelectedRecord);
+        });
     }
 
     getListGridConfigs() {
@@ -287,6 +288,7 @@ export class GtMasterGridViewComponent extends GtMasterCommonController implemen
                 } else {
                     this.domain.currentSelectedRecord = e.data;
                     this.domain.currentRecordIndex = this.domain.currentGridResults.indexOf(e.data);
+                    this.updateGridRow();
                 }
             }
         };
@@ -530,7 +532,7 @@ export class GtMasterGridViewComponent extends GtMasterCommonController implemen
         this.pivotDataSource = TipPivotGridComponent.makePivotGridDataSource(this.domain.originalGridData, this.buildAdditionalGridColumns());
     }
 
-    checkBoxToggled(event) {
+    checkBoxToggled(event: any) {
         triStateCheckBoxToggled(event);
     }
 }

@@ -1,52 +1,78 @@
+<!-- ignore-html-conversion -->
 <div role="tabpanel" class="tab-pane active" id="tab_identification">
     <div id="GTMasterIdentificationParentId" class="white-bk">
         <div class="row">
             <div class="col-md-12 text-right">
-                <button class="btn btn-sm btn-primary" type="button" name="button" ng-hide="!vm.userData.isWebAdmin || !vm.isFromGtMasterUIConfig || !vm.gttypedomain || vm.gttypedomain.screenIsViewOnly" ng-disabled="vm.domain.userHasViewAccessGtType" ng-click="vm.addDataSegment()">{{vm.vari[0].ADD_DATA_SEGMENT}}</button>
+                <button class="btn btn-sm btn-primary" type="button" name="button" [hidden]="!userData.isWebAdmin || !isFromGtMasterUIConfig || !gttypedomain || gttypedomain.screenIsViewOnly" 
+                    [disabled]="domain.userHasViewAccessGtType" (click)="addDataSegment()">{{vari[0].ADD_DATA_SEGMENT}}</button>
             </div>
         </div>
-        <tipadminuidrawer ng-show="vm.isFromGtMasterUIConfig && vm.userData.isWebAdmin" sortable-obptions="vm.sortableOptionsGTDrawer"
-            elements-array="vm.GTDrawerView" lang="vm.vari[0]" is-visible="true"></tipadminuidrawer>
+        <tip-admin-ui-drawer
+            connectWith="#GTMasterIdentificationParentId .tipitem"
+            [elementsArray]="GTDrawerView"
+            [isVisible]="true"
+            [sortableOptions]="sortableOptionsGTDrawer"
+            [lang]="vari[0]"
+            *ngIf="isFromGtMasterUIConfig && userData.isWebAdmin">
+        </tip-admin-ui-drawer>
         <div>
-            <div class="tipitem margin-betn-divs" ui-sortable="vm.sortableOptionsCriticalView" ng-model="vm.criticalView">
-                <div ng-class="{'form-group col-xs-12 col-sm-6 col-md-4 col-lg-3': element.width == null && element.isVisible,'form-group {{element.width}}': element.width != null && element.isVisible}"  ng-repeat="element in vm.criticalView">
-                    <tipqaui element="element" lang="vm.vari[0]"></tipqaui>
+            <tip-ui-sortable
+                connectWith="#FMEIdentificationParentId .tipitem"
+                className="tipitem margin-betn-divs"
+                [(list)]="criticalView"
+                [options]="sortableOptionsCriticalView"
+                *ngIf="(criticalView && criticalView.length > 0)">
+                <div *ngFor="let element of criticalView"
+                    class="tip-ui-sortable-item"
+                    [ngClass]="{'form-group col-xs-12 col-sm-6 col-md-4 col-lg-3': element.isVisible && element.width == null, 'form-group {{element.width}}': element.width != null && element.isVisible}">
+                    <tip-qa-ui [lang]="vari[0]" [element]="element"></tip-qa-ui>
                 </div>
                 <div style="clear: both;"></div>
-            </div>
-            <fieldset class="scheduler-border tipitem" ng-show="(vm.contractView && vm.contractView.length > 0)" ui-sortable="vm.sortableOptionsContractView" ng-model="vm.contractView">
-                <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].CONTRACT}}">{{vm.vari[0].CONTRACT}}</legend>
-                <div ng-class="{'form-group col-xs-12 col-sm-6 col-md-4 col-lg-3': element.width == null && element.isVisible,'form-group {{element.width}}': element.width != null && element.isVisible}"  ng-repeat="element in vm.contractView">
-                    <tipqaui element="element" lang="vm.vari[0]"></tipqaui>
+            </tip-ui-sortable>
+
+            <tip-ui-sortable
+                connectWith="#FMEIdentificationParentId .tipitem"
+                className="scheduler-border tipitem"
+                [(list)]="contractView"
+                [options]="sortableOptionsContractView"
+                *ngIf="(contractView && contractView.length > 0)">
+                <legend class="scheduler-border" attr.title="{{vari[0].CONTRACT}}">{{vari[0].CONTRACT}}</legend>
+                <div *ngFor="let element of contractView"
+                    class="tip-ui-sortable-item"
+                    [ngClass]="{'form-group col-xs-12 col-sm-6 col-md-4 col-lg-3': element.isVisible && element.width == null, 'form-group {{element.width}}': element.width != null && element.isVisible}">
+                    <tip-qa-ui [lang]="vari[0]" [element]="element"></tip-qa-ui>
                 </div>
                 <div style="clear: both;"></div>
-            </fieldset>
-            <fieldset class="scheduler-border tipitem" ng-show="(vm.inventoryView && vm.inventoryView.length > 0)" ui-sortable="vm.sortableOptionsInventoryView" ng-model="vm.inventoryView">
-                <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].INVENTORY}}">{{vm.vari[0].INVENTORY}}</legend>
-                <div ng-class="{'form-group col-xs-12 col-sm-6 col-md-4 col-lg-3': element.width == null && element.isVisible,'form-group {{element.width}}': element.width != null && element.isVisible}"  ng-repeat="element in vm.inventoryView">
-                    <tipqaui element="element" lang="vm.vari[0]"></tipqaui>
+            </tip-ui-sortable>
+
+            <tip-ui-sortable
+                connectWith="#FMEIdentificationParentId .tipitem"
+                className="scheduler-border tipitem"
+                [(list)]="inventoryView"
+                [options]="sortableOptionsInventoryView"
+                *ngIf="(inventoryView && inventoryView.length > 0)">
+                <legend class="scheduler-border" attr.title="{{vari[0].INVENTORY}}">{{vari[0].INVENTORY}}</legend>
+                <div *ngFor="let element of inventoryView"
+                    class="tip-ui-sortable-item"
+                    [ngClass]="{'form-group col-xs-12 col-sm-6 col-md-4 col-lg-3': element.isVisible && element.width == null, 'form-group {{element.width}}': element.width != null && element.isVisible}">
+                    <tip-qa-ui [lang]="vari[0]" [element]="element"></tip-qa-ui>
                 </div>
                 <div style="clear: both;"></div>
-            </fieldset>
+            </tip-ui-sortable>
         </div>
-        <div ng-include="'./app/common/html/global/validationTypeInfo.html'" ng-show="vm.isFromGtMasterUIConfig && vm.userData.isWebAdmin && vm.gttypedomain && !vm.gttypedomain.screenIsViewOnly"></div>
-        <!-- <div class="fixed-footer-button" ng-show="vm.isFromGtMasterUIConfig && vm.userData.isWebAdmin && vm.gttypedomain && !vm.gttypedomain.screenIsViewOnly">
-            <div class="div-display-inline">
-                <button class="btn btn-primary btn-md" type="button" name="button" ng-click="vm.saveConfiguration()">{{vm.vari[0].SAVE_CONFIGURATION}}</button>
-            </div>
-        </div> -->
+        <tip-validation-type-info [vari]="vari" *ngIf="isFromGtMasterUIConfig && userData.isWebAdmin && gttypedomain && !gttypedomain.screenIsViewOnly"></tip-validation-type-info>
     </div>
 </div>
 <div class="modal" id="warningMessGTMasterIdentification" tabindex="-1" role="dialog" data-backdrop="static">
     <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">
         <div class="modal-content">
             <div class="modal-body">
-                {{vm.warningMessage}}
+                {{warningMessage}}
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-primary" data-dismiss="modal" ng-attr-title="{{vm.vari[0].OK }}"
-                    ng-click="vm.warningClickOk()">
-                    <div class="fixed-length" style="width: 30px;">{{ vm.vari[0].OK }}</div>
+                <button type="button" class="btn btn-primary" data-dismiss="modal" attr.title="{{vari[0].OK }}"
+                    (click)="warningClickOk()">
+                    <div class="fixed-length" style="width: 30px;">{{ vari[0].OK }}</div>
                 </button>
             </div>
         </div>
@@ -59,23 +85,21 @@
     <div class="modal-dialog" role="document">
         <div class="modal-content">
             <div class="modal-body" style="white-space:pre-line;">
-                {{vm.warningMessage}}
+                {{warningMessage}}
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-default" ng-attr-title="{{vm.vari[0].YES}}" ng-click="vm.clickWarningYes()">
-                    <div class="fixed-length" style="width: 55px;">{{ vm.vari[0].YES}}</div>
+                <button type="button" class="btn btn-default" attr.title="{{vari[0].YES}}" (click)="clickWarningYes()">
+                    <div class="fixed-length" style="width: 55px;">{{ vari[0].YES}}</div>
                 </button>
-                <button type="button" class="btn btn-primary" ng-attr-title="{{vm.vari[0].NO}}" ng-click="vm.clickWarningNo()">
-                    <div class="fixed-length" style="width: 30px;">{{vm.vari[0].NO}}</div>
+                <button type="button" class="btn btn-primary" attr.title="{{vari[0].NO}}" (click)="clickWarningNo()">
+                    <div class="fixed-length" style="width: 30px;">{{vari[0].NO}}</div>
                 </button>
             </div>
         </div>
     </div>
 </div>
-<!-- <tipffedsupllyclassificationfindform lang="vm.vari[0]" pagescope="vm"></tipffedsupllyclassificationfindform>
-<tipfedsupplycodefindform lang="vm.vari[0]" pagescope="vm"></tipfedsupplycodefindform>
-<tipassetClasificationfindform lang="vm.vari[0]" pagescope="vm"></tipassetClasificationfindform> -->
-<tipcontractfindform lang="vm.vari[0]" ng-if="vm.findFormLoaded.contractFindForm" pagescope="vm"></tipcontractfindform>
-<tipcustomerfindform lang="vm.vari[0]" ng-if="vm.findFormLoaded.customerFindForm" pagescope="vm"></tipcustomerfindform>
-<tipdepartmentfindform lang="vm.vari[0]" ng-if="vm.findFormLoaded.departmentFindForm" pagescope="vm"></tipdepartmentfindform>
-<tipdatasegmentfindform lang='vm.vari[0]' ng-if="vm.findFormLoaded.dataSegmentFindForm" pagescope='vm'"></tipdatasegmentfindform>
+
+<tip-contract-find-form [lang]="vari[0]" *ngIf="contractFindForm.componentLoaded" (onOkClicked)="contractFindFormGridClickOK($event)"></tip-contract-find-form>
+<tip-customer-find-form [lang]="vari[0]" *ngIf="customerFindForm.componentLoaded" (onOkClicked)="customerFindFormGridClickOK($event)"></tip-customer-find-form>
+<tip-department-find-form [lang]="vari[0]" *ngIf="departmentFindForm.componentLoaded" (onOkClicked)="departmentFindFormGridClickOK($event)"></tip-department-find-form>
+<tip-data-segment-find-form [lang]='vari[0]' *ngIf="dataSegmentFindForm.componentLoaded" (onOkClicked)="dataSegmentFindFormGridClickOK($event)"></tip-data-segment-find-form>

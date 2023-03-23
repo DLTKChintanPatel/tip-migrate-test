@@ -1,6 +1,6 @@
 import { Injectable } from "@angular/core";
 import { EventQueueService } from "src/sm_client/app/appEvent/event.queue.service";
-import { QueryBuilderConfig, QueryBuilderQueryType } from "../../tipBasicComponents/query-builder/query-builder.types";
+import { QueryBuilderConfig, QueryBuilderField, QueryBuilderQueryType } from "../../tipBasicComponents/query-builder/query-builder.types";
 import DataSource from "devextreme/data/data_source";
 import { TipInfoDrilldownComponent } from "../../common/tipInfoDrilldown/tipInfoDrilldown.component";
 import { LazyLoadedChildHelper } from "src/sm_client/app/sharedTools/LazyLoadedChildHelper";
@@ -123,7 +123,7 @@ export class GtMasterDomain extends EventQueueService<GtMasterDomainEventType, a
     userHasViewAccess: boolean;
     userHasViewAccessGtType: boolean;
     gtDescriptionList: string[];
-    addCol: any;
+    addCol: {[key: string]: QueryBuilderField;};
     assetClassificationList: GtToolClass[] | GtToolClassResponseDTO[];;
     assetStatusList: GtStatus[];
     fedSupplyCodeList: GtFedSupplyCodeResponseDTO[];
