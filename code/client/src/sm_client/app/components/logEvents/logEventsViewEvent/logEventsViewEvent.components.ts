@@ -5,10 +5,6 @@ import { Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
 import { any, UIRouter } from "@uirouter/core";
 import angular from "angular";
 import { DxHtmlEditorComponent } from "devextreme-angular";
-import DataService from "src/sm_client/app/common/dataservice/dataService";
-import { LazyLoadedChildHelper } from "src/sm_client/app/sharedTools/LazyLoadedChildHelper";
-import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
-import { hideModal, showModal } from "src/sm_client/app/utils/htmlComponentUtils";
 import BaseComponentController from "../../baseComponent.controller";
 import EventsDomain from "../../codeMaintenance/events/events.domain";
 import { DataSegmentFindFormComponent, DataSegmentFindFormEvent } from "../../common/findFormAngular/dataSegmentFindForm/dataSegmentFindForm.component";
@@ -25,6 +21,13 @@ import { WorkOrderFindFormComponent } from "../../common/findFormAngular/workOrd
 import { SerialAssignFindFormComponent } from "../../common/findFormAngular/serialAssignFindForm/serialAssignFindForm.component";
 import { dateToFrmtDateDetailedWithoutAmPm } from "src/sm_client/app/utils/dateUtils";
 import { TipUiSortableOptions } from "../../tipBasicComponents/tip-ui-sortable/tip-ui-sortable.component";
+import DataService from "../../../common/dataservice/dataService";
+import { LazyLoadedChildHelper } from "../../../sharedTools/LazyLoadedChildHelper";
+import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
+import { showModal, hideModal } from "src/sm_client/app/utils/htmlComponentUtils";
+import { openPartNumberFindForm, focusBackModalWhenPartNumberFindFormHide } from "../../common/partNumberFindForm/partNumberFindForm.controller";
+import { openSerialAssignFindForm, focusBackModalWhenSerialAssignFindFormHide } from "../../common/serialAssignFindForm/serialAssignFindForm.controller";
+import { openWorkOrderFindForm, focusBackModalWhenWorkOrderFindFormHide } from "../../common/workOrderFindForm/workOrderFindForm.controller";
 
 interface LooseObject {
     [key: string]: any
@@ -85,6 +88,11 @@ export class LogEventsViewEvent extends BaseComponentController implements OnIni
     sortableOptionsAdminDrawer: TipUiSortableOptions;
     sortableOptionsGeneralView: TipUiSortableOptions;
     commentsAttachSettings: TipAttachmentSettings;
+    commentsText: any;
+    
+    saveCustomDataFromOtherModule: boolean;
+    allAttachmentBarSettings: TipAttachmentSettings[];
+    
 
     @ViewChild(WorkOrderFindFormComponent) set workOrderFindFormInit(e: WorkOrderFindFormComponent) {
         this.workOrderFindForm.componentSetter(e);
@@ -703,6 +711,9 @@ export class LogEventsViewEvent extends BaseComponentController implements OnIni
         }
         return customElementDataDTO;
     }
+    frmtDateDetailedToDate(arg0: any, arg1: boolean): any {
+        throw new Error("Method not implemented.");
+    }
 
     /** Save UI layout configuration into the database */
 
@@ -734,11 +745,14 @@ export class LogEventsViewEvent extends BaseComponentController implements OnIni
             $log.info("UI Layout save obj:", params);
             super.saveUILayout(params).then(result => {
                 if (result.message) {
-                    this.messageDialogBoxService.show(this.getVariMessage('ERROR_SAVING_UI_LAYOUT') + ' ' + this.getVariMessage(result.message), this.enums.MESSAGE_DIALOG_BOX.OK);
+                    this.tipSharedService.messageDialogBoxService.show(this.getVariMessage('ERROR_SAVING_UI_LAYOUT') + ' ' + this.getVariMessage(result.message), this.enums.MESSAGE_DIALOG_BOX.OK);
                 }
                 this.refreshUiConfig();
             });
         });
+    }
+    getViewWithoutDataSources(generalView: TipQaUiElement[]) {
+        throw new Error("Method not implemented.");
     }
 
     /** Load Ui layout from database. If there is not configuration exist in database it will load default config. */
@@ -783,6 +797,9 @@ export class LogEventsViewEvent extends BaseComponentController implements OnIni
                 this.updateViews();
             });
         });
+    }
+    mergeUiLayout(generalView: any, generalView1: TipQaUiElement[], allSavedElements: any, allDefaultElements: any): TipQaUiElement[] {
+        throw new Error("Method not implemented.");
     }
 
     /**When user click on validation icons for NcType setup, it doesn't update the actual value in NcType object. So we have to manualy update the NcType in domain object */
@@ -933,6 +950,9 @@ export class LogEventsViewEvent extends BaseComponentController implements OnIni
             this.allAttachmentBarSettings = this.getAllAttachmentBarSettings();
         }, 500);
     }
+    timeout(arg0: () => void, arg1: number) {
+        throw new Error("Method not implemented.");
+    }
 
     /**Get custom element data from DB */
     loadCustomElementsData ( caLetter ) {
@@ -963,7 +983,7 @@ export class LogEventsViewEvent extends BaseComponentController implements OnIni
                     this.displayErrorMessage( this.warningMessage );
                 } else {
                     if ( data.customElementsData ) {
-                        this.assignCustomDataToElement( data.customElementsData );
+                        this.assignCustomDataToElement( data.customElementsData, undefined, undefined, undefined, undefined );
                     }
                 }
             } );
@@ -1086,6 +1106,9 @@ export class LogEventsViewEvent extends BaseComponentController implements OnIni
         }
         return customElementData;
     }
+    frmtDateToDate(dateValue: any): any {
+        throw new Error("Method not implemented.");
+    }
 
     // Return memotext for mtsn from other modules
     getMemoTextByMtsnFromOtheModule( mtsn, moduleName ) {
@@ -1175,10 +1198,16 @@ export class LogEventsViewEvent extends BaseComponentController implements OnIni
             };
         }
     }
+    isViewOnlyUIConfig(): boolean {
+        throw new Error("Method not implemented.");
+    }
 
     assignViewDataSources(generalView, adminDrawerView) {
         this.assignUILayoutDataSources(generalView);
         this.assignUILayoutDataSources(adminDrawerView);
+    }
+    assignUILayoutDataSources(generalView: any) {
+        throw new Error("Method not implemented.");
     }
 
     getAllAttachmentBarSettings () {
@@ -1302,8 +1331,9 @@ export class LogEventsViewEvent extends BaseComponentController implements OnIni
         if (this.recordViewOnly) {
             return;
         }
-        this.findFormLoaded.partNumber = true;
-        this.timeout(() => {
+        this.partNumberFindForm.componentLoaded = true;
+        
+        setTimeout(() => {
             let params = {
                 "forceTraceBySerialNumber": 'T'
             };
@@ -1324,10 +1354,11 @@ export class LogEventsViewEvent extends BaseComponentController implements OnIni
         if (this.recordViewOnly) {
             return;
         }
-        this.findFormLoaded.workOrder = true;
+        this.workOrderFindForm.componentLoaded = true;
         this.timeout(() => {
             openWorkOrderFindForm(this, null, null);
-            angular.element('#WorkOrderFind').modal('show');
+            //angular.element('#WorkOrderFind').modal('show');
+            showModel("#WorkOrderFind");
             focusBackModalWhenWorkOrderFindFormHide();
         }, 0);
     }
@@ -1346,7 +1377,8 @@ export class LogEventsViewEvent extends BaseComponentController implements OnIni
         }
         this.findFormLoaded.serialAssign = true;
         this.timeout(() => {
-            angular.element("#serialAssignQuery").modal("show");
+            //angular.element("#serialAssignQuery").modal("show");
+            showModal("#serialAssignQuery");
             openSerialAssignFindForm(this);
             focusBackModalWhenSerialAssignFindFormHide();
         }, 0);
@@ -1425,14 +1457,17 @@ export class LogEventsViewEvent extends BaseComponentController implements OnIni
 
     getEditorConfigForComments(forUpdating) {
         let editorConfig = this.getDefaultHtmlEditorConfig();
-        editorConfig.height = 200;
-        editorConfig.readOnly = this.recordViewOnly;
-        editorConfig.bindingOptions = {
+        editorConfig["height"] = 200;
+        editorConfig["readOnly"] = this.recordViewOnly;
+        editorConfig["bindingOptions"] = {
             "value":    'vm.record.commentsText',
             "readOnly": 'vm.recordViewOnly',
             "disabled": 'false'
         };
         return editorConfig;
+    }
+    getDefaultHtmlEditorConfig() {
+        throw new Error("Method not implemented.");
     }
 
     showEventInfo () {
