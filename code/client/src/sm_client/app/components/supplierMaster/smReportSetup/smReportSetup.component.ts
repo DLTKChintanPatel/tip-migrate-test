@@ -9,7 +9,6 @@ import { SupplierMasterCommonController } from "../supplierMasterCommon.controll
 import { SupplierMasterDomainNew } from "../supplierMasterNew.domain";
 import { SmReportSetupService } from "./smReportSetup.svc";
 import $log from 'hlog';
-import { VendorReportSetupRequestDTO } from "src/sm_client/app/common/dataservice/dto/vendorReportSetupRequestDTO.model";
 import { uiLayoutUtils } from "src/sm_client/app/utils/uiLayoutUtils";
 import { TipQaUiElement } from "../../tipBasicComponents/tip-qa-ui/tip-qa-ui.types";
 import { TipUiSortableOptions } from "../../tipBasicComponents/tip-ui-sortable/tip-ui-sortable.component";
@@ -17,6 +16,7 @@ import { LoadLayoutResponseDTO } from "src/sm_client/app/common/dataservice/dto/
 import { LoadLayoutRequestDTO } from "src/sm_client/app/common/dataservice/dto/loadLayoutRequestDTO.model";
 import { SaveLayoutRequestDTO } from "src/sm_client/app/common/dataservice/dto/saveLayoutRequestDTO.model";
 import { CleanUpEvents, StateTransitionInfo } from "../../baseComponent.controller";
+import { VendorReportSetupRequestDTO } from "src/sm_client/app/common/dataservice/dto/vendorReportSetupRequestDTO.model";
 import { VendorReportSetupSaveRequestDTO } from "src/sm_client/app/common/dataservice/dto/vendorReportSetupSaveRequestDTO.model";
 
 @Component({
