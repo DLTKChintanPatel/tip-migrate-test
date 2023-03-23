@@ -1527,6 +1527,10 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
   //SI -> View DPM Results
   VIEW_DPM_RESULTS_GRID_CONTAINER = "viewDpmResultsListGridContainer",
   VIEW_DPM_RESULTS_GRID_GENERIC_NAME = "viewDpmResultsListGenericName",
+
+  //SI -> Traceable Element Transactions
+  TRACEABLE_ELEMENT_TRANSACTIONS_GRID_CONTAINER = 'transGridContainer',
+  TRACEABLE_ELEMENT_TRANSACTIONS_GRID_GENERIC_NAME = 'sfetransactions',
 }
 
 export enum FIND_FORM_USE_CASES {

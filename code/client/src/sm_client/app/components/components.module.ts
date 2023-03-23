@@ -138,6 +138,7 @@ import { ProjectToNcrApprovalRelationModule } from "./nonconformance/ncAdministr
 import { IpMainModule } from "./ipInspectAdministration/ipMain/ipMain.module";
 import { ViewDpmResultsModule } from "./serializedTestInspection/snProcess/viewDpmResults/viewDpmResults.module";
 import { LoggedInUsersModule } from "./accessControl/acAdministration/acGeneral/loggedInUsers/loggedInUsers.module";
+import { TraceableElementTransactionsModule } from "./serializedTestInspection/snGeneral/traceableElementTransactions/traceableElementTransactions.module";
 
 @NgModule({
   imports: [
@@ -284,7 +285,8 @@ import { LoggedInUsersModule } from "./accessControl/acAdministration/acGeneral/
     ProjectToNcrApprovalRelationModule,
     IpMainModule,
 
-    ViewDpmResultsModule
+    ViewDpmResultsModule,
+    TraceableElementTransactionsModule
   ],
   entryComponents: []
 })

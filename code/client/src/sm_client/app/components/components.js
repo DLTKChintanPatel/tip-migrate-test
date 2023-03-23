@@ -8,7 +8,7 @@ import 'devextreme/dist/js/dx.all';
 // import './nonconformance/ncAdministration/ncGeneral/processToDefectRelation/processToDefectRelation';
 //import './nonconformance/ncAdministration/ncGeneral/projectToProgramRelation/projectToProgramRelation';
 // import './nonconformance/ncAdministration/ncGeneral/dayOfWeek/dayOfWeek';
-import './serializedTestInspection/snGeneral/traceableElementTransactions/traceableElementTransactions';
+//import './serializedTestInspection/snGeneral/traceableElementTransactions/traceableElementTransactions';
 // import testInspection  from './serializedTestInspection/TestInspect/testInspect';
 import './serializedTestInspection/snGeneral/traceElementStatus/traceElementStatus';
 import './serializedTestInspection/snGeneral/serialNumAssignments/serialNumAssignments';
@@ -170,7 +170,7 @@ export default angular.module('app.components', [
     // 'app.processtodefectrelation',
     //'app.projecttoprogramrelation',
     // 'dayofweek',
-    'app.traceableelementtransactions',
+    //'app.traceableelementtransactions',
     // 'app.auditprocess',
     // 'app.auditscheduling',
     //'app.operationcode',

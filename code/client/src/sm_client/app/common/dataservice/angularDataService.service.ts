@@ -2536,6 +2536,13 @@ import { IpRecordsByDpmSnRequestDTO } from './dto/ipRecordsByDpmSnRequestDTO.mod
 import { LoggedInUsersRequestDTO } from './dto/loggedInUsersRequestDTO.model';
 import { LoggedInUsersHistResponseDTO } from './dto/loggedInUsersHistResponseDTO.model';
 import { LoggedInUsersResponseDTO } from './dto/loggedInUsersResponseDTO.model';
+import { TraceElemTransactionsQueryRequestDTO } from './dto/traceElemTransactionsQueryRequestDTO.model';
+import { TraceElemTransactionsQueryResponseDTO } from './dto/traceElemTransactionsQueryResponseDTO.model';
+import { SnTransactionsResponseDTO } from './dto/snTransactionsResponseDTO.model';
+import { SnTransactionsRequestDTO } from './dto/snTransactionsRequestDTO.model';
+import { SnSpecInstructionsResponseDTO } from './dto/snSpecInstructionsResponseDTO.model';
+import { SnSpecInstructionsRequestDTO } from './dto/snSpecInstructionsRequestDTO.model';
+import { SnTransHistUpdateDelRequestDTO } from './dto/snTransHistUpdateDelRequestDTO.model';
 
 
 const HTTP = new WeakMap();
@@ -10993,6 +11000,26 @@ getSecGrpToRskTypeRelList(params: SecGrpRelListRequestDTO) {
 
     getInspectionRecordsList(params: IpRecordsByDpmSnRequestDTO) {
         return this.doPut<IpRecordListResponseDTO>('sn/getIpRecordsByDpmSn', params);
+    }
+
+    getTraceElemTransactionsQueryResult(params: TraceElemTransactionsQueryRequestDTO) {
+        return this.doPut<TraceElemTransactionsQueryResponseDTO>('sn/getTraceElemTransactionsQueryResult', params);
+    }
+
+    getTransactionsHistory(params: SnTransactionsRequestDTO) {
+        return this.doPut<SnTransactionsResponseDTO>('sf/getTransactionsHistory', params);
+    }
+
+    getSnSpecInstructionsForSnTransHist(params: SnSpecInstructionsRequestDTO) {
+        return this.doPut<SnSpecInstructionsResponseDTO>('sn/getSnSpecInstructionsForSnTransHist', params);
+    }
+
+    getTraceElementTransactionsAuditTrail(params: GetTraceStatusInternCustSnRelHistRequestDTO) {
+        return this.doPut<GetTraceStatusInternCustSnRelHistResponseDTO>('sn/getTraceElementTransactionsAuditTrail', params);
+    }
+
+    updateDelTraceElemTransactions(params: SnTransHistUpdateDelRequestDTO) {
+        return this.doPut<SnTransHistUpdateDelRequestDTO>('sn/updateDelTraceElemTransactions', params);
     }
 }
 

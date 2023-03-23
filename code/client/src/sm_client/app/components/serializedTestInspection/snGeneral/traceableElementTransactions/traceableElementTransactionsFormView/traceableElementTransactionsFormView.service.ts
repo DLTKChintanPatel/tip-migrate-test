@@ -1,18 +1,112 @@
-// LINT_TAG E19CFAFD5B995AF734A1E8D3AA927E8047EEC89A9D082F21106E7704D96FE69A
+// LINT_TAG 844590BE7C5BC94E76731EB79338BE855FAB0BBAE377F4C511398A90EF9789BE
 'use strict';
-import $log from 'hlog';
+import { Injectable } from '@angular/core';
+import { map } from 'rxjs/operators';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
+import { CustomElementGetSaveDataRequestDTO } from 'src/sm_client/app/common/dataservice/dto/customElementGetSaveDataRequestDTO.model';
+import { GetGUiAssetSpecDataRequestDTO } from 'src/sm_client/app/common/dataservice/dto/getGUiAssetSpecDataRequestDTO.model';
+import { GetTraceStatusInternCustSnRelHistRequestDTO } from 'src/sm_client/app/common/dataservice/dto/getTraceStatusInternCustSnRelHistRequestDTO.model';
+import { ItemMasterRequestDTO } from 'src/sm_client/app/common/dataservice/dto/itemMasterRequestDTO.model';
+import { MemoRequestDTO } from 'src/sm_client/app/common/dataservice/dto/memoRequestDTO.model';
+import { MinStepSnRequestDTO } from 'src/sm_client/app/common/dataservice/dto/minStepSnRequestDTO.model';
+import { SFEToolUsageDTO } from 'src/sm_client/app/common/dataservice/dto/sFEToolUsageDTO.model';
+import { SFEToolUsageRequestDTO } from 'src/sm_client/app/common/dataservice/dto/sFEToolUsageRequestDTO.model';
+import { SnSpecInstructionsRequestDTO } from 'src/sm_client/app/common/dataservice/dto/snSpecInstructionsRequestDTO.model';
+import { SupplierNameRequestDTO } from 'src/sm_client/app/common/dataservice/dto/supplierNameRequestDTO.model';
+import { TimeLapseOperationDataRequestDTO } from 'src/sm_client/app/common/dataservice/dto/timeLapseOperationDataRequestDTO.model';
+import { TipGridColumn } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
 
-class traceableElementTransactionsListService {
-    constructor (dataService) {
-        this.dataService = dataService;
+@Injectable({
+    providedIn: 'root',
+})
+  
+export class TraceableElementTransactionsFormViewService {
+    angularDataService: AngularDataService;
+
+    constructor(angularDataService: AngularDataService) {
+        this.angularDataService = angularDataService;
     }
 
-    getTransactionsHistory(params) {
-        return this.dataService.getTransactionsHistory(params).then(result => result.data);
+    getMemoText(params: MemoRequestDTO) {
+        return  this.angularDataService.getMemoText(params).pipe(
+            map(response => response.body)
+        )
     }
 
-    getListGridColumns(lang, $scope, $compile) {
-        let columns = [
+    getSnSpecInstructionsForSnTransHist(params: SnSpecInstructionsRequestDTO) {
+        return  this.angularDataService.getSnSpecInstructionsForSnTransHist(params).pipe(
+            map(response => response.body)
+        )
+    }
+
+    getTraceElementTransactionsAuditTrail(params: GetTraceStatusInternCustSnRelHistRequestDTO) {
+        return  this.angularDataService.getTraceElementTransactionsAuditTrail(params).pipe(
+            map(response => response.body)
+        )
+    }
+
+    getSupplierName(params: SupplierNameRequestDTO) {
+        return  this.angularDataService.getSupplierName(params).pipe(
+            map(response => response.body)
+        )
+    }
+
+    sfeDeleteTool(params: SFEToolUsageDTO) {
+        return  this.angularDataService.sfeDeleteTool(params).pipe(
+            map(response => response.body)
+        )
+    }
+
+    sfeSaveTool(params: SFEToolUsageDTO) {
+        return  this.angularDataService.sfeSaveTool(params).pipe(
+            map(response => response.body)
+        )
+    }
+
+    validateToolNumber(toolNum: string, gageValidate: string) {
+        return  this.angularDataService.validateToolNumber(toolNum, gageValidate).pipe(
+            map(response => response.body)
+        )
+    }
+
+    getShopRecordToolsData(params: SFEToolUsageRequestDTO) {
+        return  this.angularDataService.getShopRecordToolsData(params).pipe(
+            map(response => response.body)
+        )
+    }
+
+    getTimeLapseInfoGridData(params: TimeLapseOperationDataRequestDTO) {
+        return  this.angularDataService.getTimeLapseOperationData(params).pipe(
+            map(response => response.body)
+        )
+    }
+
+    getMinStepSn(params: MinStepSnRequestDTO) {
+        return  this.angularDataService.getMinStepSn(params).pipe(
+            map(response => response.body)
+        )
+    }
+
+    getSavedCustomElementDataForSn(params: CustomElementGetSaveDataRequestDTO) {
+        return  this.angularDataService.getSavedCustomElementDataForSn(params).pipe(
+            map(response => response.body)
+        )
+    }
+
+    getItemMaster(params: ItemMasterRequestDTO, hideLoadPanel?: boolean){
+        return  this.angularDataService.getItemMaster(params, hideLoadPanel).pipe(
+            map(response => response.body)
+        )
+    }
+
+    getGUiAssetSpecData(params: GetGUiAssetSpecDataRequestDTO) {
+        return  this.angularDataService.getGUiAssetSpecData(params).pipe(
+            map(response => response.body)
+        )
+    }
+
+    getListGridColumns(lang) {
+        let columns: Array<TipGridColumn> = [
             {
                 "alignment": 'center',
                 "dataField": 'snsn',
@@ -57,18 +151,12 @@ class traceableElementTransactionsListService {
                 "alignment": 'center',
                 "dataField": 'operator',
                 "caption":   lang.OPERATOR,
-                //  cellTemplate: (container, options) => {
-                //      if(options.data.operator) {
-                //          container.append(`${options.data.operator} `);
-                //          container.append($compile(`<i class="glyphicon glyphicon-info-sign show-pointer" ng-click="vm.drilldownOperator(${options.rowIndex})"></i>`)($scope));
-                //      }
-                //  }
             },
             {
                 "alignment": 'center',
                 "dataField": 'opdatetime',
                 "caption":   lang.DATE_OF_OPERATION,
-                "dataType":  'datetime'
+                "dataType":  'date'
             },
             {
                 "alignment": 'center',
@@ -84,18 +172,13 @@ class traceableElementTransactionsListService {
                 "alignment": 'center',
                 "dataField": 'whoModified',
                 "caption":   lang.REVISED_BY,
-                //  cellTemplate: (container, options) => {
-                //      if(options.data.whoModified) {
-                //          container.append(`${options.data.whoModified} `);
-                //          container.append($compile(`<i class="glyphicon glyphicon-info-sign show-pointer" ng-click="vm.drilldownRevisedBy(${options.rowIndex})"></i>`)($scope));
-                //      }
-                //  }
             },
             {
                 "alignment": 'center',
                 "dataField": 'dateModified',
                 "caption":   lang.DATE_REVISED,
-                "dataType":  'datetime'
+                "dataType":  'date'
+
             },
             {
                 "alignment": 'center',
@@ -121,12 +204,6 @@ class traceableElementTransactionsListService {
                 "alignment": 'center',
                 "dataField": 'operresp',
                 "caption":   lang.OPERATOR_RESPONSIBLE,
-                //  cellTemplate: (container, options) => {
-                //      if(options.data.operresp) {
-                //          container.append(`${options.data.operresp} `);
-                //          container.append($compile(`<i class="glyphicon glyphicon-info-sign show-pointer" ng-click="vm.drilldownOperatorResponsible(${options.rowIndex})"></i>`)($scope));
-                //      }
-                //  }
             },
             {
                 "alignment": 'center',
@@ -228,11 +305,11 @@ class traceableElementTransactionsListService {
                 "dataField": 'dateCodeQuantity',
                 "caption":   lang.QUANTITY
             },
-            //  {
-            //      alignment: 'center',
-            //      dataField: 'itemType',
-            //      caption: lang.ITEM_TYPE
-            //  },
+            {
+                "alignment": 'center',
+                "dataField": 'itemType',
+                "caption":   lang.ITEM_TYPE
+            },
             {
                 "alignment": 'center',
                 "dataField": 'project',
@@ -331,45 +408,109 @@ class traceableElementTransactionsListService {
                 "dataField": 'workShift',
                 "caption":   lang.WORK_SHIFT
             },
+        ];
+
+        return columns;
+    }
+
+    getTimeLapseInfoGridColumns(lang) {
+        var columns: Array<TipGridColumn> = [
             {
                 "alignment": 'center',
-                "dataField": 'batchNumber',
-                "caption":   lang.BATCH_NUMBER
+                "dataField": 'operationCode',
+                "caption":   lang.OPERATION_CODE
             },
             {
                 "alignment": 'center',
-                "dataField": 'failureSn',
-                "caption":   lang.FAILURE_SEQUENCE
+                "dataField": 'stepOrder',
+                "dataType":  'number',
+                "caption":   lang.STEP_ORDER
             },
             {
                 "alignment": 'center',
-                "dataField": 'failureParent',
-                "caption":   lang.FAILURE_PARENT
+                "dataField": 'subStepOrder',
+                "dataType":  'number',
+                "caption":   lang.SUB_DASH_STEP_ORDER
             },
             {
                 "alignment": 'center',
-                "dataField": 'failureGrouping',
-                "caption":   lang.FAILURE_GROUP
+                "dataField": 'segmentName',
+                "caption":   lang.SEGMENT_NAME
+            },
+            {
+                "alignment":    'center',
+                "dataField":    'duration',
+                "dataType":     'number',
+                "caption":      lang.DURATION_IN_MINUTES,
+                "cellTemplate": (container, options) => {
+                    container.addClass(this.getTimeLapseCellBackgroundColor(options.data.duration,
+                        options.data.minDuration, options.data.maxDuration, options.data.warnMinutes));
+                    container[0].innerText = options.data.duration || "";
+                }
             },
             {
                 "alignment": 'center',
-                "dataField": 'groupNumber',
-                "caption":   lang.GROUP_NUMBER
+                "dataField": 'warnMinutes',
+                "dataType":  'number',
+                "caption":   lang.WARN_MINUTES
             },
             {
                 "alignment": 'center',
-                "dataField": 'mfgPercentageCmplt',
-                "caption":   lang.MFG_PERCENT_COMPLETE
+                "dataField": 'minDuration',
+                "dataType":  'number',
+                "caption":   lang.MIN_DURATION
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'maxDuration',
+                "dataType":  'number',
+                "caption":   lang.MAX_DURATION
             }
         ];
 
         return columns;
     }
 
-    static factory (dataService) {
-        return new traceableElementTransactionsListService(dataService);
+    getTimeLapseCellBackgroundColor(value, minValue, maxValue, warnValue) {
+        if (value) {
+            if (!minValue) {
+                if (!maxValue) {
+                    return 'tip-green-background';
+                } else if (value > warnValue && value < maxValue) {
+                    return 'tip-yellow-background';
+                } else if (value < maxValue) {
+                    return 'tip-green-background';
+                } else if (value > maxValue) {
+                    return 'tip-red-background';
+                }
+            } else if (value < minValue) {
+                return 'tip-red-background';
+            } else if (value > warnValue && value < maxValue) {
+                return 'tip-yellow-background';
+            } else if (value < maxValue) {
+                return 'tip-green-background';
+            } else if (value > maxValue) {
+                return 'tip-red-background';
+            }
+        }
+
+        return "";
+    }
+
+    getShopDataCollectionGridColumns(lang) {
+        let columns: Array<TipGridColumn> = [
+            {
+                "alignment": 'center',
+                "dataField": 'toolNum',
+                "caption":   lang.TOOL_NUMBER
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'toolNumDesc',
+                "caption":   lang.DESCRIPTION
+            },
+        ];
+        return columns;
     }
 }
 
-traceableElementTransactionsListService.factory.$inject = [ 'dataService' ];
-export default traceableElementTransactionsListService;

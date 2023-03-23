@@ -22,7 +22,7 @@ import projectFindForm from '../../../../common/projectFindForm/projectFindForm'
 let traceElementStatusQuery = angular.module('traceElementStatusQuery', [
     'ui.router', 'dx', 'ngSanitize', 'app.common',
     'grid', 'partnumberfindform', 'operationfindform', 'workorderfindform',
-    'factoryfindform', 'workcenterfind', 'locationfindform', 'reassigneefindform',
+    'factoryfindform', 'workcenterfind', 'locationfindform', reassigneeFindForm.name,
     'routecodefindform', 'projectfindform'
 ])
     .config(($stateProvider, $urlRouterProvider)=>{
