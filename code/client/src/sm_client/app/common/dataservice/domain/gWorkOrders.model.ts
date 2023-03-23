@@ -1,5 +1,7 @@
 import { DomainBase } from '../domain/domainBase.model';
 export interface GWorkOrders extends DomainBase {
+    updated?: boolean;
+    selected?: boolean;
     gworkOrdersPk?: number;
     workOrder?: string;
     partNumber?: string;

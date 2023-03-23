@@ -1,76 +1,82 @@
+<!-- --ignore-html-conversion -->
 <div class=" white-bk" style="padding:20px">
-
     <div class="row">
         <div class="col-md-12">
             <div>
                 <fieldset>
-                    <legend>{{vm.vari[0].BODY}}</legend>
+                    <legend>{{vari[0].BODY}}</legend>
                     <div class="row">
                         <div class="col-md-6 col-lg-4">
 
                             <div class="row">
                                 <div class="col-sm-12">
                                     <div class="pull-right">
-                                        <label >{{vm.vari[0].SHOW_DOCUMENT_TITLE}}</label>
-                                        <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}"
-                                            ng-change="vm.dataModified()"
-                                            ng-model="vm.domain.currentSelectedRecord.showTitle"
-                                            ng-focus="vm.helpModalListener(vm.vari[0].SHOW_DOCUMENT_TITLE, 'Body_Group_Box', 'd663ca8e2b7c15599095a9616735353128818cc1b9aa31775b15f47e8aed7914:0')"></div>
+                                        <label >{{vari[0].SHOW_DOCUMENT_TITLE}}</label>
+                                        <input type="checkbox" [disabled]="domain.isScreenReadOnly"
+                                            tipTrueFalseValue trueValue="T" falseValue="F"
+                                            (ngModelChange)="domain.dataModified()"
+                                            [(ngModel)]="domain.currentSelectedRecord.showTitle"
+                                            (focus)="helpModalListener(vari[0].SHOW_DOCUMENT_TITLE, 'Body_Group_Box', 'd663ca8e2b7c15599095a9616735353128818cc1b9aa31775b15f47e8aed7914:0')"/>
                                     </div>
                                 </div>
                             </div>
                             <div class="row">
                                 <div class="col-sm-12">
                                     <div class="pull-right">
-                                        <label>{{vm.vari[0].SHOW_DOCUMENT_TYPE}}</label>
-                                        <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}"
-                                             ng-change="vm.dataModified()"
-                                             ng-model="vm.domain.currentSelectedRecord.showType"
-                                             ng-focus="vm.helpModalListener(vm.vari[0].SHOW_DOCUMENT_TYPE, 'Body_Group_Box', 'd663ca8e2b7c15599095a9616735353128818cc1b9aa31775b15f47e8aed7914:1')"></div>
+                                        <label>{{vari[0].SHOW_DOCUMENT_TYPE}}</label>
+                                        <input type="checkbox" [disabled]="domain.isScreenReadOnly"
+                                            tipTrueFalseValue trueValue="T" falseValue="F"
+                                            (ngModelChange)="domain.dataModified()"
+                                            [(ngModel)]="domain.currentSelectedRecord.showType"
+                                            (focus)="helpModalListener(vari[0].SHOW_DOCUMENT_TYPE, 'Body_Group_Box', 'd663ca8e2b7c15599095a9616735353128818cc1b9aa31775b15f47e8aed7914:1')"/>
                                     </div>
                                 </div>
                             </div>
                             <div class="row">
                                 <div class="col-sm-12">
                                     <div class="pull-right">
-                                        <label>{{vm.vari[0].SHOW_DOCUMENT_REVISION}}</label>
-                                        <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}"
-                                             ng-change="vm.dataModified()"
-                                             ng-model="vm.domain.currentSelectedRecord.showRevision"
-                                             ng-focus="vm.helpModalListener(vm.vari[0].SHOW_DOCUMENT_REVISION, 'Body_Group_Box', 'd663ca8e2b7c15599095a9616735353128818cc1b9aa31775b15f47e8aed7914:2')"></div>
+                                        <label>{{vari[0].SHOW_DOCUMENT_REVISION}}</label>
+                                        <input type="checkbox" [disabled]="domain.isScreenReadOnly"
+                                            tipTrueFalseValue trueValue="T" falseValue="F"
+                                            (ngModelChange)="domain.dataModified()"
+                                            [(ngModel)]="domain.currentSelectedRecord.showRevision"
+                                            (focus)="helpModalListener(vari[0].SHOW_DOCUMENT_REVISION, 'Body_Group_Box', 'd663ca8e2b7c15599095a9616735353128818cc1b9aa31775b15f47e8aed7914:2')"/>
                                     </div>
                                 </div>
                             </div>
                             <div class="row">
                                 <div class="col-sm-12">
                                     <div class="pull-right">
-                                        <label>{{vm.vari[0].SHOW_DOCUMENT_CATEGORY}}</label>
-                                        <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}"
-                                             ng-change="vm.dataModified()"
-                                             ng-model="vm.domain.currentSelectedRecord.showCategory"
-                                             ng-focus="vm.helpModalListener(vm.vari[0].SHOW_DOCUMENT_CATEGORY, 'Body_Group_Box', 'd663ca8e2b7c15599095a9616735353128818cc1b9aa31775b15f47e8aed7914:3')" ></div>
+                                        <label>{{vari[0].SHOW_DOCUMENT_CATEGORY}}</label>
+                                        <input type="checkbox" [disabled]="domain.isScreenReadOnly"
+                                            tipTrueFalseValue trueValue="T" falseValue="F"
+                                            (ngModelChange)="domain.dataModified()"
+                                            [(ngModel)]="domain.currentSelectedRecord.showCategory"
+                                            (focus)="helpModalListener(vari[0].SHOW_DOCUMENT_CATEGORY, 'Body_Group_Box', 'd663ca8e2b7c15599095a9616735353128818cc1b9aa31775b15f47e8aed7914:3')"/>
                                     </div>
                                 </div>
                             </div>
                             <div class="row">
                                 <div class="col-sm-12">
                                     <div class="pull-right">
-                                        <label>{{vm.vari[0].SHOW_DOCUMENT_DEPARTMENT}}</label>
-                                        <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}"
-                                             ng-change="vm.dataModified()"
-                                             ng-model="vm.domain.currentSelectedRecord.showDepartment"
-                                             ng-focus="vm.helpModalListener(vm.vari[0].SHOW_DOCUMENT_DEPARTMENT, 'Body_Group_Box', 'd663ca8e2b7c15599095a9616735353128818cc1b9aa31775b15f47e8aed7914:4')" ></div>
+                                        <label>{{vari[0].SHOW_DOCUMENT_DEPARTMENT}}</label>
+                                        <input type="checkbox" [disabled]="domain.isScreenReadOnly"
+                                            tipTrueFalseValue trueValue="T" falseValue="F"
+                                            (ngModelChange)="domain.dataModified()"
+                                            [(ngModel)]="domain.currentSelectedRecord.showDepartment"
+                                            (focus)="helpModalListener(vari[0].SHOW_DOCUMENT_DEPARTMENT, 'Body_Group_Box', 'd663ca8e2b7c15599095a9616735353128818cc1b9aa31775b15f47e8aed7914:4')"/>
                                     </div>
                                 </div>
                             </div>
                             <div class="row">
                                 <div class="col-sm-12">
                                     <div class="pull-right">
-                                        <label>{{vm.vari[0].SHOW_CHECK_OUTIN_DETAILS}}</label>
-                                        <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}"
-                                             ng-change="vm.dataModified()"
-                                             ng-model="vm.domain.currentSelectedRecord.showChkoutinDetails"
-                                             ng-focus="vm.helpModalListener(vm.vari[0].SHOW_CHECK_OUTIN_DETAILS, 'Body_Group_Box', 'd663ca8e2b7c15599095a9616735353128818cc1b9aa31775b15f47e8aed7914:5')" ></div>
+                                        <label>{{vari[0].SHOW_CHECK_OUTIN_DETAILS}}</label>
+                                        <input type="checkbox" [disabled]="domain.isScreenReadOnly"
+                                            tipTrueFalseValue trueValue="T" falseValue="F"
+                                            (ngModelChange)="domain.dataModified()"
+                                            [(ngModel)]="domain.currentSelectedRecord.showChkoutinDetails"
+                                            (focus)="helpModalListener(vari[0].SHOW_CHECK_OUTIN_DETAILS, 'Body_Group_Box', 'd663ca8e2b7c15599095a9616735353128818cc1b9aa31775b15f47e8aed7914:5')"/>
                                     </div>
                                 </div>
                             </div>
@@ -81,55 +87,60 @@
                             <div class="row">
                                 <div class="col-sm-12">
                                     <div class="pull-right">
-                                        <label>{{vm.vari[0].SHOW_DOCUMENT_AUTHOR}}</label>
-                                        <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}"
-                                             ng-change="vm.dataModified()"
-                                             ng-model="vm.domain.currentSelectedRecord.showAuthor"
-                                             ng-focus="vm.helpModalListener(vm.vari[0].SHOW_DOCUMENT_AUTHOR, 'Body_Group_Box', 'd663ca8e2b7c15599095a9616735353128818cc1b9aa31775b15f47e8aed7914:6')" ></div>
+                                        <label>{{vari[0].SHOW_DOCUMENT_AUTHOR}}</label>
+                                        <input type="checkbox" [disabled]="domain.isScreenReadOnly"
+                                            tipTrueFalseValue trueValue="T" falseValue="F"
+                                            (ngModelChange)="domain.dataModified()"
+                                            [(ngModel)]="domain.currentSelectedRecord.showAuthor"
+                                            (focus)="helpModalListener(vari[0].SHOW_DOCUMENT_AUTHOR, 'Body_Group_Box', 'd663ca8e2b7c15599095a9616735353128818cc1b9aa31775b15f47e8aed7914:6')"/>
                                     </div>
                                 </div>
                             </div>
                             <div class="row">
                                 <div class="col-sm-12">
                                     <div class="pull-right">
-                                        <label>{{vm.vari[0].SHOW_DOCUMENT_OWNER}}</label>
-                                        <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}"
-                                             ng-change="vm.dataModified()"
-                                             ng-model="vm.domain.currentSelectedRecord.showOwner"
-                                             ng-focus="vm.helpModalListener(vm.vari[0].SHOW_DOCUMENT_OWNER, 'Body_Group_Box', 'd663ca8e2b7c15599095a9616735353128818cc1b9aa31775b15f47e8aed7914:7')" ></div>
+                                        <label>{{vari[0].SHOW_DOCUMENT_OWNER}}</label>
+                                        <input type="checkbox" [disabled]="domain.isScreenReadOnly"
+                                            tipTrueFalseValue trueValue="T" falseValue="F"
+                                            (ngModelChange)="domain.dataModified()"
+                                            [(ngModel)]="domain.currentSelectedRecord.showOwner"
+                                            (focus)="helpModalListener(vari[0].SHOW_DOCUMENT_OWNER, 'Body_Group_Box', 'd663ca8e2b7c15599095a9616735353128818cc1b9aa31775b15f47e8aed7914:7')"/>
                                     </div>
                                 </div>
                             </div>
                             <div class="row">
                                 <div class="col-sm-12">
                                     <div class="pull-right">
-                                        <label>{{vm.vari[0].SHOW_DOCUMENT_PROJECT}}</label>
-                                        <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}"
-                                             ng-change="vm.dataModified()"
-                                             ng-model="vm.domain.currentSelectedRecord.showProject"
-                                             ng-focus="vm.helpModalListener(vm.vari[0].SHOW_DOCUMENT_PROJECT, 'Body_Group_Box', 'd663ca8e2b7c15599095a9616735353128818cc1b9aa31775b15f47e8aed7914:8')" ></div>
+                                        <label>{{vari[0].SHOW_DOCUMENT_PROJECT}}</label>
+                                        <input type="checkbox" [disabled]="domain.isScreenReadOnly"
+                                            tipTrueFalseValue trueValue="T" falseValue="F"
+                                            (ngModelChange)="domain.dataModified()"
+                                            [(ngModel)]="domain.currentSelectedRecord.showProject"
+                                            (focus)="helpModalListener(vari[0].SHOW_DOCUMENT_PROJECT, 'Body_Group_Box', 'd663ca8e2b7c15599095a9616735353128818cc1b9aa31775b15f47e8aed7914:8')"/>
                                     </div>
                                 </div>
                             </div>
                             <div class="row">
                                 <div class="col-sm-12">
                                     <div class="pull-right">
-                                        <label>{{vm.vari[0].SHOW_DATE_RELEASED}}</label>
-                                        <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}"
-                                             ng-change="vm.dataModified()"
-                                             ng-model="vm.domain.currentSelectedRecord.showDateReleased"
-                                             ng-focus="vm.helpModalListener(vm.vari[0].SHOW_DATE_RELEASED, 'Body_Group_Box', 'd663ca8e2b7c15599095a9616735353128818cc1b9aa31775b15f47e8aed7914:9')" ></div>
+                                        <label>{{vari[0].SHOW_DATE_RELEASED}}</label>
+                                        <input type="checkbox" [disabled]="domain.isScreenReadOnly"
+                                            tipTrueFalseValue trueValue="T" falseValue="F"
+                                            (ngModelChange)="domain.dataModified()"
+                                            [(ngModel)]="domain.currentSelectedRecord.showDateReleased"
+                                            (focus)="helpModalListener(vari[0].SHOW_DATE_RELEASED, 'Body_Group_Box', 'd663ca8e2b7c15599095a9616735353128818cc1b9aa31775b15f47e8aed7914:9')"/>
                                     </div>
                                 </div>
                             </div>
                             <div class="row">
                                 <div class="col-sm-12">
                                     <div class="pull-right">
-                                        <label>{{vm.vari[0].SHOW_DM_REVISION}}</label>
-                                        <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}"
-                                             ng-change="vm.dataModified()"
-                                             ng-model="vm.domain.currentSelectedRecord.showDmRevision"
-                                             ng-focus="vm.helpModalListener(vm.vari[0].SHOW_DM_REVISION, 'Body_Group_Box', 'd663ca8e2b7c15599095a9616735353128818cc1b9aa31775b15f47e8aed7914:10')" ></div>
+                                        <label>{{vari[0].SHOW_DM_REVISION}}</label>
+                                        <input type="checkbox" [disabled]="domain.isScreenReadOnly"
+                                            tipTrueFalseValue trueValue="T" falseValue="F"  
+                                            (ngModelChange)="domain.dataModified()"
+                                            [(ngModel)]="domain.currentSelectedRecord.showDmRevision"
+                                            (focus)="helpModalListener(vari[0].SHOW_DM_REVISION, 'Body_Group_Box', 'd663ca8e2b7c15599095a9616735353128818cc1b9aa31775b15f47e8aed7914:10')"/>
                                     </div>
                                 </div>
                             </div>
@@ -140,15 +151,16 @@
             </div>
             <div class="col-md-12 col-lg-12">
                 <fieldset>
-                    <legend>{{vm.vari[0].SIGNATURE}}</legend>
+                    <legend>{{vari[0].SIGNATURE}}</legend>
                     <div class="row">
                         <div class="col-lg-6 col-md-10 col-sm-12">
                             <div>
-                                <label>{{vm.vari[0].SHOW_DOCUMENT_APPROVALS}}</label>
-                                <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}"
-                                     ng-change="vm.dataModified()"
-                                     ng-model="vm.domain.currentSelectedRecord.showApprovals"
-                                     ng-focus="vm.helpModalListener(vm.vari[0].SHOW_DOCUMENT_APPROVALS, 'Body_Group_Box', 'd663ca8e2b7c15599095a9616735353128818cc1b9aa31775b15f47e8aed7914:11')" ></div>
+                                <label>{{vari[0].SHOW_DOCUMENT_APPROVALS}}</label>
+                                <input type="checkbox" [disabled]="domain.isScreenReadOnly"
+                                    tipTrueFalseValue trueValue="T" falseValue="F"
+                                    (ngModelChange)="domain.dataModified()"
+                                    [(ngModel)]="domain.currentSelectedRecord.showApprovals"
+                                    (focus)="helpModalListener(vari[0].SHOW_DOCUMENT_APPROVALS, 'Body_Group_Box', 'd663ca8e2b7c15599095a9616735353128818cc1b9aa31775b15f47e8aed7914:11')"/>
                             </div>
                         </div>
                     </div>
@@ -157,20 +169,20 @@
                             <div class="row">
                                 <div class="col-sm-12">
                                     <label>
-                                        <input type="radio" ng-disabled="vm.domain.isScreenReadOnly" ng-change="vm.dataModified()"
-                                            ng-model="vm.domain.currentSelectedRecord.reportApprovalType" value="T" id="T"
-                                            ng-focus="vm.helpModalListener(vm.vari[0].LATEST_REVISION_APPROVALS, 'Body_Group_Box', 'd663ca8e2b7c15599095a9616735353128818cc1b9aa31775b15f47e8aed7914:12')"/>
-                                        {{vm.vari[0].LATEST_REVISION_APPROVALS}}
+                                        <input type="radio" [disabled]="domain.isScreenReadOnly" (ngModelChange)="domain.dataModified()"
+                                            [(ngModel)]="domain.currentSelectedRecord.reportApprovalType" value="T" id="T"
+                                            (focus)="helpModalListener(vari[0].LATEST_REVISION_APPROVALS, 'Body_Group_Box', 'd663ca8e2b7c15599095a9616735353128818cc1b9aa31775b15f47e8aed7914:12')"/>
+                                        {{vari[0].LATEST_REVISION_APPROVALS}}
                                     </label>
                                 </div>
                             </div>
                             <div class="row">
                                 <div class="col-sm-12">
                                     <label>
-                                        <input type="radio" ng-disabled="vm.domain.isScreenReadOnly" ng-change="vm.dataModified()"
-                                            ng-model="vm.domain.currentSelectedRecord.reportApprovalType" value="F" id="F"
-                                            ng-focus="vm.helpModalListener(vm.vari[0].COMPLETE_REVISION_APPROVAL_LIST, 'Body_Group_Box', 'd663ca8e2b7c15599095a9616735353128818cc1b9aa31775b15f47e8aed7914:13')" />
-                                        {{vm.vari[0].COMPLETE_REVISION_APPROVAL_LIST}}
+                                        <input type="radio" [disabled]="domain.isScreenReadOnly" (ngModelChange)="domain.dataModified()"
+                                            [(ngModel)]="domain.currentSelectedRecord.reportApprovalType" value="F" id="F"
+                                            (focus)="helpModalListener(vari[0].COMPLETE_REVISION_APPROVAL_LIST, 'Body_Group_Box', 'd663ca8e2b7c15599095a9616735353128818cc1b9aa31775b15f47e8aed7914:13')" />
+                                        {{vari[0].COMPLETE_REVISION_APPROVAL_LIST}}
                                     </label>
                                 </div>
                             </div>
@@ -181,20 +193,24 @@
             <div class="row">
                 <div class="col-sm-12">
                     <fieldset class="scheduler-border">
-                        <legend class="scheduler-border">{{vm.vari[0].REPORT_FOOTER}}</legend>
+                        <legend class="scheduler-border">{{vari[0].REPORT_FOOTER}}</legend>
                         <div class="row">
                             <div class="col-sm-2 text-right">
-                                <label >{{vm.vari[0].SHOW_FOOTER}}</label>
-                                <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}"
-                                     ng-change="vm.dataModified()"
-                                     ng-model="vm.domain.currentSelectedRecord.addPageFooter"
-                                     ng-focus="vm.helpModalListener(vm.vari[0].SHOW_FOOTER, 'Show_Footer', 'd663ca8e2b7c15599095a9616735353128818cc1b9aa31775b15f47e8aed7914:14')"></div>
+                                <label >{{vari[0].SHOW_FOOTER}}</label>
+                                <input type="checkbox" [disabled]="domain.isScreenReadOnly"
+                                    tipTrueFalseValue trueValue="T" falseValue="F"
+                                    (ngModelChange)="domain.dataModified()"
+                                    [(ngModel)]="domain.currentSelectedRecord.addPageFooter"
+                                    (focus)="helpModalListener(vari[0].SHOW_FOOTER, 'Show_Footer', 'd663ca8e2b7c15599095a9616735353128818cc1b9aa31775b15f47e8aed7914:14')"/>
                             </div>
                             <div class="col-sm-9">
-                                <div id="pageFooterMemo" dx-html-editor="vm.getEditorConfig()"></div>
+                                <dx-html-editor #footerHtmlEditor
+                                    [(value)]="domain.currentSelectedRecord.pageFooterText"
+                                    [readOnly]="domain.isScreenReadOnly"
+                                ></dx-html-editor>
                             </div>
-                            <div class="col-md-1">
-                                <label ng-click="vm.openZoomMemo()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);line-height: 20px" class="form-control-feedback glyphicon glyphicon-fullscreen"></label>
+                            <div class="col-sm-1">
+                                <label (click)="openZoomMemoFooter()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);line-height: 20px" class="form-control-feedback glyphicon glyphicon-fullscreen"></label>
                             </div>
                         </div>
                     </fieldset>
@@ -203,4 +219,4 @@
         </div>
     </div>
 </div>
-<tipzoommemoform lang='vm.vari[0]' pagescope='vm'></tipzoommemoform>
+<tip-zoom-memo-form [lang]='vari[0]' ></tip-zoom-memo-form>
