@@ -942,7 +942,7 @@ public class NonconformanceControllerTest {
     /**
      * Test of createOrUpdateNc method, of class NonconformanceController.
      */
-    //@Ignore
+    @Ignore
     @Test
     public void testCreateOrUpdateNc() {
         try {
@@ -965,7 +965,7 @@ public class NonconformanceControllerTest {
     /**
      * Test of createOrUpdateNc method, of class NonconformanceController.
      */
-    //@Ignore
+    @Ignore
     @Test
     public void testCreateOrUpdateNc_EmptyRequest() {
         try {

@@ -1603,7 +1603,8 @@ public class ReceivingDAO extends BaseDAO {
         sql.append("  RI_RECORD.APPROVED_BY, \n");
         sql.append("  RI_RECORD.R_STATUS, \n");
         sql.append("  G_PROJECT.PROJECT_DESC, \n");
-        sql.append("  RI_RECORD.PURCHASING_UOM \n");
+        sql.append("  RI_RECORD.PURCHASING_UOM, \n");
+        sql.append("  RI_RECORD.BUSINESS_UNIT \n");
         // handle selection additions here
         for(SelectDTO s : selects) {
             sql.append(", \n");
@@ -1886,7 +1887,7 @@ public class ReceivingDAO extends BaseDAO {
             // additional fields?
             List<CustomDataDTO> addFields = new ArrayList<>();
             if(selects.size() > 0) {
-                int i = 99;
+                int i = 101;
                 for(SelectDTO s : selects) {
                     i++;
                     CustomDataDTO data = new CustomDataDTO();
@@ -1908,6 +1909,7 @@ public class ReceivingDAO extends BaseDAO {
             dto.setrStatus((String)item[98]);
             dto.setWdsProjectDesc((String)item[99]);
             dto.setPurchasingUom((String) item[100]);
+            dto.setBusinessUnit((String) item[101]);
             results.add(dto);
         }
 

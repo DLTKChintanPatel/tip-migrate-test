@@ -127,6 +127,8 @@ public class AccessController {
             if(StringHelper.doesUserHaveAccess(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS,
                     (menuAccessMap != null && menuAccessMap.containsKey("ACfrmAcAccessSetup318")) ? menuAccessMap.get("ACfrmAcAccessSetup318").getAccessType() : null)) {
                 response = accessService.getSecurityGroupList(request);
+            } else {
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
@@ -147,6 +149,8 @@ public class AccessController {
             if(StringHelper.doesUserHaveAccess(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS,
                     (menuAccessMap != null && menuAccessMap.containsKey("ACfrmAcAccessSetup318")) ? menuAccessMap.get("ACfrmAcAccessSetup318").getAccessType() : null)) {
                 response = accessService.getMenuItemAccessList(request);
+            } else {
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
@@ -167,6 +171,8 @@ public class AccessController {
             if(StringHelper.doesUserHaveAccess(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS,
                     (menuAccessMap != null && menuAccessMap.containsKey("ACfrmAcAccessSetup318")) ? menuAccessMap.get("ACfrmAcAccessSetup318").getAccessType() : null)) {
                 response = accessService.saveOrUpdateAccessControlModule(request);
+            } else {
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
@@ -186,6 +192,8 @@ public class AccessController {
             if(StringHelper.doesUserHaveAccess(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS,
                     (menuAccessMap != null && menuAccessMap.containsKey("ACfrmAcAccessSetup318")) ? menuAccessMap.get("ACfrmAcAccessSetup318").getAccessType() : null)) {
                 response = accessService.saveOrUpdateModuleAccess(request);
+            } else {
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
@@ -204,7 +212,14 @@ public class AccessController {
 //        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
         try {
             /**
-             * TODO TWJ-9437 - Access control string present for most uses, some have no access control string
+             * TODO TWJ-9437 - Identified following Access Control Strings
+             * ACfrmAcAccessSetup318
+             * SFEfrmSfeProcess822
+             * TCMfrmInventoryMaster998
+             * TCMfrmViewAllocations998
+             *
+             * usage in components.controller.js has no access control string
+             * usage in masterDataModule.controller.js has no access control string
              */
 //            if(StringHelper.doesUserHaveAccess(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS,
 //                    (menuAccessMap != null && menuAccessMap.containsKey("")) ? menuAccessMap.get("").getAccessType() : null)) {
@@ -272,6 +287,8 @@ public class AccessController {
                     default:
                         break;
                 }
+//            } else {
+//                throw new IllegalStateException("Unauthorized Access");
 //            }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
@@ -292,6 +309,8 @@ public class AccessController {
             if(StringHelper.doesUserHaveAccess(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS,
                     (menuAccessMap != null && menuAccessMap.containsKey("ACfrmAcAccessSetup318")) ? menuAccessMap.get("ACfrmAcAccessSetup318").getAccessType() : null)) {
                 response = accessService.saveOrUpdateNonConformanceModule(request);
+            } else {
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
@@ -312,6 +331,8 @@ public class AccessController {
             if(StringHelper.doesUserHaveAccess(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS,
                     (menuAccessMap != null && menuAccessMap.containsKey("ACfrmAcAccessSetup318")) ? menuAccessMap.get("ACfrmAcAccessSetup318").getAccessType() : null)) {
                 response = accessService.saveOrUpdateReceivingInspectionModule(request);
+            } else {
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
@@ -332,6 +353,8 @@ public class AccessController {
             if(StringHelper.doesUserHaveAccess(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS,
                     (menuAccessMap != null && menuAccessMap.containsKey("ACfrmAcAccessSetup318")) ? menuAccessMap.get("ACfrmAcAccessSetup318").getAccessType() : null)) {
                 response = accessService.saveOrUpdateCorrectiveActionModule(request);
+            } else {
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
@@ -352,6 +375,8 @@ public class AccessController {
             if(StringHelper.doesUserHaveAccess(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS,
                     (menuAccessMap != null && menuAccessMap.containsKey("ACfrmAcAccessSetup318")) ? menuAccessMap.get("ACfrmAcAccessSetup318").getAccessType() : null)) {
                 response = accessService.saveOrUpdateComplaintHandlingModule(request);
+            } else {
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
@@ -371,6 +396,8 @@ public class AccessController {
             if(StringHelper.doesUserHaveAccess(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS,
                     (menuAccessMap != null && menuAccessMap.containsKey("ACfrmAcAccessSetup318")) ? menuAccessMap.get("ACfrmAcAccessSetup318").getAccessType() : null)) {
                 response = accessService.saveOrUpdateTrainingManagementModule(request);
+            } else {
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
@@ -391,6 +418,8 @@ public class AccessController {
             if(StringHelper.doesUserHaveAccess(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS,
                     (menuAccessMap != null && menuAccessMap.containsKey("ACfrmAcAccessSetup318")) ? menuAccessMap.get("ACfrmAcAccessSetup318").getAccessType() : null)) {
                 response = accessService.saveOrUpdateAuditManagementModule(request);
+            } else {
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
@@ -410,6 +439,8 @@ public class AccessController {
             if(StringHelper.doesUserHaveAccess(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS,
                     (menuAccessMap != null && menuAccessMap.containsKey("ACfrmAcAccessSetup318")) ? menuAccessMap.get("ACfrmAcAccessSetup318").getAccessType() : null)) {
                 response = accessService.saveOrUpdateSupplierRatingModule(request);
+            } else {
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
@@ -430,6 +461,8 @@ public class AccessController {
             if(StringHelper.doesUserHaveAccess(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS,
                     (menuAccessMap != null && menuAccessMap.containsKey("ACfrmAcAccessSetup318")) ? menuAccessMap.get("ACfrmAcAccessSetup318").getAccessType() : null)) {
                 response = accessService.saveOrUpdateDocumentManagementModule(request);
+            } else {
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
@@ -450,6 +483,8 @@ public class AccessController {
             if(StringHelper.doesUserHaveAccess(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS,
                     (menuAccessMap != null && menuAccessMap.containsKey("ACfrmAcAccessSetup318")) ? menuAccessMap.get("ACfrmAcAccessSetup318").getAccessType() : null)) {
                 response = accessService.saveOrUpdateInProcessInspectionModule(request);
+            } else {
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
@@ -472,6 +507,8 @@ public class AccessController {
                 if(request.validate()){
                     response = accessService.saveOrUpdateSerialNumberModuleSetup(request);
                 }
+            } else {
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
@@ -492,6 +529,8 @@ public class AccessController {
             if(StringHelper.doesUserHaveAccess(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS,
                     (menuAccessMap != null && menuAccessMap.containsKey("ACfrmAcAccessSetup318")) ? menuAccessMap.get("ACfrmAcAccessSetup318").getAccessType() : null)) {
                 response = accessService.saveOrUpdateStatisticalProcessControlModule(request);
+            } else {
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
@@ -512,6 +551,8 @@ public class AccessController {
             if(StringHelper.doesUserHaveAccess(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS,
                     (menuAccessMap != null && menuAccessMap.containsKey("ACfrmAcAccessSetup318")) ? menuAccessMap.get("ACfrmAcAccessSetup318").getAccessType() : null)) {
                 response = accessService.getMenuGtAccessList(request);
+            } else {
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
@@ -533,6 +574,8 @@ public class AccessController {
             if(StringHelper.doesUserHaveAccess(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS,
                     (menuAccessMap != null && menuAccessMap.containsKey("ACfrmAcAccessSetup318")) ? menuAccessMap.get("ACfrmAcAccessSetup318").getAccessType() : null)) {
                 response = accessService.saveOrUpdateGageAndToolModule(request);
+            } else {
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
@@ -552,6 +595,8 @@ public class AccessController {
             if(StringHelper.doesUserHaveAccess(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS,
                     (menuAccessMap != null && menuAccessMap.containsKey("ACfrmAcAccessSetup318")) ? menuAccessMap.get("ACfrmAcAccessSetup318").getAccessType() : null)) {
                 response = accessService.saveOrUpdateShopFloorExecutionModule(request);
+            } else {
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch(Exception e){
             logger.error(e.getMessage(), e);
@@ -571,6 +616,8 @@ public class AccessController {
             if(StringHelper.doesUserHaveAccess(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS,
                     (menuAccessMap != null && menuAccessMap.containsKey("ACfrmAcAccessSetup318")) ? menuAccessMap.get("ACfrmAcAccessSetup318").getAccessType() : null)) {
                 response = accessService.saveOrUpdateTemperatureControlledInventoryModule(request);
+            } else {
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch(Exception e){
             logger.error(e.getMessage(), e);
@@ -588,10 +635,15 @@ public class AccessController {
         Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
         try {
             /**
-             * TODO TWJ-9437 - no access control string in iframe controller.
+             * TODO TWJ-9437
+             *
+             * usage in masterDataModule.controller.js has no access control string
              */
 //            if(StringHelper.doesUserHaveAccess(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS,
-//                    (menuAccessMap != null && menuAccessMap.containsKey("")) ? menuAccessMap.get("").getAccessType() : null)) { }
+//                    (menuAccessMap != null && menuAccessMap.containsKey("")) ? menuAccessMap.get("").getAccessType() : null)) {
+//            } else {
+//                throw new IllegalStateException("Unauthorized Access");
+//            }
             response = accessService.saveOrUpdateMasterDataModule(request);
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
@@ -611,6 +663,8 @@ public class AccessController {
             if(StringHelper.doesUserHaveAccess(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS,
                     (menuAccessMap != null && menuAccessMap.containsKey("ACfrmAcAccessSetup318")) ? menuAccessMap.get("ACfrmAcAccessSetup318").getAccessType() : null)) {
                 response = accessService.getAllowedModules(request);
+            } else {
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
@@ -630,10 +684,15 @@ public class AccessController {
         Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
         try {
             /**
-             * TODO TWJ-9437 - ACtsAcBumInterface487 exists for one use, other through loginId.controller am unsure of which to use.
+             * TWJ-9437 USE CASE
              */
-            if (request != null && request.validate()) {
-                response = accessService.getPwadmin(request);
+            String[] menuAccessMapValues = { "ACtsAcBumInterface487", "ACfrmLoginIdSetup318" };
+            if (StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (request != null && request.validate()) {
+                    response = accessService.getPwadmin(request);
+                }
+            } else {
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             response = new AcPwadminResponseDTO();
@@ -652,12 +711,17 @@ public class AccessController {
         try {
             /**
              * TODO TWJ-9437 - exists in app controller w/o access control string. Using GTfrmGtMaintBase231 for now.
+             * GTfrmGtMaintBase231
+             *
+             * usage in app.controller.js has no access control string.
              */
             if(StringHelper.doesUserHaveAccess(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS,
                     (menuAccessMap != null && menuAccessMap.containsKey("GTfrmGtMaintBase231")) ? menuAccessMap.get("GTfrmGtMaintBase231").getAccessType() : null)) {
                 if (request != null && request.validate()) {
                     response = userService.getMenuItemAccessForGT(request);
                 }
+            } else {
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             response = new MenuItemAccessMapRespDTO();
@@ -678,7 +742,10 @@ public class AccessController {
              * TODO TWJ-9437 - access control string hidden by $$stateParams
              */
 //            if(StringHelper.doesUserHaveAccess(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS,
-//                    (menuAccessMap != null && menuAccessMap.containsKey("")) ? menuAccessMap.get("").getAccessType() : null)) { }
+//                    (menuAccessMap != null && menuAccessMap.containsKey("")) ? menuAccessMap.get("").getAccessType() : null)) {
+//            } else {
+//                throw new IllegalStateException("Unauthorized Access");
+//            }
             if (request != null && request.validate()) {
                 response = accessControlService.getMassDocsReassignmentQueryResult(request);
             }
@@ -699,9 +766,14 @@ public class AccessController {
         try {
             /**
              * TODO TWJ-9437 - no access control string present
+             *
+             * usage in components.controller.js has no access control string
              */
 //            if(StringHelper.doesUserHaveAccess(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS,
-//                    (menuAccessMap != null && menuAccessMap.containsKey("")) ? menuAccessMap.get("").getAccessType() : null)) { }
+//                    (menuAccessMap != null && menuAccessMap.containsKey("")) ? menuAccessMap.get("").getAccessType() : null)) {
+//            } else {
+//                throw new IllegalStateException("Unauthorized Access");
+//            }
             if (request != null && request.validate()) {
                 response = accessControlService.updateMassDocsReassignment(request);
             }
@@ -725,6 +797,8 @@ public class AccessController {
                 if (request != null && request.validate()) {
                     response = accessControlService.getMotdQueryResult(request);
                 }
+            } else {
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             response = new MotdQueryResponseDTO();
@@ -743,6 +817,8 @@ public class AccessController {
             if(StringHelper.doesUserHaveAccess(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS,
                     (menuAccessMap != null && menuAccessMap.containsKey("ACfrmGMotd326")) ? menuAccessMap.get("ACfrmGMotd326").getAccessType() : null)) {
                 response = accessControlService.saveOrUpdateMotd(request, false);
+            } else {
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
@@ -763,6 +839,8 @@ public class AccessController {
             if(StringHelper.doesUserHaveAccess(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS,
                     (menuAccessMap != null && menuAccessMap.containsKey("ACfrmGMotd326")) ? menuAccessMap.get("ACfrmGMotd326").getAccessType() : null)) {
                 response = accessControlService.saveOrUpdateMotd(request, true);
+            } else {
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
@@ -826,6 +904,8 @@ public class AccessController {
                 if ( request != null && request.validate() ) {
                     response = accessControlService.copyMenuItemAccess(request);
                 }
+            } else {
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
@@ -846,6 +926,8 @@ public class AccessController {
             if(StringHelper.doesUserHaveAccess(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS,
                     (menuAccessMap != null && menuAccessMap.containsKey("ACfrmGMotd326")) ? menuAccessMap.get("ACfrmGMotd326").getAccessType() : null)) {
                 response = accessService.getGageAndToolModuleData(request);
+            } else {
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
@@ -865,6 +947,8 @@ public class AccessController {
             if(StringHelper.doesUserHaveAccess(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS,
                     (menuAccessMap != null && menuAccessMap.containsKey("ACfrmAcAccessSetup318")) ? menuAccessMap.get("ACfrmAcAccessSetup318").getAccessType() : null)) {
                 response = accessService.saveOrUpdateAdvProductQualityModule(request);
+            } else {
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
@@ -886,6 +970,8 @@ public class AccessController {
                 if(request != null && request.validate()) {
                     response = accessService.saveOrUpdateChangeManagementModule(request);
                 }
+            } else {
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
@@ -905,6 +991,8 @@ public class AccessController {
             if(StringHelper.doesUserHaveAccess(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS,
                     (menuAccessMap != null && menuAccessMap.containsKey("ACfrmAcAccessSetup318")) ? menuAccessMap.get("ACfrmAcAccessSetup318").getAccessType() : null)) {
                 response = accessService.saveOrUpdateFailureModeEffectsModule(request);
+            } else {
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
@@ -924,6 +1012,8 @@ public class AccessController {
             if(StringHelper.doesUserHaveAccess(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS,
                     (menuAccessMap != null && menuAccessMap.containsKey("ACfrmAcAccessSetup318")) ? menuAccessMap.get("ACfrmAcAccessSetup318").getAccessType() : null)) {
                 response = accessService.saveOrUpdateRiskManagementModule(request);
+            } else {
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
@@ -953,6 +1043,8 @@ public class AccessController {
                 headers.add("Access-Control-Expose-Headers", "Content-Disposition");
                 headers.setCacheControl("must-revalidate, post-check=0, pre-check=0");
                 response = new ResponseEntity<>(contents, headers, HttpStatus.OK);
+            } else {
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
@@ -975,6 +1067,8 @@ public class AccessController {
                 if (request != null && request.validate()) {
                     response = userService.getMenuItemAccessMap(request);
                 }
+            } else {
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
@@ -991,7 +1085,17 @@ public class AccessController {
 
         Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
         try {
-            // TODO TWJ-9437 - AMfrmAMAudit384, CMfrmCmProcess1130, CAfrmCaType416, FMEfrmFmeProcess, NCfrmNcProcess65, RSKfrmRskProcess1114. Multiple without
+            /** TODO TWJ-9437 -
+             * APQfrmApqProcess1075
+             * AMfrmAMAudit384
+             * CMfrmCmProcess1130
+             * CAfrmCaType416
+             * FMEfrmFmeProcess
+             * NCfrmNcProcess65
+             * RSKfrmRskProcess1114
+             *
+             * ReassigneeFindFormController - more than likely need to add Access Control String for each controller that uses this find form.
+             */
             response.setValid(accessControlService.validateDocumentReassignmentUser(request));
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
@@ -1006,6 +1110,12 @@ public class AccessController {
     public ValidateFieldsResponseDTO validateDmDocumentReassignmentUser(@RequestBody PortalRequestDTO request) {
         ValidateFieldsResponseDTO response = new ValidateFieldsResponseDTO();
 
+        /**
+         * TODO TWJ-9437
+         * DMfrmDmType651
+         *
+         * ReassigneeFindFormController - more than likely need to add Access Control String for Each controller that uses this find form.
+         */
         Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
         try {
             response.setValid(accessControlService.validateDmDocumentReassignmentUser(request));

@@ -6054,9 +6054,11 @@ public class CommonCodeMaintService {
             }
             if(!isNull(cc.getNcsn()) && cc.getNcsn() > 0){
                Nonconform ncRec = nonconformanceDAO.getNonconformance(cc.getNcsn(), cc.getBusinessUnit());
-               gtRepair.setNcsn(ncRec.getNcsn());
-               gtRepair.setNcNumber(ncRec.getNcnumber());
-               gtRepair.setNcStatus(ncRec.getNcStatus());
+               if (ncRec != null) {
+                   gtRepair.setNcsn(ncRec.getNcsn());
+                   gtRepair.setNcNumber(ncRec.getNcnumber());
+                   gtRepair.setNcStatus(ncRec.getNcStatus());
+               }
             }
             cc.setIsCommentModified("F");
             repairList.add(gtRepair);
