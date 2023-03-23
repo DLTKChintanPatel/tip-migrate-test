@@ -4,12 +4,19 @@
 import { Injectable } from '@angular/core';
 import { EventQueueService } from 'src/sm_client/app/appEvent/event.queue.service';
 import { NcPwadmin } from 'src/sm_client/app/common/dataservice/domain/ncPwadmin.model';
+import { SfeBatchRecords } from 'src/sm_client/app/common/dataservice/domain/sfeBatchRecords.model';
+import { SnAssetCustomData } from 'src/sm_client/app/common/dataservice/domain/snAssetCustomData.model';
 import { SnSetupDTO } from 'src/sm_client/app/common/dataservice/dto/snSetupDTO.model';
+import { TimeLapseBatchSelectListRecordDTO } from 'src/sm_client/app/common/dataservice/dto/timeLapseBatchSelectListRecordDTO.model';
+import { TimeLapseOperationDataForAllBatchesResponseDTO } from 'src/sm_client/app/common/dataservice/dto/timeLapseOperationDataForAllBatchesResponseDTO.model';
 import { TraceElemTransactionsQueryResponseObj } from 'src/sm_client/app/common/dataservice/dto/traceElemTransactionsQueryResponseObj.model';
 import { DomainEventTypes, TabInfo } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.types';
 import { GenericCodeMaintenanceUtils } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.utils';
+import { ShopFloorOperationInfo, ShopFloorWorkOrderItem } from 'src/sm_client/app/components/shopFloorExecution/shopFloorExecution.types';
 import { GridComponent } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
+import { TipAttachmentBarComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
 import { CodeMaintenanceDomainInterface } from 'src/sm_client/app/interfaces/codeMaintenanceDomain.interface';
+import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 
 export type TraceableElementTransactionsDomainEventTypes = DomainEventTypes | 'OPERATION_CHANGED' | 'DELETE_RECORD' | 'UPDATE_RECORD_AND_SAVE';
 
@@ -34,24 +41,24 @@ export class TraceableElementTransactionsDomain extends EventQueueService<Tracea
     viewOnly: boolean;
 
     isShopFloorTransaction : boolean;
-    allAttachmentBarSettings: any[];
+    allAttachmentBarSettings: TipAttachmentBarComponent[];
     snSetupObj: SnSetupDTO;
     ncPwAdmin: NcPwadmin;
     accessType: string;
     siteCodeList: string[];
     hasCustomElement: any;
 
-    sfeViewOnly: boolean;//TODO
+    sfeViewOnly: boolean;
     isTimeLapseElementInStep: boolean;
-    timeLapseOperationBatchData: any;
+    timeLapseOperationBatchData: TimeLapseOperationDataForAllBatchesResponseDTO;
     timeLapseElementIndex: number;
-    timeLapseBatchSelectGridData: any;
-    selectedWorkOrderData: any;
-    currentOperationInfo: any;
+    timeLapseBatchSelectGridData: TimeLapseBatchSelectListRecordDTO[];
+    selectedWorkOrderData: ShopFloorWorkOrderItem;
+    currentOperationInfo: ShopFloorOperationInfo;
     recordAssetGroupsGridData: any;
     customElementsUpdated: boolean;
-    recordAssetSavedData: any;
-    currentSelectedBatch: any;
+    recordAssetSavedData: SnAssetCustomData[];
+    currentSelectedBatch: SfeBatchRecords;
     createNewDisable: boolean;
 
     constructor () {
@@ -64,7 +71,7 @@ export class TraceableElementTransactionsDomain extends EventQueueService<Tracea
 
         // Returns tab list of 3 tabs - Query, List, Form View - Check method info
         // In case your tabs are different add to the default list or prepare your own list.
-        this.tabInfoList = GenericCodeMaintenanceUtils.getDefaultTabInfoList("app.traceableelementtransactions", "TRACEABLE_ELEMENT_TRANSACTIONS");
+        this.tabInfoList = GenericCodeMaintenanceUtils.getDefaultTabInfoList("app.traceableelementtransactions");
         this.clear();
         this.clearQueryData();
     }
@@ -78,10 +85,6 @@ export class TraceableElementTransactionsDomain extends EventQueueService<Tracea
     }
 
     clear () {
-        // this.queryData = {
-        //     active: true,
-        //     usingChildren: false
-        // };
         this.recordEdited = false;
         this.newRecord = false;
         this.originalGridData = [];
@@ -244,6 +247,7 @@ export class TraceableElementTransactionsDomain extends EventQueueService<Tracea
     }
 
     recordIsEdited() {
+        this.createNewDisable = true;
         this.recordEdited = true;
     }
 }

@@ -61,7 +61,7 @@ class traceableElementTransactionsListController extends traceableElementTransac
         this.transGridConfig = this.listGetGridConfig( this );
         this.selectedGridRow = {};
 
-        if (this.domain.isShopFloorTransaction || true) {//TODO
+        if (this.domain.isShopFloorTransaction) {
             this.getTransactionsData( this.sfeDomain.currentOperationInfo );
         } else {
             //TODO for Standalone.

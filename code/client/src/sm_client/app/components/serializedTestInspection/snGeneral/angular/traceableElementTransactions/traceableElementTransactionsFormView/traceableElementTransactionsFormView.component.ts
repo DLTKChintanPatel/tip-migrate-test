@@ -54,6 +54,7 @@ import { firstValueFrom } from 'src/sm_client/app/utils/observableUtils';
 import { uiLayoutUtils } from 'src/sm_client/app/utils/uiLayoutUtils';
 import { SnTransHistAudit } from 'src/sm_client/app/common/dataservice/domain/snTransHistAudit.model';
 import { ShopFloorExecutionDomain } from 'src/sm_client/app/components/shopFloorExecution/shopFloorExecution.domain';
+import { TraceElemTransactionsQueryResponseObj } from 'src/sm_client/app/common/dataservice/dto/traceElemTransactionsQueryResponseObj.model';
 
 @Component({
     selector: 'traceable-element-transactions-form-view',
@@ -65,7 +66,6 @@ export class TraceableElementTransactionsFormView extends BaseComponentControlle
     domain: TraceableElementTransactionsDomain;
     messageDialogBoxAngularService: MessageDialogBoxAngularService;
     uiRouter: UIRouter;
-    newTraceableElementTransactionsRecord: any;
     vari: any[];
     readOnly: boolean;
 
@@ -117,16 +117,16 @@ export class TraceableElementTransactionsFormView extends BaseComponentControlle
     customDataCalcGridData: any;
     currentCustomGrid: any;
     editCustomDataRow: any;
-    elementIdSn: any;
-    sfeDomain: ShopFloorExecutionDomain; //*TODO Need to inject shopfloorexecutiondomain
+    elementIdSn: number;
+    sfeDomain: ShopFloorExecutionDomain;
     numOfCustomRows: any;
-    customDataCalculationElements: any;
+    customDataCalculationElements: any[];
     elementIdtoCustomElement: any;
     groupNoToAssetVal: any[];
     groupToRequiredAssetValMap: any;
     timeLapseInfoGridDataCollection: any;
-    timeLapseInfoGridConfig: any;
-    record: any;
+    timeLapseInfoGridConfig: TipGridConfig<any>;
+    record: TraceElemTransactionsQueryResponseObj;
     warningMessOkEvent: any;
     @ViewChild("snCommentsContainer") snCommentsContainer: DxHtmlEditorComponent;
     @ViewChild("snCommentsHistContainer") snCommentsHistContainer: DxHtmlEditorComponent;
@@ -1188,7 +1188,6 @@ export class TraceableElementTransactionsFormView extends BaseComponentControlle
                 //     element.append(html);
                 //     html = self.$compile(html)(self.$scope);
                 // }
-
                 if (this.getElementIdFromID(fillElements[n].id) != 0) { //*TODO
                     let html = `<span *ngFor="let element of customDataCaptureInstView | filter:{elementId:${fillElements[n].id}}"><tip-qa-ui [lang]="vari[0]" [element]="element"></tip-qa-ui>${this.extraElementArguments()}</span>`;
                     if (isNaN(this.getElementIdFromID(fillElements[n].id))) {
@@ -1717,6 +1716,9 @@ export class TraceableElementTransactionsFormView extends BaseComponentControlle
             evaluations[0].defectQty = record.defectQty ? record.defectQty : null;
         }
 
+        let serialList: SerialListType = [];
+        serialList.push({"sn": record.serialnum});
+
         let params: LinkedNcCreationParams = {
             "parentRecord":                record, //Object from where you want to copy data to NC identification
             "parentLines":                 evaluations, //Object(s) from where you want to copy data to NC Discrepancy
@@ -1725,7 +1727,7 @@ export class TraceableElementTransactionsFormView extends BaseComponentControlle
             //letterFieldName: 'ncLetter',    //Filled name of letter eg: ncLetter, chLetter
             "allowLetterSelect":           false, //If you want to create CA using multiple letter then true, else false
             "defaultLine":                 evaluations[0], //allowLetterSelect is false than set the current line as default lines
-           // "serialList":                  record.serialnum ? [ { "sn": record.serialnum } ] : null, //TODO
+            "serialList":                  record.serialnum ? serialList : null,
             "ncDataField":                 'ncsn', //ncsn or ncnumber in defaultLine/serialList
             "isSerialized":                record.serialnum ? true : false,
             "lotControlled":               false,
@@ -1743,7 +1745,6 @@ export class TraceableElementTransactionsFormView extends BaseComponentControlle
         this.record.ncsn = ncsn;
         this.domain.currentSelectedRecord = lodash.cloneDeep(this.record);
         this.domain.dispatchEvent('UPDATE_RECORD_AND_SAVE'); //TODO
-        //this.saveDataToDb(false, false);
     }
 
     getToolNumEntry() {

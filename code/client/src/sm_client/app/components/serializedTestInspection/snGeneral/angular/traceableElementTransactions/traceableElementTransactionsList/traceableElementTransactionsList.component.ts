@@ -14,8 +14,8 @@ import { CodeMaintenanceGridInfo } from 'src/sm_client/app/components/codeMainte
 import { GRID_CONTAINERS_GENERIC_NAMES } from 'src/sm_client/app/components/common/enums-angular';
 import { GenericCodeMaintenanceUtils } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.utils';
 import { TraceElemTransactionsQueryResponseObj } from 'src/sm_client/app/common/dataservice/dto/traceElemTransactionsQueryResponseObj.model';
-import lodash from 'lodash';
 import { ShopFloorExecutionDomain } from 'src/sm_client/app/components/shopFloorExecution/shopFloorExecution.domain';
+import { SnTransactionsRequestDTO } from 'src/sm_client/app/common/dataservice/dto/snTransactionsRequestDTO.model';
 
 @Component({
 	selector: 'traceable-element-transactions-list',
@@ -65,7 +65,6 @@ export class TraceableElementTransactionsList extends BaseComponentController im
         this.domain.currentRecordIndex = 0;
         //this.transGridConfig = this.listGetGridConfig( this );
         //this.currentSelectedRecord = {};
-
         if (this.domain.isShopFloorTransaction) {//TODO
             this.getTransactionsData( );
         } else {
@@ -73,18 +72,18 @@ export class TraceableElementTransactionsList extends BaseComponentController im
             if (!this.domain.originalGridData) {
                 this.domain.originalGridData = [];
             }
-            this.loadMapSource();
+            //this.loadMapSource();
         }
     }
 
     getTransactionsData () {
-        let workOrderOperationRecord = this.sfeDomain.currentOperationInfo.woOperationStepRecord|| null;
+        let workOrderOperationRecord = this.sfeDomain.currentOperationInfo.woOperationStepRecord || null;
         if (workOrderOperationRecord != null) {
-            let params = {
-                "partNumber":   this.sfeDomain.selectedWorkOrderData.partNumber|| null,
-                "workOrder":    this.sfeDomain.currentOperationInfo.woOperationStepRecord.workOrder|| null,
-                "stepOrder":    this.sfeDomain.currentOperationInfo.woOperationStepRecord.stepOrder|| null,
-                "subStepOrder": this.sfeDomain.currentOperationInfo.woOperationStepRecord.stepOrderSub|| null,
+            let params: SnTransactionsRequestDTO = {
+                "partNumber":   this.sfeDomain.selectedWorkOrderData.partNumber || null,
+                "workOrder":    this.sfeDomain.currentOperationInfo.woOperationStepRecord.workOrder || null,
+                "stepOrder":    this.sfeDomain.currentOperationInfo.woOperationStepRecord.stepOrder || null,
+                "subStepOrder": this.sfeDomain.currentOperationInfo.woOperationStepRecord.stepOrderSub || null,
                 "businessUnit": this.userData.businessUnit
             };
             this.traceableElementTransactionsListService.getTransactionsHistory( params )
@@ -94,26 +93,15 @@ export class TraceableElementTransactionsList extends BaseComponentController im
                         this.tipSharedService.messageDialogBoxAngularService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
                     } else {
                         this.domain.originalGridData = data.snTransHist; //TODO
-                        this.loadMapSource();
+                        //this.loadMapSource();
                         this.clearDomainSelectedRow();
                     }
                 });
         } else {
             this.domain.originalGridData = [];
-            this.loadMapSource();
+            //this.loadMapSource();
             this.clearDomainSelectedRow();
         }
-    }
-
-    loadMapSource() {
-        // this.mapSource = new DevExpress.data.DataSource( {
-        //     "store":    this.domain.originalGridData.slice(),
-        //     "paginate": false
-        // } );
-        // this.domain.transDataGridResults = this.mapSource.store()._array.slice();
-        // this.firstLoad = true;
-        // this.sortOptions = null;
-        // this.filter = null;
     }
 
     clearDomainSelectedRow() {

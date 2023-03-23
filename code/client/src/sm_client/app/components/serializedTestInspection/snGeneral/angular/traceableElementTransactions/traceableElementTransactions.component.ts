@@ -1,13 +1,12 @@
 // LINT_TAG 1B6D4FABD525FDD847D2564C228297CB21D298A2B0D16345F977231F75F1989A
 'use strict';
-import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
+import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import $log from 'hlog';
 import {UIRouter} from '@uirouter/angular';
 import {TraceableElementTransactionsService} from './traceableElementTransactions.service';
 import {TraceableElementTransactionsDomain} from './traceableElementTransactions.domain';
 import BaseComponentController from 'src/sm_client/app/components/baseComponent.controller';
-import MessageDialogBoxService from 'src/sm_client/app/components/messageDialogBox/messageDialogBox.service';
 import { GenericCodeMaintenanceHeaderButtonRowComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceHeaderButtonRow/genericCodeMaintenanceHeaderButtonRow.component';
 import DataService from 'src/sm_client/app/common/dataservice/dataService';
 import { CODE_MAINTENANCE_TABS, DOMAIN_EVENT_TYPES, MESSAGE_DIALOG_BOX } from 'src/sm_client/app/components/common/enums-angular';
@@ -89,12 +88,8 @@ export class TraceableElementTransactions extends BaseComponentController implem
     }
 
     createNewRecord() {
-        // this.domain.recordCreationInProcess = true;
-        // this.domain.saveDataDisable = this.domain.recordCreationInProcess ? false : true;
-        // this.domain.createNewDisable = true;
-        // this.domain.deleteDisable = true;
+        this.domain.createNewDisable = true;
         this.domain.newRecord = true;
-
         this.domain.currentSelectedRecord = {};
         this.domain.currentSelectedRecord.rstatus = "A";
         this.domain.currentSelectedRecord.businessUnit = this.userData.businessUnit;
@@ -161,18 +156,14 @@ export class TraceableElementTransactions extends BaseComponentController implem
         this.domain.currentSelectedRecord.reworkStep = "F";
         // this.domain.currentSelectedRecord.isCustSnTextRevised = "F";
         this.uiRouter.stateService.go( "app.traceableelementtransactions.traceableelementtransactionsformview", {},  { "reload": 'app.traceableelementtransactions.traceableelementtransactionsformview' } );
-        //this.domain.dataChanged = true;
     }
 
     cancelEdit() {
         TipAttachmentBarComponent.cancelAttachmentBars(this.domain.allAttachmentBarSettings).then(() => {
-            // this.domain.saveDataDisable = true;
-            // this.domain.createNewDisable = false;
-            // this.domain.deleteDisable = false;
+            this.domain.createNewDisable = false;
             this.domain.clearFlags();
-            // this.domain.recordCreationInProcess = false;
             this.domain.currentSelectedRecord = lodash.cloneDeep(this.domain.originalRecord);
-            this.domain.dispatchEvent(DOMAIN_EVENT_TYPES.RECORD_CHANGED);//TODO
+            this.domain.dispatchEvent(DOMAIN_EVENT_TYPES.RECORD_CHANGED);
         });
     }
 
@@ -209,24 +200,13 @@ export class TraceableElementTransactions extends BaseComponentController implem
         this.messageDialogBoxAngularService.show(warningMessage, MESSAGE_DIALOG_BOX.YESNO)
             .then(response => {
                 if (response == MESSAGE_DIALOG_BOX.YES) {
-                    //this.deleteOrReactivateSelectedRecord(true);
                     this.saveDataToDb(false, true);
                 }
             });
     }
 
     deleteSelectedRecord() {
-        //this.deleteOrReactivateSelectedRecord(false);
         this.saveDataToDb(true, false);
-    }
-            
-
-    deleteOrReactivateSelectedRecord(isReactivating: boolean) {
-        // Add delete/reactivate logic here
-
-        // Use following methods to remove row from grid and navigation
-        this.headerButtonRowComponent.removeFromGrid();
-        this.headerButtonRowComponent.navToTab(CODE_MAINTENANCE_TABS.LIST);
     }
 
     saveDataToDb (isDeleting, isReactivating) {
@@ -322,12 +302,8 @@ export class TraceableElementTransactions extends BaseComponentController implem
     setRecord(record) {
         this.domain.currentSelectedRecord = record;
         this.domain.originalRecord = lodash.cloneDeep(this.domain.currentSelectedRecord);
-        // this.domain.recordCreationInProcess = false;
-        // this.domain.dataChanged = false;
-        // this.domain.deleteDisable =  false;
-        // this.domain.createNewDisable =  false;
+        this.domain.createNewDisable = false;
         this.domain.newRecord = false;
-        //this.domain.saveDataDisable = true;
         this.domain.dispatchEvent(DOMAIN_EVENT_TYPES.RECORD_CHANGED);
     }
 }

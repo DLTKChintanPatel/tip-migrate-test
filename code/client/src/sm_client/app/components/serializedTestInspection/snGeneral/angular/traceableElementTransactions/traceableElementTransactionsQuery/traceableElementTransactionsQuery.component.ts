@@ -34,6 +34,7 @@ import { AssetNumberFindFormComponent, AssetNumberFindFormResponseType } from 's
 import { NonconformanceFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/nonconformanceFindForm/nonconformanceFindForm.component';
 import { triStateCheckBoxToggled } from 'src/sm_client/app/utils/dxUtils/dxCheckboxUtils';
 import { SupplierNameRequestDTO } from 'src/sm_client/app/common/dataservice/dto/supplierNameRequestDTO.model';
+import { StateParams } from "@uirouter/core";
 
 @Component({
 	selector: 'traceable-element-transactions-query',
@@ -46,6 +47,7 @@ export class TraceableElementTransactionsQuery extends BaseComponentController i
     domain: TraceableElementTransactionsDomain;
     messageDialogBoxAngularService: MessageDialogBoxAngularService;
     uiRouter: UIRouter;
+    stateParams: StateParams;
 
     partNumberMRUValues: string[];
     workOrderMRUValues: string[];
@@ -145,8 +147,11 @@ export class TraceableElementTransactionsQuery extends BaseComponentController i
         // if ($stateParams && $stateParams.accessType) {
         //     this.domain.accessType = $stateParams.accessType;
         // }//TODO
+        // this.stateParams = this.tipSharedService.uiRouter.globals.params;
+        // if (this.stateParams && this.stateParams.accessType) {
+        //     this.domain.accessType = this.stateParams.accessType;
+        // }
         this.domain.accessType = this.userData?.menuAccessMap?.SNfrmSnTransHist214?.accessType;
-
         this.userData = this.dataService.getUser().getUserData();
         this.partNumberMRUValues = this.dataService.getMRUList("partNumberMRU");
         this.workOrderMRUValues = this.dataService.getMRUList("workOrderMRU");
@@ -305,17 +310,10 @@ export class TraceableElementTransactionsQuery extends BaseComponentController i
                 this.domain.originalGridData = data.traceElementTransactionsList || [];
                 this.domain.currentSelectedRecord = {};
                 // this.domain.transDataGridResults = null;
-                // this.domain.saveDataDisable = true;
-                // this.domain.createNewDisable = false;
-                // this.domain.deleteDisable = false;
-                // this.domain.dataChanged = false;
+                this.domain.createNewDisable = false;
                 this.queryComponent.navToTab(CODE_MAINTENANCE_TABS.LIST);
             }
         });
-        // Add your query logic here
-
-        // Use following method to navigate to list tab
-        
     }
 
     clearScreen() {
