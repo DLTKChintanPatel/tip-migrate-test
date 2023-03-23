@@ -178,10 +178,10 @@ export class TmBusinessUnitComponent extends TmPersonnelMasterCommonController i
         gridConfig.onContentReady = (e) => {
             superOnContentReady(e);
             let dataGrid = this.dataGrid.getGridInstance();
-            let selectedRows = dataGrid.getSelectedRowsData();
+            let selectedRows: TmpersonnelJobDTO[] = dataGrid.getSelectedRowsData();
 
             if (selectedRows && selectedRows.length > 0) {
-                dataGrid.selectRows(selectedRows[0], false);
+                dataGrid.selectRows([selectedRows[0]], false);
             } else {
                 e.component.selectRowsByIndexes([0]);
             }

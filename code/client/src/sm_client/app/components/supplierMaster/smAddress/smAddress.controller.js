@@ -815,7 +815,10 @@ class SmAddressController extends SupplierMasterController {
             let smRecordParams = angular.copy(this.smRecord);
             smRecordParams.srCategory = this.domain.currentSupplier.srCategory;
             smRecordParams.vnumber = this.domain.currentSupplier.supplier;
-            if (this.addressList.length && (this.addressIdx > -1) && this.smRecord.useForReports != this.addressList[this.addressIdx].useForReports) {
+
+            // TWJ-9570 : need to set this flag "isReportsUpdating" true if there is a site code exist. 
+            // In case of supplier in BU not managed by site code will have default site code 'N/A' exists in database.
+            if ((this.addressList.length && (this.addressIdx > -1)) || !this.activateBySiteCode) {
                 smRecordParams.isReportsUpdating = "T";
             } else {
                 smRecordParams.isReportsUpdating = "F";

@@ -2,7 +2,7 @@ import { CommonModule } from "@angular/common";
 import { NgModule } from "@angular/core";
 import { FormsModule } from "@angular/forms";
 import { UIRouterModule } from "@uirouter/angular";
-import { caIdentificationState } from "./caIdentification.state";
+
 import { CaIdentificationComponent } from "./caIdentification.component";
 import { GridModule } from "../../tipBasicComponents/grid/grid.module";
 import { TipAdminUiDrawerModule } from "../../tipBasicComponents/tip-admin-ui-drawer/tip-admin-ui-drawer.module";
@@ -35,6 +35,7 @@ import { AuditFindFormModule } from "../../common/findFormAngular/auditFindForm/
 import { ChangeManagementFindFormModule } from "../../common/findFormAngular/changeManagementFindForm/changeManagementFindForm.module";
 import { DxTextBoxModule } from "devextreme-angular";
 import { TipValidationTypeInfoModule } from "../../tipBasicComponents/tip-validation-type-info/tip-validation-type-info.module";
+import { caIdentificationState } from "./caIdentification.state";
 
 @NgModule({
   imports: [

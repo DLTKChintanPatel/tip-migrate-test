@@ -25,6 +25,7 @@ import { OperationFindFormComponent } from '../../../common/findFormAngular/oper
 import { GRouteCode } from '../../../../common/dataservice/domain/gRouteCode.model';
 import { firstValueFrom } from '../../../../utils/observableUtils';
 import { Observable } from 'rxjs';
+import { MassUpdateWorkOrderComponent } from '../../mdRouting/mdRoutingOpStep/massUpdateWorkOrder/massUpdateWorkOrder.component';
 
 @Component({
 	selector: 'md-manufacturing-plan-routing',
@@ -70,6 +71,7 @@ export class MdManufacturingPlanRoutingComponent extends BaseComponentController
     // }
     @ViewChild(RouteCodeFindFormComponent)  routeCodeFindFormComponent : RouteCodeFindFormComponent;
     @ViewChild(OperationFindFormComponent)  operationFindFormComponent : OperationFindFormComponent;
+    @ViewChild(MassUpdateWorkOrderComponent) massUpdateWorkOrderComponent : MassUpdateWorkOrderComponent;
 
     constructor(mdManufacturingPlanRoutingService : MdManufacturingPlanRoutingService, dataService : DataService,  mdManufacturingPlanDomain: MdManufacturingPlanDomain, uiRouter : UIRouter, tipSharedService: TipSharedService, angularDataService: AngularDataService) {
         super("mdmanufacturingplanrouting", dataService, uiRouter, mdManufacturingPlanDomain,  tipSharedService);
@@ -707,8 +709,9 @@ export class MdManufacturingPlanRoutingComponent extends BaseComponentController
     }
 
     openMassUpdate() {
+        //marker
         //need to change this after migration
-     //   openMassUpdateWorkOrder(this, this.domain.oldRouteCode, this.domain.routingData.routeCode.routeRev);
+        this.massUpdateWorkOrderComponent.openMassUpdateWorkOrder(this, this.domain.oldRouteCode, this.domain.routingData.gRouteCode?.routeRev);
     }
 
     findRouting() {

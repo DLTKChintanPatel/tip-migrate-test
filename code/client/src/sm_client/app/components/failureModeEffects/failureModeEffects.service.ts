@@ -85,10 +85,6 @@ export class FailureModeEffectsService {
         );
     }
 
-    // downloadProcessReport(params) {
-    //     return this.angularDataService.downloadFmeProcessReport(params);
-    // }
-
     reassignFmeRecord(params: ReassignFmeRequestDTO) {
         return this.angularDataService.reassignFmeRecord(params).pipe(
             map(res => res.body)

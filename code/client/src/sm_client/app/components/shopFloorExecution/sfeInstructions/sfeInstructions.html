@@ -1,3 +1,4 @@
+<!-- --ignore-html-conversion -->
 <style>
     .customElement {
         display: block;
@@ -9,59 +10,59 @@
         <div class='row'>
             <div class="col-md-12">
                 <div style='display:inline-block' style="margin-left:15px">
-                    <div style='display:inline-block; margin-left:10px' ng-attr-title="{{vm.vari[0].OPERATION}}">{{vm.vari[0].OPERATION}} : &nbsp;</div>
-                    <div style='display:inline-block' ng-attr-title="{{vm.operationCode}}">{{vm.operationCode}}</div>
+                    <div style='display:inline-block; margin-left:10px' attr.title="{{vari[0].OPERATION}}">{{vari[0].OPERATION}} : &nbsp;</div>
+                    <div style='display:inline-block' attr.title="{{operationCode}}">{{operationCode}}</div>
                     <div style="display: inline-block;">&ensp;|&ensp;</div>
-                    <div style='display:inline-block' ng-attr-title="{{vm.vari[0].STEP}}">{{vm.vari[0].STEP}} : &nbsp;</div>
-                    <div style='display:inline-block' ng-attr-title="{{vm.stepCode}}">{{vm.stepCode}}</div>
+                    <div style='display:inline-block' attr.title="{{vari[0].STEP}}">{{vari[0].STEP}} : &nbsp;</div>
+                    <div style='display:inline-block' attr.title="{{stepCode}}">{{stepCode}}</div>
                     <div style="display: inline-block;">&ensp;|&ensp;</div>
-                    <div style='display:inline-block' ng-attr-title="{{vm.vari[0].SUB_STEP}}">{{vm.vari[0].SUB_STEP}} : &nbsp;</div>
-                    <div style='display:inline-block' ng-attr-title="{{vm.subStepCode}}">{{vm.subStepCode}}</div>
+                    <div style='display:inline-block' attr.title="{{vari[0].SUB_STEP}}">{{vari[0].SUB_STEP}} : &nbsp;</div>
+                    <div style='display:inline-block' attr.title="{{subStepCode}}">{{subStepCode}}</div>
                     <div style="display: inline-block;">&ensp;|&ensp;</div>
-                    <div style='display:inline-block' ng-attr-title="{{vm.vari[0].DESCRIPTION}}">{{vm.vari[0].DESCRIPTION}} : &nbsp;</div>
-                    <div style='display:inline-block' ng-attr-title="{{vm.description}}">{{vm.description}}</div>
+                    <div style='display:inline-block' attr.title="{{vari[0].DESCRIPTION}}">{{vari[0].DESCRIPTION}} : &nbsp;</div>
+                    <div style='display:inline-block' attr.title="{{description}}">{{description}}</div>
                     <div style="display: inline-block;">&ensp;|&ensp;</div>
-                    <div style='display:inline-block' ng-attr-title="{{vm.vari[0].MFG_COMPLETE}}}">{{vm.vari[0].MFG_COMPLETE}} : &nbsp;</div>
-                    <div style='display:inline-block' ng-attr-title="{{vm.mfgComplete}}">{{vm.mfgComplete}}</div>
+                    <div style='display:inline-block' attr.title="{{vari[0].MFG_COMPLETE}}}">{{vari[0].MFG_COMPLETE}} : &nbsp;</div>
+                    <div style='display:inline-block' attr.title="{{mfgComplete}}">{{mfgComplete}}</div>
                     <div style="display: inline-block;">&ensp;|&ensp;</div>
-                    <div style='display:inline-block' ng-attr-title="{{vm.vari[0].ACCEPTED_QTY}}">{{vm.vari[0].ACCEPTED_QTY}} : &nbsp;</div>
-                    <div style='display:inline-block' ng-attr-title="{{vm.acceptedQty}}">{{vm.acceptedQty}}</div>
+                    <div style='display:inline-block' attr.title="{{vari[0].ACCEPTED_QTY}}">{{vari[0].ACCEPTED_QTY}} : &nbsp;</div>
+                    <div style='display:inline-block' attr.title="{{acceptedQty}}">{{acceptedQty}}</div>
                     <div style="display: inline-block;">&ensp;|&ensp;</div>
-                    <div style='display:inline-block' ng-attr-title="{{vm.vari[0].NCR_QTY}}">{{vm.vari[0].NCR_QTY}} : &nbsp;</div>
-                    <div style='display:inline-block' ng-attr-title="{{vm.ncrQty}}">{{vm.ncrQty}}</div>
+                    <div style='display:inline-block' attr.title="{{vari[0].NCR_QTY}}">{{vari[0].NCR_QTY}} : &nbsp;</div>
+                    <div style='display:inline-block' attr.title="{{ncrQty}}">{{ncrQty}}</div>
                     <div style="display: inline-block;">&ensp;|&ensp;</div>
-                    <div style='display:inline-block' ng-attr-title="{{vm.vari[0].SCRAP_QTY}}">{{vm.vari[0].SCRAP_QTY}} : &nbsp;</div>
-                    <div style='display:inline-block' ng-attr-title="{{vm.domain.scrapQty}}">{{vm.domain.scrapQty}}</div>
+                    <div style='display:inline-block' attr.title="{{vari[0].SCRAP_QTY}}">{{vari[0].SCRAP_QTY}} : &nbsp;</div>
+                    <div style='display:inline-block' attr.title="{{domain.scrapQty}}">{{domain.scrapQty}}</div>
                 </div>
                 <div class="row">
                     <div class="col-md-3">
-                        <button class="btn btn-md btn-sm btn-primary" ng-hide="vm.customDataCaptureInstView == null || vm.customDataCaptureInstView.length == 0 || !vm.domain.workOrderSerializable" ng-disabled = "vm.disableSelectSerialButton()" ng-click="vm.selectSerialClicked()"> {{ vm.vari[0].SELECT_SERIAL_NUMBERS }}</button>
+                        <button class="btn btn-md btn-sm btn-primary" [hidden]="customDataCaptureInstView == null || customDataCaptureInstView.length == 0 || !domain.workOrderSerializable" [disabled] = "disableSelectSerialButton()" (click)="selectSerialClicked()"> {{ vari[0].SELECT_SERIAL_NUMBERS }}</button>
                     </div>
                     <div class="col-md-3">
                         <div class = "row">
                             <div class="col-sm-11" style="margin-left: 0;margin-right: -18px">
-                                <label ng-hide="vm.customDataCaptureInstView == null || vm.customDataCaptureInstView.length == 0 || !vm.domain.workOrderSerializable" class="ng-binding wrap-lablel"> <strong>{{vm.vari[0].VIEW_SERIAL_NUMBER}} </strong> </label>
-                                <input ng-hide="vm.customDataCaptureInstView == null || vm.customDataCaptureInstView.length == 0 || !vm.domain.workOrderSerializable" type="text" ng-model="vm.viewSerialValue" ng-disabled="!vm.domain.workOrderSerializable || vm.domain.sfeViewOnly"
+                                <label [hidden]="customDataCaptureInstView == null || customDataCaptureInstView.length == 0 || !domain.workOrderSerializable" class="ng-binding wrap-lablel"> <strong>{{vari[0].VIEW_SERIAL_NUMBER}} </strong> </label>
+                                <input [hidden]="customDataCaptureInstView == null || customDataCaptureInstView.length == 0 || !domain.workOrderSerializable" type="text" [(ngModel)]="viewSerialValue" [disabled]="!domain.workOrderSerializable || domain.sfeViewOnly"
                                     class="form-control"
                                     capitalize = "true">
                             </div>
                             <div class="col-sm-1" style="margin-left: -10px; margin-top: 20px">
-                                <button ng-hide="vm.customDataCaptureInstView == null || vm.customDataCaptureInstView.length == 0 || !vm.domain.workOrderSerializable" class="btn btn-md btn-default " ng-disabled="!vm.domain.workOrderSerializable || vm.domain.sfeViewOnly"  ng-attr-title="{{vm.vari[0].REFRESH_SCREEN}}" ng-click="vm.viewSerialNumber()"> <span class="fa fa-refresh"></span></button>
+                                <button [hidden]="customDataCaptureInstView == null || customDataCaptureInstView.length == 0 || !domain.workOrderSerializable" class="btn btn-md btn-default " [disabled]="!domain.workOrderSerializable || domain.sfeViewOnly"  attr.title="{{vari[0].REFRESH_SCREEN}}" (click)="viewSerialNumber()"> <span class="fa fa-refresh"></span></button>
                             </div>
                         </div>
                     </div>
                     <div class="col-md-6">
                         <div style='display:inline-block; margin-right:15px; margin-bottom:3px' class="btn; pull-right">
-                            <button class="btn btn-md btn-sm btn-default" title="Beginning" ng-click="vm.firstSpec()" ng-disabled="vm.firstSpecDisable()">
+                            <button class="btn btn-md btn-sm btn-default" title="Beginning" (click)="firstSpec()" [disabled]="firstSpecDisable()">
                                 <i class="glyphicon glyphicon-step-backward noMargin"></i>
                             </button>
-                            <button class="btn btn-md btn-sm btn-default" title="Back" ng-click="vm.prevSpec()" ng-disabled="vm.firstSpecDisable()">
+                            <button class="btn btn-md btn-sm btn-default" title="Back" (click)="prevSpec()" [disabled]="firstSpecDisable()">
                                 <i class="glyphicon glyphicon-backward noMargin"></i>
                             </button>
-                            <button class="btn btn-md btn-sm btn-default" title="Forward" ng-click="vm.nextSpec()" ng-disabled="vm.nextSpecDisable()">
+                            <button class="btn btn-md btn-sm btn-default" title="Forward" (click)="nextSpec()" [disabled]="nextSpecDisable()">
                                 <i class="glyphicon glyphicon-forward noMargin"></i>
                             </button>
-                            <button class="btn btn-md btn-sm btn-default" style='margin-right:10px' title="End" ng-click="vm.lastSpec()" ng-disabled="vm.nextSpecDisable()">
+                            <button class="btn btn-md btn-sm btn-default" style='margin-right:10px' title="End" (click)="lastSpec()" [disabled]="nextSpecDisable()">
                                 <i class="glyphicon glyphicon-step-forward noMargin"></i>
                             </button>
                         </div>
@@ -71,54 +72,59 @@
         </div>
         <div class="row">
             <!-- notes-->
-            <div ng-hide="vm.customDataCaptureInstView == null || vm.customDataCaptureInstView.length == 0" id="resultInstructionsContainer" class="col-md-12">
-                <!-- <div id="instructionsMemoContainer" dx-html-editor="vm.getEditorConfigInsMemo()"></div> -->
+            <div [hidden]="customDataCaptureInstView == null || customDataCaptureInstView.length == 0" id="resultInstructionsContainer" class="col-md-12">
+                <!-- <div id="instructionsMemoContainer" dx-html-editor="getEditorConfigInsMemo()"></div> -->
                 <div style="display:inline-block; margin-bottom:2px">
                     <div class="row">
                         <div class="col-md-5" style="margin-top: 20px">
-                            <button class="btn btn-primary" ng-attr-title="{{vm.domain.batchRecordLockStatusMessage}}" ng-hide="vm.domain.lockedBatchPk == 0 && !vm.domain.batchLockedByOther" ng-disabled = "vm.isNullOrEmpty(vm.domain.currentSelectedBatch)"><i class="fa fa-lock fa-lg"></i></button>
-                            <button class="btn" ng-attr-title="{{vm.vari[0].RECORD_IS_NOT_LOCKED}}" ng-hide="vm.domain.lockedBatchPk != 0 || vm.domain.batchLockedByOther" ng-disabled = "vm.isNullOrEmpty(vm.domain.currentSelectedBatch)"><i class="fa fa-unlock fa-lg"></i></button>
-                            <button class="btn btn-md btn-sm btn-default" title="Beginning" ng-disabled="!vm.allowPrevDataCapture() || vm.disableInstDataCollectionNavigation()" ng-click="vm.firstRecordDataCapture(null, true)"><i class="glyphicon glyphicon-step-backward noMargin"></i></button>
-                            <button class="btn btn-md btn-sm btn-default" title="Back" ng-disabled="!vm.allowPrevDataCapture() || vm.disableInstDataCollectionNavigation()" ng-click="vm.prevRecordDataCapture(null, true)"><i class="glyphicon glyphicon-backward noMargin"></i></button>
-                            <button class="btn btn-md btn-sm btn-default" title="Forward" ng-disabled="!vm.allowNextDataCapture() || vm.disableInstDataCollectionNavigation()" ng-click="vm.nextRecordDataCapture(null, true)"><i class="glyphicon glyphicon-forward noMargin"></i></button>
-                            <button class="btn btn-md btn-sm btn-default" title="End" ng-disabled="!vm.allowNextDataCapture() || vm.disableInstDataCollectionNavigation()" ng-click="vm.lastRecordDataCapture(null, true)"><i class="glyphicon glyphicon-step-forward noMargin"></i></button>
-                            <button class="btn" title="New" ng-click="vm.createBatchClicked(null, true)" ng-disabled="vm.batchCreateDisable()">
+                            <button class="btn btn-primary" attr.title="{{domain.batchRecordLockStatusMessage}}" [hidden]="domain.lockedBatchPk == 0 && !domain.batchLockedByOther" [disabled] = "isNullOrEmpty(domain.currentSelectedBatch)"><i class="fa fa-lock fa-lg"></i></button>
+                            <button class="btn" attr.title="{{vari[0].RECORD_IS_NOT_LOCKED}}" [hidden]="domain.lockedBatchPk != 0 || domain.batchLockedByOther" [disabled] = "isNullOrEmpty(domain.currentSelectedBatch)"><i class="fa fa-unlock fa-lg"></i></button>
+                            <button class="btn btn-md btn-sm btn-default" title="Beginning" [disabled]="!allowPrevDataCapture() || disableInstDataCollectionNavigation()" (click)="firstRecordDataCapture()"><i class="glyphicon glyphicon-step-backward noMargin"></i></button>
+                            <button class="btn btn-md btn-sm btn-default" title="Back" [disabled]="!allowPrevDataCapture() || disableInstDataCollectionNavigation()" (click)="prevRecordDataCapture()"><i class="glyphicon glyphicon-backward noMargin"></i></button>
+                            <button class="btn btn-md btn-sm btn-default" title="Forward" [disabled]="!allowNextDataCapture() || disableInstDataCollectionNavigation()" (click)="nextRecordDataCapture()"><i class="glyphicon glyphicon-forward noMargin"></i></button>
+                            <button class="btn btn-md btn-sm btn-default" title="End" [disabled]="!allowNextDataCapture() || disableInstDataCollectionNavigation()" (click)="lastRecordDataCapture()"><i class="glyphicon glyphicon-step-forward noMargin"></i></button>
+                            <button class="btn" title="New" (click)="createBatchClicked(null, true)" [disabled]="batchCreateDisable()">
                                 <i class="glyphicon glyphicon-plus noMargin"></i>
                             </button>
-                            <button class="btn btn-md btn-sm btn-default" title="save" ng-click="vm.saveInstCustomElementsData()" ng-disabled="vm.disableSaveInstDataCollection()"><i class="glyphicon glyphicon-ok noMargin"></i></button>
-                            <button class="btn btn-md btn-sm btn-default" title="cancel" ng-mousedown="vm.cancelInstCustomElementsData()" ng-disabled="vm.disableSaveInstDataCollection()"><i class="glyphicon glyphicon-remove noMargin"></i></button>            
+                            <button class="btn btn-md btn-sm btn-default" title="save" (click)="saveInstCustomElementsData()" [disabled]="disableSaveInstDataCollection()"><i class="glyphicon glyphicon-ok noMargin"></i></button>
+                            <button class="btn btn-md btn-sm btn-default" title="cancel" (mousedown)="cancelInstCustomElementsData()" [disabled]="disableSaveInstDataCollection()"><i class="glyphicon glyphicon-remove noMargin"></i></button>            
                         </div>
                         <div class="col-md-2">
-                            <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].WO_QUANTITY}}" >{{vm.vari[0].WO_QUANTITY}}</label>
-                            <input type="text" id="woQty" class="form-control" ng-model="vm.domain.orderQty" readonly ng-focus="vm.helpModalListener(vm.vari[0].WO_QUANTITY, 'Work_Order_Qty', '29670ff7c3e280b8ca69cf14bde0c4ec0a6c5fc179353777f6c6ac1123cc595b:0')"/>
+                            <label class="wrap-lablel" style="width:170px;" attr.title="{{vari[0].WO_QUANTITY}}" >{{vari[0].WO_QUANTITY}}</label>
+                            <input type="text" id="woQty" class="form-control" [(ngModel)]="domain.orderQty" readonly (focus)="helpModalListener(vari[0].WO_QUANTITY, 'Work_Order_Qty', '29670ff7c3e280b8ca69cf14bde0c4ec0a6c5fc179353777f6c6ac1123cc595b:0')"/>
                         </div>
                         <div class="col-md-2">
-                            <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].WORKING_QUANTITY}}">{{vm.vari[0].WORKING_QUANTITY}}</label>
-                            <input type="text" validate-number min="1" onkeydown="return event.keyCode !== 190 && event.keyCode !== 110" id="workingQty" class="form-control" ng-model="vm.domain.currentSelectedBatch.quantity " ng-disabled="vm.disableBatchWorkingQuantity()" ng-change="vm.batchRecordChanged()" />
+                            <label class="wrap-lablel" style="width:170px;" attr.title="{{vari[0].WORKING_QUANTITY}}">{{vari[0].WORKING_QUANTITY}}</label>
+                            <input type="text" validate-number min="1" onkeydown="return event.keyCode !== 190 && event.keyCode !== 110" id="workingQty" class="form-control" [(ngModel)]="domain.currentSelectedBatch.quantity " [disabled]="disableBatchWorkingQuantity()" (ngModelChange)="batchRecordChanged()" />
                         </div>
                         <div class="col-md-2">
-                            <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].BATCH_NUMBER}}">{{vm.vari[0].BATCH_NUMBER}}</label>
-                            <input type="text" id="batchNumber" class="form-control" ng-model="vm.domain.currentSelectedBatch.batchNumber" readonly/>
+                            <label class="wrap-lablel" style="width:170px;" attr.title="{{vari[0].BATCH_NUMBER}}">{{vari[0].BATCH_NUMBER}}</label>
+                            <input type="text" id="batchNumber" class="form-control" [(ngModel)]="domain.currentSelectedBatch.batchNumber" readonly/>
                         </div>
                     </div> 
                     <div class="row">
             
                     </div>
-                    <!-- <button class="btn btn-md btn-sm btn-default" ng-hide="!vm.snTransHistSnList" title="Beginning" ng-disabled="!vm.allowPrevInstDataCapture()" ng-click="vm.firstRecordInstDataCapture()"><i class="glyphicon glyphicon-step-backward noMargin"></i></button>
-                    <button class="btn btn-md btn-sm btn-default" ng-hide="!vm.snTransHistSnList" title="Back" ng-disabled="!vm.allowPrevInstDataCapture()" ng-click="vm.prevRecordInstDataCapture()"><i class="glyphicon glyphicon-backward noMargin"></i></button>
-                    <button class="btn btn-md btn-sm btn-default" ng-hide="!vm.snTransHistSnList" title="Forward" ng-disabled="!vm.allowNextInstDataCapture()" ng-click="vm.nextRecordInstDataCapture()"><i class="glyphicon glyphicon-forward noMargin"></i></button>
-                    <button class="btn btn-md btn-sm btn-default" ng-hide="!vm.snTransHistSnList" title="End" ng-disabled="!vm.allowNextInstDataCapture()" ng-click="vm.lastRecordInstDataCapture()"><i class="glyphicon glyphicon-step-forward noMargin"></i></button> --> 
-                    <!-- <button class="btn btn-md btn-sm btn-default" title="save" ng-click="vm.saveInstCustomElementsData()" ng-disabled="vm.domain.sfeViewOnly || !vm.domain.customElementsUpdated"><i class="glyphicon glyphicon-ok noMargin"></i></button>
-                    <button class="btn btn-md btn-sm btn-default" title="cancel" ng-mousedown="vm.cancelInstCustomElementsData()" ng-disabled="vm.domain.sfeViewOnly || !vm.domain.customElementsUpdated"><i class="glyphicon glyphicon-remove noMargin"></i></button>           -->
+                    <!-- <button class="btn btn-md btn-sm btn-default" [hidden]="!snTransHistSnList" title="Beginning" [disabled]="!allowPrevInstDataCapture()" (click)="firstRecordInstDataCapture()"><i class="glyphicon glyphicon-step-backward noMargin"></i></button>
+                    <button class="btn btn-md btn-sm btn-default" [hidden]="!snTransHistSnList" title="Back" [disabled]="!allowPrevInstDataCapture()" (click)="prevRecordInstDataCapture()"><i class="glyphicon glyphicon-backward noMargin"></i></button>
+                    <button class="btn btn-md btn-sm btn-default" [hidden]="!snTransHistSnList" title="Forward" [disabled]="!allowNextInstDataCapture()" (click)="nextRecordInstDataCapture()"><i class="glyphicon glyphicon-forward noMargin"></i></button>
+                    <button class="btn btn-md btn-sm btn-default" [hidden]="!snTransHistSnList" title="End" [disabled]="!allowNextInstDataCapture()" (click)="lastRecordInstDataCapture()"><i class="glyphicon glyphicon-step-forward noMargin"></i></button> --> 
+                    <!-- <button class="btn btn-md btn-sm btn-default" title="save" (click)="saveInstCustomElementsData()" [disabled]="domain.sfeViewOnly || !domain.customElementsUpdated"><i class="glyphicon glyphicon-ok noMargin"></i></button>
+                    <button class="btn btn-md btn-sm btn-default" title="cancel" (mousedown)="cancelInstCustomElementsData()" [disabled]="domain.sfeViewOnly || !domain.customElementsUpdated"><i class="glyphicon glyphicon-remove noMargin"></i></button>           -->
                 </div>
             </div>
         </div>
         <div class="row">
             <div id="resultInstructionsAndVisImgContainer" class="col-md-12">
                 <div id="opInstDiv" class="form-control" style='min-height: 300px; overflow: auto; height: 100%'></div>
-                <attachmentbar class="dropup" settings="vm.instructionAttachSettings"></attachmentbar>
-                <div ng-repeat="item in vm.instructionImage">
-                    <tipzoomzoomimage fieldname="item.critAttachPk" visableimage="item.attachment" lang="vm.vari[0]" pagescope="vm"></tipzoomzoomimage>
+                <tip-attachment-bar #instructionAttachment
+                    class="dropup"
+                    [vari]="vari"
+                    [(settings)]="instructionAttachSettings"
+                ></tip-attachment-bar>
+                <div *ngFor="item of instructionImage">
+                    <!--Should we send vari or vari[0]-->
+                    <tip-zoom-zoom-image [lang]="vari[0]" [fieldName]="item.critAttachPk" [visibleImage]="item.attachment"></tip-zoom-zoom-image>
                 </div>
             </div>
         </div>
@@ -126,17 +132,17 @@
             <!-- <div>
                 <div style="width:100%; border: 1px solid #ccc; border-bottom-style: hidden; margin-top: 10px; height: 31px">
                     <div class="pull-right">
-                        <button class="btn btn-md btn-sm btn-default" title="" ng-click="vm.zoomOut()" ng-disabled="vm.zoom == 1">
+                        <button class="btn btn-md btn-sm btn-default" (click)="zoomOut()" [disabled]="zoom == 1">
                             <i class="fa fa-search-minus noMargin"></i>
                         </button>
-                        <button class="btn btn-md btn-sm btn-default" title="" ng-click="vm.zoomIn()">
+                        <button class="btn btn-md btn-sm btn-default" (click)="zoomIn()">
                             <i class="fa fa-search-plus noMargin"></i>
                         </button>
                     </div>
                 </div>
                 <div id="sfeImageDiv" style='height:500px; overflow: hidden; width:100%; border: 1px solid #ccc;'>
                     <div id='sfeInstructionImageDiv' style='display:inline-block;width:100%; height:inherit'>
-                        <img ng-src="data:image/*;base64,{{vm.instructionImage}}" id="sfeInstructionImage" style="height:inherit;display: block; margin-left: auto;margin-right: auto;"
+                        <img ng-src="data:image/*;base64,{{instructionImage}}" id="sfeInstructionImage" style="height:inherit;display: block; margin-left: auto;margin-right: auto;"
                         />
                     </div>
                 </div>
@@ -150,42 +156,42 @@
             <div class="modal-header">
                 <div class="row">
                     <div class = "col-md-12">
-                        <h4 class="modal-title text-center" ng-attr-title="{{vm.vari[0].MACHINE_DATA_CAPTURE }}"><div class="fixed-length">{{ vm.vari[0].MACHINE_DATA_CAPTURE }}</div></h4>
+                        <h4 class="modal-title text-center" attr.title="{{vari[0].MACHINE_DATA_CAPTURE }}"><div class="fixed-length">{{ vari[0].MACHINE_DATA_CAPTURE }}</div></h4>
                     </div>
                 </div>
             </div>
             <div class="modal-body">
                 <div>
-                    <label class="wrap-lablel">{{ vm.vari[0].TEST_NAME }}</label>
-                    <input type="text" ng-model="vm.testName" class="form-control"/>
+                    <label class="wrap-lablel">{{ vari[0].TEST_NAME }}</label>
+                    <input type="text" [(ngModel)]="testName" class="form-control"/>
                 </div>
-                <label>{{ vm.vari[0].RETRIEVAL_METHOD }}</label>
+                <label>{{ vari[0].RETRIEVAL_METHOD }}</label>
                 <div class="tipitem margin-betn-divs">
                     <div class="col-sm-4" >
                         <label class="fixed-length">
-                            <input type="radio" ng-disabled="true" ng-model="vm.machineDataRetrievalMethod" value="S" > {{ vm.vari[0].STATIC }}
+                            <input type="radio" [disabled]="true" [(ngModel)]="machineDataRetrievalMethod" value="S" > {{ vari[0].STATIC }}
                         </label>                
                     </div>
                     <div class="col-sm-4" >
                         <label class="fixed-length">
-                            <input type="radio" ng-disabled="true" ng-model="vm.machineDataRetrievalMethod" value="P"> {{ vm.vari[0].POLLING }}
+                            <input type="radio" [disabled]="true" [(ngModel)]="machineDataRetrievalMethod" value="P"> {{ vari[0].POLLING }}
                         </label>                
                     </div>
                 </div>
                 <div>
-                    <label class="wrap-lablel">{{ vm.vari[0].DEVICE_ID }}</label>
-                    <input id ="deviceId" type="text" ng-model="vm.deviceId" ng-disabled="" class="form-control"/>
+                    <label class="wrap-lablel">{{ vari[0].DEVICE_ID }}</label>
+                    <input id ="deviceId" type="text" [(ngModel)]="deviceId" [disabled]="" class="form-control"/>
                 </div>
-                <div ng-if="vm.currentMachineElement.elementType == 'customDataCalculation'">
-                    <label class="wrap-lablel">{{ vm.vari[0].VARIABLE_ACTUAL }}</label>
-                    <input id ="machineVariableActual" type="number" ng-model="vm.machineVariableActual" class="form-control" readonly/>
+                <div ng-if="currentMachineElement.elementType == 'customDataCalculation'">
+                    <label class="wrap-lablel">{{ vari[0].VARIABLE_ACTUAL }}</label>
+                    <input id ="machineVariableActual" type="number" [(ngModel)]="machineVariableActual" class="form-control" readonly/>
                 </div>
-                <div ng-if="vm.currentMachineElement.elementType == 'customDataCalculation'">
+                <div ng-if="currentMachineElement.elementType == 'customDataCalculation'">
                     <div class="col-md-4">
                     </div>
                     <div class="col-md-4 text-center" style="margin-top: 10px;">
-                        <button type="button" class="btn btn-primary center-block" ng-attr-title="{{vm.vari[0].OBTAIN}}" ng-click="vm.initiateMachineFunction(vm.currentMachineElement)"
-                        ng-disabled="(vm.deviceId == null || vm.deviceId.length == 0)"><div class="fixed-length" style="width: 60px;">{{ vm.vari[0].OBTAIN }}</div></button>
+                        <button type="button" class="btn btn-primary center-block" attr.title="{{vari[0].OBTAIN}}" (click)="initiateMachineFunction(currentMachineElement)"
+                        [disabled]="(deviceId == null || deviceId.length == 0)"><div class="fixed-length" style="width: 60px;">{{ vari[0].OBTAIN }}</div></button>
                     </div>
                     <div class="col-md-4">
                     </div>
@@ -196,74 +202,14 @@
                     <div class="col-md-3">
                     </div>
                     <div class="col-md-2">
-                        <button type="button" class="btn btn-primary center-block" ng-attr-title="{{vm.vari[0].OK }}" ng-click = "vm.machineDataPromptClickOk(vm.currentMachineElement)" 
-                        ng-disabled = "vm.disableMachineDataPromptOk(vm.deviceId)"><div class="fixed-length" style="width: 60px;">{{ vm.vari[0].OK }}</div></button>
+                        <button type="button" class="btn btn-primary center-block" attr.title="{{vari[0].OK }}" (click) = "machineDataPromptClickOk(currentMachineElement)" 
+                        [disabled] = "disableMachineDataPromptOk(deviceId)"><div class="fixed-length" style="width: 60px;">{{ vari[0].OK }}</div></button>
                     </div>
                     <div class="col-md-2"></div>
                     <div class="col-md-2">
-                        <button type="button" class="btn btn-primary center-block" ng-attr-title="{{vm.vari[0].CANCEL}}" ng-click = "vm.hideMachineModal()"><div class="fixed-length" style="width: 60px;">{{ vm.vari[0].CANCEL }}</div></button>
+                        <button type="button" class="btn btn-primary center-block" attr.title="{{vari[0].CANCEL}}" (click) = "hideMachineModal()"><div class="fixed-length" style="width: 60px;">{{ vari[0].CANCEL }}</div></button>
                     </div>
                     <div class="col-md-3">
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
-</div>
-
-<!-- PopUp Modal -->
-<div class="modal modal-fullscreen" style="position: fixed;top: 0;right: 0;bottom: 0;left: 0;overflow: hidden;" id="instructionPopup"
-    tabindex="-1" role="dialog" data-backdrop="static">
-    <div class="modal-dialog" role="document" style="  position: fixed;margin: 0;height: calc(100% - 40px);width: 100%;padding: 0;">
-        <div class="modal-content" style="height:inherit; margin-top:-110px">
-            <div class="modal-header">
-                <div style='display:inline-block; margin-right:10px' class="btn; pull-right">
-                    <button class="btn" title="" ng-click="vm.zoomOut()" ng-disabled="vm.zoom == 1">
-                        <i class="fa fa-search-minus noMargin"></i>
-                    </button>
-                    <button class="btn" style='margin-right:10px' title="" ng-click="vm.zoomIn()">
-                        <i class="fa fa-search-plus noMargin"></i>
-                    </button>
-                    <button class="btn" title="Beginning" ng-click="vm.firstSpec()" ng-disabled="vm.currentIndex == 0">
-                        <i class="glyphicon glyphicon-step-backward noMargin"></i>
-                    </button>
-                    <button class="btn" title="Back" ng-click="vm.prevSpec()" ng-disabled="vm.currentIndex == 0">
-                        <i class="glyphicon glyphicon-backward noMargin"></i>
-                    </button>
-                    <button class="btn" title="Forward" ng-click="vm.nextSpec()" ng-disabled="!vm.instructionData || vm.currentIndex == vm.instructionData.instructionData.length-1">
-                        <i class="glyphicon glyphicon-forward noMargin"></i>
-                    </button>
-                    <button class="btn" style='margin-right:10px' title="End" ng-click="vm.lastSpec()" ng-disabled="!vm.instructionData || vm.currentIndex == vm.instructionData.instructionData.length-1">
-                        <i class="glyphicon glyphicon-step-forward noMargin"></i>
-                    </button>
-                    <button class="btn" title="image" ng-click="vm.modalShowImage()" ng-disabled="!vm.instructionImage">
-                        <i class="glyphicon glyphicon-picture"></i>
-                    </button>
-                    <button class="btn" style='margin-right:10px' title="text" ng-click="vm.modalShowText()" ng-disabled="">
-                        <i class="glyphicon glyphicon-file noMargin"></i>
-                    </button>
-                    <button class="btn" class="close" data-dismiss="modal">&times;</button>
-                </div>
-            </div>
-            <div class="modal-body;" style="height:inherit">
-
-                <!--image-->
-                <div id="sfeModalImage" style='overflow: hidden; width:100%;height:inherit'>
-                    <div id="sfeImageDiv" style='overflow: hidden; width:100%;height:inherit'>
-                        <div class="row">
-                            <div id='sfeModalInstructionImageDiv' style='display:inline-block;width:100%'>
-                                <img ng-src="data:image/*;base64,{{vm.instructionImage}}" id="sfeInstructionImage" style="height:500px;display: block; margin-left: auto;margin-right: auto;"
-                                />
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                <!-- notes-->
-                <div id="sfeMemotext" class='row' style='width:100%;height:inherit; padding-left: 25px'>
-                    <div id="resultInstructionsContainer" style=" width:100%;height:inherit">
-                        <!-- DDD: not able to see where this modal is being used, hence commenting the following line -->
-                        <!-- <div id="instructionsMemo2Container" dx-html-editor="vm.getEditorConfigInsMemo()"></div> -->
-                        <attachmentbar settings="vm.instructionAttachSettings"></attachmentbar>
                     </div>
                 </div>
             </div>
@@ -276,11 +222,11 @@
     <div class="modal-dialog" role="document">
         <div class="modal-content">
             <div class="modal-body" style="white-space:pre-line;">
-                {{vm.customeDatawarningMessage}}
+                {{customeDatawarningMessage}}
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-primary" ng-click="vm.customedataInstModalContinue()">{{vm.vari[0].YES}}</button>
-                <button type="button" class="btn btn-primary" data-dismiss="modal">{{vm.vari[0].NO}}</button>
+                <button type="button" class="btn btn-primary" (click)="customedataInstModalContinue()">{{vari[0].YES}}</button>
+                <button type="button" class="btn btn-primary" data-dismiss="modal">{{vari[0].NO}}</button>
             </div>
         </div>
     </div>
@@ -291,10 +237,10 @@
     <div class="modal-dialog" role="document">
         <div class="modal-content">
             <div class="modal-body" style="white-space:pre-line;">
-                {{vm.warningMessage}}
+                {{warningMessage}}
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-primary" data-dismiss="modal">{{vm.vari[0].OK}}</button>
+                <button type="button" class="btn btn-primary" data-dismiss="modal">{{vari[0].OK}}</button>
             </div>
         </div>
     </div>
@@ -305,24 +251,29 @@
     <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">
         <div class="modal-content">
             <div class="modal-header">
-                <h5 class="modal-title">{{vm.vari[0].VIEW_OVERRIDE}}</h5>
+                <h5 class="modal-title">{{vari[0].VIEW_OVERRIDE}}</h5>
             </div>
             <div class="modal-body">
                 <div class="row">
                     <div class='col-xs-12 margin-btn-rows'>
-                        <tipgrid gridcontainer="vm.dataSegmentSupOverrideViewOverrideGridContainer"
-                                 gridconfig="vm.materialExpirViewOverrideGridConfig"
-                                 results="vm.materialExpirViewOverrideGridData"
-                                 stategenericname="vm.dataSegmentSupOverrideGridGenericName"
-                                 selectedgridlayoutconfig="vm.selectedGridLayoutConfig[vm.materialExpirViewOverrideGridContainer]"
-                                 lang="vm.vari[0]" securitygroups="vm.securityGroups" pagescope="vm">
-                        </tipgrid>
-                        <attachmentbar class="dropdown" settings="vm.viewOverrideAttachSettings"></attachmentbar>
+                        <tip-grid-angular #dataSegmentSupOverrideGrid
+                            [gridContainer]="dataSegmentSupOverrideViewOverrideGridContainer" 
+                            [gridConfig]="materialExpirViewOverrideGridConfig"
+                            [results]="domain.materialExpirViewOverrideGridData" 
+                            [stateGenericName]="dataSegmentSupOverrideGridGenericName" 
+                            [gridHelper]="dataSegmentSupOverrideGridHelper"
+                            [lang]="vari[0]">
+                        </tip-grid-angular>
+                        <tip-attachment-bar #viewOverrideAttachment
+                            class="dropdown"
+                            [vari]="vari"
+                            [(settings)]="viewOverrideAttachSettings"
+                        ></tip-attachment-bar>
                     </div>
                 </div>
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-primary" data-dismiss="modal">{{vm.vari[0].OK}}</button>
+                <button type="button" class="btn btn-primary" data-dismiss="modal">{{vari[0].OK}}</button>
             </div>
         </div>
     </div>

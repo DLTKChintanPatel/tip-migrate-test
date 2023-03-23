@@ -116,7 +116,7 @@ export class RiWarningSchedule extends RiWarningCommonController implements OnIn
                 this.ScheduleDate = 1;
             }
         }
-        this.queryData.dateRevised = new Date(this.queryData.dateRevised);
+        this.queryData.dateRevised = new Date(this.queryData.dateRevised).toDateString();
     }
 
     convertStringToTime(timeList, i = 0) {

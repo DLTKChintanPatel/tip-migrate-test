@@ -1,0 +1,48 @@
+import { NgModule } from "@angular/core";
+import { UIRouterModule } from "@uirouter/angular";
+import { FormsModule } from "@angular/forms";
+import { CommonModule } from '@angular/common';
+import {TipInfoDrilldownModule} from "../../common/tipInfoDrilldown/tipInfoDrilldown.module";
+import {TipAttributeDirectivesModule} from "../../../common/tipAttributeDirectives/tipAttributeDirectives.module";
+import {ReceivingInspectionCriteriaState} from "./receivingInspectionCriteria.state";
+import {ReceivingInspectionCriteria} from "./receivingInspectionCriteria.component";
+import {TipSkillLevelOverrideModule} from "../../common/tipSkillLevelOverride/tipSkillLevelOverride.module";
+import {AssetNumberFindFormModule} from "../../common/findFormAngular/assetNumberFindForm/assetNumberFindForm.module";
+import {TipSkillValidationModule} from "../../common/tipSkillValidation/tipSkillValidation.module";
+import {MemoTextFindFormModule} from "../../common/findFormAngular/memoTextFindForm/memoTextFindForm.module";
+import {CommonCriteriaFindFormModule} from "../../common/findFormAngular/commonCriteriaFindForm/commonCriteriaFindForm.module";
+import {TipAttachmentBarModule} from "../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.module";
+import {GridModule} from "../../tipBasicComponents/grid/grid.module";
+import {DxHtmlEditorModule} from "devextreme-angular";
+import {ReceivingInspectionCriteriaService} from "./receivingInspectionCriteria.service";
+import { CritRecMeasurementPopUpModule } from "../../common/critRecMeasurementsPopUpAngular/critRecMeasurementsPopUp.module";
+
+
+
+@NgModule({
+    imports: [
+        CommonModule,
+        FormsModule,
+        TipAttributeDirectivesModule,
+        UIRouterModule.forChild({
+            states: [
+                ReceivingInspectionCriteriaState
+            ]
+        }),
+        TipSkillLevelOverrideModule,
+        AssetNumberFindFormModule,
+        TipSkillValidationModule,
+        TipInfoDrilldownModule,
+        MemoTextFindFormModule,
+        CommonCriteriaFindFormModule,
+        TipAttachmentBarModule,
+        GridModule,
+        DxHtmlEditorModule,
+        CritRecMeasurementPopUpModule
+    ],
+    providers: [ReceivingInspectionCriteriaService],
+    declarations: [ReceivingInspectionCriteria]
+})
+class ReceivingInspectionCriteriaModule { }
+
+export { ReceivingInspectionCriteriaModule };

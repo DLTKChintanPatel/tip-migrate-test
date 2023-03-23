@@ -4,7 +4,7 @@ export enum WORK_ORDER_FIND_FORM_CONTEXT {
     TRACEABILITY_MULTIPLE_WORK_ORDER = "TRACEABILITY_MULTIPLE_WORK_ORDER"
 }; 
 
-export enum machineRetrievalMethods {
+export enum MachineRetrievalMethods {
     'Static'=     'S',
     'Polling'=     'P',
     'Auto-Accept'= 'A',
@@ -50,3 +50,12 @@ export const QEBase: TipLanguageElementType[] = [
         "display": "LOT_CODE"
     }
   ];
+
+  
+export enum GROUP_MANAGEMENT_VALIDATION {
+    NOT_STARTED = "not started",
+    COMPLETED = "completed",
+    FAILED = "failed",
+    DATA_SEGMENT_VALIDATION_FAILED = "failedWithDataSegment"
+  }
+

@@ -241,9 +241,7 @@
                 <div class="row"[hidden]="!documentReversalAskComments" style="margin-left: 15px; margin-right: 15px;">
                     <hr>
                     <div class="row">{{vari[0].COMMENTS_ON_WHY_THIS_DOCUMENT_IS_BEING_REVERSED}}<span class="red-color">*</span></div>
-                    <div class="row">
-                        <div id="documentReversalCommentsContainer" dx-html-editor="getEditorConfigDocRev()"></div>
-                    </div>
+                    <dx-html-editor #documentReversalCommentsContainer [(value)]="documentReversalCommentModel"></dx-html-editor>
                 </div>
             </div>
             <div class="modal-footer">
@@ -423,7 +421,7 @@
 </div>
 
 <tip-login-id-find-form *ngIf="loginFindForm.componentLoaded" [lang]="vari[0]" (onOkClicked)="loginIdFindFormGridClickOK($event)"></tip-login-id-find-form>
-<tip-info-drill-down *ngIf="findFormLoaded.infoDrillDown" [lang]="vari[0]"></tip-info-drill-down>
+<tip-info-drill-down *ngIf="domain.infoDrillDown.componentLoaded" [lang]="vari[0]"></tip-info-drill-down>
 <tip-download-file [vari]="vari"></tip-download-file>
 <tip-reassignee-find-form *ngIf="reassignFindForm.componentLoaded" [lang]="vari[0]"
     [fromModuleScreen]="reassignFindFormSettings.fromModule"

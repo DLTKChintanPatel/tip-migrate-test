@@ -170,4 +170,6 @@ export interface BusinessUnitDTO extends BaseDTO{
     allowClockMultipleOp?: string;
     gBusinessUnitExt?: GBusinessUnitExt;
     parentId?: string;
+    escLimitExcContact?: string;
+
 }

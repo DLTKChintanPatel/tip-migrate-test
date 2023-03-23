@@ -9,7 +9,7 @@ import { ChangeAgentStatusRequestDTO } from "src/sm_client/app/common/dataservic
 @Injectable({
     providedIn: 'root'
 })
-export class BusinessUnitLetterDistributionServiceService {
+export class BusinessUnitLetterDistributionService {
 
     constructor(private angularDataService: AngularDataService) {};
 

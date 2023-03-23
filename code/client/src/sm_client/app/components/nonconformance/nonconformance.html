@@ -1,6 +1,6 @@
 <!-- --ignore-html-conversion -->
 <div id="ncPageContainer">
-    <div class="page-bar">
+    <div class="page-bar" *ngIf="!domain.isShopFloorNc">
         <ul class="page-breadcrumb">
             <li>
                 <a uiSref="app.dashboard">{{vari[0].HOME}}</a>
@@ -14,7 +14,7 @@
 
     <div>
         <h4 class="header-contents" style="margin: 0px;">
-            <div class="hidden-xs" style="display: inline-block;">
+            <div class="hidden-xs" style="display: inline-block;" *ngIf="!domain.isShopFloorNc">
                 <span class="left-menu-icon">
                     <img src="images/icons/black_icons/nonconformance_black.png" title="Nonconformance">
                 </span>
@@ -954,6 +954,28 @@
             </div>
             <div class="modal-footer">
                 <button type="button" class="btn btn-primary" data-dismiss="modal" attr.title="{{vari[0].OK }}"><div class="fixed-length" style="width: 30px;">{{vari[0].OK}}</div></button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Prior operation incomplete warning modal -->
+
+<div class="modal3" id="ncWarningMessWithGrid" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-body" style="white-space:pre-line;">
+                {{warningMessage}}
+                <label><u>{{vari[0].INCOMPLETE_OPERATIONS}}</u></label>
+                <div class="row">
+                    <div class="col-sm-12">
+                        <!-- the grid does not have any property specified while migrating, that's why kept as it is -->
+                        <tip-grid-angular #incompOpGridContainer></tip-grid-angular>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-primary" data-dismiss="modal">{{vari[0].OK}}</button>
             </div>
         </div>
     </div>

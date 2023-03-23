@@ -145,8 +145,8 @@ export class ItemMasterControlFindFormComponent implements OnInit {
         }
         let params = {
             "holdCheck":    holdCheckEnum,
-            "loginId":      this.loginId,
-            "businessUnit": this.businessUnit,
+            "loginId":      this.userData.loginId,
+            "businessUnit": this.userData.businessUnit,
             "partNumber":   passedPartNumber
         };
         return firstValueFrom(this.angularDataService.getItemMasterHold( params ))
