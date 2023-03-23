@@ -286,10 +286,10 @@ export class RIResultController extends ReceivingInspectionCommonController impl
     }
 
     loadRIResultUILayout() {
-        if (this.domain.modifiedRiIdentRec && this.domain.modifiedRiIdentRec.riRecord && !this.domain.modifiedRiIdentRec.riRecord.country) {
+        if (!this.isFromRiUIConfig && this.domain.modifiedRiIdentRec && this.domain.modifiedRiIdentRec.riRecord && !this.domain.modifiedRiIdentRec.riRecord.country) {
             this.domain.modifiedRiIdentRec.riRecord.country = this.domain.riSetup.country;
         }
-        if (this.domain.modifiedRiIdentRec && this.domain.modifiedRiIdentRec.riRecord && !this.domain.modifiedRiIdentRec.riRecord.countryOfMelt) {
+        if (!this.isFromRiUIConfig && this.domain.modifiedRiIdentRec && this.domain.modifiedRiIdentRec.riRecord && !this.domain.modifiedRiIdentRec.riRecord.countryOfMelt) {
             this.domain.modifiedRiIdentRec.riRecord.countryOfMelt = this.domain.riSetup.countryOfMelt;
         }
         this.defaultUiFields();

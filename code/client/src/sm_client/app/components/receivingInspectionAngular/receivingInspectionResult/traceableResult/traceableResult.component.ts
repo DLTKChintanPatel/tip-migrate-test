@@ -48,6 +48,7 @@ import { MemoTextFindFormComponent } from '../../../common/findFormAngular/memoT
 import { DataSegmentFindFormComponent } from '../../../common/findFormAngular/dataSegmentFindForm/dataSegmentFindForm.component';
 import { uiLayoutUtils } from 'src/sm_client/app/utils/uiLayoutUtils';
 import { TipQaUiComponent } from '../../../tipBasicComponents/tip-qa-ui/tip-qa-ui.component';
+import { getCircularReplacer } from 'src/sm_client/app/utils/tipUtils';
 
 @Component({
     selector: 'traceable-result',
@@ -1605,7 +1606,7 @@ export class TraceableResult extends RIResultController implements OnInit, OnDes
     updateRITraceResult() {
         console.log('updateRITraceResult');
         let uiLayout = this.getUILayoutViewLocal();
-        let uiLayoutString = JSON.stringify(uiLayout);
+        let uiLayoutString = JSON.stringify(uiLayout, getCircularReplacer());
         this.riParametersDomain.traceableResultUILayout = uiLayoutString;
         this.riParametersDomain.traceableResultUILayoutChanged = true;
         this.riParametersDomain.recordIsEdited = true;
@@ -1616,8 +1617,8 @@ export class TraceableResult extends RIResultController implements OnInit, OnDes
         if (lang) {
             this.vari = [ lang ];
         }
-        // Need confirmation on this change
-        // updateGridColumns(this.RITraceableResultGridContainer, this.traceableResultService.getListGridColumns(this.vari[0], this.enableTraceFieldsToEdit(), this.domain.riSetup), this.timeout);
+
+        GridHelper.updateGridColumns(this.traceableResultDataGrid, this.traceableResultService.getListGridColumns(this.vari[0], this.enableTraceFieldsToEdit(), this.domain.riSetup));
     }
 
     updateTraceablityDisabled() {

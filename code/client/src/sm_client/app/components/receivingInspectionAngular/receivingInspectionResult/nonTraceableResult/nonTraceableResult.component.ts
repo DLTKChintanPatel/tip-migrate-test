@@ -36,6 +36,7 @@ import { RiAssociatedSubTierSuppliersListing } from '../../receivingInspectionMo
 import { RiLabel } from '../../receivingInspectionModals/riLabel/riLabel.component';
 import { DataSegmentFindFormComponent } from '../../../common/findFormAngular/dataSegmentFindForm/dataSegmentFindForm.component';
 import { TipQaUiComponent } from '../../../tipBasicComponents/tip-qa-ui/tip-qa-ui.component';
+import { getCircularReplacer } from 'src/sm_client/app/utils/tipUtils';
 @Component({
     templateUrl: './nonTraceableResult.html',
     selector: 'non-traceable-result'
@@ -1156,7 +1157,7 @@ export class NonTraceableResult extends RIResultController implements OnInit, On
         console.log('updateRiIdentifciation');
 
         let uiLayout = this.getNonTraceableResultUILayoutView();
-        let uiLayoutString = JSON.stringify(uiLayout);
+        let uiLayoutString = JSON.stringify(uiLayout, getCircularReplacer());
         self.riParametersDomain.nontraceableResultUILayout = uiLayoutString;
         self.riParametersDomain.nontraceableResultUILayoutChanged = true;
         self.riParametersDomain.recordIsEdited = true;

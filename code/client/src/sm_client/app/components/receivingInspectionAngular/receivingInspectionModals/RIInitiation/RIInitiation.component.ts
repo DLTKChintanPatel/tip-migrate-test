@@ -1,7 +1,6 @@
 // LINT_TAG 6963E040D67BE591BF767CFDDF0B87C25D4A8F642ADD94FF684A7335AFFB42E7
 'use strict';
 import { AfterViewInit, Component, ElementRef, EventEmitter, Input, OnDestroy, OnInit, Output, ViewChild } from '@angular/core';
-import angular from 'angular';
 import $log from 'hlog';
 import lodash from 'lodash';
 import { NotificationService } from 'src/sm_client/app/common/notification/notification.svc';
@@ -27,13 +26,12 @@ import { RIInitiationService } from './RIInitiation.service';
 import { RiTransactDTO } from 'src/sm_client/app/common/dataservice/dto/riTransactDTO.model';
 import { RISerialNumber } from '../RISerialNumber/RISerialNumber.component';
 import { RiTraceableElementSelect } from '../riTraceableElementSelect/riTraceableElementSelect.component';
-import { hideModal } from 'src/sm_client/app/utils/htmlComponentUtils';
 
 @Component({
     selector: 'ri-initiation-modal',
     templateUrl: './RIInitiation.html'
 })
-export class RIInitiation extends  ReceivingInspectionCommonController implements OnInit, OnDestroy{
+export class RIInitiation extends  ReceivingInspectionCommonController implements OnInit, OnDestroy, AfterViewInit {
     @Input() lang: any;
     @Output() okfunction= new EventEmitter<any>();
     @Output() RIInitiationClickCancel= new EventEmitter<any>();
@@ -109,8 +107,7 @@ export class RIInitiation extends  ReceivingInspectionCommonController implement
         let self = this;
         this.inspectionTypeList = [ 'F', 'L', 'P', 'E' ];
         this.savedManufacturer = null;
-        // this.setInspectParams();
-        this.initializeUILayout();
+        
         this.subscribeToEventQueueService(this.domain, "RECEIVING_INSPECTION_INITIALIZE_LAYOUT", () => {
             self.getDefaultUIConfig();
             uiLayoutUtils.setEmptyDataSourceIfNullAndDefaultValues(self.criticalView);
@@ -118,6 +115,10 @@ export class RIInitiation extends  ReceivingInspectionCommonController implement
     }
     ngOnDestroy(): void {
         super.onDestroy();
+    }
+
+    ngAfterViewInit(): void {
+        this.initializeUILayout();
     }
 
     clickOK() {
@@ -141,7 +142,7 @@ export class RIInitiation extends  ReceivingInspectionCommonController implement
                     this.reinspectRecord();
                 }
                 this.domain.modifiedRiIdentRec.transactList = res.transactList;
-                this.domain.initiationData = angular.copy(this.inspectionParams);
+                this.domain.initiationData = lodash.cloneDeep(this.inspectionParams);
                 this.domain.initiationRecordsSavedLocally = false;
                 this.okOrCancelClickedInInitiationModal = true;
                 this.saveRiRecord().then(() => {
@@ -200,7 +201,7 @@ export class RIInitiation extends  ReceivingInspectionCommonController implement
                     if (this.domain.riIdentRec.calculatedShelfLifeExpirationDate) {
                         this.domain.riIdentRec.calculatedShelfLifeExpirationDate = dateToFrmtDate(this.domain.riIdentRec.calculatedShelfLifeExpirationDate);
                     }
-                    this.domain.modifiedRiIdentRec = angular.copy(this.domain.riIdentRec);
+                    this.domain.modifiedRiIdentRec = lodash.cloneDeep(this.domain.riIdentRec);
                     this.initializeUILayout(true);
                 }
             });
@@ -223,7 +224,7 @@ export class RIInitiation extends  ReceivingInspectionCommonController implement
                         }
                     }, 100);
                 }
-                this.originalTransactList = angular.copy(this.domain.modifiedRiIdentRec.transactList);
+                this.originalTransactList = lodash.cloneDeep(this.domain.modifiedRiIdentRec.transactList);
             });
         } else {
             this.updateSiteCode();
@@ -242,7 +243,7 @@ export class RIInitiation extends  ReceivingInspectionCommonController implement
                     }
                 }, 100);
             }
-            this.originalTransactList = angular.copy(this.domain.modifiedRiIdentRec.transactList);
+            this.originalTransactList = lodash.cloneDeep(this.domain.modifiedRiIdentRec.transactList);
         }
     }
 
@@ -473,7 +474,7 @@ export class RIInitiation extends  ReceivingInspectionCommonController implement
     }
 
     updateSerialList(data) {
-        this.transactList = angular.copy(data);
+        this.transactList = lodash.cloneDeep(data);
         this.saveRITransactList(true, true).then((res:any) => {
             if (res.yes) {
                 this.reinspectRecord();
@@ -496,7 +497,7 @@ export class RIInitiation extends  ReceivingInspectionCommonController implement
         this.domain.cancelChanges();
         this.okOrCancelClickedInInitiationModal = true;
         if (this.domain.initiationRecordsSavedLocally) {
-            this.domain.modifiedRiIdentRec.transactList = angular.copy(this.originalTransactList);
+            this.domain.modifiedRiIdentRec.transactList = lodash.cloneDeep(this.originalTransactList);
         }
         if (this.RIInitiationClickCancel) {
             this.RIInitiationClickCancel.emit();
@@ -887,7 +888,7 @@ export class RIInitiation extends  ReceivingInspectionCommonController implement
         $("#" + modalId).on("hide.bs.modal", () => {
             if (!this.okOrCancelClickedInInitiationModal) {
                 this.domain.cancelChanges();
-                this.domain.modifiedRiIdentRec.transactList = angular.copy(this.originalTransactList);
+                this.domain.modifiedRiIdentRec.transactList = lodash.cloneDeep(this.originalTransactList);
             }
             $("#" + modalId).off('hide.bs.modal');
         });

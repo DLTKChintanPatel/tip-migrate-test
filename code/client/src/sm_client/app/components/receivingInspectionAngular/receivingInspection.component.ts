@@ -204,8 +204,12 @@ super.onDestroy();
 }
 
 disabledInitiate(){
-   // return this.domain.isScreenReadOnly || this.domain.isIdentificationTabEdited || this.domain.readOnlyRiRecord || this.getInspStatus() != 'W' || this.domain.lockedByOther || this.state == 'app.receivinginspection.receivinginspectionlist';
-    return this.domain.isScreenReadOnly || this.domain.isIdentificationTabEdited || this.domain.readOnlyRiRecord || this.getInspStatus() != 'W' || this.domain.lockedByOther;
+   return this.domain.isScreenReadOnly 
+    || this.domain.isIdentificationTabEdited 
+    || this.domain.readOnlyRiRecord 
+    || this.getInspStatus() != 'W' 
+    || this.domain.lockedByOther 
+    || this.tipSharedService.stateInfoService.getCurrentState() == 'app.receivinginspection.receivinginspectionlist';
 }
 
 activate() {
