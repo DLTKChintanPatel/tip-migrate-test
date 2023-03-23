@@ -14,9 +14,9 @@ export class ItemMasterCommonController extends BaseComponentController {
     receiving: boolean;
     lookUpUIElementById: Map<TipQaUiElementId, TipQaUiElement>;
 
-    constructor(name: string, customerMasterDomain: ItemMasterDomain, tipSharedService: TipSharedService) {
-        super(name, tipSharedService.dataService, tipSharedService.uiRouter, customerMasterDomain, tipSharedService);
-        this.domain = customerMasterDomain;
+    constructor(name: string, itemMasterDomain: ItemMasterDomain, tipSharedService: TipSharedService) {
+        super(name, tipSharedService.dataService, tipSharedService.uiRouter, itemMasterDomain, tipSharedService);
+        this.domain = itemMasterDomain;
         this.setAccess();
     }
 

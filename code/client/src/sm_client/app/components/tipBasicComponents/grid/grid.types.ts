@@ -122,6 +122,7 @@ export type TipGridConfig<TRowData> = {
 	onCellPrepared?: ($event: CellPreparedEvent) => any;
 	onRowValidating?: ($event: RowValidatingEvent) => any;
     onDisposing?:($event: DisposingEvent) => any;
+    onEditorPrepared?: ($event: RowValidatingEvent) => any;
     onEditCanceled?:($event: EditCanceledEvent) => any;
     // Other types
     columnChooser?: ColumnChooser,
