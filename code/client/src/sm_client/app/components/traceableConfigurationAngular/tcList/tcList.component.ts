@@ -24,6 +24,7 @@ import { TipGridDataSource } from '../../tipBasicComponents/grid/gridDataSource.
 import { GridComponent } from '../../tipBasicComponents/grid/grid.component';
 import { GridHelper } from '../../tipBasicComponents/grid/gridHelper.util';
 import ShopFloorExecutionDomain from '../../shopFloorExecution/shopFloorExecution.domain';
+import { QueryBuilderQueryType, QueryParamsType, QuerySourceType } from '../../tipBasicComponents/query-builder/query-builder.types';
 
 @Component({
 	selector: 'tc-list',
@@ -420,7 +421,10 @@ export class TcList extends TraceableConfigurationCommonController  implements O
         this.changeSelectedRow();
     }
 
-    getTcList(params?:any, qsource?:any) {
+    queryData(queryParams: QueryParamsType) {
+        this.getTcList(queryParams.params);
+    }
+    getTcList(params?:QueryBuilderQueryType, qsource?:QuerySourceType) {
         if (qsource == 'QF') {
             this.domain.qfQuery = lodash.cloneDeep(params);
         }

@@ -25,7 +25,12 @@
     </div>
     <div id="" class="white-bk" *ngIf="!domain.externalDomain">
         <div id="QueryParentId" class="white-bk">
-            <tipquery lang='vari[0]' pagescope='vm'></tipquery>
+            <tip-query-builder 
+                [queryBuilderConfig]="queryArg" 
+                [lang]='vari[0]'
+                [quickFindQuery]='domain.qfQuery'
+                (query)="queryData($event)"
+                ></tip-query-builder>
         </div>
         <div style="clear: both;"></div>
     </div>
