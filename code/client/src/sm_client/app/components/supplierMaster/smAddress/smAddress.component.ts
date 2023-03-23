@@ -1141,11 +1141,11 @@ export class SmAddressComponent extends SupplierMasterCommonController implement
     }
 
     /**Set screen in view only mode */
-    setScreenViewOnly() {
+    setScreenViewOnly(): void {
         this.isSmAddressViewOnly = true;
         let combinedArrayOfAllSection = [ this.criticalView, this.adminDrawerView ];
         this.assignViewDataSources(this.criticalView, this.adminDrawerView);
-        super.setScreenViewOnly(combinedArrayOfAllSection);
+        uiLayoutUtils.setScreenViewOnly(combinedArrayOfAllSection);
     }
 
     createAddress() {

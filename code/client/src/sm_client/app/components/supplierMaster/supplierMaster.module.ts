@@ -11,6 +11,7 @@ import { TipDownloadFileModule } from "../tipBasicComponents/tip-download-file/t
 import { TipAuditTrailModule } from "../tipProcessComponents/tip-audit-trail/tip-audit-trail.module";
 import { SmAddressModule } from "./smAddress/smAddress.module";
 import { SmGeneralModule } from "./smGeneral/smGeneral.module";
+import { SmReportSetupModule } from "./smReportSetup/smReportSetup.module";
 import { SmStatusUpdateModule } from "./smStatusUpdate/smStatusUpdate.module";
 import { SupplierMasterComponent } from "./supplierMaster.component";
 import { supplierMasterState } from "./supplierMaster.state";
@@ -31,6 +32,7 @@ import { SupplierQueryModule } from "./supplierQuery/supplierQuery.module";
         SmGeneralModule,
         SmStatusUpdateModule,
         SmAddressModule,
+        SmReportSetupModule,
         UIRouterModule.forChild({
             states: [
               supplierMasterState

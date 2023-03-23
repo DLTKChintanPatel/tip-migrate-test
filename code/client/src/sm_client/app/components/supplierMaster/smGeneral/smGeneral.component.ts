@@ -760,7 +760,7 @@ export class SmGeneralComponent extends SupplierMasterCommonController implement
     setScreenViewOnly() {
         this.isSmGeneralViewOnly = true;
         let combinedArrayOfAllSection = [ this.criticalView, this.quantityView, this.standardView, this.adminDrawerView ];
-        super.setScreenViewOnly(combinedArrayOfAllSection);
+        uiLayoutUtils.setScreenViewOnly(combinedArrayOfAllSection);
     }
 
         /**Validate required fields */

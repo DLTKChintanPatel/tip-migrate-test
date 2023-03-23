@@ -450,7 +450,7 @@ export class RskIdentificationComponent extends RiskManagementCommonController i
 
     /* Set all fields of the scrren in view only mode */
     setScreenViewOnly(): void {
-        super.setScreenViewOnly(this.getCombinedArrayOfAllSection());
+        uiLayoutUtils.setScreenViewOnly(this.getCombinedArrayOfAllSection());
     }
 
     initializeRskIdentificationFields(): void {

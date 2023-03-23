@@ -2542,6 +2542,10 @@ import { SiteDetailsRequestDTO } from './dto/siteDetailsRequestDTO.model';
 import { SiteDetailsResultDTO } from './dto/siteDetailsResultDTO.model';
 import { SiteDetailsListResultDTO } from './dto/siteDetailsListResultDTO.model';
 import { SubtierSupplierDeleteDTO } from './dto/subtierSupplierDeleteDTO.model';
+import { VendorReportSetupResponseDTO } from './dto/vendorReportSetupResponseDTO.model';
+import { VendorReportSetupRequestDTO } from './dto/vendorReportSetupRequestDTO.model';
+import { VendorReportSetupSaveRequestDTO } from './dto/vendorReportSetupSaveRequestDTO.model';
+import { VendorReportSetupSaveResponseDTO } from './dto/vendorReportSetupSaveResponseDTO.model';
 
 
 const HTTP = new WeakMap();
@@ -11000,5 +11004,14 @@ export class AngularDataService {
     getSiteDetailsList(params: BaseSupplierRequestDTO) {
         return this.doPut<SiteDetailsListResultDTO>('sm/getSiteDetailsList', params);
     }
+
+    getReportSetupRecord(params: VendorReportSetupRequestDTO) {
+        return this.doPut<VendorReportSetupResponseDTO>('sm/getReportSetupRecord', params);
+    }
+
+    saveReportSetupRecord(params: VendorReportSetupSaveRequestDTO) {
+        return this.doPut<VendorReportSetupSaveResponseDTO>('sm/saveReportSetupRecord', params);
+    }
+
 }
 
