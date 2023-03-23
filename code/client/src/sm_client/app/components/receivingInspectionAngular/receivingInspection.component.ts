@@ -835,9 +835,9 @@ clearPreviewCriteriaFields() {
     this.previewCriteriaFields = {};
 }
 
-previewCriteria() {
+handlePreviewCriteria() {
     if (this.previewCriteriaFields.partNumber) {
-        this.dataService.addMRUEntry('partNumberMRU', this.previewCriteriaFields.partNumber);
+        this.tipSharedService.angularDataService.addMRUEntry('partNumberMRU', this.previewCriteriaFields.partNumber);
     }
 
     let params = lodash.cloneDeep(this.previewCriteriaFields);
@@ -860,7 +860,7 @@ previewCriteria() {
                 this.domain.previewCriteria = true;
                 this.domain.originalCriteriaGridData = data.riCriteriaRecords;
                 this.domain.RICriteriaListData = lodash.cloneDeep(data.riCriteriaRecords);
-                if (this.tipSharedService.stateInfoService.stateInfo.currentState == "app.receivinginspection.receivinginspectioncriteria") {
+                if (this.tipSharedService.stateInfoService.getCurrentState() == "app.receivinginspection.receivinginspectioncriteria") {
                     this.domain.dispatchEvent('RELOAD_PREVIEW_CRITERIA_TAB');
                 } else {
                     this.tipShardService.uiRouter.stateService.go('app.receivinginspection.receivinginspectioncriteria');
@@ -1272,7 +1272,7 @@ getPurchasingDetailGridConfig() {
     gridConfig.columns = this.receivingInspectionService.getPurchasingDetailsColumns(this.vari[0]);
     gridConfig.columnAutoWidth = true;
     gridConfig.onContentReady = (e) => {
-        let dataGrid = this.purchasingDetailsGridComponent.getGridInstance();
+        let dataGrid = e.component.instance();
         let keys = dataGrid.getSelectedRowKeys();
         if (keys.length == 0) {
             e.component.selectRowsByIndexes([0]);
