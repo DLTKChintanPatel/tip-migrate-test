@@ -132,6 +132,8 @@ export  class ReceivingInspectionCriteriaService {
         if (!isNullOrUndefined(inspectionData.defectCodes)) {
             let defectCodeData = inspectionData.defectCodes.filter(item => item.defectCode == defectCode);
             return defectCodeData[0] ? (defectCodeData[0].defectCode + " - " + defectCodeData[0].defLongDesc) : '';
+        } else {
+            return "";
         }
     }
 
