@@ -5,6 +5,7 @@ import { Injectable } from '@angular/core';
 import { Observable } from 'rxjs';
 import { map, mapTo } from 'rxjs/operators';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
+import { LoggedInUsersRequestDTO } from 'src/sm_client/app/common/dataservice/dto/loggedInUsersRequestDTO.model';
 import { LoggedInUsersResponseDTO } from 'src/sm_client/app/common/dataservice/dto/loggedInUsersResponseDTO.model';
 import { TipGridColumn } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
 
@@ -21,18 +22,20 @@ export class LoggedInUsersListService {
     constructor(angularDataService: AngularDataService) {
         this.angularDataService = angularDataService;
     }
-    getLoggedInUsersList(params): Observable<LoggedInUsersResponseDTO> {
+    
+    getLoggedInUsersList(params: LoggedInUsersRequestDTO): Observable<LoggedInUsersResponseDTO> {
         return this.angularDataService.getLoggedInUsersList(params).pipe(
             map(response => response.body)
         );
     }
+
     getModuleLicenseUsageData(): Observable<LoggedInUsersResponseDTO> {
         return this.angularDataService.getModuleLicenseUsageData().pipe(
             map(response => response.body)
         );
     }
 
-    getLoggedInUsersColumns(lang: Map<string, string>) {
+    getLoggedInUsersColumns(lang: Map<string, string>): Array<TipGridColumn>  {
         let columns:  Array<TipGridColumn> = [
             {
                 "alignment": "center",

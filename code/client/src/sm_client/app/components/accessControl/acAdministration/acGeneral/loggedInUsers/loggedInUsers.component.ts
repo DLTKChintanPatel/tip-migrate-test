@@ -1,10 +1,7 @@
 // LINT_TAG 3B0AB3091FC899C66E76BC1A9D8B72FA658D950FD03B55FC564F4371074FD864
 'use strict';
 
-import { Component, Inject, OnDestroy, OnInit, ViewChild } from "@angular/core";
-import { UIRouter } from "@uirouter/core";
-import DataService from "src/sm_client/app/common/dataservice/dataService";
-import BaseComponentController from "src/sm_client/app/components/baseComponent.controller";
+import { Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
 import { GenericCodeMaintenanceHeaderButtonRowComponent } from "src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceHeaderButtonRow/genericCodeMaintenanceHeaderButtonRow.component";
 import MessageDialogBoxService from "src/sm_client/app/components/messageDialogBox/messageDialogBox.service";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
@@ -46,9 +43,7 @@ export class LoggedInUsersComponent extends LoggedInUsersCommonController implem
         super.onDestroy();
     }
 
-    
     refresh(): void  {
-        //this.rootScope.$broadcast('LOGGED_IN_USERS_REFRESH');
         this.domain.dispatchEvent('LOGGED_IN_USERS_REFRESH');
     }
     

@@ -17,16 +17,14 @@ import { loggedInUsersChartState } from "./loggedInUsersChart.state";
         GenericCodeMaintenanceFormViewModule,
         DxRadioGroupModule,
         DxTemplateModule,
-        DxChartModule,
-        
+        DxChartModule,     
         UIRouterModule.forChild({
           states:[
             loggedInUsersChartState
           ]
         })
       ],
-      declarations: [LoggedInUsersChartComponent]
-    
+      declarations: [LoggedInUsersChartComponent]  
 })
 
 class LoggedInUsersChartModule { }

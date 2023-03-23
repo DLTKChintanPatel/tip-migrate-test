@@ -91,15 +91,15 @@ export class LoggedInUsersDomain extends EventQueueService<LoggedInUsersDomainEv
         this.currentSelectedRecord = null;
     }
 
-    getOriginalGridData() {
+    getOriginalGridData(): LoggedInUsersList[] {
         return this.originalGridData;
     }
 
-    getCurrentGridResults() {
+    getCurrentGridResults(): LoggedInUsersList[] {
         return this.currentGridResults;
     }
 
-    getCurrentSelectedRecord() {
+    getCurrentSelectedRecord(): LoggedInUsersList {
         return this.currentSelectedRecord;
     }
 
@@ -107,7 +107,7 @@ export class LoggedInUsersDomain extends EventQueueService<LoggedInUsersDomainEv
         return this.currentRecordIndex;
     }
 
-    getGridSetting() {
+    getGridSetting(): any {
         return this.gridSettings;
     }
 
@@ -130,8 +130,6 @@ export class LoggedInUsersDomain extends EventQueueService<LoggedInUsersDomainEv
     setGridSetting(gridSetting): void {
         this.gridSettings = gridSetting;
     }
-
-    
 
     getMenuAccessKey(): string {
         return this.menuAccessKey;
@@ -184,7 +182,7 @@ export class LoggedInUsersDomain extends EventQueueService<LoggedInUsersDomainEv
         return this.newRecord;
     }
 
-    clearQueryData(){
+    clearQueryData(): void {
         this.queryData = {
             active: true,
             usingChildren: false

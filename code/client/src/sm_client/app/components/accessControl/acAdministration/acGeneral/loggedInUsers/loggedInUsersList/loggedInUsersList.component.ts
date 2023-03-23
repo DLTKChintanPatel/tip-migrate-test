@@ -2,15 +2,13 @@
 'use strict';
 
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
-import { UIRouter } from "@uirouter/core";
-import DataService from "src/sm_client/app/common/dataservice/dataService";
-import { TempEmptyModel } from "src/sm_client/app/common/dataservice/domain/tempEmptyModel.model";
-import BaseComponentController from "src/sm_client/app/components/baseComponent.controller";
+import lodash from "lodash";
+import { LoggedInUsersList } from "src/sm_client/app/common/dataservice/domain/loggedInUsersList.model";
+import { LoggedInUsersRequestDTO } from "src/sm_client/app/common/dataservice/dto/loggedInUsersRequestDTO.model";
 import { CodeMaintenanceGridInfo } from "src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.types";
 import { GenericCodeMaintenanceUtils } from "src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.utils";
 import { GenericCodeMaintenanceListComponent } from "src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceList/genericCodeMaintenanceList.component";
 import { GRID_CONTAINERS_GENERIC_NAMES } from "src/sm_client/app/components/common/enums-angular";
-import MessageDialogBoxService from "src/sm_client/app/components/messageDialogBox/messageDialogBox.service";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import { LoggedInUsersDomain, LoggedInUsersDomainEventTypes } from "../loggedInUsers.domain";
 import { LoggedInUsersCommonController } from "../loggedInUsersCommon.controller";
@@ -27,7 +25,6 @@ export class LoggedInUsersListComponent extends LoggedInUsersCommonController im
     loggedInUsersListService: LoggedInUsersListService;
     domain: LoggedInUsersDomain;
     vari: any[];
-    messageDialogBoxService: MessageDialogBoxService;
 
     currentAvg:number;
     currentPeak:number;
@@ -38,30 +35,26 @@ export class LoggedInUsersListComponent extends LoggedInUsersCommonController im
     totalUserCount: number;
     firstLoad : boolean;
 
-    gridInfo: CodeMaintenanceGridInfo<TempEmptyModel> = {};
+    gridInfo: CodeMaintenanceGridInfo<LoggedInUsersList> = {};
     @ViewChild(GenericCodeMaintenanceListComponent) codeMaintenanceListComponent: GenericCodeMaintenanceListComponent;
 
     constructor(loggedInUsersListService: LoggedInUsersListService,
         loggedInUsersDomain: LoggedInUsersDomain,
-        tipSharedService: TipSharedService
-        ) {
+        tipSharedService: TipSharedService) {
 
         super("loggedInUsersList",  loggedInUsersDomain, tipSharedService);
         
         this.loggedInUsersListService = loggedInUsersListService;
-        this.gridInfo.gridContainer = GRID_CONTAINERS_GENERIC_NAMES.LOGGED_IN_USERS_GRID_CONTAINER; 
-        this.gridInfo.gridGenericName = GRID_CONTAINERS_GENERIC_NAMES.LOGGED_IN_USERS_GRID_GENERIC_NAME; 
-        
         this.domain = loggedInUsersDomain;
-        this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
-        
         this.vari = this.tipSharedService.dataService.languageObject;
-        this.loadModuleLicenseUsageData();
-        this.loadData();
     }
 
     ngOnInit(): void {
         super.onInit();
+        this.gridInfo.gridContainer = GRID_CONTAINERS_GENERIC_NAMES.LOGGED_IN_USERS_GRID_CONTAINER; 
+        this.gridInfo.gridGenericName = GRID_CONTAINERS_GENERIC_NAMES.LOGGED_IN_USERS_GRID_GENERIC_NAME; 
+        this.loadModuleLicenseUsageData();
+        this.loadData();
         this.subscribeToEventQueueService(this.domain, "LOGGED_IN_USERS_REFRESH", () => {
             this.refreshLoggedInUsersList();
         });
@@ -72,16 +65,14 @@ export class LoggedInUsersListComponent extends LoggedInUsersCommonController im
     }
 
     ngAfterViewInit(): void {
-        this.gridInfo = GenericCodeMaintenanceUtils.prepareDefaultCodeMaintenanceGrid<TempEmptyModel, LoggedInUsersDomainEventTypes>(this.gridInfo, this.dataService, this.domain,
+        this.gridInfo = GenericCodeMaintenanceUtils.prepareDefaultCodeMaintenanceGrid<LoggedInUsersList, LoggedInUsersDomainEventTypes>(this.gridInfo, this.dataService, this.domain,
             this.codeMaintenanceListComponent.changeSelectedRow.bind(this.codeMaintenanceListComponent), 
             this.loggedInUsersListService.getLoggedInUsersColumns(this.vari[0]), 
             this.codeMaintenanceListComponent.navToTab.bind(this.codeMaintenanceListComponent));
     }
 
-    
-    
-    loadData():void {
-        let params = {
+    loadData(): void {
+        let params : LoggedInUsersRequestDTO = {
             "loginId": this.userData.loginId,
             "businessUnit": this.userData.businessUnit,
             "showAllBu": this.domain.showAllBu,
@@ -89,12 +80,14 @@ export class LoggedInUsersListComponent extends LoggedInUsersCommonController im
         this.loggedInUsersListService.getLoggedInUsersList(params).subscribe(data => {
             if (data.message) {
                 this.warningMessage = data.message;
-                this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                this.showWarningMessage(this.warningMessage);
             } else {
                 if (data.loggedInUsersList) {
                     this.domain.originalGridData = data.loggedInUsersList;
+                    this.domain.currentGridResults = lodash.cloneDeep(data.loggedInUsersList);
                 } else {
                     this.domain.originalGridData = [];
+                    this.domain.currentGridResults = [];
                 }
                 this.totalUserCount = this.domain.originalGridData.length;
                 this.firstLoad = true;
@@ -107,13 +100,11 @@ export class LoggedInUsersListComponent extends LoggedInUsersCommonController im
         this.loadModuleLicenseUsageData();
     }
 
-    
-   
     loadModuleLicenseUsageData(): void {
         this.loggedInUsersListService.getModuleLicenseUsageData().subscribe(data => {
             if (data["message"]) {
                 this.warningMessage = data["message"];
-                this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                this.showWarningMessage(this.warningMessage);
             } else {
                 this.currentAvg = data["currentAvg"];
                 this.currentPeak = data["currentPeak"];
@@ -124,8 +115,6 @@ export class LoggedInUsersListComponent extends LoggedInUsersCommonController im
             }
         });
     }
-    
-
 
 }
 

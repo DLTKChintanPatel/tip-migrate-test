@@ -5,6 +5,7 @@ import { Observable } from 'rxjs';
 import { map } from 'rxjs/operators';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { LoggedInUsersHistResponseDTO } from 'src/sm_client/app/common/dataservice/dto/loggedInUsersHistResponseDTO.model';
+import { LoggedInUsersRequestDTO } from 'src/sm_client/app/common/dataservice/dto/loggedInUsersRequestDTO.model';
 
 
 @Injectable({
@@ -19,11 +20,9 @@ export class LoggedInUsersChartService {
         this.angularDataService = angularDataService;
     }
 
-    getLoggedInUsersHist(params): Observable<LoggedInUsersHistResponseDTO> {
+    getLoggedInUsersHist(params: LoggedInUsersRequestDTO): Observable<LoggedInUsersHistResponseDTO> { // todo: params type 
         return this.angularDataService.getLoggedInUsersHist(params).pipe(
             map(response => response.body)
         );
     }
-
-    
 }
