@@ -3,6 +3,7 @@ import { NgModule } from "@angular/core";
 import { FormsModule } from "@angular/forms";
 import { UIRouterModule } from "@uirouter/angular";
 import { DxCheckBoxModule } from "devextreme-angular";
+import { TipAttributeDirectivesModule } from "src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module";
 import { ManufacturerFindFormModule } from "../../../common/findFormAngular/manufacturerFindForm/manufacturerFindForm.module";
 import { PartNumberFindFormModule } from "../../../common/findFormAngular/partNumberFindForm/partNumberFindForm.module";
 import { SupplierFindFormModule } from "../../../common/findFormAngular/supplierFindForm/supplierFindForm.module";
@@ -17,6 +18,7 @@ import { riFaiQueryState } from "./riFaiQuery.state";
       SupplierFindFormModule,
       ManufacturerFindFormModule,
       DxCheckBoxModule,
+      TipAttributeDirectivesModule,
       UIRouterModule.forChild({
           states: [
             riFaiQueryState

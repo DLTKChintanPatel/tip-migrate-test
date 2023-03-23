@@ -190,14 +190,11 @@ export class RiFai extends RiFaiCommonController implements OnInit, OnDestroy {
         // confirm delete
         this.faiWarningMessage = this.vari[0].DELETE_RECORD_CONFIRM;
         this.showYesNoWarningMessage(this.faiWarningMessage, this.deleteRecord.bind(this));
-
-        //?? should maybe just call delete from here.
     }
 
     deleteRecord(): void {
         $log.info( "deleteRecord" );
         TipAttachmentBarComponent.cancelAttachmentBars(this.domain.allAttachmentBarComponents).then(() => {
-            var self = this;
             this.domain.selectedRow.dateCompleted = dateToFrmtDate( this.domain.selectedRow.dateCompleted );
             this.domain.selectedRow.dateModified = dateToFrmtDate( this.domain.selectedRow.dateModified );
             this.domain.selectedRow.firstDate = dateToFrmtDate( this.domain.selectedRow.firstDate );

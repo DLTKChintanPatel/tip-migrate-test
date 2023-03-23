@@ -481,6 +481,10 @@ export class RiFaiInspect extends RiFaiCommonController implements OnInit, OnDes
                 }
             }
             break;
+            case "unloadHandler":
+            case "tip:logout":
+                super.cleanup(eventType);
+                break;
         }
         return true;
     }
