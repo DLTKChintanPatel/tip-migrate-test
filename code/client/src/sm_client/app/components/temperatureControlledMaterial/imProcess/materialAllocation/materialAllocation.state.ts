@@ -4,12 +4,12 @@ import angular from 'angular';
 import 'angular-ui-router';
 import 'angular-sanitize';
 import materialAllocationComponent from './materialAllocation.component';
-import MaterialAllocationService from './materialAllocation.svc';
+import MaterialAllocationService from './materialAllocation.service';
 import MaterialAllocationDomain from './materialAllocation.domain';
-import messageDialogboxService from '../../../../components/messageDialogBox/messageDialogBox';
+import messageDialogboxService from '../../../messageDialogBox/messageDialogBox';
 import workOrderFindFormModule from '../../../common/workOrderFindForm/workOrderFindForm';
 import inventoryItemNumberFindForm from '../../../common/inventoryItemNumberFindForm/inventoryItemNumberFindForm';
-import materialExpirationWarningMessagesModule from './../../../common/materialExpirationWarningMessages/materialExpirationWarningMessages';
+import materialExpirationWarningMessagesModule from '../../../common/materialExpirationWarningMessages/materialExpirationWarningMessages';
 
 let materialAllocation = angular.module('materialAllocation', [
     'ui.router', 'dx', 'ngSanitize',
