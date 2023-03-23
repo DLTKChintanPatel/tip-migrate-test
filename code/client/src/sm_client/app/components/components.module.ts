@@ -135,7 +135,7 @@ import { DefaultCalibrationModule } from "./codeMaintenance/defaultCalibration/d
 import { DmHeaderPageModule } from "./codeMaintenance/dmHeaderPage/dmHeaderPage.module";
 import { ProgramToNcrApprovalRelationModule } from "./nonconformance/ncAdministration/ncGeneral/programToNcrApprovalRelation/programToNcrApprovalRelation.module";
 import { ProjectToNcrApprovalRelationModule } from "./nonconformance/ncAdministration/ncGeneral/projectToNcrApprovalRelation/projectToNcrApprovalRelation.module";
-import { TraceableElementTransactionsModule } from "./serializedTestInspection/snGeneral/angular/traceableElementTransactions/traceableElementTransactions.module";
+import { TraceableElementTransactionsModule } from "./serializedTestInspection/snGeneral/traceableElementTransactions/traceableElementTransactions.module";
 
 @NgModule({
   imports: [
