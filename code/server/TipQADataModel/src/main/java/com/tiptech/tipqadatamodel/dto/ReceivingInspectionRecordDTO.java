@@ -68,6 +68,8 @@ public class ReceivingInspectionRecordDTO {
     private String partRevision;
     private BigDecimal qtyOpen;
     private String inspRequired;
+    @JsonSerialize(using=UTCDateSerializer.class)
+    @JsonDeserialize(using=UTCDateDeserializer.class)
     private Date dateRec;
     private Long timeSpent;
     private String commRefNum;
@@ -105,9 +107,13 @@ public class ReceivingInspectionRecordDTO {
     private Long qualLotsReq;
     private Long srcsn;
     private String useAsFirstRcpt;
+    @JsonSerialize(using=UTCDateSerializer.class)
+    @JsonDeserialize(using=UTCDateDeserializer.class)
     private Date firstDate;
     private String forceFOnNextR;
     private List<CustomDataDTO> additionalFields;
+    @JsonSerialize(using=UTCDateSerializer.class)
+    @JsonDeserialize(using=UTCDateDeserializer.class)
     private Date shelfLifeExpire;
     private String businessUnit;
     private String srCategory;
