@@ -209,10 +209,10 @@ export class RIInitiation extends  ReceivingInspectionCommonController implement
         if (promise) {
             promise.then( () => {
                 this.updateSiteCode();
+                this.setInspectParams();
                 this.getDefaultUIConfig();
                 this.initUISortingOptions();
                 uiLayoutUtils.setEmptyDataSourceIfNullAndDefaultValues(this.criticalView);
-                this.setInspectParams();
                 if (immediate) {
                     this.defaultInspectionTypeSet = true;
                     this.setDefaultInspectionType();
@@ -228,10 +228,10 @@ export class RIInitiation extends  ReceivingInspectionCommonController implement
             });
         } else {
             this.updateSiteCode();
+            this.setInspectParams();
             this.getDefaultUIConfig();
             this.initUISortingOptions();
             uiLayoutUtils.setEmptyDataSourceIfNullAndDefaultValues(this.criticalView);
-            this.setInspectParams();
             if (immediate) {
                 this.defaultInspectionTypeSet = true;
                 this.setDefaultInspectionType();
@@ -441,7 +441,6 @@ export class RIInitiation extends  ReceivingInspectionCommonController implement
                 "iitype":        this.domain.currentSelectedRI.iitype ? this.domain.currentSelectedRI.iitype : (this.domain.riSetup.inspTypeDflt ? this.domain.riSetup.inspTypeDflt : 'L'),
                 "reinspect":     this.domain.currentSelectedRI.reinspect == 'T' ? true : false,
                 "faiIncomplete": 'F',
-                "inspectionTypeList": this.inspectionTypeList,
             };
             this.savedManufacturer = this.domain.currentSelectedRI.manufacturer;
             this.oldIitype = this.inspectionParams.iitype;
@@ -632,7 +631,7 @@ export class RIInitiation extends  ReceivingInspectionCommonController implement
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
                 "isValidationIconVisible": false,
-                "dropdownselection":       "inspectionTypeList",
+                "dropdownselection":       this.inspectionTypeList,
             },
             {
                 "id":                      "reinspectInitiation",
