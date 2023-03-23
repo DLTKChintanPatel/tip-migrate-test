@@ -19,15 +19,15 @@ import { TipDateFieldModule } from "src/sm_client/app/components/tipBasicCompone
     TipAttributeDirectivesModule,
     GenericCodeMaintenanceQueryModule,
     GenericCodeMaintenanceQueryButtonRowModule,
+    PartGroupFindFormModule,
+    OperationFindFormModule,
+    PartNumberFindFormModule,
+    TipDateFieldModule,
     UIRouterModule.forChild({
       states: [
         viewDpmResultsQueryState
       ]
-    }),
-    PartGroupFindFormModule,
-    OperationFindFormModule,
-    PartNumberFindFormModule,
-    TipDateFieldModule
+    })
   ],
   declarations: [ViewDpmResultsQuery]
 })

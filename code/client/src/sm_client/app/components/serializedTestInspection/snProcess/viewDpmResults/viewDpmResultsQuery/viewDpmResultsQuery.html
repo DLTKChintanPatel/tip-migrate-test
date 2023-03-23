@@ -1,9 +1,5 @@
 <!-- --ignore-html-conversion -->
 <tip-code-maintenance-query [domain]="domain">
-
-    <!-- <tip-code-maintenance-query-button-row queryButtonRow [lang]="vari[0]" [domain]="domain" [showActiveCheckBox]="false" (onQuery)="queryData()">
-    </tip-code-maintenance-query-button-row> -->
-
     <div queryFields class="row">
         <div class="row">   
             <div class="col-md-offset-9 col-md-3 col-sm-12">
@@ -113,11 +109,6 @@
                 <div class="col-md-offset-2 col-md-3 col-sm-6">
                     <fieldset class="scheduler-border">
                         <legend class="scheduler-border" attr.title="{{vari[0].APPLIES_TO_MODULE_OR_SCREEN}}">{{vari[0].APPLIES_TO_MODULE_OR_SCREEN}}</legend>
-                        <!-- <div class="row margin-btn-rows">
-                            <div class="col-md-12">
-                                <input type="checkbox" [(ngModel)]="domain.queryData.appliesToAll" > <label>{{vari[0].ALL}} </label> 
-                            </div>
-                        </div> -->
                         <div class="row margin-btn-rows">
                             <div class="col-md-12">
                                 <input type="checkbox" [(ngModel)]="domain.queryData.appliesToIp" (focus)="helpModalListener(vari[0].IP_MODULE, 'Applies_to', '7f7da27e4f25c5174ec84caf803784d50f93576861f34d28799b159321bd7be4:9')"><label attr.title="{{vari[0].INPROCESS_INSPECTION}}" >{{vari[0].IP_MODULE}} </label> 
@@ -133,9 +124,7 @@
             </div>
         </div>
     </div>
-    
 </tip-code-maintenance-query>
-
 
 <tip-part-number-find-form
     [lang]="vari[0]" *ngIf="partNumberFindForm.componentLoaded" (onOkClicked)="partNumberFindFormGridClickOK($event)"

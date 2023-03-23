@@ -1,7 +1,6 @@
 import { CommonModule } from "@angular/common";
 import { NgModule } from "@angular/core";
 import { UIRouterModule } from "@uirouter/angular";
-
 import { ViewDpmResultsQueryModule } from './viewDpmResultsQuery/viewDpmResultsQuery.module';
 import { ViewDpmResultsListModule } from './viewDpmResultsList/viewDpmResultsList.module';
 import { ViewDpmResultsFormViewModule } from './viewDpmResultsFormView/viewDpmResultsFormView.module';
@@ -14,18 +13,18 @@ import { ViewDpmResultsIpRecordModule } from "./viewDpmResultsIpRecord/viewDpmRe
 @NgModule({
   imports: [
     CommonModule,
-    UIRouterModule.forChild({
-      states: [
-        viewDpmResultsState
-      ]
-    }),
     ViewDpmResultsQueryModule,
     ViewDpmResultsListModule,
     ViewDpmResultsFormViewModule,
     GenericCodeMaintenanceModule,
     GenericCodeMaintenanceHeaderButtonRowModule,
     GenericCodeMaintenanceTabsModule,
-    ViewDpmResultsIpRecordModule
+    ViewDpmResultsIpRecordModule,
+    UIRouterModule.forChild({
+      states: [
+        viewDpmResultsState
+      ]
+    }),
   ],
   declarations: [ ViewDpmResults ],
   entryComponents: []

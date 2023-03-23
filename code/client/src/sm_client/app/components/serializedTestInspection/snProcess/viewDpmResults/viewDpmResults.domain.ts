@@ -33,7 +33,6 @@ export class ViewDpmResultsDomain extends EventQueueService<ViewDpmResultsDomain
 
     constructor () {
         super();
-        // Country code is bu Independent, if your module is not bu independent set false here;
         this.buIndependent = true;
         this.menuAccessKey = 'SNfrmViewDPMResults5';
         this.tabInfoList = GenericCodeMaintenanceUtils.getDefaultTabInfoList("app.viewdpmresults");

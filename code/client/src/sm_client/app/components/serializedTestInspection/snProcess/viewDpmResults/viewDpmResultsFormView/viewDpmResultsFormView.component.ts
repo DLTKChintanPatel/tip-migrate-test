@@ -77,7 +77,6 @@ export class ViewDpmResultsFormView extends BaseComponentController implements O
     }
 
     validationCheck(): boolean {
-        // Add your validations here
         return false;
     }
 
@@ -85,26 +84,8 @@ export class ViewDpmResultsFormView extends BaseComponentController implements O
         if (this.validationCheck()) {
             return;
         }
-        // Add your save data logic here
-
-        // use following methods to update/push data in grid and change record after saving
-        // record is the record which has been just saved
-        // this.codeMaintenanceFormViewComponent.updateRecordInGrid(record, this.filterBy.bind(this));
-        // this.codeMaintenanceFormViewComponent.changeRecordTo(record);
         this.domain.clearFlags();
     }
-
-
-    /**
-    * The method that is used to filter the record which has been just saved from the grid lists.
-    * @param  record  the record which has been just saved
-    * @param  item  each item in gridList
-    * example for country code commented.
-    */
-    // filterBy(record, item): boolean {
-    //     // return item.countryCode == record.countryCode;
-    // }
-
 
     cleanup(eventType?: CleanUpEvents, transitionInfo?: StateTransitionInfo): boolean  {
         $log.info("cleanup eventType =" + eventType);
