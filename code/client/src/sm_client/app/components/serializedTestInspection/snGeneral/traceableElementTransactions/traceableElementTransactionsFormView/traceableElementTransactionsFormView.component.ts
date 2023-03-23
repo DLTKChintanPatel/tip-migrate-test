@@ -16,7 +16,6 @@ import lodash from 'lodash';
 import { dateToFrmtDateDetailed, frmtDateToDate } from 'src/sm_client/app/utils/dateUtils';
 import { MessageDialogBoxAngularService } from 'src/sm_client/app/components/messageDialogBoxAngular/messageDialogBoxAngular.service';
 import { SnSpecInstructionsResponseDTO } from 'src/sm_client/app/common/dataservice/dto/snSpecInstructionsResponseDTO.model';
-import { CustomElementDTO } from 'src/sm_client/app/common/dataservice/dto/customElementDTO.model';
 import { GUiCustomRecords } from 'src/sm_client/app/common/dataservice/domain/gUiCustomRecords.model';
 import { GetTraceStatusInternCustSnRelHistRequestDTO } from 'src/sm_client/app/common/dataservice/dto/getTraceStatusInternCustSnRelHistRequestDTO.model';
 import { hideModal, showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
@@ -24,7 +23,6 @@ import { TipGridConfig } from 'src/sm_client/app/components/tipBasicComponents/g
 import { GridComponent } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
 import { GridHelper } from 'src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util';
 import { NonconformanceFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/nonconformanceFindForm/nonconformanceFindForm.component';
-import nonconformanceFindForm from 'src/sm_client/app/components/common/nonconformanceFindForm/nonconformanceFindForm';
 import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
 import { AssetNumberFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/assetNumberFindForm/assetNumberFindForm.component';
 import { DefectCodeFindFormComponent, DefectCodeFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/defectCodeFindForm/defectCodeFindForm.component';
@@ -236,8 +234,9 @@ export class TraceableElementTransactionsFormView extends BaseComponentControlle
     ngAfterViewInit(): void {
         let self = this;
         this.historyListGridHelper = new GridHelper(this.dataService, this.historyListGridContainer, this.historyListGenericName, this.historyListDataGrid.getGridInstance());
-
-        this.sfeTimeLapseInfoGridHelper = new GridHelper(this.dataService, this.sfeTimeLapseInfoGridContainer, this.sfeTimeLapseInfoGridGenericName, this.sfeTimeLapseInfoDataGrid.getGridInstance());
+        if(this.sfeTimeLapseInfoDataGrid) {
+            this.sfeTimeLapseInfoGridHelper = new GridHelper(this.dataService, this.sfeTimeLapseInfoGridContainer, this.sfeTimeLapseInfoGridGenericName, this.sfeTimeLapseInfoDataGrid.getGridInstance());
+        }
 
         this.setEditorConfigSnComm();
         this.setEditorConfigCommHist();
@@ -832,7 +831,7 @@ export class TraceableElementTransactionsFormView extends BaseComponentControlle
 
     openDefectCodeFindFormModal() {
         this.defectCodeFindFormComponent.loadComponent().then(component => {
-            component.showFindForm();
+            component.showFindForm(false, {moduleType: "SN"});
         });
     }
 
@@ -881,11 +880,11 @@ export class TraceableElementTransactionsFormView extends BaseComponentControlle
     }
 
     setEditorConfigSnComm(){
-        let self = this;
         let editorConfig = getDefaultHtmlEditorConfig();
         editorConfig.height = 250;
         // editorConfig.readOnly = 'zoomElement.isReadOnly';
         editorConfig.onContentReady = (e) => {
+            let self = this;
             let instance = e.component;
             let quillInstane = instance.getQuillInstance();
             quillInstane.on('text-change', (delta, oldDelta, source) => {
@@ -1086,15 +1085,15 @@ export class TraceableElementTransactionsFormView extends BaseComponentControlle
                         "screenName":         "specificInstructions",
                         "businessUnit":       this.userData.businessUnit
                     };
-                    this.dataService.getGUiAssetSpecData(getAssetSpecParam).then(data => {
-                        if (data.data.message) {
-                            let message = this.vari[0][data.data.message] ? this.vari[0][data.data.message] : data.data.message;
+                    this.traceableElementTransactionsFormViewService.getGUiAssetSpecData(getAssetSpecParam).subscribe(data => {
+                        if (data.message) {
+                            let message = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
                             this.messageDialogBoxAngularService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK);
                         } else {
                             this.groupNoToAssetVal = [];
                             this.groupToRequiredAssetValMap = {};
-                            if (data.data.assetSpecData && data.data.assetSpecData.length > 0) {
-                                this.domain.recordAssetGroupsGridData = data.data.assetSpecData;
+                            if (data.assetSpecData && data.assetSpecData.length > 0) {
+                                this.domain.recordAssetGroupsGridData = data.assetSpecData;
                             } else {
                                 this.domain.recordAssetGroupsGridData = element.recordAssetGroupsGrid ? element.recordAssetGroupsGrid : [];
                             }
@@ -1207,7 +1206,7 @@ export class TraceableElementTransactionsFormView extends BaseComponentControlle
     getAttachmentSettings() { //TODO
         let attachmentSetting = {
             "isViewOnly":          true,
-            "moduleType":          "G",
+            "moduleType":          "SN",
             "canInsertAttachment": false,
             "maxAttachmentSize":   0,
             "allowProprietary":    false,
@@ -1543,9 +1542,9 @@ export class TraceableElementTransactionsFormView extends BaseComponentControlle
                 "partNumber":   partNumber,
                 "businessUnit": this.userData.businessUnit
             };
-            this.dataService.getItemMaster(params).then(data => {
-                if (data.data.itemMaster) {
-                    this.record.itemType = data.data.itemMaster.itemType;
+            this.traceableElementTransactionsFormViewService.getItemMaster(params).subscribe(data => {
+                if (data.itemMaster) {
+                    this.record.itemType = data.itemMaster.itemType;
                 }
             });
         }
@@ -1658,7 +1657,7 @@ export class TraceableElementTransactionsFormView extends BaseComponentControlle
     getMemoTextByMtsn(mtsn: number) {//TODO
         let params: MemoRequestDTO = {
             "businessUnit": this.userData.businessUnit,
-            "moduleType": 'SI',
+            "moduleType": 'SN',
             "rStatus": 'A',
             "mtsn": mtsn
         };

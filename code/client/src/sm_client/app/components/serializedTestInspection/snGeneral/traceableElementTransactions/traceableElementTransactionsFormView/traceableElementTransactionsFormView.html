@@ -310,7 +310,7 @@
                                 <button class="btn btn-md btn-primary" [disabled]= "domain.newRecord == true || (record.ncnumber && record.ncnumber !== '') || (domain.snSetupObj.usingNcTrace !== 'T') || isTraceElemTransactionsViewOnly() " (click)="generateNcStart(record)">{{vari[0].GENERATE_NC}}</button>
                             </div>
                             <div class="col-sm-4 col-md-4">
-                                <button class="btn btn-md btn-sm btn-primary" [disabled]="!record.workOrder || !record.partNumber || isTraceElemTransactionsViewOnly() || domain.newRecord == true" (click)="shopData()">{{vari[0].TOOL_USAGE}}</button>
+                                <button class="btn btn-md btn-sm btn-primary" [disabled]="!record.workOrder || !record.partNumber || isTraceElemTransactionsViewOnly() || domain.newRecord" (click)="shopData()">{{vari[0].TOOL_USAGE}}</button>
                             </div>
                         </div>
                     </div>

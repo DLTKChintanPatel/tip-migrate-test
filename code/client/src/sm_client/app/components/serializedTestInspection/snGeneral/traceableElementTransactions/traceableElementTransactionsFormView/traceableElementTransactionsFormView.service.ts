@@ -4,7 +4,9 @@ import { Injectable } from '@angular/core';
 import { map } from 'rxjs/operators';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { CustomElementGetSaveDataRequestDTO } from 'src/sm_client/app/common/dataservice/dto/customElementGetSaveDataRequestDTO.model';
+import { GetGUiAssetSpecDataRequestDTO } from 'src/sm_client/app/common/dataservice/dto/getGUiAssetSpecDataRequestDTO.model';
 import { GetTraceStatusInternCustSnRelHistRequestDTO } from 'src/sm_client/app/common/dataservice/dto/getTraceStatusInternCustSnRelHistRequestDTO.model';
+import { ItemMasterRequestDTO } from 'src/sm_client/app/common/dataservice/dto/itemMasterRequestDTO.model';
 import { MemoRequestDTO } from 'src/sm_client/app/common/dataservice/dto/memoRequestDTO.model';
 import { MinStepSnRequestDTO } from 'src/sm_client/app/common/dataservice/dto/minStepSnRequestDTO.model';
 import { SFEToolUsageDTO } from 'src/sm_client/app/common/dataservice/dto/sFEToolUsageDTO.model';
@@ -87,6 +89,18 @@ export class TraceableElementTransactionsFormViewService {
 
     getSavedCustomElementDataForSn(params: CustomElementGetSaveDataRequestDTO) {
         return  this.angularDataService.getSavedCustomElementDataForSn(params).pipe(
+            map(response => response.body)
+        )
+    }
+
+    getItemMaster(params: ItemMasterRequestDTO, hideLoadPanel?: boolean){
+        return  this.angularDataService.getItemMaster(params, hideLoadPanel).pipe(
+            map(response => response.body)
+        )
+    }
+
+    getGUiAssetSpecData(params: GetGUiAssetSpecDataRequestDTO) {
+        return  this.angularDataService.getGUiAssetSpecData(params).pipe(
             map(response => response.body)
         )
     }
