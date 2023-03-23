@@ -38,7 +38,7 @@ export class ProjectToNcrApprovalRelationResultService {
         );
     }
 
-    getListGridColumns(lang: Map<string, string>) {
+    getListGridColumns(lang: Map<string, string>) : TipGridColumn[] {
         // Add grid columns here
         let columns : Array<TipGridColumn> = [
             {
