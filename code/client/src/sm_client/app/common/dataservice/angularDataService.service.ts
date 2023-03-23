@@ -2456,6 +2456,7 @@ import { GtCustomDataSaveRequestDTO } from './dto/gtCustomDataSaveRequestDTO.mod
 import { GtMasterHistRequestDTO } from './dto/gtMasterHistRequestDTO.model';
 import { GtMasterHistResponseListDTO } from './dto/gtMasterHistResponseListDTO.model';
 import { GTMasterMassUpdateRequestDTO } from './dto/gTMasterMassUpdateRequestDTO.model';
+import { GtAssetToStockRoomResponseDTO } from './dto/gtAssetToStockRoomResponseDTO.model';
 
 
 const HTTP = new WeakMap();
@@ -10656,5 +10657,8 @@ export class AngularDataService {
         return this.doPut<BaseDTO>("massUpdateGtMaster", params);
     }
 
+    saveUpdateDeleteGtRoomLocationRel(params: GtAssetToStockRoomSaveUpdateDeleteRequestDTO) {
+        return this.doPut<GtAssetToStockRoomResponseDTO>('gt/saveUpdateDeleteGtRoomLocationRel', params);
+    }
 }
 

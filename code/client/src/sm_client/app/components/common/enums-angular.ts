@@ -1430,6 +1430,8 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
   GT_MASTER_LIST_PIVOT_CONTAINER = 'gtMasterListPivotContainer',
   GT_MASTER_LIST_PIVOT_GENERIC_NAME = 'gtMasterListPivotGenericName',
 
+  GT_MASTER_ASSET_TO_STOCK_ROOM_RELATION_GRID_CONTAINER = 'gtMasterAssetToStockRoomLocationGridContainer',
+  GT_MASTER_ASSET_TO_STOCK_ROOM_RELATION_GRID_GENERIC_NAMER = 'gtMasterAssetToStockRoomLocationGridGenericName',
 }
 
 export enum FIND_FORM_USE_CASES {

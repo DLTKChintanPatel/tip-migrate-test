@@ -8,6 +8,7 @@ import { GtMasterGridViewModule } from "./gtMasterGridview/gtMasterGridview.modu
 import { GtMasterIdentificationModule } from "./gtMasterIdentification/gtMasterIdentification.module";
 import { TipInfoDrilldownModule } from "../../common/tipInfoDrilldown/tipInfoDrilldown.module";
 import { GtMasterPropertyRecordModule } from "./gtMasterPropertyRecord/gtMasterPropertyRecord.module";
+import { GtMasterStockRoomLocationModule } from "./gtMasterStockRoomLocation/gtMasterStockRoomLocation.module";
 
 @NgModule({
     imports: [
@@ -20,6 +21,7 @@ import { GtMasterPropertyRecordModule } from "./gtMasterPropertyRecord/gtMasterP
         GtMasterGridViewModule,
         GtMasterIdentificationModule,
         GtMasterPropertyRecordModule,
+        GtMasterStockRoomLocationModule,
     ],
     declarations: [GtMasterComponent],
 })
