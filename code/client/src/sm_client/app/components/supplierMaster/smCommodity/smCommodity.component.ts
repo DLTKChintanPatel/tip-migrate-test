@@ -63,7 +63,7 @@ export class SmCommodityComponent extends SupplierMasterCommonController impleme
         if (!this.domain.accessMap.tsCommCodeStatus7) {
             // should never get here as this tab should have been hidden
             this.userCanEdit = false;
-            this.warningMessage = this.vari[0].NOT_AUTHORIZED;
+            this.warningMessage = this.getVariMessage('NOT_AUTHORIZED');
             this.uiRouter.stateService.go('error', { "data": this.warningMessage });
         } else if (this.domain.accessMap.tsCommCodeStatus7 == "E" && this.domain.accessMap.qic == "E") {
             this.userCanEdit = true;

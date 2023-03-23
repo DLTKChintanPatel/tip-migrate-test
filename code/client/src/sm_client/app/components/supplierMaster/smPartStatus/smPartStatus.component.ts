@@ -637,7 +637,7 @@ export class SmPartStatusComponent extends SupplierMasterCommonController implem
     }
 
     insertRow(): void {
-        if (this.userData.consolidatedSecurityGroup.itarAllowFindPartForm == 'T') {
+        if (this.userData?.consolidatedSecurityGroup?.itarAllowFindPartForm == 'T') {
             this.partNumberFindForm.loadComponent().then(element => {
                 element.showFindForm();
             });

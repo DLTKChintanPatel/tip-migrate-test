@@ -3,10 +3,10 @@
     <div id="SMListParentId" class="white-bk">
         <div class="row">
             <div class="col-sm-7" style="margin-bottom:5px;">
-                <button class="btn btn-default" [disabled]="consolidatedSecurityGroup.itarAllowFindProcessForm == 'F' || isSmProcessViewOnly" (click)="openProcessCodeSelectGrid()">
+                <button class="btn btn-default" [disabled]="userData?.consolidatedSecurityGroup?.itarAllowFindProcessForm == 'F' || isSmProcessViewOnly" (click)="openProcessCodeSelectGrid()">
                     <span class="glyphicon glyphicon-plus"></span>
                 </button>
-                <button class="btn btn-default" [disabled]="consolidatedSecurityGroup.itarAllowFindProcessForm == 'F' || isSmProcessViewOnly" (click)="clickDeleteModal()">
+                <button class="btn btn-default" [disabled]="userData?.consolidatedSecurityGroup?.itarAllowFindProcessForm == 'F' || isSmProcessViewOnly" (click)="clickDeleteModal()">
                     <span class="glyphicon glyphicon-minus"></span>
                 </button>
             </div>
@@ -27,15 +27,14 @@
             </div>
             <div class="row">
                 <div class="col-sm-12">
-                    <dx-html-editor #commentEditor
-                        [(value)]="commentText" 
+                    <dx-html-editor #commentsEditor
+                        [(value)]="commentsText" 
                         [readOnly]="isSmProcessViewOnly">
                     </dx-html-editor>
                     <tip-attachment-bar #commentAttachment
                         [vari]="vari"
                         [(settings)]="commentAttachSettings"
-                        (saveAttachmentGrp)="commentAttachmentSaveEvent($event)"
-                        [disabled]="isSmProcessViewOnly">
+                        (saveAttachmentGrp)="commentAttachmentSaveEvent($event)">
                     </tip-attachment-bar>               
                 </div>
             </div>
@@ -92,7 +91,7 @@
             </div>
             <div class="modal-footer">
                 <button type="button" class="btn-sm" data-dismiss="modal">{{vari[0].CANCEL}}</button>
-                <button type="button" class="btn-sm btn-primary" data-dismiss="modal" (click)="insertProcessCodes()">{{vari[0].INSERT}}</button>
+                <button type="button" class="btn-sm btn-primary" data-dismiss="modal" (click)="commentsEditor()">{{vari[0].INSERT}}</button>
             </div>
         </div>
     </div>

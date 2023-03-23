@@ -12,11 +12,11 @@
             </div>
             <div class="row col-sm-5 col-md-5 col-xs-5" >
                 <div style="margin-top:23px" class="col-sm-6 col-md-6 col-xs-6">
-                    <button class="btn btn-primary btn-sm btn-inline" type="button" (mousedown)="cancelData()" [disabled]="!domain.recordEdited" >{{vari[0].CANCEL}}</button>
-                    <button class="btn btn-primary btn-sm btn-inline" type="button" (click)="saveData()" [disabled]="!domain.recordEdited">{{vari[0].APPLY}}</button>
+                    <button class="btn btn-primary btn-sm btn-inline" type="button" (mousedown)="cancelData()" [disabled]="!recordEdited" >{{vari[0].CANCEL}}</button>
+                    <button class="btn btn-primary btn-sm btn-inline" type="button" (click)="saveData()" [disabled]="!recordEdited">{{vari[0].APPLY}}</button>
                 </div>
                 <div class='form-group col-sm-6 col-md-6 col-xs-6' style="margin-top:23px">
-                    <button class="btn btn-primary btn-sm" type="button" name="button" (click)="getSrQicRanksAuditTrail()" [hidden]="userData.consolidatedSecurityGroup.allowAcAuditTrail === 'F'">{{vari[0].AUDIT_TRAIL}}</button>
+                    <button class="btn btn-primary btn-sm" type="button" name="button" (click)="getSrQicRanksAuditTrail()" [hidden]="userData?.consolidatedSecurityGroup?.allowAcAuditTrail === 'F'">{{vari[0].AUDIT_TRAIL}}</button>
                 </div>
             </div>
         </div>
@@ -47,27 +47,12 @@
             <tip-attachment-bar #commentAttachment
                 [vari]="vari"
                 [(settings)]="commentAttachSettings"
-                (saveAttachmentGrp)="commentAttachmentSaveEvent($event)"
-                [disabled]="isSmQualitativeViewOnly">
+                (saveAttachmentGrp)="commentAttachmentSaveEvent($event)">
             </tip-attachment-bar> 
             </div>
         </div>
     </div>
 </div>
-
-<!--  warning model -->
-<!-- <div class="modal" id="warningMess" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
-    <div class="modal-dialog" role="document" style="margin-top: 160px;">
-        <div class="modal-content">
-            <div class="modal-body" style="white-space:pre-line;">
-                {{warningMessage}}
-            </div>
-            <div class="modal-footer">
-                <button type="button" class="btn btn-primary" data-dismiss="modal" attr.title="{{vari[0].OK }}" (click)="clickedOk()"><div class="fixed-length" style="width: 30px;">Ok</div></button>
-            </div>
-        </div>
-    </div>
-</div> -->
 
 <div class="modal" id="auditModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
     <div class="modal-dialog;tab-pane" role="document" style="margin-top: 100px;margin-left: 40px; margin-right: 40px; margin-bottom: 100px">

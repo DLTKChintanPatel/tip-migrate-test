@@ -55,7 +55,7 @@ export class SmProcessCapabilityComponent extends SupplierMasterCommonController
     isSmProcessViewOnly: boolean;
 
     @ViewChild("commentAttachment") commentAttachment: TipAttachmentBarComponent;
-    @ViewChild("commentEditor") commentEditor: DxHtmlEditorComponent;
+    @ViewChild("commentsEditor") commentsEditor: DxHtmlEditorComponent;
     @ViewChild('smProcessCapabilityGrid') smProcessCapabilityGrid: GridComponent;
     @ViewChild('processCodesSelectGrid') processCodesSelectGrid: GridComponent;
     
@@ -77,7 +77,7 @@ export class SmProcessCapabilityComponent extends SupplierMasterCommonController
         if (!this.domain.accessMap.tsProcessCapability7) {
             // should never get here as this tab should have been hidden
             this.userCanEdit = false;
-            this.warningMessage = this.vari[0].NOT_AUTHORIZED;
+            this.warningMessage = this.getVariMessage('NOT_AUTHORIZED');
             this.uiRouter.stateService.go('error', { "data": this.warningMessage });
         } else if (this.domain.accessMap.tsProcessCapability7 == "E" && this.domain.accessMap.qic == "E") {
             this.userCanEdit = true;
@@ -175,7 +175,7 @@ export class SmProcessCapabilityComponent extends SupplierMasterCommonController
 
     initAttachmentBars(): void {
         this.commentAttachSettings = {
-            "isViewOnly":          false,
+            "isViewOnly":          this.isSmProcessViewOnly,
             "moduleType":          "SR",
             "canInsertAttachment": true,
             "maxAttachmentSize":   0,
@@ -237,7 +237,7 @@ export class SmProcessCapabilityComponent extends SupplierMasterCommonController
                 }
             });
         };
-        setHtmlConfigToComponent(this.commentEditor, editorConfig);
+        setHtmlConfigToComponent(this.commentsEditor, editorConfig);
     }
 
     isGridEditable(): boolean {
@@ -429,7 +429,7 @@ export class SmProcessCapabilityComponent extends SupplierMasterCommonController
     }
 
     openProcessCodeSelectGrid(): void {
-        if (this.userData.consolidatedSecurityGroup.itarAllowFindProcessForm === 'T') {
+        if (this.userData?.consolidatedSecurityGroup?.itarAllowFindProcessForm === 'T') {
             //Allow user to select from list
             this.processCodesSelectGridConfig = this.getProcessCodesSelectGridConfig();
             this.processCodesSelectGridData = [];
@@ -490,7 +490,7 @@ export class SmProcessCapabilityComponent extends SupplierMasterCommonController
         this.insertProcessCodes(rowData, true);
     }
 
-    insertProcessCodes(rowData: GProcessCodes[], insertingSingle: boolean): void {
+    insertProcessCodes(rowData?: GProcessCodes[], insertingSingle?: boolean): void {
         $log.info('insertTask');
         let selectedRows: GProcessCodes[] = null;
         if (insertingSingle) {
