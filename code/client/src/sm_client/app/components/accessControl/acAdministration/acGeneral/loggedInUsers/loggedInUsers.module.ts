@@ -7,7 +7,7 @@ import { UIRouterModule } from "@uirouter/angular";
 import { GenericCodeMaintenanceModule } from "src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.module";
 import { GenericCodeMaintenanceHeaderButtonRowModule } from "src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceHeaderButtonRow/genericCodeMaintenanceHeaderButtonRow.module";
 import { GenericCodeMaintenanceTabsModule } from "src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceTabs/genericCodeMaintenanceTabs.module";
-import { LoggedInUsers } from "./loggedInUsers.component";
+import { LoggedInUsersComponent } from "./loggedInUsers.component";
 import { loggedInUsersState } from "./loggedInUsers.state";
 import { LoggedInUsersChartModule } from "./loggedInUsersChart/loggedInUsersChart.module";
 import { LoggedInUsersListModule } from "./loggedInUsersList/loggedInUsersList.module";
@@ -26,8 +26,7 @@ import { LoggedInUsersListModule } from "./loggedInUsersList/loggedInUsersList.m
         GenericCodeMaintenanceHeaderButtonRowModule,
         GenericCodeMaintenanceTabsModule
     ],
-    declarations: [LoggedInUsers],
-    entryComponents: []
+    declarations: [LoggedInUsersComponent]
 })
 
 class LoggedInUsersModule { }

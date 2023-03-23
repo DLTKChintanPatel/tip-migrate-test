@@ -10,39 +10,32 @@ import MessageDialogBoxService from "src/sm_client/app/components/messageDialogB
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import { LoggedInUsersDomain } from "./loggedInUsers.domain";
 import { LoggedInUsersService } from "./loggedInUsers.service";
+import { LoggedInUsersCommonController } from "./loggedInUsersCommon.controller";
 
 @Component({
     selector: 'logged-in-users',
     templateUrl: './loggedInUsers.html'
 })
 
-export class LoggedInUsers extends BaseComponentController implements OnInit, OnDestroy {
+export class LoggedInUsersComponent extends LoggedInUsersCommonController implements OnInit, OnDestroy {
 
     loggedInUsersService: LoggedInUsersService;
-    dataService: DataService;
     vari: any[];
     domain: LoggedInUsersDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+
     @ViewChild(GenericCodeMaintenanceHeaderButtonRowComponent) headerButtonRowComponent: GenericCodeMaintenanceHeaderButtonRowComponent;
 
     constructor(loggedInUsersService: LoggedInUsersService,
-        dataService: DataService,
-        loggedInUsersDomain: LoggedInUsersDomain,
-        messageDialogBoxService: MessageDialogBoxService,
-        uiRouter: UIRouter, tipSharedService: TipSharedService,
-        @Inject('$rootScope') rootScope: any
+        loggedInUsersDomain: LoggedInUsersDomain,tipSharedService: TipSharedService
+        
     ) {
-        super("loggedInUsers", dataService, uiRouter, loggedInUsersDomain, tipSharedService);
+        super("loggedInUsers", loggedInUsersDomain, tipSharedService);
         this.domain = loggedInUsersDomain;
-        this.dataService = dataService;
-        this.messageDialogBoxService = messageDialogBoxService;
-        this.userData = this.dataService.getUser().getUserData();
+        this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
+        this.userData = this.tipSharedService.dataService.getUser().getUserData();
         this.loggedInUsersService = loggedInUsersService;
-        this.vari = this.dataService.returnLanguage();
-        this.uiRouter = uiRouter;
-        this.rootScope = rootScope;
-
+        this.vari = this.tipSharedService.dataService.returnLanguage();
     }
 
     ngOnInit(): void {
@@ -54,7 +47,7 @@ export class LoggedInUsers extends BaseComponentController implements OnInit, On
     }
 
     
-    refresh() {
+    refresh(): void  {
         //this.rootScope.$broadcast('LOGGED_IN_USERS_REFRESH');
         this.domain.dispatchEvent('LOGGED_IN_USERS_REFRESH');
     }

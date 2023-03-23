@@ -13,6 +13,7 @@ import { GRID_CONTAINERS_GENERIC_NAMES } from "src/sm_client/app/components/comm
 import MessageDialogBoxService from "src/sm_client/app/components/messageDialogBox/messageDialogBox.service";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import { LoggedInUsersDomain, LoggedInUsersDomainEventTypes } from "../loggedInUsers.domain";
+import { LoggedInUsersCommonController } from "../loggedInUsersCommon.controller";
 import { LoggedInUsersListService } from "./loggedInUsersList.service";
 
 
@@ -21,20 +22,19 @@ import { LoggedInUsersListService } from "./loggedInUsersList.service";
     templateUrl: './loggedInUsersList.html'
 })
 
-export class LoggedInUsersList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
+export class LoggedInUsersListComponent extends LoggedInUsersCommonController implements OnInit, OnDestroy, AfterViewInit {
 
     loggedInUsersListService: LoggedInUsersListService;
     domain: LoggedInUsersDomain;
-    dataService: DataService;
     vari: any[];
     messageDialogBoxService: MessageDialogBoxService;
 
-    currentAvg:any;
-    currentPeak:any;
-    weekAvg:any;
-    weekPeak:any;
-    monthAvg:any;
-    monthPeak:any;
+    currentAvg:number;
+    currentPeak:number;
+    weekAvg:number;
+    weekPeak:number;
+    monthAvg:number;
+    monthPeak:number;
     totalUserCount: number;
     firstLoad : boolean;
 
@@ -42,23 +42,20 @@ export class LoggedInUsersList extends BaseComponentController implements OnInit
     @ViewChild(GenericCodeMaintenanceListComponent) codeMaintenanceListComponent: GenericCodeMaintenanceListComponent;
 
     constructor(loggedInUsersListService: LoggedInUsersListService,
-        dataService: DataService,
         loggedInUsersDomain: LoggedInUsersDomain,
-        uiRouter: UIRouter,
-        tipSharedService: TipSharedService, 
-        messageDialogBoxService: MessageDialogBoxService
+        tipSharedService: TipSharedService
         ) {
-        super("loggedInUsersList", dataService, uiRouter, loggedInUsersDomain, tipSharedService);
+
+        super("loggedInUsersList",  loggedInUsersDomain, tipSharedService);
         
         this.loggedInUsersListService = loggedInUsersListService;
         this.gridInfo.gridContainer = GRID_CONTAINERS_GENERIC_NAMES.LOGGED_IN_USERS_GRID_CONTAINER; 
         this.gridInfo.gridGenericName = GRID_CONTAINERS_GENERIC_NAMES.LOGGED_IN_USERS_GRID_GENERIC_NAME; 
         
         this.domain = loggedInUsersDomain;
-        this.dataService = dataService;
-        this.messageDialogBoxService = messageDialogBoxService;
+        this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
         
-        this.vari = this.dataService.languageObject;
+        this.vari = this.tipSharedService.dataService.languageObject;
         this.loadModuleLicenseUsageData();
         this.loadData();
     }
@@ -74,18 +71,16 @@ export class LoggedInUsersList extends BaseComponentController implements OnInit
         super.onDestroy();
     }
 
-    ngAfterViewInit() {
+    ngAfterViewInit(): void {
         this.gridInfo = GenericCodeMaintenanceUtils.prepareDefaultCodeMaintenanceGrid<TempEmptyModel, LoggedInUsersDomainEventTypes>(this.gridInfo, this.dataService, this.domain,
             this.codeMaintenanceListComponent.changeSelectedRow.bind(this.codeMaintenanceListComponent), 
             this.loggedInUsersListService.getLoggedInUsersColumns(this.vari[0]), 
             this.codeMaintenanceListComponent.navToTab.bind(this.codeMaintenanceListComponent));
     }
 
-    refresh() {
-          
-    }
     
-    loadData() {
+    
+    loadData():void {
         let params = {
             "loginId": this.userData.loginId,
             "businessUnit": this.userData.businessUnit,
@@ -107,14 +102,14 @@ export class LoggedInUsersList extends BaseComponentController implements OnInit
         });
     }
 
-    refreshLoggedInUsersList() {
+    refreshLoggedInUsersList(): void {
         this.loadData();
         this.loadModuleLicenseUsageData();
     }
 
     
    
-    loadModuleLicenseUsageData() {
+    loadModuleLicenseUsageData(): void {
         this.loggedInUsersListService.getModuleLicenseUsageData().subscribe(data => {
             if (data["message"]) {
                 this.warningMessage = data["message"];

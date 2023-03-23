@@ -5,7 +5,8 @@ import { UIRouterModule } from "@uirouter/angular";
 import { DxChartModule, DxRadioGroupModule, DxTemplateModule } from "devextreme-angular";
 import { TipAttributeDirectivesModule } from "src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module";
 import { GenericCodeMaintenanceFormViewModule } from "src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceFormView/genericCodeMaintenanceFormView.module";
-import { LoggedInUsersChart } from "./loggedInUsersChart.component";
+import { LoggedInUsersChartComponent } from "./loggedInUsersChart.component";
+
 import { loggedInUsersChartState } from "./loggedInUsersChart.state";
 
 @NgModule({
@@ -24,7 +25,7 @@ import { loggedInUsersChartState } from "./loggedInUsersChart.state";
           ]
         })
       ],
-      declarations: [LoggedInUsersChart]
+      declarations: [LoggedInUsersChartComponent]
     
 })
 

@@ -2,8 +2,10 @@
 'use strict';
 
 import { Injectable } from '@angular/core';
+import { Observable } from 'rxjs';
 import { map, mapTo } from 'rxjs/operators';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
+import { LoggedInUsersResponseDTO } from 'src/sm_client/app/common/dataservice/dto/loggedInUsersResponseDTO.model';
 import { TipGridColumn } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
 
 @Injectable({
@@ -19,12 +21,12 @@ export class LoggedInUsersListService {
     constructor(angularDataService: AngularDataService) {
         this.angularDataService = angularDataService;
     }
-    getLoggedInUsersList(params) {
+    getLoggedInUsersList(params): Observable<LoggedInUsersResponseDTO> {
         return this.angularDataService.getLoggedInUsersList(params).pipe(
             map(response => response.body)
         );
     }
-    getModuleLicenseUsageData() {
+    getModuleLicenseUsageData(): Observable<LoggedInUsersResponseDTO> {
         return this.angularDataService.getModuleLicenseUsageData().pipe(
             map(response => response.body)
         );

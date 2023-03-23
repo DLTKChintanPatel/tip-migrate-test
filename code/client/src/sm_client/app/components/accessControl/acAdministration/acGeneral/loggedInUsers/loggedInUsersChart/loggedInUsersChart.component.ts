@@ -8,6 +8,7 @@ import { GenericCodeMaintenanceFormViewComponent } from 'src/sm_client/app/compo
 import MessageDialogBoxService from 'src/sm_client/app/components/messageDialogBox/messageDialogBox.service';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { LoggedInUsersDomain } from '../loggedInUsers.domain';
+import { LoggedInUsersCommonController } from '../loggedInUsersCommon.controller';
 import { LoggedInUsersChartService } from './loggedInUsersChart.service';
 
 @Component({
@@ -15,13 +16,11 @@ import { LoggedInUsersChartService } from './loggedInUsersChart.service';
     templateUrl: './loggedInUsersChart.html'
 })
 
-export class LoggedInUsersChart extends BaseComponentController implements OnInit, OnDestroy {
+export class LoggedInUsersChartComponent extends LoggedInUsersCommonController implements OnInit, OnDestroy {
 
     loggedInUsersChartService: LoggedInUsersChartService;
-    dataService: DataService;
     domain: LoggedInUsersDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
     vari: any[];
     gridChoice: String;
     userData: any;
@@ -32,18 +31,15 @@ export class LoggedInUsersChart extends BaseComponentController implements OnIni
     @ViewChild(GenericCodeMaintenanceFormViewComponent) codeMaintenanceFormViewComponent: GenericCodeMaintenanceFormViewComponent;
 
     constructor(loggedInUsersChartService: LoggedInUsersChartService,
-        dataService: DataService,
-        uiRouter:UIRouter,
         loggedInUsersDomain: LoggedInUsersDomain,
         tipSharedService: TipSharedService) {
 
-        super("loggedInUsersChart",dataService,uiRouter, loggedInUsersDomain, tipSharedService)
+        super("loggedInUsersChart", loggedInUsersDomain, tipSharedService)
         this.loggedInUsersChartService = loggedInUsersChartService;
         this.domain = loggedInUsersDomain;
         this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
-        this.vari = dataService.languageObject;
+        this.vari = tipSharedService.dataService.languageObject;
         this.gridChoice = "line";
-        this.dataService = dataService;
 
         this.radioItems =  ["line", "bar"];
         this.chartSeries = [
@@ -70,15 +66,15 @@ export class LoggedInUsersChart extends BaseComponentController implements OnIni
 
     
 
-    onValueChanged($event) {
+    onValueChanged($event): void {
         this.gridChoice = $event.value;
     }
 
-    onPointClick(e) {
+    onPointClick(e): void {
         e.target.select();
     }
 
-    loadData() {
+    loadData(): void {
         let params = {
             "loginId": this.userData.loginId,
             "businessUnit": this.userData.businessUnit,
@@ -98,7 +94,7 @@ export class LoggedInUsersChart extends BaseComponentController implements OnIni
         });
     }
 
-    refreshLoggedInUsersList() {
+    refreshLoggedInUsersList(): void {
         //this.loadData();
     }
     

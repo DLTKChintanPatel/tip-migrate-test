@@ -3,6 +3,7 @@
 
 import { Injectable } from "@angular/core";
 import { EventQueueService } from "src/sm_client/app/appEvent/event.queue.service";
+import { LoggedInUsersList } from "src/sm_client/app/common/dataservice/domain/loggedInUsersList.model";
 import { TempEmptyModel } from "src/sm_client/app/common/dataservice/domain/tempEmptyModel.model";
 import { DomainEventTypes, TabInfo } from "src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.types";
 import { CustomTabInfoListSettings, GenericCodeMaintenanceUtils } from "src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.utils";
@@ -22,10 +23,10 @@ export class LoggedInUsersDomain extends EventQueueService<LoggedInUsersDomainEv
     
 
     currentRecordIndex: number;
-    currentGridResults: (TempEmptyModel) [];
+    currentGridResults: (LoggedInUsersList) [];
     recordEdited: boolean;
-    currentSelectedRecord: TempEmptyModel; // todo: response dto object type 
-    originalGridData: (TempEmptyModel) [];
+    currentSelectedRecord: LoggedInUsersList;  
+    originalGridData: (LoggedInUsersList) [];
     newRecord: boolean;
     queryData: queryDataType; 
     businessUnit: string;
@@ -37,8 +38,9 @@ export class LoggedInUsersDomain extends EventQueueService<LoggedInUsersDomainEv
     viewOnly: boolean;
     showAllBu: boolean;
     customTabInfoListSettings: CustomTabInfoListSettings;
-    loggedInUsersListGridData : any[]; // todo: delcear data type 
-
+    loggedInUsersListGridData : LoggedInUsersList[]; 
+    accessType: string ;
+    
     constructor(){
         super();
         this.buIndependent = true;
@@ -65,7 +67,7 @@ export class LoggedInUsersDomain extends EventQueueService<LoggedInUsersDomainEv
         ]
     }
 
-    onBusinessUnitUpdated(userData: any): void { // todo: add return type 
+    onBusinessUnitUpdated(userData: any): void {  
         this.businessUnit = userData.businessUnit
     }
 
@@ -109,15 +111,15 @@ export class LoggedInUsersDomain extends EventQueueService<LoggedInUsersDomainEv
         return this.gridSettings;
     }
 
-    setOriginalGridData(originalGridData: TempEmptyModel[]) {
+    setOriginalGridData(originalGridData: LoggedInUsersList[]) {
         this.originalGridData = originalGridData;
     }
 
-    setCurrentGridResults(currentGridResults: TempEmptyModel[]) {
+    setCurrentGridResults(currentGridResults: LoggedInUsersList[]): void {
         this.currentGridResults = currentGridResults;
     }
 
-    setCurrentSelectedRecord(currentSelectedRecord: TempEmptyModel) {
+    setCurrentSelectedRecord(currentSelectedRecord: LoggedInUsersList): void {
         this.currentSelectedRecord = currentSelectedRecord;
     }
 
@@ -125,7 +127,7 @@ export class LoggedInUsersDomain extends EventQueueService<LoggedInUsersDomainEv
         this.currentRecordIndex = currentRecordIndex;
     }
 
-    setGridSetting(gridSetting) {
+    setGridSetting(gridSetting): void {
         this.gridSettings = gridSetting;
     }
 
@@ -150,40 +152,43 @@ export class LoggedInUsersDomain extends EventQueueService<LoggedInUsersDomainEv
         };
     }
 
-    setDataGrid(dataGrid: GridComponent) {
+    setDataGrid(dataGrid: GridComponent): void {
         this.dataGrid = dataGrid;
     }
 
-    getDataGrid() {
+    getDataGrid(): GridComponent {
         return this.dataGrid;
     }
 
-    setViewOnly(viewOnly: boolean) {
+    setViewOnly(viewOnly: boolean): void {
         this.viewOnly = viewOnly;
     }
 
-    isViewOnly() {
+    isViewOnly(): boolean {
         return this.viewOnly;
     }
 
-    setRecordEdited(recordEdited: boolean) {
+    setRecordEdited(recordEdited: boolean): void {
         this.recordEdited = recordEdited;
     }
 
-    isRecordEdited() {
+    isRecordEdited(): boolean {
         return this.recordEdited;
     }
 
-    setNewRecord(newRecord: boolean) {
+    setNewRecord(newRecord: boolean): void {
         this.newRecord = newRecord;
     }
 
-    isNewRecord() {
+    isNewRecord(): boolean {
         return this.newRecord;
     }
 
     clearQueryData(){
-        
+        this.queryData = {
+            active: true,
+            usingChildren: false
+        };
     }
 }
 

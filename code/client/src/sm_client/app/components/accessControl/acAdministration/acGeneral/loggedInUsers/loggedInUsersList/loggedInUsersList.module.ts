@@ -4,7 +4,7 @@ import { UIRouterModule } from "@uirouter/angular";
 import { UIRouter } from "@uirouter/core";
 import { DxCheckBoxModule } from "devextreme-angular";
 import { GenericCodeMaintenanceListModule } from "src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceList/genericCodeMaintenanceList.module";
-import { LoggedInUsersList } from "./loggedInUsersList.component";
+import { LoggedInUsersListComponent } from "./loggedInUsersList.component";
 import { loggedInUsersListState } from "./loggedInUsersList.state";
 
 @NgModule({
@@ -18,7 +18,7 @@ import { loggedInUsersListState } from "./loggedInUsersList.state";
             ]
         })
       ],
-      declarations:[LoggedInUsersList]
+      declarations:[LoggedInUsersListComponent]
     
 })
 
