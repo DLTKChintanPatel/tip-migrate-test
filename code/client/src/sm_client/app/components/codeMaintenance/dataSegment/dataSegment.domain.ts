@@ -5,42 +5,51 @@ import { Injectable } from '@angular/core';
 import { GridComponent } from '../../tipBasicComponents/grid/grid.component';
 import { EventQueueService } from '../../../appEvent/event.queue.service';
 import { TempEmptyModel } from '../../../common/dataservice/domain/tempEmptyModel.model';
-import { GenericCodeMaintenanceUtils } from '../genericCodeMaintenance/genericCodeMaintenance.utils';
-import { DomainEventTypes, TabInfo } from '../genericCodeMaintenance/genericCodeMaintenance.types';
-import { CodeMaintenanceDomainInterface } from '../../../interfaces/codeMaintenanceDomain.interface';
+import { DomainEventTypes } from '../genericCodeMaintenance/genericCodeMaintenance.types';
+import { CustomElementDTO } from 'src/sm_client/app/common/dataservice/dto/customElementDTO.model';
 
-export type DataSegmentDomainEventTypes = DomainEventTypes;
+export type DataSegmentDomainEventTypes = DomainEventTypes|'UPDATE_LANG';
 
 @Injectable({
   providedIn: 'root',
 })
-export class DataSegmentDomain extends EventQueueService<DataSegmentDomainEventTypes, any> implements DomainInterface, CodeMaintenanceDomainInterface<TempEmptyModel, DataSegmentDomainEventTypes> {
-    currentRecordIndex: number;
-    currentGridResults: (TempEmptyModel) [];
-    recordEdited: boolean;
-    currentSelectedRecord: TempEmptyModel;
-    originalGridData: (TempEmptyModel) [];
-    newRecord: boolean;
-    queryData: { active: boolean; usingChildren: boolean;}; //Add properties, or create a separate type for queryData
-    businessUnit: string;
-    dataGrid: GridComponent;
-    gridSettings: any;
-    buIndependent: boolean;
-    menuAccessKey: string;
-    tabInfoList: TabInfo[];
-    viewOnly: boolean;
+export class DataSegmentDomain extends EventQueueService<DataSegmentDomainEventTypes, any> implements DomainInterface {
+    buIndependent               : boolean;
+    businessUnit                : string;
+    createNewDisable            : boolean;
+    currentGridResults          : (TempEmptyModel) [];
+    currentRecordIndex          : number;
+    currentSelectedDataSegment  : any[];
+    currentSelectedRecord       : TempEmptyModel;
+    customDataCalcGridData      : any;
+    dataSegmentGridData         : CustomElementDTO[];
+    dataGrid                    : GridComponent;
+    deleteDisable               : boolean;
+    disableNavigation           : boolean;
+    disableReactivate           : boolean;
+    elementType                 : string;
+    firstLoad                   : boolean;
+    gridSettings                : any;
+    label                       : string;
+    mapSource                   : any;
+    memoMap                     : any;
+    menuAccessKey               : string;
+    newRecord                   : boolean;
+    originalGridData            : (TempEmptyModel) [];
+    queryData: {
+        active: boolean;
+        usingChildren: boolean;
+    };
+    recordEdited                : boolean;
+    retrievalMethods            : any;
+    saveDataDisable             : boolean;
+    viewOnly                    : boolean;
 
     constructor () {
         super();
-        // Country code is bu Independent, if your module is not bu independent set false here;
-        this.buIndependent = true;
-        
-        // Set your menu access param key here
-        this.menuAccessKey = 'ACfrmAcTempEmpty330';
 
-        // Returns tab list of 3 tabs - Query, List, Form View - Check method info
-        // In case your tabs are different add to the default list or prepare your own list.
-        this.tabInfoList = GenericCodeMaintenanceUtils.getDefaultTabInfoList("app.codemaintenance.datasegment", "DATA_SEGMENT");
+        this.buIndependent = false;
+        this.menuAccessKey = 'ACfrmAcTempEmpty330';
         this.clear();
     }
 
@@ -53,72 +62,68 @@ export class DataSegmentDomain extends EventQueueService<DataSegmentDomainEventT
     }
 
     clear () {
-        this.queryData = {
-            active: true,
-            usingChildren: false
-        };
-        this.recordEdited = false;
-        this.newRecord = false;
-        this.originalGridData = [];
         this.currentGridResults = [];
         this.currentSelectedRecord = null;
+        this.customDataCalcGridData = [];
+        this.dataSegmentGridData = [];
+        this.mapSource = [];
+        this.memoMap = new Map();
+        this.originalGridData = [];
+        this.retrievalMethods = [
+            { "method": "Entry" },
+            { "method": "Formula" },
+            { "method": "Polling" },
+            { "method": "Static" },
+            { "method": "Text" }
+        ];
+        this.clearFlags();
+        this.clearQueryData();
     }
-
-    getOriginalGridData() {
-        return this.originalGridData;
+    clearFlags() {
+        this.recordEdited = false;
+        this.newRecord = false;
+        this.viewOnly = true;
+    }
+    clearQueryData(){
+        this.queryData = {
+            active: true,
+            usingChildren : false
+        };
     }
 
     getCurrentGridResults() {
         return this.currentGridResults;
     }
-
-    getCurrentSelectedRecord() {
-        return this.currentSelectedRecord;
+    setCurrentGridResults(currentGridResults: TempEmptyModel[]) {
+        this.currentGridResults = currentGridResults;
     }
 
     getCurrentRecordIndex() {
         return this.currentRecordIndex;
     }
-
-    getGridSetting() {
-        return this.gridSettings;
-    }
-
-    setOriginalGridData(originalGridData: TempEmptyModel[]) {
-        this.originalGridData = originalGridData;
-    }
-
-    setCurrentGridResults(currentGridResults: TempEmptyModel[]) {
-        this.currentGridResults = currentGridResults;
-    }
-
-    setCurrentSelectedRecord(currentSelectedRecord: TempEmptyModel) {
-        this.currentSelectedRecord = currentSelectedRecord;
-    }
-
     setCurrentRecordIndex(currentRecordIndex: number) {
         this.currentRecordIndex = currentRecordIndex;
     }
 
+    getCurrentSelectedRecord() {
+        return this.currentSelectedRecord;
+    }
+    setCurrentSelectedRecord(currentSelectedRecord: TempEmptyModel) {
+        this.currentSelectedRecord = currentSelectedRecord;
+    }
+
+    setDataGrid(dataGrid: GridComponent) {
+        this.dataGrid = dataGrid;
+    }
+    getDataGrid() {
+        return this.dataGrid;
+    }
+
+    getGridSetting() {
+        return this.gridSettings;
+    }
     setGridSetting(gridSetting) {
         this.gridSettings = gridSetting;
-    }
-
-    isBuIndependent() {
-        return this.buIndependent;
-    }
-
-    getMenuAccessKey() {
-        return this.menuAccessKey;
-    }
-
-    getTabInfoList() {
-        return this.tabInfoList;
-    }
-
-    clearFlags() {
-        this.recordEdited = false;
-        this.newRecord = false;
     }
 
     getNewRecord(userData: any) {
@@ -127,12 +132,26 @@ export class DataSegmentDomain extends EventQueueService<DataSegmentDomainEventT
         };
     }
 
-    setDataGrid(dataGrid: GridComponent) {
-        this.dataGrid = dataGrid;
+    setNewRecord(newRecord: boolean) {
+        this.newRecord = newRecord;
+    }
+    isNewRecord() {
+        return this.newRecord;
     }
 
-    getDataGrid() {
-        return this.dataGrid;
+    getOriginalGridData() {
+        return this.originalGridData;
+    }
+    setOriginalGridData(originalGridData: TempEmptyModel[]) {
+        this.originalGridData = originalGridData;
+    }
+
+    isBuIndependent() {
+        return this.buIndependent;
+    }
+
+    getMenuAccessKey() {
+        return this.menuAccessKey;
     }
 
     setViewOnly(viewOnly: boolean) {
@@ -150,20 +169,4 @@ export class DataSegmentDomain extends EventQueueService<DataSegmentDomainEventT
     isRecordEdited() {
         return this.recordEdited;
     }
-
-    setNewRecord(newRecord: boolean) {
-        this.newRecord = newRecord;
-    }
-
-    isNewRecord() {
-        return this.newRecord;
-    }
-
-    clearQueryData(){
-        this.queryData = {
-            active: true,
-            usingChildren : false
-        };
-    }
-
 }

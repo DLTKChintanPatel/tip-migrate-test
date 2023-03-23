@@ -1,73 +1,228 @@
-// LINT_TAG 1B6D4FABD525FDD847D2564C228297CB21D298A2B0D16345F977231F75F1989A
 'use strict';
-import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import DataService from '../../../common/dataservice/dataService';
 
-import {UIRouter} from '@uirouter/angular';
-import {DataSegmentService} from './dataSegment.service';
-import {DataSegmentDomain} from './dataSegment.domain';
-import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
-import BaseComponentController from '../../baseComponent.controller';
-import { GenericCodeMaintenanceHeaderButtonRowComponent } from '../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceHeaderButtonRow/genericCodeMaintenanceHeaderButtonRow.component';
-import { CODE_MAINTENANCE_TABS, MESSAGE_DIALOG_BOX } from '../../common/enums-angular';
+import { Component, Inject, OnDestroy, OnInit } from '@angular/core';
+import angular from 'angular';
+import $log from 'hlog';
+import { CustomElementDeleteReactivateRequestDTO } from 'src/sm_client/app/common/dataservice/dto/customElementDeleteReactivateRequestDTO.model';
+import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { hideModal, showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
+import { CleanUpEvents, StateTransitionInfo } from '../../baseComponent.controller';
+import { MessageDialogBoxAngularService } from '../../messageDialogBoxAngular/messageDialogBoxAngular.service';
+import { DataSegmentDomain } from './dataSegment.domain';
+import { DataSegmentService } from './dataSegment.service';
+import { DataSegmentCommonController } from './dataSegmentCommon.controller';
 
 @Component({
-	selector: 'data-segment',
+    selector: 'data-segment',
     templateUrl: './dataSegment.html'
-  })
-export class DataSegment extends BaseComponentController implements OnInit, OnDestroy{
+})
+export class DataSegment extends DataSegmentCommonController implements OnInit, OnDestroy {
     dataSegmentService: DataSegmentService;
-    dataService: DataService;
-    vari: any[];
     domain: DataSegmentDomain;
-    messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
-	@ViewChild(GenericCodeMaintenanceHeaderButtonRowComponent) headerButtonRowComponent: GenericCodeMaintenanceHeaderButtonRowComponent;
+    messageDialogBoxService: MessageDialogBoxAngularService;
 
-    constructor(dataSegmentService: DataSegmentService,
-        dataSegmentDomain: DataSegmentDomain, tipSharedService: TipSharedService) {
-        super("dataSegment", tipSharedService.dataService, tipSharedService.uiRouter, dataSegmentDomain, tipSharedService);
-
-        this.domain = dataSegmentDomain;
-        this.dataService = tipSharedService.dataService;
-        this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
-        this.userData = this.dataService.getUser().getUserData();
+    constructor(
+        domain: DataSegmentDomain,
+        tipSharedService: TipSharedService,
+        dataSegmentService: DataSegmentService,
+        @Inject('$rootScope') rootScope: any
+    ) {
+        super('dataSegment', tipSharedService, domain);
+        this.domain = domain;
+        this.messageDialogBoxService = tipSharedService.messageDialogBoxAngularService;
         this.dataSegmentService = dataSegmentService;
-        this.vari = this.dataService.returnLanguage();
-        this.uiRouter = tipSharedService.uiRouter;
+        
+        // if ($stateParams && $stateParams.accessType) {
+        //     this.domain.accessType = $stateParams.accessType;
+        //     if (this.domain.accessType != "E") {
+        //         this.domain.viewOnly = true;
+        //     }
+        // }
     }
-
     ngOnInit(): void {
         super.onInit();
-        this.domain.onBusinessUnitUpdated(this.userData);
-    }
 
+        this.subscribeToEventQueueService(this.domain, 'UPDATE_LANG', ()=>{
+            this.vari = this.dataSegmentService.dataService.returnLanguage();
+        });
+
+        this.userData = this.dataSegmentService.dataService.getUser().getUserData();
+        this.vari = this.dataSegmentService.dataService.returnLanguage();
+        this.domain.disableNavigation = true;
+        this.domain.disableReactivate = true;
+        this.validateUnAuthorizedAccess("MDfrmDataSegments953", "NOT_AUTHORIZED");
+
+        if( !this.vari ) { this.initLanguage(); }
+    }
     ngOnDestroy(): void {
         super.onDestroy();
     }
+    cleanup(eventType: CleanUpEvents, transitionInfo?: StateTransitionInfo) {
+        $log.info("cleanup eventType =" + eventType);
+        switch (eventType) {
+            case "stateChange":
+                super.cleanup()
+                $log.info("goingtostate=", transitionInfo.goingToState);
+                if (this.domain.recordEdited && this.name != 'businessUnitAutoSamplingController') {
+                    let warningMessage = this.vari[0].SAVE_DATA_WARNING;
+                    this.tipSharedService.messageDialogBoxAngularService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                    return false;
+                }
+                break;
+            case "unloadHandler":
+            case "tip:logout":
+                super.cleanup(eventType);
+                break;
+        }
+        return true;
+    }
 
-    reactivateSelectedRecord() {
+    saveData() {
+        this.rootScope.$broadcast('SAVE_DATA');
+    }
+
+    cancelData() {
+        this.rootScope.$broadcast('CANCEL_DATA');
+    }
+
+    createNewSegment() {
+        this.domain.elementType = "";
+        this.domain.label = "";
+        this.rootScope.$broadcast('CREATE_SEGMENT');
+    }
+
+    deleteSegment() {
+        this.rootScope.$broadcast('DELETE_SEGMENT');
+    }
+
+    triggerDelete() {
+        this.deleteCustomElement(false);
+    }
+
+    deleteCustomElement(confirm: boolean) {
+        let params: CustomElementDeleteReactivateRequestDTO = {
+            "guiElementsPk": this.domain.currentSelectedDataSegment.guiElementsPk,
+            "loginId":       this.userData.loginId,
+            "businessUnit":  this.userData.businessUnit
+        };
+        if (confirm) {
+            this.dataSegmentService.deleteCustomElement(params).toPromise().then(data => {
+                let message = data.message;
+                if (message) {
+                    this.warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
+                    this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                } else {
+                    if (data.success) {
+                        let index = this.domain.originalGridData.indexOf(this.domain.currentSelectedDataSegment);
+                        let currentIndex = this.domain.dataSegmentGridData.indexOf(this.domain.currentSelectedDataSegment); 
+                        if (index > -1) {
+                            this.domain.originalGridData.splice(index, 1);
+                        }
+                        this.domain.dataSegmentGridData.splice(currentIndex, 1);
+                        if (this.domain.originalGridData.length > 0) {
+                            if (currentIndex == 0) {
+                                this.setRecord(this.domain.dataSegmentGridData[currentIndex]);
+                            } else {
+                                currentIndex--;
+                                this.setRecord(this.domain.dataSegmentGridData[currentIndex]);
+                            }
+                        } else {
+                            this.domain.currentSelectedDataSegment = null;
+                            this.navToQuery();
+                        }
+                    }
+                }
+                hideModal('#customElementDeleteConfirm');
+            });
+        } else {
+            showModal('#customElementDeleteConfirm');
+        }
+    }
+
+    reactivateSegment() {
         let warningMessage = this.vari[0].REACTIVATE_CONFIRMATION_MESSAGE;
         warningMessage = warningMessage.replace("%1%", this.vari[0].DATA_SEGMENT);
-        this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.YESNO)
+        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
             .then(response => {
-                if (response == MESSAGE_DIALOG_BOX.YES) {
-                    this.deleteOrReactivateSelectedRecord(true);
+                if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                    let params: CustomElementDeleteReactivateRequestDTO = {
+                        "guiElementsPk": this.domain.currentSelectedDataSegment.guiElementsPk,
+                        "loginId":       this.userData.loginId,
+                        "businessUnit":  this.userData.businessUnit
+                    };
+                    this.dataSegmentService.reactivateCustomElement(params).toPromise().then(data => {
+                        let message = data.message;
+                        if (message) {
+                            warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
+                            this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                        } else {
+                            if (data.success) {
+                                this.removeFromGrid();
+                                this.setRecord(this.domain.originalGridData[this.domain.currentRecordIndex]);
+                            }
+                        }
+                    });
                 }
             });
     }
 
-    deleteSelectedRecord() {
-        this.deleteOrReactivateSelectedRecord(false);
+    setRecord(record) { // TODO: type
+        if (record) {
+            this.domain.currentSelectedDataSegment = record;
+            let segmentTypeList = this.dataSegmentService.getSegmentTypeList(this.vari[0]);
+            let segmentType = segmentTypeList.find( x => x.id === record.elementType );
+            this.domain.elementType = segmentType ? segmentType.name : record.elementType;
+            this.domain.label = record.label;
+            this.rootScope.$broadcast('SEGMENT_RECORD_CHANGED');
+        }
     }
-            
 
-    deleteOrReactivateSelectedRecord(isReactivating: boolean) {
-        // Add delete/reactivate logic here
+    removeFromGrid() {
+        this.domain.dataSegmentGridData.splice(this.domain.currentRecordIndex, 1);
+        this.domain.originalGridData = this.domain.originalGridData.filter(item => !angular.equals(item, this.domain.currentSelectedDataSegment));
+        if (this.domain.dataSegmentGridData.length == 0) {
+            this.domain.currentRecordIndex = 0;
+            this.domain.currentSelectedDataSegment = null;
+            this.domain.elementType = "";
+            this.domain.label = "";
+        } else if (this.domain.currentRecordIndex == this.domain.dataSegmentGridData.length) {
+            this.domain.currentRecordIndex--;
+        }
+    }
 
-        // Use following methods to remove row from grid and navigation
-        this.headerButtonRowComponent.removeFromGrid();
-        this.headerButtonRowComponent.navToTab(CODE_MAINTENANCE_TABS.LIST);
+    prevRecord() {
+        if (this.domain.originalGridData && this.domain.originalGridData.length > 1 && this.domain.currentRecordIndex > 0) {
+            this.domain.currentRecordIndex--;
+            this.setRecord(this.domain.originalGridData[this.domain.currentRecordIndex]);
+        }
+    }
+
+    nextRecord() {
+        if (this.domain.originalGridData && this.domain.originalGridData.length > 1 && this.domain.currentRecordIndex < this.domain.originalGridData.length - 1) {
+            this.domain.currentRecordIndex++;
+            this.setRecord(this.domain.originalGridData[this.domain.currentRecordIndex]);
+        }
+    }
+
+    firstRecord() {
+        if (this.domain.originalGridData && this.domain.originalGridData.length > 1) {
+            this.domain.currentRecordIndex = 0;
+            this.setRecord(this.domain.originalGridData[this.domain.currentRecordIndex]);
+        }
+    }
+
+    lastRecord() {
+        if (this.domain.originalGridData && this.domain.originalGridData.length > 1) {
+            this.domain.currentRecordIndex = this.domain.originalGridData.length - 1;
+            this.setRecord(this.domain.originalGridData[this.domain.currentRecordIndex]);
+        }
+    }
+
+    allowPrev () {
+        return ( this.domain.originalGridData && this.domain.saveDataDisable && this.domain.currentRecordIndex > 0 && !this.domain.disableNavigation) ? true : false;
+    }
+
+    allowNext () {
+        return ( this.domain.originalGridData && this.domain.saveDataDisable && this.domain.currentRecordIndex < ( this.domain.originalGridData.length - 1 ) && !this.domain.disableNavigation) ? true : false;
     }
 }

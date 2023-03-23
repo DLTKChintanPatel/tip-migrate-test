@@ -1,28 +1,22 @@
 import { NgModule } from "@angular/core";
-import { UIRouterModule } from "@uirouter/angular";
-import { dataSegmentQueryState } from './dataSegmentQuery.state';
-import { DataSegmentQuery } from './dataSegmentQuery.component';
-import { TipAttributeDirectivesModule } from '../../../../common/tipAttributeDirectives/tipAttributeDirectives.module';
+import { CommonModule } from "@angular/common";
+import { UIRouterModule } from '@uirouter/angular';
+import { DataSegmentQuery } from "./dataSegmentQuery.component";
+import { dataSegmentQueryState } from "./dataSegmentQuery.state";
+import { DxCheckBoxModule } from "devextreme-angular/ui/check-box";
 import { FormsModule } from "@angular/forms";
-import { CommonModule } from '@angular/common';
-import { GenericCodeMaintenanceQueryModule } from "../../genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQuery.module";
-import { GenericCodeMaintenanceQueryButtonRowModule } from "../../genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQueryButtonRow/genericCodeMaintenanceQueryButtonRow.module";
 
 @NgModule({
-  imports: [
-    CommonModule,
-    FormsModule,
-    TipAttributeDirectivesModule,
-    GenericCodeMaintenanceQueryModule,
-    GenericCodeMaintenanceQueryButtonRowModule,
-    UIRouterModule.forChild({
-      states: [
-        dataSegmentQueryState
-      ]
-    }),
-  ],
-  declarations: [DataSegmentQuery]
+    imports: [
+        CommonModule,
+        DxCheckBoxModule,
+        FormsModule,
+        UIRouterModule.forChild({
+            states: [ dataSegmentQueryState ]
+        }),
+    ],
+    declarations: [ DataSegmentQuery ],
+    entryComponents: [],
 })
-class DataSegmentQueryModule { }
 
-export { DataSegmentQueryModule };
+export class DataSegmentQueryModule { };

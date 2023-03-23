@@ -6,24 +6,16 @@ import { DataSegmentListModule } from './dataSegmentList/dataSegmentList.module'
 import { DataSegmentDetailModule } from './dataSegmentDetail/dataSegmentDetail.module';
 import { DataSegment } from './dataSegment.component';
 import { dataSegmentState } from './dataSegment.state';
-import { GenericCodeMaintenanceModule } from "../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.module";
-import { GenericCodeMaintenanceHeaderButtonRowModule } from "../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceHeaderButtonRow/genericCodeMaintenanceHeaderButtonRow.module";
-import { GenericCodeMaintenanceTabsModule } from "../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceTabs/genericCodeMaintenanceTabs.module";
 
 @NgModule({
     imports: [
         CommonModule,
         UIRouterModule.forChild({
-            states: [
-                dataSegmentState
-            ]
+            states: [ dataSegmentState ]
         }),
         DataSegmentQueryModule,
         DataSegmentListModule,
-        DataSegmentDetailModule,
-        GenericCodeMaintenanceModule,
-        GenericCodeMaintenanceHeaderButtonRowModule,
-        GenericCodeMaintenanceTabsModule
+        DataSegmentDetailModule
     ],
     declarations: [DataSegment],
     entryComponents: []

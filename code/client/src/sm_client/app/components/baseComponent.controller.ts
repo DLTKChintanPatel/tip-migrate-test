@@ -852,8 +852,21 @@ class BaseComponentController {
         return keyValuePair;
     }
 
-    cleanHelpTimer(timer) {
-        clearTimeout(timer);
+    cleanHelpTimer(timer?: NodeJS.Timeout) {
+        // clearTimeout(timer);
+        /**
+         * this function was added here under TWJ-7891
+         * the original definition was in components.controller.js
+         * we are currently not sure where the "timer" is actually being initialized
+         * commented the function call to avoid unwanted behavior
+         */
+    }
+    openHelpInfo(helpId: string, self_: any) {
+        /**
+         * this function was originally defined in component.controller.js
+         * but has been commented out three years ago.
+         * currently we are not sure about its required functionality
+         */
     }
 
     setVisibility(gridContainer, dataField, shouldDisplay) {
