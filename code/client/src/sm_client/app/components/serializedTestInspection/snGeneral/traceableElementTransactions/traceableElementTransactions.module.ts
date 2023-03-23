@@ -1,7 +1,6 @@
 import { CommonModule } from "@angular/common";
 import { NgModule } from "@angular/core";
 import { UIRouterModule } from "@uirouter/angular";
-
 import { TraceableElementTransactionsQueryModule } from './traceableElementTransactionsQuery/traceableElementTransactionsQuery.module';
 import { TraceableElementTransactionsListModule } from './traceableElementTransactionsList/traceableElementTransactionsList.module';
 import { TraceableElementTransactionsFormViewModule } from './traceableElementTransactionsFormView/traceableElementTransactionsFormView.module';

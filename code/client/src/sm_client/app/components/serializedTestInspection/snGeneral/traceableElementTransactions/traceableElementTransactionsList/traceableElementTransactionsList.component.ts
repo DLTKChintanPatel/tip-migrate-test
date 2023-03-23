@@ -62,16 +62,13 @@ export class TraceableElementTransactionsList extends BaseComponentController im
 
     activateList() {
         this.domain.currentRecordIndex = 0;
-        //this.transGridConfig = this.listGetGridConfig( this );
-        //this.currentSelectedRecord = {};
-        if (this.domain.isShopFloorTransaction) {//TODO
+        if (this.domain.isShopFloorTransaction) {
             this.getTransactionsData( );
         } else {
             //TODO for Standalone.
             if (!this.domain.originalGridData) {
                 this.domain.originalGridData = [];
             }
-            //this.loadMapSource();
         }
     }
 
@@ -91,14 +88,12 @@ export class TraceableElementTransactionsList extends BaseComponentController im
                     if ( data.message && data.messageType == 'ERROR' ) {
                         this.tipSharedService.messageDialogBoxAngularService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
                     } else {
-                        this.domain.originalGridData = data.snTransHist; //TODO
-                        //this.loadMapSource();
+                        this.domain.originalGridData = data.snTransHist;
                         this.clearDomainSelectedRow();
                     }
                 });
         } else {
             this.domain.originalGridData = [];
-            //this.loadMapSource();
             this.clearDomainSelectedRow();
         }
     }

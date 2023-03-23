@@ -34,7 +34,6 @@ import { AssetNumberFindFormComponent, AssetNumberFindFormResponseType } from 's
 import { NonconformanceFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/nonconformanceFindForm/nonconformanceFindForm.component';
 import { triStateCheckBoxToggled } from 'src/sm_client/app/utils/dxUtils/dxCheckboxUtils';
 import { SupplierNameRequestDTO } from 'src/sm_client/app/common/dataservice/dto/supplierNameRequestDTO.model';
-import { StateParams } from "@uirouter/core";
 
 @Component({
 	selector: 'traceable-element-transactions-query',
@@ -47,19 +46,17 @@ export class TraceableElementTransactionsQuery extends BaseComponentController i
     domain: TraceableElementTransactionsDomain;
     messageDialogBoxAngularService: MessageDialogBoxAngularService;
     uiRouter: UIRouter;
-    stateParams: StateParams;
-
     partNumberMRUValues: string[];
     workOrderMRUValues: string[];
     workCenterMRUValues: string[];
     ncNumberMRUValues: string[];
     supplierMRUValues: string[];
-    
-    @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;
-
     fldName: string;
     partNumberFindForm = new LazyLoadedChildHelper<PartNumberFindFormComponent>();
     lookupParams: any;
+
+    @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;
+   
     @ViewChild(PartNumberFindFormComponent) set partNumberFindFormInit(e: PartNumberFindFormComponent) {
         this.partNumberFindForm.componentSetter(e);
     }
@@ -132,7 +129,6 @@ export class TraceableElementTransactionsQuery extends BaseComponentController i
     constructor(traceableElementTransactionsQueryService: TraceableElementTransactionsQueryService, 
             traceableElementTransactionsDomain: TraceableElementTransactionsDomain, tipSharedService: TipSharedService) {
         super("traceableElementTransactionsQuery", tipSharedService.dataService, tipSharedService.uiRouter, traceableElementTransactionsDomain, tipSharedService);
-        
         this.traceableElementTransactionsQueryService = traceableElementTransactionsQueryService;
         this.dataService = tipSharedService.dataService;
         this.domain = traceableElementTransactionsDomain;
@@ -143,14 +139,6 @@ export class TraceableElementTransactionsQuery extends BaseComponentController i
 
     ngOnInit(): void {
         super.onInit();
-
-        // if ($stateParams && $stateParams.accessType) {
-        //     this.domain.accessType = $stateParams.accessType;
-        // }//TODO
-        // this.stateParams = this.tipSharedService.uiRouter.globals.params;
-        // if (this.stateParams && this.stateParams.accessType) {
-        //     this.domain.accessType = this.stateParams.accessType;
-        // }
         this.domain.accessType = this.userData?.menuAccessMap?.SNfrmSnTransHist214?.accessType;
         this.userData = this.dataService.getUser().getUserData();
         this.partNumberMRUValues = this.dataService.getMRUList("partNumberMRU");
@@ -159,36 +147,6 @@ export class TraceableElementTransactionsQuery extends BaseComponentController i
         this.ncNumberMRUValues = this.dataService.getMRUList("ncNumberMRU");
         this.supplierMRUValues = this.dataService.getMRUList("supplierMRU");
         var self = this;
-
-        // $scope.checkBoxToggled = function (e) { //TODO
-        //     $log.info(e);
-        //     if (e.value == undefined) {
-        //         /**
-        //          * Return - in this case, else we get into a loop
-        //          *  and go out of stack.
-        //          */
-        //         return;
-        //     }
-        //     if (e.previousValue) {
-        //         /** Handles the case when the previous value is true */
-        //         $("#" + e.element.context.id).dxCheckBox({
-        //             "value": false
-        //         });
-        //     } else {
-        //         if (e.previousValue === false) {
-        //             /** Handles the case when the previous value is defined and is false */
-        //             $("#" + e.element.context.id).dxCheckBox({
-        //                 "value": undefined
-        //             });
-        //         } else {
-        //             /** Handles the case when the previous value is undefined */
-        //             $("#" + e.element.context.id).dxCheckBox({
-        //                 "value": true
-        //             });
-        //         }
-        //     }
-        // };
-
         this.subscribeToEventQueueService(this.domain, 'tip:logout', () => {
             $log.info("traceableElementTransactionsQuery tip:logout");
             self.removeOrAddListeners(false);
@@ -211,8 +169,6 @@ export class TraceableElementTransactionsQuery extends BaseComponentController i
             this.initializeVariables();
         }
         this.initializeWorkOrderStatuseLists();
-
-        // this.domain.setCurrentGridResults(this.domain.internalCustSerialNumRelGridData);
     }
 
     ngOnDestroy(): void {
@@ -309,7 +265,6 @@ export class TraceableElementTransactionsQuery extends BaseComponentController i
                 this.domain.gridSettings = {};
                 this.domain.originalGridData = data.traceElementTransactionsList || [];
                 this.domain.currentSelectedRecord = {};
-                // this.domain.transDataGridResults = null;
                 this.domain.createNewDisable = false;
                 this.queryComponent.navToTab(CODE_MAINTENANCE_TABS.LIST);
             }
@@ -342,7 +297,7 @@ export class TraceableElementTransactionsQuery extends BaseComponentController i
     openWorkOrderFindFormModal(fldName: string) {
         this.fldName = fldName;
         this.workOrderFindForm.loadComponent().then(element => {
-            element.showFindForm(false, false, 'parent'); //TODO
+            element.showFindForm(false, false, 'parent');
         });
     }
 

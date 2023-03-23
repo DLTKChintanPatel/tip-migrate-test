@@ -212,7 +212,7 @@ export class TraceableElementTransactions extends BaseComponentController implem
     saveDataToDb (isDeleting, isReactivating) {
         $log.info( "saveDataToDb" );
         TipAttachmentBarComponent.saveAttachmentBars(this.domain.allAttachmentBarSettings).then(() => {
-            if (this.domain.currentSelectedRecord) {//TODO
+            if (this.domain.currentSelectedRecord) {
                 this.domain.currentSelectedRecord.opdatetime = dateToFrmtDate(this.domain.currentSelectedRecord.opdatetime);
                 this.domain.currentSelectedRecord.commentText = this.removeHeadAndBodyTagsFromHTML(this.domain.currentSelectedRecord.commentText);
                 if (this.domain.currentSelectedRecord.workOrder && (!isDeleting || this.domain.currentSelectedRecord.snTransHistPk == 0)) {

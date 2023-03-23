@@ -408,7 +408,6 @@
                                     <div class="col-md-4 col-sm-6">
                                         <label class="wrap-lablel" style="width:170px;float: right" attr.title="{{vari[0].SUPPLIER}}" >{{vari[0].SUPPLIER}}</label>
                                     </div>
-                                    <!-- TODO -->
                                     <div class="col-md-6 col-sm-6 has-feedback">
                                         <input type="text" list="supplierMRUListComp" class="form-control"  [(ngModel)]="domain.queryData.supplier" capitalize="true" (blur)="validateSupplierAndGetSiteCodes()" name="none" autocomplete="off" (focus)="helpModalListener(vari[0].SUPPLIER, 'Supplier', '665aa55209c51724bceffae123e37aa840fcb5e3c72e5fceb2dd16f212d28e3a:40')"><span (click)="openSupplierFindFormModal()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                                         <datalist id="supplierMRUListComp">

@@ -354,35 +354,6 @@ export class TraceableElementTransactionsFormView extends BaseComponentControlle
             "viewingDoc":          false
         };
 
-        // $scope.checkBoxToggled = function (e) { //*TODO
-        //     $log.info(e);
-        //     if (e.value == undefined) {
-        //         /**
-        //          * Return - in this case, else we get into a loop
-        //          *  and go out of stack.
-        //          */
-        //         return;
-        //     }
-        //     if (e.previousValue) {
-        //         /** Handles the case when the previous value is true */
-        //         $("#" + e.element.context.id).dxCheckBox({
-        //             "value": false
-        //         });
-        //     } else {
-        //         if (e.previousValue === false) {
-        //             /** Handles the case when the previous value is defined and is false */
-        //             $("#" + e.element.context.id).dxCheckBox({
-        //                 "value": undefined
-        //             });
-        //         } else {
-        //             /** Handles the case when the previous value is undefined */
-        //             $("#" + e.element.context.id).dxCheckBox({
-        //                 "value": true
-        //             });
-        //         }
-        //     }
-        // };
-
         this.subscribeToEventQueueService(this.domain, 'tip:logout', () => {
             $log.info("traceableElementTransactionsFormView tip:logout");
             self.removeOrAddListeners(false);
@@ -465,11 +436,10 @@ export class TraceableElementTransactionsFormView extends BaseComponentControlle
         this.readOnly = this.domain.isViewOnly() || (objectIsEmpty(record) && !this.domain.isNewRecord());
     }
 
-    //*Old Codes */
     loadData() {
         this.isSfeReadOnly = false;
         if (this.domain.currentSelectedRecord) {
-            this.record = lodash.cloneDeep(this.domain.currentSelectedRecord);//TODO
+            this.record = lodash.cloneDeep(this.domain.currentSelectedRecord);
             this.commentsAttachSettings.attachmentGrp = this.record.attachmentGrp;
             this.convertDate(this.record);
         } else {
@@ -496,7 +466,7 @@ export class TraceableElementTransactionsFormView extends BaseComponentControlle
     convertDate(record) {
         this.dateUidConfirmed = dateToFrmtDateDetailed( record.dateUidConfirmed );
         this.dateModifiedString = dateToFrmtDateDetailed(record.dateModified) ;
-        this.record.opdatetime = frmtDateToDate( record.opdatetime );//*TODO
+        this.record.opdatetime = frmtDateToDate( record.opdatetime );
     }
 
     loadCommentsData() {
@@ -715,7 +685,7 @@ export class TraceableElementTransactionsFormView extends BaseComponentControlle
     openWorkOrderFindFormModal(fldName: string) {
         this.fldName = fldName;
         this.workOrderFindForm.loadComponent().then(element => {
-            element.showFindForm(false, false, 'parent'); //*TODO
+            element.showFindForm(false, false, 'parent');
         });
     }
 
@@ -900,19 +870,6 @@ export class TraceableElementTransactionsFormView extends BaseComponentControlle
         return this.isSfeReadOnly || this.isTraceElemTransactionsViewOnly();
     }
 
-    // getEditorConfigSpecIns() {//TODO
-    //     let self = this;
-    //     let editorConfig = this.getDefaultHtmlEditorConfig();
-    //     editorConfig.height = 250;
-    //     editorConfig.readOnly = 'true';
-    //     editorConfig.bindingOptions = {
-    //         "value":    'snSpecInstText',
-    //         "readOnly": 'true',
-    //         "disabled": 'false'
-    //     };
-    //     return editorConfig;
-    // }
-
     setSpecInst() {
         if (document.getElementById('opInstDiv')) {
             document.getElementById('opInstDiv').innerHTML = "";
@@ -982,7 +939,7 @@ export class TraceableElementTransactionsFormView extends BaseComponentControlle
                 //this.customElementData[element.bindValue4] = element.maxLimitTc;
                 }
                 if (element.elementType === 'attachmentbarWithTextarea') {
-                    element.attachmentSettings = this.getAttachmentSettings(); //*TODO
+                    element.attachmentSettings = this.getAttachmentSettings();
                 }
                 if (element.elementType === 'spcDataEntry') {
                     element.startSessionEventName = 'startSessionEvent';
@@ -1002,7 +959,6 @@ export class TraceableElementTransactionsFormView extends BaseComponentControlle
                     element.spcDataEntryListContainer = this.enums.SPC_DATA_ENTRY_LIST_CONTAINER + element.label;
                     element.spcDataEntryGenericName = this.enums.SPC_DATA_ENTRY_GENERIC_NAME + element.label;
                     element.spcDataEntryList = element.spcDataEntryList || [];
-                    //element.spcDataEntryListConfig = this.getSpcDataEntryGridConfig(element);//*TODO
                     element.spcDataEntryListConfig = GridComponent.getGridDefaultConfig(element.spcDataEntryListContainer);
                     element.spcDataEntryCanEdit = this.sfeDomain.currentOperationInfo.woOperationStepRecord.operationStatus != 'C';
                 }
@@ -1203,7 +1159,7 @@ export class TraceableElementTransactionsFormView extends BaseComponentControlle
         }
     }
 
-    getAttachmentSettings() { //TODO
+    getAttachmentSettings() {
         let attachmentSetting = {
             "isViewOnly":          true,
             "moduleType":          "SN",
@@ -1219,11 +1175,11 @@ export class TraceableElementTransactionsFormView extends BaseComponentControlle
         return attachmentSetting;
     }
 
-    getElementIdFromID(id) {//TODO
+    getElementIdFromID(id) {
         return id && isNaN(id) ? id.split('-', 1)[0] : id;
     }
 
-    sortCustomDataByDisplayOrder(gridData) {//TODO
+    sortCustomDataByDisplayOrder(gridData) {
         var i = 0;
         if (gridData && gridData.length > 0) {
             gridData.sort((a, b)=>{
@@ -1571,7 +1527,7 @@ export class TraceableElementTransactionsFormView extends BaseComponentControlle
                                     this.getMemoTextByMtsn(dataFromDb[i].textMtsn).then(data => {
                                         this.customElementInstData[dataFromDb[i].elementId] = data.text;
                                         this.customDataCaptureInstView[j].memoTextOriginal = lodash.cloneDeep(this.customElementInstData[dataFromDb[i].elementId]);
-                                    }); //TODO
+                                    });
                                 } else {
                                     this.customElementInstData[dataFromDb[i].elementId] = "";
                                 }
@@ -1589,7 +1545,7 @@ export class TraceableElementTransactionsFormView extends BaseComponentControlle
                                         let fields = JSON.parse(data.text);
                                         this.customDataCaptureInstView[j].showSpcDataEntryGrid = fields.showSpcDataEntryGrid || false;
                                         this.customDataCaptureInstView[j].spcDataEntryList = fields.spcDataEntryList || [];
-                                    }); //TODO
+                                    });
                                 }
                                 break;
                             }
@@ -1654,7 +1610,7 @@ export class TraceableElementTransactionsFormView extends BaseComponentControlle
         // this.customDataCalc();
     }
 
-    getMemoTextByMtsn(mtsn: number) {//TODO
+    getMemoTextByMtsn(mtsn: number) {
         let params: MemoRequestDTO = {
             "businessUnit": this.userData.businessUnit,
             "moduleType": 'SN',
@@ -1667,19 +1623,6 @@ export class TraceableElementTransactionsFormView extends BaseComponentControlle
             }
         });
     }
-
-    // getEditorConfigCommHist() { TODO
-    //     let self = this;
-    //     let editorConfig = this.getDefaultHtmlEditorConfig();
-    //     editorConfig.height = 250;
-    //     editorConfig.readOnly = 'true';
-    //     editorConfig.bindingOptions = {
-    //         "value":    'snCommentsHist',
-    //         "readOnly": 'true',
-    //         "disabled": 'false'
-    //     };
-    //     return editorConfig;
-    // }
 
     setEditorConfigCommHist() {
         let editorConfig = getDefaultHtmlEditorConfig();
@@ -1743,16 +1686,14 @@ export class TraceableElementTransactionsFormView extends BaseComponentControlle
     updateRecordAndSave(ncsn) {
         this.record.ncsn = ncsn;
         this.domain.currentSelectedRecord = lodash.cloneDeep(this.record);
-        this.domain.dispatchEvent('UPDATE_RECORD_AND_SAVE'); //TODO
+        this.domain.dispatchEvent('UPDATE_RECORD_AND_SAVE');
     }
 
     getToolNumEntry() {
         return {
-            //"toolNumEntry": {//TODO
-                "toolNumDesc":        "",
-                "toolNum":            "",
-                "toolBeingValidated": false
-            //}
+            "toolNumDesc":        "",
+            "toolNum":            "",
+            "toolBeingValidated": false
         };
     }
 
@@ -1834,24 +1775,6 @@ export class TraceableElementTransactionsFormView extends BaseComponentControlle
     }
 
     validateToolNumber(toolNum, toolUsage, gageValidate) {
-        // var deferred = this.$q.defer(); //TODO
-        // let validation = {};
-        // const dupExits = toolUsage.some(row => {
-        //     return (row.toolNum === toolNum);
-        // });
-
-        // if (dupExits) {
-        //     validation.validated = false;
-        //     validation.message = "The Tool " + toolNum + ", has already been entered.";
-        //     validation.askToContinue = false;
-        //     validation.toolNumDesc = "";
-        //     deferred.resolve(validation);
-        // } else {
-        //     this.doToolValidation(toolNum, gageValidate).then(result => {
-        //         deferred.resolve(result);
-        //     });
-        // }
-        // return deferred.promise;
         let validation: any = {};
         const dupExits = toolUsage.some(row => {
             return (row.toolNum === toolNum);
@@ -1873,7 +1796,7 @@ export class TraceableElementTransactionsFormView extends BaseComponentControlle
             "module":          "SN",
             "toolNum":         toolNumEntry.toolNum,
             "loginid":         this.userData.loginId,
-            "dateUsed":        null, //TODO
+            "dateUsed":        null,
             "businessUnit":    this.userData.businessUnit,
             "partNumber":      this.record.partNumber ? this.record.partNumber : null,
             "workOrder":       this.record.workOrder ? this.record.workOrder : null,
@@ -1933,25 +1856,18 @@ export class TraceableElementTransactionsFormView extends BaseComponentControlle
                 "stepOrderSub": this.record.stepOrderSub ? this.record.stepOrderSub : null,
                 "businessUnit": this.userData.businessUnit
             };
-            this.traceableElementTransactionsFormViewService.sfeDeleteTool(params).subscribe(result => result); //Delete from database. //TODO
+            this.traceableElementTransactionsFormViewService.sfeDeleteTool(params).subscribe(result => result); //Delete from database.
             shopToolsGridData.splice(index, 1); //Delete tool from tool storage array.
         }
     }
 
-    modalContinue() { //TODO
+    modalContinue() {
         hideModal('#warningMessYesNo');
         this.modalYesEvent(this.toolNumEntry, this.shopToolsGridData);
         this.modalYesEvent = null;
-        //this.doFocus();
     }
 
-    warningMessOkClick() { //TODO
-        // if (this.isToolsValidationFail) {
-        //     angular.element("#assetUsageModal").modal("show");
-        // }
-        // this.warningMessOkEvent();
-        // this.warningMessOkEvent = this.defaultWarningOkEvent;
-
+    warningMessOkClick() {
         let action = this.warningMessOkEvent;
         this.warningMessOkEvent = null;
         if (action) {
@@ -1989,7 +1905,6 @@ export class TraceableElementTransactionsFormView extends BaseComponentControlle
     }
 
     isTraceElemTransactionsViewOnly() {
-        this.sfeDomain.userHasSkill = true; //TODO
         let isViewOnly = false;
         if ((this.domain.accessType != null && this.domain.accessType != 'E') || !this.domain.currentSelectedRecord || this.domain.currentSelectedRecord.rstatus != 'A'
             || this.domain.currentSelectedRecord.businessUnit != this.userData.businessUnit || !this.sfeDomain.userHasSkill) {
