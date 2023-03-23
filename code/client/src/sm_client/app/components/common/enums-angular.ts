@@ -1475,6 +1475,14 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
   MASS_UPDATE_WO_WORK_INSTRUCTION_GRID_CONTAINER = "massUpdateWoWorkInstructionGridContainer",
   MASS_UPDATE_WO_OPERATION_STEPS_WORK_INSTRUCTION_GRID_CONTAINER = "massUpdateWoOperationStepsWorkInstructionGridContainer",
 
+  
+ //Ip inspection maintenance
+ IP_MAIN_LIST_GRID_CONTAINER = 'ipMainListGridContainer',
+ IP_MAIN_LIST_GRID_GENERIC_NAME = 'ipMainListGridGenericName',
+ IP_MAIN_SERIAL_GRID_CONTAINER = 'ipMainSerialGridContainer',
+ IP_MAIN_SERIAL_GRID_GENERIC_NAME = 'ipMainSerialGridGenericName',
+
+
   SPECIFIC_CALIBRATION_HISTORY_LIST_GRID_CONTAINER = 'specificCalibrationHistoryListGridContainer',
   SPECIFIC_CALIBRATION_HISTORY_LIST_GENERIC_NAME = 'specificCalibrationHistoryListGenericName',
 
@@ -1485,6 +1493,7 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
   SPECIFIC_CALIBRATION_COPY_WIZ_CURR_SELECT_GENERIC_NAME = 'specificCalibrationCopyWizCurrSelectGenericName',
   SPECIFIC_CALIBRATION_COPY_WIZ_PREV_DATA_GRID_CONTAINER = 'specificCalibrationCopyWizPrevDataGridContainer',
   SPECIFIC_CALIBRATION_COPY_WIZ_PREV_DATA_GENERIC_NAME = 'specificCalibrationCopyWizPrevDataGenericName',
+
 }
 
 export enum FIND_FORM_USE_CASES {

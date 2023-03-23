@@ -314,6 +314,8 @@
         {{options.data.modLinkNum}}
         <i *ngIf="!options.data.modLinkNum || caLinkedDocumentModified" class="fa fa-ellipsis-v absolute-icon-middle-right"
             (click)="openLinkedDocumentFindForm(options.rowIndex)"></i>
+        <i *ngIf="options.data.modLinkNum" class="fa fa-external-link pull-right cell-external-link"
+            (click)="navigateToLinkedDocument(options.rowIndex)"></i>
     </div>
 </ng-template>
 
@@ -324,6 +326,8 @@
         </dx-text-box>
         <i *ngIf="!options.data.modLinkNum || caLinkedDocumentModified" class="fa fa-ellipsis-v absolute-icon-middle-right"
             (click)="openLinkedDocumentFindForm(options.rowIndex)"></i>
+        <i *ngIf="options.data.modLinkNum" class="fa fa-external-link pull-right cell-external-link"
+            (click)="navigateToLinkedDocument(options.rowIndex)"></i>
     </div>
 </ng-template>
 
