@@ -1,0 +1,75 @@
+import { NgModule } from "@angular/core";
+import { CommonModule } from "@angular/common";
+import { UIRouterModule } from "@uirouter/angular";
+
+import { ShopFloorExecutionComponent } from "./shopFloorExecution.component";
+import { TipDownloadFileModule } from "../tipBasicComponents/tip-download-file/tip-download-file.module";
+import { TipSfeClockModule } from "../common/tipSfeClockAngular/tipSfeClock.module";
+import { GridModule } from "../tipBasicComponents/grid/grid.module";
+import { DxHtmlEditorModule, DxCheckBoxModule } from "devextreme-angular";
+import { ReassigneeFindFormModule } from "../common/findFormAngular/reassigneeFindForm/reassigneeFindForm.module";
+import { TipAttachmentBarModule } from "../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.module";
+import { PartNumberFindFormModule } from "../common/findFormAngular/partNumberFindForm/partNumberFindForm.module";
+import { shopFloorExecutionState } from "./shopFloorExecution.state";
+import { FormsModule } from "@angular/forms";
+import { BrowserModule } from "@angular/platform-browser";
+import { WorkOrderFindFormModule } from "../common/findFormAngular/workOrderFindForm/workOrderFindForm.module";
+import { OperationFindFormModule } from "../common/findFormAngular/operationFindForm/operationFindForm.module";
+import { TipInfoDrilldownModule } from "../common/tipInfoDrilldown/tipInfoDrilldown.module";
+import { TipZoomMemoFormModule } from "../common/tipZoomMemoForm/tipZoomMemoForm.module";
+import { InventoryItemNumberFindFormModule } from "../common/findFormAngular/inventoryItemNumberFindForm/inventoryItemNumberFindForm.module";
+import { ItemMasterControlFindFormModule } from "../common/findFormAngular/itemMasterControlForm/itemMasterControlForm.module";
+import { MaterialExpirationWarningMessagesModule } from "../common/materialExpirationWarningMessagesAngular/materialExpirationWarningMessages.module";
+import { AssetNumberFindFormModule } from "../common/findFormAngular/assetNumberFindForm/assetNumberFindForm.module";
+import { TipRiTraceSelectModule } from "../common/tipRiTraceSelect/tipRiTraceSelect.module";
+import { NcWorkFlowHoldStatusPromptModule } from "../tipCommonComponents/nc-work-flow-hold-status-prompt/nc-work-flow-hold-status-prompt.module";
+import { TipDateFieldModule } from "../tipBasicComponents/tip-date-field/tip-date-field.module";
+import { SfeListModule } from "./sfeList/sfeList.module";
+import { SfeOperationsModule } from "./sfeOperations/sfeOperations.module";
+import { AngularSplitModule } from "angular-split";
+import { SfeNonconformanceModule } from "./sfeNonconformance/sfeNonconformance.module";
+import { SfeTestInspectModule } from "./sfeTestInspect/sfeTestInspect.module";
+import { TipQaUiModule } from "../tipBasicComponents/tip-qa-ui/tip-qa-ui.module";
+import { SfeInstructionsModule } from "./sfeInstructions/sfeInstructions.module";
+
+@NgModule({
+    imports: [
+        CommonModule,
+        FormsModule,
+        BrowserModule,
+        TipDownloadFileModule,
+        TipSfeClockModule,
+        GridModule,
+        DxHtmlEditorModule,
+        ReassigneeFindFormModule,
+        TipAttachmentBarModule,
+        PartNumberFindFormModule,
+        WorkOrderFindFormModule,
+        OperationFindFormModule,
+        TipInfoDrilldownModule,
+        TipZoomMemoFormModule,
+        ItemMasterControlFindFormModule,
+        InventoryItemNumberFindFormModule,
+        MaterialExpirationWarningMessagesModule,
+        AssetNumberFindFormModule,
+        TipRiTraceSelectModule,
+        NcWorkFlowHoldStatusPromptModule,
+        DxCheckBoxModule,
+        TipDateFieldModule,
+        SfeListModule,
+        SfeOperationsModule,
+        AngularSplitModule,
+        SfeNonconformanceModule,
+        SfeTestInspectModule,
+        TipQaUiModule,
+        SfeInstructionsModule,
+        UIRouterModule.forChild({
+            states: [
+                shopFloorExecutionState
+            ]
+          }),
+    ],
+    declarations: [ShopFloorExecutionComponent]
+})
+
+export class ShopFloorExecutionModule {}

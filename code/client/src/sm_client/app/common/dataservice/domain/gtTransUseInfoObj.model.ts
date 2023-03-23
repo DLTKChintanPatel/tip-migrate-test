@@ -21,4 +21,5 @@ export class GtTransUseInfoObj implements BaseInterface {
     parentIdExpr?: string | number;
     inToolType?: string;
     inStockRoom?: string;
+    partDesc?: string;
 }

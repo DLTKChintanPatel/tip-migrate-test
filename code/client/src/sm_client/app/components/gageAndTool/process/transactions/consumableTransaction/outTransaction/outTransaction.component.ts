@@ -8,10 +8,7 @@ import {UIRouter} from '@uirouter/angular';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { OutTransactionService } from './outTransaction.service';
 import { GRID_CONTAINERS_GENERIC_NAMES } from '../../../../../../components/common/enums-angular';
-import { GridComponent } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
-import { TipGridConfig } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
-import { GridHelper } from 'src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util';
-import { isNullOrEmpty } from '../../../../../../utils/objectUtils';
+import { isNullOrEmpty, isNullOrUndefined } from '../../../../../../utils/objectUtils';
 import { WorkOrderFindFormComponent, WorkOrderFindFormEvent } from '../../../../../common/findFormAngular/workOrderFindForm/workOrderFindForm.component';
 import { LocationFindFormComponent, LocationFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/locationFindForm/locationFindForm.component';
 import { ProjectFindFormComponent, ProjectFindFormEvent } from "../../../../../common/findFormAngular/projectFindForm/projectFindForm.component";
@@ -24,6 +21,9 @@ import { ConsumableTransactionCommonController } from "../consumableTransactionC
 import { ConsumableTransactionService } from '../consumableTransaction.service';
 import { DxHtmlEditorComponent } from 'devextreme-angular';
 import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent } from '../../../../../../../../../src/sm_client/app/utils/dxUtils/dxHtmlUtils';
+import { GridComponent } from '../../../../../tipBasicComponents/grid/grid.component';
+import { GridHelper } from '../../../../../tipBasicComponents/grid/gridHelper.util';
+import { TipGridConfig } from '../../../../../tipBasicComponents/grid/grid.types';
 
 @Component({
 	selector: 'out-transaction',
@@ -71,11 +71,9 @@ export class OutTransaction extends ConsumableTransactionCommonController implem
         super.onInit();
 
         this.activate();
-        let self = this;
-
         this.subscribeToEventQueueService(this.domain, 'TRANSACTIONS_ADDED', () => {
-			self.transactionAdded = true;
-            self.createMapSource();
+			this.transactionAdded = true;
+            this.createMapSource();
             let dataGrid = this.getGridInstance();
             if (dataGrid) {
                 dataGrid.selectAll();
@@ -102,7 +100,7 @@ export class OutTransaction extends ConsumableTransactionCommonController implem
         this.domain.clearTab();
         this.firstLoad = true;
         this.createMapSource();
-        if (this.isNullOrUndefined(this.domain.transactionDate)) {
+        if (isNullOrUndefined(this.domain.transactionDate)) {
             this.outTransactionService.getCurrentDBTime().subscribe(data => {
                 if (data && data.message) {
                     this.domain.transactionDate = new Date();
@@ -277,7 +275,7 @@ export class OutTransaction extends ConsumableTransactionCommonController implem
             this.outTransactionService.checkOutConsumableTransaction(params).subscribe(data => {
                 if (data && data.message) {
                     this.showWarningMessage(data.message);
-                } else if (data && !this.objectIsEmpty(data.fails)) {
+                } else if (data && !isNullOrEmpty(data.fails)) {
                     this.validateCheckOutServerSide(data.fails);
                 } else {
                     this.cancelTransaction();
