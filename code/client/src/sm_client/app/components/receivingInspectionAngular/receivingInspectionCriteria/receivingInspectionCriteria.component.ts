@@ -3115,7 +3115,6 @@ export class ReceivingInspectionCriteria extends ReceivingInspectionCommonContro
 
     openSkillLevelOverride() {
         if (this.domain.selectedCriteria) {
-            // this.findFormLoaded.skillLevelOverrideModal = true;
             this.skillLevelOverrideModal.loadComponent().then( (element) => {
                 element.setup('RI_RESULT','RI', this.domain.selectedCriteria.riResultPk );
             });
@@ -3123,7 +3122,6 @@ export class ReceivingInspectionCriteria extends ReceivingInspectionCommonContro
     }
 
     findFormCommonCrit () {
-        // this.findFormLoaded.commonCriteriaFindForm = true;
         this.commonCriteriaFindForm.loadComponent().then((element)=>{
             element.showFindForm("RI",false);
         });
