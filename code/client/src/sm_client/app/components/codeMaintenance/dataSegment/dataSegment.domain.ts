@@ -19,7 +19,7 @@ export class DataSegmentDomain extends EventQueueService<DataSegmentDomainEventT
     createNewDisable            : boolean;
     currentGridResults          : (TempEmptyModel) [];
     currentRecordIndex          : number;
-    currentSelectedDataSegment  : any[];
+    currentSelectedDataSegment  : any;
     currentSelectedRecord       : TempEmptyModel;
     customDataCalcGridData      : any;
     dataSegmentGridData         : CustomElementDTO[];
@@ -40,6 +40,7 @@ export class DataSegmentDomain extends EventQueueService<DataSegmentDomainEventT
         active: boolean;
         usingChildren: boolean;
     };
+    recordAssetGroupsGridData   : any;
     recordEdited                : boolean;
     retrievalMethods            : any;
     saveDataDisable             : boolean;
