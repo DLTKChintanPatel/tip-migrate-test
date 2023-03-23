@@ -588,7 +588,8 @@ export class LogEventsViewEvent extends BaseComponentController implements OnIni
             } else {
                 // angular.element('#eventDetails').modal('hide');
                 hideModal('#eventDetails');
-                return this.$q.resolve(true);
+                //return this.$q.resolve(true);
+                Promise.resolve(true);
             }
         });
     }
@@ -871,7 +872,8 @@ export class LogEventsViewEvent extends BaseComponentController implements OnIni
                 }
             } );
         } else {
-            return this.$q.resolve([]);
+            //return this.$q.resolve();
+            return Promise.resolve([])
         }
     }
 
