@@ -13,12 +13,13 @@ import { getVariMessage, buildfailedOpCode } from '../../../utils/tipUtils';
 import Enums from '../enums';
 import { TipTwoPaneFormComponent } from '../tipTwoPaneForm/tipTwoPaneForm.component';
 import { NonconformanceFindFormComponent } from '../findFormAngular/nonconformanceFindForm/nonconformanceFindForm.component';
-import { GridComponent, gridGetSelectedRowsDataAll, getGridInstance } from '../../tipBasicComponents/grid/grid.component';
+import { GridComponent } from '../../tipBasicComponents/grid/grid.component';
 import { TipGridColumn, TipGridConfig } from '../../tipBasicComponents/grid/grid.types';
 import { Subject } from 'rxjs';
 import { SfeClockOnOffResponseDTO } from '../../../common/dataservice/dto/sfeClockOnOffResponseDTO.model';
 import { isNullOrEmptyZeroAsNotNull } from 'src/sm_client/app/utils/objectUtils';
 import { UIRouter } from '@uirouter/angular';
+import { Column } from 'devextreme/ui/data_grid';
 
 @Component({
   selector: 'tip-sfe-clock',
@@ -34,6 +35,8 @@ export class TipSfeClockComponent implements OnInit, AfterViewInit {
 	@ViewChild('sfeClockWarningWithGrid', { static: false }) sfeClockWarningWithGrid: ElementRef;
 	@ViewChild('sfeClockYesNoModal', { static: false }) sfeClockYesNoModal: ElementRef;
 	@ViewChild(TipTwoPaneFormComponent) twoPaneForm: TipTwoPaneFormComponent;
+	@ViewChild('sfeClockGrid') sfeClockGrid: GridComponent;
+    
 	@ViewChild(NonconformanceFindFormComponent) nonconformanceFindForm: NonconformanceFindFormComponent;
 
     dataService: DataService;
@@ -531,7 +534,7 @@ export class TipSfeClockComponent implements OnInit, AfterViewInit {
 
     sfeClockMultiOff() {
         $log.info("sfeClockMultiOff");
-        let rows = gridGetSelectedRowsDataAll(this.sfeClockGridContainer);
+        let rows = this.sfeClockGrid.getGridInstance().getSelectedRowsData();
         if (rows.length && this.validateClockMultiOff(rows)) {
             rows.forEach(row => {
                 row.transactType = "O";
@@ -540,7 +543,7 @@ export class TipSfeClockComponent implements OnInit, AfterViewInit {
                 row.modified = true;
             });
 
-            let gridInstance = getGridInstance( this.sfeClockGridContainer );
+            let gridInstance = this.sfeClockGrid.getGridInstance();
             if ( gridInstance ) {
                 gridInstance.clearSelection();
                 gridInstance.repaint();
@@ -573,7 +576,7 @@ export class TipSfeClockComponent implements OnInit, AfterViewInit {
     validateSelectedRowsHaveSameLogin(rows) {
         let rowsToDeselect = rows.filter(row => row.loginid != this.loginid);
         if (rowsToDeselect.length > 0) {
-            let gridInstance = getGridInstance( this.sfeClockGridContainer );
+            let gridInstance = this.sfeClockGrid.getGridInstance();
             if ( gridInstance ) {
                 gridInstance.deselectRows(rowsToDeselect);
                 this.messageDialogBoxService.show(getVariMessage(this.lang, "ON_OR_MORE_LOGIN_ID_ARE_DIFFERENT"),
@@ -1043,7 +1046,7 @@ export class TipSfeClockComponent implements OnInit, AfterViewInit {
                             }
                             this.sfeClockGridOldData = lodash.cloneDeep(this.sfeClockGridData);
                             this.applyFilterToSfeClockData();
-                            let gridInstance = getGridInstance(this.sfeClockGridContainer);
+                            let gridInstance = this.sfeClockGrid.getGridInstance();
                             gridInstance.refresh();
                         }
                     });
@@ -1070,7 +1073,7 @@ export class TipSfeClockComponent implements OnInit, AfterViewInit {
                         } else {
                             self.sfeClockGridData = data.sfeClockData ? data.sfeClockData : [];
                             self.setDefaultTimeChargeTypeForSfeClock(self.sfeClockGridData);
-                            let gridInstance = getGridInstance(this.sfeClockGridContainer);
+                            let gridInstance = this.sfeClockGrid.getGridInstance();
                             gridInstance.refresh();
                         }
                     });
@@ -1716,7 +1719,7 @@ export class TipSfeClockComponent implements OnInit, AfterViewInit {
         this.sfeClockGridData = sfeClockData ? sfeClockData : [];
         this.setDefaultTimeChargeTypeForSfeClock(this.sfeClockGridData);
         this.openMultiClockModal();
-        let gridInstance = getGridInstance(this.sfeClockGridContainer);
+        let gridInstance = this.sfeClockGrid.getGridInstance();
         gridInstance.refresh();
     }
 
@@ -1814,8 +1817,8 @@ export class TipSfeClockComponent implements OnInit, AfterViewInit {
         return gridConfig;
     }
 
-    getListGridColumns(lang) {
-        let columns: Array<TipGridColumn> = [
+    getListGridColumns(lang): TipGridColumn[] {
+        let columns: TipGridColumn[] = [
 
             {
                 "alignment": 'center',
@@ -1984,7 +1987,7 @@ export class TipSfeClockComponent implements OnInit, AfterViewInit {
     }
 
     clockOffForExternalDataSend() {
-        let rows = gridGetSelectedRowsDataAll(this.sfeClockGridContainer);
+        let rows = this.sfeClockGrid.getGridInstance().getSelectedRowsData();
         if (rows && rows.length > 0) {
             let rowsToDeslect = [];
             for (let clockIndex in rows) {
@@ -1993,7 +1996,7 @@ export class TipSfeClockComponent implements OnInit, AfterViewInit {
                 }
             }
             if (rowsToDeslect.length > 0) {
-                let gridInstance = getGridInstance(this.sfeClockGridContainer);
+                let gridInstance = this.sfeClockGrid.getGridInstance();
                 if (gridInstance) {
                     gridInstance.deselectRows(rowsToDeslect);
                     this.messageDialogBoxService.show(getVariMessage(this.lang, "ON_OR_MORE_LOGIN_ID_ARE_DIFFERENT"), this.enums.MESSAGE_DIALOG_BOX.OK);
@@ -2019,7 +2022,7 @@ export class TipSfeClockComponent implements OnInit, AfterViewInit {
     }
 
     markClockedOffRecords(rows) {
-        let gridInstance = getGridInstance(this.sfeClockGridContainer);
+        let gridInstance = this.sfeClockGrid.getGridInstance();
         if (gridInstance && rows) {
             gridInstance.deselectAll();
             for (let i = 0; i < rows.length; i++ ) {
@@ -2041,7 +2044,7 @@ export class TipSfeClockComponent implements OnInit, AfterViewInit {
             } else {
                 this.sfeClockGridData = lodash.cloneDeep(this.sfeClockGridOldData);
             }
-            let gridInstance = getGridInstance(this.sfeClockGridContainer);
+            let gridInstance = this.sfeClockGrid.getGridInstance();
             gridInstance.refresh();
         }
     }
@@ -2065,10 +2068,10 @@ export class TipSfeClockComponent implements OnInit, AfterViewInit {
 
     updateGridColumns() {
         setTimeout(() => {
-            let dataGrid = getGridInstance(this.sfeClockGridContainer);
+            let dataGrid = this.sfeClockGrid.getGridInstance();
             if (dataGrid) {
                 let state = dataGrid.state();
-                dataGrid.option("columns", this.getListGridColumns(this.lang));
+                dataGrid.option("columns", this.getListGridColumns(this.lang) as Column[]);
                 dataGrid.state(state);
                 dataGrid.refresh();
             }

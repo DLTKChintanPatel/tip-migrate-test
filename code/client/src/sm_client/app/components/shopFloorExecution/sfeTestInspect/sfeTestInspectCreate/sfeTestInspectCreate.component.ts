@@ -58,7 +58,7 @@ export class SfeTestInspectCreateComponent extends ShopFloorExecutionCommonContr
     shopToolsGridContainer: string;
     findFormLoaded: any;
     multiDefectGridCanEdit: boolean;
-    validations: any;
+    validations: any = {};
     disableStartingSN: boolean;
     disOkButton: boolean;
     hasCanceledAttachmentBars: boolean;
@@ -242,10 +242,13 @@ export class SfeTestInspectCreateComponent extends ShopFloorExecutionCommonContr
         this.dataObject = {};
         this.allSelected = false;
         this.allowSubmit = false;
-        this.dataObject.serialNumberList = [];
+        this.dataObject.serialNumberList = [""];
         this.dataObject.selectedSerials = [];
         this.dataObject.component = [];
-        this.userData = {};
+        this.dataObject.snSetup = {};
+        this.dataObject.gWorkOrders = {};
+        this.dataObject.operationCustomPopup = {};
+        this.userData = this.dataService.getUser().getUserData();
         this.isMultiple = false;
         this.isSerialized = false;
         this.dataObject.inspQty = null;
@@ -268,6 +271,7 @@ export class SfeTestInspectCreateComponent extends ShopFloorExecutionCommonContr
         this.needsFailChain = false;
         this.dateCodeEntry = {};
         this.currentDateCodeEntry = {};
+        this.assignedSerialNumbers = [];
     }
 
     initMiscObjects(): void {
@@ -366,7 +370,7 @@ export class SfeTestInspectCreateComponent extends ShopFloorExecutionCommonContr
         let stripedHTML = this.stripMetaTitleTag(data.snSpecialInstructionHtmlText);
         data.snSpecialInstructionHtmlText = stripedHTML;
         $("#instructionsMemo").html(data.snSpecialInstructionHtmlText);
-        this.dataObject = data;
+        this.dataObject = data ? data : this.dataObject;
         this.dataObject.isTraceBySerialNumber = this.domain.workOrderSerializable;
         this.isMultiple = data.isSingleOrMultipleDefect !== 'single' && !data.isFailChain;
         this.inpsectImage = data.attachment;
@@ -862,7 +866,7 @@ export class SfeTestInspectCreateComponent extends ShopFloorExecutionCommonContr
                 this.showOkWarningMessageForTestInspCret(this.warningMessage);
             } else if (validRtn.validated && validRtn.askToContinue) {
                 this.warningMessage = validRtn.message + "\r Do you wish to continue?";
-                this.showYesNoWarningMessageForTestInspCret(this.warningMessage, this.doCreateNC)
+                this.showYesNoWarningMessageForTestInspCret(this.warningMessage, this.doCreateNC.bind(this))
             } else if (validRtn.message && validRtn.messageType == 'ERROR') {
                 this.warningMessage = validRtn.message;
                 this.showOkWarningMessageForTestInspCret(this.warningMessage);
@@ -1089,13 +1093,13 @@ export class SfeTestInspectCreateComponent extends ShopFloorExecutionCommonContr
                 this.showOkWarningMessageForTestInspCret(this.warningMessage);
             } else if (validRtn.validated && validRtn.askToContinue) {
                 this.warningMessage = validRtn.message + "\rDo you wish to continue?";
-                this.showYesNoWarningMessageForTestInspCret(this.warningMessage, this.pre2DoTestInspectComplete);
+                this.showYesNoWarningMessageForTestInspCret(this.warningMessage, this.pre2DoTestInspectComplete.bind(this));
             } else if (validRtn.failedField) {
                 this.handleComponentDetailsValidation(validRtn);
             } else if (!validRtn.validated && validRtn.message) {
                 this.warningMessage = validRtn.message.includes("YES_NO") ? this.vari[0][validRtn.message] : validRtn.message;
                 if (this.warningMessage.includes("?")) {
-                    this.showYesNoWarningMessageForTestInspCret(this.warningMessage, this.pre2DoTestInspectComplete);
+                    this.showYesNoWarningMessageForTestInspCret(this.warningMessage, this.pre2DoTestInspectComplete.bind(this));
                 } else {
                     this.showOkWarningMessageForTestInspCret(this.warningMessage);
                 }
@@ -1208,7 +1212,7 @@ export class SfeTestInspectCreateComponent extends ShopFloorExecutionCommonContr
                     if (this.dataObject.snSetup.supplierValidate === 'L') {
                         this.validationWarningMessage = this.vari[0].YES_NO_SUPPLIER_SITECODE;
                         this.supplierNumberField = true;
-                        this.showYesNoWarningMessageForTestInspCret(this.validationWarningMessage, this.modalResponseYes, () =>this.warningResponse(this.gridInstanceTemp) );
+                        this.showYesNoWarningMessageForTestInspCret(this.validationWarningMessage, this.modalResponseYes.bind(this), () =>this.warningResponse(this.gridInstanceTemp) );
                     }
                 } else {
                     this.validationWarningMessage = results.message;
@@ -1886,7 +1890,7 @@ export class SfeTestInspectCreateComponent extends ShopFloorExecutionCommonContr
                 } else if (!data.isValid && this.dataObject.snSetup.componentValidate == 'L') {
                     this.gridInstanceTemp = e;
                     this.validationWarningMessage = this.vari[0].YES_NO_PART_NUMBER;
-                    this.showYesNoWarningMessageForTestInspCret(this.validationWarningMessage, this.modalResponseYes, () =>this.warningResponse(this.gridInstanceTemp) );
+                    this.showYesNoWarningMessageForTestInspCret(this.validationWarningMessage, this.modalResponseYes.bind(this), () =>this.warningResponse(this.gridInstanceTemp) );
                     this.partNumberField = true;
                 }
             });
@@ -2426,6 +2430,11 @@ export class SfeTestInspectCreateComponent extends ShopFloorExecutionCommonContr
                 "tooltip":  ""
             },
             "reqTool": {
+                "required": false,
+                "invalid":  false,
+                "tooltip":  ""
+            },
+            "resultRemarks": {
                 "required": false,
                 "invalid":  false,
                 "tooltip":  ""

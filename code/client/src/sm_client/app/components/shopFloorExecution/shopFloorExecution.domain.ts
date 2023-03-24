@@ -289,7 +289,7 @@ export class ShopFloorExecutionDomain extends EventQueueService<DmDomainEvents,a
     groupManagementInfoForSaveCustomData: OperationStepBatchDTO;
     shopDataOpenedFromGroupManagement: boolean;
     batchInfoFetchedAfterSaving: boolean;
-    shopDataInfo: ShopDataInfoType;
+    shopDataInfo: ShopDataInfoType = {};
     snTransHistSnList: number[];
     customElementDtoList: SfeCustomElementsInfo[][];
     groupManagementWoTabListingSelectedIdx: number;

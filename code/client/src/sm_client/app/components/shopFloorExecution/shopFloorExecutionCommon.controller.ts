@@ -1330,6 +1330,8 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
                 e.rowElement.classList.add('tip-light-gray-background');
             }
         };
+        this.domain.timeLapseNonSerializedBatchSelectGridHelper = new GridHelper(this.tipSharedService.dataService, this.domain.timeLapseNonSerializedBatchSelectGridContainer, 
+            this.domain.timeLapseNonSerializedBatchSelectGenericName, this.domain.timeLapseNonSerializedBatchSelectDataGrid.getGridInstance());
         gridConfig.stateStoring = this.domain.timeLapseNonSerializedBatchSelectGridHelper.initGridStateStoring();
         gridConfig.toolbar = this.domain.timeLapseNonSerializedBatchSelectGridHelper.getToolBarConfig(gridConfig.columns);
 
@@ -2086,7 +2088,7 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
                     this.customDataCaptureView[i].startStampClickEvent = this.startStampClickEvent.bind(this);
                     this.customDataCaptureView[i].stopStampClickEvent = this.stopStampClickEvent.bind(this);
                     this.customDataCaptureView[i].ngChangeEvent = this.customeElementDataUpdated.bind(this);
-                    this.customDataCaptureView[i].dataSourceName = 'customElementData';
+                    this.customDataCaptureView[i].dataSource = this.customElementData;
                     if (this.customDataCaptureView[i].elementType === 'timeControlled') {
                         this.customDataCaptureView[i].width = "col-xs-12 col-sm-8 col-md-8"; //default is 'col-xs-12 col-sm-6 col-md-4'
                         this.customDataCaptureView[i].startDateFieldChangeEvent = this.startStampClickEvent.bind(this);
@@ -2444,7 +2446,7 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
             let unlockBatchPromise = firstValueFrom(this.shopFloorExecutionService.unlockBatchRecord(params, cleanup, hideLoadPanel));
             if (unlockBatchPromise) {
                 return unlockBatchPromise.then(data => {
-                    if (data.message && data.message != "Lock has been removed") {
+                    if (data && data.message && data.message != "Lock has been removed") {
                         //To display any exception
                         this.messageDialogBoxService.show(this.getVariMessage(data.message), MESSAGE_DIALOG_BOX.OK);
                     } else {
@@ -4364,6 +4366,9 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
             this.useLowerLevelTransactionMaterial(e.selectedRowsData[0]);
         };
 
+        this.domain.parentScope.sfeTransactMaterialGridHelper = new GridHelper(this.tipSharedService.dataService, 
+            this.domain.parentScope.sfeTransactMaterialGridContainer, this.domain.parentScope.sfeTransactMaterialGridGenericName, 
+            this.domain.parentScope.sfeTransactMaterialDataGrid.getGridInstance());
         gridConfig.stateStoring = this.domain.parentScope.sfeTransactMaterialGridHelper.initGridStateStoring();
         gridConfig.toolbar = this.domain.parentScope.sfeTransactMaterialGridHelper.getToolBarConfig(gridConfig.columns);
         return gridConfig;  
@@ -4594,6 +4599,10 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
                 }
             }
         };
+
+        this.domain.parentScope.sfeBatchPartialCompletionGridHelper = new GridHelper(this.tipSharedService.dataService, 
+            this.domain.parentScope.sfeBatchPartialCompletionGridContainer, this.domain.parentScope.sfeBatchPartialCompletionGridGenericName, 
+            this.domain.parentScope.sfeBatchPartialCompletionDataGrid.getGridInstance())
 
         gridConfig.stateStoring = this.domain.parentScope.sfeBatchPartialCompletionGridHelper.initGridStateStoring();
         gridConfig.toolbar = this.domain.parentScope.sfeBatchPartialCompletionGridHelper.getToolBarConfig(gridConfig.columns);
@@ -6444,7 +6453,7 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
         let reqToolUsage = objectIsEmpty(groupManagementInfo) ? this.domain.currentOperationInfo.operation.reqToolUsage : groupManagementInfo.reqToolUsage;
         let minToolsRequired = objectIsEmpty(groupManagementInfo) ? this.domain.currentOperationInfo.operation.minToolsRequired : groupManagementInfo.minToolsRequired;
         if (reqToolUsage == 'T' && minToolsRequired) {
-            this.loadShopRecordToolsData(false, groupManagementInfo).then(data => {
+            return this.loadShopRecordToolsData(false, groupManagementInfo).then(data => {
                 if (this.shopToolsGridData && this.shopToolsGridData.length < minToolsRequired) {
                     this.warningMessage = this.vari[0].MINIMUM_TOOLS_PREVENT;
                     if (!objectIsEmpty(groupManagementInfo)) {
@@ -7951,7 +7960,7 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
     loadPieceLevelDataCaptureGrid(groupManagementInfo: OperationStepBatchDTO): void {
         this.pieceLevelElementsGridCanEdit = !this.recordIsViewOnly;
         this.showPieceDataHistory = false;
-        this.pieceLevelElementsConfigGenericName = 'pieceLevelDataCapture' + (!this.objectIsEmpty(groupManagementInfo) ? groupManagementInfo.operationCode : this.domain.currentOperationInfo.woOperationStepRecord.operationCode);
+        this.pieceLevelElementsConfigGenericName = 'pieceLevelDataCapture' + (!objectIsEmpty(groupManagementInfo) ? groupManagementInfo.operationCode : this.domain.currentOperationInfo.woOperationStepRecord.operationCode);
         this.pieceLevelGridFirstRender = true;
         this.pieceLevelElementsGridConfig = this.getPieceLevelElementsGridConfig(this);
         let dataGrid = this.domain.pieceLevelDataCaptureDataGrid.getGridInstance();
@@ -8318,7 +8327,7 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
         if (this.domain.selectedWorkOrderData && this.domain.selectedWorkOrderData.workOrder) {
             let currentOp = this.domain.currentOperationInfo;
             let params: GetGSerialAssignRecordsRequestDTO = {
-                "workOrder":    !this.objectIsEmpty(groupManagementInfo) ? groupManagementInfo.workOrder : this.domain.selectedWorkOrderData.workOrder,
+                "workOrder":    !objectIsEmpty(groupManagementInfo) ? groupManagementInfo.workOrder : this.domain.selectedWorkOrderData.workOrder,
                 "businessUnit": this.userData.businessUnit,
                 "operation":    !objectIsEmpty(groupManagementInfo) ? groupManagementInfo.operationCode : currentOp.woOperationStepRecord.operationCode,
                 "stepOrder":    !objectIsEmpty(groupManagementInfo) ? groupManagementInfo.stepOrder : currentOp.woOperationStepRecord.stepOrder,
@@ -8352,6 +8361,8 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
                 dataGrid.selectRows([this.domain.currentOperationInfo.woOperationStepRecord.stepSn], false);
                 dataGrid.refresh();
             }, 1000);
+        } else if (dataGrid) {
+            dataGrid.selectRowsByIndexes([0]);
         }
     }
 
@@ -8578,17 +8589,19 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
     }
 
     evaluateFormula(id: number): void {
-        for (let item of this.customDataCalcGridData.get(id)) {
-            if (!isNullOrEmpty(item.formula)) {
-                let identifierValues = {};
-                this.customDataCalcGridData.get(id).forEach(element => {
-                    identifierValues[element.identifier] = element.measure ? Number(element.measure) : 0;
-                });
-                let currentFormula = item.formula;
-                for (let key in identifierValues) {
-                    currentFormula = currentFormula.split(key).join(identifierValues[key]);
+        if (this.customDataCalcGridData && this.customDataCalcGridData.has(id)) {
+            for (let item of this.customDataCalcGridData.get(id)) {
+                if (!isNullOrEmpty(item.formula)) {
+                    let identifierValues = {};
+                    this.customDataCalcGridData.get(id).forEach(element => {
+                        identifierValues[element.identifier] = element.measure ? Number(element.measure) : 0;
+                    });
+                    let currentFormula = item.formula;
+                    for (let key in identifierValues) {
+                        currentFormula = currentFormula.split(key).join(identifierValues[key]);
+                    }
+                    item.measure = eval(currentFormula);
                 }
-                item.measure = eval(currentFormula);
             }
         }
     }
