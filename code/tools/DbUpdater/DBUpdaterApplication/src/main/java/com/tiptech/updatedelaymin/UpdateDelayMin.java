@@ -3,18 +3,25 @@ package com.tiptech.updatedelaymin;
 import com.tiptech.dbupdaterapplication.ConnectionSettings;
 import com.tiptech.dbupdaterapplication.Log;
 import com.tiptech.tipqadatamodel.domain.*;
+import com.tiptech.tipqadatamodel.dto.TimeZoneInfo;
+import com.tiptech.tipqadatamodel.util.ConnectionStats;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.util.GetSessionFactoryForConfiguration;
+import org.hibernate.Criteria;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
 import org.hibernate.Transaction;
+import org.hibernate.criterion.*;
 import org.hibernate.query.NativeQuery;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.sql.Timestamp;
-import java.util.Calendar;
-import java.util.Date;
-import java.util.EnumSet;
-import java.util.List;
+import java.time.LocalDateTime;
+import java.time.ZoneId;
+import java.time.ZoneOffset;
+import java.time.ZonedDateTime;
+import java.util.*;
+import java.util.stream.Collectors;
 
 
 public class UpdateDelayMin {
@@ -76,6 +83,19 @@ public class UpdateDelayMin {
         if(startDate == null || endDate == null || (endDate.compareTo(startDate) < 0)) {
 //            throw new IllegalArgumentException("Date parameters are incorrect");
             return 0;
+        }
+
+        //get the time zone for the business unit
+        GBusinessUnit gBusinessUnit = getGBusinessUnit(businessUnit, session);
+        String buTimeZone = "";
+        if (gBusinessUnit != null) {
+            buTimeZone = getBuTimeZone(gBusinessUnit);
+        }
+
+        //if we have a timezone, convert the date from UTC to the desired timezone
+        if (buTimeZone != null && !buTimeZone.isEmpty()) {
+            startDate = convertTimeZone(startDate, "UTC", buTimeZone);
+            endDate = convertTimeZone(endDate, "UTC", buTimeZone);
         }
 
         Date startDateWithoutTime = truncate(startDate);
@@ -450,13 +470,21 @@ public class UpdateDelayMin {
 
 
     void updateDelayMinInAgingTable() {
+        Log.appendLog("Updating Delaymin in APQ aging table.");
         updateApqAgingTable();
+        Log.appendLog("Updating Delaymin in CA aging table.");
         updateCaAgingTable();
+        Log.appendLog("Updating Delaymin in CH aging table.");
         updateChAgingTable();
+        Log.appendLog("Updating Delaymin in CM aging table.");
         updateCmAgingTable();
+        Log.appendLog("Updating Delaymin in DM aging table.");
         updateDmAgingTable();
+        Log.appendLog("Updating Delaymin in FME aging table.");
         updateFmeAgingTable();
+        Log.appendLog("Updating Delaymin in NC aging table.");
         updateNcAgingTable();
+        Log.appendLog("Updating Delaymin in RSK aging table.");
         updateRskAgingTable();
     }
 
@@ -544,5 +572,100 @@ public class UpdateDelayMin {
         }
     }
 
+    public Date convertTimeZone(Date date, String sourceTimeZoneId, String targetTimeZoneId)  {
+        if(date == null) {
+            return null;
+        }
+        if(!shouldConvertTimeZone(date)) {
+            return date;
+        }
+        ZoneId fromTimeZone = ZoneId.of(sourceTimeZoneId);
+        ZoneId toTimeZone = ZoneId.of(targetTimeZoneId);
 
+        LocalDateTime localDateTime = date.toInstant()
+                .atZone(ZoneId.systemDefault())
+                .toLocalDateTime();
+        ZonedDateTime sourceZonedDateTime = ZonedDateTime.of(localDateTime, fromTimeZone);
+        ZonedDateTime targetZonedDateTime = sourceZonedDateTime.withZoneSameInstant(toTimeZone);
+        return Timestamp.valueOf(targetZonedDateTime.toLocalDateTime());
+    }
+
+    public boolean shouldConvertTimeZone(Date date) {
+        return !truncate(date).equals(date);
+    }
+
+    public GBusinessUnit getGBusinessUnit(String businessUnit, Session session) {
+        DetachedCriteria maxRevisionQuery = DetachedCriteria.forClass(GBusinessUnit.class);
+        Projection proj = Projections.max("businessUnitRev");
+        maxRevisionQuery.add(Restrictions.eq("businessUnit", businessUnit));
+        maxRevisionQuery.add(Restrictions.eq("RStatus", "A"));
+        maxRevisionQuery.setProjection(proj);
+
+        Criteria cr = session.createCriteria(GBusinessUnit.class);
+        cr.add(Restrictions.eq("businessUnit", businessUnit));
+        cr.add(Subqueries.propertyEq("businessUnitRev", maxRevisionQuery));
+        GBusinessUnit gBusinessUnit = (GBusinessUnit) cr.uniqueResult();
+        return gBusinessUnit;
+    }
+
+    @Transactional
+    public String getBuTimeZone(GBusinessUnit gBusinessUnit) {
+        String buTimeZone = null;
+        if (gBusinessUnit != null && gBusinessUnit.getgBusinessUnitExt() != null) {
+            buTimeZone = gBusinessUnit.getgBusinessUnitExt().getTimeZoneId();
+        } else {
+            buTimeZone = getDatabaseServerTimeZoneId();
+        }
+        return buTimeZone;
+    }
+
+    public String getDatabaseServerTimeZoneId() {
+        String offset = getDatabaseTimeZoneOffset();
+        List<TimeZoneInfo> allTimeZoneList = getAllTimeZoneList();
+        List<TimeZoneInfo> timeZoneInfoListOfCurrentOffset = allTimeZoneList.stream().filter(timeZoneInfo -> timeZoneInfo.getOffset().equals(offset))
+                .collect(Collectors.toList());
+        return timeZoneInfoListOfCurrentOffset.get(0).getZoneId();
+    }
+
+    public String getDatabaseTimeZoneOffset() {
+        String offsetString = null;
+        try {
+            Session session = sessionFactory.getCurrentSession();
+            StringBuilder sql = new StringBuilder(1024);
+            if (ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.ORACLE)) {
+                sql.append("SELECT TO_CHAR(SYSTIMESTAMP, 'TZR') FROM dual");
+            } else {
+                sql.append("SELECT  FORMAT(SYSDATETIMEOFFSET(), 'zzz')");
+            }
+            NativeQuery query = session.createNativeQuery(sql.toString());
+            offsetString = (String) query.uniqueResult();
+        } catch (Exception ex) {
+            ex.printStackTrace();
+            Log.appendLog("Error encountered while trying to get the DB Timezone Offset");
+        }
+        return offsetString;
+    }
+
+    public List<TimeZoneInfo> getAllTimeZoneList() {
+        Set<String> timeZones = ZoneId.getAvailableZoneIds();
+        LocalDateTime localDateTime = LocalDateTime.now();
+        List<TimeZoneInfo> timeZoneInfoList = new ArrayList<>();
+
+        for(String zoneId : timeZones) {
+            // Excluding deprecated Unix timezones (starting with SystemV)
+            if (zoneId.contains("SystemV")) {
+                continue;
+            }
+            TimeZoneInfo timeZoneInfo = new TimeZoneInfo();
+            ZonedDateTime zonedDateTime = localDateTime.atZone(ZoneId.of(zoneId));
+            ZoneOffset zoneOffset = zonedDateTime.getOffset();
+            String offset = zoneOffset.getId().replaceAll("Z", "+00:00");
+
+            timeZoneInfo.setZoneId(zoneId);
+            timeZoneInfo.setOffset(offset);
+            timeZoneInfo.generateLabel();
+            timeZoneInfoList.add(timeZoneInfo);
+        }
+        return timeZoneInfoList;
+    }
 }

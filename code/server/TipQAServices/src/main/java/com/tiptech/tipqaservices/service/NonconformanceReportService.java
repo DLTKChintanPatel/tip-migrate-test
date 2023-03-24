@@ -28,6 +28,7 @@ import com.tiptech.tipqadatamodel.dao.NcTypeDAO;
 import com.tiptech.tipqadatamodel.dao.NonconformanceDAO;
 import com.tiptech.tipqadatamodel.dao.NonconformanceTaskDAO;
 import com.tiptech.tipqadatamodel.dao.SupplierMasterDAO;
+import com.tiptech.tipqadatamodel.dao.WorkCenterDAO;
 import com.tiptech.tipqadatamodel.domain.AcIds;
 import com.tiptech.tipqadatamodel.domain.AcIdsBum;
 import com.tiptech.tipqadatamodel.domain.GApprGroups;
@@ -57,6 +58,7 @@ import com.tiptech.tipqadatamodel.domain.NclineC;
 import com.tiptech.tipqadatamodel.domain.NclineCls;
 import com.tiptech.tipqadatamodel.domain.NclineD;
 import com.tiptech.tipqadatamodel.domain.Nonconform;
+import com.tiptech.tipqadatamodel.domain.GWorkCenter;
 import com.tiptech.tipqadatamodel.dto.AttachmentRequestDTO;
 import com.tiptech.tipqadatamodel.dto.AttachmentResponseDTO;
 import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
@@ -260,6 +262,9 @@ public class NonconformanceReportService {
 
     @Autowired
     private GApprovalGroupsDAO gApprovalGrpDao;
+
+    @Autowired
+    private WorkCenterDAO workCenterDAO;
     
     @Transactional
     public ReportResponseDTO generateNcReportFromUI(NcReportRequestDTO request) throws JRException, IOException, Exception {
@@ -481,6 +486,16 @@ public class NonconformanceReportService {
         }
         multipleReceiver = multipleReceiver.stream().distinct().collect(Collectors.toList());
         ncRecord.setNcRecNum(multipleReceiver.size() > 0 ? String.join(", ", multipleReceiver) : null);
+        String workCenter = ncRecord.getWorkCenter();
+        if (!isNullorEmpty(workCenter)) {
+            GWorkCenter wcRec = workCenterDAO.getWorkCenter(ncRecord.getWorkCenter(), buList);
+            if (wcRec != null) {
+                ncRecord.setWorkCenter(new StringBuilder(workCenter)
+                        .append(" - ")
+                        .append(wcRec.getWcDesc())
+                        .toString());
+            }
+        }
 
         ncIdentificationData.add(ncRecord);
 
