@@ -6,6 +6,12 @@ import { SnParams }  from './snParams.component';
 import { snParamsState } from './snParams.state';
 import { SnParamsValidationModule } from "./snParamsValidation/snParamsValidation.module";
 import { SnParamsTraceableConfigModule } from "./snParamsTraceableConfig/snParamsTraceableConfig.module";
+import { SnParamsHistListModule } from "./snParamsHistList/snParamsHistList.module";
+import { SnParamsCodeUsageModule } from "./snParamsCodeUsage/snParamsCodeUsage.module";
+import { SnParamsDeviceApprModule } from "./snParamsDeviceAppr/snParamsDeviceAppr.module";
+import { SnParamsTestInspectionModule } from "./snParamsTestInspection/snParamsTestInspection.module";
+import { SnParamsOperationRoutesModule } from "./snParamsOperationRoutes/snParamsOperationRoutes.module";
+import { SnParamsCommentsModule } from "./snParamsComments/snParamsComments.module";
 
 @NgModule({
   imports: [
@@ -16,15 +22,14 @@ import { SnParamsTraceableConfigModule } from "./snParamsTraceableConfig/snParam
         snParamsState
       ]
     }),
+    SnParamsHistListModule,
     SnParamsValidationModule,
+    SnParamsCodeUsageModule,
     SnParamsTraceableConfigModule,
-    // SnParamsListModule,
-    // SnParamsIntegrationModule,
-    // SnParamsHistoryModule,
-    // SnParamsEscalationModule,
-    // SnParamsCommentsModule,
-    // SnParamsActivationModule,
-    // SnParamsCalibrationModule,
+    SnParamsDeviceApprModule,
+    SnParamsTestInspectionModule,
+    SnParamsOperationRoutesModule,
+    SnParamsCommentsModule,
     // SnParamsUiConfigModule,
   ],
   declarations: [ SnParams ],
