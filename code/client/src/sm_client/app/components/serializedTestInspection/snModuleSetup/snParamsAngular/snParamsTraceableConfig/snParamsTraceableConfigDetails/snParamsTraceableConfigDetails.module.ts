@@ -2,12 +2,12 @@ import { NgModule } from "@angular/core";
 import { CommonModule } from "@angular/common";
 import { FormsModule } from '@angular/forms';
 import { UIRouterModule } from "@uirouter/angular";
-import { NotificationTemplateFindFormModule } from "../../../common/findFormAngular/notificationTemplateFindForm/notificationTemplateFindForm.module";
-import { SnParamsActivation }  from './snParamsActivation.component';
-import { snParamsActivationState } from './snParamsActivation.state';
+import { SnParamsTraceableConfigDetails }  from './snParamsTraceableConfigDetails.component';
+import { snParamsTraceableConfigDetailsState } from './snParamsTraceableConfigDetails.state';
 import { BrowserModule } from "@angular/platform-browser";
 import { TipAttributeDirectivesModule } from "src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module";
 import { OperationFindFormModule } from "src/sm_client/app/components/common/findFormAngular/operationFindForm/operationFindForm.module";
+import { NotificationTemplateFindFormModule } from "src/sm_client/app/components/common/findFormAngular/notificationTemplateFindForm/notificationTemplateFindForm.module";
 
 @NgModule({
   imports: [
@@ -19,13 +19,13 @@ import { OperationFindFormModule } from "src/sm_client/app/components/common/fin
     OperationFindFormModule,
     UIRouterModule.forChild({
       states: [
-        snParamsActivationState
+        snParamsTraceableConfigDetailsState
       ]
     })
   ],
-  declarations: [ SnParamsActivation ],
+  declarations: [ SnParamsTraceableConfigDetails ],
   entryComponents: []
 })
-class SnParamsActivationModule { }
+class SnParamsTraceableConfigDetailsModule { }
 
-export { SnParamsActivationModule };
+export { SnParamsTraceableConfigDetailsModule };

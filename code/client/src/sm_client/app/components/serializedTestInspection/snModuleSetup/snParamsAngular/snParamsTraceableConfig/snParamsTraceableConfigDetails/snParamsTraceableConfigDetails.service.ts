@@ -6,13 +6,10 @@ import { BusinessUnitOnlyRequestDTO } from 'src/sm_client/app/common/dataservice
 @Injectable({
   providedIn: 'root',
 })
-export class SnParamsActivationService {
+export class SnParamsTraceableConfigDetailsService {
 
-    constructor(private angularDataService: AngularDataService) {
+    constructor() {
     }
 
-    getDmProcessHeaderList(params: BusinessUnitOnlyRequestDTO) {
-        return this.angularDataService.getDmProcessHeaderList(params).pipe(map(result => result.body));
-    }
 }
 

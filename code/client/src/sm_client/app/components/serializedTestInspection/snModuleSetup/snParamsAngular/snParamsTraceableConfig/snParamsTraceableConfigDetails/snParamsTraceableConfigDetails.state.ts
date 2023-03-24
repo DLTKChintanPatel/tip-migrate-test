@@ -1,8 +1,8 @@
 import {Ng2StateDeclaration} from "@uirouter/angular";
-import { SnParamsActivation } from './snParamsActivation.component';
+import { SnParamsTraceableConfigDetails } from './snParamsTraceableConfigDetails.component';
 
-export const snParamsActivationState: Ng2StateDeclaration = { 
-  name: "app.snparams.snparamsactivation",
-  url: "/snparamsactivation",
-  component: SnParamsActivation,
+export const snParamsTraceableConfigDetailsState: Ng2StateDeclaration = { 
+  name: "app.snparams.snparamstraceableconfig.details",
+  url: "/snparamstraceableconfig",
+  component: SnParamsTraceableConfigDetails,
 };

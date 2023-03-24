@@ -238,10 +238,10 @@
     </div>
 </div>
 
-<tip-operation-find-form [lang]="vari[0]" [lookupParams]="findFormParams" *ngIf="domain.operationFindForm.componentLoaded" (onOkClicked)="operationFindFormGridClickOK($event)"></tip-operation-find-form>
+<tip-operation-find-form [lang]="vari[0]" [lookupParams]="operationLookupParams" *ngIf="operationFindForm.componentLoaded" (onOkClicked)="selectOperationFind($event)"></tip-operation-find-form>
 
 <tip-notification-template-find-form 
-    [lang]="vari[0]"  moduleType="GT" [templateDescriptionFromParent]="alreadySelectedTemplateDescription"
+    [lang]="vari[0]"  [moduleType]="templateSelect" [templateDescriptionFromParent]="alreadySelectedTemplateDescription"
     (onOkClicked)="notificationTemplateGridClickOK($event)" 
     *ngIf="notificationTemplateFindForm.componentLoaded">
 </tip-notification-template-find-form>
