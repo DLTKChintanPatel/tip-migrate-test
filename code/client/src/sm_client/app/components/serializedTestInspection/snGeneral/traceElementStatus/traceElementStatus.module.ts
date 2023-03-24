@@ -1,7 +1,6 @@
 import { CommonModule } from "@angular/common";
 import { NgModule } from "@angular/core";
 import { UIRouterModule } from "@uirouter/angular";
-
 import { TraceElementStatusQueryModule } from './traceElementStatusQuery/traceElementStatusQuery.module';
 import { TraceElementStatusListModule } from './traceElementStatusList/traceElementStatusList.module';
 import { TraceElementStatusFormViewModule } from './traceElementStatusFormView/traceElementStatusFormView.module';
@@ -14,18 +13,18 @@ import { WorkOrderFindFormModule } from "src/sm_client/app/components/common/fin
 @NgModule({
   imports: [
     CommonModule,
-    UIRouterModule.forChild({
-      states: [
-        traceElementStatusState
-      ]
-    }),
     TraceElementStatusQueryModule,
     TraceElementStatusListModule,
     TraceElementStatusFormViewModule,
     GenericCodeMaintenanceModule,
     GenericCodeMaintenanceHeaderButtonRowModule,
     GenericCodeMaintenanceTabsModule,
-    WorkOrderFindFormModule
+    WorkOrderFindFormModule,
+    UIRouterModule.forChild({
+      states: [
+        traceElementStatusState
+      ]
+    }),
   ],
   declarations: [ TraceElementStatus ],
   entryComponents: []

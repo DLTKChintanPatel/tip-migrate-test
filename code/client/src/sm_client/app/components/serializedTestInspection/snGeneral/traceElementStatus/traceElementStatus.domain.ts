@@ -22,7 +22,7 @@ export class TraceElementStatusDomain extends EventQueueService<TraceElementStat
     originalSelectedRecord: TraceElementQueryResponseObj;
     originalGridData: (TraceElementQueryResponseObj) []; 
     newRecord: boolean;
-    queryData: any; //Add properties, or create a separate type for queryData
+    queryData: any;
     businessUnit: string;
     dataGrid: GridComponent;
     gridSettings: any;
@@ -34,13 +34,8 @@ export class TraceElementStatusDomain extends EventQueueService<TraceElementStat
 
     constructor () {
         super();
-        // Country code is bu Independent, if your module is not bu independent set false here;
         this.buIndependent = true;
-        // Set your menu access param key here
         this.menuAccessKey = 'SNfrmSnItemStatus214';
-
-        // Returns tab list of 3 tabs - Query, List, Form View - Check method info
-        // In case your tabs are different add to the default list or prepare your own list.
         this.tabInfoList = GenericCodeMaintenanceUtils.getDefaultTabInfoList("app.traceelementstatus");
         this.clear();
         this.clearQueryData();

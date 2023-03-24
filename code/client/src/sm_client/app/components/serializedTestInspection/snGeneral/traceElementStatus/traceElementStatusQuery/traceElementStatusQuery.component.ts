@@ -105,44 +105,13 @@ export class TraceElementStatusQuery extends BaseComponentController implements 
     ngOnInit(): void {
         super.onInit();
 
-        if (this.stateParams && this.stateParams.accessType) { //TODO
+        if (this.stateParams && this.stateParams.accessType) {
             this.domain.accessType = this.stateParams.accessType;
         }
         this.userData = this.dataService.getUser().getUserData();
         this.partNumberMRUValues = this.dataService.getMRUList("partNumberMRU");
         this.workOrderMRUValues = this.dataService.getMRUList("workOrderMRU");
         this.workCenterMRUValues = this.dataService.getMRUList("workCenterMRU");
-
-        var self = this;
-
-        // $scope.checkBoxToggled = function (e) { //TODO
-        //     $log.info(e);
-        //     if (e.value == undefined) {
-        //         /**
-        //          * Return - in this case, else we get into a loop
-        //          *  and go out of stack.
-        //          */
-        //         return;
-        //     }
-        //     if (e.previousValue) {
-        //         /** Handles the case when the previous value is true */
-        //         $("#" + e.element.context.id).dxCheckBox({
-        //             "value": false
-        //         });
-        //     } else {
-        //         if (e.previousValue === false) {
-        //             /** Handles the case when the previous value is defined and is false */
-        //             $("#" + e.element.context.id).dxCheckBox({
-        //                 "value": undefined
-        //             });
-        //         } else {
-        //             /** Handles the case when the previous value is undefined */
-        //             $("#" + e.element.context.id).dxCheckBox({
-        //                 "value": true
-        //             });
-        //         }
-        //     }
-        // };
 
         this.subscribeToEventQueueService(this.domain, 'LANGUAGE_READY', ()=> {
             this.vari = this.dataService.returnLanguage();
@@ -151,7 +120,7 @@ export class TraceElementStatusQuery extends BaseComponentController implements 
         if (!this.tipSharedService.rootScope.previousState.includes('traceelementstatus')) {
             this.initializeVariables();
         }
-        this.initializeWorkOrderStatuseLists(); //TODO
+        this.initializeWorkOrderStatuseLists();
         
         this.domain.setCurrentGridResults(this.domain.originalGridData);
     }
@@ -246,7 +215,7 @@ export class TraceElementStatusQuery extends BaseComponentController implements 
     
     openWorkOrderFindFormModal() {
         this.workOrderFindFormComponent.loadComponent().then(element => {
-            element.showFindForm(false, false, 'parent'); //TODO
+            element.showFindForm(false, false, 'parent');
         });
     }
 

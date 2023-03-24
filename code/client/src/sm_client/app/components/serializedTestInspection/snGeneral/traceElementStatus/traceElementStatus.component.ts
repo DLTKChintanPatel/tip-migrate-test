@@ -49,7 +49,7 @@ export class TraceElementStatus extends BaseComponentController implements OnIni
     ngOnInit(): void {
         super.onInit();
         this.domain.onBusinessUnitUpdated(this.userData);
-        this.domain.accessType = this.userData.menuAccessMap.SNfrmSnItemStatus214.accessType; //TODO
+        this.domain.accessType = this.userData.menuAccessMap.SNfrmSnItemStatus214.accessType;
         this.userData = this.dataService.getUser().getUserData();
 
         var self = this;
@@ -126,7 +126,7 @@ export class TraceElementStatus extends BaseComponentController implements OnIni
 
     saveDataToDb (isDeleting) {
         $log.info( "saveDataToDb" );
-        if (this.domain.currentSelectedRecord) { //TODO
+        if (this.domain.currentSelectedRecord) {
             this.domain.currentSelectedRecord.opdatetime = dateToFrmtDate(this.domain.currentSelectedRecord.opdatetime);
             if (this.domain.currentSelectedRecord.workOrder && (!isDeleting || this.domain.currentSelectedRecord.snTransCurrPk == 0)) {
                 this.dataService.addMRUEntry('workOrderMRU', this.domain.currentSelectedRecord.workOrder);
@@ -167,7 +167,7 @@ export class TraceElementStatus extends BaseComponentController implements OnIni
                         }
                         if ( this.domain.currentGridResults && this.domain.currentGridResults.length > 0 ) {
                             let rowIndex = this.domain.originalGridData.findIndex( row => row.snTransCurrPk == this.domain.currentSelectedRecord.snTransCurrPk );
-                            this.domain.currentGridResults.splice( this.domain.currentRecordIndex, 1 ); //TODO
+                            this.domain.currentGridResults.splice( this.domain.currentRecordIndex, 1 );
                             if (this.domain.currentGridResults.length > 0) {
                                 if (rowIndex > 0) {
                                     this.domain.currentRecordIndex--;
@@ -207,5 +207,4 @@ export class TraceElementStatus extends BaseComponentController implements OnIni
         }
         return true;
     }
-
 }

@@ -125,7 +125,7 @@ export class TraceElementStatusFormView extends BaseComponentController implemen
 
         this.loadDates();
 
-        if(!this.domain.currentSelectedRecord) { //TODO
+        if(!this.domain.currentSelectedRecord) {
             this.domain.currentSelectedRecord = {};
         }
     }
@@ -143,7 +143,6 @@ export class TraceElementStatusFormView extends BaseComponentController implemen
     }
 
     validationCheck(): boolean {
-        // Add your validations here
         return false;
     }
 
@@ -151,28 +150,11 @@ export class TraceElementStatusFormView extends BaseComponentController implemen
         if (this.validationCheck()) {
             return;
         }
-        // Add your save data logic here
-
-        // use following methods to update/push data in grid and change record after saving
-        // record is the record which has been just saved
-        // this.codeMaintenanceFormViewComponent.updateRecordInGrid(this.record, this.filterBy.bind(this));
-        // this.codeMaintenanceFormViewComponent.changeRecordTo(this.record);
         this.domain.clearFlags();
     }
 
-
-    /**
-    * The method that is used to filter the record which has been just saved from the grid lists.
-    * @param  record  the record which has been just saved
-    * @param  item  each item in gridList
-    * example for country code commented.
-    */
-    // filterBy(record, item): boolean {
-    //     // return item.countryCode == record.countryCode;
-    // }
-
     loadDates() {
-        if (this.domain.currentSelectedRecord) { //TODO
+        if (this.domain.currentSelectedRecord) { 
             this.domain.currentSelectedRecord.opdatetime = this.domain.currentSelectedRecord ? frmtDateToDate(this.domain.currentSelectedRecord.opdatetime) : null;
             this.domain.currentSelectedRecord.dateModifiedString = this.domain.currentSelectedRecord ? dateToFrmtDateDetailed(this.domain.currentSelectedRecord.dateModified) : "";
             this.domain.currentSelectedRecord.dateUidConfirmedString = this.domain.currentSelectedRecord ? dateToFrmtDateDetailed(this.domain.currentSelectedRecord.dateUidConfirmed) : "";
@@ -194,7 +176,7 @@ export class TraceElementStatusFormView extends BaseComponentController implemen
 
     openWorkOrderFindFormModal() {
         this.workOrderFindFormComponent.loadComponent().then(element => {
-            element.showFindForm(false, false, 'parent'); //TODO
+            element.showFindForm(false, false, 'parent');
         });
     }
 
@@ -342,7 +324,7 @@ export class TraceElementStatusFormView extends BaseComponentController implemen
         this.readOnly = this.domain.isViewOnly() || (objectIsEmpty(record) && !this.domain.isNewRecord());
     }
 
-    isTraceElementStatusViewOnly() {//TODO
+    isTraceElementStatusViewOnly() {
         let isViewOnly = false;
         if (this.domain.accessType != 'E' || !this.domain.currentSelectedRecord || this.domain.currentSelectedRecord.businessUnit != this.userData.businessUnit) {
             isViewOnly = true;

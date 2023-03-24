@@ -26,11 +26,6 @@ import { DxCheckBoxModule } from "devextreme-angular";
     TipAttributeDirectivesModule,
     GenericCodeMaintenanceQueryModule,
     GenericCodeMaintenanceQueryButtonRowModule,
-    UIRouterModule.forChild({
-      states: [
-        traceElementStatusQueryState
-      ]
-    }),
     PartNumberFindFormModule,
     WorkOrderFindFormModule,
     OperationFindFormModule,
@@ -42,7 +37,12 @@ import { DxCheckBoxModule } from "devextreme-angular";
     RouteCodeFindFormModule,
     FormsModule,
     TipDateFieldModule,
-    DxCheckBoxModule
+    DxCheckBoxModule,
+    UIRouterModule.forChild({
+      states: [
+        traceElementStatusQueryState
+      ]
+    }),
   ],
   declarations: [TraceElementStatusQuery]
 })

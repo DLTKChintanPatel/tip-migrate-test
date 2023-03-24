@@ -21,6 +21,4 @@ export class TraceElementStatusService {
           map(response => response.body)
       )
   }
-
-
 }

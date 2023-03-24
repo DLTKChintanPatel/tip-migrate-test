@@ -31,7 +31,6 @@ export class TraceElementStatusList extends BaseComponentController implements O
 
         this.traceElementStatusListService = traceElementStatusListService;
 
-        // Add your grid container and generic name. //TODO
         this.gridInfo.gridContainer = GRID_CONTAINERS_GENERIC_NAMES.TRACE_ELEMENT_STATUS_GRID_CONTAINER;
         this.gridInfo.gridGenericName = GRID_CONTAINERS_GENERIC_NAMES.TRACE_ELEMENT_STATUS_GRID_GENERIC_NAME;
 
@@ -46,7 +45,6 @@ export class TraceElementStatusList extends BaseComponentController implements O
     }
     
     ngAfterViewInit() {
-        // This prepares and return all necessary info needed for the code maintenance grid, check the method for parameters and return infos.
         this.gridInfo = GenericCodeMaintenanceUtils.prepareDefaultCodeMaintenanceGrid<TraceElementQueryResponseObj, TraceElementStatusDomainEventTypes>(this.gridInfo, this.dataService, this.domain,
             this.codeMaintenanceListComponent.changeSelectedRow.bind(this.codeMaintenanceListComponent), 
             this.traceElementStatusListService.getListGridColumns(this.vari[0]), 
