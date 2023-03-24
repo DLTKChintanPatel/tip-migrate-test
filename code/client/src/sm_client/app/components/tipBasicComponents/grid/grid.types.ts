@@ -4,7 +4,8 @@ import { CellClickEvent, Column as DxGridColumn, ContentReadyEvent,
     ContextMenuPreparingEvent, EditingStartEvent, EditorPreparingEvent,
     ExportingEvent, InitNewRowEvent, KeyDownEvent, RowClickEvent,
     RowInsertedEvent, RowInsertingEvent, RowRemovedEvent, RowUpdatedEvent,
-    SelectionChangedEvent, RowPreparedEvent, CellPreparedEvent, RowUpdatingEvent, RowValidatingEvent, ExportedEvent, DisposingEvent, EditCanceledEvent } from "devextreme/ui/data_grid";
+    SelectionChangedEvent, RowPreparedEvent, CellPreparedEvent, RowUpdatingEvent, 
+    RowValidatingEvent, ExportedEvent, DisposingEvent, EditCanceledEvent, OptionChangedEvent } from "devextreme/ui/data_grid";
 import { CommonStateStoringConfig, CommonToolbarConfig } from "../abstracts/tip-dx-list-helper";
 import DevExpress from "devextreme";
 
@@ -121,6 +122,7 @@ export type TipGridConfig<TRowData> = {
 	onRowValidating?: ($event: RowValidatingEvent) => any;
     onDisposing?:($event: DisposingEvent) => any;
     onEditCanceled?:($event: EditCanceledEvent) => any;
+    onOptionChanged?:(event: OptionChangedEvent) => any;
     // Other types
     columnChooser?: ColumnChooser,
     export?: ExportConfig,
