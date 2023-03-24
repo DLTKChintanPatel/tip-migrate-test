@@ -34,7 +34,7 @@ export class PartGroupClauseCodeRelation extends PartGroupCommonController imple
     messageDialogBoxService: MessageDialogBoxService;
     uiRouter: UIRouter;
     vari: any[];
-    gridcanedit: boolean;
+    gridCanEdit: boolean;
     clauseCodeAttachmentSettings: TipAttachmentSettings;
     activeClauseList: string[];
     partGroupClauseCodeRelationListGridContainer: string;
@@ -115,7 +115,7 @@ export class PartGroupClauseCodeRelation extends PartGroupCommonController imple
     }
 
     loadData() {
-        this.gridcanedit = this.domain.currentSelectedRecord && this.domain.currentSelectedRecord.partGroup && !this.domain.viewOnly && this.domain.currentSelectedRecord.RStatus == 'A' && this.domain.currentSelectedRecord.businessUnit == this.userData.businessUnit;
+        this.gridCanEdit = this.domain.currentSelectedRecord && this.domain.currentSelectedRecord.partGroup && !this.domain.viewOnly && this.domain.currentSelectedRecord.RStatus == 'A' && this.domain.currentSelectedRecord.businessUnit == this.userData.businessUnit;
         this.clauseCodeAttachmentSettings = {
             "isViewOnly":          true,
             "moduleType":          "RI",
@@ -165,16 +165,12 @@ export class PartGroupClauseCodeRelation extends PartGroupCommonController imple
         gridConfig.wordWrapEnabled = true;
         gridConfig.editing = {
             "mode": 'cell',
-            "allowUpdating": true
+            "allowUpdating": this.gridCanEdit
         };
         gridConfig.scrolling = {
             "mode": 'infinite'
         };
         gridConfig.height = 300;
-        // gridConfig.bindingOptions = {
-        //     "dataSource":            'vm.results',
-        //     "editing.allowUpdating": 'vm.gridcanedit'
-        // };
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = ( e ) => {
             $log.info( 'onContentReady' );

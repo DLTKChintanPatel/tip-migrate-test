@@ -1544,6 +1544,10 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
   RI_FAI_LIST_GRID_CONTAINER = 'riFaiGridContainer',
   RI_FAI_LIST_GRID_GENERIC_NAME = 'rifailist',
 
+  //SI -> Traceable Element Status
+  TRACE_ELEMENT_STATUS_GRID_CONTAINER = "traceElementStatusGridContainer",
+  TRACE_ELEMENT_STATUS_GRID_GENERIC_NAME = "traceElementStatusGenericName",
+
 }
 
 export enum FIND_FORM_USE_CASES {

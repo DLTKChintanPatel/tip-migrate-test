@@ -1,17 +1,30 @@
-// LINT_TAG BCBE2C799B382885B645BFC243CFF7B04F03EF419039E0A418EE47F706A0A507
+// LINT_TAG 844590BE7C5BC94E76731EB79338BE855FAB0BBAE377F4C511398A90EF9789BE
 'use strict';
+import { Injectable } from '@angular/core';
+import { map } from 'rxjs/operators';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
+import { GetTraceStatusInternCustSnRelHistRequestDTO } from 'src/sm_client/app/common/dataservice/dto/getTraceStatusInternCustSnRelHistRequestDTO.model';
+import { TipGridColumn } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
 
-class traceElementStatusFormViewService {
-    constructor ( dataService ) {
-        this.dataService = dataService;
+@Injectable({
+    providedIn: 'root',
+})
+  
+export class TraceElementStatusFormViewService {
+    angularDataService: AngularDataService;
+
+    constructor(angularDataService: AngularDataService) {
+        this.angularDataService = angularDataService;
     }
 
-    getTraceElementStatusHistory(request) {
-        return this.dataService.getTraceElementStatusHistory(request).then(result => result.data);
+    getTraceElementStatusHistory(params: GetTraceStatusInternCustSnRelHistRequestDTO) {
+        return  this.angularDataService.getTraceElementStatusHistory(params).pipe(
+            map(response => response.body)
+        )
     }
 
     getHistoryListGridColumns(lang) {
-        let columns = [
+        let columns: Array<TipGridColumn> = [
             {
                 "alignment": 'center',
                 "dataField": 'partNumber',
@@ -249,11 +262,5 @@ class traceElementStatusFormViewService {
 
         return columns;
     }
-
-    static factory ( dataService ) {
-        return new traceElementStatusFormViewService( dataService );
-    }
 }
 
-traceElementStatusFormViewService.factory.$inject = [ 'dataService' ];
-export default traceElementStatusFormViewService;
