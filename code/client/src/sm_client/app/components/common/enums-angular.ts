@@ -1531,6 +1531,13 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
   //SI -> Traceable Element Transactions
   TRACEABLE_ELEMENT_TRANSACTIONS_GRID_CONTAINER = 'transGridContainer',
   TRACEABLE_ELEMENT_TRANSACTIONS_GRID_GENERIC_NAME = 'sfetransactions',
+  
+// RI > First Article Inspection
+  FAI_LIST_GRID_CONTAINER = 'faiGridContainer',
+  FAI_LIST_GRID_GENERIC_NAME = 'failist',
+  RI_FAI_LIST_GRID_CONTAINER = 'riFaiGridContainer',
+  RI_FAI_LIST_GRID_GENERIC_NAME = 'rifailist',
+
 }
 
 export enum FIND_FORM_USE_CASES {

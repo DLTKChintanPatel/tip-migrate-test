@@ -2513,6 +2513,9 @@ import { ReprocessForAutomationRespDTO } from './dto/reprocessForAutomationRespD
 import { RiMassReassignRequestDTO } from './dto/riMassReassignRequestDTO.model';
 import { RiMassReassignResponseDTO } from './dto/riMassReassignResponseDTO.model';
 import { RiFaiRequestDTO } from './dto/riFaiRequestDTO.model';
+import { RiFaiTransactRequestDTO } from './dto/riFaiTransactRequestDTO.model';
+import { RiFaiTransactResponseDTO } from './dto/riFaiTransactResponseDTO.model';
+import { RiFaiSaveUpdateDTO } from './dto/riFaiSaveUpdateDTO.model';
 import { RiFaiResultDTO } from './dto/riFaiResultDTO.model';
 import { ManufacturerRequestDTO } from './dto/manufacturerRequestDTO.model';
 import { SubtierSupplierListResponseDTO } from './dto/subtierSupplierListResponseDTO.model';
@@ -2543,6 +2546,7 @@ import { SnTransactionsRequestDTO } from './dto/snTransactionsRequestDTO.model';
 import { SnSpecInstructionsResponseDTO } from './dto/snSpecInstructionsResponseDTO.model';
 import { SnSpecInstructionsRequestDTO } from './dto/snSpecInstructionsRequestDTO.model';
 import { SnTransHistUpdateDelRequestDTO } from './dto/snTransHistUpdateDelRequestDTO.model';
+import { RiFaiRequestDTO } from './dto/riFaiRequestDTO.model';
 
 
 const HTTP = new WeakMap();
@@ -11021,5 +11025,22 @@ getSecGrpToRskTypeRelList(params: SecGrpRelListRequestDTO) {
     updateDelTraceElemTransactions(params: SnTransHistUpdateDelRequestDTO) {
         return this.doPut<SnTransHistUpdateDelRequestDTO>('sn/updateDelTraceElemTransactions', params);
     }
+
+    getRiFaiTransact(params: RiFaiTransactRequestDTO) {
+        return this.doPut<RiFaiTransactResponseDTO>('ri/getRiFaiTransact', params);
+    }
+
+    deleteRiFAI(params: RiFaiSaveUpdateDTO) {
+        return this.doPut<RiFaiSaveUpdateDTO>('ri/deleteRiFAI', params);
+    }
+
+    queryRiFai(params: RiFaiRequestDTO) {
+        return this.doPut<RiFaiResultDTO>('ri/queryRiFai', params);
+    }
+
+    riFaiSaveUpdate(params: RiFaiSaveUpdateDTO) {
+        return this.doPut<RiFaiSaveUpdateDTO>('ri/riFaiSaveUpdate', params);
+    }
+
 }
 

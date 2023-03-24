@@ -57,7 +57,7 @@ import './accessControl/accessControl';
 //import './receivingInspection/riReports/riWarning/riWarning.state';
 // import './auditAdministration/auditTypeToCommonCrit/amAuditTypeToCommonRelation';
 import './auditAdministration/commodityToCommonCrit/amCommodityToCommonRelation';
-import './riAdministration/riFai/riFai.js';
+// import './riAdministration/riFai/riFai.js';
 // import './riAdministration/riCommonCriteria/riCommonCriteria';
 // import './riMaintenance/riMaintenance';
 // import './codeMaintenance/approvalGroup1/approvalGroup';
@@ -296,8 +296,8 @@ export default angular.module('app.components', [
     // "app.motd",
     // "app.ipfai",
     // "app.firstpassyield",
-    "app.rifai",
-    // testInspection.name,
+    //"app.rifai",
+    //testInspection.name,
     // 'app.advproductquality',
     // apqNotificationTemplate.name,
     // apqType.name,
