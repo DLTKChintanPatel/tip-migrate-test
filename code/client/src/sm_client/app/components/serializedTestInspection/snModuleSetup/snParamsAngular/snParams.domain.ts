@@ -71,6 +71,10 @@ export class SnParamsDomain extends EventQueueService<SnParamsDomainEventTypes, 
         return isEditable;
     }
 
+    setTraceableConfigurationScreenAccess() {
+        return this.accessType == 'E';
+    }
+
     getSnParamsGridData(): ExtendedSnSetupDTO[] {
         return this.snParamsGridData;
     }

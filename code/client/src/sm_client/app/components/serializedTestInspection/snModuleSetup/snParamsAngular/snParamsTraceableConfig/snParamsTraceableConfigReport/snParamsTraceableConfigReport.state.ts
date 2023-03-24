@@ -1,8 +1,8 @@
 import {Ng2StateDeclaration} from "@uirouter/angular";
-import { SnParamsHistory } from "./snParamsHistory.component";
+import { SnParamsTraceableConfigReport } from "./snParamsTraceableConfigReport.component";
 
-export const snParamsHistoryState: Ng2StateDeclaration = { 
-  name: "app.snparams.snparamshistory",
-  url: "/snparamshistory",
-  component: SnParamsHistory,
+export const snParamsTraceableConfigReportState: Ng2StateDeclaration = { 
+  name: "app.snparams.snparamstraceableconfig.report",
+  url: "/snparamstraceableconfigreport",
+  component: SnParamsTraceableConfigReport,
 };

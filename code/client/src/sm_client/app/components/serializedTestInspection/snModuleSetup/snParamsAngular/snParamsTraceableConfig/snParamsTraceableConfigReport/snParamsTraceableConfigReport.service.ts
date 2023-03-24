@@ -1,246 +1,500 @@
-import { map } from 'rxjs/operators';
 import { Injectable } from '@angular/core';
-import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
-import { TipGridColumn } from '../../../tipBasicComponents/grid/grid.types';
-import { MemoRequestDTO } from 'src/sm_client/app/common/dataservice/dto/memoRequestDTO.model';
-import { SnParamsRequestDTO } from 'src/sm_client/app/common/dataservice/dto/snParamsRequestDTO.model';
+import { TipGridColumn } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
 
 @Injectable({
     providedIn: 'root',
 })
-export class SnParamsHistoryService {
-    constructor (private angularDataService: AngularDataService) {
+export class SnParamsTraceableConfigReportService {
+    constructor () {
     }
 
-    snParamsHistoryList(request: SnParamsRequestDTO){
-        return this.angularDataService.snParamsHistoryList(request).pipe(
-            map(response => response.body)
-        )
-    }
-
-    getMemo ( request: MemoRequestDTO ) {
-        return this.angularDataService.getMemo( request ).pipe(
-            map(response => response.body)
-        );
-    }
-
-    getSnParamsHistoryListGridColumns(lang){
+    getIndentureGridColumns( lang: Map<string, string> ): TipGridColumn[] {
         let columns: TipGridColumn[] = [
             {
-                "alignment": 'center',
-                "dataField": 'gtype',
-                "caption":   lang['TOOL_TYPE']
+                "dataField": "partNumber",
+                "caption":   lang["PART_NUMBER"],
+                "alignment": "center",
+            },
+            {
+                "dataField": "serialNumber",
+                "caption":   lang["SERIAL_NUMBER"],
+                "alignment": "center",
+            },
+            {
+                "dataField": "partDesc",
+                "caption":   lang["PART_DESCRIPTION"],
+                "alignment": "center",
+            },
+            {
+                "dataField": "ncnumber",
+                "caption":   lang["NCNUMBER"],
+                "alignment": "center",
+            },
+            {
+                "dataField": "ncStatus",
+                "caption":   lang["NC_STATUS"],
+                "alignment": "center",
             },
             {
                 "alignment": 'center',
-                "dataField": 'gtypeDesc',
-                "caption":   lang['DESCRIPTION']
+                "dataField": 'dateNcClosed',
+                "caption":   lang["DATE_NC_CLOSED"]
+            },
+            {
+                "alignment":          'center',
+                "dataField":          'externallyManaged',
+                "caption":            lang["EXTERNALLY_MANAGED"],
+                "dataType":           'boolean',
+                "calculateCellValue": function ( data ) {
+                    let cellvalue = ( data.externallyManaged == 'T' || data.externallyManaged == true ) ? true : false;
+                    return cellvalue;
+                },
+                "setCellValue": function ( rowData, value ) {
+                    var newValue = ( value == true ? 'T' : 'F' ) ;
+                    this.defaultSetCellValue( rowData, newValue );
+                }
             },
             {
                 "alignment": 'center',
-                "dataField": 'typeRev',
-                "caption":   lang['REVISION']
+                "dataField": 'partCriticality',
+                "caption":   lang["PART_CRITICALITY_CODE"]
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'systemVersion',
+                "caption":   lang["SYSTEM_VERSION"]
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'systemRevision',
+                "caption":   lang["SYSTEM_REVISION"]
+            },
+            {
+                "alignment":          'center',
+                "dataField":          'isConfigComplete',
+                "caption":            lang["UPPER_LEVEL_CONFIGURATION_COMPLETE"],
+                "dataType":           'boolean',
+                "calculateCellValue": function ( data ) {
+                    let cellvalue = ( data.isConfigComplete == 'T' || data.isConfigComplete == true ) ? true : false;
+                    return cellvalue;
+                }
+            },
+            {
+                "alignment":          'center',
+                "dataField":          'deviceApproved',
+                "caption":            lang["UPPER_LEVEL_DEVICE_APPROVED"],
+                "dataType":           'boolean',
+                "calculateCellValue": function ( data ) {
+                    let cellvalue = ( data.deviceApproved == 'T' || data.deviceApproved == true ) ? true : false;
+                    return cellvalue;
+                }
+            },
+            {
+                "alignment":          'center',
+                "dataField":          'workOrder',
+                "caption":            lang["UPPER_LEVEL_WORK_ORDER"],
+                "calculateCellValue": function(data) {
+                    return data.ulsn ? data.workOrder : '';
+                }
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'ulReceiverNumber',
+                "caption":   lang["UPPER_LEVEL_RECEIVER_NUMBER"]
+            },
+            {
+                "alignment":          'center',
+                "dataField":          'lineReplaceableUnit',
+                "caption":            lang["UPPER_LEVEL_LINE_REPLACEABLE_UNIT"],
+                "dataType":           'boolean',
+                "calculateCellValue": function ( data ) {
+                    let cellvalue = ( data.lineReplaceableUnit == 'T' || data.lineReplaceableUnit == true ) ? true : false;
+                    return cellvalue;
+                }
+            },
+            {
+                "alignment":          'center',
+                "dataField":          'customerReportable',
+                "caption":            lang["UPPER_LEVEL_CUSTOMER_REPORTABLE"],
+                "dataType":           'boolean',
+                "calculateCellValue": function ( data ) {
+                    let cellvalue = ( data.customerReportable == 'T' || data.customerReportable == true ) ? true : false;
+                    return cellvalue;
+                }
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'ulOperation',
+                "caption":   lang["UPPER_LEVEL_OPERATION_CODE"]
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'ulPartRev',
+                "caption":   lang["UPPER_LEVEL_PART_REVISION"]
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'ulPartPlanner',
+                "caption":   lang["PART_PLANNER"]
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'llDesignRevision',
+                "caption":   lang["LOWER_LEVEL_DESIGN_REVISION"]
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'llPartRevision',
+                "caption":   lang["LOWER_LEVEL_BUILD_REVISION"]
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'llOrder',
+                "caption":   lang["LOWER_LEVEL_DISPLAY_ORDER"]
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'llRefDesignator',
+                "caption":   lang["LOWER_LEVEL_REFERENCE_DESIGNATOR"]
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'receiverNumber',
+                "caption":   lang["LOWER_LEVEL_RECEIVER_NUMBER"]
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'lotCode',
+                "caption":   lang["LOWER_LEVEL_LOT_CODE"]
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'dateCode',
+                "caption":   lang["LOWER_LEVEL_DATE_CODE"]
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'heatCode',
+                "caption":   lang["LOWER_LEVEL_HEAT_CODE"]
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'traceCode',
+                "caption":   lang["LOWER_LEVEL_TRACE_CODE"],
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'storedUid',
+                "caption":   lang["LOWER_LEVEL_STORED_UID"]
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'concatenatedUid',
+                "caption":   lang["LOWER_LEVEL_CONCATENATED_UID"]
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'rawUid',
+                "caption":   lang["LOWER_LEVEL_RAW_UID"]
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'llCustCode',
+                "caption":   lang["LOWER_LEVEL_CUSTOMER_CODE"]
+            },
+            {
+                "alignment":          'center',
+                "dataField":          'traceBySerialNumber',
+                "caption":            lang["TRACE_BY_SERIAL_NUMBER"],
+                "dataType":           'boolean',
+                "calculateCellValue": function ( data ) {
+                    let cellvalue = ( data.traceBySerialNumber == 'T' || data.traceBySerialNumber == true ) ? true : false;
+                    return cellvalue;
+                }
+            },
+            {
+                "alignment":          'center',
+                "dataField":          'traceByLotCode',
+                "dataType":           'boolean',
+                "caption":            lang["TRACE_BY_LOT_CODE"],
+                "calculateCellValue": function ( data ) {
+                    let cellvalue = ( data.traceByLotCode == 'T' || data.traceByLotCode == true ) ? true : false;
+                    return cellvalue;
+                }
+            },
+            {
+                "alignment":          'center',
+                "dataField":          'traceByDateCode',
+                "caption":            lang["TRACE_BY_DATE_CODE"],
+                "dataType":           'boolean',
+                "calculateCellValue": function ( data ) {
+                    let cellvalue = ( data.traceByDateCode == 'T' || data.traceByDateCode == true ) ? true : false;
+                    return cellvalue;
+                }
+            },
+            {
+                "alignment":          'center',
+                "dataField":          'traceByReceiverNumber',
+                "caption":            lang["TRACE_BY_RECEIVER_NUMBER"],
+                "calculateCellValue": function ( data ) {
+                    let cellvalue = ( data.traceByReceiverNumber == 'T' || data.traceByReceiverNumber == true ) ? true : false;
+                    return cellvalue;
+                }
+            },
+            {
+                "alignment":          'center',
+                "dataField":          'traceByHeatCode',
+                "caption":            lang["TRACE_BY_HEAT_CODE"],
+                "dataType":           'boolean',
+                "calculateCellValue": function ( data ) {
+                    let cellvalue = ( data.traceByHeatCode == 'T' || data.traceByHeatCode == true ) ? true : false;
+                    return cellvalue;
+                }
+            },
+            {
+                "alignment":          'center',
+                "dataField":          'traceByTraceCode',
+                "caption":            lang["TRACE_BY_TRACE_CODE"],
+                "calculateCellValue": function ( data ) {
+                    let cellvalue = ( data.traceByTraceCode == 'T' || data.traceByTraceCode == true ) ? true : false;
+                    return cellvalue;
+                }
+            },
+            {
+                "alignment":          'center',
+                "dataField":          'traceByWorkOrder',
+                "caption":            lang["TRACE_BY_WORK_ORDER"],
+                "dataType":           'boolean',
+                "calculateCellValue": function ( data ) {
+                    let cellvalue = ( data.traceByWorkOrder == 'T' || data.traceByWorkOrder == true ) ? true : false;
+                    return cellvalue;
+                }
+            },
+            {
+                "alignment":          'center',
+                "dataField":          'traceByUid',
+                "caption":            lang["TRACE_BY_UID"],
+                "dataType":           'boolean',
+                "calculateCellValue": function ( data ) {
+                    let cellvalue = ( data.traceByUid == 'T' || data.traceByUid == true ) ? true : false;
+                    return cellvalue;
+                }
+            },
+            {
+                "alignment":          'center',
+                "dataField":          'traceByShelfLife',
+                "caption":            lang["TRACE_BY_SHELF_LIFE"],
+                "dataType":           'boolean',
+                "calculateCellValue": function ( data ) {
+                    let cellvalue = ( data.traceByShelfLife == 'T' || data.traceByShelfLife == true ) ? true : false;
+                    return cellvalue;
+                }
+            },
+            {
+                "alignment":          'center',
+                "dataField":          'timeControlledItem',
+                "caption":            lang["TIME_CONTROLLED_ITEM"],
+                "dataType":           'boolean',
+                "calculateCellValue": function ( data ) {
+                    let cellvalue = ( data.timeControlledItem == 'T' || data.timeControlledItem == true ) ? true : false;
+                    return cellvalue;
+                }
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'lifeCycleDuration',
+                "caption":   lang["LIFE_CYCLE_DURATION"]
+            },
+            {
+                "alignment":          'center',
+                "dataField":          'uidConfirmed',
+                "caption":            lang["UID_CONFIRMED"],
+                "dataType":           'boolean',
+                "calculateCellValue": function ( data ) {
+                    let cellvalue = ( data.uidConfirmed == 'T' || data.uidConfirmed == true ) ? true : false;
+                    return cellvalue;
+                }
+            },
+            {
+                "alignment": 'center',
+                "dataType":  "date",
+                "dataField": 'dateConfirmed',
+                "caption":   lang["DATE_UID_CONFIRMED"]
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'whoConfirmed',
+                "caption":   lang["UID_CONFIRMED_BY"]
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'llQtyType',
+                "caption":   lang["QUANTITY_TYPE"]
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'llComponentFindNumber',
+                "caption":   lang["COMPONENT_FIND_NUMBER"]
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'llComponentType',
+                "caption":   lang["COMPONENT_TYPE"]
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'llMakeBuy',
+                "caption":   lang["MAKE_OR_BUY"]
+            },
+            {
+                "alignment":          'center',
+                "dataField":          'llComponentRelease',
+                "caption":            lang["COMPONENT_RELEASED"],
+                "dataType":           'boolean',
+                "calculateCellValue": function ( data ) {
+                    let cellvalue = ( data.llComponentRelease == 'T' || data.llComponentRelease == true ) ? true : false;
+                    return cellvalue;
+                }
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'llComponentBomConfigId',
+                "caption":   lang["BOM_CONFIGURATION_ID"]
+            },
+            {
+                "alignment": 'center',
+                "dataType":  "date",
+                "dataField": 'llEffectStartDate',
+                "caption":   lang["COMPONENT_EFFECTIVE_START_DATE"]
+            },
+            {
+                "alignment": 'center',
+                "dataType":  "date",
+                "dataField": 'llEffectEndDate',
+                "caption":   lang["COMPONENT_EFFECTIVE_END_DATE"]
+            },
+            {
+                "alignment": 'center',
+                "dataType":  "date",
+                "dataField": 'llComponentReleaseDate',
+                "caption":   lang["COMPONENT_RELEASE_DATE"]
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'llQuantity',
+                "caption":   lang["QUANTITY"]
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'llComponentLnNumber',
+                "caption":   lang["COMPONENT_LINE_NUMBER"]
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'softwareRequired',
+                "caption":   lang["SOFTWARE_REQUIRED"]
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'softwareType',
+                "caption":   lang["SOFTWARE_TYPE"]
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'softwareCscName',
+                "caption":   lang["SOFTWARE_NAME"]
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'softwareVersion',
+                "caption":   lang["SOFTWARE_VERSION"]
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'itemType',
+                "caption":   lang["ITEM_TYPE"]
+            },
+            {
+                "alignment":    'center',
+                "dataField":    'drawingRev',
+                "allowEditing": false,
+                "caption":      lang["LOWER_LEVEL_DRAWING_REVISION"]
+            },
+            {
+                "alignment":    'center',
+                "dataField":    'drawingNumber',
+                "allowEditing": false,
+                "caption":      lang["LOWER_LEVEL_DRAWING_NUMBER"]
             },
             {
                 "alignment": 'center',
                 "dataField": 'whoModified',
-                "caption":   lang['REVISED_BY']
+                "caption":   lang["REVISED_BY"]
             },
             {
                 "alignment": 'center',
-                "dataField": 'revDate',
-                "caption":   lang['DATE_REVISED']
+                "dataType":  "date",
+                "dataField": 'dateModified',
+                "caption":   lang["DATE_REVISED"]
             },
             {
                 "alignment": 'center',
-                "dataField": 'maintScreen',
-                "caption":   lang['MAINTENANCE_SCREEN']
+                "dataField": 'qaConfirmed',
+                "caption":   lang["CONFIRMED"]
             },
             {
                 "alignment": 'center',
-                "dataField": 'typeOrder',
-                "caption":   lang['ORDER_TYPE']
+                "dataType":  "date",
+                "dataField": 'dateQaConfirmed',
+                "caption":   lang["DATE_CONFIRMED"]
             },
             {
                 "alignment": 'center',
-                "dataField": 'locValidate',
-                "caption":   lang['LOCATION_VALIDATION']
+                "dataField": 'whoQaConfirmed',
+                "caption":   lang["CONFIRMED_BY"]
             },
             {
                 "alignment": 'center',
-                "dataField": 'categoryValidate',
-                "caption":   lang['CATEGORY_VALIDATION']
+                "dataField": 'supplier',
+                "caption":   lang["SUPPLIER"]
             },
             {
                 "alignment": 'center',
-                "dataField": 'repairValidate',
-                "caption":   lang['REPAIR_VALIDATION']
+                "dataField": 'faiNumber',
+                "caption":   lang["FAI_NUMBER"]
             },
             {
                 "alignment": 'center',
-                "dataField": 'employeeValidate',
-                "caption":   lang['EMPLOYEE_VALIDATION']
+                "dataField": 'llPartPlanner',
+                "caption":   lang["PART_PLANNER"]
             },
             {
                 "alignment": 'center',
-                "dataField": 'lockNextCalDate',
-                "caption":   lang['DATE_NEXT_CALIBRATION_DUE']
+                "dataField": 'phantomNextAssembly',
+                "caption":   lang["PHANTOM_NEXT_ASSEMBLY"]
             },
             {
                 "alignment": 'center',
-                "dataField": 'lockNextCalDate',
-                "caption":   lang['DATE_CALIBRATION_EDITED']
+                "dataField": 'ecpNumber',
+                "caption":   lang["ECP_NUMBER"]
             },
             {
                 "alignment": 'center',
-                "dataField": 'calLabelPrint',
-                "caption":   lang['CALIBRATION_LABEL_COMMAND']
+                "dataField": 'inventoryItemNumber',
+                "caption":   lang["UPPER_LEVEL_INVENTORY_ITEM_NUMBER"]
             },
             {
                 "alignment": 'center',
-                "dataField": 'usingNcTrace',
-                "caption":   lang['NC_USAGE']
+                "dataField": 'llInventoryItemNumber',
+                "caption":   lang["LOWER_LEVEL_INVENTORY_ITEM_NUMBER"]
             },
             {
                 "alignment": 'center',
-                "dataField": 'calDueOnCkIn',
-                "caption":   lang['CALIBRATION_MESSAGE_BEFORE_CHECK_IN']
-            },
-            {
-                "alignment": 'center',
-                "dataField": 'calDueBfCkOut',
-                "caption":   lang['CALIBRATION_MESSAGE_BEFORE_CHECK_OUT']
-            },
-            {
-                "alignment": 'center',
-                "dataField": 'dfltNumDysCkO',
-                "caption":   lang['NO_OF_DAYS_CHECK_OUT']
-            },
-            {
-                "alignment": 'center',
-                "dataField": 'woValidate',
-                "caption":   lang['WORK_ORDER_VALIDATION']
-            },
-            {
-                "alignment": 'center',
-                "dataField": 'editCalEmployee',
-                "caption":   lang['EDIT_CAL_EMPLOYEE']
-            },
-
-            {
-                "alignment": 'center',
-                "dataField": 'supValidate',
-                "caption":   lang['SUPPLIER_VALIDATION']
-            },
-
-            {
-                "alignment": 'center',
-                "dataField": 'poValidate',
-                "caption":   lang['PO_NUMBER_VALIDATION']
-            },
-            {
-                "alignment": 'center',
-                "dataField": 'reqPassFail', /* modify datafield*/
-                "caption":   lang['VERIFY_QUANTITY_ON_HAND']
-            },
-            {
-                "alignment": 'center',
-                "dataField": 'defaultStockRoom',
-                "caption":   lang['DEFAULT_STOCK_ROOM']
-            },
-            {
-                "alignment": 'center',
-                "dataField": 'allowModDtTaken',
-                "caption":   lang['ALW_MOD_CAL_DATE']
-            },
-            {
-                "alignment": 'center',
-                "dataField": 'projectValidate', /* modify datafield*/
-                "caption":   lang['ALW_MOD_CAL_DUE']
-            },
-            {
-                "alignment": 'center',
-                "dataField": 'calStdValidate',
-                "caption":   lang['CALIBRATION_DATE_VALIDATION']
-            },
-            {
-                "alignment": 'center',
-                "dataField": 'certificateReq',
-                "caption":   lang['CERTIFICATION_VALIDATION']
-            },
-            {
-                "alignment": 'center',
-                "dataField": 'businessUnit',
-                "caption":   lang['BUSINESS_UNIT']
-            },
-            {
-                "alignment": 'center',
-                "dataField": 'sendWarnDirectToEscid',
-                "caption":   lang['SEND_WARNING_EMAIL_DIRECTLY_TO_THE_ESCALATION_ID_IF_THERE_IS_NO_WARN_USER_SETUP']
-            },
-            {
-                "alignment": 'center',
-                "dataField": 'chkOutIfCalFail',
-                "caption":   lang['CALIB_FAILED_MSG_BEFORE_CHECK_OUT']
-            },
-            {
-                "alignment": 'center',
-                "dataField": 'chkOutVIfCalFail',
-                "caption":   lang['CALIB_FAILED_MSG_BEFORE_SUP_CHECK_OUT']
-            },
-            {
-                "alignment": 'center',
-                "dataField": 'transOutIfCalFail',
-                "caption":   lang['CALIB_FAILED_MSG_BEFORE_TRANSFER_OUT']
-            },
-            {
-                "alignment": 'center',
-                "dataField": 'alwRecToolIfCalFail',
-                "caption":   lang['ALLOW_RECORD_TOOL_USE_IF_A_FAILED']
-            },
-            {
-                "alignment": 'center',
-                "dataField": 'projectValidate',
-                "caption":   lang['PROJECT_VALIDATION']
-            },
-
-            {
-                "alignment": 'center',
-                "dataField": 'contractValidate',
-                "caption":   lang['CONTRACT_VALIDATION']
-            },
-            {
-                "alignment": 'center',
-                "dataField": 'editProject',
-                "caption":   lang['ALLOW_EDIT_OF_PROJECT']
-            },
-
-            {
-                "alignment": 'center',
-                "dataField": 'editContract',
-                "caption":   lang['ALLOW_EDIT_OF_CONTRACT']
-            },
-            {
-                "alignment": 'center',
-                "dataField": 'useProjectToProgram',
-                "caption":   lang['USE_PROJECT_TO_PROGRAM_CODE_RELATION']
-            },
-            {
-                "alignment": 'center',
-                "dataField": 'ccPrimaryLocationContact',
-                "caption":   lang['CC_PRIMARY_LOCATION_CONTACT']
-            },
-            {
-                "alignment": 'center',
-                "dataField": 'ccSecondaryLocationContact',
-                "caption":   lang['CC_SECONDARY_LOCATION_CONTACT']
-            },
-            {
-                "alignment": 'center',
-                "dataField": 'ccAlternateLocationContact',
-                "caption":   lang['CC_ALTER_LOCATION_CONTACT']
+                "dataField": 'llWorkOrder',
+                "caption":   lang["LOWER_LEVEL_WORK_ORDER"]
             }
         ];
         return columns;
     }
+    
 }

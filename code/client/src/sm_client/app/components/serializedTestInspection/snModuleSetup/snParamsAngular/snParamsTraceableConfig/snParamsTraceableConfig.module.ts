@@ -5,12 +5,14 @@ import { UIRouterModule } from "@uirouter/angular";
 import { snParamsTraceableConfigState } from "./snParamsTraceableConfig.state";
 import { SnParamsTraceableConfig } from "./snParamsTraceableConfig.component";
 import { SnParamsTraceableConfigDetailsModule } from "./snParamsTraceableConfigDetails/snParamsTraceableConfigDetails.module";
+import { SnParamsTraceableConfigReportModule } from "./snParamsTraceableConfigReport/snParamsTraceableConfigReport.module";
 
 @NgModule({
     imports: [
       CommonModule,
       FormsModule,
       SnParamsTraceableConfigDetailsModule,
+      SnParamsTraceableConfigReportModule,
       UIRouterModule.forChild({
         states: [
             snParamsTraceableConfigState

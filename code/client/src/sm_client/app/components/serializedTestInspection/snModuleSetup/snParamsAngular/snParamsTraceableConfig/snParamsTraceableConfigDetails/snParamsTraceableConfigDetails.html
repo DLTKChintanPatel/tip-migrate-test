@@ -184,9 +184,12 @@
                                 <label style="float:right">{{vari[0].EMAIL_TEMPLATE}}</label>
                             </div>
                             <div class="col-sm-6">
-                                <input type="text" class="form-control"  (ngModelChange)="dataChanged()" [(ngModel)]="domain.selectedListRow.notifyTemplate" [disabled]="domain.selectedListRow.enableLowerTraceConfEmail == 'F' || !domain.setScreenAccess()" (focus)="helpModalListener(vari[0].EMAIL_TEMPLATE, 'Templates_Button', 'ffc9fc66582f5817f4db2f2bb3a4cb910ece6a549c5c1b84194ceb860ce9ecfb:21')"/>
+                                <input type="text" class="form-control"  (ngModelChange)="dataChanged()" 
+                                [(ngModel)]="domain.selectedListRow.notifyTemplate" 
+                                [disabled]="domain.selectedListRow.enableLowerTraceConfEmail == 'F' || !domain.setScreenAccess()" 
+                                (focus)="helpModalListener(vari[0].EMAIL_TEMPLATE, 'Templates_Button', 'ffc9fc66582f5817f4db2f2bb3a4cb910ece6a549c5c1b84194ceb860ce9ecfb:21')"/>
                                 <span (click)="openNotificationTemplateFind()" *ngIf="domain.setScreenAccess()"
-                                    *ngIf="domain.selectedListRow.enableLowerTraceConfEmail != 'F'"
+                                    [hidden]="domain.selectedListRow.enableLowerTraceConfEmail == 'F'"
                                     style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)"
                                     class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                             </div>
@@ -238,10 +241,15 @@
     </div>
 </div>
 
-<tip-operation-find-form [lang]="vari[0]" [lookupParams]="operationLookupParams" *ngIf="operationFindForm.componentLoaded" (onOkClicked)="selectOperationFind($event)"></tip-operation-find-form>
+<tip-operation-find-form [lang]="vari[0]" 
+    [lookupParams]="operationLookupParams" 
+    (onOkClicked)="selectOperationFind($event)"
+    *ngIf="operationFindForm.componentLoaded"> 
+</tip-operation-find-form>
 
 <tip-notification-template-find-form 
-    [lang]="vari[0]"  [moduleType]="templateSelect" [templateDescriptionFromParent]="alreadySelectedTemplateDescription"
+    [lang]="vari[0]"  [moduleType]="templateSelect" 
+    [templateDescriptionFromParent]="alreadySelectedTemplateDescription"
     (onOkClicked)="notificationTemplateGridClickOK($event)" 
     *ngIf="notificationTemplateFindForm.componentLoaded">
 </tip-notification-template-find-form>

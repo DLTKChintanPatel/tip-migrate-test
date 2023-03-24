@@ -5,6 +5,7 @@ import { UIRouterModule } from "@uirouter/angular";
 import { SnParams }  from './snParams.component';
 import { snParamsState } from './snParams.state';
 import { SnParamsValidationModule } from "./snParamsValidation/snParamsValidation.module";
+import { SnParamsTraceableConfigModule } from "./snParamsTraceableConfig/snParamsTraceableConfig.module";
 
 @NgModule({
   imports: [
@@ -16,6 +17,7 @@ import { SnParamsValidationModule } from "./snParamsValidation/snParamsValidatio
       ]
     }),
     SnParamsValidationModule,
+    SnParamsTraceableConfigModule,
     // SnParamsListModule,
     // SnParamsIntegrationModule,
     // SnParamsHistoryModule,

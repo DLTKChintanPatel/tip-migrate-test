@@ -2,27 +2,23 @@ import { CommonModule } from "@angular/common";
 import { NgModule } from "@angular/core";
 import { FormsModule } from "@angular/forms";
 import { UIRouterModule } from "@uirouter/angular";
-import { DxHtmlEditorModule } from "devextreme-angular";
-import { TipAttachmentBarModule } from "../../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.module";
-import { SnParamsHistory } from "./snParamsHistory.component";
-import { snParamsHistoryState } from "./snParamsHistory.state";
-import { GridModule } from "../../../tipBasicComponents/grid/grid.module";
+import { SnParamsTraceableConfigReport } from "./snParamsTraceableConfigReport.component";
+import { snParamsTraceableConfigReportState } from "./snParamsTraceableConfigReport.state";
+import { GridModule } from "src/sm_client/app/components/tipBasicComponents/grid/grid.module";
 
 @NgModule({
-    declarations: [SnParamsHistory],
+    declarations: [SnParamsTraceableConfigReport],
     imports: [
         CommonModule,
         FormsModule,
-        TipAttachmentBarModule,
-        DxHtmlEditorModule,
+        GridModule,
         UIRouterModule.forChild({
             states: [
-                snParamsHistoryState
+                snParamsTraceableConfigReportState
             ]
         }),
-        GridModule
     ]
 })
-  class SnParamsHistoryModule { }
+  class SnParamsTraceableConfigReportModule { }
   
-  export { SnParamsHistoryModule };
+  export { SnParamsTraceableConfigReportModule };

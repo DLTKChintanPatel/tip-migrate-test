@@ -1,21 +1,22 @@
+'use strict';
 import $log from 'hlog';
 import { Component, OnInit, OnDestroy, ViewChild } from "@angular/core";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
-import { SnParamsDomain } from "../../snParams.domain";
-import { SnParamsTraceableConfigDetailsService } from "./snParamsTraceableConfigDetails.service";
 import { BasicDropdownElement } from "src/sm_client/app/types/tipBasicTypes";
 import { LazyLoadedChildHelper } from "src/sm_client/app/sharedTools/LazyLoadedChildHelper";
-import { NotificationTemplateFindFormComponent, NotificationTemplateFindFormEvent } from "../../../../../common/findFormAngular/notificationTemplateFindForm/notificationTemplateFindForm.component";
-import { CleanUpEvents, StateTransitionInfo } from "../../../../../baseComponent.controller";
+import { SnParamsTraceableConfigDetailsService } from "./snParamsTraceableConfigDetails.service";
+import { SnParamsDomain } from "../../snParams.domain";
 import { SnParamsService } from "../../snParams.service";
-import { SnParamsTraceableConfig } from "../snParamsTraceableConfig.component";
+import { SnParamsCommonController } from "../../snParamsCommon.controller";
 import { OperationFindFormComponent, OperationFindFormEvent } from "src/sm_client/app/components/common/findFormAngular/operationFindForm/operationFindForm.component";
+import { NotificationTemplateFindFormComponent, NotificationTemplateFindFormEvent } from "src/sm_client/app/components/common/findFormAngular/notificationTemplateFindForm/notificationTemplateFindForm.component";
+import { CleanUpEvents, StateTransitionInfo } from 'src/sm_client/app/components/baseComponent.controller';
 
 @Component({
 	selector: 'sn-params-traceable-config-details',
     templateUrl: './snParamsTraceableConfigDetails.html'
   })
-export class SnParamsTraceableConfigDetails extends SnParamsTraceableConfig implements OnInit, OnDestroy {
+export class SnParamsTraceableConfigDetails extends SnParamsCommonController implements OnInit, OnDestroy {
 	nmpOptions: BasicDropdownElement[];
     trnOptions: BasicDropdownElement[];
     templateSelect: string;
@@ -26,14 +27,14 @@ export class SnParamsTraceableConfigDetails extends SnParamsTraceableConfig impl
         this.notificationTemplateFindForm.componentSetter(element);
     }
 
-    opreationFindForm = new LazyLoadedChildHelper<OperationFindFormComponent>();
+    operationFindForm = new LazyLoadedChildHelper<OperationFindFormComponent>();
     @ViewChild(OperationFindFormComponent) set operationFindFormInit(element: OperationFindFormComponent) {
-        this.opreationFindForm.componentSetter(element);
+        this.operationFindForm.componentSetter(element);
     }
 
-    constructor(public domain: SnParamsDomain, public tipSharedService: TipSharedService, 
-        private snParamsTraceableConfigDetailsService: SnParamsTraceableConfigDetailsService, snParamsService: SnParamsService) {
-        super("snParams", domain, snParamsService, tipSharedService,);
+    constructor(public domain: SnParamsDomain, public snParamsService: SnParamsService, public tipSharedService: TipSharedService, 
+        private snParamsTraceableConfigDetailsService: SnParamsTraceableConfigDetailsService) {
+        super("snParamsTraceableConfigDetails", domain, tipSharedService, snParamsService);
 	}
 
 	ngOnInit(): void {
@@ -69,7 +70,7 @@ export class SnParamsTraceableConfigDetails extends SnParamsTraceableConfig impl
         this.operationLookupParams = {
             "appliesTo": [ "APPLIES_TO_SN", "APPLIES_TO_TC" ]
         };
-        this.opreationFindForm.loadComponent().then(element => {
+        this.operationFindForm.loadComponent().then(element => {
             element.showFindForm(false);
         })
     }
@@ -83,7 +84,6 @@ export class SnParamsTraceableConfigDetails extends SnParamsTraceableConfig impl
 
     openNotificationTemplateFind() {
         this.templateSelect = 'SN';
-        // openNotificationTemplateFindForm(this, 'SN');
         this.notificationTemplateFindForm.loadComponent().then(element => {
             element.showFindForm();
         });
@@ -91,7 +91,6 @@ export class SnParamsTraceableConfigDetails extends SnParamsTraceableConfig impl
 
     openIntervalWarningTemplateFind() {
         this.templateSelect = 'FM';
-        // openNotificationTemplateFindForm(this, 'FM');
         this.notificationTemplateFindForm.loadComponent().then(element => {
             element.showFindForm();
         });
@@ -111,19 +110,19 @@ export class SnParamsTraceableConfigDetails extends SnParamsTraceableConfig impl
 
     cleanup(eventType?: CleanUpEvents, transitionInfo?: StateTransitionInfo) {
         $log.info( "cleanup eventType =" + eventType );
-        var doLogout = true;
+        let doLogout = true;
         switch ( eventType ) {
             case "stateChange":
                 super.cleanup();
                 $log.info( "goingtostate=",  transitionInfo.goingToState );
                 if (this.domain.selectedListRow) {
-                    if (this.domain.dataChanged && (! transitionInfo.goingToState.includes("snparams") ||  transitionInfo.goingToState.includes("snparamsuiconfig"))) {
-                        let warningMessage = this.vari[0].SAVE_DATA_WARNING;
+                    if ((this.domain.dataChanged && ! transitionInfo.goingToState.includes("snparams")) 
+                        ||  transitionInfo.goingToState.includes("snparamsuiconfig")) {
                         doLogout = false;
+                        let warningMessage = this.getVariMessage("SAVE_DATA_WARNING");
                         this.tipSharedService.messageDialogBoxAngularService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                     }
                 }
-
                 break;
             case "tip:download":
                 doLogout = false;

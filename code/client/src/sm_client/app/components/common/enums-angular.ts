@@ -1434,6 +1434,8 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
   // SN Parameters grid
   SN_PARAMS_LIST_GRID_CONTAINER = "snParametersListGridContainer",
   SN_PARAMS_LIST_GRID_GENERIC_NAME = "snParametersListGridGenericName",
+  SN_PARAMS_TRACEABLE_REPORT_GRID_CONTAINER = "snParametersTraceableReportGridContainer",
+  SN_PARAMS_TRACEABLE_REPORT_GRID_GENERIC_NAME = "snParametersTraceableReportGridGenericName",
 
 }
 

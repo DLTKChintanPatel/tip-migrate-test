@@ -1,198 +1,131 @@
-import { AfterViewInit, Component, ViewChild } from '@angular/core';
+'use strict';
 import $log from 'hlog';
-import { OnInit, OnDestroy } from '@angular/core';
+import { OnInit, OnDestroy, AfterViewInit, Component, ViewChild } from '@angular/core';
+import { SnParamsTraceableConfigReportService } from './snParamsTraceableConfigReport.service';
+import { SnParamsDomain } from '../../snParams.domain';
+import { SnParamsService } from '../../snParams.service';
+import { SnParamsCommonController } from "../../snParamsCommon.controller";
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { SnParamsDomain } from '../snParams.domain';
-import { SnParamsCommonController } from '../snParamsCommon.controller';
-import { SnParamsHistoryService } from './snParamsHistory.service';
-import { TipAttachmentBarComponent, TipAttachmentSettings } from '../../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
-import { GridComponent } from '../../../tipBasicComponents/grid/grid.component';
-import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent } from 'src/sm_client/app/utils/dxUtils/dxHtmlUtils';
-import { DxHtmlEditorComponent } from 'devextreme-angular';
-import { TipGridConfig } from '../../../tipBasicComponents/grid/grid.types';
-import { SnParamsHist } from 'src/sm_client/app/common/dataservice/domain/snParamsHist.model';
-import { GridHelper } from '../../../tipBasicComponents/grid/gridHelper.util';
-import { SnParamsService } from '../snParams.service';
-import { GRID_CONTAINERS_GENERIC_NAMES } from '../../../common/enums-angular';
-
+import { TipGridConfig } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
+import { GridComponent } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
+import { GRID_CONTAINERS_GENERIC_NAMES } from 'src/sm_client/app/components/common/enums-angular';
+import { CleanUpEvents, StateTransitionInfo } from 'src/sm_client/app/components/baseComponent.controller';
 
 @Component({
-	selector: 'sn-params-history',
-    templateUrl: './snParamsHistory.html'
+	selector: 'sn-params-traceable-config-report',
+    templateUrl: './snParamsTraceableConfigReport.html'
   })
-export class SnParamsHistory extends SnParamsCommonController implements OnInit, OnDestroy, AfterViewInit {
-	snParamsHistoryListGridContainer: string;
-	snParamsHistoryListGenericName: string;
-	snParamsHistoryList: SnParamsHist[];
-	snParamsHistoryListGridConfig: TipGridConfig<SnParamsHist>;
-	commentAttachmentSetting: TipAttachmentSettings;
-	commentsForType: string;
-    certificationReportForType: string;
-	gridHelper: GridHelper;
-	@ViewChild("snParamsHistoryGrid") dataGrid: GridComponent;
-	@ViewChild("snParamsHistoryAttachment") snParamsHistoryAttachmentComponent: TipAttachmentBarComponent;
-    @ViewChild("commentsTextContainer") commentsHtmlEditorComponent: DxHtmlEditorComponent;
-    @ViewChild("certificationReportTextContainer") ertificationReportHtmlEditorComponent: DxHtmlEditorComponent;
+export class SnParamsTraceableConfigReport extends SnParamsCommonController implements OnInit, OnDestroy, AfterViewInit {
+	snTraceTemplateContainer: string;
+	snTraceTemplateGridGenericName: string;
+    snTraceTemplateConfig: TipGridConfig<any>;
+	@ViewChild(GridComponent) dataGrid: GridComponent;
+	
 
-
-    constructor(domain: SnParamsDomain, public tipSharedService: TipSharedService, 
-        private snParamsHistoryService: SnParamsHistoryService, snParamsService: SnParamsService) {
-		super("snParamsHistory", domain, tipSharedService, snParamsService);
-        this.certificationReportForType = "";
+    constructor(public domain: SnParamsDomain, public snParamsService: SnParamsService, public tipSharedService: TipSharedService, 
+        private snParamsTraceableConfigReportService: SnParamsTraceableConfigReportService) {
+		super("snParamsTraceableConfigReport", domain, tipSharedService, snParamsService);
     }
+
 	ngOnInit(): void {
 		super.onInit();
-		this.snParamsHistoryListGridContainer = GRID_CONTAINERS_GENERIC_NAMES.SN_PARAMS_HISTORY_LIST_GRID_CONTAINER;
-        this.snParamsHistoryListGenericName = GRID_CONTAINERS_GENERIC_NAMES.SN_PARAMS_HISTORY_LIST_GRID_GENERIC_NAME;
-
-        this.snParamsHistoryList = [];
-		this.subscribeToEventQueueService(this.domain, "LANGUAGE_READY", () => {
-            this.vari = this.dataService.returnLanguage();
-			this.snParamsHistoryListGridConfig = this.getHistoryGridConfig();
+		this.snTraceTemplateContainer = GRID_CONTAINERS_GENERIC_NAMES.SN_PARAMS_TRACEABLE_REPORT_GRID_CONTAINER;
+        this.snTraceTemplateGridGenericName = GRID_CONTAINERS_GENERIC_NAMES.SN_PARAMS_TRACEABLE_REPORT_GRID_GENERIC_NAME;
+       
+		this.subscribeToEventQueueService(this.domain, "RECORD_CHANGED_OR_SAVED_OR_CANCELED", () => {
+            this.setGridLayout();
         });
-		this.subscribeToEventQueueService(this.domain, "RECORD_CHANGED", () => {
-			this.loadSnParamsHistory();
-        });
-		this.subscribeToEventQueueService(this.domain, "CANCEL_DATA", () => {
-            this.loadSnParamsHistory();
-        });
-		this.subscribeToEventQueueService(this.domain, "SAVE_DATA", () => {
-            this.loadSnParamsHistory();
-        });
-        this.loadSnParamsHistory();
 	}
     
 	ngAfterViewInit(): void {
-        this.gridHelper = new GridHelper(this.dataService, this.snParamsHistoryListGridContainer, this.snParamsHistoryListGenericName, this.dataGrid.getGridInstance());
-        this.snParamsHistoryListGridConfig = this.getHistoryGridConfig();
-		this.setEditorConfig();
-		this.initAttachmentBars();
+        this.snTraceTemplateConfig = this.getListGridConfigs();
 	}
 
 	ngOnDestroy(): void {
 		super.onDestroy();
 	}
 
-    loadSnParamsHistory(): void {
-        if (this.domain.snParams && this.domain.snParams.businessUnit && this.domain.snParams.gtype) {
-            let params = {
-                "businessUnit": this.domain.snParams.businessUnit,
-                "gtype":        this.domain.snParams.gtype,
-            };
-            this.snParamsHistoryService.snParamsHistoryList(params).subscribe(data => {
-                if (data.message) {
-                    this.warningMessage = this.getVariMessage(data.message);
-                    this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
-                } else {
-                    this.snParamsHistoryList = data.snParamsHistList ? data.snParamsHistList : [];
-                }
-            });
+    setGridLayout() {
+        if (this.domain.selectedListRow && this.domain.selectedListRow.traceReportConfigString) {
+            let dataGrid = this.dataGrid.getGridInstance();
+            dataGrid.state(JSON.parse(this.domain.selectedListRow.traceReportConfigString));
         }
     }
 
-    initAttachmentBars(): void {
-        this.commentAttachmentSetting = {
-            "isViewOnly":          true,
-            "moduleType":          "GT",
-            "canInsertAttachment": false,
-            "maxAttachmentSize":   0,
-            "allowProprietary":    false,
-            "canShowProprietary":  false,
-            "businessUnit":        "",
-            "attachmentGrp":       0,
-            "viewingDoc":          false,
-        };
-
-        this.setupAttachBars(this.commentAttachmentSetting);
+    saveGridState() {
+        let dataGrid = this.dataGrid.getGridInstance();
+        this.dataChanged();
+        this.domain.selectedListRow.traceReportConfigString = JSON.stringify(dataGrid.state());
     }
 
-    getHistoryGridConfig(): TipGridConfig<SnParamsHist> {
-        let gridConfig = GridComponent.getGridDefaultConfig(this.snParamsHistoryListGridContainer); //Load default config from Grid Component
-        gridConfig.columns = this.snParamsHistoryService.getSnParamsHistoryListGridColumns(this.vari[0]);
+    getListGridConfigs() {
+        let gridConfig = GridComponent.getGridDefaultConfig(this.snTraceTemplateContainer); //Load default config from Grid Component
+        gridConfig.columns = this.snParamsTraceableConfigReportService.getIndentureGridColumns(this.vari[0]);
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
-        gridConfig.height = 500;
-        gridConfig.paging = {
-			pageSize: 10,
-		};
-        gridConfig.onContentReady = (e) => {
-            $log.info('onContentReady', e);
-            if (this.snParamsHistoryList.length > 0) {
-                this.loadHistoryData(this.snParamsHistoryList[0]);
-                let keys = e.component.getSelectedRowKeys();
-                if (keys.length == 0) {
-                    e.component.selectRowsByIndexes([0]);
-                }
-            }
+        gridConfig.scrolling = {
+            "mode": 'standard'
         };
-        gridConfig.onRowClick = (e) => {
-            $log.info('onRowClick', e);
-            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
-                this.loadHistoryData(e.data);
+        gridConfig.editing = {
+            "mode": 'row'
+        };
+        gridConfig.export = {
+            "enabled": false
+        };
+        gridConfig.allowColumnReordering = this.domain.setScreenAccess();
+        gridConfig.columnChooser = {
+            // "visible":        this.domain.setScreenAccess(),
+            "enabled":        this.domain.setScreenAccess(),
+            "height":         550,
+            "width":          400,
+            "mode":           'select',
+            "emptyPanelText": 'A place to hide the columns'
+        };
+
+        gridConfig.onOptionChanged = (e) => {
+            if (e.name === "columns" && e.previousValue != null) {
+                setTimeout(() => {
+                    this.saveGridState();
+                }, 500);
             }
         };
 
-		gridConfig.stateStoring = this.gridHelper.initGridStateStoring();
-        gridConfig.toolbar = this.gridHelper.getToolBarConfig(gridConfig.columns);
+        let superOnContentReady = gridConfig.onContentReady;
+        gridConfig.onContentReady = ( e ) => {
+            $log.info( 'onContentReady', e );
+            superOnContentReady(e);
+        };
+
         return gridConfig;
     }
 
-    loadHistoryData(data: SnParamsHist): void {
-        if (data) {
-            this.loadCommentData(data);
-            this.loadCertReportCommentData(data);
-            this.commentAttachmentSetting.attachmentGrp = data.attachmentGrp;
+    cleanup(eventType?: CleanUpEvents, transitionInfo?: StateTransitionInfo) {
+        $log.info( "cleanup eventType =" + eventType );
+        let doLogout = true;
+        switch ( eventType ) {
+            case "stateChange":
+                super.cleanup();
+                $log.info( "goingtostate=",  transitionInfo.goingToState );
+                if (this.domain.selectedListRow) {
+                    if ((this.domain.dataChanged && ! transitionInfo.goingToState.includes("snparams")) 
+                        ||  transitionInfo.goingToState.includes("snparamsuiconfig")) {
+                        doLogout = false;
+                        let warningMessage = this.getVariMessage("SAVE_DATA_WARNING");
+                        this.tipSharedService.messageDialogBoxAngularService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                    }
+                }
+                break;
+            case "tip:download":
+                doLogout = false;
+                break;
+            case "unloadHandler":
+                super.cleanup("unloadHandler");
+                break;
+            case "tip:logout":
+                $log.info( "unloadHandler" );
+                doLogout = false;
+                break;
         }
-    }
-
-    loadCommentData(gridData: SnParamsHist): void {
-        if (gridData && gridData.commentsMtsn > 0) {
-            let memoRequestDto = {
-                "moduleType":   "GT",
-                "rStatus":      "A",
-                "mtsn":         gridData.commentsMtsn,
-                "businessUnit": gridData.businessUnit
-            };
-            if (memoRequestDto.mtsn != null && memoRequestDto.mtsn != 0) {
-                this.snParamsHistoryService.getMemo(memoRequestDto)
-                    .subscribe(data => {
-                        $("#commentsText").html(data.memoHtml);
-                        this.commentsForType = data.memoHtml;
-                    });
-            } else {
-                this.commentsForType = "";
-            }
-        } else {
-            this.commentsForType = "";
-        }
-    }
-
-    loadCertReportCommentData(gridData: SnParamsHist): void {
-        if (gridData && gridData.certReportMtsn > 0) {
-            let memoRequestDto = {
-                "moduleType":   "GT",
-                "rStatus":      "A",
-                "mtsn":         gridData.certReportMtsn,
-                "businessUnit": gridData.businessUnit
-            };
-            if ( memoRequestDto.mtsn != null && memoRequestDto.mtsn != 0 ) {
-                this.snParamsHistoryService.getMemo( memoRequestDto )
-                    .subscribe( data => {
-                        this.certificationReportForType = data.memoHtml;
-                    } );
-            } else {
-                this.certificationReportForType = "";
-            }
-        } else {
-            this.certificationReportForType = "";
-        }
-    }
-
-    setEditorConfig(): void {
-        let editorConfig = getDefaultHtmlEditorConfig();
-        editorConfig.height = 250;
-        editorConfig.readOnly = true;
-		setHtmlConfigToComponent(this.commentsHtmlEditorComponent, editorConfig);
-		setHtmlConfigToComponent(this.ertificationReportHtmlEditorComponent, editorConfig);
+        return doLogout;
     }
 }
