@@ -2488,10 +2488,64 @@ import { RoutingListResponseDTO } from './dto/routingListResponseDTO.model';
 import { GetOpenWorkOrdersResponseDTO } from './dto/getOpenWorkOrdersResponseDTO.model';
 import { GetWorkOrderOperationStepsForMassUpdateResponseDTO } from './dto/getWorkOrderOperationStepsForMassUpdateResponseDTO.model';
 import { MassUpdateRoutingWorkOrderRequestDTO } from './dto/massUpdateRoutingWorkOrderRequestDTO.model';
+import { RiCustomDataSaveRequestDTO } from './dto/riCustomDataSaveRequestDTO.model';
+import { RiMasterSaveRequestDTO } from './dto/riMasterSaveRequestDTO.model';
+import { AssociatedInventoryResponseDTO } from './dto/associatedInventoryResponseDTO.model';
+import { PartStatusRequestDTO } from './dto/partStatusRequestDTO.model';
+import { PartStatusResponseDTO } from './dto/partStatusResponseDTO.model';
+import { UpdateAssociatedInventoriesRequestDTO } from './dto/updateAssociatedInventoriesRequestDTO.model';
+import { UpdateSiRecordTotalQtyRequestDTO } from './dto/updateSiRecordTotalQtyRequestDTO.model';
+import { RiSkipLotRequestDTO } from './dto/riSkipLotRequestDTO.model';
+import { RiRecordAuditListRequestDTO } from './dto/riRecordAuditListRequestDTO.model';
+import { RiRecordAuditListResponseDTO } from './dto/riRecordAuditListResponseDTO.model';
+import { RiTransactHistListResponseDTO } from './dto/riTransactHistListResponseDTO.model';
+import { RiTransactHistListRequestDTO } from './dto/riTransactHistListRequestDTO.model';
+import { AssociatedInventoryRequestDTO } from './dto/associatedInventoryRequestDTO.model';
+import { SiRecordsRequestDTO } from './dto/siRecordsRequestDTO.model';
+import { SiRecordsResponseDTO } from './dto/siRecordsResponseDTO.model';
+import { SiCreateRequestDTO } from './dto/siCreateRequestDTO.model';
+import { SiCreateResponseDTO } from './dto/siCreateResponseDTO.model';
+import { RiMasterRequestDTO } from './dto/riMasterRequestDTO.model';
+import { RiMasterResponseDTO } from './dto/riMasterResponseDTO.model';
+import { SaveRiSubTierAssociationRequestDTO } from './dto/saveRiSubTierAssociationRequestDTO.model';
+import { ReprocessForAutomationReqDTO } from './dto/reprocessForAutomationReqDTO.model';
+import { ReprocessForAutomationRespDTO } from './dto/reprocessForAutomationRespDTO.model';
+import { RiMassReassignRequestDTO } from './dto/riMassReassignRequestDTO.model';
+import { RiMassReassignResponseDTO } from './dto/riMassReassignResponseDTO.model';
+import { RiFaiRequestDTO } from './dto/riFaiRequestDTO.model';
 import { RiFaiTransactRequestDTO } from './dto/riFaiTransactRequestDTO.model';
 import { RiFaiTransactResponseDTO } from './dto/riFaiTransactResponseDTO.model';
 import { RiFaiSaveUpdateDTO } from './dto/riFaiSaveUpdateDTO.model';
 import { RiFaiResultDTO } from './dto/riFaiResultDTO.model';
+import { ManufacturerRequestDTO } from './dto/manufacturerRequestDTO.model';
+import { SubtierSupplierListResponseDTO } from './dto/subtierSupplierListResponseDTO.model';
+import { SupplierListRequestDTO } from './dto/supplierListRequestDTO.model';
+import { RiResultSerialLabelGenerateRequestDTO } from './dto/riResultSerialLabelGenerateRequestDTO.model';
+import { RiNcHistoryRequestDTO } from './dto/riNcHistoryRequestDTO.model';
+import { RiNcHistoryResponseDTO } from './dto/riNcHistoryResponseDTO.model';
+import { SelectSiRecordResponseDTO } from './dto/selectSiRecordResponseDTO.model';
+import { SelectSiRecordRequestDTO } from './dto/selectSiRecordRequestDTO.model';
+import { RICriteriaAuxResponseDTO } from './dto/rICriteriaAuxResponseDTO.model';
+import { RICriteriaInsertRequestDTO } from './dto/rICriteriaInsertRequestDTO.model';
+import { RIBlankCritInsertRequestDTO } from './dto/rIBlankCritInsertRequestDTO.model';
+import { RIBlankCritModRequestDTO } from './dto/rIBlankCritModRequestDTO.model';
+import { RIDeleteCriteriaRequestDTO } from './dto/rIDeleteCriteriaRequestDTO.model';
+import { SaveRiNumCustomDataCalcHistRequestDTO } from './dto/saveRiNumCustomDataCalcHistRequestDTO.model';
+import { RITransactSplitRequestDTO } from './dto/rITransactSplitRequestDTO.model';
+import { ViewDPMResultsQueryRequestDTO } from './dto/viewDPMResultsQueryRequestDTO.model';
+import { ViewDpmResultsQueryResponseDTO } from './dto/viewDpmResultsQueryResponseDTO.model';
+import { IpRecordListResponseDTO } from './dto/ipRecordListResponseDTO.model';
+import { IpRecordsByDpmSnRequestDTO } from './dto/ipRecordsByDpmSnRequestDTO.model';
+import { LoggedInUsersRequestDTO } from './dto/loggedInUsersRequestDTO.model';
+import { LoggedInUsersHistResponseDTO } from './dto/loggedInUsersHistResponseDTO.model';
+import { LoggedInUsersResponseDTO } from './dto/loggedInUsersResponseDTO.model';
+import { TraceElemTransactionsQueryRequestDTO } from './dto/traceElemTransactionsQueryRequestDTO.model';
+import { TraceElemTransactionsQueryResponseDTO } from './dto/traceElemTransactionsQueryResponseDTO.model';
+import { SnTransactionsResponseDTO } from './dto/snTransactionsResponseDTO.model';
+import { SnTransactionsRequestDTO } from './dto/snTransactionsRequestDTO.model';
+import { SnSpecInstructionsResponseDTO } from './dto/snSpecInstructionsResponseDTO.model';
+import { SnSpecInstructionsRequestDTO } from './dto/snSpecInstructionsRequestDTO.model';
+import { SnTransHistUpdateDelRequestDTO } from './dto/snTransHistUpdateDelRequestDTO.model';
 import { RiFaiRequestDTO } from './dto/riFaiRequestDTO.model';
 
 
@@ -10219,15 +10273,24 @@ export class AngularDataService {
         return this.doPut<SecurityGroupSaveResponseDTO>("securityGroup/saveOrUpdate", params);
     }
 
-    updateItemMasterUiConfig(params: UpdateItemMasterUiConfigRequestDTO) {
+    getLoggedInUsersHist(params: LoggedInUsersRequestDTO) {
+        return this.doPut<LoggedInUsersHistResponseDTO>('getLoggedInUsersHist', params);
+    }
+updateItemMasterUiConfig(params: UpdateItemMasterUiConfigRequestDTO) {
         return this.doPut<GetItemMasterUiConfigResponseDTO>('securityGroup/updateItemMasterUiConfig', params);
     }
 
     getSecurityGroupQueryResult(params: SecurityGroupFindFormRequestDTO) {
         return this.doPut<SecurityGroupQueryResponseDTO>("securityGroup/query", params);
     }
+getLoggedInUsersList(params: LoggedInUsersRequestDTO) {
+        return this.doPut<LoggedInUsersResponseDTO>('getLoggedInUsersList', params);
+    }
 
-    getSecGrpToRskTypeRelList(params: SecGrpRelListRequestDTO) {
+    getModuleLicenseUsageData() {
+        return this.doPut<LoggedInUsersResponseDTO>("getModuleLicenseUsageData");
+    }
+getSecGrpToRskTypeRelList(params: SecGrpRelListRequestDTO) {
         return this.doPut<SecGrpToRskTypeRelResponseDTO>("securityGroup/rskTypeRel/list", params);
     }
 
@@ -10782,6 +10845,185 @@ export class AngularDataService {
 
     massUpdateRoutingForWorkOrder(params: MassUpdateRoutingWorkOrderRequestDTO) {
         return this.doPut<GetWorkOrderOperationStepsForMassUpdateResponseDTO>('massUpdateRoutingForWorkOrder', params);
+    }
+
+    getRiInstructionMemoText(params: InspectionMemoRequestDTO) {
+        return this.doPut<MemoResponseDTO>('RIInspection/memotext', params);
+    }
+
+    saveRiMaster(params: RiMasterSaveRequestDTO) {
+        return this.doPut<SuccessDTO>('ri/saveRiMaster', params);
+    }
+
+    saveCustomElementDataForRi(params: RiCustomDataSaveRequestDTO) {
+        return this.doPut<CustomElementSaveResponseDTO>('ri/dataCapture/saveData', params);
+    }
+
+    
+    validateInspectionCompleteForInventoryList(params: RiResultSaveRequestDTO) {
+        return this.doPut<AssociatedInventoryResponseDTO>("ri/validateInspectionCompleteForInventoryList", params);
+    }
+
+    getPartStatusRecord(params: PartStatusRequestDTO) {
+        return this.doPut<PartStatusResponseDTO>('sm/getPartStatusRecord', params);
+    }
+
+    updateAssociatedInventories(params: UpdateAssociatedInventoriesRequestDTO) {
+        return this.doPut<BaseDTO>("ri/updateAssociatedInventories", params);
+    }
+
+    updateSiRecordTotalQty(params: UpdateSiRecordTotalQtyRequestDTO) {
+        return this.doPut<BaseDTO>('ri/updateSiRecordTotalQty', params);
+    }
+
+    
+    skipRiInspect(params: RiSkipLotRequestDTO) {
+        return this.doPut<RIIdentificationRecordDTO>("ri/skipRiInspect", params);
+    }
+
+    getRiRecordAuditList(params: RiRecordAuditListRequestDTO) {
+        return this.doPut<RiRecordAuditListResponseDTO>('ri/getRiRecordAuditList', params);
+    }
+
+    getRiTransactHistList(params: RiTransactHistListRequestDTO) {
+        return this.doPut<RiTransactHistListResponseDTO>('ri/getRiTransactHistList', params);
+    }
+
+    getAssociatedInventories(params: AssociatedInventoryRequestDTO) {
+        return this.doPut<AssociatedInventoryResponseDTO>("ri/getAssociatedInventories", params);
+    }
+
+    getSIRecord(params: SiRecordsRequestDTO) {
+        return this.doPut<SiRecordsResponseDTO>('Si/getSIRecords', params);
+    }
+
+    setSICreate(params: SiCreateRequestDTO) {
+        return this.doPut<SiCreateResponseDTO>('Si/create', params);
+    }
+
+    getRiMaster(params: RiMasterRequestDTO) {
+        return this.doPut<RiMasterResponseDTO>('ri/getRiMaster', params);
+    }
+
+    saveRiSubTierAssociation(params: SaveRiSubTierAssociationRequestDTO) {
+        return this.doPut<BaseDTO>('ri/saveRiSubTierAssociation', params);
+    }
+    
+    reProcessForAutomation(params: ReprocessForAutomationReqDTO) {
+        return this.doPut<ReprocessForAutomationRespDTO>('ri/reprocessForAutomation', params);
+    }
+    
+    massReassignRi(params: RiMassReassignRequestDTO) {
+        return this.doPut<RiMassReassignResponseDTO>('ri/massReassign', params);
+    }
+
+
+    queryRiFai(params: RiFaiRequestDTO) {
+        return this.doPut<RiFaiResultDTO>('ri/queryRiFai', params);
+    }
+
+    riRecordsinRange(params: RiFaiRequestDTO) {
+        return this.doPut<SuccessDTO>('ri/queryRecordsInRange', params);
+    }
+
+    getManufacturer(params: ManufacturerRequestDTO, hideLoadPanel = false) {
+        return this.doPut<ManufacturerUpdateResponseDTO>('cm/getManufacturer', params, hideLoadPanel);
+    }
+
+    getSupplierSubtiersList(request: SupplierListRequestDTO) {
+        return this.doPut<SubtierSupplierListResponseDTO>('supplierMaster/getSubtierSuppliersList', request);
+    }
+
+    riGetRiNcHistory(params: RiNcHistoryRequestDTO) {
+        return this.doPut<RiNcHistoryResponseDTO>('ri/getRiNcHistory', params);
+    }
+
+    getSiRecordsByPOWithRemainingQty(params: SelectSiRecordRequestDTO) {
+        return this.doPut<SelectSiRecordResponseDTO>('ri/getSiRecordsByPOWithRemainingQty', params);
+    }
+
+    getRiInspectAuxData(params: RICriteriaAuxRequestDTO) {
+        return this.doPut<RICriteriaAuxResponseDTO>("ri/getRiInspectAuxData", params);
+    }
+
+    getCommonCriteriaListForRiProcess(params: BusinessUnitOnlyRequestDTO) {
+        return this.doPut<RiCommonCritListResponseDTO>("ri/commonCriteriaList", params);
+    }
+
+    riAddCritToInspection(params: RICriteriaInsertRequestDTO) {
+        return this.doPut<RICriteriaListResponseDTO>("ri/addCritToInspection", params);
+    }
+
+    riAddBlankCriteria(params: RIBlankCritInsertRequestDTO) {
+        return this.doPut<RICriteriaListResponseDTO>("ri/addBlankCritToInspect", params);
+    }
+
+    modifyBlankCriteria(params: RIBlankCritModRequestDTO) {
+        return this.doPut<RICriteriaListResponseDTO>("ri/modifyBlankCrit", params);
+    }
+
+    riDeleteCriteria(params: RIDeleteCriteriaRequestDTO) {
+        return this.doPut<SuccessDTO>("ri/deleteCriteria", params);
+    }
+
+    uploadRiCriteriaResults(params: QIFUploadDTO) {
+        return this.doPut<RICriteriaListResponseDTO>("ri/uploadRiCriteriaResults", params);
+    }
+
+    getRiCustomDataCalcRunTimeData(params: GetCustomDataCalcRunTimeDataRequestDTO) {
+        return this.doPut<GetCustomDataCalcRunTimeDataResponseDTO>('ri/getRiCustomDataCalcRunTimeData', params);
+    }
+
+    saveRiNumCustomDataCalcHist(params: SaveRiNumCustomDataCalcHistRequestDTO) {
+        return this.doPut<SaveRiNumCustomDataCalcHistRequestDTO>('ri/saveRiNumCustomDataCalcHist', params);
+    }
+
+    riDeleteCriteriaRow(params: RIInspectSaveRequestDTO) {
+        return this.doPut<SuccessDTO>('ri/deleteCriteriaRow', params);
+    }
+
+    riAddRemainingCriteriaRows(params: RIInspectSaveRequestDTO) {
+        return this.doPut<RICriteriaListResponseDTO>('ri/addRemainingCriteriaRows', params);
+    }
+
+    riAddCriteriaRow(params: RIInspectSaveRequestDTO) {
+        return this.doPut<RICriteriaListResponseDTO>('ri/addCriteriaRow', params);
+    }
+
+    getConfigurationForNonTraceableRI(params: TcGetLowerRequestDTO) {
+        return this.doPut<TcGetResponseDTO>('tc/getConfigurationForNonTraceableRI', params);
+    }
+
+    splitRiTransact(params: RITransactSplitRequestDTO) {
+        return this.doPut<RITransactListResponseDTO>("ri/splitRiTransact", params);
+    }
+
+    getViewDpmResultsQueryResult(params: ViewDPMResultsQueryRequestDTO) {
+        return this.doPut<ViewDpmResultsQueryResponseDTO>('sn/viewDpmResultsQuery', params);
+    }
+
+    getInspectionRecordsList(params: IpRecordsByDpmSnRequestDTO) {
+        return this.doPut<IpRecordListResponseDTO>('sn/getIpRecordsByDpmSn', params);
+    }
+
+    getTraceElemTransactionsQueryResult(params: TraceElemTransactionsQueryRequestDTO) {
+        return this.doPut<TraceElemTransactionsQueryResponseDTO>('sn/getTraceElemTransactionsQueryResult', params);
+    }
+
+    getTransactionsHistory(params: SnTransactionsRequestDTO) {
+        return this.doPut<SnTransactionsResponseDTO>('sf/getTransactionsHistory', params);
+    }
+
+    getSnSpecInstructionsForSnTransHist(params: SnSpecInstructionsRequestDTO) {
+        return this.doPut<SnSpecInstructionsResponseDTO>('sn/getSnSpecInstructionsForSnTransHist', params);
+    }
+
+    getTraceElementTransactionsAuditTrail(params: GetTraceStatusInternCustSnRelHistRequestDTO) {
+        return this.doPut<GetTraceStatusInternCustSnRelHistResponseDTO>('sn/getTraceElementTransactionsAuditTrail', params);
+    }
+
+    updateDelTraceElemTransactions(params: SnTransHistUpdateDelRequestDTO) {
+        return this.doPut<SnTransHistUpdateDelRequestDTO>('sn/updateDelTraceElemTransactions', params);
     }
 
     getRiFaiTransact(params: RiFaiTransactRequestDTO) {

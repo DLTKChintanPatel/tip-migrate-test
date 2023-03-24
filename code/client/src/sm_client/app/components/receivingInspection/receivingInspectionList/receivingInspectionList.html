@@ -1,81 +1,111 @@
-<div class=" white-bk" style="padding:20px"  ng-keydown="vm.checkEscape($event)">
+<!-- --ignore-html-conversion -->
+<div class=" white-bk" style="padding:20px"  ng-keydown="checkEscape($event)">
     <div class="row">
         <div style="border: 1px solid #e2e0e1; padding: 10px;">
-            <!-- <label class="wrap-lablel equal-margin" ng-attr-title="{{vm.vari[0].PART}}">{{vm.vari[0].REVISION}}</label> -->
+            <!-- <label class="wrap-lablel equal-margin" attr.title="{{vari[0].PART}}">{{vari[0].REVISION}}</label> -->
             <div class="row">
                 <div class="col-md-4">
-                    <div dx-check-box='{value: null, text: vm.vari[0].WAITING_INSPECTION}' ng-model="vm.domain.queryCheckBoxData.waitingInspection" class="dx-check-box-font-fix"></div>
+                    <!-- <div dx-check-box='{value: null, text: vari[0].WAITING_INSPECTION}' [(ngModel)]="domain.queryCheckBoxData.waitingInspection" class="dx-check-box-font-fix"></div> -->
+                    <dx-check-box [(value)]="domain.queryCheckBoxData.waitingInspection" text="{{vari[0].WAITING_INSPECTION}}" class="dx-check-box-font-fix"></dx-check-box>
                 </div>
                 <div class="col-md-4">
-                    <div dx-check-box='{value: null, text: vm.vari[0].STARTED_INSPECTION}' ng-model="vm.domain.queryCheckBoxData.startedInspection" class="dx-check-box-font-fix"></div>
+                    <!-- <div dx-check-box='{value: null, text: vari[0].STARTED_INSPECTION}' [(ngModel)]="domain.queryCheckBoxData.startedInspection" class="dx-check-box-font-fix"></div> -->
+                    <dx-check-box [(value)]="domain.queryCheckBoxData.startedInspection" text="{{vari[0].STARTED_INSPECTION}}" class="dx-check-box-font-fix"></dx-check-box>
                 </div>
                 <div class="col-md-4">
-                    <div dx-check-box='{value: null, text: vm.vari[0].COMPLETED_INSPECTION}' ng-model="vm.domain.queryCheckBoxData.completedInspection" class="dx-check-box-font-fix"></div>
+                    <!-- <div dx-check-box='{value: null, text: vari[0].COMPLETED_INSPECTION}' [(ngModel)]="domain.queryCheckBoxData.completedInspection" class="dx-check-box-font-fix"></div> -->
+                    <dx-check-box [(value)]="domain.queryCheckBoxData.completedInspection" text="{{vari[0].COMPLETED_INSPECTION}}" class="dx-check-box-font-fix"></dx-check-box>
                 </div>
                 <div class="col-md-4">
-                    <div dx-check-box='{value: null, text: vm.vari[0].WAITING_SOURCE_INSPECTION}' ng-model="vm.domain.queryCheckBoxData.waitingSourceInspection" ng-hide="!vm.isSourceInspActive()" class="dx-check-box-font-fix"></div>
+                    <!-- <div dx-check-box='{value: null, text: vari[0].WAITING_SOURCE_INSPECTION}' [(ngModel)]="domain.queryCheckBoxData.waitingSourceInspection" ng-hide="!isSourceInspActive()" class="dx-check-box-font-fix"></div> -->
+                    <dx-check-box [(value)]="domain.queryCheckBoxData.waitingSourceInspection" text="{{vari[0].WAITING_SOURCE_INSPECTION}}" class="dx-check-box-font-fix"></dx-check-box>
                 </div>
                 <div class="col-md-4">
-                    <div dx-check-box='{value: null, text: vm.vari[0].STARTED_SOURCE_INSPECTION}' ng-model="vm.domain.queryCheckBoxData.startedSourceInspection" ng-hide="!vm.isSourceInspActive()" class="dx-check-box-font-fix"></div>
+                    <!-- <div dx-check-box='{value: null, text: vari[0].STARTED_SOURCE_INSPECTION}' [(ngModel)]="domain.queryCheckBoxData.startedSourceInspection" ng-hide="!isSourceInspActive()" class="dx-check-box-font-fix"></div> -->
+                    <dx-check-box [(value)]="domain.queryCheckBoxData.startedSourceInspection" text="{{vari[0].STARTED_SOURCE_INSPECTION}}" class="dx-check-box-font-fix"></dx-check-box>
                 </div>
                 <div class="col-md-4">
-                    <div dx-check-box='{value: null, text: vm.vari[0].COMPLETED_SOURCE_INSPECTION}' ng-model="vm.domain.queryCheckBoxData.completedSourceInspection" ng-hide="!vm.isSourceInspActive()" class="dx-check-box-font-fix"></div>
+                    <!-- <div dx-check-box='{value: null, text: vari[0].COMPLETED_SOURCE_INSPECTION}' [(ngModel)]="domain.queryCheckBoxData.completedSourceInspection" ng-hide="!isSourceInspActive()" class="dx-check-box-font-fix"></div> -->
+                    <dx-check-box [(value)]="domain.queryCheckBoxData.completedSourceInspection" text="{{vari[0].COMPLETED_SOURCE_INSPECTION}}" class="dx-check-box-font-fix"></dx-check-box>
                 </div>
                 <div class="col-md-4">
-                    <div id="riListQuerySkippable" dx-check-box='{value: null, text: vm.vari[0].SKIPPABLE, onValueChanged: checkBoxToggled }' ng-model="vm.domain.queryCheckBoxData.skippable" class="dx-check-box-font-fix"></div>
+                    <!-- <div id="riListQuerySkippable" dx-check-box='{value: null, text: vari[0].SKIPPABLE, onValueChanged: checkBoxToggled }' [(ngModel)]="domain.queryCheckBoxData.skippable" class="dx-check-box-font-fix"></div> -->
+                    <dx-check-box text="{{vari[0].SKIPPABLE}}" id="riListQuerySkippable" class="dx-check-box-font-fix"
+                        [(value)]="domain.queryCheckBoxData.skippable" (onValueChanged)="checkBoxToggled($event)" >
+                    </dx-check-box>
                 </div>
             </div>
         </div>
     </div>
-    <div class="row margin-btn-rows" ng-if="vm.canReProcessForAutomation() || vm.canMassReassign()" style="margin-bottom: -25px;">
+    <div class="row margin-btn-rows" *ngIf="canReProcessForAutomation() || canMassReassign()" style="margin-bottom: -25px;">
         <div class="pull-right">
-            <button class="btn btn-sm btn-primary" ng-if="vm.canMassReassign()" type="button" ng-click="vm.openReassignModal()" ng-attr-title="{{vm.vari[0].MASS_REASSIGN}}">{{vm.vari[0].MASS_REASSIGN}}</button>
-            <button class="btn btn-sm btn-primary"  ng-if="vm.canReProcessForAutomation()" type="button" ng-click="vm.reprocessForAutomation()" ng-attr-title="{{vm.vari[0].RE_PROCESS_FOR_AUTOMATION}}">{{vm.vari[0].RE_PROCESS_FOR_AUTOMATION}}</button>
+            <button class="btn btn-sm btn-primary" *ngIf="canMassReassign()" type="button" (click)="openReassignModal()" attr.title="{{vari[0].MASS_REASSIGN}}">{{vari[0].MASS_REASSIGN}}</button>
+            <button class="btn btn-sm btn-primary"  *ngIf="canReProcessForAutomation()" type="button" (click)="reprocessForAutomation()" attr.title="{{vari[0].RE_PROCESS_FOR_AUTOMATION}}">{{vari[0].RE_PROCESS_FOR_AUTOMATION}}</button>
         </div>
     </div>
-    <div id="" class="white-bk">
+    <!-- <div id="" class="white-bk">
         <div id="QueryParentId">
-            <tipquery lang='vm.vari[0]' pagescope='vm'></tipquery>
-        </div>
+            <tipquery lang='vari[0]' pagescope='vm'></tipquery>
+        </div> -->
         <!-- <div id="SISurveyResultsParentId" class="white-bk"></div>
-        <div class="tipitem margin-betn-divs-no-border" ui-sortable="vm.sortableOptionsStandardView" ng-model="vm.standardView">
-            <div class="form-group col-xs-12" ng-repeat="element in vm.standardView">
-                <tipqaui element="element" lang="vm.vari[0]"></tipqaui>
+        <div class="tipitem margin-betn-divs-no-border" ui-sortable="sortableOptionsStandardView" [(ngModel)]="standardView">
+            <div class="form-group col-xs-12" ng-repeat="element in standardView">
+                <tipqaui element="element" lang="vari[0]"></tipqaui>
             </div> -->
-            <div style="clear: both;"></div>
+            <!-- <div style="clear: both;"></div> -->
         <!-- </div> -->
+    <!-- </div> -->
+    <div id="" class="white-bk">
+        <div id="QueryParentId" class="white-bk">
+            <tip-query-builder 
+                [queryBuilderConfig]="queryArg" 
+                [lang]="vari[0]" 
+                [quickFindQuery]="qfQuery"
+                (query)="handleQuery($event)"
+                (clearQuery)="clearQuery()">
+            </tip-query-builder>
+        </div>
+        <div style="clear: both;"></div>
     </div>
     <div class="row">
         <div class='col-xs-12'>
-            <tipgrid 
-                gridcontainer="vm.receivingInspectionGridContainer"
-                gridconfig="vm.receivingInspectionGridConfig"
-                results="vm.domain.receivingInspectionListData"
-                stategenericname="vm.receivingInspectionGenericName"
-                selectedgridlayoutconfig="vm.selectedGridLayoutConfig[vm.receivingInspectionGridContainer]"
-                lang="vm.vari[0]"
-                securitygroups= "vm.securityGroups"
-                savestate="vm.saveGridConfigOkClick"
-                deletestate="vm.onGridConfigDeleteClick"
+            <!-- <tipgrid 
+                gridcontainer="receivingInspectionGridContainer"
+                gridconfig="receivingInspectionGridConfig"
+                results="domain.receivingInspectionListData"
+                stategenericname="receivingInspectionGenericName"
+                selectedgridlayoutconfig="selectedGridLayoutConfig[receivingInspectionGridContainer]"
+                lang="vari[0]"
+                securitygroups= "securityGroups"
+                savestate="saveGridConfigOkClick"
+                deletestate="onGridConfigDeleteClick"
                 pagescope="vm">
-            </tipgrid>
+            </tipgrid> -->
+            <tip-grid-angular #receivingInspectionGrid
+                [gridContainer]="receivingInspectionGridContainer" 
+                [gridConfig]="receivingInspectionGridConfig" 
+                [results]="domain.receivingInspectionListData" 
+                [stateGenericName]="receivingInspectionGenericName"
+                [lang]="vari[0]">
+            </tip-grid-angular>
+            <!-- [gridHelper]="receivingInspectionListGridHelper" -->
         </div>
     </div>
 </div>
 
 <!-- Modal dialogs-->
-<div class="modal" id="massReassign" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel" ng-keydown="vm.checkEscape($event)">
+<div class="modal" #massReassign id="massReassign" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel" ng-keydown="checkEscape($event)">
     <div class="modal-dialog-wide" role="document"  style="margin-top: 80px; margin-bottom: 10px; margin-left: 10%">   
         <div class="modal-content">
             <div class="modal-header">
-                <h4 class="text-center">{{vm.vari[0].MASS_REASSIGN_HEADER}}</h4>
+                <h4 class="text-center">{{vari[0].MASS_REASSIGN_HEADER}}</h4>
             </div>
             <div class="modal-body">
                 <div class="row" style="margin-top: -15px; margin-bottom: 5px;">
                     <div class="col-xs-12 col-sm-6 col-md-3">
                         <div class="row margin-btn-rows">
                             <div class="pull-right">
-                                <button type="button" class="btn btn-primary" ng-attr-title="{{vm.vari[0].SET_SELECTED_ROWS}}" ng-click="vm.assignAll()"><div>{{vm.vari[0].SET_SELECTED_ROWS}}</div></button>
+                                <button type="button" class="btn btn-primary" attr.title="{{vari[0].SET_SELECTED_ROWS}}" (click)="assignAll()"><div>{{vari[0].SET_SELECTED_ROWS}}</div></button>
                             </div>
                         </div>
                     </div>
@@ -83,31 +113,39 @@
                         <div class="row margin-btn-rows">
                             <div class="col-xs-6 col-sm-5 col-md-4">
                                 <div class="pull-right">
-                                    <label>{{vm.vari[0].ASSIGNEE}}</label>
+                                    <label>{{vari[0].ASSIGNEE}}</label>
                                 </div>
                             </div>
                             <div class="col-xs-6 col-sm-7 col-md-8">
-                                <input type="text" class="form-control" maxlength="8" ng-model="vm.assignee" name="none" autocomplete="off"/>
-                                <span ng-click="vm.openAssignTo()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                                <input type="text" class="form-control" maxlength="8" [(ngModel)]="assignee" name="none" autocomplete="off"/>
+                                <span (click)="openAssignTo()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                             </div>    
                         </div>
                     </div>
                     <div class="col-xs-12 col-sm-12 col-md-4">
                         <div class="row margin-btn-rows">
-                            <button type="button" class="btn btn-primary" ng-attr-title="{{vm.vari[0].OK }}" ng-click="vm.assignClickOk()"><div class="fixed-length" style="width: 30px;">{{ vm.vari[0].OK }}</div></button>
-                            <button type="button" class="btn btn-primary" ng-attr-title="{{vm.vari[0].CANCEL }}" ng-click="vm.assignClickCancel()"><div class="fixed-length" style="width: 50px;">{{ vm.vari[0].CANCEL }}</div></button>
+                            <button type="button" class="btn btn-primary" attr.title="{{vari[0].OK }}" (click)="assignClickOk()"><div class="fixed-length" style="width: 30px;">{{ vari[0].OK }}</div></button>
+                            <button type="button" class="btn btn-primary" attr.title="{{vari[0].CANCEL }}" (click)="assignClickCancel()"><div class="fixed-length" style="width: 50px;">{{ vari[0].CANCEL }}</div></button>
                         </div>
                     </div>
                 </div>
                 <div class="row">
                     <div class="col-xs-12">
-                        <tipgrid 
-                            gridcontainer="vm.riAssigneeGridContainer"
-                            gridconfig="vm.riAssigneeGridConfig"
-                            results="vm.riAssigneeListData"
-                            lang="vm.vari[0]"
+                        <!-- <tipgrid 
+                            gridcontainer="riAssigneeGridContainer"
+                            gridconfig="riAssigneeGridConfig"
+                            results="riAssigneeListData"
+                            lang="vari[0]"
                             pagescope="vm">
-                        </tipgrid>
+                        </tipgrid> -->
+                        <tip-grid-angular #riAssigneeGrid
+                            [gridContainer]="riAssigneeGridContainer" 
+                            [gridConfig]="riAssigneeGridConfig" 
+                            [results]="riAssigneeListData" 
+                            [lang]="vari[0]">
+                        </tip-grid-angular>
+                        <!-- [stateGenericName]="riMaintenanceGenericName"
+                        [gridHelper]="riMaintenanceListGridHelper" -->
                     </div>
                 </div>
             </div>
@@ -118,22 +156,31 @@
 </div>
 
 <!-- Pivot Grid Modal -->
-<tippivotgrid
-    pivotgridcontainer="vm.pivotGridConfig.pivotgridcontainer"
-    stategenericname="vm.pivotGridConfig.stategenericname"
-    pivotgridconfig="vm.pivotGridConfig.gridConfig"
-    pivotchartconfig="vm.pivotGridConfig.chartConfig"
-    pivotgridfieldchooser="vm.pivotGridConfig.fieldChooserOptions"
-    securitygroups= "vm.securityGroups"
-    savestate="vm.saveGridConfigOkClick"
-    savepivotconfig="vm.pivotGridConfig.savePivConfig"
-    deletestate="vm.onGridConfigDeleteClick"
-    deletepivotconfig="vm.pivotGridConfig.deletePivConfig"
-    selectedgridlayoutconfig="vm.selectedGridLayoutConfig[vm.pivotGridConfig.pivotgridcontainer]"
-    gridlayoutselect="vm.pivotGridConfig.gridLayoutSelectConfig"
-    lang= "vm.vari[0]"
+<!-- <tippivotgrid
+    pivotgridcontainer="pivotGridConfig.pivotgridcontainer"
+    stategenericname="pivotGridConfig.stategenericname"
+    pivotgridconfig="pivotGridConfig.gridConfig"
+    pivotchartconfig="pivotGridConfig.chartConfig"
+    pivotgridfieldchooser="pivotGridConfig.fieldChooserOptions"
+    securitygroups= "securityGroups"
+    savestate="saveGridConfigOkClick"
+    savepivotconfig="pivotGridConfig.savePivConfig"
+    deletestate="onGridConfigDeleteClick"
+    deletepivotconfig="pivotGridConfig.deletePivConfig"
+    selectedgridlayoutconfig="selectedGridLayoutConfig[pivotGridConfig.pivotgridcontainer]"
+    gridlayoutselect="pivotGridConfig.gridLayoutSelectConfig"
+    lang= "vari[0]"
     pagescope= "vm"
-    ng-if= "vm.findFormLoaded.pivotGrid && vm.loadPivotGrid">
-</tippivotgrid>
+    *ngIf= "findFormLoaded.pivotGrid && loadPivotGrid">
+</tippivotgrid> -->
 
-<tipreassigneefindform lang='vm.vari[0]' pagescope='vm'></tipreassigneefindform>
+<tip-pivot-grid
+    [pivotGridContainer]="pivotGridContainer"
+    [stateGenericName]="pivotGridGenericName"
+    [pivotGridConfig]="pivotGridConfig"
+    [results]="pivotDataSource"
+    [pivotGridHelper]="pivotGridHelper"
+    [lang]="vari[0]">
+</tip-pivot-grid>
+
+<tip-reassignee-find-form [lang]='vari[0]' [fromModuleScreen]="fromModuleScreen" [showCCLoginFld]="false" [parentType]="parentType"></tip-reassignee-find-form>

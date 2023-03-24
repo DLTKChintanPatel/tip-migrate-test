@@ -3133,12 +3133,13 @@ class ShopFloorExecutionController extends ComponentController {
 
 
     loadCustomElementsAndUiLayout(groupManagementInfo, fromShopDataModal = false) {
-        this.loadUILayout(groupManagementInfo, fromShopDataModal).then(uiLayoutResult => {
+        return this.loadUILayout(groupManagementInfo, fromShopDataModal).then(uiLayoutResult => {
             return this.loadCustomElements(groupManagementInfo, this.domain.customElementsAssociatedToTheGroupOp).then(() => {
                 if(this.enableCustomDataCapture) {
-                    document.getElementById('customElementsTab').click();
+                    $("#customElementsTab").trigger("click");
                 }
                 this.setDataSegmentsBasedOnUiLayout(uiLayoutResult);
+                
             })
         });
     }

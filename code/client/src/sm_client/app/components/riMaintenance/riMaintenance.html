@@ -515,6 +515,9 @@
     </div>
 </ng-template>
 
+<source-create 
+    [lang]="vari[0]" *ngIf="sourceCreateForm.componentLoaded" (siCreateCallback)="siCreateCallback($event)">
+</source-create>
 
 
 <tip-warehouse-find-form 
