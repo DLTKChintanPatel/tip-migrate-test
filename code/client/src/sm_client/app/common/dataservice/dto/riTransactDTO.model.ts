@@ -44,3 +44,8 @@ export interface RiTransactDTO {
     custom2?: string;
     custom3?: string;
 }
+
+export interface ExtendedRiTransctDTO extends RiTransactDTO {
+    serialsAdded?: string[],
+    qtySn?: number;
+}

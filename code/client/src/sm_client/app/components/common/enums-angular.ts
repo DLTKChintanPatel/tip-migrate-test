@@ -8,6 +8,11 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
     COUNTRY_CODE_GRID_CONTAINER = "countryCodeGridContainer",
     COUNTRY_CODE_GRID_GENERIC_NAME = "countryCodeGridGenericName",
 
+    
+    // AC-> Logged In Users
+    LOGGED_IN_USERS_GRID_CONTAINER = 'loggedInUsersGridContainer',
+    LOGGED_IN_USERS_GRID_GENERIC_NAME = 'loggedInUsersGridGenericName',
+
     // MD > Part Criticality
     PART_CRITICALITY_CODE_GRID_CONTAINER = "partCriticalityCodeGridContainer",
     PART_CRITICALITY_CODE_GRID_GENERIC_NAME = "partCriticalityCodeGridGenericName",
@@ -1454,7 +1459,84 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
 
   // DM module setup
   DM_HEADER_PAGE_LIST_GRID_CONTAINER = "dmHeaderPageListGridContainer",
-  DM_HEADER_PAGE_LIST_GRID_GENERIC_NAME = "dmHeaderPageListGridGenericName"
+  DM_HEADER_PAGE_LIST_GRID_GENERIC_NAME = "dmHeaderPageListGridGenericName",
+  // Program To Ncr Approval Relation
+  PROGRAM_TO_NCR_APPROVAL_RELATION_GRID_CONTAINER = "programToNcrApprovalRelationListGridContainer",
+  PROGRAM_TO_NCR_APPROVAL_RELATION_GRID_GENERIC_NAME = "programToNcrApprovalRelationListGridGenericName",
+  PROGRAM_TO_NCR_APPROVAL_RELATION_RESULT_GRID_CONTAINER = "programToNcrApprovalRelationResultGridContainer",
+  PROGRAM_TO_NCR_APPROVAL_RELATION_RESULT_GRID_GENERIC_NAME = "programToNcrApprovalRelationResultGridGenericName",
+
+  // Project to Ncr Approval Relation
+  PROJECT_TO_NCR_APPROVAL_RELATION_GRID_CONTAINER = "projectToNcrApprovalRelationListGridContainer",
+  PROJECT_TO_NCR_APPROVAL_RELATION_GRID_GENERIC_NAME = "projectToNcrApprovalRelationListGridGenericName",
+  PROJECT_TO_NCR_APPROVAL_RELATION_RESULT_GRID_CONTAINER = "projectToNcrApprovalRelationResultGridContainer",
+  PROJECT_TO_NCR_APPROVAL_RELATION_RESULT_GRID_GENERIC_NAME = "projectToNcrApprovalRelationResultGridGenericName",
+
+  HISTORY_ROUTE_CODE_GRID_CONTAINER = "historyRouteCodeGridContainer",
+  HISTORY_ROUTE_CODE_GENERIC_NAME = "historyRouteCodeGenericName",
+  HISTORY_OP_STEPS_GRID_CONTAINER = "historyOpStepsGridContainer",
+  HISTORY_OP_STEPS_GENERIC_NAME = "historyOpStepsGenericName",
+
+  MASS_UPDATE_WO_WORK_INSTRUCTION_GRID_CONTAINER = "massUpdateWoWorkInstructionGridContainer",
+  MASS_UPDATE_WO_OPERATION_STEPS_WORK_INSTRUCTION_GRID_CONTAINER = "massUpdateWoOperationStepsWorkInstructionGridContainer",
+
+  
+ //Ip inspection maintenance
+ IP_MAIN_LIST_GRID_CONTAINER = 'ipMainListGridContainer',
+ IP_MAIN_LIST_GRID_GENERIC_NAME = 'ipMainListGridGenericName',
+ IP_MAIN_SERIAL_GRID_CONTAINER = 'ipMainSerialGridContainer',
+ IP_MAIN_SERIAL_GRID_GENERIC_NAME = 'ipMainSerialGridGenericName',
+//RI Audit Trail
+  RI_IDENT_AUDIT_GRID_CONTAINER = "riIdentAuditGridContainer",
+  RI_IDENT_AUDIT_GENERIC_NAME = "riIdentAuditGenericName",
+
+  // RI Transaction Audit constants
+  RI_TRANSACT_AUDIT_GRID_CONTAINER = "riTransactAuditGridContainer",
+  RI_TRANSACT_AUDIT_GENERIC_NAME = "riTransactAuditGenericName",
+   
+  //RI Traceability
+  RI_ADD_REMOVE_TRACEABILITY_GRID_CONTAINER = 'RIAddRemoveTraceabilityGridContainer',
+  RI_ADD_REMOVE_TRACEABILITY_SERIALIZED_GENERIC_NAME = 'RIAddRemoveTraceabilityGridGenericNameSerialized',
+  RI_ADD_REMOVE_TRACEABILITY_NONSERIALIZED_GENERIC_NAME = 'RIAddRemoveTraceabilityGridGenericNameNonSerialized',
+
+  //Associated Sub-Tier Suppliers
+  ASSOCIATED_SUB_TIER_SUPPLIERS_GRID_CONTAINER = 'associatedSubTierSuppliersGridContainer',
+  ASSOCIATED_SUB_TIER_SUPPLIERS_GRID_GENERIC_NAME = 'associaterSubTierSuppliersGridGenericName',
+
+  // Receiving Inspection Criteria grids
+  RECEIVING_INSPECTION_CRITERIA_GRID_CONTAINER = "receivingInspectionCriteriaGridContainer",
+  RECEIVING_INSPECTION_CRITERIA_GRID_GENERIC_NAME = "receivingInspectionCriteriaGridGenericName",
+  RI_FAI_DETAIL_GRID_CONTAINER = "riFaiDetailGridContainer",
+  RI_FAI_DETAIL_GRID_GENERIC_NAME = "riFaiDetailGridGenericName",
+  RI_TOOL_USAGE_GRID_CONTAINER = "riToolUsageGridContainer",
+  RI_TOOL_USAGE_GRID_GENERIC_NAME = "riToolUsageGridGenericName",
+  RI_INSPECT_CUSTOM_DATA_CALC_GRID_CONTAINER = "riInspectCustomDataCalcGridContainer",
+
+  // Receiving Inspection Traceable Results grids
+  RI_TRACEABLE_RESULT_LIST_GRID_CONTAINER = "riTraceableResultListGridContainer",
+  RI_TRACEABLE_RESULT_LIST_GENERIC_NAME = "riTraceableResultListGenericName",
+  RI_FAI_COMPLETE_SERIAL_GRID_CONTAINER = "riFaiCompleteSerialGridContainer",
+  RI_FAI_COMPLETE_SERIAL_GRID_GENERIC_NAME = "riFaiCompleteSerialGridGenericName",
+  RI_FAI_COMP_TRACE_GRID_CONTAINER = "riFaiCompTraceGridContainer",
+  RI_FAI_COMP_TRACE_GRID_GENERIC_NAME = "riFaiCompTraceGridGenericName",
+  RI_FAI_COMP_ASSIGNED__GRID_CONTAINER = "riFaiCompAssignedGridContainer",
+  RI_FAI_COMP_ASSIGNED__GRID_GENERIC_NAME = "riFaiCompAssignedGridGenericName",
+
+  SELECT_BOM_PART_REVISION = "selectBomPartRevision",
+  
+  //SI -> View DPM Results
+  VIEW_DPM_RESULTS_GRID_CONTAINER = "viewDpmResultsListGridContainer",
+  VIEW_DPM_RESULTS_GRID_GENERIC_NAME = "viewDpmResultsListGenericName",
+
+  //SI -> Traceable Element Transactions
+  TRACEABLE_ELEMENT_TRANSACTIONS_GRID_CONTAINER = 'transGridContainer',
+  TRACEABLE_ELEMENT_TRANSACTIONS_GRID_GENERIC_NAME = 'sfetransactions',
+  
+// RI > First Article Inspection
+  FAI_LIST_GRID_CONTAINER = 'faiGridContainer',
+  FAI_LIST_GRID_GENERIC_NAME = 'failist',
+  RI_FAI_LIST_GRID_CONTAINER = 'riFaiGridContainer',
+  RI_FAI_LIST_GRID_GENERIC_NAME = 'rifailist',
 
 }
 
@@ -1485,6 +1567,7 @@ export enum CODE_MAINTENANCE_TABS {
   LIST =      "list",
   FORM_VIEW = "formView",
   RESULT = "result",
+  CHART = "chart",
 }
 
 

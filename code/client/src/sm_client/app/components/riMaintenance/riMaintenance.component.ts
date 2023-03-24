@@ -1,7 +1,6 @@
 // LINT_TAG B59D9DF2C958A68AAFA16B94032678EDA318FA645115A2426681938C9997B8E0
 'use strict';
 import $log from 'hlog';
-// import { openSourceCreateModal } from '../sourceInspection/sourceCreate/sourceCreate.controller';
 import { RiMaintenanceCommonController } from './riMaintenanceCommon.controller';
 import { ReceivingMaintenanceService } from './riMaintenance.service';
 import { RiMaintenanceDomain } from './riMaintenance.domain';
@@ -20,6 +19,8 @@ import { TipAttachmentBarComponent } from '../tipBasicComponents/tip-attachment-
 import { DxHtmlEditorComponent } from 'devextreme-angular';
 import { CleanUpEvents, StateTransitionInfo } from '../baseComponent.controller';
 import { firstValueFrom } from '../../utils/observableUtils';
+import { SourceCreateComponent } from '../sourceInspection/sourceCreate/sourceCreateAngular.component';
+import { LazyLoadedChildHelper } from '../../sharedTools/LazyLoadedChildHelper';
 @Component({
 	selector: 'ri-maintenance',
 	templateUrl: './riMaintenance.html'
@@ -33,7 +34,13 @@ export class RiMaintenanceComponent extends RiMaintenanceCommonController implem
     userAcceptedWarnings:string[];
     validData:boolean;
     confirmMessage:string;
-  
+    transactList:any[];
+    sourceCreateForm = new LazyLoadedChildHelper<SourceCreateComponent>();
+    @ViewChild(SourceCreateComponent) set sourceCreateFormInit(e: SourceCreateComponent) {
+        this.sourceCreateForm.componentSetter(e);
+    }
+
+    warehouseFindForm = new LazyLoadedChildHelper<WarehouseFindFormComponent>();
     @ViewChild(WarehouseFindFormComponent) set WarehouseFindFormInit(e: WarehouseFindFormComponent) {
         this.domain.warehouseFindForm.componentSetter(e);
     }
@@ -337,8 +344,7 @@ export class RiMaintenanceComponent extends RiMaintenanceCommonController implem
         } else {
             this.findFormLoaded.tipsourcecreate = true;
             setTimeout(() => {
-                // TODO: integrate Source create modal
-                // openSourceCreateModal(this);
+                this.openSourceCreateForm();
             }, 0);
         }
     }
@@ -362,6 +368,12 @@ export class RiMaintenanceComponent extends RiMaintenanceCommonController implem
         this.domain.queryCheckBoxData.waitingSourceInspection = false;
         this.domain.queryCheckBoxData.startedSourceInspection = false;
         this.domain.queryCheckBoxData.completedSourceInspection = false;
+    }
+
+    openSourceCreateForm() {
+        this.sourceCreateForm.loadComponent().then((element) => {
+            element.openSourceCreateModal();
+        });
     }
 
    

@@ -1,4 +1,4 @@
-// LINT_TAG 61A4D75668885E92748E9877B2624A756C1D3467FB9A7BF19F6D26358ED3FF5F
+// LINT_TAG F3493B62151AB2E09B5A37E6426D15E474B8899301E70BBAE8D31C488C16B159
 // import '../../styles/devExTheme.css!';
 import angular from 'angular';
 
@@ -7,14 +7,12 @@ import 'devextreme/dist/js/dx.all';
 //import './nonconformance/ncAdministration/ncGeneral/defectLocationToDefectRelation/defectLocationToDefectRelation';
 // import './nonconformance/ncAdministration/ncGeneral/processToDefectRelation/processToDefectRelation';
 //import './nonconformance/ncAdministration/ncGeneral/projectToProgramRelation/projectToProgramRelation';
-import './nonconformance/ncAdministration/ncGeneral/programToNcrApprovalRelation/programToNcrApprovalRelation';
-import './nonconformance/ncAdministration/ncGeneral/projectToNcrApprovalRelation/projectToNcrApprovalRelation';
 // import './nonconformance/ncAdministration/ncGeneral/dayOfWeek/dayOfWeek';
-import './serializedTestInspection/snGeneral/traceableElementTransactions/traceableElementTransactions';
+//import './serializedTestInspection/snGeneral/traceableElementTransactions/traceableElementTransactions';
 // import testInspection  from './serializedTestInspection/TestInspect/testInspect';
 import './serializedTestInspection/snGeneral/traceElementStatus/traceElementStatus';
 import './serializedTestInspection/snGeneral/serialNumAssignments/serialNumAssignments';
-import './serializedTestInspection/snProcess/viewDpmResults/viewDpmResults';
+//import './serializedTestInspection/snProcess/viewDpmResults/viewDpmResults';
 //import './serializedTestInspection/snProcess/internalCustSerialNumRel/internalCustSerialNumRel';
 import './serializedTestInspection/snModuleSetup/snParams/snParams';
 // import './serializedTestInspection/snModuleSetup/snNotificationTemplate1/snNotificationTemplate';
@@ -55,11 +53,11 @@ import './codeMaintenance/dataSegment/dataSegment';
 import './workInstruction/workInstruction';
 import './accessControl/accessControl';
 // import './accessControl/acAdministration/acGeneral/massDocReassignment/massDocReassignment';
-import './receivingInspection/receivingInspection';
-import './receivingInspection/riReports/riWarning/riWarning.state';
+//import './receivingInspection/receivingInspection';
+//import './receivingInspection/riReports/riWarning/riWarning.state';
 // import './auditAdministration/auditTypeToCommonCrit/amAuditTypeToCommonRelation';
 import './auditAdministration/commodityToCommonCrit/amCommodityToCommonRelation';
-import './riAdministration/riFai/riFai.js';
+// import './riAdministration/riFai/riFai.js';
 // import './riAdministration/riCommonCriteria/riCommonCriteria';
 // import './riMaintenance/riMaintenance';
 // import './codeMaintenance/approvalGroup1/approvalGroup';
@@ -77,8 +75,8 @@ import './codeMaintenance/specificCalibration/specificCalibration';
 // import './ipInspectAdministration/ipGlobalParams1/ipGlobalParams';
 // import './ipInspectAdministration/ipTypeParams/ipTypeParams';
 // import './ipInspectAdministration/ipDefaultCriteria2/ipDefaultCriteria';
-import './ipInspectAdministration/ipMaintenance/ipMaintenance';
-import './ipInspectAdministration/ipMain/ipMain';
+// import './ipInspectAdministration/ipMaintenance/ipMaintenance';
+// import './ipInspectAdministration/ipMain1/ipMain';
 import './statisticalProcessControl/statisticalProcessControl';
 //import './codeMaintenance/assetStatus/assetStatus';
 // import './codeMaintenance/defaultCalibration/defaultCalibration';
@@ -171,10 +169,8 @@ export default angular.module('app.components', [
     //'app.defectlocationtodefectrelation',
     // 'app.processtodefectrelation',
     //'app.projecttoprogramrelation',
-    'app.programtoncrapprovalrelation',
-    'app.projecttoncrapprovalrelation',
     // 'dayofweek',
-    'app.traceableelementtransactions',
+    //'app.traceableelementtransactions',
     // 'app.auditprocess',
     // 'app.auditscheduling',
     //'app.operationcode',
@@ -213,7 +209,7 @@ export default angular.module('app.components', [
     // error.name,
     'angularjs-dropdown-multiselect',
     'app.accessControl',
-    'app.receivinginspection',
+   // 'app.receivinginspection',
     // 'app.amaudittypetocommonrelation',
     'app.amcommoditytocommonrelation',
     //'app.assetstatus',
@@ -233,8 +229,8 @@ export default angular.module('app.components', [
     // 'app.ipglobalparams',
     // 'app.iptypeparams',
     // 'app.ipdefaultcriteria',
-    'app.ipmaintenance',
-    'app.ipmain',
+    // 'app.ipmaintenance',
+    // 'app.ipmain',
     'app.statisticalprocesscontrol',
     'app.trainingmanagement',
     //'app.approvalgroup',
@@ -278,7 +274,7 @@ export default angular.module('app.components', [
     // 'app.massdocreassignment',
     // 'app.configurationInterface',
     // tcSessionVariables.name,
-    'app.viewdpmresults',
+    //'app.viewdpmresults',
     'app.snparams',
     // 'app.snnotificationtemplate',
     'app.traceelementstatus',
@@ -300,8 +296,8 @@ export default angular.module('app.components', [
     // "app.motd",
     // "app.ipfai",
     // "app.firstpassyield",
-    "app.rifai",
-    // testInspection.name,
+    //"app.rifai",
+    //testInspection.name,
     // 'app.advproductquality',
     // apqNotificationTemplate.name,
     // apqType.name,

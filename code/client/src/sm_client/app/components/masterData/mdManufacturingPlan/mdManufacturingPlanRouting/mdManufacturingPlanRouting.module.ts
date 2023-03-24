@@ -11,6 +11,7 @@ import { OperationFindFormModule } from "../../../common/findFormAngular/operati
 import { RouteCodeFindFormModule } from "../../../common/findFormAngular/routeCodeFindForm/routeCodeFindForm.module";
 import { MdManufacturingPlanRoutingRouteModule } from "./mdManufacturingPlanRoutingRoute/mdManufacturingPlanRoutingRoute.module";
 import { MdManufacturingPlanRoutingOpStepModule } from "./mdManufacturingPlanRoutingOpStep/mdManufacturingPlanRoutingOpStep.module";
+import { MassUpdateWorkOrderModule } from "../../mdRouting/mdRoutingOpStep/massUpdateWorkOrder/massUpdateWorkOrder.module";
 
 @NgModule({
     imports: [
@@ -22,6 +23,7 @@ import { MdManufacturingPlanRoutingOpStepModule } from "./mdManufacturingPlanRou
       //child modules
       MdManufacturingPlanRoutingRouteModule,
       MdManufacturingPlanRoutingOpStepModule,
+      MassUpdateWorkOrderModule,
       UIRouterModule.forChild({
         states: [
             mdManufacturingPlanRoutingState

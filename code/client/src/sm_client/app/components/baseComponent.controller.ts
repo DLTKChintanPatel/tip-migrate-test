@@ -73,6 +73,8 @@ class BaseComponentController {
     private eventQueueServiceSubscriptions: Subscription[];
     supplierRestrictionObj: SupplierRestrictionObj;
     lookUpMap: any;
+    workOrderStatusList: any;
+    workOrderStatusListWithEmptyString: any;
 
     constructor(public name: string, public dataService: DataService, public uiRouter: UIRouter, 
         domain: DomainInterface|null, public tipSharedService: TipSharedService) {
@@ -1745,6 +1747,86 @@ class BaseComponentController {
                 }
             }
         });
+    }
+
+    scrollToSelectedListRow(dataGrid, rowIndex) {
+        if (rowIndex >= 0) {
+            dataGrid.beginUpdate();
+            let pgSize = dataGrid.pageSize();
+            let pageIndex = Math.floor(rowIndex / pgSize);
+            dataGrid.pageIndex(pageIndex);
+            dataGrid.endUpdate();
+        }
+    }
+
+    makeValidFloatingPointData (argValue, left, right) {
+        if (left && right && argValue) {
+            let originalData = argValue;
+            let negative = false;
+            if (originalData.startsWith('-')) {
+                negative = true;
+                originalData = originalData.slice(1);
+            }
+            let integerVal = "", partialVal = "";
+            let indexOfPoint = originalData.indexOf(".");
+            let list = originalData.split(".");
+            if (indexOfPoint != 0) {
+                integerVal = list[0].substr(0, Math.min(left, list[0].length));
+            }
+            if (indexOfPoint != -1 && (indexOfPoint + 1) != originalData.length) {
+                partialVal = list[1].substr(0, Math.min(right, list[1].length));
+            }
+            let finalData = (indexOfPoint != -1 && right > 0) ? integerVal + "." + partialVal : integerVal;
+            if (negative) {
+                finalData = "-" + finalData;
+            }
+            argValue = finalData;
+        }
+        return argValue;
+    }
+
+    initializeWorkOrderStatuseLists() {
+        this.workOrderStatusList = [
+            {
+                "key":     "REL",
+                "display": this.vari[0].RELEASED
+            },
+            {
+                "key":     "WIP",
+                "display": this.vari[0].STARTED
+            },
+            {
+                "key":     "CLS",
+                "display": this.vari[0].CANCELLED
+            },
+            {
+                "key":     "CMP",
+                "display": this.vari[0].COMPLETE
+            }
+        ];
+
+        this.workOrderStatusListWithEmptyString = [
+            {
+                "key":     "",
+                "display": ""
+            },
+            {
+                "key":     "REL",
+                "display": this.vari[0].RELEASED
+            },
+            {
+                "key":     "WIP",
+                "display": this.vari[0].STARTED
+            },
+            {
+                "key":     "CLS",
+                "display": this.vari[0].CANCELLED
+            },
+            {
+                "key":     "CMP",
+                "display": this.vari[0].COMPLETE
+            }
+        ];
     }
 
 }

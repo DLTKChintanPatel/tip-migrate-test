@@ -109,7 +109,7 @@ export interface ZoomElementDataType extends TipQaUiElement {
 //     ngBlurEvent?: any;
 // }
 
-type ZoomMemoFormResponse = {
+export type ZoomMemoFormResponse = {
     newText?: string;
     textChanged?: boolean;
 }

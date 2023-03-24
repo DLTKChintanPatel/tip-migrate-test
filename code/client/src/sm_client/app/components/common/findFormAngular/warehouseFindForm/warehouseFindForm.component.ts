@@ -10,6 +10,7 @@ import { FindFormGridComponent } from '../findForm/findFormGrid/findFormGrid.com
 import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import { FindFormWarehouseRequestDTO } from '../../../../common/dataservice/dto/findFormWarehouseRequestDTO.model';
 import { triStateCheckBoxToggled } from '../../../../../../sm_client/app/utils/dxUtils/dxCheckboxUtils';
+import { GWarehouse } from 'src/sm_client/app/common/dataservice/domain/gWarehouse.model';
 
 @Component({
   selector: 'tip-warehouse-find-form',
@@ -18,7 +19,7 @@ import { triStateCheckBoxToggled } from '../../../../../../sm_client/app/utils/d
 
 export class WarehouseFindFormComponent implements OnInit {
 	@Input() lang: any;
-    @Output() onOkClicked= new EventEmitter<any[]>();
+    @Output() onOkClicked= new EventEmitter<WarehouseFindFormEvent>();
     multiSelect: boolean = false;
     findFormData: FindFormDataType;
     dataService: DataService;
@@ -141,3 +142,5 @@ type FindFormDataType = {
     reqBaanAutomation?: boolean;
     autoCompleteReceiver?: boolean;
 }
+
+export type WarehouseFindFormEvent = GWarehouse[]
