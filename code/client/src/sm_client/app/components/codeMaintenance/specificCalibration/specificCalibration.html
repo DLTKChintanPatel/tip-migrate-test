@@ -1,3 +1,4 @@
+<!-- --ignore-html-conversion -->
 <div role="tabpanel" class="tab-pane active" id="tab_identification">
     <div class="white-bk">
         <div class="row margin-btn-rows">
@@ -118,6 +119,6 @@
     </div>
 </div>
 
-<tip-asset-number-find-form [lang]='vari[0]' (onOkClicked)="assetNumberFindFormGridClickOK($event)"></tip-asset-number-find-form>
+<tip-asset-number-find-form [lang]='vari[0]' *ngIf="domain.assetNumberFindFormComponent.componentLoaded" (onOkClicked)="domain.assetNumberFindFormGridClickOK($event)"></tip-asset-number-find-form>
 
 <specific-calibration-copy-wizard-modal></specific-calibration-copy-wizard-modal>

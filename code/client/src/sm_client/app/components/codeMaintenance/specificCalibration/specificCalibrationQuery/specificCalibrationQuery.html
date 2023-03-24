@@ -1,3 +1,4 @@
+<!-- --ignore-html-conversion -->
 <div role="tabpanel" class="tab-pane active" id="tab_identification">
     <div class="white-bk" (keyup)="$event.keyCode == 13 && queryOk()">
         <div class="col-md-12">
@@ -180,21 +181,3 @@
 </div>
 <tip-skill-level-find-form [lang]='vari[0]' *ngIf="skillLevelFindFormComponent.componentLoaded" [moduleType]="'GT'" (onOkClicked)="skillLevelFindFormGridClickOK($event)"></tip-skill-level-find-form>
 <tip-tool-type-find-form [lang]="vari[0]" *ngIf="toolTypeFindFormComponent.componentLoaded" (onOkClicked)="toolTypeFindFormGridClickOK($event)"></tip-tool-type-find-form>
-<!-- General warning model -->
-<div class="modal" id="specificCalibrationQueryWarningMess" tabindex="-1" role="dialog" data-backdrop="static"
-    aria-labelledby="myModalLabel">
-    <div class="modal-dialog" role="document" style="margin-top: 160px;">
-        <div class="modal-content">
-            <div class="modal-body" style="white-space:pre-line;">
-                {{specificCalibrationQueryWarningMessage}}
-            </div>
-            <div class="modal-footer">
-                <button type="button" class="btn btn-primary" data-dismiss="modal" attr.title="{{vari[0].OK}}">
-                    <div class="fixed-length" style="width: 30px;" (click)="clickWarningOk()">{{vari[0].OK }}</div>
-                </button>
-            </div>
-        </div>
-    </div>
-</div>
-
-<tip-asset-number-find-form [lang]='vari[0]' *ngIf="assetNumberFindFormComponent.componentLoaded" (onOkClicked)="assetNumberFindFormGridClickOK($event)"></tip-asset-number-find-form>

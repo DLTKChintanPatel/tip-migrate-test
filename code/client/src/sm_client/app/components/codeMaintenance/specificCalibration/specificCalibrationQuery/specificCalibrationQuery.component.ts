@@ -26,7 +26,6 @@ export class SpecificCalibrationQueryComponent extends SpecificCalibrationCommon
     specificCalibrationQueryWarningMessage: string;
     skillLevelFindFormComponent = new LazyLoadedChildHelper<SkillLevelFindFormComponent>();
     toolTypeFindFormComponent = new LazyLoadedChildHelper<ToolTypeFindFormComponent>();
-    assetNumberFindFormComponent = new LazyLoadedChildHelper<AssetNumberFindFormComponent>();
 
     @ViewChild(SkillLevelFindFormComponent) set skillLevelFindFormInit(element: SkillLevelFindFormComponent) {
         this.skillLevelFindFormComponent.componentSetter(element);
@@ -37,7 +36,7 @@ export class SpecificCalibrationQueryComponent extends SpecificCalibrationCommon
     }
 
     @ViewChild(AssetNumberFindFormComponent) set assetNumberFindFormInit(element: AssetNumberFindFormComponent) {
-        this.assetNumberFindFormComponent.componentSetter(element);
+        this.domain.assetNumberFindFormComponent.componentSetter(element);
     }
 
     constructor(public specificCalibrationQueryService: SpecificCalibrationQueryService, public specificCalibrationService: SpecificCalibrationService,
@@ -61,6 +60,15 @@ export class SpecificCalibrationQueryComponent extends SpecificCalibrationCommon
         this.domain.saveDataDisable = true;
         this.domain.allowCopyWizardInCurrentScreen = false;
         this.domain.allowCopyHeader = false;
+
+        this.subscribeToEventQueueService(this.domain, 'ASSET_NUMBER_FIND_FORM_GRID_CLICK_OK', (event: any) => {
+            if(this.domain.assetNumberFindFormOpenedFrom == "query") {
+                let response: AssetNumberFindFormResponseType = event.payload.response;
+                if (lodash.size(response.selectedRows) > 0) {
+                    this.domain.queryData.toolNum = response.selectedRows[0].toolNum;
+                }
+            }
+        });
     }
     ngOnDestroy(): void {
         super.onDestroy();
@@ -96,7 +104,6 @@ export class SpecificCalibrationQueryComponent extends SpecificCalibrationCommon
         this.specificCalibrationService.getSpecificCalibrationList(params).subscribe(data => {
             if (!lodash.isEmpty(data.message)) {
                 this.specificCalibrationQueryWarningMessage = this.vari[0][data.message] || data.message;
-                showModal('#specificCalibrationQueryWarningMess');
             } else {
                 this.domain.clear();
                 /*
@@ -132,9 +139,7 @@ export class SpecificCalibrationQueryComponent extends SpecificCalibrationCommon
         };
     }
 
-    /** openSkillLevelFindForm */
     openSkillLevelFindForm(): void {
-        showModal('#skillLevelQuery');
         this.skillLevelFindFormComponent.loadComponent().then(component => {
             component.showFindForm(false);
         })
@@ -160,32 +165,21 @@ export class SpecificCalibrationQueryComponent extends SpecificCalibrationCommon
             this.domain.toolNum = response[0].toolNum;
         }
     }
-    
-    clickWarningOk(): void {
-        // placeholder function fro General Warning Modal Ok Button
-    }
 
     checkBoxToggled(event: any): void {
         triStateCheckBoxToggled(event);
     }
 
     openAssetFindFormQuery(): void {
-        showModal('#assetNumberQuery');
+        this.domain.assetNumberFindFormOpenedFrom = "query";
         let gtData: any = {
             "gtype":         this.userData.gtData.gtype,
             "stockRoom":     this.userData.gtData.stockRoom,
             "stockRoomList": this.userData.gtData.stockRoomList,
             "readOnly":      true
         };
-        this.assetNumberFindFormComponent.loadComponent().then(component => {
+        this.domain.assetNumberFindFormComponent.loadComponent().then(component => {
             component.showFindForm(false, gtData, null);
         })
-    }
-
-    assetNumberFindFormGridClickOK(response: AssetNumberFindFormResponseType): void {
-        hideModal('#assetNumberQuery');
-        if (lodash.size(response.selectedRows) > 0) {
-            this.domain.queryData.toolNum = response.selectedRows[0].toolNum;
-        }
     }
 }

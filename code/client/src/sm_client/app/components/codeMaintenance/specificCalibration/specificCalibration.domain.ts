@@ -7,6 +7,8 @@ import { GtCalCriteria } from 'src/sm_client/app/common/dataservice/domain/gtCal
 import { IpCriteria } from 'src/sm_client/app/common/dataservice/domain/ipCriteria.model';
 import { OpCritRequiredTools } from 'src/sm_client/app/common/dataservice/domain/opCritRequiredTools.model';
 import { GtCalCriteriaSpecificCalibrationRequestDTO } from 'src/sm_client/app/common/dataservice/dto/gtCalCriteriaSpecificCalibrationRequestDTO.model';
+import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
+import { AssetNumberFindFormComponent, AssetNumberFindFormResponseType } from '../../common/findFormAngular/assetNumberFindForm/assetNumberFindForm.component';
 import { TipAttachmentBarComponent } from '../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
 
 const CC = new WeakMap();
@@ -16,7 +18,8 @@ export type SpecificCalibrationDomainEventType =
     'UPDATE_DOMAIN_OBJ' |
     'CREATE_NEW_CRIT' |
     'LANGUAGE_READY' |
-    'COMMODITY_RECORD_CHANGED'
+    'COMMODITY_RECORD_CHANGED' |
+    'ASSET_NUMBER_FIND_FORM_GRID_CLICK_OK'
 ;
 
 export type GtCalCriteriaSpecificCalibrationRequestDTOExt = 
@@ -78,7 +81,7 @@ export class SpecificCalibrationDomain extends EventQueueService<SpecificCalibra
     allowCopyHeader: boolean;
     doCopyHeader: boolean;
     allowCopyWizardInCurrentScreen: boolean;
-    query: IpCriteria; // TODO: type check after migration list tab
+    query: IpCriteria;
     businessUnit: string;
     saveDisable: boolean;
     requiredToolsList: OpCritRequiredTools[];
@@ -93,6 +96,9 @@ export class SpecificCalibrationDomain extends EventQueueService<SpecificCalibra
     gridState: any;
     customDataEdited: boolean;
     historyGridState: any;
+    assetNumberFindFormOpenedFrom: string;
+
+    assetNumberFindFormComponent = new LazyLoadedChildHelper<AssetNumberFindFormComponent>();
 
     constructor () {
         super();
@@ -127,8 +133,6 @@ export class SpecificCalibrationDomain extends EventQueueService<SpecificCalibra
             "critDate":          null,
             "whoModified":       null,
             "critStatus":        null,
-            // "revisionRequired":  undefined,
-            // "active":            false
         };
     }
     
@@ -181,6 +185,10 @@ export class SpecificCalibrationDomain extends EventQueueService<SpecificCalibra
         this.focusId = null;
         this.screenIsViewOnly = false;
         this.customDataEdited = false;
+    }
+
+    assetNumberFindFormGridClickOK(response: AssetNumberFindFormResponseType) {
+        this.dispatchEvent('ASSET_NUMBER_FIND_FORM_GRID_CLICK_OK', {response});
     }
 
     getSelectedListRow (): GtCalCriteriaExt {

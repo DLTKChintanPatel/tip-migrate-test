@@ -1,3 +1,4 @@
+<!-- --ignore-html-conversion -->
 <div role="tabpanel" class="tab-pane" id="">
     <div class="white-bk">
         <div class="row margin-btn-rows">
@@ -14,9 +15,6 @@
                     (focus)="helpModalListener(vari[0].DESCRIPTION, 'Description', '297dd83b0414220b88c58379b2b29cb9a4a1482171375906ef412e01fda926c9:1')" />
             </div>
             <div class="col-md-6">
-                <!-- <label class="wrap-lablel" style="width:160px;" attr.title="{{vari[0].ASSET_NUMBER}}">{{vari[0].ASSET_NUMBER}}</label>
-                <input type="text" id="toolNum" [disabled]="critRecord.critSn != 0" [(ngModel)]="critRecord.toolNum" class="form-control"
-                    (change)="dataChanged()" capitalize="true" ngClass="{'required-field': element.drawRedBorder}"  name="toolNum" autocomplete="off"/> -->
             </div>
             <div class="col-md-6">
                 <label>{{ vari[0].CLASSIFICATION_CODE }}</label>
@@ -96,7 +94,6 @@
                         </div>
                         <div class="col-md-6 col-sm-6 col-xs-12">
                             <div>
-                                <!-- <label><div dx-check-box="checkBoxState" (change)="dataChanged()" [(ngModel)]="lotByLot" ></div> {{vari[0].STANDARD_LOT}}</label> -->
                                 <label>
                                     <input type="checkbox" [(ngModel)]="critRecord.calArticle" [disabled]="isScreenReadOnly"
                                         tipTrueFalseValue trueValue="T" falseValue="F" (change)="dataChanged()" (focus)="helpModalListener(vari[0].INSPECTION_CALIBRATION, 'Criteria_Applies_to_GB', '297dd83b0414220b88c58379b2b29cb9a4a1482171375906ef412e01fda926c9:11')">
@@ -123,7 +120,6 @@
                         </div>
                         <div class="col-md-6 col-sm-6 col-xs-12">
                             <div>
-                                <!-- <label><div dx-check-box="checkBoxState" (change)="dataChanged()" [(ngModel)]="lotByLot" ></div> {{vari[0].STANDARD_LOT}}</label> -->
                                 <label>
                                     <input type="checkbox" [(ngModel)]="critRecord.appliesToPmQuarterly" id="appliesToPmQuarterly" [disabled]="isScreenReadOnly"
                                         tipTrueFalseValue trueValue="T" falseValue="F" (change)="dataChanged()"
@@ -136,7 +132,6 @@
                     <div class="row margin-btn-rows">
                         <div class="col-md-6 col-sm-6 col-xs-12">
                             <div>
-                                <!-- <label><div dx-check-box="checkBoxState" (change)="dataChanged()" [(ngModel)]="rework" ></div> {{vari[0].REWORK}}</label> -->
                                 <label>
                                     <input type="checkbox" [(ngModel)]="critRecord.appliesToPmWeekly" id="appliesToPmWeekly" [disabled]="isScreenReadOnly"
                                         tipTrueFalseValue trueValue="T" falseValue="F" (change)="dataChanged()"
@@ -147,7 +142,6 @@
                         </div>
                         <div class="col-md-6 col-sm-6 col-xs-12">
                             <div>
-                                <!-- <label><div dx-check-box="checkBoxState" (change)="dataChanged()" [(ngModel)]="engineering" ></div> {{vari[0].ENGINEERING}}</label> -->
                                 <label>
                                     <input type="checkbox" [(ngModel)]="critRecord.appliesToPmSemiAnnual" id="appliesToPmSemiAnnual" [disabled]="isScreenReadOnly"
                                         tipTrueFalseValue trueValue="T" falseValue="F" (change)="dataChanged()"
@@ -158,7 +152,6 @@
                         </div>
                         <div class="col-md-6 col-sm-6 col-xs-12">
                             <div>
-                                <!-- <label><div dx-check-box="checkBoxState" (change)="dataChanged()" [(ngModel)]="engineering" ></div> {{vari[0].ENGINEERING}}</label> -->
                                 <label>
                                     <input type="checkbox" [(ngModel)]="critRecord.appliesToPmMonthly" id="appliesToPmMonthly" [disabled]="isScreenReadOnly"
                                         tipTrueFalseValue trueValue="T" falseValue="F" (change)="dataChanged()"
@@ -169,7 +162,6 @@
                         </div>
                         <div class="col-md-6 col-sm-6 col-xs-12">
                             <div>
-                                <!-- <label><div dx-check-box="checkBoxState" (change)="dataChanged()" [(ngModel)]="engineering" ></div> {{vari[0].ENGINEERING}}</label> -->
                                 <label>
                                     <input type="checkbox" [(ngModel)]="critRecord.appliesToPmAnnual" id="appliesToPmAnnual" [disabled]="isScreenReadOnly"
                                         tipTrueFalseValue trueValue="T" falseValue="F" (change)="dataChanged()"
@@ -180,7 +172,6 @@
                         </div>
                         <div class="col-md-6 col-sm-6 col-xs-12">
                             <div>
-                                <!-- <label><div dx-check-box="checkBoxState" (change)="dataChanged()" [(ngModel)]="engineering" ></div> {{vari[0].ENGINEERING}}</label> -->
                                 <label>
                                     <input type="checkbox" [(ngModel)]="critRecord.appliesToPmIntervals" id="appliesToPmIntervals" [disabled]="isScreenReadOnly"
                                         tipTrueFalseValue trueValue="T" falseValue="F" (change)="dataChanged()"
@@ -385,7 +376,6 @@
                                     [disabled]="isScreenReadOnly" tipTrueFalseValue trueValue="T" falseValue="F"
                                     (change)="changeMeasurementReq()" class="ng-pristine ng-untouched ng-valid ng-empty"
                                     (focus)="helpModalListener('Show Measurement Limit', 'Show_Measurement_Limits', '297dd83b0414220b88c58379b2b29cb9a4a1482171375906ef412e01fda926c9:40')" >
-                                    <!-- disabled="disabled"> -->
                                 Show Measurement Limit
                             </label>
 
@@ -592,7 +582,6 @@
 </div>
 
 <tip-asset-family-find-form [lang]="vari[0]" *ngIf="assetFamilyFindFormComponent.componentLoaded" (onOkClicked)="assetFamilyFindFormGridClickOK($event)"></tip-asset-family-find-form>
-<tip-asset-number-find-from [lang]="vari[0]" *ngIf="assetNumberFindFormComponent.componentLoaded" (onOkClicked)="assetNumberFindFormGridClickOK($event)"></tip-asset-number-find-from>
 
 <!-- Search Asset Type Modal -->
 <div class="modal2" id="assetTypeModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">

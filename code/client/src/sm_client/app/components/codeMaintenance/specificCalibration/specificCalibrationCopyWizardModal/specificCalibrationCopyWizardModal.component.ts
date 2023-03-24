@@ -4,15 +4,14 @@ import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from '@angular
 import dxDataGrid from 'devextreme/ui/data_grid';
 import $log from 'hlog';
 import lodash from 'lodash';
-import { Subscription } from 'rxjs';
 import { GtCalCriteria } from 'src/sm_client/app/common/dataservice/domain/gtCalCriteria.model';
 import { CopyGtCalCritsRequestDTO } from 'src/sm_client/app/common/dataservice/dto/copyGtCalCritsRequestDTO.model';
 import { ExistingCriteriaRequestDTO } from 'src/sm_client/app/common/dataservice/dto/existingCriteriaRequestDTO.model';
 import { GtCalCriteriaSpecificCalibrationRequestDTO } from 'src/sm_client/app/common/dataservice/dto/gtCalCriteriaSpecificCalibrationRequestDTO.model';
 import { GtCalCritValidateDTO } from 'src/sm_client/app/common/dataservice/dto/gtCalCritValidateDTO.model';
-import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { hideModal, showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
+import { firstValueFrom } from 'src/sm_client/app/utils/observableUtils';
 import { GRID_CONTAINERS_GENERIC_NAMES, MESSAGE_DIALOG_BOX } from '../../../common/enums-angular';
 import { AssetNumberFindFormComponent, AssetNumberFindFormResponseType } from '../../../common/findFormAngular/assetNumberFindForm/assetNumberFindForm.component';
 import { GridComponent } from '../../../tipBasicComponents/grid/grid.component';
@@ -26,7 +25,6 @@ import { SpecificCalibrationCopyWizardModalService } from './specificCalibration
 
 let parentScope = {};
 let childScope: any;
-let multiSelect = false;
 
 @Component({
     selector: 'specific-calibration-copy-wizard-modal',
@@ -59,10 +57,9 @@ export class SpecificCalibrationCopyWizardModalComponent extends SpecificCalibra
     selectedCritFromList: GtCalCritValidateDTO[];
     critListGridData: GtCalCriteria[];
 
-    assetNumberFindFormComponent = new LazyLoadedChildHelper<AssetNumberFindFormComponent>();
     isCritCreated: boolean;
     @ViewChild(AssetNumberFindFormComponent) set assetNumberFindFormInit(component: AssetNumberFindFormComponent) {
-        this.assetNumberFindFormComponent.componentSetter(component);
+        this.domain.assetNumberFindFormComponent.componentSetter(component);
     }
 
     constructor(public specificCalibrationService: SpecificCalibrationService, public specificCalibrationCopyWizardModalService: SpecificCalibrationCopyWizardModalService,
@@ -92,6 +89,15 @@ export class SpecificCalibrationCopyWizardModalComponent extends SpecificCalibra
             "copyTo":   false,
             "result":   false,
         };
+
+        this.subscribeToEventQueueService(this.domain, 'ASSET_NUMBER_FIND_FORM_GRID_CLICK_OK', (event: any) => {
+            if(this.domain.assetNumberFindFormOpenedFrom == "copyWizard") {
+                let assetNumberObj: AssetNumberFindFormResponseType = event.payload.response;
+                if (!lodash.isEmpty(assetNumberObj) && lodash.size(assetNumberObj.selectedRows) > 0) {
+                    this[this.assetNumberFindFormDataField] = assetNumberObj.selectedRows[0].toolNum;
+                }
+            }
+        });
     }
     ngOnDestroy(): void {
         super.onDestroy();
@@ -103,8 +109,8 @@ export class SpecificCalibrationCopyWizardModalComponent extends SpecificCalibra
         this.initializeScope();
     }
 
-    openAssetFindForm(dataField): void {
-        showModal('#assetNumberQuery');
+    openAssetFindForm(dataField: string): void {
+        this.domain.assetNumberFindFormOpenedFrom = "copyWizard"
         let gtData = {
             "gtype":         this.userData.gtData.gtype,
             "stockRoom":     this.userData.gtData.stockRoom,
@@ -112,17 +118,10 @@ export class SpecificCalibrationCopyWizardModalComponent extends SpecificCalibra
             "calStandard":   true,
             "readOnly":      true
         };
-        this.assetNumberFindFormComponent.loadComponent().then(component => {
+        this.domain.assetNumberFindFormComponent.loadComponent().then(component => {
             component.showFindForm(false, gtData, null);
         })
         this.assetNumberFindFormDataField = dataField;
-    }
-
-    assetNumberFindFormGridClickOK(assetNumberObj: AssetNumberFindFormResponseType): void {
-        if (!lodash.isEmpty(assetNumberObj) && lodash.size(assetNumberObj.selectedRows) > 0) {
-            this[this.assetNumberFindFormDataField] = assetNumberObj.selectedRows[0].toolNum;
-        }
-        hideModal('#assetNumberQuery');
     }
 
     initializeScope(): void {
@@ -222,12 +221,12 @@ export class SpecificCalibrationCopyWizardModalComponent extends SpecificCalibra
         this.navNextToTab(this.screenNames.copyTo);
     }
 
-    loadExistingCrit(): Subscription {
+    loadExistingCrit(): any {
         let params: ExistingCriteriaRequestDTO = {
             "toolNum":      this.newHeaderToolNumber || '',
             "businessUnit": this.userData.businessUnit
         };
-        return this.specificCalibrationCopyWizardModalService.existingCriteriaList(params).subscribe(data => {
+        return firstValueFrom(this.specificCalibrationCopyWizardModalService.existingCriteriaList(params)).then(data => {
             if (!lodash.isEmpty(data.message)) {
                 let message = this.getVariMessage(data.message);
                 this.messageDialogBoxService.show(message, MESSAGE_DIALOG_BOX.OK);
@@ -263,13 +262,13 @@ export class SpecificCalibrationCopyWizardModalComponent extends SpecificCalibra
             if (this.hasInvalidCrits()) {
                 this.messageDialogBoxService.show(this.getVariMessage('DUPLICATE_CRITERIA_CODE_EXISTS_CONTINUE'), MESSAGE_DIALOG_BOX.YESNO).then(response => {
                     if (response == MESSAGE_DIALOG_BOX.YES) {
-                        this.saveSelectedCritCodes().done(() => {
+                        this.saveSelectedCritCodes().then(() => {
                             this.hideCopyWizardModal();
                         });
                     }
                 });
             } else {
-                this.saveSelectedCritCodes().done(() => {
+                this.saveSelectedCritCodes().then(() => {
                     this.hideCopyWizardModal();
                 });
             }
@@ -285,13 +284,13 @@ export class SpecificCalibrationCopyWizardModalComponent extends SpecificCalibra
             if (this.hasInvalidCrits()) {
                 this.messageDialogBoxService.show(this.getVariMessage('DUPLICATE_CRITERIA_CODE_EXISTS_CONTINUE'), MESSAGE_DIALOG_BOX.YESNO).then(response => {
                     if (response == MESSAGE_DIALOG_BOX.YES) {
-                        this.showSaveHistPrompt().done(() => {
+                        this.showSaveHistPrompt().then(() => {
                             this.navBackToTab(this.screenNames.query);
                         });
                     }
                 });
             } else {
-                this.showSaveHistPrompt().done(() => {
+                this.showSaveHistPrompt().then(() => {
                     this.navBackToTab(this.screenNames.query);
                 });
             }
@@ -303,21 +302,20 @@ export class SpecificCalibrationCopyWizardModalComponent extends SpecificCalibra
         return invalidCrits && invalidCrits.length > 0;
     }
 
-    showSaveHistPrompt(): any {
-        let deferred  = $.Deferred();
-        this.messageDialogBoxService.show(this.getVariMessage('DO_YOU_WANT_TO_SAVE_THIS_NEW_SET_OF_CRITERIA_RECORDS'), MESSAGE_DIALOG_BOX.YESNO).then(response => {
-            if (response == MESSAGE_DIALOG_BOX.YES) {
-                this.saveSelectedCritCodes().done(() => {
-                    deferred.resolve();
-                }).fail(() => {
-                    deferred.reject();
-                });
-            } else {
-                deferred.resolve();
-            }
+    showSaveHistPrompt(): Promise<void> {
+        return new Promise<void>((resolve, reject) =>{
+            this.messageDialogBoxService.show(this.getVariMessage('DO_YOU_WANT_TO_SAVE_THIS_NEW_SET_OF_CRITERIA_RECORDS'), MESSAGE_DIALOG_BOX.YESNO).then(response => {
+                if (response == MESSAGE_DIALOG_BOX.YES) {
+                    this.saveSelectedCritCodes().then(() => {
+                        resolve();
+                    },() => {
+                        reject();
+                    });
+                } else {
+                    resolve();
+                }
+            });
         });
-
-        return deferred.promise();
     }
 
     triggerQueryTab(): void {
@@ -341,8 +339,7 @@ export class SpecificCalibrationCopyWizardModalComponent extends SpecificCalibra
         };
         this.specificCalibrationCopyWizardModalService.getSpecificCalibrationList(params).subscribe(data => {
             if (!lodash.isEmpty(data.message)) {
-                let message = this.getVariMessage(data.message);
-                this.messageDialogBoxService.show(message, MESSAGE_DIALOG_BOX.OK);
+                this.messageDialogBoxService.show(this.getVariMessage(data.message), MESSAGE_DIALOG_BOX.OK);
             } else {
                 this.critListGridData = data.gtCalCriteriaList || [];
             }
@@ -350,30 +347,28 @@ export class SpecificCalibrationCopyWizardModalComponent extends SpecificCalibra
     }
 
     validateCritsForTool(): any {
-        let deferred  = $.Deferred();
-        let params: CopyGtCalCritsRequestDTO = {
-            "toolNum":      this.newHeaderToolNumber || '',
-            "criteriaList": this.selectedCritFromList || [],
-            "businessUnit": this.userData.businessUnit
-        };
-        this.specificCalibrationCopyWizardModalService.validateGtCritsFromCopyWiz(params).subscribe(data => {
-            if (!lodash.isEmpty(data.message)) {
-                this.selectedCritFromList = data.criteriaList || [];
-                if (data.message != "INVALID_TOOL_NUMBER") {
-                    let message: string = this.getVariMessage(data.message);
-                    this.messageDialogBoxService.show(message, MESSAGE_DIALOG_BOX.OK);
-                    deferred.resolve();
+        return new Promise<void>((resolve, reject) => {
+            let params: CopyGtCalCritsRequestDTO = {
+                "toolNum":      this.newHeaderToolNumber || '',
+                "criteriaList": this.selectedCritFromList || [],
+                "businessUnit": this.userData.businessUnit
+            };
+            this.specificCalibrationCopyWizardModalService.validateGtCritsFromCopyWiz(params).subscribe(data => {
+                if (!lodash.isEmpty(data.message)) {
+                    this.selectedCritFromList = data.criteriaList || [];
+                    if (data.message != "INVALID_TOOL_NUMBER") {
+                        this.messageDialogBoxService.show(this.getVariMessage(data.message), MESSAGE_DIALOG_BOX.OK);
+                        resolve();
+                    } else {
+                        this.messageDialogBoxService.show(this.getVariMessage(data.message), MESSAGE_DIALOG_BOX.OK);
+                        reject();
+                    }
                 } else {
-                    let message: string = this.getVariMessage(data.message);
-                    this.messageDialogBoxService.show(message, MESSAGE_DIALOG_BOX.OK);
-                    deferred.reject();
+                    this.selectedCritFromList = data.criteriaList || [];
+                    resolve();
                 }
-            } else {
-                this.selectedCritFromList = data.criteriaList || [];
-                deferred.resolve();
-            }
+            });
         });
-        return deferred.promise();
     }
 
     getSpecCalCopyWizListGridConfig(): TipGridConfig<any> {
@@ -528,8 +523,8 @@ export class SpecificCalibrationCopyWizardModalComponent extends SpecificCalibra
         return columns;
     }
 
-    getSpecCalCopyWizCurrSelectGridConfig(): TipGridConfig<any> {
-        let gridConfig: TipGridConfig<any> = GridComponent.getGridDefaultConfig(this.specCalCopyWizCurrSelectGridContainer); //Load default config from Grid Component
+    getSpecCalCopyWizCurrSelectGridConfig(): TipGridConfig<GtCalCritValidateDTO> {
+        let gridConfig: TipGridConfig<GtCalCritValidateDTO> = GridComponent.getGridDefaultConfig(this.specCalCopyWizCurrSelectGridContainer); //Load default config from Grid Component
         gridConfig.columns = this.getGridColumns( this.vari[0], true);
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
@@ -561,11 +556,10 @@ export class SpecificCalibrationCopyWizardModalComponent extends SpecificCalibra
                 "criteriaList": [ e.newData ],
                 "businessUnit": this.userData.businessUnit
             };
-            // TODO: e.cancel does not take subcription. take PromiseLike
-           /*  e.cancel = */ this.specificCalibrationCopyWizardModalService.validateGtCritsFromCopyWiz(params).subscribe(data => {
+
+            e.cancel = this.validateGtCritsFromCopyWiz(params).then(data => {
                 if (!lodash.isEmpty(data.message)) {
-                    let message: string = this.getVariMessage('DUPLICATE_CRITERIA_CODE_NOT_CHANGED');
-                    this.messageDialogBoxService.show(message, MESSAGE_DIALOG_BOX.OK);
+                    this.messageDialogBoxService.show(this.getVariMessage('DUPLICATE_CRITERIA_CODE_NOT_CHANGED'), MESSAGE_DIALOG_BOX.OK);
                 } else {
                     e.newData.validCrit = 'T';
                 }
@@ -576,8 +570,12 @@ export class SpecificCalibrationCopyWizardModalComponent extends SpecificCalibra
         return gridConfig;
     }
 
-    getSpecCalCopyWizPrevDataGridConfig(): TipGridConfig<any> {
-        let gridConfig: TipGridConfig<any> = GridComponent.getGridDefaultConfig(this.specCalCopyWizListGridContainer); //Load default config from Grid Component
+    validateGtCritsFromCopyWiz(params: CopyGtCalCritsRequestDTO): Promise<CopyGtCalCritsRequestDTO> {
+        return firstValueFrom(this.specificCalibrationCopyWizardModalService.validateGtCritsFromCopyWiz(params));
+    }
+
+    getSpecCalCopyWizPrevDataGridConfig(): TipGridConfig<GtCalCriteria> {
+        let gridConfig: TipGridConfig<GtCalCriteria> = GridComponent.getGridDefaultConfig(this.specCalCopyWizListGridContainer); //Load default config from Grid Component
         gridConfig.columns = this.getGridColumns( this.vari[0], null);
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
@@ -604,24 +602,22 @@ export class SpecificCalibrationCopyWizardModalComponent extends SpecificCalibra
         return gridConfig;
     }
 
-    saveSelectedCritCodes(): any {
-        let deferred  = $.Deferred();
-        let params: CopyGtCalCritsRequestDTO = {
-            "toolNum":      this.newHeaderToolNumber || '',
-            "criteriaList": this.selectedCritFromList || [],
-            "businessUnit": this.userData.businessUnit
-        };
-        this.specificCalibrationCopyWizardModalService.createMultipleGtCriteriaFromCopyWiz(params).subscribe(data => {
-            if (!lodash.isEmpty(data.message)) {
-                let message: string = this.getVariMessage(data.message);
-                this.messageDialogBoxService.show(message, MESSAGE_DIALOG_BOX.OK);
-                deferred.reject();
-            } else {
-                deferred.resolve();
-            }
+    saveSelectedCritCodes(): Promise<void> {
+        return new Promise<void>((resolve, reject) => {
+            let params: CopyGtCalCritsRequestDTO = {
+                "toolNum":      this.newHeaderToolNumber || '',
+                "criteriaList": this.selectedCritFromList || [],
+                "businessUnit": this.userData.businessUnit
+            };
+            this.specificCalibrationCopyWizardModalService.createMultipleGtCriteriaFromCopyWiz(params).subscribe(data => {
+                if (!lodash.isEmpty(data.message)) {
+                    this.messageDialogBoxService.show(this.getVariMessage(data.message), MESSAGE_DIALOG_BOX.OK);
+                    reject();
+                } else {
+                    resolve();
+                }
+            });
         });
-
-        return deferred.promise();
     }
 
     confirmCancelWithoutSaving(): void {

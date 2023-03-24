@@ -8,13 +8,13 @@ import { GtCalCriteriaExt, GtCalCriteriaSpecificCalibrationRequestDTOExt, Specif
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import lodash from 'lodash';
 import { MessageDialogBoxAngularService } from '../../messageDialogBoxAngular/messageDialogBoxAngular.service';
-import { hideModal, showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
+import { showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
 import { GtCalCriteriaSpecificCalibrationRequestDTO } from 'src/sm_client/app/common/dataservice/dto/gtCalCriteriaSpecificCalibrationRequestDTO.model';
 import { TipAttachmentBarComponent } from '../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
 import { StateTransitionInfo } from '../../baseComponent.controller';
-import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
 import { AssetNumberFindFormComponent, AssetNumberFindFormResponseType } from '../../common/findFormAngular/assetNumberFindForm/assetNumberFindForm.component';
 import { openSpecificCalibrationCopyWizard } from './specificCalibrationCopyWizardModal/specificCalibrationCopyWizardModal.component';
+import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
 
 @Component({
     selector: 'specific-calibration',
@@ -31,7 +31,7 @@ export class SpecificCalibrationComponent extends SpecificCalibrationCommonContr
     lookupObj: any;
     assetNumberFindFormComponent = new LazyLoadedChildHelper<AssetNumberFindFormComponent>();
     @ViewChild(AssetNumberFindFormComponent) set assetNumberFindFormInit(element: AssetNumberFindFormComponent) {
-        this.assetNumberFindFormComponent.componentSetter(element);
+        this.domain.assetNumberFindFormComponent.componentSetter(element);
     }
 
     constructor ( public specificCalibrationService: SpecificCalibrationService, public domain: SpecificCalibrationDomain,
@@ -52,6 +52,15 @@ export class SpecificCalibrationComponent extends SpecificCalibrationCommonContr
         if ( !this.vari ) {
             this.initLanguage();
         }
+
+        this.subscribeToEventQueueService(this.domain, 'ASSET_NUMBER_FIND_FORM_GRID_CLICK_OK', (event: any) => {
+            if(this.domain.assetNumberFindFormOpenedFrom == "parent") {
+                let response: AssetNumberFindFormResponseType = event.payload.response;
+                if (lodash.size(response.selectedRows) > 0) {
+                    this.domain.toolNum = response.selectedRows[0].toolNum;
+                }
+            }
+        });
     }
     ngOnDestroy(): void {
         super.onDestroy();
@@ -220,7 +229,8 @@ export class SpecificCalibrationComponent extends SpecificCalibrationCommonContr
         });
     }
 
-    copyCommonCriterion ( commonCriterion: any ): any {// TODO: no use
+    // Didn't find any usage of this method.
+    copyCommonCriterion ( commonCriterion: any ): any {
         let newCommonCriterion = {};
         for ( let key in commonCriterion ) {
             newCommonCriterion[key] = commonCriterion[key];
@@ -481,24 +491,17 @@ export class SpecificCalibrationComponent extends SpecificCalibrationCommonContr
     }
 
     openAssetFindForm(): void {
+        this.domain.assetNumberFindFormOpenedFrom = "parent";
         if (this.domain.recordCreationInProcess) {
-            showModal('#assetNumberQuery');
             let gtData: any = {
                 "gtype":         this.userData.gtData.gtype,
                 "stockRoom":     this.userData.gtData.stockRoom,
                 "stockRoomList": this.userData.gtData.stockRoomList,
                 "readOnly":      true
             };
-            this.assetNumberFindFormComponent.loadComponent().then(component => {
+            this.domain.assetNumberFindFormComponent.loadComponent().then(component => {
                 component.showFindForm(false, gtData, null);
             })
-        }
-    }
-
-    assetNumberFindFormGridClickOK(response: AssetNumberFindFormResponseType): void {
-        hideModal('#assetNumberQuery');
-        if (lodash.size(response.selectedRows) > 0) {
-            this.domain.toolNum = response.selectedRows[0].toolNum;
         }
     }
 

@@ -13,7 +13,7 @@ import { GtCalCriteriahstRequestDTO } from "src/sm_client/app/common/dataservice
 import { GtCalCriteriahstResponseListDTO } from "src/sm_client/app/common/dataservice/dto/gtCalCriteriahstResponseListDTO.model";
 import { GtCriteriaReqToolListRequestDTO } from "src/sm_client/app/common/dataservice/dto/gtCriteriaReqToolListRequestDTO.model";
 import { GtCriteriaReqToolListResponseDTO } from "src/sm_client/app/common/dataservice/dto/gtCriteriaReqToolListResponseDTO.model";
-import { IpCriteriaReqToolListResponseDTO } from "src/sm_client/app/common/dataservice/dto/ipCriteriaReqToolListResponseDTO.model";
+import { IpCriteriaDetailDropDownInfoResponseDTO } from "src/sm_client/app/common/dataservice/dto/ipCriteriaDetailDropDownInfoResponseDTO.model";
 import { MemoRequestDTO } from "src/sm_client/app/common/dataservice/dto/memoRequestDTO.model";
 import { MemoResponseDTO } from "src/sm_client/app/common/dataservice/dto/memoResponseDTO.model";
 import { TipGridColumn } from "../../../tipBasicComponents/grid/grid.types";
@@ -37,7 +37,7 @@ export class SpecificCalibrationDetailService {
             .pipe(map(response => response.body));
     }
 
-    getDescriptionListsData(request: DefaultListsForCriteriaRequestDTO): Observable<IpCriteriaReqToolListResponseDTO> {
+    getDescriptionListsData(request: DefaultListsForCriteriaRequestDTO): Observable<IpCriteriaDetailDropDownInfoResponseDTO> {
         return this.angularDataService.getDescriptionListsData(request)
             .pipe(map(response => response.body));
     }

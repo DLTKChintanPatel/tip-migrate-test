@@ -126,12 +126,6 @@ export class SpecificCalibrationListComponent extends SpecificCalibrationCommonC
             "mode": "virtual"
         };
         gridConfig.height = 500;
-        /* gridConfig['bindingOptions'] = { // TODO: check if needed or not
-            'dataSource':            'results',
-            'editing.allowUpdating': false,
-            'editing.allowDeleting': false,
-            'editing.allowAdding':   false,
-        }; */
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = ( e ) => {
             $log.info( 'onContentReady', e );
@@ -149,12 +143,11 @@ export class SpecificCalibrationListComponent extends SpecificCalibrationCommonC
                 e.component.endUpdate();
                 this.dataSource.storeState(e.component, this.domain.setGridState.bind(this.domain));
 
-                // TODO: below code will be checked and and removed if not needed
-                let gridData: dxDataGrid = this.dataGrid.getGridInstance();
+                let dataGridInstance: dxDataGrid = this.dataGrid.getGridInstance();
 
                 if ( this.repaintGrid ) { // grid isn't always loading showing all data
                     this.repaintGrid = false;
-                    gridData.repaint();
+                    dataGridInstance.repaint();
                 }
             }
         };
@@ -187,7 +180,7 @@ export class SpecificCalibrationListComponent extends SpecificCalibrationCommonC
         return gridConfig;
     }
 
-    changeSelectedRow () {
+    changeSelectedRow (): void {
         let dataGrid: dxDataGrid = this.dataGrid.getGridInstance();
         dataGrid.selectRows( [this.domain.selectedListRow], false );
         GridHelper.scrollToSelectedListRowAndPage(dataGrid, this.domain.currentCritRecordIndex, this.domain.getSelectedListRow());

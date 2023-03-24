@@ -20,6 +20,7 @@ import { DefaultListsForCriteriaRequestDTO } from 'src/sm_client/app/common/data
 import { GtCalCriteriahstRequestDTO } from 'src/sm_client/app/common/dataservice/dto/gtCalCriteriahstRequestDTO.model';
 import { GtCalCriteriahstResponseDTO } from 'src/sm_client/app/common/dataservice/dto/gtCalCriteriahstResponseDTO.model';
 import { GtCriteriaReqToolListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/gtCriteriaReqToolListRequestDTO.model';
+import { MemoRequestDTO } from 'src/sm_client/app/common/dataservice/dto/memoRequestDTO.model';
 import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { frmtDateToDate } from 'src/sm_client/app/utils/dateUtils';
@@ -49,7 +50,7 @@ export class SpecificCalibrationDetailComponent extends SpecificCalibrationCommo
     getValue: any;
     critRecord: GtCalCriteriaSpecificCalibrationRequestDTOExt;
     numberRowsPerPiece: boolean;
-    toolNumberBtnDisable: stringToBoolean/* Map<string, boolean> */;
+    toolNumberBtnDisable: stringToBoolean;
     searchOnAssetType: string;
     searchOnAssetNumber: boolean;
     searchOnAssetFamily: boolean;
@@ -80,7 +81,7 @@ export class SpecificCalibrationDetailComponent extends SpecificCalibrationCommo
     isToolNumberDisable: boolean;
     isScreenReadOnly: boolean;
     specificCalibrationHistoryListGridConfig: TipGridConfig<any>;
-    specificCalibrationHistoryList: GtCalCriteriahstResponseDTO[]; // TODO: type check
+    specificCalibrationHistoryList: GtCalCriteriahstResponseDTO[];
     classCodeList: GClassCode[];
     historyGridHelper: GridHelper;
     @ViewChild('memoTextContainer') memoTextContainerComponent: DxHtmlEditorComponent;
@@ -105,7 +106,6 @@ export class SpecificCalibrationDetailComponent extends SpecificCalibrationCommo
     expanded: boolean;
     htmlEditor: dxHtmlEditor;
     partNumberFindFormComponent = new LazyLoadedChildHelper<PartNumberFindFormComponent>();
-    assetNumberFindFormComponent = new LazyLoadedChildHelper<AssetNumberFindFormComponent>();
     assetFamilyFindFormComponent = new LazyLoadedChildHelper<AssetFamilyFindFormComponent>();
     skillLevelList: GInspSkillLevel[];
     defectLocationList: GDefectLocation[];
@@ -119,8 +119,8 @@ export class SpecificCalibrationDetailComponent extends SpecificCalibrationCommo
         this.partNumberFindFormComponent.componentSetter(component);
     };
     @ViewChild(AssetNumberFindFormComponent) set assetNumberFindFormInit(component: AssetNumberFindFormComponent) {
-        this.assetNumberFindFormComponent.componentSetter(component);
-    }
+        this.domain.assetNumberFindFormComponent.componentSetter(component);
+    };
     @ViewChild(AssetFamilyFindFormComponent) set assetFamilyFindFormInit(component: AssetFamilyFindFormComponent) {
         this.assetFamilyFindFormComponent.componentSetter(component);
     }
@@ -186,6 +186,24 @@ export class SpecificCalibrationDetailComponent extends SpecificCalibrationCommo
             self.updateSaveDisable();
         });
 
+        this.subscribeToEventQueueService(this.domain, 'ASSET_NUMBER_FIND_FORM_GRID_CLICK_OK', (event: any) => {
+            if(this.domain.assetNumberFindFormOpenedFrom == "detail") {
+                let response: AssetNumberFindFormResponseType = event.payload.response;
+                if (!lodash.isEmpty(response) && lodash.size(response.selectedRows) > 0) {
+                    if (this.domain.requiredToolsList.filter((data)=> {
+                        return data.assetName === response.selectedRows[0].toolNum;
+                    }).length > 0) {
+                        this.showWarningMessage("THE_SELECTED_ASSET_NUMBER_ALREADY_EXISTS", MESSAGE_DIALOG_BOX.OK);
+                        return;
+                    }
+                    this.customEditField.assetName = response.selectedRows[0].toolNum;
+                    this.assetRecordType = 'N';
+                    this.domain.requiredToolChanged = true;
+                    this.updateSaveDisable();
+                }
+            }
+        });
+
         this.qtyTypeList = [ "", "P", "L" ];
         this.domain.createNewDisable = false;
         this.domain.deleteDisable = false;
@@ -236,22 +254,6 @@ export class SpecificCalibrationDetailComponent extends SpecificCalibrationCommo
         });
     }
 
-    assetNumberFindFormGridClickOK(response: AssetNumberFindFormResponseType): boolean {
-        hideModal('#assetNumberQuery');
-        if (!lodash.isEmpty(response) && lodash.size(response.selectedRows) > 0) {
-            if (this.domain.requiredToolsList.filter((data)=> {
-                return data.assetName === response.selectedRows[0].toolNum;
-            }).length > 0) {
-                this.showWarningMessage("THE_SELECTED_ASSET_NUMBER_ALREADY_EXISTS", MESSAGE_DIALOG_BOX.OK);
-                return;
-            }
-            this.customEditField.assetName = response[0].toolNum;
-            this.assetRecordType = 'N';
-            this.domain.requiredToolChanged = true;
-            this.updateSaveDisable();
-        }
-    }
-
     assetFamilyFindFormGridClickOK(selectedRows: AssetFamilyFindFormEvent): boolean {
         hideModal('#assetFamilyQuery');
         if (selectedRows && selectedRows.length > 0) {
@@ -271,7 +273,7 @@ export class SpecificCalibrationDetailComponent extends SpecificCalibrationCommo
     openSearchOnTypeFindForm(showOrHide: string): void {
         if (showOrHide == "hideOkay") {
             if (this.searchOnAssetType == "assetNumber") {
-                showModal('#assetNumberQuery');
+                this.domain.assetNumberFindFormOpenedFrom = "detail";
                 let gtData: any = {
                     "gtype":         this.userData.gtData.gtype,
                     "stockRoom":     this.userData.gtData.stockRoom,
@@ -279,11 +281,10 @@ export class SpecificCalibrationDetailComponent extends SpecificCalibrationCommo
                     "readOnly":      true,
                     "screenName":    "specificCalibrationDetail"
                 };
-                this.assetNumberFindFormComponent.loadComponent().then(component => {
+                this.domain.assetNumberFindFormComponent.loadComponent().then(component => {
                     component.showFindForm(false, gtData, null);
-                })
+                });
             } else {
-                showModal('#assetFamilyQuery');
                 this.assetFamilyFindFormComponent.loadComponent().then(component => {
                     component.showFindForm(false);
                 })
@@ -304,8 +305,8 @@ export class SpecificCalibrationDetailComponent extends SpecificCalibrationCommo
         }
     }
 
-    requiredToolsListGridConfig(): TipGridConfig<any> {
-        let gridConfig: TipGridConfig<any> = GridComponent.getGridDefaultConfig(this.requiredToolsGridContainer); //Load default config from Grid Component
+    requiredToolsListGridConfig(): TipGridConfig<OpCritRequiredTools> {
+        let gridConfig: TipGridConfig<OpCritRequiredTools> = GridComponent.getGridDefaultConfig(this.requiredToolsGridContainer); //Load default config from Grid Component
         gridConfig.columns = this.specificCalibrationDetailService.getrequiredToolsGridColumns(this.vari[0]);
         let superCustomizeColumns = gridConfig.customizeColumns;
         gridConfig.customizeColumns = (columns, refreshColumnOnly) => {
@@ -354,7 +355,7 @@ export class SpecificCalibrationDetailComponent extends SpecificCalibrationCommo
         gridConfig.height = 300;
 
         gridConfig['paging'] = {
-            'enabled': true, // TODO: check if value is true of false
+            'enabled': true,
             'pageSize': 10,
         }
 
@@ -580,45 +581,43 @@ export class SpecificCalibrationDetailComponent extends SpecificCalibrationCommo
         this.dataChanged();
     }
 
-    loadDescriptionListsData (): any {
-        this.skillLevelElementArrayList = [];
-        this.skillLevelList = [];
-        this.classCodeElementArrayList = [];
-        this.classCodeList = [];
-        this.defectLocationList = [];
-        this.methodList = [];
-        this.levelList = [];
-        let resolveFunc;
-        let rejectFunc;
-        let deferred = $.Deferred();
-        let params: DefaultListsForCriteriaRequestDTO = {
-            "appliesToModule": "GT"
-        };
-        this.specificCalibrationDetailService.getIpCommCritDescriptionListsData().subscribe( data =>{
-            if ( !lodash.isEmpty(data.message) ) {
-                this.warningMessage = this.getVariMessage(data.message);
-                showModal('#specificCalibrationDetailWarningModal');
-                deferred.reject();
-            } else {
-                this.classCodeList = data.classCodeList;
-                this.skillLevelList = data.skillLevelList;
-                this.defectLocationList = data.defectLocationList;
-                this.methodList = data.methodList;
-                this.levelList = data.inspectionLevelList;
-                this.generateElementArrayFromObjects( this.classCodeList, this.classCodeElementArrayList, "classification" );
-                this.generateElementArrayFromObjects( this.skillLevelList, this.skillLevelElementArrayList, "skillLevel" );
-                deferred.resolve();
-            }
-        } );
-        return deferred.promise();
+    loadDescriptionListsData (): Promise<void> {
+        return new Promise<void>((resolve, reject) => {
+            this.skillLevelElementArrayList = [];
+            this.skillLevelList = [];
+            this.classCodeElementArrayList = [];
+            this.classCodeList = [];
+            this.defectLocationList = [];
+            this.methodList = [];
+            this.levelList = [];
+            let params: DefaultListsForCriteriaRequestDTO = {
+                "appliesToModule": "GT"
+            };
+            this.specificCalibrationDetailService.getDescriptionListsData(params).subscribe( data =>{
+                if ( !lodash.isEmpty(data.message) ) {
+                    this.warningMessage = this.getVariMessage(data.message);
+                    showModal('#specificCalibrationDetailWarningModal');
+                    reject();
+                } else {
+                    this.classCodeList = data.classCodeList;
+                    this.skillLevelList = data.skillLevelList;
+                    this.defectLocationList = data.defectLocationList;
+                    this.methodList = data.methodList;
+                    this.levelList = data.inspectionLevelList;
+                    this.generateElementArrayFromObjects( this.classCodeList, this.classCodeElementArrayList, "classification" );
+                    this.generateElementArrayFromObjects( this.skillLevelList, this.skillLevelElementArrayList, "skillLevel" );
+                    resolve();
+                }
+            } );
+        });
     }
 
-    classCodeChanged () {
+    classCodeChanged (): void {
         this.populateDescriptionField( "classificationCodeDesc", "description", "classification", this.classCodeList );
         this.dataChanged();
     }
 
-    skillLevelChanged () {
+    skillLevelChanged (): void {
         this.populateDescriptionField( "skillLevelDesc", "skillDesc", "skillLevel", this.skillLevelList );
         this.dataChanged();
     }
@@ -650,33 +649,32 @@ export class SpecificCalibrationDetailComponent extends SpecificCalibrationCommo
         this.dataChanged();
     }
 
-    loadInstructionMemoText (): any {
-        let deferred = $.Deferred();
-        let memoTextReqDto = {
-            "moduleType":   "GT",
-            "rStatus":      "A",
-            "mtsn":         this.critRecord.instMtsn,
-            "businessUnit": this.critRecord.businessUnit
-        };
+    loadInstructionMemoText (): Promise<void> {
+        return new Promise<void>((resolve) => {
+            let memoTextReqDto = {
+                "moduleType":   "GT",
+                "rStatus":      "A",
+                "mtsn":         this.critRecord.instMtsn,
+                "businessUnit": this.critRecord.businessUnit
+            };
 
-        if ( memoTextReqDto.mtsn != null && memoTextReqDto.mtsn != 0 ) {
-            return this.specificCalibrationDetailService.getMemoText( memoTextReqDto )
-                .subscribe( data => {
-                    if ( data && data.memoHtml !== null && data.memoHtml !== "" ) {
-                        this.dataLoading = true;
-                        this.critRecord.instText = data.memoHtml;
-                    } else {
-                        this.critRecord.instText = "";
-                    }
-                    this.dataLoading = false;
-                    deferred.resolve();
-                } );
-        } else {
-            this.critRecord.instText = "";
-            deferred.resolve();
-        }
-
-        return deferred.promise();
+            if ( memoTextReqDto.mtsn != null && memoTextReqDto.mtsn != 0 ) {
+                this.specificCalibrationDetailService.getMemoText( memoTextReqDto )
+                    .subscribe( data => {
+                        if ( data && data.memoHtml !== null && data.memoHtml !== "" ) {
+                            this.dataLoading = true;
+                            this.critRecord.instText = data.memoHtml;
+                        } else {
+                            this.critRecord.instText = "";
+                        }
+                        this.dataLoading = false;
+                        resolve();
+                    } );
+            } else {
+                this.critRecord.instText = "";
+                resolve();
+            }
+        });
     }
 
     generateElementArrayFromObjects ( objectArrayToBeConverted, resultElementArrayList, fieldName: string ): void {
@@ -745,7 +743,7 @@ export class SpecificCalibrationDetailComponent extends SpecificCalibrationCommo
         }
     }
 
-    convertBooleanPropertiesToString ( property ): string {
+    convertBooleanPropertiesToString ( property: boolean ): string {
         return property == true ? "T" : "F";
     }
 
@@ -959,8 +957,8 @@ export class SpecificCalibrationDetailComponent extends SpecificCalibrationCommo
         }
     }
 
-    listGetGridConfig (): TipGridConfig<any> {
-        let gridConfig: TipGridConfig<any> = GridComponent.getGridDefaultConfig(this.specificCalibrationHistoryListGridContainer); //Load default config from Grid Component
+    listGetGridConfig (): TipGridConfig<GtCalCriteriahstResponseDTO> {
+        let gridConfig: TipGridConfig<GtCalCriteriahstResponseDTO> = GridComponent.getGridDefaultConfig(this.specificCalibrationHistoryListGridContainer); //Load default config from Grid Component
         gridConfig.columns = this.specificCalibrationDetailService.getListGridColumns( this.vari[0] );
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
@@ -978,12 +976,6 @@ export class SpecificCalibrationDetailComponent extends SpecificCalibrationCommo
             'enabled': true,
             'pageSize': 10,
         }
-        /* gridConfig['bindingOptions'] = {
-            'dataSource':            'results',
-            'editing.allowUpdating': false,
-            'editing.allowDeleting': false,
-            'editing.allowAdding':   false,
-        }; */
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = ( e ) => {
             $log.info( 'onContentReady', e );
@@ -1020,7 +1012,7 @@ export class SpecificCalibrationDetailComponent extends SpecificCalibrationCommo
     }
 
     loadAuditInstructionMemoText (rowData): Subscription {
-        let memoTextReqDto = {
+        let memoTextReqDto: MemoRequestDTO = {
             "moduleType":   "GT",
             "rStatus":      "A",
             "mtsn":         rowData.instMtsn,
@@ -1148,7 +1140,7 @@ export class SpecificCalibrationDetailComponent extends SpecificCalibrationCommo
         this.dataChanged();
     }
 
-    minimumDecimalPrecisionValueChanged(value: number) {
+    minimumDecimalPrecisionValueChanged(value: number): void {
         if ( ( value.toString() !== '' ) && ( (value.toString()).indexOf( '.' ) === -1 ) ) {
             $( this ).val( Math.max( Math.min( value, 6 ), 1 ) );
             this.dataChanged();
