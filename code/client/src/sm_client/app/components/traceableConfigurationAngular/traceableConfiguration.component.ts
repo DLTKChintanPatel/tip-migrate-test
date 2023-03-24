@@ -67,12 +67,7 @@ export class TraceableConfiguration extends TraceableConfigurationCommonControll
 
    
 
-  triggerShelfLifeUpdateFromTcDetail(snUpperLevel) {
-        this.loadGtLocationList();
-        this.clearFieldsForShelfLifeUpdateModal();
-        this.workOrderListForShelfLifeUpdateModal.push(snUpperLevel.workOrder);
-        this.triggerShelfLifeUpdate(snUpperLevel);
-    }
+ 
 
     
 
@@ -156,26 +151,6 @@ export class TraceableConfiguration extends TraceableConfigurationCommonControll
 
 
    
-    loadGtLocationList() {
-        if (!this.domain.gtLocationList || this.domain.gtLocationList.length == 0) {
-            let params = {
-                "businessUnit": this.userData.businessUnit,
-                "status":       "A",
-            };
-            this.dataService.listStockRoomLocation(params)
-                .then(data => {
-                    data = data.data;
-                    if (data.message) {
-                        this.warningMessage = this.getVariMessage(data.message);
-                        this.tipSharedService.messageDialogBoxAngularService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
-                    } else {
-                        this.domain.gtLocationList = data.gtLocationList;
-                        this.domain.gtLocationList.unshift({});
-                        this.gtLocationList = lodash.cloneDeep(data.gtLocationList);
-                    }
-                });
-        }
-    }
 
 
    

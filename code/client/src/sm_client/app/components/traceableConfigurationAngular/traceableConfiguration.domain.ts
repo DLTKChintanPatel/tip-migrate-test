@@ -3,6 +3,7 @@
 import { Injectable } from '@angular/core';
 import $log from 'hlog';
 import { EventQueueService } from '../../appEvent/event.queue.service';
+import { LowerLevelResponseDTO } from '../../common/dataservice/dto/lowerLevelResponseDTO.model';
 import { TipAttachmentBarCameraComponent } from '../tipBasicComponents/tip-attachment-bar/tip-attachment-bar-camera/tip-attachment-bar-camera.component';
 import { TipAttachmentBarComponent } from '../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
 import { TipDownloadFileComponent } from '../tipBasicComponents/tip-download-file/tip-download-file.component';
@@ -36,13 +37,13 @@ export class TraceableConfigurationDomain extends EventQueueService<TraceableCon
     userData: any;
     isShopFloorTc: boolean;
     reportTypeList: any[];
-    snSetup: any;
+    snSetup: any = {};
     externalDomain: any;
     sfeClockState: any;
     test: any;
     gtLocationList: any;
     currentRecordIndex: number;
-    tcList: any[];
+    tcList: any[] = [];
     accessType: string;
     tcCompletionApprovalGridData: any[];
     traceableConfigList: any[];
@@ -51,6 +52,24 @@ export class TraceableConfigurationDomain extends EventQueueService<TraceableCon
     qfQuery: any;
     tipDownloadFileComponent: TipDownloadFileComponent;
     tcDetailListForUpperLevel: any;
+    deviceApprovalForCompletion: boolean;
+    isNewRow: boolean;
+    upperLevelComments: string;
+    lowerLevelComments: string;
+    stateToReturn: string;
+    finishedDeviceApproval: boolean;
+    lowerLevelCustomElementIds: any;
+    lockedByOther: any;
+    manageIndenturedList: any;
+    attemptedUpperLevels: any;
+    upperLevelsToApprove: any;
+    recordLockStatusMessage: string;
+    upperLevelCustomElementIds: any;
+    uiLayout: any;
+    currentLowerRecord: LowerLevelResponseDTO;
+    currentLowerIndex: number;
+    lowerGridResults: LowerLevelResponseDTO[];
+    tcLowerLevelList: LowerLevelResponseDTO[];
     constructor () {
         super();
         this.clear();
@@ -112,6 +131,35 @@ export class TraceableConfigurationDomain extends EventQueueService<TraceableCon
     setSelectedRowIndex(index) {
         this.currentRecordIndex = index;
     }
+
+    getLowerLevelOriginalGridData(){
+        this.tcLowerLevelList;
+    }
+
+    getLowerLevelCurrentGridResults(){
+        this.lowerGridResults;
+    }
+
+    getLowerLevelCurrentRecordIndex(){
+        this.currentLowerIndex;
+    }
+
+    getLowerLevelCurrentSelectedRecord(){
+        this.currentLowerRecord;
+    }
+
+    setLowerLevelCurrentGridResults(data){
+         this.lowerGridResults = data;
+    }
+    setLowerLevelCurrentSelectedRecord(data){
+        this.currentLowerRecord = data;
+    }
+
+    setLowerLevelCurrentRecordIndex(index: number){
+        this.currentLowerIndex = index;
+    }
+
+
     
 
    

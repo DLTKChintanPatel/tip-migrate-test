@@ -17,10 +17,10 @@ export class TraceableConfigurationCommonController extends BaseComponentControl
     uniqueWorkOrders: any;
     workOrderListForShelfLifeUpdateModal: any[];
     inventoryAndWorkOrderDtoList: any[];
-    imSetup: any;
+    imSetup: any = {};
     gtLocationList: any;
     messageDialogBoxService: any;
-    shelfLifeUpdateModalData: any;
+    shelfLifeUpdateModalData: any= {};
     findFormLoaded: any;
     clockStatePromise: any;
     disableConfigManagementReportOpt: boolean;
@@ -624,8 +624,7 @@ export class TraceableConfigurationCommonController extends BaseComponentControl
                     this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
                     deferred.resolve([]);
                 } else {
-                    //TODO: CHECK DTO
-                    //data.inventoryList.forEach(item => inventoryPkSet.add(item.tcmInventoryPk));
+                    data.inventoryList.forEach(item => inventoryPkSet.add(item.tcmInventoryPk));
                     inventoryPkList = [ ...inventoryPkSet ];
                     deferred.resolve(inventoryPkList);
                 }
@@ -747,6 +746,35 @@ export class TraceableConfigurationCommonController extends BaseComponentControl
 
     useSupplierEmailChanged(){
 
+    }
+
+    triggerShelfLifeUpdateFromTcDetail(snUpperLevel) {
+        this.loadGtLocationList();
+        this.clearFieldsForShelfLifeUpdateModal();
+        this.workOrderListForShelfLifeUpdateModal.push(snUpperLevel.workOrder);
+        this.triggerShelfLifeUpdate(snUpperLevel);
+    }
+
+    
+    loadGtLocationList() {
+        if (!this.domain.gtLocationList || this.domain.gtLocationList.length == 0) {
+            let params = {
+                "businessUnit": this.userData.businessUnit,
+                "status":       "A",
+            };
+            this.dataService.listStockRoomLocation(params)
+                .then(data => {
+                    data = data.data;
+                    if (data.message) {
+                        this.warningMessage = this.getVariMessage(data.message);
+                        this.tipSharedService.messageDialogBoxAngularService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                    } else {
+                        this.domain.gtLocationList = data.gtLocationList;
+                        this.domain.gtLocationList.unshift({});
+                        this.gtLocationList = lodash.cloneDeep(data.gtLocationList);
+                    }
+                });
+        }
     }
 
 

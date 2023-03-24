@@ -67,14 +67,14 @@ export class TcList extends TraceableConfigurationCommonController  implements O
         this.assetNumberFindForm.componentSetter(e);
     }
     
-    constructor ( public tcListService: DocumentViewerQueryService, public traceableConfigurationService: TraceableConfigurationService , public domain: TraceableConfigurationDomain , public shopfloorexecutiondomain: ShopFloorExecutionDomain, tipSharedService: TipSharedService ) {
+    constructor ( public tcListService: DocumentViewerQueryService, public traceableConfigurationService: TraceableConfigurationService , public domain: TraceableConfigurationDomain , tipSharedService: TipSharedService ) {
         super( "tcList", domain, traceableConfigurationService, tipSharedService )
-        
+        this.shelfLifeUpdateModalData = {};
     }
 
     ngOnInit(): void {
        super.onInit();
-
+       
        this.domain.clear();
        
        this.tcListGridContainer = this.enums.TC_LIST_GRID_CONTAINER;
@@ -117,7 +117,7 @@ export class TcList extends TraceableConfigurationCommonController  implements O
 
 
        if ( this.vari ) {
-           this.tcListGridConfig = this.getListGridConfig();
+           //this.tcListGridConfig = this.getListGridConfig();
        } else {
            this.subscribeToEventQueueService(this.domain, "LANGUAGE_READY", (event) => {
                self.vari = self.dataService.returnLanguage();
@@ -126,9 +126,10 @@ export class TcList extends TraceableConfigurationCommonController  implements O
    
 
        }
+   
 
        if ( this.domain.isShopFloorTc ) {
-        this.domain.externalDomain = this.shopfloorexecutiondomain;
+        //this.domain.externalDomain = this.shopfloorexecutiondomain;
         if ( this.domain.externalDomain ) {
             this.domain.externalDomain.tab = 'TC';
         }
@@ -832,6 +833,9 @@ export class TcList extends TraceableConfigurationCommonController  implements O
         let dataGrid = this.dataGrid.getGridInstance();
         let keys = dataGrid.getSelectedRowKeys();
         dataGrid.deselectRows(keys);
+    }
+    allowPrintReport(){
+        
     }
 
     cleanup ( eventType, transitionInfo ) {

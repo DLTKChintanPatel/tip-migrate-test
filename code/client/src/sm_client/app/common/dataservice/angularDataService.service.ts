@@ -2473,6 +2473,30 @@ import { TcMassApproveCompleteResponseDTO } from './dto/tcMassApproveCompleteRes
 import { TcMassCompleteRequestDTO } from './dto/tcMassCompleteRequestDTO.model';
 import { TcLowerLevelListsForMassCompleteResponseDTO } from './dto/tcLowerLevelListsForMassCompleteResponseDTO.model';
 import { TcLowerLevelListsForMassCompleteRequestDTO } from './dto/tcLowerLevelListsForMassCompleteRequestDTO.model';
+import { TcmInventoryListResponseDTO } from './dto/tcmInventoryListResponseDTO.tipqaservices.model';
+import { TcFilterResponseDTO } from './dto/tcFilterResponseDTO.model';
+import { TcFilterRequestDTO } from './dto/tcFilterRequestDTO.model';
+import { TraceableConfigurationLowerLevelAuditTrailRequestDTO } from './dto/traceableConfigurationLowerLevelAuditTrailRequestDTO.model';
+import { UpdateSnUpperLevelRequestDTO } from './dto/updateSnUpperLevelRequestDTO.model';
+import { UpdateSnUpperLevelResponseDTO } from './dto/updateSnUpperLevelResponseDTO.model';
+import { TraceableConfigCustomDataResponseDTO } from './dto/traceableConfigCustomDataResponseDTO.model';
+import { CustomElementTraceableConfigReqDTO } from './dto/customElementTraceableConfigReqDTO.model';
+import { TraceableConfigCustomDataRequestDTO } from './dto/traceableConfigCustomDataRequestDTO.model';
+import { TcGetRequestDTO } from './dto/tcGetRequestDTO.model';
+import { ValidateLowerLevelResponseDTO } from './dto/validateLowerLevelResponseDTO.model';
+import { ValidateLowerLevelRequestDTO } from './dto/validateLowerLevelRequestDTO.model';
+import { UlLlDupCheckResponseDTO } from './dto/ulLlDupCheckResponseDTO.model';
+import { TraceableConfigurationGetRequestDTO } from './dto/traceableConfigurationGetRequestDTO.model';
+import { LowerLevelRowValidationResponseDTO } from './dto/lowerLevelRowValidationResponseDTO.model';
+import { TraceableConfigurationPickListRequestDTO } from './dto/traceableConfigurationPickListRequestDTO.model';
+import { TraceableConfigurationLowerLevelAuditTrailRepsonseDTO } from './dto/traceableConfigurationLowerLevelAuditTrailRepsonseDTO.model copy';
+import { TraceableConfigurationUpperLevelAuditTrailRequestDTO } from './dto/traceableConfigurationUpperLevelAuditTrailRequestDTO.model copy';
+import { TcGetLowerAuditRequestDTO } from './dto/tcGetLowerAuditRequestDTO.model';
+import { TraceableIndenturedViewRequestDTO } from './dto/traceableIndenturedViewRequestDTO.model';
+import { TraceableIndenturedViewResponseDTO } from './dto/traceableIndenturedViewResponseDTO.model';
+import { traceableConfigurationCompleteRequestDTO } from './dto/traceableConfigurationCompleteRequestDTO.model';
+import { TraceableConfigurationUpdateLowerLevelRequestDTO } from './dto/traceableConfigurationUpdateLowerLevelRequestDTO.model';
+import { StandaloneTcCreateRequestDTO } from './dto/standaloneTcCreateRequestDTO.model';
 
 
 const HTTP = new WeakMap();
@@ -10666,7 +10690,7 @@ export class AngularDataService {
     }
 
     getTcmInventoryListByInventories(params: TcmInventoryListMassCompeletionRequestDTO) {
-        return this.doPut<TCMInventoryListResponseDTO>('tcm/getTcmInventoryListMassCompletion', params);
+        return this.doPut<TcmInventoryListResponseDTO>('tcm/getTcmInventoryListMassCompletion', params);
     }
 
     getValidationResultForUpplorLevel(params: ConfigHistReportRequestDTO) {
@@ -10697,5 +10721,78 @@ export class AngularDataService {
     getLowerLevelListByUlsnList(params: TcLowerLevelListsForMassCompleteRequestDTO) {
         return this.doPut<TcLowerLevelListsForMassCompleteResponseDTO>('tc/getLowerLevelListByUlsnList', params);
     }
+
+     filterTraceableConfiguration(params: TcFilterRequestDTO) {
+        return this.doPut<TcFilterResponseDTO>('tc/filter', params);
+    }
+
+     getTraceableConfig(params: TcGetLowerRequestDTO) {
+        return this.doPut<TcGetResponseDTO>('tc/get', params);
+    }
+
+     getTraceableDrillDownData(params: TcGetLowerRequestDTO) {
+        return this.doPut<TcGetResponseDTO>('tc/getTcDrillDownData', params);
+    }
+
+    getDrillUpTraceableConfig(params: TcGetLowerRequestDTO) {
+        return this.doPut<TcGetResponseDTO>('tc/drillup', params);
+    }
+
+     getTcLowerLevelAudit(params: TraceableConfigurationLowerLevelAuditTrailRequestDTO) {
+        return this.doPut<TraceableConfigurationLowerLevelAuditTrailRepsonseDTO>('traceableConfiguration/snLowerLevelAuditTrail', params);
+    }
+
+     getTcUpperLevelAudit(params: TraceableConfigurationUpperLevelAuditTrailRequestDTO) {
+        return this.doPut<TcConfigListResponseDTO>('traceableConfiguration/snUpperLevelAuditTrail', params);
+    }
+
+     getTcLowerAudit(params: TcGetLowerAuditRequestDTO) {
+        return this.doPut<TcGetResponseDTO>('tc/getLowerAudit', params);
+    }
+
+    getTcManageIndentureList(params: TraceableIndenturedViewRequestDTO) {
+        return this.doPut<TraceableIndenturedViewResponseDTO>('getTraceableIndenturedView', params);
+    }
+
+    updateSnUpperLevel(params: UpdateSnUpperLevelRequestDTO) {
+        return this.doPut<UpdateSnUpperLevelResponseDTO>('traceableConfiguration/updateSnUpperLevel', params);
+    }
+
+    completeTraceableConfigureation(params: traceableConfigurationCompleteRequestDTO) {
+        return this.doPut<TcGetResponseDTO>('tc/complete', params);
+    }
+
+    updateTcLowerLevel(params: TraceableConfigurationUpdateLowerLevelRequestDTO) {
+        return this.doPut<TraceableConfigurationUpdateLowerLevelResponseDTO>('traceableConfiguration/updateLowerLevel', params);
+    }
+
+    checkLowerLevelRowInputs(qryParms: TraceableConfigurationPickListRequestDTO) {
+        return this.doPut<LowerLevelRowValidationResponseDTO>('traceableConfiguration/validateLowerLevelRowInputs ', qryParms);
+    }
+
+    checkTcLlDups(qryParms: TraceableConfigurationGetRequestDTO) {
+        return this.doPut<UlLlDupCheckResponseDTO>('traceableConfiguration/checkDupSNPNinLL', qryParms);
+    }
+
+    validateLowerLevel(qryParms: ValidateLowerLevelRequestDTO) {
+        return this.doPut<ValidateLowerLevelResponseDTO>('traceableConfiguration/validateLowerLevel', qryParms);
+    }
+
+    deleteTcRecord(params: TcGetRequestDTO) {
+        return this.doPut<BaseDTO>('tc/deleteRecord', params);
+    }
+
+    saveCustomElementDataForTraceableConfig(params: CustomElementTraceableConfigReqDTO) {
+        return this.doPut<CustomElementSaveResponseDTO>('tc/dataCapture/saveData', params);
+    }
+
+    getSavedCustomElementDataForTraceableConfig(params: TraceableConfigCustomDataRequestDTO) {
+        return this.doPut<TraceableConfigCustomDataResponseDTO>('tc/dataCapture/getSavedData', params);
+    }
+
+    createIndependentTcRecord(params: StandaloneTcCreateRequestDTO) {
+        return this.doPut<TcCreateResponseDTO>('tc/standaloneCreate', params);
+    }
+
 }
 
