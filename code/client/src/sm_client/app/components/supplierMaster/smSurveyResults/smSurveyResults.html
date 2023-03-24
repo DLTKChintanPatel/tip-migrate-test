@@ -1,0 +1,86 @@
+<!-- --ignore-html-conversion -->
+<div role="tabpanel" class="tab-pane active" id="tab_identification">
+    <div id="SMSurveyResultsParentId" style="margin-bottom: 11%" class="white-bk">
+        <div class="row" [hidden]="!isFromSupplierCategoryUIConfig">
+            <div class="col-sm-12">
+                <div class="pull-right">
+                    <button [hidden]="!userData.isWebAdmin || supplierCategoryDomain.isSrSetupReadOnly" class="btn btn-sm btn-primary" type="button" name="button"
+                        (click)="addDataSegment()">{{vari[0].ADD_DATA_SEGMENT}}
+                    </button>
+                </div>
+            </div>
+        </div>
+        <tip-admin-ui-drawer 
+            connectWith="#SMSurveyResultsParentId .tipitem"
+            [elementsArray]="adminDrawerView"
+            [isVisible]="true"
+            [lang]="vari[0]"
+            *ngIf="isFromSupplierCategoryUIConfig && userData.isWebAdmin"
+            [sortableOptions]="sortableOptionsAdminDrawer">
+        </tip-admin-ui-drawer>
+        <div class="row">
+            <div class="col-md-8">
+                <tip-ui-sortable
+                    connectWith="#SMGeneralParentId .tipitem" 
+                    className="row tipitem margin-betn-divs"
+                    [(list)]="criticalView"
+                    [options]="sortableOptionsCriticalView"
+                    *ngIf="isFromSupplierCategoryUIConfig || (criticalView && criticalView.length > 0)">
+                    <div *ngFor="let element of criticalView"
+                        class="tip-ui-sortable-item"
+                        [ngClass]="{'form-group col-xs-12 col-sm-6 col-md-4 col-lg-3': element.isVisible}" >
+                        <tip-qa-ui [lang]="vari[0]" [element]="element"></tip-qa-ui>
+                    </div>
+                    <div style="clear: both;"></div>
+                </tip-ui-sortable>
+            </div>
+            <div class="col-md-4">
+                <tip-ui-sortable
+                    connectWith="#SMGeneralParentId .tipitem" 
+                    className="row tipitem margin-betn-divs"
+                    [(list)]="auditResultsView"
+                    [options]="sortableAuditResultsView"
+                    *ngIf="isFromSupplierCategoryUIConfig || (auditResultsView && auditResultsView.length > 0)">
+                    <div *ngFor="let element of auditResultsView"
+                        class="tip-ui-sortable-item"
+                        [ngClass]="{'form-group col-xs-12 col-sm-6 col-md-4 col-lg-3': element.isVisible}" >
+                        <tip-qa-ui [lang]="vari[0]" [element]="element"></tip-qa-ui>
+                    </div>
+                    <div style="clear: both;"></div>
+                </tip-ui-sortable>
+            </div>     
+        </div>
+    </div>
+</div>
+<!-- SurveyResults warning model -->
+<div class="modal" id="warningMess" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+    <div class="modal-dialog" role="document" style="margin-top: 160px;">
+        <div class="modal-content">
+            <div class="modal-body" style="white-space:pre-line;">
+                {{warningMessage}}
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-primary" data-dismiss="modal" attr.title="{{vari[0].OK }}" (click)="clickedOk()"><div class="fixed-length" style="width: 30px;">Ok</div></button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="modal" id="warningMess" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+    <div class="modal-dialog" role="document" style="margin-top: 160px;">
+        <div class="modal-content">
+            <div class="modal-body" style="white-space:pre-line;">
+                {{warningMessage}}
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-primary" data-dismiss="modal" attr.title="{{vari[0].OK }}"><div class="fixed-length" style="width: 30px;">Ok</div></button>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- 
+<tipzoommemoform lang='vari[0]' pagescope='vm'></tipzoommemoform>
+
+<tipinfodrilldownform lang='vari[0]' pagescope='vm'></tipinfodrilldownform>
+
+<tipsurveyapprovalfindform lang='vari[0]' pagescope='vm'></tipsurveyapprovalfindform> -->

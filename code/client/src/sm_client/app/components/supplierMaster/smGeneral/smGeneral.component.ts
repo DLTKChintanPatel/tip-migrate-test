@@ -1196,7 +1196,7 @@ export class SmGeneralComponent extends SupplierMasterCommonController implement
             "businessUnit": this.smRecord.businessUnit
         };
         if (memoRequestDto.mtsn != null && memoRequestDto.mtsn != 0) {
-            this.smGeneralService.getMemo(memoRequestDto)
+            this.supplierMasterService.getMemo(memoRequestDto)
                 .subscribe(data => {
                     this.smRecord.comments = data.text;
                     $log.info("memo:" + data.text);

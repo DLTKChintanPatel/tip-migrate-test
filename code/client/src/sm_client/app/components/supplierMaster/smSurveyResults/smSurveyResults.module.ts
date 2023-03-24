@@ -12,8 +12,8 @@ import { TipAttachmentBarModule } from "../../tipBasicComponents/tip-attachment-
 import { TipQaUiModule } from "../../tipBasicComponents/tip-qa-ui/tip-qa-ui.module";
 import { TipUiSortableModule } from "../../tipBasicComponents/tip-ui-sortable/tip-ui-sortable.module";
 import { TipValidationTypeInfoModule } from "../../tipBasicComponents/tip-validation-type-info/tip-validation-type-info.module";
-import { SmSurvayResultsComponent } from "./smSurvayResults.component";
-import { smSurvayResultsState } from "./smSurvayResults.state";
+import { SmSurveyResultsComponent } from "./smSurveyResults.component";
+import { smSurveyResultsState } from "./smSurveyResults.state";
 
 @NgModule({
     imports: [
@@ -31,14 +31,14 @@ import { smSurvayResultsState } from "./smSurvayResults.state";
         TipInfoDrilldownModule,
         UIRouterModule.forChild({
         states: [
-            smSurvayResultsState
+            smSurveyResultsState
         ]
         }),
     ],
     declarations: [
-        SmSurvayResultsComponent
+        SmSurveyResultsComponent
     ],
     exports: [
     ]
 })
-export class SmSurvayResultsModule {}
+export class SmSurveyResultsModule {}

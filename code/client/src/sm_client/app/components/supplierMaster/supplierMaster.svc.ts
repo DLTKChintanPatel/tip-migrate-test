@@ -1,4 +1,5 @@
 import { Injectable } from "@angular/core";
+import { Observable } from "rxjs";
 import { map } from "rxjs/operators";
 import { AngularDataService } from "../../common/dataservice/angularDataService.service";
 import DataService from "../../common/dataservice/dataService";
@@ -7,6 +8,7 @@ import { BaseSupplierRequestDTO } from "../../common/dataservice/dto/baseSupplie
 import { CodeRequestDTO } from "../../common/dataservice/dto/codeRequestDTO.model";
 import { CustomElementGetRequestDTO } from "../../common/dataservice/dto/customElementGetRequestDTO.model";
 import { MemoRequestDTO } from "../../common/dataservice/dto/memoRequestDTO.model";
+import { MemoResponseDTO } from "../../common/dataservice/dto/memoResponseDTO.model";
 import { pwAdminRequestDTO } from "../../common/dataservice/dto/pwAdminRequestDTO.model";
 import { QueryRequestDTO } from "../../common/dataservice/dto/queryRequestDTO.model";
 import { SrCategoryListRequestDTO } from "../../common/dataservice/dto/srCategoryListRequestDTO.model";
@@ -73,6 +75,10 @@ export class SupplierMasterService {
 
     saveCustomElementDataForSr(query: SrCustomDataSaveRequestDTO) {
         return this.angularDataService.saveCustomElementDataForSr(query).pipe(map(result => result.body));
+    }
+
+    getMemo(params: MemoRequestDTO): Observable<MemoResponseDTO> {
+        return this.angularDataService.getMemo(params).pipe(map(response => response.body));
     }
 
 }

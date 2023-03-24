@@ -2546,6 +2546,10 @@ import { VendorReportSetupResponseDTO } from './dto/vendorReportSetupResponseDTO
 import { VendorReportSetupRequestDTO } from './dto/vendorReportSetupRequestDTO.model';
 import { VendorReportSetupSaveRequestDTO } from './dto/vendorReportSetupSaveRequestDTO.model';
 import { VendorReportSetupSaveResponseDTO } from './dto/vendorReportSetupSaveResponseDTO.model';
+import { VendorSurveyRequestDTO } from './dto/vendorSurveyRequestDTO.model';
+import { VendorSurveyResponseDTO } from './dto/vendorSurveyResponseDTO.model';
+import { VendorSurveyCreateOrUpdateRequestDTO } from './dto/vendorSurveyCreateOrUpdateRequestDTO.model';
+import { VendorSurveyCreateOrUpdateResponseDTO } from './dto/vendorSurveyCreateOrUpdateResponseDTO.model';
 
 
 const HTTP = new WeakMap();
@@ -11011,6 +11015,14 @@ export class AngularDataService {
 
     saveReportSetupRecord(params: VendorReportSetupSaveRequestDTO) {
         return this.doPut<VendorReportSetupSaveResponseDTO>('sm/saveReportSetupRecord', params);
+    }
+
+    getSurveyRecord(params: VendorSurveyRequestDTO) {
+        return this.doPut<VendorSurveyResponseDTO>('sm/getSurveyRecord', params);
+    }
+
+    saveSurveyRecord(params: VendorSurveyCreateOrUpdateRequestDTO) {
+        return this.doPut<VendorSurveyCreateOrUpdateResponseDTO>('sm/saveSurveyRecord', params);
     }
 
 }

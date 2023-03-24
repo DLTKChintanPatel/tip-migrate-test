@@ -741,8 +741,8 @@ export class SupplierMasterCommonController extends BaseComponentController {
         return this.messageDialogBoxService.show(this.getVariMessage(message), option);
     }
 
-    doFocus(): void {
-        super.doFocus(this.focusId);
+    doFocus(focusId?: string): void {
+        super.doFocus(focusId ? focusId : this.focusId);
     }
 
     getSRCategoryList(): Promise<any> {

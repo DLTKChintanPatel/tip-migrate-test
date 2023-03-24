@@ -32,10 +32,6 @@ export class SmGeneralService {
         return this.angularDataService.previewSrQICRanks(params).pipe(map(result => result.body));
     }
 
-    getMemo(params: MemoRequestDTO): Observable<MemoResponseDTO> {
-        return this.angularDataService.getMemo(params).pipe(map(response => response.body));
-    }
-
     getListGridColumns(lang: Map<string, string>): TipGridColumn[] {
         let columns: TipGridColumn[] = [
             {

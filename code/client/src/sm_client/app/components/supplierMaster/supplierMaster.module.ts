@@ -13,7 +13,7 @@ import { SmAddressModule } from "./smAddress/smAddress.module";
 import { SmGeneralModule } from "./smGeneral/smGeneral.module";
 import { SmReportSetupModule } from "./smReportSetup/smReportSetup.module";
 import { SmStatusUpdateModule } from "./smStatusUpdate/smStatusUpdate.module";
-import { SmSurvayResultsModule } from "./smSurvayResults/smSurvayResults.module";
+import { SmSurveyResultsModule } from "./smSurveyResults/smSurveyResults.module";
 import { SupplierMasterComponent } from "./supplierMaster.component";
 import { supplierMasterState } from "./supplierMaster.state";
 import { SupplierQueryModule } from "./supplierQuery/supplierQuery.module";
@@ -34,7 +34,7 @@ import { SupplierQueryModule } from "./supplierQuery/supplierQuery.module";
         SmStatusUpdateModule,
         SmAddressModule,
         SmReportSetupModule,
-        SmSurvayResultsModule,
+        SmSurveyResultsModule,
         UIRouterModule.forChild({
             states: [
               supplierMasterState
