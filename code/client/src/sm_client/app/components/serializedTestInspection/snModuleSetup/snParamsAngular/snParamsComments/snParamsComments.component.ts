@@ -1,62 +1,43 @@
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import $log from 'hlog';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { SnParamsDomain, ExtendedSnParams } from '../snParams.domain';
+import { SnParamsDomain } from '../snParams.domain';
 import { SnParamsCommonController } from '../snParamsCommon.controller';
 import { SnParamsCommentsService } from './snParamsComments.service';
-import { TipAttachmentBarComponent, TipAttachmentSettings } from '../../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
-import { CleanUpEvents, StateTransitionInfo } from '../../../baseComponent.controller';
 import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent } from 'src/sm_client/app/utils/dxUtils/dxHtmlUtils';
 import { DxHtmlEditorComponent } from 'devextreme-angular';
 import { SnParamsService } from '../snParams.service';
+import { TipAttachmentBarComponent, TipAttachmentSettings } from 'src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
+import { MemoRequestDTO } from 'src/sm_client/app/common/dataservice/dto/memoRequestDTO.model';
+import { CleanUpEvents, StateTransitionInfo } from 'src/sm_client/app/components/baseComponent.controller';
 
 @Component({
 	selector: 'sn-params-comments',
     templateUrl: './snParamsComments.html'
   })
 export class SnParamsComments extends SnParamsCommonController implements OnInit, OnDestroy, AfterViewInit {
-	hasSavedAttachmentBars: boolean;
-    commentAttachmentSetting: TipAttachmentSettings;
-    screenIsViewOnly: boolean;
-    gridCanEdit: boolean;
-    isScreenReadOnlyGrid: boolean;
-    commentsForType: string;
+    snParamsAttachmentSettings: TipAttachmentSettings;
+    snComments: string;
+    @ViewChild("snParamsCommentsContainer") commentsHtmlEditorComponent: DxHtmlEditorComponent;
     @ViewChild("snParamsCommentsAttachment") snParamsCommentsAttachmentComponent: TipAttachmentBarComponent;
-    @ViewChild("commentsTextContainer") commentsHtmlEditorComponent: DxHtmlEditorComponent;
 
 
     constructor(domain: SnParamsDomain, public tipSharedService: TipSharedService, 
         private snParamsCommentsService: SnParamsCommentsService, snParamsService: SnParamsService) {
 		super("snParamsComments", domain, tipSharedService, snParamsService);
-			this.dataService = tipSharedService.dataService;
-			this.hasSavedAttachmentBars = false;
-		}
-		
-		ngOnInit(): void {
-			super.onInit();
-			this.manageScreenAccess();
-
-			this.subscribeToEventQueueService(this.domain, 'RECORD_CHANGED', () => {
-				this.commentAttachmentSetting.attachmentGrp = 0;
-				this.domain.snParams.isAttachmentModified = "F";
-				this.domain.snParams.commentsTextEdited = false;
-				this.loadCommentData(this.domain.snParams);
-			} );
-
-			this.subscribeToEventQueueService(this.domain, 'CANCEL_DATA', () => {
-				this.commentAttachmentSetting.attachmentGrp = 0;
-				this.domain.snParams.isAttachmentModified = "F";
-				this.domain.snParams.commentsTextEdited = false;
-				this.loadCommentData(this.domain.snParams);
-			} );
-
-			this.subscribeToEventQueueService(this.domain, 'SAVE_CONFIGURATION', () => {
-				this.commentAttachmentSetting.attachmentGrp = 0;
-				this.domain.snParams.isAttachmentModified = "F";
-				this.domain.snParams.commentsTextEdited =false;
-				this.loadCommentData(this.domain.snParams);
-			} );
 	}
+	
+    ngOnInit(): void {
+        super.onInit();
+
+        this.subscribeToEventQueueService(this.domain, 'RECORD_CHANGED_OR_SAVED_OR_CANCELED', () => {
+            this.loadSnSetupCommentsData();
+        } );
+
+        this.subscribeToEventQueueService(this.domain, 'RECORD_EDITABLE', () => {
+            this.snParamsAttachmentSettings.isViewOnly = !this.domain.setScreenAccess();
+        } );
+    }
 
 	ngOnDestroy(): void {
 		super.onDestroy();
@@ -65,19 +46,14 @@ export class SnParamsComments extends SnParamsCommonController implements OnInit
 	ngAfterViewInit(): void {
 		this.initAttachmentBars();
         this.setEditorConfig();
-		this.loadCommentData(this.domain.snParams);
+		this.loadSnSetupCommentsData();
 	}
 
-    manageScreenAccess(): boolean {
-        this.screenIsViewOnly = super.manageScreenAccess();
-        return this.screenIsViewOnly;
-    }
-
-    initAttachmentBars(): void {
-        this.commentAttachmentSetting = {
-            "isViewOnly":          this.screenIsViewOnly,
-            "moduleType":          "GT",
-            "canInsertAttachment": false,
+    initAttachmentBars (): void {
+        this.snParamsAttachmentSettings = {
+            "isViewOnly":          this.domain.screenIsViewOnly,
+            "moduleType":          "SN",
+            "canInsertAttachment": true,
             "maxAttachmentSize":   0,
             "allowProprietary":    false,
             "canShowProprietary":  false,
@@ -86,45 +62,55 @@ export class SnParamsComments extends SnParamsCommonController implements OnInit
             "viewingDoc":          false,
         };
 
-        this.setupAttachBars( this.commentAttachmentSetting );
+        this.setupAttachBars( this.snParamsAttachmentSettings );
         this.domain.allAttachmentBarSettings = [ this.snParamsCommentsAttachmentComponent ];
     }
 
-    loadCommentData(snParams: ExtendedSnParams): void {
-        this.commentAttachmentSetting.attachmentGrp = snParams.attachmentGrp;
-        this.commentAttachmentSetting.businessUnit = snParams.businessUnit;
-        if (snParams && snParams.commentsMtsn > 0) {
-            let memoRequestDto = {
-                "moduleType":   "GT",
+    loadSnSetupCommentsData() {
+        this.snParamsAttachmentSettings.attachmentGrp = 0;
+        if (this.domain.selectedListRow) {
+            this.snParamsAttachmentSettings.attachmentGrp = this.domain.selectedListRow.attachmentGrp;
+            this.snParamsAttachmentSettings.isViewOnly = !this.domain.setScreenAccess();
+
+            if (this.domain.selectedListRow.isCommentRevised == 'T' && this.domain.dataChanged == true) {
+                this.snComments = this.domain.selectedListRow.commentsText;
+                return ;
+            }
+
+            let memoTextReqDto: MemoRequestDTO = {
+                "moduleType":   "SN",
                 "rStatus":      "A",
-                "mtsn":         snParams.commentsMtsn,
-                "businessUnit": snParams.businessUnit
+                "mtsn":         this.domain.selectedListRow.commentsMtsn,
+                "businessUnit": this.domain.selectedListRow.businessUnit
             };
-            if ( memoRequestDto.mtsn != null && memoRequestDto.mtsn != 0 ) {
-                this.snParamsCommentsService.getMemo( memoRequestDto )
-                    .subscribe( data => {
-                        this.commentsForType = data.memoHtml;
-                    } );
+            if (this.domain.selectedListRow.businessUnit && memoTextReqDto.mtsn != null && memoTextReqDto.mtsn != 0) {
+                return this.snParamsCommentsService.getMemoText(memoTextReqDto)
+                    .subscribe(data => {
+                        if (data && data.memoHtml !== null && data.memoHtml !== "") {
+                            this.snComments = data.memoHtml;
+                            this.domain.selectedListRow.commentsText = this.snComments;
+                        } else {
+                            this.snComments = "";
+                        }
+                    });
             } else {
-                this.commentsForType = "";
+                this.snComments = "";
             }
         } else {
-            this.commentsForType = "";
+            this.snComments = "";
         }
     }
 
-    commentAttachmentSaveEvent(attachmentGrp: number): void {
-        this.domain.snParams.attachmentGrp = attachmentGrp;
-        this.domain.snParams.isAttachmentModified = "T";
-        this.dataModified();
+    snParamsAttachmentSaveEvent(attachmentGrp: number) {
+        this.domain.selectedListRow.attachmentGrp = attachmentGrp;
+        this.dataChanged();
     }
 
-    commentChanged(): void {
-        this.domain.snParams.commentsText = this.commentsForType;
-        this.domain.snParams.commentsTextEdited = true;
-        this.dataModified();
+    commentChanged() {
+        this.domain.selectedListRow.commentsText = this.snComments;
+        this.domain.selectedListRow.isCommentRevised = "T";
+        this.dataChanged();
     }
-
 
     setEditorConfig(): void {
         let editorConfig = getDefaultHtmlEditorConfig();
@@ -151,15 +137,12 @@ export class SnParamsComments extends SnParamsCommonController implements OnInit
                     this.showWarningMessage("SAVE_DATA_WARNING");
                     return false;
                 } else {
-                    if (!this.hasSavedAttachmentBars) {
-                        let goingToState = transitionInfo.goingToState;
-                        let goingToStateParams = transitionInfo.goingToStateParams;
-                        TipAttachmentBarComponent.saveAttachmentBars(this.domain.allAttachmentBarSettings).then(() => {
-                            this.hasSavedAttachmentBars = true;
-                            this.uiRouter.stateService.go(goingToState, goingToStateParams);
-                        });
-                        return false;
-                    }
+                    let goingToState = transitionInfo.goingToState;
+                    let goingToStateParams = transitionInfo.goingToStateParams;
+                    TipAttachmentBarComponent.saveAttachmentBars(this.domain.allAttachmentBarSettings).then(() => {
+                        this.uiRouter.stateService.go(goingToState, goingToStateParams);
+                    });
+                    return false;
                 }
             }
             break;

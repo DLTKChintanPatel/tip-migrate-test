@@ -11,8 +11,8 @@ export class SnParamsCommentsService {
     constructor (private angularDataService: AngularDataService) {
     }
 
-    getMemo ( request: MemoRequestDTO ) {
-        return this.angularDataService.getMemo( request ).pipe(
+    getMemoText ( request: MemoRequestDTO ) {
+        return this.angularDataService.getMemoText( request ).pipe(
             map(response => response.body)
         );
     }

@@ -5,7 +5,7 @@ import { AngularDataService } from "src/sm_client/app/common/dataservice/angular
     providedIn: 'root',
 })
 
-export class SnParamsIntegrationService {
+export class SnParamsOperationRoutesService {
     constructor (private angularDataService: AngularDataService) {
     }
 }

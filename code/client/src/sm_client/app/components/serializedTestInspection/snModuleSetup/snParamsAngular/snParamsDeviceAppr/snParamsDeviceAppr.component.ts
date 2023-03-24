@@ -19,8 +19,8 @@ export class SnParamsDeviceAppr extends SnParamsCommonController implements OnIn
     gridCanEdit: boolean;
     templateFindFormDataField: string;
     alreadySelectedTemplateDescription: string;
-    skillLevelFindForm = new LazyLoadedChildHelper<SkillLevelFindFormComponent>();
     nmpOptions: { id: string; name: string; }[];
+    skillLevelFindForm = new LazyLoadedChildHelper<SkillLevelFindFormComponent>();
     @ViewChild(SkillLevelFindFormComponent) set skillLevelFindFormInit(element: SkillLevelFindFormComponent) {
         this.skillLevelFindForm.componentSetter(element);
     }

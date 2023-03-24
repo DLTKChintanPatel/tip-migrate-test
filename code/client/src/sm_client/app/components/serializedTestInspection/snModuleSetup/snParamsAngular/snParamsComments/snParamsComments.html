@@ -4,14 +4,14 @@
         <div class="col-sm-12">
             <fieldset class="scheduler-border">
                 <legend class="scheduler-border" title="{{vari[0].COMMENTS}}">{{vari[0].COMMENTS}}</legend>
-                    <dx-html-editor #snCommentsContainer
+                    <dx-html-editor #snParamsCommentsContainer
                         [(value)]="snComments"
-                        [readOnly]="screenIsViewOnly"
+                        [readOnly]="domain.screenIsViewOnly"
                         [disabled]="false">
                     </dx-html-editor>
                     <div class="row">
                         <div class="col-sm-12">
-                            <tip-attachment-bar #attachmentGrpForSnParams
+                            <tip-attachment-bar #snParamsCommentsAttachment
                                 [vari]="vari"
                                 [(settings)]="snParamsAttachmentSettings"
                                 (saveAttachmentGrp)="snParamsAttachmentSaveEvent($event)">

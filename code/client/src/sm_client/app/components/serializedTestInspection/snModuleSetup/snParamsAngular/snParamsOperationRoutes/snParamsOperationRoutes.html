@@ -17,7 +17,7 @@
                         <label style="float:right" >{{ vari[0].REASSIGNMENTS }}</label>
                     </div>
                     <div class="col-md-6 has-feedback">
-                        <input type="text" [(ngModel)]="domain.selectedListRow.dfltReAsgnOpcde" class="form-control" (ngModelChange)="dataChanged()" [disabled]="!domain.setScreenAccess('R')" name="none" autocomplete="off" (focus)="helpModalListener(vari[0].REASSIGNMENTS, 'Force_Op_Codes_For_GB', 'cf69f583d4d65a72fe04c4f953f34b963146be44f27bbefc15fec8f7ce91b139:1')"><span (click)="domain.setScreenAccess() && openOperationFindFormModal('R')" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                        <input type="text" [(ngModel)]="domain.selectedListRow.dfltReAsgnOpcde" class="form-control" (ngModelChange)="dataChanged()" [disabled]="!domain.setScreenAccess()" name="none" autocomplete="off" (focus)="helpModalListener(vari[0].REASSIGNMENTS, 'Force_Op_Codes_For_GB', 'cf69f583d4d65a72fe04c4f953f34b963146be44f27bbefc15fec8f7ce91b139:1')"><span (click)="domain.setScreenAccess() && openOperationFindFormModal('R')" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                     </div>
                 </div>
                 <div class="row margin-btn-rows">
@@ -25,7 +25,7 @@
                         <label style="float:right" >{{ vari[0].UNASSIGNMENTS }}</label>
                     </div>
                     <div class="col-md-6 has-feedback">
-                        <input type="text" [(ngModel)]="domain.selectedListRow.dfltUnAsgnOpcde" class="form-control" (ngModelChange)="dataChanged()" [disabled]="!domain.setScreenAccess('U')" name="none" autocomplete="off" (focus)="helpModalListener(vari[0].UNASSIGNMENTS, 'Force_Op_Codes_For_GB', 'cf69f583d4d65a72fe04c4f953f34b963146be44f27bbefc15fec8f7ce91b139:2')"><span (click)="domain.setScreenAccess() && openOperationFindFormModal('U')" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                        <input type="text" [(ngModel)]="domain.selectedListRow.dfltUnAsgnOpcde" class="form-control" (ngModelChange)="dataChanged()" [disabled]="!domain.setScreenAccess()" name="none" autocomplete="off" (focus)="helpModalListener(vari[0].UNASSIGNMENTS, 'Force_Op_Codes_For_GB', 'cf69f583d4d65a72fe04c4f953f34b963146be44f27bbefc15fec8f7ce91b139:2')"><span (click)="domain.setScreenAccess() && openOperationFindFormModal('U')" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                     </div>
                 </div>
                 <div class="row margin-btn-rows">
@@ -85,4 +85,4 @@
     </div>
 </div>
     
-<tip-operation-find-form [lang]="vari[0]" [lookupParams]="findFormParams" *ngIf="domain.operationFindForm.componentLoaded" (onOkClicked)="operationFindFormGridClickOK($event)"></tip-operation-find-form>
+<tip-operation-find-form [lang]="vari[0]" [lookupParams]="{appliesTo: ['APPLIES_TO_ROUTING']}" *ngIf="operationFindForm.componentLoaded" (onOkClicked)="operationFindFormGridClickOK($event)"></tip-operation-find-form>
