@@ -59,13 +59,7 @@ export class RiFai extends RiFaiCommonController implements OnInit, OnDestroy {
         
         this.partNumberMRUValues = this.dataService.getMRUList("partNumberMRU");
         this.supplierMRUValues = this.dataService.getMRUList("supplierMRU");
-        
-        this.tipSharedService.rootScope.$on('UPDATE_LANG', () => { //! it's calling in baseComponent.Do I need it here?
-            this.vari = this.dataService.returnLanguage();
-        });
-
         this.domain.allAttachmentBarComponents = [];
-
         this.activate();
         this.domain.onBusinessUnitUpdated(this.userData);
     }
