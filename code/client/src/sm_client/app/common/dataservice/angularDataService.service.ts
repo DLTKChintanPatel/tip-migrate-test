@@ -2488,6 +2488,21 @@ import { RoutingListResponseDTO } from './dto/routingListResponseDTO.model';
 import { GetOpenWorkOrdersResponseDTO } from './dto/getOpenWorkOrdersResponseDTO.model';
 import { GetWorkOrderOperationStepsForMassUpdateResponseDTO } from './dto/getWorkOrderOperationStepsForMassUpdateResponseDTO.model';
 import { MassUpdateRoutingWorkOrderRequestDTO } from './dto/massUpdateRoutingWorkOrderRequestDTO.model';
+import { SiCreateRequestDTO } from './dto/siCreateRequestDTO.model';
+import { SiCreateResponseDTO } from './dto/siCreateResponseDTO.model';
+import { SiIdentificationResponseDTO } from './dto/siIdentificationResponseDTO.model';
+import { SiIdentificationRequestDTO } from './dto/siIdentificationRequestDTO.model';
+import { SiRecordsRequestDTO } from './dto/siRecordsRequestDTO.model';
+import { SiRecordsResponseDTO } from './dto/siRecordsResponseDTO.model';
+import { PoClauseDetailRequestDTO } from './dto/poClauseDetailRequestDTO.model';
+import { PoClauseDetailResponseDTO } from './dto/poClauseDetailResponseDTO.model';
+import { SaveSourceInspectionRowRequestDTO } from './dto/saveSourceInspectionRowRequestDTO.model';
+import { SaveSourceInspectionRowResponseDTO } from './dto/saveSourceInspectionRowResponseDTO.model';
+import { SiStdLinesRequestDTO } from './dto/siStdLinesRequestDTO.model';
+import { SiStdLinesResponseDTO } from './dto/siStdLinesResponseDTO.model';
+import { SiListResponseDTO } from './dto/siListResponseDTO.model';
+import { SiInitiateRequestDTO } from './dto/siInitiateRequestDTO.model';
+import { SiInitiateResponseDTO } from './dto/siInitiateResponseDTO.model';
 
 
 const HTTP = new WeakMap();
@@ -10779,6 +10794,73 @@ export class AngularDataService {
         return this.doPut<GetWorkOrderOperationStepsForMassUpdateResponseDTO>('massUpdateRoutingForWorkOrder', params);
     }
 
+    setSICreate(params: SiCreateRequestDTO) {
+        return this.doPut<SiCreateResponseDTO>('Si/create', params);
+    }
+
+    getSiIdentiData(params: SiIdentificationRequestDTO) {
+        return this.doPut<SiIdentificationResponseDTO>('Si/getSiIdentification', params);
+    }
+
+    getSIRecord(params: SiRecordsRequestDTO) {
+        return this.doPut<SiRecordsResponseDTO>('Si/getSIRecords', params);
+    }
+
+    lockAudit(params: AuditIdentificationRequestDTO) {
+        return this.doPut<RecordLockingResponseDTO>('audit/lock', params, true);
+    }
+
+    //Receiving Inspection
+
+    getPoClauseDetailData(params: PoClauseDetailRequestDTO) {
+        return this.doPut<PoClauseDetailResponseDTO>('Si/getPoClauseDetailList', params);
+    }
+
+    getSiStandardText(params: SiStdLinesRequestDTO) {
+        return this.doPut<SiStdLinesResponseDTO>('Si/standardText', params);
+    }
+
+    getStandardRemarkData(moduleType) {
+        const params: StandardRemarkRequestDTO = {
+            "businessUnit":       this.getUser().getUserData().businessUnit,
+            "masterBusinessUnit": this.getUser().getUserData().masterBusinessUnit,
+            "module":             moduleType
+        };
+        return this.doPut<StandardRemarkResponseDTO>('getStandardRemarks', params);
+    }
+
+    getSupplierHistoryComments(params: MemoRequestDTO) {
+        return this.doPut<MemoResponseDTO>('memo', params);
+    }
+
+    saveInspection(saveRequest: SaveSourceInspectionRowRequestDTO, hideLoadPanel, sync): Observable<any> {
+        // if (sync) { //Force the call to be a synchronous call to server to workaround the page closing.  Used on onbeforeUnload event.
+        //     return this.doSyncPut<SaveSourceInspectionRowRequestDTO>('Si/cleanup', saveRequest, hideLoadPanel); //Supress loading panel if just rowsaving. cleanup performs save, unlock and logout.
+        // } else {
+        //     return this.doPut<SaveSourceInspectionRowResponseDTO>('Si/save', saveRequest, hideLoadPanel); //Supress loading panel if just rowsaving.
+        // }
+
+        return this.doPut<SaveSourceInspectionRowResponseDTO>('Si/save', saveRequest, hideLoadPanel);
+
+    }
+
+    unlockSourceInspection(params: SiIdentificationRequestDTO, cleanup) {
+        if (cleanup) {
+            return this.doSyncPut<RecordLockingResponseDTO>('Si/unlockLogout', params);
+        } else {
+            return this.doPut<RecordLockingResponseDTO>('Si/unlock', params);
+        }
+    }
+
+   //Source Inspection
+
+    querySIList(params: QueryRequestDTO) {
+            return this.doPut<SiListResponseDTO>('Si/querySIList', params);
+    }
+
+    getInitiatedCritData(params: SiInitiateRequestDTO) {
+        return this.doPut<SiInitiateResponseDTO>('Si/criteriaInitiate', params);
+    }
 
 }
 

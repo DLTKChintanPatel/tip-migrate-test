@@ -22,7 +22,7 @@ import RISerialNumber from './receivingInspectionModals/RISerialNumber/RISerialN
 import RITraceability from './receivingInspectionModals/RITraceability/RITraceability';
 import RiNcHistory from './receivingInspectionModals/RiNcHistory/RiNcHistory';
 import RiAuditTrail from './receivingInspectionModals/RiAuditTrail/RiAuditTrail';
-import SourceCreate from '../sourceInspection/sourceCreate/sourceCreate';
+import SourceCreate from '../sourceInspection1/sourceCreate/sourceCreate';
 import InspectionLevelToLotQty from './inspectionLevelToLotQty/inspectionLevelToLotQty';
 import RIAssociatedSubTierSuppliersListing from './receivingInspectionModals/riAssociatedSubTierSuppliersListing/riAssociatedSubTierSuppliersListing';
 import riSelectSI from './receivingInspectionModals/riSelectSI/riSelectSI';

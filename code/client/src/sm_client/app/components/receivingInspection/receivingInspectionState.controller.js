@@ -16,7 +16,7 @@ import { openCustomerFindForm } from '../common/customerFindForm/customerFindFor
 import { openWarehouseFindForm } from '../common/warehouseFindForm/warehouseFindForm.controller';
 import { openPartFamilyFindForm } from '../common/partFamilyFindForm/partFamilyFindForm.controller';
 
-import { openSourceCreateModal } from '../sourceInspection/sourceCreate/sourceCreate.controller';
+import { openSourceCreateModal } from '../sourceInspection1/sourceCreate/sourceCreate.controller';
 import GridController from '../grid/grid.controller';
 import { getGridInstance } from '../grid/grid.controller';
 

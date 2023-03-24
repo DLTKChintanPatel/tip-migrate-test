@@ -136,6 +136,7 @@ import { DmHeaderPageModule } from "./codeMaintenance/dmHeaderPage/dmHeaderPage.
 import { ProgramToNcrApprovalRelationModule } from "./nonconformance/ncAdministration/ncGeneral/programToNcrApprovalRelation/programToNcrApprovalRelation.module";
 import { ProjectToNcrApprovalRelationModule } from "./nonconformance/ncAdministration/ncGeneral/projectToNcrApprovalRelation/projectToNcrApprovalRelation.module";
 import { IpMainModule } from "./ipInspectAdministration/ipMain/ipMain.module";
+import { SourceInspectionModule } from "./sourceInspection/sourceInspection.module";
 @NgModule({
   imports: [
     BrowserModule,
@@ -279,6 +280,7 @@ import { IpMainModule } from "./ipInspectAdministration/ipMain/ipMain.module";
     ProgramToNcrApprovalRelationModule,
     ProjectToNcrApprovalRelationModule,
     IpMainModule,
+    SourceInspectionModule
 
   ],
   entryComponents: []
