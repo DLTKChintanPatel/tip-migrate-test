@@ -20,7 +20,7 @@
                         <label class="pull-right" attr.title="{{vari[0].PART_NUMBER}}">{{vari[0].PART_NUMBER}}</label>
                     </div>
                     <div class="col-md-5 has-feedback">
-                        <input type="text" maxlength="50" list="partNumberMRUList" class="form-control uppercase" [(ngModel)]="domain.queryData.partNumber" capitalize="true" name="none" autocomplete="off"
+                        <input type="text" maxlength="50" list="partNumberMRUList" class="form-control uppercase" [(ngModel)]="domain.queryData.partNumber" [capitalize]="true" name="none" autocomplete="off"
                         (focus)="helpModalListener(vari[0].PART_NUMBER, 'Part_Number', '245433ef5a8d2890653bd4c3106ada7c2be84e9636e8619a46fa43a99ceff351:0')" >
                         <datalist id="partNumberMRUList">
                             <option *ngFor="let partNumberMRUData of partNumberMRUValues" [value]="partNumberMRUData"></option>
@@ -42,7 +42,7 @@
                         <label class="pull-right" attr.title="{{vari[0].MANUFACTURER}}">{{vari[0].MANUFACTURER}}</label>
                     </div>
                     <div class="col-md-5 has-feedback">
-                        <input type="text" maxlength="25" class="form-control" [(ngModel)]="domain.queryData.manufacturer" capitalize="true" name="none" autocomplete="off"
+                        <input type="text" maxlength="25" class="form-control" [(ngModel)]="domain.queryData.manufacturer" [capitalize]="true" name="none" autocomplete="off"
                         (focus)="helpModalListener(vari[0].MANUFACTURER, 'Manufacturer', '245433ef5a8d2890653bd4c3106ada7c2be84e9636e8619a46fa43a99ceff351:2')" >
                         <span (click)="queryManufacturer()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback">
                             <i class="fa fa-ellipsis-v"></i>
@@ -54,7 +54,7 @@
                         <label class="pull-right" attr.title="{{vari[0].SUPPLIER}}">{{vari[0].SUPPLIER}}</label>
                     </div>
                     <div class="col-md-5 has-feedback">
-                        <input type="text" maxlength="30" list="supplierMRUList" class="form-control" [(ngModel)]="domain.queryData.vnumber" capitalize="true" (blur)="validateSupplierAndGetSiteCodes()"
+                        <input type="text" maxlength="30" list="supplierMRUList" class="form-control" [(ngModel)]="domain.queryData.vnumber" [capitalize]="true" (blur)="validateSupplierAndGetSiteCodes()"
                         name="none" autocomplete="off" (focus)="helpModalListener(vari[0].SUPPLIER, 'Supplier', '245433ef5a8d2890653bd4c3106ada7c2be84e9636e8619a46fa43a99ceff351:3')" >
                         <datalist id="supplierMRUList">
                             <option *ngFor="let supplierMRUData of supplierMRUValues" [value]="supplierMRUData"></option>
@@ -137,7 +137,7 @@
                         <label class="pull-right" attr.title="{{vari[0].PO_NUMBER}}">{{vari[0].PO_NUMBER}}</label>
                     </div>
                     <div class="col-md-5">
-                        <input type="text" maxlength="20" class="form-control" [(ngModel)]="domain.queryData.poNumber" capitalize="true" name="none" autocomplete="off"
+                        <input type="text" maxlength="20" class="form-control" [(ngModel)]="domain.queryData.poNumber" [capitalize]="true" name="none" autocomplete="off"
                         (focus)="helpModalListener(vari[0].PO_NUMBER, 'PO_Number', '245433ef5a8d2890653bd4c3106ada7c2be84e9636e8619a46fa43a99ceff351:11')" >
                     </div>
                 </div>

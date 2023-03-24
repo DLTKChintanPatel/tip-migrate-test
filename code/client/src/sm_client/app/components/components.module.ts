@@ -136,6 +136,9 @@ import { DmHeaderPageModule } from "./codeMaintenance/dmHeaderPage/dmHeaderPage.
 import { ProgramToNcrApprovalRelationModule } from "./nonconformance/ncAdministration/ncGeneral/programToNcrApprovalRelation/programToNcrApprovalRelation.module";
 import { ProjectToNcrApprovalRelationModule } from "./nonconformance/ncAdministration/ncGeneral/projectToNcrApprovalRelation/projectToNcrApprovalRelation.module";
 import { IpMainModule } from "./ipInspectAdministration/ipMain/ipMain.module";
+import { ViewDpmResultsModule } from "./serializedTestInspection/snProcess/viewDpmResults/viewDpmResults.module";
+import { LoggedInUsersModule } from "./accessControl/acAdministration/acGeneral/loggedInUsers/loggedInUsers.module";
+import { TraceableElementTransactionsModule } from "./serializedTestInspection/snGeneral/traceableElementTransactions/traceableElementTransactions.module";
 import { RiFaiModule } from "./riAdministration/riFai/riFai.module";
 
 @NgModule({
@@ -230,6 +233,7 @@ import { RiFaiModule } from "./riAdministration/riFai/riFai.module";
     RiDefaultCriteriaModule,
     IpTypeParamsModule,
     OperationToCommonRelationModule,
+    LoggedInUsersModule,
     MotdModule,
     WorkOrderTravellerModule,
     // SampleMethodToSampleSizeModule,
@@ -281,6 +285,8 @@ import { RiFaiModule } from "./riAdministration/riFai/riFai.module";
     ProgramToNcrApprovalRelationModule,
     ProjectToNcrApprovalRelationModule,
     IpMainModule,
+    ViewDpmResultsModule,
+    TraceableElementTransactionsModule,
     RiFaiModule,
   ],
   entryComponents: []

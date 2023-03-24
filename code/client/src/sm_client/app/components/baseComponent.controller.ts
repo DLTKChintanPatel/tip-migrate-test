@@ -73,6 +73,8 @@ class BaseComponentController {
     private eventQueueServiceSubscriptions: Subscription[];
     supplierRestrictionObj: SupplierRestrictionObj;
     lookUpMap: any;
+    workOrderStatusList: any;
+    workOrderStatusListWithEmptyString: any;
 
     constructor(public name: string, public dataService: DataService, public uiRouter: UIRouter, 
         domain: DomainInterface|null, public tipSharedService: TipSharedService) {
@@ -1781,6 +1783,50 @@ class BaseComponentController {
             argValue = finalData;
         }
         return argValue;
+    }
+
+    initializeWorkOrderStatuseLists() {
+        this.workOrderStatusList = [
+            {
+                "key":     "REL",
+                "display": this.vari[0].RELEASED
+            },
+            {
+                "key":     "WIP",
+                "display": this.vari[0].STARTED
+            },
+            {
+                "key":     "CLS",
+                "display": this.vari[0].CANCELLED
+            },
+            {
+                "key":     "CMP",
+                "display": this.vari[0].COMPLETE
+            }
+        ];
+
+        this.workOrderStatusListWithEmptyString = [
+            {
+                "key":     "",
+                "display": ""
+            },
+            {
+                "key":     "REL",
+                "display": this.vari[0].RELEASED
+            },
+            {
+                "key":     "WIP",
+                "display": this.vari[0].STARTED
+            },
+            {
+                "key":     "CLS",
+                "display": this.vari[0].CANCELLED
+            },
+            {
+                "key":     "CMP",
+                "display": this.vari[0].COMPLETE
+            }
+        ];
     }
 
 }

@@ -1,17 +1,7 @@
 import $log from 'hlog';
-import { getToolBarConfig, initGridStateStoring } from '../../../grid/grid.controller';
-import { openPartNumberFindForm } from '../../../common/partNumberFindForm/partNumberFindForm.controller';
-import { openWorkOrderFindForm } from '../../../common/workOrderFindForm/workOrderFindForm.controller';
-import { openOperationFindForm } from '../../../common/operationFindForm/operationFindForm.controller';
-import { openFactoryFindForm } from '../../../common/factoryFindForm/factoryFindForm.controller';
-import { openLoginIdFindForm } from '../../../common/loginIdFindForm/loginIdFindForm.controller';
-import { openZoomMemoForm } from '../../../common/zoomMemoForm/zoomMemoForm.controller';
-import { openStandardTextFindForm } from '../../../common/standardTextFindForm/standardTextFindForm.controller';
 import { RiFaiCommonController } from '../riFaiCommon.controller';
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { RiFaiInspectService } from './riFaiInspect.service';
-import angular from 'angular';
-import DevExpress from 'devextreme';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { RiFaiDomain } from '../riFai.domain';
 import { RiFaiService } from '../riFai.service';
@@ -22,9 +12,6 @@ import { dateToFrmtDate, dateToFrmtDateYyyyMmDd, frmtDateToDate } from 'src/sm_c
 import { RiFaiSaveUpdateDTO } from 'src/sm_client/app/common/dataservice/dto/riFaiSaveUpdateDTO.model';
 import lodash from 'lodash';
 import { CleanUpEvents, StateTransitionInfo } from '../../../baseComponent.controller';
-import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
-import { StandardTextFindFormComponent, StandardTextFindFormOkClickEvent } from '../../../common/findFormAngular/standardTextFindForm/standardTextFindForm.component';
-import { PartNumberFindFormComponent, PartNumberFindFormEvent } from '../../../common/findFormAngular/partNumberFindForm/partNumberFindForm.component';
 import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent } from 'src/sm_client/app/utils/dxUtils/dxHtmlUtils';
 import { DxHtmlEditorComponent } from 'devextreme-angular';
 import { GridHelper } from '../../../tipBasicComponents/grid/gridHelper.util';
@@ -481,6 +468,10 @@ export class RiFaiInspect extends RiFaiCommonController implements OnInit, OnDes
                 }
             }
             break;
+            case "unloadHandler":
+            case "tip:logout":
+                super.cleanup(eventType);
+                break;
         }
         return true;
     }

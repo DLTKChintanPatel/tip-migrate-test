@@ -59,13 +59,7 @@ export class RiFai extends RiFaiCommonController implements OnInit, OnDestroy {
         
         this.partNumberMRUValues = this.dataService.getMRUList("partNumberMRU");
         this.supplierMRUValues = this.dataService.getMRUList("supplierMRU");
-        
-        this.tipSharedService.rootScope.$on('UPDATE_LANG', () => { //! it's calling in baseComponent.Do I need it here?
-            this.vari = this.dataService.returnLanguage();
-        });
-
         this.domain.allAttachmentBarComponents = [];
-
         this.activate();
         this.domain.onBusinessUnitUpdated(this.userData);
     }
@@ -190,14 +184,11 @@ export class RiFai extends RiFaiCommonController implements OnInit, OnDestroy {
         // confirm delete
         this.faiWarningMessage = this.vari[0].DELETE_RECORD_CONFIRM;
         this.showYesNoWarningMessage(this.faiWarningMessage, this.deleteRecord.bind(this));
-
-        //?? should maybe just call delete from here.
     }
 
     deleteRecord(): void {
         $log.info( "deleteRecord" );
         TipAttachmentBarComponent.cancelAttachmentBars(this.domain.allAttachmentBarComponents).then(() => {
-            var self = this;
             this.domain.selectedRow.dateCompleted = dateToFrmtDate( this.domain.selectedRow.dateCompleted );
             this.domain.selectedRow.dateModified = dateToFrmtDate( this.domain.selectedRow.dateModified );
             this.domain.selectedRow.firstDate = dateToFrmtDate( this.domain.selectedRow.firstDate );
