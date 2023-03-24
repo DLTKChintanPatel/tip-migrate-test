@@ -2550,6 +2550,7 @@ import { VendorSurveyRequestDTO } from './dto/vendorSurveyRequestDTO.model';
 import { VendorSurveyResponseDTO } from './dto/vendorSurveyResponseDTO.model';
 import { VendorSurveyCreateOrUpdateRequestDTO } from './dto/vendorSurveyCreateOrUpdateRequestDTO.model';
 import { VendorSurveyCreateOrUpdateResponseDTO } from './dto/vendorSurveyCreateOrUpdateResponseDTO.model';
+import { SupplierRatingDTO } from './dto/supplierRatingDTO.model';
 
 
 const HTTP = new WeakMap();
@@ -11023,6 +11024,10 @@ export class AngularDataService {
 
     saveSurveyRecord(params: VendorSurveyCreateOrUpdateRequestDTO) {
         return this.doPut<VendorSurveyCreateOrUpdateResponseDTO>('sm/saveSurveyRecord', params);
+    }
+
+    getCurrentRating(request: BaseSupplierRequestDTO) {
+        return this.doPut<SupplierRatingDTO>('SupplierPerformance/getCurrentRatings', request);
     }
 
 }

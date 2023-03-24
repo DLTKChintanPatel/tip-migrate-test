@@ -10,6 +10,7 @@ import { GridModule } from "../tipBasicComponents/grid/grid.module";
 import { TipDownloadFileModule } from "../tipBasicComponents/tip-download-file/tip-download-file.module";
 import { TipAuditTrailModule } from "../tipProcessComponents/tip-audit-trail/tip-audit-trail.module";
 import { SmAddressModule } from "./smAddress/smAddress.module";
+import { SmCurrentRatingModule } from "./smCurrentRating/smCurrentRating.module";
 import { SmGeneralModule } from "./smGeneral/smGeneral.module";
 import { SmReportSetupModule } from "./smReportSetup/smReportSetup.module";
 import { SmStatusUpdateModule } from "./smStatusUpdate/smStatusUpdate.module";
@@ -35,6 +36,7 @@ import { SupplierQueryModule } from "./supplierQuery/supplierQuery.module";
         SmAddressModule,
         SmReportSetupModule,
         SmSurveyResultsModule,
+        SmCurrentRatingModule,
         UIRouterModule.forChild({
             states: [
               supplierMasterState
