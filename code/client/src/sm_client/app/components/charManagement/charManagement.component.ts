@@ -15,10 +15,11 @@ import { SupplierFindFormComponent } from '../common/findFormAngular/supplierFin
 import DataService from '../../common/dataservice/dataService';
 import { GenericCodeMaintenanceHeaderButtonRowComponent } from '../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceHeaderButtonRow/genericCodeMaintenanceHeaderButtonRow.component';
 import { MESSAGE_DIALOG_BOX } from '../common/enums-angular';
-import MessageDialogBoxService from '../messageDialogBox/messageDialogBox.service';
+
 import { CharManagementCommonController } from './charManagementCommon.controller';
 import * as Tesseract from 'tesseract.js'
 import { isNullOrEmptyString } from '../../utils/objectUtils';
+import { MessageDialogBoxAngularService } from '../messageDialogBoxAngular/messageDialogBoxAngular.service';
 
 @Component({
 	selector: 'char-management',
@@ -30,7 +31,7 @@ export class CharManagement extends CharManagementCommonController implements On
     dataService: DataService;
     vari: any[];
     domain: CharManagementDomain;
-    messageDialogBoxService: MessageDialogBoxService;
+    messageDialogBoxService: MessageDialogBoxAngularService;
     uiRouter: UIRouter;
 	@ViewChild(GenericCodeMaintenanceHeaderButtonRowComponent) headerButtonRowComponent: GenericCodeMaintenanceHeaderButtonRowComponent;
     fromModule: string;
@@ -66,11 +67,11 @@ export class CharManagement extends CharManagementCommonController implements On
 
     constructor(charManagementService: CharManagementService,
         charManagementDomain: CharManagementDomain, tipSharedService: TipSharedService) {
-        super("charManagement", tipSharedService.dataService, tipSharedService.uiRouter, charManagementDomain, tipSharedService);
+        super("charManagement", charManagementService, tipSharedService.uiRouter, charManagementDomain, tipSharedService);
 
         this.domain = charManagementDomain;
         this.dataService = tipSharedService.dataService;
-        this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
+        this.messageDialogBoxService = tipSharedService.messageDialogBoxAngularService;
         this.userData = this.dataService.getUser().getUserData();
         this.charManagementService = charManagementService;
         this.vari = this.dataService.returnLanguage();
@@ -79,6 +80,9 @@ export class CharManagement extends CharManagementCommonController implements On
 
     ngOnInit(): void {
         super.onInit();
+        this.subscribeToEventQueueService(this.domain,'CREATE_RECORD', () => {
+            this.create();
+        });
         this.domain.onBusinessUnitUpdated(this.userData);
         this.domain.loadCounter = 0;
         this.activate();
@@ -114,7 +118,7 @@ export class CharManagement extends CharManagementCommonController implements On
 
     getIpAndCreateTesseractWorker()  {
         if (!this.usedIp) {
-            this.charManagementService.getServerIpAddress().subscribe(data => {
+            this.getServerIpAddress().then(data => {
                 this.usedIp = true;
                 if (data) {
                     this.createTesseractWorker(data);
@@ -131,24 +135,25 @@ export class CharManagement extends CharManagementCommonController implements On
             this.getIpAndCreateTesseractWorker();
             return;
         }
-        this.domain.tesseractWorker = Tesseract.createWorker({
+        Tesseract.createWorker({
             "workerPath": url + '/TipQAWeb/views/scripts/worker.min.js',
             "corePath":   url + '/TipQAWeb/views/scripts/tesseract-core.wasm.js',
             "langPath":   url + '/TipQAWeb/views/scripts',
             "gzip":       false,
             "logger":     m => console.log(m)
+        }).then(worker => {
+            this.domain.tesseractWorker = worker;
+            (async () => {
+                this.showLoadPanel();
+                try {
+                    await this.domain.tesseractWorker.load();
+                    await this.domain.tesseractWorker.loadLanguage('gdt_model_17');
+                    await this.domain.tesseractWorker.initialize('gdt_model_17');
+                }  catch (err) {
+                    this.getIpAndCreateTesseractWorker();
+                }
+                this.hideLoadPanel();
+            })();
         });
-
-        (async () => {
-            this.showLoadPanel();
-            try {
-                await this.domain.tesseractWorker.load();
-                await this.domain.tesseractWorker.loadLanguage('gdt_model_17');
-                await this.domain.tesseractWorker.initialize('gdt_model_17');
-            }  catch (err) {
-                this.getIpAndCreateTesseractWorker();
-            }
-            this.hideLoadPanel();
-        })();
     }
 }

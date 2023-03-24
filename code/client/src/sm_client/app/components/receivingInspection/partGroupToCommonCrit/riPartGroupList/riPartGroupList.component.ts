@@ -1,27 +1,18 @@
 // LINT_TAG CD7194E0B4A1C67BB1EA8A7BAB96EAB385DCBBAD16B1F3DA0465A8495B4CA07B
 'use strict';
 import $log from 'hlog';
-import GridController from '../../../grid/grid.controller';
-import { gridGetSelectedRowKeys, getGridInstance, gridDoubleClick } from '../../../grid/grid.controller';
-import {AfterViewInit, Component, Inject, OnDestroy, OnInit, ViewChild} from "@angular/core";
+import {AfterViewInit, Component, OnDestroy, OnInit, ViewChild} from "@angular/core";
 import BaseComponentController from "../../../baseComponent.controller";
-import {
-    CodeMaintenanceGridInfo,
-    DomainEventTypes
-} from "../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.types";
 import DataService from "../../../../common/dataservice/dataService";
-import MessageDialogBoxService from "../../../messageDialogBox/messageDialogBox.service";
-import {UIRouter} from "@uirouter/angular";
 import {TipSharedService} from "../../../../sharedTools/tipSharedService.service";
 import {RiPartGroupListService} from "./riPartGroupList.service";
 import {GRiPartGroupList} from "../../../../common/dataservice/dto/GRiPartGroup.model";
 import {GRID_CONTAINERS_GENERIC_NAMES} from "../../../common/enums-angular";
-import {GridComponent} from "../../../tipBasicComponents/grid/grid.component";
+import {GridComponent, gridDoubleClick} from "../../../tipBasicComponents/grid/grid.component";
 import {GridHelper} from "../../../tipBasicComponents/grid/gridHelper.util";
 import {TipGridConfig} from "../../../tipBasicComponents/grid/grid.types";
 import {TipGridDataSource} from "../../../tipBasicComponents/grid/gridDataSource.util";
 import {PartGroupToCommonRelationDomain} from "../riPartGroupToCommonRelation.domain";
-import lodash from "lodash";
 
 
 @Component({

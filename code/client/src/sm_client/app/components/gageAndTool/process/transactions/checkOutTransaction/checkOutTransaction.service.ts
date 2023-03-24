@@ -36,6 +36,7 @@ import { SaveGtTransactionOutRequestDTO } from "src/sm_client/app/common/dataser
 import { ValidatePasswordRequestDTO } from "src/sm_client/app/common/dataservice/dto/validatePasswordRequestDTO.model";
 import { ValidatePasswordResponseDTO } from "src/sm_client/app/common/dataservice/dto/validatePasswordResponseDTO.model";
 import { TipGridColumn } from "src/sm_client/app/components/tipBasicComponents/grid/grid.types";
+import { FindPartNumberRequestDTO } from "../../../../../common/dataservice/dto/findPartNumberRequestDTO.model";
 
 @Injectable({
     providedIn: 'root',
@@ -107,6 +108,10 @@ export class CheckOutTransactionService {
     validateAssetNumberWithStatus(request: FindFormAssetNumberRequestDTO): Observable<FindFormAssetNumberResponseDTO> {
         return this.angularDataService.validateAssetNumberWithStatus(request)
             .pipe(map(response => response.body));
+    }
+
+    getPartNumberList(params: FindPartNumberRequestDTO) {
+        return this.angularDataService.getPartNumberList(params);
     }
 
     getPreventDefaultColumns(lang: Map<string, string>): Array<TipGridColumn> {

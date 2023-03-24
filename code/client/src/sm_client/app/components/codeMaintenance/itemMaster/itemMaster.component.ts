@@ -40,7 +40,6 @@ import {
     GPlanningApprovalTypeListRequestDTO
 } from "../../../common/dataservice/dto/gPlanningApprovalTypeListRequestDTO.model";
 import {SnLowerLevelByPnDTO} from "../../../common/dataservice/dto/snLowerLevelByPnDTO.model";
-import {GItemMaster} from "../../../common/dataservice/domain/gItemMaster.model";
 import {GetItemMasterQueryResponseObject} from "../../../common/dataservice/dto/getItemMasterQueryResponseObject.model";
 import {TipInfoDrilldownComponent} from "../../common/tipInfoDrilldown/tipInfoDrilldown.component";
 import {LazyLoadedChildHelper} from "../../../sharedTools/LazyLoadedChildHelper";
