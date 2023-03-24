@@ -75,4 +75,5 @@ export interface WorkOrderQueryRequestDTO extends BaseDTO {
     commonStock?: string;
     projAbbrev?: string;
     currentSNAssignment?: string;
+    selectedWorkOrderStepsSnList?: number[];
 }

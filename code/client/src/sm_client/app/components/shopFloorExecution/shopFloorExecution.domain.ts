@@ -351,6 +351,7 @@ export class ShopFloorExecutionDomain extends EventQueueService<DmDomainEvents,a
     woInfo: ShopFloorWorkOrderItem;
     clockState: SfeClock;
     sfeIncompleteOpGridData: any[];
+    operationAttachSettings: TipAttachmentSettings;
     timeLapseWarningResolveFunc: () => void;
     groupManagementCompleteBatchDeferred: (groupManagementCompletionStatus: GroupManagementCompletionStatus) => void;
     timeLapsePromptCheckDeferred: (currentSetWorkingQuantityParams?: SetWorkingQuantityParam) => void;

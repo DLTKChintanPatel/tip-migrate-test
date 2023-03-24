@@ -248,7 +248,6 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
     witnessCommentsTextElement: TipQaUiElement;
     witnessHistCommentsTextElement: TipQaUiElement;
     lowerLevelCommentsTextElement: TipQaUiElement;
-    operationAttachSettings: TipAttachmentSettings;
     lowerLevelAttachSettings: TipAttachmentSettings;
     workOrderAttachSettings: TipAttachmentSettings;
     skillLevelResultsAttachSettings: TipAttachmentSettings;
@@ -1145,6 +1144,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
                 const goingToState = transitionInfo.goingToState;
                 const goingToStateParams = transitionInfo.goingToStateParams;
                 if (!goingToState.startsWith('app.shopfloorexecution')) {
+                    this.domain.isFromDashboard = false;
                     this.domain.clockMode = null;
                     this.domain.reloadExistingGridData = false;
                     if (!this.domain.sfeClockWarningShownOnStateChange
@@ -1255,7 +1255,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
             "attachmentGrp":       0,
             "viewingDoc":          false
         };
-        this.operationAttachSettings = {
+        this.domain.operationAttachSettings = {
             "isViewOnly":          false,
             "moduleType":          "G",
             "canInsertAttachment": false,
@@ -1293,7 +1293,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
         this.setupAttachBars(this.witnessCommentAttachSettings);
         this.setupAttachBars(this.witnessHistCommentAttachSettings);
         this.setupAttachBars(this.workOrderAttachSettings);
-        this.setupAttachBars(this.operationAttachSettings);
+        this.setupAttachBars(this.domain.operationAttachSettings);
         this.setupAttachBars(this.lowerLevelAttachSettings);
         this.initViewOverrideAttach();
     }
@@ -1442,7 +1442,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
             } else if (data.ldata) {
                 let userPref = JSON.parse(data.ldata);
                 if (userPref && typeof userPref === 'object') {
-                    if (userPref.QEChoice) {
+                    if (userPref.QEChoice && userPref.QEChoice != "NO_COND") {
                         this.domain.QEChoice = userPref.QEChoice;
                     }
                     if (userPref.queryType) {
@@ -2046,11 +2046,12 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
         }, 1);
         this.showActiveCustomElementValue = true;
         this.setFocusToBarcodeInput("barCodeInputShopDataModal");
+        this.getOperationNotesData();
         this.loadPartNumberRecord(groupManagementInfo);
         this.customCalcNeedToBeSaved = false;
         this.domain.currentSelectedBatchIndex = 0;
         //Load custom data capture elements
-        let promise1: Promise<void> = this.loadCustomElements(groupManagementInfo, this.domain.customElementsAssociatedToTheGroupOp);
+        let promise1: Promise<void> = this.loadCustomElementsAndUiLayout(groupManagementInfo, true);
         let promise2: Promise<number|void> = this.loadSnTransHist(groupManagementInfo);
         let promise3: Promise<void> = this.getWorkOrderSerialNumbers(groupManagementInfo);
         Promise.all([ promise1, promise2, promise3 ]).then(data => {
@@ -2065,7 +2066,6 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
                 this.updateShopDataViewOnlyFlag(false);
             }
             this.getSavedElementsData(null, groupManagementInfo);
-            this.loadSfeUILayout(groupManagementInfo);
             this.loadPieceLevelDataCaptureGrid(groupManagementInfo);
             if (this.domain.workOrderSerializable) {
                 this.domain.timeLapseSerializedBatchSelectGridConfig = this.getTimeLapseSerializedBatchSelectGridConfig();
@@ -2090,7 +2090,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
     updateShopDataViewOnlyFlag(viewOnly: boolean = false): void {
         this.recordIsViewOnly = viewOnly || this.domain.currentOperationInfo.isOperationReadOnly || this.domain.sfeViewOnly || this.domain.readonlyOpSteps
             || this.domain.readonlyGroupOpStep || !this.doesUserHaveSkill();
-        this.operationAttachSettings.isViewOnly = this.recordIsViewOnly;
+        this.domain.operationAttachSettings.isViewOnly = this.recordIsViewOnly;
         this.lowerLevelAttachSettings.isViewOnly = this.recordIsViewOnly;
     }
 
@@ -5490,10 +5490,15 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
         params.printOneReportForEachSerial = this.printOneReportForEachSerial ? this.printOneReportForEachSerial : false;
         params.woRoutingTemplate = this.domain.selectedWorkOrderData.woRoutingTemplate ? this.domain.selectedWorkOrderData.woRoutingTemplate : "";
         params.selectedWorkOrderSteps = this.getSelectedWorkOrderSteps();
+        params.selectedWorkOrderStepsSnList = this.getSelectedWorkOrderStepsSnList();
         params.includeBatchData = this.includeBatchData;
         params.includeInstructions = this.includeInstructions;
         params.includeTimeCharges = this.userData.businessUnitObj.activateTimeCharging == 'T' ? this.includeTimeCharges : false;
         return params;
+    }
+
+    getSelectedWorkOrderStepsSnList(): number[] {
+        return this.domain.travelerReportSelectedSteps.map(step => step.stepSn);
     }
 
     updateLocalStorage(): void {
@@ -7889,7 +7894,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
         let isStepAlreadyReversedFromComplete = this.getIsStepAlreadyReversedFromComplete(this.domain.selectedGroupManagementWoTabListingRow);
         return ((this.enableCustomDataCapture || (this.domain.fromSfeInstruction && this.domain.sfeInstEnableCustomDataCapture))
             && (objectIsEmpty(this.domain.currentSelectedBatch) || this.domain.currentSelectedBatch.status == 'C')
-            || this.domain.batchLockedByOther) || groupManagementAdditionalCond || orderQuantity == 1 || isStepAlreadyReversedFromComplete;
+            || this.domain.batchLockedByOther) || groupManagementAdditionalCond || (!this.domain.isFromPartialComplete && orderQuantity == 1) || isStepAlreadyReversedFromComplete;
     }
 
     assetUsage() {
@@ -8207,33 +8212,22 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
 
     viewExistingGroups(): void {
         hideModal('#groupManagementModal');
-        if (this.domain.selectedGroupOperationListRows && this.domain.selectedGroupOperationListRows.length > 0) {
-            this.domain.showGroupManagementFooter = false;
-            this.readOnlyShopDataOperationNotes = true;
-            showModal('#sfeGroupManagement');
-            setTimeout(function() {
-                angular.element('#gmListing').trigger('click');
-                angular.element('#groupManagementListingTab').addClass('active');
-            });
-            this.populateGroupListing(this.domain.selectedGroupOperationListRows, false, true);
-        } else {
-            let params = {
-                "businessUnit": this.userData.businessUnit
-            };
-            this.dataService.getAllOpenGroupsByBusinessUnit(params).then(data => {
-                if (data.data.message) {
-                    this.messageDialogBoxService.show(this.getVariMessage(data.data.message), MESSAGE_DIALOG_BOX.OK);
-                } else {
-                    this.readOnlyShopDataOperationNotes = true;
-                    showModal('#sfeGroupManagement');
-                    setTimeout(function() {
-                        angular.element('#gmListing').trigger('click');
-                        angular.element('#groupManagementListingTab').addClass('active');
-                    });
-                    this.populateGroupListing(data.data.groupListingRecords, false, false, true);
-                }
-            });
-        }
+        let params: BaseRequestDTO = {
+            "businessUnit": this.userData.businessUnit
+        };
+        this.shopFloorExecutionService.getAllOpenGroupsByBusinessUnit(params).subscribe(data => {
+            if (data.message) {
+                this.domain.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
+            } else {
+                this.readOnlyShopDataOperationNotes = true;
+                showModal('#sfeGroupManagement');
+                setTimeout(() => {
+                    $('#gmListing').trigger('click');
+                    $('#groupManagementListingTab').addClass('active');
+                });
+                this.populateGroupListing(data.groupListingRecords, false, false, true);
+            }
+        });
     }
 
     populateGroupListing(selectedRows: OperationStepBatchDTO[], afterCreateGroup: boolean, filterOutCompleteGroups: boolean = false, 
@@ -10831,7 +10825,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
         let groupManagementInfo = this.domain.shopDataOpenedFromGroupManagement ? this.domain.selectedGroupManagementWoTabListingRow : null;
         let isOperationNotesReadOnly = this.domain.currentOperationInfo.isOperationNotesReadOnly || this.isSfeViewOnlyConsideringGroupManagement(groupManagementInfo)
             || this.domain.readonlyOpSteps || this.domain.readonlyGroupOpStep || !this.doesUserHaveSkill() || this.readOnlyShopDataOperationNotes;
-        this.operationAttachSettings.isViewOnly = isOperationNotesReadOnly;
+        this.domain.operationAttachSettings.isViewOnly = isOperationNotesReadOnly;
         return isOperationNotesReadOnly;
     }
     openWoBomModal(): void {
