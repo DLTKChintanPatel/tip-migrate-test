@@ -14,9 +14,7 @@ import { SpecificCalibrationCopyWizardModalComponent } from "./specificCalibrati
         FormsModule,
         TipAttributeDirectivesModule,
         UIRouterModule.forChild({
-            states: [
-                /* specificCalibrationCopyWizardModalState, */
-            ],
+            states: [],
         }),
         AssetNumberFindFormModule,
     ],
