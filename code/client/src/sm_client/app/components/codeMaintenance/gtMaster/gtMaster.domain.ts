@@ -91,6 +91,10 @@ export interface ExtendedGtMaster extends Omit<GtMasterResponseDTO, modifiedProp
     assetStatusList?: GtStatus[];
     gtStatusCodeUpdated?: boolean;
     gtDescriptionList?: string[];
+    toolLimitationMtsnLoaded?: number;
+    toolLimitationComments?: string;
+    isToolLimitationCommentUpdated?: boolean;
+    isToolLimitationAttachmentUpdated?: boolean;
 }
 
 @Injectable({
