@@ -151,7 +151,7 @@ export class SnParams extends SnParamsCommonController implements OnInit, OnDest
     }
 
     isLanguageEdited() {
-        return this.domain.localizationService.edited;
+        return this.domain.localizationService?.edited;
     }
 
     prevRecord () {

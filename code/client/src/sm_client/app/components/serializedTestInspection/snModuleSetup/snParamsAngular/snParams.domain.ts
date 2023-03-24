@@ -33,7 +33,7 @@ export class SnParamsDomain extends EventQueueService<SnParamsDomainEventTypes, 
     allAttachmentBarSettings: TipAttachmentBarComponent[];
     dataChanged: boolean;
     recordNotEditing: boolean;
-    selectedListRow: ExtendedSnSetupDTO;
+    selectedListRow: ExtendedSnSetupDTO = {};
     currentSnParamsRecordIndex: number;
     originalRecord: ExtendedSnSetupDTO;
     snParamsGridData: ExtendedSnSetupDTO[];
