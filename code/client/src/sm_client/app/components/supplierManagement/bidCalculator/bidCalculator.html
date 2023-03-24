@@ -1,4 +1,5 @@
 <!-- --ignore-html-conversion -->
+
 <div class="page-bar">
     <ul class="page-breadcrumb">
         <li>
@@ -31,7 +32,6 @@
             <div class="col-sm-3">
                 <input type="text" class="form-control input-sm" id="partnumber" placeholder="" list="partNumberMRUList" [(ngModel)]="partNumber" [disabled]="isBidCalcViewOnly" (blur)="findPart()" capitalize="true" name="partnumber" autocomplete="off" (focus)="helpModalListener(vari[0].PART_NUMBER, 'Part_Number', '6640825d85f04d5520e617114cd445aea284a18db0ef4ccab2b6b32b21eb3b96:0')">
                 <datalist id="partNumberMRUList">
-                    <!-- <option ng-repeat="partNumberMRUData in partNumberMRUValues" value="{{partNumberMRUData}}"></option> -->
                     <option *ngFor="let partNumberMRUData of partNumberMRUValues" [value]="partNumberMRUData"></option>
                 </datalist>
                 <span class="form-control-feedback" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);"
@@ -54,15 +54,6 @@
 <div class="white-bk">
     <div class="row">
         <div class="col-sm-12">
-<!-- 
-    unavailable properties
-    deletestate= "vm.onGridConfigDeleteClick"
-    [gridcanedit]="gridcanedit"
-    pagescope= "vm"
-    savestate= "vm.saveGridConfigOkClick"
-    securitygroups= "vm.securityGroups"
-    selectedgridlayoutconfig="vm.selectedGridLayoutConfig[vm.gridContainer]"
- -->
             <tip-grid-angular
                 [gridConfig]="gridConfig"
                 [gridContainer]="gridContainer"
@@ -114,4 +105,4 @@
 </ng-template>
 
 <tip-part-number-find-form [lang]="vari[0]" *ngIf="partNumberFindFormComponent.componentLoaded" (onOkClicked)="partNumberFindFormGridClickOK($event)"></tip-part-number-find-form>
-<tip-supplier-find-form [lang]="vari[0]" *ngIf="supplierFindForm.componentLoaded" (onOkClicked)="supplierFindFormGridClickOK($event)"></tip-supplier-find-form>
+<tip-supplier-find-form [lang]="vari[0]" *ngIf="supplierFindFormComponent.componentLoaded" (onOkClicked)="supplierFindFormGridClickOK($event)"></tip-supplier-find-form>

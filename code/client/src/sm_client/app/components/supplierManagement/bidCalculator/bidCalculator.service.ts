@@ -1,12 +1,12 @@
 'use strict';
 import { Injectable } from '@angular/core';
-import angular from 'angular';
+import lodash from 'lodash';
 import { map } from 'rxjs/operators';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { BidCalculatorRating } from 'src/sm_client/app/common/dataservice/domain/bidCalculatorRating.model';
 import { BidCalculatorRequestDTO } from 'src/sm_client/app/common/dataservice/dto/bidCalculatorRequestDTO.model';
-import { BidCalculatorResponseDTO } from 'src/sm_client/app/common/dataservice/dto/bidCalculatorResponseDTO.model';
 import { GItemMasterPartInfoRequestDTO } from 'src/sm_client/app/common/dataservice/dto/gItemMasterPartInfoRequestDTO.model';
+import { firstValueFrom } from 'src/sm_client/app/utils/observableUtils';
 import { TipGridColumn } from '../../tipBasicComponents/grid/grid.types';
 
 @Injectable({
@@ -20,27 +20,16 @@ export class BidCalculatorService {
     }
 
     getSupplierData(params: BidCalculatorRequestDTO) {
-        //Sending List of supplierId s and a partNumber
-        //Expecting a list of suppliers with
-        // supplierId
-        // supplierName
-        // siteCodes
-        // certified
-        // ratingType
-        // rating
-        // certified discount value
-
-        return this.angularDataService.getSupplierData(params)
-            .pipe(map(result => result.body))
-            .toPromise()
+        return firstValueFrom(this.angularDataService.getSupplierData(params)
+            .pipe(map(result => result.body)))
             .then(data => {
-                angular.forEach(data.siteRating, function (value: BidCalculatorRating, key: number) {
+                lodash.forEach(data.siteRating, (value: BidCalculatorRating)=>{
                     if (value.rating) {
                         value['costFactor'] = Math.round(10000 / value.rating) / 100;
                     } else {
                         value['costFactor'] = 0;
                     }
-                    angular.forEach(params['supplierList'], function (val, k) {
+                    lodash.forEach(params['supplierList'], (val)=>{
                         if (value['supplierId'] == val.supplierId) {
                             value.siteCode = val.siteCode;
                         }
@@ -63,7 +52,7 @@ export class BidCalculatorService {
             "businessUnit":       userData.businessUnit,
             "masterBusinessUnit": userData.masterBusinessUnit
         };
-        return this.angularDataService.getPartInfo(params).pipe(map(result => result.body));
+        return firstValueFrom(this.angularDataService.getPartInfo(params).pipe(map(result => result.body)));
     }
 
     getGridColumns(lang: Map<string, string>) {

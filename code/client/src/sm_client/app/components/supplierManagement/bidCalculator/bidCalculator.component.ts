@@ -1,19 +1,20 @@
 'use strict';
-import { UIRouter } from "@uirouter/core";
+
 import $log from 'hlog';
+import lodash from "lodash";
+import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
+import { UIRouter } from "@uirouter/core";
 import BaseComponentController from "../../baseComponent.controller";
-import { getToolBarConfig, initGridStateStoring } from '../../grid/grid.controller';
 import { BidCalculatorDomain } from "./bidCalculator.domain";
 import { BidCalculatorService } from "./bidCalculator.service";
-import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
-import angular from "angular";
 import { GridComponent } from "../../tipBasicComponents/grid/grid.component";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import { TipGridConfig } from "../../tipBasicComponents/grid/grid.types";
-import { SupplierFindFormComponent } from "../../common/findFormAngular/supplierFindForm/supplierFindForm.component";
 import { GridHelper } from "../../tipBasicComponents/grid/gridHelper.util";
 import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
-import { PartNumberFindFormComponent } from "../../common/findFormAngular/partNumberFindForm/partNumberFindForm.component";
+import { PartNumberFindFormComponent, PartNumberFindFormEvent } from "../../common/findFormAngular/partNumberFindForm/partNumberFindForm.component";
+import { SupplierFindFormComponent, SupplierFindFormEvent } from "../../common/findFormAngular/supplierFindForm/supplierFindForm.component";
+
 
 @Component({
     selector: 'bid-calculator',
@@ -25,7 +26,7 @@ export class BidCalculatorComponent extends BaseComponentController implements O
     commodityCode: string;
     domain: BidCalculatorDomain;
     gridcanedit: boolean;
-    gridConfig: TipGridConfig<any>; // TODO:  change type
+    gridConfig: TipGridConfig<any>;
     gridContainer: string;
     gridContainerGenericName: string;
     gridHelper: GridHelper;
@@ -33,25 +34,25 @@ export class BidCalculatorComponent extends BaseComponentController implements O
     isSiteCodeFindFormActivate: boolean;
     partNumber: string;
     partNumberDescription: string;
-    
-    partNumberMRUValues: any;
+    partNumberMRUValues: string[];
     query: string;
-    siteCodeList: any[]; // TODO: change data type
-    supplierBidsAndData: any[]; // TODO: change data type
-    supplierBidsGenericName: any; // TODO: change data type
-    supplierFindForm = new LazyLoadedChildHelper<SupplierFindFormComponent>();
-    supplierList: any[]; // TODO: change data type
+    siteCodeList: any[];
+    supplierBidsAndData: any[];
+    supplierBidsGenericName: string;
+    supplierList: any[];
     uiRouter: UIRouter;
 
     @ViewChild(GridComponent) dataGrid: GridComponent;
+
     partNumberFindFormComponent = new LazyLoadedChildHelper<PartNumberFindFormComponent>();
     @ViewChild(PartNumberFindFormComponent) set partNumberFindFormInit(element: PartNumberFindFormComponent) {
         this.partNumberFindFormComponent.componentSetter(element);
     }
+
+    supplierFindFormComponent = new LazyLoadedChildHelper<SupplierFindFormComponent>();
     @ViewChild(SupplierFindFormComponent) set supplierFindFormInit(element: SupplierFindFormComponent) {
-        this.supplierFindForm.componentSetter(element);
+        this.supplierFindFormComponent.componentSetter(element);
     }
-    @ViewChild(SupplierFindFormComponent) supplierFindFormComponent: SupplierFindFormComponent;
 
     constructor(
         bidCalculatorService: BidCalculatorService,
@@ -61,29 +62,8 @@ export class BidCalculatorComponent extends BaseComponentController implements O
         super('bidCalculator', tipSharedService.dataService, tipSharedService.uiRouter, bidCalculatorDomain, tipSharedService);
 
         this.domain = bidCalculatorDomain;
-        this.dataService = tipSharedService.dataService;
         this.bidCalculatorService = bidCalculatorService;
-        this.activate();
-        this.userData = this.dataService.getUser().getUserData();
         this.uiRouter = tipSharedService.uiRouter;
-
-        this.vari = this.dataService.returnLanguage();
-        if (!this.vari) this.initLanguage();
-
-        this.siteCodeList = [];
-        this.isBidCalcViewOnly = false;
-        this.partNumber = "";
-        this.partNumberDescription = "";
-        this.commodityCode = "";
-        this.supplierList = [];
-        this.supplierBidsAndData = [];
-        this.gridContainer = 'gridContainer';
-        this.gridContainerGenericName = 'gridListGeneric';
-        this.supplierBidsGenericName = this.enums.SUPPLIER_BID_CALCULATOR_GENERIC_NAME;
-        this.isSiteCodeFindFormActivate = false;
-        this.gridcanedit = true;
-        this.query = '';
-        this.partNumberMRUValues = this.dataService.getMRUList("partNumberMRU");
     }
     ngAfterViewInit(): void {
         this.gridHelper = new GridHelper(this.dataService, this.gridContainer, this.gridContainerGenericName, this.dataGrid.getGridInstance());
@@ -92,9 +72,13 @@ export class BidCalculatorComponent extends BaseComponentController implements O
     ngOnInit(): void {
         super.onInit();
 
+        this.activate();
+        this.initializeVariables();
         this.applyMenuItemAccess();
-        if (this.vari) this.gridConfig = this.listGridConfig();
-        else {
+        
+        if (this.vari){
+            this.gridConfig = this.listGridConfig();
+        } else {
             this.subscribeToEventQueueService(this.domain, 'LANGUAGE_READY', ()=>{
                 this.vari = this.dataService.returnLanguage();
                 this.gridConfig = this.listGridConfig();
@@ -113,38 +97,91 @@ export class BidCalculatorComponent extends BaseComponentController implements O
         super.activate();
     }
 
+    initializeVariables(){
+        this.userData = this.bidCalculatorService.angularDataService.getUser().getUserData();
+        this.vari = this.dataService.returnLanguage();
+        if (!this.vari){
+            this.initLanguage();
+        }
+
+        this.siteCodeList = [];
+        this.isBidCalcViewOnly = false;
+        this.partNumber = "";
+        this.partNumberDescription = "";
+        this.commodityCode = "";
+        this.supplierList = [];
+        this.supplierBidsAndData = [];
+        this.gridContainer = 'gridContainer';
+        this.gridContainerGenericName = 'gridListGeneric';
+        this.supplierBidsGenericName = this.enums.SUPPLIER_BID_CALCULATOR_GENERIC_NAME;
+        this.isSiteCodeFindFormActivate = false;
+        this.gridcanedit = true;
+        this.query = '';
+        this.partNumberMRUValues = this.bidCalculatorService.angularDataService.getMRUList("partNumberMRU");
+    }
+
+    applyMenuItemAccess() {
+        /**
+         ** Based on menu item access set following flag
+         ** For accessType == "E" default permissions will apply
+         */
+        if (this.userData.restrictSupplier || this.userData.menuAccessMap.SRfrmSRBidCalc3.accessType == "V") {
+            this.setScreenViewOnly();
+        }
+    }
+
+    setScreenViewOnly() {
+        this.isBidCalcViewOnly = true;
+        this.gridcanedit = false;
+    }
+
+    clearGrid() {
+        this.supplierBidsAndData = [];
+    }
+
+    getParamBase() {
+        return {
+            "loginId": this.userData.loginId,
+            "businessUnit": this.userData.businessUnit,
+            "partNumber": this.partNumber,
+            "masterBusinessUnit": this.userData.masterBusinessUnit
+        };
+    }
+
     listGridConfig() {
         let gridConfig = GridComponent.getGridDefaultConfig(this.gridContainer);
         let gridColumns = this.bidCalculatorService.getGridColumns(this.vari[0]);
 
-        if (this.userData.businessUnitObj.activateSupplierBySiteCode == 'F') gridColumns = gridColumns.filter(obj => obj['dataField'] != 'siteCode');
+        if (this.userData.businessUnitObj.activateSupplierBySiteCode == 'F'){
+            gridColumns = gridColumns.filter(obj => obj['dataField'] != 'siteCode');
+        }
 
-        gridConfig['columns'] = gridColumns;
-        gridConfig['columnAutoWidth'] = true;
-        gridConfig['wordWrapEnabled'] = true;
-        gridConfig['editing'] = { "mode": 'cell' };
+        gridConfig.columns = gridColumns;
+        gridConfig.columnAutoWidth = true;
+        gridConfig.wordWrapEnabled = true;
+        gridConfig.editing = { "mode": 'cell' };
 
-        gridConfig['bindingOptions'] = {
-            "dataSource": 'results',
-            'editing.allowUpdating': 'gridcanedit',
-            'editing.allowDeleting': 'gridcanedit',
-            'editing.allowAdding': 'gridcanedit'
-        };
+        // gridConfig.bindingOptions = {
+        //     "dataSource": 'results',
+        //     'editing.allowUpdating': 'gridcanedit',
+        //     'editing.allowDeleting': 'gridcanedit',
+        //     'editing.allowAdding': 'gridcanedit'
+        // };
 
-        gridConfig['onRowRemoving'] = (e) => {
+        gridConfig.onRowRemoving = (e) => {
             $log.info('onRowRemoving', e);
             e.component.refresh();
         };
 
-        gridConfig['onEditorPreparing'] = (e) => {
+        gridConfig.onEditorPreparing = (e) => {
             if (e.row && e.row.data && e.dataField == "bidPrice") {
-                e.editorOptions.onValueChanged = function (args: any) { // TODO: type checking
+                e.editorOptions.onValueChanged = (args: any)=>{
                     $log.info('onValueChanged', args);
                     e.row.data.bidPrice = args.value;
                     //calculate relative cost
                     e.row.data.relativeCost = (e.row.data.costFactor * args.value).toFixed(2);
                     /**
-                     * calculate adjusted cost
+                     ** calculate adjusted cost
                      *      (vendor certification is evaluated by srSetup parameter - by vendor (V) or part (P) or both (B))
                      * if vendor is not cerified then adjustedCost is the same as relativeCost
                      * if vendor is cerified then
@@ -173,33 +210,29 @@ export class BidCalculatorComponent extends BaseComponentController implements O
             e.data.siteCode = '';
         };
 
-        gridConfig['onEditingStart'] = (e) => {
+        gridConfig.onEditingStart = (e) => {
             $log.info('onEditingStart', e);
-            if (e && e.data && e.data.businessUnit) {/* does nothing */}
-            else {
+            if (e && e.data && e.data.businessUnit) {
+                //* does nothing
+            } else {
                 e.data.businessUnit = this.userData.businessUnit;
                 e.component.saveEditData();
                 e.component.clearSelection();
             }
         };
 
-        gridConfig['onCellClick'] = (e) => {
+        gridConfig.onCellClick = (e) => {
             $log.info('onCellClick', e);
             e.component.selectRowsByIndexes([e.rowIndex]);
         };
 
-        gridConfig['onRowPrepared'] = (e) => {
-            $log.info('onRowPrepared', e);
-        };
-
-        gridConfig['stateStoring'] = initGridStateStoring(this, this.gridContainer, this.supplierBidsGenericName);
-        gridConfig['onToolbarPreparing'] = (e) => getToolBarConfig(e, this, this.gridContainer, this.supplierBidsGenericName, this.gridConfigList, this.vari[0]);
+        gridConfig.stateStoring = this.gridHelper.initGridStateStoring();
+        gridConfig.toolbar = this.gridHelper.getToolBarConfig(gridConfig.columns);
 
         return gridConfig;
     }
 
     loadSupplierList() {
-        $log.warn('loadSupplierList() has been called!');
         if (this.partNumber && this.partNumber.length > 1) {
             this.getSupplierInfo(this.supplierList);
         }
@@ -207,31 +240,27 @@ export class BidCalculatorComponent extends BaseComponentController implements O
 
     getSupplierInfo(suppliers) {
         let params = this.getParamBase();
-        params['supplierList'] = suppliers;
-        this.bidCalculatorService.getSupplierData(params)
-            .then(data => {
-                $log.info('Received: ', data);
-                if (data.message) {
-                    this.uiRouter.stateService.go('error', { "data": data.message });
-                }
-                this.supplierBidsAndData = data['amTypes'];
-                $log.info('RESULTS: ', this.supplierBidsAndData);
-            });
+        params['supplierList'] = suppliers; //! this property does not exist on BidCalculatorRequestDTO
+        this.bidCalculatorService.getSupplierData(params).then(data => {
+            $log.info('Received: ', data);
+            if (data.message) {
+                this.uiRouter.stateService.go('error', { "data": data.message });
+            }
+            this.supplierBidsAndData = data['amTypes']; //! amTypes does not exist on BidCalculatorResponseDTO
+            $log.info('RESULTS: ', this.supplierBidsAndData);
+        });
     }
 
     findPart() {
         if (this.partNumber) {
-            this.bidCalculatorService.getPartInfo(this.partNumber)
-                .toPromise()
-                .then(data => {
-                    $log.info('Received: ', data);
-                    if (!data.message) {
-                        this.dataService.addMRUEntry('partNumberMRU', this.partNumber);
-                        this.partNumberDescription = data.partNumberDescription;
-                        this.commodityCode = data.commodityCode;
-                    }
+            this.bidCalculatorService.getPartInfo(this.partNumber).then(data => {
+                $log.info('Received: ', data);
+                if (!data.message) {
+                    this.bidCalculatorService.angularDataService.addMRUEntry('partNumberMRU', this.partNumber);
+                    this.partNumberDescription = data.partNumberDescription;
+                    this.commodityCode = data.commodityCode;
                 }
-            );
+            });
         }
     }
 
@@ -241,44 +270,13 @@ export class BidCalculatorComponent extends BaseComponentController implements O
         });
     }
 
-    partNumberFindFormGridClickOK(selectedData: any) { // TODO: find datatype
+    partNumberFindFormGridClickOK(selectedData: PartNumberFindFormEvent) {
         this.partNumber = selectedData[0].partNumber;
         this.partNumberDescription = selectedData[0].partDesc;
         this.commodityCode = selectedData[0].commRefNum;
         if (this.supplierList.length > 0) {
             this.loadSupplierList();
         }
-    }
-
-    applyMenuItemAccess() {
-        /**
-         * Based on menu item access set following flag
-         * For accessType == "E" default permissions will apply
-         */
-        if (this.userData.restrictSupplier || this.userData.menuAccessMap.SRfrmSRBidCalc3.accessType == "V") {
-            this.setScreenViewOnly();
-        }
-    }
-
-    /**
-     * Set screen in view only mode
-     */
-    setScreenViewOnly() {
-        this.isBidCalcViewOnly = true;
-        this.gridcanedit = false;
-    }
-
-    clearGrid() {
-        this.supplierBidsAndData = [];
-    }
-
-    getParamBase() {
-        return {
-            "loginId": this.userData.loginId,
-            "businessUnit": this.userData.businessUnit,
-            "partNumber": this.partNumber,
-            "masterBusinessUnit": this.userData.masterBusinessUnit
-        };
     }
 
     openGridSiteCodeFindForm(index: number) {
@@ -294,46 +292,49 @@ export class BidCalculatorComponent extends BaseComponentController implements O
         if (this.isSiteCodeFindFormActivate) {
             params = { "supplierId": data.supplierId };
         }
-        this.supplierFindFormComponent.showFindForm();
+        this.supplierFindFormComponent.loadComponent().then(component => {
+            component.showFindForm();
+        });
+
     }
 
-    supplierFindFormGridClickOK(row: any) { // TODO: type check
-        if (row && row.supplierNumber) {
-            this.currentSelectedKeyData.supplierId = row.supplierNumber;
+    supplierFindFormGridClickOK(row: SupplierFindFormEvent) {
+        if (row && row[0].supplierNumber) {
+            this.currentSelectedKeyData.supplierId = row[0].supplierNumber;
             let isActivateSupplierBySiteCode = this.userData.businessUnitObj.activateSupplierBySiteCode == 'T' ? true : false;
             let isSiteCodeFindFormActivate = this.isSiteCodeFindFormActivate;
             if (isActivateSupplierBySiteCode && isSiteCodeFindFormActivate) {
-                this.currentSelectedKeyData.siteCode = row.siteCode;
+                this.currentSelectedKeyData.siteCode = row[0].siteCode;
             }
             let params = this.getParamBase();
-            params['supplierId'] = row.supplierNumber;
-            this.bidCalculatorService.getSupplierData(params)
-                .then(data => {
-                    this.currentSelectedKeyData.siteRatingList = data.siteRating;
-                    this.currentSelectedKeyData.supplierName = data.supplierName;
-                    this.currentSelectedKeyData.ratingType = data.ratingType;
-                    this.currentSelectedKeyData.certCreditAmount = data.certCreditAmount;
-                    this.currentSelectedKeyData.certCreditPercent = data.certCreditPercent;
+            params['supplierId'] = row[0].supplierNumber;
+            this.bidCalculatorService.getSupplierData(params).then(data => {
+                this.currentSelectedKeyData.siteRatingList = data.siteRating;
+                this.currentSelectedKeyData.supplierName = data.supplierName;
+                this.currentSelectedKeyData.ratingType = data.ratingType;
+                this.currentSelectedKeyData.certCreditAmount = data.certCreditAmount;
+                this.currentSelectedKeyData.certCreditPercent = data.certCreditPercent;
 
-                    if (isActivateSupplierBySiteCode && isSiteCodeFindFormActivate) {
-                        this.currentSelectedKeyData.siteCodeList = data.siteList;
-                    }
-                    let foundSite = false;
-                    let self = this;
-                    angular.forEach(data.siteRating, function (value, key) {
-                        if ((isActivateSupplierBySiteCode && isSiteCodeFindFormActivate && value.siteCode === row.siteCode) || (value.siteCode == '' && row.siteCode == self.userData.businessUnitObj.defaultSiteCode) || !isActivateSupplierBySiteCode) {
-                            self.currentSelectedKeyData.costFactor = value['costFactor']; // this field is not present in BidCalculatorRating
-                            self.currentSelectedKeyData.rating = value.rating;
-                            self.currentSelectedKeyData.certified = value.certified;
-                            foundSite = true;
-                        }
-                    });
-                    if (!foundSite) {
-                        self.currentSelectedKeyData.costFactor = 0;
-                        self.currentSelectedKeyData.rating = "";
-                        self.currentSelectedKeyData.certified = undefined;
+                if (isActivateSupplierBySiteCode && isSiteCodeFindFormActivate) {
+                    this.currentSelectedKeyData.siteCodeList = data.siteList;
+                }
+    
+                let foundSite = false;
+                let self = this;
+                lodash.forEach(data.siteRating, (value)=>{
+                    if ((isActivateSupplierBySiteCode && isSiteCodeFindFormActivate && value.siteCode === row[0].siteCode) || (value.siteCode == '' && row[0].siteCode == self.userData.businessUnitObj.defaultSiteCode) || !isActivateSupplierBySiteCode) {
+                        self.currentSelectedKeyData.costFactor = value['costFactor']; //! this field is not present in BidCalculatorRating
+                        self.currentSelectedKeyData.rating = value.rating;
+                        self.currentSelectedKeyData.certified = value.certified;
+                        foundSite = true;
                     }
                 });
+                if (!foundSite) {
+                    self.currentSelectedKeyData.costFactor = 0;
+                    self.currentSelectedKeyData.rating = "";
+                    self.currentSelectedKeyData.certified = undefined;
+                }
+            });
             this.isSiteCodeFindFormActivate = false;
         }
     }
