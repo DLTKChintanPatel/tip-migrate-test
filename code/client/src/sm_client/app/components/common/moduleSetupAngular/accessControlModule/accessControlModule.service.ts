@@ -24,7 +24,7 @@ export class AccessControlModuleService {
     */
 
     getModuleSetupData(params) {
-        return this.angularDataService.getModuleSetupData(params)
+        return this.angularDataService.getModuleSetupDataForAC(params)
             .pipe(map(response => response.body));
     }
 

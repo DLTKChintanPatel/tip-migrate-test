@@ -4,9 +4,16 @@
 import { Component, Input, OnInit } from "@angular/core";
 import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
 import DataService from "src/sm_client/app/common/dataservice/dataService";
-import { showModal } from "src/sm_client/app/utils/htmlComponentUtils";
+import { AcPwadmin } from "src/sm_client/app/common/dataservice/domain/acPwadmin.model";
+import { CmRecord } from "src/sm_client/app/common/dataservice/domain/cmRecord.model";
+import { hideModal, showModal } from "src/sm_client/app/utils/htmlComponentUtils";
 import { AccessControlModuleService } from "./accessControlModule.service";
 
+export type acPwadminBooleanKeys = 'alwApprScheduleRecPurge';
+
+export interface acPwadminExtended extends Omit<AcPwadmin, acPwadminBooleanKeys> {
+   alwApprScheduleRecPurge?: boolean | string;
+}
 
 
 @Component({
@@ -21,7 +28,7 @@ export class AccessControlModuleComponent {
     userData: any;
     vari: any;
     viewOnlyUser: boolean;
-    accessControl: any;
+    accessControl: acPwadminExtended;
     name: string;
     parantScope: any;
     accessControlModuleService: AccessControlModuleService;
@@ -50,7 +57,8 @@ export class AccessControlModuleComponent {
         let params = {
             "securityGroup": this.parantScope.domain.currentSelectedSecurityGroupRecord.securityGroup,
             "businessUnit": this.userData.businessUnit,
-            "moduleType": this.parantScope.currentSelectedModule
+            //"moduleType": this.parantScope.currentSelectedModule
+            "moduleType": "AC"
         };
 
         /*
@@ -65,9 +73,10 @@ export class AccessControlModuleComponent {
         */
 
         this.accessControlModuleService.getModuleSetupData(params).subscribe(data =>{
-            if(data){
-                //data.tcmPwadmin.allowAllocatedMaterialMassUpdate = data.tcmPwadmin.allowAllocatedMaterialMassUpdate == 'T' ? true : false;
-                this.accessControl = data.acPwadmin;
+            if(!data.message){
+                //data.acPwadmin.alwApprScheduleRecPurge = data.acPwadmin.alwApprScheduleRecPurge == 'T' ? true : false;
+                this.accessControl = data["acPwadmin"];
+                this.accessControl.alwApprScheduleRecPurge = data.acPwadmin.alwApprScheduleRecPurge == 'T' ? true : false;
             }
         });
     }
@@ -90,8 +99,8 @@ export class AccessControlModuleComponent {
 
         this.accessControlModuleService.saveOrUpdateAccessControlModule(params)
         .subscribe(data=>{
-            if(data && data["tcmPwadmin"]){
-                showModal("#accessControlModule");
+            if(data){
+                hideModal("#accessControlModule");
             }
         });
     }
