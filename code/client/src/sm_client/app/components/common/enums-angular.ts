@@ -1538,6 +1538,12 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
   RI_FAI_LIST_GRID_CONTAINER = 'riFaiGridContainer',
   RI_FAI_LIST_GRID_GENERIC_NAME = 'rifailist',
 
+  // TCM > Material Allocation
+  MATERIAL_ALLOCATION_UPPER_GRID = 'materialAllocationUpperGrid',
+  MATERIAL_ALLOCATION_LOWER_GRID = 'materialAllocationLowerGrid',
+  DUPLICATE_INVENTORY_FOR_MAT_ALLOC_GRID_CONTAINER = 'duplicateInventoryForMatAllocGridContainer',
+  DUPLICATE_INVENTORY_FOR_MAT_ALLOC_GRID_GENERIC_NAME = 'duplicateInventoryForMatAllocGridGenericName',
+
 }
 
 export enum FIND_FORM_USE_CASES {

@@ -1,12 +1,30 @@
 import { Injectable } from "@angular/core";
+import { ActiveWorkOrderResponseDTO } from "src/sm_client/app/common/dataservice/dto/activeWorkOrderResponseDTO.model";
+import { GetMaterialAllocationListResponseDTO } from "src/sm_client/app/common/dataservice/dto/getMaterialAllocationListResponseDTO.model";
+import { MaterialAllocationDTO } from "src/sm_client/app/common/dataservice/dto/materialAllocationDTO.model";
+import { MaterialAllocationWorkOrderDTO } from "src/sm_client/app/common/dataservice/dto/materialAllocationWorkOrderDTO.model";
+
+
+export interface ExtdMaterialAllocationWorkOrderDTO extends MaterialAllocationWorkOrderDTO {
+    workingQty?: number;
+    lowerGridData?: any[];
+}
+
+export interface ExtdActiveWorkOrderResponseDTO extends Omit<ActiveWorkOrderResponseDTO, "workOrder">{
+    "workOrder"?: ExtdMaterialAllocationWorkOrderDTO;
+};
+
+export interface ExtdGetMaterialAllocationListResponseDTO extends GetMaterialAllocationListResponseDTO {
+    materialAllocation?: any;
+}
 
 @Injectable({
     providedIn: 'root'
 })
 export class MaterialAllocationDomain implements DomainInterface {
     metarialAllocationEdited: boolean;
-    upperGridData: any[];
-    lowerGridData: any[];
+    upperGridData: ExtdMaterialAllocationWorkOrderDTO[];
+    lowerGridData: MaterialAllocationDTO[];
     currentUpperSelectedRecord: any;
     currentLowerSelectedRecord: any;
     unassignedMap: any;
@@ -15,6 +33,7 @@ export class MaterialAllocationDomain implements DomainInterface {
     allocCount: number;
     isScreenReadOnly: boolean;
     canSubmit: boolean;
+    totalQtyToAllocate: number;
     constructor() {
         this.clear();
     }

@@ -11,12 +11,71 @@ import { TcmInventoryBaseReqDTO } from "src/sm_client/app/common/dataservice/dto
 import { ValidateInventoryForSingleUseItemNumberRequestDTO } from "src/sm_client/app/common/dataservice/dto/validateInventoryForSingleUseItemNumberRequestDTO.model";
 import { ItemMasterRequestDTO } from "src/sm_client/app/common/dataservice/dto/itemMasterRequestDTO.model";
 import { TipGridColumn } from "../../../tipBasicComponents/grid/grid.types";
+import { BaseRequestDTO } from "src/sm_client/app/common/dataservice/dto/baseRequestDTO.model";
+import { SupervisorAuthenticateRequestDTO } from "src/sm_client/app/common/dataservice/dto/supervisorAuthenticateRequestDTO.model";
+import { GetGSerialAssignRecordsRequestDTO } from "src/sm_client/app/common/dataservice/dto/getGSerialAssignRecordsRequestDTO.model";
 
 @Injectable({
     providedIn: 'root'
 })
 export class MaterialAllocationService {
     constructor(private angularDataService: AngularDataService) {}
+    
+    getAllocationStatusList(params: TCMAllocationStatusListRequestDTO) {
+        return this.angularDataService.getAllocationStatusList(params).pipe(map(response => response.body));
+    }
+
+    getUpperGridDataList(params: ActiveWorkOrderRequestDTO) {
+        return this.angularDataService.getActiveWorkOrder(params).pipe(map(response => response.body));
+    }
+
+    getLowerGridDataList(params: GetMaterialAllocationListRequestDTO) {
+        return this.angularDataService.getMaterialAllocationList(params).pipe(map(response => response.body));
+    }
+
+    getLowerGridDataListByInvItemNumber(params: AddMaterialAllocationToGridRequestDTO) {
+        return this.angularDataService.getMaterialAllocationListByInvItemNumber(params).pipe(map(response => response.body));
+    }
+
+    deleteInventoryList(params: DeleteMaterialAllocationRequestDTO) {
+        return this.angularDataService.deleteInventoryList(params).pipe(map(response => response.body));
+    }
+
+    saveData(params: SaveMaterialAllocationRequestDTO) {
+        return this.angularDataService.saveMaterialAllocations(params).pipe(map(response => response.body));
+    }
+
+    getPnListByInventoryNumber(params: TcmInventoryBaseReqDTO) {
+        return this.angularDataService.getPnListByInventoryNumber(params).pipe(map(response => response.body));
+    }
+
+    validateMatAllocForSingleUseItemNumber(params: ValidateInventoryForSingleUseItemNumberRequestDTO) {
+        return this.angularDataService.validateMatAllocForSingleUseItemNumber(params).pipe(map(response => response.body));
+    }
+
+    getItemMaster(params: ItemMasterRequestDTO) {
+        return this.angularDataService.getItemMaster(params).pipe(map(response => response.body));
+    }
+
+    getTcmImSetup(params: BaseRequestDTO) {
+        return this.angularDataService.getTcmImSetup(params).pipe(map(response => response.body));
+    }
+
+    supervisorAuthenticate(params: SupervisorAuthenticateRequestDTO) {
+        return this.angularDataService.supervisorAuthenticate(params);
+    }
+
+    getGSerialAssignRecords(params: GetGSerialAssignRecordsRequestDTO) {
+        return this.angularDataService.getGSerialAssignRecords(params);
+    }
+
+    getCurrentDBTime() {
+        return this.angularDataService.getCurrentDBTime();
+    }
+
+    addMRUEntry(mapName: string, entry: string) {
+        return this.angularDataService.addMRUEntry(mapName, entry);
+    }
 
     getUpperGridColumns(lang: Map<string, string>) {
         let columns: TipGridColumn[] = [
@@ -165,42 +224,6 @@ export class MaterialAllocationService {
             }
         ];
         return columns;
-    }
-
-    getAllocationStatusList(params: TCMAllocationStatusListRequestDTO) {
-        return this.angularDataService.getAllocationStatusList(params).pipe(map(response => response.body));
-    }
-
-    getUpperGridDataList(params: ActiveWorkOrderRequestDTO) {
-        return this.angularDataService.getActiveWorkOrder(params).pipe(map(response => response.body));
-    }
-
-    getLowerGridDataList(params: GetMaterialAllocationListRequestDTO) {
-        return this.angularDataService.getMaterialAllocationList(params).pipe(map(response => response.body));
-    }
-
-    getLowerGridDataListByInvItemNumber(params: AddMaterialAllocationToGridRequestDTO) {
-        return this.angularDataService.getMaterialAllocationListByInvItemNumber(params).pipe(map(response => response.body));
-    }
-
-    deleteInventoryList(params: DeleteMaterialAllocationRequestDTO) {
-        return this.angularDataService.deleteInventoryList(params).pipe(map(response => response.body));
-    }
-
-    saveData(params: SaveMaterialAllocationRequestDTO) {
-        return this.angularDataService.saveMaterialAllocations(params).pipe(map(response => response.body));
-    }
-
-    getPnListByInventoryNumber(params: TcmInventoryBaseReqDTO) {
-        return this.angularDataService.getPnListByInventoryNumber(params).pipe(map(response => response.body));
-    }
-
-    validateMatAllocForSingleUseItemNumber(params: ValidateInventoryForSingleUseItemNumberRequestDTO) {
-        return this.angularDataService.validateMatAllocForSingleUseItemNumber(params).pipe(map(response => response.body));
-    }
-
-    getItemMaster(params: ItemMasterRequestDTO) {
-        return this.angularDataService.getItemMaster(params).pipe(map(response => response.body));
     }
 
     getDuplicateInventoryWarningGridConfigColumns(lang: Map<string, string>): TipGridColumn[] {
