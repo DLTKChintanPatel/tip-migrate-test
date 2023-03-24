@@ -4,8 +4,9 @@ import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService
 import { SnParamsDomain } from '../snParams.domain';
 import { SnParamsCommonController } from '../snParamsCommon.controller';
 import { SnParamsValidationService } from './snParamsValidation.service';
-import { CleanUpEvents, StateTransitionInfo } from '../../../baseComponent.controller';
+import { CleanUpEvents, StateTransitionInfo } from '../../../../baseComponent.controller';
 import { SnParamsService } from '../snParams.service';
+import { BasicDropdownElement } from 'src/sm_client/app/types/tipBasicTypes';
 
 @Component({
 	selector: 'sn-params-validation',
@@ -15,12 +16,15 @@ export class SnParamsValidation extends SnParamsCommonController implements OnIn
     validationTypes: string[];
     screenIsViewOnly: boolean;
     cdbOptions: string[];
-    validationTypes2: { id: string; name: string; }[];
-    nmpOptions: { id: string; name: string; }[];
-    constructor(domain: SnParamsDomain, public tipSharedService: TipSharedService, 
+    validationTypes2: BasicDropdownElement[];
+    nmpOptions: BasicDropdownElement[];
+    SerialPartNumberOptions: BasicDropdownElement[];
+
+    constructor(public domain: SnParamsDomain, public tipSharedService: TipSharedService, 
         private snParamsValidationService: SnParamsValidationService,  snParamsService: SnParamsService) {
         super("snParamsValidation", domain, tipSharedService, snParamsService);
     }
+    
     ngOnInit(): void {
         super.onInit();
         this.validationTypes = [ 'O', 'L', 'V', 'N', 'D' ];
@@ -48,6 +52,15 @@ export class SnParamsValidation extends SnParamsCommonController implements OnIn
             "id":   'P',
             "name": this.vari[0]['NMP_PREVENT']
         } ];
+
+        this.SerialPartNumberOptions = [ {
+            "id":   'S',
+            "name": "Unique Serial Number"
+        }, {
+            "id":   'P',
+            "name": "Unique Serial/Part Number Combination"
+        } ];
+
         this.manageScreenAccess();
         this.subscribeToEventQueueService(this.domain, "LANGUAGE_READY", () => {
             this.vari = this.dataService.returnLanguage();
@@ -62,6 +75,7 @@ export class SnParamsValidation extends SnParamsCommonController implements OnIn
             this.manageScreenAccess();
         });
     }
+    
     ngOnDestroy(): void {
         super.onDestroy();
     }
@@ -71,23 +85,38 @@ export class SnParamsValidation extends SnParamsCommonController implements OnIn
         return this.screenIsViewOnly;
     }
 
-    activateSprEdit(fieldName: string) {
-        this.domain.setEditedSnParams(fieldName, this.domain.snParams[fieldName]);
-    }
-
     cleanup(eventType?: CleanUpEvents, transitionInfo?: StateTransitionInfo): boolean {
         $log.info( "cleanup eventType =" + eventType );
+        let doLogout = true;
         switch ( eventType ) {
             case "stateChange": {
                 super.cleanup();
                 $log.info( "goingtostate=", transitionInfo.goingToState );
-                if (this.domain.saveDataDisable == false && this.checkGoingIsTotallyNewState(transitionInfo)) {
+                if (this.domain.saveDataDisable == false && this.checkGoingToInvalidState(transitionInfo)) {
                     this.showWarningMessage("SAVE_DATA_WARNING");
                     return false;
                 }
             }
             break;
+            case "tip:download":
+                doLogout = false;
+                break;
+            case "unloadHandler":
+                super.cleanup("unloadHandler");
+                break;
+            case "tip:logout":
+                $log.info( "logout" );
+                // doLogout = false;
+                break;
         }
-        return true;
+        return doLogout;
+    }
+
+    checkGoingToInvalidState(transitionInfo: StateTransitionInfo): boolean {
+        let goingToState = transitionInfo.goingToState;
+        if (!goingToState.includes("app.snparams") || goingToState.includes("app.snparamsuiconfig")) {
+            return true;
+        }
+        return false;
     }
 }

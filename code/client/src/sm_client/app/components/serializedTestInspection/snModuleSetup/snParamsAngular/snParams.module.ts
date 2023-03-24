@@ -4,6 +4,7 @@ import { FormsModule } from '@angular/forms';
 import { UIRouterModule } from "@uirouter/angular";
 import { SnParams }  from './snParams.component';
 import { snParamsState } from './snParams.state';
+import { SnParamsValidationModule } from "./snParamsValidation/snParamsValidation.module";
 
 @NgModule({
   imports: [
@@ -14,7 +15,7 @@ import { snParamsState } from './snParams.state';
         snParamsState
       ]
     }),
-    // SnParamsValidationModule,
+    SnParamsValidationModule,
     // SnParamsListModule,
     // SnParamsIntegrationModule,
     // SnParamsHistoryModule,
