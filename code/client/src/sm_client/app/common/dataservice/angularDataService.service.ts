@@ -10994,5 +10994,11 @@ getSecGrpToRskTypeRelList(params: SecGrpRelListRequestDTO) {
     getInspectionRecordsList(params: IpRecordsByDpmSnRequestDTO) {
         return this.doPut<IpRecordListResponseDTO>('sn/getIpRecordsByDpmSn', params);
     }
+
+    saveOrUpdateAccessControlModule(params) {
+        return this.doPut('saveaccesscontrolmoduledata', params);
+    }
+
+    
 }
 

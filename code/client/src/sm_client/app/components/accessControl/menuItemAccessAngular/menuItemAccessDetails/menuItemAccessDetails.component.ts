@@ -39,6 +39,8 @@ import { UIRouter } from '@uirouter/core';
 import { BasicDropdownElement } from 'src/sm_client/app/types/tipBasicTypes';
 import { AcMenuItemDTO } from 'src/sm_client/app/common/dataservice/dto/acMenuItemDTO.model';
 import { TipDownloadFileComponent } from '../../../tipBasicComponents/tip-download-file/tip-download-file.component';
+import { AccessControlModuleComponent } from '../../../common/moduleSetupAngular/accessControlModule/accessControlModule.component';
+import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
 
 export interface ExtendedAcMenuItemDTO extends AcMenuItemDTO {
     level?: number;
@@ -74,6 +76,15 @@ export class MenuItemAccessDetails extends MenuItemAccessCommonController implem
     @ViewChild(GridComponent) dataGrid: GridComponent;
     @ViewChild("MenuItemAccessReportModal") MenuItemAccessReportModal: ElementRef;
     @ViewChild(TipDownloadFileComponent) tipDownloadFileComponent: TipDownloadFileComponent;
+    
+    accessControlModule = new LazyLoadedChildHelper<AccessControlModuleComponent>();
+    @ViewChild(AccessControlModuleComponent) set accessControlModuleInit(element: AccessControlModuleComponent) {
+        this.accessControlModule.componentSetter(element);
+    }
+
+
+    //@ViewChild(AccessControlModuleComponent) accessControlModule: AccessControlModuleComponent;
+    
     constructor(private menuItemAccessDetailsService: MenuItemAccessDetailsService, public domain: MenuItemAccessDomain, 
         public menuItemAccessSerive: MenuItemAccessService, public tipSharedService: TipSharedService) {
         super("menuItemAccessDetails", domain, tipSharedService);
@@ -560,12 +571,18 @@ export class MenuItemAccessDetails extends MenuItemAccessCommonController implem
         return hierarchyList;
     }
 
+    loadAcessControlModule (){
+        this.accessControlModule.loadComponent().then(element => {
+            element.openAccessControlModule(this);
+        });
+    }
+
     // TODO: Integrate when module setups are migrated
     openModuleSetup() {
-        // switch (this.domain.currentSelectedModule) {
-        //     case "AC":
-        //         openAccessControlModule(this);
-        //         break;
+          switch (this.domain.currentSelectedModule) {
+             case "AC":
+                this.loadAcessControlModule();
+                 break;
         //     case "NC":
         //         openNonConformanceModule(this);
         //         break;
@@ -623,9 +640,9 @@ export class MenuItemAccessDetails extends MenuItemAccessCommonController implem
         //     case "CM":
         //         openChangeManagementModule(this);
         //         break;
-        //     default:
-        //         break;
-        // }
+             default:
+                 break;
+        }
     }
 
     downloadReportClicked() {
