@@ -72,15 +72,15 @@ public class ApprovalGroupController {
         ApprGroupsLoginRelationResponseDTO response = null;
         Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
         try {
-            // TODO TWJ-9437
-            String[] menuAccessMapValues = { "" };
-            if (StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+            // TODO TWJ-9437 - No Access Control String.
+//            String[] menuAccessMapValues = { "" };
+//            if (StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
                 if(req != null && req.validate()) {
                     response = approvalGroupService.getApprovalGroupsToLoginRelList(req);
                 }
-            } else {
-                throw new IllegalStateException("Unauthorized Access");
-            }
+//            } else {
+//                throw new IllegalStateException("Unauthorized Access");
+//            }
         } catch (Throwable e) {
             logger.error(e.getMessage(), e);
             response = new ApprGroupsLoginRelationResponseDTO();
@@ -95,14 +95,15 @@ public class ApprovalGroupController {
         ResultDTO response = null;
         Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
         try {
-            String[] menuAccessMapValues = { "" };
-            if (StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+            // TODO TWJ-9437 - No Access Control String.
+//            String[] menuAccessMapValues = { "" };
+//            if (StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
                 if(req != null && req.validate()) {
                     response = approvalGroupService.updateApprovalGroup(req);
                 }
-            } else {
-                throw new IllegalStateException("Unauthorized Access");
-            }
+//            } else {
+//                throw new IllegalStateException("Unauthorized Access");
+//            }
         } catch (Exception ex) {
             logger.error(ex.getMessage(), ex);
             response = new ResultDTO();
@@ -117,14 +118,15 @@ public class ApprovalGroupController {
         ResultDTO response = null;
         Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
         try {
-            String[] menuAccessMapValues = { "" };
-            if (StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+            // TODO TWJ-9437 - No Access Control Strings.
+//            String[] menuAccessMapValues = { "" };
+//            if (StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
                 if(req != null && req.validate()) {
                     response = approvalGroupService.removeGApprGroupsToLoginRel(req);
                 }
-            } else {
-                throw new IllegalStateException("Unauthorized Access");
-            }
+//            } else {
+//                throw new IllegalStateException("Unauthorized Access");
+//            }
         } catch (Throwable e) {
             logger.error(e.getMessage(), e);
             response = new ResultDTO();
@@ -139,14 +141,15 @@ public class ApprovalGroupController {
         ApprGroupsLoginRelationResponseDTO response = null;
         Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
         try {
-            String[] menuAccessMapValues = { "" };
-            if (StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+            // TODO TWJ-9437 - No Access Control Strings
+//            String[] menuAccessMapValues = { "" };
+//            if (StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
                 if(req != null && req.validate()) {
                     response = approvalGroupService.updateGApprGroupsToLoginRel(req);
                 }
-            } else {
-                throw new IllegalStateException("Unauthorized Access");
-            }
+//            } else {
+//                throw new IllegalStateException("Unauthorized Access");
+//            }
         } catch (Throwable e) {
             logger.error(e.getMessage(), e);
             response = new ApprGroupsLoginRelationResponseDTO();
@@ -161,14 +164,15 @@ public class ApprovalGroupController {
         ApprGroupsOverviewResponseDTO response = null;
         Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
         try {
-            String[] menuAccessMapValues = { "" };
-            if (StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+            // TODO TWJ-9437 - No Access Control Strings
+//            String[] menuAccessMapValues = { "" };
+//            if (StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
                 if(req != null && req.validate()) {
                     response = approvalGroupService.getApprGroupsOverview(req);
                 }
-            } else {
-                throw new IllegalStateException("Unauthorized Access");
-            }
+//            } else {
+//                throw new IllegalStateException("Unauthorized Access");
+//            }
         } catch (Throwable e) {
             logger.error(e.getMessage(), e);
             response = new ApprGroupsOverviewResponseDTO();
@@ -183,14 +187,15 @@ public class ApprovalGroupController {
         ApprGroupsOverviewResponseDTO response = null;
         Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
         try {
-            String[] menuAccessMapValues = { "" };
-            if (StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+            // TODO TWJ-9437 - No Access Control Strings
+//            String[] menuAccessMapValues = { "" };
+//            if (StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
                 if(req != null) {
                     response = approvalGroupService.getApprGroupsIds(req);
                 }
-            } else {
-                throw new IllegalStateException("Unauthorized Access");
-            }
+//            } else {
+//                throw new IllegalStateException("Unauthorized Access");
+//            }
         } catch (Throwable e) {
             logger.error(e.getMessage(), e);
             response = new ApprGroupsOverviewResponseDTO();
@@ -205,14 +210,15 @@ public class ApprovalGroupController {
         ApprovalGroupResponseDTO response = null;
         Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
         try {
-            String[] menuAccessMapValues = { "" };
-            if (StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+            // TODO TWJ-9437 - No Access Control Strings
+//            String[] menuAccessMapValues = { "" };
+//            if (StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
                 if(req != null) {
                     response = approvalGroupService.checkApprForceLoginId(req, false);
                 }
-            } else {
-                throw new IllegalStateException("Unauthorized Access");
-            }
+//            } else {
+//                throw new IllegalStateException("Unauthorized Access");
+//            }
         } catch (Throwable e) {
             logger.error(e.getMessage(), e);
             response = new ApprovalGroupResponseDTO();
@@ -227,14 +233,15 @@ public class ApprovalGroupController {
         ValidatePermissionToDeleteResponseDTO response = new ValidatePermissionToDeleteResponseDTO();
         Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
         try {
-            String[] menuAccessMapValues = { "" };
-            if (StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+            // TODO TWJ-9437 - No Access Control Strings
+//            String[] menuAccessMapValues = { "" };
+//            if (StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
                 if(request.validate()) {
                     response = approvalGroupService.getApprovalGroupsForLoginId(request);
                 }
-            } else {
-                throw new IllegalStateException("Unauthorized Access");
-            }
+//            } else {
+//                throw new IllegalStateException("Unauthorized Access");
+//            }
         } catch (Throwable e) {
             logger.error(e.getMessage(), e);
             response.setMessage(e.getMessage());
@@ -248,14 +255,15 @@ public class ApprovalGroupController {
         ApprovalGroupSuppRelResponseDTO response = new ApprovalGroupSuppRelResponseDTO();
         Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
         try {
-            String[] menuAccessMapValues = { "" };
-            if (StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+            // TODO TWJ-9437 - No Access Control Strings
+//            String[] menuAccessMapValues = { "" };
+//            if (StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
                 if(request != null && request.validate()) {
                     response = approvalGroupService.addOrDeleteApprGroupSuppRel(request);
                 }
-            } else {
-                throw new IllegalStateException("Unauthorized Access");
-            }
+//            } else {
+//                throw new IllegalStateException("Unauthorized Access");
+//            }
         } catch (Throwable th) {
             logger.error(th.getMessage(), th);
             response.setMessage(th.getMessage());
@@ -269,14 +277,15 @@ public class ApprovalGroupController {
         ApprovalGroupSuppRelResponseDTO response = new ApprovalGroupSuppRelResponseDTO();
         Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
         try {
-            String[] menuAccessMapValues = { "" };
-            if (StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+            // TODO TWJ-9437 - No Access Control Strings
+//            String[] menuAccessMapValues = { "" };
+//            if (StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
                 if(request != null && request.validate()) {
                     response = approvalGroupService.getApprGroupSuppAccessList(request);
                 }
-            } else {
-                throw new IllegalStateException("Unauthorized Access");
-            }
+//            } else {
+//                throw new IllegalStateException("Unauthorized Access");
+//            }
         } catch (Throwable th) {
             logger.error(th.getMessage(), th);
             response.setMessage(th.getMessage());
@@ -290,14 +299,15 @@ public class ApprovalGroupController {
         ApprovalGroupSuppRelResponseDTO response = new ApprovalGroupSuppRelResponseDTO();
         Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
         try {
-            String[] menuAccessMapValues = { "" };
-            if (StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+            // TODO TWJ-9437 - No Access Control Strings
+//            String[] menuAccessMapValues = { "" };
+//            if (StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
                 if(request != null && request.validate()) {
                     response = approvalGroupService.getApprGroupSuppAccessAuditList(request);
                 }
-            } else {
-                throw new IllegalStateException("Unauthorized Access");
-            }
+//            } else {
+//                throw new IllegalStateException("Unauthorized Access");
+//            }
         } catch (Throwable th) {
             logger.error(th.getMessage(), th);
             response.setMessage(th.getMessage());
