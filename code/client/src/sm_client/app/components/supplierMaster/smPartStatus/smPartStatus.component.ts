@@ -177,8 +177,8 @@ export class SmPartStatusComponent extends SupplierMasterCommonController implem
         gridConfig.columns = this.smPartStatusService.getListGridColumns(this.vari[0], this);
         gridConfig.selection = { "mode": 'single' };
         gridConfig.editing = {
-            "mode":        'cell',
-            "allowAdding": this.isGridEditable.bind(this)
+            "mode":          'cell',
+            "allowUpdating": this.isGridEditable.bind(this)
         };
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e: ContentReadyEvent<PartStatusResponseDTO, PartStatusResponseDTO>) => {
@@ -394,7 +394,7 @@ export class SmPartStatusComponent extends SupplierMasterCommonController implem
                 if (this.buRecord.hostOrganizationAslEnabled == 'T' && this.buRecord.hostOrganizationAslList) {
                     let secondary: string[] = this.buRecord.hostOrganizationAslList.split(";");
                     let new_arr: any[] = [];
-                    for (let name in secondary) {
+                    for (let name of secondary) {
                         let isExistInHostOrganizationList: any[] = this.hostOrganizationList.filter(obj => obj.name === name);
                         if (isExistInHostOrganizationList.length == 0) {
                             new_arr.push({ "name": name });

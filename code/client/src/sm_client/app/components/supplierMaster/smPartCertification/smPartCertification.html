@@ -51,20 +51,6 @@
     </div>
 </div>
 
-<!-- General warning model -->
-<!-- <div class="modal" id="warningMess" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
-    <div class="modal-dialog" role="document" style="margin-top: 160px;">
-        <div class="modal-content">
-            <div class="modal-body" style="white-space:pre-line;">
-                {{warningMessage}}
-            </div>
-            <div class="modal-footer">
-                <button type="button" class="btn btn-primary" data-dismiss="modal" attr.title="{{vari[0].OK }}" (click)="clickedOk()"><div class="fixed-length" style="width: 30px;">Ok</div></button>
-            </div>
-        </div>
-    </div>
-</div> -->
-
 <!-- Part Certification Mass Update box modal -->
 <div class="modal" id="massUpdate" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
     <div class="modal-dialog" role="document" style="margin-top: 160px;">
@@ -86,7 +72,7 @@
                     </div>
                     <div class="col-sm-8">
                         <select class="input-sm" id="routeCode" [(ngModel)]="selectedCertFlag" (focus)="helpModalListener(vari[0].CERTIFIED, 'Certified', '2b07efdfba09ccd74fdf99905699873a16a73f26abc170597abf2e1ae9509d29:2')">
-                            <option *ngFor="let option of certificationFlagOptions" [ngValue]="option.key">{{option.key}}</option>
+                            <option *ngFor="let option of certificationFlagOptions" [ngValue]="option">{{option}}</option>
                         </select>
                     </div>
                 </div>

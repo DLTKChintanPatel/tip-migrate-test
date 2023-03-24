@@ -247,7 +247,6 @@ export class SmProcessCapabilityComponent extends SupplierMasterCommonController
     getListGridConfig(): TipGridConfig<ProcessCapabilityDTO> {
         let gridConfig: TipGridConfig<ProcessCapabilityDTO> = GridComponent.getGridDefaultConfig();   ////Load default config from Grid Component
         gridConfig.columns = this.smProcessCapabilityService.getListGridColumns(this.vari[0], this.capabilityCodes);
-        gridConfig.columnAutoWidth = true;
         gridConfig.editing = {
             "mode":        'cell',
             "allowAdding": this.isGridEditable.bind(this)

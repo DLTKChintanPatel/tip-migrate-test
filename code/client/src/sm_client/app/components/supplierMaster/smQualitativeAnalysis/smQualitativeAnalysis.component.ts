@@ -17,6 +17,10 @@ import { SrQICRanksAuditRequestDTO } from 'src/sm_client/app/common/dataservice/
 import { SrQICRanksSaveRequestDTO } from 'src/sm_client/app/common/dataservice/dto/srQICRanksSaveRequestDTO.model';
 import { SrQICRanksRequestDTO } from 'src/sm_client/app/common/dataservice/dto/srQICRanksRequestDTO.model';
 import { CleanUpEvents, StateTransitionInfo } from '../../baseComponent.controller';
+import { SrQicRanks } from 'src/sm_client/app/common/dataservice/domain/srQicRanks.model';
+import { SrQicRanksAudit } from 'src/sm_client/app/common/dataservice/domain/srQicRanksAudit.model';
+import { SrQICRanksResponseDTO } from 'src/sm_client/app/common/dataservice/dto/srQICRanksResponseDTO.model';
+import dxDataGrid, { CellClickEvent, ContentReadyEvent, RowClickEvent, RowUpdatedEvent, RowUpdatingEvent, SelectionChangedEvent } from 'devextreme/ui/data_grid';
 
 @Component({
     selector: 'sm-qualitative-analysis',
@@ -25,32 +29,33 @@ import { CleanUpEvents, StateTransitionInfo } from '../../baseComponent.controll
 export class SmQualitativeAnalysisComponent extends SupplierMasterCommonController implements OnInit, OnDestroy, AfterViewInit {
     smQAGridContainer: GRID_CONTAINERS_GENERIC_NAMES;
     smQAGenericName: GRID_CONTAINERS_GENERIC_NAMES;
-    smQAGridConfig: TipGridConfig<any>;
+    smQAGridConfig: TipGridConfig<SrQicRanks>;
     smQAGridHelper: GridHelper;
-    smQAGridData: any[];
+    smQAGridData: SrQicRanks[];
     smQAAuditGridContainer: GRID_CONTAINERS_GENERIC_NAMES;
     smQAAuditGenericName: GRID_CONTAINERS_GENERIC_NAMES;
-    smQAAuditGridConfig: TipGridConfig<any>;
+    smQAAuditGridConfig: TipGridConfig<SrQicRanksAudit>;
     smQAAuditGridHelper: GridHelper;
-    smQAAuditGridData: any[];
+    smQAAuditGridData: SrQicRanksAudit[];
+    originalSmQAGridData: SrQicRanks[];
+    targetRow: SrQicRanks;
+    selectedRow: SrQicRanks;
+    selectedRowAudit: SrQicRanksAudit;
     commentAttachSettings: TipAttachmentSettings;
     auditAttachmentSettings: TipAttachmentSettings;
+    siteCode: string;
     stateName: string;
     gridCanEdit: boolean;
     userCanEdit: boolean;
     isSmQualitativeViewOnly: boolean;
+    recordEdited: boolean;
+    selectedQaRowIndex: number;
     totalScore: number;
     totalWeight: number;
+
     @ViewChild("commentAttachment") commentAttachment: TipAttachmentBarComponent;
     @ViewChild('smQAGrid') smQAGrid: GridComponent;
     @ViewChild('smQAAuditGrid') smQAAuditGrid: GridComponent;
-    originalSmQAGridData: any[];
-    selectedQaRowIndex: number;
-    targetRow: any;
-    siteCode: any;
-    selectedRow: any;
-    selectedRowAudit: any;
-    recordEdited: boolean;
     
     constructor(public smQAService: SmQualitativeAnalysisService, domain: SupplierMasterDomainNew,
         tipSharedService: TipSharedService, notificationService: NotificationService, supplierMasterService: SupplierMasterService) {
@@ -64,10 +69,8 @@ export class SmQualitativeAnalysisComponent extends SupplierMasterCommonControll
         this.smQAAuditGridContainer = GRID_CONTAINERS_GENERIC_NAMES.SUPPLIER_MASTER_QUALITATIVE_AUDIT_GRID_CONTAINER;
         this.smQAGenericName = GRID_CONTAINERS_GENERIC_NAMES.SUPPLIER_MASTER_QUALITATIVE_GENERIC_NAME;
         this.smQAAuditGenericName = GRID_CONTAINERS_GENERIC_NAMES.SUPPLIER_MASTER_QUALITATIVE_AUDIT_GENERIC_NAME;
-        // this.smPwadmin = this.domain.getSmPwadmin();
-        this.targetRow = null;
         if (!this.domain.accessMap.qic) {
-            //// should never get here as this tab should have been hidden
+            // should never get here as this tab should have been hidden
             this.userCanEdit = false;
             this.warningMessage = this.getVariMessage('NOT_AUTHORIZED');
             this.uiRouter.stateService.go('error', { "data": this.warningMessage });
@@ -83,6 +86,7 @@ export class SmQualitativeAnalysisComponent extends SupplierMasterCommonControll
         this.smQAAuditGridData = [];
         this.originalSmQAGridData = [];
         this.selectedQaRowIndex = null;
+        this.targetRow = null;
         this.activate();
         this.initAttachmentBars();
 
@@ -93,7 +97,6 @@ export class SmQualitativeAnalysisComponent extends SupplierMasterCommonControll
 
         this.subscribeToEventQueueService(this.domain, 'SUPPLIER_CHANGED',() => {
             this.commentAttachSettings.attachmentGrp = 0;
-            // this.commentsText = '';
             if (this.domain.currentSupplier.businessUnit != this.userData.businessUnit || this.domain.currentSupplier.rstatus != 'A') {
                 this.domain.setSupplierReadOnly(true);
                 this.setScreenViewOnly();
@@ -131,16 +134,28 @@ export class SmQualitativeAnalysisComponent extends SupplierMasterCommonControll
         this.smQAGridHelper = new GridHelper(this.dataService, this.smQAGridContainer, this.smQAGenericName, this.smQAGrid.getGridInstance());
         this.smQAAuditGridHelper = new GridHelper(this.dataService, this.smQAAuditGridContainer, this.smQAAuditGenericName, this.smQAAuditGrid.getGridInstance());
         this.smQAGridConfig = this.getListGridConfig();
-        this.smQAAuditGridConfig = this.getAuditListGridConfig();
     }
 
-    activate() {
+    activate(): void {
         super.activate();
         this.loadQAData();
         this.applyMenuItemAccess();
     }
 
-    initAttachmentBars() {
+    applyMenuItemAccess(): void {
+        /*Based on menu item access set following flag
+          For accessType == "E" default permissions will apply*/
+        if (this.userData.menuAccessMap.SRfrmSupplier3.accessType == "V") {
+            this.setScreenViewOnly();
+        }
+    }
+
+    setScreenViewOnly(): void {
+        this.isSmQualitativeViewOnly = true;
+        this.gridCanEdit = false;
+    }
+
+    initAttachmentBars(): void {
         this.commentAttachSettings = {
             "isViewOnly":          this.isSmQualitativeViewOnly,
             "moduleType":          "SR",
@@ -167,7 +182,7 @@ export class SmQualitativeAnalysisComponent extends SupplierMasterCommonControll
         super.setupAttachBars(this.auditAttachmentSettings);
     }
 
-    loadQAData() {
+    loadQAData(): void {
         if (this.userData.businessUnitObj.activateSupplierBySiteCode === 'T') {
             if (this.domain.getCurrentSiteCode()) {
                 this.siteCode = this.domain.getCurrentSiteCode();
@@ -175,7 +190,7 @@ export class SmQualitativeAnalysisComponent extends SupplierMasterCommonControll
                 this.siteCode = null;
             }
         } else {
-            //// Not sure on this one...
+            // Not sure on this one...
             this.siteCode = this.userData.businessUnitObj.defaultSiteCode;
         }
         let params: SrQICRanksRequestDTO = {
@@ -194,7 +209,7 @@ export class SmQualitativeAnalysisComponent extends SupplierMasterCommonControll
                     }
                 });
             } else {
-                let result = this.calculateIndividualScore(data);
+                let result: SrQICRanksResponseDTO = this.calculateIndividualScore(data);
                 this.smQAGridData = result.srQICRanksList;
                 this.originalSmQAGridData = lodash.cloneDeep(this.smQAGridData);
                 this.calculateTotalScore();
@@ -203,58 +218,38 @@ export class SmQualitativeAnalysisComponent extends SupplierMasterCommonControll
         });
     }
 
-    dataModified() {
-        this.recordEdited = true;
+    calculateTotalScore(): void {
+        this.totalScore = 0;
+        this.smQAGridData?.forEach(row => this.totalScore += row.score);
     }
 
-    getAuditListGridConfig() {
-        let gridConfig = GridComponent.getGridDefaultConfig();  ////Load default config from Grid Component
-        gridConfig.columnAutoWidth = true;
-        gridConfig['columns'] = this.smQAService.getListGridColumns(this.vari[0], true);
-        gridConfig['editing'] =  {
-            "mode": 'cell'
-        };
-
-        let superOnContentReady = gridConfig['onContentReady'];
-        gridConfig['onContentReady'] = (e) => {
-            $log.info('onContentReady', e);
-            superOnContentReady(e);
-            let keys = e.component.getSelectedRowKeys();
-            if (keys.length == 0) {
-                e.component.selectRowsByIndexes([0]);
-            }
-        };
-        gridConfig['onCellClick'] = (e) =>{
-            $log.info('onCellClick ', e);
-            e.component.selectRows(e.key, false);
-        };
-        gridConfig['onRowClick'] = (e) => {
-            $log.info('onRowClick', e);
-            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
-                e.component.selectRows(e.key, true);
-            }
-        };
-        gridConfig['onSelectionChanged'] = (e) => {
-            $log.info('onSelectionChanged', e);
-            this.getMemoAndAttachmentAudit();
-        };
-
-        gridConfig.stateStoring = this.smQAAuditGridHelper.initGridStateStoring()
-        gridConfig.toolbar = this.smQAAuditGridHelper.getToolBarConfig(gridConfig.columns);
-        return gridConfig;
+    calculateIndividualScore(data: SrQICRanksResponseDTO): SrQICRanksResponseDTO {
+        data.srQICRanksList?.forEach(item => item.score =  (item.qicWeight / 100) * item.rank);
+        return data;
     }
 
-    getListGridConfig() {
-        let gridConfig = GridComponent.getGridDefaultConfig();   ////Load default config from Grid Component
-        gridConfig['columns'] = this.smQAService.getListGridColumns(this.vari[0], this.isSmQualitativeViewOnly);
-        gridConfig['editing'] =  {
-            "mode": 'cell'
+    calculateTotalWeight(): void {
+        this.totalWeight = 0;
+        this.smQAGridData?.forEach(row => this.totalWeight += row.qicWeight);
+    }
+
+    isGridEditable(): boolean {
+        return this.gridCanEdit;
+    }
+
+    getListGridConfig(): TipGridConfig<SrQicRanks> {
+        let gridConfig: TipGridConfig<SrQicRanks> = GridComponent.getGridDefaultConfig();   //Load default config from Grid Component
+        gridConfig.columns = this.smQAService.getListGridColumns(this.vari[0], this.isSmQualitativeViewOnly);
+        gridConfig.editing = {
+            "mode":          'cell',
+            "allowUpdating": this.isGridEditable.bind(this),
+            "allowAdding":   this.isGridEditable.bind(this)
         };
-        let superOnContentReady = gridConfig['onContentReady'];
-        gridConfig['onContentReady'] = (e) => {
+        let superOnContentReady: any = gridConfig.onContentReady;
+        gridConfig.onContentReady = (e: ContentReadyEvent<SrQicRanks, SrQicRanks>) => {
             $log.info('onContentReady', e);
             superOnContentReady(e);
-            let keys = e.component.getSelectedRowKeys();
+            let keys: SrQicRanks[] = e.component.getSelectedRowKeys();
             if (keys.length == 0 || this.selectedQaRowIndex == null) {
                 e.component.selectRowsByIndexes([0]);
                 this.selectedQaRowIndex = 0;
@@ -262,28 +257,21 @@ export class SmQualitativeAnalysisComponent extends SupplierMasterCommonControll
                 e.component.selectRowsByIndexes([this.selectedQaRowIndex]);
             }
         };
-        gridConfig['onCellClick'] = (e) =>{
+        gridConfig.onCellClick = (e: CellClickEvent<SrQicRanks, SrQicRanks>) => {
             $log.info('onCellClick ', e);
             this.selectedQaRowIndex = e.rowIndex;
-            e.component.selectRows(e.key, false);
+            e.component.selectRows([e.key], false);
         };
-        gridConfig['onRowClick'] = (e) => {
+        gridConfig.onRowClick = (e: RowClickEvent<SrQicRanks, SrQicRanks>) => {
             $log.info('onRowClick', e);
             if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
-                e.component.selectRows(e.key, true);
+                e.component.selectRows([e.key], true);
             }
         };
-        gridConfig['bindingOptions'] =  {
-            "dataSource":            'vm.results',
-            'editing.allowUpdating': 'vm.gridcanedit',
-            'editing.allowAdding':   false,
-        };
-        gridConfig['onRowUpdated'] = (e) =>{
+        gridConfig.onRowUpdated = (e: RowUpdatedEvent<SrQicRanks, SrQicRanks>) => {
             $log.info('onRowUpdated', e);
-            //// this.saveTaskPlans(true);
-            //// this.isRowUpdated = true;
         };
-        gridConfig['onRowUpdating'] = (e) =>{
+        gridConfig.onRowUpdating = (e: RowUpdatingEvent<SrQicRanks, SrQicRanks>) => {
             $log.info('onRowUpdating', e);
             e.cancel = true;
             if (e.newData.rank != null && e.newData.rank > 0 && e.newData.rank <= 100) {
@@ -291,16 +279,13 @@ export class SmQualitativeAnalysisComponent extends SupplierMasterCommonControll
                 e.key.rank = e.newData.rank;
                 e.key.score = (e.key.qicWeight / 100) * e.key.rank;
                 this.calculateTotalScore();
-                //// this.saveData();
             } else {
                 this.showMessageBox('ENTER_RANK_IN_RANGE', MESSAGE_DIALOG_BOX.OK);
                 e.component.cancelEditData();
-                //// e.cancel = false;
             }
-            //// this.setMemoAndAttachment();
-            this.dataModified();
+            this.recordEdited = true;
         };
-        gridConfig['onSelectionChanged'] = (e) => {
+        gridConfig.onSelectionChanged = (e: SelectionChangedEvent<SrQicRanks, SrQicRanks>) => {
             this.targetRow = e.currentDeselectedRowKeys[0];
             this.selectedQaRowIndex = this.smQAGridData.indexOf(e.selectedRowsData[0]);
             if (this.targetRow) {
@@ -321,9 +306,8 @@ export class SmQualitativeAnalysisComponent extends SupplierMasterCommonControll
         return [ this.commentAttachment ];
     }
 
-    saveData() {
+    saveData(): void {
         TipAttachmentBarComponent.saveAttachmentBars(this.getAllAttachmentBars()).then(() => {
-            //// this.setMemoAndAttachment();
             let params: SrQICRanksSaveRequestDTO = {
                 "srQicRanksList": this.smQAGridData,
                 "businessUnit":   this.userData.businessUnit,
@@ -336,7 +320,7 @@ export class SmQualitativeAnalysisComponent extends SupplierMasterCommonControll
                 if (data.message) {
                     this.showMessageBox(data.message, MESSAGE_DIALOG_BOX.OK);
                 } else {
-                    let result = this.calculateIndividualScore(data);
+                    let result: SrQICRanksResponseDTO = this.calculateIndividualScore(data);
                     this.smQAGridData = result.srQICRanksList;
                     this.originalSmQAGridData = lodash.cloneDeep(this.smQAGridData);
                     this.calculateTotalScore();
@@ -347,55 +331,53 @@ export class SmQualitativeAnalysisComponent extends SupplierMasterCommonControll
         });
     }
 
-    getSelectedRow() {
-        let rows = gridGetSelectedRowsDataAll(this.smQAGridContainer);
-        return rows[0];
-    }
-
-    getSelectedRowAudit() {
-        let rows = gridGetSelectedRowsDataAll(this.smQAAuditGridContainer);
-        return rows[0];
-    }
-
-    cancelData() {
+    cancelData(): void {
         TipAttachmentBarComponent.cancelAttachmentBars(this.getAllAttachmentBars()).then(() => {
             this.smQAGridData = lodash.cloneDeep(this.originalSmQAGridData);
             this.recordEdited = false;
-            let dataGrid = getGridInstance(this.smQAGridContainer);
+            let dataGrid: dxDataGrid = getGridInstance(this.smQAGridContainer);
             if (dataGrid) {
                 dataGrid.refresh();
             }
         });
     }
 
-    getMemoAndAttachment() {
-        let row = this.getSelectedRow();
+    getSelectedRow(): SrQicRanks {
+        let rows: SrQicRanks[] = gridGetSelectedRowsDataAll(this.smQAGridContainer);
+        return rows[0];
+    }
+
+    getSelectedRowAudit(): SrQicRanksAudit {
+        let rows: SrQicRanksAudit[] = gridGetSelectedRowsDataAll(this.smQAAuditGridContainer);
+        return rows[0];
+    }
+
+    getMemoAndAttachment(): void {
+        let row: SrQicRanks = this.getSelectedRow();
         if (row != null) {
             this.selectedRow = row;
             this.commentAttachSettings.attachmentGrp = this.selectedRow.attachmentGrp;
-            //// this.commentText = row.commentText;
         }
     }
 
-    getMemoAndAttachmentAudit() {
-        let row = this.getSelectedRowAudit();
+    getMemoAndAttachmentAudit(): void {
+        let row: SrQicRanksAudit = this.getSelectedRowAudit();
         if (row != null) {
             this.selectedRowAudit = row;
             this.auditAttachmentSettings.attachmentGrp = this.selectedRowAudit.attachmentGrp;
         }
     }
 
-    memoChanged() {
-        let row = this.getSelectedRow();
+    memoChanged(): void {
+        let row: SrQicRanks = this.getSelectedRow();
         if (row != null) {
             row.commentsRevised = true;
-            //// row.commentText = this.selectedRow.commentText;
         }
         this.recordEdited = true;
     }
 
     commentAttachmentSaveEvent(attachmentGrp: TipAttachmentBarSaveAttachmentGrpEvent): void {
-        let row = this.getSelectedRow();
+        let row: SrQicRanks = this.getSelectedRow();
         if (this.targetRow) {
             row = this.targetRow;
         }
@@ -405,68 +387,21 @@ export class SmQualitativeAnalysisComponent extends SupplierMasterCommonControll
         this.recordEdited = true;
     }
 
-    calculateTotalScore() {
-        let totalScore = 0;
-        if (this.smQAGridData) {
-            for (let i = 0;i < this.smQAGridData.length;i++) {
-                //// this.smQAGridData[i].score = (this.smQAGridData[i].qicWeight/100)*this.smQAGridData[i].rank
-                totalScore = totalScore + this.smQAGridData[i].score;
-            }
-        }
-        this.totalScore = totalScore;
-    }
-
-    calculateIndividualScore(data) {
-        if (data.srQICRanksList) {
-            for (let i = 0;i < data.srQICRanksList.length;i++) {
-                data.srQICRanksList[i].score =  (data.srQICRanksList[i].qicWeight / 100) * data.srQICRanksList[i].rank;
-            }
-        }
-        return data;
-    }
-
-    applyMenuItemAccess() {
-        /*Based on menu item access set following flag
-          For accessType == "E" default permissions will apply*/
-        if (this.userData.menuAccessMap.SRfrmSupplier3.accessType == "V") {
-            this.setScreenViewOnly();
-        }
-    }
-
-    /**Set screen in view only mode */
-    setScreenViewOnly() {
-        this.isSmQualitativeViewOnly = true;
-        this.gridCanEdit = false;
-    }
-
-    calculateTotalWeight() {
-        let totalWeight = 0;
-        if (this.smQAGridData) {
-            for (let i = 0;i < this.smQAGridData.length;i++) {
-                //// this.smQAGridData[i].score = (this.smQAGridData[i].qicWeight/100)*this.smQAGridData[i].rank
-                totalWeight = totalWeight + this.smQAGridData[i].qicWeight;
-            }
-        }
-        this.totalWeight = totalWeight;
-    }
-
-    getSrQicRanksAuditTrail() {
-        let dataGrid = getGridInstance(this.smQAGridContainer);
-        let rows = dataGrid.getSelectedRowsData();
-        //// error if none selected
+    getSrQicRanksAuditTrail(): void {
+        let dataGrid: dxDataGrid = getGridInstance(this.smQAGridContainer);
+        let rows: SrQicRanks[] = dataGrid.getSelectedRowsData();
         if (!rows || rows.length == 0) {
             this.showMessageBox('AT_LEAST_ONE_ROW', MESSAGE_DIALOG_BOX.OK);
             return;
         }
         this.smQAAuditGridConfig = this.getAuditListGridConfig();
         this.auditAttachmentSettings.attachmentGrp = 0;
-        let row = rows[0];
         let params: SrQICRanksAuditRequestDTO = {};
-        params.businessUnit = row.businessUnit;
-        params.supplierNumber = row.supplierNumber;
-        params.srCategory = row.srCategory;
-        params.siteCode = row.siteCode;
-        params.qicCode = row.qicCode;
+        params.businessUnit = rows[0].businessUnit;
+        params.supplierNumber = rows[0].supplierNumber;
+        params.srCategory = rows[0].srCategory;
+        params.siteCode = rows[0].siteCode;
+        params.qicCode = rows[0].qicCode;
 
         this.smQAService.getSrQicRanksAudit(params).subscribe(data => {
             $log.info('getSrQicRanksAudit', data);
@@ -477,6 +412,40 @@ export class SmQualitativeAnalysisComponent extends SupplierMasterCommonControll
                 showModal('#auditModal');
             }
         });
+    }
+
+    getAuditListGridConfig(): TipGridConfig<SrQicRanksAudit> {
+        let gridConfig: TipGridConfig<SrQicRanksAudit> = GridComponent.getGridDefaultConfig();  //Load default config from Grid Component
+        gridConfig.columns = this.smQAService.getListGridColumns(this.vari[0], true);
+        gridConfig.editing =  {
+            "mode": 'cell'
+        };
+        let superOnContentReady: any = gridConfig.onContentReady;
+        gridConfig.onContentReady = (e: ContentReadyEvent<SrQicRanksAudit, SrQicRanksAudit>) => {
+            $log.info('onContentReady', e);
+            superOnContentReady(e);
+            let keys: SrQicRanksAudit[] = e.component.getSelectedRowKeys();
+            if (keys.length == 0) {
+                e.component.selectRowsByIndexes([0]);
+            }
+        };
+        gridConfig.onCellClick = (e: CellClickEvent<SrQicRanksAudit, SrQicRanksAudit>) => {
+            $log.info('onCellClick ', e);
+            e.component.selectRows([e.key], false);
+        };
+        gridConfig.onRowClick = (e: RowClickEvent<SrQicRanksAudit, SrQicRanksAudit>) => {
+            $log.info('onRowClick', e);
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                e.component.selectRows([e.key], true);
+            }
+        };
+        gridConfig.onSelectionChanged = (e: SelectionChangedEvent<SrQicRanksAudit, SrQicRanksAudit>) => {
+            $log.info('onSelectionChanged', e);
+            this.getMemoAndAttachmentAudit();
+        };
+        gridConfig.stateStoring = this.smQAAuditGridHelper.initGridStateStoring()
+        gridConfig.toolbar = this.smQAAuditGridHelper.getToolBarConfig(gridConfig.columns);
+        return gridConfig;
     }
 
     cleanup(eventType: CleanUpEvents, transitionInfo?: StateTransitionInfo): boolean {
@@ -492,7 +461,6 @@ export class SmQualitativeAnalysisComponent extends SupplierMasterCommonControll
                                 this.domain.dataEdited = false;
                                 this.recordEdited = false;
                                 this.domain.isCreating = false;
-                                // this.cancelClick();
                                 this.uiRouter.stateService.go(transitionInfo.goingToState, {});
                             });
                         }

@@ -15,6 +15,8 @@ import { SrPnCertParamsResponseDTO } from 'src/sm_client/app/common/dataservice/
 import { SupplierPartCertificationListDTO } from 'src/sm_client/app/common/dataservice/dto/supplierPartCertificationListDTO.model';
 import { ResultAndMessage } from 'src/sm_client/app/common/dataservice/util/resultAndMessage.model';
 import { TipGridColumn } from '../../tipBasicComponents/grid/grid.types';
+import { CodeRequestDTO } from 'src/sm_client/app/common/dataservice/dto/codeRequestDTO.model';
+import { GBusinessUnitResponseDTO } from 'src/sm_client/app/common/dataservice/dto/gBusinessUnitResponseDTO.model';
 
 @Injectable({
     providedIn: 'root',
@@ -42,11 +44,15 @@ export class SmPartCertificationService {
         return this.angularDataService.validatePartAndMfgPart(params, hideLoadPanel).pipe(map(response => response.body));
     }
 
-    getPnCertParams(params: SrCategoryRequestDTO, hideLoadPanel: boolean): Observable<SrPnCertParamsResponseDTO> {
+    getPnCertParams(params: SrCategoryRequestDTO, hideLoadPanel?: boolean): Observable<SrPnCertParamsResponseDTO> {
         return this.angularDataService.getPnCertParams(params, hideLoadPanel).pipe(map(response => response.body));
     }
 
-    getListGridColumns(lang: Map<string, string>): TipGridColumn[] {
+    getHostOrganizationList(params: CodeRequestDTO): Observable<GBusinessUnitResponseDTO> {
+        return this.angularDataService.getHostOrganizationList(params).pipe(map(response => response.body));
+    }
+
+    getListGridColumns(lang: Map<string, string>, hostOrganizationList: any): TipGridColumn[] {
         let columns: TipGridColumn[] = [
             {
                 "allowEditing": false,
@@ -133,7 +139,12 @@ export class SmPartCertificationService {
             {
                 "alignment": 'center',
                 "dataField": 'hostOrganization',
-                "caption":   lang['HOST_ORGANIZATION']
+                "caption":   lang['HOST_ORGANIZATION'],
+                "lookup": {
+                    "dataSource":  hostOrganizationList,
+                    "valueExpr":   'name',
+                    "displayExpr": 'name'
+                }
             },
             {
                 "allowEditing": false,

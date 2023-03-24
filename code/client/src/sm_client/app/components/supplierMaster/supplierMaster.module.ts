@@ -11,10 +11,18 @@ import { TipDownloadFileModule } from "../tipBasicComponents/tip-download-file/t
 import { TipAuditTrailModule } from "../tipProcessComponents/tip-audit-trail/tip-audit-trail.module";
 import { SmAddressModule } from "./smAddress/smAddress.module";
 import { SmCurrentRatingModule } from "./smCurrentRating/smCurrentRating.module";
+import { SmAssociatedDocumentsModule } from "./smAssociatedDocuments/smAssociatedDocuments.module";
+import { SmAssociatedSubtiersModule } from "./smAssociatedSubtiers/smAssociatedSubtiers.module";
+import { SmCommodityModule } from "./smCommodity/smCommodity.module";
 import { SmGeneralModule } from "./smGeneral/smGeneral.module";
+import { SmPartCertificationModule } from "./smPartCertification/smPartCertification.module";
+import { SmPartStatusModule } from "./smPartStatus/smPartStatus.module";
+import { SmProcessCapabilityModule } from "./smProcessCapability/smProcessCapability.module";
+import { SmQualitativeAnalysisModule } from "./smQualitativeAnalysis/smQualitativeAnalysis.module";
 import { SmReportSetupModule } from "./smReportSetup/smReportSetup.module";
 import { SmStatusUpdateModule } from "./smStatusUpdate/smStatusUpdate.module";
 import { SmSurveyResultsModule } from "./smSurveyResults/smSurveyResults.module";
+import { SmSupplierRecoveryModule } from "./smSupplierRecovery/smSupplierRecovery.module";
 import { SupplierMasterComponent } from "./supplierMaster.component";
 import { supplierMasterState } from "./supplierMaster.state";
 import { SupplierQueryModule } from "./supplierQuery/supplierQuery.module";
@@ -37,6 +45,14 @@ import { SupplierQueryModule } from "./supplierQuery/supplierQuery.module";
         SmReportSetupModule,
         SmSurveyResultsModule,
         SmCurrentRatingModule,
+        SmPartStatusModule,
+        SmPartCertificationModule,
+        SmCommodityModule,
+        SmProcessCapabilityModule,
+        SmSupplierRecoveryModule,
+        SmQualitativeAnalysisModule,
+        SmAssociatedDocumentsModule,
+        SmAssociatedSubtiersModule,
         UIRouterModule.forChild({
             states: [
               supplierMasterState
