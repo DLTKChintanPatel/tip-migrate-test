@@ -5,7 +5,6 @@ import { FindFormModule } from "../findForm/findForm.module";
 import { FindFormButtonRowModule } from "../findForm/findFormButtonRow/findFormButtonRow.module";
 import { FedSupplyCodeFindFormComponent } from "./fedSupplyCodeFindForm.component";
 import { FindFormGridModule } from "../findForm/findFormGrid/findFormGrid.module";
-import { TipInfoDrilldownModule } from "../../tipInfoDrilldown/tipInfoDrilldown.module";
 import { TipAttributeDirectivesModule } from "src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module";
 
 @NgModule({
@@ -15,15 +14,10 @@ import { TipAttributeDirectivesModule } from "src/sm_client/app/common/tipAttrib
         FindFormModule,
         FindFormButtonRowModule,
         FindFormGridModule,
-        TipInfoDrilldownModule,
         TipAttributeDirectivesModule
     ],
-    declarations: [
-        FedSupplyCodeFindFormComponent
-    ],
-    exports: [
-        FedSupplyCodeFindFormComponent
-    ]
+    declarations: [ FedSupplyCodeFindFormComponent ],
+    exports: [ FedSupplyCodeFindFormComponent ]
 })
 class FedSupplyCodeFindFormModule { }
 
