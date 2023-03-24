@@ -132,6 +132,7 @@ import { ConfigurationInterfaceModule } from "./configurationInterface/configura
 import { IpLotCertificationLetterModule } from "./ipInspect/ipReport/ipLotCertificationLetter/ipLotCertificationLetter.module";
 import { DefaultCalibrationModule } from "./codeMaintenance/defaultCalibration/defaultCalibration.module";
 import { DmHeaderPageModule } from "./codeMaintenance/dmHeaderPage/dmHeaderPage.module";
+import { SnParamsModule } from "./serializedTestInspection/snModuleSetup/snParamsAngular/snParams.module";
 
 @NgModule({
   imports: [
@@ -271,7 +272,8 @@ CharManagementModule,
     ConfigurationInterfaceModule,
     IpLotCertificationLetterModule,
     DefaultCalibrationModule,
-    DmHeaderPageModule
+    DmHeaderPageModule,
+    SnParamsModule,
   ],
   entryComponents: []
 })
