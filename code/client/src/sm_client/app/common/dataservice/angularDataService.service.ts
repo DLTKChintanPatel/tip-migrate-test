@@ -2271,6 +2271,7 @@ import { GetAgentMaintenanceGridDataRequestDTO } from './dto/getAgentMaintenance
 import { GetAgentMaintenanceGridDataResponseDTO } from './dto/getAgentMaintenanceGridDataResponseDTO.model';
 import { getToolForBuCreateRequestDTO } from './dto/getToolForBuCreateRequestDTO.model';
 import { GSetupDTO } from './dto/gSetupDTO.model';
+import { GSetupHistDTO } from "./dto/gSetupHistDTO.model";
 import { MrpTypesResponseDTO } from './dto/mrpTypesResponseDTO.model';
 import { MrpVersionsRequestDTO } from './dto/mrpVersionsRequestDTO.model';
 import { MrpVersionsResponseDTO } from './dto/mrpVersionsResponseDTO.model';
@@ -2549,6 +2550,7 @@ import { SnTransHistUpdateDelRequestDTO } from './dto/snTransHistUpdateDelReques
 import { TraceElementStatusQueryRequestDTO } from './dto/traceElementStatusQueryRequestDTO.model';
 import { TraceElementStatusQueryResponseDTO } from './dto/traceElementStatusQueryResponseDTO.model';
 import { TraceElementStatusUpdateDeleteRequestDTO } from './dto/traceElementStatusUpdateDeleteRequestDTO.model';
+
 
 
 const HTTP = new WeakMap();
@@ -10140,6 +10142,14 @@ export class AngularDataService {
             return this.doPut<GSetupDTO>("gSetup/get", params);
     }
 
+    updateGSetup(params : GSetupDTO ) {
+        return this.doPut<GSetupDTO>("gSetup/update", params);
+    }
+
+    getGSetupHist() {
+        return this.doPut<GSetupHistDTO>("gSetup/hist");
+    }
+
     getAgentsAdministrationInfo(params: AgentsAdministrationRequestDTO) {
         return this.doPut<AgentsAdministrationResponseDTO>('interface/getAgentsAdministrationInfo', params);
     }
@@ -10576,7 +10586,7 @@ getSecGrpToRskTypeRelList(params: SecGrpRelListRequestDTO) {
     deleteFmeTypeReportTypeRelRecord(params: FmeProcessReportTypeRelSaveUpdateRequestDTO) {
         return this.doPut<BaseDTO>('fme/deleteFmeTypeReportTypeRelRecord', params);
     }
-    
+
     getFmeSubscriptionList(params: FmeSubscriptionListRequestDTO) {
         return this.doPut<FmeSubscriptionListResponseDTO>('subscription/getFmeSubscriptionList', params);
     }
@@ -10657,7 +10667,7 @@ getSecGrpToRskTypeRelList(params: SecGrpRelListRequestDTO) {
         return this.doPut<CharManagementBubblesDTO>('getCharManagementBubbles', params);
     }
 
-    
+
     completeCharManagement(params: CharManagementSaveRequestDTO) {
         return this.doPut<CharManagementCompleteResponseDTO>('completeCharManagement', params);
     }
@@ -10732,7 +10742,7 @@ getSecGrpToRskTypeRelList(params: SecGrpRelListRequestDTO) {
     deleteFirstReceipt(params: FaiDTO) {
         return this.doPut<FaiDTO>('fai/deleteFirstReceipt', params);
     }
-    
+
     queryFai(params: FaiDTO) {
         return this.doPut<FaiListDTO>('fai/queryFai', params);
     }
