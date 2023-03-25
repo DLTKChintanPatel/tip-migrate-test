@@ -2546,6 +2546,9 @@ import { SnTransactionsRequestDTO } from './dto/snTransactionsRequestDTO.model';
 import { SnSpecInstructionsResponseDTO } from './dto/snSpecInstructionsResponseDTO.model';
 import { SnSpecInstructionsRequestDTO } from './dto/snSpecInstructionsRequestDTO.model';
 import { SnTransHistUpdateDelRequestDTO } from './dto/snTransHistUpdateDelRequestDTO.model';
+import { ExportTypeListResponseDTO } from './dto/exportTypeListResponseDTO.model';
+import { BaseCursorRequestDTO } from './dto/baseCursorRequestDTO.model';
+import { ExportImportLogsResponseDTO } from './dto/exportImportLogsResponseDTO.model';
 
 
 const HTTP = new WeakMap();
@@ -11035,6 +11038,14 @@ getSecGrpToRskTypeRelList(params: SecGrpRelListRequestDTO) {
 
     riFaiSaveUpdate(params: RiFaiSaveUpdateDTO) {
         return this.doPut<RiFaiSaveUpdateDTO>('ri/riFaiSaveUpdate', params);
+    }
+
+    getExportTypeLists(params: BaseRequestDTO) {
+        return this.doPut<ExportTypeListResponseDTO>("importexportbusettings/typelists", params);
+    }
+
+    getExportImportLogs(params: BaseCursorRequestDTO) {
+        return this.doPut<ExportImportLogsResponseDTO>('importexportbuSettings/getExportImportLogs', params);
     }
 
 }

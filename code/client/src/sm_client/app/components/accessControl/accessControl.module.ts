@@ -4,6 +4,7 @@ import { AcSecurityGroupModule } from "./acAdministration/acGeneral/acSecurityGr
 import { LoggedInUsersModule } from "./acAdministration/acGeneral/loggedInUsers/loggedInUsers.module";
 import { TransactionLogModule } from "./acAdministration/acGeneral/transactionLog/transactionLog.module";
 import { AcWorkDayModule } from "./acAdministration/acProductSetup/acWorkDay/acWorkDay.module";
+import { ImportExportBuSettingsModule } from "./acAdministration/acProductSetup/importExportBuSettings/importExportBuSettings.module";
 import { BusinessUnitSetupModule } from "./businessUnitSetup/businessUnitSetup.module";
 import { LoginIdModule } from "./loginId/loginId.module";
 import { MenuItemAccessModule } from "./menuItemAccessAngular/menuItemAccess.module";
@@ -17,6 +18,7 @@ import { MenuItemAccessModule } from "./menuItemAccessAngular/menuItemAccess.mod
         MenuItemAccessModule,
         BusinessUnitSetupModule,
         AcSecurityGroupModule,
+        ImportExportBuSettingsModule,
     ],
     declarations: [],
 })

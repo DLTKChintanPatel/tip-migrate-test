@@ -1538,6 +1538,7 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
   RI_FAI_LIST_GRID_CONTAINER = 'riFaiGridContainer',
   RI_FAI_LIST_GRID_GENERIC_NAME = 'rifailist',
 
+  EXPORT_IMPORT_LOG_GRID_CONTAINER = "exportImportLogGridContainer",
 }
 
 export enum FIND_FORM_USE_CASES {
