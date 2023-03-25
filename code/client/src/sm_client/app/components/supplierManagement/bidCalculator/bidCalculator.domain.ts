@@ -8,12 +8,10 @@ export type BidCalculatorDomainEventTypes = DomainEventTypes | 'LANGUAGE_READY' 
     providedIn: 'root',
 })
 export class BidCalculatorDomain extends EventQueueService<BidCalculatorDomainEventTypes, any> implements DomainInterface{
-    buIndependent: boolean;
     businessUnit: string;
 
     constructor () {
         super();
-        this.buIndependent = false; //* BidCalculatorRequestDTO has businessUnit
         this.clear();
     }
 
@@ -21,11 +19,7 @@ export class BidCalculatorDomain extends EventQueueService<BidCalculatorDomainEv
         this.businessUnit = userData.businessUnit
     }
     shouldClear(userData: any): boolean {
-        return !this.isBuIndependent() && (!userData || !this.businessUnit || this.businessUnit !== userData.businessUnit);
+        return (!userData || !this.businessUnit || this.businessUnit !== userData.businessUnit);
     }
     clear() {}
-
-    isBuIndependent() {
-        return this.buIndependent;
-    }
 }

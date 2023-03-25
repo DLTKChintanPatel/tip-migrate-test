@@ -99,7 +99,8 @@ export class BidCalculatorComponent extends BaseComponentController implements O
 
     initializeVariables(){
         this.userData = this.bidCalculatorService.angularDataService.getUser().getUserData();
-        this.vari = this.dataService.returnLanguage();
+        this.vari = this.bidCalculatorService.angularDataService.returnLanguage();
+        
         if (!this.vari){
             this.initLanguage();
         }
@@ -141,10 +142,10 @@ export class BidCalculatorComponent extends BaseComponentController implements O
 
     getParamBase() {
         return {
-            "loginId": this.userData.loginId,
-            "businessUnit": this.userData.businessUnit,
-            "partNumber": this.partNumber,
-            "masterBusinessUnit": this.userData.masterBusinessUnit
+            "loginId"               : this.userData.loginId,
+            "businessUnit"          : this.userData.businessUnit,
+            "partNumber"            : this.partNumber,
+            "masterBusinessUnit"    : this.userData.masterBusinessUnit
         };
     }
 
@@ -159,14 +160,12 @@ export class BidCalculatorComponent extends BaseComponentController implements O
         gridConfig.columns = gridColumns;
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
-        gridConfig.editing = { "mode": 'cell' };
-
-        // gridConfig.bindingOptions = {
-        //     "dataSource": 'results',
-        //     'editing.allowUpdating': 'gridcanedit',
-        //     'editing.allowDeleting': 'gridcanedit',
-        //     'editing.allowAdding': 'gridcanedit'
-        // };
+        gridConfig.editing = {
+            "mode": 'row',//'cell',
+            "allowAdding"   : this.gridcanedit,
+            "allowDeleting" : this.gridcanedit,
+            "allowUpdating" : this.gridcanedit,
+        };
 
         gridConfig.onRowRemoving = (e) => {
             $log.info('onRowRemoving', e);
@@ -178,7 +177,7 @@ export class BidCalculatorComponent extends BaseComponentController implements O
                 e.editorOptions.onValueChanged = (args: any)=>{
                     $log.info('onValueChanged', args);
                     e.row.data.bidPrice = args.value;
-                    //calculate relative cost
+                    //*calculate relative cost
                     e.row.data.relativeCost = (e.row.data.costFactor * args.value).toFixed(2);
                     /**
                      ** calculate adjusted cost
