@@ -1,17 +1,18 @@
 'use strict';
 
 import $log from 'hlog';
-import { gridDoubleClick } from '../../../grid/grid.controller';
+import lodash from 'lodash';
 import { Component, OnInit, OnDestroy, AfterViewInit, ViewChild } from '@angular/core';
 import { AmCommodityToCommoncritCommonController } from '../amCommdityToCommonCritCommon.controller';
 import DataSource from 'devextreme/data/data_source';
 import { GCommCode } from 'src/sm_client/app/common/dataservice/domain/gCommCode.model';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { GridComponent } from '../../../tipBasicComponents/grid/grid.component';
+import { GridComponent, gridDoubleClick } from '../../../tipBasicComponents/grid/grid.component';
 import { TipGridConfig } from '../../../tipBasicComponents/grid/grid.types';
 import { GridHelper } from '../../../tipBasicComponents/grid/gridHelper.util';
 import { AmCommodityToCommonRealtionDomain } from '../amCommodityToCommonRelation.domain';
 import { AmCommodityCodeListService } from './amCommodityCodeList.service';
+
 
 @Component({
     selector: 'am-commodity-code-list',
@@ -38,16 +39,13 @@ export class AmCommodityCodeList extends AmCommodityToCommoncritCommonController
     ) {
         super('amCommodityCodeList', domain, tipSharedService);
 
-        this.amCommodityCodeListGenericName = 'amCommodityCodeListGenericName';
-        this.amCommodityCodeListGridContainer = 'amCommodityCodeListGridContainer';
         this.amCommodityCodeListService = amCommodityCodeListService;
         this.domain = domain;
-        //this.userData = this.dataService.getUser().getUserData();
-        this.gridcanedit = false;
-        this.firstLoad = true;
     }
     ngOnInit(): void {
         super.onInit();
+
+        this.initializeVariables();
         this.subscribeToEventQueueService(this.domain, 'COMMODITY_CHANGED', ()=>{
             this.changeSelectedRow();
         });
@@ -56,10 +54,6 @@ export class AmCommodityCodeList extends AmCommodityToCommoncritCommonController
         super.onDestroy();
     }
     ngAfterViewInit(): void {
-        this.mapSource = new DataSource({
-            "store":    this.amCommodityListGridData,
-            "paginate": false
-        });
         this.gridHelper = new GridHelper(
             this.tipSharedService.dataService,
             this.amCommodityCodeListGridContainer,
@@ -70,10 +64,21 @@ export class AmCommodityCodeList extends AmCommodityToCommoncritCommonController
         this.amCommodityListGridData = this.domain.getCommodityListForUI();
     }
 
+    initializeVariables(){
+        this.amCommodityCodeListGenericName = 'amCommodityCodeListGenericName';
+        this.amCommodityCodeListGridContainer = 'amCommodityCodeListGridContainer';
+        this.firstLoad = true;
+        this.gridcanedit = false;
+        this.mapSource = new DataSource({
+            "store":    this.amCommodityListGridData,
+            "paginate": false
+        });
+    }
+
     getGridConfig() {
         let gridConfig = GridComponent.getGridDefaultConfig(this.amCommodityCodeListGridContainer);
-        gridConfig['columns'] = this.amCommodityCodeListService.getCommodityListGridColumns(this.vari[0]);
-        gridConfig['height'] = 500;
+        gridConfig.columns = this.amCommodityCodeListService.getCommodityListGridColumns(this.vari[0]);
+        gridConfig.height = 500;
         gridConfig.scrolling = {
             "mode"              : 'standard',
             "showScrollbar"     : 'always',
@@ -82,15 +87,15 @@ export class AmCommodityCodeList extends AmCommodityToCommoncritCommonController
             "scrollByThumb"     : true
         };
         gridConfig['onInitialized'] = (e) =>{
-            if (!this.isEmpty(this.domain.commodityGridState)) {
-                if (!this.isEmpty(this.domain.currentCommodityCodeData)) {
+            if (!lodash.isEmpty(this.domain.commodityGridState)) {
+                if (!lodash.isEmpty(this.domain.currentCommodityCodeData)) {
                     this.domain.commodityGridState.selectedRowKeys = this.domain.currentCommodityCodeData;
                 }
                 e.component.state(this.domain.commodityGridState);
             }
         };
-        let superOnContentReady = gridConfig['onContentReady'];
-        gridConfig['onContentReady'] = (e) => {
+        let superOnContentReady = gridConfig.onContentReady;
+        gridConfig.onContentReady = (e) => {
             superOnContentReady(e);
             $log.info('onContentReady', e);
             let dataGrid = this.dataGrid.getGridInstance();
@@ -99,53 +104,48 @@ export class AmCommodityCodeList extends AmCommodityToCommoncritCommonController
                 let filter =  dataGrid.getCombinedFilter();
                 let sortOptions = dataGrid.getDataSource() ? dataGrid.getDataSource().sort() : null;
                 
-                if (filter) { this.domain.currentCommodityCodeData = {}; }
-                
-                if (!this.isEmpty(this.domain.currentCommodityCodeData)) {
+                if (filter) {
+                    this.domain.currentCommodityCodeData = {};
+                }
+                if (!lodash.isEmpty(this.domain.currentCommodityCodeData)) {
                     this.changeSelectedRow();
                 } else {
                     e.component.selectRowsByIndexes([0]);
                     this.domain.currentCommodityCodeData = e.component.getSelectedRowsData()[0];
                     this.updateHeaderInfo(e.component.getSelectedRowsData()[0]);
                 }
+
                 this.mapSource.filter(filter ? filter : null);
                 this.mapSource.sort(sortOptions ? sortOptions : null);
                 this.domain.commodityList = (this.mapSource.store() as any)._array;
                 this.domain.setCommodityListForUI((this.mapSource.store() as any)._array);
 
                 if (filter || sortOptions) {
-                    this.mapSource.load()
-                        .then(function (items) {
-                            $log.info('My filtered datasource', items);
-
-                            this.domain.commodityList = items;
-                            this.domain.setCommodityListForUI(items);
-                        });
+                    this.mapSource.load().then((items)=>{
+                        $log.info('filtered datasource', items);
+                        this.domain.commodityList = items;
+                        this.domain.setCommodityListForUI(items);
+                    });
                 }
             }
         };
-        gridConfig['onSelectionChanged'] = (e) => {
+        gridConfig.onSelectionChanged = (e) => {
             $log.info('onSelectionChanged', e);
             this.domain.setCurrentCommodityCodeData(e.selectedRowsData[0]);
             this.updateHeaderInfo(e.selectedRowsData[0]);
             GridHelper.scrollToSelectedListRowStandard(this.domain.dataGrid.getGridInstance(), this.domain.currentCommodityCodeData);
         };
-        gridConfig['onRowClick'] = (e) => {
+        gridConfig.onRowClick = (e) => {
             $log.info('onRowClick', e);
             if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter' && gridDoubleClick(e)) {
-                this.changeState();
+                this.navToCommonCrit();
             }
         };
-        gridConfig['onDisposing'] = (e) => {
+        gridConfig.onDisposing = (e) => {
             this.domain.commodityGridState = e.component.state() ;
             $log.info('onDisposing', e);
         };
         return gridConfig;
-    }
-
-    changeState() {
-        // this.$state.go('app.amcommoditytocommonrelation.amcommoditytocommoncrit');
-        this.uiRouter.stateService.go('app.amcommoditytocommonrelation.amcommoditytocommoncrit');
     }
 
     updateHeaderInfo(data: GCommCode) {
@@ -169,13 +169,5 @@ export class AmCommodityCodeList extends AmCommodityToCommoncritCommonController
                 dataGrid.pageIndex(pageIndex);
             }
         }
-    }
-
-    isEmpty(obj: any) {
-        for (var key in obj) {
-            if (obj.hasOwnProperty(key))
-                return false;
-        }
-        return true;
     }
 }

@@ -16,9 +16,7 @@ export class AmCommodityQueryService {
     }
 
     getCommodityListForCommToCommonRel(request: GetCommodityCodesRequestDTO) {
-        return this.dataService.getCommodityList(request).pipe(
-            map(result => result)
-        );
+        return this.dataService.getCommodityList(request);
     }
     getCommodityCodeMRUList() {
         return this.dataService.getMRUList("commodityCodeMRU");

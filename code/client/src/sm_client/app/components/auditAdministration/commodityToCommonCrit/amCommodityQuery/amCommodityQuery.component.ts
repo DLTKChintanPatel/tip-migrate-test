@@ -1,6 +1,6 @@
 'use strict';
 
-import { Component, OnInit, OnDestroy, Inject } from "@angular/core";
+import { Component, OnInit, OnDestroy } from "@angular/core";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import { showModal } from "src/sm_client/app/utils/htmlComponentUtils";
 import { AmCommodityToCommoncritCommonController } from "../amCommdityToCommonCritCommon.controller";
@@ -21,22 +21,20 @@ export class AmCommodityQuery extends AmCommodityToCommoncritCommonController im
     constructor(
         amCommodityQueryService: AmCommodityQueryService,
         domain: AmCommodityToCommonRealtionDomain,
-        tipSharedService: TipSharedService,
-        @Inject('$rootScope') rootScope: any
+        tipSharedService: TipSharedService
     ) {
         super('amCommodityQuery', domain, tipSharedService);
 
         this.amCommodityQueryService = amCommodityQueryService;
         this.domain = domain;
-        //this.userData = this.dataService.getUser().getUserData();
     }
     ngOnInit(): void {
         super.onInit();
         
         this.commodityCodeMRUValues = this.amCommodityQueryService.getCommodityCodeMRUList();
-        this.rootScope.$broadcast('STATE_LOADED', this);
-        $("#processCode").val("");
-        $("#procCodeDesc").val("");
+        this.domain.dispatchEvent('STATE_LOADED');
+        // $("#processCode").val("");
+        // $("#procCodeDesc").val("");
     }
     ngOnDestroy(): void {
         super.onDestroy();
@@ -54,14 +52,14 @@ export class AmCommodityQuery extends AmCommodityToCommoncritCommonController im
             "allowQueryLbuCodeMaint": this.userData.consolidatedSecurityGroup.allowQueryLbuCodeMaint,
             "usingChildren":          this.domain.usingChildren
         };
-        this.amCommodityQueryService.getCommodityListForCommToCommonRel(params).toPromise().then(data =>{
+        this.amCommodityQueryService.getCommodityListForCommToCommonRel(params).subscribe(data =>{
             if (data.message) {
-                this.warningMessage = data.message;
+                this.warningMessage = this.getVariMessage(data.message);
                 showModal('#warningMessage');
             } else {
                 this.domain.clearCommodityToCommCritDomain();
                 this.domain.setCommodityListForUI(data.commodityCodeList);
-                this.uiRouter.stateService.go('app.amcommoditytocommonrelation.amcommoditycodelist');
+                this.navToList();
             }
         });
     }

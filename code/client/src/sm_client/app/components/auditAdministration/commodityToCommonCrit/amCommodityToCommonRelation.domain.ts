@@ -1,13 +1,12 @@
 'use strict';
-import $log from 'hlog';
+
 import { Injectable } from "@angular/core";
 import { EventQueueService } from "src/sm_client/app/appEvent/event.queue.service";
 import { GCommCode } from 'src/sm_client/app/common/dataservice/domain/gCommCode.model';
 import { GridComponent } from '../../tipBasicComponents/grid/grid.component';
+import { DomainEventTypes } from '../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.types';
 
-export type AmCommodityToCommonRealtionDomainEventTypes = "";
-
-const AP = new WeakMap();
+export type AmCommodityToCommonRealtionDomainEventTypes = DomainEventTypes | 'COMMODITY_CHANGED' | 'STATE_LOADED';
 
 @Injectable({ providedIn: 'root' })
 export class AmCommodityToCommonRealtionDomain extends EventQueueService<AmCommodityToCommonRealtionDomainEventTypes, any> implements DomainInterface{
@@ -28,23 +27,29 @@ export class AmCommodityToCommonRealtionDomain extends EventQueueService<AmCommo
     
     constructor() {
         super();
-
-        AP.set( this, {} );
-        this.memoMap = new Map();
-        this.usingChildren = false;
-        this.commodityList = [];
-        this.currentCommodityCodeData = {};
         this.clear();
     }
 
     clear () {
-        AP.set( this, {} );
+        this.memoMap = new Map();
+        this.usingChildren = false;
+        this.commodityList = [];
+        this.currentCommodityCodeData = {
+            commDesc: "",
+            commRefNum: "",
+        };
     }
+
+    clearCommodityToCommCritDomain() {
+        this.commodityList = [];
+        this.currentCommodityCodeData = {};
+        this.currentCommodityRecordIndex = 0;
+        this.commodityListForUI = [];
+        this.commodityGridState = {};
+    }
+
     shouldClear(userData: any): boolean {
         return (!userData || !this.businessUnit || this.businessUnit !== userData.businessUnit);
-    }
-    dumpToLog () {
-        $log.info('amCommodityToCommonRelationDomain', AP.get(this));
     }
 
     onBusinessUnitUpdated(userData: any) {
@@ -59,7 +64,7 @@ export class AmCommodityToCommonRealtionDomain extends EventQueueService<AmCommo
         return this.viewOnly;
     }
 
-    setCommodityList(data) { // TODO: change data type
+    setCommodityList(data: any[]) {
         this.commodityList = data;
     }
 
@@ -82,13 +87,5 @@ export class AmCommodityToCommonRealtionDomain extends EventQueueService<AmCommo
 
     setCommodityListForUI(data: GCommCode[]) {
         this.commodityListForUI = data;
-    }
-
-    clearCommodityToCommCritDomain() {
-        this.commodityList = [];
-        this.currentCommodityCodeData = {};
-        this.currentCommodityRecordIndex = 0;
-        this.commodityListForUI = [];
-        this.commodityGridState = {};
     }
 }

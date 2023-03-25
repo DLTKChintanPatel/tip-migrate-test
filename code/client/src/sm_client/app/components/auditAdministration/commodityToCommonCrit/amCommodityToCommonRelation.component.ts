@@ -1,8 +1,6 @@
 'use strict';
 
-import { Component, OnInit, OnDestroy, Inject } from '@angular/core';
-import angular from 'angular';
-import $log from 'hlog';
+import { Component, OnInit, OnDestroy } from '@angular/core';
 import { GCommCode } from 'src/sm_client/app/common/dataservice/domain/gCommCode.model';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AmCommodityToCommoncritCommonController } from './amCommdityToCommonCritCommon.controller';
@@ -20,8 +18,7 @@ export class CommodityToCommonRelation extends AmCommodityToCommoncritCommonCont
     constructor (
         tipSharedService: TipSharedService,
         domain: AmCommodityToCommonRealtionDomain,
-        amCommodityToCommonRelationService: AmCommodityToCommonRelationService,
-        @Inject('$rootScope') rootScope: any
+        amCommodityToCommonRelationService: AmCommodityToCommonRelationService
     ) {
         super("amCommodityToCommonRelation", domain, tipSharedService);
 
@@ -36,28 +33,13 @@ export class CommodityToCommonRelation extends AmCommodityToCommoncritCommonCont
     }
     ngOnDestroy(): void {
         super.onDestroy();
-
-        this.deregisterLogOutListener = this.rootScope.$on('tip:logout', () => {
-            $log.info( "traceableBOMQuery tip:logout" );
-            this.removeOrAddListeners( false );
-            var doLogout = this.cleanup( "tip:logout" );
-            if ( angular.isUndefined( doLogout ) ) {
-                doLogout = true;
-            }
-            if ( doLogout ) {
-                this.logout( true );
-            } else {
-                this.springlogout();
-            }
-        });
     }
 
     setRecord(record: GCommCode) {
         this.domain.setCurrentCommodityCodeData(record);
-        this.rootScope.$broadcast('COMMODITY_CHANGED');
+        this.domain.dispatchEvent('COMMODITY_CHANGED');
     }
 
-    // Navigation
     prevRecord () {
         if ( this.domain.commodityListForUI && this.domain.commodityListForUI.length > 1 && this.domain.currentRecordIndex > 0 ) {
             this.domain.currentRecordIndex--;
