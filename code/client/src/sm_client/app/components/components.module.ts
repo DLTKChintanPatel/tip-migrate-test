@@ -124,6 +124,7 @@ import { AssetTransactionModule } from "./codeMaintenance/assetTransaction/asset
 import { GtTypeModule } from "./codeMaintenance/gtType/gtType.module";
 import { RiMaintenanceModule } from "./riMaintenance/riMaintenance.module";
 import { ShopFloorExecutionModule } from "./shopFloorExecution/shopFloorExecution.module";
+import { TraceElementStatusModule } from "./serializedTestInspection/snGeneral/traceElementStatus/traceElementStatus.module";
 
 import { CheckOutTransactionModule } from "./gageAndTool/process/transactions/checkOutTransaction/checkOutTransaction.module";
 import { RskTypeModule } from "./riskManagement/rskAdministration/rskModuleSetup/rskType/rskType.module";
@@ -136,6 +137,10 @@ import { DmHeaderPageModule } from "./codeMaintenance/dmHeaderPage/dmHeaderPage.
 import { ProgramToNcrApprovalRelationModule } from "./nonconformance/ncAdministration/ncGeneral/programToNcrApprovalRelation/programToNcrApprovalRelation.module";
 import { ProjectToNcrApprovalRelationModule } from "./nonconformance/ncAdministration/ncGeneral/projectToNcrApprovalRelation/projectToNcrApprovalRelation.module";
 import { IpMainModule } from "./ipInspectAdministration/ipMain/ipMain.module";
+import { ViewDpmResultsModule } from "./serializedTestInspection/snProcess/viewDpmResults/viewDpmResults.module";
+import { LoggedInUsersModule } from "./accessControl/acAdministration/acGeneral/loggedInUsers/loggedInUsers.module";
+import { TraceableElementTransactionsModule } from "./serializedTestInspection/snGeneral/traceableElementTransactions/traceableElementTransactions.module";
+import { RiFaiModule } from "./riAdministration/riFai/riFai.module";
 import { SpecificCalibrationModule } from "./codeMaintenance/specificCalibration/specificCalibration.module";
 
 @NgModule({
@@ -230,6 +235,7 @@ import { SpecificCalibrationModule } from "./codeMaintenance/specificCalibration
     RiDefaultCriteriaModule,
     IpTypeParamsModule,
     OperationToCommonRelationModule,
+    LoggedInUsersModule,
     MotdModule,
     WorkOrderTravellerModule,
     // SampleMethodToSampleSizeModule,
@@ -281,8 +287,11 @@ import { SpecificCalibrationModule } from "./codeMaintenance/specificCalibration
     ProgramToNcrApprovalRelationModule,
     ProjectToNcrApprovalRelationModule,
     IpMainModule,
+    ViewDpmResultsModule,
+    TraceableElementTransactionsModule,
+    RiFaiModule,
+    TraceElementStatusModule,
     SpecificCalibrationModule,
-
   ],
   entryComponents: []
 })

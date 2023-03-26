@@ -2,7 +2,8 @@ import { BaseDTO } from '../dto/baseDTO.model';
 import { GSetupModule } from '../dto/gSetupModule.model';
 import { LicenseResponseDTO } from '../dto/licenseResponseDTO.model';
 import { Buffer } from 'exceljs';
-export interface GSetupDTO extends BaseDTO {
+import {BaseInterface} from "../domain/baseInterface.model";
+export interface GSetupDTO extends BaseDTO, BaseInterface {
     gsetupSn?: number;
     menuHeading?: string;
     companyId?: string;
