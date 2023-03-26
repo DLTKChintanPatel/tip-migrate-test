@@ -118,9 +118,9 @@ export class SpecificCalibrationDetailComponent extends SpecificCalibrationCommo
     @ViewChild(PartNumberFindFormComponent) set partNumberFindFormInit(component: PartNumberFindFormComponent) {
         this.partNumberFindFormComponent.componentSetter(component);
     };
-    @ViewChild(AssetNumberFindFormComponent) set assetNumberFindFormInit(component: AssetNumberFindFormComponent) {
+    /* @ViewChild(AssetNumberFindFormComponent) set assetNumberFindFormInit(component: AssetNumberFindFormComponent) {
         this.domain.assetNumberFindFormComponent.componentSetter(component);
-    };
+    }; */
     @ViewChild(AssetFamilyFindFormComponent) set assetFamilyFindFormInit(component: AssetFamilyFindFormComponent) {
         this.assetFamilyFindFormComponent.componentSetter(component);
     }
