@@ -2551,6 +2551,9 @@ import { TraceElementStatusQueryRequestDTO } from './dto/traceElementStatusQuery
 import { TraceElementStatusQueryResponseDTO } from './dto/traceElementStatusQueryResponseDTO.model';
 import { TraceElementStatusUpdateDeleteRequestDTO } from './dto/traceElementStatusUpdateDeleteRequestDTO.model';
 
+import { ExistingCriteriaRequestDTO } from './dto/existingCriteriaRequestDTO.model';
+import { ExistingCriteriaResponseDTO } from './dto/existingCriteriaResponseDTO.model';
+import { CopyGtCalCritsRequestDTO } from './dto/copyGtCalCritsRequestDTO.model';
 
 
 const HTTP = new WeakMap();
@@ -11060,6 +11063,26 @@ getSecGrpToRskTypeRelList(params: SecGrpRelListRequestDTO) {
 
     getTraceElementStatusHistory(params: GetTraceStatusInternCustSnRelHistRequestDTO) {
         return this.doPut<GetTraceStatusInternCustSnRelHistResponseDTO>('sn/getTraceElementStatusHistory', params);
+    }
+
+    SaveOrUpdateSpecificCalibration(params: GtCalCriteriaSpecificCalibrationRequestDTO) {
+        return this.doPut<GtCalCriteriaSpecificCalibrationResponseDTO>("cm/saveOrUpdateSpecificCalibration", params);
+    }
+
+    deleteSpecificCalibration(params: GtCalCriteriaSpecificCalibrationRequestDTO) {
+        return this.doPut<GtCalCriteriaSpecificCalibrationResponseDTO>("cm/deleteGtSpecificCrit", params);
+    }
+
+    existingCriteriaList(params: ExistingCriteriaRequestDTO) {
+        return this.doPut<ExistingCriteriaResponseDTO>('gt/existingCriteriaList', params);
+    }
+
+    validateGtCritsFromCopyWiz(params: CopyGtCalCritsRequestDTO) {
+        return this.doPut<CopyGtCalCritsRequestDTO>('gt/validateGtCritsFromCopyWiz', params);
+    }
+
+    createMultipleGtCriteriaFromCopyWiz(params: CopyGtCalCritsRequestDTO) {
+        return this.doPut<BaseDTO>('gt/createMultipleGtCriteriaFromCopyWiz', params);
     }
 
 }

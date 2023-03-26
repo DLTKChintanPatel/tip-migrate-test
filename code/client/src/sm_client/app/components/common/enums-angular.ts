@@ -1548,6 +1548,18 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
   TRACE_ELEMENT_STATUS_GRID_CONTAINER = "traceElementStatusGridContainer",
   TRACE_ELEMENT_STATUS_GRID_GENERIC_NAME = "traceElementStatusGenericName",
 
+
+  SPECIFIC_CALIBRATION_HISTORY_LIST_GRID_CONTAINER = 'specificCalibrationHistoryListGridContainer',
+  SPECIFIC_CALIBRATION_HISTORY_LIST_GENERIC_NAME = 'specificCalibrationHistoryListGenericName',
+
+  // Specific Calibration Copy Wizard Grids
+  SPECIFIC_CALIBRATION_COPY_WIZ_LIST_GRID_CONTAINER = 'specificCalibrationCopyWizListGridContainer',
+  SPECIFIC_CALIBRATION_COPY_WIZ_LIST_GENERIC_NAME = 'specificCalibrationCopyWizListGenericName',
+  SPECIFIC_CALIBRATION_COPY_WIZ_CURR_SELECT_GRID_CONTAINER = 'specificCalibrationCopyWizCurrSelectGridContainer',
+  SPECIFIC_CALIBRATION_COPY_WIZ_CURR_SELECT_GENERIC_NAME = 'specificCalibrationCopyWizCurrSelectGenericName',
+  SPECIFIC_CALIBRATION_COPY_WIZ_PREV_DATA_GRID_CONTAINER = 'specificCalibrationCopyWizPrevDataGridContainer',
+  SPECIFIC_CALIBRATION_COPY_WIZ_PREV_DATA_GENERIC_NAME = 'specificCalibrationCopyWizPrevDataGenericName',
+
 }
 
 export enum FIND_FORM_USE_CASES {

@@ -141,6 +141,7 @@ import { ViewDpmResultsModule } from "./serializedTestInspection/snProcess/viewD
 import { LoggedInUsersModule } from "./accessControl/acAdministration/acGeneral/loggedInUsers/loggedInUsers.module";
 import { TraceableElementTransactionsModule } from "./serializedTestInspection/snGeneral/traceableElementTransactions/traceableElementTransactions.module";
 import { RiFaiModule } from "./riAdministration/riFai/riFai.module";
+import { SpecificCalibrationModule } from "./codeMaintenance/specificCalibration/specificCalibration.module";
 
 @NgModule({
   imports: [
@@ -290,6 +291,7 @@ import { RiFaiModule } from "./riAdministration/riFai/riFai.module";
     TraceableElementTransactionsModule,
     RiFaiModule,
     TraceElementStatusModule,
+    SpecificCalibrationModule,
   ],
   entryComponents: []
 })

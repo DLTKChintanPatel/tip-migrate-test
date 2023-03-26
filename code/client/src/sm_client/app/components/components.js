@@ -69,7 +69,7 @@ import './auditAdministration/amCommonCriteria/amCommonCriteria';
 // import './auditAdministration/auditObjectiveComments/auditObjectiveComments';
 // import './auditAdministration/amPassFailCode/amPassFailCode';
 // import './auditAdministration/amEscalation/amEscalation';
-import './codeMaintenance/specificCalibration/specificCalibration';
+// import './codeMaintenance/specificCalibration/specificCalibration';
 // import riPriorityByPoLineNumber from './receivingInspection/riProcess/riPriorityByPoLineNumber/riPriorityByPoLineNumber';
 // import riSkipLotGeneral from './riAdministration/riSkipLotGeneral/riSkipLotGeneral';
 // import './ipInspectAdministration/ipGlobalParams1/ipGlobalParams';
@@ -235,7 +235,7 @@ export default angular.module('app.components', [
     'app.trainingmanagement',
     //'app.approvalgroup',
     //'app.dmtype',
-    'app.specificcalibration',
+    // 'app.specificcalibration',
     //'app.assetfamily',
     //'app.dmtypeescalation'
     //'app.assetinventory',
