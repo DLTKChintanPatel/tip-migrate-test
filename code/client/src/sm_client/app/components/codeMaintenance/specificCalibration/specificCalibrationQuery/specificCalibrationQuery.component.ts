@@ -35,10 +35,6 @@ export class SpecificCalibrationQueryComponent extends SpecificCalibrationCommon
         this.toolTypeFindFormComponent.componentSetter(element);
     }
 
-    /* @ViewChild(AssetNumberFindFormComponent) set assetNumberFindFormInit(element: AssetNumberFindFormComponent) {
-        this.domain.assetNumberFindFormComponent.componentSetter(element);
-    } */
-
     constructor(public specificCalibrationQueryService: SpecificCalibrationQueryService, public specificCalibrationService: SpecificCalibrationService,
         public domain: SpecificCalibrationDomain, public tipSharedService: TipSharedService) {
         super('specificCalibrationQuery', specificCalibrationService, domain, tipSharedService);

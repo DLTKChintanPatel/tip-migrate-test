@@ -58,9 +58,6 @@ export class SpecificCalibrationCopyWizardModalComponent extends SpecificCalibra
     critListGridData: GtCalCriteria[];
 
     isCritCreated: boolean;
-    /* @ViewChild(AssetNumberFindFormComponent) set assetNumberFindFormInit(component: AssetNumberFindFormComponent) {
-        this.domain.assetNumberFindFormComponent.componentSetter(component);
-    } */
 
     constructor(public specificCalibrationService: SpecificCalibrationService, public specificCalibrationCopyWizardModalService: SpecificCalibrationCopyWizardModalService,
         public domain: SpecificCalibrationDomain, public tipSharedService: TipSharedService) {
