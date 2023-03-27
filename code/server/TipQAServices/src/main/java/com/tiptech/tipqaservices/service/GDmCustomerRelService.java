@@ -23,6 +23,8 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Scope;
 import org.springframework.stereotype.Service;
 
+import static java.util.Objects.isNull;
+
 /**
  *
  * @author CSD5597
@@ -85,6 +87,9 @@ public class GDmCustomerRelService {
             gDmCustomerRelObj.setDmDocumentPk(req.getDmDocumentPk());
             gDmCustomerRelObj.setDateModified(dateUtils.getCurrentUTCDate());
             gDmCustomerRelObj.setWhoModified(userInfo.getLoginId());
+            if(StringHelper.isNullorEmpty(gDmCustomerRelObj.getNotification())){
+                gDmCustomerRelObj.setNotification("T");
+            }
             gDmCustomerRelDAO.saveGDmCustomerRel(gDmCustomerRelObj, isNew);
             //success = gDmCustomerRelObj.getGDmCustomerRelPk() != 0 ? "RECORD_UPDATE" : "RECORD_SAVE";
             //response.setMessage(success);
