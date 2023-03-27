@@ -2310,7 +2310,7 @@ import { PurchasingDetailUpdateRequestDTO } from './dto/purchasingDetailUpdateRe
 import { PurchasingDetailAuditTrailResponseDTO } from './dto/purchasingDetailAuditTrailResponseDTO.model';
 import { InspectionPlanRequestDTO } from './dto/inspectionPlanRequestDTO.model';
 import { InspectionPlanResponseDTO } from './dto/inspectionPlanResponseDTO.model';
-import { ShopFloorWorkOrderItem } from '../../components/shopFloorExecution/shopFloorExecution.types';
+import { ShopFloorWorkOrderItem, ShopFloorOperationInfo, ShopFloorWorkOrderStep } from '../../components/shopFloorExecution/shopFloorExecution.types';
 import { SecurityGroupSaveRequestDTO } from './dto/securityGroupSaveRequestDTO.model';
 import { SecurityGroupSaveResponseDTO } from './dto/securityGroupSaveResponseDTO.model';
 import { UpdateItemMasterUiConfigRequestDTO } from './dto/updateItemMasterUiConfigRequestDTO.model';
@@ -2565,9 +2565,10 @@ export class AngularDataService {
     mruMap: Map<string, string[]> = new Map();
     //TODO: migration: Check the type
     selectedWorkOrderData: ShopFloorWorkOrderItem;
-    currentOperationInfo: any;
-    originalOperationGridData: any[];
-    sfeOperationQuickGridData: any[];
+    ncData: NonconformanceDTO;
+    currentOperationInfo: ShopFloorOperationInfo;
+    originalOperationGridData: ShopFloorWorkOrderStep[];
+    sfeOperationQuickGridData: ShopFloorWorkOrderStep[];
 
     customElementIdCache: any;
     systemDelimiter: string;
@@ -9276,19 +9277,28 @@ export class AngularDataService {
         return this.doPut<ValidateInventoryForSingleUseItemNumberResponseDTO>('tc/validateLowerTcForSingleUseItemNumber', params);
     }
 
-    setSelectedWorkOrderData(data) {
+    setSelectedWorkOrderData(data: ShopFloorWorkOrderItem): void {
         this.selectedWorkOrderData = data;
     }
 
-    getSelectedWorkOrderData() {
+    getSelectedWorkOrderData(): ShopFloorWorkOrderItem {
         return this.selectedWorkOrderData;
     }
 
-    setCurrentOperationInfo(data) {
+    setNcData(result: NonconformanceDTO): void {
+        this.ncData = result;
+    }
+
+    getNcData(): NonconformanceDTO {
+        return this.ncData;
+    }
+
+
+    setCurrentOperationInfo(data: ShopFloorOperationInfo): void {
         this.currentOperationInfo = data;
     }
 
-    getCurrentOperationInfo() {
+    getCurrentOperationInfo(): ShopFloorOperationInfo {
         return this.currentOperationInfo;
     }
 
@@ -9466,11 +9476,11 @@ export class AngularDataService {
         return this.doPut<GetOpStepsInfoListForGroupCreationResponseDTO>('sf/verifyOpAndGetStepsListForGroupCreation', params, true);
     }
 
-    getOriginalOperationGridData() {
+    getOriginalOperationGridData(): ShopFloorWorkOrderStep[] {
         return this.originalOperationGridData;
     }
 
-    setOriginalOperationGridData(data) {
+    setOriginalOperationGridData(data: ShopFloorWorkOrderStep[]): void {
         this.originalOperationGridData = data;
     }
 

@@ -204,7 +204,7 @@
                     </a>
             </li>
             <li id="sfetransactions" role="presentation" uiSrefActive="active" style="max-width:19em">
-                <a id="sfe_transactions" attr.title="{{vari[0].TRANSACTIONS}}" class="inner_tab wrap-lablel" uiSref="app.shopfloorexecution.sfetransactions.sfetraceableelementtransactionslist"
+                <a id="sfe_transactions" (click)="showFirstPane()" attr.title="{{vari[0].TRANSACTIONS}}" class="inner_tab wrap-lablel" uiSref="app.shopfloorexecution.sfetransactions.sfetraceableelementtransactionslist"
                     aria-controls="tab_disposition" role="tab">
                         {{vari[0].TRANSACTIONS}}
                     </a>

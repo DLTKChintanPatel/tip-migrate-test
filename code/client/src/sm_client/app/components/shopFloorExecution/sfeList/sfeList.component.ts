@@ -134,7 +134,7 @@ export class SfeListComponent extends ShopFloorExecutionCommonController impleme
             if (queryType === 'SFE_WO') {
                 this.domain.infoWORoute.lastQuery = params;
             }
-            this.domain.QEChoice = params.QEChoice;
+            this.domain.QEChoice = (params.QEChoice && params.QEChoice != "NO_COND") ? params.QEChoice : this.domain.QEChoice;
             this.qeQueryBegin(true, params);
         }
     }
@@ -501,6 +501,7 @@ export class SfeListComponent extends ShopFloorExecutionCommonController impleme
     }
 
     showRouteOperationCheckBoxOnValueChangedFunction(data: any): void {
+        this.domain.isFromDashboard = false;
         if (data.value) {
             this.domain.setQueryType("SFE_WO_ROUTE");
         } else {
@@ -510,6 +511,7 @@ export class SfeListComponent extends ShopFloorExecutionCommonController impleme
             }
         }
         this.domain.current.showRouteOperations = data.value;
+        this.saveSessionVars();
         this.refreshData();
     }
 
@@ -609,9 +611,9 @@ export class SfeListComponent extends ShopFloorExecutionCommonController impleme
                 let customElementDataDTO: SnCustomElementDataDTO[] = [];
                 let startTime = null;
                 //Get current db time
-                self.dataService.getCurrentDBTime().then(result => {
+                self.shopFloorExecutionService.getCurrentDBTime().subscribe(result => {
                     //Create dto to save
-                    startTime = frmtDateToDate(result.data.currentDate, true);
+                    startTime = frmtDateToDate(result.currentDate, true);
                     let data: SnCustomElementDataDTO = {};
                     data.elementId = selectedRow.customDataSegments.startTime.timeControlElementId;
                     data.elapsedTime = 0;
@@ -649,9 +651,9 @@ export class SfeListComponent extends ShopFloorExecutionCommonController impleme
         self.performValidationForSelectedRow(selectedRow, true).then(cont => {
             if (cont) {
                 //Get current db time
-                this.dataService.getCurrentDBTime().then(result => {
+                this.shopFloorExecutionService.getCurrentDBTime().subscribe(result => {
                     //Create dto to save
-                    endTime = frmtDateToDate(result.data.currentDate, true);
+                    endTime = frmtDateToDate(result.currentDate, true);
                     let data: SnCustomElementDataDTO = {};
                     data.elementId = selectedRow.customDataSegments.endTime.timeControlElementId;
                     data.startTime = selectedRow.customDataSegments.startTime.elementValue;
@@ -1079,56 +1081,9 @@ export class SfeListComponent extends ShopFloorExecutionCommonController impleme
         }
     }
 
-    // getFormattingConditionFromDb() {
-    //     this.formattingConditions = [];
-    //     let params = this.createGUserSettingsDTO( "4", "GLOBAL_SETTING", "SFE_LIST_SETTINGS" );
-    //     return this.dataService.getGUserSettings( params ).then( result => {
-    //         if ( result.data.message ) {
-    //             this.warningMessage = result.data.message;
-    //             angular.element( '#warningMess' ).modal( 'show' );
-    //         } else if ( result.data.ldata ) {
-    //             let userSettingsdata = JSON.parse( result.data.ldata );
-    //             this.formattingConditions = userSettingsdata.formattingConditions;
-    //         } else {
-    //             this.formattingConditions = [];
-    //         }
-    //     } );
-    // }
-
     openConditionalFormattingModal(): void {
         this.conditionFormatComponent.openConditionFormat();
     }
-
-    // addEmptyCondition() {
-    //     this.formattingConditions.push({
-    //         color: "",
-    //         operator: "lessThan",
-    //         value: ""
-    //     })
-    // }
-
-    // deleteCondition(index) {
-    //     if( index !== -1 ) {
-    //         this.formattingConditions.splice(index, 1);
-    //     }
-    // }
-
-    // saveConditionalFormatting() {
-    //     angular.element( '#conditionalFormatting' ).modal( 'hide' );
-    //     let userSettings = {
-    //         "formattingConditions":   this.formattingConditions
-    //     };
-    //     let userSettingsString = angular.toJson( userSettings ); //Angular toJson strips out any $$ properties.
-    //     let params = this.createGUserSettingsDTO( "4", "GLOBAL_SETTING", "SFE_LIST_SETTINGS" );
-    //     params.lData = userSettingsString;
-    //     $log.info( "User Settings save obj:", params );
-    //     this.dataService.saveGUserSettings( params ).then( result =>{
-    //         if ( result.message ) {
-    //             this.warningMessage = result.message;
-    //             angular.element( '#warningMess' ).modal( 'show' );
-    //         }
-    //     } );
-    // }
 
     saveCustomElementData(customElementDataDTO: SnCustomElementDataDTO[], row: ShopFloorWorkOrderItem): Promise<any> {
         //Save the data

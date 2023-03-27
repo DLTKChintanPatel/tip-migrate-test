@@ -110,6 +110,7 @@ import { AssignedSerialNumberForWorkOrderDTO } from "../../common/dataservice/dt
 import { Column, DataType } from "devextreme/ui/data_grid";
 import { InfoDrilldownRequestDTO } from "../../common/dataservice/dto/infoDrilldownRequestDTO.model";
 import { LoadLayoutResponseDTO } from "../../common/dataservice/dto/loadLayoutResponseDTO.model";
+import { BatchInformationForWorkOrdersRequestDTO } from "../../common/dataservice/dto/batchInformationForWorkOrdersRequestDTO.model";
 
 export const TRANSPARENT_IMAGE = "R0lGODlhAQABAPAAAP///wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw==";
 export class ShopFloorExecutionCommonController extends BaseComponentController {
@@ -498,13 +499,13 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
                 this.domain.workOrderHasBatch = new Map();
             }
             if (!lodash.has(this.domain.workOrderHasBatch, workOrderListRow.workOrder)) {
-                let params = {
+                let params: BatchInformationForWorkOrdersRequestDTO = {
                     "workOrders":   [ workOrderListRow ],
                     "showGroupOp":  this.domain.showGroupOperationList ? 'T' : 'F',
                     "businessUnit": this.userData.businessUnit
                 };
-                return this.dataService.getBatchInformationForWorkOrders(params).then(result => {
-                    let data = result.data;
+                return firstValueFrom(this.shopFloorExecutionService.getBatchInformationForWorkOrders(params)).then(result => {
+                    let data = result;
                     if (data.message) {
                         this.showWarningMessageOk(data.message);
                         return false;

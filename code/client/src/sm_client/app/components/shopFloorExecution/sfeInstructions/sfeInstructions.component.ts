@@ -1012,8 +1012,8 @@ export class SfeInstructionsComponent extends ShopFloorExecutionCommonController
             return;
         } else if (!element.dataSource[element.bindValue3]) {
             //Stemp
-            this.dataService.getCurrentDBTime().then(result => {
-                element.dataSource[element.bindValue3] = frmtDateToDate(result.data.currentDate, true);
+            this.shopFloorExecutionService.getCurrentDBTime().subscribe(result => {
+                element.dataSource[element.bindValue3] = frmtDateToDate(result.currentDate, true);
                 this.updateTimeDurationFields(element);
                 // this.cureMaterialAllocationRecords(element);
             });
@@ -1756,8 +1756,8 @@ export class SfeInstructionsComponent extends ShopFloorExecutionCommonController
             return;
         } else if (!manualEntry && !element.dataSource[element.bindValue3]) {
             //Stamp
-            this.dataService.getCurrentDBTime().then(result => {
-                element.dataSource[element.bindValue3] = frmtDateToDate(result.data.currentDate, true);
+            this.shopFloorExecutionService.getCurrentDBTime().subscribe(result => {
+                element.dataSource[element.bindValue3] = frmtDateToDate(result.currentDate, true);
                 this.updateTimeDurationFields(element);
                 // this.cureMaterialAllocationRecords(element);
             });

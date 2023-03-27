@@ -192,7 +192,7 @@ export class SfeTestInspectCreateComponent extends ShopFloorExecutionCommonContr
         this.disableStartingSN = false;
         this.disOkButton = false;
         this.hasCanceledAttachmentBars = false;
-        this.partNumberMRUValues = this.dataService.getMRUList("partNumberMRU");
+        this.partNumberMRUValues = this.tipSharedService.angularDataService.getMRUList("partNumberMRU");
     }
     
     ngOnDestroy(): void {
@@ -924,7 +924,7 @@ export class SfeTestInspectCreateComponent extends ShopFloorExecutionCommonContr
             this.componentDetails.defectQty = this.dataObject.defectQty;
             componentArr = [ this.componentDetails ];
             if (this.componentDetails.partNumber) {
-                this.dataService.addMRUEntry('partNumberMRU', this.componentDetails.partNumber);
+                this.tipSharedService.angularDataService.addMRUEntry('partNumberMRU', this.componentDetails.partNumber);
             }
         }
         componentArr.forEach(row => {
@@ -2292,7 +2292,7 @@ export class SfeTestInspectCreateComponent extends ShopFloorExecutionCommonContr
 
     saveDateCodeEntry(): void {
         if (this.currentDateCodeEntry.partNumber) {
-            this.dataService.addMRUEntry('partNumberMRU', this.currentDateCodeEntry.partNumber);
+            this.tipSharedService.angularDataService.addMRUEntry('partNumberMRU', this.currentDateCodeEntry.partNumber);
         }
         this.dateCodeEntry = lodash.cloneDeep(this.currentDateCodeEntry);
     }
