@@ -2564,9 +2564,12 @@ import { TraceElementStatusUpdateDeleteRequestDTO } from './dto/traceElementStat
 import { ExistingCriteriaRequestDTO } from './dto/existingCriteriaRequestDTO.model';
 import { ExistingCriteriaResponseDTO } from './dto/existingCriteriaResponseDTO.model';
 import { CopyGtCalCritsRequestDTO } from './dto/copyGtCalCritsRequestDTO.model';
-import { SupplierListResponseDTO } from './dto/supplierListResponseDTO.model';
+import { DuplicateSrCategoryResponseDTO } from './dto/duplicateSrCategoryResponseDTO.model';
 import { SrCategoryRequestDTO } from './dto/srCategoryRequestDTO.model';
 import { SrCategoryResponseDTO } from './dto/srCategoryResponseDTO.model';
+import { SrCategoryUpdateRequestDTO } from './dto/srCategoryUpdateRequestDTO.model';
+import { SrCategoryUpdateResponseDTO } from './dto/srCategoryUpdateResponseDTO.model';
+import { SupplierListResponseDTO } from './dto/supplierListResponseDTO.model';
 import { SupplierSiteCodeRequestDTO } from './dto/supplierSiteCodeRequestDTO.model';
 import { SupplierSiteCodeListDTO } from './dto/supplierSiteCodeListDTO.model';
 import { BaseSupplierRequestDTO } from './dto/baseSupplierRequestDTO.model';
@@ -2626,6 +2629,7 @@ import { VendorSurveyCreateOrUpdateResponseDTO } from './dto/vendorSurveyCreateO
 import { SupplierRatingDTO } from './dto/supplierRatingDTO.model';
 import { SupplierRatingHistoryRequestDTO } from './dto/supplierRatingHistoryRequestDTO.model';
 import { SupplierRatingListDTO } from './dto/supplierRatingListDTO.model';
+
 
 const HTTP = new WeakMap();
 const Q = new WeakMap();
@@ -11182,6 +11186,26 @@ getSecGrpToRskTypeRelList(params: SecGrpRelListRequestDTO) {
 
     createMultipleGtCriteriaFromCopyWiz(params: CopyGtCalCritsRequestDTO) {
         return this.doPut<BaseDTO>('gt/createMultipleGtCriteriaFromCopyWiz', params);
+    }
+
+    getSupplierHistoryComments(params: MemoRequestDTO) {
+        return this.doPut<MemoResponseDTO>('memo', params);
+    }
+
+    getSrCategoryData(params: SrCategoryRequestDTO) {
+        return this.doPut<SrCategoryResponseDTO>('configuration/suppliercategory/get', params);
+    }
+
+    saveSrCategory(params: SrCategoryUpdateRequestDTO) {
+        return this.doPut<SrCategoryUpdateResponseDTO>('configuration/suppliercategory/update', params);
+    }
+
+    deleteSrCategory(params: SrCategoryUpdateRequestDTO) {
+        return this.doPut<SrCategoryUpdateResponseDTO>('configuration/suppliercategory/delete', params);
+    }
+
+    checkForDupplicateCategory(params: SrCategoryRequestDTO) {
+        return this.doPut<DuplicateSrCategoryResponseDTO>('configuration/suppliercategory/getduplicatecategory', params);
     }
 
     getSupplierListData(params: QueryRequestDTO) {

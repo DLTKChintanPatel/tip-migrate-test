@@ -1578,6 +1578,20 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
   SPECIFIC_CALIBRATION_COPY_WIZ_PREV_DATA_GRID_CONTAINER = 'specificCalibrationCopyWizPrevDataGridContainer',
   SPECIFIC_CALIBRATION_COPY_WIZ_PREV_DATA_GENERIC_NAME = 'specificCalibrationCopyWizPrevDataGenericName',
 
+  // Supplier Category
+  SUPPLIER_CATEGORY_LIST_GRID_CONTAINER = 'supplierCategoryListGridContainer',
+  SUPPLIER_CATEGORY_LIST_GRID_GENERIC_NAME = 'supplierCategoryListGridGenericName',
+  REC_DELIVERY_GRID_CONTAINER = 'recDeliveryGridContainer',
+  REC_DELIVERY_GRID_GENERIC_NAME = 'recDeliveryGridGenericName',
+  NC_SCALE_GRID_CONTAINER = 'ncScaleGridContainer',
+  NC_SCALE_GRID_GENERIC_NAME = 'ncScaleGridGenericName',
+  PO_DELIVERY_GRID_CONTAINER = 'poDeliveryGridContainer',
+  PO_DELIVERY_GRID_GENERIC_NAME = 'poDeliveryGridGenericName',
+  QIC_WEIGHTS_GRID_CONTAINER = 'qicWeightsGridContainer',
+  QIC_WEIGHTS_GRID_GENERIC_NAME = 'qicWeightsGridGenericName',
+  SUPPLIER_CATEGORY_HISTORY_GRID_CONTAINER = 'supplierCategoryHistoryGridContainer',
+  SUPPLIER_CATEGORY_HISTORY_GRID_GENERIC_NAME = 'supplierCategoryHistoryGridGenericName',
+
   // Supplier Master
   SUPPLIER_MASTER_PART_STATUS_GRID_CONTAINER = 'smPartStatusGridContainer',
   SUPPLIER_MASTER_PART_STATUS_GENERIC_NAME = 'smPartStatusGenericName',
