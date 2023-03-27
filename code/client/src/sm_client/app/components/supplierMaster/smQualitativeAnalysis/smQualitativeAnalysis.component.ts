@@ -8,7 +8,7 @@ import { SupplierMasterService } from "../supplierMaster.svc";
 import { SupplierMasterDomainNew } from "../supplierMasterNew.domain";
 import { SmQualitativeAnalysisService } from "./smQualitativeAnalysis.service";
 import { GRID_CONTAINERS_GENERIC_NAMES, MESSAGE_DIALOG_BOX } from '../../common/enums-angular';
-import { getGridInstance, GridComponent, gridGetSelectedRowsDataAll } from '../../tipBasicComponents/grid/grid.component';
+import { GridComponent } from '../../tipBasicComponents/grid/grid.component';
 import { TipGridConfig } from '../../tipBasicComponents/grid/grid.types';
 import { GridHelper } from '../../tipBasicComponents/grid/gridHelper.util';
 import { TipAttachmentBarComponent, TipAttachmentBarSaveAttachmentGrpEvent, TipAttachmentSettings } from '../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
@@ -335,7 +335,7 @@ export class SmQualitativeAnalysisComponent extends SupplierMasterCommonControll
         TipAttachmentBarComponent.cancelAttachmentBars(this.getAllAttachmentBars()).then(() => {
             this.smQAGridData = lodash.cloneDeep(this.originalSmQAGridData);
             this.recordEdited = false;
-            let dataGrid: dxDataGrid = getGridInstance(this.smQAGridContainer);
+            let dataGrid: dxDataGrid = this.smQAGrid.getGridInstance();
             if (dataGrid) {
                 dataGrid.refresh();
             }
@@ -343,12 +343,12 @@ export class SmQualitativeAnalysisComponent extends SupplierMasterCommonControll
     }
 
     getSelectedRow(): SrQicRanks {
-        let rows: SrQicRanks[] = gridGetSelectedRowsDataAll(this.smQAGridContainer);
+        let rows: SrQicRanks[] = this.smQAGrid.getGridInstance().getSelectedRowsData();
         return rows[0];
     }
 
     getSelectedRowAudit(): SrQicRanksAudit {
-        let rows: SrQicRanksAudit[] = gridGetSelectedRowsDataAll(this.smQAAuditGridContainer);
+        let rows: SrQicRanksAudit[] = this.smQAAuditGrid.getGridInstance().getSelectedRowsData();
         return rows[0];
     }
 
@@ -388,8 +388,7 @@ export class SmQualitativeAnalysisComponent extends SupplierMasterCommonControll
     }
 
     getSrQicRanksAuditTrail(): void {
-        let dataGrid: dxDataGrid = getGridInstance(this.smQAGridContainer);
-        let rows: SrQicRanks[] = dataGrid.getSelectedRowsData();
+        let rows: SrQicRanks[] = this.smQAGrid.getGridInstance().getSelectedRowsData();
         if (!rows || rows.length == 0) {
             this.showMessageBox('AT_LEAST_ONE_ROW', MESSAGE_DIALOG_BOX.OK);
             return;

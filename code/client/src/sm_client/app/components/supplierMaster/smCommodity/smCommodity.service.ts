@@ -53,7 +53,7 @@ export class SmCommodityService {
                 "dataField":    'commRefNum',
                 "caption":      lang['COMMODITY_CODE'],
                 "cellTemplate": (container, options: ColumnCellTemplateData<SrCommodityStatusResponseDTO, SrCommodityStatusResponseDTO>) => {
-                    container[0].innerText = options.data.commRefNum ? options.data.commRefNum : "";
+                    $(container)[0].innerText = options.data.commRefNum ? options.data.commRefNum : "";
                 },
                 "lookup": {
                     "dataSource":  self.comodityCodeList,
@@ -85,7 +85,7 @@ export class SmCommodityService {
                 "dataField":    'supplierStatus',
                 "caption":      lang['SM_SUPPLIER_STATUS'],
                 "cellTemplate": (container, options: ColumnCellTemplateData<SrCommodityStatusResponseDTO, SrCommodityStatusResponseDTO>) => {
-                    container[0].innerText = options.data.supplierStatus ? options.data.supplierStatus : "";
+                    $(container)[0].innerText = options.data.supplierStatus ? options.data.supplierStatus : "";
                 },
                 "lookup": {
                     "dataSource":  self.supplierStatusCodeList,

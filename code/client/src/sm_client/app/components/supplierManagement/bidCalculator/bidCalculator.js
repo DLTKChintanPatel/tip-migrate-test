@@ -18,7 +18,7 @@ import supplierFindFormModule from '../../common/supplierFindForm/supplierFindFo
 
 let bidCalculator = angular.module('bidcalculator', [
     'ui.router', 'ui.bootstrap', 'app.common', 'grid', 'dx', 'ui.bootstrap',
-    'ui.sortable', 'adminuidrawer', 'tipqauicomponent', partNumberFindFormModule.name, supplierFindFormModule.name
+    'ui.sortable', TipAdminUIDrawer.name, 'tipqauicomponent', partNumberFindFormModule.name, supplierFindFormModule.name
 ])
     .config(($stateProvider, $urlRouterProvider)=>{
         $urlRouterProvider.otherwise('/');

@@ -9,7 +9,7 @@ import { SupplierMasterDomainNew } from "../supplierMasterNew.domain";
 import { SmProcessCapabilityService } from "./smProcessCapability.service";
 import { DxHtmlEditorComponent } from 'devextreme-angular';
 import { GRID_CONTAINERS_GENERIC_NAMES, MESSAGE_DIALOG_BOX } from '../../common/enums-angular';
-import { getGridInstance, GridComponent, gridGetRowIndexByKey, gridGetSelectedRowsDataAll, gridSaveEditData } from '../../tipBasicComponents/grid/grid.component';
+import { GridComponent } from '../../tipBasicComponents/grid/grid.component';
 import { TipGridConfig } from '../../tipBasicComponents/grid/grid.types';
 import { GridHelper } from '../../tipBasicComponents/grid/gridHelper.util';
 import { TipAttachmentBarComponent, TipAttachmentBarSaveAttachmentGrpEvent, TipAttachmentSettings } from '../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
@@ -264,7 +264,7 @@ export class SmProcessCapabilityComponent extends SupplierMasterCommonController
         };
         gridConfig.onEditingStart = (e: EditingStartEvent<ProcessCapabilityDTO, ProcessCapabilityDTO>) => {
             $log.info('onEditingStart', e);
-            let currentRow: number = gridGetRowIndexByKey(this.smProcessCapabilityGridContainer, e.key);
+            let currentRow: number = e.component.getRowIndexByKey(e.key);
             if (this.selectedRowIndex !== currentRow) {
                 e.component.selectRows([e.key], false);
             }
@@ -282,10 +282,10 @@ export class SmProcessCapabilityComponent extends SupplierMasterCommonController
         gridConfig.onSelectionChanged = (e: SelectionChangedEvent<ProcessCapabilityDTO, ProcessCapabilityDTO>) => {
             let doSave: boolean = false;
             if (e.selectedRowsData.length > 0) {
-                let currentRow: number = gridGetRowIndexByKey(this.smProcessCapabilityGridContainer, e.selectedRowsData[0]);
+                let currentRow: number = e.component.getRowIndexByKey(e.selectedRowKeys[0]);
                 if ((typeof this.selectedRowIndex != 'undefined') && (this.selectedRowIndex !== currentRow) && (currentRow != -1)) {
                     doSave = true;
-                    gridSaveEditData(this.smProcessCapabilityGridContainer).then(() =>  {
+                    e.component.saveEditData().then(() =>  {
                         this.targetRow = e.currentDeselectedRowKeys[0];
                         let promise: Promise<void> = Promise.resolve();
                         if (this.targetRow) {
@@ -367,7 +367,7 @@ export class SmProcessCapabilityComponent extends SupplierMasterCommonController
     }
 
     getSelectedRow(): ProcessCapabilityDTO {
-        let rows: ProcessCapabilityDTO[] = gridGetSelectedRowsDataAll(this.smProcessCapabilityGridContainer);
+        let rows: ProcessCapabilityDTO[] = this.smProcessCapabilityGrid.getGridInstance().getSelectedRowsData();
         return rows[0];
     }
 
@@ -456,7 +456,7 @@ export class SmProcessCapabilityComponent extends SupplierMasterCommonController
     }
 
     deleteProcessCapability(): void {
-        let dataGrid: dxDataGrid = getGridInstance(this.smProcessCapabilityGridContainer);
+        let dataGrid: dxDataGrid =  this.smProcessCapabilityGrid.getGridInstance();
         let rowData: ProcessCapabilityDTO[] = dataGrid.getSelectedRowKeys();
         if (rowData) {
             let index: number = dataGrid.getRowIndexByKey(rowData[0]);
@@ -495,8 +495,7 @@ export class SmProcessCapabilityComponent extends SupplierMasterCommonController
         if (insertingSingle) {
             selectedRows = rowData;
         } else {
-            let dataGrid: dxDataGrid = getGridInstance(this.processCodesSelectGridContainer);
-            selectedRows = dataGrid.getSelectedRowsData();
+            selectedRows = this.smProcessCapabilityGrid.getGridInstance().getSelectedRowsData();
         }
         if (!selectedRows) {
             return;

@@ -196,11 +196,6 @@ export class SmPartCertificationService {
             },
             {
                 "alignment": 'center',
-                "dataField": 'partGroup',
-                "caption":   lang['PART_GROUP']
-            },
-            {
-                "alignment": 'center',
                 "dataField": 'businessUnit',
                 "caption":   lang['BUSINESS_UNIT']
             }

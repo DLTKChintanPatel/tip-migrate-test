@@ -158,14 +158,6 @@ export class SmAssociatedDocumentsService {
         let columns: TipGridColumn[] = [
             {
                 "alignment": 'center',
-                //// cellTemplate: (container, options) => {
-                ////     if(options.data.businessUnit) {
-                ////         container.append($compile(`<i class="glyphicon glyphicon-info-sign"></i>`)($scope));
-                ////     }
-                //// }
-            },
-            {
-                "alignment": 'center',
                 "dataField": 'docTitle',
                 "caption":   lang['TITLE']
             },

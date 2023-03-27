@@ -61,7 +61,7 @@ export class SmProcessCapabilityService {
                 "dataField":    'status',
                 "caption":      lang['CAPABILITY'],
                 "cellTemplate": (container, options) => {
-                    container[0].innerText = options.data.status ? options.data.status : "";
+                    $(container)[0].innerText = options.data.status ? options.data.status : "";
                 },
                 "lookup": {
                     "dataSource":  capabilityCodes,

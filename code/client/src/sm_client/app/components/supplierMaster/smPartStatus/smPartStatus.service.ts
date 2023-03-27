@@ -85,7 +85,7 @@ export class SmPartStatusService {
                 "dataField":    'supplierStatus',
                 "caption":      lang['PART_SUPPLIER_STATUS'],
                 "cellTemplate": (container, options) => {
-                    container[0].innerText = options.data.supplierStatus ? options.data.supplierStatus : "";
+                    $(container)[0].innerText = options.data.supplierStatus ? options.data.supplierStatus : "";
                 },
                 "lookup": {
                     "dataSource":  self.supplierStatusList,
@@ -128,7 +128,7 @@ export class SmPartStatusService {
                 "dataField":    'hostOrganization',
                 "caption":      lang['HOST_ORGANIZATION'],
                 "cellTemplate": (container, options) => {
-                    container[0].innerText = options.data.hostOrganization ? options.data.hostOrganization : "";
+                    $(container)[0].innerText = options.data.hostOrganization ? options.data.hostOrganization : "";
                 },
                 "lookup": {
                     "dataSource":  self.hostOrganizationList,

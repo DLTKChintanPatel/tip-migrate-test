@@ -9,7 +9,7 @@ import { SupplierMasterDomainNew } from "../supplierMasterNew.domain";
 import { SmPartCertificationService } from "./smPartCertification.service";
 import { DxHtmlEditorComponent } from 'devextreme-angular';
 import { GRID_CONTAINERS_GENERIC_NAMES, MESSAGE_DIALOG_BOX } from '../../common/enums-angular';
-import { getGridInstance, GridComponent, gridGetRowIndexByKey, gridGetSelectedRowsDataAll, gridSaveEditData } from '../../tipBasicComponents/grid/grid.component';
+import { GridComponent } from '../../tipBasicComponents/grid/grid.component';
 import { TipGridConfig } from '../../tipBasicComponents/grid/grid.types';
 import { GridHelper } from '../../tipBasicComponents/grid/gridHelper.util';
 import { TipAttachmentBarComponent, TipAttachmentBarSaveAttachmentGrpEvent, TipAttachmentSettings } from '../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
@@ -189,6 +189,7 @@ export class SmPartCertificationComponent extends SupplierMasterCommonController
         this.partListGridHelper = new GridHelper(this.dataService, this.partListGridContainer, this.partListGenericName, this.partListGrid.getGridInstance());
         this.smPartCertificationGridConfig = this.getPartCertGridConfig();
         this.partListGridConfig = this.getPartListGridConfig();
+        this.setEditorConfig();
         
     }
 
@@ -340,7 +341,7 @@ export class SmPartCertificationComponent extends SupplierMasterCommonController
             if (!this.isSkipLotEnabled) {
                 e.component.columnOption("skipLotApproved", "showInColumnChooser", this.isSkipLotEnabled);
             }
-            let keys: SupplierPartCertificationDTO[] = this.smPartCertificationGrid.getGridInstance().getSelectedRowKeys();
+            let keys: SupplierPartCertificationDTO[] = e.component.getSelectedRowKeys();
             if (keys.length == 0) {
                 e.component.selectRowsByIndexes([0]);
                 this.updateViews();
@@ -372,7 +373,7 @@ export class SmPartCertificationComponent extends SupplierMasterCommonController
 
         gridConfig.onCellClick = (e: CellClickEvent<SupplierPartCertificationDTO, SupplierPartCertificationDTO>) => {
             $log.info('onCellClick ', e);
-            let selectionMode: string = getGridInstance(this.smPartCertificationGridContainer).option('selection.mode');
+            let selectionMode: any = e.component.option('selection.mode');
             if (selectionMode != 'multiple') {
                 e.component.selectRows([e.key], false);
             }
@@ -381,10 +382,10 @@ export class SmPartCertificationComponent extends SupplierMasterCommonController
         gridConfig.onSelectionChanged = (e: SelectionChangedEvent<SupplierPartCertificationDTO, SupplierPartCertificationDTO>) => {
             let doSave: boolean = false;
             if (e.selectedRowsData.length > 0) {
-                let currentRow: number = gridGetRowIndexByKey(this.smPartCertificationGridContainer, e.selectedRowsData[0]);
+                let currentRow: number = e.component.getRowIndexByKey(e.selectedRowKeys[0]);
                 if ((typeof this.selectedRowIndex != 'undefined') && (this.selectedRowIndex !== currentRow) && (currentRow != -1)) {
                     doSave = true;
-                    gridSaveEditData(this.smPartCertificationGridContainer).then(() => {
+                    e.component.saveEditData().then(() => {
                         this.targetRow = e.currentDeselectedRowKeys[0];
                         let promise: Promise<void> = Promise.resolve();
                         if (this.targetRow) {
@@ -541,7 +542,7 @@ export class SmPartCertificationComponent extends SupplierMasterCommonController
     }
 
     getSelectedRow(): SupplierPartCertificationDTO {
-        let rows: SupplierPartCertificationDTO[] = gridGetSelectedRowsDataAll(this.smPartCertificationGridContainer);
+        let rows: SupplierPartCertificationDTO[] = this.smPartCertificationGrid.getGridInstance().getSelectedRowsData();
         return rows[0];
     }
 
@@ -613,8 +614,7 @@ export class SmPartCertificationComponent extends SupplierMasterCommonController
             return;
         }
         if (this.selectedCertFlag || this.certRevCode || this.clearExistingCertRev) {
-            let dataGrid: dxDataGrid = getGridInstance(this.smPartCertificationGridContainer);
-            let keys: SupplierPartCertificationDTO[] = dataGrid.getSelectedRowKeys() ?? [];
+            let keys: SupplierPartCertificationDTO[] = this.smPartCertificationGrid.getGridInstance().getSelectedRowKeys() ?? [];
             for (let key of keys) {
                 key.certificationFlag = this.selectedCertFlag ? this.selectedCertFlag : key.certificationFlag;
                 key.pnCertRevCode = this.clearExistingCertRev ? "" : (this.certRevCode ? this.certRevCode : key.pnCertRevCode);
@@ -625,9 +625,9 @@ export class SmPartCertificationComponent extends SupplierMasterCommonController
 
     toggleSelection(): void {
         if (this.multipleSelection) {
-            getGridInstance(this.smPartCertificationGridContainer).option('selection.mode', 'multiple');
+            this.smPartCertificationGrid.getGridInstance().option('selection.mode', 'multiple');
         } else {
-            getGridInstance(this.smPartCertificationGridContainer).option('selection.mode', 'single');
+            this.smPartCertificationGrid.getGridInstance().option('selection.mode', 'single');
         }
     }
 
@@ -674,22 +674,22 @@ export class SmPartCertificationComponent extends SupplierMasterCommonController
         };
         this.partListGridConfig = this.getPartListGridConfig();
         this.partListGridData = [];
-        if (getGridInstance(this.partListGridContainer)) {
-            getGridInstance(this.partListGridContainer).option('selection.mode', this.gridSelectionMode);
+        let dataGrid: dxDataGrid = this.partListGrid.getGridInstance();
+        if (dataGrid) {
+            dataGrid.option('selection.mode', this.gridSelectionMode);
         }
         this.smPartCertificationService.getPartNumberList(request).subscribe(data =>{
             if (data.message) {
                 $log.info('error retriving partnumberList', data.message);
             } else {
                 this.partListGridData = data.gItemMasterList;
-                getGridInstance(this.partListGridContainer).option('selection.mode', this.gridSelectionMode);
+                dataGrid.option('selection.mode', this.gridSelectionMode);
             }
         });
     }
 
     massInsert(): void {
-        let dataGrid: dxDataGrid = getGridInstance(this.partListGridContainer);
-        let keys: GItemMaster[] = dataGrid.getSelectedRowKeys();
+        let keys: GItemMaster[] = this.partListGrid.getGridInstance().getSelectedRowKeys();
         if (keys.length > 0) {
             keys?.forEach(key => this.initNewRow(key));
             this.savePartCertification(true);
