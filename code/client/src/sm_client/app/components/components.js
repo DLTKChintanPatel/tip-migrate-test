@@ -21,7 +21,6 @@ import './serializedTestInspection/snModuleSetup/snParams/snParams';
 import './transfer/transfer';
 import './dashboard/dashboard';
 // import './auditProcess/auditProcess';
-import './supplierCategory/supplierCategory';
 import './codeMaintenance/codeMaintenance';
 //import './codeMaintenance/operationCodeOld/operationCode';
 //import './codeMaintenance/specificInstruction/specificInstruction';
