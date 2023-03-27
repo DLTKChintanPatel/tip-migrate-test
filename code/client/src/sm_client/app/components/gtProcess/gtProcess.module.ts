@@ -1,27 +1,27 @@
 import { CommonModule } from "@angular/common";
 import { NgModule } from "@angular/core";
 import { UIRouterModule } from "@uirouter/angular";
-import { GtProcessQueryModule } from './gtProcessQuery/gtProcessQuery.module';
-import { GtProcessListModule } from './gtProcessList/gtProcessList.module';
-import { GtProcessFormViewModule } from './gtProcessFormView/gtProcessFormView.module';
 import { GtProcess }  from './gtProcess.component';
 import { gtProcessState } from './gtProcess.state';
 import { FormsModule } from "@angular/forms";
 import { TipEmailReportModule } from "../tipBasicComponents/tip-email-report/tip-email-report.module";
+import { GridModule } from "../tipBasicComponents/grid/grid.module";
+import { TipDownloadFileModule } from "../tipBasicComponents/tip-download-file/tip-download-file.module";
+import { GtProcessIdentModule } from "./gtProcessIdent/gtProcessIdent.module";
 
 @NgModule({
   imports: [
     FormsModule,
     CommonModule,
     TipEmailReportModule,
+    GridModule,
+    TipDownloadFileModule,
     UIRouterModule.forChild({
       states: [
         gtProcessState
       ]
     }),
-    GtProcessQueryModule,
-    GtProcessListModule,
-    GtProcessFormViewModule,
+    GtProcessIdentModule,
   ],
   declarations: [ GtProcess ],
   entryComponents: []

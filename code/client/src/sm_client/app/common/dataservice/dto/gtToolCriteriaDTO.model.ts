@@ -54,7 +54,7 @@ export interface gtToolCriteriaDTO extends BaseDTO {
     instructionMtsn?: number;
     instructionText?: string;
     resultText?: string;
-    attachment?: byte[];
+    attachment?: any[];
     attachmentGrpViewable?: number;
     preloadQtyType?: string;
     sampleSize?: number;

@@ -21,8 +21,8 @@
             {{ vari[0].REVERSE }}
             </button>
             <button class="btn btn-primary" type="button" (click)="openPreviewCriteriaModal()" [disabled]="domain.recordEdited || !canInitiate()" attr.title="{{vari[0].PREVIEW_CRITERIA}}" style="width: 140px;">{{vari[0].PREVIEW_CRITERIA}}</button>
-            <button class="btn btn-primary" attr.title="{{domain.recordLockStatusMessage}}" (click)="" [hidden]="domain.lockedSn == 0 && !domain.lockedByOther"><i class="fa fa-lock fa-lg"></i></button>
-            <button class="btn" attr.title="{{vari[0].RECORD_IS_NOT_LOCKED}}" (click)="" [hidden]="domain.lockedSn != 0 || domain.lockedByOther" [disabled]="domain.viewOnlyUser"><i class="fa fa-unlock fa-lg"></i></button>
+            <button class="btn btn-primary" attr.title="{{domain.recordLockStatusMessage}}" [hidden]="domain.lockedSn == 0 && !domain.lockedByOther"><i class="fa fa-lock fa-lg"></i></button>
+            <button class="btn" attr.title="{{vari[0].RECORD_IS_NOT_LOCKED}}" [hidden]="domain.lockedSn != 0 || domain.lockedByOther" [disabled]="domain.viewOnlyUser"><i class="fa fa-unlock fa-lg"></i></button>
             <button class="btn" attr.title="{{vari[0].BEGINNING}}" [disabled]="!allowPrevGT()" (click)="firstGT()">
                 <i class="glyphicon glyphicon-step-backward noMargin"></i>
             </button>
@@ -105,7 +105,7 @@
                                 <label attr.title="{{vari[0].ASSET_NUMBER}}">{{vari[0].ASSET_NUMBER}}</label>
                             </div>
                             <div class="col-sm-6">
-                                <input type="text" class="form-control input-width" [(ngModel)]="assetNumber" readonly name="none" autocomplete="off"
+                                <input type="text" class="form-control input-width" [(ngModel)]="assetNumber" readonly name="assetNumber" autocomplete="off"
                                 (focus)="helpModalListener(vari[0].ASSET_NUMBER, 'Asset_Number', 'f3e1cf74587efb786c7cd04fd0814ff60870b55468c049602447c34175855a40:0')" >
                             </div>
                         </div>
@@ -114,7 +114,7 @@
                                 <label attr.title="{{typeLabel}}">{{typeLabel}}</label>
                             </div>
                             <div class="col-sm-6">
-                                <select [(ngModel)]="dynamicPrefixType" class="form-control input-width" ng-options="option.name for option in calibrationTypeList track by option.id">
+                                <select name="dynamicPrefixType" [(ngModel)]="dynamicPrefixType" class="form-control input-width" ng-options="option.name for option in calibrationTypeList track by option.id">
                                     <option *ngFor="let option of calibrationTypeList;trackBy: trackByFn;" [option.id]="x.typeCode">{{option.name}}</option>
                                 </select>
                             </div>
@@ -124,7 +124,7 @@
                                 <label attr.title="{{vari[0].TEMPERATURE}}">{{vari[0].TEMPERATURE}}</label>
                             </div>
                             <div class="col-sm-6">
-                                <input type="text" validate-number class="form-control input-width" [(ngModel)]="temperature"
+                                <input type="text" validate-number class="form-control input-width" [(ngModel)]="temperature" name="temperature"
                                 (focus)="helpModalListener(vari[0].TEMPERATURE, 'Temperature', 'f3e1cf74587efb786c7cd04fd0814ff60870b55468c049602447c34175855a40:1')">
                             </div>
                         </div>
@@ -133,7 +133,7 @@
                                 <label attr.title="{{vari[0].HUMIDITY}}">{{vari[0].HUMIDITY}}</label>
                             </div>
                             <div class="col-sm-6">
-                                <input type="text" validate-number class="form-control input-width" [(ngModel)]="humidity"
+                                <input type="text" validate-number class="form-control input-width" [(ngModel)]="humidity" name="humidity"
                                 (focus)="helpModalListener(vari[0].HUMIDITY, 'Humidity', 'f3e1cf74587efb786c7cd04fd0814ff60870b55468c049602447c34175855a40:2')" >
                             </div>
                         </div>
@@ -166,7 +166,7 @@
                                 <label attr.title="{{vari[0].ASSET_NUMBER}}">{{vari[0].ASSET_NUMBER}}</label>
                             </div>
                             <div class="col-sm-6">
-                                <input type="text" class="form-control input-width" [(ngModel)]="assetNumber" readonly name="none" autocomplete="off"
+                                <input type="text" class="form-control input-width" [(ngModel)]="assetNumber" name="assetNumber" readonly name="none" autocomplete="off"
                                 (focus)="helpModalListener(vari[0].ASSET_NUMBER, 'Asset_Number', 'f3e1cf74587efb786c7cd04fd0814ff60870b55468c049602447c34175855a40:3')" >
                             </div>
                         </div>
@@ -175,7 +175,7 @@
                                 <label attr.title="{{vari[0].TEMPERATURE}}">{{vari[0].TEMPERATURE}}</label>
                             </div>
                             <div class="col-sm-6">
-                                <input type="text" validate-number class="form-control input-width" [(ngModel)]="temperature"
+                                <input type="text" validate-number class="form-control input-width" [(ngModel)]="temperature" name="temperature"
                                 (focus)="helpModalListener(vari[0].TEMPERATURE, 'Temperature', 'f3e1cf74587efb786c7cd04fd0814ff60870b55468c049602447c34175855a40:4')" >
                             </div>
                         </div>
@@ -184,7 +184,7 @@
                                 <label attr.title="{{vari[0].DYNAMIC_PREFIX_TYPE}}">{{vari[0].HUMIDITY}}</label>
                             </div>
                             <div class="col-sm-6">
-                                <input type="text" validate-number class="form-control input-width" [(ngModel)]="humidity"
+                                <input type="text" validate-number class="form-control input-width" [(ngModel)]="humidity" name="humidity"
                                 (focus)="helpModalListener(vari[0].HUMIDITY, 'Humidity', 'f3e1cf74587efb786c7cd04fd0814ff60870b55468c049602447c34175855a40:5')" >
                             </div>
                         </div>
@@ -200,21 +200,21 @@
                         </div>
                         <div class="row">
                             <div class="col-sm-6">
-                                <button type="button" class="btn btn-default" class="form-control input-width" (click)="performAllPmDue()" attr.title="{{vari[0].PERFORM_ALL_PM_DUE}}">{{ vari[0].PERFORM_ALL_PM_DUE}} </button>
+                                <button type="button" class="btn btn-default" class="form-control input-width" (click)="performAllPmDue()"  name="performAllPmDue" attr.title="{{vari[0].PERFORM_ALL_PM_DUE}}">{{ vari[0].PERFORM_ALL_PM_DUE}} </button>
                             </div>
                             <div class="col-sm-6">
-                                <button type="button" class="btn btn-default" class="form-control input-width" (click)="resetToSelectedPm()" attr.title="{{vari[0].RESET_TO_SELECTED_PM}}">{{ vari[0].RESET_TO_SELECTED_PM}} </button>
+                                <button type="button" class="btn btn-default" class="form-control input-width" (click)="resetToSelectedPm()" name="resetToSelectedPm" attr.title="{{vari[0].RESET_TO_SELECTED_PM}}">{{ vari[0].RESET_TO_SELECTED_PM}} </button>
                             </div>
                         </div>
                         <div class="row">
                             <div class='col-xs-12'>
-                                <tipgrid 
-                                    gridcontainer="procedureCodeGridContainer"
-                                    gridconfig="procedureListGridConfig"
-                                    results="procedureCodeList"
-                                    lang="vari[0]"
-                                    pagescope="vm">
-                                </tipgrid>
+                            <tip-grid-angular #procedureListGrid
+                                [gridContainer]="procedureCodeGridContainer"
+                                [gridConfig]="procedureListGridConfig"
+                                [results]="procedureCodeList"
+                                [stateGenericName]="procedureCodeGridGenericName"
+                                [lang]="vari[0]">
+                            </tip-grid-angular>
                             </div>
                         </div>
                     </div>
@@ -245,7 +245,13 @@
             <div class="modal-body">
                 <div class="row">
                     <div class="col-md-12">
-                        <tipgrid gridcontainer="gtPreviewCritGridContainer" gridconfig="gtPreviewCritGridConfig" results="domain.gtPreviewCriteria" lang="vari[0]" pagescope="vm"></tipgrid>
+                        <tip-grid-angular #gtPreviewCritGrid
+                            [gridContainer]="gtPreviewCritGridContainer"
+                            [gridConfig]="gtPreviewCritGridConfig"
+                            [results]="domain.gtPreviewCriteria"
+                            [stateGenericName]="gtPreviewCritGridGenericName"
+                            [lang]="vari[0]">
+                        </tip-grid-angular>
                     </div>
                 </div>
             </div>
@@ -269,7 +275,7 @@
                 <h5 class="modal-title text-center">{{vari[0].GT_PROCESS}}</h5>
                 <div class="modal-title text-right">
                     <button type="button" class="btn-sm" data-dismiss="modal">{{vari[0].CANCEL}}</button>
-                    <button type="button" style="margin-left: 10px;" class="btn btn-default" (click)="emailReport()"><i class="glyphicon glyphicon-envelope noMargin"></i></button></button>
+                    <button type="button" style="margin-left: 10px;" class="btn btn-default" (click)="emailReport()"><i class="glyphicon glyphicon-envelope noMargin"></i></button>
                     <button type="button" class="btn-sm btn-primary" (click)="downloadReport()"><i
                             class="glyphicon glyphicon-download-alt noMargin"></i></button>
                 </div>
@@ -419,3 +425,4 @@
 
 
 <tip-email-report [vari]="vari"></tip-email-report>
+<tip-download-file [vari]="vari"></tip-download-file>

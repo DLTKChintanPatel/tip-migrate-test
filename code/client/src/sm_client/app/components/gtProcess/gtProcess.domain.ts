@@ -4,11 +4,14 @@
 import { Injectable } from '@angular/core';
 import lodash from 'lodash';
 import { EventQueueService } from '../../appEvent/event.queue.service';
+import { GtProcessResponseDTO } from '../../common/dataservice/dto/gtProcessResponseDTO.model';
 import { DomainEventTypes} from '../codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.types';
+import { TipDownloadFileComponent } from '../tipBasicComponents/tip-download-file/tip-download-file.component';
 
 
 
-export type GtProcessDomainEventTypes = DomainEventTypes;
+export type GtProcessDomainEventTypes = DomainEventTypes | 'GT_PROCESS_CHANGED'
+| 'RECORD_CHANGED';
 
 @Injectable({
   providedIn: 'root',
@@ -16,13 +19,13 @@ export type GtProcessDomainEventTypes = DomainEventTypes;
 export class GtProcessDomain extends EventQueueService<GtProcessDomainEventTypes, any>{
     memoMap: Map<any, any>;
     isStateFromGtUIConfig: boolean;
-    gtSelectRow: {};
+    gtSelectRow: any;
     gtProcessListGridData: any[];
     flagChange: boolean;
     gtMapSource: any;
     recordEdited: boolean;
     newRecord: boolean;
-    selectedGtProcessData: any[];
+    selectedGtProcessData: GtProcessResponseDTO;
     toolCriteria: any[];
     lockedSn: number;
     gtCritRequiredTools: any[];
@@ -37,6 +40,24 @@ export class GtProcessDomain extends EventQueueService<GtProcessDomainEventTypes
     attachmentUpdated: boolean;
     toolCriteriaOrg: any;
     operationStatusList: any;
+    stateToReturn: any;
+    viewOnlyUser: boolean;
+    gtType: import("c:/TipGit/iframe/src/sm_client/app/common/dataservice/domain/gtType.model").GtType;
+    criteriaTabName: any;
+    resultTabName: any;
+    processChoice: string;
+    gtCalRecord: import("c:/TipGit/iframe/src/sm_client/app/common/dataservice/domain/gtCalRecord.model").GtCalRecord;
+    gtProcessIdent: any;
+    currentGtRecordIndex: number;
+    recordLockStatusMessage: any;
+    lockedByOther: boolean;
+    currentProcessChoice: string;
+    ncPwadmin: any;
+    tipDownloadFileComponent: TipDownloadFileComponent; 
+    locus: any;
+gtPreviewCriteria: any;
+    gtProcessOrig: any;
+    tipEmailReportComponent: import("c:/TipGit/iframe/src/sm_client/app/components/tipBasicComponents/tip-email-report/tip-email-report.component").TipEmailReportComponent;
 
     constructor () {
         super();
@@ -54,7 +75,7 @@ export class GtProcessDomain extends EventQueueService<GtProcessDomainEventTypes
         this.gtSelectRow = [];
         this.recordEdited = false;
         this.newRecord = false;
-        this.selectedGtProcessData = [];
+        this.selectedGtProcessData = {};
         this.toolCriteria = [];
         this.lockedSn = 0;
         this.gtCritRequiredTools = [];

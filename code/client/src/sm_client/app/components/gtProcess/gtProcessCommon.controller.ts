@@ -18,14 +18,15 @@ import { map } from 'rxjs/operators';
 import { pwAdminRequestDTO } from '../../common/dataservice/dto/pwAdminRequestDTO.model';
 import { GtReverseRequestDTO } from '../../common/dataservice/dto/gtReverseRequestDTO.model';
 import { ViewChild } from '@angular/core';
-import { downloadFileFromServer } from '../common/downloadFile/downloadFile.controller';
-import { openEmailReport } from '../common/emailReport/emailReport.controller';
 import { TipEmailReportComponent } from '../tipBasicComponents/tip-email-report/tip-email-report.component';
 import { firstValueFrom } from '../../utils/observableUtils';
+import { GtProcessDomain } from './gtProcess.domain';
+import { DownloadAttachmentHttpParams } from '../tipBasicComponents/tip-download-file/tip-download-file.component';
+import { GridHelper } from '../tipBasicComponents/grid/gridHelper.util';
  
  
 export class GtProcessCommonController extends BaseComponentController {
-    domain: any;
+    domain: GtProcessDomain;
     procedureCodeGridContainer: string;
     calibrationTypeList: { id: string; name: any; }[];
     defaultPmType: any;
@@ -44,7 +45,7 @@ export class GtProcessCommonController extends BaseComponentController {
     enableInitOk: boolean;
     segmentScope: any;
     notificationService: any;
-    processReport: any;
+    processReport: any = {};
     gtPreviewCritGridContainer: string;
     gtPreviewCritGridConfig: any;
     gtInspectMessage: any;
@@ -52,17 +53,24 @@ export class GtProcessCommonController extends BaseComponentController {
     ynSelect: string;
     detailedMeasurementDisable: boolean;
     stateParams: StateParams;
-    @ViewChild(TipEmailReportComponent) tipEmailReportComponent: TipEmailReportComponent;
+    
+    self: any;
+    downloadParams: DownloadAttachmentHttpParams;
+    procedureCodeGridGenericName: string;
+    procedureCodeGridGridHelper: GridHelper;
+    gtPreviewCritGridGenericName: GRID_CONTAINERS_GENERIC_NAMES;
  
-    constructor(name: string, dataService: DataService, uiRouter : UIRouter, tipSharedService: TipSharedService,public gtProcessService: GtProcessService) {
+    constructor(name: string, dataService: DataService, uiRouter : UIRouter, tipSharedService: TipSharedService,public gtProcessService: GtProcessService,gtProcessDomain : GtProcessDomain) {
         super(name, dataService, uiRouter, null, tipSharedService);
+        this.domain = gtProcessDomain;
     }
 
-    onInit() {
+    init() {
         super.onInit();
         this.name = "gtProcess";
         this.domain.allAttachmentBarSettings = [];
         this.procedureCodeGridContainer = GRID_CONTAINERS_GENERIC_NAMES.PROCEDURE_CODE_LIST_GRID_CONTAINER;
+        this.procedureCodeGridGenericName = GRID_CONTAINERS_GENERIC_NAMES.PROCEDURE_CODE_LIST_GENERIC_NAME;
         this.stateParams = this.tipSharedService.uiRouter.globals.params;
         this.domain.stateToReturn = this.domain.stateToReturn ? this.domain.stateToReturn : this.stateParams.stateToReturn;
         if (this.stateParams && this.stateParams.accessType && this.stateParams.accessType == "E") {
@@ -73,9 +81,6 @@ export class GtProcessCommonController extends BaseComponentController {
 
         this.getNcPwadmin();
         this.activate();
-    }
-
-    init() {
         this.calibrationTypeList = [
             { "id": 'I', "name": this.vari[0].INSPECTION_CALIBRATION },
             { "id": 'N', "name": this.vari[0].NEW_ARTICLE },
@@ -166,7 +171,7 @@ export class GtProcessCommonController extends BaseComponentController {
             }
         } else { //PM
             this.defaultPmType = this.pmTypeList.find(x => x.name === this.domain.gtSelectRow.pmType);
-            this.procedureListGridConfig = this.getProcedureListGridConfigs(null);
+            this.procedureListGridConfig = this.getProcedureListGridConfigs();
             this.getMasterPreventiveMaintenance().then(data => {
                 //Prepare the procedure code list
                 this.procedureCodeList = this.allPreventMaintenanceData.filter(item => item.pmStatus == 'N');
@@ -285,7 +290,7 @@ export class GtProcessCommonController extends BaseComponentController {
             });
     }
 
-    getProcedureListGridConfigs (self) {
+    getProcedureListGridConfigs () {
         let gridConfig = GridComponent.getGridDefaultConfig(); //Load default config from Grid Component
         gridConfig.columns = this.gtProcessService.getProcedureListGridColumns( this.vari[0] );
         gridConfig.selection = {
@@ -546,6 +551,7 @@ export class GtProcessCommonController extends BaseComponentController {
     openPreviewCriteriaModal() {
         if (this.domain.gtSelectRow.inspStatus == 'W') {
             this.gtPreviewCritGridContainer = GRID_CONTAINERS_GENERIC_NAMES.GT_PREVIEW_CRIT_GRID_CONTAINER;
+            this.gtPreviewCritGridGenericName = GRID_CONTAINERS_GENERIC_NAMES.GT_PREVIEW_CRIT_GRID_GENERIC_NAME;
             this.gtPreviewCritGridConfig = this.getGtPreviewCritGridConfig(this);
             this.getPreviewCrit();
         } else {
@@ -659,9 +665,9 @@ export class GtProcessCommonController extends BaseComponentController {
             "lockSN":       lockSn,
             "moduleCode":   "GT"
         };
-        return this.tipSharedService.angularDataService.recordLockStatus(params).pipe(
+        return firstValueFrom(this.tipSharedService.angularDataService.recordLockStatus(params).pipe(
             map(response => response.body)
-            ).subscribe( result => {
+            )).then( result => {
             if (result && result) {
                 if ( result.isLocked && result.lockedBy != this.userData.loginId) {
                     this.domain.recordLockStatusMessage = this.generateRecordLockInfoMessage(result);
@@ -698,8 +704,7 @@ export class GtProcessCommonController extends BaseComponentController {
             let message = this.generateRecordLockInfoMessage(data);
             this.domain.recordLockStatusMessage = lodash.cloneDeep(message);
             this.domain.lockedByOther = true;
-            this.messageDialogBoxService.show(message, MESSAGE_DIALOG_BOX.OK).then(() => {
-            });
+            this.messageDialogBoxService.show(message, MESSAGE_DIALOG_BOX.OK);
         } else if (data.isLocked && data.lockedBy == this.userData.loginId) {
             this.domain.recordLockStatusMessage = this.generateRecordLockInfoMessage(data);
             this.handleRecordLockForSameUserOnNotificationArrived(data, "GT", {
@@ -856,7 +861,9 @@ export class GtProcessCommonController extends BaseComponentController {
         if (this.validateRequestData()) {
             let params = this.prepParamsForReport();
             if (params && params.toolNumList && params.toolNumList.length) {
-                downloadFileFromServer('POST', 'gt/getGtProcessReport', params);
+                this.downloadParams = {method: 'POST', name: 'gt/getGtProcessReport', fields: params};
+                this.domain.tipDownloadFileComponent
+                .downloadFileFromServer(this.downloadParams);
             }
         }
         return;
@@ -871,7 +878,7 @@ export class GtProcessCommonController extends BaseComponentController {
     }
 
     emailReport() {
-        this.tipEmailReportComponent.openEmailReport({emailClass: "GtProcessReportRequestDTO", emailParams: this.prepParamsForReport()});
+        this.domain.tipEmailReportComponent.openEmailReport({emailClass: "GtProcessReportRequestDTO", emailParams: this.prepParamsForReport()});
     }
 
     prepParamsForReport() {

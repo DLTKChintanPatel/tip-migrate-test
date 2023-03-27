@@ -135,6 +135,7 @@ import { DefaultCalibrationModule } from "./codeMaintenance/defaultCalibration/d
 import { DmHeaderPageModule } from "./codeMaintenance/dmHeaderPage/dmHeaderPage.module";
 import { ProgramToNcrApprovalRelationModule } from "./nonconformance/ncAdministration/ncGeneral/programToNcrApprovalRelation/programToNcrApprovalRelation.module";
 import { ProjectToNcrApprovalRelationModule } from "./nonconformance/ncAdministration/ncGeneral/projectToNcrApprovalRelation/projectToNcrApprovalRelation.module";
+import { GtProcessModule } from "./gtProcess/gtProcess.module";
 
 @NgModule({
   imports: [
@@ -278,6 +279,7 @@ import { ProjectToNcrApprovalRelationModule } from "./nonconformance/ncAdministr
     DmHeaderPageModule,
     ProgramToNcrApprovalRelationModule,
     ProjectToNcrApprovalRelationModule,
+    GtProcessModule,
   ],
   entryComponents: []
 })

@@ -1,57 +1,57 @@
-// LINT_TAG DD134A28ECB366C3550B187EDFDE7E1926A1F0ED03D4C48FD22186C0BC818F1D
-'use strict';
+// // LINT_TAG DD134A28ECB366C3550B187EDFDE7E1926A1F0ED03D4C48FD22186C0BC818F1D
+// 'use strict';
 
-import { Component, OnInit, OnDestroy, Inject, ViewChild} from '@angular/core';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import DataService from '../../../../common/dataservice/dataService';
-import {UIRouter} from '@uirouter/angular';
-import { GtProcessQueryService } from './gtProcessQuery.service';
-import {GtProcessDomain} from '../gtProcess.domain';
-import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
-import {CODE_MAINTENANCE_TABS, MESSAGE_DIALOG_BOX} from '../../../../components/common/enums-angular';
-import BaseComponentController from '../../../baseComponent.controller';
-import { GenericCodeMaintenanceQueryComponent } from '../../genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQuery.component';
+// import { Component, OnInit, OnDestroy, Inject, ViewChild} from '@angular/core';
+// import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+// import DataService from '../../../../common/dataservice/dataService';
+// import {UIRouter} from '@uirouter/angular';
+// import { GtProcessQueryService } from './gtProcessQuery.service';
+// import {GtProcessDomain} from '../gtProcess.domain';
+// import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
+// import {CODE_MAINTENANCE_TABS, MESSAGE_DIALOG_BOX} from '../../../../components/common/enums-angular';
+// import BaseComponentController from '../../../baseComponent.controller';
+// import { GenericCodeMaintenanceQueryComponent } from '../../genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQuery.component';
 
-@Component({
-	selector: 'gt-process-query',
-	templateUrl: './gtProcessQuery.html'
-  })
-export class GtProcessQuery extends BaseComponentController implements OnInit, OnDestroy {
-    gtProcessQueryService: GtProcessQueryService;
-    dataService: DataService;
-    vari: any[];
-    domain: GtProcessDomain;
-    messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+// @Component({
+// 	selector: 'gt-process-query',
+// 	templateUrl: './gtProcessQuery.html'
+//   })
+// export class GtProcessQuery extends BaseComponentController implements OnInit, OnDestroy {
+//     gtProcessQueryService: GtProcessQueryService;
+//     dataService: DataService;
+//     vari: any[];
+//     domain: GtProcessDomain;
+//     messageDialogBoxService: MessageDialogBoxService;
+//     uiRouter: UIRouter;
     
 
-    @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;
+//     @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;
 
-    constructor(gtProcessQueryService: GtProcessQueryService, 
-            gtProcessDomain: GtProcessDomain, tipSharedService: TipSharedService) {
-        super("gtProcessQuery", tipSharedService.dataService, tipSharedService.uiRouter, gtProcessDomain, tipSharedService);
+//     constructor(gtProcessQueryService: GtProcessQueryService, 
+//             gtProcessDomain: GtProcessDomain, tipSharedService: TipSharedService) {
+//         super("gtProcessQuery", tipSharedService.dataService, tipSharedService.uiRouter, gtProcessDomain, tipSharedService);
         
-        this.gtProcessQueryService = gtProcessQueryService;
-        this.dataService = tipSharedService.dataService;
-        this.domain = gtProcessDomain;
-        this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
-        this.uiRouter = tipSharedService.uiRouter;
-        this.vari = this.dataService.languageObject;
-    }
+//         this.gtProcessQueryService = gtProcessQueryService;
+//         this.dataService = tipSharedService.dataService;
+//         this.domain = gtProcessDomain;
+//         this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
+//         this.uiRouter = tipSharedService.uiRouter;
+//         this.vari = this.dataService.languageObject;
+//     }
 
-    ngOnInit(): void {
-        super.onInit();
-    }
+//     ngOnInit(): void {
+//         super.onInit();
+//     }
 
-    ngOnDestroy(): void {
-        super.onDestroy();
-    }
+//     ngOnDestroy(): void {
+//         super.onDestroy();
+//     }
 
-    queryData(){
-        // Add your query logic here
+//     queryData(){
+//         // Add your query logic here
 
-        // Use following method to navigate to list tab
-        this.queryComponent.navToTab(CODE_MAINTENANCE_TABS.LIST);
-    }
+//         // Use following method to navigate to list tab
+//         this.queryComponent.navToTab(CODE_MAINTENANCE_TABS.LIST);
+//     }
 
-}
+// }

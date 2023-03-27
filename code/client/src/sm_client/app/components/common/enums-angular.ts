@@ -1480,6 +1480,7 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
   PROCEDURE_CODE_LIST_GRID_CONTAINER = "procedureCodeGridContainer",
 
   GT_PREVIEW_CRIT_GRID_CONTAINER = "gtPreviewCritGridContainer",
+  GT_PREVIEW_CRIT_GRID_GENERIC_NAME = "gtPreviewCritGridGenericName",
 }
 
 export enum FIND_FORM_USE_CASES {

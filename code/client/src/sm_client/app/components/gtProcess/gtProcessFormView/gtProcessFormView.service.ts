@@ -1,17 +1,17 @@
-// LINT_TAG 844590BE7C5BC94E76731EB79338BE855FAB0BBAE377F4C511398A90EF9789BE
-'use strict';
-import { Injectable } from '@angular/core';
-import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
+// // LINT_TAG 844590BE7C5BC94E76731EB79338BE855FAB0BBAE377F4C511398A90EF9789BE
+// 'use strict';
+// import { Injectable } from '@angular/core';
+// import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 
-@Injectable({
-    providedIn: 'root',
-})
+// @Injectable({
+//     providedIn: 'root',
+// })
   
-export class GtProcessFormViewService {
-    angularDataService: AngularDataService;
+// export class GtProcessFormViewService {
+//     angularDataService: AngularDataService;
 
-    constructor(angularDataService: AngularDataService) {
-        this.angularDataService = angularDataService;
-    }
-}
+//     constructor(angularDataService: AngularDataService) {
+//         this.angularDataService = angularDataService;
+//     }
+// }
 
