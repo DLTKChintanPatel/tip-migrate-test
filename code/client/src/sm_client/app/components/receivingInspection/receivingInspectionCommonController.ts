@@ -1,0 +1,1689 @@
+// LINT_TAG BFAE5FCF68B93A9D5699CCF90B88E7419D257480A15A9CDF2DC81B36496E9DE7
+'use strict';
+import $log from 'hlog';
+import { openEmailReport } from './../common/emailReport/emailReport.controller';
+import { NotificationService } from '../../common/notification/notification.svc';
+import { ReceivingInspectionService } from './receivingInspection.service';
+import { ReceivingInspectionDomain } from './receivingInspection.domain';
+import { TipSharedService } from '../../sharedTools/tipSharedService.service';
+import lodash from 'lodash';
+import { isNullOrEmpty, isNullOrUndefined } from '../../utils/objectUtils';
+import { dateToFrmtDate, dateToFrmtDateDetailed, dateToFrmtDateDetailedWithoutAmPm, frmtDateToDate } from '../../utils/dateUtils';
+import BaseComponentController, { CleanUpEvents, StateTransitionInfo } from '../baseComponent.controller';
+import { TipQaUiElement } from '../tipBasicComponents/tip-qa-ui/tip-qa-ui.types';
+import { uiLayoutUtils } from '../../utils/uiLayoutUtils';
+import { TipGridConfig } from '../tipBasicComponents/grid/grid.types';
+import { firstValueFrom } from '../../utils/observableUtils';
+import { pwAdminRequestDTO } from '../../common/dataservice/dto/pwAdminRequestDTO.model';
+import { RiTransactDTO } from '../../common/dataservice/dto/riTransactDTO.model';
+import { PartStatusResponseDTO } from '../../common/dataservice/dto/partStatusResponseDTO.model';
+import { RiClauseDTO } from '../../common/dataservice/dto/riClauseDTO.model';
+import { RiPoLineItem } from '../../common/dataservice/domain/riPoLineItem.model';
+import { RecordLockingRequestDTO } from '../../common/dataservice/dto/recordLockingRequestDTO.model';
+import { LazyLoadedChildHelper } from '../../sharedTools/LazyLoadedChildHelper';
+import { DataSegmentFindFormComponent } from '../common/findFormAngular/dataSegmentFindForm/dataSegmentFindForm.component';
+import { TipAttachmentBarComponent } from '../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
+
+ export class ReceivingInspectionCommonController extends BaseComponentController{
+    loading: boolean;
+   //$q: any;
+    partNumberMRUValues:any;
+    validMatchingSiWithReceiver: boolean;
+    selectSIDefer: any;
+    autoFillWithSelectedSI: boolean;
+    selectedSIRecord: any;
+    riSelectSIModalHasClosed: boolean;
+    canCreateSiModule: boolean;
+    canCreateSiSetup: boolean;
+    isCustomElementUpdated: boolean;
+    saveFunction: Function;
+    transactList: RiTransactDTO[];
+    siteCodes: string[];
+    userAcceptedWarnings: string[];
+    reinspectionConfirmed: any;
+    validData: boolean;
+    confirmMessage: string;
+    messageKey: string;
+    processReport: any = {};
+    detailedMeasurementDisable: boolean;
+    srPartStatusData: PartStatusResponseDTO;
+    hasCustomElement: boolean;
+    customDataDivArray: any;
+    isFromRiUIConfig: boolean;
+    criticalView: TipQaUiElement[] = [];
+    RIDrawerView: TipQaUiElement[] = [];
+    revisionView: TipQaUiElement[] = [];
+    performNextStep: any;
+    isModifyKeyDataOkClicked: boolean;
+    keyDataOriginalData: RiTransactDTO[];
+    previewCriteriaFields: any = {};
+    fromKeyData: boolean;
+    purchasingDetailsConfig: TipGridConfig<any>;
+    clauseList: RiClauseDTO[];
+    riPoLineItem: RiPoLineItem;
+    disableAttachSettings: any;
+    poLineAttachSettings: any;
+    clauseAttachSettings: any;
+    clauseIdNotesText: any;
+    saveKeyDataToDbFunction: Function;
+    state: string;
+    poLineText: any;
+    poLineHeaderText: any;
+    riSubTierAssociationsToSave:any;
+    dataSegmentFindForm = new LazyLoadedChildHelper<DataSegmentFindFormComponent>();
+    
+    constructor( name: string, public receivingInspectionService: ReceivingInspectionService,  public domain: ReceivingInspectionDomain, 
+        public notificationService: NotificationService, public tipSharedService: TipSharedService, public loadRiSetupData?: boolean) {
+        super(name,  tipSharedService.dataService, tipSharedService.uiRouter, domain, tipSharedService);
+       
+        if (!this.domain.startMs) {
+            this.domain.startMs = this.dataService.getStartMs();
+        }
+     
+        this.userData = this.dataService.getUser().getUserData(); this.receivingInspectionService = receivingInspectionService;
+      
+        this.partNumberMRUValues = this.dataService.getMRUList("partNumberMRU");
+     
+       
+        this.domain.allAttachmentBarSettings = [];
+        this.domain.allAttachmentBarComponents = [];
+      
+       
+        if (!this.domain.riPwadmin) {
+            this.getRiPwadmin();
+        }
+        
+        let self = this;
+        // $scope.$on('UPDATE_LANG', function (event, arg) {
+        //     this.vari = this.dataService.returnLanguage();
+        // });
+        this.subscribeToEventQueueService(this.domain, "UPDATE_LANG", (event) => {
+            this.vari = this.dataService.returnLanguage();
+        });
+
+        if (!this.tipSharedService.stateInfoService.getPreviousState().includes('receivinginspection')) {
+            //this.domain.clear();  //Doing so RI doesn't work if user use MRU to come to RI screen
+            this.domain.setRiSetup({});
+            this.clearSourceInspQueryCheckBox();
+        }
+
+        this.loading = false;
+        this.domain.isScreenReadOnly = true;
+        if (this.userData && this.userData.menuAccessMap["RIfrmRIInspect2"] && this.userData.menuAccessMap["RIfrmRIInspect2"].accessType == 'E') {
+            this.domain.isScreenReadOnly = false;
+        }
+        this.domain.readOnlyRiRecord = this.isReadOnlyInspectionRecord();
+
+        if (this.objectIsEmpty(this.domain.riSetup)) {
+            if (this.loadRiSetupData) {
+               this.riSetupData();
+           }
+        } else {
+            this.canCreateSiSetup = this.domain.riSetup.activateSrcInsp == 'T';
+        }
+
+        if (this.objectIsEmpty(this.domain.riPwAdmin)) {
+            this.getPwAdmin();
+        } else {
+            this.canCreateSiModule = (this.domain.riPwAdmin && this.domain.riPwAdmin.recordSourceInsp == 'T');
+        }
+
+        super.activate();
+        this.validateUnAuthorizedAccess("RIfrmRIInspect2");
+    }
+    
+
+    // checkAssignTraceCodesActive() {
+    //     return this.$q((resolve, reject) => {
+    //         if (this.domain.riSetup.allowAutoGenTraceCode == 'T') {
+    //             if (this.domain.modifiedRiIdentRec.riRecord.programCode) {
+    //                 let params = {
+    //                     "programCode": this.domain.modifiedRiIdentRec.riRecord.programCode,
+    //                     "businessUnit": this.userData.businessUnit
+    //                 };
+    //                 this.dataService.getProgramCode(params).then(result => result.data).then(data => {
+    //                     if (data.programRecord) {
+    //                         if (data.programRecord.useAutogenTraceInRi == 'T') {
+    //                             resolve(true);
+    //                         } else {
+    //                             resolve(false);
+    //                         }
+    //                     } else {
+    //                         resolve(false);
+    //                     }
+    //                 })
+    //             } else {
+    //                 resolve(true);
+    //             }
+    //         } else {
+    //             resolve(false);
+    //         }
+    //     });
+    // }
+
+    // assignTraceCodes (transactList) {
+    //     return this.checkAssignTraceCodesActive().then(active => {
+    //         if (active) {
+    //             if (this.domain.riSetup.traceCodeMethod == 'L') {
+    //                 let current = 1;
+    //                 for (let item of transactList) {
+    //                     item.traceCode = this.userData.businessUnit + this.domain.modifiedRiIdentRec.riRecord.receiverNum + `000${current}`.slice(-3);
+    //                     current++;
+    //                 }
+    //             } else {
+    //                 let current = this.domain.riSetup.lastShortValueUsed;
+    //                 if (!/^[A-Z]*$/.test(current)) {
+    //                     current = 'AAAAA';
+    //                 }
+    //                 current = this.convertLettersToNumber();
+    //                 for (let item of transactList) {
+    //                     item.traceCode = `AAAAA${this.convertNumberToLetters(current)}`.slice(-5);
+    //                     current++;
+    //                 }
+    //             }
+    //         }
+    //     });
+    // }
+
+    // convertLettersToNumber (letters) {
+    //     let current = 0;
+    //     for (let letter of letters) {
+    //         current = (current * 26) + (letter.charCodeAt() - 'A'.charCodeAt());
+    //     }
+    //     return current;
+    // }
+
+    // convertNumberToLetters (number) {
+    //     let letters = '';
+    //     while (number > 0) {
+    //         let digit = number % 26;
+    //         letters = String.fromCharCode(digit + 'A'.charCodeAt()) + 'A';
+    //         number = Math.floor(number / 26);
+    //     }
+    //     while (letters.length < 5) {
+    //         letters = 'A' + letters;
+    //     }
+    //     return letters;
+    // }
+
+    reinspectRecord() {
+        this.domain.modifiedRiIdentRec.riRecord.reinspect = 'T';
+        this.criticalView.forEach(obj => {
+            if (obj.bindValue == 'reinspect') obj.isReadOnly = true;
+        });
+        uiLayoutUtils.setEmptyDataSourceIfNullAndDefaultValues(this.criticalView);
+    }
+
+    /**Called when user click on Add Data segment from NC Type setup */
+    addDataSegment() {
+        let findFormParams = {
+            "appliesTo": "RI"
+        };
+
+        this.dataSegmentFindForm.loadComponent().then(element => {
+            element.showFindForm(findFormParams);
+        });
+    }
+
+    /**Called when user click on Ok button in data segment find form*/
+    dataSegmentFindFormGridClickOK(selectedRow) {
+        let selectedElements = selectedRow.length > 0 ? selectedRow : null;
+        if (selectedElements) {
+            for (let i = 0; i < selectedElements.length; i++) {
+                let duplicateElement = this.domain.lookUpUIElementById[selectedElements[i].elementId];
+                if (duplicateElement) {
+                   this.tipSharedService.messageDialogBoxAngularService.show(this.vari[0].DUPLICATE_DATA_SEGMENT_IN_TAB, this.enums.MESSAGE_DIALOG_BOX.OK);
+                } else {
+                    let newElementToAdd = lodash.cloneDeep(selectedElements[i]);
+                    // newElementToAdd.isRequired = 'T';
+                    this.prepareElementToDisplay(newElementToAdd, true);
+                    this.RIDrawerView.push(newElementToAdd);
+                    this.domain.lookUpUIElementById[newElementToAdd.id] = newElementToAdd;
+                    this.hasCustomElement = true;
+                    this.isCustomElementUpdated = true;
+                    this.domain.dispatchEvent("ADD_RI_DATA_SEGMENT");
+                }
+            }
+        }
+    }
+
+    updateCustomElementValidations(self) {
+        if (this.domain.lookUpUIElementById) {
+            for (var key in this.domain.lookUpUIElementById) {
+                if (this.domain.lookUpUIElementById[key].isCustomElement) {
+                    if ( this.name == "receivingInspectionIdentification") {
+                        if (this.domain.lookUpUIElementById[key].orignalCanFlowOver != this.domain.lookUpUIElementById[key].canFlowOver) {
+                            this.domain.lookUpUIElementById[key].orignalCanFlowOver = this.domain.lookUpUIElementById[key].canFlowOver;
+                            this.isCustomElementUpdated = true;
+                        }
+                        if (this.domain.lookUpUIElementById[key].originalIsLocked != this.domain.lookUpUIElementById[key].isLocked) {
+                            this.domain.lookUpUIElementById[key].originalIsLocked = this.domain.lookUpUIElementById[key].isLocked;
+                            this.isCustomElementUpdated = true;
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    /**Call this function for each custom element */
+    prepareElementToDisplay(elementToView, isFieldReadOnly = false) {
+        elementToView.id = elementToView.elementId;
+        elementToView.isRequired = elementToView.isRequired === "T" ? true : false;
+        elementToView.mruCapable = elementToView.mruCapable === "T" ? true : false;
+        isFieldReadOnly = isFieldReadOnly || this.isFromRiUIConfig || this.domain.isScreenReadOnly;
+        elementToView.isReadOnly = isFieldReadOnly;
+        elementToView.isVisible = true;
+        elementToView.isCustomElement = true;
+        elementToView.canDelete = false;
+
+        if (this.name == "receivingInspectionIdentification") {
+            elementToView.canFlowOver = elementToView.canFlowOver === "T" ? true : false;
+            elementToView.isLocked = elementToView.isLocked === "T" ? true : false;
+            //copy original value forcanFlowOver
+            elementToView.orignalCanFlowOver = lodash.cloneDeep(elementToView.canFlowOver);
+            elementToView.originalIsLocked = lodash.cloneDeep(elementToView.isLocked);
+        }
+
+        if (this.isFromRiUIConfig) {
+            elementToView.typeCodeSetup = true;
+            elementToView.typeCodeChangeEvent = () => {
+                //todo
+                //this.updateRiSetup(this);
+            };
+        }
+
+        if (elementToView.elementType === 'timeControlled') {
+            elementToView.width = "col-xs-12 col-sm-8 col-md-8"; //default is 'col-xs-12 col-sm-6 col-md-4'
+        } else if (elementToView.elementType == 'datetime') {
+            elementToView.elementType = 'datetimewithstamp';
+            elementToView.startStampClickEventName = 'startStampClickEvent';
+        }
+
+        if (this.name == "receivingInspectionIdentification") {
+            elementToView.isFlowOverIconVisible = true;
+            if (elementToView.elementType === 'receiverInterface') {
+                elementToView.isLockIconVisible = true;
+                elementToView.maxlength = 50;
+            }
+        }
+
+        //Convert String to JSON object
+        if (elementToView.attributes) {
+            let lData = JSON.parse(elementToView.attributes);
+            for (var key in lData) {
+                if (key == 'dropdownselection') {
+                    elementToView[key] = lData[key].map(element => {
+                        return element.trim().length > 0 ? element.trim() : element;
+                    });
+                } else {
+                    elementToView[key] = lData[key];
+                }
+            }
+        }
+        elementToView.dataSourceName = 'domain.customElementData';
+        elementToView.ngChangeEventName = "valueChanged";
+        elementToView.zoomMemoEventName = "openZoomMemoForm";
+        elementToView.bindValue = elementToView.elementId;
+        elementToView.bindValue2 = elementToView.elementId + 'ev2';
+        elementToView.bindValue3 = elementToView.elementId + 'ev3';
+        if (elementToView.defaultSelectedOption) {
+            this.domain.customElementData[elementToView.bindValue] = elementToView.defaultSelectedOption;
+        } else {
+            this.domain.customElementData[elementToView.bindValue] = null;
+        }
+        if (elementToView.maxLimitTc) {
+            elementToView.minLimitTc = elementToView.minLimitTc ? elementToView.minLimitTc : 0;
+            //this.domain.customElementData[elementToView.bindValue4] = elementToView.maxLimitTc;
+        }
+        if (elementToView.elementType === 'attachmentbarWithTextarea') {
+            elementToView.attachmentSettings = this.getAttachmentSettings(isFieldReadOnly);
+            elementToView.attachmentSaveEvent = () => {
+                this[elementToView.ngChangeEventName]();
+            };
+        }
+    }
+
+    getAttachmentSettings(isFieldReadOnly) {
+        let attachmentSetting = {
+            "isViewOnly":          isFieldReadOnly,
+            "moduleType":          "RI",
+            "canInsertAttachment": true,
+            "maxAttachmentSize":   0,
+            "allowProprietary":    false,
+            "canShowProprietary":  false,
+            "businessUnit":        "",
+            "attachmentGrp":       0,
+            "viewingDoc":          false
+        };
+        this.setupAttachBars(attachmentSetting);
+        return attachmentSetting;
+    }
+
+    /**Load custom element in screen */
+    loadCustomElements ( isFieldReadOnly = false ) {
+        let params = {
+            "moduleFk":     1,
+            "moduleRev":    this.domain.riSetup.risetupSn,
+            "moduleSn":     this.domain.riSetup.risetupSn,
+            "businessUnit": this.userData.businessUnit,
+            "moduleName":   "RI",
+            "screenName":   this.name
+        };
+        // this.customDataCaptureView = [];
+        this.domain.customElementData = {};
+        if (params.moduleFk && params.moduleRev && params.moduleRev != 0) {
+            return firstValueFrom(this.receivingInspectionService.getAllCustomElements(params)).then(data => {
+                let message = data.message;
+                if (message) {
+                    this.warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
+                    this.tipSharedService.messageDialogBoxAngularService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                } else {
+                    this.customDataDivArray = [];
+                    if (data.elements && data.elements.length > 0) {
+                        this.hasCustomElement = true;
+                        this.isCustomElementUpdated = false;
+                        for (let i = 0; i < data.elements.length; i++) {
+                            data.elements[i].isCustomElement = true;
+                            this.prepareElementToDisplay(data.elements[i], isFieldReadOnly);
+                            this.RIDrawerView.push(data.elements[i]);
+                            this.customDataDivArray.push(data.elements[i].id);
+                        }
+                    }
+                }
+                return new Promise<any> ((resolve)=>{ resolve([])})
+            });
+        } else {
+            return new Promise<any> ((resolve)=>{ resolve([])})
+        }
+    }
+
+    /**Get custom element data from DB */
+    loadCustomElementsData () {
+        let elementIdList = [];
+        if ( this.domain.lookUpUIElementById ) {
+            for ( var key in this.domain.lookUpUIElementById ) {
+                if ( this.domain.lookUpUIElementById[key] && this.domain.lookUpUIElementById[key].isCustomElement ) {
+                    elementIdList.push( this.domain.lookUpUIElementById[key].elementId );
+                }
+            }
+        }
+
+        let risn = null;
+        let businessUnit = null;
+        if (this.domain.modifiedRiIdentRec && this.domain.modifiedRiIdentRec.riRecord && this.domain.modifiedRiIdentRec.riRecord.risn) {
+            risn = this.domain.modifiedRiIdentRec.riRecord.risn;
+            businessUnit = this.domain.modifiedRiIdentRec.riRecord.businessUnit;
+        } else if (this.domain.riIdentRec && this.domain.riIdentRec.riRecord && this.domain.riIdentRec.riRecord.risn) {
+            risn = this.domain.riIdentRec.riRecord.risn;
+            businessUnit = this.domain.riIdentRec.riRecord.businessUnit;
+        }
+
+        if (risn != null && elementIdList.length > 0) {
+            let params = {
+                "elementId":    elementIdList,
+                "risn":         risn,
+                "screenName":   this.name,
+                "businessUnit": businessUnit
+            };
+            return this.receivingInspectionService.getSavedCustomElementDataForRi( params ).subscribe( data => {
+                let message = data.message;
+                if ( message ) {
+                    this.warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
+                   this.tipSharedService.messageDialogBoxAngularService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                } else {
+                    if ( data.customElementsData && data.customElementsData.length > 0) {
+                        uiLayoutUtils.setEmptyDataSourceIfNullAndDefaultValues( data.customElementsData );
+                    } else {
+                        //no custom data has been collected, try to flow data to matching segments from item master record
+                        if (!isNullOrEmpty(this.domain.currentSelectedRI.partNumber)) {
+                            this.handleFlowableCustomElementFromItemMaster(this.domain.currentSelectedRI.partNumber);
+                        }
+                    }
+                }
+            } );
+        }
+    }
+
+    /**Assign database data to element to display on screen */
+    assignCustomDataToElement ( dataFromDb, moduleName, isFromOtherModule ) {
+        if ( dataFromDb && dataFromDb.length > 0 ) {
+            for ( let i = 0; i < dataFromDb.length; i++ ) {
+                for ( let key in this.domain.lookUpUIElementById ) {
+                    if ( dataFromDb[i].elementId == this.domain.lookUpUIElementById[key].elementId ) {
+                        switch ( this.domain.lookUpUIElementById[key].elementType ) {
+                            case 'input':
+                            case 'checkbox':
+                            case 'dropdown':
+                            case 'radiogroup':
+                            case 'receiverInterface':
+                                this.domain.customElementData[ dataFromDb[i].elementId ] = dataFromDb[i].textValue;
+                                break;
+                            case 'textarea':
+                            case 'attachmentbarWithTextarea':
+                                if ( dataFromDb[i].textMtsn ) {
+                                    this.getMemoText( dataFromDb[i].textMtsn, isFromOtherModule ? moduleName : "RI" ).then( data => {
+                                        let previousMemoText = this.domain.customElementData[ dataFromDb[i].elementId ];
+                                        this.domain.customElementData[ dataFromDb[i].elementId ] = data.text;
+                                        this.domain.lookUpUIElementById[key].memoTextOriginal = isFromOtherModule ? lodash.cloneDeep(previousMemoText) : lodash.cloneDeep(this.domain.customElementData[ dataFromDb[i].elementId ]);
+                                    });
+                                } else {
+                                    this.domain.customElementData[ dataFromDb[i].elementId ] = "";
+                                }
+                                if ( dataFromDb[i].attachmentGrp ) {
+                                    if (isFromOtherModule) {
+                                        this.copyAttachmentFromSourceModuleToDestModule(moduleName, dataFromDb[i].businessUnit, dataFromDb[i].attachmentGrp,
+                                            "RI", this.userData.businessUnit).then(data => {
+                                            this.domain.lookUpUIElementById[key].attachmentSettings.attachmentGrp = data;
+                                        });
+                                    } else {
+                                        this.domain.lookUpUIElementById[key].attachmentSettings.attachmentGrp = dataFromDb[i].attachmentGrp;
+                                    }
+                                }
+                                break;
+                            case 'number':
+                                this.domain.customElementData[ dataFromDb[i].elementId ] = dataFromDb[i].numberValue;
+                                break;
+                            case 'date':
+                            case 'datetime':
+                            case 'datetimewithstamp':
+                                this.domain.customElementData[ dataFromDb[i].elementId ] = frmtDateToDate( dataFromDb[i].dateValue );
+                                break;
+                            case 'timeControlled':
+                                this.domain.customElementData[ dataFromDb[i].elementId] = dataFromDb[i].elapsedTime;
+                                this.domain.customElementData[ dataFromDb[i].elementId + 'ev2'] = frmtDateToDate( dataFromDb[i].startTime, true );
+                                this.domain.customElementData[ dataFromDb[i].elementId + 'ev3'] = frmtDateToDate( dataFromDb[i].endTime, true );
+                                break;
+                            default:
+                                break;
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    /**Return memotext for mtsn*/
+    getMemoTextByMtsn( mtsn ) {
+        let riParams = {
+            "businessUnit": this.userData.businessUnit,
+            "moduleType":   'RI',
+            "rStatus":      'A',
+            "mtsn":         mtsn
+        };
+        return this.receivingInspectionService.getMemoText( riParams ).subscribe( data => {
+            if ( data ) {
+                return data;
+            }
+        } );
+    }
+
+    /**Save custom element data in DB*/
+    saveCustomElementsData () {
+        let dataToSave = this.createCustomElemenetDataDto();
+        return new Promise((resolve, reject) => {
+            if (this.domain.modifiedRiIdentRec && this.domain.modifiedRiIdentRec.riRecord && this.domain.modifiedRiIdentRec.riRecord.risn) {
+                let params = {
+                    "customElementsData": dataToSave,
+                    "loginId":            this.userData.loginId,
+                    "businessUnit":       this.userData.businessUnit,
+                    "risn":               this.domain.modifiedRiIdentRec.riRecord.risn,
+                    "screenName":         this.name
+                };
+                this.receivingInspectionService.saveCustomElementDataForRi(params).subscribe(data => {
+                    let message = data.message;
+                    if (message) {
+                        this.warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
+                        this.tipSharedService.messageDialogBoxAngularService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                    }
+                    resolve([]);
+                });
+            } else {
+                resolve([]);
+            }
+        });
+    }
+
+    /**Creat custom element data dto for save request*/
+    createCustomElemenetDataDto () {
+        let customElementDataDTO = [];
+        if ( this.domain.customElementData ) {
+            for ( let key in this.domain.customElementData ) {
+                if ( key.includes('ev2') && !this.domain.customElementData[key.replace('ev2', '')]) {
+                    let newKey = key.replace('ev2', '');
+                    this.domain.customElementData[newKey] = "";
+                }
+                if ( key.includes('ev3') && !this.domain.customElementData[key.replace('ev3', '')]) {
+                    let newKey = key.replace('ev3', '');
+                    this.domain.customElementData[newKey] = "";
+                }
+            }
+            for ( let key in this.domain.customElementData ) {
+                if (!key.includes('ev2') && !key.includes('ev3') && this.domain.lookUpUIElementById[key]) {
+                    let data: any = {};
+                    data.elementId = key;
+                    data.guiElementsFk = this.domain.lookUpUIElementById[key].guiElementsPk;
+                    switch ( this.domain.lookUpUIElementById[key].elementType ) {
+                        case 'input':
+                        case 'dropdown':
+                        case 'radiogroup':
+                        case 'receiverInterface':
+                            data.textValue = this.domain.customElementData[key];
+                            break;
+                        case 'checkbox':
+                            data.textValue = (this.domain.customElementData[key] == "T") ? "T" : "F";
+                            break;
+                        case 'textarea':
+                        case 'attachmentbarWithTextarea':
+                            data.memoText = this.domain.customElementData[key];
+                            if (data.memoText != this.domain.lookUpUIElementById[key].memoTextOriginal) {
+                                data.isMemoTextChanged = true;
+                            }
+                            if ( this.domain.lookUpUIElementById[key].attachmentSettings && this.domain.lookUpUIElementById[key].attachmentSettings.attachmentGrp ) {
+                                data.attachmentGrp = this.domain.lookUpUIElementById[key].attachmentSettings.attachmentGrp;
+                            }
+                            break;
+                        case 'number':
+                            data.numberValue = Number( this.domain.customElementData[key] );
+                            break;
+                        case 'date':
+                        case 'datetime':
+                        case 'datetimewithstamp':
+                            data.dateValue = this.domain.customElementData[key] ? dateToFrmtDateDetailedWithoutAmPm( this.domain.customElementData[key], true ) : null;
+                            break;
+                        case 'timeControlled':
+                            data.startTime = this.domain.customElementData[key + 'ev2']? frmtDateToDate( this.domain.customElementData[key + 'ev2'], true ) : null;
+                            data.endTime = this.domain.customElementData[key + 'ev3']? frmtDateToDate( this.domain.customElementData[key + 'ev3'], true ) : null;
+                            data.elapsedTime = this.domain.customElementData[key]? frmtDateToDate( this.domain.customElementData[key], true ) : null;
+                            break;
+                        default:
+                            break;
+                    }
+                    customElementDataDTO.push( data );
+                }
+            }
+        }
+        return customElementDataDTO;
+    }
+
+    /**Save screen to custom elements relation in database */
+    // updateRecordsToElementsRelation ( ) {
+    //     let elementIds = {};
+    //     for ( let element in this.domain.lookUpUIElementById) {
+    //         if( this.domain.lookUpUIElementById[element].isCustomElement ) {
+    //             elementIds[this.domain.lookUpUIElementById[element].elementId] = this.domain.lookUpUIElementById[element].isRequired ? "T" : "F";
+    //         }
+    //     }
+    //     if ( this.hasCustomElement && this.isCustomElementUpdated ) {
+    //         let params = {
+    //             "enableDataCapture": true,
+    //             "moduleFk":          this.domain.riSetup.riSetupPk,
+    //             "moduleRev":         this.domain.riSetup.risetupSn,
+    //             "moduleName":        "RI",
+    //             "loginId":           this.userData.loginId,
+    //             "elementIds":        elementIds,
+    //             "screenName":        this.name,
+    //             "businessUnit":      this.userData.businessUnit
+    //         };
+    //         this.complainthandlingservice.updateRecordsToElementsRelation( params ).then( data => {
+    //             let message = data.message;
+    //             if ( message ) {
+    //                 this.warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
+    //                 this.displayErrorMessage( this.warningMessage );
+    //             } else {
+    //                 //
+    //                 this.isCustomElementUpdated = false;
+    //             }
+    //         } );
+    //     }
+    // }
+
+    updateRecordsToElementsRelation() {
+        let elementSpecData = [];
+        for (let element in this.domain.lookUpUIElementById) {
+            if (this.domain.lookUpUIElementById[element].isCustomElement) {
+                let spec: any = {};
+                spec.elementId = this.domain.lookUpUIElementById[element].elementId;
+                spec.isRequired = this.domain.lookUpUIElementById[element].isRequired ? "T" : "F";
+                spec.canFlowOver = this.domain.lookUpUIElementById[element].canFlowOver ? "T" : "F";
+                spec.isLocked = this.domain.lookUpUIElementById[element].isLocked ? "T" : "F";
+                elementSpecData.push(spec);
+            }
+        }
+        if (this.hasCustomElement && this.isCustomElementUpdated) {
+            let params = {
+                "enableDataCapture": true,
+                "moduleFk":          1,
+                "moduleRev":         this.domain.riSetup.risetupSn,
+                "moduleName":        "RI",
+                "loginId":           this.userData.loginId,
+                "elementSpecData":   elementSpecData,
+                "screenName":        this.name,
+                "businessUnit":      this.userData.businessUnit
+            };
+            this.receivingInspectionService.updateRecordsToElementsRelation(params).subscribe(data => {
+                let message = data.message;
+                if (message) {
+                    this.tipSharedService.messageDialogBoxAngularService.show(this.vari[0][message] ? this.vari[0][message] : message, this.enums.MESSAGE_DIALOG_BOX.OK);
+                } else {
+                    //
+                    this.isCustomElementUpdated = false;
+                }
+            });
+        }
+    }
+
+    riSetupData() {
+        let params = {
+            "businessUnit": this.userData.businessUnit
+        };
+        this.receivingInspectionService.getSIConfig(params)
+            .subscribe(result => {
+                if (result.message) {
+                    this.tipSharedService.uiRouter.stateService.go('error', {
+                        "data": result.message
+                    });
+                } else {
+                    this.domain.setRiSetup(result.riSetup);
+                    this.canCreateSiSetup = result.riSetup.activateSrcInsp == 'T';
+                }
+            });
+    }
+
+    getPwAdmin() {
+        let params: pwAdminRequestDTO = {
+            "loginId":      this.userData.loginId,
+            "businessUnit": this.userData.businessUnit
+        };
+
+        return firstValueFrom(this.receivingInspectionService.getSiPwAdmin(params))
+            .then(data => {
+                $log.info('get pwadmin: ', data);
+                if (data.message) {
+                    this.tipSharedService.uiRouter.stateService.go('error', {
+                        "data": this.getVariMessage(data.message)
+                    });
+                } else {
+                    this.domain.setRiPwAdmin(data.riPwAdmin);
+                    this.canCreateSiModule = (data.riPwAdmin && data.riPwAdmin.recordSourceInsp == 'T');
+                }
+            });
+    }
+
+    getInspStatus() {
+        if (this.domain.modifiedRiIdentRec && this.domain.modifiedRiIdentRec.riRecord) {
+            return this.domain.modifiedRiIdentRec.riRecord.inspStatus;
+        } else if (this.domain.currentSelectedRI) {
+            return this.domain.currentSelectedRI.inspStatus;
+        } else {
+            return null;
+        }
+    }
+
+    isReadOnlyInspectionRecord() {
+        if (this.domain.currentSelectedRI && this.domain.riPwadmin) {
+            if (this.domain.currentSelectedRI.inspOrigin == "S" &&  this.domain.riPwadmin.allowUserToEditSrcInsp == 'F') {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    checkNavigationValidity() {
+        let tabs = [ "receivingInspectionIdentification", "receivingInspectionCriteria", "nonTraceableResultRI", "traceableResultRI" ];
+        if (tabs.indexOf(this.name) > -1) {
+            return this.domain.recordIsEdited;
+        }
+        return false;
+    }
+
+    subscribeRecordLockUpdate(record) {
+        //GT process is implemented differently than other module.
+        if (this.notificationService) {
+            if (record && record.risn > 0) {
+                //First unsubscribe existing topics so we don't have user subscribed to duplicate topic.
+                this.notificationService.unsubscribe("RI" + record.risn + this.userData.businessUnit, this);
+            }
+            this.notificationService.subscribe("RI" + record.risn + this.userData.businessUnit, this);
+        }
+    }
+
+    unlockRecord ( risn: number, cleanup?: any, hideLoadPanel?: any ) {
+        if (risn != 0) {
+            let params = {
+                "businessUnit": this.userData.businessUnit,
+                "loginId":      this.userData.loginId,
+                "lockSN":       risn,
+                "moduleCode":   "RI"
+            };
+           this.receivingInspectionService.unLockRecord( params, cleanup );
+            this.updateLockStatus(0, false);
+        }
+    }
+
+    lockRecord ( lockSn ) {
+        if (lockSn) {
+            let params = {
+                "businessUnit": this.userData.businessUnit,
+                "loginId":      this.userData.loginId,
+                "lockSN":       lockSn,
+                "moduleCode":   "RI"
+            };
+            return firstValueFrom(this.receivingInspectionService.lockRecord(params)).then( result => {
+                if (result && result && result.lockStatus) {
+                    if ( result.lockStatus.lockedBy == this.userData.loginId) {
+                        this.domain.recordLockStatusMessage = this.generateRecordLockInfoMessage(result.lockStatus);
+                        if (result.lockStatus.lockedInOtherSession === 'T') {
+                            return this.tipSharedService.messageDialogBoxAngularService.show("LOCKED_BY_SAME_USER_IN_OTHER_SESSION_DO_YOU_WANT_TO_CONTINUE", this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
+                                if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                                    return this.updateRecordLockWithNewSession("RI", lockSn).then(() => {
+                                        return result.lockStatus;
+                                    });
+                                } else {
+                                    this.updateLockStatus(0, true);
+                                }
+                                return result.lockStatus;
+                            });
+                        } else {
+                            this.updateLockStatus(lockSn, false);
+                        }
+                    } else {
+                        this.domain.recordLockStatusMessage = this.generateRecordLockInfoMessage(result.lockStatus);
+                        this.updateLockStatus(0, true);
+                    }
+                    return result.lockStatus;
+                }
+
+                return null;
+            });
+        }
+    }
+
+    checkRecordLockStatus(lockSn) {
+        this.domain.lockedByOther = false;
+        this.domain.recordLockStatusMessage = "";
+        let params: RecordLockingRequestDTO = {
+            "businessUnit": this.userData.businessUnit,
+            "loginId":      this.userData.loginId,
+            "lockSN":       lockSn,
+            "moduleCode":   "RI"
+        };
+        return firstValueFrom(this.receivingInspectionService.recordLockStatus(params)).then( result => {
+            if (result && result) {
+                if ( result.isLocked && result.lockedBy != this.userData.loginId) {
+                    this.domain.recordLockStatusMessage = this.generateRecordLockInfoMessage(result);
+                    this.updateLockStatus(0, true);
+                } else if ( result.isLocked && result.lockedBy == this.userData.loginId) {
+                    this.domain.recordLockStatusMessage = this.generateRecordLockInfoMessage(result);
+                    if (result.lockedInOtherSession === 'T') {
+                        return this.tipSharedService.messageDialogBoxAngularService.show("LOCKED_BY_SAME_USER_IN_OTHER_SESSION_DO_YOU_WANT_TO_CONTINUE", this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
+                            if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                                return this.updateRecordLockWithNewSession("RI", lockSn).then(() => {
+                                    return result;
+                                });
+                            } else {
+                                this.updateLockStatus(0, true);
+                            }
+                            return result;
+                        });
+                    } else {
+                        this.updateLockStatus(lockSn, false);
+                    }
+                } else {
+                    this.updateLockStatus(0, false);
+                }
+                return result;
+            }
+            return null;
+        });
+    }
+
+    onNotificationArrived(data) {
+        if ( data.isLocked && data.lockedBy != this.userData.loginId) {
+            this.setScreenViewOnly(true);
+            let message = this.generateRecordLockInfoMessage(data);
+            this.domain.recordLockStatusMessage = lodash.cloneDeep(message);
+            this.domain.lockedByOther = true;
+           this.tipSharedService.messageDialogBoxAngularService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
+            });
+        } else if (data.isLocked && data.lockedBy == this.userData.loginId) {
+            this.domain.recordLockStatusMessage = this.generateRecordLockInfoMessage(data);
+            this.handleRecordLockForSameUserOnNotificationArrived(data, "RI", {
+                "showPromptIfLockedInOtherSession": true,
+                "messageDialogBoxService":         this.tipSharedService.messageDialogBoxAngularService,
+                "handleLockInSameSession":          () => {
+                    this.updateLockStatus(data.lockSn, false);
+                },
+                "handleLockInOtherSession": () => {
+                    this.setScreenViewOnly(true);
+                    this.updateLockStatus(0, true);
+                },
+                "onClickOkInPrompt": () => this.clearRecordChanged()
+            });
+        }
+    }
+
+    clearRecordChanged() {
+        this.domain.recordIsEdited = false;
+    }
+
+    openSaveCancelWarningModal() {
+        this.warningMessage = this.vari[0].SAVE_DATA_WARNING;
+       this.tipSharedService.messageDialogBoxAngularService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+    }
+
+    valueChanged() {
+        if (!this.loading) {
+            this.domain.recordIsEdited = true;
+        }
+    }
+
+    cleanup(eventType?: CleanUpEvents, transitionInfo?: StateTransitionInfo) {
+        $log.info("cleanup eventType =" + eventType);
+        var doLogout = true;
+        switch (eventType) {
+            case "stateChange":
+                super.cleanup();
+                $log.info("goingtostate=", transitionInfo.goingToState);
+                if (this.checkNavigationValidity()) {
+                    doLogout = false;
+                    this.warningMessage = this.vari[0].SAVE_DATA_WARNING;
+                    this.openSaveCancelWarningModal();
+                } else {
+                    if (this.name != 'receivingInspection') {
+                        this.unlockRecord(this.domain.currentSelectedRI.risn);
+                        this.domain.lockedByOther = false;
+                        if (this.notificationService) { //This is being called from RiInspectionModals so we need to skip the execution if it's not defined
+                            this.notificationService.unsubscribe("RI" + this.domain.currentSelectedRI.risn + this.userData.businessUnit, this);
+                        }
+                    }
+                }
+                break;
+            case "tip:download":
+                doLogout = false;
+                break;
+            case "unloadHandler": {
+                super.cleanup("unloadHandler");
+                break;
+            }
+            case "tip:logout":
+                $log.info("unloadHandler");
+                doLogout = false;
+                break;
+        }
+        return doLogout;
+    }
+
+    doFocus(focusId?: string) {
+        this.domain.focusId = focusId? focusId: this.domain.focusId;
+        if (this.domain.focusId) { //set focus for validation.
+            let self = this;
+            setTimeout(() => {
+                $('#' + this.domain.focusId ).focus();
+                this.domain.focusId = "";
+            }, 300);
+        }
+    }
+
+    getSiteCode(supplier) {
+        if (this.userData.restrictSupplier) {
+            let siteCodeList = [];
+            for (var i in this.userData.supplierSiteCodeMap[supplier]) {
+                siteCodeList.push(this.userData.supplierSiteCodeMap[supplier][i]);
+            }
+            return siteCodeList;
+        } else {
+            let params = {
+                "businessUnit": this.userData.businessUnit,
+                "supplier":     supplier
+            };
+            this.receivingInspectionService.getSupplierName(params).subscribe(data => {
+                this.siteCodes = data.siteCodeList ? data.siteCodeList : [];
+                if (this.siteCodes && this.domain.query.siteCode && this.siteCodes.indexOf(this.domain.query.siteCode) < 0) {
+                    this.domain.query.siteCode = "";
+                }
+            });
+        }
+        return [];
+    }
+
+    isSerialized() {
+        //return this.domain.modifiedRiIdentRec.riRecord && (this.domain.modifiedRiIdentRec.riRecord.isSerialized == 'T' || this.domain.modifiedRiIdentRec.riRecord.isLotSerial == 'T');
+        //currently have incorrect data (40204 - jmw said just to look at is serialized for now - rjs)
+        return this.domain.modifiedRiIdentRec.riRecord && (this.domain.modifiedRiIdentRec.riRecord.isSerialized == 'T');
+    }
+
+    isTraceable() {
+        return this.isSerialized() || (this.domain.modifiedRiIdentRec.riRecord && this.domain.modifiedRiIdentRec.riRecord.isLotControlled == 'T');
+    }
+
+    updateHostOrderNumber(transactList) {
+        let hostNumberByQty = {};
+        if (this.domain.modifiedRiIdentRec.deliveryDateDetail &&
+            this.domain.modifiedRiIdentRec.deliveryDateDetail.length > 0 && this.domain.modifiedRiIdentRec.riRecord &&
+            !isNullOrEmpty(this.domain.modifiedRiIdentRec.riRecord.traceFromHost)) {
+            for (let shipment of this.domain.modifiedRiIdentRec.deliveryDateDetail) {
+                if (shipment.hostOrderNumber && !hostNumberByQty[shipment.hostOrderNumber]) {
+                    hostNumberByQty[shipment.hostOrderNumber] = shipment.lotQty;
+                } else if (shipment.hostOrderNumber) {
+                    hostNumberByQty[shipment.hostOrderNumber] = hostNumberByQty[shipment.hostOrderNumber] + shipment.lotQty;
+                }
+            }
+            if (!this.objectIsEmpty(hostNumberByQty)) {
+                transactList.forEach(element => {
+                    let hostOrderNumber = this.getNextAvailableHostOrderNumber(hostNumberByQty, element.qtySn);
+                    if (!element.hostOrderNumber) {
+                        element.hostOrderNumber = hostOrderNumber;
+                    }
+                });
+            }
+        }
+    }
+
+    getNextAvailableHostOrderNumber(hostNumberByQty, qtySn) {
+        for (let hostOrderNumber in hostNumberByQty) {
+            if (hostNumberByQty[hostOrderNumber]) {
+                hostNumberByQty[hostOrderNumber] = hostNumberByQty[hostOrderNumber] - (qtySn ? qtySn : 1);
+                return hostOrderNumber;
+            }
+        }
+        return null;
+    }
+
+    saveRITransactList(serialOnly = false, deleteMissing?, doValidation?:any) {
+        deleteMissing == null ? deleteMissing = false : deleteMissing;
+        this.saveFunction = this.saveRITransactList;
+        return new Promise((resolve, reject) => {
+            this.updateHostOrderNumber(this.transactList);
+            let params = {
+                "serialOnly":           !!serialOnly,
+                "businessUnit":         this.domain.modifiedRiIdentRec.riRecord.businessUnit,
+                "risn":                 this.domain.modifiedRiIdentRec.riRecord.risn,
+                "transactList":         lodash.cloneDeep(this.convertDateForRiTransactRecord(this.transactList)),
+                "userAcceptedWarnings": this.userAcceptedWarnings ? this.userAcceptedWarnings : [],
+                "deleteMissing":        deleteMissing,
+                "doValidation":         doValidation
+            };
+            this.receivingInspectionService.saveRITransactList(params).subscribe(data => {
+                if (data.message) {
+                    return this.handleTransactListValidation(data.message, serialOnly).then((res:any) => {
+                        res.yes = this.reinspectionConfirmed;
+                        resolve(res);
+                    }).catch(err => reject(err));
+                } else {
+                    this.domain.modifiedRiIdentRec.transactList = data.transactList;
+                    this.domain.modifiedRiIdentRec.userAcceptedWarnings = this.userAcceptedWarnings;
+                    this.userAcceptedWarnings = [];
+                    resolve(data);
+                }
+            });
+        });
+    }
+
+    // Transaction Validation part
+
+    handleTransactListValidation(message, serialOnly?: any) {
+        return new Promise((resolve, reject) => {
+            let errors;
+            let isJson = true;
+            let self = this;
+            try {
+                errors = JSON.parse(message);
+            } catch (e) {
+                isJson = false;
+            }
+            if (message.indexOf("exception") >= 0 || !isJson) {
+                if (this.vari[0][message]) {
+                    this.warningMessage = this.vari[0][message];
+                } else {
+                    this.warningMessage = message;
+                }
+               this.tipSharedService.messageDialogBoxAngularService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then(response => {
+                    if (response == this.enums.MESSAGE_DIALOG_BOX.OK) {
+                        reject(response);
+                    }
+                });
+            } else {
+                this.validData = true;
+                this.domain.savedDataConfirmMsgs = [];
+                this.userAcceptedWarnings = [];
+
+                let str = "";
+                let errorMsg = "";
+                let ekey = "";
+                let dkey = "";
+
+                Object.keys(errors).forEach(key => {
+                    let valType = errors[key][0];
+                    if (valType == 'V' || valType == 'N') {
+                        this.validData = false;
+                        ekey = errors[key][1];
+                        str = this.vari[0][ekey];
+                        dkey = key;
+                        if (this.vari[0][dkey]) {
+                            errorMsg += (str.replace("%1%", this.vari[0][dkey]) + '\n');
+                        } else {
+                            errorMsg += (str.replace("%1%", dkey.split(', ').map(part => this.vari[0][part]).join(', ')) + '\n');
+                        }
+                    } else {
+                        ekey = errors[key][1];
+                        let pair = [ key, ekey ];
+                        this.domain.savedDataConfirmMsgs.push(pair);
+                    }
+                });
+
+                if (!this.validData) {
+                    // If there are Errors, user cannot continue.
+                    this.domain.savedDataConfirmMsgs = [];
+                    this.warningMessage = errorMsg;
+                    this.isModifyKeyDataOkClicked = false;
+                   this.tipSharedService.messageDialogBoxAngularService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then(response => {
+                        if (response == this.enums.MESSAGE_DIALOG_BOX.OK) {
+                            reject(response);
+                        }
+                    });
+                } else {
+                    // If there are Warnings, user must accept them to continue
+                    if (this.domain.savedDataConfirmMsgs.length != 0) {
+                        this.showNextTransactionWarningMessage(serialOnly).then(res => resolve(res)).catch(err => reject(err));
+                    } else {
+                        this.isModifyKeyDataOkClicked = false;
+                        resolve("");
+                    }
+                }
+            }
+        });
+    }
+
+    generateMessageUsingMultipleKeys(commaSeperatedKeys) {
+        if (commaSeperatedKeys.includes(",")) {
+            let str_array = commaSeperatedKeys.split(',');
+            for (var i = 0; i < str_array.length; i++) {
+                str_array[i] = str_array[i].replace(" ", "");
+                str_array[i] = this.vari[0][str_array[i]] ? this.vari[0][str_array[i]] : str_array[i];
+            }
+            let strValue = str_array.join();
+            return strValue;
+        } else {
+            let value = this.vari[0][commaSeperatedKeys] ? this.vari[0][commaSeperatedKeys] : commaSeperatedKeys;
+            return value;
+        }
+    }
+
+    showNextTransactionWarningMessage(serialOnly) {
+        return new Promise((resolve, reject) => {
+            if (this.domain.savedDataConfirmMsgs.length) {
+                let key = this.domain.savedDataConfirmMsgs[0][0];
+                let ekey = this.domain.savedDataConfirmMsgs[0][1];
+                let dkey = key;
+                let messageToReplace = this.generateMessageUsingMultipleKeys(dkey);
+                this.domain.focusId = key;
+                let createWarningMessage = this.vari[0][ekey];
+                createWarningMessage = createWarningMessage.replace("%1%", messageToReplace);
+                this.confirmMessage = createWarningMessage;
+                this.messageKey = ekey;
+               this.tipSharedService.messageDialogBoxAngularService.show(this.confirmMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
+                    if (response == this.enums.MESSAGE_DIALOG_BOX.NO) {
+                        reject(response);
+                    } else {
+                        if (this.messageKey == 'DUP_SN_FOR_INSPECT_WARN') {
+                            this.reinspectionConfirmed = true;
+                        }
+                        this.userAcceptedWarnings.push(this.domain.focusId);
+                        this.domain.savedDataConfirmMsgs.splice(0, 1);
+                        this.showNextTransactionWarningMessage(serialOnly).then(res => resolve(res)).catch(err => reject(err));
+                    }
+                });
+            } else if (this.isModifyKeyDataOkClicked) {
+                this.saveKeyDataToDbFunction();
+            } else {
+                this.saveFunction(serialOnly, true).then(res => resolve(res)).catch(err => reject(err));
+            }
+        });
+    }
+
+    isTraceControlled() {
+        let isTracebleRI = false;
+        if (this.domain.modifiedRiIdentRec) {
+            isTracebleRI = (this.domain.modifiedRiIdentRec.riRecord?.isSerialized == 'T' ||
+                            (this.domain.modifiedRiIdentRec.riRecord && this.domain.modifiedRiIdentRec.riRecord?.isSerialized == 'T') ||
+                            this.domain.modifiedRiIdentRec.riRecord?.isLotControlled == 'T' ||
+                            (this.domain.modifiedRiIdentRec.riRecord && this.domain.modifiedRiIdentRec.riRecord?.isLotControlled == 'T') ||
+                            (this.domain.modifiedRiIdentRec.transactList && this.domain.modifiedRiIdentRec.transactList.length > 0));
+        }
+        if (!isTracebleRI && this.domain.currentSelectedRI) {
+            isTracebleRI = (this.domain.currentSelectedRI.isSerialized == 'T' ||
+                            this.domain.currentSelectedRI.isLotControlled == 'T' ||
+                            (this.domain.modifiedRiIdentRec.transactList && this.domain.modifiedRiIdentRec.transactList.length > 0));
+        }
+        isTracebleRI = isNullOrUndefined(isTracebleRI)? false: isTracebleRI;
+        return isTracebleRI;
+    }
+
+   
+
+    includeInspectionCriteriaChanged() {
+        if (this.processReport.includeInspectionCriteria == false) {
+            this.processReport.includeDetailedMeasurement = false;
+            this.detailedMeasurementDisable = true;
+        } else {
+            this.detailedMeasurementDisable = false;
+        }
+    }
+
+  
+
+    validateRequestData() {
+        let isValid = true;
+        if (!this.userData.businessUnit) {
+            isValid = false;
+        }
+        return isValid;
+    }
+
+    // constructDownloadForm(reportType) {
+    //     this.API_BASE_URL = this.dataService.API_BASE_URL;
+    //     var url = this.API_BASE_URL + "ri/get" + reportType;
+    //     var form = document.createElement("form");
+    //     form.method = "POST";
+    //     form.action = url;
+    //     form.encoding = "application/x-www-form-urlencoded";
+
+    //     let allowPrint = this.addFieldsToDownloadForm(form);
+
+    //     document.body.appendChild(form);
+
+    //     return {
+    //         form,
+    //         allowPrint
+    //     };
+    // }
+
+    emailReport() {
+        openEmailReport(this, this.prepParamsForReport(), 'ReceivingInspectionRecordRequestDTO');
+    }
+
+    // addFieldsToDownloadForm(form) {
+    //     let params = this.prepParamsForReport();
+
+    //     Object.keys(params).forEach(function (key) {
+    //         var value = params[key];
+
+    //         var hiddenField = document.createElement("input");
+    //         hiddenField.setAttribute("type", "hidden");
+    //         hiddenField.setAttribute("name", key);
+    //         hiddenField.setAttribute("value", value);
+
+    //         form.appendChild(hiddenField);
+    //     });
+    //     return params && params.risnList && params.risnList.length;
+    // }
+
+    prepParamsForReport() {
+        let params = {
+            ...this.processReport,
+            'businessUnit': this.userData.businessUnit
+        };
+        if (this.processReport.reportOption == "selectedCurRi") {
+            params.risnList = [];
+            params.risnList.push(this.domain.currentSelectedRI.risn);
+        } else if (this.processReport.reportOption == "selectedRi") {
+            let selectedRows = this.domain.allSelectedListRows;
+            params.risnList = selectedRows.map(item => item.risn);
+        } else {
+            params.risnList = this.domain.receivingInspectionListData.map(item => item.risn);
+        }
+        return params;
+    }
+
+    validateAssociatedSubTierSuppliers() {
+        let partStatusRequestDTO = {
+            "partNumber":     this.domain.currentSelectedRI.partNumber,
+            "businessUnit":   this.userData.businessUnit,
+            "supplierNumber": this.domain.currentSelectedRI.supplier,
+            "siteCode":       this.domain.currentSelectedRI.siteCode,
+        };
+        return firstValueFrom(this.receivingInspectionService.getPartStatusRecord(partStatusRequestDTO))
+            .then(data => {
+                if (data.message) {
+                    let msg = data.message;
+                    this.showWarningMessage(msg, this.enums.MESSAGE_DIALOG_BOX.OK);
+                } else {
+                    this.srPartStatusData = data;
+                    if (this.domain.currentSelectedRI.inspStatus == "C" ||
+                        this.srPartStatusData.usesSubTierSuppliers == 'F' ||
+                        (this.domain.riSetup.activateSubTierSupplier == "R" &&
+                        this.domain.currentSelectedAssociatedSubTierSuppliers.length == 0)) {
+                        let msg = this.vari[0].PART_RECEIVED_IS_FLAGED_FOR_USING_SUB_TIER_SUPPLIER_AND_SYSTEM_IS_SETUP_TO_REQUIRE_SUB_TIRE_ENTRY;
+                        msg = msg.replace("%1%", this.domain.currentSelectedRI.partNumber);
+                        this.showWarningMessage(msg, this.enums.MESSAGE_DIALOG_BOX.OK);
+                        return false;
+                    } else {
+                        return true;
+                    }
+                }
+            });
+    }
+
+    showWarningMessage(msg, decision) {
+        return this.tipSharedService.messageDialogBoxAngularService.show(this.getVariMessage(msg), decision);
+    }
+
+    getInstructionMemoText(mtsn, critCode, critRev, critType, critSN, critBU): Promise<string> {
+        if (!mtsn || mtsn == 0) {
+            return new Promise((resolve, reject) => {
+                resolve('');
+            });
+        }
+        return new Promise((res, rej) => {
+            if (this.userData) {
+                let riMemoTextRequestDTO = {
+                    "critType":        critType,
+                    "critSN":          critSN,
+                    "critCode":        critCode,
+                    "critRev":         critRev,
+                    "businessUnit":    critBU,
+                    "reqCritApproval": this.domain.riSetup.reqCritApproval,
+                    "memoRequestDTO":  {
+                        "moduleType":   "RI",
+                        "rStatus":      "A",
+                        "mtsn":         mtsn,
+                        "businessUnit": critBU
+                    }
+                };
+                this.receivingInspectionService.getRiInstructionMemoText(riMemoTextRequestDTO).subscribe(data => {
+                    data = data;
+                    if (data.message) {
+                        rej(this.getVariMessage(data.message));
+                    } else {
+                        res(data.memoHtml);
+                    }
+                });
+            } else {
+                res('');
+            }
+        });
+    }
+
+    updateTransactList(e) {
+        let data = e.data;
+        let deleteMissing = e.deleteMissing;
+        this.transactList = lodash.cloneDeep(data);
+        this.transactList.forEach(item => {
+            item.shelfLifeExpire =dateToFrmtDate(item.shelfLifeExpire);
+        });
+        this.saveRITransactList(false, deleteMissing).then((res:any) => {
+            this.domain.modifiedRiIdentRec.transactList = res.transactList;
+            this.domain.modifiedRiIdentRec.riRecord.isLotControlled = (data.length) ? 'T' : 'F';
+            //angular.element('#riTraceabilityModal').modal('hide');
+            this.saveRiRecord().then( () => {
+                this.unlockRecord(this.domain.lockedSn);
+            });
+        }).catch(err => {
+            if (err == this.enums.MESSAGE_DIALOG_BOX.NO) {
+                //angular.element('#riTraceabilityModal').modal('hide');
+            } else if (err == this.enums.MESSAGE_DIALOG_BOX.OK) {
+                //angular.element('#riTraceabilityModal').modal('hide');
+            }
+        });
+    }
+
+    saveRiRecord () {
+        let params = lodash.cloneDeep(this.domain.modifiedRiIdentRec);
+        params.riRecord.dateInsp = dateToFrmtDateDetailedWithoutAmPm(params.riRecord.dateInsp);
+        params.riRecord.dateCreated =dateToFrmtDateDetailedWithoutAmPm(params.riRecord.dateCreated);
+        if (params.riRecord.srcDateInserted && params.riRecord.srcDateInserted != null && params.riRecord.srcDateInserted != undefined) {
+            params.riRecord.srcDateInserted = dateToFrmtDateDetailedWithoutAmPm(params.riRecord.srcDateInserted);
+        }
+        params.validationNotRequired = true;
+        params.calculatedShelfLifeExpirationDate = dateToFrmtDate(params.calculatedShelfLifeExpirationDate);
+        return firstValueFrom(this.receivingInspectionService.updateRiIdentificationRecord(params)).then(data => {
+            if (data.message) {
+                return this.tipSharedService.messageDialogBoxAngularService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK).then(result => false);
+            } else {
+                this.domain.riIdentRec = lodash.cloneDeep(this.domain.modifiedRiIdentRec);
+                return true;
+            }
+        });
+    }
+
+    updateLockStatus(lockSn, lockByOther?:any) {
+        this.domain.lockedSn = lockSn;
+        this.domain.lockedByOther = lockByOther;
+    }
+
+    updateRecordLockWithNewSession(moduleCode, lockSn) {
+        let params = {
+            "businessUnit": this.userData.businessUnit,
+            "loginId":      this.userData.loginId,
+            "lockSN":       lockSn,
+            "moduleCode":   moduleCode
+        };
+
+        return firstValueFrom(this.receivingInspectionService.updateRecordLockWithNewSession(params)).then(data => {
+            if (data && data) {
+                if (data.message) {
+                    this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
+                   this.tipSharedService.messageDialogBoxAngularService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                } else if (data.recordLock) {
+                    this.updateLockStatus(data.recordLock.lockSn);
+                }
+            }
+        });
+    }
+
+    convertDateForRiTransactRecord(riTransactList) {
+        if (!riTransactList || riTransactList.length == 0) {
+            return riTransactList;
+        }
+        return riTransactList.map( (data) => {
+            data.shelfLifeExpire = dateToFrmtDateDetailedWithoutAmPm(data.shelfLifeExpire);
+            return data;
+        });
+    }
+
+    getRiPwadmin() {
+        let params = {
+            "loginId":      this.userData.loginId,
+            "businessUnit": this.userData.businessUnit
+        };
+        this.receivingInspectionService.getRiPwAdmin(params).subscribe(data => {
+            data = data;
+            if (data.message) {
+                let message = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
+               this.tipSharedService.messageDialogBoxAngularService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK);
+            } else {
+                this.domain.riPwadmin = data.riPwadmin;
+            }
+        });
+    }
+
+    handleFlowableCustomElementFromItemMaster(partNumber) {
+        let params = {
+            "partNumber":                  partNumber,
+            "businessUnit":                this.userData.businessUnit,
+            "fetchFlowableCustomElements": true
+        };
+        this.receivingInspectionService.getItemMaster(params).subscribe(data => {
+            if (data.message) {
+               this.tipSharedService.messageDialogBoxAngularService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
+            } else if (data.itemMaster && data.flowableCustomElements && data.flowableCustomElements.length > 0) {
+                this.flowItemMasterCustomDataToRiRec(data.flowableCustomElements);
+            }
+        });
+    }
+
+    flowItemMasterCustomDataToRiRec(flowableCustomElementsData) {
+        flowableCustomElementsData = flowableCustomElementsData.filter(customElement => this.customDataDivArray.includes(customElement.elementId));
+        this.assignCustomDataToElement(flowableCustomElementsData, "G", true);
+    }
+
+    startStampClickEvent(element) {
+        if (element.elementType == 'datetimewithstamp') {
+            if (!element.dataSource[element.bindValue]) {
+                //Stamp
+                this.receivingInspectionService.getCurrentDBTime().subscribe(result => {
+                    element.dataSource[element.bindValue] = frmtDateToDate(result.currentDate, true);
+                    this.domain.dispatchEvent('CUSTOM_DATE_TIME_MODIFIED');
+                });
+            } else {
+                //Un-Stamp
+                element.dataSource[element.bindValue] = "";
+                this.domain.dispatchEvent('CUSTOM_DATE_TIME_MODIFIED');
+            }
+        }
+    }
+
+    clearSourceInspQueryCheckBox() {
+        this.domain.queryCheckBoxData.waitingSourceInspection = false;
+        this.domain.queryCheckBoxData.startedSourceInspection = false;
+        this.domain.queryCheckBoxData.completedSourceInspection = false;
+    }
+
+    getUniqueTraceableElementList() {
+        let list: RiTransactDTO[] = this.domain.modifiedRiIdentRec.transactList ? lodash.cloneDeep(this.domain.modifiedRiIdentRec.transactList) : [];
+        let traceableElementMap = new Map();
+        let serialsAdded: string[] = [];
+        list.forEach(item => {
+            if (item.lotCode || item.heatCode || item.dateCode) {
+                let key = this.getUniqueKeyOfTraceableElement(item);
+                if (!traceableElementMap.has(key)) {
+                    if (item.beginningSn) {
+                        serialsAdded.push(item.beginningSn);
+                    }
+                    traceableElementMap.set(key, item);
+                } else {
+                    let mapItem = traceableElementMap.get(key);
+                    item.qtySn += mapItem.qtySn;
+                    serialsAdded = mapItem.serialsAdded;
+                    if (item.beginningSn) {
+                        serialsAdded.push(item.beginningSn);
+                    }
+                    traceableElementMap.set(key, item);
+                }
+            }
+        });
+        return traceableElementMap.values() ? [ ...traceableElementMap.values() ] : [];
+    }
+
+    getUniqueKeyOfTraceableElement(traceElement) {
+        let lc = traceElement.lotCode ? traceElement.lotCode : '';
+        let hc = traceElement.heatCode ? traceElement.heatCode : '';
+        let dc = traceElement.dateCode ? traceElement.dateCode : '';
+        return lc + '#' + hc + '#' + dc;
+    }
+
+    takeConfirmationToOpenTraceableElementSelectModal() {
+        return this.tipSharedService.messageDialogBoxAngularService
+            .show(this.getVariMessage("THIS_INSPECTION_CURRENTLY_TRACEABLE_ELEMENT_CONTROLLED_DO_YOU_WISH_TO_CONTINUE"), this.enums.MESSAGE_DIALOG_BOX.YESNO)
+            .then(res => res == this.enums.MESSAGE_DIALOG_BOX.YES);
+    }
+
+    updateRiRecordLocally(transactList, hasSerial) {
+        if (hasSerial) {
+            this.domain.modifiedRiIdentRec.riRecord.isLotSerial = (transactList.length) ? 'T' : 'F';
+            this.domain.modifiedRiIdentRec.riRecord.isSerialized = (transactList.length) ? 'T' : 'F';
+        } else {
+            this.domain.modifiedRiIdentRec.riRecord.isLotControlled = (transactList.length) ? 'T' : 'F';
+        }
+    }
+
+    
+    saveChanges() {
+        let promise = new Promise<any>((resolve)=>{
+             resolve([]);
+        });
+        if (!this.tipSharedService.stateInfoService.getCurrentState().includes('receivinginspectioncriteria')) {
+            promise = TipAttachmentBarComponent.saveAttachmentBars(this.domain.allAttachmentBarComponents);
+        }
+        promise.then(() => {
+            let Promises = [];
+            let preventCancelChanges = false;
+            if (this.domain.isIdentificationTabEdited || this.domain.isResultsTabEdited) {
+                let params = lodash.cloneDeep(this.domain.modifiedRiIdentRec);
+                this.domain.suffixFocusId = '';
+                this.saveFunction = this.saveChanges;
+                params.riRecord.dateInsp = dateToFrmtDateDetailed(new Date(params.riRecord.dateInsp));
+                params.riRecord.dateCreated = dateToFrmtDateDetailed(new Date(params.riRecord.dateCreated));
+                params.calculatedShelfLifeExpirationDate = dateToFrmtDate(params.calculatedShelfLifeExpirationDate);
+                lodash.forEach(params.transactList, item => {
+                    item.shelfLifeExpire = dateToFrmtDate(item.shelfLifeExpire);
+                });
+                let promise = new Promise((resolve, reject) => {
+                    this.receivingInspectionService.updateRiIdentificationRecord(params).subscribe(data => {
+                        if (data.message) {
+                            this.performNextStep = this.saveChanges;
+                            this.handleValidationErrors(data.message, true);
+                            preventCancelChanges = true;
+                            resolve([]);
+                        } else {
+                            this.saveCustomElementsData().then(() => {
+                                let oldMemo = this.domain.riIdentRec.riRecord.resultText;
+                                this.domain.riIdentRec = lodash.cloneDeep(this.domain.modifiedRiIdentRec);
+                                this.domain.recordIsEdited = false;
+                                if (this.domain.currentSelectedRI && this.domain.currentSelectedRI.risn > 0) {
+                                    this.unlockRecord(this.domain.currentSelectedRI.risn);
+                                }
+                                this.domain.clearIdentificationTab();
+                                this.domain.clearResultsTab();
+                                this.domain.riIdentRec.riRecord.resultText = oldMemo;
+                                resolve([]);
+                            });
+                        }
+                    });
+                });
+                Promises.push(promise);
+            }
+            Promise.all(Promises).then(results => {
+                if (this.domain.checkEditStatusForAllTab() && !preventCancelChanges) {
+                    setTimeout(()=>{
+                        this.domain.cancelChanges();
+                    }, 0);
+                }
+                if (!preventCancelChanges) {
+                    this.domain.dispatchEvent('SAVE_RECEIVING_INSPECTION_CHANGES');
+                }
+            });
+        });
+    }
+        // Validation part
+
+    handleValidationErrors(message, isFromRiIdentificationSave?: any) {
+        let errors;
+        let isJson = true;
+        try {
+            errors = JSON.parse(message);
+        } catch (e) {
+            isJson = false;
+        }
+        if (message.indexOf("exception") >= 0 || !isJson) {
+            if (this.vari[0][message]) {
+                this.warningMessage = this.vari[0][message];
+            } else {
+                this.warningMessage = message;
+            }
+            this.domain.modifiedRiIdentRec.userAcceptedWarnings = [];
+            //angular.element('#riinspwarningmodal').modal('show');
+            this.tipSharedService.messageDialogBoxAngularService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then((res:any)=>{
+                if(res.OK){
+                    this.warningClickOk();
+                }
+            });
+        } else {
+            this.domain.focusId = "";
+            this.validData = true;
+            this.domain.savedDataConfirmMsgs = [];
+            this.domain.modifiedRiIdentRec.userAcceptedWarnings = [];
+
+            let str = "";
+            let errorMsg = "";
+            let ekey = "";
+            let dkey = "";
+
+            Object.keys(errors).forEach(key => {
+                let valType = errors[key][0];
+                if (valType == 'V' || valType == 'N') {
+                    this.validData = false;
+                    this.domain.drawRedBorderRiIdent[key] = true;
+                    ekey = errors[key][1];
+                    str = this.vari[0][ekey];
+                    dkey = this.domain.displayLabelID[key] ? this.domain.displayLabelID[key] : key;
+                    if (str) {
+                        if (this.vari[0][dkey]) {
+                            errorMsg += (str.replace("%1%", this.vari[0][dkey]) + '\n');
+                        } else {
+                            errorMsg += (str.replace("%1%", dkey.split(', ').map(part => this.vari[0][part]).join(', ')) + '\n');
+                        }
+                    } else {
+                        errorMsg += `${ekey}\n`.replace("%1%", this.vari[0][dkey]);
+                    }
+                    if (this.domain.focusId == "") {
+                        this.domain.focusId = key;
+                    }
+                } else {
+                    ekey = errors[key][1];
+                    let pair = [ key, ekey ];
+                    this.domain.savedDataConfirmMsgs.push(pair);
+                }
+            });
+
+            if (!this.validData) {
+                // If there are Errors, user cannot continue.
+                this.domain.savedDataConfirmMsgs = [];
+                this.warningMessage = errorMsg;
+            // angular.element('#riinspwarningmodal').modal('show');
+            this.tipSharedService.messageDialogBoxAngularService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then((res:any)=>{
+                if(res.OK){
+                    this.warningClickOk();
+                }
+            });
+                this.unlockRecord(this.domain.currentSelectedRI.risn);
+            } else {
+                // If there are Warnings, user must accept them to continue
+                if (this.domain.savedDataConfirmMsgs && this.domain.savedDataConfirmMsgs.length > 0) {
+                    //ngular.element('#riconfirmmodal').modal('show');
+
+                    this.showNextWarningMessage();
+                }
+            }
+            if (!isFromRiIdentificationSave) {
+                this.domain.dispatchEvent('RECEIVING_INSPECTION_INITIALIZE_LAYOUT');
+            }
+        }
+    }
+
+    showNextWarningMessage() {
+        if (this.domain.savedDataConfirmMsgs.length) {
+            let key = this.domain.savedDataConfirmMsgs[0][0];
+            let ekey = this.domain.savedDataConfirmMsgs[0][1];
+            let dkey = this.domain.displayLabelID[key] ? this.domain.displayLabelID[key] : key;
+            let messageToReplace = this.generateMessageUsingMultipleKeys(dkey);
+            this.domain.focusId = key;
+            let createWarningMessage;
+            if (this.vari[0][ekey]) {
+                createWarningMessage = this.vari[0][ekey];
+            } else {
+                createWarningMessage = ekey ? ekey : 'undefined';
+            }
+            createWarningMessage = createWarningMessage.replace("%1%", messageToReplace);
+            this.confirmMessage = createWarningMessage;
+        } else {
+        //angular.element('#riconfirmmodal').modal('hide');
+            this.domain.focusId = "";
+            if (this.performNextStep) {
+                if (this.objectIsEmpty(this.domain.performNextStepParams)) {
+                    this.domain.performNextStepParams = [];
+                }
+                this.performNextStep(...this.domain.performNextStepParams);
+            }
+        }
+    }
+
+    riAssocaitedSubTierSuppliersCLickOk() {
+        this.riSubTierAssociationsToSave =  [];
+        if ( !this.domain.saveRiSubTiersFromInitiation ) {
+            return new Promise((resolve, reject) => {
+                resolve([]);
+            });
+        }
+    
+        return this.validateAssociatedSubTierSuppliers().then(response => {
+            if (response) {
+                for (let i = 0; i < this.domain.currentSelectedAssociatedSubTierSuppliers.length; i++) {
+                    let associatedSubTier: any = {};
+                    associatedSubTier.riRecordPk = this.domain.currentSelectedRI.riRecordPk;
+                    associatedSubTier.businessUnit = this.userData.businessUnit;
+                    associatedSubTier.subTierName = this.domain.currentSelectedAssociatedSubTierSuppliers[i].supplierName;
+                    associatedSubTier.subTierNumber = this.domain.currentSelectedAssociatedSubTierSuppliers[i].supplierNumber;
+                    this.riSubTierAssociationsToSave.push(associatedSubTier);
+                }
+            }
+        });
+    }
+
+    warningClickOk() {
+        this.doFocus();
+    }
+}
+
+

@@ -50,7 +50,7 @@ export interface OperationStepBatchDTO extends BaseInterface {
 
     //work order related fields
     workOrder?: string;
-    workOrderQty;
+    workOrderQty?: number;
     partNumber?: string;
     partDesc?: string;
     planNumber?: number;

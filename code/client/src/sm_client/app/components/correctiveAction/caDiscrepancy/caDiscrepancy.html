@@ -15,10 +15,10 @@
                 <button class="btn btn-default" [disabled]= "!allowLast() || isFromCaUIConfig" (click)="clickLast()" attr.title="{{vari[0].LAST_LETTER}}">
                     <span class="glyphicon glyphicon-step-forward "></span>
                 </button>
-                <button class="btn btn-default" [disabled]="isStatusViewOnly || caRecord.caStatus != 'NEW'" (click)="clickAdd()" attr.title="{{vari[0].ADD_LETTER}}">
+                <button class="btn btn-default" [disabled]="isStatusViewOnly || caRecord?.caStatus != 'NEW'" (click)="clickAdd()" attr.title="{{vari[0].ADD_LETTER}}">
                     <span class="glyphicon glyphicon-plus"></span>
                 </button>
-                <button class="btn btn-default" [disabled]="isStatusViewOnly || caRecord.caStatus != 'NEW'" (click)="clickDelete()" attr.title="{{vari[0].DELETE_LETTER}}">
+                <button class="btn btn-default" [disabled]="isStatusViewOnly || caRecord?.caStatus != 'NEW'" (click)="clickDelete()" attr.title="{{vari[0].DELETE_LETTER}}">
                     <span class="glyphicon glyphicon-minus"></span>
                 </button>
                 <button class="btn btn-default" (click)="clickCancel()" [disabled]="isStatusViewOnly" attr.title="{{vari[0].CANCEL}}">
@@ -28,9 +28,9 @@
             <div class="col-sm-8">
                 <div class="pull-right">
                     <div class="row margin-btn-rows" style="margin-left: 0px;margin-right: 0px">
-                        <button class="btn btn-primary btn-md has-feedback" type="button" name="button" (click)="showDispPopUp()" [ngClass]="{'required-field': caData.caTypes.typeDisPopup != null && caData.caTypes.typeDisPopup > 0 && caData.caTypes.frcCmpltDisPop == 'T'}" [disabled]="caData.caTypes.typeDisPopup == null || (caData.caTypes.typeDisPopup != null && caData.caTypes.typeDisPopup == 0)" *ngIf="!isStatusViewOnly">{{vari[0].POP_UP}}</button>
-                        <button class="btn btn-primary btn-md" type="button" name="button" (click)="showStandardText()" *ngIf="!isStatusViewOnly && caRecord.caStatus == 'NEW'">{{vari[0].STANDARD_TEXT}}</button>
-                        <button class="btn btn-primary btn-md" type="button" name="button" (click)="openClosureComments()" *ngIf="!isStatusViewOnly && domain.getCaPwadmin().allowEarlyEditWclComments == 'T' && caRecord.caStatus =='NEW'">{{vari[0].PRE_FILL_CLOSURE_COMMENTS}}</button>
+                        <button class="btn btn-primary btn-md has-feedback" type="button" name="button" (click)="showDispPopUp()" [ngClass]="{'required-field': caData?.caTypes?.typeDisPopup != null && caData?.caTypes?.typeDisPopup > 0 && caData?.caTypes?.frcCmpltDisPop == 'T'}" [disabled]="caData?.caTypes?.typeDisPopup == null || (caData?.caTypes?.typeDisPopup != null && caData?.caTypes?.typeDisPopup == 0)" *ngIf="!isStatusViewOnly">{{vari[0].POP_UP}}</button>
+                        <button class="btn btn-primary btn-md" type="button" name="button" (click)="showStandardText()" *ngIf="!isStatusViewOnly && caRecord?.caStatus == 'NEW'">{{vari[0].STANDARD_TEXT}}</button>
+                        <button class="btn btn-primary btn-md" type="button" name="button" (click)="openClosureComments()" *ngIf="!isStatusViewOnly && domain.getCaPwadmin()?.allowEarlyEditWclComments == 'T' && caRecord?.caStatus =='NEW'">{{vari[0].PRE_FILL_CLOSURE_COMMENTS}}</button>
                         <button class="btn btn-sm btn-primary" type="button" name="button" [hidden]="!isFromCaUIConfig || !userData.isWebAdmin || (caTypeDomain && caTypeDomain.isScreenReadOnly == true)"
                                 (click)="addDataSegment()">{{vari[0].ADD_DATA_SEGMENT}}</button>
                     </div>

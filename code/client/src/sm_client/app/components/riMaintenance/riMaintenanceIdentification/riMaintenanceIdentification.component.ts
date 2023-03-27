@@ -2,7 +2,6 @@
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
-import { openRiAuditTrailModal } from '../../receivingInspection/receivingInspectionModals/RiAuditTrail/RiAuditTrail.controller';
 import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { RiMaintenanceCommonController } from '../riMaintenanceCommon.controller';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
@@ -36,6 +35,7 @@ import { PartGroupFindFormComponent } from '../../common/findFormAngular/partGro
 import { WarehouseFindFormComponent } from '../../common/findFormAngular/warehouseFindForm/warehouseFindForm.component';
 import { isNullOrEmpty } from 'src/sm_client/app/utils/objectUtils';
 import { TipAdminUiDrawerComponent } from '../../tipBasicComponents/tip-admin-ui-drawer/tip-admin-ui-drawer.component';
+import { RiAuditTrail } from '../../receivingInspection/receivingInspectionModals/RiAuditTrail/RiAuditTrail.component';
 @Component({
 	selector: 'ri-maintenance-identification',
 	templateUrl: './riMaintenanceIdentification.html'
@@ -62,10 +62,10 @@ export class RiMaintenanceIdentification extends RiMaintenanceCommonController i
 
     @ViewChild(TipZoomMemoFormComponent) zoomMemoForm: TipZoomMemoFormComponent;
 
-    // auditTrailComponent = new LazyLoadedChildHelper<TipAuditTrailComponent>();
-    // @ViewChild(TipAuditTrailComponent) set auditTrailComponentInit(element: TipAuditTrailComponent) {
-    //     this.auditTrailComponent.componentSetter(element);
-    // }
+    riAuditTrailModal = new LazyLoadedChildHelper<RiAuditTrail>();
+    @ViewChild(RiAuditTrail) set riAuditTrailInit(element: RiAuditTrail) {
+        this.riAuditTrailModal.componentSetter(element);
+    }
     poNumberFindForm = new LazyLoadedChildHelper<PoNumberFindFormComponent>();
     @ViewChild(PoNumberFindFormComponent) set poNumberFindFormInit(element: PoNumberFindFormComponent) {
         this.poNumberFindForm.componentSetter(element);
@@ -162,7 +162,7 @@ export class RiMaintenanceIdentification extends RiMaintenanceCommonController i
 
     @ViewChild(TipAdminUiDrawerComponent) set adminUiDrawerInit(element: TipAdminUiDrawerComponent) {
         if(element) {
-            element.handleAdminUIPaneOpenClose('APQIdentificationParentId', false);
+            element.handleAdminUIPaneOpenClose('RIIdentificationParentId', false);
         }
     }
 
@@ -2791,12 +2791,10 @@ export class RiMaintenanceIdentification extends RiMaintenanceCommonController i
                 "receiverNum":  this.domain.modifiedRiIdentRec.riRecord.receiverNum,
                 "businessUnit": this.domain.modifiedRiIdentRec.riRecord.businessUnit
             };
-            //this modal is migrated to angular. It will be integrated after migration
-            openRiAuditTrailModal(params);
-            // this.auditTrailComponent.loadComponent()
-            // .then(element => {
-            //     element.showAuditTrail("RI",  this.domain.modifiedRiIdentRec.riRecord.risn, this.domain.modifiedRiIdentRec.riRecord.businessUnit)
-            // })
+            
+            this.riAuditTrailModal.loadComponent().then(element=>{
+                element.openRiAuditTrailModal(params);
+            });
         }
     }
 

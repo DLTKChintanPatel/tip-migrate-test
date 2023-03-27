@@ -15,6 +15,7 @@ import { CommentsModule } from "./comments/comments.module";
 import { SamplingModule } from "./sampling/sampling.module";
 import { ReportSetupModule } from "./reportSetup/reportSetup.module";
 import { RevisionHistoryModule } from "./revisionHistory/revisionHistory.module";
+import { UiConfigurationModule } from "./uiConfiguration/uiConfiguration.module";
 @NgModule({
   imports: [
     FormsModule,
@@ -30,6 +31,7 @@ import { RevisionHistoryModule } from "./revisionHistory/revisionHistory.module"
     SamplingModule,
     ReportSetupModule,
     RevisionHistoryModule,
+    UiConfigurationModule,
     UIRouterModule.forChild({
       states: [
         riParametersState

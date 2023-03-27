@@ -32,7 +32,6 @@ import assetNumberFindFormModule  from '../common/assetNumberFindForm/assetNumbe
 import spcPastResultDetailsStandalone from '../statisticalProcessControl/spcProcess/spcPastResults/spcPastResultsDetails/spcPastResultsDetails.standalone';
 import 'angular-ui-sortable';
 import tipqaUi from '../common/tipqaui/tipqaUi';
-import { NotificationService } from './../../common/notification/notification.svc';
 import materialExpirationWarningMessagesModule from '../common/materialExpirationWarningMessages/materialExpirationWarningMessages';
 import ncWorkflowHoldStatusPrompt from '../common/ncWorkflowHoldStatusPrompt/ncWorkflowHoldStatusPrompt';
 import riTraceSelect from '../common/riTraceSelect/riTraceSelect';
