@@ -14,6 +14,7 @@ import { WorkOrderFindFormComponent, WorkOrderFindFormEvent } from "../workOrder
 import { ReceiverFindFormComponent } from "../receiverFindForm/receiverFindForm.component";
 import { TCMInventoryFindFormQueryRequestDTO } from "../../../../common/dataservice/dto/tcmInventoryFindFormQueryRequestDTO.model";
 import { TcmInventoryStatusByStatusTypeRequestDTO } from "../../../../common/dataservice/dto/tcmInventoryStatusByStatusTypeRequestDTO.model";
+import { TCMInventoryListFindFormRecordDTO } from 'src/sm_client/app/common/dataservice/dto/tcmInventoryListFindFormRecordDTO.model';
 
 @Component({
   selector: 'tip-inventory-item-number-find-form',
@@ -23,14 +24,14 @@ import { TcmInventoryStatusByStatusTypeRequestDTO } from "../../../../common/dat
 export class InventoryItemNumberFindFormComponent implements OnInit {
 	@Input() lang: any;
 	@Input() forcedPartNumber: string;
-    @Output() onOkClicked= new EventEmitter<any[]>();
+    @Output() onOkClicked= new EventEmitter<InventoryItemNumberFindFormEvent>();
     multiSelect: boolean = false;
     findFormData: FindFormDataType;
     dataService: DataService;
     angularDataService: AngularDataService;
     userData: any;
     messageDialogBoxService: MessageDialogBoxService;
-    gridInfo: FindFormGridInfo<any> = {};
+    gridInfo: FindFormGridInfo<TCMInventoryListFindFormRecordDTO> = {};
     @ViewChild(FindFormComponent) findFormComponent : FindFormComponent;
     @ViewChild(FindFormGridComponent) findFormGridComponent : FindFormGridComponent;
     @ViewChild(PartNumberFindFormComponent) partNumberFindFormComponent : PartNumberFindFormComponent;
@@ -252,3 +253,5 @@ type FindFormDataType = {
     receiverNumber?: string;
     partNumber?: string;
 }
+
+export type InventoryItemNumberFindFormEvent = TCMInventoryListFindFormRecordDTO[];

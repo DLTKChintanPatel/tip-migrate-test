@@ -1,23 +1,24 @@
+<!-- --ignore-html-conversion -->
 <div class="white-bk">
     <div class="row">
         <div class="col-sm-7 col-md-7">
             <div class="row margin-btn-rows">
                 <div class="col-md-2" style="text-align:right; padding-top:8px">
-                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].AGENT}}">{{vm.vari[0].AGENT}}</label>
+                    <label class="wrap-lablel" attr.title="{{vari[0].AGENT}}">{{vari[0].AGENT}}</label>
                 </div>
                 <div class="col-md-5">
-                    <input class="form-control" ng-disabled="true" ng-model="vm.queryData.agentType"/>
+                    <input class="form-control" [disabled]="true" [(ngModel)]="queryData.agentType"/>
                 </div>
             </div>
             <div class="row margin-btn-rows">
                 <div class="col-md-2" style="text-align:right; padding-top:8px">
-                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].ADMINISTRATOR}}">{{vm.vari[0].ADMINISTRATOR}}</label>
+                    <label class="wrap-lablel" attr.title="{{vari[0].ADMINISTRATOR}}">{{vari[0].ADMINISTRATOR}}</label>
                 </div>
                 <div class="col-md-3 has-feedback">
-                    <input id="AdminLoginId" type="text" class="form-control " ng-disabled="vm.screenIsViewOnly || vm.domain.disableAgent"
-                        ng-model="vm.interfaceAgentOptionsData.AdminLoginId" ng-change="vm.valueChanged()" name="none"
-                        autocomplete="off"><span ng-hide="vm.screenIsViewOnly || vm.domain.disableAgent"
-                        ng-click="vm.lookupAssignedTo()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 36px);"
+                    <input id="AdminLoginId" type="text" class="form-control " [disabled]="screenIsViewOnly || domain.disableAgent"
+                        [(ngModel)]="interfaceAgentOptionsData.AdminLoginId" (ngModelChange)="valueChanged()" name="none"
+                        autocomplete="off"><span [hidden]="screenIsViewOnly || domain.disableAgent"
+                        (click)="lookupAssignedTo()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 36px);"
                         class="form-control-feedback">
                         <i class="fa fa-ellipsis-v"></i>
                     </span>
@@ -25,127 +26,129 @@
             </div>
             <div class="row margin-btn-rows">
                 <div class="col-md-2" style="text-align:right; padding-top:8px">
-                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].SCHEDULE_TYPE}}">{{vm.vari[0].SCHEDULE_TYPE}}</label>
+                    <label class="wrap-lablel" attr.title="{{vari[0].SCHEDULE_TYPE}}">{{vari[0].SCHEDULE_TYPE}}</label>
                 </div>
                 <div class="col-md-3">
-                    <select class="form-control" ng-disabled="vm.screenIsViewOnly || vm.domain.disableAgent"
-                        ng-model="vm.interfaceAgentOptionsData.ScheduleType" ng-change="vm.scheduleTypeChange()">
-                        <option ng-repeat="select in vm.scheduledTypes" value="{{select}}">{{select}}</option>
+                    <select class="form-control" [disabled]="screenIsViewOnly || domain.disableAgent"
+                        [(ngModel)]="interfaceAgentOptionsData.ScheduleType" (ngModelChange)="scheduleTypeChange()">
+                        <option *ngFor="let select of scheduledTypes" value="{{select}}">{{select}}</option>
                     </select>
                 </div>
                 <div class="col-md-2" style="text-align:right; padding-top:8px">
-                    <label class="wrap-lablel" ng-if="!!vm.interfaceAgentOptionsData.ScheduleType"
-                    ng-attr-title="{{vm.vari[0].SCHEDULE_INTERVAL}}">{{vm.vari[0].SCHEDULE_INTERVAL}}</label>
+                    <label class="wrap-lablel" *ngIf="!!interfaceAgentOptionsData.ScheduleType"
+                    attr.title="{{vari[0].SCHEDULE_INTERVAL}}">{{vari[0].SCHEDULE_INTERVAL}}</label>
                 </div>
-                <div ng-if="vm.interfaceAgentOptionsData.ScheduleType == 'Weekly'">
+                <div *ngIf="interfaceAgentOptionsData.ScheduleType == 'Weekly'">
                     <div class="col-md-2" style="padding-left: 0;">
-                        <select ng-disabled="vm.screenIsViewOnly || vm.domain.disableAgent" class="form-control" ng-model="vm.ScheduleDay"
-                            ng-change="vm.valueChanged()">
-                            <option ng-repeat="select in vm.daysList" value="{{select}}">{{select}}</option>
+                        <select [disabled]="screenIsViewOnly || domain.disableAgent" class="form-control" [(ngModel)]="ScheduleDay"
+                            (ngModelChange)="valueChanged()">
+                            <option *ngFor="let select of daysList" value="{{select}}">{{select}}</option>
                         </select>
                     </div>
                 </div> 
-                <div ng-if="vm.interfaceAgentOptionsData.ScheduleType == 'Monthly'">
+                <div *ngIf="interfaceAgentOptionsData.ScheduleType == 'Monthly'">
                     <div class="col-md-2"  style="padding-left: 0;">   
-                        <select ng-disabled="vm.screenIsViewOnly || vm.domain.disableAgent" class="form-control" ng-model="vm.ScheduleDate" ng-change="vm.valueChanged()">
-                            <option ng-repeat="select in vm.monthList" ng-value="{{select}}">{{select}}</option>
+                        <select [disabled]="screenIsViewOnly || domain.disableAgent" class="form-control" [(ngModel)]="ScheduleDate" (ngModelChange)="valueChanged()">
+                            <option *ngFor="let select of monthList" value="{{select}}">{{select}}</option>
                         </select>
                     </div>
                 </div>    
                 <div
-                    ng-if="vm.interfaceAgentOptionsData.ScheduleType == 'Minutes' || vm.interfaceAgentOptionsData.ScheduleType == 'Hours'">
+                    *ngIf="interfaceAgentOptionsData.ScheduleType == 'Minutes' || interfaceAgentOptionsData.ScheduleType == 'Hours'">
                     <div class="col-md-2" style="padding-left: 0;">
-                        <input ng-disabled="vm.screenIsViewOnly || vm.domain.disableAgent" type="text" validate-number class="form-control"
-                            ng-change="vm.hourMinuteTimeValidation()" placeholder="Default: {{vm.defaultIntervalTime}}"
-                            onkeypress="return event.charCode >= 48 && event.charCode <= 57" ng-model="vm.ScheduleIntervalNumber"
+                        <input [disabled]="screenIsViewOnly || domain.disableAgent" type="text" validateNumber class="form-control"
+                            (ngModelChange)="hourMinuteTimeValidation()" placeholder="Default: {{defaultIntervalTime}}"
+                            onkeypress="return event.charCode >= 48 && event.charCode <= 57" [(ngModel)]="ScheduleIntervalNumber"
                             style="color: rgb(153, 153, 153); min-width: 100px;"/>
                     </div>
                 </div>
-                <div ng-if="vm.interfaceAgentOptionsData.ScheduleType == 'Daily' || vm.interfaceAgentOptionsData.ScheduleType == 'Weekly' || vm.interfaceAgentOptionsData.ScheduleType == 'Monthly'">
+                <div *ngIf="interfaceAgentOptionsData.ScheduleType == 'Daily' || interfaceAgentOptionsData.ScheduleType == 'Weekly' || interfaceAgentOptionsData.ScheduleType == 'Monthly'">
                     <div class="col-md-3" style="padding-left: 0;">
-                        <input ng-disabled="vm.screenIsViewOnly || vm.domain.disableAgent" type="time" class="form-control" ng-model="vm.ScheduleTime"
-                            style="color: rgb(153, 153, 153);" ng-change="vm.valueChanged()" step="1">
+                        <input [disabled]="screenIsViewOnly || domain.disableAgent" type="time" class="form-control" [(ngModel)]="ScheduleTime"
+                            style="color: rgb(153, 153, 153);" (ngModelChange)="valueChanged()" step="1">
                     </div>
                 </div>
             </div>
             <div class="row margin-btn-rows">
                 <div class="col-md-2" style="text-align:right; padding-top:8px">
-                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].LOGGING_LEVEL}}">{{vm.vari[0].LOGGING_LEVEL}}</label>
+                    <label class="wrap-lablel" attr.title="{{vari[0].LOGGING_LEVEL}}">{{vari[0].LOGGING_LEVEL}}</label>
                 </div>
                 <div class="col-md-3">
-                    <select ng-disabled="vm.screenIsViewOnly || vm.domain.disableAgent" class="form-control" ng-change="vm.valueChanged()" ng-disabled="vm.screenIsViewOnly || vm.domain.disableAgent" ng-model="vm.interfaceAgentOptionsData.ErrorLoggingName">
-                            <option ng-repeat="select in vm.loggingLevel" value="{{select}}">{{select}}</option>
+                    <select [disabled]="screenIsViewOnly || domain.disableAgent" class="form-control" (ngModelChange)="valueChanged()" [disabled]="screenIsViewOnly || domain.disableAgent" [(ngModel)]="interfaceAgentOptionsData.ErrorLoggingName">
+                            <option *ngFor="let select of loggingLevel" value="{{select}}">{{select}}</option>
                     </select>
                 </div>
             </div>
             <div class="row margin-btn-rows">
                 <div class="col-sm-6 col-md-6" style="text-align:right; padding-top:8px">
-                    <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].PURGE_LOG_ENTRIES_OLDER_THAN}}">{{vm.vari[0].PURGE_LOG_ENTRIES_OLDER_THAN}}</label>
+                    <label class="wrap-lablel" style="width:170px;" attr.title="{{vari[0].PURGE_LOG_ENTRIES_OLDER_THAN}}">{{vari[0].PURGE_LOG_ENTRIES_OLDER_THAN}}</label>
                 </div>
                 <div class="col-sm-2 col-md-2" style="padding-left: 0;">
-                    <input type="text" validate-number class="form-control" min="1" max="90" ng-disabled="vm.screenIsViewOnly || vm.domain.disableAgent" ng-change="vm.valueChanged()" ng-model="vm.interfaceAgentOptionsData.NoOfDaysToPurgeLog"/>
+                    <input type="text" validateNumber class="form-control" min="1" max="90" [disabled]="screenIsViewOnly || domain.disableAgent" (ngModelChange)="valueChanged()" [(ngModel)]="interfaceAgentOptionsData.NoOfDaysToPurgeLog"/>
                 </div>
                 <div class="col-sm-3 col-md-3" style="padding-left: 0; padding-top:8px">
-                    <label class="wrap-lablel" style="width:170px;">{{vm.vari[0].DAYS}}</label>
+                    <label class="wrap-lablel" style="width:170px;">{{vari[0].DAYS}}</label>
                 </div>
             </div>
             <div class="row margin-btn-rows">
                 <div class="col-sm-6 col-md-6" style="text-align:right; padding-top:8px">
-                    <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].PURGE_SUCCESSFUL_RECORDS_OLDER_THAN}}">{{vm.vari[0].PURGE_SUCCESSFUL_RECORDS_OLDER_THAN}}</label>
+                    <label class="wrap-lablel" style="width:170px;" attr.title="{{vari[0].PURGE_SUCCESSFUL_RECORDS_OLDER_THAN}}">{{vari[0].PURGE_SUCCESSFUL_RECORDS_OLDER_THAN}}</label>
                 </div>
                 <div class="col-sm-2 col-md-2" style="padding-left: 0;">
-                    <input type="text" validate-number class="form-control" min="0" max="9999999999" ng-disabled="vm.screenIsViewOnly || vm.domain.disableAgent" ng-change="vm.valueChanged()" ng-model="vm.interfaceAgentOptionsData.NoOfDaysToPurgeSuccRec"/>
+                    <input type="text" validateNumber class="form-control" min="0" max="9999999999" [disabled]="screenIsViewOnly || domain.disableAgent" (ngModelChange)="valueChanged()" [(ngModel)]="interfaceAgentOptionsData.NoOfDaysToPurgeSuccRec"/>
                 </div>
                 <div class="col-sm-3 col-md-3" style="padding-left: 0; padding-top:8px">
-                    <label class="wrap-lablel" style="width:170px;">{{vm.vari[0].DAYS}}</label>
+                    <label class="wrap-lablel" style="width:170px;">{{vari[0].DAYS}}</label>
                 </div>
             </div>
             <div class="row">
                 <div class="col-md-8" style="text-align:right;">
-                    {{vm.vari[0].PURGE_IMMEDIATELY}}
+                    {{vari[0].PURGE_IMMEDIATELY}}
                 </div>
             </div>
         </div>    
         <div class="col-sm-4 col-md-4">
             <div class="row margin-btn-rows">
                 <div class="col-md-5" style="text-align:right; padding-top:8px">
-                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].AGENT_STATUS}}">{{vm.vari[0].AGENT_STATUS}}</label>
+                    <label class="wrap-lablel" attr.title="{{vari[0].AGENT_STATUS}}">{{vari[0].AGENT_STATUS}}</label>
                 </div>
                 <div class="col-md-5">
-                    <input class="form-control" ng-disabled="true" ng-model="vm.queryData.agentStatus"/>    
+                    <input class="form-control" [disabled]="true" [(ngModel)]="queryData.agentStatus"/>    
                 </div>
                 <div class="col-md-2">
-                    <button style="width:30px" class="btn btn-md btn-sm btn-default" ng-click="vm.refreshDataFields()"><i class="fa fa-refresh"></i></button>
+                    <button style="width:30px" class="btn btn-md btn-sm btn-default" (click)="refreshDataFields()"><i class="fa fa-refresh"></i></button>
                 </div>
             </div>
             <div class="row margin-btn-rows">
                 <div class="col-md-5" style="text-align:right; padding-top:8px">
-                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].LAST_COMPLETE_TIME}}">{{vm.vari[0].LAST_COMPLETE_TIME}}</label>
+                    <label class="wrap-lablel" attr.title="{{vari[0].LAST_COMPLETE_TIME}}">{{vari[0].LAST_COMPLETE_TIME}}</label>
                 </div>
                 <div class="col-md-7">
-                    <input class="form-control" ng-disabled="true" ng-model="vm.queryData.lastRunTime"/>
+                    <input class="form-control" [disabled]="true" [(ngModel)]="queryData.lastRunTime"/>
                 </div>
             </div>
             <div class="row margin-btn-rows">
                 <div class="col-md-5" style="text-align:right; padding-top:8px">
-                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].NEXT_START_TIME}}">{{vm.vari[0].NEXT_START_TIME}}</label>
+                    <label class="wrap-lablel" attr.title="{{vari[0].NEXT_START_TIME}}">{{vari[0].NEXT_START_TIME}}</label>
                 </div>
                 <div class="col-md-7">
-                    <input class="form-control" ng-disabled="true" ng-model="vm.queryData.nextStartTime"/>
+                    <input class="form-control" [disabled]="true" [(ngModel)]="queryData.nextStartTime"/>
                 </div>
             </div>
             <div class="row margin-btn-rows">
                 <div class="col-md-5" style="text-align:right; padding-top:8px">
-                    <label class="wrap-lablel" ng-hide="vm.hideLastRecordDate(vm.queryData.interfaceType)" ng-attr-title="{{vm.vari[0].LAST_RECORD_DATE}}">{{vm.vari[0].LAST_RECORD_DATE}}</label>
+                    <label class="wrap-lablel" [hidden]="hideLastRecordDate(queryData.interfaceType)" attr.title="{{vari[0].LAST_RECORD_DATE}}">{{vari[0].LAST_RECORD_DATE}}</label>
                 </div>
                 <div class="col-md-7">
-                    <input ng-disabled="true" ng-hide="vm.hideLastRecordDate(vm.queryData.interfaceType)"  class="form-control" ng-model="vm.queryData.lastImportDate">
+                    <input [disabled]="true" [hidden]="hideLastRecordDate(queryData.interfaceType)"  class="form-control" [(ngModel)]="queryData.lastImportDate">
                 </div>
             </div>
         </div>
     </div>
 </div>
-<tiploginidfindform lang="vm.vari[0]" pagescope="vm"></tiploginidfindform>
+
+
+<tip-login-id-find-form [lang]="vari[0]" *ngIf="loginIdFindForm.componentLoaded" (onOkClicked)="loginIdFindFormGridClickOK($event)"></tip-login-id-find-form>
 <style>
     input[type=number]::-webkit-inner-spin-button, 
     input[type=number]::-webkit-outer-spin-button { 

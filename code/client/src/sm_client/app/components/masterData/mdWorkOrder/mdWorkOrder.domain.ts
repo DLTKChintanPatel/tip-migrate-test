@@ -41,6 +41,7 @@ export class MdWorkOrderDomain extends EventQueueService<ApprovalGroupEventType,
     queryData: QueryType;
     isBUOracleERPIntegrated: boolean;
     workInstructions: any;
+    businessUnit: string;
     
     constructor() {
         super();
@@ -49,10 +50,10 @@ export class MdWorkOrderDomain extends EventQueueService<ApprovalGroupEventType,
     
     
     onBusinessUnitUpdated(userData: any) {
-        return false;
+        this.businessUnit = userData.businessUnit;
     }
     shouldClear(userData: any): boolean {
-        return false;
+        return this.businessUnit && userData && this.businessUnit == userData.businessUnit;
     }
     
 

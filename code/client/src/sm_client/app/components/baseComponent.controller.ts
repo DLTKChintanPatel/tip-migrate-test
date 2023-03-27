@@ -29,6 +29,7 @@ import { map } from 'rxjs/operators';
 import { InterfaceProfileRequestDTO } from '../common/dataservice/dto/interfaceProfileRequestDTO.model';
 import { InterfaceProfileListResponseDTO } from '../common/dataservice/dto/interfaceProfileListResponseDTO.model';
 import { dateToFrmtDateDetailed, dateToFrmtDateDetailedCorrectHours, frmtDateToDate } from '../utils/dateUtils';
+import { RecordLockingRequestDTO } from '../common/dataservice/dto/recordLockingRequestDTO.model';
 
 
 export type StateTransitionInfo = {
@@ -72,8 +73,10 @@ class BaseComponentController {
     private eventQueueServiceSubscriptions: Subscription[];
     supplierRestrictionObj: SupplierRestrictionObj;
     lookUpMap: any;
+    workOrderStatusList: any;
+    workOrderStatusListWithEmptyString: any;
 
-    constructor(public name: string, public dataService: DataService, public uiRouter: UIRouter, 
+    constructor(public name: string, public dataService: DataService, public uiRouter: UIRouter,
         domain: DomainInterface|null, public tipSharedService: TipSharedService) {
         USER.set(this, dataService.getUser());
         this.initialize();
@@ -478,7 +481,7 @@ class BaseComponentController {
     }
 /**
  * @deprecated
- * 
+ *
  * Try to use the util method instead
  */
     isNullOrEmptyZeroAsNotNull(field) {
@@ -901,7 +904,7 @@ class BaseComponentController {
     }
 
     /**
-     *  @deprecated 
+     *  @deprecated
      * Instead use the util method
     */
     isNullOrUndefined(field) {
@@ -909,7 +912,7 @@ class BaseComponentController {
     }
 
     /**
-     *  @deprecated 
+     *  @deprecated
      * Instead use the util method
     */
     isNullOrEmpty(field) {
@@ -1004,7 +1007,7 @@ class BaseComponentController {
     }
 
     doFocus(focusId) {
-        if (focusId) {
+        if (focusId && document.getElementById(focusId)) {
             document.getElementById(focusId).focus();
         }
     }
@@ -1176,7 +1179,7 @@ class BaseComponentController {
     }
 
     // Record Lock
-    
+
 
     fetchRecordLockStatus(sn, moduleCode) {
         let params = {
@@ -1428,7 +1431,7 @@ class BaseComponentController {
     }
 
     getBUIntegratedInterfaceInfo(mrpType: string): Promise<boolean> {
-     
+
         if (!this.userData.interfaceProfileListForCurrentBU) {
             let response = this.getBUIntegratedInterfaceInfoFromDBPromise();
             return  firstValueFrom(response).then(data => {
@@ -1706,6 +1709,129 @@ class BaseComponentController {
             $log.warn('getMultiPartObjectFromThis: referenceString is not valid. value is "' + referenceString + '"');
         }
         return obj;
+    }
+
+    getServerIpAddress() {
+        if (this.tipSharedService.angularDataService.getServerIpAddress() != "") {
+            return Promise.resolve(this.tipSharedService.angularDataService.getServerIpAddress());
+        } else {
+            return firstValueFrom( this.tipSharedService.angularDataService.getServerIpInfo().pipe(
+                map(response => response.body)
+              )).then(data => {
+                let protocol = window.location.href.startsWith("https://") ? "https://" : "http://";
+                let address = protocol + data.ipAddress + ":" + data.port;
+                this.tipSharedService.angularDataService.setServerIpAddress(address);
+                return address;
+            });
+        }
+    }
+
+    setMegaColor(color) {
+        let root = document.querySelector(':root');
+        //root.style.setProperty('--mega-color', color);
+    }
+
+    updateRecordLockWithNewSession(moduleCode: string, lockSn: number, {
+        updateMethod,
+        messageDialogBoxService
+    }): Promise<void> {
+        let params: RecordLockingRequestDTO = {
+            "businessUnit": this.userData.businessUnit,
+            "loginId":      this.userData.loginId,
+            "lockSN":       lockSn,
+            "moduleCode":   moduleCode
+        };
+
+        return firstValueFrom(this.tipSharedService.angularDataService.updateRecordLockWithNewSession(params).pipe(map(response => response.body))).then(data => {
+            if (data) {
+                if (data.message && messageDialogBoxService) {
+                    messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
+                } else if (data.recordLock) {
+                    //sends the whole data object to the parent, the parent will fetch necessary info from data
+                    updateMethod(data);
+                }
+            }
+        });
+    }
+
+    scrollToSelectedListRow(dataGrid, rowIndex) {
+        if (rowIndex >= 0) {
+            dataGrid.beginUpdate();
+            let pgSize = dataGrid.pageSize();
+            let pageIndex = Math.floor(rowIndex / pgSize);
+            dataGrid.pageIndex(pageIndex);
+            dataGrid.endUpdate();
+        }
+    }
+
+    makeValidFloatingPointData (argValue, left, right) {
+        if (left && right && argValue) {
+            let originalData = argValue;
+            let negative = false;
+            if (originalData.startsWith('-')) {
+                negative = true;
+                originalData = originalData.slice(1);
+            }
+            let integerVal = "", partialVal = "";
+            let indexOfPoint = originalData.indexOf(".");
+            let list = originalData.split(".");
+            if (indexOfPoint != 0) {
+                integerVal = list[0].substr(0, Math.min(left, list[0].length));
+            }
+            if (indexOfPoint != -1 && (indexOfPoint + 1) != originalData.length) {
+                partialVal = list[1].substr(0, Math.min(right, list[1].length));
+            }
+            let finalData = (indexOfPoint != -1 && right > 0) ? integerVal + "." + partialVal : integerVal;
+            if (negative) {
+                finalData = "-" + finalData;
+            }
+            argValue = finalData;
+        }
+        return argValue;
+    }
+
+    initializeWorkOrderStatuseLists() {
+        this.workOrderStatusList = [
+            {
+                "key":     "REL",
+                "display": this.vari[0].RELEASED
+            },
+            {
+                "key":     "WIP",
+                "display": this.vari[0].STARTED
+            },
+            {
+                "key":     "CLS",
+                "display": this.vari[0].CANCELLED
+            },
+            {
+                "key":     "CMP",
+                "display": this.vari[0].COMPLETE
+            }
+        ];
+
+        this.workOrderStatusListWithEmptyString = [
+            {
+                "key":     "",
+                "display": ""
+            },
+            {
+                "key":     "REL",
+                "display": this.vari[0].RELEASED
+            },
+            {
+                "key":     "WIP",
+                "display": this.vari[0].STARTED
+            },
+            {
+                "key":     "CLS",
+                "display": this.vari[0].CANCELLED
+            },
+            {
+                "key":     "CMP",
+                "display": this.vari[0].COMPLETE
+            }
+        ];
     }
 
 }

@@ -345,7 +345,7 @@ export class RiskManagementCommonController extends BaseComponentController {
             return this.showMessageBox("LOCKED_BY_SAME_USER_IN_OTHER_SESSION_DO_YOU_WANT_TO_CONTINUE", MESSAGE_DIALOG_BOX.YESNO)
                 .then(response => {
                     if (response == MESSAGE_DIALOG_BOX.YES) {
-                        return this.updateRecordLockWithNewSession("RSK", lockSn);
+                        return this.updateRskRecordLockWithNewSession("RSK", lockSn);
                     } else {
                         this.setRecordLockedByOther(recordLockStatus);
                     }
@@ -375,7 +375,7 @@ export class RiskManagementCommonController extends BaseComponentController {
         }
     }
 
-    updateRecordLockWithNewSession(moduleCode: string, lockSn: number): void {
+    updateRskRecordLockWithNewSession(moduleCode: string, lockSn: number): void {
         let params = {
             "businessUnit": this.userData.businessUnit,
             "loginId":      this.userData.loginId,

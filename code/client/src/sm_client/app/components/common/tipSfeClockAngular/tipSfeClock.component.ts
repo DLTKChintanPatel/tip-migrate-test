@@ -3,7 +3,7 @@
 
 import $log from 'hlog';
 import lodash from 'lodash';
-import { OnInit, AfterViewInit, Component, ElementRef, Input, ViewChild, Output } from '@angular/core';
+import { OnInit, AfterViewInit, Component, ElementRef, Input, ViewChild, Output, EventEmitter } from '@angular/core';
 import { AngularDataService } from '../../../common/dataservice/angularDataService.service';
 import DataService from '../../../common/dataservice/dataService';
 import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
@@ -26,7 +26,8 @@ import { UIRouter } from '@uirouter/angular';
 })
 export class TipSfeClockComponent implements OnInit, AfterViewInit {
 	@Input() lang: any;
-    @Output() refreshMultiClockState: Function;
+    @Output() refreshMultiClockState = new EventEmitter();
+    @Output() startOperationIfNotStarted = new EventEmitter();
 	@ViewChild('sfeClockOnModal', { static: false }) sfeClockOnModal: ElementRef;
 	@ViewChild('sfeClockMultiModal', { static: false }) sfeClockMultiModal: ElementRef;
 	@ViewChild('sfeClockWarning', { static: false }) sfeClockWarning: ElementRef;
@@ -60,7 +61,7 @@ export class TipSfeClockComponent implements OnInit, AfterViewInit {
     externalApiEnabled: boolean;
     isForExternalDataSend: boolean;
     sfeClockGridData: any;
-    sfeClockGridOldData: any;
+    sfeClockGridOldData: any = [];
     clockState: any;
     onFlag: boolean;
     ynBranch: string;
@@ -89,7 +90,6 @@ export class TipSfeClockComponent implements OnInit, AfterViewInit {
     operationStepInfo: any;
     operationInfo: any;
     workOrderInfo: any;
-    startOperationIfNotStarted: any;
 
 	constructor(dataService: DataService, messageDialogBoxService: MessageDialogBoxService, angularDataService: AngularDataService) {
         this.dataService = dataService;
@@ -170,7 +170,7 @@ export class TipSfeClockComponent implements OnInit, AfterViewInit {
                             "message":   null,
                             "clockedOn": true
                         };
-                        this.refreshMultiClockState();
+                        this.refreshMultiClockState.emit();
                         this.resolveDeferredObservable(val);
                     }
                 });
@@ -909,7 +909,7 @@ export class TipSfeClockComponent implements OnInit, AfterViewInit {
                     null);
                 if (clockedOnOperationStatus) {
                     if (this.startOperationIfNotStarted) {
-                        this.startOperationIfNotStarted();
+                        this.startOperationIfNotStarted.emit();
                     }
                     this.updateSelectedOperationStatus(clockedOnOperationStatus);
                 }
@@ -1323,7 +1323,7 @@ export class TipSfeClockComponent implements OnInit, AfterViewInit {
     handleRefreshMultiClockState() {
         this.confirmButtonDisabled = true;
         if (this.refreshMultiClockState && !this.fromGroupManagement) {
-            this.refreshMultiClockState();
+            this.refreshMultiClockState.emit();
         }
     }
 
@@ -2169,23 +2169,23 @@ export class TipSfeClockComponent implements OnInit, AfterViewInit {
         }
     }
     
-    runClockOff(userId, domain, pageScope, fromGroupManagement, groupManagementInfo) {
+    runClockOff(userId, domain, userData, fromGroupManagement: boolean = false, groupManagementInfo?) {
         $log.info("performClockOff");
-        // if (fromGroupManagement) {
-        //     //there is no requirement for clock on group managemnent
-        //     return Promise.resolve({
-        //         "userId":    this.userId,
-        //         "message":   null,
-        //         "clockedOn": false
-        //     });
-        // }
+        if (fromGroupManagement) {
+            //there is no requirement for clock on group managemnent
+            return Promise.resolve({
+                "userId":    this.userId,
+                "message":   null,
+                "clockedOn": false
+            });
+        }
         this.setSfeDomain(domain);
         this.setUserId(userId);
-        this.userData = pageScope.userData;
-        return this.clockOff(groupManagementInfo);
+        this.userData = userData;
+        return firstValueFrom(this.clockOff(groupManagementInfo));
     }
     
-    runMultiClock(userData, domain, isForExternalDataSend, fromAppHeader, clockOnFromGroupManagement) {
+    runMultiClock(userData, domain, isForExternalDataSend: boolean = false, fromAppHeader: boolean = false, clockOnFromGroupManagement: boolean = false) {
         $log.info("runMultiClock");
         this.setSfeDomain(domain);
         this.userData = userData;
@@ -2199,7 +2199,7 @@ export class TipSfeClockComponent implements OnInit, AfterViewInit {
             this.fromAppHeader = false;
         }
         this.fromGroupManagement = clockOnFromGroupManagement;
-        return this.clockMulti(isForExternalDataSend);
+        return firstValueFrom(this.clockMulti(isForExternalDataSend));
     }
 }
 

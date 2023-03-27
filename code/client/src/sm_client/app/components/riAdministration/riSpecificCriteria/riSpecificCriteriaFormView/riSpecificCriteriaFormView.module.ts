@@ -34,7 +34,10 @@ import { PartNumberFindFormModule } from '../../../common/findFormAngular/partNu
       ]
     }),
   ],
-  declarations: [RiSpecificCriteriaFormView]
+  declarations: [RiSpecificCriteriaFormView],
+  exports: [
+    RiSpecificCriteriaFormView
+  ]
 })
 class RiSpecificCriteriaFormViewModule { }
 

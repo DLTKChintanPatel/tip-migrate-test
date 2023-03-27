@@ -7,7 +7,7 @@ import { BusinessUnitEmailIntegrationService } from "./businessUnitEmailIntegrat
 
 export class BusinessUnitEmailIntegrationCommonController extends BaseComponentController {
 
-    constructor(name: string, businessUnitEmailIntegrationService: BusinessUnitEmailIntegrationService,
+    constructor(name: string,
         domain: BusinessUnitEmailIntegrationDomain, businessSetupDomain: BusinessUnitSetupDomain,
         tipSharedService: TipSharedService) {
         super(name, tipSharedService.dataService, tipSharedService.uiRouter, domain, tipSharedService);
@@ -19,7 +19,11 @@ export class BusinessUnitEmailIntegrationCommonController extends BaseComponentC
         return val == "true" ? "T" : "F";
     }
 
-    TFtoBoolean(val: string): string {
+    TFtoBoolean(val: string): boolean {
+        return val == "T" ? true : false;
+    }
+
+    TFToStringForm(val: string): string {
         return val == "T" ? "true" : "false";
     }
 }
