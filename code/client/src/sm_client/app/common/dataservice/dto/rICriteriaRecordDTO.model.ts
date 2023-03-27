@@ -81,4 +81,16 @@ export interface RICriteriaRecordDTO {
     kQualityIndex?: number;
     fValue?: number;
     critIs100PctRequired?: string;
+
+    // UI related fields
+    isNewCriteriaRow?: boolean;
+    isNewMeasurement?: boolean;
+    isTextRevised?: boolean;
+    isBlankInstRevised?: boolean;
+    isSuppressedCriteriaClearing?: boolean;
+    machineDataChanged?: boolean;
+    isMeasurementFailed?: boolean;
+    inspectionImage?: any;
+    instructionsText?: string;
+    rowOrder?: number;
 }

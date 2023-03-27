@@ -8,4 +8,7 @@ export class RIInspectSaveRequestDTO implements RequestDTO {
     userAcceptedWarnings?: string[];
     disableValidation?: boolean;
     inspOrigin?: string;
+
+    // For Ui use only
+    isCriteriaRowSaving? : boolean;
 }

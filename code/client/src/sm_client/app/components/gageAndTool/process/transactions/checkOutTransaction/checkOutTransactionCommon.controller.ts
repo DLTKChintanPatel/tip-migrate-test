@@ -9,6 +9,7 @@ import { TipTreeListComponent } from "src/sm_client/app/components/tipBasicCompo
 import { TipTreeListColumn, TipTreeListConfig } from "src/sm_client/app/components/tipBasicComponents/tip-tree-list/tip-tree-list.types";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import { dateToFrmtDateDetailedWithoutAmPm } from "src/sm_client/app/utils/dateUtils";
+import { FindPartNumberRequestDTO } from "../../../../../common/dataservice/dto/findPartNumberRequestDTO.model";
 import { CheckOutTransactionDomain } from "./checkOutTransaction.domain";
 import { CheckOutTransactionService } from "./checkOutTransaction.service";
 
@@ -25,6 +26,7 @@ export class CheckOutTransactionCommonController extends BaseComponentController
     currentSelectedKey: string;
     treeListConfig: TipTreeListConfig<GtTransUseInfoObj>;
     currentCustomerFindFormField: string;
+    partNumberList: any[];
 
     constructor(public name: string, public checkOutTransactionService: CheckOutTransactionService, public domain: CheckOutTransactionDomain, public tipSharedService: TipSharedService) {
         super(name, tipSharedService.dataService, tipSharedService.uiRouter, domain, tipSharedService);
@@ -47,6 +49,17 @@ export class CheckOutTransactionCommonController extends BaseComponentController
                     this.showWarningMessage('A_DUPLICATE_ASSET_NUMBER_ALREADY_EXISTS_IN_THE_TRANSACTION_LISTING');
                 }
                 this.generateTree();
+                let params: FindPartNumberRequestDTO = {
+                    "businessUnit": this.userData.businessUnit
+                };
+                this.checkOutTransactionService.getPartNumberList(params).subscribe(data => {
+                    if (data.message) {
+                        this.tipSharedService.messageDialogBoxService.show(this.getVariMessage(data.message), MESSAGE_DIALOG_BOX.OK);
+                    } else {
+                        this.partNumberList = lodash.clone(data.gItemMasterList);
+                        this.populatePartDescription();
+                    }
+                });
             }
         });
 
@@ -85,6 +98,24 @@ export class CheckOutTransactionCommonController extends BaseComponentController
         });
 
         this.domain.originalTreeListData.forEach(row => {
+            if (row.parentIdExpr) {
+                this.domain.childList[row.parentIdExpr].push(row);
+            }
+        });
+    }
+
+    populatePartDescription() {
+        this.domain.originalTreeListData.forEach(row => {
+            if (row.partNumber && !row.partDesc){
+                let itemMaster = this.partNumberList.find(item => {
+                    if (item.partNumber === row.partNumber) {
+                        return item;
+                    }
+                });
+                if (itemMaster) {
+                    row.partDesc = itemMaster.partDesc;
+                }
+            }
             if (row.parentIdExpr) {
                 this.domain.childList[row.parentIdExpr].push(row);
             }
