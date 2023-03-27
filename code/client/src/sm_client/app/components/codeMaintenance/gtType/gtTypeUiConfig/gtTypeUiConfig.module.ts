@@ -6,6 +6,9 @@ import { gtTypeUiConfigState } from './gtTypeUiConfig.state';
 import { GtTypeUiConfigComponent } from './gtTypeUiConfig.component';
 import { LanguageOptionsModule } from 'src/sm_client/app/components/common/languageOptionsAngular/languageOptions.module';
 import { GtTypeUiConfigGtMasterIdentificationModule } from "./gtTypeUiConfigGtMasterIdentification/gtTypeUiConfigGtMasterIdentification.module";
+import { GtTypeUiConfigGtMasterCalibrationModule } from "./gtTypeUiConfigGtMasterCalibration/gtTypeUiConfigGtMasterCalibration.module";
+import { GtTypeUiConfigGtMasterToolStatusModule } from "./gtTypeUiConfigGtMasterMasterToolStatus/gtTypeUiConfigGtMasterMasterToolStatus.module";
+import { GtTypeUiConfigGtMasterPropertyRecordModule } from "./gtTypeUiConfigGtMasterPropertyRecord/gtTypeUiConfigGtMasterPropertyRecord.module";
 
 @NgModule({
   imports: [
@@ -17,7 +20,10 @@ import { GtTypeUiConfigGtMasterIdentificationModule } from "./gtTypeUiConfigGtMa
         gtTypeUiConfigState
       ]
     }),
+    GtTypeUiConfigGtMasterCalibrationModule,
     GtTypeUiConfigGtMasterIdentificationModule,
+    GtTypeUiConfigGtMasterToolStatusModule,
+    GtTypeUiConfigGtMasterPropertyRecordModule
   ],
   declarations: [ GtTypeUiConfigComponent ],
   entryComponents: []
