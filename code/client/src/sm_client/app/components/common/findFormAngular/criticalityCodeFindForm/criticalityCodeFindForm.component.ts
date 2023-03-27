@@ -42,13 +42,6 @@ export class CriticalityCodeFindFormComponent implements OnInit {
         this.prepareGridInfo()
     }
 
-    loadAuxillaryData() {
-        if(!this.auxillaryDataLoaded) {
-            this.auxillaryDataLoaded = true;
-            this.customerNumberMRUValues = this.dataService.getMRUList("caCategoryMRU");
-        }
-    }
-
     prepareGridInfo() {
 		let gridContainer = 'CriticalityCodeFindFormGridContainer';
         this.gridInfo = {
