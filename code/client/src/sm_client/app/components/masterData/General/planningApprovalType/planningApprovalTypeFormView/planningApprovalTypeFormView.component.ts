@@ -4,7 +4,6 @@ import $log from 'hlog';
 import { PlanningApprovalTypeCommonController } from '../planningApprovalTypeCommon.controller';
 import { OnInit, OnDestroy, AfterViewInit, ViewChild, Inject, Component } from '@angular/core';
 import angular from 'angular';
-import { openPersonApprovalGroupModal } from 'src/sm_client/app/components/common/reassigneeFindForm/reassigneeFindForm.controller';
 import { GridComponent, gridDoubleClick } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
 import { PlanningApprovalTypeFormViewService } from './planningApprovalTypeFormView.service';
 import MessageDialogBoxService from 'src/sm_client/app/components/messageDialogBox/messageDialogBox.service';
@@ -22,6 +21,7 @@ import { objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
 import lodash from 'lodash'
 import { dateToFrmtDateDetailedWithoutAmPm } from 'src/sm_client/app/utils/dateUtils';
 import { ValueChangedEvent } from 'devextreme/ui/text_box';
+import { ReassigneeFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/reassigneeFindForm/reassigneeFindForm.component';
 
 interface EditablePlanningApprovalType extends Omit<GPlanningApprovalType, 'requireCompleteCm'> {
 	requireCompleteCm?: boolean | TipBooleanType
@@ -55,6 +55,9 @@ export class PlanningApprovalTypeFormViewComponent extends PlanningApprovalTypeC
 	openFindFormIndex: any;
 	gridConfig: TipGridConfig<GPlanApprTypeApprGrp>;
 	disableBtn: { New: boolean; Delete: boolean; Accept: boolean; Cancel: boolean; };
+
+	@ViewChild(ReassigneeFindFormComponent) reassigneeFindForm: ReassigneeFindFormComponent;
+
 	constructor(private planningApprovalTypeFormViewService: PlanningApprovalTypeFormViewService,
 		dataService: DataService, planningApprovalTypeDomain: PlanningApprovalTypeDomain,
 		uiRouter: UIRouter, tipSharedService: TipSharedService, private messageDialogBoxService: MessageDialogBoxService) {
@@ -692,7 +695,7 @@ export class PlanningApprovalTypeFormViewComponent extends PlanningApprovalTypeC
 	openFindForm(index, isNewlyInsertedRow) {
 		if (this.isValidForEditingApprovalGroup(index, isNewlyInsertedRow)) {
 			this.openFindFormIndex = index;
-			openPersonApprovalGroupModal(this, "PLANNING_APPROVAL_TYPE", true, false);
+			this.reassigneeFindForm.showPersonApprovalFindForm(false);
 		}
 	}
 

@@ -874,6 +874,12 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
   TRACEABLE_BOM_LOWER_REL_GRID_CONTAINER = "traceableBOMLowerRelGridContainer",
   TRACEABLE_BOM_LOWER_REL_GRID_GENERIC_NAME = "traceableBOMLowerRelGridGenericName",
 
+  //Global Product Parameters
+  GLOBAL_PRODUCT_PARAMETERS_REVISION_HISTORY_GRID_CONTAINER = "globalProductParametersHistoryContainer",
+  GLOBAL_PRODUCT_PARAMETERS_REVISION_HISTORY_GRID_GENERIC_NAME = "globalProductParametersHistoryGenericName",
+  ENABLE_MODULE_LIST_GRID_CONTAINER = "enabledModulesListGridContainer",
+  ENABLE_MODULE_LIST_GRID_GENERIC_NAME = "enabledModulesListGridGenericName",
+
   //SM > Letter Distribution
   SUPPLIER_LETTER_DISTRIBUTION_GRID_CONTAINER = "smLetterDistributionGridContainer",
   SUPPLIER_LETTER_DISTRIBUTION_GENERIC_NAME = "smLetterDistributionGenericName",
@@ -1306,7 +1312,7 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
     RI_COMMON_CRIT_LIST_GENERIC_NAME = "riCommonCriteriaListGenericName",
     RI_COMMON_CRITERIA_HISTORY_LIST_GRID_CONTAINER = "riCommonCriteriaHistListGridContainer",
     RI_COMMON_CRITERIA_HISTORY_LIST_GENERIC_NAME = "riCommonCriteriaHistListGenericName",
-    
+
 
   // RSK Process
   RISK_MANAGEMENT_LIST_GRID_CONTAINER = "rskListGridContainer",
@@ -1350,7 +1356,7 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
 
   SUPPLIER_RECOVERY_GRID_CONTAINER = 'gridContainer',
   SUPPLIER_RECOVERY_GRID_GENERIC_NAME = 'supplierrecovery',
-  
+
   // SPC Data Entry constants
   SPC_DATA_ENTRY_LIST_CONTAINER = "spcDataEntryListContainer",
   SPC_DATA_ENTRY_GENERIC_NAME = "spcDataEntryGenericName",
@@ -1360,7 +1366,7 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
   GT_TYPE_LIST_GRID_GENERIC_NAME = "gtTypeListGridGenericName",
   GT_TYPE_HISTORY_LIST_GRID_CONTAINER = "gtTypeHistoryListGridContainer",
   GT_TYPE_HISTORY_LIST_GRID_GENERIC_NAME = "gtTypeHistoryListGridGenericName",
-  
+
    // GT -> Transaction In (Tree List)
   GT_IN_FROM_CUSTOMER_TREE_LIST_CONTAINER = "gtInFromCustomerTreeListContainer",
   GT_IN_FROM_SUPPLIER_TREE_LIST_CONTAINER = "gtInFromSupplierTreeListContainer",
@@ -1373,11 +1379,11 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
   //Security Group Maintenance
   AC_SECURITY_GROUP_GRID_CONTAINER = "acSecurityGroupGridContainer",
   AC_SECURITY_GROUP_GRID_GENERIC_NAME = "acSecurityGroupList",
-  
+
     // SFE traceability Bom Grid
     SFE_TRACEABILITY_BOM_GRID_CONTAINER = "sfeTraceabilityBomGridContainer",
     SFE_TRACEABILITY_BOM_GRID_GENERIC_NAME = "sfeTraceabilityBomGridGenericName",
-    
+
 
     // SFE Action Items History List
     ACTION_ITEMS_HISTORY_GRID_CONTAINER = "actionItemHistoryListGridContainer",
@@ -1401,7 +1407,7 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
   // RSK Approvals
   RSK_APPROVALS_GRID_CONTAINER = "rskApprovalsGridContainer",
   RSK_APPROVALS_GRID_GENERIC_NAME = "rskApprovalsGridGenericName",
-  
+
   // RSK Action History
   RSK_ACTION_HISTORY_GRID_CONTAINER = "rskActionHistoryGridContainer",
   RSK_ACTION_HISTORY_GENERIC_NAME = "rskActionHistoryGenericName",
@@ -1538,7 +1544,23 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
   RI_FAI_LIST_GRID_CONTAINER = 'riFaiGridContainer',
   RI_FAI_LIST_GRID_GENERIC_NAME = 'rifailist',
 
-  // TCM > Material Allocation
+  //SI -> Traceable Element Status
+  TRACE_ELEMENT_STATUS_GRID_CONTAINER = "traceElementStatusGridContainer",
+  TRACE_ELEMENT_STATUS_GRID_GENERIC_NAME = "traceElementStatusGenericName",
+
+
+  SPECIFIC_CALIBRATION_HISTORY_LIST_GRID_CONTAINER = 'specificCalibrationHistoryListGridContainer',
+  SPECIFIC_CALIBRATION_HISTORY_LIST_GENERIC_NAME = 'specificCalibrationHistoryListGenericName',
+
+  // Specific Calibration Copy Wizard Grids
+  SPECIFIC_CALIBRATION_COPY_WIZ_LIST_GRID_CONTAINER = 'specificCalibrationCopyWizListGridContainer',
+  SPECIFIC_CALIBRATION_COPY_WIZ_LIST_GENERIC_NAME = 'specificCalibrationCopyWizListGenericName',
+  SPECIFIC_CALIBRATION_COPY_WIZ_CURR_SELECT_GRID_CONTAINER = 'specificCalibrationCopyWizCurrSelectGridContainer',
+  SPECIFIC_CALIBRATION_COPY_WIZ_CURR_SELECT_GENERIC_NAME = 'specificCalibrationCopyWizCurrSelectGenericName',
+  SPECIFIC_CALIBRATION_COPY_WIZ_PREV_DATA_GRID_CONTAINER = 'specificCalibrationCopyWizPrevDataGridContainer',
+  SPECIFIC_CALIBRATION_COPY_WIZ_PREV_DATA_GENERIC_NAME = 'specificCalibrationCopyWizPrevDataGenericName',
+ 
+ // TCM > Material Allocation
   MATERIAL_ALLOCATION_UPPER_GRID = 'materialAllocationUpperGrid',
   MATERIAL_ALLOCATION_LOWER_GRID = 'materialAllocationLowerGrid',
   DUPLICATE_INVENTORY_FOR_MAT_ALLOC_GRID_CONTAINER = 'duplicateInventoryForMatAllocGridContainer',

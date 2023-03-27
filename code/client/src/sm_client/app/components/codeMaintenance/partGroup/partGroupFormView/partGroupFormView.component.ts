@@ -127,7 +127,7 @@ export class PartGroupFormView extends BaseComponentController implements OnInit
                         this.codeMaintenanceFormViewComponent.changeRecordTo(partGroup);
                         this.domain.clearFlags();
                     }
-                    this.domain.currentSelectedRecord = partGroup;
+                    this.domain.currentSelectedRecord = partGroup || {};
                     this.domain.saveCancel();
                     this.domain.dispatchEvent(DOMAIN_EVENT_TYPES.RECORD_CHANGED);
                 }

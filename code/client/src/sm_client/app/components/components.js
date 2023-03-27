@@ -10,7 +10,7 @@ import 'devextreme/dist/js/dx.all';
 // import './nonconformance/ncAdministration/ncGeneral/dayOfWeek/dayOfWeek';
 //import './serializedTestInspection/snGeneral/traceableElementTransactions/traceableElementTransactions';
 // import testInspection  from './serializedTestInspection/TestInspect/testInspect';
-import './serializedTestInspection/snGeneral/traceElementStatus/traceElementStatus';
+//import './serializedTestInspection/snGeneral/traceElementStatus/traceElementStatus';
 import './serializedTestInspection/snGeneral/serialNumAssignments/serialNumAssignments';
 //import './serializedTestInspection/snProcess/viewDpmResults/viewDpmResults';
 //import './serializedTestInspection/snProcess/internalCustSerialNumRel/internalCustSerialNumRel';
@@ -69,7 +69,7 @@ import './auditAdministration/amCommonCriteria/amCommonCriteria';
 // import './auditAdministration/auditObjectiveComments/auditObjectiveComments';
 // import './auditAdministration/amPassFailCode/amPassFailCode';
 // import './auditAdministration/amEscalation/amEscalation';
-import './codeMaintenance/specificCalibration/specificCalibration';
+// import './codeMaintenance/specificCalibration/specificCalibration';
 // import riPriorityByPoLineNumber from './receivingInspection/riProcess/riPriorityByPoLineNumber/riPriorityByPoLineNumber';
 // import riSkipLotGeneral from './riAdministration/riSkipLotGeneral/riSkipLotGeneral';
 // import './ipInspectAdministration/ipGlobalParams1/ipGlobalParams';
@@ -235,7 +235,7 @@ export default angular.module('app.components', [
     'app.trainingmanagement',
     //'app.approvalgroup',
     //'app.dmtype',
-    'app.specificcalibration',
+    // 'app.specificcalibration',
     //'app.assetfamily',
     //'app.dmtypeescalation'
     //'app.assetinventory',
@@ -277,7 +277,7 @@ export default angular.module('app.components', [
     //'app.viewdpmresults',
     'app.snparams',
     // 'app.snnotificationtemplate',
-    'app.traceelementstatus',
+    //'app.traceelementstatus',
     // 'app.internalcustserialnumrel',
     //recordToolUsage.name,
     temperatureControlledMaterial.name,
