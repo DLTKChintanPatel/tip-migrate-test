@@ -1,0 +1,478 @@
+import $log from 'hlog';
+import { RiFaiCommonController } from '../riFaiCommon.controller';
+import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
+import { RiFaiInspectService } from './riFaiInspect.service';
+import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { RiFaiDomain } from '../riFai.domain';
+import { RiFaiService } from '../riFai.service';
+import { GRID_CONTAINERS_GENERIC_NAMES, MESSAGE_DIALOG_BOX } from '../../../common/enums-angular';
+import { GridComponent } from '../../../tipBasicComponents/grid/grid.component';
+import { MemoRequestDTO } from 'src/sm_client/app/common/dataservice/dto/memoRequestDTO.model';
+import { dateToFrmtDate, dateToFrmtDateYyyyMmDd, frmtDateToDate } from 'src/sm_client/app/utils/dateUtils';
+import { RiFaiSaveUpdateDTO } from 'src/sm_client/app/common/dataservice/dto/riFaiSaveUpdateDTO.model';
+import lodash from 'lodash';
+import { CleanUpEvents, StateTransitionInfo } from '../../../baseComponent.controller';
+import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent } from 'src/sm_client/app/utils/dxUtils/dxHtmlUtils';
+import { DxHtmlEditorComponent } from 'devextreme-angular';
+import { GridHelper } from '../../../tipBasicComponents/grid/gridHelper.util';
+import { TipGridConfig } from '../../../tipBasicComponents/grid/grid.types';
+import { RiFirstArticleTransact } from 'src/sm_client/app/common/dataservice/domain/riFirstArticleTransact.model';
+import { TipAttachmentBarComponent } from '../../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
+
+@Component({
+	selector: 'ri-fai-inspect',
+	templateUrl: './riFaiInspect.html'
+})
+export class RiFaiInspect extends RiFaiCommonController implements OnInit, OnDestroy, AfterViewInit {
+    gridContainer: GRID_CONTAINERS_GENERIC_NAMES;
+    riFaiTraceListGridName: GRID_CONTAINERS_GENERIC_NAMES;
+    userCanEdit: boolean;
+    userViewOnly: boolean;
+    turnOffPartRev: boolean;
+    turnOffComplete: boolean;
+    opCodeRequired: boolean;
+    faiScopeAttachSettings: any;
+    noReview: boolean;
+    focusId: string;
+    validData: boolean;
+    savedDataWarningMsgs: string[][];
+    goingToStateWithoutSaving: string;
+    isReviewed: boolean;
+    gridHelper: GridHelper;
+    @ViewChild("faiScopeTextContainer") faiScopeTextContainer: DxHtmlEditorComponent;
+    @ViewChild('riFaiTraceListGrid') riFaiTraceListDataGrid: GridComponent;
+    @ViewChild("faiScopeAttachment") faiScopeAttachmentComponent: TipAttachmentBarComponent;
+    riFaiTraceListGridConfig: TipGridConfig<RiFirstArticleTransact>;
+
+    constructor (private riFaiInspectService: RiFaiInspectService, domain: RiFaiDomain, tipSharedService: TipSharedService, riFaiService: RiFaiService ) {
+        super( 'riFaiInspect', domain, tipSharedService, riFaiService);
+
+    }
+
+    ngOnInit(): void {
+        super.onInit();
+        this.gridContainer = GRID_CONTAINERS_GENERIC_NAMES.RI_FAI_LIST_GRID_CONTAINER;
+        this.riFaiTraceListGridName = GRID_CONTAINERS_GENERIC_NAMES.RI_FAI_LIST_GRID_GENERIC_NAME;
+        if ( this.domain.isNewRecord ) {
+            this.userCanEdit = this.domain.userCanEdit;
+        } else {
+            this.userCanEdit = this.domain.getUserCanEdit();
+        }
+        this.userViewOnly = !this.userCanEdit;
+        this.turnOffPartRev = this.domain.riSetup.ignorePartRev == 'T' ? true : false;
+        this.turnOffComplete = this.domain.riPwAdmin.allowCheckFaiRecComplete != 'T' ? true : false;
+        this.opCodeRequired = this.domain.opCodeRequired;
+        this.setSelections();
+        this.subscribeToEventQueueService(this.domain, 'FAI_RECORD_CHANGED',  () => {
+            this.changeSelectedRow();
+        } );
+        
+        this.subscribeToEventQueueService(this.domain, 'FAI_NEW_RECORD', () => {
+            this.newRecord();
+        } );
+        
+        this.subscribeToEventQueueService(this.domain, 'FAI_SAVE_RECORD', () => {
+            this.saveRecord();
+        } );
+    }
+    
+    ngOnDestroy(): void {
+        super.onDestroy();
+    }
+
+    ngAfterViewInit(): void {
+        this.gridHelper = new GridHelper(this.dataService, this.gridContainer, this.riFaiTraceListGridName, this.riFaiTraceListDataGrid.getGridInstance());
+        this.activate();
+        this.setEditorConfig();
+    }
+
+    activate(): void {
+        this.riFaiTraceListGridConfig = this.getListGridConfig();
+        if ( this.domain.isNewRecord ) {
+            this.newRecord();
+        } else {
+            this.initAttachmentBars();
+            this.faiScopeAttachSettings.attachmentGrp = this.domain.currentRecord.faiScopeAttachGrp;
+            this.getFaiScope();
+        }
+    }
+
+    getListGridConfig(): TipGridConfig<RiFirstArticleTransact> {
+        let gridConfig = GridComponent.getGridDefaultConfig(this.gridContainer) //Load default config from Grid Component
+        gridConfig.columns = this.riFaiInspectService.getFaiTraceListColumns( this.vari[0] );
+        gridConfig.columnAutoWidth = true;
+        gridConfig.editing = {
+            "mode": 'cell'
+        };
+        gridConfig.paging = {
+            "enabled":  false,
+        };
+        gridConfig.scrolling = {
+            "mode": 'virtual'
+        };
+        gridConfig.height = 250;
+        let superOnContentReady = gridConfig.onContentReady;
+        gridConfig.onContentReady = ( e ) => {
+            $log.info( 'onContentReady' );
+            superOnContentReady( e );
+            //var dataGrid = getGridInstance( this.gridContainer );
+        };
+        gridConfig.onRowClick = ( e ) => {
+            $log.info( 'onRowClick', e );
+        };
+        gridConfig.stateStoring = this.gridHelper.initGridStateStoring(this.domain.getGridSetting());
+        gridConfig.toolbar = this.gridHelper.getToolBarConfig(gridConfig.columns);
+        return gridConfig;
+    }
+
+    getFaiScope(): void {
+        if ( this.domain.currentRecord.faiScopeMtsn && this.domain.currentRecord.faiScopeMtsn > 0 && !this.domain.currentRecord.faiScope ) {
+            let params: MemoRequestDTO = {};
+            params.moduleType = "RI";
+            params.rStatus = "A";
+            params.mtsn = this.domain.currentRecord.faiScopeMtsn;
+            params.businessUnit = this.domain.currentRecord.businessUnit;
+
+            this.riFaiInspectService.getMemoText( params ).subscribe( data => {
+                $log.info( "getMemoText: ", data );
+                if ( data.message ) {
+                    this.showOkWarningMessage(data.message);
+                } else {
+                    this.domain.currentRecord.faiScope = data.text;
+                    this.domain.selectedRow.faiScope = data.text;
+                }
+            } );
+        }
+    }
+
+    newRecord(): void {
+        this.domain.setCurrentRecordToNew();
+        this.setSelections();
+        if (this.domain.riSetup) {
+            this.domain.currentRecord.partRevision = this.domain.riSetup.substPartRev;
+        }
+        this.noReview = this.domain.currentRecord.faiComplete == 'T' ? false : true;
+        this.initAttachmentBars();
+        this.domain.setCurrentModified();
+    }
+
+    initAttachmentBars(): void {
+        this.faiScopeAttachSettings = {
+            "isViewOnly":          this.userViewOnly,
+            "moduleType":          "RI",
+            "canInsertAttachment": !this.userViewOnly,
+            "maxAttachmentSize":   0,
+            "allowProprietary":    false,
+            "canShowProprietary":  false,
+            "businessUnit":        "",
+            "attachmentGrp":       0,
+            "viewingDoc":          false
+        };
+
+        this.setupAttachBars( this.faiScopeAttachSettings );
+        this.domain.allAttachmentBarComponents = [ this.faiScopeAttachmentComponent ];
+    }
+
+    setSelections(): void {
+        this.domain.currentRecord.partTypeChoice = [ { "id": 'D', "name": this.vari[0].DETAIL }, { "id": 'A', "name": this.vari[0].ASSEMBLY } ];
+        this.domain.currentRecord.faiTypeChoice = [ { "id": 'P', "name": this.vari[0].PARTIAL }, { "id": 'F', "name": this.vari[0].FULL } ];
+    }
+
+    changeSelectedRow(): void {
+        this.setCurrentRecordFromSelected();
+        this.setSelections();
+        this.noReview = this.domain.currentRecord.faiComplete == 'T' ? false : true;
+        this.getFaiScope();
+        this.faiScopeAttachSettings.attachmentGrp = this.domain.currentRecord.faiScopeAttachGrp;
+        setTimeout( () => {
+            this.domain.currentModified = false;
+            this.domain.isNewRecord = false;
+        }, 250);
+    }
+
+    saveFaiScopeAttachments( attachmentGrp ): void {
+        $log.info( "saveFaiScopeAttachments: ", attachmentGrp );
+        this.domain.currentRecord.faiScopeAttachGrp = attachmentGrp;
+        this.domain.currentRecord.isFaiAttachmentRevised = 'T';
+        this.valChanged();
+    }
+
+    valChanged(): void {
+        this.domain.setCurrentModified();
+    }
+
+    saveRecord(): void {
+        // validate required fields
+        if ( this.validateRecord() ) {
+            $log.info( "saveRecord" );
+
+            if (this.domain.isNewRecord && this.domain.currentRecord.partNumber) {
+                this.dataService.addMRUEntry('partNumberMRU', this.domain.currentRecord.partNumber);
+            }
+            if (this.domain.isNewRecord && this.domain.currentRecord.vnumber) {
+                this.dataService.addMRUEntry('supplierMRU', this.domain.currentRecord.vnumber);
+            }
+
+            let param: RiFaiSaveUpdateDTO = lodash.cloneDeep(this.domain.currentRecord);
+            //Convert date object into mm/dd/yyyy format
+            param.dateCompleted = dateToFrmtDate( this.domain.currentRecord.dateCompleted );
+            param.dateModified = dateToFrmtDate( this.domain.currentRecord.dateModified );
+            param.firstDate = dateToFrmtDate( this.domain.currentRecord.firstDate );
+            param.reviewDate = dateToFrmtDate( this.domain.currentRecord.reviewDate );
+            if (this.domain.currentRecord.faiComplete == "true" || this.domain.currentRecord.faiComplete == 'T') {
+                param.faiComplete = 'T';
+            } else {
+                param.faiComplete = 'F';
+            }
+            // save
+            if ( this.domain.isNewRecord ) {
+                // new record
+                this.riFaiInspectService.riFaiSaveUpdate( param ).subscribe( data => {
+                    $log.info( "saveRecord: ", data );
+                    if ( data.message ) {
+                        this.handleValidationErrors( data.message );
+                    } else {
+                        this.domain.riFaiListData.push( data );
+                        this.domain.riFaiListIdx = -1;
+                        this.domain.isNewRecord = false;
+                        this.domain.currentModified = false;
+                        this.domain.selectedRow = data;
+                        this.setCurrentRecordFromSelected();
+                    }
+                } );
+            } else {
+                // existing record
+                if ( this.domain.currentRecord.faiScope != this.domain.selectedRow.faiScope ) {
+                    this.domain.currentRecord.isFaiScopeTextRevised = 'T';
+                    param.isFaiScopeTextRevised = 'T';
+                }
+                this.riFaiInspectService.riFaiSaveUpdate( param ).subscribe( data => {
+                    $log.info( "saveRecord: ", data );
+                    if ( data.message ) {
+                        this.handleValidationErrors( data.message );
+                    } else {
+                        // copy to selectedRow
+                        this.domain.selectedRow = lodash.cloneDeep(data);
+                        this.domain.currentRecord = data;
+                        this.changeSelectedRow();
+                    }
+                } );
+            }
+            this.domain.currentRecord.dateCompleted = frmtDateToDate( this.domain.currentRecord.dateCompleted );
+            this.domain.currentRecord.dateModified = frmtDateToDate( this.domain.currentRecord.dateModified );
+            this.domain.currentRecord.firstDate = frmtDateToDate( this.domain.currentRecord.firstDate );
+            this.domain.currentRecord.reviewDate = frmtDateToDate( this.domain.currentRecord.reviewDate );
+        }
+    }
+
+    validateRecord(): boolean {
+        $log.info( "validateRecord" );
+        let res = true;
+        this.warningMessage = null;
+        if ( !this.domain.currentRecord.partNumber ) {
+            this.warningMessage = this.vari[0].PARTNUM_REQUIRED;
+            this.focusId = "partNumber";
+        }
+        if ( this.domain.riSetup.ignorePartRev != 'T' && !this.domain.currentRecord.partRevision ) {
+            this.warningMessage = this.vari[0].PARTREV_REQUIRED;
+            this.focusId = "partRevision";
+        }
+        if ( !this.domain.currentRecord.faiType ) {
+            this.warningMessage = this.vari[0].FAITYPE_REQUIRED;
+            this.focusId = "faiType";
+        }
+        if ( !this.domain.currentRecord.partType ) {
+            this.warningMessage = this.vari[0].PARTTYPE_REQUIRED;
+            this.focusId = "partType";
+        }
+        if ( this.opCodeRequired && !this.domain.currentRecord.operationCode ) {
+            this.warningMessage = this.vari[0].WARNING_ENTER_VALID_OPERATION_CODE;
+            this.focusId = "operationCode";
+        }
+        if ( this.domain.currentRecord.faiType == 'P' && !this.domain.currentRecord.reason ) {
+            this.warningMessage = this.vari[0].PARTIALREASON_REQUIRED;
+            this.focusId = "reason";
+        }
+        if ( this.domain.currentRecord.forceFiOnNextR == 'T' && !this.domain.currentRecord.reasonForReactivation ) {
+            this.warningMessage = this.vari[0].ENTER_REASON_FOR_REACTIVATION;
+            this.focusId = "reasonForReactivation";
+        }
+        if(this.warningMessage) {
+            res = false;
+            this.showOkWarningMessage(this.warningMessage).then(() => {
+                if(this.focusId) {
+                    this.doFocus(this.focusId);
+                }
+            })
+        }
+        return res;
+    }
+
+    handleValidationErrors( message: string ): void {
+        let errors: any;
+        let isJson: boolean = true;
+        try {
+            errors = JSON.parse( message );
+        } catch ( e ) {
+            isJson = false;
+        }
+        if ( message.indexOf( "exception" ) >= 0 || !isJson ) {
+            this.warningMessage = this.getVariMessage(message);
+            this.showOkWarningMessage(this.warningMessage).then(() => {
+                if(this.focusId) {
+                    this.doFocus(this.focusId);
+                }
+            })
+        } else {
+            this.warningMessage = '';
+            this.focusId = "";
+            this.validData = true;
+            this.savedDataWarningMsgs = [];
+
+            let str: string = "";
+            let errorMsg: string = "";
+            let ekey: string = "";
+
+            Object.keys( errors ).forEach( key => {
+                let valType: string = errors[key][0];
+                if ( valType == 'V' || valType == 'N' ) {
+                    this.validData = false;
+                    ekey = errors[key][1];
+                    str = this.vari[0][ekey];
+                    errorMsg += ( str.replace( "%1%", this.vari[0][key] ) + '\n' );
+                    if ( this.focusId == "" ) {
+                        this.focusId = key;
+                    }
+                } else {
+                    ekey = errors[key][1];
+                    let pair: string[] = [ key, ekey ];
+                    this.savedDataWarningMsgs.push( pair );
+                }
+            } );
+
+            if ( !this.validData ) {
+                // If there are Errors, user cannot continue.
+                this.savedDataWarningMsgs = [];
+                this.warningMessage = errorMsg;
+                this.showOkWarningMessage(this.warningMessage).then(() => {
+                    if(this.focusId) {
+                        this.doFocus(this.focusId);
+                    }
+                })
+            } else {
+                // If there are Warnings, user must accept them to continue
+                if ( this.savedDataWarningMsgs.length > 0) {
+                    this.showNextWarningMessage();
+                }
+            }
+        }
+    }
+
+    showNextWarningMessage(): boolean {
+        if ( this.savedDataWarningMsgs.length ) {
+            let key: string = this.savedDataWarningMsgs[0][0];
+            let ekey: string = this.savedDataWarningMsgs[0][1];
+            this.focusId = key;
+            let createWarningMessage = this.getVariMessage(ekey);
+            this.warningMessage = createWarningMessage.replace( "%1%", this.getVariMessage(key) );
+            this.messageDialogBoxService.show(this.getVariMessage(this.warningMessage), MESSAGE_DIALOG_BOX.YESNO)
+            .then(res => {
+                if(res == MESSAGE_DIALOG_BOX.YES) {
+                    let index: number = this.savedDataWarningMsgs.findIndex( element => {
+                        return element[0] == this.focusId;
+                    } );
+                    if ( index > -1 ) {
+                        this.savedDataWarningMsgs.splice( index, 1 );
+                    }
+                    this.showNextWarningMessage();
+                } else{
+                    this.doFocus(this.focusId);
+                }
+            })
+            return false;
+        } else {
+            this.saveRecord();
+            return true;
+        }
+    }
+
+    doReview(): void {
+        $log.info( "doReview" );
+        let warningMessage: string;
+        if ( this.domain.currentRecord.reviewedBy ) {
+            warningMessage = this.vari[0].FAI_UNREVIEW_QUESTION;
+        } else {
+            warningMessage = this.vari[0].FAI_REVIEW_QUESTION;
+        }
+        this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.YESNO)
+            .then(response => {
+                if (response == MESSAGE_DIALOG_BOX.YES) {
+                    warningMessage === this.vari[0].FAI_UNREVIEW_QUESTION ? this.clearReview() : this.setReview();
+                }
+            });
+    }
+
+    clearReview(): void {
+        this.domain.currentRecord.reviewedBy = null;
+        this.domain.currentRecord.reviewDate = null;
+        this.valChanged();
+    }
+
+    setReview(): void {
+        this.domain.currentRecord.reviewedBy = this.userData.loginId;
+        this.riFaiInspectService.getCurrentDBTime().subscribe( result => {
+            this.domain.currentRecord.reviewDate = dateToFrmtDateYyyyMmDd( result.currentDate );
+            this.valChanged();
+        } );
+    }
+
+
+    setEditorConfig(): void {
+        let editorConfig = getDefaultHtmlEditorConfig();
+        editorConfig.onContentReady = (e) => {
+            let instance = e.component;
+            let quillInstane = instance.getQuillInstance();
+            quillInstane.on('text-change', (delta, oldDelta, source) => {
+                if (source == 'user') {
+                    this.valChanged();
+                }
+            });
+        };
+        setHtmlConfigToComponent(this.faiScopeTextContainer, editorConfig);
+    }
+
+    changeState(): void {
+        this.domain.currentModified = false;
+        this.domain.dispatchEvent('FAI_RECORD_CHANGED');
+        if ( this.goingToStateWithoutSaving ) {
+            this.uiRouter.stateService.go( this.goingToStateWithoutSaving, {} );
+        }
+    }
+
+    cleanup(eventType?: CleanUpEvents, transitionInfo?: StateTransitionInfo): boolean {
+        $log.info( "cleanup eventType =" + eventType );
+        switch ( eventType ) {
+            case "stateChange": {
+                super.cleanup();
+                $log.info( "goingtostate=", transitionInfo.goingToState );
+                if (this.domain.currentModified) {
+                    this.goingToStateWithoutSaving = transitionInfo.goingToState;
+                    this.warningMessage = this.vari[0].WARN_ON_NAVIGATION;
+                    this.messageDialogBoxService.show(this.getVariMessage(this.warningMessage), MESSAGE_DIALOG_BOX.YESNO)
+                    .then(res => {
+                        if(res == MESSAGE_DIALOG_BOX.YES) {
+                            this.changeState();
+                        }
+                    })
+                    return false;
+                }
+            }
+            break;
+            case "unloadHandler":
+            case "tip:logout":
+                super.cleanup(eventType);
+                break;
+        }
+        return true;
+    }
+}
