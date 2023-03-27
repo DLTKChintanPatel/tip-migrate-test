@@ -173,14 +173,16 @@ export class TcDetailService {
                 "dataField":    'ulSerialNumber',
                 "allowEditing": false,
                 "visible":      massDataEntryActivation,
-                "caption":      lang['UPPER_LEVEL_SERIAL_NUMBER']
+                "caption":      lang['UPPER_LEVEL_SERIAL_NUMBER'],
             },
             {
                 "alignment":    'center',
                 "dataField":    'llSerialNumber',
                 "allowEditing": userCanEdit,
                 "caption":      lang['LOWER_LEVEL_SERIAL_NUMBER'],
-                "lookup":       businessUnitObj.usePickListCreateConfig == 'T' ? serialNumberLookup : undefined
+                "lookup":       businessUnitObj.usePickListCreateConfig == 'T' ? serialNumberLookup : undefined,
+                "editCellTemplate": 'llSerialNumberEditTemplate',
+                "cellTemplate": "llSerialNumberViewTemplate",
             },
             {
                 "alignment":    'center',
@@ -193,6 +195,9 @@ export class TcDetailService {
                 // "setCellValue": function ( rowData, value ) {
                 //     this.defaultSetCellValue( rowData, value.toUpperCase() );
                 // }
+
+                "editCellTemplate": 'llPartNumberEditTemplate',
+                "cellTemplate": "llPartNumberViewTemplate",
             },
             {
                 "alignment":    'center',
@@ -311,39 +316,51 @@ export class TcDetailService {
                 "dataField":    'lotCode',
                 "allowEditing": userCanEdit,
                 "caption":      !massDataEntryActivation ? lang['LOT_CODE'] : lang['LOWER_LEVEL_LOT_CODE'],
-                "lookup":       businessUnitObj.usePickListCreateConfig == 'T' ? lotCodeLookup : undefined
+                "lookup":       businessUnitObj.usePickListCreateConfig == 'T' ? lotCodeLookup : undefined,
+                "editCellTemplate": 'lotCodeEditTemplate',
+                "cellTemplate": "lotCodeViewTemplate",
             },
             {
                 "alignment":    'center',
                 "dataField":    'dateCode',
                 "allowEditing": userCanEdit,
                 "caption":      !massDataEntryActivation ? lang['DATE_CODE'] : lang['LOWER_LEVEL_DATE_CODE'],
-                "lookup":       businessUnitObj.usePickListCreateConfig == 'T' ? dateCodeLookup : undefined
+                "lookup":       businessUnitObj.usePickListCreateConfig == 'T' ? dateCodeLookup : undefined,
+                "editCellTemplate": 'dateCodeEditTemplate',
+                "cellTemplate": "dateCodeViewTemplate",
             },
             {
                 "alignment":    'center',
                 "dataField":    'receiverNumber',
                 "allowEditing": userCanEdit,
                 "caption":      !massDataEntryActivation ? lang['RECEIVER_NUMBER']: lang['LOWER_LEVEL_RECEIVER_NUMBER'],
+                "editCellTemplate": 'receiverNumberEditTemplate',
+                "cellTemplate": "receiverNumberViewTemplate",
             },
             {
                 "alignment":    'center',
                 "dataField":    'heatCode',
                 "allowEditing": userCanEdit,
                 "caption":      !massDataEntryActivation ? lang['HEAT_CODE'] : lang['keys'],
-                "lookup":       businessUnitObj.referentialTraceability == 'T' ? heatCodeLookup : undefined
+                "lookup":       businessUnitObj.referentialTraceability == 'T' ? heatCodeLookup : undefined,
+                "editCellTemplate": 'heatCodeEditTemplate',
+                "cellTemplate": "heatCodeViewTemplate",
             },
             {
                 "alignment":    'center',
                 "dataField":    'traceCode',
                 "allowEditing": userCanEdit,
                 "caption":      !massDataEntryActivation ? lang['TRACE_CODE'] : lang['LOWER_LEVEL_TRACE_CODE'],
+                "editCellTemplate": 'traceCodeEditTemplate',
+                "cellTemplate": "traceCodeViewTemplate",
             },
             {
                 "alignment":    'center',
                 "dataField":    'workOrder',
                 "allowEditing": userCanEdit,
-                "caption":      lang['LOWER_LEVEL_WORK_ORDER']
+                "caption":      lang['LOWER_LEVEL_WORK_ORDER'],
+                "editCellTemplate": 'workOrderEditTemplate',
+                "cellTemplate": "workOrderViewTemplate",
             },
             {
                 "alignment":          'center',
@@ -629,7 +646,9 @@ export class TcDetailService {
                 "dataField":    'storedUid',
                 "allowEditing": false,
                 "visible":      !massDataEntryActivation,
-                "caption":      lang['STORED_UID']
+                "caption":      lang['STORED_UID'],
+                "editCellTemplate": 'storedUidEditTemplate',
+                "cellTemplate": "storedUidViewTemplate",
             },
             {
                 "alignment":    'center',
@@ -847,14 +866,18 @@ export class TcDetailService {
                 "dataType":     'date',
                 "allowEditing": userCanEdit,
                 "dataField":    'shelfLifeExpiration',
-                "caption":      lang['SHELF_LIFE_EXPIRATION']
+                "caption":      lang['SHELF_LIFE_EXPIRATION'],
+                "editCellTemplate": 'shelfLifeExpirationEditTemplate',
+                "cellTemplate": "shelfLifeExpirationViewTemplate",
             },
             {
                 "alignment":    'center',
                 "dataType":     'datetime',
                 "allowEditing": userCanEdit,
                 "dataField":    'shelfLifeWipExpiration',
-                "caption":      lang['SHELF_LIFE_WIP_EXPIRATION']
+                "caption":      lang['SHELF_LIFE_WIP_EXPIRATION'],
+                "editCellTemplate": 'shelfLifeWipExpirationEditTemplate',
+                "cellTemplate": "shelfLifeWipExpirationViewTemplate",
             },
             {
                 "alignment":    'center',
@@ -867,13 +890,17 @@ export class TcDetailService {
                 "alignment":    'center',
                 "dataField":    'container',
                 "allowEditing": userCanEdit && domain.snPwadmin && domain.snPwadmin.allowEditDesignRev == 'T',
-                "caption":      lang['CONTAINER']
+                "caption":      lang['CONTAINER'],
+                "editCellTemplate": 'containerEditTemplate',
+                "cellTemplate": "containerViewTemplate",
             },
             {
                 "alignment":    'center',
                 "dataField":    'inventoryItemNumber',
                 "allowEditing": userCanEdit && domain.snPwadmin && domain.snPwadmin.allowEditDesignRev == 'T',
-                "caption":      lang['INVENTORY_ITEM_NUMBER']
+                "caption":      lang['INVENTORY_ITEM_NUMBER'],
+                "editCellTemplate": 'inventoryItemNumberEditTemplate',
+                "cellTemplate": "inventoryItemNumberViewTemplate",
             },
             {
                 "alignment":    'center',
@@ -1082,9 +1109,9 @@ export class TcDetailService {
         return tccBottomView;
     }
 
-    getUpperLevelGridColumns ( lang, substPartRev, displayRStatus = false ) {
+    getUpperLevelGridColumns ( lang: Map<string, string>, substPartRev, displayRStatus = false ) {
         $log.info( "getUpperLevelGridColumns: " );
-        let columns = [
+        let columns: Array<TipGridColumn> = [
             {
                 "alignment":    'center',
                 "dataField":    'ulSerialNumber',
@@ -1285,10 +1312,9 @@ export class TcDetailService {
         return columns;
     }
 
-    getLowerLevelAuditGridColumns ( lang ) {
+    getLowerLevelAuditGridColumns ( lang: Map<string, string> ) {
         $log.info( "getLowerLevelAuditGridColumns: " );
-
-        let columns = [
+        let columns: Array<TipGridColumn> = [
             {
                 "alignment":    'center',
                 "dataField":    'llSerialNumber',
@@ -2785,8 +2811,8 @@ export class TcDetailService {
         return upperLevel;
     }
 
-    getBomPartRevListColumns ( lang, substPartRev, substWorkOrder) {
-        return [
+    getBomPartRevListColumns ( lang: Map<string, string>, substPartRev, substWorkOrder) {
+        let columns: Array<TipGridColumn> =  [
             {
                 "alignment": "center",
                 "dataField": 'ulPartNumber',
@@ -2806,6 +2832,7 @@ export class TcDetailService {
             }
 
         ];
+        return columns;
     }
 
     createIndependentTcRecord(params: TcCreateResponseDTO) {

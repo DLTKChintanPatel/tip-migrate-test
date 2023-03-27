@@ -41,7 +41,7 @@
                         {{vari[0].CONFIGURATION_COMPLETE}}
                     </div>
                     <div>
-                        <input type="checkbox" [(ngModel)]="domain.tcSelectedRow.deviceApproved" [disabled]="true" ng-true-value="'T'" ng-false-value="'F'"
+                        <input type="checkbox" [(ngModel)]="domain.tcSelectedRow.deviceApproved" [disabled]="true" tipTrueFalseValue trueValue="T" falseValue="F" 
                         (focus)="helpModalListener(vari[0].DEVICE_APPROVED, 'DEVICE_APPROVED', '51711fdad809e08da0e7502f92e57b8d11d23783d6df63f55685eed28103a74b:1')" />
                         {{vari[0].DEVICE_APPROVED}}
                     </div>
@@ -94,40 +94,53 @@
                         </div>
                     </div>
                 </div>
-                <tipadminuidrawer ng-show="isFromUIConfig && userData.isWebAdmin" sortable-obptions="sortableOptionsAdminDrawer" 
-                    elements-array="adminDrawerView" lang="vari[0]" is-visible="true"></tipadminuidrawer>
+                
+                    <tip-admin-ui-drawer 
+                    connectWith="#SNParamsTcDetailParentId .tipitem"
+                    [elementsArray]="adminDrawerView"
+                    [isVisible]="true"
+                    [lang]="vari[0]"
+                    *ngIf="isFromUIConfig && userData.isWebAdmin"
+                    [sortableOptions]="sortableOptionsAdminDrawer"></tip-admin-ui-drawer>
                 <div>
-                    <div class="tipitem margin-betn-divs" ui-sortable="sortableOptionsUpperLevelView" [(ngModel)]="upperLevelView" 
-                        *ngIf="isFromUIConfig || (upperLevelView && upperLevelView.length > 0)">
-                        <div *ngIf="isFromUIConfig">
-                            <h4 class="panel-title">
-                                <a>{{vari[0].UPPER_LEVEL}}</a>
-                            </h4>
-                            <hr style="margin-top: 0;">
-                        </div>
-                        <div ng-class="{'form-group col-xs-12 col-sm-6 col-md-4 col-lg-3': element.width == null && element.isVisible,'form-group {{element.width}}': element.width != null && element.isVisible}" ng-repeat="element in upperLevelView">
-                            <tipqaui element="element" lang="vari[0]"></tipqaui>
-                        </div>
-                        <div style="clear: both;"></div>
+                    <div >
+                        <tip-ui-sortable
+                            connectWith="#SNParamsTcDetailParentId .tipitem" 
+                            className="row tipitem margin-betn-divs"
+                            [(list)]="upperLevelView"
+                            [options]="sortableOptionsUpperLevelView"
+                            *ngIf="isFromUIConfig || (upperLevelView && upperLevelView.length > 0)">
+                            <div *ngFor="let element of upperLevelView"
+                                class="tip-ui-sortable-item"
+                                [ngClass]="{'form-group col-xs-12 col-sm-6 col-md-4 col-lg-3':element.width == null && element.isVisible,
+                                            'form-group {{element.width}}': element.width != null && element.isVisible}" >
+                                <tip-qa-ui [lang]="vari[0]" [element]="element"></tip-qa-ui>
+                            </div>
+                            <div style="clear: both;"></div>
+                        </tip-ui-sortable>
                     </div>
-                    <div class="tipitem margin-betn-divs" ui-sortable="sortableOptionsLowerLevelView" [(ngModel)]="lowerLevelView" *ngIf="isFromUIConfig">
-                        <div>
-                            <h4 class="panel-title">
-                                <a>{{vari[0].LOWER_LEVEL_DATA_SEGMENTS}}</a>
-                            </h4>
-                            <hr style="margin-top: 0;">
-                        </div>
-                        <div ng-class="{'form-group col-xs-12 col-sm-6 col-md-4 col-lg-3': element.width == null && element.isVisible,'form-group {{element.width}}': element.width != null && element.isVisible}" ng-repeat="element in lowerLevelView">
-                            <tipqaui element="element" lang="vari[0]"></tipqaui>
-                        </div>
-                        <div style="clear: both;"></div>
+                    <div>
+                        <tip-ui-sortable
+                            connectWith="#SNParamsTcDetailParentId .tipitem" 
+                            className="row tipitem margin-betn-divs"
+                            [(list)]="lowerLevelView"
+                            [options]="sortableOptionsLowerLevelView"
+                            *ngIf="isFromUIConfig || (lowerLevelView && lowerLevelView.length > 0)">
+                            <div *ngFor="let element of lowerLevelView"
+                                class="tip-ui-sortable-item {{element.width}}"
+                                [ngClass]="{'form-group': element.isVisible, 'col-xs-12 col-sm-6 col-md-4 col-lg-3': element.isVisible && element.width == null,
+                                'form-group {{element.width}}': element.width != null && element.isVisible}">
+                                <tip-qa-ui [lang]="vari[0]" [element]="element"></tip-qa-ui>
+                            </div>
+                            <div style="clear: both;"></div>
+                        </tip-ui-sortable>
                     </div>
                 </div>
             </div>
         </form>
         <br>
         <div class='row' *ngIf="!massDataEntry && !isFromUIConfig">
-            <div class='col-md-4 col-sm-6 col-xs-12' ng-show="domain.externalDomain">  
+            <div class='col-md-4 col-sm-6 col-xs-12' [hidden]="!domain.externalDomain">  
                 <div>
                     <label class="switch">
                         <input id="opStepSub" type="checkbox" (change)="filterChange()" [(ngModel)]="opStepSub" [disabled]="domain.externalDomain == null && domain.accessType != 'E'"/>
@@ -159,12 +172,19 @@
             <div style="display: -webkit-inline-box;">
                 <div class='row' style="width: 92%">
                     <div class="col-md-12 col-sm-12">
-                        <div class="tipitem" ui-sortable="sortableObptions3" [(ngModel)]="upperLevelFilterElements" style="padding: 10px;">
-                            <div class="form-group col-xs-6 col-sm-4" ng-repeat="element in upperLevelFilterElements">
-                                <!--Directive for sourtable goes here-->
-                                <tipqaui element="element" lang="vari[0]"></tipqaui>
-                            </div>
-                            <div style="clear: both;"></div>
+                        <div>
+                            <tip-ui-sortable
+                                className="row tipitem margin-betn-divs"
+                                [(list)]="upperLevelFilterElements"
+                                [options]="sortableObptions3"
+                                *ngIf="isFromUIConfig || (upperLevelFilterElements && upperLevelFilterElements.length > 0)">
+                                <div *ngFor="let element of upperLevelFilterElements"
+                                    class="tip-ui-sortable-item {{element.width}}"
+                                    [ngClass]="{'form-group': element.isVisible, 'col-xs-6 col-sm-4': element.isVisible && element.width == null}" >
+                                    <tip-qa-ui [lang]="vari[0]" [element]="element"></tip-qa-ui>
+                                </div>
+                                <div style="clear: both;"></div>
+                            </tip-ui-sortable>
                         </div>
                     </div>
                 </div>
@@ -181,12 +201,20 @@
             <div style="display: -webkit-inline-box;">
                 <div class='row' style="width: 92%">
                     <div class="col-md-12 col-sm-12">
-                        <div class="tipitem" ui-sortable="sortableObptions3" [(ngModel)]="lowerLevelEntryElements" style="padding: 10px;">
-                            <div class="form-group col-xs-6 col-sm-4" ng-repeat="element in lowerLevelEntryElements">
-                                <!--Directive for sourtable goes here-->
-                                <tipqaui element="element" lang="vari[0]"></tipqaui>
-                            </div>
-                            <div style="clear: both;"></div>
+
+                        <div>
+                            <tip-ui-sortable
+                                className="row tipitem margin-betn-divs"
+                                [(list)]="lowerLevelEntryElements"
+                                [options]="sortableObptions3"
+                                *ngIf="isFromUIConfig || (lowerLevelEntryElements && lowerLevelEntryElements.length > 0)">
+                                <div *ngFor="let element of lowerLevelEntryElements"
+                                    class="tip-ui-sortable-item {{element.width}}"
+                                    [ngClass]="{'form-group': element.isVisible, 'col-xs-6 col-sm-4': element.isVisible && element.width == null}" >
+                                    <tip-qa-ui [lang]="vari[0]" [element]="element"></tip-qa-ui>
+                                </div>
+                                <div style="clear: both;"></div>
+                            </tip-ui-sortable>
                         </div>
                     </div>
                 </div>
@@ -194,7 +222,7 @@
         </div>
         <div *ngIf="!isFromUIConfig">
             <div class="row" style="position:relative;">
-                <div class="col-sm-4 col-md-4" ng-class="{'col-sm-3 col-md-3': massDataEntry}">
+                <div class="col-sm-4 col-md-4" [ngClass]="{'col-sm-3 col-md-3': massDataEntry}">
                     <div>
                         <label for="user_title" >{{vari[0].PART_NUMBER_FILTER}}</label>
                     </div>
@@ -207,7 +235,7 @@
                     <label><input id="tiMissing" type="checkbox" (change)="filterChange()" [(ngModel)]="tiMissing" [disabled]="domain.externalDomain == null && domain.accessType != 'E'"
                         g-focus="helpModalListener(vari[0].MISSING_TRACEABILITY_ONLY, 'MISSING_TRACEABILITY_ONLY', '51711fdad809e08da0e7502f92e57b8d11d23783d6df63f55685eed28103a74b:24')" />{{vari[0].MISSING_TRACEABILITY_ONLY}}</label>
                 </div>
-                <div class="col-sm-8 col-md-8" ng-class="{'col-sm-4 col-md-5': massDataEntry}" style="position: absolute;bottom: 0;right: 0;">
+                <div class="col-sm-8 col-md-8" [ngClass]="{'col-sm-4 col-md-5': massDataEntry}" style="position: absolute;bottom: 0;right: 0;">
                         <div *ngIf="!massDataEntry">
                             <button class="btn btn-primary btn-sm btn-inline" type="button" (click)="openUidForm(false)" [disabled]="!uidLowerEnabled || configurationComplete" attr.title="{{vari[0].UID}}">{{vari[0].UID}}</button>
                         </div>
@@ -284,6 +312,35 @@
                         [results]= "tcLowerLevelList" 
                         [stateGenericName]= "tcLowerLevelConfigGenericName"
                         [lang]= "vari[0]"
+                        [templates]="[
+                        {templateName: 'storedUidEditTemplate', template: storedUidEditTemplate},
+                        {templateName: 'storedUidViewTemplate', template: storedUidViewTemplate}, 
+                        {templateName: 'receiverNumberEditTemplate', template: receiverNumberEditTemplate},
+                        {templateName: 'receiverNumberViewTemplate', template: receiverNumberViewTemplate}, 
+                        {templateName: 'workOrderEditTemplate', template: workOrderEditTemplate},
+                        {templateName: 'workOrderViewTemplate', template: workOrderViewTemplate}, 
+                        {templateName: 'shelfLifeWipExpirationEditTemplate', template: shelfLifeWipExpirationEditTemplate},
+                        {templateName: 'shelfLifeWipExpirationViewTemplate', template: shelfLifeWipExpirationViewTemplate}, 
+                        {templateName: 'shelfLifeExpirationEditTemplate', template: shelfLifeExpirationEditTemplate},
+                        {templateName: 'shelfLifeExpirationViewTemplate', template: shelfLifeExpirationViewTemplate}, 
+                        {templateName: 'containerEditTemplate', template: containerEditTemplate},
+                        {templateName: 'containerViewTemplate', template: containerViewTemplate}, 
+                        {templateName: 'inventoryItemNumberEditTemplate', template: inventoryItemNumberEditTemplate},
+                        {templateName: 'inventoryItemNumberViewTemplate', template: inventoryItemNumberViewTemplate}, 
+                        {templateName: 'traceCodeEditTemplate', template: traceCodeEditTemplate},
+                        {templateName: 'traceCodeViewTemplate', template: traceCodeViewTemplate}, 
+                        {templateName: 'dateCodeEditTemplate', template: dateCodeEditTemplate},
+                        {templateName: 'dateCodeViewTemplate', template: dateCodeViewTemplate}, 
+                        {templateName: 'heatCodeEditTemplate', template: heatCodeEditTemplate},
+                        {templateName: 'heatCodeViewTemplate', template: heatCodeViewTemplate}, 
+                        {templateName: 'lotCodeEditTemplate', template: lotCodeEditTemplate},
+                        {templateName: 'lotCodeViewTemplate', template: lotCodeViewTemplate}, 
+                        {templateName: 'llSerialNumberEditTemplate', template: llSerialNumberEditTemplate},
+                        {templateName: 'llSerialNumberViewTemplate', template: llSerialNumberViewTemplate}, 
+                        {templateName: 'llPartNumberEditTemplate', template: llPartNumberEditTemplate},
+                        {templateName: 'llPartNumberViewTemplate', template: llPartNumberViewTemplate}, 
+                        
+                        ]"
                        >
                     </tip-grid-angular>
                 </div>
@@ -298,7 +355,7 @@
     </div>
 </div>
 
-<div class="modal" id="lowerAuditModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+<div class="modal" #lowerAuditModal id="lowerAuditModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
     <div class="modal-dialog;tab-pane" role="document" style="margin-top: 100px;margin-left: 40px; margin-right: 40px; margin-bottom: 100px">
         <div class="modal-content">
             <div class="modal-body">
@@ -306,14 +363,12 @@
                     <div class="col-md-12 col-sm-12 col-xs-12">
                         <tip-grid-angular 
                             #tcLowerAuditGrid
-                            gridcontainer= "tcLowerAuditGridContainer" 
-                            gridconfig= "tcLowerAuditGridConfig" 
-                            results= "tcLowerAuditList" 
-                            gridcanedit= false
-                            stategenericname= "tcLowerAuditGridGenericName"
-                            selectedgridlayoutconfig= "selectedGridLayoutConfig[tcLowerAuditGridContainer]" 
-                            lang= "vari[0]"
-                            pagescope= "vm">
+                            [gridContainer]= "tcLowerAuditGridContainer" 
+                            [gridConfig]= "tcLowerAuditGridConfig" 
+                            [results]= "tcLowerAuditList" 
+                            [stateGenericName]= "tcLowerAuditGridGenericName"
+                            [lang]= "vari[0]"
+                           >
                         </tip-grid-angular>
                     </div>
                 </div>
@@ -401,7 +456,7 @@
     </div>
 
 <!-- Force password Modal -->
-<div class="modal" id="forcePasswordModal" tabindex="-1" role="dialog" data-backdrop="static">
+<div class="modal" #forcePasswordModal id="forcePasswordModal" tabindex="-1" role="dialog" data-backdrop="static">
     <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">
         <div class="modal-content">
             <div class="modal-header">
@@ -432,7 +487,7 @@
 </div>
 
 <!-- continue model -->
-<div class="modal" id="continueMessageTcDetail" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+<div class="modal" #continueMessageTcDetail id="continueMessageTcDetail" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
     <div class="modal-dialog" role="document" style="margin-top: 160px;">
         <div class="modal-content">
             <div class="modal-body" style="white-space:pre-line;">
@@ -460,7 +515,7 @@
     </div>
 </div>
 
-<tipzoommemoform lang='vari[0]' pagescope='vm'></tipzoommemoform>
+<tip-zoom-memo-form [lang]='vari[0]' ></tip-zoom-memo-form>
 
 
 <!--Saving Confirmation-->
@@ -480,7 +535,7 @@
 </div>
 
 <!-- Prior step incomplete warning -->
-<div class="modal3" id="testInspectWarningMessWithGrid" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+<div class="modal3" #testInspectWarningMessWithGrid id="testInspectWarningMessWithGrid" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
     <div class="modal-dialog" role="document">
         <div class="modal-content">
             <div class="modal-body" style="white-space:pre-line;">
@@ -489,7 +544,7 @@
                 <div class="row">
                     <div class="col-sm-12">
                         <tip-grid-angular id="incompOpGridContainer">
-                            #incompOpGrid
+                            #incompOpGridContainer
 
                         </tip-grid-angular>
                     </div>
@@ -503,7 +558,7 @@
 </div>		
 
 <!-- upper level audit modal -->
-<div class="modal" id="upperLevelAuditModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+<div class="modal" #upperLevelAuditModal id="upperLevelAuditModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
     <div class="modal-dialog;tab-pane" role="document" style="margin-top: 100px;margin-left: 40px; margin-right: 40px; margin-bottom: 0px">
         <div class="modal-content">
             <div class="modal-body">
@@ -545,13 +600,18 @@
                                         <label (click)="openZoomMemoForm(lowerLevelTextArea)" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);line-height: 20px" class="form-control-feedback glyphicon glyphicon-fullscreen"></label>
                                     </span>
                                     <div id="upperLevelCommentsContainer1" dx-html-editor="getEditorConfigForUpperComm1()"></div>
-                                    <attachmentbar class="dropdown ng-isolate-scope" settings="upperLevelAuditAttachSettings" save-parent="" (focus)="helpModalListener(vari[0].UPPER_LEVEL_COMMENTS, 'Comments_Global', '51711fdad809e08da0e7502f92e57b8d11d23783d6df63f55685eed28103a74b:29')">
-                                    </attachmentbar>
+                                    <tip-attachment-bar
+                                    #commentsAttachment
+                                    [vari]="vari"
+                                    [(settings)]="upperLevelAuditAttachSettings"
+                                    >
+                                    <tip-attachmentbar-bar>
                                 </div>
                             </div>
                         </div>                       
                         
                         <tip-grid-angular
+                            #tcLowerAuditGrid
                             [gridcontainer]= "tcLowerAuditGridContainer" 
                             [gridconfig]= "tcLowerAuditGridConfig" 
                             [results]= "tcLowerAuditList" 
@@ -569,9 +629,18 @@
                                         <label class="wrap-lablel ng-binding" style="width:95px" >Lower Level Comments</label>
                                         <label (click)="openZoomMemoForm(lowerLevelTextArea)" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);line-height: 20px" class="form-control-feedback glyphicon glyphicon-fullscreen"></label>
                                     </span>
-                                    <div id="lowerLevelCommentsContainer1" dx-html-editor="getEditorConfigForLowerComm1()"></div>
-                                    <attachmentbar class="dropdown ng-isolate-scope" settings="lowerLevelAuditAttachSettings" save-parent="" (focus)="helpModalListener(vari[0].LOWER_LEVEL_COMMENTS, 'Comments_Global', '51711fdad809e08da0e7502f92e57b8d11d23783d6df63f55685eed28103a74b:30')">
-                                    </attachmentbar>
+                                    <div id="lowerLevelCommentsContainer1" >
+                                        <dx-html-editor
+                                            #lowerLevelComment
+                                            [(value)]="commentsText"
+                                            [readOnly]="isFieldReadOnly()"
+                                           ></dx-html-editor>
+                                    </div>
+                                    <tip--attachmentbar 
+                                    class="dropdown ng-isolate-scope" 
+                                    [vari]="vari"
+                                    [(settings)]="lowerLevelAuditAttachSettings" 
+                                   ></tip-attachment-bar>
                                 </div>
                             </div>
                         </div>
@@ -625,7 +694,7 @@
 </div> -->
 
 <!-- TC modify key data modal -->
-<div class="modal" id="tcModifyKeyDataModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+<div class="modal" #tcModifyKeyDataModal id="tcModifyKeyDataModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
     <div class="modal-dialog" role="document" style="margin-top: 160px;">
         <div class="modal-content">
             <div class="modal-header">
@@ -653,9 +722,9 @@
                                 <label >{{ vari[0].PART_NUMBER}}</label>
                             </div>
                             <div class="col-md-7 col-sm-6 col-xs-6 has-feedback">    
-                                <input class="form-control required-field" list="partNumberMRUList" [disabled]="isScreenViewOnly || domain.snPwadmin.allowModifyKeyDataConfig != 'T'" [(ngModel)]="modifyTcRecord.ulPartNumber" ng-blur="getItemMasterRecordData(true)" type="text" capitalize="true" name="none" autocomplete="off" (focus)="helpModalListener(vari[0].PART_NUMBER, 'Part_Number', '51711fdad809e08da0e7502f92e57b8d11d23783d6df63f55685eed28103a74b:33')">
+                                <input class="form-control required-field" list="partNumberMRUList" [disabled]="isScreenViewOnly || domain.snPwadmin.allowModifyKeyDataConfig != 'T'" [(ngModel)]="modifyTcRecord.ulPartNumber" (blur)="getItemMasterRecordData(true)" type="text" capitalize="true" name="none" autocomplete="off" (focus)="helpModalListener(vari[0].PART_NUMBER, 'Part_Number', '51711fdad809e08da0e7502f92e57b8d11d23783d6df63f55685eed28103a74b:33')">
                                 <datalist id="partNumberMRUList" [disabled]="isScreenViewOnly">
-                                    <option ng-repeat="partNumberMRUData in partNumberMRUValues" value="{{partNumberMRUData}}"></option>
+                                    <option *ngFor="let partNumberMRUData of partNumberMRUValues" value="{{partNumberMRUData}}">{{partNumberMRUData}}</option>
                                 </datalist>
                                 <span (click)="openPartNumberFindFormModal(true)" *ngIf="!isScreenViewOnly && domain.snPwadmin.allowModifyKeyDataConfig == 'T'" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                             </div>
@@ -665,7 +734,7 @@
                                 <label >{{ vari[0].OPERATION_CODE}}</label>
                             </div>
                             <div class="col-md-5 col-sm-6 col-xs-6 has-feedback">    
-                                <input class="form-control" id="modifyTcRecord_ulOperation" ng-blur="operationCodeBlurred(false)" [(ngModel)]="modifyTcRecord.ulOperation" [disabled]="isScreenViewOnly || domain.snPwadmin.allowModifyKeyDataConfig != 'T'" type="text" capitalize="true" name="none" autocomplete="off" (focus)="helpModalListener(vari[0].OPERATION_CODE, 'Operation_Code', '51711fdad809e08da0e7502f92e57b8d11d23783d6df63f55685eed28103a74b:34')"> <span (click)="openOperationFindFormModal(true)" *ngIf="!isScreenViewOnly && domain.snPwadmin.allowModifyKeyDataConfig == 'T'" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                                <input class="form-control" id="modifyTcRecord_ulOperation" (blur)="operationCodeBlurred(false)" [(ngModel)]="modifyTcRecord.ulOperation" [disabled]="isScreenViewOnly || domain.snPwadmin.allowModifyKeyDataConfig != 'T'" type="text" capitalize="true" name="none" autocomplete="off" (focus)="helpModalListener(vari[0].OPERATION_CODE, 'Operation_Code', '51711fdad809e08da0e7502f92e57b8d11d23783d6df63f55685eed28103a74b:34')"> <span (click)="openOperationFindFormModal(true)" *ngIf="!isScreenViewOnly && domain.snPwadmin.allowModifyKeyDataConfig == 'T'" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                             </div>
                         </div>
                         <div class="row margin-btn-rows">
@@ -673,7 +742,7 @@
                                 <label >{{vari[0].CONFIGURATION_COMPLETE}}</label>
                             </div>
                             <div class="col-md-5 col-sm-6 col-xs-6">
-                                <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'" (change)="deviceApprovalStatusChange()"
+                                <input type="checkbox"  tipTrueFalseValue trueValue="T" falseValue="F" (change)="deviceApprovalStatusChange()"
                                 [disabled]="isScreenViewOnly || domain.snPwadmin.allowModifyKeyDataConfig != 'T' || snUpperLevel.isConfigComplete != 'T'" 
                                 [(ngModel)]="modifyTcRecord.isConfigComplete" (focus)="helpModalListener(vari[0].CONFIGURATION_COMPLETE, 'Configuration_Complete', '51711fdad809e08da0e7502f92e57b8d11d23783d6df63f55685eed28103a74b:35')">
                             </div>
@@ -683,7 +752,7 @@
                                 <label>{{vari[0].DEVICE_APPROVED}}</label>
                             </div>
                             <div class="col-md-5 col-sm-6 col-xs-6">
-                                <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'" 
+                                <input type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F" 
                                 [disabled]="isScreenViewOnly || domain.snPwadmin.allowModifyKeyDataConfig != 'T' || snUpperLevel.deviceApproved != 'T'" 
                                 [(ngModel)]="modifyTcRecord.deviceApproved" (focus)="helpModalListener(vari[0].DEVICE_APPROVED, 'DEVICE_APPROVED', '51711fdad809e08da0e7502f92e57b8d11d23783d6df63f55685eed28103a74b:36')" >
                             </div>
@@ -693,9 +762,9 @@
                                 <label >{{ vari[0].WORK_ORDER}}</label>
                             </div>
                             <div class="col-md-7 col-sm-6 col-xs-6 has-feedback">    
-                                <input class="form-control uppercase" list="workOrderMRUListMK" [(ngModel)]="modifyTcRecord.workOrder" [disabled]="isScreenViewOnly || domain.snPwadmin.allowModifyKeyDataConfig != 'T'" ng-blur="getWorkOrder(true)" type="text" ng-class="[{'required-field': itemMasterRec.traceByWorkOrder == 'T' }]" name="none" autocomplete="off" (focus)="helpModalListener(vari[0].WORK_ORDER, 'Work_Order', '51711fdad809e08da0e7502f92e57b8d11d23783d6df63f55685eed28103a74b:37')">
+                                <input class="form-control uppercase" list="workOrderMRUListMK" [(ngModel)]="modifyTcRecord.workOrder" [disabled]="isScreenViewOnly || domain.snPwadmin.allowModifyKeyDataConfig != 'T'" (blur)="getWorkOrder(true)" type="text" [ngClass]="[{'required-field': itemMasterRec.traceByWorkOrder == 'T' }]" name="none" autocomplete="off" (focus)="helpModalListener(vari[0].WORK_ORDER, 'Work_Order', '51711fdad809e08da0e7502f92e57b8d11d23783d6df63f55685eed28103a74b:37')">
                                 <datalist id="workOrderMRUListMK" [disabled]="isScreenViewOnly">
-                                    <option ng-repeat="mruData in workOrderMRUValues" value="{{mruData}}"></option>
+                                    <option *ngFor="let mruData of workOrderMRUValues" value="{{mruData}}">{{mruData}}</option>
                                 </datalist>
                                 <span (click)="openWorkOrderFindFormModal(true)" *ngIf="!isScreenViewOnly  && domain.snPwadmin.allowModifyKeyDataConfig == 'T'" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                             </div>
@@ -708,7 +777,7 @@
                                     <label >{{ vari[0].LOT_CODE}}</label>
                                 </div>
                                 <div class="col-md-3 col-sm-6 col-xs-6">    
-                                    <input class="form-control" [(ngModel)]="modifyTcRecord.ulLotCode" [disabled]="isScreenViewOnly || domain.snPwadmin.allowModifyKeyDataConfig != 'T'" type="text" ng-class="[{'required-field': itemMasterRec.traceByLotCode == 'T' }]" name="none" autocomplete="off" (focus)="helpModalListener(vari[0].LOT_CODE, 'Lot_Code', '51711fdad809e08da0e7502f92e57b8d11d23783d6df63f55685eed28103a74b:38')">
+                                    <input class="form-control" [(ngModel)]="modifyTcRecord.ulLotCode" [disabled]="isScreenViewOnly || domain.snPwadmin.allowModifyKeyDataConfig != 'T'" type="text" [ngClass]="[{'required-field': itemMasterRec.traceByLotCode == 'T' }]" name="none" autocomplete="off" (focus)="helpModalListener(vari[0].LOT_CODE, 'Lot_Code', '51711fdad809e08da0e7502f92e57b8d11d23783d6df63f55685eed28103a74b:38')">
                                 </div>
                             </div> 
                             <div class="row margin-btn-rows">
@@ -716,7 +785,7 @@
                                     <label >{{ vari[0].DATE_CODE}}</label>
                                 </div>
                                 <div class="col-md-5 col-sm-6 col-xs-6">    
-                                    <input class="form-control uppercase" [(ngModel)]="modifyTcRecord.ulDateCode" [disabled]="isScreenViewOnly || domain.snPwadmin.allowModifyKeyDataConfig != 'T'" type="text" ng-class="[{'required-field': itemMasterRec.traceByDateCode == 'T' }]" name="none" autocomplete="off" (focus)="helpModalListener(vari[0].DATE_CODE, 'Date_Code', '51711fdad809e08da0e7502f92e57b8d11d23783d6df63f55685eed28103a74b:39')">
+                                    <input class="form-control uppercase" [(ngModel)]="modifyTcRecord.ulDateCode" [disabled]="isScreenViewOnly || domain.snPwadmin.allowModifyKeyDataConfig != 'T'" type="text" [ngClass]="[{'required-field': itemMasterRec.traceByDateCode == 'T' }]" name="none" autocomplete="off" (focus)="helpModalListener(vari[0].DATE_CODE, 'Date_Code', '51711fdad809e08da0e7502f92e57b8d11d23783d6df63f55685eed28103a74b:39')">
                                 </div>
                             </div> 
                             <div class="row margin-btn-rows">
@@ -724,7 +793,7 @@
                                     <label >{{ vari[0].HEAT_CODE}}</label>
                                 </div>
                                 <div class="col-md-5 col-sm-6 col-xs-6">    
-                                    <input class="form-control uppercase" [(ngModel)]="modifyTcRecord.ulHeatCode" [disabled]="isScreenViewOnly || domain.snPwadmin.allowModifyKeyDataConfig != 'T'" type="text" ng-class="[{'required-field': itemMasterRec.traceByHeatCode == 'T' }]" name="none" autocomplete="off" (focus)="helpModalListener(vari[0].HEAT_CODE, 'Heat_Code', '51711fdad809e08da0e7502f92e57b8d11d23783d6df63f55685eed28103a74b:40')">
+                                    <input class="form-control uppercase" [(ngModel)]="modifyTcRecord.ulHeatCode" [disabled]="isScreenViewOnly || domain.snPwadmin.allowModifyKeyDataConfig != 'T'" type="text" [ngClass]="[{'required-field': itemMasterRec.traceByHeatCode == 'T' }]" name="none" autocomplete="off" (focus)="helpModalListener(vari[0].HEAT_CODE, 'Heat_Code', '51711fdad809e08da0e7502f92e57b8d11d23783d6df63f55685eed28103a74b:40')">
                                 </div>
                             </div> 
                             <div class="row margin-btn-rows">
@@ -732,7 +801,7 @@
                                     <label >{{ vari[0].TRACE_CODE}}</label>
                                 </div>
                                 <div class="col-md-5 col-sm-6 col-xs-6">    
-                                    <input class="form-control uppercase" [(ngModel)]="modifyTcRecord.ulTraceCode" [disabled]="isScreenViewOnly || domain.snPwadmin.allowModifyKeyDataConfig != 'T'" type="text" ng-class="[{'required-field': itemMasterRec.traceByTraceCode == 'T' }]" name="none" autocomplete="off" (focus)="helpModalListener(vari[0].TRACE_CODE, 'Trace_Code', '51711fdad809e08da0e7502f92e57b8d11d23783d6df63f55685eed28103a74b:41')">
+                                    <input class="form-control uppercase" [(ngModel)]="modifyTcRecord.ulTraceCode" [disabled]="isScreenViewOnly || domain.snPwadmin.allowModifyKeyDataConfig != 'T'" type="text" [ngClass]="[{'required-field': itemMasterRec.traceByTraceCode == 'T' }]" name="none" autocomplete="off" (focus)="helpModalListener(vari[0].TRACE_CODE, 'Trace_Code', '51711fdad809e08da0e7502f92e57b8d11d23783d6df63f55685eed28103a74b:41')">
                                 </div>
                             </div> 
                             <div class="row margin-btn-rows">
@@ -740,9 +809,9 @@
                                     <label >{{ vari[0].RECEIVER_NUMBER}}</label>
                                 </div>
                                 <div class="col-md-7 col-sm-6 col-xs-6 has-feedback">    
-                                    <input class="form-control uppercase" list="receiverNumberMRUList" [(ngModel)]="modifyTcRecord.ulReceiverNumber" [disabled]="isScreenViewOnly || domain.snPwadmin.allowModifyKeyDataConfig != 'T'" type="text" ng-class="[{'required-field': itemMasterRec.traceByReceiverNumber == 'T' }]" name="none" autocomplete="off" (focus)="helpModalListener(vari[0].RECEIVER_NUMBER, 'Receiver_Number', '51711fdad809e08da0e7502f92e57b8d11d23783d6df63f55685eed28103a74b:42')"><span (click)="openReceiverFindFormModal(true)" *ngIf="!isScreenViewOnly && domain.snPwadmin.allowModifyKeyDataConfig == 'T'" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                                    <input class="form-control uppercase" list="receiverNumberMRUList" [(ngModel)]="modifyTcRecord.ulReceiverNumber" [disabled]="isScreenViewOnly || domain.snPwadmin.allowModifyKeyDataConfig != 'T'" type="text" [ngClass]="[{'required-field': itemMasterRec.traceByReceiverNumber == 'T' }]" name="none" autocomplete="off" (focus)="helpModalListener(vari[0].RECEIVER_NUMBER, 'Receiver_Number', '51711fdad809e08da0e7502f92e57b8d11d23783d6df63f55685eed28103a74b:42')"><span (click)="openReceiverFindFormModal(true)" *ngIf="!isScreenViewOnly && domain.snPwadmin.allowModifyKeyDataConfig == 'T'" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                                     <datalist id="receiverNumberMRUList" [disabled]="isScreenViewOnly">
-                                        <option ng-repeat="receiverNumberMRUData in receiverNumberMRUValues" value="{{receiverNumberMRUData}}"></option>
+                                        <option *ngFor="let receiverNumberMRUData of receiverNumberMRUValues" value="{{receiverNumberMRUData}}">{{receiverNumberMRUData}}</option>
                                     </datalist>
                                 </div>
                             </div>
@@ -751,7 +820,7 @@
                                     <label >{{ vari[0].INVENTORY_ITEM_NUMBER}}</label>
                                 </div>
                                 <div class="col-md-7 col-sm-6 col-xs-6">    
-                                    <input class="form-control uppercase" [(ngModel)]="modifyTcRecord.inventoryItemNumber" [disabled]="isScreenViewOnly || domain.snPwadmin.allowModifyKeyDataConfig != 'T'" type="text" ng-class="[{'required-field': itemMasterRec.traceByInventoryItemNumber == 'T' }]" name="none" autocomplete="off">
+                                    <input class="form-control uppercase" [(ngModel)]="modifyTcRecord.inventoryItemNumber" [disabled]="isScreenViewOnly || domain.snPwadmin.allowModifyKeyDataConfig != 'T'" type="text" [ngClass]="[{'required-field': itemMasterRec.traceByInventoryItemNumber == 'T' }]" name="none" autocomplete="off">
                                     <span (click)="openInventoryItemNumberFindForm(true)" *ngIf="!isScreenViewOnly && domain.snPwadmin.allowModifyKeyDataConfig == 'T'" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                                 </div>
                             </div> 
@@ -780,7 +849,7 @@
 </div>
 
 <!-- TC create modal -->
-<div class="modal modal-auto-scroll" id="tcCreateModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+<div class="modal modal-auto-scroll" #tcCreateModal id="tcCreateModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
     <div class="modal-dialog" role="document" style="margin-top: 160px;">
         <div class="modal-content">
             <div class="modal-header">
@@ -800,9 +869,9 @@
                                 <label >{{ vari[0].PART_NUMBER}}</label>
                             </div>
                             <div class="col-md-7 col-sm-6 col-xs-6 has-feedback">    
-                                <input class="form-control required-field" list="partNumberMRUListNC" [(ngModel)]="newTcRecord.ulPartNumber" [disabled]="domain.snSetup.snUniqueOrSnPn == 'S'" type="text" ng-blur="getItemMasterRecordData()" capitalize="true" name="none" autocomplete="off" (focus)="helpModalListener(vari[0].PART_NUMBER, 'PART_NUMBER', '51711fdad809e08da0e7502f92e57b8d11d23783d6df63f55685eed28103a74b:43')">
+                                <input class="form-control required-field" list="partNumberMRUListNC" [(ngModel)]="newTcRecord.ulPartNumber" [disabled]="domain.snSetup.snUniqueOrSnPn == 'S'" type="text" (blur)="getItemMasterRecordData()" capitalize="true" name="none" autocomplete="off" (focus)="helpModalListener(vari[0].PART_NUMBER, 'PART_NUMBER', '51711fdad809e08da0e7502f92e57b8d11d23783d6df63f55685eed28103a74b:43')">
                                 <datalist id="partNumberMRUListNC">
-                                    <option ng-repeat="partNumberMRUData in partNumberMRUValues" value="{{partNumberMRUData}}"></option>
+                                    <option *ngFor="let partNumberMRUData in partNumberMRUValues" value="{{partNumberMRUData}}">{{partNumberMRUData}}</option>
                                 </datalist>
                                 <span (click)="openPartNumberFindFormModal()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                             </div>
@@ -820,7 +889,7 @@
                                 <label >{{ vari[0].OPERATION_CODE}}</label>
                             </div>
                             <div class="col-md-5 col-sm-6 col-xs-6 has-feedback">    
-                                <input class="form-control" id="newTcRecord_ulOperation" ng-blur="operationCodeBlurred(true)" [(ngModel)]="newTcRecord.ulOperation" type="text" capitalize="true" name="none" autocomplete="off" (focus)="helpModalListener(vari[0].OPERATION_CODE, 'Operation_Code', '51711fdad809e08da0e7502f92e57b8d11d23783d6df63f55685eed28103a74b:45')"> <span (click)="openOperationFindFormModal()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                                <input class="form-control" id="newTcRecord_ulOperation" (blur)="operationCodeBlurred(true)" [(ngModel)]="newTcRecord.ulOperation" type="text" capitalize="true" name="none" autocomplete="off" (focus)="helpModalListener(vari[0].OPERATION_CODE, 'Operation_Code', '51711fdad809e08da0e7502f92e57b8d11d23783d6df63f55685eed28103a74b:45')"> <span (click)="openOperationFindFormModal()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                             </div>
                         </div>
                         <div class="row margin-btn-rows">
@@ -850,7 +919,7 @@
                                 <label >{{ vari[0].SERIAL_NUMBER}}</label>
                             </div>
                             <div class="col-md-7 col-sm-6 col-xs-6 has-feedback">    
-                                <input class="form-control uppercase" [(ngModel)]="newTcRecord.ulSerialNumber" ng-blur="getSerialNumbers()" type="text" ng-class="[{'required-field': itemMasterRec.traceBySerialNumber == 'T' }]" name="none" autocomplete="off" (focus)="helpModalListener(vari[0].SERIAL_NUMBER, 'SERIAL_NUMBER_GLOBAL', '51711fdad809e08da0e7502f92e57b8d11d23783d6df63f55685eed28103a74b:48')"><span (click)="openSerialAssignFindFormModal()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                                <input class="form-control uppercase" [(ngModel)]="newTcRecord.ulSerialNumber" (blur)="getSerialNumbers()" type="text" [ngClass]="[{'required-field': itemMasterRec.traceBySerialNumber == 'T' }]" name="none" autocomplete="off" (focus)="helpModalListener(vari[0].SERIAL_NUMBER, 'SERIAL_NUMBER_GLOBAL', '51711fdad809e08da0e7502f92e57b8d11d23783d6df63f55685eed28103a74b:48')"><span (click)="openSerialAssignFindFormModal()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                             </div>
                         </div> 
                         <hr style="margin-bottom: 2px">
@@ -861,7 +930,7 @@
                                     <label >{{ vari[0].LOT_CODE}}</label>
                                 </div>
                                 <div class="col-md-3 col-sm-6 col-xs-6">    
-                                    <input class="form-control" [(ngModel)]="newTcRecord.ulLotCode" type="text" ng-class="[{'required-field': itemMasterRec.traceByLotCode == 'T' }]" name="none" autocomplete="off" (focus)="helpModalListener(vari[0].LOT_CODE, 'Lot_Code', '51711fdad809e08da0e7502f92e57b8d11d23783d6df63f55685eed28103a74b:49')">
+                                    <input class="form-control" [(ngModel)]="newTcRecord.ulLotCode" type="text" [ngClass]="[{'required-field': itemMasterRec.traceByLotCode == 'T' }]" name="none" autocomplete="off" (focus)="helpModalListener(vari[0].LOT_CODE, 'Lot_Code', '51711fdad809e08da0e7502f92e57b8d11d23783d6df63f55685eed28103a74b:49')">
                                 </div>
                                 <div class="col-md-3 col-sm-6 col-xs-6">    
                                     <label >{{ vari[0].QUANTITY}}</label>
@@ -875,7 +944,7 @@
                                     <label >{{ vari[0].DATE_CODE}}</label>
                                 </div>
                                 <div class="col-md-5 col-sm-6 col-xs-6">    
-                                    <input class="form-control uppercase" [(ngModel)]="newTcRecord.ulDateCode" type="text" ng-class="[{'required-field': itemMasterRec.traceByDateCode == 'T' }]" name="none" autocomplete="off" (focus)="helpModalListener(vari[0].DATE_CODE, 'Date_Code', '51711fdad809e08da0e7502f92e57b8d11d23783d6df63f55685eed28103a74b:51')">
+                                    <input class="form-control uppercase" [(ngModel)]="newTcRecord.ulDateCode" type="text" [ngClass]="[{'required-field': itemMasterRec.traceByDateCode == 'T' }]" name="none" autocomplete="off" (focus)="helpModalListener(vari[0].DATE_CODE, 'Date_Code', '51711fdad809e08da0e7502f92e57b8d11d23783d6df63f55685eed28103a74b:51')">
                                 </div>
                             </div> 
                             <div class="row margin-btn-rows">
@@ -883,7 +952,7 @@
                                     <label >{{ vari[0].HEAT_CODE}}</label>
                                 </div>
                                 <div class="col-md-5 col-sm-6 col-xs-6">    
-                                    <input class="form-control uppercase" [(ngModel)]="newTcRecord.ulHeatCode" type="text" ng-class="[{'required-field': itemMasterRec.traceByHeatCode == 'T' }]" name="none" autocomplete="off" (focus)="helpModalListener(vari[0].HEAT_CODE, 'Heat_Code', '51711fdad809e08da0e7502f92e57b8d11d23783d6df63f55685eed28103a74b:52')">
+                                    <input class="form-control uppercase" [(ngModel)]="newTcRecord.ulHeatCode" type="text" [ngClass]="[{'required-field': itemMasterRec.traceByHeatCode == 'T' }]" name="none" autocomplete="off" (focus)="helpModalListener(vari[0].HEAT_CODE, 'Heat_Code', '51711fdad809e08da0e7502f92e57b8d11d23783d6df63f55685eed28103a74b:52')">
                                 </div>
                             </div> 
                             <div class="row margin-btn-rows">
@@ -891,7 +960,7 @@
                                     <label >{{ vari[0].TRACE_CODE}}</label>
                                 </div>
                                 <div class="col-md-5 col-sm-6 col-xs-6">    
-                                    <input class="form-control uppercase" [(ngModel)]="newTcRecord.ulTraceCode" type="text" ng-class="[{'required-field': itemMasterRec.traceByTraceCode == 'T' }]" name="none" autocomplete="off" (focus)="helpModalListener(vari[0].TRACE_CODE, 'Trace_Code', '51711fdad809e08da0e7502f92e57b8d11d23783d6df63f55685eed28103a74b:53')">
+                                    <input class="form-control uppercase" [(ngModel)]="newTcRecord.ulTraceCode" type="text" [ngClass]="[{'required-field': itemMasterRec.traceByTraceCode == 'T' }]" name="none" autocomplete="off" (focus)="helpModalListener(vari[0].TRACE_CODE, 'Trace_Code', '51711fdad809e08da0e7502f92e57b8d11d23783d6df63f55685eed28103a74b:53')">
                                 </div>
                             </div> 
                             <div class="row margin-btn-rows">
@@ -899,9 +968,9 @@
                                     <label >{{ vari[0].WORK_ORDER}}</label>
                                 </div>
                                 <div class="col-md-7 col-sm-6 col-xs-6 has-feedback">    
-                                    <input class="form-control uppercase" list="workOrderMRUList" [(ngModel)]="newTcRecord.workOrder" ng-blur="getWorkOrder()" type="text" ng-class="[{'required-field': itemMasterRec.traceByWorkOrder == 'T' }]" name="none" autocomplete="off" (focus)="helpModalListener(vari[0].WORK_ORDER, 'Work_Order', '51711fdad809e08da0e7502f92e57b8d11d23783d6df63f55685eed28103a74b:54')">
+                                    <input class="form-control uppercase" list="workOrderMRUList" [(ngModel)]="newTcRecord.workOrder" (blur)="getWorkOrder()" type="text" [ngClass]="[{'required-field': itemMasterRec.traceByWorkOrder == 'T' }]" name="none" autocomplete="off" (focus)="helpModalListener(vari[0].WORK_ORDER, 'Work_Order', '51711fdad809e08da0e7502f92e57b8d11d23783d6df63f55685eed28103a74b:54')">
                                     <datalist id="workOrderMRUList">
-                                        <option ng-repeat="mruData in workOrderMRUValues" value="{{mruData}}"></option>
+                                        <option *ngFor="let mruData of workOrderMRUValues" value="{{mruData}}">{{mruData}}</option>
                                     </datalist>
                                     <span (click)="openWorkOrderFindFormModal()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                                 </div>
@@ -911,9 +980,9 @@
                                     <label >{{ vari[0].RECEIVER_NUMBER}}</label>
                                 </div>
                                 <div class="col-md-7 col-sm-6 col-xs-6 has-feedback">    
-                                    <input class="form-control uppercase" list="receiverNumberMRUListNC" [(ngModel)]="newTcRecord.ulReceiverNumber" type="text" ng-class="[{'required-field': itemMasterRec.traceByReceiverNumber == 'T' }]" name="none" autocomplete="off" (focus)="helpModalListener(vari[0].RECEIVER_NUMBER, 'Receiver_Number', '51711fdad809e08da0e7502f92e57b8d11d23783d6df63f55685eed28103a74b:55')"><span (click)="openReceiverFindFormModal()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                                    <input class="form-control uppercase" list="receiverNumberMRUListNC" [(ngModel)]="newTcRecord.ulReceiverNumber" type="text" [ngClass]="[{'required-field': itemMasterRec.traceByReceiverNumber == 'T' }]" name="none" autocomplete="off" (focus)="helpModalListener(vari[0].RECEIVER_NUMBER, 'Receiver_Number', '51711fdad809e08da0e7502f92e57b8d11d23783d6df63f55685eed28103a74b:55')"><span (click)="openReceiverFindFormModal()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                                     <datalist id="receiverNumberMRUListNC">
-                                        <option ng-repeat="receiverNumberMRUData in receiverNumberMRUValues" value="{{receiverNumberMRUData}}"></option>
+                                        <option *ngFor="let receiverNumberMRUData of receiverNumberMRUValues" value="{{receiverNumberMRUData}}">{{receiverNumberMRUData}}</option>
                                     </datalist>
                                 </div>
                             </div>
@@ -922,7 +991,7 @@
                                     <label >{{ vari[0].INVENTORY_ITEM_NUMBER}}</label>
                                 </div>
                                 <div class="col-md-7 col-sm-6 col-xs-6">    
-                                    <input class="form-control uppercase" [(ngModel)]="newTcRecord.inventoryItemNumber" type="text" ng-class="[{'required-field': itemMasterRec.traceByInventoryItemNumber == 'T' }]" name="none" autocomplete="off">
+                                    <input class="form-control uppercase" [(ngModel)]="newTcRecord.inventoryItemNumber" type="text" [ngClass]="[{'required-field': itemMasterRec.traceByInventoryItemNumber == 'T' }]" name="none" autocomplete="off">
                                     <span (click)="openInventoryItemNumberFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                                 </div>
                             </div> 
@@ -951,7 +1020,7 @@
 </div>
 
 <!-- BOM Part Rev Select -->
-<div class="modal2" id="bomPartRevModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+<div class="modal2" #bomPartRevModal id="bomPartRevModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
     <div class="modal-dialog modal-lg" role="document" style="margin-top: 160px;">
         <div class="modal-content">
             <div class="modal-header">
@@ -980,6 +1049,7 @@
                 <div class="row margin-btn-rows">   
                     <div class="col-md-12 col-sm-12 col-xs-12">
                         <tip-grid-angular
+                            #selectBOMPartRev
                             [gridContainer]="selectBOMPartRevContainer"
                             [gridConfig]="bomPartRevGridConfig"
                             [results]= "snBOMUpperList"
@@ -998,7 +1068,7 @@
 </div>
 
 <!-- loginId Find Form -->
-<div class="modal" id="devicesNotApproved" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+<div class="modal" #devicesNotApproved id="devicesNotApproved" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
     <div class="modal-dialog" role="document" style="margin-top: 90px;">
         <div class="modal-content">
             <div class="modal-header">
@@ -1095,14 +1165,15 @@
                 </div>
                 <div class="row">
                     <div class="col-md-6">
-                        <input type="text" class="form-control uppercase" [(ngModel)]="shelfLifeUpdateModalData.toolNum"  ng-blur="findStorageLocationOnBlur()" ng-class="[{'required-field': imSetup.reqToolNum == 'T' }]">
+                        <input type="text" class="form-control uppercase" [(ngModel)]="shelfLifeUpdateModalData.toolNum"  (blur)="findStorageLocationOnBlur()" [ngClass]="[{'required-field': imSetup.reqToolNum == 'T' }]">
                         <span (click)="openAssetNumberFindForm(true)"  style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                     </div>
                     <div class="col-md-6">
                         <select id="stockRoomLocation" [(ngModel)]="shelfLifeUpdateModalData.stockRoomLocation"
                                 class="form-control"
-                                ng-class="{'required-field': imSetup.stockRoomLocationValidate === 'V'}"
-                                ng-options="temp.location as (temp.location  + (temp.locationDesc ?  ' - '  + temp.locationDesc : '')) for temp in gtLocationList"></select>
+                                [ngClass]="{'required-field': imSetup.stockRoomLocationValidate === 'V'}">
+                                <option *ngFor="let temp.location as (temp.location  + (temp.locationDesc ?  ' - '  + temp.locationDesc : '')) of domain.gtLocationList" value="{{temp.location}}">{{temp.location}}</option>
+                        </select>
                     </div>
                 </div>
 
@@ -1139,7 +1210,9 @@
                                 <label>{{vari[0].REPORT_SETUP_TYPE}}</label>
                             </div>
                             <div class="col-sm-6">
-                                <select [disabled]="reportTypeDisable" class="form-control" [(ngModel)]="processReport.reportSetupType" ng-options="x for x in domain.reportTypeList"></select>
+                                <select [disabled]="reportTypeDisable" class="form-control" [(ngModel)]="processReport.reportSetupType">
+                                    <option *ngFor="let x of domain.reportTypeList" value="{{x}}">{{x}}</option>
+                                </select>
                             </div>
                         </div>
                         <div class="row" style="margin-bottom:60px">
@@ -1160,7 +1233,7 @@
                                 <input class="no-padding form-control input-sm uppercase" type="text" [(ngModel)]="processReport.partNumber" list="partNumberMRUList"
                                     [disabled]="">
                                 <datalist id="partNumberMRUList">
-                                    <option ng-repeat="partNumberMRUData in partNumberMRUValues" value="{{partNumberMRUData}}"></option>
+                                    <option *ngFor="let partNumberMRUData of partNumberMRUValues" value="{{partNumberMRUData}}">{{partNumberMRUData}}</option>
                                 </datalist>
                                 <span (click)="openPartNumberFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);" class="form-control-feedback">
                                     <i class="fa fa-ellipsis-v"></i>
@@ -1347,17 +1420,19 @@
     </div>
 </div>
 
-<tippartnumberfindform *ngIf="findFormLoaded.partNumber" lang="vari[0]" pagescope="vm"></tippartnumberfindform>
-<tipoperationfindform *ngIf="findFormLoaded.operation" lang="vari[0]" pagescope="vm"></tipoperationfindform>
-<tipserialassignfindform *ngIf="findFormLoaded.serialAssign" lang="vari[0]" pagescope="vm"></tipserialassignfindform>
-<tipreceiverfindform *ngIf="findFormLoaded.receiver" lang="vari[0]" pagescope="vm"></tipreceiverfindform>
-<tipworkorderfindform *ngIf="findFormLoaded.workOrder" lang="vari[0]" pagescope="vm"></tipworkorderfindform>
-<tipuidform *ngIf="findFormLoaded.uid" lang="vari[0]" parentscope="vm"></tipuidform>
-<tipinventoryitemnumberfindform *ngIf="findFormLoaded.invNumber" lang="vari[0]" pagescope="vm"></tipinventoryitemnumberfindform>
-<tipassetnumberfindform *ngIf="findFormLoaded.assetNumber" lang="vari[0]" pagescope="vm"></tipassetnumberfindform>
-<tipritraceselect *ngIf="findFormLoaded.riTraceSelect" lang="vari[0]" pagescope="vm"></tipritraceselect>
-<tipdatasegmentfindform lang="vari[0]" pagescope="vm" *ngIf="findFormLoaded.dataSegment"></tipdatasegmentfindform>
 
+<!-- <tipuidform *ngIf="findFormLoaded.uid" lang="vari[0]" parentscope="vm"></tipuidform>
+<tipritraceselect *ngIf="findFormLoaded.riTraceSelect" lang="vari[0]" pagescope="vm"></tipritraceselect> -->
+
+<tip-uid-form [lang]="vari[0]" *ngIf="uidForm.componentLoaded"></tip-uid-form>
+<tip-part-number-find-form [lang]="vari[0]" *ngIf="partNumberFindForm.componentLoaded" (onOkClicked)="partNumberFindFormGridClickOK($event)"></tip-part-number-find-form>
+<tip-operation-find-form [lang]="vari[0]" [lookupParams]="findFormParams" *ngIf="domain.operationFindForm.componentLoaded" (onOkClicked)="selectOperationFind($event)"></tip-operation-find-form>
+<tip-serial-assign-find-form [lang]="vari[0]" [partNumValue]="" [woValue]="" *ngIf="serialAssignFindForm.componentLoaded" (onOkClicked)="serialAssignFindFormGridClickOK($event)"></tip-serial-assign-find-form>
+<tip-data-segment-find-form [lang]="vari[0]" *ngIf="dataSegmentFindForm.componentLoaded" (onOkClicked)="dataSegmentFindFormGridClickOK($event)"></tip-data-segment-find-form>
+<tip-work-order-find-form [lang]="vari[0]" *ngIf="workOrderFindForm.componentLoaded" (onOkClicked)="selectWorkOrderFind($event)"></tip-work-order-find-form>
+<tip-receiver-find-form [lang]="vari[0]" *ngIf="receiverFindForm.componentLoaded" (onOkClicked)="receiverFindFormGridClickOK($event)"></tip-receiver-find-form>
+<tip-inventory-item-number-find-form [lang]="vari[0]" *ngIf="inventoryItemNumberFindForm.componentLoaded" (onOkClicked)="selectInventoryItemNumberFindClickOK($event)"></tip-inventory-item-number-find-form>
+<tip-asset-number-find-form [lang]="vari[0]" *ngIf="findFormLoaded.assetNumber" (onOkClicked)="assetNumberFindFormGridClickOK($event)"></tip-asset-number-find-form>
 <ng-template #llPartNumberViewTemplate let-options="options">
     <div class="cell-findform-editbox">
         {{options.value}}
@@ -1424,12 +1499,11 @@
 
 <ng-template #lotCodeEditTemplate let-options="options">
     <div class="cell-findform-editbox">
-        <dx-text-box [value]="options.data.lotCode" [maxLength]="20"
-                    
-                     (onValueChanged)="lotCodeValueChanged($event, options)"
+        <dx-text-box 
+            [value]="options.data.lotCode" [maxLength]="20"
+            (onValueChanged)="lotCodeValueChanged($event, options)"
                      
-                     >
-        </dx-text-box>
+        ></dx-text-box>
         <!-- <i  *ngIf="gridCanEdit"
            class="fa fa-ellipsis-v pull-right form-control-feedback"
             style="pointer-events: auto;cursor: pointer;margin-top: 5px; width: 20.57px; height: 25.74px; padding-right: 6px"
@@ -1452,12 +1526,10 @@
 
 <ng-template #heatCodeEditTemplate let-options="options">
     <div class="cell-findform-editbox">
-        <dx-text-box [value]="options.data.heatCode" [maxLength]="20"
-                    
-                     (onValueChanged)="heatCodeValueChanged($event, options)"
-                     
-                     >
-        </dx-text-box>
+        <dx-text-box 
+            [value]="options.data.heatCode" [maxLength]="20"
+            (onValueChanged)="heatCodeValueChanged($event, options)"
+        ></dx-text-box>
         <!-- <i  *ngIf="gridCanEdit"
            class="fa fa-ellipsis-v pull-right form-control-feedback"
             style="pointer-events: auto;cursor: pointer;margin-top: 5px; width: 20.57px; height: 25.74px; padding-right: 6px"
@@ -1506,12 +1578,10 @@
 
 <ng-template #traceCodeEditTemplate let-options="options">
     <div class="cell-findform-editbox">
-        <dx-text-box [value]="options.data.dateCode" [maxLength]="20"
-                    
-                     (onValueChanged)="traceCodeValueChanged($event, options)"
-                     
-                     >
-        </dx-text-box>
+        <dx-text-box 
+            [value]="options.data.traceCode" [maxLength]="20"
+            (onValueChanged)="traceCodeValueChanged($event, options)"
+        ></dx-text-box>
         <!-- <i  *ngIf="gridCanEdit"
            class="fa fa-ellipsis-v pull-right form-control-feedback"
             style="pointer-events: auto;cursor: pointer;margin-top: 5px; width: 20.57px; height: 25.74px; padding-right: 6px"
@@ -1533,12 +1603,10 @@
 
 <ng-template #inventoryItemNumberEditTemplate let-options="options">
     <div class="cell-findform-editbox">
-        <dx-text-box [value]="options.data.dateCode" [maxLength]="20"
-                    
-                     (onValueChanged)="inventoryItemNumberValueChanged($event, options)"
-                     
-                     >
-        </dx-text-box>
+        <dx-text-box 
+            [value]="options.data.inventoryItemNumber" [maxLength]="20"
+            (onValueChanged)="inventoryItemNumberValueChanged($event, options)"
+        ></dx-text-box>
         <!-- <i  *ngIf="gridCanEdit"
            class="fa fa-ellipsis-v pull-right form-control-feedback"
             style="pointer-events: auto;cursor: pointer;margin-top: 5px; width: 20.57px; height: 25.74px; padding-right: 6px"
@@ -1560,12 +1628,10 @@
 
 <ng-template #containerEditTemplate let-options="options">
     <div class="cell-findform-editbox">
-        <dx-text-box [value]="options.data.dateCode" [maxLength]="20"
-                    
-                     (onValueChanged)="containerValueChanged($event, options)"
-                     
-                     >
-        </dx-text-box>
+        <dx-text-box
+            [value]="options.data.container" [maxLength]="20"
+            (onValueChanged)="containerValueChanged($event, options)"
+        ></dx-text-box>
         <!-- <i  *ngIf="gridCanEdit"
            class="fa fa-ellipsis-v pull-right form-control-feedback"
             style="pointer-events: auto;cursor: pointer;margin-top: 5px; width: 20.57px; height: 25.74px; padding-right: 6px"
@@ -1587,12 +1653,10 @@
 
 <ng-template #shelfLifeExpirationEditTemplate let-options="options">
     <div class="cell-findform-editbox">
-        <dx-text-box [value]="options.data.shelfLifeExpiration" [maxLength]="20"
-                    
-                     (onValueChanged)="shelfLifeExpirationValueChanged($event, options)"
-                     
-                     >
-        </dx-text-box>
+        <dx-text-box 
+            [value]="options.data.shelfLifeExpiration" [maxLength]="20"
+            (onValueChanged)="shelfLifeExpirationValueChanged($event, options)"
+        ></dx-text-box>
         <!-- <i  *ngIf="gridCanEdit"
            class="fa fa-ellipsis-v pull-right form-control-feedback"
             style="pointer-events: auto;cursor: pointer;margin-top: 5px; width: 20.57px; height: 25.74px; padding-right: 6px"
@@ -1615,12 +1679,10 @@
 
 <ng-template #shelfLifeWipExpirationEditTemplate let-options="options">
     <div class="cell-findform-editbox">
-        <dx-text-box [value]="options.data.shelfLifeWipExpiration" [maxLength]="20"
-                    
-                     (onValueChanged)="shelfLifeWipExpirationValueChanged($event, options)"
-                     
-                     >
-        </dx-text-box>
+        <dx-text-box 
+            [value]="options.data.shelfLifeWipExpiration" [maxLength]="20"
+            (onValueChanged)="shelfLifeWipExpirationValueChanged($event, options)"
+        ></dx-text-box>
         <!-- <i  *ngIf="gridCanEdit"
            class="fa fa-ellipsis-v pull-right form-control-feedback"
             style="pointer-events: auto;cursor: pointer;margin-top: 5px; width: 20.57px; height: 25.74px; padding-right: 6px"
@@ -1642,12 +1704,12 @@
 
 <ng-template #workOrderEditTemplate let-options="options">
     <div class="cell-findform-editbox">
-        <dx-text-box [value]="options.data.workOrder" [maxLength]="20"
-                     [inputAttr]="{'style': 'text-transform: uppercase'}"
-                     (onValueChanged)="workOrderValueChanged($event, options)"
-                     
-                     >
-        </dx-text-box>
+        <dx-text-box 
+            [value]="options.data.workOrder" [maxLength]="20"
+            [inputAttr]="{'style': 'text-transform: uppercase'}"
+            (onValueChanged)="workOrderValueChanged($event, options)"
+            (onFocusOut) = "workOrderFocusOut($event,options)"
+        ></dx-text-box>
         <i  *ngIf="gridCanEdit"
             class="fa fa-ellipsis-v pull-right form-control-feedback"
             style="pointer-events: auto;cursor: pointer;margin-top: 5px; width: 20.57px; height: 25.74px; padding-right: 6px"
@@ -1656,34 +1718,34 @@
     </div>
 </ng-template>
 
-<ng-template #dateCodeViewTemplate let-options="options">
+<ng-template #receiverNumberViewTemplate let-options="options">
     <div class="cell-findform-editbox">
         {{options.value}}
      
-        <!-- <i  *ngIf = "gridCanEdit"
+        <i  *ngIf = "gridCanEdit"
             class="fa fa-ellipsis-v pull-right cell-findform"
-           (click)="openPartNumberFindFormModalForGrid(options.rowIndex)">
-        </i> -->
+           (click)="openReceiverFindModlaFromGrid(options.rowIndex)">
+        </i>
     </div>
 </ng-template>
 
-<ng-template #dateCodeEditTemplate let-options="options">
+<ng-template #receiverNumberEditTemplate let-options="options">
     <div class="cell-findform-editbox">
-        <dx-text-box [value]="options.data.dateCode" [maxLength]="20"
-                    
-                     (onValueChanged)="dateCodeValueChanged($event, options)"
-                     
-                     >
-        </dx-text-box>
-        <!-- <i  *ngIf="gridCanEdit"
+        <dx-text-box 
+            [value]="options.data.receiverNumber" [maxLength]="20"
+            [inputAttr]="{'style': 'text-transform: uppercase'}"
+            (onValueChanged)="receiverNumberValueChanged($event, options)"
+            (onFocusOut) ="receiverNumberFocusOut($event,options)"
+        ></dx-text-box>
+        <i  *ngIf="gridCanEdit"
            class="fa fa-ellipsis-v pull-right form-control-feedback"
             style="pointer-events: auto;cursor: pointer;margin-top: 5px; width: 20.57px; height: 25.74px; padding-right: 6px"
-           (click)="openPartNumberFindFormModalForGrid(options.rowIndex)">
-        </i> -->
+           (click)="openReceiverFindModlaFromGrid(options.rowIndex)">
+        </i>
     </div>
 </ng-template>
 
-<ng-template #dateCodeViewTemplate let-options="options">
+<ng-template #storedUidViewTemplate let-options="options">
     <div class="cell-findform-editbox">
         {{options.value}}
      
@@ -1694,14 +1756,12 @@
     </div>
 </ng-template>
 
-<ng-template #dateCodeEditTemplate let-options="options">
+<ng-template #storedUidEditTemplate let-options="options">
     <div class="cell-findform-editbox">
-        <dx-text-box [value]="options.data.dateCode" [maxLength]="20"
-                    
-                     (onValueChanged)="dateCodeValueChanged($event, options)"
-                     
-                     >
-        </dx-text-box>
+        <dx-text-box 
+            [value]="options.data.storedUid" [maxLength]="20"
+            (onValueChanged)="storedUidValueChanged($event, options)"
+        ></dx-text-box>
         <!-- <i  *ngIf="gridCanEdit"
            class="fa fa-ellipsis-v pull-right form-control-feedback"
             style="pointer-events: auto;cursor: pointer;margin-top: 5px; width: 20.57px; height: 25.74px; padding-right: 6px"
