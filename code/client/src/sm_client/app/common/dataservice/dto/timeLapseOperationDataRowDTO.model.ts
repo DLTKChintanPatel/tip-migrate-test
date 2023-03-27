@@ -1,5 +1,6 @@
+import { BaseInterface } from "../domain/baseInterface.model";
 
-export interface TimeLapseOperationDataRowDTO {
+export interface TimeLapseOperationDataRowDTO extends BaseInterface {
     operationTimeLapseDataPk?: number;
     gUiElementsPk?: number;
     segmentName?: string;

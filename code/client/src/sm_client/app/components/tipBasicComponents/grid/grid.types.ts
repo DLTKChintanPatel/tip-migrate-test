@@ -24,6 +24,8 @@ export type EditingConfig = {
     allowUpdating?: DxoEditingComponent["allowUpdating"]
     allowAdding?: DxoEditingComponent["allowAdding"]
     allowDeleting?: DxoEditingComponent["allowDeleting"]
+    selectTextOnEditStart?: DxoEditingComponent["selectTextOnEditStart"]
+    startEditAction?: DxoEditingComponent["startEditAction"]
 }
 
 export type ExportConfig = {
@@ -121,6 +123,7 @@ export type TipGridConfig<TRowData> = {
 	onCellPrepared?: ($event: CellPreparedEvent) => any;
 	onRowValidating?: ($event: RowValidatingEvent) => any;
     onDisposing?:($event: DisposingEvent) => any;
+    onEditorPrepared?: ($event: RowValidatingEvent) => any;
     onEditCanceled?:($event: EditCanceledEvent) => any;
     onOptionChanged?:(event: OptionChangedEvent) => any;
     // Other types

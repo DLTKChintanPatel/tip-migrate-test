@@ -3,7 +3,7 @@
 import angular from 'angular';
 import 'angular-ui';
 import 'angular-ui-router';
-import sourceCreateComponent from './sourceCreate.component';
+import sourceCreateComponent from './sourceCreate.component.js';
 import 'angular-sanitize';
 import * as jQuery from 'jquery';
 import * as Globalize from 'jquery/globalize';

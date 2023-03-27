@@ -12,7 +12,6 @@ import {GridComponent} from "../../../tipBasicComponents/grid/grid.component";
 import {LazyLoadedChildHelper} from "../../../../sharedTools/LazyLoadedChildHelper";
 import {CustomerPartNumberRelDTO} from "../../../../common/dataservice/dto/customerPartNumberRelDTO.model";
 import {isNullOrEmpty, isNullOrEmptyString, isObjectNullOrEmpty} from "../../../../utils/objectUtils";
-import {ItemMasterDTO} from "../../../../common/dataservice/dto/itemMasterDTO.model";
 import {MessageDialogBoxAngularService} from "../../../messageDialogBoxAngular/messageDialogBoxAngular.service";
 import {TipUiSortableOptions} from "../../../tipBasicComponents/tip-ui-sortable/tip-ui-sortable.component";
 import {
@@ -30,7 +29,7 @@ import {
 } from "../../../../common/dataservice/dto/getItemMasterUiConfigRequestDTO.model";
 import {CustomElementGetRequestDTO} from "../../../../common/dataservice/dto/customElementGetRequestDTO.model";
 import {firstValueFrom} from "../../../../utils/observableUtils";
-import {dateToFrmtDateDetailed, dateToFrmtDateDetailedWithoutAmPm, frmtDateToDate} from "../../../../utils/dateUtils";
+import {dateToFrmtDateDetailedWithoutAmPm, frmtDateToDate} from "../../../../utils/dateUtils";
 import {MemoRequestDTO} from "../../../../common/dataservice/dto/memoRequestDTO.model";
 import {CustomDataSaveRequestDTO} from "../../../../common/dataservice/dto/customDataSaveRequestDTO.model";
 import {CustomElementDataDTO} from "../../../../common/dataservice/dto/customElementDataDTO.model";
@@ -163,7 +162,7 @@ export class ItemMasterPartNumber extends ItemMasterCommonController implements 
 
     infoDrillDown = new LazyLoadedChildHelper<TipInfoDrilldownComponent>();
     vari: any[];
-    
+
 
     @ViewChild(TipInfoDrilldownComponent) set infoDrillDownInit(e: TipInfoDrilldownComponent) {
         this.infoDrillDown.componentSetter(e);
@@ -229,14 +228,14 @@ export class ItemMasterPartNumber extends ItemMasterCommonController implements 
         this.stateInfoService = tipSharedService.stateInfoService;
         this.itemmasteruiconfigdomain = itemmasteruiconfigdomain;
         this.acsecuritygroupdomain = acsecuritygroupdomain;
-        
+
     }
 
     ngOnInit(): void {
         super.onInit();
 
         this.isFromUIConfig = false;
-        
+
         this.domain.intervalControlListGridContainer = GRID_CONTAINERS_GENERIC_NAMES.ALTERNATE_PARTS_LIST_GRID_CONTAINER;
         this.domain.intervalControlListGridGenericName = GRID_CONTAINERS_GENERIC_NAMES.ALTERNATE_PARTS_LIST_GENERIC_NAME;
         this.domain.intervalControlListGridData = [];
@@ -302,7 +301,7 @@ export class ItemMasterPartNumber extends ItemMasterCommonController implements 
         if (this.isFromUIConfig) {
             this.domain.clear();
             /// this need to update after migrate AC > Security Group
-            
+
             this.updateUiConfigFromUiConfig();
             this.setLanguageFromUiConfiguration();
             this.adminUiDrawer.handleAdminUIPaneOpenClose("ItemMasterPartNumberParentId", false);
