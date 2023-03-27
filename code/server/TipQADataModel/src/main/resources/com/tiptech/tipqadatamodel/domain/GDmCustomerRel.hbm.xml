@@ -57,11 +57,6 @@
         <comment>Date Revised: The date the revision was posted to the system.</comment>
       </column>
     </property>
-    <property name="dateModified" type="timestamp">
-      <column length="7" name="DATE_MODIFIED" not-null="true">
-        <comment>Date Revised: The date the revision was posted to the system.</comment>
-      </column>
-    </property>
     <property name="notification" type="string">
       <column length="1" name="NOTIFICATION" not-null="true"/>
     </property>
