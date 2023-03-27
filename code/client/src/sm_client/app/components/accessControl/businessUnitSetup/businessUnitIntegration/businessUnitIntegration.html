@@ -1,3 +1,4 @@
+<!-- --ignore-html-conversion -->
 <div role="tabpanel" class="tab-pane active white-bk">
     <div class="row margin-btn-rows">
         <div class="col-md-12 col-sm-12">
@@ -27,7 +28,7 @@
                                 <label style="float:right">{{vari[0].LEFT_MOST_SIGNIFICANT_NUMBER}}</label>
                             </div>
                             <div class="col-md-2 col-sm-2 col-xs-2">
-                                <input type="text" validate-number class="form-control" [disabled]="screenIsViewOnly" (ngModelChange)="dataModified()" [(ngModel)]="domain.currentBuRecord.sigNumOfPrjCh" 
+                                <input type="text" validateNumber class="form-control" [disabled]="screenIsViewOnly" (ngModelChange)="dataModified()" [(ngModel)]="domain.currentBuRecord.sigNumOfPrjCh" 
                                 (focus)="helpModalListener(vari[0].LEFT_MOST_SIGNIFICANT_NUMBER, 'Number_of_Left_Most_Sig', '7ca62b21e453c8c87ee25dfb400274e5755958bd8e20f04bcf67f870a1f5abc3:1')" >                                
                             </div>
                         </div>
@@ -271,7 +272,7 @@
                         <label style="float:right"> {{vari[0].STARTING_ASSET_NUMBER }}</label>
                     </div>
                     <div class="col-md-8 col-sm-8 col-xs-6">
-                        <input type="text" validate-number [disabled]="screenIsViewOnly" class="form-control" (ngModelChange)="dataModified()" [(ngModel)]="domain.currentBuRecord.startingAssetNumber"
+                        <input type="text" validateNumber [disabled]="screenIsViewOnly" class="form-control" (ngModelChange)="dataModified()" [(ngModel)]="domain.currentBuRecord.startingAssetNumber"
                         (focus)="helpModalListener(vari[0].STARTING_ASSET_NUMBER, 'Starting_Asset_Number', '7ca62b21e453c8c87ee25dfb400274e5755958bd8e20f04bcf67f870a1f5abc3:24')" >
                     </div>
                 </div>
@@ -280,7 +281,7 @@
                         <label style="float:right" > {{vari[0].ENDING_ASSET_NUMBER }}</label>
                     </div>
                     <div class="col-md-8 col-sm-8 col-xs-6">
-                        <input type="text" validate-number [disabled]="screenIsViewOnly" class="form-control" (ngModelChange)="dataModified()" [(ngModel)]="domain.currentBuRecord.endingAssetNumber" 
+                        <input type="text" validateNumber [disabled]="screenIsViewOnly" class="form-control" (ngModelChange)="dataModified()" [(ngModel)]="domain.currentBuRecord.endingAssetNumber" 
                         (focus)="helpModalListener(vari[0].ENDING_ASSET_NUMBER, 'Ending_Asset_Number', '7ca62b21e453c8c87ee25dfb400274e5755958bd8e20f04bcf67f870a1f5abc3:25')">
                     </div>
                 </div>

@@ -123,10 +123,26 @@ import { CheckInTransactionModule } from "./gageAndTool/process/transactions/che
 import { AssetTransactionModule } from "./codeMaintenance/assetTransaction/assetTransaction.module";
 import { GtTypeModule } from "./codeMaintenance/gtType/gtType.module";
 import { RiMaintenanceModule } from "./riMaintenance/riMaintenance.module";
+import { ShopFloorExecutionModule } from "./shopFloorExecution/shopFloorExecution.module";
+import { TraceElementStatusModule } from "./serializedTestInspection/snGeneral/traceElementStatus/traceElementStatus.module";
 
 import { CheckOutTransactionModule } from "./gageAndTool/process/transactions/checkOutTransaction/checkOutTransaction.module";
 import { RskTypeModule } from "./riskManagement/rskAdministration/rskModuleSetup/rskType/rskType.module";
 import { LogEventsModule } from "./logEvents/logEvents.module";
+import { SerialAssignModule } from "./serialAssign/serialAssign.module";
+import { FaiModule } from "./fai/fai.module";
+import { ConfigurationInterfaceModule } from "./configurationInterface/configurationInterface.module";
+import { IpLotCertificationLetterModule } from "./ipInspect/ipReport/ipLotCertificationLetter/ipLotCertificationLetter.module";
+import { DefaultCalibrationModule } from "./codeMaintenance/defaultCalibration/defaultCalibration.module";
+import { DmHeaderPageModule } from "./codeMaintenance/dmHeaderPage/dmHeaderPage.module";
+import { ProgramToNcrApprovalRelationModule } from "./nonconformance/ncAdministration/ncGeneral/programToNcrApprovalRelation/programToNcrApprovalRelation.module";
+import { ProjectToNcrApprovalRelationModule } from "./nonconformance/ncAdministration/ncGeneral/projectToNcrApprovalRelation/projectToNcrApprovalRelation.module";
+import { IpMainModule } from "./ipInspectAdministration/ipMain/ipMain.module";
+import { ViewDpmResultsModule } from "./serializedTestInspection/snProcess/viewDpmResults/viewDpmResults.module";
+import { LoggedInUsersModule } from "./accessControl/acAdministration/acGeneral/loggedInUsers/loggedInUsers.module";
+import { TraceableElementTransactionsModule } from "./serializedTestInspection/snGeneral/traceableElementTransactions/traceableElementTransactions.module";
+import { RiFaiModule } from "./riAdministration/riFai/riFai.module";
+import { SpecificCalibrationModule } from "./codeMaintenance/specificCalibration/specificCalibration.module";
 
 @NgModule({
   imports: [
@@ -220,6 +236,7 @@ import { LogEventsModule } from "./logEvents/logEvents.module";
     RiDefaultCriteriaModule,
     IpTypeParamsModule,
     OperationToCommonRelationModule,
+    LoggedInUsersModule,
     MotdModule,
     WorkOrderTravellerModule,
     // SampleMethodToSampleSizeModule,
@@ -250,7 +267,8 @@ import { LogEventsModule } from "./logEvents/logEvents.module";
     AuditProcessModule,
     CommonCalibrationModule,
     IpInspectModule,
-CharManagementModule,
+    CharManagementModule,
+    FaiModule,
     FailureModeEffectsModule,
     ItemMasterModule,
     RiCommonCriteriaModule,
@@ -261,6 +279,20 @@ CharManagementModule,
     GtTypeModule,
     RiMaintenanceModule,
     CheckOutTransactionModule,
+    SerialAssignModule,
+    ConfigurationInterfaceModule,
+    IpLotCertificationLetterModule,
+    ShopFloorExecutionModule,
+    DefaultCalibrationModule,
+    DmHeaderPageModule,
+    ProgramToNcrApprovalRelationModule,
+    ProjectToNcrApprovalRelationModule,
+    IpMainModule,
+    ViewDpmResultsModule,
+    TraceableElementTransactionsModule,
+    RiFaiModule,
+    TraceElementStatusModule,
+    SpecificCalibrationModule,
     LogEventsModule
   ],
   entryComponents: []

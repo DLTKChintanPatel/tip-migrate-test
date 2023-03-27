@@ -8,7 +8,7 @@ import logEventsViewEventService from '../../../logEvents/logEventsViewEvent/log
 import controller from '../../../logEvents/logEventsViewEvent/logEventsViewEvent.controller';
 import template from '../../../logEvents/logEventsViewEvent/logEventsViewEvent.html-modified.js';
 import logEventsDomain from '../../../logEvents/logEvents.domain';
-import eventsDomain from './../../../codeMaintenance/events/events.domain';
+//import eventsDomain from './../../../codeMaintenance/events/events.domain';
 let tcManageIndentureViewEventComponent = function() {
     return {
         template,
@@ -34,9 +34,9 @@ let tcManageIndentureViewEvent = angular.module( 'tcmanageindentureviewevent', [
                 "template": '<tcmanageindentureviewevent></tcmanageindentureviewevent>'
             } );
     } )
-    .directive( 'tcmanageindentureviewevent', tcManageIndentureViewEventComponent )
+    .directive( 'tcmanageindentureviewevent', tcManageIndentureViewEventComponent );
     //.factory( 'logeventsdomain', logEventsDomain.factory )
-    .factory( 'eventsdomain', eventsDomain.factory )
+    //.factory( 'eventsdomain', eventsDomain.factory )
     //.factory( 'logEventsViewEventService', logEventsViewEventService.factory );
     //TODO migration: need to add migrated logEvents domain
 

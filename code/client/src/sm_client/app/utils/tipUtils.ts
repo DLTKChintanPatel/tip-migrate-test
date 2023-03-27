@@ -146,3 +146,24 @@ export function sortSerialNum(snOpList) {
     });
     return snOpList;
 }
+
+export function getToFixedOrIntegerValue(value: number, place: number): number {
+    if (!this.isNullOrEmpty(value) && value.toString().includes('.')) {
+        return parseFloat(value.toFixed(place));
+    } else {
+        return value;
+    }
+}
+
+export function getCircularReplacer() {
+    const seen = new WeakSet();
+    return (key, value) => {
+      if (typeof value === "object" && value !== null) {
+        if (seen.has(value)) {
+          return;
+        }
+        seen.add(value);
+      }
+      return value;
+    };
+};

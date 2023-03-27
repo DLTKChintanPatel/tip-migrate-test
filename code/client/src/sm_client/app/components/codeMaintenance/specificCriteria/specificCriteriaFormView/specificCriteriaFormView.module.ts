@@ -34,7 +34,10 @@ import { PartNumberFindFormModule } from '../../../common/findFormAngular/partNu
       ]
     }),
   ],
-  declarations: [SpecificCriteriaFormView]
+  declarations: [SpecificCriteriaFormView],
+  exports: [
+    SpecificCriteriaFormView
+  ]
 })
 class SpecificCriteriaFormViewModule { }
 

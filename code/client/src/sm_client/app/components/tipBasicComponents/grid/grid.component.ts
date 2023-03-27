@@ -1,4 +1,4 @@
-import { Component, Input, ViewChild, OnInit, TemplateRef } from '@angular/core';
+import { Component, Input, ViewChild, OnInit, TemplateRef, QueryList } from '@angular/core';
 import lodash from 'lodash';
 import { DxDataGridComponent } from 'devextreme-angular';
 import { TipGridConfig } from './grid.types';
@@ -41,7 +41,7 @@ export class GridComponent implements OnInit{
     }
   }
 
-  static getGridDefaultConfig<T> (gridContainer: string, showRecordNum?: boolean) {
+  static getGridDefaultConfig<T> (gridContainer?: string, showRecordNum?: boolean) {
     const config: TipGridConfig<T> = {
         "columns": [],
         "allowColumnReordering": true,
@@ -402,4 +402,14 @@ export function gridDeleteRow ( containerName, rowIndex ) {
 
 export function gridSaveEditData ( containerName ) {
     return getGridInstance( containerName ).saveEditData();
+}
+
+export function findDataGridByContainerName(dataGridList: QueryList<GridComponent>, container: string): GridComponent {
+    let targetGridComponet: GridComponent;
+    if(lodash.size(dataGridList) > 0) {
+        targetGridComponet = dataGridList.find(dataGrid => dataGrid.gridContainer == container);
+    } else {
+        targetGridComponet = null;
+    }
+    return targetGridComponet;
 }

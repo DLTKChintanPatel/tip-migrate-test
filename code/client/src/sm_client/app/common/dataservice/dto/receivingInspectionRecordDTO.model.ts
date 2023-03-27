@@ -48,7 +48,7 @@ export interface ReceivingInspectionRecordDTO {
     partRevision?: string;
     qtyOpen?: number;
     inspRequired?: string;
-    dateRec?: Date;
+    dateRec?: string;
     timeSpent?: number;
     commRefNum?: string;
     partGroup?: string;
@@ -81,10 +81,10 @@ export interface ReceivingInspectionRecordDTO {
     qualLotsReq?: number;
     srcsn?: number;
     useAsFirstRcpt?: string;
-    firstDate?: Date;
+    firstDate?: string;
     forceFOnNextR?: string;
     additionalFields?: CustomDataDTO[];
-    shelfLifeExpire?: Date;
+    shelfLifeExpire?: string;
     businessUnit?: string;
     srCategory?: string;
     riRecordPk?: number;

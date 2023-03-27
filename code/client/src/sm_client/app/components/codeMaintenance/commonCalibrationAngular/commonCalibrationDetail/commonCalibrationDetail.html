@@ -382,7 +382,7 @@
                     <div class="col-md-6 col-sm-6 col-xs-12">
                         <label class="wrap-lablel" style="width:160px;" attr.title="{{vari[0].MINIMUM}}">{{vari[0].MINIMUM}}</label>
                         <input type="number" validateNumber [(ngModel)]="critRecord.specMin" (ngModelChange)="dataChanged()" (blur)="calculateToleranceFieldValues()" 
-                            [disabled]="isScreenReadOnly || specMinDisable || toleranceControlDisable" class="form-control" ngClass="{'required-field': drawRedBorder}" name="none" autocomplete="off" 
+                            [disabled]="isScreenReadOnly || specMinDisable || toleranceControlDisable" class="form-control" ="{'required-field': drawRedBorder}" name="none" autocomplete="off" 
                             (focus)="helpModalListener(vari[0].MINIMUM, 'Minimum_Measurement', 'd0897781839ed5ca24a2c247410bbfca9ffd2c30de5e70228d779eaa6b0a5577:41')" />
                     </div>
                     <div class="col-md-6 col-sm-6 col-xs-12">

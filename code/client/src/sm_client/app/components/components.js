@@ -1,4 +1,4 @@
-// LINT_TAG 61A4D75668885E92748E9877B2624A756C1D3467FB9A7BF19F6D26358ED3FF5F
+// LINT_TAG F3493B62151AB2E09B5A37E6426D15E474B8899301E70BBAE8D31C488C16B159
 // import '../../styles/devExTheme.css!';
 import angular from 'angular';
 
@@ -7,14 +7,12 @@ import 'devextreme/dist/js/dx.all';
 //import './nonconformance/ncAdministration/ncGeneral/defectLocationToDefectRelation/defectLocationToDefectRelation';
 // import './nonconformance/ncAdministration/ncGeneral/processToDefectRelation/processToDefectRelation';
 //import './nonconformance/ncAdministration/ncGeneral/projectToProgramRelation/projectToProgramRelation';
-import './nonconformance/ncAdministration/ncGeneral/programToNcrApprovalRelation/programToNcrApprovalRelation';
-import './nonconformance/ncAdministration/ncGeneral/projectToNcrApprovalRelation/projectToNcrApprovalRelation';
 // import './nonconformance/ncAdministration/ncGeneral/dayOfWeek/dayOfWeek';
-import './serializedTestInspection/snGeneral/traceableElementTransactions/traceableElementTransactions';
-import testInspection  from './serializedTestInspection/TestInspect/testInspect';
-import './serializedTestInspection/snGeneral/traceElementStatus/traceElementStatus';
+//import './serializedTestInspection/snGeneral/traceableElementTransactions/traceableElementTransactions';
+// import testInspection  from './serializedTestInspection/TestInspect/testInspect';
+//import './serializedTestInspection/snGeneral/traceElementStatus/traceElementStatus';
 import './serializedTestInspection/snGeneral/serialNumAssignments/serialNumAssignments';
-import './serializedTestInspection/snProcess/viewDpmResults/viewDpmResults';
+//import './serializedTestInspection/snProcess/viewDpmResults/viewDpmResults';
 //import './serializedTestInspection/snProcess/internalCustSerialNumRel/internalCustSerialNumRel';
 import './serializedTestInspection/snModuleSetup/snParams/snParams';
 // import './serializedTestInspection/snModuleSetup/snNotificationTemplate1/snNotificationTemplate';
@@ -34,11 +32,11 @@ import './auditAdministration/auditAdministration';
 import './sourceInspection/sourceInspection';
 //import './processMonthlyResults/processMonthlyResults';
 import './supplierMaster/supplierMaster';
-import './shopFloorExecution/shopFloorExecution';
+// import './shopFloorExecution/shopFloorExecution';
 import './supplierManagement/supplierManagement';
 import './dashboard/dataManager/dataManager';
 import './dashboard/chartWizard/chartWizard';
-import './fai/fai';
+// import './fai/fai';
 import './snTestInspectionTracebleConfigMaintenance/snTestInspTcMaintenance';
 import './documentViewer/documentViewer';
 import './traceableConfiguration/traceableConfiguration';
@@ -49,17 +47,17 @@ import './masterData/masterData';
 //import './partGroupToCommonRelation/partGroupToCommonRelation';
 // import './ipCommodityToCommonRelation1/ipCommodityToCommonRelation';
 //import './processToCommonRelation/processToCommonRelation';
-import serialAssign from './serialAssign/serialAssign';
+// import serialAssign from './serialAssign/serialAssign';
 import './codeMaintenance/dataSegment/dataSegment';
 // import './codeMaintenance/approvalGroup/approvalGroup';
 import './workInstruction/workInstruction';
 import './accessControl/accessControl';
 // import './accessControl/acAdministration/acGeneral/massDocReassignment/massDocReassignment';
-import './receivingInspection/receivingInspection';
-import './receivingInspection/riReports/riWarning/riWarning.state';
+//import './receivingInspection/receivingInspection';
+//import './receivingInspection/riReports/riWarning/riWarning.state';
 // import './auditAdministration/auditTypeToCommonCrit/amAuditTypeToCommonRelation';
 import './auditAdministration/commodityToCommonCrit/amCommodityToCommonRelation';
-import './riAdministration/riFai/riFai.js';
+// import './riAdministration/riFai/riFai.js';
 // import './riAdministration/riCommonCriteria/riCommonCriteria';
 // import './riMaintenance/riMaintenance';
 // import './codeMaintenance/approvalGroup1/approvalGroup';
@@ -71,17 +69,17 @@ import './auditAdministration/amCommonCriteria/amCommonCriteria';
 // import './auditAdministration/auditObjectiveComments/auditObjectiveComments';
 // import './auditAdministration/amPassFailCode/amPassFailCode';
 // import './auditAdministration/amEscalation/amEscalation';
-import './codeMaintenance/specificCalibration/specificCalibration';
+// import './codeMaintenance/specificCalibration/specificCalibration';
 // import riPriorityByPoLineNumber from './receivingInspection/riProcess/riPriorityByPoLineNumber/riPriorityByPoLineNumber';
 // import riSkipLotGeneral from './riAdministration/riSkipLotGeneral/riSkipLotGeneral';
 // import './ipInspectAdministration/ipGlobalParams1/ipGlobalParams';
 // import './ipInspectAdministration/ipTypeParams/ipTypeParams';
 // import './ipInspectAdministration/ipDefaultCriteria2/ipDefaultCriteria';
-import './ipInspectAdministration/ipMaintenance/ipMaintenance';
-import './ipInspectAdministration/ipMain/ipMain';
+// import './ipInspectAdministration/ipMaintenance/ipMaintenance';
+// import './ipInspectAdministration/ipMain1/ipMain';
 import './statisticalProcessControl/statisticalProcessControl';
 //import './codeMaintenance/assetStatus/assetStatus';
-import './codeMaintenance/defaultCalibration/defaultCalibration';
+// import './codeMaintenance/defaultCalibration/defaultCalibration';
 //import './codeMaintenance/assetInventory/assetInventory';
 //import './codeMaintenance/assetRepair/assetRepair';
 //import './codeMaintenance/gtPMSchedule/gtPMSchedule';
@@ -115,10 +113,10 @@ import './codeMaintenance/gtInTransaction/gtInTransaction';
 // import './complaintHandling/chAdministration/chModuleSetup/chLetterType/chLetterType';
 // import chEscalation from './complaintHandling/chAdministration/chGeneral/chEscalation/chEscalation';
 // import './complaintHandling/chAdministration/chReports/chReports';
-import './codeMaintenance/dmHeaderPage/dmHeaderPage';
+//import './codeMaintenance/dmHeaderPage/dmHeaderPage';
 import './gtProcess/gtProcess';
 // import './workOrderTraveller/workOrderTraveller';
-import './configurationInterface/configurationInterface';
+// import './configurationInterface1/configurationInterface';
 //import approvalGroup from './codeMaintenance/approvalGroup/approvalGroup';
 //import recordToolUsage from './gageAndTool/process/transactions/recordToolUsage/recordToolUsage';
 //import issuedToUpdate from './gageAndTool/process/transactions/issuedToUpdate/issuedToUpdate';
@@ -152,7 +150,7 @@ import fmeEscalation from './failureModeEffects/fmeAdministration/fmeGeneral/fme
 // import failureMode from './codeMaintenance/failureMode/failureMode';
 //import changeManagement from './changeManagement/changeManagement';
 //import cmReports from './changeManagement/cmReports/cmReports';
-import events from './codeMaintenance/events/events';
+//import events from './codeMaintenance/events/events.module';
 //import logEvents from './logEvents/logEvents';
 //import consumableTransaction from './gageAndTool/process/transactions/consumableTransaction/consumableTransaction';
 //import reorderPoint from './codeMaintenance/reorderPoint/reorderPoint';
@@ -160,8 +158,9 @@ import events from './codeMaintenance/events/events';
 // import './dataSegmentExport/dataSegmentExport';
 
 import dmViewer from './unAuthorized/dmViewer/dmViewer';
-import ipLotCertificationLetter from './ipInspect/ipReport/ipLotCertificationLetter/ipLotCertificationLetter';
+//import ipLotCertificationLetter from './ipInspect/ipReport/ipLotCertificationLetter/ipLotCertificationLetter';
 import stepOrderFindFormModule from './common/stepOrderFindForm/stepOrderFindForm';
+import { NotificationService } from './../common/notification/notification.svc';
 
 export default angular.module('app.components', [
     // 'app.complainthandling',
@@ -170,10 +169,8 @@ export default angular.module('app.components', [
     //'app.defectlocationtodefectrelation',
     // 'app.processtodefectrelation',
     //'app.projecttoprogramrelation',
-    'app.programtoncrapprovalrelation',
-    'app.projecttoncrapprovalrelation',
     // 'dayofweek',
-    'app.traceableelementtransactions',
+    //'app.traceableelementtransactions',
     // 'app.auditprocess',
     // 'app.auditscheduling',
     //'app.operationcode',
@@ -190,11 +187,11 @@ export default angular.module('app.components', [
     'ui.bootstrap',
     'dataManager',
     'chartWizard',
-    'app.shopfloorexecution',
+    // 'app.shopfloorexecution',
     'app.sfedashboard',
     stepOrderFindFormModule.name, // added to ignore stepOrderFindFormModule not found in ipInspect
-    'app.fai',
-    serialAssign.name,
+    // 'app.fai',
+    // serialAssign.name,
     'app.documentviewer',
     // 'app.ipcommoncriteria',
     'app.masterdata',
@@ -212,7 +209,7 @@ export default angular.module('app.components', [
     // error.name,
     'angularjs-dropdown-multiselect',
     'app.accessControl',
-    'app.receivinginspection',
+   // 'app.receivinginspection',
     // 'app.amaudittypetocommonrelation',
     'app.amcommoditytocommonrelation',
     //'app.assetstatus',
@@ -232,13 +229,13 @@ export default angular.module('app.components', [
     // 'app.ipglobalparams',
     // 'app.iptypeparams',
     // 'app.ipdefaultcriteria',
-    'app.ipmaintenance',
-    'app.ipmain',
+    // 'app.ipmaintenance',
+    // 'app.ipmain',
     'app.statisticalprocesscontrol',
     'app.trainingmanagement',
     //'app.approvalgroup',
     //'app.dmtype',
-    'app.specificcalibration',
+    // 'app.specificcalibration',
     //'app.assetfamily',
     //'app.dmtypeescalation'
     //'app.assetinventory',
@@ -253,7 +250,7 @@ export default angular.module('app.components', [
     // 'app.gtpmhistory',
     //'app.gtassetscurrentlyinuse',
     // 'app.gtassethistory',
-    'app.defaultcalibration',
+    // 'app.defaultcalibration',
     // 'app.gttype',
     // 'app.documentmanagement',
     'app.gtmaster',
@@ -271,16 +268,16 @@ export default angular.module('app.components', [
     // 'app.tmskilllevel',
     'app.tmpersonneltoskillrelation',
     // chEscalation.name,
-    'app.dmheaderpage',
+    //'app.dmheaderpage',
     'app.gtprocess',
     // 'workordertraveller',
     // 'app.massdocreassignment',
-    'app.configurationInterface',
+    // 'app.configurationInterface',
     // tcSessionVariables.name,
-    'app.viewdpmresults',
+    //'app.viewdpmresults',
     'app.snparams',
     // 'app.snnotificationtemplate',
-    'app.traceelementstatus',
+    //'app.traceelementstatus',
     // 'app.internalcustserialnumrel',
     //recordToolUsage.name,
     temperatureControlledMaterial.name,
@@ -299,8 +296,8 @@ export default angular.module('app.components', [
     // "app.motd",
     // "app.ipfai",
     // "app.firstpassyield",
-    "app.rifai",
-    testInspection.name,
+    //"app.rifai",
+    //testInspection.name,
     // 'app.advproductquality',
     // apqNotificationTemplate.name,
     // apqType.name,
@@ -319,12 +316,13 @@ export default angular.module('app.components', [
     // preventionControl.name,
     // failureMode.name,
     //changeManagement.name,
-    events.name,
+    //events.name,
     dmViewer.name,
     //logEvents.name,
     //cmReports.name,
     //consumableTransaction.name,
     //reorderPoint.name,
-    ipLotCertificationLetter.name,
+    //ipLotCertificationLetter.name,
 ])
-    .controller('ComponentController', ComponentController);
+    .controller('ComponentController', ComponentController)
+    .factory('notificationService', NotificationService.factory);
