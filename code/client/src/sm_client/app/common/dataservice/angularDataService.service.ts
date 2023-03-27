@@ -6814,6 +6814,11 @@ export class AngularDataService {
         return this.doPut<AccessControlModuleResponseDTO>('getmodulesetupdata', params);
     }
 
+    getModuleSetupDataForAPQ(params) {
+        return this.doPut<ApqPwAdminResponseDTO>('getmodulesetupdata', params);
+    }
+
+
     getLoginIdDetailList(params: LoginIdDetailListDTO) {
         return this.doPut<FindFormLoginIdResponseDTO>('find/getLoginIdDetailList', params);
     }
@@ -11004,6 +11009,9 @@ export class AngularDataService {
         return this.doPut('saveaccesscontrolmoduledata', params);
     }
 
-
+    saveOrUpdateAdvProductQualityModule(params) {
+        return this.doPut('saveOrUpdateAdvProductQualityModule', params);
+    }
+    
 }
 

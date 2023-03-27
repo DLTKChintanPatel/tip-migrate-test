@@ -41,6 +41,7 @@ import { AcMenuItemDTO } from 'src/sm_client/app/common/dataservice/dto/acMenuIt
 import { TipDownloadFileComponent } from '../../../tipBasicComponents/tip-download-file/tip-download-file.component';
 import { AccessControlModuleComponent } from '../../../common/moduleSetupAngular/accessControlModule/accessControlModule.component';
 import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
+import { AdvProductQualityModuleComponent } from '../../../common/moduleSetupAngular/advProductQualityModule/advProductQualityModule.components';
 
 export interface ExtendedAcMenuItemDTO extends AcMenuItemDTO {
     level?: number;
@@ -80,6 +81,11 @@ export class MenuItemAccessDetails extends MenuItemAccessCommonController implem
     accessControlModule = new LazyLoadedChildHelper<AccessControlModuleComponent>();
     @ViewChild(AccessControlModuleComponent) set accessControlModuleInit(element: AccessControlModuleComponent) {
         this.accessControlModule.componentSetter(element);
+    }
+
+    advProductQualityModule = new LazyLoadedChildHelper<AdvProductQualityModuleComponent>();
+    @ViewChild(AdvProductQualityModuleComponent) set advProductQualityModuleInit(element: AdvProductQualityModuleComponent) {
+        this.advProductQualityModule.componentSetter(element);
     }
 
 
@@ -577,6 +583,12 @@ export class MenuItemAccessDetails extends MenuItemAccessCommonController implem
         });
     }
 
+    loadAdvProductQualityModule(){
+        this.advProductQualityModule.loadComponent().then(element => {
+            element.openAdvProductQualityModule(this);
+        });
+    }
+
     // TODO: Integrate when module setups are migrated
     openModuleSetup() {
           switch (this.domain.currentSelectedModule) {
@@ -628,9 +640,9 @@ export class MenuItemAccessDetails extends MenuItemAccessCommonController implem
         //     // case "MD":
         //     //     openMasterDataModule(this);
         //     //     break;
-        //     case "APQ":
-        //         openAdvProductQualityModule(this);
-        //         break;
+            case "APQ":
+                this.loadAdvProductQualityModule();
+                break;
         //     case "RSK":
         //         openRiskManagementModule(this);
         //         break;

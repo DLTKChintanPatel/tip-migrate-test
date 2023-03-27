@@ -8,6 +8,7 @@ import { menuItemAccessDetailsState } from './menuItemAccessDetails.state';
 import { GridModule } from "src/sm_client/app/components/tipBasicComponents/grid/grid.module";
 import { TipDownloadFileModule } from "../../../tipBasicComponents/tip-download-file/tip-download-file.module";
 import { AccessControlModuleModule } from "../../../common/moduleSetupAngular/accessControlModule/accessControlModule.module";
+import { AdvProductQualityModuleModule } from "../../../common/moduleSetupAngular/advProductQualityModule/advProductQualityModule.module";
 
 @NgModule({
   imports: [
@@ -16,6 +17,7 @@ import { AccessControlModuleModule } from "../../../common/moduleSetupAngular/ac
     GridModule,
     TipDownloadFileModule,
     AccessControlModuleModule,
+    AdvProductQualityModuleModule,
     UIRouterModule.forChild({
       states: [
         menuItemAccessDetailsState
