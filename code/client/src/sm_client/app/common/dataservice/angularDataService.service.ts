@@ -2565,6 +2565,8 @@ import { TraceElementStatusUpdateDeleteRequestDTO } from './dto/traceElementStat
 import { ExistingCriteriaRequestDTO } from './dto/existingCriteriaRequestDTO.model';
 import { ExistingCriteriaResponseDTO } from './dto/existingCriteriaResponseDTO.model';
 import { CopyGtCalCritsRequestDTO } from './dto/copyGtCalCritsRequestDTO.model';
+import { UpdateSnSetupRequestDTO } from './dto/updateSnSetupRequestDTO.model';
+import { SnParamsHistListResponseDTO } from './dto/snParamsHistListResponseDTO.model';
 
 
 const HTTP = new WeakMap();
@@ -11122,6 +11124,14 @@ getSecGrpToRskTypeRelList(params: SecGrpRelListRequestDTO) {
 
     createMultipleGtCriteriaFromCopyWiz(params: CopyGtCalCritsRequestDTO) {
         return this.doPut<BaseDTO>('gt/createMultipleGtCriteriaFromCopyWiz', params);
+    }
+
+    updateSnSetup(params: UpdateSnSetupRequestDTO) {
+        return this.doPut<UpdateSnSetupRequestDTO>('sn/updateSnSetup', params);
+    }
+
+    getSnParamsHistList() {
+        return this.doPut<SnParamsHistListResponseDTO>('sn/snParamsHistList');
     }
 
 }

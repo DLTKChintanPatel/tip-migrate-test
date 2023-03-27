@@ -1578,6 +1578,12 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
   SPECIFIC_CALIBRATION_COPY_WIZ_PREV_DATA_GRID_CONTAINER = 'specificCalibrationCopyWizPrevDataGridContainer',
   SPECIFIC_CALIBRATION_COPY_WIZ_PREV_DATA_GENERIC_NAME = 'specificCalibrationCopyWizPrevDataGenericName',
 
+  // SN Parameters grid
+  SN_PARAMS_LIST_GRID_CONTAINER = "snParametersListGridContainer",
+  SN_PARAMS_LIST_GRID_GENERIC_NAME = "snParametersListGridGenericName",
+  SN_PARAMS_TRACEABLE_REPORT_GRID_CONTAINER = "snParametersTraceableReportGridContainer",
+  SN_PARAMS_TRACEABLE_REPORT_GRID_GENERIC_NAME = "snParametersTraceableReportGridGenericName",
+
 }
 
 export enum FIND_FORM_USE_CASES {
