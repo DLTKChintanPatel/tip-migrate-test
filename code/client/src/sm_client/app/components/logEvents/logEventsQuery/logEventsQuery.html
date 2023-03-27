@@ -4,30 +4,17 @@
     </tip-code-maintenance-query-button-row>
 
     <div queryFields>
-        <!--
-        <div class="row">
-            <div class="col-md-12">
-                <div class="pull-right">
-                    <div dx-check-box='{value: true}' [(ngModel)]="domain.active"
-                    (focus)="helpModalListener(vm.vari[0].ACTIVE, 'Active_Status')" ></div>
-                    <label> {{vm.vari[0].ACTIVE}}</label>
-                    <button class="btn btn-md btn-primary" (click)="clearQuery()">{{vari[0].CLEAR}}</button>
-                    <button class="btn btn-md btn-primary" (click)="queryData()">{{vari[0].FIND}}</button>
-                </div>
-            </div>
-        </div>
-        -->
 
         <div class="row">
             <div class="col-md-6 col-sm-12">
                 <div class="equal-margin has-feedback">
-                    <label class="wrap-lablel" ng-attr-title="{{vari[0].PART_NUMBER}}">{{vari[0].PART_NUMBER}}</label>
-                    <input type="text" maxlength="50" class="form-control uppercase" [(ngModel)]="vm.domain.queryData.partNumber" capitalize="true" name="none" autocomplete="off" list="partNumberMRUList">
-                    <span [(ngModel)]="vm.openPartNumberFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 36px);" class="form-control-feedback">
+                    <label class="wrap-lablel" attr.title="{{vari[0].PART_NUMBER}}">{{vari[0].PART_NUMBER}}</label>
+                    <input type="text" maxlength="50" class="form-control uppercase" [(ngModel)]="domain.queryData.partNumber" capitalize="true" name="none" autocomplete="off" list="partNumberMRUList">
+                    <span [(ngModel)]="openPartNumberFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 36px);" class="form-control-feedback">
                         <i class="fa fa-ellipsis-v"></i>
                     </span>
                     <datalist id="partNumberMRUList">
-                        <option *ngFor="partNumberMRUData in partNumberMRUValues" value="{{partNumberMRUData}}"></option>
+                        <option *ngFor="let partNumberMRUData of partNumberMRUValues" value="{{partNumberMRUData}}">{{partNumberMRUData}}</option>
                     </datalist>
                 </div>
             </div>
@@ -49,7 +36,7 @@
                         <i class="fa fa-ellipsis-v"></i>
                     </span>
                     <datalist id="workOrderMRUList">
-                        <option *ngFor="workOrderMRUData in workOrderMRUValues" value="{{workOrderMRUData}}"></option>
+                        <option *ngFor="let workOrderMRUData of workOrderMRUValues" value="{{workOrderMRUData}}">{{workOrderMRUData}}</option>
                     </datalist>
                 </div>
             </div>
@@ -59,7 +46,7 @@
                 <div class="equal-margin has-feedback">
                     <label class="wrap-lablel" title="{{vari[0].EVENT_TYPE}}">{{vari[0].EVENT_TYPE}}</label>
                     <select [(ngModel)]="domain.queryData.eventType" class="form-control">
-                        <option *ngFor = "let x in eventTypeList" [value]="{{x}}">
+                        <option *ngFor = "let x of eventTypeList" value="{{x}}">
                             {{x}}
                         </option>
                     </select>
@@ -75,7 +62,7 @@
                         <i class="fa fa-ellipsis-v"></i>
                     </span>
                     <datalist id="segmentMRUList">
-                        <option *ngFor = "segmentMRUData in vm.segmentMRUValues"   value="{{segmentMRUData}}"></option>
+                        <option *ngFor="let segmentMRUData of segmentMRUValues" value="{{segmentMRUData}}">{{segmentMRUData}}</option>
                     </datalist>
                 </div>
             </div>
@@ -93,12 +80,6 @@
 
 </tip-code-maintenance-query>
 
-
-<!--
-<tippartnumberfindform lang='vm.vari[0]' ng-if="vm.findFormLoaded.partNumberFindForm" pagescope='vm'></tippartnumberfindform>
-<tipworkorderfindform lang='vm.vari[0]' ng-if="vm.findFormLoaded.workOrderFindForm" pagescope='vm'></tipworkorderfindform>
-<tipdatasegmentfindform lang='vm.vari[0]' ng-if="vm.findFormLoaded.dataSegmentFindForm" pagescope='vm'></tipdatasegmentfindform>
--->
 
 <tip-part-number-find-form [lang]="vari[0]"  *ngIf="partNumberFindForm.componentLoaded" (onOkClicked)="partNumberFindFormGridClickOK($event)"></tip-part-number-find-form>
 <tip-work-order-find-form [lang]="vari[0]"  *ngIf="workOrderFindForm.componentLoaded" (onOkClicked)="selectWorkOrderFind($event)"></tip-work-order-find-form>

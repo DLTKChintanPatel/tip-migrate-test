@@ -1,4 +1,4 @@
-<div id="tab_identification" class="white-bk" style="padding:20px" ng-if="vm.standalone">
+<div id="tab_identification" class="white-bk" style="padding:20px" *ngIf="standalone">
     <div id="LogEventsViewEventParentId" class="white-bk">
         <div class="row margin-btn-rows" style="margin-left: 0px;margin-right: 0px">
             <div class="div-display-inline">
@@ -10,7 +10,7 @@
             </div>
         </div>
         <!--
-        <tipadminuidrawer ng-show="vm.isFromUIConfig && vm.userData.isWebAdmin" sortable-obptions="vm.sortableOptionsAdminDrawer" elements-array="vm.adminDrawerView" lang="vm.vari[0]" is-visible="true"></tipadminuidrawer>
+        <tipadminuidrawer ng-show="isFromUIConfig && userData.isWebAdmin" sortable-obptions="sortableOptionsAdminDrawer" elements-array="adminDrawerView" lang="vari[0]" is-visible="true"></tipadminuidrawer>
         -->
 
         <tip-admin-ui-drawer connectWith="#NCClosureId .tipitem" [elementsArray]="adminDrawerView" [isVisible]="true"
@@ -42,10 +42,10 @@
                         </div>
                         <div class="col-md-6 has-feedback">
                             <label attr.title="{{vari[0].SERIAL_NUMBER}}">{{vari[0].SERIAL_NUMBER}}<span
-                                    *ngIf="vm.domain.newRecord" class="required">*</span></label>
+                                    *ngIf="domain.newRecord" class="required">*</span></label>
                             <input type="text" id="logEventSerialNumber" class="form-control" maxlength="40"
-                                [disabled]="recordViewOnly" [ngClass]="{'required-field': vm.domain.newRecord}"
-                                [(ngModel)]="vm.record.serialNumber" capitalize="true" name="none" autocomplete="off" />
+                                [disabled]="recordViewOnly" [ngClass]="{'required-field': domain.newRecord}"
+                                [(ngModel)]="record.serialNumber" capitalize="true" name="none" autocomplete="off" />
                             <span (click)="openSerialAssignFindForm()"
                                 style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);"
                                 class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
@@ -82,7 +82,7 @@
                         <div class="col-md-6">
                             <label attr.title="{{vari[0].EVENT_DATE}}">{{vari[0].EVENT_DATE}}</label>
                             <input type="datetime-local" class="form-control" max="2999-12-31T23:59:59"
-                                [disabled]="recordViewOnly" [(ngModel)]="vm.record.eventDate" name="none"
+                                [disabled]="recordViewOnly" [(ngModel)]="record.eventDate" name="none"
                                 autocomplete="off" />
                         </div>
                     </div>
@@ -93,16 +93,16 @@
             <div class="col-md-6">
                 <fieldset class="scheduler-border">
                     <legend class="scheduler-border" attr.title="{{vari[0].EVENT_SEGMENT_CAPTURE}}">
-                        {{vm.vari[0].EVENT_SEGMENT_CAPTURE}}</legend>
+                        {{vari[0].EVENT_SEGMENT_CAPTURE}}</legend>
                     <div class="row">
                         <div id="eventSegmentCapture" class="col-md-12"
                             style="resize: both; overflow: auto; max-width: 100%;"
-                            on-resize="vm.handleUiResize(width, height)">
+                            on-resize="handleUiResize(width, height)">
 
                             <!--
-                            <div class="tipitem margin-betn-divs" ui-sortable="vm.sortableOptionsGeneralView" ng-model="vm.generalView" ng-if="vm.isFromUIConfig || (vm.generalView && vm.generalView.length > 0)">
-                                <div [ngClass]="{'form-group col-md-12': element.width == null && element.isVisible,'form-group {{element.width}}': element.width != null && element.isVisible}" ng-if="element.isVisible" ng-repeat="element in vm.generalView">
-                                    <tipqaui element="element" lang="vm.vari[0]"></tipqaui>
+                            <div class="tipitem margin-betn-divs" ui-sortable="sortableOptionsGeneralView" [(ngModel)]="generalView" *ngIf="isFromUIConfig || (generalView && generalView.length > 0)">
+                                <div [ngClass]="{'form-group col-md-12': element.width == null && element.isVisible,'form-group {{element.width}}': element.width != null && element.isVisible}" *ngIf="element.isVisible" ng-repeat="element in generalView">
+                                    <tipqaui element="element" lang="vari[0]"></tipqaui>
                                 </div>
                                 <div style="clear: both;"></div>
                             </div>
@@ -168,7 +168,7 @@
                             <div class="row">
                                 <div class="col-sm-12">
                                     <!--
-                                    <div id="comments" dx-html-editor="vm.getEditorConfigForComments(true)"></div>
+                                    <div id="comments" dx-html-editor="getEditorConfigForComments(true)"></div>
                                     -->
                                     <dx-html-editor #standardLogEventsComments [(value)]="standardLogEventModleValue"
                                         [readOnly]="true" [height]="250"></dx-html-editor>
@@ -178,8 +178,8 @@
                             <div class="row">
                                 <div class="col-sm-12">
                                     <!--
-                                    <attachmentbar settings="vm.commentsAttachSettings"
-                                        save-parent="vm.commentAttachmentSaveEvent(attachmentGrp)"></attachmentbar>
+                                    <attachmentbar settings="commentsAttachSettings"
+                                        save-parent="commentAttachmentSaveEvent(attachmentGrp)"></attachmentbar>
                                     -->
                                     <tip-attachment-bar #standardLogEventsAttachment [vari]="vari"
                                         [(settings)]="commentsAttachSettings"></tip-attachment-bar>
@@ -202,7 +202,7 @@
                                 <label class="wrap-lablel"
                                     attr.title="{{vari[0].DATE_REVISED}}">{{vari[0].DATE_REVISED}}</label>
                                 <input type="text" class="form-control"
-                                    [(value)]="dateToFrmtDateDetailedWithoutAmPm(vm.record.dateModified)" readonly
+                                    [(value)]="dateToFrmtDateDetailedWithoutAmPm(record.dateModified)" readonly
                                     name="none"
                                     (focus)="helpModalListener(vari[0].DATE_REVISED, 'Date_Revised_or_Date_Reviewed')">
                             </div>
@@ -226,7 +226,7 @@
                         </div>
                         <div class="col-sm-3">
                             <button type="button" class="btn btn-primary"
-                                [disabled]="domain.newRecord || vm.isFromUIConfig" (click)="auditTrail()"
+                                [disabled]="domain.newRecord || isFromUIConfig" (click)="auditTrail()"
                                 attr.title="{{vari[0].AUDIT_TRAIL}}">{{vari[0].AUDIT_TRAIL}}</button>
                         </div>
                     </div>
@@ -258,9 +258,9 @@
                             </div>
                         </div>
                         <!--
-                        <tipadminuidrawer ng-show="vm.isFromUIConfig && vm.userData.isWebAdmin"
-                            sortable-obptions="vm.sortableOptionsAdminDrawer" elements-array="vm.adminDrawerView"
-                            lang="vm.vari[0]" is-visible="true"></tipadminuidrawer>
+                        <tipadminuidrawer ng-show="isFromUIConfig && userData.isWebAdmin"
+                            sortable-obptions="sortableOptionsAdminDrawer" elements-array="adminDrawerView"
+                            lang="vari[0]" is-visible="true"></tipadminuidrawer>
                         -->
 
                         <tip-admin-ui-drawer connectWith="#NCClosureId .tipitem" [elementsArray]="adminDrawerView"
@@ -295,7 +295,7 @@
                                         </div>
                                         <div class="col-md-6 has-feedback">
                                             <label
-                                                attr.title="{{vm.vari[0].SERIAL_NUMBER}}">{{vari[0].SERIAL_NUMBER}}<span
+                                                attr.title="{{vari[0].SERIAL_NUMBER}}">{{vari[0].SERIAL_NUMBER}}<span
                                                     *ngIf="domain.newRecord" class="required">*</span></label>
                                             <input type="text" id="logEventSerialNumber" class="form-control"
                                                 maxlength="40" [disabled]="recordViewOnly || lockTraceability"
@@ -361,15 +361,15 @@
                                     <div class="row">
                                         <div id="eventSegmentCapture" class="col-md-12"
                                             style="resize: both; overflow: auto; max-width: 100%;"
-                                            on-resize="vm.handleUiResize(width, height)">
+                                            on-resize="handleUiResize(width, height)">
 
                                             <!--
                                             <div class="tipitem margin-betn-divs"
-                                                ui-sortable="vm.sortableOptionsGeneralView" ng-model="vm.generalView"
-                                                ng-if="vm.isFromUIConfig || (vm.generalView && vm.generalView.length > 0)">
+                                                ui-sortable="sortableOptionsGeneralView" [(ngModel)]="generalView"
+                                                *ngIf="isFromUIConfig || (generalView && generalView.length > 0)">
                                                 <div ng-class="{'form-group col-md-12': element.width == null && element.isVisible,'form-group {{element.width}}': element.width != null && element.isVisible}"
-                                                    ng-if="element.isVisible" ng-repeat="element in vm.generalView">
-                                                    <tipqaui element="element" lang="vm.vari[0]"></tipqaui>
+                                                    *ngIf="element.isVisible" ng-repeat="element in generalView">
+                                                    <tipqaui element="element" lang="vari[0]"></tipqaui>
                                                 </div>
                                                 <div style="clear: both;"></div>
                                             </div>
@@ -421,7 +421,7 @@
                                                     <label
                                                         attr.title="{{vari[0].INCREMENT_INTERVAL_ITEM_USE}}">{{vari[0].INCREMENT_INTERVAL_ITEM_USE}}</label>
                                                     <input tipTrueFalseValue trueValue="T" falseValue="F"
-                                                        [disabled]="recordViewOnly || eventRecord.incrIntervalItems != 'T' || vm.eventRecord.incrIntItemUse != 'T'"
+                                                        [disabled]="recordViewOnly || eventRecord.incrIntervalItems != 'T' || eventRecord.incrIntItemUse != 'T'"
                                                         [(ngModel)]="record.incrIntervalItemUse" (blur)="dataChanged()"
                                                         name="none" autocomplete="off" />
                                                 </div>
@@ -438,7 +438,7 @@
                                                 <div class="col-sm-12">
                                                     <!--
                                                     <div id="comments"
-                                                        dx-html-editor="vm.getEditorConfigForComments(true)"></div>
+                                                        dx-html-editor="getEditorConfigForComments(true)"></div>
                                                     -->
 
                                                     <dx-html-editor #standardLogEventsComments
@@ -449,8 +449,8 @@
                                             <div class="row">
                                                 <div class="col-sm-12">
                                                     <!--
-                                                    <attachmentbar settings="vm.commentsAttachSettings"
-                                                        save-parent="vm.commentAttachmentSaveEvent(attachmentGrp)">
+                                                    <attachmentbar settings="commentsAttachSettings"
+                                                        save-parent="commentAttachmentSaveEvent(attachmentGrp)">
                                                     </attachmentbar>
                                                     -->
                                                     <tip-attachment-bar #standardLogEventsAttachment [vari]="vari"
@@ -489,12 +489,12 @@
                                         </div>
                                         <!-- <div class="col-sm-2">
                                             <div class="equal-margin has-feedback form-group">
-                                                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].REVISION}}">{{vm.vari[0].REVISION}}</label>
-                                                <input type="number" class="form-control" ng-model="vm.record.revision" readonly name="none">
+                                                <label class="wrap-lablel" attr.title="{{vari[0].REVISION}}">{{vari[0].REVISION}}</label>
+                                                <input type="number" class="form-control" [(ngModel)]="record.revision" readonly name="none">
                                             </div>
                                         </div>
                                         <div class="col-sm-3">
-                                            <button type="button" class="btn btn-primary" ng-disabled="vm.domain.newRecord || vm.isFromUIConfig" ng-click="vm.auditTrail()" ng-attr-title="{{vm.vari[0].AUDIT_TRAIL}}">{{vm.vari[0].AUDIT_TRAIL}}</button>
+                                            <button type="button" class="btn btn-primary" [disabled]="domain.newRecord || isFromUIConfig" (click)="auditTrail()" attr.title="{{vari[0].AUDIT_TRAIL}}">{{vari[0].AUDIT_TRAIL}}</button>
                                         </div> -->
                                     </div>
                                 </fieldset>
@@ -516,9 +516,9 @@
                             </div>
                         </div>
                         <!--
-                        <tipadminuidrawer ng-show="vm.isFromUIConfig && vm.userData.isWebAdmin"
-                            sortable-obptions="vm.sortableOptionsAdminDrawer" elements-array="vm.adminDrawerView"
-                            lang="vm.vari[0]" is-visible="true"></tipadminuidrawer>
+                        <tipadminuidrawer ng-show="isFromUIConfig && userData.isWebAdmin"
+                            sortable-obptions="sortableOptionsAdminDrawer" elements-array="adminDrawerView"
+                            lang="vari[0]" is-visible="true"></tipadminuidrawer>
                         -->
 
                         <tip-admin-ui-drawer connectWith="#NCClosureId .tipitem" [elementsArray]="adminDrawerView"
@@ -557,7 +557,7 @@
                                                 *ngIf="domain.newRecord" class="required">*</span></label>
                                             <input type="text" id="serialNumber" class="form-control" maxlength="40"
                                                 [disabled]="recordViewOnly"
-                                                [ngClass]="{'required-field': vm.domain.newRecord}"
+                                                [ngClass]="{'required-field': domain.newRecord}"
                                                 [(ngModel)]="record.serialNumber" capitalize="true" name="none"
                                                 autocomplete="off" />
                                             <span (click)="openSerialAssignFindForm()"
@@ -621,11 +621,11 @@
 
                                             <!--
                                             <div class="tipitem margin-betn-divs"
-                                                ui-sortable="vm.sortableOptionsGeneralView" ng-model="vm.generalView"
-                                                ng-if="vm.isFromUIConfig || (vm.generalView && vm.generalView.length > 0)">
+                                                ui-sortable="sortableOptionsGeneralView" [(ngModel)]="generalView"
+                                                *ngIf="isFromUIConfig || (generalView && generalView.length > 0)">
                                                 <div ng-class="{'form-group col-md-12': element.width == null && element.isVisible,'form-group {{element.width}}': element.width != null && element.isVisible}"
-                                                    ng-if="element.isVisible" ng-repeat="element in vm.generalView">
-                                                    <tipqaui element="element" lang="vm.vari[0]"></tipqaui>
+                                                    *ngIf="element.isVisible" ng-repeat="element in generalView">
+                                                    <tipqaui element="element" lang="vari[0]"></tipqaui>
                                                 </div>
                                                 <div style="clear: both;"></div>
                                             </div>
@@ -693,7 +693,7 @@
                                                 <div class="col-sm-12">
                                                     <!--
                                                     <div id="comments"
-                                                        dx-html-editor="vm.getEditorConfigForComments(true)"></div>
+                                                        dx-html-editor="getEditorConfigForComments(true)"></div>
                                                         -->
                                                         <dx-html-editor #standardLogEventsComments [(value)]="standardLogEventModleValue"
                                         [readOnly]="true" [height]="250"></dx-html-editor>
@@ -702,8 +702,8 @@
                                             <div class="row">
                                                 <div class="col-sm-12">
                                                     <!--
-                                                    <attachmentbar settings="vm.commentsAttachSettings"
-                                                        save-parent="vm.commentAttachmentSaveEvent(attachmentGrp)">
+                                                    <attachmentbar settings="commentsAttachSettings"
+                                                        save-parent="commentAttachmentSaveEvent(attachmentGrp)">
                                                     </attachmentbar>
                                                     -->
                                                     <tip-attachment-bar #standardLogEventsAttachment [vari]="vari"
@@ -799,7 +799,7 @@
                                 <div class="col-sm-10">
                                     <input type="checkbox" [(ngModel)]="eventRecord.incrIntItemHours" [disabled]="true"
                                         readonly tipTrueFalseValue trueValue="T" falseValue="F"
-                                        (change)="domain.recordIsEdited()" attr.title="{{vm.vari[0].HOURS}}">
+                                        (change)="domain.recordIsEdited()" attr.title="{{vari[0].HOURS}}">
                                     <label attr.title="{{vari[0].HOURS}}">{{vari[0].HOURS}}</label>
                                 </div>
                             </div>
@@ -899,7 +899,7 @@
                                 <div class="col-sm-2"></div>
                                 <div class="col-sm-10">
                                     <input type="checkbox" [(ngModel)]="eventRecord.incrHoursSegResetInterval"
-                                        [disabled]="true" readonly 
+                                        [disabled]="true" readonly
                                         tipTrueFalseValue trueValue="T" falseValue="F"
                                         (change)="domain.recordIsEdited()"
                                         attr.title="{{vari[0].RESET_INTERVAL}}">
@@ -943,10 +943,10 @@
 </div>
 
 <!--
-<tipdatasegmentfindform lang='vm.vari[0]' pagescope='vm' ng-if="vm.findFormLoaded.dataSegment"></tipdatasegmentfindform>
-<tippartnumberfindform lang="vm.vari[0]" pagescope="vm" ng-if="vm.findFormLoaded.partNumber"></tippartnumberfindform>
-<tipworkorderfindform lang="vm.vari[0]" pagescope="vm" ng-if="vm.findFormLoaded.workOrder"></tipworkorderfindform>
-<tipserialassignfindform lang='vm.vari[0]' pagescope='vm' ng-if="vm.findFormLoaded.serialAssign">
+<tipdatasegmentfindform lang='vari[0]' pagescope='vm' *ngIf="findFormLoaded.dataSegment"></tipdatasegmentfindform>
+<tippartnumberfindform lang="vari[0]" pagescope="vm" *ngIf="findFormLoaded.partNumber"></tippartnumberfindform>
+<tipworkorderfindform lang="vari[0]" pagescope="vm" *ngIf="findFormLoaded.workOrder"></tipworkorderfindform>
+<tipserialassignfindform lang='vari[0]' pagescope='vm' *ngIf="findFormLoaded.serialAssign">
 </tipserialassignfindform>
 -->
 

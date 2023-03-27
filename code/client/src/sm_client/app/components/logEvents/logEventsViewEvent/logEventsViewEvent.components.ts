@@ -1462,8 +1462,8 @@ export class LogEventsViewEvent extends BaseComponentController implements OnIni
         editorConfig["height"] = 200;
         editorConfig["readOnly"] = this.recordViewOnly;
         editorConfig["bindingOptions"] = {
-            "value":    'vm.record.commentsText',
-            "readOnly": 'vm.recordViewOnly',
+            "value":    'record.commentsText',
+            "readOnly": 'recordViewOnly',
             "disabled": 'false'
         };
         return editorConfig;

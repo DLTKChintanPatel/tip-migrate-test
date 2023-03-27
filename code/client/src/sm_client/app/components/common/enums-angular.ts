@@ -1280,6 +1280,11 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
   ITEM_MASTER_PIVOT_CONTAINER = "itemMasterPivotContainer",
   ITEM_MASTER_PIVOT_GENERIC_NAME = "itemMasterPivotGenName",
 
+
+  // SI -> Log Events
+  LOG_EVENTS_GRID_CONTAINER = "logEventsGridContainer",
+  LOG_EVENTS_GRID_GENERIC_NAME = "logEventsGridGenericName",
+
   // RI -> Common Criteria
     RI_COMMON_COMMODITY_REL_LIST_GRID_CONTAINER = "riCommonCommodityRelListGridContainer",
     RI_COMMON_COMMODITY_REL_LIST_GENERIC_NAME = "riCommonCommodityRelListGenericName",
@@ -1291,7 +1296,7 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
     RI_COMMON_CRIT_LIST_GENERIC_NAME = "riCommonCriteriaListGenericName",
     RI_COMMON_CRITERIA_HISTORY_LIST_GRID_CONTAINER = "riCommonCriteriaHistListGridContainer",
     RI_COMMON_CRITERIA_HISTORY_LIST_GENERIC_NAME = "riCommonCriteriaHistListGenericName",
-    
+
 
   // RSK Process
   RISK_MANAGEMENT_LIST_GRID_CONTAINER = "rskListGridContainer",
@@ -1340,7 +1345,7 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
   GT_TYPE_LIST_GRID_GENERIC_NAME = "gtTypeListGridGenericName",
   GT_TYPE_HISTORY_LIST_GRID_CONTAINER = "gtTypeHistoryListGridContainer",
   GT_TYPE_HISTORY_LIST_GRID_GENERIC_NAME = "gtTypeHistoryListGridGenericName",
-  
+
    // GT -> Transaction In (Tree List)
   GT_IN_FROM_CUSTOMER_TREE_LIST_CONTAINER = "gtInFromCustomerTreeListContainer",
   GT_IN_FROM_SUPPLIER_TREE_LIST_CONTAINER = "gtInFromSupplierTreeListContainer",
@@ -1365,7 +1370,7 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
   // RSK Approvals
   RSK_APPROVALS_GRID_CONTAINER = "rskApprovalsGridContainer",
   RSK_APPROVALS_GRID_GENERIC_NAME = "rskApprovalsGridGenericName",
-  
+
   // RSK Action History
   RSK_ACTION_HISTORY_GRID_CONTAINER = "rskActionHistoryGridContainer",
   RSK_ACTION_HISTORY_GENERIC_NAME = "rskActionHistoryGenericName",
@@ -1386,9 +1391,6 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
   FME_TASK_PLAN_RECORDS_FOR_CA_GRID_CONTAINER = 'fmeTaskPlanRecordsForCaGridContainer',
   FME_TASK_PLAN_RECORDS_FOR_CA_GRID_GENERIC_NAME = 'fmeTaskPlanRecordsForCaGridGenericName',
 
-  // SI -> Log Events
-  LOG_EVENTS_GRID_CONTAINER = "logEventsGridContainer",
-  LOG_EVENTS_GRID_GENERIC_NAME = "logEventsGridGenericName",
 }
 
 export enum FIND_FORM_USE_CASES {

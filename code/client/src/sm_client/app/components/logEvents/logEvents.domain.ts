@@ -12,7 +12,11 @@ import { TipInfoDrilldownComponent } from "../common/tipInfoDrilldown/tipInfoDri
 import { GridComponent } from "../tipBasicComponents/grid/grid.component";
 import { TipAttachmentBarComponent } from "../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
 
-export type LogEventsDomainEventTypes = DomainEventTypes | "SAVE_CONFIGURATION" | "OPEN_VIEW_LOG_EVENT" | "OPEN_VIEW_LOG_EVENT" | "OPEN_NEW_LOG_EVENT";
+export type LogEventsDomainEventTypes = DomainEventTypes
+    | "SAVE_CONFIGURATION"
+    | "OPEN_VIEW_LOG_EVENT"
+    | "UPDATE_INTERVAL_CONTROL_GRID"
+    | "OPEN_NEW_LOG_EVENT";
 
 @Injectable({
     providedIn: 'root',
@@ -30,10 +34,10 @@ export class LogEventsDomain extends EventQueueService<LogEventsDomainEventTypes
     currentSelectedRecord: TempEmptyModel;
     originalGridData: (TempEmptyModel) [];
     newRecord: boolean;
-    queryData: {active: boolean; partNumber:number; serialNumber:number; workOrder:any; eventType:any; 
+    queryData: {active: boolean; partNumber:number; serialNumber:number; workOrder:any; eventType:any;
         segment:any;
         segmentResult:any;
-    }; 
+    };
     businessUnit: string;
     dataGrid: GridComponent;
     gridSettings: any;
@@ -46,6 +50,8 @@ export class LogEventsDomain extends EventQueueService<LogEventsDomainEventTypes
     recordCreationInProcess = false;
     allAttachmentBarComponents: TipAttachmentBarComponent[];
     infoDrillDown = new LazyLoadedChildHelper<TipInfoDrilldownComponent>();
+
+    accessType: string;
     /*
     constructor () {
         AP.set( this, {} );
@@ -91,9 +97,9 @@ export class LogEventsDomain extends EventQueueService<LogEventsDomainEventTypes
 
     clear (): void {
 
-        /* todo: clear query data 
-        
-        */ 
+        /* todo: clear query data
+
+        */
         //this.dispatchEvent("CLEAR_BUTTON_CLICKED");
 
         this.recordEdited = false;
@@ -211,12 +217,12 @@ export class LogEventsDomain extends EventQueueService<LogEventsDomainEventTypes
     }
 
     clearQueryData(){
-        // todo: clear qeury data in this method 
+        // todo: clear qeury data in this method
 
         //this.dispatchEvent("CLEAR_BUTTON_CLICKED");
     }
 
-    
+
 
     createRecord() {
         this.recordCreationInProcess = true;
@@ -236,7 +242,7 @@ export class LogEventsDomain extends EventQueueService<LogEventsDomainEventTypes
         this.saveDataDisable = true;
     }
 
-    
+
 
     /*
     dumpToLog () {
@@ -256,7 +262,7 @@ export class LogEventsDomain extends EventQueueService<LogEventsDomainEventTypes
     }
 
     */
-    
+
 
 }
 

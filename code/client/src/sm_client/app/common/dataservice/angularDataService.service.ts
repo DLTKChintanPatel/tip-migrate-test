@@ -6361,6 +6361,11 @@ export class AngularDataService {
         return this.doPut<BaseDTO>('ca/deleteCaTypeDefectLocRelRecord', params);
     }
 
+    /// SI > Log Events
+    getLogEventSummaryList (params : LogEventSummaryListRequestDTO) {
+        return this.doPut<LogEventSummaryListResponseDTO>('cm/getLogEventSummaryList', params);
+    }
+
     saveUpdateRepairOrder(params: RepairOrderUpdateRequestDTO) {
         return this.doPut<RepairOrderUpdateResponseDTO>("cm/updateSaveRepairOrder", params);
     }
@@ -10416,7 +10421,7 @@ export class AngularDataService {
     deleteFmeTypeReportTypeRelRecord(params: FmeProcessReportTypeRelSaveUpdateRequestDTO) {
         return this.doPut<BaseDTO>('fme/deleteFmeTypeReportTypeRelRecord', params);
     }
-    
+
     getFmeSubscriptionList(params: FmeSubscriptionListRequestDTO) {
         return this.doPut<FmeSubscriptionListResponseDTO>('subscription/getFmeSubscriptionList', params);
     }
