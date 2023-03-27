@@ -4,7 +4,7 @@ export interface SnTransCurr extends DomainBase {
     snsn?: number;
     serialnum?: string;
     operator?: string;
-    opdatetime?: string;
+    opdatetime?: string | Date;
     partNumber?: string;
     partRevision?: string;
     workOrder?: string;

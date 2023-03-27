@@ -90,4 +90,6 @@
         <i *ngIf="record.rStatus != 'I' && !readOnly && (!options.data || options.data.businessUnit == userData.businessUnit)" class="fa fa-ellipsis-v absolute-icon-middle-right" (click)="openFindForm(options.rowIndex, options.data.gPlanApprTypeApprGrpPk)"></i>
     </div>
 </ng-template>
-<!-- <tipreassigneefindform lang='vari[0]' pagescope='vm'></tipreassigneefindform> -->
+<tip-reassignee-find-form [lang]="vari[0]" fromModuleScreen="PLANNING_APPROVAL_TYPE" [approvalOnly]="true"
+    [parentScope]="this" (onOkClicked)="approvalGroupClickOk($event)">
+</tip-reassignee-find-form>
