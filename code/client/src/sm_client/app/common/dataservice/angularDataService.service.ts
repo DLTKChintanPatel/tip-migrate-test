@@ -2561,7 +2561,6 @@ import { SnTransHistUpdateDelRequestDTO } from './dto/snTransHistUpdateDelReques
 import { TraceElementStatusQueryRequestDTO } from './dto/traceElementStatusQueryRequestDTO.model';
 import { TraceElementStatusQueryResponseDTO } from './dto/traceElementStatusQueryResponseDTO.model';
 import { TraceElementStatusUpdateDeleteRequestDTO } from './dto/traceElementStatusUpdateDeleteRequestDTO.model';
-
 import { ExistingCriteriaRequestDTO } from './dto/existingCriteriaRequestDTO.model';
 import { ExistingCriteriaResponseDTO } from './dto/existingCriteriaResponseDTO.model';
 import { CopyGtCalCritsRequestDTO } from './dto/copyGtCalCritsRequestDTO.model';
@@ -2575,7 +2574,6 @@ import { SmCreateOrUpdateResponseDTO } from './dto/smCreateOrUpdateResponseDTO.m
 import { SmCreateOrUpdateRequestDTO } from './dto/smCreateOrUpdateRequestDTO.model';
 import { SrCustomDataGetResponseDTO } from './dto/srCustomDataGetResponseDTO.model';
 import { SrCustomDataGetRequestDTO } from './dto/srCustomDataGetRequestDTO.model';
-import { SupplierListRequestDTO } from './dto/supplierListRequestDTO.model';
 import { SubtierSupplierResponseDTO } from './dto/subtierSupplierResponseDTO.model';
 import { SrQICRanksPreviewRequestDTO } from './dto/srQICRanksPreviewRequestDTO.model';
 import { SrQICRanksPreviewResponseDTO } from './dto/srQICRanksPreviewResponseDTO.model';
@@ -2588,7 +2586,6 @@ import { GVendorResultDTO } from './dto/gVendorResultDTO.model';
 import { PartStatusListResponseDTO } from './dto/partStatusListResponseDTO.model';
 import { PartStatusMassUpdateRequestDTO } from './dto/partStatusMassUpdateRequestDTO.model';
 import { PartStatusMassUpdateResponseDTO } from './dto/partStatusMassUpdateResponseDTO.model';
-import { PartStatusRequestDTO } from './dto/partStatusRequestDTO.model';
 import { PartStatusSaveRequestDTO } from './dto/partStatusSaveRequestDTO.model';
 import { PartValidateRequestDTO } from './dto/partValidateRequestDTO.model';
 import { ProcessCapabilityUpdateRequestDTO } from './dto/processCapabilityUpdateRequestDTO.model';
@@ -2607,7 +2604,6 @@ import { SrQICRanksRequestDTO } from './dto/srQICRanksRequestDTO.model';
 import { SrQICRanksResponseDTO } from './dto/srQICRanksResponseDTO.model';
 import { SrQICRanksSaveRequestDTO } from './dto/srQICRanksSaveRequestDTO.model';
 import { SrQICRanksSaveResponseDTO } from './dto/srQICRanksSaveResponseDTO.model';
-import { SubtierSupplierListResponseDTO } from './dto/subtierSupplierListResponseDTO.model';
 import { SupplierPartCertificationListDTO } from './dto/supplierPartCertificationListDTO.model';
 import { SupplierProcessCapabilityListResponseDTO } from './dto/supplierProcessCapabilityListResponseDTO.model';
 import { ResultAndMessage } from './util/resultAndMessage.model';
@@ -11328,10 +11324,6 @@ getSecGrpToRskTypeRelList(params: SecGrpRelListRequestDTO) {
 
     updateProcessCapabilities(params: ProcessCapabilityUpdateRequestDTO, hideLoadPanel: boolean) {
         return this.doPut<ProcessCapabilityUpdateResponseDTO>('supplierMaster/supplierProcessCapability/update', params, hideLoadPanel);
-    }
-
-    getSupplierSubtiersList(params: SupplierListRequestDTO) {
-        return this.doPut<SubtierSupplierListResponseDTO>('supplierMaster/getSubtierSuppliersList', params);
     }
 
     addSupplierSubtier(params: SubtierSupplierAddDTO) {
