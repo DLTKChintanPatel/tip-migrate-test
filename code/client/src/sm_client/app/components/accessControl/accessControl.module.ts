@@ -8,6 +8,9 @@ import { ImportExportBuSettingsModule } from "./acAdministration/acProductSetup/
 import { BusinessUnitSetupModule } from "./businessUnitSetup/businessUnitSetup.module";
 import { LoginIdModule } from "./loginId/loginId.module";
 import { MenuItemAccessModule } from "./menuItemAccessAngular/menuItemAccess.module";
+import {
+    GlobalProductParametersModule
+} from "./acAdministration/acProductSetup/globalProductParameters/globalProductParameters.module";
 
 @NgModule({
     imports:[
@@ -18,6 +21,7 @@ import { MenuItemAccessModule } from "./menuItemAccessAngular/menuItemAccess.mod
         MenuItemAccessModule,
         BusinessUnitSetupModule,
         AcSecurityGroupModule,
+        GlobalProductParametersModule,
         ImportExportBuSettingsModule,
     ],
     declarations: [],

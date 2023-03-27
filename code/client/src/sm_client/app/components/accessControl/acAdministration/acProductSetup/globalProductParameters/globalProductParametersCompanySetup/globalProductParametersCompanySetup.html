@@ -1,95 +1,96 @@
+<!-- --ignore-html-conversion -->
 <div id="reporting" class="white-bk">
     <div class="row">
         <div class="col-sm-12">
             <div class="col-md-8">
                 <fieldset class="scheduler-border">
-                    <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].GENERAL}}">{{vm.vari[0].GENERAL}}
+                    <legend class="scheduler-border" attr.title="{{vari[0].GENERAL}}">{{vari[0].GENERAL}}
                     </legend>
                     <div class="row margin-btn-rows">
                         <div class="col-sm-5 col-md-5 text-right">
                             <label class="wrap-lablel" style="width:170px;"
-                                ng-attr-title="{{vm.vari[0].COMPANY_CODE}}">{{vm.vari[0].COMPANY_CODE}}</label>
+                                attr.title="{{vari[0].COMPANY_CODE}}">{{vari[0].COMPANY_CODE}}</label>
                         </div>
                         <div class="col-sm-7 col-md-7" style="padding-left: 0;">
-                            <input type="text" class="form-control" ng-model="vm.domain.currentSelectedRecord.companyId"
-                                ng-disabled="true" name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].COMPANY_CODE, 'Company_Code_Local', '7c2da7c5be2289971217c941653453b6f6156727d1af5883849a131fe62bf53b:0')" >
+                            <input type="text" class="form-control" [(ngModel)]="domain.currentSelectedRecord.companyId"
+                                [disabled]="true" name="none" autocomplete="off" (focus)="helpModalListener(vari[0].COMPANY_CODE, 'Company_Code_Local', '7c2da7c5be2289971217c941653453b6f6156727d1af5883849a131fe62bf53b:0')" >
                         </div>
                     </div>
                     <div class="row margin-btn-rows">
                         <div class="col-sm-5 col-md-5 text-right">
                             <label class="wrap-lablel" style="width:170px;"
-                                ng-attr-title="{{vm.vari[0].COMPANY_NAME}}">{{vm.vari[0].COMPANY_NAME}}</label>
+                                attr.title="{{vari[0].COMPANY_NAME}}">{{vari[0].COMPANY_NAME}}</label>
                         </div>
                         <div class="col-sm-7 col-md-7" style="padding-left: 0;">
-                            <input type="text" class="form-control" ng-disabled="true"
-                                ng-change="vm.domain.recordIsEdited()"
-                                ng-model="vm.domain.currentSelectedRecord.companyName" name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].COMPANY_NAME, 'Company_Name', '7c2da7c5be2289971217c941653453b6f6156727d1af5883849a131fe62bf53b:1')" >
+                            <input type="text" class="form-control" [disabled]="true"
+                                (ngModelChange)="domain.recordIsEdited()"
+                                [(ngModel)]="domain.currentSelectedRecord.companyName" name="none" autocomplete="off" (focus)="helpModalListener(vari[0].COMPANY_NAME, 'Company_Name', '7c2da7c5be2289971217c941653453b6f6156727d1af5883849a131fe62bf53b:1')" >
                         </div>
                     </div>
                     <div class="row margin-btn-rows">
                         <div class="col-sm-5 col-md-5 text-right">
                             <label class="wrap-lablel" style="width:170px;"
-                                ng-attr-title="{{vm.vari[0].LOCATION}}">{{vm.vari[0].LOCATION}}</label>
+                                attr.title="{{vari[0].LOCATION}}">{{vari[0].LOCATION}}</label>
                         </div>
                         <div class="col-sm-7 col-md-7" style="padding-left: 0;">
-                            <input type="text" class="form-control" ng-disabled="vm.domain.viewOnly"
-                                ng-change="vm.domain.recordIsEdited()"
-                                ng-model="vm.domain.currentSelectedRecord.location" name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].LOCATION, 'Location_Comments', '7c2da7c5be2289971217c941653453b6f6156727d1af5883849a131fe62bf53b:2')">
+                            <input type="text" class="form-control" [disabled]="domain.viewOnly"
+                                (ngModelChange)="domain.recordIsEdited()"
+                                [(ngModel)]="domain.currentSelectedRecord.location" name="none" autocomplete="off" (focus)="helpModalListener(vari[0].LOCATION, 'Location_Comments', '7c2da7c5be2289971217c941653453b6f6156727d1af5883849a131fe62bf53b:2')">
                         </div>
                     </div>
                     <div class="row margin-btn-rows">
                         <div class="col-sm-5 col-md-5 text-right">
                             <label class="wrap-lablel" style="width:170px;"
-                                ng-attr-title="{{vm.vari[0].ADDRESS_LINE_1}}">{{vm.vari[0].ADDRESS_LINE_1}}</label>
+                                attr.title="{{vari[0].ADDRESS_LINE_1}}">{{vari[0].ADDRESS_LINE_1}}</label>
                         </div>
                         <div class="col-sm-7 col-md-7" style="padding-left: 0;">
-                            <input type="text" class="form-control" ng-disabled="vm.domain.viewOnly"
-                                ng-change="vm.domain.recordIsEdited()"
-                                ng-model="vm.domain.currentSelectedRecord.companyAdd1" name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].ADDRESS_LINE_1, 'Address', '7c2da7c5be2289971217c941653453b6f6156727d1af5883849a131fe62bf53b:3')">
+                            <input type="text" class="form-control" [disabled]="domain.viewOnly"
+                                (ngModelChange)="domain.recordIsEdited()"
+                                [(ngModel)]="domain.currentSelectedRecord.companyAdd1" name="none" autocomplete="off" (focus)="helpModalListener(vari[0].ADDRESS_LINE_1, 'Address', '7c2da7c5be2289971217c941653453b6f6156727d1af5883849a131fe62bf53b:3')">
                         </div>
                     </div>
                     <div class="row margin-btn-rows">
                         <div class="col-sm-5 col-md-5 text-right">
                             <label class="wrap-lablel" style="width:170px;"
-                                ng-attr-title="{{vm.vari[0].ADDRESS_LINE_2}}">{{vm.vari[0].ADDRESS_LINE_2}}</label>
+                                attr.title="{{vari[0].ADDRESS_LINE_2}}">{{vari[0].ADDRESS_LINE_2}}</label>
                         </div>
                         <div class="col-sm-7 col-md-7" style="padding-left: 0;">
-                            <input type="text" class="form-control" ng-disabled="vm.domain.viewOnly"
-                                ng-change="vm.domain.recordIsEdited()"
-                                ng-model="vm.domain.currentSelectedRecord.companyAdd2" name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].ADDRESS_LINE_2, 'Address', '7c2da7c5be2289971217c941653453b6f6156727d1af5883849a131fe62bf53b:4')">
+                            <input type="text" class="form-control" [disabled]="domain.viewOnly"
+                                (ngModelChange)="domain.recordIsEdited()"
+                                [(ngModel)]="domain.currentSelectedRecord.companyAdd2" name="none" autocomplete="off" (focus)="helpModalListener(vari[0].ADDRESS_LINE_2, 'Address', '7c2da7c5be2289971217c941653453b6f6156727d1af5883849a131fe62bf53b:4')">
                         </div>
                     </div>
                     <div class="row margin-btn-rows">
                         <div class="col-sm-5 col-md-5 text-right">
                             <label class="wrap-lablel" style="width:170px;"
-                                ng-attr-title="{{vm.vari[0].ADDRESS_LINE_3}}">{{vm.vari[0].ADDRESS_LINE_3}}</label>
+                                attr.title="{{vari[0].ADDRESS_LINE_3}}">{{vari[0].ADDRESS_LINE_3}}</label>
                         </div>
                         <div class="col-sm-7 col-md-7" style="padding-left: 0;">
-                            <input type="text" class="form-control" ng-disabled="vm.domain.viewOnly"
-                                ng-change="vm.domain.recordIsEdited()"
-                                ng-model="vm.domain.currentSelectedRecord.companyAdd3" name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].ADDRESS_LINE_3, 'Address', '7c2da7c5be2289971217c941653453b6f6156727d1af5883849a131fe62bf53b:5')" >
+                            <input type="text" class="form-control" [disabled]="domain.viewOnly"
+                                (ngModelChange)="domain.recordIsEdited()"
+                                [(ngModel)]="domain.currentSelectedRecord.companyAdd3" name="none" autocomplete="off" (focus)="helpModalListener(vari[0].ADDRESS_LINE_3, 'Address', '7c2da7c5be2289971217c941653453b6f6156727d1af5883849a131fe62bf53b:5')" >
                         </div>
                     </div>
                     <div class="row margin-btn-rows">
-                        <label for="lock">{{vm.vari[0].LOCK_USERS_OUT_IF_MAX_USER_EXCEEDED}}</label>
-                        <input id="lock" type="checkbox" ng-true-value="'T'" ng-false-value="'F'"
-                            ng-model="vm.domain.currentSelectedRecord.denyOverMaxCnt"
-                            ng-change="vm.domain.recordIsEdited()" ng-disabled="vm.domain.viewOnly" ng-focus="vm.helpModalListener(vm.vari[0].LOCK_USERS_OUT_IF_MAX_USER_EXCEEDED, 'lock_users_out', '7c2da7c5be2289971217c941653453b6f6156727d1af5883849a131fe62bf53b:6')">
+                        <label for="lock">{{vari[0].LOCK_USERS_OUT_IF_MAX_USER_EXCEEDED}}</label>
+                        <input id="lock" type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F"
+                            [(ngModel)]="domain.currentSelectedRecord.denyOverMaxCnt"
+                            (ngModelChange)="domain.recordIsEdited()" [disabled]="domain.viewOnly" (focus)="helpModalListener(vari[0].LOCK_USERS_OUT_IF_MAX_USER_EXCEEDED, 'lock_users_out', '7c2da7c5be2289971217c941653453b6f6156727d1af5883849a131fe62bf53b:6')">
                     </div>
                 </fieldset>
             </div>
             <div class="col-sm-12 col-md-4" style="padding-left: 0;">
                 <fieldset class="scheduler-border">
-                    <legend class="scheduler-border">{{ vm.vari[0].COLOR}}</legend>
+                    <legend class="scheduler-border">{{ vari[0].COLOR}}</legend>
                         <div class="col-sm-7 col-md-7" style="padding-left: 0;">
-                            <input type="color" ng-disabled="vm.domain.viewOnly"
-                                ng-change="vm.colorIsChanged()"
-                                ng-model="vm.domain.currentSelectedRecord.nonProdMegaColor" >
-                            <input type="text" class="form-control" ng-disabled="vm.domain.viewOnly"
-                                ng-change="vm.colorIsChanged()"
-                                ng-model="vm.domain.currentSelectedRecord.nonProdMegaColor" >
+                            <input type="color" [disabled]="domain.viewOnly"
+                                (ngModelChange)="colorIsChanged()"
+                                [(ngModel)]="domain.currentSelectedRecord.nonProdMegaColor" >
+                            <input type="text" class="form-control" [disabled]="domain.viewOnly"
+                                (ngModelChange)="colorIsChanged()"
+                                [(ngModel)]="domain.currentSelectedRecord.nonProdMegaColor" >
                             <label class="wrap-lablel" style="width:170px;"
-                                ng-attr-title="{{vm.vari[0].NON_PROD_BACKGROUND_COLOR}}">{{vm.vari[0].NON_PROD_BACKGROUND_COLOR}}</label>
+                                attr.title="{{vari[0].NON_PROD_BACKGROUND_COLOR}}">{{vari[0].NON_PROD_BACKGROUND_COLOR}}</label>
                         </div>
                 </fieldset>
             </div>
@@ -98,232 +99,232 @@
     <div class="row">
         <div class="col-sm-12 col-md-8">
             <fieldset class="scheduler-border">
-                <legend class="scheduler-border">{{ vm.vari[0].REGISTRATION}}</legend>
+                <legend class="scheduler-border">{{ vari[0].REGISTRATION}}</legend>
                 <div class="row margin-btn-rows">
                     <div class="col-sm-5 col-md-5 text-right">
                         <label class="wrap-lablel" style="width:170px;"
-                            ng-attr-title="{{vm.vari[0].LICENSE_REGISTRATION}}">{{vm.vari[0].LICENSE_REGISTRATION}}</label>
+                            attr.title="{{vari[0].LICENSE_REGISTRATION}}">{{vari[0].LICENSE_REGISTRATION}}</label>
                     </div>
                     <div class="col-sm-7 col-md-7" style="padding-left: 0;">
-                        <input type="text" class="form-control" ng-model="vm.domain.currentSelectedRecord.licenseInfo.serialNumber"
-                            ng-disabled="true" name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].LICENSE_REGISTRATION, 'License_Regist_Num', '7c2da7c5be2289971217c941653453b6f6156727d1af5883849a131fe62bf53b:7')" >
+                        <input type="text" class="form-control" [(ngModel)]="domain.currentSelectedRecord.licenseInfo.serialNumber"
+                            [disabled]="true" name="none" autocomplete="off" (focus)="helpModalListener(vari[0].LICENSE_REGISTRATION, 'License_Regist_Num', '7c2da7c5be2289971217c941653453b6f6156727d1af5883849a131fe62bf53b:7')" >
                     </div>
                 </div>
                 <div class="row margin-btn-rows">
                     <div class="col-sm-5 col-md-5 text-right">
                         <label class="wrap-lablel" style="width:170px;"
-                            ng-attr-title="{{vm.vari[0].LICENSED_NUM_TIP_USER}}">{{vm.vari[0].LICENSED_NUM_TIP_USER}}</label>
+                            attr.title="{{vari[0].LICENSED_NUM_TIP_USER}}">{{vari[0].LICENSED_NUM_TIP_USER}}</label>
                     </div>
                     <div class="col-sm-7 col-md-7" style="padding-left: 0;">
-                        <input type="text" class="form-control" ng-model="vm.domain.currentSelectedRecord.licenseInfo.modSeats"
-                            ng-disabled="true" name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].LICENSED_NUM_TIP_USER, 'LICENSED_NUM_TIP_USER', '7c2da7c5be2289971217c941653453b6f6156727d1af5883849a131fe62bf53b:8')" >
+                        <input type="text" class="form-control" [(ngModel)]="domain.currentSelectedRecord.licenseInfo.modSeats"
+                            [disabled]="true" name="none" autocomplete="off" (focus)="helpModalListener(vari[0].LICENSED_NUM_TIP_USER, 'LICENSED_NUM_TIP_USER', '7c2da7c5be2289971217c941653453b6f6156727d1af5883849a131fe62bf53b:8')" >
                     </div>
                 </div>
                 <div class="row margin-btn-rows">
                     <div class="col-sm-5 col-md-5 text-right">
                         <label class="wrap-lablel" style="width:170px;"
-                            ng-attr-title="{{vm.vari[0].LICENSE_EXPIRATION_DATE}}">{{vm.vari[0].LICENSE_EXPIRATION_DATE}}</label>
+                            attr.title="{{vari[0].LICENSE_EXPIRATION_DATE}}">{{vari[0].LICENSE_EXPIRATION_DATE}}</label>
                     </div>
                     <div class="col-sm-7 col-md-7" style="padding-left: 0;">
-                        <input type="text" class="form-control" ng-model="vm.domain.currentSelectedRecord.licenseInfo.expiration"
-                            ng-disabled="true" name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].LICENSE_EXPIRATION_DATE, 'License_Exp_Date', '7c2da7c5be2289971217c941653453b6f6156727d1af5883849a131fe62bf53b:9')">
+                        <input type="text" class="form-control" [(ngModel)]="domain.currentSelectedRecord.licenseInfo.expiration"
+                            [disabled]="true" name="none" autocomplete="off" (focus)="helpModalListener(vari[0].LICENSE_EXPIRATION_DATE, 'License_Exp_Date', '7c2da7c5be2289971217c941653453b6f6156727d1af5883849a131fe62bf53b:9')">
                     </div>
                 </div>
                 <div class="row margin-btn-rows">
                     <div class="col-sm-5 col-md-5 text-right">
                         <label class="wrap-lablel" style="width:170px;"
-                            ng-attr-title="{{vm.vari[0].LICENSED_NUM_TIPSFE_USER}}">{{vm.vari[0].LICENSED_NUM_TIPSFE_USER}}</label>
+                            attr.title="{{vari[0].LICENSED_NUM_TIPSFE_USER}}">{{vari[0].LICENSED_NUM_TIPSFE_USER}}</label>
                     </div>
                     <div class="col-sm-7 col-md-7" style="padding-left: 0;">
-                        <input type="text" class="form-control" ng-model="vm.domain.currentSelectedRecord.licenseInfo.sfeSeats"
-                            ng-disabled="true" name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].LICENSED_NUM_TIPSFE_USER, 'LICENSED_NUM_TIPSFE_USER', '7c2da7c5be2289971217c941653453b6f6156727d1af5883849a131fe62bf53b:10')">
+                        <input type="text" class="form-control" [(ngModel)]="domain.currentSelectedRecord.licenseInfo.sfeSeats"
+                            [disabled]="true" name="none" autocomplete="off" (focus)="helpModalListener(vari[0].LICENSED_NUM_TIPSFE_USER, 'LICENSED_NUM_TIPSFE_USER', '7c2da7c5be2289971217c941653453b6f6156727d1af5883849a131fe62bf53b:10')">
                     </div>
                 </div>
                 <div class="row margin-btn-rows">
                     <div class="col-sm-5 col-md-5 text-right">
                         <label class="wrap-lablel" style="width:170px;"
-                            ng-attr-title="{{vm.vari[0].LICENSED_NUM_SUPPLIERS}}">{{vm.vari[0].LICENSED_NUM_SUPPLIERS}}</label>
+                            attr.title="{{vari[0].LICENSED_NUM_SUPPLIERS}}">{{vari[0].LICENSED_NUM_SUPPLIERS}}</label>
                     </div>
                     <div class="col-sm-7 col-md-7" style="padding-left: 0;">
-                        <input type="text" class="form-control" ng-model="vm.domain.currentSelectedRecord.licenseInfo.supplierseats"
-                            ng-disabled="true" name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].LICENSED_NUM_SUPPLIERS, 'LICENSED_NUM_SUPPLIERS', '7c2da7c5be2289971217c941653453b6f6156727d1af5883849a131fe62bf53b:11')">
+                        <input type="text" class="form-control" [(ngModel)]="domain.currentSelectedRecord.licenseInfo.supplierseats"
+                            [disabled]="true" name="none" autocomplete="off" (focus)="helpModalListener(vari[0].LICENSED_NUM_SUPPLIERS, 'LICENSED_NUM_SUPPLIERS', '7c2da7c5be2289971217c941653453b6f6156727d1af5883849a131fe62bf53b:11')">
                     </div>
                 </div>
                 <div class="row margin-btn-rows">
                     <div class="col-sm-5 col-md-5 text-right">
                         <label class="wrap-lablel" style="width:170px;"
-                            ng-attr-title="{{vm.vari[0].LICENSED_NUM_CUSTOMERS}}">{{vm.vari[0].LICENSED_NUM_CUSTOMERS}}</label>
+                            attr.title="{{vari[0].LICENSED_NUM_CUSTOMERS}}">{{vari[0].LICENSED_NUM_CUSTOMERS}}</label>
                     </div>
                     <div class="col-sm-7 col-md-7" style="padding-left: 0;">
-                        <input type="text" class="form-control" ng-model="vm.domain.currentSelectedRecord.licenseInfo.customerseats"
-                            ng-disabled="true" name="none" value="0" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].LICENSED_NUM_CUSTOMERS, 'LICENSED_NUM_CUSTOMERS', '7c2da7c5be2289971217c941653453b6f6156727d1af5883849a131fe62bf53b:12')">
+                        <input type="text" class="form-control" [(ngModel)]="domain.currentSelectedRecord.licenseInfo.customerseats"
+                            [disabled]="true" name="none" value="0" autocomplete="off" (focus)="helpModalListener(vari[0].LICENSED_NUM_CUSTOMERS, 'LICENSED_NUM_CUSTOMERS', '7c2da7c5be2289971217c941653453b6f6156727d1af5883849a131fe62bf53b:12')">
                     </div>
                 </div>
                 <div class="row margin-btn-rows">
                     <div class="col-sm-5 col-md-5 text-right">
                         <label class="wrap-lablel" style="width:170px;"
-                            ng-attr-title="{{vm.vari[0].LICENSED_NUM_VIEWONLY_USERS}}">{{vm.vari[0].LICENSED_NUM_VIEWONLY_USERS}}</label>
+                            attr.title="{{vari[0].LICENSED_NUM_VIEWONLY_USERS}}">{{vari[0].LICENSED_NUM_VIEWONLY_USERS}}</label>
                     </div>
                     <div class="col-sm-7 col-md-7" style="padding-left: 0;">
-                        <input type="text" class="form-control" ng-model="vm.domain.currentSelectedRecord.licenseInfo.viewonlyseats"
-                            ng-disabled="true" name="none" value="0" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].LICENSED_NUM_VIEWONLY_USERS, 'LICENSED_NUM_VIEWONLY_USERS', '7c2da7c5be2289971217c941653453b6f6156727d1af5883849a131fe62bf53b:13')">
+                        <input type="text" class="form-control" [(ngModel)]="domain.currentSelectedRecord.licenseInfo.viewonlyseats"
+                            [disabled]="true" name="none" value="0" autocomplete="off" (focus)="helpModalListener(vari[0].LICENSED_NUM_VIEWONLY_USERS, 'LICENSED_NUM_VIEWONLY_USERS', '7c2da7c5be2289971217c941653453b6f6156727d1af5883849a131fe62bf53b:13')">
                     </div>
                 </div>
 
 
             </fieldset>
             <fieldset class="scheduler-border">
-                <legend class="scheduler-border">{{ vm.vari[0].REGISTERED_MODULES}}</legend>
+                <legend class="scheduler-border">{{ vari[0].REGISTERED_MODULES}}</legend>
 
                 <div class="row margin-btn-rows">
                     <div class="col-sm-2">
                         <div class="row margin-btn-rows">
-                            <input id="ac" type="checkbox" ng-disabled="true"
-                                ng-model="vm.domain.currentSelectedRecord.licenseInfo.ac" ng-focus="vm.helpModalListener(vm.vari[0].AC_MODULE, 'Registered_Modules___Interfaces', '7c2da7c5be2289971217c941653453b6f6156727d1af5883849a131fe62bf53b:12')">
-                            <label for="ac" ng-attr-title="{{vm.vari[0].ACCESS_CONTROL}}"> {{vm.vari[0].AC_MODULE}}</label>
+                            <input id="ac" type="checkbox" [disabled]="true"
+                                [(ngModel)]="domain.currentSelectedRecord.licenseInfo.ac" (focus)="helpModalListener(vari[0].AC_MODULE, 'Registered_Modules___Interfaces', '7c2da7c5be2289971217c941653453b6f6156727d1af5883849a131fe62bf53b:12')">
+                            <label for="ac" attr.title="{{vari[0].ACCESS_CONTROL}}"> {{vari[0].AC_MODULE}}</label>
                         </div>
                         <div class="row margin-btn-rows">
-                            <input id="am" type="checkbox" ng-disabled="true"
-                                ng-model="vm.domain.currentSelectedRecord.licenseInfo.am" ng-focus="vm.helpModalListener(vm.vari[0].AM_MODULE, 'Registered_Modules___Interfaces', '7c2da7c5be2289971217c941653453b6f6156727d1af5883849a131fe62bf53b:13')" >
-                            <label for="am" ng-attr-title="{{vm.vari[0].AUDIT_MANAGEMENT}}">{{vm.vari[0].AM_MODULE}}</label>
+                            <input id="am" type="checkbox" [disabled]="true"
+                                [(ngModel)]="domain.currentSelectedRecord.licenseInfo.am" (focus)="helpModalListener(vari[0].AM_MODULE, 'Registered_Modules___Interfaces', '7c2da7c5be2289971217c941653453b6f6156727d1af5883849a131fe62bf53b:13')" >
+                            <label for="am" attr.title="{{vari[0].AUDIT_MANAGEMENT}}">{{vari[0].AM_MODULE}}</label>
                         </div>
                         <div class="row margin-btn-rows">
-                            <input id="apq" type="checkbox" ng-disabled="true"
-                                ng-model="vm.domain.currentSelectedRecord.licenseInfo.apq" ng-focus="vm.helpModalListener('TIPQA', 'Registered_Modules___Interfaces', '7c2da7c5be2289971217c941653453b6f6156727d1af5883849a131fe62bf53b:34')" >
-                            <label for="apq" ng-attr-title="{{vm.vari[0].ADV_PRODUCT_QUALITY}}">APQ</label>
+                            <input id="apq" type="checkbox" [disabled]="true"
+                                [(ngModel)]="domain.currentSelectedRecord.licenseInfo.apq" (focus)="helpModalListener('TIPQA', 'Registered_Modules___Interfaces', '7c2da7c5be2289971217c941653453b6f6156727d1af5883849a131fe62bf53b:34')" >
+                            <label for="apq" attr.title="{{vari[0].ADV_PRODUCT_QUALITY}}">APQ</label>
                         </div>
                         <div class="row margin-btn-rows">
-                            <input id="ca" type="checkbox" ng-disabled="true"
-                                ng-model="vm.domain.currentSelectedRecord.licenseInfo.ca" ng-focus="vm.helpModalListener(vm.vari[0].CA_MODULE, 'Registered_Modules___Interfaces', '7c2da7c5be2289971217c941653453b6f6156727d1af5883849a131fe62bf53b:14')" >
-                                <label for="ca" ng-attr-title="{{vm.vari[0].CORRECTIVE_ACTION}}">{{vm.vari[0].CA_MODULE}}</label>
-                        </div>
-                    </div>
-                    <div class="col-sm-2">
-                        <div class="row margin-btn-rows">
-                            <input id="ch" type="checkbox" ng-disabled="true"
-                                ng-model="vm.domain.currentSelectedRecord.licenseInfo.ch" ng-focus="vm.helpModalListener(vm.vari[0].CH_MODULE, 'Registered_Modules___Interfaces', '7c2da7c5be2289971217c941653453b6f6156727d1af5883849a131fe62bf53b:15')" >
-                            <label for="ch" ng-attr-title="{{vm.vari[0].COMPLAINT_HANDLING}}">{{vm.vari[0].CH_MODULE}}</label>
-                        </div>
-                        <div class="row margin-btn-rows">
-                            <input id="cm" type="checkbox" ng-disabled="true"
-                                ng-model="vm.domain.currentSelectedRecord.licenseInfo.cm">
-                            <label for="cm" ng-attr-title="{{vm.vari[0].CHANGE_MANAGEMENT}}">{{vm.vari[0].CM_MODULE}}</label>
-                        </div>
-                        <div class="row margin-btn-rows">
-                            <input id="dm" type="checkbox" ng-disabled="true"
-                                ng-model="vm.domain.currentSelectedRecord.licenseInfo.dm" ng-focus="vm.helpModalListener(vm.vari[0].DM_MODULE, 'Registered_Modules___Interfaces', '7c2da7c5be2289971217c941653453b6f6156727d1af5883849a131fe62bf53b:16')" >
-                            <label for="dm" ng-attr-title="{{vm.vari[0].DOCUMENT_MANAGEMENT}}">{{vm.vari[0].DM_MODULE}}</label>
-                        </div>
-                        <div class="row margin-btn-rows">
-                            <input id="rsk" type="checkbox" ng-disabled="true"
-                                ng-model="vm.domain.currentSelectedRecord.licenseInfo.fme">
-                            <label for="rsk" ng-attr-title="{{vm.vari[0].FAILURE_MODE_EFFECTS}}">FME</label>
+                            <input id="ca" type="checkbox" [disabled]="true"
+                                [(ngModel)]="domain.currentSelectedRecord.licenseInfo.ca" (focus)="helpModalListener(vari[0].CA_MODULE, 'Registered_Modules___Interfaces', '7c2da7c5be2289971217c941653453b6f6156727d1af5883849a131fe62bf53b:14')" >
+                                <label for="ca" attr.title="{{vari[0].CORRECTIVE_ACTION}}">{{vari[0].CA_MODULE}}</label>
                         </div>
                     </div>
                     <div class="col-sm-2">
                         <div class="row margin-btn-rows">
-                            <input id="fleetMgmt" type="checkbox" ng-disabled="true"
-                                ng-model="vm.domain.currentSelectedRecord.licenseInfo.fleetManagement">
-                            <label for="gt" ng-attr-title="{{vm.vari[0].FLEET_MANAGEMENT}}">FLEET</label>
+                            <input id="ch" type="checkbox" [disabled]="true"
+                                [(ngModel)]="domain.currentSelectedRecord.licenseInfo.ch" (focus)="helpModalListener(vari[0].CH_MODULE, 'Registered_Modules___Interfaces', '7c2da7c5be2289971217c941653453b6f6156727d1af5883849a131fe62bf53b:15')" >
+                            <label for="ch" attr.title="{{vari[0].COMPLAINT_HANDLING}}">{{vari[0].CH_MODULE}}</label>
                         </div>
                         <div class="row margin-btn-rows">
-                            <input id="gt" type="checkbox" ng-disabled="true"
-                                ng-model="vm.domain.currentSelectedRecord.licenseInfo.gt" ng-focus="vm.helpModalListener(vm.vari[0].GT_MODULE, 'Registered_Modules___Interfaces', '7c2da7c5be2289971217c941653453b6f6156727d1af5883849a131fe62bf53b:17')" >
-                            <label for="gt" ng-attr-title="{{vm.vari[0].GAGE_AND_TOOL_MANAGEMENT}}">{{vm.vari[0].GT_MODULE}}</label>
+                            <input id="cm" type="checkbox" [disabled]="true"
+                                [(ngModel)]="domain.currentSelectedRecord.licenseInfo.cm">
+                            <label for="cm" attr.title="{{vari[0].CHANGE_MANAGEMENT}}">{{vari[0].CM_MODULE}}</label>
                         </div>
                         <div class="row margin-btn-rows">
-                            <input id="ip" type="checkbox" ng-disabled="true"
-                                ng-model="vm.domain.currentSelectedRecord.licenseInfo.ip" ng-focus="vm.helpModalListener(vm.vari[0].IP_MODULE, 'Registered_Modules___Interfaces', '7c2da7c5be2289971217c941653453b6f6156727d1af5883849a131fe62bf53b:18')" >
-                            <label for="ip" ng-attr-title="{{vm.vari[0].INPROCESS_INSPECTION}}" >{{vm.vari[0].IP_MODULE}}</label>
+                            <input id="dm" type="checkbox" [disabled]="true"
+                                [(ngModel)]="domain.currentSelectedRecord.licenseInfo.dm" (focus)="helpModalListener(vari[0].DM_MODULE, 'Registered_Modules___Interfaces', '7c2da7c5be2289971217c941653453b6f6156727d1af5883849a131fe62bf53b:16')" >
+                            <label for="dm" attr.title="{{vari[0].DOCUMENT_MANAGEMENT}}">{{vari[0].DM_MODULE}}</label>
                         </div>
                         <div class="row margin-btn-rows">
-                            <input id="nc" type="checkbox" ng-disabled="true"
-                                ng-model="vm.domain.currentSelectedRecord.licenseInfo.nc" ng-focus="vm.helpModalListener(vm.vari[0].NC_MODULE, 'Registered_Modules___Interfaces', '7c2da7c5be2289971217c941653453b6f6156727d1af5883849a131fe62bf53b:19')" >
-                            <label for="nc" ng-attr-title="{{vm.vari[0].NC}}">{{vm.vari[0].NC_MODULE}}</label>
-                        </div>
-                    </div>
-                    <div class="col-sm-2">
-                        <div class="row margin-btn-rows">
-                            <input id="ri" type="checkbox" ng-disabled="true"
-                                ng-model="vm.domain.currentSelectedRecord.licenseInfo.ri" ng-focus="vm.helpModalListener(vm.vari[0].RI_MODULE, 'Registered_Modules___Interfaces', '7c2da7c5be2289971217c941653453b6f6156727d1af5883849a131fe62bf53b:20')" >
-                            <label for="ri" ng-attr-title="{{vm.vari[0].RECEIVING_INSPECTION}}">{{vm.vari[0].RI_MODULE}}</label>
-                        </div>
-                        <div class="row margin-btn-rows">
-                            <input id="rsk" type="checkbox" ng-disabled="true"
-                                ng-model="vm.domain.currentSelectedRecord.licenseInfo.rsk" ng-focus="vm.helpModalListener('TIPQA', 'Registered_Modules___Interfaces', '7c2da7c5be2289971217c941653453b6f6156727d1af5883849a131fe62bf53b:35')" >
-                            <label for="rsk" ng-attr-title="{{vm.vari[0].RISK_MANAGEMENT}}">RSK</label>
-                        </div>
-                        <div class="row margin-btn-rows">
-                            <input id="sn" type="checkbox" ng-disabled="true"
-                                ng-model="vm.domain.currentSelectedRecord.licenseInfo.sn" ng-focus="vm.helpModalListener(vm.vari[0].SN_MODULE, 'Registered_Modules___Interfaces', '7c2da7c5be2289971217c941653453b6f6156727d1af5883849a131fe62bf53b:21')" >
-                            <label for="sn" ng-attr-title="{{vm.vari[0].SERIALIZED_TEST_INSPECTION}}">{{vm.vari[0].SN_MODULE}}</label>
-                        </div>
-                        <div class="row margin-btn-rows">
-                            <input id="sr" type="checkbox" ng-disabled="true"
-                                ng-model="vm.domain.currentSelectedRecord.licenseInfo.sm" ng-focus="vm.helpModalListener(vm.vari[0].SM_MODULE, 'Registered_Modules___Interfaces', '7c2da7c5be2289971217c941653453b6f6156727d1af5883849a131fe62bf53b:23')" >
-                            <label for="sr" ng-attr-title="{{vm.vari[0].SUPPLIER_RATING}}">{{vm.vari[0].SM_MODULE}}</label>
+                            <input id="fme" type="checkbox" [disabled]="true"
+                                [(ngModel)]="domain.currentSelectedRecord.licenseInfo.fme">
+                            <label for="fme" attr.title="{{vari[0].FAILURE_MODE_EFFECTS}}">FME</label>
                         </div>
                     </div>
                     <div class="col-sm-2">
                         <div class="row margin-btn-rows">
-                            <input id="spc" type="checkbox" ng-disabled="true"
-                                ng-model="vm.domain.currentSelectedRecord.licenseInfo.spc" ng-focus="vm.helpModalListener(vm.vari[0].SPC_MODULE, 'Registered_Modules___Interfaces', '7c2da7c5be2289971217c941653453b6f6156727d1af5883849a131fe62bf53b:22')" >
-                            <label for="spc" ng-attr-title="{{vm.vari[0].STATISTICAL_PROCESS_CONTROL}}">{{vm.vari[0].SPC_MODULE}}</label>
+                            <input id="fleetMgmt" type="checkbox" [disabled]="true"
+                                [(ngModel)]="domain.currentSelectedRecord.licenseInfo.fleetManagement">
+                            <label for="gt" attr.title="{{vari[0].FLEET_MANAGEMENT}}">FLEET</label>
                         </div>
                         <div class="row margin-btn-rows">
-                            <input id="tm" type="checkbox" ng-disabled="true"
-                                ng-model="vm.domain.currentSelectedRecord.licenseInfo.tm" ng-focus="vm.helpModalListener(vm.vari[0].TM_MODULE, 'Registered_Modules___Interfaces', '7c2da7c5be2289971217c941653453b6f6156727d1af5883849a131fe62bf53b:24')" >
-                            <label for="tm" ng-attr-title="{{vm.vari[0].TRAINING_MANAGEMENT}}">{{vm.vari[0].TM_MODULE}}</label>
+                            <input id="gt" type="checkbox" [disabled]="true"
+                                [(ngModel)]="domain.currentSelectedRecord.licenseInfo.gt" (focus)="helpModalListener(vari[0].GT_MODULE, 'Registered_Modules___Interfaces', '7c2da7c5be2289971217c941653453b6f6156727d1af5883849a131fe62bf53b:17')" >
+                            <label for="gt" attr.title="{{vari[0].GAGE_AND_TOOL_MANAGEMENT}}">{{vari[0].GT_MODULE}}</label>
                         </div>
                         <div class="row margin-btn-rows">
-                            <input id="sfe" type="checkbox" ng-disabled="true"
-                                ng-model="vm.domain.currentSelectedRecord.licenseInfo.sfe" ng-focus="vm.helpModalListener(vm.vari[0].SFE_MODULE, 'Registered_Modules___Interfaces', '7c2da7c5be2289971217c941653453b6f6156727d1af5883849a131fe62bf53b:25')" >
-                            <label for="sfe" ng-attr-title="{{vm.vari[0].SHOP_FLOOR_EXECUTION}}">{{vm.vari[0].SFE_MODULE}}</label>
+                            <input id="ip" type="checkbox" [disabled]="true"
+                                [(ngModel)]="domain.currentSelectedRecord.licenseInfo.ip" (focus)="helpModalListener(vari[0].IP_MODULE, 'Registered_Modules___Interfaces', '7c2da7c5be2289971217c941653453b6f6156727d1af5883849a131fe62bf53b:18')" >
+                            <label for="ip" attr.title="{{vari[0].INPROCESS_INSPECTION}}" >{{vari[0].IP_MODULE}}</label>
                         </div>
                         <div class="row margin-btn-rows">
-                            <input id="tcm" type="checkbox" ng-disabled="true"
-                                ng-model="vm.domain.currentSelectedRecord.licenseInfo.tcm" ng-focus="vm.helpModalListener(vm.vari[0].TCM_MODULE, 'Registered_Modules___Interfaces', '7c2da7c5be2289971217c941653453b6f6156727d1af5883849a131fe62bf53b:27')" >
-                            <label for="tcm" ng-attr-title="{{vm.vari[0].TEMPERATURE_CONTROLLED_MATERIAL}}">{{vm.vari[0].TCM_MODULE}}</label>
+                            <input id="nc" type="checkbox" [disabled]="true"
+                                [(ngModel)]="domain.currentSelectedRecord.licenseInfo.nc" (focus)="helpModalListener(vari[0].NC_MODULE, 'Registered_Modules___Interfaces', '7c2da7c5be2289971217c941653453b6f6156727d1af5883849a131fe62bf53b:19')" >
+                            <label for="nc" attr.title="{{vari[0].NC}}">{{vari[0].NC_MODULE}}</label>
+                        </div>
+                    </div>
+                    <div class="col-sm-2">
+                        <div class="row margin-btn-rows">
+                            <input id="ri" type="checkbox" [disabled]="true"
+                                [(ngModel)]="domain.currentSelectedRecord.licenseInfo.ri" (focus)="helpModalListener(vari[0].RI_MODULE, 'Registered_Modules___Interfaces', '7c2da7c5be2289971217c941653453b6f6156727d1af5883849a131fe62bf53b:20')" >
+                            <label for="ri" attr.title="{{vari[0].RECEIVING_INSPECTION}}">{{vari[0].RI_MODULE}}</label>
+                        </div>
+                        <div class="row margin-btn-rows">
+                            <input id="rsk" type="checkbox" [disabled]="true"
+                                [(ngModel)]="domain.currentSelectedRecord.licenseInfo.rsk" (focus)="helpModalListener('TIPQA', 'Registered_Modules___Interfaces', '7c2da7c5be2289971217c941653453b6f6156727d1af5883849a131fe62bf53b:35')" >
+                            <label for="rsk" attr.title="{{vari[0].RISK_MANAGEMENT}}">RSK</label>
+                        </div>
+                        <div class="row margin-btn-rows">
+                            <input id="sn" type="checkbox" [disabled]="true"
+                                [(ngModel)]="domain.currentSelectedRecord.licenseInfo.sn" (focus)="helpModalListener(vari[0].SN_MODULE, 'Registered_Modules___Interfaces', '7c2da7c5be2289971217c941653453b6f6156727d1af5883849a131fe62bf53b:21')" >
+                            <label for="sn" attr.title="{{vari[0].SERIALIZED_TEST_INSPECTION}}">{{vari[0].SN_MODULE}}</label>
+                        </div>
+                        <div class="row margin-btn-rows">
+                            <input id="sr" type="checkbox" [disabled]="true"
+                                [(ngModel)]="domain.currentSelectedRecord.licenseInfo.sm" (focus)="helpModalListener(vari[0].SM_MODULE, 'Registered_Modules___Interfaces', '7c2da7c5be2289971217c941653453b6f6156727d1af5883849a131fe62bf53b:23')" >
+                            <label for="sr" attr.title="{{vari[0].SUPPLIER_RATING}}">{{vari[0].SM_MODULE}}</label>
+                        </div>
+                    </div>
+                    <div class="col-sm-2">
+                        <div class="row margin-btn-rows">
+                            <input id="spc" type="checkbox" [disabled]="true"
+                                [(ngModel)]="domain.currentSelectedRecord.licenseInfo.spc" (focus)="helpModalListener(vari[0].SPC_MODULE, 'Registered_Modules___Interfaces', '7c2da7c5be2289971217c941653453b6f6156727d1af5883849a131fe62bf53b:22')" >
+                            <label for="spc" attr.title="{{vari[0].STATISTICAL_PROCESS_CONTROL}}">{{vari[0].SPC_MODULE}}</label>
+                        </div>
+                        <div class="row margin-btn-rows">
+                            <input id="tm" type="checkbox" [disabled]="true"
+                                [(ngModel)]="domain.currentSelectedRecord.licenseInfo.tm" (focus)="helpModalListener(vari[0].TM_MODULE, 'Registered_Modules___Interfaces', '7c2da7c5be2289971217c941653453b6f6156727d1af5883849a131fe62bf53b:24')" >
+                            <label for="tm" attr.title="{{vari[0].TRAINING_MANAGEMENT}}">{{vari[0].TM_MODULE}}</label>
+                        </div>
+                        <div class="row margin-btn-rows">
+                            <input id="sfe" type="checkbox" [disabled]="true"
+                                [(ngModel)]="domain.currentSelectedRecord.licenseInfo.sfe" (focus)="helpModalListener(vari[0].SFE_MODULE, 'Registered_Modules___Interfaces', '7c2da7c5be2289971217c941653453b6f6156727d1af5883849a131fe62bf53b:25')" >
+                            <label for="sfe" attr.title="{{vari[0].SHOP_FLOOR_EXECUTION}}">{{vari[0].SFE_MODULE}}</label>
+                        </div>
+                        <div class="row margin-btn-rows">
+                            <input id="tcm" type="checkbox" [disabled]="true"
+                                [(ngModel)]="domain.currentSelectedRecord.licenseInfo.tcm" (focus)="helpModalListener(vari[0].TCM_MODULE, 'Registered_Modules___Interfaces', '7c2da7c5be2289971217c941653453b6f6156727d1af5883849a131fe62bf53b:27')" >
+                            <label for="tcm" attr.title="{{vari[0].TEMPERATURE_CONTROLLED_MATERIAL}}">{{vari[0].TCM_MODULE}}</label>
                         </div>
                     </div>
                 </div>
             </fieldset>
             <fieldset class="scheduler-border">
-                <legend class="scheduler-border">{{ vm.vari[0].REGISTERED_INTERFACES}}</legend>
+                <legend class="scheduler-border">{{ vari[0].REGISTERED_INTERFACES}}</legend>
 
                 <div class="row margin-btn-rows">
                     <div class="col-sm-2">
                         <div class="row margin-btn-rows">
-                            <input id="iDeltek" type="checkbox" ng-disabled="true"
-                                ng-model="vm.domain.currentSelectedRecord.licenseInfo.iDeltek" ng-focus="vm.helpModalListener('DELTEK', 'Registered_Modules___Interfaces', '7c2da7c5be2289971217c941653453b6f6156727d1af5883849a131fe62bf53b:29')" >
+                            <input id="iDeltek" type="checkbox" [disabled]="true"
+                                [(ngModel)]="domain.currentSelectedRecord.licenseInfo.iDeltek" (focus)="helpModalListener('DELTEK', 'Registered_Modules___Interfaces', '7c2da7c5be2289971217c941653453b6f6156727d1af5883849a131fe62bf53b:29')" >
                             <label for="iDeltek">DELTEK</label>
                         </div>
                     </div>
                     <div class="col-sm-2">
                         <div class="row margin-btn-rows">
-                            <input id="iMSDAX" type="checkbox" ng-disabled="true"
-                                ng-model="vm.domain.currentSelectedRecord.licenseInfo.iMSDAX">
+                            <input id="iMSDAX" type="checkbox" [disabled]="true"
+                                [(ngModel)]="domain.currentSelectedRecord.licenseInfo.iMSDAX">
                             <label for="iMSDAX">MSD365</label>
                         </div>
                     </div>
                     <div class="col-sm-2">
                         <div class="row margin-btn-rows">
-                            <input id="iOracle" type="checkbox" ng-disabled="true"
-                                ng-model="vm.domain.currentSelectedRecord.licenseInfo.iOracle" ng-focus="vm.helpModalListener('ORACLE', 'Registered_Modules___Interfaces', '7c2da7c5be2289971217c941653453b6f6156727d1af5883849a131fe62bf53b:32')" >
+                            <input id="iOracle" type="checkbox" [disabled]="true"
+                                [(ngModel)]="domain.currentSelectedRecord.licenseInfo.iOracle" (focus)="helpModalListener('ORACLE', 'Registered_Modules___Interfaces', '7c2da7c5be2289971217c941653453b6f6156727d1af5883849a131fe62bf53b:32')" >
                             <label for="iOracle">ORACLE</label>
                         </div>
                     </div>
                     <div class="col-sm-2">
                         <div class="row margin-btn-rows">
-                            <input id="iSAP" type="checkbox" ng-disabled="true"
-                                ng-model="vm.domain.currentSelectedRecord.licenseInfo.iSAP" ng-focus="vm.helpModalListener('SAP', 'Registered_Modules___Interfaces', '7c2da7c5be2289971217c941653453b6f6156727d1af5883849a131fe62bf53b:33')" >
+                            <input id="iSAP" type="checkbox" [disabled]="true"
+                                [(ngModel)]="domain.currentSelectedRecord.licenseInfo.iSAP" (focus)="helpModalListener('SAP', 'Registered_Modules___Interfaces', '7c2da7c5be2289971217c941653453b6f6156727d1af5883849a131fe62bf53b:33')" >
                             <label for="iSAP">SAP</label>
                         </div>
                     </div>
                     <div class="col-sm-2">
                         <div class="row margin-btn-rows">
-                            <input id="iGeneric" type="checkbox" ng-disabled="true"
-                                ng-model="vm.domain.currentSelectedRecord.licenseInfo.iGeneric" ng-focus="vm.helpModalListener('TIPQA', 'Registered_Modules___Interfaces', '7c2da7c5be2289971217c941653453b6f6156727d1af5883849a131fe62bf53b:34')" >
+                            <input id="iGeneric" type="checkbox" [disabled]="true"
+                                [(ngModel)]="domain.currentSelectedRecord.licenseInfo.iGeneric" (focus)="helpModalListener('TIPQA', 'Registered_Modules___Interfaces', '7c2da7c5be2289971217c941653453b6f6156727d1af5883849a131fe62bf53b:34')" >
                             <label for="iGeneric">TIPQA</label>
                         </div>
                     </div>
@@ -332,29 +333,16 @@
         </div>
         <div class="col-sm-12 col-md-4" style="padding-left: 0;">
             <fieldset class="scheduler-border">
-                <legend class="scheduler-border">{{ vm.vari[0].CLIENT_ENABLED_MODULES}}</legend>
-                <tipgrid gridcontainer="vm.enabledModulesListGridContainer"
-                    gridconfig="vm.enabledModulesListGridConfig"
-                    results="vm.domain.currentSelectedRecord.clientModuleList"
-                    gridcanedit="vm.enabledModulesGridCanEdit"></tipgrid>
+                <legend class="scheduler-border">{{ vari[0].CLIENT_ENABLED_MODULES}}</legend>
+                <tip-grid-angular #clientModuleGrid
+                        [gridContainer]="gridContainer"
+                        [gridConfig]="gridConfig"
+                        [results]="domain.currentSelectedRecord.clientModuleList"
+                        [lang]="vari[0]"
+                        [stateGenericName]="gridGenericName"
+                        [gridHelper]="gridHelper">
+                </tip-grid-angular>
             </fieldset>
-        </div>
-    </div>
-</div>
-
-<!-- Warning Modal -->
-<div class="modal" id="globalCompanySetupWarningModal" tabindex="-1" role="dialog" data-backdrop="static"
-    aria-labelledby="myModalLabel">
-    <div class="modal-dialog" role="document" style="margin-top: 160px;">
-        <div class="modal-content">
-            <div class="modal-body">
-                {{vm.warningMessage}}
-            </div>
-            <div class="modal-footer">
-                <button type="button" class="btn btn-primary" data-dismiss="modal" ng-attr-title="{{vm.vari[0].OK}}">
-                    <div class="fixed-length" style="width: 30px;">{{vm.vari[0].OK}}</div>
-                </button>
-            </div>
         </div>
     </div>
 </div>
