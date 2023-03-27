@@ -1,4 +1,4 @@
-import { Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
+import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
 import { StateParams, UIRouter } from "@uirouter/core";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import MessageDialogBoxService from "src/sm_client/app/components/messageDialogBox/messageDialogBox.service";
@@ -8,15 +8,17 @@ import { InspectionLevelToLotQtyCommonController } from "../inspectionLevelToLot
 import { InspectionLevelToLotQtyDomain } from "../inspectionLevelToLotQty.domain";
 import { InspectionLevelListService } from "./inspectionLevelList.service";
 import lodash from "lodash";
-import { GridComponent } from "../../../tipBasicComponents/grid/grid.component";
+import { getAllSortOptions, GridComponent, gridDoubleClick } from "../../../tipBasicComponents/grid/grid.component";
 import { GridHelper } from "../../../tipBasicComponents/grid/gridHelper.util";
+import { TipGridConfig } from "../../../tipBasicComponents/grid/grid.types";
+import { GSampleLevelsDTO } from "src/sm_client/app/common/dataservice/domain/gSampleLevelsDTO.model";
 
 @Component({
     selector: 'inspection-level-list',
     templateUrl: './inspectionLevelList.html',
 })
 
-export class InspectionLevelList extends InspectionLevelToLotQtyCommonController implements OnInit, OnDestroy{
+export class InspectionLevelList extends InspectionLevelToLotQtyCommonController implements OnInit, OnDestroy, AfterViewInit{
     inspectionLevelListService: InspectionLevelListService;
     dataService: DataService;
     domain: InspectionLevelToLotQtyDomain;
@@ -25,11 +27,12 @@ export class InspectionLevelList extends InspectionLevelToLotQtyCommonController
     vari: any[];
     inspectionLevelListGridContainer: string;
     inspectionLevelListGenericName: string;
-    // inspectionLevelHistoryGridContainer: string;
-    // inspectionLevelHistoryGenericName: string;
     stateParams: StateParams;
     @ViewChild(GridComponent) dataGrid: GridComponent;
     gridHelper: GridHelper;
+    inspectionLevelListCurrentGridConfig: TipGridConfig<GSampleLevelsDTO>;
+    inspectionLevelRowData: any;
+    isFilteredOrSorted: any;
 
     constructor(inspectionLevelListService: InspectionLevelListService, dataService: DataService, inspectionLevelToLotQtyDomain: InspectionLevelToLotQtyDomain,
                 messageDialogBoxService: MessageDialogBoxService, uiRouter: UIRouter, tipSharedService: TipSharedService) {
@@ -42,12 +45,16 @@ export class InspectionLevelList extends InspectionLevelToLotQtyCommonController
         this.vari = this.dataService.languageObject;
     }
 
+    ngAfterViewInit(): void {
+       this.gridHelper = new GridHelper(this.dataService, this.inspectionLevelListGridContainer, this.inspectionLevelListGenericName, this.dataGrid.getGridInstance());
+    }
+
     ngOnInit(): void {
         super.onInit();
 
         this.inspectionLevelListGridContainer = "ri" + this.enums.INSPECTION_LEVEL_LIST_GRID_CONTAINER;
         this.inspectionLevelListGenericName = "ri" + this.enums.INSPECTION_LEVEL_LIST_GENERIC_NAME;
-        // this.inspectionLevelHistoryGridContainer = "ri" + this.enums.INSPECTION_LEVEL_HISTORY_GRID_CONTAINER;
+        // this.inspectionLevelHistoryGridContainer = "ri" + this.enums.INSPECTION_LEVEL_HISTORY_GRID_CONTAINER; //TODO
         // this.inspectionLevelHistoryGenericName = "ri" + this.enums.INSPECTION_LEVEL_HISTORY_GRID_GENERIC_NAME;
         this.domain.inspectionLevelGridData = [];
         let self = this;
@@ -58,14 +65,9 @@ export class InspectionLevelList extends InspectionLevelToLotQtyCommonController
         }
 
         this.domain.isScreenReadOnly = this.domain.accessType != 'E';
-
-        // this.loadInspectionLevelList().then(() => {
-        //     this.domain.createMapSource();
-        //     this.loadData();
-        // });
         this.loadInspectionLevelList();
 
-        this.subscribeToEventQueueService(this.domain,  'tip:logout', () => {
+        this.subscribeToEventQueueService(this.domain, 'tip:logout', () => {
             $log.info( "inspectionLevelList tip:logout" );
             self.removeOrAddListeners( false );
             var doLogout = self.cleanup( "tip:logout" );
@@ -80,11 +82,11 @@ export class InspectionLevelList extends InspectionLevelToLotQtyCommonController
         } );
 
         this.subscribeToEventQueueService(this.domain, 'INSPECTION_LEVEL_RECORD_CHANGED', ()=> {
-            //self.changeSelectedRow();
+            self.changeSelectedRow();
         });
 
         this.subscribeToEventQueueService(this.domain, 'UPDATED_INSPECTION_LEVEL_LIST', ()=> {
-            //getGridInstance(this.inspectionLevelListGridContainer).refresh();
+            this.dataGrid.getGridInstance().refresh();
         });
     }
 
@@ -93,118 +95,113 @@ export class InspectionLevelList extends InspectionLevelToLotQtyCommonController
     }
 
     loadData() {
-        //this.inspectionLevelListCurrentGridConfig = this.getInspectionLevelListCurrentGridConfig(this);
+        this.inspectionLevelListCurrentGridConfig = this.getInspectionLevelListCurrentGridConfig();
     }
 
-    // getInspectionLevelListCurrentGridConfig(self) {
-    //     let gridConfig = new GridController().getGridDefaultConfig();
-    //     gridConfig.columns = self.inspectionLevelListService.getInspectionLevelListCurrentGridColumns(this.vari[0]);
-    //     gridConfig.columnAutoWidth = true;
-    //     gridConfig.wordWrapEnabled = true;
-    //     gridConfig.export = {
-    //         "enabled": true
-    //     };
-    //     gridConfig.scrolling = {
-    //         "mode": 'infinite'
-    //     };
-    //     gridConfig.paging = {
-    //         "enabled": false
-    //     };
-    //     gridConfig.height = 500;
-    //     gridConfig.bindingOptions = {
-    //         "dataSource": 'vm.results'
-    //     };
-    //     let superOnContentReady = gridConfig.onContentReady;
-    //     gridConfig.onContentReady = (e) => {
-    //         $log.info('onContentReady');
-    //         superOnContentReady(e);
-    //         let dataGrid = getGridInstance(self.inspectionLevelListGridContainer);
+    getInspectionLevelListCurrentGridConfig() {
+        let self = this;
+        let gridConfig = GridComponent.getGridDefaultConfig(this.inspectionLevelListGridContainer);
+        gridConfig.columns = self.inspectionLevelListService.getInspectionLevelListCurrentGridColumns(this.vari[0]);
+        gridConfig.columnAutoWidth = true;
+        gridConfig.wordWrapEnabled = true;
+        gridConfig.export = {
+            "enabled": true
+        };
+        gridConfig.scrolling = {
+            "mode": 'standard'
+        };
+        gridConfig.paging = {
+            "enabled": false
+        };
+        gridConfig.height = 500;
+        let superOnContentReady = gridConfig.onContentReady;
+        gridConfig.onContentReady = (e) => {
+            $log.info('onContentReady');
+            superOnContentReady(e);
+            let dataGrid = this.dataGrid.getGridInstance();
 
-    //         if (this.domain.inspectionLevelGridData.length > 0) {
-    //             let filter = dataGrid.getCombinedFilter();
-    //             $log.info('filter', filter);
-    //             let sortOptions = getAllSortOptions(dataGrid);
-    //             let lastSelectedRow = self.domain.currentSelectedRecord;
-    //             let keys = dataGrid.getSelectedRowKeys();
-    //             if (keys.length == 0 && (lastSelectedRow == null || angular.equals(lastSelectedRow, {}))) {
-    //                 e.component.selectRowsByIndexes(0);
-    //                 self.inspectionLevelRowData = e.component.getSelectedRowsData(0)[0];
-    //                 if (self.inspectionLevelRowData) {
-    //                     this.domain.currentSelectedRecord = self.inspectionLevelRowData;
-    //                     this.domain.currentSelectedRecordOriginalData = angular.copy(this.domain.currentSelectedRecord);
-    //                     this.changeSelectedRow();
-    //                 }
-    //             } else if (lastSelectedRow) {
-    //                 this.changeSelectedRow();
-    //             }
+            if (this.domain.inspectionLevelGridData.length > 0) {
+                let filter = dataGrid.getCombinedFilter();
+                $log.info('filter', filter);
+                let sortOptions = getAllSortOptions(dataGrid);
+                let lastSelectedRow = self.domain.currentSelectedRecord;
+                let keys = dataGrid.getSelectedRowKeys();
+                if (keys.length == 0 && (lastSelectedRow == null || lodash.isEqual(lastSelectedRow, {}))) {
+                    e.component.selectRowsByIndexes([0]);
+                    self.inspectionLevelRowData = e.component.getSelectedRowsData()[0];
+                    if (self.inspectionLevelRowData) {
+                        this.domain.currentSelectedRecord = self.inspectionLevelRowData || {};
+                        this.domain.currentSelectedRecordOriginalData = lodash.cloneDeep(this.domain.currentSelectedRecord);
+                        this.changeSelectedRow();
+                    }
+                } else if (lastSelectedRow) {
+                    this.changeSelectedRow();
+                }
 
-    //             self.domain.mapSource.filter(filter ? filter : null);
-    //             self.domain.mapSource.sort(sortOptions ? sortOptions : null);
+                self.domain.mapSource.filter(filter ? filter : null);
+                self.domain.mapSource.sort(sortOptions ? sortOptions : null);
 
-    //             self.domain.inspectionLevelGridResults = self.domain.mapSource.store()._array;
+                self.domain.inspectionLevelGridResults = self.domain.mapSource.store()._array;
 
-    //             if (filter || sortOptions || self.isFilteredOrSorted) {
-    //                 self.isFilteredOrSorted = filter || sortOptions;
-    //                 self.domain.mapSource.load()
-    //                     .done(function (items) {
-    //                         $log.info('My filtered datasource', items);
-    //                         self.domain.inspectionLevelGridResults = items;
-    //                         if (!self.domain.firstLoad) {
-    //                             let newCurrentRecordIndex = items.indexOf(self.domain.currentSelectedRecord);
-    //                             if (newCurrentRecordIndex === -1) {
-    //                                 self.domain.currentRecordIndex = 0;
-    //                                 self.setRecord(self.domain.inspectionLevelGridResults[self.domain.currentRecordIndex]);
-    //                                 self.changeSelectedRow();
-    //                             } else {
-    //                                 self.domain.currentRecordIndex = newCurrentRecordIndex;
-    //                             }
-    //                         } else {
-    //                             self.domain.firstLoad = false;
-    //                         }
-    //                     });
-    //             }
-    //         }
-    //     };
-    //     gridConfig.stateStoring = initGridStateStoring(self, self.inspectionLevelListGridContainer, self.inspectionLevelListGenericName);
-    //     gridConfig.onToolbarPreparing = (e) => {
-    //         getToolBarConfig(e, self, self.inspectionLevelListGridContainer, self.inspectionLevelListGenericName, self.inspectionLevelListCurrentGridConfig, self.vari[0]);
-    //     };
-    //     gridConfig.onRowClick = (e) => {
-    //         if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
-    //             if (gridDoubleClick(e)) {
-    //                 this.$state.go('app.riinspectionleveltolotqty.inspectionlevellotqtyrel');
-    //             } else {
-    //                 this.domain.currentSelectedRecord = e.data;
-    //                 this.domain.currentSelectedRecordOriginalData = angular.copy(this.domain.currentSelectedRecord);
-    //                 this.domain.currentRecordIndex = this.domain.inspectionLevelGridResults.indexOf(e.data);
-    //                 this.changeSelectedRow();
-    //             }
-    //         }
-    //     };
+                if (filter || sortOptions || self.isFilteredOrSorted) {
+                    self.isFilteredOrSorted = filter || sortOptions;
+                    self.domain.mapSource.load()
+                        .done(function (items) {
+                            $log.info('My filtered datasource', items);
+                            self.domain.inspectionLevelGridResults = items;
+                            if (!self.domain.firstLoad) {
+                                let newCurrentRecordIndex = items.indexOf(self.domain.currentSelectedRecord);
+                                if (newCurrentRecordIndex === -1) {
+                                    self.domain.currentRecordIndex = 0;
+                                    self.domain.setRecord(self.domain.inspectionLevelGridResults[self.domain.currentRecordIndex]);
+                                    self.changeSelectedRow();
+                                } else {
+                                    self.domain.currentRecordIndex = newCurrentRecordIndex;
+                                }
+                            } else {
+                                self.domain.firstLoad = false;
+                            }
+                        });
+                }
+            }
+        };
+        gridConfig.stateStoring = this.gridHelper.initGridStateStoring();
+        gridConfig.toolbar = this.gridHelper.getToolBarConfig(gridConfig.columns);
+        gridConfig.onRowClick = (e) => {
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                if (gridDoubleClick(e)) {
+                    this.navToTab('inspectionLevelLotQtyRel');
+                } else {
+                    this.domain.currentSelectedRecord = e.data || {};
+                    this.domain.currentSelectedRecordOriginalData = lodash.cloneDeep(this.domain.currentSelectedRecord);
+                    this.domain.currentRecordIndex = this.domain.inspectionLevelGridResults.indexOf(e.data);
+                    this.changeSelectedRow();
+                }
+            }
+        };
 
-    //     return gridConfig;
-    // }
+        return gridConfig;
+    }
 
-    // changeSelectedRow() {
-    //     let dataGrid = getGridInstance(this.inspectionLevelListGridContainer);
-    //     dataGrid.selectRows(this.domain.currentSelectedRecord, false);
-    //     let element = dataGrid.getRowElement(dataGrid.getRowIndexByKey(this.domain.currentSelectedRecord));
-    //     dataGrid.getScrollable().scrollToElement(element);
-    // }
+    changeSelectedRow() {
+        let dataGrid = this.dataGrid.getGridInstance();
+        dataGrid.selectRows([this.domain.currentSelectedRecord], false);
+        GridHelper.scrollToSelectedListRowStandard(dataGrid, this.domain.currentSelectedRecord);
+    }
 
     loadInspectionLevelList() {
         let params = {
             "businessUnit": this.userData.businessUnit
         };
 
-        return this.inspectionLevelListService.getInspectionLevelListForCodeMaintenance(params).subscribe(data => {
+        this.inspectionLevelListService.getInspectionLevelListForCodeMaintenance(params).subscribe(data => {
             if (data.message) {
                 this.warningMessage = data.message;
                 this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
                 this.domain.inspectionLevelGridData = data.inspectionLevelList;
                 if (this.domain.inspectionLevelGridData.length) {
-                    this.domain.currentSelectedRecord = this.domain.inspectionLevelGridData[0];
+                    this.domain.currentSelectedRecord = this.domain.inspectionLevelGridData[0] || {};
                 }
                 this.domain.dispatchEvent('UPDATED_INSPECTION_LEVEL_LIST');
             }
