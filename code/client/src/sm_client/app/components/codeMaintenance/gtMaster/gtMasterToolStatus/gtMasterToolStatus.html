@@ -1,57 +1,88 @@
+<!-- ignore-html-conversion -->
 <div role="tabpanel" class="tab-pane active" id="tab_identification">
     <div id="GTMasterIdentificationParentId" class="white-bk">
         <div class="row">
             <div class="col-md-12 text-right">
-                <button class="btn btn-sm btn-primary" type="button" name="button" ng-hide="!vm.userData.isWebAdmin || !vm.isFromGtMasterUIConfig || !vm.gttypedomain || vm.gttypedomain.screenIsViewOnly" ng-disabled="vm.domain.userHasViewAccessGtType" ng-click="vm.addDataSegment()">{{vm.vari[0].ADD_DATA_SEGMENT}}</button>
+                <button class="btn btn-sm btn-primary" type="button" name="button" 
+                    [hidden]="!userData.isWebAdmin || !isFromGtMasterUIConfig || !gttypedomain || gttypedomain.screenIsViewOnly" 
+                    [disabled]="domain.userHasViewAccessGtType" (click)="addDataSegment()">{{vari[0].ADD_DATA_SEGMENT}}</button>
             </div>
         </div>
-        <tipadminuidrawer ng-show="vm.isFromGtMasterUIConfig && vm.userData.isWebAdmin" sortable-obptions="vm.sortableOptionsGTDrawer"
-            elements-array="vm.GTDrawerView" lang="vm.vari[0]" is-visible="true"></tipadminuidrawer>
+        <tip-admin-ui-drawer
+            connectWith="#GTMasterIdentificationParentId .tipitem"
+            [elementsArray]="GTDrawerView"
+            [isVisible]="true"
+            [sortableOptions]="sortableOptionsGTDrawer"
+            [lang]="vari[0]"
+            *ngIf="isFromGtMasterUIConfig && userData.isWebAdmin">
+        </tip-admin-ui-drawer>
+
         <div>
-            <div class="tipitem margin-betn-divs" ui-sortable="vm.sortableOptionsCriticalView" ng-model="vm.criticalView">
-                <div ng-class="{'form-group col-xs-12 col-sm-6 col-md-4 col-lg-3': element.width == null && element.isVisible,'form-group {{element.width}}': element.width != null && element.isVisible}"  ng-repeat="element in vm.criticalView">
-                    <tipqaui element="element" lang="vm.vari[0]"></tipqaui>
+            <tip-ui-sortable
+                connectWith="#GTMasterIdentificationParentId .tipitem"
+                className="tipitem margin-betn-divs"
+                [(list)]="criticalView"
+                [options]="sortableOptionsCriticalView">
+                <div *ngFor="let element of criticalView"
+                    class="tip-ui-sortable-item"
+                    [ngClass]="{'form-group col-xs-12 col-sm-6 col-md-4 col-lg-3': element.isVisible && element.width == null, 'form-group {{element.width}}': element.width != null && element.isVisible}">
+                    <tip-qa-ui [lang]="vari[0]" [element]="element"></tip-qa-ui>
                 </div>
                 <div style="clear: both;"></div>
-            </div>
-            <div class="tipitem margin-betn-divs" ui-sortable="vm.sortableOptionsCalibrationDueView" ng-model="vm.calibrationDueView">
-                <div ng-class="{'form-group col-xs-12 col-sm-6 col-md-4 col-lg-3': element.width == null && element.isVisible,'form-group {{element.width}}': element.width != null && element.isVisible}"  ng-repeat="element in vm.calibrationDueView">
-                    <tipqaui element="element" lang="vm.vari[0]"></tipqaui>
+            </tip-ui-sortable>
+
+            <tip-ui-sortable
+                connectWith="#GTMasterIdentificationParentId .tipitem"
+                className="tipitem margin-betn-divs"
+                [(list)]="calibrationDueView"
+                [options]="sortableOptionsCalibrationDueView">
+                <div *ngFor="let element of calibrationDueView"
+                    class="tip-ui-sortable-item"
+                    [ngClass]="{'form-group col-xs-12 col-sm-6 col-md-4 col-lg-3': element.isVisible && element.width == null, 'form-group {{element.width}}': element.width != null && element.isVisible}">
+                    <tip-qa-ui [lang]="vari[0]" [element]="element"></tip-qa-ui>
                 </div>
                 <div style="clear: both;"></div>
-            </div>
-            <div class="tipitem margin-betn-divs" ui-sortable="vm.sortableOptionsCommentView" ng-model="vm.commentView">
-                <div ng-class="{'form-group col-xs-12 col-sm-6 col-md-4 col-lg-3': element.width == null && element.isVisible,'form-group {{element.width}}': element.width != null && element.isVisible}"  ng-repeat="element in vm.commentView">
-                    <tipqaui element="element" lang="vm.vari[0]"></tipqaui>
+            </tip-ui-sortable>
+
+            <tip-ui-sortable
+                connectWith="#GTMasterIdentificationParentId .tipitem"
+                className="tipitem margin-betn-divs"
+                [(list)]="commentView"
+                [options]="sortableOptionsCommentView">
+                <div *ngFor="let element of commentView"
+                    class="tip-ui-sortable-item"
+                    [ngClass]="{'form-group col-xs-12 col-sm-6 col-md-4 col-lg-3': element.isVisible && element.width == null, 'form-group {{element.width}}': element.width != null && element.isVisible}">
+                    <tip-qa-ui [lang]="vari[0]" [element]="element"></tip-qa-ui>
                 </div>
                 <div style="clear: both;"></div>
-            </div>
-            <div class="tipitem margin-betn-divs" ui-sortable="vm.sortableOptionsSfeMaterialView" ng-model="vm.sfeMaterialView">
-                <label class="pull-left">{{vm.vari[0].SFE_MATERIAL_EXPIRATION_AND_CURE}}</label>
-                <div ng-class="{'form-group col-xs-12 col-sm-6 col-md-4 col-lg-3': element.width == null && element.isVisible,'form-group {{element.width}}': element.width != null && element.isVisible}"  ng-repeat="element in vm.sfeMaterialView">
-                    <tipqaui element="element" lang="vm.vari[0]"></tipqaui>
+            </tip-ui-sortable>
+            
+            <tip-ui-sortable
+                connectWith="#GTMasterIdentificationParentId .tipitem"
+                className="tipitem margin-betn-divs"
+                [(list)]="sfeMaterialView"
+                [options]="sortableOptionsSfeMaterialView">
+                <div *ngFor="let element of sfeMaterialView"
+                    class="tip-ui-sortable-item"
+                    [ngClass]="{'form-group col-xs-12 col-sm-6 col-md-4 col-lg-3': element.isVisible && element.width == null, 'form-group {{element.width}}': element.width != null && element.isVisible}">
+                    <tip-qa-ui [lang]="vari[0]" [element]="element"></tip-qa-ui>
                 </div>
                 <div style="clear: both;"></div>
-            </div>
+            </tip-ui-sortable>
         </div>
-        <div ng-include="'./app/common/html/global/validationTypeInfo.html'" ng-show="vm.isFromGtMasterUIConfig && vm.userData.isWebAdmin && vm.gttypedomain && !vm.gttypedomain.screenIsViewOnly"></div>
-        <!-- <div class="fixed-footer-button" ng-show="vm.isFromGtMasterUIConfig && vm.userData.isWebAdmin && vm.gttypedomain && !vm.gttypedomain.screenIsViewOnly">
-            <div class="div-display-inline">
-                <button class="btn btn-primary btn-md" type="button" name="button" ng-click="vm.saveConfiguration()">{{vm.vari[0].SAVE_CONFIGURATION}}</button>
-            </div>
-        </div> -->
+        <tip-validation-type-info [vari]="vari" *ngIf="isFromGtMasterUIConfig && userData.isWebAdmin && gttypedomain && !gttypedomain.screenIsViewOnly"></tip-validation-type-info>
     </div>
 </div>
 <div class="modal" id="warningMessGTMasterIdentification" tabindex="-1" role="dialog" data-backdrop="static">
     <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">
         <div class="modal-content">
             <div class="modal-body">
-                {{vm.warningMessage}}
+                {{warningMessage}}
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-primary" data-dismiss="modal" ng-attr-title="{{vm.vari[0].OK }}"
-                    ng-click="vm.warningClickOk()">
-                    <div class="fixed-length" style="width: 30px;">{{ vm.vari[0].OK }}</div>
+                <button type="button" class="btn btn-primary" data-dismiss="modal" attr.title="{{vari[0].OK }}"
+                    ng-click="warningClickOk()">
+                    <div class="fixed-length" style="width: 30px;">{{ vari[0].OK }}</div>
                 </button>
             </div>
         </div>
@@ -64,24 +95,23 @@
     <div class="modal-dialog" role="document">
         <div class="modal-content">
             <div class="modal-body" style="white-space:pre-line;">
-                {{vm.warningMessage}}
+                {{warningMessage}}
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-default" ng-attr-title="{{vm.vari[0].YES}}" ng-click="vm.clickWarningYes()">
-                    <div class="fixed-length" style="width: 55px;">{{ vm.vari[0].YES}}</div>
+                <button type="button" class="btn btn-default" attr.title="{{vari[0].YES}}" ng-click="clickWarningYes()">
+                    <div class="fixed-length" style="width: 55px;">{{ vari[0].YES}}</div>
                 </button>
-                <button type="button" class="btn btn-primary" ng-attr-title="{{vm.vari[0].NO}}" ng-click="vm.clickWarningNo()">
-                    <div class="fixed-length" style="width: 30px;">{{vm.vari[0].NO}}</div>
+                <button type="button" class="btn btn-primary" attr.title="{{vari[0].NO}}" ng-click="clickWarningNo()">
+                    <div class="fixed-length" style="width: 30px;">{{vari[0].NO}}</div>
                 </button>
             </div>
         </div>
     </div>
 </div>
 
-<tipcriticalitycodefindform lang="vm.vari[0]" ng-if="vm.findFormLoaded.criticalityCodeFindForm" pagescope="vm"></tipcriticalitycodefindform>
-<tiplocationfindform lang="vm.vari[0]" ng-if="vm.findFormLoaded.locationFindForm" pagescope="vm"></tiplocationfindform>
-<tipassetlimitaionfindform lang="vm.vari[0]" ng-if="vm.findFormLoaded.assetLimitationFindForm" pagescope="vm"></tipassetlimitaionfindform>
-<tipdepartmentfindform lang="vm.vari[0]" ng-if="vm.findFormLoaded.departmentFindForm" pagescope="vm"></tipdepartmentfindform>
-<tipinfodrilldownform lang='vm.vari[0]' pagescope='vm'></tipinfodrilldownform>
-<tipzoommemoform lang="vm.vari[0]" pagescope="vm"></tipzoommemoform>
-<tipdatasegmentfindform lang='vm.vari[0]' ng-if="vm.findFormLoaded.dataSegmentFindForm" pagescope='vm'></tipdatasegmentfindform>
+<!-- <tip-criticality-code-find-form [lang]="vari[0]" *ngIf="criticalityCodeFindForm.componentLoaded" (onOkClicked)="criticalityCodeFindFormGridClickOK($event)"></tip-criticality-code-find-form> -->
+<tip-location-find-form [lang]="vari[0]" *ngIf="locationFindForm.componentLoaded" (onOkClicked)="locationFindFormGridClickOK($event)"></tip-location-find-form>
+<tip-asset-limitaion-find-form [lang]="vari[0]" *ngIf="assetLimitationFindForm.componentLoaded" (onOkClicked)="assetLimitaionFindFormGridClickOK($event)"></tip-asset-limitaion-find-form>
+<tip-department-find-form [lang]="vari[0]" *ngIf="departmentFindForm.componentLoaded" (onOkClicked)="departmentFindFormGridClickOK($event)"></tip-department-find-form>
+<tip-zoom-memo-form [lang]="vari[0]" ></tip-zoom-memo-form>
+<tip-data-segment-find-form [lang]='vari[0]' *ngIf="dataSegmentFindForm.componentLoaded" (onOkClicked)="departmentFindFormGridClickOK($event)"></tip-data-segment-find-form>

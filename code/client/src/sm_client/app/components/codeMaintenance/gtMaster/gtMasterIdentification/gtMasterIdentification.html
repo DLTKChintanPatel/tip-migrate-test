@@ -17,7 +17,7 @@
         </tip-admin-ui-drawer>
         <div>
             <tip-ui-sortable
-                connectWith="#FMEIdentificationParentId .tipitem"
+                connectWith="#GTMasterIdentificationParentId .tipitem"
                 className="tipitem margin-betn-divs"
                 [(list)]="criticalView"
                 [options]="sortableOptionsCriticalView"
@@ -29,24 +29,25 @@
                 </div>
                 <div style="clear: both;"></div>
             </tip-ui-sortable>
-
-            <tip-ui-sortable
-                connectWith="#FMEIdentificationParentId .tipitem"
-                className="scheduler-border tipitem"
-                [(list)]="poDetailView"
-                [options]="sortableOptionsPoDetailView"
-                *ngIf="(poDetailView && poDetailView.length > 0)">
+            
+            <fieldset class="scheduler-border tipitem">
                 <legend class="scheduler-border" attr.title="{{vari[0].PURCHASE_ORDER_DETAILS}}">{{vari[0].PURCHASE_ORDER_DETAILS}}</legend>
-                <div *ngFor="let element of poDetailView"
-                    class="tip-ui-sortable-item"
-                    [ngClass]="{'form-group col-xs-12 col-sm-6 col-md-4': element.isVisible && element.width == null, 'form-group {{element.width}}': element.width != null && element.isVisible}">
-                    <tip-qa-ui [lang]="vari[0]" [element]="element"></tip-qa-ui>
-                </div>
-                <div style="clear: both;"></div>
-            </tip-ui-sortable>
+                <tip-ui-sortable
+                    connectWith="#GTMasterIdentificationParentId .tipitem"
+                    [(list)]="poDetailView"
+                    [options]="sortableOptionsPoDetailView"
+                    *ngIf="(poDetailView && poDetailView.length > 0)">
+                    <div *ngFor="let element of poDetailView"
+                        class="tip-ui-sortable-item"
+                        [ngClass]="{'form-group col-xs-12 col-sm-6 col-md-4': element.isVisible && element.width == null, 'form-group {{element.width}}': element.width != null && element.isVisible}">
+                        <tip-qa-ui [lang]="vari[0]" [element]="element"></tip-qa-ui>
+                    </div>
+                    <div style="clear: both;"></div>
+                </tip-ui-sortable>
+            </fieldset>
 
             <tip-ui-sortable
-                connectWith="#FMEIdentificationParentId .tipitem"
+                connectWith="#GTMasterIdentificationParentId .tipitem"
                 className="scheduler-border tipitem"
                 [(list)]="contractView"
                 [options]="sortableOptionsContractView"
@@ -61,7 +62,7 @@
             </tip-ui-sortable>
 
             <tip-ui-sortable
-                connectWith="#FMEIdentificationParentId .tipitem"
+                connectWith="#GTMasterIdentificationParentId .tipitem"
                 className="scheduler-border tipitem"
                 [(list)]="inventoryView"
                 [options]="sortableOptionsInventoryView"
@@ -76,7 +77,7 @@
             </tip-ui-sortable>
 
             <tip-ui-sortable
-                connectWith="#FMEIdentificationParentId .tipitem"
+                connectWith="#GTMasterIdentificationParentId .tipitem"
                 className="tipitem margin-betn-divs"
                 [(list)]="commentsView"
                 [options]="sortableOptionsCommentsView">
@@ -89,7 +90,7 @@
             </tip-ui-sortable>
 
             <tip-ui-sortable
-                connectWith="#FMEIdentificationParentId .tipitem"
+                connectWith="#GTMasterIdentificationParentId .tipitem"
                 className="scheduler-border tipitem"
                 [(list)]="revisionHistoryView"
                 [options]="sortableOptionsRevisionHistoryView"
