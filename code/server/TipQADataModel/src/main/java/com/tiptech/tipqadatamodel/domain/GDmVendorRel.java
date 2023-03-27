@@ -28,6 +28,8 @@ public class GDmVendorRel  extends DomainBase {
      private Date dateModified;
      private String dmsnBusinessUnit;
 
+     private String notification;
+
     public GDmVendorRel() {
     }
 
@@ -107,9 +109,13 @@ public class GDmVendorRel  extends DomainBase {
         this.dmsnBusinessUnit = dmsnBusinessUnit;
     }
 
+    public String getNotification() {
+        return notification;
+    }
 
-
-
+    public void setNotification(String notification) {
+        this.notification = notification;
+    }
 }
 
 

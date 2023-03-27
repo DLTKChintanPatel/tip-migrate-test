@@ -29,6 +29,9 @@ public class GDmVendorRelHist extends DomainBase {
     private Date dateModified;
     private String dmsnBusinessUnit;
 
+    private String notification;
+
+
     public GDmVendorRelHist() {
     }
 
@@ -118,6 +121,14 @@ public class GDmVendorRelHist extends DomainBase {
 
     public void setDmsnBusinessUnit(String dmsnBusinessUnit) {
         this.dmsnBusinessUnit = dmsnBusinessUnit;
+    }
+
+    public String getNotification() {
+        return notification;
+    }
+
+    public void setNotification(String notification) {
+        this.notification = notification;
     }
 }
 

@@ -57,6 +57,9 @@
         <comment>Active status of the record: 'A' means active, 'I' means inactive</comment>
       </column>
     </property>
+    <property name="notification" type="string">
+      <column length="1" name="NOTIFICATION" not-null="true"/>
+    </property>
   </class>
 
   <database-object>
