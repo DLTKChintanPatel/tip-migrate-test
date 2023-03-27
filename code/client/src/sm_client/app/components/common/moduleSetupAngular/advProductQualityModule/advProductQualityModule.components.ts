@@ -8,12 +8,38 @@ import { ApqPwadmin } from "src/sm_client/app/common/dataservice/domain/apqPwadm
 import { hideModal, showModal } from "src/sm_client/app/utils/htmlComponentUtils";
 import { AdvProductQualityModuleService } from "./advProductQualityModule.service";
 
-export type apqPwadminBooleanKeyAllowSubscribeOwnLogin = 'allowSubscribeOwnLogin';
-export type apqPwadminBooleanKeyallowSubscribeAllLogin = 'allowSubscribeAllLogin';
+export type apqPwadminBooleanKeys = 'allowSubscribeOwnLogin' |
+    'allowSubscribeAllLogin' |
+    "modSpecificMotd" |
+    "allowDocumentCreation" |
+    "alwApprGroupAdd" |
+    "apprOverride" |
+    "alwReassign" |
+    "alwRvrsRvsOther" |
+    "alwRvrsRvsCls" |
+    "allowProcNew" |
+    "allowProcWp" |
+    "allowProcWcl" |
+    "allowSubscribeOwnLogin" |
+    "allowSubscribeAllLogin" |
+    "allowReassignEmailCc" |
+    "allowPerformTaskApproval";
 
-export interface apqPwadminExtended extends Omit<ApqPwadmin, apqPwadminBooleanKeyAllowSubscribeOwnLogin | apqPwadminBooleanKeyallowSubscribeAllLogin>{
+export interface apqPwadminExtended extends Omit<ApqPwadmin, apqPwadminBooleanKeys> {
     allowSubscribeOwnLogin?: boolean | string;
     allowSubscribeAllLogin?: boolean | string;
+    modSpecificMotd?: boolean | string;
+    allowDocumentCreation?: boolean | string;
+    alwApprGroupAdd?: boolean | string;
+    apprOverride?: boolean | string;
+    alwReassign?: boolean | string;
+    alwRvrsRvsOther?: boolean | string;
+    alwRvrsRvsCls?: boolean | string;
+    allowProcNew?: boolean | string;
+    allowProcWp?: boolean | string;
+    allowProcWcl?: boolean | string;
+    allowReassignEmailCc?: boolean | string;
+    allowPerformTaskApproval?: boolean | string;
 }
 
 @Component({
@@ -34,7 +60,7 @@ export class AdvProductQualityModuleComponent {
     dataToConvert: string[];
     advProductQuality: apqPwadminExtended;
 
-    constructor(advProductQualityModuleService: AdvProductQualityModuleService, 
+    constructor(advProductQualityModuleService: AdvProductQualityModuleService,
         angularDataService: AngularDataService
     ) {
         this.name = 'advProductQualityModule';
@@ -102,12 +128,22 @@ export class AdvProductQualityModuleComponent {
     */
 
     processDataFromResponse(data) {
-        this.dataToConvert.forEach(x => data.apqPwadmin[x] = data.apqPwadmin[x] == "T");
+        //this.dataToConvert.forEach(x => data.apqPwadmin[x] = data.apqPwadmin[x] == "T");
+        
+        for(var element of this.dataToConvert){
+            if(data.apqPwadmin[element] == "T") {
+                data.apqPwadmin[element] = true;
+            }else{
+                data.apqPwadmin[element] = false;
+            }
+        }
         return data;
     }
 
     processRequestForSave(advProductQuality) {
-        this.dataToConvert.forEach(x => advProductQuality[x] = advProductQuality[x] ? "T" : "F");
+        //this.dataToConvert.forEach(x => advProductQuality[x] = advProductQuality[x] ? "T" : "F");
+        
+
         if (!advProductQuality.securityGroup) {
             // todo: check this.domain 
             // advProductQuality.securityGroup = this.domain.currentSelectedSecurityGroupRecord.securityGroup;
@@ -127,7 +163,7 @@ export class AdvProductQualityModuleComponent {
             //"moduleType": this.parentScope.domain.currentSelectedModule
             "moduleType": "APQ"
         };
-        
+
         /*
         this.dataService.getModuleSetupData(params).then(result => {
             let data = result.data;
@@ -139,11 +175,11 @@ export class AdvProductQualityModuleComponent {
         });
         */
 
-        this.advProductQualityModuleService.getModuleSetupData(params).subscribe(data =>{
-            if(data){
-                //data = this.processDataFromResponse(data);
+        this.advProductQualityModuleService.getModuleSetupData(params).subscribe(data => {
+            if (data) {
+                data = this.processDataFromResponse(data);
                 //this.advProductQuality = data["apqPwadmin"];
-                this.advProductQuality =  data.apqPwadmin;
+                this.advProductQuality = data.apqPwadmin;
                 showModal('#advProductQualityModule');
             }
         });
@@ -164,11 +200,11 @@ export class AdvProductQualityModuleComponent {
         */
 
         this.advProductQualityModuleService.saveOrUpdateAdvProductQualityModule(params)
-        .subscribe(data=>{
-            if(data){
-                hideModal("#accessControlModule");               
-            }
-        });
+            .subscribe(data => {
+                if (data) {
+                    hideModal("#accessControlModule");
+                }
+            });
     }
 
     allowSubscribeAllLoginUpdated() {
