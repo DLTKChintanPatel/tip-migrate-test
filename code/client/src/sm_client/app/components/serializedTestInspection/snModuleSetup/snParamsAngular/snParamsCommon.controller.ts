@@ -65,10 +65,6 @@ export class SnParamsCommonController extends BaseComponentController {
         return this.messageDialogBoxService.show(this.getVariMessage(msg), this.enums.MESSAGE_DIALOG_BOX.OK);
     }
 
-    formatDateForUi(record: ExtendedSnSetupDTO): void {
-        record.revisionDateObject = record.revisionDate ? frmtDateToDate( record.revisionDate ) : null;
-    }
-
     isLanguageEdited(): boolean {
         return this.domain.localizationService && this.domain.localizationService.edited;
     }

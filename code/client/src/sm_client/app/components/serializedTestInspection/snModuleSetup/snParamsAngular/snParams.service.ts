@@ -14,12 +14,4 @@ export class SnParamsService {
 	updateSnSetup(params: UpdateSnSetupRequestDTO) {
 		return this.angularDataService.updateSnSetup(params).pipe(map(result => result.body));
 	}
-
-	// getToolFamilyList(params: GtToolFamilyRequestDTO) {
-    // 	return this.angularDataService.getToolFamilyList(params).pipe(map(result => result.body));
-  	// }
-
-    // saveOrUpdateSnParams(params: SnParamsRequestDTO) {
-    // 	return this.angularDataService.saveOrUpdateSnParams(params).pipe(map(result => result.body));
-  	// }
 }

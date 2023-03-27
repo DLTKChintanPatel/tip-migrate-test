@@ -7,17 +7,12 @@ import { SnSetupDTO } from "src/sm_client/app/common/dataservice/dto/snSetupDTO.
 import { TipAttachmentBarComponent } from "../../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
 
 export type SnParamsDomainEventTypes = 
-    'SELECTED_ROW_CHANGED' |
-    'CANCEL_DATA' |
-    'RECORD_CHANGED' |
     'UI_CONFIG_LANGUAGE_CHANGED' |
-    'SAVE_CONFIGURATION' |
     'RECORD_EDITABLE' |
     'RECORD_CHANGED_OR_SAVED_OR_CANCELED';
 
 export interface ExtendedSnSetupDTO extends SnSetupDTO {
     isActive?: string;
-    revisionDateObject?: Date;
 }
 
 @Injectable({
