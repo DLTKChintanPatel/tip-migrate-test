@@ -149,7 +149,8 @@
                                     <label style="float:right" >{{ vari[0].VALIDATE_OBTAIN_THE_COMPONEN_PART_NUMBER_AND_OR_REFERENCE_DESIGNATOR_USING_BOM}}</label>
                                 </div>
                                 <div class="col-md-2 col-sm-6 col-xs-6 ">
-                                    <input type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F"  (ngModelChange)="dataChanged() ; domain.selectedListRow.useRefdesigCompFromBom == 'T' ? domain.selectedListRow.forceCompDetailsByDefect = 'F' : domain.selectedListRow.forceCompDetailsByDefect = 'T'" [disabled]="!domain.setScreenAccess()" [(ngModel)]="domain.selectedListRow.useRefdesigCompFromBom" (focus)="helpModalListener(vari[0].VALIDATE_OBTAIN_THE_COMPONEN_PART_NUMBER_AND_OR_REFERENCE_DESIGNATOR_USING_BOM, 'Validate_Obtain_CompPN', 'f446639b3f20cb58f4d48a1eb44fce9a05ce49df90b921ce949ef95521b6641d:16')"/>
+                                    <input type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F" [(ngModel)]="domain.selectedListRow.useRefdesigCompFromBom" (ngModelChange)="toggleWithNext()" [disabled]="!domain.setScreenAccess()" 
+                                    (focus)="helpModalListener(vari[0].VALIDATE_OBTAIN_THE_COMPONEN_PART_NUMBER_AND_OR_REFERENCE_DESIGNATOR_USING_BOM, 'Validate_Obtain_CompPN', 'f446639b3f20cb58f4d48a1eb44fce9a05ce49df90b921ce949ef95521b6641d:16')"/>
                                 </div>
                             </div>
                             <div class="row margin-btn-rows">
@@ -157,7 +158,8 @@
                                     <label style="float:right">{{ vari[0].FORCE_COMPONENT_DETAILS_BY_DEFECT_CODE}}</label>
                                 </div>
                                 <div class="col-md-2 col-sm-6 col-xs-6 ">
-                                    <input type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F"  (ngModelChange)="dataChanged();domain.selectedListRow.forceCompDetailsByDefect == 'T' ? domain.selectedListRow.useRefdesigCompFromBom = 'F' : domain.selectedListRow.useRefdesigCompFromBom = 'T' " [disabled]="!domain.setScreenAccess()" [(ngModel)]="domain.selectedListRow.forceCompDetailsByDefect"  (focus)="helpModalListener(vari[0].FORCE_COMPONENT_DETAILS_BY_DEFECT_CODE, 'Force_Component_Details_By_Defect_Code', 'f446639b3f20cb58f4d48a1eb44fce9a05ce49df90b921ce949ef95521b6641d:17')"/>
+                                    <input type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F" [(ngModel)]="domain.selectedListRow.forceCompDetailsByDefect" (ngModelChange)="toggleWithPrevious()" [disabled]="!domain.setScreenAccess()" 
+                                    (focus)="helpModalListener(vari[0].FORCE_COMPONENT_DETAILS_BY_DEFECT_CODE, 'Force_Component_Details_By_Defect_Code', 'f446639b3f20cb58f4d48a1eb44fce9a05ce49df90b921ce949ef95521b6641d:17')"/>
                                 </div>
                             </div>
                         </fieldset>

@@ -54,9 +54,9 @@ export class SnParamsDeviceAppr extends SnParamsCommonController implements OnIn
         });
     }
 
-    skillLevelFindFormGridClickOK(selectedRow: SkillLevelFindFormEvent) {
-        if (selectedRow && selectedRow[0].skillLevel) {
-            this.domain.selectedListRow.deviceApprSkillLevel = selectedRow[0].skillLevel;
+    skillLevelFindFormGridClickOK(selectedRows: SkillLevelFindFormEvent) {
+        if (selectedRows && selectedRows.length > 0 && selectedRows[0].skillLevel) {
+            this.domain.selectedListRow.deviceApprSkillLevel = selectedRows[0].skillLevel;
             this.dataChanged();
         }
     }

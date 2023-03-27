@@ -54,7 +54,6 @@ export class SnParamsHistList extends SnParamsCommonController implements OnInit
         this.subscribeToEventQueueService(this.domain, 'NAV_TO_VALIDATION', ( ) => {
             this.navigateToValidationPage();
         });
-        this.loadListData();
 	}
 
 	ngOnDestroy(): void {
@@ -75,6 +74,7 @@ export class SnParamsHistList extends SnParamsCommonController implements OnInit
         this.snParamsListGenericName = GRID_CONTAINERS_GENERIC_NAMES.SN_PARAMS_LIST_GRID_GENERIC_NAME;
 		this.snParamsListGridConfig = this.getListGridConfig();
 		this.gridDataSource.refreshMapSource();
+        this.loadListData();
 	}
 
     loadListData() {
@@ -89,6 +89,14 @@ export class SnParamsHistList extends SnParamsCommonController implements OnInit
                     this.tipSharedService.messageDialogBoxAngularService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
                     this.domain.snParamsGridData = data.snSetupList ?? [];
+                    this.domain.currentGridResults = lodash.cloneDeep(this.domain.snParamsGridData);
+                    if (this.domain.snParamsGridData.length > 0) {
+                        this.domain.currentSnParamsRecordIndex = 0;
+                        this.domain.selectedListRow = this.domain.snParamsGridData[this.domain.currentSnParamsRecordIndex];
+                        this.domain.originalRecord = lodash.cloneDeep(this.domain.selectedListRow);
+                        this.changeSelectedRow();
+                    }
+                    this.gridDataSource.refreshMapSource();
                 }
             });
         }
@@ -135,7 +143,7 @@ export class SnParamsHistList extends SnParamsCommonController implements OnInit
     changeSelectedRow(): void {		
 		let dataGrid = this.dataGrid.getGridInstance();
         dataGrid.selectRows([this.domain.selectedListRow], false);
-        GridHelper.scrollToSelectedListRowAndPage(dataGrid,  this.domain.currentSnParamsRecordIndex, this.domain.selectedListRow);
+        this.scrollToSelectedListRow(dataGrid, this.domain.currentSnParamsRecordIndex);
 		this.isSnParamsModuleViewOnly();
         this.resetFlags();
     }

@@ -7,6 +7,8 @@ import lodash from "lodash";
 import { SnParamsCommonController } from "./snParamsCommon.controller";
 import { TipAttachmentBarComponent } from "../../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
 import { UpdateSnSetupRequestDTO } from "src/sm_client/app/common/dataservice/dto/updateSnSetupRequestDTO.model";
+import { LocalizationServiceType } from "src/sm_client/app/common/localizationServiceAngular/localizationService.type";
+import { LocalizationService } from "src/sm_client/app/common/localizationServiceAngular/localizationService";
 
 @Component({
 	selector: 'sn-params',
@@ -34,10 +36,36 @@ export class SnParams extends SnParamsCommonController implements OnInit, OnDest
     
     activate() {
         super.activate();
-        // if (!this.uiRouter.globals.current.name.includes('app.snparams.snparamsuiconfig')) {
-        //     this.domain.localizationService = this.createLocalizationService();
-        //     this.domain.localizationService.initialize(true);
-        // }
+        if (!this.uiRouter.globals.current.name.includes('app.snparams.snparamsuiconfig')) {
+            this.domain.localizationService = this.createLocalizationService(this.dataService);
+            this.domain.localizationService.initialize(true);
+        }
+    }
+
+    createLocalizationService(dataService) {
+        let options: LocalizationServiceType = {
+            "labelEditEnabled":     this.isUiLabelEditEnabled(),
+            "exceptionOccurred":    (message) => this.showWarningMessage(message),
+            "selectingNewLanguage": () => {
+                return this.isSelectingNewLanguageAllowed();
+            },
+            "onNewLangSelected": () => {
+                this.domain.dispatchEvent('UI_CONFIG_LANGUAGE_CHANGED');
+            }
+        }
+        return new LocalizationService(this.tipSharedService, options);
+    }
+
+	isSelectingNewLanguageAllowed() {
+        if (!this.domain.saveDataDisable || this.isLanguageEdited()) {
+            this.showWarningMessage("SAVE_DATA_WARNING");
+            return false;
+        }
+        return true;
+    }
+
+	isUiLabelEditEnabled() {
+        return this.userData.isWebAdmin;
     }
 
     cancelEdit() {
@@ -143,6 +171,7 @@ export class SnParams extends SnParamsCommonController implements OnInit, OnDest
                         this.domain.dispatchEvent('RECORD_CHANGED_OR_SAVED_OR_CANCELED', true)
                         this.domain.originalRecord = lodash.cloneDeep(this.domain.selectedListRow);
                         this.domain.snParamsGridData.splice(0, 0, this.domain.selectedListRow);
+                        this.domain.currentGridResults = lodash.cloneDeep(this.domain.snParamsGridData);
                         this.tipSharedService.uiRouter.stateService.go( this.tipSharedService.stateInfoService.getCurrentState(), {},  { "reload": this.tipSharedService.stateInfoService.getCurrentState() } );
                     }
                 });

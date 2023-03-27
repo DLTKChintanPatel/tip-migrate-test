@@ -136,13 +136,6 @@ export class SnParamsComments extends SnParamsCommonController implements OnInit
                 if (this.domain.saveDataDisable == false && this.checkGoingIsTotallyNewState(transitionInfo)) {
                     this.showWarningMessage("SAVE_DATA_WARNING");
                     return false;
-                } else {
-                    let goingToState = transitionInfo.goingToState;
-                    let goingToStateParams = transitionInfo.goingToStateParams;
-                    TipAttachmentBarComponent.saveAttachmentBars(this.domain.allAttachmentBarSettings).then(() => {
-                        this.uiRouter.stateService.go(goingToState, goingToStateParams);
-                    });
-                    return false;
                 }
             }
             break;

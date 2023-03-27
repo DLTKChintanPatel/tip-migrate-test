@@ -32,6 +32,14 @@ export class SnParamsTestInspection extends SnParamsCommonController implements 
         super.onDestroy();
     }
 
+    toggleWithPrevious() {
+        this.domain.selectedListRow.forceCompDetailsByDefect == 'T' ? this.domain.selectedListRow.useRefdesigCompFromBom = 'F' : this.domain.selectedListRow.useRefdesigCompFromBom = 'T';
+    }
+
+    toggleWithNext() {
+        this.domain.selectedListRow.useRefdesigCompFromBom == 'T' ? this.domain.selectedListRow.forceCompDetailsByDefect = 'F' : this.domain.selectedListRow.forceCompDetailsByDefect = 'T';
+    }
+
     cleanup(eventType?: CleanUpEvents, transitionInfo?: StateTransitionInfo): boolean {
         $log.info( "cleanup eventType =" + eventType );
         switch ( eventType ) {
