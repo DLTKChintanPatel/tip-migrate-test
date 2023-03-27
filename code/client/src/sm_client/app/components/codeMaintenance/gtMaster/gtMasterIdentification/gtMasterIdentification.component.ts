@@ -2269,10 +2269,10 @@ export class GtMasterIdentificationComponent extends GtMasterCommonController im
         this.assignDescriptionListToGtMaster();
     }
 
-    getCurrentDate() {
-        let currentDate = new Date();
-        return currentDate;
-    }
+    // getCurrentDate() {       //  TODO: asif commented this out
+    //     let currentDate = new Date();
+    //     return currentDate;
+    // }
 
     /** Save UI layout configuration into the database */
     saveConfiguration() {

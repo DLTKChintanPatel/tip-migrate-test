@@ -49,7 +49,7 @@ export class GtMasterCommonController extends BaseComponentController  {
     gttypedomain: any;
     hasCustomElement: boolean;
     isCustomElementUpdated: boolean;
-    GTDrawerView: TipQaUiElement[];
+    GTDrawerView: TipQaUiElement[] = [];
 
 
     constructor(public name: string, 
@@ -1183,5 +1183,10 @@ export class GtMasterCommonController extends BaseComponentController  {
     resetEditFlags() {
         this.domain.newRecord = false;
         this.domain.recordEdited = false;
+    }
+
+    getCurrentDate() {   
+        let currentDate = dateToFrmtDate(new Date());
+        return currentDate;
     }
 }

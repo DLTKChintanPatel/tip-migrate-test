@@ -17,6 +17,8 @@ import { GtLocationResponseDTO } from "src/sm_client/app/common/dataservice/dto/
 import { TipAttachmentSettings } from "../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
 import { GtType } from "src/sm_client/app/common/dataservice/domain/gtType.model";
 import { GtTransRecordDTO } from "src/sm_client/app/common/dataservice/dto/gtTransRecordDTO.model";
+import { GtTstStationResponseDTO } from "src/sm_client/app/common/dataservice/dto/gtTstStationResponseDTO.model";
+import { GtStdUsedResponeDTO } from "src/sm_client/app/common/dataservice/dto/gtStdUsedResponeDTO.model";
 
 export type GtMasterDomainEventType = "SAVE_DATA" | "CANCEL_DATA" | "DELETE_DATA" | "RECORD_CHANGED" | "GT_MASTER_PRINT_LABELS" | "SET_WARNING_MESS";
 
@@ -128,7 +130,8 @@ export class GtMasterDomain extends EventQueueService<GtMasterDomainEventType, a
     userHasViewAccessGtType: boolean;
     gtDescriptionList: string[];
     addCol: {[key: string]: QueryBuilderField;};
-    assetClassificationList: GtToolClass[] | GtToolClassResponseDTO[];;
+    assetClassificationList: GtToolClass[] | GtToolClassResponseDTO[];
+    GtMasterStnRelationData: GtStdUsedResponeDTO[];
     assetStatusList: GtStatus[];
     fedSupplyCodeList: GtFedSupplyCodeResponseDTO[];
     fedSupplyClassificationList: GtFedSupplyClassResponseDTO[];
@@ -146,6 +149,7 @@ export class GtMasterDomain extends EventQueueService<GtMasterDomainEventType, a
     isGtMasterUpdating: boolean;
     gtCategoryList: GtCategoryResponseDTO[];
     infoDrillDown = new LazyLoadedChildHelper<TipInfoDrilldownComponent>();
+    testStationData: GtTstStationResponseDTO[];
 
     constructor() {
         super();   

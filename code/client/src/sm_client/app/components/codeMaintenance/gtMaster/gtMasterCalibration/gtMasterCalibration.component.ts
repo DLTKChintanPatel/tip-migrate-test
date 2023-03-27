@@ -1,94 +1,181 @@
-// LINT_TAG E053FE0F63C09A8FEC7D0647701C180D11B7469D27BAA60813460A40CD2D5F3
 'use strict';
 import $log from 'hlog';
-import GTMasterController from '../gtMaster.controller';
-import { openProcedureCodeFindForm } from '../../../common/procedureCodeFindForm/procedureCodeFindForm.controller';
-import { openAssetFamilyFindForm } from '../../../common/assetFamilyFindForm/assetFamilyFindForm.controller';
-import { openSupplierFindForm } from './../../../common/supplierFindForm/supplierFindForm.controller';
-import { showInfoDrilldown } from '../../../common/infoDrilldownForm/infoDrilldownForm.controller';
 import lodash from 'lodash';
+import { AfterViewInit, Component, OnDestroy, OnInit, QueryList, ViewChild, ViewChildren } from "@angular/core";
+import { GtMasterCommonController } from "../gtMasterCommon.controller";
+import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
+import { NotificationService } from "src/sm_client/app/common/notification/notification.svc";
+import { GtMasterService } from "../gtMaster.service";
+import { GtMasterDomain } from "../gtMaster.domain";
+import { GtMasterCalibrationService } from "./gtMasterCalibration.service";
+import { TipQaUiComponent } from '../../../tipBasicComponents/tip-qa-ui/tip-qa-ui.component';
+import { TipAdminUiDrawerComponent } from '../../../tipBasicComponents/tip-admin-ui-drawer/tip-admin-ui-drawer.component';
+import { frmtDateToDate } from 'src/sm_client/app/utils/dateUtils';
+import { SupplierNameRequestDTO } from 'src/sm_client/app/common/dataservice/dto/supplierNameRequestDTO.model';
+import { isNullOrEmpty } from 'src/sm_client/app/utils/objectUtils';
+import { CleanUpEvents, StateTransitionInfo } from '../../../baseComponent.controller';
+import { TipQaDropDownSelectOptions, TipQaUiElement } from '../../../tipBasicComponents/tip-qa-ui/tip-qa-ui.types';
+import { TipUiSortableOptions } from '../../../tipBasicComponents/tip-ui-sortable/tip-ui-sortable.component';
+import { LoadLayoutRequestDTO } from 'src/sm_client/app/common/dataservice/dto/loadLayoutRequestDTO.model';
+import { firstValueFrom } from 'src/sm_client/app/utils/observableUtils';
+import { uiLayoutUtils } from 'src/sm_client/app/utils/uiLayoutUtils';
+import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
+import { ProcedureCodeFindFormComponent, ProcedureCodeFindFormEvent } from '../../../common/findFormAngular/procedureCodeFindForm/procedureCodeFindForm.component';
+import { SupplierFindFormComponent, SupplierFindFormEvent } from '../../../common/findFormAngular/supplierFindForm/supplierFindForm.component';
+import { AssetFamilyFindFormComponent, AssetFamilyFindFormEvent } from '../../../common/findFormAngular/assetFamilyFindForm/assetFamilyFindForm.component';
 
-class GTMasterCalibrationController extends GTMasterController {
-    constructor(gtMasterCalibrationService, dataService, $state, gtmasterdomain, $stateParams, $q, $scope, $location, $timeout, $compile, gttypedomain, messageDialogBoxService, notificationService) {
-        super(gtMasterCalibrationService, dataService, $state, gtmasterdomain, $stateParams, $q, $scope, $location, $timeout, $compile, gttypedomain, messageDialogBoxService, notificationService);
-        this.scope = $scope;
-        this.location = $location;
-        this.timeout = $timeout;
-        this.$state = $state;
-        this.stateName = $state.current.name;
-        this.fromState = $stateParams.fromState;
-        this.gtMasterCalibrationService = gtMasterCalibrationService;
-        this.parentScope = $scope.$parent.$parent.vm;
-        this.domain = gtmasterdomain;
-        this.warningMessOkClickAction = null;
-        this.findFormLoaded = {};
+@Component({
+    selector: 'gt-master-calibration',
+    templateUrl: './gtMasterCalibration.html'
+})
+
+export class GtMasterCalibrationComponent extends GtMasterCommonController implements OnInit, OnDestroy, AfterViewInit {
+    goingToStateWithoutSaving: string;
+    criticalView: TipQaUiElement[] = [];
+    calibrateCateogory: TipQaDropDownSelectOptions[] = this.getCalibrateCateogoryObjectArray();
+    passFailList: TipQaDropDownSelectOptions[] = this.getPassFailListObjectArray();
+    freqTypeList: TipQaDropDownSelectOptions[]  = this.getFreqTypeListObjectArray();
+    siteCodeList: TipQaDropDownSelectOptions[] = [];
+    tabViewOnly: boolean;
+    sortableOptionsGTDrawer: TipUiSortableOptions;
+    sortableOptionsCriticalView: TipUiSortableOptions;
+    receiving: boolean;
+    isStatusViewOnly: boolean;
+    dataLoading: any;
+    
+    @ViewChildren(TipQaUiComponent) elementComponentList: QueryList<TipQaUiComponent>;
+    
+    procedureCodeFindForm = new LazyLoadedChildHelper<ProcedureCodeFindFormComponent>();
+    @ViewChild(ProcedureCodeFindFormComponent) set procedureCodeFindFormInit(e: ProcedureCodeFindFormComponent) {
+        this.procedureCodeFindForm.componentSetter(e);
+    }
+
+    supplierFindForm = new LazyLoadedChildHelper<SupplierFindFormComponent>();
+    @ViewChild(SupplierFindFormComponent) set supplierFindFormInit(e: SupplierFindFormComponent) {
+        this.supplierFindForm.componentSetter(e);
+    }
+
+    assetFamilyFindFormComponent = new LazyLoadedChildHelper<AssetFamilyFindFormComponent>();
+    @ViewChild(AssetFamilyFindFormComponent) set assetFamilyFindFormInit(element: AssetFamilyFindFormComponent)
+    {
+        this.assetFamilyFindFormComponent.componentSetter(element);
+    }
+
+    @ViewChild(TipAdminUiDrawerComponent) set adminUiDrawerInit(element: TipAdminUiDrawerComponent) {
+        if(element) {
+            element.handleAdminUIPaneOpenClose('GTMasterIdentificationParentId', false);
+        }
+    }   
+
+    constructor(private gtMasterCalibrationService: GtMasterCalibrationService, public gtMasterService: GtMasterService, 
+        public domain: GtMasterDomain, 
+        public notificationService: NotificationService,
+        public tipSharedService: TipSharedService) {
+        super("gtMasterCalibration", gtMasterService, domain, tipSharedService, notificationService);
+    }
+
+    ngOnInit(): void {
+        super.onInit();
+
         this.currentScreenName = 'gtMasterCalibration';
         this.tabViewOnly = !this.doesUserHaveEditAccessOnTab("GTtsCalibration232");
 
-        if (this.$state.current.name.includes('gttypeuiconfig')) {
+        if (this.tipSharedService.uiRouter.globals.current.name.includes('gttypeuiconfig')) {
             this.isFromGtMasterUIConfig = true;
-            this.gttypedomain = gttypedomain;
-            this.gtType = gttypedomain.gtType;
+            // this.gttypedomain = gttypedomain;        // TODO:
+            this.gtType = this.gttypedomain.gtType;
             this.setLanguageFromUiConfiguration();
         }
 
-        let self = this;
-
-        this.calibrateCateogory = [ 'I', 'E' ];
-        this.passFailList = [ 'P', 'F' ];
-        this.freqTypeList = [ 'Days', 'Weeks', 'Months', 'Uses' ];
-        $scope.$on( 'RECORD_CHANGED', function ( ) {
-            self.$state.go(self.stateName, {}, { "reload": self.stateName });
-        } );
-        $scope.$on( 'CANCEL_DATA_CHILD', function ( ) {
-            self.$state.go(self.stateName, {}, { "reload": self.stateName });
-        } );
-
-        $scope.$on( 'SAVE_DATA_GT_TYPE', function ( ) {
-            self.saveConfiguration();
-        } );
-
-        $scope.$on( 'SAVE_DATA', function ( ) {
-            self.saveData(self.domain.gtMaster);
-        } );
-
-        $scope.$on( 'CANCEL_DATA', function ( ) {
-            self.domain.gtMaster = angular.copy(self.domain.currentSelectedRecord);
-            self.formatFrequencyType();
-            self.domain.gtMaster.siteCodeList = [];
-            self.loadGtMasterIdentificationData();
-        });
-        $scope.$on( 'DELETE_DATA', function ( ) {
-            self.domain.gtMaster = angular.copy(self.domain.currentSelectedRecord);
-            self.formatFrequencyType();
-            self.domain.gtMaster.siteCodeList = [];
-            self.loadGtMasterIdentificationData();
-        } );
-        $scope.$on('LANGUAGE_READY', function () {
-            self.vari = self.dataService.returnLanguage();
+        this.subscribeToEventQueueService(this.domain, 'RECORD_CHANGED', () => {
+            this.tipSharedService.uiRouter.stateService.go(this.tipSharedService.stateInfoService.getCurrentState(), {}, {"reload": this.tipSharedService.stateInfoService.getCurrentState()});
         });
 
-        $scope.$on('UI_CONFIG_LANGUAGE_CHANGED', () => {
+        this.subscribeToEventQueueService(this.domain, 'CANCEL_DATA_CHILD', () => {
+            this.tipSharedService.uiRouter.stateService.go(this.tipSharedService.stateInfoService.getCurrentState(), {}, {"reload": this.tipSharedService.stateInfoService.getCurrentState()});
+        });
+
+        this.subscribeToEventQueueService(this.domain, 'SAVE_DATA_GT_TYPE', () => {
+            this.saveConfiguration();
+        });
+
+        this.subscribeToEventQueueService(this.domain, 'SAVE_DATA', () => {
+            this.saveData();
+        });
+
+        this.subscribeToEventQueueService(this.domain, 'CANCEL_DATA', () => {
+            this.domain.gtMaster = lodash.cloneDeep(this.domain.currentSelectedRecord);
+            this.formatFrequencyType();
+            this.domain.gtMaster.siteCodeList = [];
+            this.loadGtMasterIdentificationData();
+        });
+
+        this.subscribeToEventQueueService(this.domain, 'DELETE_DATA', () => {
+            this.domain.gtMaster = lodash.cloneDeep(this.domain.currentSelectedRecord);
+            this.formatFrequencyType();
+            this.domain.gtMaster.siteCodeList = [];
+            this.loadGtMasterIdentificationData();
+        });
+
+        this.subscribeToEventQueueService(this.domain, 'UI_CONFIG_LANGUAGE_CHANGED', () => {
             this.setLanguageFromUiConfiguration();
         });
-        // $scope.$on( '$stateChangeStart', function ( event ) {
-        //     if ( self.domain.recordEdited ) {
-        //         self.goingToStateWithoutSaving = self.getGoingToState();
-        //         $log.info("goingtostate=", self.getGoingToState());
-        //         if ((self.getGoingToState() == "app.gtmaster.gtmasteridentification") ||
-        //             (self.getGoingToState() == "app.gtmaster.gtmasterpropertyrecord")) {
-        //             //Allow user to navigate
-        //         } else {
-        //             event.preventDefault();
-        //             self.warningMessage = self.vari[0].SAVE_DATA_WARNING;
-        //             angular.element('#warningMessGTMasterIdentification').modal('show');
-        //         }
-        //     }
-        // } );
+    }
 
+    ngOnDestroy(): void {
+        super.onDestroy();
+    }
+
+    ngAfterViewInit(): void {
         this.activate();
-        var displayAdminPane = false;
-        this.handleAdminUIPaneOpenClose("GTMasterIdentificationParentId", displayAdminPane);
+    }
+
+
+    getCalibrateCateogoryObjectArray(): TipQaDropDownSelectOptions[] {
+        return [
+            {
+                id: 'I',
+                name: 'I'
+            },
+            {
+                id: 'E',
+                name: 'E'
+            }
+        ];
+    }
+
+    getPassFailListObjectArray(): TipQaDropDownSelectOptions[] {
+        return [
+            {
+                id: 'P',
+                name: 'P'
+            },
+            {
+                id: 'F',
+                name: 'F'
+            }
+        ];
+    }
+
+    getFreqTypeListObjectArray(): TipQaDropDownSelectOptions[] {
+        return [
+            {
+                id: 'Days',
+                name: 'Days'
+            },
+            {
+                id: 'Weeks',
+                name: 'Weeks'
+            },
+            {
+                id: 'Months',
+                name: 'Months'
+            },
+            {
+                id: 'Uses',
+                name: 'Uses'
+            }
+        ];
     }
 
     setLanguageFromUiConfiguration() {
@@ -98,21 +185,12 @@ class GTMasterCalibrationController extends GTMasterController {
         }
     }
 
-    warningMessOkClick() {
-        let action = this.warningMessOkClickAction;
-        this.warningMessOkClickAction = null;
-        if (action) {
-            action();
-        }
-    }
-
     activate() {
         super.activate();
         if (this.domain.currentSelectedRecord && this.domain.recordEdited == false) {
-            this.domain.gtMaster = angular.copy(this.domain.currentSelectedRecord);
+            this.domain.gtMaster = lodash.cloneDeep(this.domain.currentSelectedRecord);
             this.formatFrequencyType();
             this.domain.gtMaster.siteCodeList = [];
-            // this.updateSiteCode();
         } else if (this.domain.newRecord == true && (!this.domain.gtMaster || !this.domain.gtMaster.isInitilized)) {
             this.domain.gtMaster = {};
             this.domain.gtMaster.siteCodeList = [];
@@ -151,31 +229,30 @@ class GTMasterCalibrationController extends GTMasterController {
 
     /* initUISortingOptions sets the bootstrap ui-sortable options. these allow ui fields to be dragged and dropped. */
     initUISortingOptions() {
-        let self = this;
         this.sortableOptionsGTDrawer = {
-            "connectWith": '#GTMasterIdentificationParentId .tipitem',
-            'ui-floating': true,
-            "helper":      'clone',
+            // "connectWith": '#GTMasterIdentificationParentId .tipitem',
+            // 'ui-floating': true,
+            // "helper":      'clone',
             "stop":        () => {
-                self.updateGtType(self);
+                this.updateGtType();
             },
         };
         this.sortableOptionsCriticalView = {
-            "connectWith": '#GTMasterIdentificationParentId .tipitem',
-            'ui-floating': true,
-            "helper":      'clone',
+            // "connectWith": '#GTMasterIdentificationParentId .tipitem',
+            // 'ui-floating': true,
+            // "helper":      'clone',
             "stop":        () => {
-                self.updateGtType(self);
+                this.updateGtType();
             },
             "receive": () => {
                 this.receiving = true;
             },
             "update": () => {
                 if (this.receiving) {
-                    this.criticalView.map(function (i) {
+                    this.criticalView.map((i) => {
                         if (i.validationType == 'D') {
                             i.validationType = 'O';
-                            self.updateGtType(self);
+                            this.updateGtType();
                         }
                         return i.id;
                     });
@@ -204,23 +281,18 @@ class GTMasterCalibrationController extends GTMasterController {
         $log.info('updateViews');
         this.formatDate();
         this.populateCodes();
-        this.domain.gtMasterOrig = angular.copy(this.domain.gtMaster);
+        this.domain.gtMasterOrig = lodash.cloneDeep(this.domain.gtMaster);
         this.assignViewDataSources(this.criticalView, this.GTDrawerView);
-        setTimeout(() => {
-            this.scope.$apply();
-        });
     }
 
     cancelData() {
-        this.domain.gtMaster = angular.copy(this.domain.gtMasterOrig);
+        this.domain.gtMaster = lodash.cloneDeep(this.domain.gtMasterOrig);
         this.formatFrequencyType();
         this.domain.isGtMasterUpdating = false;
         this.domain.newRecord = false;
         this.domain.gtMaster.siteCodeList = [];
         this.updateSiteCode();
         this.updateViews();
-        // this.$state.go('app.nonconformance.chlist');
-        // super.navigateToPage('chlist');
     }
 
     /**Set screen in view only mode */
@@ -230,7 +302,7 @@ class GTMasterCalibrationController extends GTMasterController {
         super.setScreenViewOnly(combinedArrayOfAllSection);
         if (this.domain.gtMaster.message) {
             this.warningMessage = this.domain.gtMaster.message;
-            angular.element('#warningMessGTMasterIdentification').modal('show');
+            this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
         }
     }
 
@@ -249,7 +321,7 @@ class GTMasterCalibrationController extends GTMasterController {
 
     doFocus() {
         if (this.focusId) { //set focus for validation.
-            $('#' + this.focusId).focus();
+            $('#' + this.focusId).trigger('focus');
             this.focusId = "";
         }
     }
@@ -258,15 +330,15 @@ class GTMasterCalibrationController extends GTMasterController {
         $log.info("isElementValid --> " + element);
 
         if (element.isRequired &&
-            ((element.isCustomElement && this.isNullOrEmpty(this.customElementData[element.bindValue])) ||
-                (!element.isCustomElement && element.elementType !== 'number' && this.isNullOrEmpty(this.domain.gtMaster[element.id])) ||
+            ((element.isCustomElement && isNullOrEmpty(this.customElementData[element.bindValue])) ||
+                (!element.isCustomElement && element.elementType !== 'number' && isNullOrEmpty(this.domain.gtMaster[element.id])) ||
                 (
                     !element.isCustomElement && element.elementType == 'number' &&
                     (
                         ((element.minimum == null || element.minimum == undefined) && (this.domain.gtMaster[element.bindValue] == undefined || this.domain.gtMaster[element.bindValue] <= 0)) ||
                         (typeof element.minimum === 'number' && this.domain.gtMaster[element.bindValue] < element.minimum)
                     )))) {
-            this.lookUpUIElementById[element.id].drawRedBorder = true;
+            this.lookUpUIElementById.get(element.id).drawRedBorder = true;
             this.validData = false;
             if (this.focusId == "") {
                 if (element.elementType == 'number') {
@@ -278,27 +350,26 @@ class GTMasterCalibrationController extends GTMasterController {
                 this.focusId = element.id;
             }
         } else {
-            this.lookUpUIElementById[element.id].drawRedBorder = false;
+            this.lookUpUIElementById.get(element.id).drawRedBorder = false;
         }
     }
 
     validateRequiredFields() {
         this.validData = true;
         this.focusId = "";
-        let self = this;
 
-        self.criticalView.forEach(function (element) {
-            self.isElementValid(element);
+        this.criticalView.forEach((element) => {
+            this.isElementValid(element);
         });
 
         if (!this.validData) {
-            angular.element('#warningMessGTMasterIdentification').modal('show');
+            this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
             return false;
         }
 
         if (!this.domain.gtMaster.toolNum) {
             this.warningMessage = this.vari[0].TOOL_NUM_REQUIRED;
-            angular.element('#warningMessGTMasterIdentification').modal('show');
+            this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
             return false;
         }
 
@@ -306,13 +377,12 @@ class GTMasterCalibrationController extends GTMasterController {
     }
 
     /** Load Ui layout from database. If there is not configuration exist in database it will load default config. */
-    loadUILayout() {
-        let self = this;
+    loadUiLayout() {
         this.defaultUiFields();
         let loadCustomElementPromise = this.loadCustomElements();
         Promise.all([ loadCustomElementPromise ]).then(() => {
-            let gtType = this.$state.current.name.includes('gttypeuiconfig') ? this.gttypedomain.gtType : this.gtType;
-            let params = {
+            let gtType = this.tipSharedService.uiRouter.globals.current.name.includes('gttypeuiconfig') ? this.gttypedomain.gtType : this.gtType;
+            let params: LoadLayoutRequestDTO = {
                 "loginId":      this.userData.loginId,
                 "screenName":   this.currentScreenName,
                 //"typeCode": this.gtType.gtType,
@@ -320,18 +390,18 @@ class GTMasterCalibrationController extends GTMasterController {
                 "typeRev":      1,   //GT Master record is not tied to GT type hence use static value for saving UI layout
                 "businessUnit": gtType.businessUnit
             };
-            super.loadUILayout(params, true).then(result => {
-                if (result && angular.isString(result.layoutObject)) {
-                    let uiLayoutObj = angular.fromJson(result.layoutObject);
+            super.loadUILayout(params).then(result => {
+                if (result && lodash.isString(result.layoutObject)) {
+                    let uiLayoutObj = JSON.parse(result.layoutObject);
                     if (uiLayoutObj) {
                         $log.info("Loading custom layout from server");
-                        let allSavedElements = super.createAndLoadLookUpMap([ uiLayoutObj.criticalView, uiLayoutObj.adminDrawerView ]);
-                        let allDefaultElements = super.createAndLoadLookUpMap([ this.criticalView, this.GTDrawerView ]);
+                        let allSavedElements = uiLayoutUtils.createAndLoadLookUpMap([ uiLayoutObj.criticalView, uiLayoutObj.adminDrawerView ]);
+                        let allDefaultElements = uiLayoutUtils.createAndLoadLookUpMap([ this.criticalView, this.GTDrawerView ]);
                         if (uiLayoutObj.criticalView) {
-                            this.criticalView = this.mergeUiLayout(uiLayoutObj.criticalView, this.criticalView, allSavedElements, allDefaultElements);
+                            this.criticalView = uiLayoutUtils.mergeUiLayout(uiLayoutObj.criticalView, this.criticalView, allSavedElements, allDefaultElements);
                         }
                         if (uiLayoutObj.adminDrawerView) {
-                            this.GTDrawerView = this.mergeUiLayout(uiLayoutObj.adminDrawerView, this.GTDrawerView, allSavedElements, allDefaultElements);
+                            this.GTDrawerView = uiLayoutUtils.mergeUiLayout(uiLayoutObj.adminDrawerView, this.GTDrawerView, allSavedElements, allDefaultElements);
                         }
                     }
                 } else {
@@ -342,7 +412,7 @@ class GTMasterCalibrationController extends GTMasterController {
                 }
                 this.assignViewDataSources(this.criticalView, this.GTDrawerView);
                 let combinedArrayOfAllSection = [ this.criticalView, this.GTDrawerView ];
-                this.lookUpUIElementById = super.createAndLoadLookUpMap(combinedArrayOfAllSection);
+                this.lookUpUIElementById = uiLayoutUtils.createAndLoadLookUpMap(combinedArrayOfAllSection);
                 this.setAccess();
                 if (this.domain.gtMaster && this.domain.gtMaster.toolNum) {
                     if (!this.getIsStatusViewOnly()) {
@@ -351,12 +421,12 @@ class GTMasterCalibrationController extends GTMasterController {
                             if (!this.objectIsEmpty(data)) {
                                 if (data.message) {
                                     this.warningMessage = this.getVariMessage(data.message);
-                                    angular.element('#warningMessGTMasterIdentification').modal('show');
+                                    this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                                 } else if (data.isLocked && this.domain.lockedByOther) {
-                                    this.setScreenViewOnly(false);
+                                    this.setScreenViewOnly();
                                     if (data.lockedBy != this.userData.loginId) {
                                         this.warningMessage = this.generateRecordLockInfoMessage(data);
-                                        angular.element('#warningMessGTMasterIdentification').modal('show');
+                                        this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                                     }
                                 } else {
                                     if (this.notificationService) {
@@ -371,13 +441,14 @@ class GTMasterCalibrationController extends GTMasterController {
                 if (this.isFromGtMasterUIConfig) {
                     this.uiConfigSetup(); //Only for GtType maintenance
                     if (!this.isWebAdminAndFromUiConfig() || !this.gttypedomain || this.gttypedomain.screenIsViewOnly) {
-                        this.disableValidationIcons(this.criticalView);
-                        this.disableValidationIcons(this.GTDrawerView);
+                        uiLayoutUtils.disableValidationIcons(this.criticalView);
+                        uiLayoutUtils.disableValidationIcons(this.GTDrawerView);
                     }
                 }
                 this.loadCustomElementsData();
                 this.updateViews();
                 this.domain.allAttachmentBarSettings = this.getAllAttachmentBarSettings();
+                // this.domain.allAttachmentBarComponents = uiLayoutUtils.getAllAttachmentBarComponents(this.elementComponentList);     // TODO: 
             });
         });
     }
@@ -402,16 +473,16 @@ class GTMasterCalibrationController extends GTMasterController {
     /** Set element state based on CH type */
     setElementState(element, readOnlyValue, validateValue, forceRequired) {
         if (readOnlyValue == 'T' || this.getIsStatusViewOnly()) {
-            this.lookUpUIElementById[element].isReadOnly = true;
+            this.lookUpUIElementById.get(element).isReadOnly = true;
         } else {
-            this.lookUpUIElementById[element].isReadOnly = this.tabViewOnly;
+            this.lookUpUIElementById.get(element).isReadOnly = this.tabViewOnly;
         }
-        this.lookUpUIElementById[element].validationType = validateValue;
-        this.lookUpUIElementById[element].isLocked = readOnlyValue == 'T' ? true : false;
-        this.lookUpUIElementById[element].forceRequired = forceRequired == 'T' ? true : false;
-        this.lookUpUIElementById[element].isRequired = (readOnlyValue != 'T') && (validateValue == 'V' || (validateValue != 'D' && forceRequired == 'T')) ? true : false;
-        this.lookUpUIElementById[element].isVisible = validateValue == 'D' ? false : true;
-        this.lookUpUIElementById[element].isViewOnlyUser = this.domain.userHasViewAccess;
+        this.lookUpUIElementById.get(element).validationType = validateValue;
+        this.lookUpUIElementById.get(element).isLocked = readOnlyValue == 'T' ? true : false;
+        this.lookUpUIElementById.get(element).forceRequired = forceRequired == 'T' ? true : false;
+        this.lookUpUIElementById.get(element).isRequired = (readOnlyValue != 'T') && (validateValue == 'V' || (validateValue != 'D' && forceRequired == 'T')) ? true : false;
+        this.lookUpUIElementById.get(element).isVisible = validateValue == 'D' ? false : true;
+        this.lookUpUIElementById.get(element).isViewOnlyUser = this.domain.userHasViewAccess;
 
         //If field is disabled then move that field to side drawer instead of hiding it completely
         if (validateValue == 'D') {
@@ -421,19 +492,19 @@ class GTMasterCalibrationController extends GTMasterController {
                 if (hiddenElement.id === element) {
                     //Field is already in side drawer, then don't do anything
                     alreadyHidden = true;
-                    this.lookUpUIElementById[element].isVisible = true;
+                    this.lookUpUIElementById.get(element).isVisible = true;
                 }
             }
             if (!alreadyHidden) {
                 //Field is on screen, then move field to side drawer
-                let elmentToMove = angular.copy(this.lookUpUIElementById[element]);
-                delete this.lookUpUIElementById[element];
+                let elmentToMove = lodash.cloneDeep(this.lookUpUIElementById.get(element));
+                this.lookUpUIElementById.delete(element);
                 elmentToMove.isVisible = true;
-                this.criticalView = this.criticalView.filter(function (el) {
+                this.criticalView = this.criticalView.filter((el) => {
                     return el.id != element;
                 });
                 this.GTDrawerView.push(elmentToMove);
-                this.lookUpUIElementById[elmentToMove.id] = elmentToMove;
+                this.lookUpUIElementById.set(elmentToMove.id, elmentToMove);
             }
         }
     }
@@ -453,45 +524,40 @@ class GTMasterCalibrationController extends GTMasterController {
     }
 
     /**When user click on validation icons for GtType setup, it doesn't update the actual value in GtType object. So we have to manualy update the GtType in domain object */
-    updateGtType(scope) {
-        let self = scope;
-        if (self.gttypedomain && self.gttypedomain.screenIsViewOnly == false) {
-            self.updateCustomElementValidations(self);
-            self.gttypedomain.gtType.toolFamilyValidate = self.lookUpUIElementById.toolFamily.validationType;
-            self.gttypedomain.gtType.procedureValidate = self.lookUpUIElementById.commRefNum.validationType;
-            self.gttypedomain.setRecordEdited();
+    updateGtType() {
+        if (this.gttypedomain && this.gttypedomain.screenIsViewOnly == false) {
+            this.updateCustomElementValidations();
+            this.gttypedomain.gtType.toolFamilyValidate = this.lookUpUIElementById.get('toolFamily').validationType;   
+            this.gttypedomain.gtType.procedureValidate = this.lookUpUIElementById.get('commRefNum').validationType;    
+            this.gttypedomain.setRecordEdited();
         }
     }
 
     /**Set typeCodeSetup to true for each element so that user can value validationType icons such as lock, validate, lookup... */
     activateTypeCodeSetup() {
         let combinedArrayOfAllSection = [ this.criticalView, this.GTDrawerView ];
-        super.activateTypeCodeSetup(combinedArrayOfAllSection);
+        uiLayoutUtils.activateTypeCodeSetup(combinedArrayOfAllSection);
     }
 
     /**Assign typeCodeChange event so the when user click on validation icons, we can update the gtType in domain. Somehow two way binding doesn't work*/
     assignTypeCodeChangeEvent() {
         let combinedArrayOfAllSection = [ this.criticalView, this.GTDrawerView ];
-        super.assignTypeCodeChangeEvent(combinedArrayOfAllSection, this.updateGtType);
+        uiLayoutUtils.assignTypeCodeChangeEvent(combinedArrayOfAllSection, this.updateGtType);
     }
 
-    assignViewDataSources(criticalView, GTDrawerView) {
-        this.assignUILayoutDataSources(criticalView);
-        this.assignUILayoutDataSources(GTDrawerView);
+    assignViewDataSources(criticalView: TipQaUiElement[], GTDrawerView: TipQaUiElement[]) {
+        uiLayoutUtils.setEmptyDataSourceIfNullAndDefaultValues(criticalView);
+        uiLayoutUtils.setEmptyDataSourceIfNullAndDefaultValues(GTDrawerView);
     }
 
     dataModified() {
-        if (this.domain.gtMaster && this.domain.gtMaster.toolNum && !this.dataLoading && !this.getIsStatusViewOnly()) {
+        if (this.domain.gtMaster && this.domain.gtMaster.toolNum && !this.dataLoading && !this.getIsStatusViewOnly()) {     // TODO: this.dataLoading has no other usage
             this.domain.recordIsEdited();
             super.lockGtMaster(this.domain.gtMaster.toolNum);
         }
     }
 
     defaultUiFields() {
-        this.GTDrawerView = [
-
-        ];
-
         this.criticalView = [
             {
                 "id":                      "commRefNum",
@@ -500,16 +566,16 @@ class GTMasterCalibrationController extends GTMasterController {
                 "isVisible":               true,
                 "drawRedBorder":           false,
                 "isReadOnly":              false,
-                "dataSourceName":          "domain.gtMaster",
+                "dataSource":              this.domain.gtMaster,
                 "bindValue":               "commRefNum",
-                "ngChangeEventName":       "dataModified",
-                "ngClickEventName":        "openProcedureCodeFindForm",
+                "ngChangeEvent":           this.dataModified.bind(this),
+                "ngClickEvent":            this.openProcedureCodeFindForm.bind(this),
                 "isLockIconVisible":       false,
                 "isRequiredIconVisible":   false,
                 "isLookupIconVisible":     true,
                 "isNullIconVisible":       true,
                 "isValidationIconVisible": true,
-                "maxlength":               "81",
+                "maxlength":               81,
                 "helpdoc_key":             "PROCEDURE_CODE"
             },
             {
@@ -519,10 +585,10 @@ class GTMasterCalibrationController extends GTMasterController {
                 "isVisible":               true,
                 "drawRedBorder":           false,
                 "isReadOnly":              false,
-                "dataSourceName":          "domain.gtMaster",
+                "dataSource":              this.domain.gtMaster,
                 "dropdownselection":       this.calibrateCateogory,
                 "bindValue":               "calIntOrExt",
-                "ngChangeEventName":       "dataModified",
+                "ngChangeEvent":           this.dataModified.bind(this),
                 "isLockIconVisible":       false,
                 "isRequiredIconVisible":   false,
                 "isLookupIconVisible":     false,
@@ -537,9 +603,9 @@ class GTMasterCalibrationController extends GTMasterController {
                 "isVisible":               true,
                 "drawRedBorder":           false,
                 "isReadOnly":              false,
-                "dataSourceName":          "domain.gtMaster",
+                "dataSource":              this.domain.gtMaster,
                 "bindValue":               "frequency",
-                "ngChangeEventName":       "dataModified",
+                "ngChangeEvent":           this.dataModified.bind(this),
                 "isLockIconVisible":       false,
                 "isRequiredIconVisible":   false,
                 "isLookupIconVisible":     false,
@@ -554,9 +620,9 @@ class GTMasterCalibrationController extends GTMasterController {
                 "isVisible":               true,
                 "drawRedBorder":           false,
                 "isReadOnly":              false,
-                "dataSourceName":          "domain.gtMaster",
+                "dataSource":              this.domain.gtMaster,
                 "bindValue":               "origFrequency",
-                "ngChangeEventName":       "dataModified",
+                "ngChangeEvent":           this.dataModified.bind(this),
                 "isLockIconVisible":       false,
                 "isRequiredIconVisible":   false,
                 "isLookupIconVisible":     false,
@@ -571,10 +637,10 @@ class GTMasterCalibrationController extends GTMasterController {
                 "isVisible":               true,
                 "drawRedBorder":           false,
                 "isReadOnly":              false,
-                "dataSourceName":          "domain.gtMaster",
+                "dataSource":              this.domain.gtMaster,
                 "dropdownselection":       this.freqTypeList,
                 "bindValue":               "frequencyType",
-                "ngChangeEventName":       "dataModified",
+                "ngChangeEvent":           this.dataModified.bind(this),
                 "isLockIconVisible":       false,
                 "isRequiredIconVisible":   false,
                 "isLookupIconVisible":     false,
@@ -589,9 +655,9 @@ class GTMasterCalibrationController extends GTMasterController {
                 "isVisible":               true,
                 "drawRedBorder":           false,
                 "isReadOnly":              false,
-                "dataSourceName":          "domain.gtMaster",
+                "dataSource":              this.domain.gtMaster,
                 "bindValue":               "lastCalDate",
-                "ngChangeEventName":       "dataModified",
+                "ngChangeEvent":           this.dataModified.bind(this),
                 "isLockIconVisible":       false,
                 "isRequiredIconVisible":   false,
                 "isLookupIconVisible":     false,
@@ -606,9 +672,9 @@ class GTMasterCalibrationController extends GTMasterController {
                 "isVisible":               true,
                 "drawRedBorder":           false,
                 "isReadOnly":              this.domain.gtType.lockCalDueMaint == 'T',
-                "dataSourceName":          "domain.gtMaster",
+                "dataSource":              this.domain.gtMaster,
                 "bindValue":               "calDueDate",
-                "ngChangeEventName":       "dataModified",
+                "ngChangeEvent":           this.dataModified.bind(this),
                 "isLockIconVisible":       false,
                 "isRequiredIconVisible":   false,
                 "isLookupIconVisible":     false,
@@ -623,9 +689,9 @@ class GTMasterCalibrationController extends GTMasterController {
                 "isVisible":               true,
                 "drawRedBorder":           false,
                 "isReadOnly":              false,
-                "dataSourceName":          "domain.gtMaster",
+                "dataSource":              this.domain.gtMaster,
                 "bindValue":               "calUses",
-                "ngChangeEventName":       "dataModified",
+                "ngChangeEvent":           this.dataModified.bind(this),
                 "isLockIconVisible":       false,
                 "isRequiredIconVisible":   false,
                 "isLookupIconVisible":     false,
@@ -640,9 +706,9 @@ class GTMasterCalibrationController extends GTMasterController {
                 "isVisible":               true,
                 "drawRedBorder":           false,
                 "isReadOnly":              false,
-                "dataSourceName":          "domain.gtMaster",
+                "dataSource":              this.domain.gtMaster,
                 "bindValue":               "totalNumUses",
-                "ngChangeEventName":       "dataModified",
+                "ngChangeEvent":           this.dataModified.bind(this),
                 "isLockIconVisible":       false,
                 "isRequiredIconVisible":   false,
                 "isLookupIconVisible":     false,
@@ -657,15 +723,15 @@ class GTMasterCalibrationController extends GTMasterController {
                 "isVisible":               true,
                 "drawRedBorder":           false,
                 "isReadOnly":              false,
-                "dataSourceName":          "domain.gtMaster",
+                "dataSource":              this.domain.gtMaster,
                 "bindValue":               "certificateNum",
-                "ngChangeEventName":       "dataModified",
+                "ngChangeEvent":           this.dataModified.bind(this),
                 "isLockIconVisible":       false,
                 "isRequiredIconVisible":   false,
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
                 "isValidationIconVisible": false,
-                "maxlength":               "30",
+                "maxlength":               30,
                 "helpdoc_key":             "CERTIFICATE_NUMBER"
             },
             {
@@ -675,9 +741,9 @@ class GTMasterCalibrationController extends GTMasterController {
                 "isVisible":               true,
                 "drawRedBorder":           false,
                 "isReadOnly":              false,
-                "dataSourceName":          "domain.gtMaster",
+                "dataSource":              this.domain.gtMaster,
                 "bindValue":               "freqChangeDate",
-                "ngChangeEventName":       "dataModified",
+                "ngChangeEvent":           this.dataModified.bind(this),
                 "isLockIconVisible":       false,
                 "isRequiredIconVisible":   false,
                 "isLookupIconVisible":     false,
@@ -692,18 +758,18 @@ class GTMasterCalibrationController extends GTMasterController {
                 "isVisible":               true,
                 "drawRedBorder":           false,
                 "isReadOnly":              false,
-                "dataSourceName":          "domain.gtMaster",
+                "dataSource":              this.domain.gtMaster,
                 "bindValue":               "vnumber",
-                "ngChangeEventName":       "supplierUpdated",
-                "ngClickEventName":        "openSupplierFindForm",
+                "ngChangeEvent":           this.supplierUpdated.bind(this),
+                "ngClickEvent":            this.openSupplierFindForm.bind(this),
                 "isLockIconVisible":       false,
                 "isRequiredIconVisible":   false,
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
                 "isValidationIconVisible": false,
                 "isDrilldown":             true,
-                "drilldownClickEventName": "supplierDrillDownOpen",
-                "maxlength":               "30",
+                "drilldownClickEvent":     this.supplierDrillDownOpen.bind(this),
+                "maxlength":               30,
                 "helpdoc_key":             "SUPPLIER"
             },
             {
@@ -713,10 +779,10 @@ class GTMasterCalibrationController extends GTMasterController {
                 "isVisible":               true,
                 "drawRedBorder":           false,
                 "isReadOnly":              false,
-                "dataSourceName":          "domain.gtMaster",
-                "dropdownselection":       "siteCodeList",
+                "dataSource":              this.domain.gtMaster,
+                "dropdownselection":       this.siteCodeList,
                 "bindValue":               "siteCode",
-                "ngChangeEventName":       "dataModified",
+                "ngChangeEvent":           this.dataModified.bind(this),
                 "isLockIconVisible":       false,
                 "isRequiredIconVisible":   false,
                 "isLookupIconVisible":     false,
@@ -731,9 +797,9 @@ class GTMasterCalibrationController extends GTMasterController {
                 "isVisible":               true,
                 "drawRedBorder":           false,
                 "isReadOnly":              false,
-                "dataSourceName":          "domain.gtMaster",
+                "dataSource":              this.domain.gtMaster,
                 "bindValue":               "calibrationCost",
-                "ngChangeEventName":       "dataModified",
+                "ngChangeEvent":           this.dataModified.bind(this),
                 "isLockIconVisible":       false,
                 "isRequiredIconVisible":   false,
                 "isLookupIconVisible":     false,
@@ -750,10 +816,10 @@ class GTMasterCalibrationController extends GTMasterController {
                 "isVisible":               true,
                 "drawRedBorder":           false,
                 "isReadOnly":              false,
-                "dataSourceName":          "domain.gtMaster",
+                "dataSource":              this.domain.gtMaster,
                 "bindValue":               "toolFamily",
-                "ngChangeEventName":       "dataModified",
-                "ngClickEventName":        "openAssetFamilyFindForm",
+                "ngChangeEvent":           this.dataModified.bind(this),
+                "ngClickEvent":            this.openAssetFamilyFindForm.bind(this),
                 "isLockIconVisible":       false,
                 "isRequiredIconVisible":   false,
                 "isLookupIconVisible":     true,
@@ -769,10 +835,10 @@ class GTMasterCalibrationController extends GTMasterController {
                 "isVisible":               true,
                 "drawRedBorder":           false,
                 "isReadOnly":              false,
-                "dataSourceName":          "domain.gtMaster",
+                "dataSource":              this.domain.gtMaster,
                 "dropdownselection":       this.passFailList,
                 "bindValue":               "passFail",
-                "ngChangeEventName":       "dataModified",
+                "ngChangeEvent":           this.dataModified.bind(this),
                 "isLockIconVisible":       false,
                 "isRequiredIconVisible":   false,
                 "isLookupIconVisible":     false,
@@ -787,9 +853,9 @@ class GTMasterCalibrationController extends GTMasterController {
                 "isVisible":               true,
                 "drawRedBorder":           false,
                 "isReadOnly":              false,
-                "dataSourceName":          "domain.gtMaster",
+                "dataSource":              this.domain.gtMaster,
                 "bindValue":               "useAsFreqAdj",
-                "ngChangeEventName":       "dataModified",
+                "ngChangeEvent":           this.dataModified.bind(this),
                 "isLockIconVisible":       false,
                 "isRequiredIconVisible":   false,
                 "isLookupIconVisible":     false,
@@ -803,7 +869,7 @@ class GTMasterCalibrationController extends GTMasterController {
             ]
                 .forEach(element => {
                     if (element) {
-                        element.localizationServiceName = "gttypedomain.localizationService";
+                        element.localizationService = "gttypedomain.localizationService";
                         element.labelEditEnabled = this.userData.isWebAdmin;
                     }
                 });
@@ -820,23 +886,23 @@ class GTMasterCalibrationController extends GTMasterController {
         // getDefaultContacts
         if (this.userData.restrictSupplier) {
             this.domain.gtMaster.businessUnit = this.userData.businessUnit;
-            this.getDefaultContacts();
+            // this.getDefaultContacts();      // TODO:
         }
         this.formatDate();
         if (this.domain.gtMaster.vnumber) {
             this.validateSupplierAndGetSiteCodes().then(() => {
-                this.loadUILayout();
+                this.loadUiLayout();
             });
         } else {
-            this.loadUILayout();
+            this.loadUiLayout();
         }
     }
 
     /** Convert all string date into javascript object to display in UI*/
     formatDate() {
-        this.domain.gtMaster.lastCalDate = this.frmtDateToDate(this.domain.gtMaster.lastCalDate);
-        this.domain.gtMaster.calDueDate = this.frmtDateToDate(this.domain.gtMaster.calDueDate);
-        this.domain.gtMaster.freqChangeDate = this.frmtDateToDate(this.domain.gtMaster.freqChangeDate);
+        this.domain.gtMaster.lastCalDate = frmtDateToDate(this.domain.gtMaster.lastCalDate);
+        this.domain.gtMaster.calDueDate = frmtDateToDate(this.domain.gtMaster.calDueDate);
+        this.domain.gtMaster.freqChangeDate = frmtDateToDate(this.domain.gtMaster.freqChangeDate);
     }
 
     populateCodes() {
@@ -854,25 +920,18 @@ class GTMasterCalibrationController extends GTMasterController {
         return currentDate;
     }
 
-    openZoomMemoForm(element) {
-        this.zoomElement = element;
-        angular.element("#zoomMemo").modal("show");
-        openZoomMemoForm(this);
-    }
-
     /** Save UI layout configuration into the database */
     saveConfiguration() {
         //First save CH Type then use new revision of CH type to go with UI layout
         //TODO: Need to find a way to save UI layout for all the screen at once so it increment only revision by 1
-        // this.saveGtType().then(success => {
-        //     if (success) {
+        
         this.updateRecordsToElementsRelation();
         let gtType = this.gttypedomain.gtType.gtype;
-        let criticalView = this.getViewWithoutDataSources(this.criticalView);
-        let GTDrawerView = this.getViewWithoutDataSources(this.GTDrawerView);
+        let criticalView = uiLayoutUtils.getViewWithoutDataSources(this.criticalView);
+        let GTDrawerView = uiLayoutUtils.getViewWithoutDataSources(this.GTDrawerView);
 
         let uiLayout = { "criticalView": criticalView, "adminDrawerView": GTDrawerView };
-        let uiLayoutString = angular.toJson(uiLayout); //Angular toJson strips out any $$ properties.
+        let uiLayoutString = JSON.stringify(uiLayout); //Angular toJson strips out any $$ properties.
 
         let params = {
             "loginId":      this.userData.loginId,
@@ -886,18 +945,16 @@ class GTMasterCalibrationController extends GTMasterController {
         super.saveUILayout(params).then(result => {
             if (result.message) {
                 this.warningMessage = this.vari[0].ERROR_SAVING_UI_LAYOUT + result.message;
-                angular.element('#warningMessGTMasterIdentification').modal('show');
+                this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
             }
         });
-        //     }
-        // });
     }
 
     getCurrentDBTime() {
-        this.dataService.getCurrentDBTime().then(data => {
+        this.gtMasterCalibrationService.getCurrentDBTime().subscribe(data => {
             if (data.message) {
                 this.warningMessage = data.message;
-                angular.element('#warningMessGTMasterIdentification').modal('show');
+                this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
                 if (data.currentDate) {
                     return data.currentDate;
@@ -910,31 +967,30 @@ class GTMasterCalibrationController extends GTMasterController {
         this.doFocus();
     }
 
-    cleanup(eventType, event) {
+    cleanup(eventType?: CleanUpEvents, transitionInfo?: StateTransitionInfo): boolean  {
         $log.info("cleanup eventType =" + eventType);
         var doLogout = true;
+        let goingToState = transitionInfo.goingToState;
         if (this.domain.gtMaster) {
             switch (eventType) {
                 case "stateChange":
-                    if (event) {
+                    if (transitionInfo) {
                         if ((this.domain.recordEdited && this.domain.gtMaster && this.domain.gtMaster.toolNum &&
-                                (this.getGoingToState() != "app.gtmaster.gtmasterpropertyrecord") &&
-                                (this.getGoingToState() != "app.gtmaster.gtmastercalibration") &&
-                                (this.getGoingToState() != "app.gtmaster.gtmasteridentification")) ||
+                                (goingToState != "app.gtmaster.gtmasterpropertyrecord") &&
+                                (goingToState != "app.gtmaster.gtmastercalibration") &&
+                                (goingToState != "app.gtmaster.gtmasteridentification")) ||
                                 (this.gttypedomain && !this.gttypedomain.saveDataDisable)) {
-                            this.goingToStateWithoutSaving = super.getGoingToState();
-                            event.preventDefault();
+                            this.goingToStateWithoutSaving = goingToState;
                             doLogout = false;
                             this.warningMessage = this.vari[0].SAVE_DATA_WARNING;
-                            angular.element('#warningMessGTMasterIdentification').modal('show');
+                            this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                            doLogout = false;
                             break;
                         }
                     }
                     super.cleanup();
-                    $log.info("goingtostate=", super.getGoingToState());
-                    // this.saveData();
-                    this.checkNotGoingToLockedState();
-                    doLogout = false;
+                    $log.info("goingtostate=", goingToState);
+                    this.checkNotGoingToLockedState(transitionInfo);
                     break;
                 case "tip:download":
                     doLogout = false;
@@ -958,47 +1014,44 @@ class GTMasterCalibrationController extends GTMasterController {
     }
 
     openProcedureCodeFindForm() {
-        this.findFormLoaded.procedureCodeFindForm = true;
-        this.timeout(() => {
-            angular.element('#ProcedureCodeQuery').modal('show');
-            openProcedureCodeFindForm(this);
+        setTimeout(() => {
+            this.procedureCodeFindForm.loadComponent().then(component => {
+                component.showFindForm();
+            });
         }, 0);
     }
 
-    procedureCodeFindFormGridClickOK(selectedRow) {
+    procedureCodeFindFormGridClickOK(selectedRow: ProcedureCodeFindFormEvent) {
         this.domain.gtMaster.commRefNum = selectedRow[0].commRefNum;
         this.dataModified();
-        angular.element('#ProcedureCodeQuery').modal('hide');
     }
 
     openAssetFamilyFindForm() {
-        this.findFormLoaded.assetFamilyFindForm = true;
-        this.timeout(() => {
-            angular.element('#assetFamilyQuery').modal('show');
-            openAssetFamilyFindForm(this);
+        setTimeout(() => {
+            this.assetFamilyFindFormComponent.loadComponent().then(component => {
+                component.showFindForm();
+            });
         }, 0);
     }
 
-    assetFamilyFindFormGridClickOK(selectedRow) {
+    assetFamilyFindFormGridClickOK(selectedRow: AssetFamilyFindFormEvent) {
         this.domain.gtMaster.toolFamily = selectedRow[0].toolFamily;
         this.dataModified();
-        angular.element('#assetFamilyQuery').modal('hide');
     }
 
     openSupplierFindForm() {
-        this.findFormLoaded.supplierFindForm = true;
-        this.timeout(() => {
-            angular.element('#supplierQuery').modal('show');
-            openSupplierFindForm(this);
+        setTimeout(() => {
+            this.supplierFindForm.loadComponent().then(component => {
+                component.showFindForm();
+            });
         }, 0);
     }
 
-    supplierFindFormGridClickOK(selectedRow) {
+    supplierFindFormGridClickOK(selectedRow: SupplierFindFormEvent) {
         if (selectedRow != null) {
-            this.domain.gtMaster.vnumber = selectedRow.supplierNumber;
+            this.domain.gtMaster.vnumber = selectedRow[0].supplierNumber;
             this.supplierUpdated();
         }
-        angular.element('#supplierQuery').modal('hide');
     }
 
     supplierUpdated() {
@@ -1014,12 +1067,12 @@ class GTMasterCalibrationController extends GTMasterController {
     }
 
     validateSupplierAndGetSiteCodes() {
-        let params = {
+        let params: SupplierNameRequestDTO = {
             "businessUnit": this.userData.businessUnit,
             "supplier":     this.domain.gtMaster.vnumber
         };
-        return this.dataService.getSupplierName(params).then(data => {
-            this.domain.gtMaster.siteCodeList = data.data.siteCodeList ? data.data.siteCodeList : [];
+        return firstValueFrom(this.gtMasterCalibrationService.getSupplierName(params)).then(data => {
+            this.domain.gtMaster.siteCodeList = data.siteCodeList ? data.siteCodeList : [];
             if (this.domain.gtMaster.siteCodeList && this.domain.gtMaster.siteCode && this.domain.gtMaster.siteCodeList.indexOf(this.domain.gtMaster.siteCode) < 0) {
                 this.domain.gtMaster.siteCode = "";
             }
@@ -1027,23 +1080,6 @@ class GTMasterCalibrationController extends GTMasterController {
     }
 
     supplierDrillDownOpen() {
-        this.showInfoDrilldownFrom(this.domain.gtMaster.vnumber, this.vari[0].SUPPLIER, this.enums.INFO_DRILLDOWN_TYPE.SUPPLIER, this.domain.gtMaster.siteCode);
-    }
-
-    showInfoDrilldownFrom(fieldData, caption, type, fieldData2) {
-        if (!this.isNullOrEmpty(fieldData) && type != null) {
-            let params = {
-                "drilldownValue":  fieldData,
-                "drilldownValue2": fieldData2,
-                "businessUnit":    this.userData.businessUnit,
-                "drilldownType":   type
-            };
-            // this.findFormLoaded.infoDrillDownForm = true;
-            // this.timeout(() => {
-            showInfoDrilldown(this, caption, params);
-            // }, 0);
-        }
+        this.viewInfoDrilldown(this.domain.gtMaster.vnumber, this.vari[0].SUPPLIER, this.enums.INFO_DRILLDOWN_TYPE.SUPPLIER, this.domain.gtMaster.siteCode);
     }
 }
-
-export default GTMasterCalibrationController;

@@ -1588,6 +1588,15 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
   GT_MASTER_ASSET_TO_STOCK_ROOM_RELATION_GRID_CONTAINER = 'gtMasterAssetToStockRoomLocationGridContainer',
   GT_MASTER_ASSET_TO_STOCK_ROOM_RELATION_GRID_GENERIC_NAMER = 'gtMasterAssetToStockRoomLocationGridGenericName',
 
+  GT_MASTER_TEST_LIST_GRID_CONTAINER = 'gtMasterTestListGridContainer',
+  GT_MASTER_TEST_LIST_GENERIC_NAME = 'gtMasterTestList',
+
+  GT_MASTER_STANDARD_GRID_CONTAINER = 'gtMasterStandardListGridContainer',
+  GT_MASTER_STANDARD_GENERIC_NAME = 'gtMasterStandardList',
+
+  TEST_STATION_AUDIT_TRAIL_CONTAINER = 'testStationAuditTrailGridContainer',
+  TEST_STATION_AUDIT_TRAIL_GENERIC_NAME = 'testStationAuditTrailGenericName',
+
 }
 
 export enum FIND_FORM_USE_CASES {

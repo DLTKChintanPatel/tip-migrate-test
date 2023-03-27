@@ -2574,6 +2574,14 @@ import { GtCalCriteriaSpecificCalibrationResponseDTO } from './dto/gtCalCriteria
 import { GtCalCriteriahstRequestDTO } from './dto/gtCalCriteriahstRequestDTO.model';
 import { GtCalCriteriahstResponseListDTO } from './dto/gtCalCriteriahstResponseListDTO.model';
 import { GtAssetToStockRoomResponseDTO } from './dto/gtAssetToStockRoomResponseDTO.model';
+import { GtTestStaionAuditTrailResponseDTO } from './dto/gtTestStaionAuditTrailResponseDTO.model';
+import { GtTestStationAuditRequestDTO } from './dto/gtTestStationAuditRequestDTO.model';
+import { GtTstStationRequestDTO } from './dto/gtTstStationRequestDTO.model';
+import { GtTstStationResponseListDTO } from './dto/gtTstStationResponseListDTO.model';
+import { GtTstStationRequestListDTO } from './dto/gtTstStationRequestListDTO.model';
+import { GtStdUsedResponeListDTO } from './dto/gtStdUsedResponeListDTO.model';
+import { GtStdUsedRequestListDTO } from './dto/gtStdUsedRequestListDTO.model';
+import { GtStdUsedRequestDTO } from './dto/gtStdUsedRequestDTO.model';
 
 const HTTP = new WeakMap();
 const Q = new WeakMap();
@@ -11178,6 +11186,26 @@ getSecGrpToRskTypeRelList(params: SecGrpRelListRequestDTO) {
 
     saveUpdateDeleteGtRoomLocationRel(params: GtAssetToStockRoomSaveUpdateDeleteRequestDTO) {
         return this.doPut<GtAssetToStockRoomResponseDTO>('gt/saveUpdateDeleteGtRoomLocationRel', params);
+    }
+
+    getTestStationAuditTrail(params: GtTestStationAuditRequestDTO) {
+        return this.doPut<GtTestStaionAuditTrailResponseDTO>('gt/getTestStationAuditTrail', params);
+    }
+
+    getgtMasterTestStation(params: GtTstStationRequestDTO) {
+        return this.doPut<GtTstStationResponseListDTO>("gt/getGtTstStation", params);
+    }
+
+    saveAndUpdateGtTstStation(params: GtTstStationRequestListDTO) {
+        return this.doPut<GtTstStationResponseListDTO>('gt/saveAndUpdateGtTstStation', params);
+    }
+
+    getgtMasterStnToolRelation(params: GtStdUsedRequestDTO) {
+        return this.doPut<GtStdUsedResponeListDTO>("gt/getGtStdUsed", params);
+    }
+
+    saveAndUpdareGtStdUsed(params: GtStdUsedRequestListDTO) {
+        return this.doPut<GtStdUsedResponeListDTO>('gt/saveAndUpdareGtStdUsed', params);
     }
 }
 
