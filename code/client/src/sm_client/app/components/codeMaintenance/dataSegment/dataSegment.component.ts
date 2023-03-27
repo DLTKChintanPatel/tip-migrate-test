@@ -1,8 +1,8 @@
 'use strict';
 
-import { Component, Inject, OnDestroy, OnInit } from '@angular/core';
-import angular from 'angular';
+import { Component, OnDestroy, OnInit } from '@angular/core';
 import $log from 'hlog';
+import lodash from 'lodash';
 import { CustomElementDeleteReactivateRequestDTO } from 'src/sm_client/app/common/dataservice/dto/customElementDeleteReactivateRequestDTO.model';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { hideModal, showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
@@ -24,8 +24,7 @@ export class DataSegment extends DataSegmentCommonController implements OnInit, 
     constructor(
         domain: DataSegmentDomain,
         tipSharedService: TipSharedService,
-        dataSegmentService: DataSegmentService,
-        @Inject('$rootScope') rootScope: any
+        dataSegmentService: DataSegmentService
     ) {
         super('dataSegment', tipSharedService, domain);
         this.domain = domain;
@@ -50,9 +49,11 @@ export class DataSegment extends DataSegmentCommonController implements OnInit, 
         this.vari = this.dataSegmentService.dataService.returnLanguage();
         this.domain.disableNavigation = true;
         this.domain.disableReactivate = true;
-        this.validateUnAuthorizedAccess("MDfrmDataSegments953", "NOT_AUTHORIZED");
 
-        if( !this.vari ) { this.initLanguage(); }
+        this.validateUnAuthorizedAccess("MDfrmDataSegments953", "NOT_AUTHORIZED");
+        if( !this.vari ) {
+            this.initLanguage();
+        }
     }
     ngOnDestroy(): void {
         super.onDestroy();
@@ -78,21 +79,21 @@ export class DataSegment extends DataSegmentCommonController implements OnInit, 
     }
 
     saveData() {
-        this.rootScope.$broadcast('SAVE_DATA');
+        this.domain.dispatchEvent('SAVE_DATA');
     }
 
     cancelData() {
-        this.rootScope.$broadcast('CANCEL_DATA');
+        this.domain.dispatchEvent('CANCEL_DATA');
     }
 
     createNewSegment() {
         this.domain.elementType = "";
         this.domain.label = "";
-        this.rootScope.$broadcast('CREATE_SEGMENT');
+        this.domain.dispatchEvent('CREATE_SEGMENT');
     }
 
     deleteSegment() {
-        this.rootScope.$broadcast('DELETE_SEGMENT');
+        this.domain.dispatchEvent('DELETE_SEGMENT');
     }
 
     triggerDelete() {
@@ -106,9 +107,9 @@ export class DataSegment extends DataSegmentCommonController implements OnInit, 
             "businessUnit":  this.userData.businessUnit
         };
         if (confirm) {
-            this.dataSegmentService.deleteCustomElement(params).toPromise().then(data => {
-                let message = data.message;
-                if (message) {
+            this.dataSegmentService.deleteCustomElement(params).subscribe(data => {
+                if (data.message) {
+                    let message = this.getVariMessage(data.message);
                     this.warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
                     this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
@@ -142,44 +143,43 @@ export class DataSegment extends DataSegmentCommonController implements OnInit, 
     reactivateSegment() {
         let warningMessage = this.vari[0].REACTIVATE_CONFIRMATION_MESSAGE;
         warningMessage = warningMessage.replace("%1%", this.vari[0].DATA_SEGMENT);
-        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
-            .then(response => {
-                if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
-                    let params: CustomElementDeleteReactivateRequestDTO = {
-                        "guiElementsPk": this.domain.currentSelectedDataSegment.guiElementsPk,
-                        "loginId":       this.userData.loginId,
-                        "businessUnit":  this.userData.businessUnit
-                    };
-                    this.dataSegmentService.reactivateCustomElement(params).toPromise().then(data => {
-                        let message = data.message;
-                        if (message) {
-                            warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
-                            this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
-                        } else {
-                            if (data.success) {
-                                this.removeFromGrid();
-                                this.setRecord(this.domain.originalGridData[this.domain.currentRecordIndex]);
-                            }
+        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
+            if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                let params: CustomElementDeleteReactivateRequestDTO = {
+                    "guiElementsPk": this.domain.currentSelectedDataSegment.guiElementsPk,
+                    "loginId":       this.userData.loginId,
+                    "businessUnit":  this.userData.businessUnit
+                };
+                this.dataSegmentService.reactivateCustomElement(params).subscribe(data => {
+                    if (data.message) {
+                        let message = this.getVariMessage(data.message);
+                        warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
+                        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                    } else {
+                        if (data.success) {
+                            this.removeFromGrid();
+                            this.setRecord(this.domain.originalGridData[this.domain.currentRecordIndex]);
                         }
-                    });
-                }
-            });
+                    }
+                });
+            }
+        });
     }
 
-    setRecord(record) { // TODO: type
+    setRecord(record: any) { 
         if (record) {
             this.domain.currentSelectedDataSegment = record;
             let segmentTypeList = this.dataSegmentService.getSegmentTypeList(this.vari[0]);
             let segmentType = segmentTypeList.find( x => x.id === record.elementType );
             this.domain.elementType = segmentType ? segmentType.name : record.elementType;
             this.domain.label = record.label;
-            this.rootScope.$broadcast('SEGMENT_RECORD_CHANGED');
+            this.domain.dispatchEvent('SEGMENT_RECORD_CHANGED');
         }
     }
 
     removeFromGrid() {
         this.domain.dataSegmentGridData.splice(this.domain.currentRecordIndex, 1);
-        this.domain.originalGridData = this.domain.originalGridData.filter(item => !angular.equals(item, this.domain.currentSelectedDataSegment));
+        this.domain.originalGridData = this.domain.originalGridData.filter(item => !lodash.isEqual(item, this.domain.currentSelectedDataSegment));
         if (this.domain.dataSegmentGridData.length == 0) {
             this.domain.currentRecordIndex = 0;
             this.domain.currentSelectedDataSegment = null;

@@ -8,18 +8,24 @@ import { TempEmptyModel } from '../../../common/dataservice/domain/tempEmptyMode
 import { DomainEventTypes } from '../genericCodeMaintenance/genericCodeMaintenance.types';
 import { CustomElementDTO } from 'src/sm_client/app/common/dataservice/dto/customElementDTO.model';
 
-export type DataSegmentDomainEventTypes = DomainEventTypes|'UPDATE_LANG';
+export type DataSegmentDomainEventTypes = DomainEventTypes
+        | 'CANCEL_DATA'
+        | 'CREATE_SEGMENT'
+        | 'DELETE_SEGMENT'
+        | 'LANGUAGE_READY'
+        | 'SAVE_DATA'
+        | 'SEGMENT_RECORD_CHANGED'
+        | 'UPDATE_LANG';
 
 @Injectable({
   providedIn: 'root',
 })
 export class DataSegmentDomain extends EventQueueService<DataSegmentDomainEventTypes, any> implements DomainInterface {
-    buIndependent               : boolean;
     businessUnit                : string;
     createNewDisable            : boolean;
     currentGridResults          : (TempEmptyModel) [];
     currentRecordIndex          : number;
-    currentSelectedDataSegment  : any;
+    currentSelectedDataSegment  : CustomElementDTO | any;
     currentSelectedRecord       : TempEmptyModel;
     customDataCalcGridData      : any;
     dataSegmentGridData         : CustomElementDTO[];
@@ -48,8 +54,6 @@ export class DataSegmentDomain extends EventQueueService<DataSegmentDomainEventT
 
     constructor () {
         super();
-
-        this.buIndependent = false;
         this.menuAccessKey = 'ACfrmAcTempEmpty330';
         this.clear();
     }
@@ -59,7 +63,7 @@ export class DataSegmentDomain extends EventQueueService<DataSegmentDomainEventT
     }
 
     shouldClear(userData: any): boolean {
-        return !this.isBuIndependent() && (!userData || !this.businessUnit || this.businessUnit !== userData.businessUnit);
+        return (!userData || !this.businessUnit || this.businessUnit !== userData.businessUnit);
     }
 
     clear () {
@@ -145,10 +149,6 @@ export class DataSegmentDomain extends EventQueueService<DataSegmentDomainEventT
     }
     setOriginalGridData(originalGridData: TempEmptyModel[]) {
         this.originalGridData = originalGridData;
-    }
-
-    isBuIndependent() {
-        return this.buIndependent;
     }
 
     getMenuAccessKey() {

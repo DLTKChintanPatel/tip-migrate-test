@@ -1,18 +1,17 @@
 // LINT_TAG E16412611EF5A80FA1C8F6C87B3D2F9C849ACB810DA669242CCE0786D371FE1E
 'use strict';
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
-import angular from 'angular';
 import DataSource from 'devextreme/data/data_source';
 import $log from 'hlog';
+import lodash from 'lodash';
 import { CustomElementDTO } from 'src/sm_client/app/common/dataservice/dto/customElementDTO.model';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { GridComponent } from '../../../tipBasicComponents/grid/grid.component';
+import { GridComponent, gridDoubleClick } from '../../../tipBasicComponents/grid/grid.component';
 import { TipGridConfig } from '../../../tipBasicComponents/grid/grid.types';
 import { GridHelper } from '../../../tipBasicComponents/grid/gridHelper.util';
 import { DataSegmentDomain } from '../dataSegment.domain';
 import { DataSegmentService } from '../dataSegment.service';
 import { DataSegmentCommonController } from '../dataSegmentCommon.controller';
-import { gridDoubleClick } from './../../../grid/grid.controller';
 import { DataSegmentListService } from './dataSegmentList.service';
 
 @Component({
@@ -131,7 +130,7 @@ export class DataSegmentList extends DataSegmentCommonController implements OnIn
                 let lastSelectedRow = this.domain.currentSelectedDataSegment;
                 let keys = dataGrid.getSelectedRowKeys();
 
-                if ( keys.length == 0 && (lastSelectedRow == null || angular.equals(lastSelectedRow, {})) ) {
+                if ( keys.length == 0 && (lastSelectedRow == null || lodash.isEqual(lastSelectedRow, {})) ) {
                     e.component.selectRowsByIndexes([0]);
                     let rowData = e.component.getSelectedRowsData()[0];
                     if (rowData) {
@@ -154,7 +153,7 @@ export class DataSegmentList extends DataSegmentCommonController implements OnIn
                 let self_ = this;
                 if (filter || sortOptions) {
                     self_.mapSource.load().then(function (items) {
-                        $log.info('My filtered datasource', items);
+                        $log.info('filtered datasource', items);
                         self_.domain.originalGridData = items;
                         if (!self_.domain.firstLoad) {
                             self_.domain.currentRecordIndex = 0;
@@ -190,15 +189,13 @@ export class DataSegmentList extends DataSegmentCommonController implements OnIn
         };
         gridConfig.stateStoring = this.dataSegmentGridHelper.initGridStateStoring();
         gridConfig.toolbar = this.dataSegmentGridHelper.getToolBarConfig(gridConfig.columns);
-        // gridConfig.onToolbarPreparing = (e) => {
-        //     getToolBarConfig(e, this, this.dataSegmentListGridContainer, this.dataSegmentListGenericName, this.gridConfigList, this.vari[0]);
-        // };
+
         return gridConfig;
     }
     setRecord(arg0?: any, parentScope?: any) {
         //throw new Error('Method not implemented.');
         /**
-         * this function was not implemented on dataSegment.controller.js
+         *! this function was not implemented on dataSegment.controller.js
          */
         $log.warn('setRecord');
     }

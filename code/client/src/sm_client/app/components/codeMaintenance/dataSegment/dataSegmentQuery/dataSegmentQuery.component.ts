@@ -2,7 +2,7 @@
 'use strict';
 
 import { Component, OnDestroy, OnInit } from "@angular/core";
-import angular from "angular";
+import lodash from "lodash";
 import { FindCustomElementsRequestDTO } from "src/sm_client/app/common/dataservice/dto/findCustomElementsRequestDTO.model";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import { showModal } from "src/sm_client/app/utils/htmlComponentUtils";
@@ -94,7 +94,7 @@ export class DataSegmentQuery extends DataSegmentCommonController implements OnI
 
     setUserAccess() {
         this.screenIsViewOnly = false;
-        if (this.segmentRecord && !angular.equals(this.segmentRecord, {})) {
+        if (this.segmentRecord && !lodash.isEqual(this.segmentRecord, {})) {
             this.screenIsViewOnly = (this.userData.businessUnit != this.segmentRecord.businessUnit);
         } else {
             this.screenIsViewOnly = true;
@@ -171,7 +171,7 @@ export class DataSegmentQuery extends DataSegmentCommonController implements OnI
     performQuery() {
         var elementType = "";
         if (this.segmentType) {
-            // reset elementType from datetimewithstamp to datetime
+            //* reset elementType from datetimewithstamp to datetime
             elementType = this.segmentType.id == "datetimewithstamp" ? 'datetime' : this.segmentType.id;
         }
 
@@ -200,14 +200,14 @@ export class DataSegmentQuery extends DataSegmentCommonController implements OnI
             "RStatus":                  this.domain.queryData.active == true ? "A" : "I",
             "queryLbu":                 this.domain.queryData.usingChildren
         };
-        this.dataSegmentQueryService.findCustomElement(params).toPromise().then(data =>{
+        this.dataSegmentQueryService.findCustomElement(params).subscribe(data =>{
             if (data.message) {
                 this.warningMessage = data.message;
                 showModal("#warningModal");
             } else {
                 if (data.customElements) {
-                    // changing elementType from datetime to datetimewithstamp
-                    // to enable stamp functionality in tipqaui
+                    //* changing elementType from datetime to datetimewithstamp
+                    //* to enable stamp functionality in tipqaui
                     this.dataSegmentService.updateElementType(data.customElements);
                     this.domain.dataSegmentGridData = data.customElements;
                 } else {

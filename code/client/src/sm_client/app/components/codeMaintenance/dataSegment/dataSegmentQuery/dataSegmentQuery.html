@@ -6,9 +6,8 @@
             <div class="equal-margin">
                 <label>{{vari[0].SEGMENT_TYPE }}</label>
                 <!-- 
-                    todo:
-                    - element is not found
-                    - operationMethodSet() not found
+                    * element is not found
+                    * operationMethodSet() not found
                  -->
                 <select class="form-control"
                     [(ngModel)]="segmentType"
@@ -109,11 +108,9 @@
                             [(ngModel)]="appliesToSR"
                             (focus)="helpModalListener('APPLIES_TO_SR', 'Applies_to_SR')"
                         ></dx-check-box>
-                        <!-- 
-                            todo: 
-                            cleanHelpTimer() may need a value for its argument "timer",
-                            if the function is defined properly later.
-                            the function is now defined in BaseController.
+                        <!--  
+                            * cleanHelpTimer() may need a value for its argument "timer", if the function is defined properly later.
+                            * the function is now defined in BaseController.
                         -->
                         <label (mouseenter)="openHelpInfo('Applies_to')" (mouseleave)="cleanHelpTimer()" attr.title="{{vari[0].SUPPLIER_RATING}}">{{vari[0].SR_MODULE}}</label>
                     </div>
@@ -190,7 +187,7 @@
             <fieldset class="scheduler-border">
                 <legend class="scheduler-border" attr.title="{{vari[0].DATA_CAPTURE_LEVEL}}">{{vari[0].DATA_CAPTURE_LEVEL}}<span class="required">*</span></legend>
                 <div class="row">
-                    <!-- todo: selectDataCaptureLevel() not found -->
+                    <!-- * selectDataCaptureLevel() not found -->
                     <div class="col-md-12">
                         <input type="radio" [(ngModel)]="dataCaptureLevel" (click)="selectDataCaptureLevel()" value="O" (focus)="helpModalListener(OPERATION, 'Data_Capture_Level', '1c27b5643cd1193998aba63d72d41486cb5b70bc8541e4284d69e515abe8fd3e:9')" />
                         <label>{{vari[0].OPERATION}}</label>
@@ -212,7 +209,7 @@
         </div>
         <div class="col-md-4 col-sm-4">
             <div class="pull-right">
-                <!-- todo: showChildBUCheckBox() not found -->
+                <!-- * showChildBUCheckBox() not found -->
                 <span *ngIf="showChildBUCheckBox()">
                     <dx-check-box class="dx-check-box-font-fix"
                         [value]="false"
@@ -226,8 +223,8 @@
                     (focus)="helpModalListener(vari[0].ACTIVE, 'Active_Status', '1c27b5643cd1193998aba63d72d41486cb5b70bc8541e4284d69e515abe8fd3e:12')"
                 ></dx-check-box>
                 <label>{{vari[0].ACTIVE}}</label>
-                <button class="btn btn-md  btn-primary" (click)="clear()">{{ vari[0].CLEAR }}</button>
-                <button class="btn btn-md  btn-primary" (click)="performQuery()">{{ vari[0].OK }}</button>
+                <button class="btn btn-md btn-primary" (click)="clear()">{{ vari[0].CLEAR }}</button>
+                <button class="btn btn-md btn-primary" (click)="performQuery()">{{ vari[0].OK }}</button>
             </div>
         </div>
     </div>
