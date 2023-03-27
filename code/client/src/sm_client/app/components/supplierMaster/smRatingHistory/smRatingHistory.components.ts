@@ -1,29 +1,98 @@
-// LINT_TAG 9711A0AB6ECE4B4156DFE7AE0B82DC1E54163BA510D7096D7FD61050310BC1CE
-'use strict';
-import $log from 'hlog';
-import SupplierMasterController from '../supplierMaster.controller';
-import GridController from '../../grid/grid.controller';
-import { gridGetSelectedRowKeys, getGridInstance, getToolBarConfig, initGridStateStoring } from '../../grid/grid.controller';
-import lodash from 'lodash';
+import { Component, OnInit, OnDestroy, AfterViewInit, ViewChild } from "@angular/core";
+import { NotificationService } from "src/sm_client/app/common/notification/notification.svc";
+import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
+import { GridComponent } from "../../tipBasicComponents/grid/grid.component";
+import { GridHelper } from "../../tipBasicComponents/grid/gridHelper.util";
+import { SupplierMasterService } from "../supplierMaster.svc";
+import { SupplierMasterCommonController } from "../supplierMasterCommon.controller";
+import { SupplierMasterDomainNew } from "../supplierMasterNew.domain";
+import { SmRatingHistoryService } from "./smRatingHistory.svc";
+import $log from "hlog";
+import { TipPivotGridComponent } from "../../tipBasicComponents/tip-pivot-grid/tip-pivot-grid.component";
+import { TipPivotGridHelper } from "../../tipBasicComponents/tip-pivot-grid/tip-pivot-grid-helper";
+import PivotGridDataSource from "devextreme/ui/pivot_grid/data_source";
+import { TipQaUiElement } from "../../tipBasicComponents/tip-qa-ui/tip-qa-ui.types";
+import { showModal } from "src/sm_client/app/utils/htmlComponentUtils";
+import { TipUiSortableOptions } from "../../tipBasicComponents/tip-ui-sortable/tip-ui-sortable.component";
+import { uiLayoutUtils } from "src/sm_client/app/utils/uiLayoutUtils";
+import lodash from "lodash";
 
-class SmRatingHistoryController extends SupplierMasterController {
-    constructor(smRatingHistoryService, dataService, $state, suppliermasterdomain, $stateParams, $q, $scope, $location) {
-        super('smRatingHistory', dataService, suppliermasterdomain, $state, $stateParams, $q, $scope, $location);
+@Component({
+    templateUrl: './smRatingHistory.html',
+    selector: 'sm-rating-history'
+})
+export class SmRatingHistoryComponent extends SupplierMasterCommonController implements OnInit, OnDestroy, AfterViewInit {
+    lookUp: any;
+    currentRating: any;
+    smListGridContainer: string;
+    smListGenericName: string;
+    smRatingHistoryGridContainer: string;
+    smRatingHistGenericName: string;
+    smRatingHistoryGridConfig: any;
+    @ViewChild('smRatingHistoryGrid') smRatingHistoryGrid: GridComponent;
+    smRatingHistoryGridHelper: GridHelper;
+    pivotGridHelper: TipPivotGridHelper;
+    pivotDataSource: PivotGridDataSource;
+    @ViewChild(TipPivotGridComponent) pivotGridComponent: TipPivotGridComponent;
+    poRatingPct: TipQaUiElement[] = [];
+    poRatingQty: TipQaUiElement[] = [];
+    caRating: TipQaUiElement[] = [];
+    ncRating: TipQaUiElement[] = [];
+    riQualityPieces: TipQaUiElement[] = [];
+    riDeliveryLots: TipQaUiElement[] = [];
+    riQualityLots: TipQaUiElement[] = [];
+    riDeliveryPieces: TipQaUiElement[] = [];
+    ratingQuality: TipQaUiElement[] = [];
+    ratingDelivery: TipQaUiElement[] = [];
+    ratingOverall: TipQaUiElement[] = [];
+    individualView: TipQaUiElement[] = [];
+    historyHeader: TipQaUiElement[] = [];
+    performClickOk: (warningMess?: string) => void;
+    smRatingHistoryGridData: any;
+    showRatingHistoryDetailView: boolean;
+    receiving: boolean;
+    updating: any;
+    sortableOptionsSMDrawer: TipUiSortableOptions;
+    sortableOptionsHistoryHeaderView: TipUiSortableOptions;
+    sortableOptionsIndividualView: TipUiSortableOptions;
+    sortableOptionsRatingOverallView: TipUiSortableOptions;
+    sortableOptionsRatingDeliveryView: TipUiSortableOptions;
+    sortableOptionsRatingQualityView: TipUiSortableOptions;
+    sortableOptionsRiDeliveryPiecesView: TipUiSortableOptions;
+    sortableOptionsRiDeliveryLotsView: TipUiSortableOptions;
+    sortableOptionsRiQualityPiecesView: TipUiSortableOptions;
+    sortableOptionsRiQualityLotsView: TipUiSortableOptions;
+    sortableOptionsNcRatingView: TipUiSortableOptions;
+    sortableOptionsCaRatingView: TipUiSortableOptions;
+    sortableOptionsPoQuantityView: TipUiSortableOptions;
+    sortableOptionsPoPercentageView: TipUiSortableOptions;
+    isSmRatingViewOnly: boolean;
+    gridCanEdit: boolean;
+    suppliermasterSelectedRow: any;
+    userCanEdit: boolean;
+    stateName: string;
+    pivotGridContainer: string;
+    pivotGridGenericName: string;
+    pivotGridConfig: any;
 
-        this.location = $location;
-        this.fromState = $stateParams.fromState;
-        this.stateName = $state.current.name;
-        this.supplierMasterDomain = suppliermasterdomain;
-        this.smRatingHistoryService = smRatingHistoryService;
+    constructor(public domain: SupplierMasterDomainNew, public tipSharedService: TipSharedService,
+        public notificationService: NotificationService,
+        public supplierMasterService: SupplierMasterService, public smRatingHistoryService: SmRatingHistoryService) {
+		super('smRatingHistory', domain, tipSharedService, notificationService, supplierMasterService);
+        this.stateName = this.uiRouter.globals.current.name;
+    }
+
+    
+    ngOnInit(): void {
         this.smRatingHistoryGridContainer = 'smRatingHistoryGridContainer';
         this.smRatingHistGenericName = this.enums.SUPPLIER_MASTER_RATINGHIST_GENERIC_NAME;
         this.smRatingHistoryGridConfig = this.getRatingHistoryGridConfig();
-        this.suppliermasterSelectedRow = this.supplierMasterDomain.getSmRecord();
+        this.suppliermasterSelectedRow = this.domain.getSmRecord();
         if (!this.domain.accessMap.tsRatingHistory7) {
             // should never get here as this tab should have been hidden
             this.userCanEdit = false;
             this.warningMessage = this.vari[0].NOT_AUTHORIZED;
-            this.$state.go('error', { "data": this.warningMessage });
+            this.uiRouter.stateService.go('error', { "data": this.warningMessage });
         } else if (this.domain.accessMap.tsRatingHistory7 == "E" && this.domain.accessMap.qic == "E") {
             this.userCanEdit = true;
         } else {
@@ -36,12 +105,11 @@ class SmRatingHistoryController extends SupplierMasterController {
         this.activate();
         this.initUISortingOptions();
         var self = this;
-        $scope.$on('SITE_CODE_CHANGED', function (event, arg) {
+        this.subscribeToEventQueueService(this.domain, "SITE_CODE_CHANGED", () => {
             //self variable is a workaround to access scope variable in events
             self.loadRatingHistoryGrid();
         });
-
-        $scope.$on('SUPPLIER_CHANGED', function (event, arg) {
+        this.subscribeToEventQueueService(this.domain, "SUPPLIER_CHANGED", () => {
             if ( self.domain.currentSupplier.businessUnit != self.userData.businessUnit || self.domain.currentSupplier.rstatus != 'A') {
                 self.domain.setSupplierReadOnly(true);
                 self.setScreenViewOnly();
@@ -54,12 +122,20 @@ class SmRatingHistoryController extends SupplierMasterController {
                     self.gridCanEdit = true;
                 }
                 if ( self.domain.rwChange ) {
-                    self.$state.go(self.stateName, {}, { "reload": self.stateName });
+                    self.uiRouter.stateService.go(self.stateName, {}, { "reload": self.stateName });
                 }
             }
 
             self.loadRatingHistoryGrid();
         });
+    }
+
+    ngOnDestroy(): void {
+        
+    }
+
+    ngAfterViewInit(): void {
+        
     }
 
     activate() {
@@ -70,7 +146,7 @@ class SmRatingHistoryController extends SupplierMasterController {
     }
 
     getRatingHistoryGridConfig() {
-        let gridConfig = new GridController().getGridDefaultConfig();   //Load default config from Grid Component
+        let gridConfig = GridComponent.getGridDefaultConfig(this.smRatingHistoryGridContainer, true);
         gridConfig['columns'] = this.smRatingHistoryService.getListGridColumns(this.vari[0]);
         gridConfig['editing'] = {
             "mode": 'row'
@@ -102,7 +178,7 @@ class SmRatingHistoryController extends SupplierMasterController {
                     "doNotCalculateRating":  true
                 };
                 if (this.userData.suppliers) {
-                    this.$state.go('app.processmonthlyresults.receivingdelivery', params);
+                    this.uiRouter.stateService.go('app.processmonthlyresults.receivingdelivery', params);
                 }
             }
         };
@@ -110,10 +186,10 @@ class SmRatingHistoryController extends SupplierMasterController {
         gridConfig['onContentReady'] = ( e ) => {
             $log.info( 'onContentReady', e );
             superOnContentReady(e);
-            var dataGrid = getGridInstance(this.smRatingHistoryGridContainer);
+            var dataGrid = e.component;
             var keys = dataGrid.getSelectedRowKeys();
             if (keys.length == 0) {
-                e.component.selectRowsByIndexes(0);
+                e.component.selectRowsByIndexes([0]);
             }
         };
 
@@ -125,8 +201,10 @@ class SmRatingHistoryController extends SupplierMasterController {
             }
         };
 
-        gridConfig['stateStoring'] = initGridStateStoring(this, this.smRatingHistoryGridContainer, this.smRatingHistGenericName);
-        gridConfig['onToolbarPreparing'] = (e) => getToolBarConfig(e, this, this.smRatingHistoryGridContainer, this.smRatingHistGenericName, this.gridConfigList, this.vari[0]);
+        gridConfig.stateStoring = this.smRatingHistoryGridHelper.initGridStateStoring();
+        gridConfig.toolbar = this.smRatingHistoryGridHelper.getToolBarConfig(gridConfig.columns);
+        gridConfig.toolbar.items.push(GridHelper.getRefreshConfig(this.vari[0]));
+        gridConfig.toolbar.items.push(GridHelper.activatePivotGrid(this.vari[0], this.pivotGridComponent));
 
         return gridConfig;
     }
@@ -142,8 +220,8 @@ class SmRatingHistoryController extends SupplierMasterController {
         };
         // TODO this is not the _correct_ value for manageSupplierBySiteCode, it needs to be for the supplierBusinessUnit,
         //    not the user business unit
-        this.smRatingHistoryGridData = this.smRatingHistoryService.getSMRatingHistoryData(params)
-            .then(data => {
+        this.smRatingHistoryService.getSMRatingHistoryData(params)
+            .subscribe(data => {
                 $log.info('Received: ', data);
                 if (data.message) {
                     if (data.message.indexOf("exception") >= 0) {
@@ -154,7 +232,7 @@ class SmRatingHistoryController extends SupplierMasterController {
                     if (data.message == "PLEASE_ENTER_SITE_CODE_BEFORE_CONTINUTING") {
                         this.performClickOk = this.navToAddressTab;
                     }
-                    angular.element('#warningMess').modal('show');
+                    showModal('#warningMess');
                 } else {
                     this.smRatingHistoryGridData = data.supplierRatingList;
                     // this.smPwadmin = data.smPwadmin;
@@ -164,13 +242,13 @@ class SmRatingHistoryController extends SupplierMasterController {
             });
     }
 
-    clickedOk() {
+    clickedOk(): void {
         if (this.performClickOk) {
             this.performClickOk("warningMess");
         }
     }
 
-    switchDetailView() {
+    switchDetailView(): void {
         this.showRatingHistoryDetailView = !this.showRatingHistoryDetailView;
         $log.info('switchDetailView', this.showRatingHistoryDetailView);
         if (this.showRatingHistoryDetailView == true) {
@@ -178,176 +256,84 @@ class SmRatingHistoryController extends SupplierMasterController {
         }
     }
 
-    // navigateToIdentificationTab(rowData) {
-    //     $log.info('navigateToIdentificationTab');
-    //     var params = {auditDTO: rowData, fromState: this.fromState};
-    //     $log.info('navigateToCaIdentification', params);
-    //     super.setHeaderInfo(rowData.revision, rowData.smStatus, rowData.whoModified, rowData.dateModified, rowData.smWhoResp, rowData.businessUnit, rowData.smnumber);
-    //     this.navigateToIdentification(params);
-    // }
+
+    getSortableOptionsProperties(viewName: string): TipUiSortableOptions {
+        return {
+            "receive":     () => {
+                this.receiving = true;
+            },
+            "update": () => {
+                if (this.receiving) {
+                    this[viewName].map((i) => {
+                        if (i.validationType == 'D') {
+                            i.validationType = 'O';
+                        }
+                        return i.id;
+                    });
+                    this.receiving = false;
+                }
+                this.updating = true;
+            },
+            "stop": () => {
+                if (this.updating) {
+                    this.updateSmRatingHist();
+                }
+                this.updating = false;
+            }
+        };
+    }
 
     /** initUISortingOptions sets the bootstrap ui-sortable options. these allow ui fields to be dragged and dropped. */
     initUISortingOptions() {
-        this.sortableOptionsSMDrawer = {
-            "connectWith": '#SMRatingHistoryDetailParentId .tipitem',
-            'ui-floating': true,
-            "stop":        (e, ui) => {
-                var logEntry = this.adminDrawerView.map(function (i) {
-                    return i.id;
-                }).join(', ');
-            }
-        };
-        this.sortableOptionsHistoryHeaderView = {
-            "connectWith": '#SMRatingHistoryDetailParentId .tipitem',
-            'ui-floating': true,
-            "stop":        (e, ui) => {
-                var logEntry = this.historyHeader.map(function (i) {
-                    return i.id;
-                }).join(', ');
-            }
-        };
-        this.sortableOptionsIndividualView = {
-            "connectWith": '#SMRatingHistoryDetailParentId .tipitem',
-            'ui-floating': true,
-            "stop":        (e, ui) => {
-                var logEntry = this.individualView.map(function (i) {
-                    return i.id;
-                }).join(', ');
-            }
-        };
-        this.sortableOptionsRatingOverallView = {
-            "connectWith": '#SMRatingHistoryDetailParentId .tipitem',
-            'ui-floating': true,
-            "stop":        (e, ui) => {
-                var logEntry = this.ratingOverall.map(function (i) {
-                    return i.id;
-                }).join(', ');
-            }
-        };
-        this.sortableOptionsRatingDeliveryView = {
-            "connectWith": '#SMRatingHistoryDetailParentId .tipitem',
-            'ui-floating': true,
-            "stop":        (e, ui) => {
-                var logEntry = this.ratingDelivery.map(function (i) {
-                    return i.id;
-                }).join(', ');
-            }
-        };
-        this.sortableOptionsRatingQualityView = {
-            "connectWith": '#SMRatingHistoryDetailParentId .tipitem',
-            'ui-floating': true,
-            "stop":        (e, ui) => {
-                var logEntry = this.ratingQuality.map(function (i) {
-                    return i.id;
-                }).join(', ');
-            }
-        };
-        this.sortableOptionsRiDeliveryPiecesView = {
-            "connectWith": '#SMRatingHistoryDetailParentId .tipitem',
-            'ui-floating': true,
-            "stop":        (e, ui) => {
-                var logEntry = this.riDeliveryPieces.map(function (i) {
-                    return i.id;
-                }).join(', ');
-            }
-        };
-        this.sortableOptionsRiDeliveryLotsView = {
-            "connectWith": '#SMRatingHistoryDetailParentId .tipitem',
-            'ui-floating': true,
-            "stop":        (e, ui) => {
-                var logEntry = this.riDeliveryLots.map(function (i) {
-                    return i.id;
-                }).join(', ');
-            }
-        };
-        this.sortableOptionsRiQualityPiecesView = {
-            "connectWith": '#SMRatingHistoryDetailParentId .tipitem',
-            'ui-floating': true,
-            "stop":        (e, ui) => {
-                var logEntry = this.riQualityPieces.map(function (i) {
-                    return i.id;
-                }).join(', ');
-            }
-        };
-        this.sortableOptionsRiQualityLotsView = {
-            "connectWith": '#SMRatingHistoryDetailParentId .tipitem',
-            'ui-floating': true,
-            "stop":        (e, ui) => {
-                var logEntry = this.riQualityLots.map(function (i) {
-                    return i.id;
-                }).join(', ');
-            }
-        };
-        this.sortableOptionsNcRatingView = {
-            "connectWith": '#SMRatingHistoryDetailParentId .tipitem',
-            'ui-floating': true,
-            "stop":        (e, ui) => {
-                var logEntry = this.NcRating.map(function (i) {
-                    return i.id;
-                }).join(', ');
-            }
-        };
-        this.sortableOptionsCaRatingView = {
-            "connectWith": '#SMRatingHistoryDetailParentId .tipitem',
-            'ui-floating': true,
-            "stop":        (e, ui) => {
-                var logEntry = this.CaRating.map(function (i) {
-                    return i.id;
-                }).join(', ');
-            }
-        };
-        this.sortableOptionsPoQuantityView = {
-            "connectWith": '#SMRatingHistoryDetailParentId .tipitem',
-            'ui-floating': true,
-            "stop":        (e, ui) => {
-                var logEntry = this.CaRating.map(function (i) {
-                    return i.id;
-                }).join(', ');
-            }
-        };
-        this.sortableOptionsPoPercentageView = {
-            "connectWith": '#SMRatingHistoryDetailParentId .tipitem',
-            'ui-floating': true,
-            "stop":        (e, ui) => {
-                var logEntry = this.CaRating.map(function (i) {
-                    return i.id;
-                }).join(', ');
-            }
-        };
+        this.sortableOptionsSMDrawer = this.getSortableOptionsProperties("adminDrawerView");
+        this.sortableOptionsHistoryHeaderView = this.getSortableOptionsProperties("historyHeader");
+        this.sortableOptionsIndividualView = this.getSortableOptionsProperties("individualView");
+        this.sortableOptionsRatingOverallView = this.getSortableOptionsProperties("ratingOverall");
+        this.sortableOptionsRatingDeliveryView = this.getSortableOptionsProperties("ratingDelivery");
+        this.sortableOptionsRatingQualityView = this.getSortableOptionsProperties("ratingQuality");
+        this.sortableOptionsRiDeliveryPiecesView = this.getSortableOptionsProperties("riDeliveryPieces");
+        this.sortableOptionsRiDeliveryLotsView = this.getSortableOptionsProperties("riDeliveryLots");
+        this.sortableOptionsRiQualityPiecesView = this.getSortableOptionsProperties("riQualityPieces");
+        this.sortableOptionsRiQualityLotsView = this.getSortableOptionsProperties("riQualityLots");
+        this.sortableOptionsNcRatingView = this.getSortableOptionsProperties("NcRating");
+        this.sortableOptionsCaRatingView = this.getSortableOptionsProperties("CaRating");
+        this.sortableOptionsPoQuantityView = this.getSortableOptionsProperties("poRatingQty");
+        this.sortableOptionsPoPercentageView = this.getSortableOptionsProperties("poRatingPct");
+    }
+
+    updateSmRatingHist(): void {
+        // No Nothing. Added to complete generic Structure.
     }
 
     assignViewDataSources(historyHeader, individualView, ratingOverall, ratingDelivery, ratingQuality, riDeliveryPieces, riDeliveryLots, riQualityPieces, riQualityLots, ncRating, caRating, poRatingQty, poRatingPct, adminDrawerView) {
         $log.info('assignViewDataSources');
-        this.assignUILayoutDataSources(historyHeader);    // non-collapsed
-        this.assignUILayoutDataSources(individualView);   // Blended - Rating Last Calculated
-        this.assignUILayoutDataSources(ratingOverall);    // Blended - Overall column
-        this.assignUILayoutDataSources(ratingDelivery);   // Blended - Delivery column
-        this.assignUILayoutDataSources(ratingQuality);    // Blended - Quality column
-        this.assignUILayoutDataSources(riDeliveryPieces); // Receiving?
-        this.assignUILayoutDataSources(riDeliveryLots);   // Receiving?
-        this.assignUILayoutDataSources(riQualityPieces);  // Receiving?
-        this.assignUILayoutDataSources(riQualityLots);    // Receiving?
-        this.assignUILayoutDataSources(ncRating);         // NC/CA?
-        this.assignUILayoutDataSources(caRating);         // NC/CA?
-        this.assignUILayoutDataSources(poRatingQty);      // PO?
-        this.assignUILayoutDataSources(poRatingPct);      // PO?
-        this.assignUILayoutDataSources(adminDrawerView);  // empty
+        uiLayoutUtils.setEmptyDataSourceIfNullAndDefaultValues(historyHeader);    // non-collapsed
+        uiLayoutUtils.setEmptyDataSourceIfNullAndDefaultValues(individualView);   // Blended - Rating Last Calculated
+        uiLayoutUtils.setEmptyDataSourceIfNullAndDefaultValues(ratingOverall);    // Blended - Overall column
+        uiLayoutUtils.setEmptyDataSourceIfNullAndDefaultValues(ratingDelivery);   // Blended - Delivery column
+        uiLayoutUtils.setEmptyDataSourceIfNullAndDefaultValues(ratingQuality);    // Blended - Quality column
+        uiLayoutUtils.setEmptyDataSourceIfNullAndDefaultValues(riDeliveryPieces); // Receiving?
+        uiLayoutUtils.setEmptyDataSourceIfNullAndDefaultValues(riDeliveryLots);   // Receiving?
+        uiLayoutUtils.setEmptyDataSourceIfNullAndDefaultValues(riQualityPieces);  // Receiving?
+        uiLayoutUtils.setEmptyDataSourceIfNullAndDefaultValues(riQualityLots);    // Receiving?
+        uiLayoutUtils.setEmptyDataSourceIfNullAndDefaultValues(ncRating);         // NC/CA?
+        uiLayoutUtils.setEmptyDataSourceIfNullAndDefaultValues(caRating);         // NC/CA?
+        uiLayoutUtils.setEmptyDataSourceIfNullAndDefaultValues(poRatingQty);      // PO?
+        uiLayoutUtils.setEmptyDataSourceIfNullAndDefaultValues(poRatingPct);      // PO?
+        uiLayoutUtils.setEmptyDataSourceIfNullAndDefaultValues(adminDrawerView);  // empty
     }
 
-    loadUILayout() {
-        $log.info('loadUILayout');
+    loadUILayoutRatingHist(): void {
+        $log.info('loadUILayoutRatingHist');
         this.defaultUiFields();
         let combinedArrayOfAllSection = [ this.historyHeader, this.individualView, this.ratingOverall, this.ratingDelivery, this.ratingQuality, this.riDeliveryPieces, this.riDeliveryLots, this.riQualityPieces, this.riQualityLots, this.ncRating, this.caRating, this.poRatingQty, this.poRatingPct, this.adminDrawerView ];
-        this.lookUp = super.createAndLoadLookUpMap(combinedArrayOfAllSection);
+        this.lookUp = uiLayoutUtils.createAndLoadLookUpMap(combinedArrayOfAllSection);
     }
 
     loadSMCurrentRatingData() {
         $log.info('loadSMCurrentRatingData');
-        this.loadUILayout();
+        this.loadUILayoutRatingHist();
         this.assignViewDataSources(this.historyHeader, this.individualView, this.ratingOverall, this.ratingDelivery, this.ratingQuality, this.riDeliveryPieces, this.riDeliveryLots, this.riQualityPieces, this.riQualityLots, this.ncRating, this.caRating, this.poRatingQty, this.poRatingPct, this.adminDrawerView);
-        // if(this.suppliermasterSelectedRow){
-        //     this.loadCurrentRatings();
-        // }
     }
 
     defaultUiFields() {
@@ -363,7 +349,7 @@ class SmRatingHistoryController extends SupplierMasterController {
                 "isReadOnly":     true,
                 "isRequired":     false,
                 "drawRedBorder":  false,
-                "dataSourceName": "currentRating",
+                "dataSource": this.currentRating,
                 "bindValue":      "siteCode",
             },
             {
@@ -374,7 +360,7 @@ class SmRatingHistoryController extends SupplierMasterController {
                 "isReadOnly":     true,
                 "isRequired":     false,
                 "drawRedBorder":  false,
-                "dataSourceName": "currentRating",
+                "dataSource": this.currentRating,
                 "bindValue":      "ratingMonth",
             },
             {
@@ -385,7 +371,7 @@ class SmRatingHistoryController extends SupplierMasterController {
                 "isReadOnly":     true,
                 "isRequired":     false,
                 "drawRedBorder":  false,
-                "dataSourceName": "currentRating",
+                "dataSource": this.currentRating,
                 "bindValue":      "ratingYear",
             },
             {
@@ -396,7 +382,7 @@ class SmRatingHistoryController extends SupplierMasterController {
                 "isReadOnly":     true,
                 "isRequired":     false,
                 "drawRedBorder":  false,
-                "dataSourceName": "currentRating",
+                "dataSource": this.currentRating,
                 "bindValue":      "riActivity",
             },
             {
@@ -407,7 +393,7 @@ class SmRatingHistoryController extends SupplierMasterController {
                 "isReadOnly":     true,
                 "isRequired":     false,
                 "drawRedBorder":  false,
-                "dataSourceName": "currentRating",
+                "dataSource": this.currentRating,
                 "bindValue":      "ncActivity",
             },
             {
@@ -418,7 +404,7 @@ class SmRatingHistoryController extends SupplierMasterController {
                 "isReadOnly":     true,
                 "isRequired":     false,
                 "drawRedBorder":  false,
-                "dataSourceName": "currentRating",
+                "dataSource": this.currentRating,
                 "bindValue":      "poActivity",
             }
         ];
@@ -432,7 +418,7 @@ class SmRatingHistoryController extends SupplierMasterController {
                 "isReadOnly":     true,
                 "isRequired":     false,
                 "drawRedBorder":  false,
-                "dataSourceName": "currentRating",
+                "dataSource": this.currentRating,
                 "bindValue":      "riQuality",
             },
             {
@@ -443,7 +429,7 @@ class SmRatingHistoryController extends SupplierMasterController {
                 "isReadOnly":     true,
                 "isRequired":     false,
                 "drawRedBorder":  false,
-                "dataSourceName": "currentRating",
+                "dataSource": this.currentRating,
                 "bindValue":      "riDelivery",
             },
             {
@@ -454,7 +440,7 @@ class SmRatingHistoryController extends SupplierMasterController {
                 "isReadOnly":     true,
                 "isRequired":     false,
                 "drawRedBorder":  false,
-                "dataSourceName": "currentRating",
+                "dataSource": this.currentRating,
                 "bindValue":      "poDelivery",
             },
             {
@@ -465,7 +451,7 @@ class SmRatingHistoryController extends SupplierMasterController {
                 "isReadOnly":     true,
                 "isRequired":     false,
                 "drawRedBorder":  false,
-                "dataSourceName": "currentRating",
+                "dataSource": this.currentRating,
                 "bindValue":      "dpmo",
             },
             {
@@ -476,7 +462,7 @@ class SmRatingHistoryController extends SupplierMasterController {
                 "isReadOnly":     true,
                 "isRequired":     false,
                 "drawRedBorder":  false,
-                "dataSourceName": "currentRating",
+                "dataSource": this.currentRating,
                 "bindValue":      "ncOverallFinal",
             },
             {
@@ -487,7 +473,7 @@ class SmRatingHistoryController extends SupplierMasterController {
                 "isReadOnly":     true,
                 "isRequired":     false,
                 "drawRedBorder":  false,
-                "dataSourceName": "currentRating",
+                "dataSource": this.currentRating,
                 "bindValue":      "caRate",
             },
             {
@@ -498,7 +484,7 @@ class SmRatingHistoryController extends SupplierMasterController {
                 "isReadOnly":     true,
                 "isRequired":     false,
                 "drawRedBorder":  false,
-                "dataSourceName": "currentRating",
+                "dataSource": this.currentRating,
                 "bindValue":      "qmiOverall",
             }
         ];
@@ -513,7 +499,7 @@ class SmRatingHistoryController extends SupplierMasterController {
                 "isReadOnly":     true,
                 "isRequired":     false,
                 "drawRedBorder":  false,
-                "dataSourceName": "currentRating",
+                "dataSource": this.currentRating,
                 "bindValue":      "overall1Month",
             },
             {
@@ -524,7 +510,7 @@ class SmRatingHistoryController extends SupplierMasterController {
                 "isReadOnly":     true,
                 "isRequired":     false,
                 "drawRedBorder":  false,
-                "dataSourceName": "currentRating",
+                "dataSource": this.currentRating,
                 "bindValue":      "overall3Month",
             },
             {
@@ -535,7 +521,7 @@ class SmRatingHistoryController extends SupplierMasterController {
                 "isReadOnly":     true,
                 "isRequired":     false,
                 "drawRedBorder":  false,
-                "dataSourceName": "currentRating",
+                "dataSource": this.currentRating,
                 "bindValue":      "overall6Month",
             },
             {
@@ -546,7 +532,7 @@ class SmRatingHistoryController extends SupplierMasterController {
                 "isReadOnly":     true,
                 "isRequired":     false,
                 "drawRedBorder":  false,
-                "dataSourceName": "currentRating",
+                "dataSource": this.currentRating,
                 "bindValue":      "overall12Month",
             }
         ];
@@ -560,7 +546,7 @@ class SmRatingHistoryController extends SupplierMasterController {
                 "isReadOnly":     true,
                 "isRequired":     false,
                 "drawRedBorder":  false,
-                "dataSourceName": "currentRating",
+                "dataSource": this.currentRating,
                 "bindValue":      "delivery1Month",
             },
             {
@@ -571,7 +557,7 @@ class SmRatingHistoryController extends SupplierMasterController {
                 "isReadOnly":     true,
                 "isRequired":     false,
                 "drawRedBorder":  false,
-                "dataSourceName": "currentRating",
+                "dataSource": this.currentRating,
                 "bindValue":      "delivery3Month",
             },
             {
@@ -582,7 +568,7 @@ class SmRatingHistoryController extends SupplierMasterController {
                 "isReadOnly":     true,
                 "isRequired":     false,
                 "drawRedBorder":  false,
-                "dataSourceName": "currentRating",
+                "dataSource": this.currentRating,
                 "bindValue":      "delivery6Month",
             },
             {
@@ -593,7 +579,7 @@ class SmRatingHistoryController extends SupplierMasterController {
                 "isReadOnly":     true,
                 "isRequired":     false,
                 "drawRedBorder":  false,
-                "dataSourceName": "currentRating",
+                "dataSource": this.currentRating,
                 "bindValue":      "delivery12Month",
             }
         ];
@@ -607,7 +593,7 @@ class SmRatingHistoryController extends SupplierMasterController {
                 "isReadOnly":     true,
                 "isRequired":     false,
                 "drawRedBorder":  false,
-                "dataSourceName": "currentRating",
+                "dataSource": this.currentRating,
                 "bindValue":      "quality1Month",
             },
             {
@@ -618,7 +604,7 @@ class SmRatingHistoryController extends SupplierMasterController {
                 "isReadOnly":     true,
                 "isRequired":     false,
                 "drawRedBorder":  false,
-                "dataSourceName": "currentRating",
+                "dataSource": this.currentRating,
                 "bindValue":      "quality3Month",
             },
             {
@@ -629,7 +615,7 @@ class SmRatingHistoryController extends SupplierMasterController {
                 "isReadOnly":     true,
                 "isRequired":     false,
                 "drawRedBorder":  false,
-                "dataSourceName": "currentRating",
+                "dataSource": this.currentRating,
                 "bindValue":      "quality6Month",
             },
             {
@@ -640,7 +626,7 @@ class SmRatingHistoryController extends SupplierMasterController {
                 "isReadOnly":     true,
                 "isRequired":     false,
                 "drawRedBorder":  false,
-                "dataSourceName": "currentRating",
+                "dataSource": this.currentRating,
                 "bindValue":      "quality12Month",
             }
         ];
@@ -654,7 +640,7 @@ class SmRatingHistoryController extends SupplierMasterController {
                 "isReadOnly":     true,
                 "isRequired":     false,
                 "drawRedBorder":  false,
-                "dataSourceName": "currentRating",
+                "dataSource": this.currentRating,
                 "bindValue":      "piecesTotal",
             },
             {
@@ -665,7 +651,7 @@ class SmRatingHistoryController extends SupplierMasterController {
                 "isReadOnly":     true,
                 "isRequired":     false,
                 "drawRedBorder":  false,
-                "dataSourceName": "currentRating",
+                "dataSource": this.currentRating,
                 "bindValue":      "piecesEarly",
             },
             {
@@ -676,7 +662,7 @@ class SmRatingHistoryController extends SupplierMasterController {
                 "isReadOnly":     true,
                 "isRequired":     false,
                 "drawRedBorder":  false,
-                "dataSourceName": "currentRating",
+                "dataSource": this.currentRating,
                 "bindValue":      "piecesLate",
             },
             {
@@ -687,7 +673,7 @@ class SmRatingHistoryController extends SupplierMasterController {
                 "isReadOnly":     true,
                 "isRequired":     false,
                 "drawRedBorder":  false,
-                "dataSourceName": "currentRating",
+                "dataSource": this.currentRating,
                 "bindValue":      "qtyPercentEarly",
             },
             {
@@ -698,7 +684,7 @@ class SmRatingHistoryController extends SupplierMasterController {
                 "isReadOnly":     true,
                 "isRequired":     false,
                 "drawRedBorder":  false,
-                "dataSourceName": "currentRating",
+                "dataSource": this.currentRating,
                 "bindValue":      "qtyPercentLate",
             },
             {
@@ -709,7 +695,7 @@ class SmRatingHistoryController extends SupplierMasterController {
                 "isReadOnly":     true,
                 "isRequired":     false,
                 "drawRedBorder":  false,
-                "dataSourceName": "currentRating",
+                "dataSource": this.currentRating,
                 "bindValue":      "qtyPercentOnTime",
             },
             {
@@ -720,7 +706,7 @@ class SmRatingHistoryController extends SupplierMasterController {
                 "isReadOnly":     true,
                 "isRequired":     false,
                 "drawRedBorder":  false,
-                "dataSourceName": "currentRating",
+                "dataSource": this.currentRating,
                 "bindValue":      "riDelivery",
             }
         ];
@@ -734,7 +720,7 @@ class SmRatingHistoryController extends SupplierMasterController {
                 "isReadOnly":     true,
                 "isRequired":     false,
                 "drawRedBorder":  false,
-                "dataSourceName": "currentRating",
+                "dataSource": this.currentRating,
                 "bindValue":      "lotTotal",
             },
             {
@@ -745,7 +731,7 @@ class SmRatingHistoryController extends SupplierMasterController {
                 "isReadOnly":     true,
                 "isRequired":     false,
                 "drawRedBorder":  false,
-                "dataSourceName": "currentRating",
+                "dataSource": this.currentRating,
                 "bindValue":      "lotEarly",
             },
             {
@@ -756,7 +742,7 @@ class SmRatingHistoryController extends SupplierMasterController {
                 "isReadOnly":     true,
                 "isRequired":     false,
                 "drawRedBorder":  false,
-                "dataSourceName": "currentRating",
+                "dataSource": this.currentRating,
                 "bindValue":      "lotLate",
             },
             {
@@ -767,7 +753,7 @@ class SmRatingHistoryController extends SupplierMasterController {
                 "isReadOnly":     true,
                 "isRequired":     false,
                 "drawRedBorder":  false,
-                "dataSourceName": "currentRating",
+                "dataSource": this.currentRating,
                 "bindValue":      "lotPercentEarly",
             },
             {
@@ -778,7 +764,7 @@ class SmRatingHistoryController extends SupplierMasterController {
                 "isReadOnly":     true,
                 "isRequired":     false,
                 "drawRedBorder":  false,
-                "dataSourceName": "currentRating",
+                "dataSource": this.currentRating,
                 "bindValue":      "lotPercentLate",
             },
             {
@@ -789,7 +775,7 @@ class SmRatingHistoryController extends SupplierMasterController {
                 "isReadOnly":     true,
                 "isRequired":     false,
                 "drawRedBorder":  false,
-                "dataSourceName": "currentRating",
+                "dataSource": this.currentRating,
                 "bindValue":      "lotPercentOnTime",
             }
         ];
@@ -803,7 +789,7 @@ class SmRatingHistoryController extends SupplierMasterController {
                 "isReadOnly":     true,
                 "isRequired":     false,
                 "drawRedBorder":  false,
-                "dataSourceName": "currentRating",
+                "dataSource": this.currentRating,
                 "bindValue":      "piecesAccept",
             },
             {
@@ -814,7 +800,7 @@ class SmRatingHistoryController extends SupplierMasterController {
                 "isReadOnly":     true,
                 "isRequired":     false,
                 "drawRedBorder":  false,
-                "dataSourceName": "currentRating",
+                "dataSource": this.currentRating,
                 "bindValue":      "piecesReject",
             },
             {
@@ -825,7 +811,7 @@ class SmRatingHistoryController extends SupplierMasterController {
                 "isReadOnly":     true,
                 "isRequired":     false,
                 "drawRedBorder":  false,
-                "dataSourceName": "currentRating",
+                "dataSource": this.currentRating,
                 "bindValue":      "piecesPercentAccept",
             }
         ];
@@ -839,7 +825,7 @@ class SmRatingHistoryController extends SupplierMasterController {
                 "isReadOnly":     true,
                 "isRequired":     false,
                 "drawRedBorder":  false,
-                "dataSourceName": "currentRating",
+                "dataSource": this.currentRating,
                 "bindValue":      "lotAccept",
             },
             {
@@ -850,7 +836,7 @@ class SmRatingHistoryController extends SupplierMasterController {
                 "isReadOnly":     true,
                 "isRequired":     false,
                 "drawRedBorder":  false,
-                "dataSourceName": "currentRating",
+                "dataSource": this.currentRating,
                 "bindValue":      "lotReject",
             },
             {
@@ -861,7 +847,7 @@ class SmRatingHistoryController extends SupplierMasterController {
                 "isReadOnly":     true,
                 "isRequired":     false,
                 "drawRedBorder":  false,
-                "dataSourceName": "currentRating",
+                "dataSource": this.currentRating,
                 "bindValue":      "lotPercentAccept",
             },
             {
@@ -872,7 +858,7 @@ class SmRatingHistoryController extends SupplierMasterController {
                 "isReadOnly":     true,
                 "isRequired":     false,
                 "drawRedBorder":  false,
-                "dataSourceName": "currentRating",
+                "dataSource": this.currentRating,
                 "bindValue":      "riQuality",
             },
             {
@@ -883,7 +869,7 @@ class SmRatingHistoryController extends SupplierMasterController {
                 "isReadOnly":     true,
                 "isRequired":     false,
                 "drawRedBorder":  false,
-                "dataSourceName": "currentRating",
+                "dataSource": this.currentRating,
                 "bindValue":      "dpmo",
             }
         ];
@@ -897,7 +883,7 @@ class SmRatingHistoryController extends SupplierMasterController {
                 "isReadOnly":     true,
                 "isRequired":     false,
                 "drawRedBorder":  false,
-                "dataSourceName": "currentRating",
+                "dataSource": this.currentRating,
                 "bindValue":      "ncOverallLots",
             },
             {
@@ -908,7 +894,7 @@ class SmRatingHistoryController extends SupplierMasterController {
                 "isReadOnly":     true,
                 "isRequired":     false,
                 "drawRedBorder":  false,
-                "dataSourceName": "currentRating",
+                "dataSource": this.currentRating,
                 "bindValue":      "ncOverallPieces",
             },
             {
@@ -919,7 +905,7 @@ class SmRatingHistoryController extends SupplierMasterController {
                 "isReadOnly":     true,
                 "isRequired":     false,
                 "drawRedBorder":  false,
-                "dataSourceName": "currentRating",
+                "dataSource": this.currentRating,
                 "bindValue":      "ncOverallFinal",
             }
         ];
@@ -933,7 +919,7 @@ class SmRatingHistoryController extends SupplierMasterController {
                 "isReadOnly":     true,
                 "isRequired":     false,
                 "drawRedBorder":  false,
-                "dataSourceName": "currentRating",
+                "dataSource": this.currentRating,
                 "bindValue":      "caTotal",
             },
             {
@@ -944,7 +930,7 @@ class SmRatingHistoryController extends SupplierMasterController {
                 "isReadOnly":     true,
                 "isRequired":     false,
                 "drawRedBorder":  false,
-                "dataSourceName": "currentRating",
+                "dataSource": this.currentRating,
                 "bindValue":      "caLateResponse",
             },
             {
@@ -955,7 +941,7 @@ class SmRatingHistoryController extends SupplierMasterController {
                 "isReadOnly":     true,
                 "isRequired":     false,
                 "drawRedBorder":  false,
-                "dataSourceName": "currentRating",
+                "dataSource": this.currentRating,
                 "bindValue":      "caLateAction",
             },
             {
@@ -966,7 +952,7 @@ class SmRatingHistoryController extends SupplierMasterController {
                 "isReadOnly":     true,
                 "isRequired":     false,
                 "drawRedBorder":  false,
-                "dataSourceName": "currentRating",
+                "dataSource": this.currentRating,
                 "bindValue":      "caRate",
             }
         ];
@@ -980,7 +966,7 @@ class SmRatingHistoryController extends SupplierMasterController {
                 "isReadOnly":     true,
                 "isRequired":     false,
                 "drawRedBorder":  false,
-                "dataSourceName": "currentRating",
+                "dataSource": this.currentRating,
                 "bindValue":      "poQtyOrdered",
             },
             {
@@ -991,7 +977,7 @@ class SmRatingHistoryController extends SupplierMasterController {
                 "isReadOnly":     true,
                 "isRequired":     false,
                 "drawRedBorder":  false,
-                "dataSourceName": "currentRating",
+                "dataSource": this.currentRating,
                 "bindValue":      "poQtyReceived",
             },
             {
@@ -1002,7 +988,7 @@ class SmRatingHistoryController extends SupplierMasterController {
                 "isReadOnly":     true,
                 "isRequired":     false,
                 "drawRedBorder":  false,
-                "dataSourceName": "currentRating",
+                "dataSource": this.currentRating,
                 "bindValue":      "poQtyOutstanding",
             },
             {
@@ -1013,7 +999,7 @@ class SmRatingHistoryController extends SupplierMasterController {
                 "isReadOnly":     true,
                 "isRequired":     false,
                 "drawRedBorder":  false,
-                "dataSourceName": "currentRating",
+                "dataSource": this.currentRating,
                 "bindValue":      "poQtyEarly",
             },
             {
@@ -1024,7 +1010,7 @@ class SmRatingHistoryController extends SupplierMasterController {
                 "isReadOnly":     true,
                 "isRequired":     false,
                 "drawRedBorder":  false,
-                "dataSourceName": "currentRating",
+                "dataSource": this.currentRating,
                 "bindValue":      "poQtyLate",
             }
         ];
@@ -1038,7 +1024,7 @@ class SmRatingHistoryController extends SupplierMasterController {
                 "isReadOnly":     true,
                 "isRequired":     false,
                 "drawRedBorder":  false,
-                "dataSourceName": "currentRating",
+                "dataSource": this.currentRating,
                 "bindValue":      "poPercentOutstanding",
             },
             {
@@ -1049,7 +1035,7 @@ class SmRatingHistoryController extends SupplierMasterController {
                 "isReadOnly":     true,
                 "isRequired":     false,
                 "drawRedBorder":  false,
-                "dataSourceName": "currentRating",
+                "dataSource": this.currentRating,
                 "bindValue":      "poPercentEarly",
             },
             {
@@ -1060,7 +1046,7 @@ class SmRatingHistoryController extends SupplierMasterController {
                 "isReadOnly":     true,
                 "isRequired":     false,
                 "drawRedBorder":  false,
-                "dataSourceName": "currentRating",
+                "dataSource": this.currentRating,
                 "bindValue":      "poPercentLate",
             },
             {
@@ -1071,7 +1057,7 @@ class SmRatingHistoryController extends SupplierMasterController {
                 "isReadOnly":     true,
                 "isRequired":     false,
                 "drawRedBorder":  false,
-                "dataSourceName": "currentRating",
+                "dataSource": this.currentRating,
                 "bindValue":      "poDelivery",
             }
         ];
@@ -1092,5 +1078,3 @@ class SmRatingHistoryController extends SupplierMasterController {
         this.gridCanEdit = false;
     }
 }
-
-export default SmRatingHistoryController;

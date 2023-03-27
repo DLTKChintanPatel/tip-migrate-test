@@ -2624,6 +2624,8 @@ import { VendorSurveyResponseDTO } from './dto/vendorSurveyResponseDTO.model';
 import { VendorSurveyCreateOrUpdateRequestDTO } from './dto/vendorSurveyCreateOrUpdateRequestDTO.model';
 import { VendorSurveyCreateOrUpdateResponseDTO } from './dto/vendorSurveyCreateOrUpdateResponseDTO.model';
 import { SupplierRatingDTO } from './dto/supplierRatingDTO.model';
+import { SupplierRatingHistoryRequestDTO } from './dto/supplierRatingHistoryRequestDTO.model';
+import { SupplierRatingListDTO } from './dto/supplierRatingListDTO.model';
 
 const HTTP = new WeakMap();
 const Q = new WeakMap();
@@ -11364,6 +11366,10 @@ getSecGrpToRskTypeRelList(params: SecGrpRelListRequestDTO) {
 
     getCurrentRating(request: BaseSupplierRequestDTO) {
         return this.doPut<SupplierRatingDTO>('SupplierPerformance/getCurrentRatings', request);
+    }
+
+    getSMRatingHistory(params: SupplierRatingHistoryRequestDTO) {
+        return this.doPut<SupplierRatingListDTO>('SupplierPerformance/getRatingHistory', params);
     }
 
 }

@@ -1,40 +1,34 @@
 <div role="tabpanel" class="tab-pane active" id="tab_ratingHistory">
-    <div id="SMRatingHistoryParentId" class="white-bk" ng-show="!vm.showRatingHistoryDetailView">
+    <div id="SMRatingHistoryParentId" class="white-bk" *ngIf="!showRatingHistoryDetailView">
         <div class="row">
         </div>
-        <tipgrid 
-            gridcontainer="vm.smRatingHistoryGridContainer" 
-            gridconfig="vm.smRatingHistoryGridConfig" 
-            results="vm.smRatingHistoryGridData" 
-            gridcanedit="vm.gridCanEdit"
-            stategenericname= "vm.smRatingHistGenericName"
-            selectedgridlayoutconfig= "vm.selectedGridLayoutConfig[vm.smRatingHistoryGridContainer]" 
-            lang= "vm.vari[0]"
-            securitygroups= "vm.securityGroups"
-            savestate= "vm.saveGridConfigOkClick"
-            deletestate= "vm.onGridConfigDeleteClick"
-            pagescope= "vm">
-        </tipgrid>
+        <tip-grid-angular
+            #smListGrid
+            [gridContainer]="smRatingHistoryGridContainer" 
+            [gridConfig]="smRatingHistoryGridConfig"
+            [results]="smRatingHistoryGridData" 
+            [stateGenericName]="smRatingHistGenericName" 
+            [gridHelper]="smRatingHistoryGridHelper"
+            [lang]="vari[0]">
+        </tip-grid-angular>  
         <div style="clear: both;"></div>
-        <!-- Detail button is not required, navigate to process monthly screen instead   -->
-        <!-- <div class="margin-betn-panels">
-            <div class="fixed-footer-button">
-                <div class="div-display-inline">
-                    <button class="btn btn-primary btn-md" type="button" name="button" ng-click="vm.switchDetailView()" ng-disabled="vm.isSmRatingViewOnly">Detail</button>
-                </div>
-            </div>
-        </div> -->
     </div>
 
-    <!-- <tipadminuidrawer sortable-obptions="vm.sortableOptionsSMDrawer" elements-array="vm.adminDrawerView" lang="vm.vari[0]" is-visible="true"></tipadminuidrawer> -->
 
-    <div id="SMRatingHistoryDetailParentId" class="white-bk" ng-show="vm.showRatingHistoryDetailView">
-        <div class="tipitem margin-betn-divs" ui-sortable="vm.showRatingHistoryDetailView" ng-model="vm.historyHeader">
-            <div ng-class="{'form-group col-xs-12 col-sm-6 col-md-4': element.width == null && element.isVisible" ng-if="element.isVisible" ng-repeat="element in vm.historyHeader">
-                <tipqaui element="element" lang="vm.vari[0]"></tipqaui>
+    <div id="SMRatingHistoryDetailParentId" class="white-bk" *ngIf="showRatingHistoryDetailView">
+        <tip-ui-sortable
+            connectWith="#SMRatingHistoryDetailParentId .tipitem" 
+            className="row tipitem margin-betn-divs"
+            [(list)]="historyHeader"
+            [options]="sortableOptionsHistoryHeaderView"
+            *ngIf="isFromSupplierCategoryUIConfig || (historyHeader && historyHeader.length > 0)">
+            <div *ngFor="let element of historyHeader"
+                class="tip-ui-sortable-item"
+                [ngClass]="{'form-group col-xs-12 col-sm-6 col-md-4 col-lg-3': element.isVisible}" >
+                <tip-qa-ui [lang]="vari[0]" [element]="element"></tip-qa-ui>
             </div>
             <div style="clear: both;"></div>
-        </div>
+        </tip-ui-sortable>
 
         <div class="panel-group" id="accordionReceiver">
             <div class="row margin-betn-panels">
@@ -42,44 +36,81 @@
                     <div class="panel panel-default panel-border" id="panelReceiving">
                         <div class="panel-heading">
                             <h4 class="panel-title">
-                                <a data-toggle="collapse" data-target="#collapseReceiving" class="collapsed">{{vm.vari[0].RECEIVING}}</a>
+                                <a data-toggle="collapse" data-target="#collapseReceiving" class="collapsed">{{vari[0].RECEIVING}}</a>
                             </h4>
                         </div>
                         <div id="collapseReceiving" class="panel-collapse collapse">
                             <div class="panel-body">
                                 <div class="row">
-                                    <div class="tipitem col-md-2" ui-sortable="vm.sortableOptionsRiDeliveryPiecesView" ng-model="vm.riDeliveryPieces">
+                                    
+                                    <div class="tipitem col-md-2">
                                         <div>
-                                            <label>{{vm.vari[0].DELIVERY}}</label>
+                                            <label>{{vari[0].DELIVERY}}</label>
                                         </div>
-                                        <div class="form-group col-xs-12 col-sm-12 col-md-12" ng-repeat="element in vm.riDeliveryPieces">
-                                            <tipqaui element="element" lang="vm.vari[0]"></tipqaui>
-                                        </div>
-                                        <div style="clear: both;"></div>
+                                        <tip-ui-sortable
+                                            connectWith="#SMRatingHistoryDetailParentId .tipitem" 
+                                            className="row tipitem margin-betn-divs"
+                                            [(list)]="riDeliveryPieces"
+                                            [options]="sortableOptionsRiDeliveryPiecesView"
+                                            *ngIf="isFromSupplierCategoryUIConfig || (riDeliveryPieces && riDeliveryPieces.length > 0)">
+                                            <div *ngFor="let element of riDeliveryPieces"
+                                                class="tip-ui-sortable-item"
+                                                [ngClass]="{'form-group col-xs-12 col-sm-6 col-md-4 col-lg-3': element.isVisible}" >
+                                                <tip-qa-ui [lang]="vari[0]" [element]="element"></tip-qa-ui>
+                                            </div>
+                                            <div style="clear: both;"></div>
+                                        </tip-ui-sortable>
                                     </div>
-                                    <div class="tipitem col-md-2" ui-sortable="vm.sortableOptionsRiDeliveryLotsView" ng-model="vm.riDeliveryLots">
+                                    <div class="tipitem col-md-2">
+                                        <tip-ui-sortable
+                                            connectWith="#SMRatingHistoryDetailParentId .tipitem" 
+                                            className="row tipitem margin-betn-divs"
+                                            [(list)]="riDeliveryLots"
+                                            [options]="sortableOptionsRiDeliveryLotsView"
+                                            *ngIf="isFromSupplierCategoryUIConfig || (riDeliveryLots && riDeliveryLots.length > 0)">
+                                            <div *ngFor="let element of riDeliveryLots"
+                                                class="tip-ui-sortable-item"
+                                                [ngClass]="{'form-group col-xs-12 col-sm-6 col-md-4 col-lg-3': element.isVisible}" >
+                                                <tip-qa-ui [lang]="vari[0]" [element]="element"></tip-qa-ui>
+                                            </div>
+                                            <div style="clear: both;"></div>
+                                        </tip-ui-sortable>
+                                    </div>
+                                    <div class="tipitem col-md-2">
+                                        <div>
+                                            <label>{{vari[0].QUALITY}}</label>
+                                        </div>
+                                        <tip-ui-sortable
+                                            connectWith="#SMRatingHistoryDetailParentId .tipitem" 
+                                            className="row tipitem margin-betn-divs"
+                                            [(list)]="riQualityPieces"
+                                            [options]="sortableOptionsRiQualityPiecesView"
+                                            *ngIf="isFromSupplierCategoryUIConfig || (riQualityPieces && riQualityPieces.length > 0)">
+                                            <div *ngFor="let element of riQualityPieces"
+                                                class="tip-ui-sortable-item"
+                                                [ngClass]="{'form-group col-xs-12 col-sm-6 col-md-4 col-lg-3': element.isVisible}" >
+                                                <tip-qa-ui [lang]="vari[0]" [element]="element"></tip-qa-ui>
+                                            </div>
+                                            <div style="clear: both;"></div>
+                                        </tip-ui-sortable>
+                                    </div>
+                                    <div class="tipitem col-md-2">
                                         <div>
                                             <label></label>
                                         </div>
-                                        <div class="form-group col-xs-12 col-sm-12 col-md-12" ng-repeat="element in vm.riDeliveryLots">
-                                            <tipqaui element="element" lang="vm.vari[0]"></tipqaui>
-                                        </div>
-                                    </div>
-                                    <div class="tipitem col-md-2" ui-sortable="vm.sortableOptionsRiQualityPiecesView" ng-model="vm.riQualityPieces">
-                                        <div>
-                                            <label>{{vm.vari[0].QUALITY}}</label>
-                                        </div>
-                                        <div class="form-group col-xs-12 col-sm-12 col-md-12" ng-repeat="element in vm.riQualityPieces">
-                                            <tipqaui element="element" lang="vm.vari[0]"></tipqaui>
-                                        </div>
-                                    </div>
-                                    <div class="tipitem col-md-2" ui-sortable="vm.sortableOptionsRiQualityLotsView" ng-model="vm.riQualityLots">
-                                        <div>
-                                            <label></label>
-                                        </div>
-                                        <div class="form-group col-xs-12 col-sm-12 col-md-12" ng-repeat="element in vm.riQualityLots">
-                                            <tipqaui element="element" lang="vm.vari[0]"></tipqaui>
-                                        </div>
+                                        <tip-ui-sortable
+                                            connectWith="#SMRatingHistoryDetailParentId .tipitem" 
+                                            className="row tipitem margin-betn-divs"
+                                            [(list)]="riQualityLots"
+                                            [options]="sortableOptionsRiQualityLotsView"
+                                            *ngIf="isFromSupplierCategoryUIConfig || (riQualityLots && riQualityLots.length > 0)">
+                                            <div *ngFor="let element of riQualityLots"
+                                                class="tip-ui-sortable-item"
+                                                [ngClass]="{'form-group col-xs-12 col-sm-6 col-md-4 col-lg-3': element.isVisible}" >
+                                                <tip-qa-ui [lang]="vari[0]" [element]="element"></tip-qa-ui>
+                                            </div>
+                                            <div style="clear: both;"></div>
+                                        </tip-ui-sortable>
                                     </div>
                                 </div>
                             </div>
@@ -94,29 +125,48 @@
                     <div class="panel panel-default panel-border" id="panelNCCA">
                         <div class="panel-heading">
                             <h4 class="panel-title">
-                                <a data-toggle="collapse" data-target="#collapseNCCA" class="collapsed">{{vm.vari[0].NCCA}}</a>
+                                <a data-toggle="collapse" data-target="#collapseNCCA" class="collapsed">{{vari[0].NCCA}}</a>
                             </h4>
                         </div>
                         <div id="collapseNCCA" class="panel-collapse collapse">
                             <div class="panel-body">
                                 <div class="row">
-                                    <div class="tipitem col-md-2" ui-sortable="vm.sortableOptionsNcRatingView" ng-model="vm.ncRating">
+                                    <div class="tipitem col-md-2">
                                         <div>
-                                            <label>{{vm.vari[0].NONCONFORMANCE}}</label>
+                                            <label>{{vari[0].NONCONFORMANCE}}</label>
                                         </div>
-                                        <div class="form-group col-xs-12 col-sm-12 col-md-12" ng-repeat="element in vm.ncRating">
-                                            <tipqaui element="element" lang="vm.vari[0]" ng-focus="vm.helpModalListener(vm.vari[0].NONCONFORMANCE, 'Nonconformance', 'cca03c0ca2a3c06f261caa3a10d78ccfc22e2f10aa7db984538750f4d75a6a80:0')" ></tipqaui>
-                                        </div>
-                                        <div style="clear: both;"></div>
+                                        <tip-ui-sortable
+                                            connectWith="#SMRatingHistoryDetailParentId .tipitem" 
+                                            className="row tipitem margin-betn-divs"
+                                            [(list)]="ncRating"
+                                            [options]="sortableOptionsNcRatingView"
+                                            *ngIf="isFromSupplierCategoryUIConfig || (ncRating && ncRating.length > 0)">
+                                            <div *ngFor="let element of ncRating"
+                                                class="tip-ui-sortable-item"
+                                                [ngClass]="{'form-group col-xs-12 col-sm-6 col-md-4 col-lg-3': element.isVisible}" >
+                                                <tip-qa-ui [lang]="vari[0]" [element]="element"></tip-qa-ui>
+                                            </div>
+                                            <div style="clear: both;"></div>
+                                        </tip-ui-sortable>
                                     </div>
-                                    <div class="tipitem col-md-2" ui-sortable="vm.sortableOptionsCaRatingView" ng-model="vm.caRating">
+                                    <div class="tipitem col-md-2">
                                         <div>
-                                            <label>{{vm.vari[0].CORRECTIVE_ACTION}}
+                                            <label>{{vari[0].CORRECTIVE_ACTION}}
                                             </label>
                                         </div>
-                                        <div class="form-group col-xs-12 col-sm-12 col-md-12" ng-repeat="element in vm.caRating" ng-focus="vm.helpModalListener(vm.vari[0].CORRECTIVE_ACTION, 'Corrective_Action', 'cca03c0ca2a3c06f261caa3a10d78ccfc22e2f10aa7db984538750f4d75a6a80:1')" >
-                                            <tipqaui element="element" lang="vm.vari[0]"></tipqaui>
-                                        </div>
+                                        <tip-ui-sortable
+                                            connectWith="#SMRatingHistoryDetailParentId .tipitem" 
+                                            className="row tipitem margin-betn-divs"
+                                            [(list)]="caRating"
+                                            [options]="sortableOptionsCaRatingView"
+                                            *ngIf="isFromSupplierCategoryUIConfig || (caRating && caRating.length > 0)">
+                                            <div *ngFor="let element of caRating"
+                                                class="tip-ui-sortable-item"
+                                                [ngClass]="{'form-group col-xs-12 col-sm-6 col-md-4 col-lg-3': element.isVisible}" >
+                                                <tip-qa-ui [lang]="vari[0]" [element]="element"></tip-qa-ui>
+                                            </div>
+                                            <div style="clear: both;"></div>
+                                        </tip-ui-sortable>
                                     </div>
                                 </div>
                             </div>
@@ -132,24 +182,44 @@
                     <div class="panel panel-default panel-border" id="panelPO">
                         <div class="panel-heading">
                             <h4 class="panel-title">
-                                <a data-toggle="collapse" data-target="#collapsePO" class="collapsed">{{vm.vari[0].PO}}</a>
+                                <a data-toggle="collapse" data-target="#collapsePO" class="collapsed">{{vari[0].PO}}</a>
                             </h4>
                         </div>
                         <div id="collapsePO" class="panel-collapse collapse">
                             <div class="panel-body">
                                 <div class="row">
-                                    <div class="tipitem col-md-4" ui-sortable="vm.sortableOptionsPoQuantityView" ng-model="vm.poRatingQty">
+                                    <div class="tipitem col-md-4">
                                         <div>
-                                            <label>{{vm.vari[0].PO_DELIVERY}}</label>
+                                            <label>{{vari[0].PO_DELIVERY}}</label>
                                         </div>
-                                        <div class="form-group col-xs-12 col-sm-12 col-md-12" ng-repeat="element in vm.poRatingQty">
-                                            <tipqaui element="element" lang="vm.vari[0]"></tipqaui>
-                                        </div>
+                                        <tip-ui-sortable
+                                            connectWith="#SMRatingHistoryDetailParentId .tipitem" 
+                                            className="row tipitem margin-betn-divs"
+                                            [(list)]="poRatingQty"
+                                            [options]="sortableOptionsPoQuantityView"
+                                            *ngIf="isFromSupplierCategoryUIConfig || (poRatingQty && poRatingQty.length > 0)">
+                                            <div *ngFor="let element of poRatingQty"
+                                                class="tip-ui-sortable-item"
+                                                [ngClass]="{'form-group col-xs-12 col-sm-6 col-md-4 col-lg-3': element.isVisible}" >
+                                                <tip-qa-ui [lang]="vari[0]" [element]="element"></tip-qa-ui>
+                                            </div>
+                                            <div style="clear: both;"></div>
+                                        </tip-ui-sortable>
                                     </div>
-                                    <div class="tipitem col-md-4" ui-sortable="vm.sortableOptionsPoPercentageView" ng-model="vm.poRatingPct">
-                                        <div class="form-group col-xs-12 col-sm-12 col-md-12" ng-repeat="element in vm.poRatingPct">
-                                            <tipqaui element="element" lang="vm.vari[0]"></tipqaui>
-                                        </div>
+                                    <div class="tipitem col-md-4">
+                                        <tip-ui-sortable
+                                            connectWith="#SMRatingHistoryDetailParentId .tipitem" 
+                                            className="row tipitem margin-betn-divs"
+                                            [(list)]="poRatingPct"
+                                            [options]="sortableOptionsPoPercentageView"
+                                            *ngIf="isFromSupplierCategoryUIConfig || (poRatingPct && poRatingPct.length > 0)">
+                                            <div *ngFor="let element of poRatingPct"
+                                                class="tip-ui-sortable-item"
+                                                [ngClass]="{'form-group col-xs-12 col-sm-6 col-md-4 col-lg-3': element.isVisible}" >
+                                                <tip-qa-ui [lang]="vari[0]" [element]="element"></tip-qa-ui>
+                                            </div>
+                                            <div style="clear: both;"></div>
+                                        </tip-ui-sortable>
                                     </div>
                                 </div>
                             </div>
@@ -165,44 +235,83 @@
                     <div class="panel panel-default panel-border" id="panelBlended">
                         <div class="panel-heading">
                             <h4 class="panel-title">
-                                <a data-toggle="collapse" data-target="#collapseBlended" class="collapsed">{{vm.vari[0].BLENDED_RATING}}</a>
+                                <a data-toggle="collapse" data-target="#collapseBlended" class="collapsed">{{vari[0].BLENDED_RATING}}</a>
                             </h4>
                         </div>
                         <div id="collapseBlended" class="panel-collapse collapse">
                             <div class="panel-body">
                                 <div class="row">
-                                    <div class="tipitem col-md-12" ui-sortable="vm.sortableOptionsIndividualView" ng-model="vm.individualView">
+                                    <div class="tipitem col-md-12">
                                         <div>
-                                            <label>{{vm.vari[0].RATING_LAST_CALCULATED}}</label>
+                                            <label>{{vari[0].RATING_LAST_CALCULATED}}</label>
                                         </div>
-                                        <div class="form-group col-xs-12 col-sm-6 col-md-3" ng-repeat="element in vm.individualView">
-                                            <tipqaui element="element" lang="vm.vari[0]"></tipqaui>
-                                        </div>
-                                        <div style="clear: both;"></div>
+                                        <tip-ui-sortable
+                                            connectWith="#SMRatingHistoryDetailParentId .tipitem" 
+                                            className="row tipitem margin-betn-divs"
+                                            [(list)]="individualView"
+                                            [options]="sortableOptionsIndividualView"
+                                            *ngIf="isFromSupplierCategoryUIConfig || (individualView && individualView.length > 0)">
+                                            <div *ngFor="let element of individualView"
+                                                class="tip-ui-sortable-item"
+                                                [ngClass]="{'form-group col-xs-12 col-sm-6 col-md-4 col-lg-3': element.isVisible}" >
+                                                <tip-qa-ui [lang]="vari[0]" [element]="element"></tip-qa-ui>
+                                            </div>
+                                            <div style="clear: both;"></div>
+                                        </tip-ui-sortable>
                                     </div>
-                                    <div class="tipitem col-md-4" ui-sortable="vm.sortableOptionsRatingOverallView" ng-model="vm.ratingOverall">
+                                    <div class="tipitem col-md-4">
                                         <div>
-                                            <label>{{vm.vari[0].BLENDED_RATING}}</label>
+                                            <label>{{vari[0].BLENDED_RATING}}</label>
                                         </div>
-                                        <div class="form-group col-xs-12 col-sm-12 col-md-12" ng-repeat="element in vm.ratingOverall">
-                                            <tipqaui element="element" lang="vm.vari[0]"></tipqaui>
-                                        </div>
+                                        <tip-ui-sortable
+                                            connectWith="#SMRatingHistoryDetailParentId .tipitem" 
+                                            className="row tipitem margin-betn-divs"
+                                            [(list)]="ratingOverall"
+                                            [options]="sortableOptionsRatingOverallView"
+                                            *ngIf="isFromSupplierCategoryUIConfig || (ratingOverall && ratingOverall.length > 0)">
+                                            <div *ngFor="let element of ratingOverall"
+                                                class="tip-ui-sortable-item"
+                                                [ngClass]="{'form-group col-xs-12 col-sm-6 col-md-4 col-lg-3': element.isVisible}" >
+                                                <tip-qa-ui [lang]="vari[0]" [element]="element"></tip-qa-ui>
+                                            </div>
+                                            <div style="clear: both;"></div>
+                                        </tip-ui-sortable>
                                     </div>
-                                    <div class="tipitem col-md-4" ui-sortable="vm.sortableOptionsRatingDeliveryView" ng-model="vm.ratingDelivery">
+                                    <div class="tipitem col-md-4">
                                         <div>
                                             <label></label>
                                         </div>
-                                        <div class="form-group col-xs-12 col-sm-12 col-md-12" ng-repeat="element in vm.ratingDelivery">
-                                            <tipqaui element="element" lang="vm.vari[0]"></tipqaui>
-                                        </div>
+                                        <tip-ui-sortable
+                                            connectWith="#SMRatingHistoryDetailParentId .tipitem" 
+                                            className="row tipitem margin-betn-divs"
+                                            [(list)]="ratingDelivery"
+                                            [options]="sortableOptionsRatingDeliveryView"
+                                            *ngIf="isFromSupplierCategoryUIConfig || (ratingDelivery && ratingDelivery.length > 0)">
+                                            <div *ngFor="let element of ratingDelivery"
+                                                class="tip-ui-sortable-item"
+                                                [ngClass]="{'form-group col-xs-12 col-sm-6 col-md-4 col-lg-3': element.isVisible}" >
+                                                <tip-qa-ui [lang]="vari[0]" [element]="element"></tip-qa-ui>
+                                            </div>
+                                            <div style="clear: both;"></div>
+                                        </tip-ui-sortable>
                                     </div>
-                                    <div class="tipitem col-md-4" ui-sortable="vm.sortableOptionsRatingQualityView" ng-model="vm.ratingQuality">
+                                    <div class="tipitem col-md-4">
                                         <div>
                                             <label></label>
                                         </div>
-                                        <div class="form-group col-xs-12 col-sm-12 col-md-12" ng-repeat="element in vm.ratingQuality">
-                                            <tipqaui element="element" lang="vm.vari[0]"></tipqaui>
-                                        </div>
+                                        <tip-ui-sortable
+                                            connectWith="#SMRatingHistoryDetailParentId .tipitem" 
+                                            className="row tipitem margin-betn-divs"
+                                            [(list)]="ratingQuality"
+                                            [options]="sortableOptionsRatingQualityView"
+                                            *ngIf="isFromSupplierCategoryUIConfig || (ratingQuality && ratingQuality.length > 0)">
+                                            <div *ngFor="let element of ratingQuality"
+                                                class="tip-ui-sortable-item"
+                                                [ngClass]="{'form-group col-xs-12 col-sm-6 col-md-4 col-lg-3': element.isVisible}" >
+                                                <tip-qa-ui [lang]="vari[0]" [element]="element"></tip-qa-ui>
+                                            </div>
+                                            <div style="clear: both;"></div>
+                                        </tip-ui-sortable>
                                     </div>
                                 </div>
                             </div>
@@ -213,20 +322,29 @@
         </div>
         <div class="fixed-footer-button">
             <div class="div-display-inline">
-                <button class="btn btn-primary btn-md" type="button" name="button" ng-click="vm.switchDetailView()"  ng-disabled="vm.isSmRatingViewOnly"><!--{{vm.vari[0].Apply}}-->Close</button>
+                <button class="btn btn-primary btn-md" type="button" name="button" (click)="switchDetailView()"  [disabled]="isSmRatingViewOnly"><!--{{vari[0].Apply}}-->Close</button>
             </div>
         </div>
     </div>
 </div>
 
+<tip-pivot-grid
+    [pivotGridContainer]="pivotGridContainer"
+    [stateGenericName]="pivotGridGenericName"
+    [pivotGridConfig]="pivotGridConfig"
+    [results]="pivotDataSource"
+    [pivotGridHelper]="pivotGridHelper"
+    [lang]="vari[0]">
+</tip-pivot-grid>
+
 <div class="modal" id="warningMess" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
     <div class="modal-dialog" role="document" style="margin-top: 160px;">
         <div class="modal-content">
             <div class="modal-body" style="white-space:pre-line;">
-                {{vm.warningMessage}}
+                {{warningMessage}}
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-primary" data-dismiss="modal" ng-attr-title="{{vm.vari[0].OK }}" ng-click="vm.clickedOk()"><div class="fixed-length" style="width: 30px;">Ok</div></button>
+                <button type="button" class="btn btn-primary" data-dismiss="modal" attr.title="{{vari[0].OK }}" (click)="clickedOk()"><div class="fixed-length" style="width: 30px;">Ok</div></button>
             </div>
         </div>
     </div>

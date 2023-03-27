@@ -21,8 +21,8 @@ import { CleanUpEvents, StateTransitionInfo } from "../../baseComponent.controll
 })
 export class SmCurrentRatingComponent extends SupplierMasterCommonController implements OnInit, OnDestroy, AfterViewInit {
     criticalView: TipQaUiElement[] = [];
-    ratingSummary: TipQaUiElement[];
-    ratingGoals: TipQaUiElement[];
+    ratingSummary: TipQaUiElement[] = [];
+    ratingGoals: TipQaUiElement[] = [];
     supplierCategoryDomain: any;
     lookUp: any;
     orignalSmRecord: any;
