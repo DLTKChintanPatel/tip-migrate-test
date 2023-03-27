@@ -22,7 +22,7 @@ const ModalId = "exportImportLogModal";
     templateUrl: './exportImportLog.html',
 })
 
-export class ExportImportLogComponent extends ImportExportbuSettingsCommonController implements OnInit, OnDestroy, AfterViewInit {
+export class ExportImportLogComponent /* extends ImportExportbuSettingsCommonController */ implements OnInit, OnDestroy, AfterViewInit {
 	@Input() lang: any;
     @Output() onContentReady = new EventEmitter<any>();
     queryData: any;
@@ -32,26 +32,28 @@ export class ExportImportLogComponent extends ImportExportbuSettingsCommonContro
     gridLogConfig: TipGridConfig<any>;
     @ViewChild(GridComponent) exportImportLogDataGrid: GridComponent;
     customStore: CustomStore;
+    userData: any;
 
     constructor(public exportImportLogService: ExportImportLogService, public importExportBuSettingsService: ImportExportBuSettingsService,
         public domain: ImportExportBuSettingsDomain, public tipSharedService: TipSharedService) {
-        super('exportImportLog', importExportBuSettingsService, domain, tipSharedService);
+        // super('exportImportLog', importExportBuSettingsService, domain, tipSharedService);
     }
     ngOnInit(): void {
-        super.onInit();
+        // super.onInit();
         this.queryData = {};
         this.exportImportLogList = [];
         this.exportImportLogGridContainer = GRID_CONTAINERS_GENERIC_NAMES.EXPORT_IMPORT_LOG_GRID_CONTAINER;
         this.modalActive = false;
         if(this.onContentReady) {
-            this.onContentReady.emit({exportImportLogScope: this}); 
+            this.onContentReady.emit(this);
         }
+        this.userData = this.tipSharedService.angularDataService.getUser().getUserData();
     }
     ngOnDestroy(): void {
-        super.onDestroy();
+        // super.onDestroy();
     }
     ngAfterViewInit(): void {
-        this.initialize();
+        // this.initialize();
     }
 
     initialize(): void {
@@ -80,7 +82,7 @@ export class ExportImportLogComponent extends ImportExportbuSettingsCommonContro
                     return firstValueFrom(this.exportImportLogService.getExportImportLogs(params))
                         .then( (data) => {
                             if (data.message) {
-                                this.tipSharedService.messageDialogBoxAngularService.show(this.getVariMessage(data.message), MESSAGE_DIALOG_BOX.OK);
+                                // this.tipSharedService.messageDialogBoxAngularService.show(this.getVariMessage(data.message), MESSAGE_DIALOG_BOX.OK);
                                 return Promise.resolve({
                                     "data":       [],
                                     "totalCount": 0

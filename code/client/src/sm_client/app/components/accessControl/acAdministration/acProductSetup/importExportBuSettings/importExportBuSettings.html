@@ -57,37 +57,37 @@
                             </div>
                         </div>
                     </div>
-                    <div *ngFor="let element of defaultView">
+                    <div *ngFor="let element of defaultView; let i = index">
                         <div class="col-sm-3 col-md-3" style="padding-bottom: 10px;" *ngIf="element.isVisible">
                             <div class="col-sm-12">
                                 <fieldset class="scheduler-border">
                                     <legend class="scheduler-border">{{vari[0].MODULE_SELECTION}}</legend>
                                     <div class="row">
                                         <div class="col-md-12 col-sm-12">
-                                            <input type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F" 
+                                            <input type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F"
+                                                (change)="onModuleSelectionChanged(element.id)"
                                                 [(ngModel)]="element.dataSource[element.typeCheckBox]"
-                                                (change)="onModuleSelectionChanged(vm, element.id)"  
-                                                [disabled] ="element.isReadOnly || (element.dataSource[element.dropdownSelection].length == 0)">
+                                                [disabled] ="element.isReadOnly || (element.dropdownselection.length == 0)">
                                             <label>{{vari[0][element.typeName]}}</label>
                                             <button class="btn btn-primary" attr.title="{{vari[0].ALL_RECORDS}}"
                                                 *ngIf="element.dataSource[element.bindValue].length == 0" 
                                                 [disabled] ="element.isReadOnly || element.dataSource[element.typeCheckBox] == 'F' 
-                                                    || (element.dataSource[element.dropdownSelection].length == 0)" 
-                                                (click)="element.allSelectEvent(vm, element.id)">{{vari[0].ALL_RECORDS}}
+                                                    || (element.dropdownselection.length == 0)" 
+                                                (click)="element.allSelectEvent(element.id)">{{vari[0].ALL_RECORDS}}
                                             </button>
                                             <button class="btn btn-primary" attr.title="{{vari[0].CLEAR}}"
                                                 *ngIf="element.dataSource[element.bindValue].length > 0" 
                                                 [disabled] ="element.isReadOnly || element.dataSource[element.typeCheckBox] == 'F' 
-                                                    || (element.dataSource[element.dropdownSelection].length == 0)" 
-                                                (click)="element.clearEvent(vm, element.id)">{{vari[0].CLEAR}}
+                                                    || (element.dropdownselection.length == 0)" 
+                                                (click)="element.clearEvent(element.id)">{{vari[0].CLEAR}}
                                             </button>
                                         </div>
                                         <div class="col-md-12 col-sm-12">
                                             <select multiple id="{{element.id}}" class="form-control" style="height: 150px;"
                                                 [(ngModel)]="element.dataSource[element.bindValue]" 
                                                 [disabled]="element.isReadOnly || element.dataSource[element.typeCheckBox] == 'F' 
-                                                || (element.dataSource[element.dropdownSelection].length == 0)">
-                                                <option *ngFor="let temp of element.dataSource[element.dropdownSelection]" [value]="temp">{{temp}}</option>
+                                                || (element.dropdownselection.length == 0)">
+                                                <option *ngFor="let temp of element.dataSource[element.dropdownselection]" [value]="temp">{{temp}}</option>
                                             </select>
                                         </div>
                                     </div>
@@ -113,3 +113,4 @@
 </div>
 
 <export-import-log (onContentReady)="setExportImportLogScope(exportImportLogScope)" [lang]="vari[0]"></export-import-log>
+<tip-download-file [vari]="vari[0]"></tip-download-file>

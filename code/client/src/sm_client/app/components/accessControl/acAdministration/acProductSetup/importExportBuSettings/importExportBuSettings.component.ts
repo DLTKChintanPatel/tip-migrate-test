@@ -45,24 +45,24 @@ export class ImportExportBuSettingsComponent extends ImportExportbuSettingsCommo
         super.onInit();
         this.domain.onBusinessUnitUpdated(this.userData);
 
+        this.subscribeToEventQueueService(this.domain, 'UPDATE_LANG', () => {
+            this.vari = this.tipSharedService.angularDataService.returnLanguage();
+        });
+
         if (!this.vari) {
             this.initLanguage();
         }
         this.isScreenReadOnly = this.userData.menuAccessMap.ACfrmImportExportBuSettings332.accessType == 'E' ? false : true;
         this.moduleTypeValidationMapList = [];
         this.isModuleEnabled = {};
-
-        this.subscribeToEventQueueService(this.domain, 'UPDATE_LANG', () => {
-            this.vari = this.tipSharedService.angularDataService.returnLanguage();
-        });
         this.exportImportLogScope = null;
+        this.loadData();
     }
     ngOnDestroy(): void {
         super.onDestroy();
     }
     ngAfterViewInit(): void {
         super.activate();
-        this.loadData();
         this.addLogoutEventListener();
     }
 
@@ -88,7 +88,8 @@ export class ImportExportBuSettingsComponent extends ImportExportbuSettingsCommo
                 let warningMessage = this.getVariMessage(data.message);
                 this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
             } else {
-                this.prepareModuleTypeSelector(lodash.get(data, "data", {}));
+                // lodash.isEmpty(data)? this.prepareModuleTypeSelector({}) : this.prepareModuleTypeSelector(data)
+                this.prepareModuleTypeSelector((lodash.isEmpty(data)? {} : data));
             }
         });
     }
@@ -113,6 +114,11 @@ export class ImportExportBuSettingsComponent extends ImportExportbuSettingsCommo
 
         this.uiDataSource = {};
         this.defaultUiFields();
+        this.defaultView.forEach(element => {
+            element.dataSource[element.bindValue] = [];
+            // element.dataSource[element.typeCheckBox] = 'F';
+            // element.dataSource[element.dropdownSelection] = [];
+        })
     }
 
     defaultUiFields(): void {
@@ -127,8 +133,8 @@ export class ImportExportBuSettingsComponent extends ImportExportbuSettingsCommo
                 "dataSource":        this.uiDataSource,
                 "dropdownselection": "amTypeList",
                 "bindValue":         "selectedAmTypes",
-                "allSelectEvent":    this.selectAllFromType.bind(this),
-                "clearEvent":        this.deselectAllFromType.bind(this),
+                "allSelectEvent":    this.selectAllFromType.bind(this, "amType"),
+                "clearEvent":        this.deselectAllFromType.bind(this, "amType"),
                 "typeCheckBox":      "amTypeCheckBox"
             },
             {
@@ -140,8 +146,8 @@ export class ImportExportBuSettingsComponent extends ImportExportbuSettingsCommo
                 "dataSource":        this.uiDataSource,
                 "dropdownselection": "apqTypeList",
                 "bindValue":         "selectedApqTypes",
-                "allSelectEvent":    this.selectAllFromType.bind(this),
-                "clearEvent":        this.deselectAllFromType.bind(this),
+                "allSelectEvent":    this.selectAllFromType.bind(this, "apqType"),
+                "clearEvent":        this.deselectAllFromType.bind(this, "apqType"),
                 "typeCheckBox":      "apqTypeCheckBox"
             },
             {
@@ -153,8 +159,8 @@ export class ImportExportBuSettingsComponent extends ImportExportbuSettingsCommo
                 "dataSource":        this.uiDataSource,
                 "dropdownselection": "caTypeList",
                 "bindValue":         "selectedCaTypes",
-                "allSelectEvent":    this.selectAllFromType.bind(this),
-                "clearEvent":        this.deselectAllFromType.bind(this),
+                "allSelectEvent":    this.selectAllFromType.bind(this, "caType"),
+                "clearEvent":        this.deselectAllFromType.bind(this, "caType"),
                 "typeCheckBox":      "caTypeCheckBox"
             },
             {
@@ -166,8 +172,8 @@ export class ImportExportBuSettingsComponent extends ImportExportbuSettingsCommo
                 "dataSource":        this.uiDataSource,
                 "dropdownselection": "chTypeList",
                 "bindValue":         "selectedChTypes",
-                "allSelectEvent":    this.selectAllFromType.bind(this),
-                "clearEvent":        this.deselectAllFromType.bind(this),
+                "allSelectEvent":    this.selectAllFromType.bind(this, "chType"),
+                "clearEvent":        this.deselectAllFromType.bind(this, "chType"),
                 "typeCheckBox":      "chTypeCheckBox"
             },
             {
@@ -179,8 +185,8 @@ export class ImportExportBuSettingsComponent extends ImportExportbuSettingsCommo
                 "dataSource":        this.uiDataSource,
                 "dropdownselection": "dmTypeList",
                 "bindValue":         "selectedDmTypes",
-                "allSelectEvent":    this.selectAllFromType.bind(this),
-                "clearEvent":        this.deselectAllFromType.bind(this),
+                "allSelectEvent":    this.selectAllFromType.bind(this, "dmType"),
+                "clearEvent":        this.deselectAllFromType.bind(this, "dmType"),
                 "typeCheckBox":      "dmTypeCheckBox"
             },
             {
@@ -192,8 +198,8 @@ export class ImportExportBuSettingsComponent extends ImportExportbuSettingsCommo
                 "dataSource":        this.uiDataSource,
                 "dropdownselection": "gtTypeList",
                 "bindValue":         "selectedGtTypes",
-                "allSelectEvent":    this.selectAllFromType.bind(this),
-                "clearEvent":        this.deselectAllFromType.bind(this),
+                "allSelectEvent":    this.selectAllFromType.bind(this, "gtType"),
+                "clearEvent":        this.deselectAllFromType.bind(this, "gtType"),
                 "typeCheckBox":      "gtTypeCheckBox"
             },
             {
@@ -205,8 +211,8 @@ export class ImportExportBuSettingsComponent extends ImportExportbuSettingsCommo
                 "dataSource":        this.uiDataSource,
                 "dropdownselection": "ipTypeList",
                 "bindValue":         "selectedIpTypes",
-                "allSelectEvent":    this.selectAllFromType.bind(this),
-                "clearEvent":        this.deselectAllFromType.bind(this),
+                "allSelectEvent":    this.selectAllFromType.bind(this, "ipType"),
+                "clearEvent":        this.deselectAllFromType.bind(this, "ipType"),
                 "typeCheckBox":      "ipTypeCheckBox"
             },
             {
@@ -218,8 +224,8 @@ export class ImportExportBuSettingsComponent extends ImportExportbuSettingsCommo
                 "dataSource":        this.uiDataSource,
                 "dropdownselection": "ncTypeList",
                 "bindValue":         "selectedNcTypes",
-                "allSelectEvent":    this.selectAllFromType.bind(this),
-                "clearEvent":        this.deselectAllFromType.bind(this),
+                "allSelectEvent":    this.selectAllFromType.bind(this, "ncType"),
+                "clearEvent":        this.deselectAllFromType.bind(this, "ncType"),
                 "typeCheckBox":      "ncTypeCheckBox"
             },
             {
@@ -231,8 +237,8 @@ export class ImportExportBuSettingsComponent extends ImportExportbuSettingsCommo
                 "dataSource":        this.uiDataSource,
                 "dropdownselection": "fmeTypeList",
                 "bindValue":         "selectedFmeTypes",
-                "allSelectEvent":    this.selectAllFromType.bind(this),
-                "clearEvent":        this.deselectAllFromType.bind(this),
+                "allSelectEvent":    this.selectAllFromType.bind(this, "fmeType"),
+                "clearEvent":        this.deselectAllFromType.bind(this, "fmeType"),
                 "typeCheckBox":      "fmeTypeCheckBox"
             },
             {
@@ -244,8 +250,8 @@ export class ImportExportBuSettingsComponent extends ImportExportbuSettingsCommo
                 "dataSource":        this.uiDataSource,
                 "dropdownselection": "rskTypeList",
                 "bindValue":         "selectedRskTypes",
-                "allSelectEvent":    this.selectAllFromType.bind(this),
-                "clearEvent":        this.deselectAllFromType.bind(this),
+                "allSelectEvent":    this.selectAllFromType.bind(this, "rskType"),
+                "clearEvent":        this.deselectAllFromType.bind(this, "rskType"),
                 "typeCheckBox":      "rskTypeCheckBox"
             },
             {
@@ -257,8 +263,8 @@ export class ImportExportBuSettingsComponent extends ImportExportbuSettingsCommo
                 "dataSource":        this.uiDataSource,
                 "dropdownselection": "srCategoryList",
                 "bindValue":         "selectedSrCategories",
-                "allSelectEvent":    this.selectAllFromType.bind(this),
-                "clearEvent":        this.deselectAllFromType.bind(this),
+                "allSelectEvent":    this.selectAllFromType.bind(this,  "srCategory"),
+                "clearEvent":        this.deselectAllFromType.bind(this, "srCategory"),
                 "typeCheckBox":      "srCategoryCheckBox"
             }
         ];
@@ -369,9 +375,9 @@ export class ImportExportBuSettingsComponent extends ImportExportbuSettingsCommo
         }
     }
 
-    onModuleSelectionChanged(self, type): void {
-        if (self.uiDataSource[type + 'CheckBox'] == 'F') {
-            self.deselectAllFromType(self, type);
+    onModuleSelectionChanged(type): void {
+        if (this.uiDataSource[type + 'CheckBox'] == 'F') {
+            this.deselectAllFromType(type);
         }
     }
 
