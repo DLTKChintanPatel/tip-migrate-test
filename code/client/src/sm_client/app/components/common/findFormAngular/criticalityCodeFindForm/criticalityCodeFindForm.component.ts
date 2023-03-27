@@ -89,8 +89,9 @@ export class CriticalityCodeFindFormComponent implements OnInit {
             "toolCriticalityDesc": this.findFormData.toolCriticalityDesc,
             "businessUnit":        this.userData.businessUnit,
         };
-        this.dataService.listAssetCriticality(params).then(data => {
-            if (data.data.message) {
+
+        this.angularDataService.listAssetCriticality(params).subscribe(data => {
+            if (data.message) {
 				let warningMessage = this.lang[data.message] ? this.lang[data.message] : data.message;
                 this.messageDialogBoxService.show(warningMessage, new Enums().MESSAGE_DIALOG_BOX.OK);
             } else {
@@ -115,7 +116,7 @@ export class CriticalityCodeFindFormComponent implements OnInit {
         this.gridInfo.gridData = [];
     }
 
-    showFindForm(type?: String, multiSelect?: boolean) {
+    showFindForm(multiSelect?: boolean) {
         this.clearFields();
         this.findFormComponent.showFindForm();
         this.multiSelect = multiSelect ? multiSelect : false;
