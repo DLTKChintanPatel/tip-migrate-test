@@ -90,6 +90,22 @@ export class DmAssociatedSuppliersService implements RelationTabServiceInterface
                 "allowEditing": false,
                 "cssClass":     'readonly'
             },
+            {
+                "alignment":          'center',
+                "dataField":          'notification',
+                "caption":            lang["NOTIFICATION"],
+                "allowEditing":       true,
+                "dataType":           'boolean',
+                "calculateCellValue": (data) => {
+                    let cellvalue = (data.notification == 'T' || data.notification == true) ? true : false;
+                    return cellvalue;
+                },
+                "setCellValue": (rowData, value) => {
+                    var newValue = (value == true ? 'T' : 'F');
+                    rowData.notification = newValue;
+                }
+            }
+            
         ];
         return columns;
     }
