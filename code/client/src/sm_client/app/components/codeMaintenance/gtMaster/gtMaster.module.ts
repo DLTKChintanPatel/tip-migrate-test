@@ -9,6 +9,7 @@ import { GtMasterIdentificationModule } from "./gtMasterIdentification/gtMasterI
 import { TipInfoDrilldownModule } from "../../common/tipInfoDrilldown/tipInfoDrilldown.module";
 import { GtMasterPropertyRecordModule } from "./gtMasterPropertyRecord/gtMasterPropertyRecord.module";
 import { GtMasterStockRoomLocationModule } from "./gtMasterStockRoomLocation/gtMasterStockRoomLocation.module";
+import { GtMasterPreventiveMaintenanceModule } from "./gtMasterPreventiveMaintenance/gtMasterPreventiveMaintenance.module";
 
 @NgModule({
     imports: [
@@ -22,6 +23,7 @@ import { GtMasterStockRoomLocationModule } from "./gtMasterStockRoomLocation/gtM
         GtMasterIdentificationModule,
         GtMasterPropertyRecordModule,
         GtMasterStockRoomLocationModule,
+        GtMasterPreventiveMaintenanceModule,
     ],
     declarations: [GtMasterComponent],
 })

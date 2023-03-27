@@ -11179,5 +11179,9 @@ getSecGrpToRskTypeRelList(params: SecGrpRelListRequestDTO) {
     saveUpdateDeleteGtRoomLocationRel(params: GtAssetToStockRoomSaveUpdateDeleteRequestDTO) {
         return this.doPut<GtAssetToStockRoomResponseDTO>('gt/saveUpdateDeleteGtRoomLocationRel', params);
     }
+
+    updateGtEscalationVoidDocument(params: GtPreventMaintenanceRequestDTO) {
+        return this.doPut<GtPreventMaintenanceResponseListDTO>("gt/saveOrUpdateGtPreventMaintenance", params);
+    }
 }
 
