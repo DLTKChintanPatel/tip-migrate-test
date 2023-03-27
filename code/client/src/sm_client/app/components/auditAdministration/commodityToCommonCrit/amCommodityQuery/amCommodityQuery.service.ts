@@ -1,22 +1,24 @@
 'use strict';
 
 import { Injectable } from "@angular/core";
-import { map } from "rxjs/operators";
 import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
+import DataService from "src/sm_client/app/common/dataservice/dataService";
 import { GetCommodityCodesRequestDTO } from "src/sm_client/app/common/dataservice/dto/getCommodityCodesRequestDTO.model";
 
 @Injectable({
     providedIn: 'root',
 })
 export class AmCommodityQueryService {
-    dataService: AngularDataService;
+    angularDataService: AngularDataService;
+    dataService: DataService;
 
-    constructor(dataService: AngularDataService) {
+    constructor(dataService: DataService, angularDataService: AngularDataService) {
+        this.angularDataService = angularDataService;
         this.dataService = dataService;
     }
 
     getCommodityListForCommToCommonRel(request: GetCommodityCodesRequestDTO) {
-        return this.dataService.getCommodityList(request);
+        return this.angularDataService.getCommodityList(request);
     }
     getCommodityCodeMRUList() {
         return this.dataService.getMRUList("commodityCodeMRU");

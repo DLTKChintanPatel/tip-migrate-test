@@ -45,10 +45,10 @@ export class AmCommodityCodeList extends AmCommodityToCommoncritCommonController
     ngOnInit(): void {
         super.onInit();
 
-        this.initializeVariables();
         this.subscribeToEventQueueService(this.domain, 'COMMODITY_CHANGED', ()=>{
             this.changeSelectedRow();
         });
+        this.initializeVariables();
     }
     ngOnDestroy(): void {
         super.onDestroy();
@@ -133,7 +133,7 @@ export class AmCommodityCodeList extends AmCommodityToCommoncritCommonController
             $log.info('onSelectionChanged', e);
             this.domain.setCurrentCommodityCodeData(e.selectedRowsData[0]);
             this.updateHeaderInfo(e.selectedRowsData[0]);
-            GridHelper.scrollToSelectedListRowStandard(this.domain.dataGrid.getGridInstance(), this.domain.currentCommodityCodeData);
+            GridHelper.scrollToSelectedListRowStandard(this.dataGrid.getGridInstance(), this.domain.currentCommodityCodeData);
         };
         gridConfig.onRowClick = (e) => {
             $log.info('onRowClick', e);
@@ -151,8 +151,10 @@ export class AmCommodityCodeList extends AmCommodityToCommoncritCommonController
     updateHeaderInfo(data: GCommCode) {
         if(data) {
             this.domain.currentCommodityRecordIndex = this.domain.commodityListForUI.indexOf(data);
-            $("#commodityCode").val(data.commRefNum);
-            $("#commCodeDesc").val(data.commDesc);
+            // $("#commodityCode").val(data.commRefNum);
+            // $("#commCodeDesc").val(data.commDesc);
+            this.domain.currentCommodityCodeData.commDesc = data.commDesc;
+            this.domain.currentCommodityCodeData.commRefNum = data.commRefNum;
         }
     }
 

@@ -11,14 +11,15 @@ export type AmCommodityToCommonRealtionDomainEventTypes = DomainEventTypes | 'CO
 @Injectable({ providedIn: 'root' })
 export class AmCommodityToCommonRealtionDomain extends EventQueueService<AmCommodityToCommonRealtionDomainEventTypes, any> implements DomainInterface{
     businessUnit: string;
-    commodityGridState: any; // TODO
-    commodityCritList: any[]; // TODO
-    commodityList: any[]; // TODO
+    commodityGridState: any;
+    commodityCritList: any[];
+    commodityList: any[];
     commodityListForUI: GCommCode[];
     currentCommodityCodeData: GCommCode;
     currentCommodityRecordIndex: number;
     currentRecordIndex: number;
     dataGrid: GridComponent;
+    mapSource: any;
     memoMap: Map<any, any>;
     readOnly: boolean;
     recordEdited: boolean;
@@ -31,13 +32,14 @@ export class AmCommodityToCommonRealtionDomain extends EventQueueService<AmCommo
     }
 
     clear () {
+        this.mapSource = [];
         this.memoMap = new Map();
         this.usingChildren = false;
         this.commodityList = [];
-        this.currentCommodityCodeData = {
-            commDesc: "",
-            commRefNum: "",
-        };
+        this.currentCommodityCodeData = {};
+        //     commDesc: "",
+        //     commRefNum: "",
+        // };
     }
 
     clearCommodityToCommCritDomain() {

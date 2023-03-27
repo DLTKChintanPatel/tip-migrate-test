@@ -70,10 +70,11 @@ export class AmCommodityToCommonCrit extends AmCommodityToCommoncritCommonContro
     }
     ngOnInit(): void {
         super.onInit();
-        this.initializeVariables();
+        
         this.subscribeToEventQueueService(this.domain, 'COMMODITY_CHANGED', ()=>{
             this.loadCommonCritList();
         });
+        this.initializeVariables();
     }
     ngOnDestroy(): void {
         super.onDestroy();

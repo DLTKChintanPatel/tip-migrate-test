@@ -35,6 +35,8 @@ export class AmCommodityQuery extends AmCommodityToCommoncritCommonController im
         this.domain.dispatchEvent('STATE_LOADED');
         // $("#processCode").val("");
         // $("#procCodeDesc").val("");
+        this.domain.currentCommodityCodeData.commDesc = "";
+        this.domain.currentCommodityCodeData.commRefNum = "";
     }
     ngOnDestroy(): void {
         super.onDestroy();
