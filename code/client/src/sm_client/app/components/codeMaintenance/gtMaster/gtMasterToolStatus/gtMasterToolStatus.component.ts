@@ -968,11 +968,6 @@ export class GtMasterToolStatusComponent extends GtMasterCommonController implem
         this.getSecurityClassificationList();
     }
 
-    getCurrentDate() {
-        let currentDate = new Date();
-        return currentDate;
-    }
-
     /** Save UI layout configuration into the database */
     saveConfiguration() {
         this.updateRecordsToElementsRelation();

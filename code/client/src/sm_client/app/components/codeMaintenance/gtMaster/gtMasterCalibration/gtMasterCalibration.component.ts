@@ -23,6 +23,7 @@ import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedC
 import { ProcedureCodeFindFormComponent, ProcedureCodeFindFormEvent } from '../../../common/findFormAngular/procedureCodeFindForm/procedureCodeFindForm.component';
 import { SupplierFindFormComponent, SupplierFindFormEvent } from '../../../common/findFormAngular/supplierFindForm/supplierFindForm.component';
 import { AssetFamilyFindFormComponent, AssetFamilyFindFormEvent } from '../../../common/findFormAngular/assetFamilyFindForm/assetFamilyFindForm.component';
+import { GtTypeDomain } from '../../gtType/gtType.domain';
 
 @Component({
     selector: 'gt-master-calibration',
@@ -70,7 +71,8 @@ export class GtMasterCalibrationComponent extends GtMasterCommonController imple
     constructor(private gtMasterCalibrationService: GtMasterCalibrationService, public gtMasterService: GtMasterService, 
         public domain: GtMasterDomain, 
         public notificationService: NotificationService,
-        public tipSharedService: TipSharedService) {
+        public tipSharedService: TipSharedService,
+        public gtTypeDomain: GtTypeDomain) {
         super("gtMasterCalibration", gtMasterService, domain, tipSharedService, notificationService);
     }
 
@@ -82,8 +84,7 @@ export class GtMasterCalibrationComponent extends GtMasterCommonController imple
 
         if (this.tipSharedService.uiRouter.globals.current.name.includes('gttypeuiconfig')) {
             this.isFromGtMasterUIConfig = true;
-            // this.gttypedomain = gttypedomain;        // TODO:
-            this.gtType = this.gttypedomain.gtType;
+            this.gtType = this.gtTypeDomain.gtType;
             this.setLanguageFromUiConfiguration();
         }
 
@@ -91,11 +92,11 @@ export class GtMasterCalibrationComponent extends GtMasterCommonController imple
             this.tipSharedService.uiRouter.stateService.go(this.tipSharedService.stateInfoService.getCurrentState(), {}, {"reload": this.tipSharedService.stateInfoService.getCurrentState()});
         });
 
-        this.subscribeToEventQueueService(this.domain, 'CANCEL_DATA_CHILD', () => {
+        this.subscribeToEventQueueService(this.gtTypeDomain, 'SELECTED_ROW_CHANGED', () => {
             this.tipSharedService.uiRouter.stateService.go(this.tipSharedService.stateInfoService.getCurrentState(), {}, {"reload": this.tipSharedService.stateInfoService.getCurrentState()});
         });
 
-        this.subscribeToEventQueueService(this.domain, 'SAVE_DATA_GT_TYPE', () => {
+        this.subscribeToEventQueueService(this.gtTypeDomain, 'SAVE_CONFIGURATION', () => {        // TODO: asif changed this event name
             this.saveConfiguration();
         });
 
@@ -261,7 +262,7 @@ export class GtMasterCalibrationComponent extends GtMasterCommonController imple
             }
         };
 
-        if (!this.userData.isWebAdmin  || !this.isFromGtMasterUIConfig || !this.gttypedomain || this.gttypedomain.screenIsViewOnly) {
+        if (!this.userData.isWebAdmin  || !this.isFromGtMasterUIConfig || !this.gtTypeDomain || this.gtTypeDomain.screenIsViewOnly) {
             this.sortableOptionsGTDrawer = {
                 "disabled": true,
             };
@@ -381,7 +382,7 @@ export class GtMasterCalibrationComponent extends GtMasterCommonController imple
         this.defaultUiFields();
         let loadCustomElementPromise = this.loadCustomElements();
         Promise.all([ loadCustomElementPromise ]).then(() => {
-            let gtType = this.tipSharedService.uiRouter.globals.current.name.includes('gttypeuiconfig') ? this.gttypedomain.gtType : this.gtType;
+            let gtType = this.tipSharedService.uiRouter.globals.current.name.includes('gttypeuiconfig') ? this.gtTypeDomain.gtType : this.gtType;
             let params: LoadLayoutRequestDTO = {
                 "loginId":      this.userData.loginId,
                 "screenName":   this.currentScreenName,
@@ -440,7 +441,7 @@ export class GtMasterCalibrationComponent extends GtMasterCommonController imple
                 this.enableDisableFields();
                 if (this.isFromGtMasterUIConfig) {
                     this.uiConfigSetup(); //Only for GtType maintenance
-                    if (!this.isWebAdminAndFromUiConfig() || !this.gttypedomain || this.gttypedomain.screenIsViewOnly) {
+                    if (!this.isWebAdminAndFromUiConfig() || !this.gtTypeDomain || this.gtTypeDomain.screenIsViewOnly) {
                         uiLayoutUtils.disableValidationIcons(this.criticalView);
                         uiLayoutUtils.disableValidationIcons(this.GTDrawerView);
                     }
@@ -511,7 +512,7 @@ export class GtMasterCalibrationComponent extends GtMasterCommonController imple
 
     enableDisableFields() {
         let gtPwadmin = this.userData.gtData.gtPwadmin || {};
-        let gtType =  this.isFromGtMasterUIConfig ? this.gttypedomain.gtType : this.gtType;
+        let gtType =  this.isFromGtMasterUIConfig ? this.gtTypeDomain.gtType : this.gtType;
         this.setElementState("commRefNum", "F", gtType.procedureValidate, "F");
         this.setElementState("toolFamily", "F", gtType.toolFamilyValidate, "F");
         this.setElementState("passFail", gtPwadmin.allowEditCalPf == 'T' ? "F" : "T", "O", "F");
@@ -525,11 +526,11 @@ export class GtMasterCalibrationComponent extends GtMasterCommonController imple
 
     /**When user click on validation icons for GtType setup, it doesn't update the actual value in GtType object. So we have to manualy update the GtType in domain object */
     updateGtType() {
-        if (this.gttypedomain && this.gttypedomain.screenIsViewOnly == false) {
+        if (this.gtTypeDomain && this.gtTypeDomain.screenIsViewOnly == false) {
             this.updateCustomElementValidations();
-            this.gttypedomain.gtType.toolFamilyValidate = this.lookUpUIElementById.get('toolFamily').validationType;   
-            this.gttypedomain.gtType.procedureValidate = this.lookUpUIElementById.get('commRefNum').validationType;    
-            this.gttypedomain.setRecordEdited();
+            this.gtTypeDomain.gtType.toolFamilyValidate = this.lookUpUIElementById.get('toolFamily').validationType;   
+            this.gtTypeDomain.gtType.procedureValidate = this.lookUpUIElementById.get('commRefNum').validationType;    
+            this.gtTypeDomain.setRecordEdited();
         }
     }
 
@@ -864,7 +865,7 @@ export class GtMasterCalibrationComponent extends GtMasterCommonController imple
                 "helpdoc_key":             "USE_AUTOMATIC_FREQ_ADJ"
             },
         ];
-        if (this.isFromGtMasterUIConfig && this.gttypedomain) {
+        if (this.isFromGtMasterUIConfig && this.gtTypeDomain) {
             [ ...this.criticalView,
             ]
                 .forEach(element => {
@@ -915,18 +916,13 @@ export class GtMasterCalibrationComponent extends GtMasterCommonController imple
         this.getSecurityClassificationList();
     }
 
-    getCurrentDate() {
-        let currentDate = new Date();
-        return currentDate;
-    }
-
     /** Save UI layout configuration into the database */
     saveConfiguration() {
         //First save CH Type then use new revision of CH type to go with UI layout
         //TODO: Need to find a way to save UI layout for all the screen at once so it increment only revision by 1
         
         this.updateRecordsToElementsRelation();
-        let gtType = this.gttypedomain.gtType.gtype;
+        let gtType = this.gtTypeDomain.gtType.gtype;
         let criticalView = uiLayoutUtils.getViewWithoutDataSources(this.criticalView);
         let GTDrawerView = uiLayoutUtils.getViewWithoutDataSources(this.GTDrawerView);
 
@@ -979,7 +975,7 @@ export class GtMasterCalibrationComponent extends GtMasterCommonController imple
                                 (goingToState != "app.gtmaster.gtmasterpropertyrecord") &&
                                 (goingToState != "app.gtmaster.gtmastercalibration") &&
                                 (goingToState != "app.gtmaster.gtmasteridentification")) ||
-                                (this.gttypedomain && !this.gttypedomain.saveDataDisable)) {
+                                (this.gtTypeDomain && !this.gtTypeDomain.saveDataDisable)) {
                             this.goingToStateWithoutSaving = goingToState;
                             doLogout = false;
                             this.warningMessage = this.vari[0].SAVE_DATA_WARNING;
