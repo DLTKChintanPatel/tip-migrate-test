@@ -1,0 +1,38 @@
+import { CommonModule } from "@angular/common";
+import { NgModule } from "@angular/core";
+import { FormsModule } from "@angular/forms";
+import { UIRouterModule } from "@uirouter/angular";
+import { DxHtmlEditorModule } from "devextreme-angular";
+import { TipAttributeDirectivesModule } from "src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module";
+import { InventoryItemNumberFindFormModule } from "../../../common/findFormAngular/inventoryItemNumberFindForm/inventoryItemNumberFindForm.module";
+import { WorkOrderFindFormModule } from "../../../common/findFormAngular/workOrderFindForm/workOrderFindForm.module";
+import { MaterialExpirationWarningMessagesModule } from "../../../common/materialExpirationWarningMessagesAngular/materialExpirationWarningMessages.module";
+import { TipInfoDrilldownModule } from "../../../common/tipInfoDrilldown/tipInfoDrilldown.module";
+import { TipTwoPaneFormModule } from "../../../common/tipTwoPaneForm/tipTwoPaneForm.module";
+import { GridModule } from "../../../tipBasicComponents/grid/grid.module";
+import { TipAttachmentBarModule } from "../../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.module";
+import { MaterialAllocation } from "./materialAllocation.component";
+import { materialAllocationState } from "./materialAllocation.state";
+
+@NgModule({
+    imports: [
+      CommonModule,
+      FormsModule,
+      GridModule,
+      TipAttachmentBarModule,
+      DxHtmlEditorModule,
+      WorkOrderFindFormModule,
+      InventoryItemNumberFindFormModule,
+      TipTwoPaneFormModule,
+      MaterialExpirationWarningMessagesModule,
+      TipAttributeDirectivesModule,
+      TipInfoDrilldownModule,
+      UIRouterModule.forChild({
+        states: [
+          materialAllocationState
+        ]
+      }),
+    ],
+    declarations: [ MaterialAllocation ],
+  })
+export class MaterialAllocationModule { }

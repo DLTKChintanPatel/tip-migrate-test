@@ -18,9 +18,12 @@
                 <label class="ng-binding" > <strong>{{vari[0].WORK_ORDER}} </strong> </label>
                 <input type="text" id="workOrderMetarialAllocation" [(ngModel)]="submitData.workOrder" [disabled]="domain.isScreenReadOnly"
                     class="form-control"
-                    capitalize = "true"
-                    (keydown)="keypressOnWorkOrder($event)" list="workOrderMRUList"  name="workOrderMetarialAllocation" autocomplete="off" (focus)="helpModalListener(vari[0].WORK_ORDER, 'Work_Order', '93a92891629a40256924ca103de68c9f7f3ce6b3995e54799df91bb875d790e3:0')"/>
-                    <datalist id="workOrderMRUList" [disabled]="domain.isScreenReadOnly">
+                    [capitalize] = "true"
+                    (keydown)="keypressOnWorkOrder($event)" list="workOrderMRUList"  
+                    name="workOrderMetarialAllocation" autocomplete="off" 
+                    (focus)="helpModalListener(vari[0].WORK_ORDER, 'Work_Order', '93a92891629a40256924ca103de68c9f7f3ce6b3995e54799df91bb875d790e3:0')"/>
+                    <!-- <datalist id="workOrderMRUList" [disabled]="domain.isScreenReadOnly"> -->
+                    <datalist id="workOrderMRUList">
                         <option *ngFor="let mruData of workOrderMRUValues"  [value]="mruData"></option>
                     </datalist>  
                 <span
@@ -55,7 +58,7 @@
                 <span class="required">*</span>
                 <select [disabled]="domain.isScreenReadOnly" [(ngModel)]="submitData.allocationStatus"
                         class="form-control required-field" (focus)="helpModalListener(vari[0].ALLOCATION_STATUS, 'Allocation_Status', '93a92891629a40256924ca103de68c9f7f3ce6b3995e54799df91bb875d790e3:1')">
-                        <option *ngFor="let allocationStatus of allocationStatusList | orderBy: 'allocStatus'" [value]="allocationStatus.allocStatus">{{ allocationStatus.allocStatus | uppercase }}</option>
+                        <option *ngFor="let allocationStatus of allocationStatusList" [value]="allocationStatus.allocStatus">{{ allocationStatus.allocStatus | uppercase }}</option>
                 </select>
             </div>
         </div>
@@ -64,19 +67,19 @@
         <div class="col-md-2">
             <div class="row no-gutters has-feedback">
                 <label >{{vari[0].WO_QTY}}</label>
-                <input type="text" validate-number [(ngModel)]="domain.currentUpperSelectedRecord.orderQty" class="form-control" readonly (focus)="helpModalListener(vari[0].WO_QTY, 'Work_Order_Qty', '93a92891629a40256924ca103de68c9f7f3ce6b3995e54799df91bb875d790e3:2')"/>
+                <input type="text" validateNumber [(ngModel)]="domain.currentUpperSelectedRecord.orderQty" class="form-control" readonly (focus)="helpModalListener(vari[0].WO_QTY, 'Work_Order_Qty', '93a92891629a40256924ca103de68c9f7f3ce6b3995e54799df91bb875d790e3:2')"/>
             </div>
         </div>
         <div class="col-md-2">
             <div class="row no-gutters has-feedback">
                 <label>{{vari[0].WORKING_QUANTITY}}</label>
-                <input id="workingQty" type="text" validate-number min="0" [disabled]="domain.currentUpperSelectedRecord.serialized || domain.isScreenReadOnly" [(ngModel)]="workingQty" (blur)="validateWorkingQty()" class="form-control" (focus)="helpModalListener(vari[0].WORKING_QUANTITY, 'Quantity', '93a92891629a40256924ca103de68c9f7f3ce6b3995e54799df91bb875d790e3:3')"/>
+                <input id="workingQty" type="text" validateNumber min="0" [disabled]="domain.currentUpperSelectedRecord.isSerialized || domain.isScreenReadOnly" [(ngModel)]="workingQty" (blur)="validateWorkingQty()" class="form-control" (focus)="helpModalListener(vari[0].WORKING_QUANTITY, 'Quantity', '93a92891629a40256924ca103de68c9f7f3ce6b3995e54799df91bb875d790e3:3')"/>
             </div>
         </div>
     </div>
     <div class="row margin-btn-rows">
         <div class="col-md-2">
-            <button class="btn btn-primary" [disabled]="!domain.currentUpperSelectedRecord.serialized || domain.isScreenReadOnly" attr.title="{{vari[0].SELECT_SERIAL_NUMBERS}}" (click)="assignSerials()"><label >{{vari[0].SELECT_SERIAL_NUMBERS}}</label></button>
+            <button class="btn btn-primary" [disabled]="!domain.currentUpperSelectedRecord.isSerialized || domain.isScreenReadOnly" attr.title="{{vari[0].SELECT_SERIAL_NUMBERS}}" (click)="assignSerials()"><label >{{vari[0].SELECT_SERIAL_NUMBERS}}</label></button>
         </div>
     </div>
     <div class="row margin-btn-rows">
@@ -127,7 +130,7 @@
                 <label class="ng-binding">{{vari[0].INVENTORY_ITEM_NUMBER}}</label>
                 <input type="text" id="invItemNumberMaterialAllocation" [(ngModel)]="submitData.invItemNumber"
                     [disabled]="domain.isScreenReadOnly"
-                    capitalize = "true"
+                    [capitalize] = "true"
                     class="form-control"
                     (keydown)="keypressOnInvItemNumber($event)" (blur)="loadPn()" name="invItemNumberMaterialAllocation" autocomplete="off"
                     (focus)="helpModalListener(vari[0].INVENTORY_ITEM_NUMBER, 'Inventory_Item_Number', '93a92891629a40256924ca103de68c9f7f3ce6b3995e54799df91bb875d790e3:4')"/>
@@ -160,11 +163,11 @@
 
         <div class="col-md-offset-1 col-md-2">
             <label class="ng-binding">{{vari[0].UNIT_OF_MEASURE}}</label>
-            <input type="text" validate-number [(ngModel)]="lowerItemMaster.unitOfMeasure" class="form-control" readonly/>
+            <input type="text" validateNumber [(ngModel)]="lowerItemMaster.unitOfMeasure" class="form-control" readonly/>
         </div>
 		<div class="col-md-2">
             <label class="ng-binding">{{vari[0].QTY_PER_ASSEMBLY}}</label>
-            <input type="text" validate-number [(ngModel)]="domain.currentLowerSelectedRecord.snBomLower.llQuantity" class="form-control" readonly
+            <input type="text" validateNumber [(ngModel)]="domain.currentLowerSelectedRecord.snBomLower.llQuantity" class="form-control" readonly
             (focus)="helpModalListener(vari[0].QTY_PER_ASSEMBLY, 'Qty_Per_Assembly', '93a92891629a40256924ca103de68c9f7f3ce6b3995e54799df91bb875d790e3:5')"/>
         </div>
     </div>
@@ -175,17 +178,20 @@
             <select class="form-control" id="partNumberFld"
                 [(ngModel)]="submitData.partNumber"
                 (ngModelChange)="getPartNumberDetails(submitData.partNumber)"
-                [disabled]="domain.isScreenReadOnly" (focus)="helpModalListener(vari[0].PART_NUMBER, 'Part_Number', '93a92891629a40256924ca103de68c9f7f3ce6b3995e54799df91bb875d790e3:6')">
+                [disabled]="domain.isScreenReadOnly" 
+                (focus)="helpModalListener(vari[0].PART_NUMBER, 'Part_Number', '93a92891629a40256924ca103de68c9f7f3ce6b3995e54799df91bb875d790e3:6')">
                 <option *ngFor="let type of pnList" [value]="type">{{type}}</option>
             </select>
         </div>
 		<div class="col-md-2">
             <label class="ng-binding">{{vari[0].TOTAL_WO_QTY_REQUIRED}}</label>
-            <input type="text" validate-number [(ngModel)]="domain.currentLowerSelectedRecord.totalWoQtyRequired" class="form-control" readonly (focus)="helpModalListener(vari[0].TOTAL_WO_QTY_REQUIRED, 'Total_WO_Qty_Required', '93a92891629a40256924ca103de68c9f7f3ce6b3995e54799df91bb875d790e3:7')"/>
+            <input type="text" validateNumber [(ngModel)]="domain.currentLowerSelectedRecord.totalWoQtyRequired" class="form-control" 
+            readonly (focus)="helpModalListener(vari[0].TOTAL_WO_QTY_REQUIRED, 'Total_WO_Qty_Required', '93a92891629a40256924ca103de68c9f7f3ce6b3995e54799df91bb875d790e3:7')"/>
         </div>
         <div class="col-md-2">
             <label class="ng-binding">{{vari[0].TOTAL_QTY_TO_ALLOCATE}}</label>
-            <input type="number" value = 0 min = 0 validate-number [(ngModel)]="domain.totalQtyToAllocate" (ngModelChange) = "assignQtyToAllocateValue()" class="form-control" (focus)="helpModalListener(vari[0].TOTAL_QTY_TO_ALLOCATE, 'Total', '93a92891629a40256924ca103de68c9f7f3ce6b3995e54799df91bb875d790e3:8')"/>
+            <input type="number" value = 0 min = 0 validateNumber [(ngModel)]="domain.totalQtyToAllocate" (ngModelChange) = "assignQtyToAllocateValue()" 
+            class="form-control" (focus)="helpModalListener(vari[0].TOTAL_QTY_TO_ALLOCATE, 'Total', '93a92891629a40256924ca103de68c9f7f3ce6b3995e54799df91bb875d790e3:8')"/>
         </div>
     </div>
     <div class="row margin-btn-rows">
@@ -195,7 +201,7 @@
         <div class="col-md-8">
             <div class="pull-right">
                 <button class="btn" title="Delete" (click)="openDeleteConfirmModal('byItemNumber')"
-                        [disabled]="domain.buttonDisableState.delete || domain.isScreenReadOnly"><i
+                        [disabled]="domain.isScreenReadOnly"><i
                         class="glyphicon glyphicon-minus noMargin"></i>
                 </button>
             </div>
@@ -214,9 +220,6 @@
         </div>
     </div>
 </div>
-<tipworkorderfindform lang='vari[0]' pagescope='vm'></tipworkorderfindform>
-<tipinventoryitemnumberfindform lang="vari[0]" pagescope="vm"></tipinventoryitemnumberfindform>
-<tipmaterialexpirationwarningmessages lang="vari[0]" pagescope="vm"></tipmaterialexpirationwarningmessages>
 
 <!-- Expired Material Authorization Override Modal -->
 <div class="modal" id="supervisorOverride" tabindex="-1" role="dialog" data-backdrop="static">
@@ -233,7 +236,7 @@
                     </div>
                     <div class="col-sm-3">
                         <input id="loginIdInput" type="text" [(ngModel)]="supervisorLoginId" class="form-control" (focus)="helpModalListener(vari[0].LOGIN_ID, 'Login_ID', '93a92891629a40256924ca103de68c9f7f3ce6b3995e54799df91bb875d790e3:3')">
-                        <span class="form-control-feedback" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" (click)="viewInfoDrilldown(supervisorLoginId, vari[0].LOGIN_ID, enums.INFO_DRILLDOWN_TYPE.ASSIGNTO)"><i class="glyphicon glyphicon-info-sign"></i></span>
+                        <span class="form-control-feedback" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" (click)="viewInfoDrillDown(supervisorLoginId, vari[0].LOGIN_ID, enums.INFO_DRILLDOWN_TYPE.ASSIGNTO)"><i class="glyphicon glyphicon-info-sign"></i></span>
                     </div>
                     <div class="col-sm-2">
                         <label >{{ vari[0].PASSWORD }}</label>
@@ -257,8 +260,7 @@
                         </dx-html-editor>
                         <tip-attachment-bar #resultsAttachments
                             [vari]="vari"
-                            [(settings)]="resultsAttachSettings"
-                            (saveAttachmentGrp)="saveResultAttachments($event)">
+                            [(settings)]="resultsAttachSettings">
                         </tip-attachment-bar>
                     </div>
                 </div>
@@ -286,7 +288,7 @@
                     </div>
                     <div class="col-sm-3">
                         <input type="text" [(ngModel)]="supervisorLoginId" class="form-control" (focus)="helpModalListener(vari[0].LOGIN_ID, 'Login_ID', '93a92891629a40256924ca103de68c9f7f3ce6b3995e54799df91bb875d790e3:5')">
-                        <span class="form-control-feedback" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" (click)="viewInfoDrilldown(supervisorLoginId, vari[0].LOGIN_ID, enums.INFO_DRILLDOWN_TYPE.ASSIGNTO)"><i class="glyphicon glyphicon-info-sign"></i></span>
+                        <span class="form-control-feedback" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" (click)="viewInfoDrillDown(supervisorLoginId, vari[0].LOGIN_ID, enums.INFO_DRILLDOWN_TYPE.ASSIGNTO)"><i class="glyphicon glyphicon-info-sign"></i></span>
                     </div>
                     <div class="col-sm-2">
                         <label >{{ vari[0].PASSWORD }}</label>
@@ -310,8 +312,7 @@
                         </dx-html-editor>
                         <tip-attachment-bar #resultsAttachments
                             [vari]="vari"
-                            [(settings)]="resultsAttachSettings"
-                            (saveAttachmentGrp)="saveResultAttachments($event)">
+                            [(settings)]="resultsAttachSettings">
                         </tip-attachment-bar>
                     </div>
                 </div>
@@ -354,4 +355,29 @@
     </div>
 </div>
 
-<tiptwopaneform lang='vari[0]' pagescope='vm' *ngIf="!domain.isShopFloorNc"></tiptwopaneform>
+<tip-work-order-find-form 
+    [lang]="vari[0]" 
+    *ngIf="workOrderFindForm.componentLoaded"
+    (onOkClicked)="selectWorkOrderFind($event)">
+</tip-work-order-find-form>
+
+<tip-inventory-item-number-find-form 
+    [lang]="vari[0]"
+    *ngIf="inventoryItemNumberFindForm.componentLoaded" 
+    (onOkClicked)="selectInventoryItemNumberFindClickOK($event)">
+</tip-inventory-item-number-find-form>
+
+<tip-two-pane-form 
+    [lang]="vari[0]" 
+    *ngIf="twoPaneFormComponent.componentLoaded"
+    (onOkClicked)="twoPaneDone()">
+</tip-two-pane-form>
+
+<tip-material-expiration-warning-messages
+    [lang]="vari[0]" 
+    *ngIf="materialExpirationWarningMessageComponent.componentLoaded" 
+    (onOverrideClicked)="openMaterialExpirSupervisorOverrideModal($event)"
+    (onCancelClicked)="cancelClickedFromWarnModal($event)">
+</tip-material-expiration-warning-messages>
+
+<tip-info-drill-down [lang]="vari[0]" *ngIf="infoDrillDown.componentLoaded"></tip-info-drill-down>

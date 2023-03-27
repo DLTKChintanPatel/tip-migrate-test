@@ -1,11 +1,15 @@
 import { Injectable } from "@angular/core";
 import { ActiveWorkOrderResponseDTO } from "src/sm_client/app/common/dataservice/dto/activeWorkOrderResponseDTO.model";
+import { AddMaterialAllocationToGridResponseDTO } from "src/sm_client/app/common/dataservice/dto/addMaterialAllocationToGridResponseDTO.model";
 import { GetMaterialAllocationListResponseDTO } from "src/sm_client/app/common/dataservice/dto/getMaterialAllocationListResponseDTO.model";
 import { MaterialAllocationDTO } from "src/sm_client/app/common/dataservice/dto/materialAllocationDTO.model";
 import { MaterialAllocationWorkOrderDTO } from "src/sm_client/app/common/dataservice/dto/materialAllocationWorkOrderDTO.model";
+import { SnBomLower } from "src/sm_client/app/common/dataservice/domain/snBomLower.model";
+
 
 
 export interface ExtdMaterialAllocationWorkOrderDTO extends MaterialAllocationWorkOrderDTO {
+    totalWoQtyRequired?: number;
     workingQty?: number;
     lowerGridData?: any[];
 }
@@ -18,15 +22,28 @@ export interface ExtdGetMaterialAllocationListResponseDTO extends GetMaterialAll
     materialAllocation?: any;
 }
 
+export interface ExtdMaterialAllocationDTO extends MaterialAllocationDTO {
+    key?: number;
+    transactionQuantity?: number;
+    totalQtyToAllocate?: number;
+    totalWoQtyRequired?: number;
+    snBomLower?: SnBomLower;
+    isNew?: boolean;
+}
+
+export interface ExtdAddMaterialAllocationToGridResponseDTO extends Omit<AddMaterialAllocationToGridResponseDTO, "materialAllocation">{
+    "materialAllocation"?: ExtdMaterialAllocationDTO;
+};
+
 @Injectable({
     providedIn: 'root'
 })
 export class MaterialAllocationDomain implements DomainInterface {
     metarialAllocationEdited: boolean;
-    upperGridData: ExtdMaterialAllocationWorkOrderDTO[];
-    lowerGridData: MaterialAllocationDTO[];
-    currentUpperSelectedRecord: any;
-    currentLowerSelectedRecord: any;
+    upperGridData: ExtdMaterialAllocationWorkOrderDTO[] = [];
+    lowerGridData: ExtdMaterialAllocationDTO[] = [];
+    currentUpperSelectedRecord: ExtdMaterialAllocationWorkOrderDTO = {};
+    currentLowerSelectedRecord: ExtdMaterialAllocationDTO = {};
     unassignedMap: any;
     assignedMap: any;
     scrappedMap: any;
@@ -34,14 +51,17 @@ export class MaterialAllocationDomain implements DomainInterface {
     isScreenReadOnly: boolean;
     canSubmit: boolean;
     totalQtyToAllocate: number;
+    userData: any;
     constructor() {
         this.clear();
     }
+
     onBusinessUnitUpdated(userData: any) {
-        throw new Error("Method not implemented.");
+        this.userData = userData;
     }
+
     shouldClear(userData: any): boolean {
-        throw new Error("Method not implemented.");
+        return (userData && this.userData && this.userData.businessUnit !== userData.businessUnit)
     }
 
     clear() {
@@ -50,6 +70,7 @@ export class MaterialAllocationDomain implements DomainInterface {
         this.lowerGridData = [];
         this.currentUpperSelectedRecord = {};
         this.currentLowerSelectedRecord = {};
+        this.currentLowerSelectedRecord.snBomLower = {};
         this.unassignedMap = {};
         this.assignedMap = {};
         this.scrappedMap = {};

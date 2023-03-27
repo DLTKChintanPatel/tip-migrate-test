@@ -1,47 +1,51 @@
-// LINT_TAG 34EB9F33C9D46CD3A64E344EC6ED07DBB5D57A65BF7600AE34CF250964D8462A
-'use strict';
 import $log from 'hlog';
-import ComponentController from '../../../components.controller';
-import GridController from '../../../grid/grid.controller';
-import {
-    getGridInstance,
-    getToolBarConfig,
-    initGridStateStoring,
-    gridDoubleClick,
-    activatePivotGrid,
-    updatePivotGridConfig
-} from '../../../grid/grid.controller';
-import { openWorkOrderFindForm } from '../../../common/workOrderFindForm/workOrderFindForm.controller';
-import { openInventoryItemNumberFindForm } from '../../../common/inventoryItemNumberFindForm/inventoryItemNumberFindForm.controller';
-import { openMaterialExpirationWarningMessages } from './../../../common/materialExpirationWarningMessages/materialExpirationWarningMessages.controller';
-import { openTwoPaneForm } from '../../../common/twoPaneForm/twoPaneForm.controller';
-import { saveAttachmentBars, cancelAttachmentBars } from '../../../attachmentBar/attachmentBar';
 import { downloadFileFromServer } from "../../../common/downloadFile/downloadFile.controller";
 import BaseComponentController from '../../../baseComponent.controller';
 import { MaterialAllocationService } from './materialAllocation.service';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { ExtdActiveWorkOrderResponseDTO, ExtdGetMaterialAllocationListResponseDTO, MaterialAllocationDomain } from './materialAllocation.domain';
-import { AfterViewInit, OnDestroy, OnInit, ViewChild } from '@angular/core';
+import { ExtdActiveWorkOrderResponseDTO, ExtdAddMaterialAllocationToGridResponseDTO, ExtdGetMaterialAllocationListResponseDTO, ExtdMaterialAllocationDTO, ExtdMaterialAllocationWorkOrderDTO, MaterialAllocationDomain } from './materialAllocation.domain';
+import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { GRID_CONTAINERS_GENERIC_NAMES, MESSAGE_DIALOG_BOX } from '../../../common/enums-angular';
 import { MessageDialogBoxAngularService } from '../../../messageDialogBoxAngular/messageDialogBoxAngular.service';
 import { BaseRequestDTO } from 'src/sm_client/app/common/dataservice/dto/baseRequestDTO.model';
 import { ImSetup } from 'src/sm_client/app/common/dataservice/domain/imSetup.model';
 import lodash from 'lodash';
-import angular from 'angular';
 import { GridComponent } from '../../../tipBasicComponents/grid/grid.component';
 import { GridHelper } from '../../../tipBasicComponents/grid/gridHelper.util';
 import { DxHtmlEditorComponent } from 'devextreme-angular';
-import { TipAttachmentBarComponent } from '../../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
+import { TipAttachmentBarComponent, TipAttachmentSettings } from '../../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
 import { TipGridConfig } from '../../../tipBasicComponents/grid/grid.types';
 import { TCMAllocationStatusListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/tcmAllocationStatusListRequestDTO.model';
 import { TCMAllocationStatus } from 'src/sm_client/app/common/dataservice/domain/tcmAllocationStatus.model';
 import { ActiveWorkOrderRequestDTO } from 'src/sm_client/app/common/dataservice/dto/activeWorkOrderRequestDTO.model';
 import { DuplicateInventoryForSingleUseItemNumberResultDTO } from 'src/sm_client/app/common/dataservice/dto/duplicateInventoryForSingleUseItemNumberResultDTO.model';
-import { showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
+import { hideModal, showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
 import { AddMaterialAllocationToGridRequestDTO } from 'src/sm_client/app/common/dataservice/dto/addMaterialAllocationToGridRequestDTO.model';
 import { ValidateInventoryForSingleUseItemNumberRequestDTO } from 'src/sm_client/app/common/dataservice/dto/validateInventoryForSingleUseItemNumberRequestDTO.model';
-import { AddMaterialAllocationToGridResponseDTO } from 'src/sm_client/app/common/dataservice/dto/addMaterialAllocationToGridResponseDTO.model';
+import { isNullOrEmpty, isNullOrEmptyString, isObjectNullOrEmpty, objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
+import { DeleteMaterialAllocationRequestDTO } from 'src/sm_client/app/common/dataservice/dto/deleteMaterialAllocationRequestDTO.model';
+import { SaveMaterialAllocationRequestDTO } from 'src/sm_client/app/common/dataservice/dto/saveMaterialAllocationRequestDTO.model';
+import { MaterialAllocationDTO } from 'src/sm_client/app/common/dataservice/dto/materialAllocationDTO.model';
+import { SupervisorAuthenticateRequestDTO } from 'src/sm_client/app/common/dataservice/dto/supervisorAuthenticateRequestDTO.model';
+import { firstValueFrom } from 'src/sm_client/app/utils/observableUtils';
+import { TcmInventoryBaseReqDTO } from 'src/sm_client/app/common/dataservice/dto/tcmInventoryBaseReqDTO.model';
+import { GSerialAssign } from 'src/sm_client/app/common/dataservice/domain/gSerialAssign.model';
+import { ItemMasterRequestDTO } from 'src/sm_client/app/common/dataservice/dto/itemMasterRequestDTO.model';
+import { ItemMasterDTO } from 'src/sm_client/app/common/dataservice/dto/itemMasterDTO.model';
+import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
+import { WorkOrderFindFormComponent, WorkOrderFindFormEvent } from '../../../common/findFormAngular/workOrderFindForm/workOrderFindForm.component';
+import { InventoryItemNumberFindFormComponent, InventoryItemNumberFindFormEvent } from '../../../common/findFormAngular/inventoryItemNumberFindForm/inventoryItemNumberFindForm.component';
+import { MaterialExpirationWarningMessagesComponent } from '../../../common/materialExpirationWarningMessagesAngular/materialExpirationWarningMessages.component';
+import { TipTwoPaneFormComponent, TipTwoPaneFormParamType } from '../../../common/tipTwoPaneForm/tipTwoPaneForm.component';
+import { TipDownloadFileComponent } from '../../../tipBasicComponents/tip-download-file/tip-download-file.component';
+import { InfoDrillDownType } from 'src/sm_client/app/common/dataservice/dto/infoDrilldownRequestDTO.model';
+import { TipInfoDrilldownComponent } from '../../../common/tipInfoDrilldown/tipInfoDrilldown.component';
+import { SnBomLower } from 'src/sm_client/app/common/dataservice/domain/snBomLower.model';
 
+@Component({
+    selector: 'material-allocation',
+    templateUrl: './materialAllocation.html'
+})
 export class MaterialAllocation extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
     upperGridContainer: string;
     lowerGridContainer: string;
@@ -50,44 +54,72 @@ export class MaterialAllocation extends BaseComponentController implements OnIni
     duplicateInventoryForMatAllocGridContainer: GRID_CONTAINERS_GENERIC_NAMES;
     duplicateInventoryForMatAllocGridGenericName: GRID_CONTAINERS_GENERIC_NAMES;
     allocationStatusList: TCMAllocationStatus[];
-
     duplicateInventoryModalWarningMessage: string;
     duplicateInventoryModalGridData: DuplicateInventoryForSingleUseItemNumberResultDTO[];
-    workOrderMRUValues: any;
-    tempInventoryGridData: any;
+    workOrderMRUValues: string[];
     materialExpirSupOverrides: any[];
     findFormQueryInventoryActiveStatus: string;
     submitData: any;
-    workingQty: any;
-    pnList: any[];
+    workingQty: number;
+    pnList: string[];
     expireWarining: string;
-    lowerGridDataListByInvItemNumber: AddMaterialAllocationToGridResponseDTO;
-    overrideComments: any;
+    lowerGridDataListByInvItemNumber: ExtdAddMaterialAllocationToGridResponseDTO;
+    overrideComments: string;
     drawRedBorder: boolean;
     materialExpirSupOverrideFlag: boolean;
     errorMessageShow: boolean;
-    supervisorLoginId: any;
+    supervisorLoginId: string;
     supervisorPassword: string;
     supervisorAuthenticateSuccess: boolean;
-    authenticateWarningMessage: any;
+    authenticateWarningMessage: string;
     assigned: any;
     unassigned: any;
     scrapped: any;
-    lowerItemMaster: any;
-    resultsAttachSettings: any;
+    lowerItemMaster: ItemMasterDTO;
+    resultsAttachSettings: TipAttachmentSettings;
     messageDialogBoxService: MessageDialogBoxAngularService;
     tcmSetup: ImSetup;
-
-    @ViewChild('dupliInvForMatAllocGrid') dupliInvForMatAllocdataGrid: GridComponent;
+    
     dupliInvMatGridHelper: GridHelper;
-    @ViewChild('upperListGrid') upperListdataGrid: GridComponent;
     upperGridHelper: GridHelper;
-    @ViewChild('lowerListGrid') lowerListdataGrid: GridComponent;
     lowerGridHelper: GridHelper;
+    @ViewChild('dupliInvForMatAllocGrid') dupliInvForMatAllocdataGrid: GridComponent;
+    @ViewChild('upperListGrid') upperListdataGrid: GridComponent;
+    @ViewChild('lowerListGrid') lowerListdataGrid: GridComponent;
     @ViewChild("resultsAttachments") resultsAttachments: TipAttachmentBarComponent;
     @ViewChild("overrideCommentsContainer") overrideCommentsContainer: DxHtmlEditorComponent;
+    duplicateInventoryModalGridConfig: TipGridConfig<DuplicateInventoryForSingleUseItemNumberResultDTO>;
+    upperGridConfig: TipGridConfig<ExtdMaterialAllocationWorkOrderDTO>;
+    lowerGridConfig: TipGridConfig<ExtdMaterialAllocationDTO>;
+    tempInventoryGridData: ExtdMaterialAllocationDTO;
 
-    constructor(private materialAllocationService: MaterialAllocationService, private domain: MaterialAllocationDomain, public tipSharedService: TipSharedService) {
+    workOrderFindForm = new LazyLoadedChildHelper<WorkOrderFindFormComponent>();
+    inventoryItemNumberFindForm = new LazyLoadedChildHelper<InventoryItemNumberFindFormComponent>();
+    materialExpirationWarningMessageComponent = new LazyLoadedChildHelper<MaterialExpirationWarningMessagesComponent>();
+    twoPaneFormComponent = new LazyLoadedChildHelper<TipTwoPaneFormComponent>();
+    infoDrillDown: LazyLoadedChildHelper<TipInfoDrilldownComponent> = new LazyLoadedChildHelper();
+
+    @ViewChild(WorkOrderFindFormComponent) set workOrderFindFormInit(element: WorkOrderFindFormComponent) {
+        this.workOrderFindForm.componentSetter(element);
+    }
+
+    @ViewChild(InventoryItemNumberFindFormComponent) set inventoryItemNumberInit(e: InventoryItemNumberFindFormComponent) {
+        this.inventoryItemNumberFindForm.componentSetter(e);
+    }
+
+    @ViewChild(MaterialExpirationWarningMessagesComponent) set materialExpirationWarningMessageComponentInit(e: MaterialExpirationWarningMessagesComponent) {
+        this.materialExpirationWarningMessageComponent.componentSetter(e);
+    }
+    @ViewChild(MaterialExpirationWarningMessagesComponent) set tipTwoPaneFormComponentInit(e: TipTwoPaneFormComponent) {
+        this.twoPaneFormComponent.componentSetter(e);
+    }
+    @ViewChild(TipDownloadFileComponent) tipDownloadFileComponent: TipDownloadFileComponent;
+
+    @ViewChild(TipInfoDrilldownComponent) set infoDrillDownInit(element: TipInfoDrilldownComponent) {
+        this.infoDrillDown.componentSetter(element);
+    }
+
+    constructor(private materialAllocationService: MaterialAllocationService, public domain: MaterialAllocationDomain, public tipSharedService: TipSharedService) {
         super('materialAllocation', tipSharedService.dataService, tipSharedService.uiRouter, domain, tipSharedService);
         
         this.messageDialogBoxService = this.tipSharedService.messageDialogBoxAngularService;
@@ -95,6 +127,11 @@ export class MaterialAllocation extends BaseComponentController implements OnIni
 
     ngOnInit(): void {
         super.onInit();
+        this.domain.currentLowerSelectedRecord = {};
+        this.domain.currentUpperSelectedRecord = {};
+        this.domain.currentLowerSelectedRecord.snBomLower = {};
+        this.submitData = {};
+        this.lowerItemMaster = {};
         this.upperGridContainer = 'upperGridContainer';
         this.lowerGridContainer = 'lowerGridContainer';
         this.upperGridGenericName = GRID_CONTAINERS_GENERIC_NAMES.MATERIAL_ALLOCATION_UPPER_GRID;
@@ -124,6 +161,7 @@ export class MaterialAllocation extends BaseComponentController implements OnIni
         
         this.tempInventoryGridData = {};
         this.materialExpirSupOverrides = [];
+        this.domain.onBusinessUnitUpdated(this.userData);
     }
     
     ngOnDestroy(): void {
@@ -162,7 +200,6 @@ export class MaterialAllocation extends BaseComponentController implements OnIni
             "businessUnit":        "",
             "attachmentGrp":       0,
             "viewingDoc":          false,
-            "isNotLegacy":         true
         };
 
         this.setupAttachBars(this.resultsAttachSettings);
@@ -185,9 +222,10 @@ export class MaterialAllocation extends BaseComponentController implements OnIni
     cancelAllChanges(): void {
         this.submitData = {};
         this.domain.currentUpperSelectedRecord = {};
+        this.domain.currentLowerSelectedRecord = {};
+        this.domain.currentLowerSelectedRecord.snBomLower = {};
         this.workingQty = null;
         this.domain.currentUpperSelectedRecord.lowerGridData = [];
-        this.domain.currentLowerSelectedRecord = {};
         this.domain.upperGridData = [];
         this.domain.lowerGridData = [];
         this.domain.unassignedMap = {};
@@ -223,7 +261,7 @@ export class MaterialAllocation extends BaseComponentController implements OnIni
         this.domain.currentLowerSelectedRecord.totalQtyToAllocate = lodash.cloneDeep(this.domain.totalQtyToAllocate);
     }
 
-    getListUpperGridConfig(): TipGridConfig<any> {
+    getListUpperGridConfig(): TipGridConfig<ExtdMaterialAllocationWorkOrderDTO> {
         let gridConfig = GridComponent.getGridDefaultConfig(this.upperGridContainer);
         gridConfig.columns = this.materialAllocationService.getUpperGridColumns(this.vari[0]);
         gridConfig.columnAutoWidth = true;
@@ -242,15 +280,15 @@ export class MaterialAllocation extends BaseComponentController implements OnIni
             if (this.domain.upperGridData.length > 0) {
                 let keys = e.component.getSelectedRowKeys();
                 let lastSelectedRow = this.domain.currentUpperSelectedRecord;
-                if (keys.length == 0 && (lastSelectedRow == null || angular.equals(lastSelectedRow, {}))) {
+                if (keys.length == 0 && isObjectNullOrEmpty(lastSelectedRow)) {
                     e.component.selectRowsByIndexes([0]);
-                    e.component.option(0); //! why?
+                    // e.component.option(0); //! why?
                     this.domain.currentUpperSelectedRecord = e.component.getSelectedRowsData()[0]; //! check it from console
                     if (this.domain.currentUpperSelectedRecord) {
                         this.initWorkingQty();
                     }
                 } else {
-                    e.component.selectRows(this.domain.currentUpperSelectedRecord, false);
+                    e.component.selectRows([this.domain.currentUpperSelectedRecord], false);
                 }
             }
         };
@@ -261,7 +299,8 @@ export class MaterialAllocation extends BaseComponentController implements OnIni
             if (this.domain.currentUpperSelectedRecord) {
                 this.initWorkingQty();
             }
-            this.domain.currentLowerSelectedRecord = null;
+            this.domain.currentLowerSelectedRecord = {};
+            this.domain.currentLowerSelectedRecord.snBomLower = {};
             this.domain.totalQtyToAllocate = 0;
             if (this.domain.currentUpperSelectedRecord &&
                 this.domain.currentUpperSelectedRecord.lowerGridData &&
@@ -283,7 +322,7 @@ export class MaterialAllocation extends BaseComponentController implements OnIni
         return gridConfig;
     }
 
-    getListLowerGridConfig(): TipGridConfig<any> {
+    getListLowerGridConfig(): TipGridConfig<ExtdMaterialAllocationDTO> {
         let gridConfig = GridComponent.getGridDefaultConfig(this.lowerGridContainer);
         gridConfig.columns = this.materialAllocationService.getLowerGridColumns(this.vari[0]);
         gridConfig.columnAutoWidth = true;
@@ -300,11 +339,11 @@ export class MaterialAllocation extends BaseComponentController implements OnIni
             superOnContentReady(e);
             if (this.domain.lowerGridData.length > 0) {
                 let lastSelectedRow = this.domain.currentLowerSelectedRecord;
-                if ((lastSelectedRow == null || angular.equals(lastSelectedRow, {}))) {
+                if (isObjectNullOrEmpty(lastSelectedRow)) {
                     e.component.selectRowsByIndexes([0]);
                     this.domain.currentLowerSelectedRecord = e.component.getSelectedRowsData()[0];
                 } else {
-                    e.component.selectRows(this.domain.currentLowerSelectedRecord, false);
+                    e.component.selectRows([this.domain.currentLowerSelectedRecord], false);
                 }
             }
         };
@@ -365,21 +404,26 @@ export class MaterialAllocation extends BaseComponentController implements OnIni
         });
     }
 
-    //! TODO find Form
-    openInventoryItemNumberFindForm() {
+    openInventoryItemNumberFindForm(): void {
         this.findFormQueryInventoryActiveStatus = "A";
-        openInventoryItemNumberFindForm(this);
+        this.inventoryItemNumberFindForm.loadComponent().then(component => {
+            component.showFindForm();
+        });
     }
-    selectInventoryItemNumberFind(data) {
-        this.submitData.invItemNumber = data.inventoryItemNumber;
-        this.getPnListByInventoryNumber(this.submitData.invItemNumber);
+    selectInventoryItemNumberFindClickOK(data: InventoryItemNumberFindFormEvent): void {
+        if(data && data.length > 0) {
+            this.submitData.invItemNumber = data[0].inventoryItemNumber;
+            this.getPnListByInventoryNumber(this.submitData.invItemNumber);
+        }
     }
 
-    openWorkOrderFindForm() {
-        openWorkOrderFindForm(this);
+    openWorkOrderFindForm(): void {
+        this.workOrderFindForm.loadComponent().then(element => {
+			element.showFindForm(false);
+		});
     }
 
-    selectWorkOrderFind(row) {
+    selectWorkOrderFind(row: WorkOrderFindFormEvent) {
         this.submitData.workOrder = row.workOrder;
     }
 
@@ -577,7 +621,7 @@ export class MaterialAllocation extends BaseComponentController implements OnIni
         });
     }
 
-    addToLowerGrid(result: AddMaterialAllocationToGridResponseDTO) {
+    addToLowerGrid(result: ExtdAddMaterialAllocationToGridResponseDTO): void {
         this.materialAllocationService.getCurrentDBTime().subscribe(data => {
             if (data.message) {
                 this.showOkWarningMessage(data.message);
@@ -585,23 +629,25 @@ export class MaterialAllocation extends BaseComponentController implements OnIni
                 result.materialAllocation.snBomLower = result.snBomLower;
                 if (!this.isNullOrEmpty(result.materialAllocation.shelfLifeExpirationDate) && new Date(data.currentDate) > new Date(result.materialAllocation.shelfLifeExpirationDate)) {
                     this.tempInventoryGridData = result.materialAllocation;
-                    let warningMessage = this.vari[0].ONE_OR_MORE_INVENTORY_ITEM_NUMBER_SHELF_LIFE_DAYS_EXPIRATION_DATE_HAVE_EXPIRED_AS_LISTED_BELOW;
+                    let warningMessage: string = this.vari[0].ONE_OR_MORE_INVENTORY_ITEM_NUMBER_SHELF_LIFE_DAYS_EXPIRATION_DATE_HAVE_EXPIRED_AS_LISTED_BELOW;
                     if (this.userData.samlUser != true) {
-                        setTimeout(() => {
-                            openMaterialExpirationWarningMessages(this, warningMessage, [ result.materialAllocation ]);
-                        }, 0);
+                        this.materialExpirationWarningMessageComponent.loadComponent().then(component => {
+                            component.openMaterialExpirationWarningMessages(warningMessage, [ result.materialAllocation ]);
+                        });
                     } else {
                         this.openMaterialExpirationWarningMessageForSAMLUser(warningMessage, [ result.materialAllocation ]);
                     }
-                } else if (!this.isNullOrEmpty(result.materialAllocation.shelfLifeWipExpirationDate) && new Date(data.currentDate) > new Date(result.materialAllocation.shelfLifeWipExpirationDate)) {
+                } else if (!isNullOrEmpty(result.materialAllocation.shelfLifeWipExpirationDate) && new Date(data.currentDate) > new Date(result.materialAllocation.shelfLifeWipExpirationDate)) {
                     this.tempInventoryGridData = result.materialAllocation;
-                    let warningMessage = this.vari[0].ONE_OR_MORE_INVENTORY_ITEM_NUMBER_SHELF_LIFE_WIP_EXPIRATION_DATE_HAVE_EXPIRED_AS_LISTED_BELOW;
+                    let warningMessage: string = this.vari[0].ONE_OR_MORE_INVENTORY_ITEM_NUMBER_SHELF_LIFE_WIP_EXPIRATION_DATE_HAVE_EXPIRED_AS_LISTED_BELOW;
                     if (this.userData.samlUser != true) {
-                        setTimeout(() => {
-                            openMaterialExpirationWarningMessages(this, warningMessage, [ result.materialAllocation ]);
-                        }, 0);
+                        this.materialExpirationWarningMessageComponent.loadComponent().then(component => {
+                            component.openMaterialExpirationWarningMessages(warningMessage, [ result.materialAllocation ]);
+                        });
                     } else {
-                        this.openMaterialExpirationWarningMessageForSAMLUser(warningMessage, [ result.materialAllocation ]);
+                        this.materialExpirationWarningMessageComponent.loadComponent().then(component => {
+                            component.openMaterialExpirationWarningMessages(warningMessage, [ result.materialAllocation ]);
+                        });
                     }
                 } else {
                     this.addMaterialAllocationToLowerGrid(result);
@@ -611,11 +657,11 @@ export class MaterialAllocation extends BaseComponentController implements OnIni
         });
     }
 
-    openMaterialExpirationWarningMessageForSAMLUser(warningMessage, materialAllocation) {
-        let storedOverrideInventoryNumber = JSON.parse(window.localStorage.getItem('inventoryOverrideTcmMatAllocItemNumbers'));
-        let override = false;
-        let overrideComments = null;
-        let inventoruItemNumberFromOverride;
+    openMaterialExpirationWarningMessageForSAMLUser(warningMessage: string, materialAllocation: ExtdMaterialAllocationDTO[]): void {
+        let storedOverrideInventoryNumber = JSON.parse(window.localStorage.getItem('inventoryOverrideTcmMatAllocItemNumbers')); //! what is invetory....?
+        let override: boolean = false;
+        let overrideComments: string = null;
+        let inventoruItemNumberFromOverride: string;
         if (storedOverrideInventoryNumber && storedOverrideInventoryNumber.length > 0) {
             for (let i = 0; i < storedOverrideInventoryNumber.length; i++) {
                 if (storedOverrideInventoryNumber[i].inventoryItemNumber == this.tempInventoryGridData.inventoryItemNumber) {
@@ -631,7 +677,7 @@ export class MaterialAllocation extends BaseComponentController implements OnIni
 
         if (window.localStorage.getItem('inventoryItemNumberTcmMatAlloc') != null && window.localStorage.getItem('overriddenFor') == this.userData.loginId
             && this.tempInventoryGridData && this.tempInventoryGridData.inventoryItemNumber == inventoruItemNumberFromOverride && overrideComments) {
-            saveAttachmentBars([ this.resultsAttachSettings ]).then(() => {
+            TipAttachmentBarComponent.saveAttachmentBars([ this.resultsAttachments ]).then(() => {
                 let params = {
                     "modLinkFrom":           "TCM_MAT_ALLOC",
                     "overrideAttachmentGrp": this.resultsAttachSettings.attachmentGrp,
@@ -653,13 +699,13 @@ export class MaterialAllocation extends BaseComponentController implements OnIni
             });
         } else {
             this.clearLocalStorage();
-            setTimeout(() => {
-                openMaterialExpirationWarningMessages(this, warningMessage, materialAllocation);
-            }, 0);
+            this.materialExpirationWarningMessageComponent.loadComponent().then(component => {
+                component.openMaterialExpirationWarningMessages(warningMessage, materialAllocation);
+            });
         }
     }
 
-    addMaterialAllocationToLowerGrid(item) {
+    addMaterialAllocationToLowerGrid(item: ExtdAddMaterialAllocationToGridResponseDTO): void {
         item.materialAllocation.snBomLower.llQuantity = item.materialAllocation.snBomLower.llQuantity == null ? 0 : item.materialAllocation.snBomLower.llQuantity;
         item.materialAllocation.totalWoQtyRequired = this.domain.currentUpperSelectedRecord.orderQty * item.materialAllocation.snBomLower.llQuantity;
         if (this.domain.currentUpperSelectedRecord.workingQty == null) {
@@ -681,11 +727,11 @@ export class MaterialAllocation extends BaseComponentController implements OnIni
         this.domain.canSubmit = true;
     }
 
-    deleteInventoryList(flag) {
+    deleteInventoryList(flag: string): void {
         if (flag === 'byItemNumber' && this.domain.currentLowerSelectedRecord.isNew === true) {
             this.updateLowerGrid();
         } else {
-            let params = {
+            let params: DeleteMaterialAllocationRequestDTO = {
                 "businessUnit": this.userData.businessUnit
             };
 
@@ -701,9 +747,9 @@ export class MaterialAllocation extends BaseComponentController implements OnIni
                 };
             }
 
-            this.materialAllocationService.deleteInventoryList(params).then(result => {
+            this.materialAllocationService.deleteInventoryList(params).subscribe(result => {
                 if (result.message) {
-                    this.showOkWarningMessage(result.message, this.enums.MESSAGE_DIALOG_BOX.OK);
+                    this.showOkWarningMessage(result.message);
                 } else {
                     if (flag === 'byItemNumber') {
                         this.updateLowerGrid();
@@ -717,8 +763,8 @@ export class MaterialAllocation extends BaseComponentController implements OnIni
         }
     }
 
-    updateUpperGrid() {
-        let currentRecordIndex = this.domain.upperGridData.indexOf(this.domain.currentUpperSelectedRecord);
+    updateUpperGrid(): void {
+        let currentRecordIndex: number = this.domain.upperGridData.indexOf(this.domain.currentUpperSelectedRecord);
         this.domain.upperGridData.splice(currentRecordIndex, 1);
         if (this.domain.upperGridData.length > 0) {
             if (currentRecordIndex == 0) {
@@ -729,12 +775,12 @@ export class MaterialAllocation extends BaseComponentController implements OnIni
             }
             this.setUpperRecord(this.domain.upperGridData[currentRecordIndex]);
         } else {
-            this.domain.currentUpperSelectedRecord = null;
+            this.domain.currentUpperSelectedRecord = {};
         }
     }
 
-    updateLowerGrid() {
-        let currentRecordIndex = this.domain.lowerGridData.indexOf(this.domain.currentLowerSelectedRecord);
+    updateLowerGrid(): void {
+        let currentRecordIndex: number = this.domain.lowerGridData.indexOf(this.domain.currentLowerSelectedRecord);
         this.domain.lowerGridData.splice(currentRecordIndex, 1);
         this.domain.currentUpperSelectedRecord.lowerGridData.splice(currentRecordIndex, 1);
         if (this.domain.lowerGridData.length > 0) {
@@ -746,19 +792,20 @@ export class MaterialAllocation extends BaseComponentController implements OnIni
             }
             this.setLowerRecord(this.domain.lowerGridData[currentRecordIndex]);
         } else {
-            this.domain.currentLowerSelectedRecord = null;
+            this.domain.currentLowerSelectedRecord = {};
+            this.domain.currentLowerSelectedRecord.snBomLower = {};
         }
     }
 
-    closeOverConsumptionAuthorizationModal() {
-        angular.element('#overConsumptionAuthorization').modal('hide');
+    closeOverConsumptionAuthorizationModal(): void {
+        hideModal("#overConsumptionAuthorization");
         this.saveData(true);
     }
 
-    saveData(continueClicked) {
+    saveData(continueClicked: boolean = false): void {
         if (this.checkAllocationStatus()) {
-            let list = [];
-            let workOrders = [];
+            let list: any[] = [];
+            let workOrders: string[] = [];
 
             this.domain.upperGridData.forEach(element => {
                 list.push(element.lowerGridData);
@@ -766,7 +813,7 @@ export class MaterialAllocation extends BaseComponentController implements OnIni
             });
 
             list = list.flat();
-            let newAllocList = [];
+            let newAllocList: any[] = [];
             list.forEach(element => {
                 if (element.isNew === true) {
                     element.allocationStatus = this.submitData.allocationStatus;
@@ -775,20 +822,20 @@ export class MaterialAllocation extends BaseComponentController implements OnIni
                 }
             });
 
-            let fullTotalQtyToAllocate = 0;
+            let fullTotalQtyToAllocate: number = 0;
 
             for (let item of newAllocList) {
                 if (item.totalQtyToAllocate <= 0) {
-                    this.messageDialogBoxService.show(this.getVariMessage('TOTAL_QTY_TO_ALLOCATE_CANNOT_BE_ZERO'), this.enums.MESSAGE_DIALOG_BOX.OK);
+                    this.showOkWarningMessage("TOTAL_QTY_TO_ALLOCATE_CANNOT_BE_ZERO");
                     return;
                 } else {
                     fullTotalQtyToAllocate += item.totalQtyToAllocate;
                 }
             }
 
-            let serialNumbers = this.domain.assignedMap[this.domain.currentUpperSelectedRecord.workOrder];
+            let serialNumbers: string[] = this.domain.assignedMap[this.domain.currentUpperSelectedRecord.workOrder];
 
-            let params = {
+            let params: SaveMaterialAllocationRequestDTO = {
                 "materialAllocationList":    newAllocList,
                 "partNumber":                this.domain.currentUpperSelectedRecord.partNumber,
                 "serialNumbers":             serialNumbers || [],
@@ -798,22 +845,22 @@ export class MaterialAllocation extends BaseComponentController implements OnIni
                 "workingQty":                this.workingQty,
             };
 
-            this.materialAllocationService.saveData(params).then(result => {
+            this.materialAllocationService.saveData(params).subscribe(result => {
                 if (result.message) {
                     let message = result.message;
                     if (message == "SHOW_OVER_CONSUMPTION_AUTHORIZATION") {
                         this.openOverConsumptionAuthorizationModal();
                     } else if (message == "MATERIAL_HAS_NO_INVENTORY_AVAILABLE_OR_NOT_ALLOCATED_TO_A_PROJECT_ASSOCIATED_TO_WO") {
                         let warningMessage = this.vari[0].MATERIAL_HAS_NO_INVENTORY_AVAILABLE_OR_NOT_ALLOCATED_TO_A_PROJECT_ASSOCIATED_TO_WO;
-                        this.showOkWarningMessage(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                        this.showOkWarningMessage(warningMessage);
                     } else if (message.includes("The Required Quantity for this item is")) {
-                        this.showOkWarningMessage(message, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
-                            if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                        this.messageDialogBoxService.show(this.getVariMessage(message), MESSAGE_DIALOG_BOX.YESNO).then(res =>{
+                            if (res == MESSAGE_DIALOG_BOX.YES) {
                                 this.saveData(true);
                             }
-                        });
+                        })
                     } else {
-                        this.showOkWarningMessage(result.message, this.enums.MESSAGE_DIALOG_BOX.OK);
+                        this.showOkWarningMessage(result.message);
                     }
                 } else {
                     this.init();
@@ -823,141 +870,121 @@ export class MaterialAllocation extends BaseComponentController implements OnIni
                         this.clearInventoryNumberLocalStorage();
                     }
                     if (this.tcmSetup.autoGenLabel == 'T') {
-                        let params = {
+                        let params: any = {
                             "parentWorkOrderList": workOrders,
                             "screenName":          "materialAllocation",
                             "rStatus":             "A",
                         };
-                        return downloadFileFromServer('PUT', 'label/printViewAllocationsLabel', params);
+                        return this.tipDownloadFileComponent
+                            .downloadFileFromServer({method: "PUT", name: 'label/printViewAllocationsLabel', fields: params});
                     }
                 }
             });
         } else {
-            let warningMessage = this.vari[0].SELECT_ALLOCATION_STATUS;
-            this.showOkWarningMessage(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+            this.showOkWarningMessage('SELECT_ALLOCATION_STATUS');
         }
     }
 
-    checkAllocationStatus() {
-        return !this.objectIsEmpty(this.submitData.allocationStatus);
+    checkAllocationStatus(): boolean {
+        return !objectIsEmpty(this.submitData.allocationStatus);
     }
 
-    prevRecord() {
-        let currentRecordIndex = this.domain.upperGridData.indexOf(this.domain.currentUpperSelectedRecord);
+    prevRecord(): void {
+        let currentRecordIndex: number = this.domain.upperGridData.indexOf(this.domain.currentUpperSelectedRecord);
         if (this.domain.upperGridData && this.domain.upperGridData.length > 1 && currentRecordIndex > 0) {
             currentRecordIndex--;
             this.setUpperRecord(this.domain.upperGridData[currentRecordIndex]);
         }
     }
 
-    nextRecord() {
-        let currentRecordIndex = this.domain.upperGridData.indexOf(this.domain.currentUpperSelectedRecord);
+    nextRecord(): void {
+        let currentRecordIndex: number = this.domain.upperGridData.indexOf(this.domain.currentUpperSelectedRecord);
         if (this.domain.upperGridData && this.domain.upperGridData.length > 1 && currentRecordIndex < this.domain.upperGridData.length - 1) {
             currentRecordIndex++;
             this.setUpperRecord(this.domain.upperGridData[currentRecordIndex]);
         }
     }
 
-    firstRecord() {
-        let currentRecordIndex = this.domain.upperGridData.indexOf(this.domain.currentUpperSelectedRecord);
+    firstRecord(): void {
+        let currentRecordIndex: number = this.domain.upperGridData.indexOf(this.domain.currentUpperSelectedRecord);
         if (this.domain.upperGridData && this.domain.upperGridData.length > 1) {
             currentRecordIndex = 0;
             this.setUpperRecord(this.domain.upperGridData[currentRecordIndex]);
         }
     }
 
-    lastRecord() {
-        let currentRecordIndex = this.domain.upperGridData.indexOf(this.domain.currentUpperSelectedRecord);
+    lastRecord(): void {
+        let currentRecordIndex: number = this.domain.upperGridData.indexOf(this.domain.currentUpperSelectedRecord);
         if (this.domain.upperGridData && this.domain.upperGridData.length > 1) {
             currentRecordIndex = this.domain.upperGridData.length - 1;
             this.setUpperRecord(this.domain.upperGridData[currentRecordIndex]);
         }
     }
 
-    setUpperRecord(record) {
+    setUpperRecord(record: ExtdMaterialAllocationWorkOrderDTO): void {
         this.domain.currentUpperSelectedRecord = record;
         this.workingQty = this.domain.currentUpperSelectedRecord.workingQty;
         this.domain.canSubmit = false;
-        let dataGrid = getGridInstance(this.upperGridContainer);
+        let dataGrid = this.upperListdataGrid.getGridInstance();
         let key = {
             'gworkOrdersPk': record.gworkOrdersPk,
             'workOrder':     record.workOrder
         };
-        dataGrid.selectRows(key, false);
+        dataGrid.selectRows([key], false);
         dataGrid.option('focusedRowIndex', dataGrid.getRowIndexByKey(key));
     }
 
-    setLowerRecord(record) {
+    setLowerRecord(record: MaterialAllocationDTO): void {
         this.domain.currentLowerSelectedRecord = record;
-        let dataGrid = getGridInstance(this.lowerGridContainer);
-        dataGrid.selectRows(this.domain.currentLowerSelectedRecord);
+        this.domain.currentLowerSelectedRecord.snBomLower = {};
+        let dataGrid = this.lowerListdataGrid.getGridInstance();
+        dataGrid.selectRows([this.domain.currentLowerSelectedRecord], false);
     }
 
-    allowNext() {
-        let currentRecordIndex = this.domain.upperGridData.indexOf(this.domain.currentUpperSelectedRecord);
+    allowNext(): boolean {
+        let currentRecordIndex: number = this.domain.upperGridData.indexOf(this.domain.currentUpperSelectedRecord);
         return !this.domain.metarialAllocationEdited && this.domain.upperGridData.length && currentRecordIndex != -1 && currentRecordIndex != this.domain.upperGridData.length - 1;
     }
 
-    allowPrev() {
-        let currentRecordIndex = this.domain.upperGridData.indexOf(this.domain.currentUpperSelectedRecord);
-        return !this.domain.metarialAllocationEdited && this.domain.upperGridData.length && currentRecordIndex != -1 && currentRecordIndex;
+    allowPrev(): boolean {
+        let currentRecordIndex: number = this.domain.upperGridData.indexOf(this.domain.currentUpperSelectedRecord);
+        return !this.domain.metarialAllocationEdited && this.domain.upperGridData.length && currentRecordIndex != -1 && currentRecordIndex > 0;
     }
 
-    openDeleteConfirmModal(flag) {
-        let warningMessage = this.vari[0].DELETE_RECORD_CONFIRM;
-        this.showOkWarningMessage(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(res => {
-            if (res == this.enums.MESSAGE_DIALOG_BOX.YES) {
+    openDeleteConfirmModal(flag: string): void {
+        this.messageDialogBoxService.show(this.getVariMessage('DELETE_RECORD_CONFIRM'), MESSAGE_DIALOG_BOX.YESNO).then(res =>{
+            if (res == MESSAGE_DIALOG_BOX.YES) {
                 this.deleteInventoryList(flag);
             }
-        });
+        })
     }
 
-    // Print label
-    // printMultipleLabel() {
-    //     if (this.domain.currentSelectedRecordList && this.domain.currentSelectedRecordList.length) {
-    //         this.recursivePrintLabel();
-    //     }
-    // }
 
-    // recursivePrintLabel(currentSelectedRecordList, index = 0) {
-    //     if (index == currentSelectedRecordList.length) return;
-    //     this.printLabel(currentSelectedRecordList[index]).then(() => {
-    //         this.recursivePrintLabel(currentSelectedRecordList, index + 1);
-    //     });
-    // }
-
-    setFocus(id) {
-        setTimeout(()=>{
-            $('#' + id).focus();
-        }, 300);
-    }
-
-    readFromBarcode(barCodeString) {
+    readFromBarcode(barCodeString) { //! REMOVE? No call in all over the project
         let inventoryItemNumberInput = document.getElementById('invItemNumberMaterialAllocation');
         if (inventoryItemNumberInput === document.activeElement && barCodeString.startsWith("PN:")) {
-            var codeEntries = barCodeString.split(';');
-            inventoryItemNumberInput.value = null;
-            var isCarriageReturn = barCodeString.slice(-1) === '\n';
-            var i = 0;
-            for (i = 0; i < codeEntries.length; i++) {
+            let codeEntries = barCodeString.split(';');
+            (inventoryItemNumberInput as HTMLInputElement).value = null;
+            let isCarriageReturn = barCodeString.slice(-1) === '\n';
+            for (let i = 0; i < codeEntries.length; i++) {
                 if (codeEntries[i].startsWith('INV:') || codeEntries[i].startsWith(' INV:')) {
                     codeEntries[i] = codeEntries[i].trim();
-                    inventoryItemNumberInput.value = codeEntries[i].substring(4);
+                    (inventoryItemNumberInput as HTMLInputElement).value = codeEntries[i].substring(4);
                     if (isCarriageReturn) {
-                        this.setFocus('invItemNumberMaterialAllocation');
+                        this.doFocus('invItemNumberMaterialAllocation');
                     }
                 }
             }
         }
     }
 
-    cancelClickedFromWarnModal() {
+    cancelClickedFromWarnModal(): void {
         this.tempInventoryGridData = {};
         this.materialExpirSupOverrideFlag = false;
         this.doFocus('invItemNumberMaterialAllocation');
     }
 
-    openMaterialExpirSupervisorOverrideModal() {
+    openMaterialExpirSupervisorOverrideModal(): void {
         this.errorMessageShow = false;
         this.supervisorLoginId = this.userData.supervisor;
         this.supervisorPassword = "";
@@ -967,9 +994,9 @@ export class MaterialAllocation extends BaseComponentController implements OnIni
         this.drawRedBorder = false;
         this.materialExpirSupOverrideFlag = true;
         if (this.userData.samlUser != true) {
-            angular.element("#supervisorOverride").modal("show");
+            showModal("#supervisorOverride");
             $("#loginIdInput").trigger("focus");
-            if (!this.isNullOrEmptyString(this.supervisorLoginId)) {
+            if (!isNullOrEmptyString(this.supervisorLoginId)) {
                 $("#loginIdInput").select();
             }
         } else if (this.userData.samlUser === true) {
@@ -978,20 +1005,17 @@ export class MaterialAllocation extends BaseComponentController implements OnIni
             window.localStorage.setItem('supervisorLoginId', this.userData.supervisor);
             window.localStorage.setItem('overriddenFor', this.userData.loginId);
             window.localStorage.setItem('businessUnit', this.userData.businessUnit);
-            window.localStorage.setItem('validateSuperviseOverride', false);
+            window.localStorage.setItem('validateSuperviseOverride', 'false');
             window.localStorage.setItem('moduleName', 'TCM_MAT_ALLOC_OVERRIDE');
             if (this.tempInventoryGridData) {
                 window.localStorage.setItem('inventoryItemNumberTcmMatAlloc', this.tempInventoryGridData.inventoryItemNumber);
             }
             window.open("../saml/login", '_blank');
-            $('#newuserDetectMessage').modal('show');
+            showModal("#newuserDetectMessage");
         }
     }
-    isNullOrEmptyString(supervisorLoginId: any) {
-        throw new Error('Method not implemented.');
-    }
 
-    openOverConsumptionAuthorizationModal() {
+    openOverConsumptionAuthorizationModal(): void {
         this.errorMessageShow = false;
         this.supervisorLoginId = this.userData.supervisor;
         this.supervisorPassword = "";
@@ -1000,27 +1024,27 @@ export class MaterialAllocation extends BaseComponentController implements OnIni
         this.resultsAttachSettings.attachmentGrp = 0;
         this.drawRedBorder = false;
         this.materialExpirSupOverrideFlag = true;
-        angular.element("#overConsumptionAuthorization").modal("show");
+        showModal("#overConsumptionAuthorization");
     }
 
-    validateSupervisor() {
+    validateSupervisor(): void {
         if (this.supervisorLoginId && this.supervisorPassword) {
-            let params = {
+            let params: SupervisorAuthenticateRequestDTO = {
                 "loginId":  this.supervisorLoginId,
                 "password": this.supervisorPassword
             };
-            this.dataService.supervisorAuthenticate(params).then(data => {
-                if (data.data.message == "INVALID_LOGIN_PASS") {
+            this.materialAllocationService.supervisorAuthenticate(params).subscribe(data => {
+                if (data.message == "INVALID_LOGIN_PASS") {
                     this.authenticateWarningMessage = this.vari[0].INVALID_LOGINID_PASSWORD;
                     this.errorMessageShow = true;
-                } else if (data.data.message == "CONTACT_SYSTEM_ADMIN") {
+                } else if (data.message == "CONTACT_SYSTEM_ADMIN") {
                     this.authenticateWarningMessage = this.vari[0].CONTACT_SYSTEM_ADMIN;
                     this.errorMessageShow = true;
-                } else if (data.data.message == "USER_NOT_AUTH_TO_SKILL_LEVEL_OVERRIDE") {
+                } else if (data.message == "USER_NOT_AUTH_TO_SKILL_LEVEL_OVERRIDE") {
                     this.authenticateWarningMessage = this.vari[0].INVALID_LOGIN_FOR_OVERRIDE;
                     this.errorMessageShow = true;
-                } else if (data.data.message) {
-                    this.authenticateWarningMessage = data.data.message;
+                } else if (data.message) {
+                    this.authenticateWarningMessage = data.message;
                     this.errorMessageShow = true;
                 } else {
                     this.errorMessageShow = false;
@@ -1031,12 +1055,12 @@ export class MaterialAllocation extends BaseComponentController implements OnIni
         } else {
             this.authenticateWarningMessage = this.vari[0].INVALID_LOGIN_PASS;
             this.errorMessageShow = true;
-            $("#loginIdInput").trigger("focus");
+            this.doFocus('loginIdInput');
         }
     }
 
-    performOverride() {
-        saveAttachmentBars([ this.resultsAttachSettings ]).then(() => {
+    performOverride(): void {
+        TipAttachmentBarComponent.saveAttachmentBars([ this.resultsAttachments ]).then(() => {
             if (this.overrideComments && this.materialExpirSupOverrideFlag === true) {
                 let params = {
                     "modLinkFrom":           "TCM_MAT_ALLOC",
@@ -1056,33 +1080,32 @@ export class MaterialAllocation extends BaseComponentController implements OnIni
                 this.tempInventoryGridData = {};
                 this.drawRedBorder = false;
                 this.materialExpirSupOverrideFlag = false;
-                angular.element("#supervisorOverride").modal("hide");
+                hideModal("#supervisorOverride");
             } else {
                 this.drawRedBorder = true;
-                let warningMessage = this.vari[0].SUPPERVISOR_COMMENT_WARNING;
-                this.showOkWarningMessage(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                this.showOkWarningMessage('SUPPERVISOR_COMMENT_WARNING');
             }
         });
     }
 
-    cancelOverride () {
-        cancelAttachmentBars([ this.resultsAttachSettings ]);
+    cancelOverride(): void {
+        TipAttachmentBarComponent.cancelAttachmentBars([ this.resultsAttachments ]);
     }
 
-    loadPn() {
+    loadPn(): void {
         if (this.submitData.invItemNumber) {
             this.getPnListByInventoryNumber(this.submitData.invItemNumber);
         }
     }
 
-    getPnListByInventoryNumber(inventoryNumber) {
-        let params = {
+    getPnListByInventoryNumber(inventoryNumber: string) {
+        let params: TcmInventoryBaseReqDTO = {
             "inventory":    inventoryNumber,
             "businessUnit": this.userData.businessUnit
         };
-        return this.materialAllocationService.getPnListByInventoryNumber(params).then(data =>{
+        return firstValueFrom(this.materialAllocationService.getPnListByInventoryNumber(params)).then(data =>{
             if (data.message) {
-                this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
+                this.showOkWarningMessage(data.message);
             } else {
                 this.pnList = data.pnList || [];
                 if (this.pnList.length == 1) {
@@ -1096,15 +1119,15 @@ export class MaterialAllocation extends BaseComponentController implements OnIni
         });
     }
 
-    validateWorkingQty () {
+    validateWorkingQty(): void {
         if (this.domain.currentUpperSelectedRecord && this.workingQty > this.domain.currentUpperSelectedRecord.orderQty) {
-            this.messageDialogBoxService.show(this.vari[0].WORKING_QTY_CANNOT_BE_GREATER_THAN_WO_QTY, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
-                $('#workingQty').focus();
-            });
+            this.showOkWarningMessage("WORKING_QTY_CANNOT_BE_GREATER_THAN_WO_QTY").then( () => {
+                this.doFocus('workingQty');
+            })
         } else if (this.workingQty === 0) {
-            this.messageDialogBoxService.show(this.vari[0].WORKING_QTY_CANNOT_BE_ZERO, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
-                $('#workingQty').focus();
-            });
+            this.showOkWarningMessage("WORKING_QTY_CANNOT_BE_ZERO").then( () => {
+                this.doFocus('workingQty');
+            })
         } else if (this.domain.currentUpperSelectedRecord) {
             let currentRecordIndex = this.domain.upperGridData.indexOf(this.domain.currentUpperSelectedRecord);
             this.domain.upperGridData[currentRecordIndex].workingQty = this.workingQty;
@@ -1113,10 +1136,10 @@ export class MaterialAllocation extends BaseComponentController implements OnIni
         }
     }
 
-    updateQtys () {
+    updateQtys(): void {
         this.domain.currentUpperSelectedRecord.totalWoQtyRequired = 0;
         for (let item of this.domain.lowerGridData) {
-            item.snBomLower = item.snBomLower ? snBomLower : {};
+            item.snBomLower = item.snBomLower ? item.snBomLower : {};
             item.snBomLower.llQuantity = item.llQuantity == null ? 0 : item.llQuantity;
             item.totalWoQtyRequired = this.domain.currentUpperSelectedRecord.orderQty * item.snBomLower.llQuantity;
         }
@@ -1129,29 +1152,28 @@ export class MaterialAllocation extends BaseComponentController implements OnIni
         }
     }
 
-    assignSerials() {
+    assignSerials(): void {
         if (this.domain.currentUpperSelectedRecord && this.domain.currentUpperSelectedRecord.workOrder && this.domain.unassignedMap[this.domain.currentUpperSelectedRecord.workOrder] === undefined) {
             let params = {
                 "workOrder":    this.domain.currentUpperSelectedRecord.workOrder,
                 "businessUnit": this.userData.businessUnit
             };
-            this.dataService.getGSerialAssignRecords(params).then(result => result.data).then(data => {
+            this.materialAllocationService.getGSerialAssignRecords(params).subscribe(data => {
                 if (data.message) {
-                    this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
+                    this.showOkWarningMessage(data.message);
                 } else {
-                    //                this.assigned = data.gSerialAssignList;
-                    let unassigned = data.gSerialAssignList.filter(item => item.partNumber == this.domain.currentUpperSelectedRecord.partNumber);
+                    let unassigned: GSerialAssign[] = data.gSerialAssignList.filter(item => item.partNumber == this.domain.currentUpperSelectedRecord.partNumber);
                     if (unassigned.length > 0) {
                         this.domain.assignedMap[this.domain.currentUpperSelectedRecord.workOrder] = [];
                         this.domain.unassignedMap[this.domain.currentUpperSelectedRecord.workOrder] = unassigned.map(item => item.serialnum);
-                        let scrapped = {};
+                        let scrapped : Map<string, boolean> = new Map();
                         for (let item of unassigned) {
                             scrapped[item.serialnum] = item.isScrapped;
                         }
                         this.domain.scrappedMap[this.domain.currentUpperSelectedRecord.workOrder] = scrapped;
                         this.actuallyDoAssignSerial();
                     } else {
-                        this.messageDialogBoxService.show(this.getVariMessage('WO_IS_NOT_SERIALIZED'), this.enums.MESSAGE_DIALOG_BOX.OK);
+                        this.showOkWarningMessage("WO_IS_NOT_SERIALIZED");
                     }
                 }
             });
@@ -1160,16 +1182,16 @@ export class MaterialAllocation extends BaseComponentController implements OnIni
         }
     }
 
-    actuallyDoAssignSerial () {
+    actuallyDoAssignSerial(): void {
         this.assigned = this.domain.assignedMap[this.domain.currentUpperSelectedRecord.workOrder] ? this.domain.assignedMap[this.domain.currentUpperSelectedRecord.workOrder] : [];
         this.unassigned = this.domain.unassignedMap[this.domain.currentUpperSelectedRecord.workOrder] ? this.domain.unassignedMap[this.domain.currentUpperSelectedRecord.workOrder] : [];
         this.scrapped = this.domain.scrappedMap[this.domain.currentUpperSelectedRecord.workOrder] ? this.domain.scrappedMap[this.domain.currentUpperSelectedRecord.workOrder] : [];
         if (this.unassigned.length == 1 && this.assigned.length == 0) {   //Auto assign if there is only 1 serial #36941
             this.assigned.push(this.unassigned[0]);
             this.unassigned = [];
-            this.twoPaneDone(true);
+            this.twoPaneDone();
         } else {
-            let lrparams = {
+            let params: TipTwoPaneFormParamType = {
                 "title":               this.vari[0].ALLOCATED_SN_FROM_WO,
                 "itemOneTitle":        this.vari[0].PART_NUMBER,
                 "itemOne":             this.domain.currentUpperSelectedRecord.partNumber,
@@ -1183,12 +1205,13 @@ export class MaterialAllocation extends BaseComponentController implements OnIni
                 "minRight":            this.domain.currentUpperSelectedRecord.orderQty,
                 "scrapStatusBySerial": this.scrapped
             };
-            openTwoPaneForm(this, lrparams);
-            angular.element("#twoPaneForm").modal("show");
+            this.twoPaneFormComponent.loadComponent().then( component => {
+                component.openTwoPaneForm(params);
+            })
         }
     }
 
-    twoPaneDone(autoAssign) {
+    twoPaneDone(): void {
         $log.info("twoPaneDone");
         this.domain.assignedMap[this.domain.currentUpperSelectedRecord.workOrder] = this.assigned;
         this.domain.unassignedMap[this.domain.currentUpperSelectedRecord.workOrder] = this.unassigned;
@@ -1197,8 +1220,8 @@ export class MaterialAllocation extends BaseComponentController implements OnIni
         this.setTotalQtyToAllocate(this.domain.currentUpperSelectedRecord, this.domain.currentLowerSelectedRecord);
     }
 
-    getDuplicateInventoryWarningGridConfig() {
-        let gridConfig = new GridController().getGridDefaultConfig();  //Load default config from Grid Component
+    getDuplicateInventoryWarningGridConfig(): TipGridConfig<DuplicateInventoryForSingleUseItemNumberResultDTO> {
+        let gridConfig = GridComponent.getGridDefaultConfig(this.duplicateInventoryForMatAllocGridContainer)  //Load default config from Grid Component
         gridConfig.columns = this.materialAllocationService.getDuplicateInventoryWarningGridConfigColumns(this.vari[0]);
 
         gridConfig.height = 300;
@@ -1209,44 +1232,49 @@ export class MaterialAllocation extends BaseComponentController implements OnIni
             superOnContentReady(e);
         };
 
-        gridConfig.stateStoring = initGridStateStoring(this, this.duplicateInventoryForMatAllocGridContainer,
-            this.duplicateInventoryForMatAllocGridGenericName);
-
-        gridConfig.onToolbarPreparing = (e) => {
-            getToolBarConfig(e, this, this.duplicateInventoryForMatAllocGridContainer,
-                this.duplicateInventoryForMatAllocGridGenericName, this.gridConfigList, this.vari[0]);
-        };
+        gridConfig.stateStoring = this.dupliInvMatGridHelper.initGridStateStoring();
+        gridConfig.toolbar = this.dupliInvMatGridHelper.getToolBarConfig(gridConfig.columns);
 
         return gridConfig;
     }
 
-    duplicateInventoryModalClickOk() {
+    duplicateInventoryModalClickOk(): void {
         this.doFocus('invItemNumberMaterialAllocation');
-        angular.element("#duplicateInventoryWarningModalForMatAlloc").modal("hide");
+        hideModal("#duplicateInventoryWarningModalForMatAlloc");
     }
 
-    clearInventoryNumberLocalStorage() {
+    clearInventoryNumberLocalStorage(): void {
         window.localStorage.removeItem('inventoryOverrideTcmMatAllocItemNumbers');
         window.localStorage.removeItem('whoApproved');
     }
 
-    clearLocalStorage () {
+    clearLocalStorage(): void {
         window.localStorage.removeItem('inventoryItemNumberTcmMatAlloc');
         window.localStorage.removeItem('overriddenFor');
         window.localStorage.removeItem('whoApproved');
     }
 
-    getPartNumberDetails(partNumber) {
+    getPartNumberDetails(partNumber): void {
         if (partNumber) {
-            let params = {
+            let params: ItemMasterRequestDTO = {
                 "businessUnit": this.userData.businessUnit,
                 "partNumber":   partNumber
             };
             this.materialAllocationService.getItemMaster( params )
-                .then( result => {
+                .subscribe( result => {
                     this.lowerItemMaster = result.itemMaster;
                 });
         }
     }
+
+    viewInfoDrillDown(drilldownValue: any, caption: string, drilldownType: InfoDrillDownType) {
+        this.infoDrillDown.loadComponent()
+            .then(component => {
+                component.showInfoDrilldown(caption, {
+                    drilldownType,
+                    drilldownValue: drilldownValue,
+                    businessUnit: this.userData.businessUnit
+                });
+            });
+    }
 }
-export default MaterialAllocationController;

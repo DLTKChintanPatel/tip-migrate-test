@@ -19,7 +19,7 @@ let temperatureControllerMaterial = angular.module('app.temperaturecontrollermat
     // workorderRelation.name,
     // tcmTransactionOut.name,
     // tcmTransactionIn.name,
-    materialAllocation.name,
+    // materialAllocation.name,
     //tcmNotificationTemplate.name,
     tcmHostInventory.name
 ]);
