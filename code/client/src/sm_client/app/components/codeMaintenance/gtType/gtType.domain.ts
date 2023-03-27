@@ -571,6 +571,12 @@ export class GtTypeDomain extends EventQueueService<NcTypeDomainEventTypes, any>
         this.saveDataDisable = false;
     }
 
+    setRecordEdited() {
+        this.saveDataDisable = false;
+        this.createNewDisable = true;
+        this.deleteDisable = true;
+    }
+
     setGTTypeAndEditedType(param: string, value: any): void {
         this.gtType[param] = value;
         this.setEditedGTType(param, value);

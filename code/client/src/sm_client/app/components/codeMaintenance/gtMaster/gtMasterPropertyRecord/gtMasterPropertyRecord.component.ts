@@ -23,6 +23,7 @@ import { ContractFindFormComponent, ContractFindFormEvent } from '../../../commo
 import { CustomerFindFormComponent, CustomerFindFormEvent } from '../../../common/findFormAngular/customerFindForm/customerFindForm.component';
 import { DepartmentFindFormComponent, DepartmentFindFormEvent } from '../../../common/findFormAngular/departmentFindForm/departmentFindForm.component';
 import { DataSegmentFindFormComponent } from '../../../common/findFormAngular/dataSegmentFindForm/dataSegmentFindForm.component';
+import { GtTypeDomain } from '../../gtType/gtType.domain';
 
 @Component({
     selector: 'gt-master-property-record',
@@ -71,7 +72,8 @@ export class GtMasterPropertyRecordComponent extends GtMasterCommonController im
         public gtMasterService: GtMasterService, 
         public domain: GtMasterDomain,
         public notificationService: NotificationService,
-        public tipSharedService: TipSharedService) {
+        public tipSharedService: TipSharedService,
+        public gtTypeDomain: GtTypeDomain) {
         super("gtMasterPropertyRecord", gtMasterService, domain, tipSharedService, notificationService);
     }
 
@@ -104,11 +106,11 @@ export class GtMasterPropertyRecordComponent extends GtMasterCommonController im
             this.updateViews();
         });
 
-        this.subscribeToEventQueueService(this.domain, 'CANCEL_DATA_CHILD', () => {
+        this.subscribeToEventQueueService(this.gtTypeDomain, 'SELECTED_ROW_CHANGED', () => {        // TODO: asif changed this event name
             this.tipSharedService.uiRouter.stateService.go(this.stateName, {}, { "reload": this.stateName });
         } );
 
-        this.subscribeToEventQueueService(this.domain, 'SAVE_DATA_GT_TYPE', () => {
+        this.subscribeToEventQueueService(this.gtTypeDomain, 'SAVE_CONFIGURATION', () => {       // TODO: asif changed the event name
             this.saveConfiguration();
         } );
 

@@ -25,6 +25,7 @@ import { DataSegmentFindFormComponent } from '../../../common/findFormAngular/da
 import { MemoRequestDTO } from 'src/sm_client/app/common/dataservice/dto/memoRequestDTO.model';
 import { LoadLayoutRequestDTO } from 'src/sm_client/app/common/dataservice/dto/loadLayoutRequestDTO.model';
 import { SaveLayoutRequestDTO } from 'src/sm_client/app/common/dataservice/dto/saveLayoutRequestDTO.model';
+import { GtTypeDomain } from '../../gtType/gtType.domain';
 
 @Component({
     selector: 'gt-master-tool-status',
@@ -77,7 +78,8 @@ export class GtMasterToolStatusComponent extends GtMasterCommonController implem
         public gtMasterService: GtMasterService, 
         public domain: GtMasterDomain,
         public notificationService: NotificationService,
-        public tipSharedService: TipSharedService) {
+        public tipSharedService: TipSharedService,
+        public gtTypeDomain: GtTypeDomain) {
         super("gtMasterToolStatus", gtMasterService, domain, tipSharedService, notificationService);
     }
 
@@ -113,11 +115,11 @@ export class GtMasterToolStatusComponent extends GtMasterCommonController implem
             this.updateViews();
         });
 
-        this.subscribeToEventQueueService(this.domain, 'CANCEL_DATA_CHILD', () => {
+        this.subscribeToEventQueueService(this.gtTypeDomain, 'SELECTED_ROW_CHANGED', () => {      //  TODO: asif changed this event name
             this.tipSharedService.uiRouter.stateService.go(this.stateName, {}, { "reload": this.stateName });
         });
 
-        this.subscribeToEventQueueService(this.domain, 'SAVE_DATA_GT_TYPE', () => {
+        this.subscribeToEventQueueService(this.gtTypeDomain, 'SAVE_CONFIGURATION', () => {      // TODO: asif changed this event name
             this.saveConfiguration();
         });
 
