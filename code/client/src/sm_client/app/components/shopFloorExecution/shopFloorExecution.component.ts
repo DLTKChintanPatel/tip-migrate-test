@@ -27,7 +27,7 @@ import { UserSettingsRequestDTO } from '../../common/dataservice/dto/userSetting
 import { pwAdminRequestDTO } from '../../common/dataservice/dto/pwAdminRequestDTO.model';
 import { SfePwadmin } from '../../common/dataservice/domain/sfePwadmin.model';
 import { DxHtmlEditorComponent } from 'devextreme-angular';
-import { getGridInstance, GridComponent, gridDoubleClick} from '../tipBasicComponents/grid/grid.component';
+import { GridComponent, gridDoubleClick} from '../tipBasicComponents/grid/grid.component';
 import { ItemMasterControlFindFormComponent } from '../common/findFormAngular/itemMasterControlForm/itemMasterControlForm.component';
 import { GridHelper } from '../tipBasicComponents/grid/gridHelper.util';
 import { ShopFloorExecutionDomain } from './shopFloorExecution.domain';
@@ -303,9 +303,9 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
     tcLowerLevelGridHelper: GridHelper;
     serialGroupStepSelectGridHelper: GridHelper;
     duplicateInventoryTcLowerGridHelper: GridHelper;
-    customDataCalcGridHelper: Map<number, GridHelper>;
-    invItemNumberGridHelper: Map<number, GridHelper>;
-    sfeTimeLapseInfoGridHelper: Map<number, GridHelper>;
+    customDataCalcGridHelper: Map<number, GridHelper> = new Map();
+    invItemNumberGridHelper: Map<number, GridHelper> = new Map();
+    sfeTimeLapseInfoGridHelper: Map<number, GridHelper> = new Map();
     incompleteSerialNumbers: string[];
     authenticateWarningMessage: string;
     resumeIssuedQuantity: Function;
@@ -4137,7 +4137,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
     }
 
     materialAllocationModalClickOk(): void {
-        let dataGrid = getGridInstance(this.promptInvItemNumberGridContainer);
+        let dataGrid = this.promptInvItemNumberDataGrid.getGridInstance();
         let selectedRows = dataGrid.getSelectedRowsData();
         if (selectedRows) {
             let materialRecord = this.customElementMaterialAllocation.get(this.currentElementRecord.id as number);
@@ -4315,9 +4315,10 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
     }
 
     canDeleteDataSegmentInvRecord(element: SfeTipQaUiElement): boolean {
-        let dataGrid = getGridInstance(this.invItemNumberGridContainer + element.elementId);
+        let dataGrid = this.domain.invItemNumberDataGridsOnShopData ?
+             this.domain.invItemNumberDataGridsOnShopData.find(item => item.gridContainer == this.invItemNumberGridContainer + element.elementId) : null;
         if (dataGrid) {
-            let selectedRow = dataGrid.getSelectedRowsData();
+            let selectedRow = dataGrid.getGridInstance().getSelectedRowsData();
             return (selectedRow && selectedRow.length && this.domain.partNumberRecordWithExtention && this.domain.partNumberRecordWithExtention.cureType == 'Multiple Cure') &&
                 !objectIsEmpty(this.domain.currentSelectedBatch) && this.domain.currentSelectedBatch.batchNumber != null;
         }
@@ -4325,8 +4326,9 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
     }
 
     deleteDataSegmentInvRecord(element: SfeTipQaUiElement): void {
-        let dataGrid = getGridInstance(this.invItemNumberGridContainer + element.elementId);
-        let selectedRow = dataGrid.getSelectedRowsData()[0];
+        let dataGrid = this.domain.invItemNumberDataGridsOnShopData ?
+             this.domain.invItemNumberDataGridsOnShopData.find(item => item.gridContainer == this.invItemNumberGridContainer + element.elementId) : null;
+        let selectedRow = dataGrid.getGridInstance().getSelectedRowsData()[0];
         if (!this.deletedMaterialAllocation.has(element.id as number) || this.deletedMaterialAllocation.get(element.id as number).length == 0) {
             this.deletedMaterialAllocation.set(element.id as number, []);
         }

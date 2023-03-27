@@ -801,7 +801,7 @@
                                             <label style="padding-left: 15px;">{{vari[0].SCAN_BARCODE_OR_ENTER_INVENTORY_ITEM_NUMBER}}</label> 
                                             <div class='col-xs-12 text-right'>
                                                 <div class="col-md-5 text-left" style="padding-left: 0px">
-                                                    <input type="text" id="invItemNumberMaterialAllocation" name="none" [(ngModel)]="submitData.invItemNumber"
+                                                    <input type="text" id="invItemNumberMaterialAllocation" name="none" [(ngModel)]="domain.submitData.invItemNumber"
                                                         capitalize = "true"
                                                         class="form-control"
                                                         (keydown)="keypressOnInvItemNumber($event, element)" name="invItemNumberMaterialAllocation" autocomplete="off" (click)="element.ngClickEvent()">

@@ -7174,6 +7174,7 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
                 }
                 if (element.elementType === 'attachmentbarWithTextarea') {
                     element.attachmentSettings = this.getAttachmentSettings(false, groupManagementInfo);
+                    this.domain.allAttachmentBarComponents.push(element.attachmentBarComponent);
                     this.instCustomElementAttachmentBarComponents.push(element.attachmentBarComponent);
                     element.attachmentSaveEvent = () => {
                         this.customeElementDataInstUpdated();

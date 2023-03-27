@@ -391,7 +391,7 @@ export class ShopFloorExecutionDomain extends EventQueueService<DmDomainEvents,a
     operationFindFormParams: any;
     reassignFindFormSettings: any;
 
-    allAttachmentBarComponents: TipAttachmentBarComponent[];
+    allAttachmentBarComponents: TipAttachmentBarComponent[] = [];
     opMapSource: DataSource;
     preventOpStepSelectionChangeDueToLinkedNCInProgress: boolean;
     serialNumbersClickOK: Function;
