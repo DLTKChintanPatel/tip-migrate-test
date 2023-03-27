@@ -451,7 +451,8 @@ export class CaDiscrepancyComponent extends CorrectiveActionCommonController imp
 				}
 
 				this.applyMenuItemAccess();
-				this.setEmptyDataSourceIfNullAndDefaultValues(this.generalView, this.responseActionView, this.containmentActionView, this.riskAssessmentView, this.adminDrawerView, this.popupView);
+				this.assingViewDataSources(this.generalView, this.responseActionView, this.containmentActionView, this.riskAssessmentView, this.adminDrawerView, this.popupView);
+				// this.setEmptyDataSourceIfNullAndDefaultValues(this.generalView, this.responseActionView, this.containmentActionView, this.riskAssessmentView, this.adminDrawerView, this.popupView);
 				let combinedArrayOfAllSection = [this.generalView, this.responseActionView, this.containmentActionView, this.riskAssessmentView, this.adminDrawerView, this.popupView];
 				this.lookUpUIElementById = uiLayoutUtils.createAndLoadLookUpMap(combinedArrayOfAllSection);
 				if (this.isFromCaUIConfig) {
@@ -531,8 +532,9 @@ export class CaDiscrepancyComponent extends CorrectiveActionCommonController imp
 		this.eraAttachSettings.attachmentGrp = this.caLineItem.eraAttachmentGrp;
 		this.containmentAttachSettings.attachmentGrp = this.caLineItem.containAttachmentGrp;
 		this.riskAssessmentAttachSettings.attachmentGrp = this.caLineItem.riskAttachmentGrp;
-		this.setEmptyDataSourceIfNullAndDefaultValues(this.generalView, this.responseActionView, this.containmentActionView, this.riskAssessmentView, this.adminDrawerView, this.popupView);
-		this.updateUiElementDataSource();
+		// this.setEmptyDataSourceIfNullAndDefaultValues(this.generalView, this.responseActionView, this.containmentActionView, this.riskAssessmentView, this.adminDrawerView, this.popupView);
+		// this.updateUiElementDataSource();
+		this.assingViewDataSources(this.generalView, this.responseActionView, this.containmentActionView, this.riskAssessmentView, this.adminDrawerView, this.popupView);
 		this.domain.allAttachmentBarSettings = this.getAllAttachmentBarSettings();
 		setTimeout(() => {
 			this.loadMemoTextForLetter(this.caLineItem);
@@ -555,9 +557,19 @@ export class CaDiscrepancyComponent extends CorrectiveActionCommonController imp
 		this.eraAttachSettings.attachmentGrp = 	 this.caLineItem.eraAttachmentGrp;
 		this.containmentAttachSettings.attachmentGrp = this.caLineItem.containAttachmentGrp;
 		this.riskAssessmentAttachSettings.attachmentGrp = this.caLineItem.riskAttachmentGrp;
-		this.setEmptyDataSourceIfNullAndDefaultValues(this.generalView, this.responseActionView, this.containmentActionView, this.riskAssessmentView, this.adminDrawerView, this.popupView);
-		this.updateUiElementDataSource();
+		this.assingViewDataSources( this.generalView, this.responseActionView, this.containmentActionView, this.riskAssessmentView, this.adminDrawerView, this.popupView );
+		// this.setEmptyDataSourceIfNullAndDefaultValues(this.generalView, this.responseActionView, this.containmentActionView, this.riskAssessmentView, this.adminDrawerView, this.popupView);
+		// this.updateUiElementDataSource();
 		// this.loadMemoTextForLetter( this.caLineItem );
+	}
+
+	assingViewDataSources(generalView, responseActionView, containmentActionView, riskAssessmentView, adminDrawerView, popupView) {
+		this.assignUILayoutDataSources(generalView);
+		this.assignUILayoutDataSources(responseActionView);
+		this.assignUILayoutDataSources(containmentActionView);
+		this.assignUILayoutDataSources(riskAssessmentView);
+		this.assignUILayoutDataSources(adminDrawerView);
+		this.assignUILayoutDataSources(popupView);
 	}
 
 	updateUiElementDataSource(): void {
@@ -1994,6 +2006,7 @@ export class CaDiscrepancyComponent extends CorrectiveActionCommonController imp
 			this.saveData(false, true).then((flag) => {
 				if (flag) {
 					this.currentLetterScope.currentNumber = this.currentLetterScope.currentNumber != -1 ? this.getNumberFromLetter(this.currentLetterScope.letterHighest) + 1 : 0;
+					this.customElementData = {};
 					this.caLineItem =
 					{
 						"casn": this.caRecord.casn,
@@ -2040,7 +2053,6 @@ export class CaDiscrepancyComponent extends CorrectiveActionCommonController imp
 					};
 
 					this.updateDateContainmentDueInGridList(date);
-
 					if (this.shouldLoadDefaultDiscrepancyText()) {
 						this.handleCaDiscrepancyLineLoad();
 						this.handleDefaultDiscrepanyDesc(this.caType.caTypeExt).then(() => {
@@ -2095,17 +2107,19 @@ export class CaDiscrepancyComponent extends CorrectiveActionCommonController imp
 
 	updateDateContainmentDueInGridList(date) {
 		let gridListData = this.domain.getGridResults();
-		let index = gridListData.findIndex(caData => caData.casn == this.caRecord.casn);
-		if (index != -1) {
-			gridListData[index].dateContainmentDue = dateToFrmtDate(date);
-		}
-		this.domain.setGridResults(gridListData);
+		if (gridListData) {
+			let index = gridListData.findIndex(caData => caData.casn == this.caRecord.casn);
+			if (index != -1) {
+				gridListData[index].dateContainmentDue = dateToFrmtDate(date);
+			}
+			this.domain.setGridResults(gridListData);
 		let currentGridList = this.domain.getCurrentGridResults();
 		index = currentGridList.findIndex(caData => caData.casn == this.caRecord.casn);
 		if (index != -1) {
 			currentGridList[index].dateContainmentDue = dateToFrmtDate(date);
 		}
 		this.domain.setCurrentGridResults(currentGridList);
+		}
 	}
 
 	getNextDateInRange() {

@@ -23,6 +23,8 @@ export type EditingConfig = {
     allowUpdating?: DxoEditingComponent["allowUpdating"]
     allowAdding?: DxoEditingComponent["allowAdding"]
     allowDeleting?: DxoEditingComponent["allowDeleting"]
+    selectTextOnEditStart?: DxoEditingComponent["selectTextOnEditStart"]
+    startEditAction?: DxoEditingComponent["startEditAction"]
 }
 
 export type ExportConfig = {

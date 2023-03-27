@@ -1,6 +1,6 @@
 // LINT_TAG 9C2FA760358884138A2793D1C40B8E568D0247BA1F2143F264A8F8D05844CC0D
 'use strict';
-
+import lodash from 'lodash';
 import { Component, OnDestroy, OnInit, ViewChild, AfterViewInit } from '@angular/core';
 import { ConsumableTransactionCommonController } from './consumableTransactionCommon.controller';
 import { ConsumableTransactionDomain } from './consumableTransaction.domain';
@@ -179,7 +179,7 @@ export class ConsumableTransaction extends ConsumableTransactionCommonController
                 this.addItemInList(row);
             });
         } else {
-            this.addItemInList(rows);
+            this.addItemInList(rows[0]);
         }
         if (this.duplicateFound) {
             this.showWarningMessage("DUPLICATE_CONSUMABLE_TRANSACTION");
@@ -231,8 +231,8 @@ export class ConsumableTransaction extends ConsumableTransactionCommonController
             this.duplicateFound = true;
         } else {
             row.transQty = Math.min(row.qtyOnHand, 1);
-            this.domain.originalGridData.push({...row});
-            this.domain.gridDataResults.push({...row});
+            this.domain.originalGridData.push(lodash.clone(row));
+            this.domain.gridDataResults.push(lodash.clone(row));
         }
     }
 

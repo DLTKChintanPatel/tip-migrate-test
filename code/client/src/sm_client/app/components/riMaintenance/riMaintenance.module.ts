@@ -25,6 +25,7 @@ import { RiMaintenanceIdentModule } from "./riMaintenanceIdentification/riMainte
 import { RiMaintenanceDateDetailModule } from "./riMaintenanceDateDetail/riMaintenanceDateDetail.module";
 import { RiMaintenanceClauseCodeModule } from "./riMaintenanceClauseCode/riMaintenanceClauseCode.module";
 import { ReceivingInspectionTraceableCodesModule } from "./riMaintenanceTraceableCodes/riMaintenanceTraceableCodes.module";
+import { SourceCreateModule } from "../sourceInspection/sourceCreate/sourceCreate.module";
 //import { CustomerFindFormModule } from "../common/findFormAngular/customerFindForm/customerFindForm.module";
 
 @NgModule({
@@ -53,7 +54,7 @@ import { ReceivingInspectionTraceableCodesModule } from "./riMaintenanceTraceabl
     SupplierFindFormModule,
     CommodityFindFormModule,
     CustomerFindFormModule,
-   
+    SourceCreateModule,
  
   ],
   declarations: [ RiMaintenanceComponent ]

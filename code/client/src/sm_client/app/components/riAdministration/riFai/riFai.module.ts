@@ -1,0 +1,37 @@
+import { CommonModule } from "@angular/common";
+import { NgModule } from "@angular/core";
+import { FormsModule } from "@angular/forms";
+import { UIRouterModule } from "@uirouter/angular";
+import { PartNumberFindFormModule } from "../../common/findFormAngular/partNumberFindForm/partNumberFindForm.module";
+import { SupplierFindFormModule } from "../../common/findFormAngular/supplierFindForm/supplierFindForm.module";
+import { TipInfoDrilldownModule } from "../../common/tipInfoDrilldown/tipInfoDrilldown.module";
+import { TipAuditTrailModule } from "../../tipProcessComponents/tip-audit-trail/tip-audit-trail.module";
+import { RiFai } from "./riFai.component";
+import { riFaiState } from "./riFai.state";
+import { RiFaiInspectModule } from "./riFaiInspect/riFaiInspect.module";
+import { RiFaiListModule } from "./riFaiList/riFaiList.module";
+import { RiFaiQueryModule } from "./riFaiQuery/riFaiQuery.module";
+
+
+@NgModule({
+    imports: [
+      FormsModule,
+      CommonModule,
+      PartNumberFindFormModule,
+      SupplierFindFormModule,
+      TipInfoDrilldownModule,
+      TipAuditTrailModule,
+      RiFaiQueryModule,
+      RiFaiListModule,
+      RiFaiInspectModule,
+      UIRouterModule.forChild({
+          states: [
+            riFaiState
+          ]
+        }),
+    ],
+    declarations: [ RiFai ],
+  })
+  class RiFaiModule { }
+  
+  export { RiFaiModule };
