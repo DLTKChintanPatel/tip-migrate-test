@@ -16,6 +16,7 @@ import { GtMasterDeleteReactivetDTO } from 'src/sm_client/app/common/dataservice
 import { CopyWizardGtmasterRecordsSaveRequestDTO } from 'src/sm_client/app/common/dataservice/dto/copyWizardGtmasterRecordsSaveRequestDTO.model';
 import { GtMasterRequestDTO } from 'src/sm_client/app/common/dataservice/dto/gtMasterRequestDTO.model';
 import { TipInfoDrilldownComponent } from '../../common/tipInfoDrilldown/tipInfoDrilldown.component';
+import { GtTypeDomain } from '../gtType/gtType.domain';
 
 type ProcessReportOption = {
     reportOption?: string;
@@ -29,7 +30,6 @@ type ProcessReportOption = {
 export class GtMasterComponent extends GtMasterCommonController implements OnInit, OnDestroy, AfterViewInit {
     Scope: any;
     segmentScope: any;
-    gtTypeDomain: any;
     creationDisabled: boolean;
     scope: any;
     processReport: ProcessReportOption = {};
@@ -42,7 +42,8 @@ export class GtMasterComponent extends GtMasterCommonController implements OnIni
     constructor(public gtMasterService: GtMasterService, 
         public domain: GtMasterDomain, 
         public notificationService: NotificationService,
-        public tipSharedService: TipSharedService) {
+        public tipSharedService: TipSharedService,
+        public gtTypeDomain: GtTypeDomain) {
         super('gtMaster', gtMasterService, domain, tipSharedService, notificationService);
     }
 
@@ -53,8 +54,6 @@ export class GtMasterComponent extends GtMasterCommonController implements OnIni
         this.userData = this.tipSharedService.dataService.getUser().getUserData();
         this.vari = this.tipSharedService.dataService.returnLanguage();
         this.focusId = "";
-        // this.gtTypeDomain = gttypedomain; TODO:
-        this.gtTypeDomain = {}; 
         this.domain.allAttachmentBarSettings = [];
         this.creationDisabled = !this.doesUserHaveEditAccessOnTab("GTtsFormView232"); // if identification is read-only then user should not have ability to create
         if (!this.vari) {
