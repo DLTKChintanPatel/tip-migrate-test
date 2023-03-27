@@ -6,7 +6,6 @@ import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService
 import DataService from '../../../../common/dataservice/dataService';
 import { RiClauseIdListService } from './riClauseIdList.service';
 import {ClauseToCommonCritDomain, ClauseToCommonCritDomainEventTypes} from '../clauseToCommonCrit.domain';
-import {UIRouter} from '@uirouter/angular';
 import { GRID_CONTAINERS_GENERIC_NAMES } from '../../../../components/common/enums-angular';
 import BaseComponentController from '../../../baseComponent.controller';
 import { CodeMaintenanceGridInfo } from '../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.types';

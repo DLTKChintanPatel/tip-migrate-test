@@ -1,15 +1,12 @@
 // LINT_TAG 42894159358D796C5654AF363D32C2B3030354B45B085DA116C8C025FE5A4400
 'use strict';
 import $log from 'hlog';
-import { getGridInstance } from '../../../grid/grid.controller';
 import { RiPgrpToComCritDTO } from "../../../../common/dataservice/dto/riPgrpToComCritDTO.model";
 import DataService from "../../../../common/dataservice/dataService";
-import {UIRouter} from "@uirouter/angular";
 import {RiPartGroupToCommonCritService} from "./riPartGroupToCommonCrit.service";
 import {TipSharedService} from "../../../../sharedTools/tipSharedService.service";
 import lodash from "lodash";
-import MessageDialogBoxService from "../../../messageDialogBox/messageDialogBox.service";
-import {AfterViewInit, Component, Inject, OnDestroy, OnInit, ViewChild} from "@angular/core";
+import {AfterViewInit, Component, OnDestroy, OnInit, ViewChild} from "@angular/core";
 import {GridHelper} from "../../../tipBasicComponents/grid/gridHelper.util";
 import {TipGridDataSource} from "../../../tipBasicComponents/grid/gridDataSource.util";
 import {GridComponent} from "../../../tipBasicComponents/grid/grid.component";
@@ -21,7 +18,7 @@ import {CommonCriteriaFindFormComponent} from "../../../common/findFormAngular/c
 import {RowDraggingReorderEvent} from "devextreme/ui/data_grid";
 import {PartGroupToCommonRelationDomain} from "../riPartGroupToCommonRelation.domain";
 import {ValueChangedEvent} from "devextreme/ui/text_box";
-import {isNullOrEmpty, isObjectNullOrEmpty} from "../../../../utils/objectUtils";
+import { isObjectNullOrEmpty} from "../../../../utils/objectUtils";
 
 @Component({
     selector: 'ri-part-group-to-common-crit',
