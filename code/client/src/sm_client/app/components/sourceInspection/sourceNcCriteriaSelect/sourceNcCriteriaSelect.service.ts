@@ -1,6 +1,9 @@
 import { Injectable } from "@angular/core";
 import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
 import { TipGridColumn } from "../../tipBasicComponents/grid/grid.types";
+import { map } from "rxjs/operators";
+import { NcCreateAndUpdateRequestDTO } from "src/sm_client/app/common/dataservice/dto/ncCreateAndUpdateRequestDTO.model";
+import { NonconformanceGetRequestDTO } from "src/sm_client/app/common/dataservice/dto/nonconformanceGetRequestDTO.model";
 
 
 
@@ -10,16 +13,16 @@ import { TipGridColumn } from "../../tipBasicComponents/grid/grid.types";
 export class SourceNcCriteriaSelectService {
     constructor(private angularDataService: AngularDataService) {}
 
-    createNcFromSi(request) {
+    createNcFromSi(request: NcCreateAndUpdateRequestDTO) {
         return this.angularDataService.saveNcIdentification(request).pipe(map(response => response.body));
     }
 
-    getNcRecord(request) {
+    getNcRecord(request: NonconformanceGetRequestDTO) {
         return this.angularDataService.getNcRecord(request).pipe(map(response => response.body));
     }
 
     getNcTypeList() {
-        let userData = this.dataService.getUser().getUserData();
+        let userData = this.angularDataService.getUser().getUserData();
         let request = {
             businessUnit: userData.businessUnit,
             loginId: userData.loginId, // rjw: required, users may be restricted access to some types
@@ -70,6 +73,31 @@ export class SourceNcCriteriaSelectService {
        ];
        return columns;
    }
+
+
+   getNcTypeListGridColumns(lang: Map<string, string>): TipGridColumn[] {
+    let columns: TipGridColumn[] = [
+        {
+            "alignment": 'center',
+            "dataField": 'typeCode',
+            "dataType":  'string',
+            "caption":   lang["NC_TYPE"]
+        },
+        {
+            "alignment": 'center',
+            "dataField": 'typeDesc',
+            "dataType":  'string',
+            "caption":   lang["NC_TYPE_DESCRIPTION"]
+        },
+        {
+            "alignment": 'center',
+            "dataField": 'typeSrClass',
+            "dataType":  'string',
+            "caption":   lang["TYPE_CLASSIFICATION"]
+        }
+    ];
+    return columns;
+}
 
   
 }

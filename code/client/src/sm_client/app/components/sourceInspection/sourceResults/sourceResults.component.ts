@@ -21,6 +21,7 @@ import { LazyLoadedChildHelper } from "src/sm_client/app/sharedTools/LazyLoadedC
 import { ReassigneeFindFormComponent } from "../../common/findFormAngular/reassigneeFindForm/reassigneeFindForm.component";
 import { TipZoomMemoFormComponent } from "../../common/tipZoomMemoForm/tipZoomMemoForm.component";
 import { DomSanitizer } from "@angular/platform-browser";
+import { MemoRequestDTO } from "src/sm_client/app/common/dataservice/dto/memoRequestDTO.model";
 
 const TRANSPARENT_IMAGE = "R0lGODlhAQABAPAAAP///wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw==";
 @Component({
@@ -52,12 +53,12 @@ export class SourceResultsComponent extends SourceInspectionCommonController imp
     gridCanEdit: any;
     siResultsData: any;
     siConfigData: any;
-    sourceResultsGridConfig: any;
+    sourceResultsGridConfig: TipGridConfig<any>;
     gridLayout: any;
     siCriteriaDTO: any;
     entryStateParameters: any;
     data: any;
-    changedRow: any;
+    changedRow: any = {};
     isRowUpdated: boolean;
     currentRowIsReadOnly: boolean;
     measurePassQty: number;
@@ -87,8 +88,8 @@ export class SourceResultsComponent extends SourceInspectionCommonController imp
     StopNav: any;
     serialList: any;
     serialDisplayList: any;
-    siCritGridData: any;
-    originalSiCritGridData: any;
+    siCritGridData: any = [];
+    originalSiCritGridData: any [];
     inpsectionImage: any;
     isRecordToolsHidden: boolean;
     currentCriteria: any;
@@ -104,6 +105,7 @@ export class SourceResultsComponent extends SourceInspectionCommonController imp
     standardTextGridData: GStandardText[];
     stateParams: any;
     upper: any;
+    thisContext: any;
 
     @ViewChild(GridComponent) standardTextGridComponent: GridComponent;
     @ViewChild(GridComponent) sourceResultsGridComponent: GridComponent;
@@ -132,12 +134,12 @@ export class SourceResultsComponent extends SourceInspectionCommonController imp
 
         if (this.vari) {
             //    $log.info("this.vari", this.vari );
-            this.sourceResultsGridConfig = this.listGridConfig();
+           
         } else {
             
-            this.tipSharedService.rootScope.on('LANGUAGE_READY', function () {
+            this.tipSharedService.rootScope.$on('LANGUAGE_READY',  ()  => {
                 this.vari = this.dataService.returnLanguage();
-                this.sourceResultsGridConfig = this.listGridConfig(this.vari);
+                
             });
         }
     }
@@ -165,14 +167,18 @@ export class SourceResultsComponent extends SourceInspectionCommonController imp
     ngAfterViewInit(): void {
         this.sourceResultsGridHelper = new GridHelper(this.tipSharedService.dataService, this.sourceResultsGridContainer,
             this.sourceResultsGenericName, this.sourceResultsGridComponent.getGridInstance());
+        this.sourceResultsGridConfig = this.listGridConfig();
+        this.setEditorConfig();
+        
     }
-   
+ 
 
     ngOnDestroy(): void {
         super.onDestroy();
     }
 
     onConstructor() {
+        this.thisContext = this;
         this.stateName = this.tipSharedService.stateInfoService.getCurrentState();
         this.fromState = this.tipSharedService.stateInfoService.getPreviousState();
         this.instructions = "";
@@ -181,71 +187,10 @@ export class SourceResultsComponent extends SourceInspectionCommonController imp
         this.sourceResultsGenericName = this.enums.SOURCE_INSPECTION_RESULT_GENERIC_NAME;
         this.standardTextGridContainer = 'standardTextGridContainer';
         this.stateParams = this.tipSharedService.uiRouter.globals.params;
-       
-
-        this.instructionAttachSettings = {
-            "isViewOnly":          true,
-            "moduleType":          "RI",
-            "canInsertAttachment": false,
-            "maxAttachmentSize":   0,
-            "allowProprietary":    false,
-            "canShowProprietary":  false,
-            "businessUnit":        "",
-            "attachmentGrp":       0,
-            "viewingDoc":          false
-        };
-
         this.resultRemarks = "";
         this.initialRemarks = "";
-        this.resultAttachSettings = {
-            "isViewOnly":          false,
-            "moduleType":          "RI",
-            "canInsertAttachment": false,
-            "maxAttachmentSize":   0,
-            "allowProprietary":    false,
-            "canShowProprietary":  false,
-            "businessUnit":        "",
-            "attachmentGrp":       0,
-            "viewingDoc":          false
-        };
-
         this.inspectorRemarks = "";
-        this.initialInspectorRemarks = "";
-        this.inspectorRemarksAttachSettings = {
-            "isViewOnly":          false,
-            "moduleType":          "RI",
-            "canInsertAttachment": false,
-            "maxAttachmentSize":   0,
-            "allowProprietary":    false,
-            "canShowProprietary":  false,
-            "businessUnit":        "",
-            "attachmentGrp":       0,
-            "viewingDoc":          false
-        };
-
-        this.standardTextAttachSettings = {
-            "isViewOnly":          true,
-            "moduleType":          "RI",
-            "canInsertAttachment": false,
-            "maxAttachmentSize":   0,
-            "allowProprietary":    false,
-            "canShowProprietary":  false,
-            "businessUnit":        "",
-            "attachmentGrp":       0,
-            "viewingDoc":          false
-        };
-
-        this.ncAttachSettings = {
-            "isViewOnly":          true,
-            "moduleType":          "NC",
-            "canInsertAttachment": false,
-            "maxAttachmentSize":   0,
-            "allowProprietary":    false,
-            "canShowProprietary":  false,
-            "businessUnit":        "",
-            "attachmentGrp":       0,
-            "viewingDoc":          false
-        };
+        this.initialInspectorRemarks = "";      
         this.defectCodes = [];
         this.operationStatus = [];
         this.isSerialized = super.getUser().getIsSerialized();
@@ -255,50 +200,27 @@ export class SourceResultsComponent extends SourceInspectionCommonController imp
         this.gridCanEdit = null;
         this.siResultsData = this.domain.getDomainData();
         this.siConfigData = this.domain.getSiConfig();
-        $log.info('GridConfiguration: ' + this.listGridConfig);
-
-        if (this.vari) {
-            //    $log.info("this.vari", this.vari );
-            this.sourceResultsGridConfig = this.listGridConfig();
-        } else {
-            let self = this;
-            // $scope.$on('LANGUAGE_READY', function (event, arg) {
-            //     self.vari = self.dataService.returnLanguage();
-            //     self.sourceResultsGridConfig = self.listGridConfig(self.vari);
-            // }); to do
-        }
-
-        this.gridLayout = null;
-        this.siCriteriaDTO = null;
-        this.entryStateParameters = null;
-        this.data = null;
-        // this.domain = sourceinspectiondomain; to do
-
-        this.changedRow = null;
+        this.initAttachmentSettings();
+        this.gridLayout = {};
+        this.siCriteriaDTO = {};
+        this.entryStateParameters = {};
+        this.data = {};
+        this.changedRow = {};
         this.warningMessage = "";
         this.isRowUpdated = false;
         this.setCanSave(false);
         this.setCanCancel(false);
-        //     this.isUnload = false;
         this.currentRowIsReadOnly = false;
         //     this.suppressCriteria = false;  //JPC 5/2/16 ID#32409 for suppressed Criteria via operation status, this signals the results text is read only.
         //     this.isCollapsed = true;  //Insert Criteria insert instructions box.
 
-        // this.location = $location; to do
         //this.fromState = stateParams.fromState;
-
         this.measurePassQty = 0;
         this.measureFailQty = 0;
         this.sourceResultsGridContainer = 'sourceResultsGridContainer';
-
         this.sourceResultsgridCanEdit = true;
-        // this.sourceinspectiondomain = sourceinspectiondomain; to do
         this.data = null;
-        //     this.StopNav = false;
         this.criteriaErrorModalAllowsUserToContinue = false;
-        //     this.selectedCritCodeDesc = '';
-        //     this.upper = false;
-        //     this.isRecordToolsHidden = true;
         this.siToolUsageData = [];
         //     this.toolNumEntry = { toolNum: "", toolNumDesc: "", toolBeingValidated: false };  //Tool entered on record tools dialog
         //     this.criteriaToolUsageData = [];  //Dataset used by the record tools grid.
@@ -316,46 +238,32 @@ export class SourceResultsComponent extends SourceInspectionCommonController imp
         this.openNcData = null;
         this.createNcPromptGridConfiguration = null;
         this.saveMode = null;
-
-        //     //standard remarks
-        //     this.standardRemarkData = null;
-        //     //this.standardRemark = null;
         this.standardRemarkGridConfiguration = null;
-        //     this.standardRemarkModalValue = null;
-
-        this.saveInspectionRowRequestDTO = {
-            "risn":                                0,
-            "businessUnit":                        "",
-            "isCompleting":                        false,
-            "isSaving":                            false,
-            "isCriteriaRowSaving":                 false,
-            "inspStatus":                          "S",
-            "qtyAccepted":                         0,
-            "qtyRejected":                         0,
-            "whoModified":                         "",
-            "dateModified":                        null,
-            "hostOrderNumber":                     0,
-            "riCrit":                              [],
-            "serialNumbers":                       [],
-            "inspBy":                              "",
-            "supplier":                            "",
-            "isInspectorRemarksRevised":           "F",
-            "inspectorRemarks":                    "",
-            "isInspectorRemarksAttachmentRevised": "F",
-            "inspectorRemarksAttachmentGrp":       0
-        };
-
-        //     this.insertCriteria = {
-        //         insertCriteriaSelection: "",
-        //         insertDescription: "",
-        //         commonCriteriaList: [],
-        //         selectedCommonCriteria: "",
-        //         editDescription: "",
-        //         newInstructions: ""
-        //     }
-
+        this.saveInspectionRowRequestDTO = this.getSaveRequestDTO();
         //red-borders
         this.focusId = "";
+        this.setValidation();
+        this.MAX_MEASUREMENT = 9999999; //number(13,6
+        if (this.fromState == "/ncdiscrepancy") {
+            this.siRecord = this.domain.siCritData.riRecord; 
+            this.getSIRecords();
+        } else {
+            this.loadSICriteriaGrid();
+            this.activate();
+        }
+
+        this.setZoomElement();
+
+    }
+
+
+    setEditorConfig() {
+        this.getEditorConfigForInspRem();
+        this.getEditorConfigForResult();
+        this.getEditorConfigForIns();
+    }
+
+    setValidation() {
         this.validations = {
             "resultRemarks": {
                 "required": false,
@@ -368,19 +276,9 @@ export class SourceResultsComponent extends SourceInspectionCommonController imp
                 "tooltip":  ""
             }
         };
+    }
 
-        this.MAX_MEASUREMENT = 9999999; //number(13,6)
-
-      
-
-        if (this.fromState == "/ncdiscrepancy") {
-            this.siRecord = this.domain.siCritData.riRecord; 
-            this.getSIRecords();
-        } else {
-            this.loadSICriteriaGrid();
-            this.activate();
-        }
-
+    setZoomElement() {
         this.remElement = {
             "id":            "taremark",
             "isReadOnly":    this.currentRowIsReadOnly || this.suppressCriteria || this.recordIsViewOnly,
@@ -404,6 +302,94 @@ export class SourceResultsComponent extends SourceInspectionCommonController imp
             "ngChangeEvent": "inspectorRemarksChanged"
         };
     }
+
+
+    initAttachmentSettings() {
+        this.instructionAttachSettings = {
+            "isViewOnly":          true,
+            "moduleType":          "RI",
+            "canInsertAttachment": false,
+            "maxAttachmentSize":   0,
+            "allowProprietary":    false,
+            "canShowProprietary":  false,
+            "businessUnit":        "",
+            "attachmentGrp":       0,
+            "viewingDoc":          false
+        };
+        
+        this.resultAttachSettings = {
+            "isViewOnly":          false,
+            "moduleType":          "RI",
+            "canInsertAttachment": false,
+            "maxAttachmentSize":   0,
+            "allowProprietary":    false,
+            "canShowProprietary":  false,
+            "businessUnit":        "",
+            "attachmentGrp":       0,
+            "viewingDoc":          false
+        };
+        
+        this.inspectorRemarksAttachSettings = {
+            "isViewOnly":          false,
+            "moduleType":          "RI",
+            "canInsertAttachment": false,
+            "maxAttachmentSize":   0,
+            "allowProprietary":    false,
+            "canShowProprietary":  false,
+            "businessUnit":        "",
+            "attachmentGrp":       0,
+            "viewingDoc":          false
+        };
+        
+        this.standardTextAttachSettings = {
+            "isViewOnly":          true,
+            "moduleType":          "RI",
+            "canInsertAttachment": false,
+            "maxAttachmentSize":   0,
+            "allowProprietary":    false,
+            "canShowProprietary":  false,
+            "businessUnit":        "",
+            "attachmentGrp":       0,
+            "viewingDoc":          false
+        };
+        
+        this.ncAttachSettings = {
+            "isViewOnly":          true,
+            "moduleType":          "NC",
+            "canInsertAttachment": false,
+            "maxAttachmentSize":   0,
+            "allowProprietary":    false,
+            "canShowProprietary":  false,
+            "businessUnit":        "",
+            "attachmentGrp":       0,
+            "viewingDoc":          false
+        };
+    }
+
+    getSaveRequestDTO() {
+        return {
+            "risn":                                0,
+            "businessUnit":                        "",
+            "isCompleting":                        false,
+            "isSaving":                            false,
+            "isCriteriaRowSaving":                 false,
+            "inspStatus":                          "S",
+            "qtyAccepted":                         0,
+            "qtyRejected":                         0,
+            "whoModified":                         "",
+            "dateModified":                        null,
+            "hostOrderNumber":                     0,
+            "riCrit":                              [],
+            "serialNumbers":                       [],
+            "inspBy":                              "",
+            "supplier":                            "",
+            "isInspectorRemarksRevised":           "F",
+            "inspectorRemarks":                    "",
+            "isInspectorRemarksAttachmentRevised": "F",
+            "inspectorRemarksAttachmentGrp":       0
+        }
+    }
+
     unlockInspection(isCleanup) {
         let params = {
             "businessUnit": this.userData.businessUnit,
@@ -443,8 +429,7 @@ export class SourceResultsComponent extends SourceInspectionCommonController imp
         // else {
         //let rows = $('#gridContainer').dxDataGrid('instance').getSelectedRowsData();
 
-        let rows = this.sourceResultsGridComponent.getGridInstance().getSelectedRowsData(); // to do
-
+        let rows = this.sourceResultsGridComponent.getGridInstance().getSelectedRowsData(); 
         let updatedRow = rows[0];
 
         updatedRow.resultAttachmentGrp = attachmentGrp;
@@ -494,7 +479,7 @@ export class SourceResultsComponent extends SourceInspectionCommonController imp
         //Do we need to check on three parms for this.
         // if (angular.isObject(this.stateParams.data)) {
         //make sure we have these
-        this.entryStateParameters = this.stateParams.data; 
+        this.entryStateParameters = this.stateParams.data ? this.stateParams.data : {}; 
         //these are called in parallel
 
         this.setupAttachBars(this.instructionAttachSettings);
@@ -850,7 +835,7 @@ export class SourceResultsComponent extends SourceInspectionCommonController imp
                 this.saveInspectionRowRequestDTO.isCompleting = false;
                 this.domain.siInitData.riRecord = result.siRecord;
                 this.domain.addSiData(result.siRecord);
-                // super.setHeaderInfo(result.siRecord, this.parentScope); // to do
+                super.setHeaderInfo(result.siRecord);
                 this.setScreenReadOnlyFlag();
                 this.NavBack();
             });
@@ -1218,17 +1203,13 @@ export class SourceResultsComponent extends SourceInspectionCommonController imp
             this.processResultsRemarks(rowData);
             this.saveInspectionRowRequestDTO.isCriteriaRowSaving = true;
 
-            //rowData = angular.merge({}, saveChecks, rowData);  //set some defaults.
             this.saveInspectionRowRequestDTO.riCrit.push(rowData);
         }
         $log.info('this.saveInspectionRowRequestDTO', this.saveInspectionRowRequestDTO);
-        //$log.info('this.rowDelta', this.rowDelta); //could be useful
 
-        // this.changedRow = null;
         this.isRowUpdated = false;
         this.setCanSave(false);
         this.setCanCancel(false);
-        //this.isSavedOnce = true;
         return firstValueFrom(this.sourceResultsService.saveInspection(this.saveInspectionRowRequestDTO, hideLoadPanel, sync)).then((result: any) => {
             this.saveInspectionRowRequestDTO.isCriteriaRowSaving = false;
             if (rowData) {
@@ -1927,7 +1908,7 @@ export class SourceResultsComponent extends SourceInspectionCommonController imp
 
         let userData = super.getUser().getUserData();
         var timeStamp = userData.firstName + ' ' + userData.lastName + ' ' + currentTime;
-        var input: any = document.getElementById("resultsMemo");
+        var input = this.resultsMemoHtmlEditor.instance.getQuillInstance();
 
         if (input == undefined) {
             return;
@@ -1939,7 +1920,7 @@ export class SourceResultsComponent extends SourceInspectionCommonController imp
         if (browser == "ie") { // pre IE9
             input.focus();
             let range = (document as any).selection.createRange();
-            range.moveStart("character", -input.value.length);
+            range.moveStart("character", -this.resultRemarks.length); // need to think about input.value
             pos = range.text.length;
         } else {
             pos = input.selectionStart;
@@ -1956,13 +1937,13 @@ export class SourceResultsComponent extends SourceInspectionCommonController imp
         }
         var front = remarks ? remarks.substring(0, pos) : ''; // text before the cursor (plus \n)
         var back = remarks ? remarks.substring(pos, remarks.length) : ''; // text after the cursor
-        input.value = front + timeStamp + "\n" + back; // new text with time stamp
+        this.resultRemarks = front + timeStamp + "\n" + back; // new text with time stamp
 
         pos = pos + timeStamp.length;
         if (browser == "ie") { // pre IE9
             input.focus();
             let range = (document as any).selection.createRange();
-            range.moveStart("character", -input.value.length);
+            range.moveStart("character", -this.resultRemarks.length);
             range.moveStart("character", pos);
             range.moveEnd("character", 0);
             range.select();
@@ -1974,7 +1955,7 @@ export class SourceResultsComponent extends SourceInspectionCommonController imp
         }
         input.scrollTop = scrollPos;
        
-        this.resultRemarks = input.value || '';
+        this.resultRemarks = this.resultRemarks || '';
     }
 
     listGridConfig() {
@@ -1983,12 +1964,15 @@ export class SourceResultsComponent extends SourceInspectionCommonController imp
         gridConfig.columns = this.sourceResultsService.getResultGridColumns(this.vari[0], this.domain.getResultData().siCriteriaDTO, this.domain.getResultData().gOperationStatusList);
         gridConfig.editing = {
             "mode":                  'cell',
-            "allowUpdating": this.gridCanEdit
+            "allowUpdating": true
         };
-        gridConfig.allowColumnResizing = true
-        gridConfig.allowColumnReordering = true
-        gridConfig.columnAutoWidth = true
-        gridConfig.rowAlternationEnabled = true
+        gridConfig.columnAutoWidth = true;
+        gridConfig.wordWrapEnabled = true;
+
+        // gridConfig.allowColumnResizing = true
+        // gridConfig.allowColumnReordering = true
+        // gridConfig.columnAutoWidth = true
+        // gridConfig.rowAlternationEnabled = true
         // gridConfig.editing = {
         //     mode: 'batch'
         // } to do
@@ -2027,15 +2011,10 @@ export class SourceResultsComponent extends SourceInspectionCommonController imp
             if (refreshColumnOnly) {
                 return;
             }
-            $.each(columns,  (index, col) => {
+            columns.forEach((col, index) => {
                 if (col.dataField === 'defectCode') {
                     col.lookup = {
-                        "dataSource": function (options) {
-                            var dataSourceConfiguration = {
-                                "store": this.defectCodes
-                            };
-                            return dataSourceConfiguration;
-                        },
+                        "dataSource": this.defectCodes,
                         "valueExpr":   'defectCode',
                         "displayExpr": 'defectCode'
                     };
@@ -2053,7 +2032,7 @@ export class SourceResultsComponent extends SourceInspectionCommonController imp
                 }
                 if (col.dataField === 'operationStatus') {
                     col.lookup = {
-                        "dataSource": function (options) {
+                        "dataSource": (options) => {
                             var dataSourceConfiguration = {
                                 "store": this.operationStatus
                             };
@@ -2206,31 +2185,37 @@ export class SourceResultsComponent extends SourceInspectionCommonController imp
                 e.editorOptions.min = -this.MAX_MEASUREMENT;
                 e.editorOptions.max = this.MAX_MEASUREMENT;
             }
+
+          
+
         };
         gridConfig.onEditorPrepared = (e) => {
             $log.info('onEditorPrepared', e);
-            // super.disableUpDownKeysInGrid(e); to do
+           
         };
-        // gridConfig.onCellPrepared = (e) => {
-        //     $log.info('onCellPrepared', e);
-        //     //Add defect description tool tip to defect code.  Only on a true defect row.
-        //     (e.cellElement as any).mousemove(() => {
-        //         if ((e.rowType == 'data' && e.column.dataField == 'defectCode') && //Hide tool tip #32371
-        //             ((e.data.measurementType === 'A' && e.data.attribute) || (e.data.measurementType === 'V' && lodash.isNumber(e.data.measure))) && (e.data.measureFailQty > 0)) {
-        //             let found = false;
-        //             let tooltip = "";
-        //             for (let i = 0; i < e.column.lookup.dataSource.length && !found; i++) {
-        //                 found = e.column.lookup.dataSource[i].defectCode === e.displayValue;
-        //                 if (found) {
-        //                     tooltip = e.column.lookup.dataSource[i].defLongDesc;
-        //                 }
-        //             }
-        //             if (found) {
-        //                 e.cellElement.attr('title', tooltip);
-        //             }
-        //         }
-        //     });
-        // }; to do
+        gridConfig.onCellPrepared = (e) => {
+            $log.info('onCellPrepared', e);
+            // Add defect description tool tip to defect code.  Only on a true defect row.
+            $(e.cellElement).on("mousemove",() => {
+                if ((e.rowType == 'data' && e.column.dataField == 'defectCode') && //Hide tool tip #32371
+                    ((e.data.measurementType === 'A' && e.data.attribute) || (e.data.measurementType === 'V' && lodash.isNumber(e.data.measure))) && (e.data.measureFailQty > 0)) {
+                    let found = false;
+                    let tooltip = "";
+                    for (let i = 0; i < (e.column.lookup.dataSource as any).length && !found; i++) {
+                        found = e.column.lookup.dataSource[i].defectCode === e.displayValue;
+                        if (found) {
+                            tooltip = e.column.lookup.dataSource[i].defLongDesc;
+                        }
+                    }
+                    if (found) {
+                        e.cellElement.setAttribute('title', tooltip);
+                    }
+                }
+            }); 
+
+            
+
+        }; 
         gridConfig.onRowRemoving = (e) => {
             $log.info('onRowRemoving', e);
         };
@@ -2642,7 +2627,7 @@ export class SourceResultsComponent extends SourceInspectionCommonController imp
 
                 } else {
                     this.domain.siInitData.riRecord = data.data.siRecords;
-                    // super.setHeaderInfo(data.data.siRecords, this.parentScope); to do
+                    super.setHeaderInfo(data.data.siRecords);
                     this.warningMessage = this.vari[0].RECORD_REASSIGNED + " " + data.data.siRecords.whoResp;
                     this.tipSharedService.messageDialogBoxAngularService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
 
@@ -2679,7 +2664,7 @@ export class SourceResultsComponent extends SourceInspectionCommonController imp
                     this.domain.setResultData(this.siResultData);
                     this.loadSICriteriaGrid();
                     this.activate();
-                    // super.setHeaderInfo(this.siRecord, this.parentScope); to do
+                    super.setHeaderInfo(this.siRecord); 
                 }
             }
         });
@@ -2804,12 +2789,18 @@ export class SourceResultsComponent extends SourceInspectionCommonController imp
     }
 
     loadInspectorRemarksMemo() {
-        let inspectorRemarksParams = {
+
+        let inspectorRemarksParams: MemoRequestDTO = {};
+        
+        if(!lodash.isEqual(this.domain.siInitData, {})) {
+    
+        inspectorRemarksParams = {
             "moduleType":   "RI",
             "rStatus":      "A",
             "mtsn":         this.domain.siInitData.riRecord.lotResultMtsn,
             "businessUnit": this.domain.siInitData.riRecord.businessUnit
         };
+     }
 
         if (inspectorRemarksParams.mtsn != null && inspectorRemarksParams.mtsn != 0) {
             this.sourceResultsService.getMemoText(inspectorRemarksParams).subscribe(data => {
@@ -2914,6 +2905,15 @@ export class SourceResultsComponent extends SourceInspectionCommonController imp
         return img;
 
    }
+
+//    getOpenQty() {
+//     return this.domain.lotQty - (this.domain.qtyAccepted + this.domain.qtyMrb);
+//    }
+
+//    qtyAccepted() {
+//         return this.domain.qtyAccepted;
+//     }
+
 
 
 }

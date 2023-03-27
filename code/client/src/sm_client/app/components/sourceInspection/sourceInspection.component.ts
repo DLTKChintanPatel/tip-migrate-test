@@ -27,6 +27,8 @@ import { SupplierContactDTO } from "../../common/dataservice/dto/supplierContact
 import { PoClauseDetailDTO } from "../../common/dataservice/dto/poClauseDetailDTO.model";
 import { TipGridConfig } from "../tipBasicComponents/grid/grid.types";
 import { TipAuditTrailComponent } from "../tipProcessComponents/tip-audit-trail/tip-audit-trail.component";
+import { InfoDrillDownType, InfoDrilldownRequestDTO } from "../../common/dataservice/dto/infoDrilldownRequestDTO.model";
+import { TipInfoDrilldownComponent } from "../common/tipInfoDrilldown/tipInfoDrilldown.component";
 
 
 
@@ -63,7 +65,7 @@ export class SourceInspectionComponent extends SourceInspectionCommonController 
     poResolve : any;
     poReject : any;
     internalUser: boolean;
-    siUserAuth: any;
+    siUserAuth: any = {};
     poDetailAttachSettings: TipAttachmentSettings;
     poLineAttachSettings: TipAttachmentSettings;
     siConfigData: RiSetup;
@@ -77,8 +79,8 @@ export class SourceInspectionComponent extends SourceInspectionCommonController 
     siPoLineLock: boolean;
     appliesToSiPoNumber: boolean;
     editPartRev: boolean;
-    siPomfgPartNumber: any;
-    disManDropDown: any;
+    siPomfgPartNumber: string;
+    disManDropDown: boolean;
     invalidSiteCode: boolean;
     poLineReq: string;
     siPoRecord: any; // RiPoLineItem
@@ -88,13 +90,12 @@ export class SourceInspectionComponent extends SourceInspectionCommonController 
     siPartRecord: GItemMaster;
     shipmentList: RiPoLineShipment[];
     createdQty: number;
-    siPartTraceBySerialNumber: any;
+    siPartTraceBySerialNumber: string;
     vendorDetail: any;
     newWhoResp: string;
     infoMessage: string;
     invalidSupplier: boolean;
     siteCodeList: string[];
-    siCreated: any;
     manufactureReq: boolean;
     requiredInspQty: boolean;
     siResultData: SiIdentificationResponseDTO;
@@ -109,11 +110,11 @@ export class SourceInspectionComponent extends SourceInspectionCommonController 
     poLineNotes: string;
     poHeaderNotes: string;
     canCreate: boolean;
-    receiverNum: any;
     validations: any = {};
     poValidate: any;
     appliesToSiNumber: any
     invalidContacts: any;
+    suppliers: string[];
     
 
     auditTrailComponent = new LazyLoadedChildHelper<TipAuditTrailComponent>();
@@ -136,6 +137,12 @@ export class SourceInspectionComponent extends SourceInspectionCommonController 
         this.manufacturerFindForm.componentSetter(element);
     }
 
+    infoDrillDown: LazyLoadedChildHelper<TipInfoDrilldownComponent> = new LazyLoadedChildHelper();
+    @ViewChild(TipInfoDrilldownComponent) set infoDrillDownInit(element: TipInfoDrilldownComponent) {
+        this.infoDrillDown.componentSetter(element);
+    }
+
+
     constructor(public sourceInspectionService: SourceInspectionService, domain: SourceInspectionDomain, tipSharedService: TipSharedService)  {
         super("sourceInspection", sourceInspectionService, domain, tipSharedService);
 
@@ -151,6 +158,7 @@ export class SourceInspectionComponent extends SourceInspectionCommonController 
 
     onConstructor(): void {
         this.getPwadmin();
+        this.suppliers = this.userData.suppliers;
         if (this.domain.siConfig == null) {
             this.riSetupData();
         }
@@ -190,7 +198,7 @@ export class SourceInspectionComponent extends SourceInspectionCommonController 
         super.activate();
 
 
-        this.tipSharedService.rootScope.on('UPDATE_LANG', (event, arg) => {
+        this.tipSharedService.rootScope.$on('UPDATE_LANG', (event, arg) => {
             this.vari = this.dataService.returnLanguage();
         });
 
@@ -323,17 +331,14 @@ export class SourceInspectionComponent extends SourceInspectionCommonController 
     }
 
     openNcSupplierFindForm() {
-        // angular.element('#supplierQuery').modal('show');
-        // openSupplierFindForm(this, this.supplier); to do
+   
         this.supplierFindForm.loadComponent().then(element => {
-            element.showFindForm();
+            element.showFindForm(this, this.supplier);
         })
     }
 
     queryManufacturer() {
-        // angular.element('#manufacturerQuery').modal('show');
-        // openManufacturerFindForm(this); to do
-
+ 
         this.manufacturerFindForm.loadComponent().then(element => {
             element.showFindForm();
         })
@@ -542,7 +547,7 @@ export class SourceInspectionComponent extends SourceInspectionCommonController 
             }
         } else {
             if (this.defaultContacts.length == 0) {
-                this.infoMessage = this.lang.NO_INTERNAL_CONTACTS;
+                this.infoMessage = " ";  // previously it was this.vari[0].NO_INTERNAL_CONTACTS. but it is undefined.
                 this.tipSharedService.messageDialogBoxAngularService.show(this.infoMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(res => {
                     if(res == this.enums.MESSAGE_DIALOG_BOX.NO) {
                         this.setDefaultTraceBySerial();
@@ -574,7 +579,7 @@ export class SourceInspectionComponent extends SourceInspectionCommonController 
             "releaseNum":   this.releaseNum,
             "overrideWarn": false
         };
-        this.siCreated = firstValueFrom(this.sourceInspectionService.setSICreateData(params))
+         firstValueFrom(this.sourceInspectionService.setSICreateData(params))
             .then(data => {
                 $log.info('Received: ', data);
                 let promise;
@@ -792,7 +797,7 @@ export class SourceInspectionComponent extends SourceInspectionCommonController 
         if (this.siPartTraceBySerialNumber == "F" && this.siPartRecord.traceBySerialNumber == "T") {
             switch (this.siConfigData.invokeTraceControl.toUpperCase()) {
                 case "M":
-                    this.infoMessage = this.lang.NON_SERIALIZED_WARN_MSG;
+                    this.infoMessage = this.vari[0].NON_SERIALIZED_WARN_MSG;
                     this.tipSharedService.messageDialogBoxAngularService.show(this.infoMessage, this.enums.MESSAGE_DIALOG_BOX.OK)
                     break;
             }
@@ -804,9 +809,7 @@ export class SourceInspectionComponent extends SourceInspectionCommonController 
     }
 
     insertPoNumber() {
-        // angular.element('#poNumberQuery').modal('show');
-        // openPoNumberFindForm(this);
-
+    
         this.poNumberFindForm.loadComponent().then(element => {
             element.showFindForm();
         })
@@ -857,7 +860,7 @@ export class SourceInspectionComponent extends SourceInspectionCommonController 
             //this.unlockNc();
             this.domain.currentSiRecordIndex--;
             this.setRecord(this.domain.currentGridResults[this.domain.currentSiRecordIndex], this);
-            this.scope.$broadcast('SI_RECORD_CHANGED');
+            this.domain.dispatchEvent('SI_RECORD_CHANGED');
         }
     }
 
@@ -866,7 +869,7 @@ export class SourceInspectionComponent extends SourceInspectionCommonController 
             //this.unlockNc();
             this.domain.currentSiRecordIndex++;
             this.setRecord(this.domain.currentGridResults[this.domain.currentSiRecordIndex], this);
-            this.scope.$broadcast('SI_RECORD_CHANGED');
+            this.domain.dispatchEvent('SI_RECORD_CHANGED');
         }
     }
 
@@ -875,7 +878,7 @@ export class SourceInspectionComponent extends SourceInspectionCommonController 
             //this.unlockNc();
             this.domain.currentSiRecordIndex = 0;
             this.setRecord(this.domain.currentGridResults[this.domain.currentSiRecordIndex], this);
-            this.scope.$broadcast('SI_RECORD_CHANGED');
+            this.domain.dispatchEvent('SI_RECORD_CHANGED');
         }
     }
 
@@ -884,7 +887,7 @@ export class SourceInspectionComponent extends SourceInspectionCommonController 
             //this.unlockNc();
             this.domain.currentSiRecordIndex = this.domain.currentGridResults.length - 1;
             this.setRecord(this.domain.currentGridResults[this.domain.currentSiRecordIndex], this);
-            this.scope.$broadcast('SI_RECORD_CHANGED');
+            this.domain.dispatchEvent('SI_RECORD_CHANGED');
         }
     }
 
@@ -928,11 +931,11 @@ export class SourceInspectionComponent extends SourceInspectionCommonController 
   
 
     saveData () {
-        this.scope.$broadcast('SAVE_SI_RECORD');
+        this.domain.dispatchEvent('SAVE_SI_RECORD');
     }
 
     cancelData () {
-        this.scope.$broadcast('CANCEL_CHANGES');
+        this.domain.dispatchEvent('CANCEL_CHANGES');
     }
 
     setRecord(record, scope) {
@@ -946,7 +949,7 @@ export class SourceInspectionComponent extends SourceInspectionCommonController 
                 this.domain.setResultData(this.siResultData);
                 this.setHeaderInfo(record);
                 this.domain.setSelectedListRow(record);
-                this.scope.$broadcast('SI_RECORD_CHANGED');
+                this.domain.dispatchEvent('SI_RECORD_CHANGED');
             }
         });
     }
@@ -1033,16 +1036,29 @@ export class SourceInspectionComponent extends SourceInspectionCommonController 
     }
 
     drilldownAssignedTo() {
-        this.viewInfoDrilldown(this.whoResp, this.vari[0].ASSIGNED_TO, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
+        this.viewInfoDrilldown(this.domain.headerData.whoResp, this.vari[0].ASSIGNED_TO, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
     }
    
 
     drilldownRevisedBy() {
-        this.viewInfoDrilldown(this.whoModified, this.vari[0].REVISED_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
+        this.viewInfoDrilldown(this.domain.headerData.whoModified, this.vari[0].REVISED_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
     }
 
-    viewInfoDrilldown(name: string, titlte: string, type) {
+    viewInfoDrilldown(value: string, caption: string, type: InfoDrillDownType): void {
+        //caption is the title for said drilldown
+        if (!isNullOrEmpty(value) && type != null) {
+            let userData = this.dataService.getUser().getUserData();
+            let params: InfoDrilldownRequestDTO = {
+                "drilldownValue": value,
+                "businessUnit":   userData.businessUnit,
+                "drilldownType":  type
+            };
+            
 
+            this.infoDrillDown.loadComponent().then(element => {
+                element.showInfoDrilldown(caption, params);
+            })
+        }
     }
   
     
@@ -1126,8 +1142,10 @@ export class SourceInspectionComponent extends SourceInspectionCommonController 
         })
     }
 
-    updateText() {}
+    updateText() {
 
+    }
 
+  
     
 }

@@ -41,7 +41,7 @@
     </div>
     <div class="fixed-footer-button">
         <div class="div-display-inline">
-            <button class="btn btn-primary btn-md" type="button" name="button" ng-disabled="recordIsViewOnly" ng-show="canInitiateRecord" (click)="initiateSI()">Initiate</button>
+            <button class="btn btn-primary btn-md" type="button" name="button" [disabled]="recordIsViewOnly" *ngIf="canInitiateRecord" (click)="initiateSI()">Initiate</button>
         </div>
     </div>
 </div>
@@ -80,7 +80,7 @@
                                 <label>{{vari[0].PART_NUMBER}}</label>
                             </div>
                             <div class="col-sm-8">
-                                <input type="text" ng-value="siRecord.partNumber" class="form-control" disabled name="none" autocomplete="off">
+                                <input type="text" [value]="siRecord.partNumber" class="form-control" disabled name="none" autocomplete="off">
                             </div>
                         </div>
                         <div class="row">
@@ -88,7 +88,7 @@
                                 <label>{{vari[0].LOT_QUANTITY}}</label>
                             </div>
                             <div class="col-sm-8">
-                                <input type="text" ng-value="siRecord.lotQty" class="form-control" disabled name="none" autocomplete="off">
+                                <input type="text" [value]="siRecord.lotQty" class="form-control" disabled name="none" autocomplete="off">
                             </div>
                         </div>
                         <div class="row">
@@ -125,7 +125,7 @@
                             </div>
                         </div>
                         <div class="row">
-                            <div ng-show="invalidSerialRange" class="alert alert-danger">
+                            <div *ngIf="invalidSerialRange" class="alert alert-danger">
                                 <strong>{{invalidSerialRangeMessage}}</strong>
                             </div>
                         </div>
@@ -147,7 +147,7 @@
             </div>
             <div>
                 <div class="modal-footer">
-                    <button type="button" class="btn-sm btn-primary" (click)="initiateCrit()" data-dismiss="modal" ng-disabled="invalidInput">{{vari[0].COMPLETE}}</button>
+                    <button type="button" class="btn-sm btn-primary" (click)="initiateCrit()" data-dismiss="modal" [disabled]="invalidInput">{{vari[0].COMPLETE}}</button>
                     <button type="button" class="btn-sm" data-dismiss="modal">{{vari[0].CANCEL}}</button>
                 </div>
             </div>

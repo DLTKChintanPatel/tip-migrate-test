@@ -10852,6 +10852,10 @@ export class AngularDataService {
         }
     }
 
+    lockSourceInspection(params: SiIdentificationRequestDTO) {
+        return this.doPut<RecordLockingResponseDTO>('Si/lock', params, true);
+    }
+
    //Source Inspection
 
     querySIList(params: QueryRequestDTO) {
@@ -10861,6 +10865,8 @@ export class AngularDataService {
     getInitiatedCritData(params: SiInitiateRequestDTO) {
         return this.doPut<SiInitiateResponseDTO>('Si/criteriaInitiate', params);
     }
+
+   
 
 }
 

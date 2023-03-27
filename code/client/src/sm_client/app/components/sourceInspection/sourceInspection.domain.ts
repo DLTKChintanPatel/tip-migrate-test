@@ -5,6 +5,7 @@ import { RiPwadmin } from "../../common/dataservice/domain/riPwadmin.model";
 import { GItemMaster } from "../../common/dataservice/domain/gItemMaster.model";
 import { RiPoLineShipment } from "../../common/dataservice/domain/riPoLineShipment.model";
 import { SiIdentificationResponseDTO } from "../../common/dataservice/dto/siIdentificationResponseDTO.model";
+import lodash from "lodash";
 const AP = new WeakMap();
 
 @Injectable({
@@ -20,7 +21,7 @@ export class SourceInspectionDomain extends EventQueueService<any,any> implement
     siPartRecord: GItemMaster;
     riPwadmin: RiPwadmin;
     siConfig: any;
-    siInitData: any;
+    siInitData: SiIdentificationResponseDTO;
     siCritData: SiIdentificationResponseDTO;
     siRecord: any;
     ncType: any;
@@ -43,10 +44,20 @@ export class SourceInspectionDomain extends EventQueueService<any,any> implement
     lastQuery: any;
     currentSelectedRI: any;
     riSetup: any;
+    headerData: any;
+  
+    // inspStatus: string;
+    // dateInspected: boolean;
+
+    // lotQty: any;
+    // qtyAccepted: any;
+    // qtyMrb: any;
 
 
     constructor() {
         super();
+        AP.set(this, {});
+        this.headerData = {};
         this.siResults = [];
         this.siAuth = {};
         this.vendorDetail = {};
@@ -66,13 +77,15 @@ export class SourceInspectionDomain extends EventQueueService<any,any> implement
         this.isNcSerialized = false;
         this.highestLetter = '';
         this.currentGridResults = [];
-        this.selectedListRow = null;
-        this.siConfig = null;
+        this.selectedListRow = {};
+        this.siConfig = {};
         this.enablePurchaseDetail = false;
         this.createFlag = false;
         this.deleteFlag = false;
         this.saveFlag = false;
         this.cancelFlag = false;
+       
+
     }
 
 
@@ -88,18 +101,18 @@ export class SourceInspectionDomain extends EventQueueService<any,any> implement
 
      /* MUST BE JSON/OBJECT */
      addSiData(siData) {
-        // AP.set(this, angular.merge(AP.get(this), siData)); to do
+        AP.set(this, lodash.merge(AP.get(this), siData)); 
 
         if (this.dateInspected) {
             $log.info('dateINspected set on riDomain');
             //this.dateInspectedAsDate = new Date(this.dateInspected);
         }
 
-        this.dumpToLog();
     }
 
     clear() {
         AP.set(this, {});
+        this.headerData = {};
         this.setNcData({});
         this.ncType = {};
         this.ncSerailMasterList = {};
@@ -206,7 +219,7 @@ export class SourceInspectionDomain extends EventQueueService<any,any> implement
     }
 
     set qtyMrb(qty) {
-        this.getSiData()['qtyMrb'] = qty;
+        this.qtyMrb = qty;
     }
 
     get qtyAccepted() {

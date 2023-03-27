@@ -84,8 +84,8 @@ export class SourceResultsService {
 
    
 
-    getResultGridColumns(lang, siCriteriaDTO, operationStatusList) {
-        let columns: TipGridColumn[] = [
+    getResultGridColumns(lang, siCriteriaDTO, operationStatusList): TipGridColumn[] {
+         return  [
             {
                 
                 "allowEditing": false,
@@ -108,12 +108,6 @@ export class SourceResultsService {
                 "cssClass":     'readonly',
                 "alignment":    'center',
                 "dataField":    'serialNumber',
-                "cellTemplate": function (container, options) {
-                    if (options.data.serialAutoPop) {
-                        container.addClass('readonly');
-                    }
-                    container[0].innerText = options.data.serialNumber;
-                },
                 "caption": lang.SERIAL_NUMBERS
             },
             {
@@ -122,7 +116,8 @@ export class SourceResultsService {
                 "dataField":    'measure',
                 "dataType":     'number',
                 "caption":      lang.VARIABLE_ACTUAL,
-                "cellTemplate": (container, options) => {
+                "cellTemplate":  (cellElement, options) =>  {
+                    const container = $(cellElement);
                     if (options.data.measurementType === 'V') {
                         container.addClass('ge-blue-background');  //Gets overridden every even row.
                     } else {
@@ -136,7 +131,8 @@ export class SourceResultsService {
                 "alignment":    'center',
                 "dataField":    'attribute',
                 "caption":      lang.PASS_FAIL,
-                "cellTemplate": function (container, options) {
+                "cellTemplate": (cellElement, options) => {
+                    const container = $(cellElement);
                     if (options.data.measurementType === 'A') {
                         container.addClass('ge-blue-background');  //Gets overridden every even row.
                     } else {
@@ -167,7 +163,8 @@ export class SourceResultsService {
                 "dataField":    'target',
                 "dataType":     'number',
                 "caption":      lang.TARGET,
-                "cellTemplate": (container, options) => {
+                "cellTemplate":  (cellElement, options) =>  {
+                    const container = $(cellElement);
                     container[0].innerText = this.handleMinimumDecimalPrecision(options.data.target, options.data.minimumDecimalPrecision);
                 }
             },
@@ -177,14 +174,15 @@ export class SourceResultsService {
                 "cssClass":     'readonly',
                 "alignment":    'center',
                 "dataField":    'sampleSize',
-                "caption":      lang.SAMPLE_QTY
+                "caption":      lang.SAMPLE_QTY,
             },
             {
               
                 "alignment":    'center',
                 "dataField":    'measurePassQty',
                 "caption":      lang.PASS_QTY,
-                "cellTemplate": function (container, options) {
+                "cellTemplate":  (cellElement, options) => {
+                    const container = $(cellElement);
                     container[0].innerText = options.data.measurePassQty;
                     if (options.data.measurePassQty > 0) {
                         container.addClass('tip-green-background');
@@ -196,7 +194,8 @@ export class SourceResultsService {
                 "alignment":    'center',
                 "dataField":    'measureFailQty',
                 "caption":      lang.FAIL_QTY,
-                "cellTemplate": function (container, options) {
+                "cellTemplate":  (cellElement, options) => {
+                    const container = $(cellElement);
                     container[0].innerText = options.data.measureFailQty;
                     if (options.data.measureFailQty > 0) {
                         container.addClass('tip-red-background');
@@ -207,7 +206,8 @@ export class SourceResultsService {
                
                 "alignment":    'center',
                 "dataField":    'operationStatus',
-                "cellTemplate": (container, options) => {  //Hide for non complete row
+                "cellTemplate": (cellElement, options) => {  //Hide for non complete row
+                    const container = $(cellElement);
                     let o = options.data;
                     //Only allow display of operation status for a set of conditions with sing/multi row and measurements suppression.
                     let measurementRows = 0;
@@ -235,7 +235,8 @@ export class SourceResultsService {
            
                 "alignment":    'center',
                 "dataField":    'defectCode',
-                "cellTemplate": (container, options) => {  //Hide for non complete row
+                "cellTemplate": (cellElement, options) => {  //Hide for non complete row
+                    const container = $(cellElement);
                     let o = options.data;
                     if (!this.allowCriteriaValidationFromOperationStatus(o.operationStatus, operationStatusList) || (((o.measurementType === 'A' && o.attribute) || (o.measurementType === 'V' && lodash.isNumber(o.measure))) && (o.measureFailQty > 0))) {
                         container[0].innerText = options.data.defectCode;
@@ -257,7 +258,8 @@ export class SourceResultsService {
                 "cssClass":     'readonly',
                 "alignment":    'center',
                 "dataField":    'piece',
-                "cellTemplate": function (container, options) {
+                "cellTemplate": (cellElement, options) => {
+                    const container = $(cellElement);
                     if (options.data.serialAutoPop) {
                         container.addClass('readonly');
                     }
@@ -273,7 +275,7 @@ export class SourceResultsService {
                 "visible":      false
             }
         ];
-        return columns;
+     
     }
 
     getOperationStatusRecordFromCode(operationStatus, operationStatusList) {

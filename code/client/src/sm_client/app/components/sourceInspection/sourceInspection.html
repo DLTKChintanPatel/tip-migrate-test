@@ -1,11 +1,11 @@
 <div class="page-bar">
     <ul class="page-breadcrumb">
         <li>
-            <a ui-sref="app.dashboard">{{vari[0].HOME}}</a>
+            <a uiSref="app.dashboard">{{vari[0].HOME}}</a>
             <i class="fa fa-circle"></i>
         </li>
         <li>
-            <a ui-sref="app.sourceinspection.sourcelist">{{vari[0].SOURCE_INSPECTION}}</a>
+            <a uiSref="app.sourceinspection.sourcelist">{{vari[0].SOURCE_INSPECTION}}</a>
         </li>
     </ul>
 </div>
@@ -17,13 +17,13 @@
         </span>
     </div>
     <div class="hidden-xs" style="display: inline-block;" attr.title="{{vari[0].SEQENCE}}">{{vari[0].SEQENCE}} : &nbsp;</div>
-    <div class="blue-text" style="max-width: 8em; display: inline-block;" attr.title="{{vari[0].receiverNum}}">{{receiverNum}}</div>
+    <div class="blue-text" style="max-width: 8em; display: inline-block;" attr.title="{{vari[0].receiverNum}}">{{domain.headerData.receiverNum}}</div>
     <div class="header-contents fixed-length" style="display: inline-block;">&ensp;|&ensp;</div>
     <div class="hidden-xs" style="display: inline-block;" attr.title="{{vari[0].STATUS}}">{{vari[0].STATUS}} : &nbsp;</div>
-    <div class="blue-text" style="max-width: 4em; display: inline-block;" attr.title="{{vari[0].inspStatus}}">{{inspStatus}}</div>
+    <div class="blue-text" style="max-width: 4em; display: inline-block;" attr.title="{{vari[0].inspStatus}}">{{domain.headerData.inspStatus}}</div>
     <div class="header-contents fixed-length" style="display: inline-block;">&ensp;|&ensp;</div>
     <div class="hidden-xs" style="display: inline-block;" attr.title="{{vari[0].ASSIGNED_TO}}">{{vari[0].ASSIGNED_TO}} : &nbsp;</div>
-    <div class="blue-text" style="max-width: 8em; display: inline-block;" attr.title="{{vari[0].whoResp}}">{{whoResp}}</div>
+    <div class="blue-text" style="max-width: 8em; display: inline-block;" attr.title="{{vari[0].whoResp}}">{{domain.headerData.whoResp}}</div>
     <div class="hidden-xs" style="display: inline-block;">
         <a class="open-assignTo" (click)="drilldownAssignedTo()"><i class="glyphicon glyphicon-info-sign"></i></a>
     </div>
@@ -51,28 +51,28 @@
 </h4>
 <div style="clear:both;">
     <div class="header-menu detail-wrapper collapse" style="margin-bottom: 10px;">
-        <p>{{vari[0].SEQENCE}} <span class="blue-text">{{receiverNum}}</span></p>
-        <p>{{vari[0].STATUS}} <span class="blue-text">{{inspStatus}}</span></p>
-        <p>{{vari[0].REVISED_BY}} <span class="blue-text">{{whoModified}}</span><a class="open-assignTo" (click)="drilldownRevisedBy()"><i class="glyphicon glyphicon-info-sign"></i></a></p>
-        <p>{{vari[0].INSPECTION_QTY}} <span class="blue-text">{{lotQty}}</span></p>
+        <p>{{vari[0].SEQENCE}} <span class="blue-text">{{domain.headerData.receiverNum}}</span></p>
+        <p>{{vari[0].STATUS}} <span class="blue-text">{{domain.headerData.inspStatus}}</span></p>
+        <p>{{vari[0].REVISED_BY}} <span class="blue-text">{{domain.headerData.whoModified}}</span><a class="open-assignTo" (click)="drilldownRevisedBy()"><i class="glyphicon glyphicon-info-sign"></i></a></p>
+        <p>{{vari[0].INSPECTION_QTY}} <span class="blue-text">{{domain.headerData.lotQty}}</span></p>
     </div>
 </div>
 <div class="audit-process-wrapper">
     <ul class="nav nav-tabs" role="tablist">
-        <li id="auditList" role="presentation"  ui-sref-active="active" style="max-width:7em">
-            <a id="tab_1" attr.title="{{vari[0].LIST}}" class="inner_tab wrap-lablel" ui-sref="app.sourceinspection.sourcelist"
+        <li id="auditList" role="presentation"  uiSrefActive="active" style="max-width:7em">
+            <a id="tab_1" attr.title="{{vari[0].LIST}}" class="inner_tab wrap-lablel" uiSref="app.sourceinspection.sourcelist"
                 aria-controls="tab_disposition" role="tab">
                 {{vari[0].LIST}}
                 </a>
         </li>
-        <li id="auditIdentification" role="presentation" ui-sref-active="active" style="max-width:12em">
-            <a id="tab_2" attr.title="{{vari[0].AUDIT_IDENTIFICATION}}" class="inner_tab wrap-lablel" ui-sref="app.sourceinspection.sourceidentification"
+        <li id="auditIdentification" role="presentation" uiSrefActive="active" style="max-width:12em">
+            <a id="tab_2" attr.title="{{vari[0].AUDIT_IDENTIFICATION}}" class="inner_tab wrap-lablel" uiSref="app.sourceinspection.sourceidentification"
                 aria-controls="tab_disposition" role="tab">
                 {{vari[0].IDENTIFICATION}}
                 </a>
         </li>
-        <li id="auditResults" role="presentation" ui-sref-active="active" style="max-width:8em">
-            <a id="tab_3" attr.title="{{vari[0].AUDIT_RESULTS}}" class="inner_tab wrap-lablel" ui-sref="app.sourceinspection.sourceresults"
+        <li id="auditResults" role="presentation" uiSrefActive="active" style="max-width:8em">
+            <a id="tab_3" attr.title="{{vari[0].AUDIT_RESULTS}}" class="inner_tab wrap-lablel" uiSref="app.sourceinspection.sourceresults"
                 aria-controls="tab_disposition" role="tab">
                 {{vari[0].RESULTS}}
                 </a>
@@ -97,7 +97,9 @@
                                     </div>
                                     <div class="col-sm-8" *ngIf="!internalUser">
                                         <div>
-                                            <select class="form-control" [(ngModel)]="supplier" ng-options="suppList for suppList in userData.suppliers" [disabled]="disableSupplierField" (ngModelChange)="updateSiteCode()"></select>
+                                            <select class="form-control" [(ngModel)]="supplier" (ngModelChange)="updateSiteCode()" [disabled]="disableSupplierField">
+                                                <option *ngFor="let x of suppliers" value="{{x}}">{{x}}</option>
+                                            </select>
                                             <br/>
                                         </div>
                                     </div>
@@ -117,13 +119,18 @@
                                     </div>
                                     <div class="col-sm-8" *ngIf="!internalUser">
                                         <div>
-                                            <select class="form-control" [(ngModel)]="siteCode" [disabled]="disableSupplierField" ng-options="siteCode for siteCode in userData.supplierSiteCodeMap[supplier]"
-                                                (ngModelChange)="getDefaultContacts()"></select>
+                                            <select class="form-control" [(ngModel)]="siteCode" [disabled]="disableSupplierField"
+                                                (ngModelChange)="getDefaultContacts()">
+                                            <option *ngFor="let siteCode of userData.supplierSiteCodeMap[supplier]"  value="siteCode">
+                                                {{siteCode}}
+                                            </option></select>
                                             <br/>
                                         </div>
                                     </div>
                                     <div class="col-sm-8" *ngIf="internalUser">
-                                        <select class="form-control" [(ngModel)]="siteCode" [disabled]="disableSupplierField" ng-options="siteCode for siteCode in siteCodeList" (ngModelChange)="getDefaultContacts()"></select>
+                                        <select class="form-control" [(ngModel)]="siteCode" [disabled]="disableSupplierField" (ngModelChange)="getDefaultContacts()">
+                                            <option *ngFor="let siteCode of siteCodeList" value="{{siteCode}}">{{siteCode}}</option>
+                                        </select>
                                         <!-- <input type="text"  ng-value="userData.restrictSupplierSite" class="form-control" disabled> -->
                                         <br/>
                                     </div>
@@ -248,7 +255,7 @@
                                     <div class="alert alert-danger">
                                         <strong>{{vari[0].NO_INTERNAL_CONTACTS}}</strong>
                                     </div>
-                                    <div><button type="button" class="btn btn-primary" attr.title="{{lang.OK }}" (click)="clearContactsWarning()"><div class="fixed-length" style="width: 30px;">{{ lang.OK }}</div></button></div>
+                                    <div><button type="button" class="btn btn-primary" attr.title="{{vari[0].OK }}" (click)="clearContactsWarning()"><div class="fixed-length" style="width: 30px;">{{ vari[0].OK }}</div></button></div>
                                 </div>
                             </div>
                         </div>
@@ -269,14 +276,16 @@
         <div class="modal-dialog" role="document" style="margin-top: 160px;">
             <div class="modal-content">
                 <div class="modal-header">
-                    <h5 class="modal-title text-center">{{lang.DOC_REASSIGNMENTS}}</h5>
+                    <h5 class="modal-title text-center">{{vari[0].DOC_REASSIGNMENTS}}</h5>
                 </div>
                 <div class="modal-body">
                     <div class="col-sm-4 ">
-                        <label attr.title="{{lang.ASSIGNEE_LOGINID_APPR_GRP }}"> {{ lang.ASSIGNEE_LOGINID_APPR_GRP}}</label>
+                        <label attr.title="{{vari[0].ASSIGNEE_LOGINID_APPR_GRP }}"> {{ vari[0].ASSIGNEE_LOGINID_APPR_GRP}}</label>
                     </div>
                     <div class="col-sm-8 has-feedback">
-                        <select [(ngModel)]="newWhoResp" class="form-control" ng-options="who.id as who.name for who in defaultContacts"></select>
+                        <select [(ngModel)]="newWhoResp" class="form-control" >
+                            <option *ngFor="let who of defaultContacts" value="{{who.id}}">{{who.name}}</option>
+                        </select>
                     </div>
                     <div class="hidden-xs" style="display: inline-block;">
                         <a class="open-assignTo" (click)="viewInfoDrilldown(newWhoResp, vari[0].ASSIGNEE_LOGINID_APPR_GRP, enums.INFO_DRILLDOWN_TYPE.ASSIGNTO)"><i class="glyphicon glyphicon-info-sign"></i></a>
@@ -286,9 +295,9 @@
                     <span><p> </p></span>
                 </div>
                 <div class="modal-footer">
-                    <button type="button" class="btn btn-default" attr.title="{{lang.CANCEL }}" data-dismiss="modal" style="z-index: 2000;"><div class="fixed-length" style="width: 55px;">{{ lang.CANCEL }}</div></button>
-                    <button type="button" class="btn btn-primary" attr.title="{{lang.OK }}" (click)="populateInternalContact()" data-dismiss="modal"
-                        style="z-index: 2000;"><div class="fixed-length" style="width: 30px;">{{ lang.OK }}</div></button>
+                    <button type="button" class="btn btn-default" attr.title="{{vari[0].CANCEL }}" data-dismiss="modal" style="z-index: 2000;"><div class="fixed-length" style="width: 55px;">{{ vari[0].CANCEL }}</div></button>
+                    <button type="button" class="btn btn-primary" attr.title="{{vari[0].OK }}" (click)="populateInternalContact()" data-dismiss="modal"
+                        style="z-index: 2000;"><div class="fixed-length" style="width: 30px;">{{ vari[0].OK }}</div></button>
                 </div>
             </div>
         </div>
@@ -372,7 +381,7 @@
             <div class="row margin-btn-rows">
                 <div class="col-sm-12 col-md-12 col-lg-12" id="poDetailContainer">
                     <textarea (ngModelChange)="updateText()" [disabled]="domain.screenIsViewOnly == true" id="poDetailMemo" class="form-control textarea-smaller"
-                        rows="3" [(ngModel)]="poDetailNotes" attr.title="{{validations.resultRemarks.tooltip}}" readonly></textarea>
+                        rows="3" [(ngModel)]="poDetailNotes"  readonly></textarea>
                 </div>
             </div>
             <div class="row margin-btn-rows">
@@ -387,7 +396,7 @@
             <div class="row margin-btn-rows">
                 <div class="col-sm-12 col-md-12 col-lg-12" id="poLineContainer">
                     <textarea (ngModelChange)="updateText()" [disabled]="domain.screenIsViewOnly == true" id="poLineMemo" class="form-control textarea-smaller"
-                        rows="3" [(ngModel)]="poLineNotes" attr.title="{{validations.resultRemarks.tooltip}}" readonly></textarea>
+                        rows="3" [(ngModel)]="poLineNotes"  readonly></textarea>
                 </div>
             </div>
             <div class="row margin-btn-rows">
@@ -421,13 +430,13 @@
 
  
 <!-- Supplier Find Form -->
- <tip-supplier-find-form [lang]="vari[0]" *ngIf="supplierFindForm.componentLoaded"></tip-supplier-find-form>
+ <tip-supplier-find-form [lang]="vari[0]" (onOkClicked)="supplierFindFormGridClickOK($event)"  *ngIf="supplierFindForm.componentLoaded"></tip-supplier-find-form>
     
 <!-- PO Number Find Form -->
-<tip-po-number-find-form [lang]="vari[0]" *ngIf="poNumberFindForm.componentLoaded"></tip-po-number-find-form>
+<tip-po-number-find-form [lang]="vari[0]" (onOkClicked)="poNumberFindFormGridClickOK($event)" *ngIf="poNumberFindForm.componentLoaded"></tip-po-number-find-form>
 
 <!-- Manufacturer find form -->
-<tip-manufacturer-find-form [lang]="vari[0]" *ngIf="manufacturerFindForm.componentLoaded"></tip-manufacturer-find-form>
+<tip-manufacturer-find-form [lang]="vari[0]" (onOkClicked)="manufacturerFindFormGridClickOK($event)" *ngIf="manufacturerFindForm.componentLoaded"></tip-manufacturer-find-form>
 
 
 <!-- Audit Trail modal -->

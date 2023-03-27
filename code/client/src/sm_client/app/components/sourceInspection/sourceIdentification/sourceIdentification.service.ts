@@ -1,6 +1,9 @@
 import { Injectable } from "@angular/core";
 import { map } from "rxjs/operators";
 import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
+import { SerialNumberRangeRequestDTO } from "src/sm_client/app/common/dataservice/dto/serialNumberRangeRequestDTO.model";
+import { SiIdentificationRequestDTO } from "src/sm_client/app/common/dataservice/dto/siIdentificationRequestDTO.model";
+import { ValidateSerialNumbersRequestDTO } from "src/sm_client/app/common/dataservice/dto/validateSerialNumbersRequestDTO.model";
 
 
 @Injectable({
@@ -35,6 +38,30 @@ export class SourceIdentificationService {
             map(response => response.body)
         );
 
+    }
+
+    unlockSourceInspection(params: SiIdentificationRequestDTO, cleanUp) {
+        return this.angularDataService.unlockSourceInspection(params, cleanUp).pipe(
+            map(response => response.body)
+        )
+    }
+
+    lockSourceInspection(params: SiIdentificationRequestDTO) {
+        return this.angularDataService.lockSourceInspection(params).pipe(
+            map(response => response.body)
+        )
+    }
+    
+    getSerialNumberRange(params: SerialNumberRangeRequestDTO) {
+        return this.angularDataService.getSerialNumberRange(params).pipe(
+            map(response => response.body)
+        )
+    }
+
+    validateSerialNumbers(params: ValidateSerialNumbersRequestDTO) {
+        return this.angularDataService.validateSerialNumbers(params).pipe(
+            map(response => response.body)
+        )
     }
 
 }

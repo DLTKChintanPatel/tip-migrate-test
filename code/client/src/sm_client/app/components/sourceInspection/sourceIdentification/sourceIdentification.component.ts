@@ -10,6 +10,10 @@ import { SourceIdentificationService } from "./sourceIdentification.service";
 import { uiLayoutUtils } from "src/sm_client/app/utils/uiLayoutUtils";
 import { LazyLoadedChildHelper } from "src/sm_client/app/sharedTools/LazyLoadedChildHelper";
 import { TipInfoDrilldownComponent } from "../../common/tipInfoDrilldown/tipInfoDrilldown.component";
+import { frmtDateToDate } from "src/sm_client/app/utils/dateUtils";
+import { isNullOrEmpty } from "src/sm_client/app/utils/objectUtils";
+import { InfoDrillDownType, InfoDrilldownRequestDTO } from "src/sm_client/app/common/dataservice/dto/infoDrilldownRequestDTO.model";
+import { getSerialsFromFile } from "src/sm_client/app/utils/fileReadUtils";
 
 
 
@@ -18,14 +22,13 @@ import { TipInfoDrilldownComponent } from "../../common/tipInfoDrilldown/tipInfo
 	templateUrl: './sourceIdentification.html'
 })
 export class SourceIdentificationComponent extends SourceInspectionCommonController implements OnInit, OnDestroy {
-    fromState: any;
+    fromState: string;
     internalUser: boolean;
     siIdentificationData: any;
     siConfigData: any;
     siResultsData: any;
     recordIsViewOnly: boolean;
     invalidInput: boolean;
-    sourceIdentificationService: any;
     sourceIdentificationGridContainer: string;
     parentScope: any;
     sourceIdentificationgridCanEdit: any;
@@ -38,7 +41,7 @@ export class SourceIdentificationComponent extends SourceInspectionCommonControl
     sortableOptionsQuantityView: any;
     quantityView: any;
     dataResponseDue: any;
-    serialsList: any;
+    serialsList: string[] = [];
     siResultData: any;
     serialPattern: string;
     startSerialNum: string;
@@ -56,7 +59,7 @@ export class SourceIdentificationComponent extends SourceInspectionCommonControl
         this.infoDrillDown.componentSetter(element);
     }
 
-    constructor(public sourceIndetificationService: SourceIdentificationService, domain: SourceInspectionDomain, tipSharedService: TipSharedService, sourceInspectionService: SourceInspectionService)  {
+    constructor(public sourceIdentificationService: SourceIdentificationService, domain: SourceInspectionDomain, tipSharedService: TipSharedService, sourceInspectionService: SourceInspectionService)  {
         super("sourceInspection", sourceInspectionService, domain, tipSharedService);
     }
 
@@ -182,6 +185,7 @@ export class SourceIdentificationComponent extends SourceInspectionCommonControl
                 "dataSource":             this.siRecord,
                 "bindValue":               "startedBy",
                 "isDrilldown":             true,
+                "drilldownClickEvent": this.drilldownStartedBy.bind(this),
                 "dataSourceName": "drilldownStartedBy"
             },
             {
@@ -217,6 +221,7 @@ export class SourceIdentificationComponent extends SourceInspectionCommonControl
                 "dataSource":          this.siRecord,
                 "bindValue":               "whoResp",
                 "isDrilldown":             true,
+                "drilldownClickEvent": this.drilldownAssignedTo.bind(this),
                 "dataSourceName": "drilldownAssignedTo"
             },
             {
@@ -252,6 +257,7 @@ export class SourceIdentificationComponent extends SourceInspectionCommonControl
                 "dataSource":          this.siRecord,
                 "bindValue":               "inspBy",
                 "isDrilldown":             true,
+                "drilldownClickEvent": this.drilldownInspectedBy.bind(this),
                 "dataSourceName": "drilldownInspectedBy"
             },
             {
@@ -381,6 +387,8 @@ export class SourceIdentificationComponent extends SourceInspectionCommonControl
         ];
     }
 
+  
+
     loadSIIdentificationData () {
         this.lockInspection();
         this.bindDataToScreen();
@@ -411,7 +419,7 @@ export class SourceIdentificationComponent extends SourceInspectionCommonControl
         };
 
         this.sourceIdentificationService.getInitiatedCritData( params )
-            .then( data => {
+            .subscribe( data => {
                 $log.info( 'Received Selected Row Data: ', data );
                 if ( data.message ) {
                     this.tipSharedService.uiRouter.stateService.go( 'error', { "data": data.message } );
@@ -477,15 +485,13 @@ export class SourceIdentificationComponent extends SourceInspectionCommonControl
     /** Convert all string date into javascript object to display in UI*/
     formatDate () {
         if ( this.siRecord ) {
-            this.siRecord.srcDateInserted = this.siRecord.srcDateInserted ? this.frmtDateToDate( this.siRecord.srcDateInserted ) : null;
-            this.siRecord.dueDate = this.siRecord.dueDate ? this.frmtDateToDate( this.siRecord.dueDate ) : null;
-            this.siRecord.dateInsp = this.siRecord.dateInsp ? this.frmtDateToDate( this.siRecord.dateInsp ) : null;
-            this.siRecord.dateCompleted = this.siRecord.dateCompleted ? this.frmtDateToDate( this.siRecord.dateCompleted ) : null;
+            this.siRecord.srcDateInserted = this.siRecord.srcDateInserted ? frmtDateToDate( this.siRecord.srcDateInserted ) : null;
+            this.siRecord.dueDate = this.siRecord.dueDate ? frmtDateToDate( this.siRecord.dueDate ) : null;
+            this.siRecord.dateInsp = this.siRecord.dateInsp ? frmtDateToDate( this.siRecord.dateInsp ) : null;
+            this.siRecord.dateCompleted = this.siRecord.dateCompleted ? frmtDateToDate( this.siRecord.dateCompleted ) : null;
         }
     }
-    frmtDateToDate(srcDateInserted: any): any {
-        throw new Error("Method not implemented.");
-    }
+   
 
   
 
@@ -496,7 +502,7 @@ export class SourceIdentificationComponent extends SourceInspectionCommonControl
             "risn":         this.siIdentificationData.risn
         };
         $log.info( 'params: ' + params );
-        this.dataService.unlockSourceInspection( params, isCleanup );
+        this.sourceIdentificationService.unlockSourceInspection( params, isCleanup ).subscribe();
     }
 
     lockInspection () {
@@ -507,7 +513,7 @@ export class SourceIdentificationComponent extends SourceInspectionCommonControl
         };
 
         if ( this.siIdentificationData.risn > 0 ) {
-            this.dataService.lockSourceInspection( params );
+            this.sourceIdentificationService.lockSourceInspection( params ).subscribe();
         }
     }
 
@@ -519,59 +525,59 @@ export class SourceIdentificationComponent extends SourceInspectionCommonControl
         this.invalidSerialRangeMessage = '';
     }
 
-    // addSerialsFromFile () {
-    //     this.invalidSerialRange = false;
-    //     this.getSerialsFromFile().then((serials) => {
-    //         if (serials.length) {
-    //             let params = {
-    //                 "serialNumbers":         serials,
-    //                 "preexistSerialNumbers": this.serialsList,
-    //                 "quantity":              this.domain.currentSelectedRI.lotQty,
-    //                 "serialPattern":         this.serialPattern,
-    //                 "moduleType":            'RI',
-    //                 "partNumber":            this.domain.currentSelectedRI.partNumber,
-    //                 "checkDupPnSn":          this.domain.riSetup.checkDupPnSn,
-    //                 "businessUnit":          this.domain.currentSelectedRI.businessUnit
-    //             };
-    //             this.dataService.validateSerialNumbers(params).then(data => {
-    //                 if (data.data.message) {
-    //                     switch (data.data.messageCode) {
-    //                         case 4:
-    //                             this.invalidSerialRange = false;
-    //                             if (this.domain.riSetup.checkDupPnSn == "M") {
-    //                                 this.invalidInput = false;
-    //                                 this.infoMessage = this.vari[0].DUPLICATE_SERIAL_M;
-    //                                 angular.element('#confirmModalRiSerial').modal('show');
-    //                             }
-    //                             if (this.domain.riSetup.checkDupPnSn == "P") {
-    //                                 this.invalidInput = true;
-    //                                 this.warningMessage = this.vari[0].DUPLICATE_SERIAL_P;
-    //                                 angular.element('#warningMessRiSerial').modal('show');
-    //                             }
-    //                             break;
-    //                         default:
-    //                             this.invalidSerialRange = true;
-    //                             this.invalidSerialRangeMessage = this.getVariMessage(data.data.message);
-    //                             if (data.data.message == 'SERIAL_IS_TOO_LONG') {
-    //                                 this.invalidSerialRangeMessage = this.invalidSerialRangeMessage.replace('%1%', data.data.errorSerial);
-    //                             } else if (data.data.message == 'SERIAL_DOES_NOT_MATCH_PATTERN') {
-    //                                 this.invalidSerialRangeMessage = this.invalidSerialRangeMessage.replace('%1%', data.data.errorSerial);
-    //                                 this.invalidSerialRangeMessage = this.invalidSerialRangeMessage.replace('%2%', data.data.errorPattern);
-    //                             }
-    //                     }
-    //                 } else {
-    //                     for (let serial of data.data.serialNumbers) {
-    //                         this.serialsList.push(serial);
-    //                     }
-    //                     this.invalidInput = false;
-    //                 }
-    //             });
-    //         }
-    //     }, (message) => {
-    //         this.invalidSerialRange = true;
-    //         this.invalidSerialRangeMessage = this.getVariMessage(message);
-    //     });
-    // } to do
+    addSerialsFromFile () {
+        this.invalidSerialRange = false;
+        getSerialsFromFile().then((serials: string[]) => {
+            if (serials.length) {
+                let params = {
+                    "serialNumbers":         serials,
+                    "preexistSerialNumbers": this.serialsList,
+                    "quantity":              this.domain.currentSelectedRI.lotQty,
+                    "serialPattern":         this.serialPattern,
+                    "moduleType":            'RI',
+                    "partNumber":            this.domain.currentSelectedRI.partNumber,
+                    "checkDupPnSn":          this.domain.riSetup.checkDupPnSn,
+                    "businessUnit":          this.domain.currentSelectedRI.businessUnit
+                };
+                this.sourceIdentificationService.validateSerialNumbers(params).subscribe(data => {
+                    if (data.message) {
+                        switch (data.messageCode) {
+                            case 4:
+                                this.invalidSerialRange = false;
+                                if (this.domain.riSetup.checkDupPnSn == "M") {
+                                    this.invalidInput = false;
+                                    this.infoMessage = this.vari[0].DUPLICATE_SERIAL_M;
+                                    // angular.element('#confirmModalRiSerial').modal('show');
+                                }
+                                if (this.domain.riSetup.checkDupPnSn == "P") {
+                                    this.invalidInput = true;
+                                    this.warningMessage = this.vari[0].DUPLICATE_SERIAL_P;
+                                    // angular.element('#warningMessRiSerial').modal('show');
+                                }
+                                break;
+                            default:
+                                this.invalidSerialRange = true;
+                                this.invalidSerialRangeMessage = this.getVariMessage(data.message);
+                                if (data.message == 'SERIAL_IS_TOO_LONG') {
+                                    this.invalidSerialRangeMessage = this.invalidSerialRangeMessage.replace('%1%', data.errorSerial);
+                                } else if (data.message == 'SERIAL_DOES_NOT_MATCH_PATTERN') {
+                                    this.invalidSerialRangeMessage = this.invalidSerialRangeMessage.replace('%1%', data.errorSerial);
+                                    this.invalidSerialRangeMessage = this.invalidSerialRangeMessage.replace('%2%', data.errorPattern);
+                                }
+                        }
+                    } else {
+                        for (let serial of data.serialNumbers) {
+                            this.serialsList.push(serial);
+                        }
+                        this.invalidInput = false;
+                    }
+                });
+            }
+        }, (message) => {
+            this.invalidSerialRange = true;
+            this.invalidSerialRangeMessage = this.getVariMessage(message);
+        });
+    }
  
 
     generateSerialNums () {
@@ -585,16 +591,16 @@ export class SourceIdentificationComponent extends SourceInspectionCommonControl
             "businessUnit":   this.siRecord.businessUnit
         };
 
-        this.dataService.getSerialNumberRange( params ).then( data =>{
+        this.sourceIdentificationService.getSerialNumberRange( params ).subscribe( data =>{
             this.invalidSerialRange = false;
             this.invalidSerialRangeMessage = '';
 
-            if ( data.data.message ) {
+            if ( data.message ) {
                 this.invalidSerialRange = true;
-                switch ( data.data.messageCode ) {
+                switch ( data.messageCode ) {
                     case 1: {
                         let msg = this.vari[0].SN_END_MATCH_EXPECTED;
-                        this.invalidSerialRangeMessage = msg.replace( "%1%", data.data.messageText );
+                        this.invalidSerialRangeMessage = msg.replace( "%1%", data.messageText );
                         break;
                     }
                     case 2:
@@ -623,17 +629,17 @@ export class SourceIdentificationComponent extends SourceInspectionCommonControl
                         }
                         break;
                     case 5:
-                        this.invalidSerialRangeMessage = data.data.message + " " + data.data.messageText;
+                        this.invalidSerialRangeMessage = data.message + " " + data.messageText;
                         break;
                     case 6:
-                        this.invalidSerialRangeMessage = this.vari[0][data.data.message] + " " + data.data.messageText;
+                        this.invalidSerialRangeMessage = this.vari[0][data.message] + " " + data.messageText;
                         break;
                     default:
-                        this.invalidSerialRangeMessage = this.getVariMessage(data.data.message);
+                        this.invalidSerialRangeMessage = this.getVariMessage(data.message);
                 }
             } else {
-                if (data.data.serialNumbers.length + this.serialsList.length <= this.siRecord.lotQty) {
-                    this.serialsList = data.data.serialNumbers;
+                if (data.serialNumbers.length + this.serialsList.length <= this.siRecord.lotQty) {
+                    this.serialsList = data.serialNumbers;
                     this.invalidInput = false;
                 } else {
                     this.invalidSerialRange = true;
@@ -677,9 +683,8 @@ export class SourceIdentificationComponent extends SourceInspectionCommonControl
     drilldownStartedBy() {
         this.viewInfoDrilldown(this.siRecord.startedBy, this.vari[0].STARTED_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
     }
-    viewInfoDrilldown(startedBy: any, STARTED_BY: any, ASSIGNTO: number) {
-        throw new Error("Method not implemented.");
-    }
+   
+
 
     drilldownAssignedTo() {
         this.viewInfoDrilldown(this.siRecord.whoResp, this.vari[0].ASSIGNED_TO, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
@@ -689,7 +694,22 @@ export class SourceIdentificationComponent extends SourceInspectionCommonControl
         this.viewInfoDrilldown(this.siRecord.inspBy, this.vari[0].INSPECTED_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
     }
 
-    addSerialsFromFile() {
-        
+    viewInfoDrilldown(value: string, caption: string, type: InfoDrillDownType): void {
+        //caption is the title for said drilldown
+        if (!isNullOrEmpty(value) && type != null) {
+            let userData = this.dataService.getUser().getUserData();
+            let params: InfoDrilldownRequestDTO = {
+                "drilldownValue": value,
+                "businessUnit":   userData.businessUnit,
+                "drilldownType":  type
+            };
+            
+
+            this.infoDrillDown.loadComponent().then(element => {
+                element.showInfoDrilldown(caption, params);
+            })
+        }
     }
+
+  
 }
