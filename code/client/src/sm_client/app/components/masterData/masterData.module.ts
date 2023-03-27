@@ -5,6 +5,7 @@ import { ProjectToPlanApprovalRelationModule } from './General/projectToPlanAppr
 import { ProgramToPlanApprovalRelationModule } from './General/programToPlanApprovalRelation/programToPlanApprovalRelation.module';
 import { MdManufacturingPlanModule } from './mdManufacturingPlan/mdManufacturingPlan.module';
 import { MdWorkOrderModule } from './mdWorkOrder/mdWorkOrder.module';
+import { MdRoutingModule } from './mdRouting/mdRouting.module';
 
 @NgModule({
   declarations: [],
@@ -15,6 +16,7 @@ import { MdWorkOrderModule } from './mdWorkOrder/mdWorkOrder.module';
     ProgramToPlanApprovalRelationModule,
 MdManufacturingPlanModule,
     MdWorkOrderModule,
+    MdRoutingModule,
   ]
 })
 export class MasterDataModule { }
