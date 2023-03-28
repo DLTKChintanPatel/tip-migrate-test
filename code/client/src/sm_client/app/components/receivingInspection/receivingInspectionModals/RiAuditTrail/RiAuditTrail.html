@@ -1,59 +1,51 @@
-<div class="modal" id="riAuditTrailModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+<!-- --ignore-html-conversion -->
+<div class="modal" #riAuditTrailModal id="riAuditTrailModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
     <div class="modal-dialog" role="document" style="margin-top: 40px; width: 80%; height: 700px;">
         <div class="modal-content">
             <div class="modal-header text-center">
                 <div class="center-text">
-                    <h5 class="modal-title " ng-attr-title="{{vm.vari[0].AUDIT_TRAIL}}">
-                        {{vm.vari[0].AUDIT_TRAIL}}
+                    <h5 class="modal-title " attr.title="{{vari[0].AUDIT_TRAIL}}">
+                        {{vari[0].AUDIT_TRAIL}}
                     </h5>
                 </div>
                 <div class="pull-right">
-                    <button type="button" class="btn btn-primary" ng-click="vm.disableModal()" data-dismiss="modal" ng-attr-title="{{vm.vari[0].OK }}">
-                        {{ vm.vari[0].OK }}
+                    <button type="button" class="btn btn-primary" data-dismiss="modal" attr.title="{{vari[0].OK }}">
+                        {{ vari[0].OK }}
                     </button>
                 </div>
             </div>
             <div class="modal-body">
                 <div class="row">
                     <div class="col-md-12">
-                        <label ng-attr-title="{{vm.vari[0].RECEIVING_INSPECTION_IDENTIFICATION_AUDIT_TRAIL}}">{{vm.vari[0].RECEIVING_INSPECTION_IDENTIFICATION_AUDIT_TRAIL}}</label>
+                        <label attr.title="{{vari[0].RECEIVING_INSPECTION_IDENTIFICATION_AUDIT_TRAIL}}">{{vari[0].RECEIVING_INSPECTION_IDENTIFICATION_AUDIT_TRAIL}}</label>
                     </div>
                 </div>
                 <div class="row">
                     <div class="col-md-12">
-                        <tipgrid
-                            gridcontainer="vm.riIdentAuditGridContainer"
-                            savestate= "vm.saveGridConfigOkClick"
-                            deletestate= "vm.onGridConfigDeleteClick"
-                            stategenericname= "vm.riIdentAuditGenericName"
-                            selectedgridlayoutconfig= "vm.selectedGridLayoutConfig[vm.riIdentAuditGridContainer]"
-                            gridconfig="vm.riIdentAuditGridConfig"
-                            results="vm.riIdentAuditGridData"
-                            securitygroups= "vm.securityGroups"
-                            lang="vm.vari[0]"
-                            pagescope="vm">
-                        </tipgrid>
+                        <tip-grid-angular
+                            #riIdentAuditGrid
+                            [gridContainer]="riIdentAuditGridContainer"
+                            [gridConfig]="riIdentAuditGridConfig"
+                            [results]="riIdentAuditGridData"
+                            [lang]="vari[0]"
+                           >
+                        </tip-grid-angular>
                     </div>
                 </div>
                 <div class="row">
                     <div class="col-md-12">
-                        <label ng-attr-title="{{vm.vari[0].RECEIVING_INSPECTION_TRANSACTIONS_AUDIT_TRAIL}}">{{vm.vari[0].RECEIVING_INSPECTION_TRANSACTIONS_AUDIT_TRAIL}}</label>
+                        <label attr.title="{{vari[0].RECEIVING_INSPECTION_TRANSACTIONS_AUDIT_TRAIL}}">{{vari[0].RECEIVING_INSPECTION_TRANSACTIONS_AUDIT_TRAIL}}</label>
                     </div>
                 </div>
                 <div class="row">
                     <div class="col-md-12">
-                        <tipgrid
-                            gridcontainer="vm.riTransactAuditGridContainer"
-                            savestate= "vm.saveGridConfigOkClick"
-                            deletestate= "vm.onGridConfigDeleteClick"
-                            stategenericname= "vm.riTransactAuditGenericName"
-                            selectedgridlayoutconfig= "vm.selectedGridLayoutConfig[vm.riTransactAuditGridContainer]"
-                            gridconfig="vm.riTransactAuditGridConfig"
-                            results="vm.riTransactAuditGridData"
-                            securitygroups= "vm.securityGroups"
-                            lang="vm.vari[0]" 
-                            pagescope="vm">
-                        </tipgrid>
+                        <tip-grid-angular
+                            #riTransactAuditGrid
+                            [gridContainer]="riTransactAuditGridContainer"
+                            [gridConfig]="riTransactAuditGridConfig"
+                            [results]="riTransactAuditGridData"
+                            [lang]="vari[0]" >
+                        </tip-grid-angular>
                     </div>
                 </div>
             </div>

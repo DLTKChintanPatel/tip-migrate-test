@@ -5,5 +5,9 @@ export const charManagementState: Ng2StateDeclaration = {
   name: "app.charmanagement",
   url: "/charmanagement",
   component: CharManagement,
-  abstract: true
+  abstract: true,
+  "params":   {
+    "accessType": null,
+    "module":     null
+  }
 };

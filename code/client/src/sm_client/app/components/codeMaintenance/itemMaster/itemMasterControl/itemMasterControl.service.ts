@@ -3,9 +3,10 @@
 import {Injectable} from "@angular/core";
 import {AngularDataService} from "../../../../common/dataservice/angularDataService.service";
 import {map} from "rxjs/operators";
-import {CustomerMasterSaveGeneralRequestDTO} from "../../../../common/dataservice/dto/customerMasterSaveGeneralRequestDTO.model";
 import {ItemMasterHoldRequestDTO} from "../../../../common/dataservice/dto/itemMasterHoldRequestDTO.model";
-import {CreateOrUpdateItemMasterHoldRequestDTO} from "../../../../common/dataservice/dto/createOrUpdateItemMasterHoldRequestDTO.model";
+import {
+    CreateOrUpdateItemMasterHoldRequestDTO
+} from "../../../../common/dataservice/dto/createOrUpdateItemMasterHoldRequestDTO.model";
 import {MemoRequestDTO} from "../../../../common/dataservice/dto/memoRequestDTO.model";
 
 @Injectable({
@@ -24,16 +25,19 @@ export class ItemMasterControlService {
             map(response => response.body)
         );
     }
+
     getItemMasterAuditTrail(params: ItemMasterHoldRequestDTO) {
         return this.angularDataService.getItemMasterAuditTrail(params).pipe(
             map(response => response.body)
         );
     }
+
     saveOrUpdateItemMasterHold(params: CreateOrUpdateItemMasterHoldRequestDTO) {
         return this.angularDataService.saveOrUpdateItemMasterHold(params).pipe(
             map(response => response.body)
         );
     }
+
     getMemoText(params: MemoRequestDTO) {
         return this.angularDataService.getMemo(params)
             .pipe(map(response => response.body));

@@ -1,10 +1,16 @@
+<!-- --ignore-html-conversion -->
 <div id="reporting" class="white-bk">
     <div class="row">
         <div class="col-sm-12">
-            <div dx-html-editor="vm.getEditorConfig()"></div>
-            <attachmentbar class="dropup" settings="vm.rskTypeAttachmentSettings" save-parent="vm.saveRskTypeAttachment(attachmentGrp)"></attachmentbar>
-
+            <dx-html-editor #rskTypeCommentsEditor
+                [(value)]="domain.comments"
+                [readOnly]="domain.isScreenReadOnly">
+            </dx-html-editor>
+            <tip-attachment-bar #rskTypeCommentsAttachments
+                [vari]="vari"
+                [(settings)]="rskTypeAttachmentSettings"
+                (saveAttachmentGrp)="saveRskTypeAttachment($event)">
+            </tip-attachment-bar>
         </div>
     </div>
 </div>
-

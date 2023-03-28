@@ -66,7 +66,7 @@ export class IpCommodityToCommonRelationDomain extends EventQueueService<Commodi
     }
 
     shouldClear(userData: any): boolean {
-        return !this.isBuIndependent() && (!userData || !this.businessUnit || this.businessUnit !== userData.businessUnit);
+        return !this.isBuIndependent() && (!userData && !this.businessUnit && this.businessUnit !== userData.businessUnit);
     }
 
     clear () {

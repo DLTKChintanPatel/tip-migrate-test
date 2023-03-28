@@ -64,6 +64,8 @@ export class AdvProductQualityComponent extends AdvProductQualityCommonControlle
     documentReversalApqStatus: string;
     documentReversalComment: string;
     documentReversalAskComments: boolean;
+    reassignmentSupplier: string;
+    reassignmentSiteCode: string;
     infoDrillDown: LazyLoadedChildHelper<TipInfoDrilldownComponent> = new LazyLoadedChildHelper();
     @ViewChild(TipInfoDrilldownComponent) set infoDrillDownInit(element: TipInfoDrilldownComponent) {
         this.infoDrillDown.componentSetter(element);
@@ -773,9 +775,11 @@ export class AdvProductQualityComponent extends AdvProductQualityCommonControlle
     reassignApqPrompt() {
         let apqRecord = this.domain.getApqRecord();
         let apqType = lodash.cloneDeep(this.domain.apqData.apqType);
-        if (!isNullOrEmpty(apqRecord.apqsn)) {
+        if (!isNullOrEmpty(apqRecord?.apqsn)) {
             this.lockApq(apqRecord.apqsn).then(() => {
                 if (this.getRecordLockedInCurrentSession() == apqRecord.apqsn) {
+                    this.reassignmentSupplier = apqRecord.apqSupplier;
+                    this.reassignmentSiteCode = apqRecord.siteCode; 
                     let supplierRestObj = this.getRestrictSupplierParamInfoObj(apqRecord.apqSupplier, apqRecord.siteCode, true, true, true);
                     this.reassignFindFormSettings = {
                         fromModule: "APQ",
@@ -795,33 +799,53 @@ export class AdvProductQualityComponent extends AdvProductQualityCommonControlle
     reassignApq(event: ReassignFindFormReassignEvent) {
         const {newWhoResp, reassignComntText, ccLoginId} = event;
         let apqRecord = this.domain.getApqRecord();
-        if (!isNullOrEmpty(apqRecord.apqWhoResp) && apqRecord.apqWhoResp == newWhoResp) {
+        if (!isNullOrEmpty(apqRecord?.apqWhoResp) && apqRecord?.apqWhoResp == newWhoResp) {
             this.warningMessage = this.vari[0].SAME_WHO_RESP_REASSIGN_WARN;
             this.showMessageBox(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
             this.cancelReassignModal();
-        } else if (!isNullOrEmpty(apqRecord.apqsn)) {
-            let params: ReassignApqRequestDTO = {
-                "apqsn": apqRecord.apqsn,
-                "businessUnit": apqRecord.businessUnit,
-                "newApqWhoResp": newWhoResp,
-                "ccLoginId": ccLoginId ? ccLoginId : "",
-                "reassignCommentText": reassignComntText ? reassignComntText : null,
-                "conditions": this.getListQueryConditions()
+        } else if (!isNullOrEmpty(apqRecord?.apqsn)) {
+            let validationParams = {
+                "businessUnit":               this.userData.businessUnit,
+                "loginId":                    newWhoResp,
+                "supplier":                   apqRecord?.apqSupplier,
+                "siteCode":                   apqRecord?.siteCode,
+                "activateSupplierBySiteCode": this.userData.activateSupplierBySiteCode,
+                "ccLoginId":                  ccLoginId
             };
-            this.advProductQualityService.reassignApqRecord(params).subscribe(data => {
-                if (data.message) {
-                    this.showMessageBox(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
-                } else if (data.apqData) {
-                    let message = this.vari[0].APQ_REASSIGNED_TO + " " + data.apqData.apqRecord.apqWhoResp;
-                    this.showMessageBox(message, this.enums.MESSAGE_DIALOG_BOX.OK);
-                    this.domain.setApqData(data.apqData);
-                    this.domain.setSelectedListRow(data.apqData.apqRecord);
-                    this.domain.currentGridResults[this.domain.currentApqRecordIndex] = data.apqData.apqRecord;
-                    this.domain.setHeaderInfo(data.apqData.apqRecord);
-                    this.domain.dispatchEvent("APQ_RECORD_CHANGED");
+            this.advProductQualityService.validateDocumentReassignmentUser(validationParams).subscribe(data => {
+                if ( data?.message ) {
+                    this.warningMessage = data.message;
+                    this.tipSharedService.messageDialogBoxService.show(this.getVariMessage(this.warningMessage), this.enums.MESSAGE_DIALOG_BOX.OK);
+                    this.cancelReassignModal();
+                } else if (!data?.valid) {
+                    this.warningMessage = this.vari[0].INVALID_REASSIGNMENT;
+                    this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                    this.cancelReassignModal();
+                } else {
+                    let params: ReassignApqRequestDTO = {
+                        "apqsn":               apqRecord?.apqsn,
+                        "businessUnit":        apqRecord?.businessUnit,
+                        "newApqWhoResp":       newWhoResp,
+                        "ccLoginId":           ccLoginId ? ccLoginId : "",
+                        "reassignCommentText": reassignComntText ? reassignComntText : null,
+                        "conditions":          this.getListQueryConditions()
+                    };
+                    this.advProductQualityService.reassignApqRecord(params).subscribe(data => {
+                        if (data?.message) {
+                            this.showMessageBox(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
+                        } else if (data?.apqData) {
+                            let message = this.vari[0].APQ_REASSIGNED_TO + " " + data.apqData.apqRecord?.apqWhoResp;
+                            this.showMessageBox(message, this.enums.MESSAGE_DIALOG_BOX.OK);
+                            this.domain.setApqData(data.apqData);
+                            this.domain.setSelectedListRow(data.apqData.apqRecord);
+                            this.domain.currentGridResults[this.domain.currentApqRecordIndex] = data.apqData.apqRecord;
+                            this.domain.setHeaderInfo(data.apqData.apqRecord);
+                            this.domain.dispatchEvent("APQ_RECORD_CHANGED");
+                        }
+                        this.cancelReassignModal();
+                    });
                 }
-                this.cancelReassignModal();
-            });
+                });
         } else {
             this.cancelReassignModal();
         }

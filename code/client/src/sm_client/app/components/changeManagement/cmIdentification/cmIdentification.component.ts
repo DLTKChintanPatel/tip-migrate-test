@@ -276,7 +276,7 @@ export class CmIdentificationComponent extends ChangemanagementCommonController 
 
     /** Disable and enable field based on CM type */
     enableDisableField(): void {
-        if (this.domain.getCmType()) {
+        if (!objectIsEmpty(this.domain.getCmType())) {
             let uiElementsToEnableDisableFields = this.getUiElementsToCmTypeValidationFields();
             let uiElementsKey = Object.keys(uiElementsToEnableDisableFields);
             uiElementsKey.forEach(elementId => {
@@ -317,7 +317,7 @@ export class CmIdentificationComponent extends ChangemanagementCommonController 
         let supplierFieldId = [ "cmSupplier" ];
         let disableWhenSupRestricted = [ "siteCode", "cmContract", "cmProject", "customerNumber" ];
         const elementStr = "" + element;
-        if ((supplierFieldId.includes(elementStr) && !this.domain.supplierRestrictionObj.hasMultipleSupplier)
+        if ((supplierFieldId.includes(elementStr) && !this.domain?.supplierRestrictionObj?.hasMultipleSupplier)
             || disableWhenSupRestricted.includes(elementStr) ) {
             return true;
         }

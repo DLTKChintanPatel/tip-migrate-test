@@ -132,7 +132,7 @@ export class OperationCodeComponent extends  BaseComponentController implements 
             self.vari = self.angularDataService.returnLanguage();
         });
        
-        this.isFromMfgPlan = this.uiRouter.globals.current.name
+        this.isFromMfgPlan = this.uiRouter.globals.$current.name
             .includes('app.masterdata.mdmanufacturingplan.mdmanufacturingplanoperationcode');
 
         this.approvalStateUrl = "app.masterdata.mdmanufacturingplan.mdmanufacturingplanoperationcode.mdmanufacturingplanoperationcodeapprovals";
@@ -173,8 +173,8 @@ export class OperationCodeComponent extends  BaseComponentController implements 
         };
         return this.operationCodeservice.getSFEPwAdmin(params)
             .subscribe(data => {
-                if (this.isNullOrEmpty(data.message)) {
-                    this.domain.sfeSetup.sfePwAdmin = data.sfePwAdmin;
+                if (isNullOrEmpty(data.message)) {
+                    this.domain.sfeSetup = data.sfePwAdmin;
                     this.domain.alwEditRouteInspStepOnly = lodash.get(this.domain, "sfeSetup.alwEditRouteInspStepOnly", "F") == "T";
                 }
             });

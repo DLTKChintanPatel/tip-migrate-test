@@ -21,6 +21,7 @@ import { UpdateCriteriaRequestDTO } from "src/sm_client/app/common/dataservice/d
 import { SaveAuditRequestDTO } from "src/sm_client/app/common/dataservice/dto/saveAuditRequestDTO.model";
 import { CreateOrUpdateAuditRequestDTO } from "src/sm_client/app/common/dataservice/dto/createOrUpdateAuditRequestDTO.model";
 import { SupplierDefaultContactRequestDTO } from "src/sm_client/app/common/dataservice/dto/supplierDefaultContactRequestDTO.model";
+import { PortalRequestDTO } from "../../../common/dataservice/dto/portalRequestDTO.model";
 
 @Injectable({
     providedIn: "root"
@@ -152,6 +153,10 @@ export class AuditResultService {
         );
     }
 
+    validateDocumentReassignmentUser(request: PortalRequestDTO) {
+        return this.angularDataService.validateDocumentReassignmentUser(request);
+    }
+
     getAuditResultGridColumns(lang, thisScope, auditCriteriaAndDetails): TipGridColumn[] {
         let columns: TipGridColumn[] = [
             {
@@ -233,9 +238,9 @@ export class AuditResultService {
                     let cellvalue = (data.amResult.caRequired == 'T' || data.amResult.caRequired == true) ? true : false;
                     return cellvalue;
                 },
-                "setCellValue": function (rowData, value) {
+               "setCellValue": function (rowData, value, currentRowData) {
                     let newValue = (value == true ? 'T' : 'F');
-                    this.defaultSetCellValue(rowData, newValue);
+                    this.defaultSetCellValue(rowData, newValue, currentRowData);
                     setTimeout(() => {
                         thisScope.checkForCaRequired();
                     }, 0);

@@ -103,7 +103,7 @@
                     </div>
                     <div class="col-sm-6 has-feedback">
                         <input type="date" id="datetime-local" class="form-control" [(ngModel)]="domain.info.dateTaken"
-                        [disabled]="domain.gtSetup.allowModDtTaken == 'F'"  [ngClass]="{'required-field': true}" >
+                        [disabled]="domain.gtSetup?.allowModDtTaken == 'F'"  [ngClass]="{'required-field': true}" >
                     </div>
                 </div>
             </div>
@@ -125,7 +125,7 @@
         <div class="col-md-4">
             <button type="button" class="btn btn-md btn-primary" (click)="checkOutTransactionData()" [disabled]="!allowCheck(outTransactionDataGrid)">
                 <i class="glyphicon glyphicon-ok noMargin"></i>{{vari[0].CHECK_OUT}}</button>
-            <button type="button" class="btn btn-md btn-primary" ng-mousedown="cancelTransaction()" [disabled]="!allowCheck(outTransactionDataGrid)">
+            <button type="button" class="btn btn-md btn-primary" (click)="cancelTransaction()" [disabled]="!allowCheck(outTransactionDataGrid)">
                 <i class="glyphicon glyphicon-remove noMargin"></i>{{vari[0].CANCEL_CHECK_OUT}}</button>
         </div>
     </div>

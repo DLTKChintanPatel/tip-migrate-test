@@ -1,6 +1,6 @@
 import { dateToFrmtDateDetailed, frmtDateToDate } from "./dateUtils";
 import { isNullOrEmpty } from "./objectUtils";
-type RecordLockInfo = { recordLockMessage?: string; lockedBy?: string; lockedByName?: string; dateLocked?: string|Date; }
+export type RecordLockInfo = { recordLockMessage?: string; lockedBy?: string; lockedByName?: string; dateLocked?: string|Date; }
 function getVariMessage(vari, key) {
     return vari[0][key] ? vari[0][key]: key;
 }
