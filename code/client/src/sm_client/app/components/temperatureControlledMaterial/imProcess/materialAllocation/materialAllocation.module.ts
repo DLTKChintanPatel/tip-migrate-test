@@ -11,6 +11,7 @@ import { TipInfoDrilldownModule } from "../../../common/tipInfoDrilldown/tipInfo
 import { TipTwoPaneFormModule } from "../../../common/tipTwoPaneForm/tipTwoPaneForm.module";
 import { GridModule } from "../../../tipBasicComponents/grid/grid.module";
 import { TipAttachmentBarModule } from "../../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.module";
+import { TipDownloadFileModule } from "../../../tipBasicComponents/tip-download-file/tip-download-file.module";
 import { MaterialAllocation } from "./materialAllocation.component";
 import { materialAllocationState } from "./materialAllocation.state";
 
@@ -27,6 +28,7 @@ import { materialAllocationState } from "./materialAllocation.state";
       MaterialExpirationWarningMessagesModule,
       TipAttributeDirectivesModule,
       TipInfoDrilldownModule,
+      TipDownloadFileModule,
       UIRouterModule.forChild({
         states: [
           materialAllocationState

@@ -96,8 +96,8 @@ export class MaterialAllocation extends BaseComponentController implements OnIni
     workOrderFindForm = new LazyLoadedChildHelper<WorkOrderFindFormComponent>();
     inventoryItemNumberFindForm = new LazyLoadedChildHelper<InventoryItemNumberFindFormComponent>();
     materialExpirationWarningMessageComponent = new LazyLoadedChildHelper<MaterialExpirationWarningMessagesComponent>();
-    twoPaneFormComponent = new LazyLoadedChildHelper<TipTwoPaneFormComponent>();
     infoDrillDown: LazyLoadedChildHelper<TipInfoDrilldownComponent> = new LazyLoadedChildHelper();
+    @ViewChild(TipTwoPaneFormComponent) twoPaneFormComponent: TipTwoPaneFormComponent;
 
     @ViewChild(WorkOrderFindFormComponent) set workOrderFindFormInit(element: WorkOrderFindFormComponent) {
         this.workOrderFindForm.componentSetter(element);
@@ -109,9 +109,6 @@ export class MaterialAllocation extends BaseComponentController implements OnIni
 
     @ViewChild(MaterialExpirationWarningMessagesComponent) set materialExpirationWarningMessageComponentInit(e: MaterialExpirationWarningMessagesComponent) {
         this.materialExpirationWarningMessageComponent.componentSetter(e);
-    }
-    @ViewChild(MaterialExpirationWarningMessagesComponent) set tipTwoPaneFormComponentInit(e: TipTwoPaneFormComponent) {
-        this.twoPaneFormComponent.componentSetter(e);
     }
     @ViewChild(TipDownloadFileComponent) tipDownloadFileComponent: TipDownloadFileComponent;
 
@@ -283,8 +280,8 @@ export class MaterialAllocation extends BaseComponentController implements OnIni
                 if (keys.length == 0 && isObjectNullOrEmpty(lastSelectedRow)) {
                     e.component.selectRowsByIndexes([0]);
                     // e.component.option(0); //! why?
-                    this.domain.currentUpperSelectedRecord = e.component.getSelectedRowsData()[0]; //! check it from console
-                    if (this.domain.currentUpperSelectedRecord) {
+                    this.domain.currentUpperSelectedRecord = e.component.getSelectedRowsData()[0] ? e.component.getSelectedRowsData()[0] : {};
+                    if (!isNullOrEmpty(this.domain.currentUpperSelectedRecord)) {
                         this.initWorkingQty();
                     }
                 } else {
@@ -295,8 +292,8 @@ export class MaterialAllocation extends BaseComponentController implements OnIni
 
         gridConfig.onSelectionChanged = (e) => {
             $log.info('onSelectionChanged', e);
-            this.domain.currentUpperSelectedRecord = e.component.getSelectedRowsData()[0];
-            if (this.domain.currentUpperSelectedRecord) {
+            this.domain.currentUpperSelectedRecord = e.component.getSelectedRowsData()[0] ? e.component.getSelectedRowsData()[0] : {};
+            if (!isNullOrEmpty(this.domain.currentUpperSelectedRecord)) {
                 this.initWorkingQty();
             }
             this.domain.currentLowerSelectedRecord = {};
@@ -875,7 +872,7 @@ export class MaterialAllocation extends BaseComponentController implements OnIni
                             "screenName":          "materialAllocation",
                             "rStatus":             "A",
                         };
-                        return this.tipDownloadFileComponent
+                        this.tipDownloadFileComponent
                             .downloadFileFromServer({method: "PUT", name: 'label/printViewAllocationsLabel', fields: params});
                     }
                 }
@@ -960,7 +957,7 @@ export class MaterialAllocation extends BaseComponentController implements OnIni
     }
 
 
-    readFromBarcode(barCodeString) { //! REMOVE? No call in all over the project
+    readFromBarcode(barCodeString) {
         let inventoryItemNumberInput = document.getElementById('invItemNumberMaterialAllocation');
         if (inventoryItemNumberInput === document.activeElement && barCodeString.startsWith("PN:")) {
             let codeEntries = barCodeString.split(';');
@@ -1191,6 +1188,12 @@ export class MaterialAllocation extends BaseComponentController implements OnIni
             this.unassigned = [];
             this.twoPaneDone();
         } else {
+            let scrapStatusBySerial = [];
+            for (let key in this.scrapped) {
+                if (this.scrapped[key]) {
+                    scrapStatusBySerial.push(key);
+                }
+            }
             let params: TipTwoPaneFormParamType = {
                 "title":               this.vari[0].ALLOCATED_SN_FROM_WO,
                 "itemOneTitle":        this.vari[0].PART_NUMBER,
@@ -1203,11 +1206,10 @@ export class MaterialAllocation extends BaseComponentController implements OnIni
                 "rightItems":          this.assigned,
                 "minLeft":             0,
                 "minRight":            this.domain.currentUpperSelectedRecord.orderQty,
-                "scrapStatusBySerial": this.scrapped
+                "scrapStatusBySerial": scrapStatusBySerial
             };
-            this.twoPaneFormComponent.loadComponent().then( component => {
-                component.openTwoPaneForm(params);
-            })
+            this.twoPaneFormComponent.openTwoPaneForm(params);
+            
         }
     }
 

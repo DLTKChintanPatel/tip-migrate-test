@@ -358,7 +358,7 @@
 <tip-work-order-find-form 
     [lang]="vari[0]" 
     *ngIf="workOrderFindForm.componentLoaded"
-    (onOkClicked)="selectWorkOrderFind($event)">
+    (onOkClickedMultiple)="selectWorkOrderFind($event)">
 </tip-work-order-find-form>
 
 <tip-inventory-item-number-find-form 
@@ -369,7 +369,6 @@
 
 <tip-two-pane-form 
     [lang]="vari[0]" 
-    *ngIf="twoPaneFormComponent.componentLoaded"
     (onOkClicked)="twoPaneDone()">
 </tip-two-pane-form>
 
@@ -381,3 +380,5 @@
 </tip-material-expiration-warning-messages>
 
 <tip-info-drill-down [lang]="vari[0]" *ngIf="infoDrillDown.componentLoaded"></tip-info-drill-down>
+
+<tip-download-file [vari]="vari"></tip-download-file>
