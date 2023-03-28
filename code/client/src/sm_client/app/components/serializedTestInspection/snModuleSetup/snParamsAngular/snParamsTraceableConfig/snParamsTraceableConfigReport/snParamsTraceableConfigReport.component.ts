@@ -20,7 +20,7 @@ export class SnParamsTraceableConfigReport extends SnParamsCommonController impl
 	snTraceTemplateGridGenericName: string;
     snTraceTemplateConfig: TipGridConfig<any>;
 	@ViewChild(GridComponent) dataGrid: GridComponent;
-	
+	firstLoad: boolean;
 
     constructor(public domain: SnParamsDomain, public snParamsService: SnParamsService, public tipSharedService: TipSharedService, 
         private snParamsTraceableConfigReportService: SnParamsTraceableConfigReportService) {
@@ -31,7 +31,8 @@ export class SnParamsTraceableConfigReport extends SnParamsCommonController impl
 		super.onInit();
 		this.snTraceTemplateContainer = GRID_CONTAINERS_GENERIC_NAMES.SN_PARAMS_TRACEABLE_REPORT_GRID_CONTAINER;
         this.snTraceTemplateGridGenericName = GRID_CONTAINERS_GENERIC_NAMES.SN_PARAMS_TRACEABLE_REPORT_GRID_GENERIC_NAME;
-       
+        this.firstLoad = true;
+
 		this.subscribeToEventQueueService(this.domain, "RECORD_CHANGED_OR_SAVED_OR_CANCELED", () => {
             this.setGridLayout();
         });
@@ -39,6 +40,7 @@ export class SnParamsTraceableConfigReport extends SnParamsCommonController impl
     
 	ngAfterViewInit(): void {
         this.snTraceTemplateConfig = this.getListGridConfigs();
+        this.setGridLayout();
 	}
 
 	ngOnDestroy(): void {
@@ -74,7 +76,6 @@ export class SnParamsTraceableConfigReport extends SnParamsCommonController impl
         };
         gridConfig.allowColumnReordering = this.domain.setScreenAccess();
         gridConfig.columnChooser = {
-            // "visible":        this.domain.setScreenAccess(),
             "enabled":        this.domain.setScreenAccess(),
             "height":         550,
             "width":          400,
@@ -83,10 +84,14 @@ export class SnParamsTraceableConfigReport extends SnParamsCommonController impl
         };
 
         gridConfig.onOptionChanged = (e) => {
-            if (e.name === "columns" && e.previousValue != null) {
-                setTimeout(() => {
+            if (e.name === "columns") {
+                if (this.firstLoad) {
+                    this.firstLoad = false;
+                    return;
+                }
+                if (e.previousValue != null) {
                     this.saveGridState();
-                }, 500);
+                }
             }
         };
 
