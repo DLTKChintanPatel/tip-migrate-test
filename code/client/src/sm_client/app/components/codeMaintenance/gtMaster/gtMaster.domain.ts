@@ -19,6 +19,7 @@ import { GtType } from "src/sm_client/app/common/dataservice/domain/gtType.model
 import { GtTransRecordDTO } from "src/sm_client/app/common/dataservice/dto/gtTransRecordDTO.model";
 import { GtTstStationResponseDTO } from "src/sm_client/app/common/dataservice/dto/gtTstStationResponseDTO.model";
 import { GtStdUsedResponeDTO } from "src/sm_client/app/common/dataservice/dto/gtStdUsedResponeDTO.model";
+import { GtPreventMaintenance } from "src/sm_client/app/common/dataservice/domain/gtPreventMaintenance.model";
 
 export type GtMasterDomainEventType = "SAVE_DATA" | "CANCEL_DATA" | "DELETE_DATA" | "RECORD_CHANGED" | "GT_MASTER_PRINT_LABELS" | "SET_WARNING_MESS";
 
@@ -148,6 +149,7 @@ export class GtMasterDomain extends EventQueueService<GtMasterDomainEventType, a
     viewTransactionListGridData: GtTransRecordDTO[];
     isGtMasterUpdating: boolean;
     gtCategoryList: GtCategoryResponseDTO[];
+    gtMasterPreventMaintenanceData: GtPreventMaintenance[];
     infoDrillDown = new LazyLoadedChildHelper<TipInfoDrilldownComponent>();
     testStationData: GtTstStationResponseDTO[];
 

@@ -13,6 +13,8 @@ import { GtMasterTestStationModule } from "./gtMasterTestStation/gtMasterTestSta
 import { GtMasterStandardToolNumberRelationModule } from "./gtMasterStandardToolNumberRelation/gtMasterStandardToolNumberRelation.module";
 import { GtMasterCalibrationModule } from "./gtMasterCalibration/gtMasterCalibration.module";
 import { GtMasterToolStatusModule } from "./gtMasterToolStatus/gtMasterToolStatus.module";
+import { GtMasterPreventiveMaintenanceModule } from "./gtMasterPreventiveMaintenance/gtMasterPreventiveMaintenance.module";
+import { GtMasterToolStatusModule } from "./gtMasterToolStatus/gtMasterToolStatus.module";
 
 @NgModule({
     imports: [
@@ -29,6 +31,8 @@ import { GtMasterToolStatusModule } from "./gtMasterToolStatus/gtMasterToolStatu
         GtMasterStandardToolNumberRelationModule,
         GtMasterTestStationModule,
         GtMasterCalibrationModule,
+        GtMasterToolStatusModule,
+        GtMasterPreventiveMaintenanceModule,
         GtMasterToolStatusModule,
     ],
     declarations: [GtMasterComponent],
