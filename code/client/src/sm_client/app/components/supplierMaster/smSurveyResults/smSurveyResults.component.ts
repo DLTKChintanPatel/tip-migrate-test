@@ -60,6 +60,7 @@ export class SmSurveyResultsComponent extends SupplierMasterCommonController imp
 
     ngOnInit(): void {
         super.onInit();
+        this.supplierCategoryDomain = {};
         this.isFromSupplierCategoryUIConfig = false;
         if (this.stateName.includes('suppliercategoryuiconfig')) {
             this.isFromSupplierCategoryUIConfig = true;
@@ -139,9 +140,6 @@ export class SmSurveyResultsComponent extends SupplierMasterCommonController imp
         this.subscribeToEventQueueService(this.domain, "UI_CONFIG_LANGUAGE_CHANGED", () => {
             this.setLanguageFromUiConfiguration();
         });
-
-        let displayAdminPane = false;
-        this.handleAdminUIPaneOpenClose("SMSurveyResultsParentId", displayAdminPane);
     }
 
     ngOnDestroy(): void {
@@ -941,6 +939,6 @@ export class SmSurveyResultsComponent extends SupplierMasterCommonController imp
                 doLogout = false;
                 break;
         }
-        return doLogout;
+        return true;
     }
 }

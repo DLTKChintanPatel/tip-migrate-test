@@ -35,7 +35,7 @@ export class SmCurrentRatingComponent extends SupplierMasterCommonController imp
     sortableOptionsCriticalView: TipUiSortableOptions;
     sortableOptionsRatingSummaryView: TipUiSortableOptions;
     sortableOptionsRatingGoalsView: TipUiSortableOptions;
-    currentRating: object;
+    currentRating: any;
     smRecord: any;
     suppliermasterSelectedRow: any;
     performClickOk: any;
@@ -663,6 +663,7 @@ export class SmCurrentRatingComponent extends SupplierMasterCommonController imp
     }
 
     loadSMCurrentRatingData() {
+        this.currentRating = {};
         this.loadUILayout();
         if (this.suppliermasterSelectedRow) {
             this.loadCurrentRatings();

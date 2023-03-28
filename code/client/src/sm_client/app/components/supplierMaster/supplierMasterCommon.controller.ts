@@ -36,7 +36,7 @@ export class SupplierMasterCommonController extends BaseComponentController {
     customElementData: any;
     focusId: string;
     srCategoryList: SrCategoryList[];
-    adminDrawerView: TipQaUiElement[];
+    adminDrawerView: TipQaUiElement[] = [];
     hasCustomElement: boolean;
     isCustomElementUpdated: boolean;
     lookUpUIElementById: Map<string|number, TipQaUiElement>;

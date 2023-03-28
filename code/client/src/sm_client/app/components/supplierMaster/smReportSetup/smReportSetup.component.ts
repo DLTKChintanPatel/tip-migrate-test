@@ -1021,7 +1021,7 @@ export class SmReportSetupComponent extends SupplierMasterCommonController imple
                 doLogout = false;
                 break;
         }
-        return doLogout;
+        return true;
     }
 
 

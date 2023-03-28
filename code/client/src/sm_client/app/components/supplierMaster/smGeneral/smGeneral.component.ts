@@ -198,7 +198,7 @@ export class SmGeneralComponent extends SupplierMasterCommonController implement
     }
 
     ngOnDestroy(): void {
-        
+        super.onDestroy();
     }
 
     ngAfterViewInit(): void {

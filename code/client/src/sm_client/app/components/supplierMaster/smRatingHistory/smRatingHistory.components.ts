@@ -87,7 +87,6 @@ export class SmRatingHistoryComponent extends SupplierMasterCommonController imp
         super.onInit();
         this.smRatingHistoryGridContainer = 'smRatingHistoryGridContainer';
         this.smRatingHistGenericName = this.enums.SUPPLIER_MASTER_RATINGHIST_GENERIC_NAME;
-        this.smRatingHistoryGridConfig = this.getRatingHistoryGridConfig();
         this.suppliermasterSelectedRow = this.domain.getSmRecord();
         if (!this.domain.accessMap.tsRatingHistory7) {
             // should never get here as this tab should have been hidden
@@ -101,7 +100,6 @@ export class SmRatingHistoryComponent extends SupplierMasterCommonController imp
         }
         this.isSmRatingViewOnly = (this.domain.getSupplierReadOnly() || !this.userCanEdit);
         this.gridCanEdit = !this.isSmRatingViewOnly;
-        this.loadRatingHistoryGrid();
         this.showRatingHistoryDetailView = false;
         this.activate();
         this.initUISortingOptions();
@@ -136,7 +134,10 @@ export class SmRatingHistoryComponent extends SupplierMasterCommonController imp
     }
 
     ngAfterViewInit(): void {
-        
+        this.smRatingHistoryGridHelper = new GridHelper(this.dataService, this.smRatingHistoryGridContainer, this.smRatingHistGenericName, this.smRatingHistoryGrid.getGridInstance());
+        this.smRatingHistoryGridConfig = this.getRatingHistoryGridConfig();
+        this.loadRatingHistoryGrid();
+
     }
 
     activate() {

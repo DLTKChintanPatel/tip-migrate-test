@@ -20,34 +20,39 @@
         </tip-admin-ui-drawer>
         <div class="row">
             <div class="col-md-8">
-                <tip-ui-sortable
-                    connectWith="#SMSurveyResultsParentId .tipitem" 
-                    className="row tipitem margin-betn-divs"
-                    [(list)]="criticalView"
-                    [options]="sortableOptionsCriticalView"
-                    *ngIf="isFromSupplierCategoryUIConfig || (criticalView && criticalView.length > 0)">
-                    <div *ngFor="let element of criticalView"
-                        class="tip-ui-sortable-item"
-                        [ngClass]="{'form-group col-xs-12 col-sm-6 col-md-4 col-lg-3': element.isVisible}" >
-                        <tip-qa-ui [lang]="vari[0]" [element]="element"></tip-qa-ui>
-                    </div>
-                    <div style="clear: both;"></div>
-                </tip-ui-sortable>
+                <div class="tipitem margin-betn-divs">
+                    <tip-ui-sortable
+                        connectWith="#SMSurveyResultsParentId .tipitem" 
+                        className="row tipitem margin-betn-divs"
+                        [(list)]="criticalView"
+                        [options]="sortableOptionsCriticalView"
+                        *ngIf="isFromSupplierCategoryUIConfig || (criticalView && criticalView.length > 0)">
+                        <div *ngFor="let element of criticalView"
+                            class="tip-ui-sortable-item"
+                            [ngClass]="{'form-group col-xs-12 col-sm-6 col-md-4 col-lg-3': element.isVisible}" >
+                            <tip-qa-ui [lang]="vari[0]" [element]="element"></tip-qa-ui>
+                        </div>
+                        <div style="clear: both;"></div>
+                    </tip-ui-sortable>
+                </div>
             </div>
             <div class="col-md-4">
-                <tip-ui-sortable
-                    connectWith="#SMSurveyResultsParentId .tipitem" 
-                    className="row tipitem margin-betn-divs"
-                    [(list)]="auditResultsView"
-                    [options]="sortableAuditResultsView"
-                    *ngIf="isFromSupplierCategoryUIConfig || (auditResultsView && auditResultsView.length > 0)">
-                    <div *ngFor="let element of auditResultsView"
-                        class="tip-ui-sortable-item"
-                        [ngClass]="{'form-group col-xs-12 col-sm-6 col-md-4 col-lg-3': element.isVisible}" >
-                        <tip-qa-ui [lang]="vari[0]" [element]="element"></tip-qa-ui>
-                    </div>
-                    <div style="clear: both;"></div>
-                </tip-ui-sortable>
+                <fieldset class="scheduler-border tipitem">
+                    <legend class="scheduler-border" attr.title="{{vari[0].AUDIT_MODULE_RESULTS}}">{{vari[0].AUDIT_MODULE_RESULTS}}</legend>
+                    <tip-ui-sortable
+                        connectWith="#SMSurveyResultsParentId .tipitem" 
+                        className="row tipitem margin-betn-divs"
+                        [(list)]="auditResultsView"
+                        [options]="sortableAuditResultsView"
+                        *ngIf="isFromSupplierCategoryUIConfig || (auditResultsView && auditResultsView.length > 0)">
+                        <div *ngFor="let element of auditResultsView"
+                            class="tip-ui-sortable-item"
+                            [ngClass]="{'form-group col-xs-12 col-sm-6 col-md-4 col-lg-3': element.isVisible}" >
+                            <tip-qa-ui [lang]="vari[0]" [element]="element"></tip-qa-ui>
+                        </div>
+                        <div style="clear: both;"></div>
+                    </tip-ui-sortable>
+                </fieldset>
             </div>     
         </div>
     </div>
