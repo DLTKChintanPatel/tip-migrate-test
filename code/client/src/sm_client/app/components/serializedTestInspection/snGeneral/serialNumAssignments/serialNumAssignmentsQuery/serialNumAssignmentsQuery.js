@@ -23,7 +23,7 @@ import loginIdFindForm from '../../../../common/loginIdFindForm/loginIdFindForm'
 let serialNumAssignmentsQuery = angular.module('serialNumAssignmentsQuery', [
     'ui.router', 'dx', 'ngSanitize', 'app.common',
     'grid', 'partnumberfindform', 'operationfindform', 'workorderfindform',
-    'locationfindform', 'modelnumberfindform', 'serialassignfindform', 'projectfindform', 'contractfindform', 'customerfindform',
+    'locationfindform', modelNumberFindForm.name, 'serialassignfindform', 'projectfindform', 'contractfindform', 'customerfindform',
     loginIdFindForm.name
 ])
     .config(($stateProvider, $urlRouterProvider)=>{

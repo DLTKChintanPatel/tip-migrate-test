@@ -184,9 +184,9 @@ export class ipInspectResultService {
                     let cellvalue = ( data.configCreated == 'T' || data.configCreated == true ) ? true : false;
                     return cellvalue;
                 },
-                "setCellValue": function ( rowData, value ) {
+                "setCellValue": function ( rowData, value, currentRowData ) {
                     let newValue = ( value == true ? 'T' : 'F' ) ;
-                    this.defaultSetCellValue( rowData, newValue );
+                    this.defaultSetCellValue( rowData, newValue, currentRowData );
                 }
             },
             {
