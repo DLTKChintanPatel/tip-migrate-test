@@ -28,7 +28,6 @@ export class ExportImportLogService {
                 "width":          100,
                 "allowSorting":   false,
                 "allowFiltering": false,
-                // "allowSearching": false
             },
             {
                 "alignment":      'left',
@@ -36,7 +35,6 @@ export class ExportImportLogService {
                 "caption":        lang['LOG_TRACE'],
                 "allowSorting":   false,
                 "allowFiltering": false,
-                // "allowSearching": false
             },
         ];
         return columns;

@@ -1,3 +1,4 @@
+<!-- --ignore-html-conversion -->
 <div class="modal" id="exportImportLogModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
     <div class="modal-dialog modal-lg" role="document" style="margin-top: 50px !important;">
         <div class="modal-content">
@@ -16,8 +17,8 @@
                         <tip-grid-angular 
                             [gridContainer]="gridContainer"
                             [gridConfig]="gridLogConfig"
-                            [results]="exportImportLogList"
-                            [lang]="lang">
+                            [results]="customStore"
+                            [lang]="vari[0]">
                         </tip-grid-angular>
                     </div>
                 </div>

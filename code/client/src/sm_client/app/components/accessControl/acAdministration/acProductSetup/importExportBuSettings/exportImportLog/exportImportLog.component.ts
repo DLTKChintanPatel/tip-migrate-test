@@ -1,30 +1,29 @@
 // LINT_TAG 11B61C83BFF69F5AE265D7F1BA44AFAEA59F9ABF93C646656FFD3DB873231862
 'use strict';
 
-import { AfterViewInit, Component, EventEmitter, Input, OnDestroy, OnInit, Output, ViewChild } from "@angular/core";
+import { Component, Input, OnDestroy, OnInit, ViewChild } from "@angular/core";
 import CustomStore from "devextreme/data/custom_store";
 import { BaseCursorRequestDTO } from "src/sm_client/app/common/dataservice/dto/baseCursorRequestDTO.model";
 import { GRID_CONTAINERS_GENERIC_NAMES, MESSAGE_DIALOG_BOX } from "src/sm_client/app/components/common/enums-angular";
+import { MessageDialogBoxAngularService } from "src/sm_client/app/components/messageDialogBoxAngular/messageDialogBoxAngular.service";
 import { GridComponent } from "src/sm_client/app/components/tipBasicComponents/grid/grid.component";
 import { TipGridConfig } from "src/sm_client/app/components/tipBasicComponents/grid/grid.types";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import { showModal } from "src/sm_client/app/utils/htmlComponentUtils";
 import { firstValueFrom } from "src/sm_client/app/utils/observableUtils";
+import { getVariMessage } from "src/sm_client/app/utils/tipUtils";
 import { ImportExportBuSettingsDomain } from "../importExportBuSettings.domain";
 import { ImportExportBuSettingsService } from "../importExportbuSettings.service";
-import { ImportExportbuSettingsCommonController } from "../importExportBuSettingsCommon.controller";
 import { ExportImportLogService } from "./exportImportLog.service";
 
 const ModalId = "exportImportLogModal";
-
 @Component({
     selector: 'export-import-log',
     templateUrl: './exportImportLog.html',
 })
 
-export class ExportImportLogComponent /* extends ImportExportbuSettingsCommonController */ implements OnInit, OnDestroy, AfterViewInit {
+export class ExportImportLogComponent implements OnInit, OnDestroy {
 	@Input() lang: any;
-    @Output() onContentReady = new EventEmitter<any>();
     queryData: any;
     exportImportLogList: any;
     exportImportLogGridContainer: GRID_CONTAINERS_GENERIC_NAMES;
@@ -33,27 +32,23 @@ export class ExportImportLogComponent /* extends ImportExportbuSettingsCommonCon
     @ViewChild(GridComponent) exportImportLogDataGrid: GridComponent;
     customStore: CustomStore;
     userData: any;
+    vari: any;
+    messageDialogBoxService: MessageDialogBoxAngularService;
 
     constructor(public exportImportLogService: ExportImportLogService, public importExportBuSettingsService: ImportExportBuSettingsService,
         public domain: ImportExportBuSettingsDomain, public tipSharedService: TipSharedService) {
-        // super('exportImportLog', importExportBuSettingsService, domain, tipSharedService);
+        this.messageDialogBoxService = this.tipSharedService.messageDialogBoxAngularService;
     }
     ngOnInit(): void {
-        // super.onInit();
         this.queryData = {};
         this.exportImportLogList = [];
         this.exportImportLogGridContainer = GRID_CONTAINERS_GENERIC_NAMES.EXPORT_IMPORT_LOG_GRID_CONTAINER;
         this.modalActive = false;
-        if(this.onContentReady) {
-            this.onContentReady.emit(this);
-        }
         this.userData = this.tipSharedService.angularDataService.getUser().getUserData();
+        this.vari = this.tipSharedService.angularDataService.returnLanguage();
     }
     ngOnDestroy(): void {
-        // super.onDestroy();
-    }
-    ngAfterViewInit(): void {
-        // this.initialize();
+
     }
 
     initialize(): void {
@@ -82,7 +77,7 @@ export class ExportImportLogComponent /* extends ImportExportbuSettingsCommonCon
                     return firstValueFrom(this.exportImportLogService.getExportImportLogs(params))
                         .then( (data) => {
                             if (data.message) {
-                                // this.tipSharedService.messageDialogBoxAngularService.show(this.getVariMessage(data.message), MESSAGE_DIALOG_BOX.OK);
+                                this.messageDialogBoxService.show(getVariMessage(this.vari, data.message), MESSAGE_DIALOG_BOX.OK);
                                 return Promise.resolve({
                                     "data":       [],
                                     "totalCount": 0
@@ -127,9 +122,9 @@ export class ExportImportLogComponent /* extends ImportExportbuSettingsCommonCon
         let gridConfig: TipGridConfig<any> = GridComponent.getGridDefaultConfig(this.exportImportLogGridContainer);
         gridConfig.columns = this.exportImportLogService.getLogGridColumns(this.lang);
         gridConfig.dataSource = this.customStore;
-        /* gridConfig.remoteOperations = {
+        gridConfig.remoteOperations = {
             "paging": true
-        }; */
+        };
         gridConfig.scrolling = {
             "mode": 'none'
         };
@@ -138,20 +133,20 @@ export class ExportImportLogComponent /* extends ImportExportbuSettingsCommonCon
             "enabled":  true,
             "pageSize": 100
         };
-        gridConfig['pager'] = {
+        gridConfig.pager = {
+            "visible": true,
             "showPageSizeSelector": true,
             "allowedPageSizes":     [ 100, 300, 500, 1000, 3000 ],
             "showInfo":             true
         };
+        let superOnContentReady = gridConfig.onContentReady;
+        gridConfig.onContentReady = (e) => {
+            superOnContentReady(e);
+        };
         return gridConfig;
     }
 
-    showModal() {
-        // $("#" + ModalId).modal('show');
+    showModal(): void {
         showModal('#'+ModalId);
     }
-}
-
-export function openExportImportLogs(directiveScope: any): void {
-    directiveScope.initialize();
 }

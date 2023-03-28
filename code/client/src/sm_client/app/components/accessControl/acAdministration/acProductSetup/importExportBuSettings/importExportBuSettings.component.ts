@@ -11,8 +11,8 @@ import { MESSAGE_DIALOG_BOX } from 'src/sm_client/app/components/common/enums-an
 import { MessageDialogBoxAngularService } from 'src/sm_client/app/components/messageDialogBoxAngular/messageDialogBoxAngular.service';
 import { DownloadAttachmentHttpParams, TipDownloadFileComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-download-file/tip-download-file.component';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { openExportImportLogs } from './exportImportLog/exportImportLog.component';
-import { BuSettingsTipQaUiElement, ExportBuSettingsRequestDTOExt, ImportExportBuSettingsDomain, isModuleEnabledType, ModuleTypeValidationMap, stringToString } from './importExportBuSettings.domain';
+import { ExportImportLogComponent } from './exportImportLog/exportImportLog.component';
+import { BuSettingsTipQaUiElement, ExportBuSettingsRequestDTOExt, ImportExportBuSettingsDomain, isModuleEnabledType, ModuleTypeValidationMap } from './importExportBuSettings.domain';
 import { ImportExportBuSettingsService } from './importExportbuSettings.service';
 import { ImportExportbuSettingsCommonController } from './importExportBuSettingsCommon.controller';
 
@@ -25,14 +25,14 @@ export class ImportExportBuSettingsComponent extends ImportExportbuSettingsCommo
     isScreenReadOnly: boolean;
     moduleTypeValidationMapList: ModuleTypeValidationMap[];
     isModuleEnabled: isModuleEnabledType;
-    exportImportLogScope: any;
-    tipQaVersion: any;
+    @ViewChild(ExportImportLogComponent) exportImportLogComponent: ExportImportLogComponent;
+    tipQaVersion: string;
     currentBuSettings: ExportBuSettingsRequestDTO;
     uiDataSource: ExportBuSettingsRequestDTOExt;
     defaultView: BuSettingsTipQaUiElement[];
     @ViewChild(TipDownloadFileComponent) tipDownloadFindComponent: TipDownloadFileComponent;
     attachedDocuments: any[];
-    documentNames: any[];
+    documentNames: string[];
     inputElement: HTMLElement;
     fileRef: FileList;
 
@@ -55,7 +55,6 @@ export class ImportExportBuSettingsComponent extends ImportExportbuSettingsCommo
         this.isScreenReadOnly = this.userData.menuAccessMap.ACfrmImportExportBuSettings332.accessType == 'E' ? false : true;
         this.moduleTypeValidationMapList = [];
         this.isModuleEnabled = {};
-        this.exportImportLogScope = null;
         this.loadData();
     }
     ngOnDestroy(): void {
@@ -73,7 +72,7 @@ export class ImportExportBuSettingsComponent extends ImportExportbuSettingsCommo
                 let warningMessage = this.getVariMessage(data.message);
                 this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
             } else {
-                this.tipQaVersion = lodash.get(data, "data.buildNumber", null);
+                this.tipQaVersion = lodash.get(data, "buildNumber", null);
             }
         });
         this.loadAllTypes();
@@ -88,7 +87,6 @@ export class ImportExportBuSettingsComponent extends ImportExportbuSettingsCommo
                 let warningMessage = this.getVariMessage(data.message);
                 this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
             } else {
-                // lodash.isEmpty(data)? this.prepareModuleTypeSelector({}) : this.prepareModuleTypeSelector(data)
                 this.prepareModuleTypeSelector((lodash.isEmpty(data)? {} : data));
             }
         });
@@ -116,13 +114,10 @@ export class ImportExportBuSettingsComponent extends ImportExportbuSettingsCommo
         this.defaultUiFields();
         this.defaultView.forEach(element => {
             element.dataSource[element.bindValue] = [];
-            // element.dataSource[element.typeCheckBox] = 'F';
-            // element.dataSource[element.dropdownSelection] = [];
         })
     }
 
     defaultUiFields(): void {
-        // typeCheckBox: id + 'CheckBox'
         this.defaultView = [
             {
                 "id":                "amType",
@@ -586,10 +581,10 @@ export class ImportExportBuSettingsComponent extends ImportExportbuSettingsCommo
             .then(res => {
                 // hitting escape will cancel
                 if (res == MESSAGE_DIALOG_BOX.YES || res == MESSAGE_DIALOG_BOX.NO) {
-                    this.dataService.importBuSettings(this.attachedDocuments[0].file,
+                    this.importExportBuSettingsService.importBuSettings(this.attachedDocuments[0].file,
                         res == MESSAGE_DIALOG_BOX.YES,
                         this.userData.businessUnit)
-                        .then(() => {
+                        .subscribe(() => {
                             this.loadAllTypes();
                         });
                 }
@@ -597,10 +592,6 @@ export class ImportExportBuSettingsComponent extends ImportExportbuSettingsCommo
     }
 
     openLogs() {
-        openExportImportLogs(this.exportImportLogScope);
-    }
-
-    setExportImportLogScope(exportImportLogScope) {
-        this.exportImportLogScope = exportImportLogScope;
+        this.exportImportLogComponent.initialize();
     }
 }
