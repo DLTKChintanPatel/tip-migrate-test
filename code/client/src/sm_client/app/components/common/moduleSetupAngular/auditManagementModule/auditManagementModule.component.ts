@@ -1,10 +1,83 @@
 // LINT_TAG DEDC34F669AA9CC64A2D5493215E7E686F5E532D25674C4A6CDAEED9556F0FB5
 'use strict';
-var parentScope = {};
-var currentScope = {};
 
+import { Component, Input } from "@angular/core";
 import lodash from "lodash";
-class AuditManagementModuleController {
+import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
+import { AmPwadmin } from "src/sm_client/app/common/dataservice/domain/amPwadmin.model";
+import { hideModal, showModal } from "src/sm_client/app/utils/htmlComponentUtils";
+import { AuditManagementModuleService } from "./auditManagementModule.service";
+
+export type amPwadminKeys =
+    'modSpecificMotd' |
+    'editCompletedAudit' |
+    'alwRvrsRvsCls' |
+    'alwRvrsRvsOther' |
+    'alwDelStatWa' |
+    'alwDelStatAll' |
+    'alwCompleteAudit' |
+    'alwAssignedToEditOnly' |
+    'insertCriteria' |
+    'alwProcessRptPrint' |
+    'alwProcessGridExport' |
+    'allowViewSupplierStatus' |
+    'allowEditSupplierStatus' |
+    'allowAuditApprove' |
+    'allowAuditUnapprove' |
+    'alwCreateSchedAudit';
+
+ export interface amPwadminExtended extends Omit<AmPwadmin, amPwadminKeys >{
+    modSpecificMotd?: boolean | string;
+    editCompletedAudit?: boolean | string;
+    alwRvrsRvsCls?: boolean | string;
+    alwRvrsRvsOther?: boolean | string;
+    alwDelStatWa?: boolean | string;
+    alwDelStatAll?: boolean | string;
+    alwCompleteAudit?: boolean | string;
+    alwAssignedToEditOnly?: boolean | string;
+    insertCriteria?: boolean | string;
+    alwProcessRptPrint?: boolean | string;
+    alwProcessGridExport?: boolean | string;
+    allowViewSupplierStatus?: boolean | string;
+    allowEditSupplierStatus?: boolean | string;
+    allowAuditApprove?: boolean | string;
+    allowAuditUnapprove?: boolean | string;
+    alwCreateSchedAudit?: boolean | string;
+ }
+
+@Component({
+    selector: 'audit-management-Module',
+    templateUrl: './auditManagementModule.html'
+})
+
+export class AuditManagementModuleComponent {
+
+    @Input() lang: any;
+    userData: any;
+    vari: any;
+    viewOnlyUser: boolean;
+    name: string;
+    parentScope: any;
+    dataService: AngularDataService;
+    auditManagementModuleService: AuditManagementModuleService;
+    auditManagement: amPwadminExtended;
+
+
+    constructor(angularDataService: AngularDataService,
+        auditManagementModuleService: AuditManagementModuleService) {
+        this.name = 'auditManagementModule';
+        this.dataService = angularDataService;
+        this.userData = this.dataService.getUser().getUserData();
+        this.vari = this.dataService.returnLanguage();
+        this.auditManagementModuleService = auditManagementModuleService;
+        if (this.userData.menuAccessMap.ACfrmAcAccessSetup318.accessType == "E") {
+            this.viewOnlyUser = false;
+        } else {
+            this.viewOnlyUser = true;
+        }
+    }
+
+    /*
     constructor($stateParams, $state, $q, $scope, dataService) {
         this.name = 'auditManagementModule';
         this.dataService = dataService;
@@ -19,6 +92,7 @@ class AuditManagementModuleController {
             this.viewOnlyUser = true;
         }
     }
+    */
 
     processDataFromResponse(data) {
         if (data.amPwadmin) {
@@ -61,7 +135,7 @@ class AuditManagementModuleController {
         auditManagement.allowAuditApprove = auditManagement.allowAuditApprove == true ? 'T' : 'F';
         auditManagement.allowAuditUnapprove = auditManagement.allowAuditUnapprove == true ? 'T' : 'F';
         auditManagement.alwCreateSchedAudit = auditManagement.alwCreateSchedAudit == true ? 'T' : 'F';
-        if (!auditManagement.securityGroup) auditManagement.securityGroup = this.domain.currentSelectedSecurityGroupRecord.securityGroup;
+        if (!auditManagement.securityGroup) auditManagement.securityGroup = this.parentScope.domain.currentSelectedSecurityGroupRecord.securityGroup;
         if (!auditManagement.businessUnit) auditManagement.businessUnit = this.userData.businessUnit;
         return auditManagement;
     }
@@ -69,11 +143,13 @@ class AuditManagementModuleController {
     initializeData() {
         this.auditManagement = {};
         let params = {
-            "securityGroup": parentScope.domain.currentSelectedSecurityGroupRecord.securityGroup,
-            "businessUnit":  this.userData.businessUnit,
-            "moduleType":    parentScope.domain.currentSelectedModule
+            "securityGroup": this.parentScope.domain.currentSelectedSecurityGroupRecord.securityGroup,
+            "businessUnit": this.userData.businessUnit,
+            //"moduleType": this.parentScope.domain.currentSelectedModule
+            "moduleType": "AM"
         };
 
+        /*
         let self = this;
         this.dataService.getModuleSetupData(params).then(result => {
             let data = result.data;
@@ -82,6 +158,17 @@ class AuditManagementModuleController {
                 data = this.processDataFromResponse(data);
                 self.auditManagement = data.amPwadmin;
                 angular.element("#auditManagementModule").modal("show");
+                
+            }
+        });
+        */
+
+        this.auditManagementModuleService.getModuleSetupDataForAM(params).subscribe(data => {
+            if (data) {
+                data.amPwadmin = data.amPwadmin;
+                data = this.processDataFromResponse(data);
+                this.auditManagement = data.amPwadmin;
+                showModal('#auditManagementModule');
             }
         });
     }
@@ -92,18 +179,29 @@ class AuditManagementModuleController {
             "amPwadmin": requestauditManagement
         };
 
+        /*
         this.dataService.saveOrUpdateAuditManagementModule(params).then(result => {
             let data = result.data;
             if (data && data.amPwadmin) {
                 angular.element('#auditManagementModule').modal('hide');
             }
         });
+        */
+
+        this.auditManagementModuleService.saveOrUpdateAuditManagementModule(params)
+            .subscribe(data => {
+                if (data) {
+                    hideModal('#auditManagementModule');
+                }
+            });
+    }
+
+    openAuditManagementModule(param) {
+        this.parentScope = param;
+        this.initializeData();
     }
 }
 
-export function openAuditManagementModule(pageScope) {
-    parentScope = pageScope;
-    currentScope.initializeData();
-}
 
-export default AuditManagementModuleController;
+
+

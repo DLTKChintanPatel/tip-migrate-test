@@ -42,6 +42,8 @@ import { TipDownloadFileComponent } from '../../../tipBasicComponents/tip-downlo
 import { AccessControlModuleComponent } from '../../../common/moduleSetupAngular/accessControlModule/accessControlModule.component';
 import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
 import { AdvProductQualityModuleComponent } from '../../../common/moduleSetupAngular/advProductQualityModule/advProductQualityModule.components';
+import { AuditManagementModuleComponent } from '../../../common/moduleSetupAngular/auditManagementModule/auditManagementModule.component';
+import { ChangeManagementModuleComponent } from '../../../common/moduleSetupAngular/changeManagementModule/changeManagementModule.component';
 
 export interface ExtendedAcMenuItemDTO extends AcMenuItemDTO {
     level?: number;
@@ -87,6 +89,19 @@ export class MenuItemAccessDetails extends MenuItemAccessCommonController implem
     @ViewChild(AdvProductQualityModuleComponent) set advProductQualityModuleInit(element: AdvProductQualityModuleComponent) {
         this.advProductQualityModule.componentSetter(element);
     }
+
+    auditManagementModule = new LazyLoadedChildHelper<AuditManagementModuleComponent>();
+    @ViewChild(AuditManagementModuleComponent) set auditManagementModuleComponentInit(element: AuditManagementModuleComponent) {
+        this.auditManagementModule.componentSetter(element);
+    }
+
+    changeManagementModule = new LazyLoadedChildHelper<ChangeManagementModuleComponent>();
+    @ViewChild(ChangeManagementModuleComponent) set changeManagementModuleComponentInit(element: ChangeManagementModuleComponent) {
+        this.changeManagementModule.componentSetter(element);
+    }
+
+
+
 
 
     //@ViewChild(AccessControlModuleComponent) accessControlModule: AccessControlModuleComponent;
@@ -589,6 +604,20 @@ export class MenuItemAccessDetails extends MenuItemAccessCommonController implem
         });
     }
 
+    loadAuditManagementModule(){
+        this.auditManagementModule.loadComponent().then(element => {
+            element.openAuditManagementModule(this);
+        });
+    }
+
+    loadchangeManagementModule(){
+        this.changeManagementModule.loadComponent().then(element => {
+            element.openChangeManagementModule(this);
+        });
+    }
+
+
+
     // TODO: Integrate when module setups are migrated
     openModuleSetup() {
           switch (this.domain.currentSelectedModule) {
@@ -607,9 +636,9 @@ export class MenuItemAccessDetails extends MenuItemAccessCommonController implem
         //     case "CH":
         //         openComplaintHandlingModule(this);
         //         break;
-        //     case "AM":
-        //         openAuditManagementModule(this);
-        //         break;
+            case "AM":
+                this.loadAuditManagementModule();
+                break;
         //     case "DM":
         //         openDocumentManagementModule(this);
         //         break;
@@ -649,9 +678,9 @@ export class MenuItemAccessDetails extends MenuItemAccessCommonController implem
         //     case "FME":
         //         openFailureModeEffectsModule(this);
         //         break;
-        //     case "CM":
-        //         openChangeManagementModule(this);
-        //         break;
+            case "CM":
+                this.loadchangeManagementModule();
+                break;
              default:
                  break;
         }
