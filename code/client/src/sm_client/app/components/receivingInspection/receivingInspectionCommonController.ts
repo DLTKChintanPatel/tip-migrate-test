@@ -114,10 +114,8 @@ import { TipAttachmentBarComponent } from '../tipBasicComponents/tip-attachment-
         }
         this.domain.readOnlyRiRecord = this.isReadOnlyInspectionRecord();
 
-        if (this.objectIsEmpty(this.domain.riSetup)) {
-            if (this.loadRiSetupData) {
+        if (this.objectIsEmpty(this.domain.riSetup) || this.loadRiSetupData) {
                this.riSetupData();
-           }
         } else {
             this.canCreateSiSetup = this.domain.riSetup.activateSrcInsp == 'T';
         }
