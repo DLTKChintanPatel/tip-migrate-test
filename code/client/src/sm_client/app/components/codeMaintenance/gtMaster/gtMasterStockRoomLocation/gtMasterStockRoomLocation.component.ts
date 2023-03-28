@@ -22,6 +22,7 @@ import { GtAssetToStockRoomSaveUpdateDeleteRequestDTO } from 'src/sm_client/app/
 import { TipGridConfig } from '../../../tipBasicComponents/grid/grid.types';
 import { GtLocationResponseDTO } from 'src/sm_client/app/common/dataservice/dto/gtLocationResponseDTO.model';
 import { dateToFrmtDateDetailed, frmtDateToDate } from 'src/sm_client/app/utils/dateUtils';
+import { GtTypeDomain } from '../../gtType/gtType.domain';
 
 @Component({
     selector: 'gt-master-stock-room-location',
@@ -65,8 +66,9 @@ export class GtMasterStockRoomLocationComponent extends GtMasterCommonController
         public gtMasterService: GtMasterService, 
         public domain: GtMasterDomain,
         public notificationService: NotificationService,
-        public tipSharedService: TipSharedService) {
-        super("gtMasterStockRoomLocation", gtMasterService, domain, tipSharedService, notificationService);
+        public tipSharedService: TipSharedService,
+        public gtTypeDomain: GtTypeDomain) {
+        super("gtMasterStockRoomLocation", gtMasterService, domain, tipSharedService, notificationService, gtTypeDomain);
     }
 
     ngOnInit(): void {

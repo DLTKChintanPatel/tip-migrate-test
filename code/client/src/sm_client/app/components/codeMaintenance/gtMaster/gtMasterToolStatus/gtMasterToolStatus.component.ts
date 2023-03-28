@@ -80,7 +80,7 @@ export class GtMasterToolStatusComponent extends GtMasterCommonController implem
         public notificationService: NotificationService,
         public tipSharedService: TipSharedService,
         public gtTypeDomain: GtTypeDomain) {
-        super("gtMasterToolStatus", gtMasterService, domain, tipSharedService, notificationService);
+        super("gtMasterToolStatus", gtMasterService, domain, tipSharedService, notificationService, gtTypeDomain);
     }
 
     ngOnInit(): void {
@@ -93,11 +93,8 @@ export class GtMasterToolStatusComponent extends GtMasterCommonController implem
 
         if (this.tipSharedService.stateInfoService.getCurrentState().includes('gttypeuiconfig')) {
             this.isFromGtMasterUIConfig = true;
-            // this.gttypedomain = gttypedomain;
-            // this.gtType = gttypedomain.gtType;
             
-            this.gttypedomain = {};
-            this.gtType = this.gttypedomain.gtType;
+            this.gtType = this.gtTypeDomain.gtType;
             this.setLanguageFromUiConfiguration();
         }
 
@@ -132,7 +129,7 @@ export class GtMasterToolStatusComponent extends GtMasterCommonController implem
             this.vari = this.tipSharedService.dataService.returnLanguage();
         });
 
-        this.subscribeToEventQueueService(this.domain, 'UI_CONFIG_LANGUAGE_CHANGED', () => {
+        this.subscribeToEventQueueService(this.gtTypeDomain, 'UI_CONFIG_LANGUAGE_CHANGED', () => {
             this.setLanguageFromUiConfiguration();
         });
     }
@@ -264,7 +261,7 @@ export class GtMasterToolStatusComponent extends GtMasterCommonController implem
             }
         };
 
-        if (this.userData.isWebAdmin == false || !this.isFromGtMasterUIConfig || !this.gttypedomain || this.gttypedomain.screenIsViewOnly) {
+        if (this.userData.isWebAdmin == false || !this.isFromGtMasterUIConfig || !this.gtTypeDomain || this.gtTypeDomain.screenIsViewOnly) {
             this.sortableOptionsGTDrawer = {
                 "disabled": true,
             };
@@ -443,7 +440,7 @@ export class GtMasterToolStatusComponent extends GtMasterCommonController implem
         this.defaultUiFields();
         let loadCustomElementPromise = this.loadCustomElements();
         Promise.all([ loadCustomElementPromise ]).then(() => {
-            let gtType = this.tipSharedService.stateInfoService.getCurrentState().includes('gttypeuiconfig') ? this.gttypedomain.gtType : this.gtType;
+            let gtType = this.tipSharedService.stateInfoService.getCurrentState().includes('gttypeuiconfig') ? this.gtTypeDomain.gtType : this.gtType;
             let params: LoadLayoutRequestDTO = {
                 "loginId":      this.userData.loginId,
                 "screenName":   this.currentScreenName,
@@ -514,7 +511,7 @@ export class GtMasterToolStatusComponent extends GtMasterCommonController implem
 
                 if (this.isFromGtMasterUIConfig) {
                     this.uiConfigSetup(); //Only for GtType maintenance
-                    if (!this.isWebAdminAndFromUiConfig() || !this.gttypedomain || this.gttypedomain.screenIsViewOnly) {
+                    if (!this.isWebAdminAndFromUiConfig() || !this.gtTypeDomain || this.gtTypeDomain.screenIsViewOnly) {
                         uiLayoutUtils.disableValidationIcons(this.criticalView);
                         uiLayoutUtils.disableValidationIcons(this.calibrationDueView);
                         uiLayoutUtils.disableValidationIcons(this.commentView);
@@ -598,7 +595,7 @@ export class GtMasterToolStatusComponent extends GtMasterCommonController implem
 
     enableDisableFields() {
         let gtPwadmin = this.userData.gtData.gtPwadmin || {};
-        let gtType =  this.isFromGtMasterUIConfig ? this.gttypedomain.gtType : this.gtType;
+        let gtType =  this.isFromGtMasterUIConfig ? this.gtTypeDomain.gtType : this.gtType;
         this.setElementState("gtStatusCode", "F", gtType.statusValidate, "F");
         this.setElementState("dueDate", gtPwadmin.allowEditDueDate == 'T' ? 'F' : 'T', "O", "F");
         //according to Jim and req on issue 37808 recalcCaldue should always be read only
@@ -614,10 +611,10 @@ export class GtMasterToolStatusComponent extends GtMasterCommonController implem
 
     /**When user click on validation icons for GtType setup, it doesn't update the actual value in GtType object. So we have to manualy update the GtType in domain object */
     updateGtType() {
-        if (this.gttypedomain && this.gttypedomain.screenIsViewOnly == false) {
+        if (this.gtTypeDomain && this.gtTypeDomain.screenIsViewOnly == false) {
             this.updateCustomElementValidations();
-            this.gttypedomain.gtType.statusValidate = this.lookUpUIElementById.get('gtStatusCode').validationType;
-            this.gttypedomain.setRecordEdited();
+            this.gtTypeDomain.gtType.statusValidate = this.lookUpUIElementById.get('gtStatusCode').validationType;
+            this.gtTypeDomain.setRecordEdited();
         }
     }
 
@@ -921,7 +918,7 @@ export class GtMasterToolStatusComponent extends GtMasterCommonController implem
                 "isValidationIconVisible": false
             },
         ];
-        if (this.isFromGtMasterUIConfig && this.gttypedomain) {
+        if (this.isFromGtMasterUIConfig && this.gtTypeDomain) {
             [ ...this.criticalView,
                 ...this.calibrationDueView,
                 ...this.commentView,
@@ -929,7 +926,7 @@ export class GtMasterToolStatusComponent extends GtMasterCommonController implem
             ]
                 .forEach(element => {
                     if (element) {
-                        element.localizationService = "gttypedomain.localizationService";
+                        element.localizationService = this.gtTypeDomain.localizationService;
                         element.labelEditEnabled = this.userData.isWebAdmin;
                     }
                 });
@@ -971,7 +968,7 @@ export class GtMasterToolStatusComponent extends GtMasterCommonController implem
     /** Save UI layout configuration into the database */
     saveConfiguration() {
         this.updateRecordsToElementsRelation();
-        let gtType = this.gttypedomain.gtType.gtype;
+        let gtType = this.gtTypeDomain.gtType.gtype;
         let criticalView = uiLayoutUtils.getViewWithoutDataSources(this.criticalView);
         let calibrationDueView = uiLayoutUtils.getViewWithoutDataSources(this.calibrationDueView);
         let commentView = uiLayoutUtils.getViewWithoutDataSources(this.commentView);
@@ -1021,7 +1018,7 @@ export class GtMasterToolStatusComponent extends GtMasterCommonController implem
                 case "stateChange":
                     if (transitionInfo) {
                         if ((this.domain.recordEdited && this.domain.gtMaster.toolNum) ||
-                            (this.gttypedomain && !this.gttypedomain.saveDataDisable)) {
+                            (this.gtTypeDomain && !this.gtTypeDomain.saveDataDisable)) {
                             this.goingToStateWithoutSaving = transitionInfo.goingToState;
                             doLogout = false;
                             this.messageDialogBoxService.show(this.getVariMessage("SAVE_DATA_WARNING"), MESSAGE_DIALOG_BOX.OK);

@@ -44,7 +44,7 @@ export class GtMasterComponent extends GtMasterCommonController implements OnIni
         public notificationService: NotificationService,
         public tipSharedService: TipSharedService,
         public gtTypeDomain: GtTypeDomain) {
-        super('gtMaster', gtMasterService, domain, tipSharedService, notificationService);
+        super('gtMaster', gtMasterService, domain, tipSharedService, notificationService, gtTypeDomain);
     }
 
     ngOnInit(): void {

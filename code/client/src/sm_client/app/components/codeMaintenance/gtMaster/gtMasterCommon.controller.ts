@@ -30,6 +30,7 @@ import { CustomElementDataDTO } from 'src/sm_client/app/common/dataservice/dto/c
 import { ElementSpecificDataDTO } from 'src/sm_client/app/common/dataservice/dto/elementSpecificDataDTO.model';
 import { GtType } from 'src/sm_client/app/common/dataservice/domain/gtType.model';
 import { GtMasterRequestDTO } from 'src/sm_client/app/common/dataservice/dto/gtMasterRequestDTO.model';
+import { GtTypeDomain } from '../gtType/gtType.domain';
 
 export class GtMasterCommonController extends BaseComponentController  {
     gtType: GtType;
@@ -46,7 +47,6 @@ export class GtMasterCommonController extends BaseComponentController  {
     zoomElement: TipQaUiElement;
     zoomMemoForm: TipZoomMemoFormComponent;
     isFromGtMasterUIConfig: boolean;
-    gttypedomain: any;
     hasCustomElement: boolean;
     isCustomElementUpdated: boolean;
     GTDrawerView: TipQaUiElement[] = [];
@@ -56,7 +56,8 @@ export class GtMasterCommonController extends BaseComponentController  {
         public gtMasterService: GtMasterService,
         public domain: GtMasterDomain,
         public tipSharedService: TipSharedService,
-        public notificationService: NotificationService) {
+        public notificationService: NotificationService,
+        public gtTypeDomain: GtTypeDomain) {
         super(name, tipSharedService.dataService, tipSharedService.uiRouter, domain, tipSharedService);
         
         this.messageDialogBoxService = this.tipSharedService.messageDialogBoxAngularService;
@@ -618,7 +619,7 @@ export class GtMasterCommonController extends BaseComponentController  {
 
     /**Load custom element in screen */
     loadCustomElements() {
-        let gtType = this.isFromGtMasterUIConfig ? this.gttypedomain.gtType : this.domain.gtType;
+        let gtType = this.isFromGtMasterUIConfig ? this.gtTypeDomain.gtType : this.domain.gtType;
         let params: CustomElementGetRequestDTO = {
             "moduleFk":     gtType.gtTypePk,
             "moduleRev":    gtType.typeRev,
@@ -790,8 +791,8 @@ export class GtMasterCommonController extends BaseComponentController  {
         if (this.hasCustomElement && this.isCustomElementUpdated) {
             let params: EnableCustomDataCaptureRequestDTO = {
                 "enableDataCapture": true,
-                "moduleFk":          this.gttypedomain.gtType.gtTypePk,
-                "moduleRev":         this.gttypedomain.gtType.typeRev,
+                "moduleFk":          this.gtTypeDomain.gtType.gtTypePk,
+                "moduleRev":         this.gtTypeDomain.gtType.typeRev,
                 "moduleName":        "GT",
                 "loginId":           this.userData.loginId,
                 "elementSpecData":   elementSpecData,

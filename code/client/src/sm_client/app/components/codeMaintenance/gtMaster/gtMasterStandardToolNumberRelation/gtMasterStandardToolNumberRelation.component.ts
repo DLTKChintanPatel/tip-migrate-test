@@ -21,6 +21,7 @@ import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedC
 import { ValueChangedEvent } from 'devextreme/ui/filter_builder';
 import { ColumnEditCellTemplateData } from 'devextreme/ui/data_grid';
 import { GtStdUsedResponeDTO } from './../../../../common/dataservice/dto/gtStdUsedResponeDTO.model';
+import { GtTypeDomain } from '../../gtType/gtType.domain';
 
 export interface GtStdUsedResponeDTOExtendedType extends GtStdUsedResponeDTO {
     totalNumUses?: any;
@@ -64,8 +65,9 @@ export class GtMasterStandardToolNumberRelationComponent extends GtMasterCommonC
     constructor(private gtMasterStandardToolNumberRelationService: GtMasterStandardToolNumberRelationService, public gtMasterService: GtMasterService, 
         public domain: GtMasterDomain, 
         public notificationService: NotificationService,
-        public tipSharedService: TipSharedService) {
-        super("gtMasterStandardToolNumberRelation", gtMasterService, domain, tipSharedService, notificationService);
+        public tipSharedService: TipSharedService,
+        public gtTypeDomain: GtTypeDomain) {
+        super("gtMasterStandardToolNumberRelation", gtMasterService, domain, tipSharedService, notificationService, gtTypeDomain);
     }
 
     ngOnInit(): void {

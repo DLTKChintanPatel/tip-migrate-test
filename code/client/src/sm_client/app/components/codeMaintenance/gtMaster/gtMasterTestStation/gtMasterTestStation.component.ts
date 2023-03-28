@@ -28,6 +28,7 @@ import { ValueChangedEvent } from 'devextreme/ui/filter_builder';
 import { ColumnEditCellTemplateData } from 'devextreme/ui/data_grid';
 import { GtTstStationResponseDTO } from 'src/sm_client/app/common/dataservice/dto/gtTstStationResponseDTO.model';
 import { FindFormAssetNumberRequestDTO } from 'src/sm_client/app/common/dataservice/dto/findFormAssetNumberRequestDTO.model';
+import { GtTypeDomain } from '../../gtType/gtType.domain';
 
 export interface GtTstStationResponseDTOExtendedType extends GtTstStationResponseDTO {
     dateModified?: string;
@@ -77,8 +78,9 @@ export class GtMasterTestStationComponent extends GtMasterCommonController imple
     constructor(private gtMasterTestStationService: GtMasterTestStationService, public gtMasterService: GtMasterService, 
         public domain: GtMasterDomain, 
         public notificationService: NotificationService,
-        public tipSharedService: TipSharedService) {
-        super("gtMasterTestStation", gtMasterService, domain, tipSharedService, notificationService);
+        public tipSharedService: TipSharedService,
+        public gtTypeDomain: GtTypeDomain) {
+        super("gtMasterTestStation", gtMasterService, domain, tipSharedService, notificationService, gtTypeDomain);
     }
 
     ngOnInit(): void {

@@ -4,7 +4,7 @@
         <div class="row">
             <div class="col-md-12 text-right">
                 <button class="btn btn-sm btn-primary" type="button" name="button" 
-                    [hidden]="!userData.isWebAdmin || !isFromGtMasterUIConfig || !gttypedomain || gttypedomain.screenIsViewOnly" 
+                    [hidden]="!userData.isWebAdmin || !isFromGtMasterUIConfig || !gtTypeDomain || gtTypeDomain.screenIsViewOnly" 
                     [disabled]="domain.userHasViewAccessGtType" (click)="addDataSegment()">{{vari[0].ADD_DATA_SEGMENT}}</button>
             </div>
         </div>
@@ -70,7 +70,7 @@
                 <div style="clear: both;"></div>
             </tip-ui-sortable>
         </div>
-        <tip-validation-type-info [vari]="vari" *ngIf="isFromGtMasterUIConfig && userData.isWebAdmin && gttypedomain && !gttypedomain.screenIsViewOnly"></tip-validation-type-info>
+        <tip-validation-type-info [vari]="vari" *ngIf="isFromGtMasterUIConfig && userData.isWebAdmin && gtTypeDomain && !gtTypeDomain.screenIsViewOnly"></tip-validation-type-info>
     </div>
 </div>
 <div class="modal" id="warningMessGTMasterIdentification" tabindex="-1" role="dialog" data-backdrop="static">

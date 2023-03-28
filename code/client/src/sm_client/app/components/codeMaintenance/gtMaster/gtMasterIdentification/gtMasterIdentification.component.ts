@@ -48,7 +48,6 @@ export class GtMasterIdentificationComponent extends GtMasterCommonController im
     creationInitiated: boolean;
     currentScreenName: string;
     tabViewOnly: boolean;
-    gttypedomain: any;
     receiving: boolean;
     criticalView: TipQaUiElement[];
     poDetailView: TipQaUiElement[];
@@ -133,7 +132,7 @@ export class GtMasterIdentificationComponent extends GtMasterCommonController im
         public notificationService: NotificationService,
         public tipSharedService: TipSharedService,
         public gtTypeDomain: GtTypeDomain) {
-        super("gtMasterIdentification", gtMasterService, domain, tipSharedService, notificationService);
+        super("gtMasterIdentification", gtMasterService, domain, tipSharedService, notificationService, gtTypeDomain);
     }
 
     ngOnInit(): void {
@@ -2159,7 +2158,7 @@ export class GtMasterIdentificationComponent extends GtMasterCommonController im
             ]
                 .forEach(element => {
                     if (element) {
-                        element.localizationService = "gttypedomain.localizationService";
+                        element.localizationService = this.gtTypeDomain.localizationService;
                         element.labelEditEnabled = this.userData.isWebAdmin;
                     }
                 });

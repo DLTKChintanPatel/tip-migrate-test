@@ -31,6 +31,7 @@ import PivotGridDataSource from 'devextreme/ui/pivot_grid/data_source';
 import { TipPivotGridHelper } from '../../../tipBasicComponents/tip-pivot-grid/tip-pivot-grid-helper';
 import { TipGridConfig } from '../../../tipBasicComponents/grid/grid.types';
 import { AcGtAccess } from 'src/sm_client/app/common/dataservice/domain/acGtAccess.model';
+import { GtTypeDomain } from '../../gtType/gtType.domain';
 
 @Component({
     selector: 'gt-master-grid-view',
@@ -96,8 +97,9 @@ export class GtMasterGridViewComponent extends GtMasterCommonController implemen
     constructor(private gtMasterGridViewService: GtMasterGridViewService, public gtMasterService: GtMasterService, 
         public domain: GtMasterDomain, 
         public notificationService: NotificationService,
-        public tipSharedService: TipSharedService) {
-        super("gtMasterGridView", gtMasterService, domain, tipSharedService, notificationService);
+        public tipSharedService: TipSharedService,
+        public gtTypeDomain: GtTypeDomain) {
+        super("gtMasterGridView", gtMasterService, domain, tipSharedService, notificationService, gtTypeDomain);
     }
 
     ngOnInit(): void {

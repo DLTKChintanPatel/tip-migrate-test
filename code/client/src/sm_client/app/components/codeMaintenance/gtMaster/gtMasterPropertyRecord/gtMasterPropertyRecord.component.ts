@@ -74,7 +74,7 @@ export class GtMasterPropertyRecordComponent extends GtMasterCommonController im
         public notificationService: NotificationService,
         public tipSharedService: TipSharedService,
         public gtTypeDomain: GtTypeDomain) {
-        super("gtMasterPropertyRecord", gtMasterService, domain, tipSharedService, notificationService);
+        super("gtMasterPropertyRecord", gtMasterService, domain, tipSharedService, notificationService, gtTypeDomain);
     }
 
     ngOnInit(): void {
@@ -86,8 +86,7 @@ export class GtMasterPropertyRecordComponent extends GtMasterCommonController im
 
         if (this.tipSharedService.stateInfoService.getCurrentState().includes('gttypeuiconfig')) {
             this.isFromGtMasterUIConfig = true;
-            this.gttypedomain = {}; //TODO:
-            this.gtType = this.gttypedomain.gtType;
+            this.gtType = this.gtTypeDomain.gtType;
             this.setLanguageFromUiConfiguration();
         } else {
             this.isFromGtMasterUIConfig = false;
@@ -123,7 +122,7 @@ export class GtMasterPropertyRecordComponent extends GtMasterCommonController im
             this.vari = this.tipSharedService.dataService.returnLanguage();
         });
 
-        this.subscribeToEventQueueService(this.domain, 'UI_CONFIG_LANGUAGE_CHANGED', () => {
+        this.subscribeToEventQueueService(this.gtTypeDomain, 'UI_CONFIG_LANGUAGE_CHANGED', () => {
             this.setLanguageFromUiConfiguration();
         });
     }
@@ -229,7 +228,7 @@ export class GtMasterPropertyRecordComponent extends GtMasterCommonController im
             }
         };
 
-        if (!this.userData.isWebAdmin  || !this.isFromGtMasterUIConfig || !this.gttypedomain || this.gttypedomain.screenIsViewOnly) {
+        if (!this.userData.isWebAdmin  || !this.isFromGtMasterUIConfig || !this.gtTypeDomain || this.gtTypeDomain.screenIsViewOnly) {
             this.sortableOptionsGTDrawer = {
                 "disabled": true,
             };
@@ -358,7 +357,7 @@ export class GtMasterPropertyRecordComponent extends GtMasterCommonController im
         this.defaultUiFields();
         let loadCustomElementPromise = this.loadCustomElements();
         Promise.all([ loadCustomElementPromise ]).then(() => {
-            let gtType = this.tipSharedService.stateInfoService.getCurrentState().includes('gttypeuiconfig') ? this.gttypedomain.gtType : this.gtType;
+            let gtType = this.tipSharedService.stateInfoService.getCurrentState().includes('gttypeuiconfig') ? this.gtTypeDomain.gtType : this.gtType;
             let params: LoadLayoutRequestDTO = {
                 "loginId":      this.userData.loginId,
                 "screenName":   this.currentScreenName,
@@ -422,7 +421,7 @@ export class GtMasterPropertyRecordComponent extends GtMasterCommonController im
                 this.enableDisableFields();
                 if (this.isFromGtMasterUIConfig) {
                     this.uiConfigSetup(); //Only for GtType maintenance
-                    if (!this.isWebAdminAndFromUiConfig() || !this.gttypedomain || this.gttypedomain.screenIsViewOnly) {
+                    if (!this.isWebAdminAndFromUiConfig() || !this.gtTypeDomain || this.gtTypeDomain.screenIsViewOnly) {
                         uiLayoutUtils.disableValidationIcons(this.criticalView);
                         uiLayoutUtils.disableValidationIcons(this.inventoryView);
                         uiLayoutUtils.disableValidationIcons(this.contractView);
@@ -503,7 +502,7 @@ export class GtMasterPropertyRecordComponent extends GtMasterCommonController im
         let gtPwadmin =  this.userData.gtData.gtPwadmin || {};
         let isContractFieldsReadonly = gtPwadmin.editContractFields == 'T' ? 'F' : 'T';
         let isInventoryFieldsReadonly = gtPwadmin.editInventoryFields == 'T' ? 'F' : 'T';
-        let gtType =  this.isFromGtMasterUIConfig ? this.gttypedomain.gtType : this.gtType;
+        let gtType =  this.isFromGtMasterUIConfig ? this.gtTypeDomain.gtType : this.gtType;
         this.setElementState("fedSupplyClass", "F", gtType.fedSupplyClassValidate, "F");
         this.setElementState("fedSupplyCode", "F", gtType.fedSupplyCodeValidate, "F");
         this.setElementState("owningDepartment", isContractFieldsReadonly, "O", "F");
@@ -528,12 +527,12 @@ export class GtMasterPropertyRecordComponent extends GtMasterCommonController im
 
     /**When user click on validation icons for GtType setup, it doesn't update the actual value in GtType object. So we have to manualy update the GtType in domain object */
     updateGtType() {
-        if (this.gttypedomain && this.gttypedomain.screenIsViewOnly == false) {
+        if (this.gtTypeDomain && this.gtTypeDomain.screenIsViewOnly == false) {
             this.updateCustomElementValidations();
-            this.gttypedomain.gtType.toolClassValidate = this.lookUpUIElementById.get('toolClass').validationType;
-            this.gttypedomain.gtType.fedSupplyCodeValidate = this.lookUpUIElementById.get('fedSupplyCode').validationType;
-            this.gttypedomain.gtType.fedSupplyClassValidate = this.lookUpUIElementById.get('fedSupplyClass').validationType;
-            this.gttypedomain.setRecordEdited();
+            this.gtTypeDomain.gtType.toolClassValidate = this.lookUpUIElementById.get('toolClass').validationType;
+            this.gtTypeDomain.gtType.fedSupplyCodeValidate = this.lookUpUIElementById.get('fedSupplyCode').validationType;
+            this.gtTypeDomain.gtType.fedSupplyClassValidate = this.lookUpUIElementById.get('fedSupplyClass').validationType;
+            this.gtTypeDomain.setRecordEdited();
         }
     }
 
@@ -976,14 +975,14 @@ export class GtMasterPropertyRecordComponent extends GtMasterCommonController im
                 "helpdoc_key":             "ACCOUNT_DURING_LAST_INV"
             }
         ];
-        if (this.isFromGtMasterUIConfig && this.gttypedomain) {
+        if (this.isFromGtMasterUIConfig && this.gtTypeDomain) {
             [ ...this.criticalView,
                 ...this.contractView,
                 ...this.inventoryView,
             ]
                 .forEach(element => {
                     if (element) {
-                        element.localizationService = "gttypedomain.localizationService";
+                        element.localizationService = this.gtTypeDomain.localizationService;
                         element.labelEditEnabled = this.userData.isWebAdmin;
                     }
                 });
@@ -1028,7 +1027,7 @@ export class GtMasterPropertyRecordComponent extends GtMasterCommonController im
     /** Save UI layout configuration into the database */
     saveConfiguration() {
         this.updateRecordsToElementsRelation();
-        let gtType = this.gttypedomain.gtType.gtype;
+        let gtType = this.gtTypeDomain.gtType.gtype;
         let criticalView = uiLayoutUtils.getViewWithoutDataSources(this.criticalView);
         let contractView = uiLayoutUtils.getViewWithoutDataSources(this.contractView);
         let inventoryView = uiLayoutUtils.getViewWithoutDataSources(this.inventoryView);
@@ -1081,7 +1080,7 @@ export class GtMasterPropertyRecordComponent extends GtMasterCommonController im
                                 (transitionInfo.goingToState != "app.gtmaster.gtmasterpropertyrecord") &&
                                 (transitionInfo.goingToState != "app.gtmaster.gtmastercalibration") &&
                                 (transitionInfo.goingToState != "app.gtmaster.gtmasteridentification")) ||
-                                (this.gttypedomain && !this.gttypedomain.saveDataDisable)) {
+                                (this.gtTypeDomain && !this.gtTypeDomain.saveDataDisable)) {
                             this.goingToStateWithoutSaving = transitionInfo.goingToState;
                             doLogout = false;
                             this.messageDialogBoxService.show(this.getVariMessage("SAVE_DATA_WARNING"), this.enums.MESSAGE_DIALOG_BOX.OK);

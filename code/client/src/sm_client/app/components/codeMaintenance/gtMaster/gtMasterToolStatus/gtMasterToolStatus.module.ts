@@ -34,4 +34,5 @@ import { TipQaUiModule } from "../../../tipBasicComponents/tip-qa-ui/tip-qa-ui.m
     declarations: [GtMasterToolStatusComponent]
 })
 
-export class GtMasterToolStatusModule {};
+class GtMasterToolStatusModule {};
+export { GtMasterToolStatusModule };

@@ -73,7 +73,7 @@ export class GtMasterCalibrationComponent extends GtMasterCommonController imple
         public notificationService: NotificationService,
         public tipSharedService: TipSharedService,
         public gtTypeDomain: GtTypeDomain) {
-        super("gtMasterCalibration", gtMasterService, domain, tipSharedService, notificationService);
+        super("gtMasterCalibration", gtMasterService, domain, tipSharedService, notificationService, gtTypeDomain);
     }
 
     ngOnInit(): void {
@@ -118,7 +118,7 @@ export class GtMasterCalibrationComponent extends GtMasterCommonController imple
             this.loadGtMasterIdentificationData();
         });
 
-        this.subscribeToEventQueueService(this.domain, 'UI_CONFIG_LANGUAGE_CHANGED', () => {
+        this.subscribeToEventQueueService(this.gtTypeDomain, 'UI_CONFIG_LANGUAGE_CHANGED', () => {
             this.setLanguageFromUiConfiguration();
         });
     }
@@ -870,7 +870,7 @@ export class GtMasterCalibrationComponent extends GtMasterCommonController imple
             ]
                 .forEach(element => {
                     if (element) {
-                        element.localizationService = "gttypedomain.localizationService";
+                        element.localizationService = this.gtTypeDomain.localizationService;
                         element.labelEditEnabled = this.userData.isWebAdmin;
                     }
                 });
