@@ -25,7 +25,7 @@ export class SmStatusUpdateService {
                 "dataField":    'supplierStatus',
                 "caption":      lang['SM_SUPPLIER_STATUS'],
                 "cellTemplate": function (container, options) {
-                    container[0].innerText = options.data.supplierStatus ? options.data.supplierStatus : "";
+                    // TODO: ADD Implementation.....container[0].innerText = options.data.supplierStatus ? options.data.supplierStatus : "";
                 }
             },
             {

@@ -89,7 +89,7 @@
                     {{vari[0].CHANGING_CR_CATEGORY_WARNING}}
                 </div>
             </div>
-            <div class="row" ngIf*="activateBySiteCode">
+            <div class="row" *ngIf="activateBySiteCode">
                 <div class="col-md-6">
                     <!-- {{vari[0].SITE_CODE}}: <span style="width: 400px; display: inline-block;">{{previewQicData.siteCode}}</span>  -->
                     <label class="wrap-lablel" attr.title="{{vari[0].SITE_CODE}}">{{vari[0].SITE_CODE}}</label>
@@ -136,5 +136,5 @@
 </div>
 
 <!-- <tipzoommemoform lang='vari[0]' pagescope='vm'></tipzoommemoform>
-<tipsupplierfindform lang="vari[0]" pagescope="vm" ngIf*="findFormLoaded.supplier"></tipsupplierfindform>
-<tipinfodrilldownform lang='vari[0]' pagescope='vm' ngIf*="findFormLoaded.infoDrillDown"></tipinfodrilldownform> -->
+<tipinfodrilldownform lang='vari[0]' pagescope='vm' *ngIf="findFormLoaded.infoDrillDown"></tipinfodrilldownform> -->
+<tip-supplier-find-form [lang]="vari[0]" *ngIf="supplierFindForm.componentLoaded" (onOkClicked)="supplierFindFormGridClickOK($event)"></tip-supplier-find-form>

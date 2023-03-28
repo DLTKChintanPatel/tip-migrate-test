@@ -1,4 +1,4 @@
-import { AfterViewInit, Component, OnDestroy, OnInit } from "@angular/core";
+import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
 import lodash from "lodash";
 import $log from 'hlog';
 import { NotificationService } from "src/sm_client/app/common/notification/notification.svc";
@@ -22,6 +22,9 @@ import { AttachmentCopyRequestDTO } from "src/sm_client/app/common/dataservice/d
 import { frmtDateToDate } from "src/sm_client/app/utils/dateUtils";
 import { CleanUpEvents, StateTransitionInfo } from "../../baseComponent.controller";
 import { GridHelper } from "../../tipBasicComponents/grid/gridHelper.util";
+import { TipAdminUiDrawerComponent } from "../../tipBasicComponents/tip-admin-ui-drawer/tip-admin-ui-drawer.component";
+import { SupplierFindFormComponent, SupplierFindFormEvent } from "../../common/findFormAngular/supplierFindForm/supplierFindForm.component";
+import { LazyLoadedChildHelper } from "src/sm_client/app/sharedTools/LazyLoadedChildHelper";
 
 @Component({
     templateUrl: './smGeneral.html',
@@ -62,15 +65,136 @@ export class SmGeneralComponent extends SupplierMasterCommonController implement
     standardTextModalValue: string;
     goingToStateWithoutSaving: any;
     smQAGridHelper: GridHelper;
+    stateName: string;
+    userCanEdit: boolean;
+    @ViewChild(TipAdminUiDrawerComponent) adminUiDrawer: TipAdminUiDrawerComponent;
+    supplierFindForm = new LazyLoadedChildHelper<SupplierFindFormComponent>();
+    @ViewChild(SupplierFindFormComponent) set supplierFindFormInit(element: SupplierFindFormComponent) {
+        this.supplierFindForm.componentSetter(element);
+    }
    
     constructor(public domain: SupplierMasterDomainNew, public tipSharedService: TipSharedService,
         public notificationService: NotificationService,
         public supplierMasterService: SupplierMasterService, public smGeneralService: SmGeneralService) {
 		super('smGeneral', domain, tipSharedService, notificationService, supplierMasterService);
+        this.stateName = this.uiRouter.globals.current.name;
     }
 
     ngOnInit(): void {
-        
+        super.onInit();
+        this.supplierCategoryDomain = {};
+        this.name = 'smGeneral';
+        this.isFromSupplierCategoryUIConfig = false;
+        if (this.stateName.includes('suppliercategoryuiconfig')) {
+            this.isFromSupplierCategoryUIConfig = true;
+            this.domain.clear();
+            this.smRecord = null;
+            this.domain.setSupplierReadOnly(true);
+            this.setScreenViewOnly();
+            this.initAttachmentBars();
+            this.domain.setSrSetup(this.supplierCategoryDomain.srCategorySpecificData.supplierCategory);
+            this.setLanguageFromUiConfiguration();
+        }
+        $log.info("tsGeneralInfo7: " + this.domain.accessMap.tsGeneralInfo7);
+        if (!this.domain.accessMap.tsGeneralInfo7) {
+            // should never get here as this tab should have been hidden
+            this.userCanEdit = false;
+            this.warningMessage = this.vari[0].NOT_AUTHORIZED;
+            this.uiRouter.stateService.go('error', { "data": this.warningMessage });
+        } else if (this.domain.accessMap.tsGeneralInfo7 == "E" && this.domain.accessMap.qic == "E") {
+            this.userCanEdit = true;
+        } else {
+            this.userCanEdit = false;
+        }
+
+        if (this.domain.supplierSelected && !this.domain.isCreating) {
+            this.isSmGeneralViewOnly = (this.domain.getSupplierReadOnly() || !this.userCanEdit || this.isFromSupplierCategoryUIConfig);
+            this.loadGVendor();
+        }
+        this.smLineItem = {};
+        this.activate();
+        this.populateCodes();
+        this.initUISortingOptions();
+        if (this.domain.isCreating) {
+            this.clickAdd();
+        } else {
+            this.loadSMGeneralData();
+            this.subtierTypeTransform();
+        }
+
+        this.previewQicIndex = 0;
+        this.previewQicData = {};
+        this.previewQicList = [];
+
+        let self = this;
+        this.subscribeToEventQueueService(this.domain, "SUPPLIER_CHANGED", () => {
+            //self variable is a workaround to access scope variable in events
+            self.loadGVendor();
+            self.loadSMGeneralData();
+            if ( self.domain.currentSupplier.businessUnit != self.userData.businessUnit || self.domain.currentSupplier.rstatus != 'A') {
+                self.domain.setSupplierReadOnly(true);
+                self.setScreenViewOnly();
+            } else {
+                self.domain.setSupplierReadOnly(false);
+                self.isSmGeneralViewOnly = !self.userCanEdit;
+                if ( self.isSmGeneralViewOnly ) {
+                    self.setScreenViewOnly();
+                }
+                if ( self.domain.rwChange ) {
+                    self.uiRouter.stateService.go(self.stateName, {}, { "reload": self.stateName });
+                }
+            }
+        });
+
+        this.subscribeToEventQueueService(this.domain, "SITE_CODE_CHANGED", () => {
+            //self variable is a workaround to access scope variable in events
+            self.loadGVendor();
+            self.loadSMGeneralData();
+            if ( self.domain.currentSupplier.businessUnit != self.userData.businessUnit || self.domain.currentSupplier.rstatus != 'A') {
+                self.domain.setSupplierReadOnly(true);
+                self.setScreenViewOnly();
+            } else {
+                self.domain.setSupplierReadOnly(false);
+                self.isSmGeneralViewOnly = !self.userCanEdit;
+                if ( self.isSmGeneralViewOnly ) {
+                    self.setScreenViewOnly();
+                }
+                if ( self.domain.rwChange ) {
+                    self.uiRouter.stateService.go(self.stateName, {}, { "reload": self.stateName });
+                }
+            }
+        });
+
+        this.subscribeToEventQueueService(this.domain, "SR_CATEGORY_UI_CONFIG_LOADED", (categoryInfo) => {
+            if (categoryInfo) {
+                this.getSrSetupAndSaveConfiguration(categoryInfo);
+            } else {
+                this.domain.setSrSetup(this.supplierCategoryDomain.srCategorySpecificData.supplierCategory);
+                this.loadUILayout();
+            }
+        });
+
+        this.subscribeToEventQueueService(this.domain, "CANCEL_SR_CATEGORY_UI_CONFIG_CHANGES", () => {
+            this.domain.clear();
+            this.domain.setSrSetup(this.supplierCategoryDomain.srCategorySpecificData.supplierCategory);
+            this.loadUILayout();
+        });
+
+        this.subscribeToEventQueueService(this.domain, "SR_RECORD_SAVE", () => {
+            self.saveDataForGeneral();
+        });
+
+        this.subscribeToEventQueueService(this.domain, "SR_RECORD_CANCEL", () => {
+            self.cancelClick();
+        });
+
+        this.subscribeToEventQueueService(this.domain, "SR_RECORD_CREATE", () => {
+            self.clickAdd();
+        });
+
+        this.subscribeToEventQueueService(this.domain, "UI_CONFIG_LANGUAGE_CHANGED", () => {
+            self.setLanguageFromUiConfiguration();
+        });
     }
 
     ngOnDestroy(): void {
@@ -78,7 +202,9 @@ export class SmGeneralComponent extends SupplierMasterCommonController implement
     }
 
     ngAfterViewInit(): void {
-        
+        if (this.userData.isWebAdmin) {
+            this.adminUiDrawer.handleAdminUIPaneOpenClose("SMGeneralParentId", false);
+        }
     }
 
     setLanguageFromUiConfiguration() {
@@ -678,6 +804,7 @@ export class SmGeneralComponent extends SupplierMasterCommonController implement
                             }
                             if (this.domain.isCreating) {
                                 this.domain.supplierList.push(this.smRecord);
+                                this.smListGridData.push(this.smRecord);
                                 this.domain.currentGridResults.push(this.smRecord);
                                 this.domain.currentRecordIndex = this.domain.currentGridResults.length - 1;
                             }
@@ -1246,7 +1373,7 @@ export class SmGeneralComponent extends SupplierMasterCommonController implement
         }
     }
 
-    subtierTypeTransform(subtierType: string): void {
+    subtierTypeTransform(subtierType?: string): void {
         if (subtierType == 'P') {
             this.smLineItem.subtierType = 'Primary';
             this.smRecord.subtierType = 'P';
@@ -1407,9 +1534,9 @@ export class SmGeneralComponent extends SupplierMasterCommonController implement
         this.smRecord.isSmUpdating = "F";
         this.smRecord.isSmCreating = "T";
         this.smRecord.isCommentsRevised = "F";
-        }
+    }
 
-        cancelClick() {
+    cancelClick(): void {
         this.loadUILayout();
         if (this.orignalSmRecord) {
             this.assignDataTosmRecord(this.orignalSmRecord);
@@ -1432,22 +1559,17 @@ export class SmGeneralComponent extends SupplierMasterCommonController implement
         // openZoomMemoForm(this);
     }
 
-    openSupplierFindFormForParentSupplier() {
-        // this.findFormLoaded.supplier = true;
-        // let params = {
-        //     "useReqBuOnly": true
-        // };
-        // setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
-        //     angular.element('#supplierQuery').modal('show');
-        //     openSupplierFindForm(this, params);
-        // }, 0);
+    openSupplierFindFormForParentSupplier(): void {
+        this.supplierFindForm.loadComponent().then(element => {
+            element.showFindForm();
+        });
     }
 
-    supplierFindFormGridClickOK(supplierRowData) {
-        // if (supplierRowData) {
-        //     this.smRecord.parentSupplierID = supplierRowData.supplierNumber;
-        //     this.dataModified();
-        // }
+    supplierFindFormGridClickOK(supplierRowData: SupplierFindFormEvent): void {
+        if (supplierRowData[0] && supplierRowData[0].siteCode) {
+            this.smRecord.parentSupplierID = supplierRowData[0].supplierNumber;
+            this.dataModified();
+        }
     }
 
     supplierDrillDownOpen() {

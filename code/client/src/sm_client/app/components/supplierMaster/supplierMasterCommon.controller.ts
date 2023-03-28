@@ -42,6 +42,7 @@ export class SupplierMasterCommonController extends BaseComponentController {
     lookUpUIElementById: Map<string|number, TipQaUiElement>;
     isFromSupplierCategoryUIConfig: boolean;
     angularDataService: AngularDataService;
+    smListGridData: any[];
 
     constructor(public name: string, public domain: SupplierMasterDomainNew, public tipSharedService: TipSharedService,
         public notificationService: NotificationService, public supplierMasterService: SupplierMasterService) {
@@ -52,6 +53,7 @@ export class SupplierMasterCommonController extends BaseComponentController {
         this.tipSharedService = tipSharedService;
         this.buildAccessMap();
         this.angularDataService = tipSharedService.angularDataService;
+        this.smListGridData = [];
         this.domain.userHasEditAccess = lodash.get(this, 'userData.menuAccessMap.CMfrmCmProcess1130.accessType') == 'E';
     }
 
@@ -304,7 +306,7 @@ export class SupplierMasterCommonController extends BaseComponentController {
     }
 
         /**Call this function for each custom element */
-        prepareElementToDisplay(customElement: CustomElementDTO, isReadOnly) {
+    prepareElementToDisplay(customElement: CustomElementDTO, isReadOnly) {
         const elementToView: TipQaUiElement = customElement as unknown as TipQaUiElement;
         elementToView.id = elementToView.elementId;
         elementToView.isRequired = customElement.isRequired === "T" ? true : false;
@@ -338,7 +340,7 @@ export class SupplierMasterCommonController extends BaseComponentController {
             }
         }
         elementToView.dataSource = this.customElementData;
-        // TODO !: elementToView.ngChangeEvent = this.tipUiDataModified.bind(this);
+        elementToView.ngChangeEvent = this.dataModified.bind(this);
         // TODO !: elementToView.zoomMemoEvent = this.openZoomMemoForm.bind(this);
         elementToView.bindValue = customElement.elementId;
         elementToView.bindValue2 = elementToView.elementId + 'ev2';

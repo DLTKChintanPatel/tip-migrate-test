@@ -1,7 +1,7 @@
 <!-- --ignore-html-conversion -->
 <div role="tabpanel" class="tab-pane active" id="tab_identification">
     <div id="SMAddressParentId" class="white-bk">
-        <div class="row" ngIf*="!activateBySiteCode && !isFromSupplierCategoryUIConfig">
+        <div class="row" *ngIf="!activateBySiteCode && !isFromSupplierCategoryUIConfig">
             <span style="display:inline-block">
                 <button class="btn btn-default" [disabled]="addressEdited || !hasPrevious()" (click)="first()"><i class="glyphicon glyphicon-step-backward noMargin"></i></button>
                 <button class="btn btn-default" [disabled]="addressEdited || !hasPrevious()" (click)="prev()"><i class="glyphicon glyphicon-chevron-left noMargin"></i></button>
@@ -11,7 +11,7 @@
                 <button class="btn btn-default" [disabled]="isSmAddressViewOnly || addressEdited || smRecord.useForReports == 'T'" (click)="clickDeleteAddress()"><span class="glyphicon glyphicon-minus"></span></button>
             </span>
         </div>
-        <div class="row" ngIf*="activateBySiteCode && !isFromSupplierCategoryUIConfig">
+        <div class="row" *ngIf="activateBySiteCode && !isFromSupplierCategoryUIConfig">
             <span style="display:inline-block" class="pull-left">
                 <!-- <button class="btn btn-default" [disabled]="isSmAddressViewOnly || addressEdited" (click)="createAddress()"><span class="glyphicon glyphicon-plus"></span></button> -->
                 <!-- <button class="btn btn-primary btn-md" type="button" name="button" (click)="createAddress()" [hidden]="isSmAddressViewOnly">{{vari[0].NEW}}</button> -->
@@ -63,6 +63,6 @@
     </div>
 </div>
 
-<!-- <tiploginidfindform lang="vari[0]" pagescope="vm" ngIf*="findFormLoaded.loginId"></tiploginidfindform>
+<!-- <tiploginidfindform lang="vari[0]" pagescope="vm" *ngIf="findFormLoaded.loginId"></tiploginidfindform>
 
-<tipinfodrilldownform lang='vari[0]' pagescope='vm' ngIf*="findFormLoaded.infoDrillDown"></tipinfodrilldownform> -->
+<tipinfodrilldownform lang='vari[0]' pagescope='vm' *ngIf="findFormLoaded.infoDrillDown"></tipinfodrilldownform> -->

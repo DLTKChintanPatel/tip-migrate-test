@@ -1,4 +1,4 @@
-import { AfterViewInit, Component, OnDestroy, OnInit } from "@angular/core";
+import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
 import lodash from "lodash";
 import { SrPwadmin } from "src/sm_client/app/common/dataservice/domain/srPwadmin.model";
 import { NotificationService } from "src/sm_client/app/common/notification/notification.svc";
@@ -18,6 +18,7 @@ import { LoadLayoutRequestDTO } from "src/sm_client/app/common/dataservice/dto/l
 import { SiteDetailsRequestDTO } from "src/sm_client/app/common/dataservice/dto/siteDetailsRequestDTO.model";
 import { BaseSupplierRequestDTO } from "src/sm_client/app/common/dataservice/dto/baseSupplierRequestDTO.model";
 import { NcBaseDTO } from "src/sm_client/app/common/dataservice/dto/ncBaseDTO.model";
+import { TipAdminUiDrawerComponent } from "../../tipBasicComponents/tip-admin-ui-drawer/tip-admin-ui-drawer.component";
 
 
 @Component({
@@ -43,6 +44,8 @@ export class SmAddressComponent extends SupplierMasterCommonController implement
     goingToStateWithoutSaving: string;
     isSmAddressViewOnly: boolean;
     userCanEdit: any;
+    stateName: string;
+    @ViewChild(TipAdminUiDrawerComponent) adminUiDrawer: TipAdminUiDrawerComponent;
 
 
     constructor(public domain: SupplierMasterDomainNew, public tipSharedService: TipSharedService,
@@ -52,13 +55,144 @@ export class SmAddressComponent extends SupplierMasterCommonController implement
     }
 
     ngAfterViewInit(): void {
-
+        if (this.isFromSupplierCategoryUIConfig && this.userData.isWebAdmin) {
+            this.adminUiDrawer.handleAdminUIPaneOpenClose("SMGeneralParentId", false);
+        }
     }
+
     ngOnDestroy(): void {
         super.onDestroy();
     }
+
     ngOnInit(): void {
         super.onInit()
+        this.supplierCategoryDomain = {};
+        this.stateName = this.uiRouter.globals.current.name;
+        this.isFromSupplierCategoryUIConfig = false;
+        if (this.stateName.includes('suppliercategoryuiconfig')) {
+            this.isFromSupplierCategoryUIConfig = true;
+            this.domain.clear();
+            this.smRecord = {};
+            //TODO:! this.supplierCategoryDomain = suppliercategorydomain;
+            this.domain.setSupplierReadOnly(true);
+            this.setScreenViewOnly();
+            this.domain.setSrSetup(this.supplierCategoryDomain.srCategorySpecificData.supplierCategory);
+            this.setLanguageFromUiConfiguration();
+        }
+        if (!this.domain.accessMap.tsAddress7) {
+            // should never get here as this tab should have been hidden
+            this.userCanEdit = false;
+            this.warningMessage = this.vari[0].NOT_AUTHORIZED;
+            this.uiRouter.stateService.go('error', { "data": this.warningMessage });
+        } else if (this.domain.accessMap.tsAddress7 == "E" && this.domain.accessMap.qic == "E") {
+            this.userCanEdit = true;
+        } else {
+            this.userCanEdit = false;
+        }
+        this.isSmAddressViewOnly = (this.domain.getSupplierReadOnly() || !this.userCanEdit || this.isFromSupplierCategoryUIConfig );  //(this.domain.getSupplierReadOnly() || !this.userCanEdit)
+        this.activate();
+        this.loadUILayout().then(()=> {
+            if (!this.isFromSupplierCategoryUIConfig) {
+                this.loadSMAddressData();
+                if (this.activateBySiteCode) {
+                    this.getSiteDetails();
+                } else {
+                    this.getSiteDetailsList();
+                }
+            }
+        });
+        this.addressList = [];
+        this.initUISortingOptions();
+
+        let self = this;
+        this.subscribeToEventQueueService(this.domain, "SITE_CODE_CHANGED", () => {
+            //self variable is a workaround to access scope variable in events
+            if (self.domain.currentSupplierNumber && self.domain.currentSiteCode && self.domain.currentSiteCode != self.userData.businessUnitObj.defaultSiteCode) {
+                self.getSiteDetails();
+            } else if (self.userData.businessUnitObj.activateSupplierBySiteCode != 'T') {
+                self.getSiteDetailsList();
+            }
+            //self.getSiteDetailsList();
+
+            if ( self.domain.currentSupplier.businessUnit != self.userData.businessUnit || self.domain.currentSupplier.rstatus != 'A') {
+                self.domain.setSupplierReadOnly(true);
+                self.setScreenViewOnly();
+            } else {
+                self.domain.setSupplierReadOnly(false);
+                self.isSmAddressViewOnly = !self.userCanEdit;
+                if ( self.isSmAddressViewOnly ) {
+                    self.setScreenViewOnly();
+                }
+                if ( self.domain.rwChange ) {
+                    self.uiRouter.stateService.go(self.stateName, {}, { "reload": self.stateName });
+                }
+            }
+            self.gotoAddress();
+        });
+        this.subscribeToEventQueueService(this.domain, "SUPPLIER_CHANGED", () => {
+            //self variable is a workaround to access scope variable in events
+            if (self.domain.currentSupplierNumber && self.domain.currentSiteCode && self.domain.currentSiteCode != self.userData.businessUnitObj.defaultSiteCode) {
+                self.getSiteDetails();
+            } else if (self.userData.businessUnitObj.activateSupplierBySiteCode != 'T') {
+                self.getSiteDetailsList();
+            }
+            //self.getSiteDetailsList();
+            if (self.domain.currentSiteCode == null || self.domain.currentSiteCode == "" || self.domain.currentSiteCode == self.userData.businessUnitObj.defaultSiteCode) {
+                self.addressList = [];
+                self.smRecord = {};
+                let s = lodash.cloneDeep(self.smRecord);
+                self.addressList.push(s);
+                self.addressIdx = 0;
+                self.smRecord.isSmUpdating = "T";
+                self.smRecord.isSmCreating = "F";
+                self.assignViewDataSources(self.criticalView, self.adminDrawerView);
+            }
+            if ( self.domain.currentSupplier.businessUnit != self.userData.businessUnit || self.domain.currentSupplier.rstatus != 'A') {
+                self.domain.setSupplierReadOnly(true);
+                self.setScreenViewOnly();
+            } else {
+                self.domain.setSupplierReadOnly(false);
+                self.isSmAddressViewOnly = !self.userCanEdit;
+                if ( self.isSmAddressViewOnly ) {
+                    self.setScreenViewOnly();
+                }
+                if ( self.domain.rwChange ) {
+                    self.uiRouter.stateService.go(self.stateName, {}, { "reload": self.stateName });
+                }
+            }
+            self.gotoAddress();
+        });
+        this.subscribeToEventQueueService(this.domain, "SR_RECORD_SAVE", () => {
+            self.saveData();
+        });
+        this.subscribeToEventQueueService(this.domain, "SR_RECORD_CANCEL", () => {
+            if (self.addressList && self.addressList.length && self.addressIdx > -1) {
+                self.gotoAddress();
+            } else {
+                // self.createAddress();
+                self.cancelAddress();
+            }
+        });
+
+        this.subscribeToEventQueueService(this.domain, "SR_CATEGORY_UI_CONFIG_LOADED", (categoryInfo) => {
+            if (categoryInfo) {
+                this.getSrSetupAndSaveConfiguration(categoryInfo);
+            } else {
+                this.domain.setSrSetup(this.supplierCategoryDomain.srCategorySpecificData.supplierCategory);
+                this.loadUILayout();
+            }
+        });
+        this.subscribeToEventQueueService(this.domain, "CANCEL_SR_CATEGORY_UI_CONFIG_CHANGES", () => {
+            this.domain.clear();
+            this.domain.setSrSetup(this.supplierCategoryDomain.srCategorySpecificData.supplierCategory);
+            this.loadUILayout();
+        });
+
+        this.subscribeToEventQueueService(this.domain, "UI_CONFIG_LANGUAGE_CHANGED", () => {
+            this.setLanguageFromUiConfiguration();
+        });
+
+        let displayAdminPane = false;
     }
 
     setLanguageFromUiConfiguration() {
@@ -768,7 +902,7 @@ export class SmAddressComponent extends SupplierMasterCommonController implement
         this.addressEdited = false;
     }
 
-    validateSiteCode() {
+    validateSiteCode(): boolean {
         $log.info("validateSiteCode");
         let site = this.addressList.find( (item) => {
             return item.siteCode == this.smRecord.siteCode;
@@ -783,7 +917,7 @@ export class SmAddressComponent extends SupplierMasterCommonController implement
     }
 
     /**Validate required fields */
-    validateRequiredField() {
+    validateRequiredField(): boolean {
         let isValid = true;
         if ( !this.smRecord.siteCode) {
             isValid = false;
@@ -1037,26 +1171,12 @@ export class SmAddressComponent extends SupplierMasterCommonController implement
         }
     }
 
-    // toggleReport(){
-    //     $log.info("toggle xD");
-    //     if((this.smRecord.isOnlySiteCode || !this.smRecord.listHasAddress) && (this.smRecord.useForReports == "F")){
-    //         this.smRecord.useForReports = 'T';
-    //     }
-    // }
-
     gotoAddress() {
         this.smRecord = lodash.cloneDeep(this.addressList[this.addressIdx]);
         this.smRecord.isSmUpdating = "T";
         this.smRecord.isSmCreating = "F";
         this.domain.dataEdited = false;
         this.addressEdited = false;
-        // if (this.smRecord.useForReports == 'T') {
-        //     this.lookUpUIElementById.get("useForReports.isReadOnly = true;
-        // } else {
-        //     this.lookUpUIElementById.get("useForReports.isReadOnly = false;
-        // }
-        // this.lookUpUIElementById.get("siteCode.isReadOnly = false;
-        //this.assignViewDataSources(this.criticalView, this.adminDrawerView);
 
         if ((!this.activateBySiteCode) && (this.smRecord.siteCode == this.userData.businessUnitObj.defaultSiteCode)) {
             this.setScreenViewOnly();
@@ -1360,7 +1480,7 @@ export class SmAddressComponent extends SupplierMasterCommonController implement
                         break;
                     }
                 }
-                super.cleanup();
+                super.cleanup(eventType, transitionInfo);
                 $log.info("goingtostate=", transitionInfo.goingToState);
                 doLogout = false;
                 break;
@@ -1373,6 +1493,6 @@ export class SmAddressComponent extends SupplierMasterCommonController implement
                 doLogout = false;
                 break;
         }
-        return doLogout;
+        return true;
     }
 }

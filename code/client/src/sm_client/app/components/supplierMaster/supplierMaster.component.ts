@@ -109,7 +109,7 @@ export class SupplierMasterComponent extends SupplierMasterCommonController impl
         this.domain.isCreating = true;
         await this.setSrSetupAndPreserveOrigSrSetupRecord();
         this.actuallyCreateSupplier();
-        showModal("#srCategorySelectionModal");
+        hideModal("#srCategorySelectionModal");
     }
 
     async setSrSetupAndPreserveOrigSrSetupRecord(): Promise<any> {

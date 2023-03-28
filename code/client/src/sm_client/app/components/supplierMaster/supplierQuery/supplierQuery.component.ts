@@ -39,7 +39,6 @@ export class SupplierQueryComponent extends SupplierMasterCommonController imple
     pivotGridConfig: any;
     smListGridConfig: any;
     fromState: any;
-    smListGridData: any[];
     loadPivotGrid: boolean;
     pivotGridContainer: string;
     pivotGridGenericName: string;
