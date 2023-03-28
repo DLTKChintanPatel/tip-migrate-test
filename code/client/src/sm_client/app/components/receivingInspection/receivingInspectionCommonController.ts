@@ -73,7 +73,7 @@ import { TipAttachmentBarComponent } from '../tipBasicComponents/tip-attachment-
     dataSegmentFindForm = new LazyLoadedChildHelper<DataSegmentFindFormComponent>();
     
     constructor( name: string, public receivingInspectionService: ReceivingInspectionService,  public domain: ReceivingInspectionDomain, 
-        public notificationService: NotificationService, public tipSharedService: TipSharedService, public loadRiSetupData?: boolean) {
+        public notificationService: NotificationService, public tipSharedService: TipSharedService, public loadRiSetupData: boolean = true) {
         super(name,  tipSharedService.dataService, tipSharedService.uiRouter, domain, tipSharedService);
        
         if (!this.domain.startMs) {
