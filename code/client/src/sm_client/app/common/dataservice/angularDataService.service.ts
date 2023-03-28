@@ -6827,6 +6827,14 @@ export class AngularDataService {
         return this.doPut<CmPwAdminResponseDTO>('getmodulesetupdata', params);
     }
 
+    getModuleSetupDataForCH(params) {
+        return this.doPut<ChPwadminResponseDTO>('getmodulesetupdata', params);
+    }
+
+    getModuleSetupDataForCA(params) {
+        return this.doPut<caPwAdminResponseDTO>('getmodulesetupdata', params);
+    }
+
     getLoginIdDetailList(params: LoginIdDetailListDTO) {
         return this.doPut<FindFormLoginIdResponseDTO>('find/getLoginIdDetailList', params);
     }
@@ -11025,7 +11033,13 @@ export class AngularDataService {
         return this.doPut('saveauditmanagementmoduledata', params);
     }
 
-    
-    
+    saveOrUpdateComplaintHandlingModule(params) {
+        return this.doPut('savecomplainthandlingmoduledata', params);
+    }
+
+    saveOrUpdateCorrectiveActionModule(params) {
+        return this.doPut('savecorrectiveactionmoduledata', params);
+    }
+
 }
 

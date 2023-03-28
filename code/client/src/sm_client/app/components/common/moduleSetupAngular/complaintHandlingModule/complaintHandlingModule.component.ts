@@ -1,10 +1,87 @@
 // LINT_TAG 2848A72DAF2E14F079E862208FF6855C3C6D2C806E3581D755AEAAEEAA8F6BAC
 'use strict';
-var parentScope = {};
-var currentScope = {};
 
+import { Component, Input } from "@angular/core";
 import lodash from "lodash";
-class ComplaintHandlingModuleController {
+import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
+import { ChPwadmin } from "src/sm_client/app/common/dataservice/domain/chPwadmin.model";
+import { hideModal, showModal } from "src/sm_client/app/utils/htmlComponentUtils";
+import { ComplaintHandlingModuleService } from "./complaintHandlingModule.service";
+
+export type chPwadminBooleanKeys = 'allowDocumentCreation' |
+    'allowEarlyEditWclComments' |
+    'allowFracasReporting' |
+    'allowProcWc' |
+    'allowProcWca' |
+    'allowProcWcl' |
+    'allowProcWe' |
+    'allowReassignEmailCc' |
+    'allowSubscribeAllLogin' |
+    'allowSubscribeOwnLogin' |
+    'alwApprGroupAdd' |
+    'alwClearIfRvrs' |
+    'alwEditWoRev' |
+    'alwReassign' |
+    'alwRvrsRvsCls' |
+    'alwRvrsRvsOther' |
+    'apprOverride' |
+    'modSpecificMotd';
+
+export interface chPwadminExtended extends Omit<ChPwadmin, chPwadminBooleanKeys> {
+    allowDocumentCreation?: boolean | string;
+    allowEarlyEditWclComments?: boolean | string;
+    allowFracasReporting?: boolean | string;
+    allowProcWc?: boolean | string;
+    allowProcWca?: boolean | string;
+    allowProcWcl?: boolean | string;
+    allowProcWe?: boolean | string;
+    allowReassignEmailCc?: boolean | string;
+    allowSubscribeAllLogin?: boolean | string;
+    allowSubscribeOwnLogin?: boolean | string;
+    alwApprGroupAdd?: boolean | string;
+    alwClearIfRvrs?: boolean | string;
+    alwEditWoRev?: boolean | string;
+    alwReassign?: boolean | string;
+    alwRvrsRvsCls?: boolean | string;
+    alwRvrsRvsOther?: boolean | string;
+    apprOverride?: boolean | string;
+    modSpecificMotd?: boolean | string;
+}
+
+
+@Component({
+    selector: 'complaint-handling-module',
+    templateUrl: './complaintHandlingModule.html'
+})
+
+export class ComplaintHandlingModuleComponent {
+
+    @Input() lang: any;
+    userData: any;
+    vari: any;
+    viewOnlyUser: boolean;
+    name: string;
+    parentScope: any;
+    dataService: AngularDataService;
+    complaintHandlingModuleService: ComplaintHandlingModuleService;
+    complaintHandling: chPwadminExtended;
+
+    constructor(angularDataService: AngularDataService,
+        complaintHandlingModuleService: ComplaintHandlingModuleService) {
+        this.name = 'complaintHandlingModule';
+        this.dataService = angularDataService;
+        this.userData = this.dataService.getUser().getUserData();
+        this.vari = this.dataService.returnLanguage();
+
+        if (this.userData.menuAccessMap.ACfrmAcAccessSetup318.accessType == "E") {
+            this.viewOnlyUser = false;
+        } else {
+            this.viewOnlyUser = true;
+        }
+    }
+
+
+    /*
     constructor($stateParams, $state, $q, $scope, dataService) {
         this.name = 'complaintHandlingModule';
         this.dataService = dataService;
@@ -19,6 +96,7 @@ class ComplaintHandlingModuleController {
             this.viewOnlyUser = true;
         }
     }
+    */
 
     processDataFromResponse(data) {
         data.chPwadmin.modSpecificMotd = data.chPwadmin.modSpecificMotd == 'T' ? true : false;
@@ -61,19 +139,19 @@ class ComplaintHandlingModuleController {
         complaintHandling.allowFracasReporting = complaintHandling.allowFracasReporting == true ? 'T' : 'F';
         complaintHandling.allowEarlyEditWclComments = complaintHandling.allowEarlyEditWclComments == true ? 'T' : 'F';
         complaintHandling.alwEditWoRev = complaintHandling.alwEditWoRev == true ? 'T' : 'F';
-        if (!complaintHandling.securityGroup) complaintHandling.securityGroup = this.domain.currentSelectedSecurityGroupRecord.securityGroup;
+        if (!complaintHandling.securityGroup) complaintHandling.securityGroup = this.parentScope.domain.currentSelectedSecurityGroupRecord.securityGroup;
         if (!complaintHandling.businessUnit) complaintHandling.businessUnit = this.userData.businessUnit;
         return complaintHandling;
     }
 
     initializeData() {
-        this.complaintHandling = {};
         let params = {
-            "securityGroup": parentScope.domain.currentSelectedSecurityGroupRecord.securityGroup,
-            "businessUnit":  this.userData.businessUnit,
-            "moduleType":    parentScope.domain.currentSelectedModule
+            "securityGroup": this.parentScope.domain.currentSelectedSecurityGroupRecord.securityGroup,
+            "businessUnit": this.userData.businessUnit,
+            "moduleType": this.parentScope.domain.currentSelectedModule
         };
 
+        /*
         let self = this;
         this.dataService.getModuleSetupData(params).then(result => {
             let data = result.data;
@@ -84,6 +162,16 @@ class ComplaintHandlingModuleController {
                 angular.element("#complaintHandlingModule").modal("show");
             }
         });
+        */
+
+        this.complaintHandlingModuleService.getModuleSetupDataForCH(params).subscribe(data => {
+            if (data) {
+                data = this.processDataFromResponse(data);
+                this.complaintHandling = data.chPwadmin;
+                showModal('#complaintHandlingModule');
+            }
+        });
+
     }
 
     performUpdate() {
@@ -92,32 +180,39 @@ class ComplaintHandlingModuleController {
             "chPwadmin": requestcomplaintHandling
         };
 
+        /*
         this.dataService.saveOrUpdateComplaintHandlingModule(params).then(result => {
             let data = result.data;
             if (data && data.chPwadmin) {
                 angular.element('#complaintHandlingModule').modal('hide');
             }
         });
+        */
+
+        this.complaintHandlingModuleService.saveOrUpdateComplaintHandlingModule(params)
+            .subscribe(data => {
+                if (data) {
+                    hideModal("#complaintHandlingModule");
+                }
+            });
     }
 
     allowSubscribeAllLoginUpdated() {
-        if (currentScope.complaintHandling) {
-            currentScope.complaintHandling.allowSubscribeOwnLogin = currentScope.complaintHandling.allowSubscribeAllLogin ? false
-                : currentScope.complaintHandling.allowSubscribeOwnLogin;
+        if (this.complaintHandling) {
+            this.complaintHandling.allowSubscribeOwnLogin = this.complaintHandling.allowSubscribeAllLogin ? false
+                : this.complaintHandling.allowSubscribeOwnLogin;
         }
     }
 
     allowSubscribeOwnLoginUpdated() {
-        if (currentScope.complaintHandling) {
-            currentScope.complaintHandling.allowSubscribeAllLogin = currentScope.complaintHandling.allowSubscribeOwnLogin ? false
-                : currentScope.complaintHandling.allowSubscribeAllLogin;
+        if (this.complaintHandling) {
+            this.complaintHandling.allowSubscribeAllLogin = this.complaintHandling.allowSubscribeOwnLogin ? false
+                : this.complaintHandling.allowSubscribeAllLogin;
         }
     }
-}
 
-export function openComplaintHandlingModule(pageScope) {
-    parentScope = pageScope;
-    currentScope.initializeData();
+    openComplaintHandlingModule(param) {
+        this.parentScope = param;
+        this.initializeData();
+    }
 }
-
-export default ComplaintHandlingModuleController;
