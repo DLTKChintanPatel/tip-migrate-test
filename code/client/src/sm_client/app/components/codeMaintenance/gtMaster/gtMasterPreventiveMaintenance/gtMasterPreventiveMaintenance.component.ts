@@ -24,6 +24,7 @@ import { TipGridConfig } from '../../../tipBasicComponents/grid/grid.types';
 import { GtPreventMaintenance } from 'src/sm_client/app/common/dataservice/domain/gtPreventMaintenance.model';
 import { ValueChangedEvent } from 'devextreme/ui/text_box';
 import { ColumnEditCellTemplateData } from 'devextreme/ui/data_grid';
+import { GtTypeDomain } from '../../gtType/gtType.domain';
 
 interface ExtendedGtPreventMaintenance extends GtPreventMaintenance {
     isNew?: boolean;
@@ -67,8 +68,9 @@ export class GtMasterPreventiveMaintenanceComponent extends GtMasterCommonContro
         public gtMasterService: GtMasterService, 
         public domain: GtMasterDomain,
         public notificationService: NotificationService,
-        public tipSharedService: TipSharedService) {
-        super("gtMasterPreventiveMaintenance", gtMasterService, domain, tipSharedService, notificationService);
+        public tipSharedService: TipSharedService,
+        public gtTypeDomain: GtTypeDomain) {
+        super("gtMasterPreventiveMaintenance", gtMasterService, domain, tipSharedService, notificationService, gtTypeDomain);
     }
 
     ngOnInit(): void {

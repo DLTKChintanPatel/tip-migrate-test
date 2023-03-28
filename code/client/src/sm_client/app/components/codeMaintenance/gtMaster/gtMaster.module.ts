@@ -12,7 +12,6 @@ import { GtMasterStockRoomLocationModule } from "./gtMasterStockRoomLocation/gtM
 import { GtMasterTestStationModule } from "./gtMasterTestStation/gtMasterTestStation.module";
 import { GtMasterStandardToolNumberRelationModule } from "./gtMasterStandardToolNumberRelation/gtMasterStandardToolNumberRelation.module";
 import { GtMasterCalibrationModule } from "./gtMasterCalibration/gtMasterCalibration.module";
-import { GtMasterToolStatusModule } from "./gtMasterToolStatus/gtMasterToolStatus.module";
 import { GtMasterPreventiveMaintenanceModule } from "./gtMasterPreventiveMaintenance/gtMasterPreventiveMaintenance.module";
 import { GtMasterToolStatusModule } from "./gtMasterToolStatus/gtMasterToolStatus.module";
 
