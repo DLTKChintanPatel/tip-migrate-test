@@ -13,6 +13,7 @@ import { TipDownloadFileComponent } from '../tipBasicComponents/tip-download-fil
 import { GridHelper } from '../tipBasicComponents/grid/gridHelper.util';
 import { GridComponent } from '../tipBasicComponents/grid/grid.component';
 import { TipEmailReportComponent } from '../tipBasicComponents/tip-email-report/tip-email-report.component';
+import { NotificationService } from '../../common/notification/notification.svc';
 
 @Component({
 	selector: 'gt-process',
@@ -28,8 +29,8 @@ export class GtProcess extends GtProcessCommonController implements OnInit, OnDe
     @ViewChild('procedureList') procedureListGridComponent: GridComponent;
     @ViewChild('gtPreviewCritGrid') gtPreviewCritGridComponent: GridComponent;
     @ViewChild(TipEmailReportComponent) tipEmailReportComponent: TipEmailReportComponent;
-    constructor(gtProcessDomain: GtProcessDomain, tipSharedService: TipSharedService,public gtProcessService: GtProcessService) {
-        super("gtProcess", tipSharedService.dataService, tipSharedService.uiRouter, tipSharedService, gtProcessService, gtProcessDomain);
+    constructor(gtProcessDomain: GtProcessDomain, tipSharedService: TipSharedService,public gtProcessService: GtProcessService, public notificationService: NotificationService) {
+        super("gtProcess", tipSharedService.dataService, tipSharedService.uiRouter, tipSharedService, gtProcessService, gtProcessDomain, notificationService);
         this.domain = gtProcessDomain;
     }
 

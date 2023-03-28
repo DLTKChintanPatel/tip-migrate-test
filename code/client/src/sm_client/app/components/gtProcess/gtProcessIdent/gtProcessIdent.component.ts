@@ -28,6 +28,7 @@ import { TipQaUiElement, TipQaUiEvent } from '../../tipBasicComponents/tip-qa-ui
 import { map } from 'rxjs/operators';
 import { uiLayoutUtils } from 'src/sm_client/app/utils/uiLayoutUtils';
 import { frmtDateToDate } from 'src/sm_client/app/utils/dateUtils';
+import { NotificationService } from 'src/sm_client/app/common/notification/notification.svc';
 
 @Component({
 	selector: 'gt-process-list',
@@ -47,10 +48,10 @@ export class GtProcessIdent extends GtProcessCommonController implements OnInit,
     criticalView: TipQaUiElement[] = [];
     commentsView: TipQaUiElement[] = [];
     zoomElement: any;
-    notificationService: any;
+
     constructor(gtProcessIdentService: GtProcessIdentService, 
-            gtProcessDomain: GtProcessDomain, tipSharedService: TipSharedService, gtProcessService: GtProcessService) {
-        super("gtProcessIdent", tipSharedService.dataService, tipSharedService.uiRouter, tipSharedService, gtProcessService, gtProcessDomain);
+            gtProcessDomain: GtProcessDomain, tipSharedService: TipSharedService, gtProcessService: GtProcessService,public notificationService: NotificationService) {
+        super("gtProcessIdent", tipSharedService.dataService, tipSharedService.uiRouter, tipSharedService, gtProcessService, gtProcessDomain, notificationService);
 
         this.gtProcessIdentService = gtProcessIdentService;
 

@@ -1,0 +1,44 @@
+import { NgModule } from "@angular/core";
+import { UIRouterModule } from "@uirouter/angular";
+import { gtProcessToolCriteriaState } from './gtProcessToolCriteria.state';
+import { GtProcessToolCriteria } from './gtProcessToolCriteria.component';
+import { FormsModule } from "@angular/forms";
+import { CommonModule } from '@angular/common';
+import { TipAttributeDirectivesModule } from "src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module";
+import { GridModule } from "../../tipBasicComponents/grid/grid.module";
+import { DxHtmlEditorModule, DxTextBoxModule } from "devextreme-angular";
+import { TipAttachmentBarModule } from "../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.module";
+import { MemoTextFindFormModule } from "../../common/findFormAngular/memoTextFindForm/memoTextFindForm.module";
+import { CommonCriteriaFindFormModule } from "../../common/findFormAngular/commonCriteriaFindForm/commonCriteriaFindForm.module";
+import { AssetNumberFindFormModule } from "../../common/findFormAngular/assetNumberFindForm/assetNumberFindForm.module";
+import { TipSkillLevelOverrideModule } from "../../common/tipSkillLevelOverride/tipSkillLevelOverride.module";
+import { TipSkillValidationModule } from "../../common/tipSkillValidation/tipSkillValidation.module";
+import { TipAuditTrailModule } from "../../tipProcessComponents/tip-audit-trail/tip-audit-trail.module";
+
+
+@NgModule({
+  imports: [
+    CommonModule,
+    FormsModule,
+    GridModule,
+    DxTextBoxModule,
+    DxHtmlEditorModule,
+    TipAttributeDirectivesModule,
+    TipAttachmentBarModule,
+    MemoTextFindFormModule,
+    CommonCriteriaFindFormModule,
+    AssetNumberFindFormModule,
+    TipSkillValidationModule,
+    TipSkillLevelOverrideModule,
+    TipAuditTrailModule,
+    UIRouterModule.forChild({
+      states: [
+        gtProcessToolCriteriaState
+      ]
+    }),
+  ],
+  declarations: [GtProcessToolCriteria]
+})
+class GtProcessToolCriteriaModule { }
+
+export { GtProcessToolCriteriaModule };

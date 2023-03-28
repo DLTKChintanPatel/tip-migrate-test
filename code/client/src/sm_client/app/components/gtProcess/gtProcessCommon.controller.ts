@@ -23,6 +23,7 @@ import { firstValueFrom } from '../../utils/observableUtils';
 import { GtProcessDomain } from './gtProcess.domain';
 import { DownloadAttachmentHttpParams } from '../tipBasicComponents/tip-download-file/tip-download-file.component';
 import { GridHelper } from '../tipBasicComponents/grid/gridHelper.util';
+import { NotificationService } from '../../common/notification/notification.svc';
  
  
 export class GtProcessCommonController extends BaseComponentController {
@@ -44,7 +45,6 @@ export class GtProcessCommonController extends BaseComponentController {
     procedureListGridConfig: any;
     enableInitOk: boolean;
     segmentScope: any;
-    notificationService: any;
     processReport: any = {};
     gtPreviewCritGridContainer: string;
     gtPreviewCritGridConfig: any;
@@ -60,12 +60,12 @@ export class GtProcessCommonController extends BaseComponentController {
     procedureCodeGridGridHelper: GridHelper;
     gtPreviewCritGridGenericName: GRID_CONTAINERS_GENERIC_NAMES;
  
-    constructor(name: string, dataService: DataService, uiRouter : UIRouter, tipSharedService: TipSharedService,public gtProcessService: GtProcessService,gtProcessDomain : GtProcessDomain) {
+    constructor(name: string, dataService: DataService, uiRouter : UIRouter, tipSharedService: TipSharedService,public gtProcessService: GtProcessService,gtProcessDomain : GtProcessDomain,public notificationService: NotificationService) {
         super(name, dataService, uiRouter, null, tipSharedService);
         this.domain = gtProcessDomain;
     }
 
-    init() {
+    onInit() {
         super.onInit();
         this.name = "gtProcess";
         this.domain.allAttachmentBarSettings = [];
@@ -81,6 +81,9 @@ export class GtProcessCommonController extends BaseComponentController {
 
         this.getNcPwadmin();
         this.activate();
+    }
+
+    init() {
         this.calibrationTypeList = [
             { "id": 'I', "name": this.vari[0].INSPECTION_CALIBRATION },
             { "id": 'N', "name": this.vari[0].NEW_ARTICLE },

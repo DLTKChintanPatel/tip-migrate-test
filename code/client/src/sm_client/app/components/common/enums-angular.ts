@@ -1481,6 +1481,10 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
 
   GT_PREVIEW_CRIT_GRID_CONTAINER = "gtPreviewCritGridContainer",
   GT_PREVIEW_CRIT_GRID_GENERIC_NAME = "gtPreviewCritGridGenericName",
+
+  GT_TOOL_CRITERIA_GRID_CONTAINER = 'gtToolCriteriaGridContainer',
+  GT_TOOL_CRITERIA_GENERIC_NAME = 'gtToolCriteriaGenericName',
+  GT_REQUIRED_TOOL_LISTING_GRID_CONTAINER = 'gtRequiredToolListingGridContainer',
 }
 
 export enum FIND_FORM_USE_CASES {

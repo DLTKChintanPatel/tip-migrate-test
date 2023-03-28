@@ -58,6 +58,7 @@ export class GtProcessDomain extends EventQueueService<GtProcessDomainEventTypes
 gtPreviewCriteria: any;
     gtProcessOrig: any;
     tipEmailReportComponent: import("c:/TipGit/iframe/src/sm_client/app/components/tipBasicComponents/tip-email-report/tip-email-report.component").TipEmailReportComponent;
+    ipInspectMessage: any;
 
     constructor () {
         super();
