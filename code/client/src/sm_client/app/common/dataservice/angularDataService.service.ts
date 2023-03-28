@@ -2565,6 +2565,15 @@ import { TraceElementStatusUpdateDeleteRequestDTO } from './dto/traceElementStat
 import { ExistingCriteriaRequestDTO } from './dto/existingCriteriaRequestDTO.model';
 import { ExistingCriteriaResponseDTO } from './dto/existingCriteriaResponseDTO.model';
 import { CopyGtCalCritsRequestDTO } from './dto/copyGtCalCritsRequestDTO.model';
+import { RiCriteriaMultiReqToolListRequestDTO } from './dto/riCriteriaMultiReqToolListRequestDTO.model';
+import { RiAssetUsageListSaveRequestDTO } from './dto/riAssetUsageListSaveRequestDTO.model';
+import { RIAssetUsageListResponseDTO } from './dto/rIAssetUsageListResponseDTO.model';
+import { IpAssetUsageListSaveRequestDTO } from './dto/ipAssetUsageListSaveRequestDTO.model';
+import { IpAssetUsageListResponseDTO } from './dto/ipAssetUsageListResponseDTO.model';
+import { GtAssetUsageListSaveDeleteRequestDTO } from './dto/gtAssetUsageListSaveDeleteRequestDTO.model';
+import { GtAssetUsageListResponseDTO } from './dto/gtAssetUsageListResponseDTO.model';
+import { DeleteMultipleAssetsRecordedRequestDTO } from './dto/deleteMultipleAssetsRecordedRequestDTO.model';
+import { DeleteAssetsListRequestDTO } from './dto/deleteAssetsListRequestDTO.model';
 
 
 const HTTP = new WeakMap();
@@ -11124,5 +11133,32 @@ getSecGrpToRskTypeRelList(params: SecGrpRelListRequestDTO) {
         return this.doPut<BaseDTO>('gt/createMultipleGtCriteriaFromCopyWiz', params);
     }
 
+    getRiMultiCriteriaReqToolList(params: RiCriteriaMultiReqToolListRequestDTO) {
+        return this.doPut<RiCriteriaReqToolListResponseDTO>("ri/getRiMultiCriteriaReqToolList", params);
+    }
+
+    saveToolUsageList(params: RiAssetUsageListSaveRequestDTO) {
+        return this.doPut<RIAssetUsageListResponseDTO>("ri/saveToolUsageList", params);
+    }
+
+    ipSaveToolList(params: IpAssetUsageListSaveRequestDTO) {
+        return this.doPut<IpAssetUsageListResponseDTO>('IPInspection/saveToolList', params, true);
+    }
+
+    gtSaveToolList(params: GtAssetUsageListSaveDeleteRequestDTO) {
+        return this.doPut<GtAssetUsageListResponseDTO>('GTInspection/saveToolList', params, true);
+    }
+
+    deleteMultipleToolUsage(params: DeleteMultipleAssetsRecordedRequestDTO) {
+        return this.doPut<SuccessDTO>("ri/deleteMultipleToolUsage", params);
+    }
+
+    ipDeleteToolList(params: DeleteAssetsListRequestDTO) {
+        return this.doPut<BaseDTO>('IPInspection/deleteToolList', params, true);
+    }
+
+    gtDeleteToolList(params: GtAssetUsageListSaveDeleteRequestDTO) {
+        return this.doPut<BaseDTO>('GTInspection/deleteToolList', params, true);
+    }
 }
 
