@@ -26,10 +26,8 @@ export class DataSegmentDetailService {
         );
     }
 
-    updateSaveSfeSpcDataEntry(params: SfeSpcDataEntryUpdateRequestDTO) {
-        return this.dataService.updateSaveSfeSpcDataEntry(params).pipe(
-            map(result => result.body)
-        );
+    findCustomElement(params: FindCustomElementsRequestDTO) {
+        return this.dataService.findCustomElement(params); // pipe has already been added inside the function
     }
 
     getInventoryItemNumberRecords(params: GetInventoryRecordForTransactionOutRequestDTO) {
@@ -38,12 +36,14 @@ export class DataSegmentDetailService {
         );
     }
 
-    findCustomElement(params: FindCustomElementsRequestDTO) {
-        return this.dataService.findCustomElement(params); // pipe has already been added inside the function
-    }
-
     getTimeLapseEventCustomElements(params: GetCustomElementRequestDTO) {
         return this.dataService.getCustomElementsByPkList(params).pipe(
+            map(result => result.body)
+        );
+    }
+
+    updateSaveSfeSpcDataEntry(params: SfeSpcDataEntryUpdateRequestDTO) {
+        return this.dataService.updateSaveSfeSpcDataEntry(params).pipe(
             map(result => result.body)
         );
     }
