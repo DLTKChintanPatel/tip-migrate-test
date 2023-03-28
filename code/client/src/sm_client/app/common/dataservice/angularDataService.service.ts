@@ -8672,12 +8672,12 @@ export class AngularDataService {
         this.setMRUItems(this.mruMap);
     }
 
-    setMRUItems(map: Map<string, string[]>): void {
+    setMRUItems(mruMap: Map<string, string[]>): void {
         let req: UserSettingsRequestDTO = {
             "loginId": this.getUser().getUserData().loginId,
-            "lData":   JSON.stringify([ ...map ])
+            "lData":   JSON.stringify([ ...mruMap ])
         };
-        this.doPut("web/setMRUItems", req);
+        this.doPut<UserSettingsResponseDTO>("web/setMRUItems", req).pipe(map(response => response.body)).subscribe(() => true);
     }
 
     addToArray(arr: string[], val: string, limit: number): void {
