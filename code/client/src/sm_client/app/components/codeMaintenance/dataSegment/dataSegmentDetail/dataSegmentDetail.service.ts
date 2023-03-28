@@ -3,6 +3,7 @@
 import { Injectable } from '@angular/core';
 import { map } from 'rxjs/operators';
 import { CustomElementAuditTrailRequestDTO } from 'src/sm_client/app/common/dataservice/dto/customElementAuditTrailRequestDTO.model';
+import { CustomElementCreateRequestDTO } from 'src/sm_client/app/common/dataservice/dto/customElementCreateRequestDTO.model';
 import { FindCustomElementsRequestDTO } from 'src/sm_client/app/common/dataservice/dto/findCustomElementsRequestDTO.model';
 import { GetCustomElementRequestDTO } from 'src/sm_client/app/common/dataservice/dto/getCustomElementRequestDTO.model';
 import { GetInventoryRecordForTransactionOutRequestDTO } from 'src/sm_client/app/common/dataservice/dto/getInventoryRecordForTransactionOutRequestDTO.model';
@@ -30,6 +31,10 @@ export class DataSegmentDetailService {
         return this.dataService.findCustomElement(params); // pipe has already been added inside the function
     }
 
+    getInspectMachineFuncResponse(url?: string, params?: any) {
+        return this.dataService.getInspectMachineFuncResponse(url, params); //* returns any
+    }
+
     getInventoryItemNumberRecords(params: GetInventoryRecordForTransactionOutRequestDTO) {
         return this.dataService.getInventoryItemNumberRecords(params).pipe(
             map(result => result.body)
@@ -44,6 +49,12 @@ export class DataSegmentDetailService {
 
     updateSaveSfeSpcDataEntry(params: SfeSpcDataEntryUpdateRequestDTO) {
         return this.dataService.updateSaveSfeSpcDataEntry(params).pipe(
+            map(result => result.body)
+        );
+    }
+
+    validateAssetNumberOrFamily(params: CustomElementCreateRequestDTO){
+        return this.dataService.validateAssetNumberOrFamily(params).pipe(
             map(result => result.body)
         );
     }

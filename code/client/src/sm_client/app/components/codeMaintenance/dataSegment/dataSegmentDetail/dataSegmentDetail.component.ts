@@ -25,6 +25,8 @@ import { CustomElementCreateRequestDTO } from 'src/sm_client/app/common/dataserv
 import { MessageDialogBoxAngularService } from '../../../messageDialogBoxAngular/messageDialogBoxAngular.service';
 import { CustomElementAuditTrailRequestDTO } from 'src/sm_client/app/common/dataservice/dto/customElementAuditTrailRequestDTO.model';
 import { FindCustomElementsRequestDTO } from 'src/sm_client/app/common/dataservice/dto/findCustomElementsRequestDTO.model';
+import { GetCustomElementRequestDTO } from 'src/sm_client/app/common/dataservice/dto/getCustomElementRequestDTO.model';
+import DataService from 'src/sm_client/app/common/dataservice/dataService';
 
 @Component({
     selector: 'data-segment-detail',
@@ -34,6 +36,7 @@ export class DataSegmentDetail extends DataSegmentCommonController implements On
     currentInvItemNumberSelectedRecord: TCMInventoryRecordDTO;
     dataSegmentDetailService: DataSegmentDetailService;
     dataSegmentService: DataSegmentService;
+    dataService: DataService;
     domain: DataSegmentDomain;
     filteredReceiverIntefaceFieldList: string[];
     findFormLoaded: any;
@@ -72,11 +75,14 @@ export class DataSegmentDetail extends DataSegmentCommonController implements On
     @ViewChild(GridComponent) dataSegmentHistoryGridComponent: GridComponent;
     @ViewChild(GridComponent) invItemNumberGridComponent: GridComponent;
     @ViewChild(GridComponent) pieceLevelElementsGridComponent: GridComponent;
+    @ViewChild(GridComponent) recordAssetGroupsGridComponent: GridComponent;
     @ViewChild(GridComponent) timeLapseEventListGridComponent: GridComponent;
 
     //* grid names
+    customDataCalGridGenericName: string;
     dataSegmentHistoryGenericName: string;
     invItemNumberGridGenericName: string;
+    recordAssetGroupsGridGenericName: string;
     timeLapseEventListGenericName: string;
 
     //* grid data
@@ -129,6 +135,7 @@ export class DataSegmentDetail extends DataSegmentCommonController implements On
     segmentElementType: any;
     timeLapseRowLookUpCount: number;
     timeLapseEventListGridConfig: any;
+    newRecordAssetGroupsRow: {};
     
 
     constructor(
@@ -142,6 +149,7 @@ export class DataSegmentDetail extends DataSegmentCommonController implements On
 
         this.dataSegmentDetailService = dataSegmentDetailService;
         this.dataSegmentService = dataSegmentService;
+        this.dataService = tipSharedService.dataService;
         this.domain = dataSegmentDomain;
         this.messageDialogBoxService = tipSharedService.messageDialogBoxAngularService;
     }
@@ -179,9 +187,11 @@ export class DataSegmentDetail extends DataSegmentCommonController implements On
     ngAfterViewInit(): void {
         //this.domain.dataGrid = this.dataGrid;
 
-        // this.dataSegmentHistoryGridHelper   = new GridHelper(this.dataService, this.dataSegmentHistoryGridContainer, this.dataSegmentHistoryGenericName, this.dataSegmentHistoryDataGrid.getGridInstance());
-        // this.invItemNumberGridHelper        = new GridHelper(this.dataService, this.invItemNumberGridContainer, this.invItemNumberGridGenericName, this.invItemNumberDataGrid.getGridInstance());
-        // this.timeLapseEventListGridHelper   = new GridHelper(this.dataService, this.timeLapseEventListGridConainer, this.timeLapseEventListGenericName, this.timeLapseEventListDataGrid.getGridInstance());
+        this.customDataCalGridHelper        = new GridHelper(this.dataService, this.customDataCalcGridContainer, this.customDataCalGridGenericName, this.customDataCalcGridComponent.getGridInstance());
+        this.dataSegmentHistoryGridHelper   = new GridHelper(this.dataService, this.dataSegmentHistoryGridContainer, this.dataSegmentHistoryGenericName, this.dataSegmentHistoryGridComponent.getGridInstance());
+        this.invItemNumberGridHelper        = new GridHelper(this.dataService, this.invItemNumberGridContainer, this.invItemNumberGridGenericName, this.invItemNumberGridComponent.getGridInstance());
+        this.recordAssetGroupGridHelper     = new GridHelper(this.dataService, this.recordAssetGroupsGridContainer, this.recordAssetGroupsGridGenericName, this.recordAssetGroupsGridComponent.getGridInstance());
+        this.timeLapseEventListGridHelper   = new GridHelper(this.dataService, this.timeLapseEventListGridConainer, this.timeLapseEventListGenericName, this.timeLapseEventListGridComponent.getGridInstance());
 
         this.customDataCalcGridConfig = this.getCustomDataCalcGridConfig(this);
         this.invItemNumberGridConfig = this.getListInvItemNumberGridConfig(this);
@@ -1429,6 +1439,7 @@ export class DataSegmentDetail extends DataSegmentCommonController implements On
     getTimeLapseEventListGridConfig() {
         let gridConfig = GridComponent.getGridDefaultConfig(this.timeLapseEventListGridConainer);   //Load default config from Grid Component
 
+        gridConfig.height = 200;
         gridConfig.columns = this.dataSegmentDetailService.getTimeLapseEventListColumns(this.vari[0], this.timeLapseRowLookUp);
         gridConfig.filterRow = { "visible": false };
         gridConfig.groupPanel = { "visible": false };
@@ -1478,7 +1489,7 @@ export class DataSegmentDetail extends DataSegmentCommonController implements On
                 };
             }
         };
-        gridConfig.OnRowRemoved = (e) => {
+        gridConfig.onRowRemoved = (e) => {
             this.domain.saveDataDisable = false;
         };
         var onContentReadySuper = gridConfig.onContentReady;
@@ -1506,31 +1517,28 @@ export class DataSegmentDetail extends DataSegmentCommonController implements On
         };
 
         gridConfig.onCellPrepared = (e) => {
-            if (e.row &&
-               (e.column.dataField == 'warnPriorToFailure' &&
-               (e.data.isFirstRow || !e.data.maxDuration))) {
-                e.cellElement.addClass('readonly');
+            if (e.row && (e.column.dataField == 'warnPriorToFailure' && (e.data.isFirstRow || !e.data.maxDuration))) {
+                (e.cellElement as any).addClass('readonly');
             } else if (e.row &&
                 ((e.column.dataField == 'label' && !e.data.isFirstRow) ||
                 ((e.column.dataField === "warnMinutes" || e.column.dataField === "minDuration" || e.column.dataField === "maxDuration") && e.data.isFirstRow))) {
-                e.cellElement.addClass('readonly');
+                (e.cellElement as any).addClass('readonly');
                 let fieldHtml = "<div>" + (e.displayValue || "") + "</div>";
-                e.cellElement.html(fieldHtml);
+                (e.cellElement as any).html(fieldHtml);
             }
         };
 
-        gridConfig['height'] = 200;
         return gridConfig;
     }
 
-    saveTimeLapseGridChanges(hideMessage) {
+    saveTimeLapseGridChanges(hideMessage: boolean) {
         var deferred = $.Deferred();
         if (this.isTimeLapseRowInsertEditing) {
-            var dataGrid = getGridInstance(this.timeLapseEventListGridConainer);
+            var dataGrid = this.timeLapseEventListGridComponent.getGridInstance();
             var editRow = dataGrid.getVisibleRows()[this.selectedTimeLapseIndex];
             if (editRow) {
                 if (editRow.data.label) {
-                    dataGrid.saveEditData().done(() => {
+                    dataGrid.saveEditData().then(() => {
                         deferred.resolve();
                     });
                 } else {
@@ -1569,6 +1577,7 @@ export class DataSegmentDetail extends DataSegmentCommonController implements On
     addTimeLapseEvent() {
         $log.info("clickAddTimeLapseEvent");
         var self = this;
+
         if (!this.isTimeLapseRowInsertEditing) {
             addNewRow();
         } else {
@@ -1578,7 +1587,7 @@ export class DataSegmentDetail extends DataSegmentCommonController implements On
         }
 
         function addNewRow() {
-            var newRow = {
+            var newRow: any = {
                 "label":              null,
                 "isFirstRow":         self.isFirstTimeLapseRow,
                 "warnPriorToFailure": false,
@@ -1608,7 +1617,7 @@ export class DataSegmentDetail extends DataSegmentCommonController implements On
     }
 
     canDeleteTimeLapseEvent() {
-        let dataGrid = getGridInstance( this.timeLapseEventListGridConainer );
+        let dataGrid = this.timeLapseEventListGridComponent.getGridInstance();
         let keys = dataGrid && dataGrid.getSelectedRowKeys();
         if ( !keys || keys.length == 0 ) {
             return false;
@@ -1618,7 +1627,7 @@ export class DataSegmentDetail extends DataSegmentCommonController implements On
 
     deleteTimeLapseEvent() {
         $log.info("deleteTimeLapseEvent");
-        let dataGrid = getGridInstance(this.timeLapseEventListGridConainer);
+        let dataGrid = this.timeLapseEventListGridComponent.getGridInstance();
         var selectRowData = dataGrid.getSelectedRowsData()[0];
         if (selectRowData.isFirstRow) {
             this.isFirstTimeLapseRow = true;
@@ -1630,18 +1639,18 @@ export class DataSegmentDetail extends DataSegmentCommonController implements On
         this.domain.saveDataDisable = false;
     }
 
-    readFromBarcode(barCodeString) {
+    readFromBarcode(barCodeString: string) {
         if (this.segmentRecord.requireInventoryItems) {
             let inventoryItemNumberInput = document.getElementById('invItemNumberMaterialAllocation');
             if (inventoryItemNumberInput === document.activeElement && barCodeString.startsWith("PN:")) {
                 var codeEntries = barCodeString.split(';');
-                inventoryItemNumberInput.value = null;
+                (inventoryItemNumberInput as HTMLInputElement).value = null;
                 var isCarriageReturn = barCodeString.slice(-1) === '\n';
                 var i = 0;
                 for (i = 0; i < codeEntries.length; i++) {
                     if (codeEntries[i].startsWith('INV:') || codeEntries[i].startsWith(' INV:')) {
                         codeEntries[i] = codeEntries[i].trim();
-                        inventoryItemNumberInput.value = codeEntries[i].substring(4);
+                        (inventoryItemNumberInput as HTMLInputElement).value = codeEntries[i].substring(4);
                         if (isCarriageReturn) {
                             this.setFocus('invItemNumberMaterialAllocation');
                         }
@@ -1656,21 +1665,21 @@ export class DataSegmentDetail extends DataSegmentCommonController implements On
         var elementKeyList = list.map((item) => {
             return item.elementsPk;
         });
-        var params = {
+        var params: GetCustomElementRequestDTO = {
             "customElementPkList": elementKeyList,
             "businessUnit":        this.userData.businessUnit
         };
 
-        this.dataSegmentDetailService.getTimeLapseEventCustomElements(params).then(data => {
+        this.dataSegmentDetailService.getTimeLapseEventCustomElements(params).subscribe(data => {
             if (!this.newRecord) {
                 loadData(data.elements);
             }
         });
 
-        function loadData(elementList) {
+        function loadData(elementList: CustomElementDTO[]) {
             var gridRows = [];
             list.forEach(item => {
-                var row = {};
+                var row: any = {};
                 row.id = item.rowId;
                 row.elementsPk = item.elementsPk;
                 var segment = elementList.find(e => e.guiElementsPk == item.elementsPk);
@@ -1736,7 +1745,7 @@ export class DataSegmentDetail extends DataSegmentCommonController implements On
                 },
                 "setCellValue": (rowData, value)=>{
                     var newValue = (value == true ? 'T' : 'F');
-                    this.defaultSetCellValue(rowData, newValue);
+                    this.defaultSetCellValue(rowData, newValue); //! method is not declared
                 },
             },
             {
@@ -1784,34 +1793,28 @@ export class DataSegmentDetail extends DataSegmentCommonController implements On
     }
 
     getCustomDataCalcGridConfig(self) {
-        let gridConfig = new GridController().getGridDefaultConfig();
+        let gridConfig = GridComponent.getGridDefaultConfig(this.customDataCalcGridContainer);
+
         gridConfig.columns = this.getCustomDataCalcGridColumns(this.vari ? this.vari[0] : {});
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
-        gridConfig['bindingOptions'] = {
-            "dataSource":            'vm.results',
-            'editing.allowUpdating': '!vm.domain.viewOnly'
-        };
-        gridConfig['filterRow'] = {
-            "visible": false
-        };
-        gridConfig['groupPanel'] = {
-            "visible": false
-        };
-        gridConfig.sorting = {
-            "mode": "none"
-        };
+        gridConfig.filterRow = { "visible": false };
+        gridConfig.groupPanel = { "visible": false };
+        gridConfig.sorting = { "mode": "none" };
+        gridConfig.selection = { "mode": 'single' };
         gridConfig.headerFilter =  {
             "visible":     false,
             "allowSearch": false
         };
-        gridConfig['selection'] = { "mode": 'single' };
-        gridConfig['editing'] =  { "mode": 'cell' };
+        gridConfig['editing'] =  {
+            "mode": 'cell',
+            "allowUpdating": !this.domain.viewOnly //! vm.domain.viewOnly
+        };
         gridConfig.onContentReady = ( e ) => {
-            var dataGrid = getGridInstance(this.customDataCalcGridContainer);
+            //var dataGrid = getGridInstance(this.customDataCalcGridContainer); //!no usage
             this.customDataCalcGridInstance = e.component;
         };
-        gridConfig['onEditorPreparing'] = (e) => {
+        gridConfig.onEditorPreparing = (e) => {
             if (e.row && e.row.data) {
                 e.component.selectRowsByIndexes([ e.row.dataIndex ]);
                 if (e.row.data.finalChekbox == "F") {
@@ -1864,16 +1867,12 @@ export class DataSegmentDetail extends DataSegmentCommonController implements On
             });
         };
 
-        // gridConfig.onRowClick = ( e ) => {};
-
-        gridConfig['onRowUpdated'] = (e) => {
-            self.editCustomDataRow = true;
+        gridConfig.onRowUpdated = (e) => {
+            this.editCustomDataRow = true;
         };
 
-        gridConfig.stateStoring = initGridStateStoring(self, self.gridListContainer, self.gridListGenericName);
-        gridConfig.onToolbarPreparing = (e) => {
-            getToolBarConfig(e, self, self.gridListContainer, self.gridListGenericName, self.gridConfigList, self.vari[0]);
-        };
+        gridConfig.stateStoring = this.recordAssetGroupGridHelper.initGridStateStoring();
+        gridConfig.toolbar = this.recordAssetGroupGridHelper.getToolBarConfig(gridConfig.columns);
 
         return gridConfig;
     }
@@ -1886,7 +1885,7 @@ export class DataSegmentDetail extends DataSegmentCommonController implements On
             gridData.sort((a, b)=>{
                 if (Number(a.identifier.substring(2)) < Number(b.identifier.substring(2))) {
                     return -1;
-                }
+                } //! couldn't it be just just if?
                 if (Number(a.identifier.substring(2)) > Number(b.identifier.substring(2))) {
                     return 1;
                 }
@@ -1913,23 +1912,22 @@ export class DataSegmentDetail extends DataSegmentCommonController implements On
         let self = this;
         if (rowKeys.length > 0) {
             let warningMessage = this.vari[0].DELETE_RECORD_CONFIRM;
-            this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
-                .then(response => {
-                    if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
-                        lodash.forEach(rowKeys, (row, key) => {
-                            $log.info('clickDelete row', row);
-                            let index = self.domain.customDataCalcGridData.indexOf(row);
-                            if (index == self.domain.customDataCalcGridData.length - 1 && self.domain.customDataCalcGridData.length > 1) {
-                                self.domain.customDataCalcGridData[self.domain.customDataCalcGridData.length - 2].finalChekbox = "T";
-                                self.domain.customDataCalcGridData[self.domain.customDataCalcGridData.length - 2].retrievalMethod = "Formula";
-                                self.domain.customDataCalcGridData[self.domain.customDataCalcGridData.length - 2].valueDesc = "Custom Data Calculation";
-                                self.domain.customDataCalcGridData[self.domain.customDataCalcGridData.length - 2].formula = "";
-                            }
-                            self.domain.customDataCalcGridData.splice(index, 1);
-                            self.deleteRow(index);
-                        });
-                    }
-                });
+            this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
+                if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                    lodash.forEach(rowKeys, (row, key) => {
+                        $log.info('clickDelete row', row);
+                        let index = self.domain.customDataCalcGridData.indexOf(row);
+                        if (index == self.domain.customDataCalcGridData.length - 1 && self.domain.customDataCalcGridData.length > 1) {
+                            self.domain.customDataCalcGridData[self.domain.customDataCalcGridData.length - 2].finalChekbox = "T";
+                            self.domain.customDataCalcGridData[self.domain.customDataCalcGridData.length - 2].retrievalMethod = "Formula";
+                            self.domain.customDataCalcGridData[self.domain.customDataCalcGridData.length - 2].valueDesc = "Custom Data Calculation";
+                            self.domain.customDataCalcGridData[self.domain.customDataCalcGridData.length - 2].formula = "";
+                        }
+                        self.domain.customDataCalcGridData.splice(index, 1);
+                        self.deleteRow(index);
+                    });
+                }
+            });
         }
     }
 
@@ -1966,7 +1964,7 @@ export class DataSegmentDetail extends DataSegmentCommonController implements On
 
     setAssetInputLabel() {
         this.showRecordAssetGroupGrid = (this.segmentRecord.assetInputType == 'assetNumber' || this.segmentRecord.assetInputType == 'assetFamily');
-        let dataGrid = getGridInstance(this.recordAssetGroupsGridContainer);
+        let dataGrid = this.recordAssetGroupsGridComponent.getGridInstance();
         if (dataGrid) {
             if (this.segmentRecord.assetInputType == 'assetNumber') {
                 dataGrid.columnOption("assetValue", "caption", this.vari[0].ASSET_NUMBER_TO_CAPTURE);
@@ -2060,14 +2058,14 @@ export class DataSegmentDetail extends DataSegmentCommonController implements On
     filterReceiverInterfaceSegmentOptions() {
         let alreadyUsedReceiverFields = [];
         this.filteredReceiverIntefaceFieldList = lodash.cloneDeep(this.receiverIntefaceFieldList);
-        let params = {
+        let params: FindCustomElementsRequestDTO = {
             "elementType":            "receiverInterface",
             "businessUnit":           this.userData.businessUnit,
             "isFromDataSegmentQuery": true,
             "RStatus":                "A"
         };
-        this.dataService.findCustomElement(params).then(data => {
-            let customElements = data.data.customElements;
+        this.dataSegmentDetailService.findCustomElement(params).subscribe(data => {
+            let customElements = data.customElements;
             if (customElements) {
                 customElements.forEach(element => {
                     let attributes = JSON.parse(element.attributes);
@@ -2091,7 +2089,7 @@ export class DataSegmentDetail extends DataSegmentCommonController implements On
         this.assetFamilyGroupGrid = [];
         this.assetNumberGroupGrid = [];
         this.segmentRecord.assetInputType = 'assetNumber';
-        let dataGrid = getGridInstance(this.recordAssetGroupsGridContainer);
+        let dataGrid = this.recordAssetGroupsGridComponent.getGridInstance();
         if (dataGrid) {
             dataGrid.columnOption("assetValue", "caption", this.vari[0].ASSET_NUMBER_TO_CAPTURE);
         }
@@ -2108,7 +2106,7 @@ export class DataSegmentDetail extends DataSegmentCommonController implements On
                 "orderNumber":   "",
                 "operationCode": ""
             };
-            this.dataService.getInspectMachineFuncResponse(url, params).then(data=>{
+            this.dataSegmentDetailService.getInspectMachineFuncResponse(url, params).then(data=>{ //! api call returns any, not promise
                 if (data.message) {
                     this.messageDialogBoxService.show(this.vari[0].CONNECTION_FAILED + "\n " + message, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
@@ -2160,7 +2158,7 @@ export class DataSegmentDetail extends DataSegmentCommonController implements On
         return columns;
     }
 
-    updateCorrespondingRecordAssetGroupsGridRows(fieldName, gridIdx) {
+    updateCorrespondingRecordAssetGroupsGridRows(fieldName: string, gridIdx: number) {
         if (gridIdx != -1) {
             if (fieldName === "groupName" || fieldName === "groupNo") {
                 let updatedRow = this.domain.recordAssetGroupsGridData[gridIdx];
@@ -2176,13 +2174,11 @@ export class DataSegmentDetail extends DataSegmentCommonController implements On
     }
 
     getRecordAssetGroupsGridConfig(self) {
-        let gridConfig = new GridController().getGridDefaultConfig();
+        let gridConfig = GridComponent.getGridDefaultConfig(this.recordAssetGroupsGridContainer);
+
         gridConfig.columns = this.getRecordAssetGroupsGridColumns(this.vari[0]);
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
-        gridConfig['bindingOptions'] = {
-            "dataSource": 'vm.results',
-        };
         gridConfig.editing = {
             "mode":          'cell',
             "allowUpdating": self.gridCanEdit,
@@ -2193,14 +2189,14 @@ export class DataSegmentDetail extends DataSegmentCommonController implements On
             superOnContentReady(e);
         };
 
-        gridConfig['onEditorPreparing'] = (e) => {
+        gridConfig.onEditorPreparing = (e) => {
             if (e.parentType === "dataRow") {
                 if (e.dataField === "groupName") {
-                    e.editorOptions.onValueChanged =  (args) => {
+                    e.editorOptions.onValueChanged = (args) => {
                         let idx = this.domain.recordAssetGroupsGridData.findIndex(row => row.rowId == e.row.data.rowId);
                         this.domain.recordAssetGroupsGridData[idx].groupName = args.value;
                         $log.info('onValueChanged', args);
-                        self.updateCorrespondingRecordAssetGroupsGridRows("groupName", idx);
+                        this.updateCorrespondingRecordAssetGroupsGridRows("groupName", idx);
                     };
                 }
                 if (e.dataField === "groupNo") {
@@ -2304,7 +2300,7 @@ export class DataSegmentDetail extends DataSegmentCommonController implements On
     addNewRecordAssetGroup() {
         this.newRecordAssetGroupsRow = {};
         this.updatedRecordAssetRowIndex = -1;
-        var gridData = angular.copy(this.domain.recordAssetGroupsGridData);
+        var gridData = lodash.cloneDeep(this.domain.recordAssetGroupsGridData);
         var highestGroup = 0;
         if (gridData && gridData.length > 0) {
             gridData.sort((a, b) => {
@@ -2330,7 +2326,7 @@ export class DataSegmentDetail extends DataSegmentCommonController implements On
     }
 
     deleteRecordAssetGroup() {
-        let dataGrid = getGridInstance(this.recordAssetGroupsGridContainer);
+        let dataGrid = this.recordAssetGroupsGridComponent.getGridInstance();
         let rowKeys = dataGrid.getSelectedRowKeys();
         if (rowKeys && rowKeys.length > 0) {
             let warningMsg = this.vari[0].DELETE_RECORD_CONFIRM;
@@ -2345,7 +2341,7 @@ export class DataSegmentDetail extends DataSegmentCommonController implements On
     }
 
     validateAssetValue(assetValue, previousValue, rowId) {
-        let params = {
+        let params: CustomElementCreateRequestDTO = {
             "businessUnit": this.userData.businessUnit,
             "elementType":  "recordAsset"
         };
@@ -2356,7 +2352,7 @@ export class DataSegmentDetail extends DataSegmentCommonController implements On
         }
         let idx = this.domain.recordAssetGroupsGridData.findIndex(row => row.rowId == rowId);
         //TODO: If get time just all asset type or asset family in the controller first time and then validate.
-        this.dataService.validateAssetNumberOrFamily(params).then(result => result.data).then(data => {
+        this.dataSegmentDetailService.validateAssetNumberOrFamily(params).subscribe(data => {
             if (data.message) {
                 this.warningMessage = this.getVariMessage(data.message);
                 this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
@@ -2367,7 +2363,7 @@ export class DataSegmentDetail extends DataSegmentCommonController implements On
         });
     }
 
-    shouldValidateDataSegmentValue() { //* done
+    shouldValidateDataSegmentValue() {
         let needToValidateElements = [ 'customDataCalculation', 'number', 'spcDataEntry', 'timeControlled', 'timeLapseEvent' ];
         return needToValidateElements.includes(this.selectedElementType.id);
     }
