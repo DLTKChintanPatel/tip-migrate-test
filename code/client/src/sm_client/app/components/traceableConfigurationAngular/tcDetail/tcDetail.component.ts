@@ -57,7 +57,9 @@ import { ShopFloorExecutionDomain } from '../../shopFloorExecution/shopFloorExec
 import { TipAttachmentBarComponent } from '../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
 import { DxHtmlEditorComponent } from 'devextreme-angular/ui/html-editor';
 import { TipQaUiComponent } from '../../tipBasicComponents/tip-qa-ui/tip-qa-ui.component';
-import SnParamsDomain from '../../serializedTestInspection/snModuleSetup/snParams/snParams.domain';
+import { SnParamsDomain } from '../../serializedTestInspection/snModuleSetup/snParamsAngular/snParams.domain';
+import { DataSegmentFindFormComponent } from '../../common/findFormAngular/dataSegmentFindForm/dataSegmentFindForm.component';
+
 @Component({
 	selector: 'tc-detail',
     templateUrl: './tcDetail.html'
@@ -178,6 +180,7 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
     itemMasterRec: any;
     partSelectWarnMessage: string;
     newTcRecord: any;
+    currentState: string;       
     ulPartRevFromServer: any;
     isTraceBomConfirmed:any;
     specifyUseTraceBom: boolean;
@@ -267,6 +270,16 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
 
     @ViewChild(TipUidFormComponent) tipUidFormComponent: TipUidFormComponent;
 
+    uidForm = new LazyLoadedChildHelper<TipUidFormComponent>();
+    @ViewChild(TipUidFormComponent) set uidFormInit(element: TipUidFormComponent) {
+        this.uidForm.componentSetter(element);
+    }
+
+    dataSegmentFindForm = new LazyLoadedChildHelper<DataSegmentFindFormComponent>();
+    @ViewChild(DataSegmentFindFormComponent) set dataSegmentFindFormInit(element: DataSegmentFindFormComponent) {
+        this.dataSegmentFindForm.componentSetter(element);
+    }
+
 
 	 @ViewChild('upperLevelAuditModal', { static: false }) upperLevelAuditModal: ElementRef;
 
@@ -296,13 +309,13 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
      @ViewChild("modifytcUpperLevelcomments") modifytcUpperLevelcomments: DxHtmlEditorComponent;
      @ViewChild("newUpperLevelCommentsContainer") newUpperLevelCommentsContainer: DxHtmlEditorComponent;
 
-    constructor ( public tcDetailService:TcDetailService, public traceableConfigurationService: TraceableConfigurationService, public domain:TraceableConfigurationDomain, public notificationService: NotificationService ,  public tipSharedService: TipSharedService) {
+    constructor ( public tcDetailService:TcDetailService, public snparamsdomain: SnParamsDomain, public shopfloorexecutiondomain:ShopFloorExecutionDomain, public traceableConfigurationService: TraceableConfigurationService, public domain:TraceableConfigurationDomain, public notificationService: NotificationService ,  public tipSharedService: TipSharedService) {
         super( "tcDetail", domain, traceableConfigurationService, tipSharedService );
         this.tcDetailService = tcDetailService;
         this.notificationService = notificationService;
-        //this.snParamsDomain = snparamsdomain;
+        this.snParamsDomain = snparamsdomain;
         if ( this.domain.isShopFloorTc ) {
-            //this.domain.externalDomain = shopfloorexecutiondomain;
+            this.domain.externalDomain = shopfloorexecutiondomain;
             if ( this.domain.externalDomain ) {
                 this.domain.externalDomain.tab = 'TC';
             }
@@ -320,7 +333,7 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
     }
     ngOnInit(): void {
        super.onInit();
-
+       this.currentState= this.tipSharedService.stateInfoService.getCurrentState();
        this.stateParams = this.tipSharedService.uiRouter.globals.params;
       
        this.self =this;
@@ -3991,7 +4004,7 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
        //angular.element( '#partNumberQuery' ).modal( 'hide' );
     }
 
-    openOperationFindFormModal(forModifyKeyData) {
+    openOperationFindFormModal(forModifyKeyData?:any) {
         this.forModifyKeyData = forModifyKeyData;
         let params = {
             "appliesTo": [ "APPLIES_TO_TC" ]
@@ -4466,7 +4479,7 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
         }
     }
 
-    softWarningClickYes3(isModifying) {
+    softWarningClickYes3(isModifying?:boolean) {
         let flagValues: any = {};
         let recallMethod = false;
         switch (this.errorMessageKeyValue) {
@@ -6161,7 +6174,7 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
                             },
                             "setCellValue": function (rowData, value) {
                                 var newValue = (value == true ? 'T' : 'F');
-                                this.defaultSetCellValue(rowData, newValue);
+                                this.defaultSetCellValue(rowData, newValue, this.tcSelectedRow);
                             }
                         };
                         break;

@@ -24,6 +24,7 @@ import { TipGridDataSource } from '../../tipBasicComponents/grid/gridDataSource.
 import { GridComponent } from '../../tipBasicComponents/grid/grid.component';
 import { GridHelper } from '../../tipBasicComponents/grid/gridHelper.util';
 import { QueryBuilderQueryType, QueryParamsType, QuerySourceType } from '../../tipBasicComponents/query-builder/query-builder.types';
+import DataSource from 'devextreme/data/data_source';
 
 @Component({
 	selector: 'tc-list',
@@ -31,6 +32,7 @@ import { QueryBuilderQueryType, QueryParamsType, QuerySourceType } from '../../t
 })
 export class TcList extends TraceableConfigurationCommonController  implements OnInit, OnDestroy, AfterViewInit{
     tcListGridContainer: string;
+    mapSource: DataSource<any, any>;
     tcListConfigGenericName: string;
     tcCompletionApprovalGridContainer: string;
     tcCompletionApprovalGridGenericName: string;
@@ -152,7 +154,7 @@ export class TcList extends TraceableConfigurationCommonController  implements O
            "addCol":       this.addCol
        };
 
-       //this.loadMapSource();
+       this.loadMapSource();
 
        if (this.domain.externalDomain) {
            this.getTcList();
@@ -207,7 +209,11 @@ export class TcList extends TraceableConfigurationCommonController  implements O
         if (!this.domain.tcList) {
             this.domain.tcList = [];
         }
-        this.tcListGridDataSource.refreshMapSource();
+        //this.tcListGridDataSource.refreshMapSource();
+        this.mapSource = new DataSource({
+            "store":    this.domain.tcList.slice(),
+            "paginate": false
+        });
         this.domain.currentGridResults = this.tcListGridDataSource.getStoredArrayInMapSource();
     }
 

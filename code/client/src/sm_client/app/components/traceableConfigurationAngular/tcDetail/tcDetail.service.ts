@@ -189,12 +189,12 @@ export class TcDetailService {
                 "dataField":    'llPartNumber',
                 "allowEditing": userCanEdit && domain.snPwadmin && domain.snPwadmin.allowLowerConfigInsert == 'T',
                 "caption":      lang['LOWER_LEVEL_PART_NUMBER'],
-                // "calculateCellValue": function ( data ) {
-                //     return data.llPartNumber.toUpperCase();
-                // },
-                // "setCellValue": function ( rowData, value ) {
-                //     this.defaultSetCellValue( rowData, value.toUpperCase() );
-                // }
+                "calculateCellValue": function ( data ) {
+                    return data.llPartNumber.toUpperCase();
+                },
+                "setCellValue": function ( rowData, value, currentRowData ) {
+                    this.defaultSetCellValue( rowData, value.toUpperCase(), currentRowData );
+                },
 
                 "editCellTemplate": 'llPartNumberEditTemplate',
                 "cellTemplate": "llPartNumberViewTemplate",
@@ -252,9 +252,9 @@ export class TcDetailService {
                     let cellvalue = ( data.allowRevDifference == 'T' || data.allowRevDifference == true ) ? true : false;
                     return cellvalue;
                 },
-                "setCellValue": function ( rowData, value ) {
+                "setCellValue": function ( rowData, value, currentRowData ) {
                     var newValue = ( value == true ? 'T' : 'F' ) ;
-                    this.defaultSetCellValue( rowData, newValue );
+                    this.defaultSetCellValue( rowData, newValue, currentRowData );
                 }
             },
             {
@@ -372,9 +372,9 @@ export class TcDetailService {
                     let cellvalue = ( data.traceBySerialNumber == 'T' || data.traceBySerialNumber == true ) ? true : false;
                     return cellvalue;
                 },
-                "setCellValue": function ( rowData, value ) {
+                "setCellValue": function ( rowData, value, currentRowData ) {
                     var newValue = ( value == true ? 'T' : 'F' ) ;
-                    this.defaultSetCellValue( rowData, newValue );
+                    this.defaultSetCellValue( rowData, newValue, currentRowData );
                 }
             },
             {
@@ -387,9 +387,9 @@ export class TcDetailService {
                     let cellvalue = ( data.traceByLotCode == 'T' || data.traceByLotCode == true ) ? true : false;
                     return cellvalue;
                 },
-                "setCellValue": function ( rowData, value ) {
+                "setCellValue": function ( rowData, value, currentRowData ) {
                     var newValue = ( value == true ? 'T' : 'F' ) ;
-                    this.defaultSetCellValue( rowData, newValue );
+                    this.defaultSetCellValue( rowData, newValue, currentRowData );
                 }
             },
             {
@@ -402,9 +402,9 @@ export class TcDetailService {
                     let cellvalue = ( data.traceByDateCode == 'T' || data.traceByDateCode == true ) ? true : false;
                     return cellvalue;
                 },
-                "setCellValue": function ( rowData, value ) {
+                "setCellValue": function ( rowData, value, currentRowData ) {
                     var newValue = ( value == true ? 'T' : 'F' ) ;
-                    this.defaultSetCellValue( rowData, newValue );
+                    this.defaultSetCellValue( rowData, newValue, currentRowData );
                 }
             },
             {
@@ -417,9 +417,9 @@ export class TcDetailService {
                     let cellvalue = ( data.traceByReceiverNumber == 'T' || data.traceByReceiverNumber == true ) ? true : false;
                     return cellvalue;
                 },
-                "setCellValue": function ( rowData, value ) {
+                "setCellValue": function ( rowData, value, currentRowData ) {
                     var newValue = ( value == true ? 'T' : 'F' ) ;
-                    this.defaultSetCellValue( rowData, newValue );
+                    this.defaultSetCellValue( rowData, newValue, currentRowData );
                 }
             },
             {
@@ -432,9 +432,9 @@ export class TcDetailService {
                     let cellvalue = ( data.traceByHeatCode == 'T' || data.traceByHeatCode == true ) ? true : false;
                     return cellvalue;
                 },
-                "setCellValue": function ( rowData, value ) {
+                "setCellValue": function ( rowData, value, currentRowData ) {
                     var newValue = ( value == true ? 'T' : 'F' ) ;
-                    this.defaultSetCellValue( rowData, newValue );
+                    this.defaultSetCellValue( rowData, newValue, currentRowData );
                 }
             },
             {
@@ -447,9 +447,9 @@ export class TcDetailService {
                     let cellvalue = ( data.traceByTraceCode == 'T' || data.traceByTraceCode == true ) ? true : false;
                     return cellvalue;
                 },
-                "setCellValue": function ( rowData, value ) {
+                "setCellValue": function ( rowData, value, currentRowData ) {
                     var newValue = ( value == true ? 'T' : 'F' ) ;
-                    this.defaultSetCellValue( rowData, newValue );
+                    this.defaultSetCellValue( rowData, newValue, currentRowData );
                 }
             },
             {
@@ -462,9 +462,9 @@ export class TcDetailService {
                     let cellvalue = ( data.traceByWorkOrder == 'T' || data.traceByWorkOrder == true ) ? true : false;
                     return cellvalue;
                 },
-                "setCellValue": function ( rowData, value ) {
+                "setCellValue": function ( rowData, value, currentRowData ) {
                     var newValue = ( value == true ? 'T' : 'F' ) ;
-                    this.defaultSetCellValue( rowData, newValue );
+                    this.defaultSetCellValue( rowData, newValue, currentRowData );
                 }
             },
             {
@@ -477,9 +477,9 @@ export class TcDetailService {
                     let cellvalue = ( data.traceByUid == 'T' || data.traceByUid == true ) ? true : false;
                     return cellvalue;
                 },
-                "setCellValue": function ( rowData, value ) {
+                "setCellValue": function ( rowData, value, currentRowData ) {
                     var newValue = ( value == true ? 'T' : 'F' ) ;
-                    this.defaultSetCellValue( rowData, newValue );
+                    this.defaultSetCellValue( rowData, newValue, currentRowData );
                 }
             },
             {
@@ -493,9 +493,9 @@ export class TcDetailService {
                     let cellvalue = ( data.traceByShelfLife == 'T' || data.traceByShelfLife == true ) ? true : false;
                     return cellvalue;
                 },
-                "setCellValue": function ( rowData, value ) {
+                "setCellValue": function ( rowData, value, currentRowData ) {
                     var newValue = ( value == true ? 'T' : 'F' ) ;
-                    this.defaultSetCellValue( rowData, newValue );
+                    this.defaultSetCellValue( rowData, newValue, currentRowData );
                 }
             },
             {
@@ -508,9 +508,9 @@ export class TcDetailService {
                     let cellvalue = ( data.traceByInventoryItemNumber == 'T' || data.traceByInventoryItemNumber == true ) ? true : false;
                     return cellvalue;
                 },
-                "setCellValue": function ( rowData, value ) {
+                "setCellValue": function ( rowData, value, currentRowData ) {
                     var newValue = (value == true || value == 'T') ? 'T' : 'F';
-                    this.defaultSetCellValue( rowData, newValue );
+                    this.defaultSetCellValue( rowData, newValue, currentRowData );
                 }
             },
             {
@@ -537,9 +537,9 @@ export class TcDetailService {
                     let cellvalue = ( data.softwareRequired == 'T' || data.softwareRequired == true ) ? true : false;
                     return cellvalue;
                 },
-                "setCellValue": function ( rowData, value ) {
+                "setCellValue": function ( rowData, value, currentRowData ) {
                     var newValue = ( value == true ? 'T' : 'F' ) ;
-                    this.defaultSetCellValue( rowData, newValue );
+                    this.defaultSetCellValue( rowData, newValue, currentRowData );
                 }
             },
             {
@@ -598,9 +598,9 @@ export class TcDetailService {
                     let cellvalue = ( data.llComponentRelease == 'T' || data.llComponentRelease == true ) ? true : false;
                     return cellvalue;
                 },
-                "setCellValue": function ( rowData, value ) {
+                "setCellValue": function ( rowData, value, currentRowData ) {
                     var newValue = ( value == true ? 'T' : 'F' ) ;
-                    this.defaultSetCellValue( rowData, newValue );
+                    this.defaultSetCellValue( rowData, newValue, currentRowData );
                 }
             },
             {
@@ -675,9 +675,9 @@ export class TcDetailService {
                     let cellvalue = ( data.timeControlledItem == 'T' || data.timeControlledItem == true ) ? true : false;
                     return cellvalue;
                 },
-                "setCellValue": function ( rowData, value ) {
+                "setCellValue": function ( rowData, value, currentRowData ) {
                     var newValue = ( value == true ? 'T' : 'F' ) ;
-                    this.defaultSetCellValue( rowData, newValue );
+                    this.defaultSetCellValue( rowData, newValue, currentRowData );
                 }
             },
             {
@@ -691,9 +691,9 @@ export class TcDetailService {
                     let cellvalue = ( data.lineReplaceableUnit == 'T' || data.lineReplaceableUnit == true ) ? true : false;
                     return cellvalue;
                 },
-                "setCellValue": function ( rowData, value ) {
+                "setCellValue": function ( rowData, value, currentRowData ) {
                     var newValue = ( value == true ? 'T' : 'F' ) ;
-                    this.defaultSetCellValue( rowData, newValue );
+                    this.defaultSetCellValue( rowData, newValue, currentRowData );
                 }
             },
             {
@@ -707,9 +707,9 @@ export class TcDetailService {
                     let cellvalue = ( data.customerReportable == 'T' || data.customerReportable == true ) ? true : false;
                     return cellvalue;
                 },
-                "setCellValue": function ( rowData, value ) {
+                "setCellValue": function ( rowData, value, currentRowData ) {
                     var newValue = ( value == true ? 'T' : 'F' ) ;
-                    this.defaultSetCellValue( rowData, newValue );
+                    this.defaultSetCellValue( rowData, newValue, currentRowData );
                 }
             },
             {
@@ -737,9 +737,9 @@ export class TcDetailService {
                     let cellvalue = ( data.uidConfirmed == 'T' || data.uidConfirmed == true ) ? true : false;
                     return cellvalue;
                 },
-                "setCellValue": function ( rowData, value ) {
+                "setCellValue": function ( rowData, value,currentRowData ) {
                     var newValue = ( value == true ? 'T' : 'F' ) ;
-                    this.defaultSetCellValue( rowData, newValue );
+                    this.defaultSetCellValue( rowData, newValue, currentRowData );
                 }
             },
             {
@@ -826,9 +826,9 @@ export class TcDetailService {
                     let cellvalue = ( data.externallyManaged == 'T' || data.externallyManaged == true ) ? true : false;
                     return cellvalue;
                 },
-                "setCellValue": function ( rowData, value ) {
+                "setCellValue": function ( rowData, value, currentRowData ) {
                     var newValue = ( value == true ? 'T' : 'F' ) ;
-                    this.defaultSetCellValue( rowData, newValue );
+                    this.defaultSetCellValue( rowData, newValue, currentRowData );
                 }
             },
             {

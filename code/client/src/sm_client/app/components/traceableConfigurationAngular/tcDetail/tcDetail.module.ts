@@ -11,6 +11,7 @@ import { PartNumberFindFormModule } from "../../common/findFormAngular/partNumbe
 import { ReceiverFindFormModule } from "../../common/findFormAngular/receiverFindForm/receiverFindForm.module";
 import { SerialAssignFindFormModule } from "../../common/findFormAngular/serialAssignFindForm/serialAssignFindForm.module";
 import { WorkOrderFindFormModule } from "../../common/findFormAngular/workOrderFindForm/workOrderFindForm.module";
+import { TipZoomMemoFormModule } from "../../common/tipZoomMemoForm/tipZoomMemoForm.module";
 
 import { TipUidFormModule } from "../../common/uidFormAngular/tipUidForm.module";
 import { GridModule } from "../../tipBasicComponents/grid/grid.module";
@@ -43,6 +44,7 @@ import { TcDetailState } from "./tcDetail.state";
     PartNumberFindFormModule,
     TipAttachmentBarModule,
     DxHtmlEditorModule,
+    TipZoomMemoFormModule,
     
     
     UIRouterModule.forChild({
