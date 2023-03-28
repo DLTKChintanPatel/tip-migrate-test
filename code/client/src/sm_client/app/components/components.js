@@ -14,7 +14,7 @@ import 'devextreme/dist/js/dx.all';
 import './serializedTestInspection/snGeneral/serialNumAssignments/serialNumAssignments';
 //import './serializedTestInspection/snProcess/viewDpmResults/viewDpmResults';
 //import './serializedTestInspection/snProcess/internalCustSerialNumRel/internalCustSerialNumRel';
-import './serializedTestInspection/snModuleSetup/snParams/snParams';
+// import './serializedTestInspection/snModuleSetup/snParams/snParams';
 // import './serializedTestInspection/snModuleSetup/snNotificationTemplate1/snNotificationTemplate';
 // import './nonconformance/ncAdministration/ncTypeSetup/ncTypeSetup';
 // import './complaintHandling/complaintHandling';
@@ -274,8 +274,8 @@ export default angular.module('app.components', [
     // 'app.massdocreassignment',
     // 'app.configurationInterface',
     // tcSessionVariables.name,
-    //'app.viewdpmresults',
-    'app.snparams',
+    // 'app.viewdpmresults',
+    // 'app.snparams',
     // 'app.snnotificationtemplate',
     //'app.traceelementstatus',
     // 'app.internalcustserialnumrel',

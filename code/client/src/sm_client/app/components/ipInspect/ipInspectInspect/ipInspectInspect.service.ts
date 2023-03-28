@@ -491,9 +491,9 @@ export  class IpInspectInspectService {
                     let cellvalue = (rdata.faiComplete == 'T' || rdata.faiComplete == true) ? true : false;
                     return cellvalue;
                 },
-                "setCellValue": function (rowData, value) {
+               "setCellValue": function (rowData, value, currentRowData) {
                     var newValue = (value == true ? 'T' : 'F');
-                    this.defaultSetCellValue(rowData, newValue);
+                    this.defaultSetCellValue(rowData, newValue, currentRowData);
                 }
             },
             {

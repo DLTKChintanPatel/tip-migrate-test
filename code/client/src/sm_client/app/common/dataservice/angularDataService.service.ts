@@ -2607,6 +2607,8 @@ import { TraceableIndenturedViewResponseDTO } from './dto/traceableIndenturedVie
 import { traceableConfigurationCompleteRequestDTO } from './dto/traceableConfigurationCompleteRequestDTO.model';
 import { TraceableConfigurationUpdateLowerLevelRequestDTO } from './dto/traceableConfigurationUpdateLowerLevelRequestDTO.model';
 import { StandaloneTcCreateRequestDTO } from './dto/standaloneTcCreateRequestDTO.model';
+import { UpdateSnSetupRequestDTO } from './dto/updateSnSetupRequestDTO.model';
+import { SnParamsHistListResponseDTO } from './dto/snParamsHistListResponseDTO.model';
 
 
 const HTTP = new WeakMap();
@@ -11287,6 +11289,14 @@ getSecGrpToRskTypeRelList(params: SecGrpRelListRequestDTO) {
 
     createIndependentTcRecord(params: StandaloneTcCreateRequestDTO) {
         return this.doPut<TcCreateResponseDTO>('tc/standaloneCreate', params);
+    }
+
+    updateSnSetup(params: UpdateSnSetupRequestDTO) {
+        return this.doPut<UpdateSnSetupRequestDTO>('sn/updateSnSetup', params);
+    }
+
+    getSnParamsHistList() {
+        return this.doPut<SnParamsHistListResponseDTO>('sn/snParamsHistList');
     }
 
 }

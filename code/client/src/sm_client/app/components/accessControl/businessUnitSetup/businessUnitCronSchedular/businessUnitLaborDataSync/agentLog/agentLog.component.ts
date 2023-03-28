@@ -139,7 +139,7 @@ export class AgentLogComponent extends BusinessUnitLaborDataSyncCommonController
     getGridConfigs(): TipGridConfig<AgentLogDTO> {
         let gridConfig = GridComponent.getGridDefaultConfig(this.gridAgentLogContainer); //Load default config from Grid Component
         gridConfig.columns = this.agentLogService.getAgentLogGridColumns(this.vari[0]);
-        gridConfig.dataSource = this.customStore;
+        gridConfig.dataSource = this.customStore as any;
         gridConfig.remoteOperations = {
             "paging": true
         }; 
@@ -228,12 +228,12 @@ export class AgentLogComponent extends BusinessUnitLaborDataSyncCommonController
     }
 
     isScheduleTypePopulated() {
-        let laborOptionsData = lodash.cloneDeep(lodash.get(this.domain.agentData, `agentOptions['TLaborDataSyncOptions.Data']`, {}));
+        let laborOptionsData: any = lodash.cloneDeep(lodash.get(this.domain.agentData, `agentOptions['TLaborDataSyncOptions.Data']`, {}));
         return !isNullOrEmptyString(laborOptionsData.ScheduleType);
     }
 
     isAPIConnectionFieldsNotPopulated() {
-        let laborOptionsData = lodash.cloneDeep(lodash.get(this.domain.agentData, `agentOptions['TLaborDataSyncOptions.Data']`, {}));
+        let laborOptionsData: any = lodash.cloneDeep(lodash.get(this.domain.agentData, `agentOptions['TLaborDataSyncOptions.Data']`, {}));
         return isNullOrEmptyString(laborOptionsData.Username) || isNullOrEmptyString(laborOptionsData.Password)
             || isNullOrEmptyString(laborOptionsData.ApiUrl) || isNullOrEmptyString(laborOptionsData.ApiKey);
     }
