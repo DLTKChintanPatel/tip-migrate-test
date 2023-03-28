@@ -11,6 +11,7 @@ import { AccessControlModuleModule } from "../../../common/moduleSetupAngular/ac
 import { AdvProductQualityModuleModule } from "../../../common/moduleSetupAngular/advProductQualityModule/advProductQualityModule.module";
 import { AuditManagementModuleModule } from "../../../common/moduleSetupAngular/auditManagementModule/auditManagementModule.module";
 import { ChangeManagementModuleModule } from "../../../common/moduleSetupAngular/changeManagementModule/changeManagementModule.module";
+import { TrainingManagementModuleModule } from "../../../common/moduleSetupAngular/trainingManagementModule/trainingManagementModule.module";
 
 @NgModule({
   imports: [
@@ -22,6 +23,7 @@ import { ChangeManagementModuleModule } from "../../../common/moduleSetupAngular
     AdvProductQualityModuleModule,
     AuditManagementModuleModule,
     ChangeManagementModuleModule,
+    TrainingManagementModuleModule,
     UIRouterModule.forChild({
       states: [
         menuItemAccessDetailsState

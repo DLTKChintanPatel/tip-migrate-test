@@ -2538,6 +2538,7 @@ import { LoggedInUsersHistResponseDTO } from './dto/loggedInUsersHistResponseDTO
 import { LoggedInUsersResponseDTO } from './dto/loggedInUsersResponseDTO.model';
 import { AccessControlModuleResponseDTO } from './dto/accessControlModuleResponseDTO.model';
 import { AmPwadminResponseDTO } from './dto/amPwadminResponseDTO.model';
+import { SaveTrainingManagementModuleDTO } from './dto/saveTrainingManagementModuleDTO.model';
 
 
 const HTTP = new WeakMap();
@@ -11025,7 +11026,13 @@ export class AngularDataService {
         return this.doPut('saveauditmanagementmoduledata', params);
     }
 
-    
-    
+    getModuleSetupDataForTM(params: ModuleSetupRequestDTO) {
+        return this.doPut<TmPwAdminResponseDTO>('getmodulesetupdata', params);
+    }
+
+    saveOrUpdateTrainingManagementModule(params: SaveTrainingManagementModuleDTO) {
+        return this.doPut<TmPwAdminResponseDTO>('savetrainingmanagementmoduledata', params);
+    }
+
 }
 

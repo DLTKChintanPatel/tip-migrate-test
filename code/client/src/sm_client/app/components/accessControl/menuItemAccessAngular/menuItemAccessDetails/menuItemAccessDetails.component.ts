@@ -44,6 +44,7 @@ import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedC
 import { AdvProductQualityModuleComponent } from '../../../common/moduleSetupAngular/advProductQualityModule/advProductQualityModule.components';
 import { AuditManagementModuleComponent } from '../../../common/moduleSetupAngular/auditManagementModule/auditManagementModule.component';
 import { ChangeManagementModuleComponent } from '../../../common/moduleSetupAngular/changeManagementModule/changeManagementModule.component';
+import { TrainingManagementModuleComponent } from '../../../common/moduleSetupAngular/trainingManagementModule/trainingManagementModule.component';
 
 export interface ExtendedAcMenuItemDTO extends AcMenuItemDTO {
     level?: number;
@@ -98,6 +99,11 @@ export class MenuItemAccessDetails extends MenuItemAccessCommonController implem
     changeManagementModule = new LazyLoadedChildHelper<ChangeManagementModuleComponent>();
     @ViewChild(ChangeManagementModuleComponent) set changeManagementModuleComponentInit(element: ChangeManagementModuleComponent) {
         this.changeManagementModule.componentSetter(element);
+    }
+
+    trainingManagementModule = new LazyLoadedChildHelper<TrainingManagementModuleComponent>();
+    @ViewChild(TrainingManagementModuleComponent) set trainingManagementModuleInit(element: TrainingManagementModuleComponent) {
+        this.trainingManagementModule.componentSetter(element);
     }
 
 
@@ -616,6 +622,12 @@ export class MenuItemAccessDetails extends MenuItemAccessCommonController implem
         });
     }
 
+    loadTrainingManagementModule(){
+        this.trainingManagementModule.loadComponent().then(element => {
+            element.openTrainingManagementModule(this.domain.currentSelectedSecurityGroupRecord.securityGroup, 'TM');
+        });
+    }
+
 
 
     // TODO: Integrate when module setups are migrated
@@ -680,6 +692,9 @@ export class MenuItemAccessDetails extends MenuItemAccessCommonController implem
         //         break;
             case "CM":
                 this.loadchangeManagementModule();
+                break;
+	    case "TM":
+                this.loadTrainingManagementModule();
                 break;
              default:
                  break;
