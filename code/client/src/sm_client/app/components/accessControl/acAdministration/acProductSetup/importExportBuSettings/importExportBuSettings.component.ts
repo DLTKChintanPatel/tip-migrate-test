@@ -18,7 +18,7 @@ import { ImportExportbuSettingsCommonController } from './importExportBuSettings
 
 @Component({
     selector: 'import-export-bu-settings',
-    templateUrl: './importexportBuSettings.html',
+    templateUrl: './importExportBuSettings.html',
 })
 export class ImportExportBuSettingsComponent extends ImportExportbuSettingsCommonController implements OnInit, OnDestroy, AfterViewInit {
     messageDialogBoxService: MessageDialogBoxAngularService;
@@ -560,7 +560,7 @@ export class ImportExportBuSettingsComponent extends ImportExportbuSettingsCommo
         this.inputElement.click();
     }
 
-    loadFileNames() {
+    loadFileNames(): void {
         this.documentNames = [];
         if (!this.fileRef) {
             return;
@@ -591,7 +591,7 @@ export class ImportExportBuSettingsComponent extends ImportExportbuSettingsCommo
             });
     }
 
-    openLogs() {
+    openLogs(): void {
         this.exportImportLogComponent.initialize();
     }
 }

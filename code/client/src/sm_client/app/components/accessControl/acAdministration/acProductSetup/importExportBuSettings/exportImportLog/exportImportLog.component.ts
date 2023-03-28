@@ -39,6 +39,7 @@ export class ExportImportLogComponent implements OnInit, OnDestroy {
         public domain: ImportExportBuSettingsDomain, public tipSharedService: TipSharedService) {
         this.messageDialogBoxService = this.tipSharedService.messageDialogBoxAngularService;
     }
+
     ngOnInit(): void {
         this.queryData = {};
         this.exportImportLogList = [];
@@ -47,6 +48,7 @@ export class ExportImportLogComponent implements OnInit, OnDestroy {
         this.userData = this.tipSharedService.angularDataService.getUser().getUserData();
         this.vari = this.tipSharedService.angularDataService.returnLanguage();
     }
+    
     ngOnDestroy(): void {
 
     }
@@ -121,7 +123,7 @@ export class ExportImportLogComponent implements OnInit, OnDestroy {
     getGridConfigs(): TipGridConfig<any> {
         let gridConfig: TipGridConfig<any> = GridComponent.getGridDefaultConfig(this.exportImportLogGridContainer);
         gridConfig.columns = this.exportImportLogService.getLogGridColumns(this.lang);
-        gridConfig.dataSource = this.customStore;
+        gridConfig.dataSource = this.customStore as any;
         gridConfig.remoteOperations = {
             "paging": true
         };
