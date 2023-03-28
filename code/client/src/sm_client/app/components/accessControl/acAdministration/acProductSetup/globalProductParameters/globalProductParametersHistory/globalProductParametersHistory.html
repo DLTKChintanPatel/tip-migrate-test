@@ -1,5 +1,17 @@
+<!-- --ignore-html-conversion -->
 <div role="tabpanel" class="tab-pane active white-bk" id="globProdParamHistory">
-    <tipgrid gridcontainer="vm.historyGridContainer" gridconfig="vm.historyGridConfig"
-        results="vm.domain.historyGridData" gridcanedit="vm.gridCanEdit" lang="vm.vari[0]" pagescope="vm">
-    </tipgrid>
+    <div class=" white-bk" style="padding:20px">
+        <div class="row">
+            <div class='col-xs-12'>
+                <tip-grid-angular
+                        [gridContainer]="gridContainer"
+                        [gridConfig]="gridConfig"
+                        [results]="domain.originalGridData"
+                        [lang]="vari[0]"
+                        [stateGenericName]="gridGenericName"
+                        [gridHelper]="gridHelper">
+                </tip-grid-angular>
+            </div>
+        </div>
+    </div>
 </div>

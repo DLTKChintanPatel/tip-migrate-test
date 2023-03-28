@@ -76,7 +76,7 @@ class BaseComponentController {
     workOrderStatusList: any;
     workOrderStatusListWithEmptyString: any;
 
-    constructor(public name: string, public dataService: DataService, public uiRouter: UIRouter, 
+    constructor(public name: string, public dataService: DataService, public uiRouter: UIRouter,
         domain: DomainInterface|null, public tipSharedService: TipSharedService) {
         USER.set(this, dataService.getUser());
         this.initialize();
@@ -481,7 +481,7 @@ class BaseComponentController {
     }
 /**
  * @deprecated
- * 
+ *
  * Try to use the util method instead
  */
     isNullOrEmptyZeroAsNotNull(field) {
@@ -904,7 +904,7 @@ class BaseComponentController {
     }
 
     /**
-     *  @deprecated 
+     *  @deprecated
      * Instead use the util method
     */
     isNullOrUndefined(field) {
@@ -912,7 +912,7 @@ class BaseComponentController {
     }
 
     /**
-     *  @deprecated 
+     *  @deprecated
      * Instead use the util method
     */
     isNullOrEmpty(field) {
@@ -1179,7 +1179,7 @@ class BaseComponentController {
     }
 
     // Record Lock
-    
+
 
     fetchRecordLockStatus(sn, moduleCode) {
         let params = {
@@ -1431,7 +1431,7 @@ class BaseComponentController {
     }
 
     getBUIntegratedInterfaceInfo(mrpType: string): Promise<boolean> {
-     
+
         if (!this.userData.interfaceProfileListForCurrentBU) {
             let response = this.getBUIntegratedInterfaceInfoFromDBPromise();
             return  firstValueFrom(response).then(data => {
@@ -1724,6 +1724,11 @@ class BaseComponentController {
                 return address;
             });
         }
+    }
+
+    setMegaColor(color) {
+        let root = document.querySelector(':root');
+        //root.style.setProperty('--mega-color', color);
     }
 
     updateRecordLockWithNewSession(moduleCode: string, lockSn: number, {

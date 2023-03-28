@@ -16,7 +16,7 @@ import logEventsList from './logEventsList/logEventsList';
 import logEventsLogEvent from './logEventsLogEvent/logEventsLogEvent';
 import logEventsViewEvent from './logEventsViewEvent/logEventsViewEvent';
 import logEventsDomain from './logEvents.domain';
-import eventsDomain from './../codeMaintenance/events/events.domain';
+//import eventsDomain from './../codeMaintenance/events/events.domain';
 
 import 'angular-ui-sortable';
 
@@ -45,6 +45,6 @@ let logEvents = angular.module('logEvents', [
     })
     .directive('logevents', logEventsComponent)
     .factory('logeventsdomain', logEventsDomain.factory)
-    .factory( 'eventsdomain', eventsDomain.factory )
+    //.factory( 'eventsdomain', eventsDomain.factory )
     .factory('logEventsService', logEventsService.factory);
 export default logEvents;

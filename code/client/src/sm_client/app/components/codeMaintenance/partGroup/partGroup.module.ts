@@ -15,11 +15,6 @@ import { FormsModule } from "@angular/forms";
 @NgModule({
   imports: [
     CommonModule,
-    UIRouterModule.forChild({
-      states: [
-        partGroupState
-      ]
-    }),
     PartGroupQueryModule,
     PartGroupListModule,
     PartGroupFormViewModule,
@@ -27,7 +22,12 @@ import { FormsModule } from "@angular/forms";
     GenericCodeMaintenanceHeaderButtonRowModule,
     GenericCodeMaintenanceTabsModule,
     PartGroupClauseCodeRelationModule,
-    FormsModule
+    FormsModule,
+    UIRouterModule.forChild({
+      states: [
+        partGroupState
+      ]
+    }),
   ],
   declarations: [ PartGroup ],
   entryComponents: []
