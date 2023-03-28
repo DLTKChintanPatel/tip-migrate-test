@@ -15,7 +15,7 @@ import { GtProcessCommonController } from '../gtProcessCommon.controller';
 import { GtProcessService } from '../gtProcess.service';
 import { GRID_CONTAINERS_GENERIC_NAMES, MESSAGE_DIALOG_BOX } from '../../common/enums-angular';
 import { SkillLevelListByLogInIdRequestDTO } from 'src/sm_client/app/common/dataservice/dto/skillLevelListByLogInIdRequestDTO.model';
-import { getGridInstance, GridComponent } from '../../tipBasicComponents/grid/grid.component';
+import { GridComponent } from '../../tipBasicComponents/grid/grid.component';
 import lodash from 'lodash';
 import { GridHelper } from '../../tipBasicComponents/grid/gridHelper.util';
 import { TipGridConfig } from '../../tipBasicComponents/grid/grid.types';
@@ -36,6 +36,7 @@ import angular from 'angular';
 import { CleanUpEvents, StateTransitionInfo } from '../../baseComponent.controller';
 import { TipAuditTrailComponent } from '../../tipProcessComponents/tip-audit-trail/tip-audit-trail.component';
 import { NotificationService } from 'src/sm_client/app/common/notification/notification.svc';
+import { firstValueFrom } from 'src/sm_client/app/utils/observableUtils';
 
 @Component({
 	selector: 'gt-process-query',
@@ -63,14 +64,13 @@ export class GtProcessToolCriteria extends GtProcessCommonController implements 
     reqToolListingData: any[];
     toolNumEntry: { toolNum: string; toolNumDesc: string; toolBeingValidated: boolean; };
     criteriaToolUsageData: any[];
-    $state: any;
     gtCritToolData: any[];
     validationData: any;
     validatingSkillLevel: boolean;
     validatingSkillLevelValue: any;
     validatingSkillLevelValueSn: any;
     findFormLoaded: any;
-    selectedCriteria: any;
+    selectedCriteria: any = {};
     screenViewOnly: any;
     loggedInUserSkillLevels: any[];
     resultRemarksAttachSettings: TipAttachmentSettings;
@@ -87,12 +87,12 @@ export class GtProcessToolCriteria extends GtProcessCommonController implements 
     validatingSKillLevelValueSn: any;
     validatedCriteria: any;
     selectedGtToolCriteria: any;
-    insertCriteriaObj: any;
+    insertCriteriaObj: any = {};
     updateBlankCriteria: boolean;
     instructionsEditMemo: any;
 
     gtToolCriteriaGridDataGridHelper:  GridHelper;
-    @ViewChild('gtToolCriteriaGrid') gtToolCriteriaGrid: GridComponent;
+    @ViewChild("gtToolCriteriaGrid") gtToolCriteriaGrid: GridComponent;
     @ViewChild("instructionAttachment") instructionAttachmentBar: TipAttachmentBarComponent;
     @ViewChild("resultRemarksAttachment") resultRemarksAttachmentBar: TipAttachmentBarComponent;
     @ViewChild("instructionEditAttachment") instructionEditAttachmentBar: TipAttachmentBarComponent;
@@ -179,7 +179,7 @@ export class GtProcessToolCriteria extends GtProcessCommonController implements 
 
         this.subscribeToEventQueueService(this.domain as any, 'GT_PROCESS_CHANGED', function () {
             self.domain.resetToolCriteria();
-            self.$state.go(self.$state.current, {}, { "reload": self.$state.current });
+            //self.$state.go(self.$state.current, {}, { "reload": self.$state.current });
         } );
     }
 
@@ -251,7 +251,7 @@ export class GtProcessToolCriteria extends GtProcessCommonController implements 
             "loginId":      this.userData.loginId,
             "businessUnit": this.userData.businessUnit
         };
-        return this.gtProcessToolCriteriaService.getSkillLevelListByLoginId(params).subscribe(data => {
+        return firstValueFrom(this.gtProcessToolCriteriaService.getSkillLevelListByLoginId(params)).then(data => {
             if (data.message) {
                 this.messageDialogBoxService.show(this.getVariMessage(data.message), MESSAGE_DIALOG_BOX.OK);
             } else if (data.skillLevelsByLoginId && data.skillLevelsByLoginId.length > 0) {
@@ -312,7 +312,7 @@ export class GtProcessToolCriteria extends GtProcessCommonController implements 
     setScreenViewOnly() {
         this.screenViewOnly = true;
         this.resultRemarksAttachSettings.isViewOnly = true;
-        let datagrid = getGridInstance(this.gtToolCriteriaGridContainer);
+        let datagrid = this.gtToolCriteriaGrid.getGridInstance();
         datagrid.option("editing.allowUpdating", false);
     }
 
@@ -338,7 +338,7 @@ export class GtProcessToolCriteria extends GtProcessCommonController implements 
         gridConfig.onContentReady = ( e ) => {
             $log.info( 'onContentReady', e );
             superOnContentReady( e);
-            this.gridInstance = getGridInstance( this.gtToolCriteriaGridContainer );
+            this.gridInstance = this.gtToolCriteriaGrid.getGridInstance();
             if (this.gtToolCriteriaGridData && this.gtToolCriteriaGridData.length > 0) {
                 //var keys = this.gridInstance.getSelectedRowKeys();
                 if ( !this.selectedCriteria || !this.selectedRowIndex ) {
@@ -682,12 +682,12 @@ export class GtProcessToolCriteria extends GtProcessCommonController implements 
 
     expandGtInspectGrid() {
         this.showInspectionText = false;
-        getGridInstance(this.gtToolCriteriaGridContainer).option('height', 750);
+        this.gtToolCriteriaGrid.getGridInstance().option('height', 750);
     }
 
     shrinkGtInspectGrid() {
         this.showInspectionText = true;
-        getGridInstance(this.gtToolCriteriaGridContainer).option('height', 500);
+        this.gtToolCriteriaGrid.getGridInstance().option('height', 500);
     }
 
     attachmentBarSetup () {
@@ -959,7 +959,7 @@ export class GtProcessToolCriteria extends GtProcessCommonController implements 
         this.saveCritRows().then( ()=> {
             this.selectedRowIndex++;
             this.selectedCriteria = this.gtToolCriteriaGridData[this.selectedRowIndex];
-            let dataGrid = getGridInstance( this.gtToolCriteriaGridContainer );
+            let dataGrid = this.gtToolCriteriaGrid.getGridInstance();
             dataGrid.selectRows(this.selectedCriteria, false );
         });
     }
@@ -1013,7 +1013,7 @@ export class GtProcessToolCriteria extends GtProcessCommonController implements 
                 this.gtToolCriteriaGridData = this.domain.toolCriteria ? this.domain.toolCriteria : [];
                 this.selectedRowIndex--;
                 this.selectedCriteria = this.gtToolCriteriaGridData[this.selectedRowIndex];
-                let dataGrid = getGridInstance( this.gtToolCriteriaGridContainer );
+                let dataGrid = this.gtToolCriteriaGrid.getGridInstance();
                 dataGrid.selectRows(this.selectedCriteria, false );
             });
         } else {
@@ -1165,7 +1165,7 @@ export class GtProcessToolCriteria extends GtProcessCommonController implements 
         };
         this.domain.validationMap.set(key, mapEntry);
         if (validation) {
-            getGridInstance(this.gtToolCriteriaGridContainer).selectRows([ this.validationData ], false);
+            this.gtToolCriteriaGrid.getGridInstance().selectRows([ this.validationData ], false);
             this.validationData.hasBeenOverridden = this.validationData.skillLevel ? (whoApproved ? true : false) : false;   //Set to true only if criteria require skill level
             if (this.validationData.hasBeenOverridden) {
                 this.validationData.overrideComments = overrideComments;
@@ -1232,7 +1232,7 @@ export class GtProcessToolCriteria extends GtProcessCommonController implements 
                 this.selectedRowIndex--;
             }
             this.selectedCriteria = this.gtToolCriteriaGridData[this.selectedRowIndex];
-            let dataGrid = getGridInstance( this.gtToolCriteriaGridContainer );
+            let dataGrid = this.gtToolCriteriaGrid.getGridInstance();
             dataGrid.selectRows(this.selectedCriteria, false );
         });
     }
@@ -1466,7 +1466,7 @@ export class GtProcessToolCriteria extends GtProcessCommonController implements 
                         this.messageDialogBoxService.show("WARN_ON_NAVIGATION", MESSAGE_DIALOG_BOX.YESNO).then(response => {
                             if (response == MESSAGE_DIALOG_BOX.YES) {
                                 this.domain.recordEdited = false;
-                                this.$state.go(goingTo, {});
+                                this.tipSharedService.uiRouter.stateService.go(goingTo, {});
                                 if (this.domain.gtSelectRow && this.domain.gtSelectRow.gtsn > 0) {
                                     super.unlockRecord(this.domain.gtSelectRow.gtsn);
                                 }

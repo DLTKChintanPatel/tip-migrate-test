@@ -4464,7 +4464,7 @@ class AppController extends ComponentController {
                             {
                                 "isVisible":    this.userCanViewPageForGt('GTfrmGTCalibration231'),
                                 "name":         lang.GT_PROCESS,
-                                "url":          "app.gtprocess.gtprocessident", // app.gageandtool.gtprocess
+                                "url":          "app.gtprocess.gtprocesstoolcriteria", // app.gageandtool.gtprocess
                                 "parentName":   "app.gtprocess",
                                 "accessType":   !this.userData.gtData.gtAccessMap && isFromFav ? "E" : this.userData.gtData.gtAccessMap.GTfrmGTCalibration231 ? this.userData.gtData.gtAccessMap.GTfrmGTCalibration231.accessType : "N",
                                 "moduleName":   "GT",
