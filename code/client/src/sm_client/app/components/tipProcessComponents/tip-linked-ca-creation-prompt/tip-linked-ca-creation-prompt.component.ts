@@ -39,6 +39,8 @@ import { ExtendedChRecordType } from '../../complaintHandling/complaintHandlingC
 import { ChEvaluationDTO } from 'src/sm_client/app/common/dataservice/dto/chEvaluationDTO.model';
 import { CmRecord } from 'src/sm_client/app/common/dataservice/domain/cmRecord.model';
 import { isNullOrEmpty } from 'src/sm_client/app/utils/objectUtils';
+import { LinkedCaCreationRskRecordType } from '../../riskManagement/rskTaskPlan/rskTaskPlan.component';
+import { ExtendedFmeRecord } from '../../failureModeEffects/failureModeEffects.domain';
 
 export type LinkedCaCreationParams = {
 	parentLines?: LinkedCaCreationLineLetterType[];
@@ -70,7 +72,7 @@ export type LinkedCaCreationLineLetterType = (NcLineItem | ChEvaluationDTO) & {
 	moduleType?: string
 }  & {[key: string]: any};
 
-export type LinkedCaCreationParentRecordType = (Nonconform | ExtendedChRecordType | CmRecord) & {[key: string]: any}; // TODO Migration: add other record types when they are migrated (RSK, FME, CA)
+export type LinkedCaCreationParentRecordType = (Nonconform | ExtendedChRecordType | CmRecord | LinkedCaCreationRskRecordType | ExtendedFmeRecord) & {[key: string]: any}; // TODO Migration: add other record types when they are migrated (FME, CA)
 
 export interface caTypeRelations extends BaseDTO {
     caRelation?: (CaRelationDTO & RskCaRelationDTO)[];
@@ -91,7 +93,7 @@ export type LinkedCaRecordCreateParams = {
 	modLinkNum: string;
 	screenName: string;
 	moduleSn: number;
-	fromModuleName: string;
+	fromModule: string;
 	customElementsData: NcCustomData[];
 }
 
@@ -144,6 +146,7 @@ export class TipLinkedCaCreationPromptComponent implements OnInit, AfterViewInit
 	descriptionText: string;
 	discrepSourceModule: string;
 	caTypeListGridConfig: TipGridConfig<CaType>;
+	parentModule: string | undefined;
 
 	constructor(private dataService: DataService, private tipSharedService: TipSharedService, private uiRouter: UIRouter, private stateInfoService: StateInfoService) { 
   	}
@@ -240,15 +243,15 @@ export class TipLinkedCaCreationPromptComponent implements OnInit, AfterViewInit
 
 	initCA(): void {
 		let prom: Promise<void>;
-		if (this.isNcLikeModule(this.params.parentModule)) {
+		if (this.isNcLikeModule(this.parentModule)) {
 			let promise1: Promise<caTypeRelations>;
-			if (this.params.parentModule == 'NC') {
+			if (this.parentModule == 'NC') {
 				promise1 = this.initNc();
-			} else if (this.params.parentModule == 'FME') {
+			} else if (this.parentModule == 'FME') {
 				promise1 = this.initFme();
-			} else if (this.params.parentModule == 'RSK') {
+			} else if (this.parentModule == 'RSK') {
 				promise1 = this.initRsk();
-			} else if (this.params.parentModule == 'CM') {
+			} else if (this.parentModule == 'CM') {
 				promise1 = this.initCm();
 			}
 
@@ -258,7 +261,7 @@ export class TipLinkedCaCreationPromptComponent implements OnInit, AfterViewInit
 				} else {
 					let intersect: CaType[] = [];
 					if (data.caRelation && data.caRelation.length > 0 && data.caTypeList && data.caTypeList.length > 0) {
-						if (this.params.parentModule == 'RSK') {
+						if (this.parentModule == 'RSK') {
 							data.caRelation = data.caRelation.filter(relation => relation.riskImpact == this.params.parentRecord.maxRiskImpact);
 						}
 						for (let i = 0 ; i < data.caRelation.length ; i++) {
@@ -486,7 +489,7 @@ export class TipLinkedCaCreationPromptComponent implements OnInit, AfterViewInit
 				this.saveCustomElementsAttachment().then(() => {
 				//Return if no parentRecordSelected
 					let modLinkNum;
-					switch (this.params.parentModule) {
+					switch (this.parentModule) {
 						case 'NC':
 							modLinkNum = this.params.parentRecord.ncnumber;
 							break;
@@ -537,7 +540,7 @@ export class TipLinkedCaCreationPromptComponent implements OnInit, AfterViewInit
 							"mslLevel":             this.params.parentRecord[this.params.propertyMap.get("mslLevel")] ? this.params.parentRecord[this.params.propertyMap.get("mslLevel")] : '',
 							"caPartCriticality":    this.params.parentRecord[this.params.propertyMap.get("caPartCriticality")] ? this.params.parentRecord[this.params.propertyMap.get("caPartCriticality")] : '',
 							"caPriority":           this.params.parentRecord[this.params.propertyMap.get("caPriority")] ? this.params.parentRecord[this.params.propertyMap.get("caPriority")] : '',
-							"modLinkFrom":          this.params.parentModule,
+							"modLinkFrom":          this.parentModule,
 							"modLinkSn":            this.params.parentRecord[this.params.propertyMap.get("modLinkSn")] ? this.params.parentRecord[this.params.propertyMap.get("modLinkSn")] : 0,
 							"caWhoResp":            this.userData.loginId,
 							"caLocation":           this.params.parentRecord[this.params.propertyMap.get("caLocation")] ? this.params.parentRecord[this.params.propertyMap.get("caLocation")] : '',
@@ -566,7 +569,7 @@ export class TipLinkedCaCreationPromptComponent implements OnInit, AfterViewInit
 						"modLinkNum":           modLinkNum,
 						"screenName":           this.params.screenName,
 						"moduleSn":             this.params.moduleSn,
-						"fromModuleName":       this.params.moduleName,
+						"fromModule":           this.params.moduleName,
 						"customElementsData":   this.customElementsData
 					};
 
@@ -577,7 +580,7 @@ export class TipLinkedCaCreationPromptComponent implements OnInit, AfterViewInit
 						let loadExistingDiscrepancyData = !this.shouldLoadDefaultDiscrepancyData(this.params.parentLines[index]);
 						if (loadExistingDiscrepancyData) {
 							this.attachmentGrp = 0;
-							let promise = this.setAttachmentDataFromOtherModule(this.params.parentLines[index], this.params.parentModule).then(()=>{
+							let promise = this.setAttachmentDataFromOtherModule(this.params.parentLines[index], this.parentModule).then(()=>{
 								this.params.parentLines[index].defaultAttachmentGrp = this.attachmentGrp;
 							});
 							processPromises.push(promise);
@@ -614,7 +617,7 @@ export class TipLinkedCaCreationPromptComponent implements OnInit, AfterViewInit
 			"letterFieldName": this.params.letterFieldName,
 			"parentRecord":    this.params.parentRecord
 		};
-		this.uiRouter.stateService.go('app.correctiveaction.caidentification', { "caType": caType, "caReturnState": this.stateInfoService.getCurrentState(), "fromModule": this.params.parentModule, "caDataInfo": caDataInfo, "isCreateFromOtherMod": true  });
+		this.uiRouter.stateService.go('app.correctiveaction.caidentification', { "caType": caType, "caReturnState": this.stateInfoService.getCurrentState(), "fromModule": this.parentModule, "caDataInfo": caDataInfo, "isCreateFromOtherMod": true  });
 		
 	}
 
@@ -814,6 +817,7 @@ export class TipLinkedCaCreationPromptComponent implements OnInit, AfterViewInit
 
 	openLinkedCaCreationPrompt(params: LinkedCaCreationParams): void {
 		this.params = params;
+		this.parentModule = this.params.currentModule;
         this.caTypeListGridConfig = this.getCaTypeListGridConfigs();
 		this.createCa();
 	}

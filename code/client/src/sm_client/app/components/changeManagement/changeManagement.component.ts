@@ -18,7 +18,7 @@ import { MfgPlanFindFormComponent } from "../common/findFormAngular/mfgPlanFindF
 import { TipInfoDrilldownComponent } from "../common/tipInfoDrilldown/tipInfoDrilldown.component";
 import { TipAuditTrailComponent } from "../tipProcessComponents/tip-audit-trail/tip-audit-trail.component";
 import { CmDeleteRequestDTO } from "../../common/dataservice/dto/cmDeleteRequestDTO.model";
-import { GRID_CONTAINERS_GENERIC_NAMES } from "../common/enums-angular";
+import { FIND_FORM_USE_CASES, GRID_CONTAINERS_GENERIC_NAMES, INFO_DRILLDOWN_TYPE, MESSAGE_DIALOG_BOX } from "../common/enums-angular";
 import { TipAttachmentBarComponent } from "../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
 import { CmProcessStatusRequestDTO } from "../../common/dataservice/dto/cmProcessStatusRequestDTO.model";
 import { ReassigneeFindFormComponent, ReassignFindFormReassignEvent } from "../common/findFormAngular/reassigneeFindForm/reassigneeFindForm.component";
@@ -100,6 +100,8 @@ export class ChangeManagementComponent extends ChangemanagementCommonController 
     printRelAttachDisable: boolean;
     processReport: ProcessReportOption;
     thisContext: any;
+    reassignmentSiteCode: string;
+    reassignmentSupplier: string;
     linkedCaCreationPrompt = new LazyLoadedChildHelper<TipLinkedCaCreationPromptComponent>();
     @ViewChild(TipLinkedCaCreationPromptComponent) set linkedCaCreationPromptInit(element: TipLinkedCaCreationPromptComponent) {
         this.linkedCaCreationPrompt.componentSetter(element);
@@ -278,7 +280,7 @@ export class ChangeManagementComponent extends ChangemanagementCommonController 
                         .loadComponent()
                         .then(element => {
                             element.showFindForm({
-                                "useCase": this.enums.FIND_FORM_USE_CASES.CM_TYPE_SELECT
+                                "useCase": FIND_FORM_USE_CASES.CM_TYPE_SELECT
                             });
                         });
                     }, 0);
@@ -289,7 +291,7 @@ export class ChangeManagementComponent extends ChangemanagementCommonController 
                         .loadComponent()
                         .then(element => {
                             element.showFindForm({
-                                "useCase": this.enums.FIND_FORM_USE_CASES.CM_TYPE_SELECT
+                                "useCase": FIND_FORM_USE_CASES.CM_TYPE_SELECT
                             });
                         });
                     }, 0);
@@ -358,8 +360,8 @@ export class ChangeManagementComponent extends ChangemanagementCommonController 
     }
 
     deleteCmRecord(): void {
-        this.messageDialogBoxService.show(this.vari[0].DELETE_RECORD_CONFIRM, this.enums.MESSAGE_DIALOG_BOX.YESNO).then((result) => {
-            if (result == this.enums.MESSAGE_DIALOG_BOX.YES) {
+        this.messageDialogBoxService.show(this.vari[0].DELETE_RECORD_CONFIRM, MESSAGE_DIALOG_BOX.YESNO).then((result) => {
+            if (result == MESSAGE_DIALOG_BOX.YES) {
                 this.doDeleteRecord();
             }
         });
@@ -372,7 +374,7 @@ export class ChangeManagementComponent extends ChangemanagementCommonController 
         };
         this.changeManagementService.deleteCm(params).subscribe(data => {
             if (data.message) {
-                this.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
+                this.messageDialogBoxService.show(data.message, MESSAGE_DIALOG_BOX.OK);
             } else {
                 let index = this.domain.originalCmGridData.indexOf(this.domain.selectedCmListRow);
                 if (index >= 0) {
@@ -397,7 +399,7 @@ export class ChangeManagementComponent extends ChangemanagementCommonController 
         this.infoDrillDown.loadComponent()
             .then(element => {
                 element.showInfoDrilldown(this.vari[0].ASSIGNED_TO, {
-                    drilldownType: this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO,
+                    drilldownType: INFO_DRILLDOWN_TYPE.ASSIGNTO,
                     drilldownValue: this.domain.getCmRecord().cmWhoResp,
                     businessUnit: this.userData.businessUnit
                 });
@@ -497,7 +499,7 @@ export class ChangeManagementComponent extends ChangemanagementCommonController 
                 };
                 this.changeManagementService.getCmTypeToRptTypeRelList(params).subscribe(data => {
                     if (data.message) {
-                        this.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
+                        this.messageDialogBoxService.show(data.message, MESSAGE_DIALOG_BOX.OK);
                     } else {
                         this.cmTypeToCmProcessReportList = data.cmTypeToCmProcessReportList;
                         this.filterReportSetup();
@@ -607,6 +609,8 @@ export class ChangeManagementComponent extends ChangemanagementCommonController 
         if (!isNullOrEmpty(cmRecord.cmsn)) {
             this.lockCm(cmRecord.cmsn).then(() => {
                 if (this.getRecordLockedInCurrentSession() == cmRecord.cmsn) {
+                    this.reassignmentSupplier = cmRecord.cmSupplier;
+                    this.reassignmentSiteCode = cmRecord.siteCode;  
                     let supplierRestObj = this.getRestrictSupplierParamInfoObj(cmRecord.cmSupplier, cmRecord.siteCode, true, true, true);
                     this.reassignFindFormSettings = {
                         fromModule: "CM",
@@ -627,32 +631,52 @@ export class ChangeManagementComponent extends ChangemanagementCommonController 
         const {newWhoResp, reassignComntText, ccLoginId} = event;
         let cmRecord = this.domain.getCmRecord();
         if (!isNullOrEmpty(cmRecord.cmWhoResp) && cmRecord.cmWhoResp == newWhoResp) {
-            this.warningMessage = this.vari[0].SAME_WHO_RESP_REASSIGN_WARN;
-            showModal("#warningMessCm")
+            this.showMessageBox("SAME_WHO_RESP_REASSIGN_WARN", MESSAGE_DIALOG_BOX.OK);
             this.cancelReassignModal();
         } else if (!isNullOrEmpty(cmRecord.cmsn)) {
-            let params: ReassignCmRequestDTO = {
-                "cmsn":                cmRecord.cmsn,
-                "businessUnit":        cmRecord.businessUnit,
-                "newCmWhoResp":        newWhoResp,
-                "ccLoginId":           ccLoginId ? ccLoginId : "",
-                "reassignCommentText": reassignComntText ? reassignComntText : null,
-                "conditions":          this.getListQueryConditions()
+            let validationParams = {
+                "businessUnit":               this.userData.businessUnit,
+                "loginId":                    newWhoResp,
+                "supplier":                   cmRecord.cmSupplier,
+                "siteCode":                   cmRecord.siteCode,
+                "activateSupplierBySiteCode": this.userData.activateSupplierBySiteCode,
+                "ccLoginId":                  ccLoginId
             };
-            this.changeManagementService.reassignCmRecord(params).subscribe(data => {
-                if (data.message) {
-                    this.showMessageBox(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
-                } else if (data.cmData) {
-                    let message = this.vari[0].CM_REASSIGNED_TO + " " + data.cmData.cmRecord.cmWhoResp;
-                    this.showMessageBox(message, this.enums.MESSAGE_DIALOG_BOX.OK);
-                    this.domain.setCmData(data.cmData);
-                    this.domain.setSelectedListRow(data.cmData.cmRecord);
-                    this.domain.currentGridResults[this.domain.currentCmRecordIndex] = data.cmData.cmRecord;
-                    this.domain.setHeaderInfo(data.cmData.cmRecord);
-                    this.domain.dispatchEvent("CM_RECORD_CHANGED");
+            this.changeManagementService.validateDocumentReassignmentUser(validationParams).subscribe( data => {
+                if ( data?.message ) {
+                    this.warningMessage = data.message;
+                    this.tipSharedService.messageDialogBoxService.show(this.getVariMessage(this.warningMessage), this.enums.MESSAGE_DIALOG_BOX.OK);
+                    this.cancelReassignModal();
+                } else if (!data?.valid) {
+                    this.warningMessage = this.vari[0].INVALID_REASSIGNMENT;
+                    this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                    this.cancelReassignModal();
+                } else {
+                    let params: any = {
+                        "cmsn":                cmRecord.cmsn,
+                        "businessUnit":        cmRecord.businessUnit,
+                        "newCmWhoResp":        newWhoResp,
+                        "ccLoginId":           ccLoginId ? ccLoginId : "",
+                        "reassignCommentText": reassignComntText ? reassignComntText : null,
+                        "conditions":          this.getListQueryConditions()
+                    };
+                    this.changeManagementService.reassignCmRecord(params).subscribe(data => {
+                        if (data?.message) {
+                            this.showMessageBox(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
+                        } else if (data?.cmData) {
+                            let message = this.vari[0].CM_REASSIGNED_TO + " " + data.cmData.cmRecord?.cmWhoResp;
+                            this.showMessageBox(message, this.enums.MESSAGE_DIALOG_BOX.OK);
+                            this.domain.setCmData(data.cmData);
+                            this.domain.setSelectedListRow(data.cmData.cmRecord);
+                            this.domain.currentGridResults[this.domain.currentCmRecordIndex] = data.cmData.cmRecord;
+                            this.domain.setHeaderInfo(data.cmData.cmRecord);
+                            this.domain.dispatchEvent("CM_RECORD_CHANGED");
+                        }
+                        this.cancelReassignModal();
+                    });
                 }
-                this.cancelReassignModal();
             });
+
         } else {
             this.cancelReassignModal();
         }
@@ -703,7 +727,7 @@ export class ChangeManagementComponent extends ChangemanagementCommonController 
                         element.openLinkedCaCreationPrompt(params)
                     });
             } else if (objectIsEmpty(data) || (data.isLocked && data.lockedBy != this.userData.loginId)) {
-                this.showMessageBox("UNABLE_TO_GET_LOCK", this.enums.MESSAGE_DIALOG_BOX.OK);
+                this.showMessageBox("UNABLE_TO_GET_LOCK", MESSAGE_DIALOG_BOX.OK);
             }
         });
     }
@@ -763,7 +787,7 @@ export class ChangeManagementComponent extends ChangemanagementCommonController 
 
     reverseClicked(): void {
         if (this.isEditingRecord()) {
-            this.showMessageBox("SAVE_DATA_WARNING", this.enums.MESSAGE_DIALOG_BOX.OK);
+            this.showMessageBox("SAVE_DATA_WARNING", MESSAGE_DIALOG_BOX.OK);
             return;
         }
         this.documentReversalCmStatus = this.targetCmStatusForPage();
@@ -781,7 +805,7 @@ export class ChangeManagementComponent extends ChangemanagementCommonController 
     documentReversalClickOk(): void {
         if (this.domain.getCmType() && this.domain.getCmType().rvrsCmntPrmpt === 'T'
             && this.domain.getCmType().forceReverseComment === 'T' && this.documentReversalComment.trim() === '') {
-            this.showMessageBox("PLEASE_ENTER_A_REVERSAL_COMMENT_BEFORE_CONTINUING", this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
+            this.showMessageBox("PLEASE_ENTER_A_REVERSAL_COMMENT_BEFORE_CONTINUING", MESSAGE_DIALOG_BOX.OK).then(() => {
                 setTimeout(() => {
                     this.documentReversalCommentsContainer.instance.focus();
                 }, 0);
@@ -823,7 +847,7 @@ export class ChangeManagementComponent extends ChangemanagementCommonController 
         };
         this.changeManagementService.reverseCmRecord(params).subscribe(data => {
             if (data.message) {
-                this.showMessageBox(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
+                this.showMessageBox(data.message, MESSAGE_DIALOG_BOX.OK);
             } else {
                 this.saveDataCompleted(data.cmData, data.cmListRow, false);
                 this.domain.dispatchEvent('CM_RECORD_CHANGED');

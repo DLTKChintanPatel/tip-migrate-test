@@ -25,6 +25,7 @@ import { SaveUpdateManufacturingPlanRequestDTO } from '../../../common/dataservi
 import { FindFormComponent } from '../../common/findFormAngular/findForm/findForm.component';
 import { cancelAttachmentBars, saveAttachmentBars } from '../../attachmentBar/attachmentBar';
 import { triStateCheckBoxToggled } from '../../../utils/dxUtils/dxCheckboxUtils';
+import { RoutingStepRelationResponseDTO } from '../../../common/dataservice/dto/routingStepRelationResponseDTO.model';
 
 @Component({
 	selector: 'md-manufacturing-plan',
@@ -47,7 +48,7 @@ export class MdManufacturingPlanComponent extends BaseComponentController implem
     printOpCodeDetail: boolean;
     printSpecificInsDetail: boolean;
     isWasReport: boolean;
-    routingData: any;
+    routingData: RoutingStepRelationResponseDTO;
     messageDialogBoxService: any;
     mfgPlanGridHelper: GridHelper;
     @ViewChild('mfgPlanReportGrid') mfgPlanReportGrid: GridComponent;

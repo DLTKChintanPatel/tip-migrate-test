@@ -1,4 +1,5 @@
 <!-- Header -->
+<!-- --ignore-html-conversion -->
 <div class="white-bk">
     <div class="row margin-btn-rows">
         <div class="col-md-1 col-sm-2">
@@ -65,14 +66,16 @@
                 </a>
         </li>
         <li id="buInterface" role="presentation" uiSrefActive="active"
-            *ngIf="interfaceTabEnabled">
-            <a id="tab_2" attr.title="{{vari[0].INTERFACE}}" class="inner_tab wrap-lablel" style="width:160px;height:40px;" uiSref="app.accesscontrol.businessunitsetup.businessunitinterface">
+            [hidden]="!interfaceTabEnabled">
+            <span uiSref="app.accesscontrol.businessunitsetup.businessunitinterface" style="display: none"></span>
+            <a id="tab_2" attr.title="{{vari[0].INTERFACE}}" class="inner_tab wrap-lablel" style="width:160px;height:40px;" uiSref="app.accesscontrol.businessunitsetup.businessunitinterface.businessunitgeneralinterface">
                     {{vari[0].INTERFACE}}
                 </a>
         </li>
         <li id="buCronScheduler" role="presentation" uiSrefActive="active"
-            *ngIf="interfaceTabEnabled">
-            <a id="tab_2" attr.title="{{vari[0].CRON_SCHEDULER}}" class="inner_tab wrap-lablel" style="width:160px;height:40px;" uiSref="app.accesscontrol.businessunitsetup.businessunitcronscheduler">
+            [hidden]="!interfaceTabEnabled">
+            <span uiSref="app.accesscontrol.businessunitsetup.businessunitcronscheduler" style="display: none"></span>
+            <a id="tab_2" attr.title="{{vari[0].CRON_SCHEDULER}}" class="inner_tab wrap-lablel" style="width:160px;height:40px;" uiSref="app.accesscontrol.businessunitsetup.businessunitcronscheduler.businessunitsrmonthlyresult.agentlog">
                     {{vari[0].CRON_SCHEDULER}}
                 </a>
         </li>

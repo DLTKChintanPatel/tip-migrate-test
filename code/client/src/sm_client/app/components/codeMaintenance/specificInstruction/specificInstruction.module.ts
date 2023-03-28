@@ -18,6 +18,7 @@ import { SpecificInstructionDetailsModule } from "./specificInstructionDetails/s
 import { SpecificInstructionQueryModule } from "./specificInstructionQuery/specificInstructionQuery.module";
 import { SpecificInstructionListModule } from "./specificInstructionList/specificInstructionList.module";
 import { FindFormModule } from "../../common/findFormAngular/findForm/findForm.module";
+import { SpecificInstructionApprovalsModule } from "./specificInstructionApprovals/specificInstructionApprovals.module";
 
 @NgModule({
     imports: [
@@ -36,6 +37,7 @@ import { FindFormModule } from "../../common/findFormAngular/findForm/findForm.m
       SpecificInstructionDetailsModule,
       SpecificInstructionQueryModule,
       SpecificInstructionListModule,
+      SpecificInstructionApprovalsModule,
       UIRouterModule.forChild({
         states: [
             specificInstructionState

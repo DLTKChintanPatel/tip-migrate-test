@@ -74,7 +74,7 @@ export class FmeTypeCommentsComponent extends FmeTypeCommonController implements
         this.domain.allAttachmentBarSettings = [this.commentsAttachmentComponent];
     }  
     
-    saveFmeTypeAttachment(attachmentGrp) {
+    saveFmeTypeAttachment(attachmentGrp: number) {
         this.dataModified();
         this.domain.currentSelectedRecord.attachmentGrp = attachmentGrp;
     }
@@ -114,7 +114,7 @@ export class FmeTypeCommentsComponent extends FmeTypeCommonController implements
             let instance = e.component;
             let quillInstane = instance.getQuillInstance();
             
-            quillInstane.on('text-change', function(delta, oldDelta, source) {
+            quillInstane.on('text-change', (delta, oldDelta, source) => {
                 if (source == 'user') {
                     this.domain.isCommentsUpdated = true;
                     this.dataModified();

@@ -116,6 +116,9 @@ export class ApqActionHistoryComponent extends AdvProductQualityCommonController
     getActionHistoryGridConfig() {
         let gridConfig = GridComponent.getGridDefaultConfig(this.apqActionHistoryGridContainer);
         gridConfig.columns = this.apqActionHistoryService.getActionHistoryGridColumns(this.vari[0], this.departmentMap);
+        gridConfig.scrolling = {
+            "mode": "standard"
+        };
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
             superOnContentReady(e);

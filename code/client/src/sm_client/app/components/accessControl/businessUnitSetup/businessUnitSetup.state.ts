@@ -5,5 +5,5 @@ export const businessUnitSetupState : Ng2StateDeclaration = {
     name: 'app.accesscontrol.businessunitsetup',
     url: '/businessunitsetup',
     component: BusinessUnitSetupComponent,
-    abstract: true
+
 }

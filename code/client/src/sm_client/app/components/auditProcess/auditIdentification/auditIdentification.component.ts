@@ -145,6 +145,8 @@ export class AuditIdentificationComponent extends AuditProcessCommonController i
     commodityCodeListGridHelper: GridHelper;
     partGroupListGridHelper: GridHelper;
     partNumberListGridHelper: GridHelper;
+    reassignmentSiteCode: string;
+    reassignmentSupplier: string;
     reassignFindFormSettings: {
         fromModule?: string,
         approvalOnly?:boolean,
@@ -1136,10 +1138,10 @@ export class AuditIdentificationComponent extends AuditProcessCommonController i
             },
             {
                 "id":                      "assignedTo",
-                "elementType":             "mixedcasesearchableinput",
+                "elementType":             "mixedcasesearchableinputnouserentry",
                 "displayLabelID":          "ASSIGNED_TO",
                 "isVisible":               true,
-                "isReadOnly":              this.setFieldReadOnlyStatus(),
+                "isLookupReadOnly":        this.setFieldReadOnlyStatus(),
                 "dataSource":              this.auditIdentificationData.amRecord,
                 "bindValue":               "assignedTo",
                 "ngChangeEvent":           this.dataUpdated.bind(this),
@@ -2328,7 +2330,7 @@ export class AuditIdentificationComponent extends AuditProcessCommonController i
             this.fromAssignedTo = true;
             let supplierRestObj = this.getRestrictSupplierParamInfoObj(this.amRecord.supplier, this.amRecord.siteCode, true, true, true);
             this.reassignFindFormSettings = {
-                fromModule: "AM_IDENTIFICATION",
+                fromModule: "AM_IDENTIFICATION_ASSIGN_TO",
                 approvalOnly: false,
                 supplierRestObj
             }
@@ -2439,6 +2441,8 @@ export class AuditIdentificationComponent extends AuditProcessCommonController i
         }
         this.lockAudit(this.amRecord.amsn).then(data => {
             if (this.domain.selectedListRow.amsn == this.domain.lockedSn ) {
+                this.reassignmentSupplier = this.amRecord.supplier;
+                this.reassignmentSiteCode = this.amRecord.siteCode;
                 let supplierRestObj = this.getRestrictSupplierParamInfoObj(this.amRecord.supplier, this.amRecord.siteCode, true, true, true);
                 this.reassignFindFormSettings = {
                     fromModule: "AM",
@@ -2466,23 +2470,43 @@ export class AuditIdentificationComponent extends AuditProcessCommonController i
             this.tipSharedService.messageDialogBoxService.show(this.getVariMessage("SAME_WHO_RESP_REASSIGN_WARN"), this.enums.MESSAGE_DIALOG_BOX.OK);
             this.unlockAudit();
         } else if (!this.isNullOrEmpty(this.amRecord.amsn) && this.amRecord.amsn != 0) {
-            let params: ReassignAuditRequestDTO = {
-                "amsn":     this.amRecord.amsn,
-                "assignTo": toWho
+            let validationParams = {
+                "businessUnit":               this.userData.businessUnit,
+                "loginId":                    toWho,
+                "supplier":                   this.amRecord.supplier,
+                "siteCode":                   this.amRecord.siteCode,
+                "activateSupplierBySiteCode": this.userData.activateSupplierBySiteCode
             };
-            this.auditIdentificationService.reassignAudit(params).subscribe(data => {
-                $log.info("reassignAm: " + data);   
-                $log.info("message: " + data.message);
-                if (data.message) {
-                    this.tipSharedService.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
+            this.auditIdentificationService.validateDocumentReassignmentUser(validationParams).subscribe( data => {
+                if ( data.message ) {
+                    this.warningMessage = data.message;
+                    this.tipSharedService.messageDialogBoxService.show(this.getVariMessage(this.warningMessage), this.enums.MESSAGE_DIALOG_BOX.OK);
+                    this.unlockAudit();
+                } else if (!data.valid) {
+                    this.warningMessage = this.vari[0].INVALID_REASSIGNMENT;
+                    this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                    this.unlockAudit();
                 } else {
-                    this.updateRecordFieldAfterReassign(data);
-                    this.applyMenuItemAccess();
-                    let message = this.vari[0].RECORD_REASSIGNED + " " + data.assignedTo;
-                    this.tipSharedService.messageDialogBoxService.show(this.getVariMessage(message), this.enums.MESSAGE_DIALOG_BOX.OK);
+                    let params: ReassignAuditRequestDTO = {
+                        "amsn":     this.amRecord.amsn,
+                        "assignTo": toWho
+                    };
+                    this.auditIdentificationService.reassignAudit(params).subscribe(data =>{
+                        $log.info("reassignAm: " + data);
+                        $log.info("message: " + data.message);
+                        if (data.message) {
+                            this.warningMessage = this.vari[0][data.message];
+                            this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                        } else {
+                            this.updateRecordFieldAfterReassign(data);
+                            this.applyMenuItemAccess();
+                            this.warningMessage = this.vari[0].RECORD_REASSIGNED + " " + data.assignedTo;
+                            this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                        }
+                        this.unlockAudit();
+                    });
                 }
-                this.unlockAudit();
-            });
+            })
         } else {
             this.tipSharedService.messageDialogBoxService.show(this.getVariMessage("SAVE_BEFORE_REASSIGN"), this.enums.MESSAGE_DIALOG_BOX.OK);
             this.unlockAudit();

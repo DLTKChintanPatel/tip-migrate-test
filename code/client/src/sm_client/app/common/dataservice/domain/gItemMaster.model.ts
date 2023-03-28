@@ -25,7 +25,7 @@ export class GItemMaster {
     traceByDateCode?: string;
     traceByReceiverNumber?: string;
     whoModified?: string;
-    dateModified?: Date;
+    dateModified?: string;
     unitOfMeasure?: string;
     modelNumber?: string;
     itemMake?: string;
@@ -71,7 +71,7 @@ export class GItemMaster {
     softwareType?: string;
     hostMrpType?: string;
     hostOrganization?: string;
-    hostLastImportDate?: Date;
+    hostLastImportDate?: string;
     lineReplaceableUnit?: string;
     mslLevel?: string;
     productSubgroup?: string;

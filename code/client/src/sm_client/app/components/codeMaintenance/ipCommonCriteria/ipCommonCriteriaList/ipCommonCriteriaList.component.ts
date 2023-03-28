@@ -9,10 +9,9 @@ import { IpCommonCriteriaController } from "../ipCommonCriteriaController";
 import { GridComponent, gridDoubleClick } from "../../../tipBasicComponents/grid/grid.component";
 import { GRID_CONTAINERS_GENERIC_NAMES } from "../../../common/enums-angular";
 import $log from 'hlog';
-import lodash from "lodash";
-import DataSource from "devextreme/data/data_source";
-import { IpCommonCriteriaDomain } from "../ipCommonCriteria.domain";
 import { IpCommonCriteriaService } from "../ipCommonCriteria.service";
+import { TipGridDataSource } from "../../../tipBasicComponents/grid/gridDataSource.util";
+import { IpCommCritMod, IpCommonCriteriaDomain } from "../ipCommonCriteria.domain";
 
 
 @Component({
@@ -33,6 +32,7 @@ export class IpCommonCriterialist extends IpCommonCriteriaController implements 
     qyeryButton: boolean;
     critRowData: any;
     mapSource: any;
+    gridDataSource: TipGridDataSource<IpCommCritMod>;
 
     @ViewChild(GridComponent) dataGrid: GridComponent;
 
@@ -75,8 +75,18 @@ export class IpCommonCriterialist extends IpCommonCriteriaController implements 
 
     ngAfterViewInit(): void {
         this.gridListHelper = new GridHelper(this.dataService, this.ipCommonCriteriaListGridContainer, this.ipCommonCriteriaListGenericName, this.dataGrid.getGridInstance());
+        this.gridDataSource = new TipGridDataSource(
+            this.ipCommonCriteriaDomain.getOriginalGridResults.bind(this.ipCommonCriteriaDomain),
+            this.ipCommonCriteriaDomain.getCurrentGridResults.bind(this.ipCommonCriteriaDomain),
+            this.ipCommonCriteriaDomain.getSelectedListRow.bind(this.ipCommonCriteriaDomain),
+            this.ipCommonCriteriaDomain.getSelectedRowIndex.bind(this.ipCommonCriteriaDomain),
+            this.ipCommonCriteriaDomain.setCurrentGridResults.bind(this.ipCommonCriteriaDomain),
+            this.ipCommonCriteriaDomain.setSelectedListRow.bind(this.ipCommonCriteriaDomain),
+            this.ipCommonCriteriaDomain.setSelectedRowIndex.bind(this.ipCommonCriteriaDomain),
+        );
         this.gridListConfig = this.getListGridConfig();
         this.ipCommonCriteriaList = this.ipCommonCriteriaDomain.criteriaGridData ? this.ipCommonCriteriaDomain.criteriaGridData : [];
+        this.gridDataSource.refreshMapSource();
     }
 
     ngOnDestroy(): void {
@@ -85,10 +95,6 @@ export class IpCommonCriterialist extends IpCommonCriteriaController implements 
 
     loadListData () {
 
-        this.mapSource = new DataSource( {
-            "store":    this.ipCommonCriteriaList,
-            "paginate": false
-        } );
 
         this.ipCommonCriteriaList = this.ipCommonCriteriaDomain.criteriaGridData ? this.ipCommonCriteriaDomain.criteriaGridData : [];
 
@@ -113,58 +119,35 @@ export class IpCommonCriterialist extends IpCommonCriteriaController implements 
             "enabled": true
         };
         gridConfig.scrolling = {
-            "mode": "infinite"
+            "mode": "virtual"
         };
+        //gridConfig.scrolling = {
+        //     "mode": "infinite"
+        // };
         gridConfig.height = 500;
-        // gridConfig.keyExpr = [ 'ipCommCritPk', 'businessUnit' ]; // to do
-        gridConfig.focusedRowEnabled = true;
+        gridConfig.keyExpr = [ 'ipCommCritPk', 'businessUnit' ]; // to do
+        // gridConfig.focusedRowEnabled = true;
        
 
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = ( e ) => {
             $log.info( 'onContentReady', e );
+            e.component.beginUpdate();
             superOnContentReady( e );
 
-            if ( this.ipCommonCriteriaDomain.criteriaGridData && this.ipCommonCriteriaDomain.criteriaGridData.length > 0 /* && this.firstLoad */ ) {
-                this.firstLoad = false;
-                let dataGrid = this.dataGrid.getGridInstance();
-                let filter = dataGrid.getCombinedFilter();
-                $log.info( 'filter', filter );
-                let sortOptions = dataGrid.getDataSource() ? dataGrid.getDataSource().sort() : null;
-
-                let lastSelectedRow = this.ipCommonCriteriaDomain.getSelectedListRow();
-                let keys = dataGrid.getSelectedRowKeys();
-                if ( keys.length == 0 && lodash.isEqual(lastSelectedRow,{}) ) {
-                    e.component.selectRowsByIndexes( [0] );
-                    this.critRowData = e.component.getSelectedRowsData()[0];
-                    this.ipCommonCriteriaDomain.setSelectedListRow( this.critRowData );
-                } else if ( lastSelectedRow ) {
-                    this.ipCommonCriteriaDomain.setSelectedListRow( lastSelectedRow );
-                }
-
-                this.changeSelectedRow();
-                this.mapSource.filter( filter ? filter : null );
-                this.mapSource.sort( sortOptions ? sortOptions : null );
-
-                // this.ipCommonCriteriaDomain.setCurrentGridResults( this.mapSource.store()._array );
-
-                if ( filter || sortOptions ) {
-                    this.mapSource.load()
-                        .done( items => {
-                            $log.info( 'My filtered datasource', items );
-                            this.ipCommonCriteriaDomain.setCurrentGridResults( items );
-                            if ( !this.firstLoad ) {
-                                this.ipCommonCriteriaDomain.currentRecordIndex = this.ipCommonCriteriaDomain.currentCritRecordIndex || 0;
-                                this.setRecord( ( this.ipCommonCriteriaDomain.getCurrentGridResults()[this.ipCommonCriteriaDomain.currentRecordIndex] ));
-                                this.changeSelectedRow();
-                            }
-                        } );
-                }
-                // if ( this.repaintGrid ) { // grid isn't always loading showing all data
-                //     this.repaintGrid = false;
-                //     dataGrid.repaint();
-                // }
-            }
+            this.gridDataSource.initializeSelectionOnContentReady(e.component, {
+                forceSelection: true,
+                changeRecordSelection: this.changeSelectedRow.bind(this)
+            });
+            this.gridDataSource.applyFilterAndSortingChanges(e.component, {
+               changeRecordSelection: this.changeSelectedRowAndSetRecord.bind(this)
+            });
+            e.component.endUpdate();
+            // if ( this.repaintGrid ) { // grid isn't always loading showing all data
+            //     this.repaintGrid = false;
+            //     dataGrid.repaint();
+            // }
+            this.gridDataSource.storeState(e.component, this.ipCommonCriteriaDomain.setGridSetting.bind(this.ipCommonCriteriaDomain));
         };
         gridConfig.onSelectionChanged = ( e ) => {
             $log.info( 'onSelectionChanged', e );
@@ -183,16 +166,12 @@ export class IpCommonCriterialist extends IpCommonCriteriaController implements 
                 }
             }
         };
-        gridConfig.onRowRemoved = ( e ) => {
-            $log.info( 'onRowRemoving', e );
-        };
-        gridConfig.onInitNewRow = ( e ) => {
-            $log.info( 'onInitNewRow', e );
-        };
+
         gridConfig.onRowPrepared = (e) => {
             $(e.rowElement).attr({ 'data-row-index': e.rowIndex + 1 });
         };
-        gridConfig.stateStoring = this.gridListHelper.initGridStateStoring();
+
+        gridConfig.stateStoring = this.gridListHelper.initGridStateStoring(this.ipCommonCriteriaDomain.getGridSetting());
         gridConfig.toolbar = this.gridListHelper.getToolBarConfig(gridConfig.columns);
     
         return gridConfig;
@@ -202,8 +181,29 @@ export class IpCommonCriterialist extends IpCommonCriteriaController implements 
 
     changeSelectedRow() {
         let dataGrid = this.dataGrid.getGridInstance();
-        dataGrid.selectRows(this.ipCommonCriteriaDomain.selectedListRow as any[], false);
-        // GridHelper.scrollToSelectedListRowStandard(dataGrid);
+        let key = { 'ipCommCritPk': this.ipCommonCriteriaDomain.selectedListRow.ipCommCritPk, 'businessUnit': this.ipCommonCriteriaDomain.selectedListRow.businessUnit };
+        dataGrid.selectRows([ key ], false);
+        //GridHelper.scrollToSelectedListRowStandard(dataGrid);
+        GridHelper.scrollToSelectedListRowAndPage(dataGrid, this.ipCommonCriteriaDomain.currentCritRecordIndex,this.ipCommonCriteriaDomain.selectedListRow); // Updated
+        this.updateHeaderInfo( this.ipCommonCriteriaDomain.selectedListRow );
+    }
+    
+    changeSelectedRowAndSetRecord() {
+        this.changeSelectedRow();
+        this.setRecord(this.ipCommonCriteriaDomain.selectedListRow);
     }
 
+    
+    // changeSelectedRow () {
+    //     let dataGrid = getGridInstance( this.ipCommonCriteriaListGridContainer );
+    //     // dataGrid.selectRows( this.ipcommoncriteriadomain.selectedListRow, false );
+    //     let key = [ this.ipcommoncriteriadomain.selectedListRow.ipCommCritPk, this.ipcommoncriteriadomain.selectedListRow.businessUnit ];
+    //     dataGrid.selectRows([ key ], false);
+    //     // this.scrollToSelectedListRow( this.ipcommoncriteriadomain.currentCritRecordIndex );
+    //     this.ipcommoncriteriadomain.currentCritRecordIndex = this.ipcommoncriteriadomain.currentGridResults
+    //         .findIndex( record => record.ipCommCritPk === key[0] && record.businessUnit === key[1] );
+
+    //     dataGrid.option("focusedRowIndex", this.ipcommoncriteriadomain.currentCritRecordIndex );
+    //     this.updateHeaderInfo( this.ipcommoncriteriadomain.selectedListRow );
+    // }
 }

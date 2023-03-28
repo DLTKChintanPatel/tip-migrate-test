@@ -10,7 +10,7 @@ import { GRID_CONTAINERS_GENERIC_NAMES, INFO_DRILLDOWN_TYPE, MESSAGE_DIALOG_BOX,
 import { ChListDTO } from "src/sm_client/app/common/dataservice/dto/chListDTO.model";
 import { ChPwadmin } from "src/sm_client/app/common/dataservice/domain/chPwadmin.model";
 import { TipPivotGridConfig } from "../../tipBasicComponents/tip-pivot-grid/tip-pivot-grid.types";
-import ShopFloorExecutionDomain from "../../shopFloorExecution/shopFloorExecution.domain";
+import { ShopFloorExecutionDomain } from "../../shopFloorExecution/shopFloorExecution.domain";
 import { QueryBuilderConfig, QueryBuilderField, QueryBuilderQueryType, QueryConditionType, QueryParamsType, QuerySourceType } from "../../tipBasicComponents/query-builder/query-builder.types";
 import { GridComponent } from "../../tipBasicComponents/grid/grid.component";
 import { GridHelper } from "../../tipBasicComponents/grid/gridHelper.util";

@@ -564,22 +564,10 @@ export class SfeListService {
                 "alignment":    'center',
                 "dataField":    'operationStatus',
                 "caption":      lang["OPERATION_STATUS"],
-                "cellTemplate": function (container, options) {
-                    if ((options.data.openNcCount == 0) && (options.data.closedNcCount > 0)) {
-                        container.addClass('tip-purple-background');
-                    } else if ((options.data.openNcCount + options.data.closedNcCount) > 0 ) {
-                        container.addClass('tip-red-background');
-                    } else if (options.data.operationStatus == "W" && ((options.data.openNcCount + options.data.closedNcCount) == 0 )) {
-                        container.addClass('tip-light-blue-background');
-                    } else if (options.data.operationStatus == "C" && ((options.data.openNcCount + options.data.closedNcCount) == 0 )) {
-                        container.addClass('tip-green-background');
-                    } else if (options.data.operationStatus == "S" && ((options.data.openNcCount + options.data.closedNcCount) == 0 )) {
-                        container.addClass('tip-yellow-background');
-                    } else if (options.data.operationStatus == "S" && (options.data.openFailchainNcCount > 0 )) {
-                        container.addClass('tip-orange-background');
-                    }
-                    container[0].innerText = options.data.operationStatus ? options.data.operationStatus : "";
-                },
+               "setCellValue": function (rowData, value, currentRowData) {
+                    var newValue = (value ? value : '');
+                    this.defaultSetCellValue(rowData, newValue, currentRowData);
+                }
             },
             {
                 "alignment": 'center',
@@ -1013,22 +1001,10 @@ export class SfeListService {
                 "alignment":    'center',
                 "dataField":    'operationStatus',
                 "caption":      lang["OPERATION_STATUS"],
-                "cellTemplate": function (container, options) {
-                    if ((options.data.openNcCount == 0) && (options.data.closedNcCount > 0)) {
-                        container.addClass('tip-purple-background');
-                    } else if ((options.data.openNcCount + options.data.closedNcCount) > 0 ) {
-                        container.addClass('tip-red-background');
-                    } else if (options.data.operationStatus == "W" && ((options.data.openNcCount + options.data.closedNcCount) == 0 )) {
-                        container.addClass('tip-light-blue-background');
-                    } else if (options.data.operationStatus == "C" && ((options.data.openNcCount + options.data.closedNcCount) == 0 )) {
-                        container.addClass('tip-green-background');
-                    } else if (options.data.operationStatus == "S" && ((options.data.openNcCount + options.data.closedNcCount) == 0 )) {
-                        container.addClass('tip-yellow-background');
-                    } else if (options.data.operationStatus == "S" && (options.data.openFailchainNcCount > 0 )) {
-                        container.addClass('tip-orange-background');
-                    }
-                    container[0].innerText = options.data.operationStatus ? options.data.operationStatus : "";
-                },
+               "setCellValue": function (rowData, value, currentRowData) {
+                    var newValue = (value ? value : '');
+                    this.defaultSetCellValue(rowData, newValue, currentRowData);
+                }
             },
             {
                 "alignment": 'center',
@@ -1049,16 +1025,6 @@ export class SfeListService {
                 "alignment": 'center',
                 "dataField": 'operationDesc',
                 "caption":   lang["OPERATION_DESC"],
-            },
-            {
-                "alignment": 'center',
-                "dataField": 'opcodeRevision',
-                "caption":   lang["OPERATION_CODE_REVISION"],
-            },
-            {
-                "alignment": 'center',
-                "dataField": 'altOperation',
-                "caption":   lang["OPERATION_METHOD"],
             },
             {
                 "alignment": 'center',
