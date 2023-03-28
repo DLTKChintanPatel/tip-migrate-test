@@ -23,7 +23,6 @@ import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedC
 import { TipGridDataSource } from '../../tipBasicComponents/grid/gridDataSource.util';
 import { GridComponent } from '../../tipBasicComponents/grid/grid.component';
 import { GridHelper } from '../../tipBasicComponents/grid/gridHelper.util';
-import ShopFloorExecutionDomain from '../../shopFloorExecution/shopFloorExecution.domain';
 import { QueryBuilderQueryType, QueryParamsType, QuerySourceType } from '../../tipBasicComponents/query-builder/query-builder.types';
 
 @Component({

@@ -34,7 +34,7 @@ export class TraceableConfigurationCommonController extends BaseComponentControl
     disableLimitInput: boolean;
     disableDeviceHistoryReportOpt: boolean;
     constructor ( name, public domain: TraceableConfigurationDomain,public  traceableConfigurationService: TraceableConfigurationService, public tipSharedService: TipSharedService ) {
-       //super( 'traceableconfiguration', dataService, traceableconfigurationdomain, traceableconfigurationservice, $state, $stateParams, $q, $scope, $timeout );
+       
         super( name,tipSharedService.dataService,tipSharedService.uiRouter,  domain, tipSharedService );
         this.activate();
         if( this.userData.moduleId == this.enums.MODULE_NAME.SFE ){
@@ -493,8 +493,8 @@ export class TraceableConfigurationCommonController extends BaseComponentControl
                     return;
                 }
                 let valid = (data.data.gtMasterList && data.data.gtMasterList.length > 0);
-                //TODO
-                //this.filterStockRoomLocationDropDownList(valid ? data.data.gtMasterList[0] : null);
+                //TODO: function exists on tc detail.
+                 //this.filterStockRoomLocationDropDownList(valid ? data.data.gtMasterList[0] : null);
             });
         } else {
             this.gtLocationList = [];
@@ -718,8 +718,7 @@ export class TraceableConfigurationCommonController extends BaseComponentControl
     }
 
     partNumberFindFormGridClickOK(row) {
-        //TODO
-        //angular.element( '#partNumberQuery' ).modal( 'hide' );
+       
         if (row && row[0].partNumber) {
             this.processReport.partNumber = row[0].partNumber;
         }

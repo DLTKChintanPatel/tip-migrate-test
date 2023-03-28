@@ -1776,10 +1776,11 @@ export class TcDetailService {
             }
         }
         thisScope.tcLowerLevelList.push(...tcLowerLevelListForResultList);
-        thisScope.mapSource = new DevExpress.data.DataSource( {
-            "store":    thisScope.tcLowerLevelList,
-            "paginate": false
-        } );
+        // thisScope.mapSource = new DevExpress.data.DataSource( {
+        //     "store":    thisScope.tcLowerLevelList,
+        //     "paginate": false
+        // } );
+        thisScope.tcLowerLevelListGridDataSource.refresh();
         //if (this.snUpperLevel.isConfigComplete == 'T') {
         //    this.userCanEditLower = false;
         //    thisScope.tcLowerLevelListCanEdit = this.userCanEditLower;
@@ -1994,7 +1995,7 @@ export class TcDetailService {
                 if (regExp.test(row.llSerialNumber)) {
                     thisScope.warningMessageOk = () => {
                         thisScope.warningMessageOk = null;
-                        let grid = getGridInstance(thisScope.tcLowerLevelGridContainer);
+                        let grid = thisScope.tcLowerLevelGrid.getGridInstance();
                         let rowIndex = grid.getRowIndexByKey(row.id);
                         if (rowIndex != -1) {
                             row.llSerialNumber = oldLlSerialNumber;
@@ -2419,7 +2420,7 @@ export class TcDetailService {
         let warningStringSnPnCombo = "";
         if ( inValidSnPnCombination ) {
             let message = lang['THE_FOLLOWING_COMBINATIONS_OF_SN_PN_ARE_NOT_ON_FILE'] + " \n";
-            let dataGrid = getGridInstance( thisScope.tcLowerLevelGridContainer );
+            let dataGrid = thisScope.tcLowerLevelGrid.getGridInstance();
             Object.keys( inValidSnPnCombination ).some( function ( key, index, _arr ) {
                 let keyNum = dataGrid.getRowIndexByKey( Number( key ) );
                 if ( dataGrid.getCellElement( keyNum, "llSerialNumber" ) ) {
@@ -2429,7 +2430,7 @@ export class TcDetailService {
                     dataGrid.getCellElement( keyNum, "llPartNumber" ).addClass( "tip-red-background" );
                 }
             }, this );
-            getGridInstance( thisScope.tcLowerLevelGridContainer ).selectRows( [ rowData.id ], false );
+            thisScope.tcLowerLevelGrid.getGridInstance().selectRows( [ rowData.id ], false );
             thisScope.warningMessage = message;
             //angular.element( '#warningMessageTcDetail' ).modal( 'show' );
             thisScope.tipSharedService.messageDialogBoxAngularService.show(thisScope.warningMessage, thisScope.enums.MESSAGE_DIALOG_BOX.OK);
@@ -2510,7 +2511,8 @@ export class TcDetailService {
             thisScope.warningMessage = lang['FOLLOWING_FIELDS_ARE_INVALID + invalidFields'];
             //angular.element( '#warningMessageTcDetail' ).modal( 'show' );
             thisScope.tipSharedService.messageDialogBoxAngularService.show(thisScope.warningMessage, thisScope.enums.MESSAGE_DIALOG_BOX.OK);
-            this.showFailedCellRed( invalidFieldsArray, rowData, thisScope.tcLowerLevelGridContainer );
+            //change the parameter thisScope.tcLowerLevelGridContainer to thisScope
+            this.showFailedCellRed( invalidFieldsArray, rowData, thisScope );
         } else if ( warningString && !inValidSnPnCombination ) {
             Object.keys( warningString ).some( function ( key, index, _arr ) {
                 switch ( key ) {
@@ -2564,7 +2566,8 @@ export class TcDetailService {
                     thisScope.warningMessageYesNo += "\n";
                 }
                 thisScope.warningMessageYesNo += lang['FOLLOWING_FIELDS_ARE_NOT_FOUND'].replace( "%1%", notFoundFields );
-                this.showFailedCellYellow( notFoundFieldsArray, rowData, thisScope.tcLowerLevelGridContainer );
+
+                this.showFailedCellYellow( notFoundFieldsArray, rowData, thisScope );
             }
             if (thisScope.warningMessageYesNo.length) {
                 if (notFoundFields.length == 0) {
@@ -2576,10 +2579,10 @@ export class TcDetailService {
         }
     }
 
-    showFailedCellRed ( invalidFieldArrayList, rowData, tcLowerLevelGridContainer ) {
-        let dataGrid = getGridInstance( tcLowerLevelGridContainer );
+    showFailedCellRed ( invalidFieldArrayList, rowData, thisScope ) {
+        let dataGrid = thisScope.tcLowerLevelGrid.getGridInstance();
         let rowIndex = dataGrid.getRowIndexByKey( rowData.id );
-        getGridInstance( tcLowerLevelGridContainer ).selectRows( [ rowData.id ], false );
+        thisScope.tcLowerLevelGrid.getGridInstance().selectRows( [ rowData.id ], false );
         let fieldMap = this.getFieldMap();
         for ( let i = 0 ; i < invalidFieldArrayList.length;i++ ) {
             if ( dataGrid.getCellElement( rowIndex, fieldMap.get( invalidFieldArrayList[i] ) ) ) {
@@ -2588,10 +2591,10 @@ export class TcDetailService {
         }
     }
 
-    showFailedCellYellow ( notFoundFieldArrayList, rowData, tcLowerLevelGridContainer ) {
-        let dataGrid = getGridInstance( tcLowerLevelGridContainer );
+    showFailedCellYellow ( notFoundFieldArrayList, rowData, thisScope ) {
+        let dataGrid = thisScope.tcLowerLevelGrid.getGridInstance();
         let rowIndex = dataGrid.getRowIndexByKey( rowData.id );
-        getGridInstance( tcLowerLevelGridContainer ).selectRows( [ rowData.id ], false );
+        thisScope.tcLowerLevelGrid.getGridInstance().selectRows( [ rowData.id ], false );
         let fieldMap = this.getFieldMap();
         for ( let i = 0 ; i < notFoundFieldArrayList.length;i++ ) {
             if ( dataGrid.getCellElement( rowIndex, fieldMap.get( notFoundFieldArrayList[i] ) ) ) {
@@ -2614,9 +2617,9 @@ export class TcDetailService {
         return fieldMap;
     }
 
-    commitRowChangesForValidate ( tcLowerLevelGridContainer, skipDupRowValidation ) {
+    commitRowChangesForValidate ( thisScope, skipDupRowValidation ) {
         skipDupRowValidation = true; //Skip duplicate sn/pn check on row change.
-        return getGridInstance( tcLowerLevelGridContainer ).saveEditData().then( ()=>{
+        return thisScope.tcLowerLevelGrid.getGridInstance().saveEditData().then( ()=>{
             skipDupRowValidation = false;
         } );
     }
@@ -2657,7 +2660,7 @@ export class TcDetailService {
                         $log.info( "validateLowerLevel", result );
                         if ( result.lowerLevelRowValidationResponseDTO && result.lowerLevelRowValidationResponseDTO.isValid == false ) {
                             cont = false;
-                            let dataGrid = getGridInstance( thisScope.tcLowerLevelGridContainer );
+                            let dataGrid = thisScope.tcLowerLevelGrid.getGridInstance();
                             let errors = JSON.parse( result.lowerLevelRowValidationResponseDTO.invalidFieldMessage );
                             let warning = JSON.parse( result.lowerLevelRowValidationResponseDTO.notFoundFieldMessage );
                             let inValidSnPnCombination = JSON.parse( result.lowerLevelRowValidationResponseDTO.notValidSnPnCombination );
@@ -2697,7 +2700,7 @@ export class TcDetailService {
         // $log.info('matchSnPartNumFromLlToUl',  this.store);
         let found = false;
         let itemFound:any = {};
-        this.mapSource._array.forEach( function ( element ) {
+        thisScope.mapSource._array.forEach( function ( element ) {
             if ( thisScope.snUpperLevel.ulSerialNumber == element.llSerialNumber && thisScope.snUpperLevel.lPartNumber == element.llPartNumber ) {
                 found = true;
                 itemFound = element;
@@ -2706,7 +2709,7 @@ export class TcDetailService {
         if ( found ) {
             thisScope.warningMessage = "You cannot have the upper level serial number and part number as a lower level serial number and part number.";
             //    this.successCheck = "F";
-            getGridInstance( thisScope.tcLowerLevelGridContainer ).selectRows( itemFound.id, false );
+            thisScope.tcLowerLevelGrid.getGridInstance().selectRows( itemFound.id, false );
             //angular.element( '#warningMess' ).modal( 'show' );
             thisScope.tipSharedService.messageDialogBoxAngularService.show(thisScope.warningMessage, thisScope.enums.MESSAGE_DIALOG_BOX.OK);
             thisScope.isApplyClicked = false;
@@ -2758,7 +2761,7 @@ export class TcDetailService {
             }
             thisScope.warningMessage = thisScope.warningMessage.concat( "Please re-enter the correct data on the selected row." );
 
-            let grid = getGridInstance( thisScope.tcLowerLevelGridContainer );
+            let grid = thisScope.tcLowerLevelGrid.getGridInstance();
             let key = grid.keyOf( rowdata );
             /** Clear the duplicate row so the user can re-enter */
             grid.selectRows( key, false );

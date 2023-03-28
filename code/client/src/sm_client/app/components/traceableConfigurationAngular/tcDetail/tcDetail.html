@@ -599,13 +599,19 @@
                                         <label class="wrap-lablel ng-binding" style="width:95px" >Upper Level Comments</label>
                                         <label (click)="openZoomMemoForm(lowerLevelTextArea)" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);line-height: 20px" class="form-control-feedback glyphicon glyphicon-fullscreen"></label>
                                     </span>
-                                    <div id="upperLevelCommentsContainer1" dx-html-editor="getEditorConfigForUpperComm1()"></div>
+                                    <div id="upperLevelCommentsContainer1">
+                                     <dx-html-editor>
+                                        #upperLevelCommentsContainer1
+                                        [(value)]="upperLevelAuditComments"
+                                        [disabled] = 'false'
+                                     </dx-html-editor>
+                                    </div>
                                     <tip-attachment-bar
-                                    #commentsAttachment
+                                    #upperLevelAuditAttachment
                                     [vari]="vari"
                                     [(settings)]="upperLevelAuditAttachSettings"
                                     >
-                                    <tip-attachmentbar-bar>
+                                    </tip-attachment-bar>
                                 </div>
                             </div>
                         </div>                       
@@ -631,12 +637,13 @@
                                     </span>
                                     <div id="lowerLevelCommentsContainer1" >
                                         <dx-html-editor
-                                            #lowerLevelComment
+                                            #lowerLevelCommentsContainer1
                                             [(value)]="commentsText"
                                             [readOnly]="isFieldReadOnly()"
                                            ></dx-html-editor>
                                     </div>
-                                    <tip--attachmentbar 
+                                    <tip-attachment-bar 
+                                    #lowerLevelAuditAttachment
                                     class="dropdown ng-isolate-scope" 
                                     [vari]="vari"
                                     [(settings)]="lowerLevelAuditAttachSettings" 
@@ -831,7 +838,14 @@
                             <div class="col-md-12 col-sm-12 col-xs-12">    
                                 <fieldset class="scheduler-border">
                                     <legend class="scheduler-border" attr.title="{{vari[0].OPTIONAL_COMMENTS_REASONS_FOR_CHANGE}}">{{vari[0].OPTIONAL_COMMENTS_REASONS_FOR_CHANGE}}</legend>
-                                    <div id="modifyUpperLevelCommentsContainer" dx-html-editor="getEditorConfigForModifyUpperCom()"></div>
+                                    <div id="modifyUpperLevelCommentsContainer">
+
+                                     <dx-html-editor>
+                                        #modifytcUpperLevelcomments
+                                        [(value)]="modifyTcRecord.upperLevelComments"
+                                        [readOnly]="isFieldReadOnly()"
+                                     </dx-html-editor>
+                                    </div>
                                 </fieldset>
                             </div> 
                         </div>
@@ -1002,7 +1016,13 @@
                             <div class="col-md-12 col-sm-12 col-xs-12">    
                                 <fieldset class="scheduler-border">
                                     <legend class="scheduler-border" attr.title="{{vari[0].UPPER_LEVEL_COMMENTS}}">{{vari[0].UPPER_LEVEL_COMMENTS}}</legend>
-                                    <div id="newUpperLevelCommentsContainer" dx-html-editor="getEditorConfigForNewUpperCom()"></div>
+                                    <div id="newUpperLevelCommentsContainer">
+                                        <dx-html-editor>
+                                            #newUpperLevelCommentsContainer
+                                            [(value)] = "newTcRecord.upperLevelComments"
+                                            [readOnly] = "false"
+                                        </dx-html-editor>
+                                    </div> 
                                 </fieldset>
                             </div> 
                         </div>
@@ -1223,7 +1243,7 @@
                                 <input class="no-padding form-control input-sm uppercase" type="text" [(ngModel)]="processReport.serialNumber"
                                     [disabled]=""/>
                             </div>
-                        </br>
+                        <br>
                         </div>
                         <div class="row" style="margin-bottom:60px">
                             <div class="col-sm-3" style="text-align: right;">
@@ -1239,7 +1259,7 @@
                                     <i class="fa fa-ellipsis-v"></i>
                                 </span>
                             </div>
-                        </br>
+                        <br>
                         </div>
                         <div class="row" style="margin-bottom:60px"> 
                             <div class="col-sm-12">
@@ -1252,9 +1272,9 @@
                             <div class="pull-right">
                                 <label><i>{{vari[0].INCLUDED_IN_NUMBER_OF_LEVEL}}</i></label>
                             </div>
-                        </br>
+                        <br>
                         </div>
-                         </br>
+                         <br>
                         <div class="row">
                             <div class="col-sm-3" style="text-align: right;">
                                 <label>{{vari[0].LOT_CODE}}</label>
@@ -1263,7 +1283,7 @@
                                 <input class="no-padding form-control input-sm uppercase" type="text" [(ngModel)]="processReport.lotCode"
                                     [disabled]="domain.snSetup.activateTraceItemConfig != 'T'"/>
                             </div>
-                        </br>
+                        <br>
                         </div>
                         <div class="row">
                             <div class="col-sm-3" style="text-align: right;">
@@ -1273,7 +1293,7 @@
                                 <input class="no-padding form-control input-sm uppercase" type="text" [(ngModel)]="processReport.dateCode"
                                     [disabled]="true"/>
                             </div>
-                        </br>
+                        <br>
                         </div>
                         <div class="row">
                             <div class="col-sm-3" style="text-align: right;">
@@ -1283,7 +1303,7 @@
                                 <input class="no-padding form-control input-sm uppercase" type="text" [(ngModel)]="processReport.heatCode"
                                     [disabled]="true"/>
                             </div>
-                        </br>
+                        <br>
                         </div>
                         <div class="row">
                             <div class="col-sm-3" style="text-align: right;">
@@ -1293,7 +1313,7 @@
                                 <input class="no-padding form-control input-sm uppercase" type="text" [(ngModel)]="processReport.traceCode"
                                     [disabled]="true"/>
                             </div>
-                        </br>
+                        <br>
                         </div>
                         <div class="row">
                             <div class="col-sm-3" style="text-align: right;">
@@ -1303,7 +1323,7 @@
                                 <input class="no-padding form-control input-sm uppercase" type="text" [(ngModel)]="processReport.workOrder"
                                     [disabled]="true"/>
                             </div>
-                        </br>
+                        <br>
                         </div>
                         <div class="row"> 
                             <div class="col-sm-12">

@@ -114,7 +114,7 @@ export class TraceableConfiguration extends TraceableConfigurationCommonControll
         if (this.domain.tcSelectedRow) {
             this.initializeUpperLvlValuesForReport();
         }
-        //TODO
+        //TODO: modal exist in detail tab.
         //angular.element('#processReport').modal('show');
     }
 

@@ -70,6 +70,7 @@ export class TraceableConfigurationDomain extends EventQueueService<TraceableCon
     currentLowerIndex: number;
     lowerGridResults: LowerLevelResponseDTO[];
     tcLowerLevelList: LowerLevelResponseDTO[];
+    allAttachmentBarComponents: TipAttachmentBarComponent[];
     constructor () {
         super();
         this.clear();
