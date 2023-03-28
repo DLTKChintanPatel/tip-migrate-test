@@ -1,4 +1,4 @@
-import { AfterViewInit, Component, OnDestroy, OnInit } from "@angular/core";
+import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
 import lodash from "lodash";
 import { FindFormSurveyApprovalListRequestDTO } from "src/sm_client/app/common/dataservice/dto/findFormSurveyApprovalListRequestDTO.model";
 import { LoadLayoutRequestDTO } from "src/sm_client/app/common/dataservice/dto/loadLayoutRequestDTO.model";
@@ -20,6 +20,7 @@ import { SmSurveyResultsService } from "./smSurveyResults.svc";
 import $log from 'hlog';
 import { VendorSurveyCreateOrUpdateRequestDTO } from "src/sm_client/app/common/dataservice/dto/vendorSurveyCreateOrUpdateRequestDTO.model";
 import { VendorSurveyRequestDTO } from "src/sm_client/app/common/dataservice/dto/vendorSurveyRequestDTO.model";
+import { TipAdminUiDrawerComponent } from "../../tipBasicComponents/tip-admin-ui-drawer/tip-admin-ui-drawer.component";
 
 @Component({
     templateUrl: './smSurveyResults.html',
@@ -44,15 +45,103 @@ export class SmSurveyResultsComponent extends SupplierMasterCommonController imp
     supplierCategoryDomain: any;
     zoomElement: any;
     goingToStateWithoutSaving: string;
+    @ViewChild(TipAdminUiDrawerComponent) adminUiDrawer: TipAdminUiDrawerComponent;
+    stateName: string;
+    userCanEdit: boolean;
+    internalUser: boolean;
+
 
     constructor(public domain: SupplierMasterDomainNew, public tipSharedService: TipSharedService,
         public notificationService: NotificationService,
         public supplierMasterService: SupplierMasterService, public smSurveyResultsService: SmSurveyResultsService) {
 		super('smSurveyResults', domain, tipSharedService, notificationService, supplierMasterService);
+        this.stateName = this.uiRouter.globals.current.name;
     }
 
     ngOnInit(): void {
         super.onInit();
+        this.isFromSupplierCategoryUIConfig = false;
+        if (this.stateName.includes('suppliercategoryuiconfig')) {
+            this.isFromSupplierCategoryUIConfig = true;
+            this.domain.clear();
+            this.smRecord = null;
+            // TODO:! this.supplierCategoryDomain = suppliercategorydomain;
+            this.domain.setSupplierReadOnly(true);
+            this.setScreenViewOnly();
+            this.domain.setSrSetup(this.supplierCategoryDomain.srCategorySpecificData.supplierCategory);
+            this.setLanguageFromUiConfiguration();
+        }
+        this.initUISortingOptions();
+        if (!this.domain.accessMap.tsSurveyResults7) {
+            // should never get here as this tab should have been hidden
+            this.userCanEdit = false;
+            this.warningMessage = this.vari[0].NOT_AUTHORIZED;
+            this.uiRouter.stateService.go('error', { "data": this.warningMessage });
+        } else if (this.domain.accessMap.tsSurveyResults7 == "E" && this.domain.accessMap.qic == "E") {
+            this.userCanEdit = true;
+        } else {
+            this.userCanEdit = false;
+        }
+        if (this.userData.restrictSupplier == null) {
+            this.internalUser = true;
+        } else {
+            this.internalUser = false;
+        }
+        this.isSmViewOnly = (this.domain.getSupplierReadOnly() || !this.userCanEdit || this.isFromSupplierCategoryUIConfig);
+
+        this.activate();
+        this.loadSurveyResults();
+
+        var self = this;
+        this.subscribeToEventQueueService(this.domain, "SITE_CODE_CHANGED", () => {
+            $log.info("SMSurveyResults SITE_CODE_CHANGED");
+            self.loadSurveyResults();
+        });
+
+        this.subscribeToEventQueueService(this.domain, "SUPPLIER_CHANGED", () => {
+            $log.info("SMSurveyResults SUPPLIER_CHANGED");
+            if (self.domain.currentSupplier.businessUnit != self.userData.businessUnit || self.domain.currentSupplier.rstatus != 'A') {
+                self.domain.setSupplierReadOnly(true);
+                self.setScreenViewOnly();
+            } else {
+                self.domain.setSupplierReadOnly(false);
+                self.isSmViewOnly = !self.userCanEdit;
+                if (self.domain.rwChange) {
+                    self.uiRouter.stateService.go(self.stateName, {}, { "reload": self.stateName });
+                }
+            }
+            self.loadSurveyResults();
+            self.loadUILayout();
+        });
+        this.subscribeToEventQueueService(this.domain, "SR_RECORD_SAVE", () => {
+            self.saveData();
+        });
+
+        this.subscribeToEventQueueService(this.domain, "SR_RECORD_CANCEL", () => {
+            self.loadSurveyResults();
+            self.loadUILayout();
+        });
+
+        this.subscribeToEventQueueService(this.domain, "SR_CATEGORY_UI_CONFIG_LOADED", (categoryInfo) => {
+            if (categoryInfo) {
+                this.getSrSetupAndSaveConfiguration(categoryInfo);
+            } else {
+                this.domain.setSrSetup(this.supplierCategoryDomain.srCategorySpecificData.supplierCategory);
+                this.loadUILayout();
+            }
+        });
+        this.subscribeToEventQueueService(this.domain, "CANCEL_SR_CATEGORY_UI_CONFIG_CHANGES", () => {
+            this.domain.clear();
+            this.domain.setSrSetup(this.supplierCategoryDomain.srCategorySpecificData.supplierCategory);
+            this.loadUILayout();
+        });
+
+        this.subscribeToEventQueueService(this.domain, "UI_CONFIG_LANGUAGE_CHANGED", () => {
+            this.setLanguageFromUiConfiguration();
+        });
+
+        let displayAdminPane = false;
+        this.handleAdminUIPaneOpenClose("SMSurveyResultsParentId", displayAdminPane);
     }
 
     ngOnDestroy(): void {
@@ -60,7 +149,9 @@ export class SmSurveyResultsComponent extends SupplierMasterCommonController imp
     }
 
     ngAfterViewInit(): void {
-
+        if ( this.isFromSupplierCategoryUIConfig && this.userData.isWebAdmin) {
+            this.adminUiDrawer.handleAdminUIPaneOpenClose("SMGeneralParentId", false);
+        }
     }
 
     setLanguageFromUiConfiguration(): void {

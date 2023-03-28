@@ -84,6 +84,7 @@ export class SmRatingHistoryComponent extends SupplierMasterCommonController imp
 
     
     ngOnInit(): void {
+        super.onInit();
         this.smRatingHistoryGridContainer = 'smRatingHistoryGridContainer';
         this.smRatingHistGenericName = this.enums.SUPPLIER_MASTER_RATINGHIST_GENERIC_NAME;
         this.smRatingHistoryGridConfig = this.getRatingHistoryGridConfig();
@@ -131,7 +132,7 @@ export class SmRatingHistoryComponent extends SupplierMasterCommonController imp
     }
 
     ngOnDestroy(): void {
-        
+        super.onDestroy();
     }
 
     ngAfterViewInit(): void {

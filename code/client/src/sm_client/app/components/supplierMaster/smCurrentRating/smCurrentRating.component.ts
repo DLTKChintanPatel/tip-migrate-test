@@ -1,4 +1,4 @@
-import { AfterViewInit, Component, OnDestroy, OnInit } from "@angular/core";
+import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
 import lodash from "lodash";
 import { LoadLayoutRequestDTO } from "src/sm_client/app/common/dataservice/dto/loadLayoutRequestDTO.model";
 import { NotificationService } from "src/sm_client/app/common/notification/notification.svc";
@@ -14,6 +14,7 @@ import { SmCurrentRatingService } from "./smCurrentRating.svc";
 import $log from "hlog";
 import { GVendorRequestDTO } from "src/sm_client/app/common/dataservice/dto/gVendorRequestDTO.model";
 import { CleanUpEvents, StateTransitionInfo } from "../../baseComponent.controller";
+import { TipAdminUiDrawerComponent } from "../../tipBasicComponents/tip-admin-ui-drawer/tip-admin-ui-drawer.component";
 
 @Component({
     templateUrl: './smCurrentRating.html',
@@ -39,15 +40,81 @@ export class SmCurrentRatingComponent extends SupplierMasterCommonController imp
     suppliermasterSelectedRow: any;
     performClickOk: any;
     goingToStateWithoutSaving: any;
+    stateName: string;
+    @ViewChild(TipAdminUiDrawerComponent) adminUiDrawer: TipAdminUiDrawerComponent;
+
 
     constructor(public domain: SupplierMasterDomainNew, public tipSharedService: TipSharedService,
         public notificationService: NotificationService,
         public supplierMasterService: SupplierMasterService, public smCurrentRatingService: SmCurrentRatingService) {
 		super('smCurrentRating', domain, tipSharedService, notificationService, supplierMasterService);
+        this.stateName = this.uiRouter.globals.current.name;
     }
 
     ngOnInit(): void {
         super.onInit();
+        this.supplierCategoryDomain = {};
+        this.suppliermasterSelectedRow = this.domain.getCurrentSupplier();
+        this.isFromSupplierCategoryUIConfig = false;
+        if (this.stateName.includes('suppliercategoryuiconfig')) {
+            this.isFromSupplierCategoryUIConfig = true;
+            this.domain.clear();
+            this.smRecord = null;
+            // TODO!: this.supplierCategoryDomain = suppliercategorydomain;
+            this.domain.setSupplierReadOnly(true);
+            this.setScreenViewOnly();
+            this.domain.setSrSetup(this.supplierCategoryDomain.srCategorySpecificData.supplierCategory);
+            this.setLanguageFromUiConfiguration();
+        }
+        this.isSmCurrentRatingViewOnly();
+        this.activate();
+        this.initUISortingOptions();
+        this.loadSMCurrentRatingData();
+
+        let self = this;
+        this.subscribeToEventQueueService(this.domain, "SITE_CODE_CHANGED", () => {
+            //self variable is a workaround to access scope variable in events
+            if (self.suppliermasterSelectedRow) {
+                self.isSmCurrentRatingViewOnly();
+                self.loadCurrentRatings();
+            }
+        });
+
+        this.subscribeToEventQueueService(this.domain, "SUPPLIER_CHANGED", () => {
+            //self variable is a workaround to access scope variable in events
+            if (self.suppliermasterSelectedRow) {
+                self.isSmCurrentRatingViewOnly();
+                self.loadCurrentRatings();
+            }
+        });
+
+        this.subscribeToEventQueueService(this.domain, "SR_RECORD_SAVE", () => {
+            self.saveData();
+        });
+
+        this.subscribeToEventQueueService(this.domain, "SR_RECORD_CANCEL", () => {
+            self.cancelClick();
+        });
+
+        this.subscribeToEventQueueService(this.domain, "SR_CATEGORY_UI_CONFIG_LOADED", (categoryInfo) => {
+            if (categoryInfo) {
+                this.getSrSetupAndSaveConfiguration(categoryInfo);
+            } else {
+                this.domain.setSrSetup(this.supplierCategoryDomain.srCategorySpecificData.supplierCategory);
+                this.loadUILayout();
+            }
+        });
+
+        this.subscribeToEventQueueService(this.domain, "CANCEL_SR_CATEGORY_UI_CONFIG_CHANGES", () => {
+            this.domain.clear();
+            this.domain.setSrSetup(this.supplierCategoryDomain.srCategorySpecificData.supplierCategory);
+            this.loadUILayout();
+        });
+
+        this.subscribeToEventQueueService(this.domain, "UI_CONFIG_LANGUAGE_CHANGED", () => {
+            this.setLanguageFromUiConfiguration();
+        });
+
     }
 
     ngOnDestroy(): void {
@@ -55,7 +122,9 @@ export class SmCurrentRatingComponent extends SupplierMasterCommonController imp
     }
 
     ngAfterViewInit(): void {
-        
+        if ( this.isFromSupplierCategoryUIConfig && this.userData.isWebAdmin) {
+            this.adminUiDrawer.handleAdminUIPaneOpenClose("SMGeneralParentId", false);
+        }
     }
     
     setLanguageFromUiConfiguration() {

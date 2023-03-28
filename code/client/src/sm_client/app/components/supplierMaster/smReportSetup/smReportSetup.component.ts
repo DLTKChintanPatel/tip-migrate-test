@@ -1,4 +1,4 @@
-import { AfterViewInit, Component, OnDestroy, OnInit } from "@angular/core";
+import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
 import lodash from "lodash";
 import { NotificationService } from "src/sm_client/app/common/notification/notification.svc";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
@@ -18,6 +18,8 @@ import { SaveLayoutRequestDTO } from "src/sm_client/app/common/dataservice/dto/s
 import { CleanUpEvents, StateTransitionInfo } from "../../baseComponent.controller";
 import { VendorReportSetupRequestDTO } from "src/sm_client/app/common/dataservice/dto/vendorReportSetupRequestDTO.model";
 import { VendorReportSetupSaveRequestDTO } from "src/sm_client/app/common/dataservice/dto/vendorReportSetupSaveRequestDTO.model";
+import { showModal } from "src/sm_client/app/utils/htmlComponentUtils";
+import { TipAdminUiDrawerComponent } from "../../tipBasicComponents/tip-admin-ui-drawer/tip-admin-ui-drawer.component";
 
 @Component({
     templateUrl: './smReportSetup.html',
@@ -46,21 +48,152 @@ export class SmReportSetupComponent extends SupplierMasterCommonController imple
     standardView: any[];
     setReportViewOnly: boolean;
     goingToStateWithoutSaving: string;
+    stateName: string;
+    internalUser: boolean;
+    userCanEdit: boolean;
+    @ViewChild(TipAdminUiDrawerComponent) adminUiDrawer: TipAdminUiDrawerComponent;
+
+    performClickOk: (warningMess?: string) => void;
     constructor(public domain: SupplierMasterDomainNew, public tipSharedService: TipSharedService,
         public notificationService: NotificationService,
         public supplierMasterService: SupplierMasterService, public smReportSetupService: SmReportSetupService) {
 		super('smReportSetup', domain, tipSharedService, notificationService, supplierMasterService);
+        this.stateName = this.uiRouter.globals.current.name;
     }
 
     ngOnInit(): void {
-        
+        super.onInit();
+        this.supplierCategoryDomain = {};
+        this.isFromSupplierCategoryUIConfig = false;
+        if (this.stateName.includes('suppliercategoryuiconfig')) {
+            this.isFromSupplierCategoryUIConfig = true;
+            this.domain.clear();
+            this.smRecord = {};
+            //TODO-!:this.supplierCategoryDomain = suppliercategorydomain;
+            this.domain.setSupplierReadOnly(true);
+            this.setScreenViewOnly();
+            this.domain.setSrSetup(this.supplierCategoryDomain.srCategorySpecificData.supplierCategory);
+            this.setLanguageFromUiConfiguration();
+        }
+        this.userData = this.dataService.getUser().getUserData();
+        this.activateBySiteCode = this.userData.businessUnitObj.activateSupplierBySiteCode == 'T' ? true : false;
+        this.internalUser = (this.userData.restrictSupplier == null ? true : false);
+        let self = this;
+
+        if (!this.domain.accessMap.tsReportSetup7) {
+            // should never get here as this tab should have been hidden
+            this.userCanEdit = false;
+            this.warningMessage = this.vari[0].NOT_AUTHORIZED;
+            this.uiRouter.stateService.go('error', { "data": this.warningMessage });
+        } else if (this.domain.accessMap.tsReportSetup7 == "E" && this.domain.accessMap.qic == "E") {
+            this.userCanEdit = true;
+        } else {
+            this.userCanEdit = false;
+        }
+        this.setReportViewOnly = (this.domain.getSupplierReadOnly() || !this.userCanEdit || this.domain.getSupplierBusinessUnit() != this.userData.businessUnit);
+        this.lookupCodes = {};
+
+        this.activate();
+        this.initUISortingOptions();
+        this.loadSMReportSetupData();
+
+        if (this.vari) {
+            this.populateCodes();
+        } else {
+            this.subscribeToEventQueueService(this.domain, "LANGUAGE_READY", () => {
+                self.vari = self.dataService.returnLanguage();
+                self.populateCodes();
+            });
+        }
+
+        if (this.domain.currentSupplierNumber && this.domain.supplierBusinessUnit && this.domain.currentSiteCode) {
+            this.getReportSetup();
+        } else if (!this.isFromSupplierCategoryUIConfig) {
+            if (this.activateBySiteCode && !this.domain.currentSiteCode) {
+                this.warningMessage = this.vari[0].PLEASE_ENTER_SITE_CODE_BEFORE_CONTINUTING;
+                this.performClickOk = this.navToAddressTab;
+                showModal('#warningMess');
+            } else {
+                this.emptySiteInfo();
+                this.setDefaultValues();
+                this.updateOrCreate();
+            }
+        }
+
+        this.subscribeToEventQueueService(this.domain, "SUPPLIER_CHANGED", () => {
+            $log.info("smReportSetup SUPPLIER_CHANGED");
+            if ( self.domain.currentSupplier.businessUnit != self.userData.businessUnit || self.domain.currentSupplier.rstatus != 'A') {
+                self.domain.setSupplierReadOnly(true);
+                self.setScreenViewOnly();
+            } else {
+                self.domain.setSupplierReadOnly(false);
+                self.setReportViewOnly = !self.userCanEdit;
+                if ( self.setReportViewOnly ) {
+                    self.setScreenViewOnly();
+                }
+                if ( self.domain.rwChange ) {
+                    self.uiRouter.stateService.go(self.stateName, {}, { "reload": self.stateName });
+                }
+            }
+            this.getReportSetup();
+        });
+
+        this.subscribeToEventQueueService(this.domain, "SITE_CODE_CHANGED", () => {
+            $log.info("smReportSetup SITE_CODE_CHANGED");
+            if ( self.domain.currentSupplier.businessUnit != self.userData.businessUnit || self.domain.currentSupplier.rstatus != 'A') {
+                self.domain.setSupplierReadOnly(true);
+                self.setScreenViewOnly();
+            } else {
+                self.domain.setSupplierReadOnly(false);
+                self.setReportViewOnly = !self.userCanEdit;
+                if ( self.setReportViewOnly ) {
+                    self.setScreenViewOnly();
+                }
+                if ( self.domain.rwChange ) {
+                    self.uiRouter.stateService.go(self.stateName, {}, { "reload": self.stateName });
+                }
+            }
+            this.getReportSetup();
+        });
+
+        this.subscribeToEventQueueService(this.domain, "SR_RECORD_SAVE", () => {
+            self.saveData();
+        });
+
+        this.subscribeToEventQueueService(this.domain, "SR_RECORD_CANCEL", () => {
+            self.activate();
+            self.getReportSetup();
+        });
+
+        this.subscribeToEventQueueService(this.domain, "SR_CATEGORY_UI_CONFIG_LOADED", (categoryInfo) => {
+            if (categoryInfo) {
+                this.getSrSetupAndSaveConfiguration(categoryInfo);
+            } else {
+                this.domain.setSrSetup(this.supplierCategoryDomain.srCategorySpecificData.supplierCategory);
+                this.loadUILayout();
+            }
+        });
+
+        this.subscribeToEventQueueService(this.domain, "CANCEL_SR_CATEGORY_UI_CONFIG_CHANGES", () => {
+            this.domain.clear();
+            this.domain.setSrSetup(this.supplierCategoryDomain.srCategorySpecificData.supplierCategory);
+            this.loadUILayout();
+        });
+
+        this.subscribeToEventQueueService(this.domain, "UI_CONFIG_LANGUAGE_CHANGED", () => {
+            this.setLanguageFromUiConfiguration();
+        });
+
     }
 
     ngOnDestroy(): void {
-        
+        super.onDestroy();
     }
 
     ngAfterViewInit(): void {
+        if (this.isFromSupplierCategoryUIConfig &&this.userData.isWebAdmin) {
+            this.adminUiDrawer.handleAdminUIPaneOpenClose("SMReportSetupParentId", false);
+        }
         
     }
 

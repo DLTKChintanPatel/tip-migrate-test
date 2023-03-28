@@ -202,7 +202,7 @@ export class SmGeneralComponent extends SupplierMasterCommonController implement
     }
 
     ngAfterViewInit(): void {
-        if (this.userData.isWebAdmin) {
+        if ( this.isFromSupplierCategoryUIConfig && this.userData.isWebAdmin) {
             this.adminUiDrawer.handleAdminUIPaneOpenClose("SMGeneralParentId", false);
         }
     }
