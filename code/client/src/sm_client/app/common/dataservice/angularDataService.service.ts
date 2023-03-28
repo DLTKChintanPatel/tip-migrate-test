@@ -2546,6 +2546,8 @@ import { SnTransactionsRequestDTO } from './dto/snTransactionsRequestDTO.model';
 import { SnSpecInstructionsResponseDTO } from './dto/snSpecInstructionsResponseDTO.model';
 import { SnSpecInstructionsRequestDTO } from './dto/snSpecInstructionsRequestDTO.model';
 import { SnTransHistUpdateDelRequestDTO } from './dto/snTransHistUpdateDelRequestDTO.model';
+import { NcSerialListRequestDTO } from './dto/ncSerialListRequestDTO.model';
+import { NcSerialListResponseDTO } from './dto/ncSerialListResponseDTO.model';
 
 
 const HTTP = new WeakMap();
@@ -11045,6 +11047,10 @@ getSecGrpToRskTypeRelList(params: SecGrpRelListRequestDTO) {
 
     riFaiSaveUpdate(params: RiFaiSaveUpdateDTO) {
         return this.doPut<RiFaiSaveUpdateDTO>('ri/riFaiSaveUpdate', params);
+    }
+
+    getNcSerialList(params: NcSerialListRequestDTO) {
+        return this.doPut<NcSerialListResponseDTO>('nc/getNcSerialList', params);
     }
 
 }

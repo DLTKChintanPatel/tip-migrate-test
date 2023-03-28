@@ -881,6 +881,7 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
         };
         gridConfig.onRowClick = (e) => {
             $log.info('onRowClick', e);
+            e.component.selectRows([e.key], e.component.getSelectedRowKeys().length > 1);
         };
         gridConfig.onInitNewRow = (e) => {
             $log.info('onInitNewRow', e);

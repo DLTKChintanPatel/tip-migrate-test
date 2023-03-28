@@ -1538,6 +1538,10 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
   RI_FAI_LIST_GRID_CONTAINER = 'riFaiGridContainer',
   RI_FAI_LIST_GRID_GENERIC_NAME = 'rifailist',
 
+  
+  NC_SERIAL_LIST_GRID_CONTAINER = 'ncSerialListGridContainer',
+  NC_SERIAL_LIST_GRID_GENERIC_NAME = "ncSerialList",
+
 }
 
 export enum FIND_FORM_USE_CASES {

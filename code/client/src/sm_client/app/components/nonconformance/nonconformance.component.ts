@@ -167,6 +167,7 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
     ncTypeListGridHelper: GridHelper;
     reassignmentSiteCode: string;
     reassignmentSupplier: string;
+    ncTabUrlMap: Map<string, string> = new Map();
 
     @ViewChild(TipDownloadFileComponent) tipDownloadFileComponent: TipDownloadFileComponent;
     @ViewChild(TipEmailReportComponent) tipEmailReportComponent: TipEmailReportComponent;
@@ -229,6 +230,7 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
 
         this.vari = this.tipSharedService.dataService.returnLanguage();
         this.userData = this.tipSharedService.dataService.getUser().getUserData();
+        this.updateNcTabUrls();
 
         this.notificationService = notificationService;
         this.ncTypeListGridContainer = this.enums.NC_TYPE_LIST_GRID_CONTAINER;
@@ -257,6 +259,14 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
     }
     
     ngOnInit(): void {
+        
+        this.domain.isShopFloorNc = this.tipSharedService.stateInfoService.getCurrentState().includes('shopfloorexecution');
+        // for standalone this should always be true, from external need to set according to their rules
+        this.domain.externalCreateFlag = (!this.domain.isShopFloorNc);
+        if (this.domain.isShopFloorNc) {
+            this.updateNcTabUrls(true);
+        }
+
         this.partNumberMRUValues = this.tipSharedService.dataService.getMRUList("partNumberMRU");
 		this.tipSharedService.rootScope.$on('UPDATE_LANG', () => {
             this.vari = this.tipSharedService.dataService.returnLanguage();
@@ -1896,25 +1906,6 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
             return Promise.resolve(newNcQty);
         }
     }
-    
-    // TODO: Migration after sfe is done
-    // fullScreenModal() {
-    //     if (angular.element('#pageContent').hasClass("no-margin")) {
-    //         angular.element("#stickySidebar").show();
-    //         angular.element("#shopFloorUiTop").show();
-    //         angular.element('#pageContent').removeClass("no-margin");
-    //         if (this.$state.current.name.includes("app.shopfloorexecution.sfenonconformance")) {
-    //             showFirstPane("ShopFloorSplitter");
-    //         }
-    //     } else {
-    //         angular.element("#stickySidebar").hide();
-    //         angular.element("#shopFloorUiTop").hide();
-    //         angular.element('#pageContent').addClass("no-margin");
-    //         if (this.$state.current.name.includes("app.shopfloorexecution.sfenonconformance")) {
-    //             hideFirstPane("ShopFloorSplitter");
-    //         }
-    //     }
-    // }
 
     ncTypeSelectCreate(): void {
         this.ncTypeListGridConfig = this.getNcTypeListGridConfigs(this.ncTypeListGridContainer, this.ncTypeGrid, this.ncTypeListGridHelper);
@@ -3078,14 +3069,6 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
     isShopFloorNcViewOnly(): boolean {
         return this.domain.isShopFloorNc && lodash.get(this, 'userData.menuAccessMap.SFEfrmSfeProcess822.accessType', 'V') !== 'E';
     }
-
-    // TODO Migration
-    // ncWorkFlowHoldStatusPromptOkClicked() {
-    //     this.timeout(() => {
-    //         this.domain.findFormLoaded.ncWorkflow = false;
-    //     }, 0);
-    // }
-
     
     openPartNumberFindFromUpdateTC() {
         this.domain.updateTcModalRecord.isFromUpdateTcModal = true;
@@ -3120,5 +3103,16 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
                     this.domain.supplierRestrictionObj.supplierRestricted
                 );
             });
+    }
+
+    updateNcTabUrls(fromSfe: boolean = false): void {
+        this.ncTabUrlMap.set("ncList", fromSfe ? "app.shopfloorexecution.sfenonconformance.sfenclist" : "app.nonconformance.nclist"); 
+        this.ncTabUrlMap.set("ncIdentification", fromSfe ? "app.shopfloorexecution.sfenonconformance.sfencidentification" : "app.nonconformance.ncidentification"); 
+        this.ncTabUrlMap.set("ncDiscrepancy", fromSfe ? "app.shopfloorexecution.sfenonconformance.sfencdiscrepancy" : "app.nonconformance.ncdiscrepancy"); 
+        this.ncTabUrlMap.set("ncCauseCorrectiveAction", fromSfe ? "app.shopfloorexecution.sfenonconformance.sfenccausecorrectiveaction" : "app.nonconformance.nccausecorrectiveaction"); 
+        this.ncTabUrlMap.set("ncDisposition", fromSfe ? "app.shopfloorexecution.sfenonconformance.sfencdisposition" : "app.nonconformance.ncdisposition"); 
+        this.ncTabUrlMap.set("ncApprovals", fromSfe ? "app.shopfloorexecution.sfenonconformance.sfencapprovals" : "app.nonconformance.ncapprovals"); 
+        this.ncTabUrlMap.set("ncClosure", fromSfe ? "app.shopfloorexecution.sfenonconformance.sfencclosure" : "app.nonconformance.ncclosure"); 
+        this.ncTabUrlMap.set("ncActionHistory", fromSfe ? "app.shopfloorexecution.sfenonconformance.sfencactionhistory" : "app.nonconformance.ncactionhistory"); 
     }
 }

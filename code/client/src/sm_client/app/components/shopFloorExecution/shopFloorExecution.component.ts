@@ -790,8 +790,8 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
             this.vari = this.dataService.returnLanguage();
             this.buildQuickEntry(this.vari[0]);
         });
-
-        this.tipSharedService.rootScope.$on('UPDATE_STEP_NC_STATUS',() => {
+        
+        this.subscribeToEventQueueService(this.domain, "UPDATE_STEP_NC_STATUS",() => {
             this.loadWoOperationsList(this.domain.selectedWorkOrderData);
         });
 
