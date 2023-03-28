@@ -69,6 +69,7 @@ export class IpCommonCriteriaDomain extends EventQueueService<IpCommonCriteriaDo
     buIndependent: boolean;
     accessType: string;
     test: string;
+    gridSettings: any;
 
     constructor() {
         super();
@@ -143,23 +144,42 @@ export class IpCommonCriteriaDomain extends EventQueueService<IpCommonCriteriaDo
         this.allAttachmentBarSettings = [];
         this.usingChildren = false;
     }
+    
+    getOriginalGridResults () {
+        return this.criteriaGridData;
+    }
+    
+    getCurrentGridResults () {
+        return this.currentGridResults;
+    }
 
     getSelectedListRow () {
         return this.selectedListRow;
     }
 
-    setSelectedListRow ( selectedListRow ) {
-        this.selectedListRow = selectedListRow ? selectedListRow : {};
+    getSelectedRowIndex() {
+        return this.currentCritRecordIndex;
     }
-
-    getCurrentGridResults () {
-        return this.currentGridResults;
-    }
-
-    setCurrentGridResults ( data ) {
+    
+    setCurrentGridResults ( data: IpCommCritMod[] ) {
         this.currentGridResults = data;
     }
 
+    setSelectedListRow ( selectedListRow: IpCommCritMod ) {
+        this.selectedListRow = selectedListRow ? selectedListRow : {};
+    }
+
+    setSelectedRowIndex( index: number) {
+        this.currentCritRecordIndex = index;
+    }
+
+    setGridSetting(gridSettings) {
+        this.gridSettings = gridSettings;
+    }
+
+    getGridSetting() { 
+        return this.gridSettings;
+    }
 }
 
 

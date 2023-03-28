@@ -1,4 +1,6 @@
+
 export interface TRIWarningOptions {
+    
     EmailRecipient?: string;
     ScheduleInterval?: string;
     ScheduleType?: string;

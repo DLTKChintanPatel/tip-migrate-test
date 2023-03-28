@@ -152,10 +152,10 @@
                     <span ng-if="vm.userData"  ng-click="vm.openAssignedToFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                 </div>
                 <div style="margin-top: 10px;">
-                    <input id="docSuperseded" type="checkbox" ng-disabled="vm.dmPwadmin.alwSupersededDocPrint == 'F'" ng-model="vm.dataObject.docSuperseded"></input><label style="margin-left:5px;">{{vm.vari[0].SHOW_SUPERSEDED_DOC}}</label>
+                    <input id="docSuperseded" type="checkbox" ng-disabled="vm.dmPwadmin.alwSupersededDocPrint == 'F' || !vm.userData" ng-model="vm.dataObject.docSuperseded"></input><label style="margin-left:5px;">{{vm.vari[0].SHOW_SUPERSEDED_DOC}}</label>
                 </div>
                 <div style="margin-top: 10px;">
-                    <input id="showObsoleteDoc" type="checkbox" ng-disabled="vm.dmPwadmin.alwObsoleteDocPrint == 'F'" ng-model="vm.dataObject.showObsoleteDoc"></input><label style="margin-left:5px;">{{vm.vari[0].SHOW_OBSOLETE_DOC}}</label>
+                    <input id="showObsoleteDoc" type="checkbox" ng-disabled="vm.dmPwadmin.alwObsoleteDocPrint == 'F' || !vm.userData" ng-model="vm.dataObject.showObsoleteDoc"></input><label style="margin-left:5px;">{{vm.vari[0].SHOW_OBSOLETE_DOC}}</label>
                 </div>
                 <div style="margin-top: 10px;">
                     <div id="docUsedAsTemplates" dx-check-box="{value: undefined, onValueChanged: checkBoxToggled}" ng-model="vm.dataObject.docUsedAsTemplates"></div><label style="margin-left:5px;">{{vm.vari[0].SHOW_DOC_USED_AS_TEMPLATES}}</label>

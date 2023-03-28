@@ -13,6 +13,7 @@ import { AssetNumberFindFormModule } from "../../../common/findFormAngular/asset
 import { AssetFamilyFindFormModule } from "../../../common/findFormAngular/assetFamilyFindForm/assetFamilyFindForm.module";
 import { TipQaUiModule } from "../../../tipBasicComponents/tip-qa-ui/tip-qa-ui.module";
 import { TipUiSortableModule } from "../../../tipBasicComponents/tip-ui-sortable/tip-ui-sortable.module";
+import { TipOperationUpdateFormModule } from "../../../common/tipOperationUpdateForm/tipOperationUpdateForm.module";
 
 @NgModule({
     imports: [
@@ -25,6 +26,7 @@ import { TipUiSortableModule } from "../../../tipBasicComponents/tip-ui-sortable
       AssetNumberFindFormModule,
       AssetFamilyFindFormModule,
       TipUiSortableModule,
+      TipOperationUpdateFormModule,
       UIRouterModule.forChild({
         states: [
             operationCustomDataCaptureState

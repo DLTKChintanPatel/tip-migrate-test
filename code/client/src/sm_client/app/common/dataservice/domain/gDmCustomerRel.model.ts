@@ -7,4 +7,5 @@ export interface GDmCustomerRel extends DomainBase {
     whoModified?: string;
     dateModified?: string;
     customer?: string;
+    notification?: string;
 }

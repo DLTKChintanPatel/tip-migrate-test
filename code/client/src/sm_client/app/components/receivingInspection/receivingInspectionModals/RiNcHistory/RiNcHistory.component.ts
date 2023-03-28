@@ -1,0 +1,137 @@
+// LINT_TAG DB5B0CF564A43CE8FE8F8A8BA5EA091383359118B70918101CA382481ADFB937
+'use strict';
+import $log from 'hlog';
+import { ReceivingInspectionCommonController } from '../../receivingInspectionCommonController';
+import { OnInit, OnDestroy, AfterViewInit, ElementRef, ViewChild, Component } from '@angular/core';
+import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { NotificationService } from 'src/sm_client/app/common/notification/notification.svc';
+import { RiNcHistoryService } from './RiNcHistory.service';
+import { ReceivingInspectionDomain } from '../../receivingInspection.domain';
+import { ReceivingInspectionService } from '../../receivingInspection.service';
+import { TipGridConfig } from '../../../tipBasicComponents/grid/grid.types';
+import { GridComponent } from '../../../tipBasicComponents/grid/grid.component';
+
+@Component({
+    selector: 'ri-nc-history-modal',
+    templateUrl: './RiNcHistory.html'
+})
+export class RiNcHistory extends  ReceivingInspectionCommonController implements OnInit, OnDestroy, AfterViewInit{
+    riHistoryListGridContainer: string;
+    riNcHistoryListGridContainer: string;
+    showLimitedRecord: boolean;
+    riHistoryListGridData: any[];
+    riNcHistoryListGridData: any[];
+    riHistoryListGridConfig: TipGridConfig<any>;
+    riNcHistoryListGridConfig: TipGridConfig<any>;
+    @ViewChild('riNcHistoryModal', { static: false }) riNcHistoryModal: ElementRef;
+    @ViewChild('riHistoryListGrid') riHistoryListGrid: GridComponent;
+    @ViewChild('ncHistoryListGrid') ncHistoryListGrid: GridComponent;
+    constructor(public riNcHistoryService: RiNcHistoryService, public domain: ReceivingInspectionDomain, public receivingInspectionService: ReceivingInspectionService, public notificationService: NotificationService, public tipSharedService: TipSharedService) {
+        super("RiNcHistory", receivingInspectionService, domain, notificationService, tipSharedService);
+
+       
+    }
+    ngOnInit(): void {
+        super.onInit();
+        this.riHistoryListGridContainer = this.enums.RI_HISTORY_LIST_GRID_CONTAINER;
+        this.riNcHistoryListGridContainer = this.enums.RI_NC_HISTORY_LIST_GRID_CONTAINER;
+        this.showLimitedRecord = true;
+    }
+    ngOnDestroy(): void {
+        super.onDestroy();
+    }
+    ngAfterViewInit(): void {
+       
+    }
+
+    getAllHistory() {
+        this.showLimitedRecord = false;
+        this.loadRiNcHistory(this.showLimitedRecord);
+    }
+
+    getLimitedHistory() {
+        this.showLimitedRecord = true;
+        this.loadRiNcHistory(this.showLimitedRecord);
+    }
+
+    loadRiNcHistory(isShowLimitedRecords) {
+        let params = {
+            "businessUnit":      this.userData.businessUnit,
+            "partNumber":        this.domain.currentSelectedRI.partNumber,
+            "showLimitedRecord": isShowLimitedRecords
+        };
+        this.riNcHistoryService.riGetRiNcHistory(params).subscribe(data => {
+            if (data.message) {
+                this.showWarningMessages(data.message);
+            } else {
+                this.riHistoryListGridData = data.riRecords;
+                this.riNcHistoryListGridData = data.nonconform;
+            }
+        });
+        if (this.domain.riSetup.dispRiNcBthHst == 'R' || this.domain.riSetup.dispRiNcBthHst == 'B') {
+            this.riHistoryListGridConfig = this.getRiHistoryListGridConfig();
+        }
+        if (this.domain.riSetup.dispRiNcBthHst == 'C' || this.domain.riSetup.dispRiNcBthHst == 'B') {
+            this.riNcHistoryListGridConfig = this.getNcHistoryListGridConfig();
+        }
+    }
+
+    getRiHistoryListGridConfig() {
+        let gridConfig = GridComponent.getGridDefaultConfig(this.riHistoryListGridContainer);
+        gridConfig.columns = this.riNcHistoryService.getRiHistoryGridColumns(this.vari[0]);
+        gridConfig.columnAutoWidth = true;
+        gridConfig.scrolling = {
+            "mode": "virtual"
+        };
+        gridConfig.height = 250;
+        gridConfig.onContentReady = (e) => {
+            $log.info('onContentReady', e);
+        };
+        gridConfig.onSelectionChanged = (e) => {
+            $log.info('onSelectionChanged', e);
+        };
+        gridConfig.onRowClick = (e) => {
+            $log.info('onRowClick', e);
+        };
+        gridConfig.onRowUpdating = (e) => {
+            $log.info('onRowUpdating', e);
+        };
+        return gridConfig;
+    }
+
+    getNcHistoryListGridConfig() {
+        let gridConfig = GridComponent.getGridDefaultConfig(this.riNcHistoryListGridContainer);
+        gridConfig.columns = this.riNcHistoryService.getNcHistoryGridColumns(this.vari[0]);
+        gridConfig.columnAutoWidth = true;
+        gridConfig.scrolling = {
+            "mode": "virtual"
+        };
+        gridConfig.height = 250;
+        gridConfig.onContentReady = (e) => {
+            $log.info('onContentReady', e);
+        };
+        gridConfig.onSelectionChanged = (e) => {
+            $log.info('onSelectionChanged', e);
+        };
+        gridConfig.onRowClick = (e) => {
+            $log.info('onRowClick', e);
+        };
+        gridConfig.onRowUpdating = (e) => {
+            $log.info('onRowUpdating', e);
+        };
+        return gridConfig;
+    }
+
+    showWarningMessages(message) {
+        message = this.vari[0][message] ? this.vari[0][message] : message;
+        return this.tipSharedService.messageDialogBoxAngularService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK);
+    }
+
+    openRiNcHistoryModal() {
+       ($(this.riNcHistoryModal.nativeElement) as any).modal('show');
+        if (this.domain.riSetup.dispRiNcBthHst != 'N') {
+            this.loadRiNcHistory(true);
+        }
+    }
+}
+

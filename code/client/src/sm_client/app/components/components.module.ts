@@ -1,5 +1,4 @@
 import { NgModule } from "@angular/core";
-
 import { BrowserModule } from '@angular/platform-browser';
 import { CodeMaintenanceModule } from "./codeMaintenance/codeMaintenance.module";
 import { MasterDataModule } from './masterData/masterData.module';
@@ -100,9 +99,7 @@ import { DataSegmentExportModule } from "./dataSegmentExportAngular/dataSegmentE
 import { AssetInventoryModule } from "./codeMaintenance/assetInventory/assetInventory.module";
 import { LoginIdModule } from "./accessControl/loginId/loginId.module";
 import { IssuedToUpdateModule } from "./gageAndTool/process/transactions/issuedToUpdate/issuedToUpdate.module"
-
 import { DmTypeModule } from "./codeMaintenance/dmType/dmType.module";
-
 import { GageRRModule } from "./gageAndTool/process/gageRR/gageRR.module";
 import { OperationCodeModule } from "./codeMaintenance/operationCode/operationCode.module";
 import { RecordToolUsageModule } from "./gageAndTool/process/transactions/recordToolUsage/recordToolUsage.module"
@@ -122,9 +119,30 @@ import { CharManagementModule } from "./charManagement/charManagement.module";
 import {ItemMasterModule} from "./codeMaintenance/itemMaster/itemMaster.module";
 import { RiCommonCriteriaModule } from "./riAdministration/riCommonCriteria/riCommonCriteria.module";
 import { ConsumableTransactionModule } from "./gageAndTool/process/transactions/consumableTransaction/consumableTransaction.module";
-
 import { CheckInTransactionModule } from "./gageAndTool/process/transactions/checkInTransaction/checkInTransaction.module";
 import { AssetTransactionModule } from "./codeMaintenance/assetTransaction/assetTransaction.module";
+import { GtTypeModule } from "./codeMaintenance/gtType/gtType.module";
+import { RiMaintenanceModule } from "./riMaintenance/riMaintenance.module";
+import { ShopFloorExecutionModule } from "./shopFloorExecution/shopFloorExecution.module";
+import { TraceElementStatusModule } from "./serializedTestInspection/snGeneral/traceElementStatus/traceElementStatus.module";
+
+import { CheckOutTransactionModule } from "./gageAndTool/process/transactions/checkOutTransaction/checkOutTransaction.module";
+import { RskTypeModule } from "./riskManagement/rskAdministration/rskModuleSetup/rskType/rskType.module";
+import { SerialAssignModule } from "./serialAssign/serialAssign.module";
+import { FaiModule } from "./fai/fai.module";
+import { ConfigurationInterfaceModule } from "./configurationInterface/configurationInterface.module";
+import { IpLotCertificationLetterModule } from "./ipInspect/ipReport/ipLotCertificationLetter/ipLotCertificationLetter.module";
+import { DefaultCalibrationModule } from "./codeMaintenance/defaultCalibration/defaultCalibration.module";
+import { DmHeaderPageModule } from "./codeMaintenance/dmHeaderPage/dmHeaderPage.module";
+import { ProgramToNcrApprovalRelationModule } from "./nonconformance/ncAdministration/ncGeneral/programToNcrApprovalRelation/programToNcrApprovalRelation.module";
+import { ProjectToNcrApprovalRelationModule } from "./nonconformance/ncAdministration/ncGeneral/projectToNcrApprovalRelation/projectToNcrApprovalRelation.module";
+import { IpMainModule } from "./ipInspectAdministration/ipMain/ipMain.module";
+import { ViewDpmResultsModule } from "./serializedTestInspection/snProcess/viewDpmResults/viewDpmResults.module";
+import { LoggedInUsersModule } from "./accessControl/acAdministration/acGeneral/loggedInUsers/loggedInUsers.module";
+import { TraceableElementTransactionsModule } from "./serializedTestInspection/snGeneral/traceableElementTransactions/traceableElementTransactions.module";
+import { RiFaiModule } from "./riAdministration/riFai/riFai.module";
+import { SpecificCalibrationModule } from "./codeMaintenance/specificCalibration/specificCalibration.module";
+import { SnParamsModule } from "./serializedTestInspection/snModuleSetup/snParamsAngular/snParams.module";
 
 @NgModule({
   imports: [
@@ -218,6 +236,7 @@ import { AssetTransactionModule } from "./codeMaintenance/assetTransaction/asset
     RiDefaultCriteriaModule,
     IpTypeParamsModule,
     OperationToCommonRelationModule,
+    LoggedInUsersModule,
     MotdModule,
     WorkOrderTravellerModule,
     // SampleMethodToSampleSizeModule,
@@ -248,13 +267,33 @@ import { AssetTransactionModule } from "./codeMaintenance/assetTransaction/asset
     AuditProcessModule,
     CommonCalibrationModule,
     IpInspectModule,
-CharManagementModule,
+    CharManagementModule,
+    FaiModule,
     FailureModeEffectsModule,
     ItemMasterModule,
     RiCommonCriteriaModule,
     CheckInTransactionModule,
     ConsumableTransactionModule,
-    AssetTransactionModule
+    AssetTransactionModule,
+    RskTypeModule,
+    GtTypeModule,
+    RiMaintenanceModule,
+    CheckOutTransactionModule,
+    SerialAssignModule,
+    ConfigurationInterfaceModule,
+    IpLotCertificationLetterModule,
+    ShopFloorExecutionModule,
+    DefaultCalibrationModule,
+    DmHeaderPageModule,
+    ProgramToNcrApprovalRelationModule,
+    ProjectToNcrApprovalRelationModule,
+    IpMainModule,
+    ViewDpmResultsModule,
+    TraceableElementTransactionsModule,
+    RiFaiModule,
+    TraceElementStatusModule,
+    SpecificCalibrationModule,
+    SnParamsModule,
   ],
   entryComponents: []
 })

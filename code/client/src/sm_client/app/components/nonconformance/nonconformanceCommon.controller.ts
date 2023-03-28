@@ -1921,26 +1921,45 @@ export class NonconformanceCommonController extends BaseComponentController {
 
     reassignNc(event: ReassignFindFormReassignEvent): void {
         if (!isNullOrEmpty(this.ncRecord.ncsn)) {
-            let params: ReassignNcRequestDTO = {
-                "businessUnit":      this.userData.businessUnit,
-                "supplierNumber":    this.ncRecord.ncSupplier,
-                "ncsn":              this.ncRecord.ncsn,
-                "reassignComntText": event.reassignComntText ? event.reassignComntText : null,
-                "newNcWhoResp":      event.newWhoResp,
-                "isSupplier":        this.userData.restrictSupplier ? true : false,
-                "ccLoginId":         event.ccLoginId ? event.ccLoginId : ""
+            let validationParams = {
+                "businessUnit":               this.userData.businessUnit,
+                "loginId":                    event.newWhoResp,
+                "supplier":                   this.ncRecord.ncSupplier,
+                "siteCode":                   this.ncRecord.siteCode,
+                "activateSupplierBySiteCode": this.userData.activateSupplierBySiteCode,
+                "ccLoginId":                  event.ccLoginId
             };
-            this.nonconformanceService.reassignNc(params).subscribe(data => {
-                if (data.message) {
+            this.nonconformanceService.validateDocumentReassignmentUser(validationParams).subscribe( data => {
+                if ( data?.message ) {
                     this.tipSharedService.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
-                } else {
-                    this.domain.ncData.ncRecord = data.ncRecord;
-                    this.setHeaderInfo(data.ncRecord);
-                    this.warningMessage = this.vari[0].NC_REASSIGNED_TO + " " + data.ncRecord.ncWhoResp;
+                } else if (!data?.valid) {
+                    this.warningMessage = this.vari[0].INVALID_REASSIGNMENT;
                     this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
-                    this.domain.dispatchEvent('NC_RECORD_CHANGED');
+                } else {
+                    let params: ReassignNcRequestDTO = {
+                        "businessUnit":      this.userData.businessUnit,
+                        "supplierNumber":    this.ncRecord.ncSupplier,
+                        "ncsn":              this.ncRecord.ncsn,
+                        "reassignComntText": event.reassignComntText ? event.reassignComntText : null,
+                        "newNcWhoResp":       event.newWhoResp,
+                        "isSupplier":        this.userData.restrictSupplier ? true : false,
+                        "ccLoginId":         event.ccLoginId ? event.ccLoginId : ""
+                    };
+                    this.nonconformanceService.reassignNc(params).subscribe(data => {
+                        if (data?.message) {
+                            this.tipSharedService.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
+                        } else {
+                            // this.updateNcRecordFieldAfterReassign(data.data.ncRecord);
+                            this.domain.ncData.ncRecord = data?.ncRecord;
+                            this.setHeaderInfo(data?.ncRecord);
+                            this.warningMessage = this.vari[0].NC_REASSIGNED_TO + " " + data?.ncRecord?.ncWhoResp;
+                            this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                            this.domain.dispatchEvent('NC_RECORD_CHANGED');
+                        }
+                    });
                 }
             });
+
         } else {
             this.tipSharedService.messageDialogBoxService.show(this.getVariMessage("SAVE_NC_FIRST"), this.enums.MESSAGE_DIALOG_BOX.OK);
         }

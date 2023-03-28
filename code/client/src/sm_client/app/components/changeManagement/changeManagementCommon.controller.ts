@@ -35,6 +35,7 @@ import { CustomElementDataDTO } from "../../common/dataservice/dto/customElement
 import { CmType } from "../../common/dataservice/domain/cmType.model";
 import { SupplierDefaultContactRequestDTO } from "../../common/dataservice/dto/supplierDefaultContactRequestDTO.model";
 import { CmListResultDTO } from "../../common/dataservice/dto/cmListResultDTO.model";
+import { INFO_DRILLDOWN_TYPE, MESSAGE_DIALOG_BOX, MODULE_NAME } from "../common/enums-angular";
 
 type CmValidationError = {
     [key: string]: string
@@ -195,7 +196,7 @@ export class ChangemanagementCommonController extends BaseComponentController {
     }
 
     showWarningMessage(msgKey) {
-        return this.showMessageBox(msgKey, this.enums.MESSAGE_DIALOG_BOX.OK);
+        return this.showMessageBox(msgKey, MESSAGE_DIALOG_BOX.OK);
     }
 
     showMessageBox(message, option) {
@@ -210,7 +211,7 @@ export class ChangemanagementCommonController extends BaseComponentController {
             this.changeManagementService.getCmAuxiliaryData(params)
                 .subscribe(data => {
                     if (data.message) {
-                        this.showMessageBox(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
+                        this.showMessageBox(data.message, MESSAGE_DIALOG_BOX.OK);
                     } else {
                         if (data.cmPwadmin) {
                             this.domain.cmPwadmin = data.cmPwadmin;
@@ -801,9 +802,9 @@ export class ChangemanagementCommonController extends BaseComponentController {
 
     handleRecordLockedByLoggedInUser(lockSn, lockedInOtherSession, recordLockStatus) {
         if (lockedInOtherSession === 'T') {
-            return this.showMessageBox("LOCKED_BY_SAME_USER_IN_OTHER_SESSION_DO_YOU_WANT_TO_CONTINUE", this.enums.MESSAGE_DIALOG_BOX.YESNO)
+            return this.showMessageBox("LOCKED_BY_SAME_USER_IN_OTHER_SESSION_DO_YOU_WANT_TO_CONTINUE", MESSAGE_DIALOG_BOX.YESNO)
                 .then(response => {
-                    if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                    if (response == MESSAGE_DIALOG_BOX.YES) {
                         return this.updateRecordLockWithNewSession("CM", lockSn);
                     } else {
                         this.setRecordLockedByOther(recordLockStatus);
@@ -1188,8 +1189,8 @@ export class ChangemanagementCommonController extends BaseComponentController {
             this.showErrorMessageForInvalidFields(errorMessage);
             return Promise.resolve(false);
         } else if (!isNullOrEmpty(warningMessage)) {
-            return this.showMessageBox(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(res => {
-                if (res == this.enums.MESSAGE_DIALOG_BOX.YES) {
+            return this.showMessageBox(warningMessage, MESSAGE_DIALOG_BOX.YESNO).then(res => {
+                if (res == MESSAGE_DIALOG_BOX.YES) {
                     return Promise.resolve(true);
                 } else {
                     this.doFocus();
@@ -1271,7 +1272,7 @@ export class ChangemanagementCommonController extends BaseComponentController {
             this.domain.getCmType().limitReassignToAuthor &&
             (
                 this.domain.getCmType().limitReassignToAuthor != "T" ||
-                this.isSameLoginIdOrValidApprGrpMember(this.userData.loginId, this.domain.getCmRecord().cmInspector, this.enums.MODULE_NAME.CM)
+                this.isSameLoginIdOrValidApprGrpMember(this.userData.loginId, this.domain.getCmRecord().cmInspector, MODULE_NAME.CM)
             )
         );
     }
@@ -1285,8 +1286,7 @@ export class ChangemanagementCommonController extends BaseComponentController {
             };
             this.changeManagementService.getSupplierDefaultContacts(params).subscribe(data => {
                 if (data.message) {
-                    this.warningMessage = data.message;
-                    showModal('#warningMessCm');
+                    this.showMessageBox(data.message, MESSAGE_DIALOG_BOX.OK);
                 } else {
                     if (data.contactList.length > 0) {
                         this.domain.defaultContacts[0] = data.contactList[0];
@@ -1306,7 +1306,7 @@ export class ChangemanagementCommonController extends BaseComponentController {
     isClsAssignedToUser(cmRecord, cmType): boolean {
         return (cmType && cmType.restrictCls && cmType.restrictCls == "T" &&
          cmRecord && cmRecord.cmWhoResp &&
-         !this.isSameLoginIdOrValidApprGrpMember(this.userData.loginId, cmRecord.cmWhoResp, this.enums.MODULE_NAME.CM));
+         !this.isSameLoginIdOrValidApprGrpMember(this.userData.loginId, cmRecord.cmWhoResp, MODULE_NAME.CM));
     }
 
     drilldownRevisedBy(): void {
@@ -1316,7 +1316,7 @@ export class ChangemanagementCommonController extends BaseComponentController {
         this.infoDrillDown.loadComponent()
             .then(element => {
                 element.showInfoDrilldown(this.vari[0].REVISED_BY, {
-                    drilldownType: this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO,
+                    drilldownType: INFO_DRILLDOWN_TYPE.ASSIGNTO,
                     drilldownValue: this.domain.getCmRecord().whoModified,
                     businessUnit: this.userData.businessUnit
                 });

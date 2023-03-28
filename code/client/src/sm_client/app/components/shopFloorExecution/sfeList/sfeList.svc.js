@@ -971,12 +971,12 @@ class sfeListService {
             },
             {
                 "alignment": 'center',
-                "dataField": 'planNumber',
+                "dataField": 'stepOrderPlanNumber',
                 "caption":   lang.MFG_PLAN_NUMBER
             },
             {
                 "alignment": 'center',
-                "dataField": 'planRevision',
+                "dataField": 'stepOrderPlanRevision',
                 "caption":   lang.MFG_PLAN_REVISION
             },
             {

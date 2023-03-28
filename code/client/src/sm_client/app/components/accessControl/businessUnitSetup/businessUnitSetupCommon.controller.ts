@@ -1,7 +1,7 @@
 import BaseComponentController from "../../baseComponent.controller";
 import { BusinessUnitSetupService } from "./businessUnitSetup.service";
 import $log from 'hlog';
-import { BusinessUnitSetupDomain } from "./businessUnitSetup.domain";
+import { BusinessUnitDTOExt, BusinessUnitSetupDomain } from "./businessUnitSetup.domain";
 import { TipAttachmentBarComponent } from "../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
 import lodash from "lodash";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
@@ -11,19 +11,20 @@ import { TipGridConfig } from "../../tipBasicComponents/grid/grid.types";
 import { GridComponent } from "../../tipBasicComponents/grid/grid.component";
 import { BaseRequestDTO } from "src/sm_client/app/common/dataservice/dto/baseRequestDTO.model";
 import { SaveOrUpdateBusinessUnitRequestDTO } from "src/sm_client/app/common/dataservice/dto/saveOrUpdateBusinessUnitRequestDTO.model";
+import { GtType } from "src/sm_client/app/common/dataservice/domain/gtType.model";
+import { BusinessUnitDTO } from "src/sm_client/app/common/dataservice/dto/businessUnitDTO.model";
 
 
 export class BusinessUnitSetupCommonController extends BaseComponentController {
 
     softWarningMessageClickYes: Function;
     softWarningMessageClickNo: Function;
-    alreadyEnabledWarehouseItemRel: any;
-    parentBuList: any;
-    addBusinessUnit: any = {};
-    createToolSelect: any;
+    alreadyEnabledWarehouseItemRel: boolean;
+    parentBuList: string[];
+    addBusinessUnit: BusinessUnitDTOExt = {};
+    createToolSelect: GtType[];
     gridGtContainer: string;
     gridGtConfig: TipGridConfig<any>;
-    businessUnitListTreeView: any;
     interfaceTabEnabled: boolean;
 
     constructor(name: string, public domain: BusinessUnitSetupDomain, tipSharedService: TipSharedService,public businessUnitSetupService: BusinessUnitSetupService) {
@@ -95,7 +96,7 @@ export class BusinessUnitSetupCommonController extends BaseComponentController {
         }
     }
 
-    setRecord(record) {
+    setRecord(record: BusinessUnitDTOExt) {
         this.domain.setCurrentRecord(record);
         this.domain.createNewDisable = false;
         this.domain.deleteDisable = false;
@@ -139,12 +140,10 @@ export class BusinessUnitSetupCommonController extends BaseComponentController {
         let warningYesNoMessage = this.vari[0].CONFIRM_BU_DELETE;
         this.softWarningMessageClickYes = this.deleteRecord;
         this.softWarningMessageClickNo = null;
-        this.tipSharedService.messageDialogBoxAngularService.show(warningYesNoMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then(res => {
+        this.tipSharedService.messageDialogBoxAngularService.show(warningYesNoMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(res => {
             if(res === this.enums.MESSAGE_DIALOG_BOX.YES) {
                 this.softWarningMessageClickYes();
-            } else {
-                this.softWarningMessageClickNo();
-            }
+            } 
         }); 
     
     }
@@ -203,13 +202,13 @@ export class BusinessUnitSetupCommonController extends BaseComponentController {
 
     // save data
     saveData() {
-        if (!this.domain.currentBuRecord.businessUnit || this.domain.currentBuRecord.businessUnit.length < 3) {
+        if (!this.domain.currentBuRecord.businessUnit || (this.domain.newRec && this.domain.currentBuRecord.businessUnit.length < 3)) {
             this.tipSharedService.messageDialogBoxAngularService.show(this.vari[0].PLEASE_ENTER_VALID_BUSINESS_UNIT, this.enums.MESSAGE_DIALOG_BOX.OK);
             return;
         }
 
         TipAttachmentBarComponent.saveAttachmentBars(this.domain.allAttachmentBarComponents).then(() => {
-            let buObjReq = lodash.cloneDeep(this.domain.currentBuRecord);
+            let buObjReq: any = lodash.cloneDeep(this.domain.currentBuRecord);
             if (!buObjReq.gbusinessUnitPk) {
                 buObjReq.gbusinessUnitPk = 0;
             }
@@ -272,6 +271,7 @@ export class BusinessUnitSetupCommonController extends BaseComponentController {
                         this.domain.createNewDisable = false;
                         this.domain.deleteDisable = false;
                         this.domain.saveDataDisable = true;
+                        this.domain.newRec = false;
                         this.domain.newGtType = null;
                         this.domain.newGtTypeBusUnit = null;
                         this.alreadyEnabledWarehouseItemRel = this.domain.currentBuRecord.enableWarehouseItemRel === 'T';
@@ -282,7 +282,7 @@ export class BusinessUnitSetupCommonController extends BaseComponentController {
         });
     }
 
-    setCommentTextInReqObj(buObjReq) {
+    setCommentTextInReqObj(buObjReq: BusinessUnitDTOExt) {
         buObjReq.isCommentRevised = this.domain.currentBuRecord.isCommentRevised;
         if (this.domain.currentBuRecord && this.domain.currentBuRecord.isCommentRevised == "T") {
             buObjReq.commentText = this.removeHeadAndBodyTagsFromHTML(this.domain.currentBuRecord.commentText);
@@ -318,8 +318,8 @@ export class BusinessUnitSetupCommonController extends BaseComponentController {
     validateCreateBu() {
         if (this.addBusinessUnit.businessUnit != null && this.addBusinessUnit.businessUnit != "") {
             if (this.addBusinessUnit.buType == "CHILD" && this.addBusinessUnit.parentBu == "") {
-                // this.buscope.$emit("SET_WARNING_MESS", this.vari[0].A_PARENT_BUSINESS_UNIT_MUST_BE_ACTIVATE_AND_MUST_BE_FLAGGED_AS_A_MASTER_BU);
-                // angular.element('#warningMess').modal('show'); to do
+                let warningMessage = this.vari[0].PLEASE_ENTER_A_BUSINESS_UNIT_BEFORE_CONTINUING;
+                this.tipSharedService.messageDialogBoxAngularService.show(warningMessage,this.enums.MESSAGE_DIALOG_BOX.OK);
             } else if (this.addBusinessUnit.buType != "MASTER") {
                 hideModal("#buCreateModal");
                 this.selectToolType();
@@ -328,8 +328,8 @@ export class BusinessUnitSetupCommonController extends BaseComponentController {
                 this.createBusinessUnit();
             }
         } else {
-            // this.buscope.$emit("SET_WARNING_MESS", this.vari[0].PLEASE_ENTER_A_BUSINESS_UNIT_BEFORE_CONTINUING);
-            // angular.element('#warningMess').modal('show'); // to do
+            let warningMessage = this.vari[0].PLEASE_ENTER_A_BUSINESS_UNIT_BEFORE_CONTINUING;
+            this.tipSharedService.messageDialogBoxAngularService.show(warningMessage,this.enums.MESSAGE_DIALOG_BOX.OK);
         }
     }
 
@@ -363,7 +363,7 @@ export class BusinessUnitSetupCommonController extends BaseComponentController {
         gridConfig.columns = this.businessUnitSetupService.getGtGridColumns( this.vari[0] );
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
-        // gridConfig.columnMinWidth = 200; // to do
+        gridConfig.columnMinWidth = 200; 
         gridConfig.editing = {
             "mode": 'row'
         };
@@ -384,7 +384,7 @@ export class BusinessUnitSetupCommonController extends BaseComponentController {
 
    
 
-    removeHeadAndBodyTagsFromHTML ( memoText ) {
+    removeHeadAndBodyTagsFromHTML ( memoText: string ) {
         if (memoText) {
             let htmlText = memoText;
             $log.info( 'Original text :' + htmlText );
@@ -430,14 +430,14 @@ export class BusinessUnitSetupCommonController extends BaseComponentController {
                     this.domain.showBuHistory = false;
                 } else {
                     this.domain.businessUnitList = [];
-                    this.businessUnitListTreeView = [];
+
                 }
                 this.tipSharedService.uiRouter.stateService.go( 'app.accesscontrol.businessunitsetup.businessunitlist', {}, { "reload": 'app.accesscontrol.businessunitsetup.businessunitlist' } );
             }
         });
     }
 
-    changeState(event) {
+    changeState(event: any) {
         if (!this.domain.saveDataDisable) {
             event.preventDefault();
             this.tipSharedService.messageDialogBoxAngularService.show(this.getVariMessage('SAVE_DATA_WARNING'), this.enums.MESSAGE_DIALOG_BOX.OK);

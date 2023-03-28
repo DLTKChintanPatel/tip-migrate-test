@@ -52,9 +52,9 @@ export class RiParametersDomain extends EventQueueService<RiParametersDomainEven
     identificationUILayout: string;
     identificationUILayoutChanged: boolean;
     identificationScreenName: string;
-    traceableResultUILayout: {};
+    traceableResultUILayout: string;
     traceableResultUILayoutChanged: boolean;
-    nontraceableResultUILayout: {};
+    nontraceableResultUILayout: string;
     nontraceableResultUILayoutChanged: boolean;
     commentsTextUpdated: boolean;
     actualCommentsText: string;
@@ -70,6 +70,8 @@ export class RiParametersDomain extends EventQueueService<RiParametersDomainEven
     autoInspectionList: GAutoLevel[];
     operationStati: GOperationStatus[];
     focusId: string;
+    datedetailUILayoutChanged: boolean;
+    datedetailUILayout: string;
 
     constructor () {
         super();
@@ -100,11 +102,11 @@ export class RiParametersDomain extends EventQueueService<RiParametersDomainEven
         this.identificationScreenName = "receivingInspectionIdentification";
 
         // UI layout
-        this.traceableResultUILayout = {};
+        this.traceableResultUILayout = "";
         this.traceableResultUILayoutChanged = false;
 
         // UI layout
-        this.nontraceableResultUILayout = {};
+        this.nontraceableResultUILayout = "";
         this.nontraceableResultUILayoutChanged = false;
 
         // Memo text
@@ -116,6 +118,10 @@ export class RiParametersDomain extends EventQueueService<RiParametersDomainEven
         this.actualPageFooterText = "";
 
         this.allAttachmentBar = [];
+
+        // Ri Maintenance
+        this.datedetailUILayoutChanged = false;
+        this.datedetailUILayout = null;
     }
 
     cancelChanges() {
@@ -131,9 +137,9 @@ export class RiParametersDomain extends EventQueueService<RiParametersDomainEven
         this.actualPageHeaderText = "";
         this.pageFooterTextUpdated = false;
         this.actualPageFooterText = "";
-        this.traceableResultUILayout = {};
+        this.traceableResultUILayout = "";
         this.traceableResultUILayoutChanged = false;
-        this.nontraceableResultUILayout = {};
+        this.nontraceableResultUILayout = "";
         this.nontraceableResultUILayoutChanged = false;
     }
 

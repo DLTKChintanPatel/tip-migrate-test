@@ -116,6 +116,8 @@ export class DmProcessComponent extends DmProcessCommonController implements OnI
     documentReversalAskComments: boolean;
     errorShowForEmail: boolean;
     errorShow: boolean;
+    reassignmentSiteCode: string;
+    reassignmentSupplier: string;
 
     constructor(domain: DmProcessDomain, tipSharedService: TipSharedService, 
         public dmProcessService: DmProcessService, notificationService: NotificationService) {
@@ -1419,6 +1421,8 @@ export class DmProcessComponent extends DmProcessCommonController implements OnI
             supplier =  this.domain.dmData.suppliers[0].supplier;
             siteCode =  this.domain.dmData.suppliers[0].siteCode;
         }
+        this.reassignmentSupplier = supplier;
+        this.reassignmentSiteCode = siteCode; 
         let supplierRestObj = getRestrictSupplierParamInfoObj(supplier, siteCode, true, true, true);
         this.domain.reassignFindFormSettings = {
             fromModule: "DM",
@@ -1461,27 +1465,46 @@ export class DmProcessComponent extends DmProcessCommonController implements OnI
     }
 
     reassignDm(): void {
-        let params: ReassignDmRequestDTO = {
-            "businessUnit": this.userData.businessUnit,
-            "dmsn":         this.domain.dmData.dmRecord.dmsn,
-            "newDmWhoResp": this.reassign.loginId,
-            "emailResp":    this.reassign.emailId,
-            "comments":     this.documentReassignCommentModel
+        let validationParams = {
+            "businessUnit":               this.userData.businessUnit,
+            "loginId":                    this.reassign.loginId,
+            "activateSupplierBySiteCode": this.userData.activateSupplierBySiteCode,
+            "dmsn":                       this.domain.dmData.dmRecord.dmsn,
+            "ccLoginId":                  this.reassign.emailId
         };
-
-        this.dmProcessService.reassignDmDocument(params).subscribe(data => {
-            if (data.message) {
-                this.showWarningMessage(data.message);
+        this.dmProcessService.validateDmDocumentReassignmentUser(validationParams).subscribe( data => {
+            if ( data?.message ) {
+                let warningMessage = data.message;
+                this.tipSharedService.messageDialogBoxService.show(this.getVariMessage(warningMessage), this.enums.MESSAGE_DIALOG_BOX.OK);
+                this.unlockDm();
+            } else if (!data?.valid) {
+                let warningMessage = this.vari[0].INVALID_REASSIGNMENT;
+                this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                this.unlockDm();
             } else {
-                //set new dmRecord
-                this.domain.dmData.dmRecord = lodash.cloneDeep(data.dmDocument);
+                let params = {
+                    "businessUnit": this.userData.businessUnit,
+                    "dmsn":         this.domain.dmData.dmRecord.dmsn,
+                    "newDmWhoResp": this.reassign.loginId,
+                    "emailResp":    this.reassign.emailId,
+                    "comments":     this.documentReassignCommentModel
+                };
 
-                //reset domain copy
-                this.domain.makeDmCopy();
+                this.dmProcessService.reassignDmDocument(params).subscribe(data => {
+                    if (data.message) {
+                        this.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
+                    } else {
+                        //set new dmRecord
+                        this.domain.dmData.dmRecord = lodash.cloneDeep(data.dmDocument);
 
-                this.domain.dispatchEvent("SELECTED_ROW_CHANGED");
+                        //reset domain copy
+                        this.domain.makeDmCopy();
+
+                        this.domain.dispatchEvent("SELECTED_ROW_CHANGED");
+                    }
+                    this.unlockDm();
+                });
             }
-            this.unlockDm();
         });
     }
 

@@ -1,7 +1,7 @@
 // LINT_TAG DD134A28ECB366C3550B187EDFDE7E1926A1F0ED03D4C48FD22186C0BC818F1D
 'use strict';
 
-import { Component, OnInit, OnDestroy, Inject, ViewChild} from '@angular/core';
+import { Component, OnInit, OnDestroy, ViewChild} from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import {UIRouter} from '@uirouter/angular';
 import { CharManagementQueryService } from './charManagementQuery.service';
@@ -11,13 +11,9 @@ import { CharManagementQueryRequestDTO } from 'src/sm_client/app/common/dataserv
 import DataService from 'src/sm_client/app/common/dataservice/dataService';
 import { GenericCodeMaintenanceQueryComponent } from '../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQuery.component';
 import { CODE_MAINTENANCE_TABS } from '../../common/enums-angular';
-import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
-import { SupplierFindFormEvent } from '../../common/findFormAngular/supplierFindForm/supplierFindForm.component';
-import { PartNumberFindFormEvent } from '../../common/findFormAngular/partNumberFindForm/partNumberFindForm.component';
-import { CustomerFindFormEvent } from '../../common/findFormAngular/customerFindForm/customerFindForm.component';
-import { ManufacturerFindFormEvent } from '../../common/findFormAngular/manufacturerFindForm/manufacturerFindForm.component';
-import { ProcessFindFormEvent } from '../../common/findFormAngular/processFindForm/processFindForm.component';
-import { OperationFindFormEvent } from '../../common/findFormAngular/operationFindForm/operationFindForm.component';
+import { CharManagementService } from '../charManagement.service';
+import { MessageDialogBoxAngularService } from '../../messageDialogBoxAngular/messageDialogBoxAngular.service';
+
 
 
 @Component({
@@ -29,22 +25,20 @@ export class CharManagementQuery extends CharManagementCommonController implemen
     dataService: DataService;
     vari: any[];
     domain: CharManagementDomain;
-    messageDialogBoxService: MessageDialogBoxService;
+    messageDialogBoxService: MessageDialogBoxAngularService;
     uiRouter: UIRouter;
-    
 
     @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;
-    queryDropDown: any;
-    
+    queryDropDown: QueryDropDownType;
 
-    constructor(charManagementQueryService: CharManagementQueryService, 
+    constructor(charManagementQueryService: CharManagementQueryService, charManagementService: CharManagementService,
             charManagementDomain: CharManagementDomain, tipSharedService: TipSharedService) {
-        super("charManagementQuery", tipSharedService.dataService, tipSharedService.uiRouter, charManagementDomain, tipSharedService);
+        super("charManagementQuery", charManagementService, tipSharedService.uiRouter, charManagementDomain, tipSharedService);
         
         this.charManagementQueryService = charManagementQueryService;
         this.dataService = tipSharedService.dataService;
         this.domain = charManagementDomain;
-        this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
+        this.messageDialogBoxService = tipSharedService.messageDialogBoxAngularService;;
         this.uiRouter = tipSharedService.uiRouter;
         this.vari = this.dataService.languageObject;
     }
@@ -128,5 +122,16 @@ export class CharManagementQuery extends CharManagementCommonController implemen
                 "name": "CMP"
             } ];
     }
+}
 
+type QueryDropDownType = {
+    uomTypeList?: {
+        id ?: string,
+        name?: string
+    }[],
+    siteCodeList?: string[],
+    statusList?: {
+        id ?: string,
+        name?: string
+    }[],
 }

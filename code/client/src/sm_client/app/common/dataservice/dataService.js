@@ -11283,6 +11283,15 @@ class DataService {
         return this.doPut("sf/updateWoOperationStepMfgPctUpdate", params);
     }
 
+    validateDocumentReassignmentUser(params) {
+        return this.doPut("validateDocumentReassignmentUser", params);
+    }
+
+    validateDmDocumentReassignmentUser(params) {
+        return this.doPut("validateDmDocumentReassignmentUser", params);
+    }
+
+
     static factory($q, $http, restService) {
         // http://www.sitepoint.com/writing-angularjs-apps-using-es6/
         return new DataService($q, $http, restService);

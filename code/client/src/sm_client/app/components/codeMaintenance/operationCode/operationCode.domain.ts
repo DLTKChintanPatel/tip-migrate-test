@@ -7,6 +7,7 @@ import {GOperation} from "../../../common/dataservice/domain/gOperation.model";
 import { sfePwAdminResponseDTO } from '../../../common/dataservice/dto/SfePwAdminResponseDTO.model';
 import { EventQueueService } from '../../../appEvent/event.queue.service';
 import { TipAttachmentBarComponent } from '../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
+import { SfePwadmin } from 'src/sm_client/app/common/dataservice/domain/sfePwadmin.model';
 
 export type OperationCodeDomainEventTypes = 'OPERATION_RECORD_CHANGED' |
     'APQ_VOID_CHANGED' |
@@ -39,7 +40,7 @@ export class OperationCodeDomain extends EventQueueService<OperationCodeDomainEv
     showCurrentOperationSelected: boolean;
     alwEditRouteInspStepOnly: boolean;
     allowedOperationMethods: string[];
-    sfeSetup: sfePwAdminResponseDTO;
+    sfeSetup: SfePwadmin;
     commonOperationCheckbox : boolean;
     createNewDisable: boolean;
     gridSettings: any;
