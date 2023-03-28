@@ -153,7 +153,7 @@ receivingInspectionModifyKeyResultRowData: any[];
 
 constructor( public receivingInspectionService: ReceivingInspectionService,  public receivingInspectionDomain : ReceivingInspectionDomain, 
     public notificationService: NotificationService, public tipShardService: TipSharedService) {
-    super('receivingInpspection',  receivingInspectionService, receivingInspectionDomain, notificationService, tipShardService, false);
+    super('receivingInpspection',  receivingInspectionService, receivingInspectionDomain, notificationService, tipShardService, true);
 }
 
 ngOnInit(): void {
