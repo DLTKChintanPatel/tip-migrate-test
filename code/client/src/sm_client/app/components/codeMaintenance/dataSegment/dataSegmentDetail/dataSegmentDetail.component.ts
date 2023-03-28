@@ -24,6 +24,7 @@ import { SfeSpcDataEntryUpdateRequestDTO } from 'src/sm_client/app/common/datase
 import { CustomElementCreateRequestDTO } from 'src/sm_client/app/common/dataservice/dto/customElementCreateRequestDTO.model';
 import { MessageDialogBoxAngularService } from '../../../messageDialogBoxAngular/messageDialogBoxAngular.service';
 import { CustomElementAuditTrailRequestDTO } from 'src/sm_client/app/common/dataservice/dto/customElementAuditTrailRequestDTO.model';
+import { FindCustomElementsRequestDTO } from 'src/sm_client/app/common/dataservice/dto/findCustomElementsRequestDTO.model';
 
 @Component({
     selector: 'data-segment-detail',
@@ -118,7 +119,7 @@ export class DataSegmentDetail extends DataSegmentCommonController implements On
     updatedRecordAssetRow: any;
     customDataCalcGridInstance: any;
     newCustomRowData: any;
-    dataSegmentHistoryData: any[];
+    dataSegmentHistoryData: CustomElementDTO[];
     dataSegmentHistoryGridConfig: any;
     customDataCaptureView: any;
     pieceLevelElementsGridConfig: any;
@@ -127,6 +128,7 @@ export class DataSegmentDetail extends DataSegmentCommonController implements On
     timeLapseRowLookUp: any;
     segmentElementType: any;
     timeLapseRowLookUpCount: number;
+    timeLapseEventListGridConfig: any;
     
 
     constructor(
@@ -1343,14 +1345,13 @@ export class DataSegmentDetail extends DataSegmentCommonController implements On
     }
 
     auditTrailGridConfig() {
-        let self = this;
-        let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
+        let gridConfig = GridComponent.getGridDefaultConfig(this.dataSegmentHistoryGridContainer); //Load default config from Grid Component
+
         gridConfig.columns = this.dataSegmentDetailService.getHistoryGridColumns(this.vari[0], this.segmentTypeList);
         gridConfig.height = 350;
-        gridConfig.stateStoring = initGridStateStoring(self, self.dataSegmentHistoryGridContainer, self.dataSegmentHistoryGenericName);
-        gridConfig.onToolbarPreparing = (e) => {
-            getToolBarConfig(e, self, self.dataSegmentHistoryGridContainer, self.dataSegmentHistoryGenericName, self.gridConfigList, self.vari[0]);
-        };
+        gridConfig.stateStoring = this.dataSegmentHistoryGridHelper.initGridStateStoring();
+        gridConfig.toolbar = this.dataSegmentHistoryGridHelper.getToolBarConfig(gridConfig.columns);
+
         return gridConfig;
     }
 
@@ -1361,7 +1362,7 @@ export class DataSegmentDetail extends DataSegmentCommonController implements On
         }, 0);
     }
 
-    selectInventoryItemNumberFind(data) {
+    selectInventoryItemNumberFind(data) { //! no one is calling this function
         this.submitData.invItemNumber = data.inventoryItemNumber;
     }
 
@@ -1395,15 +1396,15 @@ export class DataSegmentDetail extends DataSegmentCommonController implements On
         return true;
     }
 
-    setFocus(id) {
-        this.$timeout(() => {
-            $('#' + id).focus();
+    setFocus(id: string) {
+        setTimeout(() => {
+            $('#' + id).trigger('focus');
             //this.readFromBarcode("PN:800819; REV:A; INV:005; SN:01; PKG:200003876F1; Task:057CNONWBS; R/T S/L:28 hrs; Uponexpir:S; Epir:30-NOV-2017;");
         }, 300);
     }
 
     loadTimeLapseEventListGrid() {
-        let params = {
+        let params: FindCustomElementsRequestDTO = {
             "label":                  "",
             "elementType":            "",
             "businessUnit":           this.userData.businessUnit,
@@ -1411,9 +1412,9 @@ export class DataSegmentDetail extends DataSegmentCommonController implements On
             "isFromDataSegmentQuery": true,
             "RStatus":                "A"
         };
-        return this.dataSegmentDetailService.findCustomElement(params).then(data =>{
+        return this.dataSegmentDetailService.findCustomElement(params).subscribe(data =>{
             if (data.message) {
-                this.warningMessage = data.message;
+                this.warningMessage = this.getVariMessage(data.message);
                 showModal("#warningModal");
             } else {
                 if (data.customElements) {
@@ -1426,31 +1427,27 @@ export class DataSegmentDetail extends DataSegmentCommonController implements On
     }
 
     getTimeLapseEventListGridConfig() {
-        let gridConfig = new GridController().getGridDefaultConfig();   //Load default config from Grid Component
-        gridConfig['columns'] = this.dataSegmentDetailService.getTimeLapseEventListColumns(this.vari[0], this.timeLapseRowLookUp);
-        gridConfig['filterRow'] = {
-            "visible": false
-        };
-        gridConfig['groupPanel'] = {
-            "visible": false
-        };
+        let gridConfig = GridComponent.getGridDefaultConfig(this.timeLapseEventListGridConainer);   //Load default config from Grid Component
+
+        gridConfig.columns = this.dataSegmentDetailService.getTimeLapseEventListColumns(this.vari[0], this.timeLapseRowLookUp);
+        gridConfig.filterRow = { "visible": false };
+        gridConfig.groupPanel = { "visible": false };
+        gridConfig.sorting = { "mode": "none" };
+        gridConfig.allowColumnReordering = false;
         gridConfig.editing = {
             "mode":          'row',
-            'allowUpdating': '!vm.domain.viewOnly'
-        };
-        gridConfig.sorting = {
-            "mode": "none"
+            'allowUpdating': !this.domain.viewOnly //! this was vm.domain.viewOnly, could it be a problem?
         };
         gridConfig.headerFilter =  {
             "visible":     false,
             "allowSearch": false
         };
-        gridConfig.allowColumnReordering = false;
+
         gridConfig.onRowUpdating = (e) => {
             this.isTimeLapseRowInsertEditing = false;
             this.isTimeLapseNewRow = false;
         };
-        gridConfig.onEditorPreparing =  (e) => {
+        gridConfig.onEditorPreparing = (e) => {
             var valueChangedSuper;
             if (e.parentType === "dataRow" && e.dataField === "label") {
                 e.editorOptions.readOnly = !e.row.data.isFirstRow || this.screenIsViewOnly || this.domain.viewOnly;
