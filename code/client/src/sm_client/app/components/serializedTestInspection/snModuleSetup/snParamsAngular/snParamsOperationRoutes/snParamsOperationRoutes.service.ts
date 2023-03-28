@@ -6,6 +6,6 @@ import { AngularDataService } from "src/sm_client/app/common/dataservice/angular
 })
 
 export class SnParamsOperationRoutesService {
-    constructor (private angularDataService: AngularDataService) {
+    constructor () {
     }
 }

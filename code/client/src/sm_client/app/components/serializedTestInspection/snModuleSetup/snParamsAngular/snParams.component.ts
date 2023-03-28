@@ -37,12 +37,12 @@ export class SnParams extends SnParamsCommonController implements OnInit, OnDest
     activate() {
         super.activate();
         if (!this.uiRouter.globals.current.name.includes('app.snparams.snparamsuiconfig')) {
-            this.domain.localizationService = this.createLocalizationService(this.dataService);
+            this.domain.localizationService = this.createLocalizationService();
             this.domain.localizationService.initialize(true);
         }
     }
 
-    createLocalizationService(dataService) {
+    createLocalizationService() {
         let options: LocalizationServiceType = {
             "labelEditEnabled":     this.isUiLabelEditEnabled(),
             "exceptionOccurred":    (message) => this.showWarningMessage(message),
