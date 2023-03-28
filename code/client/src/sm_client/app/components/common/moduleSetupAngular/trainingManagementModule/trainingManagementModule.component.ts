@@ -56,7 +56,7 @@ export class TrainingManagementModuleComponent {
         }
         this.trainingManagementModuleService.getModuleSetupData(params).subscribe(data => {
             if (data) {
-                this.trainingManagement = data.tmPwadmin;
+                this.trainingManagement = data.tmPwAdmin ?? {};
                 if (isNullOrUndefined(this.trainingManagement.personnelAccess)) { 
                     this.trainingManagement.personnelAccess = 2;
                 }
@@ -73,7 +73,7 @@ export class TrainingManagementModuleComponent {
         params.tmPwAdmin.securityGroup = this.securityGroup;
 
         this.trainingManagementModuleService.saveOrUpdateTrainingManagementModule(params).subscribe(data => {
-            if (data && data.tmPwadmin) {
+            if (data && data.tmPwAdmin) {
                 hideModal(this.trainingManagementModule.nativeElement);
             }
         });
