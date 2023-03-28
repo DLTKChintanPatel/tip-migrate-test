@@ -875,6 +875,6 @@ export class SmCurrentRatingComponent extends SupplierMasterCommonController imp
                 doLogout = false;
                 break;
         }
-        return doLogout;
+        return true;
     }
 }
