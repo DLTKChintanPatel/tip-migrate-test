@@ -8,4 +8,5 @@ export interface GDmVendorRel extends DomainBase {
     whoModified?: string;
     dateModified?: string;
     dmsnBusinessUnit?: string;
+    notification?: string;
 }

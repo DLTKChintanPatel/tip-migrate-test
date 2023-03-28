@@ -705,7 +705,7 @@ export  class ReceivingInspectionCriteriaService {
                 },
                 "setCellValue": (rowData, value) => {
                     var newValue = (value == true ? 'T' : 'F');
-                    // this.defaultSetCellValue(rowData, newValue);
+                    // this.defaultSetCellValue(rowData, newValue, currentRowData);
                 },
             },
             {
