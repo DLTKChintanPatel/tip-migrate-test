@@ -161,7 +161,7 @@ export class BidCalculatorComponent extends BaseComponentController implements O
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.editing = {
-            "mode": 'row',//'cell',
+            "mode": 'cell',
             "allowAdding"   : this.gridcanedit,
             "allowDeleting" : this.gridcanedit,
             "allowUpdating" : this.gridcanedit,

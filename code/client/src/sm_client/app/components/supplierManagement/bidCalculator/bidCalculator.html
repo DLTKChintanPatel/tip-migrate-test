@@ -74,7 +74,7 @@
 
 <ng-template #supplierIdViewTemplate let-options="options">
     <div class="cell-findform-editbox">
-        {{options.value}}
+        {{options.data.supplierId}}
         <i class="fa fa-ellipsis-v pull-right" (click)="openGridSupplierFindForm(options.rowIndex)"></i>
     </div>
 </ng-template>
@@ -90,7 +90,7 @@
 
 <ng-template #siteCodeViewTemplate let-options="options">
     <div class="cell-findform-editbox">
-        {{options.value}}
+        {{options.data.siteCode}}
         <i class="fa fa-ellipsis-v pull-right" (click)="openGridSiteCodeFindForm(options.rowIndex)"></i>
     </div>
 </ng-template>
