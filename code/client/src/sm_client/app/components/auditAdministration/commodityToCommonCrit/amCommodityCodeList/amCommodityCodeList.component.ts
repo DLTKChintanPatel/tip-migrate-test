@@ -2,9 +2,9 @@
 
 import $log from 'hlog';
 import lodash from 'lodash';
+import DataSource from 'devextreme/data/data_source';
 import { Component, OnInit, OnDestroy, AfterViewInit, ViewChild } from '@angular/core';
 import { AmCommodityToCommoncritCommonController } from '../amCommdityToCommonCritCommon.controller';
-import DataSource from 'devextreme/data/data_source';
 import { GCommCode } from 'src/sm_client/app/common/dataservice/domain/gCommCode.model';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { GridComponent, gridDoubleClick } from '../../../tipBasicComponents/grid/grid.component';
@@ -45,10 +45,10 @@ export class AmCommodityCodeList extends AmCommodityToCommoncritCommonController
     ngOnInit(): void {
         super.onInit();
 
+        this.initializeVariables();
         this.subscribeToEventQueueService(this.domain, 'COMMODITY_CHANGED', ()=>{
             this.changeSelectedRow();
         });
-        this.initializeVariables();
     }
     ngOnDestroy(): void {
         super.onDestroy();
@@ -62,6 +62,7 @@ export class AmCommodityCodeList extends AmCommodityToCommoncritCommonController
         );
         this.amCommodityCodeListGridConfig = this.getGridConfig();
         this.amCommodityListGridData = this.domain.getCommodityListForUI();
+        this.refreshMapSource();
     }
 
     initializeVariables(){
@@ -69,14 +70,18 @@ export class AmCommodityCodeList extends AmCommodityToCommoncritCommonController
         this.amCommodityCodeListGridContainer = 'amCommodityCodeListGridContainer';
         this.firstLoad = true;
         this.gridcanedit = false;
+    }
+
+    refreshMapSource() {
         this.mapSource = new DataSource({
-            "store":    this.amCommodityListGridData,
-            "paginate": false
+            "store"     : this.amCommodityListGridData.slice(),
+            "paginate"  : false
         });
     }
 
     getGridConfig() {
         let gridConfig = GridComponent.getGridDefaultConfig(this.amCommodityCodeListGridContainer);
+
         gridConfig.columns = this.amCommodityCodeListService.getCommodityListGridColumns(this.vari[0]);
         gridConfig.height = 500;
         gridConfig.scrolling = {
@@ -86,14 +91,7 @@ export class AmCommodityCodeList extends AmCommodityToCommoncritCommonController
             "scrollByContent"   : true,
             "scrollByThumb"     : true
         };
-        gridConfig['onInitialized'] = (e) =>{
-            if (!lodash.isEmpty(this.domain.commodityGridState)) {
-                if (!lodash.isEmpty(this.domain.currentCommodityCodeData)) {
-                    this.domain.commodityGridState.selectedRowKeys = this.domain.currentCommodityCodeData;
-                }
-                e.component.state(this.domain.commodityGridState);
-            }
-        };
+
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
             superOnContentReady(e);
@@ -114,12 +112,12 @@ export class AmCommodityCodeList extends AmCommodityToCommoncritCommonController
                     this.domain.currentCommodityCodeData = e.component.getSelectedRowsData()[0];
                     this.updateHeaderInfo(e.component.getSelectedRowsData()[0]);
                 }
-
+                
                 this.mapSource.filter(filter ? filter : null);
                 this.mapSource.sort(sortOptions ? sortOptions : null);
                 this.domain.commodityList = (this.mapSource.store() as any)._array;
                 this.domain.setCommodityListForUI((this.mapSource.store() as any)._array);
-
+                
                 if (filter || sortOptions) {
                     this.mapSource.load().then((items)=>{
                         $log.info('filtered datasource', items);
@@ -127,6 +125,15 @@ export class AmCommodityCodeList extends AmCommodityToCommoncritCommonController
                         this.domain.setCommodityListForUI(items);
                     });
                 }
+            }
+        };
+
+        gridConfig.onInitialized = (e) =>{
+            if (!lodash.isEmpty(this.domain.commodityGridState)) {
+                if (!lodash.isEmpty(this.domain.currentCommodityCodeData)) {
+                    this.domain.commodityGridState.selectedRowKeys = this.domain.currentCommodityCodeData;
+                }
+                e.component.state(this.domain.commodityGridState);
             }
         };
         gridConfig.onSelectionChanged = (e) => {

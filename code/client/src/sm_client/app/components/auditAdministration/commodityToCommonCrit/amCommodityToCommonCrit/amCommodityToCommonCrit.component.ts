@@ -292,6 +292,7 @@ export class AmCommodityToCommonCrit extends AmCommodityToCommoncritCommonContro
     }
 
     findFormCommonCrit(multiSelect: boolean) {
+        this.multiSelectCommonCritFindForm = multiSelect;
         this.commonCriteriaFindForm.loadComponent().then((element) => {
             element.showFindForm("AM", multiSelect);
         })
@@ -304,9 +305,8 @@ export class AmCommodityToCommonCrit extends AmCommodityToCommoncritCommonContro
             return;
         }
         this.gridDataCopyBeforeInserting = lodash.cloneDeep(this.amCommodityToCommonCritListGridData);
-        //this.oldRecord = this.locationGridKey;
-        this.multiSelectCommonCritFindForm = false;
-        showModal('#commonCriteriaQuery'); //* this may be redundant
+        //this.multiSelectCommonCritFindForm = false;
+        //showModal('#commonCriteriaQuery'); //* this may be redundant
         this.findFormCommonCrit(false);
     }
 
@@ -353,8 +353,8 @@ export class AmCommodityToCommonCrit extends AmCommodityToCommoncritCommonContro
     openCommonCritQueryModal() {
         this.gridDataCopyBeforeInserting = lodash.cloneDeep(this.amCommodityToCommonCritListGridData);
 
-        this.multiSelectCommonCritFindForm = true;
-        showModal('#commonCriteriaQuery'); //* this might be redundant
+        //this.multiSelectCommonCritFindForm = true;
+        //showModal('#commonCriteriaQuery'); //* this might be redundant
         this.findFormCommonCrit(true);
     }
 
