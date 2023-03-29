@@ -18,6 +18,7 @@ import { GtMasterViewTransactionModule } from "./gtMasterViewTransaction/gtMaste
 import { GtMasterRevisionHistoryModule } from "./gtMasterRevisionHistory/gtMasterRevisionHistory.module";
 import { TipDownloadFileModule } from "../../tipBasicComponents/tip-download-file/tip-download-file.module";
 import { TipAuditTrailModule } from "../../tipProcessComponents/tip-audit-trail/tip-audit-trail.module";
+import { GtMasterToolUsageModule } from "./gtMasterToolUsage/gtMasterToolUsage.module";
 
 @NgModule({
     imports: [
@@ -39,6 +40,7 @@ import { TipAuditTrailModule } from "../../tipProcessComponents/tip-audit-trail/
         GtMasterToolStatusModule,
         GtMasterPreventiveMaintenanceModule,
         GtMasterToolStatusModule,
+        GtMasterToolUsageModule,
         GtMasterViewTransactionModule,
         GtMasterRevisionHistoryModule
     ],

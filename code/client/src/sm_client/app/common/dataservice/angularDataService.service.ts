@@ -2582,6 +2582,8 @@ import { GtTstStationRequestListDTO } from './dto/gtTstStationRequestListDTO.mod
 import { GtStdUsedResponeListDTO } from './dto/gtStdUsedResponeListDTO.model';
 import { GtStdUsedRequestListDTO } from './dto/gtStdUsedRequestListDTO.model';
 import { GtStdUsedRequestDTO } from './dto/gtStdUsedRequestDTO.model';
+import { GtMasterUsageResponseListDTO } from './dto/gtMasterUsageResponseListDTO.model';
+import { GtMasterUsageRequestDTO } from './dto/gtMasterUsageRequestDTO.model';
 
 const HTTP = new WeakMap();
 const Q = new WeakMap();
@@ -11210,6 +11212,10 @@ getSecGrpToRskTypeRelList(params: SecGrpRelListRequestDTO) {
 
     updateGtEscalationVoidDocument(params: GtPreventMaintenanceRequestDTO) {
         return this.doPut<GtPreventMaintenanceResponseListDTO>("gt/saveOrUpdateGtPreventMaintenance", params);
+    }
+
+    getGtMasterToolUsage(params: GtMasterUsageRequestDTO) {
+        return this.doPut<GtMasterUsageResponseListDTO>("gt/getGtMasterUsage", params);
     }
 }
 
