@@ -2538,6 +2538,7 @@ import { LoggedInUsersHistResponseDTO } from './dto/loggedInUsersHistResponseDTO
 import { LoggedInUsersResponseDTO } from './dto/loggedInUsersResponseDTO.model';
 import { AccessControlModuleResponseDTO } from './dto/accessControlModuleResponseDTO.model';
 import { AmPwadminResponseDTO } from './dto/amPwadminResponseDTO.model';
+import { FmePwAdminResponseDTO } from './dto/fmePwAdminResponseDTO.model';
 
 
 const HTTP = new WeakMap();
@@ -6839,6 +6840,10 @@ export class AngularDataService {
         return this.doPut<dmPwAdminResponseDTO>('getmodulesetupdata', params);
     }
 
+    getModuleSetupDataForFME(params) {
+        return this.doPut<FmePwAdminResponseDTO>('getmodulesetupdata', params);
+    }
+
     getLoginIdDetailList(params: LoginIdDetailListDTO) {
         return this.doPut<FindFormLoginIdResponseDTO>('find/getLoginIdDetailList', params);
     }
@@ -11047,6 +11052,10 @@ export class AngularDataService {
 
     saveOrUpdateDocumentManagementModule(params) {
         return this.doPut('savedocumentmanagementmoduledata', params);
+    }
+
+    saveOrUpdateFailureModeEffectsModule(params) {
+        return this.doPut('saveOrUpdateFailureModeEffectsModule', params);
     }
 
 }
