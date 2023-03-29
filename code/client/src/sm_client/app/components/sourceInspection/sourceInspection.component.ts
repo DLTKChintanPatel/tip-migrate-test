@@ -1,6 +1,6 @@
 import { Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
 import { TipSharedService } from "../../sharedTools/tipSharedService.service";
-import { TipAttachmentSettings } from "../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
+import { TipAttachmentBarComponent, TipAttachmentSettings } from "../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
 import { SourceInspectionDomain } from "./sourceInspection.domain";
 import { SourceInspectionService } from "./sourceInspection.service";
 import { SourceInspectionCommonController } from "./sourceInspectionCommon.controller";
@@ -87,7 +87,7 @@ export class SourceInspectionComponent extends SourceInspectionCommonController 
     invalidPO: boolean;
     invalidPOLine: boolean;
     invalidInput: boolean;
-    siPartRecord: GItemMaster;
+    siPartRecord: GItemMaster = {};
     shipmentList: RiPoLineShipment[];
     createdQty: number;
     siPartTraceBySerialNumber: string;
@@ -101,7 +101,6 @@ export class SourceInspectionComponent extends SourceInspectionCommonController 
     siResultData: SiIdentificationResponseDTO;
     fromState: string;
     scope: any;
-    risn: number;
     API_BASE_URL: any;
     businessUnit: string;
     poDetailObj: PoClauseDetailDTO;
@@ -115,6 +114,9 @@ export class SourceInspectionComponent extends SourceInspectionCommonController 
     appliesToSiNumber: any
     invalidContacts: any;
     suppliers: string[];
+
+    @ViewChild("commentsAttachment") commentsAttachment: TipAttachmentBarComponent;
+    @ViewChild("instructionAttachment") instructionAttachment: TipAttachmentBarComponent;
     
 
     auditTrailComponent = new LazyLoadedChildHelper<TipAuditTrailComponent>();
@@ -192,7 +194,6 @@ export class SourceInspectionComponent extends SourceInspectionCommonController 
         this.deleteHide = false;
         this.saveHide = false;
         this.cancelHide = false;
-        this.userData = this.dataService.getUser().getUserData();
         this.poResolve = null;
         this.poReject = null;
         super.activate();
@@ -468,7 +469,7 @@ export class SourceInspectionComponent extends SourceInspectionCommonController 
             "poNumber":     this.poNumber,
             "businessUnit": this.userData.businessUnit,
         };
-        this.dataService.getPoNumberList( params ).then( data =>{
+        this.sourceInspectionService.getPoNumberList( params ).subscribe( data =>{
             if ( !data.message && data.poLineItemList && data.poLineItemList.length > 0) {
                 let items = data.poLineItemList;
                 if ((this.poLineNumber || this.poLineNumber === 0) && items.findIndex(item => item.poLine == this.poLineNumber) != -1) {
@@ -811,7 +812,7 @@ export class SourceInspectionComponent extends SourceInspectionCommonController 
     insertPoNumber() {
     
         this.poNumberFindForm.loadComponent().then(element => {
-            element.showFindForm();
+            element.showFindForm(this);
         })
     }
 
@@ -955,22 +956,21 @@ export class SourceInspectionComponent extends SourceInspectionCommonController 
     }
 
     getSiIdentificationData(params, lockRecord) {
-        let userData = this.dataService.getUser().getUserData();
         let request = {
             "risn":                     params.risn,
             "supplier":                 params.supplier,
             "siteCode":                 params.siteCode,
-            "businessUnit":             userData.businessUnit,
-            "masterBusinessUnit":       userData.masterBusinessUnit,
+            "businessUnit":             this.userData.businessUnit,
+            "masterBusinessUnit":       this.userData.masterBusinessUnit,
             "lotQty":                   params.lotQty,
-            "whoModified":              userData.loginId,
+            "whoModified":              this.userData.loginId,
             "poNumber":                 params.poNumber,
             "poLine":                   params.lineNumber,
             "partNumber":               params.partNumber,
             "manufacturer":             params.manufacturer,
             "inspStatus":               params.inspStatus,
-            "allowRiUseCriteriaStatus": userData.consolidatedSecurityGroup.allowRiUseCriteriaStatus,
-            "securityGroups":           userData.securityGroups,
+            "allowRiUseCriteriaStatus": this.userData.consolidatedSecurityGroup.allowRiUseCriteriaStatus,
+            "securityGroups":           this.userData.securityGroups,
             "lockRecord":               lockRecord
         };
 
@@ -1144,6 +1144,10 @@ export class SourceInspectionComponent extends SourceInspectionCommonController 
 
     updateText() {
 
+    }
+
+    getContact() {
+        return this.defaultContacts
     }
 
   

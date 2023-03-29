@@ -3,6 +3,7 @@ import { map } from "rxjs/operators";
 import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
 import { SerialNumberRangeRequestDTO } from "src/sm_client/app/common/dataservice/dto/serialNumberRangeRequestDTO.model";
 import { SiIdentificationRequestDTO } from "src/sm_client/app/common/dataservice/dto/siIdentificationRequestDTO.model";
+import { SiInitiateRequestDTO } from "src/sm_client/app/common/dataservice/dto/siInitiateRequestDTO.model";
 import { ValidateSerialNumbersRequestDTO } from "src/sm_client/app/common/dataservice/dto/validateSerialNumbersRequestDTO.model";
 
 
@@ -14,7 +15,7 @@ export class SourceIdentificationService {
 
     getInitiatedCritData(params){
         let userData = this.angularDataService.getUser().getUserData();
-        let request = {
+        let request: SiInitiateRequestDTO = {
             "risn": params.riRecord.risn,
             "supplier": params.riRecord.supplier,
             "siteCode":params.riRecord.siteCode,

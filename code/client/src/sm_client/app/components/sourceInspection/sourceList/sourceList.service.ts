@@ -2,6 +2,7 @@ import { Injectable } from "@angular/core";
 import { map } from "rxjs/operators";
 import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
 import { QueryRequestDTO } from "src/sm_client/app/common/dataservice/dto/queryRequestDTO.model";
+import { SiIdentificationRequestDTO } from "src/sm_client/app/common/dataservice/dto/siIdentificationRequestDTO.model";
 import { TipGridColumn } from "../../tipBasicComponents/grid/grid.types";
 
 
@@ -18,9 +19,9 @@ export class SourceListService {
         )
     }
 
-    getSiIdentificationData(params, lockRecord) {
+    getSiIdentificationData(params: any, lockRecord) {
         let userData = this.angularDataService.getUser().getUserData();
-        let request = {
+        let request: SiIdentificationRequestDTO = {
             "risn":                     params.risn,
             "supplier":                 params.supplier,
             "siteCode":                 params.siteCode,

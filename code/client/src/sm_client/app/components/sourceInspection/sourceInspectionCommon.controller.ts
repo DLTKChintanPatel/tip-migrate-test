@@ -7,13 +7,13 @@ import $log from 'hlog';
 
 export class SourceInspectionCommonController extends BaseComponentController {
    
-    receiver: any;
+    receiverNum: any;
     inspStatus: any;
     whoResp: any;
     whoModified: any;
     lotQty: any;
     risn: any;
-    businessUnit: any;
+    businessUnit: string;
 
 
 
@@ -39,14 +39,9 @@ export class SourceInspectionCommonController extends BaseComponentController {
         this.domain.headerData.whoResp = rowData.whoResp;
         this.domain.headerData.whoModified = rowData.whoModified;
         this.domain.headerData.lotQty = rowData.lotQty;
-        this.domain.headerData.risn = rowData.risn;
-        this.domain.headerData.businessUnit = rowData.businessUnit;
+        this.risn = rowData.risn;
+        this.businessUnit = rowData.businessUnit;
     }
-
-    getNum() {
-        return this.receiver;
-    }
-
 
 
 

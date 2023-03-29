@@ -10,6 +10,10 @@ import { MemoRequestDTO } from "src/sm_client/app/common/dataservice/dto/memoReq
 import { NonconformanceListRequestDTO } from "src/sm_client/app/common/dataservice/dto/nonconformanceListRequestDTO.model";
 import { SaveSourceInspectionRowRequestDTO } from "src/sm_client/app/common/dataservice/dto/saveSourceInspectionRowRequestDTO.model";
 import { SiIdentificationRequestDTO } from "src/sm_client/app/common/dataservice/dto/siIdentificationRequestDTO.model";
+import { AttachmentCopyRequestDTO } from "src/sm_client/app/common/dataservice/dto/attachmentCopyRequestDTO.model";
+import { SupplierDefaultContactRequestDTO } from "src/sm_client/app/common/dataservice/dto/supplierDefaultContactRequestDTO.model";
+import { ReassignSiRequestDTO } from "src/sm_client/app/common/dataservice/dto/reassignSiRequestDTO.model";
+import { AttachmentRequestDTO } from "src/sm_client/app/common/dataservice/dto/attachmentRequestDTO.model";
 
 
 @Injectable({
@@ -25,6 +29,30 @@ export class SourceResultsService {
         );
     }
 
+    getSupplierDefaultContacts(params: SupplierDefaultContactRequestDTO) {
+        return this.angularDataService.getSupplierDefaultContacts(params).pipe(
+            map(response => response.body)
+        )
+    }
+
+    reassignSi(params: ReassignSiRequestDTO) {
+        return this.angularDataService.reassignSi(params).pipe(
+            map(response => response.body)
+        )
+    }
+
+    lockSourceInspection(params: SiIdentificationRequestDTO) {
+        return this.angularDataService.lockSourceInspection(params).pipe(
+            map(response => response.body)
+        )
+    }
+
+    getAdhocAttachment(params: AttachmentRequestDTO) {
+        return this.angularDataService.getAdhocAttachment(params).pipe(
+            map(response => response.body)
+        )
+    }
+
   
     getInstructionMemo(qryParms: MemoRequestDTO) {
         return this.angularDataService.getSupplierHistoryComments(qryParms).pipe(
@@ -38,10 +66,14 @@ export class SourceResultsService {
         );
     }
 
-    unlockSourceInspection(params, cleanUp) {
+    unlockSourceInspection(params: SiIdentificationRequestDTO, cleanUp) {
         return this.angularDataService.unlockSourceInspection(params, cleanUp).pipe(
             map(response => response.body)
         )
+    }
+
+    copyAttachments(params: AttachmentCopyRequestDTO) {
+        return this.angularDataService.copyAttachments(params);
     }
 
     //get the nc list information for any open NCs associated to the inspection

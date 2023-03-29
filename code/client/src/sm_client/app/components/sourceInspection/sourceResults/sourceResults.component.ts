@@ -22,6 +22,9 @@ import { ReassigneeFindFormComponent } from "../../common/findFormAngular/reassi
 import { TipZoomMemoFormComponent } from "../../common/tipZoomMemoForm/tipZoomMemoForm.component";
 import { DomSanitizer } from "@angular/platform-browser";
 import { MemoRequestDTO } from "src/sm_client/app/common/dataservice/dto/memoRequestDTO.model";
+import { CleanUpEvents, StateTransitionInfo } from "../../baseComponent.controller";
+import { isNullOrEmpty } from "src/sm_client/app/utils/objectUtils";
+import { ReassignSiRequestDTO } from "src/sm_client/app/common/dataservice/dto/reassignSiRequestDTO.model";
 
 const TRANSPARENT_IMAGE = "R0lGODlhAQABAPAAAP///wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw==";
 @Component({
@@ -106,6 +109,7 @@ export class SourceResultsComponent extends SourceInspectionCommonController imp
     stateParams: any;
     upper: any;
     thisContext: any;
+    isAttachmentRevised: string;
 
     @ViewChild(GridComponent) standardTextGridComponent: GridComponent;
     @ViewChild(GridComponent) sourceResultsGridComponent: GridComponent;
@@ -390,7 +394,7 @@ export class SourceResultsComponent extends SourceInspectionCommonController imp
         }
     }
 
-    unlockInspection(isCleanup) {
+    unlockInspection(isCleanup: boolean) {
         let params = {
             "businessUnit": this.userData.businessUnit,
             "whoModified":  this.userData.loginId,
@@ -408,7 +412,7 @@ export class SourceResultsComponent extends SourceInspectionCommonController imp
         };
 
         if (!this.readOnly) {
-            this.dataService.lockSourceInspection(params);
+            this.sourceResultsService.lockSourceInspection(params).subscribe();
         }
     }
 
@@ -1335,9 +1339,9 @@ export class SourceResultsComponent extends SourceInspectionCommonController imp
                         "rStatus":       "A"
                     };
 
-                    this.dataService.getAdhocAttachment(attachRequest).then(repsonse => {
+                    this.sourceResultsService.getAdhocAttachment(attachRequest).subscribe(data => {
                         //$log.info(angular.toJson(repsonse));
-                        this.inpsectionImage = repsonse.data.attachment;
+                        this.inpsectionImage = data.attachment;
                     });
                 } else {
                     this.inpsectionImage = TRANSPARENT_IMAGE;
@@ -1963,16 +1967,17 @@ export class SourceResultsComponent extends SourceInspectionCommonController imp
 
         gridConfig.columns = this.sourceResultsService.getResultGridColumns(this.vari[0], this.domain.getResultData().siCriteriaDTO, this.domain.getResultData().gOperationStatusList);
         gridConfig.editing = {
-            "mode":                  'cell',
-            "allowUpdating": true
+            "mode":         'cell',
+            "allowUpdating": this.gridCanEdit
         };
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
+        gridConfig.rowAlternationEnabled = true
 
         // gridConfig.allowColumnResizing = true
         // gridConfig.allowColumnReordering = true
         // gridConfig.columnAutoWidth = true
-        // gridConfig.rowAlternationEnabled = true
+       
         // gridConfig.editing = {
         //     mode: 'batch'
         // } to do
@@ -2567,16 +2572,16 @@ export class SourceResultsComponent extends SourceInspectionCommonController imp
                 "siteCode":     ((selected.riRecord && selected.riRecord.siteCode) ?  selected.riRecord.siteCode : this.userData.businessUnitObj.defaultSiteCode),
                 "businessUnit": selected.businessUnit
             };
-            this.dataService.getSupplierDefaultContacts(params).then(data => {
-                if (data.data.message) {
+            this.sourceResultsService.getSupplierDefaultContacts(params).subscribe(data => {
+                if (data.message) {
                     this.warningMessage = this.vari[0].VIEW_PERSON_APPR_GRP;
                     this.tipSharedService.messageDialogBoxAngularService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
 
                 } else {
-                    if (data.data.contactList.length > 0) {
-                        this.defaultContacts[0] = data.data.contactList[0];
-                        if (data.data.contactList[1]) {
-                            this.defaultContacts[1] = data.data.contactList[1];
+                    if (data.contactList.length > 0) {
+                        this.defaultContacts[0] = data.contactList[0];
+                        if (data.contactList[1]) {
+                            this.defaultContacts[1] = data.contactList[1];
                         }
                     }
                 }
@@ -2592,7 +2597,7 @@ export class SourceResultsComponent extends SourceInspectionCommonController imp
     }
 
     reassignSiPrompt() {
-        if (!this.isNullOrEmpty(this.siResultsData.risn) && this.siResultsData.risn != 0) {
+        if (!isNullOrEmpty(this.siResultsData.risn) && this.siResultsData.risn != 0) {
             if (this.userData.restrictSupplier && this.defaultContacts.length == 0) {
                 this.warningMessage = this.vari[0].NO_CONTACT_FOR_REASSIGN;
                 this.tipSharedService.messageDialogBoxAngularService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
@@ -2610,25 +2615,25 @@ export class SourceResultsComponent extends SourceInspectionCommonController imp
         }
     }
 
-    reassignSi(toWho) {
-        if (!this.isNullOrEmpty(this.siResultsData.risn) && this.siResultsData.risn != 0) {
-            let params = {
+    reassignSi(record) {
+        if (!isNullOrEmpty(this.siResultsData.risn) && this.siResultsData.risn != 0) {
+            let params: ReassignSiRequestDTO = {
                 "risn":           this.siResultsData.risn,
                 "supplierNumber": this.siResultsData.supplier,
-                "newSiWhoResp":   toWho,
+                "newSiWhoResp":   record.newWhoResp,
                 "businessUnit":   this.siResultsData.businessUnit,
             };
-            this.dataService.reassignSi(params).then(data => {
+            this.sourceResultsService.reassignSi(params).subscribe(data => {
                 $log.info("reassignSi: " + data);
-                $log.info("message: " + data.data.message);
-                if (data.data.message) {
-                    this.warningMessage = this.vari[0][data.data.message];
+                $log.info("message: " + data.message);
+                if (data.message) {
+                    this.warningMessage = this.vari[0][data.message];
                     this.tipSharedService.messageDialogBoxAngularService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
 
                 } else {
-                    this.domain.siInitData.riRecord = data.data.siRecords;
-                    super.setHeaderInfo(data.data.siRecords);
-                    this.warningMessage = this.vari[0].RECORD_REASSIGNED + " " + data.data.siRecords.whoResp;
+                    this.domain.siInitData.riRecord = data.siRecords;
+                    super.setHeaderInfo(data.siRecords);
+                    this.warningMessage = this.vari[0].RECORD_REASSIGNED + " " + data.siRecords.whoResp;
                     this.tipSharedService.messageDialogBoxAngularService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
 
                 }
@@ -2754,10 +2759,10 @@ export class SourceResultsComponent extends SourceInspectionCommonController imp
             copyAttachmentsDTO.copyToAttachmentDTO.businessUnit = this.resultAttachSettings.businessUnit;
             copyAttachmentsDTO.copyToAttachmentDTO.attachmentGrp = this.resultAttachSettings.attachmentGrp;
 
-            this.dataService.copyAttachments(copyAttachmentsDTO)
-                .then(result => {
-                    this.resultAttachSettings.attachmentGrp = this.resultAttachSettings.attachmentGrp = result.data;
-                    // this.resultAttachSettings.isAttachmentRevised = 'T'; to do
+            this.sourceResultsService.copyAttachments(copyAttachmentsDTO)
+                .subscribe(data => {
+                    this.resultAttachSettings.attachmentGrp = this.resultAttachSettings.attachmentGrp = data;
+                    this.isAttachmentRevised = 'T';
                 });
         }
     }
@@ -2779,10 +2784,10 @@ export class SourceResultsComponent extends SourceInspectionCommonController imp
             copyAttachmentsDTO.copyToAttachmentDTO.businessUnit = this.ncAttachSettings.businessUnit;
             copyAttachmentsDTO.copyToAttachmentDTO.attachmentGrp = this.ncAttachSettings.attachmentGrp;
 
-            this.dataService.copyAttachments(copyAttachmentsDTO)
-                .then(result => {
-                    this.ncAttachSettings.attachmentGrp = this.ncAttachSettings.attachmentGrp = result.data;
-                    // this.ncAttachSettings.isAttachmentRevised = 'T'; to do
+            this.sourceResultsService.copyAttachments(copyAttachmentsDTO)
+                .subscribe(data => {
+                    this.ncAttachSettings.attachmentGrp = this.ncAttachSettings.attachmentGrp = data;
+                    this.isAttachmentRevised = 'T'; 
                     this.ncDiscrepancyAttachments(this.ncAttachSettings.attachmentGrp);
                 });
         }
@@ -2873,7 +2878,7 @@ export class SourceResultsComponent extends SourceInspectionCommonController imp
             let quillInstane = instance.getQuillInstance();
             quillInstane.on('text-change', (delta, oldDelta, source) => {
                 if (source == 'user') {
-                    // this.inspectorRemarksChanged();to do
+                    // this.inspectorRemarksChanged();  During migration we did not find this method.
                 }
             });
         };
@@ -2906,14 +2911,24 @@ export class SourceResultsComponent extends SourceInspectionCommonController imp
 
    }
 
-//    getOpenQty() {
-//     return this.domain.lotQty - (this.domain.qtyAccepted + this.domain.qtyMrb);
-//    }
-
-//    qtyAccepted() {
-//         return this.domain.qtyAccepted;
-//     }
-
+   cleanup(eventType: CleanUpEvents, transitionInfo?: StateTransitionInfo) {
+    $log.info("cleanup eventType =" + eventType);
+    switch (eventType) {
+        case "stateChange":
+            super.cleanup()
+            $log.info("goingtostate=", transitionInfo.goingToState);
+            if (transitionInfo.goingToState != "app.sourceinspection.sourceidentification") {
+                this.unlockInspection(false);
+                return false;
+            }
+            break;
+        case "unloadHandler":
+        case "tip:logout":
+            super.cleanup(eventType);
+            break;
+    }
+    return true;
+}
 
 
 }

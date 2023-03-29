@@ -28,7 +28,7 @@
                             <div>
                                 {{vari[0].PASS}}:
                                 <input type="text" readonly class="form-control input-sm" id="passQty" style="width: 35px" [(ngModel)]="changedRow.passQty" name="none" autocomplete="off">
-                                &nbsp {{vari[0].FAIL}}:
+                                 {{vari[0].FAIL}}:
                                 <input type="text" readonly class="form-control input-sm" id="failQty" style="width: 35px" [(ngModel)]="changedRow.failQty" name="none" autocomplete="off">
                                 <!--<button class="btn btn-default btn-sm" type="button" style="margin-left: 25px" (click)="upper=true; setGridSize(upper)"><span class="glyphicon glyphicon-arrow-up"></span></button>-->
                             </div>
@@ -377,4 +377,4 @@
 <tip-zoom-memo-form [lang]="vari[0]"></tip-zoom-memo-form>
 
 
-<tip-reassignee-find-form [lang]="vari[0]" *ngIf="reassigneeFindForm.componentLoaded" [parentScope]="thisContext" [fromModuleScreen]="'SI'"></tip-reassignee-find-form>
+<tip-reassignee-find-form [lang]="vari[0]" *ngIf="reassigneeFindForm.componentLoaded" (onReassign)="reassignSi($event)" [parentScope]="thisContext" [fromModuleScreen]="'SI'"></tip-reassignee-find-form>

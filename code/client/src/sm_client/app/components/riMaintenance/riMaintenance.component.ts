@@ -20,6 +20,7 @@ import { TipAttachmentBarComponent } from '../tipBasicComponents/tip-attachment-
 import { DxHtmlEditorComponent } from 'devextreme-angular';
 import { CleanUpEvents, StateTransitionInfo } from '../baseComponent.controller';
 import { firstValueFrom } from '../../utils/observableUtils';
+import { SourceCreateComponent } from '../sourceInspection/sourceCreate/sourceCreate.component';
 @Component({
 	selector: 'ri-maintenance',
 	templateUrl: './riMaintenance.html'
@@ -33,6 +34,7 @@ export class RiMaintenanceComponent extends RiMaintenanceCommonController implem
     userAcceptedWarnings:string[];
     validData:boolean;
     confirmMessage:string;
+    thisContext: any;
   
     @ViewChild(WarehouseFindFormComponent) set WarehouseFindFormInit(e: WarehouseFindFormComponent) {
         this.domain.warehouseFindForm.componentSetter(e);
@@ -86,6 +88,7 @@ export class RiMaintenanceComponent extends RiMaintenanceCommonController implem
     @ViewChild("poLineHeaderTextHtmlEditor") poLineHeaderTextHtmlEditorComponent: DxHtmlEditorComponent;
     @ViewChild("clauseIdNotesTextAttachment") clauseIdNotesTextAttachment: TipAttachmentBarComponent;
     @ViewChild("clauseIdNotesTextHtmlEditor") clauseIdNotesTextHtmlEditorComponent: DxHtmlEditorComponent;
+    @ViewChild("sourceCreateModal") sourceCreate: SourceCreateComponent;
     constructor (public receivingMaintenanceService: ReceivingMaintenanceService, public domain: RiMaintenanceDomain, public tipSharedService: TipSharedService  ) {
         super("riMaintenance", receivingMaintenanceService, domain, tipSharedService);
         this.riMaintenanceService = receivingMaintenanceService;
@@ -96,6 +99,7 @@ export class RiMaintenanceComponent extends RiMaintenanceCommonController implem
         this.findFormLoaded = {};
         this.domain.isScreenReadOnly = true;
         this.createInspOrigin = 'R';
+        this.thisContext = this;
 
         if (!this.domain.startMs) {
             this.domain.startMs = this.tipSharedService.angularDataService.getStartMs();
@@ -338,7 +342,7 @@ export class RiMaintenanceComponent extends RiMaintenanceCommonController implem
             this.findFormLoaded.tipsourcecreate = true;
             setTimeout(() => {
                 // TODO: integrate Source create modal
-                // openSourceCreateModal(this);
+                this.sourceCreate.openSourceCreateModal();
             }, 0);
         }
     }

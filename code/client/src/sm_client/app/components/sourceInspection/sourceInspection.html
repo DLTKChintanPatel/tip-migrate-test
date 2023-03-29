@@ -284,7 +284,7 @@
                     </div>
                     <div class="col-sm-8 has-feedback">
                         <select [(ngModel)]="newWhoResp" class="form-control" >
-                            <option *ngFor="let who of defaultContacts" value="{{who.id}}">{{who.name}}</option>
+                            <option *ngFor="let x of getContact()" value="{{x.id}}">{{x.name}}</option>
                         </select>
                     </div>
                     <div class="hidden-xs" style="display: inline-block;">
@@ -386,7 +386,7 @@
             </div>
             <div class="row margin-btn-rows">
                 <div class="col-sm-12 col-md-12 col-lg-12">
-            >
+            
                     <tip-attachment-bar #commentsAttachment
                     [vari]="vari"
                     [(settings)]="poDetailAttachSettings"
@@ -426,7 +426,7 @@
 
 <!-- <tipinfodrilldownform lang='vari[0]' pagescope='vm'></tipinfodrilldownform> -->
 
-<tip-info-drill-down [lang]="vari[0]"></tip-info-drill-down>
+<tip-info-drill-down [lang]="vari[0]"  *ngIf="infoDrillDown.componentLoaded"></tip-info-drill-down>
 
  
 <!-- Supplier Find Form -->

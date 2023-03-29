@@ -2503,6 +2503,8 @@ import { SiStdLinesResponseDTO } from './dto/siStdLinesResponseDTO.model';
 import { SiListResponseDTO } from './dto/siListResponseDTO.model';
 import { SiInitiateRequestDTO } from './dto/siInitiateRequestDTO.model';
 import { SiInitiateResponseDTO } from './dto/siInitiateResponseDTO.model';
+import { ReassignSiRequestDTO } from './dto/reassignSiRequestDTO.model';
+import { ReassignSiResponseDTO } from './dto/reassignSiResponseDTO.model';
 
 
 const HTTP = new WeakMap();
@@ -10820,7 +10822,7 @@ export class AngularDataService {
         return this.doPut<SiStdLinesResponseDTO>('Si/standardText', params);
     }
 
-    getStandardRemarkData(moduleType) {
+    getStandardRemarkData(moduleType: string) {
         const params: StandardRemarkRequestDTO = {
             "businessUnit":       this.getUser().getUserData().businessUnit,
             "masterBusinessUnit": this.getUser().getUserData().masterBusinessUnit,
@@ -10834,13 +10836,13 @@ export class AngularDataService {
     }
 
     saveInspection(saveRequest: SaveSourceInspectionRowRequestDTO, hideLoadPanel, sync): Observable<any> {
-        // if (sync) { //Force the call to be a synchronous call to server to workaround the page closing.  Used on onbeforeUnload event.
-        //     return this.doSyncPut<SaveSourceInspectionRowRequestDTO>('Si/cleanup', saveRequest, hideLoadPanel); //Supress loading panel if just rowsaving. cleanup performs save, unlock and logout.
-        // } else {
-        //     return this.doPut<SaveSourceInspectionRowResponseDTO>('Si/save', saveRequest, hideLoadPanel); //Supress loading panel if just rowsaving.
-        // }
+        if (sync) { //Force the call to be a synchronous call to server to workaround the page closing.  Used on onbeforeUnload event.
+            return this.doSyncPut<SaveSourceInspectionRowRequestDTO>('Si/cleanup', saveRequest, hideLoadPanel); //Supress loading panel if just rowsaving. cleanup performs save, unlock and logout.
+        } else {
+            return this.doPut<SaveSourceInspectionRowResponseDTO>('Si/save', saveRequest, hideLoadPanel); //Supress loading panel if just rowsaving.
+        }
 
-        return this.doPut<SaveSourceInspectionRowResponseDTO>('Si/save', saveRequest, hideLoadPanel);
+        // return this.doPut<SaveSourceInspectionRowResponseDTO>('Si/save', saveRequest, hideLoadPanel);
 
     }
 
@@ -10866,7 +10868,10 @@ export class AngularDataService {
         return this.doPut<SiInitiateResponseDTO>('Si/criteriaInitiate', params);
     }
 
-   
+    reassignSi(params: ReassignSiRequestDTO) {
+        return this.doPut<ReassignSiResponseDTO>('Si/reassigSi', params);
+    }
 
+   
 }
 

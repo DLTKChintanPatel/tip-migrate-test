@@ -1,4 +1,4 @@
-import { Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
+import { Component, Input, OnDestroy, OnInit, ViewChild } from "@angular/core";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import { SourceInspectionDomain } from "../sourceInspection.domain";
 import { SourceInspectionService } from "../sourceInspection.service";
@@ -6,14 +6,9 @@ import { SourceInspectionCommonController } from "../sourceInspectionCommon.cont
 import { SourceCreateService } from "./sourceCreate.service";
 import $log from 'hlog'
 import { hideModal, showModal } from "src/sm_client/app/utils/htmlComponentUtils";
-import angular from "angular";
 import { LazyLoadedChildHelper } from "src/sm_client/app/sharedTools/LazyLoadedChildHelper";
 import { ManufacturerFindFormComponent } from "../../common/findFormAngular/manufacturerFindForm/manufacturerFindForm.component";
 import { SupplierFindFormComponent } from "../../common/findFormAngular/supplierFindForm/supplierFindForm.component";
-import { openManufacturerFindForm } from "../../common/manufacturerFindForm/manufacturerFindForm.controller";
-import { openPartNumberFindForm } from "../../common/partNumberFindForm/partNumberFindForm.controller";
-import { openPoNumberFindForm } from "../../common/poNumberFindForm/poNumberFindForm.controller";
-import { openSupplierFindForm } from "../../common/supplierFindForm/supplierFindForm.controller";
 import { isNullOrEmpty } from "src/sm_client/app/utils/objectUtils";
 import { ReassigneeFindFormComponent } from "../../common/findFormAngular/reassigneeFindForm/reassigneeFindForm.component";
 import { PartNumberFindFormComponent } from "../../common/findFormAngular/partNumberFindForm/partNumberFindForm.component";
@@ -34,6 +29,8 @@ import { RiPoLineShipment } from "src/sm_client/app/common/dataservice/domain/ri
 	templateUrl: './sourceCreate.html'
 })
 export class SourceCreateComponent extends SourceInspectionCommonController implements OnInit, OnDestroy {
+    @Input() parentScope: any;
+    @Input()lang: any;
     initPromises: Promise<any>[];
     internalUser: boolean;
     partNumberMRUValues: string[];
@@ -107,11 +104,6 @@ export class SourceCreateComponent extends SourceInspectionCommonController impl
     manufacturerFindForm = new LazyLoadedChildHelper<ManufacturerFindFormComponent>();
     @ViewChild(ManufacturerFindFormComponent) set manufactuerFindFormInit(element: ManufacturerFindFormComponent) {
         this.manufacturerFindForm.componentSetter(element);
-    }
-
-    reassigneeFindForm = new LazyLoadedChildHelper<ReassigneeFindFormComponent>();
-    @ViewChild(ReassigneeFindFormComponent) set reassigneeFindFormInit(element: ReassigneeFindFormComponent) {
-        this.reassigneeFindForm.componentSetter(element);
     }
 
     partNumberFindForm = new LazyLoadedChildHelper<PartNumberFindFormComponent>();
@@ -216,7 +208,7 @@ export class SourceCreateComponent extends SourceInspectionCommonController impl
         });
     }
 
-    createSI(riRecord) {
+    createSI() {
         this.clear();
         this.supplierLength = this.userData.suppliers.length;
         if (this.supplierLength == 1) {
@@ -503,9 +495,7 @@ export class SourceCreateComponent extends SourceInspectionCommonController impl
                     }
                 );
             } else {
-                this.reassigneeFindForm.loadComponent().then(element => {
-                    element.openReassignModal();
-                })
+                 showModal("#reassignModel");
             }
         }
     }
@@ -570,7 +560,7 @@ export class SourceCreateComponent extends SourceInspectionCommonController impl
                     hideModal('#siCreate');
                     this.clearModelFields();
                     // this.siRecord = data;
-                    // parentScope.siCreateCallback(data1); to do
+                    this.parentScope.siCreateCallback(data1); 
                     // this.identificationOnCreate();
                 }
             });
@@ -834,7 +824,9 @@ export class SourceCreateComponent extends SourceInspectionCommonController impl
     }
 
     insertPartNumber() {
-        openPartNumberFindForm(this, true);
+        this.partNumberFindForm.loadComponent().then(element => {
+            element.showFindForm();
+        })
     }
 
     partNumberFindFormGridClickOK(selectedRow) {
@@ -898,9 +890,19 @@ export class SourceCreateComponent extends SourceInspectionCommonController impl
             "businessUnit": this.userData.businessUnit,
             "partNumber":   this.siPoPartNumber
         };
-        this.dataService.getItemMaster( params ).then( (data) => {
+        this.sourceCreateService.getItemMaster( params ).subscribe( (data) => {
             this.setDefaultSerialLotTraceability(data.itemMaster);
         });
+    }
+
+
+    openSourceCreateModal() {
+        Promise.all(this.initPromises).then(() => {
+            if(this.canCreateSiSetup && this.canCreateSiModule) {
+                this.createSI();
+            }
+        })
+
     }
 }
 

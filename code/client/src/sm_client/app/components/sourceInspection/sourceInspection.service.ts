@@ -2,6 +2,7 @@ import { Injectable } from "@angular/core";
 import { map } from "rxjs/operators";
 import { AngularDataService } from "../../common/dataservice/angularDataService.service";
 import { AuditIdentificationRequestDTO } from "../../common/dataservice/dto/auditIdentificationRequestDTO.model";
+import { FindFormPoListRequestDTO } from "../../common/dataservice/dto/findFormPoListRequestDTO.model";
 import { PartNumberRequestDTO } from "../../common/dataservice/dto/partNumberRequestDTO.model";
 import { PoClauseDetailRequestDTO } from "../../common/dataservice/dto/poClauseDetailRequestDTO.model";
 import { pwAdminRequestDTO } from "../../common/dataservice/dto/pwAdminRequestDTO.model";
@@ -73,6 +74,10 @@ export class SourceInspectionService {
         return this.angularDataService.getSiIdentiData(request).pipe(
             map(response => response.body)
         );
+    }
+
+    getPoNumberList(params: FindFormPoListRequestDTO) {
+        return this.angularDataService.getPoNumberList(params);
     }
 
     getSIRecordData(requestData) {
