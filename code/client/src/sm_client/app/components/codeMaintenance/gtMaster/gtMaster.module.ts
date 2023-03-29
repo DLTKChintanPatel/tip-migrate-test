@@ -14,10 +14,16 @@ import { GtMasterStandardToolNumberRelationModule } from "./gtMasterStandardTool
 import { GtMasterCalibrationModule } from "./gtMasterCalibration/gtMasterCalibration.module";
 import { GtMasterPreventiveMaintenanceModule } from "./gtMasterPreventiveMaintenance/gtMasterPreventiveMaintenance.module";
 import { GtMasterToolStatusModule } from "./gtMasterToolStatus/gtMasterToolStatus.module";
+import { GtMasterViewTransactionModule } from "./gtMasterViewTransaction/gtMasterViewTransaction.module";
+import { GtMasterRevisionHistoryModule } from "./gtMasterRevisionHistory/gtMasterRevisionHistory.module";
+import { TipDownloadFileModule } from "../../tipBasicComponents/tip-download-file/tip-download-file.module";
+import { TipAuditTrailModule } from "../../tipProcessComponents/tip-audit-trail/tip-audit-trail.module";
 
 @NgModule({
     imports: [
         CommonModule,
+        TipAuditTrailModule,
+        TipDownloadFileModule,
         FormsModule,
         UIRouterModule.forChild({
             states: [gtMasterState]
@@ -33,6 +39,8 @@ import { GtMasterToolStatusModule } from "./gtMasterToolStatus/gtMasterToolStatu
         GtMasterToolStatusModule,
         GtMasterPreventiveMaintenanceModule,
         GtMasterToolStatusModule,
+        GtMasterViewTransactionModule,
+        GtMasterRevisionHistoryModule
     ],
     declarations: [GtMasterComponent],
 })

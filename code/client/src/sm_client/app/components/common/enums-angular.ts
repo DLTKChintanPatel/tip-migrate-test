@@ -1372,6 +1372,10 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
   GT_ASSET_TRANS_GRID_CONTAINER = 'gtAssetTransGridContainter',
   GT_ASSET_TRANS_GENERIC_NAME = 'gtAssetTransactionsList',
 
+  // GT gtMaster > Revision History
+  GT_MASTER_REVISION_LIST_GRID_CONTAINER = 'gtMasterRevisionHistoryListGridContainer',
+  GT_MASTER_REVISION_LIST_GENERIC_NAME = 'gtMasterRevisionHistoryList',
+
   SUPPLIER_RECOVERY_GRID_CONTAINER = 'gridContainer',
   SUPPLIER_RECOVERY_GRID_GENERIC_NAME = 'supplierrecovery',
 

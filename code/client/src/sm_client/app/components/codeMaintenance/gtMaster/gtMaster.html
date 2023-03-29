@@ -26,8 +26,8 @@
                     [hidden]="domain.currentSelectedRecord?.rstatus == 'I'" (click)="triggerSave()"><i class="glyphicon glyphicon-ok noMargin"></i></button>
                 <button class="btn" title="Cancel" [disabled]="domain.saveDataDisable || domain.viewOnly || (domain.newRecord == false && domain.currentSelectedRecord?.businessUnit != userData.businessUnit)"
                     [hidden]="domain.currentSelectedRecord?.rstatus == 'I'" (mousedown)="cancelData()"><i class="glyphicon glyphicon-remove noMargin"></i></button>
-                <!-- <button class="btn" [hidden]="userData.consolidatedSecurityGroup.allowAcAuditTrail === 'F'" attr.title="{{vari[0].AUDIT_TRAIL}}"  [disabled]="!(domain.currentSelectedRecord && domain.currentSelectedRecord.toolNum)" 
-                    (click)="showAuditTrail('GT_MASTER', domain.currentSelectedRecord.toolNum, domain.dmData.dmRecord.businessUnit)"><i class="fa fa-history"></i></button> -->
+                <button class="btn" [hidden]="userData.consolidatedSecurityGroup.allowAcAuditTrail === 'F'" attr.title="{{vari[0].AUDIT_TRAIL}}"  [disabled]="!(domain.currentSelectedRecord && domain.currentSelectedRecord.toolNum)" 
+                    (click)="showAuditTrail()"><i class="fa fa-history"></i></button>
                 <button class="btn btn-primary" title="Reactivate" [disabled]="domain.viewOnly || domain.currentSelectedRecord?.businessUnit != userData.businessUnit"
                     [hidden]="domain.currentSelectedRecord?.rstatus != 'I'" (click)="reactivateSegment()"> {{vari[0].REACTIVATE }} </button>
                 <button class="btn" title="Report" (click)="openReportModal()"><i class="glyphicon glyphicon-download-alt noMargin"></i></button>
@@ -239,4 +239,6 @@
     </div>
 </div>
 
+<tip-audit-trail [vari]="vari" *ngIf="auditTrailComponent.componentLoaded"></tip-audit-trail>
+<tip-download-file [vari]="vari"></tip-download-file>
 <tip-info-drill-down *ngIf="domain.infoDrillDown.componentLoaded" [lang]="vari[0]"></tip-info-drill-down>

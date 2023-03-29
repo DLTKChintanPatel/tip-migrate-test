@@ -17,6 +17,9 @@ import { CopyWizardGtmasterRecordsSaveRequestDTO } from 'src/sm_client/app/commo
 import { GtMasterRequestDTO } from 'src/sm_client/app/common/dataservice/dto/gtMasterRequestDTO.model';
 import { TipInfoDrilldownComponent } from '../../common/tipInfoDrilldown/tipInfoDrilldown.component';
 import { GtTypeDomain } from '../gtType/gtType.domain';
+import { TipDownloadFileComponent } from '../../tipBasicComponents/tip-download-file/tip-download-file.component';
+import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
+import { TipAuditTrailComponent } from '../../tipProcessComponents/tip-audit-trail/tip-audit-trail.component';
 
 type ProcessReportOption = {
     reportOption?: string;
@@ -34,6 +37,13 @@ export class GtMasterComponent extends GtMasterCommonController implements OnIni
     scope: any;
     processReport: ProcessReportOption = {};
     findFormLoaded: any;
+
+    @ViewChild(TipDownloadFileComponent) tipDownloadFileComponent: TipDownloadFileComponent;
+
+    auditTrailComponent = new LazyLoadedChildHelper<TipAuditTrailComponent>();
+    @ViewChild(TipAuditTrailComponent) set auditTrailComponentInit(element: TipAuditTrailComponent) {
+        this.auditTrailComponent.componentSetter(element);
+    }
 
     @ViewChild(TipInfoDrilldownComponent) set infoDrillDownInit(element: TipInfoDrilldownComponent) {
         this.domain.infoDrillDown.componentSetter(element);
@@ -361,15 +371,6 @@ export class GtMasterComponent extends GtMasterCommonController implements OnIni
         this.tipSharedService.uiRouter.stateService.go('app.gtmaster.gtmastergridview');
     }
 
-    navToFormViewTab( forceReload, params ) {
-        let pagePath = 'app.gtmaster.gtmasteridentification';
-        if (forceReload) {
-            this.tipSharedService.uiRouter.stateService.go(pagePath, params, { "reload": pagePath } );
-        } else {
-            this.tipSharedService.uiRouter.stateService.go(pagePath, params);
-        }
-    }
-
     convertCheckbox(value) {
         if (value == true) {
             return 'T';
@@ -539,9 +540,17 @@ export class GtMasterComponent extends GtMasterCommonController implements OnIni
         if (this.validateRequestData()) {
             let params = this.prepParamsForReport();
             if (params && params.toolNumList && params.toolNumList.length) {
-                // downloadFileFromServer('POST', 'gt/getGtMasterReport', params); TODO:
+                // downloadFileFromServer('POST', 'gt/getGtMasterReport', params); // TODO:
+                this.tipDownloadFileComponent.downloadFileFromServer({method: "POST", name: 'gt/getGtMasterReport', fields: this.prepParamsForReport()});
             }
         }
+    }
+
+    showAuditTrail() {
+        this.auditTrailComponent.loadComponent()
+            .then(element => {
+                element.showAuditTrail("GT_MASTER", this.domain.currentSelectedRecord.toolNum, this.userData.businessUnit)
+            })
     }
 
     validateRequestData() {

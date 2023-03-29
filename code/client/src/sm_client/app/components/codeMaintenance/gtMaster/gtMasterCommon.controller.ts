@@ -1190,4 +1190,13 @@ export class GtMasterCommonController extends BaseComponentController  {
         let currentDate = dateToFrmtDate(new Date());
         return currentDate;
     }
+
+    navToFormViewTab( forceReload?, params? ) {
+        let pagePath = 'app.gtmaster.gtmasteridentification';
+        if (forceReload) {
+            this.tipSharedService.uiRouter.stateService.go(pagePath, params, { "reload": pagePath } );
+        } else {
+            this.tipSharedService.uiRouter.stateService.go(pagePath, params);
+        }
+    }
 }
