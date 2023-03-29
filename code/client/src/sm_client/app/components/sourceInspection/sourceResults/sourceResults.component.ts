@@ -19,12 +19,21 @@ import { GridHelper } from "../../tipBasicComponents/grid/gridHelper.util";
 import { DxHtmlEditorComponent } from "devextreme-angular";
 import { LazyLoadedChildHelper } from "src/sm_client/app/sharedTools/LazyLoadedChildHelper";
 import { ReassigneeFindFormComponent } from "../../common/findFormAngular/reassigneeFindForm/reassigneeFindForm.component";
-import { TipZoomMemoFormComponent } from "../../common/tipZoomMemoForm/tipZoomMemoForm.component";
+import { TipZoomMemoFormComponent, ZoomElementDataType } from "../../common/tipZoomMemoForm/tipZoomMemoForm.component";
 import { DomSanitizer } from "@angular/platform-browser";
 import { MemoRequestDTO } from "src/sm_client/app/common/dataservice/dto/memoRequestDTO.model";
 import { CleanUpEvents, StateTransitionInfo } from "../../baseComponent.controller";
 import { isNullOrEmpty } from "src/sm_client/app/utils/objectUtils";
 import { ReassignSiRequestDTO } from "src/sm_client/app/common/dataservice/dto/reassignSiRequestDTO.model";
+import { GDefectCodes } from "src/sm_client/app/common/dataservice/domain/gDefectCodes.model";
+import { GOperationStatus } from "src/sm_client/app/common/dataservice/domain/gOperationStatus.model";
+import { SiIdentificationResponseDTO } from "src/sm_client/app/common/dataservice/dto/siIdentificationResponseDTO.model";
+import { RiSetup } from "src/sm_client/app/common/dataservice/domain/riSetup.model";
+import { SiSerialDTO } from "src/sm_client/app/common/dataservice/dto/siSerialDTO.model";
+import { SourceInspectionCriteriaDTO } from "src/sm_client/app/common/dataservice/dto/sourceInspectionCriteriaDTO.model";
+import { NonconformanceListDTO } from "src/sm_client/app/common/dataservice/dto/nonconformanceListDTO.model";
+import { GSkillsToEmp } from "src/sm_client/app/common/dataservice/domain/gSkillsToEmp.model";
+import { RiRecord } from "src/sm_client/app/common/dataservice/domain/riRecord.model";
 
 const TRANSPARENT_IMAGE = "R0lGODlhAQABAPAAAP///wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw==";
 @Component({
@@ -32,8 +41,8 @@ const TRANSPARENT_IMAGE = "R0lGODlhAQABAPAAAP///wAAACH5BAEAAAAALAAAAAABAAEAAAICR
 	templateUrl: './sourceResults.html'
 })
 export class SourceResultsComponent extends SourceInspectionCommonController implements OnInit, AfterViewInit, OnDestroy {
-    stateName: any;
-    fromState: any;
+    stateName: string;
+    fromState: string;
     instructions: string;
     defaultContacts: any[];
     sourceResultsGenericName: string;
@@ -47,18 +56,17 @@ export class SourceResultsComponent extends SourceInspectionCommonController imp
     inspectorRemarksAttachSettings: TipAttachmentSettings;
     standardTextAttachSettings:TipAttachmentSettings;
     ncAttachSettings: TipAttachmentSettings;
-    defectCodes: any[];
-    operationStatus: any[];
-    isSerialized: any;
+    defectCodes: GDefectCodes[];
+    operationStatus: GOperationStatus[];
+    isSerialized: boolean;
     recordIsViewOnly: boolean;
     recordIsLocked: boolean;
-    gridCols: any;
-    gridCanEdit: any;
-    siResultsData: any;
-    siConfigData: any;
+    gridCanEdit: boolean;
+    siResultsData: SiIdentificationResponseDTO;
+    siConfigData: RiSetup;
     sourceResultsGridConfig: TipGridConfig<any>;
     gridLayout: any;
-    siCriteriaDTO: any;
+    siCriteriaDTO: any[];  //SourceInspectionCriteriaDTO
     entryStateParameters: any;
     data: any;
     changedRow: any = {};
@@ -68,48 +76,43 @@ export class SourceResultsComponent extends SourceInspectionCommonController imp
     measureFailQty: number;
     sourceResultsGridContainer: string;
     sourceResultsgridCanEdit: boolean;
-    sourceinspectiondomain: any;
     criteriaErrorModalAllowsUserToContinue: boolean;
-    siToolUsageData: any[];
-    failedCriteria: any[];
-    failedCritList: any[];
+    failedCriteria: SourceInspectionCriteriaDTO[];
+    failedCritList: SourceInspectionCriteriaDTO[];
     ncExists: boolean;
-    openNcData: any;
-    createNcPromptGridConfiguration: any;
-    saveMode: any;
-    standardRemarkGridConfiguration: any;
+    openNcData: NonconformanceListDTO[];
+    saveMode: string;
     saveInspectionRowRequestDTO: any;
     focusId: string;
     validations: any;
     MAX_MEASUREMENT: number;
-    remElement: any;
+    remElement: ZoomElementDataType;
     suppressCriteria: boolean;
-    instElement: any;
-    inspRemElement: any;
-    readOnly: any;
+    instElement: ZoomElementDataType;
+    inspRemElement: ZoomElementDataType;
+    readOnly: boolean;
     sourceResultsGridHelper: GridHelper;
-    StopNav: any;
-    serialList: any;
-    serialDisplayList: any;
+    StopNav: boolean;
+    serialList: SiSerialDTO[];
+    serialDisplayList: {serialNum: string}[];
     siCritGridData: any = [];
     originalSiCritGridData: any [];
-    inpsectionImage: any;
+    inpsectionImage: string;
     isRecordToolsHidden: boolean;
     currentCriteria: any;
-    employeeSkills: any;
+    employeeSkills: GSkillsToEmp;
     defectCode: any;
-    ipDetailService: any;
-    errorMessage: any;
-    siRecord: any;
-    siResultData: any;
+    errorMessage: string;
+    siRecord: RiRecord;
+    siResultData: SiIdentificationResponseDTO;
     standardTextModalValue: string;
     standardTextGridConfig: TipGridConfig<any>;
-    zoomElement: any;
+    zoomElement: ZoomElementDataType;
     standardTextGridData: GStandardText[];
     stateParams: any;
-    upper: any;
     thisContext: any;
     isAttachmentRevised: string;
+    upper: any;
 
     @ViewChild(GridComponent) standardTextGridComponent: GridComponent;
     @ViewChild(GridComponent) sourceResultsGridComponent: GridComponent;
@@ -181,7 +184,7 @@ export class SourceResultsComponent extends SourceInspectionCommonController imp
         super.onDestroy();
     }
 
-    onConstructor() {
+    onConstructor(): void {
         this.thisContext = this;
         this.stateName = this.tipSharedService.stateInfoService.getCurrentState();
         this.fromState = this.tipSharedService.stateInfoService.getPreviousState();
@@ -197,16 +200,15 @@ export class SourceResultsComponent extends SourceInspectionCommonController imp
         this.initialInspectorRemarks = "";      
         this.defectCodes = [];
         this.operationStatus = [];
-        this.isSerialized = super.getUser().getIsSerialized();
+        this.isSerialized = this.getUser().getIsSerialized();
         this.recordIsViewOnly = false;
         this.recordIsLocked = false;
-        this.gridCols = null;
         this.gridCanEdit = null;
         this.siResultsData = this.domain.getDomainData();
         this.siConfigData = this.domain.getSiConfig();
         this.initAttachmentSettings();
         this.gridLayout = {};
-        this.siCriteriaDTO = {};
+        this.siCriteriaDTO = [];
         this.entryStateParameters = {};
         this.data = {};
         this.changedRow = {};
@@ -225,7 +227,6 @@ export class SourceResultsComponent extends SourceInspectionCommonController imp
         this.sourceResultsgridCanEdit = true;
         this.data = null;
         this.criteriaErrorModalAllowsUserToContinue = false;
-        this.siToolUsageData = [];
         //     this.toolNumEntry = { toolNum: "", toolNumDesc: "", toolBeingValidated: false };  //Tool entered on record tools dialog
         //     this.criteriaToolUsageData = [];  //Dataset used by the record tools grid.
         //     this.currentCriteriaRow = {};  //Current criteria row selected by user. used for async events.
@@ -240,9 +241,7 @@ export class SourceResultsComponent extends SourceInspectionCommonController imp
         this.failedCritList = [];
         this.ncExists = false;
         this.openNcData = null;
-        this.createNcPromptGridConfiguration = null;
         this.saveMode = null;
-        this.standardRemarkGridConfiguration = null;
         this.saveInspectionRowRequestDTO = this.getSaveRequestDTO();
         //red-borders
         this.focusId = "";
@@ -261,13 +260,13 @@ export class SourceResultsComponent extends SourceInspectionCommonController imp
     }
 
 
-    setEditorConfig() {
+    setEditorConfig(): void {
         this.getEditorConfigForInspRem();
         this.getEditorConfigForResult();
         this.getEditorConfigForIns();
     }
 
-    setValidation() {
+    setValidation(): void {
         this.validations = {
             "resultRemarks": {
                 "required": false,
@@ -282,13 +281,13 @@ export class SourceResultsComponent extends SourceInspectionCommonController imp
         };
     }
 
-    setZoomElement() {
+    setZoomElement(): void {
         this.remElement = {
             "id":            "taremark",
             "isReadOnly":    this.currentRowIsReadOnly || this.suppressCriteria || this.recordIsViewOnly,
             "dataSource":    this,
             "bindValue":     "resultRemarks",
-            "ngChangeEvent": "resultsRemarksChanged"
+            "ngChangeEvent": this.resultsRemarksChanged.bind(this)
         };
 
         this.instElement = {
@@ -303,12 +302,12 @@ export class SourceResultsComponent extends SourceInspectionCommonController imp
             "isReadOnly":    this.recordIsViewOnly,
             "dataSource":    this,
             "bindValue":     "inspectorRemarks",
-            "ngChangeEvent": "inspectorRemarksChanged"
+            "ngChangeEvent":  this.inspectorRemarksChanged.bind(this)
         };
     }
 
 
-    initAttachmentSettings() {
+    initAttachmentSettings(): void {
         this.instructionAttachSettings = {
             "isViewOnly":          true,
             "moduleType":          "RI",
@@ -394,7 +393,7 @@ export class SourceResultsComponent extends SourceInspectionCommonController imp
         }
     }
 
-    unlockInspection(isCleanup: boolean) {
+    unlockInspection(isCleanup: boolean): void {
         let params = {
             "businessUnit": this.userData.businessUnit,
             "whoModified":  this.userData.loginId,
@@ -404,7 +403,7 @@ export class SourceResultsComponent extends SourceInspectionCommonController imp
         this.sourceResultsService.unlockSourceInspection(params, isCleanup).subscribe();
     }
 
-    lockInspection() {
+    lockInspection(): void {
         let params = {
             "businessUnit": this.userData.businessUnit,
             "whoModified":  this.userData.loginId,
@@ -416,13 +415,13 @@ export class SourceResultsComponent extends SourceInspectionCommonController imp
         }
     }
 
-    valueChanged() {
+    valueChanged(): void {
         this.isRowUpdated = true;
         this.setCanSave(!this.recordIsViewOnly);
         this.setCanCancel(!this.recordIsViewOnly);
     }
 
-    saveResultAttachments(attachmentGrp) {
+    saveResultAttachments(attachmentGrp: number) {
         $log.info('saveResultAttachments');
         // not needed for here like it is in Nc, not sure why viewing in IP doesn't run the save event but it does in NC.
         // if (this.instructionAttachSettings.viewingDoc || this.resultAttachSettings.viewingDoc || this.standardRemarkAttachSettings.viewingDoc) {
@@ -450,14 +449,14 @@ export class SourceResultsComponent extends SourceInspectionCommonController imp
         // }
     }
 
-    saveInspectorRemarksAttachments(attachmentGrp) {
+    saveInspectorRemarksAttachments(attachmentGrp: number) {
         $log.info('saveInspectorRemarksAttachments');
         this.saveInspectionRowRequestDTO.isInspectorRemarksAttachmentRevised = "T";
         this.saveInspectionRowRequestDTO.inspectorRemarksAttachmentGrp = attachmentGrp;
         this.saveInspection();
     }
 
-    ncDiscrepancyAttachments(attachmentGrp) {
+    ncDiscrepancyAttachments(attachmentGrp: number) {
         $log.info('ncDiscrepancyAttachments');
 
         let rows = this.sourceResultsGridComponent.getGridInstance().getSelectedRowsData();
@@ -580,7 +579,7 @@ export class SourceResultsComponent extends SourceInspectionCommonController imp
         });
 
         // -	check that all criteria have been given a attribute or measurement
-        let failedCrit = this.siCriteriaDTO.filter(row => {
+        let failedCrit: any = this.siCriteriaDTO.filter(row => {
             let failed = false;
             if (this.allowCriteriaValidationFromOperationStatus(row.operationStatus)) {
                 failed = this.validateMeasureRecorded(row);
@@ -849,7 +848,7 @@ export class SourceResultsComponent extends SourceInspectionCommonController imp
     //Added the parameters - processMode (can be save or update - update indicates we want to update an existing NC),
     //ncStatus is the status of the NC we want to update, ncNumber is the number of the NC we want to update, and saveMode
     //is used to indicate if we are saving the inspection or trying to complete the inspection.
-    openIpNcCriteriaSelect(processMode, ncStatus, ncNumber, saveMode) {
+    openIpNcCriteriaSelect(processMode: string, ncStatus: string, ncNumber: string, saveMode: string) {
         //check to see if there are any criteria that have not passed validation
         let critList = [];
         critList = this.siCriteriaDTO.filter(c => {
@@ -1074,7 +1073,7 @@ export class SourceResultsComponent extends SourceInspectionCommonController imp
     }
 
     //check to see if the all of the serial numbers have been used
-    validateAllSerialNumbersUsed() {
+    validateAllSerialNumbersUsed(): boolean {
         let ok = true;
         let serialFound = false;
         this.serialDisplayList.forEach(serialRow => {
@@ -1730,7 +1729,7 @@ export class SourceResultsComponent extends SourceInspectionCommonController imp
                         // //                        row.serialNumber = "";
                         // //                        row.piece = "";
                         row.attribute = "";
-                        row.measure = "";
+                        row.measure = null;
                         row.defectCode = "";
                         row.result = "";
                         row.failQty = 0;
@@ -2479,7 +2478,7 @@ export class SourceResultsComponent extends SourceInspectionCommonController imp
         $log.info("clickCreateNcQuestionOk");
        
         if (this.isSerialized && this.serialList.length === 1) { // to do
-            this.ipDetailService.getOpenNcData(this.data.orderNum, this.serialList[0].serialNum, this.data.businessUnit).then(result => {
+            this.sourceResultsService.getOpenNcData(this.data.orderNum, this.serialList[0].serialNum, this.data.businessUnit).then(result => {
                 if (result.nonconformanceList && result.nonconformanceList.length > 0) {
                     this.openNcData = result.nonconformanceList;
                     this.promptForNcCreation("save");
@@ -2507,7 +2506,7 @@ export class SourceResultsComponent extends SourceInspectionCommonController imp
         }
     }
 
-    allowCriteriaValidationFromOperationStatus(operationStatus) {
+    allowCriteriaValidationFromOperationStatus(operationStatus: string) {
         return this.sourceResultsService.allowCriteriaValidationFromOperationStatus(operationStatus, this.operationStatus);
     }
 
@@ -2556,7 +2555,7 @@ export class SourceResultsComponent extends SourceInspectionCommonController imp
         }
     }
 
-    stripMetaTitleTag(textHTML) {
+    stripMetaTitleTag(textHTML: string) {
         let htmlText = textHTML;
         let wrapped = $("<div>" + htmlText + "</div>");
         wrapped.find("meta").remove();
@@ -2589,7 +2588,7 @@ export class SourceResultsComponent extends SourceInspectionCommonController imp
         }
     }
 
-    isNullOrEmpty(field) {
+    isNullOrEmpty(field: any) {
         if (field == '' || field == null || field == 0) {
             return true;
         }
@@ -2823,11 +2822,11 @@ export class SourceResultsComponent extends SourceInspectionCommonController imp
     }
 
     //**Get all the data to Initiate SI and store into domain for use in another tabs*/
-    getSiIdentification(rowData, lockRecord) {
+    getSiIdentification(rowData: any, lockRecord: boolean) {
         return this.sourceResultsService.getSiIdentificationData(rowData, lockRecord);
     }
 
-    openZoomMemoForm(element) {
+    openZoomMemoForm(element: ZoomElementDataType) {
         this.zoomElement = element;
         this.zoomMemoForm.openZoomMemoForm(element);
     }
@@ -2917,10 +2916,10 @@ export class SourceResultsComponent extends SourceInspectionCommonController imp
         case "stateChange":
             super.cleanup()
             $log.info("goingtostate=", transitionInfo.goingToState);
-            if (transitionInfo.goingToState != "app.sourceinspection.sourceidentification") {
-                this.unlockInspection(false);
-                return false;
-            }
+            // if (transitionInfo.goingToState != "app.sourceinspection.sourceidentification") {
+            //     this.unlockInspection(false);
+            //     return false;
+            // }
             break;
         case "unloadHandler":
         case "tip:logout":
@@ -2928,7 +2927,12 @@ export class SourceResultsComponent extends SourceInspectionCommonController imp
             break;
     }
     return true;
-}
+    }
+
+    inspectorRemarksChanged() {
+        // there is no implementation inside in method 
+    }
 
 
 }
+

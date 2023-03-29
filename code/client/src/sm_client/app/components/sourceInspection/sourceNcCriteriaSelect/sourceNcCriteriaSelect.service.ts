@@ -4,6 +4,7 @@ import { TipGridColumn } from "../../tipBasicComponents/grid/grid.types";
 import { map } from "rxjs/operators";
 import { NcCreateAndUpdateRequestDTO } from "src/sm_client/app/common/dataservice/dto/ncCreateAndUpdateRequestDTO.model";
 import { NonconformanceGetRequestDTO } from "src/sm_client/app/common/dataservice/dto/nonconformanceGetRequestDTO.model";
+import { IPInstructionsListRequestDTO } from "src/sm_client/app/common/dataservice/dto/iPInstructionsListRequestDTO.model";
 
 
 
@@ -19,6 +20,12 @@ export class SourceNcCriteriaSelectService {
 
     getNcRecord(request: NonconformanceGetRequestDTO) {
         return this.angularDataService.getNcRecord(request).pipe(map(response => response.body));
+    }
+
+    getIPInstructionsTextList(params: IPInstructionsListRequestDTO) {
+        return this.angularDataService.getIPInstructionsTextList(params).pipe(
+            map(response => response.body)
+        )
     }
 
     getNcTypeList() {

@@ -16,6 +16,7 @@ import { NcCreateAndUpdateRequestDTO } from "src/sm_client/app/common/dataservic
 import { Ncline } from "src/sm_client/app/common/dataservice/domain/ncline.model";
 import { TraceableElementDTO } from "src/sm_client/app/common/dataservice/dto/traceableElementDTO.model";
 import { DefectDTO } from "src/sm_client/app/common/dataservice/dto/defectDTO.model";
+import { IPInstructionsListResponseDTO } from "src/sm_client/app/common/dataservice/dto/iPInstructionsListResponseDTO.model";
 
 
 @Component({
@@ -34,7 +35,7 @@ export class SourceNcCriteriaSelectComponent extends SourceInspectionCommonContr
     sourceNcgridCanEdit: boolean;
     sourceNCGenericName: string;
     isSerialized: any;
-    siRecordData: any;
+    siRecordData: any; // data from state params
     gridConfiguration: TipGridConfig<any>;
     isNcCreating: boolean;
     ncRecord: Nonconform;
@@ -317,15 +318,15 @@ export class SourceNcCriteriaSelectComponent extends SourceInspectionCommonContr
                 }
             });
             //Call server using insturctionsListRequest.
-            this.dataService.getIPInstructionsTextList(insturctionsListRequest).then(response =>{
-                if (response.data.message) {
-                    this.warningMessage = response.message;
+            this.sourceNcCriteriaSelectService.getIPInstructionsTextList(insturctionsListRequest).subscribe(data =>{
+                if (data.message) {
+                    this.warningMessage = data.message;
                     this.tipSharedService.messageDialogBoxAngularService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK)
                     .then(() => {
                         this.clickHideWarning();
                     });
                 } else {
-                    this.createNC(uniqueCriteriaList, response.data);
+                    this.createNC(uniqueCriteriaList,data);
                 }
             });
         } else {
@@ -451,7 +452,7 @@ export class SourceNcCriteriaSelectComponent extends SourceInspectionCommonContr
         };
         
         if (this.processMode == "update") {
-          // super.updateNC(defects, traceableElements, nonconformanceListDto, this.ncStatus, this.ncNumber, this.siRecordData.businessUnit, this.dataService.getUser().getLoginId(), this.siRecordData.ipsn, this.entryStateParams);   to do
+        //   super.updateNC(defects, traceableElements, nonconformanceListDto, this.ncStatus, this.ncNumber, this.siRecordData.businessUnit, this.dataService.getUser().getLoginId(), this.siRecordData.ipsn, this.entryStateParams);  // During migration we did not find this method.
         } else {
             this.createNc();
            
@@ -808,7 +809,7 @@ export class SourceNcCriteriaSelectComponent extends SourceInspectionCommonContr
         let currentNumber = i;
         this.ncdefects =
                 {
-                    // "ncsn":        this.ncRecord.ncsn, to do
+                    // "ncsn":        this.ncRecord.ncsn,
                     "critCode":    this.selectedfailedCritData[i].critCode,
                     "critSN":      this.selectedfailedCritData[i].critSn,
                     "critType":    this.selectedfailedCritData[i].critType,
