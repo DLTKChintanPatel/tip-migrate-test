@@ -1,21 +1,27 @@
-// import { NgModule } from "@angular/core";
-// import { UIRouterModule } from "@uirouter/angular";
+import { NgModule } from "@angular/core";
+import { GridModule } from "../../tipBasicComponents/grid/grid.module";
+import { CommonModule } from "@angular/common";
+import { FormsModule } from "@angular/forms";
+import { QueryBuilderModule } from "../../tipBasicComponents/query-builder/query-builder.module";
+import { TipAttributeDirectivesModule } from "src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module";
+import { gtProcessListState } from "./gtProcessList.state";
+import { UIRouterModule } from "@uirouter/angular";
+import { GtProcessListComponent } from "./gtProcessList.component";
 
-// import { gtProcessListState } from './gtProcessList.state';
-// import { GtProcessList } from './gtProcessList.component';
-// import { GenericCodeMaintenanceListModule } from "../../genericCodeMaintenance/genericCodeMaintenanceList/genericCodeMaintenanceList.module";
+@NgModule ({
+    imports: [
+        CommonModule,
+        GridModule,
+        FormsModule,
+        QueryBuilderModule,
+        TipAttributeDirectivesModule,
+        UIRouterModule.forChild({
+            states: [
+                gtProcessListState
+            ],
+        }),
+    ],
+    declarations: [GtProcessListComponent]
+})
 
-// @NgModule({
-//   imports: [
-//     GenericCodeMaintenanceListModule,
-//     UIRouterModule.forChild({
-//       states: [
-//         gtProcessListState
-//       ]
-//     }),
-//   ],
-//   declarations: [GtProcessList]
-// })
-// class GtProcessListModule { }
-
-// export { GtProcessListModule };
+export class GtProcessListModule {  }

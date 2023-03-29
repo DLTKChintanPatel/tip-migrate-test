@@ -10,6 +10,7 @@ import { TipDownloadFileModule } from "../tipBasicComponents/tip-download-file/t
 import { GtProcessIdentModule } from "./gtProcessIdent/gtProcessIdent.module";
 import { GtProcessToolCriteriaModule } from "./gtProcessToolCriteria/gtProcessToolCriteria.module";
 import { GtProcessPmResultModule } from "./gtProcessPmResult/gtProcessPmResult.module";
+import { GtProcessListModule } from "./gtProcessList/gtProcessList.module";
 
 @NgModule({
   imports: [
@@ -26,6 +27,7 @@ import { GtProcessPmResultModule } from "./gtProcessPmResult/gtProcessPmResult.m
     GtProcessIdentModule,
     GtProcessToolCriteriaModule,
     GtProcessPmResultModule,
+    GtProcessListModule,
   ],
   declarations: [ GtProcess ],
   entryComponents: []

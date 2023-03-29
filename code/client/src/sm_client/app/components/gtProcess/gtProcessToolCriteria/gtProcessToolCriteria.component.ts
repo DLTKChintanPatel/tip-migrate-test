@@ -1490,7 +1490,6 @@ export class GtProcessToolCriteria extends GtProcessCommonController implements 
                     this.notificationService.unsubscribe("GT" + this.domain.gtSelectRow.gtsn + this.userData.businessUnit, this);
                 }
                 this.domain.lockedByOther = false;
-                doLogout = false;
                 break;
             }
             case "unloadHandler":

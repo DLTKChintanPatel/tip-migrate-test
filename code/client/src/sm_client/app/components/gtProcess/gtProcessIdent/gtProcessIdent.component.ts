@@ -586,7 +586,6 @@ export class GtProcessIdent extends GtProcessCommonController implements OnInit,
                 if (!transitionInfo.goingToState.includes("app.gtprocess")) {
                     this.clearStatusList();
                 }
-                doLogout = false;
                 break;
             case "tip:download":
                 doLogout = false;
