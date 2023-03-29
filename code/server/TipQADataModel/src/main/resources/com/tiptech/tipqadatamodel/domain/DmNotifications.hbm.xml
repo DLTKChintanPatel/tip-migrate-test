@@ -55,6 +55,15 @@
 		<property name="isVerified" type="string">
             <column length="1" name="DOC_VIEWED" not-null="true"/>
         </property>
+      <property name="supplier" type="string">
+          <column length="30" name="SUPPLIER_NUMBER"/>
+      </property>
+      <property name="siteCode" type="string">
+          <column length="15" name="SUPPLIER_SITE_CODE"/>
+      </property>
+      <property name="customer" type="string">
+          <column length="30" name="CUSTOMER_NUMBER"/>
+      </property>
   </class>
 
   <database-object>

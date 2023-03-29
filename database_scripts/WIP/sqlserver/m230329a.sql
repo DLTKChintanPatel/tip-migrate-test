@@ -26,10 +26,14 @@ Begin
 	--			Put all SQL statements here
 	-- ----------------------------------------------------------------------
 	
+	set @ex = dbo.indexExists('DM_NOTIFICATIONS', 'DM_NOTIFICATIONS01');
+	if @ex > 0
 	begin
 		ALTER TABLE DM_NOTIFICATIONS DROP INDEX DM_NOTIFICATIONS01;
 	end;
 	
+	set @ex = dbo.indexExists('DM_NOTIFICATIONS', 'DM_NOTIFICATIONS01');
+	if @ex < 1
 	begin
 		CREATE UNIQUE NONCLUSTERED INDEX DM_NOTIFICATIONS01 ON DM_NOTIFICATIONS (DMSN, DOC_REV, BUSINESS_UNIT);
 	end;
@@ -40,18 +44,58 @@ Begin
 		ALTER TABLE DM_NOTIFICATIONS ALTER COLUMN APPROVAL_GROUP nvarchar(8) NULL;
 	end;
 	
+	set @ex = dbo.indexExists('DM_NOTIFICATIONS_HIST', 'DM_NOTIFICATIONSHIST01');
+	if @ex > 0
 	begin
-		ALTER TABLE  DROP INDEX DM_NOTIFICATIONSHIST01;
+		ALTER TABLE DM_NOTIFICATIONS_HIST DROP INDEX DM_NOTIFICATIONSHIST01;
 	end;
 	
+	set @ex = dbo.indexExists('DM_NOTIFICATIONS_HIST', 'DM_NOTIFICATIONSHIST01');
+	if @ex < 1
 	begin
 		CREATE UNIQUE NONCLUSTERED INDEX DM_NOTIFICATIONSHIST01 ON DM_NOTIFICATIONS_HIST (DMSN, DOC_REV, BUSINESS_UNIT, REVISION);
 	end;
 	
-	set @ex = dbo.columnExists('DM_NOTIFICATIONS', 'APPROVAL_GROUP');
+	set @ex = dbo.columnExists('DM_NOTIFICATIONS_HIST', 'APPROVAL_GROUP');
 	if @ex < 1
 	begin
 		ALTER TABLE DM_NOTIFICATIONS_HIST ALTER COLUMN APPROVAL_GROUP nvarchar(8) NULL;
+	end;
+	
+	set @ex = dbo.columnExists('DM_NOTIFICATIONS', 'SUPPLIER_NUMBER');
+	if @ex < 1
+	begin
+		ALTER TABLE DM_NOTIFICATIONS ADD SUPPLIER_NUMBER nvarchar(30) NULL;
+	end;
+	
+	set @ex = dbo.columnExists('DM_NOTIFICATIONS', 'SUPPLIER_SITE_CODE');
+	if @ex < 1
+	begin
+		ALTER TABLE DM_NOTIFICATIONS ADD SUPPLIER_SITE_CODE nvarchar(15) NULL;
+	end;
+	
+	set @ex = dbo.columnExists('DM_NOTIFICATIONS', 'CUSTOMER_NUMBER');
+	if @ex < 1
+	begin
+		ALTER TABLE DM_NOTIFICATIONS ADD CUSTOMER_NUMBER nvarchar(30) NULL;
+	end;
+	
+	set @ex = dbo.columnExists('DM_NOTIFICATIONS_HIST', 'SUPPLIER_NUMBER');
+	if @ex < 1
+	begin
+		ALTER TABLE DM_NOTIFICATIONS_HIST ADD SUPPLIER_NUMBER nvarchar(30) NULL;
+	end;
+	
+	set @ex = dbo.columnExists('DM_NOTIFICATIONS_HIST', 'SUPPLIER_SITE_CODE');
+	if @ex < 1
+	begin
+		ALTER TABLE DM_NOTIFICATIONS_HIST ADD SUPPLIER_SITE_CODE nvarchar(15) NULL;
+	end;
+	
+	set @ex = dbo.columnExists('DM_NOTIFICATIONS_HIST', 'CUSTOMER_NUMBER');
+	if @ex < 1
+	begin
+		ALTER TABLE DM_NOTIFICATIONS_HIST ADD CUSTOMER_NUMBER nvarchar(30) NULL;
 	end;
 	
 	-- ----------------------------------------------------------------------

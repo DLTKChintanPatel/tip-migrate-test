@@ -11,8 +11,12 @@
 DECLARE 
   filename varchar(10);
   res NUMBER;
+  object_exists EXCEPTION;
+  PRAGMA EXCEPTION_INIT(object_exists, -955);
   column_exists EXCEPTION;
   PRAGMA EXCEPTION_INIT(column_exists, -1430);
+  allready_null EXCEPTION;
+  PRAGMA EXCEPTION_INIT(allready_null, -1451);
 BEGIN
   filename := 'o230329a';
   res := update_begin_step(filename, '10.0.0.17');
@@ -29,10 +33,16 @@ BEGIN
       -- ----------------------------------------------------------------------
 		BEGIN
           Execute Immediate 'DROP INDEX DM_NOTIFICATIONS01';
+		  EXCEPTION
+		  WHEN object_not_exists THEN
+		  NULL;
         END;
 	  
 		BEGIN
           Execute Immediate 'CREATE UNIQUE INDEX DM_NOTIFICATIONS01 ON DM_NOTIFICATIONS(DMSN, DOC_REV, BUSINESS_UNIT)';
+		  EXCEPTION
+		  WHEN object_exists THEN
+		  NULL;
         END;
           
         BEGIN
@@ -44,10 +54,16 @@ BEGIN
 		
 		BEGIN
           Execute Immediate 'DROP INDEX DM_NOTIFICATIONSHIST01';
+		  EXCEPTION
+		  WHEN object_not_exists THEN
+		  NULL;
         END;
 	  
 		BEGIN
           Execute Immediate 'CREATE UNIQUE INDEX DM_NOTIFICATIONSHIST01 ON DM_NOTIFICATIONS_HIST(DMSN, DOC_REV, BUSINESS_UNIT, REVISION)';
+		  EXCEPTION
+		  WHEN object_exists THEN
+		  NULL;
         END;
           
         BEGIN
@@ -56,7 +72,48 @@ BEGIN
           WHEN column_exists THEN
             NULL;
         END;
+		
+		BEGIN
+          Execute Immediate 'ALTER TABLE DM_NOTIFICATIONS ADD SUPPLIER_NUMBER VARCHAR2(30) NULL';
+        EXCEPTION
+          WHEN column_exists THEN
+            NULL;
+        END;
 
+		BEGIN
+          Execute Immediate 'ALTER TABLE DM_NOTIFICATIONS ADD SUPPLIER_SITE_CODE VARCHAR2(15) NULL';
+        EXCEPTION
+          WHEN column_exists THEN
+            NULL;
+        END;
+		
+		BEGIN
+          Execute Immediate 'ALTER TABLE DM_NOTIFICATIONS ADD CUSTOMER_NUMBER VARCHAR2(30) NULL';
+        EXCEPTION
+          WHEN column_exists THEN
+            NULL;
+        END;
+	
+		BEGIN
+          Execute Immediate 'ALTER TABLE DM_NOTIFICATIONS_HIST ADD SUPPLIER_NUMBER VARCHAR2(30) NULL';
+        EXCEPTION
+          WHEN column_exists THEN
+            NULL;
+        END;
+
+		BEGIN
+          Execute Immediate 'ALTER TABLE DM_NOTIFICATIONS_HIST ADD SUPPLIER_SITE_CODE VARCHAR2(15) NULL';
+        EXCEPTION
+          WHEN column_exists THEN
+            NULL;
+        END;
+		
+		BEGIN
+          Execute Immediate 'ALTER TABLE DM_NOTIFICATIONS_HIST ADD CUSTOMER_NUMBER VARCHAR2(30) NULL';
+        EXCEPTION
+          WHEN column_exists THEN
+            NULL;
+        END;
       -- ----------------------------------------------------------------------
       -- This EXECUTE MUST be here to prevent this batch from running again
       -- ----------------------------------------------------------------------

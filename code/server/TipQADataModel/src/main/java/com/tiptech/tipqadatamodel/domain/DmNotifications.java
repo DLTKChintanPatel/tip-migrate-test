@@ -33,12 +33,8 @@ public class DmNotifications  extends DomainBase {
 
      private String supplier;
 
-     private String supplierName;
-
+     private String siteCode;
      private String customer;
-
-     private String customerName;
-     
 
     public DmNotifications() {
     }
@@ -159,14 +155,6 @@ public class DmNotifications  extends DomainBase {
         this.supplier = supplier;
     }
 
-    public String getSupplierName() {
-        return supplierName;
-    }
-
-    public void setSupplierName(String supplierName) {
-        this.supplierName = supplierName;
-    }
-
     public String getCustomer() {
         return customer;
     }
@@ -175,12 +163,12 @@ public class DmNotifications  extends DomainBase {
         this.customer = customer;
     }
 
-    public String getCustomerName() {
-        return customerName;
+    public String getSiteCode() {
+        return siteCode;
     }
 
-    public void setCustomerName(String customerName) {
-        this.customerName = customerName;
+    public void setSiteCode(String siteCode) {
+        this.siteCode = siteCode;
     }
 }
 
