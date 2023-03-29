@@ -534,10 +534,6 @@ class GridController {
                     //Removing null character from string data only
                         if (typeof gridData[idx][columnList[i]] === "string") {
                             gridData[idx][columnList[i]] = gridData[idx][columnList[i]].toString().replace('\0', "");
-
-                            // Regex will take invalid XML characters ( Control Characters in range 0x0000-0x001F and 0x007F-0x009F ) and replace them with ""
-                            // Change made in response to customer issue where a control character 0x001F made its way into their database. This prevented exported Excel workbooks from opening.
-                            gridData[idx][columnList[i]] = gridData[idx][columnList[i]].toString().replace(/[\u0000-\u001F\u007F-\u009F]/g, "");
                         }
                     }
                 }
