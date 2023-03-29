@@ -189,6 +189,8 @@ export class CheckInTransactionDomain extends EventQueueService<CheckInTransacti
     currentSelectedKey: string;
     currentCustomerFindFormField: string;
     currentName: string;
+    defaultCriticalityCode: string;
+    defaultPriority: number;
 
     constructor() {
         super();
