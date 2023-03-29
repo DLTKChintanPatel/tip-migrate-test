@@ -9,6 +9,8 @@ export type BidCalculatorDomainEventTypes = DomainEventTypes | 'LANGUAGE_READY' 
 })
 export class BidCalculatorDomain extends EventQueueService<BidCalculatorDomainEventTypes, any> implements DomainInterface{
     businessUnit: string;
+    readOnly: boolean;
+    recordEdited: boolean;
 
     constructor () {
         super();

@@ -75,6 +75,7 @@ export class BidCalculatorComponent extends BaseComponentController implements O
         this.activate();
         this.initializeVariables();
         this.applyMenuItemAccess();
+        this.domain.onBusinessUnitUpdated(this.userData);
         
         if (this.vari){
             this.gridConfig = this.listGridConfig();

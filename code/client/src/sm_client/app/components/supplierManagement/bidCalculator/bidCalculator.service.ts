@@ -62,12 +62,16 @@ export class BidCalculatorService {
                 "dataField":    'supplierId',
                 "caption":      lang['SUPPLIER'],
                 "allowEditing": false,
+                "cellTemplate": "supplierIdViewTemplate",
+                "editCellTemplate": "supplierIdEditTemplate"
             },
             {
                 "alignment":    'center',
                 "dataField":    'siteCode',
                 "caption":      lang['SITE_CODE'],
                 "allowEditing": false,
+                "cellTemplate": "siteCodeViewTemplate",
+                "editCellTemplate": "siteCodeEditTemplate"
             },
             {
                 "alignment":    'center',
