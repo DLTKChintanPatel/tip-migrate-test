@@ -243,6 +243,8 @@ export class SmAssociatedSubtiersComponent extends SupplierMasterCommonControlle
         let newNum: string = this.smAssociatedSubtiersGridData.length > 0 ? this.smAssociatedSubtiersGridData[0].supplierNumber : null;
         if (!newNum) {
             this.showMessageBox('SUPPLIER_NUMBER_REQUIRED', MESSAGE_DIALOG_BOX.OK);
+            this.subtAdd = false;
+            this.subtDel = false;
             return;
         }
         if (!this.currentSiteCode) {

@@ -2629,6 +2629,9 @@ import { VendorSurveyCreateOrUpdateResponseDTO } from './dto/vendorSurveyCreateO
 import { SupplierRatingDTO } from './dto/supplierRatingDTO.model';
 import { SupplierRatingHistoryRequestDTO } from './dto/supplierRatingHistoryRequestDTO.model';
 import { SupplierRatingListDTO } from './dto/supplierRatingListDTO.model';
+import { BaseSupplierChildHistoryRequestDTO } from './dto/baseSupplierChildHistoryRequestDTO.model';
+import { BaseSupplierHistoryListResponseDTO } from './dto/baseSupplierHistoryListResponseDTO.model';
+import { BaseSupplierHistoryRequestDTO } from './dto/baseSupplierHistoryRequestDTO.model';
 
 
 const HTTP = new WeakMap();
@@ -11256,7 +11259,7 @@ getSecGrpToRskTypeRelList(params: SecGrpRelListRequestDTO) {
         return this.doPut<SupplierStatusListResponseDTO>('supplierMaster/supplierStatus/update', request, hideLoadPanel);
     }
 
-    validatePartAndMfgPart(params: PartValidateRequestDTO, hideLoadPanel: boolean) {
+    validatePartAndMfgPart(params: PartValidateRequestDTO, hideLoadPanel?: boolean) {
         return this.doPut<ResultAndMessage>('sm/validatePart', params, hideLoadPanel);
     }
     
@@ -11268,11 +11271,11 @@ getSecGrpToRskTypeRelList(params: SecGrpRelListRequestDTO) {
         return this.doPut<SrPnCertListDTO>('sm/supplierPartCertifications/list', params);
     }
 
-    updatePartCertification(params: SupplierPartCertificationListDTO, hideLoadPanel: boolean) {
+    updatePartCertification(params: SupplierPartCertificationListDTO, hideLoadPanel?: boolean) {
         return this.doPut<SrPnCertListDTO>('sm/supplierPartCertifications/update', params, hideLoadPanel);
     }
 
-    getPnCertParams(params: SrCategoryRequestDTO, hideLoadPanel: boolean) {
+    getPnCertParams(params: SrCategoryRequestDTO, hideLoadPanel?: boolean) {
         return this.doPut<SrPnCertParamsResponseDTO>('sm/supplierPartCertifications/params', params, hideLoadPanel);
     }
 
@@ -11394,6 +11397,54 @@ getSecGrpToRskTypeRelList(params: SecGrpRelListRequestDTO) {
 
     getSMRatingHistory(params: SupplierRatingHistoryRequestDTO) {
         return this.doPut<SupplierRatingListDTO>('SupplierPerformance/getRatingHistory', params);
+    }
+
+    getSupplierAuditList(params: BaseSupplierHistoryRequestDTO) {
+        return this.doPut<BaseSupplierHistoryListResponseDTO>('sm/supplierHistory', params).pipe(map(response => response.body));
+    }
+
+    getSupplierProcessCapabilitiesForHist(params: BaseSupplierChildHistoryRequestDTO) {
+        return this.doPut<BaseSupplierHistoryListResponseDTO>('sm/supplierProcessCapability/history', params).pipe(map(response => response.body));
+    }
+
+    getPartStatusBySupplierRevision(params: BaseSupplierChildHistoryRequestDTO) {
+        return this.doPut<BaseSupplierHistoryListResponseDTO>('sm/getPartStatusBySupplierRevision', params).pipe(map(response => response.body));
+    }
+
+    getSupplierAddressBySupplierRevision(params: BaseSupplierChildHistoryRequestDTO) {
+        return this.doPut<BaseSupplierHistoryListResponseDTO>('sm/supplierAddress/history', params).pipe(map(response => response.body));
+    }
+
+    getSupplierReportSetupBySupplierRevision(params: BaseSupplierChildHistoryRequestDTO) {
+        return this.doPut<BaseSupplierHistoryListResponseDTO>('sm/supplierReportSetup/history', params).pipe(map(response => response.body));
+    }
+
+    getSupplierStatusHistBySupplierRevision(params: BaseSupplierChildHistoryRequestDTO) {
+        return this.doPut<BaseSupplierHistoryListResponseDTO>('sm/supplierStatus/history', params).pipe(map(response => response.body));
+    }
+
+    getCommodityStatusBySupplierRevision(params: BaseSupplierChildHistoryRequestDTO) {
+        return this.doPut<BaseSupplierHistoryListResponseDTO>('sm/getCommodityStatusBySupplierRevision', params).pipe(map(response => response.body));
+    }
+
+    getSupplierCurrentRatingBySupplierRevision(params: BaseSupplierChildHistoryRequestDTO) {
+        return this.doPut<BaseSupplierHistoryListResponseDTO>('sm/currentRating/history', params).pipe(map(response => response.body));
+    }
+
+    getDocumentsForSupplierRevision(params: BaseSupplierChildHistoryRequestDTO) {
+        return this.doPut<BaseSupplierHistoryListResponseDTO>('sm/getDocumentsForSupplierRevision', params).pipe(map(response => response.body));
+    }
+
+    getSupplierSurveyResultsBySupplierRevision(params: BaseSupplierChildHistoryRequestDTO) {
+        return this.doPut<BaseSupplierHistoryListResponseDTO>('sm/surveyResults/history', params).pipe(map(response => response.body));
+    }
+
+    getSubtiersForSupplierRevision(params: BaseSupplierChildHistoryRequestDTO) {
+        return this.doPut<BaseSupplierHistoryListResponseDTO>('sm/getSubtiersForSupplierRevision', params).pipe(map(response => response.body));
+    }
+
+    getPartCertificationBySupplierRevision(params: BaseSupplierChildHistoryRequestDTO) {
+        return this.doPut<BaseSupplierHistoryListResponseDTO>('sm/getPartCertificationBySupplierRevision', params).pipe(map(response => response.body));
     }
 
 }
