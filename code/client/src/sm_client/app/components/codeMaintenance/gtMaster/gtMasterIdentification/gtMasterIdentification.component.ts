@@ -163,6 +163,10 @@ export class GtMasterIdentificationComponent extends GtMasterCommonController im
             this.tipSharedService.uiRouter.stateService.go(this.stateName, {}, { "reload": this.stateName });
         } );
 
+        this.subscribeToEventQueueService(this.gtTypeDomain, 'RECORD_CHANGED', () => {
+            this.tipSharedService.uiRouter.stateService.go(this.stateName, {}, { "reload": this.stateName });
+        });
+
         this.subscribeToEventQueueService(this.gtTypeDomain, 'SAVE_CONFIGURATION', () => {
             this.saveConfiguration();
         } );
@@ -203,7 +207,7 @@ export class GtMasterIdentificationComponent extends GtMasterCommonController im
     }
 
     setLanguageFromUiConfiguration() {
-        const lang = lodash.get(this, "gttypedomain.localizationService.modifiedLang", null);
+        const lang = lodash.get(this, "gtTypeDomain.localizationService.modifiedLang", null);
         if (lang) {
             this.vari = [ lang ];
         }
@@ -893,7 +897,7 @@ export class GtMasterIdentificationComponent extends GtMasterCommonController im
     /**Assign typeCodeChange event so the when user click on validation icons, we can update the gtType in domain. Somehow two way binding doesn't work*/
     assignTypeCodeChangeEvent() {
         let combinedArrayOfAllSection = [ this.criticalView, this.poDetailView, this.contractView, this.inventoryView, this.GTDrawerView, this.commentsView, this.revisionHistoryView ];
-        uiLayoutUtils.assignTypeCodeChangeEvent(combinedArrayOfAllSection, this.updateGtType);
+        uiLayoutUtils.assignTypeCodeChangeEvent(combinedArrayOfAllSection, this.updateGtType.bind(this));
     }
 
     assignViewDataSources(criticalView: TipQaUiElement[], poDetailView: TipQaUiElement[], contractView: TipQaUiElement[], inventoryView: TipQaUiElement[], GTDrawerView: TipQaUiElement[], commentsView: TipQaUiElement[], revisionHistoryView: TipQaUiElement[]) {

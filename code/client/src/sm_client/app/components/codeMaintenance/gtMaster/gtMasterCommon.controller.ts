@@ -31,6 +31,8 @@ import { ElementSpecificDataDTO } from 'src/sm_client/app/common/dataservice/dto
 import { GtType } from 'src/sm_client/app/common/dataservice/domain/gtType.model';
 import { GtMasterRequestDTO } from 'src/sm_client/app/common/dataservice/dto/gtMasterRequestDTO.model';
 import { GtTypeDomain } from '../gtType/gtType.domain';
+import { CustomElementDTO } from 'src/sm_client/app/common/dataservice/dto/customElementDTO.model';
+import { MESSAGE_DIALOG_BOX } from '../../common/enums-angular';
 
 export class GtMasterCommonController extends BaseComponentController  {
     gtType: GtType;
@@ -50,6 +52,7 @@ export class GtMasterCommonController extends BaseComponentController  {
     hasCustomElement: boolean;
     isCustomElementUpdated: boolean;
     GTDrawerView: TipQaUiElement[] = [];
+    creationDisabled: boolean;
 
 
     constructor(public name: string, 
@@ -65,6 +68,16 @@ export class GtMasterCommonController extends BaseComponentController  {
         if (this.tipSharedService.stateInfoService.getCurrentState().includes("gtmasteridentification")) {
             this.domain.enablePrintLable = true;
         }
+        
+        this.creationDisabled = !this.doesUserHaveEditAccessOnTab("GTtsFormView232"); // if identification is read-only then user should not have ability to create
+        this.domain.viewOnly = !this.getUserHasEditAccess(this);
+        this.domain.userHasEditAccess = this.getUserHasEditAccess(this);
+        this.domain.userHasViewAccess = this.getUserHasViewAccess(this);
+        this.domain.userHasViewAccessGtType = this.gtTypeDomain && this.gtTypeDomain.accessType && this.gtTypeDomain.accessType == "V";
+    }
+
+    getUserHasViewAccess(thisScope) {
+        return (!thisScope.objectIsEmpty(thisScope.userData.menuAccessMap.GTfrmGtMaintBase231) && thisScope.userData.menuAccessMap.GTfrmGtMaintBase231.accessType == 'V');
     }
 
     getGtType() {
@@ -337,7 +350,13 @@ export class GtMasterCommonController extends BaseComponentController  {
                 displayId = this.vari[0][this.domain.lookUpField[displayId]];
             }
             this.warningMessage = this.warningMessage.replace("%1%", displayId);
-            showModal('#warningMessYesNoGtIdent');
+            this.messageDialogBoxService.show(this.warningMessage, MESSAGE_DIALOG_BOX.YESNO).then(res => {
+                if (res == MESSAGE_DIALOG_BOX.YES) {
+                    this.clickWarningYes();
+                } else {
+                    this.clickWarningNo();
+                }
+            })
             return false;
         } else {
             this.userAcceptedAllWarnings = true;
@@ -433,7 +452,8 @@ export class GtMasterCommonController extends BaseComponentController  {
     }
 
     /**Call this function for each custom element */
-    prepareElementToDisplay(elementToView) {
+    prepareElementToDisplay(customElement: CustomElementDTO) {
+        const elementToView: TipQaUiElement = customElement as unknown as TipQaUiElement;
         elementToView.id = elementToView.elementId;
         elementToView.isRequired = elementToView.isRequired === "T" ? true : false;
         if (this.isFromGtMasterUIConfig) {
@@ -465,9 +485,9 @@ export class GtMasterCommonController extends BaseComponentController  {
                 }
             }
         }
-        elementToView.dataSourceName = 'customElementData';
-        elementToView.ngChangeEventName = "dataModified";
-        elementToView.zoomMemoEventName = "openZoomMemoForm";
+        elementToView.dataSource = this.customElementData;
+        elementToView.ngChangeEvent = this.dataModified.bind(this);
+        elementToView.zoomMemoEvent = this.openZoomMemoForm.bind(this);
         elementToView.bindValue = elementToView.elementId;
         elementToView.bindValue2 = elementToView.elementId + 'ev2';
         elementToView.bindValue3 = elementToView.elementId + 'ev3';
@@ -481,9 +501,7 @@ export class GtMasterCommonController extends BaseComponentController  {
         }
         if (elementToView.elementType === 'attachmentbarWithTextarea') {
             elementToView.attachmentSettings = this.getAttachmentSettings();
-            elementToView.attachmentSaveEvent = () => {
-                this[elementToView.ngChangeEventName]();
-            };
+            elementToView.attachmentSaveEvent = this.dataModified.bind(this);
         }
     }
 
@@ -1198,5 +1216,10 @@ export class GtMasterCommonController extends BaseComponentController  {
         } else {
             this.tipSharedService.uiRouter.stateService.go(pagePath, params);
         }
+    }
+
+    dataModified(self) {
+        // placeholder method
+        console.log('lkkjj');
     }
 }

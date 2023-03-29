@@ -26,6 +26,7 @@ import { MemoRequestDTO } from 'src/sm_client/app/common/dataservice/dto/memoReq
 import { LoadLayoutRequestDTO } from 'src/sm_client/app/common/dataservice/dto/loadLayoutRequestDTO.model';
 import { SaveLayoutRequestDTO } from 'src/sm_client/app/common/dataservice/dto/saveLayoutRequestDTO.model';
 import { GtTypeDomain } from '../../gtType/gtType.domain';
+import { TipZoomMemoFormComponent } from '../../../common/tipZoomMemoForm/tipZoomMemoForm.component';
 
 @Component({
     selector: 'gt-master-tool-status',
@@ -54,6 +55,7 @@ export class GtMasterToolStatusComponent extends GtMasterCommonController implem
     //     this.criticalityCodeFindForm.componentSetter(element);
     // }
 
+    @ViewChild(TipZoomMemoFormComponent) zoomMemoForm: TipZoomMemoFormComponent;
     locationFindForm = new LazyLoadedChildHelper<LocationFindFormComponent>();
     @ViewChild(LocationFindFormComponent) set locationFindFormInit(element: LocationFindFormComponent) {
         this.locationFindForm.componentSetter(element);
@@ -112,6 +114,10 @@ export class GtMasterToolStatusComponent extends GtMasterCommonController implem
             this.updateViews();
         });
 
+        this.subscribeToEventQueueService(this.gtTypeDomain, 'RECORD_CHANGED', () => {
+            this.tipSharedService.uiRouter.stateService.go(this.stateName, {}, { "reload": this.stateName });
+        });
+
         this.subscribeToEventQueueService(this.gtTypeDomain, 'SELECTED_ROW_CHANGED', () => {      //  TODO: asif changed this event name
             this.tipSharedService.uiRouter.stateService.go(this.stateName, {}, { "reload": this.stateName });
         });
@@ -143,7 +149,7 @@ export class GtMasterToolStatusComponent extends GtMasterCommonController implem
     }
     
     setLanguageFromUiConfiguration() {
-        const lang = lodash.get(this, "gttypedomain.localizationService.modifiedLang", null);
+        const lang = lodash.get(this, "gtTypeDomain.localizationService.modifiedLang", null);
         if (lang) {
             this.vari = [ lang ];
         }
@@ -362,7 +368,7 @@ export class GtMasterToolStatusComponent extends GtMasterCommonController implem
                         ((element.minimum == null || element.minimum == undefined) && (this.domain.gtMaster[element.bindValue] == undefined || this.domain.gtMaster[element.bindValue] <= 0)) ||
                         (typeof element.minimum === 'number' && this.domain.gtMaster[element.bindValue] < element.minimum)
                     )))) {
-            this.lookUpUIElementById[element.id].drawRedBorder = true;
+            this.lookUpUIElementById.get(element.id).drawRedBorder = true;
             this.validData = false;
             if (this.focusId == "") {
                 if (element.elementType == 'number') {
@@ -374,7 +380,7 @@ export class GtMasterToolStatusComponent extends GtMasterCommonController implem
                 this.focusId = element.id + "";
             }
         } else {
-            this.lookUpUIElementById[element.id].drawRedBorder = false;
+            this.lookUpUIElementById.get(element.id).drawRedBorder = false;
         }
     }
 
@@ -506,8 +512,8 @@ export class GtMasterToolStatusComponent extends GtMasterCommonController implem
                         this.notificationService.subscribe("GT" + this.domain.currentSelectedRecord.toolNum + this.userData.businessUnit, this);
                     }
                 }
-                $('#toolLimitationComments').attr('contenteditable', `${!this.lookUpUIElementById["toolLimitationComments"].isReadOnly}`);
-                $('#transOutDisplayMessage').attr('contenteditable', `${!this.lookUpUIElementById["transOutDisplayMessage"].isReadOnly}`);
+                $('#toolLimitationComments').attr('contenteditable', `${!this.lookUpUIElementById.get("toolLimitationComments").isReadOnly}`);
+                $('#transOutDisplayMessage').attr('contenteditable', `${!this.lookUpUIElementById.get("transOutDisplayMessage").isReadOnly}`);
 
                 if (this.isFromGtMasterUIConfig) {
                     this.uiConfigSetup(); //Only for GtType maintenance
@@ -627,7 +633,7 @@ export class GtMasterToolStatusComponent extends GtMasterCommonController implem
     /**Assign typeCodeChange event so the when user click on validation icons, we can update the gtType in domain. Somehow two way binding doesn't work*/
     assignTypeCodeChangeEvent() {
         let combinedArrayOfAllSection = [ this.criticalView, this.calibrationDueView, this.commentView, this.GTDrawerView, this.sfeMaterialView ];
-        uiLayoutUtils.assignTypeCodeChangeEvent(combinedArrayOfAllSection, this.updateGtType);
+        uiLayoutUtils.assignTypeCodeChangeEvent(combinedArrayOfAllSection, this.updateGtType.bind(this));
     }
 
     assignViewDataSources(criticalView: TipQaUiElement[], calibrationDueView: TipQaUiElement[], commentView: TipQaUiElement[], GTDrawerView: TipQaUiElement[], sfeMaterialView: TipQaUiElement[]) {

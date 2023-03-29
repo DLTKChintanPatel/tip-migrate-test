@@ -11,6 +11,7 @@ import { ContractFindFormModule } from "../../../common/findFormAngular/contract
 import { CustomerFindFormModule } from "../../../common/findFormAngular/customerFindForm/customerFindForm.module";
 import { DepartmentFindFormModule } from "../../../common/findFormAngular/departmentFindForm/departmentFindForm.module";
 import { DataSegmentFindFormModule } from "../../../common/findFormAngular/dataSegmentFindForm/dataSegmentFindForm.module";
+import { TipZoomMemoFormModule } from "../../../common/tipZoomMemoForm/tipZoomMemoForm.module";
 
 @NgModule({
     imports: [
@@ -26,6 +27,7 @@ import { DataSegmentFindFormModule } from "../../../common/findFormAngular/dataS
         CustomerFindFormModule,
         DepartmentFindFormModule,
         DataSegmentFindFormModule,
+        TipZoomMemoFormModule,
     ],
     declarations: [GtMasterPropertyRecordComponent],
 })

@@ -24,6 +24,7 @@ import { CustomerFindFormComponent, CustomerFindFormEvent } from '../../../commo
 import { DepartmentFindFormComponent, DepartmentFindFormEvent } from '../../../common/findFormAngular/departmentFindForm/departmentFindForm.component';
 import { DataSegmentFindFormComponent } from '../../../common/findFormAngular/dataSegmentFindForm/dataSegmentFindForm.component';
 import { GtTypeDomain } from '../../gtType/gtType.domain';
+import { TipZoomMemoFormComponent } from '../../../common/tipZoomMemoForm/tipZoomMemoForm.component';
 
 @Component({
     selector: 'gt-master-property-record',
@@ -46,6 +47,7 @@ export class GtMasterPropertyRecordComponent extends GtMasterCommonController im
     goingToStateWithoutSaving: string;
 
     @ViewChild(TipAdminUiDrawerComponent) adminUiDrawer: TipAdminUiDrawerComponent;
+    @ViewChild(TipZoomMemoFormComponent) zoomMemoForm: TipZoomMemoFormComponent;
 
     contractFindForm = new LazyLoadedChildHelper<ContractFindFormComponent>();
     @ViewChild(ContractFindFormComponent) set contractFindFormInit(element: ContractFindFormComponent) {
@@ -105,6 +107,10 @@ export class GtMasterPropertyRecordComponent extends GtMasterCommonController im
             this.updateViews();
         });
 
+        this.subscribeToEventQueueService(this.gtTypeDomain, 'RECORD_CHANGED', () => {
+            this.tipSharedService.uiRouter.stateService.go(this.stateName, {}, { "reload": this.stateName });
+        } );
+
         this.subscribeToEventQueueService(this.gtTypeDomain, 'SELECTED_ROW_CHANGED', () => {        // TODO: asif changed this event name
             this.tipSharedService.uiRouter.stateService.go(this.stateName, {}, { "reload": this.stateName });
         } );
@@ -140,7 +146,7 @@ export class GtMasterPropertyRecordComponent extends GtMasterCommonController im
     }
 
     setLanguageFromUiConfiguration() {
-        const lang = lodash.get(this, "gttypedomain.localizationService.modifiedLang", null);
+        const lang = lodash.get(this, "gtTypeDomain.localizationService.modifiedLang", null);
         if (lang) {
             this.vari = [ lang ];
         }
@@ -545,7 +551,7 @@ export class GtMasterPropertyRecordComponent extends GtMasterCommonController im
     /**Assign typeCodeChange event so the when user click on validation icons, we can update the gtType in domain. Somehow two way binding doesn't work*/
     assignTypeCodeChangeEvent() {
         let combinedArrayOfAllSection = [ this.criticalView, this.contractView, this.inventoryView, this.GTDrawerView ];
-        uiLayoutUtils.assignTypeCodeChangeEvent(combinedArrayOfAllSection, this.updateGtType);
+        uiLayoutUtils.assignTypeCodeChangeEvent(combinedArrayOfAllSection, this.updateGtType.bind(this));
     }
 
     assignViewDataSources(criticalView: TipQaUiElement[], contractView: TipQaUiElement[], inventoryView: TipQaUiElement[], GTDrawerView: TipQaUiElement[]) {

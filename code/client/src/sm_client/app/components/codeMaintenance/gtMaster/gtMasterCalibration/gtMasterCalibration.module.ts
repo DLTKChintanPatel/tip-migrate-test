@@ -17,6 +17,7 @@ import { TipValidationTypeInfoModule } from "../../../tipBasicComponents/tip-val
 import { ProcedureCodeFindFormModule } from "../../../common/findFormAngular/procedureCodeFindForm/procedureCodeFindForm.module";
 import { SupplierFindFormModule } from "../../../common/findFormAngular/supplierFindForm/supplierFindForm.module";
 import { AssetFamilyFindFormModule } from "../../../common/findFormAngular/assetFamilyFindForm/assetFamilyFindForm.module";
+import { TipZoomMemoFormModule } from "../../../common/tipZoomMemoForm/tipZoomMemoForm.module";
 
 @NgModule({
     imports: [
@@ -39,6 +40,7 @@ import { AssetFamilyFindFormModule } from "../../../common/findFormAngular/asset
         }),
         DxCheckBoxModule,
         AssetNumberFindFormModule,
+        TipZoomMemoFormModule,
     ],
     declarations: [GtMasterCalibrationComponent],
 })

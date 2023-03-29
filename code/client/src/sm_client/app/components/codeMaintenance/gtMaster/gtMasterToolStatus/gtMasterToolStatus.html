@@ -81,7 +81,7 @@
             </div>
             <div class="modal-footer">
                 <button type="button" class="btn btn-primary" data-dismiss="modal" attr.title="{{vari[0].OK }}"
-                    ng-click="warningClickOk()">
+                    (click)="warningClickOk()">
                     <div class="fixed-length" style="width: 30px;">{{ vari[0].OK }}</div>
                 </button>
             </div>
@@ -98,10 +98,10 @@
                 {{warningMessage}}
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-default" attr.title="{{vari[0].YES}}" ng-click="clickWarningYes()">
+                <button type="button" class="btn btn-default" attr.title="{{vari[0].YES}}" (click)="clickWarningYes()">
                     <div class="fixed-length" style="width: 55px;">{{ vari[0].YES}}</div>
                 </button>
-                <button type="button" class="btn btn-primary" attr.title="{{vari[0].NO}}" ng-click="clickWarningNo()">
+                <button type="button" class="btn btn-primary" attr.title="{{vari[0].NO}}" (click)="clickWarningNo()">
                     <div class="fixed-length" style="width: 30px;">{{vari[0].NO}}</div>
                 </button>
             </div>

@@ -33,7 +33,6 @@ type ProcessReportOption = {
 export class GtMasterComponent extends GtMasterCommonController implements OnInit, OnDestroy, AfterViewInit {
     Scope: any;
     segmentScope: any;
-    creationDisabled: boolean;
     scope: any;
     processReport: ProcessReportOption = {};
     findFormLoaded: any;
@@ -65,7 +64,6 @@ export class GtMasterComponent extends GtMasterCommonController implements OnIni
         this.vari = this.tipSharedService.dataService.returnLanguage();
         this.focusId = "";
         this.domain.allAttachmentBarSettings = [];
-        this.creationDisabled = !this.doesUserHaveEditAccessOnTab("GTtsFormView232"); // if identification is read-only then user should not have ability to create
         if (!this.vari) {
             this.initLanguage();
         }
@@ -80,10 +78,6 @@ export class GtMasterComponent extends GtMasterCommonController implements OnIni
         // } else {
         //     this.domain.viewOnly = true;
         // }
-
-        this.domain.userHasEditAccess = this.getUserHasEditAccess( this );
-        this.domain.userHasViewAccess = this.getUserHasViewAccess(this);
-        this.domain.userHasViewAccessGtType = this.gtTypeDomain && this.gtTypeDomain.accessType && this.gtTypeDomain.accessType == "V";
 
         this.getAssetStatusList();
         // this.watchGtData();
@@ -115,10 +109,6 @@ export class GtMasterComponent extends GtMasterCommonController implements OnIni
     //         }
     //     });
     // }
-
-    getUserHasViewAccess(thisScope) {
-        return (!thisScope.objectIsEmpty(thisScope.userData.menuAccessMap.GTfrmGtMaintBase231) && thisScope.userData.menuAccessMap.GTfrmGtMaintBase231.accessType == 'V');
-    }
 
     triggerSave() {
         // saveAttachmentBars(this.domain.allAttachmentBarSettings).then(() => {

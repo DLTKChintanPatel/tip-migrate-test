@@ -24,6 +24,7 @@ import { ProcedureCodeFindFormComponent, ProcedureCodeFindFormEvent } from '../.
 import { SupplierFindFormComponent, SupplierFindFormEvent } from '../../../common/findFormAngular/supplierFindForm/supplierFindForm.component';
 import { AssetFamilyFindFormComponent, AssetFamilyFindFormEvent } from '../../../common/findFormAngular/assetFamilyFindForm/assetFamilyFindForm.component';
 import { GtTypeDomain } from '../../gtType/gtType.domain';
+import { TipZoomMemoFormComponent } from '../../../common/tipZoomMemoForm/tipZoomMemoForm.component';
 
 @Component({
     selector: 'gt-master-calibration',
@@ -45,6 +46,7 @@ export class GtMasterCalibrationComponent extends GtMasterCommonController imple
     dataLoading: any;
     
     @ViewChildren(TipQaUiComponent) elementComponentList: QueryList<TipQaUiComponent>;
+    @ViewChild(TipZoomMemoFormComponent) zoomMemoForm: TipZoomMemoFormComponent;
     
     procedureCodeFindForm = new LazyLoadedChildHelper<ProcedureCodeFindFormComponent>();
     @ViewChild(ProcedureCodeFindFormComponent) set procedureCodeFindFormInit(e: ProcedureCodeFindFormComponent) {
@@ -89,6 +91,10 @@ export class GtMasterCalibrationComponent extends GtMasterCommonController imple
         }
 
         this.subscribeToEventQueueService(this.domain, 'RECORD_CHANGED', () => {
+            this.tipSharedService.uiRouter.stateService.go(this.tipSharedService.stateInfoService.getCurrentState(), {}, {"reload": this.tipSharedService.stateInfoService.getCurrentState()});
+        });
+
+        this.subscribeToEventQueueService(this.gtTypeDomain, 'RECORD_CHANGED', () => {
             this.tipSharedService.uiRouter.stateService.go(this.tipSharedService.stateInfoService.getCurrentState(), {}, {"reload": this.tipSharedService.stateInfoService.getCurrentState()});
         });
 
@@ -180,7 +186,7 @@ export class GtMasterCalibrationComponent extends GtMasterCommonController imple
     }
 
     setLanguageFromUiConfiguration() {
-        const lang = lodash.get(this, "gttypedomain.localizationService.modifiedLang", null);
+        const lang = lodash.get(this, "gtTypeDomain.localizationService.modifiedLang", null);
         if (lang) {
             this.vari = [ lang ];
         }
@@ -543,7 +549,7 @@ export class GtMasterCalibrationComponent extends GtMasterCommonController imple
     /**Assign typeCodeChange event so the when user click on validation icons, we can update the gtType in domain. Somehow two way binding doesn't work*/
     assignTypeCodeChangeEvent() {
         let combinedArrayOfAllSection = [ this.criticalView, this.GTDrawerView ];
-        uiLayoutUtils.assignTypeCodeChangeEvent(combinedArrayOfAllSection, this.updateGtType);
+        uiLayoutUtils.assignTypeCodeChangeEvent(combinedArrayOfAllSection, this.updateGtType.bind(this));
     }
 
     assignViewDataSources(criticalView: TipQaUiElement[], GTDrawerView: TipQaUiElement[]) {
