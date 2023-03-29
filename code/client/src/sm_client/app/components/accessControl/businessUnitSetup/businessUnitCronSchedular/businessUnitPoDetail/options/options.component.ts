@@ -59,7 +59,7 @@ export class OptionsComponent extends BusinessUnitPoDetailCommonController imple
     }
 
     setRecord() {
-        let optionsData = lodash.cloneDeep(lodash.get(this.domain.agentData, 'agentOptions.poDetailOptionsData', {}));
+        let optionsData: any = lodash.cloneDeep(lodash.get(this.domain.agentData, 'agentOptions.poDetailOptionsData', {}));
         // if(this.prevValue != optionsData.ReprocessRouteCode) {
         //     this.checkBoxValueChangeAfterNavigation = true;
         //  } else {

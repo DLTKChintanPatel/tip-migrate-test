@@ -5,6 +5,6 @@ import { AngularDataService } from "src/sm_client/app/common/dataservice/angular
     providedIn: 'root',
 })
 export class SnParamsValidationService {
-    constructor (private angularDataService: AngularDataService) {
+    constructor () {
     }
 }
