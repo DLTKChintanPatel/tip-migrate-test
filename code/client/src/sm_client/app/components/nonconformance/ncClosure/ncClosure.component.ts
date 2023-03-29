@@ -1869,8 +1869,8 @@ export class NcClosureComponent extends NonconformanceCommonController implement
     }
 
     getNcLineDofCurrentCls(): NcLineItem {
-        let ncLineDList = lodash.get(this, 'domain.ncData.nclinesD', []);
-        let currentClsNcLineD = ncLineDList.find(item => item.ncLetter == this.ncLineItem.ncLetter && item.lineNumber == this.ncLineItem.lineNumber);
+        let ncLineDList: any = lodash.get(this, 'domain.ncData.nclinesD', []);
+        let currentClsNcLineD: any = ncLineDList.find(item => item.ncLetter == this.ncLineItem.ncLetter && item.lineNumber == this.ncLineItem.lineNumber);
         return !isNullOrUndefined(currentClsNcLineD) ? currentClsNcLineD : {};
     }
 

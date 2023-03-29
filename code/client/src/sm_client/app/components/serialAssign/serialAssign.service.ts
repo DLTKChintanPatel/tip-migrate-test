@@ -119,9 +119,9 @@ export class SerialAssignService {
                     let cellvalue = ( data.configCreated == 'T' || data.configCreated == true ) ? true : false;
                     return cellvalue;
                 },
-                "setCellValue": function ( rowData, value ) {
+                "setCellValue": function ( rowData, value, currentRowData ) {
                     var newValue = ( value == true ? 'T' : 'F' ) ;
-                    this.defaultSetCellValue( rowData, newValue );
+                    this.defaultSetCellValue( rowData, newValue, currentRowData );
                 }
             },
             {
@@ -148,9 +148,9 @@ export class SerialAssignService {
                     let cellvalue = ( data.labelPrinted == 'T' || data.labelPrinted == true ) ? true : false;
                     return cellvalue;
                 },
-                "setCellValue": function ( rowData, value ) {
+                "setCellValue": function ( rowData, value, currentRowData ) {
                     var newValue = ( value == true ? 'T' : 'F' ) ;
-                    this.defaultSetCellValue( rowData, newValue );
+                    this.defaultSetCellValue( rowData, newValue, currentRowData );
                 }
             },
             {

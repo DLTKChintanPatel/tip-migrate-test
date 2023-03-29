@@ -54,6 +54,7 @@ import { TipAuditTrailComponent } from '../../tipProcessComponents/tip-audit-tra
 import { TipDownloadFileComponent } from '../../tipBasicComponents/tip-download-file/tip-download-file.component';
 import { LinkedNcDTO } from 'src/sm_client/app/common/dataservice/dto/linkedNcDTO.model';
 import { TipUidFormComponent } from '../../common/uidFormAngular/tipUidForm.component';
+import { SpcPastResultsDetailsStandaloneComponent, StandaloneSpcPastResultDetailParams } from '../../statisticalProcessControl/spcProcess/spcPastResultsAngular/spcPastResultsDetails/spcPastResultsDetailsStandalone.component';
 
 
 export interface ExtendedInspectionCriteriaDTO extends InspectionCriteriaDTO {
@@ -193,7 +194,6 @@ export class IpInspectResultComponent extends IpInspectCommonController implemen
     @ViewChild(TipZoomMemoFormComponent) set zoomMemoFormComponentInit(e: TipZoomMemoFormComponent) {
         this.zoomMemoFormComponent.componentSetter(e);
     }
-    // @ViewChild(TipZoomMemoFormComponent) zoomMemoFormComponentInit: TipZoomMemoFormComponent;
     @ViewChild("splitCountForm") splitCountForm: ElementRef;
     @ViewChild("validateToolsWarnModal") validateToolsWarnModal: ElementRef;
     @ViewChild("validateToolsPreventModal") validateToolsPreventModal: ElementRef;
@@ -285,8 +285,12 @@ export class IpInspectResultComponent extends IpInspectCommonController implemen
     }
     @ViewChild(TipDownloadFileComponent) tipDownloadFileComponent: TipDownloadFileComponent;
     self: IpInspectResultComponent;
-
+    
     @ViewChild(TipUidFormComponent) tipUidFormComponent: TipUidFormComponent;
+    spcResultDetailsComponent = new LazyLoadedChildHelper<SpcPastResultsDetailsStandaloneComponent>();
+    @ViewChild(SpcPastResultsDetailsStandaloneComponent) set spcResultDetailsComponentInit(element: SpcPastResultsDetailsStandaloneComponent) {
+        this.spcResultDetailsComponent.componentSetter(element);
+    }
 
     constructor(public domain: IpInspectDomain, public ipTypeParamsDomain: IpTypeParamsDomain, public tipSharedService: TipSharedService,
         public ipInspectService: IpInspectService, public ipInspectResultService: ipInspectResultService,
@@ -3897,21 +3901,22 @@ export class IpInspectResultComponent extends IpInspectCommonController implemen
     actuallyViewSpcPastResults() {
         this.findFormLoaded.spcPastResultsDetails = true;
         let spcCritSn =  this.getCritSnForSpc();
-        setTimeout(() => {
-            let params = {
-                "partNumber":    this.inspectionData.ipRec.partNumber,
-                "machine":       'FROMIP',
-                "businessUnit":  this.inspectionData.ipRec.businessUnit,
-                "workCenter":    this.inspectionData.ipRec.workCenter,
-                "operationCode": this.inspectionData.ipRec.operationCode,
-                "critSn":        spcCritSn
-            };
-            openStandaloneSpcPastResultsDetails(params);
-        }, 0);
+
+        let params: StandaloneSpcPastResultDetailParams = {
+            "partNumber":    this.inspectionData.ipRec.partNumber,
+            "machine":       'FROMIP',
+            "businessUnit":  this.inspectionData.ipRec.businessUnit,
+            "workCenter":    this.inspectionData.ipRec.workCenter,
+            "operationCode": this.inspectionData.ipRec.operationCode,
+            "critSn":        spcCritSn
+        };
+        this.spcResultDetailsComponent.loadComponent().then(element => {
+            element.openStandaloneSpcPastResultsDetails(params);
+        })
     }
 
     getCritSnForSpc() {
-        let critSn = [];
+        let critSn: number[] = [];
         let mp = new Map();
         for (let i = 0;i < this.specificCriteriaDTOList.length;i++) {
             let sn = this.specificCriteriaDTOList[i].spcCritSn;
