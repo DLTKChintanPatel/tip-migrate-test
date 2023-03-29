@@ -2567,6 +2567,9 @@ import { ExistingCriteriaResponseDTO } from './dto/existingCriteriaResponseDTO.m
 import { CopyGtCalCritsRequestDTO } from './dto/copyGtCalCritsRequestDTO.model';
 import { UpdateSnSetupRequestDTO } from './dto/updateSnSetupRequestDTO.model';
 import { SnParamsHistListResponseDTO } from './dto/snParamsHistListResponseDTO.model';
+import { ExportTypeListResponseDTO } from './dto/exportTypeListResponseDTO.model';
+import { BaseCursorRequestDTO } from './dto/baseCursorRequestDTO.model';
+import { ExportImportLogsResponseDTO } from './dto/exportImportLogsResponseDTO.model';
 
 
 const HTTP = new WeakMap();
@@ -11132,6 +11135,18 @@ getSecGrpToRskTypeRelList(params: SecGrpRelListRequestDTO) {
 
     getSnParamsHistList() {
         return this.doPut<SnParamsHistListResponseDTO>('sn/snParamsHistList');
+    }
+
+    getExportTypeLists(params: BaseRequestDTO) {
+        return this.doPut<ExportTypeListResponseDTO>("importexportbusettings/typelists", params);
+    }
+
+    getExportImportLogs(params: BaseCursorRequestDTO) {
+        return this.doPut<ExportImportLogsResponseDTO>('importexportbuSettings/getExportImportLogs', params);
+    }
+
+    importBuSettings(file: any, overwriteSettings: boolean, businessUnit: string) {
+        return this.uploadFileMultipart<BaseDTO>('importexportbuSettings/importbusettings', file, { overwriteSettings, businessUnit });
     }
 
 }

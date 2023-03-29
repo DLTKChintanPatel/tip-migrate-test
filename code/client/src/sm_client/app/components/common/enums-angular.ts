@@ -1584,6 +1584,8 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
   SN_PARAMS_TRACEABLE_REPORT_GRID_CONTAINER = "snParametersTraceableReportGridContainer",
   SN_PARAMS_TRACEABLE_REPORT_GRID_GENERIC_NAME = "snParametersTraceableReportGridGenericName",
 
+  EXPORT_IMPORT_LOG_GRID_CONTAINER = "exportImportLogGridContainer",
+
 }
 
 export enum FIND_FORM_USE_CASES {
