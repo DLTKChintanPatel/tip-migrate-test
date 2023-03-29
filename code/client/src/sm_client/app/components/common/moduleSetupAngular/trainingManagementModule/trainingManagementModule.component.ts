@@ -8,13 +8,13 @@ import { isNullOrUndefined } from "src/sm_client/app/utils/objectUtils";
 import { hideModal, showModal } from "src/sm_client/app/utils/htmlComponentUtils";
 import { SaveTrainingManagementModuleDTO } from "src/sm_client/app/common/dataservice/dto/saveTrainingManagementModuleDTO.model";
 import { TmPwadmin } from "src/sm_client/app/common/dataservice/domain/tmPwadmin.model";
+import { firstValueFrom } from "src/sm_client/app/utils/observableUtils";
 
 @Component({
     selector: 'training-management-module',
     templateUrl: './trainingManagementModule.html'
 })
 export class TrainingManagementModuleComponent {
-
     @Input() lang: any;
     userData: any;
     vari: any;
@@ -54,7 +54,7 @@ export class TrainingManagementModuleComponent {
             businessUnit:   this.userData.businessUnit,
             moduleType:     this.selectedModule,
         }
-        this.trainingManagementModuleService.getModuleSetupData(params).subscribe(data => {
+        return firstValueFrom(this.trainingManagementModuleService.getModuleSetupData(params)).then(data => {
             if (data) {
                 this.trainingManagement = data.tmPwAdmin ?? {};
                 if (isNullOrUndefined(this.trainingManagement.personnelAccess)) { 
@@ -83,16 +83,15 @@ export class TrainingManagementModuleComponent {
         this.trainingManagement[dataFieldName] = this.checkboxFields[dataFieldName] ? 'T' : 'F';
     }
 
-
     openTrainingManagementModule(securityGroup: string, selectedModule: string): void {
         this.securityGroup = securityGroup;
         this.selectedModule = selectedModule;
-        showModal(this.trainingManagementModule.nativeElement);
-        this.initializeData();
+        this.initializeData().then(() => {
+            showModal(this.trainingManagementModule.nativeElement);
+        });
     }
 
 }
-
 
 type CheckboxFieldsType = {
     modSpecificMotd?: boolean;

@@ -45,6 +45,9 @@ import { AdvProductQualityModuleComponent } from '../../../common/moduleSetupAng
 import { AuditManagementModuleComponent } from '../../../common/moduleSetupAngular/auditManagementModule/auditManagementModule.component';
 import { ChangeManagementModuleComponent } from '../../../common/moduleSetupAngular/changeManagementModule/changeManagementModule.component';
 import { TrainingManagementModuleComponent } from '../../../common/moduleSetupAngular/trainingManagementModule/trainingManagementModule.component';
+import { TemperatureControlledInventoryModuleComponent } from '../../../common/moduleSetupAngular/temperatureControlledInventoryModule/temperatureControlledInventoryModule.component';
+import { SupplierRatingModuleComponent } from '../../../common/moduleSetupAngular/supplierRatingModule/supplierRatingModule.component';
+import { StatisticalProcessControlModuleComponent } from '../../../common/moduleSetupAngular/statisticalProcessControlModule/statisticalProcessControlModule.component';
 
 export interface ExtendedAcMenuItemDTO extends AcMenuItemDTO {
     level?: number;
@@ -104,6 +107,21 @@ export class MenuItemAccessDetails extends MenuItemAccessCommonController implem
     trainingManagementModule = new LazyLoadedChildHelper<TrainingManagementModuleComponent>();
     @ViewChild(TrainingManagementModuleComponent) set trainingManagementModuleInit(element: TrainingManagementModuleComponent) {
         this.trainingManagementModule.componentSetter(element);
+    }
+
+    temperatureControlledInventoryModule = new LazyLoadedChildHelper<TemperatureControlledInventoryModuleComponent>();
+    @ViewChild(TemperatureControlledInventoryModuleComponent) set temperatureControlledInventoryModuleInit(element: TemperatureControlledInventoryModuleComponent) {
+        this.temperatureControlledInventoryModule.componentSetter(element);
+    }
+
+    supplierRatingModule = new LazyLoadedChildHelper<SupplierRatingModuleComponent>();
+    @ViewChild(SupplierRatingModuleComponent) set supplierRatingModuleInit(element: SupplierRatingModuleComponent) {
+        this.supplierRatingModule.componentSetter(element);
+    }
+
+    statisticalProcessControlModule = new LazyLoadedChildHelper<StatisticalProcessControlModuleComponent>();
+    @ViewChild(StatisticalProcessControlModuleComponent) set statisticalProcessControlModuleInit(element: StatisticalProcessControlModuleComponent) {
+        this.statisticalProcessControlModule.componentSetter(element);
     }
 
 
@@ -628,6 +646,24 @@ export class MenuItemAccessDetails extends MenuItemAccessCommonController implem
         });
     }
 
+    loadTemperatureControlledInventoryModule(){
+        this.temperatureControlledInventoryModule.loadComponent().then(element => {
+            element.openTemperatureControlledInventoryModule(this.domain.currentSelectedSecurityGroupRecord.securityGroup, 'TCM');
+        });
+    }
+
+    loadSupplierRatingModule(){
+        this.supplierRatingModule.loadComponent().then(element => {
+            element.openSupplierRatingModule(this.domain.currentSelectedSecurityGroupRecord.securityGroup, 'SR');
+        });
+    }
+
+    loadStatisticalProcessControlModule(){
+        this.statisticalProcessControlModule.loadComponent().then(element => {
+            element.openStatisticalProcessControlModule(this.domain.currentSelectedSecurityGroupRecord.securityGroup, 'SPC');
+        });
+    }
+
 
 
     // TODO: Integrate when module setups are migrated
@@ -693,10 +729,19 @@ export class MenuItemAccessDetails extends MenuItemAccessCommonController implem
             case "CM":
                 this.loadchangeManagementModule();
                 break;
-	    case "TM":
+            case "SPC":
+                this.loadStatisticalProcessControlModule();
+                break;
+            case "SR":
+                this.loadSupplierRatingModule();
+                break;
+            case "TCM":
+                this.loadTemperatureControlledInventoryModule();
+                break;
+	        case "TM":
                 this.loadTrainingManagementModule();
                 break;
-             default:
+            default:
                  break;
         }
     }
