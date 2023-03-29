@@ -2367,6 +2367,8 @@ import { SecGrpToApprRelListResponseDTO } from './dto/secGrpToApprRelListRespons
 import { SecGrpToApprRelSaveRequestDTO } from './dto/secGrpToApprRelSaveRequestDTO.model';
 import { SecGrpToAmTypeRelResponseDTO } from './dto/secGrpToAmTypeRelResponseDTO.model';
 import { SecGrpToAmTypeRelSaveRequestDTO } from './dto/secGrpToAmTypeRelSaveRequestDTO.model';
+import { SnTransactionsRequestDTO } from './dto/snTransactionsRequestDTO.model';
+import { SnTransactionsResponseDTO } from './dto/snTransactionsResponseDTO.model';
 import { SpcSubgroupListRequestDTO } from './dto/spcSubgroupListRequestDTO.model';
 import { SpcSubgroupListResponseDTO } from './dto/spcSubgroupListResponseDTO.model';
 import { SpcPointListRequestDTO } from './dto/spcPointListRequestDTO.model';
@@ -2820,7 +2822,6 @@ import { TestInspectDefectCodeListRequestDTO } from './dto/testInspectDefectCode
 import { TestInspectDefectCodeResponseDTO } from './dto/testInspectDefectCodeResponseDTO.model';
 import { TestInspectSerialResponseDTO } from './dto/testInspectSerialResponseDTO.model';
 import { TestInspectSerialRequestDTO } from './dto/testInspectSerialRequestDTO.model';
-
 
 const HTTP = new WeakMap();
 const Q = new WeakMap();
@@ -10947,6 +10948,10 @@ getSecGrpToRskTypeRelList(params: SecGrpRelListRequestDTO) {
 
     updateSecGrpToAmTypeRel(params: SecGrpToAmTypeRelSaveRequestDTO) {
         return this.doPut<SecGrpToAmTypeRelResponseDTO>("securityGroup/amTypeRel/update", params);
+    }
+
+    getTransactionsHistory(params: SnTransactionsRequestDTO) {
+        return this.doPut<SnTransactionsResponseDTO>('sf/getTransactionsHistory', params);
     }
 
     listSpcSubgroups(params: SpcSubgroupListRequestDTO) {

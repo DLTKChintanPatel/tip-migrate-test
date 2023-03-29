@@ -2,50 +2,44 @@
     <div style="padding-bottom: 10px" class="row">
         <div class="col-md-12">
             <div class="pull-right">
-                <button class="btn" ng-attr-title="{{vm.vari[0].BEGINNING}}" ng-disabled="!vm.allowFirst()" ng-click="vm.firstRecord()">
+                <button class="btn" attr.title="{{vari[0].BEGINNING}}" [disabled]="!allowFirst()" (click)="firstRecord()">
                     <i class="glyphicon glyphicon-step-backward noMargin"></i>
                 </button>
-                <button class="btn" ng-attr-title="{{vm.vari[0].BACK}}" ng-disabled="!vm.allowPrev()" ng-click="vm.prevRecord()">
+                <button class="btn" attr.title="{{vari[0].BACK}}" [disabled]="!allowPrev()" (click)="prevRecord()">
                     <i class="glyphicon glyphicon-backward noMargin"></i>
                 </button>
-                <button class="btn" ng-attr-title="{{vm.vari[0].FORWARD}}" ng-disabled="!vm.allowNext()" ng-click="vm.nextRecord()">
+                <button class="btn" attr.title="{{vari[0].FORWARD}}" [disabled]="!allowNext()" (click)="nextRecord()">
                     <i class="glyphicon glyphicon-forward noMargin"></i>
                 </button>
-                <button class="btn" ng-attr-title="{{vm.vari[0].END}}" ng-disabled="!vm.allowLast()" ng-click="vm.lastRecord()">
+                <button class="btn" attr.title="{{vari[0].END}}" [disabled]="!allowLast()" (click)="lastRecord()">
                     <i class="glyphicon glyphicon-step-forward noMargin"></i>
                 </button>
             </div>
         </div>
     </div>
-    <div ng-hide="vm.domain.workInstructions.queryType != 'routing'" class="row">
-        <div class='col-xs-12'>
-            <tipgrid 
-                gridcontainer="vm.routeListGridContainer" 
-                gridconfig="vm.routeListGridConfig" 
-                results="vm.routeListGridData"
-                stategenericname="vm.routeListGridGenericName"
-                selectedgridlayoutconfig="vm.selectedGridLayoutConfig[vm.routeListGridContainer]"
-                securitygroups="vm.securityGroups"
-                savestate="vm.saveGridConfigOkClick"
-                deletestate="vm.onGridConfigDeleteClick"
-                lang="vm.vari[0]"
-                pagescope= "vm">
-            </tipgrid>     
+    <div [hidden]="domain.workInstructions.queryType != 'routing'" class="row">
+        <div class='col-xs-12'>   
+            <tip-grid-angular
+                #woListGrid
+                [gridContainer]="routeListGridContainer"
+                [gridConfig]="routeListGridConfig"
+                [results]="routeListGridData"
+                [stateGenericName]="routeListGridGenericName"
+                [gridHelper]="routeListGridHelper"
+                [lang]="vari[0]">
+            </tip-grid-angular> 
         </div>
     </div>
-    <div ng-hide="vm.domain.workInstructions.queryType != 'workOrder'" class="row">
-        <tipgrid 
-            gridcontainer="vm.woListGridContainer" 
-            gridconfig="vm.woListGridConfig" 
-            results="vm.woListGridData" 
-            stategenericname="vm.woListGridGenericName"
-            selectedgridlayoutconfig="vm.selectedGridLayoutConfig[vm.woListGridContainer]"
-            securitygroups="vm.securityGroups"
-            savestate="vm.saveGridConfigOkClick"
-            deletestate="vm.onGridConfigDeleteClick"
-            lang="vm.vari[0]" 
-            pagescope="vm">
-        </tipgrid>
+    <div [hidden]="domain.workInstructions.queryType != 'workOrder'" class="row">
+        <tip-grid-angular
+            #woListGrid
+            [gridContainer]="woListGridContainer"
+            [gridConfig]="woListGridConfig"
+            [results]="woListGridData"
+            [stateGenericName]="woListGridGenericName"
+            [gridHelper]="woListGridHelper"
+            [lang]="vari[0]">
+        </tip-grid-angular> 
     </div>
 </div>
 
@@ -54,10 +48,10 @@
     <div class="modal-dialog modal-lg" role="document" style="margin-top: 160px;">
         <div class="modal-content">
             <div class="modal-body" style="white-space:pre-line;">
-                {{vm.warningMessage}}
+                {{warningMessage}}
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-primary" data-dismiss="modal" ng-attr-title="{{vm.vari[0].OK }}" ng-click="vm.clickOk()"><div class="fixed-length" style="width: 30px;">{{vm.vari[0].OK }}</div></button>
+                <button type="button" class="btn btn-primary" data-dismiss="modal" attr.title="{{vari[0].OK }}"><div class="fixed-length" style="width: 30px;">{{vari[0].OK }}</div></button>
             </div>
         </div>
     </div>

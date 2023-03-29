@@ -48,7 +48,7 @@ import './masterData/masterData';
 // import serialAssign from './serialAssign/serialAssign';
 import './codeMaintenance/dataSegment/dataSegment';
 // import './codeMaintenance/approvalGroup/approvalGroup';
-import './workInstruction/workInstruction';
+//import './workInstruction/workInstruction';
 import './accessControl/accessControl';
 // import './accessControl/acAdministration/acGeneral/massDocReassignment/massDocReassignment';
 //import './receivingInspection/receivingInspection';
