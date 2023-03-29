@@ -4,7 +4,9 @@ import { CellClickEvent, Column as DxGridColumn, ContentReadyEvent,
     ContextMenuPreparingEvent, EditingStartEvent, EditorPreparingEvent,
     ExportingEvent, InitNewRowEvent, KeyDownEvent, RowClickEvent,
     RowInsertedEvent, RowInsertingEvent, RowRemovedEvent, RowUpdatedEvent,
-    SelectionChangedEvent, RowPreparedEvent, CellPreparedEvent, RowUpdatingEvent, RowValidatingEvent, ExportedEvent, DisposingEvent, EditCanceledEvent, EditorPreparedEvent, RowRemovingEvent } from "devextreme/ui/data_grid";
+    SelectionChangedEvent, RowPreparedEvent, CellPreparedEvent, RowUpdatingEvent,
+    RowValidatingEvent, DisposingEvent, RowRemovingEvent,
+    EditCanceledEvent, OptionChangedEvent, RowRemovingEvent, EditorPreparedEvent } from "devextreme/ui/data_grid";
 import { CommonStateStoringConfig, CommonToolbarConfig } from "../abstracts/tip-dx-list-helper";
 import DevExpress from "devextreme";
 
@@ -23,6 +25,8 @@ export type EditingConfig = {
     allowUpdating?: DxoEditingComponent["allowUpdating"]
     allowAdding?: DxoEditingComponent["allowAdding"]
     allowDeleting?: DxoEditingComponent["allowDeleting"]
+    selectTextOnEditStart?: DxoEditingComponent["selectTextOnEditStart"]
+    startEditAction?: DxoEditingComponent["startEditAction"]
 }
 
 export type ExportConfig = {
@@ -106,13 +110,14 @@ export type TipGridConfig<TRowData> = {
     onEditorPreparing?: ($event: EditorPreparingEvent) => any;
 	onEditingStart?: ($event: EditingStartEvent) => any;
     onExporting?: ($event: ExportingEvent) => any; 
-    onExported?: ($event: ExportedEvent) => any; 
+    onExported?: ($event: ExportingEvent) => any; 
 	onInitNewRow?: ($event: InitNewRowEvent) => any;
 	onKeyDown?: ($event: KeyDownEvent) => any;
     onRowClick?: ($event: RowClickEvent) => any;
 	onRowInserted?: ($event: RowInsertedEvent) => any;
 	onRowInserting?: ($event: RowInsertingEvent) => any;
 	onRowRemoved?: ($event: RowRemovedEvent) => any;
+    onRowRemoving?: ($event: RowRemovingEvent) => any;
 	onRowUpdated?: ($event: RowUpdatedEvent) => any;
 	onRowUpdating?: ($event: RowUpdatingEvent) => any;
     onSelectionChanged?: ($event: SelectionChangedEvent) => any;
@@ -123,6 +128,7 @@ export type TipGridConfig<TRowData> = {
     onEditCanceled?:($event: EditCanceledEvent) => any;
     onEditorPrepared?: ($event: EditorPreparedEvent) => any;
     onRowRemoving?: ($event: RowRemovingEvent) => any;
+ onOptionChanged?:($event: OptionChangedEvent) => any;
     // Other types
     columnChooser?: ColumnChooser,
     export?: ExportConfig,

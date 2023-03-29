@@ -177,7 +177,9 @@ export class InventoryMasterComponent extends InventoryMasterCommonController im
                 "poLineNumber": this.selectedInventoryData[inventoryItem].poLine,
                 "poNumber": this.selectedInventoryData[inventoryItem].poNumber,
                 "receiverNumber": this.selectedInventoryData[inventoryItem].receiverNumber ? this.selectedInventoryData[inventoryItem].receiverNumber : '',
-                "dateOfReceiptCompletion": this.selectedInventoryData[inventoryItem].dateOfReceiptCompletion ? moment(this.selectedInventoryData[inventoryItem].dateOfReceiptCompletion).format("MM/DD/YYYY").toString() : ''
+                "requalificationLimit": this.selectedInventoryData[inventoryItem].requalificationLimit? this.selectedInventoryData[inventoryItem].requalificationLimit : null,
+                "requalificationPerformed": this.selectedInventoryData[inventoryItem].reqLimitByPerformed? this.selectedInventoryData[inventoryItem].reqLimitByPerformed : 0,
+               // "dateOfReceiptCompletion": this.selectedInventoryData[inventoryItem].dateOfReceiptCompletion ? moment(this.selectedInventoryData[inventoryItem].dateOfReceiptCompletion).format("MM/DD/YYYY").toString() : ''
             };
             inventoryList.push(params);
         }

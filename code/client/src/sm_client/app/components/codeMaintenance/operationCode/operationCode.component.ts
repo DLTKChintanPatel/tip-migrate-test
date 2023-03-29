@@ -173,8 +173,8 @@ export class OperationCodeComponent extends  BaseComponentController implements 
         };
         return this.operationCodeservice.getSFEPwAdmin(params)
             .subscribe(data => {
-                if (this.isNullOrEmpty(data.message)) {
-                    this.domain.sfeSetup.sfePwAdmin = data.sfePwAdmin;
+                if (isNullOrEmpty(data.message)) {
+                    this.domain.sfeSetup = data.sfePwAdmin;
                     this.domain.alwEditRouteInspStepOnly = lodash.get(this.domain, "sfeSetup.alwEditRouteInspStepOnly", "F") == "T";
                 }
             });

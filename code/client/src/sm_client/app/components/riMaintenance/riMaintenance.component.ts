@@ -1,7 +1,6 @@
 // LINT_TAG B59D9DF2C958A68AAFA16B94032678EDA318FA645115A2426681938C9997B8E0
 'use strict';
 import $log from 'hlog';
-// import { openSourceCreateModal } from '../sourceInspection/sourceCreate/sourceCreate.controller';
 import { RiMaintenanceCommonController } from './riMaintenanceCommon.controller';
 import { ReceivingMaintenanceService } from './riMaintenance.service';
 import { RiMaintenanceDomain } from './riMaintenance.domain';
@@ -20,7 +19,6 @@ import { TipAttachmentBarComponent } from '../tipBasicComponents/tip-attachment-
 import { DxHtmlEditorComponent } from 'devextreme-angular';
 import { CleanUpEvents, StateTransitionInfo } from '../baseComponent.controller';
 import { firstValueFrom } from '../../utils/observableUtils';
-import { SourceCreateComponent } from '../sourceInspection/sourceCreate/sourceCreate.component';
 @Component({
 	selector: 'ri-maintenance',
 	templateUrl: './riMaintenance.html'
@@ -366,6 +364,12 @@ export class RiMaintenanceComponent extends RiMaintenanceCommonController implem
         this.domain.queryCheckBoxData.waitingSourceInspection = false;
         this.domain.queryCheckBoxData.startedSourceInspection = false;
         this.domain.queryCheckBoxData.completedSourceInspection = false;
+    }
+
+    openSourceCreateForm() {
+        this.sourceCreateForm.loadComponent().then((element) => {
+            element.openSourceCreateModal();
+        });
     }
 
    

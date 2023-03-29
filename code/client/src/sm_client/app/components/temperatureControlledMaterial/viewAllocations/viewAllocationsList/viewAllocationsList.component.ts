@@ -403,7 +403,7 @@ export class ViewAllocationsList extends ViewAllocationsCommonController impleme
         this.newRemainingCoolerMinutes = null;
     }
 
-    allowMassUpdate (): boolean {
+    allowMassUpdate () {
         return (!this.domain.isViewOnly()  &&  lodash.get(this.domain, 'currentSelectedRecordList.length', 0)  
             && lodash.get(this.domain, 'pwAdmin.allowAllocatedMaterialMassUpdate', 'F'));
     }

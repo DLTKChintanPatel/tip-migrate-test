@@ -926,7 +926,7 @@ export class ShopFloorExecutionService {
                 "alignment":    'center',
                 "dataField":    'operationStatus',
                 "caption":      lang["OPERATION_STATUS"],
-                "setCellValue": function ( rowData, value ) {
+                "setCellValue": function ( rowData, value, currentRowData ) {
                     let newValue;
                     if (rowData.operationStatus  && rowData.operationStatus == "W") {
                         if (rowData.launchExternalType == "P") {
@@ -941,7 +941,7 @@ export class ShopFloorExecutionService {
                     } else if (rowData.operationStatus  && rowData.operationStatus == "A") {
                         newValue = lang["ALTERNATE"];
                     }
-                    this.defaultSetCellValue( rowData, newValue );
+                    this.defaultSetCellValue( rowData, newValue, currentRowData );
                 }
             },
             {
@@ -1273,10 +1273,10 @@ export class ShopFloorExecutionService {
                     let cellvalue = ( data.softwareRequired == 'T' || data.softwareRequired == true ) ? true : false;
                     return cellvalue;
                 },
-                "setCellValue": function ( rowData, value ) {
+                "setCellValue": function ( rowData, value, currentRowData ) {
                     let old = rowData.softwareRequired;
                     var newValue = ( value == true ? 'T' : 'F' ) ;
-                    this.defaultSetCellValue( rowData, newValue );
+                    this.defaultSetCellValue( rowData, newValue, currentRowData );
                     if (newValue !== old) {
                         self.traceabilityEdited = true;
                         if (newValue === 'F') {
@@ -1329,11 +1329,11 @@ export class ShopFloorExecutionService {
                 "allowEditing": userCanEdit,
                 "dataField":    'shelfLifeWipExpiration',
                 "caption":      lang["SHELF_LIFE_WIP_EXPIRATION"],
-                "setCellValue": function ( rowData, value ) {
+                "setCellValue": function ( rowData, value, currentRowData ) {
                     let formattedDateTime = '';
                     let dateObj = new Date(value);
                     formattedDateTime = moment(dateObj).format("MM/DD/YYYY, hh:mm A");
-                    this.defaultSetCellValue( rowData, formattedDateTime );
+                    this.defaultSetCellValue( rowData, formattedDateTime, currentRowData );
                 }
             },
             {
@@ -1522,9 +1522,9 @@ export class ShopFloorExecutionService {
                     let cellvalue = (data.allowRevDifference == 'T' || data.allowRevDifference == true) ? true : false;
                     return cellvalue;
                 },
-                "setCellValue": function (rowData, value) {
+               "setCellValue": function (rowData, value, currentRowData) {
                     var newValue = (value == true ? 'T' : 'F');
-                    this.defaultSetCellValue(rowData, newValue);
+                    this.defaultSetCellValue(rowData, newValue, currentRowData);
                 }
             },
             {
@@ -1560,9 +1560,9 @@ export class ShopFloorExecutionService {
                 "allowEditing": true,
                 "visible":      true,
                 "caption":      lang["VARIABLE"],
-                "setCellValue": function (rowData, value) {
+               "setCellValue": function (rowData, value, currentRowData) {
                     var newValue = (value ? value : '');
-                    this.defaultSetCellValue(rowData, newValue);
+                    this.defaultSetCellValue(rowData, newValue, currentRowData);
                 }
             },
             {
@@ -1678,9 +1678,9 @@ export class ShopFloorExecutionService {
                     let cellvalue = data.finalChekbox == 'T' ? true : false;
                     return cellvalue;
                 },
-                "setCellValue": function (rowData, value) {
+               "setCellValue": function (rowData, value, currentRowData) {
                     var newValue = (value == true ? 'T' : 'F');
-                    this.defaultSetCellValue(rowData, newValue);
+                    this.defaultSetCellValue(rowData, newValue, currentRowData);
                 },
             },
             {
@@ -1694,9 +1694,9 @@ export class ShopFloorExecutionService {
                 "alignment":    "center",
                 "dataField":    'measure',
                 "caption":      lang["VARIABLE_ACTUAL"],
-                "setCellValue": function (rowData, value) {
+               "setCellValue": function (rowData, value, currentRowData) {
                     let newValue = Number(value).toFixed(4);
-                    this.defaultSetCellValue(rowData, newValue);
+                    this.defaultSetCellValue(rowData, newValue, currentRowData);
                 },
             },
             {
@@ -1767,9 +1767,9 @@ export class ShopFloorExecutionService {
                 "dataField":    'duration',
                 "dataType":     'number',
                 "caption":      lang["DURATION_IN_MINUTES"],
-                "setCellValue": function (rowData, value) {
+               "setCellValue": function (rowData, value, currentRowData) {
                     let newValue = value || "";
-                    this.defaultSetCellValue(rowData, newValue);
+                    this.defaultSetCellValue(rowData, newValue, currentRowData);
                 }
             },
             {
@@ -1862,9 +1862,9 @@ export class ShopFloorExecutionService {
                 "dataField":    'elapsedTime',
                 "dataType":     'number',
                 "caption":      lang["ELAPSED_TIME"],
-                "setCellValue": function (rowData, value) {
+               "setCellValue": function (rowData, value, currentRowData) {
                     let newValue = value || "";
-                    this.defaultSetCellValue(rowData, newValue);
+                    this.defaultSetCellValue(rowData, newValue, currentRowData);
                 }
             },
             {
@@ -2289,9 +2289,9 @@ export class ShopFloorExecutionService {
                 "alignment":    'center',
                 "dataField":    'serialNum',
                 "caption":      lang['ASSIGNED_SERIAL_NUMBERS'],
-                "setCellValue": function (rowData, value) {
+               "setCellValue": function (rowData, value, currentRowData) {
                     let newValue = value || "";
-                    this.defaultSetCellValue(rowData, newValue);
+                    this.defaultSetCellValue(rowData, newValue, currentRowData);
                 },
             },
             {
@@ -2460,7 +2460,7 @@ export class ShopFloorExecutionService {
                 "alignment":    'center',
                 "dataField":    'operationStatus',
                 "caption":      lang['OPERATION_STATUS'],
-                "setCellValue": function ( rowData, value ) {
+                "setCellValue": function ( rowData, value, currentRowData ) {
                     let newValue;
                     if (rowData.operationStatus  && rowData.operationStatus == "W") {
                         if (rowData.launchExternalType == "P") {
@@ -2475,7 +2475,7 @@ export class ShopFloorExecutionService {
                     } else if (rowData.operationStatus  && rowData.operationStatus == "A") {
                         newValue = lang["ALTERNATE"];
                     }
-                    this.defaultSetCellValue( rowData, newValue );
+                    this.defaultSetCellValue( rowData, newValue, currentRowData );
                 }
             },
             {
@@ -2727,7 +2727,7 @@ export class ShopFloorExecutionService {
                 "alignment":    'center',
                 "dataField":    'operationStatus',
                 "caption":      lang["OPERATION_STATUS"],
-                "setCellValue": function ( rowData, value ) {
+                "setCellValue": function ( rowData, value, currentRowData ) {
                     let newValue;
                     if (rowData.operationStatus  && rowData.operationStatus == "W") {
                         if (rowData.launchExternalType == "P") {
@@ -2742,7 +2742,7 @@ export class ShopFloorExecutionService {
                     } else if (rowData.operationStatus  && rowData.operationStatus == "A") {
                         newValue = lang["ALTERNATE"];
                     }
-                    this.defaultSetCellValue( rowData, newValue );
+                    this.defaultSetCellValue( rowData, newValue, currentRowData );
                 }
             },
             {
@@ -2775,7 +2775,7 @@ export class ShopFloorExecutionService {
                 "alignment":    'center',
                 "dataField":    'operationStatus',
                 "caption":      lang["OPERATION_STATUS"],
-                "setCellValue": function ( rowData, value ) {
+                "setCellValue": function ( rowData, value, currentRowData ) {
                     let newValue;
                     if (rowData.operationStatus  && rowData.operationStatus == "W") {
                         if (rowData.launchExternalType == "P") {
@@ -2790,7 +2790,7 @@ export class ShopFloorExecutionService {
                     } else if (rowData.operationStatus  && rowData.operationStatus == "A") {
                         newValue = lang["ALTERNATE"];
                     }
-                    this.defaultSetCellValue( rowData, newValue );
+                    this.defaultSetCellValue( rowData, newValue, currentRowData );
                 }
             },
             {

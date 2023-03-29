@@ -35,14 +35,8 @@ export class ProjectToNcrApprovalRelationDomain extends EventQueueService<Projec
 
     constructor () {
         super();
-        // Country code is bu Independent, if your module is not bu independent set false here;
         this.buIndependent = false;
-        
-        // Set your menu access param key here
         this.menuAccessKey = 'NCfrmNcProLog199';
-
-        // Returns tab list of 3 tabs - Query, List, Form View - Check method info
-        // In case your tabs are different add to the default list or prepare your own list.
         this.tabInfoList = GenericCodeMaintenanceUtils.getDefaultTabInfoList("app.projecttoncrapprovalrelation", "NCR_APPROVAL_REL", "result");
         this.clear();
     }
