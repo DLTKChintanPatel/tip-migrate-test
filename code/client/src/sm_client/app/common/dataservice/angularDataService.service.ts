@@ -2559,6 +2559,8 @@ import { AddMaterialAllocationToGridRequestDTO } from './dto/addMaterialAllocati
 import { AddMaterialAllocationToGridResponseDTO } from './dto/addMaterialAllocationToGridResponseDTO.model';
 import { DeleteMaterialAllocationRequestDTO } from './dto/deleteMaterialAllocationRequestDTO.model';
 import { SaveMaterialAllocationRequestDTO } from './dto/saveMaterialAllocationRequestDTO.model';
+import { GtIntervalResultRequestDTO } from './dto/gtIntervalResultRequestDTO.model';
+import { GtIntervalResultResponseListDTO } from './dto/gtIntervalResultResponseListDTO.model';
 
 
 const HTTP = new WeakMap();
@@ -11112,6 +11114,10 @@ getSecGrpToRskTypeRelList(params: SecGrpRelListRequestDTO) {
 
     validateMatAllocForSingleUseItemNumber(params: ValidateInventoryForSingleUseItemNumberRequestDTO) {
         return this.doPut<ValidateInventoryForSingleUseItemNumberResponseDTO>('tcm/validateMatAllocForSingleUseItemNumber', params);
+    }
+
+    getMaintenanceDetailsHistoryList(params: GtIntervalResultRequestDTO) {
+        return this.doPut<GtIntervalResultResponseListDTO>('gt/getMaintenanceDetails', params).pipe(map(response => response.body));;
     }
 
 }
