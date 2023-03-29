@@ -20,6 +20,7 @@ import { TipPivotGridConfig } from "../../tipBasicComponents/tip-pivot-grid/tip-
 import { QueryBuilderConfig, QueryParamsType } from "../../tipBasicComponents/query-builder/query-builder.types";
 import { RiRecordListDTO } from "src/sm_client/app/common/dataservice/dto/riRecordListDTO.model";
 import { SiIdentificationResponseDTO } from "src/sm_client/app/common/dataservice/dto/siIdentificationResponseDTO.model";
+import { RiPwadmin } from "src/sm_client/app/common/dataservice/domain/riPwadmin.model";
 
 
 
@@ -50,11 +51,9 @@ export class SourceListComponent extends SourceInspectionCommonController implem
     siUserAuth: any;
     queryArg: QueryBuilderConfig;
     siResultData: SiIdentificationResponseDTO;
-    siRowData: any;
-    findFormLoaded: {};
-    riPwadmin: any;
+    siRowData: RiRecordListDTO;
+    riPwadmin:  RiPwadmin;
     firstLoad: boolean;
-    $state: any;
     sourceListGridHelper: GridHelper;
     pivotGridHelper: TipPivotGridHelper;
     pivotDataSource: PivotGridDataSource;

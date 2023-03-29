@@ -18,7 +18,7 @@
             </div>
         </div> -->
             <tip-ui-sortable
-            connectWith="#ipInspectIdentId .tipitem"
+            connectWith='#SIIdentificationParentId .tipitem'
             className="row tipitem margin-betn-divs"
             [(list)]="criticalView"
             [options]="sortableOptionsCriticalView"
@@ -30,7 +30,7 @@
             </div>
             <div style="clear: both;"></div>
         </tip-ui-sortable>
-        <tip-ui-sortable className="tipitem margin-betn-divs" [(list)]="quantityView" [options]="sortableOptionsQuantityView">
+        <tip-ui-sortable  connectWith='#SIIdentificationParentId .tipitem' className="tipitem margin-betn-divs" [(list)]="quantityView" [options]="sortableOptionsQuantityView">
             <div *ngFor="let element of quantityView">
                 <div [ngClass]="{'form-group col-xs-12 col-sm-6 col-md-4': element.width == null && element.isVisible,'form-group {{element.width}}': element.width != null && element.isVisible}" *ngIf="element.isVisible" >
                     <tip-qa-ui [element]="element" [lang]="vari[0]"></tip-qa-ui>

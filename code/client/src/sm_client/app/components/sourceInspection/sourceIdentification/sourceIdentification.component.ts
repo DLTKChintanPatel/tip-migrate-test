@@ -14,6 +14,9 @@ import { frmtDateToDate } from "src/sm_client/app/utils/dateUtils";
 import { isNullOrEmpty } from "src/sm_client/app/utils/objectUtils";
 import { InfoDrillDownType, InfoDrilldownRequestDTO } from "src/sm_client/app/common/dataservice/dto/infoDrilldownRequestDTO.model";
 import { getSerialsFromFile } from "src/sm_client/app/utils/fileReadUtils";
+import { SiInitiateResponseDTO } from "src/sm_client/app/common/dataservice/dto/siInitiateResponseDTO.model";
+import { RiRecord } from "src/sm_client/app/common/dataservice/domain/riRecord.model";
+import { TipUiSortableOptions } from "../../tipBasicComponents/tip-ui-sortable/tip-ui-sortable.component";
 
 
 
@@ -30,27 +33,23 @@ export class SourceIdentificationComponent extends SourceInspectionCommonControl
     recordIsViewOnly: boolean;
     invalidInput: boolean;
     sourceIdentificationGridContainer: string;
-    parentScope: any;
-    sourceIdentificationgridCanEdit: any;
-    gridCanEdit: any;
-    lookUp: any;
-    siRecord: any;
+    siRecord: RiRecordExt;
     selectedRowData: any;
-    sortableOptionsCriticalView: any;
+    sortableOptionsCriticalView: TipUiSortableOptions;
     criticalView: TipQaUiElement[];
-    sortableOptionsQuantityView: any;
-    quantityView: any;
-    dataResponseDue: any;
+    sortableOptionsQuantityView: TipUiSortableOptions;
+    quantityView: TipQaUiElement[];
+    dataResponseDue: boolean;
     serialsList: string[] = [];
-    siResultData: any;
+    siResultData: SiInitiateResponseDTO;
     serialPattern: string;
     startSerialNum: string;
     endSerialNum: string;
     invalidSerialRange: boolean;
     invalidSerialRangeMessage: string;
-    infoMessage: any;
+    infoMessage: string;
     canInitiateRecord: boolean;
-    errorMessage: any;
+    errorMessage: string;
     stateName: string;
     numberOfSn: any;
 
@@ -94,7 +93,6 @@ export class SourceIdentificationComponent extends SourceInspectionCommonControl
         this.sourceIdentificationGridContainer = 'sourceIdentificationGridContainer';
         this.initUISortingOptions();
         //this.sourceIdentificationGridConfig = this.listGetGridConfig();
-        this.sourceIdentificationgridCanEdit = this.gridCanEdit;
         this.loadSIIdentificationData();
         this.validateSetUp();
        
@@ -103,7 +101,6 @@ export class SourceIdentificationComponent extends SourceInspectionCommonControl
     activate () {
         super.activate();
         this.userData = this.dataService.getUser().getUserData();
-        this.lookUp = {};
         this.siRecord = {};
         this.selectedRowData = {};
     }
@@ -119,9 +116,8 @@ export class SourceIdentificationComponent extends SourceInspectionCommonControl
 
     initUISortingOptions () {
         this.sortableOptionsCriticalView = {
-            "connectWith": '#SIIdentificationParentId .tipitem',
-            'ui-floating': true,
-            "stop":        ( e, ui ) => {
+            // 'ui-floating': true,
+            "stop":        ( e ) => {
                 var logEntry = this.criticalView.map( function ( i ) {
                     return i.id;
                 } ).join( ', ' );
@@ -129,9 +125,8 @@ export class SourceIdentificationComponent extends SourceInspectionCommonControl
         };
 
         this.sortableOptionsQuantityView = {
-            "connectWith": '#SIIdentificationParentId .tipitem',
-            'ui-floating': true,
-            "stop":        ( e, ui ) => {
+            // 'ui-floating': true,
+            "stop":        ( e ) => {
                 var logEntry = this.quantityView.map( function ( i ) {
                     return i.id;
                 } ).join( ', ' );
@@ -207,7 +202,7 @@ export class SourceIdentificationComponent extends SourceInspectionCommonControl
                 "isReadOnly":     true,
                 "isRequired":     false,
                 "drawRedBorder":  false,
-                "dataSource": "selectedRowData",
+                "dataSource":      this.selectedRowData,
                 "bindValue":      "partDesc",
             },
             {
@@ -712,4 +707,14 @@ export class SourceIdentificationComponent extends SourceInspectionCommonControl
     }
 
   
+}
+
+
+type dateType = "srcDateInserted"  | "dueDate" | "dateInsp"  | "dateCompleted";
+
+interface RiRecordExt extends Omit<RiRecord, dateType> {
+    srcDateInserted?: Date | string;
+    dueDate?: Date | string;
+    dateInsp?: Date | string;
+    dateCompleted?: Date | string;
 }

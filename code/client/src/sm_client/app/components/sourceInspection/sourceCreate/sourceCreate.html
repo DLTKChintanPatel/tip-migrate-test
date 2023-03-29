@@ -18,7 +18,7 @@
                                     <div>
                                         <select class="form-control" [(ngModel)]="supplier"  [disabled]="disableSupplierField"
                                             (ngModelChange)="updateSiteCode()">
-                                       <option  *ngFor="let x of userData.suppliers" value="{{x}}">{{suppList}}</option>
+                                       <option  *ngFor="let x of userData.suppliers" value="{{x}}">{{x}}</option>
                                         </select>
                                         <br/>
                                     </div>
@@ -295,7 +295,7 @@
 
 <!-- <tipinfodrilldownform lang='vari[0]' pagescope='vm'></tipinfodrilldownform> -->
 
-<tip-info-drill-down [lang]="vari[0]"></tip-info-drill-down>
+<tip-info-drill-down [lang]="vari[0]" *ngIf="infoDrillDown.componentLoaded"></tip-info-drill-down>
 
  
 <!-- Supplier Find Form -->

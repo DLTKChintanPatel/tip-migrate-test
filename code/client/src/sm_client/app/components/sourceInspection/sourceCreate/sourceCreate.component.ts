@@ -8,10 +8,10 @@ import $log from 'hlog'
 import { hideModal, showModal } from "src/sm_client/app/utils/htmlComponentUtils";
 import { LazyLoadedChildHelper } from "src/sm_client/app/sharedTools/LazyLoadedChildHelper";
 import { ManufacturerFindFormComponent, ManufacturerFindFormEvent } from "../../common/findFormAngular/manufacturerFindForm/manufacturerFindForm.component";
-import { SupplierFindFormComponent } from "../../common/findFormAngular/supplierFindForm/supplierFindForm.component";
+import { SupplierFindFormComponent, SupplierFindFormEvent } from "../../common/findFormAngular/supplierFindForm/supplierFindForm.component";
 import { isNullOrEmpty } from "src/sm_client/app/utils/objectUtils";
-import { PartNumberFindFormComponent } from "../../common/findFormAngular/partNumberFindForm/partNumberFindForm.component";
-import { PoNumberFindFormComponent } from "../../common/findFormAngular/poNumberFindForm/poNumberFindForm.component";
+import { PartNumberFindFormComponent, PartNumberFindFormEvent } from "../../common/findFormAngular/partNumberFindForm/partNumberFindForm.component";
+import { PoNumberFindFormComponent, PoNumberFindFormEvent } from "../../common/findFormAngular/poNumberFindForm/poNumberFindForm.component";
 import { firstValueFrom } from "src/sm_client/app/utils/observableUtils";
 import { InfoDrilldownRequestDTO, InfoDrillDownType } from "src/sm_client/app/common/dataservice/dto/infoDrilldownRequestDTO.model";
 import { TipInfoDrilldownComponent } from "../../common/tipInfoDrilldown/tipInfoDrilldown.component";
@@ -780,13 +780,13 @@ export class SourceCreateComponent extends SourceInspectionCommonController impl
         })
     }
 
-    supplierFindFormGridClickOK(supplier) {
+    supplierFindFormGridClickOK(supplier: SupplierFindFormEvent) {
         //To differentiate incase of mutiple supplier fields, set a flag anf then assign the value
         this.disableSupplierField = false;
-        this.supplier = supplier.supplierNumber;
+        this.supplier = supplier[0].supplierNumber;
     }
 
-    poNumberFindFormGridClickOK(selectedRow) {
+    poNumberFindFormGridClickOK(selectedRow: PoNumberFindFormEvent) {
         this.poNumber = selectedRow[0].poNumber;
         this.poLineNumber = selectedRow[0].poLine;
         this.releaseNum = selectedRow[0].releaseNum;
@@ -826,7 +826,7 @@ export class SourceCreateComponent extends SourceInspectionCommonController impl
         })
     }
 
-    partNumberFindFormGridClickOK(selectedRow) {
+    partNumberFindFormGridClickOK(selectedRow: PartNumberFindFormEvent) {
         if (selectedRow && selectedRow.length > 0 && selectedRow[0]) {
             this.siPoPartNumber = selectedRow[0].partNumber;
             this.siPoPartRevision = selectedRow[0].partRevision;

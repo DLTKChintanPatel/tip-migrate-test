@@ -711,7 +711,7 @@ export class SourceNcCriteriaSelectComponent extends SourceInspectionCommonContr
         }
     }
 
-    createNcLine(i) {
+    createNcLine(i: number) {
         $log.info('createNcLine');
 
         let currentNumber = i;
@@ -759,7 +759,7 @@ export class SourceNcCriteriaSelectComponent extends SourceInspectionCommonContr
         
     }
 
-    getLetterFromNumber(currentNumber) {
+    getLetterFromNumber(currentNumber: number) {
         if (currentNumber < 0) {
             return '';
         }
@@ -774,7 +774,7 @@ export class SourceNcCriteriaSelectComponent extends SourceInspectionCommonContr
         return firstLetter + secondLetter;
     }
 
-    serialMasterList(serial) {
+    serialMasterList(serial: string) {
         let param = {
             "businessUnit": this.userData.businessUnit,
             "serialNumber": serial,
@@ -785,7 +785,7 @@ export class SourceNcCriteriaSelectComponent extends SourceInspectionCommonContr
         this.ncRecordParams.serialMaster.push(param);
     }
 
-    serialCreateList(i) {
+    serialCreateList(i: number) {
         let serial = this.selectedfailedCritData[i].serialNumber;
         let critCode = this.selectedfailedCritData[i].critCode;
         for (var j = 0; j < this.ncRecordParams.ncLineList.length; j++) {
@@ -803,7 +803,7 @@ export class SourceNcCriteriaSelectComponent extends SourceInspectionCommonContr
         }
     }
 
-    createNcDefects(i) {
+    createNcDefects(i: number) {
         $log.info('createNcDefects');
 
         let currentNumber = i;
