@@ -1456,12 +1456,11 @@ export class GtProcessToolCriteria extends GtProcessCommonController implements 
                 doLogout = false;
                 break;
             case "stateChange": {
-                $log.info( "cleanup event: ", event );
-                let goingTo = transitionInfo.goingToState;
-                $log.info( "goingtostate=", goingTo );
-                if ( event ) {
+                $log.info( "cleanup event: ", transitionInfo );
+                if ( transitionInfo) {
+                    let goingTo = transitionInfo.goingToState;
+                    $log.info( "goingtostate=", goingTo );
                     if (this.domain.recordEdited) {
-                        event.preventDefault();
                         doLogout = false;
                         this.messageDialogBoxService.show("WARN_ON_NAVIGATION", MESSAGE_DIALOG_BOX.YESNO).then(response => {
                             if (response == MESSAGE_DIALOG_BOX.YES) {
@@ -1489,8 +1488,7 @@ export class GtProcessToolCriteria extends GtProcessCommonController implements 
                     super.unlockRecord(this.domain.gtSelectRow.gtsn);
                     this.notificationService.unsubscribe("GT" + this.domain.gtSelectRow.gtsn + this.userData.businessUnit, this);
                 }
-                this.domain.lockedByOther = false;
-                doLogout = false;
+                this.domain.lockedByOther = false
                 break;
             }
             case "unloadHandler":
