@@ -1,11 +1,12 @@
 // LINT_TAG 40557E5B27EF075DCDC833D188FFEFC266A10D2548C26826A4E43DA4C35A68D2
 'use strict';
-import { Injectable } from '@angular/core';
+import { ElementRef, Injectable } from '@angular/core';
 import $log from 'hlog';
 import { EventQueueService } from '../../appEvent/event.queue.service';
 import { LowerLevelResponseDTO } from '../../common/dataservice/dto/lowerLevelResponseDTO.model';
+import { SnUpperLevelDTO } from '../../common/dataservice/dto/snUpperLevelDTO.model';
 import { TipAttachmentBarCameraComponent } from '../tipBasicComponents/tip-attachment-bar/tip-attachment-bar-camera/tip-attachment-bar-camera.component';
-import { TipAttachmentBarComponent } from '../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
+import { TipAttachmentBarComponent, TipAttachmentSettings } from '../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
 import { TipDownloadFileComponent } from '../tipBasicComponents/tip-download-file/tip-download-file.component';
 
 export type TraceableConfigurationDomainEventTypes = "TRIGGER_DEVICE_APPROVAL" | "PREP_QUERYBUILDER"
@@ -19,11 +20,11 @@ export class TraceableConfigurationDomain extends EventQueueService<TraceableCon
     partNumberList: any[];
     snPwadmin: any;
     partList: any[];
-    snUpperLevel: any;
+    snUpperLevel: SnUpperLevelDTO;
     lockedSn: number;
-    currentGridResults: any;
+    currentGridResults: SnUpperLevelDTO[];
     currentRowIndex: number;
-    tcSelectedRow: any;
+    tcSelectedRow: SnUpperLevelDTO;
     isRowUpdated: boolean;
     navigatingFromTcCompletionApprovalModal: boolean;
     snUpperLevelFromModal: any;
@@ -31,19 +32,21 @@ export class TraceableConfigurationDomain extends EventQueueService<TraceableCon
     tcListLoadedFromSFE: boolean;
     listRefreshForDetail: boolean;
     allAttachmentBarComponent: TipAttachmentBarComponent;
-    allAttachmentBarSettings: any;
+    allAttachmentBarSettings: TipAttachmentSettings[];
     showEventIntervalSegments: boolean;
     businessUnit: string;
     userData: any;
     isShopFloorTc: boolean;
     reportTypeList: any[];
-    snSetup: any = {};
+    snSetup: any = {
+        "snsetupSn": 0
+    };
     externalDomain: any;
     sfeClockState: any;
     test: any;
     gtLocationList: any;
     currentRecordIndex: number;
-    tcList: any[] = [];
+    tcList: SnUpperLevelDTO[] = [];
     accessType: string;
     tcCompletionApprovalGridData: any[];
     traceableConfigList: any[];
@@ -66,11 +69,20 @@ export class TraceableConfigurationDomain extends EventQueueService<TraceableCon
     recordLockStatusMessage: string;
     upperLevelCustomElementIds: any;
     uiLayout: any;
-    currentLowerRecord: LowerLevelResponseDTO;
+    currentLowerRecord: any; //LowerLevelResponseDTO;
     currentLowerIndex: number;
-    lowerGridResults: LowerLevelResponseDTO[];
-    tcLowerLevelList: LowerLevelResponseDTO[];
+    lowerGridResults: any[];//LowerLevelResponseDTO[];
+    tcLowerLevelList: any[];//LowerLevelResponseDTO[];
     allAttachmentBarComponents: TipAttachmentBarComponent[];
+
+    massEntryLowerLevelList: any[];
+    massEntrylowerGridResults: any[];
+    massEntrycurrentLowerRecord: any;
+    massEntrycurrentLowerIndex: number;
+    processReport: ElementRef;
+    continueMessageTcDetail: ElementRef;
+    shelfLifeUpdateModal: ElementRef;
+    stockRoomLocation: ElementRef;
     constructor () {
         super();
         this.clear();
@@ -158,6 +170,35 @@ export class TraceableConfigurationDomain extends EventQueueService<TraceableCon
 
     setLowerLevelCurrentRecordIndex(index: number){
         this.currentLowerIndex = index;
+    }
+
+   
+
+    getOriginalMassEntryListGridResults(){
+        this.massEntryLowerLevelList;
+    }
+    getCurrentMassEntryListGridResults(){
+        this.massEntrylowerGridResults;
+    }
+
+    getSelectedMassEntryListRow(){
+        this.massEntrycurrentLowerRecord;
+    }
+
+    getSelectedMassEntryRowIndex(){
+        this.massEntrycurrentLowerIndex;
+    }
+
+    setCurrentMassEntryListGridResults(data){
+        this.massEntrylowerGridResults=data;
+    }
+
+    setSelectedMassEntryListRow(data){
+        this.massEntrycurrentLowerRecord= data;
+    }
+
+    setSelectedMassEntryRowIndex(data){
+        this.massEntrycurrentLowerIndex= data;
     }
 
 

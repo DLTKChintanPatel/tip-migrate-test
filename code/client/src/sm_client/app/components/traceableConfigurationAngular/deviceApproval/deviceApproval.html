@@ -2,65 +2,65 @@
     <div class="row">
         <div class="form-inline">
             <div class='col-sm-12'>
-                <label class='h3'>{{ vm.vari[0].TRACEABLE_CONFIGURATION_DEVICE_APPROVAL }}</label>
-                <button class="btn btn-primary  pull-right" ng-click="vm.onclickDone()">{{ vm.vari[0].DONE }}</button>
+                <label class='h3'>{{ vari[0].TRACEABLE_CONFIGURATION_DEVICE_APPROVAL }}</label>
+                <button class="btn btn-primary  pull-right" (click)="onclickDone()">{{ vari[0].DONE }}</button>
             </div>
         </div>
     </div>
     <div class="row">
         <div class='col-sm-12'>
             <hr>
-            <label><input type="checkbox" ng-model="vm.deviceApproved" ng-disabled="true"> {{vm.vari[0].DEVICE_APPROVED}}</label>  
+            <label><input type="checkbox" [(ngModel)]="deviceApproved" [disabled]="true"> {{vari[0].DEVICE_APPROVED}}</label>  
         </div>
     </div>
     <div class="row margin-btn-rows">
-        <div class="col-sm-3" ng-show="vm.isSerialized">
+        <div class="col-sm-3" [hidden]="!isSerialized">
             <div  style="display:inline">
-                <label for="txtSerialNumber" class='input-sm'>{{ vm.vari[0].SERIAL_NUMBER }}:</label>
-                <input type="text"  class="form-control input-sm  input-xs" ng-model="vm.selectedUpperLevel.ulSerialNumber"  id="txtSerialNumber" readonly name="txtSerialNumber" name="txtSerialNumber" autocomplete="off">
+                <label for="txtSerialNumber" class='input-sm'>{{ vari[0].SERIAL_NUMBER }}:</label>
+                <input type="text"  class="form-control input-sm  input-xs" [(ngModel)]="selectedUpperLevel.ulSerialNumber"  id="txtSerialNumber" readonly name="txtSerialNumber" name="txtSerialNumber" autocomplete="off">
             </div>
         </div>
         <div class="col-sm-3">
             <div style="display:inline">
-                <!-- <label for="txtOperation" class='input-sm'>{{ vm.vari[0].OPERATION_CODE }}:</label>
-                <input type="text"  class="form-control input-sm  input-xs" ng-model="vm.ulOperation"  id="txtOperation" name="txtOperation" autocomplete="off"> -->
-                <label for="txtWorkOrder" class='input-sm'>{{ vm.vari[0].WORK_ORDER }}:</label>
-                <input type="text"  class="form-control input-sm  input-xs" ng-model="vm.selectedUpperLevel.workOrder"  id="txtWorkOrder" readonly name="txtWorkOrder" name="txtWorkOrder" autocomplete="off">
+                <!-- <label for="txtOperation" class='input-sm'>{{ vari[0].OPERATION_CODE }}:</label>
+                <input type="text"  class="form-control input-sm  input-xs" [(ngModel)]="ulOperation"  id="txtOperation" name="txtOperation" autocomplete="off"> -->
+                <label for="txtWorkOrder" class='input-sm'>{{ vari[0].WORK_ORDER }}:</label>
+                <input type="text"  class="form-control input-sm  input-xs" [(ngModel)]="selectedUpperLevel.workOrder"  id="txtWorkOrder" readonly name="txtWorkOrder" name="txtWorkOrder" autocomplete="off">
             </div>
         </div>
         <div class="col-sm-3">
             <div style="display:inline">
-                <label for="txtPartNum" class='input-sm'>{{ vm.vari[0].PART_NUMBER }}:</label>
-                <input type="text" list="partNumberMRUList" ng-model="vm.selectedUpperLevel.ulPartNumber"  class="form-control input-sm  input-xs" id="txtPartNum" readonly name="txtPartNum" name="txtPartNum" autocomplete="off">
+                <label for="txtPartNum" class='input-sm'>{{ vari[0].PART_NUMBER }}:</label>
+                <input type="text" list="partNumberMRUList" [(ngModel)]="selectedUpperLevel.ulPartNumber"  class="form-control input-sm  input-xs" id="txtPartNum" readonly name="txtPartNum" name="txtPartNum" autocomplete="off">
                 <datalist id="partNumberMRUList">
-                    <option ng-repeat="partNumberMRUData in vm.partNumberMRUValues" value="{{partNumberMRUData}}"></option>
+                    <option *ngFor="let partNumberMRUData of partNumberMRUValues" value="{{partNumberMRUData}}">{{partNumberMRUData}}</option>
                 </datalist>
             </div>
         </div>
     </div>
-    <div class="row margin-btn-rows" ng-hide="vm.isSerialized">
+    <div class="row margin-btn-rows" [hidden]="isSerialized">
         <div class="col-sm-3">
             <div style="display:inline">
-                <label for="txtLotCode" class='input-sm'>{{ vm.vari[0].LOT_CODE }}:</label>
-                <input type="text" class="form-control input-sm" ng-model="vm.selectedUpperLevel.ulLotCode"  id="txtLotCode" readonly name="txtLotCode" name="txtLotCode" autocomplete="off">
+                <label for="txtLotCode" class='input-sm'>{{ vari[0].LOT_CODE }}:</label>
+                <input type="text" class="form-control input-sm" [(ngModel)]="selectedUpperLevel.ulLotCode"  id="txtLotCode" readonly name="txtLotCode" name="txtLotCode" autocomplete="off">
             </div>
         </div>
         <div class="col-sm-3">
             <div style="display:inline">
-                <label for="txtDateCode" class='input-sm'>{{ vm.vari[0].DATE_CODE }}:</label>
-                <input type="text" class="form-control input-sm" ng-model="vm.selectedUpperLevel.ulDateCode"  id="txtDateCode" readonly name="txtDateCode" name="txtDateCode" autocomplete="off">
+                <label for="txtDateCode" class='input-sm'>{{ vari[0].DATE_CODE }}:</label>
+                <input type="text" class="form-control input-sm" [(ngModel)]="selectedUpperLevel.ulDateCode"  id="txtDateCode" readonly name="txtDateCode" name="txtDateCode" autocomplete="off">
             </div>
         </div>
         <div class="col-sm-3">
             <div style="display:inline">
-                <label for="txtHeatCode" class='input-sm'>{{ vm.vari[0].HEAT_CODE }}:</label>
-                <input type="text" class="form-control input-sm" ng-model="vm.selectedUpperLevel.ulHeatCode"  id="txtHeatCode" readonly name="txtHeatCode" name="txtHeatCode" autocomplete="off">
+                <label for="txtHeatCode" class='input-sm'>{{ vari[0].HEAT_CODE }}:</label>
+                <input type="text" class="form-control input-sm" [(ngModel)]="selectedUpperLevel.ulHeatCode"  id="txtHeatCode" readonly name="txtHeatCode" name="txtHeatCode" autocomplete="off">
             </div>
         </div>
         <div class="col-sm-3">
             <div style="display:inline">
-                <label for="txtTraceCode" class='input-sm'>{{ vm.vari[0].TRACE_CODE }}:</label>
-                <input type="text" class="form-control input-sm" ng-model="vm.selectedUpperLevel.ulTraceCode"  id="txtTraceCode" readonly name="txtTraceCode" name="txtTraceCode" autocomplete="off">
+                <label for="txtTraceCode" class='input-sm'>{{ vari[0].TRACE_CODE }}:</label>
+                <input type="text" class="form-control input-sm" [(ngModel)]="selectedUpperLevel.ulTraceCode"  id="txtTraceCode" readonly name="txtTraceCode" name="txtTraceCode" autocomplete="off">
             </div>
         </div>
     </div>
@@ -68,23 +68,23 @@
     <!-- <div class="row">
         <div class='col-sm-12'>
             <div class="form">
-                <input type="checkbox" id="cbxReinspection" title='Device History Records' ng-model="vm.useDeviceHistoryRecordsOnly">
-                <label for="cbxReinspection">{{ vm.vari[0].USE_DEVICE_HISTORY_RECORDS_ONLY }}</label>
+                <input type="checkbox" id="cbxReinspection" title='Device History Records' [(ngModel)]="useDeviceHistoryRecordsOnly">
+                <label for="cbxReinspection">{{ vari[0].USE_DEVICE_HISTORY_RECORDS_ONLY }}</label>
             </div>
         </div>
     </div> -->
     <div class="row">
         <div class='col-sm-12'>
-            <button class="btn btn-primary" ng-click="vm.onclickExceptions()" ng-disabled="vm.deviceApproved || vm.traceableconfigurationdomain.snPwadmin.allowDevhistPriorConfig == 'F'">{{ vm.vari[0].CHECK_FOR_EXCEPTIONS }}</button>
-            <button class="btn btn-primary" ng-click="vm.onclickApproval()" ng-disabled="vm.approveDeviceHistoryButtonDisabled">{{vm.approveDeviceHistoryButtonLabel}}</button>
-            <button class="btn btn-primary" ng-click="vm.openDeviceApprHistoryModal()" ng-hide="vm.userData.consolidatedSecurityGroup.allowAcAuditTrail === 'F'">{{vm.vari[0].AUDIT_TRAIL}}</button>
-            <button class="btn btn-primary pull-right" ng-click="vm.onclickClear()">{{ vm.vari[0].CLEAR }}</button>
+            <button class="btn btn-primary" (click)="onclickExceptions()" [disabled]="deviceApproved || traceableconfigurationdomain.snPwadmin.allowDevhistPriorConfig == 'F'">{{ vari[0].CHECK_FOR_EXCEPTIONS }}</button>
+            <button class="btn btn-primary" (click)="onclickApproval()" [disabled]="approveDeviceHistoryButtonDisabled">{{approveDeviceHistoryButtonLabel}}</button>
+            <button class="btn btn-primary" (click)="openDeviceApprHistoryModal()" [hidden]="userData.consolidatedSecurityGroup.allowAcAuditTrail === 'F'">{{vari[0].AUDIT_TRAIL}}</button>
+            <button class="btn btn-primary pull-right" (click)="onclickClear()">{{ vari[0].CLEAR }}</button>
         </div>
     </div>
     <div class="row">
         <div class='col-sm-12 form-group'>
-            <label for="txtExceptions" class='input-sm h2'>{{ vm.vari[0].DEVICE_COMPONENT_EXCEPTIONS }}</label>
-            <textarea class="form-control input-sm" id="txtExceptions" ng-model="vm.exceptionTxt" rows='14' readonly></textarea>
+            <label for="txtExceptions" class='input-sm h2'>{{ vari[0].DEVICE_COMPONENT_EXCEPTIONS }}</label>
+            <textarea class="form-control input-sm" id="txtExceptions" [(ngModel)]="exceptionTxt" rows='14' readonly></textarea>
         </div>
     </div>
 </div>
@@ -94,11 +94,11 @@
     <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">
         <div class="modal-content">
             <div class="modal-body" style="white-space:pre-line;">
-                {{  vm.warningMessageYesNo }}
+                {{  warningMessageYesNo }}
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn-sm btn-default" ng-click="vm.warningClickNo()">{{ vm.vari[0].NO}}</button>
-                <button type="button" class="btn-sm btn-primary" ng-click="vm.warningClickYes()">{{ vm.vari[0].YES}}</button>
+                <button type="button" class="btn-sm btn-default" (click)="warningClickNo()">{{ vari[0].NO}}</button>
+                <button type="button" class="btn-sm btn-primary" (click)="warningClickYes()">{{ vari[0].YES}}</button>
             </div>
         </div>
     </div>
@@ -109,10 +109,10 @@
     <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">
         <div class="modal-content">
             <div class="modal-body" style="white-space:pre-line;">
-                {{  vm.preventMessageDeviceAppr }}
+                {{  preventMessageDeviceAppr }}
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn-sm btn-primary" ng-click="vm.preventMessageClickOk()">{{ vm.vari[0].OK}}</button>
+                <button type="button" class="btn-sm btn-primary" (click)="preventMessageClickOk()">{{ vari[0].OK}}</button>
             </div>
         </div>
     </div>
@@ -123,34 +123,40 @@
     <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">
         <div class="modal-content">
             <div class="modal-body" style="white-space:pre-line;">
-                {{  vm.warningMessageDeviceAppr }}
+                {{  warningMessageDeviceAppr }}
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn-sm btn-primary" data-dismiss="modal" >{{ vm.vari[0].OK}}</button>
+                <button type="button" class="btn-sm btn-primary" data-dismiss="modal" >{{ vari[0].OK}}</button>
             </div>
         </div>
     </div>
 </div>
 
 <!-- Item Master Control Modal -->
-<tipitemmastercontrolform lang="vm.vari[0]" pagescope="vm"></tipitemmastercontrolform>
+<tip-item-master-control-find-form [lang]="vari[0]" [loginId]="userData.loginId" [businessUnit]="userData.businessUnit" 
+*ngIf="itemMasterControlForm.componentLoaded" ></tip-item-master-control-find-form>
 
 <!-- Upper Level History Modal -->
 <div class="modal " id="upperLevelHistoryModal" tabindex="-1" role="dialog" data-backdrop="static" >
     <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">
         <div class="modal-content">
             <div class="modal-header">
-                <h5 class="modal-title">{{  vm.vari[0].DEVICE_APPR_HISTORY }}</h5>
+                <h5 class="modal-title">{{  vari[0].DEVICE_APPR_HISTORY }}</h5>
             </div>
             <div class="modal-body">
                 <div class="row">
                     <div class="col-sm-12">
-                        <tipgrid gridcontainer="vm.deviceApprHistGridContainer" gridconfig="vm.deviceApprHistGridConfig" results="vm.deviceApprHistGridData"></tipgrid>
+                        <tip-grid-angular 
+                        [gridContainer]="deviceApprHistGridContainer" 
+                        [gridConfig]="deviceApprHistGridConfig" 
+                        [results]="deviceApprHistGridData"
+                        [lang]="vari[0]"
+                        ></tip-grid-angular>
                     </div>
                 </div>
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn-sm btn-primary" data-dismiss="modal" >{{ vm.vari[0].OK}}</button>
+                <button type="button" class="btn-sm btn-primary" data-dismiss="modal" >{{ vari[0].OK}}</button>
             </div>
         </div>
     </div>

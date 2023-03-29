@@ -2609,6 +2609,9 @@ import { TraceableConfigurationUpdateLowerLevelRequestDTO } from './dto/traceabl
 import { StandaloneTcCreateRequestDTO } from './dto/standaloneTcCreateRequestDTO.model';
 import { UpdateSnSetupRequestDTO } from './dto/updateSnSetupRequestDTO.model';
 import { SnParamsHistListResponseDTO } from './dto/snParamsHistListResponseDTO.model';
+import { DeviceApprovalRequestDTO } from './dto/deviceApprovalRequestDTO.model';
+import { DeviceApprovalResponseDTO } from './dto/deviceApprovalResponseDTO.model';
+import { ApproveDeviceApprovalRequestDTO } from './dto/approveDeviceApprovalRequestDTO.model';
 
 
 const HTTP = new WeakMap();
@@ -11297,6 +11300,18 @@ getSecGrpToRskTypeRelList(params: SecGrpRelListRequestDTO) {
 
     getSnParamsHistList() {
         return this.doPut<SnParamsHistListResponseDTO>('sn/snParamsHistList');
+    }
+
+    getCheckDeviceApproval(qryParms: DeviceApprovalRequestDTO) {
+        return this.doPut<DeviceApprovalResponseDTO>('checkDeviceApproval', qryParms);
+    }
+
+    getapproveDeviceApproval(qryParms: ApproveDeviceApprovalRequestDTO) {
+        return this.doPut<DeviceApprovalResponseDTO>('approveDeviceApproval', qryParms);
+    }
+
+    getSnUpperLevelHistory(params: TcGetRequestDTO) {
+        return this.doPut<SnUpperLevelListRepsonseDTO>('deviceApproval/snUpperLevelHistory', params);
     }
 
 }

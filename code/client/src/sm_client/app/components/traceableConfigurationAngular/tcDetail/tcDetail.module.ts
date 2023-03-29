@@ -19,6 +19,7 @@ import { TipAdminUiDrawerModule } from "../../tipBasicComponents/tip-admin-ui-dr
 import { TipAttachmentBarModule } from "../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.module";
 import { TipQaUiModule } from "../../tipBasicComponents/tip-qa-ui/tip-qa-ui.module";
 import { TipUiSortableModule } from "../../tipBasicComponents/tip-ui-sortable/tip-ui-sortable.module";
+import { DeviceApprovalModule } from "../deviceApproval/deviceApproval.module";
 import { TcDetail } from "./tcDetail.component";
 import { TcDetailState } from "./tcDetail.state";
 
@@ -45,6 +46,7 @@ import { TcDetailState } from "./tcDetail.state";
     TipAttachmentBarModule,
     DxHtmlEditorModule,
     TipZoomMemoFormModule,
+    DeviceApprovalModule,
     
     
     UIRouterModule.forChild({

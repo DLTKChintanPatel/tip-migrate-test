@@ -4,9 +4,11 @@ import $log from 'hlog';
 import lodash from 'lodash';
 import { TipSharedService } from '../../sharedTools/tipSharedService.service';
 import { dateToFrmtDate, frmtDateToDate } from '../../utils/dateUtils';
-import { isNullOrEmpty, isNullOrUndefined } from '../../utils/objectUtils';
+import { showModal } from '../../utils/htmlComponentUtils';
+import { isNullOrEmpty, isNullOrEmptyString, isNullOrUndefined } from '../../utils/objectUtils';
 import BaseComponentController from '../baseComponent.controller';
 import { openPartNumberFindForm } from '../common/partNumberFindForm/partNumberFindForm.controller';
+import { TipDownloadFileComponent } from '../tipBasicComponents/tip-download-file/tip-download-file.component';
 import { TraceableConfigurationDomain } from './traceableConfiguration.domain';
 import { TraceableConfigurationService } from './traceableConfiguration.service';
 
@@ -146,7 +148,7 @@ export class TraceableConfigurationCommonController extends BaseComponentControl
 
     ulValInvokeTrace ( self, list, failSilent ) {
         //Invoke Traceability Control in Configuration Management
-        return self.$q( ( resolve, reject ) => {
+        return new Promise( ( resolve, reject ) => {
             if ( self.domain.snSetup.invokeTraceControl == "M" || self.domain.snSetup.invokeTraceControl == "P" ) {
                 var traceByList = [];
                 list.forEach( ( element ) => {
@@ -154,31 +156,31 @@ export class TraceableConfigurationCommonController extends BaseComponentControl
                         if ( element.llSupplyType == 'Bulk' ) {
                             return;
                         }
-                        if ( element.traceBySerialNumber == "T" && self.isNullOrEmptyString(element.llSerialNumber) ) {
+                        if ( element.traceBySerialNumber == "T" && isNullOrEmptyString(element.llSerialNumber) ) {
                             let traceby = element.llPartNumber + ": " + self.vari[0].TRACE_BY_SERIAL_NUMBER;
                             traceByList.push( traceby );
                         }
-                        if ( element.traceByLotCode == "T" && self.isNullOrEmptyString(element.lotCode) ) {
+                        if ( element.traceByLotCode == "T" && isNullOrEmptyString(element.lotCode) ) {
                             let traceby = element.llPartNumber + ": " + self.vari[0].TRACE_BY_LOT_CODE;
                             traceByList.push( traceby );
                         }
-                        if ( element.traceByDateCode == "T" && self.isNullOrEmptyString(element.dateCode) ) {
+                        if ( element.traceByDateCode == "T" && isNullOrEmptyString(element.dateCode) ) {
                             let traceby = element.llPartNumber + ": " + self.vari[0].TRACE_BY_DATE_CODE;
                             traceByList.push( traceby );
                         }
-                        if ( element.traceByReceiverNumber == "T" && self.isNullOrEmptyString(element.receiverNumber) ) {
+                        if ( element.traceByReceiverNumber == "T" && isNullOrEmptyString(element.receiverNumber) ) {
                             let traceby = element.llPartNumber + ": " + self.vari[0].TRACE_BY_RECEIVER_NUMBER;
                             traceByList.push( traceby );
                         }
-                        if ( element.traceByHeatCode == "T" && self.isNullOrEmptyString(element.heatCode) ) {
+                        if ( element.traceByHeatCode == "T" && isNullOrEmptyString(element.heatCode) ) {
                             let traceby = element.llPartNumber + ": " + self.vari[0].TRACE_BY_HEAT_CODE;
                             traceByList.push( traceby );
                         }
-                        if ( element.traceByTraceCode == "T" && self.isNullOrEmptyString(element.traceCode) ) {
+                        if ( element.traceByTraceCode == "T" && isNullOrEmptyString(element.traceCode) ) {
                             let traceby = element.llPartNumber + ": " + self.vari[0].TRACE_BY_TRACE_CODE;
                             traceByList.push( traceby );
                         }
-                        if ( element.traceByWorkOrder == "T" && self.isNullOrEmptyString(element.workOrder) ) {
+                        if ( element.traceByWorkOrder == "T" && isNullOrEmptyString(element.workOrder) ) {
                             let traceby = element.llPartNumber + ": " + self.vari[0].TRACE_BY_WORK_ORDER;
                             traceByList.push( traceby );
                         }
@@ -186,11 +188,11 @@ export class TraceableConfigurationCommonController extends BaseComponentControl
                         //     let traceby = element.llPartNumber + ": " + self.vari[0].TRACE_BY_UID;
                         //     traceByList.push(traceby);
                         // }
-                        if ( element.traceByShelfLife == "T" && self.isNullOrEmptyString(element.shelfLifeExpiration) ) {
+                        if ( element.traceByShelfLife == "T" && isNullOrEmptyString(element.shelfLifeExpiration) ) {
                             let traceby = element.llPartNumber + ": " + self.vari[0].TRACE_BY_SHELF_LIFE;
                             traceByList.push( traceby );
                         }
-                        if ( element.traceByInventoryItemNumber == "T" && self.isNullOrEmptyString(element.inventoryItemNumber) ) {
+                        if ( element.traceByInventoryItemNumber == "T" && isNullOrEmptyString(element.inventoryItemNumber) ) {
                             let traceby = element.llPartNumber + ": " + self.vari[0].INVENTORY_ITEM_NUMBER;
                             traceByList.push( traceby );
                         }
@@ -208,8 +210,8 @@ export class TraceableConfigurationCommonController extends BaseComponentControl
                         if ( self.domain.snSetup.invokeTraceControl == "M" ) {
                             self.modalYesEvent = self.llInvokeTraceContinue;
                             self.modalNoEvent = self.llInvokeTraceCancel;
-                            //TODO: SFE
-                            //angular.element( '#continueMessageTcDetail' ).modal( 'show' );
+                         
+                            ($(this.domain.continueMessageTcDetail.nativeElement) as any).modal('show');
                             //defer continue message click
                             self.UlCompleteDefer.llInvokeTraceDefer = $.Deferred();
                             self.UlCompleteDefer.llInvokeTraceDefer.done( e => {
@@ -235,7 +237,7 @@ export class TraceableConfigurationCommonController extends BaseComponentControl
 
     ulValQaCOnfirmation ( self, list, failSilent ) {
         //Enable Lower Level QA Confirmation
-        return self.$q( function ( resolve, reject ) {
+        return new Promise( function ( resolve, reject ) {
             var lowerQaConfList = [];
             if ( self.domain.snSetup.enableLowerQaConfirm == "T" ) {
                 list.forEach( function ( element ) {
@@ -268,7 +270,7 @@ export class TraceableConfigurationCommonController extends BaseComponentControl
 
     ulValRevDiffernce ( self, list, failSilent ) {
         //Allow Revision Difference
-        return self.$q( function ( resolve, reject ) {
+        return new Promise( function ( resolve, reject ) {
             if ( self.domain.snSetup.activateRevDiffCheck == "T" ) {
                 let elementList = [];
                 list.forEach( function ( element ) {
@@ -304,7 +306,7 @@ export class TraceableConfigurationCommonController extends BaseComponentControl
 
     ulValSoftwareReq ( self, list, failSilent ) {
         //softwareReqired
-        return self.$q( function ( resolve, reject ) {
+        return new Promise( function ( resolve, reject ) {
             var softwareList = [];
             list.forEach( function ( element ) {
                 if (element.alterOperation) {
@@ -322,8 +324,8 @@ export class TraceableConfigurationCommonController extends BaseComponentControl
                     self.warningMessage = self.vari[0].TC_SOFTWARE_NAME_AND_VERSION_REQUIRED;
                     self.modalYesEvent = self.llSoftwareReqContinue;
                     self.modalNoEvent = self.llSoftwareReqCancel;
-                    //TODO: SFE
-                    //.element( '#continueMessageTcDetail' ).modal( 'show' );
+                  
+                    ($(this.domain.continueMessageTcDetail.nativeElement) as any).modal('show');
                     //defer continue message click
                     self.UlCompleteDefer.llSoftwareReqDefer = $.Deferred();
                     self.UlCompleteDefer.llSoftwareReqDefer.done( e => {
@@ -340,7 +342,7 @@ export class TraceableConfigurationCommonController extends BaseComponentControl
 
     ulValLlConfigsComp ( self, snUpperLevel, failSilent ) {
         //All lower level configurations are complete
-        return self.$q( function ( resolve, reject ) {
+        return new Promise( function ( resolve, reject ) {
             if ( self.domain.snSetup.validateLowerLevelComplete == "M" || self.domain.snSetup.validateLowerLevelComplete == "P" ) {
                 if (!self.massDataEntry && !failSilent) {
                     let params = {
@@ -360,8 +362,8 @@ export class TraceableConfigurationCommonController extends BaseComponentControl
                                 self.warningMessage = self.warningMessage.replace( "%1%", data.records );
                                 self.modalYesEvent = self.llCompleteContinue;
                                 self.modalNoEvent = self.llCompleteCancel;
-                                //TODO: SFE
-                               // angular.element( '#continueMessageTcDetail' ).modal( 'show' );
+                               
+                                ($(this.domain.continueMessageTcDetail.nativeElement) as any).modal('show');
                                 //defer continue message click
                                 self.UlCompleteDefer.llCompleteDefer = $.Deferred();
                                 self.UlCompleteDefer.llCompleteDefer.done( e => {
@@ -445,8 +447,9 @@ export class TraceableConfigurationCommonController extends BaseComponentControl
                     this.shelfLifeUpdateModalData.manufactureDate = new Date();
                     this.calculateShelfLifeExpirationDate();
                     this.findStorageLocationOnBlur();
-                    //TODO: SFE
-                    //angular.element('#shelfLifeUpdateModal').modal('show');
+                   
+
+                    ($(this.domain.shelfLifeUpdateModal.nativeElement) as any).modal('show');
                 }
             });
         });
@@ -493,12 +496,50 @@ export class TraceableConfigurationCommonController extends BaseComponentControl
                     return;
                 }
                 let valid = (data.data.gtMasterList && data.data.gtMasterList.length > 0);
-                //TODO: function exists on tc detail.
-                 //this.filterStockRoomLocationDropDownList(valid ? data.data.gtMasterList[0] : null);
+                
+                 this.filterStockRoomLocationDropDownList(valid ? data.data.gtMasterList[0] : null);
             });
         } else {
             this.gtLocationList = [];
         }
+    }
+
+    filterStockRoomLocationDropDownList(gtMaster) {
+        if (gtMaster && gtMaster.useAssetStockLocRel === "T") {
+            let params = {
+                "businessUnit": gtMaster.businessUnit,
+                "toolNum":      gtMaster.toolNum
+            };
+            this.dataService.getAssetToStockRoomLocationRelList(params)
+                .then(data => {
+                    data = data.data;
+                    if (data.message) {
+                        this.showWarningMessage(data.message);
+                    } else {
+                        let stockRoomLocationRelationList = data.assetToStockRoomLocationList.map(row =>
+                            row.location + "#" + row.gtype + "#" + row.stockRoom);
+                        this.gtLocationList = this.domain.gtLocationList.filter(row =>
+                            stockRoomLocationRelationList.includes(row.location + "#" + row.gtype + "#" + row.stockRoom));
+                        if (this.gtLocationList.length === 1) {
+                            this.shelfLifeUpdateModalData.stockRoomLocation = this.gtLocationList[0].location;
+                        } else {
+                            this.shelfLifeUpdateModalData.stockRoomLocation = null;
+                        }
+                        this.gtLocationList.unshift({});
+                    }
+                });
+        } else if (gtMaster) {
+            this.gtLocationList = this.domain.gtLocationList.filter(row => row.gtype == gtMaster.gtype && row.stockRoom == gtMaster.stockRoom);
+            this.gtLocationList.unshift({});
+            this.shelfLifeUpdateModalData.stockRoomLocation = null;
+        } else {
+            this.gtLocationList = [];
+            this.shelfLifeUpdateModalData.stockRoomLocation = null;
+        }
+    }
+
+    showWarningMessage(messageKey) {
+        return this.tipSharedService.messageDialogBoxAngularService.show(this.getVariMessage(messageKey), this.enums.MESSAGE_DIALOG_BOX.OK);
     }
 
     
@@ -554,8 +595,7 @@ export class TraceableConfigurationCommonController extends BaseComponentControl
                         let warningMessage = this.getVariMessage(data.message);
                         this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                     }
-                    //TODO
-                    //.element('#shelfLifeUpdateModal').modal('hide');
+                    ($(this.domain.shelfLifeUpdateModal.nativeElement) as any).modal('hide');
                     if (this.name == 'tcDetail') {
                         this.domain.dispatchEvent('TRIGGER_DEVICE_APPROVAL');
                     }
@@ -654,8 +694,8 @@ export class TraceableConfigurationCommonController extends BaseComponentControl
                     let warningMessage = this.vari[0][data.data.message];
                     warningMessage = warningMessage.replace("(%1%)", this.shelfLifeUpdateModalData.toolNum);
                     return  this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then( () => {
-                        //TODO
-                        //angular.element('#stockRoomLocation').focus();
+                    
+                        ($(this.domain.stockRoomLocation.nativeElement) as any).focus();
                         return false;
                     });
                 } else if (data.data.message === "STOCK_ROOM_LOCATION_LOOKUP_WARN") {
@@ -664,8 +704,8 @@ export class TraceableConfigurationCommonController extends BaseComponentControl
                         if (response === this.enums.MESSAGE_DIALOG_BOX.YES) {
                             return true;
                         } else {
-                            //TODO
-                            //angular.element('#stockRoomLocation').focus();
+                            
+                            ($(this.domain.stockRoomLocation.nativeElement) as any).focus();
                             return false;
                         }
                     });
@@ -683,6 +723,7 @@ export class TraceableConfigurationCommonController extends BaseComponentControl
             } else {
                 if (this.validateReportRequestData()) {
                     this.domain.tipDownloadFileComponent.downloadFileFromServer({method: 'POST', name: 'tc/getConfigurationOrHistoryReport', fields: this.prepParamsForReport()});
+                   
                 }
             }
         });
@@ -775,6 +816,75 @@ export class TraceableConfigurationCommonController extends BaseComponentControl
                 });
         }
     }
+
+    allowPrintReport() {
+        return this.domain.tcSelectedRow ? true : false;
+    }
+
+    getReportTypeList() {
+        this.dataService.getSnProcReportTypeList().then(data => {
+            this.domain.test = data.data.reportTypeList;
+            if (!data.message) {
+                for (let i = 0; data.data.reportTypeList && i < data.data.reportTypeList.length; i++) {
+                    this.domain.reportTypeList.push(data.data.reportTypeList[i].snRptType);
+                }
+            }
+        });
+    }
+
+   
+
+    openReportModal() {
+        this.processReport = {
+            'reportType':             'configManagement',
+            'includeNcs':             false,
+            'generateLabelFiles':     false,
+            'includeComments':        false,
+            'includeCustomSerialNum': false,
+            'includePartDesc':        true,
+            'includeImageHeader':     true,
+            'reportOptionConfig':     'byChain',
+            'reportOptionDevice':     'byHistory',
+            'levelLimit':             10,
+            'limitNoOfLvls':          false
+        };
+        this.disableLimitInput = true;
+        this.reportTypeChanged();
+        if (this.domain.tcSelectedRow) {
+            this.initializeUpperLvlValuesForReport();
+        }
+        
+
+        //($(this.domain.processReport.nativeElement) as any).modal('show');
+        showModal("#processReport");
+    }
+
+   
+
+    initializeUpperLvlValuesForReport() {
+        this.processReport.serialNumber = this.domain.tcSelectedRow.ulSerialNumber ? this.domain.tcSelectedRow.ulSerialNumber : "";
+        this.processReport.partNumber = this.domain.tcSelectedRow.ulPartNumber ? this.domain.tcSelectedRow.ulPartNumber : "";
+        this.processReport.lotCode = this.domain.tcSelectedRow.ulLotCode ? this.domain.tcSelectedRow.ulLotCode : "";
+        this.processReport.heatCode = this.domain.tcSelectedRow.ulHeatCode ? this.domain.tcSelectedRow.ulHeatCode : "";
+        this.processReport.dateCode = this.domain.tcSelectedRow.ulDateCode ? this.domain.tcSelectedRow.ulDateCode : "";
+        this.processReport.traceCode = this.domain.tcSelectedRow.ulTraceCode ? this.domain.tcSelectedRow.ulTraceCode : "";
+        this.processReport.workOrder = this.domain.tcSelectedRow.workOrder ? this.domain.tcSelectedRow.workOrder : "";
+    }
+
+    // downloadReport() {
+    //     let params = this.prepParamsForReport();
+    //     this.traceableConfigurationService.getValidationResultForUpplorLevel(params).subscribe( data => {
+    //         if (data.message) {
+    //             this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
+    //           this.tipSharedService.messageDialogBoxAngularService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+    //         } else {
+    //             if (this.validateReportRequestData()) {
+    //                 this.domain.tipDownloadFileComponent.downloadFileFromServer({method:'POST',name:'tc/getConfigurationOrHistoryReport', fields: this.prepParamsForReport()});
+    //             }
+    //         }
+    //     });
+    //     return;
+    // }
 
 
 }

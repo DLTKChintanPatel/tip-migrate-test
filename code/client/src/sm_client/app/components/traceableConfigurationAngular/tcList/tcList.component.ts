@@ -25,6 +25,7 @@ import { GridComponent } from '../../tipBasicComponents/grid/grid.component';
 import { GridHelper } from '../../tipBasicComponents/grid/gridHelper.util';
 import { QueryBuilderQueryType, QueryParamsType, QuerySourceType } from '../../tipBasicComponents/query-builder/query-builder.types';
 import DataSource from 'devextreme/data/data_source';
+import { ShopFloorExecutionDomain } from '../../shopFloorExecution/shopFloorExecution.domain';
 
 @Component({
 	selector: 'tc-list',
@@ -68,7 +69,7 @@ export class TcList extends TraceableConfigurationCommonController  implements O
         this.assetNumberFindForm.componentSetter(e);
     }
     
-    constructor ( public tcListService: DocumentViewerQueryService, public traceableConfigurationService: TraceableConfigurationService , public domain: TraceableConfigurationDomain , tipSharedService: TipSharedService ) {
+    constructor ( public tcListService: DocumentViewerQueryService, public shopfloorexecutiondomain:ShopFloorExecutionDomain, public traceableConfigurationService: TraceableConfigurationService , public domain: TraceableConfigurationDomain , tipSharedService: TipSharedService ) {
         super( "tcList", domain, traceableConfigurationService, tipSharedService )
         this.shelfLifeUpdateModalData = {};
     }
@@ -130,7 +131,7 @@ export class TcList extends TraceableConfigurationCommonController  implements O
    
 
        if ( this.domain.isShopFloorTc ) {
-        //this.domain.externalDomain = this.shopfloorexecutiondomain;
+        this.domain.externalDomain = this.shopfloorexecutiondomain;
         if ( this.domain.externalDomain ) {
             this.domain.externalDomain.tab = 'TC';
         }
@@ -154,7 +155,7 @@ export class TcList extends TraceableConfigurationCommonController  implements O
            "addCol":       this.addCol
        };
 
-       this.loadMapSource();
+      // this.loadMapSource();
 
        if (this.domain.externalDomain) {
            this.getTcList();
@@ -209,11 +210,11 @@ export class TcList extends TraceableConfigurationCommonController  implements O
         if (!this.domain.tcList) {
             this.domain.tcList = [];
         }
-        //this.tcListGridDataSource.refreshMapSource();
-        this.mapSource = new DataSource({
-            "store":    this.domain.tcList.slice(),
-            "paginate": false
-        });
+        this.tcListGridDataSource.refreshMapSource();
+        // this.mapSource = new DataSource({
+        //     "store":    this.domain.tcList.slice(),
+        //     "paginate": false
+        // });
         this.domain.currentGridResults = this.tcListGridDataSource.getStoredArrayInMapSource();
     }
 
@@ -276,7 +277,7 @@ export class TcList extends TraceableConfigurationCommonController  implements O
 
     changeSelectedRow () {
         let dataGrid = this.dataGrid.getGridInstance();
-        dataGrid.selectRows(this.domain.tcSelectedRow, false).then(()=>{
+        dataGrid.selectRows([this.domain.tcSelectedRow], false).then(()=>{
             setTimeout(()=> {
                 GridHelper.scrollToSelectedListRowAndPage(dataGrid, this.domain.currentRecordIndex, this.domain.tcSelectedRow);
             }, 100);
@@ -364,8 +365,8 @@ export class TcList extends TraceableConfigurationCommonController  implements O
             // self.domain.gridSettings = e.component.state();
             // e.component.endUpdate();
 
-            e.component.beginUpdate();
-            superOnContentReady(e);
+           
+          
            
             this.tcListGridDataSource.initializeSelectionOnContentReady(e.component, {
                 forceSelection: true,
@@ -412,6 +413,32 @@ export class TcList extends TraceableConfigurationCommonController  implements O
         gridConfig.stateStoring = this.tcListGridHelper.initGridStateStoring();
         gridConfig.toolbar = this.tcListGridHelper.getToolBarConfig(gridConfig.columns);
         return gridConfig;
+    }
+
+    changeRowAfterInitialization(e){
+     if (this.domain.allSelectedListRows.length == 0) {
+                    if (this.domain.currentRecordIndex == -1) {
+                        this.domain.currentRecordIndex = 0;
+                    }
+                    this.domain.tcSelectedRow = this.domain.currentGridResults[this.domain.currentRecordIndex];
+                    this.domain.partNumberList = [];
+                    this.domain.partList = [];
+                    if (this.domain.tcSelectedRow) {
+                        this.domain.partNumberList.push(this.domain.tcSelectedRow.ulPartNumber);
+                        this.domain.partList.push({
+                            "partNo":   this.domain.tcSelectedRow.ulPartNumber,
+                            "ulsn":     this.domain.tcSelectedRow.ulsn,
+                            "ulRev":    this.domain.tcSelectedRow.ulRev,
+                            "partDesc": this.domain.tcSelectedRow.partDescription
+                        });
+                    }
+                    this.changeSelectedRow();
+                } else {
+                    e.component.selectRows(this.domain.allSelectedListRows, false);
+                }
+            
+
+            this.domain.allSelectedListRows = e.component.getSelectedRowsData();
     }
 
     setRecordAfterSortOrFilterChanged() {
@@ -461,6 +488,7 @@ export class TcList extends TraceableConfigurationCommonController  implements O
                         this.domain.currentRecordIndex = -1;
                         this.firstLoad = true;
                         this.loadMapSource();
+                        //this.dataGrid.getGridInstance().refresh();
                     }
                 });
             }
@@ -839,54 +867,52 @@ export class TcList extends TraceableConfigurationCommonController  implements O
         let keys = dataGrid.getSelectedRowKeys();
         dataGrid.deselectRows(keys);
     }
-    allowPrintReport(){
-        
-    }
+    
 
-    cleanup ( eventType, transitionInfo ) {
-        $log.info( "cleanup eventType =" + eventType );
-        var doLogout = true;
-        switch ( eventType ) {
-            case "stateChange":
-                this.goingToStateWithoutSaving = transitionInfo.getGoingToState();
-                this.goingToStateParam = transitionInfo.getGoingToStateParams();
-                if (transitionInfo && this.domain.isShopFloorTc &&
-                !this.alreadyWarnedForClockOn &&
-                (this.goingToStateWithoutSaving.includes("app.shopfloorexecution.sfetraceableconfiguration"))) {
-                    if (this.userData.businessUnitObj.gBusinessUnitExt.sfeClockOnAutoPrompt === "T" && !this.isDisabledFromSFE()) {
-                        runClockOn( this.userData.loginId, this.domain.externalDomain, this).then( result => {
-                            if (result.lessSerialValidationFailed) {
-                                return;
-                            }
-                            this.alreadyWarnedForClockOn = true;
-                            if ( result.clockedOn ) {
-                                this.getClockState();
-                            }
-                            setTimeout(() => {
-                                this.tipSharedService.uiRouter.stateService.go(this.goingToStateWithoutSaving, this.goingToStateParam);
-                            }, 100);
-                        });
-                        event.preventDefault();
-                    }
-                    break;
-                } else {
-                    super.cleanup();
-                    doLogout = false;
-                }
-                break;
-            case "tip:download":
-                doLogout = false;
-                break;
-            case "unloadHandler":
-                super.cleanup("unloadHandler");
-                break;
-            case "tip:logout":
-                super.cleanup();
-                doLogout = false;
-                break;
-        }
-        return doLogout;
-    }
+    // cleanup ( eventType, transitionInfo ) {
+    //     $log.info( "cleanup eventType =" + eventType );
+    //     var doLogout = true;
+    //     switch ( eventType ) {
+    //         case "stateChange":
+    //             this.goingToStateWithoutSaving = transitionInfo.goingToState;
+    //             this.goingToStateParam = transitionInfo.goingToStateParams;
+    //             if (transitionInfo && this.domain.isShopFloorTc &&
+    //             !this.alreadyWarnedForClockOn &&
+    //             (this.goingToStateWithoutSaving.includes("app.shopfloorexecution.sfetraceableconfiguration"))) {
+    //                 if (this.userData.businessUnitObj.gBusinessUnitExt.sfeClockOnAutoPrompt === "T" && !this.isDisabledFromSFE()) {
+    //                     runClockOn( this.userData.loginId, this.domain.externalDomain, this).then( result => {
+    //                         if (result.lessSerialValidationFailed) {
+    //                             return;
+    //                         }
+    //                         this.alreadyWarnedForClockOn = true;
+    //                         if ( result.clockedOn ) {
+    //                             this.getClockState();
+    //                         }
+    //                         setTimeout(() => {
+    //                             this.tipSharedService.uiRouter.stateService.go(this.goingToStateWithoutSaving, this.goingToStateParam);
+    //                         }, 100);
+    //                     });
+    //                     transitionInfo.preventDefault();
+    //                 }
+    //                 break;
+    //             } else {
+    //                 super.cleanup();
+    //                 doLogout = false;
+    //             }
+    //             break;
+    //         case "tip:download":
+    //             doLogout = false;
+    //             break;
+    //         case "unloadHandler":
+    //             super.cleanup("unloadHandler");
+    //             break;
+    //         case "tip:logout":
+    //             super.cleanup();
+    //             doLogout = false;
+    //             break;
+    //     }
+    //     return doLogout;
+    // }
 
     getCustomElementIdsFromUIConfig() {
         let params = {

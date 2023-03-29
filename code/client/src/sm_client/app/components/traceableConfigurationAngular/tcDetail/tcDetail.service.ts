@@ -1723,13 +1723,13 @@ export class TcDetailService {
         return columns;
     }
 
-    updateTcDetailData ( resultList, thisScope, associatedWorkOrder?:any, doNotClearTcLowerLevelList?:any ) {
+    updateTcDetailData ( resultList, thisScope, associatedWorkOrder?:any, doNotCleartcLowerLevelList?:any ) {
         if (!associatedWorkOrder) {
             associatedWorkOrder = thisScope.domain.selectedWorkOrderData;
         }
-        if (!doNotClearTcLowerLevelList) {
-            while ( thisScope.tcLowerLevelList.length > 0 ) {
-                thisScope.tcLowerLevelList.pop();
+        if (!doNotCleartcLowerLevelList) {
+            while ( thisScope.domain.tcLowerLevelList.length > 0 ) {
+                thisScope.domain.tcLowerLevelList.pop();
             }
         }
         let tcLowerLevelListForResultList = [];
@@ -1757,7 +1757,7 @@ export class TcDetailService {
                 }
             }
         }
-        this.nextId = thisScope.tcLowerLevelList.length;
+        this.nextId = thisScope.domain.tcLowerLevelList.length;
         tcLowerLevelListForResultList.forEach( function ( element ) {
             element.id = this.nextId++;
             if (!element.llSerialNumber && associatedWorkOrder && associatedWorkOrder.orderQty > 0 && element.llQtyType === 'I') {
@@ -1775,15 +1775,15 @@ export class TcDetailService {
                 thisScope.tcModifiedLowerLevelList.push( this.convertRow( row, false, false, false ) );
             }
         }
-        thisScope.tcLowerLevelList.push(...tcLowerLevelListForResultList);
+        thisScope.domain.tcLowerLevelList.push(...tcLowerLevelListForResultList);
         // thisScope.mapSource = new DevExpress.data.DataSource( {
-        //     "store":    thisScope.tcLowerLevelList,
+        //     "store":    thisScope.domain.tcLowerLevelList,
         //     "paginate": false
         // } );
-        thisScope.tcLowerLevelListGridDataSource.refresh();
+        thisScope.domain.tcLowerLevelListGridDataSource.refresh();
         //if (this.snUpperLevel.isConfigComplete == 'T') {
         //    this.userCanEditLower = false;
-        //    thisScope.tcLowerLevelListCanEdit = this.userCanEditLower;
+        //    thisScope.domain.tcLowerLevelListCanEdit = this.userCanEditLower;
         //    this.domain.snUpperLevel = this.snUpperLevel;
         //}
     }
@@ -2639,7 +2639,7 @@ export class TcDetailService {
                 }
                 if ( cont ) {
                     let rows = [];
-                    thisScope.tcLowerLevelList.forEach( function ( element ) {
+                    thisScope.domain.tcLowerLevelList.forEach( function ( element ) {
                         if ( element.isInserted || element.isModified || validateAll ) {
                             let row = lodash.cloneDeep(element);
                             row.llComponentReleaseDate = typeof row.llComponentReleaseDate != 'string' ? thisScope.dateToFrmtDate(row.llComponentReleaseDate) : row.llComponentReleaseDate;
@@ -2664,7 +2664,7 @@ export class TcDetailService {
                             let errors = JSON.parse( result.lowerLevelRowValidationResponseDTO.invalidFieldMessage );
                             let warning = JSON.parse( result.lowerLevelRowValidationResponseDTO.notFoundFieldMessage );
                             let inValidSnPnCombination = JSON.parse( result.lowerLevelRowValidationResponseDTO.notValidSnPnCombination );
-                            let failedRow = thisScope.tcLowerLevelList.filter(item => item.id == result.lowerLevelRowValidationResponseDTO.id)[0];
+                            let failedRow = thisScope.domain.tcLowerLevelList.filter(item => item.id == result.lowerLevelRowValidationResponseDTO.id)[0];
                             thisScope.failedRow = failedRow;
                             this.handleErrorAndWarnings( errors, warning, inValidSnPnCombination, null, failedRow, thisScope );
                             thisScope.isApplyClicked = false;

@@ -80,70 +80,7 @@ export class TraceableConfiguration extends TraceableConfigurationCommonControll
 
    
 
-    getReportTypeList() {
-        this.dataService.getSnProcReportTypeList().then(data => {
-            this.domain.test = data.data.reportTypeList;
-            if (!data.message) {
-                for (let i = 0; data.data.reportTypeList && i < data.data.reportTypeList.length; i++) {
-                    this.domain.reportTypeList.push(data.data.reportTypeList[i].snRptType);
-                }
-            }
-        });
-    }
-
-    allowPrintReport() {
-        return this.domain.tcSelectedRow ? true : false;
-    }
-
-    openReportModal() {
-        this.processReport = {
-            'reportType':             'configManagement',
-            'includeNcs':             false,
-            'generateLabelFiles':     false,
-            'includeComments':        false,
-            'includeCustomSerialNum': false,
-            'includePartDesc':        true,
-            'includeImageHeader':     true,
-            'reportOptionConfig':     'byChain',
-            'reportOptionDevice':     'byHistory',
-            'levelLimit':             10,
-            'limitNoOfLvls':          false
-        };
-        this.disableLimitInput = true;
-        this.reportTypeChanged();
-        if (this.domain.tcSelectedRow) {
-            this.initializeUpperLvlValuesForReport();
-        }
-        //TODO: modal exist in detail tab.
-        //angular.element('#processReport').modal('show');
-    }
-
    
-
-    initializeUpperLvlValuesForReport() {
-        this.processReport.serialNumber = this.domain.tcSelectedRow.ulSerialNumber ? this.domain.tcSelectedRow.ulSerialNumber : "";
-        this.processReport.partNumber = this.domain.tcSelectedRow.ulPartNumber ? this.domain.tcSelectedRow.ulPartNumber : "";
-        this.processReport.lotCode = this.domain.tcSelectedRow.ulLotCode ? this.domain.tcSelectedRow.ulLotCode : "";
-        this.processReport.heatCode = this.domain.tcSelectedRow.ulHeatCode ? this.domain.tcSelectedRow.ulHeatCode : "";
-        this.processReport.dateCode = this.domain.tcSelectedRow.ulDateCode ? this.domain.tcSelectedRow.ulDateCode : "";
-        this.processReport.traceCode = this.domain.tcSelectedRow.ulTraceCode ? this.domain.tcSelectedRow.ulTraceCode : "";
-        this.processReport.workOrder = this.domain.tcSelectedRow.workOrder ? this.domain.tcSelectedRow.workOrder : "";
-    }
-
-    downloadReport() {
-        let params = this.prepParamsForReport();
-        this.traceableConfigurationService.getValidationResultForUpplorLevel(params).subscribe( data => {
-            if (data.message) {
-                this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
-              this.tipSharedService.messageDialogBoxAngularService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
-            } else {
-                if (this.validateReportRequestData()) {
-                    this.domain.tipDownloadFileComponent.downloadFileFromServer({method:'POST',name:'tc/getConfigurationOrHistoryReport', fields: this.prepParamsForReport()});
-                }
-            }
-        });
-        return;
-    }
 
     
 

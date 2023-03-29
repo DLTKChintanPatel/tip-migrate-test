@@ -104,7 +104,7 @@
                     [sortableOptions]="sortableOptionsAdminDrawer"></tip-admin-ui-drawer>
                 <div>
                     <div >
-                        <tip-ui-sortable
+                        <!-- <tip-ui-sortable
                             connectWith="#SNParamsTcDetailParentId .tipitem" 
                             className="row tipitem margin-betn-divs"
                             [(list)]="upperLevelView"
@@ -117,7 +117,7 @@
                                 <tip-qa-ui [lang]="vari[0]" [element]="element"></tip-qa-ui>
                             </div>
                             <div style="clear: both;"></div>
-                        </tip-ui-sortable>
+                        </tip-ui-sortable> -->
                     </div>
                     <div>
                         <tip-ui-sortable
@@ -309,7 +309,7 @@
                         #tcLowerLevelGrid
                         [gridContainer]= "tcLowerLevelGridContainer" 
                         [gridConfig]= "tcLowerLevelGridConfig" 
-                        [results]= "tcLowerLevelList" 
+                        [results]= "domain.tcLowerLevelList" 
                         [stateGenericName]= "tcLowerLevelConfigGenericName"
                         [lang]= "vari[0]"
                         [templates]="[
@@ -374,7 +374,7 @@
                 </div>
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-primary" data-dismiss="modal" attr.title="{{lang.OK}}" >{{vari[0].OK}}</button>
+                <button type="button" class="btn btn-primary" data-dismiss="modal" attr.title="{{vari[0].OK}}" >{{vari[0].OK}}</button>
             </div>
         </div>
     </div>
@@ -419,7 +419,7 @@
                 {{warningMessageYesNo2}}
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-default" data-dismiss="modal" (click)="softWarningClickNo2()" attr.title="{{vari[0].NO}}" ><div class="fixed-length" style="width: 30px;">{{vari[0].NO}}</div></button>
+                <button type="button" class="btn btn-default" data-dismiss="modal"  attr.title="{{vari[0].NO}}" ><div class="fixed-length" style="width: 30px;">{{vari[0].NO}}</div></button>
                 <button type="button" class="btn btn-primary" data-dismiss="modal" (click)="softWarningClickYes2()" attr.title="{{vari[0].YES}}" ><div class="fixed-length" style="width: 30px;">{{vari[0].YES}}</div></button>
             </div>
         </div>
@@ -494,8 +494,8 @@
                 {{warningMessage}}
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-primary" (click)="modelContinue()" data-dismiss="modal" attr.title="{{lang.YES}}" ><div class="fixed-length" style="width: 30px;">{{vari[0].YES}}</div></button>
-                <button type="button" class="btn btn-primary" (click)="modelCancel()" data-dismiss="modal" attr.title="{{lang.NO}}" ><div class="fixed-length" style="width: 30px;">{{vari[0].NO}}</div></button>
+                <button type="button" class="btn btn-primary" (click)="modelContinue()" data-dismiss="modal" attr.title="{{vari[0].YES}}" ><div class="fixed-length" style="width: 30px;">{{vari[0].YES}}</div></button>
+                <button type="button" class="btn btn-primary" (click)="modelCancel()" data-dismiss="modal" attr.title="{{vari[0].NO}}" ><div class="fixed-length" style="width: 30px;">{{vari[0].NO}}</div></button>
             </div>
         </div>
     </div>
@@ -509,7 +509,7 @@
                 {{warningMessage}}
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-primary" data-dismiss="modal" attr.title="{{lang.OK}}" ><div class="fixed-length" style="width: 30px;">{{lang.OK}}</div></button>
+                <button type="button" class="btn btn-primary" data-dismiss="modal" attr.title="{{vari[0].OK}}" ><div class="fixed-length" style="width: 30px;">{{vari[0].OK}}</div></button>
             </div>
         </div>
     </div>
@@ -656,7 +656,7 @@
             </div>
             <div class="modal-footer">
             <div class="col-md-6">
-                <button type="button" class="btn btn-primary" data-dismiss="modal" attr.title="{{lang.OK}}" >{{vari[0].OK}}</button>
+                <button type="button" class="btn btn-primary" data-dismiss="modal" attr.title="{{vari[0].OK}}" >{{vari[0].OK}}</button>
             </div>
             </div>
         </div>
@@ -678,8 +678,8 @@
                     </div>
                     <div class="col-sm-6">
                         <div class="pull-right">
-                            <button type="button" class="btn btn-default" data-dismiss="modal" attr.title="{{lang.CANCEL}}" >{{vari[0].CANCEL}}</button>
-                            <button type="button" class="btn btn-primary" attr.title="{{lang.OK}}" (click)="selectedUpperLevelPartRevision()">{{vari[0].OK}}</button>
+                            <button type="button" class="btn btn-default" data-dismiss="modal" attr.title="{{vari[0].CANCEL}}" >{{vari[0].CANCEL}}</button>
+                            <button type="button" class="btn btn-primary" attr.title="{{vari[0].OK}}" (click)="selectedUpperLevelPartRevision()">{{vari[0].OK}}</button>
                         </div>
                     </div>
                 </div>
@@ -710,8 +710,8 @@
             <div class="modal-body">
                 <div class='row margin-btn-rows'>
                     <div class="pull-right">
-                        <button type="button" class="btn btn-default" data-dismiss="modal" (click)="cancelModifyKeyData()" attr.title="{{lang.CANCEL}}" >{{vari[0].CANCEL}}</button>
-                        <button type="button" class="btn btn-primary" [disabled]="isScreenViewOnly" attr.title="{{lang.OK}}" (click)="modifyKeyDataOk()">{{vari[0].OK}}</button>
+                        <button type="button" class="btn btn-default" data-dismiss="modal" (click)="cancelModifyKeyData()" attr.title="{{vari[0].CANCEL}}" >{{vari[0].CANCEL}}</button>
+                        <button type="button" class="btn btn-primary" [disabled]="isScreenViewOnly" attr.title="{{vari[0].OK}}" (click)="modifyKeyDataOk()">{{vari[0].OK}}</button>
                     </div>
                 </div>
                 <div class='row'>
@@ -854,8 +854,8 @@
             </div>
             <!-- <div class="modal-footer">
                 <div class="pull-right">
-                    <button type="button" class="btn btn-default" data-dismiss="modal" attr.title="{{lang.CANCEL}}" >{{vari[0].CANCEL}}</button>
-                    <button type="button" class="btn btn-primary" attr.title="{{lang.OK}}" (click)="createTcConfigValidate()">{{vari[0].OK}}</button>
+                    <button type="button" class="btn btn-default" data-dismiss="modal" attr.title="{{vari[0].CANCEL}}" >{{vari[0].CANCEL}}</button>
+                    <button type="button" class="btn btn-primary" attr.title="{{vari[0].OK}}" (click)="createTcConfigValidate()">{{vari[0].OK}}</button>
                 </div>
             </div> -->
         </div>
@@ -872,8 +872,8 @@
             <div class="modal-body">
                 <div class='row margin-btn-rows'>
                     <div class="pull-right">
-                        <button type="button" class="btn btn-default" data-dismiss="modal" (click)="tcCreateModalCancelClick()" attr.title="{{lang.CANCEL}}" >{{vari[0].CANCEL}}</button>
-                        <button type="button" class="btn btn-primary" attr.title="{{lang.OK}}" (click)="createTcConfigValidate()">{{vari[0].OK}}</button>
+                        <button type="button" class="btn btn-default" data-dismiss="modal" (click)="tcCreateModalCancelClick()" attr.title="{{vari[0].CANCEL}}" >{{vari[0].CANCEL}}</button>
+                        <button type="button" class="btn btn-primary" attr.title="{{vari[0].OK}}" (click)="createTcConfigValidate()">{{vari[0].OK}}</button>
                     </div>
                 </div>
                 <div class='row'>
@@ -1031,8 +1031,8 @@
             </div>
             <!-- <div class="modal-footer">
                 <div class="pull-right">
-                    <button type="button" class="btn btn-default" data-dismiss="modal" attr.title="{{lang.CANCEL}}" >{{vari[0].CANCEL}}</button>
-                    <button type="button" class="btn btn-primary" attr.title="{{lang.OK}}" (click)="createTcConfigValidate()">{{vari[0].OK}}</button>
+                    <button type="button" class="btn btn-default" data-dismiss="modal" attr.title="{{vari[0].CANCEL}}" >{{vari[0].CANCEL}}</button>
+                    <button type="button" class="btn btn-primary" attr.title="{{vari[0].OK}}" (click)="createTcConfigValidate()">{{vari[0].OK}}</button>
                 </div>
             </div> -->
         </div>
@@ -1120,7 +1120,7 @@
 </div>
 
 <!-- Shelf Life Expiration Update Modal -->
-<div class="modal" id="shelfLifeUpdateModal" tabindex="-1" role="dialog" data-backdrop="static">
+<div class="modal" #shelfLifeUpdateModal id="shelfLifeUpdateModal" tabindex="-1" role="dialog" data-backdrop="static">
     <div class="modal-dialog" role="document" style="width:60%;">
         <div class="modal-content">
             <div class="modal-header">
@@ -1189,7 +1189,7 @@
                         <span (click)="openAssetNumberFindForm()"  style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                     </div>
                     <div class="col-md-6">
-                        <select id="stockRoomLocation" [(ngModel)]="shelfLifeUpdateModalData.stockRoomLocation"
+                        <select #stockRoomLocation id="stockRoomLocation" [(ngModel)]="shelfLifeUpdateModalData.stockRoomLocation"
                                 class="form-control"
                                 [ngClass]="{'required-field': imSetup.stockRoomLocationValidate === 'V'}">
                                 <!-- <option *ngFor="let temp.location as (temp.location  + (temp.locationDesc ?  ' - '  + temp.locationDesc : '')) of domain.gtLocationList" value="{{temp.location}}">{{temp.location}}</option> -->
