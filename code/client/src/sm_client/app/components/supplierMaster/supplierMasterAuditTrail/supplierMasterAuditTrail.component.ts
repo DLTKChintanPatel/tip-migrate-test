@@ -2,7 +2,7 @@ import $log from 'hlog';
 import lodash from "lodash";
 import { AfterViewInit, Component, ElementRef, Input, OnInit, ViewChild } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { showModal, hideModal, makeModalResizableAndDraggable } from 'src/sm_client/app/utils/htmlComponentUtils';
+import { showModal, makeModalResizableAndDraggable } from 'src/sm_client/app/utils/htmlComponentUtils';
 import { GridComponent } from '../../tipBasicComponents/grid/grid.component';
 import { TipGridColumn, TipGridConfig } from '../../tipBasicComponents/grid/grid.types';
 import { MESSAGE_DIALOG_BOX } from '../../common/enums-angular';
@@ -13,7 +13,7 @@ import { TipAttachmentSettings } from '../../tipBasicComponents/tip-attachment-b
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { SrCategoryRequestDTO } from 'src/sm_client/app/common/dataservice/dto/srCategoryRequestDTO.model';
 import { MessageDialogBoxAngularService } from '../../messageDialogBoxAngular/messageDialogBoxAngular.service';
-import { Column } from 'devextreme/ui/data_grid';
+import dxDataGrid, { Column, Row } from 'devextreme/ui/data_grid';
 import { BaseSupplierHistoryListResponseDTO } from 'src/sm_client/app/common/dataservice/dto/baseSupplierHistoryListResponseDTO.model';
 import { firstValueFrom } from 'src/sm_client/app/utils/observableUtils';
 import { TipDownloadFileComponent } from '../../tipBasicComponents/tip-download-file/tip-download-file.component';
@@ -21,8 +21,10 @@ import { BaseSupplierChildHistoryRequestDTO } from 'src/sm_client/app/common/dat
 import { BaseSupplierHistoryRequestDTO } from 'src/sm_client/app/common/dataservice/dto/baseSupplierHistoryRequestDTO.model';
 import { SupplierHistoryResponseInt } from 'src/sm_client/app/common/dataservice/dto/supplierHistoryResponseInt.model';
 import { isNullOrEmptyString } from 'src/sm_client/app/utils/objectUtils';
+import { MemoRequestDTO } from 'src/sm_client/app/common/dataservice/dto/memoRequestDTO.model';
+import { BasicDropdownElement } from 'src/sm_client/app/types/tipBasicTypes';
 
-const SupplierMasterAuditTrailInstances = {};
+// const SupplierMasterAuditTrailInstances = {};
 const DEFAULT_INSTANCE_NAME = "default";
 const TAB_NAME = {
     "GENERAL":              "general",
@@ -80,7 +82,7 @@ export class SupplierMasterAuditTrailComponent implements OnInit, AfterViewInit 
     tabs: Tab[];
     currentActiveTab: Tab;
     subtierOptions: { id: string; value: string; }[];
-    alertUseRateOptions: { id: string; name: string; }[];
+    alertUseRateOptions: BasicDropdownElement[];
     businessUnit: string;
     supplierNumber: string;
     siteCode: string;
@@ -102,7 +104,7 @@ export class SupplierMasterAuditTrailComponent implements OnInit, AfterViewInit 
             this.instanceName = DEFAULT_INSTANCE_NAME;
         }
         this.currentActiveTab = {};
-        SupplierMasterAuditTrailInstances[this.instanceName] = this;
+        // SupplierMasterAuditTrailInstances[this.instanceName] = this;
         this.tabs = this.getTabs();
         this.loadTab(this.tabs[0]);
         this.upperListGridContainer = this.getCorrectElementId("upperListGridContainer");
@@ -265,16 +267,15 @@ export class SupplierMasterAuditTrailComponent implements OnInit, AfterViewInit 
         let gridConfig: TipGridConfig<SupplierHistoryResponseInt> = GridComponent.getGridDefaultConfig();
         gridConfig.columns = this.getUpperGridColumns();
         gridConfig.height = 200;
-        let superOnContentReady = gridConfig.onContentReady;
+        let superOnContentReady: any = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
             superOnContentReady(e);
-            let dataGrid = e.component;
-            let keys = dataGrid.getSelectedRowKeys();
+            let keys: SupplierHistoryResponseInt[] = e.component.getSelectedRowKeys();
             if (keys.length == 0 && this.upperListGridData) {
                 this.currentSelectedUpperRow = this.upperListGridData[0];
-                dataGrid.selectRows([this.currentSelectedUpperRow], false);
+                e.component.selectRows([this.currentSelectedUpperRow], false);
             } else if (keys[0] != this.currentSelectedUpperRow) {
-                dataGrid.selectRows([this.currentSelectedUpperRow], false);
+                e.component.selectRows([this.currentSelectedUpperRow], false);
             }
         };
         gridConfig.onRowClick = (e) => {
@@ -291,22 +292,21 @@ export class SupplierMasterAuditTrailComponent implements OnInit, AfterViewInit 
         let gridConfig: TipGridConfig<SupplierHistoryResponseInt> = GridComponent.getGridDefaultConfig();
         gridConfig.columns = [];
         gridConfig.height = 250;
-        let superOnContentReady = gridConfig.onContentReady;
+        let superOnContentReady: any = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
             superOnContentReady(e);
-            let dataGrid = e.component;
-            let keys = dataGrid.getSelectedRowKeys();
+            let keys: SupplierHistoryResponseInt[] = e.component.getSelectedRowKeys();
             if (this.currentActiveTab.name == TAB_NAME.PART_CERTIFICATION) {
-                dataGrid.columnOption("skipLotApproved", "visible", this.isSkipLotEnabled);
+                e.component.columnOption("skipLotApproved", "visible", this.isSkipLotEnabled);
                 if (!this.isSkipLotEnabled) {
-                    dataGrid.columnOption("skipLotApproved", "showInColumnChooser", this.isSkipLotEnabled);
+                    e.component.columnOption("skipLotApproved", "showInColumnChooser", this.isSkipLotEnabled);
                 }
             }
             if (keys.length == 0 && this.lowerListGridData) {
                 this.currentSelectedLowerRow = this.lowerListGridData[0];
-                dataGrid.selectRows([this.currentSelectedLowerRow], false);
+                e.component.selectRows([this.currentSelectedLowerRow], false);
             } else if (keys[0] != this.currentSelectedLowerRow) {
-                dataGrid.selectRows([this.currentSelectedLowerRow], false);
+                e.component.selectRows([this.currentSelectedLowerRow], false);
             }
         };
         gridConfig.onRowClick = (e) => {
@@ -344,7 +344,7 @@ export class SupplierMasterAuditTrailComponent implements OnInit, AfterViewInit 
     }
 
     loadMemoText(): void {
-        let memoRequestDto = {
+        let memoRequestDto: MemoRequestDTO = {
             "moduleType":   this.currentActiveTab.moduleTypeFoMemo,
             "rStatus":      "A",
             "mtsn":         this.currentSelectedLowerRow.mtsnForHistory,
@@ -429,7 +429,7 @@ export class SupplierMasterAuditTrailComponent implements OnInit, AfterViewInit 
             "businessUnit":               this.businessUnit,
             "activateSupplierBySiteCode": this.activateSupplierBySiteCode
         };
-        let dataPromise = Promise.resolve({
+        let dataPromise: Promise<BaseSupplierHistoryListResponseDTO> = Promise.resolve({
             "historyRecordList": []
         } as BaseSupplierHistoryListResponseDTO);
         switch (tabName) {
@@ -533,9 +533,7 @@ export class SupplierMasterAuditTrailComponent implements OnInit, AfterViewInit 
         };
         if (tabName == TAB_NAME.ASSOCIATED_DOCUMENTS) {
             supplierRevisionColumn.calculateDisplayValue = (rowData) => {
-                return (rowData && rowData.supplierRevision) ?
-                    rowData.supplierRevision :
-                    SUPPLIER_REVISION_FOR_RELEASED_DM_NOT_ASSOCIATED_TO_SUPPLIER;
+                return (rowData && rowData.supplierRevision) ? rowData.supplierRevision : SUPPLIER_REVISION_FOR_RELEASED_DM_NOT_ASSOCIATED_TO_SUPPLIER;
             };
         }
         columns.push(supplierRevisionColumn);
@@ -546,7 +544,7 @@ export class SupplierMasterAuditTrailComponent implements OnInit, AfterViewInit 
         if (this.currentActiveTab.name != tab.name || force) {
             this.currentActiveTab = tab;
             this.clearMemoAndAttachment();
-            let dataGrid = this.lowerListGrid.getGridInstance();
+            let dataGrid : dxDataGrid= this.lowerListGrid.getGridInstance();
             if (dataGrid) {
                 dataGrid.beginUpdate();
                 dataGrid.option('columns', this.currentActiveTab.columns as Column[]);
@@ -676,11 +674,6 @@ export class SupplierMasterAuditTrailComponent implements OnInit, AfterViewInit 
 
     getReportSetupTabColumns(): TipGridColumn[] {
         const lang = this.vari[0];
-        const ratingLookup = {
-            "dataSource":  this.alertUseRateOptions,
-            "valueExpr":   "id",
-            "displayExpr": "name"
-        };
         return [ {
             "alignment": 'center',
             "caption":   lang.FIRST_NAME,
@@ -731,7 +724,11 @@ export class SupplierMasterAuditTrailComponent implements OnInit, AfterViewInit 
             "alignment": 'center',
             "caption":   lang.NOTIFICATION_RATING,
             "dataField": "alertUseRate",
-            "lookup":    ratingLookup
+            "lookup":    {
+                "dataSource":  this.alertUseRateOptions,
+                "valueExpr":   "id",
+                "displayExpr": "name"
+            },
         },
         {
             "alignment": 'center',
@@ -1236,12 +1233,6 @@ export class SupplierMasterAuditTrailComponent implements OnInit, AfterViewInit 
             "alignment": 'center',
             "dataField": 'whoModified',
             "caption":   lang.REVISED_BY,
-            //// "cellTemplate": (container, options) => {
-            ////     if (options.data.whoModified) {
-            ////         container.append(`${options.data.whoModified} `);
-            ////         container.append($compile(`<i class="glyphicon glyphicon-info-sign show-pointer" ng-click="vm.drilldownRevisedBy(${options.rowIndex})"></i>`)($scope));
-            ////     }
-            //// }
         },
         {
             "alignment": 'center',
@@ -1471,12 +1462,6 @@ export class SupplierMasterAuditTrailComponent implements OnInit, AfterViewInit 
             "alignment": 'center',
             "dataField": 'loginid',
             "caption":   lang.REVISED_BY,
-            //// "cellTemplate": (container, options) => {
-            ////     if (options.data.loginid) {
-            ////         container.append(`${options.data.loginid} `);
-            ////         container.append($compile(`<i class="glyphicon glyphicon-info-sign show-pointer" ng-click="vm.drilldownRevisedBy(${options.rowIndex})"></i>`)($scope));
-            ////     }
-            //// }
         },
         {
             "alignment": 'center',
@@ -1519,21 +1504,15 @@ export class SupplierMasterAuditTrailComponent implements OnInit, AfterViewInit 
     }
 
     showDocumentByRowIndex(rowIndex: number): void {
-        let gridInstance = this.lowerListGrid.getGridInstance();
-        let rows = gridInstance.getVisibleRows();
-        let clickedRowData = rows[rowIndex];
+        let gridInstance: dxDataGrid = this.lowerListGrid.getGridInstance();
+        let rows: Row<SupplierHistoryResponseInt, SupplierHistoryResponseInt>[] = gridInstance.getVisibleRows();
+        let clickedRowData: Row<SupplierHistoryResponseInt, SupplierHistoryResponseInt> = rows[rowIndex];
         if (clickedRowData && clickedRowData.data) {
             this.downloadFile(clickedRowData.data);
         }
     }
 
     downloadFile(data: any): void {
-        ////code copied from upperList
-        //// let self = this;
-        //// let url = this.angularDataService.API_BASE_URL + 'downloadDMDocument';
-        //// if (!data) {
-        ////     return Promise.resolve();
-        //// }
         let downloadFileParams: any = {};
         downloadFileParams.dmsn = data.dmsn;
         downloadFileParams.docRev = data.docRev;
@@ -1542,59 +1521,13 @@ export class SupplierMasterAuditTrailComponent implements OnInit, AfterViewInit 
         downloadFileParams.useDmDocument = true;
         // downloadFileParams._csrf = this.xsrf;
         this.tipDownloadFileComponent.downloadFileFromServer({method: "POST", name: 'downloadDMDocument', fields: downloadFileParams});
-        //// let businessUnit = data.businessUnit ? data.businessUnit : this.userData.businessUnit;
-        //// this.angularDataService.updateRequests(false);
-        //// return this.$http({
-        ////     "method":  'POST',
-        ////     "url":     url,
-        ////     "data":    'dmsn=' + data.dmsn + '&docRev=' + data.docRev + '&fileName=' + data.filename + '&businessUnit=' + businessUnit + '&useDmDocument=' + true + '&_csrf=' + data._csrf,
-        ////     "headers": {
-        ////         'Content-Type': 'application/x-www-form-urlencoded; charset=UTF-8',
-        ////         'Accept':       'text/html, */*'
-        ////     },
-        ////     "responseType": 'arraybuffer'
-        //// }).then(function (resp, status) {
-        ////     self.angularDataService.updateReponses(false); ////Hide load panel
-        ////     let respData = resp.data;
-        ////     console.log('success');
-        ////     let headers = new Headers();
-
-        ////     var filename = headers['x-filename'];
-        ////     var contentType = headers['content-type'];
-
-        ////     var linkElement = document.createElement('a');
-        ////     try {
-        ////         var blob = new Blob([ respData ], {
-        ////             "type": contentType
-        ////         });
-        ////         var downloadUrl = window.URL.createObjectURL(blob);
-
-        ////         linkElement.setAttribute('href', downloadUrl);
-        ////         linkElement.setAttribute("download", data.filename);
-
-        ////         var clickEvent = new MouseEvent("click", {
-        ////             "view":       window,
-        ////             "bubbles":    true,
-        ////             "cancelable": false
-        ////         });
-        ////         linkElement.dispatchEvent(clickEvent);
-        ////     } catch (ex) {
-        ////         console.log(ex);
-        ////     }
-        ////     return true;
-        //// },
-        //// function (err) {
-        ////     self.angularDataService.updateReponses(false);
-        ////     console.log('error');
-        ////     return false;
-        //// });
     }
     
     openSupplierMasterAuditTrail(supplierNumber: string, siteCode: string, businessUnit: string, activateSupplierBySiteCode: boolean, srCategory: string, instanceName: string = DEFAULT_INSTANCE_NAME): void {
-        let instance = SupplierMasterAuditTrailInstances[instanceName];
-        if (instance == null) {
-            instance = SupplierMasterAuditTrailInstances[DEFAULT_INSTANCE_NAME];
-        }
-        instance.initialize(supplierNumber, siteCode, businessUnit, activateSupplierBySiteCode, srCategory);
+        // let instance = SupplierMasterAuditTrailInstances[instanceName];
+        // if (instance == null) {
+        //     instance = SupplierMasterAuditTrailInstances[DEFAULT_INSTANCE_NAME];
+        // }
+        this.initialize(supplierNumber, siteCode, businessUnit, activateSupplierBySiteCode, srCategory);
     }
 }
