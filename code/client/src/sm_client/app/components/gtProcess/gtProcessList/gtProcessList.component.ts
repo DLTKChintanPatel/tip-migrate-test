@@ -22,12 +22,12 @@ import { listNullOrEmpty } from 'src/sm_client/app/utils/listUtils';
 import { TipPivotGridComponent } from '../../tipBasicComponents/tip-pivot-grid/tip-pivot-grid.component';
 import PivotGridDataSource from 'devextreme/ui/pivot_grid/data_source';
 import { showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
-import { QueryRequestDTO } from 'src/sm_client/app/common/dataservice/dto/queryRequestDTO.model';
 import { frmtDateToDate } from 'src/sm_client/app/utils/dateUtils';
 import { CleanUpEvents, StateTransitionInfo } from '../../baseComponent.controller';
 import { GtProcessItemDTO } from 'src/sm_client/app/common/dataservice/dto/gtProcessItemDTO.model';
 import { QueryBuilderConfig, QueryBuilderField, QueryBuilderQueryType, QueryParamsType, QuerySourceType } from '../../tipBasicComponents/query-builder/query-builder.types';
 import { NotificationService } from 'src/sm_client/app/common/notification/notification.svc';
+import DataSource from 'devextreme/data/data_source';
 
 @Component({
     selector: 'gt-process-list',
@@ -39,8 +39,8 @@ export class GtProcessListComponent extends GtProcessCommonController implements
     gtProcessGenericName: GRID_CONTAINERS_GENERIC_NAMES;
     gtTypeList: string[];
     stockroomList: string[];
-    gtype: any; /* TODO: type check during testing */
-    stockRoom: any; /* TODO: type check during testing */
+    gtype: string;
+    stockRoom: string;
     addCol: {[key: string]: QueryBuilderField;};
     queryArg: QueryBuilderConfig;
     gtProcessGridConfig: TipGridConfig<GtProcessItemDTO>;
@@ -66,8 +66,6 @@ export class GtProcessListComponent extends GtProcessCommonController implements
 
         this.gtTypeList = [ '' ];
         this.stockroomList = [ '' ];
-
-        this.getStockRoomLocation();
 
         this.gtype = this.userData.gtData.gtype;
         this.stockRoom = this.userData.gtData.stockRoom;
@@ -102,6 +100,11 @@ export class GtProcessListComponent extends GtProcessCommonController implements
             "addCol":       this.addCol
         };
 
+        this.domain.gtMapSource = new DataSource( {
+            "store":    this.domain.gtProcessListGridData,
+            "paginate": false
+        } );
+
         var self = this;
 
         this.subscribeToEventQueueService(this.domain, 'GT_PROCESS_CHANGED', () => {
@@ -116,7 +119,9 @@ export class GtProcessListComponent extends GtProcessCommonController implements
 
         $log.info("gtProcessListController userData: ", this.userData);
 
-        this.init();
+        this.initialization();
+
+        this.getStockRoomLocation();
     }
     ngOnDestroy(): void {
         super.onDestroy();
@@ -124,19 +129,10 @@ export class GtProcessListComponent extends GtProcessCommonController implements
     ngAfterViewInit(): void {
         this.domain.gtProcessDataGrid = this.gtProcessDataGrid;
         this.gtProcessGridHelper = new GridHelper(this.tipSharedService.dataService, this.gtProcessGridContainer, this.gtProcessGenericName, this.gtProcessDataGrid.getGridInstance());
-        this.gtProcessDataSource = new TipGridDataSource(
-            this.domain.getGtProcessListGridData.bind(this.domain),
-            this.domain.getCurrentGtGridResults.bind(this.domain),
-            this.domain.getGtSelectRow.bind(this.domain),
-            this.domain.getCurrentGtIndex.bind(this.domain),
-            this.domain.setCurrentGtGridResults.bind(this.domain),
-            this.domain.setGtSelectRow.bind(this.domain),
-            this.domain.setCurrentGtIndex.bind(this.domain)
-        );
         this.gtProcessGridConfig = this.getGridConfig(this);
     }
 
-    init(): void {
+    initialization(): void {
         super.initialize();
         if ( this.userData.gtData && this.userData.gtData.gtPwadmin) {
             this.initialLoad();
@@ -153,9 +149,9 @@ export class GtProcessListComponent extends GtProcessCommonController implements
             this.buildPmStatusChoices();
             this.buildPmTypeChoices();
         }
-        setTimeout(() => {
+        // setTimeout(() => {
             this.changeProcessChoice();
-        }, 0);
+        // }, 0);
     }
 
     getStockRoomLocation (): Subscription {
@@ -291,22 +287,6 @@ export class GtProcessListComponent extends GtProcessCommonController implements
             if (lodash.isEmpty(this.domain.calStatus)) {
                 this.domain.calStatus = "W";
             }
-            // fix columns
-            // let grid = getGridInstance( this.gtProcessGridContainer );
-            // grid.beginUpdate();
-            // grid.columnOption( "pmType", "visible", false);
-            // grid.columnOption( "commRefNum", "visible", false);
-            // grid.columnOption( "pmDueDate", "visible", false);
-            // grid.columnOption( "nextPmDate", "visible", false);
-            // grid.columnOption( "crCalDueDate", "visible", true);
-            // grid.columnOption( "nextCalDate", "visible", true);
-            // grid.columnOption( "crSiteCode", "visible", true);
-            // grid.columnOption( "calAdjReq", "visible", true);
-            // grid.columnOption( "toolFamily", "visible", false);
-            // grid.columnOption( "gtPmSn", "visible", false);
-            // grid.columnOption( "modelNum", "visible", true);
-            // grid.columnOption( "owningDepartment", "visible", true);
-            // grid.endUpdate();
         }
         if (this.domain.processChoice == 'P') {
             if (lodash.isEmpty(this.domain.pmStatus)) {
@@ -324,22 +304,6 @@ export class GtProcessListComponent extends GtProcessCommonController implements
                     'Interval'
                 ];
             }
-            // fix columns
-            // let grid = getGridInstance( this.gtProcessGridContainer );
-            // grid.beginUpdate();
-            // grid.columnOption( "pmType", "visible", true);
-            // grid.columnOption( "commRefNum", "visible", true);
-            // grid.columnOption( "pmDueDate", "visible", true);
-            // grid.columnOption( "nextPmDate", "visible", true);
-            // grid.columnOption( "crCalDueDate", "visible", false);
-            // grid.columnOption( "nextCalDate", "visible", false);
-            // grid.columnOption( "crSiteCode", "visible", false);
-            // grid.columnOption( "calAdjReq", "visible", false);
-            // grid.columnOption( "toolFamily", "visible", true);
-            // grid.columnOption( "gtPmSn", "visible", true);
-            // grid.columnOption( "modelNum", "visible", false);
-            // grid.columnOption( "owningDepartment", "visible", false);
-            // grid.endUpdate();
         }
     }
 
@@ -351,12 +315,6 @@ export class GtProcessListComponent extends GtProcessCommonController implements
         gridConfig.editing = {
             "mode": 'row'
         };
-        /* gridConfig.bindingOptions = {
-            "dataSource":            'vm.results',
-            'editing.allowUpdating': false,
-            'editing.allowDeleting': false,
-            'editing.allowAdding':   false,
-        }; */
         gridConfig.selection = {
             "mode": 'multiple'
         };
@@ -369,17 +327,35 @@ export class GtProcessListComponent extends GtProcessCommonController implements
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = ( e ) => {
             $log.info( 'onContentReady', e );
-            e.component.beginUpdate();
             superOnContentReady( e );
-            this.gtProcessDataSource.initializeSelectionOnContentReady(e.component, {
-                forceSelection: true,
-                changeRecordSelection: this.changeSelectedRow.bind(this)
-            });
-            this.gtProcessDataSource.applyFilterAndSortingChanges(e.component, {
-                changeRecordSelection: this.changeSelectedRow.bind(this)
-            });
-            e.component.endUpdate();
-            this.gtProcessDataSource.storeState(e.component, this.domain.setGtProcessListGridState.bind(this.domain));
+            let dataGrid: dxDataGrid = this.gtProcessDataGrid.getGridInstance();
+
+            let filter = dataGrid.getCombinedFilter();
+            $log.info( 'filter', filter );
+            let sortOptions = dataGrid.getDataSource() ? dataGrid.getDataSource().sort() : null;
+
+            var lastSelectedRow = this.domain.gtSelectRow;
+            var keys = dataGrid.getSelectedRowKeys();
+            if ( keys.length == 0 && lastSelectedRow == null ) {
+                e.component.selectRowsByIndexes( [0] );
+                this.domain.gtSelectRow = e.component.getSelectedRowsData()[0];
+            }
+
+            this.domain.gtMapSource.filter( filter ? filter : null );
+            this.domain.gtMapSource.sort( sortOptions ? sortOptions : null );
+
+            this.domain.currentGtGridResults = this.domain.gtMapSource.store()._array.slice();
+
+            if ( filter || sortOptions ) {
+                this.domain.gtMapSource.load()
+                    .done( function ( items ) {
+                        $log.info( 'My filtered datasource', items );
+                        this.domain.currentGtGridResults = items;
+                        this.domain.currentGtRecordIndex = this.domain.currentGtGridResults.indexOf(this.domain.gtSelectRow);
+                    } );
+            } else {
+                this.domain.currentGtRecordIndex = this.domain.currentGtGridResults.indexOf(this.domain.gtSelectRow);
+            }
         };
         gridConfig.onSelectionChanged = ( e ) => {
             $log.info( 'onSelectionChanged', e );
@@ -392,24 +368,14 @@ export class GtProcessListComponent extends GtProcessCommonController implements
                     clearTimeout(this.clickTimer);
                     this.clickTimer = null;
                     this.lastRowCLickedId = e.rowIndex;
-                    // console.log('double');
                     this.listGridSelect(e.data, true);
-                    //self.scope.$emit("DM_Record_Selected", e.data, true);
                 } else {
                     this.clickTimer = setTimeout(() => {
-                        // console.log('single');
                         this.listGridSelect(e.data, false);
-                        //self.scope.$emit("DM_Record_Selected", e.data, false);
                     }, 350);
                 }
                 this.lastRowCLickedId = e.rowIndex;
             }
-            // if ( e.key ) {
-            //     self.domain.gtSelectRow = e.key;
-            //     //self.navigateToTab();
-            //     //this.$scope.$parent.vm.userSelectedGtRow();
-            // }
-            // self.listGridSelect(e.data, true);
         };
         gridConfig.stateStoring = this.gtProcessGridHelper.initGridStateStoring( this.domain.getGtProcessListGridState() );
         gridConfig.toolbar = this.gtProcessGridHelper.getToolBarConfig(gridConfig.columns);
@@ -451,18 +417,14 @@ export class GtProcessListComponent extends GtProcessCommonController implements
             } else {
                 this.domain.gtProcessListGridData = data.records;
                 for (let item of this.domain.gtProcessListGridData) {
-                    // item.startDate = frmtDateToDate(item.startDate);
                     item.pmDueDate = frmtDateToDate(item.pmDueDate);
                     item.nextPmDate = frmtDateToDate(item.nextPmDate);
-                    // item.crCalDueDate = frmtDateToDate(item.crCalDueDate);
-                    // item.nextCalDate  = frmtDateToDate(item.nextCalDate);
-                    // item.completeDate = frmtDateToDate(item.completeDate);
                 }
                 this.domain.currentProcessChoice = this.domain.processChoice;
-                /* this.domain.gtMapSource = new DevExpress.data.DataSource( {
+                this.domain.gtMapSource = new DataSource( {
                     "store":    this.domain.gtProcessListGridData,
                     "paginate": false
-                } ); */
+                } );
                 if ( lodash.size(this.domain.gtProcessListGridData) > 0 ) {
                     this.domain.gtSelectRow = null;
                     this.domain.currentGtRecordIndex = 0;
@@ -482,10 +444,7 @@ export class GtProcessListComponent extends GtProcessCommonController implements
                 this.domain.currentGtRecordIndex = this.domain.currentGtGridResults.indexOf(rowData);
             }
             this.domain.gtSelectRow = rowData;
-            // this.domain.gtSelectRow = this.domain.currentGtGridResults[this.domain.currentGtRecordIndex];
-            // self.domain.setSelectedListRow(rowData);
             this.changeSelectedRow();
-            // self.domain.setNcType({});
 
             let request = {
                 "businessUnit": this.userData.businessUnit,
@@ -504,14 +463,11 @@ export class GtProcessListComponent extends GtProcessCommonController implements
                         this.domain.selectedGtProcessData = data;
                         this.domain.gtCalRecord = data.gtCalRecord;
 
-                        //this.domain.toolCriteria = data.toolCriteria;
                         this.domain.setToolCriteria(data.toolCriteria);
                         this.domain.setOperationStatusList(data.operationStatusList);
                         this.domain.gtToolUsageData = lodash.isEmpty(data.gtToolUsage) ? [] : data.gtToolUsage;
                         this.domain.gtCritRequiredTools = lodash.isEmpty(data.requiredTools) ? [] : data.requiredTools;
-                        // super.setHeaderInfo(data.ncRecord, this.parentScope);
                         if (navigateToPage) {
-                            //this.navigateToIdentification();
                             this.navigateToState('app.gtprocess.gtprocessident');
                         }
                     }
@@ -543,6 +499,6 @@ export class GtProcessListComponent extends GtProcessCommonController implements
     }
 
     warningClickOk(): void {
-        // TOOD: placeholder function used only in html
+        // TODO: placeholder function used only in html
     }
 }

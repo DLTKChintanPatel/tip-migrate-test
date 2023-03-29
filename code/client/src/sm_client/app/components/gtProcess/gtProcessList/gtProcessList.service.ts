@@ -9,9 +9,9 @@ import { Observable } from 'rxjs';
 import { GtProcessResponseListDTO } from 'src/sm_client/app/common/dataservice/dto/gtProcessResponseListDTO.model';
 import { map } from 'rxjs/operators';
 import { BaseRequestDTO } from 'src/sm_client/app/common/dataservice/dto/baseRequestDTO.model';
-import { GtStockRoomListResponseDTO } from 'src/sm_client/app/common/dataservice/dto/gtStockRoomListResponseDTO.model';
 import { GtProcessRequestDTO } from 'src/sm_client/app/common/dataservice/dto/gtProcessRequestDTO.model';
 import { GtProcessResponseDTO } from 'src/sm_client/app/common/dataservice/dto/gtProcessResponseDTO.model';
+import { GtStockRoomListResponse } from 'src/sm_client/app/common/dataservice/dto/gtStockRoomListResponse.model';
 
 @Injectable({
     providedIn: 'root',
@@ -27,9 +27,9 @@ export class GtProcessListService {
             .pipe(map(response => response.body));
     }
 
-    getToolTypeToStockRoom(params: BaseRequestDTO): Observable<GtStockRoomListResponseDTO> {
+    getToolTypeToStockRoom(params: BaseRequestDTO): Observable<GtStockRoomListResponse> {
         return this.angularDataService.getToolTypeToStockRoom(params)
-            .pipe(map(response => response.body));
+            .pipe(map(response => response));
     }
 
     getgtProcessData(params: GtProcessRequestDTO): Observable<GtProcessResponseDTO> {

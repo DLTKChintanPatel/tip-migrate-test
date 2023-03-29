@@ -2496,6 +2496,7 @@ import { SkillLevelListByLogInIdRequestDTO } from './dto/skillLevelListByLogInId
 import { SkillLevelListByLoginIdResponseDTO } from './dto/skillLevelListByLoginIdResponseDTO.model';
 import { DeleteGtProcessRowRequestDTO } from './dto/deleteGtProcessRowRequestDTO.model';
 import { GtProcessResponseListDTO } from './dto/gtProcessResponseListDTO.model';
+import { GtStockRoomListResponse } from './dto/gtStockRoomListResponse.model';
 
 const HTTP = new WeakMap();
 const Q = new WeakMap();
@@ -4459,7 +4460,7 @@ export class AngularDataService {
     }
 
     getToolTypeToStockRoom(params: BaseRequestDTO) {
-        return this.doPut<GtStockRoomListResponseDTO>("gt/toolTypeStockRoomRel", params).pipe(map(response => response.body));
+        return this.doPut<GtStockRoomListResponse>("gt/toolTypeStockRoomRel", params).pipe(map(response => response.body));
     }
 
 
