@@ -3,6 +3,8 @@ package com.tiptech.tipqadatamodel.dto;
 
 import java.math.BigDecimal;
 import java.util.Date;
+
+import com.fasterxml.jackson.annotation.JsonProperty;
 import lombok.Getter;
 import lombok.Setter;
 
@@ -22,6 +24,7 @@ public class MaterialAllocationWorkOrderDTO {
     private String partDesc;
     private String traceBySerialNumber;
 
+    @JsonProperty("isSerialized")
     private boolean isSerialized;
     
     public MaterialAllocationWorkOrderDTO(Object[] element) {
