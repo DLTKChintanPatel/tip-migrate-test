@@ -9,6 +9,7 @@ import { GridModule } from "../tipBasicComponents/grid/grid.module";
 import { TipDownloadFileModule } from "../tipBasicComponents/tip-download-file/tip-download-file.module";
 import { GtProcessIdentModule } from "./gtProcessIdent/gtProcessIdent.module";
 import { GtProcessToolCriteriaModule } from "./gtProcessToolCriteria/gtProcessToolCriteria.module";
+import { GtProcessPmResultModule } from "./gtProcessPmResult/gtProcessPmResult.module";
 
 @NgModule({
   imports: [
@@ -24,6 +25,7 @@ import { GtProcessToolCriteriaModule } from "./gtProcessToolCriteria/gtProcessTo
     }),
     GtProcessIdentModule,
     GtProcessToolCriteriaModule,
+    GtProcessPmResultModule,
   ],
   declarations: [ GtProcess ],
   entryComponents: []
