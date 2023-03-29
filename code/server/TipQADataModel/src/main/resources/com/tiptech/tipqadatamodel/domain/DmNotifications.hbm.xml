@@ -16,7 +16,7 @@
       </column>
     </property>
     <property name="approvalGroup" type="string">
-      <column length="8" name="APPROVAL_GROUP" not-null="true">
+      <column length="8" name="APPROVAL_GROUP">
         <comment>Approval Group: A user-defined alpha numeric ID that denotes the Group or Groups that would approve NC and/or CA actions. Individual people can be
                 assigned to one or many approval Groups.</comment>
       </column>
@@ -67,7 +67,7 @@
 
   <database-object>
     <create>
-      CREATE UNIQUE INDEX "DM_NOTIFICATIONS01" ON "DM_NOTIFICATIONS" ("DMSN", "APPROVAL_GROUP", "DOC_REV", "BUSINESS_UNIT") 
+      CREATE UNIQUE INDEX "DM_NOTIFICATIONS01" ON "DM_NOTIFICATIONS" ("DMSN", "DOC_REV", "BUSINESS_UNIT")
     </create>
     <drop></drop>
   </database-object>

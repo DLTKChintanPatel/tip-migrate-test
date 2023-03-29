@@ -30,6 +30,14 @@ public class DmNotifications  extends DomainBase {
      private String docRev;
      private String Status;
      private String isVerified;
+
+     private String supplier;
+
+     private String supplierName;
+
+     private String customer;
+
+     private String customerName;
      
 
     public DmNotifications() {
@@ -143,9 +151,37 @@ public class DmNotifications  extends DomainBase {
         this.isVerified = isVerified;
     }
 
+    public String getSupplier() {
+        return supplier;
+    }
 
-   
+    public void setSupplier(String supplier) {
+        this.supplier = supplier;
+    }
 
+    public String getSupplierName() {
+        return supplierName;
+    }
+
+    public void setSupplierName(String supplierName) {
+        this.supplierName = supplierName;
+    }
+
+    public String getCustomer() {
+        return customer;
+    }
+
+    public void setCustomer(String customer) {
+        this.customer = customer;
+    }
+
+    public String getCustomerName() {
+        return customerName;
+    }
+
+    public void setCustomerName(String customerName) {
+        this.customerName = customerName;
+    }
 }
 
 

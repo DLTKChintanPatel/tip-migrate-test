@@ -2103,13 +2103,13 @@ public class DMDocumentService {
                 
                 List<DmNotifications> notificationList = getDmWrNotificationList(dmDocument.getDmTypeCode(),
                         dmDocument.getDmsn(), dmDocument.getDocRev(), req.getBusinessUnit(),
-                        dmDocument.getDeptNumber());
+                        dmDocument.getDeptNumber(), req.getSuppliers(), req.getCustomers());
                 for(DmNotifications note : notificationList) {
-                    DmNotifications exst = dmNotificationsDAO.getDmNotifications(note.getDmsn(),
-                            note.getApprovalGroup(), businessUnits);
-                    if(isNull(exst)) {
+//                    DmNotifications exst = dmNotificationsDAO.getDmNotifications(note.getDmsn(),
+//                            note.getApprovalGroup(), businessUnits);
+//                    if(isNull(exst)) {
                         dmNotificationsDAO.saveOrUpdateDmNotifications(note);
-                    }
+//                    }
                 }
                 
                 response.setDmNotifications(dmNotificationsDAO.getDmNotifications(businessUnits, req.getDmsn()));
@@ -2598,7 +2598,7 @@ public class DMDocumentService {
     }
     
     public List<DmNotifications> getDmWrNotificationList(String typeCode, long dmsn, String docRev, String businessUnit,
-                                                         String deptNumber) {
+                                                         String deptNumber, DmSupplierDTO[] suppliers, DmCustomersDTO[] customers) {
         List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(businessUnit);
         Set<DmNotifications> dmNotificationList = new LinkedHashSet<>(); 
         
@@ -2636,6 +2636,33 @@ public class DMDocumentService {
             for(GDepartmentToAprovals typeTemp : typeToDep){
                 if(typeTemp.getNotification().equals("T")){
                     DmNotifications dmNotification = new DmNotifications(0, dmsn, typeTemp.getApprovalGroup(),
+                            businessUnit, 1L, null, null, null, docRev, null, "T");
+                    dmNotificationList.add(dmNotification);
+                }
+            }
+        }
+
+        //get list from suppliers
+        if(suppliers.length > 0){
+            System.out.println("Here is the suppliers ===========>>"+suppliers.toString());
+            for(int i=0;i<suppliers.length; i++){
+                System.out.println("supplier notification===>>"+suppliers[i].getNotification() +" supplier info====>"+suppliers[i].getSupplier());
+                if("T".equals(suppliers[i].getNotification())){
+                    DmNotifications dmNotification = new DmNotifications(0, dmsn, "NA",
+                            businessUnit, 1L, null, null, null, docRev, null, "T");
+                    dmNotificationList.add(dmNotification);
+                }
+            }
+        }
+
+        //get list from customers
+        if(customers.length > 0){
+            System.out.println("Here are the customers ==========>>"+customers.toString());
+            for(int i=0;i<customers.length;i++){
+                System.out.println("customer ======>"+customers[i].toString());
+                if("T".equals(customers[i].getNotification())){
+                    System.out.println("customer ======>"+customers[i].getCustomerNumber());
+                    DmNotifications dmNotification = new DmNotifications(0, dmsn, "NA",
                             businessUnit, 1L, null, null, null, docRev, null, "T");
                     dmNotificationList.add(dmNotification);
                 }
