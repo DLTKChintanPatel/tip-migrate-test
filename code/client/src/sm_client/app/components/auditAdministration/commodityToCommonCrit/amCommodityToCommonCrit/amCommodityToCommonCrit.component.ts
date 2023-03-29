@@ -230,7 +230,7 @@ export class AmCommodityToCommonCrit extends AmCommodityToCommoncritCommonContro
             $log.info('rowPrepared', e);
             if (e.rowType != 'data')
                 return;
-            (e.rowElement as any).addClass('myRow').data('keyValue', e.key);
+            $(e.rowElement).addClass('myRow').data('keyValue', e.key);
         };
 
         gridConfig.onEditingStart = (row) => {

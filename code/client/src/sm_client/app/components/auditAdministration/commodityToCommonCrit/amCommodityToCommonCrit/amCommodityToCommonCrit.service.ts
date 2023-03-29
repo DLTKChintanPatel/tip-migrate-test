@@ -22,7 +22,9 @@ export class AmCommodityToCommonCritService {
             {
                 alignment: 'center',
                 dataField: 'critCode',
-                caption: lang['COMMON_CRITERIA_CODE']
+                caption: lang['COMMON_CRITERIA_CODE'],
+                cellTemplate: "critCodeViewTemplate",
+                editCellTemplate: "critCodeEditTemplate"
             }, 
             {
                 alignment: 'center',
