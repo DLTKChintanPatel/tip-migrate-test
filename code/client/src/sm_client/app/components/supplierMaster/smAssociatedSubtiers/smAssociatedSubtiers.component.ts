@@ -17,7 +17,7 @@ import { SubtierSupplierListItemDTO } from 'src/sm_client/app/common/dataservice
 import { SubtierSupplierDeleteDTO } from 'src/sm_client/app/common/dataservice/dto/subtierSupplierDeleteDTO.model';
 import { SubtierSupplierAddDTO } from 'src/sm_client/app/common/dataservice/dto/subtierSupplierAddDTO.model';
 import { SupplierListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/supplierListRequestDTO.model';
-import dxDataGrid from 'devextreme/ui/data_grid';
+import dxDataGrid, { ContentReadyEvent, SelectionChangedEvent } from 'devextreme/ui/data_grid';
 
 @Component({
     selector: 'sm-associated-subtiers',
@@ -35,8 +35,6 @@ export class SmAssociatedSubtiersComponent extends SupplierMasterCommonControlle
     isSmAssocSubViewOnly: boolean;
     subtAdd: boolean;
     subtDel: boolean;
-    subtSave: boolean;
-    subtCancel: boolean;
     supplierFindForm = new LazyLoadedChildHelper<SupplierFindFormComponent>();
     @ViewChild(SupplierFindFormComponent) set supplierFindFormInit(element: SupplierFindFormComponent) {
         this.supplierFindForm.componentSetter(element);
@@ -50,7 +48,6 @@ export class SmAssociatedSubtiersComponent extends SupplierMasterCommonControlle
 
     ngOnInit(): void {
         super.onInit();
-        this.name = "smAssociatedSubtiers";
         this.stateName =this.tipSharedService.stateInfoService.getCurrentState();
         this.smAssociatedSubtiersGridContainer =  GRID_CONTAINERS_GENERIC_NAMES.SUPPLIER_MASTER_ASSOCIATED_SUBTIERS_GRID_CONTAINER;
         this.smAssociatedSubtiersGenericName = GRID_CONTAINERS_GENERIC_NAMES.SUPPLIER_MASTER_ASSOCIATED_SUBTIERS_GENERIC_NAME;
@@ -72,15 +69,12 @@ export class SmAssociatedSubtiersComponent extends SupplierMasterCommonControlle
 
         this.subtAdd = true;
         this.subtDel = false;
-        this.subtSave = false;
-        this.subtCancel = false;
-        this.checkPrerequisites();
 
         this.loadSMAssociatedSubtiersGrid();
         this.applyMenuItemAccess();
 
         this.subscribeToEventQueueService(this.domain, 'SITE_CODE_CHANGED',() => {
-            //this variable is a workaround to access scope variable in events
+            // this variable is a workaround to access scope variable in events
             if (this.domain.currentSupplier.businessUnit != this.userData.businessUnit || this.domain.currentSupplier.rstatus != 'A') {
                 this.domain.setSupplierReadOnly(true);
                 this.setScreenViewOnly();
@@ -104,7 +98,7 @@ export class SmAssociatedSubtiersComponent extends SupplierMasterCommonControlle
         });
 
         this.subscribeToEventQueueService(this.domain, 'SUPPLIER_CHANGED',() => {
-            //this variable is a workaround to access scope variable in events
+            // this variable is a workaround to access scope variable in events
             if (this.domain.currentSupplier.businessUnit != this.userData.businessUnit || this.domain.currentSupplier.rstatus != 'A') {
                 this.domain.setSupplierReadOnly(true);
                 this.setScreenViewOnly();
@@ -159,47 +153,12 @@ export class SmAssociatedSubtiersComponent extends SupplierMasterCommonControlle
         this.gridCanEdit = false;
     }
 
-    isGridEditable(): boolean {
-        return this.gridCanEdit;
+    cancelSubtierClick(): void {
+        this.uiRouter.stateService.reload();
     }
 
-    getListGridConfig(): TipGridConfig<SubtierSupplierListItemDTO> {
-        let gridConfig: TipGridConfig<SubtierSupplierListItemDTO> = GridComponent.getGridDefaultConfig(this.smAssociatedSubtiersGridContainer);   //Load default config from Grid Component
-        gridConfig.columns = this.smAssociatedSubtiersService.getListGridColumns(this.vari[0]);
-        gridConfig.selection =  { "mode": 'single' };
-        gridConfig.editing = {
-            "mode":        'row',
-            "allowUpdating": this.isGridEditable.bind(this),
-            "allowDeleting": this.isGridEditable.bind(this),
-            "allowAdding": this.isGridEditable.bind(this),
-        };
-        let superOnContentReady = gridConfig.onContentReady;
-        gridConfig.onContentReady = (e) => {
-            $log.info('onContentReady', e);
-            superOnContentReady(e);
-            e.component.selectRowsByIndexes([0]);
-            let keys: SubtierSupplierListItemDTO[] = e.component.getSelectedRowKeys();
-            if (keys.length == 0) {
-                e.component.selectRowsByIndexes([0]);
-                let rowData: SubtierSupplierListItemDTO = e.component.getSelectedRowsData()[0];
-                if (rowData) {
-                    super.setHeaderInfo(rowData);
-                }
-            }
-        };
-        gridConfig.onSelectionChanged = (e) => {
-            $log.info('onSelectionChanged', e);
-            if (e.selectedRowsData.length) {
-                if (e.selectedRowsData[0].tier == 1) {
-                    this.subtDel = true;
-                } else {
-                    this.subtDel = false;
-                }
-            }
-        };
-        gridConfig.stateStoring = this.smAssociatedSubtiersGridHelper.initGridStateStoring()
-        gridConfig.toolbar = this.smAssociatedSubtiersGridHelper.getToolBarConfig(gridConfig.columns);
-        return gridConfig;
+    isGridEditable(): boolean {
+        return this.gridCanEdit;
     }
 
     loadSMAssociatedSubtiersGrid(): void {
@@ -219,6 +178,36 @@ export class SmAssociatedSubtiersComponent extends SupplierMasterCommonControlle
                 }
             }
         });
+    }
+
+    getListGridConfig(): TipGridConfig<SubtierSupplierListItemDTO> {
+        let gridConfig: TipGridConfig<SubtierSupplierListItemDTO> = GridComponent.getGridDefaultConfig(this.smAssociatedSubtiersGridContainer);
+        gridConfig.columns = this.smAssociatedSubtiersService.getListGridColumns(this.vari[0]);
+        gridConfig.selection =  { "mode": 'single' };
+        gridConfig.editing ={ "mode": 'row' };
+        let superOnContentReady = gridConfig.onContentReady;
+        gridConfig.onContentReady = (e: ContentReadyEvent<SubtierSupplierListItemDTO, SubtierSupplierListItemDTO>) => {
+            $log.info('onContentReady', e);
+            superOnContentReady(e);
+            e.component.selectRowsByIndexes([0]);
+            let keys: SubtierSupplierListItemDTO[] = e.component.getSelectedRowKeys();
+            if (keys.length == 0) {
+                e.component.selectRowsByIndexes([0]);
+            }
+        };
+        gridConfig.onSelectionChanged = (e: SelectionChangedEvent<SubtierSupplierListItemDTO, SubtierSupplierListItemDTO>) => {
+            $log.info('onSelectionChanged', e);
+            if (e.selectedRowsData.length) {
+                if ((Number)(e.selectedRowsData[0].tier) == 1) {
+                    this.subtDel = true;
+                } else {
+                    this.subtDel = false;
+                }
+            }
+        };
+        gridConfig.stateStoring = this.smAssociatedSubtiersGridHelper.initGridStateStoring();
+        gridConfig.toolbar = this.smAssociatedSubtiersGridHelper.getToolBarConfig(gridConfig.columns);
+        return gridConfig;
     }
 
     clickAdd(): void {
@@ -243,55 +232,7 @@ export class SmAssociatedSubtiersComponent extends SupplierMasterCommonControlle
             this.smAssociatedSubtiersGridData.unshift(supplierRowData);
             this.subtAdd = false;
             this.subtDel = false;
-            this.subtSave = true;
-            this.subtCancel = true;
             this.clickSave();
-        }
-    }
-
-    cancelSubtierClick(): void {
-        this.uiRouter.stateService.reload();
-    }
-
-    clickDelete(deleteConfirmed: boolean): void {
-        let dataGrid: dxDataGrid = this.smAssociatedSubtiersGrid.getGridInstance();
-        let rdata: SubtierSupplierListItemDTO[] = dataGrid.getSelectedRowsData();
-        $log.info('rdata length: ' + rdata.length);
-        if (rdata.length == 1) {
-            // Check that tier == 1, if not error
-            if ((Number)(rdata[0].tier) > 1) {
-                this.showMessageBox('SUBTIER_LEVEL_FAILURE', MESSAGE_DIALOG_BOX.OK);
-                return;
-            }
-            // Confirm the delete
-            if (!deleteConfirmed) {
-                this.showMessageBox('SUBTIER_DELETE_WARN', MESSAGE_DIALOG_BOX.YESNO).then(response => {
-                    if (response == MESSAGE_DIALOG_BOX.YES) {
-                        this.clickDelete(true);
-                    }
-                });
-                return;
-            }
-            let SubtierSupplierDeleteDTO: SubtierSupplierDeleteDTO = {
-                "supplierNumber":   this.domain.currentSupplierNumber,
-                "businessUnit":     this.userData.businessUnit,
-                "siteCode":         this.currentSiteCode,
-                "delSubtierNumber": rdata[0].supplierNumber
-            };
-            // make call to delete the subtier relationship
-            this.smAssociatedSubtiersService.delSupplierSubtier(SubtierSupplierDeleteDTO).subscribe(data => {
-                $log.info('Received: ', data);
-                if (data.message) {
-                    this.showMessageBox(data.message, MESSAGE_DIALOG_BOX.OK);
-                    return;
-                } else {
-                    this.smAssociatedSubtiersGridData = data.subtiers;
-                }
-            });
-            this.subtAdd = true;
-            this.subtDel = false;
-            this.subtSave = false;
-            this.subtCancel = false;
         }
     }
 
@@ -302,10 +243,6 @@ export class SmAssociatedSubtiersComponent extends SupplierMasterCommonControlle
         let newNum: string = this.smAssociatedSubtiersGridData.length > 0 ? this.smAssociatedSubtiersGridData[0].supplierNumber : null;
         if (!newNum) {
             this.showMessageBox('SUPPLIER_NUMBER_REQUIRED', MESSAGE_DIALOG_BOX.OK);
-            this.subtAdd = false;
-            this.subtDel = false;
-            this.subtSave = true;
-            this.subtCancel = true;
             return;
         }
         if (!this.currentSiteCode) {
@@ -313,8 +250,6 @@ export class SmAssociatedSubtiersComponent extends SupplierMasterCommonControlle
             dataGrid.cancelEditData();
             this.subtAdd = false;
             this.subtDel = false;
-            this.subtSave = false;
-            this.subtCancel = false;
             return;
         }
 
@@ -341,13 +276,9 @@ export class SmAssociatedSubtiersComponent extends SupplierMasterCommonControlle
                     dataGrid.cancelEditData();
                     this.subtAdd = true;
                     this.subtDel = false;
-                    this.subtSave = false;
-                    this.subtCancel = false;
                 } else {
                     this.subtAdd = false;
                     this.subtDel = false;
-                    this.subtSave = true;
-                    this.subtCancel = true;
                 }
                 this.showMessageBox(this.warningMessage, MESSAGE_DIALOG_BOX.OK);
                 return;
@@ -359,29 +290,43 @@ export class SmAssociatedSubtiersComponent extends SupplierMasterCommonControlle
         });
         this.subtAdd = true;
         this.subtDel = false;
-        this.subtSave = false;
-        this.subtCancel = false;
     }
 
-    clickCancel(): void {
+    clickDelete(deleteConfirmed: boolean): void {
         let dataGrid: dxDataGrid = this.smAssociatedSubtiersGrid.getGridInstance();
-        $log.info('cancelAddSubtier');
-        dataGrid.cancelEditData();
-        this.subtAdd = true;
-        this.subtDel = true;
-        this.subtSave = false;
-        this.subtCancel = false;
-    }
-
-    checkPrerequisites(): void {
-        if (lodash.isObject(this.currentSiteCode)) {
+        let rdata: SubtierSupplierListItemDTO[] = dataGrid.getSelectedRowsData();
+        $log.info('rdata length: ' + rdata.length);
+        if (rdata.length == 1) {
+            // Check that tier == 1, if not error
+            if ((Number)(rdata[0].tier) > 1) {
+                this.showMessageBox('SUBTIER_LEVEL_FAILURE', MESSAGE_DIALOG_BOX.OK);
+                return;
+            }
+            if (!deleteConfirmed) {
+                this.showMessageBox('SUBTIER_DELETE_WARN', MESSAGE_DIALOG_BOX.YESNO).then(response => {
+                    if (response == MESSAGE_DIALOG_BOX.YES) {
+                        this.clickDelete(true);
+                    }
+                });
+                return;
+            }
+            let SubtierSupplierDeleteDTO: SubtierSupplierDeleteDTO = {
+                "supplierNumber":   this.domain.currentSupplierNumber,
+                "businessUnit":     this.userData.businessUnit,
+                "siteCode":         this.currentSiteCode,
+                "delSubtierNumber": rdata[0].supplierNumber
+            };
+            this.smAssociatedSubtiersService.delSupplierSubtier(SubtierSupplierDeleteDTO).subscribe(data => {
+                $log.info('Received: ', data);
+                if (data.message) {
+                    this.showMessageBox(data.message, MESSAGE_DIALOG_BOX.OK);
+                    return;
+                } else {
+                    this.smAssociatedSubtiersGridData = data.subtiers;
+                }
+            });
             this.subtAdd = true;
-            this.uiRouter.stateService.go('error', { "data": "SITE_CODE not set" });
-            // angular.element('#warnMess').modal('show');
-        }
-        if (lodash.isObject(this.domain.currentSupplierNumber)) {
-            this.uiRouter.stateService.go('error', { "data": "SUPPLIER not set" });
-            // lodash.element('#warnMess').modal('show');
+            this.subtDel = false;
         }
     }
 }

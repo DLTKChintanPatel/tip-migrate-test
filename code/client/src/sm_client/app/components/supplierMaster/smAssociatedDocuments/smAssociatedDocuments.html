@@ -3,7 +3,7 @@
     <div id="SMListParentId" class="white-bk">
         <div class="row">
             <div class="col-sm-4">
-                <button type="button" class="btn btn-primary" (click)="initSubmitDocument()" [hidden]="internalUser || restrictCustomer" [disabled]="domain.dmPwadmin?.allowDocumentCreation == 'F'" attr.title="{{ vari[0].SUBMIT_DOC }}">
+                <button type="button" class="btn btn-primary" (click)="initSubmitDocument()" [hidden]="internalUser || restrictCustomer" [disabled]="isSmAssocViewOnly || domain.dmPwadmin?.allowDocumentCreation == 'F'" attr.title="{{ vari[0].SUBMIT_DOC }}">
                     <div class="fixed-length" style="width: 150px;">{{vari[0].SUBMIT_DOC}}</div>
                 </button>
                 <button class="btn btn-default" [hidden]="!internalUser || restrictCustomer" [disabled]="isSmAssocViewOnly" (click)="openDmDocumentFindForm()">

@@ -43,14 +43,13 @@
     <div class="modal-dialog" role="document" style="margin-top: 160px;">
         <div class="modal-content">
             <div class="modal-body">
-
                 <div class="row">
                     <div class="col-sm-4">
                         <label for="multiStatus" >{{vari[0].STATUS}}</label><span class="required">*</span>
                     </div>
                     <div class="col-sm-8">
                         <select class="input-sm" id="multiStatus" [(ngModel)]="multiStatus" (focus)="helpModalListener(vari[0].STATUS, 'Status_Code', '456f2fa0685c3cce90f718f4be61e4d7246c91511f9cc91f95e5f164f217735b:1')">
-                            <option *ngFor="let rec of supplierStatusList" [ngValue]="rec.supplierStatus">{{rec.name}}</option>
+                            <option *ngFor="let rec of supplierStatusList" [ngValue]="rec.supplierStatus">{{rec.supplierStatus}}</option>
                         </select>
                     </div>
                 </div>

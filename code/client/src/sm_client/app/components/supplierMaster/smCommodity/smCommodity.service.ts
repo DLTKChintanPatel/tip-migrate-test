@@ -56,7 +56,7 @@ export class SmCommodityService {
                     $(container)[0].innerText = options.data.commRefNum ? options.data.commRefNum : "";
                 },
                 "lookup": {
-                    "dataSource":  self.comodityCodeList,
+                    "dataSource":  self.commodityCodeList,
                     "valueExpr":   'commRefNum',
                     "displayExpr": 'commRefNum'
                 },
@@ -73,7 +73,7 @@ export class SmCommodityService {
                 "allowEditing":      false,
                 "caption":            lang['DESCRIPTION'],
                 "calculateCellValue": (data: SrCommodityStatusResponseDTO) => {
-                    for (let comodityCode of  self.comodityCodeList) {
+                    for (let comodityCode of  self.commodityCodeList) {
                         if (comodityCode.commRefNum == data.commRefNum) {
                             return comodityCode.commDesc;
                         }

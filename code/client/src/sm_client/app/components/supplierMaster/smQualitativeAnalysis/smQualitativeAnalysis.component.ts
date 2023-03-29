@@ -87,11 +87,30 @@ export class SmQualitativeAnalysisComponent extends SupplierMasterCommonControll
         this.originalSmQAGridData = [];
         this.selectedQaRowIndex = null;
         this.targetRow = null;
+        this.selectedRow = {};
+        this.selectedRowAudit = {};
         this.activate();
         this.initAttachmentBars();
 
         
         this.subscribeToEventQueueService(this.domain, 'SITE_CODE_CHANGED',() => {
+            this.commentAttachSettings.attachmentGrp = 0;
+            if (this.domain.currentSupplier.businessUnit != this.userData.businessUnit || this.domain.currentSupplier.rstatus != 'A') {
+                this.domain.setSupplierReadOnly(true);
+                this.setScreenViewOnly();
+            } else {
+                this.domain.setSupplierReadOnly(false);
+                this.isSmQualitativeViewOnly = !this.userCanEdit;
+                if (this.isSmQualitativeViewOnly) {
+                    this.setScreenViewOnly();
+                } else {
+                    this.gridCanEdit = true;
+                }
+                if (this.domain.rwChange) {
+                    this.uiRouter.stateService.go(this.stateName, {}, { "reload": this.stateName });
+                }
+            }
+            this.selectedQaRowIndex = -1;
             this.loadQAData();
         });
 
@@ -113,7 +132,6 @@ export class SmQualitativeAnalysisComponent extends SupplierMasterCommonControll
                 }
             }
             this.selectedQaRowIndex = null;
-
             this.loadQAData();
         });
 
@@ -238,12 +256,11 @@ export class SmQualitativeAnalysisComponent extends SupplierMasterCommonControll
     }
 
     getListGridConfig(): TipGridConfig<SrQicRanks> {
-        let gridConfig: TipGridConfig<SrQicRanks> = GridComponent.getGridDefaultConfig();   //Load default config from Grid Component
+        let gridConfig: TipGridConfig<SrQicRanks> = GridComponent.getGridDefaultConfig();
         gridConfig.columns = this.smQAService.getListGridColumns(this.vari[0], this.isSmQualitativeViewOnly);
         gridConfig.editing = {
             "mode":          'cell',
-            "allowUpdating": this.isGridEditable.bind(this),
-            "allowAdding":   this.isGridEditable.bind(this)
+            "allowUpdating": this.isGridEditable.bind(this)
         };
         let superOnContentReady: any = gridConfig.onContentReady;
         gridConfig.onContentReady = (e: ContentReadyEvent<SrQicRanks, SrQicRanks>) => {
@@ -262,14 +279,17 @@ export class SmQualitativeAnalysisComponent extends SupplierMasterCommonControll
             this.selectedQaRowIndex = e.rowIndex;
             e.component.selectRows([e.key], false);
         };
-        gridConfig.onRowClick = (e: RowClickEvent<SrQicRanks, SrQicRanks>) => {
-            $log.info('onRowClick', e);
-            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
-                e.component.selectRows([e.key], true);
+        gridConfig.onSelectionChanged = (e: SelectionChangedEvent<SrQicRanks, SrQicRanks>) => {
+            this.targetRow = e.currentDeselectedRowKeys[0];
+            this.selectedQaRowIndex = this.smQAGridData.indexOf(e.selectedRowsData[0]);
+            if (this.targetRow) {
+                TipAttachmentBarComponent.saveAttachmentBars(this.getAllAttachmentBars()).then(() => {
+                    this.targetRow = null;
+                    this.getMemoAndAttachment();
+                });
+            } else {
+                this.getMemoAndAttachment();
             }
-        };
-        gridConfig.onRowUpdated = (e: RowUpdatedEvent<SrQicRanks, SrQicRanks>) => {
-            $log.info('onRowUpdated', e);
         };
         gridConfig.onRowUpdating = (e: RowUpdatingEvent<SrQicRanks, SrQicRanks>) => {
             $log.info('onRowUpdating', e);
@@ -283,23 +303,46 @@ export class SmQualitativeAnalysisComponent extends SupplierMasterCommonControll
                 this.showMessageBox('ENTER_RANK_IN_RANGE', MESSAGE_DIALOG_BOX.OK);
                 e.component.cancelEditData();
             }
+        };
+        gridConfig.onRowUpdated = (e: RowUpdatedEvent<SrQicRanks, SrQicRanks>) => {
+            $log.info('onRowUpdated', e);
             this.recordEdited = true;
         };
-        gridConfig.onSelectionChanged = (e: SelectionChangedEvent<SrQicRanks, SrQicRanks>) => {
-            this.targetRow = e.currentDeselectedRowKeys[0];
-            this.selectedQaRowIndex = this.smQAGridData.indexOf(e.selectedRowsData[0]);
-            if (this.targetRow) {
-                TipAttachmentBarComponent.saveAttachmentBars(this.getAllAttachmentBars()).then(() => {
-                    this.targetRow = null;
-                    this.getMemoAndAttachment();
-                });
-            } else {
-                this.getMemoAndAttachment();
-            }
-        };
-        gridConfig.stateStoring = this.smQAGridHelper.initGridStateStoring()
+        gridConfig.stateStoring = this.smQAGridHelper.initGridStateStoring();
         gridConfig.toolbar = this.smQAGridHelper.getToolBarConfig(gridConfig.columns);
         return gridConfig;
+    }
+
+    getSelectedRow(): SrQicRanks {
+        let rows: SrQicRanks[] = this.smQAGrid.getGridInstance().getSelectedRowsData();
+        return rows[0];
+    }
+
+    getMemoAndAttachment(): void {
+        let row: SrQicRanks = this.getSelectedRow();
+        if (row != null) {
+            this.selectedRow = row;
+            this.commentAttachSettings.attachmentGrp = this.selectedRow.attachmentGrp;
+        }
+    }
+
+    memoChanged(): void {
+        let row: SrQicRanks = this.getSelectedRow();
+        if (row != null) {
+            row.commentsRevised = true;
+        }
+        this.recordEdited = true;
+    }
+
+    commentAttachmentSaveEvent(attachmentGrp: TipAttachmentBarSaveAttachmentGrpEvent): void {
+        let row: SrQicRanks = this.getSelectedRow();
+        if (this.targetRow) {
+            row = this.targetRow;
+        }
+        if (row != null) {
+            row.attachmentGrp = attachmentGrp;
+        }
+        this.recordEdited = true;
     }
 
     getAllAttachmentBars(): TipAttachmentBarComponent[] {
@@ -316,7 +359,7 @@ export class SmQualitativeAnalysisComponent extends SupplierMasterCommonControll
                 "siteCode":       this.siteCode
             };
 
-            this.smQAService.saveSmQICRanks(params).subscribe(data =>{
+            this.smQAService.saveSmQICRanks(params).subscribe(data => {
                 if (data.message) {
                     this.showMessageBox(data.message, MESSAGE_DIALOG_BOX.OK);
                 } else {
@@ -340,51 +383,6 @@ export class SmQualitativeAnalysisComponent extends SupplierMasterCommonControll
                 dataGrid.refresh();
             }
         });
-    }
-
-    getSelectedRow(): SrQicRanks {
-        let rows: SrQicRanks[] = this.smQAGrid.getGridInstance().getSelectedRowsData();
-        return rows[0];
-    }
-
-    getSelectedRowAudit(): SrQicRanksAudit {
-        let rows: SrQicRanksAudit[] = this.smQAAuditGrid.getGridInstance().getSelectedRowsData();
-        return rows[0];
-    }
-
-    getMemoAndAttachment(): void {
-        let row: SrQicRanks = this.getSelectedRow();
-        if (row != null) {
-            this.selectedRow = row;
-            this.commentAttachSettings.attachmentGrp = this.selectedRow.attachmentGrp;
-        }
-    }
-
-    getMemoAndAttachmentAudit(): void {
-        let row: SrQicRanksAudit = this.getSelectedRowAudit();
-        if (row != null) {
-            this.selectedRowAudit = row;
-            this.auditAttachmentSettings.attachmentGrp = this.selectedRowAudit.attachmentGrp;
-        }
-    }
-
-    memoChanged(): void {
-        let row: SrQicRanks = this.getSelectedRow();
-        if (row != null) {
-            row.commentsRevised = true;
-        }
-        this.recordEdited = true;
-    }
-
-    commentAttachmentSaveEvent(attachmentGrp: TipAttachmentBarSaveAttachmentGrpEvent): void {
-        let row: SrQicRanks = this.getSelectedRow();
-        if (this.targetRow) {
-            row = this.targetRow;
-        }
-        if (row != null) {
-            row.attachmentGrp = attachmentGrp;
-        }
-        this.recordEdited = true;
     }
 
     getSrQicRanksAuditTrail(): void {
@@ -414,7 +412,7 @@ export class SmQualitativeAnalysisComponent extends SupplierMasterCommonControll
     }
 
     getAuditListGridConfig(): TipGridConfig<SrQicRanksAudit> {
-        let gridConfig: TipGridConfig<SrQicRanksAudit> = GridComponent.getGridDefaultConfig();  //Load default config from Grid Component
+        let gridConfig: TipGridConfig<SrQicRanksAudit> = GridComponent.getGridDefaultConfig();
         gridConfig.columns = this.smQAService.getListGridColumns(this.vari[0], true);
         gridConfig.editing =  {
             "mode": 'cell'
@@ -442,9 +440,22 @@ export class SmQualitativeAnalysisComponent extends SupplierMasterCommonControll
             $log.info('onSelectionChanged', e);
             this.getMemoAndAttachmentAudit();
         };
-        gridConfig.stateStoring = this.smQAAuditGridHelper.initGridStateStoring()
+        gridConfig.stateStoring = this.smQAAuditGridHelper.initGridStateStoring();
         gridConfig.toolbar = this.smQAAuditGridHelper.getToolBarConfig(gridConfig.columns);
         return gridConfig;
+    }
+
+    getSelectedRowAudit(): SrQicRanksAudit {
+        let rows: SrQicRanksAudit[] = this.smQAAuditGrid.getGridInstance().getSelectedRowsData();
+        return rows[0];
+    }
+
+    getMemoAndAttachmentAudit(): void {
+        let row: SrQicRanksAudit = this.getSelectedRowAudit();
+        if (row != null) {
+            this.selectedRowAudit = row;
+            this.auditAttachmentSettings.attachmentGrp = this.selectedRowAudit.attachmentGrp;
+        }
     }
 
     cleanup(eventType: CleanUpEvents, transitionInfo?: StateTransitionInfo): boolean {

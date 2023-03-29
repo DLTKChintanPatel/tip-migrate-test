@@ -6,7 +6,7 @@
                 <button class="btn btn-default" [disabled]="isSmPartCertiViewOnly" (click)="insertRow()">
                     <span class="glyphicon glyphicon-plus"></span>
                 </button>
-                <button class="btn btn-default" [disabled]="isSmPartCertiViewOnly" (click)="clickDelete()">
+                <button class="btn btn-default" [disabled]="isSmPartCertiViewOnly || domain.dataEdited" (click)="clickDelete()">
                     <span class="glyphicon glyphicon-minus"></span>
                 </button>
                 <button class="btn btn-default" (click)="clickCancel()" [disabled]="isSmPartCertiViewOnly">
@@ -139,7 +139,7 @@
                             <input type="text" class="form-control input-sm uppercase" [(ngModel)]="partNumberToFind" list="partNumberMRUList"  name="none" autocomplete="off"
                             (focus)="helpModalListener(vari[0].PART_NUMBER, 'Part_Number', '2b07efdfba09ccd74fdf99905699873a16a73f26abc170597abf2e1ae9509d29:4')" />
                             <datalist id="partNumberMRUList">
-                                <option *ngFor="let partNumberMRUData of partNumberMRUValues" [ngValue]="partNumberMRUData">{{option.name}}</option>
+                                <option *ngFor="let partNumberMRUData of partNumberMRUValues" [ngValue]="partNumberMRUData">{{partNumberMRUData}}</option>
                             </datalist>
                         </div>
                     </div>

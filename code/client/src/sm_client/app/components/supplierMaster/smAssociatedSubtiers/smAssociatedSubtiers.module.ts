@@ -2,8 +2,7 @@ import { CommonModule } from "@angular/common";
 import { NgModule } from "@angular/core";
 import { FormsModule } from "@angular/forms";
 import { UIRouterModule } from "@uirouter/angular";
-import { DxTextBoxModule } from "devextreme-angular";
-import { TipInfoDrilldownModule } from "../../common/tipInfoDrilldown/tipInfoDrilldown.module";
+import { SupplierFindFormModule } from "../../common/findFormAngular/supplierFindForm/supplierFindForm.module";
 import { GridModule } from "../../tipBasicComponents/grid/grid.module";
 import { SmAssociatedSubtiersComponent } from "./smAssociatedSubtiers.component";
 import { smAssociatedSubtiersState } from "./smAssociatedSubtiers.state";
@@ -13,6 +12,7 @@ import { smAssociatedSubtiersState } from "./smAssociatedSubtiers.state";
         CommonModule,
         FormsModule,
         GridModule,
+        SupplierFindFormModule,
         UIRouterModule.forChild({
           states: [smAssociatedSubtiersState]
         }),

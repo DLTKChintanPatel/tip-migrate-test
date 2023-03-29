@@ -94,30 +94,4 @@ export class SmAssociatedSubtiersService {
         ];
         return columns;
     }
-
-    getSmTypeListGridColumns(lang: Map<string, string>): TipGridColumn[] {
-        let columns: TipGridColumn[] = [
-            {
-                "alignment": 'center',
-                "dataField": 'type',
-                "caption":   lang['SM_TYPE']
-            },
-            {
-                "alignment": 'center',
-                "dataField": 'typeDesc',
-                "caption":   lang['SM_TYPE_DESCRIPTION']
-            },
-            {
-                "alignment": 'center',
-                "dataField": 'typeStyle',
-                "caption":   lang['TYPE_STYLE']
-            },
-            {
-                "alignment": 'center',
-                "dataField": 'smTypeClass',
-                "caption":   lang['TYPE_CLASSIFICATION']
-            }
-        ];
-        return columns;
-    }
 }
