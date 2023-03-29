@@ -2557,7 +2557,6 @@ import { SnTransHistUpdateDelRequestDTO } from './dto/snTransHistUpdateDelReques
 import { TraceElementStatusQueryRequestDTO } from './dto/traceElementStatusQueryRequestDTO.model';
 import { TraceElementStatusQueryResponseDTO } from './dto/traceElementStatusQueryResponseDTO.model';
 import { TraceElementStatusUpdateDeleteRequestDTO } from './dto/traceElementStatusUpdateDeleteRequestDTO.model';
-
 import { ExistingCriteriaRequestDTO } from './dto/existingCriteriaRequestDTO.model';
 import { ExistingCriteriaResponseDTO } from './dto/existingCriteriaResponseDTO.model';
 import { CopyGtCalCritsRequestDTO } from './dto/copyGtCalCritsRequestDTO.model';
@@ -2587,6 +2586,15 @@ import { SiInitiateRequestDTO } from './dto/siInitiateRequestDTO.model';
 import { SiInitiateResponseDTO } from './dto/siInitiateResponseDTO.model';
 import { ReassignSiRequestDTO } from './dto/reassignSiRequestDTO.model';
 import { ReassignSiResponseDTO } from './dto/reassignSiResponseDTO.model';
+import { GetAmCommodityCodeToCommonCritListRequestDTO } from './dto/getAmCommodityCodeToCommonCritListRequestDTO.model';
+import { GetAmCommodityCodeToCommonCritListResponseDTO } from './dto/getAmCommodityCodeToCommonCritListResponseDTO.model';
+import { AmCommToCritSaveOrUpdateRequestDTO } from './dto/amCommToCritSaveOrUpdateRequestDTO.model';
+import { ActiveWorkOrderRequestDTO } from './dto/activeWorkOrderRequestDTO.model';
+import { ActiveWorkOrderResponseDTO } from './dto/activeWorkOrderResponseDTO.model';
+import { AddMaterialAllocationToGridRequestDTO } from './dto/addMaterialAllocationToGridRequestDTO.model';
+import { AddMaterialAllocationToGridResponseDTO } from './dto/addMaterialAllocationToGridResponseDTO.model';
+import { DeleteMaterialAllocationRequestDTO } from './dto/deleteMaterialAllocationRequestDTO.model';
+import { SaveMaterialAllocationRequestDTO } from './dto/saveMaterialAllocationRequestDTO.model';
 
 
 const HTTP = new WeakMap();
@@ -3535,6 +3543,14 @@ export class AngularDataService {
 
     getCommodityList(params: GetCommodityCodesRequestDTO) {
         return this.doPut<GetCommodityCodesResponseDTO>('audit/getCommodityList', params).pipe(map(response => response.body));
+    }
+
+    getCommodityToCommonCriteriaList(params: GetAmCommodityCodeToCommonCritListRequestDTO) {
+        return this.doPut<GetAmCommodityCodeToCommonCritListResponseDTO>('audit/getAmCommtoCommonCritRelList', params);
+    }
+
+    saveCommodityToCommonCritData(params: AmCommToCritSaveOrUpdateRequestDTO) {
+        return this.doPut<AmCommToCritSaveOrUpdateRequestDTO>('audit/amCommToCommonCritSaveOrUpdate', params);
     }
 
     findProductGroupList(params: FindFormProductGroupRequestDTO) {
@@ -11244,6 +11260,30 @@ getSecGrpToRskTypeRelList(params: SecGrpRelListRequestDTO) {
 
     reassignSi(params: ReassignSiRequestDTO) {
         return this.doPut<ReassignSiResponseDTO>('Si/reassigSi', params);
+    }
+
+ getActiveWorkOrder(params: ActiveWorkOrderRequestDTO) {
+        return this.doPut<ActiveWorkOrderResponseDTO>('wo/getActiveWorkOrder', params);
+    }
+
+    getMaterialAllocationList(params: GetMaterialAllocationListRequestDTO) {
+        return this.doPut<GetMaterialAllocationListResponseDTO>('im/getMaterialAllocationList', params);
+    }
+
+    getMaterialAllocationListByInvItemNumber(params: AddMaterialAllocationToGridRequestDTO) {
+        return this.doPut<AddMaterialAllocationToGridResponseDTO>('im/addMaterialAllocationToGrid', params);
+    }
+
+    deleteInventoryList(params: DeleteMaterialAllocationRequestDTO) {
+        return this.doPut<BaseDTO>('im/deleteMaterialAllocation', params);
+    }
+
+    saveMaterialAllocations(params: SaveMaterialAllocationRequestDTO) {
+        return this.doPut<BaseDTO>('im/saveMaterialAllocations', params);
+    }
+
+    validateMatAllocForSingleUseItemNumber(params: ValidateInventoryForSingleUseItemNumberRequestDTO) {
+        return this.doPut<ValidateInventoryForSingleUseItemNumberResponseDTO>('tcm/validateMatAllocForSingleUseItemNumber', params);
     }
 
 
