@@ -1752,6 +1752,9 @@ public class TrainingManagementDAO extends BaseDAO {
         if(!isNullorEmpty(request.getSkillLevel())) {
             query.setParameter("skillLevel", request.getSkillLevel());
         }
+        if(!isNullorEmpty(request.getrStatus())) {
+            query.setParameter("rStatus", request.getrStatus());
+        }
 
         List<Object[]> queryResult = query.list();
         List<TmSkillLevelByPersonnelReportDTO> response = new ArrayList<>();

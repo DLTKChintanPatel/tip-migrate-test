@@ -13,10 +13,12 @@ DECLARE
   res NUMBER;
   object_exists EXCEPTION;
   PRAGMA EXCEPTION_INIT(object_exists, -955);
+  object_not_exists EXCEPTION;
+  PRAGMA EXCEPTION_INIT(object_not_exists, -1418);
   column_exists EXCEPTION;
   PRAGMA EXCEPTION_INIT(column_exists, -1430);
-  allready_null EXCEPTION;
-  PRAGMA EXCEPTION_INIT(allready_null, -1451);
+  already_null EXCEPTION;
+  PRAGMA EXCEPTION_INIT(already_null, -1451);
 BEGIN
   filename := 'o230329a';
   res := update_begin_step(filename, '10.0.0.17');
@@ -48,7 +50,7 @@ BEGIN
         BEGIN
           Execute Immediate 'ALTER TABLE DM_NOTIFICATIONS MODIFY APPROVAL_GROUP VARCHAR2(8) NULL';
         EXCEPTION
-          WHEN column_exists THEN
+          WHEN already_null THEN
             NULL;
         END;
 		
@@ -69,7 +71,7 @@ BEGIN
         BEGIN
           Execute Immediate 'ALTER TABLE DM_NOTIFICATIONS_HIST MODIFY APPROVAL_GROUP VARCHAR2(8) NULL';
         EXCEPTION
-          WHEN column_exists THEN
+          WHEN already_null THEN
             NULL;
         END;
 		
