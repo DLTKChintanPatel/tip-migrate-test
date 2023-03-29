@@ -19,6 +19,8 @@ import { TipAttachmentBarComponent } from '../tipBasicComponents/tip-attachment-
 import { DxHtmlEditorComponent } from 'devextreme-angular';
 import { CleanUpEvents, StateTransitionInfo } from '../baseComponent.controller';
 import { firstValueFrom } from '../../utils/observableUtils';
+import { LazyLoadedChildHelper } from '../../sharedTools/LazyLoadedChildHelper';
+import { SourceCreateComponent } from '../sourceInspection/sourceCreate/sourceCreate.component';
 @Component({
 	selector: 'ri-maintenance',
 	templateUrl: './riMaintenance.html'
@@ -86,7 +88,13 @@ export class RiMaintenanceComponent extends RiMaintenanceCommonController implem
     @ViewChild("poLineHeaderTextHtmlEditor") poLineHeaderTextHtmlEditorComponent: DxHtmlEditorComponent;
     @ViewChild("clauseIdNotesTextAttachment") clauseIdNotesTextAttachment: TipAttachmentBarComponent;
     @ViewChild("clauseIdNotesTextHtmlEditor") clauseIdNotesTextHtmlEditorComponent: DxHtmlEditorComponent;
-    @ViewChild("sourceCreateModal") sourceCreate: SourceCreateComponent;
+
+    sourceCreateModal = new LazyLoadedChildHelper<SourceCreateComponent>();
+    @ViewChild(SourceCreateComponent) set sourceCreateModalInit(e: SourceCreateComponent) {
+        this.sourceCreateModal.componentSetter(e);
+    }
+
+    
     constructor (public receivingMaintenanceService: ReceivingMaintenanceService, public domain: RiMaintenanceDomain, public tipSharedService: TipSharedService  ) {
         super("riMaintenance", receivingMaintenanceService, domain, tipSharedService);
         this.riMaintenanceService = receivingMaintenanceService;
@@ -340,7 +348,9 @@ export class RiMaintenanceComponent extends RiMaintenanceCommonController implem
             this.findFormLoaded.tipsourcecreate = true;
             setTimeout(() => {
                 // TODO: integrate Source create modal
-                this.sourceCreate.openSourceCreateModal();
+                this.sourceCreateModal.loadComponent().then(element => {
+                    element.openSourceCreateModal();
+                })
             }, 0);
         }
     }
@@ -367,9 +377,9 @@ export class RiMaintenanceComponent extends RiMaintenanceCommonController implem
     }
 
     openSourceCreateForm() {
-        this.sourceCreateForm.loadComponent().then((element) => {
+        this.sourceCreateModal.loadComponent().then(element => {
             element.openSourceCreateModal();
-        });
+        })
     }
 
    

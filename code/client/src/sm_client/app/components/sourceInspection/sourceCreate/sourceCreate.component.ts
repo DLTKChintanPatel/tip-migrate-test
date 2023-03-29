@@ -7,10 +7,9 @@ import { SourceCreateService } from "./sourceCreate.service";
 import $log from 'hlog'
 import { hideModal, showModal } from "src/sm_client/app/utils/htmlComponentUtils";
 import { LazyLoadedChildHelper } from "src/sm_client/app/sharedTools/LazyLoadedChildHelper";
-import { ManufacturerFindFormComponent } from "../../common/findFormAngular/manufacturerFindForm/manufacturerFindForm.component";
+import { ManufacturerFindFormComponent, ManufacturerFindFormEvent } from "../../common/findFormAngular/manufacturerFindForm/manufacturerFindForm.component";
 import { SupplierFindFormComponent } from "../../common/findFormAngular/supplierFindForm/supplierFindForm.component";
 import { isNullOrEmpty } from "src/sm_client/app/utils/objectUtils";
-import { ReassigneeFindFormComponent } from "../../common/findFormAngular/reassigneeFindForm/reassigneeFindForm.component";
 import { PartNumberFindFormComponent } from "../../common/findFormAngular/partNumberFindForm/partNumberFindForm.component";
 import { PoNumberFindFormComponent } from "../../common/findFormAngular/poNumberFindForm/poNumberFindForm.component";
 import { firstValueFrom } from "src/sm_client/app/utils/observableUtils";
@@ -22,6 +21,7 @@ import { SupplierContactDTO } from "src/sm_client/app/common/dataservice/dto/sup
 import { RiPoLineItem } from "src/sm_client/app/common/dataservice/domain/riPoLineItem.model";
 import { GItemMaster } from "src/sm_client/app/common/dataservice/domain/gItemMaster.model";
 import { RiPoLineShipment } from "src/sm_client/app/common/dataservice/domain/riPoLineShipment.model";
+import { ItemMasterDTO } from "src/sm_client/app/common/dataservice/dto/itemMasterDTO.model";
 
 
 @Component({
@@ -59,7 +59,7 @@ export class SourceCreateComponent extends SourceInspectionCommonController impl
     canCreateSiSetup: boolean;
     riPwAdmin: RiPwadmin;
     canCreateSiModule: boolean;
-    supplierLength: any;
+    supplierLength: number;
     supplier: string;
     disableSupplierField: boolean;
     siteCode: string;
@@ -90,10 +90,9 @@ export class SourceCreateComponent extends SourceInspectionCommonController impl
     infoMessage: string;
     invalidSupplier: boolean;
     siteCodeList: string[];
-    siCreated: any;
     requiredInspQty: boolean;
     manufactureReq: boolean;
-    invalidContacts: any;
+    invalidContacts: boolean;
 
     supplierFindForm = new LazyLoadedChildHelper<SupplierFindFormComponent>();
     @ViewChild(SupplierFindFormComponent) set supplierFindFormInit(element: SupplierFindFormComponent) {
@@ -262,7 +261,7 @@ export class SourceCreateComponent extends SourceInspectionCommonController impl
         showModal('#siCreate');
     }
 
-    setDefaultSerialLotTraceability(itemMasterRecord) {
+    setDefaultSerialLotTraceability(itemMasterRecord: GItemMaster | ItemMasterDTO) {
         if (!itemMasterRecord) {
             this.siPartTraceBySerialNumber = 'F';
             this.isLotControlled = 'F';
@@ -286,12 +285,12 @@ export class SourceCreateComponent extends SourceInspectionCommonController impl
         })
     }
 
-    manufacturerFindFormGridClickOK(rows) {
+    manufacturerFindFormGridClickOK(rows: ManufacturerFindFormEvent) {
         this.siPomfgPartNumber = this.singleValueFromArray(rows, 'manufacturer');
       
     }
 
-    singleValueFromArray(array, field) {
+    singleValueFromArray(array: ManufacturerFindFormEvent, field: string) {
         return array && array.length > 0 && array[0][field] != undefined && array[0][field] != null ? array[0][field] : "";
     }
 
@@ -376,14 +375,12 @@ export class SourceCreateComponent extends SourceInspectionCommonController impl
                         this.disableSupplierField = true;
                     }
                 }
-                $log.info('RESULTS: ', this.siPoRecord, this.siPartRecord, this.vendorDetail);
+                $log.info('RESULTS: ', this.siPoRecord, this.siPartRecord);
             });
     }
-    vendorDetail(arg0: string, siPoRecord: any, siPartRecord: any, vendorDetail: any) {
-        throw new Error("Method not implemented.");
-    }
 
-    validateSupplier(params) {
+
+    validateSupplier(params: {businessUnit: string, supplier: string}) {
         return firstValueFrom(this.sourceCreateService.getSupplierName(params));
     }
 
@@ -527,7 +524,7 @@ export class SourceCreateComponent extends SourceInspectionCommonController impl
             "releaseNum":      this.releaseNum,
             "overrideWarn":    false
         };
-        this.siCreated = this.setSICreateData(params).then(data => {
+         this.setSICreateData(params).then(data => {
             $log.info('Received: ', data);
             let promise;
             if (data.message) {
@@ -906,11 +903,3 @@ export class SourceCreateComponent extends SourceInspectionCommonController impl
     }
 }
 
-// export function openSourceCreateModal(pageScope) {
-//     parentScope = pageScope;
-//     childScope.$q.all(childScope.initPromises).then(() => {
-//         if (childScope.canCreateSiSetup && childScope.canCreateSiModule) {
-//             childScope.createSI();
-//         }
-//     });
-// }

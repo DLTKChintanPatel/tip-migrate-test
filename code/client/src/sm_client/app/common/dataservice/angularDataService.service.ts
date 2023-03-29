@@ -2513,10 +2513,6 @@ import { RiRecordAuditListResponseDTO } from './dto/riRecordAuditListResponseDTO
 import { RiTransactHistListResponseDTO } from './dto/riTransactHistListResponseDTO.model';
 import { RiTransactHistListRequestDTO } from './dto/riTransactHistListRequestDTO.model';
 import { AssociatedInventoryRequestDTO } from './dto/associatedInventoryRequestDTO.model';
-import { SiRecordsRequestDTO } from './dto/siRecordsRequestDTO.model';
-import { SiRecordsResponseDTO } from './dto/siRecordsResponseDTO.model';
-import { SiCreateRequestDTO } from './dto/siCreateRequestDTO.model';
-import { SiCreateResponseDTO } from './dto/siCreateResponseDTO.model';
 import { RiMasterRequestDTO } from './dto/riMasterRequestDTO.model';
 import { RiMasterResponseDTO } from './dto/riMasterResponseDTO.model';
 import { SaveRiSubTierAssociationRequestDTO } from './dto/saveRiSubTierAssociationRequestDTO.model';
@@ -11181,17 +11177,10 @@ getSecGrpToRskTypeRelList(params: SecGrpRelListRequestDTO) {
     }
 
 
-    setSICreate(params: SiCreateRequestDTO) {
-        return this.doPut<SiCreateResponseDTO>('Si/create', params);
-    }
-
     getSiIdentiData(params: SiIdentificationRequestDTO) {
         return this.doPut<SiIdentificationResponseDTO>('Si/getSiIdentification', params);
     }
 
-    getSIRecord(params: SiRecordsRequestDTO) {
-        return this.doPut<SiRecordsResponseDTO>('Si/getSIRecords', params);
-    }
 
     lockAudit(params: AuditIdentificationRequestDTO) {
         return this.doPut<RecordLockingResponseDTO>('audit/lock', params, true);
