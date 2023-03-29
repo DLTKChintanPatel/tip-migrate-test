@@ -2581,6 +2581,7 @@ import { DeleteMaterialAllocationRequestDTO } from './dto/deleteMaterialAllocati
 import { SaveMaterialAllocationRequestDTO } from './dto/saveMaterialAllocationRequestDTO.model';
 import { GtIntervalResultRequestDTO } from './dto/gtIntervalResultRequestDTO.model';
 import { GtIntervalResultResponseListDTO } from './dto/gtIntervalResultResponseListDTO.model';
+import { SaveGtIntervalResultRequestDTO } from './dto/saveGtIntervalResultRequestDTO.model';
 
 
 const HTTP = new WeakMap();
@@ -11194,7 +11195,11 @@ getSecGrpToRskTypeRelList(params: SecGrpRelListRequestDTO) {
     }
 
     getMaintenanceDetailsHistoryList(params: GtIntervalResultRequestDTO) {
-        return this.doPut<GtIntervalResultResponseListDTO>('gt/getMaintenanceDetails', params).pipe(map(response => response.body));;
+        return this.doPut<GtIntervalResultResponseListDTO>('gt/getMaintenanceDetails', params).pipe(map(response => response.body));
+    }
+
+    saveOrUpdateGtIntervalResult(params: SaveGtIntervalResultRequestDTO) {
+        return this.doPut<SuccessDTO>('gt/saveOrUpdateMaintenanceDetails', params).pipe(map(response => response.body));
     }
 
 }

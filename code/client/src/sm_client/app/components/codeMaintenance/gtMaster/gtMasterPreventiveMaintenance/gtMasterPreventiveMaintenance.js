@@ -5,7 +5,7 @@ import 'angular-ui-router';
 import 'angular-sanitize';
 import gtMasterPreventiveMaintenanceComponent from './gtMasterPreventiveMaintenance.component';
 import gtMasterPreventiveMaintenanceService from './gtMasterPreventiveMaintenance.svc';
-import maintenanceDetailsModule from '../../../gageAndTool/common/maintenanceDetails/maintenanceDetails.state';
+import maintenanceDetailsModule from '../../../gageAndTool/common/maintenanceDetails/maintenanceDetails';
 import procedurefindForm from '../../../common/procedureCodeFindForm/procedureCodeFindForm';
 import SupplierFindForm from  '../../../common/supplierFindForm/supplierFindForm';
 

@@ -11,7 +11,7 @@ import StandardTextFindFormModule from '../../../common/standardTextFindForm/sta
 import assetNumberFindForm from '../../../common/assetNumberFindForm/assetNumberFindForm';
 import locationFindForm from '../../../common/locationFindForm/locationFindForm';
 import SupplierFindForm from '../../../common/supplierFindForm/supplierFindForm';
-import maintenanceDetailsModule from '../../../gageAndTool/common/maintenanceDetails/maintenanceDetails.state';
+import maintenanceDetailsModule from '../../../gageAndTool/common/maintenanceDetails/maintenanceDetails';
 
 let GtProcessPmResults = angular.module('gtProcessPmResults', [
     'ui.router', 'dx', 'ngSanitize', 'app.common', 'grid', StandardTextFindFormModule.name, 'assetnumberfindform', 'locationfindform', maintenanceDetailsModule.name,

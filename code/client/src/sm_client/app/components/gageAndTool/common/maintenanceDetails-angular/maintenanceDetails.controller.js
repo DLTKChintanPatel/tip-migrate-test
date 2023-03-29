@@ -1,43 +1,19 @@
-import { OnInit } from "@angular/core";
-import angular from "angular";
-import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
-import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
-import GridController from "../../../grid/grid.controller";
-import { MessageDialogBoxAngularService } from "../../../messageDialogBoxAngular/messageDialogBoxAngular.service";
+// LINT_TAG 56F895D0C10F39D85413AA223048B8B531A32E1237520D525B3108D7E4AC02E6
+'use strict';
+import $log from 'hlog';
+import GridController from '../../../grid/grid.controller';
+import {
+    getGridInstance,
+    getToolBarConfig,
+    initGridStateStoring
+} from '../../../grid/grid.controller';
+var childScope = {};
+var parentScope = {};
 
-
-export class MaintenanceDetailsComponent implements OnInit {
-
-    maintenanceDetailsUpperGridContainer: string;
-    maintenanceDetailsMiddleGridContainer: string;
-    maintenanceDetailsLowerGridContainer: string;
-    maintenanceDetailsLowerGridGenericName: string;
-    selectedRelationLower: {};
-    selectedRelationMiddle: {};
-    selectedRelationUpper: {};
-    userData: any;
-    vari: any;
-    maintenanceDetailsUpperGridConfig: any;
-    maintenanceDetailsMiddleGridConfig: any;
-    maintenanceDetailsLowerGridConfig: any;
-    maintenanceDetailsLowerGridData: any[];
-    maintenanceDetailsMiddleGridData: any;
-    selectedRecordList: any;
-    maintenanceDetailsUpperGridData: any;
-    selectedRecord: any;
-    warningMessage: any;
-    curInterval: any;
-    fromPreventiveMaintenance: any;
-    angularDataService: AngularDataService;
-    messageDialogBoxService: MessageDialogBoxAngularService;
-
-    constructor( tipSharedService: TipSharedService) {
-        this.angularDataService = tipSharedService.angularDataService;
-        this.messageDialogBoxService = tipSharedService.messageDialogBoxAngularService
-
-    }
-
-    ngOnInit(): void {
+class MaintenanceDetailsController {
+    constructor(dataService) {
+        this.name = 'maintenanceDetails';
+        this.dataService = dataService;
         this.maintenanceDetailsUpperGridContainer = 'maintenanceDetailsUpperGridContainer';
         this.maintenanceDetailsMiddleGridContainer = 'maintenanceDetailsMiddleGridContainer';
         this.maintenanceDetailsLowerGridContainer = 'maintenanceDetailsLowerGridContainer';
@@ -45,8 +21,9 @@ export class MaintenanceDetailsComponent implements OnInit {
         this.selectedRelationLower = {};
         this.selectedRelationMiddle = {};
         this.selectedRelationUpper = {};
-        this.userData = this.angularDataService.getUser().getUserData();
-        this.vari = this.angularDataService.returnLanguage();
+        this.userData = this.dataService.getUser().getUserData();
+        this.vari = this.dataService.returnLanguage();
+        childScope = this;
     }
 
     initialize() {
@@ -54,8 +31,8 @@ export class MaintenanceDetailsComponent implements OnInit {
         this.maintenanceDetailsMiddleGridConfig = this.getMiddleGridConfig();
         this.maintenanceDetailsLowerGridConfig = this.getLowerGridConfig();
         this.maintenanceDetailsLowerGridData = [];
-        this.maintenanceDetailsMiddleGridData = this.selectedRecordList ? this.selectedRecordList : [];
-        this.maintenanceDetailsUpperGridData = angular.copy(this.selectedRecordList);
+        this.maintenanceDetailsMiddleGridData = childScope.selectedRecordList ? childScope.selectedRecordList : [];
+        this.maintenanceDetailsUpperGridData = angular.copy(childScope.selectedRecordList);
         this.maintenanceDetailsUpperGridData.forEach(row => {
             row.intervalsQtyToDate = "";
         });
@@ -65,34 +42,34 @@ export class MaintenanceDetailsComponent implements OnInit {
 
     getMaintenanceDetailsList() {
         let params = {
-            "toolNum":      this.selectedRecord.toolNum,
-            "intervalType": this.selectedRecord.intervalType,
-            "businessUnit": this.selectedRecord.businessUnit
+            "toolNum":      childScope.selectedRecord.toolNum,
+            "intervalType": childScope.selectedRecord.intervalType,
+            "businessUnit": childScope.selectedRecord.businessUnit
         };
 
-        this.angularDataService.getMaintenanceDetailsHistoryList(params).subscribe(data =>{
-            if (data.message) {
-                this.warningMessage = data.message;
+        this.dataService.getMaintenanceDetailsHistoryList(params).then(data =>{
+            if (data.data.message) {
+                this.warningMessage = data.data.message;
                 angular.element('#warningMess').modal('show');
             } else {
-                this.maintenanceDetailsLowerGridData = data.gtIntervalResultList;
+                this.maintenanceDetailsLowerGridData = data.data.intervalResultList;
             }
         });
     }
 
     saveData() {
         if (this.curInterval) {
-            if (!this.selectedRecord.gtPreventMaintenancePk) {
+            if (!childScope.selectedRecord.gtPreventMaintenancePk) {
                 this.warningMessage = "DANGER DANGER WILL ROBINSON";
                 angular.element("#warningMess").modal('show');
             }
             let params = {
-                "gtIntervalResult":          this.selectedRecord,
+                "gtIntervalResult":          childScope.selectedRecord,
                 "currentInterval":           this.curInterval,
-                "gtPreventMaintenancePk":    this.selectedRecord.gtPreventMaintenancePk,
-                "fromPreventiveMaintenance": this.fromPreventiveMaintenance ? true : false
+                "gtPreventMaintenancePk":    childScope.selectedRecord.gtPreventMaintenancePk,
+                "fromPreventiveMaintenance": childScope.fromPreventiveMaintenance ? true : false
             };
-            this.angularDataService.saveOrUpdateGtIntervalResult(params).then(data =>{
+            this.dataService.saveOrUpdateGtIntervalResult(params).then(data =>{
                 $log.info("saveOrUpdateGtIntervalResult results: ", data);
                 if (data.data.message) {
                     this.warningMessage = data.data.message;
@@ -310,9 +287,11 @@ export class MaintenanceDetailsComponent implements OnInit {
 export function openMaintenanceDetails(pScope, selectedRecord, fromPreventiveMaintenance) {
     angular.element('#maintenanceDetails').modal('show');
     parentScope = pScope;
-    this.selectedRecordList = [];
-    this.selectedRecord = selectedRecord ? selectedRecord : {};
-    this.selectedRecordList.push(selectedRecord ? selectedRecord : {});
-    this.fromPreventiveMaintenance = fromPreventiveMaintenance;
-    this.initialize();
+    childScope.selectedRecordList = [];
+    childScope.selectedRecord = selectedRecord ? selectedRecord : {};
+    childScope.selectedRecordList.push(selectedRecord ? selectedRecord : {});
+    childScope.fromPreventiveMaintenance = fromPreventiveMaintenance;
+    childScope.initialize();
 }
+
+export default MaintenanceDetailsController;
