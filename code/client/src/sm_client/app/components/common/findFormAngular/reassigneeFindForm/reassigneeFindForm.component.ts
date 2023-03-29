@@ -1021,10 +1021,10 @@ export class ReassigneeFindFormComponent implements OnInit {
         this.findAssignee(false);
         this.searchBy = "person";
         this.personAndApprovalOnlyFindForm = false;
-        if (this.userData.restrictSupplier) {
+    if (this.userData.restrictSupplier) {
             this.personAndApprovalOnlyFindForm =   true;
             this.searchBy = "supplier";
-            this.defaultContacts = this.parentScope.this.defaultContacts;
+            this.defaultContacts = this.parentScope.defaultContacts;
             if (this.defaultContacts && this.defaultContacts.length > 0) {
                 this.selectContact = this.defaultContacts[0].id;
             }

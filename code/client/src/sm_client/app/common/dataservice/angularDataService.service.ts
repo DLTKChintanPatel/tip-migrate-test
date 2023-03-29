@@ -2513,10 +2513,6 @@ import { RiRecordAuditListResponseDTO } from './dto/riRecordAuditListResponseDTO
 import { RiTransactHistListResponseDTO } from './dto/riTransactHistListResponseDTO.model';
 import { RiTransactHistListRequestDTO } from './dto/riTransactHistListRequestDTO.model';
 import { AssociatedInventoryRequestDTO } from './dto/associatedInventoryRequestDTO.model';
-import { SiRecordsRequestDTO } from './dto/siRecordsRequestDTO.model';
-import { SiRecordsResponseDTO } from './dto/siRecordsResponseDTO.model';
-import { SiCreateRequestDTO } from './dto/siCreateRequestDTO.model';
-import { SiCreateResponseDTO } from './dto/siCreateResponseDTO.model';
 import { RiMasterRequestDTO } from './dto/riMasterRequestDTO.model';
 import { RiMasterResponseDTO } from './dto/riMasterResponseDTO.model';
 import { SaveRiSubTierAssociationRequestDTO } from './dto/saveRiSubTierAssociationRequestDTO.model';
@@ -2573,6 +2569,23 @@ import { BidCalculatorRequestDTO } from './dto/bidCalculatorRequestDTO.model';
 import { BidCalculatorResponseDTO } from './dto/bidCalculatorResponseDTO.model';
 import { GItemMasterPartInfoRequestDTO } from './dto/gItemMasterPartInfoRequestDTO.model';
 import { GItemMasterPartInfoResponseDTO } from './dto/gItemMasterPartInfoResponseDTO.model';
+import { SiCreateRequestDTO } from './dto/siCreateRequestDTO.model';
+import { SiCreateResponseDTO } from './dto/siCreateResponseDTO.model';
+import { SiIdentificationResponseDTO } from './dto/siIdentificationResponseDTO.model';
+import { SiIdentificationRequestDTO } from './dto/siIdentificationRequestDTO.model';
+import { SiRecordsRequestDTO } from './dto/siRecordsRequestDTO.model';
+import { SiRecordsResponseDTO } from './dto/siRecordsResponseDTO.model';
+import { PoClauseDetailRequestDTO } from './dto/poClauseDetailRequestDTO.model';
+import { PoClauseDetailResponseDTO } from './dto/poClauseDetailResponseDTO.model';
+import { SaveSourceInspectionRowRequestDTO } from './dto/saveSourceInspectionRowRequestDTO.model';
+import { SaveSourceInspectionRowResponseDTO } from './dto/saveSourceInspectionRowResponseDTO.model';
+import { SiStdLinesRequestDTO } from './dto/siStdLinesRequestDTO.model';
+import { SiStdLinesResponseDTO } from './dto/siStdLinesResponseDTO.model';
+import { SiListResponseDTO } from './dto/siListResponseDTO.model';
+import { SiInitiateRequestDTO } from './dto/siInitiateRequestDTO.model';
+import { SiInitiateResponseDTO } from './dto/siInitiateResponseDTO.model';
+import { ReassignSiRequestDTO } from './dto/reassignSiRequestDTO.model';
+import { ReassignSiResponseDTO } from './dto/reassignSiResponseDTO.model';
 import { GetAmCommodityCodeToCommonCritListRequestDTO } from './dto/getAmCommodityCodeToCommonCritListRequestDTO.model';
 import { GetAmCommodityCodeToCommonCritListResponseDTO } from './dto/getAmCommodityCodeToCommonCritListResponseDTO.model';
 import { AmCommToCritSaveOrUpdateRequestDTO } from './dto/amCommToCritSaveOrUpdateRequestDTO.model';
@@ -2607,6 +2620,7 @@ export class AngularDataService {
 
     customElementIdCache: any;
     systemDelimiter: string;
+    ncData: NonconformanceDTO;
     constructor(private http: HttpClient, dataService: DataService) {
         this.dataService = dataService;
         this.http = http;
@@ -10935,6 +10949,7 @@ getSecGrpToRskTypeRelList(params: SecGrpRelListRequestDTO) {
         return this.doPut<GetWorkOrderOperationStepsForMassUpdateResponseDTO>('massUpdateRoutingForWorkOrder', params);
     }
 
+
     getRiInstructionMemoText(params: InspectionMemoRequestDTO) {
         return this.doPut<MemoResponseDTO>('RIInspection/memotext', params);
     }
@@ -11178,6 +11193,74 @@ getSecGrpToRskTypeRelList(params: SecGrpRelListRequestDTO) {
         return this.uploadFileMultipart<BaseDTO>('importexportbuSettings/importbusettings', file, { overwriteSettings, businessUnit });
     }
 
+
+    getSiIdentiData(params: SiIdentificationRequestDTO) {
+        return this.doPut<SiIdentificationResponseDTO>('Si/getSiIdentification', params);
+    }
+
+
+    lockAudit(params: AuditIdentificationRequestDTO) {
+        return this.doPut<RecordLockingResponseDTO>('audit/lock', params, true);
+    }
+
+    //Receiving Inspection
+
+    getPoClauseDetailData(params: PoClauseDetailRequestDTO) {
+        return this.doPut<PoClauseDetailResponseDTO>('Si/getPoClauseDetailList', params);
+    }
+
+    getSiStandardText(params: SiStdLinesRequestDTO) {
+        return this.doPut<SiStdLinesResponseDTO>('Si/standardText', params);
+    }
+
+    getStandardRemarkData(moduleType: string) {
+        const params: StandardRemarkRequestDTO = {
+            "businessUnit":       this.getUser().getUserData().businessUnit,
+            "masterBusinessUnit": this.getUser().getUserData().masterBusinessUnit,
+            "module":             moduleType
+        };
+        return this.doPut<StandardRemarkResponseDTO>('getStandardRemarks', params);
+    }
+
+    getSupplierHistoryComments(params: MemoRequestDTO) {
+        return this.doPut<MemoResponseDTO>('memo', params);
+    }
+
+    saveInspection(saveRequest: SaveSourceInspectionRowRequestDTO, hideLoadPanel, sync?) {
+        if (sync) { //Force the call to be a synchronous call to server to workaround the page closing.  Used on onbeforeUnload event.
+            return this.doSyncPut<SaveSourceInspectionRowRequestDTO>('Si/cleanup', saveRequest, hideLoadPanel); //Supress loading panel if just rowsaving. cleanup performs save, unlock and logout.
+        } else {
+            return this.doPut<SaveSourceInspectionRowResponseDTO>('Si/save', saveRequest, hideLoadPanel); //Supress loading panel if just rowsaving.
+        }
+
+    }
+
+    unlockSourceInspection(params: SiIdentificationRequestDTO, cleanup) {
+        if (cleanup) {
+            return this.doSyncPut<RecordLockingResponseDTO>('Si/unlockLogout', params);
+        } else {
+            return this.doPut<RecordLockingResponseDTO>('Si/unlock', params);
+        }
+    }
+
+    lockSourceInspection(params: SiIdentificationRequestDTO) {
+        return this.doPut<RecordLockingResponseDTO>('Si/lock', params, true);
+    }
+
+   //Source Inspection
+
+    querySIList(params: QueryRequestDTO) {
+            return this.doPut<SiListResponseDTO>('Si/querySIList', params);
+    }
+
+    getInitiatedCritData(params: SiInitiateRequestDTO) {
+        return this.doPut<SiInitiateResponseDTO>('Si/criteriaInitiate', params);
+    }
+
+    reassignSi(params: ReassignSiRequestDTO) {
+        return this.doPut<ReassignSiResponseDTO>('Si/reassigSi', params);
+    }
+
     getActiveWorkOrder(params: ActiveWorkOrderRequestDTO) {
         return this.doPut<ActiveWorkOrderResponseDTO>('wo/getActiveWorkOrder', params);
     }
@@ -11200,6 +11283,10 @@ getSecGrpToRskTypeRelList(params: SecGrpRelListRequestDTO) {
 
     validateMatAllocForSingleUseItemNumber(params: ValidateInventoryForSingleUseItemNumberRequestDTO) {
         return this.doPut<ValidateInventoryForSingleUseItemNumberResponseDTO>('tcm/validateMatAllocForSingleUseItemNumber', params);
+    }
+
+    setNcData(result: NonconformanceDTO) {
+        this.ncData = result;
     }
 
 }
