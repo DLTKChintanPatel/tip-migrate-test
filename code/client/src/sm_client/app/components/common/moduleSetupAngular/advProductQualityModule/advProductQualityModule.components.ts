@@ -202,7 +202,7 @@ export class AdvProductQualityModuleComponent {
         this.advProductQualityModuleService.saveOrUpdateAdvProductQualityModule(params)
             .subscribe(data => {
                 if (data) {
-                    hideModal("#accessControlModule");
+                    hideModal("#advProductQualityModule");
                 }
             });
     }

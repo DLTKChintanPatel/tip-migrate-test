@@ -1,10 +1,88 @@
 // LINT_TAG B2A8C8CCC2C5DCD064E34DA47787A6887CCB23F042D2957EBFB579F4EF682F03
 'use strict';
-var parentScope = {};
-var currentScope = {};
 
+import { Component, Input } from "@angular/core";
 import lodash from "lodash";
-class DocumentManagementModuleController {
+import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
+import { DmPwadmin } from "src/sm_client/app/common/dataservice/domain/dmPwadmin.model";
+import { hideModal, showModal } from "src/sm_client/app/utils/htmlComponentUtils";
+import { DocumentManagementModuleService } from "./documentManagementModule.service";
+
+export type dmPwadminBooleanKeys = 'allowChkinChkout' |
+    'allowDocumentCreation' |
+    'allowMarkObs' |
+    'allowReassignEmailCc' |
+    'allowSubscribeAllLogin' |
+    'allowSubscribeOwnLogin' |
+    'allowUndochkout' |
+    'alwApprGroupAdd' |
+    'alwClearIfRvrs' |
+    'alwEditWoRev' |
+    'alwObsoleteDocPrint' |
+    'alwProcessRptPrint' |
+    'alwReassign' |
+    'alwRvrsRvsCls' |
+    'alwRvrsRvsOther' |
+    'alwSupersededDocPrint' |
+    'apprOverride' |
+    'modSpecificMotd';
+
+export interface dmPwadminExtended extends Omit<DmPwadmin, dmPwadminBooleanKeys> {
+    allowChkinChkout?: boolean | string;
+    allowDocumentCreation?: boolean | string;
+    allowMarkObs?: boolean | string;
+    allowReassignEmailCc?: boolean | string;
+    allowSubscribeAllLogin?: boolean | string;
+    allowSubscribeOwnLogin?: boolean | string;
+    allowUndochkout?: boolean | string;
+    alwApprGroupAdd?: boolean | string;
+    alwClearIfRvrs?: boolean | string;
+    alwEditWoRev?: boolean | string;
+    alwObsoleteDocPrint?: boolean | string;
+    alwProcessRptPrint?: boolean | string;
+    alwReassign?: boolean | string;
+    alwRvrsRvsCls?: boolean | string;
+    alwRvrsRvsOther?: boolean | string;
+    alwSupersededDocPrint?: boolean | string;
+    apprOverride?: boolean | string;
+    modSpecificMotd?: boolean | string;
+}
+
+@Component({
+    selector: 'document-management-module',
+    templateUrl: './documentManagementModule.html'
+})
+
+export class DocumentManagementModuleComponent {
+
+    @Input() lang: any;
+    userData: any;
+    vari: any;
+    viewOnlyUser: boolean;
+    name: string;
+    parentScope: any;
+    dataService: AngularDataService;
+    documentManagementModuleService: DocumentManagementModuleService;
+    dataToConvert: string[];
+    documentManagement: dmPwadminExtended;
+
+    constructor(documentManagementModuleService: DocumentManagementModuleService,
+        angularDataService: AngularDataService) {
+        this.name = 'documentManagementModule';
+        this.dataService = angularDataService;
+        this.userData = this.dataService.getUser().getUserData();
+        this.vari = this.dataService.returnLanguage();
+        this.documentManagementModuleService = documentManagementModuleService;
+
+        if (this.userData.menuAccessMap.ACfrmAcAccessSetup318.accessType == "E") {
+            this.viewOnlyUser = false;
+        } else {
+            this.viewOnlyUser = true;
+        }
+
+    }
+
+    /*
     constructor($stateParams, $state, $q, $scope, dataService) {
         this.name = 'documentManagementModule';
         this.dataService = dataService;
@@ -19,6 +97,7 @@ class DocumentManagementModuleController {
             this.viewOnlyUser = true;
         }
     }
+    */
 
     processDataFromResponse(data) {
         data.dmPwadmin.alwReassign = data.dmPwadmin.alwReassign == 'T' ? true : false;
@@ -62,31 +141,31 @@ class DocumentManagementModuleController {
         documentManagement.alwProcessRptPrint = documentManagement.alwProcessRptPrint == true ? 'T' : 'F';
         documentManagement.alwObsoleteDocPrint = documentManagement.alwObsoleteDocPrint == true ? 'T' : 'F';
         documentManagement.alwSupersededDocPrint = documentManagement.alwSupersededDocPrint == true ? 'T' : 'F';
-        if (!documentManagement.securityGroup) documentManagement.securityGroup = this.domain.currentSelectedSecurityGroupRecord.securityGroup;
+        if (!documentManagement.securityGroup) documentManagement.securityGroup = this.parentScope.domain.currentSelectedSecurityGroupRecord.securityGroup;
         if (!documentManagement.businessUnit) documentManagement.businessUnit = this.userData.businessUnit;
         return documentManagement;
     }
 
     allowSubscribeAllLoginUpdated() {
-        if (this.vm.documentManagement) {
-            this.vm.documentManagement.allowSubscribeOwnLogin = this.vm.documentManagement.allowSubscribeAllLogin ? false : this.vm.documentManagement.allowSubscribeOwnLogin;
+        if (this.documentManagement) {
+            this.documentManagement.allowSubscribeOwnLogin = this.documentManagement.allowSubscribeAllLogin ? false : this.documentManagement.allowSubscribeOwnLogin;
         }
     }
 
     allowSubscribeOwnLoginUpdated() {
-        if (this.vm.documentManagement) {
-            this.vm.documentManagement.allowSubscribeAllLogin = this.vm.documentManagement.allowSubscribeOwnLogin ? false : this.vm.documentManagement.allowSubscribeAllLogin;
+        if (this.documentManagement) {
+            this.documentManagement.allowSubscribeAllLogin = this.documentManagement.allowSubscribeOwnLogin ? false : this.documentManagement.allowSubscribeAllLogin;
         }
     }
 
     initializeData() {
-        this.documentManagement = {};
         let params = {
-            "securityGroup": parentScope.domain.currentSelectedSecurityGroupRecord.securityGroup,
-            "businessUnit":  this.userData.businessUnit,
-            "moduleType":    parentScope.domain.currentSelectedModule
+            "securityGroup": this.parentScope.domain.currentSelectedSecurityGroupRecord.securityGroup,
+            "businessUnit": this.userData.businessUnit,
+            "moduleType": this.parentScope.domain.currentSelectedModule
         };
 
+        /*
         let self = this;
         this.dataService.getModuleSetupData(params).then(result => {
             let data = result.data;
@@ -97,6 +176,18 @@ class DocumentManagementModuleController {
                 angular.element("#documentManagementModule").modal("show");
             }
         });
+        */
+
+        this.documentManagementModuleService.getModuleSetupDataForDM(params).subscribe(data => {
+            if (data) {
+                data.dmPwadmin = data.dmPwadmin;
+                data = this.processDataFromResponse(data);
+                this.documentManagement = data.dmPwadmin;
+                //angular.element("#documentManagementModule").modal("show");
+                showModal('#documentManagementModule');
+            }
+        });
+
     }
 
     performUpdate() {
@@ -105,18 +196,31 @@ class DocumentManagementModuleController {
             "dmPwadmin": requestdocumentManagement
         };
 
+        /*
         this.dataService.saveOrUpdateDocumentManagementModule(params).then(result => {
             let data = result.data;
             if (data && data.dmPwadmin) {
                 angular.element('#documentManagementModule').modal('hide');
             }
         });
+        */
+
+        this.documentManagementModuleService.saveOrUpdateDocumentManagementModule(params)
+            .subscribe(data => {
+                if (data) {
+                    hideModal("#documentManagementModule");
+                }
+            });
+
+
     }
+
+    openDocumentManagementModule(param) {
+        this.parentScope = param;
+        this.initializeData();
+    }
+
 }
 
-export function openDocumentManagementModule(pageScope) {
-    parentScope = pageScope;
-    currentScope.initializeData();
-}
 
-export default DocumentManagementModuleController;
+

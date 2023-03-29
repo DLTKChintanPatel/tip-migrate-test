@@ -15,24 +15,28 @@
                 <h3 class="modal-title text-center">{{ vari[0].AUDIT_MANAGEMENT_SETUP }}</h3>
             </div>
             <div class="modal-body module-setup">
-             <!--
+             
                 <fieldset>
-                    <legend>{{ vm.vari[0].GENERAL_AM_SETUP }}</legend>
-                    <div>
+                    <legend>{{ vari[0].GENERAL_AM_SETUP }}</legend>
+                    <div *ngIf = 'auditManagement'>
                         <div class="row">
                             <label>
-                                <div dx-check-box="{value: true, bindingOptions: {disabled: 'vm.viewOnlyUser'}}" ng-model="vm.auditManagement.modSpecificMotd"></div>
-                                {{vm.vari[0].MAINTAIN_MODULE_SPECIFIC_MESSAGE_OF_THE_DAY}}
+                                <dx-check-box (value) = 'true' [(ngModel)] = 'auditManagement.modSpecificMotd'  [disabled]="viewOnlyUser" ></dx-check-box>
+                                {{vari[0].MAINTAIN_MODULE_SPECIFIC_MESSAGE_OF_THE_DAY}}
                             </label>
                         </div>
                         <div class="row">
                             <label>
-                                <div dx-check-box="{value: true, bindingOptions: {disabled: 'vm.viewOnlyUser'}}" ng-model="vm.auditManagement.alwCreateSchedAudit"></div>
-                                {{vm.vari[0].ALLOW_USER_TO_CREATE_AND_SCHEDULE_AUDITS}}
+                                
+                                <dx-check-box (value) = 'true' [(ngModel)] = 'auditManagement.alwCreateSchedAudit'  [disabled]="viewOnlyUser" ></dx-check-box>
+                                
+                                {{vari[0].ALLOW_USER_TO_CREATE_AND_SCHEDULE_AUDITS}}
                             </label>
                         </div>
                     </div>
                 </fieldset>
+
+                <!--
 
                 <fieldset>
                     <legend>{{ vm.vari[0].AUDIT_MANAGEMENT_AFTER_DATA_IS_PROCESSED }}</legend>
@@ -132,19 +136,19 @@
                     </div>
                 </fieldset>
 
-
+                 -->
                 <div class="row">
                     <div class="col-sm-6 text-right">
-                        <button id="okButton" type="button" ng-disabled="vm.viewOnlyUser" class="btn btn-primary" ng-click="vm.performUpdate()"
-                            ng-attr-title="{{vm.vari[0].OK}}">{{
-                            vm.vari[0].OK }}</button>
+                        <button id="okButton" type="button" [disabled]="viewOnlyUser" class="btn btn-primary" (click)="performUpdate()"
+                            attr.title="{{vari[0].OK}}">{{
+                            vari[0].OK }}</button>
                     </div>
                     <div class="col-sm-6">
-                        <button type="button" class="btn btn-default" data-dismiss="modal" ng-attr-title="{{vm.vari[0].CANCEL}}">{{vm.vari[0].CANCEL
+                        <button type="button" class="btn btn-default" data-dismiss="modal" attr.title="{{vari[0].CANCEL}}">{{vari[0].CANCEL
                             }}</button>
                     </div>
                 </div>
-            -->
+           
             </div>
         </div>
     </div>

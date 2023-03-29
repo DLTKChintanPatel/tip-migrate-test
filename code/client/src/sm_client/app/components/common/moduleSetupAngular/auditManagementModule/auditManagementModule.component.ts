@@ -26,7 +26,7 @@ export type amPwadminKeys =
     'allowAuditUnapprove' |
     'alwCreateSchedAudit';
 
- export interface amPwadminExtended extends Omit<AmPwadmin, amPwadminKeys >{
+export interface amPwadminExtended extends Omit<AmPwadmin, amPwadminKeys> {
     modSpecificMotd?: boolean | string;
     editCompletedAudit?: boolean | string;
     alwRvrsRvsCls?: boolean | string;
@@ -43,7 +43,7 @@ export type amPwadminKeys =
     allowAuditApprove?: boolean | string;
     allowAuditUnapprove?: boolean | string;
     alwCreateSchedAudit?: boolean | string;
- }
+}
 
 @Component({
     selector: 'audit-management-Module',
@@ -165,7 +165,7 @@ export class AuditManagementModuleComponent {
 
         this.auditManagementModuleService.getModuleSetupDataForAM(params).subscribe(data => {
             if (data) {
-                data.amPwadmin = data.amPwadmin;
+                //data.amPwadmin = data.amPwadmin;
                 data = this.processDataFromResponse(data);
                 this.auditManagement = data.amPwadmin;
                 showModal('#auditManagementModule');
