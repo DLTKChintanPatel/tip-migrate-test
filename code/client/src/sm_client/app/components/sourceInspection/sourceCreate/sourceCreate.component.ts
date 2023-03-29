@@ -1,8 +1,5 @@
 import { Component, Input, OnDestroy, OnInit, ViewChild } from "@angular/core";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
-import { SourceInspectionDomain } from "../sourceInspection.domain";
-import { SourceInspectionService } from "../sourceInspection.service";
-import { SourceInspectionCommonController } from "../sourceInspectionCommon.controller";
 import { SourceCreateService } from "./sourceCreate.service";
 import $log from 'hlog'
 import { hideModal, showModal } from "src/sm_client/app/utils/htmlComponentUtils";
@@ -22,13 +19,14 @@ import { RiPoLineItem } from "src/sm_client/app/common/dataservice/domain/riPoLi
 import { GItemMaster } from "src/sm_client/app/common/dataservice/domain/gItemMaster.model";
 import { RiPoLineShipment } from "src/sm_client/app/common/dataservice/domain/riPoLineShipment.model";
 import { ItemMasterDTO } from "src/sm_client/app/common/dataservice/dto/itemMasterDTO.model";
+import BaseComponentController from "../../baseComponent.controller";
 
 
 @Component({
     selector: 'source-create',
 	templateUrl: './sourceCreate.html'
 })
-export class SourceCreateComponent extends SourceInspectionCommonController implements OnInit, OnDestroy {
+export class SourceCreateComponent extends BaseComponentController implements OnInit, OnDestroy {
     @Input() parentScope: any;
     @Input()lang: any;
     initPromises: Promise<any>[];
@@ -121,8 +119,8 @@ export class SourceCreateComponent extends SourceInspectionCommonController impl
     }
 
     
-    constructor(public sourceCreateService: SourceCreateService, domain: SourceInspectionDomain, tipSharedService: TipSharedService, sourceInspectionService: SourceInspectionService)  {
-        super("sourceCreate", sourceInspectionService, domain, tipSharedService);
+    constructor(public sourceCreateService: SourceCreateService, tipSharedService: TipSharedService)  {
+        super("sourceCreate", tipSharedService.dataService, tipSharedService.uiRouter, null, tipSharedService);
     }
 
 
@@ -145,9 +143,9 @@ export class SourceCreateComponent extends SourceInspectionCommonController impl
         this.clear();
         this.partNumberMRUValues = this.dataService.getMRUList("partNumberMRU");
         this.supplierMRUValues = this.dataService.getMRUList("supplierMRU");
-        let self = this;
-        this.tipSharedService.rootScope.$on('UPDATE_LANG', function(event, arg) {
-            self.vari = self.dataService.returnLanguage();
+ 
+        this.tipSharedService.rootScope.$on('UPDATE_LANG', (event, arg) => {
+            this.vari = this.dataService.returnLanguage();
         });
     }
 
@@ -385,7 +383,7 @@ export class SourceCreateComponent extends SourceInspectionCommonController impl
     }
 
     getSIRecordData(requestData) {
-        let userData = this.dataService.getUser().getUserData();
+        let userData = this.userData;
         let request = {
             "supplier":           requestData.supplier,
             "businessUnit":       userData.businessUnit,
@@ -567,7 +565,7 @@ export class SourceCreateComponent extends SourceInspectionCommonController impl
   
 
     setSICreateData(params) {
-        let userData = this.dataService.getUser().getUserData();
+        let userData = this.userData;
         let request = {
             "supplier":        params.supplier,
             "businessUnit":    userData.businessUnit,
@@ -835,7 +833,7 @@ export class SourceCreateComponent extends SourceInspectionCommonController impl
     }
 
     getSiIdentificationData(params, lockRecord) {
-        let userData = this.dataService.getUser().getUserData();
+        let userData = this.userData;
         let request = {
             "risn":                     params.risn,
             "supplier":                 params.supplier,
@@ -857,14 +855,11 @@ export class SourceCreateComponent extends SourceInspectionCommonController impl
         return firstValueFrom(this.sourceCreateService.getSiIdentiData(request));
     }
 
-    drilldownAssignedTo() {
-        this.viewInfoDrilldown(this.whoResp, this.vari[0].ASSIGNED_TO, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
-    }
   
     viewInfoDrilldown(value: string, caption: string, type: InfoDrillDownType): void {
         //caption is the title for said drilldown
         if (!isNullOrEmpty(value) && type != null) {
-            let userData = this.dataService.getUser().getUserData();
+            let userData = this.userData;
             let params: InfoDrilldownRequestDTO = {
                 "drilldownValue": value,
                 "businessUnit":   userData.businessUnit,

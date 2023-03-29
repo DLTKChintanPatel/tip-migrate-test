@@ -80,6 +80,12 @@ export class SourceInspectionService {
         return this.angularDataService.getPoNumberList(params);
     }
 
+    getSiIdentiData(params: SiIdentificationRequestDTO) {
+        return this.angularDataService.getSiIdentiData(params).pipe(
+            map(response => response.body)
+        )
+    }
+
     getSIRecordData(requestData) {
         let userData = this.angularDataService.getUser().getUserData();
         let request: SiRecordsRequestDTO = {

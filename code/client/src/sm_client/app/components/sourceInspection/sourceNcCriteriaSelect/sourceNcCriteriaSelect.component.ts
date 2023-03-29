@@ -16,7 +16,6 @@ import { NcCreateAndUpdateRequestDTO } from "src/sm_client/app/common/dataservic
 import { Ncline } from "src/sm_client/app/common/dataservice/domain/ncline.model";
 import { TraceableElementDTO } from "src/sm_client/app/common/dataservice/dto/traceableElementDTO.model";
 import { DefectDTO } from "src/sm_client/app/common/dataservice/dto/defectDTO.model";
-import { IPInstructionsListResponseDTO } from "src/sm_client/app/common/dataservice/dto/iPInstructionsListResponseDTO.model";
 
 
 @Component({
@@ -60,7 +59,7 @@ export class SourceNcCriteriaSelectComponent extends SourceInspectionCommonContr
 
     constructor(public sourceNcCriteriaSelectService: SourceNcCriteriaSelectService, domain: SourceInspectionDomain,
          tipSharedService: TipSharedService, sourceInspectionService: SourceInspectionService)  {
-        super("sourceInspection", sourceInspectionService, domain, tipSharedService);
+        super("sourceNcCriteriaSelect", sourceInspectionService, domain, tipSharedService);
 
     }
 

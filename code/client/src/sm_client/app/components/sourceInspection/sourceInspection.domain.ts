@@ -6,24 +6,29 @@ import { GItemMaster } from "../../common/dataservice/domain/gItemMaster.model";
 import { RiPoLineShipment } from "../../common/dataservice/domain/riPoLineShipment.model";
 import { SiIdentificationResponseDTO } from "../../common/dataservice/dto/siIdentificationResponseDTO.model";
 import lodash from "lodash";
+import { RiPoLineItem } from "../../common/dataservice/domain/riPoLineItem.model";
+import { RiSetup } from "../../common/dataservice/domain/riSetup.model";
+import { RiRecord } from "../../common/dataservice/domain/riRecord.model";
+import { RiRecordListDTO } from "../../common/dataservice/dto/riRecordListDTO.model";
 const AP = new WeakMap();
 
+type eventType = "SI_RECORD_CHANGED" | "CANCEL_CHANGES" | "SAVE_SI_RECORD" | "PREP_QUERYBUILDER"
 @Injectable({
     providedIn: 'root'
 })
-export class SourceInspectionDomain extends EventQueueService<any,any> implements DomainInterface {
+export class SourceInspectionDomain extends EventQueueService<eventType,any> implements DomainInterface {
 
-    siResults: any;
-    siAuth: any;
-    vendorDetail: any;
+    siResults: RiRecordListDTO[];
+    siAuth:  RiPwadmin;
+    vendorDetail: any; // to be remove
     shipmentList: RiPoLineShipment[];
-    siPoRecord: any;
+    siPoRecord: RiPoLineItem;
     siPartRecord: GItemMaster;
     riPwadmin: RiPwadmin;
-    siConfig: any;
+    siConfig: RiSetup;
     siInitData: SiIdentificationResponseDTO;
     siCritData: SiIdentificationResponseDTO;
-    siRecord: any;
+    siRecord: RiRecord;
     ncType: any;
     currentSiRecordIndex: number;
     ncSerailMasterList: any;
@@ -268,7 +273,7 @@ export class SourceInspectionDomain extends EventQueueService<any,any> implement
         */
         $log.info('apDomain ', AP.get(this));
     }
-    setSIAuth(riPwadmin) {
+    setSIAuth(riPwadmin:  RiPwadmin) {
         this.siAuth = riPwadmin;
     }
 
@@ -276,7 +281,7 @@ export class SourceInspectionDomain extends EventQueueService<any,any> implement
         return this.siAuth;
     }
 
-    setSIList(siList) {
+    setSIList(siList: RiRecordListDTO[]) {
         this.siResults = siList;
     }
 
@@ -316,7 +321,7 @@ export class SourceInspectionDomain extends EventQueueService<any,any> implement
         return this.siPartRecord;
     }
 
-    setSiConfig(siConfigData) {
+    setSiConfig(siConfigData: RiSetup) {
         this.siConfig = siConfigData;
     }
 

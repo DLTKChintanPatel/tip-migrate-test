@@ -974,7 +974,7 @@ export class SourceInspectionComponent extends SourceInspectionCommonController 
             "lockRecord":               lockRecord
         };
 
-        return this.dataService.getSiIdentiData(request).then(result => result.data);
+        return firstValueFrom(this.sourceInspectionService.getSiIdentiData(request));
     }
 
     downloadReport() {
@@ -1047,10 +1047,9 @@ export class SourceInspectionComponent extends SourceInspectionCommonController 
     viewInfoDrilldown(value: string, caption: string, type: InfoDrillDownType): void {
         //caption is the title for said drilldown
         if (!isNullOrEmpty(value) && type != null) {
-            let userData = this.dataService.getUser().getUserData();
             let params: InfoDrilldownRequestDTO = {
                 "drilldownValue": value,
-                "businessUnit":   userData.businessUnit,
+                "businessUnit":   this.userData.businessUnit,
                 "drilldownType":  type
             };
             

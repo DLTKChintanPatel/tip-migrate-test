@@ -5,6 +5,8 @@ import { map } from "rxjs/operators";
 import { NcCreateAndUpdateRequestDTO } from "src/sm_client/app/common/dataservice/dto/ncCreateAndUpdateRequestDTO.model";
 import { NonconformanceGetRequestDTO } from "src/sm_client/app/common/dataservice/dto/nonconformanceGetRequestDTO.model";
 import { IPInstructionsListRequestDTO } from "src/sm_client/app/common/dataservice/dto/iPInstructionsListRequestDTO.model";
+import { SaveSourceInspectionRowRequestDTO } from "src/sm_client/app/common/dataservice/dto/saveSourceInspectionRowRequestDTO.model";
+import { NonconformanceDTO } from "src/sm_client/app/common/dataservice/dto/nonconformanceDTO.model";
 
 
 
@@ -36,6 +38,14 @@ export class SourceNcCriteriaSelectService {
             modLinkFrom: 'RI'
         }
         return this.angularDataService.getNcTypeList(request).pipe(map(response => response.body));
+    }
+
+    setNcData(data: NonconformanceDTO) {
+        this.angularDataService.setNcData(data);
+    }
+
+    saveInspection(params: SaveSourceInspectionRowRequestDTO, hideLoadPanel: boolean) {
+        return this.angularDataService.saveInspection(params, hideLoadPanel);
     }
 
     getListGridColumns(lang){

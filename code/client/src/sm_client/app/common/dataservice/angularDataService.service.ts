@@ -2620,6 +2620,7 @@ export class AngularDataService {
 
     customElementIdCache: any;
     systemDelimiter: string;
+    ncData: NonconformanceDTO;
     constructor(private http: HttpClient, dataService: DataService) {
         this.dataService = dataService;
         this.http = http;
@@ -11225,14 +11226,12 @@ getSecGrpToRskTypeRelList(params: SecGrpRelListRequestDTO) {
         return this.doPut<MemoResponseDTO>('memo', params);
     }
 
-    saveInspection(saveRequest: SaveSourceInspectionRowRequestDTO, hideLoadPanel, sync): Observable<any> {
+    saveInspection(saveRequest: SaveSourceInspectionRowRequestDTO, hideLoadPanel, sync?) {
         if (sync) { //Force the call to be a synchronous call to server to workaround the page closing.  Used on onbeforeUnload event.
             return this.doSyncPut<SaveSourceInspectionRowRequestDTO>('Si/cleanup', saveRequest, hideLoadPanel); //Supress loading panel if just rowsaving. cleanup performs save, unlock and logout.
         } else {
             return this.doPut<SaveSourceInspectionRowResponseDTO>('Si/save', saveRequest, hideLoadPanel); //Supress loading panel if just rowsaving.
         }
-
-        // return this.doPut<SaveSourceInspectionRowResponseDTO>('Si/save', saveRequest, hideLoadPanel);
 
     }
 
@@ -11262,7 +11261,7 @@ getSecGrpToRskTypeRelList(params: SecGrpRelListRequestDTO) {
         return this.doPut<ReassignSiResponseDTO>('Si/reassigSi', params);
     }
 
- getActiveWorkOrder(params: ActiveWorkOrderRequestDTO) {
+    getActiveWorkOrder(params: ActiveWorkOrderRequestDTO) {
         return this.doPut<ActiveWorkOrderResponseDTO>('wo/getActiveWorkOrder', params);
     }
 
@@ -11286,8 +11285,9 @@ getSecGrpToRskTypeRelList(params: SecGrpRelListRequestDTO) {
         return this.doPut<ValidateInventoryForSingleUseItemNumberResponseDTO>('tcm/validateMatAllocForSingleUseItemNumber', params);
     }
 
-
-
+    setNcData(result: NonconformanceDTO) {
+        this.ncData = result;
+    }
 
 }
 
