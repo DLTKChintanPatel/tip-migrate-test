@@ -975,11 +975,11 @@ export class GtMasterToolStatusComponent extends GtMasterCommonController implem
     saveConfiguration() {
         this.updateRecordsToElementsRelation();
         let gtType = this.gtTypeDomain.gtType.gtype;
-        let criticalView = uiLayoutUtils.getViewWithoutDataSources(this.criticalView);
-        let calibrationDueView = uiLayoutUtils.getViewWithoutDataSources(this.calibrationDueView);
-        let commentView = uiLayoutUtils.getViewWithoutDataSources(this.commentView);
-        let GTDrawerView = uiLayoutUtils.getViewWithoutDataSources(this.GTDrawerView);
-        let sfeMaterialView = uiLayoutUtils.getViewWithoutDataSources(this.sfeMaterialView);
+        let criticalView = uiLayoutUtils.getViewWithoutDataSources(this.criticalView, true);
+        let calibrationDueView = uiLayoutUtils.getViewWithoutDataSources(this.calibrationDueView, true);
+        let commentView = uiLayoutUtils.getViewWithoutDataSources(this.commentView, true);
+        let GTDrawerView = uiLayoutUtils.getViewWithoutDataSources(this.GTDrawerView, true);
+        let sfeMaterialView = uiLayoutUtils.getViewWithoutDataSources(this.sfeMaterialView, true);
 
         let uiLayout = { "criticalView": criticalView, "calibrationDueView": calibrationDueView, "commentView": commentView, "adminDrawerView": GTDrawerView, "sfeMaterialView": sfeMaterialView };
         let uiLayoutString = JSON.stringify(uiLayout); //Angular toJson strips out any $$ properties.

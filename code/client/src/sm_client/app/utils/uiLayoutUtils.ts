@@ -94,12 +94,17 @@ class UiLayoutUtils {
     * If these two methods get more complex than a few lines, please refactor into their own service.
     */
     /** getViewElementWithoutDataSources removes object references from the view array so these object instances are not stored on the server. */
-    getViewWithoutDataSources(view: TipQaUiElement[]): TipQaUiElement[] {
+    getViewWithoutDataSources(view: TipQaUiElement[], clearAdditionalComponents: boolean = false): TipQaUiElement[] {
         let viewWithoutDataSources = [];
         if (view) {
             for (let i = 0; i < view.length; i++) { //must maintain order
                 if (view[i]) {
-                    viewWithoutDataSources.push(this.getViewElementWithoutDataSources(view[i]));
+                    let viewElement = this.getViewElementWithoutDataSources(view[i]);
+                    if (clearAdditionalComponents) {
+                        viewElement.attachmentBarComponent = null;
+                        viewElement.dataGrid = null;
+                    }
+                    viewWithoutDataSources.push(viewElement);
                 }
             }
         }

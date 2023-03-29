@@ -929,8 +929,8 @@ export class GtMasterCalibrationComponent extends GtMasterCommonController imple
         
         this.updateRecordsToElementsRelation();
         let gtType = this.gtTypeDomain.gtType.gtype;
-        let criticalView = uiLayoutUtils.getViewWithoutDataSources(this.criticalView);
-        let GTDrawerView = uiLayoutUtils.getViewWithoutDataSources(this.GTDrawerView);
+        let criticalView = uiLayoutUtils.getViewWithoutDataSources(this.criticalView, true);
+        let GTDrawerView = uiLayoutUtils.getViewWithoutDataSources(this.GTDrawerView, true);
 
         let uiLayout = { "criticalView": criticalView, "adminDrawerView": GTDrawerView };
         let uiLayoutString = JSON.stringify(uiLayout); //Angular toJson strips out any $$ properties.

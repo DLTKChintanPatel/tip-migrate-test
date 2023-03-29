@@ -2281,11 +2281,11 @@ export class GtMasterIdentificationComponent extends GtMasterCommonController im
     saveConfiguration() {
         this.updateRecordsToElementsRelation();
         let gtType = this.gtTypeDomain.gtType.gtype;
-        let criticalView = uiLayoutUtils.getViewWithoutDataSources(this.criticalView);
-        let poDetailView = uiLayoutUtils.getViewWithoutDataSources(this.poDetailView);
-        let contractView = uiLayoutUtils.getViewWithoutDataSources(this.contractView);
-        let inventoryView = uiLayoutUtils.getViewWithoutDataSources(this.inventoryView);
-        let GTDrawerView = uiLayoutUtils.getViewWithoutDataSources(this.GTDrawerView);
+        let criticalView = uiLayoutUtils.getViewWithoutDataSources(this.criticalView, true);
+        let poDetailView = uiLayoutUtils.getViewWithoutDataSources(this.poDetailView, true);
+        let contractView = uiLayoutUtils.getViewWithoutDataSources(this.contractView, true);
+        let inventoryView = uiLayoutUtils.getViewWithoutDataSources(this.inventoryView, true);
+        let GTDrawerView = uiLayoutUtils.getViewWithoutDataSources(this.GTDrawerView, true);
 
         let uiLayout = { "criticalView": criticalView, "poDetailView": poDetailView, "contractView": contractView, "inventoryView": inventoryView, "adminDrawerView": GTDrawerView };
         let uiLayoutString = JSON.stringify(uiLayout);
