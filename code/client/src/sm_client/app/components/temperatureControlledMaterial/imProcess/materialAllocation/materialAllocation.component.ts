@@ -1,5 +1,4 @@
 import $log from 'hlog';
-import { downloadFileFromServer } from "../../../common/downloadFile/downloadFile.controller";
 import BaseComponentController from '../../../baseComponent.controller';
 import { MaterialAllocationService } from './materialAllocation.service';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
@@ -40,7 +39,6 @@ import { TipTwoPaneFormComponent, TipTwoPaneFormParamType } from '../../../commo
 import { TipDownloadFileComponent } from '../../../tipBasicComponents/tip-download-file/tip-download-file.component';
 import { InfoDrillDownType } from 'src/sm_client/app/common/dataservice/dto/infoDrilldownRequestDTO.model';
 import { TipInfoDrilldownComponent } from '../../../common/tipInfoDrilldown/tipInfoDrilldown.component';
-import { SnBomLower } from 'src/sm_client/app/common/dataservice/domain/snBomLower.model';
 
 @Component({
     selector: 'material-allocation',
@@ -146,9 +144,9 @@ export class MaterialAllocation extends BaseComponentController implements OnIni
             $("#supervisorOverride").keyup((event) => {
                 let currentlyFocusedId = document.activeElement.id;
                 if (event.keyCode == 13) {
-                    this.carriageReturnPressed(self, currentlyFocusedId);
+                    this.carriageReturnPressed(this.validateSupervisor.bind(this), currentlyFocusedId);
                 } else if (event.keyCode == 9) {
-                    this.tabPressed(self, currentlyFocusedId);
+                    this.tabPressed(this.validateSupervisor.bind(this), currentlyFocusedId);
                 }
             });
         });
@@ -279,13 +277,16 @@ export class MaterialAllocation extends BaseComponentController implements OnIni
                 let lastSelectedRow = this.domain.currentUpperSelectedRecord;
                 if (keys.length == 0 && isObjectNullOrEmpty(lastSelectedRow)) {
                     e.component.selectRowsByIndexes([0]);
-                    // e.component.option(0); //! why?
                     this.domain.currentUpperSelectedRecord = e.component.getSelectedRowsData()[0] ? e.component.getSelectedRowsData()[0] : {};
                     if (!isNullOrEmpty(this.domain.currentUpperSelectedRecord)) {
                         this.initWorkingQty();
                     }
                 } else {
-                    e.component.selectRows([this.domain.currentUpperSelectedRecord], false);
+                    let key = {
+                        'gworkOrdersPk': this.domain.currentUpperSelectedRecord.gworkOrdersPk,
+                        'workOrder':     this.domain.currentUpperSelectedRecord.workOrder
+                    };
+                    e.component.selectRows([key], false);
                 }
             }
         };
@@ -526,7 +527,7 @@ export class MaterialAllocation extends BaseComponentController implements OnIni
                 let result: ExtdGetMaterialAllocationListResponseDTO = data;
                 this.domain.lowerGridData = result.materialAllocationList ? result.materialAllocationList : [];
                 this.domain.currentUpperSelectedRecord.lowerGridData = lodash.cloneDeep(this.domain.lowerGridData);
-                if (!this.isNullOrEmpty(result.materialAllocation)) {
+                if (!isNullOrEmpty(result.materialAllocation)) {
                     let currentUpperRecordIndex = this.domain.upperGridData.indexOf(this.domain.currentUpperSelectedRecord);
                     this.domain.upperGridData[currentUpperRecordIndex].lowerGridData.push(result.materialAllocation);
                 }
@@ -624,7 +625,7 @@ export class MaterialAllocation extends BaseComponentController implements OnIni
                 this.showOkWarningMessage(data.message);
             } else {
                 result.materialAllocation.snBomLower = result.snBomLower;
-                if (!this.isNullOrEmpty(result.materialAllocation.shelfLifeExpirationDate) && new Date(data.currentDate) > new Date(result.materialAllocation.shelfLifeExpirationDate)) {
+                if (!isNullOrEmpty(result.materialAllocation.shelfLifeExpirationDate) && new Date(data.currentDate) > new Date(result.materialAllocation.shelfLifeExpirationDate)) {
                     this.tempInventoryGridData = result.materialAllocation;
                     let warningMessage: string = this.vari[0].ONE_OR_MORE_INVENTORY_ITEM_NUMBER_SHELF_LIFE_DAYS_EXPIRATION_DATE_HAVE_EXPIRED_AS_LISTED_BELOW;
                     if (this.userData.samlUser != true) {
@@ -655,7 +656,7 @@ export class MaterialAllocation extends BaseComponentController implements OnIni
     }
 
     openMaterialExpirationWarningMessageForSAMLUser(warningMessage: string, materialAllocation: ExtdMaterialAllocationDTO[]): void {
-        let storedOverrideInventoryNumber = JSON.parse(window.localStorage.getItem('inventoryOverrideTcmMatAllocItemNumbers')); //! what is invetory....?
+        let storedOverrideInventoryNumber = JSON.parse(window.localStorage.getItem('inventoryOverrideTcmMatAllocItemNumbers'));
         let override: boolean = false;
         let overrideComments: string = null;
         let inventoruItemNumberFromOverride: string;
@@ -819,14 +820,10 @@ export class MaterialAllocation extends BaseComponentController implements OnIni
                 }
             });
 
-            let fullTotalQtyToAllocate: number = 0;
-
             for (let item of newAllocList) {
                 if (item.totalQtyToAllocate <= 0) {
                     this.showOkWarningMessage("TOTAL_QTY_TO_ALLOCATE_CANNOT_BE_ZERO");
                     return;
-                } else {
-                    fullTotalQtyToAllocate += item.totalQtyToAllocate;
                 }
             }
 
@@ -928,7 +925,6 @@ export class MaterialAllocation extends BaseComponentController implements OnIni
             'workOrder':     record.workOrder
         };
         dataGrid.selectRows([key], false);
-        dataGrid.option('focusedRowIndex', dataGrid.getRowIndexByKey(key));
     }
 
     setLowerRecord(record: MaterialAllocationDTO): void {
@@ -1256,7 +1252,7 @@ export class MaterialAllocation extends BaseComponentController implements OnIni
         window.localStorage.removeItem('whoApproved');
     }
 
-    getPartNumberDetails(partNumber): void {
+    getPartNumberDetails(partNumber: string): void {
         if (partNumber) {
             let params: ItemMasterRequestDTO = {
                 "businessUnit": this.userData.businessUnit,

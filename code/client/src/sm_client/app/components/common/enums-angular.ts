@@ -8,7 +8,7 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
     COUNTRY_CODE_GRID_CONTAINER = "countryCodeGridContainer",
     COUNTRY_CODE_GRID_GENERIC_NAME = "countryCodeGridGenericName",
 
-    
+
     // AC-> Logged In Users
     LOGGED_IN_USERS_GRID_CONTAINER = 'loggedInUsersGridContainer',
     LOGGED_IN_USERS_GRID_GENERIC_NAME = 'loggedInUsersGridGenericName',
@@ -1278,7 +1278,25 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
     // Select BOM part revision container
     SELECT_BOM_PART_REVISION_CONTAINER = 'selectBomPartRevisionContainer',
     SELECT_BOM_PART_REVISION_GRID_GENERIC_NAME = "selectBomPartRevisionGridGenericName",
+  // Events List grid
+  EVENTS_LIST_GRID_CONTAINER = "eventsListGridContainer",
+  EVENTS_LIST_GENERIC_NAME = "eventsListGenericName",
 
+  // Events Audit List grid
+  EVENTS_AUDIT_LIST_GRID_CONTAINER = "eventsAuditListGridContainer",
+  EVENTS_AUDIT_LIST_GENERIC_NAME = "eventsAuditListGenericName",
+
+  // Event Part Number Relation List grid
+  EVENT_PART_NUMBER_REL_LIST_GRID_CONTAINER = "eventPartNumberRelListGridContainer",
+  EVENT_PART_NUMBER_REL_LIST_GENERIC_NAME = "eventPartNumberRelListGenericName",
+
+  // Event Segment Relation List grid
+  EVENT_SEGMENT_REL_LIST_GRID_CONTAINER = "eventSegmentRelListGridContainer",
+  EVENT_SEGMENT_REL_LIST_GENERIC_NAME = "eventSegmentRelListGenericName",
+
+  // Event Segment Relation Related Part Number List grid
+  EVENT_SEGMENT_REL_PARTS_LIST_GRID_CONTAINER = "eventSegmentRelPartsListGridContainer",
+  EVENT_SEGMENT_REL_PARTS_LIST_GENERIC_NAME = "eventSegmentRelPartsListGenericName",
 
   // FME Grid List
   FME_TYPE_LIST_GRID_CONTAINER = "fmeTypeListGridContainer",
@@ -1486,7 +1504,7 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
   MASS_UPDATE_WO_WORK_INSTRUCTION_GRID_CONTAINER = "massUpdateWoWorkInstructionGridContainer",
   MASS_UPDATE_WO_OPERATION_STEPS_WORK_INSTRUCTION_GRID_CONTAINER = "massUpdateWoOperationStepsWorkInstructionGridContainer",
 
-  
+
  //Ip inspection maintenance
  IP_MAIN_LIST_GRID_CONTAINER = 'ipMainListGridContainer',
  IP_MAIN_LIST_GRID_GENERIC_NAME = 'ipMainListGridGenericName',
@@ -1499,7 +1517,7 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
   // RI Transaction Audit constants
   RI_TRANSACT_AUDIT_GRID_CONTAINER = "riTransactAuditGridContainer",
   RI_TRANSACT_AUDIT_GENERIC_NAME = "riTransactAuditGenericName",
-   
+
   //RI Traceability
   RI_ADD_REMOVE_TRACEABILITY_GRID_CONTAINER = 'RIAddRemoveTraceabilityGridContainer',
   RI_ADD_REMOVE_TRACEABILITY_SERIALIZED_GENERIC_NAME = 'RIAddRemoveTraceabilityGridGenericNameSerialized',
@@ -1529,7 +1547,7 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
   RI_FAI_COMP_ASSIGNED__GRID_GENERIC_NAME = "riFaiCompAssignedGridGenericName",
 
   SELECT_BOM_PART_REVISION = "selectBomPartRevision",
-  
+
   //SI -> View DPM Results
   VIEW_DPM_RESULTS_GRID_CONTAINER = "viewDpmResultsListGridContainer",
   VIEW_DPM_RESULTS_GRID_GENERIC_NAME = "viewDpmResultsListGenericName",
@@ -1537,7 +1555,7 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
   //SI -> Traceable Element Transactions
   TRACEABLE_ELEMENT_TRANSACTIONS_GRID_CONTAINER = 'transGridContainer',
   TRACEABLE_ELEMENT_TRANSACTIONS_GRID_GENERIC_NAME = 'sfetransactions',
-  
+
 // RI > First Article Inspection
   FAI_LIST_GRID_CONTAINER = 'faiGridContainer',
   FAI_LIST_GRID_GENERIC_NAME = 'failist',
@@ -1565,6 +1583,14 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
   MATERIAL_ALLOCATION_LOWER_GRID = 'materialAllocationLowerGrid',
   DUPLICATE_INVENTORY_FOR_MAT_ALLOC_GRID_CONTAINER = 'duplicateInventoryForMatAllocGridContainer',
   DUPLICATE_INVENTORY_FOR_MAT_ALLOC_GRID_GENERIC_NAME = 'duplicateInventoryForMatAllocGridGenericName',
+
+  // SN Parameters grid
+  SN_PARAMS_LIST_GRID_CONTAINER = "snParametersListGridContainer",
+  SN_PARAMS_LIST_GRID_GENERIC_NAME = "snParametersListGridGenericName",
+  SN_PARAMS_TRACEABLE_REPORT_GRID_CONTAINER = "snParametersTraceableReportGridContainer",
+  SN_PARAMS_TRACEABLE_REPORT_GRID_GENERIC_NAME = "snParametersTraceableReportGridGenericName",
+
+  EXPORT_IMPORT_LOG_GRID_CONTAINER = "exportImportLogGridContainer",
 
 }
 

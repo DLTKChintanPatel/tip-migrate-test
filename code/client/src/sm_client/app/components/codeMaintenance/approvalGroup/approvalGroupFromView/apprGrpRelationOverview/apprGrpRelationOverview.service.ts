@@ -67,9 +67,9 @@ export class ApprGrpRelationOverviewService {
                     let cellvalue = (data.securityGroupRelation == 'T' || data.securityGroupRelation == true) ? true : false;
                     return cellvalue;
                 },
-                setCellValue: function (rowData, value) {
+                setCellValue: function (rowData, value, currentRowData) {
                     var newValue = (value == true ? 'T' : 'F');
-                    this.defaultSetCellValue(rowData, newValue);
+                    this.defaultSetCellValue(rowData, newValue, currentRowData);
                 }
             },
             {
@@ -86,9 +86,9 @@ export class ApprGrpRelationOverviewService {
                     let cellvalue = (data.approvalGroupRelation == 'T' || data.approvalGroupRelation == true) ? true : false;
                     return cellvalue;
                 },
-                setCellValue: function (rowData, value) {
+                setCellValue: function (rowData, value, currentRowData) {
                     var newValue = (value == true ? 'T' : 'F');
-                    this.defaultSetCellValue(rowData, newValue);
+                    this.defaultSetCellValue(rowData, newValue, currentRowData);
                 }
             },
             {
@@ -100,9 +100,9 @@ export class ApprGrpRelationOverviewService {
                     let cellvalue = (data.appliesToCa == 'T' || data.appliesToCa == true) ? true : false;
                     return cellvalue;
                 },
-                setCellValue: function (rowData, value) {
+                setCellValue: function (rowData, value, currentRowData) {
                     var newValue = (value == true ? 'T' : 'F');
-                    this.defaultSetCellValue(rowData, newValue);
+                    this.defaultSetCellValue(rowData, newValue, currentRowData);
                 }
             },
             {
@@ -114,9 +114,9 @@ export class ApprGrpRelationOverviewService {
                     let cellvalue = (data.appliesToNc == 'T' || data.appliesToNc == true) ? true : false;
                     return cellvalue;
                 },
-                setCellValue: function (rowData, value) {
+                setCellValue: function (rowData, value, currentRowData) {
                     var newValue = (value == true ? 'T' : 'F');
-                    this.defaultSetCellValue(rowData, newValue);
+                    this.defaultSetCellValue(rowData, newValue, currentRowData);
                 }
             },
             {

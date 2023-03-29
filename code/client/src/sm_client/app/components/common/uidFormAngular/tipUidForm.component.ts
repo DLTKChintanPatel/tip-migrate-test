@@ -19,7 +19,6 @@ import { CustomerFindFormComponent } from '../findFormAngular/customerFindForm/c
 import { SupplierFindFormComponent } from '../findFormAngular/supplierFindForm/supplierFindForm.component';
 import { FindFormComponent } from '../findFormAngular/findForm/findForm.component';
 import { FindFormGridComponent } from '../findFormAngular/findForm/findFormGrid/findFormGrid.component';
-import { AnyCnameRecord } from 'dns';
 
 
 var childScope:any = {};

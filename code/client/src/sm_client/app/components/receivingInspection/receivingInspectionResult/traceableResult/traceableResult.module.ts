@@ -23,6 +23,10 @@ import { TipUidFormModule } from "../../../common/uidFormAngular/tipUidForm.modu
 import { MemoTextFindFormModule } from "../../../common/findFormAngular/memoTextFindForm/memoTextFindForm.module";
 import { TipValidationTypeInfoModule } from "../../../tipBasicComponents/tip-validation-type-info/tip-validation-type-info.module";
 import { DataSegmentFindFormModule } from "../../../common/findFormAngular/dataSegmentFindForm/dataSegmentFindForm.module";
+import { SpcPastResultsStandaloneModule } from "../../../statisticalProcessControl/spcProcess/spcPastResultsAngular/spcPastResultsDetails/spcPastResultsDetails.standalone.module";
+import { TipInfoDrilldownModule } from "../../../common/tipInfoDrilldown/tipInfoDrilldown.module";
+import { LinkedNcCreationPromptModule } from "../../../tipProcessComponents/linkedNcCreationPrompt/linkedNcCreationPrompt.module";
+import { TipZoomMemoFormModule } from "../../../common/tipZoomMemoForm/tipZoomMemoForm.module";
 
 
 @NgModule({
@@ -48,6 +52,10 @@ import { DataSegmentFindFormModule } from "../../../common/findFormAngular/dataS
         MemoTextFindFormModule,
         DataSegmentFindFormModule,
         TipValidationTypeInfoModule,
+        SpcPastResultsStandaloneModule,
+        TipInfoDrilldownModule,
+        LinkedNcCreationPromptModule,
+        TipZoomMemoFormModule,
         UIRouterModule.forChild({
             states: [
                 TraceableResultState
