@@ -2570,6 +2570,10 @@ import { SnParamsHistListResponseDTO } from './dto/snParamsHistListResponseDTO.m
 import { ExportTypeListResponseDTO } from './dto/exportTypeListResponseDTO.model';
 import { BaseCursorRequestDTO } from './dto/baseCursorRequestDTO.model';
 import { ExportImportLogsResponseDTO } from './dto/exportImportLogsResponseDTO.model';
+import { BidCalculatorRequestDTO } from './dto/bidCalculatorRequestDTO.model';
+import { BidCalculatorResponseDTO } from './dto/bidCalculatorResponseDTO.model';
+import { GItemMasterPartInfoRequestDTO } from './dto/gItemMasterPartInfoRequestDTO.model';
+import { GItemMasterPartInfoResponseDTO } from './dto/gItemMasterPartInfoResponseDTO.model';
 
 
 const HTTP = new WeakMap();
@@ -10031,6 +10035,15 @@ export class AngularDataService {
     getRouteCodeList(params: BaseRequestDTO) {
         return this.doPut<GRouteCodeResponseDTO[]>('SupplierManagement/getRouteCodeList', params);
     }
+
+    // bidCalculator services start
+    getSupplierData(params: BidCalculatorRequestDTO) {
+        return this.doPut<BidCalculatorResponseDTO>("SupplierManagement/getSupplierData", params);
+    }
+    getPartInfo(params: GItemMasterPartInfoRequestDTO) {
+        return this.doPut<GItemMasterPartInfoResponseDTO>("SupplierManagement/getPartInfo", params);
+    }
+    // bidCalculator services end
 
     getMenuItemAccessMap(params: MenuItemAccessMapRequestDTO) {
         return this.doPut<MenuItemAccessMapResponseDTO>('getMenuItemAccessMap', params);
