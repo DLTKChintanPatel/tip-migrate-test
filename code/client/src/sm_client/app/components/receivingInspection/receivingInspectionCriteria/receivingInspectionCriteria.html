@@ -617,3 +617,14 @@
 <tip-skill-level-override [lang]="vari[0]" (onOkClicked)="skillValidationDone($event)"></tip-skill-level-override>
 <tip-info-drill-down [lang]="vari[0]"  *ngIf="infoDrillDown.componentLoaded"></tip-info-drill-down>
 <tip-crit-rec-measurements-pop-up-angular [lang]="vari[0]" *ngIf="critRecMeasurementPopUp.componentLoaded" (onOkClicked)="recordMeasurementPopUpOkClicked($event)"></tip-crit-rec-measurements-pop-up-angular>
+
+<crit-asset-usage-entry 
+    *ngIf="critAssetUsageEntry.componentLoaded"
+    [domain]="domain"
+    [riToolUsageData]="riToolUsageData"
+    [inspectionData]="inspectionData"
+></crit-asset-usage-entry>
+
+<!-- [inspectionData]="inspectionData" -->
+<!-- [selectedCriteria]="domain.selectedCriteria" -->
+

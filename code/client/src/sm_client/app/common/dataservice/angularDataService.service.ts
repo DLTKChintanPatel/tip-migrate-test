@@ -2574,6 +2574,12 @@ import { GtAssetUsageListSaveDeleteRequestDTO } from './dto/gtAssetUsageListSave
 import { GtAssetUsageListResponseDTO } from './dto/gtAssetUsageListResponseDTO.model';
 import { DeleteMultipleAssetsRecordedRequestDTO } from './dto/deleteMultipleAssetsRecordedRequestDTO.model';
 import { DeleteAssetsListRequestDTO } from './dto/deleteAssetsListRequestDTO.model';
+import { GtResultToolUsageHistRequestDTO } from './dto/gtResultToolUsageHistRequestDTO.model';
+import { GtResultToolUsageHistResponseDTO } from './dto/gtResultToolUsageHistResponseDTO.model';
+import { IpResultToolUsageHistRequestDTO } from './dto/ipResultToolUsageHistRequestDTO.model';
+import { IpResultToolUsageHistResponseDTO } from './dto/ipResultToolUsageHistResponseDTO.model';
+import { RiResultToolUsageHistRequestDTO } from './dto/riResultToolUsageHistRequestDTO.model';
+import { RiResultToolUsageHistResponseDTO } from './dto/riResultToolUsageHistResponseDTO.model';
 
 
 const HTTP = new WeakMap();
@@ -11159,6 +11165,18 @@ getSecGrpToRskTypeRelList(params: SecGrpRelListRequestDTO) {
 
     gtDeleteToolList(params: GtAssetUsageListSaveDeleteRequestDTO) {
         return this.doPut<BaseDTO>('GTInspection/deleteToolList', params, true);
+    }
+
+    getRiAssteRecordedHistList(params: RiResultToolUsageHistRequestDTO) {
+        return this.doPut<RiResultToolUsageHistResponseDTO>('ri/assetsrecordedHistList', params);
+    }
+
+    getIpAssteRecordedHistList(params: IpResultToolUsageHistRequestDTO) {
+        return this.doPut<IpResultToolUsageHistResponseDTO>('ip/assetsRecordedHistList', params, true);
+    }
+
+    getGtAssteRecordedHistList(params: GtResultToolUsageHistRequestDTO) {
+        return this.doPut<GtResultToolUsageHistResponseDTO>('gt/assetsRecordedHistList', params, true);
     }
 }
 

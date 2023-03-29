@@ -4,9 +4,12 @@ import { AngularDataService } from 'src/sm_client/app/common/dataservice/angular
 import { DeleteAssetsListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/deleteAssetsListRequestDTO.model';
 import { DeleteMultipleAssetsRecordedRequestDTO } from 'src/sm_client/app/common/dataservice/dto/deleteMultipleAssetsRecordedRequestDTO.model';
 import { GtAssetUsageListSaveDeleteRequestDTO } from 'src/sm_client/app/common/dataservice/dto/gtAssetUsageListSaveDeleteRequestDTO.model';
+import { GtResultToolUsageHistRequestDTO } from 'src/sm_client/app/common/dataservice/dto/gtResultToolUsageHistRequestDTO.model';
 import { IpAssetUsageListSaveRequestDTO } from 'src/sm_client/app/common/dataservice/dto/ipAssetUsageListSaveRequestDTO.model';
+import { IpResultToolUsageHistRequestDTO } from 'src/sm_client/app/common/dataservice/dto/ipResultToolUsageHistRequestDTO.model';
 import { RiAssetUsageListSaveRequestDTO } from 'src/sm_client/app/common/dataservice/dto/riAssetUsageListSaveRequestDTO.model';
 import { RiCriteriaMultiReqToolListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/riCriteriaMultiReqToolListRequestDTO.model';
+import { RiResultToolUsageHistRequestDTO } from 'src/sm_client/app/common/dataservice/dto/riResultToolUsageHistRequestDTO.model';
 import { TipGridColumn } from '../../../tipBasicComponents/grid/grid.types';
 
 @Injectable({
@@ -56,6 +59,21 @@ export class CritAssetUsageEntryService {
 
   gtDeleteToolList(params: GtAssetUsageListSaveDeleteRequestDTO) {
     return this.angularDataService.gtDeleteToolList(params).pipe(
+        map(response => response.body));
+  }
+
+  getRiAssteRecordedHistList(params: RiResultToolUsageHistRequestDTO) {
+    return this.angularDataService.getRiAssteRecordedHistList(params).pipe(
+        map(response => response.body));
+  }
+
+  getIpAssteRecordedHistList(params: IpResultToolUsageHistRequestDTO) {
+    return this.angularDataService.getIpAssteRecordedHistList(params).pipe(
+        map(response => response.body));
+  }
+
+  getGtAssteRecordedHistList(params: GtResultToolUsageHistRequestDTO) {
+    return this.angularDataService.getGtAssteRecordedHistList(params).pipe(
         map(response => response.body));
   }
 
@@ -129,7 +147,9 @@ export class CritAssetUsageEntryService {
               "alignment": 'center',
               "dataField": 'req_satisfied',
               "caption":   lang.REQUIRED_SATISFIED,
-          } ];
+              "cellTemplate": "reqSatisfiedViewTemplate"
+          }
+      ];
       return columns;
   }
 

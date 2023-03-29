@@ -1,4 +1,4 @@
-import { AfterViewInit, Component, ElementRef, OnDestroy, OnInit, ViewChild } from '@angular/core';
+import { AfterViewInit, Component, ElementRef, Input, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { UIRouter } from '@uirouter/core';
 import $log from 'hlog';
 import { of } from 'rxjs';
@@ -6,12 +6,15 @@ import { map } from 'rxjs/operators';
 import DataService from 'src/sm_client/app/common/dataservice/dataService';
 import { RiCritRequiredTools } from 'src/sm_client/app/common/dataservice/domain/riCritRequiredTools.model';
 import { RiCriteriaMultiReqToolListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/riCriteriaMultiReqToolListRequestDTO.model';
+import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
 import BaseComponentController from '../../../baseComponent.controller';
 import { MessageDialogBoxAngularService } from '../../../messageDialogBoxAngular/messageDialogBoxAngular.service';
 import { GridComponent } from '../../../tipBasicComponents/grid/grid.component';
 import { TipGridConfig } from '../../../tipBasicComponents/grid/grid.types';
-import Enums from '../../enums';
+import { GridHelper } from '../../../tipBasicComponents/grid/gridHelper.util';
+import { AssetNumberFindFormComponent, AssetNumberFindFormResponseType } from '../../findFormAngular/assetNumberFindForm/assetNumberFindForm.component';
 import { CritAssetUsageEntryService } from './critAssetUsageEntry.service';
 
 @Component({
@@ -19,6 +22,10 @@ import { CritAssetUsageEntryService } from './critAssetUsageEntry.service';
   templateUrl: './critAssetUsageEntry.component.html',
 })
 export class CritAssetUsageEntryComponent extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
+    @Input() domain: any;
+    @Input() inspectionData: any;
+    @Input() riToolUsageData: any;
+    @Input() selectedCriteria: any; //TODO
     dataService: DataService;
     messageDialogBoxAngularService: MessageDialogBoxAngularService;
     uiRouter: UIRouter;
@@ -27,7 +34,6 @@ export class CritAssetUsageEntryComponent extends BaseComponentController implem
     name: string;
     userData: any;
     vari: any;
-    enums: Enums;
     toolNumEntry: any;
     selectedCriteriaList: any[];
     selectedAssetRecordedIndex: number;
@@ -48,13 +54,14 @@ export class CritAssetUsageEntryComponent extends BaseComponentController implem
     inspectionCriteriaListData: any[];
     requiredAssetListingAllData: RiCritRequiredTools[];
     requiredAssetListingData: any[];
+    assetsRecordedAuditTrailListGridData: any[];
     currentSelectedInspectionCriteria: any;
     focusId: string;
     gageValidate: string;
     inspectionBusinessUnit: any;
     inspectionSnKey: any;
     inspectionSnValue: any;
-    module: any;
+    module: string;
     @ViewChild('inspectionCriteriaDataGrid') inspectionCriteriaDataGrid: GridComponent;
     @ViewChild('assetsListingDataGrid') assetsListingDataGrid: GridComponent;
     @ViewChild('assetsRecordedDataGrid') assetsRecordedDataGrid: GridComponent;
@@ -62,6 +69,13 @@ export class CritAssetUsageEntryComponent extends BaseComponentController implem
     assetRecordedGridConfiguration: TipGridConfig<any>;
     assetListingGridConfiguration: TipGridConfig<any>;
     assetsRecordedGridConfiguration: TipGridConfig<any>;
+    assetsRecordedAuditTrailListGridConfig: TipGridConfig<any>;
+    assetsRecordedHistoryGridHelper: GridHelper;
+
+    assetNumberFindForm = new LazyLoadedChildHelper<AssetNumberFindFormComponent>();
+    @ViewChild(AssetNumberFindFormComponent) set assetNumberFindFormInit(e: AssetNumberFindFormComponent) {
+        this.assetNumberFindForm.componentSetter(e);
+    }
 
     constructor(dataService: DataService, messageDialogBoxAngularService: MessageDialogBoxAngularService, uiRouter: UIRouter,
         tipSharedService: TipSharedService, critAssetUsageEntryService: CritAssetUsageEntryService) { 
@@ -74,7 +88,6 @@ export class CritAssetUsageEntryComponent extends BaseComponentController implem
         this.name = 'assetUsageEntry';
         this.userData = this.dataService.getUser().getUserData();
         this.vari = this.dataService.returnLanguage();
-        this.enums = new Enums();
     }
 
     ngOnInit(): void {
@@ -86,6 +99,7 @@ export class CritAssetUsageEntryComponent extends BaseComponentController implem
         this.assetRecordedGridData = [];
         this.newAssetRecordedData = [];
         this.deletedAssetRecordedData = [];
+        this.requiredAssetListingData = [];
         this.inspectionCriteriaGridContainer = this.enums.INSPECTION_CRITERIA_LIST_GRID_CONTAINER;
         this.inspectionCriteriaGenericName = this.enums.INSPECTION_CRITERIA_LIST_GENERIC_NAME;
         this.assetsListingGridContainer = this.enums.ASSETS_LISTING_LIST_GRID_CONTAINER;
@@ -94,10 +108,13 @@ export class CritAssetUsageEntryComponent extends BaseComponentController implem
         this.assetsRecordedGenericName = this.enums.ASSETS_RECORDED_LIST_GENERIC_NAME;
         this.assetsRecordedHistoryGridContainer = this.enums.ASSETS_RECORDED_HISTORY_LIST_GRID_CONTAINER;
         this.assetsRecordedHistoryGenericName = this.enums.ASSETS_RECORDED_HISTORY_LIST_GENERIC_NAME;
+        this.selectedCriteria = {};
     }
 
     ngAfterViewInit(): void {
         this.setup();
+        this.assetsRecordedHistoryGridHelper = new GridHelper(this.dataService, this.assetsRecordedHistoryGridContainer, this.assetsRecordedHistoryGenericName, this.assetsRecordedHistoryDataGrid.getGridInstance());
+
     }
 
     ngOnDestroy(): void {
@@ -117,581 +134,579 @@ export class CritAssetUsageEntryComponent extends BaseComponentController implem
         });
     }
 
-  recordAssetsClick() {
-      this.inspectionCriteriaListData.forEach(critRecord => {
-          let assets = this.allAssetsRecordedData.filter(asset => asset.critCode == critRecord.critCode && asset.critSn === critRecord.critSn && asset.critType === critRecord.critType);
-          critRecord.assetsRecorded = assets.length;
-      });
-      this.getRecordAssetsGridSettings();
-      this.setAssetRecordedAndListingData();
-  }
+    recordAssetsClick() {
+        this.inspectionCriteriaListData.forEach(critRecord => {
+            let assets = this.allAssetsRecordedData.filter(asset => asset.critCode == critRecord.critCode && asset.critSn === critRecord.critSn && asset.critType === critRecord.critType);
+            critRecord.assetsRecorded = assets.length;
+        });
+        this.getRecordAssetsGridSettings();
+        this.setAssetRecordedAndListingData();
+    }
 
-  getAllRequiredAssets() { //TODO no use
-      let params: RiCriteriaMultiReqToolListRequestDTO = {
-          "riCriteriaReqToolDTOList": this.inspectionCriteriaListData.map(crit => ({ ['critSn']: crit.critSn, ['critCode']: crit.critCode, ['critRev']: crit.critRev })),
-          "businessUnit":             this.inspectionCriteriaListData && this.inspectionCriteriaListData.length > 0 ? this.inspectionCriteriaListData[0].businessUnit : '',
-      };
-      //TODO return
-      this.critAssetUsageEntryService.getRiMultiCriteriaReqToolList(params).subscribe(data => {
-          if (data.message) {
-              let warningMessage = this.getVariMessage(data.message);
-              this.messageDialogBoxAngularService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
-          } else {
-              this.requiredAssetListingAllData = data.riCritRequiredToolsList ? data.riCritRequiredToolsList : [];
-          }
-      });
-  }
+    getAllRequiredAssets() { 
+        let params: RiCriteriaMultiReqToolListRequestDTO = {
+            "riCriteriaReqToolDTOList": this.inspectionCriteriaListData.map(crit => ({ ['critSn']: crit.critSn, ['critCode']: crit.critCode, ['critRev']: crit.critRev })),
+            "businessUnit":             this.inspectionCriteriaListData && this.inspectionCriteriaListData.length > 0 ? this.inspectionCriteriaListData[0].businessUnit : '',
+        };
+        return this.critAssetUsageEntryService.getRiMultiCriteriaReqToolList(params).pipe(map(data => {
+            if (data.message) {
+                let warningMessage = this.getVariMessage(data.message);
+                this.messageDialogBoxAngularService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+            } else {
+                this.requiredAssetListingAllData = data.riCritRequiredToolsList ? data.riCritRequiredToolsList : [];
+            }
+        }));
+    }
 
-  setAssetRecordedAndListingData() {
-      this.assetRecordedGridData = [];
-      this.selectedCriteriaList.forEach(critRecord => {
-          let critAssetRecorded = this.allAssetsRecordedData.filter(row => {
-              return (row.critCode === critRecord.critCode) && (row.critSn === critRecord.critSn) && (row.critType === critRecord.critType);
-          });
-          this.assetRecordedGridData.push(...critAssetRecorded);
-          this.assetRecordedGridData.forEach(row => {
-              let critRecord = this.inspectionCriteriaListData.find(crit => crit.critCode == row.critCode && crit.critSn == row.critSn && crit.critType == row.critType);
-              row.critDesc = critRecord ? critRecord.critDesc : "";
-          });
-      });
-      this.selectedIndexInAssetRecorded();
-      this.getRequiredToolsGridList();
-      this.assetsRecordedDataGrid.getGridInstance().refresh();
-      this.assetsListingDataGrid.getGridInstance().refresh();
-  }
+    setAssetRecordedAndListingData() {
+        this.assetRecordedGridData = [];
+        this.selectedCriteriaList.forEach(critRecord => {
+            let critAssetRecorded = this.allAssetsRecordedData.filter(row => {
+                return (row.critCode === critRecord.critCode) && (row.critSn === critRecord.critSn) && (row.critType === critRecord.critType);
+            });
+            this.assetRecordedGridData.push(...critAssetRecorded);
+            this.assetRecordedGridData.forEach(row => {
+                let critRecord = this.inspectionCriteriaListData.find(crit => crit.critCode == row.critCode && crit.critSn == row.critSn && crit.critType == row.critType);
+                row.critDesc = critRecord ? critRecord.critDesc : "";
+            });
+        });
+        this.selectedIndexInAssetRecorded();
+        this.getRequiredToolsGridList();
+        this.assetsRecordedDataGrid.getGridInstance().refresh();
+        this.assetsListingDataGrid.getGridInstance().refresh();
+    }
 
-  getRequiredToolsGridList() {
-      this.requiredAssetListingData = [];
-      this.selectedCriteriaList.forEach(crit => {
-          this.requiredAssetListingData = this.requiredAssetListingAllData.filter(item => item.critSn == crit.critSn &&
-              item.critCode == crit.critCode && item.critRev == crit.critRev && item.businessUnit == crit.businessUnit);
-      });
-      this.reqToolSatisfied();
-  }
+    getRequiredToolsGridList() {
+        this.requiredAssetListingData = [];
+        this.selectedCriteriaList.forEach(crit => {
+            this.requiredAssetListingData = this.requiredAssetListingAllData.filter(item => item.critSn == crit.critSn &&
+                item.critCode == crit.critCode && item.critRev == crit.critRev && item.businessUnit == crit.businessUnit);
+        });
+        this.reqToolSatisfied();
+    }
 
-  getRecordAssetsGridSettings() {
-      this.selectedCriteriaList = [this.currentSelectedInspectionCriteria];
-      this.inspectionCriteriaDataGrid.getGridInstance().selectRows(this.selectedCriteriaList, false); //TODO
-      this.assetRecordedGridConfiguration = this.getAssetRecordedGridConfig(this.vari[0]);
-      this.assetListingGridConfiguration = this.getAssetsListingGridConfig();
-      this.assetsRecordedGridConfiguration = this.getInspectionCriteriaGridConfig(this.vari[0]);
+    getRecordAssetsGridSettings() {
+        this.selectedCriteriaList = [this.currentSelectedInspectionCriteria];
+        this.inspectionCriteriaDataGrid.getGridInstance().selectRows(this.selectedCriteriaList, false); //TODO
+        this.assetRecordedGridConfiguration = this.getAssetRecordedGridConfig(this.vari[0]);
+        this.assetListingGridConfiguration = this.getAssetsListingGridConfig();
+        this.assetsRecordedGridConfiguration = this.getInspectionCriteriaGridConfig(this.vari[0]);
 
-      // 4/15/2016 #31946 - auto focus does not work in modal windows, so we need to set
-      //focus on the window is shown instead of using auto focus in the html
-      $('#assetUsageEntry').on('shown.bs.modal', function () { //TODO
-          $('#txtToolNumber').focus();
-      });
-  }
+        // 4/15/2016 #31946 - auto focus does not work in modal windows, so we need to set
+        //focus on the window is shown instead of using auto focus in the html
+        $('#assetUsageEntry').on('shown.bs.modal', function () { //TODO
+            $('#txtToolNumber').focus();
+        });
+    }
 
-  reqToolSatisfied() {
-      this.requiredAssetListingData.forEach(item => {
-          item.req_satisfied = false;
-      });
-      if (this.assetRecordedGridData.length > 0 && this.requiredAssetListingData.length > 0) {
-          this.compareToolNumAndAssetNum();
-      }
-  }
+    reqToolSatisfied() {
+        this.requiredAssetListingData.forEach(item => {
+            item.req_satisfied = false;
+        });
+        if (this.assetRecordedGridData.length > 0 && this.requiredAssetListingData.length > 0) {
+            this.compareToolNumAndAssetNum();
+        }
+    }
 
-  compareToolNumAndAssetNum() {
-      for (let item of this.assetRecordedGridData) {
-          let flag = false;
-          for (let item2 of this.requiredAssetListingData) {
-              if (item.toolNum == item2.assetName && item2.assetType === 'N' && item2.req_satisfied == false) {
-                  item2.req_satisfied = true;
-                  flag = true;
-                  break;
-              }
-          }
-          if (!flag) {
-              this.compareToolFamilyAndAssetFamily(item);
-          }
-      }
-  }
+    compareToolNumAndAssetNum() {
+        for (let item of this.assetRecordedGridData) {
+            let flag = false;
+            for (let item2 of this.requiredAssetListingData) {
+                if (item.toolNum == item2.assetName && item2.assetType === 'N' && item2.req_satisfied == false) {
+                    item2.req_satisfied = true;
+                    flag = true;
+                    break;
+                }
+            }
+            if (!flag) {
+                this.compareToolFamilyAndAssetFamily(item);
+            }
+        }
+    }
 
-  compareToolFamilyAndAssetFamily(element) {
-      for (let item of this.requiredAssetListingData) {
-          if (element.toolFamily != null && element.toolFamily == item.assetName && item.assetType === 'F' && item.req_satisfied == false) {
-              item.req_satisfied = true;
-              break;
-          }
-      }
-  }
+    compareToolFamilyAndAssetFamily(element) {
+        for (let item of this.requiredAssetListingData) {
+            if (element.toolFamily != null && element.toolFamily == item.assetName && item.assetType === 'F' && item.req_satisfied == false) {
+                item.req_satisfied = true;
+                break;
+            }
+        }
+    }
 
-  clickDefaultAll() {
-      this.validateAndSaveToolNumberEntry(true);
-      this.reqToolSatisfied();
-  }
+    clickDefaultAll() {
+        this.validateAndSaveToolNumberEntry(true);
+        this.reqToolSatisfied();
+    }
 
-  triggerClickApply(event) {
-      event.preventDefault();
-      this.clickApply();
-  }
+    triggerClickApply(event) {
+        event.preventDefault();
+        this.clickApply();
+    }
 
-  clickApply() { //Validate entered Tool Number and save.
-      if (this.isNullOrEmpty(this.toolNumEntry.toolNum) || this.selectedCriteriaList.length == 0) {
-          this.messageDialogBoxAngularService.show(this.vari[0].VALID_ASSET_NUMBER_AND_SELECTED_INSPECTION_REQUIRED, this.enums.MESSAGE_DIALOG_BOX.OK);
-      } else {
-          this.validateAndSaveToolNumberEntry();
-          this.reqToolSatisfied();
-      }
-  }
+    clickApply() { //Validate entered Tool Number and save.
+        if (this.isNullOrEmpty(this.toolNumEntry.toolNum) || this.selectedCriteriaList.length == 0) {
+            this.messageDialogBoxAngularService.show(this.vari[0].VALID_ASSET_NUMBER_AND_SELECTED_INSPECTION_REQUIRED, this.enums.MESSAGE_DIALOG_BOX.OK);
+        } else {
+            this.validateAndSaveToolNumberEntry();
+            this.reqToolSatisfied();
+        }
+    }
 
-  validateAndSaveToolNumberEntry(defaultAll?) {
-      //Check for duplicate entry for this criteria.
-      this.toolNumEntry.toolBeingValidated = true;
-      this.validateToolNumber(this.toolNumEntry.toolNum).subscribe(validation => {
-          this.toolNumEntry.toolNumDesc = validation.toolNumDesc;
-          $('#txtToolNumber').focus();
-          this.focusId = "txtToolNumber";
-          if (!validation.validated) {
-              this.toolNumEntry.toolBeingValidated = false;
-              this.warningMessage = this.getVariMessage(validation.message).replace('%1%', this.vari[0].TOOL_NUMBER + " " + this.toolNumEntry.toolNum);
-              if (validation.askToContinue) {
-                  this.messageDialogBoxAngularService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(clickedButton => {
-                      if (clickedButton == this.enums.MESSAGE_DIALOG_BOX.YES) {
-                          this.saveToolNumEntered(defaultAll);
-                      }
-                      //this.doFocus(); //TODO
-                  });
-              } else {
-                  this.messageDialogBoxAngularService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
-                  this.toolNumEntry.toolNum = "";
-                  this.toolNumEntry.toolNumDesc = "";
-              }
-          } else {
-              this.saveToolNumEntered(defaultAll);
-          }
-      });
-  }
+    validateAndSaveToolNumberEntry(defaultAll?) {
+        //Check for duplicate entry for this criteria.
+        this.toolNumEntry.toolBeingValidated = true;
+        this.validateToolNumber(this.toolNumEntry.toolNum).subscribe(validation => {
+            this.toolNumEntry.toolNumDesc = validation.toolNumDesc;
+            $('#txtToolNumber').focus();
+            this.focusId = "txtToolNumber";
+            if (!validation.validated) {
+                this.toolNumEntry.toolBeingValidated = false;
+                this.warningMessage = this.getVariMessage(validation.message).replace('%1%', this.vari[0].TOOL_NUMBER + " " + this.toolNumEntry.toolNum);
+                if (validation.askToContinue) {
+                    this.messageDialogBoxAngularService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(clickedButton => {
+                        if (clickedButton == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                            this.saveToolNumEntered(defaultAll);
+                        }
+                        //this.doFocus(); //TODO
+                    });
+                } else {
+                    this.messageDialogBoxAngularService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                    this.toolNumEntry.toolNum = "";
+                    this.toolNumEntry.toolNumDesc = "";
+                }
+            } else {
+                this.saveToolNumEntered(defaultAll);
+            }
+        });
+    }
 
-  validateToolNumber(toolNum) {
-      let validation: any = {};
-      this.selectedCriteriaList.forEach(criteriaRow => {
-          let dupExits = this.assetRecordedGridData.some(row => {
-              return (row.toolNum === toolNum) && (row.critCode === criteriaRow.critCode) && (row.critSn === criteriaRow.critSn) && (row.critType === criteriaRow.critType);
-          });
-          if (dupExits) {
-              validation.validated = false;
-              validation.message = "ERROR: The Asset Number, " + toolNum + ", has already been entered for this criteria " + criteriaRow.critCode + ".";
-              validation.askToContinue = false;
-              validation.toolNumDesc = "";
-              return of(validation);
-          }
-      });
-      return this.doToolValidation(toolNum).pipe(map(result => {
-          return result;
-      }));
-  }
+    validateToolNumber(toolNum) {
+        let validation: any = {};
+        this.selectedCriteriaList.forEach(criteriaRow => {
+            let dupExits = this.assetRecordedGridData.some(row => {
+                return (row.toolNum === toolNum) && (row.critCode === criteriaRow.critCode) && (row.critSn === criteriaRow.critSn) && (row.critType === criteriaRow.critType);
+            });
+            if (dupExits) {
+                validation.validated = false;
+                validation.message = "ERROR: The Asset Number, " + toolNum + ", has already been entered for this criteria " + criteriaRow.critCode + ".";
+                validation.askToContinue = false;
+                validation.toolNumDesc = "";
+                return of(validation);
+            }
+        });
+        return this.doToolValidation(toolNum).pipe(map(result => {
+            return result;
+        }));
+    }
 
-  doToolValidation(toolNum) {
-      //call server to validate tool and skill.
-      return this.critAssetUsageEntryService.validateToolNumber(toolNum, this.gageValidate).pipe(map(result => {
-          return {
-              "validated":     result.validated,
-              "message":       result.message,
-              "askToContinue": result.askToContinue,
-              "toolNumDesc":   result.toolNumDesc
-          }
-      }));
-  }
-  
+    doToolValidation(toolNum) {
+        //call server to validate tool and skill.
+        return this.critAssetUsageEntryService.validateToolNumber(toolNum, this.gageValidate).pipe(map(result => {
+            return {
+                "validated":     result.validated,
+                "message":       result.message,
+                "askToContinue": result.askToContinue,
+                "toolNumDesc":   result.toolNumDesc
+            }
+        }));
+    }
 
-  saveToolNumEntered(defaultAll) {
-      this.saveToolNumUsage(defaultAll);
-      this.assetsRecordedDataGrid.getGridInstance().refresh();
-      this.inspectionCriteriaDataGrid.getGridInstance().refresh();
-      this.toolNumEntry.toolBeingValidated = false;
-      $('#txtToolNumber').focus(); //TODO
-      this.toolNumEntry.toolNum = ""; //clear tool entered so the user can scan another tool.
-      this.toolNumEntry.toolNumDesc = "";
-  }
 
-  saveToolNumUsage(defaultAll) {
-      //add tool to grid.
-      let criteriaRecords = defaultAll ? this.inspectionCriteriaListData : this.selectedCriteriaList;
-      criteriaRecords.forEach(crit => {
-          let resultToolUsageDTO = {
-              "usageSn":        0,
-              "toolNum":        this.toolNumEntry.toolNum,
-              "critCode":       crit.critCode,
-              "critType":       crit.critType,
-              "critSn":         crit.critSn,
-              "loginid":        this.userData.loginId,
-              "businessUnit":   this.inspectionBusinessUnit,
-              "reasonModified": 'I',
-              "revision":       1,
-          };
-          resultToolUsageDTO[this.inspectionSnKey] = this.inspectionSnValue;
-          this.newAssetRecordedData.push(resultToolUsageDTO);
-          this.assetRecordedGridData.push(resultToolUsageDTO);
-          this.allAssetsRecordedData.push(resultToolUsageDTO);
-          this.inspectionCriteriaListData.forEach(critRecord => {
-              if (crit.critCode == critRecord.critCode && crit.critSn === critRecord.critSn && crit.critType === critRecord.critType && crit.critRev === critRecord.critRev) {
-                  critRecord.assetsRecorded++;
-              }
-          });
-      });
-  }
+    saveToolNumEntered(defaultAll) {
+        this.saveToolNumUsage(defaultAll);
+        this.assetsRecordedDataGrid.getGridInstance().refresh();
+        this.inspectionCriteriaDataGrid.getGridInstance().refresh();
+        this.toolNumEntry.toolBeingValidated = false;
+        $('#txtToolNumber').focus(); //TODO
+        this.toolNumEntry.toolNum = ""; //clear tool entered so the user can scan another tool.
+        this.toolNumEntry.toolNumDesc = "";
+    }
 
-  saveToolNumUsageToDB() {
-      //Save to database
-      if (this.newAssetRecordedData.length > 0) {
-          this.saveDataForModulesInBD().then(data => {
-              if (data.message) {
-                  let warningMessage = this.getVariMessage(data.message);
-                  this.messageDialogBoxAngularService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
-              } else {
-                  this.newAssetRecordedData = [];
-              }
-          });
-      }
-  }
+    saveToolNumUsage(defaultAll) {
+        //add tool to grid.
+        let criteriaRecords = defaultAll ? this.inspectionCriteriaListData : this.selectedCriteriaList;
+        criteriaRecords.forEach(crit => {
+            let resultToolUsageDTO = {
+                "usageSn":        0,
+                "toolNum":        this.toolNumEntry.toolNum,
+                "critCode":       crit.critCode,
+                "critType":       crit.critType,
+                "critSn":         crit.critSn,
+                "loginid":        this.userData.loginId,
+                "businessUnit":   this.inspectionBusinessUnit,
+                "reasonModified": 'I',
+                "revision":       1,
+            };
+            resultToolUsageDTO[this.inspectionSnKey] = this.inspectionSnValue;
+            this.newAssetRecordedData.push(resultToolUsageDTO);
+            this.assetRecordedGridData.push(resultToolUsageDTO);
+            this.allAssetsRecordedData.push(resultToolUsageDTO);
+            this.inspectionCriteriaListData.forEach(critRecord => {
+                if (crit.critCode == critRecord.critCode && crit.critSn === critRecord.critSn && crit.critType === critRecord.critType && crit.critRev === critRecord.critRev) {
+                    critRecord.assetsRecorded++;
+                }
+            });
+        });
+    }
 
-  saveDataForModulesInBD() {
-      let params: any = {};
-      if (this.module == "RI") {
-          params.riResultToolUsageList = this.newAssetRecordedData;
-          return this.dataService.saveToolUsageList(params).then(data => data.data);
-      } else if (this.module == "IP") {
-          params.ipResultToolUsageList = this.newAssetRecordedData;
-          return this.dataService.ipSaveToolList(params).then(data => data.data);
-      } else if (this.module == "GT") {
-          params.gtResultToolUsageList = this.newAssetRecordedData;
-          return this.dataService.gtSaveToolList(params).then(data => data.data);
-      }
-  }
+    saveToolNumUsageToDB() {
+        //Save to database
+        if (this.newAssetRecordedData.length > 0) {
+            this.saveDataForModulesInBD().subscribe((data: any) => {
+                if (data.message) {
+                    let warningMessage = this.getVariMessage(data.message);
+                    this.messageDialogBoxAngularService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                } else {
+                    this.newAssetRecordedData = [];
+                }
+            });
+        }
+    }
 
-  deleteRecord() {
-      let rows = this.assetsRecordedDataGrid.getGridInstance().getSelectedRowsData();
-      let assetRow = rows[0];
-      if (assetRow) {
-          this.messageDialogBoxAngularService.show(this.vari[0].DELETE_REC_YES_NO, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(clickedButton => {
-              if (clickedButton == this.enums.MESSAGE_DIALOG_BOX.YES) {
-                  this.deleteToolUsage(assetRow);
-                  this.reqToolSatisfied();
-                  this.inspectionCriteriaListData.forEach(critRecord => {
-                      if (assetRow.critCode == critRecord.critCode && assetRow.critSn === critRecord.critSn && assetRow.critType === critRecord.critType) {
-                          critRecord.assetsRecorded--;
-                      }
-                  });
-                  this.assetsRecordedDataGrid.getGridInstance().refresh();
-                  this.inspectionCriteriaDataGrid.getGridInstance().refresh();
-              }
-          });
-      }
-  }
+    saveDataForModulesInBD() {
+        let params: any = {};
+        if (this.module == "RI") {
+            params.riResultToolUsageList = this.newAssetRecordedData;
+            return this.critAssetUsageEntryService.saveToolUsageList(params).pipe(map(data => data));
+        } else if (this.module == "IP") {
+            params.ipResultToolUsageList = this.newAssetRecordedData;
+            return this.critAssetUsageEntryService.ipSaveToolList(params).pipe(map(data => data));
+        } else if (this.module == "GT") {
+            params.gtResultToolUsageList = this.newAssetRecordedData;
+            return this.critAssetUsageEntryService.gtSaveToolList(params).pipe(map(data => data));
+        }
+        return of({});
+    }
 
-  deleteToolUsage(assetRow) {
-      let index = -1;
-      for (let i = 0;
-          (i < this.assetRecordedGridData.length) && (index == -1); i++) {
-          if (this.assetRecordedGridData[i].toolNum === assetRow.toolNum) {
-              index = i;
-          }
-      }
-      if (index > -1) {
-          this.assetRecordedGridData.splice(index, 1); //Delete tool from local array.
-      }
-      index = -1;
-      for (let i = 0;
-          (i < this.allAssetsRecordedData.length) && (index == -1); i++) {
-          if (this.allAssetsRecordedData[i].toolNum === assetRow.toolNum) {
-              index = i;
-          }
-      }
-      if (index > -1) {
-          this.deletedAssetRecordedData.push(assetRow);
-          this.allAssetsRecordedData.splice(index, 1); //Delete tool from tool storage array.
-      }
-  }
+    deleteRecord() {
+        let rows = this.assetsRecordedDataGrid.getGridInstance().getSelectedRowsData();
+        let assetRow = rows[0];
+        if (assetRow) {
+            this.messageDialogBoxAngularService.show(this.vari[0].DELETE_REC_YES_NO, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(clickedButton => {
+                if (clickedButton == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                    this.deleteToolUsage(assetRow);
+                    this.reqToolSatisfied();
+                    this.inspectionCriteriaListData.forEach(critRecord => {
+                        if (assetRow.critCode == critRecord.critCode && assetRow.critSn === critRecord.critSn && assetRow.critType === critRecord.critType) {
+                            critRecord.assetsRecorded--;
+                        }
+                    });
+                    this.assetsRecordedDataGrid.getGridInstance().refresh();
+                    this.inspectionCriteriaDataGrid.getGridInstance().refresh();
+                }
+            });
+        }
+    }
 
-  deleteRecordFromDB() {
-      if (this.deletedAssetRecordedData.length > 0) {
-          this.deleteDataForModulesInBD().then(data => {
-              if (data.message) {
-                  let warningMessage = this.getVariMessage(data.message);
-                  this.messageDialogBoxAngularService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
-              } else {
-                  this.deletedAssetRecordedData = [];
-              }
-          });
-      }
-  }
+    deleteToolUsage(assetRow) {
+        let index = -1;
+        for (let i = 0;
+            (i < this.assetRecordedGridData.length) && (index == -1); i++) {
+            if (this.assetRecordedGridData[i].toolNum === assetRow.toolNum) {
+                index = i;
+            }
+        }
+        if (index > -1) {
+            this.assetRecordedGridData.splice(index, 1); //Delete tool from local array.
+        }
+        index = -1;
+        for (let i = 0;
+            (i < this.allAssetsRecordedData.length) && (index == -1); i++) {
+            if (this.allAssetsRecordedData[i].toolNum === assetRow.toolNum) {
+                index = i;
+            }
+        }
+        if (index > -1) {
+            this.deletedAssetRecordedData.push(assetRow);
+            this.allAssetsRecordedData.splice(index, 1); //Delete tool from tool storage array.
+        }
+    }
 
-  deleteDataForModulesInBD() {
-      let params: any = {};
-      if (this.module == "RI") {
-          params.riToolUsageDTOList = this.deletedAssetRecordedData;
-          return this.dataService.deleteMultipleToolUsage(params).then(data => data.data);
-      } else if (this.module == "IP") {
-          params.ipToolUsageDTOList = this.deletedAssetRecordedData;
-          return this.dataService.ipDeleteToolList(params).then(data => data.data);
-      } else if (this.module == "GT") {
-          params.gtResultToolUsageList = this.deletedAssetRecordedData;
-          return this.dataService.gtDeleteToolList(params).then(data => data.data);
-      }
-  }
+    deleteRecordFromDB() {
+        if (this.deletedAssetRecordedData.length > 0) {
+            this.deleteDataForModulesInBD().subscribe(data => {
+                if (data.message) {
+                    let warningMessage = this.getVariMessage(data.message);
+                    this.messageDialogBoxAngularService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                } else {
+                    this.deletedAssetRecordedData = [];
+                }
+            });
+        }
+    }
 
-  getInspectionCriteriaGridConfig(lang) {
-      let gridConfig = GridComponent.getGridDefaultConfig(this.inspectionCriteriaGridContainer); //Load default config from Grid Component
-      gridConfig.columns = this.critAssetUsageEntryService.getInspectionCriteriaGridColumns(lang);
-      gridConfig.columnAutoWidth = true;
-      gridConfig.height = 300;
-      gridConfig.selection = {
-          "mode": 'multiple',
-      };
-      gridConfig.editing = {
+    deleteDataForModulesInBD() {
+        let params: any = {};
+        if (this.module == "RI") {
+            params.riToolUsageDTOList = this.deletedAssetRecordedData;
+            return this.critAssetUsageEntryService.deleteMultipleToolUsage(params).pipe(map(data => data));
+        } else if (this.module == "IP") {
+            params.ipToolUsageDTOList = this.deletedAssetRecordedData;
+            return this.critAssetUsageEntryService.ipDeleteToolList(params).pipe(map(data => data));
+        } else if (this.module == "GT") {
+            params.gtResultToolUsageList = this.deletedAssetRecordedData;
+            return this.critAssetUsageEntryService.gtDeleteToolList(params).pipe(map(data => data));
+        }
+    }
+
+    getInspectionCriteriaGridConfig(lang) {
+        let gridConfig = GridComponent.getGridDefaultConfig(this.inspectionCriteriaGridContainer); //Load default config from Grid Component
+        gridConfig.columns = this.critAssetUsageEntryService.getInspectionCriteriaGridColumns(lang);
+        gridConfig.columnAutoWidth = true;
+        gridConfig.height = 300;
+        gridConfig.selection = {
+            "mode": 'multiple',
+        };
+        gridConfig.editing = {
         "allowUpdating": false
-      };
-      gridConfig.onContentReady = (e) => {
-          $log.info('onContentReady', e);
-          if (e.component.getSelectedRowKeys().length == 0) {
-              e.component.selectRows([this.selectedCriteriaList], false); //TODO
-          }
-      };
-      gridConfig.onSelectionChanged = (e) => {
-          this.selectedCriteriaList = e.selectedRowsData;
-          this.setAssetRecordedAndListingData();
-      };
-      return gridConfig;
-  }
+        };
+        gridConfig.onContentReady = (e) => {
+            $log.info('onContentReady', e);
+            if (e.component.getSelectedRowKeys().length == 0) {
+                e.component.selectRows([this.selectedCriteriaList], false); //TODO
+            }
+        };
+        gridConfig.onSelectionChanged = (e) => {
+            this.selectedCriteriaList = e.selectedRowsData;
+            this.setAssetRecordedAndListingData();
+        };
+        return gridConfig;
+    }
 
-  getAssetRecordedGridConfig(lang) {
-      let gridConfig = GridComponent.getGridDefaultConfig(this.assetsRecordedGridContainer); //Load default config from Grid Component
-      gridConfig.columns = this.critAssetUsageEntryService.getAssetRecordedGridColumns(lang);
-      gridConfig.columnAutoWidth = true;
-      gridConfig.scrolling = {
-          "mode": 'virtual'
-      };
-      gridConfig.editing = {
+    getAssetRecordedGridConfig(lang) {
+        let gridConfig = GridComponent.getGridDefaultConfig(this.assetsRecordedGridContainer); //Load default config from Grid Component
+        gridConfig.columns = this.critAssetUsageEntryService.getAssetRecordedGridColumns(lang);
+        gridConfig.columnAutoWidth = true;
+        gridConfig.scrolling = {
+            "mode": 'virtual'
+        };
+        gridConfig.editing = {
         "allowUpdating": false
-      };
-      gridConfig.height = 300;
-      gridConfig.onContentReady = (e) => {
-          $log.info('onContentReady', e);
-          if (e.component.getSelectedRowKeys().length == 0) {
-              e.component.selectRowsByIndexes([0]);
-              this.selectedAssetRecordedIndex = 0;
-          }
-      };
-      gridConfig.onRowClick = (e) => {
-          $log.info('onRowClick', e);
-          if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
-              this.selectedAssetRecordedIndex = -1;
-              this.selectedIndexInAssetRecorded(e.data);
-          }
-      };
-      return gridConfig;
-  }
+        };
+        gridConfig.height = 300;
+        gridConfig.onContentReady = (e) => {
+            $log.info('onContentReady', e);
+            if (e.component.getSelectedRowKeys().length == 0) {
+                e.component.selectRowsByIndexes([0]);
+                this.selectedAssetRecordedIndex = 0;
+            }
+        };
+        gridConfig.onRowClick = (e) => {
+            $log.info('onRowClick', e);
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                this.selectedAssetRecordedIndex = -1;
+                this.selectedIndexInAssetRecorded(e.data);
+            }
+        };
+        return gridConfig;
+    }
 
-  getAssetsListingGridConfig () {
-      let self = this;
-      let gridConfig = GridComponent.getGridDefaultConfig(this.assetsListingGridContainer); //Load default config from Grid Component
-      gridConfig.columns = this.critAssetUsageEntryService.getAssetListingGridColumns( self.vari[0] );
-      let superCustomizeColumns = gridConfig.customizeColumns;
-      gridConfig.editing = {
-        "allowUpdating": false
-      };
-      gridConfig.customizeColumns = (columns, refreshColumnOnly) => {
-          superCustomizeColumns(columns);
-          if (refreshColumnOnly) {
-              return;
-          }
-          // $.each(columns, function (index, col) { //TODO
-          //     if (col.dataField === 'req_satisfied') {
-          //         col.cellTemplate = (container, options) => {
-          //             if (options.data.req_satisfied) {
-          //                 container.append(self.$compile(`<i class="glyphicon glyphicon-ok
-          //              noMargin pull-right" style="color:green"></i>`)(self.scope));
-          //             } else {
-          //                 container.append(self.$compile(`<i class=" glyphicon glyphicon-remove
-          //                 noMargin pull-right" style="color:red"></i>`)(self.scope));
-          //             }
-          //         };
-          //     }
-          // });
-      };
-      gridConfig.height = 300;
-      return gridConfig;
-  }
+    getAssetsListingGridConfig () {
+        let self = this;
+        let gridConfig = GridComponent.getGridDefaultConfig(this.assetsListingGridContainer); //Load default config from Grid Component
+        gridConfig.columns = this.critAssetUsageEntryService.getAssetListingGridColumns( self.vari[0] );
+        let superCustomizeColumns = gridConfig.customizeColumns;
+        gridConfig.editing = {
+            "allowUpdating": false
+        };
+        gridConfig.customizeColumns = (columns, refreshColumnOnly) => {
+            superCustomizeColumns(columns);
+            if (refreshColumnOnly) {
+                return;
+            }
+            // $.each(columns, function (index, col) { //TODO
+            //     if (col.dataField === 'req_satisfied') {
+            //         col.cellTemplate = (container, options) => {
+            //             if (options.data.req_satisfied) {
+            //                 container.append(self.$compile(`<i class="glyphicon glyphicon-ok
+            //              noMargin pull-right" style="color:green"></i>`)(self.scope));
+            //             } else {
+            //                 container.append(self.$compile(`<i class=" glyphicon glyphicon-remove
+            //                 noMargin pull-right" style="color:red"></i>`)(self.scope));
+            //             }
+            //         };
+            //     }
+            // });
+        };
+        gridConfig.height = 300;
+        return gridConfig;
+    }
 
-  okClicked() {
-      this.saveToolNumUsageToDB();
-      this.deleteRecordFromDB();
-  }
+    okClicked() {
+        this.saveToolNumUsageToDB();
+        this.deleteRecordFromDB();
+    }
 
-  // openAuditTrailModal () {
-  //     angular.element( "#recordAssetAuditTrailWarningModal" ).modal( "show" );
-  //     let params = {
-  //         "businessUnit": this.currentSelectedInspectionCriteria.businessUnit,
-  //     };
-  //     params[this.inspectionSnKey] = this.inspectionSnValue;
-  //     this.auditTrialForModulesInBD( params ).then( data =>{
-  //         if ( data.message ) {
-  //             this.messageDialogBoxAngularService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
-  //         } else {
-  //             this.assetsRecordedAuditTrailListGridConfig = this.listAuditTrailGetGridConfig( this );
-  //             this.assetsRecordedAuditTrailListGridData = this.getAuditDataForModule(data);
-  //             let dataGrid = getGridInstance(this.assetsRecordedHistoryGridContainer);
-  //             dataGrid.refresh();
-  //             dataGrid.repaint();
-  //         }
-  //     } );
-  // }
+    openAuditTrailModal () { //TODO
+        showModal("#recordAssetAuditTrailWarningModal");
+        let params = {
+            "businessUnit": this.currentSelectedInspectionCriteria?.businessUnit,
+        };
+        params[this.inspectionSnKey] = this.inspectionSnValue;
+        this.auditTrialForModulesInBD( params ).subscribe( (data: any) =>{
+            if ( data.message ) {
+                this.messageDialogBoxAngularService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
+            } else {
+                this.assetsRecordedAuditTrailListGridConfig = this.listAuditTrailGetGridConfig();
+                this.assetsRecordedAuditTrailListGridData = this.getAuditDataForModule(data);
+                let dataGrid = this.assetsRecordedDataGrid.getGridInstance();
+                dataGrid.refresh();
+                dataGrid.repaint();
+            }
+        } );
+    }
 
-  auditTrialForModulesInBD(params) {
-      if (this.module == "RI") {
-          return this.dataService.getRiAssteRecordedHistList(params).then(data => data.data);
-      } else if (this.module == "IP") {
-          return this.dataService.getIpAssteRecordedHistList(params).then(data => data.data);
-      } else if (this.module == "GT") {
-          return this.dataService.getGtAssteRecordedHistList(params).then(data => data.data);
-      }
-  }
+    auditTrialForModulesInBD(params) {
+        if (this.module == "RI") {
+            return this.critAssetUsageEntryService.getRiAssteRecordedHistList(params).pipe(map(data => data));
+        } else if (this.module == "IP") {
+            return this.critAssetUsageEntryService.getIpAssteRecordedHistList(params).pipe(map(data => data));
+        } else if (this.module == "GT") {
+            return this.critAssetUsageEntryService.getGtAssteRecordedHistList(params).pipe(map(data => data));
+        }
+        return of({});
+    }
 
-  getAuditDataForModule(data) {
-      let records = [];
-      if (this.module == "RI" && data.riResultToolUsageHistList) {
-          records = data.riResultToolUsageHistList;
-      } else if (this.module == "IP" && data.ipResultToolUsageHistList) {
-          records = data.ipResultToolUsageHistList;
-      } else if (this.module == "GT" && data.gtResultToolUsageHistList) {
-          records = data.gtResultToolUsageHistList;
-      }
-      return records;
-  }
+    getAuditDataForModule(data) {
+        let records = [];
+        if (this.module == "RI" && data.riResultToolUsageHistList) {
+            records = data.riResultToolUsageHistList;
+        } else if (this.module == "IP" && data.ipResultToolUsageHistList) {
+            records = data.ipResultToolUsageHistList;
+        } else if (this.module == "GT" && data.gtResultToolUsageHistList) {
+            records = data.gtResultToolUsageHistList;
+        }
+        return records;
+    }
 
-  // listAuditTrailGetGridConfig () {
-  //     let self = this;
-  //     let gridConfig = GridComponent.getGridDefaultConfig(); //Load default config from Grid Component
-  //     gridConfig.columns = this.getAuditTrailListGridColumns( this.vari[0] );
-  //     gridConfig.columnAutoWidth = true;
-  //     gridConfig.wordWrapEnabled = true;
-  //     gridConfig.export = {
-  //         "enabled": true
-  //     };
-  //     gridConfig.scrolling = {
-  //         "mode": 'virtual'
-  //     };
-  //     gridConfig.editorOptions.allowEditing = true;
-  //     gridConfig.height = 500;
-  //     gridConfig.stateStoring = initGridStateStoring( self, self.assetsRecordedHistoryGridContainer, self.assetsRecordedHistoryGenericName );
-  //     gridConfig.onToolbarPreparing = ( e ) => {
-  //         getToolBarConfig( e, self, self.assetsRecordedHistoryGridContainer, self.assetsRecordedHistoryGenericName, self.assetsRecordedAuditTrailListGridConfig, self.vari[0], self.qyeryButton );
-  //     };
-  //     return gridConfig;
-  // }
+    listAuditTrailGetGridConfig () {
+        let self = this;
+        let gridConfig = GridComponent.getGridDefaultConfig(self.assetsRecordedHistoryGridContainer); //Load default config from Grid Component
+        gridConfig.columns = this.critAssetUsageEntryService.getAuditTrailListGridColumns( this.vari[0] );
+        gridConfig.columnAutoWidth = true;
+        gridConfig.wordWrapEnabled = true;
+        gridConfig.export = {
+            "enabled": true
+        };
+        gridConfig.scrolling = {
+            "mode": 'virtual'
+        };
+        gridConfig.editing = {
+        "allowUpdating": true
+        };
+        gridConfig.height = 500;
+        gridConfig.stateStoring = this.assetsRecordedHistoryGridHelper.initGridStateStoring();
+        gridConfig.toolbar = this.assetsRecordedHistoryGridHelper.getToolBarConfig(gridConfig.columns);
+        return gridConfig;
+    }
 
-  disableDefaultBtn() {
-      return this.isNullOrEmpty(this.toolNumEntry.toolNum);
-  }
+    disableDefaultBtn() {
+        return this.isNullOrEmpty(this.toolNumEntry.toolNum);
+    }
 
-  selectedIndexInAssetRecorded(data?) {
-      if (this.selectedAssetRecordedIndex == -1) {
-          let keys = [];
-          if (data) {
-              keys.push(data);
-          } else {
-              let dataGrid = this.assetsRecordedDataGrid.getGridInstance();
-              keys = dataGrid.getSelectedRowKeys();
-          }
-          if (keys.length) {
-              for (let i = 0; i < this.assetRecordedGridData.length; i++) {
-                  if (this.assetRecordedGridData[i].toolNum === keys[0].toolNum) {
-                      this.selectedAssetRecordedIndex = i;
-                      break;
-                  }
-              }
-          }
-      }
-  }
+    selectedIndexInAssetRecorded(data?) {
+        if (this.selectedAssetRecordedIndex == -1) {
+            let keys = [];
+            if (data) {
+                keys.push(data);
+            } else {
+                let dataGrid = this.assetsRecordedDataGrid.getGridInstance();
+                keys = dataGrid.getSelectedRowKeys();
+            }
+            if (keys.length) {
+                for (let i = 0; i < this.assetRecordedGridData.length; i++) {
+                    if (this.assetRecordedGridData[i].toolNum === keys[0].toolNum) {
+                        this.selectedAssetRecordedIndex = i;
+                        break;
+                    }
+                }
+            }
+        }
+    }
 
-  setRecord(index) {
-      let dataGrid = this.assetsRecordedDataGrid.getGridInstance();
-      dataGrid.selectRowsByIndexes(index);
-      this.selectedAssetRecordedIndex = index;
-      dataGrid.refresh();
-  }
+    setRecord(index) {
+        let dataGrid = this.assetsRecordedDataGrid.getGridInstance();
+        dataGrid.selectRowsByIndexes(index);
+        this.selectedAssetRecordedIndex = index;
+        dataGrid.refresh();
+    }
 
-  allowPrev() {
-      return this.assetRecordedGridData && this.assetRecordedGridData.length > 1 && this.selectedAssetRecordedIndex > 0;
-  }
+    allowPrev() {
+        return this.assetRecordedGridData && this.assetRecordedGridData.length > 1 && this.selectedAssetRecordedIndex > 0;
+    }
 
-  allowNext() {
-      return this.assetRecordedGridData && this.assetRecordedGridData.length > 0 && this.selectedAssetRecordedIndex < this.assetRecordedGridData.length - 1;
-  }
+    allowNext() {
+        return this.assetRecordedGridData && this.assetRecordedGridData.length > 0 && this.selectedAssetRecordedIndex < this.assetRecordedGridData.length - 1;
+    }
 
-  allowDelete() {
-      return this.assetRecordedGridData && this.assetRecordedGridData.length > 0;
-  }
+    allowDelete() {
+        return this.assetRecordedGridData && this.assetRecordedGridData.length > 0;
+    }
 
-  firstRecord() {
-      this.setRecord(0);
-  }
+    firstRecord() {
+        this.setRecord(0);
+    }
 
-  prevRecord() {
-      this.setRecord(this.selectedAssetRecordedIndex - 1);
-  }
+    prevRecord() {
+        this.setRecord(this.selectedAssetRecordedIndex - 1);
+    }
 
-  nextRecord() {
-      this.setRecord(this.selectedAssetRecordedIndex + 1);
-  }
+    nextRecord() {
+        this.setRecord(this.selectedAssetRecordedIndex + 1);
+    }
 
-  lastRecord() {
-      this.setRecord(this.assetRecordedGridData.length - 1);
-  }
+    lastRecord() {
+        this.setRecord(this.assetRecordedGridData.length - 1);
+    }
 
-  // openAssetNumberFindForm() {
-  //     if (!this.toolNumEntry.toolBeingValidated) {
-  //         this.timeout(() => {
-  //             angular.element('#assetNumberQuery').modal('show');
-  //             openAssetNumberFindForm(this, false, null, null);
-  //         }, 0);
-  //     }
-  // }
+    openAssetNumberFindForm() {
+        if (!this.toolNumEntry.toolBeingValidated) {
+            this.assetNumberFindForm.loadComponent().then(component => {
+            component.showFindForm()
+            });
+        }
+    }
 
-  // assetNumberFindFormGridClickOK(dataList, multiple) {
-  //     if (dataList && dataList.length > 0) {
-  //         this.toolNumEntry.toolNum = dataList[0].toolNum;
-  //     }
-  //     angular.element('#assetNumberQuery').modal('hide');
-  // }
+    assetNumberFindFormGridClickOK(dataList: AssetNumberFindFormResponseType, multiple) {
+        if (dataList && dataList.selectedRows.length > 0) {
+            this.toolNumEntry.toolNum = dataList.selectedRows[0].toolNum;
+        }
+    }
 
-  setAllDataFromParent(inspectionSnValue, inspectionSnKey, inspectionBusinessUnit, inspectionCriteriaListData,
-      allAssetsRecordedData, requiredAssetListingAllData, currentSelectedInspectionCriteria, gageValidate) {
-      this.inspectionSnValue = inspectionSnValue;
-      this.inspectionSnKey = inspectionSnKey;
-      this.inspectionBusinessUnit = inspectionBusinessUnit;
-      this.inspectionCriteriaListData = inspectionCriteriaListData;
-      this.allAssetsRecordedData = allAssetsRecordedData;
-      this.requiredAssetListingAllData = requiredAssetListingAllData;
-      this.currentSelectedInspectionCriteria = currentSelectedInspectionCriteria;
-      this.gageValidate = gageValidate;
-  }
+    setAllDataFromParent(inspectionSnValue, inspectionSnKey, inspectionBusinessUnit, inspectionCriteriaListData,
+        allAssetsRecordedData, requiredAssetListingAllData, currentSelectedInspectionCriteria, gageValidate) {
+        this.inspectionSnValue = inspectionSnValue;
+        this.inspectionSnKey = inspectionSnKey;
+        this.inspectionBusinessUnit = inspectionBusinessUnit;
+        this.inspectionCriteriaListData = inspectionCriteriaListData;
+        this.allAssetsRecordedData = allAssetsRecordedData;
+        this.requiredAssetListingAllData = requiredAssetListingAllData;
+        this.currentSelectedInspectionCriteria = currentSelectedInspectionCriteria;
+        this.gageValidate = gageValidate;
+    }
 
-    // openAssetUsageEntry(pageScope, module) {
-    //     parentScope = pageScope;
-    //     thisScope.module = module;
-    //     if (thisScope.module == "RI") {
-    //         thisScope.setAllDataFromParent(parentScope.inspectionData.riRecord.risn, 'risn', parentScope.inspectionData.riRecord.businessUnit,
-    //             parentScope.domain.RICriteriaListData, parentScope.riToolUsageData, [],
-    //             parentScope.domain.currentSelectedRICriteria, parentScope.domain.riSetup.gageValidate);
-    //         thisScope.getAllRequiredAssets().then(() => {
-    //             thisScope.getRequiredToolsGridList();
-    //         });
-    //     } else if (thisScope.module == "IP") {
-    //         thisScope.setAllDataFromParent(parentScope.domain.inspectDetails.ipRec.ipsn, 'ipsn', parentScope.domain.inspectDetails.ipRec.businessUnit,
-    //             parentScope.domain.inspectDetails.specificCriteriaDTOList, parentScope.domain.inspectDetails.ipToolUsageData, parentScope.domain.inspectDetails.critRequiredTools,
-    //             parentScope.selectedCriteria, parentScope.domain.inspectDetails.ipTypeObj.gageValidate);
-    //         thisScope.inspectionCriteriaListData.forEach(insp => insp.critSn = insp.critSN);
-    //     } else if (thisScope.module == "GT") {
-    //         thisScope.setAllDataFromParent(parentScope.domain.gtCalRecord.gtsn, 'gtsn', parentScope.domain.gtCalRecord.businessUnit,
-    //             parentScope.domain.toolCriteria, parentScope.domain.gtToolUsageData, parentScope.domain.gtCritRequiredTools,
-    //             parentScope.selectedCriteria, parentScope.domain.gtType.gageValidate);
-    //     } else {
-    //         return;
-    //     }
-    //     angular.element('#assetUsageEntry').modal('show');
-    //     thisScope.recordAssetsClick();
-    // }
+    openAssetUsageEntry(module: string) {
+        this.module = module;
+        if (this.module == "RI") {
+            this.setAllDataFromParent(this.inspectionData.riRecord.risn, 'risn', this.inspectionData.riRecord.businessUnit,
+                this.domain.RICriteriaListData, this.riToolUsageData, [], //TODO
+                (this.domain.currentSelectedRICriteria || this.domain.currentSelectedRI), this.domain.riSetup.gageValidate);
+            this.getAllRequiredAssets().subscribe(() => {
+                this.getRequiredToolsGridList();
+            });
+        } else if (this.module == "IP") {
+            this.setAllDataFromParent(this.domain.inspectDetails.ipRec.ipsn, 'ipsn', this.domain.inspectDetails.ipRec.businessUnit,
+                this.domain.inspectDetails.specificCriteriaDTOList, this.domain.inspectDetails.ipToolUsageData, this.domain.inspectDetails.critRequiredTools,
+                this.selectedCriteria, this.domain.inspectDetails.ipTypeObj.gageValidate);
+            this.inspectionCriteriaListData.forEach(insp => insp.critSn = insp.critSN);
+        } else if (this.module == "GT") {
+            this.setAllDataFromParent(this.domain.gtCalRecord.gtsn, 'gtsn', this.domain.gtCalRecord.businessUnit,
+                this.domain.toolCriteria, this.domain.gtToolUsageData, this.domain.gtCritRequiredTools,
+                this.selectedCriteria, this.domain.gtType.gageValidate);
+        } else {
+            return;
+        }
+        showModal('#assetUsageEntry');
+        this.recordAssetsClick();
+    }
 }
