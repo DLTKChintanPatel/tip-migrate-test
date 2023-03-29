@@ -502,23 +502,24 @@ export class GtMasterComponent extends GtMasterCommonController implements OnIni
             'businessUnit':                 this.userData.businessUnit
         };
         let warningMessage = this.vari[0].GT_MASTER_COPY_WIZARD_END_SESSION_WARNING_MESSAGE;
-        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then(response => {
+        this.tipSharedService.messageDialogBoxAngularService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then(response => {
             if (response == this.enums.MESSAGE_DIALOG_BOX.OK) {
-                this.gtMasterService.saveCopyWizardGtMasterRecords(params).subscribe(data => {
+                this.gtMasterService.saveCopyWizardGtMasterRecords(params).subscribe(result => {
+                    let data = result as any;
                     if (data.message) {
                         let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
                         this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                     } else {
-                        if (data.message && data.message.length > 0) {
+                        if (data.responseMessages && data.responseMessages.length > 0) {
                             let message = this.vari[0].COPY_STATUS + "\n";
-                            let errorMsg = JSON.parse(data.message);
-                            errorMsg.forEach(response => {
+                            // let errorMsg = JSON.parse(data.message);
+                            data.responseMessages.forEach(response => {
                                 message += "\n" + this.vari[0].TOOL_NUMBER;
                                 message += ": " + response.toolNum;
                                 message += "  Status: ";
                                 message += response.message ? this.vari[0].FAIL : this.vari[0].PASS;
                             });
-                            this.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK);
+                            this.tipSharedService.messageDialogBoxAngularService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK);
                             this.clearAllCopy();
                             this.tipSharedService.uiRouter.stateService.go("app.gtmaster.gtmastergridview", { "refreshData": true }, { "reload": "app.gtmaster.gtmastergridview" } );
                         }
