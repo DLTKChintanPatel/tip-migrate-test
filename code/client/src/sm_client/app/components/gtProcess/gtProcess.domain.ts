@@ -7,11 +7,20 @@ import { EventQueueService } from '../../appEvent/event.queue.service';
 import { GtProcessResponseDTO } from '../../common/dataservice/dto/gtProcessResponseDTO.model';
 import { DomainEventTypes} from '../codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.types';
 import { TipDownloadFileComponent } from '../tipBasicComponents/tip-download-file/tip-download-file.component';
+import { GridComponent } from '../tipBasicComponents/grid/grid.component';
+import { gtToolCriteriaDTO } from '../../common/dataservice/dto/gtToolCriteriaDTO.model';
+import { GtResultToolUsage } from '../../common/dataservice/domain/gtResultToolUsage.model';
+import { GtCritRequiredTools } from '../../common/dataservice/domain/gtCritRequiredTools.model';
+import { QueryRequestDTO } from '../../common/dataservice/dto/queryRequestDTO.model';
+import { GtProcessItemDTO } from '../../common/dataservice/dto/gtProcessItemDTO.model';
+import { QueryBuilderQueryType } from '../tipBasicComponents/query-builder/query-builder.types';
 
 
 
 export type GtProcessDomainEventTypes = DomainEventTypes | 'GT_PROCESS_CHANGED'
-| 'RECORD_CHANGED';
+| 'RECORD_CHANGED'
+| 'SEND_QB_PREP'
+| 'PREP_QUERYBUILDER';
 
 @Injectable({
   providedIn: 'root',
@@ -20,25 +29,25 @@ export class GtProcessDomain extends EventQueueService<GtProcessDomainEventTypes
     memoMap: Map<any, any>;
     isStateFromGtUIConfig: boolean;
     gtSelectRow: any;
-    gtProcessListGridData: any[];
+    gtProcessListGridData: GtProcessItemDTO[];
     flagChange: boolean;
     gtMapSource: any;
     recordEdited: boolean;
     newRecord: boolean;
     selectedGtProcessData: GtProcessResponseDTO;
-    toolCriteria: any[];
+    toolCriteria: gtToolCriteriaDTO[];
     lockedSn: number;
-    gtCritRequiredTools: any[];
-    gtToolUsageData: any[];
+    gtCritRequiredTools: GtCritRequiredTools[];
+    gtToolUsageData: GtResultToolUsage[];
     allSelectedListRows: any[];
     listOfPreventStatusCode: any[];
     statusList: any[];
-    currentGtGridResults: any[];
+    currentGtGridResults: GtProcessItemDTO[];
     allAttachmentBarSettings: any[];
     validationMap: Map<any, any>;
     commentUpdated: boolean;
     attachmentUpdated: boolean;
-    toolCriteriaOrg: any;
+    toolCriteriaOrg: gtToolCriteriaDTO[];
     operationStatusList: any;
     stateToReturn: any;
     viewOnlyUser: boolean;
@@ -59,6 +68,18 @@ gtPreviewCriteria: any;
     gtProcessOrig: any;
     tipEmailReportComponent: import("c:/TipGit/iframe/src/sm_client/app/components/tipBasicComponents/tip-email-report/tip-email-report.component").TipEmailReportComponent;
     ipInspectMessage: any;
+    processChoices: {id: string, name: string}[];
+    calStatusChoices: {id: string, name: string}[];
+    calStatus: string;
+    pmStatusChoices: {id: string, name: string}[];
+    pmStatus: string;
+    pmTypeChoices: {id: string, name: string}[];
+    pmTypes: string[];
+    gtProcessDataGrid: GridComponent;
+    gtProcessListGridState: any;
+    qfQuery: QueryBuilderQueryType;
+    lastQuery: QueryBuilderQueryType;
+
 
     constructor () {
         super();
@@ -73,7 +94,7 @@ gtPreviewCriteria: any;
         this.gtProcessListGridData = [];
         this.flagChange = false;
         this.gtMapSource = null;
-        this.gtSelectRow = [];
+        // this.gtSelectRow = [];
         this.recordEdited = false;
         this.newRecord = false;
         this.selectedGtProcessData = {};
@@ -101,7 +122,7 @@ gtPreviewCriteria: any;
         this.attachmentUpdated = false;
     }
 
-    setToolCriteria(data) {
+    setToolCriteria(data: gtToolCriteriaDTO[]) {
         this.toolCriteria = lodash.cloneDeep(data);
         this.toolCriteriaOrg = lodash.cloneDeep(data);
     }
@@ -120,6 +141,42 @@ gtPreviewCriteria: any;
 
     resetToolCriteria() {
         this.toolCriteria = lodash.cloneDeep(this.toolCriteriaOrg);
+    }
+
+    getGtProcessListGridData(): any[] {
+        return this.gtProcessListGridData;
+    }
+
+    getCurrentGtGridResults(): any[] {
+        return this.currentGtGridResults;
+    }
+
+    setCurrentGtGridResults(gridResults: any[]): void {
+        this.currentGtGridResults = gridResults;
+    }
+
+    getGtSelectRow(): any {
+        return this.gtSelectRow;
+    }
+
+    setGtSelectRow(selectRow: any): void {
+        this.gtSelectRow = selectRow;
+    }
+
+    getCurrentGtIndex(): number {
+        return this.currentGtRecordIndex;
+    }
+
+    setCurrentGtIndex(index: number): void {
+        this.currentGtRecordIndex = index;
+    }
+
+    getGtProcessListGridState(): any {
+        return this.gtProcessListGridState;
+    }
+
+    setGtProcessListGridState(state: any): void {
+        this.gtProcessListGridState = state;
     }
 
 }

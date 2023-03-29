@@ -1485,6 +1485,9 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
   GT_TOOL_CRITERIA_GRID_CONTAINER = 'gtToolCriteriaGridContainer',
   GT_TOOL_CRITERIA_GENERIC_NAME = 'gtToolCriteriaGenericName',
   GT_REQUIRED_TOOL_LISTING_GRID_CONTAINER = 'gtRequiredToolListingGridContainer',
+  // GT Process -> List
+  GT_PROCESS_LIST_GRID_CONTAINER = 'gtProcessListGridContainer',
+  GT_PROCESS_LIST_GENERIC_NAME = 'gtProcessList',
 }
 
 export enum FIND_FORM_USE_CASES {
@@ -1644,4 +1647,80 @@ export enum VALIDATION_TYPE {
   'VALIDATION' = 'V',
   'NULL_ALLOW' = 'N',
   'DISABLED' =   'D',
-}
+};
+
+export const gtProcessChoice = [
+  {
+      "key":     "C",
+      "display": "CALIBRATION_STATUS"
+  },
+  {
+      "key":     "P",
+      "display": "PREVENTIVE_MAINTENANCE_STATUS"
+  }
+];
+
+export const gtCalibrationChoice = [
+  {
+      "key":     "W",
+      "display": "WAITING_CALIBRATION"
+  },
+  {
+      "key":     "S",
+      "display": "STARTED_CALIBRATION"
+  },
+  {
+      "key":     "C",
+      "display": "COMPLETED_CALIBRATION"
+  }
+];
+
+export const gtPmChoice = [
+  {
+      "key":     "W",
+      "display": "WAITING_PM"
+  },
+  {
+      "key":     "S",
+      "display": "STARTED_PM"
+  },
+  {
+      "key":     "C",
+      "display": "COMPLETED_PM"
+  }
+];
+
+export const gtPmType = [
+  {
+      "key":     "New Article",
+      "display": "NEW_ARTICLE"
+  },
+  {
+      "key":     "Weekly",
+      "display": "WEEKLY"
+  },
+  {
+      "key":     "Monthly",
+      "display": "MONTHLY"
+  },
+  {
+      "key":     "Quarterly",
+      "display": "QUARTERLY"
+  },
+  {
+      "key":     "Semi-Annual",
+      "display": "SEMI_ANNUAL"
+  },
+  {
+      "key":     "Annual",
+      "display": "ANNUAL"
+  },
+  {
+      "key":     "Uses",
+      "display": "USES"
+  },
+  {
+      "key":     "Interval",
+      "display": "INTERVAL"
+  }
+];

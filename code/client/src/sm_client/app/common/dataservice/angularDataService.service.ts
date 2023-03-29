@@ -2495,7 +2495,7 @@ import { GtReverseRequestDTO } from './dto/gtReverseRequestDTO.model';
 import { SkillLevelListByLogInIdRequestDTO } from './dto/skillLevelListByLogInIdRequestDTO.model';
 import { SkillLevelListByLoginIdResponseDTO } from './dto/skillLevelListByLoginIdResponseDTO.model';
 import { DeleteGtProcessRowRequestDTO } from './dto/deleteGtProcessRowRequestDTO.model';
-
+import { GtProcessResponseListDTO } from './dto/gtProcessResponseListDTO.model';
 
 const HTTP = new WeakMap();
 const Q = new WeakMap();
@@ -10805,5 +10805,10 @@ export class AngularDataService {
     gtProcessDeleteCritRow(params: DeleteGtProcessRowRequestDTO) {
         return this.doPut<GtProcessResponseDTO>('gt/gtProcessDeleteCritRow', params);
     }
+
+    queryGtProcessList(params: QueryRequestDTO) {
+        return this.doPut<GtProcessResponseListDTO>("gt/queryGtProcess", params);
+    }
+
 }
 
