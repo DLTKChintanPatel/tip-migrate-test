@@ -829,12 +829,6 @@
 <tip-memo-text-find-form *ngIf="memoTextFindForm.componentLoaded" [lang]='vari[0]' [isStandardText]="true" 
 [moduleType]="moduleTypeForStandardRemark" (onOkClicked)="memoTextFindFormGridClickOK($event)"></tip-memo-text-find-form>
 
-<!-- TODO: Nasif: Imntegrate after TWJ-9112 is completed  -->
-<!-- <tipspcpastresultsdetails lang='vari[0]' *ngIf="findFormLoaded.spcPastResultsDetails"></tipspcpastresultsdetails> -->
-
-<!-- TODO: Nasif: Imntegrate after TWJ-8925 is completed  -->
-<!-- <tipuidform lang="vari[0]" *ngIf="findFormLoaded.uidForm"></tipuidform> -->
-
 <!-- IP/NC History -->
 <div class="modal" *ngIf="findFormLoaded.ipNcHistory" #historyModal id="historyModal" tabindex="-1" role="dialog" data-backdrop="static" style = "z-index: 2000;">
     <div class="modal-dialog" role="document" style="margin-top: 100px; margin-bottom: 5px; width: 80%;">
@@ -882,3 +876,4 @@
 
 <tip-uid-form [lang]="vari[0]"></tip-uid-form>
 
+<tip-spc-results-details *ngIf="spcResultDetailsComponent.componentLoaded"></tip-spc-results-details>

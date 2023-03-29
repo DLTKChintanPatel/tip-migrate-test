@@ -22,8 +22,8 @@ import { OperationFindFormModule } from "../../../common/findFormAngular/operati
 import { RiNcHistoryModule } from "../../receivingInspectionModals/RiNcHistory/RiNcHistory.module";
 import { RIAssociatedSubTierSuppliersListingModule } from "../../receivingInspectionModals/riAssociatedSubTierSuppliersListing/riAssociatedSubTierSuppliersListing.module";
 import { RiLabelModule } from "../../receivingInspectionModals/riLabel/riLabel.module";
-import { SpcPastResultsDetailsModule } from "../../../statisticalProcessControl/spcProcess/spcPastResultsAngular/spcPastResultsDetails/spcPastResultsDetails.module";
 import { LinkedNcCreationPromptModule } from "../../../tipProcessComponents/linkedNcCreationPrompt/linkedNcCreationPrompt.module";
+import { SpcPastResultsStandaloneModule } from "../../../statisticalProcessControl/spcProcess/spcPastResultsAngular/spcPastResultsDetails/spcPastResultsDetails.standalone.module";
 
 
 @NgModule({
@@ -53,7 +53,7 @@ import { LinkedNcCreationPromptModule } from "../../../tipProcessComponents/link
     RiNcHistoryModule,
     RIAssociatedSubTierSuppliersListingModule,
     RiLabelModule,
-    SpcPastResultsDetailsModule,
+    SpcPastResultsStandaloneModule,
     LinkedNcCreationPromptModule,
     DxHtmlEditorModule,
     DataSegmentFindFormModule,
