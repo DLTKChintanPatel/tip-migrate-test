@@ -1,6 +1,6 @@
 'use strict';
-import { Injectable } from '@angular/core';
-import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
+import {Injectable} from '@angular/core';
+import {AngularDataService} from '../../../../common/dataservice/angularDataService.service';
 
 @Injectable({
     providedIn: 'root',

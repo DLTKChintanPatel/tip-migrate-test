@@ -9,6 +9,7 @@ import { LoginIdFindFormModule } from "../../../common/findFormAngular/loginIdFi
 import { SkillLevelFindFormModule } from "../../../common/findFormAngular/skillLevelFindForm/skillLevelFindForm.module";
 import { CriteriaClassCodeFindFormModule } from "../../../common/findFormAngular/criteriaClassCodeFindForm/criteriaClassCodeFindForm.module";
 import { FormsModule } from '@angular/forms';
+import { DxCheckBoxModule } from 'devextreme-angular';
 
 @NgModule({
     imports: [
@@ -19,6 +20,7 @@ import { FormsModule } from '@angular/forms';
     LoginIdFindFormModule,
     SkillLevelFindFormModule,
     CriteriaClassCodeFindFormModule,
+    DxCheckBoxModule,
     UIRouterModule.forChild({
         states: [
         riCommonCriteriaQueryState

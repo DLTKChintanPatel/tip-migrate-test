@@ -128,7 +128,7 @@ export class ConsumableTransactionCommonController extends BaseComponentControll
     cancelTransaction() {
         this.domain.info = {};
         this.domain.originalGridData = [];
-        this.domain.currentSelectedRecord = null;
+        this.domain.currentSelectedRecord = {};
         this.domain.info.dateTaken = this.domain.transactionDate;
         this.createMapSource();
         setTimeout(() => { 

@@ -36,6 +36,8 @@ import { ColumnEditCellTemplateData } from "devextreme/ui/data_grid";
 import { ValueChangedEvent } from "devextreme/ui/text_box";
 import { FindFormLoginIdRequestDTO } from "../../common/dataservice/dto/findFormLoginIdRequestDTO.model";
 import { isNullOrEmpty } from "../../utils/objectUtils";
+import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent } from "../../utils/dxUtils/dxHtmlUtils";
+import { DxHtmlEditorComponent } from "devextreme-angular";
 
 type ProcessReportOption = {
 	reportType?: any;
@@ -54,10 +56,8 @@ type ProcessReportOption = {
 	templateUrl: './correctiveAction.html'
 })
 export class CorrectiveActionComponent extends CorrectiveActionCommonController implements OnInit, OnDestroy, AfterViewInit {
-	infoDrillDown: TipInfoDrilldownComponent
 	nextTaskAfterApprovalGroupFindFormClickOk: string;
 	findFormLoaded = { infoDrillDown: false, };
-	infoDrillDownAfterInit: Function;
 	processReport: ProcessReportOption;
 	reportTypeList: CaTypeRptTypeRel[];
     caProcessReport: CaProcessReport;
@@ -89,14 +89,12 @@ export class CorrectiveActionComponent extends CorrectiveActionCommonController 
     thisContext: any;
     loginIdRowIndex: any;
     loginIdRecords: any[];
+    reassignmentSiteCode: string;
+    reassignmentSupplier: string;
 
-	@ViewChild(TipInfoDrilldownComponent) set infoDrillDownInit(element: TipInfoDrilldownComponent) {
-		this.infoDrillDown = element;
-		if (this.infoDrillDownAfterInit) {
-			this.infoDrillDownAfterInit();
-			this.infoDrillDownAfterInit = null;
-		}
-	}
+    @ViewChild(TipInfoDrilldownComponent) set infoDrillDownInit(element: TipInfoDrilldownComponent) {
+        this.domain.infoDrillDown.componentSetter(element);
+    }
     @ViewChild(TipDownloadFileComponent) tipDownloadFileComponent: TipDownloadFileComponent;
     @ViewChild('caTypeGrid') caTypeGrid: GridComponent;
     @ViewChild('caSubscriptionGrid') caSubscriptionGrid: GridComponent;
@@ -112,6 +110,7 @@ export class CorrectiveActionComponent extends CorrectiveActionCommonController 
     @ViewChild(ReassigneeFindFormComponent) set reassignFindFormInit(element: ReassigneeFindFormComponent) {
         this.reassignFindForm.componentSetter(element);
     }
+    @ViewChild('documentReversalCommentsContainer') documentReversalCommentsContainer: DxHtmlEditorComponent;
     reassignFindFormSettings: {
         fromModule?: string,
         approvalOnly?:boolean,
@@ -160,6 +159,7 @@ export class CorrectiveActionComponent extends CorrectiveActionCommonController 
         this.caSubscriptionListGridHelper = new GridHelper(this.dataService, this.caSubscriptionGridContainer, this.caSubscriptionGridGenericName, this.caSubscriptionGrid.getGridInstance())
         this.caTypeListGridHelper = new GridHelper(this.dataService, this.caTypeListGridContainer, this.caTypeListConfigGenericName, this.caTypeGrid.getGridInstance())
         this.caSubscriptionListGridConfig = this.getCaSubscriptionGridConfig();
+        this.setEditorConfigDocRev();
     }
 
 	getPwadmin () {
@@ -390,7 +390,7 @@ export class CorrectiveActionComponent extends CorrectiveActionCommonController 
                     let params1 = {
                         "loginId":      this.userData.loginId,
                         "businessUnit": this.userData.businessUnit,
-                        "casn":         this.casn
+                        "casn":         this.domain.headerInfo.casn
                     };
                     this.correctiveActionService.getCaRecord(params1).subscribe(data1 => {
                         if (data1?.message) {
@@ -511,6 +511,8 @@ export class CorrectiveActionComponent extends CorrectiveActionCommonController 
         if (!isNullOrEmpty(this.domain.selectedListRow.casn)) {
             this.lockCa(this.domain.selectedListRow.casn).then(data => {
                 if (this.domain.lockedSn == this.domain.selectedListRow.casn) {
+                    this.reassignmentSupplier = this.caRecord.caSupplier;
+                    this.reassignmentSiteCode = this.caRecord.siteCode; 
                     this.reassignFindFormSettings = {
                         fromModule: "CA",
                         parentType: this.caType,
@@ -533,14 +535,22 @@ export class CorrectiveActionComponent extends CorrectiveActionCommonController 
 	drilldownAssignedTo() {
         this.findFormLoaded.infoDrillDown = true;
         setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
-            this.infoDrillDown.viewInfoDrilldown(this.domain.headerInfo?.caWhoResp, this.vari[0].ASSIGNED_TO, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
+            this.showInfoDrillDown(this.vari[0].ASSIGNED_TO, {
+                drilldownType: this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO,
+                drilldownValue: this.domain.headerInfo?.caWhoResp,
+                businessUnit: this.userData.businessUnit
+            });
         }, 0);
     }
 
     drilldownRevisedBy() {
         this.findFormLoaded.infoDrillDown = true;
         setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
-            this.infoDrillDown.viewInfoDrilldown(this.domain.headerInfo?.caWhoResp, this.vari[0].REVISED_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
+            this.showInfoDrillDown(this.vari[0].REVISED_BY, {
+                drilldownType: this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO,
+                drilldownValue: this.domain.headerInfo.caWhoResp,
+                businessUnit: this.userData.businessUnit
+            });
         }, 0);
     }
 
@@ -1334,6 +1344,22 @@ export class CorrectiveActionComponent extends CorrectiveActionCommonController 
                 this.getFocusOnEditedLoginId();
             });
         }
+    }
+
+    setEditorConfigDocRev(): void {
+        let editorConfig = getDefaultHtmlEditorConfig();
+        editorConfig.height = 450;
+        editorConfig.readOnly = false;
+        editorConfig.onContentReady = (e) => {
+            let instance = e.component;
+            let quillInstane = instance.getQuillInstance();
+            quillInstane.on('text-change', (delta, oldDelta, source) => {
+                if (source == 'user') {
+                    this.domain.setIsCaUpdating(true)
+                }
+            });
+        };
+        setHtmlConfigToComponent(this.documentReversalCommentsContainer, editorConfig);
     }
 
     getFocusOnEditedLoginId() {

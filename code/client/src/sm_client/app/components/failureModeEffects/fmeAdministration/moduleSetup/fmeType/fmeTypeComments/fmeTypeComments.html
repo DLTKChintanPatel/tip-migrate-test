@@ -7,13 +7,12 @@
                 [(value)]="domain.comments"
                 [readOnly]="domain.isScreenReadOnly">
             </dx-html-editor>
-            <div dx-html-editor="getEditorConfig()"></div>
             <tip-attachment-bar
-                    #commentsAttachment
-                    [vari]="vari"
-                    [(settings)]="fmeTypeAttachmentSettings" 
-                    (saveAttachmentGrp)="saveFmeTypeAttachment($event)">
-                </tip-attachment-bar>    
+                #commentsAttachment
+                [vari]="vari"
+                [(settings)]="fmeTypeAttachmentSettings" 
+                (saveAttachmentGrp)="saveFmeTypeAttachment($event)">
+            </tip-attachment-bar>    
         </div>
     </div>
 </div>

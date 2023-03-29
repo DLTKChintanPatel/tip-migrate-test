@@ -8,15 +8,15 @@ import { AgentsInfoRequestDTO } from "src/sm_client/app/common/dataservice/dto/a
 import { BusinessUnitDpmResultsDomain } from "./businessUnitDpmResults.domain";
 import { BusinessUnitDpmResultsService } from "./businessUnitDpmResults.service";
 import { ChangeAgentStatusRequestDTO } from "src/sm_client/app/common/dataservice/dto/changeAgentStatusRequestDTO.model";
+import { BusinessUnitDpmResultsCommonController } from "./businessUnitDpmResultsCommon.controller";
 
 
 const SERVICE_TYPE = 'CRONS';
-const AGENT_TYPE = 'AUTOSAMP';
+const AGENT_TYPE = 'DPM';
 const AGENT_STATUS_OPTIONS = {
     "ACTIVE":  'Active',
     "STOPPED": 'Stopped'
 };
-
 @Component({
     selector: 'business-unit-auto-sampling',
     templateUrl: './businessUnitDpmResults.html',
@@ -26,20 +26,20 @@ export class BusinessUnitDpmResultsComponent extends BaseComponentController imp
     screenIsViewOnly: boolean;
 
     constructor(private businessUnitDpmResultsService: BusinessUnitDpmResultsService, 
-    public domain: BusinessUnitDpmResultsDomain,public businessSetupDomain: BusinessUnitSetupDomain, tipSharedService: TipSharedService) {
-        super("businessUnitDpmResultsg", tipSharedService.dataService, tipSharedService.uiRouter, domain, 
-        tipSharedService);
-    }
+        public domain: BusinessUnitDpmResultsDomain,public businessSetupDomain: BusinessUnitSetupDomain, tipSharedService: TipSharedService) {
+            super("businessUnitDpmResults", tipSharedService.dataService, tipSharedService.uiRouter, domain, 
+            tipSharedService);
+        }
 
     ngOnInit(): void {
 
         super.onInit();
         this.onConstructor();
-        this.subscribeToEventQueueService(this.domain, 'UPDATE_LANG',  () => {
+        this.subscribeToEventQueueService(this.businessSetupDomain, 'UPDATE_LANG',  () => {
             this.vari = this.dataService.returnLanguage();
         });
        
-        this.subscribeToEventQueueService(this.domain, 'RECORD_CHANGED', () => {
+        this.subscribeToEventQueueService(this.businessSetupDomain, 'RECORD_CHANGED', () => {
             this.domain.clear();
             this.initializeComponent();
         });

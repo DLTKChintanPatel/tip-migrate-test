@@ -88,9 +88,6 @@ export class RiCommonCriteriaUsage extends RiCommonCriteriaCommonController impl
                 this.riCommonPartGroupRelListGenericName, this.riCommonPartGroupUsageGrid.getGridInstance());
         this.riCommonClauseUsageGridHelper = new GridHelper(this.dataService, this.riCommonClauseRelListGridContainer, 
                 this.riCommonClauseRelListGenericName, this.riCommonClauseUsageGrid.getGridInstance());
-        // this.riCommonCommodityUsageListGridConfig = this.listGetCommonToCommodityGridConfig();
-        // this.riCommonPartGroupUsageListGridConfig = this.listGetCommonToPartGroupGridConfig();
-        // this.riCommonClauseUsageListGridConfig = this.listGetCommonToClauseGridConfig();
         this.riCommonCommodityUsageListGridConfig = this.getGridConfig(this.riCommonCommodityUsageGridHelper,
              this.riCommonCommodityRelListGridContainer, this.riCommonCriteriaUsageService.getCommodityCritUsageListGridColumns);
         this.riCommonPartGroupUsageListGridConfig = this.getGridConfig(this.riCommonPartGroupUsageGridHelper,
@@ -120,7 +117,6 @@ export class RiCommonCriteriaUsage extends RiCommonCriteriaCommonController impl
 
     getGridConfig(gridHelper: GridHelper, gridContainer: string, serviceFunctoinForColumns: Function): TipGridConfig<RiCommonCritUsageResponse> {
         let gridConfig = GridComponent.getGridDefaultConfig(gridContainer) //Load default config from Grid Component
-        // gridConfig.columns = this.riCommonCriteriaUsageService.serviceFunctoinForColumns( this.vari[0] );
         gridConfig.columns = serviceFunctoinForColumns( this.vari[0] );
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = ( e ) => {
@@ -129,45 +125,6 @@ export class RiCommonCriteriaUsage extends RiCommonCriteriaCommonController impl
         };
         gridConfig.stateStoring = gridHelper.initGridStateStoring();
         gridConfig.toolbar = gridHelper.getToolBarConfig(gridConfig.columns);
-        return gridConfig;
-    }
-
-    listGetCommonToCommodityGridConfig(): TipGridConfig<RiCommonCritUsageResponse> {
-        let gridConfig = GridComponent.getGridDefaultConfig(this.riCommonCommodityRelListGridContainer) //Load default config from Grid Component
-        gridConfig.columns = this.riCommonCriteriaUsageService.getCommodityCritUsageListGridColumns( this.vari[0] );
-        let superOnContentReady = gridConfig.onContentReady;
-        gridConfig.onContentReady = ( e ) => {
-            $log.info( 'onContentReady', e );
-            superOnContentReady(e);
-        };
-        gridConfig.stateStoring = this.riCommonCommodityUsageGridHelper.initGridStateStoring();
-        gridConfig.toolbar = this.riCommonCommodityUsageGridHelper.getToolBarConfig(gridConfig.columns);
-        return gridConfig;
-    }
-
-    listGetCommonToPartGroupGridConfig(): TipGridConfig<RiCommonCritUsageResponse> {
-        let gridConfig = GridComponent.getGridDefaultConfig(this.riCommonPartGroupRelListGridContainer) //Load default config from Grid Component
-        gridConfig.columns = this.riCommonCriteriaUsageService.getPartGroupCritUsageListGridColumns( this.vari[0] );
-        let superOnContentReady = gridConfig.onContentReady;
-        gridConfig.onContentReady = ( e ) => {
-            $log.info( 'onContentReady', e );
-            superOnContentReady(e);
-        };
-        gridConfig.stateStoring = this.riCommonPartGroupUsageGridHelper.initGridStateStoring();
-        gridConfig.toolbar = this.riCommonPartGroupUsageGridHelper.getToolBarConfig(gridConfig.columns);
-        return gridConfig;
-    }
-
-    listGetCommonToClauseGridConfig( ): TipGridConfig<RiCommonCritUsageResponse> {
-        let gridConfig = GridComponent.getGridDefaultConfig(this.riCommonClauseRelListGridContainer) //Load default config from Grid Component
-        gridConfig.columns = this.riCommonCriteriaUsageService.getClauseCodeCritUsageListGridColumns( this.vari[0] );
-        let superOnContentReady = gridConfig.onContentReady;
-        gridConfig.onContentReady = ( e ) => {
-            $log.info( 'onContentReady', e );
-            superOnContentReady(e);
-        };
-        gridConfig.stateStoring = this.riCommonClauseUsageGridHelper.initGridStateStoring();
-        gridConfig.toolbar = this.riCommonClauseUsageGridHelper.getToolBarConfig(gridConfig.columns);
         return gridConfig;
     }
 

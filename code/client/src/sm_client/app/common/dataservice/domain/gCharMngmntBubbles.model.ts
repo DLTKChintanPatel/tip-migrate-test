@@ -17,5 +17,5 @@ export interface GCharMngmntBubbles extends DomainBase {
     charDimProperties?: string;
     critRecordList?: string;
     mappedFieldRelPk?: number;
-    bubbleAdditionalProperties?: string;
+    bubbleAdditionalProperties?: any;
 }

@@ -27,13 +27,9 @@
             <div class="col-md-3 col-sm-6">
                 <div class="equal-margin has-feedback">
                     <label class="wrap-lablel">{{vari[0].CLAUSE_ID}}</label>
-                    <!-- <div class="input-group add-on"> -->
                         <input type="text" maxlength="8" class="form-control" [(ngModel)]="domain.queryData.clauseCode" capitalize="true" name="none" autocomplete="off"
-                        (focus)="helpModalListener(vari[0].CLAUSE_ID, 'Clause_ID', '17f1a2361783cb494fc0a885b3c67d0148ce08ad34b254fa95cf6d34394b3b7a:3')" >
-                        <!-- <span class="form-control-feedback" style="pointer-events: auto;cursor:pointer;" (click)="openClauseCodeForm()">
-                            <i class="fa fa-ellipsis-v"></i>
-                        </span>
-                    </div> -->
+                            (focus)="helpModalListener(vari[0].CLAUSE_ID, 'Clause_ID', '17f1a2361783cb494fc0a885b3c67d0148ce08ad34b254fa95cf6d34394b3b7a:3')" 
+                        >
                 </div>
             </div>
         </div>

@@ -66,4 +66,5 @@ export interface CustomElementDTO extends BaseDTO {
 
     // for client side usage
     isCustomElement?: boolean;
+    drawRedBorder?: boolean;
 }

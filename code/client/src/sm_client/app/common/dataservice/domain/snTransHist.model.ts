@@ -4,7 +4,7 @@ export interface SnTransHist extends DomainBase {
     serialnum?: string;
     partNumber?: string;
     operation?: string;
-    opdatetime?: string;
+    opdatetime?: string | Date;
     operator?: string;
     defectnum?: string;
     component?: string;

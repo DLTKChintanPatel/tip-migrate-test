@@ -7,7 +7,7 @@ import 'angular-sanitize';
 import * as dx from 'devextreme/dist/js/dx.all';
 
 import testInspectNcCreateComponent from './testInspectNcCreate.component';
-import sfeTestInspectNcCreateService from '../../../shopFloorExecution/sfeTestInspect/sfeTestInspectNcCreate/sfeTestInspectNcCreate.svc';
+// import sfeTestInspectNcCreateService from '../../../shopFloorExecution/sfeTestInspect/sfeTestInspectNcCreate/sfeTestInspectNcCreate.svc';
 
 let testInspectNcCreateModule = angular.module('testinspectnccreate', [
     'ui.router', 'dx', 'ngSanitize', 'app.common', 'grid'
@@ -22,7 +22,7 @@ let testInspectNcCreateModule = angular.module('testinspectnccreate', [
                 "template": '<testinspectnccreate></testinspectnccreate>'
             });
     })
-    .directive('testinspectnccreate', testInspectNcCreateComponent)
-    .factory('sfeTestInspectNcCreateService', sfeTestInspectNcCreateService.factory);
+    .directive('testinspectnccreate', testInspectNcCreateComponent);
+    // .factory('sfeTestInspectNcCreateService', sfeTestInspectNcCreateService.factory);
 
 export default testInspectNcCreateModule;

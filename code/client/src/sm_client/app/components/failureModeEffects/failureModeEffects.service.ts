@@ -17,6 +17,7 @@ import { MemoRequestDTO } from "../../common/dataservice/dto/memoRequestDTO.mode
 import { ReassignFmeRequestDTO } from "../../common/dataservice/dto/reassignFmeRequestDTO.model";
 import { RecordLockingRequestDTO } from "../../common/dataservice/dto/recordLockingRequestDTO.model";
 import { SupplierDefaultContactRequestDTO } from "../../common/dataservice/dto/supplierDefaultContactRequestDTO.model";
+import { PortalRequestDTO } from "../../common/dataservice/dto/portalRequestDTO.model";
 
 @Injectable({
     providedIn: 'root'
@@ -84,10 +85,6 @@ export class FailureModeEffectsService {
         );
     }
 
-    // downloadProcessReport(params) {
-    //     return this.angularDataService.downloadFmeProcessReport(params);
-    // }
-
     reassignFmeRecord(params: ReassignFmeRequestDTO) {
         return this.angularDataService.reassignFmeRecord(params).pipe(
             map(res => res.body)
@@ -152,6 +149,10 @@ export class FailureModeEffectsService {
         return this.angularDataService.getAllCustomElements(params).pipe(
             map(res => res.body)
         );
+    }
+
+    validateDocumentReassignmentUser(request: PortalRequestDTO) {
+        return this.angularDataService.validateDocumentReassignmentUser(request);
     }
 
     getFmeTypeListGridColumns(lang): TipGridColumn[] {

@@ -1,5 +1,6 @@
+import {BaseInterface} from "../domain/baseInterface.model";
 
-export interface GetItemMasterQueryResponseObject {
+export interface GetItemMasterQueryResponseObject extends BaseInterface {
     gitemMasterPk?: number;
     partNumber?: string;
     partDesc?: string;

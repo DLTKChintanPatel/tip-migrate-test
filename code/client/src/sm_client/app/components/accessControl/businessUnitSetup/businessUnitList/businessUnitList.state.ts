@@ -5,4 +5,7 @@ export const businessUnitListState : Ng2StateDeclaration = {
     name: 'app.accesscontrol.businessunitsetup.businessunitlist',
     url: '/businessunitlist',
     component: BusinessUnitListComponent,
+    params: {
+        accessType : null,  
+    },
 }

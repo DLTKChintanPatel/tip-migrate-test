@@ -1,0 +1,30 @@
+import { CommonModule } from "@angular/common";
+import { NgModule } from "@angular/core";
+import { FormsModule } from "@angular/forms";
+import { UIRouterModule } from "@uirouter/angular";
+import { DxHtmlEditorModule } from "devextreme-angular";
+import { TipAttributeDirectivesModule } from "src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module";
+import { GridModule } from "../../../tipBasicComponents/grid/grid.module";
+import { TipAttachmentBarModule } from "../../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.module";
+import { RiFaiInspect } from "./riFaiInspect.component";
+import { riFaiInspectState } from "./riFaiInspect.state";
+
+@NgModule({
+    imports: [
+      FormsModule,
+      CommonModule,
+      GridModule,
+      TipAttributeDirectivesModule,
+      DxHtmlEditorModule,
+      TipAttachmentBarModule,
+      UIRouterModule.forChild({
+          states: [
+            riFaiInspectState
+          ]
+        }),
+    ],
+    declarations: [ RiFaiInspect ],
+  })
+  class RiFaiInspectModule { }
+  
+  export { RiFaiInspectModule };

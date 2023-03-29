@@ -42,14 +42,8 @@ export class PartGroupDomain extends EventQueueService<PartGroupDomainEventTypes
 
     constructor () {
         super();
-        // Country code is bu Independent, if your module is not bu independent set false here;
         this.buIndependent = true;
-        
-        // Set your menu access param key here
         this.menuAccessKey = 'MDfrmPartGroup953';
-
-        // Returns tab list of 3 tabs - Query, List, Form View - Check method info
-        // In case your tabs are different add to the default list or prepare your own list.
         this.tabInfoList = GenericCodeMaintenanceUtils.getDefaultTabInfoList("app.codemaintenance.partgroup", "PART_GROUP");
         let additionalTab = {
             "name":   "clauseIdRelation",
@@ -116,7 +110,7 @@ export class PartGroupDomain extends EventQueueService<PartGroupDomainEventTypes
     }
 
     setCurrentSelectedRecord(currentSelectedRecord: PartGroupDTO) {
-        this.currentSelectedRecord = currentSelectedRecord;
+        this.currentSelectedRecord = currentSelectedRecord || {};
     }
 
     setCurrentRecordIndex(currentRecordIndex: number) {

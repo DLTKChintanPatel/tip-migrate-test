@@ -220,7 +220,8 @@ export class DmAssociatedCustomers extends DmProcessCommonController implements 
             "address2":       null,
             "address3":       null,
             "address4":       null,
-            "businessUnit":   this.userData.businessUnit
+            "businessUnit":   this.userData.businessUnit,
+            "notification":   "T",
         };
         this.gridData.push(newRelation);
         this.selectedRelation = newRelation;
@@ -255,6 +256,7 @@ export class DmAssociatedCustomers extends DmProcessCommonController implements 
                 "siteId":       this.gridData[this.selectedRelationIndex].siteId,
                 "businessUnit": this.userData.businessUnit,
                 "customer":     this.gridData[this.selectedRelationIndex].customerNumber,
+                "notification": this.gridData[this.selectedRelationIndex].notification,
             };
             dataToSave.push(list);
             if (dataToSave.length > 0) {

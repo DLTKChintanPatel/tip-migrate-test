@@ -70,7 +70,8 @@ export class DmActionHistoryService {
                 "alignment": 'center',
                 "dataField": 'actionBy',
                 "dataType":  'string',
-                "caption":   lang.ACTION_BY
+                "caption":   lang.ACTION_BY,
+                "cellTemplate": "actionByViewTemplate"
             },
             {
                 "alignment": 'center',
