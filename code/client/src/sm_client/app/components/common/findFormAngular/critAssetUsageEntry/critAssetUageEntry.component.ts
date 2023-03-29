@@ -187,7 +187,7 @@ export class CritAssetUsageEntryComponent extends BaseComponentController implem
 
     getRecordAssetsGridSettings() {
         this.selectedCriteriaList = [this.currentSelectedInspectionCriteria];
-        this.inspectionCriteriaDataGrid.getGridInstance().selectRows(this.selectedCriteriaList, false); //TODO
+        this.inspectionCriteriaDataGrid.getGridInstance().selectRows(this.selectedCriteriaList, true); //TODO
         this.assetRecordedGridConfiguration = this.getAssetRecordedGridConfig(this.vari[0]);
         this.assetListingGridConfiguration = this.getAssetsListingGridConfig();
         this.assetsRecordedGridConfiguration = this.getInspectionCriteriaGridConfig(this.vari[0]);
@@ -463,7 +463,7 @@ export class CritAssetUsageEntryComponent extends BaseComponentController implem
         gridConfig.onContentReady = (e) => {
             $log.info('onContentReady', e);
             if (e.component.getSelectedRowKeys().length == 0) {
-                e.component.selectRows([this.selectedCriteriaList], false); //TODO
+                e.component.selectRows([this.selectedCriteriaList], true); //TODO
             }
         };
         gridConfig.onSelectionChanged = (e) => {

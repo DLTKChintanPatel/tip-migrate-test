@@ -61,7 +61,7 @@ import { GFindingCodes } from 'src/sm_client/app/common/dataservice/domain/gFind
 import { map } from 'rxjs/operators';
 import { QIFUploadDTO } from 'src/sm_client/app/common/dataservice/dto/qIFUploadDTO.model';
 import { TipCritRecMeasurementPopUpComponent } from '../../common/critRecMeasurementsPopUpAngular/critRecMeasurementsPopUp.component';
-import { CritAssetUsageEntryComponent } from '../../common/angular/critAssetUsageEntry/critAssetUageEntry.component';
+import { CritAssetUsageEntryComponent } from '../../common/findFormAngular/critAssetUsageEntry/critAssetUageEntry.component';
 var inputElem = null;
 
 @Component({
@@ -3600,7 +3600,7 @@ export class IpInspectInspect extends IpInspectCommonController implements OnIni
             this.isUpDownOrEnterKeyPressed = false;
         }
     }
-//TODO: can't migrate this findForm to Angular.
+    
     openAssetUsageEntryModal() {
         this.critAssetUsageEntry.loadComponent().then((element)=>{
             element.openAssetUsageEntry("IP");
