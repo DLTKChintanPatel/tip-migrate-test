@@ -38,10 +38,12 @@
     (onCellPrepared)="gridConfig.onCellPrepared && gridConfig.onCellPrepared($event)"
     (onRowValidating)="gridConfig.onRowValidating && gridConfig.onRowValidating($event)"
     (onDisposing)="gridConfig.onDisposing && gridConfig.onDisposing($event)"
+    (onInitialized)="gridConfig.onInitialized && gridConfig.onInitialized($event)"
     (onEditCanceled)="gridConfig.onEditCanceled && gridConfig.onEditCanceled($event)"
     (onEditorPrepared)="gridConfig.onEditorPrepared && gridConfig.onEditorPrepared($event)"
     (onOptionChanged)="gridConfig.onOptionChanged && gridConfig.onOptionChanged($event)"
     >
+
 
     <dxo-column-chooser *ngIf="gridConfig.columnChooser" [enabled]="gridConfig.columnChooser.enabled"
         [height]="gridConfig.columnChooser.height" [width]="gridConfig.columnChooser.width"
