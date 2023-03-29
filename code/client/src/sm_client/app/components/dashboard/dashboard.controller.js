@@ -219,9 +219,9 @@ class DashboardController extends ComponentController {
             [ "cmApprCount", { "module": "CM", "key": "CMfrmCmProcess1130" } ],
             [ "cmTaskCount", { "module": "CM", "key": "CMfrmCmProcess1130" } ],
             [ "sfeActionItemCount", { "module": "SFE", "key": "SFEfrmSfeProcess822" } ],
-            [ "businessUnit", { "module": "AC", "key": "ACfrmAcBum332" } ],
+            /*[ "businessUnit", { "module": "AC", "key": "ACfrmAcBum332" } ],
             [ "approvalGroup", { "module": "AC", "key": "ACfrmGApprGroups330" } ],
-            [ "groupName", { "module": "AC", "key": "ACfrmGApprGroups330" } ],
+            [ "groupName", { "module": "AC", "key": "ACfrmGApprGroups330" } ],*/
             [ "ipCommCritCount", { "module": "IP", "key": "IPfrmIpCommCrit121" } ],
             [ "ipCriteriaCount", { "module": "IP", "key": "IPfrmIpCriteria121" } ],
             [ "riCriteriaCount", { "module": "RI", "key": "RIfrmRICriteria70" } ],

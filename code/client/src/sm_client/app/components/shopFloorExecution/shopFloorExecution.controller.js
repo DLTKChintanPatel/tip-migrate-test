@@ -15964,7 +15964,8 @@ class ShopFloorExecutionController extends ComponentController {
     }
 
     checkTraceability() {
-        if (this.userData.businessUnitObj.gBusinessUnitExt.sfeClockOnAutoPrompt === "T" && this.doesUserHaveSkill()) {
+        if (this.userData && this.userData.businessUnitObj && this.userData.businessUnitObj.gBusinessUnitExt && 
+            this.userData.businessUnitObj.gBusinessUnitExt.sfeClockOnAutoPrompt === "T" && this.doesUserHaveSkill()) {
             runClockOn( this.userData.loginId, this.domain, this).then( result => {
                 $log.info("checkTraceabilityClockOnCheck", result.clockedOn);
                 if (result.lessSerialValidationFailed) {
