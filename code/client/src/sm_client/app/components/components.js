@@ -56,7 +56,7 @@ import './accessControl/accessControl';
 //import './receivingInspection/receivingInspection';
 //import './receivingInspection/riReports/riWarning/riWarning.state';
 // import './auditAdministration/auditTypeToCommonCrit/amAuditTypeToCommonRelation';
-import './auditAdministration/commodityToCommonCrit/amCommodityToCommonRelation';
+// import './auditAdministration/commodityToCommonCrit/amCommodityToCommonRelation';
 // import './riAdministration/riFai/riFai.js';
 // import './riAdministration/riCommonCriteria/riCommonCriteria';
 // import './riMaintenance/riMaintenance';
@@ -211,7 +211,7 @@ export default angular.module('app.components', [
     'app.accessControl',
    // 'app.receivinginspection',
     // 'app.amaudittypetocommonrelation',
-    'app.amcommoditytocommonrelation',
+    // 'app.amcommoditytocommonrelation',
     //'app.assetstatus',
     // 'app.amcommoncriteria',
     // 'app.auditobjectivecomments',

@@ -738,11 +738,6 @@ export  class IpInspectInspectService {
                 "alignment":    'center',
                 "dataField":    'gdtPrimary',
                 "caption":      lang["GDT"],
-                // "cellTemplate": (cellElement, cellInfo) => {
-                //     cellElement.append("<div>" + cellInfo.text + "</div>");
-                //     // TODO
-                //         //.css("font-family", "verisurfgdt");
-                // },
                 "allowEditing": false,
                 "cssClass":     'readonly',
                 "cellTemplate":     "gdtPrimaryTemplate",
