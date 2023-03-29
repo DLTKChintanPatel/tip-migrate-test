@@ -1,6 +1,6 @@
 /*
    Quality Database Modification SQL Script
-   Copyright (C) TIP Technologies, Inc. 1989-2022
+   Copyright (C) TIP Technologies, Inc. 1989-2023
     mods by: TIP
        date: 03/27/2023
    versions: 10.0.0.17
@@ -28,7 +28,7 @@ BEGIN
       --            Put all SQL statements here
       -- ----------------------------------------------------------------------
 
-		    BEGIN
+		BEGIN
           Execute Immediate 'ALTER TABLE G_DM_CUSTOMER_REL ADD NOTIFICATION VARCHAR2(1 CHAR) DEFAULT ''T''';
         EXCEPTION
           WHEN column_exists THEN
