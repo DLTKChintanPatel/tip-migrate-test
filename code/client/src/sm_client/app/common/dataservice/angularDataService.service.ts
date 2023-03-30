@@ -2613,6 +2613,9 @@ import { RiResultToolUsageHistResponseDTO } from './dto/riResultToolUsageHistRes
 import { GetInspToLotQtyListRequestDTO } from './dto/getInspToLotQtyListRequestDTO.model';
 import { GetInspToLotQtyListResponseDTO } from './dto/getInspToLotQtyListResponseDTO.model';
 import { InspToLotQtySaveOrUpdateRequestDTO } from './dto/inspToLotQtySaveOrUpdateRequestDTO.model';
+import { GetWarehouseItemRelationListRequestDTO } from './dto/getWarehouseItemRelationListRequestDTO.model';
+import { GetWarehouseItemRelationListResponseDTO } from './dto/getWarehouseItemRelationListResponseDTO.model';
+import { WarehouseMassUpdateRequestDTO } from './dto/warehouseMassUpdateRequestDTO.model';
 
 
 const HTTP = new WeakMap();
@@ -11353,6 +11356,14 @@ getSecGrpToRskTypeRelList(params: SecGrpRelListRequestDTO) {
 
     inspToLotQtySaveOrUpdate(params: InspToLotQtySaveOrUpdateRequestDTO) {
         return this.doPut<GetInspToLotQtyListResponseDTO>('cm/InspToLotQtySaveOrUpdate', params);
+    }
+
+    getWarehouseItemRelationList(params: GetWarehouseItemRelationListRequestDTO) {
+        return this.doPut<GetWarehouseItemRelationListResponseDTO>("cm/getWarehouseItemRelationList", params);
+    }
+
+    updateWarehouseItemRelations(params: WarehouseMassUpdateRequestDTO) {
+        return this.doPut<SuccessDTO>("cm/updateWarehouseItemRelations", params);
     }
 
 }

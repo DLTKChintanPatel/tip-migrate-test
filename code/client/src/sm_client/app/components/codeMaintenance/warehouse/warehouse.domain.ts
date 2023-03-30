@@ -38,6 +38,8 @@ export class WarehouseDomain extends EventQueueService<WarehouseDomainEventTypes
     currentSelectedRecord: GWarehouse;
     dataGrid: GridComponent;
     gridSettings: any;
+    defaultItemType: string;
+    partNumberChanged: boolean;
     
     
     constructor() {
