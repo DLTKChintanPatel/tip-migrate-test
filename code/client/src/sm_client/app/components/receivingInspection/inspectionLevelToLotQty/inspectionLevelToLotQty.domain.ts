@@ -30,7 +30,6 @@ export class InspectionLevelToLotQtyDomain extends EventQueueService<InspectionL
     relationDataEdited: boolean;
     currentLotQtyRelIndex: number;
     newRecord: boolean;
-    //TODO//
     inspectionLevelGridOriginalData: any;
     
     constructor() {
@@ -105,7 +104,7 @@ export class InspectionLevelToLotQtyDomain extends EventQueueService<InspectionL
         
     }
 
-    initializeData() { //TODO
+    initializeData() {
         AP.set(this, {});
         this.currentSelectedRecord = {};
         this.recordEdited = false;

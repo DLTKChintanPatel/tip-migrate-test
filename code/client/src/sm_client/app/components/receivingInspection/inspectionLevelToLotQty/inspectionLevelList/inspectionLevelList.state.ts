@@ -5,4 +5,7 @@ export const inspectionLevelListState : Ng2StateDeclaration = {
     name: 'app.riinspectionleveltolotqty.inspectionlevellist',
     url: '/inspectionlevellist',
     component: InspectionLevelList,
+    params: {
+        "accessType": null
+    }
 }

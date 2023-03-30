@@ -54,8 +54,6 @@ export class InspectionLevelList extends InspectionLevelToLotQtyCommonController
 
         this.inspectionLevelListGridContainer = "ri" + this.enums.INSPECTION_LEVEL_LIST_GRID_CONTAINER;
         this.inspectionLevelListGenericName = "ri" + this.enums.INSPECTION_LEVEL_LIST_GENERIC_NAME;
-        // this.inspectionLevelHistoryGridContainer = "ri" + this.enums.INSPECTION_LEVEL_HISTORY_GRID_CONTAINER; //TODO
-        // this.inspectionLevelHistoryGenericName = "ri" + this.enums.INSPECTION_LEVEL_HISTORY_GRID_GENERIC_NAME;
         this.domain.inspectionLevelGridData = [];
         let self = this;
 

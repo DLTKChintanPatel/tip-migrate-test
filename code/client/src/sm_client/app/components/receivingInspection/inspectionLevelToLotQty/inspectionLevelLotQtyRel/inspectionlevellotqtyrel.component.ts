@@ -232,6 +232,9 @@ export class Inspectionlevellotqtyrel extends InspectionLevelToLotQtyCommonContr
                 if (e.dataField == "lotSize") {
                     e.editorOptions.onValueChanged = function (args) {
                         $log.info('onValueChanged', args);
+                        if(args.value > 9999999999) {
+                            return;
+                        }
                         e.row.data.lotSize = args.value;
                         self.domain.relationDataEdited = true;
                     };

@@ -29,7 +29,6 @@ export class InspectionlevellotqtyrelService {
                 "alignment": 'center',
                 "dataField": 'codeLetter',
                 "caption":   lang.LOT_QUANTITY_CODE,
-                //"maxLength": '1', //TODO
                 "dataType":  'string'
             },
             {
@@ -37,7 +36,6 @@ export class InspectionlevellotqtyrelService {
                 "dataField": 'lotSize',
                 "caption":   lang.LOT_QUANTITY,
                 "dataType":  'number',
-                //"maxLength": '10' //TODO
             },
             {
                 "alignment":    'center',
