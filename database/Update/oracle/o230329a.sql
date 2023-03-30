@@ -40,12 +40,6 @@ BEGIN
 		  NULL;
         END;
 	  
-		BEGIN
-          Execute Immediate 'CREATE UNIQUE INDEX DM_NOTIFICATIONS01 ON DM_NOTIFICATIONS(DMSN, DOC_REV, BUSINESS_UNIT)';
-		  EXCEPTION
-		  WHEN object_exists THEN
-		  NULL;
-        END;
           
         BEGIN
           Execute Immediate 'ALTER TABLE DM_NOTIFICATIONS MODIFY APPROVAL_GROUP VARCHAR2(8) NULL';
@@ -60,13 +54,7 @@ BEGIN
 		  WHEN object_not_exists THEN
 		  NULL;
         END;
-	  
-		BEGIN
-          Execute Immediate 'CREATE UNIQUE INDEX DM_NOTIFICATIONSHIST01 ON DM_NOTIFICATIONS_HIST(DMSN, DOC_REV, BUSINESS_UNIT, REVISION)';
-		  EXCEPTION
-		  WHEN object_exists THEN
-		  NULL;
-        END;
+	 
           
         BEGIN
           Execute Immediate 'ALTER TABLE DM_NOTIFICATIONS_HIST MODIFY APPROVAL_GROUP VARCHAR2(8) NULL';
@@ -115,6 +103,20 @@ BEGIN
         EXCEPTION
           WHEN column_exists THEN
             NULL;
+        END;
+		
+		BEGIN
+          Execute Immediate 'CREATE INDEX DM_NOTIFICATIONS01 ON DM_NOTIFICATIONS(DMSN, DOC_REV, BUSINESS_UNIT, APPROVAL_GROUP, SUPPLIER_NUMBER, CUSTOMER_NUMBER)';
+		  EXCEPTION
+		  WHEN object_exists THEN
+		  NULL;
+        END;
+		
+		BEGIN
+          Execute Immediate 'CREATE INDEX DM_NOTIFICATIONSHIST01 ON DM_NOTIFICATIONS_HIST(DMSN, DOC_REV, BUSINESS_UNIT, REVISION, APPROVAL_GROUP, SUPPLIER_NUMBER, CUSTOMER_NUMBER)';
+		  EXCEPTION
+		  WHEN object_exists THEN
+		  NULL;
         END;
       -- ----------------------------------------------------------------------
       -- This EXECUTE MUST be here to prevent this batch from running again
