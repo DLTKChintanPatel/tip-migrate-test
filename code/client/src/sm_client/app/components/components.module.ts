@@ -142,6 +142,8 @@ import { LoggedInUsersModule } from "./accessControl/acAdministration/acGeneral/
 import { TraceableElementTransactionsModule } from "./serializedTestInspection/snGeneral/traceableElementTransactions/traceableElementTransactions.module";
 import { RiFaiModule } from "./riAdministration/riFai/riFai.module";
 import { SpecificCalibrationModule } from "./codeMaintenance/specificCalibration/specificCalibration.module";
+import { SnParamsModule } from "./serializedTestInspection/snModuleSetup/snParamsAngular/snParams.module";
+import { SourceInspectionModule } from "./sourceInspection/sourceInspection.module";
 import { GtMasterModule } from "./codeMaintenance/gtMaster/gtMaster.module";
 
 @NgModule({
@@ -293,6 +295,8 @@ import { GtMasterModule } from "./codeMaintenance/gtMaster/gtMaster.module";
     RiFaiModule,
     TraceElementStatusModule,
     SpecificCalibrationModule,
+    SnParamsModule,
+    SourceInspectionModule,
     GtMasterModule,
   ],
   entryComponents: []

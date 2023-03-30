@@ -21,7 +21,7 @@ import { InspectionSkillLevelFindFormComponent } from "../../../common/findFormA
 import DataService from '../../../../common/dataservice/dataService';
 import { OperationSkillRelationDTO } from '../../../../common/dataservice/dto/operationSkillRelationDTO.model';
 import { ParentChileBuListResponseDTO } from '../../../../common/dataservice/dto/parentChileBuListResponseDTO.model';
-import { FindFormComponent } from '../../../common/findFormAngular/findForm/findForm.component';
+import { FindFormComponent } from '../../../common/findFormAngular/genericFindForm/findForm.component';
 //import SkillLevelFindFormController from '../../../common/skillLevelFindForm/skillLevelFindForm.controller'
 import { SkillLevelFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/skillLevelFindForm/skillLevelFindForm.component';
 

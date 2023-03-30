@@ -40,9 +40,9 @@ export class SupplierStatusListService {
                     let cellvalue = (data.appliesToSupplier == 'T' || data.appliesToSupplier == true) ? true : false;
                     return cellvalue;
                 },
-                "setCellValue": function (rowData, value) {
+               "setCellValue": function (rowData, value, currentRowData) {
                     var newValue = (value == true ? 'T' : 'F') ;
-                    this.defaultSetCellValue(rowData, newValue);
+                    this.defaultSetCellValue(rowData, newValue, currentRowData);
                 }
             },
             {
@@ -54,9 +54,9 @@ export class SupplierStatusListService {
                     let cellvalue = (data.appliesToPart == 'T' || data.appliesToPart == true) ? true : false;
                     return cellvalue;
                 },
-                "setCellValue": function (rowData, value) {
+               "setCellValue": function (rowData, value, currentRowData) {
                     var newValue = (value == true ? 'T' : 'F') ;
-                    this.defaultSetCellValue(rowData, newValue);
+                    this.defaultSetCellValue(rowData, newValue, currentRowData);
                 }
             },
             {
@@ -68,9 +68,9 @@ export class SupplierStatusListService {
                     let cellvalue = (data.appliesToCommodity == 'T' || data.appliesToCommodity == true) ? true : false;
                     return cellvalue;
                 },
-                "setCellValue": function (rowData, value) {
+               "setCellValue": function (rowData, value, currentRowData) {
                     var newValue = (value == true ? 'T' : 'F') ;
-                    this.defaultSetCellValue(rowData, newValue);
+                    this.defaultSetCellValue(rowData, newValue, currentRowData);
                 }
             },
             {

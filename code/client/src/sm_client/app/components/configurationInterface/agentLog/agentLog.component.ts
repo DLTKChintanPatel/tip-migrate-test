@@ -10,6 +10,7 @@ import { GridHelper } from "../../tipBasicComponents/grid/gridHelper.util";
 import { ConfigurationInterfaceDomain, ExtAgentInfoDTO } from "../configurationInterface.domain";
 import { ConfigurationInterfaceService } from "../configurationInterface.service";
 import { ConfigurationInterfaceCommonController } from "../configurationInterfaceCommon.controller";
+
 import { AgentLogService } from "./agentLog.service";
 import  $log from 'hlog';
 import { AgentProcessRequestDTO } from "src/sm_client/app/common/dataservice/dto/agentProcessRequestDTO.model";
@@ -152,7 +153,7 @@ export class AgentLogComponent extends ConfigurationInterfaceCommonController im
     getGridConfigs() {
         let gridConfig = GridComponent.getGridDefaultConfig(this.gridAgentLogContainer); //Load default config from Grid Component
         gridConfig.columns = this.agentLogService.getAgentLogGridColumns(this.vari[0]);
-        gridConfig.dataSource = this.customStore;
+        gridConfig.dataSource = this.customStore as any;
         gridConfig.remoteOperations = {
             "paging": true
         };

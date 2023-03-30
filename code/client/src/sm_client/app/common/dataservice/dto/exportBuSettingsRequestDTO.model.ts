@@ -1,0 +1,33 @@
+import { BaseRequestDTO } from '../dto/baseRequestDTO.model';
+export interface ExportBuSettingsRequestDTO extends BaseRequestDTO {
+    exportAcParameters?: string;
+    exportIpParameters?: string;
+    exportRiParameters?: string;
+    exportSnParameters?: string;
+    exportSpcParameters?: string;
+    exportTmParameters?: string;
+    exportTcmParameters?: string;
+    includeUiConfig?: string;
+    exportDataSegments?: string;
+    exportAmType?: string;
+    exportApqType?: string;
+    exportCaType?: string;
+    exportChType?: string;
+    exportDmType?: string;
+    exportGtType?: string;
+    exportIpType?: string;
+    exportNcType?: string;
+    exportRskType?: string;
+    exportSrCategory?: string;
+    amTypeList?: string[];
+    apqTypeList?: string[];
+    caTypeList?: string[];
+    chTypeList?: string[];
+    dmTypeList?: string[];
+    gtTypeList?: string[];
+    ipTypeList?: string[];
+    ncTypeList?: string[];
+    rskTypeList?: string[];
+    srCategoryList?: string[];
+    fmeTypeList?: string[];
+}

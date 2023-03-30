@@ -13,7 +13,7 @@ import { DataSegmentFindFormModule } from "../../../common/findFormAngular/dataS
 import { AssetFamilyFindFormModule } from "../../../common/findFormAngular/assetFamilyFindForm/assetFamilyFindForm.module";
 import { AssetNumberFindFormModule } from "../../../common/findFormAngular/assetNumberFindForm/assetNumberFindForm.module";
 import { TipOperationUpdateFormModule } from "../../../common/tipOperationUpdateForm/tipOperationUpdateForm.module";
-import { FindFormModule } from "../../../common/findFormAngular/findForm/findForm.module";
+import { FindFormModule } from "../../../common/findFormAngular/genericFindForm/findForm.module";
 import { NgxSummernoteModule } from 'ngx-summernote';
 import { TipQaUiModule } from "../../../tipBasicComponents/tip-qa-ui/tip-qa-ui.module";
 

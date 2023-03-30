@@ -1,32 +1,30 @@
-import { NgModule } from "@angular/core";
+
 import { CommonModule } from "@angular/common";
-import { FormsModule } from '@angular/forms';
-import { SupplierFindFormModule } from "../../common/findFormAngular/supplierFindForm/supplierFindForm.module";
-import { PoNumberFindFormModule } from "../../common/findFormAngular/poNumberFindForm/poNumberFindForm.module";
-import { PartNumberFindFormModule } from "../../common/findFormAngular/partNumberFindForm/partNumberFindForm.module";
-import { ManufacturerFindFormModule } from "../../common/findFormAngular/manufacturerFindForm/manufacturerFindForm.module";
-import { TipInfoDrilldownModule } from "../../common/tipInfoDrilldown/tipInfoDrilldown.module";
-import { SourceCreateComponent } from "./sourceCreateAngular.component";
+import { NgModule } from "@angular/core";
+import { FormsModule } from "@angular/forms";
 import { TipAttributeDirectivesModule } from "src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module";
+import { ManufacturerFindFormModule } from "../../common/findFormAngular/manufacturerFindForm/manufacturerFindForm.module";
+import { PartNumberFindFormModule } from "../../common/findFormAngular/partNumberFindForm/partNumberFindForm.module";
+import { PoNumberFindFormModule } from "../../common/findFormAngular/poNumberFindForm/poNumberFindForm.module";
+import { SupplierFindFormModule } from "../../common/findFormAngular/supplierFindForm/supplierFindForm.module";
+import { TipInfoDrilldownModule } from "../../common/tipInfoDrilldown/tipInfoDrilldown.module";
+import { SourceCreateComponent } from "./sourceCreate.component";
+
 
 @NgModule({
-  imports: [
-    CommonModule,
-    FormsModule,
-    TipAttributeDirectivesModule,
-    SupplierFindFormModule,
-    PoNumberFindFormModule,
-    PartNumberFindFormModule,
-    ManufacturerFindFormModule,
-    TipInfoDrilldownModule,
-  ],
-  declarations: [ 
-    SourceCreateComponent
-  ],
-  exports: [
-    SourceCreateComponent
-  ]
+    imports: [
+        CommonModule,
+        FormsModule,
+        TipInfoDrilldownModule,
+        ManufacturerFindFormModule,
+        PartNumberFindFormModule,
+        PoNumberFindFormModule,
+        SupplierFindFormModule,
+        TipAttributeDirectivesModule,
+    
+    ],
+    declarations: [ SourceCreateComponent],
+    exports: [SourceCreateComponent]
 })
-class SourceCreateModule { }
 
-export { SourceCreateModule };
+export class SourceCreateModule {};
