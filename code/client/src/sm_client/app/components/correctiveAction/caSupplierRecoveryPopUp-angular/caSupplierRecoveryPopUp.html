@@ -1,0 +1,197 @@
+<!-- --ignore-html-conversion -->
+
+<!--CA POP UP 78 model -->
+<div class="modal" id="caSupplierRecoveryPopUpForm" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel"
+    style="margin-top: 40px;">
+    <div class="modal-dialog modal-lg" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" style="font-weight: bold">{{vari[0].SUPPLIER_RECOVERY_POPUP_TITLE}}</h5>
+            </div>
+            <div class="modal-body">
+                <div class="row margin-btn-rows">
+                    <div class="col-md-1">
+                        <label>{{vari[0].SUPPLIER_RECOVERY_POPUP_LINE}}</label>
+                        <input type="text" [(ngModel)]="caSupplierRecoveryPopupData.caLetter" class="form-control" readonly>  
+                    </div>
+                    <div class="col-md-3">
+                        <label>{{vari[0].CA_NUMBER}}</label>
+                        <input type="text" [(ngModel)]="caSupplierRecoveryPopupData.canumber" class="form-control" readonly> 
+                    </div>
+                    <div class="col-md-2">
+                        <label>{{vari[0].REVISION}}</label>
+                        <input type="text" [(ngModel)]="caSupplierRecoveryPopupData.revision" class="form-control" readonly>
+                    </div>
+                    <div class="col-md-2">
+                        <label>{{vari[0].REVISED_BY}}</label> 
+                        <input type="text" [(ngModel)]="caSupplierRecoveryPopupData.whoModified" class="form-control" readonly>                   
+                    </div>
+                    <div class="col-md-3">
+                        <label>{{vari[0].DATE_REVISED}}</label>  
+                        <input type="text" [(ngModel)]="caSupplierRecoveryPopupData.dateModified" class="form-control" readonly>                  
+                    </div>
+                </div>
+                <div class="row margin-btn-rows">
+                    <div class="col-md-4">
+                        <label>{{vari[0].SUPPLIER}}</label>
+                        <input type="text" [(ngModel)]="caSupplierRecoveryPopupData.supplier" class="form-control" readonly>
+                    </div>
+                    <div class="col-md-4">
+                        <label>{{vari[0].SITE_CODE}}</label>
+                        <input type="text" [(ngModel)]="caSupplierRecoveryPopupData.siteCode" class="form-control" readonly>
+                    </div>
+                    <div class="col-md-3">
+                        <button class="btn btn-md btn-primary" (click)="showAuditTrail('CA_SUPREC', caSupplierRecoveryPopupData.casn, caSupplierRecoveryPopupData.businessUnit)" [hidden]="userData.consolidatedSecurityGroup.allowAcAuditTrail === 'F'">{{vari[0].AUDIT_TRAIL}}</button>
+                    </div>
+                </div>
+                <div class="row margin-btn-rows">
+                    <div class="col-md-6">
+                        <fieldset> 
+                            <legend class="scheduler-border" attr.title="{{vari[0].SUMMARY_COST_TOTALS}}">{{vari[0].SUMMARY_COST_TOTALS}}</legend> 
+                            <div class="row margin-btn-rows">
+                                <div class="col-md-6">
+                                    <label>{{vari[0].TOTAL_COST_INCURRED}}</label>
+                                    <input type="text" [ngValue]="caSupplierRecoveryPopupData.totalCostIncurred | number : 2" class="form-control" readonly>
+                                </div>
+                                <div class="col-md-6">
+                                    <label>{{vari[0].TOTAL_RECOVERED_AMOUNT}}</label>
+                                    <input type="text" [ngValue]="caSupplierRecoveryPopupData.totalCostRecovered | number : 2" class="form-control" readonly>
+                                </div>
+                            </div>
+                            <div class="row margin-btn-rows">
+                                <div class="col-md-6">
+                                    <label>{{vari[0].RECOVERY_PERCENTAGE}}</label>
+                                    <input type="text" [ngValue]="caSupplierRecoveryPopupData.recoveryPct | number : 2" class="form-control" readonly>
+                                </div>
+                                <div class="col-md-6">
+                                    <label>{{vari[0].TOTAL_LABOR_HOURS}}</label>
+                                    <input type="text" [ngValue]="caSupplierRecoveryPopupData.totalLabor | number : 2" class="form-control" readonly>
+                                </div>
+                            </div>
+                            <div class="row margin-btn-rows">
+                                <div class="col-md-6">
+                                    <label>{{vari[0].TOTAL_LABOR_COST}}</label>
+                                    <input type="text" [ngValue]="caSupplierRecoveryPopupData.totalLaborCost | number : 2" class="form-control" readonly>
+                                </div>
+                                <div class="col-md-6">
+                                    <label>{{vari[0].TOTAL_OTHER_COST}}</label>
+                                    <input type="text" [ngValue]="caSupplierRecoveryPopupData.totalOther | number : 2" class="form-control" readonly>
+                                </div>
+                            </div>
+                            <div class="row margin-btn-rows">
+                                <div class="col-md-6">
+                                    <label>{{vari[0].TOTAL_MATERIAL_COST}}</label>
+                                    <input type="text" [ngValue]="caSupplierRecoveryPopupData.totalMaterial | number : 2" class="form-control" readonly>
+                                </div>
+                                <div class="col-md-6">
+                                    <label>{{vari[0].DATE_COMPLETED}}</label>
+                                    <input type="date" [disabled]="isRecordReadOnly" (ngModelChange)="recordIsEdited()" [(ngModel)]="caSupplierRecoveryPopupData.dateCompleted" class="form-control">
+                                </div>
+                            </div>
+                        </fieldset>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="row">
+                            <div class="col-sm-12">
+                                <div style="border: 1px solid #e2e0e1; padding: 10px;">
+                                    <label class="wrap-lablel equal-margin" attr.title="{{vari[0].SUMMARY_REMARKS}}">{{vari[0].SUMMARY_REMARKS}}</label>
+                                    <dx-html-editor #summaryRemarksMemoContainer
+                                        [(value)]="summaryRemarks"
+                                        [readOnly]="isScreenViewOnly"
+                                        [disabled]="false"
+                                    ></dx-html-editor>
+                                    <tip-attachment-bar #summaryRemarksAttachmentComponent
+                                        [vari]="vari"
+                                        [(settings)]="summaryRemarksAttachmentSettings"
+                                        (saveAttachmentGrp)="saveSummaryRemarksAttachment($event)"
+                                    ></tip-attachment-bar>
+                                </div>
+                            </div>
+                        </div>  
+                    </div>
+                </div>
+                <div class="row margin-btn-rows">
+                    <div class="col-md-12">
+                        <fieldset>
+                            <legend>
+                                <div class="pull-left">
+                                    <button class="btn" title="Beginning" [disabled]="!allowPrev()" (click)="firstRecord()"><i class="glyphicon glyphicon-step-backward noMargin"></i></button>
+                                    <button class="btn" title="Back" [disabled]="!allowPrev()" (click)="prevRecord()"><i class="glyphicon glyphicon-backward noMargin"></i></button>
+                                    <button class="btn" title="Forward" [disabled]="!allowNext()" (click)="nextRecord()"><i class="glyphicon glyphicon-forward noMargin"></i></button>
+                                    <button class="btn" title="End" [disabled]="!allowNext()" (click)="lastRecord()"><i class="glyphicon glyphicon-step-forward noMargin"></i></button>
+                                    <button class="btn" title="New" [disabled]="(isRecordReadOnly || gridDataEdited == true )" (click)="addSupplierRecoveryRecord()" ><i class="glyphicon glyphicon-plus noMargin"></i></button>
+                                    <button class="btn" title="Delete" [disabled]="disableDeleteButton" (click)="confirmDeleteSupplierRecoveryRecord()" ><i class="glyphicon glyphicon-minus noMargin"></i></button>
+                                    <button class="btn" title="Save" [disabled]="saveDataDisable" (click)="saveUpdateSupplierRecoveryRecord()" ><i class="glyphicon glyphicon-ok noMargin"></i></button>
+                                    <button class="btn" title="Cancel" [disabled]="(isRecordReadOnly || gridDataEdited == false)" (click)="rowCancelChanges()" ><i class="glyphicon glyphicon-remove noMargin"></i></button>
+                                </div>
+                            </legend>
+                        </fieldset>
+                    </div>
+                </div>
+                <div class="row margin-btn-rows">
+                    <div class="col-sm-12">
+                        <fieldset>
+                            <legend>
+                                <tip-grid-angular #caSupplierRecoveryGrid 
+                                    [gridContainer]="caSupplierRecoveryContainer" 
+                                    [gridConfig]="caSupplierRecoveryGridConfig"
+                                    [results]="caSupplierRecoveryDetailGridData" 
+                                    [stateGenericName]="caSupplierRecoveryGenericName" 
+                                    [gridHelper]="caSupplierRecoveryGridHelper"
+                                    [lang]="vari[0]">
+                                </tip-grid-angular>
+                            </legend>
+                        </fieldset>
+                    </div>
+                </div>
+                <div class="row margin-btn-rows">
+                    <div class="col-md-3">
+                        <button class="btn btn-md btn-primary" (click)="viewHeaderHistory()">{{vari[0].VIEW_DETAIL_HISTORY}}</button>
+                    </div>
+                    <div class="col-md-2">
+                        <label>{{vari[0].REVISION}}</label>
+                        <input type="text" [(ngModel)]="selectedRecord.revision" class="form-control" readonly>
+                    </div>
+                    <div class="col-md-2">
+                        <label>{{vari[0].REVISED_BY}}</label> 
+                        <input type="text" [(ngModel)]="selectedRecord.whoModified" class="form-control" readonly>                   
+                    </div>
+                    <div class="col-md-3">
+                        <label>{{vari[0].DATE_REVISED}}</label>  
+                        <input type="text" [(ngModel)]="selectedRecord.dateModified" class="form-control" readonly>                  
+                    </div>
+                </div>
+                <div class="row margin-btn-rows">
+                    <div class="col-md-12">
+                        <div class="row">
+                            <div style="border: 1px solid #e2e0e1; padding: 10px;">
+                                <label class="wrap-lablel equal-margin" attr.title="{{vari[0].ITEM_SPECIFIC_REMARKS}}">{{vari[0].ITEM_SPECIFIC_REMARKS}}</label>
+                                <dx-html-editor #itemRemarksMemoContainer
+                                    [(value)]="itemSpecificRemarks"
+                                    [readOnly]="isScreenViewOnly"
+                                    [disabled]="false"
+                                ></dx-html-editor>
+                                <tip-attachment-bar #itemRemarksAttachmentComponent
+                                    [vari]="vari"
+                                    [(settings)]="itemRemarksAttachmentSettings"
+                                    (saveAttachmentGrp)="saveItemRemarksAttachment($event)"
+                                ></tip-attachment-bar>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-default" attr.title="{{vari[0].CANCEL }}" data-dismiss="modal">
+                    <div class="fixed-length">{{ vari[0].CANCEL }}</div>
+                </button>
+                <button type="button" class="btn btn-primary" attr.title="{{vari[0].OK }}" (click)="clickCaSupplierRecoveryPopUpOkFunction()">
+                    <div class="fixed-length">{{ vari[0].OK }}</div>
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- audit trail -->
+<tip-audit-trail [vari]="vari" *ngIf="auditTrailComponent.componentLoaded"></tip-audit-trail>

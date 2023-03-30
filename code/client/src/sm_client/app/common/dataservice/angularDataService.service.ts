@@ -2579,6 +2579,11 @@ import { AddMaterialAllocationToGridRequestDTO } from './dto/addMaterialAllocati
 import { AddMaterialAllocationToGridResponseDTO } from './dto/addMaterialAllocationToGridResponseDTO.model';
 import { DeleteMaterialAllocationRequestDTO } from './dto/deleteMaterialAllocationRequestDTO.model';
 import { SaveMaterialAllocationRequestDTO } from './dto/saveMaterialAllocationRequestDTO.model';
+import { GtIntervalResultRequestDTO } from './dto/gtIntervalResultRequestDTO.model';
+import { GtIntervalResultResponseListDTO } from './dto/gtIntervalResultResponseListDTO.model';
+import { SaveGtIntervalResultRequestDTO } from './dto/saveGtIntervalResultRequestDTO.model';
+import { caSupplierRecoverySaveRequestDTO } from './dto/caSupplierRecoverySaveRequestDTO.model';
+import { CaSupplierRecoveryDataDTO } from './dto/caSupplierRecoveryDataDTO.model';
 
 
 const HTTP = new WeakMap();
@@ -11201,6 +11206,14 @@ getSecGrpToRskTypeRelList(params: SecGrpRelListRequestDTO) {
 
     saveOrUpdateGtIntervalResult(params: SaveGtIntervalResultRequestDTO) {
         return this.doPut<SuccessDTO>('gt/saveOrUpdateMaintenanceDetails', params).pipe(map(response => response.body));
+    }
+
+    saveCaSupplierRecoveryPopupData(params: caSupplierRecoverySaveRequestDTO) {
+        return this.doPut<BaseDTO>("ca/saveCaSupplierRecoveryPopupData", params).pipe(map(response => response.body));
+    }
+
+    getCaSupplierRecoveryPopupData(params: CaClsLetterRequestDTO) {
+        return this.doPut<CaSupplierRecoveryDataDTO>("ca/getCaSupplierRecoveryPopupData", params).pipe(map(response => response.body));
     }
 
 }

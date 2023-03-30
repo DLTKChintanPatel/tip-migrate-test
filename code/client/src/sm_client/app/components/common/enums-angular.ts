@@ -1592,7 +1592,11 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
 
   EXPORT_IMPORT_LOG_GRID_CONTAINER = "exportImportLogGridContainer",
 
-  SOURCE_INSPECTION_LIST_GENERIC_NAME = "siList"
+  SOURCE_INSPECTION_LIST_GENERIC_NAME = "siList",
+
+  // Popup 78 - Supplier Recovery
+  POP_UP_78_SUPPLIER_RECOVERY_CONTAINER = "caSupplierRecoveryContainer",
+  POP_UP_78_SUPPLIER_RECOVERY_GENERIC_NAME = "caSupplierRecoveryGenericName",
 
 }
 
