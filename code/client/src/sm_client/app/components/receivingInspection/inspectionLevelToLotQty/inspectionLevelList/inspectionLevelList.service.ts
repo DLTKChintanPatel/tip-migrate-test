@@ -15,7 +15,8 @@ export class InspectionLevelListService {
     }
 
     getInspectionLevelListForCodeMaintenance(params: InspectionLevelListRequestDTO) {
-        return this.angularDataService.getInspectionLevelListForCodeMaintenance(params).pipe(map(response => response.body));
+        return this.angularDataService.getInspectionLevelListForCodeMaintenance(params)
+            .pipe(map(response => response.body));
     }
 
     getInspectionLevelListCurrentGridColumns(lang) {

@@ -130,7 +130,8 @@ export class InspectionLevelToLotQtyDomain extends EventQueueService<InspectionL
         this.mapSource = {};
     }
 
-    updateInspectionLevelGridData() { //TODO
+    //Unused method from the JS code.
+    updateInspectionLevelGridData() { 
         if(this.currentSelectedRecordOriginalData.typeRev > 1) {
             if(this.inspectionLevelGridOriginalData && this.inspectionLevelGridOriginalData.length > 0) {
                 let rowIndex = this.inspectionLevelGridOriginalData.findIndex(item => item.type == this.currentSelectedRecordOriginalData.type);
