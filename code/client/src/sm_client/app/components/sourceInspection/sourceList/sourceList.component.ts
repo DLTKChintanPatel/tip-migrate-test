@@ -103,7 +103,7 @@ export class SourceListComponent extends SourceInspectionCommonController implem
     }
 
     onConstructor() {
-        
+        this.firstLoad = true;
         this.fromState = this.tipSharedService.stateInfoService.getPreviousState();
         this.sourceListGridContainer = 'sourceListGridContainer';
         this.pivotGridContainer = 'siListPivot';
@@ -169,6 +169,7 @@ export class SourceListComponent extends SourceInspectionCommonController implem
         gridConfig.wordWrapEnabled = true;
         gridConfig.onSelectionChanged = (e) => {
             $log.info('onSelectionChanged', e);
+            GridHelper.scrollToSelectedListRowAndPage(this.sourceListGridComponent.getGridInstance(), this.domain.currentSiRecordIndex, this.domain.selectedListRow)
         };
         gridConfig.scrolling.columnRenderingMode = 'virtual';
         // gridConfig.scrolling.rowRenderingMode = 'virtual';
@@ -208,7 +209,7 @@ export class SourceListComponent extends SourceInspectionCommonController implem
 
             var lastSelectedRow = this.domain.getSelectedListRow();
             var keys = dataGrid.getSelectedRowKeys();
-            if (keys.length == 0 && lastSelectedRow == null) {
+            if (keys.length == 0 && (lastSelectedRow == null) || lodash.isEqual(lastSelectedRow,{})) {
                 e.component.selectRowsByIndexes([0]);
                 this.siRowData = e.component.getSelectedRowsData()[0];
                 this.domain.setSelectedListRow(this.ncRowData);
@@ -228,7 +229,11 @@ export class SourceListComponent extends SourceInspectionCommonController implem
                 let idx = e.component.getRowIndexByKey(lastSelectedRow);
                 e.component.selectRowsByIndexes([idx]);
                 this.domain.enablePurchaseDetail = lastSelectedRow.inspStatus === "W" ? false : true;  //W-waiting
-                super.setHeaderInfo(lastSelectedRow);
+                this.setHeaderInfo(lastSelectedRow);
+                if(this.firstLoad) {
+                    this.firstLoad = false;
+                    GridHelper.scrollToSelectedListRowAndPage(this.sourceListGridComponent.getGridInstance(), this.domain.currentSiRecordIndex, this.domain.selectedListRow)
+                }
             }
 
             this.mapSource.filter(filter ? filter : null);
