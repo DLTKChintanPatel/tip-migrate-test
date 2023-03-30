@@ -2614,6 +2614,24 @@ import { GtStdUsedRequestListDTO } from './dto/gtStdUsedRequestListDTO.model';
 import { GtStdUsedRequestDTO } from './dto/gtStdUsedRequestDTO.model';
 import { GtMasterUsageResponseListDTO } from './dto/gtMasterUsageResponseListDTO.model';
 import { GtMasterUsageRequestDTO } from './dto/gtMasterUsageRequestDTO.model';
+import { RiCriteriaMultiReqToolListRequestDTO } from './dto/riCriteriaMultiReqToolListRequestDTO.model';
+import { RiAssetUsageListSaveRequestDTO } from './dto/riAssetUsageListSaveRequestDTO.model';
+import { RIAssetUsageListResponseDTO } from './dto/rIAssetUsageListResponseDTO.model';
+import { IpAssetUsageListSaveRequestDTO } from './dto/ipAssetUsageListSaveRequestDTO.model';
+import { IpAssetUsageListResponseDTO } from './dto/ipAssetUsageListResponseDTO.model';
+import { GtAssetUsageListSaveDeleteRequestDTO } from './dto/gtAssetUsageListSaveDeleteRequestDTO.model';
+import { GtAssetUsageListResponseDTO } from './dto/gtAssetUsageListResponseDTO.model';
+import { DeleteMultipleAssetsRecordedRequestDTO } from './dto/deleteMultipleAssetsRecordedRequestDTO.model';
+import { DeleteAssetsListRequestDTO } from './dto/deleteAssetsListRequestDTO.model';
+import { GtResultToolUsageHistRequestDTO } from './dto/gtResultToolUsageHistRequestDTO.model';
+import { GtResultToolUsageHistResponseDTO } from './dto/gtResultToolUsageHistResponseDTO.model';
+import { IpResultToolUsageHistRequestDTO } from './dto/ipResultToolUsageHistRequestDTO.model';
+import { IpResultToolUsageHistResponseDTO } from './dto/ipResultToolUsageHistResponseDTO.model';
+import { RiResultToolUsageHistRequestDTO } from './dto/riResultToolUsageHistRequestDTO.model';
+import { RiResultToolUsageHistResponseDTO } from './dto/riResultToolUsageHistResponseDTO.model';
+import { GetInspToLotQtyListRequestDTO } from './dto/getInspToLotQtyListRequestDTO.model';
+import { GetInspToLotQtyListResponseDTO } from './dto/getInspToLotQtyListResponseDTO.model';
+import { InspToLotQtySaveOrUpdateRequestDTO } from './dto/inspToLotQtySaveOrUpdateRequestDTO.model';
 
 
 const HTTP = new WeakMap();
@@ -11306,6 +11324,54 @@ getSecGrpToRskTypeRelList(params: SecGrpRelListRequestDTO) {
 
     setNcData(result: NonconformanceDTO) {
         this.ncData = result;
+    }
+
+    getRiMultiCriteriaReqToolList(params: RiCriteriaMultiReqToolListRequestDTO) {
+        return this.doPut<RiCriteriaReqToolListResponseDTO>("ri/getRiMultiCriteriaReqToolList", params);
+    }
+
+    saveToolUsageList(params: RiAssetUsageListSaveRequestDTO) {
+        return this.doPut<RIAssetUsageListResponseDTO>("ri/saveToolUsageList", params);
+    }
+
+    ipSaveToolList(params: IpAssetUsageListSaveRequestDTO) {
+        return this.doPut<IpAssetUsageListResponseDTO>('IPInspection/saveToolList', params, true);
+    }
+
+    gtSaveToolList(params: GtAssetUsageListSaveDeleteRequestDTO) {
+        return this.doPut<GtAssetUsageListResponseDTO>('GTInspection/saveToolList', params, true);
+    }
+
+    deleteMultipleToolUsage(params: DeleteMultipleAssetsRecordedRequestDTO) {
+        return this.doPut<SuccessDTO>("ri/deleteMultipleToolUsage", params);
+    }
+
+    ipDeleteToolList(params: DeleteAssetsListRequestDTO) {
+        return this.doPut<BaseDTO>('IPInspection/deleteToolList', params, true);
+    }
+
+    gtDeleteToolList(params: GtAssetUsageListSaveDeleteRequestDTO) {
+        return this.doPut<BaseDTO>('GTInspection/deleteToolList', params, true);
+    }
+
+    getRiAssteRecordedHistList(params: RiResultToolUsageHistRequestDTO) {
+        return this.doPut<RiResultToolUsageHistResponseDTO>('ri/assetsrecordedHistList', params);
+    }
+
+    getIpAssteRecordedHistList(params: IpResultToolUsageHistRequestDTO) {
+        return this.doPut<IpResultToolUsageHistResponseDTO>('ip/assetsRecordedHistList', params, true);
+    }
+
+    getGtAssteRecordedHistList(params: GtResultToolUsageHistRequestDTO) {
+        return this.doPut<GtResultToolUsageHistResponseDTO>('gt/assetsRecordedHistList', params, true);
+    }
+
+    getInspToLotQtyList(params: GetInspToLotQtyListRequestDTO) {
+        return this.doPut<GetInspToLotQtyListResponseDTO>('cm/getInspToLotQtyList', params);
+    }
+
+    inspToLotQtySaveOrUpdate(params: InspToLotQtySaveOrUpdateRequestDTO) {
+        return this.doPut<GetInspToLotQtyListResponseDTO>('cm/InspToLotQtySaveOrUpdate', params);
     }
 
     saveCopyWizardGtMasterRecords(params: CopyWizardGtmasterRecordsSaveRequestDTO) {
