@@ -19,6 +19,7 @@ import { SiteDetailsRequestDTO } from "src/sm_client/app/common/dataservice/dto/
 import { BaseSupplierRequestDTO } from "src/sm_client/app/common/dataservice/dto/baseSupplierRequestDTO.model";
 import { NcBaseDTO } from "src/sm_client/app/common/dataservice/dto/ncBaseDTO.model";
 import { TipAdminUiDrawerComponent } from "../../tipBasicComponents/tip-admin-ui-drawer/tip-admin-ui-drawer.component";
+import { SupplierCategoryDomain } from "../../supplierCategory/supplierCategory.domain";
 
 
 @Component({
@@ -35,7 +36,6 @@ export class SmAddressComponent extends SupplierMasterCommonController implement
     updating: boolean;
     sortableOptionsCriticalView: TipUiSortableOptions;
     sortableOptionsSMDrawer: TipUiSortableOptions;
-    supplierCategoryDomain: any;
     criticalView: TipQaUiElement[] = [];
     viewlooker: TipQaUiElement[];
     addressEdited: boolean;
@@ -49,7 +49,7 @@ export class SmAddressComponent extends SupplierMasterCommonController implement
 
 
     constructor(public domain: SupplierMasterDomainNew, public tipSharedService: TipSharedService,
-        public notificationService: NotificationService,
+        public notificationService: NotificationService, public supplierCategoryDomain: SupplierCategoryDomain,
         public supplierMasterService: SupplierMasterService, public smAddressService: SmAddressService) {
 		super('smAddress', domain, tipSharedService, notificationService, supplierMasterService);
     }
@@ -65,15 +65,13 @@ export class SmAddressComponent extends SupplierMasterCommonController implement
     }
 
     ngOnInit(): void {
-        super.onInit()
-        this.supplierCategoryDomain = {};
+        super.onInit();
         this.stateName = this.uiRouter.globals.current.name;
         this.isFromSupplierCategoryUIConfig = false;
         if (this.stateName.includes('suppliercategoryuiconfig')) {
             this.isFromSupplierCategoryUIConfig = true;
             this.domain.clear();
             this.smRecord = {};
-            //TODO:! this.supplierCategoryDomain = suppliercategorydomain;
             this.domain.setSupplierReadOnly(true);
             this.setScreenViewOnly();
             this.domain.setSrSetup(this.supplierCategoryDomain.srCategorySpecificData.supplierCategory);
@@ -174,7 +172,8 @@ export class SmAddressComponent extends SupplierMasterCommonController implement
             }
         });
 
-        this.subscribeToEventQueueService(this.domain, "SR_CATEGORY_UI_CONFIG_LOADED", (categoryInfo) => {
+        this.subscribeToEventQueueService(this.supplierCategoryDomain, "SR_CATEGORY_UI_CONFIG_LOADED", (event) => {
+            let categoryInfo = event.payload;
             if (categoryInfo) {
                 this.getSrSetupAndSaveConfiguration(categoryInfo);
             } else {
@@ -182,13 +181,13 @@ export class SmAddressComponent extends SupplierMasterCommonController implement
                 this.loadUILayout();
             }
         });
-        this.subscribeToEventQueueService(this.domain, "CANCEL_SR_CATEGORY_UI_CONFIG_CHANGES", () => {
+        this.subscribeToEventQueueService(this.supplierCategoryDomain, "CANCEL_SR_CATEGORY_UI_CONFIG_CHANGES", () => {
             this.domain.clear();
             this.domain.setSrSetup(this.supplierCategoryDomain.srCategorySpecificData.supplierCategory);
             this.loadUILayout();
         });
 
-        this.subscribeToEventQueueService(this.domain, "UI_CONFIG_LANGUAGE_CHANGED", () => {
+        this.subscribeToEventQueueService(this.supplierCategoryDomain, "UI_CONFIG_LANGUAGE_CHANGED", () => {
             this.setLanguageFromUiConfiguration();
         });
 
@@ -248,27 +247,27 @@ export class SmAddressComponent extends SupplierMasterCommonController implement
             },
             "stop": () => {
                 if (this.updating) {
-                    this.updateSMAddress(this);
+                    this.updateSMAddress();
                 }
                 this.updating = false;
             }
         };
     }
 
-    updateSMAddress(self): void {
+    updateSMAddress(): void {
         console.log('updateSMAddress');
-        let criticalView = uiLayoutUtils.getViewWithoutDataSources(this.criticalView);
-        let adminDrawerView = uiLayoutUtils.getViewWithoutDataSources(this.adminDrawerView);
+        let criticalView = uiLayoutUtils.getViewWithoutDataSources(this.criticalView, true);
+        let adminDrawerView = uiLayoutUtils.getViewWithoutDataSources(this.adminDrawerView, true);
 
         let uiLayout = {
             "criticalView":    criticalView,
             "adminDrawerView": adminDrawerView
         };
         let uiLayoutString = JSON.stringify(uiLayout);
-        self.supplierCategoryDomain.generalUILayout = uiLayoutString;
-        self.supplierCategoryDomain.generalUILayoutChanged = true;
-        self.supplierCategoryDomain.dataModified();
-        self.supplierCategoryDomain.setOriginalSrCategorySpecificData(self.supplierCategoryDomain.srCategorySpecificData);
+        this.supplierCategoryDomain.generalUILayout = uiLayoutString;
+        this.supplierCategoryDomain.generalUILayoutChanged = true;
+        this.supplierCategoryDomain.dataModified();
+        this.supplierCategoryDomain.setOriginalSrCategorySpecificData(this.supplierCategoryDomain.srCategorySpecificData);
     }
 
     uiConfigSetup(): void {
@@ -284,17 +283,16 @@ export class SmAddressComponent extends SupplierMasterCommonController implement
 
     assignTypeCodeChangeEvent(): void {
         let combinedArrayOfAllSection = [ this.criticalView, this.adminDrawerView ];
-        uiLayoutUtils.assignTypeCodeChangeEvent(combinedArrayOfAllSection, this.updateSrCategoryUiConfig);
+        uiLayoutUtils.assignTypeCodeChangeEvent(combinedArrayOfAllSection, this.updateSMAddress.bind(this));
     }
 
     setTypeCodes(): void {
         let self = this;
     }
 
-    updateSrCategoryUiConfig(scope): void {
-        let self = scope;
-        self.supplierCategoryDomain.dataModified();
-        self.supplierCategoryDomain.setOriginalSrCategorySpecificData(self.supplierCategoryDomain.srCategorySpecificData);
+    updateSrCategoryUiConfig(): void {
+        this.supplierCategoryDomain.dataModified();
+        this.supplierCategoryDomain.setOriginalSrCategorySpecificData(this.supplierCategoryDomain.srCategorySpecificData);
     }
 
     assignViewDataSources(criticalView, adminDrawerView): void {
@@ -1069,8 +1067,8 @@ export class SmAddressComponent extends SupplierMasterCommonController implement
         let srCategory = lodash.get(this.supplierCategoryDomain, 'srCategorySpecificData.supplierCategory.srCategory');
         let typeRev = lodash.get(this.supplierCategoryDomain, 'srCategorySpecificData.supplierCategory.srCategoryRev');
 
-        let criticalView: TipQaUiElement[] = uiLayoutUtils.getViewWithoutDataSources(this.criticalView);
-        let adminDrawerView: TipQaUiElement[] = uiLayoutUtils.getViewWithoutDataSources(this.adminDrawerView);
+        let criticalView: TipQaUiElement[] = uiLayoutUtils.getViewWithoutDataSources(this.criticalView, true);
+        let adminDrawerView: TipQaUiElement[] = uiLayoutUtils.getViewWithoutDataSources(this.adminDrawerView, true);
 
         let uiLayout = { "criticalView": criticalView, "adminDrawerView": adminDrawerView };
         let uiLayoutString: string = JSON.stringify(uiLayout);  //Angular toJson strips out any $$ properties.

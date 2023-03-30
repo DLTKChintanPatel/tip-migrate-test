@@ -15,6 +15,7 @@ import $log from "hlog";
 import { GVendorRequestDTO } from "src/sm_client/app/common/dataservice/dto/gVendorRequestDTO.model";
 import { CleanUpEvents, StateTransitionInfo } from "../../baseComponent.controller";
 import { TipAdminUiDrawerComponent } from "../../tipBasicComponents/tip-admin-ui-drawer/tip-admin-ui-drawer.component";
+import { SupplierCategoryDomain } from "../../supplierCategory/supplierCategory.domain";
 
 @Component({
     templateUrl: './smCurrentRating.html',
@@ -24,7 +25,6 @@ export class SmCurrentRatingComponent extends SupplierMasterCommonController imp
     criticalView: TipQaUiElement[] = [];
     ratingSummary: TipQaUiElement[] = [];
     ratingGoals: TipQaUiElement[] = [];
-    supplierCategoryDomain: any;
     lookUp: any;
     orignalSmRecord: any;
     userCanEdit: boolean;
@@ -43,9 +43,8 @@ export class SmCurrentRatingComponent extends SupplierMasterCommonController imp
     stateName: string;
     @ViewChild(TipAdminUiDrawerComponent) adminUiDrawer: TipAdminUiDrawerComponent;
 
-
     constructor(public domain: SupplierMasterDomainNew, public tipSharedService: TipSharedService,
-        public notificationService: NotificationService,
+        public notificationService: NotificationService, public supplierCategoryDomain: SupplierCategoryDomain,
         public supplierMasterService: SupplierMasterService, public smCurrentRatingService: SmCurrentRatingService) {
 		super('smCurrentRating', domain, tipSharedService, notificationService, supplierMasterService);
         this.stateName = this.uiRouter.globals.current.name;
@@ -53,14 +52,12 @@ export class SmCurrentRatingComponent extends SupplierMasterCommonController imp
 
     ngOnInit(): void {
         super.onInit();
-        this.supplierCategoryDomain = {};
         this.suppliermasterSelectedRow = this.domain.getCurrentSupplier();
         this.isFromSupplierCategoryUIConfig = false;
         if (this.stateName.includes('suppliercategoryuiconfig')) {
             this.isFromSupplierCategoryUIConfig = true;
             this.domain.clear();
             this.smRecord = null;
-            // TODO!: this.supplierCategoryDomain = suppliercategorydomain;
             this.domain.setSupplierReadOnly(true);
             this.setScreenViewOnly();
             this.domain.setSrSetup(this.supplierCategoryDomain.srCategorySpecificData.supplierCategory);
@@ -96,7 +93,8 @@ export class SmCurrentRatingComponent extends SupplierMasterCommonController imp
             self.cancelClick();
         });
 
-        this.subscribeToEventQueueService(this.domain, "SR_CATEGORY_UI_CONFIG_LOADED", (categoryInfo) => {
+        this.subscribeToEventQueueService(this.supplierCategoryDomain, "SR_CATEGORY_UI_CONFIG_LOADED", (event) => {
+            let categoryInfo = event.payload;
             if (categoryInfo) {
                 this.getSrSetupAndSaveConfiguration(categoryInfo);
             } else {
@@ -105,13 +103,13 @@ export class SmCurrentRatingComponent extends SupplierMasterCommonController imp
             }
         });
 
-        this.subscribeToEventQueueService(this.domain, "CANCEL_SR_CATEGORY_UI_CONFIG_CHANGES", () => {
+        this.subscribeToEventQueueService(this.supplierCategoryDomain, "CANCEL_SR_CATEGORY_UI_CONFIG_CHANGES", () => {
             this.domain.clear();
             this.domain.setSrSetup(this.supplierCategoryDomain.srCategorySpecificData.supplierCategory);
             this.loadUILayout();
         });
 
-        this.subscribeToEventQueueService(this.domain, "UI_CONFIG_LANGUAGE_CHANGED", () => {
+        this.subscribeToEventQueueService(this.supplierCategoryDomain, "UI_CONFIG_LANGUAGE_CHANGED", () => {
             this.setLanguageFromUiConfiguration();
         });
 
@@ -134,13 +132,13 @@ export class SmCurrentRatingComponent extends SupplierMasterCommonController imp
         }
     }
 
-    updateSMCurrentRating(self) {
+    updateSMCurrentRating() {
         console.log('updateSMCurrentRating');
         // this.removeSrCategoryFromAdminDrawerView();
-        let criticalView = uiLayoutUtils.getViewWithoutDataSources(this.criticalView);
-        let ratingSummary = uiLayoutUtils.getViewWithoutDataSources(this.ratingSummary);
-        let ratingGoals = uiLayoutUtils.getViewWithoutDataSources(this.ratingGoals);
-        let adminDrawerView = uiLayoutUtils.getViewWithoutDataSources(this.adminDrawerView);
+        let criticalView = uiLayoutUtils.getViewWithoutDataSources(this.criticalView, true);
+        let ratingSummary = uiLayoutUtils.getViewWithoutDataSources(this.ratingSummary, true);
+        let ratingGoals = uiLayoutUtils.getViewWithoutDataSources(this.ratingGoals, true);
+        let adminDrawerView = uiLayoutUtils.getViewWithoutDataSources(this.adminDrawerView, true);
 
         let uiLayout = {
             "criticalView":    criticalView,
@@ -197,7 +195,7 @@ export class SmCurrentRatingComponent extends SupplierMasterCommonController imp
             },
             "stop": () => {
                 if (this.updating) {
-                    this.updateSMCurrentRating(this);
+                    this.updateSMCurrentRating();
                 }
                 this.updating = false;
             }
@@ -629,10 +627,10 @@ export class SmCurrentRatingComponent extends SupplierMasterCommonController imp
         let srCategory = lodash.get(this.supplierCategoryDomain, 'srCategorySpecificData.supplierCategory.srCategory');
         let typeRev = lodash.get(this.supplierCategoryDomain, 'srCategorySpecificData.supplierCategory.srCategoryRev');
 
-        let criticalView: TipQaUiElement[] = uiLayoutUtils.getViewWithoutDataSources(this.criticalView);
-        let ratingSummary: TipQaUiElement[] = uiLayoutUtils.getViewWithoutDataSources(this.ratingSummary);
-        let ratingGoals: TipQaUiElement[] = uiLayoutUtils.getViewWithoutDataSources(this.ratingGoals);
-        let adminDrawerView: TipQaUiElement[] = uiLayoutUtils.getViewWithoutDataSources(this.adminDrawerView);
+        let criticalView: TipQaUiElement[] = uiLayoutUtils.getViewWithoutDataSources(this.criticalView, true);
+        let ratingSummary: TipQaUiElement[] = uiLayoutUtils.getViewWithoutDataSources(this.ratingSummary, true);
+        let ratingGoals: TipQaUiElement[] = uiLayoutUtils.getViewWithoutDataSources(this.ratingGoals, true);
+        let adminDrawerView: TipQaUiElement[] = uiLayoutUtils.getViewWithoutDataSources(this.adminDrawerView, true);
 
         let uiLayout = { "criticalView": criticalView, "ratingSummary": ratingSummary, "ratingGoals": ratingGoals, "adminDrawerView": adminDrawerView };
         let uiLayoutString: string = JSON.stringify(uiLayout);  //Angular toJson strips out any $$ properties.
@@ -665,7 +663,7 @@ export class SmCurrentRatingComponent extends SupplierMasterCommonController imp
     loadSMCurrentRatingData() {
         this.currentRating = {};
         this.loadUILayout();
-        if (this.suppliermasterSelectedRow) {
+        if (!this.isFromSupplierCategoryUIConfig && this.suppliermasterSelectedRow) {
             this.loadCurrentRatings();
         }
     }
@@ -817,7 +815,7 @@ export class SmCurrentRatingComponent extends SupplierMasterCommonController imp
 
     assignTypeCodeChangeEvent() {
         let combinedArrayOfAllSection = [ this.criticalView, this.ratingSummary, this.adminDrawerView, this.ratingGoals ];
-        uiLayoutUtils.assignTypeCodeChangeEvent(combinedArrayOfAllSection, this.updateSrCategoryUiConfig);
+        uiLayoutUtils.assignTypeCodeChangeEvent(combinedArrayOfAllSection, this.updateSMCurrentRating.bind(this));
     }
 
     updateSrCategoryUiConfig(scope) {

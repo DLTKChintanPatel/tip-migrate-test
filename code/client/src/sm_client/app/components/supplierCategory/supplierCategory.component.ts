@@ -1781,8 +1781,10 @@ export class SupplierCategoryComponent extends SupplierCategoryCommonController 
             case 'uiConfig':
                 this.uiConfigTabActive = true;
                 $('#generalUiConfig').trigger('click');
-                this.openTab(event, tabId);
                 this.uiRouter.stateService.go('app.suppliercategory.suppliercategoryuiconfig.general');
+                setTimeout(()=> {
+                    this.openTab(event, tabId);
+                }, 300);
                 break;
             default:
                 this.uiConfigTabActive = false;

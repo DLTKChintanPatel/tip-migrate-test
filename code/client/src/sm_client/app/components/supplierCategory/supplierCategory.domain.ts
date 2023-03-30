@@ -29,6 +29,8 @@ export class SupplierCategoryDomain extends EventQueueService<SupplierCategoryDo
     dataEdited: boolean;
     shouldUpdateCategoryList: boolean;
     localizationService: LocalizationService;
+    generalUILayout: any;
+    generalUILayoutChanged: boolean;
     
     constructor() {
         super();

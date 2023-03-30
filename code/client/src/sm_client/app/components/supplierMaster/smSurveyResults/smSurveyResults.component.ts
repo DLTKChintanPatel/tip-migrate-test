@@ -21,6 +21,7 @@ import $log from 'hlog';
 import { VendorSurveyCreateOrUpdateRequestDTO } from "src/sm_client/app/common/dataservice/dto/vendorSurveyCreateOrUpdateRequestDTO.model";
 import { VendorSurveyRequestDTO } from "src/sm_client/app/common/dataservice/dto/vendorSurveyRequestDTO.model";
 import { TipAdminUiDrawerComponent } from "../../tipBasicComponents/tip-admin-ui-drawer/tip-admin-ui-drawer.component";
+import { SupplierCategoryDomain } from "../../supplierCategory/supplierCategory.domain";
 
 @Component({
     templateUrl: './smSurveyResults.html',
@@ -42,7 +43,6 @@ export class SmSurveyResultsComponent extends SupplierMasterCommonController imp
     criticalView: TipQaUiElement[] = [];
     sortableAuditResultsView: TipUiSortableOptions;
     auditResultsView: TipQaUiElement[] = [];
-    supplierCategoryDomain: any;
     zoomElement: any;
     goingToStateWithoutSaving: string;
     @ViewChild(TipAdminUiDrawerComponent) adminUiDrawer: TipAdminUiDrawerComponent;
@@ -52,7 +52,7 @@ export class SmSurveyResultsComponent extends SupplierMasterCommonController imp
 
 
     constructor(public domain: SupplierMasterDomainNew, public tipSharedService: TipSharedService,
-        public notificationService: NotificationService,
+        public notificationService: NotificationService, public supplierCategoryDomain: SupplierCategoryDomain,
         public supplierMasterService: SupplierMasterService, public smSurveyResultsService: SmSurveyResultsService) {
 		super('smSurveyResults', domain, tipSharedService, notificationService, supplierMasterService);
         this.stateName = this.uiRouter.globals.current.name;
@@ -60,13 +60,11 @@ export class SmSurveyResultsComponent extends SupplierMasterCommonController imp
 
     ngOnInit(): void {
         super.onInit();
-        this.supplierCategoryDomain = {};
         this.isFromSupplierCategoryUIConfig = false;
         if (this.stateName.includes('suppliercategoryuiconfig')) {
             this.isFromSupplierCategoryUIConfig = true;
             this.domain.clear();
             this.smRecord = null;
-            // TODO:! this.supplierCategoryDomain = suppliercategorydomain;
             this.domain.setSupplierReadOnly(true);
             this.setScreenViewOnly();
             this.domain.setSrSetup(this.supplierCategoryDomain.srCategorySpecificData.supplierCategory);
@@ -114,6 +112,7 @@ export class SmSurveyResultsComponent extends SupplierMasterCommonController imp
             self.loadSurveyResults();
             self.loadUILayout();
         });
+
         this.subscribeToEventQueueService(this.domain, "SR_RECORD_SAVE", () => {
             self.saveData();
         });
@@ -123,7 +122,8 @@ export class SmSurveyResultsComponent extends SupplierMasterCommonController imp
             self.loadUILayout();
         });
 
-        this.subscribeToEventQueueService(this.domain, "SR_CATEGORY_UI_CONFIG_LOADED", (categoryInfo) => {
+        this.subscribeToEventQueueService(this.supplierCategoryDomain, "SR_CATEGORY_UI_CONFIG_LOADED", (event) => {
+            let categoryInfo = event.payload;
             if (categoryInfo) {
                 this.getSrSetupAndSaveConfiguration(categoryInfo);
             } else {
@@ -131,7 +131,8 @@ export class SmSurveyResultsComponent extends SupplierMasterCommonController imp
                 this.loadUILayout();
             }
         });
-        this.subscribeToEventQueueService(this.domain, "CANCEL_SR_CATEGORY_UI_CONFIG_CHANGES", () => {
+
+        this.subscribeToEventQueueService(this.supplierCategoryDomain, "CANCEL_SR_CATEGORY_UI_CONFIG_CHANGES", () => {
             this.domain.clear();
             this.domain.setSrSetup(this.supplierCategoryDomain.srCategorySpecificData.supplierCategory);
             this.loadUILayout();
@@ -257,7 +258,7 @@ export class SmSurveyResultsComponent extends SupplierMasterCommonController imp
             },
             "stop": () => {
                 if (this.updating) {
-                    this.updateSMSurveyResults(this);
+                    this.updateSMSurveyResults();
                 }
                 this.updating = false;
             }
@@ -285,11 +286,11 @@ export class SmSurveyResultsComponent extends SupplierMasterCommonController imp
         }
     }
 
-    updateSMSurveyResults(self): void {
+    updateSMSurveyResults(): void {
         console.log('updateSMSurveyResults');
-        let criticalView = uiLayoutUtils.getViewWithoutDataSources(this.criticalView);
-        let adminDrawerView = uiLayoutUtils.getViewWithoutDataSources(this.adminDrawerView);
-        let auditResultsView = uiLayoutUtils.getViewWithoutDataSources(this.auditResultsView);
+        let criticalView = uiLayoutUtils.getViewWithoutDataSources(this.criticalView, true);
+        let adminDrawerView = uiLayoutUtils.getViewWithoutDataSources(this.adminDrawerView, true);
+        let auditResultsView = uiLayoutUtils.getViewWithoutDataSources(this.auditResultsView, true);
 
         let uiLayout = {
             "criticalView":     criticalView,
@@ -297,10 +298,10 @@ export class SmSurveyResultsComponent extends SupplierMasterCommonController imp
             "auditResultsView": auditResultsView
         };
         let uiLayoutString = JSON.stringify(uiLayout);
-        self.supplierCategoryDomain.generalUILayout = uiLayoutString;
-        self.supplierCategoryDomain.generalUILayoutChanged = true;
-        self.supplierCategoryDomain.dataModified();
-        self.supplierCategoryDomain.setOriginalSrCategorySpecificData(self.supplierCategoryDomain.srCategorySpecificData);
+        this.supplierCategoryDomain.generalUILayout = uiLayoutString;
+        this.supplierCategoryDomain.generalUILayoutChanged = true;
+        this.supplierCategoryDomain.dataModified();
+        this.supplierCategoryDomain.setOriginalSrCategorySpecificData(this.supplierCategoryDomain.srCategorySpecificData);
     }
     
     uiConfigSetup(): void {
@@ -315,7 +316,7 @@ export class SmSurveyResultsComponent extends SupplierMasterCommonController imp
 
     assignTypeCodeChangeEvent() {
         let combinedArrayOfAllSection = [ this.criticalView, this.adminDrawerView, this.auditResultsView ];
-        uiLayoutUtils.assignTypeCodeChangeEvent(combinedArrayOfAllSection, this.updateSrCategoryUiConfig);
+        uiLayoutUtils.assignTypeCodeChangeEvent(combinedArrayOfAllSection, this.updateSMSurveyResults.bind(this));
     }
 
     updateSrCategoryUiConfig(scope): void {
@@ -714,9 +715,9 @@ export class SmSurveyResultsComponent extends SupplierMasterCommonController imp
         let srCategory = lodash.get(this.supplierCategoryDomain, 'srCategorySpecificData.supplierCategory.srCategory');
         let typeRev = lodash.get(this.supplierCategoryDomain, 'srCategorySpecificData.supplierCategory.srCategoryRev');
 
-        let criticalView = uiLayoutUtils.getViewWithoutDataSources(this.criticalView);
-        let adminDrawerView = uiLayoutUtils.getViewWithoutDataSources(this.adminDrawerView);
-        let auditResultsView = uiLayoutUtils.getViewWithoutDataSources(this.auditResultsView);
+        let criticalView = uiLayoutUtils.getViewWithoutDataSources(this.criticalView, true);
+        let adminDrawerView = uiLayoutUtils.getViewWithoutDataSources(this.adminDrawerView, true);
+        let auditResultsView = uiLayoutUtils.getViewWithoutDataSources(this.auditResultsView, true);
 
         let uiLayout = { "criticalView": criticalView, "adminDrawerView": adminDrawerView, "auditResultsView": auditResultsView };
         let uiLayoutString: string = JSON.stringify(uiLayout);  //Angular toJson strips out any $$ properties.

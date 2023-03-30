@@ -20,6 +20,7 @@ import { VendorReportSetupRequestDTO } from "src/sm_client/app/common/dataservic
 import { VendorReportSetupSaveRequestDTO } from "src/sm_client/app/common/dataservice/dto/vendorReportSetupSaveRequestDTO.model";
 import { showModal } from "src/sm_client/app/utils/htmlComponentUtils";
 import { TipAdminUiDrawerComponent } from "../../tipBasicComponents/tip-admin-ui-drawer/tip-admin-ui-drawer.component";
+import { SupplierCategoryDomain } from "../../supplierCategory/supplierCategory.domain";
 
 @Component({
     templateUrl: './smReportSetup.html',
@@ -36,7 +37,6 @@ export class SmReportSetupComponent extends SupplierMasterCommonController imple
     printView: TipQaUiElement[] = [];
     destinationView: TipQaUiElement[] = [];
     ratingAlertView: TipQaUiElement[] = [];
-    supplierCategoryDomain: any;
     receiving: boolean;
     updating: boolean;
     sortableOptionsSMDrawer: TipUiSortableOptions;
@@ -55,7 +55,7 @@ export class SmReportSetupComponent extends SupplierMasterCommonController imple
 
     performClickOk: (warningMess?: string) => void;
     constructor(public domain: SupplierMasterDomainNew, public tipSharedService: TipSharedService,
-        public notificationService: NotificationService,
+        public notificationService: NotificationService, public supplierCategoryDomain: SupplierCategoryDomain,
         public supplierMasterService: SupplierMasterService, public smReportSetupService: SmReportSetupService) {
 		super('smReportSetup', domain, tipSharedService, notificationService, supplierMasterService);
         this.stateName = this.uiRouter.globals.current.name;
@@ -63,13 +63,11 @@ export class SmReportSetupComponent extends SupplierMasterCommonController imple
 
     ngOnInit(): void {
         super.onInit();
-        this.supplierCategoryDomain = {};
         this.isFromSupplierCategoryUIConfig = false;
         if (this.stateName.includes('suppliercategoryuiconfig')) {
             this.isFromSupplierCategoryUIConfig = true;
             this.domain.clear();
             this.smRecord = {};
-            //TODO-!:this.supplierCategoryDomain = suppliercategorydomain;
             this.domain.setSupplierReadOnly(true);
             this.setScreenViewOnly();
             this.domain.setSrSetup(this.supplierCategoryDomain.srCategorySpecificData.supplierCategory);
@@ -165,7 +163,8 @@ export class SmReportSetupComponent extends SupplierMasterCommonController imple
             self.getReportSetup();
         });
 
-        this.subscribeToEventQueueService(this.domain, "SR_CATEGORY_UI_CONFIG_LOADED", (categoryInfo) => {
+        this.subscribeToEventQueueService(this.supplierCategoryDomain, "SR_CATEGORY_UI_CONFIG_LOADED", (event) => {
+            let categoryInfo = event.payload;
             if (categoryInfo) {
                 this.getSrSetupAndSaveConfiguration(categoryInfo);
             } else {
@@ -174,13 +173,13 @@ export class SmReportSetupComponent extends SupplierMasterCommonController imple
             }
         });
 
-        this.subscribeToEventQueueService(this.domain, "CANCEL_SR_CATEGORY_UI_CONFIG_CHANGES", () => {
+        this.subscribeToEventQueueService(this.supplierCategoryDomain, "CANCEL_SR_CATEGORY_UI_CONFIG_CHANGES", () => {
             this.domain.clear();
             this.domain.setSrSetup(this.supplierCategoryDomain.srCategorySpecificData.supplierCategory);
             this.loadUILayout();
         });
 
-        this.subscribeToEventQueueService(this.domain, "UI_CONFIG_LANGUAGE_CHANGED", () => {
+        this.subscribeToEventQueueService(this.supplierCategoryDomain, "UI_CONFIG_LANGUAGE_CHANGED", () => {
             this.setLanguageFromUiConfiguration();
         });
 
@@ -254,15 +253,16 @@ export class SmReportSetupComponent extends SupplierMasterCommonController imple
         }
     }
 
-    updateSMReportSetup(self) {
+    updateSMReportSetup() {
         console.log('updateSMReportSetup');
-        // this.removeSrCategoryFromAdminDrawerView();
-        let criticalView = uiLayoutUtils.getViewWithoutDataSources(this.criticalView);
-        let adminDrawerView = uiLayoutUtils.getViewWithoutDataSources(this.adminDrawerView);
-        let targetView = uiLayoutUtils.getViewWithoutDataSources(this.targetView);
-        let printView = uiLayoutUtils.getViewWithoutDataSources(this.printView);
-        let destinationView = uiLayoutUtils.getViewWithoutDataSources(this.destinationView);
-        let ratingAlertView = uiLayoutUtils.getViewWithoutDataSources(this.ratingAlertView);
+
+        let criticalView = uiLayoutUtils.getViewWithoutDataSources(this.criticalView, true);
+        let targetView = uiLayoutUtils.getViewWithoutDataSources(this.targetView, true);
+        let printView = uiLayoutUtils.getViewWithoutDataSources(this.printView, true);
+        let destinationView = uiLayoutUtils.getViewWithoutDataSources(this.destinationView, true);
+        let ratingAlertView = uiLayoutUtils.getViewWithoutDataSources(this.ratingAlertView, true);
+        let standardView = uiLayoutUtils.getViewWithoutDataSources(this.standardView, true);
+        let adminDrawerView = uiLayoutUtils.getViewWithoutDataSources(this.adminDrawerView, true)
 
         let uiLayout = {
             "criticalView":    criticalView,
@@ -271,6 +271,7 @@ export class SmReportSetupComponent extends SupplierMasterCommonController imple
             "printView":       printView,
             "destinationView": destinationView,
             "ratingAlertView": ratingAlertView,
+            "standardView":    standardView
         };
         let uiLayoutString = JSON.stringify(uiLayout);
         this.supplierCategoryDomain.generalUILayout = uiLayoutString;
@@ -298,7 +299,7 @@ export class SmReportSetupComponent extends SupplierMasterCommonController imple
             },
             "stop": () => {
                 if (this.updating) {
-                    this.updateSMReportSetup(this);
+                    this.updateSMReportSetup();
                 }
                 this.updating = false;
             }
@@ -666,7 +667,7 @@ export class SmReportSetupComponent extends SupplierMasterCommonController imple
 
     assignTypeCodeChangeEvent() {
         let combinedArrayOfAllSection = [ this.criticalView, this.standardView, this.adminDrawerView, this.targetView, this.printView, this.destinationView, this.ratingAlertView ];
-        uiLayoutUtils.assignTypeCodeChangeEvent(combinedArrayOfAllSection, this.updateSrCategoryUiConfig);
+        uiLayoutUtils.assignTypeCodeChangeEvent(combinedArrayOfAllSection, this.updateSMReportSetup.bind(this));
     }
 
     setTypeCodes() {
@@ -855,13 +856,13 @@ export class SmReportSetupComponent extends SupplierMasterCommonController imple
         let srCategory = lodash.get(this.supplierCategoryDomain, 'srCategorySpecificData.supplierCategory.srCategory');
         let typeRev = lodash.get(this.supplierCategoryDomain, 'srCategorySpecificData.supplierCategory.srCategoryRev');
 
-        let criticalView = uiLayoutUtils.getViewWithoutDataSources(this.criticalView);
-        let targetView = uiLayoutUtils.getViewWithoutDataSources(this.targetView);
-        let printView = uiLayoutUtils.getViewWithoutDataSources(this.printView);
-        let destinationView = uiLayoutUtils.getViewWithoutDataSources(this.destinationView);
-        let ratingAlertView = uiLayoutUtils.getViewWithoutDataSources(this.ratingAlertView);
-        let standardView = uiLayoutUtils.getViewWithoutDataSources(this.standardView);
-        let adminDrawerView = uiLayoutUtils.getViewWithoutDataSources(this.adminDrawerView);
+        let criticalView = uiLayoutUtils.getViewWithoutDataSources(this.criticalView, true);
+        let targetView = uiLayoutUtils.getViewWithoutDataSources(this.targetView, true);
+        let printView = uiLayoutUtils.getViewWithoutDataSources(this.printView, true);
+        let destinationView = uiLayoutUtils.getViewWithoutDataSources(this.destinationView, true);
+        let ratingAlertView = uiLayoutUtils.getViewWithoutDataSources(this.ratingAlertView, true);
+        let standardView = uiLayoutUtils.getViewWithoutDataSources(this.standardView, true);
+        let adminDrawerView = uiLayoutUtils.getViewWithoutDataSources(this.adminDrawerView, true);
 
         let uiLayout = { "criticalView": criticalView, "targetView": targetView, "printView": printView, "destinationView": destinationView, "ratingAlertView": ratingAlertView, "standardView": standardView, "adminDrawerView": adminDrawerView };
         let uiLayoutString: string = JSON.stringify(uiLayout);  //Angular toJson strips out any $$ properties.

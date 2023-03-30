@@ -10,6 +10,7 @@ import { DxHtmlEditorModule } from "devextreme-angular";
 import { TipAttachmentBarModule } from "../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.module";
 import { LoginIdFindFormModule } from "../common/findFormAngular/loginIdFindForm/loginIdFindForm.module";
 import { TipInfoDrilldownModule } from "../common/tipInfoDrilldown/tipInfoDrilldown.module";
+import { SupplierCategoryUiConfigModule } from "./supplierCategoryUiConfig/supplierCategoryUiConfig.module";
 
 @NgModule({
     imports: [
@@ -21,6 +22,7 @@ import { TipInfoDrilldownModule } from "../common/tipInfoDrilldown/tipInfoDrilld
         TipAttachmentBarModule,
         LoginIdFindFormModule,
         TipInfoDrilldownModule,
+        SupplierCategoryUiConfigModule,
         UIRouterModule.forChild({
           states: [supplierCategoryState]
         }),
