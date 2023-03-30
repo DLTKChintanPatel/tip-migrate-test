@@ -1586,6 +1586,9 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
 
   EXPORT_IMPORT_LOG_GRID_CONTAINER = "exportImportLogGridContainer",
 
+   DATAMANAGER_GRID_GENERIC_NAME = 'datamanagergrid',
+   CHARTWIZARD_GRID_GENERIC_NAME = 'chartwizardgrid',
+
 }
 
 export enum FIND_FORM_USE_CASES {

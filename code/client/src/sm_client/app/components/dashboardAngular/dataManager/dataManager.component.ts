@@ -1,25 +1,97 @@
-// LINT_TAG 55B17E05B7D0D296506CDEB42D10A2A3AAC9A3DBDA6B7F478F6367BFF59B82A8
-'use strict';
+import { OnInit, OnDestroy, Component, ViewChild } from "@angular/core";
+import lodash from "lodash";
+import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
+import { hideModal, showModal } from "src/sm_client/app/utils/htmlComponentUtils";
+import BaseComponentController from "../../baseComponent.controller";
+import { GridComponent } from "../../tipBasicComponents/grid/grid.component";
+import { DataManagerService } from "./dataManager.service";
 import $log from 'hlog';
-import ComponentController from '../../components.controller';
-import GridController from '../../grid/grid.controller';
-import { gridOption } from '../../grid/grid.controller';
-import controller from '../../../app.controller';
-import lodash, { forEach } from 'lodash';
-import queryBuild from '../../supplierManagement/purchasingDetail/queryBuild/queryBuild';
-import { openNotificationTemplateFindForm } from "../../common/notificationTemplateFindForm/notificationTemplateFindForm.controller";
-const REST = new WeakMap();
+import { dateToFrmtDate, dateToFrmtDateDetailed } from "src/sm_client/app/utils/dateUtils";
+import { isNullOrEmptyString } from "src/sm_client/app/utils/objectUtils";
+import { NotificationTemplateFindFormComponent } from "../../common/findFormAngular/notificationTemplateFindForm/notificationTemplateFindForm.component";
+import { LazyLoadedChildHelper } from "src/sm_client/app/sharedTools/LazyLoadedChildHelper";
+import { DashboardResponseDTO } from "src/sm_client/app/common/dataservice/dto/dashboardResponseDTO.model";
+import { TipGridConfig } from "../../tipBasicComponents/grid/grid.types";
+import { DefaultDashboardNotificationTemplateDTO } from "src/sm_client/app/common/dataservice/dto/defaultDashboardNotificationTemplateDTO.model";
+import { TipQaUiElement } from "../../tipBasicComponents/tip-qa-ui/tip-qa-ui.types";
+import { CellClickEvent } from "devextreme/ui/data_grid";
+import { QueryTypeDTO } from "src/sm_client/app/common/dataservice/dto/queryTypeDTO.model";
+import { QFieldDTO } from "src/sm_client/app/common/dataservice/dto/qFieldDTO.model";
+import { QueryOperationDTO } from "src/sm_client/app/common/dataservice/dto/queryOperationDTO.model";
+import { QueryCriteria } from "src/sm_client/app/common/dataservice/util/queryCriteria.model";
+import { uiLayoutUtils } from "src/sm_client/app/utils/uiLayoutUtils";
+import { DashboardQueryDTO } from "src/sm_client/app/common/dataservice/dto/dashboardQueryDTO.model";
 
-class DataManagerController extends ComponentController {
-    constructor (dataService, DataManagerService, $state, $stateParams, $q, $scope, $localStorage, domain, $sessionStorage, $timeout, $element, messageDialogBoxService) {
-        super('dataManager', dataService, $state, $q, $scope);
-        this.dataManagerService = DataManagerService;
-        this.domain = domain;
-        this.$localStorage = $localStorage;
-        this.dataService = dataService;
-        REST.set(this, dataService);
-        this.$q = $q;
-        this.messageDialogBoxService = messageDialogBoxService;
+
+
+@Component({
+    selector: 'data-manager',
+	templateUrl: './dataManager.html'
+})
+export class DataManagerComponent extends BaseComponentController implements OnInit, OnDestroy {
+    dataManagerGridConfig: TipGridConfig<DashboardResponseDTO>;
+    dataManagerGridContainer: string;
+    dataManagerGridData: DashboardResponseDTO[];
+    dataManagerConfigGenericName: string;
+    isRstatus: boolean;
+    addDataSet: any;
+    isFreeFormDataset: boolean;
+    isQueryViewLengthZero: boolean;
+    isRequiredFieldEmpty: boolean;
+    isFreeFormDataSetAllowed: boolean;
+    entityMapping: { AM: string; CA: string; IP: string; NC: string; RI: string; FME: string; RSK: string; };
+    dataSourceForFreeForm: { value: string; }[];
+    avaliableBusinessUnitList: {id: number, value: string}[];
+    refreshedDataset: number[];
+    isDrillDown: string;
+    queryView: TipQaUiElement[];
+    plusButtonClicked: boolean;
+    lastClickedCell: CellClickEvent;
+    fieldsForQueryType: QFieldDTO[];
+    fieldOperators: Array<QueryOperationDTO>;
+    queryConditions: QueryCriteria[];
+    dataSourcesData: QueryTypeDTO[];
+    frequencyOptions: { displayLabel: string; value: string; }[];
+    frequencyIntervals: { displayLabel: string; value: string; }[];
+    aggregateFunctionDisabled: boolean;
+    colsrc: any;
+    columns: ColumnType[];
+    ops: Map<any, any>;
+    opsrc: {};
+    valsrc: {};
+    bindCounter: number;
+    counter: number;
+    lookUpUIElementById: Map<string|number, TipQaUiElement>;
+    currentQuery: { conditions: QueryCriteria[]; };
+    aggregateColumnEnabled: boolean;
+    aggregateFunctions: { id: string; displayLabel: any; value: string; }[];
+    isFromHigh: boolean;
+    screenIsViewOnly: boolean;
+
+
+    notificationFindForm = new LazyLoadedChildHelper<NotificationTemplateFindFormComponent>();
+    @ViewChild(NotificationTemplateFindFormComponent) set notificationFindFormInit(element: NotificationTemplateFindFormComponent) {
+        this.notificationFindForm.componentSetter(element);
+    }
+
+    constructor(private dataManagerService: DataManagerService, tipSharedService: TipSharedService) {
+        super("dataManager", tipSharedService.dataService, tipSharedService.uiRouter, null, tipSharedService);
+    }
+
+    ngOnInit(): void {
+        super.onInit();
+        this.onConstructor();
+    }
+
+    ngOnDestroy(): void {
+        super.onDestroy();
+    }
+
+
+    onConstructor() {
+
+        // REST.set(this, dataService);
+     
         // this.vari;
 
         super.activate();
@@ -30,51 +102,34 @@ class DataManagerController extends ComponentController {
 
         this.setLanguage();
 
-        var self = this;
-
-        if (!this.vari) {
-            this.initLanguage($timeout);
-        }
-
-        $scope.$on('UPDATE_LANG', function(event, arg) {
-            self.vari = self.dataService.returnLanguage();
-            self.loadAggregateFunctions();
+      
+        this.tipSharedService.rootScope.$on('UPDATE_LANG', (event, arg) => {
+            this.vari = this.dataService.returnLanguage();
+            this.loadAggregateFunctions();
         });
 
         if (this.vari) {
             this.dataManagerGridConfig = this.getDataManagerGridConfig(this.vari);
             this.lang = this.vari[0];
         } else {
-            $scope.$on('LANGUAGE_READY', function(event, arg) {
-                self.vari = self.dataService.returnLanguage();
-                self.dataManagerGridConfig = self.getDataManagerGridConfig(self.vari);
-                self.lang = self.vari[0];
-                self.loadAggregateFunctions();
+            this.tipSharedService.rootScope.$on('LANGUAGE_READY', (event, arg) => {
+                this.vari = this.dataService.returnLanguage();
+                this.dataManagerGridConfig = this.getDataManagerGridConfig(this.vari);
+                this.lang = this.vari[0];
+                this.loadAggregateFunctions();
             });
         }
 
-        $scope.$on('tip:logout', (event) => {
-            $log.info("dashboarddataManager tip:logout");
-            this.removeOrAddListeners(false);
-            var doLogout = this.cleanup("tip:logout");
-            if ( angular.isUndefined(doLogout) ) {
-                doLogout = true;
-            }
-            if (doLogout) {
-                this.logout(true);
-            } else {
-                this.springlogout();
-            }
-        });
+       
 
-        Globalize.addCultureInfo("en", {
-            "messages": {
-                "dxList-selectAll":              "Select all",
-                "dxDataGrid-headerFilterOK":     "Ok",
-                "dxDataGrid-headerFilterCancel": "Cancel",
-                "dxDataGrid-noDataText":         "No data"
-            }
-        });
+        // Globalize.addCultureInfo("en", {
+        //     "messages": {
+        //         "dxList-selectAll":              "Select all",
+        //         "dxDataGrid-headerFilterOK":     "Ok",
+        //         "dxDataGrid-headerFilterCancel": "Cancel",
+        //         "dxDataGrid-noDataText":         "No data"
+        //     }
+        // }); to do
 
         this.dataManagerGridContainer = 'dataManagerGridContainer';
         this.dataManagerGridData = [];
@@ -115,10 +170,12 @@ class DataManagerController extends ComponentController {
             { "value": "RSK_RECORD" }
         ];
 
-        this.avaliableBusinessUnitList = this.getAllowedBusinessunits();
+       this.getAllowedBusinessunits();
 
         this.refreshedDataset = [];
     }
+
+   
 
     setLanguage() {
         this.vari = this.dataService.returnLanguage();
@@ -185,45 +242,43 @@ class DataManagerController extends ComponentController {
     }
 
     getDataManagerGridConfig(vari) {
-        let self = this;
-        let gridConfig = new GridController().getGridDefaultConfig();   //Load default config from Grid Component
-        gridConfig['columns'] = this.dataManagerService.getDataManagerGridColumns(vari[0]);
-        gridConfig['columnAutoWidth'] = true;
-        // gridConfig['editing'] =  {
-        //     mode: 'row'
-        // };
-        gridConfig['bindingOptions'] =  {
-            "dataSource":            'vm.results',
-            'editing.allowUpdating': false,
-            'editing.allowDeleting': true,
-            'editing.allowAdding':   false,
+        let gridConfig = GridComponent.getGridDefaultConfig();   //Load default config from Grid Component
+        gridConfig.columns = this.dataManagerService.getDataManagerGridColumns(vari[0]);
+        gridConfig.columnAutoWidth = true;
+        gridConfig.editing =  {
+            mode: 'row',
+            allowUpdating: false,
+            allowDeleting: true,
+            allowAdding:   false,
+            
         };
-        gridConfig['filterRow'] = {
+     
+        gridConfig.filterRow = {
             "visible": true
         };
-        gridConfig['paging'] = {
+        gridConfig.paging = {
             "pageSize": 15
         };
-        gridConfig['toolbarOptions'] = {};
-        gridConfig['onCellClick'] = function (clickedCell) {
+        // gridConfig.toolbarOptions = {};
+        gridConfig.onCellClick =  (clickedCell) => {
             if (typeof clickedCell.data === "undefined" || (clickedCell.column.dataField !== "actionDeactivate" && clickedCell.column.dataField !== "actionEdit")) {
                 return;
             }
 
-            self.lastClickedCell = clickedCell;
+            this.lastClickedCell = clickedCell;
             if (clickedCell.column.dataField === "actionEdit") {
-                self.loadAddDataSetModalWithRecordData();
+                this.loadAddDataSetModalWithRecordData();
             } else  if (clickedCell.column.dataField === "actionDeactivate" && clickedCell.row.data.rStatus === "A") {
-                angular.element('#DeleteDataSetModal').modal('show');
+                showModal("#DeleteDataSetModal");
             }
         };
-        gridConfig['headerFilter'] = {
+        gridConfig.headerFilter = {
             "visible": false
         };
-        gridConfig["export"] = {
+        gridConfig.export = {
             "enabled": false
         };
-        gridConfig["columnChooser"] = {
+        gridConfig.columnChooser = {
             "enabled": false
         };
         // gridConfig['stateStoring'] = initGridStateStoring(this, this.caListGridContainer, this.caListConfigGenericName);
@@ -245,7 +300,7 @@ class DataManagerController extends ComponentController {
         this.addDataSet.pointsToPlot = 100;
         this.addDataSet.pointsToSave = 9999;
         this.queryView = [];
-        let currentDate = this.dateToFrmtDateDetailed(new Date());
+        let currentDate = dateToFrmtDateDetailed(new Date());
         this.addDataSet.dateModified = currentDate;
         this.addDataSet.whoModified = this.userData.loginId;
         this.addDataSet.isDefined = "T";
@@ -258,126 +313,96 @@ class DataManagerController extends ComponentController {
         this.isDrillDown = "";
         this.plusButtonClicked = false;
     }
+    
 
     loadAddDataSetModalWithRecordData() {
         this.initAddDataSet();
 
+        let params: DashboardQueryDTO = {"gDashboardConfigWebPk": this.lastClickedCell.data.gDashboardConfigWebPk };
+
         this
-            .dataService
-            .getQueryDetails({
-                "gDashboardConfigWebPk": this.lastClickedCell.data.gDashboardConfigWebPk
-            })
-            .then(data => {
-                var recordDetails = data.data;
-                var self = this;
+            .dataManagerService
+            .getQueryDetails({}).  // {"gDashboardConfigWebPk": this.lastClickedCell.data.gDashboardConfigWebPk }
+            subscribe(data => {
+                var recordDetails = data;
                 if (recordDetails) {
-                    this.setNotificationTemplateValue(self, recordDetails);
+                    this.setNotificationTemplateValue(recordDetails);
                     if (recordDetails.isDefined === "T" && recordDetails.queryType) {
-                        this.fetchOperatorsForQueryType(recordDetails.queryType).then( res => {
-                            self.fieldsForQueryType = res.data.fields;
-                            self.addDataSet.remainingColumns = this.filterRemainingColumns(res.data);
-                            self.addDataSet.selectedColumns = [];
-                            self.fieldOperators = res.data && res.data.operations && res.data.operations.length ? res.data.operations : [];
+                        this.fetchOperatorsForQueryType(recordDetails.queryType).subscribe( data => {
+                            this.fieldsForQueryType =data.fields;
+                            this.addDataSet.remainingColumns = this.filterRemainingColumns(data);
+                            this.addDataSet.selectedColumns = [];
+                            this.fieldOperators = data &&data.operations &&data.operations.length ?data.operations : [];
 
-                            angular.element('#AddDataSetModal').modal('show');
-                            self.initQueryBuilder();
-                            self.addDataSet.dataSetName = recordDetails.description;
-                            self.addDataSet.dataSource = recordDetails.queryType;
-                            self.addDataSet.updateFrequency = recordDetails.scheduleType;
-                            self.addDataSet.customFrequencyNumber = recordDetails.scheduleIntervalTime ? parseInt(recordDetails.scheduleIntervalTime) : 2;
-                            self.addDataSet.customFrequencyType = recordDetails.scheduleInterval;
+                            showModal("#AddDataSetModal");
+                            this.initQueryBuilder();
+                            this.addDataSet.dataSetName = recordDetails.description;
+                            this.addDataSet.dataSource = recordDetails.queryType;
+                            this.addDataSet.updateFrequency = recordDetails.scheduleType;
+                            this.addDataSet.customFrequencyNumber = recordDetails.scheduleIntervalTime ? parseInt(recordDetails.scheduleIntervalTime) : 2;
+                            this.addDataSet.customFrequencyType = recordDetails.scheduleInterval;
                             // var selectedColumns = recordDetails.columnList;
-                            self.addDataSet.aggregateFunction = recordDetails.aggregateFunction;
-                            self.addDataSet.executeBusinessUnit = recordDetails.executeBusinessUnit;
-                            self.addDataSet.aggregateColumn = parseInt(recordDetails.aggregateColumn);
-                            self.addAggregateColumns();
-                            self.onChangeOfAggregateFunction();
-                            self.queryConditions = recordDetails.conditions || [];
-                            self.normalizeQueryConditionsData();
-                            self.addDataSet.columnsToSelect = recordDetails.columnList;
-                            self.addToSelectedColumns();
-                            self.loadExistingQuery();
+                            this.addDataSet.aggregateFunction = recordDetails.aggregateFunction;
+                            this.addDataSet.executeBusinessUnit = recordDetails.executeBusinessUnit;
+                            this.addDataSet.aggregateColumn = parseInt(recordDetails.aggregateColumn);
+                            this.addAggregateColumns();
+                            this.onChangeOfAggregateFunction();
+                            this.queryConditions = recordDetails.conditions || [];
+                            this.normalizeQueryConditionsData();
+                            this.addDataSet.columnsToSelect = recordDetails.columnList;
+                            this.addToSelectedColumns();
+                            this.loadExistingQuery();
 
-                            self.addDataSet.pointsToPlot = recordDetails.pointsToPlot;
-                            self.addDataSet.pointsToSave = recordDetails.pointsToSave;
-                            self.addDataSet.alertHigh = recordDetails.alertHigh;
-                            self.addDataSet.alertLow = recordDetails.alertLow;
-                            self.addDataSet.alarmHigh = recordDetails.alarmHigh;
-                            self.addDataSet.alarmLow = recordDetails.alarmLow;
-                            self.addDataSet.trendHigh = recordDetails.trendHigh;
-                            self.addDataSet.trendLow = recordDetails.trendLow;
-                            self.addDataSet.dateModified = self.dateToFrmtDateDetailed(recordDetails.dateModified);
-                            self.addDataSet.whoModified = recordDetails.whoModified;
-                            self.addDataSet.isDefined = recordDetails.isDefined;
-                            self.disableUniqueSelectedColumn(self, self.addDataSet.selectedColumns);
+                            this.addDataSet.pointsToPlot = recordDetails.pointsToPlot;
+                            this.addDataSet.pointsToSave = recordDetails.pointsToSave;
+                            this.addDataSet.alertHigh = recordDetails.alertHigh;
+                            this.addDataSet.alertLow = recordDetails.alertLow;
+                            this.addDataSet.alarmHigh = recordDetails.alarmHigh;
+                            this.addDataSet.alarmLow = recordDetails.alarmLow;
+                            this.addDataSet.trendHigh = recordDetails.trendHigh;
+                            this.addDataSet.trendLow = recordDetails.trendLow;
+                            this.addDataSet.dateModified = dateToFrmtDateDetailed(recordDetails.dateModified);
+                            this.addDataSet.whoModified = recordDetails.whoModified;
+                            this.addDataSet.isDefined = recordDetails.isDefined;
+                            this.disableUniqueSelectedColumn(this, this.addDataSet.selectedColumns);
                         });
                     } else if (recordDetails.isDefined === "F") {
-                        self.isFreeFormDataset = true;
-                        self.addDataSet.dataSetName = recordDetails.description;
-                        self.addDataSet.description = recordDetails.description;
-                        self.addDataSet.dataSource = recordDetails.queryType;
-                        self.addDataSet.updateFrequency = recordDetails.scheduleType;
-                        self.addDataSet.customFrequencyNumber = recordDetails.scheduleIntervalTime ? parseInt(recordDetails.scheduleIntervalTime) : 2;
-                        self.addDataSet.customFrequencyType = recordDetails.scheduleInterval;
-                        self.addDataSet.executeBusinessUnit = recordDetails.executeBusinessUnit;
-                        self.addDataSet.cronBusinessUnit = recordDetails.executeBusinessUnit;
+                        this.isFreeFormDataset = true;
+                        this.addDataSet.dataSetName = recordDetails.description;
+                        this.addDataSet.description = recordDetails.description;
+                        this.addDataSet.dataSource = recordDetails.queryType;
+                        this.addDataSet.updateFrequency = recordDetails.scheduleType;
+                        this.addDataSet.customFrequencyNumber = recordDetails.scheduleIntervalTime ? parseInt(recordDetails.scheduleIntervalTime) : 2;
+                        this.addDataSet.customFrequencyType = recordDetails.scheduleInterval;
+                        this.addDataSet.executeBusinessUnit = recordDetails.executeBusinessUnit;
+                        this.addDataSet.cronBusinessUnit = recordDetails.executeBusinessUnit;
                         if (recordDetails.drillDownTable && recordDetails.drillDownTable !== "") {
-                            let queryClauses = self.parseQuery(recordDetails.freeFormQuery);
-                            self.addDataSet.selectClause = queryClauses.selectClause;
-                            self.addDataSet.fromClause = queryClauses.fromClause;
-                            self.addDataSet.whereClause = queryClauses.whereClause;
-                            self.isDrillDown = "T";
+                            let queryClauses: any = this.parseQuery(recordDetails.freeFormQuery);
+                            this.addDataSet.selectClause = queryClauses.selectClause;
+                            this.addDataSet.fromClause = queryClauses.fromClause;
+                            this.addDataSet.whereClause = queryClauses.whereClause;
+                            this.isDrillDown = "T";
                         } else {
-                            self.addDataSet.query = recordDetails.freeFormQuery;
-                            self.isDrillDown = "F";
+                            this.addDataSet.query = recordDetails.freeFormQuery;
+                            this.isDrillDown = "F";
                         }
 
-                        self.addDataSet.pointsToPlot = recordDetails.pointsToPlot;
-                        self.addDataSet.pointsToSave = recordDetails.pointsToSave;
-                        self.addDataSet.alertHigh = recordDetails.alertHigh;
-                        self.addDataSet.alertLow = recordDetails.alertLow;
-                        self.addDataSet.alarmHigh = recordDetails.alarmHigh;
-                        self.addDataSet.alarmLow = recordDetails.alarmLow;
-                        self.addDataSet.trendHigh = recordDetails.trendHigh;
-                        self.addDataSet.trendLow = recordDetails.trendLow;
-                        self.addDataSet.dateModified = self.dateToFrmtDateDetailed(recordDetails.dateModified);
-                        self.addDataSet.whoModified = recordDetails.whoModified;
-                        self.addDataSet.isDefined = recordDetails.isDefined;
+                        this.addDataSet.pointsToPlot = recordDetails.pointsToPlot;
+                        this.addDataSet.pointsToSave = recordDetails.pointsToSave;
+                        this.addDataSet.alertHigh = recordDetails.alertHigh;
+                        this.addDataSet.alertLow = recordDetails.alertLow;
+                        this.addDataSet.alarmHigh = recordDetails.alarmHigh;
+                        this.addDataSet.alarmLow = recordDetails.alarmLow;
+                        this.addDataSet.trendHigh = recordDetails.trendHigh;
+                        this.addDataSet.trendLow = recordDetails.trendLow;
+                        this.addDataSet.dateModified = dateToFrmtDateDetailed(recordDetails.dateModified);
+                        this.addDataSet.whoModified = recordDetails.whoModified;
+                        this.addDataSet.isDefined = recordDetails.isDefined;
 
-                        self.plusButtonClicked = true;
-                        angular.element('#AddDataSetModal').modal('show');
+                        this.plusButtonClicked = true;
+                        showModal("#AddDataSetModal");
                     }
-                    // var promise1 = this.fetchFieldsForQueryType(recordDetails.queryType).then(function (ret) {
-                    //     self.fieldsForQueryType = ret.data;
-                    //     self.addDataSet.remainingColumns = angular.copy(self.fieldsForQueryType);
-                    //     self.addDataSet.selectedColumns = [];
-                    //     return ret.data;
-                    // });
-                    // var promise2 = this.fetchOperatorsForQueryType(recordDetails.queryType).then(function(res) {
-                    //     self.fieldOperators = res.data && res.data.operations && res.data.operations.length ? res.data.operations : [];
-                    //     return res.data;
-                    // });
 
-                    // this.$q.all([ promise1, promise2 ]).then( () => {
-                    //     angular.element('#AddDataSetModal').modal('show');
-                    //     self.initQueryBuilder();
-                    //     self.addDataSet.dataSetName = recordDetails.description;
-                    //     self.addDataSet.dataSource = recordDetails.queryType;
-                    //     self.addDataSet.updateFrequency = recordDetails.scheduleType;
-                    //     self.addDataSet.customFrequencyNumber = recordDetails.scheduleIntervalTime ? parseInt(recordDetails.scheduleIntervalTime) : 2;
-                    //     self.addDataSet.customFrequencyType = recordDetails.scheduleInterval;
-                    //     // var selectedColumns = recordDetails.columnList;
-                    //     self.addDataSet.aggregateFunction = recordDetails.aggregateFunction;
-                    //     self.addDataSet.executeBusinessUnit = recordDetails.executeBusinessUnit;
-                    //     self.addDataSet.aggregateColumn = parseInt(recordDetails.aggregateColumn);
-                    //     self.addAggregateColumns();
-                    //     self.onChangeOfAggregateFunction();
-                    //     self.queryConditions = recordDetails.conditions || [];
-                    //     self.normalizeQueryConditionsData();
-                    //     self.addDataSet.columnsToSelect = recordDetails.columnList;
-                    //     self.addToSelectedColumns();
-                    //     self.loadExistingQuery();
-                    // });
                 }
             });
     }
@@ -385,7 +410,7 @@ class DataManagerController extends ComponentController {
     normalizeQueryConditionsData() {
         if (this.queryConditions && this.queryConditions.length) {
             this.queryConditions.forEach(function(item) {
-                item.columnValue = parseInt(item.columnValue);
+                item.columnValue = parseInt(item.columnValue).toString();
             });
         }
     }
@@ -399,31 +424,11 @@ class DataManagerController extends ComponentController {
         var selectedColumns = data.columnList || [];
         this.queryConditions = data.conditions || [];
         this.normalizeQueryConditionsData();
-        // DS ==>  'SM'
-        // this.queryConditions = data.conditions || [
-        //     {
-        //         "columnValue": 6,
-        //         "operationValue": "4",
-        //         "criteriaValue": [
-        //         "End"
-        //         ]
-        //     },
-        //     {
-        //         "columnValue": 10,
-        //         "operationValue": "5"
-        //     },
-        //     {
-        //         "columnValue": 12,
-        //         "operationValue": "3",
-        //         "criteriaValue": [
-        //         "ed"
-        //         ]
-        //     }
-        // ];
+       
         this
             .fetchFieldsForQueryType(this.addDataSet.dataSource)
             .then(res => {
-                this.fieldsForQueryType = res.data;
+                this.fieldsForQueryType =data;
                 this.addDataSet.remainingColumns = this.filterRemainingColumns(res.data);
                 this.addDataSet.selectedColumns = [];
                 this.addDataSet.columnsToSelect = selectedColumns;
@@ -435,14 +440,14 @@ class DataManagerController extends ComponentController {
 
     loadDataSources() {
         this
-            .dataService
+            .dataManagerService
             .getDataManagerDataSources()
-            .then(data => {
+            .subscribe(data => {
                 $log.info('loadDataSources Received: ', data);
-                if (data.data && data.data.message) {
-                    this.$state.go('error', { "data": data.data.message });
+                if (data && data.message) {
+                    this.tipSharedService.uiRouter.stateService.go('error', { "data": data.message });
                 } else {
-                    this.dataSourcesData = data.data && data.data.queryTypes ? data.data.queryTypes : [];
+                    this.dataSourcesData = data && data.queryTypes ? data.queryTypes : [];
                 }
             });
     }
@@ -493,14 +498,7 @@ class DataManagerController extends ComponentController {
         ];
     }
 
-    // loadAllFieldOperators() {
-    //     this
-    //         .dataService
-    //         .getAllFieldOperators({})
-    //         .then(data => {
-    //             this.fieldOperators = data.data.fieldOperators;
-    //         });
-    // }
+   
 
     fetchFieldsForQueryType(queryType) {
         return this
@@ -512,49 +510,31 @@ class DataManagerController extends ComponentController {
 
     fetchOperatorsForQueryType(queryType) {
         return this
-            .dataService
+            .dataManagerService
             .getOperatorsForQueryType({
                 "queryType": queryType
             });
     }
 
     onChangeOfDataSource() {
-        var self = this;
         if (!this.isFreeFormDataset) {
-            this.fetchOperatorsForQueryType(this.addDataSet.dataSource).then( data => {
+            this.fetchOperatorsForQueryType(this.addDataSet.dataSource).subscribe( data => {
                 $log.info("fetchOperatorsForQueryType result: ", data);
-                self.fieldsForQueryType = data.data.fields;
-                self.addDataSet.remainingColumns = this.filterRemainingColumns(data.data);
-                self.addDataSet.selectedColumns = [];
-                self.updateSelectedColumns(self, self.addDataSet.remainingColumns);
-                self.addDataSet.aggregateColumn = 0;
-                self.addDataSet.aggregateFunction = '';
-                self.addAggregateColumns();
+                this.fieldsForQueryType = data.fields;
+                this.addDataSet.remainingColumns = this.filterRemainingColumns(data);
+                this.addDataSet.selectedColumns = [];
+                this.updateSelectedColumns(this, this.addDataSet.remainingColumns);
+                this.addDataSet.aggregateColumn = 0;
+                this.addDataSet.aggregateFunction = '';
+                this.addAggregateColumns();
 
-                self.fieldOperators = (data.data && data.data.operations && data.data.operations.length) ? data.data.operations : [];
+                this.fieldOperators = (data && data.operations && data.operations.length) ? data.operations : [];
 
-                self.initQueryBuilder();
+                this.initQueryBuilder();
             });
         }
-
-        // var promise1 = this.fetchFieldsForQueryType(this.addDataSet.dataSource).then(function (data) {
-        //     self.fieldsForQueryType = data.data;
-        //     self.addDataSet.remainingColumns = angular.copy(self.fieldsForQueryType);
-        //     self.addDataSet.selectedColumns = [];
-        //     self.updateSelectedColumns(self, self.addDataSet.remainingColumns);
-        //     self.addDataSet.aggregateColumn = 0;
-        //     self.addDataSet.aggregateFunction = '';
-        //     self.addAggregateColumns();
-        //     return data;
-        // });
-        // var promise2 = this.fetchOperatorsForQueryType(this.addDataSet.dataSource).then(function(data) {
-        //     self.fieldOperators = (data.data && data.data.operations && data.data.operations.length) ? data.data.operations : [];
-        //     return data.data;
-        // });
-        // this.$q.all( [ promise1, promise2 ] ).then(function (result) {
-        //     self.initQueryBuilder();
-        // });
     }
+
 
     updateSelectedColumns(scope, remainingColumns) {
         scope.addDataSet.columnsToSelect = [];
@@ -631,13 +611,13 @@ class DataManagerController extends ComponentController {
     }
 
     loadDataManagerGrid() {
-        this.dataManagerGridData = this.dataService.getQueries()
-            .then(data => {
+          this.dataManagerService.getQueries()
+            .subscribe(data => {
                 $log.info('loadDataManagerGrid Received: ', data);
-                if (data.data && data.data.message) {
-                    this.$state.go('error', { "data": data.data.message });
+                if (data && data[0].message) { // to do
+                    this.tipSharedService.uiRouter.stateService.go('error', { "data": data[0].message });
                 } else {
-                    this.dataManagerGridData = data.data;
+                    this.dataManagerGridData = data;
                     // this.gridData = data.data;
                     // this.filterRstatus(this.gridData);
                 }
@@ -681,21 +661,21 @@ class DataManagerController extends ComponentController {
         let params = {
             "businessUnit": this.userData.businessUnit
         };
-        this.dataManagerService.getDefaultEmailTemplate(params).then(data => {
+        this.dataManagerService.getDefaultEmailTemplate(params).subscribe(data => {
             if (data.message) {
-                let warningMessage = this.getVariMessage(result.data.message);
-                this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                let warningMessage = this.getVariMessage(data.message);
+                this.tipSharedService.messageDialogBoxAngularService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
                 this.lastClickedCell = null;
                 this.initAddDataSet();
-                this.setNotificationTemplateValue(this, data);
-                angular.element('#AddDataSetModal').modal('show');
+                this.setNotificationTemplateValue(data);
+                showModal("#AddDataSetModal");
             }
         });
     }
 
     saveUpdateDataSet() {
-        var dataToBeSaved = {
+        var dataToBeSaved: any = {
             "description":       this.addDataSet.dataSetName,
             "queryType":         this.addDataSet.dataSource,
             "scheduleType":      this.addDataSet.updateFrequency,
@@ -753,10 +733,10 @@ class DataManagerController extends ComponentController {
                 this.loadDataManagerGrid();
             });
 
-            angular.element('#AddDataSetModal').modal('hide');
+            hideModal("#AddDataSetModal");
         } else {
             let warningMessage = this.getVariMessage("REQUIRED_FIELDS_FOR_THE_QUERY_BUILDER_ARE_MISSING");
-            this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+            this.tipSharedService.messageDialogBoxAngularService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
         }
     }
 
@@ -768,7 +748,7 @@ class DataManagerController extends ComponentController {
             })
             .then(data => {
                 if (data.data && data.data.message) {
-                    this.$state.go('error', { "data": data.data.message });
+                    this.tipSharedService.uiRouter.stateService.go('error', { "data": data.data.message });
                 } else {
                     this.loadDataManagerGrid();
                 }
@@ -821,7 +801,6 @@ class DataManagerController extends ComponentController {
     }
 
     initQueryBuilder() {
-        this.defaultQueryId = null;
         this.colsrc = {};
         this.columns = [];
         this.colsrc.columns = this.columns;
@@ -835,10 +814,9 @@ class DataManagerController extends ComponentController {
     }
 
     addCondition() {
-        var self = this;
         $log.info('addCondition:counter: ', this.counter);
         this.bindCounter++;
-        let columnField = {
+        let columnField: any = {
             "id":                this.counter++,
             "elementType":       "QBdropdownOper",
             "isRequired":        true,
@@ -852,7 +830,7 @@ class DataManagerController extends ComponentController {
             "ngChangeEventName": "onColumnChange"
         };
         columnField.ngChangeEvent = (bindValue, id) => {
-            self.onColumnChange(bindValue, id);
+            this.onColumnChange(bindValue, id);
         };
         this.queryView.push(columnField);
 
@@ -867,11 +845,11 @@ class DataManagerController extends ComponentController {
             "dropdownselection": "",
             "bindValue":         "operation" + this.bindCounter,
             "width":             'col-xs-12 col-sm-6 col-md-4 col-sm-2',
-            "ngChangeEventName": "onOperationChange"
+            "ngChangeEven":  this.onOperationChange.bind(this)
         };
-        operationField.ngChangeEvent = (bindValue, id) => {
-            self.onOperationChange(bindValue, id);
-        };
+        // operationField.ngChangeEvent = (bindValue, id) => {
+        //     this.onOperationChange(bindValue, id);
+        // }; to do
         this.queryView.push(operationField);
 
         let criteriaField = {
@@ -886,13 +864,13 @@ class DataManagerController extends ComponentController {
             "bindValue":        "criteria" + this.bindCounter,
             "displayLabelID":   "BLANK",
             "width":            'col-xs-12 col-sm-6 col-md-4 col-sm-2',
-            "ngClickEventName": "deleteCondition"
+            "ngClickEvent": this.deleteCondition.bind(this)
         };
-        criteriaField.ngClickEvent = (id) => {
-            self.deleteCondition(id);
-        };
+        // criteriaField.ngClickEvent = (id) => {
+        //     this.deleteCondition(id);
+        // }; to do
         this.queryView.push(criteriaField);
-        this.lookUpUIElementById = super.createAndLoadLookUpMap([ this.queryView ]);
+        this.lookUpUIElementById = uiLayoutUtils.createAndLoadLookUpMap([ this.queryView ]);
         if (this.queryView.length > 0) {
             this.isQueryViewLengthZero = false;
         }
@@ -930,7 +908,7 @@ class DataManagerController extends ComponentController {
                 let myOptName = "op" + item2.id;
                 let choices = [];
                 for ( var choice of item2.choices ) {
-                    let newSelect = {
+                    let newSelect: any = {
                         "id": choice.id
                     };
                     if ( choice.name && choice.name.length > 0 ) {
@@ -943,10 +921,9 @@ class DataManagerController extends ComponentController {
                 this.valsrc[myOptName] = choices;
             }
         }
-        let this_ = this;
-        this.ops.forEach(function(val, key, map) {
+        this.ops.forEach((val, key, map) => {
             let name = "op" + key;
-            this_.opsrc[name] = val;
+            this.opsrc[name] = val;
         });
     }
 
@@ -1003,47 +980,46 @@ class DataManagerController extends ComponentController {
         this.counter = 1;
         this.bindCounter = 0;
 
-        var self = this;
         if (this.currentQuery.conditions.length === 0) {
             this.isQueryViewLengthZero = true;
         }
         if (this.currentQuery && this.currentQuery.conditions) {
             this.currentQuery.conditions.forEach(function (item, index) {
-                self.bindCounter++;
+                this.bindCounter++;
                 $log.info("columnValue: " + item.columnValue);
-                let columnField = angular.copy(column);
-                columnField.id = self.counter++;
-                columnField.bindValue = "column" + self.bindCounter;
+                let columnField: any = lodash.cloneDeep(column);
+                columnField.id = this.counter++;
+                columnField.bindValue = "column" + this.bindCounter;
                 columnField.defaultValue = item.columnValue;
-                columnField.dataSource = self.colsrc;
+                columnField.dataSource = this.colsrc;
                 columnField.dataSource[columnField.bindValue] = columnField.defaultValue;
                 columnField.ngChangeEvent = (bindValue, id) => {
-                    self.onColumnChange(bindValue, id);
+                    this.onColumnChange(bindValue, id);
                 };
 
-                let field = self.getColumnById(item.columnValue);
+                let field = this.getColumnById(item.columnValue);
                 let opGroup = "op" + field.opGroup;
                 $log.info("prepareUIFields opGroup: " + opGroup);
 
-                let operationField = angular.copy(operation);
-                operationField.id = self.counter++;
+                let operationField: any = lodash.cloneDeep(operation);
+                operationField.id = this.counter++;
                 operationField.dropdownselection = opGroup;
-                operationField.bindValue = "operation" + self.bindCounter;
+                operationField.bindValue = "operation" + this.bindCounter;
                 operationField.defaultValue = String(item.operationValue);
-                operationField.dataSource = self.opsrc;
+                operationField.dataSource = this.opsrc;
                 operationField.dataSource[operationField.bindValue] = operationField.defaultValue;
                 operationField.ngChangeEvent = (bindValue, id) => {
-                    self.onOperationChange(bindValue, id);
+                    this.onOperationChange(bindValue, id);
                 };
 
-                let op = self.getOpById(item.operationValue);
+                let op = this.getOpById(item.operationValue);
                 let oid = op.id;
                 $log.info("prepareUIFields op: " + op);
 
-                let criteriaField = angular.copy(criteria);
-                criteriaField.id = self.counter++;
-                criteriaField.bindValue = "criteria" + self.bindCounter;
-                criteriaField.dataSource = self.valsrc;
+                let criteriaField: any = lodash.cloneDeep(criteria);
+                criteriaField.id = this.counter++;
+                criteriaField.bindValue = "criteria" + this.bindCounter;
+                criteriaField.dataSource = this.valsrc;
                 switch ( op.valType ) {
                     case "date":
                         criteriaField.elementType = "QBinputDate";
@@ -1092,15 +1068,15 @@ class DataManagerController extends ComponentController {
                         break;
                 }
                 criteriaField.ngClickEvent = (id) => {
-                    self.deleteCondition(id);
+                    this.deleteCondition(id);
                 };
                 if ( op.valAllowed === "F" ) {
                     criteriaField.isReadOnly = true;
                 }
 
-                self.queryView.push(columnField);
-                self.queryView.push(operationField);
-                self.queryView.push(criteriaField);
+                this.queryView.push(columnField);
+                this.queryView.push(operationField);
+                this.queryView.push(criteriaField);
             });
         }
         //this.assignUILayoutDataSources(this.queryView);
@@ -1178,9 +1154,8 @@ class DataManagerController extends ComponentController {
         let sreg = new RegExp(delim);
         $log.info("sreg: " + sreg);
 
-        let self = this;
 
-        let tempCondition = {};
+        let tempCondition: any = {};
         this.queryView.every((element, index) => {
             let key = null;
             switch ( index % 3 ) {
@@ -1203,7 +1178,7 @@ class DataManagerController extends ComponentController {
                 case 2:
                     {
                         key = "criteriaValue";
-                        let op = self.getOpById(tempCondition.operationValue);
+                        let op = this.getOpById(tempCondition.operationValue);
                         if ( op.valAllowed == "T" ) {
                             switch ( op.valType ) {
                                 case "listtext":
@@ -1222,8 +1197,8 @@ class DataManagerController extends ComponentController {
                                     }
                                     break;
                                 case "doubledate":
-                                    tempCondition[key] = [ self.dateToFrmtDate(element.dataSource[element.bindValue]) ];
-                                    tempCondition[key].push(self.dateToFrmtDate(element.dataSource[element.bindValue2]));
+                                    tempCondition[key] = [ dateToFrmtDate(element.dataSource[element.bindValue]) ];
+                                    tempCondition[key].push(dateToFrmtDate(element.dataSource[element.bindValue2]));
                                     break;
                                 case "doublenumber":
                                     tempCondition[key] = [ (element.dataSource[element.bindValue]) ];
@@ -1232,7 +1207,7 @@ class DataManagerController extends ComponentController {
                                 case "date":
                                     {
                                         let tdate = element.dataSource[element.bindValue];
-                                        let tstr = self.dateToFrmtDate(tdate);
+                                        let tstr = dateToFrmtDate(tdate);
                                         tempCondition[key] = [ tstr ];
                                     }
                                     break;
@@ -1384,7 +1359,7 @@ class DataManagerController extends ComponentController {
 
     addFreeformQuery() {
         let warningMessage = this.vari[0].FREEFORM_QUERY_MODAL_TYPE_QUESTION;
-        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
+        this.tipSharedService.messageDialogBoxAngularService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
             .then(response => {
                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                     this.isDrillDown = "T";
@@ -1401,20 +1376,20 @@ class DataManagerController extends ComponentController {
         let params = {
             "businessUnit": this.userData.businessUnit
         };
-        return this.dataService.getAllowedbusinessUnitList(params).then(result => {
-            if (result.data.message) {
-                this.messageDialogBoxService.show(result.message, this.enums.MESSAGE_DIALOG_BOX.OK);
+        return this.dataManagerService.getAllowedbusinessUnitList(params).subscribe(data => {
+            if (data.message) {
+                this.tipSharedService.messageDialogBoxAngularService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
                 this.avaliableBusinessUnitList = [];
                 let idx = 1;
-                result.data.businessUnitList.forEach(element => {
+                data.businessUnitList.forEach(element => {
                     this.avaliableBusinessUnitList.push({
                         "id":    idx,
                         "value": element
                     });
                     idx++;
                 });
-                result.data.businessUnitList;
+                data.businessUnitList;
             }
         });
     }
@@ -1435,7 +1410,7 @@ class DataManagerController extends ComponentController {
 
     parseQuery(sqlQuery) {
         sqlQuery = sqlQuery.toUpperCase();
-        let res = {};
+        let res: any = {};
         if (sqlQuery.indexOf("WHERE") > -1) {
             let tokens = sqlQuery.split("WHERE");
             res.whereClause = tokens[1].trim();
@@ -1461,20 +1436,20 @@ class DataManagerController extends ComponentController {
         let querySQL = this.getFreeFormQuery();
         if (!querySQL.toUpperCase().startsWith("SELECT")) {
             let warningMessage = this.vari[0].QUERY_MISSING_STARTING_SELECT;
-            this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+            this.tipSharedService.messageDialogBoxAngularService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
             return;
         }
         let params = {
             "querySQL":     querySQL,
             "businessUnit": this.userData.businessUnit
         };
-        this.dataManagerService.testQuery(params).then(result => {
-            if (result.data.message) {
-                let warningMessage = this.getVariMessage(result.data.message);
-                this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+        this.dataManagerService.testQuery(params).subscribe(data => {
+            if (data.message) {
+                let warningMessage = this.getVariMessage(data.message);
+                this.tipSharedService.messageDialogBoxAngularService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
-                let successMessage = this.vari[0].SUCCESSFUL_QUERY_TEST.replace('%d%', result.data.queryResult);
-                this.messageDialogBoxService.show(successMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                let successMessage = this.vari[0].SUCCESSFUL_QUERY_TEST.replace('%d%', data.queryResult);
+                this.tipSharedService.messageDialogBoxAngularService.show(successMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
             }
         });
     }
@@ -1482,18 +1457,18 @@ class DataManagerController extends ComponentController {
     isTestQueryParamsValid() {
         let isValid = false;
         let warningMessage = "";
-        if (this.isDrillDown === "T" && this.isNullOrEmptyString(this.addDataSet.selectClause)) {
+        if (this.isDrillDown === "T" && isNullOrEmptyString(this.addDataSet.selectClause)) {
             warningMessage = this.getVariMessage(this.vari[0].PROVIDE_SELECT_CLAUSE);
-        } else if (this.isDrillDown === "T" && this.isNullOrEmptyString(this.addDataSet.fromClause)) {
+        } else if (this.isDrillDown === "T" && isNullOrEmptyString(this.addDataSet.fromClause)) {
             warningMessage = this.getVariMessage(this.vari[0].PROVIDE_FROM_CLAUSE);
-        } else if (this.isDrillDown === "F" && (this.isNullOrEmptyString(this.addDataSet.query) || this.addDataSet.query === "select count(*) from")) {
+        } else if (this.isDrillDown === "F" && (isNullOrEmptyString(this.addDataSet.query) || this.addDataSet.query === "select count(*) from")) {
             warningMessage = this.getVariMessage(this.vari[0].PROVIDE_VALID_QUERY);
         } else {
             isValid = true;
         }
 
         if (!isValid) {
-            this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+            this.tipSharedService.messageDialogBoxAngularService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
         }
         return isValid;
     }
@@ -1502,15 +1477,15 @@ class DataManagerController extends ComponentController {
         return Object.keys(object).find(key => object[key] === value);
     }
 
-    refreshData(self) {
-        if (self.lastClickedCell && self.lastClickedCell.data && self.lastClickedCell.data.gDashboardConfigWebPk) {
-            self.refreshedDataset.push(self.lastClickedCell.data.itemId);
-            localStorage.setItem('refreshData', JSON.stringify(self.refreshedDataset));
+    refreshData(this) {
+        if (this.lastClickedCell && this.lastClickedCell.data && this.lastClickedCell.data.gDashboardConfigWebPk) {
+            this.refreshedDataset.push(this.lastClickedCell.data.itemId);
+            localStorage.setItem('refreshData', JSON.stringify(this.refreshedDataset));
         }
     }
 
     goBackToDashboard() {
-        this.$state.go('app.dashboard');
+        this.tipSharedService.uiRouter.stateService.go('app.dashboard');
     }
 
     testDefinedQuery() {
@@ -1518,7 +1493,7 @@ class DataManagerController extends ComponentController {
             return;
         }
 
-        var params = {
+        var params: any = {
             "queryType":         this.addDataSet.dataSource,
             "aggregateFunction": this.addDataSet.aggregateFunction,
             "aggregateColumn":   this.addDataSet.aggregateColumn,
@@ -1534,18 +1509,18 @@ class DataManagerController extends ComponentController {
         if (!this.isRequiredFieldEmpty) {
             params.executeBusinessUnit = this.addDataSet.executeBusinessUnit ? this.addDataSet.executeBusinessUnit : this.userData.businessUnit;
 
-            this.dataManagerService.testDefinedQuery(params).then(result => {
-                if (result.data.message) {
-                    let warningMessage = this.getVariMessage(result.data.message);
-                    this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+            this.dataManagerService.testDefinedQuery(params).subscribe(data => {
+                if (data.message) {
+                    let warningMessage = this.getVariMessage(data.message);
+                    this.tipSharedService.messageDialogBoxAngularService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
-                    let successMessage = this.vari[0].SUCCESSFUL_QUERY_TEST.replace('%d%', result.data.queryResult);
-                    this.messageDialogBoxService.show(successMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                    let successMessage = this.vari[0].SUCCESSFUL_QUERY_TEST.replace('%d%', data.queryResult);
+                    this.tipSharedService.messageDialogBoxAngularService.show(successMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 }
             });
         } else {
             let warningMessage = this.getVariMessage("REQUIRED_FIELDS_FOR_THE_QUERY_BUILDER_ARE_MISSING");
-            this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+            this.tipSharedService.messageDialogBoxAngularService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
         }
     }
 
@@ -1569,14 +1544,17 @@ class DataManagerController extends ComponentController {
         }
 
         if (!isValid) {
-            this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+            this.tipSharedService.messageDialogBoxAngularService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
         }
         return isValid;
     }
 
     openNotificationTemplateFindForm(isFromHigh) {
         this.isFromHigh = isFromHigh;
-        openNotificationTemplateFindForm(this, 'DASHBO');
+        // openNotificationTemplateFindForm(this, 'DASHBO');
+        this.notificationFindForm.loadComponent().then(element => {
+            element.showFindForm();
+        })
     }
 
     notificationTemplateGridClickOK(template) {
@@ -1591,11 +1569,11 @@ class DataManagerController extends ComponentController {
         }
     }
 
-    setNotificationTemplateValue(self, data) {
-        self.addDataSet.highAlertNotiTemplate = data.highAlertNotiTemplate;
-        self.addDataSet.highAlertNotiTemplatePk = data.highAlertNotiTemplatePk;
-        self.addDataSet.lowAlertNotiTemplate = data.lowAlertNotiTemplate;
-        self.addDataSet.lowAlertNotiTemplatePk = data.lowAlertNotiTemplatePk;
+    setNotificationTemplateValue(data: DefaultDashboardNotificationTemplateDTO) {
+        this.addDataSet.highAlertNotiTemplate = data.highAlertNotiTemplate;
+        this.addDataSet.highAlertNotiTemplatePk = data.highAlertNotiTemplatePk;
+        this.addDataSet.lowAlertNotiTemplate = data.lowAlertNotiTemplate;
+        this.addDataSet.lowAlertNotiTemplatePk = data.lowAlertNotiTemplatePk;
     }
     filterRemainingColumns(data) {
         let remColumns = [];
@@ -1611,5 +1589,17 @@ class DataManagerController extends ComponentController {
         });
         return remColumns;
     }
+
+    
+
+    
 }
-export default DataManagerController;
+
+
+type ColumnType = {
+    "id":      number,
+    "name":    string,
+    "group":   string,
+    "opGroup": string
+}
+

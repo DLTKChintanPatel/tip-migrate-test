@@ -1,55 +1,54 @@
 <div class="row">
     <div class="col-md-6">
-        <div class="margin-btn-rows">{{ vm.vari[0].DATA_MANAGER }}</div>
+        <div class="margin-btn-rows">{{ vari[0].DATA_MANAGER }}</div>
         <div class="margin-btn-rows">
-            <button class="btn btn-primary btn-md pull-left" type="button" ng-click="vm.goBackToDashboard()">
-                {{ vm.vari[0].BACK }}
+            <button class="btn btn-primary btn-md pull-left" type="button" (click)="goBackToDashboard()">
+                {{ vari[0].BACK }}
             </button>
         </div>
     </div>
     <div class="col-md-6">
-        <button class="btn btn-primary btn-md pull-right" type="button" ng-click="vm.addDataset()">
-            {{ vm.vari[0].NEW_DATASET }}
+        <button class="btn btn-primary btn-md pull-right" type="button" (click)="addDataset()">
+            {{ vari[0].NEW_DATASET }}
         </button>
         <!-- <div style="padding-top:8px;">
-            <div class="pull-right" style="margin-right:5px;"> {{ vm.vari[0].INACTIVE_STATUS }}</div>
-            <input type="checkbox"  style="margin-right:5px;" ng-model="vm.isRstatus" ng-change="vm.rstatusToggle()" class="sqm-checkbox pull-right">
+            <div class="pull-right" style="margin-right:5px;"> {{ vari[0].INACTIVE_STATUS }}</div>
+            <input type="checkbox"  style="margin-right:5px;" [(ngModel)]="isRstatus" (ngModelChange)="rstatusToggle()" class="sqm-checkbox pull-right">
         </div> -->
     </div>
 </div>
 <br/>
-<tipgrid
-    gridcontainer= "vm.dataManagerGridContainer"
-    gridconfig= "vm.dataManagerGridConfig"
-    results= "vm.dataManagerGridData"
-    stategenericname= "vm.dataManagerConfigGenericName"
-    lang= "vm.vari[0]"
-    securitygroups= "vm.securityGroups"
-    pagescope= "vm">
-</tipgrid>
+<tip-grid-angular
+    [gridContainer]= "dataManagerGridContainer"
+    [gridConfig]= "dataManagerGridConfig"
+    [results]= "dataManagerGridData"
+    [stateGenericName]= "dataManagerConfigGenericName"
+    [lang]= "vari[0]"
+    >
+</tip-grid-angular>
 
 <div class="modal" id="AddDataSetModal" tabindex="-1" role="dialog" data-backdrop="static">
     <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">
         <div class="modal-content">
             <div class="modal-header">
-                <h5 class="modal-title">{{ vm.vari[0].EDIT_DATASET }}</h5>
+                <h5 class="modal-title">{{ vari[0].EDIT_DATASET }}</h5>
             </div>
             <div class="modal-body">
                 <div class="row">
                     <div class="col-md-12 col-sm-12">
                         <div class="col-md-6 col-sm-6">
                             <fieldset class="scheduler-border">
-                                <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].DATASET_TYPE}}">{{vm.vari[0].DATASET_TYPE}}</legend>
+                                <legend class="scheduler-border" attr.title="{{vari[0].DATASET_TYPE}}">{{vari[0].DATASET_TYPE}}</legend>
                                 <div class="row">
                                     <div class="col-md-6">
-                                        <input type="radio" ng-model="vm.addDataSet.isDefined" value="T" ng-change="vm.onDatasetTypeChange();" ng-disabled="vm.screenIsViewOnly || !vm.isFreeFormDataSetAllowed"/>
-                                        <label>{{vm.vari[0].DEFINED_DATASET}}</label>
+                                        <input type="radio" [(ngModel)]="addDataSet.isDefined" value="T" (ngModelChange)="onDatasetTypeChange()" [disabled]="screenIsViewOnly || !isFreeFormDataSetAllowed"/>
+                                        <label>{{vari[0].DEFINED_DATASET}}</label>
                                     </div>
                                 </div>
                                 <div class="row">
                                     <div class="col-md-6">
-                                        <input type="radio" ng-model="vm.addDataSet.isDefined" value="F" ng-change="vm.onDatasetTypeChange();" ng-disabled="vm.screenIsViewOnly || !vm.isFreeFormDataSetAllowed"/>
-                                        <label>{{vm.vari[0].FREEFORM_DATASET}}</label>
+                                        <input type="radio" [(ngModel)]="addDataSet.isDefined" value="F" (ngModelChange)="onDatasetTypeChange()" [disabled]="screenIsViewOnly || !isFreeFormDataSetAllowed"/>
+                                        <label>{{vari[0].FREEFORM_DATASET}}</label>
                                     </div>
                                 </div>
                             </fieldset>
@@ -57,24 +56,24 @@
                         <div class="col-md-6 col-sm-6" style="float: right;">
                             <div class="row">
                                 <div class="col-md-3">
-                                    <label>{{vm.vari[0].HIGH_ALERT}}</label>
+                                    <label>{{vari[0].HIGH_ALERT}}</label>
                                 </div>
                                 <div class="col-md-9">
                                     <input type="text" class="form-control"
-                                        ng-model="vm.addDataSet.highAlertNotiTemplate" style="background-color: white;" readonly/>
-                                    <span ng-click="vm.openNotificationTemplateFindForm(true)"
+                                        [(ngModel)]="addDataSet.highAlertNotiTemplate" style="background-color: white;" readonly/>
+                                    <span (click)="openNotificationTemplateFindForm(true)"
                                         style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)"
                                         class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                                 </div>
                             </div>
                             <div class="row">
                                 <div class="col-md-3">
-                                    <label>{{vm.vari[0].LOW_ALERT}}</label>
+                                    <label>{{vari[0].LOW_ALERT}}</label>
                                 </div>
                                 <div class="col-md-9">
                                     <input type="text" class="form-control"
-                                        ng-model="vm.addDataSet.lowAlertNotiTemplate" style="background-color: white;" readonly/>
-                                    <span ng-click="vm.openNotificationTemplateFindForm(false)"
+                                        [(ngModel)]="addDataSet.lowAlertNotiTemplate" style="background-color: white;" readonly/>
+                                    <span (click)="openNotificationTemplateFindForm(false)"
                                         style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)"
                                         class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                                 </div>
@@ -83,202 +82,216 @@
                     </div>
                 </div>
                 <form class="datasetDetails">
-                    <div class="form-group col-md-3"  ng-hide="vm.isFreeFormDataset">
-                        <label for="datasetName" class="label-block"> {{ vm.vari[0].DATASET_NAME }} </label>
-                        <input type="text" class="form-control" ng-model="vm.addDataSet.dataSetName" name="none" autocomplete="off">
+                    <div class="form-group col-md-3"  [hidden]="isFreeFormDataset">
+                        <label for="datasetName" class="label-block"> {{ vari[0].DATASET_NAME }} </label>
+                        <input type="text" class="form-control" [(ngModel)]="addDataSet.dataSetName" name="none" autocomplete="off">
                     </div>
-                    <div class="form-group col-md-3" ng-hide="vm.isFreeFormDataset">
-                        <label for="dataSource" class="label-block"> {{ vm.vari[0].DATA_SOURCE }} </label>
-                        <select class="form-control" ng-model="vm.addDataSet.dataSource" ng-change="vm.onChangeOfDataSource();" ng-options="option.qType as option.displayName for option in vm.dataSourcesData"></select>
+                    <div class="form-group col-md-3" [hidden]="isFreeFormDataset">
+                        <label for="dataSource" class="label-block"> {{ vari[0].DATA_SOURCE }} </label>
+                        <select class="form-control" [(ngModel)]="addDataSet.dataSource" (ngModelChange)="onChangeOfDataSource()" >
+                            <option *ngFor="let options of dataSourcesData" value="{{option.qType}}"></option>
+                        </select>
                     </div>
                     <div class="form-group col-md-3">
-                        <label for="updateFrequency" class="label-block"> {{ vm.vari[0].UPDATE_FREQUENCY }} </label>
-                        <select class="form-control" ng-model="vm.addDataSet.updateFrequency" ng-options="option.value as option.displayLabel for option in vm.frequencyOptions"></select>
+                        <label for="updateFrequency" class="label-block"> {{ vari[0].UPDATE_FREQUENCY }} </label>
+                        <select class="form-control" [(ngModel)]="addDataSet.updateFrequency" >
+                            <option *ngFor="let option of frequencyOptions" value="{{option.value}}">{{option.displayLabel}}</option>
+                        </select>
                     </div>
-                    <div class="form-group custom-frequency-area col-md-3" ng-show="vm.addDataSet.updateFrequency === 'custom'">
-                        <label for="customFrequency" class="label-custom-frequency"> {{ vm.vari[0].EVERY }} </label>
-                        <input type="text" class="form-control number-field inline-form-control" ng-model="vm.addDataSet.customFrequencyNumber" value="2" name="none" autocomplete="off"/>
-                        <select class="form-control inline-form-control frequency-selection-select-box" ng-model="vm.addDataSet.customFrequencyType" ng-options="option.value as option.displayLabel for option in vm.frequencyIntervals"></select>
+                    <div class="form-group custom-frequency-area col-md-3" *ngIf="addDataSet.updateFrequency === 'custom'">
+                        <label for="customFrequency" class="label-custom-frequency"> {{ vari[0].EVERY }} </label>
+                        <input type="text" class="form-control number-field inline-form-control" [(ngModel)]="addDataSet.customFrequencyNumber" value="2" name="none" autocomplete="off"/>
+                        <select class="form-control inline-form-control frequency-selection-select-box" [(ngModel)]="addDataSet.customFrequencyType">
+                            <option *ngFor="let option of frequencyIntervals" value="{{option.value}}">{{option.displayLabel}}</option>
+                        </select>
                     </div>
                 </form>
                 <br/>
-                <div class="row" ng-hide="vm.isFreeFormDataset">
+                <div class="row" [hidden]="isFreeFormDataset">
                     <div class="col-md-2 col-sm-2 col-xs-2 pull-right">
-                        <button class="btn" type="button" name="button" ng-click="vm.testDefinedQuery()">{{vm.lang.TEST_QUERY}}</button>
+                        <button class="btn" type="button" name="button" (click)="testDefinedQuery()">{{lang.TEST_QUERY}}</button>
                     </div>
                 </div>
-                <div class="panel panel-default column-builder" ng-hide="vm.isFreeFormDataset">
-                    <div class="panel-heading" style="background-color:white;color:black;"> {{ vm.vari[0].QUERY_BUILDER }} </div>
+                <div class="panel panel-default column-builder" [hidden]="isFreeFormDataset">
+                    <div class="panel-heading" style="background-color:white;color:black;"> {{ vari[0].QUERY_BUILDER }} </div>
                     <div class="panel-body" style="background-color:white;color:black;">
-                        <div class="row" ng-hide="vm.addDataSet.dataSource">
-                                {{ vm.vari[0].SELECT_DATASOURCE_TO_CONFIGURE_SECTION }}
+                        <div class="row" [hidden]="addDataSet.dataSource">
+                                {{ vari[0].SELECT_DATASOURCE_TO_CONFIGURE_SECTION }}
                         </div>
-                        <div class="row" ng-show="vm.addDataSet.dataSource">
+                        <div class="row" *ngIf="addDataSet.dataSource">
                             <div class="margin-left-twentypx">
-                                <b>{{vm.lang.NEW_QUERY}}</b>
-                                <button style="margin-left: 5px;" class="btn btn-default" ng-click="vm.addCondition()">
+                                <b>{{lang.NEW_QUERY}}</b>
+                                <button style="margin-left: 5px;" class="btn btn-default" (click)="addCondition()">
                                     <span class="glyphicon glyphicon-plus"></span>
                                 </button>
                             </div>
-                            <div ng-repeat="element in vm.queryView">
-                                <div class="form-group {{element.width}}" ng-class="{'col-xs-12 col-sm-6 col-md-4': element.width == null}">
-                                    <tipqaui element="element" lang="vm.lang"></tipqaui>
+                            <div *ngFor="let element of queryView">
+                                <div class="form-group {{element.width}}" [ngClass]="{'col-xs-12 col-sm-6 col-md-4': element.width == null}">
+                                    <tip-qa-ui [lang]="vari[0]" 
+                                    [element]="element" 
+                                    *ngIf="element.isVisible && element.dataSource"></tip-qa-ui>
                                 </div>
                                 <div class="col-xs-12 col-sm-6 col-md-1" ng-if="element.id % 3 == 0">
-                                    <button style="width:30px" class="btn btn-md btn-sm btn-default" ng-click="vm.deleteCondition(element.id)" ng-attr-title="{{vm.lang.DELETE}}"><i class="fa fa-minus"></i></button>
+                                    <button style="width:30px" class="btn btn-md btn-sm btn-default" (click)="deleteCondition(element.id)" attr.title="{{lang.DELETE}}"><i class="fa fa-minus"></i></button>
                                 </div>
                             </div>
                             <div style="clear: both;"></div>
-                            <div class="query-builder-buttons-bottom pull-right" ng-hide="vm.isQueryViewLengthZero">
-                                <button class="btn" type="button" name="button" ng-click="vm.clearFilters()">{{vm.lang.CLEAR_FILTERS}}</button>
+                            <div class="query-builder-buttons-bottom pull-right" [hidden]="isQueryViewLengthZero">
+                                <button class="btn" type="button" name="button" (click)="clearFilters()">{{lang.CLEAR_FILTERS}}</button>
                             </div>
                         </div>
                     </div>
                 </div>
-                <div class="col-md-12 col-sm-12" ng-show="vm.isFreeFormDataset">
+                <div class="col-md-12 col-sm-12" *ngIf="isFreeFormDataset">
                     <div>
                         <div class="row margin-btn-rows">
                             <div class="col-md-12 col-sm-12">
                                 <div class="col-md-4 col-sm-4 col-xs-4">
-                                    <div ng-hide="vm.plusButtonClicked">
-                                        <b>{{vm.lang.NEW_QUERY}}</b>
-                                        <button style="margin-left: 5px;" class="btn btn-default" ng-click="vm.addFreeformQuery()">
+                                    <div [hidden]="plusButtonClicked">
+                                        <b>{{lang.NEW_QUERY}}</b>
+                                        <button style="margin-left: 5px;" class="btn btn-default" (click)="addFreeformQuery()">
                                             <span class="glyphicon glyphicon-plus"></span>
                                         </button>
                                     </div></div>
                                 <div class="col-md-4 col-sm-4 col-xs-4"></div>
                                 <div class="col-md-4 col-sm-4 col-xs-4">
-                                    <button type="button" class="btn" ng-disabled="!vm.plusButtonClicked"
-                                     ng-click="vm.refreshData(vm);">{{ vm.vari[0].REFRESH_DATA }}</button>
-                                    <button type="button" class="btn" ng-disabled="!vm.plusButtonClicked"
-                                     ng-click="vm.testQuery();">{{ vm.vari[0].TEST_QUERY }}</button>
+                                    <button type="button" class="btn" [disabled]="!plusButtonClicked"
+                                     (click)="refreshData(vm)">{{ vari[0].REFRESH_DATA }}</button>
+                                    <button type="button" class="btn" [disabled]="!plusButtonClicked"
+                                     (click)="testQuery()">{{ vari[0].TEST_QUERY }}</button>
                                 </div>
                             </div>
                         </div>
-                        <div class="col-md-12 col-sm-12" ng-show="vm.plusButtonClicked">
+                        <div class="col-md-12 col-sm-12" *ngIf="plusButtonClicked">
                             <div class="row margin-btn-rows">
                                 <div class="col-md-12 col-sm-12">
                                     <div class="col-md-7 col-sm-7 col-xs-7">
                                         <div class="col-md-2 col-sm-2 col-xs-2">
-                                            <label> {{ vm.vari[0].DESCRIPTION}} </label>
+                                            <label> {{ vari[0].DESCRIPTION}} </label>
                                         </div>
                                         <div class="col-md-10 col-sm-10 col-xs-10">
-                                            <span><input size="50px" type="text" ng-disabled="vm.screenIsViewOnly" ng-model="vm.addDataSet.description"> </span>
+                                            <span><input size="50px" type="text" [disabled]="screenIsViewOnly" [(ngModel)]="addDataSet.description"> </span>
                                         </div>
                                     </div>
                                     <div class="col-md-5 col-sm-5 col-xs-5">
                                         <div class="col-md-8 col-sm-8 col-xs-8">
-                                            <label for="cronBusinessUnit" class="label-block"> {{ vm.vari[0].BUSINESS_UNIT_FOR_CRON_EXECUTE}} </label>
+                                            <label for="cronBusinessUnit" class="label-block"> {{ vari[0].BUSINESS_UNIT_FOR_CRON_EXECUTE}} </label>
                                         </div>
                                         <div class="col-md-4 col-sm-4 col-xs-4">
                                             <select class="form-control" class="form-control inline-form-control frequency-selection-select-box"
-                                            ng-model="vm.addDataSet.cronBusinessUnit"
-                                            ng-options="option.value as option.value for option in vm.avaliableBusinessUnitList">
+                                            [(ngModel)]="addDataSet.cronBusinessUnit"
+                                           >
+
+                                            <option *ngFor="let option of avaliableBusinessUnitList" value="{{option.value}}">{{option.value}}</option>
+
                                             </select>
                                         </div>
                                     </div>
                                 </div>
                             </div>
-                            <div class="row margin-btn-rows"  ng-show="vm.isDrillDown == 'T'">
+                            <div class="row margin-btn-rows"  *ngIf="isDrillDown == 'T'">
                                 <div class="col-md-12 col-sm-12">
                                     <fieldset class="scheduler-border">
-                                        <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].DRILLDOWN}}">{{vm.vari[0].DRILLDOWN}}</legend>
+                                        <legend class="scheduler-border" attr.title="{{vari[0].DRILLDOWN}}">{{vari[0].DRILLDOWN}}</legend>
                                         <div class="row margin-btn-rows">
                                             <div class="col-md-12 col-sm-12">
                                                 <div class="col-md-4 col-sm-4 col-xs-4">
-                                                    <label class="label-block"> {{ vm.vari[0].SELECT}} </label>
-                                                    <span><input size="20px" type="text" ng-model="vm.addDataSet.selectClause"> </span>
+                                                    <label class="label-block"> {{ vari[0].SELECT}} </label>
+                                                    <span><input size="20px" type="text" [(ngModel)]="addDataSet.selectClause"> </span>
                                                 </div>
                                                 <div class="col-md-4 col-sm-4 col-xs-4">
                                                     <div class="col-md-2 col-sm-2 col-xs-2">
-                                                        <label for="fromClause" class="label-block"> {{ vm.vari[0].FROM}} </label>
+                                                        <label for="fromClause" class="label-block"> {{ vari[0].FROM}} </label>
                                                     </div>
                                                     <div class="col-md-10 col-sm-10 col-xs-10">
                                                         <select class="form-control" class="form-control inline-form-control frequency-selection-select-box"
-                                                        ng-model="vm.addDataSet.fromClause"
-                                                        ng-options="option.value as option.value for option in vm.dataSourceForFreeForm"></select>
+                                                        [(ngModel)]="addDataSet.fromClause"
+                                                        >
+                                                        <option *ngFor="let option of dataSourceForFreeForm" value="{{option.value}}">{{option.value}}</option>
+
+                                                    </select>
                                                     </div>
                                                 </div>
                                                 <div class="col-md-4 col-sm-4 col-xs-4"></div>
                                             </div>
                                         </div>
                                         <div class="col-md-12 col-sm-12 col-xs-12">
-                                            <label class="label-block"> {{ vm.vari[0].WHERE}} </label>
+                                            <label class="label-block"> {{ vari[0].WHERE}} </label>
                                             <textarea id="whereClause" class="form-control" rows="6"
-                                            ng-model="vm.addDataSet.whereClause"></textarea>
+                                            [(ngModel)]="addDataSet.whereClause"></textarea>
                                         </div>
                                     </fieldset>
                                 </div>
                             </div>
                         </div>
-                        <div ng-show="vm.isDrillDown == 'F'">
+                        <div *ngIf="isDrillDown == 'F'">
                             <div class="col-md-12 col-sm-12">
                                 <fieldset class="scheduler-border">
-                                    <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].FREEFORM}}">{{vm.vari[0].FREEFORM}}</legend>
+                                    <legend class="scheduler-border" attr.title="{{vari[0].FREEFORM}}">{{vari[0].FREEFORM}}</legend>
                                     <div>
                                         <div class="col-md-12 col-sm-12 col-xs-12">
                                             <div class="row margin-btn-rows">
-                                                <label class="label-block"> {{ vm.vari[0].QUERY}} </label>
+                                                <label class="label-block"> {{ vari[0].QUERY}} </label>
                                                 <textarea id="queryClause" class="form-control" rows="6"
-                                                ng-model="vm.addDataSet.query"></textarea>
+                                                [(ngModel)]="addDataSet.query"></textarea>
                                             </div>
                                         </div>
                                     </div>
                                 </fieldset>
                             </div>
                         </div>
-                        <div class="col-md-12 col-sm-12" ng-show="vm.plusButtonClicked" style="color:red;">
-                            {{vm.vari[0].RETURN_MUST_BE_INTEGER_WARNING}}
+                        <div class="col-md-12 col-sm-12" *ngIf="plusButtonClicked" style="color:red;">
+                            {{vari[0].RETURN_MUST_BE_INTEGER_WARNING}}
                         </div>
                     </div>
                 </div>
-                <div class="row margin-btn-rows" ng-show="vm.addDataSet.dataSource || (vm.isFreeFormDataset && vm.plusButtonClicked)">
+                <div class="row margin-btn-rows" *ngIf="addDataSet.dataSource || (isFreeFormDataset && plusButtonClicked)">
                     <div class="col-md-12 col-sm-12">
                         <div class="col-md-8 col-sm-8 col-xs-8">
                             <fieldset class="scheduler-border">
-                                <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].LIMITS}}">{{vm.vari[0].LIMITS}}</legend>
+                                <legend class="scheduler-border" attr.title="{{vari[0].LIMITS}}">{{vari[0].LIMITS}}</legend>
                                     <div class="row margin-btn-rows">
                                         <div class="col-md-2 col-sm-2 col-xs-2"></div>
                                         <div class="col-md-2 col-sm-2 col-xs-2">
-                                            <label> {{vm.vari[0].HIGH_ALARM }}</label>
+                                            <label> {{vari[0].HIGH_ALARM }}</label>
                                         </div>
                                         <div class="col-md-2 col-sm-2 col-xs-2">
-                                            <label> {{vm.vari[0].HIGH_ALERT }} </label>
+                                            <label> {{vari[0].HIGH_ALERT }} </label>
                                         </div>
                                         <div class="col-md-2 col-sm-2 col-xs-2">
-                                            <label> {{vm.vari[0].LOW_ALERT }}</label>
+                                            <label> {{vari[0].LOW_ALERT }}</label>
                                         </div>
                                         <div class="col-md-2 col-sm-2 col-xs-2">
-                                            <label> {{vm.vari[0].LOW_ALERM }} </label>
+                                            <label> {{vari[0].LOW_ALERM }} </label>
                                         </div>
                                     </div>
                                     <div class="row margin-btn-rows">
                                         <div class="col-md-2 col-sm-2 col-xs-2">
-                                            <label> {{vm.vari[0].VALUES }}</label>
+                                            <label> {{vari[0].VALUES }}</label>
                                         </div>
                                         <div class="col-md-2 col-sm-2 col-xs-2">
-                                            <span><input size="8px" type="text" validate-number ng-disabled="vm.screenIsViewOnly" ng-change="" ng-model="vm.addDataSet.alarmHigh"> </span>
+                                            <span><input size="8px" type="text" validate-number [disabled]="screenIsViewOnly" n [(ngModel)]="addDataSet.alarmHigh"> </span>
                                         </div>
                                         <div class="col-md-2 col-sm-2 col-xs-2">
-                                            <span><input size="8px" type="text" validate-number ng-disabled="vm.screenIsViewOnly" ng-change="" ng-model="vm.addDataSet.alertHigh"> </span>
+                                            <span><input size="8px" type="text" validate-number [disabled]="screenIsViewOnly" n [(ngModel)]="addDataSet.alertHigh"> </span>
                                         </div>
                                         <div class="col-md-2 col-sm-2 col-xs-2">
-                                            <span><input size="8px" type="text" validate-number ng-disabled="vm.screenIsViewOnly" ng-change="" ng-model="vm.addDataSet.alertLow"> </span>
+                                            <span><input size="8px" type="text" validate-number [disabled]="screenIsViewOnly" n [(ngModel)]="addDataSet.alertLow"> </span>
                                         </div>
                                         <div class="col-md-2 col-sm-2 col-xs-2">
-                                            <span><input size="8px" type="text" validate-number ng-disabled="vm.screenIsViewOnly" ng-change="" ng-model="vm.addDataSet.alarmLow"> </span>
+                                            <span><input size="8px" type="text" validate-number [disabled]="screenIsViewOnly" n [(ngModel)]="addDataSet.alarmLow"> </span>
                                         </div>
                                     </div>
                                     <div class="row margin-btn-rows">
                                         <div class="col-md-2 col-sm-2 col-xs-2">
-                                            <label> {{vm.vari[0].TRENDS }}</label>
+                                            <label> {{vari[0].TRENDS }}</label>
                                         </div>
                                         <div class="col-md-2 col-sm-2 col-xs-2">
-                                            <span><input size="8px" type="text" validate-number ng-disabled="vm.screenIsViewOnly" ng-change="" ng-model="vm.addDataSet.trendHigh"> </span>
+                                            <span><input size="8px" type="text" validate-number [disabled]="screenIsViewOnly" n [(ngModel)]="addDataSet.trendHigh"> </span>
                                         </div>
                                         <div class="col-md-2 col-sm-2 col-xs-2"></div>
                                         <div class="col-md-2 col-sm-2 col-xs-2">
-                                            <span><input size="8px" type="text" validate-number ng-disabled="vm.screenIsViewOnly" ng-change="" ng-model="vm.addDataSet.trendLow"> </span>
+                                            <span><input size="8px" type="text" validate-number [disabled]="screenIsViewOnly" n [(ngModel)]="addDataSet.trendLow"> </span>
                                         </div>
                                         <div class="col-md-2 col-sm-2 col-xs-2"></div>
                                     </div>
@@ -287,24 +300,24 @@
 
                         <div class="col-md-4 col-sm-4 col-xs-4">
                             <fieldset class="scheduler-border">
-                                <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].DATA_POINTS}}">{{vm.vari[0].DATA_POINTS}}</legend>
+                                <legend class="scheduler-border" attr.title="{{vari[0].DATA_POINTS}}">{{vari[0].DATA_POINTS}}</legend>
                                 <div class="row margin-btn-rows">
                                     <div class="col-md-12 col-sm-12">
                                         <div class="col-md-6 col-sm-6">
-                                            <label> {{vm.vari[0].POINTS_TO_PLOT }} </label>
+                                            <label> {{vari[0].POINTS_TO_PLOT }} </label>
                                         </div>
                                         <div class="col-md-6 col-sm-6">
-                                            <span><input size="8px" type="text" ng-disabled="vm.screenIsViewOnly" ng-change="" ng-model="vm.addDataSet.pointsToPlot"> </span>
+                                            <span><input size="8px" type="text" [disabled]="screenIsViewOnly" n [(ngModel)]="addDataSet.pointsToPlot"> </span>
                                         </div>
                                     </div>
                                 </div>
                                 <div class="row margin-btn-rows">
                                     <div class="col-md-12 col-sm-12">
                                         <div class="col-md-6 col-sm-6">
-                                            <label> {{vm.vari[0].POINTS_TO_STORE }} </label>
+                                            <label> {{vari[0].POINTS_TO_STORE }} </label>
                                         </div>
                                         <div class="col-md-6 col-sm-6">
-                                            <span><input size="8px" type="text" ng-disabled="vm.screenIsViewOnly" ng-change="" ng-model="vm.addDataSet.pointsToSave"> </span>
+                                            <span><input size="8px" type="text" [disabled]="screenIsViewOnly" n [(ngModel)]="addDataSet.pointsToSave"> </span>
                                         </div>
                                     </div>
                                 </div>
@@ -313,39 +326,51 @@
                     </div>
                 </div>
                 <br/>
-                <div class="panel panel-default column-builder" ng-hide="vm.isFreeFormDataset">
-                    <div class="panel-heading" style="background-color:white;color:black;"> {{ vm.vari[0].COLUMN_BUILDER }} </div>
+                <div class="panel panel-default column-builder" [hidden]="isFreeFormDataset">
+                    <div class="panel-heading" style="background-color:white;color:black;"> {{ vari[0].COLUMN_BUILDER }} </div>
                     <div class="panel-body" style="background-color:white;color:black;">
-                        <div class="row" ng-hide="vm.addDataSet.dataSource">
-                                {{ vm.vari[0].SELECT_DATASOURCE_TO_CONFIGURE_SECTION }}
+                        <div class="row" [hidden]="addDataSet.dataSource">
+                                {{ vari[0].SELECT_DATASOURCE_TO_CONFIGURE_SECTION }}
                         </div>
-                        <div class="row" ng-show="vm.addDataSet.dataSource">
+                        <div class="row" *ngIf="addDataSet.dataSource">
                             <div class="col-md-5">
-                                <label for="columnsToSelect" class="label-block"> {{ vm.vari[0].COLUMNS_AVAILABLE}} </label>
-                                <select class="select-multiple-control" multiple ng-model="vm.addDataSet.columnsToSelect" ng-options="option.id as vm.getVariMessage(option.displayKey) for option in vm.addDataSet.remainingColumns"></select>
+                                <label for="columnsToSelect" class="label-block"> {{ vari[0].COLUMNS_AVAILABLE}} </label>
+                                <select class="select-multiple-control" multiple [(ngModel)]="addDataSet.columnsToSelect">
+                                    <option *ngFor="let option of addDataSet.remainingColumns" value="{{option.id}}">{{getVariMessage(option.displayKey)}}</option>
+
+                                </select>
                             </div>
                             <div class="col-md-2">
                                 <div class="list-buttons">
-                                    <button class="btn btn-md" type="button" ng-click="vm.addToSelectedColumns();">
+                                    <button class="btn btn-md" type="button" (click)="addToSelectedColumns()">
                                         <i class="fa fa-arrow-right"></i>
                                     </button>
-                                    <button class="btn btn-md" type="button" ng-click="vm.removeSelectedColumns();">
+                                    <button class="btn btn-md" type="button" (click)="removeSelectedColumns()">
                                         <i class="fa fa-arrow-left"></i>
                                     </button>
                                 </div>
                             </div>
                             <div class="col-md-5">
-                                <label for="columnsSelected" class="label-block"> {{ vm.vari[0].DRILLDOWN_COLUMNS}} </label>
-                                <select class="select-multiple-control" multiple ng-model="vm.addDataSet.columnsSelected" ng-options="option.id as vm.getVariMessage(option.displayKey) disable when option.isDisabled for option in vm.addDataSet.selectedColumns"></select>
+                                <label for="columnsSelected" class="label-block"> {{ vari[0].DRILLDOWN_COLUMNS}} </label>
+                                <select class="select-multiple-control" multiple [(ngModel)]="addDataSet.columnsSelected">
+                                    <option *ngFor="let option of addDataSet.selectedColumns" [disabled]="option.isDisabled" value="{{option.id}}">{{getVariMessage(option.displayKey)}}</option>
+
+                                </select>
                                 <br>
                                 <div class="row">
                                     <div class="col-md-6">
-                                        <label for="aggregateFunction" class="label-block"> {{ vm.vari[0].AGGREGATE_FUNCTION}} </label>
-                                        <select class="form-control required-field" ng-disabled="vm.aggregateFunctionDisabled" ng-change="vm.onChangeOfAggregateFunction()" ng-model="vm.addDataSet.aggregateFunction" ng-options="option.value as option.displayLabel for option in vm.aggregateFunctions"></select>
+                                        <label for="aggregateFunction" class="label-block"> {{ vari[0].AGGREGATE_FUNCTION}} </label>
+                                        <select class="form-control required-field" [disabled]="aggregateFunctionDisabled" (ngModelChange)="onChangeOfAggregateFunction()" [(ngModel)]="addDataSet.aggregateFunction">
+                                            <option *ngFor="let option of aggregateFunctions" value="{{option.value}}">{{option.displayLabel}}</option>
+
+                                        </select>
                                     </div>
                                     <div class="col-md-6">
-                                        <label for="aggregate" class="label-block"> {{ vm.vari[0].AGGREGATE_COLUMN}} </label>
-                                        <select class="form-control" ng-class="{'required-field': vm.addDataSet.aggregateFunction && vm.addDataSet.aggregateFunction != 'count'}" ng-disabled="!vm.aggregateColumnEnabled" ng-model="vm.addDataSet.aggregateColumn" ng-options="option.id as option.name for option in vm.addDataSet.aggregateColumns"></select>
+                                        <label for="aggregate" class="label-block"> {{ vari[0].AGGREGATE_COLUMN}} </label>
+                                        <select class="form-control" [ngClass]="{'required-field': addDataSet.aggregateFunction && addDataSet.aggregateFunction != 'count'}" [disabled]="!aggregateColumnEnabled" [(ngModel)]="addDataSet.aggregateColumn">
+                                            <option *ngFor="let option of addDataSet.aggregateColumns" value="{{option.id}}">{{option.name}}</option>
+
+                                        </select>
                                     </div>
                                 </div>
                             </div>
@@ -356,19 +381,19 @@
             <div class="row margin-btn-rows">
                 <div class="col-md-12 col-sm-12">
                     <div class="col-md-4 col-sm-4 col-xs-4">
-                        <label> {{vm.vari[0].REVISED_BY }} </label>
-                        <span><input type="text" ng-disabled="true" ng-change="" ng-model="vm.addDataSet.whoModified"> </span>
+                        <label> {{vari[0].REVISED_BY }} </label>
+                        <span><input type="text" [disabled]="true" n [(ngModel)]="addDataSet.whoModified"> </span>
                     </div>
                     <div class="col-md-5 col-sm-5 col-xs-5">
-                        <label> {{vm.vari[0].DATE_REVISED }} </label>
-                        <span><input size="25px" type="text" ng-disabled="true" ng-change="" ng-model="vm.addDataSet.dateModified"> </span>
+                        <label> {{vari[0].DATE_REVISED }} </label>
+                        <span><input size="25px" type="text" [disabled]="true" n [(ngModel)]="addDataSet.dateModified"> </span>
                     </div>
                     <div class="col-md-3 col-sm-3 col-xs-3"></div>
                 </div>
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn" data-dismiss="modal">{{ vm.vari[0].CANCEL }}</button>
-                <button type="button" class="btn btn-primary" ng-click="vm.saveUpdateDataSet();" ng-class="{ 'disable-cursor': vm.isAddDataSetModalSubmitBtnDisabled() }"  ng-disabled="vm.isAddDataSetModalSubmitBtnDisabled();">{{ vm.vari[0].SAVE }}</button>
+                <button type="button" class="btn" data-dismiss="modal">{{ vari[0].CANCEL }}</button>
+                <button type="button" class="btn btn-primary" (click)="saveUpdateDataSet()" [ngClass]="{ 'disable-cursor': isAddDataSetModalSubmitBtnDisabled() }"  [disabled]="isAddDataSetModalSubmitBtnDisabled()">{{ vari[0].SAVE }}</button>
             </div>
         </div>
     </div>
@@ -378,18 +403,19 @@
         <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">
             <div class="modal-content">
                 <div class="modal-header">
-                    <h5 class="modal-title">{{ vm.vari[0].DELETE_DATASET_TITLE }}</h5>
+                    <h5 class="modal-title">{{ vari[0].DELETE_DATASET_TITLE }}</h5>
                 </div>
                 <div class="modal-body">
                     <div class="padding-sevenpx">
-                            {{ vm.vari[0].DELETE_DATASET_DESCRIPTION }}
+                            {{ vari[0].DELETE_DATASET_DESCRIPTION }}
                     </div>
                 </div>
                 <div class="modal-footer">
-                    <button type="button" class="btn" data-dismiss="modal">{{vm.vari[0].CANCEL}}</button>
-                    <button type="button" class="btn btn-primary" data-dismiss="modal" ng-click="vm.deactivateDataSet();">{{ vm.vari[0].DELETE}}</button>
+                    <button type="button" class="btn" data-dismiss="modal">{{vari[0].CANCEL}}</button>
+                    <button type="button" class="btn btn-primary" data-dismiss="modal" (click)="deactivateDataSet()">{{ vari[0].DELETE}}</button>
                 </div>
             </div>
         </div>
     </div>
-<tipnotificationtemplatefindform lang="vm.vari[0]" pagescope="vm"></tipnotificationtemplatefindform>
+
+<tip-notification-template-find-form [lang]="vari[0]" [moduleType]="'DASHBO'" (onOkClicked)="notificationTemplateGridClickOK($event)"></tip-notification-template-find-form>

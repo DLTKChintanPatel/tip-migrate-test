@@ -2574,6 +2574,15 @@ import { BidCalculatorRequestDTO } from './dto/bidCalculatorRequestDTO.model';
 import { BidCalculatorResponseDTO } from './dto/bidCalculatorResponseDTO.model';
 import { GItemMasterPartInfoRequestDTO } from './dto/gItemMasterPartInfoRequestDTO.model';
 import { GItemMasterPartInfoResponseDTO } from './dto/gItemMasterPartInfoResponseDTO.model';
+import { AllowedBusinessUnitList } from './dto/allowedBusinessUnitList.model';
+import { ColumnListResponseDTO } from './dto/columnListResponseDTO.model';
+import { DashboardQueryDTO } from './dto/dashboardQueryDTO.model';
+import { DefaultDashboardNotificationTemplateDTO } from './dto/defaultDashboardNotificationTemplateDTO.model';
+import { TestQueryRequestDTO } from './dto/testQueryRequestDTO.model';
+import { TestQueryResponseDTO } from './dto/testQueryResponseDTO.model';
+import { GDashboardConfigWebQuery } from './util/gDashboardConfigWebQuery.model';
+import { DashboardResponseDTO } from './dto/dashboardResponseDTO.model';
+import { QFieldDTO } from './dto/qFieldDTO.model';
 
 
 const HTTP = new WeakMap();
@@ -11161,6 +11170,60 @@ getSecGrpToRskTypeRelList(params: SecGrpRelListRequestDTO) {
     importBuSettings(file: any, overwriteSettings: boolean, businessUnit: string) {
         return this.uploadFileMultipart<BaseDTO>('importexportbuSettings/importbusettings', file, { overwriteSettings, businessUnit });
     }
+
+    getAllowedbusinessUnitList(params: BaseRequestDTO) {
+        return this.doPut<AllowedBusinessUnitList>('bu/getBusinessUnitHistory', params);
+    }
+
+    testQuery(params: TestQueryRequestDTO) {
+        return this.doPut<TestQueryResponseDTO>('dashboard/testQuery', params);
+    }
+
+    testDefinedQuery(params: GDashboardConfigWebQuery) {
+        return this.doPut<TestQueryResponseDTO>('dashboard/testDefinedQuery', params);
+    }
+
+    getColumnListForFreeForm(params: DashboardQueryDTO) {
+        return this.doPut<ColumnListResponseDTO>('dashboard/getColumnList', params);
+    }
+
+    getDefaultDashboardEmailTemplate(params: BaseRequestDTO) {
+        return this.doPut<DefaultDashboardNotificationTemplateDTO>('dashboard/getDefaultDashboardEmailTemplate', params);
+    }
+
+    getQueries() {
+        return this.doPut<DashboardResponseDTO[]>("dashboard/getQueries", {});
+    }
+
+    getQueryDetails(params: DashboardQueryDTO) {
+        return this.doPut<DashboardResponseDTO>("dashboard/getQuery", params);
+    }
+
+    getDataManagerDataSources() {
+        return this.doPut<DashboardResponseDTO>("dashboard/queryTypes", {});
+    }
+
+    getOperatorsForQueryType(params: QuerySetupRequestDTO) {
+        return this.doPut<QuerySetupResponseDTO>("query/getQuerySetup", params);
+    }
+
+    getCharts(params: DashboardQueryDTO) {
+        return this.doPut<DashboardResponseDTO[]>('dashboard/getCharts', params);
+    }
+
+    getFieldsForQueryType(params: DashboardQueryDTO) {
+        return this.doPut<QFieldDTO[]>("dashboard/getFieldsForQueryType", params);
+    }
+
+
+    deactivateChart(params: DashboardQueryDTO) {
+        return this.doPut<boolean>("dashboard/disableChart", params);
+    }
+
+    getChart(params: DashboardQueryDTO) {
+        return this.doPut<DashboardResponseDTO>("dashboard/getChart", params);
+    }
+
 
 }
 

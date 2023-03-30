@@ -34,7 +34,7 @@ import './sourceInspection/sourceInspection';
 import './supplierMaster/supplierMaster';
 // import './shopFloorExecution/shopFloorExecution';
 import './supplierManagement/supplierManagement';
-import './dashboard/dataManager/dataManager';
+// import './dashboard/dataManager/dataManager';
 import './dashboard/chartWizard/chartWizard';
 // import './fai/fai';
 import './snTestInspectionTracebleConfigMaintenance/snTestInspTcMaintenance';
@@ -185,7 +185,7 @@ export default angular.module('app.components', [
     'app.suppliermaster',
     'app.suppliermanagement',
     'ui.bootstrap',
-    'dataManager',
+    // 'dataManager',
     'chartWizard',
     // 'app.shopfloorexecution',
     'app.sfedashboard',
