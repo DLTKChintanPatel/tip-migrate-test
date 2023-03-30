@@ -633,20 +633,6 @@
 <tip-location-find-form [lang]="vari[0]" [moduleType]="'RI'" (onOkClicked)="locationFindFormGridClickOK($event)"></tip-location-find-form>
 <ri-label-modal></ri-label-modal>
 
-<!-- <tipzoommemoform lang='vari[0]' pagescope='vm'></tipzoommemoform>
-<tiplocationfindform lang="vari[0]" pagescope="vm"></tiplocationfindform>
-<tipoperationfindform lang="vari[0]" pagescope="vm" ></tipoperationfindform>
-<tipdatasegmentfindform lang='vari[0]' pagescope='vm'></tipdatasegmentfindform>
-
-<tipinfodrilldownform lang='vari[0]' pagescope='vm' ng-if="findFormLoaded.tipinfodrilldownform"></tipinfodrilldownform>
-<rinchistorymodal pagescope='vm' ng-if="findFormLoaded.rinchistorymodal"></rinchistorymodal>
-<tipspcpastresultsdetails lang='vari[0]' pagescope='vm' ng-if="findFormLoaded.tipspcpastresultsdetails"></tipspcpastresultsdetails>
-<tiplinkednccreationprompt lang='vari[0]' pagescope='vm' ng-if="findFormLoaded.tiplinkednccreationprompt"></tiplinkednccreationprompt>
-<tipmemotextfindform lang='vari[0]' pagescope='vm' ng-if="findFormLoaded.tipmemotextfindform"></tipmemotextfindform>
-<riaudittrailmodal lang="vari[0]" parentscope="vm" ng-if="findFormLoaded.riaudittrailmodal"></riaudittrailmodal>
-<tipuidform lang="vari[0]" parentscope="vm" ng-if="findFormLoaded.tipuidform"></tipuidform>
-<rilabelmodal lang="vari[0]" parentscope="vm" ng-if="findFormLoaded.rilabelmodal"></rilabelmodal> -->
-
 <tip-memo-text-find-form [lang]="vari[0]" [moduleType]="moduleType" [isStandardText]="true" (onOkClicked)="memoTextFindFormGridClickOK($event)"></tip-memo-text-find-form>
 <tip-uid-form
     [lang]="vari[0]"
@@ -658,3 +644,9 @@
 
 <tip-data-segment-find-form [lang]="vari[0]"  *ngIf="dataSegmentFindForm.componentLoaded" (onOkClicked)="dataSegmentFindFormGridClickOK($event)">
 </tip-data-segment-find-form>
+
+<tip-spc-results-details *ngIf="spcResultDetailsComponent.componentLoaded"></tip-spc-results-details>
+<tip-info-drill-down *ngIf="infoDrillDown.componentLoaded" [lang]="vari[0]">
+</tip-info-drill-down>
+<tip-linked-nc-creation-prompt [lang]="vari[0]" *ngIf="linkedNcCreationPrompt.componentLoaded"></tip-linked-nc-creation-prompt>
+<tip-zoom-memo-form [lang]='vari[0]' *ngIf="zoomMemo.componentLoaded"></tip-zoom-memo-form>

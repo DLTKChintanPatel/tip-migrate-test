@@ -34,9 +34,8 @@ import { AttachmentCopyRequestDTO } from 'src/sm_client/app/common/dataservice/d
 import { MemoTextFindFormComponent } from '../../common/findFormAngular/memoTextFindForm/memoTextFindForm.component';
 import { TipZoomMemoFormComponent, ZoomElementDataType } from '../../common/tipZoomMemoForm/tipZoomMemoForm.component';
 import { LinkedNcCreationParams, TipLinkedNcCreationPromptComponent } from '../../tipProcessComponents/linkedNcCreationPrompt/linkedNcCreationPrompt.component';
-import { openStandaloneSpcPastResultsDetails } from '../../statisticalProcessControl/spcProcess/spcPastResultsAngular/spcPastResultsDetails/spcPastResultsDetailsStandalone.component';
+import { SpcPastResultsDetailsStandaloneComponent, StandaloneSpcPastResultDetailParams } from '../../statisticalProcessControl/spcProcess/spcPastResultsAngular/spcPastResultsDetails/spcPastResultsDetailsStandalone.component';
 import { RiNcHistory } from '../receivingInspectionModals/RiNcHistory/RiNcHistory.component';
-import { TipUiSortableOptions } from '../../tipBasicComponents/tip-ui-sortable/tip-ui-sortable.component';
 
 // For handling the common functionality
 @Component({
@@ -89,7 +88,6 @@ export class RIResultController extends ReceivingInspectionCommonController impl
     criticalView: TipQaUiElement[] = [];
     inspectorsRemarksSettings: TipAttachmentSettings;
     faiScopeSettings: TipAttachmentSettings;
-    infoDrillDown = new LazyLoadedChildHelper<TipInfoDrilldownComponent>();
     riFirstArticle: RiFirstArticle = {};
     riFaTrans: RiFirstArticleTransact[];
     spcSetup: SpcSetupDTO;
@@ -101,16 +99,17 @@ export class RIResultController extends ReceivingInspectionCommonController impl
     failedCriteriaListGrid: GridComponent;
     failedCriteriaQtyInsp: number;
     failedCriteriaQtyMrb: number;
-    //memoTextFindForm: MemoTextFindFormComponent;
     memoTextModuleType: string;
-    zoomMemo: TipZoomMemoFormComponent;
     inspectorRemarkElement: ZoomElementDataType;
     zoomElement: ZoomElementDataType;
-    linkedNcCreationPrompt: TipLinkedNcCreationPromptComponent;
-    riNcHistory: RiNcHistory;
-
+    
+    zoomMemo = new LazyLoadedChildHelper<TipZoomMemoFormComponent>();
+    riNcHistory = new LazyLoadedChildHelper<RiNcHistory>();
+    infoDrillDown = new LazyLoadedChildHelper<TipInfoDrilldownComponent>();
+    linkedNcCreationPrompt = new LazyLoadedChildHelper<TipLinkedNcCreationPromptComponent>();
     riNcHistoryModal = new LazyLoadedChildHelper<RiNcHistory>();
     memoTextFindForm = new LazyLoadedChildHelper<MemoTextFindFormComponent>();
+    spcResultDetailsComponent = new LazyLoadedChildHelper<SpcPastResultsDetailsStandaloneComponent>();
 
     constructor(public receivingInspectionService: ReceivingInspectionService, 
         public domain: ReceivingInspectionDomain, public riParametersDomain: RiParametersDomain,
@@ -1308,15 +1307,16 @@ export class RIResultController extends ReceivingInspectionCommonController impl
     }
 
     actuallyViewSpcPastResults() {
-        let params = {
+        let params: StandaloneSpcPastResultDetailParams = {
             "partNumber":   this.domain.riIdentRec.riRecord.partNumber,
             "machine":      'FROMRI',
             "businessUnit": this.domain.riIdentRec.riRecord.businessUnit
         };
         this.findFormLoaded.tipspcpastresultsdetails = true;
-        setTimeout(() => {
-            openStandaloneSpcPastResultsDetails(params);
-        }, 0);
+
+        this.spcResultDetailsComponent.loadComponent().then(element => {
+            element.openStandaloneSpcPastResultsDetails(params);
+        })
     }
 
     saveMultiRow(rowData) {
@@ -1733,10 +1733,10 @@ export class RIResultController extends ReceivingInspectionCommonController impl
             "screenNameforCustomData":     "receivingInspectionIdentification"
         };
         this.findFormLoaded.tiplinkednccreationprompt = true;
-        // setTimeout(() => {
-        //     openLinkedNcCreationPrompt(this, params);
-        // }, 100);
-        this.linkedNcCreationPrompt.openLinkedNcCreationPrompt(params);
+
+        this.linkedNcCreationPrompt.loadComponent().then(element => {
+            element.openLinkedNcCreationPrompt(params);
+        });
 
         function getUniqueCriterias(criteriaList) {
             criteriaList.sort( ( a, b ) =>{
@@ -1937,9 +1937,9 @@ export class RIResultController extends ReceivingInspectionCommonController impl
         };
 
         this.zoomElement = this.inspectorRemarkElement;
-        // angular.element( "#zoomMemo" ).modal( "show" );
-        // openZoomMemoForm( this );
-        this.zoomMemo.openZoomMemoForm( this.zoomElement );
+        this.zoomMemo.loadComponent().then(element => {
+            element.openZoomMemoForm( this.zoomElement );
+        });
 
     }
 

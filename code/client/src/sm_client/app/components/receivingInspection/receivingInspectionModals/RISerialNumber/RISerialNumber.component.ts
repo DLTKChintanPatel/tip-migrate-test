@@ -360,8 +360,8 @@ export class RISerialNumber extends ReceivingInspectionCommonController implemen
     }
 
     getSerialsForCurSelectedUniqueTrace(selectedUniqueTraceElement) {
-        let transList = lodash.get(this, 'domain.modifiedRiIdentRec.transactList', []);
-        let key = this.getUniqueKeyOfTraceableElement(selectedUniqueTraceElement);
+        let transList: any = lodash.get(this, 'domain.modifiedRiIdentRec.transactList', []);
+        let key: any = this.getUniqueKeyOfTraceableElement(selectedUniqueTraceElement);
         transList = transList.filter(item => key == this.getUniqueKeyOfTraceableElement(item) && item.beginningSn);
         return transList;
     }

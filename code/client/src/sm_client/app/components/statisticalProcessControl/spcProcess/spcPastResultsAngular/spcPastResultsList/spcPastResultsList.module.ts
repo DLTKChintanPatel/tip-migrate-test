@@ -6,7 +6,7 @@ import { UIRouterModule } from "@uirouter/angular";
 import { SpcPastResultsListComponent } from "./spcPastResultsList.component";
 import { spcPastResultsListState } from "./spcPastResultsList.state";
 import { GridModule } from "../../../../tipBasicComponents/grid/grid.module";
-import { FindFormModule } from "../../../../common/findFormAngular/findForm/findForm.module";
+import { FindFormModule } from "../../../../common/findFormAngular/genericFindForm/findForm.module";
 
 
 @NgModule({

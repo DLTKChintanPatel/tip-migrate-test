@@ -282,6 +282,7 @@ export class CritAssetUsageEntryComponent extends BaseComponentController implem
 
     validateToolNumber(toolNum) {
         let validation: any = {};
+        let duplicateFound = false;
         this.selectedCriteriaList.forEach(criteriaRow => {
             let dupExits = this.assetRecordedGridData.some(row => {
                 return (row.toolNum === toolNum) && (row.critCode === criteriaRow.critCode) && (row.critSn === criteriaRow.critSn) && (row.critType === criteriaRow.critType);
@@ -291,12 +292,15 @@ export class CritAssetUsageEntryComponent extends BaseComponentController implem
                 validation.message = "ERROR: The Asset Number, " + toolNum + ", has already been entered for this criteria " + criteriaRow.critCode + ".";
                 validation.askToContinue = false;
                 validation.toolNumDesc = "";
-                return of(validation);
+                duplicateFound = true;
             }
         });
-        return this.doToolValidation(toolNum).pipe(map(result => {
-            return result;
-        }));
+        if(!duplicateFound) {
+            return this.doToolValidation(toolNum).pipe(map(result => {
+                return result;
+            }));
+        }
+        return of(validation);
     }
 
     doToolValidation(toolNum) {

@@ -22,7 +22,7 @@ import { RoutingDataResponseDTO } from '../../../common/dataservice/dto/routingD
 import { WorkOrderFindFormComponent, WorkOrderFindFormEvent } from '../../common/findFormAngular/workOrderFindForm/workOrderFindForm.component';
 import { TipAttachmentBarComponent } from '../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
 import { SaveUpdateManufacturingPlanRequestDTO } from '../../../common/dataservice/dto/saveUpdateManufacturingPlanRequestDTO.model';
-import { FindFormComponent } from '../../common/findFormAngular/findForm/findForm.component';
+import { FindFormComponent } from '../../common/findFormAngular/genericFindForm/findForm.component';
 import { cancelAttachmentBars, saveAttachmentBars } from '../../attachmentBar/attachmentBar';
 import { triStateCheckBoxToggled } from '../../../utils/dxUtils/dxCheckboxUtils';
 import { RoutingStepRelationResponseDTO } from '../../../common/dataservice/dto/routingStepRelationResponseDTO.model';

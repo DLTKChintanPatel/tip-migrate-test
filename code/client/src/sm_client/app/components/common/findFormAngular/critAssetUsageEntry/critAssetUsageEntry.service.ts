@@ -221,9 +221,9 @@ export class CritAssetUsageEntryService {
                   let cellvalue = (data.toolNumbersRequired == 'T' || data.toolNumbersRequired == true) ? true : false;
                   return cellvalue;
               },
-              "setCellValue": function (rowData, value) {
+              "setCellValue": function (rowData, value, currentRowData) {
                   var newValue = (value == true ? 'T' : 'F');
-                  this.defaultSetCellValue(rowData, newValue);
+                  this.defaultSetCellValue(rowData, newValue, currentRowData);
               }
           },
           {
