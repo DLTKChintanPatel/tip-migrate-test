@@ -1421,7 +1421,7 @@ public class LookupService {
             response.setGtMasterList(gtMasterDAO.findAssetNumberList(request, "A", assetFamilyList));
         } else {
             List<String> buList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
-            response.setTransactionList(gtToolUseDAO.getGtToolUseForTranferIn(request.getToolNum(), request.getBusinessUnit(), request.getGtype(), request.getStockRoom(), buList, request.getRequestingEmployee()));
+            response.setTransactionList(gtToolUseDAO.getGtToolUseForTranferIn(request.getToolNum(), request.getBusinessUnit(), request.getGtype(), request.getStockRoom(), buList, request.getRequestingEmployee(), request.getLocationCode()));
         }
         return response;
     }

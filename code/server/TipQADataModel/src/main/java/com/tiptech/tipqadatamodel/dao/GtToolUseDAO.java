@@ -435,7 +435,7 @@ public class GtToolUseDAO extends BaseDAO{
         }
     }
     
-    public List<GtTransUseInfoObj> getGtToolUseForTranferIn(String toolNum,String businessUnit, String inToolType, String inStockRoom , List<String> businessUnitList, String requestingEmployee){
+    public List<GtTransUseInfoObj> getGtToolUseForTranferIn(String toolNum,String businessUnit, String inToolType, String inStockRoom , List<String> businessUnitList, String requestingEmployee, String locationCode){
         StringBuilder sql = new StringBuilder(3000);
         sql.append("SELECT GT_TRANS_USE.TOOL_NUM, ");
         sql.append("GT_TRANS_USE.GTYPE, ");
@@ -502,7 +502,8 @@ public class GtToolUseDAO extends BaseDAO{
                 "         WHERE     tool_num = gt_master.tool_num\n" +
                 "               AND pm_type = 'Interval'\n" +
                 "               AND BUSINESS_UNIT = :businessUnit)\n" +
-                "           AS PM_Interval_count\n" +
+                "           AS PM_Interval_count,\n" +
+                "        GT_MASTER.LOCATION_CODE \n" +
                 "  FROM GT_MASTER  GT_MASTER\n" +
                 "       LEFT JOIN GT_TRANS_USE GT_TRANS_USE\n" +
                 "           ON     (GT_MASTER.TOOL_NUM = GT_TRANS_USE.TOOL_NUM)\n" +
@@ -538,6 +539,9 @@ public class GtToolUseDAO extends BaseDAO{
         }
         if(!isNullorEmpty(requestingEmployee)){
             query.setParameter("requestingEmployee", requestingEmployee);
+        }
+        if(!isNullorEmpty(locationCode)){
+            query.setParameter("locationCode", locationCode);
         }
         query.setParameterList("buList", businessUnitList);
         query.setParameter("businessUnit", businessUnit);
