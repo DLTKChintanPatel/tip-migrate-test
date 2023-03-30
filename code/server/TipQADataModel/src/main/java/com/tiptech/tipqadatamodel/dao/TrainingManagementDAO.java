@@ -1774,7 +1774,8 @@ public class TrainingManagementDAO extends BaseDAO {
             personnelReportDTO.setLastName((String) queryRecord[index++]);
             personnelReportDTO.setDescription((String) queryRecord[index++]);
             personnelReportDTO.setLoginId((String) queryRecord[index++]);
-            personnelReportDTO.setPersonnelId((String) queryRecord[index]);
+            personnelReportDTO.setPersonnelId((String) queryRecord[index++]);
+            personnelReportDTO.setrStatus((String) queryRecord[index]);
             if (!isNullorEmpty(personnelReportDTO.getLastName())) {
                 fullName = fullName.concat(personnelReportDTO.getLastName());
             }
@@ -1790,6 +1791,15 @@ public class TrainingManagementDAO extends BaseDAO {
             if ((!isNullorEmpty(personnelReportDTO.getPersonnelId()))) {
                 fullName = fullName.concat(" Personnel ID: ").concat(personnelReportDTO.getPersonnelId());
             }
+            if ((!isNullorEmpty(personnelReportDTO.getrStatus()))) {
+                if ("A".equals(personnelReportDTO.getrStatus())) {
+                    fullName = fullName.concat(" Status: Active");
+                } else {
+                    if ("I".equals(personnelReportDTO.getrStatus())) {
+                        fullName = fullName.concat(" Status: Inactive");
+                    }
+                }
+            }
             personnelReportDTO.setFullName(fullName);
             response.add(personnelReportDTO);
         }
@@ -1802,7 +1812,8 @@ public class TrainingManagementDAO extends BaseDAO {
         sql.append(" G_SKILLS_TO_EMP.DATE_SKILL_EXPIRES, G_SKILLS_TO_EMP.DATE_EXTENDED, ");
         sql.append(" G_SKILLS_TO_EMP.REASON_MODIFIED, G_SKILLS_TO_EMP.TEST_SCORE, ");
         sql.append(" G_SKILLS_TO_EMP.DATE_TESTED, G_SKILLS_TO_EMP.TEST_RESULT, ");
-        sql.append(" AC_IDS.FIRSTNAME, AC_IDS.LASTNAME, G_INSP_SKILL_LEVEL.SKILL_DESC, AC_IDS.LOGINID, AC_IDS.PERSONNEL_ID ");
+        sql.append(" AC_IDS.FIRSTNAME, AC_IDS.LASTNAME, G_INSP_SKILL_LEVEL.SKILL_DESC, AC_IDS.LOGINID, AC_IDS.PERSONNEL_ID, ");
+        sql.append(" AC_IDS.R_STATUS ");
         sql.append(" FROM AC_IDS_BUM LEFT JOIN G_SKILLS_TO_EMP ");
         sql.append(" ON (AC_IDS_BUM.LOGINID=G_SKILLS_TO_EMP.LOGINID) ");
         sql.append(" AND (AC_IDS_BUM.BUSINESS_UNIT=G_SKILLS_TO_EMP.BUSINESS_UNIT) ");
@@ -1824,6 +1835,9 @@ public class TrainingManagementDAO extends BaseDAO {
         if(!isNullorEmpty(request.getLastName())) {
             sql.append(" AND (AC_IDS.LASTNAME = :lastName ) ");
         }
+        if(!isNullorEmpty(request.getrStatus())) {
+            sql.append(" AND (AC_IDS.R_STATUS = :rStatus ) ");
+        }
         if(!isNullorEmpty(request.getDepartmentNumber())) {
             sql.append(" AND (AC_IDS_BUM.DEPT_NUM = :deptNumber) ");
         }
@@ -1839,7 +1853,8 @@ public class TrainingManagementDAO extends BaseDAO {
         sql.append(" G_SKILLS_TO_EMP.REASON_MODIFIED, G_SKILLS_TO_EMP.TEST_SCORE, ");
         sql.append(" G_SKILLS_TO_EMP.DATE_TESTED, G_SKILLS_TO_EMP.TEST_RESULT, ");
         sql.append(" TM_PERSONNEL.FIRSTNAME, TM_PERSONNEL.LASTNAME, ");
-        sql.append(" G_INSP_SKILL_LEVEL.SKILL_DESC, TM_PERSONNEL.LOGINID,  TM_PERSONNEL.PERSONNEL_ID ");
+        sql.append(" G_INSP_SKILL_LEVEL.SKILL_DESC, TM_PERSONNEL.LOGINID,  TM_PERSONNEL.PERSONNEL_ID, ");
+        sql.append(" TM_PERSONNEL.R_STATUS ");
         sql.append(" FROM TM_PERSONNEL_BUM LEFT JOIN G_SKILLS_TO_EMP  ");
         sql.append(" ON (TM_PERSONNEL_BUM.PISN=G_SKILLS_TO_EMP.PISN) ");
         sql.append(" AND (TM_PERSONNEL_BUM.BUSINESS_UNIT=G_SKILLS_TO_EMP.BUSINESS_UNIT)  ");
@@ -1864,6 +1879,9 @@ public class TrainingManagementDAO extends BaseDAO {
         }
         if(!isNullorEmpty(request.getLastName())) {
             sql.append("  AND (TM_PERSONNEL.LASTNAME = :lastName ) ");
+        }
+        if(!isNullorEmpty(request.getrStatus())) {
+            sql.append(" AND (TM_PERSONNEL.R_STATUS = :rStatus ) ");
         }
         if(!isNullorEmpty(request.getDepartmentNumber())) {
             sql.append(" AND (TM_PERSONNEL_BUM.DEPT_NUM = :deptNumber) ");
