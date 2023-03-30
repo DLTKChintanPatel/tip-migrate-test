@@ -6,7 +6,7 @@ import { FormsModule } from "@angular/forms";
 import { UIRouterModule } from "@uirouter/angular";
 import { spcPastResultsDetailsState } from "./spcPastResultsDetails.state";
 import { GridModule } from "../../../../tipBasicComponents/grid/grid.module";
-import { FindFormModule } from "../../../../common/findFormAngular/findForm/findForm.module";
+import { FindFormModule } from "../../../../common/findFormAngular/genericFindForm/findForm.module";
 import { DxChartModule } from "devextreme-angular";
 import { SpcPastResultsDetailsComponent } from "./spcPastResultsDetails.component";
 

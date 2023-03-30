@@ -82,7 +82,52 @@ export class DmReleaseService {
                 "dataType":     'string',
                 "caption":      lang['DOCUMENT_REVISION'],
                 "allowEditing": false
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'supplier',
+                "dataType":  'string',
+                "caption":   lang["SUPPLIER"],
+                "allowEditing": false,
+                "cssClass":     'readonly'
+                // "cellTemplate": "supplierViewTemplate",
+                // "editCellTemplate": "supplierEditTemplate",
+            },
+            {
+                "alignment":    'center',
+                "dataField":    'supplierName',
+                "dataType":     'string',
+                "caption":      lang["SUPPLIER_NAME"],
+                "allowEditing": false,
+                "cssClass":     'readonly'
+            },
+            {
+                "alignment":    'center',
+                "dataField":    'siteCode',
+                "dataType":     'string',
+                "caption":      lang["SITE_CODE"],
+                "allowEditing": false,
+                "cssClass":     'readonly'
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'customer',
+                "dataType":  'string',
+                "caption":   lang["CUSTOMER"],
+                "allowEditing": false,
+                "cssClass":     'readonly'
+                // "cellTemplate": "customerViewTemplate",
+                // "editCellTemplate": "customerEditTemplate"
+            },
+            {
+                "alignment":    'center',
+                "dataField":    'customerName',
+                "dataType":     'string',
+                "caption":      lang["CUSTOMER_NAME"],
+                "allowEditing": false,
+                "cssClass":     'readonly'
             }
+
         ];
         return columns;
     }

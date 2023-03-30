@@ -51,9 +51,9 @@ export class AcSecurityGroupRskTypeRelService {
                     let cellvalue = (data.allowCreate == 'T' || data.allowCreate == true) ? true : false;
                     return cellvalue;
                 },
-                "setCellValue": function(rowData, value) {
+                "setCellValue": function(rowData, value, currentRowData) {
                     var newValue = (value == true ? 'T' : 'F');
-                    this.defaultSetCellValue(rowData, newValue);
+                    this.defaultSetCellValue(rowData, newValue, currentRowData);
                 }
             },
             {
@@ -66,9 +66,9 @@ export class AcSecurityGroupRskTypeRelService {
                     let cellvalue = (data.allowEdit == 'T' || data.allowEdit == true) ? true : false;
                     return cellvalue;
                 },
-                "setCellValue": function(rowData, value) {
+                "setCellValue": function(rowData, value, currentRowData) {
                     var newValue = (value == true ? 'T' : 'F');
-                    this.defaultSetCellValue(rowData, newValue);
+                    this.defaultSetCellValue(rowData, newValue, currentRowData);
                 }
             },
             {
@@ -81,9 +81,9 @@ export class AcSecurityGroupRskTypeRelService {
                     let cellvalue = (data.allowView == 'T' || data.allowView == true) ? true : false;
                     return cellvalue;
                 },
-                "setCellValue": function(rowData, value) {
+                "setCellValue": function(rowData, value, currentRowData) {
                     var newValue = (value == true ? 'T' : 'F');
-                    this.defaultSetCellValue(rowData, newValue);
+                    this.defaultSetCellValue(rowData, newValue, currentRowData);
                 }
             },
             {
@@ -96,9 +96,9 @@ export class AcSecurityGroupRskTypeRelService {
                     let cellvalue = (data.allowClose == 'T' || data.allowClose == true) ? true : false;
                     return cellvalue;
                 },
-                "setCellValue": function (rowData, value) {
+               "setCellValue": function (rowData, value, currentRowData) {
                     var newValue = (value == true ? 'T' : 'F');
-                    this.defaultSetCellValue(rowData, newValue);
+                    this.defaultSetCellValue(rowData, newValue, currentRowData);
                 }
             },
             {

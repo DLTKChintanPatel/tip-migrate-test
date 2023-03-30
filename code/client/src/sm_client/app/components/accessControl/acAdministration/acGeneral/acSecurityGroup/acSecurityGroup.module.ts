@@ -5,7 +5,7 @@ import { NgModule } from "@angular/core";
 import { FormsModule } from "@angular/forms";
 import { UIRouterModule } from "@uirouter/angular";
 import { GridModule } from "../../../../tipBasicComponents/grid/grid.module";
-import { FindFormModule } from "../../../../common/findFormAngular/findForm/findForm.module";
+import { FindFormModule } from "../../../../common/findFormAngular/genericFindForm/findForm.module";
 import { AcSecurityGroupComponent } from "./acSecurityGroup.component";
 import { acSecurityGroupState } from "./acSecurityGroup.state";
 import { AcSecurityGroupLoginIdModule } from "./acSecurityGroupLoginId/acSecurityGroupLoginId.module";

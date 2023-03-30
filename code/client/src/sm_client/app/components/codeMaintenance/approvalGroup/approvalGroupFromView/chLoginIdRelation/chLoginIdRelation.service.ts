@@ -71,9 +71,9 @@ export class ChLoginIdRelationService implements RelationTabServiceInterface {
                     let cellvalue = (data.useAsPrimary == 'T' || data.useAsPrimary == true) ? true : false;
                     return cellvalue;
                 },
-                "setCellValue": function (rowData, value) {
+                "setCellValue": function (rowData, value, currentRowData) {
                     var newValue = (value == true ? 'T' : 'F');
-                    this.defaultSetCellValue(rowData, newValue);
+                    this.defaultSetCellValue(rowData, newValue, currentRowData);
                 }
             },
             {
@@ -86,9 +86,9 @@ export class ChLoginIdRelationService implements RelationTabServiceInterface {
                     let cellvalue = (data.useAsEscalation == 'T' || data.useAsEscalation == true) ? true : false;
                     return cellvalue;
                 },
-                "setCellValue": function (rowData, value) {
+               "setCellValue": function (rowData, value, currentRowData) {
                     var newValue = (value == true ? 'T' : 'F');
-                    this.defaultSetCellValue(rowData, newValue);
+                    this.defaultSetCellValue(rowData, newValue, currentRowData);
                 }
             },
             {

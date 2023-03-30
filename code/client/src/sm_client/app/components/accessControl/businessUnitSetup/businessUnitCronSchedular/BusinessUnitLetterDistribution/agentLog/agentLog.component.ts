@@ -138,7 +138,7 @@ export class AgentLogComponent extends BusinessUnitLetterDistributionCommonContr
     getGridConfigs(): TipGridConfig<AgentLogDTO> {
         let gridConfig = GridComponent.getGridDefaultConfig(this.gridAgentLogContainer); //Load default config from Grid Component
         gridConfig.columns = this.agentLogService.getAgentLogGridColumns(this.vari[0]);
-        gridConfig.dataSource = this.customStore;
+        gridConfig.dataSource = this.customStore as any;
         gridConfig.remoteOperations = {
             "paging": true
         }; 

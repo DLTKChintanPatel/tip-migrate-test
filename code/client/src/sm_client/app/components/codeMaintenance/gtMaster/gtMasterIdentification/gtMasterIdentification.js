@@ -12,8 +12,9 @@ import DepartmentFindForm from '../../../common/contractFindForm/contractFindFor
 import zoomMemoForm from '../../../common/zoomMemoForm/zoomMemoForm';
 import infoDrilldownForm from '../../../common/infoDrilldownForm/infoDrilldownForm';
 
+
 let gtMasterIdentification = angular.module('gtMasterIdentification', [
-    'ui.router', 'dx', 'ngSanitize', 'app.common', 'grid', 'manufacturerfindform', 'partnumberfindform', locationCodeFindForm.name, skillLevelFindForm.name, DepartmentFindForm.name, zoomMemoForm.name,
+    'ui.router', 'dx', 'ngSanitize', 'app.common', 'grid', 'partnumberfindform', locationCodeFindForm.name, skillLevelFindForm.name, DepartmentFindForm.name, zoomMemoForm.name,
     poNumberFindForm.name, 'infodrilldownform'
 ])
     .config(($stateProvider, $urlRouterProvider)=>{

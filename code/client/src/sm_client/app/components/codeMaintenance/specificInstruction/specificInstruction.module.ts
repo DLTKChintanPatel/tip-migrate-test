@@ -17,7 +17,7 @@ import { RouteCodeFindFormModule } from "../../common/findFormAngular/routeCodeF
 import { SpecificInstructionDetailsModule } from "./specificInstructionDetails/specificInstructionDetails.module";
 import { SpecificInstructionQueryModule } from "./specificInstructionQuery/specificInstructionQuery.module";
 import { SpecificInstructionListModule } from "./specificInstructionList/specificInstructionList.module";
-import { FindFormModule } from "../../common/findFormAngular/findForm/findForm.module";
+import { FindFormModule } from "../../common/findFormAngular/genericFindForm/findForm.module";
 import { SpecificInstructionApprovalsModule } from "./specificInstructionApprovals/specificInstructionApprovals.module";
 
 @NgModule({

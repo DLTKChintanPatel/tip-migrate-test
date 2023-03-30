@@ -13,4 +13,5 @@ export interface DmCustomersDTO extends GCustomer {
     address4?: string;
     state?: string;
     institution?: string;
+    notification?: string;
 }

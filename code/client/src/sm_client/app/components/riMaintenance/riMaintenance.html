@@ -515,9 +515,7 @@
     </div>
 </ng-template>
 
-<source-create 
-    [lang]="vari[0]" *ngIf="sourceCreateForm.componentLoaded" (siCreateCallback)="siCreateCallback($event)">
-</source-create>
+
 
 
 <tip-warehouse-find-form 
@@ -555,6 +553,6 @@
 <!-- <tipsourcecreate lang="vari[0]" pagescope="vm" *ngIf="findFormLoaded.tipsourcecreate"></tipsourcecreate> -->
 <!-- Initiation Modal -->
     
-
+<source-create #sourceCreateModal [lang]="vari[0]" *ngIf="sourceCreateModal.componentLoaded" [parentScope]="thisContext"></source-create>
 
     

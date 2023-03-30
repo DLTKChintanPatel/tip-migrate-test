@@ -140,6 +140,7 @@ export class TipDxListHelper {
                     }
                 }
             },
+            "addRowButton",
             "exportButton",
             "columnChooserButton",
         ];

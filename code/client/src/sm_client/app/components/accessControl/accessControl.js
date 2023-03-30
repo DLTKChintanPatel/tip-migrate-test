@@ -15,9 +15,9 @@ import menuItemAccess from './menuItemAccess/menuItemAccess';
 import acSecurityGroup from './acAdministration/acGeneral/acSecurityGroup/acSecurityGroup';
 // import transactionLog from './acAdministration/acGeneral/transactionLog/transactionLog';
 import cloneData from './acAdministration/acGeneral/cloneData/cloneData';
-//import globalProductParameters from './acAdministration/acProductSetup/globalProductParameters/globalProductParameters.state';
+// import globalProductParameters from './acAdministration/acProductSetup/globalProductParameters/globalProductParameters';
 import loggedInUsers from './acAdministration/acGeneral/loggedInUsers/loggedInUsers';
-import importExportBuSettings from './acAdministration/acProductSetup/importExportBuSettings/importExportBuSettings';
+// import importExportBuSettings from './acAdministration/acProductSetup/importExportBuSettings/importExportBuSettings';
 import serverLogMaintenance from './acAdministration/acGeneral/serverLogMaintenance/serverLogMaintnenance';
 import 'angular-ui-sortable';
 
@@ -31,7 +31,7 @@ let accessControl = angular.module('app.accessControl', [
     //globalProductParameters.name,
     // transactionLog.name,
     cloneData.name,
-    importExportBuSettings.name,
+    // importExportBuSettings.name,
     serverLogMaintenance.name
 ])
     .config(($stateProvider, $urlRouterProvider) => {
