@@ -890,6 +890,7 @@ export class GtMasterCommonController extends BaseComponentController  {
         //just default record to date no need to force user to put in date
         //this.setElementState("recalcCalStatusDate", gtPwadmin.allowEditRecalcDueDate == 'T' ? 'F' : 'T', "O", this.domain.gtMaster.recalcCalDue);
         // this.dataModified(); TODO: check it. fouond no dataModiified method
+        this.domain.dispatchEvent('DATA_MODIFIED');
     }
 
     checkRecordLockStatus(toolNum: string) {

@@ -13,6 +13,7 @@ import { TipAdminUiDrawerModule } from "../../../tipBasicComponents/tip-admin-ui
 import { TipUiSortableModule } from "../../../tipBasicComponents/tip-ui-sortable/tip-ui-sortable.module"
 import { DataSegmentFindFormModule } from "../../../common/findFormAngular/dataSegmentFindForm/dataSegmentFindForm.module"
 import { TipQaUiModule } from "../../../tipBasicComponents/tip-qa-ui/tip-qa-ui.module"
+import { AssetCriticalityFindFormModule } from "../../../common/findFormAngular/assetCriticalityFindForm/assetCriticalityFindForm.module"
 
 @NgModule({
     imports: [
@@ -23,6 +24,7 @@ import { TipQaUiModule } from "../../../tipBasicComponents/tip-qa-ui/tip-qa-ui.m
         }),
         LocationFindFormModule,
         AssetLimitationFindFormModule,
+        AssetCriticalityFindFormModule,
         DepartmentFindFormModule,
         DataSegmentFindFormModule,
         TipZoomMemoFormModule,

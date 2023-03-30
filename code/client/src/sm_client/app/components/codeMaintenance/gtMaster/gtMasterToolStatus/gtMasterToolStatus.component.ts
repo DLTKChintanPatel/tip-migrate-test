@@ -20,6 +20,7 @@ import { CleanUpEvents, StateTransitionInfo } from '../../../baseComponent.contr
 import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
 import { LocationFindFormComponent, LocationFindFormEvent } from '../../../common/findFormAngular/locationFindForm/locationFindForm.component';
 import { AssetLimitationFindFormComponent } from '../../../common/findFormAngular/assetLimitationFindForm/assetLimitationFindForm.component';
+import { TipQaDropDownSelectOptions } from './../../../tipBasicComponents/tip-qa-ui/tip-qa-ui.types';
 import { DepartmentFindFormComponent, DepartmentFindFormEvent } from '../../../common/findFormAngular/departmentFindForm/departmentFindForm.component';
 import { DataSegmentFindFormComponent } from '../../../common/findFormAngular/dataSegmentFindForm/dataSegmentFindForm.component';
 import { MemoRequestDTO } from 'src/sm_client/app/common/dataservice/dto/memoRequestDTO.model';
@@ -28,6 +29,7 @@ import { SaveLayoutRequestDTO } from 'src/sm_client/app/common/dataservice/dto/s
 import { GtTypeDomain } from '../../gtType/gtType.domain';
 import { TipZoomMemoFormComponent } from '../../../common/tipZoomMemoForm/tipZoomMemoForm.component';
 import { TipAdminUiDrawerComponent } from '../../../tipBasicComponents/tip-admin-ui-drawer/tip-admin-ui-drawer.component';
+import { AssetCriticalityFindFormComponent } from '../../../common/findFormAngular/assetCriticalityFindForm/assetCriticalityFindForm.component';
 
 @Component({
     selector: 'gt-master-tool-status',
@@ -35,7 +37,6 @@ import { TipAdminUiDrawerComponent } from '../../../tipBasicComponents/tip-admin
 })
 export class GtMasterToolStatusComponent extends GtMasterCommonController implements OnInit, OnDestroy, AfterViewInit {
     stateName: string;
-    priorityList: number[];
     tabViewOnly: boolean;
     sortableOptionsGTDrawer: TipUiSortableOptions;
     sortableOptionsCriticalView: TipUiSortableOptions;
@@ -50,11 +51,12 @@ export class GtMasterToolStatusComponent extends GtMasterCommonController implem
     commentAttachSettings: TipAttachmentSettings;
     isStatusViewOnly: boolean;
     goingToStateWithoutSaving: string;
-
-    // criticalityCodeFindForm = new LazyLoadedChildHelper<CriticalityCodeFindFormComponent>();
-    // @ViewChild(CriticalityCodeFindFormComponent) set criticalityCodeFindFormInit(element: CriticalityCodeFindFormComponent) {
-    //     this.criticalityCodeFindForm.componentSetter(element);
-    // }
+    priorityList: TipQaDropDownSelectOptions[] = this.getPriorityListObjectArray();
+    
+    criticalityFindForm = new LazyLoadedChildHelper<AssetCriticalityFindFormComponent>();
+    @ViewChild(AssetCriticalityFindFormComponent) set criticalityFindFormInit(element: AssetCriticalityFindFormComponent) {
+        this.criticalityFindForm.componentSetter(element);
+    }
 
     @ViewChild(TipZoomMemoFormComponent) zoomMemoForm: TipZoomMemoFormComponent;
     locationFindForm = new LazyLoadedChildHelper<LocationFindFormComponent>();
@@ -94,7 +96,6 @@ export class GtMasterToolStatusComponent extends GtMasterCommonController implem
     ngOnInit(): void {
         super.onInit();
         this.stateName = this.tipSharedService.stateInfoService.getCurrentState();
-        this.priorityList = [ 0, 1, 2, 3, 4, 5, 6, 7, 8, 9 ];
         this.currentScreenName = 'gtMasterToolStatus';
         this.tabViewOnly = !this.doesUserHaveEditAccessOnTab("GTtsToolStatus232");
         this.isFromGtMasterUIConfig = false;
@@ -144,6 +145,10 @@ export class GtMasterToolStatusComponent extends GtMasterCommonController implem
         this.subscribeToEventQueueService(this.gtTypeDomain, 'UI_CONFIG_LANGUAGE_CHANGED', () => {
             this.setLanguageFromUiConfiguration();
         });
+
+        this.subscribeToEventQueueService(this.domain, 'DATA_MODIFIED', () => {
+            this.dataModified();
+        });
     }
 
     ngOnDestroy(): void {
@@ -159,6 +164,51 @@ export class GtMasterToolStatusComponent extends GtMasterCommonController implem
         if (lang) {
             this.vari = [ lang ];
         }
+    }
+
+    getPriorityListObjectArray(): TipQaDropDownSelectOptions[] {
+        return [
+            {
+                id: '0',
+                name: '0'
+            },
+            {
+                id: '1',
+                name: '1'
+            },
+            {
+                id: '2',
+                name: '2'
+            },
+            {
+                id: '3',
+                name: '3'
+            },
+            {
+                id: '4',
+                name: '4'
+            },
+            {
+                id: '5',
+                name: '5'
+            },
+            {
+                id: '6',
+                name: '6'
+            },
+            {
+                id: '7',
+                name: '7'
+            },
+            {
+                id: '8',
+                name: '8'
+            },
+            {
+                id: '9',
+                name: '9'
+            }
+        ]
     }
 
     // warningMessOkClick() {
@@ -801,7 +851,7 @@ export class GtMasterToolStatusComponent extends GtMasterCommonController implem
                 "drawRedBorder":           false,
                 "isReadOnly":              false,
                 "dataSource":              this.domain.gtMaster,
-                "dropdownselection":       "priorityList",
+                "dropdownselection":       this.priorityList,
                 "bindValue":               "priority",
                 "ngChangeEvent":           this.dataModified.bind(this),
                 "isLockIconVisible":       false,
@@ -818,7 +868,7 @@ export class GtMasterToolStatusComponent extends GtMasterCommonController implem
                 "isVisible":               true,
                 "isReadOnly":              false,
                 "isRequired":              false,
-                "width":                   "col-xs-6 col-sm-6 col-md-6",
+                // "width":                   "col-xs-6 col-sm-6 col-md-6",
                 "dataSource":              this.domain.gtMaster,
                 "bindValue":               "transOutDisplayMessage",
                 "ngChangeEvent":           this.updateCommentText.bind(this),
@@ -1075,17 +1125,14 @@ export class GtMasterToolStatusComponent extends GtMasterCommonController implem
     }
 
     openCriticalityCodeFindForm() {
-        // this.findFormLoaded1.criticalityCodeFindForm = true;
-        // this.timeout(() => {
-        //     angular.element('#criticalityCodeQuery').modal('show');
-        //     openCriticalityCodeFindForm(this);
-        // }, 0);
+        this.criticalityFindForm.loadComponent().then(component => {
+            component.showFindForm()
+        });
     }
 
-    criticalityCodeFindFormGridClickOK(selectedRow) {
-        // this.domain.gtMaster.toolCriticalityCode = selectedRow[0].toolCriticalityCode;
-        // angular.element('#criticalityCodeQuery').modal('hide');
-        // this.dataModified();
+    criticalityCodeFindFormGridClickOK(selectedRow: any) {
+        this.domain.gtMaster.toolCriticalityCode = selectedRow[0].toolCriticalityCode;
+        this.dataModified();
     }
 
     openLocationFindForm() {
