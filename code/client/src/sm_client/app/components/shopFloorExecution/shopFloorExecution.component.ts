@@ -735,7 +735,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
         this.domain.sfeOperationQuickGridConfig = {};
         this.domain.opQuickGridDoNotSelectRow = false;
         this.domain.sfeClockWarningShownOnStateChange = false;
-        this.domain.completionMemoTextCache = null;
+        this.domain.completionMemoTextCache =  new Map();
         this.domain.isMultipleOperationStepSelected = false;
         this.domain.serialNumbersDisabled = true;
 

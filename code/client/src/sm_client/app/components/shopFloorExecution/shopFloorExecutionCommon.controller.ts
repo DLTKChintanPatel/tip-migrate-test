@@ -2444,7 +2444,9 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
                     this.loadSfeUILayout(groupManagementInfo);
                     this.materialExpirSupOverrides = [];
                 });
-                this.domain.dispatchEvent('BATCH_RECORD_CANCELED');
+                if (this.customDataCaptureInstView) {
+                    this.domain.dispatchEvent('BATCH_RECORD_CANCELED');
+                }
             });
         });
     }
@@ -3234,8 +3236,10 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
                     if (dataFromDb.textMtsn) {
                         this.customElementData[dataFromDb.elementId] = dataFromDb.textMtsn;
                         this.getMemoTextByMtsn(dataFromDb.textMtsn).then(data => {
-                            this.customElementData[dataFromDb.elementId] = data.text;
-                            customElement.memoTextOriginal = lodash.clone(this.customElementData[dataFromDb.elementId]);
+                            if (data) {
+                                this.customElementData[dataFromDb.elementId] = data.text;
+                                customElement.memoTextOriginal = lodash.clone(this.customElementData[dataFromDb.elementId]);
+                            }
                         });
                     } else {
                         this.customElementData[dataFromDb.elementId] = "";
@@ -3250,11 +3254,14 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
                     if (dataFromDb.textMtsn) {
                         this.customElementData[dataFromDb.elementId] = dataFromDb.textMtsn;
                         this.getMemoTextByMtsn(dataFromDb.textMtsn).then(data => {
-                            this.customElementData[dataFromDb.elementId] = data.text;
-                            customElement.memoTextOriginal = lodash.clone(this.customElementData[dataFromDb.elementId]);
-                            let fields = JSON.parse(data.text);
-                            customElement.showSpcDataEntryGrid = fields.showSpcDataEntryGrid || false;
-                            customElement.spcDataEntryList = fields.spcDataEntryList || [];
+                            if (data) {
+                                this.customElementData[dataFromDb.elementId] = data.text;
+                                customElement.memoTextOriginal = lodash.clone(this.customElementData[dataFromDb.elementId]);
+                                let fields = JSON.parse(data.text);
+                                customElement.showSpcDataEntryGrid = fields.showSpcDataEntryGrid || false;
+                                customElement.spcDataEntryList = fields.spcDataEntryList || [];
+
+                            }
                         });
                     }
                     break;
@@ -3934,7 +3941,7 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
         hideModal("#sfeMachineModal");
     }
 
-    isMachineDisabled(e: Event, element: SfeTipQaUiElement): boolean {
+    isMachineDisabled(element: SfeTipQaUiElement): boolean {
         if (element.elementType === 'input' || element.elementType === 'number') {
             return element.isReadOnly;
         } else if (element.elementType === 'spcDataEntry') {
@@ -3946,7 +3953,8 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
                 return true;
             }
         } else {
-            let dataGrid = this.domain.customElementGridComponents.get(element.id).getGridInstance();
+            let dataGrid =  this.domain.customElementGridComponents.has(element.id) ?
+                 this.domain.customElementGridComponents.get(element.id).getGridInstance() : null;
             if (dataGrid) {
                 let selectedRow = dataGrid.getSelectedRowsData();
                 if (selectedRow && selectedRow.length > 0) {
@@ -6428,16 +6436,18 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
         let customElementData = customElementDataFromDb.find(data => data.elementId == customElement.elementId && data.batchNumber == batchRecord.batchNumber);
         if (customElementData && customElementData.textMtsn) {
             return this.getMemoTextByMtsn(customElementData.textMtsn).then(data => {
-                let spcData = JSON.parse(data.text);
-                let validated = true;
-                if (spcData.spcDataEntryList) {
-                    spcData.spcDataEntryList.forEach(row => {
-                        let variable = row.variable;
-                        validated = validated && this.validateToleranceLevel(variable, toleranceMin, toleranceMax);
-                    });
-                }
-                if (!validated) {
-                    this.failedValidationList.push({ customElement, batchRecord });
+                if (data) {
+                    let spcData = JSON.parse(data.text);
+                    let validated = true;
+                    if (spcData.spcDataEntryList) {
+                        spcData.spcDataEntryList.forEach(row => {
+                            let variable = row.variable;
+                            validated = validated && this.validateToleranceLevel(variable, toleranceMin, toleranceMax);
+                        });
+                    }
+                    if (!validated) {
+                        this.failedValidationList.push({ customElement, batchRecord });
+                    }
                 }
             });
         } else {
@@ -6910,8 +6920,10 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
                                 if (dataFromDb[i].textMtsn) {
                                     this.customElementData[dataFromDb[i].elementId] = "";
                                     this.getMemoTextByMtsn(dataFromDb[i].textMtsn).then(data => {
-                                        this.customElementData[dataFromDb[i].elementId] = data.text;
-                                        this.customDataCaptureInstView[j].memoTextOriginal = lodash.cloneDeep(this.customElementData[dataFromDb[i].elementId]);
+                                        if (data) {
+                                            this.customElementData[dataFromDb[i].elementId] = data.text;
+                                            this.customDataCaptureInstView[j].memoTextOriginal = lodash.cloneDeep(this.customElementData[dataFromDb[i].elementId]);
+                                        }
                                     });
                                 } else {
                                     this.customElementData[dataFromDb[i].elementId] = "";
@@ -6925,11 +6937,13 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
                                 if (dataFromDb[i].textMtsn) {
                                     this.customElementData[dataFromDb[i].elementId] = dataFromDb[i].textMtsn;
                                     this.getMemoTextByMtsn(dataFromDb[i].textMtsn).then(data => {
-                                        this.customElementData[dataFromDb[i].elementId] = data.text;
-                                        this.customDataCaptureInstView[j].memoTextOriginal = lodash.cloneDeep(this.customElementData[dataFromDb[i].elementId]);
-                                        let fields = JSON.parse(data.text);
-                                        this.customDataCaptureInstView[j].showSpcDataEntryGrid = fields.showSpcDataEntryGrid || false;
-                                        this.customDataCaptureInstView[j].spcDataEntryList = fields.spcDataEntryList || [];
+                                        if (data) {
+                                            this.customElementData[dataFromDb[i].elementId] = data.text;
+                                            this.customDataCaptureInstView[j].memoTextOriginal = lodash.cloneDeep(this.customElementData[dataFromDb[i].elementId]);
+                                            let fields = JSON.parse(data.text);
+                                            this.customDataCaptureInstView[j].showSpcDataEntryGrid = fields.showSpcDataEntryGrid || false;
+                                            this.customDataCaptureInstView[j].spcDataEntryList = fields.spcDataEntryList || [];
+                                        }
                                     });
                                 }
                                 break;
@@ -8730,7 +8744,8 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
     }
 
     goBackCustom(customCalcElement: SfeTipQaUiElement): void {
-        let dataGrid = this.domain.customElementGridComponents.get(customCalcElement.id as number).getGridInstance();
+        let dataGrid =  this.domain.customElementGridComponents.has(customCalcElement.id as number) ?
+                 this.domain.customElementGridComponents.get(customCalcElement.id as number).getGridInstance() : null;
         if (dataGrid) {
             let keys = dataGrid.getSelectedRowKeys();
             if (keys && keys.length > 0) {
@@ -8744,7 +8759,8 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
     }
 
     goForwardCustom(customCalcElement: SfeTipQaUiElement): void {
-        let dataGrid = this.domain.customElementGridComponents.get(customCalcElement.id as number).getGridInstance();
+        let dataGrid =  this.domain.customElementGridComponents.has(customCalcElement.id as number) ?
+                 this.domain.customElementGridComponents.get(customCalcElement.id as number).getGridInstance() : null;
         if (dataGrid) {
             let rows = dataGrid.getVisibleRows();
             let keys = dataGrid.getSelectedRowKeys();
@@ -8759,7 +8775,8 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
     }
 
     goFirstCustom(customCalcElement: SfeTipQaUiElement): void {
-        let dataGrid = this.domain.customElementGridComponents.get(customCalcElement.id as number).getGridInstance();
+        let dataGrid =  this.domain.customElementGridComponents.has(customCalcElement.id as number) ?
+                 this.domain.customElementGridComponents.get(customCalcElement.id as number).getGridInstance() : null;
         if (dataGrid) {
             let rowIndex = 0;
             dataGrid.selectRowsByIndexes([ rowIndex ]);
@@ -8767,7 +8784,8 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
     }
 
     goLastCustom(customCalcElement: SfeTipQaUiElement): void {
-        let dataGrid = this.domain.customElementGridComponents.get(customCalcElement.id as number).getGridInstance();
+        let dataGrid =  this.domain.customElementGridComponents.has(customCalcElement.id as number) ?
+                 this.domain.customElementGridComponents.get(customCalcElement.id as number).getGridInstance() : null;
         if (dataGrid) {
             let rows = dataGrid.getVisibleRows();
             let rowIndex = rows.length - 1;
@@ -8776,7 +8794,8 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
     }
 
     disableForwardCustom(customCalcElement: SfeTipQaUiElement): boolean {
-        let dataGrid = this.domain.customElementGridComponents.get(customCalcElement.id as number).getGridInstance();
+        let dataGrid =  this.domain.customElementGridComponents.has(customCalcElement.id as number) ?
+                 this.domain.customElementGridComponents.get(customCalcElement.id as number).getGridInstance() : null;
         if (dataGrid) {
             let rows = dataGrid.getVisibleRows();
             let keys = dataGrid.getSelectedRowKeys();
@@ -8791,7 +8810,8 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
     }
 
     disableBackCustom(customCalcElement: SfeTipQaUiElement): boolean {
-        let dataGrid = this.domain.customElementGridComponents.get(customCalcElement.id as number).getGridInstance();
+        let dataGrid =  this.domain.customElementGridComponents.has(customCalcElement.id as number) ?
+                 this.domain.customElementGridComponents.get(customCalcElement.id as number).getGridInstance() : null;
         if (dataGrid) {
             let keys = dataGrid.getSelectedRowKeys();
             if (keys && keys.length > 0) {

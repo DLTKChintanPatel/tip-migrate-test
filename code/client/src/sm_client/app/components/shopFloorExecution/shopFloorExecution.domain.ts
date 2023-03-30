@@ -376,7 +376,7 @@ export class ShopFloorExecutionDomain extends EventQueueService<DmDomainEvents,a
     sfeOperationsGridHelper: GridHelper;
     sfeOperationQuickDataGrid: GridComponent;
     sfeOperationsDataGrid: GridComponent;
-    customElementGridComponents: Map<TipQaUiElementId, GridComponent>;
+    customElementGridComponents: Map<TipQaUiElementId, GridComponent> = new Map();
 
     itemMasterControlFindFormComponent = new LazyLoadedChildHelper<ItemMasterControlFindFormComponent>();
     workOrderFindFormComponent = new LazyLoadedChildHelper<WorkOrderFindFormComponent>();
