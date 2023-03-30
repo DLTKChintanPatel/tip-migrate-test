@@ -1488,6 +1488,13 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
   // GT Process -> List
   GT_PROCESS_LIST_GRID_CONTAINER = 'gtProcessListGridContainer',
   GT_PROCESS_LIST_GENERIC_NAME = 'gtProcessList',
+  
+  GT_STD_TOOL_NUM_CONTAINER = "stdToolNumGridContainer",
+  GT_STD_TOOL_NUM_GENERIC_NAME = "stdToolNumGenericName",
+  GT_CALIB_STD_TOOL_NUM_HISTORY_LIST_GRID_CONTAINER = "gtCalibStdToolNumHistGridContainer",
+  GT_CALIB_STD_TOOL_NUM_HISTORY_LIST_GENERIC_NAME = "gtCalibStdToolNumHistListGenericName",
+  MAINT_SCHEDULING_CONTAINER = "maintSchedulingContainer",
+  MAINT_SCHEDULING_GENERIC_NAME = "maintSchedulingGenericName",
 }
 
 export enum FIND_FORM_USE_CASES {

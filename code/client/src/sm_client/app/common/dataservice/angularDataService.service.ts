@@ -2497,6 +2497,18 @@ import { SkillLevelListByLoginIdResponseDTO } from './dto/skillLevelListByLoginI
 import { DeleteGtProcessRowRequestDTO } from './dto/deleteGtProcessRowRequestDTO.model';
 import { GtProcessResponseListDTO } from './dto/gtProcessResponseListDTO.model';
 import { GtStockRoomListResponse } from './dto/gtStockRoomListResponse.model';
+import { SaveGtIssuedToUpdateRequestDTO } from './dto/saveGtIssuedToUpdateRequestDTO.model';
+import { SaveGtIssuedToUpdateResponseDTO } from './dto/saveGtIssuedToUpdateResponseDTO.model';
+import { GtCalResultRequestDTO } from './dto/gtCalResultRequestDTO.model';
+import { GtCalResultResponseDTO } from './dto/gtCalResultResponseDTO.model';
+import { StandardToolUsedResponseList } from './dto/standardToolUsedResponseList.model';
+import { GtProcCalibPmResultsRequestDTO } from './dto/gtProcCalibPmResultsRequestDTO.model';
+import { StandardToolUsedHistoryResponseDTO } from './dto/standardToolUsedHistoryResponseDTO.model';
+import { GtCalibStdToolSaveUpdateRequestDTO } from './dto/gtCalibStdToolSaveUpdateRequestDTO.model';
+import { GtUpdateCaliResultsRequestDTO } from './dto/gtUpdateCaliResultsRequestDTO.model';
+import { GtProcCalibResultsResponseDTO } from './dto/gtProcCalibResultsResponseDTO.model';
+import { GtPrevMaintSchedulingResponseDTO } from './dto/gtPrevMaintSchedulingResponseDTO.model';
+
 
 const HTTP = new WeakMap();
 const Q = new WeakMap();
@@ -10809,6 +10821,34 @@ export class AngularDataService {
 
     queryGtProcessList(params: QueryRequestDTO) {
         return this.doPut<GtProcessResponseListDTO>("gt/queryGtProcess", params);
+    }
+
+    getGtCalibrationRecord(params: GtProcCalibPmResultsRequestDTO) {
+        return this.doPut<GtProcCalibResultsResponseDTO>('gt/getGtCalibrationRecord', params);
+    }
+    
+    getGtCalResultList(params: GtCalResultRequestDTO) {
+        return this.doPut<GtCalResultResponseDTO>('gt/getGtCalResultList', params);
+    }
+
+    getGtStdToolsUsed(params: GtProcCalibPmResultsRequestDTO) {
+        return this.doPut<StandardToolUsedResponseList>('gt/getGtStdToolsUsed', params);
+    }
+
+    getGtStdToolsUsedHistoryList(params: GtProcCalibPmResultsRequestDTO) {
+        return this.doPut<StandardToolUsedHistoryResponseDTO>('gt/getGtStdToolsUsedHistoryList', params);
+    }
+
+    saveUpdateDeleteCalibStdTools(params: GtCalibStdToolSaveUpdateRequestDTO) {
+        return this.doPut<GtCalibStdToolSaveUpdateRequestDTO>('gt/saveUpdateDeleteCalibStdTools', params);
+    }
+
+    updateGtCalibResultRecord(params: GtUpdateCaliResultsRequestDTO) {
+        return this.doPut<GtProcCalibResultsResponseDTO>('gt/updateGtCalibResultRecord', params);
+    }
+
+    getGtPmSchedulingList(params: GtProcCalibPmResultsRequestDTO) {
+        return this.doPut<GtPrevMaintSchedulingResponseDTO>('gt/getGtPmSchedulingList', params);
     }
 
 }

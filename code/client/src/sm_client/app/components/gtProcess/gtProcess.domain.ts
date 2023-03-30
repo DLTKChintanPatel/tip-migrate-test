@@ -11,16 +11,24 @@ import { GridComponent } from '../tipBasicComponents/grid/grid.component';
 import { gtToolCriteriaDTO } from '../../common/dataservice/dto/gtToolCriteriaDTO.model';
 import { GtResultToolUsage } from '../../common/dataservice/domain/gtResultToolUsage.model';
 import { GtCritRequiredTools } from '../../common/dataservice/domain/gtCritRequiredTools.model';
-import { QueryRequestDTO } from '../../common/dataservice/dto/queryRequestDTO.model';
 import { GtProcessItemDTO } from '../../common/dataservice/dto/gtProcessItemDTO.model';
 import { QueryBuilderQueryType } from '../tipBasicComponents/query-builder/query-builder.types';
+import { GtType } from '../../common/dataservice/domain/gtType.model';
+import { NcPwadmin } from '../../common/dataservice/domain/ncPwadmin.model';
+import { TipAttachmentBarComponent } from '../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
+import { TipEmailReportComponent } from '../tipBasicComponents/tip-email-report/tip-email-report.component';
+import { GtCalRecord } from '../../common/dataservice/domain/gtCalRecord.model';
+
+
 
 
 
 export type GtProcessDomainEventTypes = DomainEventTypes | 'GT_PROCESS_CHANGED'
 | 'RECORD_CHANGED'
 | 'SEND_QB_PREP'
-| 'PREP_QUERYBUILDER';
+| 'PREP_QUERYBUILDER'
+| 'LANGUAGE_READY'
+;
 
 @Injectable({
   providedIn: 'root',
@@ -51,22 +59,20 @@ export class GtProcessDomain extends EventQueueService<GtProcessDomainEventTypes
     operationStatusList: any;
     stateToReturn: any;
     viewOnlyUser: boolean;
-    gtType: import("c:/TipGit/iframe/src/sm_client/app/common/dataservice/domain/gtType.model").GtType;
     criteriaTabName: any;
     resultTabName: any;
     processChoice: string;
-    gtCalRecord: import("c:/TipGit/iframe/src/sm_client/app/common/dataservice/domain/gtCalRecord.model").GtCalRecord;
+    gtCalRecord: GtCalRecord;
     gtProcessIdent: any;
     currentGtRecordIndex: number;
     recordLockStatusMessage: any;
     lockedByOther: boolean;
     currentProcessChoice: string;
-    ncPwadmin: any;
     tipDownloadFileComponent: TipDownloadFileComponent; 
     locus: any;
-gtPreviewCriteria: any;
+    gtPreviewCriteria: any;
     gtProcessOrig: any;
-    tipEmailReportComponent: import("c:/TipGit/iframe/src/sm_client/app/components/tipBasicComponents/tip-email-report/tip-email-report.component").TipEmailReportComponent;
+    tipEmailReportComponent: TipEmailReportComponent;
     ipInspectMessage: any;
     processChoices: {id: string, name: string}[];
     calStatusChoices: {id: string, name: string}[];
@@ -79,6 +85,9 @@ gtPreviewCriteria: any;
     gtProcessListGridState: any;
     qfQuery: QueryBuilderQueryType;
     lastQuery: QueryBuilderQueryType;
+    gtType: GtType; // TODO: not set
+    allAttachmentBarComponents: TipAttachmentBarComponent[]; // TODO: not set
+    ncPwadmin: NcPwadmin; // TODO: not set
 
 
     constructor () {
