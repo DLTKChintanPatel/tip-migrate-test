@@ -5060,9 +5060,10 @@ public class InterfaceToTipQaDataService {
 
                         copyProperties(stgSites, vendorSites, propertiesToSkip);
                         vendorSites.setUseForReports("T".equals(stgSites.getUseForReports()) ? "T" : "F");
-                        if ("T".equals(vendorSites.getUseForReports())) {
-                            List<GVendorSites> gVendorSitesList = gVendorSitesDAO.getVendorSitesList(
-                                    vendorSites.getVNumber(), agentInfo.getBusinessUnit(), gBusinessUnit.getDefaultSiteCode());
+                        if ("A".equals(vendorSites.getRStatus()) &&
+                                "T".equals(vendorSites.getUseForReports())) {
+                            List<GVendorSites> gVendorSitesList = gVendorSitesDAO.getVendorSiteList(
+                                    vendorSites.getVNumber(), agentInfo.getBusinessUnit(), "A", ASBSC, gBusinessUnit.getDefaultSiteCode());
                             for(GVendorSites vendorSiteFromDB : gVendorSitesList) {
                                 if("T".equals(vendorSiteFromDB.getUseForReports()) &&
                                         (!(vendorSites.getSiteCode().equalsIgnoreCase(vendorSiteFromDB.getSiteCode())))) {
