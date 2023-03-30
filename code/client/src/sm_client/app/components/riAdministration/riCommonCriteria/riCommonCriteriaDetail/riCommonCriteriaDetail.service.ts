@@ -99,9 +99,9 @@ export class RiCommonCriteriaDetailService {
                     let cellvalue = data.finalChekbox == 'T' ? true : false;
                     return cellvalue;
                 },
-                "setCellValue": function (rowData: any, value: boolean) {
+                "setCellValue": function (rowData: any, value: boolean, currentRowData : any) {
                     var newValue = (value == true ? 'T' : 'F');
-                    this.defaultSetCellValue(rowData, newValue);
+                    this.defaultSetCellValue(rowData, newValue, currentRowData);
                 },
             },
             {

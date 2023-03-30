@@ -1,12 +1,12 @@
 import { Component, EventEmitter, Input, OnInit, Output, ViewChild } from '@angular/core';
 import { TipGridColumn} from '../../../tipBasicComponents/grid/grid.types';
-import { FindFormGridUtils } from '../findForm/findFormGrid/findFormGrid.utils';
+import { FindFormGridUtils } from '../genericFindForm/findFormGrid/findFormGrid.utils';
 import DataService from '../../../../common/dataservice/dataService';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import Enums from '../../enums';
-import { FindFormGridInfo } from '../findForm/findForm.types';
-import { FindFormComponent } from '../findForm/findForm.component';
-import { FindFormGridComponent } from '../findForm/findFormGrid/findFormGrid.component';
+import { FindFormGridInfo } from '../genericFindForm/findForm.types';
+import { FindFormComponent } from '../genericFindForm/findForm.component';
+import { FindFormGridComponent } from '../genericFindForm/findFormGrid/findFormGrid.component';
 import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import { FindFormLocationCodeRequestDTO } from "../../../../common/dataservice/dto/findFormLocationCodeRequestDTO.model";
 import { LoginIdFindFormComponent } from "../loginIdFindForm/loginIdFindForm.component";
@@ -78,9 +78,9 @@ export class LocationFindFormComponent implements OnInit {
                     let cellvalue = (data.appliesToAm == 'T' || data.appliesToAm == true) ? true : false;
                     return cellvalue;
                 },
-                "setCellValue": function (rowData, value) {
+               "setCellValue": function (rowData, value, currentRowData) {
                     var newValue = (value == true ? 'T' : 'F') ;
-                    this.defaultSetCellValue(rowData, newValue);
+                    this.defaultSetCellValue(rowData, newValue, currentRowData);
                 },
             },
             {
@@ -92,9 +92,9 @@ export class LocationFindFormComponent implements OnInit {
                     let cellvalue = (data.appliesToCa == 'T' || data.appliesToCa == true) ? true : false;
                     return cellvalue;
                 },
-                "setCellValue": function (rowData, value) {
+               "setCellValue": function (rowData, value, currentRowData) {
                     var newValue = (value == true ? 'T' : 'F') ;
-                    this.defaultSetCellValue(rowData, newValue);
+                    this.defaultSetCellValue(rowData, newValue, currentRowData);
                 },
             },
             {
@@ -106,9 +106,9 @@ export class LocationFindFormComponent implements OnInit {
                     let cellvalue = (data.appliesToCh == 'T' || data.appliesToCh == true) ? true : false;
                     return cellvalue;
                 },
-                "setCellValue": function (rowData, value) {
+               "setCellValue": function (rowData, value, currentRowData) {
                     var newValue = (value == true ? 'T' : 'F') ;
-                    this.defaultSetCellValue(rowData, newValue);
+                    this.defaultSetCellValue(rowData, newValue, currentRowData);
                 },
             },
             {
@@ -119,9 +119,9 @@ export class LocationFindFormComponent implements OnInit {
                     let cellvalue = (data.appliesToDm == 'T' || data.appliesToDm == true) ? true : false;
                     return cellvalue;
                 },
-                "setCellValue": function (rowData, value) {
+               "setCellValue": function (rowData, value, currentRowData) {
                     var newValue = (value == true ? 'T' : 'F') ;
-                    this.defaultSetCellValue(rowData, newValue);
+                    this.defaultSetCellValue(rowData, newValue, currentRowData);
                 },
             },
             {
@@ -132,9 +132,9 @@ export class LocationFindFormComponent implements OnInit {
                     let cellvalue = (data.appliesToGt == 'T' || data.appliesToGt == true) ? true : false;
                     return cellvalue;
                 },
-                "setCellValue": function (rowData, value) {
+               "setCellValue": function (rowData, value, currentRowData) {
                     var newValue = (value == true ? 'T' : 'F') ;
-                    this.defaultSetCellValue(rowData, newValue);
+                    this.defaultSetCellValue(rowData, newValue, currentRowData);
                 },
             },
             {
@@ -145,9 +145,9 @@ export class LocationFindFormComponent implements OnInit {
                     let cellvalue = (data.appliesToIp == 'T' || data.appliesToIp == true) ? true : false;
                     return cellvalue;
                 },
-                "setCellValue": function (rowData, value) {
+               "setCellValue": function (rowData, value, currentRowData) {
                     var newValue = (value == true ? 'T' : 'F') ;
-                    this.defaultSetCellValue(rowData, newValue);
+                    this.defaultSetCellValue(rowData, newValue, currentRowData);
                 },
             },
             {
@@ -158,9 +158,9 @@ export class LocationFindFormComponent implements OnInit {
                     let cellvalue = (data.appliesToNc == 'T' || data.appliesToNc == true) ? true : false;
                     return cellvalue;
                 },
-                "setCellValue": function (rowData, value) {
+               "setCellValue": function (rowData, value, currentRowData) {
                     var newValue = (value == true ? 'T' : 'F') ;
-                    this.defaultSetCellValue(rowData, newValue);
+                    this.defaultSetCellValue(rowData, newValue, currentRowData);
                 },
             },
             {
@@ -171,9 +171,9 @@ export class LocationFindFormComponent implements OnInit {
                     let cellvalue = (data.appliesToRi == 'T' || data.appliesToRi == true) ? true : false;
                     return cellvalue;
                 },
-                "setCellValue": function (rowData, value) {
+               "setCellValue": function (rowData, value, currentRowData) {
                     var newValue = (value == true ? 'T' : 'F') ;
-                    this.defaultSetCellValue(rowData, newValue);
+                    this.defaultSetCellValue(rowData, newValue, currentRowData);
                 },
             },
             {
@@ -184,9 +184,9 @@ export class LocationFindFormComponent implements OnInit {
                     let cellvalue = (data.appliesToSn == 'T' || data.appliesToSn == true) ? true : false;
                     return cellvalue;
                 },
-                "setCellValue": function (rowData, value) {
+               "setCellValue": function (rowData, value, currentRowData) {
                     var newValue = (value == true ? 'T' : 'F') ;
-                    this.defaultSetCellValue(rowData, newValue);
+                    this.defaultSetCellValue(rowData, newValue, currentRowData);
                 },
             },
             {
@@ -197,9 +197,9 @@ export class LocationFindFormComponent implements OnInit {
                     let cellvalue = (data.appliesToTm == 'T' || data.appliesToTm == true) ? true : false;
                     return cellvalue;
                 },
-                "setCellValue": function (rowData, value) {
+               "setCellValue": function (rowData, value, currentRowData) {
                     var newValue = (value == true ? 'T' : 'F') ;
-                    this.defaultSetCellValue(rowData, newValue);
+                    this.defaultSetCellValue(rowData, newValue, currentRowData);
                 },
             },
             {
@@ -225,9 +225,9 @@ export class LocationFindFormComponent implements OnInit {
                     let cellvalue = (data.useLocToBinLocRel == 'T' || data.useLocToBinLocRel == true) ? true : false;
                     return cellvalue;
                 },
-                "setCellValue": function (rowData, value) {
+               "setCellValue": function (rowData, value, currentRowData) {
                     var newValue = (value == true ? 'T' : 'F') ;
-                    this.defaultSetCellValue(rowData, newValue);
+                    this.defaultSetCellValue(rowData, newValue, currentRowData);
                 },
             },
             {

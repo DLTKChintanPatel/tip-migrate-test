@@ -1,13 +1,13 @@
 import { Component, EventEmitter, Input, OnInit, Output, ViewChild, AfterViewInit } from '@angular/core';
 import { TipGridColumn, TipGridConfig } from '../../../tipBasicComponents/grid/grid.types';
-import { FindFormGridUtils } from '../findForm/findFormGrid/findFormGrid.utils';
+import { FindFormGridUtils } from '../genericFindForm/findFormGrid/findFormGrid.utils';
 import DataService from '../../../../common/dataservice/dataService';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import Enums from '../../enums';
 import lodash from 'lodash';
-import { FindFormGridInfo } from '../findForm/findForm.types';
-import { FindFormComponent } from '../findForm/findForm.component';
-import { FindFormGridComponent } from '../findForm/findFormGrid/findFormGrid.component';
+import { FindFormGridInfo } from '../genericFindForm/findForm.types';
+import { FindFormComponent } from '../genericFindForm/findForm.component';
+import { FindFormGridComponent } from '../genericFindForm/findFormGrid/findFormGrid.component';
 import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import { FindFormRouteCodeRequestDTO } from '../../../../common/dataservice/dto/findFormRouteCodeRequestDTO.model';
 import { GetRouteOperationStepsForMassUpdateRequestDTO } from '../../../../common/dataservice/dto/getRouteOperationStepsForMassupdateRequestDTO.model';

@@ -126,10 +126,10 @@ export class RiTraceableElementSelect extends ReceivingInspectionCommonControlle
     }
 
     setQtyAndSerialsInTraceableList(key, serials) {
-        let transactList = lodash.get(this, 'domain.modifiedRiIdentRec.transactList', []);
-        let newTransactList = [];
-        let tempKey = 0;
-        let serialIdx = 0;
+        let transactList: any = lodash.get(this, 'domain.modifiedRiIdentRec.transactList', []);
+        let newTransactList: any = [];
+        let tempKey: number = 0;
+        let serialIdx: number = 0;
         transactList.forEach(traceElement => {
             if (key == this.getUniqueKeyOfTraceableElement(traceElement)) {
                 let qty = traceElement.qtySn;
