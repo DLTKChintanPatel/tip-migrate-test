@@ -2610,6 +2610,9 @@ import { IpResultToolUsageHistRequestDTO } from './dto/ipResultToolUsageHistRequ
 import { IpResultToolUsageHistResponseDTO } from './dto/ipResultToolUsageHistResponseDTO.model';
 import { RiResultToolUsageHistRequestDTO } from './dto/riResultToolUsageHistRequestDTO.model';
 import { RiResultToolUsageHistResponseDTO } from './dto/riResultToolUsageHistResponseDTO.model';
+import { GetInspToLotQtyListRequestDTO } from './dto/getInspToLotQtyListRequestDTO.model';
+import { GetInspToLotQtyListResponseDTO } from './dto/getInspToLotQtyListResponseDTO.model';
+import { InspToLotQtySaveOrUpdateRequestDTO } from './dto/inspToLotQtySaveOrUpdateRequestDTO.model';
 
 
 const HTTP = new WeakMap();
@@ -11342,6 +11345,14 @@ getSecGrpToRskTypeRelList(params: SecGrpRelListRequestDTO) {
 
     getGtAssteRecordedHistList(params: GtResultToolUsageHistRequestDTO) {
         return this.doPut<GtResultToolUsageHistResponseDTO>('gt/assetsRecordedHistList', params, true);
+    }
+
+    getInspToLotQtyList(params: GetInspToLotQtyListRequestDTO) {
+        return this.doPut<GetInspToLotQtyListResponseDTO>('cm/getInspToLotQtyList', params);
+    }
+
+    inspToLotQtySaveOrUpdate(params: InspToLotQtySaveOrUpdateRequestDTO) {
+        return this.doPut<GetInspToLotQtyListResponseDTO>('cm/InspToLotQtySaveOrUpdate', params);
     }
 
 }
