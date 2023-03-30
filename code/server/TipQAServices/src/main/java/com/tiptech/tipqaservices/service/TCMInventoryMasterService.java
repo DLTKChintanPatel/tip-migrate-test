@@ -1580,6 +1580,9 @@ public class TCMInventoryMasterService {
             inventory.setRequalificationPerformed(inventory.getRequalificationPerformed() + 1);
             inventory.setDateRevised(dateUtils.getCurrentUTCDate());
             inventory.setLifeLimitExpDate(request.getRequalificationRecord().getNewLifeLimitExpDate());
+            if (!isNull(request.getRequalificationRecord().getPreReleaseNumber())){
+                inventory.setPreReleaseNumber(request.getRequalificationRecord().getPreReleaseNumber());
+            }
             if(!isNullorEmpty(request.getCommentText())){
                 String existingMemoText = "";
                 if(inventory.getCommentMtsn() > 0){
@@ -2197,6 +2200,11 @@ public class TCMInventoryMasterService {
         requestDTO.setRequalificationRecord(requalificationRec);
         requestDTO.setBusinessUnit(req.getBusinessUnit());
         requestDTO.setRemainingRoomMinutesUpdate(req.getRemainingRoomMinutesUpdate());
+        if ("T".equals(req.getClearPreReleaseNumber())){
+            requalificationRec.setPreReleaseNumber("");
+        } else if (!isNullorEmpty(req.getPreReleaseNumber())) {
+            requalificationRec.setPreReleaseNumber(req.getPreReleaseNumber());
+        }
         return  requestDTO;
     }
 
@@ -2213,6 +2221,7 @@ public class TCMInventoryMasterService {
         respObj.setShelfLifeWipExpirationDate(inventory.getShelfLifeWipExpirationDate());
         respObj.setRemainingRoomMinutes(inventory.getRemainingRoomMinutes());
         respObj.setRequalificationPerformed(inventory.getRequalificationPerformed());
+        respObj.setPreReleaseNumber(inventory.getPreReleaseNumber());
     }
 
     public TCMInventoryMassUpdateResponseDTO massRequalificationInventory(TCMInventoryMassUpdateRequestDTO req) throws Throwable {
@@ -2285,6 +2294,12 @@ public class TCMInventoryMasterService {
                     copyAttachmentReq.setCopyToAttachmentDTO(copyToAttachmentDTO);
                     Long  newAttachment = attachmentService.copyAttachments(copyAttachmentReq);
                     inventory.setAttachmentGrp(newAttachment);
+                }
+
+                if ("T".equals(req.getClearPreReleaseNumber())){
+                    inventory.setPreReleaseNumber("");
+                } else if (!isNullorEmpty(req.getPreReleaseNumber())) {
+                    inventory.setPreReleaseNumber(req.getPreReleaseNumber());
                 }
 
                 inventory.setRevisedBy(userInfo.getLoginId());

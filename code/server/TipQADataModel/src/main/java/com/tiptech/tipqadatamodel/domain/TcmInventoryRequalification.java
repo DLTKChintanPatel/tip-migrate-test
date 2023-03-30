@@ -46,6 +46,8 @@ public class TcmInventoryRequalification extends DomainBase {
     @JsonDeserialize(using=JsonDateDeserializer.class)
     private Date currentLifeLimitExpDate;
 
+    private String preReleaseNumber;
+
     public TcmInventoryRequalification() {
     }
 
@@ -181,5 +183,13 @@ public class TcmInventoryRequalification extends DomainBase {
 
     public void setCurrentLifeLimitExpDate(Date currentLifeLimitExpDate) {
         this.currentLifeLimitExpDate = currentLifeLimitExpDate;
+    }
+
+    public String getPreReleaseNumber() {
+        return preReleaseNumber;
+    }
+
+    public void setPreReleaseNumber(String preReleaseNumber) {
+        this.preReleaseNumber = preReleaseNumber;
     }
 }
