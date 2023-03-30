@@ -330,6 +330,11 @@ class AssetNumberFindFormController {
             },
             {
                 "alignment": 'center',
+                "dataField": 'locationCode',
+                "caption":   lang.LOCATION_CODE
+            },
+            {
+                "alignment": 'center',
                 "dataField": 'location',
                 "caption":   lang.STOCK_ROOM_LOCATION
             },
