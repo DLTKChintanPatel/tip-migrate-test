@@ -204,7 +204,7 @@ public class StgVendorDAO {
         return vendorSites;
     }
 
-     public StgVendorSites getVendorSite(String vNumber, String siteCode, String vendorSiteId, String businessUnit) {
+     public StgVendorSites getSTGVendorSite(String vNumber, String siteCode, String vendorSiteId, String businessUnit) {
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(StgVendorSites.class);
         cr.add(Restrictions.eq("vNumber", vNumber));
