@@ -152,6 +152,7 @@ import { TipSfeIncompleteOperationComponent } from '../common/tipSfeIncompleteOp
 import { GetCustomDataCalcRunTimeDataForSnRequestDTO } from '../../common/dataservice/dto/getCustomDataCalcRunTimeDataForSnRequestDTO.model';
 import { LoginIdQueryRequestDTO } from '../../common/dataservice/dto/loginIdQueryRequestDTO.model';
 import { TcmInventory } from '../../common/dataservice/domain/tcmInventory.model';
+import { SpecInstComponent } from '../tipCommonComponents/specInstComponent/specInstComponent.component';
 
 
 @Component({
@@ -555,22 +556,6 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
             this.domain.sfeTimeLapseDataGridsOnShopData = elements;
         }
     };
-
-    customDataCalcDataGridsOnGroup: QueryList<GridComponent>;
-    @ViewChildren("customDataCalcInstGridOnGroup") set customDataCalGridOnGroupInit(elements: QueryList<GridComponent>) {
-        if(elements && elements.length) {
-            this.customDataCalcDataGridsOnGroup = elements;
-            this.domain.customDataCalcDataGridsOnGroup = elements;
-        }
-    }
-
-    sfeTimeLapseInfoDataGridsOnGroup: QueryList<GridComponent>;
-    @ViewChildren("sfeTimeLapseGridOnGroup") set timeLapseInfoGridOnGroupInit(elements: QueryList<GridComponent>) {
-        if(elements && elements.length) {
-            this.sfeTimeLapseInfoDataGridsOnGroup = elements;
-            this.domain.sfeTimeLapseInfoDataGridsOnGroup = elements;
-        }
-    }
  
 
     @ViewChild(ItemMasterControlFindFormComponent) set itemMasterControlFindFormInit(element: ItemMasterControlFindFormComponent) {
@@ -613,6 +598,13 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
         this.domain.reassignFindFormComponent.componentSetter(element);
     }
 
+    specInstDispalyComponentForGroup: SpecInstComponent;
+    @ViewChild("specInstDispalyForGroup") set specInstComponentViewInit(element: SpecInstComponent) {
+        if(element) {
+            this.specInstDispalyComponentForGroup = element;
+            this.domain.specInstDispalyComponentForGroup = element;
+        }
+    }
 
 
 
@@ -898,6 +890,8 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
             this.domain.setCurrentOpIndex.bind(this.domain),
         );
         this.domain.timeLapseNonSerializedBatchSelectDataGrid = this.timeLapseNonSerializedBatchSelectDataGrid;
+        this.domain.timeLapseNonSerializedBatchSelectGridHelper = new GridHelper(this.tipSharedService.dataService, this.domain.timeLapseNonSerializedBatchSelectGenericName,
+            this.domain.timeLapseNonSerializedBatchSelectGenericName, this.domain.timeLapseNonSerializedBatchSelectDataGrid.getGridInstance());
         this.lang = this.vari[0];
         this.domain.sfeOperationQuickDataGrid = this.sfeOperationQuickDataGrid;
         this.domain.sfeOperationQuickGridHelper = new GridHelper(this.tipSharedService.dataService,this.domain.sfeOperationQuickGridContainer,

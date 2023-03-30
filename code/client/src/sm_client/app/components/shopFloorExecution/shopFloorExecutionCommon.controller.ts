@@ -111,6 +111,7 @@ import { Column, DataType } from "devextreme/ui/data_grid";
 import { InfoDrilldownRequestDTO } from "../../common/dataservice/dto/infoDrilldownRequestDTO.model";
 import { LoadLayoutResponseDTO } from "../../common/dataservice/dto/loadLayoutResponseDTO.model";
 import { BatchInformationForWorkOrdersRequestDTO } from "../../common/dataservice/dto/batchInformationForWorkOrdersRequestDTO.model";
+import { buildSpecificInstructionView, clearSpecInstDiv } from "../tipCommonComponents/specInstComponent/specInstComponent.component";
 
 export const TRANSPARENT_IMAGE = "R0lGODlhAQABAPAAAP///wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw==";
 export class ShopFloorExecutionCommonController extends BaseComponentController {
@@ -4282,7 +4283,7 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
 
     getLowerLevelTransactMaterialGridData(filter = { "lotNumber": null, "serialnum": null }): Promise<void> {
         let upperRecordWorkOrder = this.domain.selectedWorkOrderData;
-        let checkCustomerCode = this.userData.businessUnitObj.gBusinessUnitExt.hostMatConsumption === "P"
+        let checkCustomerCode = this.userData.businessUnitObj.gBusinessUnitExt && this.userData.businessUnitObj.gBusinessUnitExt.hostMatConsumption === "P"
             && this.userData.businessUnitObj.materialTransaction === "T";
         let params: SFELowerLevelTransactMaterialGridDataRequestDTO = {
             "partNumber":             this.currentLowerRecord ? this.currentLowerRecord.llPartNumber : '',
@@ -7009,9 +7010,7 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
     }
 
     setSpecificInstructions(instructionData: SFEInstructionDataResponseDTO, groupManagementInfo: OperationStepBatchDTO, reloadElements: boolean): void {
-        if (document.getElementById('opInstDivGroupManagement')) {
-            document.getElementById('opInstDivGroupManagement').innerHTML = "";
-        }
+        this.domain.specInstDispalyComponentForGroup.clearViewContaienrRef();
         this.instructionImage = [];
         this.memoText = "";
         //$("#instructionsMemo").html("");
@@ -7046,14 +7045,9 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
                 }
             }
 
-            const div = document.createElement('div');
-            div.className = 'col-md-12';
+            
             this.removeDeleteButtonFromSpecInst(this.memoText);
-            div.innerHTML = this.memoText;
-            if (document.getElementById('opInstDivGroupManagement')) {
-                document.getElementById('opInstDivGroupManagement').innerHTML = "";
-                document.getElementById('opInstDivGroupManagement').appendChild(div);
-            }
+            this.domain.specInstDispalyComponentForGroup.clearViewContaienrRef();
             if (!reloadElements) {
                 let tempElements = instructionData.instructionData[this.domain.showSpecInstIdx] ? instructionData.instructionData[this.domain.showSpecInstIdx].customElementsData : [];
                 this.customDataCaptureInstView = tempElements as unknown[] as SfeTipQaUiElement[];
@@ -7376,23 +7370,35 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
                 }
             });
 
-            // TODO Migration need to do alternate of html compile
-            // if (!fromCompletion) {
-            //     let self = this;
-            //     var fillElements = document.getElementsByClassName("customElement");
-            //     for (var n = 0; n < fillElements.length; n++) {
-            //         if (fillElements[n].id != 0) {
-            //             let html = angular.element(`<span ng-repeat="element in customDataCaptureInstView | filter:{elementId:${fillElements[n].id}}"><tipqaui element="element" lang="vari[0]"></tipqaui>${this.extraElementArguments()}</span>`);
-            //             if (isNaN(fillElements[n].id)) {
-            //                 html = angular.element(`<span ng-repeat="element in customDataCaptureInstView | filter:{id:'${fillElements[n].id}'}:true"><tipqaui element="element" lang="vari[0]"></tipqaui>${this.extraElementArguments()}</span>`);
-            //             }
-            //             let element = document.getElementById(fillElements[n].id);
-            //             element = angular.element(element);
-            //             element.append(html);
-            //             html = self.$compile(html)(self.scope);
-            //         }
-            //     }
-            // }
+            if(!fromCompletion) {
+                buildSpecificInstructionView(this.customDataCaptureInstView, this.memoText);
+
+                //Get data grid instances and initialize grid helpers for all the custom data calculation grids
+                let customDataCalElements: SfeTipQaUiElement[] = this.customDataCaptureInstView.filter(element => element.elementType == "customDataCalculation");
+                customDataCalElements.forEach(customDataCalcElement => {
+                    customDataCalcElement.dataGrid = findDataGridByContainerName(this.domain.customDataCalcDataGridsOnGroup, this.customDataCalcGridContainer + customDataCalcElement.elementId.toString());
+                    if (customDataCalcElement.dataGrid) {
+                        this.customDataCalcGridHelper.set(customDataCalcElement.elementId, new GridHelper(this.tipSharedService.dataService, 
+                            this.customDataCalcGridContainer + customDataCalcElement.elementId.toString(), this.customDataCalcGridGenericName + customDataCalcElement.elementId.toString(), 
+                            customDataCalcElement.dataGrid.getGridInstance()));
+                        this.domain.customElementGridComponents.set(customDataCalcElement.elementId, customDataCalcElement.dataGrid);
+                    }
+                })
+
+                //Get data grid instances and initialize grid helpers for all the time lapse info grids
+                let timeLapseElements: SfeTipQaUiElement[] = this.customDataCaptureInstView.filter(element => element.elementType == "timeLapseEvent");
+                timeLapseElements.forEach(timeLapseElement => {
+                    timeLapseElement.dataGrid = findDataGridByContainerName(this.domain.sfeTimeLapseInfoDataGridsOnGroup, 
+                        this.sfeTimeLapseInfoGridContainer + timeLapseElement.elementId.toString());
+                    if (timeLapseElement.dataGrid) {
+                        this.sfeTimeLapseInfoGridHelper.set(timeLapseElement.elementId, new GridHelper(this.tipSharedService.dataService, 
+                            this.sfeTimeLapseInfoGridContainer + timeLapseElement.elementId.toString(), this.sfeTimeLapseInfoGridGenericName, 
+                            timeLapseElement.dataGrid.getGridInstance()));
+                    }
+                })
+            }
+
+
             //this.domain.customElementsUpdated = false;
             uiLayoutUtils.setEmptyDataSourceIfNullAndDefaultValues(this.customDataCaptureInstView);
 
@@ -7627,7 +7633,7 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
     }
 
     preventNonHostStepLaborCharging(): boolean {
-        return (this.userData.businessUnitObj.gBusinessUnitExt.prvntNonHostStepLaborChrg == 'T'
+        return (this.userData.businessUnitObj.gBusinessUnitExt && this.userData.businessUnitObj.gBusinessUnitExt.prvntNonHostStepLaborChrg == 'T'
         && (this.domain.currentOperationInfo && this.domain.currentOperationInfo.woOperationStepRecord && this.domain.currentOperationInfo.woOperationStepRecord.fromHost != 'T'));
     }
 
@@ -7869,7 +7875,7 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
 
 
     createBatchClicked(groupManagementInfo?: OperationStepBatchDTO, isFromSfeInstruction: boolean = false): void {
-        if (this.userData.businessUnitObj.gBusinessUnitExt.sfeClockOnAutoPrompt === "T" && !this.isSfeViewOnlyConsideringGroupManagement(groupManagementInfo)) {
+        if (this.userData.businessUnitObj.gBusinessUnitExt && this.userData.businessUnitObj.gBusinessUnitExt.sfeClockOnAutoPrompt === "T" && !this.isSfeViewOnlyConsideringGroupManagement(groupManagementInfo)) {
             this.domain.tipSfeClockComponent.runClockOn(this.userData.loginId, this.domain, this).then(result => {
                 $log.info("checkTraceabilityClockOnCheck", result.clockedOn);
                 if (result.lessSerialValidationFailed) {

@@ -11,6 +11,7 @@ import { TipAttributeDirectivesModule } from "src/sm_client/app/common/tipAttrib
 import { DxHtmlEditorModule } from "devextreme-angular";
 import { TipZoomZoomImageModule } from "../../common/tipZoomZoomImage/tipZoomZoomImage.module";
 import { BrowserModule } from "@angular/platform-browser";
+import { SpecInstComponentModule } from "../../tipCommonComponents/specInstComponent/specInstComponent.module";
 
 @NgModule({
   imports: [
@@ -23,6 +24,7 @@ import { BrowserModule } from "@angular/platform-browser";
       TipAttributeDirectivesModule,
       DxHtmlEditorModule,
       TipZoomZoomImageModule,
+      SpecInstComponentModule,
       UIRouterModule.forChild({
         states: [
           sfeInstructionsState

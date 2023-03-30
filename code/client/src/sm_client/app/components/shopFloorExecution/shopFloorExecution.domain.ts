@@ -59,6 +59,7 @@ import { SnPwadmin } from "../../common/dataservice/domain/snPwadmin.model";
 import { SnSetupDTO } from "../../common/dataservice/dto/snSetupDTO.model";
 import { SfePwadmin } from "../../common/dataservice/domain/sfePwadmin.model";
 import { ImSetup } from "../../common/dataservice/domain/imSetup.model";
+import { SpecInstComponent } from "../tipCommonComponents/specInstComponent/specInstComponent.component";
 
 
 export type DmDomainEvents = "PROCESS_DM" | "BATCH_LOCKED" | "OP_STEP_READONLY_LOGIC_CHANGED" | "LOAD_OPERATIONS" | "GROUP_MANAGEMENT_MODAL_CLOSED" | "FOCUS_ON_INSTRUCTION_DATA_SEGMENT"
@@ -400,10 +401,11 @@ export class ShopFloorExecutionDomain extends EventQueueService<DmDomainEvents,a
     customDatCalcDataGridsOnShopData: QueryList<GridComponent>;
     invItemNumberDataGridsOnShopData: QueryList<GridComponent>;
     sfeTimeLapseDataGridsOnShopData: QueryList<GridComponent>;
-    customDataCalcDataGridsOnGroup: QueryList<GridComponent>;
-    sfeTimeLapseInfoDataGridsOnGroup: QueryList<GridComponent>;
-    customDataCalcDataGridsOnInstruction: QueryList<GridComponent>;
-    sfeTimeLapseInfoDataGridsOnInstruction: QueryList<GridComponent>;
+    customDataCalcDataGridsOnGroup: GridComponent[];
+    sfeTimeLapseInfoDataGridsOnGroup: GridComponent[];
+    customDataCalcDataGridsOnInstruction: GridComponent[];
+    sfeTimeLapseInfoDataGridsOnInstruction: GridComponent[];
+    specInstDispalyComponentForGroup: SpecInstComponent;
 
     constructor() {
         super();

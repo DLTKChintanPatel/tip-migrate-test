@@ -116,7 +116,9 @@
         </div>
         <div class="row">
             <div id="resultInstructionsAndVisImgContainer" class="col-md-12">
-                <div id="opInstDiv" class="form-control" style='min-height: 300px; overflow: auto; height: 100%'></div>
+                <div id="opInstDiv" class="form-control" style='min-height: 300px; overflow: auto; height: 100%'>
+                    <spec-inst-component #specInstDisplayForSfeInt [screenName]="'shopFloor'" [parentScope]="this"></spec-inst-component>
+                </div>
                 <tip-attachment-bar #instructionAttachment
                     class="dropup"
                     [vari]="vari"

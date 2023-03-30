@@ -2647,7 +2647,7 @@
                             <input id="selectedInventoryItemNumber" type="text" class="form-control" maxlength="60" 
                             name="none" [(ngModel)]="selectedInventoryItemNumber" (blur)="checkAndPrepInventoryItemDataOnBlur()" 
                             (keydown)="inventoryItemNumberBarcodEvent($event)" capitalize="true" autocomplete="off" 
-                            [ngClass]="{'required-field': userData.businessUnitObj.materialTransaction == 'T' && userData.businessUnitObj.gBusinessUnitExt.hostMatConsumption == 'P'}">
+                            [ngClass]="{'required-field': userData.businessUnitObj.materialTransaction == 'T' && userData.businessUnitObj.gBusinessUnitExt && userData.businessUnitObj.gBusinessUnitExt.hostMatConsumption == 'P'}">
                         </div>
                     </div>
                     <div class="row" style="padding-top: 5px;">
@@ -2722,7 +2722,7 @@
     
                     <div class="row">
                         <div class="col-md-12">
-                            <input id="selectedTransactMaterialLotCode" type="text" class="form-control" maxlength="50" name="none" [(ngModel)]="selectedLotCode" capitalize="true" autocomplete="off" [ngClass]="{'required-field': userData.businessUnitObj.materialTransaction == 'T' && userData.businessUnitObj.gBusinessUnitExt.hostMatConsumption == 'P'}">
+                            <input id="selectedTransactMaterialLotCode" type="text" class="form-control" maxlength="50" name="none" [(ngModel)]="selectedLotCode" capitalize="true" autocomplete="off" [ngClass]="{'required-field': userData.businessUnitObj.materialTransaction == 'T' && userData.businessUnitObj.gBusinessUnitExt &&  userData.businessUnitObj.gBusinessUnitExt &&  userData.businessUnitObj.gBusinessUnitExt && userData.businessUnitObj.gBusinessUnitExt.hostMatConsumption == 'P'}">
                         </div>
                     </div>
                 </div>
@@ -2754,7 +2754,7 @@
     
                     <div class="row">
                         <div class="col-md-12">
-                            <input id="selectedTransactMaterialSerialNumber" type="text" class="form-control" maxlength="50" (ngModelChange)="selectedSerialNumberChanged()" name="none" [(ngModel)]="selectedSerialNumber" capitalize="true" autocomplete="off" [ngClass]="{'required-field': userData.businessUnitObj.materialTransaction == 'T' && userData.businessUnitObj.gBusinessUnitExt.hostMatConsumption == 'P'}">
+                            <input id="selectedTransactMaterialSerialNumber" type="text" class="form-control" maxlength="50" (ngModelChange)="selectedSerialNumberChanged()" name="none" [(ngModel)]="selectedSerialNumber" capitalize="true" autocomplete="off" [ngClass]="{'required-field': userData.businessUnitObj.materialTransaction == 'T' && userData.businessUnitObj.gBusinessUnitExt &&  userData.businessUnitObj.gBusinessUnitExt.hostMatConsumption == 'P'}">
                         </div>
                     </div>
                 </div>
@@ -3528,7 +3528,9 @@
                         </div>
                         <div class="row">
                             <div id="resultInstructionsAndVisImgContainerGroupManagement" class="col-md-12">
-                                <div id="opInstDivGroupManagement" class="form-control" style='min-height: 150px; overflow: auto; height: 100%'></div>
+                                <div class="form-control" style='min-height: 150px; overflow: auto; height: 100%'>
+                                    <spec-inst-component #specInstDispalyForGroup [screenName]="'shopFloor'" [parentScope]="this"></spec-inst-component>
+                                </div>
                                 <tip-attachment-bar #instructionAttachment
                                     class="dropup"
                                     [vari]="vari"

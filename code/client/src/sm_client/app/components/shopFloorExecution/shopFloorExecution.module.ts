@@ -34,6 +34,7 @@ import { SfeInstructionsModule } from "./sfeInstructions/sfeInstructions.module"
 import { TipSfeIncompleteOperationModule } from "../common/tipSfeIncompleteOperation/tipSfeIncompleteOperation.module";
 import { SfeOrderStatusModule } from "./sfeOrderStatus/sfeOrderStatus.module";
 import { SfeTraceableElementTransactionsModule } from "./sfeTransactions/sfeTraceableElementTransactions.module";
+import { SpecInstComponentModule } from "../tipCommonComponents/specInstComponent/specInstComponent.module";
 
 @NgModule({
     imports: [
@@ -69,6 +70,7 @@ import { SfeTraceableElementTransactionsModule } from "./sfeTransactions/sfeTrac
         TipSfeIncompleteOperationModule,
         SfeOrderStatusModule,
         SfeTraceableElementTransactionsModule,
+        SpecInstComponentModule,
         UIRouterModule.forChild({
             states: [
                 shopFloorExecutionState
