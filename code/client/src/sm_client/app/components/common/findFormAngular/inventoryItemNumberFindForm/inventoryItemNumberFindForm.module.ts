@@ -1,10 +1,10 @@
 import { NgModule } from "@angular/core";
 import { FormsModule } from "@angular/forms";
 import { BrowserModule } from "@angular/platform-browser";
-import { FindFormModule } from "../findForm/findForm.module";
-import { FindFormButtonRowModule } from "../findForm/findFormButtonRow/findFormButtonRow.module";
+import { FindFormModule } from "../genericFindForm/findForm.module";
+import { FindFormButtonRowModule } from "../genericFindForm/findFormButtonRow/findFormButtonRow.module";
 import { InventoryItemNumberFindFormComponent } from "./inventoryItemNumberFindForm.component";
-import { FindFormGridModule } from "../findForm/findFormGrid/findFormGrid.module";
+import { FindFormGridModule } from "../genericFindForm/findFormGrid/findFormGrid.module";
 import { PoNumberFindFormModule } from "../poNumberFindForm/poNumberFindForm.module";
 import { ReceiverFindFormModule } from "../receiverFindForm/receiverFindForm.module";
 import { WorkOrderFindFormModule } from "../workOrderFindForm/workOrderFindForm.module";

@@ -5,7 +5,7 @@ import { NgModule } from "@angular/core";
 import { FormsModule } from "@angular/forms";
 import { UIRouterModule } from "@uirouter/angular";
 import { GridModule } from "../../../../../tipBasicComponents/grid/grid.module";
-import { FindFormModule } from "../../../../../common/findFormAngular/findForm/findForm.module";
+import { FindFormModule } from "../../../../../common/findFormAngular/genericFindForm/findForm.module";
 import { AcSecurityGroupCmTypeRelComponent } from "./acSecurityGroupCmTypeRel.component";
 import { acSecurityGroupCmTypeRelState } from "./acSecurityGroupCmTypeRel.state";
 import { TipAttributeDirectivesModule } from "../../../../../../common/tipAttributeDirectives/tipAttributeDirectives.module";
