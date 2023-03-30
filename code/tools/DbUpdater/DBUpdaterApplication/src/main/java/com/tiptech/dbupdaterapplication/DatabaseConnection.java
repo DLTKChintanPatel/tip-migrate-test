@@ -329,8 +329,10 @@ public class DatabaseConnection {
                     sqlCommand = "sqlcmd -S " + serverName + "  -U  " + connectionSettings.getUserName() + "  -P " + connectionSettings.getPassword() + " -d " + connectionSettings.getDatabaseName() +
                             " -i \"" + file.getAbsolutePath() + "\" -I  -b -r ";
                 }
+                Log.appendLog("DB connection string: " + "sqlcmd -S " + serverName + "  -U  " + connectionSettings.getUserName() + "  -P " + connectionSettings.getPassword() + " -d " + connectionSettings.getDatabaseName());
             } else {
                 sqlCommand = "sqlplus -S "+ connectionSettings.getUserName() +"/"+connectionSettings.getPassword()+"@"+ serverName;
+                Log.appendLog("DB connection string: " + "sqlplus -S " + connectionSettings.getUserName() +"/"+ "<password>" +"@"+ serverName);
             }
             Log.appendLog("About to establish DB connection");
             if(Settings.os.contains("win")) {
