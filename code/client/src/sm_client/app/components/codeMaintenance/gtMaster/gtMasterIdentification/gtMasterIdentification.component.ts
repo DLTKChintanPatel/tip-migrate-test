@@ -116,7 +116,6 @@ export class GtMasterIdentificationComponent extends GtMasterCommonController im
         this.loginIdFindForm.componentSetter(element);
     }
     
-    dataSegmentFindForm = new LazyLoadedChildHelper<DataSegmentFindFormComponent>();
     @ViewChild(DataSegmentFindFormComponent) set dataSegmentFindFormInit(element: DataSegmentFindFormComponent) {
         this.dataSegmentFindForm.componentSetter(element);
     }

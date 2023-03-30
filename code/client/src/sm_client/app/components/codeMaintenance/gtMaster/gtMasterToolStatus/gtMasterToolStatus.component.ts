@@ -27,6 +27,7 @@ import { LoadLayoutRequestDTO } from 'src/sm_client/app/common/dataservice/dto/l
 import { SaveLayoutRequestDTO } from 'src/sm_client/app/common/dataservice/dto/saveLayoutRequestDTO.model';
 import { GtTypeDomain } from '../../gtType/gtType.domain';
 import { TipZoomMemoFormComponent } from '../../../common/tipZoomMemoForm/tipZoomMemoForm.component';
+import { TipAdminUiDrawerComponent } from '../../../tipBasicComponents/tip-admin-ui-drawer/tip-admin-ui-drawer.component';
 
 @Component({
     selector: 'gt-master-tool-status',
@@ -71,8 +72,13 @@ export class GtMasterToolStatusComponent extends GtMasterCommonController implem
         this.departmentFindForm.componentSetter(element);
     }
 
-    dataSegmentFindForm = new LazyLoadedChildHelper<DataSegmentFindFormComponent>();
-    @ViewChild(DataSegmentFindFormComponent) set dataSegmentFindFormInit(element: DataSegmentFindFormComponent) {
+    @ViewChild(TipAdminUiDrawerComponent) set adminUiDrawerInit(element: TipAdminUiDrawerComponent) {
+        if(element) {
+            element.handleAdminUIPaneOpenClose('GTMasterIdentificationParentId', false);
+        }
+    }   
+
+    @ViewChild(DataSegmentFindFormComponent) set dataSegmentFindFormComponentInit(element: DataSegmentFindFormComponent) {
         this.dataSegmentFindForm.componentSetter(element);
     }
 

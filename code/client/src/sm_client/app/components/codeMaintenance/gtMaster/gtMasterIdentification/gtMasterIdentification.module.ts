@@ -31,7 +31,6 @@ import { PoNumberFindFormModule } from "../../../common/findFormAngular/poNumber
         TipZoomMemoFormModule,
         TipAdminUiDrawerModule,
         TipUiSortableModule,
-        DataSegmentFindFormModule,
         TipQaUiModule,
         PartNumberFindFormModule,
         ManufacturerFindFormModule,

@@ -64,7 +64,6 @@ export class GtMasterPropertyRecordComponent extends GtMasterCommonController im
         this.departmentFindForm.componentSetter(element);
     }
 
-    dataSegmentFindForm = new LazyLoadedChildHelper<DataSegmentFindFormComponent>();
     @ViewChild(DataSegmentFindFormComponent) set dataSegmentFindFormInit(element: DataSegmentFindFormComponent) {
         this.dataSegmentFindForm.componentSetter(element);
     }

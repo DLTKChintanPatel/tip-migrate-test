@@ -25,6 +25,7 @@ import { SupplierFindFormComponent, SupplierFindFormEvent } from '../../../commo
 import { AssetFamilyFindFormComponent, AssetFamilyFindFormEvent } from '../../../common/findFormAngular/assetFamilyFindForm/assetFamilyFindForm.component';
 import { GtTypeDomain } from '../../gtType/gtType.domain';
 import { TipZoomMemoFormComponent } from '../../../common/tipZoomMemoForm/tipZoomMemoForm.component';
+import { DataSegmentFindFormComponent } from '../../../common/findFormAngular/dataSegmentFindForm/dataSegmentFindForm.component';
 
 @Component({
     selector: 'gt-master-calibration',
@@ -69,6 +70,10 @@ export class GtMasterCalibrationComponent extends GtMasterCommonController imple
             element.handleAdminUIPaneOpenClose('GTMasterIdentificationParentId', false);
         }
     }   
+
+    @ViewChild(DataSegmentFindFormComponent) set dataSegmentFindFormComponentInit(element: DataSegmentFindFormComponent) {
+        this.dataSegmentFindForm.componentSetter(element);
+    }
 
     constructor(private gtMasterCalibrationService: GtMasterCalibrationService, public gtMasterService: GtMasterService, 
         public domain: GtMasterDomain, 

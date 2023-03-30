@@ -33,6 +33,8 @@ import { GtMasterRequestDTO } from 'src/sm_client/app/common/dataservice/dto/gtM
 import { GtTypeDomain } from '../gtType/gtType.domain';
 import { CustomElementDTO } from 'src/sm_client/app/common/dataservice/dto/customElementDTO.model';
 import { MESSAGE_DIALOG_BOX } from '../../common/enums-angular';
+import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
+import { DataSegmentFindFormComponent, DataSegmentFindFormEvent } from '../../common/findFormAngular/dataSegmentFindForm/dataSegmentFindForm.component';
 
 export class GtMasterCommonController extends BaseComponentController  {
     gtType: GtType;
@@ -53,7 +55,7 @@ export class GtMasterCommonController extends BaseComponentController  {
     isCustomElementUpdated: boolean;
     GTDrawerView: TipQaUiElement[] = [];
     creationDisabled: boolean;
-
+    dataSegmentFindForm = new LazyLoadedChildHelper<DataSegmentFindFormComponent>();
 
     constructor(public name: string, 
         public gtMasterService: GtMasterService,
@@ -420,17 +422,17 @@ export class GtMasterCommonController extends BaseComponentController  {
 
     /**Called when user click on Add Data segment from GT Type setup */
     addDataSegment() {
-        // this.findFormLoaded.dataSegmentFindForm = true;
-        setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
-            let findFormParams = {
-                "appliesTo": "GT"
-            };
-            // openDataSegmentFindForm(this, false, findFormParams, this.timeout);
-        }, 0);
+        this.dataSegmentFindForm.loadComponent()
+            .then(element => {
+                let findFormParams = {
+                    "appliesTo": "GT"
+                };
+                element.showFindForm(findFormParams, false, false, false, true);
+            });
     }
 
     /**Called when user click on Ok button in data segment find form*/
-    dataSegmentFindFormGridClickOK(selectedRow) {
+    dataSegmentFindFormGridClickOK(selectedRow: DataSegmentFindFormEvent) {
         let selectedElements = selectedRow.length > 0 ? selectedRow : null;
         if (selectedElements) {
             for (let i = 0; i < selectedElements.length; i++) {
