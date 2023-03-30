@@ -5,7 +5,7 @@ import { NgModule } from "@angular/core";
 import { FormsModule } from "@angular/forms";
 import { UIRouterModule } from "@uirouter/angular";
 import { DepartmentFindFormModule } from "../../../common/findFormAngular/departmentFindForm/departmentFindForm.module";
-import { FindFormModule } from "../../../common/findFormAngular/findForm/findForm.module";
+import { FindFormModule } from "../../../common/findFormAngular/genericFindForm/findForm.module";
 import { OperationFindFormModule } from "../../../common/findFormAngular/operationFindForm/operationFindForm.module";
 import { WorkCenterFindFormModule } from "../../../common/findFormAngular/workCenterFindForm/workCenterFindForm.module";
 import { GridModule } from "../../../tipBasicComponents/grid/grid.module";
