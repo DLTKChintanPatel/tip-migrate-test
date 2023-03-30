@@ -236,7 +236,7 @@ export class ShopFloorExecutionDomain extends EventQueueService<DmDomainEvents,a
     selectedGroupOperationListRows: ShopFloorWorkOrderItem[];
     operationListModifiedNotApproved: any[];
     batchToSerialNumsMap: Map<string, SfeBatchToSerialNums[]>;
-    currentBatchSerialNumbers: any[];
+    currentBatchSerialNumbers: GSerialAssign[];
     serialNumbersInfoFetchedForCompletion: boolean;
     notCompletedSerials: string[];
     currentSelectedBatchIndex: number;

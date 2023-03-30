@@ -3612,7 +3612,7 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
                                 this.domain.batchNumbers.push(batch);
                                 if (batchRecord.serialNumbersAssociatedToBatch
                                     && batchRecord.serialNumbersAssociatedToBatch.length > 0) {
-                                    this.domain.batchToSerialNumsMap[batch] = batchRecord.serialNumbersAssociatedToBatch;
+                                    this.domain.batchToSerialNumsMap.set(batch, batchRecord.serialNumbersAssociatedToBatch);
                                 }
                             });
                             if (data.updatedGroup) {
@@ -4759,7 +4759,7 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
                 if (groupManagementInfo) {
                     groupManagementInfo.quantity = serialNumberList.length;
                 }
-                this.domain.batchToSerialNumsMap[this.domain.currentSelectedBatch.batchNumber] = [];
+                this.domain.batchToSerialNumsMap.set(this.domain.currentSelectedBatch.batchNumber, []);
                 this.formBatchToSerialNumsRelation(serialNumberList);
                 this.setCurrentBatchSerialNumbers();
                 this.updateDataSegmentsAccordingToBatchQuantity();
@@ -4796,8 +4796,9 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
 
     formBatchToSerialNumsRelation(assignedSerials: string[]): void {
         if (!objectIsEmpty(this.domain.currentSelectedBatch)) {
-            this.domain.batchToSerialNumsMap[this.domain.currentSelectedBatch.batchNumber] = this.domain.batchToSerialNumsMap[this.domain.currentSelectedBatch.batchNumber]
-                ? this.domain.batchToSerialNumsMap[this.domain.currentSelectedBatch.batchNumber] : [];
+            if (!this.domain.batchToSerialNumsMap.has(this.domain.currentSelectedBatch.batchNumber)) {
+                this.domain.batchToSerialNumsMap.set(this.domain.currentSelectedBatch.batchNumber, [])
+            }
             assignedSerials.forEach(serial => {
                 let gSerialAssignPk = this.domain.workOrderSerialNumbers.find(function(x) {
                     return x.serialnum == serial;
@@ -4806,7 +4807,7 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
                 relationRecord.sfeBatchRecordsPk = this.domain.currentSelectedBatch.sfeBatchRecordsPk;
                 relationRecord.gSerialAssignPk = gSerialAssignPk;
                 relationRecord.rStatus = "A";
-                this.domain.batchToSerialNumsMap[this.domain.currentSelectedBatch.batchNumber].push(relationRecord);
+                this.domain.batchToSerialNumsMap.get(this.domain.currentSelectedBatch.batchNumber).push(relationRecord);
             });
         }
     }
@@ -8171,8 +8172,8 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
         if (this.domain.workOrderSerialNumbers && this.domain.workOrderSerialNumbers.length > 0) {
             let serials = [];
             this.domain.batchList.forEach(batchRecord =>  {
-                if (this.domain.currentSelectedBatch.batchNumber != batchRecord.batchNumber && this.domain.batchToSerialNumsMap[batchRecord.batchNumber] != null) {
-                    let batchSerialRecords = this.domain.batchToSerialNumsMap[batchRecord.batchNumber]
+                if (this.domain.currentSelectedBatch.batchNumber != batchRecord.batchNumber && this.domain.batchToSerialNumsMap.has(batchRecord.batchNumber)) {
+                    let batchSerialRecords = this.domain.batchToSerialNumsMap.get(batchRecord.batchNumber)
                         .map(record => record.gSerialAssignPk);
                     let batchSerials = this.domain.workOrderSerialNumbers.filter(function(x) {
                         return batchSerialRecords.includes(x.gserialAssignPk);
@@ -8966,7 +8967,7 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
             let serialRecord = this.domain.workOrderSerialNumbers.find(x => x.serialnum == serial);
             if (serialRecord != null) {
                 for (let index in this.domain.batchList) {
-                    let batchSerials = this.domain.batchToSerialNumsMap[this.domain.batchList[index].batchNumber];
+                    let batchSerials = this.domain.batchToSerialNumsMap.get(this.domain.batchList[index].batchNumber);
                     if (batchSerials && batchSerials.length > 0) {
                         let serialRelation = batchSerials.find(x => x.gSerialAssignPk == serialRecord.gserialAssignPk);
                         if (serialRelation != null) {
