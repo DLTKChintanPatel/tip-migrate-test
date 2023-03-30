@@ -270,6 +270,50 @@ export class WorkInstructionCommonController extends  BaseComponentController  {
         }
     }
 
+    getWoStepRelation ( req ) {
+        let deferred = $.Deferred();
+        let params = {
+            "workOrder":    req.workOrder,
+            // "routeRev":     req.routeRev,
+            "businessUnit": this.userData.businessUnit
+        };
+
+        this.dataService.getWoOpStepRel( params )
+            .then( data => {
+                $log.info( 'operationList: ', data );
+                if ( data.data.message ) {
+                    this.warningMessage = data.data.message;
+                    showModal( '#generalWorkInstructionWarningModal' );
+                    deferred.reject(false);
+                } else {
+                    this.domain.workInstructions.opListGridData = data.data.woOpStepList;
+                    this.domain.dispatchEvent("OP_STEP_LIST_CHANGED");
+                    deferred.resolve(true);
+                }
+            } );
+        return deferred.promise;
+    }
+
+    getWorkOrderSpecificInstructionList(selectedRecord) {
+        this.clearSpecificInstructionDomain();
+        let params = {
+            "businessUnit": this.userData.businessUnit,
+            "planNumber":   selectedRecord ? selectedRecord.planNumber : null,
+            "planRevision": selectedRecord ? selectedRecord.planRevision : null,
+            "workOrder":    selectedRecord ? selectedRecord.workOrder : null,
+        };
+        this.dataService.getWorkinstructionListForWorkOrder( params )
+            .then( data => {
+                $log.info( 'workInstruction: ', data );
+                if ( data.data.message ) {
+                    this.warningMessage = data.data.message;
+                    showModal( '#generalWorkInstructionWarningModal' );
+                } else {
+                    this.domain.workInstructions.specificInstructionList = data.data.specInstructionList;
+                }
+            } );
+    }
+
     // loadUILayout(params : LoadLayoutRequestDTO){
     //     super.loadUILayout(params);
     // }   

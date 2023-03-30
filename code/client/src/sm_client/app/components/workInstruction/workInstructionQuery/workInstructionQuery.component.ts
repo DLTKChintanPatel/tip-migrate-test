@@ -239,7 +239,10 @@ export class WorkInstructionQueryComponent extends WorkInstructionCommonControll
     updateQueryData(type) {
         this.domain.queryData = {};
         this.domain.dataObject = {};
-        this.domain.workInstructions = {};
+        this.domain.workInstructions = {
+            header: {},
+            selectedWo:{},
+        };
         this.domain.workInstructions.header = {};
         this.domain.workInstructions.queryType = type;
         this.domain.workInstructions.disallowApprove = true;
@@ -249,8 +252,10 @@ export class WorkInstructionQueryComponent extends WorkInstructionCommonControll
         if (this.domain.queryData.workCenter) {
             this.dataService.addMRUEntry('workCenterMRU', this.domain.queryData.workCenter);
         }
-        this.domain.workInstructions = {};
-        this.domain.workInstructions.header = {};
+        this.domain.workInstructions = {
+            header: {},
+            selectedWo:{},
+        };
         this.domain.workInstructions.queryType = "routing";
         this.domain.queryData.routingTypeList = this.getQueryRoutingTypeList();
 
@@ -400,8 +405,10 @@ export class WorkInstructionQueryComponent extends WorkInstructionCommonControll
     }
 
     queryApply() {
-        this.domain.workInstructions = {};
-        this.domain.workInstructions.header = {};
+        this.domain.workInstructions = {
+            header: {},
+            selectedWo:{},
+        };
         this.domain.workInstructions.queryType = "workOrder";
         this.domain.selectedRouting = null;
         let params = this.setBaseParams();

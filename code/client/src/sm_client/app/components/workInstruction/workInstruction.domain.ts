@@ -140,7 +140,10 @@ export class WorkInstructionDomain extends EventQueueService<WorkInstructionDoma
         // this.newRecord = false;
         this.recordEdited = false;
         // this.screenIsViewOnly = false;
-        // this.workInstructions = {};
+        this.workInstructions = {
+            header: {},
+            selectedWo:{},
+        };
         this.active = true;
         this.moduleSetupCanEdit = false;
         this.canEditCurrentOperationStep = true;

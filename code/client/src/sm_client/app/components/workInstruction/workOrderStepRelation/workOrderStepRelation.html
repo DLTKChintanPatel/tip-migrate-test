@@ -15,7 +15,7 @@
 </div>
 
 <!-- <tip-splitter orientation="horizontal" pagescope="vm" id="workOrderStepSplitter" after-drag="afterSplitterDrag()"> -->
-    <!-- <tip-pane min-size="0">
+    <!-- <tip-pane min-size="0"> -->
         <div id="operationStepsView" style="height:100%;z-index: 1;overflow-x: hidden;transition: 0.5s;">
             <div class="white-bk" style="margin-bottom: 100px">
                 <div class="row">
@@ -60,6 +60,7 @@
                 <div class="row">
                     <div class="col-xs-12">
                         <tip-grid-angular
+                            #workOrderStepGrid
                             [gridContainer]="workOrderStepGridContainer"
                             [gridConfig]="gridListConfig"
                             [results]="opStepListGridData"
@@ -99,8 +100,8 @@
                 </div>
             </div>
         </div>
-    </tip-pane>
-    <tip-pane min-size="10">
+    <!-- </tip-pane>
+    <tip-pane min-size="10"> -->
         <div class="Header-drawable-wrapper">
             <ul class="nav nav-tabs" role="tablist">
                 <li id="workInstructionSpecificInstructions" role="presentation" uiSrefActive="{'active': 'app.workinstruction.workordersteprelation.workorderstepspecificinstructions.**'}" style="max-width:18em">
@@ -111,7 +112,7 @@
                     </a>
                 </li>
                 <li id="workInstructionIpSpecificCriteria" role="presentation" uiSrefActive="{'active': 'app.workinstruction.workordersteprelation.workorderstepspecificcriteria.**'}" style="max-width:18em" *ngIf="domain.ipSetup.inclIpSpecCritInSfe == 'T'">
-                    <a id="sfe_workinstruction_ipspecificcriteria" attr.title="{{vari[0].IP_SPECIFIC_CRITERIA}}" class="inner_tab wrap-lablel" uiSref="app.workinstruction.workordersteprelation.workorderstepspecificcriteria.workorderstepspeccritlist({ accessType: domain.accessType })"
+                    <a id="sfe_workinstruction_ipspecificcriteria" attr.title="{{vari[0].IP_SPECIFIC_CRITERIA}}" class="inner_tab wrap-lablel" uiSref="app.workinstruction.workordersteprelation.workorderstepspecificcriteria.workorderstepspeccritlist"
                         aria-controls="tab_disposition"                                                                                                         
                         role="tab">
                         {{vari[0].IP_SPECIFIC_CRITERIA}}
@@ -120,7 +121,7 @@
             </ul>
             <ui-view></ui-view>
         </div>
-    </tip-pane> -->
+   <!-- </tip-pane> -->
 <!-- </tip-splitter> -->
 
 
@@ -175,6 +176,7 @@
             </div>
             <div class="modal-body">
                 <tip-grid-angular
+                    #selectCopyStepsGrid
                     [gridContainer]="selectCopyStepsGridContainer"
                     [gridConfig]="selectCopyStepsGridConfig"
                     [results]="selectCopyStepsGridData"

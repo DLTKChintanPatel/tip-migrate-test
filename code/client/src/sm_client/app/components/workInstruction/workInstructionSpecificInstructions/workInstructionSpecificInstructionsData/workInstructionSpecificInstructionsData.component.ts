@@ -113,6 +113,7 @@ export class WorkInstructionSpecificInstructionsDataComponent extends BaseCompon
         this.buildElementsList = {};
         this.originalTimeLapseEvents = [];
         this.customDataCaptureView = [];
+        this.specificInstructionAuditTrailSelectedRecord = {};
         this.summernoteDisabled = true;
         this.htmlElementTemp = "";
         this.visibleAttachSettings = {
@@ -176,7 +177,7 @@ export class WorkInstructionSpecificInstructionsDataComponent extends BaseCompon
             this.specificAttachSettings
         ];
         this.setSpecificInstructionData();
-        this.initializeCustomVariable();
+        //this.initializeCustomVariable();
         var self = this;
 
         this.summerNoteFonts = [ "Arial", "Courier New", "Georgia", "Impact", "Lucida Console", "Open Sans", "Tahoma", "Times New Roman", "Verdana" ];

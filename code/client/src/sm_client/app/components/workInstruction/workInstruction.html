@@ -47,7 +47,8 @@
                     <div class="col-sm-12  has-feedback">
                         <label>{{vari[0].PLANNING_APPROVAL_TYPE}}</label>
                         <span>
-                            <select [(ngModel)]="domain.planningApprovalType" (change)="planApprovalTypeChanged()" (blur)="planApprovalTypeSave()"  [disabled]="domain.workInstructions.header.approvalStatus != 'NEW' || (domain.sfeSetup.alwEditApprType == 'F')" class="form-control input" id="approvalTypeList" *ngFor="let approvalType of planApprovalTypes">
+                            <select [(ngModel)]="domain.planningApprovalType" (change)="planApprovalTypeChanged()" (blur)="planApprovalTypeSave()"  [disabled]="domain.workInstructions.header.approvalStatus != 'NEW' || (domain.sfeSetup.alwEditApprType == 'F')" class="form-control input" id="approvalTypeList">
+                                <option *ngFor="let approvalType of planApprovalTypes">{{approvalType}}</option>
                             </select>
                         </span>
                     </div>

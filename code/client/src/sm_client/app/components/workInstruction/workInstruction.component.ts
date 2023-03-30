@@ -90,8 +90,10 @@ export class WorkInstructionController extends WorkInstructionCommonController i
         }
 
         if ( !this.domain.workInstructions ) {
-            this.domain.workInstructions = {};
-            this.domain.workInstructions.header = {};
+            this.domain.workInstructions = {
+                header: {},
+                selectedWo:{},
+            };
             this.clearSpecificInstructionDomain();
         }
 
@@ -428,8 +430,10 @@ export class WorkInstructionController extends WorkInstructionCommonController i
     clear ( type ) {
         this.queryData = [];
         this.dataObject = {};
-        this.domain.workInstructions = {};
-        this.domain.workInstructions.header = {};
+        this.domain.workInstructions = {
+            header: {},
+            selectedWo:{},
+        };
         this.domain.workInstructions.queryType = type;
         this.domain.dispatchEvent( 'WORK_INSTRUCTIONS_CLEARED' );
     }

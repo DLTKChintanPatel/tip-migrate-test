@@ -1,12 +1,12 @@
 <div class="white-bk">
     <div class="row">
         <div class="col-md-2">
-            <input type="radio" (change)="updateQueryData(domain.workInstructions.queryType)" [(ngModel)]="domain.workInstructions.queryType" value="routing"
+            <input type="radio" (change)="updateQueryData(domain.workInstructions.queryType)" [(ngModel)]="domain.workInstructions.queryType" name="none" value="routing"
             (focus)="helpModalListener(vari[0].MANAGE_BY_ROUTING, 'MANAGE_BY_ROUTING', '11212bdd27ffbe8c36c952db99cb24a870a023075fd70a684d2238372b530026:0')">
             <label> {{vari[0].MANAGE_BY_ROUTING}}</label>
         </div>
         <div class="col-md-2">
-            <input type="radio" (change)="updateQueryData(domain.workInstructions.queryType)" [(ngModel)]="domain.workInstructions.queryType" value="workOrder"
+            <input type="radio" (change)="updateQueryData(domain.workInstructions.queryType)" [(ngModel)]="domain.workInstructions.queryType" name="none" value="workOrder"
             (focus)="helpModalListener(vari[0].MANAGE_BY_WORK_ORDER, 'MANAGE_BY_WORK_ORDER', '11212bdd27ffbe8c36c952db99cb24a870a023075fd70a684d2238372b530026:1')">
             <label> {{vari[0].MANAGE_BY_WORK_ORDER}}</label>
         </div>
@@ -37,7 +37,7 @@
                         <div class="row">
                             <div class="col-md-6">
                                 <label class="wrap-lablel" attr.title="{{vari[0].ROUTING_NUMBER}}" >{{vari[0].ROUTING_NUMBER}}</label>
-                                <input type="text" validate-number class="form-control" [(ngModel)]="domain.queryData.routingNumber" (focus)="helpModalListener(vari[0].ROUTING_NUMBER, 'Routing_Number', '11212bdd27ffbe8c36c952db99cb24a870a023075fd70a684d2238372b530026:4')">
+                                <input type="text" validate-number class="form-control" [(ngModel)]="domain.queryData.routingNumber" name="none" (focus)="helpModalListener(vari[0].ROUTING_NUMBER, 'Routing_Number', '11212bdd27ffbe8c36c952db99cb24a870a023075fd70a684d2238372b530026:4')">
                             </div>
                             <div class="col-md-6" style="padding-top: 20px">
                                 <dx-check-box (onValueChanged)="checkBoxToggled($event)" id="routingReleased" name="routingReleased" [(value)]="domain.queryData.routingReleased" 
@@ -49,7 +49,7 @@
                         <div class="row">
                             <div class="col-md-6">
                                 <label class="wrap-lablel" attr.title="{{vari[0].ROUTE_REVISION}}" >{{vari[0].ROUTE_REVISION}}</label>
-                                <input type="text" validate-number class="form-control" [(ngModel)]="domain.queryData.routeRev" (focus)="helpModalListener(vari[0].ROUTE_REVISION, 'Route_Revision', '11212bdd27ffbe8c36c952db99cb24a870a023075fd70a684d2238372b530026:5')">
+                                <input type="text" validate-number class="form-control" name="none" [(ngModel)]="domain.queryData.routeRev" (focus)="helpModalListener(vari[0].ROUTE_REVISION, 'Route_Revision', '11212bdd27ffbe8c36c952db99cb24a870a023075fd70a684d2238372b530026:5')">
                             </div>
                             <div class="col-md-6">
                                 <label class="wrap-lablel" attr.title="{{vari[0].MRP_REVISION}}" >{{vari[0].MRP_REVISION}}</label>
@@ -86,11 +86,11 @@
                                     <div class="row">
                                         <div class="col-md-12">
                                             <label class="wrap-lablel" attr.title="{{vari[0].FROM}}" >{{vari[0].FROM}}</label>
-                                            <input type="date" class="form-control" [(ngModel)]="domain.queryData.dateRevisedFrom" (focus)="helpModalListener(vari[0].FROM, 'Date_Revised_or_Date_Reviewed', '11212bdd27ffbe8c36c952db99cb24a870a023075fd70a684d2238372b530026:11')">
+                                            <input type="date" class="form-control" [(ngModel)]="domain.queryData.dateRevisedFrom" name="none" (focus)="helpModalListener(vari[0].FROM, 'Date_Revised_or_Date_Reviewed', '11212bdd27ffbe8c36c952db99cb24a870a023075fd70a684d2238372b530026:11')">
                                         </div>
                                         <div class="col-md-12">
                                             <label class="wrap-lablel" attr.title="{{vari[0].TO}}" >{{vari[0].TO}}</label>
-                                            <input type="date" class="form-control" [(ngModel)]="domain.queryData.dateRevisedTo" (focus)="helpModalListener(vari[0].TO, 'Date_Revised_or_Date_Reviewed', '11212bdd27ffbe8c36c952db99cb24a870a023075fd70a684d2238372b530026:12')">
+                                            <input type="date" class="form-control" [(ngModel)]="domain.queryData.dateRevisedTo" name="none" (focus)="helpModalListener(vari[0].TO, 'Date_Revised_or_Date_Reviewed', '11212bdd27ffbe8c36c952db99cb24a870a023075fd70a684d2238372b530026:12')">
                                         </div>
                                     </div>
                                 </fieldset>
@@ -147,7 +147,7 @@
                                 <label class="wrap-lablel" attr.title="{{vari[0].WORK_CENTER}}" >{{vari[0].WORK_CENTER}}</label>
                                 <input type="text" class="form-control" list="workCenterMRUList" [(ngModel)]="domain.queryData.workCenter" name="none" autocomplete="off" (focus)="helpModalListener(vari[0].WORK_CENTER, 'Work_Center', '11212bdd27ffbe8c36c952db99cb24a870a023075fd70a684d2238372b530026:19')">
                                 <datalist id="workCenterMRUList">
-                                    <option *ngFor="let workCenterMRUData in workCenterMRUValues" value="{{workCenterMRUData}}"></option>
+                                    <option *ngFor="let workCenterMRUData of workCenterMRUValues" value="{{workCenterMRUData}}"></option>
                                 </datalist>
                                 <span (click)="openWorkCenter()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); margin-top: 20px" class="form-control-feedback">
                                     <i class="fa fa-ellipsis-v"></i>
@@ -214,9 +214,9 @@
                 <div class="row">
                     <div class="col-sm-12 col-md-4 col-lg-4 has-feedback">
                         <label for="mdWorkOrder" >{{vari[0].WORK_ORDER}}</label>
-                        <input class="form-control   input-sm uppercase" list="workOrderMRUList" [(ngModel)]="domain.dataObject.mdWorkOrder" capitalize="true" (focus)="helpModalListener(vari[0].WORK_ORDER, 'Work_Order', '11212bdd27ffbe8c36c952db99cb24a870a023075fd70a684d2238372b530026:24')">
+                        <input class="form-control   input-sm uppercase" list="workOrderMRUList" [(ngModel)]="domain.dataObject.mdWorkOrder" name="none" capitalize="true" (focus)="helpModalListener(vari[0].WORK_ORDER, 'Work_Order', '11212bdd27ffbe8c36c952db99cb24a870a023075fd70a684d2238372b530026:24')">
                         <datalist id="workOrderMRUList">
-                            <option *ngFor="let mruData in workOrderMRUValues" value="{{mruData}}"></option>
+                            <option *ngFor="let mruData of workOrderMRUValues" value="{{mruData}}"></option>
                         </datalist>
                         <span (click)="queryWorkOrder()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)"
                             class="form-control-feedback">
@@ -225,7 +225,7 @@
                     </div>
                     <div class="col-sm-12 col-md-4 col-lg-4">
                         <label for="mdWOStatus" >{{vari[0].WO_STATUS}}</label>
-                        <select [(ngModel)]="domain.dataObject.mdWOStatus" class="form-control input-sm" 
+                        <select [(ngModel)]="domain.dataObject.mdWOStatus" name="none" class="form-control input-sm" 
                         (focus)="helpModalListener(vari[0].WO_STATUS, 'Work_Order_Status', '11212bdd27ffbe8c36c952db99cb24a870a023075fd70a684d2238372b530026:25')">
                         <option *ngFor="let obj of workOrderStatusList" [value]="obj.key">{{obj.display}}</option>
                         </select>
@@ -233,7 +233,7 @@
                     </div>
                     <div class="col-sm-12 col-md-4 col-lg-4 has-feedback">
                         <label for="mdWOType" >{{vari[0].WORK_ORDER_TYPE}}</label>
-                        <input class="form-control   input-sm" [(ngModel)]="domain.dataObject.mdWOType" capitalize="true" (focus)="helpModalListener(vari[0].WORK_ORDER_TYPE, 'Work_Order_Type', '11212bdd27ffbe8c36c952db99cb24a870a023075fd70a684d2238372b530026:26')">
+                        <input class="form-control   input-sm" [(ngModel)]="domain.dataObject.mdWOType"  name="none" capitalize="true" (focus)="helpModalListener(vari[0].WORK_ORDER_TYPE, 'Work_Order_Type', '11212bdd27ffbe8c36c952db99cb24a870a023075fd70a684d2238372b530026:26')">
                         <span (click)="openWorkOrderTypeFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback">
                             <i class="fa fa-ellipsis-v"></i>
                         </span>
@@ -243,9 +243,9 @@
                 <div class="row">
                     <div class="col-sm-12 col-md-4 col-lg-4 has-feedback">
                         <label for="mdPartNumber" >{{vari[0].PART_NUMBER}}</label>
-                        <input class="form-control   input-sm" list="partNumberMRUList" [(ngModel)]="domain.dataObject.mdPartNumber" capitalize="true" (focus)="helpModalListener(vari[0].PART_NUMBER, 'Part_Number', '11212bdd27ffbe8c36c952db99cb24a870a023075fd70a684d2238372b530026:27')">
+                        <input class="form-control   input-sm" list="partNumberMRUList" [(ngModel)]="domain.dataObject.mdPartNumber" name="none" capitalize="true" (focus)="helpModalListener(vari[0].PART_NUMBER, 'Part_Number', '11212bdd27ffbe8c36c952db99cb24a870a023075fd70a684d2238372b530026:27')">
                         <datalist id="partNumberMRUList">
-                            <option *ngFor="let partNumberMRUData in partNumberMRUValues" value="{{partNumberMRUData}}"></option>
+                            <option *ngFor="let partNumberMRUData of partNumberMRUValues" value="{{partNumberMRUData}}"></option>
                         </datalist>
                         <span (click)="insertPartNumber()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback">
                             <i class="fa fa-ellipsis-v"></i>
@@ -253,29 +253,29 @@
                     </div>
                     <div class="col-sm-12 col-md-4 col-lg-4">
                         <label for="mdPartRevision" >{{vari[0].PART_REVISION}}</label>
-                        <input class="form-control   input-sm" [(ngModel)]="domain.dataObject.mdPartRevision" capitalize="true" (focus)="helpModalListener(vari[0].PART_REVISION, 'Part_Revision', '11212bdd27ffbe8c36c952db99cb24a870a023075fd70a684d2238372b530026:28')">
+                        <input class="form-control   input-sm" [(ngModel)]="domain.dataObject.mdPartRevision" name="none" capitalize="true" (focus)="helpModalListener(vari[0].PART_REVISION, 'Part_Revision', '11212bdd27ffbe8c36c952db99cb24a870a023075fd70a684d2238372b530026:28')">
                     </div>
                     <div class="col-sm-12 col-md-4 col-lg-4">
                         <label for="mdSNPatternFormat" >{{vari[0].SN_PATTERN_FORMAT}}</label>
-                        <input class="form-control   input-sm" [(ngModel)]="domain.dataObject.mdSNPatternFormat" capitalize="true" (focus)="helpModalListener(vari[0].SN_PATTERN_FORMAT, 'SN_Pattern_Format', '11212bdd27ffbe8c36c952db99cb24a870a023075fd70a684d2238372b530026:29')">
+                        <input class="form-control   input-sm" [(ngModel)]="domain.dataObject.mdSNPatternFormat" name="none" capitalize="true" (focus)="helpModalListener(vari[0].SN_PATTERN_FORMAT, 'SN_Pattern_Format', '11212bdd27ffbe8c36c952db99cb24a870a023075fd70a684d2238372b530026:29')">
                     </div>
                 </div>
         
                 <div class="row">
                     <div class="col-sm-12 col-md-4 col-lg-4">
                         <label for="mdOrderQty" >{{vari[0].ORDER_QUANTITY}}</label>
-                        <input type="text" validate-number class="form-control   input-sm" [(ngModel)]="domain.dataObject.mdOrderQty" (focus)="helpModalListener(vari[0].ORDER_QUANTITY, 'Order_Quantity', '11212bdd27ffbe8c36c952db99cb24a870a023075fd70a684d2238372b530026:30')">
+                        <input type="text" validate-number class="form-control   input-sm" [(ngModel)]="domain.dataObject.mdOrderQty" name="none" (focus)="helpModalListener(vari[0].ORDER_QUANTITY, 'Order_Quantity', '11212bdd27ffbe8c36c952db99cb24a870a023075fd70a684d2238372b530026:30')">
                     </div>
                     <div class="col-sm-12 col-md-4 col-lg-4">
                         <label for="mdSubJobNumber" >{{vari[0].SUB_JOB_NUMBER}}</label>
-                        <input class="form-control   input-sm" [(ngModel)]="domain.dataObject.mdSubJobNumber" capitalize="true" (focus)="helpModalListener(vari[0].SUB_JOB_NUMBER, 'Subjob_Number', '11212bdd27ffbe8c36c952db99cb24a870a023075fd70a684d2238372b530026:31')">
+                        <input class="form-control   input-sm" [(ngModel)]="domain.dataObject.mdSubJobNumber" name="none" capitalize="true" (focus)="helpModalListener(vari[0].SUB_JOB_NUMBER, 'Subjob_Number', '11212bdd27ffbe8c36c952db99cb24a870a023075fd70a684d2238372b530026:31')">
                     </div>
                     <div class="col-sm-12 col-md-4 col-lg-4 has-feedback">
                         <label for="mdCustomerNumber">{{vari[0].CUSTOMER_NUM}}</label>
-                        <input class="form-control   input-sm" list="customerNumberMRUList" [(ngModel)]="domain.dataObject.mdCustomerNumber" capitalize="true"
+                        <input class="form-control   input-sm" list="customerNumberMRUList" [(ngModel)]="domain.dataObject.mdCustomerNumber" name="none" capitalize="true"
                         (focus)="helpModalListener(vari[0].CUSTOMER_NUM, 'CUSTOMER_NUM', '11212bdd27ffbe8c36c952db99cb24a870a023075fd70a684d2238372b530026:32')">
                         <datalist id="customerNumberMRUList">
-                            <option *ngFor="let customerNumberMRUData in customerNumberMRUValues" value="{{customerNumberMRUData}}"></option>
+                            <option *ngFor="let customerNumberMRUData of customerNumberMRUValues" value="{{customerNumberMRUData}}"></option>
                         </datalist>
                         <span (click)="openCustomerFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                     </div>
@@ -288,11 +288,11 @@
                             <div class="row">
                                 <div class="col-md-12">
                                     <label class="wrap-lablel" attr.title="{{vari[0].FROM}}" >{{vari[0].FROM}}</label>
-                                    <input type="date" class="form-control" [(ngModel)]="domain.dataObject.mdDateAddedToSystemFrom" (focus)="helpModalListener(vari[0].FROM, 'Date_Added_to_System', '11212bdd27ffbe8c36c952db99cb24a870a023075fd70a684d2238372b530026:33')">
+                                    <input type="date" class="form-control" [(ngModel)]="domain.dataObject.mdDateAddedToSystemFrom" name="none" (focus)="helpModalListener(vari[0].FROM, 'Date_Added_to_System', '11212bdd27ffbe8c36c952db99cb24a870a023075fd70a684d2238372b530026:33')">
                                 </div>
                                 <div class="col-md-12">
                                     <label class="wrap-lablel" attr.title="{{vari[0].TO}}" >{{vari[0].TO}}</label>
-                                    <input type="date" class="form-control" [(ngModel)]="domain.dataObject.mdDateAddedToSystemTo" (focus)="helpModalListener(vari[0].TO, 'Date_Added_to_System', '11212bdd27ffbe8c36c952db99cb24a870a023075fd70a684d2238372b530026:34')">
+                                    <input type="date" class="form-control" [(ngModel)]="domain.dataObject.mdDateAddedToSystemTo" name="none" (focus)="helpModalListener(vari[0].TO, 'Date_Added_to_System', '11212bdd27ffbe8c36c952db99cb24a870a023075fd70a684d2238372b530026:34')">
                                 </div>
                             </div>
                         </fieldset>
@@ -303,11 +303,11 @@
                             <div class="row">
                                 <div class="col-md-12">
                                     <label class="wrap-lablel" attr.title="{{vari[0].FROM}}" >{{vari[0].FROM}}</label>
-                                    <input type="date" class="form-control" [(ngModel)]="domain.dataObject.mdDateReleasedFrom" (focus)="helpModalListener(vari[0].FROM, 'Date_Released', '11212bdd27ffbe8c36c952db99cb24a870a023075fd70a684d2238372b530026:35')">
+                                    <input type="date" class="form-control" [(ngModel)]="domain.dataObject.mdDateReleasedFrom" name="none" (focus)="helpModalListener(vari[0].FROM, 'Date_Released', '11212bdd27ffbe8c36c952db99cb24a870a023075fd70a684d2238372b530026:35')">
                                 </div>
                                 <div class="col-md-12">
                                     <label class="wrap-lablel" attr.title="{{vari[0].TO}}" >{{vari[0].TO}}</label>
-                                    <input type="date" class="form-control" [(ngModel)]="domain.dataObject.mdDateReleasedTo" (focus)="helpModalListener(vari[0].TO, 'Date_Released', '11212bdd27ffbe8c36c952db99cb24a870a023075fd70a684d2238372b530026:36')">
+                                    <input type="date" class="form-control" [(ngModel)]="domain.dataObject.mdDateReleasedTo" name="none" (focus)="helpModalListener(vari[0].TO, 'Date_Released', '11212bdd27ffbe8c36c952db99cb24a870a023075fd70a684d2238372b530026:36')">
                                 </div>
                             </div>
                         </fieldset>
@@ -318,11 +318,11 @@
                             <div class="row">
                                 <div class="col-md-12">
                                     <label class="wrap-lablel" attr.title="{{vari[0].FROM}}" >{{vari[0].FROM}}</label>
-                                    <input type="date" class="form-control" [(ngModel)]="domain.dataObject.mdDateCompletionScheduledFrom" (focus)="helpModalListener(vari[0].FROM, 'Date_Completion_Scheduled', '11212bdd27ffbe8c36c952db99cb24a870a023075fd70a684d2238372b530026:37')">
+                                    <input type="date" class="form-control" [(ngModel)]="domain.dataObject.mdDateCompletionScheduledFrom" name="none" (focus)="helpModalListener(vari[0].FROM, 'Date_Completion_Scheduled', '11212bdd27ffbe8c36c952db99cb24a870a023075fd70a684d2238372b530026:37')">
                                 </div>
                                 <div class="col-md-12">
                                     <label class="wrap-lablel" attr.title="{{vari[0].TO}}" >{{vari[0].TO}}</label>
-                                    <input type="date" class="form-control" [(ngModel)]="domain.dataObject.mdDateCompletionScheduledTo" (focus)="helpModalListener(vari[0].TO, 'Date_Completion_Scheduled', '11212bdd27ffbe8c36c952db99cb24a870a023075fd70a684d2238372b530026:38')">
+                                    <input type="date" class="form-control" [(ngModel)]="domain.dataObject.mdDateCompletionScheduledTo" name="none" (focus)="helpModalListener(vari[0].TO, 'Date_Completion_Scheduled', '11212bdd27ffbe8c36c952db99cb24a870a023075fd70a684d2238372b530026:38')">
                                 </div>
                             </div>
                         </fieldset>
@@ -332,90 +332,95 @@
                 <div class="row">
                     <div class="col-sm-12 col-md-4 col-lg-4 has-feedback">
                         <label for="mdContract" >{{vari[0].CONTRACT}}</label>
-                        <input class="form-control   input-sm" [(ngModel)]="domain.dataObject.mdContract" capitalize="true" (focus)="helpModalListener(vari[0].CONTRACT, 'Contract', '11212bdd27ffbe8c36c952db99cb24a870a023075fd70a684d2238372b530026:39')">
+                        <input class="form-control   input-sm" [(ngModel)]="domain.dataObject.mdContract" capitalize="true" name="none" (focus)="helpModalListener(vari[0].CONTRACT, 'Contract', '11212bdd27ffbe8c36c952db99cb24a870a023075fd70a684d2238372b530026:39')">
                         <span (click)="openContractFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback">
                             <i class="fa fa-ellipsis-v"></i>
                         </span>
                     </div>
                     <div class="col-sm-12 col-md-4 col-lg-4">
                         <label for="mdWOPriority" >{{vari[0].WORK_ORDER_PRIORITY}}</label>
-                        <input type="text" validate-number class="form-control   input-sm" [(ngModel)]="domain.dataObject.mdWOPriority" (focus)="helpModalListener(vari[0].WORK_ORDER_PRIORITY, 'Work_Order_Priority', '11212bdd27ffbe8c36c952db99cb24a870a023075fd70a684d2238372b530026:40')">
+                        <input type="text" validate-number class="form-control   input-sm" [(ngModel)]="domain.dataObject.mdWOPriority" name="none" (focus)="helpModalListener(vari[0].WORK_ORDER_PRIORITY, 'Work_Order_Priority', '11212bdd27ffbe8c36c952db99cb24a870a023075fd70a684d2238372b530026:40')">
                     </div>
                     <div class="col-sm-12 col-md-4 col-lg-4">
                         <label for="mdWOOffset" >{{vari[0].WORKORDER_OFFSET}}</label>
-                        <input type="text" validate-number class="form-control   input-sm" [(ngModel)]="domain.dataObject.mdWOOffset" (focus)="helpModalListener(vari[0].WORKORDER_OFFSET, 'Work_Order_Offset', '11212bdd27ffbe8c36c952db99cb24a870a023075fd70a684d2238372b530026:41')">
+                        <input type="text" validate-number class="form-control   input-sm" [(ngModel)]="domain.dataObject.mdWOOffset" name="none" (focus)="helpModalListener(vari[0].WORKORDER_OFFSET, 'Work_Order_Offset', '11212bdd27ffbe8c36c952db99cb24a870a023075fd70a684d2238372b530026:41')">
                     </div>
                 </div>
         
                 <div class="row">
                     <div class="col-sm-12 col-md-4 col-lg-4 has-feedback">
                         <label for="mdPlanner" >{{vari[0].PLANNER}}</label>
-                        <input class="form-control   input-sm" [(ngModel)]="domain.dataObject.mdPlanner" capitalize="true" (focus)="helpModalListener(vari[0].PLANNER, 'Planner', '11212bdd27ffbe8c36c952db99cb24a870a023075fd70a684d2238372b530026:42')">
+                        <input class="form-control   input-sm" [(ngModel)]="domain.dataObject.mdPlanner" capitalize="true" name="none" (focus)="helpModalListener(vari[0].PLANNER, 'Planner', '11212bdd27ffbe8c36c952db99cb24a870a023075fd70a684d2238372b530026:42')">
                         <span (click)="drilldownPlanner()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback glyphicon glyphicon-question-sign"></span>
                     </div>
                     <div class="col-sm-12 col-md-4 col-lg-4 has-feedback">
                         <label for="mdProject" >{{vari[0].PROJECT}}</label>
-                        <input class="form-control   input-sm" [(ngModel)]="domain.dataObject.mdProject" capitalize="true" (focus)="helpModalListener(vari[0].PROJECT, 'Project_Number', '11212bdd27ffbe8c36c952db99cb24a870a023075fd70a684d2238372b530026:43')">
+                        <input class="form-control   input-sm" [(ngModel)]="domain.dataObject.mdProject" capitalize="true" name="none" (focus)="helpModalListener(vari[0].PROJECT, 'Project_Number', '11212bdd27ffbe8c36c952db99cb24a870a023075fd70a684d2238372b530026:43')">
                         <span (click)="openProjectFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback">
                             <i class="fa fa-ellipsis-v"></i>
                         </span>
                     </div>
                     <div class="col-sm-12 col-md-4 col-lg-4">
                         <label for="mdBOMConfigID" >{{vari[0].BOM_CONF_ID}}</label>
-                        <input class="form-control   input-sm" [(ngModel)]="domain.dataObject.mdBOMConfigID" capitalize="true" (focus)="helpModalListener(vari[0].BOM_CONF_ID, 'BOM_Configuration_ID', '11212bdd27ffbe8c36c952db99cb24a870a023075fd70a684d2238372b530026:44')">
+                        <input class="form-control   input-sm" [(ngModel)]="domain.dataObject.mdBOMConfigID" name="none" capitalize="true" (focus)="helpModalListener(vari[0].BOM_CONF_ID, 'BOM_Configuration_ID', '11212bdd27ffbe8c36c952db99cb24a870a023075fd70a684d2238372b530026:44')">
                     </div>
                 </div>
         
                 <div class="row">
                     <div class="col-sm-12 col-md-4 col-lg-4 has-feedback">
                         <label for="mdProductGroup" >{{vari[0].PRODUCT_GROUP}}</label>
-                        <input class="form-control   input-sm" maxlength="16" [(ngModel)]="domain.dataObject.mdProductGroup" capitalize="true" (focus)="helpModalListener(vari[0].PRODUCT_GROUP, 'Product_Group', '11212bdd27ffbe8c36c952db99cb24a870a023075fd70a684d2238372b530026:45')">
+                        <input class="form-control   input-sm" maxlength="16" [(ngModel)]="domain.dataObject.mdProductGroup" name="none" capitalize="true" (focus)="helpModalListener(vari[0].PRODUCT_GROUP, 'Product_Group', '11212bdd27ffbe8c36c952db99cb24a870a023075fd70a684d2238372b530026:45')">
                         <span (click)="queryProductGroup()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback">
                             <i class="fa fa-ellipsis-v"></i>
                         </span>
                     </div>
                     <div class="col-sm-12 col-md-4 col-lg-4 has-feedback">
                         <label for="mdProdSubGroup" >{{vari[0].PROD_SUB_GROUP}}</label>
-                        <input class="form-control   input-sm" [(ngModel)]="domain.dataObject.mdProdSubGroup" capitalize="true" (focus)="helpModalListener(vari[0].PROD_SUB_GROUP, 'Product_Sub_Group', '11212bdd27ffbe8c36c952db99cb24a870a023075fd70a684d2238372b530026:46')">
+                        <input class="form-control   input-sm" [(ngModel)]="domain.dataObject.mdProdSubGroup" name="none" capitalize="true" (focus)="helpModalListener(vari[0].PROD_SUB_GROUP, 'Product_Sub_Group', '11212bdd27ffbe8c36c952db99cb24a870a023075fd70a684d2238372b530026:46')">
                         <span (click)="openProductSubGroupFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback">
                             <i class="fa fa-ellipsis-v"></i>
                         </span>
                     </div>
                     <div class="col-sm-12 col-md-4 col-lg-4">
                         <label for="mdAcctClassCode" >{{vari[0].ACCT_CLASS_CODE}}</label>
-                        <input class="form-control   input-sm" [(ngModel)]="domain.dataObject.mdAcctClassCode" capitalize="true" (focus)="helpModalListener(vari[0].ACCT_CLASS_CODE, 'Acct_Class_Code', '11212bdd27ffbe8c36c952db99cb24a870a023075fd70a684d2238372b530026:47')">
+                        <input class="form-control   input-sm" [(ngModel)]="domain.dataObject.mdAcctClassCode" name="none" capitalize="true" (focus)="helpModalListener(vari[0].ACCT_CLASS_CODE, 'Acct_Class_Code', '11212bdd27ffbe8c36c952db99cb24a870a023075fd70a684d2238372b530026:47')">
                     </div>
                 </div>
         
                 <div class="row">
                     <div class="col-sm-12 col-md-4 col-lg-4 has-feedback">
                         <label for="mdRepairNum" >{{vari[0].REPAIR_NUMBER}}</label>
-                        <input class="form-control   input-sm" [(ngModel)]="domain.dataObject.mdRepairNum" capitalize="true" (focus)="helpModalListener(vari[0].REPAIR_NUMBER, 'Repair_Number_Order', '11212bdd27ffbe8c36c952db99cb24a870a023075fd70a684d2238372b530026:48')">
+                        <input class="form-control   input-sm" [(ngModel)]="domain.dataObject.mdRepairNum" name="none" capitalize="true" (focus)="helpModalListener(vari[0].REPAIR_NUMBER, 'Repair_Number_Order', '11212bdd27ffbe8c36c952db99cb24a870a023075fd70a684d2238372b530026:48')">
                         <span (click)="findRepairOrder()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback">
                             <i class="fa fa-ellipsis-v"></i>
                         </span>
                     </div>
                     <div class="col-sm-12 col-md-4 col-lg-4 has-feedback">
                         <label for="mdWorkSupervisor" >{{vari[0].WORK_SUPERVISOR}}</label>
-                        <input class="form-control   input-sm" [(ngModel)]="domain.dataObject.mdWorkSupervisor" capitalize="true" (focus)="helpModalListener(vari[0].WORK_SUPERVISOR, 'Work_Supervisor', '11212bdd27ffbe8c36c952db99cb24a870a023075fd70a684d2238372b530026:49')">
+                        <input class="form-control   input-sm" [(ngModel)]="domain.dataObject.mdWorkSupervisor" name="none" capitalize="true" (focus)="helpModalListener(vari[0].WORK_SUPERVISOR, 'Work_Supervisor', '11212bdd27ffbe8c36c952db99cb24a870a023075fd70a684d2238372b530026:49')">
                         <span (click)="openLoginFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback">
                             <i class="fa fa-ellipsis-v"></i>
                         </span>
                     </div>
                     <div class="col-sm-12 col-md-4 col-lg-4">
                         <label for="mdFracasIdentifier" >{{vari[0].FRACAS_IDENTIFIER}}</label>
-                        <select [(ngModel)]="domain.dataObject.mdFracasIdentifier" class="form-control input-sm" *ngFor="let fracasId of fracasIdentifierList" (focus)="helpModalListener(vari[0].FRACAS_IDENTIFIER, 'FRACAS_Identifier', '11212bdd27ffbe8c36c952db99cb24a870a023075fd70a684d2238372b530026:50')"></select>
+                        <select [(ngModel)]="domain.dataObject.mdFracasIdentifier" name="none" class="form-control input-sm" 
+                         (focus)="helpModalListener(vari[0].FRACAS_IDENTIFIER, 'FRACAS_Identifier', '11212bdd27ffbe8c36c952db99cb24a870a023075fd70a684d2238372b530026:50')">
+                            <option *ngFor="let fracasId of fracasIdentifierList" value="{{fracasId}}">{{fracasId}}</option>
+                        </select>
                     </div>
                 </div>
         
                 <div class="row">
                     <div class="col-sm-12 col-md-4 col-lg-4">
                         <label for="mdWareHouse" >{{vari[0].WAREHOUSE}}</label>
-                        <select [(ngModel)]="domain.dataObject.mdWareHouse" class="form-control input-sm" *ngFor="let warehouseList of gWarehouseList" (focus)="helpModalListener(vari[0].WAREHOUSE, 'Warehouse', '11212bdd27ffbe8c36c952db99cb24a870a023075fd70a684d2238372b530026:51')"></select>
+                        <select [(ngModel)]="domain.dataObject.mdWareHouse" name="none" class="form-control input-sm" (focus)="helpModalListener(vari[0].WAREHOUSE, 'Warehouse', '11212bdd27ffbe8c36c952db99cb24a870a023075fd70a684d2238372b530026:51')">
+                            <option *ngFor="let warehouseList of gWarehouseList" value="{{warehouseList}}">{{warehouseList}}</option>
+                        </select>
                     </div>
                     <div class="col-sm-12 col-md-4 col-lg-4">
                         <label for="mdSerialNumber" >{{vari[0].SERIAL_NUMBER}}</label>
-                        <input class="form-control   input-sm" [(ngModel)]="domain.dataObject.mdSerialNumber" capitalize="true" (focus)="helpModalListener(vari[0].SERIAL_NUMBER, 'Serial_Number_Global', '11212bdd27ffbe8c36c952db99cb24a870a023075fd70a684d2238372b530026:52')">
+                        <input class="form-control   input-sm" [(ngModel)]="domain.dataObject.mdSerialNumber" name="none" capitalize="true" (focus)="helpModalListener(vari[0].SERIAL_NUMBER, 'Serial_Number_Global', '11212bdd27ffbe8c36c952db99cb24a870a023075fd70a684d2238372b530026:52')">
                     </div>
                     <div class="col-sm-12 col-md-4 col-lg-4">
                         <dx-check-box (onValueChanged)="checkBoxToggled($event)" id="currentSNAssignment" name="currentSNAssignment" [(value)]="domain.queryData.currentSNAssignment" 
@@ -429,15 +434,15 @@
                 <div class="row">
                     <div class="col-sm-12 col-md-4 col-lg-4">
                         <label for="mdPartStandardCost" >{{vari[0].PART_STANDARD_COST}}</label>
-                        <input type="text" validate-number class="form-control   input-sm" [(ngModel)]="domain.dataObject.mdPartStandardCost" (focus)="helpModalListener(vari[0].PART_STANDARD_COST, 'Part_Standard_Cost', '11212bdd27ffbe8c36c952db99cb24a870a023075fd70a684d2238372b530026:54')">
+                        <input type="text" validate-number class="form-control   input-sm" [(ngModel)]="domain.dataObject.mdPartStandardCost" name="none" (focus)="helpModalListener(vari[0].PART_STANDARD_COST, 'Part_Standard_Cost', '11212bdd27ffbe8c36c952db99cb24a870a023075fd70a684d2238372b530026:54')">
                     </div>
                     <div class="col-sm-12 col-md-4 col-lg-4">
                         <label for="mdActualCost" >{{vari[0].ACTUAL_COST}}</label>
-                        <input type="text" validate-number class="form-control   input-sm" [(ngModel)]="domain.dataObject.mdActualCost" (focus)="helpModalListener(vari[0].ACTUAL_COST, 'Actual_Cost', '11212bdd27ffbe8c36c952db99cb24a870a023075fd70a684d2238372b530026:55')">
+                        <input type="text" validate-number class="form-control   input-sm" [(ngModel)]="domain.dataObject.mdActualCost" name="none" (focus)="helpModalListener(vari[0].ACTUAL_COST, 'Actual_Cost', '11212bdd27ffbe8c36c952db99cb24a870a023075fd70a684d2238372b530026:55')">
                     </div>
                     <div class="col-sm-12 col-md-4 col-lg-4">
                         <label for="mdTotalIncurCost" >{{vari[0].TOTAL_INCUR_COST}}</label>
-                        <input type="text" validate-number class="form-control   input-sm" [(ngModel)]="domain.dataObject.mdTotalIncurCost" (focus)="helpModalListener(vari[0].TOTAL_INCUR_COST, 'Total_Incurred_Cost', '11212bdd27ffbe8c36c952db99cb24a870a023075fd70a684d2238372b530026:56')">
+                        <input type="text" validate-number class="form-control   input-sm" [(ngModel)]="domain.dataObject.mdTotalIncurCost" name="none" (focus)="helpModalListener(vari[0].TOTAL_INCUR_COST, 'Total_Incurred_Cost', '11212bdd27ffbe8c36c952db99cb24a870a023075fd70a684d2238372b530026:56')">
                     </div>
                 </div>
                 <div class="grooveBorder row" style="margin-top: 10px;">
@@ -452,7 +457,7 @@
                         </div>
                         <div class="col-sm-12 col-md-4 col-lg-4">
                             <label for="mdRoutingTemplateRev">{{vari[0].ROUTE_TEMPLATE_REV}}</label>
-                            <input type="text" validate-number class="form-control   input-sm" [(ngModel)]="domain.dataObject.mdRoutingTemplateRev"
+                            <input type="text" validate-number class="form-control   input-sm" [(ngModel)]="domain.dataObject.mdRoutingTemplateRev" name="none"
                             (focus)="helpModalListener(vari[0].ROUTE_TEMPLATE_REV, 'ROUTING_TEMPLATE_REVISION', '11212bdd27ffbe8c36c952db99cb24a870a023075fd70a684d2238372b530026:58')">
                         </div>
                         <div class="col-sm-12 col-md-4 col-lg-4">
@@ -462,11 +467,11 @@
                     <div class="row">
                         <div class="col-sm-12 col-md-4 col-lg-4">
                             <label for="mdRoutingNum" >{{vari[0].ROUTING_NUMBER}}</label>
-                            <input class="form-control   input-sm" validate-number [(ngModel)]="domain.dataObject.mdRoutingNum" (focus)="helpModalListener(vari[0].ROUTING_NUMBER, 'Routing_Number', '11212bdd27ffbe8c36c952db99cb24a870a023075fd70a684d2238372b530026:59')">
+                            <input class="form-control   input-sm" validate-number [(ngModel)]="domain.dataObject.mdRoutingNum" name="none" (focus)="helpModalListener(vari[0].ROUTING_NUMBER, 'Routing_Number', '11212bdd27ffbe8c36c952db99cb24a870a023075fd70a684d2238372b530026:59')">
                         </div>
                         <div class="col-sm-12 col-md-4 col-lg-4">
                             <label for="mdMRPRev" >{{vari[0].MRP_REVISION}}</label>
-                            <input class="form-control   input-sm" [(ngModel)]="domain.dataObject.mdMRPRev" capitalize="true" (focus)="helpModalListener(vari[0].MRP_REVISION, 'MRP_Revision', '11212bdd27ffbe8c36c952db99cb24a870a023075fd70a684d2238372b530026:60')">
+                            <input class="form-control   input-sm" [(ngModel)]="domain.dataObject.mdMRPRev" name="none" capitalize="true" (focus)="helpModalListener(vari[0].MRP_REVISION, 'MRP_Revision', '11212bdd27ffbe8c36c952db99cb24a870a023075fd70a684d2238372b530026:60')">
                         </div>
                         <div class="col-sm-12 col-md-4 col-lg-4">
                         </div>
@@ -495,7 +500,7 @@
                     <div class="row">
                         <div class="col-sm-12 col-md-4 col-lg-4 has-feedback">
                             <label for="mdWOTemplateUsed">{{vari[0].WORK_ORDER_TEMPLATE_USED}}</label>
-                            <input class="form-control   input-sm" [(ngModel)]="domain.dataObject.mdWOTemplateUsed" capitalize="true"
+                            <input class="form-control   input-sm" [(ngModel)]="domain.dataObject.mdWOTemplateUsed" capitalize="true" name="none"
                             (focus)="helpModalListener(vari[0].WORK_ORDER_TEMPLATE_USED, 'WORK_ORDER_TEMPLATE_USED', '11212bdd27ffbe8c36c952db99cb24a870a023075fd70a684d2238372b530026:63')">
                             <span class="form-control-feedback" (click)="queryWorkOrder()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)">
                                 <i class="fa fa-ellipsis-v"></i>
@@ -503,7 +508,7 @@
                         </div>
                         <div class="col-sm-12 col-md-4 col-lg-4">
                             <label for="mdWOTemplateRev" >{{vari[0].WO_TEMPLATE_REV}}</label>
-                            <input type="text" validate-number class="form-control   input-sm" [(ngModel)]="domain.dataObject.mdWOTemplateRev" (focus)="helpModalListener(vari[0].WO_TEMPLATE_REV, 'Work_Order_Template_Rev', '11212bdd27ffbe8c36c952db99cb24a870a023075fd70a684d2238372b530026:64')">
+                            <input type="text" validate-number class="form-control   input-sm" [(ngModel)]="domain.dataObject.mdWOTemplateRev"  name="none" (focus)="helpModalListener(vari[0].WO_TEMPLATE_REV, 'Work_Order_Template_Rev', '11212bdd27ffbe8c36c952db99cb24a870a023075fd70a684d2238372b530026:64')">
                         </div>
                         <div class="col-sm-12 col-md-4 col-lg-4">
                         </div>
@@ -521,11 +526,11 @@
                     <form name="myForm" class="grooveBorder">
                         <div class="row">
                             <div class="col-sm-12 col-md-4 col-lg-4">
-                                <input type="radio" value="P" [(ngModel)]="domain.dataObject.mdRoutingType" id="P" (focus)="helpModalListener(vari[0].ROUTING_TYPE, 'Routing_Type', '11212bdd27ffbe8c36c952db99cb24a870a023075fd70a684d2238372b530026:65')">
+                                <input type="radio" value="P" [(ngModel)]="domain.dataObject.mdRoutingType" name="none" id="P" (focus)="helpModalListener(vari[0].ROUTING_TYPE, 'Routing_Type', '11212bdd27ffbe8c36c952db99cb24a870a023075fd70a684d2238372b530026:65')">
                                 <label class="smallText padLeft" for="P">{{vari[0].PRIMARY}}</label>
                             </div>
                             <div class="col-sm-12 col-md-4 col-lg-4">
-                                <input type="radio" value="S" [(ngModel)]="domain.dataObject.mdRoutingType" id="S" (focus)="helpModalListener(vari[0].STANDARD, 'Standard', '11212bdd27ffbe8c36c952db99cb24a870a023075fd70a684d2238372b530026:66')">
+                                <input type="radio" value="S" [(ngModel)]="domain.dataObject.mdRoutingType" name="none" id="S" (focus)="helpModalListener(vari[0].STANDARD, 'Standard', '11212bdd27ffbe8c36c952db99cb24a870a023075fd70a684d2238372b530026:66')">
                                 <label class="smallText padLeft" for="S" >{{vari[0].STANDARD}}</label>
                             </div>
                             <div class="col-sm-12 col-md-4 col-lg-4">
@@ -534,11 +539,11 @@
         
                         <div class="row">
                             <div class="col-sm-12 col-md-4 col-lg-4">
-                                <input type="radio" value="R" [(ngModel)]="domain.dataObject.mdRoutingType" id="R" (focus)="helpModalListener(vari[0].REWORK, 'Rework', '11212bdd27ffbe8c36c952db99cb24a870a023075fd70a684d2238372b530026:67')">
+                                <input type="radio" value="R" [(ngModel)]="domain.dataObject.mdRoutingType" name="none" id="R" (focus)="helpModalListener(vari[0].REWORK, 'Rework', '11212bdd27ffbe8c36c952db99cb24a870a023075fd70a684d2238372b530026:67')">
                                 <label class="smallText padLeft" for="R" >{{vari[0].REWORK}}</label>
                             </div>
                             <div class="col-sm-12 col-md-4 col-lg-4">
-                                <input type="radio" value="O" [(ngModel)]="domain.dataObject.mdRoutingType" id="O" (focus)="helpModalListener(vari[0].OTHER, 'Other', '11212bdd27ffbe8c36c952db99cb24a870a023075fd70a684d2238372b530026:68')">
+                                <input type="radio" value="O" [(ngModel)]="domain.dataObject.mdRoutingType" name="none" id="O" (focus)="helpModalListener(vari[0].OTHER, 'Other', '11212bdd27ffbe8c36c952db99cb24a870a023075fd70a684d2238372b530026:68')">
                                 <label class="smallText padLeft" for="O" >{{vari[0].OTHER}}</label>
                             </div>
                             <div class="col-sm-12 col-md-4 col-lg-4">

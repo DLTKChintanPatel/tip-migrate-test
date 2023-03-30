@@ -247,7 +247,7 @@ export class WorkInstructionListComponent extends WorkInstructionCommonControlle
                 if (self.firstLoad) {
                     self.firstLoad = false;
                     if (!angular.equals(self.domain.gridSettings, {})) {
-                        self.domain.gridSettings.selectedRowKeys = [];
+                        //self.domain.gridSettings.selectedRowKeys = [];
                         e.component.state(self.domain.gridSettings);
                     }
                     let selectedKeys = e.component.getSelectedRowKeys();

@@ -87,9 +87,9 @@ export class WorkOrderStepRelationComponent extends WorkInstructionCommonControl
     selectCopyStepsGridGenericName: string;
 
 
-    @ViewChild(GridComponent) workOrderStepGridComponent: GridComponent;
+    @ViewChild('workOrderStepGrid') workOrderStepGridComponent: GridComponent;
 
-    @ViewChild(GridComponent) selectCopyStepsGridComponent: GridComponent;
+    @ViewChild('selectCopyStepsGrid') selectCopyStepsGridComponent: GridComponent;
 
     @ViewChild("stepOrderAttachment") stepOrderAttachComponent: TipAttachmentBarComponent;
 
@@ -1214,9 +1214,9 @@ export class WorkOrderStepRelationComponent extends WorkInstructionCommonControl
 
     checkAndAddReadOnlyToCellTemplate(self, container, options, additionalCondition) {
         if (!self.canEditOpStep(self, options.data) || additionalCondition) {
-            container.addClass('readonly');
+            container.classList.addClass('readonly');
         } else {
-            container.removeClass('readonly');
+            container.classList.removeClass('readonly');
         }
     }
 
@@ -1302,12 +1302,12 @@ export class WorkOrderStepRelationComponent extends WorkInstructionCommonControl
         if (!this.gridListConfig) {
             this.gridListConfig = this.woGetListGridConfigs();
         } else {
-            let datagrid = this.workOrderStepGridComponent.getGridInstance();
-            if (datagrid) {
-                datagrid.beginUpdate();
-                datagrid.option('editing.allowUpdating', this.domain.workInstructions.selectedWo.planApprovalStatus == 'NEW');
-                datagrid.endUpdate();
-            }
+            // let datagrid = this.workOrderStepGridComponent.getGridInstance();
+            // if (datagrid) {
+            //     datagrid.beginUpdate();
+            //     datagrid.option('editing.allowUpdating', this.domain.workInstructions.selectedWo.planApprovalStatus == 'NEW');
+            //     datagrid.endUpdate();
+            // }
         }
     }
 

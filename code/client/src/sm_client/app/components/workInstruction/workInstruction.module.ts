@@ -16,6 +16,7 @@ import { WorkInstructionSpecificCriteriaModule } from "./workInstructionSpecific
 import { WorkInstructionSpecificInstructionsModule} from "./workInstructionSpecificInstructions/workInstructionSpecificInstructions.module"
 import { WorkOrderApprovalModule } from "./workOrderApproval/workOrderApproval.module";
 import { WorkInstructionStepRelationModule } from "./workInstructionStepRelation/workInstructionStepRelation.module";
+import { WorkOrderStepRelationModule } from "./workOrderStepRelation/workOrderStepRelation.module";
 //Find forms
 import { WorkOrderFindFormModule } from "../common/findFormAngular/workOrderFindForm/workOrderFindForm.module";
 import { PartNumberFindFormModule } from "../common/findFormAngular/partNumberFindForm/partNumberFindForm.module";
@@ -38,6 +39,7 @@ import { MassUpdateWorkOrderModule } from "./workInstructionModals/massUpdateWor
       WorkInstructionSpecificInstructionsModule,
       WorkOrderApprovalModule,
       WorkInstructionStepRelationModule,
+      WorkOrderStepRelationModule,
       //find forms
       WorkOrderFindFormModule,
       PartNumberFindFormModule,
