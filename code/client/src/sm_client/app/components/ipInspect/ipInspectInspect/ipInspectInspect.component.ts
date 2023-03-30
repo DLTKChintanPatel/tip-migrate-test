@@ -24,7 +24,7 @@ import {IpFirstReceipt} from "../../../common/dataservice/domain/ipFirstReceipt.
 import {TipSkillValidationComponent} from "../../common/tipSkillValidation/tipSkillValidation.component";
 import {TipSkillLevelOverrideComponent} from "../../common/tipSkillLevelOverride/tipSkillLevelOverride.component";
 import {IpNumCustDataCalcHistDTO} from "../../../common/dataservice/dto/ipNumCustDataCalcHistDTO.model";
-import {isNullOrEmpty} from "../../../utils/objectUtils";
+import {isNullOrEmpty, objectIsEmpty} from "../../../utils/objectUtils";
 import {CommonCriteriaFindFormComponent} from "../../common/findFormAngular/commonCriteriaFindForm/commonCriteriaFindForm.component";
 import {SerialDTO} from "../../../common/dataservice/dto/SerialDTO.model";
 import {AssetNumberFindFormComponent} from "../../common/findFormAngular/assetNumberFindForm/assetNumberFindForm.component";
@@ -341,7 +341,7 @@ export class IpInspectInspect extends IpInspectCommonController implements OnIni
             if (this.canEditIP()) {
                 //Check the lock status, Subscribe to lock status update if record is unlock, make screen ready only if locked
                 this.checkRecordLockStatus(this.inspectionData.ipRec.ipsn).then( data => {
-                    if (!this.objectIsEmpty(data)) {
+                    if (!objectIsEmpty(data)) {
                         if (data.message) {
                             let warningMessage = this.getVariMessage(data.message);
                             this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);

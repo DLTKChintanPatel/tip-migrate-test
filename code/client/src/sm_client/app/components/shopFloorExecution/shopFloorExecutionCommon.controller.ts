@@ -2108,6 +2108,7 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
                     this.customDataCaptureView[i].stopStampClickEvent = this.stopStampClickEvent.bind(this);
                     this.customDataCaptureView[i].ngChangeEvent = this.customeElementDataUpdated.bind(this);
                     this.customDataCaptureView[i].dataSource = this.customElementData;
+                    this.customDataCaptureView[i].dataSourceName = "customElementData";
                     if (this.customDataCaptureView[i].elementType === 'timeControlled') {
                         this.customDataCaptureView[i].width = "col-xs-12 col-sm-8 col-md-8"; //default is 'col-xs-12 col-sm-6 col-md-4'
                         this.customDataCaptureView[i].startDateFieldChangeEvent = this.startStampClickEvent.bind(this);
@@ -2826,7 +2827,7 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
         /** Use the current operation BU only when its available and not group managed.
          * if none is available, then use current user businessunit */
         let buFromCurrentSelectedRecord = lodash.get(this, "domain.currentOperationInfo.operation.businessUnit", this.userData.businessUnit );
-        let buFromGroupManagementInfo = !this.objectIsEmpty(groupManagementInfo) ? groupManagementInfo.opCodeBusinessUnit : null;
+        let buFromGroupManagementInfo = !objectIsEmpty(groupManagementInfo) ? groupManagementInfo.opCodeBusinessUnit : null;
         let layoutBusinessUnit = lodash.isEmpty(buFromGroupManagementInfo) ? buFromCurrentSelectedRecord : buFromGroupManagementInfo;
 
         let typeRev = !objectIsEmpty(groupManagementInfo) ? groupManagementInfo.opcodeRevision : this.domain.currentOperationInfo.woOperationStepRecord.opcodeRevision;
@@ -2861,7 +2862,8 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
         if (this.domain.currentOperationInfo.isOperationReadOnly || !this.doesUserHaveSkill()) {
             uiLayoutUtils.setScreenViewOnly([ this.customDataCaptureView ]);
         }
-        this.assignUILayoutDataSources(this.customDataCaptureView);
+        uiLayoutUtils.setEmptyDataSourceIfNullAndDefaultValues(this.customDataCaptureView);
+        uiLayoutUtils.bindDataSourceToAllUiElements([this.customDataCaptureView], this);
 
         //Syncing subelements datasource to element dataSource for recordAsset
         let recordAssetElements = this.customDataCaptureView.filter(element => element.elementType == "recordAsset");
@@ -3205,6 +3207,9 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
                 }
             }
         }
+        
+        uiLayoutUtils.setEmptyDataSourceIfNullAndDefaultValues(this.customDataCaptureView);
+        uiLayoutUtils.bindDataSourceToAllUiElements([this.customDataCaptureView], this);
         if (!frmValidation) {
             this.customDataCalcIndex = 0;
             this.customDataCalc(snTransHistSn);
@@ -6989,6 +6994,7 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
             }
         }
         uiLayoutUtils.setEmptyDataSourceIfNullAndDefaultValues(this.customDataCaptureInstView);
+        uiLayoutUtils.bindDataSourceToAllUiElements([this.customDataCaptureInstView], this);
 
         //Syncing subelements datasource to element dataSource for recordAsset
         let recordAssetElements = this.customDataCaptureInstView.filter(element => element.elementType == "recordAsset");

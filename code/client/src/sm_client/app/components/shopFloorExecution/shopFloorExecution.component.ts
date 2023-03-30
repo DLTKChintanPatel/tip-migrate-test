@@ -2005,7 +2005,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
             return;
         }
         if (this.userData.businessUnitObj.gBusinessUnitExt.sfeClockOnAutoPrompt === "T" && this.doesUserHaveSkill()) {
-            this.tipSfeClockComponent.runClockOn(this.userData.loginId, this.domain, this.userData,  !this.objectIsEmpty(groupManagementInfo)).then(result => {
+            this.tipSfeClockComponent.runClockOn(this.userData.loginId, this.domain, this.userData,  !objectIsEmpty(groupManagementInfo)).then(result => {
                 $log.info("ipCreateSfeClockOnCheck", result.clockedOn);
                 if (result.lessSerialValidationFailed) {
                     return;
@@ -2021,7 +2021,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
     }
 
     initiateShopData(groupManagementInfo?: OperationStepBatchDTO): void {
-        this.domain.shopDataOpenedFromGroupManagement = !this.objectIsEmpty(groupManagementInfo);
+        this.domain.shopDataOpenedFromGroupManagement = !objectIsEmpty(groupManagementInfo);
         showModal("#shopDataModal");
         document.getElementById("operationNotesTab").click()
         this.domain.shopDataInfo = {};
@@ -2177,7 +2177,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
     loadPieceLevelDataCaptureGrid(groupManagementInfo?: OperationStepBatchDTO): void {
         this.pieceLevelElementsGridCanEdit = !this.recordIsViewOnly;
         this.showPieceDataHistory = false;
-        this.pieceLevelElementsConfigGenericName = 'pieceLevelDataCapture' + (!this.objectIsEmpty(groupManagementInfo) ? groupManagementInfo.operationCode : this.domain.currentOperationInfo.woOperationStepRecord.operationCode);
+        this.pieceLevelElementsConfigGenericName = 'pieceLevelDataCapture' + (!objectIsEmpty(groupManagementInfo) ? groupManagementInfo.operationCode : this.domain.currentOperationInfo.woOperationStepRecord.operationCode);
         this.pieceLevelGridFirstRender = true;
         this.pieceLevelElementsGridConfig = this.getPieceLevelElementsGridConfig(this);
         if (this.pieceLevelDataCaptureDataGrid) {
@@ -2243,7 +2243,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
     updatePieceLevelHistoryElementsData (dataFromDb: SnCustomData[], batchRecord: SfeBatchRecords): void {
         this.pieceLevelElementsGridData = [];
         let batchNumber: string = null;
-        if (!this.objectIsEmpty(batchRecord)) {
+        if (!objectIsEmpty(batchRecord)) {
             batchNumber = batchRecord.batchNumber;
         }
         let pieceDataForCurrentBatch: SnCustomData[] = dataFromDb.filter(item => item.batchNumber == batchNumber);
@@ -2483,7 +2483,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
             setTimeout(() => {
                 this.domain.currentSelectedBatch = lodash.cloneDeep(this.domain.batchList[this.domain.currentSelectedBatchIndex]);
                 this.checkBatchRecordLockStatus(this.domain.currentSelectedBatch.sfeBatchRecordsPk).then(data => {
-                    if (!this.objectIsEmpty(data)) {
+                    if (!objectIsEmpty(data)) {
                         if (data.message) {
                             this.messageDialogBoxService.show(data.message, MESSAGE_DIALOG_BOX.OK);
                         } else if (data.isLocked && this.domain.batchLockedByOther) {
@@ -2499,7 +2499,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
                     || this.domain.currentSelectedBatch.status == 'C' || sfeViewOnly || this.domain.batchLockedByOther || !this.doesUserHaveSkill();
 
                     let promise1: Promise<void>;
-                    if (!this.objectIsEmpty(groupManagementInfo)) {
+                    if (!objectIsEmpty(groupManagementInfo)) {
                         promise1 = this.loadCustomElements(groupManagementInfo, this.domain.customElementDtoList[this.domain.groupManagementWoTabListingSelectedIdx][0]); // TODO Migration: taking 0th value to avoid error
                     } else if (!isFromSfeInstruction) {
                         promise1 = this.loadCustomElements();

@@ -23,7 +23,7 @@ import { dateToFrmtDateDetailed, frmtDateToDate } from 'src/sm_client/app/utils/
 import { buildfailedOpCode, sortSerialNum } from '../../utils/tipUtils';
 import { TipZoomMemoFormComponent } from '../common/tipZoomMemoForm/tipZoomMemoForm.component';
 import { firstValueFrom } from '../../utils/observableUtils';
-import { isNullOrEmpty } from '../../utils/objectUtils';
+import { isNullOrEmpty, objectIsEmpty } from '../../utils/objectUtils';
 import { TipTwoPaneFormComponent } from '../common/tipTwoPaneForm/tipTwoPaneForm.component';
 import { ProcessFindFormComponent } from '../common/findFormAngular/processFindForm/processFindForm.component';
 import { PartNumberFindFormComponent } from '../common/findFormAngular/partNumberFindForm/partNumberFindForm.component';
@@ -349,7 +349,7 @@ export class IpInspectComponent extends IpInspectCommonController  implements On
         //         this.parentScope.createIPInspect();
         //         this.domain.ignoreUrl = true;
         //     }
-        // } else if (this.parentScope && !this.objectIsEmpty(this.userData.userParameters)) {
+        // } else if (this.parentScope && !objectIsEmpty(this.userData.userParameters)) {
         //     this.parentScope.createIPInspect();
         // }
     }
@@ -964,7 +964,7 @@ export class IpInspectComponent extends IpInspectCommonController  implements On
                 this.newRec.typeCode = this.userData.businessUnitObj.ipTypeCodeDefault;
             }
 
-            if (this.userData.userParameters != null && !this.objectIsEmpty(this.userData.userParameters)) {//Autocreate IP
+            if (this.userData.userParameters != null && !objectIsEmpty(this.userData.userParameters)) {//Autocreate IP
                 for (let key in this.userData.userParameters) {
                     if (key == 'serials') {
                         this.newRec.serialList = this.userData.userParameters[key].split(";");
@@ -2434,7 +2434,7 @@ export class IpInspectComponent extends IpInspectCommonController  implements On
                     });
                     this.keyDataGridConfig = this.getKeyDataGridConfig();
                     showModal(this.modifyKeyDataModal.nativeElement);
-                } else if (this.objectIsEmpty(data) || (data.isLocked && data.lockedBy != this.userData.loginId)) {
+                } else if (objectIsEmpty(data) || (data.isLocked && data.lockedBy != this.userData.loginId)) {
                     this.messageDialogBoxService.show("UNABLE_TO_GET_LOCK", this.enums.MESSAGE_DIALOG_BOX.OK);
                 }
             });

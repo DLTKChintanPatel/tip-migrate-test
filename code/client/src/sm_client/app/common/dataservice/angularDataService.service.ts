@@ -2623,7 +2623,7 @@ export class AngularDataService {
 
     customElementIdCache: any;
     systemDelimiter: string;
-    ncData: NonconformanceDTO;
+
     constructor(private http: HttpClient, dataService: DataService) {
         this.dataService = dataService;
         this.http = http;
@@ -11295,10 +11295,6 @@ getSecGrpToRskTypeRelList(params: SecGrpRelListRequestDTO) {
 
     validateMatAllocForSingleUseItemNumber(params: ValidateInventoryForSingleUseItemNumberRequestDTO) {
         return this.doPut<ValidateInventoryForSingleUseItemNumberResponseDTO>('tcm/validateMatAllocForSingleUseItemNumber', params);
-    }
-
-    setNcData(result: NonconformanceDTO) {
-        this.ncData = result;
     }
 
     getNcSerialList(params: NcSerialListRequestDTO) {

@@ -751,7 +751,7 @@
                                                 </div>
                                             </div>
                                             <div class = "col-sm-3">
-                                                <button class="btn btn-md btn-sm btn-primary" [hidden]="!hideAcceptForMachine(element) || element.elementType != 'customDataCalculation'" [disabled]="isMachineDisabled(element)" (click)="machine(element)"> {{ vari[0].MACHINE }}</button>
+                                                <button class="btn btn-md btn-sm btn-primary" [hidden]="!hideAcceptForMachine(element) || element.elementType != 'customDataCalculation'" [disabled]="isMachineDisabled($event, element)" (click)="machine(element)"> {{ vari[0].MACHINE }}</button>
                                                 <button class="btn btn-md btn-sm btn-primary" [hidden]="hideAcceptForMachine(element)" (click)="acceptPolingValueForMachineFunction(element)"> {{ vari[0].ACCEPT }}</button>
                                             </div>
                                             <div class="col-sm-3">

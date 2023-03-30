@@ -35,6 +35,7 @@ import { CustomElementSaveRequestDto } from "src/sm_client/app/common/dataservic
 import { CustomDataFieldDTO } from "src/sm_client/app/common/dataservice/dto/customDataFieldDTO.model";
 import { UpdateWorkOrderOperationStepsRequestDTO } from "src/sm_client/app/common/dataservice/dto/updateWorkOrderOperationStepsRequestDTO.model";
 import { CONDITIONAL_FORMAT_COLUMN_MAP, CONDITIONAL_FORMAT_MODULE_NAMES } from "../../tipBasicComponents/tip-condition-format/tip-condition-format.enums";
+import { objectIsEmpty } from "src/sm_client/app/utils/objectUtils";
 
 @Component({
     selector: "sfe-list",
@@ -119,7 +120,7 @@ export class SfeListComponent extends ShopFloorExecutionCommonController impleme
         });
 
         if (this.tipSharedService.stateInfoService.getPreviousState() && !this.tipSharedService.stateInfoService.getPreviousState().includes("app.shopfloorexecution")
-            && !this.objectIsEmpty(this.domain.current.lastQuery) && (!queryParams || !queryParams.isFromDashboard)) {
+            && !objectIsEmpty(this.domain.current.lastQuery) && (!queryParams || !queryParams.isFromDashboard)) {
             this.domain.reloadExistingGridData = true;
         }
 

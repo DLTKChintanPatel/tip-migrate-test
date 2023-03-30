@@ -36,6 +36,7 @@ import { IpCritRequiredTools } from '../../common/dataservice/domain/ipCritRequi
 import { TipQaUiComponent } from '../tipBasicComponents/tip-qa-ui/tip-qa-ui.component';
 import { SfePwadmin } from '../../common/dataservice/domain/sfePwadmin.model';
 import { ShopFloorOperationInfo } from '../shopFloorExecution/shopFloorExecution.types';
+import { ShopFloorExecutionDomain } from '../shopFloorExecution/shopFloorExecution.domain';
 
 export type IpDomainEvents = "NC_RECORD_CHANGED" | "NC_RECORD_SAVE" | "CANCEL_DATA_ACTION_HISTORY" | "NC_RECORD_PROCESS" | "NC_MODIFY_KEY_DATA_UPDATED"
     | "CUSTOM_DATE_TIME_MODIFIED" | "UPDATE_STEP_NC_STATUS" | "RECORD_CHANGED_CHILD" | "RECORD_CHANGED" | "IP_RECORD_CHANGED" | "IP_RECORD_SAVE"
@@ -74,7 +75,7 @@ export interface IPInspectionResponseDTOExtended extends Omit<IPInspectionRespon
 export class IpInspectDomain extends EventQueueService<IpDomainEvents, any> implements DomainInterface {
 
     defaultIptype:BasicDropdownElement[];
-    externalDomain: any;
+    externalDomain: ShopFloorExecutionDomain;
     memoMap: Map<string, string>;
     showIpInspectHeader: boolean;
     isStateFromIpUIConfig: boolean;
