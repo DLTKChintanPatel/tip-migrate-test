@@ -50,13 +50,8 @@ export class SourceInspectionDomain extends EventQueueService<eventType,any> imp
     currentSelectedRI: any;
     riSetup: any;
     headerData: any;
-  
-    // inspStatus: string;
-    // dateInspected: boolean;
+    businessUnit: string;
 
-    // lotQty: any;
-    // qtyAccepted: any;
-    // qtyMrb: any;
 
 
     constructor() {
@@ -96,10 +91,10 @@ export class SourceInspectionDomain extends EventQueueService<eventType,any> imp
 
 
     onBusinessUnitUpdated(userData: any) {
-    
+        this.businessUnit = userData.businessUnit;
     }
     shouldClear(userData: any): boolean {
-        return false;
+         return (userData && this.businessUnit && userData.businessUnit != this.businessUnit);
     }
 
 
@@ -129,6 +124,30 @@ export class SourceInspectionDomain extends EventQueueService<eventType,any> imp
         this.deleteFlag = false;
         this.saveFlag = false;
         this.cancelFlag = false;
+        this.headerData = {};
+        this.siResults = [];
+        this.siAuth = {};
+        this.vendorDetail = {};
+        this.shipmentList = [];
+        this.siPoRecord = {};
+        this.siPartRecord = {};
+        this.riPwadmin = {};
+        this.siConfig = {};
+        this.siInitData = {};
+        this.siCritData = {};
+        this.siRecord = {};
+        this.ncType = {};
+        this.currentSiRecordIndex = 0;
+        this.ncSerailMasterList = {};
+        this.isNcNonTraceble = false;
+        this.isNcLotControlled = false;
+        this.isNcSerialized = false;
+        this.highestLetter = '';
+        this.currentGridResults = [];
+        this.selectedListRow = {};
+        this.siConfig = {};
+        this.enablePurchaseDetail = false;
+      
     }
 
     getSiData() {
