@@ -20,4 +20,5 @@ export interface FindFormCustomerResponseDTO extends BaseDTO {
     emailAddress?: string;
     institution?: string;
     siteId?: number;
+    notification?: string;
 }

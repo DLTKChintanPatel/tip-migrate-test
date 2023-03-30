@@ -2,13 +2,13 @@
 'use strict';
 import { Component, EventEmitter, Input, OnInit, Output, ViewChild, AfterViewInit, ElementRef } from '@angular/core';
 import { TipGridColumn, TipGridConfig } from '../../../tipBasicComponents/grid/grid.types';
-import { FindFormGridUtils } from '../findForm/findFormGrid/findFormGrid.utils';
+import { FindFormGridUtils } from '../genericFindForm/findFormGrid/findFormGrid.utils';
 import { any, UIRouter } from '@uirouter/angular';
 import DataService from '../../../../common/dataservice/dataService';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
-import { FindFormComponent } from '../findForm/findForm.component';
-import { FindFormGridInfo } from '../findForm/findForm.types';
-import { FindFormGridComponent } from '../findForm/findFormGrid/findFormGrid.component';
+import { FindFormComponent } from '../genericFindForm/findForm.component';
+import { FindFormGridInfo } from '../genericFindForm/findForm.types';
+import { FindFormGridComponent } from '../genericFindForm/findFormGrid/findFormGrid.component';
 import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import { AcGtAccess } from '../../../../common/dataservice/domain/acGtAccess.model';
 import { makeModalResizableAndDraggable } from '../../../../utils/htmlComponentUtils';

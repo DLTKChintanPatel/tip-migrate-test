@@ -1,7 +1,7 @@
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
-import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
+import { AfterViewInit, Component, OnDestroy, OnInit, QueryList, ViewChild, ViewChildren } from "@angular/core";
 import { GtMasterCommonController } from "../gtMasterCommon.controller";
 import { GtMasterToolStatusService } from "./gtMasterToolStatus.service";
 import { GtMasterService } from "../gtMaster.service";
@@ -30,6 +30,7 @@ import { GtTypeDomain } from '../../gtType/gtType.domain';
 import { TipZoomMemoFormComponent } from '../../../common/tipZoomMemoForm/tipZoomMemoForm.component';
 import { TipAdminUiDrawerComponent } from '../../../tipBasicComponents/tip-admin-ui-drawer/tip-admin-ui-drawer.component';
 import { AssetCriticalityFindFormComponent } from '../../../common/findFormAngular/assetCriticalityFindForm/assetCriticalityFindForm.component';
+import { TipQaUiComponent } from '../../../tipBasicComponents/tip-qa-ui/tip-qa-ui.component';
 
 @Component({
     selector: 'gt-master-tool-status',
@@ -83,6 +84,8 @@ export class GtMasterToolStatusComponent extends GtMasterCommonController implem
     @ViewChild(DataSegmentFindFormComponent) set dataSegmentFindFormComponentInit(element: DataSegmentFindFormComponent) {
         this.dataSegmentFindForm.componentSetter(element);
     }
+
+    @ViewChildren(TipQaUiComponent) elementComponentList: QueryList<TipQaUiComponent>;
 
     constructor(private gtMasterToolStatusService: GtMasterToolStatusService, 
         public gtMasterService: GtMasterService, 
@@ -584,6 +587,7 @@ export class GtMasterToolStatusComponent extends GtMasterCommonController implem
                 this.loadCustomElementsData();
                 this.updateViews();
                 this.domain.allAttachmentBarSettings = this.getAllAttachmentBarSettings();
+                this.domain.allAttachmentBarComponents = uiLayoutUtils.getAllAttachmentBarComponents(this.elementComponentList);
             });
         });
     }

@@ -20,6 +20,7 @@ import { GtTypeDomain } from '../gtType/gtType.domain';
 import { TipDownloadFileComponent } from '../../tipBasicComponents/tip-download-file/tip-download-file.component';
 import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
 import { TipAuditTrailComponent } from '../../tipProcessComponents/tip-audit-trail/tip-audit-trail.component';
+import { TipAttachmentBarComponent } from '../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
 
 type ProcessReportOption = {
     reportOption?: string;
@@ -111,13 +112,13 @@ export class GtMasterComponent extends GtMasterCommonController implements OnIni
     // }
 
     triggerSave() {
-        // saveAttachmentBars(this.domain.allAttachmentBarSettings).then(() => {
+        TipAttachmentBarComponent.saveAttachmentBars(this.domain.allAttachmentBarComponents).then(() => {
             this.domain.dispatchEvent('SAVE_DATA');
-        // });
+        });
     }
 
     cancelData() {
-        // cancelAttachmentBars(this.domain.allAttachmentBarSettings).then(() => {
+        TipAttachmentBarComponent.cancelAttachmentBars(this.domain.allAttachmentBarComponents).then(() => {
             if (this.domain.newRecord) {
                 if (this.domain.currentSelectedRecord) {
                     this.domain.saveCancel();
@@ -134,7 +135,7 @@ export class GtMasterComponent extends GtMasterCommonController implements OnIni
                 this.domain.dispatchEvent('CANCEL_DATA');
                 this.unlockGtMaster(this.domain.gtMaster.toolNum);
             }
-        // });
+        });
     }
 
     createNewSegment() {

@@ -863,16 +863,16 @@ export class RIInitiation extends  ReceivingInspectionCommonController implement
     }
 
     isEligibleToOpenSerialModal() {
-        let lotQty = lodash.get(this, 'domain.currentSelectedRI.lotQty');
-        let transactList = lodash.get(this, 'domain.modifiedRiIdentRec.transactList', []);
+        let lotQty: any = lodash.get(this, 'domain.currentSelectedRI.lotQty');
+        let transactList: any = lodash.get(this, 'domain.modifiedRiIdentRec.transactList', []);
         transactList = transactList.filter(item => isNullOrEmptyString(item.beginningSn));
         let totalQty = this.getTotalQtyOfTransactList(transactList);
         return totalQty == 0 || totalQty == lotQty;
     }
 
     isEligibleToOpenTraceabilityModal() {
-        let lotQty = lodash.get(this, 'domain.currentSelectedRI.lotQty');
-        let transactList = lodash.get(this, 'domain.modifiedRiIdentRec.transactList', []);
+        let lotQty: number = lodash.get(this, 'domain.currentSelectedRI.lotQty');
+        let transactList: any = lodash.get(this, 'domain.modifiedRiIdentRec.transactList', []);
         transactList = transactList.filter(item => item.beginningSn);
         return transactList.length == 0 || transactList.length == lotQty;
     }

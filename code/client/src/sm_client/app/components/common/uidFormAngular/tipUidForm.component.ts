@@ -17,9 +17,8 @@ import { GridComponent } from '../../tipBasicComponents/grid/grid.component';
 import Enums from '../enums';
 import { CustomerFindFormComponent } from '../findFormAngular/customerFindForm/customerFindForm.component';
 import { SupplierFindFormComponent } from '../findFormAngular/supplierFindForm/supplierFindForm.component';
-import { FindFormComponent } from '../findFormAngular/findForm/findForm.component';
-import { FindFormGridComponent } from '../findFormAngular/findForm/findFormGrid/findFormGrid.component';
-import { AnyCnameRecord } from 'dns';
+import { FindFormComponent } from '../findFormAngular/genericFindForm/findForm.component';
+import { FindFormGridComponent } from '../findFormAngular/genericFindForm/findFormGrid/findFormGrid.component';
 
 
 var childScope:any = {};

@@ -14,7 +14,7 @@ import { GtToolClass } from "src/sm_client/app/common/dataservice/domain/gtToolC
 import { GtToolClassResponseDTO } from "src/sm_client/app/common/dataservice/dto/gtToolClassResponseDTO.model";
 import { GtStatus } from "src/sm_client/app/common/dataservice/domain/gtStatus.model";
 import { GtLocationResponseDTO } from "src/sm_client/app/common/dataservice/dto/gtLocationResponseDTO.model";
-import { TipAttachmentSettings } from "../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
+import { TipAttachmentBarComponent, TipAttachmentSettings } from "../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
 import { GtType } from "src/sm_client/app/common/dataservice/domain/gtType.model";
 import { GtTransRecordDTO } from "src/sm_client/app/common/dataservice/dto/gtTransRecordDTO.model";
 import { GtTstStationResponseDTO } from "src/sm_client/app/common/dataservice/dto/gtTstStationResponseDTO.model";
@@ -154,6 +154,7 @@ export class GtMasterDomain extends EventQueueService<GtMasterDomainEventType, a
     gtMasterPreventMaintenanceData: GtPreventMaintenance[];
     infoDrillDown = new LazyLoadedChildHelper<TipInfoDrilldownComponent>();
     testStationData: GtTstStationResponseDTO[];
+    allAttachmentBarComponents: TipAttachmentBarComponent[] = [];
 
     constructor() {
         super();   

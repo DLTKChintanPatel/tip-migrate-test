@@ -164,6 +164,22 @@
                             {
                                 templateName: 'approvalGroupLoginIdEditTemplate',
                                 template: approvalGroupLoginIdEditTemplate
+                            },
+                            {
+                                templateName: 'customerViewTemplate',
+                                template: customerViewTemplate
+                            },
+                            {
+                                templateName: 'customerEditTemplate',
+                                template: customerEditTemplate
+                            },
+                            {
+                                templateName: 'supplierViewTemplate',
+                                template: supplierViewTemplate
+                            },
+                            {
+                                templateName: 'supplierEditTemplate',
+                                template: supplierEditTemplate
                             }]">
                     </tip-grid-angular>
                 </fieldset>
@@ -203,3 +219,43 @@
         <i class="fa fa-ellipsis-v absolute-icon-middle-right" (click)="openDmCategoryFormView(options.rowIndex)"></i>
     </div>
 </ng-template>
+
+<ng-template #customerViewTemplate let-options="options">
+    <div class="cell-findform-editbox">
+        {{options.data.customer}}
+        <i *ngIf="showFindFormEllipsisCustomer(options.data)" class="fa fa-ellipsis-v absolute-icon-middle-right"
+            (click)="openCustomerFindForm(options.rowIndex)"></i>
+    </div>
+</ng-template>
+
+<ng-template #customerEditTemplate let-options="options" class="cell-findform-editbox">
+    <div class="cell-findform-editbox">
+        <dx-text-box [value]="options.data.customer"
+            [inputAttr]="{'style': 'text-transform: uppercase'}" (onValueChanged)="onCellValueChanged(options, $event)">
+        </dx-text-box>
+        <i *ngIf="showFindFormEllipsisCustomer(options.data)" class="fa fa-ellipsis-v absolute-icon-middle-right"
+            (click)="openCustomerFindForm(options.rowIndex)"></i>
+    </div>
+</ng-template>
+
+<ng-template #supplierViewTemplate let-options="options">
+    <div class="cell-findform-editbox">
+        {{options.data.supplier}}
+        <i *ngIf="showFindFormEllipsisSupplier(options.data)" class="fa fa-ellipsis-v absolute-icon-middle-right"
+            (click)="openSupplierFindForm(options.rowIndex)"></i>
+    </div>
+</ng-template>
+
+<ng-template #supplierEditTemplate let-options="options" class="cell-findform-editbox">
+    <div class="cell-findform-editbox">
+        <dx-text-box [value]="options.data.supplier"
+            [inputAttr]="{'style': 'text-transform: uppercase'}" (onValueChanged)="onCellValueChanged(options, $event)">
+        </dx-text-box>
+        <i *ngIf="showFindFormEllipsisSupplier(options.data)" class="fa fa-ellipsis-v absolute-icon-middle-right"
+            (click)="openSupplierFindForm(options.rowIndex)"></i>
+    </div>
+</ng-template>
+
+<tip-supplier-find-form [lang]="vari[0]" *ngIf="supplierFindForm.componentLoaded" (onOkClicked)="supplierFindFormGridClickOK($event)"></tip-supplier-find-form>
+
+<tip-customer-find-form  [lang]="vari[0]" *ngIf="customerFindForm.componentLoaded" (onOkClicked)="customerFindFormGridClickOK($event)"></tip-customer-find-form>
