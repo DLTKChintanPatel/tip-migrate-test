@@ -7,7 +7,7 @@ import { AssetNumberFindFormModule } from "../../../common/findFormAngular/asset
 import { ContractFindFormModule } from "../../../common/findFormAngular/contractFindForm/contractFindForm.module";
 import { CustomerFindFormModule } from "../../../common/findFormAngular/customerFindForm/customerFindForm.module";
 import { FactoryFindFormModule } from "../../../common/findFormAngular/factoryFindForm/factoryFindForm.module";
-import { FindFormModule } from "../../../common/findFormAngular/findForm/findForm.module";
+import { FindFormModule } from "../../../common/findFormAngular/genericFindForm/findForm.module";
 import { LocationFindFormModule } from "../../../common/findFormAngular/locationFindForm/locationFindForm.module";
 import { LoginIdFindFormModule } from "../../../common/findFormAngular/loginIdFindForm/loginIdFindForm.module";
 import { ProgramFindFormModule } from "../../../common/findFormAngular/programFindForm/programFindForm.module";

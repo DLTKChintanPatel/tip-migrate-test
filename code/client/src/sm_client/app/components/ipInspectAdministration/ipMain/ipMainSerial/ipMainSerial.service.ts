@@ -4,6 +4,7 @@ import { AngularDataService } from "src/sm_client/app/common/dataservice/angular
 import { IPInspectionResponseDTO } from "src/sm_client/app/common/dataservice/dto/iPInspectionResponseDTO.model";
 import { SerialDispositionRequestDTO } from "src/sm_client/app/common/dataservice/dto/serialDispositionRequestDTO.model";
 import { SerialNumberRangeRequestDTO } from "src/sm_client/app/common/dataservice/dto/serialNumberRangeRequestDTO.model";
+import { ValidateSerialNumbersRequestDTO } from "src/sm_client/app/common/dataservice/dto/validateSerialNumbersRequestDTO.model";
 import { TipGridColumn } from "../../../tipBasicComponents/grid/grid.types";
 
 @Injectable({
@@ -12,6 +13,12 @@ import { TipGridColumn } from "../../../tipBasicComponents/grid/grid.types";
 export class IpMainSerialService {
 
     constructor(private angularDataService: AngularDataService) {}
+
+    validateSerialNumbers(params: ValidateSerialNumbersRequestDTO) {
+        return this.angularDataService.validateSerialNumbers(params).pipe(
+            map(response => response.body)
+        )
+    }
 
     getSerialColumn(lang) {
         let column: TipGridColumn[] = [

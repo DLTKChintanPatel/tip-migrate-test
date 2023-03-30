@@ -38,6 +38,8 @@ import { RISkipLot } from './receivingInspectionModals/RISkipLot/RISkipLot.compo
 import { RiNcHistory } from './receivingInspectionModals/RiNcHistory/RiNcHistory.component';
 import { RIInventoryMaster } from './receivingInspectionModals/RIInventoryMaster/RIInventoryMaster.component';
 import { RiSelectSI } from './receivingInspectionModals/riSelectSI/riSelectSI.component';
+import { LazyLoadedChildHelper } from '../../sharedTools/LazyLoadedChildHelper';
+import { SourceCreateComponent } from '../sourceInspection/sourceCreate/sourceCreate.component';
 @Component({
     selector: 'receiving-inspection',
     templateUrl: './receivinginspection.html'
@@ -67,6 +69,7 @@ keyDataModified: boolean;
 keyDataModifiedRow: any;
 keyDataSavedRow: any;
 keyDataGridConfig: TipGridConfig<RiTransactDTO>;
+thisContext: any;
 receivingInspectionModifyKeyResultRowData: any[];
 @ViewChild('previewCriteria', { static: false }) previewCriteriaModal: ElementRef;
 @ViewChild('modifyKeyDataModal', { static: false }) modifyKeyDataModal: ElementRef;
@@ -149,6 +152,11 @@ receivingInspectionModifyKeyResultRowData: any[];
 @ViewChild("poLineAttachmentbar") poLineAttachmentbarComponent: TipAttachmentBarComponent;
 @ViewChild("poLineHeaderTextAttachmentbar") poLineHeaderTextAttachmentComponent: TipAttachmentBarComponent;
 
+sourceCreateModal = new LazyLoadedChildHelper<SourceCreateComponent>();
+@ViewChild(SourceCreateComponent) set sourceCreateModalInit(e: SourceCreateComponent) {
+    this.sourceCreateModal.componentSetter(e);
+}
+
 
 
 constructor( public receivingInspectionService: ReceivingInspectionService,  public receivingInspectionDomain : ReceivingInspectionDomain, 
@@ -159,6 +167,7 @@ constructor( public receivingInspectionService: ReceivingInspectionService,  pub
 ngOnInit(): void {
 super.onInit();
     this.findFormLoaded = {};
+    this.thisContext = this;
     this.RIPurchasingDetailsGridContainer = this.enums.RI_PURCHASING_DETAILS_GRID_CONTAINER;
     this.inspectionTypeList = [ 'F', 'L', 'P', 'E' ];
     this.keyDataGridContainer = this.enums.RI_MODIFY_KEY_DATA_GRID_CONTAINER;
@@ -1454,8 +1463,10 @@ reverseInspection() {
 
 openSourceCreateModal() {
     this.findFormLoaded.tipsourcecreate = true;
-setTimeout(() => {
-        // openSourceCreateModal(this);
+    setTimeout(() => {
+      this.sourceCreateModal.loadComponent().then(element => {
+        element.openSourceCreateModal();
+         })
     }, 0);
 }
 

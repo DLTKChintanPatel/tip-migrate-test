@@ -29,7 +29,7 @@ import './codeMaintenance/codeMaintenance';
 //import './codeMaintenance/itemMaster/itemMaster';
 import './auditAdministration/auditAdministration';
 // import './correctiveAction/correctiveAction';
-import './sourceInspection/sourceInspection';
+// import './sourceInspection1/sourceInspection';
 //import './processMonthlyResults/processMonthlyResults';
 import './supplierMaster/supplierMaster';
 // import './shopFloorExecution/shopFloorExecution';
@@ -56,7 +56,7 @@ import './accessControl/accessControl';
 //import './receivingInspection/receivingInspection';
 //import './receivingInspection/riReports/riWarning/riWarning.state';
 // import './auditAdministration/auditTypeToCommonCrit/amAuditTypeToCommonRelation';
-import './auditAdministration/commodityToCommonCrit/amCommodityToCommonRelation';
+// import './auditAdministration/commodityToCommonCrit/amCommodityToCommonRelation';
 // import './riAdministration/riFai/riFai.js';
 // import './riAdministration/riCommonCriteria/riCommonCriteria';
 // import './riMaintenance/riMaintenance';
@@ -180,7 +180,7 @@ export default angular.module('app.components', [
     'app.codemaintenance',
     'app.auditadministration',
     // 'app.correctiveaction',
-    'app.sourceinspection',
+    // 'app.sourceinspection',
     //'app.processmonthlyresults',
     'app.suppliermaster',
     'app.suppliermanagement',
@@ -211,7 +211,7 @@ export default angular.module('app.components', [
     'app.accessControl',
    // 'app.receivinginspection',
     // 'app.amaudittypetocommonrelation',
-    'app.amcommoditytocommonrelation',
+    // 'app.amcommoditytocommonrelation',
     //'app.assetstatus',
     // 'app.amcommoncriteria',
     // 'app.auditobjectivecomments',

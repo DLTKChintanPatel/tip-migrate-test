@@ -1592,6 +1592,8 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
 
   EXPORT_IMPORT_LOG_GRID_CONTAINER = "exportImportLogGridContainer",
 
+  SOURCE_INSPECTION_LIST_GENERIC_NAME = "siList"
+
 }
 
 export enum FIND_FORM_USE_CASES {
