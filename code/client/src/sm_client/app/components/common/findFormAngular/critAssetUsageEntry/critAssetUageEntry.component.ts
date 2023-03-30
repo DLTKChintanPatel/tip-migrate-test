@@ -526,7 +526,7 @@ export class CritAssetUsageEntryComponent extends BaseComponentController implem
         this.deleteRecordFromDB();
     }
 
-    openAuditTrailModal () { //TODO
+    openAuditTrailModal () {
         showModal("#recordAssetAuditTrailWarningModal");
         let params = {
             "businessUnit": this.currentSelectedInspectionCriteria?.businessUnit,
@@ -678,7 +678,7 @@ export class CritAssetUsageEntryComponent extends BaseComponentController implem
         this.module = module;
         if (this.module == "RI") {
             this.setAllDataFromParent(this.inspectionData.riRecord.risn, 'risn', this.inspectionData.riRecord.businessUnit,
-                this.domain.RICriteriaListData, this.riToolUsageData, [], //TODO
+                this.domain.RICriteriaListData, this.riToolUsageData, [],
                 this.domain.selectedCriteria, this.domain.riSetup.gageValidate);
             this.getAllRequiredAssets().subscribe(() => {
                 this.getRequiredToolsGridList();
