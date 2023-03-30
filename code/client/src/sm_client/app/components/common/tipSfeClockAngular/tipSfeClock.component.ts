@@ -1915,10 +1915,13 @@ export class TipSfeClockComponent implements OnInit, AfterViewInit {
         return columns;
     }
 
-    setFocusToBarcodeInput(id) {
-        setTimeout(() => {
-            document.getElementById('#' + id).focus();
-        }, 50);
+    setFocusToBarcodeInput(id: string): void {
+        let element =  document.getElementById('#' + id);
+        if (element) {
+            setTimeout(() => {
+                document.getElementById('#' + id).focus();
+            }, 50);
+        }
     }
 
     barCodeEntered(isMultiClock) {
@@ -2163,7 +2166,7 @@ export class TipSfeClockComponent implements OnInit, AfterViewInit {
             return Promise.resolve(defaultResolveObj);
         }
         this.setUserId(userId);
-        this.userData = userData;
+        this.userData = userData ? userData : this.userData;
         if (this.userData.businessUnitObj.allowClockMultipleOp == 'T') {
             //Run multi
             return firstValueFrom(this.clockOn(true));

@@ -118,6 +118,7 @@ export class IpInspectComponent extends IpInspectCommonController  implements On
     firstKeyResultLoad: boolean;
     keyDataMapSource: DataSource;
     keyDataGridConfig: TipGridConfig<any>;
+    ipTabUrlMap: Map<string, string> = new Map();
 
 
     @ViewChild('historyModal') historyModal: ElementRef;
@@ -214,6 +215,7 @@ export class IpInspectComponent extends IpInspectCommonController  implements On
         this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
         this.uiRouter = tipSharedService.uiRouter;
         this.stateInfoService = tipSharedService.stateInfoService;
+        this.updateIpTabUrls();
     }
 
     ngOnInit(): void {
@@ -232,7 +234,10 @@ export class IpInspectComponent extends IpInspectCommonController  implements On
         this.savingNewIpRecord = false;
         this.findFormLoaded = {};
         this.domain.isShopFloorIP = ( this.stateInfoService.getCurrentState().includes( 'shopfloorexecution' ) );
-        this.domain.IPAccess = this.isDisabledFromSFE() ? 'V' : lodash.get(this, 'userData.menuAccessMap.IPfrmIpInspect4.accessType');
+        if (this.domain.isShopFloorIP) {
+            this.updateIpTabUrls(true);
+        }
+        this.domain.IPAccess = lodash.get(this, 'userData.menuAccessMap.IPfrmIpInspect4.accessType');
         this.disableIncludeInspectionCriteria = false;
         this.disableIncludeDetailedManagementResult = false;
         this.disableMeasurements = false;
@@ -1366,20 +1371,6 @@ export class IpInspectComponent extends IpInspectCommonController  implements On
         ];
 
         return columns;
-    }
-
-
-
-    fullScreenModal () {
-        if ( ($('pageContent') as any).hasClass( "no-margin" ) ) {
-            ($('stickySidebar') as any).show();
-            ($('shopFloorUiTop') as any).show();
-            ($('pageContent') as any).removeClass( "no-margin" );
-        } else {
-            ($('stickySidebar') as any).hide();
-            ($('shopFloorUiTop') as any).hide();
-            ($('pageContent') as any).addClass( "no-margin" );
-        }
     }
 
 
@@ -2551,4 +2542,11 @@ export class IpInspectComponent extends IpInspectCommonController  implements On
         }
     }
 
- }
+    updateIpTabUrls(fromSfe: boolean = false): void {
+        this.ipTabUrlMap.set("ipListing", fromSfe ? "app.shopfloorexecution.sfeipinspect.sfeipinspectlist" : "app.ipinspect.ipinspectlist"); 
+        this.ipTabUrlMap.set("ipIdentification", fromSfe ? "app.shopfloorexecution.sfeipinspect.sfeipinspectident" : "app.ipinspect.ipinspectident"); 
+        this.ipTabUrlMap.set("ipInspection", fromSfe ? "app.shopfloorexecution.sfeipinspect.sfeipinspectinspect" : "app.ipinspect.ipinspectinspect"); 
+        this.ipTabUrlMap.set("ipResult", fromSfe ? "app.shopfloorexecution.sfeipinspect.sfeipinspectresult" : "app.ipinspect.ipinspectresult"); 
+    }
+
+}

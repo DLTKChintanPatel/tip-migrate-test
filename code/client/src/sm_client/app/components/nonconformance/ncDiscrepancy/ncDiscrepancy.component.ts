@@ -274,6 +274,7 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
     ncTaskTemplateCodeText: string;
     ncTaskPlanGridData: NcTaskPlanExtended[];
     readOnlyForSupplierRestrictedUser: boolean;
+    thisContext: NcDiscrepancyComponent;
 
 	constructor(public domain: NonconformanceDomain, public tipSharedService: TipSharedService,
         public notificationService: NotificationService, public ncTypeSetupDomain: NcTypeSetupDomain,
@@ -297,6 +298,7 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
         this.popup75Obj = {};
         this.popup75ObjHeader = {};
         this.domain.updateNcType = this.updateNcType.bind(this);
+        this.thisContext = this;
 	}
 
 	ngOnInit(): void {

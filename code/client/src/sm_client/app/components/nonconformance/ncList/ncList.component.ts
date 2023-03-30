@@ -148,12 +148,6 @@ export class NcListComponent extends NonconformanceCommonController implements O
             this.domain.externalDomain = null;
         }
 
-        if (this.domain.isShopFloorNc && this.domain.externalDomain 
-            && this.userData.menuAccessMap.NCfrmNcProcess65 && this.userData.menuAccessMap.NCfrmNcProcess65 != 'N' 
-            && !this.objectIsEmpty(this.domain.externalDomain.selectedWorkOrderData)) {
-            this.loadSfeQuery(this.domain.externalDomain.selectedWorkOrderData);
-        }
-
         this.loadPivotGrid = true;
         this.firstLoad = true;
         this.listViewType = 'summary';
@@ -219,6 +213,12 @@ export class NcListComponent extends NonconformanceCommonController implements O
                 this.vari = this.tipSharedService.dataService.returnLanguage();
                 this.ncListGridConfig = this.listGetGridConfig();
             });
+        }
+
+        if (this.domain.isShopFloorNc && this.domain.externalDomain 
+            && this.userData.menuAccessMap.NCfrmNcProcess65 && this.userData.menuAccessMap.NCfrmNcProcess65 != 'N' 
+            && !this.objectIsEmpty(this.domain.externalDomain.selectedWorkOrderData)) {
+            this.loadSfeQuery(this.domain.externalDomain.selectedWorkOrderData);
         }
 
         this.pivotGridHelper = new TipPivotGridHelper(this.tipSharedService.dataService, this.pivotGridContainer, this.pivotGridGenericName, this.pivotGridComponent.getPivotInstance());
@@ -1068,7 +1068,7 @@ export class NcListComponent extends NonconformanceCommonController implements O
                         (this.goingToStateWithoutSaving.includes("app.shopfloorexecution.sfenonconformance"))) {
                             this.doExtendChecks = true;
                             this.domain.tipSfeClockComponent.loadComponent().then(element => {
-                                element.runClockOn( this.userData.loginId, this.domain.externalDomain, this).then(result => {
+                                element.runClockOn( this.userData.loginId, this.domain.externalDomain, this.userData).then(result => {
                                     this.alreadyWarnedForClockOn = true;
                                     if (result.clockedOn) {
                                         this.getClockState();

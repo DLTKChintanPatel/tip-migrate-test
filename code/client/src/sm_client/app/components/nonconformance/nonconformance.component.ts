@@ -1252,7 +1252,7 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
     checkClockOn(): void {
         this.doExtendChecks = true;
         this.domain.tipSfeClockComponent.loadComponent().then(element => {
-            element.runClockOn(this.userData.loginId, this.domain.externalDomain, this, false).then(result => {
+            element.runClockOn(this.userData.loginId, this.domain.externalDomain, this.userData, false).then(result => {
                 $log.info("checkClockOn: ", result.clockedOn);
                 if (result.clockedOn) {
                     this.getClockState();
