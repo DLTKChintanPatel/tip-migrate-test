@@ -11357,10 +11357,6 @@ getSecGrpToRskTypeRelList(params: SecGrpRelListRequestDTO) {
         this.ncData = result;
     }
 
-    getSupplierHistoryComments(params: MemoRequestDTO) {
-        return this.doPut<MemoResponseDTO>('memo', params);
-    }
-
     getSrCategoryData(params: SrCategoryRequestDTO) {
         return this.doPut<SrCategoryResponseDTO>('configuration/suppliercategory/get', params);
     }

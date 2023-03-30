@@ -64,9 +64,9 @@ export class SmPartCertificationService {
                 "alignment":    'center',
                 "dataField":    'partNumber',
                 "caption":      lang['PART_NUMBER'],
-                "setCellValue": function (rowData, value) {
+                "setCellValue": function (rowData, value, currentRowData) {
                     let newValue = value ? lodash.toUpper(value) : "";
-                    this.defaultSetCellValue(rowData, newValue);
+                    this.defaultSetCellValue(rowData, newValue, currentRowData);
                 }
             },
             {
@@ -80,9 +80,9 @@ export class SmPartCertificationService {
                 "alignment":    'center',
                 "dataField":    'mfgPartNumber',
                 "caption":      lang['MFG_PART_NUMBER'],
-                "setCellValue": function (rowData, value) {
+                "setCellValue": function (rowData, value, currentRowData) {
                     let newValue = value ? lodash.toUpper(value) : "";
-                    this.defaultSetCellValue(rowData, newValue);
+                    this.defaultSetCellValue(rowData, newValue, currentRowData);
                 }
             },
             {
@@ -94,18 +94,18 @@ export class SmPartCertificationService {
                     let cellvalue = (data.certificationFlag == 'T' || data.certificationFlag == true) ? true : false;
                     return cellvalue;
                 },
-                "setCellValue": function (rowData, value) {
+                "setCellValue": function (rowData, value, currentRowData) {
                     let newValue = (value == true ? 'T' : "F") ;
-                    this.defaultSetCellValue(rowData, newValue);
+                    this.defaultSetCellValue(rowData, newValue, currentRowData);
                 }
             },
             {
                 "alignment":    'center',
                 "dataField":    'pnCertRevCode',
                 "caption":      lang['CERT_REV_CODE'],
-                "setCellValue": function (rowData, value) {
+                "setCellValue": function (rowData, value, currentRowData) {
                     let newValue = value ? lodash.toUpper(value) : "";
-                    this.defaultSetCellValue(rowData, newValue);
+                    this.defaultSetCellValue(rowData, newValue, currentRowData);
                 }
             }, {
                 "alignment":          'center',
@@ -116,9 +116,9 @@ export class SmPartCertificationService {
                     let cellvalue = (data.skipLotApproved == 'T' || data.skipLotApproved == true) ? true : false;
                     return cellvalue;
                 },
-                "setCellValue": function (rowData, value) {
+                "setCellValue": function (rowData, value, currentRowData) {
                     let newValue = (value == true ? 'T' : "F") ;
-                    this.defaultSetCellValue(rowData, newValue);
+                    this.defaultSetCellValue(rowData, newValue, currentRowData);
                 }
             },
             {
