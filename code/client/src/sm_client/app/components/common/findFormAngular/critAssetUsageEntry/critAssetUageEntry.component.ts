@@ -25,7 +25,7 @@ export class CritAssetUsageEntryComponent extends BaseComponentController implem
     @Input() domain: any;
     @Input() inspectionData: any;
     @Input() riToolUsageData: any;
-    @Input() selectedCriteria: any; //TODO
+    @Input() selectedCriteria: any;
     dataService: DataService;
     messageDialogBoxAngularService: MessageDialogBoxAngularService;
     uiRouter: UIRouter;
@@ -187,14 +187,14 @@ export class CritAssetUsageEntryComponent extends BaseComponentController implem
 
     getRecordAssetsGridSettings() {
         this.selectedCriteriaList = [this.currentSelectedInspectionCriteria];
-        this.inspectionCriteriaDataGrid.getGridInstance().selectRows(this.selectedCriteriaList, true); //TODO
+        this.inspectionCriteriaDataGrid.getGridInstance().selectRows(this.selectedCriteriaList, false);
         this.assetRecordedGridConfiguration = this.getAssetRecordedGridConfig(this.vari[0]);
         this.assetListingGridConfiguration = this.getAssetsListingGridConfig();
         this.assetsRecordedGridConfiguration = this.getInspectionCriteriaGridConfig(this.vari[0]);
 
         // 4/15/2016 #31946 - auto focus does not work in modal windows, so we need to set
         //focus on the window is shown instead of using auto focus in the html
-        $('#assetUsageEntry').on('shown.bs.modal', function () { //TODO
+        $('#assetUsageEntry').on('shown.bs.modal', function () {
             $('#txtToolNumber').focus();
         });
     }
@@ -267,7 +267,6 @@ export class CritAssetUsageEntryComponent extends BaseComponentController implem
                         if (clickedButton == this.enums.MESSAGE_DIALOG_BOX.YES) {
                             this.saveToolNumEntered(defaultAll);
                         }
-                        //this.doFocus(); //TODO
                     });
                 } else {
                     this.messageDialogBoxAngularService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
@@ -321,7 +320,7 @@ export class CritAssetUsageEntryComponent extends BaseComponentController implem
         this.assetsRecordedDataGrid.getGridInstance().refresh();
         this.inspectionCriteriaDataGrid.getGridInstance().refresh();
         this.toolNumEntry.toolBeingValidated = false;
-        $('#txtToolNumber').focus(); //TODO
+        $('#txtToolNumber').focus();
         this.toolNumEntry.toolNum = ""; //clear tool entered so the user can scan another tool.
         this.toolNumEntry.toolNumDesc = "";
     }
@@ -467,7 +466,7 @@ export class CritAssetUsageEntryComponent extends BaseComponentController implem
         gridConfig.onContentReady = (e) => {
             $log.info('onContentReady', e);
             if (e.component.getSelectedRowKeys().length == 0) {
-                e.component.selectRows([this.selectedCriteriaList], true); //TODO
+                e.component.selectRows([this.selectedCriteriaList], false);
             }
         };
         gridConfig.onSelectionChanged = (e) => {
@@ -518,19 +517,6 @@ export class CritAssetUsageEntryComponent extends BaseComponentController implem
             if (refreshColumnOnly) {
                 return;
             }
-            // $.each(columns, function (index, col) { //TODO
-            //     if (col.dataField === 'req_satisfied') {
-            //         col.cellTemplate = (container, options) => {
-            //             if (options.data.req_satisfied) {
-            //                 container.append(self.$compile(`<i class="glyphicon glyphicon-ok
-            //              noMargin pull-right" style="color:green"></i>`)(self.scope));
-            //             } else {
-            //                 container.append(self.$compile(`<i class=" glyphicon glyphicon-remove
-            //                 noMargin pull-right" style="color:red"></i>`)(self.scope));
-            //             }
-            //         };
-            //     }
-            // });
         };
         gridConfig.height = 300;
         return gridConfig;
