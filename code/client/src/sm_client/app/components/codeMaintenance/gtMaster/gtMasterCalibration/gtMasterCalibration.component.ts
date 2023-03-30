@@ -460,7 +460,7 @@ export class GtMasterCalibrationComponent extends GtMasterCommonController imple
                 this.loadCustomElementsData();
                 this.updateViews();
                 this.domain.allAttachmentBarSettings = this.getAllAttachmentBarSettings();
-                // this.domain.allAttachmentBarComponents = uiLayoutUtils.getAllAttachmentBarComponents(this.elementComponentList);     // TODO: 
+                this.domain.allAttachmentBarComponents = uiLayoutUtils.getAllAttachmentBarComponents(this.elementComponentList);
             });
         });
     }
