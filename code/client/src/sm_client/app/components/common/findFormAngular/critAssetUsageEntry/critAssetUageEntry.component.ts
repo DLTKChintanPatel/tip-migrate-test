@@ -108,7 +108,6 @@ export class CritAssetUsageEntryComponent extends BaseComponentController implem
         this.assetsRecordedGenericName = this.enums.ASSETS_RECORDED_LIST_GENERIC_NAME;
         this.assetsRecordedHistoryGridContainer = this.enums.ASSETS_RECORDED_HISTORY_LIST_GRID_CONTAINER;
         this.assetsRecordedHistoryGenericName = this.enums.ASSETS_RECORDED_HISTORY_LIST_GENERIC_NAME;
-        this.selectedCriteria = {};
     }
 
     ngAfterViewInit(): void {
@@ -680,7 +679,7 @@ export class CritAssetUsageEntryComponent extends BaseComponentController implem
         if (this.module == "RI") {
             this.setAllDataFromParent(this.inspectionData.riRecord.risn, 'risn', this.inspectionData.riRecord.businessUnit,
                 this.domain.RICriteriaListData, this.riToolUsageData, [], //TODO
-                (this.domain.currentSelectedRICriteria || this.domain.currentSelectedRI), this.domain.riSetup.gageValidate);
+                this.domain.selectedCriteria, this.domain.riSetup.gageValidate);
             this.getAllRequiredAssets().subscribe(() => {
                 this.getRequiredToolsGridList();
             });
