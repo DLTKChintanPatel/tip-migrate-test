@@ -5063,7 +5063,7 @@ public class InterfaceToTipQaDataService {
                         if ("A".equals(vendorSites.getRStatus()) &&
                                 "T".equals(vendorSites.getUseForReports())) {
                             List<GVendorSites> gVendorSitesList = gVendorSitesDAO.getVendorSiteList(
-                                    vendorSites.getVNumber(), agentInfo.getBusinessUnit(), "A", ASBSC, gBusinessUnit.getDefaultSiteCode());
+                                    vendorSites.getVNumber(), agentInfo.getBusinessUnit(), "A", null, null);
                             for(GVendorSites vendorSiteFromDB : gVendorSitesList) {
                                 if("T".equals(vendorSiteFromDB.getUseForReports()) &&
                                         (!(vendorSites.getSiteCode().equalsIgnoreCase(vendorSiteFromDB.getSiteCode())))) {
