@@ -33,7 +33,6 @@ import { LowerLevelResponseDTO } from "../../common/dataservice/dto/lowerLevelRe
 import { TimeLapseBatchSelectListRecordDTO } from "../../common/dataservice/dto/timeLapseBatchSelectListRecordDTO.model";
 import { TipSfeQueryBuilderModuleType } from "../tipBasicComponents/sfe-query-builder/sfe-query-builder.types"
 import { TCMAllocationStatusDTO } from "../../common/dataservice/dto/tcmAllocationStatusDTO.model";
-import { type } from "os";
 import { TestInspectCreateSetupResponseDTO } from "../../common/dataservice/dto/testInspectCreateSetupResponseDTO.model";
 
 export type SfeListInfo<T> = {

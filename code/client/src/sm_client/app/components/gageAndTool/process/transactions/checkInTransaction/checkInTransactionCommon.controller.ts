@@ -83,6 +83,10 @@ export class CheckInTransactionCommonController extends BaseComponentController 
         this.domain.childList = new Map<string, GridRecordInterface[]>();
         this.domain.originalTreeListData.forEach(row => {
             row.parentIdExpr = this.toolNumbers.includes(row[this.domain.parentIdExpr]) ? row[this.domain.parentIdExpr] : null;
+            if ((this.name = 'ByEmployee') && row.priority == null) {
+                row.toolCriticalityCode = this.domain.defaultCriticalityCode ? this.domain.defaultCriticalityCode : null;
+                row.priority = this.domain.defaultPriority;
+            }
             this.domain.treeNodesByToolNum[row.toolNum] = row;
             this.domain.childList[row.toolNum] = [];
         });

@@ -1577,6 +1577,12 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
   SPECIFIC_CALIBRATION_COPY_WIZ_CURR_SELECT_GENERIC_NAME = 'specificCalibrationCopyWizCurrSelectGenericName',
   SPECIFIC_CALIBRATION_COPY_WIZ_PREV_DATA_GRID_CONTAINER = 'specificCalibrationCopyWizPrevDataGridContainer',
   SPECIFIC_CALIBRATION_COPY_WIZ_PREV_DATA_GENERIC_NAME = 'specificCalibrationCopyWizPrevDataGenericName',
+ 
+ // TCM > Material Allocation
+  MATERIAL_ALLOCATION_UPPER_GRID = 'materialAllocationUpperGrid',
+  MATERIAL_ALLOCATION_LOWER_GRID = 'materialAllocationLowerGrid',
+  DUPLICATE_INVENTORY_FOR_MAT_ALLOC_GRID_CONTAINER = 'duplicateInventoryForMatAllocGridContainer',
+  DUPLICATE_INVENTORY_FOR_MAT_ALLOC_GRID_GENERIC_NAME = 'duplicateInventoryForMatAllocGridGenericName',
 
   // SN Parameters grid
   SN_PARAMS_LIST_GRID_CONTAINER = "snParametersListGridContainer",
@@ -1587,6 +1593,7 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
   
   NC_SERIAL_LIST_GRID_CONTAINER = 'ncSerialListGridContainer',
   NC_SERIAL_LIST_GRID_GENERIC_NAME = "ncSerialList",
+  EXPORT_IMPORT_LOG_GRID_CONTAINER = "exportImportLogGridContainer",
 
 }
 

@@ -12,15 +12,16 @@ import { SpcPastResultsDomain } from '../spcPastResults.domain';
 import { SpcPastResultsDetailsComponent } from './spcPastResultsDetails.component';
 import { SpcPastResultsDetailsService } from './spcPastResultsDetails.service';
 
-
-let standaloneController:any = null;
-
+@Component({
+    selector: 'tip-spc-past-results-details',
+    templateUrl: './spcPastResultsDetails.standalone.html',
+})
 export class SpcPastResultsDetailsStandaloneComponent extends SpcPastResultsDetailsComponent {
-
+    showWorkCenter: boolean;
     constructor(spcPastResultsDetailsService : SpcPastResultsDetailsService, dataService: DataService, spcPastResultsDomain: SpcPastResultsDomain, uiRouter: UIRouter, tipSharedService: TipSharedService, angularDataService: AngularDataService){
+        spcPastResultsDomain.standalone = true;
         super(spcPastResultsDetailsService, dataService, spcPastResultsDomain, uiRouter,  tipSharedService, angularDataService);
 
-        standaloneController = this;
     }
 
     loadData(params) {
@@ -106,20 +107,17 @@ export class SpcPastResultsDetailsStandaloneComponent extends SpcPastResultsDeta
         }
         this.domain.dispatchEvent('SPC_PAST_RESULTS_RECORD_CHANGED');
     }
-}
 
-export function openStandaloneSpcPastResultsDetails(params) {
-    standaloneController = this;
-    if (standaloneController) {
-        standaloneController.showWorkCenter = params.machine == 'FROMRI' ? false : true;
-        standaloneController.getSetup().then(success => {
+    openStandaloneSpcPastResultsDetails(params: StandaloneSpcPastResultDetailParams) {
+        this.showWorkCenter = params.machine == 'FROMRI' ? false : true;
+        this.getSetup().then(success => {
             if (success) {
-                standaloneController.loadData(params).then((success1) => {
+                this.loadData(params).then((success1) => {
                     if (success1) {
                         showModal('#standalonewSpcPartResultsDetails');
-                        standaloneController.clearValues();
-                        standaloneController.loadChartData();
-                        standaloneController.setupCharts();
+                        this.clearValues();
+                        this.loadChartData();
+                        this.setupCharts();
                     }
                 });
             }
@@ -127,3 +125,11 @@ export function openStandaloneSpcPastResultsDetails(params) {
     }
 }
 
+export type StandaloneSpcPastResultDetailParams = {
+    "partNumber":    string,
+    "machine":       string,
+    "businessUnit":  string,
+    "workCenter"?:    string,
+    "operationCode"?: string,
+    "critSn"?:        number[],
+}

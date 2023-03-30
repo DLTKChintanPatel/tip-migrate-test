@@ -143,6 +143,7 @@ import { TraceableElementTransactionsModule } from "./serializedTestInspection/s
 import { RiFaiModule } from "./riAdministration/riFai/riFai.module";
 import { SpecificCalibrationModule } from "./codeMaintenance/specificCalibration/specificCalibration.module";
 import { SnParamsModule } from "./serializedTestInspection/snModuleSetup/snParamsAngular/snParams.module";
+import { SourceInspectionModule } from "./sourceInspection/sourceInspection.module";
 
 @NgModule({
   imports: [
@@ -294,6 +295,7 @@ import { SnParamsModule } from "./serializedTestInspection/snModuleSetup/snParam
     TraceElementStatusModule,
     SpecificCalibrationModule,
     SnParamsModule,
+  SourceInspectionModule,
   ],
   entryComponents: []
 })

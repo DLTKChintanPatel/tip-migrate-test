@@ -915,7 +915,9 @@ export class DmProcessComponent extends DmProcessCommonController implements OnI
             "byPassUpdateChild":       this.dmProcessValid.byPassUpdateChild,
             "useSystemCalculatedDate": this.dmProcessValid.useSystemCalculatedDate,
             "childCheckConfirmed":     this.dmProcessValid.childCheckConfirmed,
-            "assignTo":                loginId
+            "assignTo":                loginId,
+            "suppliers":               this.domain.dmData.suppliers,
+            "customers":               this.domain.dmData.customers,
         };
         this.dmProcessService.documentProcessToNextStatus(params).subscribe(data => {
             if (data.message) {
