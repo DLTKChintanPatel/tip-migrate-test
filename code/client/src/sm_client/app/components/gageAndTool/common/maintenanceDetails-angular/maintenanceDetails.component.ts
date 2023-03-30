@@ -11,34 +11,31 @@ import { TipGridColumn, TipGridConfig } from "../../../tipBasicComponents/grid/g
 import $log from 'hlog';
 import { hideModal, showModal } from "src/sm_client/app/utils/htmlComponentUtils";
 import { GtIntervalResult } from "src/sm_client/app/common/dataservice/domain/gtIntervalResult.model";
+import { GtPreventMaintenance } from "src/sm_client/app/common/dataservice/domain/gtPreventMaintenance.model";
 
 @Component({
     selector: 'tip-maintenance-details',
     templateUrl: './maintenanceDetails.html'
   })
 export class MaintenanceDetailsComponent implements OnInit {
-    @Input() lang: Map<string, string>;
     @Output() onSaveClicked = new EventEmitter<number>();
-    @ViewChild('maintenanceDetails', { static: false }) maintenanceDetails: ElementRef;
-
 
     maintenanceDetailsUpperGridContainer: string;
     maintenanceDetailsMiddleGridContainer: string;
     maintenanceDetailsLowerGridContainer: string;
     maintenanceDetailsLowerGridGenericName: string;
+    selectedRelationUpper: GtPreventMaintenance;
+    selectedRelationMiddle: GtPreventMaintenance;
     selectedRelationLower: GtIntervalResult;
-    selectedRelationMiddle: any;
-    selectedRelationUpper: any;
     userData: any;
     vari: any;
-    maintenanceDetailsUpperGridConfig: TipGridConfig<any>;
-    maintenanceDetailsMiddleGridConfig: TipGridConfig<any>;
+    maintenanceDetailsUpperGridConfig: TipGridConfig<GtPreventMaintenance>;
+    maintenanceDetailsMiddleGridConfig: TipGridConfig<GtPreventMaintenance>;
     maintenanceDetailsLowerGridConfig: TipGridConfig<GtIntervalResult>;
-    maintenanceDetailsMiddleGridData: any;
-    selectedRecordList: any;
-    maintenanceDetailsUpperGridData: any;
-    selectedRecord: any;
-    warningMessage: any;
+    maintenanceDetailsMiddleGridData: GtPreventMaintenance[];
+    selectedRecordList: GtPreventMaintenance[];
+    maintenanceDetailsUpperGridData: GtPreventMaintenance[];
+    selectedRecord: GtPreventMaintenance;
     curInterval: number;
     fromPreventiveMaintenance: any;
     angularDataService: AngularDataService;
@@ -48,7 +45,6 @@ export class MaintenanceDetailsComponent implements OnInit {
     constructor( tipSharedService: TipSharedService) {
         this.angularDataService = tipSharedService.angularDataService;
         this.messageDialogBoxService = tipSharedService.messageDialogBoxAngularService
-
     }
 
     ngOnInit(): void {
@@ -70,8 +66,8 @@ export class MaintenanceDetailsComponent implements OnInit {
         this.maintenanceDetailsLowerGridData = [];
         this.maintenanceDetailsMiddleGridData = this.selectedRecordList ? this.selectedRecordList : [];
         this.maintenanceDetailsUpperGridData = lodash.cloneDeep(this.selectedRecordList);
-        this.maintenanceDetailsUpperGridData.forEach(row => {
-            row.intervalsQtyToDate = "";
+        this.maintenanceDetailsUpperGridData.forEach((row) => {
+            row.intervalsQtyToDate = null;
         });
 
         this.getMaintenanceDetailsList();
@@ -109,17 +105,17 @@ export class MaintenanceDetailsComponent implements OnInit {
                 if (data.message) {
                     this.showOkWarningMessage(data.message);
                 } else {
-                    hideModal(this.maintenanceDetails.nativeElement);
+                    hideModal("#maintenanceDetails");
                     this.onSaveClicked.emit(this.curInterval);
                 }
             });
         } else {
-            hideModal(this.maintenanceDetails.nativeElement);
+            hideModal("#maintenanceDetails");
             this.onSaveClicked.emit(null);
         }
     }
 
-    getUpperGridConfig(): TipGridConfig<any> {
+    getUpperGridConfig(): TipGridConfig<GtPreventMaintenance> {
         let gridConfig =  GridComponent.getGridDefaultConfig(this.maintenanceDetailsUpperGridContainer);
         gridConfig['columns'] = this.getMaintenanceDetailsUpperGridColumns(this.vari[0]);
         gridConfig['columnAutoWidth'] = true;
@@ -150,7 +146,7 @@ export class MaintenanceDetailsComponent implements OnInit {
             $log.info('onEditorPreparing', e);
 
             if (e.dataField == "intervalsQtyToDate") {
-                e.editorOptions.onValueChanged = (args) => {
+                e.editorOptions.onValueChanged = (args: { value: number; }) => {
                     $log.info('onValueChanged', args);
                     this.curInterval = args.value;
                     e.row.data.intervalsQtyToDate = this.curInterval;
@@ -161,7 +157,7 @@ export class MaintenanceDetailsComponent implements OnInit {
         return gridConfig;
     }
 
-    getMiddleGridConfig(): TipGridConfig<any> {
+    getMiddleGridConfig(): TipGridConfig<GtPreventMaintenance> {
         let gridConfig = GridComponent.getGridDefaultConfig(this.maintenanceDetailsMiddleGridContainer);
         gridConfig['columns'] = this.getMaintenanceDetailsMiddleGridColumns(this.vari[0]);
         gridConfig['columnAutoWidth'] = true;
@@ -187,22 +183,18 @@ export class MaintenanceDetailsComponent implements OnInit {
         return gridConfig;
     }
 
-    getLowerGridConfig(): TipGridConfig<any> {
+    getLowerGridConfig(): TipGridConfig<GtIntervalResult> {
         let gridConfig = GridComponent.getGridDefaultConfig(this.maintenanceDetailsLowerGridContainer);
         gridConfig['columns'] = this.getMaintenanceDetailsLowerGridColumns(this.vari[0]);
         gridConfig['columnAutoWidth'] = true;
         gridConfig['wordWrapEnabled'] = true;
-        gridConfig['bindingOptions'] =  {
-            "dataSource": 'vm.results'
-        };
         gridConfig['height'] = 200;
-        let self = this;
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
             $log.info('onContentReady', e);
             superOnContentReady(e);
             if (this.maintenanceDetailsLowerGridData.length > 0) {
-                var keys = e.component.getSelectedRowKeys();
+                let keys = e.component.getSelectedRowKeys();
                 let lastSelectedRow = this.selectedRelationLower;
                 if (keys.length == 0 && (lastSelectedRow == null || lodash.isEqual(lastSelectedRow, {}))) {
                     $log.info("Selecting First Row");
@@ -308,13 +300,13 @@ export class MaintenanceDetailsComponent implements OnInit {
         return columns;
     }
 
-    showOkWarningMessage(message): Promise<string> {
-        let warningMessage = this.lang[message] ? this.lang[message] : message;
+    showOkWarningMessage(message: string): Promise<string> {
+        let warningMessage = this.vari[message] ? this.vari[message] : message;
         return this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
     }
 
-    showMaintenanceDetails( selectedRecord, fromPreventiveMaintenance?): void {
-        hideModal(this.maintenanceDetails.nativeElement);
+    showMaintenanceDetails( selectedRecord: GtPreventMaintenance, fromPreventiveMaintenance?: any): void {
+        showModal("#maintenanceDetails");
         this.selectedRecordList = [];
         this.selectedRecord = selectedRecord ? selectedRecord : {};
         this.selectedRecordList.push(selectedRecord ? selectedRecord : {});
