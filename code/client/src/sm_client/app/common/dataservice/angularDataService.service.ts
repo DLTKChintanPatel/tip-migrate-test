@@ -2603,12 +2603,6 @@ import { GtCustomDataSaveRequestDTO } from './dto/gtCustomDataSaveRequestDTO.mod
 import { GtMasterHistRequestDTO } from './dto/gtMasterHistRequestDTO.model';
 import { GtMasterHistResponseListDTO } from './dto/gtMasterHistResponseListDTO.model';
 import { GTMasterMassUpdateRequestDTO } from './dto/gTMasterMassUpdateRequestDTO.model';
-import { IpRecordRequestDTO } from './dto/ipRecordRequestDTO.model';
-import { IpRecordResponseDTO } from './dto/ipRecordResponseDTO.model';
-import { GtCalCriteriaSpecificCalibrationRequestDTO } from './dto/gtCalCriteriaSpecificCalibrationRequestDTO.model';
-import { GtCalCriteriaSpecificCalibrationResponseDTO } from './dto/gtCalCriteriaSpecificCalibrationResponseDTO.model';
-import { GtCalCriteriahstRequestDTO } from './dto/gtCalCriteriahstRequestDTO.model';
-import { GtCalCriteriahstResponseListDTO } from './dto/gtCalCriteriahstResponseListDTO.model';
 import { GtAssetToStockRoomResponseDTO } from './dto/gtAssetToStockRoomResponseDTO.model';
 import { GtTestStaionAuditTrailResponseDTO } from './dto/gtTestStaionAuditTrailResponseDTO.model';
 import { GtTestStationAuditRequestDTO } from './dto/gtTestStationAuditRequestDTO.model';
