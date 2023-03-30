@@ -71,7 +71,7 @@ export class OperationToCommonList extends BaseComponentController implements On
             this.domain.setCurrentOperationToCommonGridData.bind(this.domain),
             this.domain.setCurrentOperationToCommonRecordIndex.bind(this.domain)
         );
-        this.operationToCommonListGridConfig = this.listGetGridConfig( this );
+        this.operationToCommonListGridConfig = this.listGetGridConfig();
     }
 
     loadData () {
@@ -81,7 +81,8 @@ export class OperationToCommonList extends BaseComponentController implements On
         }
     }
 
-    listGetGridConfig ( self ) {
+    listGetGridConfig () {
+        let self = this;
         let gridConfig = GridComponent.getGridDefaultConfig<GOperation>(this.operationToCommonListGridContainer)
         gridConfig.columns = self.operationToCommonListService.getListGridColumns( this.vari[0] );
         gridConfig.columnAutoWidth = true;
@@ -133,6 +134,10 @@ export class OperationToCommonList extends BaseComponentController implements On
         gridConfig.stateStoring = this.ipOperationToCommRelGridHelper.initGridStateStoring();
         gridConfig.toolbar = this.ipOperationToCommRelGridHelper.getToolBarConfig(gridConfig.columns);
         return gridConfig;
+    }
+
+    navToRelTab() {
+        this.uiRouter.stateService.go("app.operationtocommonrelation.operationtocommoncriteria");
     }
 
     changeSelectedRow () {
