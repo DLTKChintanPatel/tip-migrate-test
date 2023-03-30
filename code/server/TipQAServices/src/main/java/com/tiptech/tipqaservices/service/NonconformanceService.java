@@ -4460,20 +4460,56 @@ public class NonconformanceService {
                 List<Ncline> nclines = nonconformanceDAO.getNclines(req.getNcsn(), req.getBusinessUnit());
                 boolean prevent = false;
                 boolean warning = false;
+
                 for(int i=0; i < nclines.size(); i++) {
                     if(!isNullorEmpty(nclines.get(i).getCauseCode())) {
-                        GCauseCodes gCouseCode = gCauseCodesDAO.getCauseCode(nclines.get(i).getCauseCode(), businessUnitList);
-                        if(gCouseCode != null) {
-                            if("P".equals(gCouseCode.getPreventClosureIfUsed())) {
+                        GCauseCodes gCauseCode = gCauseCodesDAO.getCauseCode(nclines.get(i).getCauseCode(), businessUnitList);
+                        if(gCauseCode != null) {
+                            if("P".equals(gCauseCode.getPreventClosureIfUsed())) {
                                 prevent = true;
                                 break;
-                            } else if("M".equals(gCouseCode.getPreventClosureIfUsed())) {
+                            } else if("M".equals(gCauseCode.getPreventClosureIfUsed())) {
                                 warning = true;
                                 break;
                             }
                         }
                     }
                 }
+                if(!prevent && !warning) {
+                    List<NclineC> nclineCList = nonconformanceDAO.getNclinesCaCo(req.getNcsn(), req.getBusinessUnit());
+                    for(int i=0; i < nclineCList.size(); i++) {
+                        if(!isNullorEmpty(nclineCList.get(i).getCaCode())) {
+                            GCauseCodes gCauseCode = gCauseCodesDAO.getCauseCode(nclineCList.get(i).getCaCode(), businessUnitList);
+                            if(gCauseCode != null) {
+                                if("P".equals(gCauseCode.getPreventClosureIfUsed())) {
+                                    prevent = true;
+                                    break;
+                                } else if("M".equals(gCauseCode.getPreventClosureIfUsed())) {
+                                    warning = true;
+                                    break;
+                                }
+                            }
+                        }
+                    }
+                }
+                if(!prevent && !warning) {
+                    List<NclineD> nclineDList = nonconformanceDAO.getNclinesD(req.getNcsn(), req.getBusinessUnit());
+                    for(int i=0; i < nclineDList.size(); i++) {
+                        if(!isNullorEmpty(nclineDList.get(i).getCauseCode())) {
+                            GCauseCodes gCauseCode = gCauseCodesDAO.getCauseCode(nclineDList.get(i).getCauseCode(), businessUnitList);
+                            if(gCauseCode != null) {
+                                if("P".equals(gCauseCode.getPreventClosureIfUsed())) {
+                                    prevent = true;
+                                    break;
+                                } else if("M".equals(gCauseCode.getPreventClosureIfUsed())) {
+                                    warning = true;
+                                    break;
+                                }
+                            }
+                        }
+                    }
+                }
+
                 if(prevent) {
                     response.setMessage("PREVENT_CLOSING_NC_FROM_ONE_OF_THE_CAUSE_CODES");
                     return response;
