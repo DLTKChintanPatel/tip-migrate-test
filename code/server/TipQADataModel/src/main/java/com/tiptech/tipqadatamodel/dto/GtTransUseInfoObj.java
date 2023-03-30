@@ -41,6 +41,7 @@ public class GtTransUseInfoObj{
     private String parentIdExpr;
     private String inToolType;
     private String inStockRoom;
+    private String locationCode;
 
     public GtTransUseInfoObj(Object[] element) {
         this.toolNum = (String)element[0];
@@ -59,6 +60,7 @@ public class GtTransUseInfoObj{
         this.location = (String)element[40];
         this.lastCalDate = (Date)element[41];
         this.testStationNum = (String)element[42];
+        this.locationCode = (String)element[48];
         this.parentIdExpr = null;
     }
     
@@ -207,5 +209,13 @@ public class GtTransUseInfoObj{
 
     public void setInStockRoom(String inStockRoom) {
         this.inStockRoom = inStockRoom;
+    }
+
+    public String getLocationCode() {
+        return locationCode;
+    }
+
+    public void setLocationCode(String locationCode) {
+        this.locationCode = locationCode;
     }
 }
