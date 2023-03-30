@@ -344,7 +344,7 @@ export class GtMasterCommonController extends BaseComponentController  {
             this.focusId = key;
             this.warningMessage = this.vari[0].YES_NO_VARIABLE;
             let displayId = key;
-            let lookUpElement = this.lookUpUIElementById.get(key);
+            let lookUpElement = this.lookUpUIElementById ? this.lookUpUIElementById.get(key) : null;
             if (lookUpElement) {
                 let fieldLabelKey = key == "poNumber" ? "PO_NUMBER_PO_LINE_NUMBER_COMBINATION" : lookUpElement.displayLabelID;
                 displayId = this.vari[0][fieldLabelKey];

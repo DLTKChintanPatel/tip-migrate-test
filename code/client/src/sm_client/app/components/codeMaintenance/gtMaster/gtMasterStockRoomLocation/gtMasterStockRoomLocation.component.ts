@@ -245,6 +245,7 @@ export class GtMasterStockRoomLocationComponent extends GtMasterCommonController
         gridConfig.wordWrapEnabled = true;
         gridConfig.editing = {
             "mode": 'cell',
+            "allowUpdating": this.gridCanEdit
         };
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = ( e ) => {

@@ -17,7 +17,7 @@
         </tip-admin-ui-drawer>
         <div>
             <tip-ui-sortable
-                connectWith="#FMEIdentificationParentId .tipitem"
+                connectWith="#GTMasterIdentificationParentId .tipitem"
                 className="tipitem margin-betn-divs"
                 [(list)]="criticalView"
                 [options]="sortableOptionsCriticalView"
@@ -30,35 +30,35 @@
                 <div style="clear: both;"></div>
             </tip-ui-sortable>
 
-            <tip-ui-sortable
-                connectWith="#FMEIdentificationParentId .tipitem"
-                className="scheduler-border tipitem"
-                [(list)]="contractView"
-                [options]="sortableOptionsContractView"
-                *ngIf="(contractView && contractView.length > 0)">
+            <fieldset class="scheduler-border tipitem" *ngIf="(contractView && contractView.length > 0)">
                 <legend class="scheduler-border" attr.title="{{vari[0].CONTRACT}}">{{vari[0].CONTRACT}}</legend>
-                <div *ngFor="let element of contractView"
-                    class="tip-ui-sortable-item"
-                    [ngClass]="{'form-group col-xs-12 col-sm-6 col-md-4 col-lg-3': element.isVisible && element.width == null, 'form-group {{element.width}}': element.width != null && element.isVisible}">
-                    <tip-qa-ui [lang]="vari[0]" [element]="element"></tip-qa-ui>
-                </div>
-                <div style="clear: both;"></div>
-            </tip-ui-sortable>
+                <tip-ui-sortable
+                    connectWith="#GTMasterIdentificationParentId .tipitem"
+                    [(list)]="contractView"
+                    [options]="sortableOptionsContractView">
+                    <div *ngFor="let element of contractView"
+                        class="tip-ui-sortable-item"
+                        [ngClass]="{'form-group col-xs-12 col-sm-6 col-md-4 col-lg-3': element.isVisible && element.width == null, 'form-group {{element.width}}': element.width != null && element.isVisible}">
+                        <tip-qa-ui [lang]="vari[0]" [element]="element"></tip-qa-ui>
+                    </div>
+                    <div style="clear: both;"></div>
+                </tip-ui-sortable>
+            </fieldset>
 
-            <tip-ui-sortable
-                connectWith="#FMEIdentificationParentId .tipitem"
-                className="scheduler-border tipitem"
-                [(list)]="inventoryView"
-                [options]="sortableOptionsInventoryView"
-                *ngIf="(inventoryView && inventoryView.length > 0)">
+            <fieldset class="scheduler-border tipitem" *ngIf="(inventoryView && inventoryView.length > 0)">
                 <legend class="scheduler-border" attr.title="{{vari[0].INVENTORY}}">{{vari[0].INVENTORY}}</legend>
-                <div *ngFor="let element of inventoryView"
-                    class="tip-ui-sortable-item"
-                    [ngClass]="{'form-group col-xs-12 col-sm-6 col-md-4 col-lg-3': element.isVisible && element.width == null, 'form-group {{element.width}}': element.width != null && element.isVisible}">
-                    <tip-qa-ui [lang]="vari[0]" [element]="element"></tip-qa-ui>
-                </div>
-                <div style="clear: both;"></div>
-            </tip-ui-sortable>
+                <tip-ui-sortable
+                    connectWith="#GTMasterIdentificationParentId .tipitem"
+                    [(list)]="inventoryView"
+                    [options]="sortableOptionsInventoryView">
+                    <div *ngFor="let element of inventoryView"
+                        class="tip-ui-sortable-item"
+                        [ngClass]="{'form-group col-xs-12 col-sm-6 col-md-4 col-lg-3': element.isVisible && element.width == null, 'form-group {{element.width}}': element.width != null && element.isVisible}">
+                        <tip-qa-ui [lang]="vari[0]" [element]="element"></tip-qa-ui>
+                    </div>
+                    <div style="clear: both;"></div>
+                </tip-ui-sortable>
+            </fieldset>
         </div>
         <tip-validation-type-info [vari]="vari" *ngIf="isFromGtMasterUIConfig && userData.isWebAdmin && gtTypeDomain && !gtTypeDomain.screenIsViewOnly"></tip-validation-type-info>
     </div>

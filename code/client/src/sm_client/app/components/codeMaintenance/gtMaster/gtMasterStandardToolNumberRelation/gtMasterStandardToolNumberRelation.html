@@ -44,7 +44,7 @@
 <ng-template #stdToolNumViewTemplate let-options="options">
     <div class="cell-findform-editbox">
         {{options.data.stdToolNum}}
-        <i *ngIf="options.data.businessUnit == this.userData.businessUnit && !this.domain.isGtMasterRecReadOnly"
+        <i *ngIf="options.data.businessUnit == userData.businessUnit && !domain.isGtMasterRecReadOnly"
             class="fa fa-ellipsis-v pull-right"
             (click)="openGridAssetNumberFindForm(options.rowIndex)"></i>
     </div>
@@ -57,7 +57,7 @@
             [inputAttr]="{'style': 'text-transform: uppercase'}"
             (onValueChanged)="onStdToolNumValueChanged($event, options)">
         </dx-text-box>
-        <i *ngIf="options.data.businessUnit == this.userData.businessUnit && !this.domain.isGtMasterRecReadOnly" 
+        <i *ngIf="options.data.businessUnit == userData.businessUnit && !domain.isGtMasterRecReadOnly" 
             class="fa fa-ellipsis-v pull-right form-control-feedback"
             style="pointer-events: auto;cursor: pointer;margin-top: 5px; width: 20.57px; height: 25.74px; padding-right: 6px"
             (click)="openGridAssetNumberFindForm(options.rowIndex)">
