@@ -4,7 +4,10 @@ import { Injectable } from '@angular/core';
 import $log from 'hlog';
 import { EventQueueService } from '../../appEvent/event.queue.service';
 
-export type DashboardtDomainEventType = "RECORD_CHANGED" | "PREP_QUERYBUILDER";
+export type DashboardtDomainEventType = "RECORD_CHANGED" 
+    | "LANGUAGE_READY" 
+    | "UPDATE_LANG"
+    | "USER_DATA_CHANGED_DUE_TO_BU_CHANGE";
 
 const DASH = new WeakMap();
 @Injectable({

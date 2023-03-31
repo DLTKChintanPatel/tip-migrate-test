@@ -1,70 +1,243 @@
 // LINT_TAG 35E96FEA13C4152125E802E6467576D3926CD29B973F018B8316C02607E565DE
-'use strict';
-import $log from 'hlog';
-import ComponentController from '../components.controller';
-import GridController from '../grid/grid.controller';
-import { getGridInstance, getToolBarConfig, initGridStateStoring, gridGetRowIndexByKey, gridDeleteRow } from '../grid/grid.controller';
-import controller from '../../app.controller';
-import lodash from 'lodash';
-import moment from 'moment';
-import * as Globalize from 'jquery/globalize';
-import { openLoginIdFindForm } from '../common/loginIdFindForm/loginIdFindForm.controller';
+"use strict";
+// import ComponentController from '../components.controller';
+// import GridController from '../grid/grid.controller';
+// import { getGridInstance, getToolBarConfig, initGridStateStoring, gridGetRowIndexByKey, gridDeleteRow } from '../grid/grid.controller';
+// import { openLoginIdFindForm } from '../common/loginIdFindForm/loginIdFindForm.controller';
 
-class DashboardController extends ComponentController {
-    constructor (dataService, DashboardService, $state, $stateParams, $q, $scope, $localStorage, DashboardDomain, $sessionStorage, $timeout, $element, $compile, messageDialogBoxService) {
-        super('dashboard', dataService, $state, $q, $scope);
+import * as Globalize from "jquery/globalize";
+
+import $log from "hlog";
+import lodash, { isNull } from "lodash";
+import moment from "moment";
+import BaseComponentController from "../baseComponent.controller";
+import {
+    AfterViewInit,
+    Component,
+    ElementRef,
+    OnDestroy,
+    OnInit,
+    ViewChild,
+} from "@angular/core";
+import DashboardDomain from "./dashboard.domain";
+import { TipSharedService } from "../../sharedTools/tipSharedService.service";
+// import DashboardService from '../dashboard/dashboard.svc';
+import { AngularDataService } from "../../common/dataservice/angularDataService.service";
+import { MessageDialogBoxAngularService } from "../messageDialogBoxAngular/messageDialogBoxAngular.service";
+import {
+    TipGridColumn,
+    TipGridConfig,
+} from "../tipBasicComponents/grid/grid.types";
+import { dateToFrmtDateDetailed } from "../../utils/dateUtils";
+import { GridComponent } from "../tipBasicComponents/grid/grid.component";
+import { GridHelper } from "../tipBasicComponents/grid/gridHelper.util";
+import {
+    hideModal,
+    openTabFunction,
+    showModal,
+} from "../../utils/htmlComponentUtils";
+import { DashboardService } from "./dashboard.service";
+import { LoginIdFindFormComponent } from "../common/findFormAngular/loginIdFindForm/loginIdFindForm.component";
+import { LazyLoadedChildHelper } from "../../sharedTools/LazyLoadedChildHelper";
+import { showModalOfDispositionCodeFindForm } from "../common/dispositionCodeFindForm/dispositionCodeFindForm.controller";
+import { TipUiSortableOptions } from "../tipBasicComponents/tip-ui-sortable/tip-ui-sortable.component";
+
+@Component({
+    selector: "dashboard",
+    templateUrl: "./dashboard.html",
+})
+export class DashboardComponent
+    extends BaseComponentController
+    implements OnInit, OnDestroy, AfterViewInit {
+    angularDataService: AngularDataService;
+    messageDialogBoxService: MessageDialogBoxAngularService;
+    previousStateName: string;
+    userSupervisedBy: string;
+    actionCountGridContainter: string;
+    actionCountGridGenericName: string;
+    actionCountGridCanEdit: boolean;
+
+    approvalGroupAssginedGridContainter: string;
+    approvalGroupAssginedGridGenericName: string;
+
+    trendGridContainter: string;
+    trendGridGenericName: string;
+
+    selectDashboardConfigGridContainer: string;
+    selectDashboardConfigGridGenericName: string;
+
+    trendDrillDownGridContainer: string;
+    trendDrillDownGridGenericName: string;
+    trendDrillDownGridData: any[];
+    showTrendDrillDownGrid: boolean;
+
+    workOrderCallBoardGridContainer: string;
+    workOrderCallBoardGridGenericName: string;
+
+    sfeDashboardGridContainer: string;
+    sfeDashboardGridGenericName: string;
+
+    sfeDashboardGridCanEdit: boolean;
+    sfeDashboardGridCanDelete: boolean;
+    currentSelectedActionCountGridRow: any = {};
+    reqLoginId: string;
+    viewSupervised: boolean;
+    approvalGroupAssginedGridData: any[];
+    workOrderCallBoardGridData: any[];
+    totalDashboardAssingedRecord: any[];
+    mappingValue: any;
+    columnsForCountTotalAssigned: string[];
+    addChart: any;
+    currentUserType: string;
+    allChartsData: any;
+    supplierPerformanceChartDataSource: any;
+    supplierPerformanceQualityChartDataSource: any;
+    supplierPerformanceDeliveryChartDataSource: any;
+    showDeliveryChart: boolean;
+    showQualityChart: boolean;
+    allSupplierCharts: any[];
+    sfeDashboardGridData: any[];
+    sfeDashboardGridConfig: TipGridConfig<any>;
+    actionCountGridConfig: TipGridConfig<any>;
+    approvalGroupAssginedGridConfig: TipGridConfig<any>;
+    workOrderCallBoardGridConfig: TipGridConfig<any>;
+    trendGridConfig: TipGridConfig<any>;
+    trendDrillDownGridConfig: TipGridConfig<any>;
+    selectDashboardConfigGridConfig: TipGridConfig<any>;
+    mdSetup: any;
+    actionCountGridData: any[];
+    trendGridData: any[];
+    drilldownTable: any = {};
+    header: string;
+    newChartId: string;
+    allChartsAvailable: any[] = [];
+    selectDashboardConfigGridData: any[] = [];
+    emailOnAlertHighCheckBoxValue: string;
+    emailOnAlertLowCheckBoxValue: string;
+    trendDrillDownHeader: string;
+    noEmailCheckBoxValue: string;
+    @ViewChild("actionCountGrid") actionCountGrid: GridComponent;
+    @ViewChild("sfeDashboardGrid") sfeDashboardGrid: GridComponent;
+    @ViewChild("approvalGroupAssginedGrid")
+    approvalGroupAssginedGrid: GridComponent;
+    @ViewChild("workOrderCallBoardGrid") workOrderCallBoardGrid: GridComponent;
+    @ViewChild("trendGrid") trendGrid: GridComponent;
+    @ViewChild("selectDashboardConfigGrid")
+    selectDashboardConfigGrid: GridComponent;
+    @ViewChild("trendDrillDownGrid") trendDrillDownGrid: GridComponent;
+    actionCountGridHelper: GridHelper;
+    sfeDashboardGridHelper: GridHelper;
+    approvalGroupAssginedGridHelper: GridHelper;
+    workOrderCallBoardGridHelper: GridHelper;
+    trendGridHelper: GridHelper;
+    allAvailableDashboardLayouts: any;
+    dashboardLayout: any;
+    currChartToBeRemoved: number;
+    @ViewChild("addChartToDashboardModal") addChartToDashboardModal: ElementRef;
+    @ViewChild("duplicateChartModal") duplicateChartModal: ElementRef;
+    @ViewChild("deleteChartFromDashboardModal")
+    deleteChartFromDashboardModal: ElementRef;
+    @ViewChild("selectDashboardConfigModal")
+    selectDashboardConfigModal: ElementRef;
+    @ViewChild("warningMess") warningMess: ElementRef;
+    @ViewChild("drillDownModal") drillDownModal: ElementRef;
+    @ViewChild("trendDrillDownModal") trendDrillDownModal: ElementRef;
+
+    dashboardLayOutSortableOptions: TipUiSortableOptions;
+    supplierChartSortableOptions: TipUiSortableOptions;
+
+    loginIdFindForm = new LazyLoadedChildHelper<LoginIdFindFormComponent>();
+    @ViewChild(LoginIdFindFormComponent) set LoginIdFindFormInit(
+        e: LoginIdFindFormComponent
+    ) {
+        this.loginIdFindForm.componentSetter(e);
+    }
+
+    constructor(
+        public domain: DashboardDomain,
+        public tipSharedService: TipSharedService,
+        public dashboardService: DashboardService
+    ) {
+        super(
+            "dashboard",
+            tipSharedService.dataService,
+            tipSharedService.uiRouter,
+            domain,
+            tipSharedService
+        );
+
+        this.angularDataService = tipSharedService.angularDataService;
+        this.messageDialogBoxService =
+            tipSharedService.messageDialogBoxAngularService;
+    }
+
+    ngOnInit(): void {
+        super.onInit();
+
         $log.info("DashboardController");
-        this.dashboardService = DashboardService;
-        this.domain = DashboardDomain;
-        this.$localStorage = $localStorage;
-        this.dataService = dataService;
-        this.$compile = $compile;
-        this.$scope = $scope;
-        this.$state = $state;
+        // this.$localStorage = $localStorage;
         super.activate();
         $("#dashboard").addClass("active");
-        $('#woStatus,#nonconformance,#tc,#ipInspection').removeClass("active");
+        $("#woStatus,#nonconformance,#tc,#ipInspection").removeClass("active");
         this.userData = this.dataService.getUser().getUserData();
-        this.domain.allowDashboardConfig = (this.userData.consolidatedSecurityGroup.allowDashboardConfig == "T");
+        this.domain.allowDashboardConfig =
+            this.userData.consolidatedSecurityGroup.allowDashboardConfig == "T";
 
         $log.info("LoggedIn UserId", this.userData.loginId);
 
         this.setLanguage();
-        this.messageDialogBoxService = messageDialogBoxService;
 
-        if (this.$state.previousState.name.includes("app.dashboarddataManager") || this.$state.previousState.name.includes("app.dashboardchartWizard")) {
-            angular.element('#dashboardChartingTab').trigger('click');
+        this.previousStateName =
+            this.tipSharedService.stateInfoService.getPreviousState();
+
+        if (
+            this.previousStateName.includes("app.dashboarddataManager") ||
+            this.previousStateName.includes("app.dashboardchartWizard")
+        ) {
+            // angular.element('#dashboardChartingTab').trigger('click');
+            let element: HTMLElement = document.getElementById(
+                "dashboardChartingTab"
+            ) as HTMLElement;
+            element.click();
         }
-
-        var self = this;
 
         if (!this.vari) {
-            this.initLanguage($timeout);
+            this.initLanguage();
         }
-        this.timeout = $timeout;
-        this.actionCountGridContainter = this.enums.DASHBOARD_CNT_GRID_CONTAINER;
-        this.actionCountGridGenericName = this.enums.DASHBOARD_CNT_GRID_GENERIC_NAME;
+        this.actionCountGridContainter =
+            this.enums.DASHBOARD_CNT_GRID_CONTAINER;
+        this.actionCountGridGenericName =
+            this.enums.DASHBOARD_CNT_GRID_GENERIC_NAME;
         this.actionCountGridCanEdit = false;
 
-        this.approvalGroupAssginedGridContainter = this.enums.DASHBOARD_APPROVAL_GROUP_ASSIGNED_GRID_CONTAINER;
-        this.approvalGroupAssginedGridGenericName = this.enums.DASHBOARD_APPROVAL_GROUP_ASSIGNED_GRID_GENERIC_NAME;
+        this.approvalGroupAssginedGridContainter =
+            this.enums.DASHBOARD_APPROVAL_GROUP_ASSIGNED_GRID_CONTAINER;
+        this.approvalGroupAssginedGridGenericName =
+            this.enums.DASHBOARD_APPROVAL_GROUP_ASSIGNED_GRID_GENERIC_NAME;
 
         this.trendGridContainter = this.enums.DASHBOARD_TREND_GRID_CONTAINER;
-        this.trendGridGenericName = this.enums.DASHBOARD_TREND_GRID_GENERIC_NAME;
+        this.trendGridGenericName =
+            this.enums.DASHBOARD_TREND_GRID_GENERIC_NAME;
 
-        this.selectDashboardConfigGridContainer = this.enums.DASHBOARD_SELECT_CONFIG_GRID_CONTAINER;
-        this.selectDashboardConfigGridGenericName = this.enums.DASHBOARD_SELECT_CONFIG_GRID_GENERIC_NAME;
+        this.selectDashboardConfigGridContainer =
+            this.enums.DASHBOARD_SELECT_CONFIG_GRID_CONTAINER;
+        this.selectDashboardConfigGridGenericName =
+            this.enums.DASHBOARD_SELECT_CONFIG_GRID_GENERIC_NAME;
 
-        this.trendDrillDownGridContainer  = this.enums.DASHBOARD_SELECT_CONFIG_GRID_CONTAINER;
-        this.trendDrillDownGridGenericName = this.enums.DASHBOARD_SELECT_CONFIG_GRID_GENERIC_NAME;
+        this.trendDrillDownGridContainer =
+            this.enums.DASHBOARD_SELECT_CONFIG_GRID_CONTAINER;
+        this.trendDrillDownGridGenericName =
+            this.enums.DASHBOARD_SELECT_CONFIG_GRID_GENERIC_NAME;
         this.trendDrillDownGridData = [];
         this.showTrendDrillDownGrid = false;
 
-        this.workOrderCallBoardGridContainer  = this.enums.WORK_ORDER_CALL_BOARD_GRID_CONTAINER;
-        this.workOrderCallBoardGridGenericName = this.enums.WORK_ORDER_CALL_BOARD_GENERIC_NAME;
+        this.workOrderCallBoardGridContainer =
+            this.enums.WORK_ORDER_CALL_BOARD_GRID_CONTAINER;
+        this.workOrderCallBoardGridGenericName =
+            this.enums.WORK_ORDER_CALL_BOARD_GENERIC_NAME;
 
-        this.sfeDashboardGridContainer = 'sfeDashboardGridContainer';
-        this.sfeDashboardGridGenericName = 'sfeDashboardGrid';
+        this.sfeDashboardGridContainer = "sfeDashboardGridContainer";
+        this.sfeDashboardGridGenericName = "sfeDashboardGrid";
         this.sfeDashboardGridCanEdit = false;
         this.sfeDashboardGridCanDelete = true;
         this.changeLabelOfuserSupervisedBy(this.userData.loginId);
@@ -75,69 +248,41 @@ class DashboardController extends ComponentController {
         this.workOrderCallBoardGridData = [];
         this.totalDashboardAssingedRecord = [];
         this.mappingValue = this.getDashBoardMappingValue();
-        this.columnsForCountTotalAssigned = this.dashboardService.getColumnsForCountAssignedRecords();
-        $scope.$on('LANGUAGE_READY', function(event, arg) {
-            self.vari = self.dataService.returnLanguage();
-            self.prepareGridConfigs();
-        });
+        this.columnsForCountTotalAssigned =
+            this.dashboardService.getColumnsForCountAssignedRecords();
 
-        if (self.vari) {
+        this.subscribeToEventQueueService(this.domain, "LANGUAGE_READY", () => {
+            this.vari = this.dataService.returnLanguage();
             this.prepareGridConfigs();
-        }
-
-        $scope.$on('UPDATE_LANG', function(event, arg) {
-            self.vari = self.dataService.returnLanguage();
         });
 
-        $scope.$on('tip:logout', (event) => {
-            $log.info("dashboard tip:logout", event);
-            this.removeOrAddListeners(false);
-            var doLogout = this.cleanup("tip:logout");
-            if ( angular.isUndefined(doLogout) ) {
-                doLogout = true;
-            }
-            if (doLogout) {
-                this.logout(true);
-            } else {
-                this.springlogout();
-            }
+        this.subscribeToEventQueueService(this.domain, "UPDATE_LANG", () => {
+            this.vari = this.dataService.returnLanguage();
         });
 
-        $scope.$on('USER_DATA_CHANGED_DUE_TO_BU_CHANGE', (event) =>{
-            this.userData = this.dataService.getUser().getUserData();
-            this.refreshQueries();
-        } );
+        this.subscribeToEventQueueService(
+            this.domain,
+            "USER_DATA_CHANGED_DUE_TO_BU_CHANGE",
+            () => {
+                this.userData = this.dataService.getUser().getUserData();
+                this.refreshQueries();
+            }
+        );
 
         Globalize.addCultureInfo("en", {
-            "messages": {
-                "dxList-selectAll":              "Select all",
-                "dxDataGrid-headerFilterOK":     "Ok",
+            messages: {
+                "dxList-selectAll": "Select all",
+                "dxDataGrid-headerFilterOK": "Ok",
                 "dxDataGrid-headerFilterCancel": "Cancel",
-                "dxDataGrid-noDataText":         "No data"
-            }
+                "dxDataGrid-noDataText": "No data",
+            },
         });
         this.addChart = {};
 
-        // this.userTypes = [
-        //     {
-        //         label: 'Supplier',
-        //         value: 'SUPPLIER'
-        //     },
-        //     {
-        //         label: 'Internal',
-        //         value: 'INTERNAL'
-        //     }
-        // ];
-
-        this.currentUserType = this.userData.restrictSupplier === null ? "INTERNAL" : "SUPPLIER";
-        this.scope = $scope;
+        this.currentUserType =
+            this.userData.restrictSupplier === null ? "INTERNAL" : "SUPPLIER";
 
         this.allChartsData = {};
-        this.getAllCharts();
-        this.fetchDashboardPreferences(this.currentUserType);
-        //        this.onChangeOfUserType();
-        // this.loadChartsData(this.currentUserType);
-        // this.getAllChartsForUserType(this.currentUserType);
 
         this.supplierPerformanceChartDataSource = {};
         this.supplierPerformanceQualityChartDataSource = {};
@@ -145,14 +290,56 @@ class DashboardController extends ComponentController {
         this.showDeliveryChart = true;
         this.showQualityChart = true;
         this.allSupplierCharts = [];
+    }
+
+    ngAfterViewInit(): void {
+        this.actionCountGridHelper = new GridHelper(
+            this.dataService,
+            this.actionCountGridContainter,
+            this.actionCountGridGenericName,
+            this.actionCountGrid.getGridInstance()
+        );
+
+        this.sfeDashboardGridHelper = new GridHelper(
+            this.dataService,
+            this.sfeDashboardGridContainer,
+            this.sfeDashboardGridGenericName,
+            this.sfeDashboardGrid.getGridInstance()
+        );
+
+        this.approvalGroupAssginedGridHelper = new GridHelper(
+            this.dataService,
+            this.approvalGroupAssginedGridContainter,
+            this.approvalGroupAssginedGridGenericName,
+            this.approvalGroupAssginedGrid.getGridInstance()
+        );
+
+        this.workOrderCallBoardGridHelper = new GridHelper(
+            this.dataService,
+            this.workOrderCallBoardGridContainer,
+            this.workOrderCallBoardGridGenericName,
+            this.workOrderCallBoardGrid.getGridInstance()
+        );
+
+        this.trendGridHelper = new GridHelper(
+            this.dataService,
+            this.trendGridContainter,
+            this.trendGridGenericName,
+            this.trendGrid.getGridInstance()
+        );
+
+        this.getAllCharts();
+        this.fetchDashboardPreferences(this.currentUserType);
         if (this.userData.isSupplier) {
             this.loadSupplierPerformanceDashboard();
         }
-        this.sfeDashboardGridData = this.dashboardService.getDashboardGridData(this.dateToFrmtDateDetailed);
+        this.sfeDashboardGridData = this.dashboardService.getDashboardGridData(
+            dateToFrmtDateDetailed
+        );
         this.getMdSetup();
         let params = {
-            "loginid":      this.userData.loginId,
-            "businessUnit": this.userData.businessUnit
+            loginid: this.userData.loginId,
+            businessUnit: this.userData.businessUnit,
         };
         this.loadActionCountGrid(params);
         this.loadApprovalGroupGirdData();
@@ -160,13 +347,23 @@ class DashboardController extends ComponentController {
         this.refreshTrendData();
         this.initUiSortableOptions();
         this.getSupervisedLoginIdList();
+
+        if (this.vari) {
+            this.prepareGridConfigs();
+        }
+    }
+
+    ngOnDestroy(): void {
+        super.onDestroy();
     }
 
     prepareGridConfigs() {
         this.sfeDashboardGridConfig = this.opListGetGridConfig();
         this.actionCountGridConfig = this.actionCountGetGridConfig();
-        this.approvalGroupAssginedGridConfig = this.getApprovalGroupAssginedGridConfig();
-        this.workOrderCallBoardGridConfig = this.getWorkOrderCallBoardGridConfig();
+        this.approvalGroupAssginedGridConfig =
+            this.getApprovalGroupAssginedGridConfig();
+        this.workOrderCallBoardGridConfig =
+            this.getWorkOrderCallBoardGridConfig();
         this.trendGridConfig = this.trendGetGridConfig();
     }
 
@@ -187,66 +384,90 @@ class DashboardController extends ComponentController {
     onWorkOrderClick(data) {
         // if(this.mdSetup.alwEditWorkOrder == 'T'){
         // pwadmin param is not needed, screen should decide if needed based on access params
-        this.$state.go('app.workinstruction.workinstructionquery', { "data": data } );
-        // }
+        this.uiRouter.stateService.go(
+            "app.workinstruction.workinstructionquery",
+            { data: data }
+        );
     }
     getDashBoardMappingValue() {
         //map module and screenName to column datafiled.
         let mappingValue = new Map([
-            [ "workOrderCount", { "module": "SFE", "key": "SFEfrmSfeWorkInstructions822" } ],
-            [ "ncAssignedCount", { "module": "NC", "key": "NCfrmNcProcess65" } ],
-            [ "ncApprCount", { "module": "NC", "key": "NCfrmNcProcess65" } ],
-            [ "ncTaskCount", { "module": "NC", "key": "NCfrmNcProcess65" } ],
-            [ "caAssignedCount", { "module": "CA", "key": "CAfrmCaProcess1" } ],
-            [ "caApprCount", { "module": "CA", "key": "CAfrmCaProcess1" } ],
-            [ "caTaskCount", { "module": "CA", "key": "CAfrmCaProcess1" } ],
-            [ "chAssignedCount", { "module": "CH", "key": "CHfrmChProcess502" } ],
-            [ "chApprCount", { "module": 'CH', "key": "CHfrmChProcess502" } ],
-            [ "amCount", { "module": "AM", "key": "AMfrmAMAudit384" } ],
-            [ "dmAssignedCount", { "module": "DM", "key": "DMfrmDmProcess646" } ],
-            [ "dmApprCount", { "module": "DM", "key": "DMfrmDmProcess646" } ],
-            [ "dmTaskCount", { "module": "DM", "key": "DMfrmDmProcess646" } ],
-            [ "manufacturingPlanCount", { "module": "SFE", "key": "SFEfrmManufacturingPlan822" } ],
-            [ "apqAssignedCount", { "module": "APQ", "key": "APQfrmApqProcess1075" } ],
-            [ "apqApprCount", { "module": "APQ", "key": "APQfrmApqProcess1075" } ],
-            [ "apqTaskCount", { "module": "APQ", "key": "APQfrmApqProcess1075" } ],
-            [ "rskAssignedCount", { "module": "RSK", "key": "RSKfrmRskProcess1114" } ],
-            [ "rskApprCount", { "module": "RSK", "key": "RSKfrmRskProcess1114" } ],
-            [ "rskTaskCount", { "module": "RSK", "key": "RSKfrmRskProcess1114" } ],
-            [ "fmeAssignedCount", { "module": "FME", "key": "FMEfrmFmeProcess1098" } ],
-            [ "fmeApprCount", { "module": "FME", "key": "FMEfrmFmeProcess1098" } ],
-            [ "fmeTaskCount", { "module": "FME", "key": "FMEfrmFmeProcess1098" } ],
-            [ "cmAssignedCount", { "module": "CM", "key": "CMfrmCmProcess1130" } ],
-            [ "cmApprCount", { "module": "CM", "key": "CMfrmCmProcess1130" } ],
-            [ "cmTaskCount", { "module": "CM", "key": "CMfrmCmProcess1130" } ],
-            [ "sfeActionItemCount", { "module": "SFE", "key": "SFEfrmSfeProcess822" } ],
+            [
+                "workOrderCount",
+                { module: "SFE", key: "SFEfrmSfeWorkInstructions822" },
+            ],
+            ["ncAssignedCount", { module: "NC", key: "NCfrmNcProcess65" }],
+            ["ncApprCount", { module: "NC", key: "NCfrmNcProcess65" }],
+            ["ncTaskCount", { module: "NC", key: "NCfrmNcProcess65" }],
+            ["caAssignedCount", { module: "CA", key: "CAfrmCaProcess1" }],
+            ["caApprCount", { module: "CA", key: "CAfrmCaProcess1" }],
+            ["caTaskCount", { module: "CA", key: "CAfrmCaProcess1" }],
+            ["chAssignedCount", { module: "CH", key: "CHfrmChProcess502" }],
+            ["chApprCount", { module: "CH", key: "CHfrmChProcess502" }],
+            ["amCount", { module: "AM", key: "AMfrmAMAudit384" }],
+            ["dmAssignedCount", { module: "DM", key: "DMfrmDmProcess646" }],
+            ["dmApprCount", { module: "DM", key: "DMfrmDmProcess646" }],
+            ["dmTaskCount", { module: "DM", key: "DMfrmDmProcess646" }],
+            [
+                "manufacturingPlanCount",
+                { module: "SFE", key: "SFEfrmManufacturingPlan822" },
+            ],
+            [
+                "apqAssignedCount",
+                { module: "APQ", key: "APQfrmApqProcess1075" },
+            ],
+            ["apqApprCount", { module: "APQ", key: "APQfrmApqProcess1075" }],
+            ["apqTaskCount", { module: "APQ", key: "APQfrmApqProcess1075" }],
+            [
+                "rskAssignedCount",
+                { module: "RSK", key: "RSKfrmRskProcess1114" },
+            ],
+            ["rskApprCount", { module: "RSK", key: "RSKfrmRskProcess1114" }],
+            ["rskTaskCount", { module: "RSK", key: "RSKfrmRskProcess1114" }],
+            [
+                "fmeAssignedCount",
+                { module: "FME", key: "FMEfrmFmeProcess1098" },
+            ],
+            ["fmeApprCount", { module: "FME", key: "FMEfrmFmeProcess1098" }],
+            ["fmeTaskCount", { module: "FME", key: "FMEfrmFmeProcess1098" }],
+            ["cmAssignedCount", { module: "CM", key: "CMfrmCmProcess1130" }],
+            ["cmApprCount", { module: "CM", key: "CMfrmCmProcess1130" }],
+            ["cmTaskCount", { module: "CM", key: "CMfrmCmProcess1130" }],
+            [
+                "sfeActionItemCount",
+                { module: "SFE", key: "SFEfrmSfeProcess822" },
+            ],
             /*[ "businessUnit", { "module": "AC", "key": "ACfrmAcBum332" } ],
             [ "approvalGroup", { "module": "AC", "key": "ACfrmGApprGroups330" } ],
             [ "groupName", { "module": "AC", "key": "ACfrmGApprGroups330" } ],*/
-            [ "ipCommCritCount", { "module": "IP", "key": "IPfrmIpCommCrit121" } ],
-            [ "ipCriteriaCount", { "module": "IP", "key": "IPfrmIpCriteria121" } ],
-            [ "riCriteriaCount", { "module": "RI", "key": "RIfrmRICriteria70" } ],
-            [ "riCommCritCount", { "module": "RI", "key": "RIfrmRICommCrit70" } ],
-            [ "sfeWitnessCount", { "module": "SFE", "key": "SFEfrmSfeProcess822" } ],
-            [ "sfeInspectionCount", { "module": "SFE", "key": "SFEfrmSfeProcess822" } ]
+            ["ipCommCritCount", { module: "IP", key: "IPfrmIpCommCrit121" }],
+            ["ipCriteriaCount", { module: "IP", key: "IPfrmIpCriteria121" }],
+            ["riCriteriaCount", { module: "RI", key: "RIfrmRICriteria70" }],
+            ["riCommCritCount", { module: "RI", key: "RIfrmRICommCrit70" }],
+            ["sfeWitnessCount", { module: "SFE", key: "SFEfrmSfeProcess822" }],
+            [
+                "sfeInspectionCount",
+                { module: "SFE", key: "SFEfrmSfeProcess822" },
+            ],
         ]);
         return mappingValue;
     }
     getMdSetup() {
         let params = {
-            "moduleType":   "MD",
-            "businessUnit": this.userData.businessUnit
+            moduleType: "MD",
+            businessUnit: this.userData.businessUnit,
         };
-        return this.dataService.getModuleSetupData(params)
-            .then(result => result.data)
-            .then(data => {
+        return this.dataService
+            .getModuleSetupData(params)
+            .then((result) => result.data)
+            .then((data) => {
                 this.mdSetup = data.mdPwadmin;
             });
     }
     isEnabledInClientList(moduleName) {
-        let moduleList =  this.userData.clientModuleList;
+        let moduleList = this.userData.clientModuleList;
         let moduleExistsInClientList = true;
-        moduleList.forEach(value => {
+        moduleList.forEach((value) => {
             if (value.name == moduleName && value.enabled == false) {
                 moduleExistsInClientList = false;
             }
@@ -257,7 +478,7 @@ class DashboardController extends ComponentController {
         let registeredModuleList = this.userData.licenseInfo;
         let menuAccessTypeList = this.userData.menuAccessMap;
         let newColumnList = [];
-        columns.forEach(column => {
+        columns.forEach((column) => {
             let fieldName = column.dataField;
             if (fieldName == "loginid" || fieldName == "name") {
                 newColumnList.push(column);
@@ -276,117 +497,172 @@ class DashboardController extends ComponentController {
 
         return newColumnList;
     }
+
     actionCountGetGridConfig() {
         var self = this;
-        let gridConfig = new GridController().getGridDefaultConfig();
+        let gridConfig = GridComponent.getGridDefaultConfig(
+            this.actionCountGridContainter
+        );
         let columns = this.dashboardService.getActionCountGridColumns(self);
         gridConfig.columns = this.getValidColumns(columns);
-        gridConfig.bindingOptions = {
-            "dataSource":            'vm.results',
-            'editing.allowDeleting': 'vm.actionCountGridCanEdit'
+
+        gridConfig.editing = {
+            allowDeleting: this.actionCountGridCanEdit,
         };
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
-            $log.info('onContentReady', e);
+            $log.info("onContentReady", e);
             superOnContentReady(e);
-            var columnChooserView = e.component.getView("columnChooserView");
+            var columnChooserView = (e.component as any).getView(
+                "columnChooserView"
+            );
             if (columnChooserView._popupContainer) {
-                columnChooserView._popupContainer.option("position", { "my": 'right bottom', "at": 'right bottom', "of": window });
+                columnChooserView._popupContainer.option("position", {
+                    my: "right bottom",
+                    at: "right bottom",
+                    of: window,
+                });
             }
 
-            if (self.actionCountGridData && self.actionCountGridData.length > 0 ) {
-                e.component.selectRowsByIndexes( 0 );
-                self.currentSelectedActionCountGridRow = e.component.getSelectedRowsData(0)[0];
+            if (
+                self.actionCountGridData &&
+                self.actionCountGridData.length > 0
+            ) {
+                e.component.selectRowsByIndexes([0]);
+                self.currentSelectedActionCountGridRow =
+                    e.component.getSelectedRowsData()[0];
                 if (self.currentSelectedActionCountGridRow) {
-                    self.changeLabelOfuserSupervisedBy(self.currentSelectedActionCountGridRow.loginid);
+                    self.changeLabelOfuserSupervisedBy(
+                        self.currentSelectedActionCountGridRow.loginid
+                    );
                 }
             }
         };
         gridConfig.editing = {
-            'texts': {
-                "confirmDeleteMessage": "Are you sure you want to stop?"
-            }
+            texts: {
+                confirmDeleteMessage: "Are you sure you want to stop?",
+            },
         };
-        gridConfig.onRowClick = ( e ) => {
-            if (e.rowType === "data" && e.data ) {
-                self.currentSelectedActionCountGridRow = e.data;
-                self.changeLabelOfuserSupervisedBy(self.currentSelectedActionCountGridRow.loginid);
+        gridConfig.onRowClick = (e) => {
+            if (e.rowType === "data" && e.data) {
+                this.currentSelectedActionCountGridRow = e.data;
+                if (!isNull(this.currentSelectedActionCountGridRow)) {
+                    this.changeLabelOfuserSupervisedBy(
+                        this.currentSelectedActionCountGridRow.loginid
+                    );
+                }
             }
         };
         gridConfig.height = 200;
-        gridConfig.onCellPrepared = (e) => {
-            if (e.rowType === "data" && e.column.command === "edit") {
-                let editLink = e.cellElement.find(".dx-link:contains(Delete)");
-                if (editLink) {
-                    editLink.text("Stop");
-                }
-            }
-        };
-        gridConfig.stateStoring = initGridStateStoring(self, self.actionCountGridContainter, self.actionCountGridGenericName);
-        gridConfig.onToolbarPreparing = ( e ) => {
-            getToolBarConfig( e, self, self.actionCountGridContainter, self.actionCountGridGenericName, self.gridConfigList, self.vari[0] );
-        };
+        // TODO
+        // gridConfig.onCellPrepared = (e) => {
+        //     if (e.rowType === "data" && e.column.command === "edit") {
+        //         let editLink = e.cellElement.find(".dx-link:contains(Delete)");
+        //         if (editLink) {
+        //             editLink.text("Stop");
+        //         }
+        //     }
+        // };
+        gridConfig.stateStoring =
+            this.actionCountGridHelper.initGridStateStoring();
+        gridConfig.toolbar = this.actionCountGridHelper.getToolBarConfig(
+            gridConfig.columns
+        );
+
         return gridConfig;
     }
 
-    opListGetGridConfig () {
-        let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
-        gridConfig.columns = this.dashboardService.getOpListGridColumns( this.vari[0] );
-        gridConfig.bindingOptions = {
-            "dataSource":            'vm.results',
-            'editing.allowDeleting': 'vm.gridcanedit'
-        };
+    opListGetGridConfig() {
+        let gridConfig = GridComponent.getGridDefaultConfig(
+            this.sfeDashboardGridContainer
+        ); //Load default config from Grid Component
+        gridConfig.columns = this.dashboardService.getOpListGridColumns(
+            this.vari[0]
+        );
         gridConfig.editing = {
-            'texts': {
-                "confirmDeleteMessage": "Are you sure you want to stop?"
-            }
+            texts: {
+                confirmDeleteMessage: "Are you sure you want to stop?",
+            },
         };
         gridConfig.height = 500;
-        gridConfig.onCellPrepared = (e) => {
-            if (e.rowType === "data" && e.column.command === "edit") {
-                let editLink = e.cellElement.find(".dx-link:contains(Delete)");
-                if (editLink) {
-                    editLink.text("Stop");
-                }
-            }
-        };
+        // TODO
+        // gridConfig.onCellPrepared = (e) => {
+        //     if (e.rowType === "data" && e.column.command === "edit") {
+        //         let editLink = e.cellElement.find(".dx-link:contains(Delete)");
+        //         if (editLink) {
+        //             editLink.text("Stop");
+        //         }
+        //     }
+        // };
         gridConfig.onRowRemoving = (e) => {
             let gridInstance = e.component;
             gridInstance.refresh();
         };
-        gridConfig.stateStoring = initGridStateStoring( this, this.sfeDashboardGridContainer, this.sfeDashboardGridGenericName );
-        // gridConfig.onToolbarPreparing = ( e ) => {
-        //     getToolBarConfig( e, self, self.domain.opGridController, self.domain.sfeOperationsListGenericName, self.gridConfigList, self.vari[0], self.qyeryButton );
-        // };
+        gridConfig.stateStoring =
+            this.sfeDashboardGridHelper.initGridStateStoring();
         return gridConfig;
     }
 
     loadSupplierPerformanceDashboard() {
         let params = {
-            "loginId":                     this.userData.loginId,
-            "businessUnit":                this.userData.businessUnit,
-            "activateSupplierBySiteCode":  this.userData.businessUnitObj.activateSupplierBySiteCode == "T" ? true : false,
-            "defaultBusinessUnitSiteCode": this.userData.businessUnitObj.defaultSiteCode
+            loginId: this.userData.loginId,
+            businessUnit: this.userData.businessUnit,
+            activateSupplierBySiteCode:
+                this.userData.businessUnitObj.activateSupplierBySiteCode == "T"
+                    ? true
+                    : false,
+            defaultBusinessUnitSiteCode:
+                this.userData.businessUnitObj.defaultSiteCode,
         };
-        this.dashboardService.getSupplierDashboard(params).then(data => {
+        this.dashboardService.getSupplierDashboard(params).then((data) => {
             let self = this;
             this.allSupplierCharts = data.ratingSummary;
             this.showQualityChart = data.showQualityChart == "T" ? true : false;
-            this.showDeliveryChart = data.showDeliveryChart == "T" ? true : false;
+            this.showDeliveryChart =
+                data.showDeliveryChart == "T" ? true : false;
             let months = {
-                "Jan": 1, "Feb": 2, "Mar": 3, "Apr": 4, "May": 5, "Jun": 6, "Jul": 7, "Aug": 8, "Sep": 9, "Oct": 10, "Nov": 11, "Dec": 12
+                Jan: 1,
+                Feb: 2,
+                Mar: 3,
+                Apr: 4,
+                May: 5,
+                Jun: 6,
+                Jul: 7,
+                Aug: 8,
+                Sep: 9,
+                Oct: 10,
+                Nov: 11,
+                Dec: 12,
             };
-            this.allSupplierCharts.forEach(function(item) {
-                self.supplierPerformanceChartDataSource['chart' + item.chartId] = item.qualDelSummary;
-                self.supplierPerformanceQualityChartDataSource['chart' + item.chartId] = item.qualDelSummary.filter(record => {
+            this.allSupplierCharts.forEach(function (item) {
+                self.supplierPerformanceChartDataSource[
+                    "chart" + item.chartId
+                ] = item.qualDelSummary;
+                self.supplierPerformanceQualityChartDataSource[
+                    "chart" + item.chartId
+                ] = item.qualDelSummary.filter((record) => {
                     let label = record.label;
                     const monthYear = label.split("-");
-                    return (parseInt("20" + monthYear[1]) > data.endYearQualityChart) || (months[monthYear[0]] >= data.endMonthQualityChart && parseInt("20" + monthYear[1]) == data.endYearQualityChart);
+                    return (
+                        parseInt("20" + monthYear[1]) >
+                        data.endYearQualityChart ||
+                        (months[monthYear[0]] >= data.endMonthQualityChart &&
+                            parseInt("20" + monthYear[1]) ==
+                            data.endYearQualityChart)
+                    );
                 });
-                self.supplierPerformanceDeliveryChartDataSource['chart' + item.chartId] = item.qualDelSummary.filter(record => {
+                self.supplierPerformanceDeliveryChartDataSource[
+                    "chart" + item.chartId
+                ] = item.qualDelSummary.filter((record) => {
                     let label = record.label;
                     const monthYear = label.split("-");
-                    return (parseInt("20" + monthYear[1]) > data.endYearDeliveryChart) || (months[monthYear[0]] >= data.endMonthDeliveryChart && parseInt("20" + monthYear[1]) == data.endYearDeliveryChart);
+                    return (
+                        parseInt("20" + monthYear[1]) >
+                        data.endYearDeliveryChart ||
+                        (months[monthYear[0]] >= data.endMonthDeliveryChart &&
+                            parseInt("20" + monthYear[1]) ==
+                            data.endYearDeliveryChart)
+                    );
                 });
             });
         });
@@ -394,50 +670,63 @@ class DashboardController extends ComponentController {
 
     loadActionCountGrid(params) {
         let self = this;
-        this.dashboardService.getActionCountData(params).then(data => {
+        this.dashboardService.getActionCountData(params).then((data) => {
             self.totalDashboardAssingedRecord = [];
             self.actionCountGridData = data.dashboardAssignedToCountList;
-            self.totalDashboardAssingedRecord = self.getAssingedRecordsCount(self.actionCountGridData, null);
+            self.totalDashboardAssingedRecord = self.getAssingedRecordsCount(
+                self.actionCountGridData,
+                null
+            );
         });
     }
 
     getSupplierPerformanceChartOptions(chartId, typeOfChart, item) {
-        let chartTitle = (typeOfChart == 'quality') ? 'Quality Performance' : 'Delivery Performance';
-        let supNumName = item.supplierName ? item.supplier + " - " + item.supplierName : item.supplier;
-        let caption = item.siteCode ? item.siteCode + " - " + supNumName :  supNumName;
-        let fieldName = (typeOfChart == 'quality') ? 'qualityRating' : 'deliveryRating';
+        let chartTitle =
+            typeOfChart == "quality"
+                ? "Quality Performance"
+                : "Delivery Performance";
+        let supNumName = item.supplierName
+            ? item.supplier + " - " + item.supplierName
+            : item.supplier;
+        let caption = item.siteCode
+            ? item.siteCode + " - " + supNumName
+            : supNumName;
+        let fieldName =
+            typeOfChart == "quality" ? "qualityRating" : "deliveryRating";
         let barChartOptions = {
-            "bindingOptions": {
-                "dataSource": (typeOfChart == 'quality' ? 'vm.supplierPerformanceQualityChartDataSource.chart' + chartId :
-                    'vm.supplierPerformanceDeliveryChartDataSource.chart' + chartId)
+            bindingOptions: {
+                dataSource:
+                    typeOfChart == "quality"
+                        ? "vm.supplierPerformanceQualityChartDataSource.chart" +
+                        chartId
+                        : "vm.supplierPerformanceDeliveryChartDataSource.chart" +
+                        chartId,
             },
-            "commonSeriesSettings": {
-                "argumentField": "label",
-                "type":          "bar",
-                "hoverMode":     "allArgumentPoints",
-                "selectionMode": "allArgumentPoints",
-                "label":         {
-                    "visible": true,
-                    "format":  {
-                        "type":      "fixedPoint",
-                        "precision": 0
-                    }
-                }
+            commonSeriesSettings: {
+                argumentField: "label",
+                type: "bar",
+                hoverMode: "allArgumentPoints",
+                selectionMode: "allArgumentPoints",
+                label: {
+                    visible: true,
+                    format: {
+                        type: "fixedPoint",
+                        precision: 0,
+                    },
+                },
             },
-            "series": [
-                { "valueField": fieldName, "name": caption }
-            ],
-            "title":  chartTitle,
-            "legend": {
-                "verticalAlignment":   "bottom",
-                "horizontalAlignment": "center"
+            series: [{ valueField: fieldName, name: caption }],
+            title: chartTitle,
+            legend: {
+                verticalAlignment: "bottom",
+                horizontalAlignment: "center",
             },
-            "export": {
-                "enabled": false
+            export: {
+                enabled: false,
             },
-            "onPointClick": function (e) {
+            onPointClick: function (e) {
                 e.target.select();
-            }
+            },
         };
         return barChartOptions;
     }
@@ -445,46 +734,57 @@ class DashboardController extends ComponentController {
     testNC() {
         let ncsn = 10;
         let params = {
-            "ncsn":   ncsn,
-            "ncType": null
+            ncsn: ncsn,
+            ncType: null,
         };
-        this.$state.go('app.nonconformance.ncidentification', params);
+        this.uiRouter.stateService.go(
+            "app.nonconformance.ncidentification",
+            params
+        );
     }
 
     getAllCharts() {
-        this
-            .dashboardService
+        this.dashboardService
             .getAllCharts({
-                "userType": this.currentUserType
+                userType: this.currentUserType,
             })
-            .then(data => {
+            .then((data) => {
                 this.allChartsAvailable = data;
-                this.allChartsAvailable.sort((chartObject1, chartObject2) => chartObject1.chartName.localeCompare(chartObject2.chartName));
+                this.allChartsAvailable.sort((chartObject1, chartObject2) =>
+                    chartObject1.chartName.localeCompare(chartObject2.chartName)
+                );
             });
     }
 
     onChangeOfUserType() {
         var self = this;
-        var currentDashboardLayout = this.allAvailableDashboardLayouts.filter(item => {
-            return item.userType === self.currentUserType;
-        })[0];
-        this.dashboardLayout = this.sortChartsAccordingToChartOrder(currentDashboardLayout.prefDetails);
+        var currentDashboardLayout = this.allAvailableDashboardLayouts.filter(
+            (item) => {
+                return item.userType === self.currentUserType;
+            }
+        )[0];
+        this.dashboardLayout = this.sortChartsAccordingToChartOrder(
+            currentDashboardLayout.prefDetails
+        );
     }
 
     openAddChartModal(event, query) {
-        this.newChartId = null ;
+        this.newChartId = null;
         if (this.allChartsAvailable && this.allChartsAvailable.length > 0) {
-            this.newChartId =  this.allChartsAvailable[0].chartId;
+            this.newChartId = this.allChartsAvailable[0].chartId;
         }
         if (this.objectIsEmpty(this.allChartsAvailable)) {
-            this.messageDialogBoxService.show(this.getVariMessage("NO_CHARTS_ARE_AVAILABLE_TO_BE_ADDED"), this.enums.MESSAGE_DIALOG_BOX.OK);
+            this.messageDialogBoxService.show(
+                this.getVariMessage("NO_CHARTS_ARE_AVAILABLE_TO_BE_ADDED"),
+                this.enums.MESSAGE_DIALOG_BOX.OK
+            );
         } else {
-            angular.element('#AddChartToDashboardModal').modal('show');
+            showModal(this.addChartToDashboardModal.nativeElement);
         }
     }
 
     isChartAlreadyAddedToDashboard(selectedChart) {
-        var isItemPresent = this.dashboardLayout.filter(item => {
+        var isItemPresent = this.dashboardLayout.filter((item) => {
             return item.chartId === selectedChart.chartId;
         });
         return isItemPresent && isItemPresent.length ? true : false;
@@ -500,14 +800,14 @@ class DashboardController extends ComponentController {
         }
         selectedChart = selectedChart[0];
         if (self.isChartAlreadyAddedToDashboard(selectedChart)) {
-            angular.element('#DuplicateChartModal').modal('show');
+            showModal(this.duplicateChartModal.nativeElement);
             return;
         }
         var chartDetails = {
-            "chartId":           selectedChart.chartId,
-            "chartName":         selectedChart.chartName,
-            "chartType":         selectedChart.chartType,
-            "chartPointsToPlot": selectedChart.chartPointsToPlot
+            chartId: selectedChart["chartId"],
+            chartName: selectedChart["chartName"],
+            chartType: selectedChart["chartType"],
+            chartPointsToPlot: selectedChart["chartPointsToPlot"],
         };
         this.dashboardLayout.push(chartDetails);
         this.assignChartToDashboard();
@@ -523,8 +823,8 @@ class DashboardController extends ComponentController {
             return;
         }
         var params = {
-            "chartId":  this.newChartId,
-            "userType": this.getCurrentView()
+            chartId: this.newChartId,
+            userType: this.getCurrentView(),
         };
 
         // if (this.domain.allowDashboardConfig) {
@@ -535,12 +835,9 @@ class DashboardController extends ComponentController {
         //         $log.info('assignChartToDashboard saved successfully');
         //     });
         // } else {
-        this
-            .dashboardService
-            .addChartToDashboard(params)
-            .then(data => {
-                $log.info('addChartToDashboard saved successfully');
-            });
+        this.dashboardService.addChartToDashboard(params).then((data) => {
+            $log.info("addChartToDashboard saved successfully");
+        });
 
         // }
     }
@@ -572,19 +869,27 @@ class DashboardController extends ComponentController {
     */
 
     isUserAllowedToUpdateDashboardPrefs() {
-        return this.domain.allowDashboardConfig || this.userData.restrictSupplier === null ? true : false;
+        return this.domain.allowDashboardConfig ||
+            this.userData.restrictSupplier === null
+            ? true
+            : false;
     }
 
     scrollToChart() {
-        var $ele = $('.dashboard-chart-' + this.dashboardLayout.length);
-        var $sourceEl = $('.inner-scroll.target-scroll');
-        $sourceEl.animate({
-            "scrollTop": $ele.offset().top + $sourceEl.scrollTop()
-        }, 400);
+        var $ele = $(".dashboard-chart-" + this.dashboardLayout.length);
+        var $sourceEl = $(".inner-scroll.target-scroll");
+        $sourceEl.animate(
+            {
+                scrollTop: $ele.offset().top + $sourceEl.scrollTop(),
+            },
+            400
+        );
     }
 
     isAddChartModalSubmitBtnDisabled() {
-        return !!this.addChart.title && !!this.addChart.chartType ? false : true;
+        return !!this.addChart?.title && !!this.addChart?.chartType
+            ? false
+            : true;
     }
 
     isAddChartToDashboardModalSubmitBtnDisabled() {
@@ -596,7 +901,7 @@ class DashboardController extends ComponentController {
         var dashboardQueries = [];
         try {
             if (sqmdashboardQueries && sqmdashboardQueries.length) {
-                dashboardQueries = sqmdashboardQueries.map(item => {
+                dashboardQueries = sqmdashboardQueries.map((item) => {
                     return JSON.parse(item.queryDetails);
                 });
             }
@@ -613,9 +918,11 @@ class DashboardController extends ComponentController {
         //     userType = "WEB_ADMIN";
         // }
 
-        this.dashboardService.getDashboardPreferences({ "userType": userType }).then(data => {
-            this.initDashboardView(data);
-        });
+        this.dashboardService
+            .getDashboardPreferences({ userType: userType })
+            .then((data) => {
+                this.initDashboardView(data);
+            });
     }
 
     initDashboardView(dashboardPrefs) {
@@ -625,12 +932,14 @@ class DashboardController extends ComponentController {
 
     assignDashboardPrefs(dashboardPrefs) {
         try {
-            this.allAvailableDashboardLayouts = dashboardPrefs.map(thizPref => {
-                var pref = {};
-                pref.userType = thizPref.userType;
-                pref.prefDetails = thizPref.prefDetails;
-                return pref;
-            });
+            this.allAvailableDashboardLayouts = dashboardPrefs.map(
+                (thizPref) => {
+                    let pref = {};
+                    pref["userType"] = thizPref.userType;
+                    pref["prefDetails"] = thizPref.prefDetails;
+                    return pref;
+                }
+            );
         } catch (e) {
             console.log(e);
             // do nothing. catching JSON parse error.
@@ -641,12 +950,16 @@ class DashboardController extends ComponentController {
         // Currently, the logic to filter that is based on the VERSION property, which is 1 for INTERNAL & 2 for SUPPLIER.
         if (this.allAvailableDashboardLayouts.length > 1) {
             var currentView = this.getCurrentView();
-            currentDashboardLayout = this.allAvailableDashboardLayouts.filter(item => {
-                return item.userType === currentView;
-            })[0];
+            currentDashboardLayout = this.allAvailableDashboardLayouts.filter(
+                (item) => {
+                    return item.userType === currentView;
+                }
+            )[0];
         }
 
-        this.dashboardLayout = this.sortChartsAccordingToChartOrder(currentDashboardLayout.prefDetails);
+        this.dashboardLayout = this.sortChartsAccordingToChartOrder(
+            currentDashboardLayout.prefDetails
+        );
     }
 
     getCurrentView() {
@@ -656,7 +969,7 @@ class DashboardController extends ComponentController {
     renderDashboard() {
         var self = this;
         // /sqm/getQueryDataForDashboardQuery
-        this.dashboardLayout.forEach(item => {
+        this.dashboardLayout.forEach((item) => {
             // if (item.queryId === "TON") {
             self.getDataForDashboardChart(item, true);
             // }
@@ -665,146 +978,177 @@ class DashboardController extends ComponentController {
 
     getDataForDashboardChart(chartDetails, hideLoadPanel) {
         var params = {
-            "chartId": chartDetails.chartId
+            chartId: chartDetails.chartId,
         };
         // This method can be used later on to fetch data for chart loaded up in the dashboard.
         // But for the demo during the conference, we are going to work with hard coded data.
         // return;
-        this.dashboardService.getDataForDashboardChart(params, hideLoadPanel).then(this.refreshChart.bind(this, chartDetails));
+        this.dashboardService
+            .getDataForDashboardChart(params, hideLoadPanel)
+            .then(this.refreshChart.bind(this, chartDetails));
     }
 
     formatTimeData(chartData) {
         chartData.forEach(function (data) {
-            let momentObj = moment(data.Time, 'YYYY-MM-DD HH:mm:ss.S');
+            let momentObj = moment(data.Time, "YYYY-MM-DD HH:mm:ss.S");
             if (momentObj.isValid()) {
-                data.Time = momentObj.format('YYYY-MM-DD HH:mm');
+                data.Time = momentObj.format("YYYY-MM-DD HH:mm");
             }
         });
     }
 
     getChartDataWithRespectToChartSettings(chartData, chartDetails) {
         let chartDataRespectingPointsToPlot = chartData;
-        if (chartDataRespectingPointsToPlot &&
+        if (
+            chartDataRespectingPointsToPlot &&
             chartDataRespectingPointsToPlot.length &&
             chartDetails.chartPointsToPlot &&
-            chartDataRespectingPointsToPlot.length > chartDetails.chartPointsToPlot) {
-            const fromIndex = chartDataRespectingPointsToPlot.length - chartDetails.chartPointsToPlot;
-            chartDataRespectingPointsToPlot = chartDataRespectingPointsToPlot.slice(fromIndex);
+            chartDataRespectingPointsToPlot.length >
+            chartDetails.chartPointsToPlot
+        ) {
+            const fromIndex =
+                chartDataRespectingPointsToPlot.length -
+                chartDetails.chartPointsToPlot;
+            chartDataRespectingPointsToPlot =
+                chartDataRespectingPointsToPlot.slice(fromIndex);
         }
         return chartDataRespectingPointsToPlot;
     }
 
     renderBarChartOptions(self, chartDetails) {
-        let chart = $("#dashboardChart-" + chartDetails.chartId).dxChart("instance");
-        if (chart) {
-            let selectedChartOptions = self.allChartsAvailable.filter(function (item) {
-                return item.chartId === chartDetails.chartId;
-            });
-            chart.option(self.getBarChartOptions(selectedChartOptions[0]));
-            let renderOptions = { "force": true };
-            chart.render(renderOptions);
-        }
+        // TODO
+        // let chart = $("#dashboardChart-" + chartDetails.chartId).dxChart("instance");
+        // if (chart) {
+        //     let selectedChartOptions = self.allChartsAvailable.filter(function (item) {
+        //         return item.chartId === chartDetails.chartId;
+        //     });
+        //     chart.option(self.getBarChartOptions(selectedChartOptions[0]));
+        //     let renderOptions = { "force": true };
+        //     chart.render(renderOptions);
+        // }
     }
 
     renderCircularGauge(self, chartDetails) {
-        let chart = $("#dashboardChart-" + chartDetails.chartId).dxCircularGauge("instance");
-        if (chart) {
-            let selectedChartOptions = self.allChartsAvailable.filter(function (item) {
-                return item.chartId === chartDetails.chartId;
-            });
-            chart.option(self.getGaugeOptions(selectedChartOptions[0]));
-            let renderOptions = { "force": true };
-            chart.render(renderOptions);
-        }
+        // let chart = $("#dashboardChart-" + chartDetails.chartId).dxCircularGauge("instance");
+        // if (chart) {
+        //     let selectedChartOptions = self.allChartsAvailable.filter(function (item) {
+        //         return item.chartId === chartDetails.chartId;
+        //     });
+        //     chart.option(self.getGaugeOptions(selectedChartOptions[0]));
+        //     let renderOptions = { "force": true };
+        //     chart.render(renderOptions);
+        // }
     }
 
     refreshChart(chartDetailsArg, dataArg) {
         var self = this;
         this.formatTimeData(dataArg);
-        setTimeout((function (data, chartDetails) {
-            return function () {
-                self.scope.$apply(function () {
-                    self.allChartsData['chart' + chartDetails.chartId] = self.getChartDataWithRespectToChartSettings(data, chartDetails);
+        // TODO
+        // setTimeout((function (data, chartDetails) {
+        //     return function () {
+        //         self.scope.$apply(function () {
+        //             self.allChartsData['chart' + chartDetails.chartId] = self.getChartDataWithRespectToChartSettings(data, chartDetails);
 
-                    if (chartDetails.chartType != 'circleGauge') {
-                        self.renderBarChartOptions(self, chartDetails);
-                    } else {
-                        self.renderCircularGauge(self, chartDetails);
-                    }
-                });
-            };
-        })(dataArg, chartDetailsArg), 10);
+        //             if (chartDetails.chartType != 'circleGauge') {
+        //                 self.renderBarChartOptions(self, chartDetails);
+        //             } else {
+        //                 self.renderCircularGauge(self, chartDetails);
+        //             }
+        //         });
+        //     };
+        // })(dataArg, chartDetailsArg), 10);
     }
 
-    openRemoveChartModal(index) {
+    openRemoveChartModal(index: number) {
         this.currChartToBeRemoved = index;
-        angular.element('#DeleteChartFromDashboardModal').modal('show');
+        showModal(this.deleteChartFromDashboardModal.nativeElement);
     }
 
     removeChartFromDashboard() {
         if (!this.isUserAllowedToUpdateDashboardPrefs()) {
             return;
         }
-        var chartToBeRemoved = this.dashboardLayout.splice(this.currChartToBeRemoved, 1);
+        var chartToBeRemoved = this.dashboardLayout.splice(
+            this.currChartToBeRemoved,
+            1
+        );
 
-        // if (this.domain.allowDashboardConfig) {
-        //     this.dashboardService.removeChartFromDashboard({
-        //         chartId: chartToBeRemoved[0].chartId,
-        //         userType: this.currentUserType
-        //     }).then(data => {
-
-        //     });
-        // } else {
-        this.dashboardService.removeChartFromDashboard({
-            "chartId": chartToBeRemoved[0].chartId
-        }).then(data => {
-
-        });
-        // }
+        this.dashboardService
+            .removeChartFromDashboard({
+                chartId: chartToBeRemoved[0].chartId,
+            })
+            .then((data) => { });
 
         this.currChartToBeRemoved = null;
-        // this.saveNewLayoutPreference();
     }
 
     getGaugeOptions(chartDetails) {
         if (!chartDetails) {
             return;
         }
-        let chartDataList = this.allChartsData['chart' + chartDetails.chartId];
-        let indicatorValue = 0, startValue = 0, endValue = 100;
+        let chartDataList = this.allChartsData["chart" + chartDetails.chartId];
+        let indicatorValue = 0,
+            startValue = 0,
+            endValue = 100;
         if (chartDataList && chartDataList.length > 0) {
             let gaugeChartData = chartDataList[chartDataList.length - 1]; //record of last schedual run
             indicatorValue = gaugeChartData.xAxisField;
-            startValue = (gaugeChartData.xAxisField < chartDetails.alarmLow) ? (gaugeChartData.xAxisField - 10) : (chartDetails.alarmLow - 10);
-            endValue = (gaugeChartData.xAxisField > chartDetails.alarmHigh) ? (gaugeChartData.xAxisField + 10) : (chartDetails.alarmHigh + 10);
-            startValue = (startValue < 0) ? 0 : startValue;
+            startValue =
+                gaugeChartData.xAxisField < chartDetails.alarmLow
+                    ? gaugeChartData.xAxisField - 10
+                    : chartDetails.alarmLow - 10;
+            endValue =
+                gaugeChartData.xAxisField > chartDetails.alarmHigh
+                    ? gaugeChartData.xAxisField + 10
+                    : chartDetails.alarmHigh + 10;
+            startValue = startValue < 0 ? 0 : startValue;
         }
         let gaugeOptions = {
-            "scale": {
-                "startValue":   startValue,
-                "endValue":     endValue,
-                "tickInterval": 10,
-                "label":        {
-                    "useRangeColors": true
-                }
+            scale: {
+                startValue: startValue,
+                endValue: endValue,
+                tickInterval: 10,
+                label: {
+                    useRangeColors: true,
+                },
             },
-            "rangeContainer": {
-                "palette": "pastel",
-                "ranges":  [
-                    { "startValue": startValue, "endValue": chartDetails.alarmLow, "color": 'rgb(187, 98, 106)' }, //red
-                    { "startValue": chartDetails.alarmLow, "endValue": chartDetails.alertLow, "color": 'rgb(218, 197, 153)' }, //yellow
-                    { "startValue": chartDetails.alertLow, "endValue": chartDetails.alertHigh, "color": 'rgb(112, 179, 161)' }, //green
-                    { "startValue": chartDetails.alertHigh, "endValue": chartDetails.alarmHigh, "color": 'rgb(218, 197, 153)' },
-                    { "startValue": chartDetails.alarmHigh, "endValue": endValue, "color": 'rgb(187, 98, 106)' }
-                ]
+            rangeContainer: {
+                palette: "pastel",
+                ranges: [
+                    {
+                        startValue: startValue,
+                        endValue: chartDetails.alarmLow,
+                        color: "rgb(187, 98, 106)",
+                    }, //red
+                    {
+                        startValue: chartDetails.alarmLow,
+                        endValue: chartDetails.alertLow,
+                        color: "rgb(218, 197, 153)",
+                    }, //yellow
+                    {
+                        startValue: chartDetails.alertLow,
+                        endValue: chartDetails.alertHigh,
+                        color: "rgb(112, 179, 161)",
+                    }, //green
+                    {
+                        startValue: chartDetails.alertHigh,
+                        endValue: chartDetails.alarmHigh,
+                        color: "rgb(218, 197, 153)",
+                    },
+                    {
+                        startValue: chartDetails.alarmHigh,
+                        endValue: endValue,
+                        color: "rgb(187, 98, 106)",
+                    },
+                ],
             },
-            "title": {
-                "text": chartDetails.chartName || "CHART",
+            title: {
+                text: chartDetails.chartName || "CHART",
             },
-            "export": {
-                "enabled": false
+            export: {
+                enabled: false,
             },
-            "value": indicatorValue
+            value: indicatorValue,
         };
         return gaugeOptions;
     }
@@ -814,64 +1158,48 @@ class DashboardController extends ComponentController {
             return;
         }
         var barChartOptions = {
-            "dataSource":     this.allChartsData['chart' + chartDetails.chartId],
-            "bindingOptions": {
-                "dataSource": 'vm.allChartsData.chart' + chartDetails.chartId
+            dataSource: this.allChartsData["chart" + chartDetails.chartId],
+            bindingOptions: {
+                dataSource: "vm.allChartsData.chart" + chartDetails.chartId,
             },
-            "commonSeriesSettings": {
-                "argumentField": "Time",
-                "valueField":    "xAxisField",
-                "type":          chartDetails.chartType || "bar",
-                "hoverMode":     "allArgumentPoints",
-                "selectionMode": "allArgumentPoints",
-                "color":         "#00ced1"
-                // label: {
-                //     visible: true,
-                //     format: {
-                //         type: "fixedPoint",
-                //         precision: 0
-                //     }
-                // }
+            commonSeriesSettings: {
+                argumentField: "Time",
+                valueField: "xAxisField",
+                type: chartDetails.chartType || "bar",
+                hoverMode: "allArgumentPoints",
+                selectionMode: "allArgumentPoints",
+                color: "#00ced1",
             },
-            // series: {
-            //     argumentField: "Time",
-            //     valueField: "xAxisField",
-            //     name: "Legend Here"
-            // },
-            // seriesTemplate: {
-            //     nameField: "Time"
-            // },
-            "valueAxis": {
-                "title": {
-                    "text": this.vari[0][chartDetails.yAxisLabel] || chartDetails.yAxisLabel || ''
-                }/* ,
-                position: "left" */
-            },
-            "argumentAxis": {
-                "title": {
-                    "text": this.vari[0][chartDetails.xAxisLabel] || chartDetails.xAxisLabel || ''
-                },
-                // label: {
-                //     displayMode: 'stagger',
-                //     staggeringSpacing: 8
-                // },
-                "label": {
-                    "displayMode":   'rotate',
-                    "rotationAngle": 45
+            valueAxis: {
+                title: {
+                    text:
+                        this.vari[0][chartDetails.yAxisLabel] ||
+                        chartDetails.yAxisLabel ||
+                        "",
                 },
             },
-            "title":  chartDetails.chartName || "CHART",
-            //palette: ["#00ced1", "#008000", "#ffd700", "#ff7f50"],
-            // palette: "soft",
-            "legend": {
-                "verticalAlignment":   "bottom",
-                "horizontalAlignment": "center",
-                "visible":             false
+            argumentAxis: {
+                title: {
+                    text:
+                        this.vari[0][chartDetails.xAxisLabel] ||
+                        chartDetails.xAxisLabel ||
+                        "",
+                },
+                label: {
+                    displayMode: "rotate",
+                    rotationAngle: 45,
+                },
             },
-            "export": {
-                "enabled": false
+            title: chartDetails.chartName || "CHART",
+            legend: {
+                verticalAlignment: "bottom",
+                horizontalAlignment: "center",
+                visible: false,
             },
-            "onPointClick": function (e) {
+            export: {
+                enabled: false,
+            },
+            onPointClick: function (e) {
                 e.target.select();
                 var self = this.vm;
                 self.lastClickedChart = e.model.item;
@@ -881,103 +1209,116 @@ class DashboardController extends ComponentController {
 
                 self.drilldownTable = {};
 
-                var dcdata = self.allChartsData['chart' + e.model.item.chartId][0];
-                self
-                    .dashboardService
+                var dcdata =
+                    self.allChartsData["chart" + e.model.item.chartId][0];
+                self.dashboardService
                     .getDrillDownData({
-                        "gDashboardConfigWebPk": dcdata.key
+                        gDashboardConfigWebPk: dcdata.key,
                     })
-                    .then(data => {
+                    .then((data) => {
                         $log.info("getDrillDownData: ", data);
                         self.drilldownTable.headerFieldNames = data.headers;
-                        self.drilldownTable.headerDisplayKeys = data.displayKeys;
+                        self.drilldownTable.headerDisplayKeys =
+                            data.displayKeys;
                         self.drilldownTable.tableRecords = data.data;
                         if (data.queryData) {
                             let queryObj = JSON.parse(data.queryData);
-                            self.drilldownTable.executeBusinessUnit = queryObj.executeBusinessUnit;
+                            self.drilldownTable.executeBusinessUnit =
+                                queryObj.executeBusinessUnit;
                             self.drilldownTable.moduleName = queryObj.queryType;
                         }
                         self.sortDrillDownTable(0);
-                        angular.element('#DrillDownModal').modal('show');
-                        var chart = $("#drillDownMiniChart").dxChart("instance");
-                        var miniChartOptions = self.getBarChartOptions(self.lastClickedChart);
-                        delete miniChartOptions.onPointClick;
-                        chart.option(miniChartOptions);
-                        chart.render({
-                            "force": true
-                        });
+                        // TODO
+                        // angular.element('#DrillDownModal').modal('show');
+                        // var chart = $("#drillDownMiniChart").dxChart("instance");
+                        // var miniChartOptions = self.getBarChartOptions(self.lastClickedChart);
+                        // delete miniChartOptions.onPointClick;
+                        // chart.option(miniChartOptions);
+                        // chart.render({
+                        //     "force": true
+                        // });
                     });
             },
-            "tooltip": {
-                "enabled": true
-            }
+            tooltip: {
+                enabled: true,
+            },
         };
 
-        if (chartDetails.chartType === 'line') {
-            barChartOptions.series = {
-                "argumentField": "Time",
-                "valueField":    "xAxisField"
-            };
-        } else {
-            barChartOptions.seriesTemplate = {
-                "nameField": "Time"
-            };
-        }
+        // TODO
+        // if (chartDetails.chartType === 'line') {
+        //     barChartOptions.series = {
+        //         "argumentField": "Time",
+        //         "valueField":    "xAxisField"
+        //     };
+        // } else {
+        //     barChartOptions.seriesTemplate = {
+        //         "nameField": "Time"
+        //     };
+        // }
 
         return barChartOptions;
     }
 
     drilldownToModule(uniqueSn, tempData) {
-        if (this.drilldownTable.executeBusinessUnit != this.userData.businessUnit) {
-            this.warningMessage = "The logged in business unit does not match record's business unit";
-            angular.element('#warningMess').modal('show');
+        if (
+            this.drilldownTable.executeBusinessUnit !=
+            this.userData.businessUnit
+        ) {
+            this.warningMessage =
+                "The logged in business unit does not match record's business unit";
+            showModal(this.warningMess.nativeElement);
             return;
         }
-        let params = {
-        };
+        let params: {
+            amsn?: number;
+            ncsn?: number;
+            casn?: number;
+        } = {};
         $log.info(this);
         let moduleName = this.drilldownTable.moduleName;
         let stateToGo = "";
         switch (moduleName) {
             case "AM":
                 {
-                    params.amsn = uniqueSn.SEQUENCE_NUMBER,
-                    stateToGo = 'app.auditprocess.auditidentification';
+                    (params.amsn = uniqueSn.SEQUENCE_NUMBER),
+                        (stateToGo = "app.auditprocess.auditidentification");
                 }
                 break;
             case "NC": {
                 {
-                    let ncsn = (uniqueSn.NC_NUMBER).substring(2);
-                    params.ncsn = parseInt(ncsn),
-                    stateToGo = 'app.nonconformance.ncidentification';
+                    let ncsn = uniqueSn.NC_NUMBER.substring(2);
+                    (params.ncsn = parseInt(ncsn)),
+                        (stateToGo = "app.nonconformance.ncidentification");
                 }
                 break;
             }
-            case "CA":  {
+            case "CA": {
                 {
-                    let casn = (uniqueSn.CA_NUMBER).substring(2);
-                    params.casn = parseInt(casn),
-                    stateToGo = 'app.correctiveaction.caidentification';
+                    let casn = uniqueSn.CA_NUMBER.substring(2);
+                    (params.casn = parseInt(casn)),
+                        (stateToGo = "app.correctiveaction.caidentification");
                 }
                 break;
             }
             default:
                 {
-                    this.warningMessage = "Drilldown is not supported for module " + moduleName;
-                    angular.element('#warningMess').modal('show');
+                    this.warningMessage =
+                        "Drilldown is not supported for module " + moduleName;
+                    showModal(this.warningMess.nativeElement);
                 }
                 break;
         }
 
-        angular.element('#DrillDownModal').modal('hide');
-        this.$state.go(stateToGo, params);
+        hideModal(this.drillDownModal.nativeElement);
+        this.uiRouter.stateService.go(stateToGo, params);
     }
 
     sortDrillDownTable(index) {
         var headerFieldName = this.drilldownTable.headerFieldNames[index];
 
         if (this.drilldownTable.currentSortColumn === headerFieldName) {
-            this.drilldownTable.currentSortOrder = this.drilldownTable.currentSortOrder === "asc" ? "desc" : "asc";
+            this.drilldownTable.currentSortOrder =
+                this.drilldownTable.currentSortOrder === "asc" ? "desc" : "asc";
         } else {
             this.drilldownTable.currentSortOrder = "asc";
         }
@@ -993,6 +1334,7 @@ class DashboardController extends ComponentController {
         });
     }
 
+    // Old Commented Code
     /* getCandleChartOptions(chartDetails) {
 
         var zoomDataSource = [{"Close":66.5,"Open":64,"High":69,"Low":64,"Volume":1829151,"Name":"Google","Date":"04/23/2013"},{"Close":63.5,"Open":60.5,"High":67.5,"Low":60,"Volume":2299900,"Name":"Google","Date":"04/22/2013"},{"Close":60,"Open":60,"High":61.5,"Low":47.5,"Volume":2883407,"Name":"Google","Date":"04/21/2013"},{"Close":59.5,"Open":44.5,"High":61.5,"Low":43,"Volume":5804316,"Name":"Google","Date":"04/18/2013"},{"Close":42.5,"Open":52.5,"High":52.5,"Low":40.5,"Volume":3328777,"Name":"Google","Date":"04/17/2013"},{"Close":51,"Open":53,"High":55,"Low":49,"Volume":2037355,"Name":"Google","Date":"04/16/2013"},{"Close":56.5,"Open":53,"High":58,"Low":51.5,"Volume":1742374,"Name":"Google","Date":"04/15/2013"},{"Close":50.5,"Open":52.5,"High":58.5,"Low":48.5,"Volume":2454767,"Name":"Google","Date":"04/14/2013"},{"Close":55,"Open":55.5,"High":56,"Low":51,"Volume":1636829,"Name":"Google","Date":"04/11/2013"},{"Close":55,"Open":56,"High":56.5,"Low":52,"Volume":2028766,"Name":"Google","Date":"04/10/2013"},{"Close":55,"Open":51,"High":56,"Low":48,"Volume":1978862,"Name":"Google","Date":"04/09/2013"},{"Close":48.5,"Open":47.5,"High":51.5,"Low":46.5,"Volume":2157928,"Name":"Google","Date":"04/08/2013"},{"Close":47,"Open":49,"High":49.5,"Low":44,"Volume":2832718,"Name":"Google","Date":"04/07/2013"},{"Close":51.5,"Open":53,"High":53,"Low":48,"Volume":3433994,"Name":"Google","Date":"04/04/2013"},{"Close":57.5,"Open":62,"High":62.5,"Low":55.5,"Volume":2448102,"Name":"Google","Date":"04/03/2013"},{"Close":63,"Open":66.5,"High":67,"Low":60,"Volume":1738753,"Name":"Google","Date":"04/02/2013"},{"Close":66.5,"Open":62,"High":67,"Low":62,"Volume":2041713,"Name":"Google","Date":"04/01/2013"},{"Close":60.5,"Open":57.5,"High":61,"Low":56.5,"Volume":1807580,"Name":"Google","Date":"03/31/2013"},{"Close":57,"Open":61.5,"High":62.5,"Low":56.5,"Volume":2287712,"Name":"Google","Date":"03/27/2013"},{"Close":61,"Open":63,"High":63.5,"Low":60.5,"Volume":2163295,"Name":"Google","Date":"03/26/2013"},{"Close":66,"Open":66.5,"High":67,"Low":63.5,"Volume":1191912,"Name":"Google","Date":"03/25/2013"},{"Close":64.5,"Open":66,"High":69.5,"Low":63,"Volume":1712684,"Name":"Google","Date":"03/24/2013"},{"Close":65,"Open":67,"High":67.5,"Low":64.5,"Volume":1491678,"Name":"Google","Date":"03/21/2013"},{"Close":65.5,"Open":65.5,"High":68,"Low":64.5,"Volume":1477590,"Name":"Google","Date":"03/20/2013"},{"Close":67,"Open":68,"High":68.5,"Low":65.5,"Volume":1464122,"Name":"Google","Date":"03/19/2013"},{"Close":65.5,"Open":65.5,"High":69.5,"Low":63,"Volume":2098176,"Name":"Google","Date":"03/18/2013"},{"Close":63.5,"Open":62.5,"High":66,"Low":60.5,"Volume":1838552,"Name":"Google","Date":"03/17/2013"},{"Close":67,"Open":69,"High":70,"Low":66.5,"Volume":3099791,"Name":"Google","Date":"03/14/2013"},{"Close":70.5,"Open":73,"High":73,"Low":68.5,"Volume":1651111,"Name":"Google","Date":"03/13/2013"},{"Close":72.5,"Open":73.5,"High":75,"Low":71,"Volume":1641413,"Name":"Google","Date":"03/12/2013"},{"Close":73.5,"Open":75,"High":75.5,"Low":71.5,"Volume":2008979,"Name":"Google","Date":"03/11/2013"},{"Close":77,"Open":75.5,"High":79.5,"Low":75.5,"Volume":1595678,"Name":"Google","Date":"03/10/2013"},{"Close":75.5,"Open":77,"High":77,"Low":72.5,"Volume":2912283,"Name":"Google","Date":"03/07/2013"},{"Close":76,"Open":77,"High":78,"Low":74.5,"Volume":2054238,"Name":"Google","Date":"03/06/2013"},{"Close":75.5,"Open":80.5,"High":82,"Low":74,"Volume":2873998,"Name":"Google","Date":"03/05/2013"},{"Close":79,"Open":74,"High":80,"Low":74,"Volume":4045034,"Name":"Google","Date":"03/04/2013"},{"Close":70.5,"Open":62.5,"High":71,"Low":62.5,"Volume":2776185,"Name":"Google","Date":"03/03/2013"},{"Close":63,"Open":58.5,"High":63.5,"Low":58,"Volume":2175425,"Name":"Google","Date":"02/28/2013"},{"Close":60.5,"Open":60.5,"High":63,"Low":60.5,"Volume":2265874,"Name":"Google","Date":"02/27/2013"},{"Close":59.5,"Open":57,"High":62,"Low":55.5,"Volume":2028515,"Name":"Google","Date":"02/26/2013"},{"Close":55,"Open":57.5,"High":57.5,"Low":52,"Volume":2205059,"Name":"Google","Date":"02/25/2013"},{"Close":55,"Open":61,"High":64,"Low":55,"Volume":2307008,"Name":"Google","Date":"02/24/2013"},{"Close":59.5,"Open":59.5,"High":60.5,"Low":56.5,"Volume":2054050,"Name":"Google","Date":"02/21/2013"},{"Close":57.5,"Open":59,"High":62.5,"Low":55.5,"Volume":3511036,"Name":"Google","Date":"02/20/2013"},{"Close":56,"Open":62.5,"High":64,"Low":55.5,"Volume":2765029,"Name":"Google","Date":"02/19/2013"},{"Close":63,"Open":57.5,"High":63.5,"Low":57.5,"Volume":2932924,"Name":"Google","Date":"02/18/2013"},{"Close":56,"Open":53.5,"High":56.5,"Low":53.5,"Volume":2729917,"Name":"Google","Date":"02/14/2013"},{"Close":53.5,"Open":49.5,"High":54,"Low":48.5,"Volume":1735219,"Name":"Google","Date":"02/13/2013"},{"Close":51,"Open":50,"High":52.5,"Low":49.5,"Volume":1198170,"Name":"Google","Date":"02/12/2013"},{"Close":50,"Open":50.5,"High":53.5,"Low":49.5,"Volume":1858945,"Name":"Google","Date":"02/11/2013"},{"Close":51,"Open":49,"High":51.5,"Low":46.5,"Volume":2167656,"Name":"Google","Date":"02/10/2013"},{"Close":52.5,"Open":50,"High":53,"Low":49.5,"Volume":3024853,"Name":"Google","Date":"02/07/2013"},{"Close":46.5,"Open":44.5,"High":49,"Low":42.5,"Volume":2840506,"Name":"Google","Date":"02/06/2013"},{"Close":45,"Open":39.5,"High":46,"Low":39,"Volume":2079687,"Name":"Google","Date":"02/05/2013"},{"Close":42.5,"Open":40.5,"High":45.5,"Low":39.5,"Volume":1870716,"Name":"Google","Date":"02/04/2013"},{"Close":39.5,"Open":43.5,"High":45,"Low":39,"Volume":3041242,"Name":"Google","Date":"02/03/2013"},{"Close":47.5,"Open":39,"High":48,"Low":39,"Volume":3746165,"Name":"Google","Date":"01/31/2013"},{"Close":37.5,"Open":35,"High":38.5,"Low":35,"Volume":1634556,"Name":"Google","Date":"01/30/2013"},{"Close":36.5,"Open":36.5,"High":40,"Low":36,"Volume":1732972,"Name":"Google","Date":"01/29/2013"},{"Close":36.5,"Open":33,"High":38,"Low":33,"Volume":1747734,"Name":"Google","Date":"01/28/2013"},{"Close":35,"Open":35.5,"High":37.5,"Low":33.5,"Volume":1627833,"Name":"Google","Date":"01/27/2013"},{"Close":36.5,"Open":35,"High":39,"Low":35,"Volume":2225811,"Name":"Google","Date":"01/24/2013"},{"Close":36.5,"Open":30.5,"High":38,"Low":30,"Volume":3383596,"Name":"Google","Date":"01/23/2013"},{"Close":30.5,"Open":27.5,"High":34.5,"Low":27.5,"Volume":5911865,"Name":"Google","Date":"01/22/2013"},{"Close":11,"Open":12,"High":12.5,"Low":7.5,"Volume":3792336,"Name":"Google","Date":"01/21/2013"},{"Close":12,"Open":15,"High":16,"Low":10.5,"Volume":3226898,"Name":"Google","Date":"01/17/2013"},{"Close":15.5,"Open":18.5,"High":19.5,"Low":15.5,"Volume":2212357,"Name":"Google","Date":"01/16/2013"},{"Close":17.5,"Open":21,"High":22,"Low":16.5,"Volume":2024991,"Name":"Google","Date":"01/15/2013"},{"Close":22,"Open":19.5,"High":27.5,"Low":16,"Volume":3927990,"Name":"Google","Date":"01/14/2013"},{"Close":21.5,"Open":28.5,"High":31,"Low":21,"Volume":2864106,"Name":"Google","Date":"01/13/2013"},{"Close":29.5,"Open":31,"High":31,"Low":28,"Volume":1285125,"Name":"Google","Date":"01/10/2013"},{"Close":30.5,"Open":31,"High":32.5,"Low":26.5,"Volume":1835780,"Name":"Google","Date":"01/09/2013"},{"Close":29,"Open":26,"High":29,"Low":24,"Volume":2025751,"Name":"Google","Date":"01/08/2013"},{"Close":26.5,"Open":27.5,"High":28,"Low":22,"Volume":1676740,"Name":"Google","Date":"01/07/2013"},{"Close":27,"Open":27.5,"High":29.5,"Low":25,"Volume":1655967,"Name":"Google","Date":"01/06/2013"},{"Close":28.5,"Open":24.5,"High":30.5,"Low":23.5,"Volume":2763552,"Name":"Google","Date":"01/03/2013"},{"Close":21.5,"Open":22,"High":25.5,"Low":20,"Volume":2318140,"Name":"Google","Date":"01/02/2013"},{"Close":21.5,"Open":19.5,"High":23.5,"Low":18,"Volume":2542268,"Name":"Google","Date":"01/01/2013"},{"Close":13.5,"Open":10,"High":15,"Low":8,"Volume":1997733,"Name":"Google","Date":"12/30/2012"},{"Close":10,"Open":10.5,"High":13,"Low":10,"Volume":1403926,"Name":"Google","Date":"12/27/2012"},{"Close":13,"Open":13.5,"High":14,"Low":9,"Volume":1647392,"Name":"Google","Date":"12/26/2012"},{"Close":14,"Open":14,"High":16,"Low":11,"Volume":1182572,"Name":"Google","Date":"12/25/2012"},{"Close":14.5,"Open":17,"High":17.5,"Low":13.5,"Volume":841931,"Name":"Google","Date":"12/23/2012"},{"Close":17.5,"Open":16.5,"High":19,"Low":15,"Volume":3527849,"Name":"Google","Date":"12/20/2012"},{"Close":21,"Open":21.5,"High":22,"Low":18,"Volume":1657153,"Name":"Google","Date":"12/19/2012"},{"Close":20,"Open":20,"High":21.5,"Low":18,"Volume":1919799,"Name":"Google","Date":"12/18/2012"},{"Close":20.5,"Open":18,"High":24.5,"Low":17.5,"Volume":3005138,"Name":"Google","Date":"12/17/2012"},{"Close":20,"Open":12.5,"High":29,"Low":12,"Volume":3036763,"Name":"Google","Date":"12/16/2012"},{"Close":10.5,"Open":9.5,"High":13.5,"Low":9,"Volume":2130595,"Name":"Google","Date":"12/13/2012"},{"Close":11,"Open":17.5,"High":18,"Low":9.5,"Volume":3446306,"Name":"Google","Date":"12/12/2012"},{"Close":8.5,"Open":9.5,"High":11.5,"Low":6.5,"Volume":2426299,"Name":"Google","Date":"12/11/2012"}];
@@ -1331,13 +1673,13 @@ class DashboardController extends ComponentController {
     } */
 
     navToDataManager() {
-        let params = { };
-        this.$state.go('app.dashboarddataManager', params);
+        let params = {};
+        this.uiRouter.stateService.go("app.dashboarddataManager", params);
     }
 
     navToChartWizard() {
-        let params = { };
-        this.$state.go('app.dashboardchartWizard', params);
+        let params = {};
+        this.uiRouter.stateService.go("app.dashboardchartWizard", params);
     }
 
     showDataForCurrentUser() {
@@ -1359,35 +1701,37 @@ class DashboardController extends ComponentController {
 
     refreshGridsForUser() {
         let actionCountGridParams = {
-            "loginid":        this.reqLoginId,
-            "viewSupervised": this.viewSupervised,
-            "businessUnit":   this.userData.businessUnit
+            loginid: this.reqLoginId,
+            viewSupervised: this.viewSupervised,
+            businessUnit: this.userData.businessUnit,
         };
         this.loadActionCountGrid(actionCountGridParams);
         this.loadApprovalGroupGirdData();
         let params = {
-            "loginid": this.reqLoginId
+            loginid: this.reqLoginId,
         };
         this.loadTrendGrid(params);
 
+        // Old Comment
         // TODO: same action for Approval Count Grid
     }
 
     hideSubModalEvent(div) {
-        angular.element("#" + div).on('hide.bs.modal', () => {
-            angular.element('#dashboardSummaryLink').trigger('click');
-            angular.element("#" + div).on('hide.bs.modal', () => {});
-        });
+        // TODO
+        // angular.element("#" + div).on('hide.bs.modal', () => {
+        //     angular.element('#dashboardSummaryLink').trigger('click');
+        //     angular.element("#" + div).on('hide.bs.modal', () => {});
+        // });
     }
 
     showLoginFindFormModal() {
         let params = {
-            "supplierSiteCodeMap": this.userData.supplierSiteCodeMap
+            supplierSiteCodeMap: this.userData.supplierSiteCodeMap,
         };
-
-        openLoginIdFindForm(this, false, params);
-        angular.element("#loginIdQuery").modal('show');
-        this.hideSubModalEvent('loginIdQuery');
+        this.loginIdFindForm.loadComponent().then((element) => {
+            element.showFindForm(params, false);
+        });
+        this.hideSubModalEvent("loginIdQuery");
     }
 
     loginIdFindFormGridClickOK(selectedRows) {
@@ -1397,34 +1741,36 @@ class DashboardController extends ComponentController {
             this.refreshGridsForUser();
             this.changeLabelOfuserSupervisedBy(selectedRows[0].loginId);
         }
-        angular.element("#loginIdQuery").modal('hide');
+        // angular.element("#loginIdQuery").modal('hide');
+        hideModal("#loginIdQuery");
     }
 
     changeLabelOfuserSupervisedBy(loginId) {
         if (this.vari) {
             this.userSupervisedBy = this.vari[0].USERS_SUPERVISED_BY;
-            this.userSupervisedBy = this.userSupervisedBy.replace('%1%', loginId);
+            this.userSupervisedBy = this.userSupervisedBy.replace(
+                "%1%",
+                loginId
+            );
         }
     }
 
     getApprovalGroupAssginedGridConfig() {
         var self = this;
-        let gridConfig = new GridController().getGridDefaultConfig();
+        let gridConfig = GridComponent.getGridDefaultConfig(
+            this.approvalGroupAssginedGridContainter
+        );
         let columns = this.dashboardService.getActionCountGridColumnsAppr(self);
-        gridConfig.columns =  this.getValidColumns(columns);
+        gridConfig.columns = this.getValidColumns(columns);
         gridConfig.height = 200;
-        gridConfig.bindingOptions = {
-            "dataSource": 'vm.results',
-        };
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
-            $log.info('onContentReady', e);
+            $log.info("onContentReady", e);
             superOnContentReady(e);
         };
-        gridConfig.onRowClick = ( e ) => {
-
-        };
+        gridConfig.onRowClick = (e) => { };
         gridConfig.onCellPrepared = (e) => {
+            // Old Comment
             // if (e.rowType === "data" && e.column.command === "edit") {
             //     let editLink = e.cellElement.find(".dx-link:contains(Delete)");
             //     if (editLink) {
@@ -1432,61 +1778,68 @@ class DashboardController extends ComponentController {
             //     }
             // }
         };
-        gridConfig.stateStoring = initGridStateStoring(self, self.approvalGroupAssginedGridContainter, self.approvalGroupAssginedGridGenericName);
-        gridConfig.onToolbarPreparing = ( e ) => {
-            getToolBarConfig( e, self, self.approvalGroupAssginedGridContainter, self.approvalGroupAssginedGridGenericName, self.gridConfigList, self.vari[0] );
-        };
+        gridConfig.stateStoring =
+            this.approvalGroupAssginedGridHelper.initGridStateStoring();
+        gridConfig.toolbar =
+            this.approvalGroupAssginedGridHelper.getToolBarConfig(
+                gridConfig.columns
+            );
+
         return gridConfig;
     }
 
     getWorkOrderCallBoardGridConfig() {
-        let gridConfig = new GridController().getGridDefaultConfig();
-        gridConfig.columns =  this.dashboardService.getWorkOrderCallBoard(this);
+        let gridConfig = GridComponent.getGridDefaultConfig();
+        gridConfig.columns = this.dashboardService.getWorkOrderCallBoard(this);
         gridConfig.height = 200;
-        gridConfig.bindingOptions = {
-            "dataSource": 'vm.results',
-        };
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
-            $log.info('onContentReady', e);
+            $log.info("onContentReady", e);
             superOnContentReady(e);
         };
-        gridConfig.stateStoring = initGridStateStoring(this, this.workOrderCallBoardGridContainer, this.workOrderCallBoardGridGenericName);
-        gridConfig.onToolbarPreparing = ( e ) => {
-            getToolBarConfig( e, this, this.workOrderCallBoardGridContainer, this.workOrderCallBoardGridGenericName, this.gridConfigList, this.vari[0] );
-        };
+        gridConfig.stateStoring =
+            this.workOrderCallBoardGridHelper.initGridStateStoring();
+        gridConfig.toolbar = this.workOrderCallBoardGridHelper.getToolBarConfig(
+            gridConfig.columns
+        );
+
         return gridConfig;
     }
 
     loadApprovalGroupGirdData() {
         let params = {
-            "loginid":             this.reqLoginId,
-            "businessUnit":        this.userData.businessUnit,
-            "viewSupervised":      false,
-            "supplierSiteCodeMap": this.userData.supplierSiteCodeMap
+            loginid: this.reqLoginId,
+            businessUnit: this.userData.businessUnit,
+            viewSupervised: false,
+            supplierSiteCodeMap: this.userData.supplierSiteCodeMap,
         };
-        this.dashboardService.getApprovalGroupGridData(params).then(data => {
+        this.dashboardService.getApprovalGroupGridData(params).then((data) => {
             this.approvalGroupAssginedGridData = [];
             if (data.message) {
                 this.warningMessage = this.getVariMessage(data.message);
-                angular.element('#warningMess').modal('show');
+                showModal(this.warningMess.nativeElement);
             } else {
-                this.approvalGroupAssginedGridData = data.dashboardApprGroupCountList;
-                this.workOrderCallBoardGridData = data.dashboardCallBoardCountList;
+                this.approvalGroupAssginedGridData =
+                    data.dashboardApprGroupCountList;
+                this.workOrderCallBoardGridData =
+                    data.dashboardCallBoardCountList;
             }
-            this.totalDashboardAssingedRecord = this.getAssingedRecordsCount(this.actionCountGridData, this.approvalGroupAssginedGridData);
+            this.totalDashboardAssingedRecord = this.getAssingedRecordsCount(
+                this.actionCountGridData,
+                this.approvalGroupAssginedGridData
+            );
         });
     }
 
     getAssingedRecordsCount(loginIdAssignedList, approvalGrpAssignedList) {
         let totalCountBasedOnColumns = [];
-        this.columnsForCountTotalAssigned.forEach(item => {
+        this.columnsForCountTotalAssigned.forEach((item) => {
             totalCountBasedOnColumns[item] = 0;
         });
 
         if (loginIdAssignedList && loginIdAssignedList.length > 0) {
-            loginIdAssignedList.forEach(item => {
-                Object.entries(item).map(([ key, value ]) => {
+            loginIdAssignedList.forEach((item) => {
+                Object.entries(item).map(([key, value]) => {
                     if (this.columnsForCountTotalAssigned.includes(key)) {
                         totalCountBasedOnColumns[key] += value;
                     }
@@ -1495,8 +1848,8 @@ class DashboardController extends ComponentController {
         }
 
         if (approvalGrpAssignedList && approvalGrpAssignedList.length > 0) {
-            approvalGrpAssignedList.forEach(item => {
-                Object.entries(item).map(([ key, value ]) => {
+            approvalGrpAssignedList.forEach((item) => {
+                Object.entries(item).map(([key, value]) => {
                     if (this.columnsForCountTotalAssigned.includes(key)) {
                         totalCountBasedOnColumns[key] += value;
                     }
@@ -1509,10 +1862,10 @@ class DashboardController extends ComponentController {
 
     loadTrendGrid(params) {
         let self = this;
-        this.dashboardService.getDashboardTrendData(params).then(data => {
+        this.dashboardService.getDashboardTrendData(params).then((data) => {
             if (data.message) {
                 this.warningMessage = data.message;
-                angular.element("#warningMess").modal("show");
+                showModal(this.warningMess.nativeElement);
             } else if (data.trendDataList) {
                 self.trendGridData = data.trendDataList;
             }
@@ -1521,48 +1874,56 @@ class DashboardController extends ComponentController {
 
     trendGetGridConfig() {
         var self = this;
-        let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
+        let gridConfig = GridComponent.getGridDefaultConfig(
+            this.trendGridContainter
+        ); //Load default config from Grid Component
         gridConfig.columns = this.dashboardService.getTrendGridColumns(self);
 
         gridConfig.rowDragging = {
-            "allowReordering": true,
-            "onReorder":       function(e) {
+            allowReordering: true,
+            onReorder: function (e) {
                 self.reorderTrendGrid(e.toIndex, e.fromIndex, self);
-            }
+            },
         };
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
-            $log.info('onContentReady', e);
+            $log.info("onContentReady", e);
             superOnContentReady(e);
         };
         gridConfig.height = 200;
-        gridConfig.stateStoring = initGridStateStoring(self, self.trendGridContainter, self.trendGridGenericName);
-        gridConfig.onToolbarPreparing = ( e ) => {
-            getToolBarConfig( e, self, self.trendGridContainter, self.trendGridGenericName, self.gridConfigList, self.vari[0] );
-        };
+
+        gridConfig.stateStoring = this.trendGridHelper.initGridStateStoring();
+        gridConfig.toolbar = this.trendGridHelper.getToolBarConfig(
+            gridConfig.columns
+        );
+
         return gridConfig;
     }
 
     trendDeleteDisabled() {
-        let dataGrid = getGridInstance(this.trendGridContainter);
-        return !dataGrid || !dataGrid.getSelectedRowsData() || dataGrid.getSelectedRowsData().length == 0;
+        let dataGrid = this.trendGrid?.getGridInstance();
+        return (
+            !dataGrid ||
+            !dataGrid.getSelectedRowsData() ||
+            dataGrid.getSelectedRowsData().length == 0
+        );
     }
 
     removeTrendRow() {
         let self = this;
-        let dataGrid = getGridInstance(this.trendGridContainter);
+        let dataGrid = this.trendGrid.getGridInstance();
         let selectedRow = dataGrid.getSelectedRowsData()[0];
         let params = {
-            "loginId":             selectedRow.loginid,
-            "gDashboardUserWebPk": selectedRow.gDashboardUserWebPk,
-            "length":              this.trendGridData.length,
-            "displayOrder":        selectedRow.displayOrder
+            loginId: selectedRow.loginid,
+            gDashboardUserWebPk: selectedRow.gDashboardUserWebPk,
+            length: this.trendGridData.length,
+            displayOrder: selectedRow.displayOrder,
         };
 
-        this.dashboardService.deleteDashboardTrendRow(params).then(data => {
+        this.dashboardService.deleteDashboardTrendRow(params).then((data) => {
             if (data.message) {
                 this.warningMessage = data.message;
-                angular.element("#warningMess").modal("show");
+                showModal(this.warningMess.nativeElement);
             } else if (data.trendDataList) {
                 self.trendGridData = data.trendDataList;
             }
@@ -1571,8 +1932,11 @@ class DashboardController extends ComponentController {
 
     selectConfigGetGridConfig() {
         var self = this;
-        let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
-        gridConfig.columns = this.dashboardService.getSelectConfigGridColumns(self);
+        let gridConfig = GridComponent.getGridDefaultConfig(
+            this.selectDashboardConfigGridContainer
+        ); //Load default config from Grid Component
+        gridConfig.columns =
+            this.dashboardService.getSelectConfigGridColumns(self);
         gridConfig.height = 300;
         return gridConfig;
     }
@@ -1580,67 +1944,85 @@ class DashboardController extends ComponentController {
     addTrendRow() {
         let self = this;
         self.selectDashboardConfigGridConfig = this.selectConfigGetGridConfig();
-        this.dashboardService.getDashboardConfigListForCreate().then(data => {
+        this.dashboardService.getDashboardConfigListForCreate().then((data) => {
             if (data.message) {
                 this.warningMessage = data.message;
-                angular.element("#warningMess").modal("show");
-            } else if (data.gDashboardConfigList && data.gDashboardConfigList.length > 0) {
+                showModal(this.warningMess.nativeElement);
+            } else if (
+                data.gDashboardConfigList &&
+                data.gDashboardConfigList.length > 0
+            ) {
                 self.selectDashboardConfigGridData = data.gDashboardConfigList;
-                this.noEmailCheckBoxValue = 'T';
-                this.emailOnAlertHighCheckBoxValue = 'F';
-                this.emailOnAlertLowCheckBoxValue = 'F';
-                angular.element('#selectDashboardConfigModal').modal('show');
+                this.noEmailCheckBoxValue = "T";
+                this.emailOnAlertHighCheckBoxValue = "F";
+                this.emailOnAlertLowCheckBoxValue = "F";
+                showModal(this.selectDashboardConfigModal.nativeElement);
             }
         });
     }
 
     selectDashboardConfigModalOkDisabled() {
-        let dataGrid = getGridInstance(this.selectDashboardConfigGridContainer);
-        return !dataGrid || !dataGrid.getSelectedRowsData() || dataGrid.getSelectedRowsData().length == 0;
+        let dataGrid = this.selectDashboardConfigGrid?.getGridInstance();
+        return (
+            !dataGrid ||
+            !dataGrid.getSelectedRowsData() ||
+            dataGrid.getSelectedRowsData().length == 0
+        );
     }
 
     selectDashboardConfigModalOkClicked() {
         let self = this;
-        let dataGrid = getGridInstance(this.selectDashboardConfigGridContainer);
+        let dataGrid = this.selectDashboardConfigGrid.getGridInstance();
         let selectedRow = dataGrid.getSelectedRowsData()[0];
-        let findRow = this.trendGridData ? this.trendGridData.find(row => row.itemId === selectedRow.itemId) : null;
+        let findRow = this.trendGridData
+            ? this.trendGridData.find(
+                (row) => row.itemId === selectedRow.itemId
+            )
+            : null;
         if (findRow) {
-            dataGrid = getGridInstance(this.trendGridContainter);
-            dataGrid.selectRows(findRow);
+            dataGrid = this.trendGrid.getGridInstance();
+            dataGrid.selectRows([findRow], false);
         } else {
             let params = {
-                "loginid":          this.userData.loginId,
-                "businessUnit":     this.userData.businessUnit,
-                "displayOrder":     this.trendGridData.length + 1,
-                "itemId":           selectedRow.itemId,
-                "emailOnAlertHigh": this.emailOnAlertHighCheckBoxValue,
-                "emailOnAlertLow":  this.emailOnAlertLowCheckBoxValue,
-                "emailSent":        this.noEmailCheckBoxValue == 'T' ? 'F' : 'T'
+                loginid: this.userData.loginId,
+                businessUnit: this.userData.businessUnit,
+                displayOrder: this.trendGridData.length + 1,
+                itemId: selectedRow.itemId,
+                emailOnAlertHigh: this.emailOnAlertHighCheckBoxValue,
+                emailOnAlertLow: this.emailOnAlertLowCheckBoxValue,
+                emailSent: this.noEmailCheckBoxValue == "T" ? "F" : "T",
             };
 
-            this.dashboardService.insertDashboardTrendRow(params).then(data => {
-                if (data.message) {
-                    this.warningMessage = data.message;
-                    angular.element("#warningMess").modal("show");
-                } else if (data.trendDataList && data.trendDataList.length > 0) {
-                    self.trendGridData = data.trendDataList;
-                    dataGrid = getGridInstance(self.trendGridContainter);
-                    dataGrid.selectRowsByIndexes(self.trendGridData.length - 1);
-                }
-            });
+            this.dashboardService
+                .insertDashboardTrendRow(params)
+                .then((data) => {
+                    if (data.message) {
+                        this.warningMessage = data.message;
+                        showModal(this.warningMess.nativeElement);
+                    } else if (
+                        data.trendDataList &&
+                        data.trendDataList.length > 0
+                    ) {
+                        self.trendGridData = data.trendDataList;
+                        dataGrid = self.trendGrid.getGridInstance();
+                        dataGrid.selectRowsByIndexes([
+                            self.trendGridData.length - 1,
+                        ]);
+                    }
+                });
         }
     }
 
     reorderTrendGrid(toIndex, fromIndex, self) {
         let params = {
-            "loginId":   self.userData.loginId,
-            "toIndex":   toIndex + 1,
-            "fromIndex": fromIndex + 1
+            loginId: self.userData.loginId,
+            toIndex: toIndex + 1,
+            fromIndex: fromIndex + 1,
         };
-        self.dashboardService.reorderDashboardTrendRows(params).then(data => {
+        self.dashboardService.reorderDashboardTrendRows(params).then((data) => {
             if (data.message) {
                 self.warningMessage = data.message;
-                angular.element("#warningMess").modal("show");
+                showModal(this.warningMess.nativeElement);
             } else if (data.trendDataList && data.trendDataList.length > 0) {
                 self.trendGridData = data.trendDataList;
             }
@@ -1648,53 +2030,66 @@ class DashboardController extends ComponentController {
     }
 
     trendDrillDownGetGridConfig(columns) {
-        let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
+        let gridConfig = GridComponent.getGridDefaultConfig(); //Load default config from Grid Component
         gridConfig.columns = columns;
         gridConfig.height = 400;
         gridConfig.onContentReady = (e) => {
-            $log.info('onContentReady', e);
+            $log.info("onContentReady", e);
         };
         return gridConfig;
     }
 
     drillDownClicked(gridKey) {
         let self = this;
-        this.trendDrillDownHeader = this.vari[0].DRILLDOWN + ": " + gridKey.description;
-        let uniqueColumnNavigateInfo = self.dashboardService.getUniqueColumnInfoToNavigate(gridKey.drillDownTable);
+        this.trendDrillDownHeader =
+            this.vari[0].DRILLDOWN + ": " + gridKey.description;
+        let uniqueColumnNavigateInfo =
+            self.dashboardService.getUniqueColumnInfoToNavigate(
+                gridKey.drillDownTable
+            );
         let params = {
-            "gDashboardConfigWebPk": gridKey.gDashboardValueWebPk
+            gDashboardConfigWebPk: gridKey.gDashboardValueWebPk,
         };
-        this.dashboardService.getDrillDownData(params).then(data => {
+        this.dashboardService.getDrillDownData(params).then((data) => {
             if (data.message) {
                 self.warningMessage = data.message;
-                angular.element("#warningMess").modal("show");
+                showModal(this.warningMess.nativeElement);
             } else {
                 if (data.headers && data.headers.length > 0) {
                     let columns = [];
-                    data.headers.forEach(header => {
-                        let column = {
-                            "alignment": 'center',
-                            "dataField": header,
-                            "caption":   self.vari[0][header]
+                    data.headers.forEach((header) => {
+                        let column: TipGridColumn = {
+                            alignment: "center",
+                            dataField: header,
+                            caption: self.vari[0][header],
                         };
-                        if (data.dataTypes && data.dataTypes[header] && data.dataTypes[header] == "date") {
+                        if (
+                            data.dataTypes &&
+                            data.dataTypes[header] &&
+                            data.dataTypes[header] == "date"
+                        ) {
                             column.dataType = "date";
                         }
                         if (header === uniqueColumnNavigateInfo.displayKey) {
-                            column.cellTemplate = self.getCellTemplateForDrillDownLinkedColumn(self, uniqueColumnNavigateInfo);
+                            column.cellTemplate =
+                                self.getCellTemplateForDrillDownLinkedColumn(
+                                    self,
+                                    uniqueColumnNavigateInfo
+                                );
                         }
                         columns.push(column);
                     });
 
-                    self.trendDrillDownGridConfig = self.trendDrillDownGetGridConfig(columns);
+                    self.trendDrillDownGridConfig =
+                        self.trendDrillDownGetGridConfig(columns);
                 }
                 if (data.data && data.data.length > 0) {
                     self.trendDrillDownGridData = data.data;
                 } else {
                     self.trendDrillDownGridData = [];
                 }
-                this.timeout(() => {
-                    angular.element("#trendDrillDownModal").modal("show");
+                setTimeout(() => {
+                    showModal(this.trendDrillDownModal.nativeElement);
                     self.showTrendDrillDownGrid = true;
                 }, 0);
             }
@@ -1703,113 +2098,144 @@ class DashboardController extends ComponentController {
 
     trendDrilldownModalOkClicked() {
         this.showTrendDrillDownGrid = false;
-        angular.element("#trendDrillDownModal").modal("hide");
+        hideModal(this.trendDrillDownModal.nativeElement);
     }
 
     refreshTrendData() {
-        let refreshedList = JSON.parse(localStorage.getItem('refreshData'));
+        let refreshedList = JSON.parse(localStorage.getItem("refreshData"));
         if (!refreshedList) {
             return;
         }
-        refreshedList.forEach(itemId => {
+        refreshedList.forEach((itemId) => {
             let params = {
-                "loginid": this.userData.loginId,
-                "itemId":  itemId
+                loginid: this.userData.loginId,
+                itemId: itemId,
             };
             let self = this;
-            this.dashboardService.refreshParticularTrendData(params).then(result => {
-                if (result.message) {
-                    let warningMessage = self.getVariMessage(result.message);
-                    this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
-                } else {
-                    let updatedTrendData = result.trendDataList[0];
-                    let updatedIdx = -1;
-                    for (let i = 0; i < self.trendGridData.length; i++) {
-                        if (self.trendGridData[i].itemId === updatedTrendData.itemId) {
-                            self.trendGridData[i] = updatedTrendData;
-                            updatedIdx = i;
+            this.dashboardService
+                .refreshParticularTrendData(params)
+                .then((result) => {
+                    if (result.message) {
+                        let warningMessage = self.getVariMessage(
+                            result.message
+                        );
+                        this.messageDialogBoxService.show(
+                            warningMessage,
+                            this.enums.MESSAGE_DIALOG_BOX.OK
+                        );
+                    } else {
+                        let updatedTrendData = result.trendDataList[0];
+                        let updatedIdx = -1;
+                        for (let i = 0; i < self.trendGridData.length; i++) {
+                            if (
+                                self.trendGridData[i].itemId ===
+                                updatedTrendData.itemId
+                            ) {
+                                self.trendGridData[i] = updatedTrendData;
+                                updatedIdx = i;
+                            }
+                        }
+                        if (updatedIdx === -1) {
+                            self.trendGridData.push(updatedTrendData);
                         }
                     }
-                    if (updatedIdx === -1) {
-                        self.trendGridData.push(updatedTrendData);
-                    }
-                }
-            });
+                });
         });
-        localStorage.removeItem('refreshData');
+        localStorage.removeItem("refreshData");
     }
 
     getCellTemplateForDrillDownLinkedColumn(self, uniqueColumnNavigateInfo) {
         return (container, options) => {
             container.append(options.data[uniqueColumnNavigateInfo.displayKey]);
-            $('<i/>')
-                .addClass('glyphicon glyphicon-info-sign pull-right')
-                .attr('style', 'cursor: pointer')
+            $("<i/>")
+                .addClass("glyphicon glyphicon-info-sign pull-right")
+                .attr("style", "cursor: pointer")
                 .click(function () {
                     //Do something with options.data;
                     let params = {
-                        "queryType": uniqueColumnNavigateInfo.queryType
+                        queryType: uniqueColumnNavigateInfo.queryType,
                     };
                     let cond = {
-                        "relation":   "AND",
-                        "conditions": [
+                        relation: "AND",
+                        conditions: [
                             {
-                                "columnValue":    uniqueColumnNavigateInfo.id,
-                                "operationValue": uniqueColumnNavigateInfo.operationValue,
-                                "criteriaValue":  [ options.data[uniqueColumnNavigateInfo.displayKey] ]
-                            }
-                        ]
+                                columnValue: uniqueColumnNavigateInfo.id,
+                                operationValue:
+                                    uniqueColumnNavigateInfo.operationValue,
+                                criteriaValue: [
+                                    options.data[
+                                    uniqueColumnNavigateInfo.displayKey
+                                    ],
+                                ],
+                            },
+                        ],
                     };
-                    params.conditions = JSON.stringify(cond);
-                    params.menuAccessMap = uniqueColumnNavigateInfo.menuAccessMap;
-                    angular.element('#trendDrillDownModal').modal('hide');
-                    self.dashboardService.navigateToScreen(self, self.userData.businessUnit, uniqueColumnNavigateInfo.stateToNavigate, params);
+                    params["conditions"] = JSON.stringify(cond);
+                    params["menuAccessMap"] =
+                        uniqueColumnNavigateInfo.menuAccessMap;
+                    hideModal(self.trendDrillDownModal.nativeElement);
+                    self.dashboardService.navigateToScreen(
+                        self,
+                        self.userData.businessUnit,
+                        uniqueColumnNavigateInfo.stateToNavigate,
+                        params
+                    );
                 })
                 .appendTo(container);
         };
     }
 
     emailCheckboxChanged() {
-        this.noEmailCheckBoxValue = (this.emailOnAlertHighCheckBoxValue == 'T' || this.emailOnAlertLowCheckBoxValue == 'T')
-            ? 'F' : this.noEmailCheckBoxValue;
+        this.noEmailCheckBoxValue =
+            this.emailOnAlertHighCheckBoxValue == "T" ||
+                this.emailOnAlertLowCheckBoxValue == "T"
+                ? "F"
+                : this.noEmailCheckBoxValue;
     }
 
     reRenderChart() {
         //this.dashboardLayout;
         for (var i = 0; i < this.dashboardLayout.length; i++) {
-            $("#dashboardChart-" + this.dashboardLayout[i].chartId + "").data("dxChart").refresh();
+            $("#dashboardChart-" + this.dashboardLayout[i].chartId + "")
+                .data("dxChart")
+                .refresh();
         }
     }
 
     initUiSortableOptions() {
         this.dashboardLayOutSortableOptions = {
-            'ui-floating': true,
-            "stop":        () => {
+            stop: () => {
                 let chartIdToChartOrderMap = {};
                 let currentOrder = 0;
-                this.dashboardLayout.forEach(chart => {
+                this.dashboardLayout.forEach((chart) => {
                     currentOrder++;
                     chart.chartOrder = currentOrder;
                     chartIdToChartOrderMap[chart.chartId] = chart.chartOrder;
                 });
 
                 let params = {
-                    "loginId":          this.userData.loginId,
-                    "businessUnit":     this.userData.businessUnit,
-                    "chartIdsToOrders": chartIdToChartOrderMap
+                    loginId: this.userData.loginId,
+                    businessUnit: this.userData.businessUnit,
+                    chartIdsToOrders: chartIdToChartOrderMap,
                 };
 
-                this.dashboardService.saveChartOrdersForDashboard(params).then(data => {
-                    if (data.message) {
-                        this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
-                    }
-                });
-            }
+                this.dashboardService
+                    .saveChartOrdersForDashboard(params)
+                    .then((data) => {
+                        if (data.message) {
+                            this.messageDialogBoxService.show(
+                                this.getVariMessage(data.message),
+                                this.enums.MESSAGE_DIALOG_BOX.OK
+                            );
+                        }
+                    });
+            },
         };
 
-        this.supplierChartSortableOptions = {
-            'ui-floating': true
-        };
+        // TODO
+        // this.supplierChartSortableOptions = {
+        //     'ui-floating': true
+        // };
     }
 
     sortChartsAccordingToChartOrder(layoutList) {
@@ -1828,18 +2254,33 @@ class DashboardController extends ComponentController {
     }
 
     async getSupervisedLoginIdList() {
-        if (lodash.size(this.domain.supervisedLoginIdList) == 0 && this.userData.moduleId == this.enums.MODULE_NAME.SFE) {
+        if (
+            lodash.size(this.domain.supervisedLoginIdList) == 0 &&
+            this.userData.moduleId == this.enums.MODULE_NAME.SFE
+        ) {
             let params = {
-                "loginId":      this.userData.loginId,
-                "businessUnit": this.userData.businessUnit
+                loginId: this.userData.loginId,
+                businessUnit: this.userData.businessUnit,
             };
-            let data = await this.dashboardService.getSupervisedLoginIdList(params);
+            let data = await this.dashboardService.getSupervisedLoginIdList(
+                params
+            );
             if (data.message) {
-                this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
+                this.messageDialogBoxService.show(
+                    this.getVariMessage(data.message),
+                    this.enums.MESSAGE_DIALOG_BOX.OK
+                );
             } else {
-                this.domain.supervisedLoginIdList = lodash.get(data, "supervisedLoginIdList", []);
+                this.domain.supervisedLoginIdList = lodash.get(
+                    data,
+                    "supervisedLoginIdList",
+                    []
+                );
             }
         }
     }
+
+    openTab(evt, idName) {
+        openTabFunction(evt, idName);
+    }
 }
-export default DashboardController;

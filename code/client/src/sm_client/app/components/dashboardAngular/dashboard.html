@@ -30,25 +30,16 @@
                 <button type="button" class="btn btn-primary ng-binding" (click)="refreshQueries();">{{vari[0].REFRESH_QUERIES}}</button>
             </div>
 
-            <!-- TODO: Remove Reference Code -->
-            <!-- <tip-grid-angular
-                [gridContainer]="gridContainer" 
-                [gridConfig]="ipInspectListGridConfig" 
-                [results]="domain.ipInspectListGridData" 
-                [stateGenericName]="ipListGenericName"
-                [lang]="vari[0]">
-            </tip-grid-angular> -->
             <div class="white-bk"
                 *ngIf="vari[0].DEMO_ENVIRONMENT == 'TRUE' && !userData.isSupplier && userData.moduleId == enums.MODULE_NAME.SFE">
                 <div class="row">
-                    </br>
+                    <br>
                     <div class="col-sm-12">
-                        <tip-grid-angular [gridCon tainer]="sfeDashboardGridContainer" [gridConfig]="sfeDashboardGridConfig"
+                        <tip-grid-angular #sfeDashboardGrid
+                            [gridContainer]="sfeDashboardGridContainer" [gridConfig]="sfeDashboardGridConfig"
                             [results]="sfeDashboardGridData" 
                             [stateGenericName]="domain.sfeDashboardGridGenericName"
-                            selectedgridlayoutconfig="selectedGridLayoutConfig[sfeDashboardGridContainer]"
-                            [lang]="vari[0]"
-                            >
+                            [lang]="vari[0]">
                         </tip-grid-angular>
                         <!-- gridcanedit="sfeDashboardGridCanDelete" -->
                     </div>
@@ -60,12 +51,11 @@
                         <label>{{vari[0].LOGIN_RECORDS}}</label>
                     </div>
                     <div class="col-sm-12">
-                        <tip-grid-angular [gridContainer]="actionCountGridContainter" [gridConfig]="actionCountGridConfig"
+                        <tip-grid-angular #actionCountGrid 
+                            [gridContainer]="actionCountGridContainter" [gridConfig]="actionCountGridConfig"
                             [results]="actionCountGridData" gridcanedit="actionCountGridCanEdit"
                             [stateGenericName]="actionCountGridGenericName"
-                            
-                            [lang]="vari[0]"
-                            >
+                            [lang]="vari[0]">
                         </tip-grid-angular>
                     </div>
                 </div>
@@ -77,15 +67,12 @@
                         <label>{{vari[0].WORK_ORDER_INSPECTION_CALLBOARD}}</label>
                     </div>
                     <div class="col-sm-12">
-                        <tip-grid-angular [gridContainer]="workOrderCallBoardGridContainer"
+                        <tip-grid-angular #workOrderCallBoardGrid
+                            [gridContainer]="workOrderCallBoardGridContainer"
                             [gridConfig]="workOrderCallBoardGridConfig"
                             [results]="workOrderCallBoardGridData"
                             [stateGenericName]="workOrderCallBoardGridGenericName"
-                            selectedgridlayoutconfig="selectedGridLayoutConfig[workOrderCallBoardGridContainer]"
-                            [lang]="vari[0]"
-                            securitygroups="securityGroups"
-                            savestate="saveGridConfigOkClick"
-                            >
+                            [lang]="vari[0]">
                         </tip-grid-angular>
                     </div>
                 </div>
@@ -97,15 +84,12 @@
                         <label>{{vari[0].APPROVAL_GROUP_RECORDS}}</label>
                     </div>
                     <div class="col-sm-12">
-                        <tip-grid-angular [gridContainer]="approvalGroupAssginedGridContainter"
+                        <tip-grid-angular #approvalGroupAssginedGrid
+                            [gridContainer]="approvalGroupAssginedGridContainter"
                             [gridConfig]="approvalGroupAssginedGridConfig"
                             [results]="approvalGroupAssginedGridData"
                             [stateGenericName]="approvalGroupAssginedGridGenericName"
-                            selectedgridlayoutconfig="selectedGridLayoutConfig[approvalGroupAssginedGridContainter]"
-                            [lang]="vari[0]"
-                            securitygroups="securityGroups"
-                            savestate="saveGridConfigOkClick"
-                            >
+                            [lang]="vari[0]">
                         </tip-grid-angular>
                     </div>
                 </div>
@@ -126,19 +110,19 @@
                     </div>
                 </div>
                 <div class="row">
-                    </br>
+                    <br>
                     <div class="col-sm-12">
-                        <tip-grid-angular [gridContainer]="trendGridContainter" [gridConfig]="trendGridConfig"
+                        <tip-grid-angular #trendGrid
+                            [gridContainer]="trendGridContainter" 
+                            [gridConfig]="trendGridConfig"
                             [results]="trendGridData"
                             [stateGenericName]="trendGridGenericName"
-                            selectedgridlayoutconfig="selectedGridLayoutConfig[trendGridContainter]"
-                            [lang]="vari[0]"
-                            >
+                            [lang]="vari[0]">
                         </tip-grid-angular>
                     </div>
                 </div>
             </div>
-            </br>
+            <br>
 
             <div class="white-bk">
                 <div class="row margin-btn-rows">
@@ -205,14 +189,59 @@
                     </div>
                 </div>
             </div>
-            <div ui-sortable="dashboardLayOutSortableOptions" [(ngModel)]="dashboardLayout" *ngIf="!userData.isSupplier && userData.moduleId != enums.MODULE_NAME.SFE"
-            *ngIf="vari && vari.length">
+            <div>
+                <tip-ui-sortable
+                    [options]="dashboardLayOutSortableOptions"
+                    [(ngModel)]="dashboardLayout"
+                    *ngIf="!userData.isSupplier && userData.moduleId != enums.MODULE_NAME.SFE && vari && vari.length">
+                    <div class="col-md-6 dashboard-chart-{{$index+1}}" style="margin-top:20px;">
+                        <ng-container *ngFor="let item of dashboardLayout">
+                            <a (click)="getDataForDashboardChart(item);" class="refresh-chart-control">
+                                <icon class="fa fa-refresh"></icon>
+                            </a>
+                            <a (click)="openRemoveChartModal($index);" class="remove-chart-control"
+                                *ngIf="domain.allowDashboardConfig || !userData.isSupplier">
+                                <icon class="fa fa-times"></icon>
+                            </a>
+                            <div class="widget widget-chart white-bg padding-0 red-border-top" *ngIf="item.chartType != 'circleGauge'">
+                                <!-- TODO -->
+                                <!-- <div id="chart" attr.id="{{ 'dashboardChart-' + item.chartId }}" class="pointer-on-bars"
+                                    dx-chart="getBarChartOptions(item);"></div> -->
+                                <!-- <dx-chart attr.id="{{ 'dashboardChart-' + item.chartId }}"
+                                    class="pointer-on-bars"
+                                    id="{{ 'dashboardChart-' + item.chartId }}"
+                                    [dataSource]="xbarData" 
+                                    [commonSeriesSettings]="commonSeriesSettingsXbarData" 
+                                    [legend]="legendXbarData" 
+                                    [series]="seriesXbarData"
+                                    [argumentAxis]="argumentAxisXbarData"
+                                    [valueAxis]="valueAxisXbarData"
+                                    (onPointClick)="onPointClickXbarData($event)"
+                                    [customizePoint]="customizePointXbarData"
+                                    [adaptiveLayout]="adaptiveLayoutXbarData"
+                                    [zoomAndPan]="zoomAndPanXbar">
+                                    <dxo-title
+                                        text="{{vari[0].XBAR_CHART}}">
+                                    </dxo-title>
+                                </dx-chart> -->
+                            </div>
+                            <div class="widget widget-chart white-bg padding-0 red-border-top" *ngIf="item.chartType == 'circleGauge'">
+                                <!-- TODO -->
+                                <!-- <div attr.id="{{ 'dashboardChart-' + item.chartId }}"
+                                    dx-circular-gauge="getGaugeOptions(item)">
+                                </div> -->
+                            </div>
+                        </ng-container>
+                    </div>
+                </tip-ui-sortable>
+            </div>
+            <!-- TODO -->
+            <!-- <div ui-sortable="dashboardLayOutSortableOptions" [(ngModel)]="dashboardLayout" *ngIf="!userData.isSupplier && userData.moduleId != enums.MODULE_NAME.SFE && vari && vari.length">
                 <div class="col-md-6 dashboard-chart-{{$index+1}}" style="margin-top:20px;">
                     <ng-container *ngFor="let item of dashboardLayout">
                         <a (click)="getDataForDashboardChart(item);" class="refresh-chart-control">
                             <icon class="fa fa-refresh"></icon>
                         </a>
-                        <!-- <a (click)="openRemoveChartModal($index);" class="remove-chart-control" *ngIf="userData.isWebAdmin || (this.userData.restrictSupplier == null && !item.isCreatedByAdmin)"> -->
                         <a (click)="openRemoveChartModal($index);" class="remove-chart-control"
                             *ngIf="domain.allowDashboardConfig || !userData.isSupplier">
                             <icon class="fa fa-times"></icon>
@@ -228,24 +257,51 @@
                         </div>
                     </ng-container>
                 </div>
-            </div>
+            </div> -->
 
-            <div ui-sortable="supplierChartSortableOptions" [(ngModel)]="allSupplierCharts" *ngIf="userData.isSupplier && userData.moduleId != enums.MODULE_NAME.SFE">
-                <div class="col-md-12" ng-repeat="item in allSupplierCharts">
-                    <div class="col-md-6" *ngIf="vari && vari.length && showQualityChart">
-                        <div class="widget widget-chart white-bg padding-0 red-border-top">
-                            <div id="bar" dx-chart="getSupplierPerformanceChartOptions(item.chartId, 'quality', item);">
+            <div>
+                <tip-ui-sortable
+                    [options]="supplierChartSortableOptions"
+                    *ngIf="userData.isSupplier && userData.moduleId != enums.MODULE_NAME.SFE">
+                    <div class="col-md-12">
+                        <ng-container *ngFor=" let item of allSupplierCharts">
+                            <div class="col-md-6" *ngIf="vari && vari.length && showQualityChart">
+                                <div class="widget widget-chart white-bg padding-0 red-border-top">
+                                    <!-- TODO -->
+                                    <!-- <div id="bar" dx-chart="getSupplierPerformanceChartOptions(item.chartId, 'quality', item);">
+                                    </div> -->
+                                </div>
                             </div>
-                        </div>
-                    </div>
-                    <div class="col-md-6" *ngIf="vari && vari.length && showDeliveryChart">
-                        <div class="widget widget-chart white-bg padding-0 red-border-top">
-                            <div id="bar" dx-chart="getSupplierPerformanceChartOptions(item.chartId, 'delivery', item);">
+                            <div class="col-md-6" *ngIf="vari && vari.length && showDeliveryChart">
+                                <div class="widget widget-chart white-bg padding-0 red-border-top">
+                                    <!-- TODO -->
+                                    <!-- <div id="bar" dx-chart="getSupplierPerformanceChartOptions(item.chartId, 'delivery', item);">
+                                    </div> -->
+                                </div>
                             </div>
-                        </div>
+                        </ng-container>
                     </div>
-                </div>
+                </tip-ui-sortable>
             </div>
+            <!-- TODO -->
+            <!-- <div ui-sortable="supplierChartSortableOptions" [(ngModel)]="allSupplierCharts" *ngIf="userData.isSupplier && userData.moduleId != enums.MODULE_NAME.SFE">
+                <div class="col-md-12">
+                    <ng-container *ngFor=" let item of allSupplierCharts">
+                        <div class="col-md-6" *ngIf="vari && vari.length && showQualityChart">
+                            <div class="widget widget-chart white-bg padding-0 red-border-top">
+                                <div id="bar" dx-chart="getSupplierPerformanceChartOptions(item.chartId, 'quality', item);">
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6" *ngIf="vari && vari.length && showDeliveryChart">
+                            <div class="widget widget-chart white-bg padding-0 red-border-top">
+                                <div id="bar" dx-chart="getSupplierPerformanceChartOptions(item.chartId, 'delivery', item);">
+                                </div>
+                            </div>
+                        </div>
+                    </ng-container>
+                </div>
+            </div> -->
         </div>
     </div>
 </div>
@@ -268,26 +324,30 @@
                 <div class="wrap">
                     <table class="head">
                         <tr>
-                            <th ng-repeat="header in drilldownTable.headerFieldNames"
-                                (click)="sortDrillDownTable($index);">
-                                {{ vari[0][header] || header }}&nbsp;&nbsp;
-                                <i class="make-invisible"
-                                    [ngClass]="{
-                                'fa fa-sort-asc': drilldownTable.currentSortOrder === 'asc',
-                                'fa fa-sort-desc': drilldownTable.currentSortOrder === 'desc',
-                                'make-visible': drilldownTable.currentSortColumn === drilldownTable.headerFieldNames[$index] }">
-                                </i>
-                            </th>
+                            <ng-container *ngFor="let header of drilldownTable.headerFieldNames; index as i">
+                                <th (click)="sortDrillDownTable(i);">
+                                    {{ vari[0][header] || header }}&nbsp;&nbsp;
+                                    <i class="make-invisible"
+                                        [ngClass]="{
+                                    'fa fa-sort-asc': drilldownTable.currentSortOrder === 'asc',
+                                    'fa fa-sort-desc': drilldownTable.currentSortOrder === 'desc',
+                                    'make-visible': drilldownTable.currentSortColumn === drilldownTable.headerFieldNames[i] }">
+                                    </i>
+                                </th>
+                            </ng-container>
                         </tr>
                     </table>
                     <div class="inner_table">
                         <table>
-                            <tr ng-repeat="record in drilldownTable.tableRecords"
-                                (click)="drilldownToModule(record, drilldownTable)">
-                                <td ng-repeat="(key, value) in record">
-                                    {{ value }}
-                                </td>
-                            </tr>
+                            <ng-container *ngFor="let record or drilldownTable.tableRecords">
+                                <tr (click)="drilldownToModule(record, drilldownTable)">
+                                    <ng-container *ngFor="let value of record.values()">
+                                        <td>
+                                            {{ value }}
+                                        </td>
+                                    </ng-container>
+                                </tr>
+                            </ng-container>
                         </table>
                     </div>
 
@@ -301,7 +361,7 @@
 </div>
 
 <!-- Documents warning model -->
-<div class="modal" id="warningMess" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+<div class="modal" #warningMess id="warningMess" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
     <div class="modal-dialog" role="document" style="margin-top: 160px;">
         <div class="modal-content">
             <div class="modal-body" style="white-space:pre-line;">
@@ -316,7 +376,7 @@
     </div>
 </div>
 
-<div class="modal" id="DeleteChartFromDashboardModal" tabindex="-1" role="dialog" data-backdrop="static">
+<div class="modal" #deleteChartFromDashboardModal id="deleteChartFromDashboardModal" tabindex="-1" role="dialog" data-backdrop="static">
     <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">
         <div class="modal-content">
             <div class="modal-header">
@@ -336,7 +396,7 @@
     </div>
 </div>
 
-<div class="modal" id="DuplicateChartModal" tabindex="-1" role="dialog" data-backdrop="static">
+<div class="modal" #duplicateChartModal id="DuplicateChartModal" tabindex="-1" role="dialog" data-backdrop="static">
     <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">
         <div class="modal-content">
             <div class="modal-header">
@@ -354,7 +414,7 @@
     </div>
 </div>
 
-<div class="modal" id="AddChartToDashboardModal" tabindex="-1" role="dialog" data-backdrop="static">
+<div class="modal" #addChartToDashboardModal id="AddChartToDashboardModal" tabindex="-1" role="dialog" data-backdrop="static">
     <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">
         <div class="modal-content">
             <div class="modal-header">
@@ -385,14 +445,14 @@
                 <button type="button" class="btn-sm btn-primary" data-dismiss="modal"
                     (click)="addNewChartToDashboard();"
                     [ngClass]="{ 'disable-cursor': isAddChartToDashboardModalSubmitBtnDisabled() }"
-                    [disabled]="isAddChartToDashboardModalSubmitBtnDisabled();">{{ vari[0].SAVE }}</button>
+                    [disabled]="isAddChartToDashboardModalSubmitBtnDisabled()">{{ vari[0].SAVE }}</button>
 
             </div>
         </div>
     </div>
 </div>
 
-<div class="modal" id="DrillDownModal" tabindex="-1" role="dialog" data-backdrop="static">
+<div class="modal" #drillDownModal id="drillDownModal" tabindex="-1" role="dialog" data-backdrop="static">
     <div class="modal-dialog" role="document" style="margin-top: 50px !important; margin-bottom: 5px">
         <div class="modal-content">
             <!-- <div class="modal-header">
@@ -460,7 +520,7 @@
 </div>
 
 <!-- SELECT CONFIG TO ADD TO TREND ROW MODAL -->
-<div class="modal" id="selectDashboardConfigModal" tabindex="-1" role="dialog" data-backdrop="static">
+<div class="modal" #selectDashboardConfigModal id="selectDashboardConfigModal" tabindex="-1" role="dialog" data-backdrop="static">
     <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">
         <div class="modal-content">
             <div class="modal-header">
@@ -469,7 +529,8 @@
             <div class="modal-body">
                 <div class="row">
                     <div class="col-sm-12">
-                        <tip-grid-angular [gridContainer]="selectDashboardConfigGridContainer"
+                        <tip-grid-angular #selectDashboardConfigGrid
+                            [gridContainer]="selectDashboardConfigGridContainer"
                             [gridConfig]="selectDashboardConfigGridConfig"
                             [results]="selectDashboardConfigGridData">
                         </tip-grid-angular>
@@ -493,7 +554,7 @@
                     </div>
                     <div class="col-sm-12 col-md-4 col-lg-4">
                         <input type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F" [(ngModel)]="noEmailCheckBoxValue"
-                                [disabled] = "emailOnAlertHighCheckBoxValue == 'T' || emailOnAlertLowCheckBoxValue == 'T'"/>
+                                [disabled]="emailOnAlertHighCheckBoxValue == 'T' || emailOnAlertLowCheckBoxValue == 'T'"/>
                         <label style="margin-left:5px;">{{vari[0].NO_EMAIL}}</label>
                     </div>
                 </div>
@@ -508,7 +569,7 @@
 </div>
 
 <!-- TREND ROW DRILL DOWN MODAL -->
-<div class="modal" id="trendDrillDownModal" tabindex="-1" role="dialog">
+<div class="modal" #trendDrillDownModal id="trendDrillDownModal" tabindex="-1" role="dialog">
     <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">
         <div class="modal-content">
             <div class="modal-header">
@@ -517,10 +578,10 @@
             <div class="modal-body">
                 <div class="row">
                     <div class="col-sm-12" *ngIf="showTrendDrillDownGrid">
-                        <tip-grid-angular [gridContainer]="trendDrillDownGridContainer"
+                        <tip-grid-angular #trendDrillDownGrid
+                            [gridContainer]="trendDrillDownGridContainer"
                             [gridConfig]="trendDrillDownGridConfig"
-                            [results]="trendDrillDownGridData"
-                            pagescope="vm">
+                            [results]="trendDrillDownGridData">
                         </tip-grid-angular>
                     </div>
                 </div>
@@ -532,4 +593,4 @@
     </div>
 </div>
 
-<tiploginidfindform [lang]="vari[0]" pagescope="vm"></tiploginidfindform>
+<tip-login-id-find-form *ngIf="loginIdFindForm.componentLoaded" [lang]="vari[0]" (onOkClicked)="loginIdFindFormGridClickOK($event)"></tip-login-id-find-form>

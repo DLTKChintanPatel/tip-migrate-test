@@ -174,7 +174,7 @@ export default angular.module('app.components', [
     // 'app.auditprocess',
     // 'app.auditscheduling',
     //'app.operationcode',
-    'dashboard',
+    // 'dashboard',
     'transfer',
     "app.suppliercategory",
     'app.codemaintenance',

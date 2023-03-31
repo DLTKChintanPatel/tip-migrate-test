@@ -6,14 +6,18 @@ import { NgModule } from "@angular/core";
 import { GridModule } from '../tipBasicComponents/grid/grid.module';
 import { TipAttributeDirectivesModule } from '../../common/tipAttributeDirectives/tipAttributeDirectives.module';
 import { DxChartModule, DxCircularGaugeModule } from 'devextreme-angular';
+import { FormsModule } from '@angular/forms';
+import { LoginIdFindFormModule } from '../common/findFormAngular/loginIdFindForm/loginIdFindForm.module';
 
 @NgModule({
     imports: [ 
         CommonModule,
+        FormsModule,
         GridModule,
         TipAttributeDirectivesModule,
         DxChartModule,
         DxCircularGaugeModule,
+        LoginIdFindFormModule,
         UIRouterModule.forChild({
             states: [
                 dashboardState

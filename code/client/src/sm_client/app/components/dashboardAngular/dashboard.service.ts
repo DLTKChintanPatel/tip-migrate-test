@@ -3,12 +3,13 @@ import { AngularDataService } from "src/sm_client/app/common/dataservice/angular
 import DataService from '../../common/dataservice/dataService';
 import lodash from 'lodash';
 import { showModal } from '../../utils/htmlComponentUtils';
+import { TipGridColumn } from '../tipBasicComponents/grid/grid.types';
 
 @Injectable({
     providedIn: 'root'
 })
 
-export class DataSegmentExportService {
+export class DashboardService {
     dashboardGridData: any[];
     constructor(private angularDataService: AngularDataService, private dataservice: DataService) {}
 
@@ -2444,7 +2445,7 @@ export class DataSegmentExportService {
     }
     //
     getOpListGridColumns(lang) {
-        let columns = [
+        let columns: TipGridColumn[] = [
             {
                 "alignment": 'center',
                 "dataField": 'workOrder',
@@ -2478,7 +2479,7 @@ export class DataSegmentExportService {
             {
                 "alignment": 'center',
                 "dataField": 'startTime',
-                "dataType":  'text',
+                "dataType":  'string',
                 "caption":   lang.START_TIME
             },
             {
@@ -3287,7 +3288,7 @@ export class DataSegmentExportService {
 
     getTrendGridColumns(self) {
         var lang = self.vari[0];
-        let columns = [
+        let columns: TipGridColumn[] = [
             {
                 "alignment": 'center',
                 "dataField": 'displayOrder',
@@ -3427,7 +3428,7 @@ export class DataSegmentExportService {
 
     getSelectConfigGridColumns(self) {
         var lang = self.vari[0];
-        let columns = [
+        let columns: TipGridColumn[] = [
             {
                 "alignment": 'center',
                 "dataField": 'description',
@@ -3440,7 +3441,7 @@ export class DataSegmentExportService {
     getWorkOrderCallBoard(self) {
         let lang = self.vari[0];
         let thisSvc = this;
-        let columns = [
+        let columns: TipGridColumn[] = [
             {
                 "alignment": 'center',
                 "dataField": 'approvalGroup',
