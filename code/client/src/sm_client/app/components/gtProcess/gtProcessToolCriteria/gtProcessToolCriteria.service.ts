@@ -395,6 +395,7 @@ export class GtProcessToolCriteriaService {
                 "dataField":    'gdtPrimary',
                 "caption":      lang["GDT"],
                 "cellTemplate": function (cellElement, cellInfo) {
+                    cellElement = $(cellElement);
                     cellElement.append("<div>" + cellInfo.text + "</div>")
                         .css("font-family", "verisurfgdt");
                 },
