@@ -8,7 +8,7 @@
                         <label>{{vari[0].PART_NUMBER_FILTER}}</label>
                     </div>
                     <div class="col-md-6">
-                        <input type="text" class="form-control" [(ngModel)]="domain.partNumberFilter" (ngModelChange)="onFilterChange()" name="none" autocomplete="off"
+                        <input type="text" class="form-control" [(ngModel)]="domain.partNumberFilter" (change)="onFilterChange()" name="none" autocomplete="off"
                         (focus)="helpModalListener(vari[0].PART_NUMBER_FILTER, 'Filter', 'ea35310928044d054457b7c59f711afee3ab96d67c681a5009a32173cbea1241:0')" />
                     </div>
                 </div>
@@ -24,17 +24,17 @@
                     <div class="row equal-margin">
                         <div class="col-sm-4">
                             <label>
-                                <input type="radio" (ngModelChange)="onFilterChange()" [(ngModel)]="domain.defaultItemType" value="E" [disabled]="isReadOnly()"
+                                <input type="radio" (change)="onFilterChange()" [(ngModel)]="domain.defaultItemType" value="E" [disabled]="isReadOnly()"
                                 (focus)="helpModalListener(vari[0].ENGINEERING, 'Item_Type_GB', 'ea35310928044d054457b7c59f711afee3ab96d67c681a5009a32173cbea1241:1')" /> {{vari[0].ENGINEERING }}</label>
                         </div>
                         <div class="col-sm-4">
                             <label>
-                                <input type="radio" (ngModelChange)="onFilterChange()" [(ngModel)]="domain.defaultItemType" value="M" [disabled]="isReadOnly()"
+                                <input type="radio" (change)="onFilterChange()" [(ngModel)]="domain.defaultItemType" value="M" [disabled]="isReadOnly()"
                                 (focus)="helpModalListener(vari[0].MANUFACTURING, 'Item_Type_GB', 'ea35310928044d054457b7c59f711afee3ab96d67c681a5009a32173cbea1241:2')" /> {{vari[0].MANUFACTURING }}</label>
                         </div>
                         <div class="col-sm-4">
                             <label>
-                                <input type="radio" (ngModelChange)="onFilterChange()" [(ngModel)]="domain.defaultItemType" value="R" [disabled]="isReadOnly()"
+                                <input type="radio" (change)="onFilterChange()" [(ngModel)]="domain.defaultItemType" value="R" [disabled]="isReadOnly()"
                                 (focus)="helpModalListener(vari[0].REPAIR, 'Item_Type_GB', 'ea35310928044d054457b7c59f711afee3ab96d67c681a5009a32173cbea1241:3')" /> {{vari[0].REPAIR }}</label>
                         </div>
                     </div>

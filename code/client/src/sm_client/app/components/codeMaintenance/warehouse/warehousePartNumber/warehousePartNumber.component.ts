@@ -1,14 +1,14 @@
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
 import { UIRouter } from "@uirouter/core";
+import $log from 'hlog';
+import lodash from "lodash";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import DataService from "src/sm_client/app/common/dataservice/dataService";
-import $log from 'hlog';
 import { WarehouseCommonController } from "../warehouseCommon.controller";
 import { WarehouseDomain } from "../warehouse.domain";
 import { WarehousePartNumberService } from "./warehousePartNumber.service";
 import { MessageDialogBoxAngularService } from "../../../messageDialogBoxAngular/messageDialogBoxAngular.service";
 import { MESSAGE_DIALOG_BOX } from "../../../common/enums-angular";
-import lodash from "lodash";
 import DataSource from "devextreme/data/data_source";
 import { map } from "rxjs/operators";
 import { WarehouseMassUpdateRequestDTO } from "src/sm_client/app/common/dataservice/dto/warehouseMassUpdateRequestDTO.model";
@@ -251,7 +251,7 @@ export class WarehousePartNumber extends WarehouseCommonController implements On
     }
 
     savePartChanges() {
-        let dataToSave = this.domain.warehousePartNumberData.filter(data => data.changed); //TODO
+        let dataToSave = this.domain.warehousePartNumberData.filter(data => data.changed);
         dataToSave.forEach(data => {
             if (typeof (data.traceByHeatCode) === 'boolean') {
                 data.traceByHeatCode = data.traceByHeatCode ? 'T' : 'F';
@@ -266,7 +266,7 @@ export class WarehousePartNumber extends WarehouseCommonController implements On
             }
             delete data.changed;
         });
-        let params: WarehouseMassUpdateRequestDTO = {//TODO
+        let params: WarehouseMassUpdateRequestDTO = {
             "warehouseItemRelationList": dataToSave
         };
 

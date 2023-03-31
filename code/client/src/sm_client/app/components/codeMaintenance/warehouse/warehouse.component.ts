@@ -38,7 +38,7 @@ export class Warehouse extends WarehouseCommonController implements OnInit, OnDe
 
         this.validateUnAuthorizedAccess("MDfrmWarehouse953", "NOT_AUTHORIZED");
         this.domain.readOnly = this.userData.menuAccessMap.MDfrmWarehouse953.accessType == 'E' ? false : true;
-        this.showPartNumberRelation = true; /*(this.userData.businessUnitObj.enableWarehouseItemRel == 'T');*/ //TODO
+        this.showPartNumberRelation = (this.userData.businessUnitObj.enableWarehouseItemRel == 'T');
     }
 
     ngOnInit(): void {
