@@ -2551,7 +2551,7 @@ class tcDetailService {
     }
 
     validateChanges ( validateAll, thisScope ) {
-        let deferred = ($).deferred(); //mob 7/15/16 #32909
+        var deferred = thisScope.$q.defer(); //mob 7/15/16 #32909
 
         this.waitForAutoPopulatedData = () =>{
             if ( this.isPopulating ) {

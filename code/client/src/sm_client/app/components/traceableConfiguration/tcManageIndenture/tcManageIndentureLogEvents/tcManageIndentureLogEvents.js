@@ -8,7 +8,7 @@ import logEventsLogEventService from '../../../logEvents/logEventsLogEvent/logEv
 import controller from '../../../logEvents/logEventsLogEvent/logEventsLogEvent.controller';
 import template from '../../../logEvents/logEventsLogEvent/logEventsLogEvent.html-modified.js';
 import logEventsDomain from '../../../logEvents/logEvents.domain';
-//import eventsDomain from './../../../codeMaintenance/events/events.domain';
+import eventsDomain from './../../../codeMaintenance/events/events.domain';
 
 let logEventsLogEventComponent = function() {
     return {
@@ -37,6 +37,6 @@ let tcmanageindenturelogevents = angular.module( 'tcmanageindenturelogevents', [
     } )
     .directive( 'tcmanageindenturelogevents', logEventsLogEventComponent )
     .factory( 'logeventsdomain', logEventsDomain.factory )
-    //.factory( 'eventsdomain', eventsDomain.factory )
+    .factory( 'eventsdomain', eventsDomain.factory )
     .factory( 'logEventsLogEventService', logEventsLogEventService.factory );
 export default tcmanageindenturelogevents;
