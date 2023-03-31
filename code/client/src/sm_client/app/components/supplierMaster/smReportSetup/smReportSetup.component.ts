@@ -781,7 +781,7 @@ export class SmReportSetupComponent extends SupplierMasterCommonController imple
                 "typeRev":      typeRev,
                 "businessUnit": this.userData.businessUnit
             };
-            super.loadUILayout(params).then(result =>{
+            super.loadUILayout(params).then(result => {
                 $log.info("loadUILayout received: ", result);
                 if (result && lodash.isString(result.layoutObject)) {
                     let uiLayoutObj = JSON.parse(result.layoutObject);
@@ -889,7 +889,7 @@ export class SmReportSetupComponent extends SupplierMasterCommonController imple
             "layoutObject": uiLayoutString
         };
         $log.info("UI Layout save obj:", params);
-        super.saveUILayout(params).then(result =>{
+        super.saveUILayout(params).then(result => {
             if (result.message) {
                 this.warningMessage = "Error saving UI Layout. The layout was not saved. Error is: " + result.message;
                 this.showWarningMessage(this.warningMessage);

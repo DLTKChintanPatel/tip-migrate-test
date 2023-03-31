@@ -945,7 +945,7 @@ export class SmGeneralComponent extends SupplierMasterCommonController implement
                 "typeRev":      typeRev,
                 "businessUnit": this.userData.businessUnit
             };
-            return super.loadUILayout(params).then(result =>{
+            return super.loadUILayout(params).then(result => {
                 $log.info("loadUILayout received: ", result);
                 if (result && lodash.isString(result.layoutObject)) {
                     let uiLayoutObj: Record<string, TipQaUiElement[]> = JSON.parse(result.layoutObject);
@@ -1046,7 +1046,7 @@ export class SmGeneralComponent extends SupplierMasterCommonController implement
             "layoutObject": uiLayoutString
         };
         $log.info("UI Layout save obj:", params);
-        super.saveUILayout(params).then(result =>{
+        super.saveUILayout(params).then(result => {
             if (result.message) {
                 let warningMessage: string = "Error saving UI Layout. The layout was not saved. Error is: " + result.message;
                 this.showMessageBox(warningMessage, MESSAGE_DIALOG_BOX.OK);
@@ -1150,13 +1150,13 @@ export class SmGeneralComponent extends SupplierMasterCommonController implement
             $log.info('onContentReady', e);
             superOnContentReady(e);
         };
-        gridConfig['onCellClick'] = (e) =>{
+        gridConfig['onCellClick'] = (e) => {
             $log.info('onCellClick ', e);
         };
         gridConfig['onRowClick'] = (e) => {
             $log.info('onRowClick', e);
         };
-        gridConfig['onRowUpdated'] = (e) =>{
+        gridConfig['onRowUpdated'] = (e) => {
             $log.info('onRowUpdated', e);
         };
         return gridConfig;

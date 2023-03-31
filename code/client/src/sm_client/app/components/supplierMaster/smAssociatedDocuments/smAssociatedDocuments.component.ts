@@ -27,6 +27,7 @@ import { DmDocumentSaveRequestDTO } from 'src/sm_client/app/common/dataservice/d
 import { DmTypeRequestDTO } from 'src/sm_client/app/common/dataservice/dto/dmTypeRequestDTO.model';
 import dxDataGrid, { ContentReadyEvent, InitNewRowEvent, Row, RowClickEvent, RowInsertedEvent, RowInsertingEvent, RowPreparedEvent, RowRemovingEvent, SelectionChangedEvent } from 'devextreme/ui/data_grid';
 import { DmTypeListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/dmTypeListRequestDTO.model';
+import moment from 'moment';
 
 export interface smDocumentDTO extends DmDocumentSaveRequestDTO {
     file?: File;
@@ -348,6 +349,7 @@ export class SmAssociatedDocumentsComponent extends SupplierMasterCommonControll
             "dmsn":         dmsn,
             "siteCode":     this.domain.currentSiteCode,
             "supplier":     this.domain.currentSupplierNumber,
+            "dateModified": moment(new Date()).format("MM/DD/YYYY HH:mm:ss")
         };
         this.smAssociatedDocumentsService.addGDmVendorRel(associatedDocumentsRequestDTO).subscribe(data => {
             $log.info('Received: ', data);

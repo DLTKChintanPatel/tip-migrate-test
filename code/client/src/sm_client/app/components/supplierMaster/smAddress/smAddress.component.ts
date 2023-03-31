@@ -1001,7 +1001,7 @@ export class SmAddressComponent extends SupplierMasterCommonController implement
                 "typeRev":      typeRev,
                 "businessUnit": this.userData.businessUnit
             };
-            super.loadUILayout(params).then(result =>{
+            super.loadUILayout(params).then(result => {
                 if (result && lodash.isString(result.layoutObject)) {
                     let uiLayoutObj: Record<string, TipQaUiElement[]> = JSON.parse(result.layoutObject);
                     if (uiLayoutObj) {
@@ -1076,7 +1076,7 @@ export class SmAddressComponent extends SupplierMasterCommonController implement
             "layoutObject": uiLayoutString
         };
         $log.info("UI Layout save obj:", params);
-        super.saveUILayout(params).then(result =>{
+        super.saveUILayout(params).then(result => {
             if (result.message) {
                 let warningMessage: string = "Error saving UI Layout. The layout was not saved. Error is: " + result.message;
                 this.showMessageBox(warningMessage, MESSAGE_DIALOG_BOX.OK);
@@ -1247,11 +1247,12 @@ export class SmAddressComponent extends SupplierMasterCommonController implement
     createAddress(): void {
         this.emptySiteInfo();
         this.setDefaultValues();
-        this.smRecord.isSmUpdating = "F";
-        this.smRecord.isSmCreating = "T";
-        this.enableFields();
         this.dataModified();
-        this.loadUILayout();
+        this.loadUILayout().then(() => {
+            this.smRecord.isSmUpdating = "F";
+            this.smRecord.isSmCreating = "T";
+            this.enableFields();
+        });
     }
 
     getSiteDetails(): void {
@@ -1324,7 +1325,7 @@ export class SmAddressComponent extends SupplierMasterCommonController implement
                 let params: NcBaseDTO = {
                     "loginId": this.smRecord[id]
                 };
-                this.smAddressService.validateInternalContact(params).subscribe(data =>{
+                this.smAddressService.validateInternalContact(params).subscribe(data => {
                     $log.info('validateInternalContact', data);
                     if (data.message) {
                         this.showMessageBox(data.message, MESSAGE_DIALOG_BOX.OK);

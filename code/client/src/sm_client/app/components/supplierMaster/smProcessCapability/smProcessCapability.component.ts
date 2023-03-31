@@ -91,7 +91,7 @@ export class SmProcessCapabilityComponent extends SupplierMasterCommonController
         this.loadProcessCapabilities();
         this.loadCapabilityList();
 
-        this.subscribeToEventQueueService(this.domain, 'SITE_CODE_CHANGED',() => {
+        this.subscribeToEventQueueService(this.domain, 'SITE_CODE_CHANGED', () => {
             if (this.domain.currentSupplier.businessUnit != this.userData.businessUnit || this.domain.currentSupplier.rstatus != 'A') {
                 this.domain.setSupplierReadOnly(true);
                 this.setScreenViewOnly();
@@ -110,7 +110,7 @@ export class SmProcessCapabilityComponent extends SupplierMasterCommonController
             this.loadProcessCapabilities();
         });
 
-        this.subscribeToEventQueueService(this.domain, 'SUPPLIER_CHANGED',() => {
+        this.subscribeToEventQueueService(this.domain, 'SUPPLIER_CHANGED', () => {
             this.commentAttachSettings.attachmentGrp = 0;
             this.commentsText = '';
             if (this.domain.currentSupplier.businessUnit != this.userData.businessUnit || this.domain.currentSupplier.rstatus != 'A') {
@@ -131,11 +131,11 @@ export class SmProcessCapabilityComponent extends SupplierMasterCommonController
             this.loadProcessCapabilities();
         });
 
-        this.subscribeToEventQueueService(this.domain, 'SR_RECORD_SAVE',() => {
+        this.subscribeToEventQueueService(this.domain, 'SR_RECORD_SAVE', () => {
             this.saveProcessCapability(false);
         });
 
-        this.subscribeToEventQueueService(this.domain, 'SR_RECORD_CANCEL',() => {
+        this.subscribeToEventQueueService(this.domain, 'SR_RECORD_CANCEL', () => {
             this.cancelProcessCapability();
         });
     }

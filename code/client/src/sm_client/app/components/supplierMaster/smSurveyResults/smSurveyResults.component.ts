@@ -651,7 +651,7 @@ export class SmSurveyResultsComponent extends SupplierMasterCommonController imp
                 "typeRev":      typeRev,
                 "businessUnit": this.userData.businessUnit
             };
-            super.loadUILayout(params).then(result =>{
+            super.loadUILayout(params).then(result => {
                 $log.info("loadUILayout received: ", result);
                 if (result && lodash.isString(result.layoutObject)) {
                     let uiLayoutObj = JSON.parse(result.layoutObject);
@@ -732,7 +732,7 @@ export class SmSurveyResultsComponent extends SupplierMasterCommonController imp
             "layoutObject": uiLayoutString
         };
         $log.info("UI Layout save obj:", params);
-        super.saveUILayout(params).then(result =>{
+        super.saveUILayout(params).then(result => {
             if (result.message) {
                 this.warningMessage = "Error saving UI Layout. The layout was not saved. Error is: " + result.message;
                 this.showWarningMessage(this.warningMessage);
@@ -875,7 +875,7 @@ export class SmSurveyResultsComponent extends SupplierMasterCommonController imp
             "businessUnit": this.userData.businessUnit
         };
 
-        return firstValueFrom( this.smSurveyResultsService.findSurveyApprovalList(params)).then(data =>{
+        return firstValueFrom( this.smSurveyResultsService.findSurveyApprovalList(params)).then(data => {
             let warningMessage = null;
             if (data.message) {
                 warningMessage = data.message;
@@ -884,7 +884,7 @@ export class SmSurveyResultsComponent extends SupplierMasterCommonController imp
             }
 
             if (!isNullOrEmptyString(warningMessage)) {
-                this.messageDialogBoxService.show(this.getVariMessage(warningMessage), this.enums.MESSAGE_DIALOG_BOX.OK).then(()=>{
+                this.messageDialogBoxService.show(this.getVariMessage(warningMessage), this.enums.MESSAGE_DIALOG_BOX.OK).then(()=> {
                     this.doFocus("appClass");
                 });
                 return false;

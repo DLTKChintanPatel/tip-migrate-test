@@ -248,7 +248,7 @@ export class SupplierQueryComponent extends SupplierMasterCommonController imple
     }
 
     defaultSuppliers(): void {
-        this.dataService.getDefaultVNumbers().then(data =>{ // !: Change
+        this.dataService.getDefaultVNumbers().then(data => { // !: Change
             $log.info("defaultSuppliers: " + data.data);
             if ( data ) {
                 $log.info("vnumbers: " + data.data.vnumbers.length);

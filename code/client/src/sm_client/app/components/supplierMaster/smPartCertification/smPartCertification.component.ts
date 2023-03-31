@@ -113,7 +113,7 @@ export class SmPartCertificationComponent extends SupplierMasterCommonController
         this.applyMenuItemAccess();
         this.initAttachmentBars();
 
-        this.subscribeToEventQueueService(this.domain, 'SITE_CODE_CHANGED',() => {
+        this.subscribeToEventQueueService(this.domain, 'SITE_CODE_CHANGED', () => {
             if (this.domain.currentSupplier.businessUnit != this.userData.businessUnit || this.domain.currentSupplier.rstatus != 'A') {
                 this.domain.setSupplierReadOnly(true);
                 this.setScreenViewOnly();
@@ -138,7 +138,7 @@ export class SmPartCertificationComponent extends SupplierMasterCommonController
             }
         });
 
-        this.subscribeToEventQueueService(this.domain, 'SUPPLIER_CHANGED',() => {
+        this.subscribeToEventQueueService(this.domain, 'SUPPLIER_CHANGED', () => {
             this.commentAttachSettings.attachmentGrp =   0;
             this.commentText = '';
             if (this.domain.currentSupplier.businessUnit != this.userData.businessUnit || this.domain.currentSupplier.rstatus != 'A') {
@@ -165,11 +165,11 @@ export class SmPartCertificationComponent extends SupplierMasterCommonController
             }
         });
 
-        this.subscribeToEventQueueService(this.domain, 'SR_RECORD_SAVE',() => {
+        this.subscribeToEventQueueService(this.domain, 'SR_RECORD_SAVE', () => {
             this.savePartCertification();
         });
 
-        this.subscribeToEventQueueService(this.domain, 'SR_RECORD_CANCEL',() => {
+        this.subscribeToEventQueueService(this.domain, 'SR_RECORD_CANCEL', () => {
             this.clickCancel();
         });
     }
@@ -219,7 +219,7 @@ export class SmPartCertificationComponent extends SupplierMasterCommonController
 
     async loadData(): Promise<void> {
         this.loadSupplierCertification();
-        this.getPnCertParams(this.suppliermasterSelectedRow);
+        this.getPnCertParams();
         await this.loadHostOrganizationList();
     }
 
@@ -249,14 +249,14 @@ export class SmPartCertificationComponent extends SupplierMasterCommonController
         });
     }
 
-    getPnCertParams(suppliermasterSelectedRow) {
-        if (!suppliermasterSelectedRow) {
+    getPnCertParams() {
+        if (!this.suppliermasterSelectedRow) {
             return;
         }
         let request: SrCategoryRequestDTO = {
             "loginId":                     this.userData.loginId,
-            "supplierCategory":            suppliermasterSelectedRow.srCategory,
-            "supplierNumber":              suppliermasterSelectedRow.supplier,
+            "supplierCategory":            this.suppliermasterSelectedRow.srCategory,
+            "supplierNumber":              this.suppliermasterSelectedRow.supplier,
             "siteCode":                    this.userData.businessUnitObj.activateSupplierBySiteCode == 'T' ? this.domain.getCurrentSiteCode() : this.userData.businessUnitObj.defaultSiteCode,
             "businessUnit":                this.userData.businessUnit,
             "masterBusinessUnit":          this.userData.masterBusinessUnit,

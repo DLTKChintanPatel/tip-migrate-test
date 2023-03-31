@@ -93,7 +93,7 @@ export class SmQualitativeAnalysisComponent extends SupplierMasterCommonControll
         this.initAttachmentBars();
 
         
-        this.subscribeToEventQueueService(this.domain, 'SITE_CODE_CHANGED',() => {
+        this.subscribeToEventQueueService(this.domain, 'SITE_CODE_CHANGED', () => {
             this.commentAttachSettings.attachmentGrp = 0;
             if (this.domain.currentSupplier.businessUnit != this.userData.businessUnit || this.domain.currentSupplier.rstatus != 'A') {
                 this.domain.setSupplierReadOnly(true);
@@ -114,7 +114,7 @@ export class SmQualitativeAnalysisComponent extends SupplierMasterCommonControll
             this.loadQAData();
         });
 
-        this.subscribeToEventQueueService(this.domain, 'SUPPLIER_CHANGED',() => {
+        this.subscribeToEventQueueService(this.domain, 'SUPPLIER_CHANGED', () => {
             this.commentAttachSettings.attachmentGrp = 0;
             if (this.domain.currentSupplier.businessUnit != this.userData.businessUnit || this.domain.currentSupplier.rstatus != 'A') {
                 this.domain.setSupplierReadOnly(true);
@@ -135,11 +135,11 @@ export class SmQualitativeAnalysisComponent extends SupplierMasterCommonControll
             this.loadQAData();
         });
 
-        this.subscribeToEventQueueService(this.domain, 'SR_RECORD_SAVE',() => {
+        this.subscribeToEventQueueService(this.domain, 'SR_RECORD_SAVE', () => {
             this.saveData();
         });
 
-        this.subscribeToEventQueueService(this.domain, 'SR_RECORD_CANCEL',() => {
+        this.subscribeToEventQueueService(this.domain, 'SR_RECORD_CANCEL', () => {
             this.loadQAData();
         });
     }

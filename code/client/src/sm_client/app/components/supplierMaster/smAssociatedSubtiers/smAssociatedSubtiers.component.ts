@@ -73,7 +73,7 @@ export class SmAssociatedSubtiersComponent extends SupplierMasterCommonControlle
         this.loadSMAssociatedSubtiersGrid();
         this.applyMenuItemAccess();
 
-        this.subscribeToEventQueueService(this.domain, 'SITE_CODE_CHANGED',() => {
+        this.subscribeToEventQueueService(this.domain, 'SITE_CODE_CHANGED', () => {
             this.currentSiteCode = this.domain.currentSiteCode ? this.domain.currentSiteCode : this.userData.businessUnitObj.defaultSiteCode;
             if (this.domain.currentSupplier.businessUnit != this.userData.businessUnit || this.domain.currentSupplier.rstatus != 'A') {
                 this.domain.setSupplierReadOnly(true);
@@ -97,7 +97,7 @@ export class SmAssociatedSubtiersComponent extends SupplierMasterCommonControlle
             this.loadSMAssociatedSubtiersGrid();
         });
 
-        this.subscribeToEventQueueService(this.domain, 'SUPPLIER_CHANGED',() => {
+        this.subscribeToEventQueueService(this.domain, 'SUPPLIER_CHANGED', () => {
             this.currentSiteCode = this.domain.currentSiteCode ? this.domain.currentSiteCode : this.userData.businessUnitObj.defaultSiteCode;
             if (this.domain.currentSupplier.businessUnit != this.userData.businessUnit || this.domain.currentSupplier.rstatus != 'A') {
                 this.domain.setSupplierReadOnly(true);
@@ -121,11 +121,11 @@ export class SmAssociatedSubtiersComponent extends SupplierMasterCommonControlle
             this.loadSMAssociatedSubtiersGrid();
         });
 
-        this.subscribeToEventQueueService(this.domain, 'SR_RECORD_SAVE',() => {
+        this.subscribeToEventQueueService(this.domain, 'SR_RECORD_SAVE', () => {
             this.clickSave();
         });
 
-        this.subscribeToEventQueueService(this.domain, 'SR_RECORD_CANCEL',() => {
+        this.subscribeToEventQueueService(this.domain, 'SR_RECORD_CANCEL', () => {
             this.cancelSubtierClick();
         });
     }
