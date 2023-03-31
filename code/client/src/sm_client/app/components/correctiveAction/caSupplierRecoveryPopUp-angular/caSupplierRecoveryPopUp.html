@@ -41,7 +41,7 @@
                         <input type="text" [(ngModel)]="caSupplierRecoveryPopupData.siteCode" class="form-control" readonly>
                     </div>
                     <div class="col-md-3">
-                        <button class="btn btn-md btn-primary" (click)="showAuditTrail('CA_SUPREC', caSupplierRecoveryPopupData.casn, caSupplierRecoveryPopupData.businessUnit)" [hidden]="userData.consolidatedSecurityGroup.allowAcAuditTrail === 'F'">{{vari[0].AUDIT_TRAIL}}</button>
+                        <button class="btn btn-md btn-primary" (click)="showAuditTrail()" [hidden]="userData.consolidatedSecurityGroup.allowAcAuditTrail === 'F'">{{vari[0].AUDIT_TRAIL}}</button>
                     </div>
                 </div>
                 <div class="row margin-btn-rows">

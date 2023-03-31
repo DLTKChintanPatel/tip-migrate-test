@@ -24,14 +24,26 @@ import { CaClsLetterRequestDTO } from 'src/sm_client/app/common/dataservice/dto/
 import { map } from 'rxjs/operators';
 import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent } from 'src/sm_client/app/utils/dxUtils/dxHtmlUtils';
 import { DxHtmlEditorComponent } from 'devextreme-angular';
-import { TipAttachmentBarComponent } from '../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
+import { TipAttachmentBarComponent, TipAttachmentSettings } from '../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
 import { GridComponent } from '../../tipBasicComponents/grid/grid.component';
-import { TipGridColumn } from '../../tipBasicComponents/grid/grid.types';
+import { TipGridColumn, TipGridConfig } from '../../tipBasicComponents/grid/grid.types';
+import { CaLineItem } from '../correctiveActionCommon.controller';
+import { ExtendedCaRecord } from '../correctiveAction.domain';
+import { SupplierRecoveryDocTypeResponseDTO } from 'src/sm_client/app/common/dataservice/dto/supplierRecoveryDocTypeResponseDTO.model';
+import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
+import { TipAuditTrailComponent } from '../../tipProcessComponents/tip-audit-trail/tip-audit-trail.component';
 
 type DateType = "dateModified" | "dateCompleted";
 interface ExtdCaSuprecPopHeader extends Omit<CaSuprecPopHeader, DateType> {
     dateModified?: any;
     dateCompleted?: any;
+}
+
+export type CaSupRecPopUpParamType = {
+    caSupplierRecoveryPopupCodes?: SupplierRecoveryDocTypeResponseDTO[];
+    caLineItem?: CaLineItem;
+    caRecord?: ExtendedCaRecord;
+    isStatusViewOnly?: boolean;
 }
 
 export class CaSupplierRecoveryPopUpComponent extends BaseComponentController implements OnInit {
@@ -41,13 +53,11 @@ export class CaSupplierRecoveryPopUpComponent extends BaseComponentController im
     caSupplierRecoveryGenericName: GRID_CONTAINERS_GENERIC_NAMES;
     headerAuditGridContainer: string;
     detailAuditGridContainer: string;
-    caSupplierRecoveryGridConfig: any;
-    headerAuditGridConfig: any;
     caSupplierRecoveryDetailGridData: CaSuprecPopDetailDTO[];
     caSupplierRecoveryPopupData: ExtdCaSuprecPopHeader;
     caSupplierRecoveryPopupAuditData: CaSuprecPopHeaderAudit[];
     caSupplierRecoveryDetailAuditData: CaSuprecPopDetailAudit[];
-    caSupplierRecoveryPopupCodes: any;
+    caSupplierRecoveryPopupCodes: SupplierRecoveryDocTypeResponseDTO[];
     newRec: number;
     recordEdited: boolean;
     isSummaryRemarksModified: boolean;
@@ -55,27 +65,30 @@ export class CaSupplierRecoveryPopUpComponent extends BaseComponentController im
     isItemRemarksModified: boolean;
     saveDataDisable: boolean;
     newGridRecord: boolean;
-    isRecordReadOnly: any;
-    summaryRemarksAttachmentSettings: any;
-    summaryRemarksAttachmentAuditSettings: any;
-    itemRemarksAttachmentSettings: any;
-    itemRemarksAttachmentAuditSettings: any;
-    summaryRemarks: any;
-    defaultDocumentType: any;
+    summaryRemarksAttachmentSettings: TipAttachmentSettings;
+    itemRemarksAttachmentSettings: TipAttachmentSettings;
     selectedRecordIndex: number;
-    selectedRecord: any;
-    itemSpecificRemarks: any;
-    selectedRecordCopy: any;
-    summaryRemarksAudit: any;
-    itemSpecificRemarksAudit: any;
+    selectedRecord: CaSuprecPopDetailDTO;
     disableDeleteButton: boolean;
-    gridDataCopyBeforeInserting: any[];
-    selectedHeaderAudit: any;
     @ViewChild("itemRemarksMemoContainer") itemRemarksMemoContainerComponent: DxHtmlEditorComponent;
     @ViewChild("summaryRemarksMemoContainer") summaryRemarksMemoContainerComponent: DxHtmlEditorComponent;
     @ViewChild("summaryRemarksAttachmentComponent") summaryRemarksAttachmentComponent: TipAttachmentBarComponent;
     @ViewChild("itemRemarksAttachmentComponent") itemRemarksAttachmentComponent: TipAttachmentBarComponent;
     @ViewChild('caSupplierRecoveryGrid') caSupplierRecoveryDataGrid: GridComponent;
+    isStatusViewOnly: boolean;
+    caLineItem: CaLineItem;
+    caRecord: ExtendedCaRecord;
+    caSupplierRecoveryGridConfig: TipGridConfig<CaSuprecPopDetailDTO>;
+    isRecordReadOnly: boolean;
+    summaryRemarks: string;
+    defaultDocumentType: string;
+    itemSpecificRemarks: string;
+    selectedRecordCopy: CaSuprecPopDetailDTO;
+    gridDataCopyBeforeInserting: CaSuprecPopDetailDTO[];
+    auditTrailComponent = new LazyLoadedChildHelper<TipAuditTrailComponent>();
+    @ViewChild(TipAuditTrailComponent) set auditTrailComponentInit(element: TipAuditTrailComponent) {
+        this.auditTrailComponent.componentSetter(element);
+    }
 
     constructor(tipSharedService: TipSharedService) {
         super( "caSupplierRecoveryPopup", tipSharedService.dataService, tipSharedService.uiRouter, null, tipSharedService );
@@ -95,7 +108,7 @@ export class CaSupplierRecoveryPopUpComponent extends BaseComponentController im
         this.caSupplierRecoveryGenericName = GRID_CONTAINERS_GENERIC_NAMES.POP_UP_78_SUPPLIER_RECOVERY_GENERIC_NAME;
         this.headerAuditGridContainer = 'headerAuditGridContainer';
         this.detailAuditGridContainer = 'detailAuditGridContainer';
-        this.caSupplierRecoveryPopupCodes = parentScope.caSupplierRecoveryPopupCodes;
+        this.caSupplierRecoveryPopupCodes = this.caSupplierRecoveryPopupCodes;
         this.caSupplierRecoveryGridConfig = this.getCaSupplierRecoveryPopUpGridConfig();
         this.caSupplierRecoveryDetailGridData = [];
         this.caSupplierRecoveryPopupData = {}
@@ -108,7 +121,7 @@ export class CaSupplierRecoveryPopUpComponent extends BaseComponentController im
         this.isItemRemarksModified = false;
         this.saveDataDisable = true;
         this.newGridRecord = false;
-        this.isRecordReadOnly = parentScope.isStatusViewOnly;
+        this.isRecordReadOnly = this.isStatusViewOnly;
         this.getPopupData();
         this.initializeAttachmentBars();
     }
@@ -125,7 +138,7 @@ export class CaSupplierRecoveryPopUpComponent extends BaseComponentController im
             "attachmentGrp":       0,
             "viewingDoc":          false
         };
-        parentScope.setupAttachBars(this.summaryRemarksAttachmentSettings);
+        this.setupAttachBars(this.summaryRemarksAttachmentSettings);
 
 
         this.itemRemarksAttachmentSettings = {
@@ -139,7 +152,7 @@ export class CaSupplierRecoveryPopUpComponent extends BaseComponentController im
             "attachmentGrp":       0,
             "viewingDoc":          false
         };
-        parentScope.setupAttachBars(this.itemRemarksAttachmentSettings);
+        this.setupAttachBars(this.itemRemarksAttachmentSettings);
 
     }
 
@@ -152,9 +165,9 @@ export class CaSupplierRecoveryPopUpComponent extends BaseComponentController im
                 "caSupplierRecoveryPopupData": this.caSupplierRecoveryPopupData,
                 "isSummaryRemarksModified":    this.isSummaryRemarksModified,
                 "summaryRemarks":              this.summaryRemarks,
-                "casn":                        parentScope.caLineItem.casn,
-                "caLetter":                    parentScope.caLineItem.caLetter,
-                "businessUnit":                parentScope.caLineItem.businessUnit
+                "casn":                        this.caLineItem.casn,
+                "caLetter":                    this.caLineItem.caLetter,
+                "businessUnit":                this.caLineItem.businessUnit
             };
             this.angularDataService.saveCaSupplierRecoveryPopupData(params).subscribe(data => {
                 if (data.message) {
@@ -178,8 +191,8 @@ export class CaSupplierRecoveryPopUpComponent extends BaseComponentController im
         this.saveDataDisable = false;
         let today = new Date();
         let params = {
-            "casn":              parentScope.caLineItem.casn,
-            "caLetter":          parentScope.caLineItem.caLetter,
+            "casn":              this.caLineItem.casn,
+            "caLetter":          this.caLineItem.caLetter,
             "referenceDocument": "",
             "documentType":      this.defaultDocumentType,
             "dateAdded":         this.angularDataService.dateToFrmtDate( today ),
@@ -195,13 +208,13 @@ export class CaSupplierRecoveryPopUpComponent extends BaseComponentController im
             "RecoveredAmount":   "",
             "processedBy":       "",
             "dateProcessed":     null,
-            "businessUnit":      parentScope.caLineItem.businessUnit,
+            "businessUnit":      this.caLineItem.businessUnit,
             "enteredByName":     this.userData.firstName + ' ' + this.userData.lastName,
             "itemMtsn":          0,
             "itemAttachmentGrp": 0,
-            "supplier":          parentScope.caRecord.caSupplier,
-            "siteCode":          parentScope.caRecord.siteCode,
-            "canumber":          parentScope.caRecord.canumber
+            "supplier":          this.caRecord.caSupplier,
+            "siteCode":          this.caRecord.siteCode,
+            "canumber":          this.caRecord.canumber
         };
         this.caSupplierRecoveryDetailGridData.push(params);
         this.selectedRecordIndex = this.caSupplierRecoveryDetailGridData.length - 1;
@@ -224,7 +237,7 @@ export class CaSupplierRecoveryPopUpComponent extends BaseComponentController im
     deleteSupplierRecoveryRecord(): void {
         let tempDateCompleted: string | Date = "";
         let tempAttachGrp: number = null;
-        let tempSummaryRemarks: string | Date = "";
+        let tempSummaryRemarks: string = "";
         if (this.recordEdited) {
             tempDateCompleted = this.caSupplierRecoveryPopupData.dateCompleted;
             tempAttachGrp = this.caSupplierRecoveryPopupData.summaryAttachmentGrp;
@@ -232,19 +245,19 @@ export class CaSupplierRecoveryPopUpComponent extends BaseComponentController im
         }
         let params: caSupplierRecoverySaveRequestDTO = {
             "supplierRecoveryDetailRecord": this.selectedRecord,
-            "casn":                         parentScope.caLineItem.casn,
-            "caLetter":                     parentScope.caLineItem.caLetter,
-            "businessUnit":                 parentScope.caLineItem.businessUnit,
+            "casn":                         this.caLineItem.casn,
+            "caLetter":                     this.caLineItem.caLetter,
+            "businessUnit":                 this.caLineItem.businessUnit,
             "isDeleting":                   true
         };
         this.angularDataService.saveCaSupplierRecoveryPopupData(params).subscribe(data => {
             if (data.message) {
                 this.showWarningMessage(data.message);
             } else {
-                this.caSupplierRecoveryPopupData = data.caSupplierRecoveryPopupHeaderData || []; //! not in dto
-                this.caSupplierRecoveryDetailGridData = data.caSupplierRecoveryPopupDetailData;
-                this.caSupplierRecoveryPopupAuditData = data.caSupplierRecoveryPopupHeaderAuditData;
-                this.caSupplierRecoveryDetailAuditData =  data.caSupplierRecoveryPopupDetailAuditData;
+                // this.caSupplierRecoveryPopupData = data.caSupplierRecoveryPopupHeaderData || []; //! not in dto. What to do?
+                // this.caSupplierRecoveryDetailGridData = data.caSupplierRecoveryPopupDetailData;
+                // this.caSupplierRecoveryPopupAuditData = data.caSupplierRecoveryPopupHeaderAuditData;
+                // this.caSupplierRecoveryDetailAuditData =  data.caSupplierRecoveryPopupDetailAuditData;
                 let dataGrid = this.caSupplierRecoveryDataGrid.getGridInstance();
                 dataGrid.refresh();
                 dataGrid.repaint();
@@ -257,7 +270,7 @@ export class CaSupplierRecoveryPopUpComponent extends BaseComponentController im
                         this.selectedRecord = this.caSupplierRecoveryDetailGridData[this.selectedRecordIndex];
                     }
                     let dataGrid = this.caSupplierRecoveryDataGrid.getGridInstance();
-                    dataGrid.selectRows(this.selectedRecord, false);
+                    dataGrid.selectRows([this.selectedRecord], false);
                 }
                 if (this.recordEdited) {
                     this.caSupplierRecoveryPopupData.dateCompleted = tempDateCompleted;
@@ -290,9 +303,9 @@ export class CaSupplierRecoveryPopUpComponent extends BaseComponentController im
             this.newRec = this.selectedRecordIndex;
             let params = {
                 "supplierRecoveryDetailRecord": this.selectedRecord,
-                "casn":                         parentScope.caLineItem.casn,
-                "caLetter":                     parentScope.caLineItem.caLetter,
-                "businessUnit":                 parentScope.caLineItem.businessUnit,
+                "casn":                         this.caLineItem.casn,
+                "caLetter":                     this.caLineItem.caLetter,
+                "businessUnit":                 this.caLineItem.businessUnit,
                 "isDeleting":                   false,
                 "isItemRemarksModified":        this.isItemRemarksModified,
                 "itemSpecificRemarks":          this.itemSpecificRemarks
@@ -305,17 +318,17 @@ export class CaSupplierRecoveryPopUpComponent extends BaseComponentController im
                     this.isItemRemarksModified = false;
                     this.newGridRecord = false;
                     this.saveDataDisable = true;
-                    this.caSupplierRecoveryPopupData = data.caSupplierRecoveryPopupHeaderData || []; //! not in dto
-                    this.caSupplierRecoveryDetailGridData = data.caSupplierRecoveryPopupDetailData;
-                    this.caSupplierRecoveryPopupAuditData = data.caSupplierRecoveryPopupHeaderAuditData;
-                    this.caSupplierRecoveryDetailAuditData =  data.caSupplierRecoveryPopupDetailAuditData;
+                    // this.caSupplierRecoveryPopupData = data.caSupplierRecoveryPopupHeaderData || []; //! not in dto..what to do?
+                    // this.caSupplierRecoveryDetailGridData = data.caSupplierRecoveryPopupDetailData;
+                    // this.caSupplierRecoveryPopupAuditData = data.caSupplierRecoveryPopupHeaderAuditData;
+                    // this.caSupplierRecoveryDetailAuditData =  data.caSupplierRecoveryPopupDetailAuditData;
                     let dataGrid = this.caSupplierRecoveryDataGrid.getGridInstance();
                     dataGrid.refresh();
                     dataGrid.repaint();
                     if (this.caSupplierRecoveryDetailGridData.length > 0) {
                         this.selectedRecord = this.caSupplierRecoveryDetailGridData[this.selectedRecordIndex];
                         let dataGrid = this.caSupplierRecoveryDataGrid.getGridInstance();
-                        dataGrid.selectRows(this.selectedRecord, false);
+                        dataGrid.selectRows([this.selectedRecord], false);
                     }
                     if (this.recordEdited) {
                         this.caSupplierRecoveryPopupData.dateCompleted = tempDateCompleted;
@@ -340,8 +353,8 @@ export class CaSupplierRecoveryPopUpComponent extends BaseComponentController im
                     this.newRec = this.selectedRecordIndex;
                     this.selectedRecord = this.caSupplierRecoveryDetailGridData[this.selectedRecordIndex];
                 }
-                let dataGrid = this.caSupplierRecoveryDataGrid.getGridInstance(); //!migrate latter
-                dataGrid.selectRows(this.selectedRecord, false);
+                let dataGrid = this.caSupplierRecoveryDataGrid.getGridInstance();
+                dataGrid.selectRows([this.selectedRecord], false);
             }
         } else {
             this.selectedRecord = this.selectedRecordCopy;
@@ -360,9 +373,9 @@ export class CaSupplierRecoveryPopUpComponent extends BaseComponentController im
 
     getPopupData(): void {
         let params: CaClsLetterRequestDTO = {
-            "casn":         parentScope.caLineItem.casn,
-            "caLetter":     parentScope.caLineItem.caLetter,
-            "businessUnit": parentScope.caLineItem.businessUnit
+            "casn":         this.caLineItem.casn,
+            "caLetter":     this.caLineItem.caLetter,
+            "businessUnit": this.caLineItem.businessUnit
         };
         this.angularDataService.getCaSupplierRecoveryPopupData(params).subscribe(data => {
             if (data.message) {
@@ -377,12 +390,12 @@ export class CaSupplierRecoveryPopUpComponent extends BaseComponentController im
                 dataGrid.repaint();
                 if (isNullOrEmpty(this.caSupplierRecoveryPopupData)) {
                     this.caSupplierRecoveryPopupData = {
-                        "casn":               parentScope.caLineItem.casn,
-                        "caLetter":           parentScope.caLineItem.caLetter,
-                        "canumber":           parentScope.caRecord.canumber,
-                        "supplier":           parentScope.caRecord.caSupplier,
-                        "siteCode":           parentScope.caRecord.siteCode,
-                        "businessUnit":       parentScope.caLineItem.businessUnit,
+                        "casn":               this.caLineItem.casn,
+                        "caLetter":           this.caLineItem.caLetter,
+                        "canumber":           this.caRecord.canumber,
+                        "supplier":           this.caRecord.caSupplier,
+                        "siteCode":           this.caRecord.siteCode,
+                        "businessUnit":       this.caLineItem.businessUnit,
                         "totalCostIncurred":  0,
                         "recoveryPct":        0,
                         "totalLaborCost":     0,
@@ -394,7 +407,7 @@ export class CaSupplierRecoveryPopUpComponent extends BaseComponentController im
                     this.recordEdited = true;
                 } else {
                     this.summaryRemarksAttachmentSettings.attachmentGrp = this.caSupplierRecoveryPopupData.summaryAttachmentGrp;
-                    parentScope.setupAttachBars(this.summaryRemarksAttachmentSettings);
+                    this.setupAttachBars(this.summaryRemarksAttachmentSettings);
                 }
                 this.caSupplierRecoveryPopupData.dateCompleted = frmtDateToDate(this.caSupplierRecoveryPopupData.dateCompleted);
                 if (this.caSupplierRecoveryPopupCodes.length == 0) {
@@ -437,7 +450,7 @@ export class CaSupplierRecoveryPopUpComponent extends BaseComponentController im
                 "moduleType":   "CA",
                 "rStatus":      "A",
                 "mtsn":         this.caSupplierRecoveryPopupData.summaryMtsn,
-                "businessUnit": parentScope.caLineItem.businessUnit
+                "businessUnit": this.caLineItem.businessUnit
             };
 
             this.angularDataService.getMemoText(params).pipe(map(response => response.body)).subscribe( data => {
@@ -451,7 +464,7 @@ export class CaSupplierRecoveryPopUpComponent extends BaseComponentController im
             "moduleType":   "CA",
             "rStatus":      "A",
             "mtsn":         mtsn,
-            "businessUnit": parentScope.caLineItem.businessUnit
+            "businessUnit": this.caLineItem.businessUnit
         };
 
         this.angularDataService.getMemoText(params).pipe(map(response => response.body)).subscribe( data => {
@@ -466,7 +479,7 @@ export class CaSupplierRecoveryPopUpComponent extends BaseComponentController im
         this.saveDataDisable = false;
     }
 
-    getItemRemarksConfig(): void {
+    getItemRemarksConfig(): void { //! need
         let editorConfig = getDefaultHtmlEditorConfig();
         editorConfig.height = 250;
         editorConfig.onContentReady = (e) => {
@@ -481,19 +494,7 @@ export class CaSupplierRecoveryPopUpComponent extends BaseComponentController im
         setHtmlConfigToComponent(this.itemRemarksMemoContainerComponent, editorConfig);
     }
 
-    getSummaryRemarksAuditConfig() {
-        let editorConfig = getDefaultHtmlEditorConfig();
-        editorConfig.height = 250;
-        editorConfig.readOnly = true;
-        editorConfig.bindingOptions = {
-            "value":    'vm.summaryRemarksAudit',
-            "readOnly": 'true',
-            "disabled": 'false'
-        };
-        return editorConfig;
-    }
-
-    getSummaryRemarksConfig(): void {
+    getSummaryRemarksConfig(): void { //! need
         let self = this;
         let editorConfig = getDefaultHtmlEditorConfig();
         editorConfig.height = 250;
@@ -554,12 +555,12 @@ export class CaSupplierRecoveryPopUpComponent extends BaseComponentController im
                         }
 
                         this.itemRemarksAttachmentSettings.attachmentGrp = keyData.itemAttachmentGrp;
-                        parentScope.setupAttachBars(this.itemRemarksAttachmentSettings);
+                        this.setupAttachBars(this.itemRemarksAttachmentSettings);
                     });
                 } else {
                     this.itemSpecificRemarks = "";
                     this.itemRemarksAttachmentSettings.attachmentGrp = 0;
-                    parentScope.setupAttachBars(this.itemRemarksAttachmentSettings);
+                    this.setupAttachBars(this.itemRemarksAttachmentSettings);
                 }
             } else {
                 e.component.selectRowsByIndexes([this.selectedRecordIndex]);
@@ -605,8 +606,6 @@ export class CaSupplierRecoveryPopUpComponent extends BaseComponentController im
             if (this.gridDataEdited == false) {
                 this.newRec = this.caSupplierRecoveryDetailGridData.indexOf(e.data);
                 e.component.selectRowsByIndexes([this.newRec]);
-            } else {
-                e.cancel = true;
             }
             this.selectedRecordCopy = angular.copy(this.selectedRecord);
         };
@@ -626,7 +625,7 @@ export class CaSupplierRecoveryPopUpComponent extends BaseComponentController im
             if (refreshColumnOnly) {
                 return;
             }
-            $.each(columns, function (index, col) {
+            $.each(columns,  (index, col) => {
                 if (col.dataField === 'recoveryStatus') {
                     col.lookup = {
                         "dataSource": [
@@ -640,7 +639,7 @@ export class CaSupplierRecoveryPopUpComponent extends BaseComponentController im
                 }
                 if (col.dataField === 'documentType') {
                     col.lookup = {
-                        "dataSource":  parentScope.caSupplierRecoveryPopupCodes,
+                        "dataSource":  this.caSupplierRecoveryPopupCodes,
                         "valueExpr":   'codeId',
                         "displayExpr": (item) => {
                             if (item) {
@@ -738,132 +737,13 @@ export class CaSupplierRecoveryPopUpComponent extends BaseComponentController im
     roundNumberToTwoDecimalPlace(number) {
         return Math.round((number +  Number.EPSILON) * 100) / 100;
     }
-    
-    getCaSupplierRecoveryDetailAuditPopUpGridColumns(lang: Map<string, string>): TipGridColumn[] {
-        let columns: TipGridColumn[] = [
-            {
-                "alignment":    'left',
-                "dataField":    'referenceDocument',
-                "caption":      lang['REFERENCE_DOCUMENT'],
-                "allowEditing": false,
-                "cssClass":     'readonly'
-            },
-            {
-                "alignment":    'center',
-                "dataField":    'documentType',
-                "caption":      lang['DOCUMENT_TYPE'],
-                "allowEditing": false,
-                "cssClass":     'readonly'
-            },
-            {
-                "alignment":    'center',
-                "dataField":    'dateAdded',
-                "dataType":     'date',
-                "caption":      lang['DATE_ADDED'],
-                "allowEditing": false,
-                "cssClass":     'readonly'
-            },
-            {
-                "alignment":    'center',
-                "dataField":    'description',
-                "caption":      lang['DESCRIPTION'],
-                "allowEditing": false,
-                "cssClass":     'readonly'
-            },
-            {
-                "alignment":    'center',
-                "dataField":    'enteredBy',
-                "caption":      lang['ENTERED_BY'],
-                "allowEditing": false,
-                "cssClass":     'readonly'
-            },
-            {
-                "alignment":    'center',
-                "dataField":    'enteredByName',
-                "caption":      lang['ENTERED_BY_NAME'],
-                "allowEditing": false,
-                "cssClass":     'readonly'
-            },
-            {
-                "alignment":    'center',
-                "dataField":    'laborHours',
-                "dataType":     'number',
-                "caption":      lang['LABOR_HOURS'],
-                "allowEditing": false,
-                "cssClass":     'readonly'
-            },
-            {
-                "alignment":    'center',
-                "dataField":    'laborRate',
-                "dataType":     'number',
-                "caption":      lang['LABOR_RATE'],
-                "allowEditing": false,
-                "cssClass":     'readonly'
-            },
-            {
-                "alignment":    'center',
-                "dataField":    'laborCost',
-                "dataType":     'number',
-                "caption":      lang['LABOR_COST'],
-                "allowEditing": false,
-                "cssClass":     'readonly'
-            },
-            {
-                "alignment":    'center',
-                "dataField":    'otherCost',
-                "dataType":     'number',
-                "caption":      lang['OTHER_COST'],
-                "allowEditing": false,
-                "cssClass":     'readonly'
-            },
-            {
-                "alignment":    'center',
-                "dataField":    'materialCost',
-                "dataType":     'number',
-                "caption":      lang['MATERIAL_COST'],
-                "allowEditing": false,
-                "cssClass":     'readonly'
-            },
-            {
-                "alignment":    'center',
-                "dataField":    'totalCost',
-                "dataType":     'number',
-                "caption":      lang['TOTAL_COST'],
-                "allowEditing": false,
-                "cssClass":     'readonly'
-            },
-            {
-                "alignment":    'center',
-                "dataField":    'recoveryStatus',
-                "caption":      lang['RECOVERY_STATUS'],
-                "allowEditing": false,
-                "cssClass":     'readonly'
-            },
-            {
-                "alignment":    'center',
-                "dataField":    'recoveredAmount',
-                "dataType":     'number',
-                "caption":      lang['RECOVERED_AMOUNT'],
-                "allowEditing": false,
-                "cssClass":     'readonly'
-            },
-            {
-                "alignment":    'center',
-                "dataField":    'processedBy',
-                "caption":      lang['PROCESSED_BY'],
-                "allowEditing": false,
-                "cssClass":     'readonly'
-            },
-            {
-                "alignment":    'center',
-                "dataField":    'dateProcessed',
-                "dataType":     'date',
-                "caption":      lang['DATE_PROCESSED'],
-                "allowEditing": false,
-                "cssClass":     'readonly'
-            }
-        ];
-        return columns;
+
+    showAuditTrail(): void {
+        this.auditTrailComponent.loadComponent()
+            .then(element => {
+                element.showAuditTrail("CA_SUPREC", this.caSupplierRecoveryPopupData.casn, this.caSupplierRecoveryPopupData.businessUnit)
+            })
+        
     }
 
     getCaSupplierRecoveryPopUpGridColumns(lang: Map<string, string>): TipGridColumn[] {
@@ -998,10 +878,14 @@ export class CaSupplierRecoveryPopUpComponent extends BaseComponentController im
         ];
         return columns;
     }
+
+    showCaSupplierRecoveryPopUp(param: CaSupRecPopUpParamType) {
+        showModal("#caSupplierRecoveryPopUpForm");
+        this.caSupplierRecoveryPopupCodes = param.caSupplierRecoveryPopupCodes;
+        this.caLineItem = param.caLineItem;
+        this.caRecord = param.caRecord;
+        this.isStatusViewOnly = param.isStatusViewOnly;
+        this.configure();
+    }
 }
 
-export function openCaSupplierRecoveryPopUp(pageScope) {
-    parentScope = pageScope;
-
-    childScope.configure();
-}
