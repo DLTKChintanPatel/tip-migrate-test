@@ -92,5 +92,8 @@ export function frmtDateDetailedToDate(dateObj, ignoreMilliSeconds?: boolean) {
 }
 
 export function getNewDate(dateObj) {
-    return new Date(dateObj.replace(/-/g, '\/').replace(/T.+/, ''));
+    if (dateObj.replace) {
+        return new Date(dateObj.replace(/-/g, '\/').replace(/T.+/, ''));
+    }
+    return dateObj;
 }
