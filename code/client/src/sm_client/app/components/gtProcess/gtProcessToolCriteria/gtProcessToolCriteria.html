@@ -245,9 +245,9 @@
 <tip-memo-text-find-form [lang]="vari[0]" *ngIf="memoTextFindForm.componentLoaded" [moduleType]="'appliesToGtCriteria'" (onOkClicked)="memoTextFindFormGridClickOK($event)"></tip-memo-text-find-form>
 <tip-common-criteria-find-form [lang]="vari[0]" *ngIf="commonCriteriaFindForm.componentLoaded" (onOkClicked)="commonCriteriaFindFormGridClickOK($event)"></tip-common-criteria-find-form>
 <tip-asset-number-find-form [lang]="vari[0]" *ngIf="assetNumberFindForm.componentLoaded" (onOkClicked)="assetNumberFindFormGridClickOK($event)"></tip-asset-number-find-form>
-<tip-skill-validation [lang]="vari[0]" *ngIf="skillLevelValidation.componentLoaded" (onOkClicked) = "skillValidationDone($event)">
+<tip-skill-validation [lang]="vari[0]" *ngIf="skillLevelValidation.componentLoaded" (onOkClicked)="skillValidationDone($event)">
 </tip-skill-validation>
-<tip-skill-level-override [lang]="vari[0]" (onOkClicked) = "skillValidationDone($event)">
+<tip-skill-level-override [lang]="vari[0]" (onOkClicked)="skillValidationDone($event)">
 </tip-skill-level-override>
 <tip-audit-trail [vari]="vari" *ngIf="auditTrailComponent.componentLoaded"></tip-audit-trail>
 

@@ -1,19 +1,5 @@
 import { DomainBase } from '../domain/domainBase.model';
 export interface GtCalRecord extends DomainBase {
-    priority: any;
-    toolCriticalityCode: any;
-    gtStatusCode: any;
-    owningDepartment: any;
-    modelNum: any;
-    toolFamily: any;
-    custodian: any;
-    calStatus: any;
-    locationCode: any;
-    category: any;
-    location: any;
-    toolNumDesc: any;
-    gtMasterMtsnLoaded: any;
-    commentText: any;
     gtCalRecordPk?: number;
     gtsn?: number;
     toolNum?: string;
