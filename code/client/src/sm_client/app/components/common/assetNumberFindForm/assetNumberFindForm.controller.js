@@ -586,7 +586,10 @@ class AssetNumberFindFormController {
         this.findFormLoaded.locationCodeFindForm = true;
         this.timeout(() => {
             angular.element('#locationQuery').modal( 'show' );
-            openLocationFindForm(this);
+            let lookupParams = {
+                "moduleType": "GT"
+            };
+            openLocationFindForm(this, lookupParams, false);
             this.hideSubModalEvent('locationQuery');
         }, 0);
     }
