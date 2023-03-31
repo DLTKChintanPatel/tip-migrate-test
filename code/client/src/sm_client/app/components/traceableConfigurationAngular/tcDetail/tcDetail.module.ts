@@ -17,11 +17,13 @@ import { TipUidFormModule } from "../../common/uidFormAngular/tipUidForm.module"
 import { GridModule } from "../../tipBasicComponents/grid/grid.module";
 import { TipAdminUiDrawerModule } from "../../tipBasicComponents/tip-admin-ui-drawer/tip-admin-ui-drawer.module";
 import { TipAttachmentBarModule } from "../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.module";
+import { TipDownloadFileModule } from "../../tipBasicComponents/tip-download-file/tip-download-file.module";
 import { TipQaUiModule } from "../../tipBasicComponents/tip-qa-ui/tip-qa-ui.module";
 import { TipUiSortableModule } from "../../tipBasicComponents/tip-ui-sortable/tip-ui-sortable.module";
 import { DeviceApprovalModule } from "../deviceApproval/deviceApproval.module";
 import { TcDetail } from "./tcDetail.component";
 import { TcDetailState } from "./tcDetail.state";
+
 
 
 
@@ -47,6 +49,7 @@ import { TcDetailState } from "./tcDetail.state";
     DxHtmlEditorModule,
     TipZoomMemoFormModule,
     DeviceApprovalModule,
+    TipDownloadFileModule,
     
     
     UIRouterModule.forChild({

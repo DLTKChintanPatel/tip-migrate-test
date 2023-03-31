@@ -277,11 +277,11 @@ export class TcList extends TraceableConfigurationCommonController  implements O
 
     changeSelectedRow () {
         let dataGrid = this.dataGrid.getGridInstance();
-        dataGrid.selectRows([this.domain.tcSelectedRow], false).then(()=>{
-            setTimeout(()=> {
-                GridHelper.scrollToSelectedListRowAndPage(dataGrid, this.domain.currentRecordIndex, this.domain.tcSelectedRow);
-            }, 100);
-        });
+        dataGrid.selectRows([this.domain.tcSelectedRow], false);//.then(()=>{
+        //     setTimeout(()=> {
+        //         GridHelper.scrollToSelectedListRowAndPage(dataGrid, this.domain.currentRecordIndex, this.domain.tcSelectedRow);
+        //     }, 100);
+        // });
     }
 
     getListGridConfig () {
@@ -370,7 +370,7 @@ export class TcList extends TraceableConfigurationCommonController  implements O
            
             this.tcListGridDataSource.initializeSelectionOnContentReady(e.component, {
                 forceSelection: true,
-                changeRecordSelection: this.changeSelectedRow.bind(this)
+                changeRecordSelection: this.changeRowAfterInitialization.bind(this)
             });
             this.tcListGridDataSource.applyFilterAndSortingChanges(e.component, {
                 changeRecordSelection: this.setRecordAfterSortOrFilterChanged.bind(this)
@@ -415,7 +415,7 @@ export class TcList extends TraceableConfigurationCommonController  implements O
         return gridConfig;
     }
 
-    changeRowAfterInitialization(e){
+    changeRowAfterInitialization(){
      if (this.domain.allSelectedListRows.length == 0) {
                     if (this.domain.currentRecordIndex == -1) {
                         this.domain.currentRecordIndex = 0;
@@ -434,11 +434,12 @@ export class TcList extends TraceableConfigurationCommonController  implements O
                     }
                     this.changeSelectedRow();
                 } else {
-                    e.component.selectRows(this.domain.allSelectedListRows, false);
+               this.dataGrid.getGridInstance().selectRows(this.domain.allSelectedListRows, false);
                 }
             
 
-            this.domain.allSelectedListRows = e.component.getSelectedRowsData();
+            this.domain.allSelectedListRows = this.dataGrid.getGridInstance().getSelectedRowsData();
+
     }
 
     setRecordAfterSortOrFilterChanged() {
@@ -869,50 +870,50 @@ export class TcList extends TraceableConfigurationCommonController  implements O
     }
     
 
-    // cleanup ( eventType, transitionInfo ) {
-    //     $log.info( "cleanup eventType =" + eventType );
-    //     var doLogout = true;
-    //     switch ( eventType ) {
-    //         case "stateChange":
-    //             this.goingToStateWithoutSaving = transitionInfo.goingToState;
-    //             this.goingToStateParam = transitionInfo.goingToStateParams;
-    //             if (transitionInfo && this.domain.isShopFloorTc &&
-    //             !this.alreadyWarnedForClockOn &&
-    //             (this.goingToStateWithoutSaving.includes("app.shopfloorexecution.sfetraceableconfiguration"))) {
-    //                 if (this.userData.businessUnitObj.gBusinessUnitExt.sfeClockOnAutoPrompt === "T" && !this.isDisabledFromSFE()) {
-    //                     runClockOn( this.userData.loginId, this.domain.externalDomain, this).then( result => {
-    //                         if (result.lessSerialValidationFailed) {
-    //                             return;
-    //                         }
-    //                         this.alreadyWarnedForClockOn = true;
-    //                         if ( result.clockedOn ) {
-    //                             this.getClockState();
-    //                         }
-    //                         setTimeout(() => {
-    //                             this.tipSharedService.uiRouter.stateService.go(this.goingToStateWithoutSaving, this.goingToStateParam);
-    //                         }, 100);
-    //                     });
-    //                     transitionInfo.preventDefault();
-    //                 }
-    //                 break;
-    //             } else {
-    //                 super.cleanup();
-    //                 doLogout = false;
-    //             }
-    //             break;
-    //         case "tip:download":
-    //             doLogout = false;
-    //             break;
-    //         case "unloadHandler":
-    //             super.cleanup("unloadHandler");
-    //             break;
-    //         case "tip:logout":
-    //             super.cleanup();
-    //             doLogout = false;
-    //             break;
-    //     }
-    //     return doLogout;
-    // }
+    cleanup ( eventType, transitionInfo ) {
+        $log.info( "cleanup eventType =" + eventType );
+        var doLogout = true;
+        switch ( eventType ) {
+            case "stateChange":
+                this.goingToStateWithoutSaving = transitionInfo.goingToState;
+                this.goingToStateParam = transitionInfo.goingToStateParams;
+                if (transitionInfo && this.domain.isShopFloorTc &&
+                !this.alreadyWarnedForClockOn &&
+                (this.goingToStateWithoutSaving.includes("app.shopfloorexecution.sfetraceableconfiguration"))) {
+                    if (this.userData.businessUnitObj.gBusinessUnitExt.sfeClockOnAutoPrompt === "T" && !this.isDisabledFromSFE()) {
+                        runClockOn( this.userData.loginId, this.domain.externalDomain, this).then( result => {
+                            if (result.lessSerialValidationFailed) {
+                                return;
+                            }
+                            this.alreadyWarnedForClockOn = true;
+                            if ( result.clockedOn ) {
+                                this.getClockState();
+                            }
+                            setTimeout(() => {
+                                this.tipSharedService.uiRouter.stateService.go(this.goingToStateWithoutSaving, this.goingToStateParam);
+                            }, 100);
+                        });
+                        transitionInfo.preventDefault();
+                    }
+                    break;
+                } else {
+                    super.cleanup();
+                    return true;
+                }
+                break;
+            case "tip:download":
+                doLogout = false;
+                break;
+            case "unloadHandler":
+                super.cleanup("unloadHandler");
+                break;
+            case "tip:logout":
+                super.cleanup();
+                doLogout = false;
+                break;
+        }
+        return doLogout;
+    }
 
     getCustomElementIdsFromUIConfig() {
         let params = {

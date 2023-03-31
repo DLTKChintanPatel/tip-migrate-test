@@ -11,6 +11,14 @@ import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService
 import { TcCreateResponseDTO } from 'src/sm_client/app/common/dataservice/dto/tcCreateResponseDTO.model';
 import { SfeFindWorkOrderListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/sfeFindWorkOrderRequestDTO.model';
 import { TipGridColumn } from '../../tipBasicComponents/grid/grid.types';
+import { ApproveDeviceApprovalRequestDTO } from 'src/sm_client/app/common/dataservice/dto/approveDeviceApprovalRequestDTO.model';
+import { DeviceApprovalRequestDTO } from 'src/sm_client/app/common/dataservice/dto/deviceApprovalRequestDTO.model';
+import { pwAdminRequestDTO } from 'src/sm_client/app/common/dataservice/dto/pwAdminRequestDTO.model';
+import { RecordLockingRequestDTO } from 'src/sm_client/app/common/dataservice/dto/recordLockingRequestDTO.model';
+import { UpdateDrillDownOperationsRequestDTO } from 'src/sm_client/app/common/dataservice/dto/updateDrillDownOperationsRequestDTO.model';
+import { OperationCodeRequestDTO } from 'src/sm_client/app/common/dataservice/dto/operationCodeRequestDTO.model';
+import { dateToFrmtDate, dateToFrmtDateDetailed } from 'src/sm_client/app/utils/dateUtils';
+import { showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
 @Injectable({
     providedIn: 'root' 
 })
@@ -146,6 +154,46 @@ export class TcDetailService {
     getItemMaster(params, hideLoadPanel: boolean){
         return this.angularDataService.getItemMaster(params, hideLoadPanel).pipe(map(response => response.body));
     }
+
+
+    getapproveDeviceApproval(params: ApproveDeviceApprovalRequestDTO){
+        return this.angularDataService.getapproveDeviceApproval(params).pipe(map(response => response.body));
+    }
+
+    getCheckDeviceApproval(params: DeviceApprovalRequestDTO){
+        return this.angularDataService.getCheckDeviceApproval(params).pipe(map(response => response.body));
+    }
+
+    getSnPwAdmin(params: pwAdminRequestDTO){
+        return this.angularDataService.getSnPwAdmin(params).pipe(map(response => response.body));
+    }
+
+    recordLockStatus(params: RecordLockingRequestDTO){
+        return this.angularDataService.recordLockStatus(params).pipe(map(response => response.body));
+    }
+
+    updateDrillDownOperations(params: UpdateDrillDownOperationsRequestDTO){
+        return this.angularDataService.updateDrillDownOperations(params).pipe(map(response => response.body));
+    }
+
+    getOperation(params: OperationCodeRequestDTO){
+        return this.angularDataService.getOperation(params).pipe(map(response => response.body));
+    }
+
+    lockRecord(params: RecordLockingRequestDTO){
+        return this.angularDataService.lockRecord(params).pipe(map(response => response.body));
+    }
+
+    updateRecordLockWithNewSession(params: RecordLockingRequestDTO){
+        return this.angularDataService.updateRecordLockWithNewSession(params).pipe(map(response => response.body));
+    }
+
+
+
+
+
+
+
 
     getLowerLevelGridColumns ( lang: Map<string, string>, userCanEdit?:any, domain?:any, isMassDataEntry?:any ) {
         $log.info( "getLowerLevelGridColumns: ", userCanEdit );
@@ -1776,11 +1824,7 @@ export class TcDetailService {
             }
         }
         thisScope.domain.tcLowerLevelList.push(...tcLowerLevelListForResultList);
-        // thisScope.mapSource = new DevExpress.data.DataSource( {
-        //     "store":    thisScope.domain.tcLowerLevelList,
-        //     "paginate": false
-        // } );
-        thisScope.domain.tcLowerLevelListGridDataSource.refresh();
+        thisScope.domain.tcLowerLevelListGridDataSource.refreshMapSource();
         //if (this.snUpperLevel.isConfigComplete == 'T') {
         //    this.userCanEditLower = false;
         //    thisScope.domain.tcLowerLevelListCanEdit = this.userCanEditLower;
@@ -2500,12 +2544,14 @@ export class TcDetailService {
         if (warningStringShelf) {
             thisScope.warningMessageYesNo = warningStringShelf;
             //angular.element('#warningMessageYesNoModal').modal('show');
-            thisScope.tipSharedService.messageDialogBoxAngularService.show(thisScope.warningMessage, thisScope.enums.MESSAGE_DIALOG_BOX.YESNO);
+            //thisScope.tipSharedService.messageDialogBoxAngularService.show(thisScope.warningMessageYesNo, thisScope.enums.MESSAGE_DIALOG_BOX.YESNO);
+            showModal('#warningMessageYesNoModal')
         }
         if (warningStringShelfWip) {
             thisScope.warningMessageYesNo = warningStringShelfWip;
             //angular.element('#warningMessageYesNoModal').modal('show');
-            thisScope.tipSharedService.messageDialogBoxAngularService.show(thisScope.warningMessage, thisScope.enums.MESSAGE_DIALOG_BOX.YESNO);
+            //
+            showModal('#warningMessageYesNoModal')//isScope.tipSharedService.messageDialogBoxAngularService.show(thisScope.warningMessageYesNo, thisScope.enums.MESSAGE_DIALOG_BOX.YESNO);
         }
         if ( invalidFields.length > 0 ) {
             thisScope.warningMessage = lang['FOLLOWING_FIELDS_ARE_INVALID + invalidFields'];
@@ -2574,7 +2620,8 @@ export class TcDetailService {
                     thisScope.warningMessageYesNo = thisScope.warningMessageYesNo + "\n" + lang['DO_YOU_WISH_TO_CONTINUE'];
                 }
                 //angular.element( '#warningMessageYesNoModal' ).modal( 'show' );
-                thisScope.tipSharedService.messageDialogBoxAngularService.show(thisScope.warningMessage, thisScope.enums.MESSAGE_DIALOG_BOX.YESNO);
+                //thisScope.tipSharedService.messageDialogBoxAngularService.show(thisScope.warningMessageYesNo, thisScope.enums.MESSAGE_DIALOG_BOX.YESNO);
+                showModal('#warningMessageYesNoModal')
             }
         }
     }
@@ -2642,14 +2689,14 @@ export class TcDetailService {
                     thisScope.domain.tcLowerLevelList.forEach( function ( element ) {
                         if ( element.isInserted || element.isModified || validateAll ) {
                             let row = lodash.cloneDeep(element);
-                            row.llComponentReleaseDate = typeof row.llComponentReleaseDate != 'string' ? thisScope.dateToFrmtDate(row.llComponentReleaseDate) : row.llComponentReleaseDate;
-                            row.llEffectStartDate = typeof row.llEffectStartDate != 'string' ? thisScope.dateToFrmtDate(row.llEffectStartDate) : row.llEffectStartDate;
-                            row.llEffectEndDate = typeof row.llEffectEndDate != 'string' ? thisScope.dateToFrmtDate(row.llEffectEndDate) : row.llEffectEndDate;
-                            row.dateConfirmed = typeof row.dateConfirmed != 'string' ? thisScope.dateToFrmtDate(row.dateConfirmed) : row.dateConfirmed;
-                            row.dateModified = typeof row.dateModified != 'string' ? thisScope.dateToFrmtDate(row.dateModified) : row.dateModified;
-                            row.shelfLifeExpiration = row.shelfLifeExpiration != undefined ? thisScope.dateToFrmtDate(row.shelfLifeExpiration) : row.shelfLifeExpiration;
-                            row.shelfLifeWipExpiration = row.shelfLifeWipExpiration != undefined ? thisScope.dateToFrmtDateDetailed(row.shelfLifeWipExpiration) : row.shelfLifeWipExpiration;
-                            row.dateQaConfirmed = typeof row.dateQaConfirmed != 'string' ? thisScope.dateToFrmtDate(row.dateQaConfirmed) : row.dateQaConfirmed;
+                            row.llComponentReleaseDate = typeof row.llComponentReleaseDate != 'string' ? dateToFrmtDate(row.llComponentReleaseDate) : row.llComponentReleaseDate;
+                            row.llEffectStartDate = typeof row.llEffectStartDate != 'string' ? dateToFrmtDate(row.llEffectStartDate) : row.llEffectStartDate;
+                            row.llEffectEndDate = typeof row.llEffectEndDate != 'string' ? dateToFrmtDate(row.llEffectEndDate) : row.llEffectEndDate;
+                            row.dateConfirmed = typeof row.dateConfirmed != 'string' ? dateToFrmtDate(row.dateConfirmed) : row.dateConfirmed;
+                            row.dateModified = typeof row.dateModified != 'string' ? dateToFrmtDate(row.dateModified) : row.dateModified;
+                            row.shelfLifeExpiration = row.shelfLifeExpiration != undefined ? dateToFrmtDate(row.shelfLifeExpiration) : row.shelfLifeExpiration;
+                            row.shelfLifeWipExpiration = row.shelfLifeWipExpiration != undefined ? dateToFrmtDateDetailed(row.shelfLifeWipExpiration) : row.shelfLifeWipExpiration;
+                            row.dateQaConfirmed = typeof row.dateQaConfirmed != 'string' ? dateToFrmtDate(row.dateQaConfirmed) : row.dateQaConfirmed;
                             rows.push(row);
                         }
                     }, this );

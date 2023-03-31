@@ -6,6 +6,7 @@ import { TipSharedService } from '../../sharedTools/tipSharedService.service';
 import { dateToFrmtDate, frmtDateToDate } from '../../utils/dateUtils';
 import { showModal } from '../../utils/htmlComponentUtils';
 import { isNullOrEmpty, isNullOrEmptyString, isNullOrUndefined } from '../../utils/objectUtils';
+import { firstValueFrom } from '../../utils/observableUtils';
 import BaseComponentController from '../baseComponent.controller';
 import { openPartNumberFindForm } from '../common/partNumberFindForm/partNumberFindForm.controller';
 import { TipDownloadFileComponent } from '../tipBasicComponents/tip-download-file/tip-download-file.component';
@@ -59,16 +60,16 @@ export class TraceableConfigurationCommonController extends BaseComponentControl
         }
         if ( !this.domain.snSetup ) {
             let self = this;
-            return this.dataService.getSnSetup().then( data => {
+            return firstValueFrom(this.traceableConfigurationService.getSnSetup()).then( data => {
                 $log.info( 'getSnSetup: ', data );
-                let message = data.data.message;
+                let message = data.message;
                 if ( message ) {
                     self.warningMessage = self.vari[0][message] ? self.vari[0][message] : message;
                     this.tipSharedService.messageDialogBoxAngularService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
-                    self.domain.snSetup = data.data.snSetup;
+                    self.domain.snSetup = data.snSetup;
                     if ( this.domain.externalDomain ) {
-                        this.domain.externalDomain.setSnSetup( data.data.snSetup );
+                        this.domain.externalDomain.setSnSetup( data.snSetup );
                     }
                 }
             } );
@@ -85,16 +86,16 @@ export class TraceableConfigurationCommonController extends BaseComponentControl
             let params = {
                 "businessUnit": this.userData.businessUnit
             };
-            return this.dataService.getSnPwAdmin( params ).then( data => {
+            return this.traceableConfigurationService.getSnPwAdmin( params ).subscribe( data => {
                 $log.info( 'getSnPwAdmin: ', data );
-                let message = data.data.message;
+                let message = data.message;
                 if ( message ) {
                     let warningMessage = this.getVariMessage(message);
                     this.tipSharedService.messageDialogBoxAngularService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
-                    this.domain.snPwadmin = data.data.snPwadmin;
+                    this.domain.snPwadmin = data.snPwadmin;
                     if ( this.domain.externalDomain ) {
-                        this.domain.externalDomain.snPwadmin = data.data.snPwadmin;
+                        this.domain.externalDomain.snPwadmin = data.snPwadmin;
                     }
                 }
             } );
@@ -461,12 +462,12 @@ export class TraceableConfigurationCommonController extends BaseComponentControl
             "businessUnit": this.userData.businessUnit
         };
         if (isNullOrUndefined(this.imSetup)) {
-            this.dataService.getTcmImSetup(params)
-                .then(data => {
-                    if (data.data.message) {
-                        this.messageDialogBoxService.show(data.data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
+            this.traceableConfigurationService.getTcmImSetup(params)
+                .subscribe(data => {
+                    if (data.message) {
+                        this.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
                     } else {
-                        this.imSetup = data.data.imSetup;
+                        this.imSetup = data.imSetup;
                     }
                     deferred.resolve();
                 });
@@ -490,14 +491,14 @@ export class TraceableConfigurationCommonController extends BaseComponentControl
                 "toolNum":      this.shelfLifeUpdateModalData.toolNum,
                 "businessUnit": this.userData.businessUnit
             };
-            this.dataService.findAssetNumberList(params).then(data => {
-                if (data.data.message) {
-                    this.tipSharedService.messageDialogBoxAngularService.show(this.getVariMessage(data.data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
+            this.traceableConfigurationService.findAssetNumberList(params).subscribe(data => {
+                if (data.message) {
+                    this.tipSharedService.messageDialogBoxAngularService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
                     return;
                 }
-                let valid = (data.data.gtMasterList && data.data.gtMasterList.length > 0);
+                let valid = (data.gtMasterList && data.gtMasterList.length > 0);
                 
-                 this.filterStockRoomLocationDropDownList(valid ? data.data.gtMasterList[0] : null);
+                 this.filterStockRoomLocationDropDownList(valid ? data.gtMasterList[0] : null);
             });
         } else {
             this.gtLocationList = [];
@@ -510,9 +511,9 @@ export class TraceableConfigurationCommonController extends BaseComponentControl
                 "businessUnit": gtMaster.businessUnit,
                 "toolNum":      gtMaster.toolNum
             };
-            this.dataService.getAssetToStockRoomLocationRelList(params)
-                .then(data => {
-                    data = data.data;
+            this.traceableConfigurationService.getAssetToStockRoomLocationRelList(params)
+                .subscribe(data => {
+                    data = data;
                     if (data.message) {
                         this.showWarningMessage(data.message);
                     } else {
@@ -545,14 +546,14 @@ export class TraceableConfigurationCommonController extends BaseComponentControl
     
     getClockState() {
         let self = this;
-        this.clockStatePromise = this.dataService.getSfeClockState().then(data => {
+        this.clockStatePromise = this.traceableConfigurationService.getSfeClockState().subscribe(data => {
             $log.info('getClockState: ', data);
-            if (data.data.message) {
-                self.warningMessage = self.getVariMessage(data.data.message);
+            if (data.message) {
+                self.warningMessage = self.getVariMessage(data.message);
                 this.tipSharedService.messageDialogBoxAngularService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
-                self.domain.sfeClockState = data.data.clock;
-                self.domain.externalDomain.sfeClockState = data.data.clock;
+                self.domain.sfeClockState = data.clock;
+                self.domain.externalDomain.sfeClockState = data.clock;
             }
         });
     }
@@ -614,11 +615,11 @@ export class TraceableConfigurationCommonController extends BaseComponentControl
                 deferred.resolve();
             }
         } else {
-            self.dataService.toolNumLookUp({
+            firstValueFrom(self.traceableConfigurationService.toolNumLookUp({
                 "toolNum":      self.shelfLifeUpdateModalData.toolNum,
                 "businessUnit": this.userData.businessUnit
-            }).then(data =>{
-                if (data.data.valid === false) {
+            })).then(data =>{
+                if (data.valid === false) {
                     if (self.imSetup.toolNumValidate === 'V') {
                         self.messageDialogBoxService.show(self.getVariMessage("ENTER_A_VALID_STORAGE_LOCATION"), self.enums.MESSAGE_DIALOG_BOX.OK);
                         deferred.reject();
@@ -688,18 +689,18 @@ export class TraceableConfigurationCommonController extends BaseComponentControl
             "businessUnit":      this.userData.businessUnit,
             'stockRoomLocation': this.shelfLifeUpdateModalData.stockRoomLocation
         };
-        return this.dataService.validateStockRoomLocation(params)
+        return firstValueFrom(this.traceableConfigurationService.validateStockRoomLocation(params))
             .then(data => {
-                if (data.data.message === "PLEASE_ENTER_A_VALID_STOCK_ROOM_LOCATION" || data.data.message === "LOCATION_RELATION_INVALID") {
-                    let warningMessage = this.vari[0][data.data.message];
+                if (data.message === "PLEASE_ENTER_A_VALID_STOCK_ROOM_LOCATION" || data.message === "LOCATION_RELATION_INVALID") {
+                    let warningMessage = this.vari[0][data.message];
                     warningMessage = warningMessage.replace("(%1%)", this.shelfLifeUpdateModalData.toolNum);
                     return  this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then( () => {
                     
                         ($(this.domain.stockRoomLocation.nativeElement) as any).focus();
                         return false;
                     });
-                } else if (data.data.message === "STOCK_ROOM_LOCATION_LOOKUP_WARN") {
-                    let warningMessage = this.vari[0][data.data.message];
+                } else if (data.message === "STOCK_ROOM_LOCATION_LOOKUP_WARN") {
+                    let warningMessage = this.vari[0][data.message];
                     return this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then( response => {
                         if (response === this.enums.MESSAGE_DIALOG_BOX.YES) {
                             return true;
@@ -802,9 +803,9 @@ export class TraceableConfigurationCommonController extends BaseComponentControl
                 "businessUnit": this.userData.businessUnit,
                 "status":       "A",
             };
-            this.dataService.listStockRoomLocation(params)
-                .then(data => {
-                    data = data.data;
+            this.traceableConfigurationService.listStockRoomLocation(params)
+                .subscribe(data => {
+                    data = data;
                     if (data.message) {
                         this.warningMessage = this.getVariMessage(data.message);
                         this.tipSharedService.messageDialogBoxAngularService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
@@ -822,11 +823,11 @@ export class TraceableConfigurationCommonController extends BaseComponentControl
     }
 
     getReportTypeList() {
-        this.dataService.getSnProcReportTypeList().then(data => {
-            this.domain.test = data.data.reportTypeList;
+        this.traceableConfigurationService.getSnProcReportTypeList().subscribe(data => {
+            this.domain.test = data.reportTypeList;
             if (!data.message) {
-                for (let i = 0; data.data.reportTypeList && i < data.data.reportTypeList.length; i++) {
-                    this.domain.reportTypeList.push(data.data.reportTypeList[i].snRptType);
+                for (let i = 0; data.reportTypeList && i < data.reportTypeList.length; i++) {
+                    this.domain.reportTypeList.push(data.reportTypeList[i].snRptType);
                 }
             }
         });

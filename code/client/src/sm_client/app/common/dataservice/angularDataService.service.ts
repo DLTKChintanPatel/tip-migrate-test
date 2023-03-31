@@ -2612,6 +2612,7 @@ import { SnParamsHistListResponseDTO } from './dto/snParamsHistListResponseDTO.m
 import { DeviceApprovalRequestDTO } from './dto/deviceApprovalRequestDTO.model';
 import { DeviceApprovalResponseDTO } from './dto/deviceApprovalResponseDTO.model';
 import { ApproveDeviceApprovalRequestDTO } from './dto/approveDeviceApprovalRequestDTO.model';
+import { UpdateDrillDownOperationsRequestDTO } from './dto/updateDrillDownOperationsRequestDTO.model';
 
 
 const HTTP = new WeakMap();
@@ -11313,6 +11314,16 @@ getSecGrpToRskTypeRelList(params: SecGrpRelListRequestDTO) {
     getSnUpperLevelHistory(params: TcGetRequestDTO) {
         return this.doPut<SnUpperLevelListRepsonseDTO>('deviceApproval/snUpperLevelHistory', params);
     }
+
+    updateDrillDownOperations (params: UpdateDrillDownOperationsRequestDTO) {
+        return this.doPut<BaseDTO>('traceableConfiguration/updateDrillDownOperations', params);
+    }
+
+    getSnProcReportTypeList() {
+        return this.doPut<SnProcReportTypeListDTO>('sn/getSnProcReportTypeList');
+    }
+
+   
 
 }
 

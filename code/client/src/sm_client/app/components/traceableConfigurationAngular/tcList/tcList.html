@@ -168,7 +168,7 @@
                 </div>
                 <div class="row">
                     <div class="col-md-6">
-                        <input type="text" class="form-control uppercase" [(ngModel)]="shelfLifeUpdateModalData.toolNum" [ngClass]="[{'required-field': imSetup.reqToolNum == 'T' }]">
+                        <input type="text" class="form-control uppercase" [(ngModel)]="shelfLifeUpdateModalData.toolNum" [ngClass]="{'required-field': imSetup.reqToolNum == 'T' }">
                         <span (click)="openAssetNumberFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                     </div>
                 </div>
