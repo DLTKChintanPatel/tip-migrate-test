@@ -2,7 +2,7 @@
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
-import TraceableConfigurationController from '../traceableConfiguration.controller';
+
 import GridController from '../../grid/grid.controller';
 import { getGridInstance, gridDoubleClick, getToolBarConfig,
     initGridStateStoring, getAllSortOptions } from '../../grid/grid.controller';

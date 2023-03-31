@@ -104,7 +104,7 @@ class TcListController extends TraceableConfigurationController {
             "addCol":       this.addCol
         };
 
-        //this.loadMapSource();
+        this.loadMapSource();
 
         if (this.domain.externalDomain) {
             this.getTcList();

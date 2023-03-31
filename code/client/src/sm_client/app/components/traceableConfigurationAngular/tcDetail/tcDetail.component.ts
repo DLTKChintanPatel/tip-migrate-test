@@ -1,20 +1,15 @@
 // LINT_TAG C095F2B2325A0EFCB9612DE07E05A91848D84D4DE3A7E6FF03569A27F7969472
 'use strict';
 import $log from 'hlog';
-import TraceableConfigurationController from '../traceableConfiguration.controller';
 import GridController from '../../grid/grid.controller';
-import { getGridInstance, gridClearFilter, getToolBarConfig, initGridStateStoring, gridGetSelectedRowsDataAll, gridSaveEditData, gridGetSelectedRowKeys } from '../../grid/grid.controller';
-import { openZoomMemoForm } from '../../common/zoomMemoForm/zoomMemoForm.controller';
-import { openPartNumberFindForm } from '../../common/partNumberFindForm/partNumberFindForm.controller';
 import { openOperationFindForm } from '../../common/operationFindForm/operationFindForm.controller';
-import { openSerialAssignFindForm } from '../../common/serialAssignFindForm/serialAssignFindForm.controller';
-import { openReceiverFindForm } from '../../common/receiverFindForm/receiverFindForm.controller';
+
 import { openWorkOrderFindForm } from '../../common/workOrderFindForm/workOrderFindForm.controller';
 import { openInventoryItemNumberFindForm } from '../../common/inventoryItemNumberFindForm/inventoryItemNumberFindForm.controller';
-import { openUidForm } from '../../common/uidForm/uidForm.controller';
+
 import { openAssetNumberFindForm } from '../../common/assetNumberFindForm/assetNumberFindForm.controller';
 import { openRiTraceSelect } from '../../common/riTraceSelect/riTraceSelect.controller';
-import { saveAttachmentBars, cancelAttachmentBars } from '../../attachmentBar/attachmentBar';
+
 import { openDataSegmentFindForm } from '../../common/dataSegmentFindForm/dataSegmentFindForm.controller';
 import lodash from 'lodash';
 import moment from 'moment';
@@ -24,12 +19,11 @@ import { LowerLevelResponseDTOExtended, TraceableConfigurationDomain } from '../
 import { NotificationService } from 'src/sm_client/app/common/notification/notification.svc';
 import { TraceableConfigurationCommonController } from '../traceableConfigurationCommon';
 import { AfterViewInit, Component, ElementRef, OnDestroy, OnInit, QueryList, ViewChild, ViewChildren } from '@angular/core';
-import angular from 'angular';
-import DevExpress from 'devextreme';
-import { message } from 'gulp-typescript/release/utils';
+
+
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import messageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
-import TcDetailController from '../../traceableConfiguration/tcDetail/tcDetail.controller';
+
+
 import { TipGridColumn, TipGridConfig } from '../../tipBasicComponents/grid/grid.types';
 import { firstValueFrom } from 'src/sm_client/app/utils/observableUtils';
 import { dateToFrmtDate, dateToFrmtDateDetailedWithoutAmPm, frmtDateDetailedToDate, frmtDateToDate } from 'src/sm_client/app/utils/dateUtils';
@@ -47,7 +41,7 @@ import { SerialAssignFindFormComponent } from '../../common/findFormAngular/seri
 import { WorkOrderFindFormComponent } from '../../common/findFormAngular/workOrderFindForm/workOrderFindForm.component';
 import { ReceiverFindFormComponent } from '../../common/findFormAngular/receiverFindForm/receiverFindForm.component';
 import { InventoryItemNumberFindFormComponent } from '../../common/findFormAngular/inventoryItemNumberFindForm/inventoryItemNumberFindForm.component';
-import assetNumberFindForm from '../../common/assetNumberFindForm/assetNumberFindForm';
+
 import { AssetNumberFindFormComponent } from '../../common/findFormAngular/assetNumberFindForm/assetNumberFindForm.component';
 import { TipUidFormComponent } from '../../common/uidFormAngular/tipUidForm.component';
 import { TipQaUiElement, TipQaUiEvent } from '../../tipBasicComponents/tip-qa-ui/tip-qa-ui.types';

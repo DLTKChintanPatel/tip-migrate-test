@@ -144,7 +144,8 @@ import { RiFaiModule } from "./riAdministration/riFai/riFai.module";
 import { SpecificCalibrationModule } from "./codeMaintenance/specificCalibration/specificCalibration.module";
 //import { TraceableConfigurationModule } from "./traceableConfiguration/traceableConfiguration.module";
 import { SnParamsModule } from "./serializedTestInspection/snModuleSetup/snParamsAngular/snParams.module";
-import { TraceableConfigurationModule } from "./traceableConfiguration/traceableConfiguration.module";
+import { TraceableConfigurationModule } from "./traceableConfigurationAngular/traceableConfiguration.module";
+
 
 @NgModule({
   imports: [
