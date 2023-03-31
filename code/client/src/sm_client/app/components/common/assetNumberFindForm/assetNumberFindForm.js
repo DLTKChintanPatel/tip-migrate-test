@@ -14,6 +14,7 @@ import SupplierFindForm from '../../common/supplierFindForm/supplierFindForm';
 import customerFindForm from '../../common/customerFindForm/customerFindForm';
 import assetFamilyFindForm from '../../common/assetFamilyFindForm/assetFamilyFindForm';
 import stockRoomLocFindForm from '../../common/stockRoomLocFindForm/stockRoomLocFindForm';
+import locationCodeFindForm from '../../common/locationFindForm/locationFindForm';
 import treeList from "../../treeList/treeList";
 import messageDialogBox from "../../messageDialogBox/messageDialogBox";
 
@@ -25,6 +26,7 @@ let assetNumberFindFormModule = angular.module('assetnumberfindform', [
     customerFindForm.name,
     assetFamilyFindForm.name,
     stockRoomLocFindForm.name,
+    locationCodeFindForm.name,
     treeList.name,
     messageDialogBox.name,
     assetFamilyFindForm.name

@@ -10,6 +10,7 @@ import { openSupplierFindForm } from '../../common/supplierFindForm/supplierFind
 import { openCustomerFindForm } from '../../common/customerFindForm/customerFindForm.controller';
 import { openAssetFamilyFindForm } from '../../common/assetFamilyFindForm/assetFamilyFindForm.controller';
 import { openStockRoomLocFindForm } from '../../common/stockRoomLocFindForm/stockRoomLocFindForm.controller';
+import { openLocationFindForm } from '../../common/locationFindForm/locationFindForm.controller';
 import TreeListController, { getTreeListInstance } from "../../treeList/treeList.controller";
 import lodash from "lodash";
 
@@ -578,6 +579,22 @@ class AssetNumberFindFormController {
         angular.element( '#assetFamilyQuery' ).modal( 'hide' );
         if (selectedRow && selectedRow[0].toolFamily) {
             this.findForm.toolFamily = selectedRow[0].toolFamily;
+        }
+    }
+
+    openLocationFindForm () {
+        this.findFormLoaded.locationCodeFindForm = true;
+        this.timeout(() => {
+            angular.element('#locationQuery').modal( 'show' );
+            openLocationFindForm(this);
+            this.hideSubModalEvent('locationQuery');
+        }, 0);
+    }
+
+    locationFindFormGridClickOK(selectedRow) {
+        angular.element( '#locationQuery' ).modal( 'hide' );
+        if (selectedRow && selectedRow.length > 0) {
+            this.findForm.locationCode = selectedRow[0].locateCode;
         }
     }
 
