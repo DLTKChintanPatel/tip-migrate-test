@@ -82,7 +82,7 @@
                         </div>
                     </div>
                 </div>
-                <form class="datasetDetails">
+                <div class="datasetDetails">
                     <div class="form-group col-md-3"  [hidden]="isFreeFormDataset">
                         <label for="datasetName" class="label-block"> {{ vari[0].DATASET_NAME }} </label>
                         <input type="text" class="form-control" [(ngModel)]="addDataSet.dataSetName" name="none" autocomplete="off">
@@ -90,7 +90,7 @@
                     <div class="form-group col-md-3" [hidden]="isFreeFormDataset">
                         <label for="dataSource" class="label-block"> {{ vari[0].DATA_SOURCE }} </label>
                         <select class="form-control" [(ngModel)]="addDataSet.dataSource" (ngModelChange)="onChangeOfDataSource()" >
-                            <option *ngFor="let options of dataSourcesData" value="{{option.qType}}"></option>
+                            <option *ngFor="let option of dataSourcesData" value="{{option.qType}}">{{option.displayName}}</option>
                         </select>
                     </div>
                     <div class="form-group col-md-3">
@@ -106,7 +106,7 @@
                             <option *ngFor="let option of frequencyIntervals" value="{{option.value}}">{{option.displayLabel}}</option>
                         </select>
                     </div>
-                </form>
+                </div>
                 <br/>
                 <div class="row" [hidden]="isFreeFormDataset">
                     <div class="col-md-2 col-sm-2 col-xs-2 pull-right">
@@ -271,16 +271,16 @@
                                             <label> {{vari[0].VALUES }}</label>
                                         </div>
                                         <div class="col-md-2 col-sm-2 col-xs-2">
-                                            <span><input size="8px" type="text" validate-number [disabled]="screenIsViewOnly" n [(ngModel)]="addDataSet.alarmHigh"> </span>
+                                            <span><input size="8px" type="text" validateNumber [disabled]="screenIsViewOnly" n [(ngModel)]="addDataSet.alarmHigh"> </span>
                                         </div>
                                         <div class="col-md-2 col-sm-2 col-xs-2">
-                                            <span><input size="8px" type="text" validate-number [disabled]="screenIsViewOnly" n [(ngModel)]="addDataSet.alertHigh"> </span>
+                                            <span><input size="8px" type="text" validateNumber [disabled]="screenIsViewOnly" n [(ngModel)]="addDataSet.alertHigh"> </span>
                                         </div>
                                         <div class="col-md-2 col-sm-2 col-xs-2">
-                                            <span><input size="8px" type="text" validate-number [disabled]="screenIsViewOnly" n [(ngModel)]="addDataSet.alertLow"> </span>
+                                            <span><input size="8px" type="text" validateNumber [disabled]="screenIsViewOnly" n [(ngModel)]="addDataSet.alertLow"> </span>
                                         </div>
                                         <div class="col-md-2 col-sm-2 col-xs-2">
-                                            <span><input size="8px" type="text" validate-number [disabled]="screenIsViewOnly" n [(ngModel)]="addDataSet.alarmLow"> </span>
+                                            <span><input size="8px" type="text" validateNumber [disabled]="screenIsViewOnly" n [(ngModel)]="addDataSet.alarmLow"> </span>
                                         </div>
                                     </div>
                                     <div class="row margin-btn-rows">
@@ -288,11 +288,11 @@
                                             <label> {{vari[0].TRENDS }}</label>
                                         </div>
                                         <div class="col-md-2 col-sm-2 col-xs-2">
-                                            <span><input size="8px" type="text" validate-number [disabled]="screenIsViewOnly" n [(ngModel)]="addDataSet.trendHigh"> </span>
+                                            <span><input size="8px" type="text" validateNumber [disabled]="screenIsViewOnly" n [(ngModel)]="addDataSet.trendHigh"> </span>
                                         </div>
                                         <div class="col-md-2 col-sm-2 col-xs-2"></div>
                                         <div class="col-md-2 col-sm-2 col-xs-2">
-                                            <span><input size="8px" type="text" validate-number [disabled]="screenIsViewOnly" n [(ngModel)]="addDataSet.trendLow"> </span>
+                                            <span><input size="8px" type="text" validateNumber [disabled]="screenIsViewOnly" n [(ngModel)]="addDataSet.trendLow"> </span>
                                         </div>
                                         <div class="col-md-2 col-sm-2 col-xs-2"></div>
                                     </div>
@@ -337,7 +337,7 @@
                             <div class="col-md-5">
                                 <label for="columnsToSelect" class="label-block"> {{ vari[0].COLUMNS_AVAILABLE}} </label>
                                 <select class="select-multiple-control" multiple [(ngModel)]="addDataSet.columnsToSelect">
-                                    <option *ngFor="let option of addDataSet.remainingColumns" value="{{option.id}}">{{getVariMessage(option.displayKey)}}</option>
+                                    <option *ngFor="let option of addDataSet.remainingColumns" [value]="option.id">{{getVariMessage(option.displayKey)}}</option>
 
                                 </select>
                             </div>
@@ -354,7 +354,7 @@
                             <div class="col-md-5">
                                 <label for="columnsSelected" class="label-block"> {{ vari[0].DRILLDOWN_COLUMNS}} </label>
                                 <select class="select-multiple-control" multiple [(ngModel)]="addDataSet.columnsSelected">
-                                    <option *ngFor="let option of addDataSet.selectedColumns" [disabled]="option.isDisabled" value="{{option.id}}">{{getVariMessage(option.displayKey)}}</option>
+                                    <option *ngFor="let option of addDataSet.selectedColumns" [disabled]="option.isDisabled" [value]="option.id">{{getVariMessage(option.displayKey)}}</option>
 
                                 </select>
                                 <br>
@@ -419,4 +419,4 @@
         </div>
     </div>
 
-<tip-notification-template-find-form [lang]="vari[0]" [moduleType]="'DASHBO'" (onOkClicked)="notificationTemplateGridClickOK($event)"></tip-notification-template-find-form>
+<tip-notification-template-find-form [lang]="vari[0]" [moduleType]="'DASHBO'" *ngIf="notificationFindForm.componentLoaded" (onOkClicked)="notificationTemplateGridClickOK($event)"></tip-notification-template-find-form>

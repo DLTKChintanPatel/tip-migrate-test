@@ -1,3 +1,4 @@
+import { Injectable } from "@angular/core";
 import { map } from "rxjs/operators";
 import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
 import { BaseRequestDTO } from "src/sm_client/app/common/dataservice/dto/baseRequestDTO.model";
@@ -8,7 +9,9 @@ import { GDashboardConfigWebQuery } from "src/sm_client/app/common/dataservice/u
 import { TipGridColumn } from "../../tipBasicComponents/grid/grid.types";
 
 
-
+@Injectable(
+    {providedIn: 'root'}
+)
 export class DataManagerService {
     constructor(private angularDataService: AngularDataService) {};
 
