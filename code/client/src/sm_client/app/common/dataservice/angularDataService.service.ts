@@ -2613,6 +2613,9 @@ import { RiResultToolUsageHistResponseDTO } from './dto/riResultToolUsageHistRes
 import { GetInspToLotQtyListRequestDTO } from './dto/getInspToLotQtyListRequestDTO.model';
 import { GetInspToLotQtyListResponseDTO } from './dto/getInspToLotQtyListResponseDTO.model';
 import { InspToLotQtySaveOrUpdateRequestDTO } from './dto/inspToLotQtySaveOrUpdateRequestDTO.model';
+import { GtIntervalResultRequestDTO } from './dto/gtIntervalResultRequestDTO.model';
+import { GtIntervalResultResponseListDTO } from './dto/gtIntervalResultResponseListDTO.model';
+import { SaveGtIntervalResultRequestDTO } from './dto/saveGtIntervalResultRequestDTO.model';
 import { GtProcessResponseDTO } from './dto/gtProcessResponseDTO.model';
 import { SaveUpdateGtProcessRequestDTO } from './dto/saveUpdateGtProcessRequestDTO.model';
 import { GtProcessRequestDTO } from './dto/gtProcessRequestDTO.model';
@@ -11377,6 +11380,14 @@ getSecGrpToRskTypeRelList(params: SecGrpRelListRequestDTO) {
 
     inspToLotQtySaveOrUpdate(params: InspToLotQtySaveOrUpdateRequestDTO) {
         return this.doPut<GetInspToLotQtyListResponseDTO>('cm/InspToLotQtySaveOrUpdate', params);
+    }
+
+    getMaintenanceDetailsHistoryList(params: GtIntervalResultRequestDTO) {
+        return this.doPut<GtIntervalResultResponseListDTO>('gt/getMaintenanceDetails', params).pipe(map(response => response.body));
+    }
+
+    saveOrUpdateGtIntervalResult(params: SaveGtIntervalResultRequestDTO) {
+        return this.doPut<SuccessDTO>('gt/saveOrUpdateMaintenanceDetails', params).pipe(map(response => response.body));
     }
 
     getgtProcessData(params: GtProcessRequestDTO) {
