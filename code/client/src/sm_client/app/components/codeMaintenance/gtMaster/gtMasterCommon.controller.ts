@@ -67,7 +67,7 @@ export class GtMasterCommonController extends BaseComponentController  {
         
         this.messageDialogBoxService = this.tipSharedService.messageDialogBoxAngularService;
         this.domain.enablePrintLable = false;
-        if (this.tipSharedService.stateInfoService.getCurrentState().includes("gtmasteridentification")) {
+        if (this.tipSharedService.uiRouter.globals.current.name.includes("gtmasteridentification")) {
             this.domain.enablePrintLable = true;
         }
         
