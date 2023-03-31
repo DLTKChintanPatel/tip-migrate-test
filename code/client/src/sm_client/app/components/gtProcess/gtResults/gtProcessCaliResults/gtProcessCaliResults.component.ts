@@ -61,14 +61,8 @@ import { gtToolCriteriaDTO } from 'src/sm_client/app/common/dataservice/dto/gtTo
 
 export class GtProcessCaliResultsComponent extends GtResultsCommonController implements OnInit, OnDestroy, AfterViewInit {
     messageDialogBoxService: MessageDialogBoxAngularService;
-    stdToolNumGridData: StandardToolUsedObj[];
-    stdToolNumGridContainer: GRID_CONTAINERS_GENERIC_NAMES;
-    stdToolNumGenericName: GRID_CONTAINERS_GENERIC_NAMES;
-    historyListGridContainer: GRID_CONTAINERS_GENERIC_NAMES;
-    historyListGenericName: GRID_CONTAINERS_GENERIC_NAMES;
     historyList: StandardToolUsedHistoryObj[];
     loadDataFlag: boolean;
-    stdToolNumGridConfig: TipGridConfig<any>;
     @ViewChild('stdToolNum') stdToolNumDataGrid: GridComponent;
     savedDataWarningMsgs: string[];
     userAcceptedAllWarnings: boolean;
@@ -79,16 +73,11 @@ export class GtProcessCaliResultsComponent extends GtResultsCommonController imp
     inspectorsRemarksSettings: TipAttachmentSettings;
     orignalCalibRec: GtUpdateCaliResultsRequestObj;
     gtMaster: GtMaster;
-    origStdToolNumGridData: StandardToolUsedObj[];
-    gridDataModified: boolean;
-    gtCalResultList: any[]; /* TODO: GtCalResult does not have memoText */
     lookUpUIElementById: any[];
     @ViewChild("inspectorRemarks") inspectorRemarksAttachmentBarComponent: TipAttachmentBarComponent;
-    stdToolNumGridHelper: GridHelper;
     auditListGridHelper: GridHelper;
     generalFields: TipQaUiElement[];
     passOrFailDropDownList: string[];
-    parentScope: any;
 
     supplierFindFormComponent = new LazyLoadedChildHelper<SupplierFindFormComponent>();
     locationFindFormCompnent = new LazyLoadedChildHelper<LocationFindFormComponent>();
@@ -98,7 +87,6 @@ export class GtProcessCaliResultsComponent extends GtResultsCommonController imp
     infoDrillDownComponent = new LazyLoadedChildHelper<TipInfoDrilldownComponent>();
     reassigneeFindFormComponent = new LazyLoadedChildHelper<ReassigneeFindFormComponent>();
     remarkText: string;
-    stdToolNumHistoryListGridConfig: TipGridConfig<any>;
     @ViewChild('stdToolNumHistory') stdToolNumHistoryDataGrid: GridComponent;
     warningYesNoMessage: string;
     critCodeString: string;
@@ -258,46 +246,6 @@ export class GtProcessCaliResultsComponent extends GtResultsCommonController imp
             this.currentCalibRec = {};
             this.orignalCalibRec = {};
             this.loadUILayouts();
-        }
-    }
-
-    getStandardToolNumbers(): void {
-        if (this.domain.gtSelectRow && this.domain.gtSelectRow.gtsn > 0 && this.domain.gtSelectRow.businessUnit) {
-            let params: GtProcCalibPmResultsRequestDTO = {
-                "gtsn":         this.domain.gtSelectRow.gtsn,
-                "businessUnit": this.domain.gtSelectRow.businessUnit
-            };
-            this.gtProcessCaliResultsService.getGtStdToolsUsed(params).subscribe(data =>{
-                if (data.message) {
-                    this.warningMessage = data.message;
-                    showModal('#gtCalibResultsWarningModal');
-                } else {
-                    this.stdToolNumGridData = data.standardToolUsedList || [];
-                    this.origStdToolNumGridData = lodash.cloneDeep(this.stdToolNumGridData);
-                    this.gridDataModified = false;
-                }
-            });
-        }
-    }
-
-    loadCalResults(): void {
-        if (this.domain.gtSelectRow && this.domain.gtSelectRow.gtsn > 0) {
-            let bu: string = this.domain.gtSelectRow.businessUnit ? this.domain.gtSelectRow.businessUnit : this.userData.businessUnit;
-            let params: GtCalResultRequestDTO = {
-                "gtsn":         this.domain.gtSelectRow.gtsn,
-                "businessUnit": bu
-            };
-            this.gtProcessCaliResultsService.getGtCalResultList(params).subscribe(data => {
-                $log.info("getGtCalResultList result: ", data);
-                if (data.message) {
-                    this.warningMessage = data.message;
-                    showModal('#gtPrevMaintResultsWarningModal');
-                } else {
-                    this.gtCalResultList = data.calResults || [];
-                }
-            });
-        } else {
-            this.gtCalResultList = [];
         }
     }
 
@@ -1806,7 +1754,7 @@ export class GtProcessCaliResultsComponent extends GtResultsCommonController imp
         this.showInfoDrilldownFrom(this.currentCalibRec.supplier, this.getVariMessage('SUPPLIER'), INFO_DRILLDOWN_TYPE.SUPPLIER, this.currentCalibRec.siteCode);
     }
 
-    showInfoDrilldownFrom(fieldData, caption, type, fieldData2): void {
+    showInfoDrilldownFrom(fieldData, caption: string, type: INFO_DRILLDOWN_TYPE, fieldData2): void {
         if (!isNullOrEmpty(fieldData) && type != null) {
             let params: InfoDrilldownRequestDTO = {
                 "drilldownValue":  fieldData,

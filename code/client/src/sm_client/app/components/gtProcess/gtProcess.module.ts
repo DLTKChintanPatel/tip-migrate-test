@@ -12,6 +12,7 @@ import { GtProcessToolCriteriaModule } from "./gtProcessToolCriteria/gtProcessTo
 import { GtProcessPmResultModule } from "./gtProcessPmResult/gtProcessPmResult.module";
 import { GtProcessListModule } from "./gtProcessList/gtProcessList.module";
 import { GtProcessCaliResultsModule } from "./gtResults/gtProcessCaliResults/gtProcessCaliResults.module";
+import { GtProcessPmResultsModule } from "./gtResults/gtProcessPmResults/gtProcessPmResults.module";
 
 @NgModule({
   imports: [
@@ -30,6 +31,7 @@ import { GtProcessCaliResultsModule } from "./gtResults/gtProcessCaliResults/gtP
     GtProcessPmResultModule,
     GtProcessListModule,
     GtProcessCaliResultsModule,
+    GtProcessPmResultsModule,
   ],
   declarations: [ GtProcess ],
   entryComponents: []

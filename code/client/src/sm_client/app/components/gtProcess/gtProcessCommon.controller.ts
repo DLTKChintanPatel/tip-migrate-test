@@ -403,7 +403,7 @@ export class GtProcessCommonController extends BaseComponentController {
         //});
     }
 
-    subscribeRecordLockUpdate(gtRecord) {
+    subscribeRecordLockUpdate(gtRecord: any): void {
         //GT process is implemented differently than other module.
         if (this.notificationService) {
             if (gtRecord && gtRecord.gtsn > 0) {
@@ -659,7 +659,7 @@ export class GtProcessCommonController extends BaseComponentController {
         }
     }
 
-    checkRecordLockStatus(lockSn) {
+    checkRecordLockStatus(lockSn: any): Promise<any> {
         this.domain.lockedByOther = false;
         this.domain.recordLockStatusMessage = "";
         let params = {

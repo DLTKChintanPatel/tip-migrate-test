@@ -17,6 +17,11 @@ import { GtProcessService } from "../gtProcess.service";
 import { GtProcessCommonController } from "../gtProcessCommon.controller";
 import { GtResultsService } from "./gtResults.service";
 import { NotificationService } from 'src/sm_client/app/common/notification/notification.svc';
+import { StandardToolUsedObj } from 'src/sm_client/app/common/dataservice/dto/standardToolUsedObj.model';
+import { GtProcCalibPmResultsRequestDTO } from 'src/sm_client/app/common/dataservice/dto/gtProcCalibPmResultsRequestDTO.model';
+import { GtCalResultRequestDTO } from 'src/sm_client/app/common/dataservice/dto/gtCalResultRequestDTO.model';
+import { GRID_CONTAINERS_GENERIC_NAMES } from '../../common/enums-angular';
+import { GridHelper } from '../../tipBasicComponents/grid/gridHelper.util';
 
 // For handling the common functionality
 
@@ -24,6 +29,18 @@ export class GtResultsCommonController extends GtProcessCommonController {
     auditListGridConfig: TipGridConfig<any>;
     currentPrevMaintRec: any; // TODO: type check
     currentCalibRec: any;
+    stdToolNumGridData: StandardToolUsedObj[];
+    origStdToolNumGridData: StandardToolUsedObj[];
+    gridDataModified: boolean;
+    gtCalResultList: any[];
+    stdToolNumGridContainer : GRID_CONTAINERS_GENERIC_NAMES;
+    stdToolNumGenericName : GRID_CONTAINERS_GENERIC_NAMES;
+    historyListGridContainer: GRID_CONTAINERS_GENERIC_NAMES;
+    historyListGenericName: GRID_CONTAINERS_GENERIC_NAMES;
+    stdToolNumGridHelper: GridHelper;
+    stdToolNumGridConfig: TipGridConfig<any>;
+    stdToolNumHistoryListGridConfig: TipGridConfig<any>;
+    parentScope: any;
     
     constructor(public name: string, public domain: GtProcessDomain, public gtResultsService: GtResultsService,
         public tipSharedService: TipSharedService, public gtProcessService: GtProcessService, public notificationService: NotificationService) {
@@ -31,7 +48,7 @@ export class GtResultsCommonController extends GtProcessCommonController {
 
     }
 
-    enableDisableShowHideFields(lookUpUIElementById, gtMasterRec, recordType, pmSchedList): void {
+    enableDisableShowHideFields(lookUpUIElementById: any, gtMasterRec: any, recordType: string, pmSchedList: any[]): void {
         let gtTypeObj = this.domain.gtType;
         if (this.domain.gtSelectRow && (this.domain.gtSelectRow.inspStatus == "S" || this.domain.gtSelectRow.inspStatus == "C")) {
             if (gtTypeObj) {
@@ -353,5 +370,45 @@ export class GtResultsCommonController extends GtProcessCommonController {
 
     getUserCanViewPage ( thisScope, normalTab ): boolean {
         return ( !thisScope.objectIsEmpty( normalTab ) && normalTab.accessType != 'N' );
+    }
+
+    getStandardToolNumbers(): void {
+        if (this.domain.gtSelectRow && this.domain.gtSelectRow.gtsn > 0 && this.domain.gtSelectRow.businessUnit) {
+            let params: GtProcCalibPmResultsRequestDTO = {
+                "gtsn":         this.domain.gtSelectRow.gtsn,
+                "businessUnit": this.domain.gtSelectRow.businessUnit
+            };
+            this.gtResultsService.getGtStdToolsUsed(params).subscribe(data =>{
+                if (data.message) {
+                    this.warningMessage = data.message;
+                    showModal('#gtCalibResultsWarningModal');
+                } else {
+                    this.stdToolNumGridData = data.standardToolUsedList || [];
+                    this.origStdToolNumGridData = lodash.cloneDeep(this.stdToolNumGridData);
+                    this.gridDataModified = false;
+                }
+            });
+        }
+    }
+
+    loadCalResults(): void {
+        if (this.domain.gtSelectRow && this.domain.gtSelectRow.gtsn > 0) {
+            let bu: string = this.domain.gtSelectRow.businessUnit ? this.domain.gtSelectRow.businessUnit : this.userData.businessUnit;
+            let params: GtCalResultRequestDTO = {
+                "gtsn":         this.domain.gtSelectRow.gtsn,
+                "businessUnit": bu
+            };
+            this.gtResultsService.getGtCalResultList(params).subscribe(data => {
+                $log.info("getGtCalResultList result: ", data);
+                if (data.message) {
+                    this.warningMessage = data.message;
+                    showModal('#gtPrevMaintResultsWarningModal');
+                } else {
+                    this.gtCalResultList = data.calResults || [];
+                }
+            });
+        } else {
+            this.gtCalResultList = [];
+        }
     }
 }

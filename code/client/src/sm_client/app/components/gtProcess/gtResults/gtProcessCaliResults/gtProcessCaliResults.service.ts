@@ -36,16 +36,6 @@ export class GtProcessCaliResultsService {
             .pipe(map(response => response.body));
     }
 
-    getGtCalResultList(request: GtCalResultRequestDTO): Observable<GtCalResultResponseDTO> {
-        return this.angularDataService.getGtCalResultList(request)
-            .pipe(map(response => response.body));
-    }
-
-    getGtStdToolsUsed(request: GtProcCalibPmResultsRequestDTO): Observable<StandardToolUsedResponseList> {
-        return this.angularDataService.getGtStdToolsUsed(request)
-            .pipe(map(response => response.body));
-    }
-
     getGtStdToolsUsedHistoryList(request: GtProcCalibPmResultsRequestDTO): Observable<StandardToolUsedHistoryResponseDTO> {
         return this.angularDataService.getGtStdToolsUsedHistoryList(request)
             .pipe(map(response => response.body));
