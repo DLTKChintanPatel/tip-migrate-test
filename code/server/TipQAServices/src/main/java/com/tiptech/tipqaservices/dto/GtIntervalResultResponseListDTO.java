@@ -2,12 +2,14 @@
 
 package com.tiptech.tipqaservices.dto;
 
+import com.fasterxml.jackson.annotation.JsonProperty;
 import com.tiptech.tipqadatamodel.domain.GtIntervalResult;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import java.util.List;
 
 
 public class GtIntervalResultResponseListDTO extends BaseDTO{
+    @JsonProperty("gtIntervalResultList")
     private List<GtIntervalResult> gtIntervalResultList;
     
     public List<GtIntervalResult> getIntervalResultList(){
