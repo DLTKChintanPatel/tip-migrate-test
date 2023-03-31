@@ -112,11 +112,11 @@ export class GtMasterPropertyRecordComponent extends GtMasterCommonController im
             this.tipSharedService.uiRouter.stateService.go(this.stateName, {}, { "reload": this.stateName });
         } );
 
-        this.subscribeToEventQueueService(this.gtTypeDomain, 'SELECTED_ROW_CHANGED', () => {        // TODO: asif changed this event name
+        this.subscribeToEventQueueService(this.gtTypeDomain, 'SELECTED_ROW_CHANGED', () => {
             this.tipSharedService.uiRouter.stateService.go(this.stateName, {}, { "reload": this.stateName });
         } );
 
-        this.subscribeToEventQueueService(this.gtTypeDomain, 'SAVE_CONFIGURATION', () => {       // TODO: asif changed the event name
+        this.subscribeToEventQueueService(this.gtTypeDomain, 'SAVE_CONFIGURATION', () => {
             this.saveConfiguration();
         } );
 

@@ -36,7 +36,6 @@ interface ExtendedGtPreventMaintenance extends GtPreventMaintenance {
     templateUrl: './gtMasterPreventiveMaintenance.html'
 })
 export class GtMasterPreventiveMaintenanceComponent extends GtMasterCommonController implements OnInit, OnDestroy, AfterViewInit {
-    oldRecord: any;
     tabViewOnly: boolean;
     preventiveMaintenanceDataEdited: boolean;
     preventiveMaintenanceGridContainer: string;
@@ -81,7 +80,6 @@ export class GtMasterPreventiveMaintenanceComponent extends GtMasterCommonContro
 
     ngOnInit(): void {
         super.onInit();
-        this.oldRecord = {};
         this.tabViewOnly = !this.doesUserHaveEditAccessOnTab("GTtsPreventiveMaintenance232");
         this.preventiveMaintenanceDataEdited = false;
         this.preventiveMaintenanceGridContainer = GRID_CONTAINERS_GENERIC_NAMES.GT_PREVENTIVE_MAINTENANCE_GRID_CONTAINER;
@@ -407,10 +405,6 @@ export class GtMasterPreventiveMaintenanceComponent extends GtMasterCommonContro
         return gridConfig;
     }
 
-    allowEditBasedOnCondition() {
-
-    }
-
     getIntervalTypes() {
         let params: GtIntervalRequestDTO = {
             "rstatus":       "A",
@@ -616,10 +610,6 @@ export class GtMasterPreventiveMaintenanceComponent extends GtMasterCommonContro
             this.currentSelectedRecord.VNumber = selectedRows[0].supplierNumber;
             this.dataModified();
         }
-    }
-
-    validateSupplierAndGetSiteCodes() {
-        //Do nothing
     }
 
     showMaintenanceDetails() {

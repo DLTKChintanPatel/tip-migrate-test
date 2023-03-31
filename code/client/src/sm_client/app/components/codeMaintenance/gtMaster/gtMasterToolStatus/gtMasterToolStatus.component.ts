@@ -105,7 +105,6 @@ export class GtMasterToolStatusComponent extends GtMasterCommonController implem
 
         if (this.tipSharedService.stateInfoService.getCurrentState().includes('gttypeuiconfig')) {
             this.isFromGtMasterUIConfig = true;
-            
             this.gtType = this.gtTypeDomain.gtType;
             this.setLanguageFromUiConfiguration();
         }
@@ -128,11 +127,11 @@ export class GtMasterToolStatusComponent extends GtMasterCommonController implem
             this.tipSharedService.uiRouter.stateService.go(this.stateName, {}, { "reload": this.stateName });
         });
 
-        this.subscribeToEventQueueService(this.gtTypeDomain, 'SELECTED_ROW_CHANGED', () => {      //  TODO: asif changed this event name
+        this.subscribeToEventQueueService(this.gtTypeDomain, 'SELECTED_ROW_CHANGED', () => {
             this.tipSharedService.uiRouter.stateService.go(this.stateName, {}, { "reload": this.stateName });
         });
 
-        this.subscribeToEventQueueService(this.gtTypeDomain, 'SAVE_CONFIGURATION', () => {      // TODO: asif changed this event name
+        this.subscribeToEventQueueService(this.gtTypeDomain, 'SAVE_CONFIGURATION', () => {
             this.saveConfiguration();
         });
 
@@ -213,14 +212,6 @@ export class GtMasterToolStatusComponent extends GtMasterCommonController implem
             }
         ]
     }
-
-    // warningMessOkClick() {
-    //     let action = this.warningMessOkClickAction;
-    //     this.warningMessOkClickAction = null;
-    //     if (action) {
-    //         action();
-    //     }
-    // }
 
     activate() {
         super.activate();

@@ -352,19 +352,11 @@ export class GtMasterStandardToolNumberRelationComponent extends GtMasterCommonC
                 } else {
                     this.warningMessage = this.vari[0].DUPLICATE_STANDARD_TOOL_NUM_WARN;
                     this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
-                    // if (data[i].gtMasterPk == 0) {
-                    //     //this.setParamOnError();
-
-                    // } else {
-                    //     this.multiSelectProgramFindForm = false;
-                    // }
                 }
             } else {
-                // eslint-disable-next-line no-redeclare
                 let exists = true;
                 this.warningMessage = this.vari[0].ENTER_VALID_STANDARD_TOOL_NUMBER;
                 this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
-                //this.setParamOnError();
             }
         }
         if (params.gtStdUsedRequestList.length > 0) {
@@ -463,9 +455,6 @@ export class GtMasterStandardToolNumberRelationComponent extends GtMasterCommonC
             this.multiSelectProgramFindForm = false;
             let datagrid = this.gridStandardListGridComponent.getGridInstance();
             this.LocationGridkey = datagrid.getKeyByRowIndex(index);
-            // if (this.relationDataEdited && this.LocationGridkey != this.currentTestStationSelectedRecord) {
-            //     return;
-            // }
             this.gridDataCopyBeforeInserting = lodash.cloneDeep(this.standardToolNumListGridData);
             this.oldRecord = this.LocationGridkey;
             this.multiSelectProgramFindForm = false;

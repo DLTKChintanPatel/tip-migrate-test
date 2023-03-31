@@ -24,36 +24,14 @@ import { GtMasterHistResponseDTO } from "src/sm_client/app/common/dataservice/dt
 
 export type GtMasterDomainEventType = "SAVE_DATA" | "CANCEL_DATA" | "DELETE_DATA" | "RECORD_CHANGED" | "GT_MASTER_PRINT_LABELS" | "SET_WARNING_MESS" | "DATA_MODIFIED";
 
-
 type modifiedProperties = "dateModified" | "lastActivityDate" | "lastCalDate" | "calDueDate" | "purchaseDate" | "contractAuthDate" | "contractPostDate" 
     | "invDate" | "invRefDocDate" | "invPostDate" | "dateService" | "dueDate" | "freqChangeDate" | "recalcCalStatusDate" | "pmDueDate"
     | "statusCodeDate" | "delinqNoticeDate" | "escCalibDate" | "escTransDate" | "dateConfirmed";
-
-
-// type modifiedPropertiesForGtMaster = "statusCodeDate" | "delinqNoticeDate" | "escCalibDate" | "escTransDate" | "dateConfirmed";
 
 export interface StroageType {
     storageType: string;
     storageTypeDesc: string;
 }
-
-// export interface ExtendedGtMasterResponseDTO extends Omit<GtMasterResponseDTO, modifiedProperties> {
-//     dateModified?: string | Date;
-//     lastActivityDate?: string | Date;
-//     lastCalDate?: string | Date;
-//     calDueDate?: string | Date;
-//     purchaseDate?: string | Date;
-//     contractAuthDate?: string | Date;
-//     contractPostDate?: string | Date;
-//     invDate?: string | Date;
-//     invRefDocDate?: string | Date;
-//     invPostDate?: string | Date;
-//     dateService?: string | Date;
-//     dueDate?: string | Date;
-//     freqChangeDate?: string | Date;
-//     recalcCalStatusDate?: string | Date;
-//     pmDueDate?: string | Date;
-// }
 
 export interface ExtendedGtMaster extends Omit<GtMasterResponseDTO, modifiedProperties> {
     dateModified?: string | Date;

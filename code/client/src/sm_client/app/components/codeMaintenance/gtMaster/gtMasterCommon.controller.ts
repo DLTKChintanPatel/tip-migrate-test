@@ -35,6 +35,7 @@ import { CustomElementDTO } from 'src/sm_client/app/common/dataservice/dto/custo
 import { MESSAGE_DIALOG_BOX } from '../../common/enums-angular';
 import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
 import { DataSegmentFindFormComponent, DataSegmentFindFormEvent } from '../../common/findFormAngular/dataSegmentFindForm/dataSegmentFindForm.component';
+import { GtCustomData } from 'src/sm_client/app/common/dataservice/domain/gtCustomData.model';
 
 export class GtMasterCommonController extends BaseComponentController  {
     gtType: GtType;
@@ -750,7 +751,7 @@ export class GtMasterCommonController extends BaseComponentController  {
     }
 
     /**Assign database data to element to display on screen */
-    assignCustomDataToElement ( dataFromDb ) {
+    assignCustomDataToElement ( dataFromDb: GtCustomData[] ) {
         if ( dataFromDb && dataFromDb.length > 0 ) {
             for ( let i = 0; i < dataFromDb.length; i++ ) {
                 for ( let key of this.lookUpUIElementById.keys() ) {
@@ -889,7 +890,6 @@ export class GtMasterCommonController extends BaseComponentController  {
         // this.domain.gtMaster.recalcCalStatusDate
         //just default record to date no need to force user to put in date
         //this.setElementState("recalcCalStatusDate", gtPwadmin.allowEditRecalcDueDate == 'T' ? 'F' : 'T', "O", this.domain.gtMaster.recalcCalDue);
-        // this.dataModified(); TODO: check it. fouond no dataModiified method
         this.domain.dispatchEvent('DATA_MODIFIED');
     }
 
@@ -1212,7 +1212,7 @@ export class GtMasterCommonController extends BaseComponentController  {
         return currentDate;
     }
 
-    navToFormViewTab( forceReload?, params? ) {
+    navToFormViewTab( forceReload?: boolean, params? ) {
         let pagePath = 'app.gtmaster.gtmasteridentification';
         if (forceReload) {
             this.tipSharedService.uiRouter.stateService.go(pagePath, params, { "reload": pagePath } );
@@ -1223,6 +1223,5 @@ export class GtMasterCommonController extends BaseComponentController  {
 
     dataModified(self) {
         // placeholder method
-        console.log('lkkjj');
     }
 }
