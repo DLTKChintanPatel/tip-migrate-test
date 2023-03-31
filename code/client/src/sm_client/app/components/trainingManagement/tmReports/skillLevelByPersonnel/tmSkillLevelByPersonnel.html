@@ -1,8 +1,12 @@
 <!-- --ignore-html-conversion -->
 <div class="white-bk">
     <div class="row">
-        <div class="col-md-8 col-sm-6">
+        <div class="col-md-6 col-sm-6">
             <h4>{{ vari[0].SKILL_LEVEL_BY_PERSONNEL}}</h4>
+        </div>
+        <div class="col-md-2">
+            <dx-check-box [(ngModel)]="queryActive" (onValueChanged)="checkBoxToggled($event)"></dx-check-box> 
+            <label>{{vari[0].ACTIVE_LOGIN_ID}}</label> 
         </div>
         <div class="col-md-4">
             <div class="pull-right">
