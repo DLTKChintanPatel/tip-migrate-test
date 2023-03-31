@@ -20,85 +20,90 @@
         </tip-admin-ui-drawer>
         <div class="row">
             <div class="col-md-12">
-                <tip-ui-sortable
-                    connectWith="#SMReportSetupParentId .tipitem" 
-                    className="row tipitem margin-betn-divs"
-                    [(list)]="criticalView"
-                    [options]="sortableOptionsCriticalView"
-                    *ngIf="isFromSupplierCategoryUIConfig || (criticalView && criticalView.length > 0)">
-                    <div *ngFor="let element of criticalView"
-                        class="tip-ui-sortable-item"
-                        [ngClass]="{'form-group col-xs-12 col-sm-6 col-md-4 col-lg-3': element.isVisible}" >
-                        <tip-qa-ui [lang]="vari[0]" [element]="element"></tip-qa-ui>
-                    </div>
-                    <div style="clear: both;"></div>
-                </tip-ui-sortable>
+                <fieldset class="scheduler-border tipitem">
+                    <legend class="scheduler-border" attr.title="{{vari[0].RATING_LETTER_CONTACT}}">{{vari[0].RATING_LETTER_CONTACT}}</legend>
+                    <tip-ui-sortable
+                        connectWith="#SMReportSetupParentId .tipitem" 
+                        [(list)]="criticalView"
+                        [options]="sortableOptionsCriticalView"
+                        *ngIf="isFromSupplierCategoryUIConfig || (criticalView && criticalView.length > 0)">
+                        <div *ngFor="let element of criticalView"
+                            class="tip-ui-sortable-item"
+                            [ngClass]="{'form-group col-xs-12 col-sm-6 col-md-4 col-lg-3': element.isVisible}" >
+                            <tip-qa-ui [lang]="vari[0]" [element]="element"></tip-qa-ui>
+                        </div>
+                        <div style="clear: both;"></div>
+                    </tip-ui-sortable>
+                </fieldset>
             </div>
         </div> 
         <div class="row">
             <div class="col-md-5">
-                <tip-ui-sortable
-                    connectWith="#SMReportSetupParentId .tipitem" 
-                    className="row tipitem margin-betn-divs"
-                    [(list)]="targetView"
-                    [options]="sortableOptionTargetView"
-                    *ngIf="isFromSupplierCategoryUIConfig || (targetView && targetView.length > 0)">
-                    <div *ngFor="let element of targetView"
-                        class="tip-ui-sortable-item"
-                        [ngClass]="{'form-group col-xs-12 col-sm-6 col-md-4 col-lg-3': element.isVisible}" >
-                    <tip-qa-ui [lang]="vari[0]" [element]="element"></tip-qa-ui>
-                    </div>
-                    <div style="clear: both;"></div>
-                </tip-ui-sortable>  
-            </div>
-            <div class="col-md-3">
+                <fieldset class="scheduler-border tipitem">
+                    <legend class="scheduler-border" attr.title="{{vari[0].TARGET}}">{{vari[0].TARGET}}</legend>
                     <tip-ui-sortable
-                        connectWith="#SMReportSetupParentId .tipitem" 
-                        className="row tipitem margin-betn-divs"
-                        [(list)]="printView"
-                        [options]="sortableOptionPrintView"
-                        *ngIf="isFromSupplierCategoryUIConfig || (printView && printView.length > 0)">
-                        <div *ngFor="let element of printView"
+                        connectWith="#SMReportSetupParentId .tipitem"
+                        [(list)]="targetView"
+                        [options]="sortableOptionTargetView"
+                        *ngIf="isFromSupplierCategoryUIConfig || (targetView && targetView.length > 0)">
+                        <div *ngFor="let element of targetView"
                             class="tip-ui-sortable-item"
                             [ngClass]="{'form-group col-xs-12 col-sm-6 col-md-4 col-lg-3': element.isVisible}" >
-                            <tip-qa-ui [lang]="vari[0]" [element]="element"></tip-qa-ui>
-                            </div>
-                            <div style="clear: both;"></div>
-                    </tip-ui-sortable>
-                    <div style="clear: both;"></div>
-                
+                        <tip-qa-ui [lang]="vari[0]" [element]="element"></tip-qa-ui>
+                        </div>
+                        <div style="clear: both;"></div>
+                    </tip-ui-sortable>  
+                </fieldset>
             </div>
-            <div class="col-md-4">
+            <div class="col-md-3">
                 <tip-ui-sortable
                     connectWith="#SMReportSetupParentId .tipitem" 
-                    className="row tipitem margin-betn-divs"
-                    [(list)]="destinationView"
-                    [options]="sortableOptionDestinationView"
-                    *ngIf="isFromSupplierCategoryUIConfig || (destinationView && destinationView.length > 0)">
-                    <div *ngFor="let element of destinationView"
+                    [(list)]="printView"
+                    [options]="sortableOptionPrintView"
+                    *ngIf="isFromSupplierCategoryUIConfig || (printView && printView.length > 0)">
+                    <div *ngFor="let element of printView"
                         class="tip-ui-sortable-item"
                         [ngClass]="{'form-group col-xs-12 col-sm-6 col-md-4 col-lg-3': element.isVisible}" >
-                    <tip-qa-ui [lang]="vari[0]" [element]="element"></tip-qa-ui>
-                    </div>
-                    <div style="clear: both;"></div>
+                        <tip-qa-ui [lang]="vari[0]" [element]="element"></tip-qa-ui>
+                        </div>
+                        <div style="clear: both;"></div>
                 </tip-ui-sortable>
+            </div>
+            <div class="col-md-4">
+                <fieldset class="scheduler-border tipitem">
+                    <legend class="scheduler-border" attr.title="{{vari[0].DESTINATION}}">{{vari[0].DESTINATION}}</legend>
+                    <tip-ui-sortable
+                        connectWith="#SMReportSetupParentId .tipitem" 
+                        [(list)]="destinationView"
+                        [options]="sortableOptionDestinationView"
+                        *ngIf="isFromSupplierCategoryUIConfig || (destinationView && destinationView.length > 0)">
+                        <div *ngFor="let element of destinationView"
+                            class="tip-ui-sortable-item"
+                            [ngClass]="{'form-group col-xs-12 col-sm-6 col-md-4 col-lg-3': element.isVisible}" >
+                        <tip-qa-ui [lang]="vari[0]" [element]="element"></tip-qa-ui>
+                        </div>
+                        <div style="clear: both;"></div>
+                    </tip-ui-sortable>
+                </fieldset>
             </div>
         </div> 
         <div class="row">
             <div class="col-md-12">
-                <tip-ui-sortable
-                    connectWith="#SMReportSetupParentId .tipitem" 
-                    className="row tipitem margin-betn-divs"
-                    [(list)]="ratingAlertView"
-                    [options]="sortableOptionsCriticalView"
-                    *ngIf="isFromSupplierCategoryUIConfig || (ratingAlertView && ratingAlertView.length > 0)">
-                    <div *ngFor="let element of ratingAlertView"
-                            class="tip-ui-sortable-item"
-                            [ngClass]="{'form-group col-xs-12 col-sm-6 col-md-4 col-lg-3': element.isVisible}" >
-                    <tip-qa-ui [lang]="vari[0]" [element]="element"></tip-qa-ui>
-                    </div>
-                    <div style="clear: both;"></div>
-                </tip-ui-sortable>
+                <fieldset class="scheduler-border tipitem" ui-sortable="sortableOptionsRatingAlertView" ng-model="ratingAlertView">
+                    <legend class="scheduler-border" attr.title="{{vari[0].RATING_ALERT_NOTIFICATION_REPORT}}">{{vari[0].RATING_ALERT_NOTIFICATION_REPORT}}</legend>
+                    <tip-ui-sortable
+                        connectWith="#SMReportSetupParentId .tipitem" 
+                        [(list)]="ratingAlertView"
+                        [options]="sortableOptionsCriticalView"
+                        *ngIf="isFromSupplierCategoryUIConfig || (ratingAlertView && ratingAlertView.length > 0)">
+                        <div *ngFor="let element of ratingAlertView"
+                                class="tip-ui-sortable-item"
+                                [ngClass]="{'form-group col-xs-12 col-sm-6 col-md-4 col-lg-3': element.isVisible}" >
+                        <tip-qa-ui [lang]="vari[0]" [element]="element"></tip-qa-ui>
+                        </div>
+                        <div style="clear: both;"></div>
+                    </tip-ui-sortable>
+                </fieldset>
             </div>
         </div>         
         <div class="fixed-footer-button">

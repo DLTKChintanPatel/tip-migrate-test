@@ -21,16 +21,30 @@ import { VendorReportSetupSaveRequestDTO } from "src/sm_client/app/common/datase
 import { showModal } from "src/sm_client/app/utils/htmlComponentUtils";
 import { TipAdminUiDrawerComponent } from "../../tipBasicComponents/tip-admin-ui-drawer/tip-admin-ui-drawer.component";
 import { SupplierCategoryDomain } from "../../supplierCategory/supplierCategory.domain";
+import { VendorReportSetupResponseDTO } from "src/sm_client/app/common/dataservice/dto/vendorReportSetupResponseDTO.model";
+import { SrPwadmin } from "src/sm_client/app/common/dataservice/domain/srPwadmin.model";
+
+
+export interface VendorReportSetupResponseDTOExtended extends VendorReportSetupResponseDTO {
+    defaultInternalContact2?: string,
+    defaultInternalContact1?: string,
+    RStatus?: string,
+    smStatus?: string
+    alertUseRateOptions?: any,
+    isSmUpdating?: string,
+    isSmCreating?: string,
+    isCommentsRevised?: string
+}
 
 @Component({
     templateUrl: './smReportSetup.html',
     selector: 'sm-report-setup'
 })
 export class SmReportSetupComponent extends SupplierMasterCommonController implements OnInit, OnDestroy, AfterViewInit {
-    smRecord: any;
+    smRecord: VendorReportSetupResponseDTOExtended;
     lookUp: any;
     smReportSetupData: any;
-    smPwadmin: any;
+    smPwadmin: SrPwadmin;
     lookupCodes: any;
     criticalView: TipQaUiElement[] = [];
     targetView: TipQaUiElement[] = [];
@@ -818,7 +832,6 @@ export class SmReportSetupComponent extends SupplierMasterCommonController imple
                 if ( this.setReportViewOnly ) {
                     this.setScreenViewOnly();
                 }
-                // $('#comments').attr('contenteditable', !this.lookUpUIElementById.get("comments").isReadOnly);
                 if (this.isFromSupplierCategoryUIConfig) {
                     this.setScreenViewOnly();
                     this.uiConfigSetup();
@@ -901,7 +914,7 @@ export class SmReportSetupComponent extends SupplierMasterCommonController imple
         this.smRecord.letterGroup = '';
         this.smRecord.ratingAlertUser = '';
         this.smRecord.alertUseRate = '';
-        this.smRecord.alertRatingPercnt = '';
+        this.smRecord.alertRatingPercnt = 0;
         this.smRecord.useAlertRating = '';
         this.smRecord.gvendorReportSetupPk = 0;
     }

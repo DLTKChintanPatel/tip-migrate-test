@@ -31,6 +31,8 @@ import { TipAttachmentBarComponent } from "../tipBasicComponents/tip-attachment-
 import { SrCategoryListResponseDTO } from "../../common/dataservice/dto/srCategoryListResponseDTO.model";
 import { SrCustomData } from "../../common/dataservice/domain/srCustomData.model";
 import { MemoResponseDTO } from "../../common/dataservice/dto/memoResponseDTO.model";
+import { ElementSpecificDataDTO } from "../../common/dataservice/dto/elementSpecificDataDTO.model";
+import { EnableCustomDataCaptureRequestDTO } from "../../common/dataservice/dto/enableCustomDataCaptureRequestDTO.model";
 
 export interface SrCategoryList extends SrCategoryDTO {
     'displayName'?: string;
@@ -149,37 +151,14 @@ export class SupplierMasterCommonController extends BaseComponentController {
     getSuppliers(): void {
         if (this.domain.smRecords) {
             let selectedRows = this.domain.getSmRecord();
-            if (selectedRows && !this.domain.suppliers) {
-                /* let params = {
-                    supplierNumber: selectedRows.supplier,
-                    businessUnit: this.userData.businessUnit,
-                    loginId: this.userData.loginId,
-                }
-                this.dataService.getSuppliers(params)
-                    .then(data => {
-                        $log.info('Received: ', data);
-                        this.domain.setSupplierList(data.data.supplierList);
-                        if(data.data.supplierList.length > 0){
-                            this.domain.setCurrentSupplier(data.data.supplierList[0]);
-                        }
-                    }); */
-            }
         }
     }
 
     //Set the header information using jQuery.
     setHeaderInfo(smRecord: any): void {
-        var supplierText = '';
-
-        // if (smRecord.supplier != null) {
-        //     supplierText = smRecord.supplier + ' - ' + smRecord.supplierName;
-        // }
-
         $("#headerMrpStatus").text(smRecord.mrp_Status);
         $("#headerSuppStatus").text(smRecord.supplierStatus);
         $("#headerBusinessUnit").text(smRecord.businessUnit);
-        // $("#headerSupplierMaster").text(supplierText);
-        // $("#headerSupplierCode").text(smRecord.siteCode);
         $("#SM_LAST_RECEIPT").text(smRecord.lastReceipt);
     }
 
@@ -197,10 +176,6 @@ export class SupplierMasterCommonController extends BaseComponentController {
         }
         // if a perm is added for qualitative analysis, this will have to be built out for the following
         // tabs as well
-    }
-
-    processSm(params) {
-        // TODO:! The processSm Does not exist. Need to find the usecase or delete the method.return this.dataService.processSm(params).then(result => result.data);
     }
 
     getCurrentIndex(): number {
@@ -234,7 +209,7 @@ export class SupplierMasterCommonController extends BaseComponentController {
     }
 
      
-    selectSiteCodeByIndex(index: number) {
+    selectSiteCodeByIndex(index: number): void {
         this.domain.setCurrentSiteCode(this.domain.siteCodes[index] ? this.domain.siteCodes[index] : (!this.activateBySiteCode ? this.userData.businessUnitObj.defaultSiteCode : ""));
         this.domain.dispatchEvent('SITE_CODE_CHANGED');
     }
@@ -547,37 +522,37 @@ export class SupplierMasterCommonController extends BaseComponentController {
 
 
     updateRecordsToElementsRelation(): void {
-        // let elementSpecData: ElementSpecificDataDTO[] = [];
-        // for (let element of this.lookUpUIElementById.keys()) {
-        //     if (this.lookUpUIElementById.get(element).isCustomElement) {
-        //         let spec: ElementSpecificDataDTO = {};
-        //         spec.elementId = Number.parseInt(this.lookUpUIElementById.get(element).elementId + "");
-        //         spec.isRequired = this.lookUpUIElementById.get(element).isRequired ? "T" : "F";
-        //         elementSpecData.push(spec);
-        //     }
-        // }
-        // let moduleFk = this.domain.getRskType()?.rskTypePk;
-        // let moduleRev = this.domain.getRskType()?.typeRev;
-        // if (this.hasCustomElement && this.isCustomElementUpdated) {
-        //     let params: EnableCustomDataCaptureRequestDTO = {
-        //         "enableDataCapture": true,
-        //         "moduleFk":          moduleFk,
-        //         "moduleRev":         moduleRev,
-        //         "moduleName":        "RSK",
-        //         "loginId":           this.userData.loginId,
-        //         "elementSpecData":   elementSpecData,
-        //         "screenName":        this.name,
-        //         "businessUnit":      this.userData.businessUnit
-        //     };
-        //     this.riskManagementService.updateRecordsToElementsRelation(params).subscribe(data => {
-        //         let message = data.message;
-        //         if (message) {
-        //             this.showWarningMessage(message);
-        //         } else {
-        //             this.isCustomElementUpdated = false;
-        //         }
-        //     });
-        // }
+        let elementSpecData: ElementSpecificDataDTO[] = [];
+        for (let element of this.lookUpUIElementById.keys()) {
+            if (this.lookUpUIElementById.get(element).isCustomElement) {
+                let spec: ElementSpecificDataDTO = {};
+                spec.elementId = Number.parseInt(this.lookUpUIElementById.get(element).elementId + "");
+                spec.isRequired = this.lookUpUIElementById.get(element).isRequired ? "T" : "F";
+                elementSpecData.push(spec);
+            }
+        }
+        let moduleFk = lodash.get(this.domain, 'srSetup.srSetupPk');
+        let moduleRev = lodash.get(this.domain, 'srSetup.srCategoryRev');
+        if (this.hasCustomElement && this.isCustomElementUpdated) {
+            let params: EnableCustomDataCaptureRequestDTO = {
+                "enableDataCapture": true,
+                "moduleFk":          moduleFk,
+                "moduleRev":         moduleRev,
+                "moduleName":        "SR",
+                "loginId":           this.userData.loginId,
+                "elementSpecData":   elementSpecData,
+                "screenName":        this.name,
+                "businessUnit":      this.userData.businessUnit
+            };
+            this.supplierMasterService.updateRecordsToElementsRelation(params).subscribe(data => {
+                let message = data.message;
+                if (message) {
+                    this.messageDialogBoxService.show(this.vari[0][message] ? this.vari[0][message] : message, this.enums.MESSAGE_DIALOG_BOX.OK);
+                } else {
+                    this.isCustomElementUpdated = false;
+                }
+            });
+        }
     }
 
     getAttachmentSettings(isReadOnly: boolean) {

@@ -7,6 +7,7 @@ import { BaseRequestDTO } from "../../common/dataservice/dto/baseRequestDTO.mode
 import { BaseSupplierRequestDTO } from "../../common/dataservice/dto/baseSupplierRequestDTO.model";
 import { CodeRequestDTO } from "../../common/dataservice/dto/codeRequestDTO.model";
 import { CustomElementGetRequestDTO } from "../../common/dataservice/dto/customElementGetRequestDTO.model";
+import { EnableCustomDataCaptureRequestDTO } from "../../common/dataservice/dto/enableCustomDataCaptureRequestDTO.model";
 import { MemoRequestDTO } from "../../common/dataservice/dto/memoRequestDTO.model";
 import { MemoResponseDTO } from "../../common/dataservice/dto/memoResponseDTO.model";
 import { pwAdminRequestDTO } from "../../common/dataservice/dto/pwAdminRequestDTO.model";
@@ -79,6 +80,10 @@ export class SupplierMasterService {
 
     getMemo(params: MemoRequestDTO): Observable<MemoResponseDTO> {
         return this.angularDataService.getMemo(params).pipe(map(response => response.body));
+    }
+
+    updateRecordsToElementsRelation(params: EnableCustomDataCaptureRequestDTO) {
+        return this.angularDataService.updateRecordsToElementsRelation(params).pipe(map(result => result.body));
     }
 
 }

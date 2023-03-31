@@ -5,6 +5,7 @@ import $log from 'hlog';
 import lodash from 'lodash';
 import { EventQueueService } from '../../appEvent/event.queue.service';
 import { GVendorSites } from '../../common/dataservice/domain/gVendorSites.model';
+import { SrPwadmin } from '../../common/dataservice/domain/srPwadmin.model';
 import { QueryBuilderQueryType } from '../tipBasicComponents/query-builder/query-builder.types';
 import { TipAttachmentBarComponent } from '../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
 const AP = new WeakMap();
@@ -20,7 +21,7 @@ export class SupplierMasterDomainNew extends EventQueueService<SmDomainEvents,an
 
     smResults: any;
     smRecords: any;
-    smPwadmin: any;
+    smPwadmin: SrPwadmin;
     dmPwadmin: any;
     supplierList: any[];
     query: string;
@@ -131,15 +132,15 @@ export class SupplierMasterDomainNew extends EventQueueService<SmDomainEvents,an
         $log.info('apDomain ', AP.get(this));
     }
 
-    setSmPwadmin(smPwadmin) {
+    setSmPwadmin(smPwadmin: SrPwadmin) {
         this.smPwadmin = smPwadmin;
     }
 
-    getSmPwadmin() {
+    getSmPwadmin(): SrPwadmin {
         return this.smPwadmin;
     }
 
-    setSMList(smList) {
+    setSMList(smList): void {
         this.smResults = smList;
     }
 
