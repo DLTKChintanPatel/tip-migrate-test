@@ -12,4 +12,5 @@ export interface TcmInventoryMassUpdateRespObj {
     shelfLifeWipExpirationDate?: string;
     remainingRoomMinutes?: number;
     requalificationPerformed?: number;
+    preReleaseNumber?: string;
 }
