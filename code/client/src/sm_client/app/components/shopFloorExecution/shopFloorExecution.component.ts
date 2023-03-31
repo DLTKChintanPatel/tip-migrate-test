@@ -8223,6 +8223,8 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
 
     populateGroupListing(selectedRows: OperationStepBatchDTO[], afterCreateGroup: boolean, filterOutCompleteGroups: boolean = false, 
                 useAllSelectedRowsWithoutFiltering: boolean = false): void {
+        this.domain.sfeGroupListingGridHelper = new GridHelper(this.tipSharedService.dataService, this.domain.sfeGroupListingGridContainer, this.domain.sfeGroupListingGenericName, 
+            this.sfeGroupListingDataGrid.getGridInstance());
         this.domain.sfeGroupListingGridConfig = this.getGroupListingGridConfig();
         this.domain.currentlySelectedGroupManagementRow = {};
 
@@ -8518,6 +8520,8 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
         this.domain.customElementDtoList = [];
         this.domain.instructionDataList = [];
         this.customDataCaptureView = [];
+        this.domain.sfeGroupManagementWoGridHelper = new GridHelper(this.tipSharedService.dataService, this.domain.sfeGroupManagementWoGridContainer, this.domain.sfeGroupManagementWoGridGenericName,
+            this.sfeGroupManagementWoDataGrid.getGridInstance());
         this.domain.sfeGroupManagementWoGridConfig = this.getGroupManagementWoGridConfig();
         this.domain.showGroupManagementFooter = true;
         this.domain.groupManagementWoGridData = [];
@@ -10095,7 +10099,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
     }
 
     //selectedRow is the snapshot of row data from grid that are currently being updated and not finalised
-    validateSerializedGroupCreationGridFieldsEntry(fieldToBeVerified: string, rowData: OperationStepBatchDTO, args: any, 
+    validateSerializedGroupCreationGridFieldsEntry(fieldToBeVerified: string, rowData: OperationStepBatchDTO, fieldValue: any, 
             gridInfoObj: SfeGridInfo<OperationStepBatchDTO>): Promise<ValidationFailObj> {
         //this is the last stable version of this row
         let currentSelectedRow = gridInfoObj.selectedRow;
@@ -10110,9 +10114,9 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
         let recordFound: GWorkOrderOperationSteps[] = null;
         if (fieldToBeVerified == 'workOrder') {
             recordFound = this.domain.validStepsCandidateForGroupCreate.filter(record =>
-                record.workOrder == fieldToBeVerified);
+                record.workOrder == fieldValue);
 
-            let lessSerialValidationFailureMessage = this.validateLessSerialNumberInWorkOrderForGroupManagement(fieldToBeVerified,
+            let lessSerialValidationFailureMessage = this.validateLessSerialNumberInWorkOrderForGroupManagement(fieldValue,
                 this.domain.groupCreationStepsCandidateDetailInfo);
             if (!isNullOrEmpty(lessSerialValidationFailureMessage)) {
                 validationFailObj.message = lessSerialValidationFailureMessage;
@@ -10135,8 +10139,8 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
             if (isNullOrEmpty(currentSelectedRow.workOrder)) {
                 return Promise.resolve(validationFailObj);
             }
-            let stepOrder = fieldToBeVerified == 'stepOrder' ? fieldToBeVerified : currentSelectedRow.stepOrder;
-            let stepOrderSub = fieldToBeVerified == 'stepOrderSub' ? fieldToBeVerified : currentSelectedRow.stepOrderSub;
+            let stepOrder = fieldToBeVerified == 'stepOrder' ? fieldValue : currentSelectedRow.stepOrder;
+            let stepOrderSub = fieldToBeVerified == 'stepOrderSub' ? fieldValue : currentSelectedRow.stepOrderSub;
             recordFound = this.domain.validStepsCandidateForGroupCreate.filter(record =>
                 record.workOrder == currentSelectedRow.workOrder
                 && record.operationCode == this.domain.selectedOperationRecordForGroupCreation.operationCode
@@ -10154,7 +10158,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
             });
         } else {
             if (!recordFound || recordFound.length == 0) {
-                Promise.resolve(validationFailObj);
+                return Promise.resolve(validationFailObj);
             }
         }
     }
@@ -10484,6 +10488,8 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
     createSfeWorkOrderGroupsBySelectingSerialNum(): void {
         hideModal('#createGroupModal');
         this.initializeOrResetSerializedGroupcreationValues();
+        this.domain.sfeSerialListingForGroupCreationGridHelper = new GridHelper(this.tipSharedService.dataService, this.domain.sfeSerialListingForGroupCreationGridContainer,
+            this.domain.sfeSerialListingForGroupCreationGenericName, this.sfeSerialListingForGroupCreationDataGrid.getGridInstance());
         this.domain.sfeSerialListingForGroupCreationGridConfig = this.getSerialListingForGroupCreationGridConfig();
         this.domain.rowIdentifierForGroupCreationRow = 0;
         showModal('#createGroupBySelectSerialModal');

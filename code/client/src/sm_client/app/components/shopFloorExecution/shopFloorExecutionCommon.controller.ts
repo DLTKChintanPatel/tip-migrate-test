@@ -111,7 +111,6 @@ import { Column, DataType } from "devextreme/ui/data_grid";
 import { InfoDrilldownRequestDTO } from "../../common/dataservice/dto/infoDrilldownRequestDTO.model";
 import { LoadLayoutResponseDTO } from "../../common/dataservice/dto/loadLayoutResponseDTO.model";
 import { BatchInformationForWorkOrdersRequestDTO } from "../../common/dataservice/dto/batchInformationForWorkOrdersRequestDTO.model";
-import { buildSpecificInstructionView, clearSpecInstDiv } from "../tipCommonComponents/specInstComponent/specInstComponent.component";
 
 export const TRANSPARENT_IMAGE = "R0lGODlhAQABAPAAAP///wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw==";
 export class ShopFloorExecutionCommonController extends BaseComponentController {
@@ -514,10 +513,10 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
                     if (data.workOrderBatchs) {
                         this.concatWoToBatchData(data.workOrderBatchs);
                     }
-                    return this.domain.workOrderHasBatch[workOrderListRow.workOrder];
+                    return this.domain.workOrderHasBatch.get(workOrderListRow.workOrder);
                 });
             } else {
-                return Promise.resolve(this.domain.workOrderHasBatch[workOrderListRow.workOrder]);
+                return Promise.resolve(this.domain.workOrderHasBatch.get(workOrderListRow.workOrder));
             }
         }
         return Promise.resolve(false);
@@ -3379,7 +3378,7 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
         let cacheKey = params.businessUnit + '_' + params.moduleType + '_' + params.rStatus + '_' + params.mtsn;
         if (this.domain.completionMemoTextCache.has(cacheKey)) {
             $log.info('completionMemoTextCache-HIT', cacheKey);
-            return Promise.resolve(lodash.clone(this.domain.completionMemoTextCache[cacheKey]));
+            return Promise.resolve(lodash.cloneDeep(this.domain.completionMemoTextCache.get(cacheKey)));
         } else if (this.domain.completionMemoTextFetchPromises.has(cacheKey)) {
             return this.domain.completionMemoTextFetchPromises.get(cacheKey);
         } else {
@@ -7028,6 +7027,8 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
         }
         this.customDataCalcIndex = 0;
         this.customDataCalc(snTransHistSn);
+        this.domain.specInstDispalyComponentForGroup.clearViewContaienrRef();
+        this.domain.specInstDispalyComponentForGroup.buildSpecificInstructionView(this.customDataCaptureInstView, this.memoText);
     }
 
     setSpecificInstructions(instructionData: SFEInstructionDataResponseDTO, groupManagementInfo: OperationStepBatchDTO, reloadElements: boolean): void {
@@ -7149,6 +7150,7 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
                 element.stopStampClickEvent = this.stopStampClickEvent.bind(this);
                 element.ngChangeEvent = this.customeElementDataInstUpdated.bind(this);
                 element.dataSourceName = 'customElementData';
+                element.dataSource = this.customElementData;
                 if (element.elementType == 'timeControlled') {
                     element.startDateFieldChangeEvent = this.startStampClickEvent.bind(this);
                     element.stopDateFieldChangeEvent = this.stopStampClickEvent.bind(this);
@@ -7392,7 +7394,7 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
             });
 
             if(!fromCompletion) {
-                buildSpecificInstructionView(this.customDataCaptureInstView, this.memoText);
+                this.domain.specInstDispalyComponentForGroup.buildSpecificInstructionView(this.customDataCaptureInstView, this.memoText);
 
                 //Get data grid instances and initialize grid helpers for all the custom data calculation grids
                 let customDataCalElements: SfeTipQaUiElement[] = this.customDataCaptureInstView.filter(element => element.elementType == "customDataCalculation");
@@ -8572,6 +8574,7 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
         this.customDataCalcGridContainer = "sfeCustomDataCalcGridContainer";
         this.customDataCalcGridGenericName = "sfeCustomDataCalcGridGenericName";
         this.customDataCalcGridConfig = this.getCustomDataCalcGridConfig();
+        this.customDataCalcGridHelper = new Map();
         this.customDataCalcGridData = new Map();
         this.currentCustomGrid = new Map();
         this.currentSnCustomData = new Map();

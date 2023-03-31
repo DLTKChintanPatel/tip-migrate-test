@@ -87,7 +87,9 @@ export class SpecInstComponent implements OnInit {
     getAllCustomDataCalcDataGrids(): GridComponent[] {
         this.customDataCalInstDataGrids = [];
         this.specInstWithDsComponents.forEach(specInstWithDsComp => {
-            this.customDataCalInstDataGrids.push(...specInstWithDsComp.customDataCalInstDataGrids.toArray());
+            if(specInstWithDsComp.customDataCalInstDataGrids) {
+                this.customDataCalInstDataGrids.push(...specInstWithDsComp.customDataCalInstDataGrids.toArray());
+            }
 
         });
         return this.customDataCalInstDataGrids;
@@ -96,22 +98,20 @@ export class SpecInstComponent implements OnInit {
     getAllTimeLapseDataGrids(): GridComponent[] {
         this.timeLapseInstDataGrids = [];
         this.specInstWithDsComponents.forEach(specInstWithDsComp => {
-            this.customDataCalInstDataGrids.push(...specInstWithDsComp.sfeTimeLapseInstDataGrids.toArray());
+            if(specInstWithDsComp.sfeTimeLapseInstDataGrids) {
+                this.customDataCalInstDataGrids.push(...specInstWithDsComp.sfeTimeLapseInstDataGrids.toArray());
+            }
 
         });
         return this.timeLapseInstDataGrids;
 
     }
 
-}
+    buildSpecificInstructionView(customDataCaptureInstView: SfeTipQaUiElement[],  instructionHtml: string): void {
+        this.customDataCaptureInstView = customDataCaptureInstView;
+        this.instructionHtml = instructionHtml;
+        this.generateInstructionView(instructionHtml);
+    }
 
-export function buildSpecificInstructionView(customDataCaptureInstView: SfeTipQaUiElement[], instructionHtml: string): void {
-    specInstComponentScope.customDataCaptureInstView = lodash.cloneDeep(customDataCaptureInstView);
-    specInstComponentScope.instructionHtml = instructionHtml;
-    specInstComponentScope.generateInstructionView(specInstComponentScope.instructionHtml);
-}
-
-export function clearSpecInstDiv(): void {
-    specInstComponentScope.clearViewContaienrRef();
 }
 

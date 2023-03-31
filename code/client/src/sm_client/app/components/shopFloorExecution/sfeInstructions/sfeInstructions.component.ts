@@ -38,8 +38,7 @@ import { SfeBatchRecordsDTO } from "src/sm_client/app/common/dataservice/dto/sfe
 import { GridHelper } from "../../tipBasicComponents/grid/gridHelper.util";
 import { TipQaUiComponent } from "../../tipBasicComponents/tip-qa-ui/tip-qa-ui.component";
 import { TipZoomZoomImageComponent } from "../../common/tipZoomZoomImage/tipZoomZoomImage.component";
-// import { CustomElementClassDirective } from "src/sm_client/app/common/tipAttributeDirectives/customElement/customElement.directive";
-import { buildSpecificInstructionView, SpecInstComponent } from "../../tipCommonComponents/specInstComponent/specInstComponent.component";
+import {  SpecInstComponent } from "../../tipCommonComponents/specInstComponent/specInstComponent.component";
 import { objectIsEmpty } from "src/sm_client/app/utils/objectUtils";
 
 @Component({
@@ -141,6 +140,7 @@ export class SfeInstructionsComponent extends ShopFloorExecutionCommonController
             self.customElementInstData = {};
             self.buildCustomDataInstElement();
             self.updateInstView(self.customInstElementsDataFromDb, null, self.domain.currentSelectedBatch);
+            
         })
 
         if ( !this.vari ) {
@@ -224,6 +224,7 @@ export class SfeInstructionsComponent extends ShopFloorExecutionCommonController
     getSpecificInstructions (doNotResetBatch: boolean = false): void {
         this.customDataCaptureInstView = [];
         this.customElementInstData = {};
+        uiLayoutUtils.bindDataSourceToAllUiElements([this.customDataCaptureInstView], this);
         this.domain.customElementsUpdated = false;
         this.domain.fromSfeInstruction = true;
         this.domain.isTimeLapseElementInStep = false;
@@ -408,6 +409,7 @@ export class SfeInstructionsComponent extends ShopFloorExecutionCommonController
                 element.startStampClickEvent = this.startStampClickEventForInstruction.bind(this);
                 element.stopStampClickEvent = this.stopStampClickEventForInstruction.bind(this);
                 element.ngChangeEvent = this.customeElementDataInstUpdated.bind(this);
+                element.dataSourceName = 'customElementInstData';
                 element.dataSource = this.customElementInstData;
                 if (element.elementType == 'timeControlled') {
                     element.startDateFieldChangeEvent = this.stampClickEvent.bind(this);
@@ -526,8 +528,8 @@ export class SfeInstructionsComponent extends ShopFloorExecutionCommonController
                     element.dataFetched = false;
                     element.gridGenerated = false;
                     let customDataCalcGridMaintData = element.customGrid ? element.customGrid : [];
-                    this.customDataCalcGridData[element.id] = customDataCalcGridMaintData;
-                    let gridData = this.sortCustomDataByDisplayOrder(this.customDataCalcGridData[element.id]);
+                    this.customDataCalcGridData.set(element.id, customDataCalcGridMaintData);
+                    let gridData = this.sortCustomDataByDisplayOrder(this.customDataCalcGridData.get(element.id));
                     let customJson = {
                         "customGrid": gridData
                     };
@@ -540,13 +542,13 @@ export class SfeInstructionsComponent extends ShopFloorExecutionCommonController
                         "elementId":      element.elementId,
                         "moduleName":     "SN"
                     };
-                    this.currentSnCustomData[element.id] = snCustomDataCalc;
-                    this.customDataCalcGridData[element.id] = lodash.cloneDeep(gridData);
-                    this.currentCustomGrid[element.id] = lodash.cloneDeep(this.customDataCalcGridData[element.id]);
-                    this.editCustomDataRow[element.id] = false;
-                    this.numOfCustomRows[element.id] = this.currentCustomGrid[element.id].length;
+                    this.currentSnCustomData.set(element.id,  snCustomDataCalc);
+                    this.customDataCalcGridData.set(element.id, lodash.cloneDeep(gridData));
+                    this.currentCustomGrid.set(element.id, lodash.cloneDeep(this.customDataCalcGridData.get(element.id)));
+                    this.editCustomDataRow.set(element.id, false);
+                    this.numOfCustomRows.set(element.id, this.currentCustomGrid.get(element.id).length);
                     this.customDataCalculationElements.push(element);
-                    this.elementIdtoCustomElement[element.id] = this.customDataCalculationElements.length - 1;
+                    this.elementIdtoCustomElement.set(element.id, this.customDataCalculationElements.length - 1);
                 }
 
                 if (element.elementType == 'recordAsset' && element.assetInputType == 'undefined') {
@@ -575,15 +577,15 @@ export class SfeInstructionsComponent extends ShopFloorExecutionCommonController
                                 let groupsToShow: GUiAssetSpecData[] = [];
                                 this.domain.recordAssetGroupsGridData.forEach(record => {
                                     if (!groupNames.includes(record.groupName)) {
-                                        this.groupToRequiredAssetValMap[record.groupNo] = [];
-                                        this.groupToRequiredAssetValMap[record.groupNo].push(record.assetValue);
+                                        this.groupToRequiredAssetValMap.set(record.groupNo, []);
+                                        this.groupToRequiredAssetValMap.get(record.groupNo).push(record.assetValue);
                                         groupNames.push(record.groupName);
                                         groupsToShow.push(record);
                                     } else {
-                                        if (this.isNullOrUndefined(this.groupToRequiredAssetValMap[record.groupNo])) {
-                                            this.groupToRequiredAssetValMap[record.groupNo] = [];
+                                        if (this.isNullOrUndefined(this.groupToRequiredAssetValMap.get(record.groupNo))) {
+                                            this.groupToRequiredAssetValMap.set(record.groupNo, []);
                                         }
-                                        this.groupToRequiredAssetValMap[record.groupNo].push(record.assetValue);
+                                        this.groupToRequiredAssetValMap.get(record.groupNo).push(record.assetValue);
                                     }
                                 });
                                 for (let j = 0; j < groupsToShow.length; j++) {
@@ -644,7 +646,22 @@ export class SfeInstructionsComponent extends ShopFloorExecutionCommonController
             });
             //this.assignUILayoutDataSources(this.customDataCaptureInstView);
             let self = this;
-            buildSpecificInstructionView(this.customDataCaptureInstView, this.memoText);
+            //this.domain.customElementsUpdated = false;
+            uiLayoutUtils.setEmptyDataSourceIfNullAndDefaultValues(this.customDataCaptureInstView);
+
+            //Syncing subelements datasource to element dataSource for recordAsset
+            let recordAssetElements = this.customDataCaptureInstView.filter(element => element.elementType == "recordAsset");
+            if (recordAssetElements && recordAssetElements.length > 0) {
+                recordAssetElements.forEach(element => {
+                    if (element.subElements && element.subElements.length > 0) {
+                        element.subElements.forEach(subElement => {
+                            subElement.dataSource = element.dataSource;
+                        });
+                    }
+                });
+            }
+            uiLayoutUtils.bindDataSourceToAllUiElements([this.customDataCaptureInstView], this);
+            this.specInstDisplayComponent.buildSpecificInstructionView(this.customDataCaptureInstView, this.memoText);
 
             this.domain.customDataCalcDataGridsOnInstruction = this.specInstDisplayComponent.getAllCustomDataCalcDataGrids();
             this.domain.sfeTimeLapseInfoDataGridsOnInstruction = this.specInstDisplayComponent.getAllTimeLapseDataGrids();
@@ -673,20 +690,8 @@ export class SfeInstructionsComponent extends ShopFloorExecutionCommonController
                 }
             })
 
-            //this.domain.customElementsUpdated = false;
-            uiLayoutUtils.setEmptyDataSourceIfNullAndDefaultValues(this.customDataCaptureInstView);
-
-            //Syncing subelements datasource to element dataSource for recordAsset
-            let recordAssetElements = this.customDataCaptureInstView.filter(element => element.elementType == "recordAsset");
-            if (recordAssetElements && recordAssetElements.length > 0) {
-                recordAssetElements.forEach(element => {
-                    if (element.subElements && element.subElements.length > 0) {
-                        element.subElements.forEach(subElement => {
-                            subElement.dataSource = element.dataSource;
-                        });
-                    }
-                });
-            }
+            
+            
         }
     }
 
@@ -809,7 +814,7 @@ export class SfeInstructionsComponent extends ShopFloorExecutionCommonController
         return gridConfig;
     }
 
-    startStampClickEventForInstruction(element: SfeTipQaUiElement): void {
+    startStampClickEventForInstruction(event:Event, element: SfeTipQaUiElement): void {
         if (this.priorStepIncompleteForSingleQtyWO()) {
             this.priorStepOrdersIncomplete();
             return;
@@ -860,7 +865,7 @@ export class SfeInstructionsComponent extends ShopFloorExecutionCommonController
         this.customeElementDataInstUpdated();
     }
 
-    stopStampClickEventForInstruction(element: SfeTipQaUiElement): void {
+    stopStampClickEventForInstruction(event:Event, element: SfeTipQaUiElement): void {
         //stamp click on stop
         if (this.priorStepIncompleteForSingleQtyWO()) {
             this.priorStepOrdersIncomplete();
@@ -1036,7 +1041,7 @@ export class SfeInstructionsComponent extends ShopFloorExecutionCommonController
             }
         }
 
-        if (this.editedCustomDataCalcId != null && this.editCustomDataRow[this.editedCustomDataCalcId]) {
+        if (this.editedCustomDataCalcId != null && this.editCustomDataRow.get(this.editedCustomDataCalcId)) {
             let customCalcElement = this.customDataCaptureInstView.find(x => x.id == this.editedCustomDataCalcId);
             this.saveCustomDataChanges(customCalcElement);
             return;
@@ -1387,7 +1392,7 @@ export class SfeInstructionsComponent extends ShopFloorExecutionCommonController
                             }
                             case 'customDataCalculation': {
                                 this.customElementInstData[dataFromDb[i].elementId] = dataFromDb[i].numberValue;
-                                this.customDataCalculationElements[this.elementIdtoCustomElement[dataFromDb[i].elementId]].gridGenerated = true;
+                                this.customDataCalculationElements[this.elementIdtoCustomElement.get(dataFromDb[i].elementId)].gridGenerated = true;
                                 break;
                             }
                             case 'recordAsset': {
@@ -1422,6 +1427,7 @@ export class SfeInstructionsComponent extends ShopFloorExecutionCommonController
         });
 
         uiLayoutUtils.setEmptyDataSourceIfNullAndDefaultValues(this.customDataCaptureInstView);
+        uiLayoutUtils.bindDataSourceToAllUiElements([this.customDataCaptureInstView], this);
 
         // if (this.customDataCaptureInstView.length > 0) {
         //     for (let i = 0; i < this.customDataCaptureInstView.length; i++) {
@@ -1454,6 +1460,7 @@ export class SfeInstructionsComponent extends ShopFloorExecutionCommonController
         }
         this.customDataCalcIndex = 0;
         this.customDataCalc(snTransHistSn);
+        this.specInstDisplayComponent
     }
 
     clearCustomDataCaptureElementValues(customDataCaptureInst: SfeTipQaUiElement): void {
@@ -1482,7 +1489,7 @@ export class SfeInstructionsComponent extends ShopFloorExecutionCommonController
                 break;
             }
             case 'customDataCalculation': {
-                this.customDataCalculationElements[this.elementIdtoCustomElement[elementId]].gridGenerated = true;
+                this.customDataCalculationElements[this.elementIdtoCustomElement.get(elementId)].gridGenerated = true;
                 break;
             }
             default: {
@@ -1688,11 +1695,11 @@ export class SfeInstructionsComponent extends ShopFloorExecutionCommonController
     machineDataPromptClickOk(element): void {
         hideModal("#sfeInstructionMachineModal");
         if (element.elementType == 'customDataCalculation') {
-            this.customDataCalcGridData[element.id][element.selectedRowIndex].measure = this.machineVariableActual;
+            this.customDataCalcGridData.get(element.id)[element.selectedRowIndex].measure = this.machineVariableActual;
             element.dataGrid.getGridInstance().saveEditData().then(() => {
                 this.evaluateFormula(element.id);
             });
-            this.editCustomDataRow[element.id] = true;
+            this.editCustomDataRow.set(element.id as unknown as number, true);
             element.isInPollingMode = false;
         } else {
             
@@ -1707,8 +1714,8 @@ export class SfeInstructionsComponent extends ShopFloorExecutionCommonController
 
     cancelCustomDataChanges(customCalcElement: SfeTipQaUiElement): void {
         TipAttachmentBarComponent.cancelAttachmentBars(this.domain.allAttachmentBarComponents).then(() => {
-            this.customDataCalcGridData[customCalcElement.id] = lodash.cloneDeep(this.currentCustomGrid[customCalcElement.id]);
-            this.editCustomDataRow[customCalcElement.id] = false;
+            this.customDataCalcGridData.set(customCalcElement.id, lodash.cloneDeep(this.currentCustomGrid.get(customCalcElement.id)));
+            this.editCustomDataRow.set(customCalcElement.id as unknown as number,  false);
             this.unlockBatchRecord(this.domain.currentSelectedBatch.sfeBatchRecordsPk);
         });
     }
@@ -1723,9 +1730,9 @@ export class SfeInstructionsComponent extends ShopFloorExecutionCommonController
     saveCustomDataToDb(customCalcElement: SfeTipQaUiElement): void {
         let customDataCalc: any = {};
         var gridData = [];
-        customDataCalc.customGrid = this.customDataCalcGridData[customCalcElement.id];
+        customDataCalc.customGrid = this.customDataCalcGridData.get(customCalcElement.id);
         let gridString = JSON.stringify(customDataCalc);
-        let snCustomDataCalc: SnCustDataCalcHistDTO = this.currentSnCustomData[customCalcElement.id] ? this.currentSnCustomData[customCalcElement.id] : null;
+        let snCustomDataCalc: SnCustDataCalcHistDTO = this.currentSnCustomData.get(customCalcElement.id) ? this.currentSnCustomData.get(customCalcElement.id) : null;
         if (snCustomDataCalc) {
             snCustomDataCalc.customDataCalc = gridString;
         }
@@ -1738,15 +1745,15 @@ export class SfeInstructionsComponent extends ShopFloorExecutionCommonController
                 this.messageDialogBoxService.show(this.getVariMessage(data.message), MESSAGE_DIALOG_BOX.OK);
             } else {
                 if (data.snCustDataCalc) {
-                    this.currentSnCustomData[customCalcElement.id] = data.snCustDataCalc;
+                    this.currentSnCustomData.set(customCalcElement.id, data.snCustDataCalc);
                     let customData = data.snCustDataCalc.customDataCalc;
                     gridData = JSON.parse(customData).customGrid;
-                    this.editCustomDataRow[customCalcElement.id] = false;
+                    this.editCustomDataRow.set(customCalcElement.id as unknown as number, false);
                     this.editedCustomDataCalcId = null;
                     var i = 0;
-                    for (; i < this.customDataCalcGridData[customCalcElement.id].length ; i++) {
-                        if (this.customDataCalcGridData[customCalcElement.id][i].finalChekbox == "T") {
-                            this.customElementInstData[customCalcElement.id] = this.customDataCalcGridData[customCalcElement.id][i].measure;
+                    for (; i < this.customDataCalcGridData.get(customCalcElement.id).length ; i++) {
+                        if (this.customDataCalcGridData.get(customCalcElement.id)[i].finalChekbox == "T") {
+                            this.customElementInstData[customCalcElement.id] = this.customDataCalcGridData.get(customCalcElement.id)[i].measure;
                         }
                     }
                     this.savedCustomDataCalcElementId = customCalcElement.id as unknown as number;
@@ -1755,7 +1762,7 @@ export class SfeInstructionsComponent extends ShopFloorExecutionCommonController
                     this.customCalcNeedToBeSaved = true;
                     this.saveInitCustomElementsData();
                 } else {
-                    gridData = this.sortCustomDataByDisplayOrder(this.customDataCalcGridData[customCalcElement.id]);
+                    gridData = this.sortCustomDataByDisplayOrder(this.customDataCalcGridData.get(customCalcElement.id));
                     this.manipulateCustomGridData(gridData, customCalcElement);
                 }
                 this.isCustomElementEdited = false;
@@ -1923,7 +1930,7 @@ export class SfeInstructionsComponent extends ShopFloorExecutionCommonController
             }
         }
 
-        if (this.editedCustomDataCalcId != null && this.editCustomDataRow[this.editedCustomDataCalcId]) {
+        if (this.editedCustomDataCalcId != null && this.editCustomDataRow.get(this.editedCustomDataCalcId)) {
             let customCalcElement = this.customDataCaptureInstView.find(x => x.id == this.editedCustomDataCalcId);
             this.saveCustomDataChanges(customCalcElement);
             return;
@@ -1944,7 +1951,7 @@ export class SfeInstructionsComponent extends ShopFloorExecutionCommonController
                 this.getCustomDataCalcRunTimeData(this.customDataCalculationElements[this.customDataCalcIndex], this.elementIdSn, snTransHistSnsn);
             } else {
                 let customCalcElement = this.customDataCalculationElements[this.customDataCalcIndex];
-                var gridData = lodash.cloneDeep(this.customDataCalcGridData[customCalcElement.id]);
+                var gridData = lodash.cloneDeep(this.customDataCalcGridData.get(customCalcElement.id));
                 var i = 0;
                 for (;i < gridData.length;i++) {
                     if (gridData[i].finalChekbox == "T") {
@@ -1953,11 +1960,11 @@ export class SfeInstructionsComponent extends ShopFloorExecutionCommonController
                         gridData[i].measure = gridData[i].measure ? gridData[i].measure : "";
                     }
                 }
-                this.customDataCalcGridData[customCalcElement.id] = lodash.cloneDeep(gridData);
-                this.numOfCustomRows[customCalcElement.id] = this.customDataCalcGridData[customCalcElement.id].length;
-                this.currentCustomGrid[customCalcElement.id] = lodash.cloneDeep(this.customDataCalcGridData[customCalcElement.id]);
-                this.currentSnCustomData[customCalcElement.id].snsn =  this.elementIdSn;
-                this.currentSnCustomData[customCalcElement.id].batchNumber = this.domain.currentSelectedBatch.batchNumber;
+                this.customDataCalcGridData.set(customCalcElement.id, lodash.cloneDeep(gridData));
+                this.numOfCustomRows.set(customCalcElement.id, this.customDataCalcGridData.get(customCalcElement.id).length);
+                this.currentCustomGrid.set(customCalcElement.id, lodash.cloneDeep(this.customDataCalcGridData.get(customCalcElement.id)));
+                this.currentSnCustomData.get(customCalcElement.id).snsn =  this.elementIdSn;
+                this.currentSnCustomData.get(customCalcElement.id).batchNumber = this.domain.currentSelectedBatch.batchNumber;
                 this.customDataCalcIndex += 1;
                 this.customDataCalc();
             }
@@ -1980,15 +1987,15 @@ export class SfeInstructionsComponent extends ShopFloorExecutionCommonController
                 this.domain.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
                 if (data.customData) {
-                    this.currentSnCustomData[customCalcElement.id] = data.customData;
+                    this.currentSnCustomData.set(customCalcElement.id, data.customData);
                     let customData = data.customData.customDataCalc;
                     gridData = this.sortCustomDataByDisplayOrder(JSON.parse(customData).customGrid);
                 } else {
-                    gridData = this.sortCustomDataByDisplayOrder(this.customDataCalcGridData[customCalcElement.id]);
+                    gridData = this.sortCustomDataByDisplayOrder(this.customDataCalcGridData.get(customCalcElement.id));
                     let customJson = {
                         "customGrid": gridData
                     };
-                    this.currentSnCustomData[customCalcElement.id] = {};
+                    this.currentSnCustomData.set(customCalcElement.id, {});
                     let gridString = JSON.stringify(customJson);
                     let snCustomDataCalc: SnCustDataCalcHistDTO = {
                         "customDataCalc": gridString,
@@ -2000,7 +2007,7 @@ export class SfeInstructionsComponent extends ShopFloorExecutionCommonController
                         "moduleName":     "SN",
                         "batchNumber":    this.domain.currentSelectedBatch.batchNumber
                     };
-                    this.currentSnCustomData[customCalcElement.id] = snCustomDataCalc;
+                    this.currentSnCustomData.set(customCalcElement.id, snCustomDataCalc);
                 }
                 var i = 0;
                 for (;i < gridData.length;i++) {
@@ -2010,9 +2017,9 @@ export class SfeInstructionsComponent extends ShopFloorExecutionCommonController
                         gridData[i].measure = gridData[i].measure ? gridData[i].measure : "";
                     }
                 }
-                this.customDataCalcGridData[customCalcElement.id] = lodash.cloneDeep(gridData);
-                this.numOfCustomRows[customCalcElement.id] = this.customDataCalcGridData[customCalcElement.id].length;
-                this.currentCustomGrid[customCalcElement.id] = lodash.cloneDeep(this.customDataCalcGridData[customCalcElement.id]);
+                this.customDataCalcGridData.set(customCalcElement.id, lodash.cloneDeep(gridData));
+                this.numOfCustomRows.set(customCalcElement.id, this.customDataCalcGridData.get(customCalcElement.id).length);
+                this.currentCustomGrid.set(customCalcElement.id, lodash.cloneDeep(this.customDataCalcGridData.get(customCalcElement.id)));
                 this.customDataCalcIndex += 1;
                 this.customDataCalc();
                 this.evaluateFormula(customCalcElement.id as unknown as number);
@@ -2132,6 +2139,7 @@ export class SfeInstructionsComponent extends ShopFloorExecutionCommonController
         this.customElementInstData = {};
         this.buildCustomDataInstElement();
         this.updateInstView(this.domain.customElementsInstDataFromDb, null, this.domain.currentSelectedBatch);
+        uiLayoutUtils.bindDataSourceToAllUiElements([this.customDataCaptureInstView], this);
     }
 
     doFocus(): void {
