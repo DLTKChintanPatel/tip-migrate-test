@@ -9,6 +9,7 @@ import { GetAssetStatusListRequestDTO } from "src/sm_client/app/common/dataservi
 import { GetAssetStatusListResponseDTO } from "src/sm_client/app/common/dataservice/dto/getAssetStatusListResponseDTO.model";
 import { TipGridColumn } from "src/sm_client/app/components/tipBasicComponents/grid/grid.types";
 import { TipTreeListColumn } from "src/sm_client/app/components/tipBasicComponents/tip-tree-list/tip-tree-list.types";
+import { GtToolCriticalityRequestDTO } from "../../../../../../common/dataservice/dto/gtToolCriticalityRequestDTO.model";
 
 @Injectable({
     providedIn: 'root',
@@ -19,6 +20,10 @@ export class CheckInTransactionByEmployeeService {
 
     getAssetStatusList(request: GetAssetStatusListRequestDTO): Observable<GetAssetStatusListResponseDTO> {
         return this.angularDataService.getAssetStatusList(request);
+    }
+
+    listAssetCriticalityCode( params: GtToolCriticalityRequestDTO ) {
+        return this.angularDataService.listAssetCriticality(params);
     }
 
     getTreeListColumns(lang: Map<string, string>): Array<TipTreeListColumn> {

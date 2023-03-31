@@ -1,33 +1,18 @@
 // LINT_TAG 3CA7F3BA61195440C804BCC4BCB36EAFBE0914A86C3D719BF17A2C4D93B778D4
 'use strict';
 import $log from 'hlog';
-import IpInspectController from '../ipInspect.controller';
 import moment from 'moment';
 import lodash from 'lodash';
-import GridController from '../../grid/grid.controller';
-import { openCommonCriteriaFindForm } from '../../common/commonCriteriaFindForm/commonCriteriaFindForm.controller';
-import { openMemoTextFindForm } from '../../common/memoTextFindForm/memoTextFindForm.controller';
-import { openAssetNumberFindForm } from '../../common/assetNumberFindForm/assetNumberFindForm.controller';
-import { checkSkillValidation } from '../../common/skillValidation/skillValidation.controller';
-import { saveAttachmentBars, cancelAttachmentBars } from '../../attachmentBar/attachmentBar';
-import { openCritRecMeasurementPopUp } from '../../common/critRecMeasurementsPopUp/critRecMeasurementsPopUp.controller';
-import { openSkillLevelOverride } from "../../common/skillLevelOverride/skillLevelOverride.controller";
-import { openAssetUsageEntry } from '../../common/critAssetUsageEntry/critAssetUsageEntry.controller';
 import {IpInspectCommonController} from "../ipInspectCommon.controller";
 import {AfterViewInit, Component, ElementRef, OnDestroy, OnInit, ViewChild} from "@angular/core";
 import {TipSharedService} from "../../../sharedTools/tipSharedService.service";
 
-import value from "*.html";
-import {message} from "gulp-typescript/release/utils";
-import {any} from "@uirouter/angular";
-import {IpInspectIdentService} from "../ipInspectIdent/ipInspectIdent.service";
 import {NotificationService} from "../../../common/notification/notification.svc";
-import {IpCritRequiredToolsExtended, IpInspectDomain, IPInspectionResponseDTOExtended} from "../ipInspect.domain";
+import {IpCritRequiredToolsExtended, IpInspectDomain} from "../ipInspect.domain";
 import {IpTypeParamsDomain} from "../../ipInspectAdministration/ipTypeParams/ipTypeParams.domain";
 import {IpInspectService} from "../ipInspect.service";
 import {IpInspectInspectService} from "./ipInspectInspect.service";
-import {GridComponent, gridDeleteRow, gridGetRowIndexByKey, gridGetSelectedRowsDataAll, gridSaveEditData} from "../../tipBasicComponents/grid/grid.component";
-import {IPInspectionResponseDTO} from "../../../common/dataservice/dto/iPInspectionResponseDTO.model";
+import {GridComponent } from "../../tipBasicComponents/grid/grid.component";
 import {GridHelper} from "../../tipBasicComponents/grid/gridHelper.util";
 import {TipGridDataSource} from "../../tipBasicComponents/grid/gridDataSource.util";
 import {InspectionCriteriaDTO} from "../../../common/dataservice/dto/inspectionCriteriaDTO.model";
@@ -35,7 +20,6 @@ import {TipGridConfig} from "../../tipBasicComponents/grid/grid.types";
 import {TipInfoDrilldownComponent} from "../../common/tipInfoDrilldown/tipInfoDrilldown.component";
 import {LazyLoadedChildHelper} from "../../../sharedTools/LazyLoadedChildHelper";
 import {MemoTextFindFormComponent, MemoTextFindFormResponse} from "../../common/findFormAngular/memoTextFindForm/memoTextFindForm.component";
-import {IpFaiDetaillistResponseDTO} from "../../../common/dataservice/dto/ipFaiDetaillistResponseDTO.model";
 import {IpFirstReceipt} from "../../../common/dataservice/domain/ipFirstReceipt.model";
 import {TipSkillValidationComponent} from "../../common/tipSkillValidation/tipSkillValidation.component";
 import {TipSkillLevelOverrideComponent} from "../../common/tipSkillLevelOverride/tipSkillLevelOverride.component";
@@ -52,8 +36,6 @@ import {
 } from "../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
 import {firstValueFrom} from "../../../utils/observableUtils";
 import {InspectionSaveCritDTO} from "../../../common/dataservice/dto/inspectionSaveCritDTO.model";
-import {reject, resolve} from "q";
-import { MemoRequestDTO } from 'src/sm_client/app/common/dataservice/dto/memoRequestDTO.model';
 import {TipGridColumn} from "../../tipBasicComponents/grid/grid.types";
 import { DomSanitizer } from '@angular/platform-browser';
 import { IpToolUsageDTO } from 'src/sm_client/app/common/dataservice/dto/ipToolUsageDTO.model';
@@ -62,6 +44,7 @@ import { GFindingCodes } from 'src/sm_client/app/common/dataservice/domain/gFind
 import { map } from 'rxjs/operators';
 import { QIFUploadDTO } from 'src/sm_client/app/common/dataservice/dto/qIFUploadDTO.model';
 import { TipCritRecMeasurementPopUpComponent } from '../../common/critRecMeasurementsPopUpAngular/critRecMeasurementsPopUp.component';
+import { CritAssetUsageEntryComponent } from '../../common/findFormAngular/critAssetUsageEntry/critAssetUageEntry.component';
 var inputElem = null;
 
 @Component({
@@ -179,6 +162,11 @@ export class IpInspectInspect extends IpInspectCommonController implements OnIni
     critRecMeasurementPopUp = new LazyLoadedChildHelper<TipCritRecMeasurementPopUpComponent>();
     @ViewChild(TipCritRecMeasurementPopUpComponent) set CritRecMeasurementPopUpInit(e: TipCritRecMeasurementPopUpComponent) {
         this.critRecMeasurementPopUp.componentSetter(e);
+    }
+
+    critAssetUsageEntry = new LazyLoadedChildHelper<CritAssetUsageEntryComponent>();
+    @ViewChild(CritAssetUsageEntryComponent) set CritAssetUsageEntryInit(e: CritAssetUsageEntryComponent) {
+        this.critAssetUsageEntry.componentSetter(e);
     }
 
     @ViewChild("InstructionsCommentsTextEditor") instructionsCommentsTextEditor: DxHtmlEditorComponent;
@@ -1809,7 +1797,7 @@ export class IpInspectInspect extends IpInspectCommonController implements OnIni
         }
 
         if ( rowList.length > 0 ) {
-            this.saveMultiRow( rowList, true ).subscribe( ()=> {
+            this.saveMultiRow( rowList, true ).then( ()=> {
                 this.recalculateRowOrder();
             } );
         }
@@ -1959,7 +1947,7 @@ export class IpInspectInspect extends IpInspectCommonController implements OnIni
     }
 
     saveMultiRow ( rowData, gridAdd ) {
-        return saveAttachmentBars(this.domain.allAttachmentBarSettings).then(() => {
+        return TipAttachmentBarComponent.saveAttachmentBars(this.domain.allAttachmentBars).then(() => {
             $log.info( 'saveMultiRow' );
 
             let saveInspectionRowRequestDTO = {
@@ -2100,7 +2088,7 @@ export class IpInspectInspect extends IpInspectCommonController implements OnIni
     }
 
     resetToOrig () {
-        cancelAttachmentBars(this.domain.allAttachmentBarSettings).then(() => {
+        TipAttachmentBarComponent.cancelAttachmentBars(this.domain.allAttachmentBars).then(() => {
             $log.info( "resetToOrig" );
             this.unlockIP( false );
             this.setFlagChange( false );
@@ -3595,9 +3583,11 @@ export class IpInspectInspect extends IpInspectCommonController implements OnIni
             this.isUpDownOrEnterKeyPressed = false;
         }
     }
-//TODO: can't migrate this findForm to Angular.
+    
     openAssetUsageEntryModal() {
-    //     openAssetUsageEntry(this, "IP");
+        this.critAssetUsageEntry.loadComponent().then((element)=>{
+            element.openAssetUsageEntry("IP");
+        });
     }
 }
 

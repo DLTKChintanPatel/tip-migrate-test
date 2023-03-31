@@ -1,3 +1,5 @@
+import { DmCustomersDTO } from "./dmCustomersDTO.model";
+import { DmSupplierDTO } from "./dmSupplierDTO.model";
 
 export interface DmDocumentRequestDTO {
     supplierNumber?: string;
@@ -12,4 +14,6 @@ export interface DmDocumentRequestDTO {
     byPassUpdateChild?: string;
     useSystemCalculatedDate?: string;
     reqLevel?: number;
+    suppliers?: DmSupplierDTO[];
+    customers?: DmCustomersDTO[];
 }

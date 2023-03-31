@@ -126,6 +126,27 @@
                         </fieldset>    
                     </div>
                 </div>
+                <div class="row margin-btn-rows">
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="col-md-3">
+                                <label>{{vari[0].PRE_RELEASE_NUMBER}}</label>
+                            </div>
+                            <div class="col-md-9">
+                                <input type="text" [(ngModel)]="preReleaseNumberUpdate" [disabled]="clearPreReleaseNumber == 'T'" 
+                                        capitalize="true" class="form-control" maxlength="50">
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <label>
+                                <input type="checkbox" [(ngModel)]="clearPreReleaseNumber" (ngModelChange)="preReleaseNumberUpdate = ''"
+                                       tipTrueFalseValue trueValue="T" falseValue="F"
+                                       (focus)="helpModalListener(vari[0].CLEAR_EXISTING, 'Clear_Existing', 'ce807e7ebc466908bbff92ece7de2533acfe8a7513d9adafbe0f2e93f1a153d4:5')">
+                                {{vari[0].CLEAR_EXISTING}}
+                            </label>
+                        </div>
+                    </div>
+                </div>
                 <div class = "row margin-btn-rows">
                     <div class = "col-md-12">
                         <div class="divider py-1 bg-dark"><hr></div>
@@ -163,7 +184,7 @@
                 </div>
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-default" attr.title="{{vari[0].CANCEL }}" data-dismiss="modal">
+                <button type="button" class="btn btn-default" attr.title="{{vari[0].CANCEL }}" data-dismiss="modal" (click)="resetMassUpdateData()">
                     <div class="fixed-length" style="width: 55px;">{{ vari[0].CANCEL }}</div>
                 </button>
                 <button type="button" class="btn btn-primary" attr.title="{{vari[0].OK }}" 

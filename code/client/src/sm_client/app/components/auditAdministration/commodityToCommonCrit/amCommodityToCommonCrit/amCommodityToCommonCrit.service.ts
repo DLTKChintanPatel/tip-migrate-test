@@ -1,0 +1,78 @@
+'use strict';
+
+import { Injectable } from "@angular/core";
+import { map } from "rxjs/operators";
+import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
+import { AmCommToCritSaveOrUpdateRequestDTO } from "src/sm_client/app/common/dataservice/dto/amCommToCritSaveOrUpdateRequestDTO.model";
+import { GetAmCommodityCodeToCommonCritListRequestDTO } from "src/sm_client/app/common/dataservice/dto/getAmCommodityCodeToCommonCritListRequestDTO.model";
+import { TipGridColumn } from "../../../tipBasicComponents/grid/grid.types";
+
+@Injectable({
+    providedIn: 'root',
+})
+export class AmCommodityToCommonCritService {
+    dataService: AngularDataService;
+
+    constructor(dataService: AngularDataService) {
+        this.dataService = dataService;
+    }
+
+    getCommodityToCommonCritListGridColumns(lang: Map<string, string>){
+        let columns: Array<TipGridColumn> = [
+            {
+                alignment: 'center',
+                dataField: 'critCode',
+                caption: lang['COMMON_CRITERIA_CODE'],
+                cellTemplate: "critCodeViewTemplate",
+                editCellTemplate: "critCodeEditTemplate"
+            }, 
+            {
+                alignment: 'center',
+                dataField: 'critDesc',
+                caption: lang['DESCRIPTION'],
+                allowEditing: false
+            }, 
+            {
+                alignment: 'center',
+                dataField: 'critCodeOrder',
+                caption: lang['DISPLAY_ORDER'],
+            }, 
+            {
+                alignment: 'center',
+                dataField: 'origBusinessUnit',
+                caption: lang['ORIGINATING_BUSINESS_UNIT'],
+                allowEditing: false
+            },
+            {
+                alignment: 'center',
+                dataField: 'businessUnit',
+                caption: lang['BUSINESS_UNIT'],
+                allowEditing: false
+            },
+            {
+                alignment: 'center',
+                dataField: 'dateModified',
+                caption: lang['DATE_REVISED'],
+                dataType: 'date',
+                format: 'M/d/yyyy',
+                allowEditing: false
+            },
+            {
+                alignment: 'center',
+                dataField: 'whoModified',
+                caption: lang['REVISED_BY'],
+                allowEditing: false
+            }
+        ];
+        return columns;
+
+    }
+
+    saveCommodityToCommonCritData(request: AmCommToCritSaveOrUpdateRequestDTO){
+        return this.dataService.saveCommodityToCommonCritData(request).pipe(map(result => result.body));
+    }
+
+    getCommodityToCommonCriteriaList(request: GetAmCommodityCodeToCommonCritListRequestDTO){
+        return this.dataService.getCommodityToCommonCriteriaList(request).pipe(map(result => result.body));
+    }
+}

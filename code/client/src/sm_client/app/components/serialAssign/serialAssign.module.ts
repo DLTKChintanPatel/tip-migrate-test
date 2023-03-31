@@ -4,7 +4,7 @@ import { NgModule } from "@angular/core";
 import { FormsModule } from "@angular/forms";
 import { UIRouterModule } from "@uirouter/angular";
 import { CustomerFindFormModule } from "../common/findFormAngular/customerFindForm/customerFindForm.module";
-import { FindFormModule } from "../common/findFormAngular/FindForm/findForm.module";
+import { FindFormModule } from "../common/findFormAngular/genericFindForm/findForm.module";
 import { ItemMasterControlFindFormModule } from "../common/findFormAngular/itemMasterControlForm/itemMasterControlForm.module";
 import { OperationFindFormModule } from "../common/findFormAngular/operationFindForm/operationFindForm.module";
 import { PartNumberFindFormModule } from "../common/findFormAngular/partNumberFindForm/partNumberFindForm.module";

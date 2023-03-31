@@ -14,6 +14,7 @@ import { LoginIdFindFormComponent, LoginIdFindFormEvent } from '../../../common/
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import { TmReportsCommonController } from '../tmReportsCommon.controller';
 import { TmSkillsReportRequestDTO } from 'src/sm_client/app/common/dataservice/dto/tmSkillsReportRequestDTO.model';
+import { triStateCheckBoxToggled } from 'src/sm_client/app/utils/dxUtils/dxCheckboxUtils';
 
 
 @Component({
@@ -27,6 +28,7 @@ export class TmSkillLevelByPersonnel extends TmReportsCommonController implement
     domain: TmReportsDomain;
     uiRouter: UIRouter;
     screenIsViewOnly: boolean;
+    queryActive: any; 
     
 
     @ViewChild(TipDownloadFileComponent) tipDownloadFileComponent: TipDownloadFileComponent;
@@ -60,6 +62,7 @@ export class TmSkillLevelByPersonnel extends TmReportsCommonController implement
     ngOnInit(): void {
         super.onInit();
         this.setAccess();
+        this.queryActive = true;
         this.getTmPwadmin().then(() => {
             this.initRecord();
         });
@@ -122,7 +125,14 @@ export class TmSkillLevelByPersonnel extends TmReportsCommonController implement
             ...this.record,
             'businessUnit': this.userData.businessUnit
         };
+        if (this.queryActive == true || this.queryActive == false) {
+            params.rStatus = this.queryActive ? "A" : "I";
+        }
         this.tipDownloadFileComponent
         .downloadFileFromServer({method: "PUT", name: 'tm/skillLevelByPersonnel', fields: params});
+    }
+
+    checkBoxToggled(event: any): void {
+        triStateCheckBoxToggled(event);
     }
 }

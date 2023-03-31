@@ -7,7 +7,7 @@ import { UIRouterModule } from "@uirouter/angular";
 import { SpcPastResultsComponent } from "./spcPastResults.component";
 import { spcPastResultsState } from "./spcPastResults.state";
 import { GridModule } from "../../../tipBasicComponents/grid/grid.module";
-import { FindFormModule } from "../../../common/findFormAngular/findForm/findForm.module";
+import { FindFormModule } from "../../../common/findFormAngular/genericFindForm/findForm.module";
 import { SpcPastResultsListModule } from "./spcPastResultsList/spcPastResultsList.module";
 import { SpcPastResultsQueryModule } from "./spcPastResultsQuery/spcPastResultsQuery.module";
 import { SpcPastResultsDetailsModule } from "./spcPastResultsDetails/spcPastResultsDetails.module";

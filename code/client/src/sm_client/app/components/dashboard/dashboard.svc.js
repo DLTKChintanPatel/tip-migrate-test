@@ -30,6 +30,7 @@ class DashboardService {
         return this.dataservice.updateDashboardPrefs(params).then(result => result.data);
     }
 
+    // No Use case found
     getDataForDashboardQuery(params) {
         return this.dataservice.getDataForDashboardQuery(params).then(result => result.data);
     }
@@ -39,6 +40,7 @@ class DashboardService {
         return this.dataservice.loadCharts(params);
     }
 
+    //No Use case found
     deleteChart(params) {
         return this.dataservice.removeChart(params);
     }

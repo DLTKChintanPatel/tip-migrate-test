@@ -44,10 +44,10 @@ export class EventsComponent extends EventsCommonController implements OnInit, O
     ngOnInit(): void {
         super.onInit();
         this.domain.onBusinessUnitUpdated(this.userData);
-        this.subscribeToEventQueueService(this.domain, "UI_CONFIG_EDITED", (data: any) => {
+        this.subscribeToEventQueueService(this.domain, "UI_CONFIG_EDITED", () => {
             this.domain.recordIsEdited();
         });
-        this.subscribeToEventQueueService(this.domain, DOMAIN_EVENT_TYPES.SAVE_CHANGES, (data: any) => {
+        this.subscribeToEventQueueService(this.domain, DOMAIN_EVENT_TYPES.SAVE_CHANGES, () => {
             this.triggerSave();
         });
     }

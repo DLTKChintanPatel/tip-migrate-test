@@ -7,7 +7,7 @@ import { UIRouterModule } from "@uirouter/angular";
 import { SpcPastResultsQueryComponent } from "./spcPastResultsQuery.component";
 import { spcPastResultsQueryState } from "./spcPastResultsQuery.state";
 import { GridModule } from "../../../../tipBasicComponents/grid/grid.module";
-import { FindFormModule } from "../../../../common/findFormAngular/findForm/findForm.module";
+import { FindFormModule } from "../../../../common/findFormAngular/genericFindForm/findForm.module";
 import { WorkOrderFindFormModule } from "../../../../common/findFormAngular/workOrderFindForm/workOrderFindForm.module";
 import { ReceiverFindFormModule } from "../../../../common/findFormAngular/receiverFindForm/receiverFindForm.module";
 import { PartNumberFindFormModule } from "../../../../common/findFormAngular/partNumberFindForm/partNumberFindForm.module";
