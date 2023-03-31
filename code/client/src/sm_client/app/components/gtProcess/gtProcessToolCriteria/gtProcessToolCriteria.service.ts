@@ -8,6 +8,7 @@ import { DeleteGtProcessRowRequestDTO } from 'src/sm_client/app/common/dataservi
 import { FindingCodeListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/findingCodeListRequestDTO.model';
 import { SkillLevelListByLogInIdRequestDTO } from 'src/sm_client/app/common/dataservice/dto/skillLevelListByLogInIdRequestDTO.model';
 import { TipGridColumn } from '../../tipBasicComponents/grid/grid.types';
+import { GtProcessToolCriteria } from './gtProcessToolCriteria.component';
 
 
 @Injectable({
@@ -33,7 +34,7 @@ export class GtProcessToolCriteriaService {
         );
     }
 
-    getGtToolCriteriaColumns(lang: Map<string, string>) {
+    getGtToolCriteriaColumns(lang: Map<string, string>, self: GtProcessToolCriteria) {
         // Add grid columns here
         let columns : Array<TipGridColumn> = [
             {
@@ -91,7 +92,8 @@ export class GtProcessToolCriteriaService {
                 "caption":      lang["MIN"],
                 "allowEditing": false,
                 "cssClass":     'readonly',
-                "cellTemplate": function ( container, options ) {
+                "cellTemplate": ( container, options ) => {
+                    container = $(container);
                     if (options.data.specMin != null && options.data.minimumDecimalPrecision != null) {
                         container[0].innerText = Number(options.data.specMin).toFixed(options.data.minimumDecimalPrecision);
                     } else {
@@ -105,7 +107,8 @@ export class GtProcessToolCriteriaService {
                 "caption":      lang["TARGET"],
                 "allowEditing": false,
                 "cssClass":     'readonly',
-                "cellTemplate": function ( container, options ) {
+                "cellTemplate": ( container, options ) => {
+                    container = $(container);
                     if (options.data.target != null && options.data.minimumDecimalPrecision != null) {
                         container[0].innerText = Number(options.data.target).toFixed(options.data.minimumDecimalPrecision);
                     } else {
@@ -119,7 +122,8 @@ export class GtProcessToolCriteriaService {
                 "caption":      lang["MAX"],
                 "allowEditing": false,
                 "cssClass":     'readonly',
-                "cellTemplate": function ( container, options ) {
+                "cellTemplate": ( container, options ) => {
+                    container = $(container);
                     if (options.data.specMax != null && options.data.minimumDecimalPrecision != null) {
                         container[0].innerText = Number(options.data.specMax).toFixed(options.data.minimumDecimalPrecision);
                     } else {
@@ -155,6 +159,7 @@ export class GtProcessToolCriteriaService {
                 "caption":      lang["VARIABLE_ACTUAL"],
                 "dataType":     'string',
                 "cellTemplate": function (container, options) {
+                    container = $(container);
                     if (options.data.measure != null && options.data.minimumDecimalPrecision != null) {
                         container.append(`${Number(options.data.measure).toFixed(options.data.minimumDecimalPrecision)} `);
                     } else if (options.data.measure) {
@@ -197,7 +202,16 @@ export class GtProcessToolCriteriaService {
                 "alignment":    "center",
                 "dataField":    'attribute',
                 "caption":      lang["ATTRIBUTE"],
+                "lookup" : {
+                    "dataSource": [
+                        { "key": 'PASS', "value": 'PASS' },
+                        { "key": 'FAIL', "value": 'FAIL' },
+                        { "key": '', "value": '' } ],
+                    "valueExpr":   'key',
+                    "displayExpr": 'value'
+                },
                 "cellTemplate": function (container, options) {
+                    container = $(container);
                     container[0].innerText = options.data.attribute;
                     if (options.data.measurementType != "A") {
                         container.addClass('readonly');
@@ -216,11 +230,31 @@ export class GtProcessToolCriteriaService {
                 "alignment": "center",
                 "dataField": 'actionCode',
                 "caption":   lang["ACTION"],
+                "lookup" : {
+                    "dataSource": function (options) {
+                        let dataSourceConfiguration = {
+                            "store": self.actionList ? self.actionList : []
+                        };
+                        return dataSourceConfiguration;
+                    },
+                    "valueExpr":   'actionCode',
+                    "displayExpr": 'actionCode'
+                }
             },
             {
                 "alignment": "center",
                 "dataField": 'findingCode',
                 "caption":   lang["FINDING"],
+                "lookup" : {
+                    "dataSource": function (options) {
+                        let dataSourceConfiguration = {
+                            "store": self.findingList ? self.findingList : []
+                        };
+                        return dataSourceConfiguration;
+                    },
+                    "valueExpr":   'findingCode',
+                    "displayExpr": 'findingCode'
+                },
             },
             {
                 "alignment":    "center",
@@ -243,11 +277,24 @@ export class GtProcessToolCriteriaService {
                 "alignment": "center",
                 "dataField": 'operationStatus',
                 "caption":   lang["CRITERIA_STATUS"],
+                "lookup" : {
+                    "dataSource":  self.domain.operationStatusList,
+                    "valueExpr":   'statusCode',
+                    "displayExpr": 'statusCode'
+                },
             },
             {
                 "alignment": "center",
                 "dataField": 'passFail',
                 "caption":   lang["PASS_FAIL"],
+                "lookup" : {
+                    "dataSource": [
+                        { "key": 'P', "value": 'P' },
+                        { "key": 'F', "value": 'F' },
+                        { "key": '', "value": '' } ],
+                    "valueExpr":   'key',
+                    "displayExpr": 'value'
+                },
             },
             {
                 "alignment":    "center",
@@ -304,7 +351,8 @@ export class GtProcessToolCriteriaService {
                 "caption":      lang["NEGATIVE_TOLERANCE"],
                 "allowEditing": false,
                 "cssClass":     'readonly',
-                "cellTemplate": function ( container, options ) {
+                "cellTemplate": ( container, options ) => {
+                    container = $(container);
                     if (options.data.target != null && options.data.minimumDecimalPrecision != null) {
                         container[0].innerText = Number(options.data.negativeTolerance).toFixed(options.data.minimumDecimalPrecision);
                     } else {
@@ -318,7 +366,8 @@ export class GtProcessToolCriteriaService {
                 "caption":      lang["BILETERAL_TOLERANCE"],
                 "allowEditing": false,
                 "cssClass":     'readonly',
-                "cellTemplate": function ( container, options ) {
+                "cellTemplate": ( container, options ) => {
+                    container = $(container);
                     if (options.data.target != null && options.data.minimumDecimalPrecision != null) {
                         container[0].innerText = Number(options.data.bilateralTolerance).toFixed(options.data.minimumDecimalPrecision);
                     } else {
@@ -332,7 +381,8 @@ export class GtProcessToolCriteriaService {
                 "caption":      lang["POSITIVE_TOLERANCE"],
                 "allowEditing": false,
                 "cssClass":     'readonly',
-                "cellTemplate": function ( container, options ) {
+                "cellTemplate": ( container, options ) => {
+                    container = $(container);
                     if (options.data.target != null && options.data.minimumDecimalPrecision != null) {
                         container[0].innerText = Number(options.data.positiveTolerance).toFixed(options.data.minimumDecimalPrecision);
                     } else {
@@ -448,7 +498,8 @@ export class GtProcessToolCriteriaService {
                 "caption":      lang["MIN"],
                 "allowEditing": false,
                 "cssClass":     'readonly',
-                "cellTemplate": function ( container, options ) {
+                "cellTemplate": ( container, options ) => {
+                    container = $(container);
                     if (options.data.specMin != null && options.data.minimumDecimalPrecision != null) {
                         container[0].innerText = Number(options.data.specMin).toFixed(options.data.minimumDecimalPrecision);
                     } else {

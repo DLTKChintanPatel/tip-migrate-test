@@ -81,16 +81,23 @@ export class GtProcessCommonController extends BaseComponentController {
 
     onInit() : void {
         super.onInit();
+        
         this.name = "gtProcess";
         this.domain.allAttachmentBarSettings = [];
         this.procedureCodeGridContainer = GRID_CONTAINERS_GENERIC_NAMES.PROCEDURE_CODE_LIST_GRID_CONTAINER;
         this.procedureCodeGridGenericName = GRID_CONTAINERS_GENERIC_NAMES.PROCEDURE_CODE_LIST_GENERIC_NAME;
         this.stateParams = this.tipSharedService.uiRouter.globals.params;
         this.domain.stateToReturn = this.domain.stateToReturn ? this.domain.stateToReturn : this.stateParams.stateToReturn;
-        if (this.stateParams && this.stateParams.accessType && this.stateParams.accessType == "E") {
-            this.domain.viewOnlyUser = false;
-        } else {
+        // if (this.stateParams && this.stateParams.accessType && this.stateParams.accessType == "E") {
+        //     this.domain.viewOnlyUser = false;
+        // } else {
+        //     this.domain.viewOnlyUser = true;
+        // }
+
+        if (this.userData.menuAccessMap.GTfrmGTCalibration231.accessType != "E") {
             this.domain.viewOnlyUser = true;
+        } else {
+            this.domain.viewOnlyUser = false;
         }
 
         this.getNcPwadmin();
@@ -430,13 +437,13 @@ export class GtProcessCommonController extends BaseComponentController {
 
     triggerSave() {
         TipAttachmentBarComponent.saveAttachmentBars(this.domain.allAttachmentBar).then(() => {
-            this.domain.dispatchEvent('RECORD_CHANGED');
+            this.domain.dispatchEvent('SAVE_DATA');
         });
     }
 
     saveGtProcessDataToDb() {
         if (this.tipSharedService.stateInfoService.getCurrentState().includes("gtprocess.gtprocesspmresults") || this.tipSharedService.stateInfoService.getCurrentState().includes("gtprocess.gtprocesscaliresults")) {
-            this.domain.dispatchEvent('RECORD_CHANGED');
+            this.domain.dispatchEvent('SAVE_DATA');
         } else {
             if (this.domain.recordEdited && this.domain.gtSelectRow.toolNum) {
                 let gtProcessParams : SaveUpdateGtProcessRequestDTO = {};

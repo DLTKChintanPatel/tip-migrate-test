@@ -329,7 +329,7 @@ export class GtProcessToolCriteria extends GtProcessCommonController implements 
     getGridConfig ( lang ) {
         let self = this;
         let gridConfig = GridComponent.getGridDefaultConfig(); //Load default config from Grid Component
-        gridConfig.columns = this.gtProcessToolCriteriaService.getGtToolCriteriaColumns( lang );
+        gridConfig.columns = this.gtProcessToolCriteriaService.getGtToolCriteriaColumns( lang, this );
         gridConfig.columnAutoWidth = true;
         gridConfig.editing = {
             "mode":          'cell',
@@ -435,68 +435,6 @@ export class GtProcessToolCriteria extends GtProcessCommonController implements 
         gridConfig.onCellClick = ( e ) => {
             $log.info( 'onCellClick', e );
             e.component.selectRowsByIndexes( [e.rowIndex] );
-        };
-        let superCustomizeColumns = gridConfig.customizeColumns;
-        gridConfig.customizeColumns = ( columns, refreshColumnOnly ) => {
-            superCustomizeColumns( columns );
-            if ( refreshColumnOnly ) {
-                return;
-            }
-            $.each( columns, function ( index, col ) {
-                if ( col.dataField === 'attribute' ) {
-                    col.lookup = {
-                        "dataSource": [
-                            { "key": 'PASS', "value": 'PASS' },
-                            { "key": 'FAIL', "value": 'FAIL' },
-                            { "key": '', "value": '' } ],
-                        "valueExpr":   'key',
-                        "displayExpr": 'value'
-                    };
-                }
-                if ( col.dataField === 'passFail' ) {
-                    col.lookup = {
-                        "dataSource": [
-                            { "key": 'P', "value": 'P' },
-                            { "key": 'F', "value": 'F' },
-                            { "key": '', "value": '' } ],
-                        "valueExpr":   'key',
-                        "displayExpr": 'value'
-                    };
-                }
-                if (col.dataField === 'operationStatus') {
-                    let operationStatusList = lodash.cloneDeep(self.domain.operationStatusList);
-                    // operationStatusList.push({ "statusCode": '' });
-                    col.lookup = {
-                        "dataSource":  operationStatusList,
-                        "valueExpr":   'statusCode',
-                        "displayExpr": 'statusCode'
-                    };
-                }
-                if (col.dataField === 'findingCode') {
-                    col.lookup = {
-                        "dataSource": function (options) {
-                            let dataSourceConfiguration = {
-                                "store": self.findingList ? self.findingList : []
-                            };
-                            return dataSourceConfiguration;
-                        },
-                        "valueExpr":   'findingCode',
-                        "displayExpr": 'findingCode'
-                    };
-                }
-                if (col.dataField === 'actionCode') {
-                    col.lookup = {
-                        "dataSource": function (options) {
-                            let dataSourceConfiguration = {
-                                "store": self.actionList ? self.actionList : []
-                            };
-                            return dataSourceConfiguration;
-                        },
-                        "valueExpr":   'actionCode',
-                        "displayExpr": 'actionCode'
-                    };
-                }
-            } );
         };
         gridConfig.onEditingStart = ( e ) => {
             $log.info( 'onEditingStart', e );

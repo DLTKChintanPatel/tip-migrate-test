@@ -28,7 +28,8 @@ export type GtProcessDomainEventTypes = DomainEventTypes | 'GT_PROCESS_CHANGED'
 | 'SEND_QB_PREP'
 | 'PREP_QUERYBUILDER'
 | 'CANCEL_DATA'
-| 'LANGUAGE_READY';
+| 'LANGUAGE_READY'
+| 'SAVE_DATA';
 
 @Injectable({
   providedIn: 'root',

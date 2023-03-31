@@ -32,6 +32,7 @@ export class GtProcess extends GtProcessCommonController implements OnInit, OnDe
     constructor(gtProcessDomain: GtProcessDomain, tipSharedService: TipSharedService,public gtProcessService: GtProcessService, public notificationService: NotificationService) {
         super("gtProcess", tipSharedService.dataService, tipSharedService.uiRouter, tipSharedService, gtProcessService, gtProcessDomain, notificationService);
         this.domain = gtProcessDomain;
+        this.messageDialogBoxService = this.tipSharedService.messageDialogBoxAngularService;
     }
 
     ngOnInit(): void {
