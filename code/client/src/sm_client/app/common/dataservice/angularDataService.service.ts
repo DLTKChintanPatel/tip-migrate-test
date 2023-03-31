@@ -2690,6 +2690,25 @@ import { DeviceApprovalRequestDTO } from './dto/deviceApprovalRequestDTO.model';
 import { DeviceApprovalResponseDTO } from './dto/deviceApprovalResponseDTO.model';
 import { ApproveDeviceApprovalRequestDTO } from './dto/approveDeviceApprovalRequestDTO.model';
 import { UpdateDrillDownOperationsRequestDTO } from './dto/updateDrillDownOperationsRequestDTO.model';
+import { CopyWizardGtmasterRecordsSaveRequestDTO } from './dto/copyWizardGtmasterRecordsSaveRequestDTO.model';
+import { CopyWizardGtmasterRecordsSaveResponseDTO } from './dto/copyWizardGtmasterRecordsSaveResponseDTO.model';
+import { GtCustomDataGetRequestDTO } from './dto/gtCustomDataGetRequestDTO.model';
+import { GtCustomDataGetResponseDTO } from './dto/gtCustomDataGetResponseDTO.model';
+import { GtCustomDataSaveRequestDTO } from './dto/gtCustomDataSaveRequestDTO.model';
+import { GtMasterHistRequestDTO } from './dto/gtMasterHistRequestDTO.model';
+import { GtMasterHistResponseListDTO } from './dto/gtMasterHistResponseListDTO.model';
+import { GTMasterMassUpdateRequestDTO } from './dto/gTMasterMassUpdateRequestDTO.model';
+import { GtAssetToStockRoomResponseDTO } from './dto/gtAssetToStockRoomResponseDTO.model';
+import { GtTestStaionAuditTrailResponseDTO } from './dto/gtTestStaionAuditTrailResponseDTO.model';
+import { GtTestStationAuditRequestDTO } from './dto/gtTestStationAuditRequestDTO.model';
+import { GtTstStationRequestDTO } from './dto/gtTstStationRequestDTO.model';
+import { GtTstStationResponseListDTO } from './dto/gtTstStationResponseListDTO.model';
+import { GtTstStationRequestListDTO } from './dto/gtTstStationRequestListDTO.model';
+import { GtStdUsedResponeListDTO } from './dto/gtStdUsedResponeListDTO.model';
+import { GtStdUsedRequestListDTO } from './dto/gtStdUsedRequestListDTO.model';
+import { GtStdUsedRequestDTO } from './dto/gtStdUsedRequestDTO.model';
+import { GtMasterUsageResponseListDTO } from './dto/gtMasterUsageResponseListDTO.model';
+import { GtMasterUsageRequestDTO } from './dto/gtMasterUsageRequestDTO.model';
 
 
 const HTTP = new WeakMap();
@@ -11552,7 +11571,83 @@ getSecGrpToRskTypeRelList(params: SecGrpRelListRequestDTO) {
         return this.doPut('dashboard/getDashboardConfigListForCreate');
     }
 
-  getCheckDeviceApproval(qryParms: DeviceApprovalRequestDTO) {
+    saveCopyWizardGtMasterRecords(params: CopyWizardGtmasterRecordsSaveRequestDTO) {
+        return this.doPut<CopyWizardGtmasterRecordsSaveResponseDTO>('gt/saveOrUpdateCopyWizardGtmasterRecords', params);
+    }
+
+    saveUpdateGTMaster(params: GtMasterRequestDTO) {
+        return this.doPut<GtMasterResponseDTO>('gt/saveOrUpdateGtmaster', params);
+    }
+
+    lockGtMaster(params: RecordLockingRequestDTO) {
+        return this.doPut<RecordLockingResponseDTO>('gt/lockGtMaster', params, true);
+    }
+
+    unlockGtMaster(params: RecordLockingRequestDTO) {
+        return this.doPut<RecordLockingResponseDTO>('gt/unlockGtMaster', params);
+    }
+
+    validateGtMaster(params: GtMasterRequestDTO) {
+        return this.doPut<GtMasterResponseDTO>('gt/validateGtMaster', params);
+    }
+
+    getSavedCustomElementDataForGt(params: GtCustomDataGetRequestDTO) {
+        return this.doPut<GtCustomDataGetResponseDTO>('gt/dataCapture/getSavedData', params);
+    }
+
+    saveCustomElementDataForGt(params: GtCustomDataSaveRequestDTO) {
+        return this.doPut<CustomElementSaveResponseDTO>('gt/dataCapture/saveData', params);
+    }
+
+    recordLockStatusWithValue(params: RecordLockingRequestDTO) {
+        return this.doPut<RecordLockStatusDTO>('recordLockStatusWithValue', params);
+    }
+
+    queryGtMaster(params: QueryRequestDTO) {
+        return this.doPut<GtMasterResponseListDTO>("gt/queryGtMaster", params);
+    }
+    
+    getgtMasterRevisiomHistory(params: GtMasterHistRequestDTO) {
+        return this.doPut<GtMasterHistResponseListDTO>("gt/getGtMasterHist", params);
+    }
+
+    massUpdateGtMaster(params: GTMasterMassUpdateRequestDTO) {
+        return this.doPut<BaseDTO>("massUpdateGtMaster", params);
+    }
+
+    saveUpdateDeleteGtRoomLocationRel(params: GtAssetToStockRoomSaveUpdateDeleteRequestDTO) {
+        return this.doPut<GtAssetToStockRoomResponseDTO>('gt/saveUpdateDeleteGtRoomLocationRel', params);
+    }
+
+    getTestStationAuditTrail(params: GtTestStationAuditRequestDTO) {
+        return this.doPut<GtTestStaionAuditTrailResponseDTO>('gt/getTestStationAuditTrail', params);
+    }
+
+    getgtMasterTestStation(params: GtTstStationRequestDTO) {
+        return this.doPut<GtTstStationResponseListDTO>("gt/getGtTstStation", params);
+    }
+
+    saveAndUpdateGtTstStation(params: GtTstStationRequestListDTO) {
+        return this.doPut<GtTstStationResponseListDTO>('gt/saveAndUpdateGtTstStation', params);
+    }
+
+    getgtMasterStnToolRelation(params: GtStdUsedRequestDTO) {
+        return this.doPut<GtStdUsedResponeListDTO>("gt/getGtStdUsed", params);
+    }
+
+    saveAndUpdareGtStdUsed(params: GtStdUsedRequestListDTO) {
+        return this.doPut<GtStdUsedResponeListDTO>('gt/saveAndUpdareGtStdUsed', params);
+    }
+
+    updateGtEscalationVoidDocument(params: GtPreventMaintenanceRequestDTO) {
+        return this.doPut<GtPreventMaintenanceResponseListDTO>("gt/saveOrUpdateGtPreventMaintenance", params);
+    }
+
+    getGtMasterToolUsage(params: GtMasterUsageRequestDTO) {
+        return this.doPut<GtMasterUsageResponseListDTO>("gt/getGtMasterUsage", params);
+    }
+
+    getCheckDeviceApproval(qryParms: DeviceApprovalRequestDTO) {
         return this.doPut<DeviceApprovalResponseDTO>('checkDeviceApproval', qryParms);
     }
 

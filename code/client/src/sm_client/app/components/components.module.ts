@@ -146,6 +146,7 @@ import { SpecificCalibrationModule } from "./codeMaintenance/specificCalibration
 //import { TraceableConfigurationModule } from "./traceableConfiguration/traceableConfiguration.module";
 import { SnParamsModule } from "./serializedTestInspection/snModuleSetup/snParamsAngular/snParams.module";
 import { SourceInspectionModule } from "./sourceInspection/sourceInspection.module";
+import { GtMasterModule } from "./codeMaintenance/gtMaster/gtMaster.module";
 import { TraceableConfigurationModule } from "./traceableConfigurationAngular/traceableConfiguration.module";
 
 @NgModule({
@@ -300,7 +301,8 @@ import { TraceableConfigurationModule } from "./traceableConfigurationAngular/tr
     SnParamsModule,
     SourceInspectionModule,
     LogEventsModule,
- TraceableConfigurationModule,
+    GtMasterModule,
+    TraceableConfigurationModule,
   ],
   entryComponents: []
 })
