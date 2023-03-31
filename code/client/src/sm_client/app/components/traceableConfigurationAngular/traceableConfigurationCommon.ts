@@ -86,7 +86,7 @@ export class TraceableConfigurationCommonController extends BaseComponentControl
             let params = {
                 "businessUnit": this.userData.businessUnit
             };
-            return this.traceableConfigurationService.getSnPwAdmin( params ).subscribe( data => {
+            return firstValueFrom(this.traceableConfigurationService.getSnPwAdmin( params )).then( data => {
                 $log.info( 'getSnPwAdmin: ', data );
                 let message = data.message;
                 if ( message ) {
@@ -100,8 +100,7 @@ export class TraceableConfigurationCommonController extends BaseComponentControl
                 }
             } );
         } else {
-            let deferred = $.Deferred();
-            return deferred.resolve();
+            return Promise.resolve();
         }
     }
 
