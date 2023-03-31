@@ -1,20 +1,29 @@
-// LINT_TAG 2A1BD333EFE8C50F44E1EA9C8AC0E206C97ED577EEA210293C3A043DCB9BA15C
-'use strict';
+import { Injectable } from "@angular/core";
 import $log from 'hlog';
 
-const AP = new WeakMap();
-class DocumentViewerDomain {
+@Injectable({
+    providedIn: "root"
+})
+export class DocumentViewerDomain implements DomainInterface {
+    userData: any;
+
     constructor () {
         AP.set( this, {} );
+    }
+
+    onBusinessUnitUpdated(userData: any) {
+        this.userData = userData;
+    }
+
+    shouldClear(userData: any): boolean {
+        return (userData && this.userData) ? userData.businessUnit != this.userData.businessUnit : false;
+    }
+
+    clear () {
         this.mapSource = [];
         this.dmPwadmin = {};
         this.memoMap = new Map();
         this.dmTypes = [];
-    }
-
-    clear () {
-        AP.set( this, {} );
-        
     }
 
     dumpToLog () {
