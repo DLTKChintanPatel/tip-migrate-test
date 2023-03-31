@@ -5067,7 +5067,7 @@ public class InterfaceToTipQaDataService {
                             for(GVendorSites vendorSiteFromDB : gVendorSitesList) {
                                 if("T".equals(vendorSiteFromDB.getUseForReports()) &&
                                         (!(vendorSites.getSiteCode().equalsIgnoreCase(vendorSiteFromDB.getSiteCode())))) {
-                                    vendorSiteFromDB.setUseForReports("T");
+                                    vendorSiteFromDB.setUseForReports("F");
                                     gVendorSitesDAO.saveOrUpdateGVendorSites(vendorSiteFromDB);
                                 }
                             }
