@@ -759,7 +759,7 @@ export class GtProcessCommonController extends BaseComponentController {
                 } else if (this.domain.gtSelectRow.ncsn == null || this.domain.gtSelectRow.ncsn == 0) {
                     this.gtProcessYesNoMessage = this.vari[0].REVERSE_CALIBRATION_TO_W_WARNING;
                     this.ynSelect = "statusSToWWarn";
-                    this.messageDialogBoxService.show(this.warningMessage, MESSAGE_DIALOG_BOX.YESNO)
+                    this.messageDialogBoxService.show(this.gtProcessYesNoMessage, MESSAGE_DIALOG_BOX.YESNO)
                     .then(response => {
                         if (response == MESSAGE_DIALOG_BOX.YES) {
                             this.clickWarningYes();
