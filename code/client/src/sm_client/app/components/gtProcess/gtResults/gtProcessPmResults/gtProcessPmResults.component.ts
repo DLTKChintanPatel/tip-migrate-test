@@ -325,7 +325,7 @@ export class GtProcessPmResultsComponent extends GtResultsCommonController imple
             "viewingDoc":          false,
         };
         this.setupAttachBars(this.inspectorsRemarksSettings);
-        this.domain.allAttachmentBarComponents = [ this.inspectorRemarksAttachmentBarComponent ];
+        this.domain.allAttachmentBar = [ this.inspectorRemarksAttachmentBarComponent ];
     }
 
     loadResultRemarks(): void {

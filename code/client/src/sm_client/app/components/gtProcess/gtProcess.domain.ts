@@ -19,10 +19,7 @@ import { GOperationStatus } from '../../common/dataservice/domain/gOperationStat
 import { GtCalRecord } from '../../common/dataservice/domain/gtCalRecord.model';
 import { NcPwadmin } from '../../common/dataservice/domain/ncPwadmin.model';
 import { GtType } from '../../common/dataservice/domain/gtType.model';
-import { NcPwadmin } from '../../common/dataservice/domain/ncPwadmin.model';
-import { TipAttachmentBarComponent } from '../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
 import { TipEmailReportComponent } from '../tipBasicComponents/tip-email-report/tip-email-report.component';
-import { GtCalRecord } from '../../common/dataservice/domain/gtCalRecord.model';
 
 
 

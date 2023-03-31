@@ -319,7 +319,7 @@ export class GtProcessCaliResultsComponent extends GtResultsCommonController imp
             // "helpdoc_key":         "INSPECTORS_REMARKS" // TODO: not a property of TipAttachmentSettings
         };
         this.setupAttachBars(this.inspectorsRemarksSettings);
-        this.domain.allAttachmentBarComponents = [ this.inspectorRemarksAttachmentBarComponent ];
+        this.domain.allAttachmentBar = [ this.inspectorRemarksAttachmentBarComponent ];
     }
 
     loadResultRemarks(): void {
