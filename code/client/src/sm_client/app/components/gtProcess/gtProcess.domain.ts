@@ -60,12 +60,12 @@ export class GtProcessDomain extends EventQueueService<GtProcessDomainEventTypes
     operationStatusList: GOperationStatus[];
     stateToReturn: any;
     viewOnlyUser: boolean;
-    gtType: import("c:/TipGit/iframe/src/sm_client/app/common/dataservice/domain/gtType.model").GtType;
+    gtType: GtType;
     criteriaTabName: string;
     resultTabName: string;
     processChoice: string;
-    gtCalRecord: import("c:/TipGit/iframe/src/sm_client/app/common/dataservice/domain/gtCalRecord.model").GtCalRecord;
-    gtProcessIdent: any
+    gtCalRecord: GtCalRecordExtended;
+    gtProcessIdent: GtCalRecordExtended;
     currentGtRecordIndex: number;
     recordLockStatusMessage: string;
     lockedByOther: boolean;
@@ -75,7 +75,7 @@ export class GtProcessDomain extends EventQueueService<GtProcessDomainEventTypes
     locus: string;
     gtPreviewCriteria: any;
     gtProcessOrig: any;
-    tipEmailReportComponent: import("c:/TipGit/iframe/src/sm_client/app/components/tipBasicComponents/tip-email-report/tip-email-report.component").TipEmailReportComponent;
+    tipEmailReportComponent: TipEmailReportComponent;
     ipInspectMessage: string;
     processChoices: {id: string, name: string}[];
     calStatusChoices: {id: string, name: string}[];
@@ -189,4 +189,22 @@ export class GtProcessDomain extends EventQueueService<GtProcessDomainEventTypes
         this.gtProcessListGridState = state;
     }
 
+}
+
+export interface GtCalRecordExtended extends GtCalRecord {
+    priority?: string;
+    toolCriticalityCode?: string;
+    gtStatusCode?: string;
+    owningDepartment?: string;
+    modelNum?: string;
+    toolFamily?: string;
+    custodian?: string;
+    calStatus?: string;
+    locationCode?: string;
+    category?: string;
+    location?: string;
+    toolNumDesc?: string;
+    gtMasterMtsnLoaded?: any;
+    commentText?: any;
+    businessUnit?: string;
 }

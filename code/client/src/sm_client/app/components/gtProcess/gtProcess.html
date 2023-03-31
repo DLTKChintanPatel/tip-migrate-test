@@ -114,7 +114,7 @@
                                 <label attr.title="{{typeLabel}}">{{typeLabel}}</label>
                             </div>
                             <div class="col-sm-6">
-                                <select name="dynamicPrefixType" [(ngModel)]="dynamicPrefixType" class="form-control input-width">
+                                <select name="dynamicPrefixType" [(ngModel)]="dynamicPrefixType.name" class="form-control input-width">
                                     <option *ngFor="let option of calibrationTypeList;trackBy: trackByFn;" [option.id]="option.id">{{option.name}}</option>
                                 </select>
                             </div>

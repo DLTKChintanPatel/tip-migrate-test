@@ -37,10 +37,6 @@ type PmType = {
     id?: string; name?: string; selected?: boolean;available?: boolean;alreadyStarted?: boolean
 };
 
-type IdNameType = {
-    id: string;
-    name: string;
-};
 export class GtProcessCommonController extends BaseComponentController {
     domain: GtProcessDomain;
     procedureCodeGridContainer: string;
@@ -54,7 +50,7 @@ export class GtProcessCommonController extends BaseComponentController {
     messageDialogBoxService: MessageDialogBoxAngularService;
     isInit: boolean;
     assetNumber: string;
-    dynamicPrefixType: IdNameType;
+    dynamicPrefixType: { id: string; name: string; };
     initModalLabel: string;
     typeLabel: string;
     procedureListGridConfig: TipGridConfig<GtPreventMaintenance>;
@@ -109,6 +105,7 @@ export class GtProcessCommonController extends BaseComponentController {
         this.humidity = null;
         this.allPreventMaintenanceData = [];
         this.procedureCodeList = [];
+        this.dynamicPrefixType = {"name": "","id": ""};
     }
 
     resetPmTypeList() : void {
@@ -218,6 +215,7 @@ export class GtProcessCommonController extends BaseComponentController {
 
     initOkClick() : void {
         let params : SaveUpdateGtProcessRequestDTO = {
+            "isInit":       this.isInit,
             "businessUnit": this.userData.businessUnit,
             "assetNumber":  this.assetNumber,
             "processInit":  {
@@ -260,6 +258,7 @@ export class GtProcessCommonController extends BaseComponentController {
                 self.domain.toolCriteria = data.toolCriteria;
                 self.domain.selectedGtProcessData = data;
                 self.domain.gtCalRecord = data.gtCalRecord;
+                self.domain.gtCalRecord.businessUnit = self.userData.businessUnit;
                 self.domain.setToolCriteria(data.toolCriteria);
                 this.domain.gtSelectRow.inspStatus = "S";
                 this.domain.gtSelectRow.gtsn = data.gtCalRecord.gtsn;
@@ -453,6 +452,7 @@ export class GtProcessCommonController extends BaseComponentController {
                             this.domain.toolCriteria = data.toolCriteria;
                         } else if (data.gtCalRecord) {
                             this.domain.gtCalRecord = data.gtCalRecord;
+                            this.domain.gtCalRecord.businessUnit = this.userData.businessUnit;
                         }
                         this.domain.recordEdited = false;
                         if (this.domain.gtSelectRow && this.domain.gtSelectRow.gtsn > 0) {
@@ -839,6 +839,7 @@ export class GtProcessCommonController extends BaseComponentController {
                 } else {
                     self.domain.selectedGtProcessData = data;
                     self.domain.gtCalRecord = data.gtCalRecord;
+                    self.domain.gtCalRecord.businessUnit = this.userData.businessUnit;
                     self.domain.gtToolUsageData = data.gtToolUsage == null ? [] : data.gtToolUsage;
                     self.domain.gtCritRequiredTools = data.requiredTools == null ? [] : data.requiredTools;
                     //self.domain.toolCriteria = data.toolCriteria;

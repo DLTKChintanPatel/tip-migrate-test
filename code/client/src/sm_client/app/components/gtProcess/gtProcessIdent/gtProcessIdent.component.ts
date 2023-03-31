@@ -120,12 +120,7 @@ export class GtProcessIdent extends GtProcessCommonController implements OnInit,
         };
         this.setupAttachBars( this.commentAttachSettings );
     }
-
-    assignViewDataSources(criticalView, commentsView) {
-        this.assignUILayoutDataSources(criticalView);
-        this.assignUILayoutDataSources(commentsView);
-    }
-
+    
     defaultUiFields() {
         this.criticalView = [
             {
@@ -511,7 +506,8 @@ export class GtProcessIdent extends GtProcessCommonController implements OnInit,
         self.formatDate(self);
         self.loadCommentData();
         self.domain.gtProcessOrig = lodash.cloneDeep(self.domain.gtProcessIdent);
-        self.assignViewDataSources(self.criticalView, self.commentsView);
+        uiLayoutUtils.setEmptyDataSourceIfNullAndDefaultValues(self.criticalView);
+        uiLayoutUtils.setEmptyDataSourceIfNullAndDefaultValues(self.commentsView);
         let combinedArrayOfAllSection = [ self.criticalView, self.commentsView ];
         self.lookUpUIElementById = uiLayoutUtils.createAndLoadLookUpMap(combinedArrayOfAllSection);
         self.commentAttachSettings.attachmentGrp = self.domain.gtProcessIdent.attachmentGrp;
