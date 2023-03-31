@@ -35,11 +35,6 @@ class outByEmployee {
         },
         {
             "alignment": 'center',
-            "dataField": 'partRevision',
-            "caption":   lang.PART_REVISION
-        },
-        {
-            "alignment": 'center',
             "dataField": 'unitOfMeasure',
             "caption":   lang.UNIT_OF_MEASURE
         },
@@ -94,13 +89,13 @@ class outByEmployee {
         },
         {
             "alignment": 'center',
-            "dataField": 'partDesc',
-            "caption":   lang.PART_DESCRIPTION
+            "dataField": 'partRevision',
+            "caption":   lang.PART_REVISION
         },
         {
             "alignment": 'center',
-            "dataField": 'partRevision',
-            "caption":   lang.PART_REVISION
+            "dataField": 'partDesc',
+            "caption":   lang.PART_DESCRIPTION
         },
         {
             "alignment": 'center',
