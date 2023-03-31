@@ -2,7 +2,6 @@ import { CommonModule } from "@angular/common";
 import { NgModule } from "@angular/core";
 import { UIRouterModule } from "@uirouter/angular";
 import { FormsModule } from "@angular/forms";
-
 import { MenuItemAccessDetails }  from './menuItemAccessDetails.component';
 import { menuItemAccessDetailsState } from './menuItemAccessDetails.state';
 import { GridModule } from "src/sm_client/app/components/tipBasicComponents/grid/grid.module";
@@ -15,6 +14,10 @@ import { ComplaintHandlingModuleModule } from "../../../common/moduleSetupAngula
 import { CorrectiveActionModuleModule } from "../../../common/moduleSetupAngular/correctiveActionModule/correctiveActionModule.module";
 import { DocumentManagementModuleModule } from "../../../common/moduleSetupAngular/documentManagementModule/documentManagementModule.module";
 import { FailureModeEffectsModuleModule } from "../../../common/moduleSetupAngular/failureModeEffectsModule/failureModeEffectsModule.module";
+import { TrainingManagementModuleModule } from "../../../common/moduleSetupAngular/trainingManagementModule/trainingManagementModule.module";
+import { StatisticalProcessControlModuleModule } from "../../../common/moduleSetupAngular/statisticalProcessControlModule/statisticalProcessControlModule.module";
+import { SupplierRatingModuleModule } from "../../../common/moduleSetupAngular/supplierRatingModule/supplierRatingModule.module";
+import { TemperatureControlledInventoryModuleModule } from "../../../common/moduleSetupAngular/temperatureControlledInventoryModule/temperatureControlledInventoryModule.module";
 
 @NgModule({
   imports: [
@@ -30,6 +33,10 @@ import { FailureModeEffectsModuleModule } from "../../../common/moduleSetupAngul
     CorrectiveActionModuleModule,
     DocumentManagementModuleModule,
     FailureModeEffectsModuleModule,
+    TrainingManagementModuleModule,
+    TemperatureControlledInventoryModuleModule,
+    SupplierRatingModuleModule,
+    StatisticalProcessControlModuleModule,
     UIRouterModule.forChild({
       states: [
         menuItemAccessDetailsState

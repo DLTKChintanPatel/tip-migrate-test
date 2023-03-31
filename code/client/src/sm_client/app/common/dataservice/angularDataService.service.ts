@@ -2538,6 +2538,9 @@ import { LoggedInUsersHistResponseDTO } from './dto/loggedInUsersHistResponseDTO
 import { LoggedInUsersResponseDTO } from './dto/loggedInUsersResponseDTO.model';
 import { AccessControlModuleResponseDTO } from './dto/accessControlModuleResponseDTO.model';
 import { AmPwadminResponseDTO } from './dto/amPwadminResponseDTO.model';
+import { SaveTrainingManagementModuleDTO } from './dto/saveTrainingManagementModuleDTO.model';
+import { SaveSupplierRatingModuleDTO } from './dto/saveSupplierRatingModuleDTO.model';
+import { SaveStatisticalProcessControlModuleDTO } from './dto/saveStatisticalProcessControlModuleDTO.model';
 import { FmePwAdminResponseDTO } from './dto/fmePwAdminResponseDTO.model';
 import { GtPwadminResponseDTO } from './dto/gtPwadminResponseDTO.model';
 import { MdPwadminResponseDTO } from './dto/mdPwadminResponseDTO.model';
@@ -6837,7 +6840,7 @@ export class AngularDataService {
     getModuleSetupDataForCA(params) {
         return this.doPut<caPwAdminResponseDTO>('getmodulesetupdata', params);
     }
-    
+
 
     getModuleSetupDataForDM(params) {
         return this.doPut<dmPwAdminResponseDTO>('getmodulesetupdata', params);
@@ -11095,6 +11098,34 @@ export class AngularDataService {
 
     saveOrUpdateNonConformanceModule(params) {
         return this.doPut('savenonconformancemoduledata', params);
+    }
+
+    getModuleSetupDataForTM(params: ModuleSetupRequestDTO) {
+        return this.doPut<TmPwAdminResponseDTO>('getmodulesetupdata', params);
+    }
+
+    saveOrUpdateTrainingManagementModule(params: SaveTrainingManagementModuleDTO) {
+        return this.doPut<TmPwAdminResponseDTO>('savetrainingmanagementmoduledata', params);
+    }
+
+    saveOrUpdateTemperatureControlledInventoryModule(params: TcmPwAdminResponseDTO) {
+        return this.doPut<BaseDTO>('savetemperaturecontrolledinventorymoduledata', params);
+    }
+
+    getModuleSetupDataForSR(params: ModuleSetupRequestDTO) {
+        return this.doPut<SrPwAdminResponseDTO>('getmodulesetupdata', params);
+    }
+
+    saveOrUpdateSupplierRatingModule(params: SaveSupplierRatingModuleDTO) {
+        return this.doPut<SrPwAdminResponseDTO>('savesupplierratingmoduledata', params);
+    }
+
+    getModuleSetupDataForSPC(params: ModuleSetupRequestDTO) {
+        return this.doPut<SpcPwAdminResponseDTO>('getmodulesetupdata', params);
+    }
+
+    saveOrUpdateStatisticalProcessControlModule(params: SaveStatisticalProcessControlModuleDTO) {
+        return this.doPut<SpcPwAdminResponseDTO>('savestatisticalprocesscontrolmoduledata', params);
     }
 
 }

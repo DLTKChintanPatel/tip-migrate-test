@@ -48,6 +48,10 @@ import { ComplaintHandlingModuleComponent } from '../../../common/moduleSetupAng
 import { CorrectiveActionModuleComponent } from '../../../common/moduleSetupAngular/correctiveActionModule/correctiveActionModule.component';
 import { DocumentManagementModuleComponent } from '../../../common/moduleSetupAngular/documentManagementModule/documentManagementModule.component';
 import { FailureModeEffectsModuleComponent } from '../../../common/moduleSetupAngular/failureModeEffectsModule/failureModeEffectsModule.component';
+import { TrainingManagementModuleComponent } from '../../../common/moduleSetupAngular/trainingManagementModule/trainingManagementModule.component';
+import { TemperatureControlledInventoryModuleComponent } from '../../../common/moduleSetupAngular/temperatureControlledInventoryModule/temperatureControlledInventoryModule.component';
+import { SupplierRatingModuleComponent } from '../../../common/moduleSetupAngular/supplierRatingModule/supplierRatingModule.component';
+import { StatisticalProcessControlModuleComponent } from '../../../common/moduleSetupAngular/statisticalProcessControlModule/statisticalProcessControlModule.component';
 
 export interface ExtendedAcMenuItemDTO extends AcMenuItemDTO {
     level?: number;
@@ -79,11 +83,11 @@ export class MenuItemAccessDetails extends MenuItemAccessCommonController implem
     gridSettings: any;
     warningNoStockroom: string;
     menuItemAccessGridHelper: GridHelper;
-    menuItemAccessGridDataSource: TipGridDataSource<ExtendedAcMenuItemDTO>; 
+    menuItemAccessGridDataSource: TipGridDataSource<ExtendedAcMenuItemDTO>;
     @ViewChild(GridComponent) dataGrid: GridComponent;
     @ViewChild("MenuItemAccessReportModal") MenuItemAccessReportModal: ElementRef;
     @ViewChild(TipDownloadFileComponent) tipDownloadFileComponent: TipDownloadFileComponent;
-    
+
     accessControlModule = new LazyLoadedChildHelper<AccessControlModuleComponent>();
     @ViewChild(AccessControlModuleComponent) set accessControlModuleInit(element: AccessControlModuleComponent) {
         this.accessControlModule.componentSetter(element);
@@ -108,7 +112,7 @@ export class MenuItemAccessDetails extends MenuItemAccessCommonController implem
     @ViewChild(ComplaintHandlingModuleComponent) set complaintHandlingModuleComponentInit(element: ComplaintHandlingModuleComponent) {
         this.complaintHandlingModule.componentSetter(element);
     }
-    
+
     correctiveActionModule = new LazyLoadedChildHelper<CorrectiveActionModuleComponent>();
     @ViewChild(CorrectiveActionModuleComponent) set correctiveActionModuleComponentInit(element: CorrectiveActionModuleComponent) {
         this.correctiveActionModule.componentSetter(element);
@@ -123,18 +127,38 @@ export class MenuItemAccessDetails extends MenuItemAccessCommonController implem
     @ViewChild(FailureModeEffectsModuleComponent) set failureModeEffectsModuleeComponentInit(element: FailureModeEffectsModuleComponent) {
         this.failureModeEffectsModule.componentSetter(element);
     }
+    trainingManagementModule = new LazyLoadedChildHelper<TrainingManagementModuleComponent>();
+    @ViewChild(TrainingManagementModuleComponent) set trainingManagementModuleInit(element: TrainingManagementModuleComponent) {
+        this.trainingManagementModule.componentSetter(element);
+    }
+
+    temperatureControlledInventoryModule = new LazyLoadedChildHelper<TemperatureControlledInventoryModuleComponent>();
+    @ViewChild(TemperatureControlledInventoryModuleComponent) set temperatureControlledInventoryModuleInit(element: TemperatureControlledInventoryModuleComponent) {
+        this.temperatureControlledInventoryModule.componentSetter(element);
+    }
+
+    supplierRatingModule = new LazyLoadedChildHelper<SupplierRatingModuleComponent>();
+    @ViewChild(SupplierRatingModuleComponent) set supplierRatingModuleInit(element: SupplierRatingModuleComponent) {
+        this.supplierRatingModule.componentSetter(element);
+    }
+
+    statisticalProcessControlModule = new LazyLoadedChildHelper<StatisticalProcessControlModuleComponent>();
+    @ViewChild(StatisticalProcessControlModuleComponent) set statisticalProcessControlModuleInit(element: StatisticalProcessControlModuleComponent) {
+        this.statisticalProcessControlModule.componentSetter(element);
+    }
+
 
 
 
 
     //@ViewChild(AccessControlModuleComponent) accessControlModule: AccessControlModuleComponent;
-    
-    constructor(private menuItemAccessDetailsService: MenuItemAccessDetailsService, public domain: MenuItemAccessDomain, 
+
+    constructor(private menuItemAccessDetailsService: MenuItemAccessDetailsService, public domain: MenuItemAccessDomain,
         public menuItemAccessSerive: MenuItemAccessService, public tipSharedService: TipSharedService) {
         super("menuItemAccessDetails", domain, tipSharedService);
         this.uiRouter = tipSharedService.uiRouter;
     }
-    
+
     ngOnInit(): void {
         super.onInit();
         super.activate();
@@ -170,7 +194,7 @@ export class MenuItemAccessDetails extends MenuItemAccessCommonController implem
             'F': this.vari[0].FORM,
             'T': this.vari[0].TABSHEET
         };
-        
+
         this.domain.isCreatingNewSecurityGroup = false;
 
         this.subscribeToEventQueueService(this.domain, "MODULE_TYPE_CHANGED", () => {
@@ -181,13 +205,13 @@ export class MenuItemAccessDetails extends MenuItemAccessCommonController implem
             this.setAccessOptions();
             this.initializeGrid();
         });
-        
+
         this.subscribeToEventQueueService(this.domain, "DOWNLOAD_REPORT_CLICKED", () => {
             this.downloadReportClicked();
         });
 
     }
-    
+
     ngAfterViewInit(): void {
         this.menuItemAccessGridHelper = new GridHelper(this.dataService, this.menuItemAccessListGridContainer, this.menuItemAccessListGenericName, this.dataGrid.getGridInstance());
         this.menuItemAccessGridDataSource = new TipGridDataSource(
@@ -324,8 +348,8 @@ export class MenuItemAccessDetails extends MenuItemAccessCommonController implem
             acModuleAccess.securityGroup = menuItem.securityGroup;
             acModuleAccess.moduleType = menuItem.moduleType;
             acModuleAccess.accessType = menuItem.accessType;
-            acModuleAccess.acGtsn = (menuItem.acGtsn) ? menuItem.acGtsn : 
-                ((this.domain.gtTool && this.domain.gtTool.menuGtAccessRecord && this.domain.gtTool.menuGtAccessRecord.acGtsn) 
+            acModuleAccess.acGtsn = (menuItem.acGtsn) ? menuItem.acGtsn :
+                ((this.domain.gtTool && this.domain.gtTool.menuGtAccessRecord && this.domain.gtTool.menuGtAccessRecord.acGtsn)
                 ? this.domain.gtTool.menuGtAccessRecord.acGtsn : 0);
             acModuleAccess.menuId = menuItem.menuId;
             acModuleAccess.businessUnit = menuItem.businessUnit;
@@ -502,7 +526,7 @@ export class MenuItemAccessDetails extends MenuItemAccessCommonController implem
                 }
             });
         };
-        
+
         gridConfig.onEditingStart = (row) => {
             this.currentSelectedMenuItemAccessRecord = row.data;
             this.currentRecordIndex = this.currentGridResults.indexOf(row.data);
@@ -639,7 +663,7 @@ export class MenuItemAccessDetails extends MenuItemAccessCommonController implem
         });
     }
 
-    // openComplaintHandlingModule(this); 
+    // openComplaintHandlingModule(this);
     loadComplaintHandlingModule(){
         this.complaintHandlingModule.loadComponent().then(element => {
             element.openComplaintHandlingModule(this);
@@ -663,6 +687,30 @@ export class MenuItemAccessDetails extends MenuItemAccessCommonController implem
             element.openFailureModeEffectsModule(this);
         });
     }
+    loadTrainingManagementModule(){
+        this.trainingManagementModule.loadComponent().then(element => {
+            element.openTrainingManagementModule(this.domain.currentSelectedSecurityGroupRecord.securityGroup, 'TM');
+        });
+    }
+
+    loadTemperatureControlledInventoryModule(){
+        this.temperatureControlledInventoryModule.loadComponent().then(element => {
+            element.openTemperatureControlledInventoryModule(this.domain.currentSelectedSecurityGroupRecord.securityGroup, 'TCM');
+        });
+    }
+
+    loadSupplierRatingModule(){
+        this.supplierRatingModule.loadComponent().then(element => {
+            element.openSupplierRatingModule(this.domain.currentSelectedSecurityGroupRecord.securityGroup, 'SR');
+        });
+    }
+
+    loadStatisticalProcessControlModule(){
+        this.statisticalProcessControlModule.loadComponent().then(element => {
+            element.openStatisticalProcessControlModule(this.domain.currentSelectedSecurityGroupRecord.securityGroup, 'SPC');
+        });
+    }
+
 
 
     // TODO: Integrate when module setups are migrated
@@ -728,7 +776,19 @@ export class MenuItemAccessDetails extends MenuItemAccessCommonController implem
             case "CM":
                 this.loadChangeManagementModule();
                 break;
-             default:
+            case "SPC":
+                this.loadStatisticalProcessControlModule();
+                break;
+            case "SR":
+                this.loadSupplierRatingModule();
+                break;
+            case "TCM":
+                this.loadTemperatureControlledInventoryModule();
+                break;
+	        case "TM":
+                this.loadTrainingManagementModule();
+                break;
+            default:
                  break;
         }
     }
