@@ -134,7 +134,7 @@ export class SupplierMasterComponent extends SupplierMasterCommonController impl
     }
 
     actuallyCreateSupplier(): void {
-        if (this.uiRouter.stateService.includes('smgeneral')) {
+        if (this.uiRouter.globals.current.name.includes('smgeneral')) {
             this.domain.dispatchEvent('SR_RECORD_CREATE');
         } else {
             this.uiRouter.stateService.go("app.suppliermaster.smgeneral");

@@ -16,7 +16,6 @@ import { PoNumberFindFormComponent, PoNumberFindFormEvent } from '../../common/f
 import { DmDocumentFindFormComponent } from '../../common/findFormAngular/dmDocumentFindForm/dmDocumentFindForm.component';
 import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
 import { TipInfoDrilldownComponent } from '../../common/tipInfoDrilldown/tipInfoDrilldown.component';
-import { dateToFrmtDateDetailedWithoutAmPm } from 'src/sm_client/app/utils/dateUtils';
 import { hideModal, showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
 import { DMDocumentDTO } from 'src/sm_client/app/common/dataservice/dto/dmDocumentDTO.model';
 import { TipDownloadFileComponent } from '../../tipBasicComponents/tip-download-file/tip-download-file.component';
@@ -249,7 +248,6 @@ export class SmAssociatedDocumentsComponent extends SupplierMasterCommonControll
             e.data.businessUnit = this.userData.businessUnit;
             e.data.docAuthor = this.userData.loginId;
             e.data.owner = this.userData.loginId;
-            e.data.dateModified = dateToFrmtDateDetailedWithoutAmPm(new Date());
             e.data.dmStatus = 'REL';
             e.data.dmTypeCode = 'DM';
             e.data.dmsn = undefined;
@@ -350,7 +348,6 @@ export class SmAssociatedDocumentsComponent extends SupplierMasterCommonControll
             "dmsn":         dmsn,
             "siteCode":     this.domain.currentSiteCode,
             "supplier":     this.domain.currentSupplierNumber,
-            "dateModified": this.getCurrentDate()
         };
         this.smAssociatedDocumentsService.addGDmVendorRel(associatedDocumentsRequestDTO).subscribe(data => {
             $log.info('Received: ', data);
@@ -365,12 +362,6 @@ export class SmAssociatedDocumentsComponent extends SupplierMasterCommonControll
             }
             this.loadSMAssociatedDocumentsGrid();
         });
-    }
-
-    getCurrentDate(): string {
-        let currentDate: Date = new Date();
-        let frmtDate: string = dateToFrmtDateDetailedWithoutAmPm(currentDate, true);
-        return frmtDate;
     }
 
     openDmDocumentFindForm(): void {

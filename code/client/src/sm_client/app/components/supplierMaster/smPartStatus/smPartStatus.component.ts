@@ -15,7 +15,6 @@ import { GridComponent } from '../../tipBasicComponents/grid/grid.component';
 import { TipGridConfig } from '../../tipBasicComponents/grid/grid.types';
 import { GridHelper } from '../../tipBasicComponents/grid/gridHelper.util';
 import dxDataGrid, { CellClickEvent, ContentReadyEvent, InitNewRowEvent, RowInsertedEvent, RowInsertingEvent, RowUpdatedEvent, RowUpdatingEvent } from 'devextreme/ui/data_grid';
-import { dateToFrmtDate } from 'src/sm_client/app/utils/dateUtils';
 import { GVendorRequestDTO } from 'src/sm_client/app/common/dataservice/dto/gVendorRequestDTO.model';
 import { CodeRequestDTO } from 'src/sm_client/app/common/dataservice/dto/codeRequestDTO.model';
 import { PartStatusRequestDTO } from 'src/sm_client/app/common/dataservice/dto/partStatusRequestDTO.model';
@@ -294,7 +293,6 @@ export class SmPartStatusComponent extends SupplierMasterCommonController implem
             e.data.whoModified = this.userData.loginId;
             e.data.supplierNumber = this.domain.currentSupplierNumber;
             e.data.siteCode = this.userData.businessUnitObj.activateSupplierBySiteCode == 'T' ? this.domain.getCurrentSiteCode() : this.userData.businessUnitObj.defaultSiteCode;
-            e.data.dateModified = dateToFrmtDate(new Date());
             e.component.columnOption("partNumber", "allowEditing", true);
             if (this.hostOrganizationList.length == 1) {
                 e.data.hostOrganization = this.hostOrganizationList[0].name;
@@ -392,8 +390,8 @@ export class SmPartStatusComponent extends SupplierMasterCommonController implem
                     "whoModified":          "",
                     "hostOrganization":     row.hostOrganization,
                     "dateModified":         null,
-                    "effectiveTo":          row.effectiveTo ? dateToFrmtDate(row.effectiveTo) : null,
-                    "effectiveFrom":        row.effectiveFrom ? dateToFrmtDate(row.effectiveFrom) : null,
+                    "effectiveTo":          row.effectiveTo,
+                    "effectiveFrom":        row.effectiveFrom,
                     "isSmUpdating":         row.srPartNumberStatusPk == 0 ? 'F' : 'T',
                     "isSmCreating":         row.srPartNumberStatusPk == 0 ? 'T' : 'F',
                     "srPartNumberStatusPk": (row.srPartNumberStatusPk && row.srPartNumberStatusPk != 0) ? row.srPartNumberStatusPk : 0,
@@ -584,8 +582,8 @@ export class SmPartStatusComponent extends SupplierMasterCommonController implem
                     "whoModified":          "",
                     "hostOrganization":     key.hostOrganization,
                     "dateModified":         null,
-                    "effectiveTo":          key.effectiveTo ? dateToFrmtDate(key.effectiveTo) : null,
-                    "effectiveFrom":        key.effectiveFrom ? dateToFrmtDate(key.effectiveFrom) : null,
+                    "effectiveTo":          key.effectiveTo,
+                    "effectiveFrom":        key.effectiveFrom,
                     "isSmUpdating":         'T',
                     "isSmCreating":         'F',
                     "srPartNumberStatusPk": key.srPartNumberStatusPk && key.srPartNumberStatusPk != 0 ? key.srPartNumberStatusPk : 0

@@ -8,7 +8,6 @@ import { SmStatusUpdateService } from "./smStatusUpdate.svc";
 import $log from 'hlog';
 import { firstValueFrom } from "src/sm_client/app/utils/observableUtils";
 import { GridComponent } from "../../tipBasicComponents/grid/grid.component";
-import { dateToFrmtDate } from "src/sm_client/app/utils/dateUtils";
 import { GridHelper } from "../../tipBasicComponents/grid/gridHelper.util";
 import { TipGridConfig } from "../../tipBasicComponents/grid/grid.types";
 import { BaseSupplierRequestDTO } from "src/sm_client/app/common/dataservice/dto/baseSupplierRequestDTO.model";
@@ -38,6 +37,9 @@ export class SmStatusUpdateComponent extends SupplierMasterCommonController impl
     isSmStatusUpdateViewOnly: boolean;
     gridCanEdit: boolean;
     infoDrillDown = new LazyLoadedChildHelper<TipInfoDrilldownComponent>();
+    @ViewChild(TipInfoDrilldownComponent) set infoDrillDownInit(element: TipInfoDrilldownComponent) {
+        this.infoDrillDown.componentSetter(element);
+    }
     @ViewChild('smSupStatusGrid') smSupStatusGrid: GridComponent;
 
     constructor(public domain: SupplierMasterDomainNew, public tipSharedService: TipSharedService,
@@ -194,7 +196,6 @@ export class SmStatusUpdateComponent extends SupplierMasterCommonController impl
             e.data.loginid = this.userData.loginId;
             e.data.businessUnit = this.userData.businessUnit;
             e.data.siteCode = this.suppliermasterSelectedRow.siteCode;
-            e.data.cdatetime = dateToFrmtDate(new Date());
         };
         gridConfig.onRowInserting = (e: RowInsertingEvent<SupplierStatusDTO, SupplierStatusDTO>) => {
             $log.info('onRowInserting', e);

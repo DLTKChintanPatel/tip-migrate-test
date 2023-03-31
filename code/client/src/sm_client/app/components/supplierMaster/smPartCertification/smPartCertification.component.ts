@@ -31,7 +31,6 @@ import { EventInfo } from 'devextreme/events';
 import dxHtmlEditor, { Properties } from 'devextreme/ui/html_editor';
 import dxDataGrid, { CellClickEvent, ContentReadyEvent, EditorPreparingEvent, InitNewRowEvent, RowInsertingEvent, RowUpdatedEvent, RowUpdatingEvent, SelectionChangedEvent } from 'devextreme/ui/data_grid';
 import { GItemMaster } from 'src/sm_client/app/common/dataservice/domain/gItemMaster.model';
-import { dateToFrmtDate } from 'src/sm_client/app/utils/dateUtils';
 
 @Component({
     selector: 'sm-part-certification',
@@ -399,7 +398,6 @@ export class SmPartCertificationComponent extends SupplierMasterCommonController
             e.data.supplierNumber = this.suppliermasterSelectedRow.supplier;
             e.data.siteCode = this.userData.businessUnitObj.activateSupplierBySiteCode == 'T' ? this.domain.getCurrentSiteCode() : this.userData.businessUnitObj.defaultSiteCode;
             e.data.skipLotApproved = 'F';
-            e.data.changeDate = dateToFrmtDate(new Date());
             e.data.certificationFlag = 'F';
             if (this.hostOrganizationList.length == 1) {
                 e.data.hostOrganization = this.hostOrganizationList[0].name;
@@ -714,10 +712,9 @@ export class SmPartCertificationComponent extends SupplierMasterCommonController
             "supplierNumber":    this.suppliermasterSelectedRow.supplier,
             "siteCode":          this.userData.businessUnitObj.activateSupplierBySiteCode == 'T' ? this.domain.getCurrentSiteCode() : this.userData.businessUnitObj.defaultSiteCode,
             "skipLotApproved":   'F',
-            "changeDate":        dateToFrmtDate(new Date()),
             "certificationFlag": this.selectedCertFlag ? this.selectedCertFlag : 'F',
             "pnCertRevCode":     this.clearExistingCertRev ? null : (this.certRevCode ? this.certRevCode : null),
-            "hostOrganization":  this.hostOrganizationList.length == 1 ? this.hostOrganizationList[0].name : (this.selectedHostOrganization ? this.selectedHostOrganization.name : "")
+            "hostOrganization":  this.hostOrganizationList.length == 1 ? this.hostOrganizationList[0].name : this.selectedHostOrganization
         };
         // check for duplicate partNumber/MfgPartNumber/BU/Host organization combination
         let isAlreadyExist: boolean = this.smPartCertificationGridData.some(row => {

@@ -13,7 +13,6 @@ import { TipGridConfig } from '../../tipBasicComponents/grid/grid.types';
 import { GridHelper } from '../../tipBasicComponents/grid/gridHelper.util';
 import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
 import { TipInfoDrilldownComponent } from '../../common/tipInfoDrilldown/tipInfoDrilldown.component';
-import { dateToFrmtDateDetailedWithoutAmPm } from 'src/sm_client/app/utils/dateUtils';
 import { GCommCode } from 'src/sm_client/app/common/dataservice/domain/gCommCode.model';
 import { SrValidStatus } from 'src/sm_client/app/common/dataservice/domain/srValidStatus.model';
 import { CodeRequestDTO } from 'src/sm_client/app/common/dataservice/dto/codeRequestDTO.model';
@@ -263,7 +262,6 @@ export class SmCommodityComponent extends SupplierMasterCommonController impleme
             e.data.whoModified = this.userData.loginId;
             e.data.supplierNumber = this.domain.currentSupplierNumber;
             e.data.siteCode = this.domain.currentSiteCode;
-            e.data.dateModified = dateToFrmtDateDetailedWithoutAmPm(new Date());
         };
         gridConfig.onRowInserting = (e: RowInsertingEvent<SrCommodityStatusResponseDTO, SrCommodityStatusResponseDTO>) => {
             $log.info('onRowInserting', e);
@@ -400,7 +398,7 @@ export class SmCommodityComponent extends SupplierMasterCommonController impleme
                     "businessUnit":             this.userData.businessUnit,
                     "commRefNum":               rowData.commRefNum,
                     "supplierStatus":           rowData.supplierStatus,
-                    "dateModified":             rowData.dateModified ? dateToFrmtDateDetailedWithoutAmPm(rowData.dateModified) : null,
+                    "dateModified":             rowData.dateModified,
                     "whoModified":              rowData.whoModified,
                     "isSmUpdating":             'T',
                     "isSmCreating":             'F'

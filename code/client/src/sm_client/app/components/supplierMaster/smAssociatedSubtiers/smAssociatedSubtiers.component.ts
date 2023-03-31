@@ -74,6 +74,7 @@ export class SmAssociatedSubtiersComponent extends SupplierMasterCommonControlle
         this.applyMenuItemAccess();
 
         this.subscribeToEventQueueService(this.domain, 'SITE_CODE_CHANGED',() => {
+            this.currentSiteCode = this.domain.currentSiteCode ? this.domain.currentSiteCode : this.userData.businessUnitObj.defaultSiteCode;
             if (this.domain.currentSupplier.businessUnit != this.userData.businessUnit || this.domain.currentSupplier.rstatus != 'A') {
                 this.domain.setSupplierReadOnly(true);
                 this.setScreenViewOnly();
@@ -97,6 +98,7 @@ export class SmAssociatedSubtiersComponent extends SupplierMasterCommonControlle
         });
 
         this.subscribeToEventQueueService(this.domain, 'SUPPLIER_CHANGED',() => {
+            this.currentSiteCode = this.domain.currentSiteCode ? this.domain.currentSiteCode : this.userData.businessUnitObj.defaultSiteCode;
             if (this.domain.currentSupplier.businessUnit != this.userData.businessUnit || this.domain.currentSupplier.rstatus != 'A') {
                 this.domain.setSupplierReadOnly(true);
                 this.setScreenViewOnly();

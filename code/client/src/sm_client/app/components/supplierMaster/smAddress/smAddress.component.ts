@@ -139,6 +139,7 @@ export class SmAddressComponent extends SupplierMasterCommonController implement
                 this.addressIdx = 0;
                 this.smRecord.isSmUpdating = "T";
                 this.smRecord.isSmCreating = "F";
+                this.loadUILayout();
                 this.assignViewDataSources(this.criticalView, this.adminDrawerView);
             }
             if (this.domain.currentSupplier.businessUnit != this.userData.businessUnit || this.domain.currentSupplier.rstatus != 'A') {
@@ -1167,6 +1168,7 @@ export class SmAddressComponent extends SupplierMasterCommonController implement
         this.smRecord.isSmCreating = "F";
         this.domain.dataEdited = false;
         this.addressEdited = false;
+        this.loadUILayout();
 
         if ((!this.activateBySiteCode) && (this.smRecord.siteCode == this.userData.businessUnitObj.defaultSiteCode)) {
             this.setScreenViewOnly();
@@ -1192,6 +1194,7 @@ export class SmAddressComponent extends SupplierMasterCommonController implement
         this.smRecord.isSmCreating = "F";
         this.domain.dataEdited = false;
         this.addressEdited = false;
+        this.loadUILayout();
 
         if ((!this.activateBySiteCode) && (this.smRecord.siteCode == this.userData.businessUnitObj.defaultSiteCode)) {
             this.setScreenViewOnly();
@@ -1248,6 +1251,7 @@ export class SmAddressComponent extends SupplierMasterCommonController implement
         this.smRecord.isSmCreating = "T";
         this.enableFields();
         this.dataModified();
+        this.loadUILayout();
     }
 
     getSiteDetails(): void {
@@ -1264,6 +1268,7 @@ export class SmAddressComponent extends SupplierMasterCommonController implement
             this.addressIdx = 0;
             this.smRecord.isSmUpdating = "T";
             this.smRecord.isSmCreating = "F";
+            this.loadUILayout();
             this.assignViewDataSources(this.criticalView, this.adminDrawerView);
         });
     }
