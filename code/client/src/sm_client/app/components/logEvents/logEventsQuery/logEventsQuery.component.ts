@@ -94,7 +94,7 @@ export class LogEventsQuery extends LogEventsCommonController implements OnInit,
         });
     }
 
-    queryData() {
+    queryData() : void {
         if (this.domain.queryData.partNumber) {
             this.dataService.addMRUEntry('partNumberMRU', this.domain.queryData.partNumber);
         }
@@ -114,7 +114,7 @@ export class LogEventsQuery extends LogEventsCommonController implements OnInit,
             "rStatus": this.domain.queryData.active == true ? "A" : "I",
             "businessUnit": this.userData.businessUnit
         };
-        return this.logEventsQueryService.getLogEventSummaryList(params).subscribe(data => {
+        this.logEventsQueryService.getLogEventSummaryList(params).subscribe(data => {
             if (data.message) {
                 this.showWarningMessage(data.message);
             } else {
@@ -128,7 +128,7 @@ export class LogEventsQuery extends LogEventsCommonController implements OnInit,
         });
     }
 
-    openPartNumberFindForm() {
+    openPartNumberFindForm() : void {
         setTimeout(() => {
             this.partNumberFindForm.loadComponent().then(element => {
                 let params = {
@@ -161,7 +161,7 @@ export class LogEventsQuery extends LogEventsCommonController implements OnInit,
         }
     }
 
-    openDataSegmentFindForm() {
+    openDataSegmentFindForm() : void {
         setTimeout(() => {
             this.dataSegmentFindForm.loadComponent().then(component => {
                 let params = {
@@ -172,7 +172,7 @@ export class LogEventsQuery extends LogEventsCommonController implements OnInit,
         }, 0);
     }
 
-    dataSegmentFindFormGridClickOK(selectedRows) {
+    dataSegmentFindFormGridClickOK(selectedRows) : void {
         if (selectedRows && selectedRows.length > 0) {
             this.domain.queryData.segment = selectedRows[0].label;
         }

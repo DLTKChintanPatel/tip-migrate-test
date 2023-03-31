@@ -76,18 +76,12 @@ export class LogEventsService {
                 "dataField": 'lifeLimit',
                 "dataType": 'number',
                 "caption": lang['LIFE_LIMIT'],
-                // "cellTemplate": (container, options) => {
-                //     container.append(`${options.data.lifeLimit || options.data.lifeLimit == 0 ? options.data.lifeLimit : ''}`);
-                // }
             },
             {
                 "alignment": 'center',
                 "dataField": 'lifeLimitWarnAt',
                 "dataType": 'number',
                 "caption": lang['LIFE_LIMIT_WARN_AT'],
-                // "cellTemplate": (container, options) => {
-                //     container.append(`${options.data.lifeLimitWarnAt || options.data.lifeLimitWarnAt == 0 ? options.data.lifeLimitWarnAt : ''}`);
-                // }
             },
         ];
         return columns;

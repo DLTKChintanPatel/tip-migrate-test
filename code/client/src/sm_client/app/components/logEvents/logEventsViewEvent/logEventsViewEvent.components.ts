@@ -77,8 +77,6 @@ export class LogEventsViewEventComponent extends LogEventsCommonController imple
     recordViewOnly: boolean;
     record: SnLogEventDTO = {};
 
-
-    standardLogEventModleValue: string;
     @ViewChild("commentsTextUiConfig") commentsTextUiConfig: DxHtmlEditorComponent;
     isScreenReadOnly: boolean;
     lookUpUIElementById: Map<TipQaUiElementId, TipQaUiElement>;
@@ -167,11 +165,11 @@ export class LogEventsViewEventComponent extends LogEventsCommonController imple
             this.eventRecord = this.uiconfigdomain.currentSelectedRecord;
             this.updateUiConfigFromUiConfig();
             this.manageAccess();
-            this.setUiConfigEditorAndAttachment();
+            this.subscribeToEventQueueService(this.domain, "UI_CONFIG_EDITED", () => {
+                this.uiconfigdomain.recordIsEdited();
+            });
         }
         this.standalone = this.isFromUIConfig;
-
-
         setTimeout(() => {
             ($('#eventDetails').find('.modal-content') as any).resizable({ "minWidth": 800, "handles": 'e' });
             ($('#eventDetails').find('.modal-dialog') as any).draggable({ "handle": '.modal-header' });
@@ -202,14 +200,16 @@ export class LogEventsViewEventComponent extends LogEventsCommonController imple
     }
 
     ngAfterViewInit(): void {
-        this.setEditorAndAttachment();
         if (this.isFromUIConfig) {
             setTimeout(() => {
                 this.loadDataOnScreen();
                 let displayAdminPane = false;
                 this.adminUiDrawer.handleAdminUIPaneOpenClose("LogEventsViewEventParentId", displayAdminPane);
                 this.initUISortingOptions();
+                this.setUiConfigEditorAndAttachment();
             }, 0);
+        } else {
+            this.setEditorAndAttachment();
         }
     }
 
@@ -222,12 +222,12 @@ export class LogEventsViewEventComponent extends LogEventsCommonController imple
         }
     }
 
-    setEditorAndAttachment() {
+    setEditorAndAttachment() : void {
         this.setCommentsTextEditor();
         this.setAttachmentSettings();
     }
 
-    setUiConfigEditorAndAttachment() {
+    setUiConfigEditorAndAttachment() : void {
         this.setUiConfigCommentsTextEditor();
         this.setAttachmentSettings();
     }
@@ -255,9 +255,11 @@ export class LogEventsViewEventComponent extends LogEventsCommonController imple
         this.manageAccess();
         this.setEditorAndAttachment();
         this.loadDataOnScreen();
-        let displayAdminPane = false;
-        this.adminUiDrawer.handleAdminUIPaneOpenClose("LogEventsViewEventParentId", displayAdminPane);
-        this.initUISortingOptions();
+        if(this.isFromUIConfig) {
+            let displayAdminPane = false;
+            this.adminUiDrawer.handleAdminUIPaneOpenClose("LogEventsViewEventParentId", displayAdminPane);
+            this.initUISortingOptions();
+        }
         if (!newRecord) {
             this.commentsAttachSettings.attachmentGrp = this.record.attachmentGrp;
             if (this.record.commentsMtsn) {
@@ -348,7 +350,7 @@ export class LogEventsViewEventComponent extends LogEventsCommonController imple
                 }
             }
         }
-        elementToView.dataSourceName = 'customElementData';
+        elementToView.dataSource = this.customElementData;
         elementToView.ngChangeEvent = this.dataChanged.bind(this);
         elementToView.bindValue = elementToView.elementId;
         if (elementToView.defaultSelectedOption) {
@@ -433,13 +435,13 @@ export class LogEventsViewEventComponent extends LogEventsCommonController imple
         }, 300);
     }
 
-    cancelLogEvent () {
-        return TipAttachmentBarComponent.cancelAttachmentBars(this.domain.allAttachmentBarComponents).then(() => {
+    cancelLogEvent () : void {
+        TipAttachmentBarComponent.cancelAttachmentBars(this.domain.allAttachmentBarComponents).then(() => {
             hideModal('#eventDetails');
         });
     }
 
-    saveLogEvent () {
+    saveLogEvent () : void {
         TipAttachmentBarComponent.saveAttachmentBars(this.domain.allAttachmentBarComponents).then(() => {
             if (this.record) {
                 let record = lodash.cloneDeep(this.record);
@@ -480,13 +482,11 @@ export class LogEventsViewEventComponent extends LogEventsCommonController imple
                         } else {
                             hideModal(this.eventDetails.nativeElement);
                             this.domain.dispatchEvent('REQUEST_RELOAD_EVENT_HISTORY');
-                            //return Promise.resolve(true);
                         }
                     });
                 }
             } else {
                 hideModal(this.eventDetails.nativeElement);
-                //Promise.resolve(true);
             }
         });
     }
@@ -510,35 +510,6 @@ export class LogEventsViewEventComponent extends LogEventsCommonController imple
             }
         });
     }
-
-    // /**Save custom element data in DB*/
-    // saveCustomElementsData () {
-    //     return this.$q((resolve, reject) => {
-    //         let dataToSave = this.createCustomElementDataDto();
-    //         if (this.record) {
-    //             let params = {
-    //                 "customElementsData": dataToSave,
-    //                 "loginId":            this.userData.loginId,
-    //                 "businessUnit":       this.userData.businessUnit,
-    //                 "moduleSn":           this.record.snLogEventPk,
-    //                 "screenName":         this.name,
-    //                 "customDataEdited":   true,
-    //                 "snTransHistSn":      0
-    //             };
-    //             this.dataService.saveCustomElementDataForSn( params ).then( data => {
-    //                 data = data.data;
-    //                 let message = data.message;
-    //                 if ( message ) {
-    //                     this.warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
-    //                     this.displayErrorMessage(this.warningMessage);
-    //                 }
-    //                 resolve([]);
-    //             } );
-    //         } else {
-    //             resolve([]);
-    //         }
-    //     });
-    // }
 
     /**Creat custom element data dto for save request*/
 
@@ -989,7 +960,7 @@ export class LogEventsViewEventComponent extends LogEventsCommonController imple
     }
 
     // Return memotext for mtsn from other modules
-    getMemoTextByMtsnFromOtheModule( mtsn, moduleName ) {
+    getMemoTextByMtsnFromOtheModule( mtsn, moduleName ) : Promise<any> {
         let caParams : MemoRequestDTO = {
             "businessUnit": this.record.businessUnit,
             "moduleType":   moduleName,
@@ -1004,7 +975,7 @@ export class LogEventsViewEventComponent extends LogEventsCommonController imple
     }
 
     /**Return memotext for mtsn*/
-    getMemoTextByMtsn( mtsn ) {
+    getMemoTextByMtsn( mtsn ) : Promise<any>{
         let snParams : MemoRequestDTO = {
             "businessUnit": this.record.businessUnit,
             "moduleType":   'SN',
@@ -1076,7 +1047,7 @@ export class LogEventsViewEventComponent extends LogEventsCommonController imple
         return attachmentSettingsArray.filter(settings => settings);
     }
 
-    enableDisableFields() {
+    enableDisableFields() : void {
         if (this.lookUpUIElementById) {
             for (let key of this.lookUpUIElementById.keys()) {
                 if (this.lookUpUIElementById.get(key) && this.lookUpUIElementById.get(key).isCustomElement) {
@@ -1287,19 +1258,19 @@ export class LogEventsViewEventComponent extends LogEventsCommonController imple
         this.record.attachmentGrp = attachmentGrp;
     }
 
-    setCommentsTextEditor() {
+    setCommentsTextEditor() : void {
         let editorConfig = getDefaultHtmlEditorConfig();
         editorConfig.height = 200;
         setHtmlConfigToComponent(this.commentsTextEditor, editorConfig);
     }
 
-    setUiConfigCommentsTextEditor() {
+    setUiConfigCommentsTextEditor() : void {
         let editorConfig = getDefaultHtmlEditorConfig();
         editorConfig.height = 200;
         setHtmlConfigToComponent(this.commentsTextUiConfig, editorConfig);
     }
 
-    showEventInfo () {
+    showEventInfo () : void {
         showModal(this.infoModal.nativeElement);
     }
 

@@ -48,7 +48,7 @@ export class LogEventsCommonController extends BaseComponentController {
         return this.tipSharedService.messageDialogBoxAngularService.show(this.getVariMessage(msg), this.enums.MESSAGE_DIALOG_BOX.OK);
     }
 
-    isViewOnlyUIConfig() {
+    isViewOnlyUIConfig() : boolean{
         return this.domain.accessType != 'E';
     }
 

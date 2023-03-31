@@ -21,7 +21,6 @@ import {GridHelper} from "../../tipBasicComponents/grid/gridHelper.util";
 	templateUrl: './logEventsList.html'
   })
 
-
 export class LogEventsList extends LogEventsCommonController implements OnInit, OnDestroy, AfterViewInit  {
 
     logEventsListService : LogEventsListService;

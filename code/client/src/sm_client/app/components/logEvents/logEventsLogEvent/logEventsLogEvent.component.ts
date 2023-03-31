@@ -32,10 +32,6 @@ export class LogEventsLogEvent extends LogEventsCommonController implements OnIn
     gridInfo: CodeMaintenanceGridInfo<SnLogEventDTO> = {};
     logEventsGridSettings: any;
 
-    // infoDrillDown = new LazyLoadedChildHelper<TipInfoDrilldownComponent>();
-    // @ViewChild(TipInfoDrilldownComponent) set infoDrillDownInit(e: TipInfoDrilldownComponent) {
-    //     this.infoDrillDown.componentSetter(e);
-    // }
     @ViewChild(GridComponent) dataGrid: GridComponent;
 
     constructor(logEventsLogEventService : LogEventsLogEventService,
@@ -68,7 +64,6 @@ export class LogEventsLogEvent extends LogEventsCommonController implements OnIn
     }
 
     ngAfterViewInit() {
-        this.setupGrid();
     }
 
     setupGrid(): void {
@@ -92,8 +87,7 @@ export class LogEventsLogEvent extends LogEventsCommonController implements OnIn
         this.gridInfo.gridConfig = this.getListGridConfigs();
     }
 
-    loadLogEvents () {
-        let promise : void | any = Promise.resolve([]);
+    loadLogEvents () : void {
         if (this.domain.currentSelectedRecord) {
             let params : LogEventListRequestDTO = {
                 "partNumber":    this.domain.currentSelectedRecord.partNumber,
@@ -105,24 +99,19 @@ export class LogEventsLogEvent extends LogEventsCommonController implements OnIn
                 "rStatus":       'A',
                 "businessUnit":  this.domain.currentSelectedRecord.businessUnit
             };
-            promise = firstValueFrom(this.logEventsLogEventService.getLogEventList(params)).then(data => {
+            this.logEventsLogEventService.getLogEventList(params).subscribe(data => {
                 if (data.message) {
                     this.showWarningMessage(data.message);
                 } else {
                     this.domain.originalLogEventGridData = data.logEventList;
                     this.populateGridWithCustomDataSegments(data.logEventWithSegmentsList, data.gUiElementsList);
-                    //this.dataGrid.getGridInstance().refresh();
+                    this.setupGrid();
                 }
             });
         } else {
             this.domain.originalLogEventGridData = [];
-            //this.dataGrid.getGridInstance().refresh();
+            this.setupGrid();
         }
-        promise.then(() => {
-            //this.domain.currentSelectedLogEvent = null;
-            //.domain.currentLogEventIndex = -1;
-            //this.dataGrid.getGridInstance().refresh();
-        });
     }
 
     populateGridWithCustomDataSegments(logEventWithSegmentsList : SnLogEventWithSegmentsDTO[], gUiElementsList : GUiElementsDTO[]) : void {
@@ -224,7 +213,7 @@ export class LogEventsLogEvent extends LogEventsCommonController implements OnIn
         return field;
     }
 
-    getMemoTextByMtsn( mtsn ) {
+    getMemoTextByMtsn( mtsn ) : Promise<any> {
         let params : MemoRequestDTO= {
             "businessUnit": this.userData.businessUnit,
             "moduleType":   'SN',
@@ -294,29 +283,6 @@ export class LogEventsLogEvent extends LogEventsCommonController implements OnIn
         dataGrid.selectRows([this.domain.currentSelectedLogEvent], false);
         GridHelper.scrollToSelectedListRowAndPage(dataGrid, this.domain.currentLogEventIndex, this.domain.currentSelectedLogEvent);
     }
-
-    // drilldownPlanner(index) : void {
-    //     let datagrid = this.dataGrid.getGridInstance();
-    //     let key = datagrid.getKeyByRowIndex(index);
-    //     if (key) {
-    //         datagrid.byKey(key).then(data => {
-    //             this.showInfoDrilldownFrom(data.partPlanner, this.vari[0].PLANNER, this.enums.INFO_DRILLDOWN_TYPE.PLANNER);
-    //         });
-    //     }
-    // }
-    //
-    // showInfoDrilldownFrom(fieldData, caption, type): void {
-    //     if (!isNullOrEmpty(fieldData) && type != null) {
-    //         let params = {
-    //             "drilldownValue": fieldData,
-    //             "businessUnit": this.domain.currentSelectedRecord.businessUnit,
-    //             "drilldownType": type
-    //         };
-    //         this.infoDrillDown.loadComponent().then(component => {
-    //             component.showInfoDrilldown(caption, params);
-    //         });
-    //     }
-    // }
 
     viewEvent (rowIndex) : void {
         let dataGrid = this.dataGrid.getGridInstance();
