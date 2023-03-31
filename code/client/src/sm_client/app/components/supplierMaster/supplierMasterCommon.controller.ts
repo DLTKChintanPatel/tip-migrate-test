@@ -33,6 +33,8 @@ import { SrCustomData } from "../../common/dataservice/domain/srCustomData.model
 import { MemoResponseDTO } from "../../common/dataservice/dto/memoResponseDTO.model";
 import { ElementSpecificDataDTO } from "../../common/dataservice/dto/elementSpecificDataDTO.model";
 import { EnableCustomDataCaptureRequestDTO } from "../../common/dataservice/dto/enableCustomDataCaptureRequestDTO.model";
+import { SupplierListResultDTO } from "../../common/dataservice/dto/supplierListResultDTO.model";
+import { InfoDrilldownRequestDTO } from "../../common/dataservice/dto/infoDrilldownRequestDTO.model";
 
 export interface SrCategoryList extends SrCategoryDTO {
     'displayName'?: string;
@@ -53,7 +55,7 @@ export class SupplierMasterCommonController extends BaseComponentController {
     lookUpUIElementById: Map<string|number, TipQaUiElement>;
     isFromSupplierCategoryUIConfig: boolean;
     angularDataService: AngularDataService;
-    smListGridData: any[];
+    smListGridData: SupplierListResultDTO[];
     zoomMemoForm: TipZoomMemoFormComponent;
     dataSegmentFindForm = new LazyLoadedChildHelper<DataSegmentFindFormComponent>();
 
@@ -758,5 +760,12 @@ export class SupplierMasterCommonController extends BaseComponentController {
 
     openZoomMemoForm(event?: Event, element?: TipQaUiElement): void {
         this.zoomMemoForm.openZoomMemoForm(element);
+    }
+
+    showInfoDrillDown(caption: string, params: InfoDrilldownRequestDTO): void {
+        this.domain.infoDrillDown.loadComponent()
+            .then(element => {
+                element.showInfoDrilldown(caption, params);
+            })
     }
 }

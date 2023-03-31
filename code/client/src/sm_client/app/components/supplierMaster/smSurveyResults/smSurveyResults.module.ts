@@ -4,6 +4,7 @@ import { FormsModule } from "@angular/forms";
 import { UIRouterModule } from "@uirouter/angular";
 import { DataSegmentFindFormModule } from "../../common/findFormAngular/dataSegmentFindForm/dataSegmentFindForm.module";
 import { SupplierFindFormModule } from "../../common/findFormAngular/supplierFindForm/supplierFindForm.module";
+import { SurveyApprovalFindFormModule } from "../../common/findFormAngular/surveyApprovalFindForm/surveyApprovalFindForm.module";
 import { TipInfoDrilldownModule } from "../../common/tipInfoDrilldown/tipInfoDrilldown.module";
 import { TipZoomMemoFormModule } from "../../common/tipZoomMemoForm/tipZoomMemoForm.module";
 import { GridModule } from "../../tipBasicComponents/grid/grid.module";
@@ -29,6 +30,7 @@ import { smSurveyResultsState } from "./smSurveyResults.state";
         TipZoomMemoFormModule,
         DataSegmentFindFormModule,
         TipInfoDrilldownModule,
+        SurveyApprovalFindFormModule,
         UIRouterModule.forChild({
         states: [
             smSurveyResultsState

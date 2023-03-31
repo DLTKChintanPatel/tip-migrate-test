@@ -82,9 +82,5 @@
         </div>
     </div>
 </div>
-<!-- 
-<tipzoommemoform lang='vari[0]' pagescope='vm'></tipzoommemoform>
-
-<tipinfodrilldownform lang='vari[0]' pagescope='vm'></tipinfodrilldownform>
-
-<tipsurveyapprovalfindform lang='vari[0]' pagescope='vm'></tipsurveyapprovalfindform> -->
+<tip-zoom-memo-form [lang]="vari[0]"></tip-zoom-memo-form>
+<tip-survey-approval-find-form [lang]="vari[0]" *ngIf="surveyApprovalFindForm.componentLoaded" (onOkClicked)="surveyApprovalFindFormGridClickOK($event)"></tip-survey-approval-find-form>

@@ -11,6 +11,7 @@ import { BaseSupplierRequestDTO } from "../../common/dataservice/dto/baseSupplie
 import { pwAdminRequestDTO } from "../../common/dataservice/dto/pwAdminRequestDTO.model";
 import { SupplierMasterAuditTrailComponent } from "./supplierMasterAuditTrail/supplierMasterAuditTrail.component";
 import { LazyLoadedChildHelper } from "../../sharedTools/LazyLoadedChildHelper";
+import { TipInfoDrilldownComponent } from "../common/tipInfoDrilldown/tipInfoDrilldown.component";
 @Component({
     selector: 'supplier-master',
     templateUrl: './supplierMaster.html'
@@ -19,6 +20,9 @@ export class SupplierMasterComponent extends SupplierMasterCommonController impl
     auditTrailModal = new LazyLoadedChildHelper<SupplierMasterAuditTrailComponent>();
     @ViewChild(SupplierMasterAuditTrailComponent) set auditTrailModalInit(element: SupplierMasterAuditTrailComponent) {
         this.auditTrailModal.componentSetter(element);
+    }
+    @ViewChild(TipInfoDrilldownComponent) set infoDrillDownInit(element: TipInfoDrilldownComponent) {
+        this.domain.infoDrillDown.componentSetter(element);
     }
     constructor( public domain: SupplierMasterDomainNew, public tipSharedService: TipSharedService,
         public notificationService: NotificationService, public changeManagementService: SupplierMasterService) {

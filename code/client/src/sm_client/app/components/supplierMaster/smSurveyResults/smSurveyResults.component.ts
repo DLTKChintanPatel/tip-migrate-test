@@ -11,7 +11,7 @@ import { isNullOrEmptyString } from "src/sm_client/app/utils/objectUtils";
 import { firstValueFrom } from "src/sm_client/app/utils/observableUtils";
 import { uiLayoutUtils } from "src/sm_client/app/utils/uiLayoutUtils";
 import { CleanUpEvents, StateTransitionInfo } from "../../baseComponent.controller";
-import { TipQaUiElement } from "../../tipBasicComponents/tip-qa-ui/tip-qa-ui.types";
+import { TipQaUiElement, TipQaUiEvent } from "../../tipBasicComponents/tip-qa-ui/tip-qa-ui.types";
 import { TipUiSortableOptions } from "../../tipBasicComponents/tip-ui-sortable/tip-ui-sortable.component";
 import { SupplierMasterService } from "../supplierMaster.svc";
 import { SupplierMasterCommonController } from "../supplierMasterCommon.controller";
@@ -22,6 +22,9 @@ import { VendorSurveyCreateOrUpdateRequestDTO } from "src/sm_client/app/common/d
 import { VendorSurveyRequestDTO } from "src/sm_client/app/common/dataservice/dto/vendorSurveyRequestDTO.model";
 import { TipAdminUiDrawerComponent } from "../../tipBasicComponents/tip-admin-ui-drawer/tip-admin-ui-drawer.component";
 import { SupplierCategoryDomain } from "../../supplierCategory/supplierCategory.domain";
+import { TipZoomMemoFormComponent } from "../../common/tipZoomMemoForm/tipZoomMemoForm.component";
+import { SurveyApprovalFindFormComponent } from "../../common/findFormAngular/surveyApprovalFindForm/surveyApprovalFindForm.component";
+import { LazyLoadedChildHelper } from "src/sm_client/app/sharedTools/LazyLoadedChildHelper";
 
 @Component({
     templateUrl: './smSurveyResults.html',
@@ -49,7 +52,11 @@ export class SmSurveyResultsComponent extends SupplierMasterCommonController imp
     stateName: string;
     userCanEdit: boolean;
     internalUser: boolean;
-
+    @ViewChild(TipZoomMemoFormComponent) zoomMemoForm: TipZoomMemoFormComponent;
+    surveyApprovalFindForm = new LazyLoadedChildHelper<SurveyApprovalFindFormComponent>();
+    @ViewChild(SurveyApprovalFindFormComponent) set surveyApprovalFindFormInit(element: SurveyApprovalFindFormComponent) {
+        this.surveyApprovalFindForm.componentSetter(element);
+    }
 
     constructor(public domain: SupplierMasterDomainNew, public tipSharedService: TipSharedService,
         public notificationService: NotificationService, public supplierCategoryDomain: SupplierCategoryDomain,
@@ -309,12 +316,12 @@ export class SmSurveyResultsComponent extends SupplierMasterCommonController imp
         this.assignTypeCodeChangeEvent();
     }
 
-    activateTypeCodeSetup() {
+    activateTypeCodeSetup(): void {
         let combinedArrayOfAllSection = [ this.criticalView, this.adminDrawerView, this.auditResultsView ];
         uiLayoutUtils.activateTypeCodeSetup(combinedArrayOfAllSection);
     }
 
-    assignTypeCodeChangeEvent() {
+    assignTypeCodeChangeEvent(): void {
         let combinedArrayOfAllSection = [ this.criticalView, this.adminDrawerView, this.auditResultsView ];
         uiLayoutUtils.assignTypeCodeChangeEvent(combinedArrayOfAllSection, this.updateSMSurveyResults.bind(this));
     }
@@ -331,7 +338,7 @@ export class SmSurveyResultsComponent extends SupplierMasterCommonController imp
         uiLayoutUtils.setEmptyDataSourceIfNullAndDefaultValues(auditResultsView);
     }
 
-    defaultUiFields() {
+    defaultUiFields(): void {
         this.adminDrawerView = [
 
         ];
@@ -627,7 +634,7 @@ export class SmSurveyResultsComponent extends SupplierMasterCommonController imp
     }
 
     /**Draw red borders around required fields. */
-    eraseRedBorders() {
+    eraseRedBorders(): void {
         this.lookUpUIElementById.get("certificationFlag").drawRedBorder = false;
     }
 
@@ -701,7 +708,7 @@ export class SmSurveyResultsComponent extends SupplierMasterCommonController imp
         return attachmentSettingsArray.filter(settings => settings);
     }
 
-    getSrSetupAndSaveConfiguration(categoryInfo) {
+    getSrSetupAndSaveConfiguration(categoryInfo): void {
         this.getSrSetupRecord(categoryInfo).then(data => {
             this.supplierCategoryDomain.srCategorySpecificData.supplierCategory = data;
             this.domain.setSrSetup(this.supplierCategoryDomain.srCategorySpecificData.supplierCategory);
@@ -793,7 +800,7 @@ export class SmSurveyResultsComponent extends SupplierMasterCommonController imp
         this.smRecord.isCommentsRevised = "F";
     }
 
-    loadMemoText() {
+    loadMemoText(): void {
         let memoRequestDto: MemoRequestDTO = {
             "moduleType":   "G",
             "rStatus":      "A",
@@ -824,21 +831,21 @@ export class SmSurveyResultsComponent extends SupplierMasterCommonController imp
     }
 
     /** Convert all string date into javascript object to display in UI*/
-    formatDateForDB(smRecordParams): void {
+    formatDateForDB(smRecordParams: VendorSurveyCreateOrUpdateRequestDTO): void {
         smRecordParams.surveyLast = smRecordParams.surveyLast ? dateToFrmtDate(smRecordParams.surveyLast) : null;
         smRecordParams.surveyNext = smRecordParams.surveyNext ? dateToFrmtDate(smRecordParams.surveyNext) : null;
         smRecordParams.sfollowDue = smRecordParams.sfollowDue ? dateToFrmtDate(smRecordParams.sfollowDue) : null;
         smRecordParams.sfollowDone = smRecordParams.sfollowDone ? dateToFrmtDate(smRecordParams.sfollowDone) : null;
     }
 
-    formatDateForScreen() {
+    formatDateForScreen(): void {
         this.smRecord.surveyLast = this.smRecord.surveyLast ? frmtDateToDate(this.smRecord.surveyLast) : null;
         this.smRecord.surveyNext = this.smRecord.surveyNext ? frmtDateToDate(this.smRecord.surveyNext) : null;
         this.smRecord.sfollowDue = this.smRecord.sfollowDue ? frmtDateToDate(this.smRecord.sfollowDue) : null;
         this.smRecord.sfollowDone = this.smRecord.sfollowDone ? frmtDateToDate(this.smRecord.sfollowDone) : null;
     }
 
-    applyMenuItemAccess() {
+    applyMenuItemAccess(): void {
         /*Based on menu item access set following flag
           For accessType == "E" default permissions will apply*/
         let accessType = lodash.get(this, 'userData.menuAccessMap.SRfrmSupplier3.accessType');
@@ -847,31 +854,36 @@ export class SmSurveyResultsComponent extends SupplierMasterCommonController imp
         }
     }
 
-    setScreenViewOnly() {
+    setScreenViewOnly(): void {
         this.isSmViewOnly = true;
         let combinedArrayOfAllSection = [ this.criticalView, this.adminDrawerView ];
         uiLayoutUtils.setScreenViewOnly(combinedArrayOfAllSection);
     }
 
-    openZoomMemoForm(element) {
-        // this.zoomElement = element;
-        // angular.element("#zoomMemo").modal("show");
-        // openZoomMemoForm(this, this.vari[0].COMMENTS);
+    openZoomMemoForm: TipQaUiEvent = (e, element) => {
+        this.zoomElement = element;
+        this.zoomMemoForm.openZoomMemoForm(element)
     }
 
     drilldownSurveyBy() {
-        // this.viewInfoDrilldown(this.smRecord.surveyBy, this.vari[0].SURVEY_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
+        this.showInfoDrillDown(this.vari[0].SURVEY_BY, {
+            drilldownType: this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO,
+            drilldownValue: this.smRecord.surveyBy,
+            businessUnit: this.smRecord.businessUnit
+        });
     }
 
     openSurveyApprovalFind() {
-        // angular.element("#surveyApprovalQuery").modal("show");
-        // openSurveyApprovalFindForm(this);
-    }
-
-    surveyApprovalFindFormGridClickOK(row) {
-        this.smRecord.appClass = row.appClass;
-        this.dataModified();
-    }
+        this.surveyApprovalFindForm.loadComponent().then(element => {
+             element.showFindForm();
+        })
+     }
+ 
+     surveyApprovalFindFormGridClickOK(selectedRow) {
+         if (selectedRow != null) {
+            this.smRecord.appClass = selectedRow[0].appClass;
+            this.dataModified();         }
+     }
 
     validateApprovalClass(): Promise<any> {
         let params: FindFormSurveyApprovalListRequestDTO = {

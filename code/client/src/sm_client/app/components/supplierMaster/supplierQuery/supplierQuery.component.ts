@@ -17,6 +17,7 @@ import { showModal } from "src/sm_client/app/utils/htmlComponentUtils";
 import { TipPivotGridHelper } from "../../tipBasicComponents/tip-pivot-grid/tip-pivot-grid-helper";
 import PivotGridDataSource from "devextreme/ui/pivot_grid/data_source";
 import lodash from "lodash";
+import { uiLayoutUtils } from "src/sm_client/app/utils/uiLayoutUtils";
 
 
 @Component({
@@ -49,8 +50,6 @@ export class SupplierQueryComponent extends SupplierMasterCommonController imple
     smRowData: any;
     mapSource: DataSource;
     smListGridHelper: GridHelper;
-    criticalView: TipQaUiElement[];
-    standardView: TipQaUiElement[];
     @ViewChild(TipPivotGridComponent) pivotGridComponent: TipPivotGridComponent;
     smLineItem: any;
     @ViewChild('smListGrid') smListGrid: GridComponent;
@@ -110,16 +109,10 @@ export class SupplierQueryComponent extends SupplierMasterCommonController imple
             "addCol":       this.addCol
         };
         this.subscribeToEventQueueService(this.domain, "SUPPLIER_CHANGED", () => {
-            //self variable is a workaround to access scope variable in events
             self.smRecord = self.smRowData = self.domain.getSmRecord();
             self.loadGVendor().then(() => self.changeSelectedRow());
             self.clearDone();
         });
-
-        // this.subscribeToEventQueueService(this.domain, "SEND_QB_PREP", () => {
-        //     $log.info("Broadcast for prep_querybuilder");
-        //     this.domain.dispatchEvent("PREP_QUERYBUILDER", self.queryArg);
-        // }); This Might be unnecessary
 
         self.mapSource = new DataSource ({
             "store":    this.smListGridData,
@@ -161,7 +154,6 @@ export class SupplierQueryComponent extends SupplierMasterCommonController imple
         };
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
-        //gridConfig['selection'] = { mode: "multiple" };
         gridConfig.paging = {
             "enabled":  false,
             "pageSize": 16
@@ -199,25 +191,6 @@ export class SupplierQueryComponent extends SupplierMasterCommonController imple
                     self.getSrSetupRecord(self.smRowData).then(data => self.domain.setSrSetup(data));
                 }
             }
-
-            // if ( keys.length == 0 && self.smListGridData && self.domain.currentRecordIndex != null) {
-            //     self.smRowData = self.smListGridData[self.domain.currentRecordIndex];
-            //     if (self.smRowData) {
-            //         self.domain.setSmRecord(self.smRowData);
-            //         this.smRecord = self.smRowData;
-            //         super.setHeaderInfo(self.smRowData);
-            //         self.domain.setCurrentSupplier(self.smRowData);
-            //         self.domain.setCurrentSiteCode(self.smRowData.siteCode);
-            //         super.getSupplierSites();
-            //         self.domain.setCurrentSupplierNumber(self.smRowData.supplier);
-            //         self.domain.setSupplierBusinessUnit(self.smRowData.businessUnit);
-            //         self.domain.setSupplierReadOnly((self.smRowData.businessUnit == self.userData.businessUnit && self.smRowData.rstatus == 'A') ? false : true);
-            //         self.changeSelectedRow();
-            //         self.getSrSetupRecord(self.smRowData).then(data => self.domain.setSrSetup(data));
-            //     }
-            // } else {
-            //     self.firstLoad = false;
-            // }
 
             if (self.mapSource) {
                 self.mapSource.filter(filter ? filter : null);
@@ -273,7 +246,7 @@ export class SupplierQueryComponent extends SupplierMasterCommonController imple
         return gridConfig;
     }
 
-    refreshData() {
+    refreshData(): void {
         if (this.domain.query) {
             this.queryArg.autoLoad = false;
             let params = this.domain.query;
@@ -281,13 +254,8 @@ export class SupplierQueryComponent extends SupplierMasterCommonController imple
         }
     }
 
-    //**Get all the data to process CA and store into domain for use in another tabs*/
-    getSM(rowData) {
-        //return this.supplierQueryService.getSmData(rowData); TODO: Add proper Data
-    }
-
-    defaultSuppliers() {
-        this.dataService.getDefaultVNumbers().then(data =>{
+    defaultSuppliers(): void {
+        this.dataService.getDefaultVNumbers().then(data =>{ // !: Change
             $log.info("defaultSuppliers: " + data.data);
             if ( data ) {
                 $log.info("vnumbers: " + data.data.vnumbers.length);
@@ -297,102 +265,12 @@ export class SupplierQueryComponent extends SupplierMasterCommonController imple
         });
     }
 
-    navigateToGeneralTab(smRecord) {
+    navigateToGeneralTab(smRecord): void {
         super.setHeaderInfo(smRecord);
         this.navigateToFirstAvailable(smRecord);
     }
 
-    initUISortingOptions() { // TODO:! Implement Later
-        // this.sortableOptionsSMDrawer = {
-        //     "connectWith": '#SMSurveyResultsParentId .tipitem',
-        //     'ui-floating': true,
-        //     "stop":        (e, ui) => {
-        //         var logEntry = this.adminDrawerView.map(function (i) {
-        //             return i.id;
-        //         }).join(', ');
-        //     }
-        // };
-        // this.sortableOptionsCriticalView = {
-        //     "connectWith": '#SMSurveyResultsParentId .tipitem',
-        //     'ui-floating': true,
-        //     "stop":        (e, ui) => {
-        //         var logEntry = this.criticalView.map(function (i) {
-        //             return i.id;
-        //         }).join(', ');
-        //     }
-        // };
-    
-        // this.sortableOptionsStandardView = {
-        //     "connectWith": '#SMSurveyResultsParentId .tipitem',
-        //     'ui-floating': true,
-        //     "stop":        (e, ui) => {
-        //         var logEntry = this.standardView.map(function (i) {
-        //             return i.id;
-        //         }).join(', ');
-        //     }
-        // };
-    }
-
-    //assingViewDataSources(criticalView, quantityView, standardView, adminDrawerView) {
-    assingViewDataSources(criticalView, standardView, adminDrawerView) {
-        // this.assignUILayoutDataSources(criticalView);
-        // this.assignUILayoutDataSources(standardView);
-        // this.assignUILayoutDataSources(adminDrawerView);
-    }
-
-    loadUILayoutList() { // TODO:! Implement Later, Renamed added List
-        // let params = {
-        //     "loginId":      this.userData.loginId,
-        //     "screenName":   'supplierQuery',
-        //     "businessUnit": this.userData.businessUnit
-        // };
-        // super.loadUILayout(params).then(result =>{
-        //     if (result && angular.isString(result.layoutObject)) {
-        //         this.defaultUiFields();
-        //         let uiLayoutObj = angular.fromJson(result.layoutObject);
-        //         if (uiLayoutObj) {
-        //             $log.info("Loading custom layout from server");
-        //             let allSavedElements = super.createAndLoadLookUpMap([ uiLayoutObj.criticalView, uiLayoutObj.standardView, uiLayoutObj.adminDrawerView ]);
-        //             let allDefaultElements = super.createAndLoadLookUpMap([ this.criticalView, this.standardView, this.adminDrawerView ]);
-        //             if (uiLayoutObj.criticalView) {
-        //                 this.criticalView = this.mergeUiLayout(uiLayoutObj.criticalView, this.criticalView, allSavedElements, allDefaultElements);
-        //             }
-        //             if (uiLayoutObj.standardView) {
-        //                 this.standardView = this.mergeUiLayout(uiLayoutObj.standardView, this.standardView, allSavedElements, allDefaultElements);
-        //             }
-        //             if (uiLayoutObj.adminDrawerView) {
-        //                 this.adminDrawerView = this.mergeUiLayout(uiLayoutObj.adminDrawerView, this.adminDrawerView, allSavedElements, allDefaultElements);
-        //             }
-        //         }
-        //     } else {
-        //         this.defaultUiFields();
-        //         if (result && result.message) {
-        //             $log.warn("Error from server on uiLoad: ", result.message);
-        //         }
-        //     }
-        //     this.assingViewDataSources(this.criticalView, this.standardView, this.adminDrawerView);
-        //     let combinedArrayOfAllSection = [ this.criticalView, this.standardView, this.adminDrawerView ];
-        //     this.lookUpUIElementById = super.createAndLoadLookUpMap(combinedArrayOfAllSection);
-        //     if (this.smRecord) {
-        //         if (this.smRecord.smStatus && this.smRecord.smStatus !== 'NEW') {
-        //             this.setScreenViewOnly();
-        //         }
-        //     }
-        //     this.applyMenuItemAccess();
-        //     this.domain.setSupplierReadOnly((this.smRecord.businessUnit == this.userData.businessUnit && this.smRecord.rstatus == 'A') ? false : true);
-            
-        // });
-    }
-
-    triggerDependencyChangesForQuantityViewUiFields() {
-        // this.quantityView.forEach(element => {
-        //     if (element.ngChangeEvent) {
-        //         element.ngChangeEvent.call(this, element.bindValue, element.id);
-        //     }
-        // });
-    }
-
-    activate() {
+    activate(): void {
         super.activate();
         this.smRecord = {};
         this.smLineItem = {};
@@ -441,7 +319,6 @@ export class SupplierQueryComponent extends SupplierMasterCommonController imple
                             }
                             self.domain.setDomainData(self.smListGridData);
                         }
-                        self.loadUILayoutList();
                         setTimeout(() => {
                             self.loadPivotGrid = true;
                             self.setPivotGridConfig();
@@ -449,43 +326,6 @@ export class SupplierQueryComponent extends SupplierMasterCommonController imple
                         $log.info('loadSupplierList RESULTS: ', self.smListGridData);
                     }
                 });
-
-            // TODO:! this.sortableOptionsSMDrawer = {
-            //     "connectWith": '#SMSurveyResultsParentId .tipitem',
-            //     'ui-floating': true,
-            //     "stop":        (e, ui) => {
-            //         var logEntry = this.adminDrawerView.map(function (i) {
-            //             return i.id;
-            //         }).join(', ');
-            //     }
-            // };
-            // this.sortableOptionsCriticalView = {
-            //     "connectWith": '#SMSurveyResultsParentId .tipitem',
-            //     'ui-floating': true,
-            //     "stop":        (e, ui) => {
-            //         var logEntry = this.criticalView.map(function (i) {
-            //             return i.id;
-            //         }).join(', ');
-            //     }
-            // };
-            // this.sortableOptionsQuantityView = {
-            //     "connectWith": '#SMSurveyResultsParentId .tipitem',
-            //     'ui-floating': true,
-            //     "stop":        (e, ui) => {
-            //         var logEntry = this.quantityView.map(function (i) {
-            //             return i.id;
-            //         }).join(', ');
-            //     }
-            // };
-            // this.sortableOptionsStandardView = {
-            //     "connectWith": '#SMSurveyResultsParentId .tipitem',
-            //     'ui-floating': true,
-            //     "stop":        (e, ui) => {
-            //         var logEntry = this.standardView.map(function (i) {
-            //             return i.id;
-            //         }).join(', ');
-            //     }
-            // };
         } else {
             this.pivotGridConfig = {};
             this.loadPivotGrid = false;
@@ -513,7 +353,6 @@ export class SupplierQueryComponent extends SupplierMasterCommonController imple
                     this.domain.setSupplierSelected(false);
                 }
             }
-            //this.loadUILayoutList(); TODO:! Call Proper Func
             setTimeout(() => {
                 this.loadPivotGrid = true;
                 this.setPivotGridConfig();
@@ -532,180 +371,7 @@ export class SupplierQueryComponent extends SupplierMasterCommonController imple
         return  this.smListGrid.getGridInstance();
     }
 
-    defaultUiFields() {
-        this.adminDrawerView = [
-            {
-                "id":             "supplierName",
-                "elementType":    "input",
-                "isVisible":      true,
-                "isReadOnly":     true,
-                "isRequired":     false,
-                "drawRedBorder":  false,
-                "dataSourceName": "smDataLabels",
-                "bindValue":      "supplierName"
-            },
-            {
-                "id":             "supplierType",
-                "elementType":    "input",
-                "isVisible":      true,
-                "isReadOnly":     true,
-                "isRequired":     false,
-                "drawRedBorder":  false,
-                "dataSourceName": "smDataLabels",
-                "bindValue":      "smSupplierType"
-            },
-            {
-                "id":             "smSRCategory",
-                "elementType":    "input",
-                "isVisible":      true,
-                "isReadOnly":     true,
-                "isRequired":     false,
-                "drawRedBorder":  false,
-                "dataSourceName": "smDataLabels",
-                "bindValue":      "smSRCategory"
-            },
-            {
-                "id":             "parentSupplierID",
-                "elementType":    "input",
-                "isVisible":      true,
-                "isReadOnly":     true,
-                "isRequired":     false,
-                "drawRedBorder":  false,
-                "dataSourceName": "smDataLabels",
-                "bindValue":      "parentSupplierID"
-            },
-            {
-                "id":             "smSubtierSupplier",
-                "elementType":    "input",
-                "isVisible":      true,
-                "isReadOnly":     true,
-                "isRequired":     false,
-                "drawRedBorder":  false,
-                "dataSourceName": "smDataLabels",
-                "bindValue":      "smSubtierSupplier"
-            },
-            {
-                "id":             "smSupplierStatus",
-                "elementType":    "input",
-                "isVisible":      true,
-                "isReadOnly":     true,
-                "isRequired":     false,
-                "drawRedBorder":  false,
-                "dataSourceName": "smDataLabels",
-                "bindValue":      "smSupplierStatus"
-            },
-            {
-                "id":             "smMRPStatus",
-                "elementType":    "input",
-                "isVisible":      true,
-                "isReadOnly":     true,
-                "isRequired":     false,
-                "drawRedBorder":  false,
-                "dataSourceName": "smDataLabels",
-                "bindValue":      "smMRPStatus"
-            },
-            {
-                "id":             "smParentSupplier",
-                "elementType":    "input",
-                "isVisible":      true,
-                "isReadOnly":     true,
-                "isRequired":     false,
-                "drawRedBorder":  false,
-                "dataSourceName": "smDataLabels",
-                "bindValue":      "smParentSupplier"
-            },
-            {
-                "id":             "smProcessCode",
-                "elementType":    "input",
-                "isVisible":      true,
-                "isReadOnly":     true,
-                "isRequired":     false,
-                "drawRedBorder":  false,
-                "dataSourceName": "smDataLabels",
-                "bindValue":      "smProcessCode"
-            },
-            {
-                "id":             "smCommodityCode",
-                "elementType":    "input",
-                "isVisible":      true,
-                "isReadOnly":     true,
-                "isRequired":     false,
-                "drawRedBorder":  false,
-                "dataSourceName": "smDataLabels",
-                "bindValue":      "smCommodityCode"
-            },
-            {
-                "id":             "smSRCategory",
-                "elementType":    "input",
-                "isVisible":      true,
-                "isReadOnly":     true,
-                "isRequired":     false,
-                "drawRedBorder":  false,
-                "dataSourceName": "smDataLabels",
-                "bindValue":      "smSRCategory"
-            },
-            {
-                "id":             "smParentSupplier",
-                "elementType":    "input",
-                "isVisible":      true,
-                "isReadOnly":     true,
-                "isRequired":     false,
-                "drawRedBorder":  false,
-                "dataSourceName": "smDataLabels",
-                "bindValue":      "smParentSupplier"
-            },
-            {
-                "id":             "smCity",
-                "elementType":    "input",
-                "isVisible":      true,
-                "isReadOnly":     true,
-                "isRequired":     false,
-                "drawRedBorder":  false,
-                "dataSourceName": "smDataLabels",
-                "bindValue":      "smCity"
-            },
-            {
-                "id":             "smState",
-                "elementType":    "input",
-                "isVisible":      true,
-                "isReadOnly":     true,
-                "isRequired":     false,
-                "drawRedBorder":  false,
-                "dataSourceName": "smDataLabels",
-                "bindValue":      "smState"
-            },
-            {
-                "id":             "smZip",
-                "elementType":    "input",
-                "isVisible":      true,
-                "isReadOnly":     true,
-                "isRequired":     false,
-                "drawRedBorder":  false,
-                "dataSourceName": "smDataLabels",
-                "bindValue":      "smZip"
-            },
-            {
-                "id":             "smPartNumber",
-                "elementType":    "input",
-                "isVisible":      true,
-                "isReadOnly":     true,
-                "isRequired":     false,
-                "drawRedBorder":  false,
-                "dataSourceName": "smDataLabels",
-                "bindValue":      "smPartNumber"
-            }
-        ];
-        this.criticalView = [];
-
-        this.standardView = [];
-    }
-
-    /** bindDataToScreen binds the SM information to the UI: Fields, grids and the SM Objective attachment bar. */
-    bindDataToScreen() {
-        this.loadUILayoutList();
-    }
-
-    populateCodes() {
+    populateCodes(): void {
         var lang = this.vari[0];
 
         this.smDataLabels.smSupplierName = lang.SUPPLIER_NAME;
@@ -729,7 +395,7 @@ export class SupplierQueryComponent extends SupplierMasterCommonController imple
         this.smDataLabels.smCapabilityCode = lang.CAPABILITY_CODE;
     }
 
-    loadGVendor() {
+    loadGVendor(): Promise<any> {
         if (this.domain.getCurrentSupplierNumber() && this.domain.getSupplierBusinessUnit()) {
             let gVendorRequestDto = {
                 "vnumber":      this.domain.getCurrentSupplierNumber(),
@@ -767,7 +433,7 @@ export class SupplierQueryComponent extends SupplierMasterCommonController imple
         }
     }
 
-    applyMenuItemAccess() {
+    applyMenuItemAccess(): void {
         /*Based on menu item access set following flag
         For accessType == "E" default permissions will apply*/
         if (this.userData.menuAccessMap.SRfrmSupplier3.accessType == "V") {
@@ -775,19 +441,17 @@ export class SupplierQueryComponent extends SupplierMasterCommonController imple
         }
     }
 
-    setScreenViewOnly() {
+    setScreenViewOnly(): void {
         this.isSmSupplierQueryViewOnly = true;
         this.gridCanEdit = false;
-        let combinedArrayOfAllSection = [ this.criticalView, this.standardView, this.adminDrawerView ];
-        super.setScreenViewOnly(combinedArrayOfAllSection);
     }
 
-    changeSelectedRow() {
+    changeSelectedRow(): void {
         let dataGrid = this.getGridInstance();
         dataGrid.selectRows(this.smRowData, false);
     }
 
-    refreshList() {
+    refreshList(): void {
         let lastQuery = this.domain.getQuery();
         if (lastQuery) {
             this.loadSupplierList(lastQuery);
@@ -799,7 +463,7 @@ export class SupplierQueryComponent extends SupplierMasterCommonController imple
         this.pivotGridConfig.stateStoring = this.pivotGridHelper.initGridStateStoring();
     }
 
-    buildAdditionalGridColumns() {
+    buildAdditionalGridColumns(): any {
         let dataGrid = this.getGridInstance();
         let columns = this.supplierQueryService.getSupplierQueryGridColumnsT(this.vari[0], this.userData.activateSupplierBySiteCode);
 
@@ -808,10 +472,9 @@ export class SupplierQueryComponent extends SupplierMasterCommonController imple
         return additionalColumns;
     }
 
-    updatePivotDataSource() {
+    updatePivotDataSource(): void {
         this.pivotDataSource = TipPivotGridComponent.makePivotGridDataSource(this.domain.currentGridResults,
             this.buildAdditionalGridColumns());
     }
 
-    
 }

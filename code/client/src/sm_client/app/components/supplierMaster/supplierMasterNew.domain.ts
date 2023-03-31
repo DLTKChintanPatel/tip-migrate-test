@@ -4,8 +4,11 @@ import { Injectable } from '@angular/core';
 import $log from 'hlog';
 import lodash from 'lodash';
 import { EventQueueService } from '../../appEvent/event.queue.service';
+import { DmPwadmin } from '../../common/dataservice/domain/dmPwadmin.model';
 import { GVendorSites } from '../../common/dataservice/domain/gVendorSites.model';
 import { SrPwadmin } from '../../common/dataservice/domain/srPwadmin.model';
+import { LazyLoadedChildHelper } from '../../sharedTools/LazyLoadedChildHelper';
+import { TipInfoDrilldownComponent } from '../common/tipInfoDrilldown/tipInfoDrilldown.component';
 import { QueryBuilderQueryType } from '../tipBasicComponents/query-builder/query-builder.types';
 import { TipAttachmentBarComponent } from '../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
 const AP = new WeakMap();
@@ -22,7 +25,7 @@ export class SupplierMasterDomainNew extends EventQueueService<SmDomainEvents,an
     smResults: any;
     smRecords: any;
     smPwadmin: SrPwadmin;
-    dmPwadmin: any;
+    dmPwadmin: DmPwadmin;
     supplierList: any[];
     query: string;
     siteCodes: any;
@@ -52,6 +55,8 @@ export class SupplierMasterDomainNew extends EventQueueService<SmDomainEvents,an
     viewOnly: boolean;
     qfQuery: QueryBuilderQueryType;
     allAttachmentBarComponents: TipAttachmentBarComponent[];
+    infoDrillDown = new LazyLoadedChildHelper<TipInfoDrilldownComponent>();
+
 
     constructor() {
         super();
@@ -240,15 +245,15 @@ export class SupplierMasterDomainNew extends EventQueueService<SmDomainEvents,an
         return this.supplierBusinessUnit;
     }
 
-    setDmPwadmin ( dmPwadmin ) {
+    setDmPwadmin ( dmPwadmin: DmPwadmin ) {
         this.dmPwadmin = dmPwadmin;
     }
 
-    getDmPwadmin () {
+    getDmPwadmin (): DmPwadmin {
         return this.dmPwadmin;
     }
 
-    saveCancel () {
+    saveCancel (): void {
         this.dataEdited = false;
         this.isCreating = false;
     }
