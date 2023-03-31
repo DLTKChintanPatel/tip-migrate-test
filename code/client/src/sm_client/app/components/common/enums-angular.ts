@@ -1495,6 +1495,13 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
   GT_CALIB_STD_TOOL_NUM_HISTORY_LIST_GENERIC_NAME = "gtCalibStdToolNumHistListGenericName",
   MAINT_SCHEDULING_CONTAINER = "maintSchedulingContainer",
   MAINT_SCHEDULING_GENERIC_NAME = "maintSchedulingGenericName",
+
+  
+ //Ip inspection maintenance
+ IP_MAIN_LIST_GRID_CONTAINER = 'ipMainListGridContainer',
+ IP_MAIN_LIST_GRID_GENERIC_NAME = 'ipMainListGridGenericName',
+ IP_MAIN_SERIAL_GRID_CONTAINER = 'ipMainSerialGridContainer',
+ IP_MAIN_SERIAL_GRID_GENERIC_NAME = 'ipMainSerialGridGenericName',
 }
 
 export enum FIND_FORM_USE_CASES {
