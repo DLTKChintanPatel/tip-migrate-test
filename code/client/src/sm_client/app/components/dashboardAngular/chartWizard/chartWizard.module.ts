@@ -6,7 +6,7 @@ import { NotificationTemplateFindFormModule } from '../../common/findFormAngular
 import { GridModule } from '../../tipBasicComponents/grid/grid.module';
 import { FormsModule } from '@angular/forms';
 import { chartWizardState } from './chatWizard.state';
-import { ChartWizardComponent } from './ChartWizard.component';
+import { ChartWizardComponent } from './chartWizard.component';
 
 @NgModule({
     imports: [ 
