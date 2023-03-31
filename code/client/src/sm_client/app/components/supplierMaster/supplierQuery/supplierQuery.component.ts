@@ -18,6 +18,9 @@ import { TipPivotGridHelper } from "../../tipBasicComponents/tip-pivot-grid/tip-
 import PivotGridDataSource from "devextreme/ui/pivot_grid/data_source";
 import lodash from "lodash";
 import { uiLayoutUtils } from "src/sm_client/app/utils/uiLayoutUtils";
+import { GRID_CONTAINERS_GENERIC_NAMES } from "../../common/enums-angular";
+import { TipGridConfig } from "../../tipBasicComponents/grid/grid.types";
+import { TipPivotGridConfig } from "../../tipBasicComponents/tip-pivot-grid/tip-pivot-grid.types";
 
 
 @Component({
@@ -28,16 +31,13 @@ export class SupplierQueryComponent extends SupplierMasterCommonController imple
     queryArg: QueryBuilderConfig;
     autoload: boolean;
     addCol: {[key: string]: QueryBuilderField;};
-    gridContainer: string;
-    gridInstance: any;
-    gridConfig: any;
     internalUser: boolean;
     smListGridContainer: string;
     smListGenericName: string;
     caTypeListGridContainer: string;
     vnumbers: any;
     firstLoad: boolean;
-    pivotGridConfig: any;
+    pivotGridConfig: TipPivotGridConfig = {};
     smListGridConfig: any;
     fromState: any;
     loadPivotGrid: boolean;
@@ -64,15 +64,12 @@ export class SupplierQueryComponent extends SupplierMasterCommonController imple
 
     ngOnInit(): void {
         super.onInit();
-        this.gridContainer = 'gridContainer';
-        this.gridInstance = null;
-        this.gridConfig = null;
         this.internalUser = (this.userData.restrictSupplier == null ? true : false);
-        this.smListGridContainer = 'smListGridContainer';
+        this.smListGridContainer = GRID_CONTAINERS_GENERIC_NAMES.SUPPLIER_MASTER_LIST_CONTAINER;
         if (this.userData.activateSupplierBySiteCode) {
-            this.smListGenericName = this.enums.SUPPLIER_MASTER_QUERY_GENERIC_NAME_SITE_MANAGED;
+            this.smListGenericName = GRID_CONTAINERS_GENERIC_NAMES.SUPPLIER_MASTER_QUERY_GENERIC_NAME_SITE_MANAGED;
         } else {
-            this.smListGenericName = this.enums.SUPPLIER_MASTER_QUERY_GENERIC_NAME_NON_SITE_MANAGED;
+            this.smListGenericName = GRID_CONTAINERS_GENERIC_NAMES.SUPPLIER_MASTER_QUERY_GENERIC_NAME_NON_SITE_MANAGED;
         }
         this.caTypeListGridContainer = 'caTypeListGridContainer';
         this.vnumbers = this.userData.suppliers;
@@ -80,10 +77,6 @@ export class SupplierQueryComponent extends SupplierMasterCommonController imple
         this.pivotGridConfig = null;
         this.domain.setSupplierSelected(false);
         $log.info("domain.supplierSelected: " + this.domain.supplierSelected);
-
-        // this.smListGridConfig = this.getListGridConfig();
-        //
-        this.vari = this.dataService.returnLanguage();
         let self = this;
         this.smListGridData = [];
         this.loadPivotGrid = true;
@@ -145,7 +138,7 @@ export class SupplierQueryComponent extends SupplierMasterCommonController imple
         }, 100);
     }
 
-    getListGridConfig() {
+    getListGridConfig(): TipGridConfig<any> {
         let self = this;
         let gridConfig = GridComponent.getGridDefaultConfig(this.smListGridContainer, true);
         gridConfig.columns = this.supplierQueryService.getSupplierQueryGridColumnsT(this.vari[0], this.userData.activateSupplierBySiteCode);

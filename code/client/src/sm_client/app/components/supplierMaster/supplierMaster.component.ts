@@ -32,6 +32,7 @@ export class SupplierMasterComponent extends SupplierMasterCommonController impl
 
 
     ngOnInit(): void {
+        super.onInit();
         this.vari = this.dataService.returnLanguage();
         if (!this.vari) {
             this.initLanguage();
@@ -55,7 +56,7 @@ export class SupplierMasterComponent extends SupplierMasterCommonController impl
     }
 
     ngOnDestroy(): void {
-        
+        super.onDestroy();
     }
 
     viewReactivateButton(): boolean {

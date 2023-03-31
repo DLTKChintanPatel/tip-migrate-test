@@ -46,7 +46,7 @@ export class SmSurveyResultsComponent extends SupplierMasterCommonController imp
     criticalView: TipQaUiElement[] = [];
     sortableAuditResultsView: TipUiSortableOptions;
     auditResultsView: TipQaUiElement[] = [];
-    zoomElement: any;
+    zoomElement: TipQaUiElement;
     goingToStateWithoutSaving: string;
     @ViewChild(TipAdminUiDrawerComponent) adminUiDrawer: TipAdminUiDrawerComponent;
     stateName: string;
@@ -326,12 +326,6 @@ export class SmSurveyResultsComponent extends SupplierMasterCommonController imp
         uiLayoutUtils.assignTypeCodeChangeEvent(combinedArrayOfAllSection, this.updateSMSurveyResults.bind(this));
     }
 
-    updateSrCategoryUiConfig(scope): void {
-        let self = scope;
-        self.supplierCategoryDomain.dataModified();
-        self.supplierCategoryDomain.setOriginalSrCategorySpecificData(self.supplierCategoryDomain.srCategorySpecificData);
-    }
-
     assingViewDataSources(criticalView, adminDrawerView, auditResultsView): void {
         uiLayoutUtils.setEmptyDataSourceIfNullAndDefaultValues(criticalView);
         uiLayoutUtils.setEmptyDataSourceIfNullAndDefaultValues(adminDrawerView);
@@ -496,9 +490,9 @@ export class SmSurveyResultsComponent extends SupplierMasterCommonController imp
                 "isReadOnly":        true,
                 "isRequired":        false,
                 "drawRedBorder":     false,
-                "dataSource":    this.smRecord,
+                "dataSource":        this.smRecord,
                 "bindValue":         "amsn",
-                "ngChangeEvent": this.dataModified.bind(this),
+                "ngChangeEvent":     this.dataModified.bind(this),
                 "helpdoc_key":       "SEQUENCE_NUMBER"
             },
             {
@@ -509,9 +503,9 @@ export class SmSurveyResultsComponent extends SupplierMasterCommonController imp
                 "isReadOnly":        true,
                 "isRequired":        false,
                 "drawRedBorder":     false,
-                "dataSource":    this.smRecord,
+                "dataSource":        this.smRecord,
                 "bindValue":         "pcntMaxWeighted",
-                "ngChangeEvent": this.dataModified.bind(this),
+                "ngChangeEvent":     this.dataModified.bind(this),
                 "helpdoc_key":       "PERCENT_MAX_WEIGHTED_SCORE"
             },
             {
@@ -717,7 +711,7 @@ export class SmSurveyResultsComponent extends SupplierMasterCommonController imp
     }
 
     /** Save UI layout configuration into the database */
-    saveConfiguration() {
+    saveConfiguration(): void {
         this.updateRecordsToElementsRelation();
         let srCategory = lodash.get(this.supplierCategoryDomain, 'srCategorySpecificData.supplierCategory.srCategory');
         let typeRev = lodash.get(this.supplierCategoryDomain, 'srCategorySpecificData.supplierCategory.srCategoryRev');
@@ -779,16 +773,6 @@ export class SmSurveyResultsComponent extends SupplierMasterCommonController imp
         this.smRecord.certificationFlag = 'F';
         this.smRecord.attachmentGrp = 0;
         this.smRecord.skipLotUseSupplier = 'F';
-
-        // let srConfigurationReRequestDTO = {
-        //     "businessUnit": this.userData.businessUnit,
-        //     "srCategory":   'DEFAULT'
-        // };
-        // this.dataService.getSrConfigurationDetails(srConfigurationReRequestDTO)
-        //     .then(data => {
-        //         this.smRecord.defaultInternalContact1 = data.data.defaultInternalContact1;
-        //         this.smRecord.defaultInternalContact2 = data.data.defaultInternalContact2;
-        //     }); End-POint is not available.
         this.setHeaderInfo(this.smRecord);
     }
 
