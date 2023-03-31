@@ -1,4 +1,4 @@
-import { Component, ElementRef, EventEmitter, Input, OnInit, Output, ViewChild } from "@angular/core";
+import { Component, EventEmitter, OnInit, Output } from "@angular/core";
 import lodash from "lodash";
 import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
 import { GtIntervalResultRequestDTO } from "src/sm_client/app/common/dataservice/dto/gtIntervalResultRequestDTO.model";
@@ -111,7 +111,6 @@ export class MaintenanceDetailsComponent implements OnInit {
             });
         } else {
             hideModal("#maintenanceDetails");
-            this.onSaveClicked.emit(null);
         }
     }
 
