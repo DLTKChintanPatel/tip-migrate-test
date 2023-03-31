@@ -1323,6 +1323,16 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
   // SI -> Log Events
   LOG_EVENTS_GRID_CONTAINER = "logEventsGridContainer",
   LOG_EVENTS_GRID_GENERIC_NAME = "logEventsGridGenericName",
+  LOG_EVENTS_LOG_EVENT_LIST_GRID_CONTAINER = "logEventsLogEventsGridContainer",
+  LOG_EVENTS_LOG_EVENT_LIST_GENERIC_NAME = "logEventsLogEventsGridGenericName",
+
+  // Log Events Header Interval Control List Grid
+  HEADER_INTERVAL_CONTROL_LIST_GRID_CONTAINER = 'headerIntervalControlListGridContainer',
+  HEADER_INTERVAL_CONTROL_LIST_GRID_GENERIC_NAME = 'headerIntervalControlListGridGenericName',
+
+  // Event Type List Grid
+  EVENT_TYPE_LIST_GRID_CONTAINER = 'eventTypeListGridContainer',
+  EVENT_TYPE_LIST_GRID_GENERIC_NAME = 'eventTypeListGridGenericName',
 
   // RI -> Common Criteria
     RI_COMMON_COMMODITY_REL_LIST_GRID_CONTAINER = "riCommonCommodityRelListGridContainer",

@@ -11,8 +11,9 @@ import { TipAdminUiDrawerModule } from "../../tipBasicComponents/tip-admin-ui-dr
 import { TipAttachmentBarModule } from "../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.module";
 import { TipQaUiModule } from "../../tipBasicComponents/tip-qa-ui/tip-qa-ui.module";
 import { TipUiSortableModule } from "../../tipBasicComponents/tip-ui-sortable/tip-ui-sortable.module";
-import { LogEventsViewEvent } from "./logEventsViewEvent.components";
+import { LogEventsViewEventComponent } from "./logEventsViewEvent.components";
 import { logEventsViewEventState } from "./logEventsViewEvent.state";
+import {TipAttributeDirectivesModule} from "../../../common/tipAttributeDirectives/tipAttributeDirectives.module";
 
 @NgModule({
     imports: [
@@ -29,16 +30,17 @@ import { logEventsViewEventState } from "./logEventsViewEvent.state";
         WorkOrderFindFormModule,
         SerialAssignFindFormModule,
         UIRouterModule.forChild({
-          states: [
-            logEventsViewEventState
-          ]
+            states: [
+                logEventsViewEventState
+            ]
         }),
+        TipAttributeDirectivesModule,
     ],
     declarations: [
-        LogEventsViewEvent
+        LogEventsViewEventComponent
     ],
     exports: [
-        LogEventsViewEvent
+        LogEventsViewEventComponent
     ]
 })
 

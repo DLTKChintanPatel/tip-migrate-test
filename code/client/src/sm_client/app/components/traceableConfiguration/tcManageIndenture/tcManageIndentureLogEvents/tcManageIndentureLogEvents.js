@@ -4,10 +4,10 @@ import angular from 'angular';
 import 'angular-ui';
 import 'angular-ui-router';
 import 'angular-sanitize';
-import logEventsLogEventService from '../../../logEvents/logEventsLogEvent/logEventsLogEvent.svc';
-import controller from '../../../logEvents/logEventsLogEvent/logEventsLogEvent.controller';
-import template from '../../../logEvents/logEventsLogEvent/logEventsLogEvent.html-modified.js';
-import logEventsDomain from '../../../logEvents/logEvents.domain';
+//import logEventsLogEventService from '../../../logEvents/logEventsLogEvent/logEventsLogEvent.svc';
+//import controller from '../../../logEvents/logEventsLogEvent/logEventsLogEvent.controller';
+//import template from '../../../logEvents/logEventsLogEvent/logEventsLogEvent.html-modified.js';
+//import logEventsDomain from '../../../logEvents/logEvents.domain';
 //import eventsDomain from './../../../codeMaintenance/events/events.domain';
 
 let logEventsLogEventComponent = function() {

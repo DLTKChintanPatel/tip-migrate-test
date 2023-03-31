@@ -4,6 +4,10 @@
 import { Injectable } from "@angular/core";
 import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
 import {TipGridColumn} from "../../tipBasicComponents/grid/grid.types";
+import {EventListRequestDTO} from "../../../common/dataservice/dto/eventListRequestDTO.model";
+import {map} from "rxjs/operators";
+import {LogEventListRequestDTO} from "../../../common/dataservice/dto/logEventListRequestDTO.model";
+import {MemoRequestDTO} from "../../../common/dataservice/dto/memoRequestDTO.model";
 
 
 @Injectable({
@@ -17,6 +21,16 @@ export class LogEventsLogEventService {
         this.angularDataService = angularDataService;
     }
 
+    getLogEventList(params: LogEventListRequestDTO) {
+        return this.angularDataService.getLogEventList(params)
+            .pipe(map(response => response.body));
+    }
+
+    getMemoText(params: MemoRequestDTO) {
+        return this.angularDataService.getMemo(params)
+            .pipe(map(response => response.body));
+    }
+
     getListGridColumns(lang: Map<string, string>) : Array<TipGridColumn> {
         let columns : Array<TipGridColumn> = [
             {
@@ -24,7 +38,7 @@ export class LogEventsLogEventService {
                 "dataField":    'unused',
                 "dataType":     'string',
                 "caption":      lang["VIEW_EVENT"],
-                "cellTemplate":
+                "cellTemplate": 'logEventsViewTemplate'
             },
             {
                 "alignment": 'center',

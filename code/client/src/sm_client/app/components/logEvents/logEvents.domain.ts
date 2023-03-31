@@ -10,13 +10,20 @@ import { DomainEventTypes, TabInfo } from "../codeMaintenance/genericCodeMainten
 import { GenericCodeMaintenanceUtils } from "../codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.utils";
 import { TipInfoDrilldownComponent } from "../common/tipInfoDrilldown/tipInfoDrilldown.component";
 import { GridComponent } from "../tipBasicComponents/grid/grid.component";
-import { TipAttachmentBarComponent } from "../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
+import {
+    TipAttachmentBarComponent,
+    TipAttachmentSettings
+} from "../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
+import {SnLogEventDTO} from "../../common/dataservice/dto/snLogEventDTO.model";
+import {SnLogEventSummaryDTO} from "../../common/dataservice/domain/snLogEventSummaryDTO.model";
 
 export type LogEventsDomainEventTypes = DomainEventTypes
     | "SAVE_CONFIGURATION"
-    | "OPEN_VIEW_LOG_EVENT"
     | "UPDATE_INTERVAL_CONTROL_GRID"
-    | "OPEN_NEW_LOG_EVENT";
+    | "OPEN_VIEW_EVENT"
+    | "UPDATE_HEADER"
+    | "REQUEST_RELOAD_EVENT_HISTORY"
+    | "UI_CONFIG_EDITED";
 
 @Injectable({
     providedIn: 'root',
@@ -29,14 +36,14 @@ export class LogEventsDomain extends EventQueueService<LogEventsDomainEventTypes
     tabInfoList: TabInfo[];
 
     currentRecordIndex: number;
-    currentGridResults: (TempEmptyModel) [];
+    currentGridResults: (SnLogEventSummaryDTO) [];
     recordEdited: boolean;
-    currentSelectedRecord: TempEmptyModel;
-    originalGridData: (TempEmptyModel) [];
+    currentSelectedRecord: SnLogEventSummaryDTO;
+    originalGridData: (SnLogEventSummaryDTO) [];
     newRecord: boolean;
-    queryData: {active: boolean; partNumber:number; serialNumber:number; workOrder:any; eventType:any;
-        segment:any;
-        segmentResult:any;
+    queryData: {active: boolean; partNumber:string; serialNumber:string; workOrder:string; eventType:string;
+        segment:string;
+        segmentResult:string;
     };
     businessUnit: string;
     dataGrid: GridComponent;
@@ -51,39 +58,19 @@ export class LogEventsDomain extends EventQueueService<LogEventsDomainEventTypes
     allAttachmentBarComponents: TipAttachmentBarComponent[];
     infoDrillDown = new LazyLoadedChildHelper<TipInfoDrilldownComponent>();
 
+    originalLogEventGridData: SnLogEventDTO[];
+    currentLogEventGridResults: SnLogEventDTO[];
+    currentSelectedLogEvent: SnLogEventDTO;
+    currentLogEventIndex: number;
+    allAttachmentBarSettings: TipAttachmentSettings[];
+
     accessType: string;
-    /*
-    constructor () {
-        AP.set( this, {} );
-        this.mapSource = [];
-        this.queryData = {};
-        this.active = true;
-        this.activeQuery = true;
-        this.recordEdited = false;
-        this.newRecord = false;
-        this.saveDataDisable = true;
-        this.originalGridData = [];
-        this.currentGridResults = [];
-        this.currentRecordIndex = 0;
-        this.currentSelectedRecord = null;
-        this.originalLogEventGridData = [];
-        this.currentLogEventGridResults = [];
-        this.currentLogEventIndex = 0;
-        this.currentSelectedLogEvent = null;
-        this.recordMapSource = null;
-        this.logEventMapSource = null;
-
-        this.allAttachmentBarSettings = [];
-        this.findFormLoaded = {};
-    }
-
-    */
-
+    uiConfig: any;
     constructor(){
         super();
         this.buIndependent = true;
         this.menuAccessKey = 'SNfrmSnLogEvents5';
-        this.tabInfoList = GenericCodeMaintenanceUtils.getDefaultTabInfoList("app.logevents", "LOG_EVENTS");
+        this.tabInfoList = this.getCustomTabInfoList();
         this.clear();
     }
 
@@ -95,28 +82,50 @@ export class LogEventsDomain extends EventQueueService<LogEventsDomainEventTypes
         return !this.isBuIndependent() && (!userData || !this.businessUnit || this.businessUnit !== userData.businessUnit);
     }
 
+    getCustomTabInfoList() {
+        return [
+            {
+                "name": "query",
+                "url": "app.logevents.logeventsquery",
+                "title": "QUERY"
+            },
+            {
+                "name": "list",
+                "url": "app.logevents.logeventslist",
+                "title": "LIST"
+            },
+            {
+                "name": "logEvents",
+                "url": "app.logevents.logeventslogevent",
+                "title": "LOG_EVENTS"
+            },
+        ]
+    }
+
     clear (): void {
-
-        /* todo: clear query data
-
-        */
-        //this.dispatchEvent("CLEAR_BUTTON_CLICKED");
-
+        this.queryData = {
+            active: true,
+            partNumber:"",
+            serialNumber:"",
+            workOrder:"",
+            eventType:"",
+            segment:"",
+            segmentResult:"",
+        };
         this.recordEdited = false;
         this.newRecord = false;
         this.originalGridData = [];
         this.currentGridResults = [];
-        this.currentSelectedRecord = null;
-
-        this.mapSource = [];
         this.active = true;
         this.activeQuery = true;
         this.recordEdited = false;
         this.newRecord = false;
         this.saveDataDisable = true;
-        this.originalGridData = [];
-        this.currentGridResults = [];
-        this.currentRecordIndex = 0;
+        this.originalLogEventGridData = [];
+        this.currentLogEventGridResults = [];
+        this.currentRecordIndex = -1;
+        this.currentLogEventIndex = -1;
+        this.currentSelectedLogEvent = null;
         this.currentSelectedRecord = null;
         this.allAttachmentBarComponents = [];
     }
@@ -141,15 +150,15 @@ export class LogEventsDomain extends EventQueueService<LogEventsDomainEventTypes
         return this.gridSettings;
     }
 
-    setOriginalGridData(originalGridData: TempEmptyModel[]) {
+    setOriginalGridData(originalGridData: SnLogEventSummaryDTO[]) {
         this.originalGridData = originalGridData;
     }
 
-    setCurrentGridResults(currentGridResults: TempEmptyModel[]) {
+    setCurrentGridResults(currentGridResults: SnLogEventSummaryDTO[]) {
         this.currentGridResults = currentGridResults;
     }
 
-    setCurrentSelectedRecord(currentSelectedRecord: TempEmptyModel) {
+    setCurrentSelectedRecord(currentSelectedRecord: SnLogEventSummaryDTO) {
         this.currentSelectedRecord = currentSelectedRecord;
     }
 
@@ -217,12 +226,16 @@ export class LogEventsDomain extends EventQueueService<LogEventsDomainEventTypes
     }
 
     clearQueryData(){
-        // todo: clear qeury data in this method
-
-        //this.dispatchEvent("CLEAR_BUTTON_CLICKED");
+        this.queryData = {
+            active: true,
+            partNumber:"",
+            serialNumber:"",
+            workOrder:"",
+            eventType:"",
+            segment:"",
+            segmentResult:"",
+        };
     }
-
-
 
     createRecord() {
         this.recordCreationInProcess = true;
@@ -242,13 +255,6 @@ export class LogEventsDomain extends EventQueueService<LogEventsDomainEventTypes
         this.saveDataDisable = true;
     }
 
-
-
-    /*
-    dumpToLog () {
-        $log.info( 'logEventsDomain ', AP.get( this ) );
-    }
-
     setUiConfig ( type ) {
         this.uiConfig = type;
     }
@@ -257,13 +263,38 @@ export class LogEventsDomain extends EventQueueService<LogEventsDomainEventTypes
         return this.uiConfig;
     }
 
-    static factory () {
-        return new LogEventsDomain();
+
+    getOriginalLogEventGridData(): SnLogEventDTO[] {
+        return this.originalLogEventGridData;
     }
 
-    */
+    setOriginalLogEventGridData(value: SnLogEventDTO[]) {
+        this.originalLogEventGridData = value;
+    }
 
+    getCurrentLogEventGridResults(): SnLogEventDTO[] {
+        return this.currentLogEventGridResults;
+    }
 
+    setCurrentLogEventGridResults(value: SnLogEventDTO[]) {
+        this.currentLogEventGridResults = value;
+    }
+
+    getCurrentSelectedLogEvent(): SnLogEventDTO {
+        return this.currentSelectedLogEvent;
+    }
+
+    setCurrentSelectedLogEvent(value: SnLogEventDTO) {
+        this.currentSelectedLogEvent = value;
+    }
+
+    getCurrentLogEventIndex(): number {
+        return this.currentLogEventIndex;
+    }
+
+    setCurrentLogEventIndex(value: number) {
+        this.currentLogEventIndex = value;
+    }
 }
 
 

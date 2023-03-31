@@ -45,15 +45,6 @@ const USER = new WeakMap();
 const NOT_SUPPORTED_FORMATS_FOR_JASPER = new Set([ "alignCenter", "alignRight", "alignJustify", "codeBlock", "blockquote" ]);
 
 class BaseComponentController {
-    createAndLoadLookUpMap(arg0: any[]) {
-        throw new Error("Method not implemented.");
-    }
-    activateTypeCodeSetup(combinedArrayOfAllSection: import("./tipBasicComponents/tip-qa-ui/tip-qa-ui.types").TipQaUiElement[][]) {
-        throw new Error("Method not implemented.");
-    }
-    assignTypeCodeChangeEvent(combinedArrayOfAllSection: import("./tipBasicComponents/tip-qa-ui/tip-qa-ui.types").TipQaUiElement[][], updateUiConfig: (scope: any) => void) {
-        throw new Error("Method not implemented.");
-    }
     vari:any;
     userData: any;
     messageHandler: any;

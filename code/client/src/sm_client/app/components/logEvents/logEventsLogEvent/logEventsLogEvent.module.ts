@@ -4,16 +4,18 @@ import { GenericCodeMaintenanceListModule } from "../../codeMaintenance/genericC
 import { TipInfoDrilldownModule } from "../../common/tipInfoDrilldown/tipInfoDrilldown.module";
 import { LogEventsLogEvent } from "./logEventsLogEvent.component";
 import { logEventsLogEventState } from "./logEventsLogEvent.state";
+import {GridModule} from "../../tipBasicComponents/grid/grid.module";
 
 @NgModule({
     imports: [
-      GenericCodeMaintenanceListModule,
-      TipInfoDrilldownModule,
-      UIRouterModule.forChild({
-        states: [
-          logEventsLogEventState
-        ]
-      }),
+        GenericCodeMaintenanceListModule,
+        TipInfoDrilldownModule,
+        UIRouterModule.forChild({
+            states: [
+                logEventsLogEventState
+            ]
+        }),
+        GridModule,
     ],
     declarations: [LogEventsLogEvent]
   })

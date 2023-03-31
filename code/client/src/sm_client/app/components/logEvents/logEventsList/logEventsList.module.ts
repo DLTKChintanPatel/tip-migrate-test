@@ -4,19 +4,21 @@ import { GenericCodeMaintenanceListModule } from "../../codeMaintenance/genericC
 import { TipInfoDrilldownModule } from "../../common/tipInfoDrilldown/tipInfoDrilldown.module";
 import { LogEventsList } from "./logEventsList.component";
 import { logEventsListState } from "./logEventsList.state";
+import {CommonModule} from "@angular/common";
 
 @NgModule({
     imports: [
-      GenericCodeMaintenanceListModule,
-      TipInfoDrilldownModule,
-      UIRouterModule.forChild({
-        states: [
-          logEventsListState
-        ]
-      }),
+        GenericCodeMaintenanceListModule,
+        TipInfoDrilldownModule,
+        UIRouterModule.forChild({
+            states: [
+                logEventsListState
+            ]
+        }),
+        CommonModule,
     ],
     declarations: [LogEventsList]
   })
   class LogEventsListModule { }
-  
+
   export { LogEventsListModule };

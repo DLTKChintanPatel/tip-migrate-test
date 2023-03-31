@@ -1,24 +1,24 @@
-// LINT_TAG EA75868389FA80B24B22E703418A99F7DA48BAEBEBFB60232D19835CD5DF1659
+
 'use strict';
 import { Component, OnInit, OnDestroy, AfterViewInit, ViewChild } from '@angular/core';
-import { UIRouter } from '@uirouter/core';
-import DevExpress from 'devextreme';
-import $log from 'hlog';
-import DataService from 'src/sm_client/app/common/dataservice/dataService';
-import { TempEmptyModel } from 'src/sm_client/app/common/dataservice/domain/tempEmptyModel.model';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import BaseComponentController from '../../baseComponent.controller';
 import { CodeMaintenanceGridInfo } from '../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.types';
-import { GenericCodeMaintenanceUtils } from '../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.utils';
-import { GenericCodeMaintenanceListComponent } from '../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceList/genericCodeMaintenanceList.component';
 import { GRID_CONTAINERS_GENERIC_NAMES } from '../../common/enums-angular';
-import GridController, { getGridInstance, gridDoubleClick, initGridStateStoring, getToolBarConfig } from '../../grid/grid.controller';
-import { TipGridColumn } from '../../tipBasicComponents/grid/grid.types';
-import { LogEventsDomain, LogEventsDomainEventTypes } from '../logEvents.domain';
+import { gridDoubleClick } from '../../grid/grid.controller';
+import { TipGridConfig} from '../../tipBasicComponents/grid/grid.types';
+import { LogEventsDomain } from '../logEvents.domain';
 import { LogEventsLogEventService } from './logEventsLogEvent.service';
 import {LogEventsCommonController} from "../logEventsCommon.controller";
 import {GridHelper} from "../../tipBasicComponents/grid/gridHelper.util";
 import {TipGridDataSource} from "../../tipBasicComponents/grid/gridDataSource.util";
+import {GridComponent} from "../../tipBasicComponents/grid/grid.component";
+import {LogEventListRequestDTO} from "../../../common/dataservice/dto/logEventListRequestDTO.model";
+import {firstValueFrom} from "../../../utils/observableUtils";
+import {SnLogEventDTO} from "../../../common/dataservice/dto/snLogEventDTO.model";
+import {MemoRequestDTO} from "../../../common/dataservice/dto/memoRequestDTO.model";
+import {GUiElementsDTO} from "../../../common/dataservice/dto/gUiElementsDTO.model";
+import {SnLogEventWithSegmentsDTO} from "../../../common/dataservice/dto/snLogEventWithSegmentsDTO.model";
+import {Column} from "devextreme/ui/data_grid";
 
 @Component({
 	selector: 'log-events-log-event',
@@ -26,29 +26,41 @@ import {TipGridDataSource} from "../../tipBasicComponents/grid/gridDataSource.ut
   })
 
 export class LogEventsLogEvent extends LogEventsCommonController implements OnInit, OnDestroy, AfterViewInit  {
-
     logEventsLogEventService : LogEventsLogEventService;
     domain : LogEventsDomain;
     vari: any[];
-    gridInfo: CodeMaintenanceGridInfo<TempEmptyModel> = {};
+    gridInfo: CodeMaintenanceGridInfo<SnLogEventDTO> = {};
+    logEventsGridSettings: any;
 
-    @ViewChild(GenericCodeMaintenanceListComponent) codeMaintenanceListComponent: GenericCodeMaintenanceListComponent;
+    // infoDrillDown = new LazyLoadedChildHelper<TipInfoDrilldownComponent>();
+    // @ViewChild(TipInfoDrilldownComponent) set infoDrillDownInit(e: TipInfoDrilldownComponent) {
+    //     this.infoDrillDown.componentSetter(e);
+    // }
+    @ViewChild(GridComponent) dataGrid: GridComponent;
 
     constructor(logEventsLogEventService : LogEventsLogEventService,
         logEventsDomain : LogEventsDomain,tipSharedService: TipSharedService) {
-        super("listEventsList", logEventsDomain, tipSharedService )
+        super("listEventslogEvents", logEventsDomain, tipSharedService )
 
         this.logEventsLogEventService = logEventsLogEventService;
         this.domain = logEventsDomain;
         this.vari = this.dataService.languageObject;
 
-        this.gridInfo.gridContainer = GRID_CONTAINERS_GENERIC_NAMES.LOG_EVENTS_GRID_CONTAINER;
-        this.gridInfo.gridGenericName = GRID_CONTAINERS_GENERIC_NAMES.LOG_EVENTS_GRID_GENERIC_NAME;
+        this.gridInfo.gridContainer = GRID_CONTAINERS_GENERIC_NAMES.LOG_EVENTS_LOG_EVENT_LIST_GRID_CONTAINER;
+        this.gridInfo.gridGenericName = GRID_CONTAINERS_GENERIC_NAMES.LOG_EVENTS_LOG_EVENT_LIST_GENERIC_NAME;
 
     }
 
     ngOnInit(): void {
         super.onInit();
+        this.domain.originalLogEventGridData = [];
+        this.subscribeToEventQueueService(this.domain, "RECORD_CHANGED", () => {
+            this.loadLogEvents();
+        });
+        this.subscribeToEventQueueService(this.domain, "RELOAD_EVENT_HISTORY", () => {
+            this.loadLogEvents();
+        });
+        this.loadLogEvents ();
     }
 
     ngOnDestroy(): void {
@@ -60,68 +72,61 @@ export class LogEventsLogEvent extends LogEventsCommonController implements OnIn
     }
 
     setupGrid(): void {
-        this.gridHelper = new GridHelper(this.dataService, this.gridContainer, this.gridGenericName, this.dataGrid.getGridInstance());
-        this.gridDataSource = new TipGridDataSource(
-            this.domain.getOriginalGridData.bind(this.domain),
-            this.domain.getCurrentGridResults.bind(this.domain),
-            this.domain.getCurrentSelectedRecord.bind(this.domain),
-            this.domain.getCurrentRecordIndex.bind(this.domain),
-            this.domain.setCurrentGridResults.bind(this.domain),
-            this.domain.setCurrentSelectedRecord.bind(this.domain),
-            this.domain.setCurrentRecordIndex.bind(this.domain),
+        this.gridInfo.gridHelper = new GridHelper(this.dataService, this.gridInfo.gridContainer, this.gridInfo.gridGenericName, this.dataGrid.getGridInstance());
+        this.gridInfo.gridDataSource = new TipGridDataSource(
+            this.domain.getOriginalLogEventGridData.bind(this.domain),
+            this.domain.getCurrentLogEventGridResults.bind(this.domain),
+            this.domain.getCurrentSelectedLogEvent.bind(this.domain),
+            this.domain.getCurrentLogEventIndex.bind(this.domain),
+            this.domain.setCurrentLogEventGridResults.bind(this.domain),
+            this.domain.setCurrentSelectedLogEvent.bind(this.domain),
+            this.domain.setCurrentLogEventIndex.bind(this.domain),
         );
         this.loadGridData();
     }
 
     loadGridData(): void {
-        if (this.domain.originalGridData && this.domain.originalGridData.length == 0) {
-            this.domain.originalGridData = [];
+        if (this.domain.originalLogEventGridData && this.domain.originalLogEventGridData.length == 0) {
+            this.domain.originalLogEventGridData = [];
         }
-        this.gridConfig = this.getListGridConfig();
+        this.gridInfo.gridConfig = this.getListGridConfigs();
     }
 
     loadLogEvents () {
-        let promise = this.$q.resolve([]);
+        let promise : void | any = Promise.resolve([]);
         if (this.domain.currentSelectedRecord) {
-            let params = {
+            let params : LogEventListRequestDTO = {
                 "partNumber":    this.domain.currentSelectedRecord.partNumber,
                 "serialNumber":  this.domain.currentSelectedRecord.serialNumber,
-                "workOrder":     this.scope.inTraceableConfiguration ? null : this.domain.queryData.workOrder,
-                "eventType":     this.scope.inTraceableConfiguration ? null : this.domain.queryData.eventType,
-                "segment":       this.scope.inTraceableConfiguration ? null : this.domain.queryData.segment,
-                "segmentResult": this.scope.inTraceableConfiguration ? null : this.domain.queryData.segmentResult,
+                "workOrder":     this.domain.queryData.workOrder,
+                "eventType":     this.domain.queryData.eventType,
+                "segment":       this.domain.queryData.segment,
+                "segmentResult": this.domain.queryData.segmentResult,
                 "rStatus":       'A',
                 "businessUnit":  this.domain.currentSelectedRecord.businessUnit
             };
-            promise = this.dataService.getLogEventList(params).then(result => result.data).then(data => {
+            promise = firstValueFrom(this.logEventsLogEventService.getLogEventList(params)).then(data => {
                 if (data.message) {
-                    this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
+                    this.showWarningMessage(data.message);
                 } else {
                     this.domain.originalLogEventGridData = data.logEventList;
                     this.populateGridWithCustomDataSegments(data.logEventWithSegmentsList, data.gUiElementsList);
-                    this.updateMapSource();
+                    //this.dataGrid.getGridInstance().refresh();
                 }
             });
         } else {
             this.domain.originalLogEventGridData = [];
-            this.updateMapSource();
+            //this.dataGrid.getGridInstance().refresh();
         }
         promise.then(() => {
-            this.domain.currentSelectedLogEvent = null;
-            this.domain.currentLogEventIndex = null;
-            getGridInstance(this.gridListContainer).refresh();
+            //this.domain.currentSelectedLogEvent = null;
+            //.domain.currentLogEventIndex = -1;
+            //this.dataGrid.getGridInstance().refresh();
         });
     }
 
-    updateMapSource () {
-        this.domain.logEventMapSource = new DevExpress.data.DataSource({
-            "store":    this.domain.originalLogEventGridData.slice(),
-            "paginate": false
-        });
-    }
-
-    populateGridWithCustomDataSegments(logEventWithSegmentsList, gUiElementsList) {
-        let dataGrid = getGridInstance(this.gridListContainer);
+    populateGridWithCustomDataSegments(logEventWithSegmentsList : SnLogEventWithSegmentsDTO[], gUiElementsList : GUiElementsDTO[]) : void {
+        let dataGrid = this.dataGrid.getGridInstance();
         dataGrid.beginUpdate();
         let gUiElementsMap = new Map();
         gUiElementsList.sort((a, b) => a.elementId - b.elementId);
@@ -136,10 +141,10 @@ export class LogEventsLogEvent extends LogEventsCommonController implements OnIn
                 });
             }
         });
-        let columns = this.getListGridColumns(this.vari[0]);
+        let columns = this.logEventsLogEventService.getListGridColumns(this.vari[0]);
         gUiElementsList.forEach(gUiElement => columns.push(this.createCustomDataSegmentColumn(gUiElement)));
         columns = columns.filter(column => column);
-        dataGrid.option('columns', columns);
+        dataGrid.option('columns', columns as Column[]); /// search datagrid column
         dataGrid.refresh();
         dataGrid.endUpdate();
     }
@@ -149,23 +154,23 @@ export class LogEventsLogEvent extends LogEventsCommonController implements OnIn
             case 'date':
             case 'datetime':
             case 'datetimewithtimestamp': {
-                return this.$q.resolve(customDataSegment.dateValue);
+                return Promise.resolve(customDataSegment.dateValue);
             }
             case 'input':
             case 'dropdown':
             case 'checkbox':
             case 'radiogroup': {
-                return this.$q.resolve(customDataSegment.textValue);
+                return Promise.resolve(customDataSegment.textValue);
             }
             case 'number': {
-                return this.$q.resolve(customDataSegment.numberValue);
+                return Promise.resolve(customDataSegment.numberValue);
             }
             case 'textarea':
             case 'attachmentbarWithTextarea': {
                 return this.getMemoTextByMtsn(customDataSegment.textMtsn).then(data => data.text);
             }
             default: {
-                return this.$q.resolve(null);
+                return Promise.resolve(null);
             }
         }
     }
@@ -220,22 +225,22 @@ export class LogEventsLogEvent extends LogEventsCommonController implements OnIn
     }
 
     getMemoTextByMtsn( mtsn ) {
-        let params = {
+        let params : MemoRequestDTO= {
             "businessUnit": this.userData.businessUnit,
             "moduleType":   'SN',
             "rStatus":      'A',
             "mtsn":         mtsn
         };
-        return this.dataService.getMemoText(params).then(data => {
-            if (data.data) {
-                return data.data;
+        return firstValueFrom(this.logEventsLogEventService.getMemoText(params)).then(data => {
+            if (data) {
+                return data;
             }
         });
     }
 
-    getListGridConfigs (self) {
-        let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
-        gridConfig.columns = this.getListGridColumns( this.vari[0] );
+    getListGridConfigs () : TipGridConfig<SnLogEventDTO>{
+        let gridConfig =  GridComponent.getGridDefaultConfig(this.gridInfo.gridContainer);
+        gridConfig.columns = this.logEventsLogEventService.getListGridColumns( this.vari[0] );
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.editing = {
@@ -249,147 +254,119 @@ export class LogEventsLogEvent extends LogEventsCommonController implements OnIn
             "pageSize": 8
         };
         gridConfig.height = 500;
-        gridConfig.bindingOptions = {
-            'dataSource': 'results'
-        };
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
+            e.component.beginUpdate();
             superOnContentReady(e);
-            if (self.domain.originalLogEventGridData.length > 0) {
-                let filter = e.component.getCombinedFilter();
-                $log.info('filter', filter);
-                let sortOptions = e.component.getDataSource() ? e.component.getDataSource().sort() : null;
-
-                if (!self.domain.currentLogEventIndex || self.domain.currentLogEventIndex < 0) {
-                    e.component.selectRowsByIndexes([ 0 ]);
-                    self.domain.currentLogEventIndex = 0;
-                    self.domain.currentSelectedLogEvent = e.component.getSelectedRowsData()[0];
-                } else {
-                    e.component.selectRows([ self.domain.currentSelectedLogEvent ], false);
-                }
-
-                self.domain.logEventMapSource.filter(filter ? filter : null);
-                self.domain.logEventMapSource.sort(sortOptions ? sortOptions : null);
-                self.domain.currentLogEventGridResults = self.domain.logEventMapSource.store()._array.slice();
-
-                if (filter || sortOptions || self.isFilteredOrSorted) {
-                    self.isFilteredOrSorted = filter || sortOptions;
-                    self.domain.logEventMapSource.load().done(items => {
-                        self.domain.currentLogEventGridResults = items;
-                        let oldCurrentRecordIndex = self.domain.currentLogEventIndex;
-                        let oldCurrentSelectedRecord = self.domain.currentSelectedLogEvent;
-                        self.domain.currentLogEventIndex = self.domain.currentLogEventGridResults.indexOf(self.domain.currentSelectedLogEvent);
-                        if (self.domain.currentLogEventIndex < 0) {
-                            self.domain.currentLogEventIndex = 0;
-                            self.domain.currentSelectedLogEvent = null;
-                        } else {
-                            self.domain.currentSelectedLogEvent = self.domain.currentLogEventGridResults[self.domain.currentLogEventIndex];
-                            if (self.domain.currentLogEventIndex != oldCurrentRecordIndex
-                                    || self.domain.currentSelectedLogEvent != oldCurrentSelectedRecord) {
-                                self.changeSelectedRow();
-                            }
-                        }
-                    });
-                }
+            if (this.domain.originalLogEventGridData.length > 0) {
+                this.gridInfo.gridDataSource.initializeSelectionOnContentReady(e.component, {
+                    forceSelection: true,
+                    changeRecordSelection: this.changeSelectedRow.bind(this),
+                })
+                this.gridInfo.gridDataSource.applyFilterAndSortingChanges(e.component, {
+                    changeRecordSelection: this.changeSelectedRow.bind(this),
+                });
             }
+            e.component.endUpdate();
         };
         gridConfig.onRowClick = (e) => {
             if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
                 if (gridDoubleClick(e)) {
-                    self.viewEvent(e.rowIndex);
+                    this.viewEvent(e.rowIndex);
                 } else {
-                    self.domain.currentLogEventIndex = self.domain.currentLogEventGridResults.indexOf(e.data);
-                    self.domain.currentSelectedLogEvent = self.domain.currentLogEventGridResults[self.domain.currentLogEventIndex];
+                    this.domain.currentLogEventIndex = this.domain.currentLogEventGridResults.indexOf(e.data);
+                    this.domain.currentSelectedLogEvent = this.domain.currentLogEventGridResults[this.domain.currentLogEventIndex];
                 }
             }
         };
-        let superOnRowScroll = gridConfig.onRowScroll;
-        gridConfig.onSelectionChanged = (e) => {
-            superOnRowScroll(e);
-        };
 
-        gridConfig.stateStoring = initGridStateStoring(self, self.gridListContainer, self.genericName);
-        gridConfig.onToolbarPreparing = (e) => {
-            getToolBarConfig(e, self, self.gridListContainer, self.genericName, self.gridConfigList, self.vari[0], false);
-        };
+        gridConfig.stateStoring = this.gridInfo.gridHelper.initGridStateStoring(this.getLogEventsGridSetting());
+        gridConfig.toolbar = this.gridInfo.gridHelper.getToolBarConfig(gridConfig.columns);
         return gridConfig;
     }
 
-    changeSelectedRow() {
-        let dataGrid = getGridInstance(this.gridListContainer);
-        dataGrid.selectRows([ this.domain.currentSelectedLogEvent ]);
-        this.scrollToSelectedListRow(dataGrid, this.domain.currentLogEventIndex);
+    getLogEventsGridSetting() {
+        return this.logEventsGridSettings;
     }
 
-    scrollToSelectedListRow ( dataGrid, rowIndex ) {
-        if ( rowIndex >= 0 ) {
-            let pgSize = dataGrid.pageSize();
-            let pageIndex = Math.floor( rowIndex / pgSize );
-            if ( pageIndex !== dataGrid.pageIndex() ) {
-                dataGrid.pageIndex( pageIndex );
-            }
-        }
+    changeSelectedRow() : void {
+        let dataGrid = this.dataGrid.getGridInstance();
+        dataGrid.selectRows([this.domain.currentSelectedLogEvent], false);
+        GridHelper.scrollToSelectedListRowAndPage(dataGrid, this.domain.currentLogEventIndex, this.domain.currentSelectedLogEvent);
     }
 
-    drilldownPlanner(index) {
-        let datagrid = getGridInstance(this.gridListContainer);
-        let key = datagrid.getKeyByRowIndex(index);
-        if (key) {
-            datagrid.byKey(key).then(data => {
-                this.viewInfoDrilldown(data.partPlanner, this.vari[0].PLANNER, this.enums.INFO_DRILLDOWN_TYPE.PLANNER);
-            });
-        }
-    }
+    // drilldownPlanner(index) : void {
+    //     let datagrid = this.dataGrid.getGridInstance();
+    //     let key = datagrid.getKeyByRowIndex(index);
+    //     if (key) {
+    //         datagrid.byKey(key).then(data => {
+    //             this.showInfoDrilldownFrom(data.partPlanner, this.vari[0].PLANNER, this.enums.INFO_DRILLDOWN_TYPE.PLANNER);
+    //         });
+    //     }
+    // }
+    //
+    // showInfoDrilldownFrom(fieldData, caption, type): void {
+    //     if (!isNullOrEmpty(fieldData) && type != null) {
+    //         let params = {
+    //             "drilldownValue": fieldData,
+    //             "businessUnit": this.domain.currentSelectedRecord.businessUnit,
+    //             "drilldownType": type
+    //         };
+    //         this.infoDrillDown.loadComponent().then(component => {
+    //             component.showInfoDrilldown(caption, params);
+    //         });
+    //     }
+    // }
 
-    viewEvent (rowIndex) {
-        let dataGrid = getGridInstance(this.gridListContainer);
+    viewEvent (rowIndex) : void {
+        let dataGrid = this.dataGrid.getGridInstance();
         let key = dataGrid.getKeyByRowIndex(rowIndex);
         if (key) {
             dataGrid.byKey(key).then(data => {
-                this.scope.$emit('OPEN_VIEW_EVENT', data);
+                this.domain.dispatchEvent('OPEN_VIEW_EVENT', data);
             });
         }
     }
 
-    allowPrevLogEvent () {
+    allowPrevLogEvent () : boolean {
         return ( this.domain.currentLogEventGridResults && this.domain.currentLogEventIndex > 0 ) ? true : false;
     }
 
-    allowNextLogEvent () {
+    allowNextLogEvent () : boolean {
         return ( this.domain.currentLogEventGridResults && this.domain.currentLogEventIndex < ( this.domain.currentLogEventGridResults.length - 1 ) ) ? true : false;
     }
 
-    prevLogEvent() {
+    prevLogEvent() : void {
         if (this.domain.currentLogEventGridResults && this.domain.currentLogEventGridResults.length > 1 && this.domain.currentLogEventIndex > 0) {
             this.domain.currentLogEventIndex--;
             this.setLogEvent(this.domain.currentLogEventGridResults[this.domain.currentLogEventIndex]);
         }
     }
 
-    nextLogEvent() {
+    nextLogEvent() : void {
         if (this.domain.currentLogEventGridResults && this.domain.currentLogEventGridResults.length > 1 && this.domain.currentLogEventIndex < this.domain.currentLogEventGridResults.length - 1) {
             this.domain.currentLogEventIndex++;
             this.setLogEvent(this.domain.currentLogEventGridResults[this.domain.currentLogEventIndex]);
         }
     }
 
-    firstLogEvent() {
+    firstLogEvent() : void {
         if (this.domain.currentLogEventGridResults && this.domain.currentLogEventGridResults.length > 1) {
             this.domain.currentLogEventIndex = 0;
             this.setLogEvent(this.domain.currentLogEventGridResults[this.domain.currentLogEventIndex]);
         }
     }
 
-    lastLogEvent() {
+    lastLogEvent() : void {
         if (this.domain.currentLogEventGridResults && this.domain.currentLogEventGridResults.length > 1) {
             this.domain.currentLogEventIndex = this.domain.currentLogEventGridResults.length - 1;
             this.setLogEvent(this.domain.currentLogEventGridResults[this.domain.currentLogEventIndex]);
         }
     }
 
-    setLogEvent(logEvent) {
+    setLogEvent(logEvent) : void {
         this.domain.currentSelectedLogEvent = logEvent;
-        getGridInstance(this.gridListContainer).selectRows([ logEvent ], false);
+        this.dataGrid.getGridInstance().selectRows([ logEvent ], false);
     }
 }
 

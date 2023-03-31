@@ -2,7 +2,6 @@
 'use strict';
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import DataService from 'src/sm_client/app/common/dataservice/dataService';
-import { TempEmptyModel } from 'src/sm_client/app/common/dataservice/domain/tempEmptyModel.model';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { CodeMaintenanceGridInfo } from '../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.types';
 import { GenericCodeMaintenanceUtils } from '../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.utils';
@@ -14,6 +13,8 @@ import { LogEventsListService } from './logEventsList.service';
 import {LogEventsCommonController} from "../logEventsCommon.controller";
 import {LazyLoadedChildHelper} from "../../../sharedTools/LazyLoadedChildHelper";
 import {isNullOrEmpty} from "../../../utils/objectUtils";
+import {SnLogEventSummaryDTO} from "../../../common/dataservice/domain/snLogEventSummaryDTO.model";
+import {GridHelper} from "../../tipBasicComponents/grid/gridHelper.util";
 
 @Component({
 	selector: 'log-events-list',
@@ -27,7 +28,7 @@ export class LogEventsList extends LogEventsCommonController implements OnInit, 
     domain : LogEventsDomain;
     dataService : DataService;
     vari: any[];
-    gridInfo: CodeMaintenanceGridInfo<TempEmptyModel> = {};
+    gridInfo: CodeMaintenanceGridInfo<SnLogEventSummaryDTO> = {};
 
     @ViewChild(GenericCodeMaintenanceListComponent) codeMaintenanceListComponent: GenericCodeMaintenanceListComponent;
 
@@ -53,14 +54,21 @@ export class LogEventsList extends LogEventsCommonController implements OnInit, 
     }
 
     ngAfterViewInit() : void {
-       this.gridInfo = GenericCodeMaintenanceUtils.prepareDefaultCodeMaintenanceGrid<TempEmptyModel, LogEventsDomainEventTypes>(this.gridInfo, this.dataService, this.domain,
-           this.codeMaintenanceListComponent.changeSelectedRow.bind(this.codeMaintenanceListComponent),
+       this.gridInfo = GenericCodeMaintenanceUtils.prepareDefaultCodeMaintenanceGrid<SnLogEventSummaryDTO, LogEventsDomainEventTypes>(this.gridInfo, this.dataService, this.domain,
+           this.changeSelectedRow.bind(this.codeMaintenanceListComponent),
            this.logEventsListService.getListGridColumns(this.vari[0]),
            this.codeMaintenanceListComponent.navToTab.bind(this.codeMaintenanceListComponent));
     }
 
     ngOnDestroy(): void {
         super.onDestroy();
+    }
+
+    changeSelectedRow() : void {
+        let dataGrid = this.domain.dataGrid.getGridInstance();
+        dataGrid.selectRows([this.domain.currentSelectedRecord], false);
+        GridHelper.scrollToSelectedListRowAndPage(dataGrid, this.domain.currentRecordIndex, this.domain.currentSelectedRecord);
+        this.domain.dispatchEvent("UPDATE_HEADER");
     }
 
     drilldownPlanner(partPlanner) : void {

@@ -7,16 +7,15 @@ import DataService from "src/sm_client/app/common/dataservice/dataService";
 import { LazyLoadedChildHelper } from "src/sm_client/app/sharedTools/LazyLoadedChildHelper";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import { GenericCodeMaintenanceQueryComponent } from "../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQuery.component";
-import { CODE_MAINTENANCE_TABS } from "../../common/enums-angular";
 import { DataSegmentFindFormComponent } from "../../common/findFormAngular/dataSegmentFindForm/dataSegmentFindForm.component";
 import { PartNumberFindFormComponent } from "../../common/findFormAngular/partNumberFindForm/partNumberFindForm.component";
 import { WorkOrderFindFormComponent } from "../../common/findFormAngular/workOrderFindForm/workOrderFindForm.component";
-import MessageDialogBoxService from "../../messageDialogBox/messageDialogBox.service";
 import { LogEventsDomain } from "../logEvents.domain";
 import { LogEventsQueryService } from "./logEventsQuery.service";
 import {LogEventsCommonController} from "../logEventsCommon.controller";
 import {EventListRequestDTO} from "../../../common/dataservice/dto/eventListRequestDTO.model";
-import {FailureModeUpdateRequestDTO} from "../../../common/dataservice/dto/failureModeUpdateRequestDTO.model";
+import {LogEventSummaryListRequestDTO} from "../../../common/dataservice/dto/logEventSummaryListRequestDTO.model";
+import lodash from "lodash";
 
 @Component({
     selector: 'log-events-query',
@@ -29,7 +28,6 @@ export class LogEventsQuery extends LogEventsCommonController implements OnInit,
     dataService: DataService;
     vari: any[];
     domain: LogEventsDomain;
-    messageDialogBoxService: MessageDialogBoxService;
     uiRouter: UIRouter;
     eventTypeList = [ '' ];
     partNumberMRUValues: string[];
@@ -59,7 +57,6 @@ export class LogEventsQuery extends LogEventsCommonController implements OnInit,
         this.logEventsQueryService = logEventsQueryService;
         this.domain = logEventsDomain;
         this.dataService = tipSharedService.dataService;
-        this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
         this.uiRouter = tipSharedService.uiRouter;
         this.vari = this.dataService.languageObject;
     }
@@ -86,7 +83,7 @@ export class LogEventsQuery extends LogEventsCommonController implements OnInit,
         };
         this.logEventsQueryService.getEventList(params).subscribe(data => {
             if (data.message) {
-                this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
+                this.showWarningMessage(data.message);
             } else {
                 if (data.eventList) {
                     this.eventTypeList = data.eventList.map(event => event.eventType);
@@ -107,14 +104,14 @@ export class LogEventsQuery extends LogEventsCommonController implements OnInit,
         if (this.domain.queryData.segment) {
             this.dataService.addMRUEntry('segmentMRU', this.domain.queryData.segment);
         }
-        let params :  = {
+        let params : LogEventSummaryListRequestDTO = {
             "partNumber": this.domain.queryData.partNumber,
             "serialNumber": this.domain.queryData.serialNumber,
             "workOrder": this.domain.queryData.workOrder,
             "eventType": this.domain.queryData.eventType,
             "segment": this.domain.queryData.segment,
             "segmentResult": this.domain.queryData.segmentResult,
-            "rStatus": this.domain.active == true ? "A" : "I",
+            "rStatus": this.domain.queryData.active == true ? "A" : "I",
             "businessUnit": this.userData.businessUnit
         };
         return this.logEventsQueryService.getLogEventSummaryList(params).subscribe(data => {
@@ -123,10 +120,10 @@ export class LogEventsQuery extends LogEventsCommonController implements OnInit,
             } else {
                 this.domain.activeQuery = this.domain.active;
                 this.domain.originalGridData = data.summaryList;
-                this.domain.currentRecordIndex = null;
+                this.domain.currentRecordIndex = -1;
                 this.domain.currentSelectedRecord = null;
-                this.domain.dispatchEvent("UPDATE_INTERVAL_CONTROL_GRID")
-                this.queryComponent.navToTab(CODE_MAINTENANCE_TABS.LIST);
+                this.domain.dispatchEvent("UPDATE_INTERVAL_CONTROL_GRID");
+                this.navToListTab();
             }
         });
     }
@@ -153,7 +150,7 @@ export class LogEventsQuery extends LogEventsCommonController implements OnInit,
     openWorkOrderFindForm() : void {
         setTimeout(() => {
             this.workOrderFindForm.loadComponent().then(element => {
-                element.showFindForm();
+                element.showFindForm(false, false, "parent");
             })
         }, 0);
     }

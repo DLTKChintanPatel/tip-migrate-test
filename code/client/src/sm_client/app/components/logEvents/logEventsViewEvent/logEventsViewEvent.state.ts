@@ -2,10 +2,10 @@
 'use strict';
 
 import { Ng2StateDeclaration } from "@uirouter/angular";
-import { LogEventsViewEvent } from "./logEventsViewEvent.components";
+import { LogEventsViewEventComponent } from "./logEventsViewEvent.components";
 
 export const logEventsViewEventState: Ng2StateDeclaration = {
     name: "app.logevents.logeventsviewevent",
     url: "/logeventsviewevent",
-    component: LogEventsViewEvent
+    component: LogEventsViewEventComponent
 }
