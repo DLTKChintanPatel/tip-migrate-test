@@ -182,12 +182,14 @@ export class CorrectiveActionModuleComponent {
     }
 
     initializeData() {
-        this.correctiveAction = {};
+
         let params = {
             "securityGroup": this.parentScope.domain.currentSelectedSecurityGroupRecord.securityGroup,
             "businessUnit": this.userData.businessUnit,
             "moduleType": this.parentScope.domain.currentSelectedModule
         };
+
+        //console.log(params);
 
         /*
         let self = this;
@@ -203,8 +205,10 @@ export class CorrectiveActionModuleComponent {
         */
 
         this.correctiveActionModuleService.getModuleSetupDataForCA(params).subscribe(data => {
+            console.log(params);
+            console.log(data);
             if (data) {
-                data.caPwadmin = data.caPwadmin;
+                //data.caPwadmin = data.caPwadmin;
                 data = this.processDataFromResponse(data);
                 this.correctiveAction = data.caPwadmin;
                 //angular.element("#correctiveActionModule").modal("show");

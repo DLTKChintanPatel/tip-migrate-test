@@ -38,6 +38,7 @@ export interface cmPwadminExtended extends Omit<CmPwadmin, cmPwadminBooleanKeys>
     allowSubscribeOwnLogin?: boolean | string;
     allowSubscribeAllLogin?: boolean | string;
     allowReassignEmailCc?: boolean | string;
+    modSpecificMotd?: boolean | string;
 }
 
 @Component({

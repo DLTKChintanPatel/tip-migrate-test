@@ -11,6 +11,10 @@ import { AccessControlModuleModule } from "../../../common/moduleSetupAngular/ac
 import { AdvProductQualityModuleModule } from "../../../common/moduleSetupAngular/advProductQualityModule/advProductQualityModule.module";
 import { AuditManagementModuleModule } from "../../../common/moduleSetupAngular/auditManagementModule/auditManagementModule.module";
 import { ChangeManagementModuleModule } from "../../../common/moduleSetupAngular/changeManagementModule/changeManagementModule.module";
+import { ComplaintHandlingModuleModule } from "../../../common/moduleSetupAngular/complaintHandlingModule/complaintHandlingModule.module";
+import { CorrectiveActionModuleModule } from "../../../common/moduleSetupAngular/correctiveActionModule/correctiveActionModule.module";
+import { DocumentManagementModuleModule } from "../../../common/moduleSetupAngular/documentManagementModule/documentManagementModule.module";
+import { FailureModeEffectsModuleModule } from "../../../common/moduleSetupAngular/failureModeEffectsModule/failureModeEffectsModule.module";
 
 @NgModule({
   imports: [
@@ -22,6 +26,10 @@ import { ChangeManagementModuleModule } from "../../../common/moduleSetupAngular
     AdvProductQualityModuleModule,
     AuditManagementModuleModule,
     ChangeManagementModuleModule,
+    ComplaintHandlingModuleModule,
+    CorrectiveActionModuleModule,
+    DocumentManagementModuleModule,
+    FailureModeEffectsModuleModule,
     UIRouterModule.forChild({
       states: [
         menuItemAccessDetailsState

@@ -2539,6 +2539,8 @@ import { LoggedInUsersResponseDTO } from './dto/loggedInUsersResponseDTO.model';
 import { AccessControlModuleResponseDTO } from './dto/accessControlModuleResponseDTO.model';
 import { AmPwadminResponseDTO } from './dto/amPwadminResponseDTO.model';
 import { FmePwAdminResponseDTO } from './dto/fmePwAdminResponseDTO.model';
+import { GtPwadminResponseDTO } from './dto/gtPwadminResponseDTO.model';
+import { MdPwadminResponseDTO } from './dto/mdPwadminResponseDTO.model';
 
 
 const HTTP = new WeakMap();
@@ -6835,13 +6837,34 @@ export class AngularDataService {
     getModuleSetupDataForCA(params) {
         return this.doPut<caPwAdminResponseDTO>('getmodulesetupdata', params);
     }
+    
 
     getModuleSetupDataForDM(params) {
         return this.doPut<dmPwAdminResponseDTO>('getmodulesetupdata', params);
     }
 
+    getModuleSetupDataFor(params) {
+        return this.doPut<dmPwAdminResponseDTO>('getmodulesetupdata', params);
+    }
+
     getModuleSetupDataForFME(params) {
         return this.doPut<FmePwAdminResponseDTO>('getmodulesetupdata', params);
+    }
+
+    getModuleSetupDataForGT(params) {
+        return this.doPut<GtPwadminResponseDTO>('getmodulesetupdata', params);
+    }
+
+    getModuleSetupDataForIP(params) {
+        return this.doPut<IpPwAdminResponseDTO>('getmodulesetupdata', params);
+    }
+
+    getModuleSetupDataForMD(params) {
+        return this.doPut<MdPwadminResponseDTO>('getmodulesetupdata', params);
+    }
+
+    getModuleSetupDataForNC(params) {
+        return this.doPut<ncPwAdminResponseDTO>('getmodulesetupdata', params);
     }
 
     getLoginIdDetailList(params: LoginIdDetailListDTO) {
@@ -11056,6 +11079,22 @@ export class AngularDataService {
 
     saveOrUpdateFailureModeEffectsModule(params) {
         return this.doPut('saveOrUpdateFailureModeEffectsModule', params);
+    }
+
+    saveOrUpdateGageAndToolModule(params) {
+        return this.doPut('savegageandtoolmoduledata', params);
+    }
+
+    saveOrUpdateInProcessInspectionModule(params) {
+        return this.doPut('saveinprocessinspectionmoduledata', params);
+    }
+
+    saveOrUpdatemasterDataModule(params) {
+        return this.doPut("savemasterdatamoduledata", params);
+    }
+
+    saveOrUpdateNonConformanceModule(params) {
+        return this.doPut('savenonconformancemoduledata', params);
     }
 
 }

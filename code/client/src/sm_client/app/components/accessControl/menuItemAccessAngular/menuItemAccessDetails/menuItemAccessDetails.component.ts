@@ -44,6 +44,10 @@ import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedC
 import { AdvProductQualityModuleComponent } from '../../../common/moduleSetupAngular/advProductQualityModule/advProductQualityModule.components';
 import { AuditManagementModuleComponent } from '../../../common/moduleSetupAngular/auditManagementModule/auditManagementModule.component';
 import { ChangeManagementModuleComponent } from '../../../common/moduleSetupAngular/changeManagementModule/changeManagementModule.component';
+import { ComplaintHandlingModuleComponent } from '../../../common/moduleSetupAngular/complaintHandlingModule/complaintHandlingModule.component';
+import { CorrectiveActionModuleComponent } from '../../../common/moduleSetupAngular/correctiveActionModule/correctiveActionModule.component';
+import { DocumentManagementModuleComponent } from '../../../common/moduleSetupAngular/documentManagementModule/documentManagementModule.component';
+import { FailureModeEffectsModuleComponent } from '../../../common/moduleSetupAngular/failureModeEffectsModule/failureModeEffectsModule.component';
 
 export interface ExtendedAcMenuItemDTO extends AcMenuItemDTO {
     level?: number;
@@ -100,6 +104,25 @@ export class MenuItemAccessDetails extends MenuItemAccessCommonController implem
         this.changeManagementModule.componentSetter(element);
     }
 
+    complaintHandlingModule = new LazyLoadedChildHelper<ComplaintHandlingModuleComponent>();
+    @ViewChild(ComplaintHandlingModuleComponent) set complaintHandlingModuleComponentInit(element: ComplaintHandlingModuleComponent) {
+        this.complaintHandlingModule.componentSetter(element);
+    }
+    
+    correctiveActionModule = new LazyLoadedChildHelper<CorrectiveActionModuleComponent>();
+    @ViewChild(CorrectiveActionModuleComponent) set correctiveActionModuleComponentInit(element: CorrectiveActionModuleComponent) {
+        this.correctiveActionModule.componentSetter(element);
+    }
+
+    documentManagementModule = new LazyLoadedChildHelper<DocumentManagementModuleComponent>();
+    @ViewChild(DocumentManagementModuleComponent) set documentManagementModuleComponentInit(element: DocumentManagementModuleComponent) {
+        this.documentManagementModule.componentSetter(element);
+    }
+
+    failureModeEffectsModule = new LazyLoadedChildHelper<FailureModeEffectsModuleComponent>();
+    @ViewChild(FailureModeEffectsModuleComponent) set failureModeEffectsModuleeComponentInit(element: FailureModeEffectsModuleComponent) {
+        this.failureModeEffectsModule.componentSetter(element);
+    }
 
 
 
@@ -610,12 +633,36 @@ export class MenuItemAccessDetails extends MenuItemAccessCommonController implem
         });
     }
 
-    loadchangeManagementModule(){
+    loadChangeManagementModule(){
         this.changeManagementModule.loadComponent().then(element => {
             element.openChangeManagementModule(this);
         });
     }
 
+    // openComplaintHandlingModule(this); 
+    loadComplaintHandlingModule(){
+        this.complaintHandlingModule.loadComponent().then(element => {
+            element.openComplaintHandlingModule(this);
+        });
+    }
+
+    loadCorrectiveActionModule(){
+        this.correctiveActionModule.loadComponent().then(element => {
+            element.openCorrectiveActionModule(this);
+        });
+    }
+
+    loadDocumentManagementModule(){
+        this.documentManagementModule.loadComponent().then(element => {
+            element.openDocumentManagementModule(this);
+        });
+    }
+
+    loadFailureModeEffectsModule(){
+        this.failureModeEffectsModule.loadComponent().then(element => {
+            element.openFailureModeEffectsModule(this);
+        });
+    }
 
 
     // TODO: Integrate when module setups are migrated
@@ -630,17 +677,17 @@ export class MenuItemAccessDetails extends MenuItemAccessCommonController implem
         //     case "RI":
         //         openReceivingInspectionModule(this);
         //         break;
-        //     case "CA":
-        //         openCorrectiveActionModule(this);
-        //         break;
-        //     case "CH":
-        //         openComplaintHandlingModule(this);
-        //         break;
+            case "CA":
+                this.loadCorrectiveActionModule();
+                break;
+            case "CH":
+                this.loadComplaintHandlingModule();
+                break;
             case "AM":
                 this.loadAuditManagementModule();
                 break;
-        //     case "DM":
-        //         openDocumentManagementModule(this);
+            case "DM":
+                this.loadDocumentManagementModule();
         //         break;
         //     case "SR":
         //         openSupplierRatingModule(this);
@@ -675,11 +722,11 @@ export class MenuItemAccessDetails extends MenuItemAccessCommonController implem
         //     case "RSK":
         //         openRiskManagementModule(this);
         //         break;
-        //     case "FME":
-        //         openFailureModeEffectsModule(this);
-        //         break;
+            case "FME":
+                this.loadFailureModeEffectsModule();
+                break;
             case "CM":
-                this.loadchangeManagementModule();
+                this.loadChangeManagementModule();
                 break;
              default:
                  break;
