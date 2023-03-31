@@ -156,6 +156,7 @@ export class GtProcessCaliResultsComponent extends GtResultsCommonController imp
         this.passOrFailDropDownList = ['P', 'F'];
         this.parentScope = this;
         this.initializeData();
+        this.currentCalibRec = {};
     }
     ngOnDestroy(): void {
         super.onDestroy();
@@ -1783,5 +1784,9 @@ export class GtProcessCaliResultsComponent extends GtResultsCommonController imp
     setValueFromAssigneeFindForm(newWhoResp: ReassignParams): void {
         this.currentCalibRec.endLogin = newWhoResp.newWhoResp;
         this.screenDataModified();
+    }
+
+    warningClickOk(): void {
+        hideModal('#gtCalibResultsWarningModal');
     }
 }

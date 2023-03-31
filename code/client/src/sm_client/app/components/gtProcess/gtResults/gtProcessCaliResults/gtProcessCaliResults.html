@@ -4,7 +4,7 @@
             <div class="row">
                 <div class="col-xs-12 col-md-12" style="padding-top:10px">
                     <div class="tipitem margin-betn-divs" style="border:0px" [(ngModel)]="generalFields">
-                        <div class="form-group col-xs-4" *ngFor="let element of generalFields">
+                        <div name="generalFields" class="form-group col-xs-4" *ngFor="let element of generalFields">
                             <tip-qa-ui [element]="element" [lang]="vari[0]"></tip-qa-ui>
                         </div>
                     </div>
@@ -68,7 +68,7 @@
             </dx-html-editor>
             <!-- <attachmentbar class="dropdown" settings="inspectorsRemarksSettings" save-parent="inspectorsRemarksSaveEvent(attachmentGrp)"
             (focus)="helpModalListener(vari[0].INSPECTORS_REMARKS, 'Inspectors_Remarks', '8daed493c93c802795a31975c902830ef5a54763e2252870c1a1bfb3289d3252:1')"></attachmentbar> -->
-            <tip-attachment-bar 
+            <tip-attachment-bar #inspectorRemarks
                 class="dropdown"
                 [vari]="vari"
                 [(settings)]="inspectorsRemarksSettings"
@@ -96,6 +96,24 @@
 <tip-info-drill-down [lang]="vari[0]" *ngIf="infoDrillDownComponent.componentLoaded" style="z-index: 1070;"></tip-info-drill-down>
 <!-- Reassign and Find Assignee model -->
 <tip-reassignee-find-form [lang]='vari[0]' *ngIf="reassigneeFindFormComponent.componentLoaded" fromModuleScreen="GT_PROCESS" [parentScope]="parentScope" (onReassign)="setValueFromAssigneeFindForm($event)"></tip-reassignee-find-form>
+
+<!-- General warning modal -->
+<div class="modal2" id="gtCalibResultsWarningModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+    <div class="modal-dialog" role="document" style="margin-top: 160px;">
+        <div class="modal-content">
+            <div class="modal-body" style="white-space:pre-line;">
+                {{warningMessage}}
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-primary" data-dismiss="modal" (click)="warningClickOk()" attr.title="{{vari[0].OK }}">
+                    <div class="fixed-length" style="width: 30px;">
+                        {{vari[0].OK }}
+                    </div>
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
 
 <!-- Yes No modal -->
 <div class="modal2" id="gtCalibResultsYesNoWarningModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
@@ -140,14 +158,14 @@
                             <label>{{vari[0].ASSET_NUMBER}}</label>
                         </div>
                         <div class="col-md-4 col-sm-6 col-xs-6">
-                            <input type="text" class="form-control" [(ngModel)]="domain.gtSelectRow.toolNum" readonly name="none" autocomplete="off"
+                            <input type="text" name="toolNm" class="form-control" [(ngModel)]="domain.gtSelectRow.toolNum" readonly name="none" autocomplete="off"
                             (focus)="helpModalListener(vari[0].ASSET_NUMBER, 'Asset_Number', '8daed493c93c802795a31975c902830ef5a54763e2252870c1a1bfb3289d3252:2')" >
                         </div>
                         <div class="col-md-2 col-sm-6 col-xs-6">
                             <label>{{vari[0].DESCRIPTION}}</label>
                         </div>
                         <div class="col-md-4 col-sm-6 col-xs-6">
-                            <input type="text" class="form-control" [(ngModel)]="domain.gtSelectRow.toolNumDesc" readonly name="none" autocomplete="off"
+                            <input type="text" name="toolNumDesc" class="form-control" [(ngModel)]="domain.gtSelectRow.toolNumDesc" readonly name="none" autocomplete="off"
                             (focus)="helpModalListener(vari[0].DESCRIPTION, 'Description', '8daed493c93c802795a31975c902830ef5a54763e2252870c1a1bfb3289d3252:3')" >
                         </div>
                     </div>  
