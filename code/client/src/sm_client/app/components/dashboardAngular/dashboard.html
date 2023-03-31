@@ -30,13 +30,13 @@
                 <button type="button" class="btn btn-primary ng-binding" (click)="refreshQueries();">{{vari[0].REFRESH_QUERIES}}</button>
             </div>
 
-            <div class="white-bk"
-                *ngIf="vari[0].DEMO_ENVIRONMENT == 'TRUE' && !userData.isSupplier && userData.moduleId == enums.MODULE_NAME.SFE">
+            <div class="white-bk" *ngIf="vari[0].DEMO_ENVIRONMENT == 'TRUE' && !userData.isSupplier && userData.moduleId == enums.MODULE_NAME.SFE">
                 <div class="row">
                     <br>
                     <div class="col-sm-12">
                         <tip-grid-angular #sfeDashboardGrid
-                            [gridContainer]="sfeDashboardGridContainer" [gridConfig]="sfeDashboardGridConfig"
+                            [gridContainer]="sfeDashboardGridContainer" 
+                            [gridConfig]="sfeDashboardGridConfig"
                             [results]="sfeDashboardGridData" 
                             [stateGenericName]="domain.sfeDashboardGridGenericName"
                             [lang]="vari[0]">
@@ -52,11 +52,13 @@
                     </div>
                     <div class="col-sm-12">
                         <tip-grid-angular #actionCountGrid 
-                            [gridContainer]="actionCountGridContainter" [gridConfig]="actionCountGridConfig"
-                            [results]="actionCountGridData" gridcanedit="actionCountGridCanEdit"
+                            [gridContainer]="actionCountGridContainter" 
+                            [gridConfig]="actionCountGridConfig"
+                            [results]="actionCountGridData" 
                             [stateGenericName]="actionCountGridGenericName"
                             [lang]="vari[0]">
                         </tip-grid-angular>
+                        <!-- gridcanedit="actionCountGridCanEdit" -->
                     </div>
                 </div>
             </div>
@@ -339,7 +341,7 @@
                     </table>
                     <div class="inner_table">
                         <table>
-                            <ng-container *ngFor="let record or drilldownTable.tableRecords">
+                            <ng-container *ngFor="let record of drilldownTable.tableRecords">
                                 <tr (click)="drilldownToModule(record, drilldownTable)">
                                     <ng-container *ngFor="let value of record.values()">
                                         <td>
@@ -487,9 +489,11 @@
                         <table>
                             <ng-container *ngFor="let record of drilldownTable.tableRecords">
                                 <tr (click)="drilldownToModule(record, drilldownTable)">
-                                    <td *ngFor="let value of record.values()">
-                                        {{ value }}
-                                    </td>
+                                    <ng-container *ngFor="let value of record.values()">
+                                        <td >
+                                            {{ value }}
+                                        </td>
+                                    </ng-container>
                                 </tr>
                             </ng-container>
                         </table>

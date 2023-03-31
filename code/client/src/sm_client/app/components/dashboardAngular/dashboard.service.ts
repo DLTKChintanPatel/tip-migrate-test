@@ -137,7 +137,7 @@ export class DashboardService {
     getActionCountGridColumns(self) {
         var lang = self.vari[0];
         let thisSvc = this;
-        let columns = [
+        let columns: TipGridColumn[] = [
             {
                 "alignment": 'center',
                 "dataField": 'loginid',

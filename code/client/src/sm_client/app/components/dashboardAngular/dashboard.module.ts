@@ -10,11 +10,13 @@ import { FormsModule } from '@angular/forms';
 import { LoginIdFindFormModule } from '../common/findFormAngular/loginIdFindForm/loginIdFindForm.module';
 import { ChartWizardModule } from './chartWizard/chartWizard.module';
 import { DataManagerModule } from './dataManager/dataManager.module';
+import { BrowserModule } from '@angular/platform-browser';
 
 @NgModule({
     imports: [ 
         CommonModule,
         FormsModule,
+        BrowserModule,
         GridModule,
         TipAttributeDirectivesModule,
         DxChartModule,

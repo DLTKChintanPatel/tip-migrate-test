@@ -41,6 +41,7 @@ import { LoginIdFindFormComponent } from "../common/findFormAngular/loginIdFindF
 import { LazyLoadedChildHelper } from "../../sharedTools/LazyLoadedChildHelper";
 import { showModalOfDispositionCodeFindForm } from "../common/dispositionCodeFindForm/dispositionCodeFindForm.controller";
 import { TipUiSortableOptions } from "../tipBasicComponents/tip-ui-sortable/tip-ui-sortable.component";
+import { isNullOrUndefined } from "../../utils/objectUtils";
 
 @Component({
     selector: "dashboard",
@@ -180,12 +181,11 @@ export class DashboardComponent
         $("#dashboard").addClass("active");
         $("#woStatus,#nonconformance,#tc,#ipInspection").removeClass("active");
         this.userData = this.dataService.getUser().getUserData();
+        this.setLanguage();
         this.domain.allowDashboardConfig =
             this.userData.consolidatedSecurityGroup.allowDashboardConfig == "T";
 
         $log.info("LoggedIn UserId", this.userData.loginId);
-
-        this.setLanguage();
 
         this.previousStateName =
             this.tipSharedService.stateInfoService.getPreviousState();
@@ -300,12 +300,14 @@ export class DashboardComponent
             this.actionCountGrid.getGridInstance()
         );
 
-        this.sfeDashboardGridHelper = new GridHelper(
-            this.dataService,
-            this.sfeDashboardGridContainer,
-            this.sfeDashboardGridGenericName,
-            this.sfeDashboardGrid.getGridInstance()
-        );
+        if (this.shouldLoadSfeGrid()) {
+            this.sfeDashboardGridHelper = new GridHelper(
+                this.dataService,
+                this.sfeDashboardGridContainer,
+                this.sfeDashboardGridGenericName,
+                this.sfeDashboardGrid.getGridInstance()
+            );
+        }
 
         this.approvalGroupAssginedGridHelper = new GridHelper(
             this.dataService,
@@ -357,8 +359,15 @@ export class DashboardComponent
         super.onDestroy();
     }
 
+    shouldLoadSfeGrid() {
+        return this.vari[0].DEMO_ENVIRONMENT == 'TRUE' && !this.userData.isSupplier 
+        && this.userData.moduleId == this.enums.MODULE_NAME.SFE;
+    }
+
     prepareGridConfigs() {
-        this.sfeDashboardGridConfig = this.opListGetGridConfig();
+        if (this.shouldLoadSfeGrid()) {
+            this.sfeDashboardGridConfig = this.opListGetGridConfig();
+        }
         this.actionCountGridConfig = this.actionCountGetGridConfig();
         this.approvalGroupAssginedGridConfig =
             this.getApprovalGroupAssginedGridConfig();
@@ -483,6 +492,9 @@ export class DashboardComponent
             if (fieldName == "loginid" || fieldName == "name") {
                 newColumnList.push(column);
             } else {
+                if (isNullOrUndefined(this.mappingValue.get(fieldName))) {
+                    return;
+                }
                 let moduleName = this.mappingValue.get(fieldName).module;
                 let isEnabledInClient = this.isEnabledInClientList(moduleName);
                 moduleName = lodash.toLower(moduleName);
