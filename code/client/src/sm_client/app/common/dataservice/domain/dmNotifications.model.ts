@@ -11,4 +11,9 @@ export interface DmNotifications extends DomainBase {
     docRev?: string;
     Status?: string;
     isVerified?: string;
+    supplier?: string;
+    supplierName?: string;
+    siteCode?: string;
+    customer?: string;
+    customerName?: string;
 }

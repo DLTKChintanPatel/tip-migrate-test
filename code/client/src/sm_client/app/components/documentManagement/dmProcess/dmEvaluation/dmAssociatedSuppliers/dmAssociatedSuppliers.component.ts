@@ -150,7 +150,8 @@ export class DmAssociatedSuppliers extends DmProcessCommonController implements 
             "siteCode":       null,
             "whoModified":    null,
             "dateModified":   null,
-            "businessUnit":   this.userData.businessUnit
+            "businessUnit":   this.userData.businessUnit,
+            "notification":   "T",
         };
         this.gridData.push(newRelation);
         this.selectedRelation = newRelation;
@@ -186,7 +187,8 @@ export class DmAssociatedSuppliers extends DmProcessCommonController implements 
                 "supplier":         this.gridData[new_record_Index].supplier,
                 "siteCode":         this.gridData[new_record_Index].siteCode,
                 "businessUnit":     this.userData.businessUnit,
-                "dmsnBusinessUnit": this.gridData[new_record_Index].businessUnit
+                "dmsnBusinessUnit": this.gridData[new_record_Index].businessUnit,
+                "notification":     this.gridData[new_record_Index].notification
             };
             dataToSave.push(param_A);
         }
@@ -207,6 +209,7 @@ export class DmAssociatedSuppliers extends DmProcessCommonController implements 
                         this.selectedRelation.whoModified = data.dmVendorRel.whoModified;
                         this.selectedRelation.dateModified = data.dmVendorRel.dateModified;
                         this.selectedRelation.siteCode = data.dmVendorRel.siteCode;
+                        this.selectedRelation.notification = data.dmVendorRel.notification;
                         this.domain.dmData.suppliers = lodash.cloneDeep(this.gridData);
                         this.domain.makeDmCopy();
                     }

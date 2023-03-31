@@ -363,9 +363,9 @@ export class EventsSegmentRelationComponent extends EventsCommonController imple
                 "calculateCellValue": (data) => {
                     return (data.appliesToEvent == 'T' || data.appliesToEvent == true) ? true : false;
                 },
-                "setCellValue": function (rowData, value) {
+               "setCellValue": function (rowData, value, currentRowData) {
                     let newValue = (value == true ? 'T' : 'F');
-                    this.defaultSetCellValue(rowData, newValue);
+                    this.defaultSetCellValue(rowData, newValue, currentRowData);
                 },
                 "caption": lang['APPLIES_TO_EVENT']
             },

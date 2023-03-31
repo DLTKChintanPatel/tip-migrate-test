@@ -4,6 +4,7 @@ import { LetterDistributionModule } from "./letterDistribution/letterDistributio
 import { ViewMonthlyResultsModule } from "./viewMonthlyResults/viewMonthlyResults.module";
 import { PurchasingDetailModule } from "./purchasingDetail/purchasingDetail.module";
 import { SupplierRecoveryModule } from "./supplierRecovery/supplierRecovery.module";
+import { BidCalculatorModule } from "./bidCalculator/bidCalculator.module";
 
 @NgModule({
     imports: [
@@ -11,7 +12,8 @@ import { SupplierRecoveryModule } from "./supplierRecovery/supplierRecovery.modu
         LetterDistributionModule,
         ViewMonthlyResultsModule,
         PurchasingDetailModule,
-        SupplierRecoveryModule
+        SupplierRecoveryModule,
+        BidCalculatorModule
     ],
     entryComponents: []
 })

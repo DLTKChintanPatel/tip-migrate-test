@@ -434,9 +434,9 @@ export class CharManagementFormViewService {
                     let cellValue = (data.isPNSelected == true) ? true : false;
                     return cellValue;
                 },
-                "setCellValue": function ( rowData, value ) {
+                "setCellValue": function ( rowData, value, currentRowData ) {
                     let newValue = ( value == true ? true : false ) ;
-                    this.defaultSetCellValue( rowData, newValue );
+                    this.defaultSetCellValue( rowData, newValue, currentRowData );
                 }
             },
             {

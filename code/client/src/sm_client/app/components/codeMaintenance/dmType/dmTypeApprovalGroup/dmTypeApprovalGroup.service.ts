@@ -55,9 +55,9 @@ export class DmTypeApprovalGroupService implements RelationTabServiceInterface {
                     let cellvalue = (data.approvals == 'T' || data.approvals == true) ? true : false;
                     return cellvalue;
                 },
-                "setCellValue": function(rowData, value) {
+                "setCellValue": function(rowData, value, currentRowData) {
                     var newValue = (value == true ? 'T' : 'F');
-                    this.defaultSetCellValue(rowData, newValue);
+                    this.defaultSetCellValue(rowData, newValue, currentRowData);
                 }
             },
             {

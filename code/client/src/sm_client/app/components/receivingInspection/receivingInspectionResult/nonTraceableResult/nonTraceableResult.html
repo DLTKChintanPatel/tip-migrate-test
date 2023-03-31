@@ -634,17 +634,17 @@
 </div>
 
 <tip-operation-find-form [lang]="vari[0]" [lookupParams]="opFindParams" *ngIf="operationFindForm.componentLoaded"></tip-operation-find-form>
-<tip-info-drill-down *ngIf="findFormLoaded.tipinfodrilldownform" [lang]="vari[0]">
+<tip-info-drill-down *ngIf="infoDrillDown.componentLoaded" [lang]="vari[0]">
 </tip-info-drill-down>
+<tip-linked-nc-creation-prompt [lang]="vari[0]" *ngIf="linkedNcCreationPrompt.componentLoaded"></tip-linked-nc-creation-prompt>
 <tip-login-id-find-form [lang]="vari[0]" *ngIf="findFormLoaded.loginId" (onOkClicked)="loginIdFindFormGridClickOK($event)" >
 </tip-login-id-find-form>
 <tip-location-find-form [lang]="vari[0]" (onOkClicked)="locationFindFormGridClickOK($event)"
  *ngIf="findFormLoaded.tiplocationfindform"></tip-location-find-form>
 <ri-audit-trail-modal [lang]="vari[0]" *ngIf="findFormLoaded.riaudittrailmodal"></ri-audit-trail-modal>
-<tip-zoom-memo-form [lang]="vari[0]"></tip-zoom-memo-form>
+<tip-zoom-memo-form [lang]="vari[0]" *ngIf="zoomMemo.componentLoaded"></tip-zoom-memo-form>
 <ri-nc-history-modal *ngIf="findFormLoaded.rinchistorymodal"></ri-nc-history-modal>
-<tip-spc-past-result-details *ngIf="findFormLoaded.tipspcpastresultsdetails"></tip-spc-past-result-details>
-<tip-linked-nc-creation-modal *ngIf="findFormLoaded.tiplinkednccreationprompt"></tip-linked-nc-creation-modal>
+<tip-spc-results-details *ngIf="spcResultDetailsComponent.componentLoaded"></tip-spc-results-details><tip-linked-nc-creation-modal *ngIf="findFormLoaded.tiplinkednccreationprompt"></tip-linked-nc-creation-modal>
 <ri-associated-subtier-suppliers-listing-modal (okfunction)="RIAssocaitedSubTierSuppliersCLickOk" (cancelfunction)="RIAssociatedSubTierSuppliersClickCancel" *ngIf="findFormLoaded.riassociatedsubtiersupplierslistingmodal"></ri-associated-subtier-suppliers-listing-modal>
 <ri-label-modal [lang]="vari[0]" *ngIf="findFormLoaded.rilabelmodal"></ri-label-modal>
 
