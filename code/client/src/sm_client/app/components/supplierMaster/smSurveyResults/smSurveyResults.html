@@ -41,7 +41,6 @@
                     <legend class="scheduler-border" attr.title="{{vari[0].AUDIT_MODULE_RESULTS}}">{{vari[0].AUDIT_MODULE_RESULTS}}</legend>
                     <tip-ui-sortable
                         connectWith="#SMSurveyResultsParentId .tipitem" 
-                        className="row tipitem margin-betn-divs"
                         [(list)]="auditResultsView"
                         [options]="sortableAuditResultsView"
                         *ngIf="isFromSupplierCategoryUIConfig || (auditResultsView && auditResultsView.length > 0)">
