@@ -1,7 +1,7 @@
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
-import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
+import { AfterViewInit, Component, DoCheck, OnDestroy, OnInit, ViewChild } from "@angular/core";
 import { GtMasterCommonController } from "./gtMasterCommon.controller";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import { GtMasterService } from "./gtMaster.service";
@@ -31,12 +31,13 @@ type ProcessReportOption = {
     selector: 'gt-master',
     templateUrl: './gtMaster.html'
 })
-export class GtMasterComponent extends GtMasterCommonController implements OnInit, OnDestroy, AfterViewInit {
+export class GtMasterComponent extends GtMasterCommonController implements OnInit, OnDestroy, AfterViewInit, DoCheck {
     Scope: any;
     segmentScope: any;
     scope: any;
     processReport: ProcessReportOption = {};
     findFormLoaded: any;
+    watchValue: string;
 
     @ViewChild(TipDownloadFileComponent) tipDownloadFileComponent: TipDownloadFileComponent;
 
@@ -94,6 +95,17 @@ export class GtMasterComponent extends GtMasterCommonController implements OnIni
     }
 
     ngAfterViewInit(): void {
+    }
+
+    ngDoCheck(): void {
+        if (!lodash.isEqual(this.watchValue, this.userData.gtData.gtype + '#' + this.userData.gtData.stockRoom)) {
+            this.watchValue = this.userData.gtData.gtype + '#' + this.userData.gtData.stockRoom;
+            this.domain.initialize();
+            if (this.domain.addCol && this.domain.addCol.gtTypeStockroom) {
+                this.domain.addCol.gtTypeStockroom.gtType = this.userData.gtData.gtype;
+                this.domain.addCol.gtTypeStockroom.stockroom = this.userData.gtData.stockRoom;
+            }
+        }
     }
 
     // watchGtData() {
