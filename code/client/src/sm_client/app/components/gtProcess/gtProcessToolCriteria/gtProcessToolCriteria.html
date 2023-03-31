@@ -240,6 +240,7 @@
 <crit-asset-usage-entry 
     *ngIf="critAssetUsageEntry.componentLoaded"
     [domain]="domain"
+    [selectedCriteria]="selectedCriteria"
 ></crit-asset-usage-entry>
 
 <tip-memo-text-find-form [lang]="vari[0]" *ngIf="memoTextFindForm.componentLoaded" [moduleType]="'appliesToGtCriteria'" (onOkClicked)="memoTextFindFormGridClickOK($event)"></tip-memo-text-find-form>

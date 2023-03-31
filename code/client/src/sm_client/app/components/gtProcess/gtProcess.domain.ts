@@ -206,5 +206,4 @@ export interface GtCalRecordExtended extends GtCalRecord {
     toolNumDesc?: string;
     gtMasterMtsnLoaded?: any;
     commentText?: any;
-    businessUnit?: string;
 }

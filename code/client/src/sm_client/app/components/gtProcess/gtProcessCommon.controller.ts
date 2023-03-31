@@ -258,7 +258,7 @@ export class GtProcessCommonController extends BaseComponentController {
                 self.domain.toolCriteria = data.toolCriteria;
                 self.domain.selectedGtProcessData = data;
                 self.domain.gtCalRecord = data.gtCalRecord;
-                self.domain.gtCalRecord.businessUnit = self.userData.businessUnit;
+                
                 self.domain.setToolCriteria(data.toolCriteria);
                 this.domain.gtSelectRow.inspStatus = "S";
                 this.domain.gtSelectRow.gtsn = data.gtCalRecord.gtsn;
@@ -452,7 +452,7 @@ export class GtProcessCommonController extends BaseComponentController {
                             this.domain.toolCriteria = data.toolCriteria;
                         } else if (data.gtCalRecord) {
                             this.domain.gtCalRecord = data.gtCalRecord;
-                            this.domain.gtCalRecord.businessUnit = this.userData.businessUnit;
+                            
                         }
                         this.domain.recordEdited = false;
                         if (this.domain.gtSelectRow && this.domain.gtSelectRow.gtsn > 0) {
@@ -839,7 +839,6 @@ export class GtProcessCommonController extends BaseComponentController {
                 } else {
                     self.domain.selectedGtProcessData = data;
                     self.domain.gtCalRecord = data.gtCalRecord;
-                    self.domain.gtCalRecord.businessUnit = this.userData.businessUnit;
                     self.domain.gtToolUsageData = data.gtToolUsage == null ? [] : data.gtToolUsage;
                     self.domain.gtCritRequiredTools = data.requiredTools == null ? [] : data.requiredTools;
                     //self.domain.toolCriteria = data.toolCriteria;

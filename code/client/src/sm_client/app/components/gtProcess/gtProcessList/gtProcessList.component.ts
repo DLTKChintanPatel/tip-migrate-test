@@ -462,7 +462,7 @@ export class GtProcessListComponent extends GtProcessCommonController implements
                     } else {
                         this.domain.selectedGtProcessData = data;
                         this.domain.gtCalRecord = data.gtCalRecord;
-                        this.domain.gtCalRecord.businessUnit = this.userData.businessUnit;
+                        
                         this.domain.setToolCriteria(data.toolCriteria);
                         this.domain.setOperationStatusList(data.operationStatusList);
                         this.domain.gtToolUsageData = lodash.isEmpty(data.gtToolUsage) ? [] : data.gtToolUsage;
