@@ -132,7 +132,7 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
     completedSteps: ShopFloorWorkOrderStep[] = [];
     customElementData: {[key: string]: any;};
     isCustomElementEdited: boolean;
-    editCustomDataRow: Map<number, boolean>
+    editCustomDataRow: Map<number, boolean>;
     pieceLevelDataToDelete: any[];
     ovenAutoclaveModalInput: string;
     timeControlledElementForOvenAutoclave: SfeTipQaUiElement;

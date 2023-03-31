@@ -860,7 +860,7 @@
                                                         <label>{{vari[0].BATCH_NUMBER}}</label>
                                                     </div>
                                                     <div class="row">
-                                                        <input class="col-sm-12" type="text" readonly [value]="element.dateTimeRow.opCollectionBatchNumber" />
+                                                        <input class="col-sm-12" type="text" readonly [value]="element?.dateTimeRow?.opCollectionBatchNumber" />
                                                     </div>
                                                 </div>
                                             </div>
@@ -931,10 +931,10 @@
                                                             </tip-date-field>
                                                         </div>
                                                         <div class="col-sm-1">
-                                                            <button class="btn btn-default btn-sm" *ngIf="!customElementData[element.id]" [disabled]="isTimeLapseEndTimeStampDisabled() || !element.dateTimeRow.completionDate" (click)="element.startStampClickEvent(element)">
+                                                            <button class="btn btn-default btn-sm" *ngIf="!customElementData[element.id]" [disabled]="isTimeLapseEndTimeStampDisabled() || !element.dateTimeRow.completionDate" (click)="element.startStampClickEvent($event, element)">
                                                                 {{vari[0].STAMP}}
                                                             </button>
-                                                            <button class="btn btn-default btn-sm" *ngIf="customElementData[element.id]" [disabled]="isTimeLapseEndTimeStampDisabled()" (click)="element.startStampClickEvent(element)">
+                                                            <button class="btn btn-default btn-sm" *ngIf="customElementData[element.id]" [disabled]="isTimeLapseEndTimeStampDisabled()" (click)="element.startStampClickEvent($event, element)">
                                                                 {{vari[0].UN_STAMP}}
                                                             </button>
                                                         </div>
