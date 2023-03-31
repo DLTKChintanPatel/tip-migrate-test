@@ -6,10 +6,12 @@ import { DataSegmentListModule } from './dataSegmentList/dataSegmentList.module'
 import { DataSegmentDetailModule } from './dataSegmentDetail/dataSegmentDetail.module';
 import { DataSegment } from './dataSegment.component';
 import { dataSegmentState } from './dataSegment.state';
+import { FormsModule } from "@angular/forms";
 
 @NgModule({
     imports: [
         CommonModule,
+        FormsModule,
         UIRouterModule.forChild({
             states: [ dataSegmentState ]
         }),

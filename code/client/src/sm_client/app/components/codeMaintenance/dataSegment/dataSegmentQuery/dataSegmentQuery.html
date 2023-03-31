@@ -5,16 +5,9 @@
         <div class="col-md-6 col-sm-6">
             <div class="equal-margin">
                 <label>{{vari[0].SEGMENT_TYPE }}</label>
-                <!-- 
-                    * element is not found
-                    * operationMethodSet() not found
-                 -->
                 <select class="form-control"
-                    [(ngModel)]="segmentType"
-                    [disabled]="element.isReadOnly"
-                    (ngModelChange)="operationMethodSet()"
-                    (focus)="helpModalListener(vari[0].SEGMENT_TYPE, 'Segment_Type')"
-                >
+                [(ngModel)]="segmentType"
+                (focus)="helpModalListener(vari[0].SEGMENT_TYPE, 'Segment_Type')">
                     <option *ngFor="let option of filterSegmentTypeList(); trackBy: trackById" [value]="option.name">{{option.name}}</option>
                 </select>
             </div>
@@ -26,13 +19,10 @@
             <fieldset class="scheduler-border">
                 <legend class="scheduler-border" attr.title="{{vari[0].APPLIES_TO}}">{{vari[0].APPLIES_TO}}</legend>
                 <div class="row">
-                    <!-- 
-                        todo: checkBoxToggled not found
-                     -->
                     <div class="col-sm-3 col-md-3">
                         <dx-check-box id="appliesToAM"
                             [value]="undefined"
-                            (onValueChanged)="checkBoxToggled"
+                            (onValueChanged)="checkBoxToggled($event)"
                             [(ngModel)]="appliesToAM"
                             (focus)="helpModalListener('AM', 'Applies_to', '1c27b5643cd1193998aba63d72d41486cb5b70bc8541e4284d69e515abe8fd3e:0')"
                         ></dx-check-box>
@@ -41,7 +31,7 @@
                     <div class="col-sm-3 col-md-3">
                         <dx-check-box id="appliesToCA"
                             [value]="undefined"
-                            (onValueChanged)="checkBoxToggled"
+                            (onValueChanged)="checkBoxToggled($event)"
                             [(ngModel)]="appliesToCA"
                             (focus)="helpModalListener('CA', 'Applies_to', '1c27b5643cd1193998aba63d72d41486cb5b70bc8541e4284d69e515abe8fd3e:1')"
                         ></dx-check-box>
@@ -50,7 +40,7 @@
                     <div class="col-sm-3 col-md-3">
                         <dx-check-box id="appliesToCH"
                             [value]="undefined"
-                            (onValueChanged)="checkBoxToggled"
+                            (onValueChanged)="checkBoxToggled($event)"
                             [(ngModel)]="appliesToCH"
                             (focus)="helpModalListener('CH', 'Applies_to', '1c27b5643cd1193998aba63d72d41486cb5b70bc8541e4284d69e515abe8fd3e:2')"
                         ></dx-check-box>
@@ -59,7 +49,7 @@
                     <div class="col-sm-3 col-md-3">
                         <dx-check-box id="appliesToDM"
                             [value]="undefined"
-                            (onValueChanged)="checkBoxToggled"
+                            (onValueChanged)="checkBoxToggled($event)"
                             [(ngModel)]="appliesToDM"
                             (focus)="helpModalListener('DM', 'Applies_to', '1c27b5643cd1193998aba63d72d41486cb5b70bc8541e4284d69e515abe8fd3e:3')"
                         ></dx-check-box>
@@ -68,7 +58,7 @@
                     <div class="col-sm-3 col-md-3">
                         <dx-check-box id="appliesToGT"
                             [value]="undefined"
-                            (onValueChanged)="checkBoxToggled"
+                            (onValueChanged)="checkBoxToggled($event)"
                             [(ngModel)]="appliesToGT"
                             (focus)="helpModalListener('GT', 'Applies_to', '1c27b5643cd1193998aba63d72d41486cb5b70bc8541e4284d69e515abe8fd3e:4')"
                         ></dx-check-box>
@@ -77,7 +67,7 @@
                     <div class="col-sm-3 col-md-3">
                         <dx-check-box id="appliesToIP"
                             [value]="undefined"
-                            (onValueChanged)="checkBoxToggled"
+                            (onValueChanged)="checkBoxToggled($event)"
                             [(ngModel)]="appliesToIP"
                             (focus)="helpModalListener('IP', 'Applies_to', '1c27b5643cd1193998aba63d72d41486cb5b70bc8541e4284d69e515abe8fd3e:5')"
                         ></dx-check-box>
@@ -86,7 +76,7 @@
                     <div class="col-sm-3 col-md-3">
                         <dx-check-box id="appliesToNC"
                             [value]="undefined"
-                            (onValueChanged)="checkBoxToggled"
+                            (onValueChanged)="checkBoxToggled($event)"
                             [(ngModel)]="appliesToNC"
                             (focus)="helpModalListener('NC', 'Applies_to', '1c27b5643cd1193998aba63d72d41486cb5b70bc8541e4284d69e515abe8fd3e:6')"
                         ></dx-check-box>
@@ -95,7 +85,7 @@
                     <div class="col-sm-3 col-md-3">
                         <dx-check-box id="appliesToRI"
                             [value]="undefined"
-                            (onValueChanged)="checkBoxToggled"
+                            (onValueChanged)="checkBoxToggled($event)"
                             [(ngModel)]="appliesToRI"
                             (focus)="helpModalListener('RI', 'Applies_to', '1c27b5643cd1193998aba63d72d41486cb5b70bc8541e4284d69e515abe8fd3e:7')"
                         ></dx-check-box>
@@ -104,20 +94,16 @@
                     <div class="col-sm-3 col-md-3">
                         <dx-check-box id="appliesToSR"
                             [value]="undefined"
-                            (onValueChanged)="checkBoxToggled"
+                            (onValueChanged)="checkBoxToggled($event)"
                             [(ngModel)]="appliesToSR"
                             (focus)="helpModalListener('APPLIES_TO_SR', 'Applies_to_SR')"
                         ></dx-check-box>
-                        <!--  
-                            * cleanHelpTimer() may need a value for its argument "timer", if the function is defined properly later.
-                            * the function is now defined in BaseController.
-                        -->
                         <label (mouseenter)="openHelpInfo('Applies_to')" (mouseleave)="cleanHelpTimer()" attr.title="{{vari[0].SUPPLIER_RATING}}">{{vari[0].SR_MODULE}}</label>
                     </div>
                     <div class="col-sm-3 col-md-3">
                         <dx-check-box id="appliesToAPQ"
                             [value]="undefined"
-                            (onValueChanged)="checkBoxToggled"
+                            (onValueChanged)="checkBoxToggled($event)"
                             [(ngModel)]="appliesToAPQ"
                             (focus)="helpModalListener('APQ', 'Applies_to', '1c27b5643cd1193998aba63d72d41486cb5b70bc8541e4284d69e515abe8fd3e:10')"
                         ></dx-check-box>
@@ -126,7 +112,7 @@
                     <div class="col-sm-3 col-md-3">
                         <dx-check-box id="appliesToRSK"
                             [value]="undefined"
-                            (onValueChanged)="checkBoxToggled"
+                            (onValueChanged)="checkBoxToggled($event)"
                             [(ngModel)]="appliesToRSK"
                             (focus)="helpModalListener('RSK', 'Applies_to', '1c27b5643cd1193998aba63d72d41486cb5b70bc8541e4284d69e515abe8fd3e:11')"
                         ></dx-check-box>
@@ -135,7 +121,7 @@
                     <div class="col-sm-3 col-md-3">
                         <dx-check-box id="appliesToFME"
                             [value]="undefined"
-                            (onValueChanged)="checkBoxToggled"
+                            (onValueChanged)="checkBoxToggled($event)"
                             [(ngModel)]="appliesToFME"
                             (focus)="helpModalListener('FME', 'Applies_to')"
                         ></dx-check-box>
@@ -144,7 +130,7 @@
                     <div class="col-sm-3 col-md-3">
                         <dx-check-box id="appliesToCM"
                             [value]="undefined"
-                            (onValueChanged)="checkBoxToggled"
+                            (onValueChanged)="checkBoxToggled($event)"
                             [(ngModel)]="appliesToCM"
                         ></dx-check-box>
                         <label attr.title="{{vari[0].CHANGE_MANAGEMENT}}">{{vari[0].CM_MODULE}}</label>
@@ -152,7 +138,7 @@
                     <div class="col-sm-3 col-md-3">
                         <dx-check-box id="appliesToSN"
                             [value]="undefined"
-                            (onValueChanged)="checkBoxToggled"
+                            (onValueChanged)="checkBoxToggled($event)"
                             [(ngModel)]="appliesToSN"
                             (focus)="helpModalListener('SN', 'Applies_to')"
                         ></dx-check-box>
@@ -164,7 +150,7 @@
                     <div class="col-sm-12 col-md-12" [hidden]="!userData.licenseInfo.fleetManagement">
                         <dx-check-box id="appliesToFleetManagement"
                             [value]="undefined"
-                            (onValueChanged)="checkBoxToggled"
+                            (onValueChanged)="checkBoxToggled($event)"
                             [(ngModel)]="appliesToFleetManagement"
                             (focus)="helpModalListener('Fleet_Management', 'Applies_to')"
                         ></dx-check-box>
@@ -176,7 +162,7 @@
                     <div class="col-sm-4 col-md-4">
                         <dx-check-box id="appliesToOperation"
                             [value]="undefined"
-                            (onValueChanged)="checkBoxToggled"
+                            (onValueChanged)="checkBoxToggled($event)"
                             [(ngModel)]="appliesToOperation"
                             (focus)="helpModalListener('Operation', 'Applies_to', '1c27b5643cd1193998aba63d72d41486cb5b70bc8541e4284d69e515abe8fd3e:8')"
                         ></dx-check-box>
@@ -187,21 +173,21 @@
             <fieldset class="scheduler-border">
                 <legend class="scheduler-border" attr.title="{{vari[0].DATA_CAPTURE_LEVEL}}">{{vari[0].DATA_CAPTURE_LEVEL}}<span class="required">*</span></legend>
                 <div class="row">
-                    <!-- * selectDataCaptureLevel() not found -->
+                    <!-- ! (click)="selectDataCaptureLevel()" -->
                     <div class="col-md-12">
-                        <input type="radio" [(ngModel)]="dataCaptureLevel" (click)="selectDataCaptureLevel()" value="O" (focus)="helpModalListener(OPERATION, 'Data_Capture_Level', '1c27b5643cd1193998aba63d72d41486cb5b70bc8541e4284d69e515abe8fd3e:9')" />
+                        <input type="radio" [(ngModel)]="dataCaptureLevel" value="O" (focus)="helpModalListener(vari[0].OPERATION, 'Data_Capture_Level', '1c27b5643cd1193998aba63d72d41486cb5b70bc8541e4284d69e515abe8fd3e:9')" />
                         <label>{{vari[0].OPERATION}}</label>
                     </div>
                 </div>
                 <div class="row">
                     <div class="col-md-12">
-                        <input type="radio" [(ngModel)]="dataCaptureLevel" (click)="selectDataCaptureLevel()" value="P" (focus)="helpModalListener(PIECE, 'Data_Capture_Level', '1c27b5643cd1193998aba63d72d41486cb5b70bc8541e4284d69e515abe8fd3e:10')" />
+                        <input type="radio" [(ngModel)]="dataCaptureLevel" value="P" (focus)="helpModalListener(vari[0].PIECE, 'Data_Capture_Level', '1c27b5643cd1193998aba63d72d41486cb5b70bc8541e4284d69e515abe8fd3e:10')" />
                         <label>{{vari[0].PIECE}}</label>
                     </div>
                 </div>
                 <div class="row">
                     <div class="col-md-12">
-                        <input type="radio" [(ngModel)]="dataCaptureLevel" (click)="selectDataCaptureLevel()" value="" (focus)="helpModalListener(IGNORE, 'Data_Capture_Level',  '1c27b5643cd1193998aba63d72d41486cb5b70bc8541e4284d69e515abe8fd3e:11')" />
+                        <input type="radio" [(ngModel)]="dataCaptureLevel" value="" (focus)="helpModalListener(vari[0].IGNORE, 'Data_Capture_Level',  '1c27b5643cd1193998aba63d72d41486cb5b70bc8541e4284d69e515abe8fd3e:11')" />
                         <label>{{vari[0].IGNORE}}</label>
                     </div>
                 </div>

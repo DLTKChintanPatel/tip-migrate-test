@@ -37,6 +37,10 @@ export class DataSegment extends DataSegmentCommonController implements OnInit, 
         //         this.domain.viewOnly = true;
         //     }
         // }
+        let params = tipSharedService.uiRouter.globals.params;
+        if(params && params['accessType'] != "E"){ //! this remains undefined
+            this.domain.viewOnly = true;
+        }
     }
     ngOnInit(): void {
         super.onInit();
@@ -45,10 +49,10 @@ export class DataSegment extends DataSegmentCommonController implements OnInit, 
             this.vari = this.dataSegmentService.dataService.returnLanguage();
         });
 
-        this.userData = this.dataSegmentService.dataService.getUser().getUserData();
         this.vari = this.dataSegmentService.dataService.returnLanguage();
         this.domain.disableNavigation = true;
         this.domain.disableReactivate = true;
+        this.domain.onBusinessUnitUpdated(this.userData);
 
         this.validateUnAuthorizedAccess("MDfrmDataSegments953", "NOT_AUTHORIZED");
         if( !this.vari ) {

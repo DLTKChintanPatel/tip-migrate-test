@@ -196,13 +196,13 @@ export class DataSegmentDetailService {
                     "valueExpr":   "guiElementsPk",
                     "displayExpr": "label"
                 },
-                "setCellValue": function(rowData, value) {
+                "setCellValue": function(rowData, value, currentRowData) {
                     if (value) {
                         let event = timeLapseRowLookUp.find(o => o.guiElementsPk == value);
                         rowData.elementsPk = value;
                         rowData.elementId = event.elementId;
                     }
-                    this.defaultSetCellValue(rowData, value);
+                    this.defaultSetCellValue(rowData, value, currentRowData);
                 }
             },
             {
@@ -243,8 +243,8 @@ export class DataSegmentDetailService {
                 "dataField":    'maxDuration',
                 "dataType":     'number',
                 "caption":      lang['MAXIMUM_DURATION'],
-                "setCellValue": function(rowData, value) {
-                    this.defaultSetCellValue(rowData, value);
+                "setCellValue": function(rowData, value, currentRowData) {
+                    this.defaultSetCellValue(rowData, value, currentRowData);
                 }
             },
             {

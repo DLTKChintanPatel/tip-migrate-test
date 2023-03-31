@@ -21,6 +21,7 @@ export type DataSegmentDomainEventTypes = DomainEventTypes
   providedIn: 'root',
 })
 export class DataSegmentDomain extends EventQueueService<DataSegmentDomainEventTypes, any> implements DomainInterface {
+    active                      : boolean;
     businessUnit                : string;
     createNewDisable            : boolean;
     currentGridResults          : (TempEmptyModel) [];
@@ -42,19 +43,16 @@ export class DataSegmentDomain extends EventQueueService<DataSegmentDomainEventT
     menuAccessKey               : string;
     newRecord                   : boolean;
     originalGridData            : (TempEmptyModel) [];
-    queryData: {
-        active: boolean;
-        usingChildren: boolean;
-    };
     recordAssetGroupsGridData   : any;
     recordEdited                : boolean;
     retrievalMethods            : any;
     saveDataDisable             : boolean;
+    usingChildren               : boolean;
     viewOnly                    : boolean;
 
     constructor () {
         super();
-        this.menuAccessKey = 'ACfrmAcTempEmpty330';
+        this.menuAccessKey = 'ACfrmAcTempEmpty330'; //* generated code
         this.clear();
     }
 
@@ -82,18 +80,16 @@ export class DataSegmentDomain extends EventQueueService<DataSegmentDomainEventT
             { "method": "Text" }
         ];
         this.clearFlags();
-        this.clearQueryData();
     }
     clearFlags() {
         this.recordEdited = false;
         this.newRecord = false;
         this.viewOnly = true;
+        this.clearQueryData();
     }
     clearQueryData(){
-        this.queryData = {
-            active: true,
-            usingChildren : false
-        };
+        this.active= true;
+        this.usingChildren = false;
     }
 
     getCurrentGridResults() {

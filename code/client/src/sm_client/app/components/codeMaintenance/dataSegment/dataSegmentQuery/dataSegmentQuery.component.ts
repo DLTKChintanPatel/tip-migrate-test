@@ -197,8 +197,8 @@ export class DataSegmentQuery extends DataSegmentCommonController implements OnI
             "appliesToFleetManagement": this.appliesToFleetManagement == true ? "T" : (this.appliesToFleetManagement == false ? 'F' : this.appliesToFleetManagement),
             "dataCaptureLevel":         this.dataCaptureLevel,
             "isFromDataSegmentQuery":   true,
-            "RStatus":                  this.domain.queryData.active == true ? "A" : "I",
-            "queryLbu":                 this.domain.queryData.usingChildren
+            "RStatus":                  this.domain.active == true ? "A" : "I",
+            "queryLbu":                 this.domain.usingChildren
         };
         this.dataSegmentQueryService.findCustomElement(params).subscribe(data =>{
             if (data.message) {
