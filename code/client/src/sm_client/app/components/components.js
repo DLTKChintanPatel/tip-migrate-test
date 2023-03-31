@@ -186,7 +186,7 @@ export default angular.module('app.components', [
     'app.suppliermanagement',
     'ui.bootstrap',
     // 'dataManager',
-    'chartWizard',
+    // 'chartWizard',
     // 'app.shopfloorexecution',
     'app.sfedashboard',
     stepOrderFindFormModule.name, // added to ignore stepOrderFindFormModule not found in ipInspect

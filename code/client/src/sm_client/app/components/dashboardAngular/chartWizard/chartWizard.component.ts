@@ -11,6 +11,8 @@ import { firstValueFrom } from "src/sm_client/app/utils/observableUtils";
 import { DashboardResponseDTO } from "src/sm_client/app/common/dataservice/dto/dashboardResponseDTO.model";
 import { CellClickEvent } from "devextreme/ui/data_grid";
 import { QFieldDTO } from "src/sm_client/app/common/dataservice/dto/qFieldDTO.model";
+import Globalize from "jquery/globalize";
+import lodash from "lodash";
 
 
 
@@ -29,9 +31,11 @@ export class ChartWizardComponent extends BaseComponentController implements OnI
     addChart: any;
     lastClickedCell: CellClickEvent;
     queries: DashboardResponseDTO[];
+    dataSetQueries: DashboardResponseDTO[];
     fieldsForQueryType: QFieldDTO[];
     chartTypes: { displayLabel: string; value: string; }[];
     yAxisColumn: any;
+
 
 
     constructor(private chartWizardService: ChartWizardService, tipSharedService: TipSharedService) {
@@ -59,26 +63,26 @@ export class ChartWizardComponent extends BaseComponentController implements OnI
 
         this.setLanguage()
 
-        this.tipSharedService.rootScope.$on('UPDATE_LANG', function(event, arg) {
+        this.tipSharedService.rootScope.$on('UPDATE_LANG', (event, arg) => {
             this.vari = this.dataService.returnLanguage();
         })
 
-        // Globalize.addCultureInfo("en", {
-        //     "messages": {
-        //         "dxList-selectAll":              "Select all",
-        //         "dxDataGrid-headerFilterOK":     "Ok",
-        //         "dxDataGrid-headerFilterCancel": "Cancel",
-        //         "dxDataGrid-noDataText":         "No data"
-        //     }
-        // });.. to do
+        Globalize.addCultureInfo("en", {
+            "messages": {
+                "dxList-selectAll":              "Select all",
+                "dxDataGrid-headerFilterOK":     "Ok",
+                "dxDataGrid-headerFilterCancel": "Cancel",
+                "dxDataGrid-noDataText":         "No data"
+            }
+        });
 
         if (this.vari) {
             this.chartWizardGridConfig = this.getChartWizardGridConfig();
             this.lang = this.vari[0];
         } else {
-            this.tipSharedService.rootScope.$on('LANGUAGE_READY', function(event, arg) {
+            this.tipSharedService.rootScope.$on('LANGUAGE_READY', (event, arg) => {
                 this.vari = this.dataService.returnLanguage();
-                this.chartWizardGridConfig = this.getChartWizardGridConfig(this.vari);
+                this.chartWizardGridConfig = this.getChartWizardGridConfig();
             });
         }
 
@@ -104,13 +108,12 @@ export class ChartWizardComponent extends BaseComponentController implements OnI
         let gridConfig = GridComponent.getGridDefaultConfig();   //Load default config from Grid Component
         gridConfig.columns = this.chartWizardService.getChartWizardGridColumns(this.vari[0]);
         gridConfig.columnAutoWidth = true;
+        gridConfig.editing = {
+            "allowAdding": false,
+            "allowUpdating": true,
+            "allowDeleting": true
+        }
 
-        gridConfig['bindingOptions'] =  {
-            "dataSource":            'vm.results',
-            'editing.allowUpdating': false,
-            'editing.allowDeleting': true,
-            'editing.allowAdding':   false,
-        };
         gridConfig.filterRow = {
             "visible": true
         };
@@ -172,7 +175,7 @@ export class ChartWizardComponent extends BaseComponentController implements OnI
                 var chartDetails = data;
                 // itemId is the queryId
                 if (chartDetails && chartDetails.itemId) {
-                    var selectedQuery = this.queries.filter(function (query) {
+                    var selectedQuery = this.queries.filter((query) => {
                         return query.itemId === chartDetails.itemId;
                     })[0];
 
@@ -226,12 +229,18 @@ export class ChartWizardComponent extends BaseComponentController implements OnI
             .getQueries()
             .subscribe(data => {
                 this.queries = data;
+                this.dataSetQueries = lodash.cloneDeep(this.queries).sort((a, b) => {
+                    if(a.description < b.description) return -1;
+                    if(a.description > b.description) return 1;
+                    return 0;
+                })
                 // description, itemId, gDashboardConfigWebPk
             });
     }
 
     onChangeOfDataset() {
-        var selectedQuery = this.queries.filter(function (rec) {
+        console.log(this.addChart.queryId);
+        var selectedQuery = this.queries.filter((rec) => {
             return rec.itemId === this.addChart.queryId;
         })[0];
         this

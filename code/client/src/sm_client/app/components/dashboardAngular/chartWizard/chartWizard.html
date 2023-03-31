@@ -51,7 +51,7 @@
                     </div>
                 </div>
             </form> -->
-            <form class="chartDetails">
+            <div class="chartDetails">
                 <div class="form-group col-md-4">
                     <label for="datasetName" class="label-block"> {{ vari[0].CHART_NAME }} </label>
                     <input type="text" class="form-control" [(ngModel)]="addChart.chartName" (ngModelChange)="chartModified()" name="none" autocomplete="off">
@@ -64,11 +64,13 @@
                     </div>
                 <div class="form-group col-md-4">
                     <label for="dataSource" class="label-block"> {{ vari[0].DATASET }} </label>
-                    <select class="form-control" [(ngModel)]="addChart.queryId" (ngModelChange)="onChangeOfDataset()" ng-options="option.itemId as option.description for option in queries | orderBy:'description'"></select>
+                    <select class="form-control" [(ngModel)]="addChart.queryId" (ngModelChange)="onChangeOfDataset()">
+                        <option *ngFor="let option of dataSetQueries" value="{{option.itemId}}">{{option.description}}</option>
+                    </select>
                 </div>
-            </form>
+            </div>
             <hr/>
-            <form class="chartDetails">
+            <div class="chartDetails">
                 <div class="form-group col-md-4">
                     <label for="xAxis" class="label-block"> {{ vari[0].X_AXIS }} </label>
                     <input type="text" class="form-control" maxlength="80" [(ngModel)]="addChart.xAxis">
@@ -78,9 +80,9 @@
                     <label for="xAxis" class="label-block"> {{ vari[0].POINTS_TO_PLOT }} </label>
                     <input type="number" class="form-control" [(ngModel)]="addChart.chartPointsToPlot" (ngModelChange)="chartModified()" name="none" autocomplete="off">
                 </div>
-            </form>
+            </div>
             <hr/>
-            <form class="chartDetails">
+            <div class="chartDetails">
                 <div class="form-group col-md-4 ">
                     <label for="yAxis" class="label-block"> {{ vari[0].Y_AXIS }} </label>
                     <input type="text" class="form-control" maxlength="80" [(ngModel)]="addChart.yAxis">
@@ -88,7 +90,7 @@
 -->
                  </div>
                 <div class="form-group col-md-offset-8"></div>
-            </form>
+                </div>
 
         </div>
         <div class="modal-footer">

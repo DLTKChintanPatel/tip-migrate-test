@@ -20,6 +20,7 @@ import { QFieldDTO } from "src/sm_client/app/common/dataservice/dto/qFieldDTO.mo
 import { QueryCriteria } from "src/sm_client/app/common/dataservice/util/queryCriteria.model";
 import { uiLayoutUtils } from "src/sm_client/app/utils/uiLayoutUtils";
 import { DashboardQueryDTO } from "src/sm_client/app/common/dataservice/dto/dashboardQueryDTO.model";
+import Globalize from "jquery/globalize";
 
 
 
@@ -121,14 +122,14 @@ export class DataManagerComponent extends BaseComponentController implements OnI
 
        
 
-        // Globalize.addCultureInfo("en", {
-        //     "messages": {
-        //         "dxList-selectAll":              "Select all",
-        //         "dxDataGrid-headerFilterOK":     "Ok",
-        //         "dxDataGrid-headerFilterCancel": "Cancel",
-        //         "dxDataGrid-noDataText":         "No data"
-        //     }
-        // }); to do
+        Globalize.addCultureInfo("en", {
+            "messages": {
+                "dxList-selectAll":              "Select all",
+                "dxDataGrid-headerFilterOK":     "Ok",
+                "dxDataGrid-headerFilterCancel": "Cancel",
+                "dxDataGrid-noDataText":         "No data"
+            }
+        }); 
 
         this.dataManagerGridContainer = 'dataManagerGridContainer';
         this.dataManagerGridData = [];
@@ -246,7 +247,7 @@ export class DataManagerComponent extends BaseComponentController implements OnI
         gridConfig.columnAutoWidth = true;
         gridConfig.editing =  {
             mode: 'row',
-            allowUpdating: false,
+            allowUpdating: true,
             allowDeleting: true,
             allowAdding:   false,
             
@@ -321,7 +322,7 @@ export class DataManagerComponent extends BaseComponentController implements OnI
 
         this
             .dataManagerService
-            .getQueryDetails({}).  // {"gDashboardConfigWebPk": this.lastClickedCell.data.gDashboardConfigWebPk }
+            .getQueryDetails(params).  // {"gDashboardConfigWebPk": this.lastClickedCell.data.gDashboardConfigWebPk }
             subscribe(data => {
                 var recordDetails = data;
                 if (recordDetails) {
@@ -408,7 +409,7 @@ export class DataManagerComponent extends BaseComponentController implements OnI
 
     normalizeQueryConditionsData() {
         if (this.queryConditions && this.queryConditions.length) {
-            this.queryConditions.forEach(function(item) {
+            this.queryConditions.forEach((item) => {
                 item.columnValue = parseInt(item.columnValue).toString();
             });
         }
@@ -815,7 +816,7 @@ export class DataManagerComponent extends BaseComponentController implements OnI
     addCondition() {
         $log.info('addCondition:counter: ', this.counter);
         this.bindCounter++;
-        let columnField: any = {
+        let columnField: TipQaUiElement = {
             "id":                this.counter++,
             "elementType":       "QBdropdownOper",
             "isRequired":        true,
@@ -826,14 +827,14 @@ export class DataManagerComponent extends BaseComponentController implements OnI
             "dropdownselection": "columns",
             "bindValue":         "column" + this.bindCounter,
             "width":             'col-xs-12 col-sm-6 col-md-3 col-sm-2',
-            "ngChangeEventName": "onColumnChange"
+            "ngChangeEvent":   this.onColumnChange.bind(this)
         };
         columnField.ngChangeEvent = (bindValue, id) => {
             this.onColumnChange(bindValue, id);
         };
         this.queryView.push(columnField);
 
-        let operationField = {
+        let operationField: TipQaUiElement = {
             "id":                this.counter++,
             "elementType":       "QBdropdownOper",
             "isRequired":        true,
@@ -844,11 +845,11 @@ export class DataManagerComponent extends BaseComponentController implements OnI
             "dropdownselection": "",
             "bindValue":         "operation" + this.bindCounter,
             "width":             'col-xs-12 col-sm-6 col-md-4 col-sm-2',
-            "ngChangeEven":  this.onOperationChange.bind(this)
+            "ngChangeEvent":  this.onOperationChange.bind(this)
         };
-        // operationField.ngChangeEvent = (bindValue, id) => {
-        //     this.onOperationChange(bindValue, id);
-        // }; to do
+        operationField.ngChangeEvent = (bindValue, id) => {
+            this.onOperationChange(bindValue, id);
+        }; 
         this.queryView.push(operationField);
 
         let criteriaField = {
@@ -983,7 +984,7 @@ export class DataManagerComponent extends BaseComponentController implements OnI
             this.isQueryViewLengthZero = true;
         }
         if (this.currentQuery && this.currentQuery.conditions) {
-            this.currentQuery.conditions.forEach(function (item, index) {
+            this.currentQuery.conditions.forEach((item, index) => {
                 this.bindCounter++;
                 $log.info("columnValue: " + item.columnValue);
                 let columnField: any = lodash.cloneDeep(column);
@@ -1083,33 +1084,35 @@ export class DataManagerComponent extends BaseComponentController implements OnI
     }
 
     getColumnById(cid) {
-        return this.columns.find(function(o) {
+        return this.columns.find((o) => {
             return o.id == cid;
         });
     }
 
-    onColumnChange(bindValue, id) {
-        let menu = this.lookUpUIElementById[id];
+    onColumnChange(bindValue, lookUpElem) {
+        let id = lookUpElem.id;
+        let menu = lookUpElem;
         let oid = menu.dataSource[menu.bindValue];
         $log.info("onColumnChange.oid = " + oid);
         let field = this.getColumnById(oid);
         let ogName = field.opGroup;
         $log.info("ogName: " + ogName);
-        this.lookUpUIElementById[id + 1].dropdownselection = "op" + ogName;
-        let selectedOp = this.lookUpUIElementById[id + 1];
-        let selectedVal = this.lookUpUIElementById[id + 2];
+        this.lookUpUIElementById.get(id + 1).dropdownselection = "op" + ogName;
+        let selectedOp = this.lookUpUIElementById.get(id + 1);
+        let selectedVal = this.lookUpUIElementById.get(id + 2);
         selectedOp.dataSource[selectedOp.bindValue] = "";
         selectedVal.dataSource[selectedVal.bindValue] = "";
         selectedVal.elementType = "QBinput";
     }
 
-    onOperationChange(bindValue, id) {
-        let menu = this.lookUpUIElementById[id];
+    onOperationChange(bindValue, lookUpElem) {
+        let id = lookUpElem.id;
+        let menu = lookUpElem;
         let oid = menu.dataSource[menu.bindValue];
         $log.info("onOperationChange.oid = " + oid);
         if ( oid ) {
             let op = this.getOpById(oid);
-            var element = this.lookUpUIElementById[id + 1];
+            var element = this.lookUpUIElementById.get(id + 1);
             element.elementType = "QBinput";
             if ( op.valAllowed == "F" ) {
                 element.isReadOnly = true;
@@ -1186,7 +1189,7 @@ export class DataManagerComponent extends BaseComponentController implements OnI
                                         let str = element.dataSource[element.bindValue];
                                         $log.info("str: " + str);
                                         let temp = str.split(sreg);
-                                        temp.forEach(function(s) {
+                                        temp.forEach((s) => {
                                             $log.info("s: " + s);
                                             if ( s.trim() ) {
                                                 result.push(s.trim());
