@@ -21,13 +21,14 @@ import dxDataGrid from 'devextreme/ui/data_grid';
 import { listNullOrEmpty } from 'src/sm_client/app/utils/listUtils';
 import { TipPivotGridComponent } from '../../tipBasicComponents/tip-pivot-grid/tip-pivot-grid.component';
 import PivotGridDataSource from 'devextreme/ui/pivot_grid/data_source';
-import { showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
+import { hideModal, showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
 import { frmtDateToDate } from 'src/sm_client/app/utils/dateUtils';
 import { CleanUpEvents, StateTransitionInfo } from '../../baseComponent.controller';
 import { GtProcessItemDTO } from 'src/sm_client/app/common/dataservice/dto/gtProcessItemDTO.model';
 import { QueryBuilderConfig, QueryBuilderField, QueryBuilderQueryType, QueryParamsType, QuerySourceType } from '../../tipBasicComponents/query-builder/query-builder.types';
 import { NotificationService } from 'src/sm_client/app/common/notification/notification.svc';
 import DataSource from 'devextreme/data/data_source';
+import { GtProcessRequestDTO } from 'src/sm_client/app/common/dataservice/dto/gtProcessRequestDTO.model';
 
 @Component({
     selector: 'gt-process-list',
@@ -327,6 +328,7 @@ export class GtProcessListComponent extends GtProcessCommonController implements
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = ( e ) => {
             $log.info( 'onContentReady', e );
+            e.component.beginUpdate();
             superOnContentReady( e );
             let dataGrid: dxDataGrid = this.gtProcessDataGrid.getGridInstance();
 
@@ -356,6 +358,7 @@ export class GtProcessListComponent extends GtProcessCommonController implements
             } else {
                 this.domain.currentGtRecordIndex = this.domain.currentGtGridResults.indexOf(this.domain.gtSelectRow);
             }
+            e.component.endUpdate();
         };
         gridConfig.onSelectionChanged = ( e ) => {
             $log.info( 'onSelectionChanged', e );
@@ -446,12 +449,9 @@ export class GtProcessListComponent extends GtProcessCommonController implements
             this.domain.gtSelectRow = rowData;
             this.changeSelectedRow();
 
-            let request = {
+            let request: GtProcessRequestDTO = {
                 "businessUnit": this.userData.businessUnit,
                 "gtsn":         rowData.gtsn,
-                "gtype":        rowData.gtype,
-                "status":       this.domain.calStatus,
-                "stockRoom":    rowData.stockRoom
             };
             this.gtProcessListService.getgtProcessData(request)
                 .subscribe(data => {
@@ -478,6 +478,8 @@ export class GtProcessListComponent extends GtProcessCommonController implements
     changeSelectedRow (): void {
         let dataGrid: dxDataGrid = this.gtProcessDataGrid.getGridInstance();
         dataGrid.selectRows( [ this.domain.gtSelectRow ], false );
+        GridHelper.scrollToSelectedListRowAndPage(dataGrid, this.domain.currentGtRecordIndex, this.domain.gtSelectRow);
+                
     }
 
     cleanup(eventType?: CleanUpEvents, transitionInfo?: StateTransitionInfo): boolean {
@@ -499,6 +501,7 @@ export class GtProcessListComponent extends GtProcessCommonController implements
     }
 
     warningClickOk(): void {
+        hideModal('#warningMessGtList');
         // TODO: placeholder function used only in html
     }
 }
