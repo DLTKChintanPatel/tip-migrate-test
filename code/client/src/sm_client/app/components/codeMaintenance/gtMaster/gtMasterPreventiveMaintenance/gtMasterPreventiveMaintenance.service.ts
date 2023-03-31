@@ -31,7 +31,7 @@ export class GtMasterPreventiveMaintenanceService {
         );
     }
 
-    getListGridColumns(lang, intervalTypeList: GtIntervalResponseDTO[]): TipGridColumn[] {
+    getListGridColumns(lang, thisScope): TipGridColumn[] {
         let columns: TipGridColumn[] = [
             {
                 "alignment": 'center',
@@ -160,7 +160,7 @@ export class GtMasterPreventiveMaintenanceService {
                 "lookup": {
                     "dataSource": () => {
                         let dataSourceConfiguration = {
-                            "store": intervalTypeList
+                            "store": thisScope.intervalTypeList
                         };
                         return dataSourceConfiguration;
                     },
