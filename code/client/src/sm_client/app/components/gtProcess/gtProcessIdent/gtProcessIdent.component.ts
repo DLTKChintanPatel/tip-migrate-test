@@ -5,22 +5,11 @@ import { Component, OnDestroy, OnInit, Inject, ViewChild, AfterViewInit } from '
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import $log from 'hlog';
 import { GtProcessIdentService } from './gtProcessIdent.service';
-import {GtProcessDomain, GtProcessDomainEventTypes} from '../gtProcess.domain';
-import {UIRouter} from '@uirouter/angular';
-
-
-import { TempEmptyModel } from 'src/sm_client/app/common/dataservice/domain/tempEmptyModel.model';
-import angular from 'angular';
+import {GtProcessDomain} from '../gtProcess.domain';
 import { TipZoomMemoFormComponent } from '../../common/tipZoomMemoForm/tipZoomMemoForm.component';
-import { openZoomMemoForm } from '../../common/zoomMemoForm/zoomMemoForm.controller';
 import DataService from 'src/sm_client/app/common/dataservice/dataService';
-import BaseComponentController, { CleanUpEvents, StateTransitionInfo } from '../../baseComponent.controller';
-import { CodeMaintenanceGridInfo } from '../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.types';
-import { GenericCodeMaintenanceUtils } from '../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.utils';
-import { GenericCodeMaintenanceListComponent } from '../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceList/genericCodeMaintenanceList.component';
-import { GRID_CONTAINERS_GENERIC_NAMES, MESSAGE_DIALOG_BOX } from '../../common/enums-angular';
-import { TipDownloadFileComponent } from '../../tipBasicComponents/tip-download-file/tip-download-file.component';
-import { GtCalRecord } from 'src/sm_client/app/common/dataservice/domain/gtCalRecord.model';
+import { CleanUpEvents, StateTransitionInfo } from '../../baseComponent.controller';
+import {  MESSAGE_DIALOG_BOX } from '../../common/enums-angular';
 import { GtProcessCommonController } from '../gtProcessCommon.controller';
 import { GtProcessService } from '../gtProcess.service';
 import lodash from 'lodash';
@@ -29,25 +18,23 @@ import { map } from 'rxjs/operators';
 import { uiLayoutUtils } from 'src/sm_client/app/utils/uiLayoutUtils';
 import { frmtDateToDate } from 'src/sm_client/app/utils/dateUtils';
 import { NotificationService } from 'src/sm_client/app/common/notification/notification.svc';
+import { TipAttachmentBarComponent } from '../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
 
 @Component({
 	selector: 'gt-process-list',
 	templateUrl: './gtProcessIdent.html'
   })
-export class GtProcessIdent extends GtProcessCommonController implements OnInit, OnDestroy, AfterViewInit {
+export class GtProcessIdent extends GtProcessCommonController implements OnInit, OnDestroy {
     gtProcessIdentService: GtProcessIdentService;
     domain: GtProcessDomain;
     dataService: DataService;
     vari: any[];
-    gridInfo: CodeMaintenanceGridInfo<TempEmptyModel> = {};
     @ViewChild(TipZoomMemoFormComponent) zoomMemoForm: TipZoomMemoFormComponent;
-    $state: any;
     sro: boolean;
-    codeMaintenanceListComponent: any;
     commentAttachSettings: { isViewOnly: boolean; moduleType: string; canInsertAttachment: boolean; maxAttachmentSize: number; allowProprietary: boolean; canShowProprietary: boolean; businessUnit: string; attachmentGrp: number; viewingDoc: boolean; };
     criticalView: TipQaUiElement[] = [];
     commentsView: TipQaUiElement[] = [];
-    zoomElement: any;
+    zoomElement: TipQaUiElement;
 
     constructor(gtProcessIdentService: GtProcessIdentService, 
             gtProcessDomain: GtProcessDomain, tipSharedService: TipSharedService, gtProcessService: GtProcessService,public notificationService: NotificationService) {
@@ -75,7 +62,7 @@ export class GtProcessIdent extends GtProcessCommonController implements OnInit,
         } );
 
         this.subscribeToEventQueueService(this.domain as any, 'GT_PROCESS_CHANGED', function () {
-            self.$state.go(self.$state.current, {}, { "reload": self.$state.current });
+            self.tipSharedService.uiRouter.stateService.go("app.gtprocess.gtprocessident",{},{"reload": "app.gtprocess.gtprocessident"});
         } );
 
         this.sro = true;
@@ -114,9 +101,9 @@ export class GtProcessIdent extends GtProcessCommonController implements OnInit,
         self.updateViews(self);
     }
     
-    ngAfterViewInit() {
+    // ngAfterViewInit() {
 
-    }
+    // }
 
     ngOnDestroy(): void {
         super.onDestroy();
@@ -532,6 +519,7 @@ export class GtProcessIdent extends GtProcessCommonController implements OnInit,
         self.lookUpUIElementById = uiLayoutUtils.createAndLoadLookUpMap(combinedArrayOfAllSection);
         self.commentAttachSettings.attachmentGrp = self.domain.gtProcessIdent.attachmentGrp;
         this.domain.allAttachmentBarSettings = this.getAllAttachmentBarSettings();
+        this.domain.allAttachmentBar = this.getAllAttachmentBar();
         $("#commentText").attr('contenteditable', 'false');
         setTimeout(function () {
             self.dataLoading = false;
@@ -560,6 +548,13 @@ export class GtProcessIdent extends GtProcessCommonController implements OnInit,
                 });
             }
         }
+    }
+    
+    getAllAttachmentBar(): TipAttachmentBarComponent[] {
+        let attachmentBarArray : TipAttachmentBarComponent[] = [];
+        this.criticalView.forEach(element => attachmentBarArray.push(element.attachmentBarComponent));
+        this.commentsView.forEach(element => attachmentBarArray.push(element.attachmentBarComponent));
+        return attachmentBarArray;
     }
 
     getAllAttachmentBarSettings () {

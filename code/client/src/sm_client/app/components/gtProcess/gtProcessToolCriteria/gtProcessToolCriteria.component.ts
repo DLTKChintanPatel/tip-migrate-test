@@ -8,7 +8,7 @@ import { GtProcessToolCriteriaService } from './gtProcessToolCriteria.service';
 import {GtProcessDomain} from '../gtProcess.domain';
 import moment from 'moment';
 import DataService from 'src/sm_client/app/common/dataservice/dataService';
-import { saveAttachmentBars, cancelAttachmentBars } from '../../attachmentBar/attachmentBar';
+import { saveAttachmentBars} from '../../attachmentBar/attachmentBar';
 import $log from 'hlog';
 import { GenericCodeMaintenanceQueryComponent } from '../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQuery.component';
 import { GtProcessCommonController } from '../gtProcessCommon.controller';
@@ -32,11 +32,15 @@ import { DxHtmlEditorComponent } from 'devextreme-angular';
 import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent } from 'src/sm_client/app/utils/dxUtils/dxHtmlUtils';
 import { hideModal, showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
 import { DeleteGtProcessRowRequestDTO } from 'src/sm_client/app/common/dataservice/dto/deleteGtProcessRowRequestDTO.model';
-import angular from 'angular';
 import { CleanUpEvents, StateTransitionInfo } from '../../baseComponent.controller';
 import { TipAuditTrailComponent } from '../../tipProcessComponents/tip-audit-trail/tip-audit-trail.component';
 import { NotificationService } from 'src/sm_client/app/common/notification/notification.svc';
 import { firstValueFrom } from 'src/sm_client/app/utils/observableUtils';
+import { gtToolCriteriaDTO } from 'src/sm_client/app/common/dataservice/dto/gtToolCriteriaDTO.model';
+import { GtResultToolUsage } from 'src/sm_client/app/common/dataservice/domain/gtResultToolUsage.model';
+import dxDataGrid from 'devextreme/ui/data_grid';
+import { GFindingCodes } from 'src/sm_client/app/common/dataservice/domain/gFindingCodes.model';
+import { GActionCodes } from 'src/sm_client/app/common/dataservice/domain/gActionCodes.model';
 
 @Component({
 	selector: 'gt-process-query',
@@ -57,29 +61,29 @@ export class GtProcessToolCriteria extends GtProcessCommonController implements 
     gtToolCriteriaGridData: any[];
     transparentImage: string;
     inspectionImage: any;
-    futureRowIndex: any;
+    futureRowIndex: number;
     gtToolUsageGridContainer: string;
     gtCriteriaGridContainer: string;
     gtToolListingGridContainer: string;
     reqToolListingData: any[];
     toolNumEntry: { toolNum: string; toolNumDesc: string; toolBeingValidated: boolean; };
-    criteriaToolUsageData: any[];
-    gtCritToolData: any[];
+    criteriaToolUsageData: GtResultToolUsage[];
+    gtCritToolData: GtResultToolUsage[];
     validationData: any;
     validatingSkillLevel: boolean;
     validatingSkillLevelValue: any;
     validatingSkillLevelValueSn: any;
     findFormLoaded: any;
     selectedCriteria: any = {};
-    screenViewOnly: any;
-    loggedInUserSkillLevels: any[];
+    screenViewOnly: boolean;
+    loggedInUserSkillLevels: string[];
     resultRemarksAttachSettings: TipAttachmentSettings;
     gtToolCriteriaGridConfig: TipGridConfig<any>;
     gtToolCriteriagridCanEdit: boolean;
-    gridInstance: any;
+    gridInstance : dxDataGrid<any, any>;
     selectedRowIndex: number;
-    findingList: any;
-    actionList: any;
+    findingList: GFindingCodes[];
+    actionList: GActionCodes[];
     showInspectionText: boolean;
     instructionAttachSettings: TipAttachmentSettings;
     instructionEditAttachSettings: TipAttachmentSettings;
@@ -179,7 +183,7 @@ export class GtProcessToolCriteria extends GtProcessCommonController implements 
 
         this.subscribeToEventQueueService(this.domain as any, 'GT_PROCESS_CHANGED', function () {
             self.domain.resetToolCriteria();
-            //self.$state.go(self.$state.current, {}, { "reload": self.$state.current });
+            self.tipSharedService.uiRouter.stateService.go("app.gtprocess.gtprocesstoolcriteria",{},{"reload": "app.gtprocess.gtprocesstoolcriteria"});
         } );
     }
 
@@ -731,6 +735,7 @@ export class GtProcessToolCriteria extends GtProcessCommonController implements 
         this.setupAttachBars( this.resultRemarksAttachSettings );
         this.setupAttachBars( this.instructionEditAttachSettings );
         this.domain.allAttachmentBarSettings = [ this.resultRemarksAttachSettings ];
+        this.domain.allAttachmentBar = [this.instructionAttachmentBar,this.resultRemarksAttachmentBar,this.instructionEditAttachmentBar];
     }
 
     handleKeys(e, args) {
@@ -912,7 +917,7 @@ export class GtProcessToolCriteria extends GtProcessCommonController implements 
             input.focus();
         }
         input.scrollTop = scrollPos;
-        $log.info( angular.element( input ).val() );
+        $log.info( $( input ).val() );
         this.gtToolCriteriaGridData[this.selectedRowIndex].resultText = input.value || '';
         this.gtToolCriteriaGridData[this.selectedRowIndex].isResultTextRevised = true;
         this.gtToolCriteriaGridData[this.selectedRowIndex].isEdited = true;
@@ -952,7 +957,7 @@ export class GtProcessToolCriteria extends GtProcessCommonController implements 
         //copy the values from the current row.
         $log.info( "Insert row.  Previous row is:", this.selectedCriteria );
 
-        var newRow = lodash.merge( {}, this.gtToolCriteriaGridData[this.selectedRowIndex] ); //SHALLOW COPY the row.
+        var newRow : any = lodash.merge( {}, this.gtToolCriteriaGridData[this.selectedRowIndex] ); //SHALLOW COPY the row.
         this.appendMeasurement( newRow, this.selectedRowIndex );
         newRow.isNewMeasurement = true;
         // ToDo save method
@@ -1634,7 +1639,7 @@ export class GtProcessToolCriteria extends GtProcessCommonController implements 
                 this.messageDialogBoxService.show(this.getVariMessage(message), MESSAGE_DIALOG_BOX.OK);
             } else {
                 this.actionList = data.actionCodeList;
-                this.actionList.push("");
+                this.actionList.push({});
                 this.actionList.sort();
             }
         });
@@ -1651,7 +1656,7 @@ export class GtProcessToolCriteria extends GtProcessCommonController implements 
                 this.messageDialogBoxService.show(this.getVariMessage(message), MESSAGE_DIALOG_BOX.OK);
             } else {
                 this.findingList = data.findingCodeList;
-                this.findingList.push("");
+                this.findingList.push({});
                 this.findingList.sort();
             }
         });
