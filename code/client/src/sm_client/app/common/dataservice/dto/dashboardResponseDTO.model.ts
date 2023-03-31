@@ -1,8 +1,9 @@
 import { BaseDTO } from '../dto/baseDTO.model';
 import { DashboardFieldDTO } from '../dto/dashboardFieldDTO.model';
 import { QueryTypeDTO } from '../dto/queryTypeDTO.model';
-import { QueryCriteria } from '../util/queryCriteria.model';
 import { FieldOperatorDTO } from './fieldOperatorDTO.model';
+import { QueryCriteria } from './queryCriteria.model';
+
 export interface DashboardResponseDTO extends BaseDTO {
     query?: string;
     itemId?: number;
@@ -25,7 +26,7 @@ export interface DashboardResponseDTO extends BaseDTO {
     gDashboardChartPK?: number;
     executeBusinessUnit?: string;
     fields?: DashboardFieldDTO[];
-    fieldOperators?: Map<string, FieldOperatorDTO[] >;
+    fieldOperators?: Map<string, FieldOperatorDTO[]>;
     queryTypes?: QueryTypeDTO[];
     columnList?: number[];
     conditions?: QueryCriteria[];

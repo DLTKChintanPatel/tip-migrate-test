@@ -5,8 +5,8 @@ import { CellClickEvent, Column as DxGridColumn, ContentReadyEvent,
     ExportingEvent, InitNewRowEvent, KeyDownEvent, RowClickEvent,
     RowInsertedEvent, RowInsertingEvent, RowRemovedEvent, RowUpdatedEvent,
     SelectionChangedEvent, RowPreparedEvent, CellPreparedEvent, RowUpdatingEvent,
-    RowValidatingEvent, DisposingEvent, RowRemovingEvent,
-    EditCanceledEvent, OptionChangedEvent } from "devextreme/ui/data_grid";
+    RowValidatingEvent, DisposingEvent, RowRemovingEvent,InitializedEvent,
+    EditCanceledEvent, OptionChangedEvent, EditorPreparedEvent } from "devextreme/ui/data_grid";
 import { CommonStateStoringConfig, CommonToolbarConfig } from "../abstracts/tip-dx-list-helper";
 import DevExpress from "devextreme";
 
@@ -63,6 +63,7 @@ export type SelectionConfig = {
 export type PagingConfig = {
     enabled?: DxoPagingComponent["enabled"]
     pageSize?: DxoPagingComponent["pageSize"]
+ 
 }
 export type ScrollingConfig = {
     mode?: DxoScrollingComponent["mode"];
@@ -118,7 +119,6 @@ export type TipGridConfig<TRowData> = {
 	onRowInserted?: ($event: RowInsertedEvent) => any;
 	onRowInserting?: ($event: RowInsertingEvent) => any;
 	onRowRemoved?: ($event: RowRemovedEvent) => any;
-    onRowRemoving?: ($event: RowRemovingEvent) => any;
 	onRowUpdated?: ($event: RowUpdatedEvent) => any;
 	onRowUpdating?: ($event: RowUpdatingEvent) => any;
     onSelectionChanged?: ($event: SelectionChangedEvent) => any;
@@ -126,9 +126,12 @@ export type TipGridConfig<TRowData> = {
 	onCellPrepared?: ($event: CellPreparedEvent) => any;
 	onRowValidating?: ($event: RowValidatingEvent) => any;
     onDisposing?:($event: DisposingEvent) => any;
-    onEditorPrepared?: ($event: RowValidatingEvent) => any;
     onEditCanceled?:($event: EditCanceledEvent) => any;
+    onEditorPrepared?: ($event: EditorPreparedEvent) => any;
+    onRowRemoving?: ($event: RowRemovingEvent) => any;
     onOptionChanged?:($event: OptionChangedEvent) => any;
+    onInitialized?: ($event: InitializedEvent) => any;
+
     // Other types
     columnChooser?: ColumnChooser,
     export?: ExportConfig,

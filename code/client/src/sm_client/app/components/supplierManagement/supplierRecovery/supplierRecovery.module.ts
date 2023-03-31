@@ -6,7 +6,7 @@ import { FormsModule } from "@angular/forms";
 import { UIRouterModule } from "@uirouter/angular";
 import { DxHtmlEditorModule } from "devextreme-angular";
 import { CorrectiveActionFindFormModule } from "../../common/findFormAngular/correctiveActionFindForm/correctiveActionFindForm.module";
-import { FindFormModule } from "../../common/findFormAngular/findForm/findForm.module";
+import { FindFormModule } from "../../common/findFormAngular/genericFindForm/findForm.module";
 import { SupplierFindFormModule } from "../../common/findFormAngular/supplierFindForm/supplierFindForm.module";
 import { TipInfoDrilldownModule } from "../../common/tipInfoDrilldown/tipInfoDrilldown.module";
 import { GridModule } from "../../tipBasicComponents/grid/grid.module";

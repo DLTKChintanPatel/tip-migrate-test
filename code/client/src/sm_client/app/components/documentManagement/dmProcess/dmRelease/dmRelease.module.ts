@@ -10,6 +10,8 @@ import { DmRelease } from "./dmRelease.component";
 import { dmReleaseState } from "./dmRelease.state";
 import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
 import { TipAuditTrailModule } from '../../../tipProcessComponents/tip-audit-trail/tip-audit-trail.module';
+import { CustomerFindFormModule } from '../../../common/findFormAngular/customerFindForm/customerFindForm.module';
+import { SupplierFindFormModule } from '../../../common/findFormAngular/supplierFindForm/supplierFindForm.module';
 
 @NgModule({
     imports: [
@@ -22,6 +24,8 @@ import { TipAuditTrailModule } from '../../../tipProcessComponents/tip-audit-tra
       TipAttributeDirectivesModule,
       TipAuditTrailModule,
       DxTextBoxModule,
+      CustomerFindFormModule,
+      SupplierFindFormModule,
       UIRouterModule.forChild({
         states: [
           dmReleaseState

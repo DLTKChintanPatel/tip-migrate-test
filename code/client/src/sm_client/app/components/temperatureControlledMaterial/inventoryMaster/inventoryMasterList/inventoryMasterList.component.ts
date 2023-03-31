@@ -64,6 +64,8 @@ export class InventoryMasterListComponent extends InventoryMasterCommonControlle
     inventoryMasterMassListGridConfig: TipGridConfig<TCMInventoryRecordDTOExtenedType>;
     inventoryMasterListGridHelper: GridHelper;
     inventoryMasterMassListGridHelper: GridHelper;
+    preReleaseNumberUpdate: string;
+    clearPreReleaseNumber: string;
 
     @ViewChild(GridComponent) inventoryMasterListGridComponent: GridComponent;
     @ViewChild(GridComponent) inventoryMasterMassListGridComponent: GridComponent;
@@ -357,6 +359,8 @@ export class InventoryMasterListComponent extends InventoryMasterCommonControlle
         this.showWarningMsgForRequalification = false;
         this.increaseRemRoomMins = false;
         this.decreaseRemRoomMins = true;
+        this.preReleaseNumberUpdate = null;
+        this.clearPreReleaseNumber = "F";
     }
 
     getInventoryMasterMassUpdateListGridConfig(self) {
@@ -471,7 +475,9 @@ export class InventoryMasterListComponent extends InventoryMasterCommonControlle
                         (this.increaseRemRoomMins ? this.remainingRoomMinutesUpdate : (-1 * this.remainingRoomMinutesUpdate))
                         : this.remainingRoomMinutesUpdate,
                     "massUpdateType": this.massUpdateType,
-                    "commentUpdated": true
+                    "commentUpdated": true,
+                    "preReleaseNumber":      this.preReleaseNumberUpdate,
+                    "clearPreReleaseNumber": this.clearPreReleaseNumber
                 };
                 this.inventoryMasterListService.massUpdateInventoryList(params).subscribe(data =>{
                     if (data.message) {
@@ -479,6 +485,7 @@ export class InventoryMasterListComponent extends InventoryMasterCommonControlle
                     } else {
                         this.updateGridData(data.updatedInfo);
                         hideModal("#inventoryMassUpdateModal");
+                        this.resetMassUpdateData();
                         this.tipSharedService
                             .messageDialogBoxService
                             .show(this.getVariMessage(this.massUpdateType == "update" ? 
@@ -505,6 +512,7 @@ export class InventoryMasterListComponent extends InventoryMasterCommonControlle
                     this.domain.currentInventoryMasterListGridResults[index].shelfLifeWipExpirationDate = element.shelfLifeWipExpirationDate;
                     this.domain.currentInventoryMasterListGridResults[index].remainingRoomMinutes = element.remainingRoomMinutes;
                     this.domain.currentInventoryMasterListGridResults[index].requalificationPerformed = element.requalificationPerformed;
+                    this.domain.currentInventoryMasterListGridResults[index].preReleaseNumber = element.preReleaseNumber;
                 }
 
                 index = this.domain.inventoryMasterListGridData.findIndex(item => item.tcmInventoryPk == element.tcmInventoryPk);
@@ -522,6 +530,7 @@ export class InventoryMasterListComponent extends InventoryMasterCommonControlle
                     this.domain.inventoryMasterListGridData[index].shelfLifeWipExpirationDate = element.shelfLifeWipExpirationDate;
                     this.domain.inventoryMasterListGridData[index].remainingRoomMinutes = element.remainingRoomMinutes;
                     this.domain.inventoryMasterListGridData[index].requalificationPerformed = element.requalificationPerformed;
+                    this.domain.inventoryMasterListGridData[index].preReleaseNumber = element.preReleaseNumber;
                 }
             });
         }

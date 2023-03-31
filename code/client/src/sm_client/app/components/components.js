@@ -29,7 +29,7 @@ import './codeMaintenance/codeMaintenance';
 //import './codeMaintenance/itemMaster/itemMaster';
 import './auditAdministration/auditAdministration';
 // import './correctiveAction/correctiveAction';
-import './sourceInspection/sourceInspection';
+// import './sourceInspection1/sourceInspection';
 //import './processMonthlyResults/processMonthlyResults';
 import './supplierMaster/supplierMaster';
 // import './shopFloorExecution/shopFloorExecution';
@@ -56,7 +56,7 @@ import './accessControl/accessControl';
 //import './receivingInspection/receivingInspection';
 //import './receivingInspection/riReports/riWarning/riWarning.state';
 // import './auditAdministration/auditTypeToCommonCrit/amAuditTypeToCommonRelation';
-import './auditAdministration/commodityToCommonCrit/amCommodityToCommonRelation';
+// import './auditAdministration/commodityToCommonCrit/amCommodityToCommonRelation';
 // import './riAdministration/riFai/riFai.js';
 // import './riAdministration/riCommonCriteria/riCommonCriteria';
 // import './riMaintenance/riMaintenance';
@@ -151,7 +151,7 @@ import fmeEscalation from './failureModeEffects/fmeAdministration/fmeGeneral/fme
 //import changeManagement from './changeManagement/changeManagement';
 //import cmReports from './changeManagement/cmReports/cmReports';
 //import events from './codeMaintenance/events/events.module';
-import logEvents from './logEvents/logEvents';
+//import logEvents from './logEvents/logEvents';
 //import consumableTransaction from './gageAndTool/process/transactions/consumableTransaction/consumableTransaction';
 //import reorderPoint from './codeMaintenance/reorderPoint/reorderPoint';
 
@@ -180,7 +180,7 @@ export default angular.module('app.components', [
     'app.codemaintenance',
     'app.auditadministration',
     // 'app.correctiveaction',
-    'app.sourceinspection',
+    // 'app.sourceinspection',
     //'app.processmonthlyresults',
     'app.suppliermaster',
     'app.suppliermanagement',
@@ -211,7 +211,7 @@ export default angular.module('app.components', [
     'app.accessControl',
    // 'app.receivinginspection',
     // 'app.amaudittypetocommonrelation',
-    'app.amcommoditytocommonrelation',
+    // 'app.amcommoditytocommonrelation',
     //'app.assetstatus',
     // 'app.amcommoncriteria',
     // 'app.auditobjectivecomments',
@@ -318,7 +318,7 @@ export default angular.module('app.components', [
     //changeManagement.name,
     //events.name,
     dmViewer.name,
-    logEvents.name,
+    //logEvents.name,
     //cmReports.name,
     //consumableTransaction.name,
     //reorderPoint.name,

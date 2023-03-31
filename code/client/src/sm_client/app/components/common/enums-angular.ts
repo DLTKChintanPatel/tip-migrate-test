@@ -1319,6 +1319,21 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
   ITEM_MASTER_PIVOT_CONTAINER = "itemMasterPivotContainer",
   ITEM_MASTER_PIVOT_GENERIC_NAME = "itemMasterPivotGenName",
 
+
+  // SI -> Log Events
+  LOG_EVENTS_GRID_CONTAINER = "logEventsGridContainer",
+  LOG_EVENTS_GRID_GENERIC_NAME = "logEventsGridGenericName",
+  LOG_EVENTS_LOG_EVENT_LIST_GRID_CONTAINER = "logEventsLogEventsGridContainer",
+  LOG_EVENTS_LOG_EVENT_LIST_GENERIC_NAME = "logEventsLogEventsGridGenericName",
+
+  // Log Events Header Interval Control List Grid
+  HEADER_INTERVAL_CONTROL_LIST_GRID_CONTAINER = 'headerIntervalControlListGridContainer',
+  HEADER_INTERVAL_CONTROL_LIST_GRID_GENERIC_NAME = 'headerIntervalControlListGridGenericName',
+
+  // Event Type List Grid
+  EVENT_TYPE_LIST_GRID_CONTAINER = 'eventTypeListGridContainer',
+  EVENT_TYPE_LIST_GRID_GENERIC_NAME = 'eventTypeListGridGenericName',
+
   // RI -> Common Criteria
     RI_COMMON_COMMODITY_REL_LIST_GRID_CONTAINER = "riCommonCommodityRelListGridContainer",
     RI_COMMON_COMMODITY_REL_LIST_GENERIC_NAME = "riCommonCommodityRelListGenericName",
@@ -1577,6 +1592,12 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
   SPECIFIC_CALIBRATION_COPY_WIZ_CURR_SELECT_GENERIC_NAME = 'specificCalibrationCopyWizCurrSelectGenericName',
   SPECIFIC_CALIBRATION_COPY_WIZ_PREV_DATA_GRID_CONTAINER = 'specificCalibrationCopyWizPrevDataGridContainer',
   SPECIFIC_CALIBRATION_COPY_WIZ_PREV_DATA_GENERIC_NAME = 'specificCalibrationCopyWizPrevDataGenericName',
+ 
+ // TCM > Material Allocation
+  MATERIAL_ALLOCATION_UPPER_GRID = 'materialAllocationUpperGrid',
+  MATERIAL_ALLOCATION_LOWER_GRID = 'materialAllocationLowerGrid',
+  DUPLICATE_INVENTORY_FOR_MAT_ALLOC_GRID_CONTAINER = 'duplicateInventoryForMatAllocGridContainer',
+  DUPLICATE_INVENTORY_FOR_MAT_ALLOC_GRID_GENERIC_NAME = 'duplicateInventoryForMatAllocGridGenericName',
 
   // SN Parameters grid
   SN_PARAMS_LIST_GRID_CONTAINER = "snParametersListGridContainer",
@@ -1586,8 +1607,10 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
 
   EXPORT_IMPORT_LOG_GRID_CONTAINER = "exportImportLogGridContainer",
 
-   DATAMANAGER_GRID_GENERIC_NAME = 'datamanagergrid',
-   CHARTWIZARD_GRID_GENERIC_NAME = 'chartwizardgrid',
+  SOURCE_INSPECTION_LIST_GENERIC_NAME = "siList",
+   
+  DATAMANAGER_GRID_GENERIC_NAME = 'datamanagergrid',
+  CHARTWIZARD_GRID_GENERIC_NAME = 'chartwizardgrid',
 
 }
 
