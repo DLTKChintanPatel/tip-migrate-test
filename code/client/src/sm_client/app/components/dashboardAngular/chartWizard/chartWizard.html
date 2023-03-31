@@ -64,7 +64,7 @@
                     </div>
                 <div class="form-group col-md-4">
                     <label for="dataSource" class="label-block"> {{ vari[0].DATASET }} </label>
-                    <select class="form-control" [(ngModel)]="addChart.queryId" (ngModelChange)="onChangeOfDataset(option);" ng-options="option.itemId as option.description for option in queries | orderBy:'description'"></select>
+                    <select class="form-control" [(ngModel)]="addChart.queryId" (ngModelChange)="onChangeOfDataset()" ng-options="option.itemId as option.description for option in queries | orderBy:'description'"></select>
                 </div>
             </form>
             <hr/>

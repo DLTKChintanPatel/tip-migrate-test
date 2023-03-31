@@ -17,7 +17,6 @@ import { TipQaUiElement } from "../../tipBasicComponents/tip-qa-ui/tip-qa-ui.typ
 import { CellClickEvent } from "devextreme/ui/data_grid";
 import { QueryTypeDTO } from "src/sm_client/app/common/dataservice/dto/queryTypeDTO.model";
 import { QFieldDTO } from "src/sm_client/app/common/dataservice/dto/qFieldDTO.model";
-import { QueryOperationDTO } from "src/sm_client/app/common/dataservice/dto/queryOperationDTO.model";
 import { QueryCriteria } from "src/sm_client/app/common/dataservice/util/queryCriteria.model";
 import { uiLayoutUtils } from "src/sm_client/app/utils/uiLayoutUtils";
 import { DashboardQueryDTO } from "src/sm_client/app/common/dataservice/dto/dashboardQueryDTO.model";
@@ -48,7 +47,7 @@ export class DataManagerComponent extends BaseComponentController implements OnI
     plusButtonClicked: boolean;
     lastClickedCell: CellClickEvent;
     fieldsForQueryType: QFieldDTO[];
-    fieldOperators: Array<QueryOperationDTO>;
+    fieldOperators: Array<any>;
     queryConditions: QueryCriteria[];
     dataSourcesData: QueryTypeDTO[];
     frequencyOptions: { displayLabel: string; value: string; }[];

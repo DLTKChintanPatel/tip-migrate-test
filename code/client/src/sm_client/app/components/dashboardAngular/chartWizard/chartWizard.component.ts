@@ -230,7 +230,7 @@ export class ChartWizardComponent extends BaseComponentController implements OnI
             });
     }
 
-    onChangeOfDataset(selQuery) {
+    onChangeOfDataset() {
         var selectedQuery = this.queries.filter(function (rec) {
             return rec.itemId === this.addChart.queryId;
         })[0];

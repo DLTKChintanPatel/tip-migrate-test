@@ -8,6 +8,8 @@ import { TipAttributeDirectivesModule } from '../../common/tipAttributeDirective
 import { DxChartModule, DxCircularGaugeModule } from 'devextreme-angular';
 import { FormsModule } from '@angular/forms';
 import { LoginIdFindFormModule } from '../common/findFormAngular/loginIdFindForm/loginIdFindForm.module';
+import { ChartWizardModule } from './chartWizard/chartWizard.module';
+import { DataManagerModule } from './dataManager/dataManager.module';
 
 @NgModule({
     imports: [ 
@@ -18,6 +20,8 @@ import { LoginIdFindFormModule } from '../common/findFormAngular/loginIdFindForm
         DxChartModule,
         DxCircularGaugeModule,
         LoginIdFindFormModule,
+        DataManagerModule,
+        ChartWizardModule,
         UIRouterModule.forChild({
             states: [
                 dashboardState

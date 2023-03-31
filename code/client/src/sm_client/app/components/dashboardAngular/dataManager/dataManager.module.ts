@@ -25,5 +25,5 @@ import { FormsModule } from '@angular/forms';
     ],
     declarations: [DataManagerComponent]
 })
-class DataManagerMOdule { }
-export { DataManagerMOdule };
+class DataManagerModule { }
+export { DataManagerModule };
