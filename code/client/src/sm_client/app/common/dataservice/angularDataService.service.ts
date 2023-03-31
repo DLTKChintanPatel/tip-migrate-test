@@ -2663,6 +2663,12 @@ import { GtStdUsedRequestListDTO } from './dto/gtStdUsedRequestListDTO.model';
 import { GtStdUsedRequestDTO } from './dto/gtStdUsedRequestDTO.model';
 import { GtMasterUsageResponseListDTO } from './dto/gtMasterUsageResponseListDTO.model';
 import { GtMasterUsageRequestDTO } from './dto/gtMasterUsageRequestDTO.model';
+import {TraceableIndenturedListsRequestDTO} from "./dto/traceableIndenturedListsRequestDTO.model";
+import {updateGSerialAssignRequestDTO} from "./dto/updateGSerialAssignRequestDTO.model";
+import {updateGSerialAssignResponse} from "./dto/updateGSerialAssignResponse.model";
+import {TraceableIndenturedViewRequestDTO} from "./dto/traceableIndenturedViewRequestDTO.model";
+import {TraceableIndenturedViewResponseDTO} from "./dto/traceableIndenturedViewResponseDTO.model";
+import {TraceableIndenturedListsResponseDTO} from "./dto/traceableIndenturedListsResponseDTO.model";
 
 
 const HTTP = new WeakMap();
@@ -11437,7 +11443,7 @@ getSecGrpToRskTypeRelList(params: SecGrpRelListRequestDTO) {
     updateWarehouseItemRelations(params: WarehouseMassUpdateRequestDTO) {
         return this.doPut<SuccessDTO>("cm/updateWarehouseItemRelations", params);
     }
-    
+
     getSupplierDashboard(params: SupplierDashboardRequestDTO) {
         return this.doPut<SupplierDashboardReponseDTO>('dashboard/getSupplierRatingSummary', params);
     }
@@ -11481,7 +11487,7 @@ getSecGrpToRskTypeRelList(params: SecGrpRelListRequestDTO) {
         request.masterBusinessUnit = params.masterBusinessUnit;
         return this.doPut<WorkOrderSerialsAndStatusResponseDTO>('sfs/getWorkOrderSerialsAndStatus', request);
     }
-    
+
     getDashboardPreferences(params: DashboardQueryDTO) {
         return this.doPut<ChartDTO[]>('dashboard/getDashboardPreferences', params);
     }
@@ -11581,7 +11587,7 @@ getSecGrpToRskTypeRelList(params: SecGrpRelListRequestDTO) {
     queryGtMaster(params: QueryRequestDTO) {
         return this.doPut<GtMasterResponseListDTO>("gt/queryGtMaster", params);
     }
-    
+
     getgtMasterRevisiomHistory(params: GtMasterHistRequestDTO) {
         return this.doPut<GtMasterHistResponseListDTO>("gt/getGtMasterHist", params);
     }
@@ -11620,6 +11626,18 @@ getSecGrpToRskTypeRelList(params: SecGrpRelListRequestDTO) {
 
     getGtMasterToolUsage(params: GtMasterUsageRequestDTO) {
         return this.doPut<GtMasterUsageResponseListDTO>("gt/getGtMasterUsage", params);
+    }
+
+    getTraceableIndenturedLists(params : TraceableIndenturedListsRequestDTO) {
+        return this.doPut<TraceableIndenturedListsResponseDTO>('getTraceableIndenturedLists', params);
+    }
+
+    getTcManageIndentureList(params : TraceableIndenturedViewRequestDTO) {
+        return this.doPut<TraceableIndenturedViewResponseDTO>('getTraceableIndenturedView', params);
+    }
+
+    updateGSerialAssign(params : updateGSerialAssignRequestDTO ) {
+        return this.doPut<updateGSerialAssignResponse>('serial/updateGSerialAssign', params);
     }
 }
 
