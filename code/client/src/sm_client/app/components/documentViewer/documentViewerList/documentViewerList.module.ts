@@ -3,7 +3,7 @@ import { UIRouterModule } from "@uirouter/angular";
 
 import { documentViewerListState } from './documentViewerList.state';
 import { DocumentViewerList } from './documentViewerList.component';
-import { GenericCodeMaintenanceListModule } from "../../genericCodeMaintenance/genericCodeMaintenanceList/genericCodeMaintenanceList.module";
+import { GenericCodeMaintenanceListModule } from "../genericCodeMaintenance/genericCodeMaintenanceList/genericCodeMaintenanceList.module";
 
 @NgModule({
   imports: [
