@@ -1,5 +1,5 @@
 // LINT_TAG 73044CD61BB74194453CFAE70F8D74A9F5A086960EAC24EE9166F255294B933F
-import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
+import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { UIRouter } from '@uirouter/angular';
 import { ProjectToNcrApprovalRelationResultService } from './projectToNcrApprovalRelationResult.service';
@@ -28,7 +28,7 @@ import { NcGeneralProjectDataDTO } from 'src/sm_client/app/common/dataservice/dt
     selector: 'project-to-ncr-approval-relation-form-view',
     templateUrl: './projectToNcrApprovalRelationResult.html'
 })
-export class ProjectToNcrApprovalRelationResult extends BaseComponentController implements OnInit, OnDestroy {
+export class ProjectToNcrApprovalRelationResult extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
     projectToNcrApprovalRelationResultService: ProjectToNcrApprovalRelationResultService;
     dataService: DataService;
     domain: ProjectToNcrApprovalRelationDomain;
@@ -154,7 +154,7 @@ export class ProjectToNcrApprovalRelationResult extends BaseComponentController 
                 $log.info('projectNcrApprovalData: ', data);
                 if (data.message) {
                     this.warningMessage = data.message;
-                    this.messageDialogBoxService.show(this.warningMessage, MESSAGE_DIALOG_BOX.OK);
+                    this.messageDialogBoxService.show(this.getVariMessage(this.warningMessage), MESSAGE_DIALOG_BOX.OK);
                 } else {
                     if (data.projectNcrApprovalData) {
                         this.domain.projectNcrApprovalData = data.projectNcrApprovalData;
@@ -503,7 +503,7 @@ export class ProjectToNcrApprovalRelationResult extends BaseComponentController 
                 $log.info('projectNcrApprovalData: ', data);
                 if (data.message) {
                     this.warningMessage = data.message;
-                    this.messageDialogBoxService.show(this.warningMessage, MESSAGE_DIALOG_BOX.OK);
+                    this.messageDialogBoxService.show(this.getVariMessage(this.warningMessage), MESSAGE_DIALOG_BOX.OK);
                 } else {
                     if (data.projectNcrApprovalData) {
                         this.domain.projectNcrApprovalData = data.projectNcrApprovalData;

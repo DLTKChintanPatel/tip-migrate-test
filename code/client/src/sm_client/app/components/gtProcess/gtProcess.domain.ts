@@ -13,6 +13,11 @@ import { GtResultToolUsage } from '../../common/dataservice/domain/gtResultToolU
 import { GtCritRequiredTools } from '../../common/dataservice/domain/gtCritRequiredTools.model';
 import { GtProcessItemDTO } from '../../common/dataservice/dto/gtProcessItemDTO.model';
 import { QueryBuilderQueryType } from '../tipBasicComponents/query-builder/query-builder.types';
+import { TipAttachmentBarComponent, TipAttachmentSettings } from '../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
+import { GtStatus } from '../../common/dataservice/domain/gtStatus.model';
+import { GOperationStatus } from '../../common/dataservice/domain/gOperationStatus.model';
+import { GtCalRecord } from '../../common/dataservice/domain/gtCalRecord.model';
+import { NcPwadmin } from '../../common/dataservice/domain/ncPwadmin.model';
 import { GtType } from '../../common/dataservice/domain/gtType.model';
 import { NcPwadmin } from '../../common/dataservice/domain/ncPwadmin.model';
 import { TipAttachmentBarComponent } from '../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
@@ -21,14 +26,12 @@ import { GtCalRecord } from '../../common/dataservice/domain/gtCalRecord.model';
 
 
 
-
-
 export type GtProcessDomainEventTypes = DomainEventTypes | 'GT_PROCESS_CHANGED'
 | 'RECORD_CHANGED'
 | 'SEND_QB_PREP'
 | 'PREP_QUERYBUILDER'
-| 'LANGUAGE_READY'
-;
+| 'CANCEL_DATA'
+| 'LANGUAGE_READY';
 
 @Injectable({
   providedIn: 'root',
@@ -48,32 +51,34 @@ export class GtProcessDomain extends EventQueueService<GtProcessDomainEventTypes
     gtCritRequiredTools: GtCritRequiredTools[];
     gtToolUsageData: GtResultToolUsage[];
     allSelectedListRows: any[];
-    listOfPreventStatusCode: any[];
-    statusList: any[];
+    listOfPreventStatusCode: string[];
+    statusList:  GtStatus[];
     currentGtGridResults: GtProcessItemDTO[];
-    allAttachmentBarSettings: any[];
+    allAttachmentBarSettings: TipAttachmentSettings[];
     validationMap: Map<any, any>;
     commentUpdated: boolean;
     attachmentUpdated: boolean;
     toolCriteriaOrg: gtToolCriteriaDTO[];
-    operationStatusList: any;
+    operationStatusList: GOperationStatus[];
     stateToReturn: any;
     viewOnlyUser: boolean;
-    criteriaTabName: any;
-    resultTabName: any;
+    gtType: import("c:/TipGit/iframe/src/sm_client/app/common/dataservice/domain/gtType.model").GtType;
+    criteriaTabName: string;
+    resultTabName: string;
     processChoice: string;
-    gtCalRecord: GtCalRecord;
-    gtProcessIdent: any;
+    gtCalRecord: import("c:/TipGit/iframe/src/sm_client/app/common/dataservice/domain/gtCalRecord.model").GtCalRecord;
+    gtProcessIdent: any
     currentGtRecordIndex: number;
-    recordLockStatusMessage: any;
+    recordLockStatusMessage: string;
     lockedByOther: boolean;
     currentProcessChoice: string;
+    ncPwadmin: NcPwadmin;
     tipDownloadFileComponent: TipDownloadFileComponent; 
-    locus: any;
+    locus: string;
     gtPreviewCriteria: any;
     gtProcessOrig: any;
-    tipEmailReportComponent: TipEmailReportComponent;
-    ipInspectMessage: any;
+    tipEmailReportComponent: import("c:/TipGit/iframe/src/sm_client/app/components/tipBasicComponents/tip-email-report/tip-email-report.component").TipEmailReportComponent;
+    ipInspectMessage: string;
     processChoices: {id: string, name: string}[];
     calStatusChoices: {id: string, name: string}[];
     calStatus: string;
@@ -85,9 +90,7 @@ export class GtProcessDomain extends EventQueueService<GtProcessDomainEventTypes
     gtProcessListGridState: any;
     qfQuery: QueryBuilderQueryType;
     lastQuery: QueryBuilderQueryType;
-    gtType: GtType; // TODO: not set
-    allAttachmentBarComponents: TipAttachmentBarComponent[]; // TODO: not set
-    ncPwadmin: NcPwadmin; // TODO: not set
+    allAttachmentBar: TipAttachmentBarComponent[];
 
 
     constructor () {
