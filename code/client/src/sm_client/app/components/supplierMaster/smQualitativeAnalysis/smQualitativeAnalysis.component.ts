@@ -85,7 +85,7 @@ export class SmQualitativeAnalysisComponent extends SupplierMasterCommonControll
         this.smQAGridData = [];
         this.smQAAuditGridData = [];
         this.originalSmQAGridData = [];
-        this.selectedQaRowIndex = null;
+        this.selectedQaRowIndex = -1;
         this.targetRow = null;
         this.selectedRow = {};
         this.selectedRowAudit = {};
@@ -131,7 +131,7 @@ export class SmQualitativeAnalysisComponent extends SupplierMasterCommonControll
                     this.uiRouter.stateService.go(this.stateName, {}, { "reload": this.stateName });
                 }
             }
-            this.selectedQaRowIndex = null;
+            this.selectedQaRowIndex = -1;
             this.loadQAData();
         });
 
@@ -266,17 +266,21 @@ export class SmQualitativeAnalysisComponent extends SupplierMasterCommonControll
         gridConfig.onContentReady = (e: ContentReadyEvent<SrQicRanks, SrQicRanks>) => {
             $log.info('onContentReady', e);
             superOnContentReady(e);
-            let keys: SrQicRanks[] = e.component.getSelectedRowKeys();
-            if (keys.length == 0 || this.selectedQaRowIndex == null) {
-                e.component.selectRowsByIndexes([0]);
-                this.selectedQaRowIndex = 0;
-            } else if (this.selectedQaRowIndex != null) {
-                e.component.selectRowsByIndexes([this.selectedQaRowIndex]);
+            if(lodash.size(this.smQAGridData)) {
+                let keys: SrQicRanks[] = e.component.getSelectedRowKeys();
+                if (keys.length == 0 || this.selectedQaRowIndex < 0) {
+                    e.component.selectRowsByIndexes([0]);
+                    this.selectedQaRowIndex = 0;
+                } else if (this.selectedQaRowIndex >= 0) {
+                    e.component.selectRowsByIndexes([this.selectedQaRowIndex]);
+                }
+            } else {
+                this.selectedQaRowIndex = -1;
             }
         };
         gridConfig.onCellClick = (e: CellClickEvent<SrQicRanks, SrQicRanks>) => {
             $log.info('onCellClick ', e);
-            this.selectedQaRowIndex = e.rowIndex;
+            this.selectedQaRowIndex = e.rowIndex ? e.rowIndex : -1;
             e.component.selectRows([e.key], false);
         };
         gridConfig.onSelectionChanged = (e: SelectionChangedEvent<SrQicRanks, SrQicRanks>) => {

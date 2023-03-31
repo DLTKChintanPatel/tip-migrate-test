@@ -3,26 +3,30 @@
     <div id="SMListParentId" class="white-bk">
         <div class="row">
             <div class="col-sm-7">
-                <button class="btn btn-default" ng-disabled="isSmStatusUpdateViewOnly" ng-click="clickAdd()">
+                <button class="btn btn-default" [disabled]="isSmStatusUpdateViewOnly" (click)="clickAdd()">
                     <span class="glyphicon glyphicon-plus"></span>
                 </button>
             </div>
         </div>
-        <tip-grid-angular
-                #smSupStatusGrid
-                [gridContainer]="smSupStatusGridContainer" 
-                [gridConfig]="smSupStatusGridConfig"
-                [results]="smSupplierStatusGridData" 
-                [stateGenericName]="smSupStatusGridGenericName" 
-                [gridHelper]="smSupStatusGridHelper"
-                [lang]="vari[0]">
-            </tip-grid-angular> 
-    </div>
-    <div class="fixed-footer-button">
-        <!-- <div class="div-display-inline">
-            <button class="btn btn-primary btn-md" type="button" name="button" ng-click="saveSupplierStatus()"  ng-hide="!gridCanEdit" ng-attr-title="{{vari[0].SAVE}}">{{vari[0].SAVE}}</button>
-        </div> -->
+        <tip-grid-angular #smSupStatusGrid
+            [gridContainer]="smSupStatusGridContainer" 
+            [gridConfig]="smSupStatusGridConfig"
+            [results]="smSupplierStatusGridData" 
+            [stateGenericName]="smSupStatusGridGenericName" 
+            [gridHelper]="smSupStatusGridHelper"
+            [lang]="vari[0]"
+            [templates]="[
+                {templateName: 'loginidViewTemplate', template: loginidViewTemplate},
+            ]">
+        </tip-grid-angular> 
     </div>
 </div>
 
-<!-- <tipinfodrilldownform lang='vari[0]' pagescope='vm'></tipinfodrilldownform> -->
+<ng-template #loginidViewTemplate let-options="options">
+    <div *ngIf="options.data.loginid">
+        {{options.data.loginid}}
+        <i class="glyphicon glyphicon-info-sign show-pointer" (click)="drilldownRevisedBy(options.value)"></i>
+    </div>
+</ng-template>
+
+<tip-info-drill-down [lang]="vari[0]" *ngIf="infoDrillDown.componentLoaded"></tip-info-drill-down>

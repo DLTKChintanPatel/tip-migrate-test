@@ -6,6 +6,7 @@ import lodash from 'lodash';
 import { EventQueueService } from '../../appEvent/event.queue.service';
 import { GVendorSites } from '../../common/dataservice/domain/gVendorSites.model';
 import { QueryBuilderQueryType } from '../tipBasicComponents/query-builder/query-builder.types';
+import { TipAttachmentBarComponent } from '../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
 const AP = new WeakMap();
 export type SmDomainEvents = "DELETE_DATA" | "SET_WARNING_MESS" | "SR_RECORD_CANCEL" | "SR_RECORD_CREATE" | "CREATE_SM" | "SR_RECORD_SAVE" | "SUPPLIER_CHANGED" | "MAKE_SCREEN_VIEW_ONLY"| "PROCESS_TO_NEXT_STATUS" | 'SITE_CODE_CHANGED';
 
@@ -33,6 +34,7 @@ export class SupplierMasterDomainNew extends EventQueueService<SmDomainEvents,an
     currentGridResults: any[];
     isCreating: boolean;
     srSetup: any;
+    // TODO: remove allAttachmentBarSettings
     allAttachmentBarSettings: any[];
     originalSrSetup: any;
     selectedSrCategoryForNewSmRecord: any;
@@ -48,6 +50,7 @@ export class SupplierMasterDomainNew extends EventQueueService<SmDomainEvents,an
     suppliers: any[];
     viewOnly: boolean;
     qfQuery: QueryBuilderQueryType;
+    allAttachmentBarComponents: TipAttachmentBarComponent[];
 
     constructor() {
         super();
@@ -69,6 +72,7 @@ export class SupplierMasterDomainNew extends EventQueueService<SmDomainEvents,an
         this.currentGridResults = [];
         this.srSetup = {};
         this.allAttachmentBarSettings = [];
+        this.allAttachmentBarComponents = [];
         this.originalSrSetup = {};
         this.selectedSrCategoryForNewSmRecord = null;
         this.currentSupplier = {};

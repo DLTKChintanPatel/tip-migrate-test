@@ -1,4 +1,4 @@
-import { AfterViewInit, Component, OnDestroy, OnInit } from "@angular/core";
+import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
 import lodash from "lodash";
 import { NotificationService } from "../../common/notification/notification.svc";
 import { TipSharedService } from "../../sharedTools/tipSharedService.service";
@@ -9,11 +9,17 @@ import { SupplierMasterDomainNew } from "./supplierMasterNew.domain";
 import $log from 'hlog';
 import { BaseSupplierRequestDTO } from "../../common/dataservice/dto/baseSupplierRequestDTO.model";
 import { pwAdminRequestDTO } from "../../common/dataservice/dto/pwAdminRequestDTO.model";
+import { SupplierMasterAuditTrailComponent } from "./supplierMasterAuditTrail/supplierMasterAuditTrail.component";
+import { LazyLoadedChildHelper } from "../../sharedTools/LazyLoadedChildHelper";
 @Component({
     selector: 'supplier-master',
     templateUrl: './supplierMaster.html'
 })
 export class SupplierMasterComponent extends SupplierMasterCommonController implements OnInit, OnDestroy, AfterViewInit {
+    auditTrailModal = new LazyLoadedChildHelper<SupplierMasterAuditTrailComponent>();
+    @ViewChild(SupplierMasterAuditTrailComponent) set auditTrailModalInit(element: SupplierMasterAuditTrailComponent) {
+        this.auditTrailModal.componentSetter(element);
+    }
     constructor( public domain: SupplierMasterDomainNew, public tipSharedService: TipSharedService,
         public notificationService: NotificationService, public changeManagementService: SupplierMasterService) {
             super('suppliermaster', domain, tipSharedService, notificationService, changeManagementService);
@@ -225,11 +231,12 @@ export class SupplierMasterComponent extends SupplierMasterCommonController impl
     }
 
     openAuditTrail() {
-        // openSupplierMasterAuditTrail(this.domain.getCurrentSupplier().supplier,
-        //     this.domain.getCurrentSiteCode(),
-        //     this.userData.businessUnit,
-        //     this.userData.businessUnitObj.activateSupplierBySiteCode == 'T',
-        //     this.domain.getCurrentSupplier().srCategory,
-        //     this.name);
+        this.auditTrailModal.loadComponent().then(element => {
+            element.openSupplierMasterAuditTrail(this.domain.getCurrentSupplier().supplier,
+                this.domain.getCurrentSiteCode(),
+                this.userData.businessUnit,
+                this.userData.businessUnitObj.activateSupplierBySiteCode == 'T',
+                this.domain.getCurrentSupplier().srCategory);
+        });
     }
 }

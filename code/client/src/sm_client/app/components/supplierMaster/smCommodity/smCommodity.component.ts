@@ -19,9 +19,8 @@ import { SrValidStatus } from 'src/sm_client/app/common/dataservice/domain/srVal
 import { CodeRequestDTO } from 'src/sm_client/app/common/dataservice/dto/codeRequestDTO.model';
 import { SrCommodityStatusSaveRequestDTO } from 'src/sm_client/app/common/dataservice/dto/srCommodityStatusSaveRequestDTO.model';
 import { SrCommodityStatusRequestDTO } from 'src/sm_client/app/common/dataservice/dto/srCommodityStatusRequestDTO.model';
-import { ValidationCallbackData } from 'devextreme/ui/validation_rules';
 import { SrCommodityStatusResponseDTO } from 'src/sm_client/app/common/dataservice/dto/srCommodityStatusResponseDTO.model';
-import dxDataGrid, { CellClickEvent, ContentReadyEvent, InitNewRowEvent, RowClickEvent, RowInsertedEvent, RowInsertingEvent, RowRemovedEvent, RowUpdatedEvent, RowUpdatingEvent, SelectionChangedEvent } from 'devextreme/ui/data_grid';
+import dxDataGrid, { CellClickEvent, ContentReadyEvent, InitNewRowEvent, RowInsertedEvent, RowInsertingEvent, RowRemovedEvent, RowUpdatedEvent, RowUpdatingEvent, SelectionChangedEvent } from 'devextreme/ui/data_grid';
 import { firstValueFrom } from 'src/sm_client/app/utils/observableUtils';
 
 @Component({
@@ -83,7 +82,6 @@ export class SmCommodityComponent extends SupplierMasterCommonController impleme
         this.activate();
 
         this.subscribeToEventQueueService(this.domain, 'SITE_CODE_CHANGED',() => {
-            // this variable is a workaround to access scope variable in events
             if (this.domain.currentSupplier.businessUnit != this.userData.businessUnit || this.domain.currentSupplier.rstatus != 'A') {
                 this.domain.setSupplierReadOnly(true);
                 this.setScreenViewOnly();
@@ -106,7 +104,6 @@ export class SmCommodityComponent extends SupplierMasterCommonController impleme
         });
 
         this.subscribeToEventQueueService(this.domain, 'SUPPLIER_CHANGED',() => {
-            // this variable is a workaround to access scope variable in events
             if (this.domain.currentSupplier.businessUnit != this.userData.businessUnit || this.domain.currentSupplier.rstatus != 'A') {
                 this.domain.setSupplierReadOnly(true);
                 this.setScreenViewOnly();
@@ -241,7 +238,6 @@ export class SmCommodityComponent extends SupplierMasterCommonController impleme
         let gridConfig: TipGridConfig<SrCommodityStatusResponseDTO> = GridComponent.getGridDefaultConfig();
         gridConfig.columns = this.smCommodityService.getListGridColumns(this.vari[0], this);
         gridConfig.selection =  { "mode": 'multiple' };
-        gridConfig.editing =  { "mode": 'cell' };
         gridConfig.editing = {
             "mode":          'cell',
             "allowUpdating": this.isGridEditable.bind(this)
@@ -277,8 +273,8 @@ export class SmCommodityComponent extends SupplierMasterCommonController impleme
         };
         gridConfig.onRowInserted = (e: RowInsertedEvent<SrCommodityStatusResponseDTO, SrCommodityStatusResponseDTO>) => {
             $log.info('onRowInserted', e);
-            this.saveCommodityStatus(e.data);
             this.domain.dataEdited = true;
+            this.saveCommodityStatus(e.data);
         };
         gridConfig.onRowUpdating = (e: RowUpdatingEvent<SrCommodityStatusResponseDTO, SrCommodityStatusResponseDTO>) => {
             $log.info('onRowUpdating: ', e);
@@ -308,11 +304,7 @@ export class SmCommodityComponent extends SupplierMasterCommonController impleme
         };
         gridConfig.onRowUpdated = (e: RowUpdatedEvent<SrCommodityStatusResponseDTO, SrCommodityStatusResponseDTO>) => {
             $log.info('onRowUpdated', e);
-            this.saveCommodityStatus(e.data);
-        };
-        gridConfig.onRowRemoved = (e: RowRemovedEvent<SrCommodityStatusResponseDTO, SrCommodityStatusResponseDTO>) => {
-            $log.info('onRowRemoved', e);
-            e.component.saveEditData();
+            this.domain.dataEdited = true;
             this.saveCommodityStatus(e.data);
         };
         gridConfig.stateStoring = this.smCommodityGridHelper.initGridStateStoring();
@@ -320,7 +312,7 @@ export class SmCommodityComponent extends SupplierMasterCommonController impleme
         return gridConfig;
     }
 
-    checkDupCommCode = (options: ValidationCallbackData) => {
+    checkDupCommCode = (options) => {
         $log.info("checkDupCommCode: " + options.value);
         if (!options.value) {
             return true;

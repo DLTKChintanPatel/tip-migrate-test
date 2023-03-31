@@ -6,7 +6,7 @@ import { MessageDialogBoxAngularService } from "../messageDialogBoxAngular/messa
 import { SupplierMasterService } from "./supplierMaster.svc";
 import { SupplierMasterDomainNew } from "./supplierMasterNew.domain";
 import $log from 'hlog';
-import { MESSAGE_DIALOG_BOX } from "../common/enums-angular";
+import { INFO_DRILLDOWN_TYPE, MESSAGE_DIALOG_BOX } from "../common/enums-angular";
 import { CustomElementDataDTO } from "../../common/dataservice/dto/customElementDataDTO.model";
 import { isNullOrEmpty } from "../../utils/objectUtils";
 import { SrCategoryDTO } from "../../common/dataservice/dto/srCategoryDTO.model";
@@ -22,6 +22,15 @@ import { MemoRequestDTO } from "../../common/dataservice/dto/memoRequestDTO.mode
 import { AngularDataService } from "../../common/dataservice/angularDataService.service";
 import { SrCustomDataSaveRequestDTO } from "../../common/dataservice/dto/srCustomDataSaveRequestDTO.model";
 import { hideModal } from "../../utils/htmlComponentUtils";
+import { LazyLoadedChildHelper } from "../../sharedTools/LazyLoadedChildHelper";
+import { DataSegmentFindFormComponent, DataSegmentFindFormEvent } from "../common/findFormAngular/dataSegmentFindForm/dataSegmentFindForm.component";
+import { TipInfoDrilldownComponent } from "../common/tipInfoDrilldown/tipInfoDrilldown.component";
+import { TipZoomMemoFormComponent } from "../common/tipZoomMemoForm/tipZoomMemoForm.component";
+import { SrSetup } from "../../common/dataservice/domain/srSetup.model";
+import { TipAttachmentBarComponent } from "../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
+import { SrCategoryListResponseDTO } from "../../common/dataservice/dto/srCategoryListResponseDTO.model";
+import { SrCustomData } from "../../common/dataservice/domain/srCustomData.model";
+import { MemoResponseDTO } from "../../common/dataservice/dto/memoResponseDTO.model";
 
 export interface SrCategoryList extends SrCategoryDTO {
     'displayName'?: string;
@@ -43,6 +52,8 @@ export class SupplierMasterCommonController extends BaseComponentController {
     isFromSupplierCategoryUIConfig: boolean;
     angularDataService: AngularDataService;
     smListGridData: any[];
+    zoomMemoForm: TipZoomMemoFormComponent;
+    dataSegmentFindForm = new LazyLoadedChildHelper<DataSegmentFindFormComponent>();
 
     constructor(public name: string, public domain: SupplierMasterDomainNew, public tipSharedService: TipSharedService,
         public notificationService: NotificationService, public supplierMasterService: SupplierMasterService) {
@@ -73,7 +84,7 @@ export class SupplierMasterCommonController extends BaseComponentController {
         this.domain.accessMap.tsPnCertifications7 = this.checkUserPermission("tsPnCertifications7");
         this.domain.accessMap.tsAssocDox7 = this.checkUserPermission("tsAssocDox7");
         this.domain.accessMap.tsSubtierlist7 = this.checkUserPermission("tsSubtierlist7");
-        if ( this.userData.menuAccessMap.SRfrmSupplier3.accessType == "V" ) {
+        if (this.userData.menuAccessMap.SRfrmSupplier3.accessType == "V") {
             this.domain.accessMap.qic = "V";
         } else {
             this.domain.accessMap.qic = "E";
@@ -104,7 +115,7 @@ export class SupplierMasterCommonController extends BaseComponentController {
         });
     }
 
-    getSrSetupRecord(categoryInfo): Promise<any> {
+    getSrSetupRecord(categoryInfo: any): Promise<SrSetup> {
         let request: SrCategoryRequestDTO = {
             "supplierCategory": categoryInfo.srCategory,
             "businessUnit":     categoryInfo.businessUnit
@@ -112,7 +123,7 @@ export class SupplierMasterCommonController extends BaseComponentController {
         return firstValueFrom(this.supplierMasterService.getSrSetup(request)).then(data => data.supplierCategory);
     }
 
-    setupDomainValues(newSup): void {
+    setupDomainValues(newSup: any): void {
         this.domain.setSmRecord(newSup);
         this.domain.setCurrentSupplier(newSup);
         this.domain.setSupplierSelected(true);
@@ -122,7 +133,7 @@ export class SupplierMasterCommonController extends BaseComponentController {
         this.domain.setSupplierReadOnly((newSup.businessUnit == this.userData.businessUnit && newSup.rstatus == 'A') ? false : true);
     }
 
-    deepCopy (arr: any): any[] {
+    deepCopy(arr: any): any[] {
         var out = [];
         for (var i = 0, len = arr.length; i < len; i++) {
             var item = arr[i];
@@ -172,14 +183,14 @@ export class SupplierMasterCommonController extends BaseComponentController {
         $("#SM_LAST_RECEIPT").text(smRecord.lastReceipt);
     }
 
-    navigateToFirstAvailable(params): void {
-        if ( this.domain.accessMap.tsGeneralInfo7 ) {
+    navigateToFirstAvailable(params: any): void {
+        if (this.domain.accessMap.tsGeneralInfo7) {
             this.uiRouter.stateService.go('app.suppliermaster.smgeneral', params);
-        } else if ( this.domain.accessMap.tsAddress7  ) {
+        } else if (this.domain.accessMap.tsAddress7 ) {
             this.uiRouter.stateService.go('app.suppliermaster.smaddress', params);
-        } else if ( this.domain.accessMap.tsRatingHistory7  ) {
+        } else if (this.domain.accessMap.tsRatingHistory7 ) {
             this.uiRouter.stateService.go('app.suppliermaster.smratinghistory', params);
-        } else if ( this.domain.accessMap.tsSurveyResults7  ) {
+        } else if (this.domain.accessMap.tsSurveyResults7 ) {
             this.uiRouter.stateService.go('app.suppliermaster.smsurveyresults', params);
         } else {
             this.uiRouter.stateService.go('app.suppliermaster.smqualitativeanalysis', params);
@@ -204,9 +215,9 @@ export class SupplierMasterCommonController extends BaseComponentController {
 
     checkUserPermission(module: string): string {
         let permName = "SR" + module;
-        if ( !this.userData.menuAccessMap[permName] ) {
+        if (!this.userData.menuAccessMap[permName]) {
             return "";
-        } else if ( this.userData.menuAccessMap[permName].accessType == "V" ) {
+        } else if (this.userData.menuAccessMap[permName].accessType == "V") {
             return "V";
         } else {
             return "E";
@@ -215,7 +226,7 @@ export class SupplierMasterCommonController extends BaseComponentController {
 
     getSupplierCurrentIndex(): number {
         this.currentSupplier = this.domain.getCurrentSupplier();
-        if ( this.currentSupplier === undefined) {
+        if (this.currentSupplier === undefined) {
             return 0;
         }
         // this.suppliers = this.domain.getSupplierList();
@@ -224,12 +235,12 @@ export class SupplierMasterCommonController extends BaseComponentController {
 
      
     selectSiteCodeByIndex(index: number) {
-        this.domain.setCurrentSiteCode(this.domain.siteCodes[index] ? this.domain.siteCodes[index] : (!this.activateBySiteCode ? this.userData.businessUnitObj.defaultSiteCode : "") );
+        this.domain.setCurrentSiteCode(this.domain.siteCodes[index] ? this.domain.siteCodes[index] : (!this.activateBySiteCode ? this.userData.businessUnitObj.defaultSiteCode : ""));
         this.domain.dispatchEvent('SITE_CODE_CHANGED');
     }
 
     //TODO remove supplier site retrieval
-    getSupplierSites() {
+    getSupplierSites(): void {
         if (this.domain.smRecords) {
             let selectedRows = this.domain.getSmRecord();
             if (selectedRows && !this.domain.siteCodes) { //If site code is already exist in domain, then don't call server to get sitecode every time we go to different tab in supplier master
@@ -250,14 +261,14 @@ export class SupplierMasterCommonController extends BaseComponentController {
         }
     }
 
-     saveChanges() {
-        //saveAttachmentBars(this.domain.allAttachmentBarSettings).then(() => {
+    saveChanges(): void {
+        TipAttachmentBarComponent.saveAttachmentBars(this.domain.allAttachmentBarComponents).then(() => {
             this.domain.dispatchEvent('SR_RECORD_SAVE');
-        //});
+        });
     }
 
-    cancelChanges() {
-        //cancelAttachmentBars(this.domain.allAttachmentBarSettings).then(() => {
+    cancelChanges(): void {
+        TipAttachmentBarComponent.cancelAttachmentBars(this.domain.allAttachmentBarComponents).then(() => {
             this.domain.dataEdited = false;
             this.domain.isCreating = false;
             this.domain.setSrSetup(this.domain.getOriginalSrSetup());
@@ -266,11 +277,11 @@ export class SupplierMasterCommonController extends BaseComponentController {
             } else {
                 this.uiRouter.stateService.go("app.suppliermaster.supplierquery");
             }
-        //});
+        });
     }
 
     /**Load custom element in screen */
-    loadCustomElements() {
+    loadCustomElements(): Promise<void> {
         let moduleFk = lodash.get(this.domain, 'srSetup.srSetupPk');
         let moduleRev = lodash.get(this.domain, 'srSetup.srCategoryRev');
         let moduleSn = 0;
@@ -301,12 +312,12 @@ export class SupplierMasterCommonController extends BaseComponentController {
                 }
             });
         } else {
-            return Promise.resolve([]);
+            return Promise.resolve();
         }
     }
 
         /**Call this function for each custom element */
-    prepareElementToDisplay(customElement: CustomElementDTO, isReadOnly) {
+    prepareElementToDisplay(customElement: CustomElementDTO, isReadOnly: boolean): void {
         const elementToView: TipQaUiElement = customElement as unknown as TipQaUiElement;
         elementToView.id = elementToView.elementId;
         elementToView.isRequired = customElement.isRequired === "T" ? true : false;
@@ -359,7 +370,7 @@ export class SupplierMasterCommonController extends BaseComponentController {
         }
     }
 
-    dataModified() {
+    dataModified(): void {
         this.domain.dataEdited = true;
     }
 
@@ -420,7 +431,7 @@ export class SupplierMasterCommonController extends BaseComponentController {
     }
 
     /**Get custom element data from DB */
-    loadCustomElementsData(smRecord, isVendorLevelSegment) {
+    loadCustomElementsData(smRecord: any, isVendorLevelSegment: boolean): Promise<void> {
         let elementIdList: number[] = [];
         if (this.lookUpUIElementById) {
             for (let value of this.lookUpUIElementById.values()) {
@@ -437,27 +448,27 @@ export class SupplierMasterCommonController extends BaseComponentController {
                 "screenName":    this.name,
                 "businessUnit":  smRecord.businessUnit
             };
-            return firstValueFrom(this.supplierMasterService.getSavedCustomElementDataForSr( params )).then(result => result).then( data => {
+            return firstValueFrom(this.supplierMasterService.getSavedCustomElementDataForSr(params)).then(result => result).then(data => {
                 let message = data.message;
-                if ( message ) {
+                if (message) {
                     let warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
-                    this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                    this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
                 } else {
-                    if ( data.customElementsData ) {
-                        this.assignCustomDataToElement( data.customElementsData );
+                    if (data.customElementsData) {
+                        this.assignCustomDataToElement(data.customElementsData);
                     }
                 }
-            } );
+            });
         }
     }
 
     /**Assign database data to element to display on screen */
-    assignCustomDataToElement ( dataFromDb: any[] ) {
-        if ( dataFromDb && dataFromDb.length > 0 ) {
-            for ( let i = 0; i < dataFromDb.length; i++ ) {
-                for ( let value of this.lookUpUIElementById.values() ) {
-                    if ( dataFromDb[i].elementId == value.elementId ) {
-                        switch ( value.elementType ) {
+    assignCustomDataToElement(dataFromDb: SrCustomData[]): void {
+        if (dataFromDb && dataFromDb.length > 0) {
+            for (let i = 0; i < dataFromDb.length; i++) {
+                for (let value of this.lookUpUIElementById.values()) {
+                    if (dataFromDb[i].elementId == value.elementId) {
+                        switch (value.elementType) {
                             case 'input':
                             case 'checkbox':
                             case 'dropdown':
@@ -466,15 +477,15 @@ export class SupplierMasterCommonController extends BaseComponentController {
                                 break;
                             case 'textarea':
                             case 'attachmentbarWithTextarea':
-                                if ( dataFromDb[i].textMtsn ) {
-                                    this.getMemoTextByMtsn( dataFromDb[i].textMtsn ).then( data => {
+                                if (dataFromDb[i].textMtsn) {
+                                    this.getMemoTextByMtsn(dataFromDb[i].textMtsn).then(data => {
                                         this.customElementData[ dataFromDb[i].elementId ] = data.text;
                                         value.memoTextOriginal = lodash.cloneDeep(this.customElementData[ dataFromDb[i].elementId ]);
                                     });
                                 } else {
                                     this.customElementData[ dataFromDb[i].elementId ] = "";
                                 }
-                                if ( dataFromDb[i].attachmentGrp ) {
+                                if (dataFromDb[i].attachmentGrp) {
                                     value.attachmentSettings.attachmentGrp = dataFromDb[i].attachmentGrp;
                                 }
                                 break;
@@ -483,12 +494,12 @@ export class SupplierMasterCommonController extends BaseComponentController {
                                 break;
                             case 'date':
                             case 'datetime':
-                                this.customElementData[ dataFromDb[i].elementId ] = frmtDateToDate( dataFromDb[i].dateValue );
+                                this.customElementData[ dataFromDb[i].elementId ] = frmtDateToDate(dataFromDb[i].dateValue);
                                 break;
                             case 'timeControlled':
                                 this.customElementData[ dataFromDb[i].elementId] = dataFromDb[i].elapsedTime;
-                                this.customElementData[ dataFromDb[i].elementId + 'ev2'] = frmtDateToDate( dataFromDb[i].startTime, true );
-                                this.customElementData[ dataFromDb[i].elementId + 'ev3'] = frmtDateToDate( dataFromDb[i].endTime, true );
+                                this.customElementData[ dataFromDb[i].elementId + 'ev2'] = frmtDateToDate(dataFromDb[i].startTime, true);
+                                this.customElementData[ dataFromDb[i].elementId + 'ev3'] = frmtDateToDate(dataFromDb[i].endTime, true);
                                 break;
                             default:
                                 break;
@@ -499,7 +510,7 @@ export class SupplierMasterCommonController extends BaseComponentController {
         }
     }
 
-    getMemoTextByMtsn(mtsn: number): Promise<any> {
+    getMemoTextByMtsn(mtsn: number): Promise<MemoResponseDTO> {
         let params: MemoRequestDTO = {
             "businessUnit": this.userData.businessUnit,
             "moduleType":   'RSK',
@@ -612,7 +623,7 @@ export class SupplierMasterCommonController extends BaseComponentController {
     }
     
     /**Called when user click on Add Data segment from Sr Category setup */
-    addDataSegment() {
+    addDataSegment(): void {
         let findFormParams = {
             "appliesTo": "SR"
         };
@@ -620,13 +631,13 @@ export class SupplierMasterCommonController extends BaseComponentController {
     }
 
     /**Called when user click on Ok button in data segment find form*/
-    dataSegmentFindFormGridClickOK(selectedRow) {
+    dataSegmentFindFormGridClickOK(selectedRow: DataSegmentFindFormEvent): void {
         let selectedElements = selectedRow.length > 0 ? selectedRow : null;
         // if (selectedElements) {
         //     for (let i = 0; i < selectedElements.length; i++) {
         //         let duplicateElement = this.lookUpUIElementById[selectedElements[i].elementId];
         //         if (duplicateElement) {
-        //             this.messageDialogBoxService.show(this.vari[0].DUPLICATE_DATA_SEGMENT_IN_TAB, this.enums.MESSAGE_DIALOG_BOX.OK);
+        //             this.messageDialogBoxService.show(this.vari[0].DUPLICATE_DATA_SEGMENT_IN_TAB, MESSAGE_DIALOG_BOX.OK);
         //         } else {
         //             let newElementToAdd = angular.copy(selectedElements[i]);
         //             this.prepareElementToDisplay(newElementToAdd, true);
@@ -658,7 +669,7 @@ export class SupplierMasterCommonController extends BaseComponentController {
         // }
     }
 
-    handleValidationErrors(message: string, ignoreUiElements?: boolean): any {
+    handleValidationErrors(message: string, ignoreUiElements?: boolean): Record<string, string> {
         let notFoundFields: string[] = [];
         let invalidFields: string[] = [];
         let errors = JSON.parse(message);
@@ -676,7 +687,7 @@ export class SupplierMasterCommonController extends BaseComponentController {
         return this.getPreventOrWarningMessages(invalidFields, notFoundFields);
     }
 
-    getPreventOrWarningMessages(invalidFields: string[], notFoundFields: string[]) {
+    getPreventOrWarningMessages(invalidFields: string[], notFoundFields: string[]): Record<string, string> {
         let errorAndWarningMessageObj = {};
         if (invalidFields && invalidFields.length > 0) {
             errorAndWarningMessageObj["errorMessage"] = this.prepareErrorMessage(invalidFields);
@@ -706,36 +717,35 @@ export class SupplierMasterCommonController extends BaseComponentController {
         return warningMessage;
     }
 
-    getDisplayLabel(key) {
+    getDisplayLabel(key: string): string {
         let displayLabelOfAllValidationRequiredField = this.getAllValidationRequiredFieldWithDisplayLabel();
         return displayLabelOfAllValidationRequiredField[key];
     }
 
-    getAllValidationRequiredFieldWithDisplayLabel() {
+    getAllValidationRequiredFieldWithDisplayLabel(): Record<string, string> {
         return {
             'supplierType':     'SM_SUPPLIER_TYPE',
             'parentSupplierID': 'SM_PARENT_SUPPLIER_ID'
         };
     }
 
-    isUserAcceptedWarning(errorMessage: string, warningMessage: string) {
+    async isUserAcceptedWarning(errorMessage: string, warningMessage: string): Promise<boolean> {
         if (!isNullOrEmpty(errorMessage)) {
             this.showErrorMessageForInvalidFields(errorMessage);
             return Promise.resolve(false);
         } else if (!isNullOrEmpty(warningMessage)) {
-            return this.showMessageBox(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(res => {
-                if (res == this.enums.MESSAGE_DIALOG_BOX.NO) {
-                    setTimeout(() => {
-                        this.doFocus();
-                    }, 0);
-                }
-                return res == this.enums.MESSAGE_DIALOG_BOX.YES;
-            });
+            const res = await this.showMessageBox(warningMessage, MESSAGE_DIALOG_BOX.YESNO);
+            if (res == MESSAGE_DIALOG_BOX.NO) {
+                setTimeout(() => {
+                    this.doFocus();
+                }, 0);
+            }
+            return res == MESSAGE_DIALOG_BOX.YES;
         }
     }
 
-    showErrorMessageForInvalidFields(errorMessage: string) {
-        this.showMessageBox(errorMessage, this.enums.MESSAGE_DIALOG_BOX.OK)
+    showErrorMessageForInvalidFields(errorMessage: string): void {
+        this.showMessageBox(errorMessage, MESSAGE_DIALOG_BOX.OK)
             .then(() => this.doFocus());
     }
 
@@ -747,16 +757,16 @@ export class SupplierMasterCommonController extends BaseComponentController {
         super.doFocus(focusId ? focusId : this.focusId);
     }
 
-    getSRCategoryList(): Promise<any> {
+    getSRCategoryList(): Promise<SrCategoryListResponseDTO> {
         let userData = this.dataService.getUser().getUserData();
         let request = {
             "businessUnit": userData.businessUnit,
             "loginId":      this.userData.loginId
         };
-        return firstValueFrom( this.supplierMasterService.getSupplierList(request) ).then(result => result);
+        return firstValueFrom(this.supplierMasterService.getSupplierList(request)).then(result => result);
     }
 
-    populateSrCategoryListForCreatingSmRecord(): Promise<any> {
+    populateSrCategoryListForCreatingSmRecord(): Promise<void> {
         return this.getSRCategoryList().then(data => {
             this.srCategoryList = data.srCategoryList;
             this.srCategoryList.forEach(item => {
@@ -769,5 +779,9 @@ export class SupplierMasterCommonController extends BaseComponentController {
     navToAddressTab(warningMess?: string): void {
         hideModal("#" + warningMess);
         this.uiRouter.stateService.go('app.suppliermaster.smaddress');
+    }
+
+    openZoomMemoForm(event?: Event, element?: TipQaUiElement): void {
+        this.zoomMemoForm.openZoomMemoForm(element);
     }
 }

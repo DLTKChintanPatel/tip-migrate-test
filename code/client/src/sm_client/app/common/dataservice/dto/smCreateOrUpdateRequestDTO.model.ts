@@ -7,12 +7,12 @@ export interface SmCreateOrUpdateRequestDTO {
     vnumber?: string;
     vname?: string;
     vstatus?: string;
-    mrP_Status?: string;
+    mrp_Status?: string;
     parentVNumber?: string;
     vlastRec?: string;
     poYrToDateAmt?: number;
     prevsYrPoTotalAmt?: number;
-    SrCategory?: string;
+    srCategory?: string;
     subtierType?: string;
     appliesToFracas?: string;
     toolMfgOnly?: string;

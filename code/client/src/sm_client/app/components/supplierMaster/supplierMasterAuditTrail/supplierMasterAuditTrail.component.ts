@@ -5,7 +5,7 @@ import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService
 import { showModal, makeModalResizableAndDraggable } from 'src/sm_client/app/utils/htmlComponentUtils';
 import { GridComponent } from '../../tipBasicComponents/grid/grid.component';
 import { TipGridColumn, TipGridConfig } from '../../tipBasicComponents/grid/grid.types';
-import { MESSAGE_DIALOG_BOX } from '../../common/enums-angular';
+import { GRID_CONTAINERS_GENERIC_NAMES, MESSAGE_DIALOG_BOX } from '../../common/enums-angular';
 import { GridHelper } from '../../tipBasicComponents/grid/gridHelper.util';
 import { getVariMessage } from 'src/sm_client/app/utils/tipUtils';
 import { map } from 'rxjs/operators';
@@ -20,13 +20,36 @@ import { TipDownloadFileComponent } from '../../tipBasicComponents/tip-download-
 import { BaseSupplierChildHistoryRequestDTO } from 'src/sm_client/app/common/dataservice/dto/baseSupplierChildHistoryRequestDTO.model';
 import { BaseSupplierHistoryRequestDTO } from 'src/sm_client/app/common/dataservice/dto/baseSupplierHistoryRequestDTO.model';
 import { SupplierHistoryResponseInt } from 'src/sm_client/app/common/dataservice/dto/supplierHistoryResponseInt.model';
-import { isNullOrEmptyString } from 'src/sm_client/app/utils/objectUtils';
 import { MemoRequestDTO } from 'src/sm_client/app/common/dataservice/dto/memoRequestDTO.model';
 import { BasicDropdownElement } from 'src/sm_client/app/types/tipBasicTypes';
+import { SmAddressHistory } from 'src/sm_client/app/common/dataservice/dto/smAddressHistory.model';
+import { SmCommodityStatusHistory } from 'src/sm_client/app/common/dataservice/dto/smCommodityStatusHistory.model';
+import { SmCurrentRatingHistory } from 'src/sm_client/app/common/dataservice/dto/smCurrentRatingHistory.model';
+import { SmDocumentHistory } from 'src/sm_client/app/common/dataservice/dto/smDocumentHistory.model';
+import { SmPartCertificationHistory } from 'src/sm_client/app/common/dataservice/dto/smPartCertificationHistory.model';
+import { SmPartStatusHistory } from 'src/sm_client/app/common/dataservice/dto/smPartStatusHistory.model';
+import { SmProcessCapabilityHistory } from 'src/sm_client/app/common/dataservice/dto/smProcessCapabilityHistory.model';
+import { SmReportSetupHistory } from 'src/sm_client/app/common/dataservice/dto/smReportSetupHistory.model';
+import { SmSupplierStatusHistory } from 'src/sm_client/app/common/dataservice/dto/smSupplierStatusHistory.model';
+import { SubtierSupplierHistory } from 'src/sm_client/app/common/dataservice/dto/subtierSupplierHistory.model';
+import { SupplierSurveyResultsHistory } from 'src/sm_client/app/common/dataservice/dto/supplierSurveyResultsHistory.model';
+import { SupplierHistory } from 'src/sm_client/app/common/dataservice/dto/supplierHistory.model';
+import { SrPnCertParamsResponseDTO } from 'src/sm_client/app/common/dataservice/dto/srPnCertParamsResponseDTO.model';
 
-// const SupplierMasterAuditTrailInstances = {};
-const DEFAULT_INSTANCE_NAME = "default";
-const TAB_NAME = {
+
+export type Tab = {
+    name?: string;
+    labelKey?: string;
+    hasMemoAndAttachment?: boolean;
+    moduleTypeFoMemo?: string;
+    moduleTypeForAttachment?: string;
+    columns?: TipGridColumn[]; 
+}
+
+export interface lowerListDTO extends SmAddressHistory, SmCommodityStatusHistory, SmCurrentRatingHistory, SmDocumentHistory, SmPartCertificationHistory, SmPartStatusHistory, SmProcessCapabilityHistory, SmReportSetupHistory, SmSupplierStatusHistory, SubtierSupplierHistory, SupplierSurveyResultsHistory, SupplierHistoryResponseInt {}
+export interface upperListDTO extends SupplierHistory, SupplierHistoryResponseInt {}
+
+const TAB_NAME: Record<string, string> = {
     "GENERAL":              "general",
     "ADDRESS":              "address",
     "SURVEY_RESULTS":       "survey",
@@ -40,17 +63,9 @@ const TAB_NAME = {
     "ASSOCIATED_SUBTIERS":  "associatedSubtiers",
     "STATUS_UPDATE":        "statusUpdate",
 };
-const DATE_TIME_FORMAT_FOR_GRID = "MM/dd/yyyy hh:mm:ss a";
-const SUPPLIER_REVISION_FOR_RELEASED_DM_NOT_ASSOCIATED_TO_SUPPLIER = 'N/A';
+const DATE_TIME_FORMAT_FOR_GRID: string = "MM/dd/yyyy hh:mm:ss a";
+const SUPPLIER_REVISION_FOR_RELEASED_DM_NOT_ASSOCIATED_TO_SUPPLIER: string = 'N/A';
 
-type Tab = {
-    name?: string;
-    labelKey?: string;
-    hasMemoAndAttachment?: boolean;
-    moduleTypeFoMemo?: string;
-    moduleTypeForAttachment?: string;
-    columns?: TipGridColumn[]; 
-}
 @Component({
     selector: 'tip-supplier-master-audit-trail',
     templateUrl: './supplierMasterAuditTrail.html'
@@ -63,19 +78,18 @@ export class SupplierMasterAuditTrailComponent implements OnInit, AfterViewInit 
     @ViewChild(TipDownloadFileComponent) tipDownloadFileComponent: TipDownloadFileComponent;
     angularDataService: AngularDataService;
     messageDialogBoxAngularService: MessageDialogBoxAngularService
-    upperListGridContainer: string;
-    upperListGenericName: string;
-    upperListGridConfig: TipGridConfig<SupplierHistoryResponseInt>;
+    upperListGridContainer: GRID_CONTAINERS_GENERIC_NAMES;
+    upperListGenericName: GRID_CONTAINERS_GENERIC_NAMES;
+    upperListGridConfig: TipGridConfig<upperListDTO>;
     upperListGridHelper: GridHelper;
-    upperListGridData: SupplierHistoryResponseInt[];
-    lowerListGridContainer: string;
-    lowerListGenericName: string;
-    lowerListGridConfig: TipGridConfig<SupplierHistoryResponseInt>;
+    upperListGridData: upperListDTO[];
+    lowerListGridContainer: GRID_CONTAINERS_GENERIC_NAMES;
+    lowerListGenericName: GRID_CONTAINERS_GENERIC_NAMES;
+    lowerListGridConfig: TipGridConfig<lowerListDTO>;
     lowerListGridHelper: GridHelper;
-    lowerListGridData: SupplierHistoryResponseInt[];
-    initializationCompleted: boolean;
-    currentSelectedUpperRow: SupplierHistoryResponseInt;
-    currentSelectedLowerRow: SupplierHistoryResponseInt;
+    lowerListGridData: lowerListDTO[];
+    currentSelectedUpperRow: upperListDTO;
+    currentSelectedLowerRow: lowerListDTO;
     attachmentSettings: TipAttachmentSettings;
     memoText: string;
     userData: any;
@@ -97,29 +111,27 @@ export class SupplierMasterAuditTrailComponent implements OnInit, AfterViewInit 
     }
 
     ngOnInit(): void {
-        this.userData = this.angularDataService.getUser().getUserData();
-        this.initializationCompleted = false;
-        this.loadDropDowns();
-        if (isNullOrEmptyString(this.instanceName)) {
-            this.instanceName = DEFAULT_INSTANCE_NAME;
-        }
+        this.upperListGridData = [];
+        this.lowerListGridData = [];
+        this.currentSelectedUpperRow = {};
+        this.currentSelectedLowerRow = {};
         this.currentActiveTab = {};
-        // SupplierMasterAuditTrailInstances[this.instanceName] = this;
+        this.upperListGridContainer = GRID_CONTAINERS_GENERIC_NAMES.SUPPLIER_MASTER_AUDIT_TRAIL_UPPER_LIST_GRID_CONTAINER;
+        this.lowerListGridContainer = GRID_CONTAINERS_GENERIC_NAMES.SUPPLIER_MASTER_AUDIT_TRAIL_UPPER_LIST_GENERIC_NAME;
+        this.upperListGenericName = GRID_CONTAINERS_GENERIC_NAMES.SUPPLIER_MASTER_AUDIT_TRAIL_LOWER_LIST_GRID_CONTAINER;
+        this.lowerListGenericName = GRID_CONTAINERS_GENERIC_NAMES.SUPPLIER_MASTER_AUDIT_TRAIL_LOWER_LIST_GENERIC_NAME;
+        this.userData = this.angularDataService.getUser().getUserData();
+        this.loadDropDowns();
         this.tabs = this.getTabs();
-        this.loadTab(this.tabs[0]);
-        this.upperListGridContainer = this.getCorrectElementId("upperListGridContainer");
-        this.lowerListGridContainer = this.getCorrectElementId("lowerListGridContainer");
-        this.upperListGenericName = this.getCorrectElementId("upperListGenericName");
-        this.lowerListGenericName = this.getCorrectElementId("lowerListGenericName");
-        this.initializationCompleted = true;
     }
 
     ngAfterViewInit(): void {
+        makeModalResizableAndDraggable(this.supplierAuditTrailModal.nativeElement);
         this.upperListGridHelper = new GridHelper(this.tipSharedService.dataService, this.upperListGridContainer, this.upperListGenericName, this.upperListGrid.getGridInstance());
         this.lowerListGridHelper = new GridHelper(this.tipSharedService.dataService, this.lowerListGridContainer, this.lowerListGenericName, this.lowerListGrid.getGridInstance());
         this.upperListGridConfig = this.getUpperListGridConfig();
         this.lowerListGridConfig = this.getLowerListGridConfig();
-        makeModalResizableAndDraggable(this.supplierAuditTrailModal.nativeElement);
+        this.loadTab(this.tabs[0]);
     }
 
     loadDropDowns(): void {
@@ -263,14 +275,14 @@ export class SupplierMasterAuditTrailComponent implements OnInit, AfterViewInit 
         ];
     }
 
-    getUpperListGridConfig(): TipGridConfig<SupplierHistoryResponseInt> {
-        let gridConfig: TipGridConfig<SupplierHistoryResponseInt> = GridComponent.getGridDefaultConfig();
+    getUpperListGridConfig(): TipGridConfig<upperListDTO> {
+        let gridConfig: TipGridConfig<upperListDTO> = GridComponent.getGridDefaultConfig();
         gridConfig.columns = this.getUpperGridColumns();
         gridConfig.height = 200;
         let superOnContentReady: any = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
             superOnContentReady(e);
-            let keys: SupplierHistoryResponseInt[] = e.component.getSelectedRowKeys();
+            let keys: upperListDTO[] = e.component.getSelectedRowKeys();
             if (keys.length == 0 && this.upperListGridData) {
                 this.currentSelectedUpperRow = this.upperListGridData[0];
                 e.component.selectRows([this.currentSelectedUpperRow], false);
@@ -288,14 +300,14 @@ export class SupplierMasterAuditTrailComponent implements OnInit, AfterViewInit 
         return gridConfig;
     }
 
-    getLowerListGridConfig(): TipGridConfig<SupplierHistoryResponseInt> {
-        let gridConfig: TipGridConfig<SupplierHistoryResponseInt> = GridComponent.getGridDefaultConfig();
+    getLowerListGridConfig(): TipGridConfig<lowerListDTO> {
+        let gridConfig: TipGridConfig<lowerListDTO> = GridComponent.getGridDefaultConfig();
         gridConfig.columns = [];
         gridConfig.height = 250;
         let superOnContentReady: any = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
             superOnContentReady(e);
-            let keys: SupplierHistoryResponseInt[] = e.component.getSelectedRowKeys();
+            let keys: lowerListDTO[] = e.component.getSelectedRowKeys();
             if (this.currentActiveTab.name == TAB_NAME.PART_CERTIFICATION) {
                 e.component.columnOption("skipLotApproved", "visible", this.isSkipLotEnabled);
                 if (!this.isSkipLotEnabled) {
@@ -367,23 +379,6 @@ export class SupplierMasterAuditTrailComponent implements OnInit, AfterViewInit 
         this.attachmentSettings.attachmentGrp = this.currentSelectedLowerRow.attachmentGrpForHistory;
     }
 
-    initialize(supplierNumber: string, siteCode: string, businessUnit: string, activateSupplierBySiteCode: boolean, srCategory: string): void {
-        this.supplierNumber = supplierNumber;
-        this.businessUnit = businessUnit;
-        this.siteCode = siteCode;
-        this.srCategory = srCategory;
-        this.activateSupplierBySiteCode = activateSupplierBySiteCode;
-        this.upperListGridData = [];
-        this.lowerListGridData = [];
-        this.currentSelectedUpperRow = {};
-        this.currentSelectedLowerRow = {};
-        this.isSkipLotEnabled = false;
-        this.openModal();
-        this.loadDataForUpperGrid()
-            .then(success => success ? this.getPnCertParams() : Promise.resolve(false))
-            .then(success => success && this.loadTab(this.tabs[0], true));
-    }
-
     async getPnCertParams(): Promise<boolean> {
         let request: SrCategoryRequestDTO = {
             "loginId":                     this.userData.loginId,
@@ -395,9 +390,9 @@ export class SupplierMasterAuditTrailComponent implements OnInit, AfterViewInit 
             "manageSupplierBySiteCode":    this.userData.businessUnitObj.activateSupplierBySiteCode === 'T' ? true : false,
             "defaultBusinessUnitSiteCode": this.userData.businessUnitObj.defaultSiteCode
         };
-        const data = await firstValueFrom(this.angularDataService.getPnCertParams(request).pipe(map(response => response.body)));
+        const data: SrPnCertParamsResponseDTO = await firstValueFrom(this.angularDataService.getPnCertParams(request).pipe(map(response => response.body)));
         if (data.message) {
-            this.messageDialogBoxAngularService.show(getVariMessage(this.vari, data.message), MESSAGE_DIALOG_BOX.OK);
+            this.messageDialogBoxAngularService.show(this.getVariMessage(data.message), MESSAGE_DIALOG_BOX.OK);
             return false;
         } else {
             this.isSkipLotEnabled = (data.useInSkipLot == 'T' && data.skipLotUseSupplier == 'T') ? true : false;
@@ -410,9 +405,9 @@ export class SupplierMasterAuditTrailComponent implements OnInit, AfterViewInit 
             "supplierNumber": this.supplierNumber,
             "businessUnit":   this.businessUnit
         };
-        const data = await firstValueFrom(this.angularDataService.getSupplierAuditList(params));
+        const data: BaseSupplierHistoryListResponseDTO = await firstValueFrom(this.angularDataService.getSupplierAuditList(params));
         if (data.message) {
-            this.messageDialogBoxAngularService.show(getVariMessage(this.vari, data.message), MESSAGE_DIALOG_BOX.OK);
+            this.messageDialogBoxAngularService.show(this.getVariMessage(data.message), MESSAGE_DIALOG_BOX.OK);
             return false;
         } else {
             this.upperListGridData = data.historyRecordList;
@@ -472,9 +467,9 @@ export class SupplierMasterAuditTrailComponent implements OnInit, AfterViewInit 
             default:
                 break;
         }
-        const data = await dataPromise;
+        const data: BaseSupplierHistoryListResponseDTO = await dataPromise;
         if (data.message) {
-            this.messageDialogBoxAngularService.show(getVariMessage(this.vari, data.message), MESSAGE_DIALOG_BOX.OK);
+            this.messageDialogBoxAngularService.show(this.getVariMessage(data.message), MESSAGE_DIALOG_BOX.OK);
         } else {
             this.lowerListGridData = data.historyRecordList;
             this.currentSelectedLowerRow = this.lowerListGridData[0];
@@ -561,10 +556,6 @@ export class SupplierMasterAuditTrailComponent implements OnInit, AfterViewInit 
         }
     }
 
-    getCorrectElementId(id: string): string {
-        return this.instanceName + "-smat-" + id;
-    }
-
     getGeneralTabData(): Promise<BaseSupplierHistoryListResponseDTO> {
         return Promise.resolve({
             "historyRecordList": this.upperListGridData.filter(r => r.supplierRevision == this.currentSelectedUpperRow.supplierRevision)
@@ -572,47 +563,47 @@ export class SupplierMasterAuditTrailComponent implements OnInit, AfterViewInit 
     }
 
     getGeneralTabColumns(): TipGridColumn[] {
-        const lang = this.vari[0];
+        const lang: Map<string, string> = this.vari[0];
         return [ {
             "alignment": 'center',
             "dataField": 'vnumber',
             "dataType":  'string',
-            "caption":   lang.SUPPLIER
+            "caption":   lang['SUPPLIER']
         },
         {
             "alignment": 'center',
             "dataField": 'vname',
             "dataType":  'string',
-            "caption":   lang.SUPPLIER_NAME
+            "caption":   lang['SUPPLIER_NAME']
         },
         {
             "alignment": 'center',
             "dataField": 'supplierStatus',
             "dataType":  'string',
-            "caption":   lang.SUPPLIER_STATUS
+            "caption":   lang['SUPPLIER_STATUS']
         },
         {
             "alignment": 'center',
             "dataField": 'parentVNumber',
             "dataType":  'string',
-            "caption":   lang.PARENT_SUPPLIER_ID
+            "caption":   lang['PARENT_SUPPLIER_ID']
         },
         {
             "alignment": 'center',
             "dataField": 'vtype',
-            "caption":   lang.SUPPLIER_TYPE,
+            "caption":   lang['SUPPLIER_TYPE'],
         },
         {
             "alignment": 'center',
             "dataField": 'srCategory',
             "dataType":  'string',
-            "caption":   lang.SR_CATEGORY
+            "caption":   lang['SR_CATEGORY']
         },
         {
             "alignment": 'center',
             "dataField": 'subtierType',
             "dataType":  'string',
-            "caption":   lang.SUB_TIER_TYPE,
+            "caption":   lang['SUB_TIER_TYPE'],
             "lookup":    {
                 "dataSource":  this.subtierOptions,
                 "valueExpr":   "id",
@@ -623,106 +614,106 @@ export class SupplierMasterAuditTrailComponent implements OnInit, AfterViewInit 
             "alignment": 'center',
             "dataField": 'appliesToFracas',
             "dataType":  'string',
-            "caption":   lang.APPLIES_TO_FRACAS
+            "caption":   lang['APPLIES_TO_FRACAS']
         },
         {
             "alignment": 'center',
             "dataField": 'toolMfgOnly',
             "dataType":  'string',
-            "caption":   lang.SM_SUPPLIER_LIMITED_TO_TOOL_MFG_ONLY
+            "caption":   lang['SM_SUPPLIER_LIMITED_TO_TOOL_MFG_ONLY']
         },
         {
             "alignment": 'center',
             "dataField": 'poYrToDateAmt',
             "dataType":  'number',
-            "caption":   lang.PO_YEAR_TO_DATE
+            "caption":   lang['PO_YEAR_TO_DATE']
         },
         {
             "alignment": 'center',
             "dataField": 'pymntYrToDateAmt',
             "dataType":  'number',
-            "caption":   lang.PAYMENT_YEAR_TO_DATE
+            "caption":   lang['PAYMENT_YEAR_TO_DATE']
         },
         {
             "alignment": 'center',
             "dataField": 'prevsYrPoTotalAmt',
             "dataType":  'number',
-            "caption":   lang.PREVIOUS_YEAR_PO_TOTAL
+            "caption":   lang['PREVIOUS_YEAR_PO_TOTAL']
         },
         {
             "alignment": 'center',
             "dataField": 'vstatus',
             "dataType":  'string',
-            "caption":   lang.MRP_STATUS
+            "caption":   lang['MRP_STATUS']
         },
         {
             "alignment": 'center',
             "dataField": 'vlastRec',
             "dataType":  'datetime',
             "format":    DATE_TIME_FORMAT_FOR_GRID,
-            "caption":   lang.LAST_RECEIPT
+            "caption":   lang['LAST_RECEIPT']
         },
         {
             "alignment": 'center',
             "dataField": 'dateLastLogin',
             "dataType":  'datetime',
             "format":    DATE_TIME_FORMAT_FOR_GRID,
-            "caption":   lang.SM_DATE_SUPPLIER_LAST_LOGGED_IN
+            "caption":   lang['SM_DATE_SUPPLIER_LAST_LOGGED_IN']
         },
         ];
     }
 
     getReportSetupTabColumns(): TipGridColumn[] {
-        const lang = this.vari[0];
+        const lang: Map<string, string> = this.vari[0];
         return [ {
             "alignment": 'center',
-            "caption":   lang.FIRST_NAME,
+            "caption":   lang['FIRST_NAME'],
             "dataField": "vqualFirst",
         },
         {
             "alignment": 'center',
-            "caption":   lang.LAST_NAME,
+            "caption":   lang['LAST_NAME'],
             "dataField": "vqualLast",
         },
         {
             "alignment": 'center',
-            "caption":   lang.EMAIL,
+            "caption":   lang['EMAIL'],
             "dataField": "vqualEmail",
         }, {
             "alignment": 'center',
-            "caption":   lang.DELIVERY_PERFORMANCE,
+            "caption":   lang['DELIVERY_PERFORMANCE'],
             "dataField": "dlvrPrfmTrgt",
         },
         {
             "alignment": 'center',
-            "caption":   lang.QUALITY_PERFORMANCE,
+            "caption":   lang['QUALITY_PERFORMANCE'],
             "dataField": "qltyPrfmTrgt",
         }, {
             "alignment": 'center',
-            "caption":   lang.PRINT_GROUP,
+            "caption":   lang['PRINT_GROUP'],
             "dataField": "letterGroup",
         }, {
             "alignment": 'center',
-            "caption":   lang.PRINTER,
+            "caption":   lang['PRINTER'],
             "dataField": "destByPrinter",
         },
         {
             "alignment": 'center',
-            "caption":   lang.EMAIL,
+            "caption":   lang['EMAIL'],
             "dataField": "destByEmail",
         }, {
             "alignment": 'center',
-            "caption":   lang.OVERWRITE_DEFAULT_RATING_ALERT,
+            "caption":   lang['OVERWRITE_DEFAULT_RATING_ALERT'],
             "dataField": "useAlertRating",
         },
         {
             "alignment": 'center',
-            "caption":   lang.EMAIL_LOGIN,
+            "caption":   lang['EMAIL_LOGIN'],
             "dataField": "ratingAlertUser",
         },
         {
             "alignment": 'center',
-            "caption":   lang.NOTIFICATION_RATING,
+            "caption":   lang['NOTIFICATION_RATING'],
             "dataField": "alertUseRate",
             "lookup":    {
                 "dataSource":  this.alertUseRateOptions,
@@ -732,781 +723,777 @@ export class SupplierMasterAuditTrailComponent implements OnInit, AfterViewInit 
         },
         {
             "alignment": 'center',
-            "caption":   lang.SEND_RATING_ALERT_NOTIFICATION,
+            "caption":   lang['SEND_RATING_ALERT_NOTIFICATION'],
             "dataField": "alertRatingPercnt",
         },
         ];
     }
 
     getCurrentRatingColumns(): TipGridColumn[] {
-        const lang = this.vari[0];
+        const lang: Map<string, string> = this.vari[0];
         return [ {
             "alignment": 'center',
-            "caption":   lang.BUSINESS_UNIT,
+            "caption":   lang['BUSINESS_UNIT'],
             "dataField": "businessUnit",
         },
         {
             "alignment": 'center',
-            "caption":   lang.MONTH,
+            "caption":   lang['MONTH'],
             "dataField": "ratingMonth",
         },
         {
             "alignment": 'center',
-            "caption":   lang.YEAR,
+            "caption":   lang['YEAR'],
             "dataField": "ratingYear",
         },
         {
             "alignment": 'center',
-            "caption":   lang.RI_ACTIVITY,
+            "caption":   lang['RI_ACTIVITY'],
             "dataField": "riActivity",
         },
         {
             "alignment": 'center',
-            "caption":   lang.PO_ACTIVITY,
+            "caption":   lang['PO_ACTIVITY'],
             "dataField": "poActivity",
         },
         {
             "alignment": 'center',
-            "caption":   lang.NC_ACTIVITY,
+            "caption":   lang['NC_ACTIVITY'],
             "dataField": "ncActivity",
         }, {
 
             "alignment": 'center',
-            "caption":   lang.OVERALL_1_MONTH,
+            "caption":   lang['OVERALL_1_MONTH'],
             "dataField": "overall1Month",
         },
         {
             "alignment": 'center',
-            "caption":   lang.DELIVERY_1_MONTH,
+            "caption":   lang['DELIVERY_1_MONTH'],
             "dataField": "delivery1Month",
         },
         {
             "alignment": 'center',
-            "caption":   lang.QUALITY_1_MONTH,
+            "caption":   lang['QUALITY_1_MONTH'],
             "dataField": "quality1Month",
         },
         {
             "alignment": 'center',
-            "caption":   lang.OVERALL_3_MONTH_AVG,
+            "caption":   lang['OVERALL_3_MONTH_AVG'],
             "dataField": "overall3Month",
         },
         {
             "alignment": 'center',
-            "caption":   lang.DELIVERY_3_MONTH_AVG,
+            "caption":   lang['DELIVERY_3_MONTH_AVG'],
             "dataField": "delivery3Month",
         },
         {
             "alignment": 'center',
-            "caption":   lang.QUALITY_3_MONTH_AVG,
+            "caption":   lang['QUALITY_3_MONTH_AVG'],
             "dataField": "quality3Month",
         },
         {
             "alignment": 'center',
-            "caption":   lang.OVERALL_6_MONTH_AVG,
+            "caption":   lang['OVERALL_6_MONTH_AVG'],
             "dataField": "overall6Month",
         },
         {
             "alignment": 'center',
-            "caption":   lang.DELIVERY_6_MONTH_AVG,
+            "caption":   lang['DELIVERY_6_MONTH_AVG'],
             "dataField": "delivery6Month",
         },
         {
             "alignment": 'center',
-            "caption":   lang.QUALITY_6_MONTH_AVG,
+            "caption":   lang['QUALITY_6_MONTH_AVG'],
             "dataField": "quality6Month",
         },
         {
             "alignment": 'center',
-            "caption":   lang.OVERALL_12_MONTH_AVG,
+            "caption":   lang['OVERALL_12_MONTH_AVG'],
             "dataField": "overall12Month",
         },
         {
             "alignment": 'center',
-            "caption":   lang.DELIVERY_12_MONTH_AVG,
+            "caption":   lang['DELIVERY_12_MONTH_AVG'],
             "dataField": "delivery12Month",
         },
         {
             "alignment": 'center',
-            "caption":   lang.QUALITY_12_MONTH_AVG,
+            "caption":   lang['QUALITY_12_MONTH_AVG'],
             "dataField": "quality12Month",
         },
         {
             "alignment": 'center',
-            "caption":   lang.NUMERIC,
+            "caption":   lang['NUMERIC'],
             "dataField": "vnumberGoal",
         },
         {
             "alignment": 'center',
-            "caption":   lang.PCT_IMPROVEMENT,
+            "caption":   lang['PCT_IMPROVEMENT'],
             "dataField": "vpercentGoal",
         },
         ];
     }
 
     getSurveyTabColumns(): TipGridColumn[] {
-        const lang = this.vari[0];
+        const lang: Map<string, string> = this.vari[0];
         return [ {
             "alignment": 'center',
-            "caption":   lang.DATE_LAST_SURVEYED,
+            "caption":   lang['DATE_LAST_SURVEYED'],
             "dataField": "surveyLast",
         },
         {
             "alignment": 'center',
-            "caption":   lang.SURVEY_BY,
+            "caption":   lang['SURVEY_BY'],
             "dataField": "surveyBy",
         },
         {
             "alignment": 'center',
-            "caption":   lang.SURVEY_APPROVAL_CLASS,
+            "caption":   lang['SURVEY_APPROVAL_CLASS'],
             "dataField": "appClass",
         },
         {
             "alignment": 'center',
-            "caption":   lang.DATE_SURVEY_DUE,
+            "caption":   lang['DATE_SURVEY_DUE'],
             "dataField": "surveyNext",
         },
         {
             "alignment": 'center',
-            "caption":   lang.DATE_FOLLOW_UP_DUE,
+            "caption":   lang['DATE_FOLLOW_UP_DUE'],
             "dataField": "sfollowDue",
         },
         {
             "alignment": 'center',
-            "caption":   lang.SURVEY_TYPE,
+            "caption":   lang['SURVEY_TYPE'],
             "dataField": "surveyType",
         },
         {
             "alignment": 'center',
-            "caption":   lang.DATE_FOLLOW_UP_COMPLETED,
+            "caption":   lang['DATE_FOLLOW_UP_COMPLETED'],
             "dataField": "sfollowDone",
         },
         {
             "alignment": 'center',
-            "caption":   lang.SURVEY_REQUIRED,
+            "caption":   lang['SURVEY_REQUIRED'],
             "dataField": "surveyReq",
         },
         {
             "alignment": 'center',
-            "caption":   lang.CERTIFIED_SUPPLIER,
+            "caption":   lang['CERTIFIED_SUPPLIER'],
             "dataField": "certificationFlag",
         },
         {
             "alignment": 'center',
-            "caption":   lang.SEQUENCE_NUMBER,
+            "caption":   lang['SEQUENCE_NUMBER'],
             "dataField": "amsn",
         },
         {
             "alignment": 'center',
-            "caption":   lang.PERCENT_MAX_WEIGHTED_SCORE,
+            "caption":   lang['PERCENT_MAX_WEIGHTED_SCORE'],
             "dataField": "pcntMaxWeighted",
         },
         {
             "alignment": 'center',
-            "caption":   lang.PERCENT_QUANTITY_PASSED,
+            "caption":   lang['PERCENT_QUANTITY_PASSED'],
             "dataField": "pcntPassed",
         },
         ];
     }
 
     getAddressTabColumns(): TipGridColumn[] {
-        const lang = this.vari[0];
+        const lang: Map<string, string> = this.vari[0];
         return [ {
             "alignment": "center",
             "dataField": "siteCode",
-            "caption":   lang.SITE_CODE
+            "caption":   lang['SITE_CODE']
         },
         {
             "alignment": "center",
             "dataField": "defaultInternalContact1",
-            "caption":   lang.INTERNAL_CONTACT
+            "caption":   lang['INTERNAL_CONTACT']
         },
         {
             "alignment": "center",
             "dataField": "defaultInternalContact2",
-            "caption":   lang.INTERNAL_CONTACT2
+            "caption":   lang['INTERNAL_CONTACT2']
         },
         {
             "alignment": "center",
             "dataField": "hostSiteId",
-            "caption":   lang.HOST_SITE_ID
+            "caption":   lang['HOST_SITE_ID']
         },
         {
             "alignment": "center",
             "dataField": "phone",
-            "caption":   lang.PHONE
+            "caption":   lang['PHONE']
         },
         {
             "alignment": "center",
             "dataField": "entidLdDoDaac",
-            "caption":   lang.IAC_LD_DO_DAAC
+            "caption":   lang['IAC_LD_DO_DAAC']
         },
         {
             "alignment": "center",
             "dataField": "add1",
-            "caption":   lang.ADDRESS_LINE_1
+            "caption":   lang['ADDRESS_LINE_1']
         },
         {
             "alignment": "center",
             "dataField": "add2",
-            "caption":   lang.ADDRESS_LINE_2
+            "caption":   lang['ADDRESS_LINE_2']
         },
         {
             "alignment": "center",
             "dataField": "add3",
-            "caption":   lang.ADDRESS_LINE_3
+            "caption":   lang['ADDRESS_LINE_3']
         },
         {
             "alignment": "center",
-            "caption":   lang.ADDRESS_LINE_4,
+            "caption":   lang['ADDRESS_LINE_4'],
             "dataField": "add4",
         },
         {
             "alignment": "center",
-            "caption":   lang.ADDRESS_LINE_5,
+            "caption":   lang['ADDRESS_LINE_5'],
             "dataField": "add5",
         },
         {
             "alignment": "center",
-            "caption":   lang.ADDRESS_LINE_6,
+            "caption":   lang['ADDRESS_LINE_6'],
             "dataField": "add6",
         },
         {
             "alignment": "center",
             "dataField": "fax",
-            "caption":   lang.FAX
+            "caption":   lang['FAX']
         },
         {
             "alignment": "center",
             "dataField": "entidUnDuns",
-            "caption":   lang.IAC_UN_DUNS
+            "caption":   lang['IAC_UN_DUNS']
         },
         {
             "alignment": "center",
             "dataField": "contact1",
-            "caption":   lang.CONTACT1
+            "caption":   lang['CONTACT1']
         },
         {
             "alignment": "center",
             "dataField": "entidDCageCode",
-            "caption":   lang.IAC_D_CAGE_CODE
+            "caption":   lang['IAC_D_CAGE_CODE']
         },
         {
             "alignment": "center",
-            "caption":   lang.CONTACT1_PHONE,
+            "caption":   lang['CONTACT1_PHONE'],
             "dataField": "contact1Phone",
         },
         {
             "alignment": "center",
-            "caption":   lang.CITY,
+            "caption":   lang['CITY'],
             "dataField": "city",
         },
         {
             "alignment": "center",
-            "caption":   lang.CONTACT1_EMAIL,
+            "caption":   lang['CONTACT1_EMAIL'],
             "dataField": "contact1Email",
         },
         {
             "alignment": "center",
-            "caption":   lang.STATE,
+            "caption":   lang['STATE'],
             "dataField": "state",
         },
         {
             "alignment": "center",
-            "caption":   lang.CONTACT2,
+            "caption":   lang['CONTACT2'],
             "dataField": "contact2",
         },
         {
             "alignment": "center",
-            "caption":   lang.COUNTY,
+            "caption":   lang['COUNTY'],
             "dataField": "county",
         },
         {
             "alignment": "center",
-            "caption":   lang.CONTACT2_PHONE,
+            "caption":   lang['CONTACT2_PHONE'],
             "dataField": "contact2Phone",
         },
         {
             "alignment": "center",
-            "caption":   lang.ZIP,
+            "caption":   lang['ZIP'],
             "dataField": "zip",
         },
         {
             "alignment": "center",
-            "caption":   lang.CONTACT2_EMAIL,
+            "caption":   lang['CONTACT2_EMAIL'],
             "dataField": "contact2Email",
         },
         {
             "alignment": "center",
-            "caption":   lang.PROVINCE,
+            "caption":   lang['PROVINCE'],
             "dataField": "province",
         },
         {
             "alignment": "center",
-            "caption":   lang.COUNTRY,
+            "caption":   lang['COUNTRY'],
             "dataField": "country",
         },
         {
             "alignment": "center",
-            "caption":   lang.WWW,
+            "caption":   lang['WWW'],
             "dataField": "www",
         },
         {
             "alignment": "center",
-            "caption":   lang.USE_FOR_REPORTS,
+            "caption":   lang['USE_FOR_REPORTS'],
             "dataField": "useForReports",
         },
         ];
     }
 
     getProcessCapabilitiesColumns(): TipGridColumn[] {
-        const lang = this.vari[0];
+        const lang: Map<string, string> = this.vari[0];
         return [ {
             "alignment": 'center',
             "dataField": 'processCode',
-            "caption":   lang.PROCESS_CODE
+            "caption":   lang['PROCESS_CODE']
         },
         {
             "alignment": 'center',
             "dataField": 'processDescription',
-            "caption":   lang.PROCESS_DESC
+            "caption":   lang['PROCESS_DESC']
         },
         {
             "alignment": 'center',
             "dataField": 'status',
-            "caption":   lang.CAPABILITY,
+            "caption":   lang['CAPABILITY'],
         },
         {
             "alignment": 'center',
             "dataField": 'statusDescription',
-            "caption":   lang.CAPABILITY_DESCRIPTION
+            "caption":   lang['CAPABILITY_DESCRIPTION']
         },
         {
             "alignment": 'center',
             "dataField": 'processSpec',
-            "caption":   lang.PROCESS_SPECIFICATION
+            "caption":   lang['PROCESS_SPECIFICATION']
         },
         {
             "alignment": 'center',
             "dataField": 'processSRev',
-            "caption":   lang.PROCESS_REVISION
+            "caption":   lang['PROCESS_REVISION']
         },
         {
             "alignment": 'center',
             "dataField": 'processCategory',
-            "caption":   lang.PROCESS_CATEGORY_CODE
+            "caption":   lang['PROCESS_CATEGORY_CODE']
         },
         {
             "alignment": 'center',
             "dataField": 'processIntS',
-            "caption":   lang.PROCESS_INTERNAL_SPECIFICATION
+            "caption":   lang['PROCESS_INTERNAL_SPECIFICATION']
         },
         {
             "alignment": 'center',
             "dataField": 'processIntSRev',
-            "caption":   lang.PROCESS_INTERNAL_SPECIFICATION_REV
+            "caption":   lang['PROCESS_INTERNAL_SPECIFICATION_REV']
         },
         {
             "alignment": 'center',
             "dataField": 'loginId',
-            "caption":   lang.REVISED_BY
+            "caption":   lang['REVISED_BY']
         },
         {
             "alignment": 'center',
             "dataField": 'addDate',
             "dataType":  'datetime',
             "format":    DATE_TIME_FORMAT_FOR_GRID,
-            "caption":   lang.DATE_REVISED
+            "caption":   lang['DATE_REVISED']
         },
         {
             "alignment": 'center',
             "dataField": 'origBusinessUnit',
-            "caption":   lang.ORIGINATING_BUSINESS_UNIT
+            "caption":   lang['ORIGINATING_BUSINESS_UNIT']
         },
         {
             "alignment": 'center',
             "dataField": 'hostOrganization',
-            "caption":   lang.HOST_ORGANIZATION
+            "caption":   lang['HOST_ORGANIZATION']
         },
         ];
     }
 
     getPnCertificationColumns(): TipGridColumn[] {
-        const lang = this.vari[0];
+        const lang: Map<string, string> = this.vari[0];
         return [ {
             "alignment": 'center',
             "dataField": 'siteCode',
-            "caption":   lang.SITE_CODE
+            "caption":   lang['SITE_CODE']
         }, {
             "alignment": 'center',
             "dataField": 'partNumber',
-            "caption":   lang.PART_NUMBER,
+            "caption":   lang['PART_NUMBER'],
         },
         {
             "alignment": 'center',
             "dataField": 'partDescription',
-            "caption":   lang.PART_NUMBER_DESCRIPTION
+            "caption":   lang['PART_NUMBER_DESCRIPTION']
         },
         {
             "alignment": 'center',
             "dataField": 'mfgPartNumber',
-            "caption":   lang.MFG_PART_NUMBER
+            "caption":   lang['MFG_PART_NUMBER']
         },
         {
             "alignment": 'center',
             "dataField": 'certificationFlag',
-            "caption":   lang.CERTIFIED,
+            "caption":   lang['CERTIFIED'],
         },
         {
             "alignment": 'center',
             "dataField": 'pnCertRevCode',
-            "caption":   lang.CERT_REV_CODE,
+            "caption":   lang['CERT_REV_CODE'],
         }, {
             "alignment": 'center',
             "dataField": 'skipLotApproved',
-            "caption":   lang.SKIP_LOT_APPROVED,
+            "caption":   lang['SKIP_LOT_APPROVED'],
         },
         {
             "alignment": 'center',
             "dataField": 'loginId',
-            "caption":   lang.REVISED_BY
+            "caption":   lang['REVISED_BY']
         },
         {
             "alignment": 'center',
             "dataField": 'changeDate',
-            "caption":   lang.DATE_REVISED
+            "caption":   lang['DATE_REVISED']
         },
         {
             "alignment": 'center',
             "dataField": 'hostOrganization',
-            "caption":   lang.HOST_ORGANIZATION
+            "caption":   lang['HOST_ORGANIZATION']
         },
         {
             "alignment": 'center',
             "dataField": 'businessUnit',
-            "caption":   lang.BUSINESS_UNIT
+            "caption":   lang['BUSINESS_UNIT']
         },
         ];
     }
 
     getPartStatusColumns(): TipGridColumn[] {
-        const lang = this.vari[0];
+        const lang: Map<string, string> = this.vari[0];
         return [ {
             "alignment": 'center',
             "dataField": 'siteCode',
-            "caption":   lang.SITE_CODE
+            "caption":   lang['SITE_CODE']
         },
         {
             "alignment": 'center',
             "dataField": 'partNumber',
-            "caption":   lang.PART_NUMBER
+            "caption":   lang['PART_NUMBER']
         },
         {
             "alignment": 'center',
             "dataField": 'partDesc',
-            "caption":   lang.DESCRIPTION
+            "caption":   lang['DESCRIPTION']
         },
         {
             "alignment": 'center',
             "dataField": 'commRefNum',
-            "caption":   lang.COMMODITY_CODE
+            "caption":   lang['COMMODITY_CODE']
         },
         {
             "alignment": 'center',
             "dataField": 'supplierStatus',
-            "caption":   lang.PART_SUPPLIER_STATUS,
+            "caption":   lang['PART_SUPPLIER_STATUS'],
         },
         {
             "alignment": 'center',
             "dataField": 'effectiveFrom',
             "dataType":  'datetime',
             "format":    DATE_TIME_FORMAT_FOR_GRID,
-            "caption":   lang.PART_STATUS_EFFECTIVE_FROM
+            "caption":   lang['PART_STATUS_EFFECTIVE_FROM']
         },
         {
             "alignment": 'center',
             "dataField": 'effectiveTo',
             "dataType":  'datetime',
             "format":    DATE_TIME_FORMAT_FOR_GRID,
-            "caption":   lang.PART_STATUS_EFFECTIVE_TO
+            "caption":   lang['PART_STATUS_EFFECTIVE_TO']
         },
         {
             "alignment": 'center',
             "dataField": 'whoModified',
-            "caption":   lang.REVISED_BY,
+            "caption":   lang['REVISED_BY'],
         },
         {
             "alignment": 'center',
             "dataField": 'dateModified',
             "dataType":  'datetime',
             "format":    DATE_TIME_FORMAT_FOR_GRID,
-            "caption":   lang.DATE_REVISED
+            "caption":   lang['DATE_REVISED']
         },
         {
             "alignment": 'center',
             "dataField": 'hostOrganization',
-            "caption":   lang.HOST_ORGANIZATION,
+            "caption":   lang['HOST_ORGANIZATION'],
         },
         {
             "alignment": 'center',
             "dataField": 'businessUnit',
-            "caption":   lang.BU
+            "caption":   lang['BU']
         },
         {
             "alignment": 'center',
             "dataField": 'usesSubTierSuppliers',
-            "caption":   lang.USES_SUB_TIER_SUPPLIERS,
+            "caption":   lang['USES_SUB_TIER_SUPPLIERS'],
         },
         ];
     }
 
     getCommodityColumns(): TipGridColumn[] {
-        const lang = this.vari[0];
+        const lang: Map<string, string> = this.vari[0];
         return [ {
             "alignment": 'center',
             "dataField": 'commRefNum',
-            "caption":   lang.COMMODITY_CODE
+            "caption":   lang['COMMODITY_CODE']
         },
         {
             "alignment": 'center',
             "dataField": 'commDesc',
-            "caption":   lang.DESCRIPTION
+            "caption":   lang['DESCRIPTION']
         },
         {
             "alignment": 'center',
             "dataField": 'supplierStatus',
-            "caption":   lang.SM_SUPPLIER_STATUS
+            "caption":   lang['SM_SUPPLIER_STATUS']
         },
         {
             "alignment": 'center',
             "dataField": 'whoModified',
-            "caption":   lang.REVISED_BY
+            "caption":   lang['REVISED_BY']
         },
         {
             "alignment": 'center',
             "dataField": 'dateModified',
             "dataType":  'datetime',
             "format":    DATE_TIME_FORMAT_FOR_GRID,
-            "caption":   lang.DATE_REVISED
+            "caption":   lang['DATE_REVISED']
         },
         {
             "alignment": 'center',
             "dataField": 'businessUnit',
-            "caption":   lang.BUSINESS_UNIT
+            "caption":   lang['BUSINESS_UNIT']
         },
         ];
     }
 
     getAssociatedDocColumns(): TipGridColumn[] {
-        const lang = this.vari[0];
+        const lang: Map<string, string> = this.vari[0];
         return [ {
             "alignment": 'center',
             "dataField": 'dmsn',
-            "caption":   lang.DM_NUMBER
+            "caption":   lang['DM_NUMBER']
         },
         {
             "alignment":    'center',
             "dataField":    'filename',
-            "caption":      lang.DOCUMENT,
+            "caption":      lang['DOCUMENT'],
             "cellTemplate": 'filenameViewTemplate'
         },
         {
             "alignment": 'center',
             "dataField": 'docTitle',
-            "caption":   lang.TITLE
+            "caption":   lang['TITLE']
         },
         {
             "alignment": 'center',
             "dataField": 'docRev',
-            "caption":   lang.DOC_REVISION
+            "caption":   lang['DOC_REVISION']
         },
         {
             "alignment": 'center',
             "dataField": 'dmStatus',
-            "caption":   lang.DM_STATUS
+            "caption":   lang['DM_STATUS']
         },
         {
             "alignment": 'center',
             "dataField": 'dmTypeCode',
-            "caption":   lang.DM_TYPE
+            "caption":   lang['DM_TYPE']
         },
         {
             "alignment": 'center',
             "dataField": 'dmCategory',
-            "caption":   lang.CATEGORY
+            "caption":   lang['CATEGORY']
         },
         {
             "alignment": 'center',
             "dataField": 'deptNumber',
-            "caption":   lang.DEPARTMENT
+            "caption":   lang['DEPARTMENT']
         },
         {
             "alignment": 'center',
             "dataField": 'docAuthor',
-            "caption":   lang.AUTHOR
+            "caption":   lang['AUTHOR']
         },
         {
             "alignment": 'center',
             "dataField": 'owner',
-            "caption":   lang.OWNER
+            "caption":   lang['OWNER']
         },
         {
             "alignment": 'center',
             "dataField": 'dateModified',
             "dataType":  'datetime',
             "format":    DATE_TIME_FORMAT_FOR_GRID,
-            "caption":   lang.DATE_REVISED
+            "caption":   lang['DATE_REVISED']
         },
         {
             "alignment": 'center',
             "dataField": 'docReviewDate',
             "dataType":  'datetime',
             "format":    DATE_TIME_FORMAT_FOR_GRID,
-            "caption":   lang.DATE_PERIODIC_REVIEW_DUE
+            "caption":   lang['DATE_PERIODIC_REVIEW_DUE']
         },
         ];
     }
 
     getAssociatedSubtiersColumns(): TipGridColumn[] {
-        const lang = this.vari[0];
+        const lang: Map<string, string> = this.vari[0];
         return [ {
             "alignment": 'center',
             "dataField": 'supplierName',
-            "caption":   lang.SM_SUPPLIER_NAME
+            "caption":   lang['SM_SUPPLIER_NAME']
         },
         {
             "alignment": 'center',
             "dataField": 'tier',
-            "caption":   lang.TIER
+            "caption":   lang['TIER']
         },
         {
             "alignment": 'center',
             "dataField": 'subTierType',
-            "caption":   lang.SM_SUBTIER_TYPE
+            "caption":   lang['SM_SUBTIER_TYPE']
         },
         {
             "alignment": 'center',
             "dataField": 'supplierStatus',
-            "caption":   lang.SM_SUPPLIER_STATUS
+            "caption":   lang['SM_SUPPLIER_STATUS']
         },
         {
             "alignment": 'center',
             "dataField": 'MRPStatus',
-            "caption":   lang.SM_MRP_STATUS
+            "caption":   lang['SM_MRP_STATUS']
         },
         {
             "alignment": 'center',
             "dataField": 'parentNumber',
-            "caption":   lang.SM_PARENT_SUPPLIER
+            "caption":   lang['SM_PARENT_SUPPLIER']
         },
         {
             "alignment": 'center',
             "dataField": 'srCategory',
-            "caption":   lang.SR_CATEGORY
+            "caption":   lang['SR_CATEGORY']
         },
         {
             "alignment": 'center',
             "dataField": 'busCode',
-            "caption":   lang.SM_BUSINESS_CODE
+            "caption":   lang['SM_BUSINESS_CODE']
         },
         {
             "alignment": 'center',
             "dataField": 'businessUnit',
-            "caption":   lang.BUSINESS_UNIT
+            "caption":   lang['BUSINESS_UNIT']
         },
         {
             "alignment": 'center',
             "dataField": 'toolMfgOnly',
-            "caption":   lang.SM_SUPPLIER_LIMITED_TO_TOOL_MFG_ONLY
+            "caption":   lang['SM_SUPPLIER_LIMITED_TO_TOOL_MFG_ONLY']
         },
         {
             "alignment": 'center',
             "dataField": 'supplierNumber',
-            "caption":   lang.SUPPLIER_NUMBER
+            "caption":   lang['SUPPLIER_NUMBER']
         },
         {
             "alignment": 'center',
             "dataField": 'supplierType',
-            "caption":   lang.SUPPLIER_TYPE
+            "caption":   lang['SUPPLIER_TYPE']
         },
         ];
     }
 
     getStatusUpdateColumns(): TipGridColumn[] {
-        const lang = this.vari[0];
+        const lang: Map<string, string> = this.vari[0];
         return [ {
             "alignment": 'center',
             "dataField": 'siteCode',
-            "caption":   lang.SITE_CODE
+            "caption":   lang['SITE_CODE']
         },
         {
             "alignment": 'center',
             "dataField": 'supplierStatus',
-            "caption":   lang.SM_SUPPLIER_STATUS,
+            "caption":   lang['SM_SUPPLIER_STATUS'],
         },
         {
             "alignment": 'center',
             "dataField": 'newStatus',
-            "caption":   lang.SM_MRP_STATUS
+            "caption":   lang['SM_MRP_STATUS']
         },
         {
             "alignment": 'center',
             "dataField": 'statusDesc',
-            "caption":   lang.MRP_DESCRIPTION
+            "caption":   lang['MRP_DESCRIPTION']
         },
         {
             "alignment": 'center',
             "dataField": 'creason',
-            "caption":   lang.REASON_STATUS_CHANGED
+            "caption":   lang['REASON_STATUS_CHANGED']
         },
         {
             "alignment": 'center',
             "dataField": 'loginid',
-            "caption":   lang.REVISED_BY,
+            "caption":   lang['REVISED_BY'],
         },
         {
             "alignment": 'center',
             "dataField": 'cdatetime',
             "dataType":  'datetime',
-            "caption":   lang.DATE_REVISED
+            "caption":   lang['DATE_REVISED']
         },
         {
             "alignment": 'center',
             "dataField": 'businessUnit',
-            "caption":   lang.BUSINESS_UNIT
+            "caption":   lang['BUSINESS_UNIT']
         },
         ];
     }
 
     getUpperGridColumns(): TipGridColumn[] {
-        const lang = this.vari[0];
+        const lang: Map<string, string> = this.vari[0];
         return [ {
             "alignment": 'center',
             "dataField": 'supplierRevision',
-            "caption":   lang.REVISION
+            "caption":   lang['REVISION']
         },
         {
             "alignment": 'center',
             "dataField": 'dateModified',
             "dataType":  'datetime',
             "format":    DATE_TIME_FORMAT_FOR_GRID,
-            "caption":   lang.DATE_REVISED
+            "caption":   lang['DATE_REVISED']
         },
         {
             "alignment": 'center',
             "dataField": 'whoModified',
-            "caption":   lang.REVISED_BY
+            "caption":   lang['REVISED_BY']
         },
         ];
     }
 
-    openModal(): void {
-        showModal('#' + this.getCorrectElementId('supplierAuditTrailModal'));
-    }
-
     showDocumentByRowIndex(rowIndex: number): void {
         let gridInstance: dxDataGrid = this.lowerListGrid.getGridInstance();
-        let rows: Row<SupplierHistoryResponseInt, SupplierHistoryResponseInt>[] = gridInstance.getVisibleRows();
-        let clickedRowData: Row<SupplierHistoryResponseInt, SupplierHistoryResponseInt> = rows[rowIndex];
+        let rows: Row<lowerListDTO, lowerListDTO>[] = gridInstance.getVisibleRows();
+        let clickedRowData: Row<lowerListDTO, lowerListDTO> = rows[rowIndex];
         if (clickedRowData && clickedRowData.data) {
             this.downloadFile(clickedRowData.data);
         }
@@ -1522,12 +1509,20 @@ export class SupplierMasterAuditTrailComponent implements OnInit, AfterViewInit 
         // downloadFileParams._csrf = this.xsrf;
         this.tipDownloadFileComponent.downloadFileFromServer({method: "POST", name: 'downloadDMDocument', fields: downloadFileParams});
     }
-    
-    openSupplierMasterAuditTrail(supplierNumber: string, siteCode: string, businessUnit: string, activateSupplierBySiteCode: boolean, srCategory: string, instanceName: string = DEFAULT_INSTANCE_NAME): void {
-        // let instance = SupplierMasterAuditTrailInstances[instanceName];
-        // if (instance == null) {
-        //     instance = SupplierMasterAuditTrailInstances[DEFAULT_INSTANCE_NAME];
-        // }
-        this.initialize(supplierNumber, siteCode, businessUnit, activateSupplierBySiteCode, srCategory);
+
+    getVariMessage(message: string): string {
+        return getVariMessage(this.vari, message);
+    }
+
+    openSupplierMasterAuditTrail(supplierNumber: string, siteCode: string, businessUnit: string, activateSupplierBySiteCode: boolean, srCategory: string): void {
+        this.supplierNumber = supplierNumber;
+        this.businessUnit = businessUnit;
+        this.siteCode = siteCode;
+        this.srCategory = srCategory;
+        this.activateSupplierBySiteCode = activateSupplierBySiteCode;
+        showModal(this.supplierAuditTrailModal.nativeElement);
+        this.loadDataForUpperGrid()
+            .then(success => success ? this.getPnCertParams() : Promise.resolve(false))
+            .then(success => success && this.loadTab(this.tabs[0], true));
     }
 }

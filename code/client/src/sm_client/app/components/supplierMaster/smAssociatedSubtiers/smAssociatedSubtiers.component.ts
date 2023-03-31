@@ -74,7 +74,6 @@ export class SmAssociatedSubtiersComponent extends SupplierMasterCommonControlle
         this.applyMenuItemAccess();
 
         this.subscribeToEventQueueService(this.domain, 'SITE_CODE_CHANGED',() => {
-            // this variable is a workaround to access scope variable in events
             if (this.domain.currentSupplier.businessUnit != this.userData.businessUnit || this.domain.currentSupplier.rstatus != 'A') {
                 this.domain.setSupplierReadOnly(true);
                 this.setScreenViewOnly();
@@ -98,7 +97,6 @@ export class SmAssociatedSubtiersComponent extends SupplierMasterCommonControlle
         });
 
         this.subscribeToEventQueueService(this.domain, 'SUPPLIER_CHANGED',() => {
-            // this variable is a workaround to access scope variable in events
             if (this.domain.currentSupplier.businessUnit != this.userData.businessUnit || this.domain.currentSupplier.rstatus != 'A') {
                 this.domain.setSupplierReadOnly(true);
                 this.setScreenViewOnly();
@@ -184,7 +182,7 @@ export class SmAssociatedSubtiersComponent extends SupplierMasterCommonControlle
         let gridConfig: TipGridConfig<SubtierSupplierListItemDTO> = GridComponent.getGridDefaultConfig(this.smAssociatedSubtiersGridContainer);
         gridConfig.columns = this.smAssociatedSubtiersService.getListGridColumns(this.vari[0]);
         gridConfig.selection =  { "mode": 'single' };
-        gridConfig.editing ={ "mode": 'row' };
+        gridConfig.editing = { "mode": 'row' };
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e: ContentReadyEvent<SubtierSupplierListItemDTO, SubtierSupplierListItemDTO>) => {
             $log.info('onContentReady', e);

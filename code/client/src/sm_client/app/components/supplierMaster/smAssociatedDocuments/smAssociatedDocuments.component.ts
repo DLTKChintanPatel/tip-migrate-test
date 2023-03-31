@@ -29,6 +29,11 @@ import { DmTypeRequestDTO } from 'src/sm_client/app/common/dataservice/dto/dmTyp
 import dxDataGrid, { ContentReadyEvent, InitNewRowEvent, Row, RowClickEvent, RowInsertedEvent, RowInsertingEvent, RowPreparedEvent, RowRemovingEvent, SelectionChangedEvent } from 'devextreme/ui/data_grid';
 import { DmTypeListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/dmTypeListRequestDTO.model';
 
+export interface smDocumentDTO extends DmDocumentSaveRequestDTO {
+    file?: File;
+    documentStoredAs?: string;
+}
+
 @Component({
     selector: 'sm-associated-documents',
     templateUrl: './smAssociatedDocuments.html'
@@ -41,14 +46,14 @@ export class SmAssociatedDocumentsComponent extends SupplierMasterCommonControll
     smAssociatedDocumentsGridData: DmDocumentResultDTO[];
     smDocumentsSubmittalGridContainer: GRID_CONTAINERS_GENERIC_NAMES;
     smDocumentsSubmittalGenericName: GRID_CONTAINERS_GENERIC_NAMES;
-    smDocumentsSubmittalGridConfig: TipGridConfig<any>;
+    smDocumentsSubmittalGridConfig: TipGridConfig<smDocumentDTO>;
     smDocumentsSubmittalGridHelper: GridHelper;
-    smDocumentsSubmittalGridData: any[];
+    smDocumentsSubmittalGridData: smDocumentDTO[];
     smRowData: DmDocumentResultDTO;
-    attachedDocuments: any[];
+    attachedDocuments: smDocumentDTO[];
     smDocumentsSubmittal: any;
     inputElem: any;
-    fileRef: any[];
+    fileRef: File[];
     stateName: string;
     internalUser: boolean;
     restrictCustomer: boolean;
@@ -115,7 +120,6 @@ export class SmAssociatedDocumentsComponent extends SupplierMasterCommonControll
         this.loadSMAssociatedDocumentsGrid();
 
         this.subscribeToEventQueueService(this.domain, 'SITE_CODE_CHANGED',() => {
-            // this variable is a workaround to access scope variable in events
             if (this.domain.currentSupplier.businessUnit != this.userData.businessUnit || this.domain.currentSupplier.rstatus != 'A') {
                 this.domain.setSupplierReadOnly(true);
                 this.setScreenViewOnly();
@@ -133,7 +137,6 @@ export class SmAssociatedDocumentsComponent extends SupplierMasterCommonControll
         });
 
         this.subscribeToEventQueueService(this.domain, 'SUPPLIER_CHANGED',() => {
-            // this variable is a workaround to access scope variable in events
             if (this.domain.currentSupplier.businessUnit != this.userData.businessUnit || this.domain.currentSupplier.rstatus != 'A') {
                 this.domain.setSupplierReadOnly(true);
                 this.setScreenViewOnly();
@@ -422,8 +425,8 @@ export class SmAssociatedDocumentsComponent extends SupplierMasterCommonControll
         });
     }
 
-    getDocumentsSubmittalListGridConfig(): TipGridConfig<any> {
-        let gridConfig: TipGridConfig<any> = GridComponent.getGridDefaultConfig(this.smDocumentsSubmittalGridContainer);
+    getDocumentsSubmittalListGridConfig(): TipGridConfig<smDocumentDTO> {
+        let gridConfig: TipGridConfig<smDocumentDTO> = GridComponent.getGridDefaultConfig(this.smDocumentsSubmittalGridContainer);
         gridConfig.columns = this.smAssociatedDocumentsService.getDocumentsSubmittalListGridColumns(this.vari[0]);
         gridConfig.editing = {
             "mode": 'cell',
@@ -431,7 +434,7 @@ export class SmAssociatedDocumentsComponent extends SupplierMasterCommonControll
         gridConfig.paging = {
             "pageSize": 10
         };
-        gridConfig.onContentReady = (e: ContentReadyEvent<any, any>) => {
+        gridConfig.onContentReady = (e: ContentReadyEvent<smDocumentDTO, smDocumentDTO>) => {
             $log.info('submittalList onContentReady', e);
         };
         return gridConfig;
@@ -443,7 +446,7 @@ export class SmAssociatedDocumentsComponent extends SupplierMasterCommonControll
             this.clearDocumentSubmitData();
             let params: DmTypeRequestDTO = {
                 "businessUnit": this.userData.businessUnit,
-                "dmType":       this.smDocumentsSubmittal.selectedDmType.dmTypeCode
+                "dmType":       this.smDocumentsSubmittal.selectedDmType
             };
 
             this.smAssociatedDocumentsService.getDmType(params).subscribe(data => {
@@ -523,7 +526,7 @@ export class SmAssociatedDocumentsComponent extends SupplierMasterCommonControll
             this.inputElem.setAttribute("ng-model", "file");
             this.inputElem.setAttribute("multiple", "true");
             this.inputElem.addEventListener('change', (evt) => {
-                let selectedFiles: any = evt.target.files;
+                let selectedFiles: File[] = evt.target.files;
                 this.fileRef = selectedFiles;
                 this.loadFileNames();
                 evt.target.value = null; // JPC 3/16/16 Joe found that inserting the same attachment again does nothing.
@@ -567,7 +570,7 @@ export class SmAssociatedDocumentsComponent extends SupplierMasterCommonControll
         this.saveAttachedDocs(this.smDocumentsSubmittalGridData[0]);
     }
 
-    saveAttachedDocs(params: any): void {
+    saveAttachedDocs(params: smDocumentDTO): void {
         // set visible/changeable screen values (may have changed since table load)
         
         if (params) {
@@ -582,7 +585,7 @@ export class SmAssociatedDocumentsComponent extends SupplierMasterCommonControll
                 });
             }
             Promise.all([ promise ]).then(() => {
-                params.dmTypeCode = this.smDocumentsSubmittal.selectedDmType.dmTypeCode;
+                params.dmTypeCode = this.smDocumentsSubmittal.selectedDmType;
                 params.poNumber = this.smDocumentsSubmittal.poNumber;
                 params.poLine = this.smDocumentsSubmittal.poLineNum;
                 params.releaseNum = this.smDocumentsSubmittal.poReleaseNum;
@@ -616,7 +619,7 @@ export class SmAssociatedDocumentsComponent extends SupplierMasterCommonControll
         }
     }
 
-    uploadDmDocumentFileAndGetUploadedFileInfo(file: any, documentStoredAs: string = 'P'): Promise<DmCreateAttachmentWithoutContentDTO> {
+    uploadDmDocumentFileAndGetUploadedFileInfo(file: File, documentStoredAs: string = 'P'): Promise<DmCreateAttachmentWithoutContentDTO> {
         let businessUnit: string = this.domain.currentSupplier.businessUnit;
         return firstValueFrom(this.smAssociatedDocumentsService.uploadDmDocumentFileAndGetUploadedFileInfo(file, documentStoredAs, businessUnit));
     }

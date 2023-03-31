@@ -13,8 +13,6 @@
         </div>
         <div class="row" *ngIf="activateBySiteCode && !isFromSupplierCategoryUIConfig">
             <span style="display:inline-block" class="pull-left">
-                <!-- <button class="btn btn-default" [disabled]="isSmAddressViewOnly || addressEdited" (click)="createAddress()"><span class="glyphicon glyphicon-plus"></span></button> -->
-                <!-- <button class="btn btn-primary btn-md" type="button" name="button" (click)="createAddress()" [hidden]="isSmAddressViewOnly">{{vari[0].NEW}}</button> -->
                 <button class="btn btn-default" [disabled]="isSmAddressViewOnly || addressEdited" (click)="createAddress()"><span class="glyphicon glyphicon-plus"></span></button>
                 <button class="btn btn-default" [disabled]="isSmAddressViewOnly || addressEdited || smRecord.useForReports == 'T'" (click)="clickDeleteAddress()"><span class="glyphicon glyphicon-minus"></span></button>
             </span>
@@ -29,12 +27,6 @@
             </div>
         </div>
 
-        <!-- <div class="row">
-            <span style="white-space:nowrap; display:inline-block" class="pull-left">
-                <button class="btn btn-default" [disabled]="isSmAddressViewOnly || addressEdited" (click)="createAddress()"><span class="glyphicon glyphicon-plus"></span></button>
-                <button class="btn btn-default" [disabled]="isSmAddressViewOnly || addressEdited || smRecord.useForReports == 'T'" (click)="clickDeleteAddress()"><span class="glyphicon glyphicon-minus"></span></button>
-            </span>
-        </div> -->
         <tip-admin-ui-drawer 
             connectWith="#SMAddressParentId .tipitem"
             [elementsArray]="adminDrawerView"
@@ -63,6 +55,6 @@
     </div>
 </div>
 
-<!-- <tiploginidfindform lang="vari[0]" pagescope="vm" *ngIf="findFormLoaded.loginId"></tiploginidfindform>
-
-<tipinfodrilldownform lang='vari[0]' pagescope='vm' *ngIf="findFormLoaded.infoDrillDown"></tipinfodrilldownform> -->
+<tip-info-drill-down [lang]="vari[0]" *ngIf="infoDrillDown.componentLoaded"></tip-info-drill-down>
+<tip-login-id-find-form [lang]="vari[0]" *ngIf="loginIdFindForm.componentLoaded" (onOkClicked)="loginIdFindFormGridClickOK($event)"></tip-login-id-find-form>
+<tip-data-segment-find-form [lang]="vari[0]" *ngIf="dataSegmentFindForm.componentLoaded" (onOkClicked)="dataSegmentFindFormGridClickOK($event)"></tip-data-segment-find-form>

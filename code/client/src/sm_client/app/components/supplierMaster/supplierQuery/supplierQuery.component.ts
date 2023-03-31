@@ -182,7 +182,7 @@ export class SupplierQueryComponent extends SupplierMasterCommonController imple
             let sortOptions = dataGrid.getDataSource() ? dataGrid.getDataSource().sort() : null;
 
             var keys = dataGrid.getSelectedRowKeys();
-            if (keys.length == 0 && self.domain.getCurrentSupplier() == null) {
+            if (keys.length == 0 && lodash.size(self.smListGridData)) {
                 e.component.selectRowsByIndexes([0]);
                 self.smRowData = e.component.getSelectedRowsData()[0];
                 if (self.smRowData) {

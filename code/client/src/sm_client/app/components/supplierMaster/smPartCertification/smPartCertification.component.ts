@@ -29,7 +29,7 @@ import { SupplierPartCertificationDTO } from 'src/sm_client/app/common/dataservi
 import { CleanUpEvents, StateTransitionInfo } from '../../baseComponent.controller';
 import { EventInfo } from 'devextreme/events';
 import dxHtmlEditor, { Properties } from 'devextreme/ui/html_editor';
-import dxDataGrid, { CellClickEvent, ContentReadyEvent, EditorPreparingEvent, InitNewRowEvent, RowInsertingEvent, RowRemovedEvent, RowUpdatedEvent, RowUpdatingEvent, SelectionChangedEvent } from 'devextreme/ui/data_grid';
+import dxDataGrid, { CellClickEvent, ContentReadyEvent, EditorPreparingEvent, InitNewRowEvent, RowInsertingEvent, RowUpdatedEvent, RowUpdatingEvent, SelectionChangedEvent } from 'devextreme/ui/data_grid';
 import { GItemMaster } from 'src/sm_client/app/common/dataservice/domain/gItemMaster.model';
 import { dateToFrmtDate } from 'src/sm_client/app/utils/dateUtils';
 
@@ -115,7 +115,6 @@ export class SmPartCertificationComponent extends SupplierMasterCommonController
         this.initAttachmentBars();
 
         this.subscribeToEventQueueService(this.domain, 'SITE_CODE_CHANGED',() => {
-            // this variable is a workaround to access scope variable in events
             if (this.domain.currentSupplier.businessUnit != this.userData.businessUnit || this.domain.currentSupplier.rstatus != 'A') {
                 this.domain.setSupplierReadOnly(true);
                 this.setScreenViewOnly();
@@ -143,7 +142,6 @@ export class SmPartCertificationComponent extends SupplierMasterCommonController
         this.subscribeToEventQueueService(this.domain, 'SUPPLIER_CHANGED',() => {
             this.commentAttachSettings.attachmentGrp =   0;
             this.commentText = '';
-            // this variable is a workaround to access scope variable in events
             if (this.domain.currentSupplier.businessUnit != this.userData.businessUnit || this.domain.currentSupplier.rstatus != 'A') {
                 this.domain.setSupplierReadOnly(true);
                 this.setScreenViewOnly();
@@ -440,11 +438,6 @@ export class SmPartCertificationComponent extends SupplierMasterCommonController
         gridConfig.onRowUpdated = (e: RowUpdatedEvent<SupplierPartCertificationDTO, SupplierPartCertificationDTO>) => {
             $log.info('onRowUpdated', e);
             this.domain.dataEdited = true;
-        };
-
-        gridConfig.onRowRemoved = (e: RowRemovedEvent<SupplierPartCertificationDTO, SupplierPartCertificationDTO>) => {
-            $log.info('onRowRemoved', e);
-            this.savePartCertification(true);
         };
 
         gridConfig.stateStoring = this.smPartCertificationGridHelper.initGridStateStoring();

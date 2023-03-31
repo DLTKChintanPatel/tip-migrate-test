@@ -27,6 +27,7 @@ import { SupplierMasterComponent } from "./supplierMaster.component";
 import { supplierMasterState } from "./supplierMaster.state";
 import { SupplierQueryModule } from "./supplierQuery/supplierQuery.module";
 import { SmRatingHistoryModule } from "./smRatingHistory/smRatingHistory.module";
+import { SupplierMasterAuditTrailModule } from "./supplierMasterAuditTrail/SupplierMasterAuditTrail.module";
 
 @NgModule({
     imports: [
@@ -55,6 +56,7 @@ import { SmRatingHistoryModule } from "./smRatingHistory/smRatingHistory.module"
         SmAssociatedDocumentsModule,
         SmAssociatedSubtiersModule,
         SmRatingHistoryModule,
+        SupplierMasterAuditTrailModule,
         UIRouterModule.forChild({
             states: [
               supplierMasterState

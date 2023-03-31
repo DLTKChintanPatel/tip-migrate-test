@@ -3,10 +3,11 @@ import { Observable } from "rxjs";
 import { map } from "rxjs/operators";
 import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
 import { CodeRequestDTO } from "src/sm_client/app/common/dataservice/dto/codeRequestDTO.model";
-import { MemoRequestDTO } from "src/sm_client/app/common/dataservice/dto/memoRequestDTO.model";
-import { MemoResponseDTO } from "src/sm_client/app/common/dataservice/dto/memoResponseDTO.model";
+import { GVendorRequestDTO } from "src/sm_client/app/common/dataservice/dto/gVendorRequestDTO.model";
+import { GVendorResultDTO } from "src/sm_client/app/common/dataservice/dto/gVendorResultDTO.model";
 import { SmCreateOrUpdateRequestDTO } from "src/sm_client/app/common/dataservice/dto/smCreateOrUpdateRequestDTO.model";
 import { SrQICRanksPreviewRequestDTO } from "src/sm_client/app/common/dataservice/dto/srQICRanksPreviewRequestDTO.model";
+import { SupplierListRequestDTO } from "src/sm_client/app/common/dataservice/dto/supplierListRequestDTO.model";
 import { TipGridColumn } from "../../tipBasicComponents/grid/grid.types";
 
 @Injectable({
@@ -24,12 +25,16 @@ export class SmGeneralService {
         return this.angularDataService.getSupplierType(params).pipe(map(result => result.body));
     }
 
-    getSupplierSubtiers(params: CodeRequestDTO) {
+    getSupplierSubtiers(params: SupplierListRequestDTO) {
         return this.angularDataService.getSupplierSubtiers(params).pipe(map(result => result.body));
     }
 
     previewSrQICRanks(params: SrQICRanksPreviewRequestDTO) {
         return this.angularDataService.previewSrQICRanks(params).pipe(map(result => result.body));
+    }
+
+    getGVendor(params: GVendorRequestDTO): Observable<GVendorResultDTO> {
+        return this.angularDataService.getGVendor(params).pipe(map(response => response.body));
     }
 
     getListGridColumns(lang: Map<string, string>): TipGridColumn[] {

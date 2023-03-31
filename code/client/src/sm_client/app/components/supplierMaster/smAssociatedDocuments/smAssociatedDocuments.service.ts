@@ -49,7 +49,7 @@ export class SmAssociatedDocumentsService {
         return this.angularDataService.addDmDocument(params).pipe(map(response => response.body));
     }
 
-    uploadDmDocumentFileAndGetUploadedFileInfo(file, documentStoredAs: string, businessUnit: string): Observable<DmCreateAttachmentWithoutContentDTO> {
+    uploadDmDocumentFileAndGetUploadedFileInfo(file: File, documentStoredAs: string, businessUnit: string): Observable<DmCreateAttachmentWithoutContentDTO> {
         return this.angularDataService.uploadDmDocumentFileAndGetUploadedFileInfo(file, documentStoredAs, businessUnit).pipe(map(response => response.body));
     }
 

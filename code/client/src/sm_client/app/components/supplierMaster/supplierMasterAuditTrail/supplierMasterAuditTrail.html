@@ -1,5 +1,5 @@
 <!-- --ignore-html-conversion -->
-<div *ngIf="initializationCompleted" class="modal" id="{{getCorrectElementId('supplierAuditTrailModal')}}" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+<div class="modal" #supplierAuditTrailModal tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
     <div class="modal-dialog modal-lg" role="document" style="margin-top: 50px !important;">
         <div class="modal-content">
             <div class="modal-header">
@@ -13,11 +13,11 @@
                         <form class="form-inline">
                             <div class="form-group">
                                 <label >{{vari[0].SUPPLIER}}</label>
-                                <input type="text" class="form-control" name="none" autocomplete="off" [(ngModel)]="currentSelectedUpperRow.vname" readonly/>
+                                <input type="text" class="form-control" name="none" autocomplete="off" ngDefaultControl [ngModel]="currentSelectedUpperRow?.vname" readonly/>
                             </div>
                             <div class="form-group" style="margin-left:5px;">
                                 <label >{{vari[0].REVISION}}  </label>
-                                <input type="text" class="form-control" name="none" autocomplete="off" [(ngModel)]="currentSelectedUpperRow.supplierRevision" readonly/>
+                                <input type="text" class="form-control" name="none" autocomplete="off" ngDefaultControl [ngModel]="currentSelectedUpperRow?.supplierRevision" readonly/>
                             </div>
                         </form>
                     </div>
@@ -26,7 +26,8 @@
                     </div>
                 </div>
                 <div class="row margin-btn-rows">
-                    <div class="col-md-12"><tip-grid-angular #upperListGrid
+                    <div class="col-md-12">
+                        <tip-grid-angular #upperListGrid
                             [gridContainer]="upperListGridContainer"
                             [gridConfig]="upperListGridConfig"
                             [stateGenericName]="upperListGenericName"
@@ -38,16 +39,16 @@
                 </div>
                 <ul class="nav nav-tabs margin-btn-rows" role="tablist">
                     <li *ngFor="let tab of tabs"
-                        id="{{getCorrectElementId(tab.name)}}"
+                        id="{{'smAuditTrail_' + tab.name}}"
                         role="presentation" class="tablinks" 
-                        ngClass="{'active': currentActiveTab.name == tab.name}"
+                        [ngClass]="{'active': currentActiveTab.name == tab.name}"
                         (click)="loadTab(tab)">
                         <a attr.title="{{getVariMessage(tab.labelKey)}}" class="inner_tab wrap-lablel " aria-controls="">
                             <span>{{getVariMessage(tab.labelKey)}}</span>
                         </a>
                     </li>
                 </ul>
-                <div id="{{getCorrectElementId('commonTabContent')}}">
+                <div id="smAuditTrailCommonTabContent">
                     <div class="row margin-btn-rows">
                         <div class="col-sm-12">
                             <tip-grid-angular #lowerListGrid
@@ -64,7 +65,7 @@
                         </div>
                         <div *ngIf="currentActiveTab.hasMemoAndAttachment" class="col-sm-12 margin-btn-rows">
                             <label>{{vari[0].COMMENTS}}</label>
-                            <div contenteditable="false" style="height:83px;overflow-y: auto" readonly class="form-control" [(ngModel)]="memoText"></div>
+                            <div contenteditable="false" style="height:83px;overflow-y: auto" readonly class="form-control" ngDefaultControl [ngModel]="memoText"></div>
                             <tip-attachment-bar
                                 [vari]="vari"
                                 [(settings)]="attachmentSettings">

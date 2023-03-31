@@ -1,4 +1,4 @@
-import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
+import { AfterViewInit, Component, OnDestroy, OnInit, QueryList, ViewChild, ViewChildren } from "@angular/core";
 import lodash from "lodash";
 import { SrPwadmin } from "src/sm_client/app/common/dataservice/domain/srPwadmin.model";
 import { NotificationService } from "src/sm_client/app/common/notification/notification.svc";
@@ -19,7 +19,18 @@ import { SiteDetailsRequestDTO } from "src/sm_client/app/common/dataservice/dto/
 import { BaseSupplierRequestDTO } from "src/sm_client/app/common/dataservice/dto/baseSupplierRequestDTO.model";
 import { NcBaseDTO } from "src/sm_client/app/common/dataservice/dto/ncBaseDTO.model";
 import { TipAdminUiDrawerComponent } from "../../tipBasicComponents/tip-admin-ui-drawer/tip-admin-ui-drawer.component";
+import { LazyLoadedChildHelper } from "src/sm_client/app/sharedTools/LazyLoadedChildHelper";
+import { DataSegmentFindFormComponent } from "../../common/findFormAngular/dataSegmentFindForm/dataSegmentFindForm.component";
+import { LoginIdFindFormComponent, LoginIdFindFormEvent } from "../../common/findFormAngular/loginIdFindForm/loginIdFindForm.component";
+import { TipInfoDrilldownComponent } from "../../common/tipInfoDrilldown/tipInfoDrilldown.component";
+import { TipQaUiComponent } from "../../tipBasicComponents/tip-qa-ui/tip-qa-ui.component";
 import { SupplierCategoryDomain } from "../../supplierCategory/supplierCategory.domain";
+import { INFO_DRILLDOWN_TYPE, MESSAGE_DIALOG_BOX } from "../../common/enums-angular";
+import { TipAttachmentBarComponent } from "../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
+import { SiteDetailsReactivateRequestDTO } from "src/sm_client/app/common/dataservice/dto/siteDetailsReactivateRequestDTO.model";
+import { SiteDetailsResultDTO } from "src/sm_client/app/common/dataservice/dto/siteDetailsResultDTO.model";
+import { SaveLayoutRequestDTO } from "src/sm_client/app/common/dataservice/dto/saveLayoutRequestDTO.model";
+import { SrCategoryRequestDTO } from "src/sm_client/app/common/dataservice/dto/srCategoryRequestDTO.model";
 
 
 @Component({
@@ -27,12 +38,9 @@ import { SupplierCategoryDomain } from "../../supplierCategory/supplierCategory.
     selector: 'sm-address'
 })
 export class SmAddressComponent extends SupplierMasterCommonController implements OnInit, OnDestroy, AfterViewInit {
-    lookUp: any;
     smRecord: any;
     smAddressData: any;
-    addressData: any;
-    smPwadmin: SrPwadmin;
-    receiving: any;
+    receiving: boolean;
     updating: boolean;
     sortableOptionsCriticalView: TipUiSortableOptions;
     sortableOptionsSMDrawer: TipUiSortableOptions;
@@ -40,28 +48,30 @@ export class SmAddressComponent extends SupplierMasterCommonController implement
     viewlooker: TipQaUiElement[];
     addressEdited: boolean;
     addressIdx: number;
-    addressList: any;
+    addressList: SiteDetailsResultDTO[];
     goingToStateWithoutSaving: string;
     isSmAddressViewOnly: boolean;
-    userCanEdit: any;
+    userCanEdit: boolean;
     stateName: string;
+    loginIdFindFromData: string;
     @ViewChild(TipAdminUiDrawerComponent) adminUiDrawer: TipAdminUiDrawerComponent;
-
+    loginIdFindForm = new LazyLoadedChildHelper<LoginIdFindFormComponent>();
+    infoDrillDown = new LazyLoadedChildHelper<TipInfoDrilldownComponent>();
+    @ViewChild(LoginIdFindFormComponent) set loginIdFindFormInit(e: LoginIdFindFormComponent) {
+        this.loginIdFindForm.componentSetter(e);
+    }
+    @ViewChild(TipInfoDrilldownComponent) set infoDrillDownInit(element: TipInfoDrilldownComponent) {
+        this.infoDrillDown.componentSetter(element);
+    }
+    @ViewChild(DataSegmentFindFormComponent) set dataSegmentFindFormInit(element: DataSegmentFindFormComponent) {
+        this.dataSegmentFindForm.componentSetter(element);
+    }
+    @ViewChildren(TipQaUiComponent) elementComponentList: QueryList<TipQaUiComponent>;
 
     constructor(public domain: SupplierMasterDomainNew, public tipSharedService: TipSharedService,
         public notificationService: NotificationService, public supplierCategoryDomain: SupplierCategoryDomain,
         public supplierMasterService: SupplierMasterService, public smAddressService: SmAddressService) {
 		super('smAddress', domain, tipSharedService, notificationService, supplierMasterService);
-    }
-
-    ngAfterViewInit(): void {
-        if (this.isFromSupplierCategoryUIConfig && this.userData.isWebAdmin) {
-            this.adminUiDrawer.handleAdminUIPaneOpenClose("SMGeneralParentId", false);
-        }
-    }
-
-    ngOnDestroy(): void {
-        super.onDestroy();
     }
 
     ngOnInit(): void {
@@ -77,6 +87,7 @@ export class SmAddressComponent extends SupplierMasterCommonController implement
             this.domain.setSrSetup(this.supplierCategoryDomain.srCategorySpecificData.supplierCategory);
             this.setLanguageFromUiConfiguration();
         }
+
         if (!this.domain.accessMap.tsAddress7) {
             // should never get here as this tab should have been hidden
             this.userCanEdit = false;
@@ -87,88 +98,74 @@ export class SmAddressComponent extends SupplierMasterCommonController implement
         } else {
             this.userCanEdit = false;
         }
-        this.isSmAddressViewOnly = (this.domain.getSupplierReadOnly() || !this.userCanEdit || this.isFromSupplierCategoryUIConfig );  //(this.domain.getSupplierReadOnly() || !this.userCanEdit)
+
+        this.isSmAddressViewOnly = (this.domain.getSupplierReadOnly() || !this.userCanEdit || this.isFromSupplierCategoryUIConfig);
         this.activate();
-        this.loadUILayout().then(()=> {
-            if (!this.isFromSupplierCategoryUIConfig) {
-                this.loadSMAddressData();
-                if (this.activateBySiteCode) {
-                    this.getSiteDetails();
-                } else {
-                    this.getSiteDetailsList();
-                }
-            }
-        });
         this.addressList = [];
-        this.initUISortingOptions();
 
-        let self = this;
         this.subscribeToEventQueueService(this.domain, "SITE_CODE_CHANGED", () => {
-            //self variable is a workaround to access scope variable in events
-            if (self.domain.currentSupplierNumber && self.domain.currentSiteCode && self.domain.currentSiteCode != self.userData.businessUnitObj.defaultSiteCode) {
-                self.getSiteDetails();
-            } else if (self.userData.businessUnitObj.activateSupplierBySiteCode != 'T') {
-                self.getSiteDetailsList();
+            if (this.domain.currentSupplierNumber && this.domain.currentSiteCode && this.domain.currentSiteCode != this.userData.businessUnitObj.defaultSiteCode) {
+                this.getSiteDetails();
+            } else if (this.userData.businessUnitObj.activateSupplierBySiteCode != 'T') {
+                this.getSiteDetailsList();
             }
-            //self.getSiteDetailsList();
 
-            if ( self.domain.currentSupplier.businessUnit != self.userData.businessUnit || self.domain.currentSupplier.rstatus != 'A') {
-                self.domain.setSupplierReadOnly(true);
-                self.setScreenViewOnly();
+            if (this.domain.currentSupplier.businessUnit != this.userData.businessUnit || this.domain.currentSupplier.rstatus != 'A') {
+                this.domain.setSupplierReadOnly(true);
+                this.setScreenViewOnly();
             } else {
-                self.domain.setSupplierReadOnly(false);
-                self.isSmAddressViewOnly = !self.userCanEdit;
-                if ( self.isSmAddressViewOnly ) {
-                    self.setScreenViewOnly();
+                this.domain.setSupplierReadOnly(false);
+                this.isSmAddressViewOnly = !this.userCanEdit;
+                if (this.isSmAddressViewOnly) {
+                    this.setScreenViewOnly();
                 }
-                if ( self.domain.rwChange ) {
-                    self.uiRouter.stateService.go(self.stateName, {}, { "reload": self.stateName });
+                if (this.domain.rwChange) {
+                    this.uiRouter.stateService.go(this.stateName, {}, { "reload": this.stateName });
                 }
             }
-            self.gotoAddress();
+            this.gotoAddress();
         });
+
         this.subscribeToEventQueueService(this.domain, "SUPPLIER_CHANGED", () => {
-            //self variable is a workaround to access scope variable in events
-            if (self.domain.currentSupplierNumber && self.domain.currentSiteCode && self.domain.currentSiteCode != self.userData.businessUnitObj.defaultSiteCode) {
-                self.getSiteDetails();
-            } else if (self.userData.businessUnitObj.activateSupplierBySiteCode != 'T') {
-                self.getSiteDetailsList();
+            if (this.domain.currentSupplierNumber && this.domain.currentSiteCode && this.domain.currentSiteCode != this.userData.businessUnitObj.defaultSiteCode) {
+                this.getSiteDetails();
+            } else if (this.userData.businessUnitObj.activateSupplierBySiteCode != 'T') {
+                this.getSiteDetailsList();
             }
-            //self.getSiteDetailsList();
-            if (self.domain.currentSiteCode == null || self.domain.currentSiteCode == "" || self.domain.currentSiteCode == self.userData.businessUnitObj.defaultSiteCode) {
-                self.addressList = [];
-                self.smRecord = {};
-                let s = lodash.cloneDeep(self.smRecord);
-                self.addressList.push(s);
-                self.addressIdx = 0;
-                self.smRecord.isSmUpdating = "T";
-                self.smRecord.isSmCreating = "F";
-                self.assignViewDataSources(self.criticalView, self.adminDrawerView);
+            if (this.domain.currentSiteCode == null || this.domain.currentSiteCode == "" || this.domain.currentSiteCode == this.userData.businessUnitObj.defaultSiteCode) {
+                this.addressList = [];
+                this.smRecord = {};
+                this.addressList.push(lodash.cloneDeep(this.smRecord));
+                this.addressIdx = 0;
+                this.smRecord.isSmUpdating = "T";
+                this.smRecord.isSmCreating = "F";
+                this.assignViewDataSources(this.criticalView, this.adminDrawerView);
             }
-            if ( self.domain.currentSupplier.businessUnit != self.userData.businessUnit || self.domain.currentSupplier.rstatus != 'A') {
-                self.domain.setSupplierReadOnly(true);
-                self.setScreenViewOnly();
+            if (this.domain.currentSupplier.businessUnit != this.userData.businessUnit || this.domain.currentSupplier.rstatus != 'A') {
+                this.domain.setSupplierReadOnly(true);
+                this.setScreenViewOnly();
             } else {
-                self.domain.setSupplierReadOnly(false);
-                self.isSmAddressViewOnly = !self.userCanEdit;
-                if ( self.isSmAddressViewOnly ) {
-                    self.setScreenViewOnly();
+                this.domain.setSupplierReadOnly(false);
+                this.isSmAddressViewOnly = !this.userCanEdit;
+                if (this.isSmAddressViewOnly) {
+                    this.setScreenViewOnly();
                 }
-                if ( self.domain.rwChange ) {
-                    self.uiRouter.stateService.go(self.stateName, {}, { "reload": self.stateName });
+                if (this.domain.rwChange) {
+                    this.uiRouter.stateService.go(this.stateName, {}, { "reload": this.stateName });
                 }
             }
-            self.gotoAddress();
+            this.gotoAddress();
         });
+
         this.subscribeToEventQueueService(this.domain, "SR_RECORD_SAVE", () => {
-            self.saveData();
+            this.saveData();
         });
+
         this.subscribeToEventQueueService(this.domain, "SR_RECORD_CANCEL", () => {
-            if (self.addressList && self.addressList.length && self.addressIdx > -1) {
-                self.gotoAddress();
+            if (this.addressList && this.addressList.length && this.addressIdx > -1) {
+                this.gotoAddress();
             } else {
-                // self.createAddress();
-                self.cancelAddress();
+                this.cancelAddress();
             }
         });
 
@@ -190,30 +187,52 @@ export class SmAddressComponent extends SupplierMasterCommonController implement
         this.subscribeToEventQueueService(this.supplierCategoryDomain, "UI_CONFIG_LANGUAGE_CHANGED", () => {
             this.setLanguageFromUiConfiguration();
         });
-
-        let displayAdminPane = false;
     }
 
-    setLanguageFromUiConfiguration() {
+    ngOnDestroy(): void {
+        super.onDestroy();
+    }
+
+    ngAfterViewInit(): void {
+        if (this.isFromSupplierCategoryUIConfig && this.userData.isWebAdmin) {
+            this.adminUiDrawer.handleAdminUIPaneOpenClose("SMGeneralParentId", false);
+        }
+        this.initUISortingOptions();
+        this.loadUILayout().then(()=> {
+            if (!this.isFromSupplierCategoryUIConfig) {
+                this.loadSMAddressData();
+                if (this.activateBySiteCode) {
+                    this.getSiteDetails();
+                } else {
+                    this.getSiteDetailsList();
+                }
+            }
+        });
+    }
+
+    setLanguageFromUiConfiguration(): void {
         const lang = lodash.get(this, "supplierCategoryDomain.localizationService.modifiedLang", null);
         if (lang) {
             this.vari = [ lang ];
         }
     }
 
-    activate() {
+    activate(): void {
         super.activate();
-        this.userData = this.dataService.getUser().getUserData();
-        this.lookUp = {};
         this.smRecord = {};
         this.smAddressData = this.domain.getDomainData();
-        this.addressData = {};
-        this.addressData.smRecord = {};
-        this.smPwadmin = this.domain.getSmPwadmin();
+    }
+
+    /**Set screen in view only mode */
+    setScreenViewOnly(): void {
+        this.isSmAddressViewOnly = true;
+        let combinedArrayOfAllSection: TipQaUiElement[][] = [ this.criticalView, this.adminDrawerView ];
+        this.assignViewDataSources(this.criticalView, this.adminDrawerView);
+        uiLayoutUtils.setScreenViewOnly(combinedArrayOfAllSection);
     }
 
     /** initUISortingOptions sets the bootstrap ui-sortable options. these allow ui fields to be dragged and dropped. */
-    initUISortingOptions() {
+    initUISortingOptions(): void {
         this.sortableOptionsSMDrawer = this.getSortableOptionsProperties("adminDrawerView");
         this.sortableOptionsCriticalView = this.getSortableOptionsProperties("criticalView");
         if (this.userData.isWebAdmin == false
@@ -256,14 +275,14 @@ export class SmAddressComponent extends SupplierMasterCommonController implement
 
     updateSMAddress(): void {
         console.log('updateSMAddress');
-        let criticalView = uiLayoutUtils.getViewWithoutDataSources(this.criticalView, true);
-        let adminDrawerView = uiLayoutUtils.getViewWithoutDataSources(this.adminDrawerView, true);
+        let criticalView: TipQaUiElement[] = uiLayoutUtils.getViewWithoutDataSources(this.criticalView, true);
+        let adminDrawerView: TipQaUiElement[] = uiLayoutUtils.getViewWithoutDataSources(this.adminDrawerView, true);
 
-        let uiLayout = {
+        let uiLayout: Record<string, TipQaUiElement[]> = {
             "criticalView":    criticalView,
             "adminDrawerView": adminDrawerView
         };
-        let uiLayoutString = JSON.stringify(uiLayout);
+        let uiLayoutString: string = JSON.stringify(uiLayout);
         this.supplierCategoryDomain.generalUILayout = uiLayoutString;
         this.supplierCategoryDomain.generalUILayoutChanged = true;
         this.supplierCategoryDomain.dataModified();
@@ -277,7 +296,7 @@ export class SmAddressComponent extends SupplierMasterCommonController implement
     }
 
     activateTypeCodeSetup(): void {
-        let combinedArrayOfAllSection = [ this.criticalView, this.adminDrawerView ];
+        let combinedArrayOfAllSection: TipQaUiElement[][] = [ this.criticalView, this.adminDrawerView ];
         uiLayoutUtils.activateTypeCodeSetup(combinedArrayOfAllSection);
     }
 
@@ -287,203 +306,195 @@ export class SmAddressComponent extends SupplierMasterCommonController implement
     }
 
     setTypeCodes(): void {
-        let self = this;
     }
 
-    updateSrCategoryUiConfig(): void {
-        this.supplierCategoryDomain.dataModified();
-        this.supplierCategoryDomain.setOriginalSrCategorySpecificData(this.supplierCategoryDomain.srCategorySpecificData);
-    }
-
-    assignViewDataSources(criticalView, adminDrawerView): void {
+    assignViewDataSources(criticalView: TipQaUiElement[], adminDrawerView: TipQaUiElement[]): void {
         uiLayoutUtils.setEmptyDataSourceIfNullAndDefaultValues(criticalView);
         uiLayoutUtils.setEmptyDataSourceIfNullAndDefaultValues(adminDrawerView);
     }
 
-    defaultUiFields() {
+    defaultUiFields(): void {
         this.adminDrawerView = [
 
         ];
         this.criticalView = [
             {
-                "id":                "siteCode",
-                "elementType":       "input",
-                "displayLabelID":    "SITE_CODE",
-                "isVisible":         true,
-                "isReadOnly":        true,
-                "isRequired":        true,
-                "drawRedBorder":     false,
+                "id":               "siteCode",
+                "elementType":      "input",
+                "displayLabelID":   "SITE_CODE",
+                "isVisible":        true,
+                "isReadOnly":       true,
+                "isRequired":       true,
+                "drawRedBorder":    false,
                 "dataSource":       this.smRecord,
-                "bindValue":         "siteCode",
-                "maxlength":         15,
+                "bindValue":        "siteCode",
+                "maxlength":        15,
                 "ngChangeEvent":    this.dataModified.bind(this),
-                "helpdoc_key":       "SITE_CODE"
+                "helpdoc_key":      "SITE_CODE"
             },
             {
-                "id":                      "internalContact",
-                "elementType":             "mixedcasesearchableinput",
-                "displayLabelID":          "INTERNAL_CONTACT",
-                "isVisible":               true,
-                "isReadOnly":              false,
-                "isRequired":              false,
-                "drawRedBorder":           false,
-                "dataSource":       this.smRecord,
-                "bindValue":               "defaultInternalContact1",
+                "id":                  "internalContact",
+                "elementType":         "mixedcasesearchableinput",
+                "displayLabelID":      "INTERNAL_CONTACT",
+                "isVisible":           true,
+                "isReadOnly":          false,
+                "isRequired":          false,
+                "drawRedBorder":       false,
+                "dataSource":          this.smRecord,
+                "bindValue":           "defaultInternalContact1",
                 "ngClickEvent":        this.openLoginIdFindFormForPrimaryInternalContact.bind(this),
-                "isDrilldown":             true,
+                "isDrilldown":         true,
                 "drilldownClickEvent": this.drilldownInternalContact1.bind(this),
                 "ngBlurEvent":         this.validateInternalContact1.bind(this),
-                "maxlength":               8,
-                "ngChangeEvent":           this.dataModified.bind(this),
-                //"cssStyle":                ".lowercase", TODO !:
-                "helpdoc_key":             "INTERNAL_CONTACT"
+                "maxlength":           8,
+                "ngChangeEvent":       this.dataModified.bind(this),
+                "cssClass":            'lowercase',
+                "helpdoc_key":         "INTERNAL_CONTACT"
             },
             {
-                "id":                      "internalContact2",
-                "elementType":             "mixedcasesearchableinput",
-                "displayLabelID":          "INTERNAL_CONTACT2",
-                "isVisible":               true,
-                "isReadOnly":              false,
-                "isRequired":              false,
-                "drawRedBorder":           false,
-                "dataSource":              this.smRecord,
-                "bindValue":               "defaultInternalContact2",
+                "id":                 "internalContact2",
+                "elementType":        "mixedcasesearchableinput",
+                "displayLabelID":     "INTERNAL_CONTACT2",
+                "isVisible":           true,
+                "isReadOnly":          false,
+                "isRequired":          false,
+                "drawRedBorder":       false,
+                "dataSource":          this.smRecord,
+                "bindValue":           "defaultInternalContact2",
                 "ngClickEvent":        this.openLoginIdFindFormForSecondaryInternalContact.bind(this),
-                "isDrilldown":             true,
+                "isDrilldown":         true,
                 "drilldownClickEvent": this.drilldownInternalContact2.bind(this),
                 "ngBlurEvent":         this.validateInternalContact2.bind(this),
-                "maxlength":               8,
+                "maxlength":           8,
                 "ngChangeEvent":       this.dataModified.bind(this),
-                //"cssStyle":                ".lowercase", Talk With Jacob
-                "helpdoc_key":             "INTERNAL_CONTACT_2"
+                "cssClass":            'lowercase',
+                "helpdoc_key":         "INTERNAL_CONTACT_2"
             },
             {
-                "id":                "hostSiteId",
-                "elementType":       "mixedcaseinput",
-                "displayLabelID":    "HOST_SITE_ID",
-                "isVisible":         true,
-                "isReadOnly":        false,
-                "isRequired":        false,
-                "drawRedBorder":     false,
+                "id":               "hostSiteId",
+                "elementType":      "mixedcaseinput",
+                "displayLabelID":   "HOST_SITE_ID",
+                "isVisible":        true,
+                "isReadOnly":       false,
+                "isRequired":       false,
+                "drawRedBorder":    false,
                 "dataSource":       this.smRecord,
-                "bindValue":         "hostSiteId",
-                "maxlength":         40,
+                "bindValue":        "hostSiteId",
+                "maxlength":        40,
                 "ngChangeEvent":    this.dataModified.bind(this),
-                "helpdoc_key":       "HOST_SITE_ID"
+                "helpdoc_key":      "HOST_SITE_ID"
             },
             {
-                "id":                "phone",
-                "elementType":       "mixedcaseinput",
-                "displayLabelID":    "PHONE",
-                "isVisible":         true,
-                "isReadOnly":        false,
-                "isRequired":        false,
-                "drawRedBorder":     false,
+                "id":               "phone",
+                "elementType":      "mixedcaseinput",
+                "displayLabelID":   "PHONE",
+                "isVisible":        true,
+                "isReadOnly":       false,
+                "isRequired":       false,
+                "drawRedBorder":    false,
                 "dataSource":       this.smRecord,
-                "bindValue":         "phone",
-                "maxlength":         32,
+                "bindValue":        "phone",
+                "maxlength":        32,
                 "ngChangeEvent":    this.dataModified.bind(this),
-                "helpdoc_key":       "PHONE"
+                "helpdoc_key":      "PHONE"
             },
             {
-                "id":                "entidLdDoDaac",
-                "elementType":       "mixedcaseinput",
-                "displayLabelID":    "IAC_LD_DO_DAAC",
-                "isVisible":         true,
-                "isReadOnly":        false,
-                "isRequired":        false,
-                "drawRedBorder":     false,
+                "id":               "entidLdDoDaac",
+                "elementType":      "mixedcaseinput",
+                "displayLabelID":   "IAC_LD_DO_DAAC",
+                "isVisible":        true,
+                "isReadOnly":       false,
+                "isRequired":       false,
+                "drawRedBorder":    false,
                 "dataSource":       this.smRecord,
-                "bindValue":         "entidLdDoDaac",
-                "maxlength":         10,
+                "bindValue":        "entidLdDoDaac",
+                "maxlength":        10,
                 "ngChangeEvent":    this.dataModified.bind(this),
-                "helpdoc_key":       "LD_DO_DAAC"
+                "helpdoc_key":      "LD_DO_DAAC"
             },
             {
-                "id":                "add1",
-                "elementType":       "mixedcaseinput",
-                "displayLabelID":    "ADDRESS_LINE_1",
-                "isVisible":         true,
-                "isReadOnly":        false,
-                "isRequired":        false,
-                "drawRedBorder":     false,
+                "id":               "add1",
+                "elementType":      "mixedcaseinput",
+                "displayLabelID":   "ADDRESS_LINE_1",
+                "isVisible":        true,
+                "isReadOnly":       false,
+                "isRequired":       false,
+                "drawRedBorder":    false,
                 "dataSource":       this.smRecord,
-                "bindValue":         "add1",
-                // ngBlurEventName: "toggleReport",
-                "maxlength":         80,
+                "bindValue":        "add1",
+                "maxlength":        80,
                 "ngChangeEvent":    this.dataModified.bind(this),
-                "helpdoc_key":       "ADDRESS"
+                "helpdoc_key":      "ADDRESS"
             },
             {
-                "id":                "fax",
-                "elementType":       "mixedcaseinput",
-                "displayLabelID":    "FAX",
-                "isVisible":         true,
-                "isReadOnly":        false,
-                "isRequired":        false,
-                "drawRedBorder":     false,
+                "id":               "fax",
+                "elementType":      "mixedcaseinput",
+                "displayLabelID":   "FAX",
+                "isVisible":        true,
+                "isReadOnly":       false,
+                "isRequired":       false,
+                "drawRedBorder":    false,
                 "dataSource":       this.smRecord,
-                "bindValue":         "fax",
-                "maxlength":         32,
+                "bindValue":        "fax",
+                "maxlength":        32,
                 "ngChangeEvent":    this.dataModified.bind(this),
-                "helpdoc_key":       "FAX"
+                "helpdoc_key":      "FAX"
             },
             {
-                "id":                "entidUnDuns",
-                "elementType":       "mixedcaseinput",
-                "displayLabelID":    "IAC_UN_DUNS",
-                "isVisible":         true,
-                "isReadOnly":        false,
-                "isRequired":        false,
-                "drawRedBorder":     false,
+                "id":               "entidUnDuns",
+                "elementType":      "mixedcaseinput",
+                "displayLabelID":   "IAC_UN_DUNS",
+                "isVisible":        true,
+                "isReadOnly":       false,
+                "isRequired":       false,
+                "drawRedBorder":    false,
                 "dataSource":       this.smRecord,
-                "bindValue":         "entidUnDuns",
-                "maxlength":         10,
+                "bindValue":        "entidUnDuns",
+                "maxlength":        10,
                 "ngChangeEvent":    this.dataModified.bind(this),
-                "helpdoc_key":       "UN_DUNS"
+                "helpdoc_key":      "UN_DUNS"
             },
             {
-                "id":                "add2",
-                "elementType":       "mixedcaseinput",
-                "displayLabelID":    "ADDRESS_LINE_2",
-                "isVisible":         true,
-                "isReadOnly":        false,
-                "isRequired":        false,
-                "drawRedBorder":     false,
+                "id":               "add2",
+                "elementType":      "mixedcaseinput",
+                "displayLabelID":   "ADDRESS_LINE_2",
+                "isVisible":        true,
+                "isReadOnly":       false,
+                "isRequired":       false,
+                "drawRedBorder":    false,
                 "dataSource":       this.smRecord,
-                "bindValue":         "add2",
-                // ngBlurEventName: "toggleReport",
-                "maxlength":         80,
+                "bindValue":        "add2",
+                "maxlength":        80,
                 "ngChangeEvent":    this.dataModified.bind(this),
-                "helpdoc_key":       "ADDRESS"
+                "helpdoc_key":      "ADDRESS"
             },
             {
-                "id":                "contact1",
-                "elementType":       "mixedcaseinput",
-                "displayLabelID":    "CONTACT1",
-                "isVisible":         true,
-                "isReadOnly":        false,
-                "isRequired":        false,
-                "drawRedBorder":     false,
+                "id":               "contact1",
+                "elementType":      "mixedcaseinput",
+                "displayLabelID":   "CONTACT1",
+                "isVisible":        true,
+                "isReadOnly":       false,
+                "isRequired":       false,
+                "drawRedBorder":    false,
                 "dataSource":       this.smRecord,
-                "bindValue":         "contact1",
-                "maxlength":         80,
+                "bindValue":        "contact1",
+                "maxlength":        80,
                 "ngChangeEvent":    this.dataModified.bind(this),
-                "helpdoc_key":       "PURCHASING_CONTACT"
+                "helpdoc_key":      "PURCHASING_CONTACT"
             },
             {
-                "id":                "entidDCageCode",
-                "elementType":       "mixedcaseinput",
-                "displayLabelID":    "IAC_D_CAGE_CODE",
-                "isVisible":         true,
-                "isReadOnly":        false,
-                "isRequired":        false,
-                "drawRedBorder":     false,
+                "id":               "entidDCageCode",
+                "elementType":      "mixedcaseinput",
+                "displayLabelID":   "IAC_D_CAGE_CODE",
+                "isVisible":        true,
+                "isReadOnly":       false,
+                "isRequired":       false,
+                "drawRedBorder":    false,
                 "dataSource":       this.smRecord,
-                "bindValue":         "entidDCageCode",
-                "maxlength":         10,
+                "bindValue":        "entidDCageCode",
+                "maxlength":        10,
                 "ngChangeEvent":    this.dataModified.bind(this),
-                "helpdoc_key":       "D_CAGE_CODE"
+                "helpdoc_key":      "D_CAGE_CODE"
             },
             {
                 "id":                "add3",
@@ -495,7 +506,6 @@ export class SmAddressComponent extends SupplierMasterCommonController implement
                 "drawRedBorder":     false,
                 "dataSource":       this.smRecord,
                 "bindValue":         "add3",
-                // ngBlurEventName: "toggleReport",
                 "maxlength":         80,
                 "ngChangeEvent":    this.dataModified.bind(this),
                 "helpdoc_key":       "ADDRESS"
@@ -508,10 +518,10 @@ export class SmAddressComponent extends SupplierMasterCommonController implement
                 "isReadOnly":        false,
                 "isRequired":        false,
                 "drawRedBorder":     false,
-                "dataSource":       this.smRecord,
+                "dataSource":        this.smRecord,
                 "bindValue":         "contact1Phone",
                 "maxlength":         32,
-                "ngChangeEvent":    this.dataModified.bind(this),
+                "ngChangeEvent":     this.dataModified.bind(this),
                 "helpdoc_key":       "PURCHASING_CONTACT_PHONE"
             },
             {
@@ -522,10 +532,10 @@ export class SmAddressComponent extends SupplierMasterCommonController implement
                 "isReadOnly":        false,
                 "isRequired":        false,
                 "drawRedBorder":     false,
-                "dataSource":       this.smRecord,
+                "dataSource":        this.smRecord,
                 "bindValue":         "city",
                 "maxlength":         30,
-                "ngChangeEvent":    this.dataModified.bind(this),
+                "ngChangeEvent":     this.dataModified.bind(this),
                 "helpdoc_key":       "CITY"
             },
             {
@@ -536,11 +546,10 @@ export class SmAddressComponent extends SupplierMasterCommonController implement
                 "isReadOnly":        false,
                 "isRequired":        false,
                 "drawRedBorder":     false,
-                "dataSource":       this.smRecord,
+                "dataSource":        this.smRecord,
                 "bindValue":         "add4",
-                // ngBlurEventName: "toggleReport",
                 "maxlength":         35,
-                "ngChangeEvent":    this.dataModified.bind(this),
+                "ngChangeEvent":     this.dataModified.bind(this),
                 "helpdoc_key":       "ADDRESS"
             },
             {
@@ -551,10 +560,10 @@ export class SmAddressComponent extends SupplierMasterCommonController implement
                 "isReadOnly":        false,
                 "isRequired":        false,
                 "drawRedBorder":     false,
-                "dataSource":       this.smRecord,
+                "dataSource":        this.smRecord,
                 "bindValue":         "contact1Email",
                 "maxlength":         100,
-                "ngChangeEvent":    this.dataModified.bind(this),
+                "ngChangeEvent":     this.dataModified.bind(this),
                 "helpdoc_key":       "PURCHASING_CONTACT_EMAIL"
             },
             {
@@ -565,10 +574,10 @@ export class SmAddressComponent extends SupplierMasterCommonController implement
                 "isReadOnly":        false,
                 "isRequired":        false,
                 "drawRedBorder":     false,
-                "dataSource":       this.smRecord,
+                "dataSource":        this.smRecord,
                 "bindValue":         "state",
                 "maxlength":         2,
-                "ngChangeEvent":    this.dataModified.bind(this),
+                "ngChangeEvent":     this.dataModified.bind(this),
                 "helpdoc_key":       "STATE"
             },
             {
@@ -579,11 +588,10 @@ export class SmAddressComponent extends SupplierMasterCommonController implement
                 "isReadOnly":        false,
                 "isRequired":        false,
                 "drawRedBorder":     false,
-                "dataSource":       this.smRecord,
+                "dataSource":        this.smRecord,
                 "bindValue":         "add5",
-                // ngBlurEventName: "toggleReport",
                 "maxlength":         35,
-                "ngChangeEvent":    this.dataModified.bind(this),
+                "ngChangeEvent":     this.dataModified.bind(this),
                 "helpdoc_key":       "ADDRESS"
             },
             {
@@ -594,10 +602,10 @@ export class SmAddressComponent extends SupplierMasterCommonController implement
                 "isReadOnly":        false,
                 "isRequired":        false,
                 "drawRedBorder":     false,
-                "dataSource":       this.smRecord,
+                "dataSource":        this.smRecord,
                 "bindValue":         "contact2",
                 "maxlength":         80,
-                "ngChangeEvent":    this.dataModified.bind(this),
+                "ngChangeEvent":     this.dataModified.bind(this),
                 "helpdoc_key":       "QUALITY_CONTACT"
             },
             {
@@ -608,10 +616,10 @@ export class SmAddressComponent extends SupplierMasterCommonController implement
                 "isReadOnly":        false,
                 "isRequired":        false,
                 "drawRedBorder":     false,
-                "dataSource":       this.smRecord,
+                "dataSource":        this.smRecord,
                 "bindValue":         "county",
                 "maxlength":         25,
-                "ngChangeEvent":    this.dataModified.bind(this),
+                "ngChangeEvent":     this.dataModified.bind(this),
                 "helpdoc_key":       "COUNTY"
             },
             {
@@ -622,11 +630,10 @@ export class SmAddressComponent extends SupplierMasterCommonController implement
                 "isReadOnly":        false,
                 "isRequired":        false,
                 "drawRedBorder":     false,
-                "dataSource":       this.smRecord,
+                "dataSource":        this.smRecord,
                 "bindValue":         "add6",
-                // ngBlurEventName: "toggleReport",
                 "maxlength":         35,
-                "ngChangeEvent":    this.dataModified.bind(this),
+                "ngChangeEvent":     this.dataModified.bind(this),
                 "helpdoc_key":       "ADDRESS"
             },
             {
@@ -637,10 +644,10 @@ export class SmAddressComponent extends SupplierMasterCommonController implement
                 "isReadOnly":        false,
                 "isRequired":        false,
                 "drawRedBorder":     false,
-                "dataSource":       this.smRecord,
+                "dataSource":        this.smRecord,
                 "bindValue":         "contact2Phone",
                 "maxlength":         32,
-                "ngChangeEvent":    this.dataModified.bind(this),
+                "ngChangeEvent":     this.dataModified.bind(this),
                 "helpdoc_key":       "QUALITY_CONTACT_PHONE"
             },
             {
@@ -651,10 +658,10 @@ export class SmAddressComponent extends SupplierMasterCommonController implement
                 "isReadOnly":        false,
                 "isRequired":        false,
                 "drawRedBorder":     false,
-                "dataSource":       this.smRecord,
+                "dataSource":        this.smRecord,
                 "bindValue":         "zip",
                 "maxlength":         20,
-                "ngChangeEvent":    this.dataModified.bind(this),
+                "ngChangeEvent":     this.dataModified.bind(this),
                 "helpdoc_key":       "ZIP"
             },
             {
@@ -665,10 +672,10 @@ export class SmAddressComponent extends SupplierMasterCommonController implement
                 "isReadOnly":        false,
                 "isRequired":        false,
                 "drawRedBorder":     false,
-                "dataSource":       this.smRecord,
+                "dataSource":        this.smRecord,
                 "bindValue":         "contact2Email",
                 "maxlength":         100,
-                "ngChangeEvent":    this.dataModified.bind(this),
+                "ngChangeEvent":     this.dataModified.bind(this),
                 "helpdoc_key":       "QUALITY_CONTACT_EMAIL"
             },
             {
@@ -679,10 +686,10 @@ export class SmAddressComponent extends SupplierMasterCommonController implement
                 "isReadOnly":        false,
                 "isRequired":        false,
                 "drawRedBorder":     false,
-                "dataSource":       this.smRecord,
+                "dataSource":        this.smRecord,
                 "bindValue":         "province",
                 "maxlength":         25,
-                "ngChangeEvent":    this.dataModified.bind(this),
+                "ngChangeEvent":     this.dataModified.bind(this),
                 "helpdoc_key":       "PROVINCE"
             },
             {
@@ -693,10 +700,10 @@ export class SmAddressComponent extends SupplierMasterCommonController implement
                 "isReadOnly":        false,
                 "isRequired":        false,
                 "drawRedBorder":     false,
-                "dataSource":       this.smRecord,
+                "dataSource":        this.smRecord,
                 "bindValue":         "country",
                 "maxlength":         25,
-                "ngChangeEvent":    this.dataModified.bind(this),
+                "ngChangeEvent":     this.dataModified.bind(this),
                 "helpdoc_key":       "COUNTRY"
             },
             {
@@ -707,10 +714,10 @@ export class SmAddressComponent extends SupplierMasterCommonController implement
                 "isReadOnly":        false,
                 "isRequired":        false,
                 "drawRedBorder":     false,
-                "dataSource":       this.smRecord,
+                "dataSource":        this.smRecord,
                 "bindValue":         "www",
                 "maxlength":         80,
-                "ngChangeEvent":    this.dataModified.bind(this),
+                "ngChangeEvent":     this.dataModified.bind(this),
                 "helpdoc_key":       "WEB_SITE_ADDRESS"
             },
             {
@@ -721,9 +728,9 @@ export class SmAddressComponent extends SupplierMasterCommonController implement
                 "isReadOnly":        (this.smRecord.useForReports == "T" || this.smRecord.isOnlySiteCode),
                 "isRequired":        false,
                 "drawRedBorder":     false,
-                "dataSource":       this.smRecord,
+                "dataSource":        this.smRecord,
                 "bindValue":         "useForReports",
-                "ngChangeEvent":    this.dataModified.bind(this),
+                "ngChangeEvent":     this.dataModified.bind(this),
                 "helpdoc_key":       "USE_FOR_REPORTS"
             },
 
@@ -741,47 +748,41 @@ export class SmAddressComponent extends SupplierMasterCommonController implement
         this.viewlooker = this.criticalView;
     }
 
-    dataModified() {
+    dataModified(): void {
         this.domain.dataEdited = true;
         this.addressEdited = true;
     }
 
-    loadSMAddressData() {
+    loadSMAddressData(): void {
         this.bindDataToScreen();
     }
 
     /** bindDataToScreen binds the SM information to the UI: Fields, grids and the SM Objective attachment bar. */
-    bindDataToScreen() {
+    bindDataToScreen(): void {
         this.smRecord = this.smAddressData.smResults ? this.smAddressData.smResults : this.smRecord;
         this.formatDate();
         this.loadUILayout();
     }
 
-    navigateToAddress(params) {
-        this.uiRouter.stateService.go('app.suppliermaster.smaddress', params);
-    }
-
-    clickDeleteAddress() {
+    clickDeleteAddress(): void {
         if (this.smRecord.useForReports == 'T') {
-            //shouldn't ever get here.
-            this.messageDialogBoxService.show("CANNOT_DELETE_USE_FOR_REPORTS", this.enums.MESSAGE_DIALOG_BOX.OK);
+            // shouldn't ever get here.
+            this.showMessageBox("CANNOT_DELETE_USE_FOR_REPORTS", MESSAGE_DIALOG_BOX.OK);
         } else {
-            this.messageDialogBoxService.show("DELETE_RECORD_CONFIRM", this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
-                if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+            this.showMessageBox("DELETE_RECORD_CONFIRM", MESSAGE_DIALOG_BOX.YESNO).then(response => {
+                if (response == MESSAGE_DIALOG_BOX.YES) {
                     this.deleteAddress();
                 }
             });
         }
     }
 
-    deleteAddress() {
+    deleteAddress(): void {
         $log.info("deleteAddress");
         if (this.smRecord.useForReports == 'T') {
-            //shouldn't ever get here.
-            this.messageDialogBoxService.show("CANNOT_DELETE_USE_FOR_REPORTS", this.enums.MESSAGE_DIALOG_BOX.OK);
+            // shouldn't ever get here.
+            this.showMessageBox("CANNOT_DELETE_USE_FOR_REPORTS", MESSAGE_DIALOG_BOX.OK);
         } else if (this.smRecord && this.smRecord.gvendorSitesPk) {
-            var self = this;
-            //
             let params: SiteDetailsCreateOrUpdateRequestDTO = lodash.cloneDeep(this.smRecord);
             params.rstatus = 'I'; // We don't actually delete, just mark inactive
             params.srCategory = this.domain.currentSupplier.srCategory;
@@ -791,24 +792,23 @@ export class SmAddressComponent extends SupplierMasterCommonController implement
             this.smAddressService.saveSmAddress(params).subscribe(data => {
                 $log.info('deleteAddress received: ', data);
                 if (data.message) {
-                    self.messageDialogBoxService.show(data.message, self.enums.MESSAGE_DIALOG_BOX.OK);
+                    this.showMessageBox(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
-                    let newrec = data.smRecord;
                     if (data.isSuccess) {
-                        self.addressList.splice(self.addressIdx, 1);
-                        if (self.addressList.length <= self.addressIdx) {
-                            self.addressIdx--;
+                        this.addressList.splice(this.addressIdx, 1);
+                        if (this.addressList.length <= this.addressIdx) {
+                            this.addressIdx--;
                         }
-                        self.gotoAddress();
+                        this.gotoAddress();
                     } else {
-                        self.messageDialogBoxService.show("DELETE_FAILED", self.enums.MESSAGE_DIALOG_BOX.OK);
+                        this.showMessageBox("DELETE_FAILED", this.enums.MESSAGE_DIALOG_BOX.OK);
                     }
                 }
             });
         }
     }
 
-    saveData() {
+    saveData(): void {
         $log.info("saveData");
         if (this.validateSiteCode() && this.validateRequiredField() && this.validateContactsOnSave()) {
             this.smRecord.businessUnit = this.smRecord.businessUnit ? this.smRecord.businessUnit : this.userData.businessUnit;
@@ -820,33 +820,32 @@ export class SmAddressComponent extends SupplierMasterCommonController implement
             } else {
                 smRecordParams.isReportsUpdating = "F";
             }
-            var self = this;
             this.smAddressService.saveSmAddress(smRecordParams).subscribe(data => {
                 $log.info('Received: ', data);
                 if (data.message) {
                     if (data.message == 'REACTIVATE_SITE_CODE') {
                         this.askReactivate();
                     } else {
-                        self.messageDialogBoxService.show(data.message, self.enums.MESSAGE_DIALOG_BOX.OK);
+                        this.showMessageBox(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
                     }
                 } else {
-                    let newrec = data.smRecord;
+                    let newrec: GVendorSites = data.smRecord;
                     let customDataParam: GVendorSitesExt = lodash.cloneDeep(newrec);
                     customDataParam.supplier = customDataParam.vnumber;
-                    self.saveCustomElementsData(customDataParam, false).then(() => {
-                        if (self.smRecord.isSmCreating === "T") {
-                            if (self.activateBySiteCode) {
-                                self.domain.currentSupplier.siteCode = newrec.siteCode;
-                                self.domain.setCurrentSiteCode(newrec.siteCode);
-                                self.addressList[0] = newrec;
+                    this.saveCustomElementsData(customDataParam, false).then(() => {
+                        if (this.smRecord.isSmCreating === "T") {
+                            if (this.activateBySiteCode) {
+                                this.domain.currentSupplier.siteCode = newrec.siteCode;
+                                this.domain.setCurrentSiteCode(newrec.siteCode);
+                                this.addressList[0] = newrec;
                             } else {
-                                self.addressList.push(newrec);
-                                self.addressIdx = self.addressList.length - 1;
+                                this.addressList.push(newrec);
+                                this.addressIdx = this.addressList.length - 1;
                             }
                         } else {
-                            self.addressList[self.addressIdx] = newrec;
+                            this.addressList[this.addressIdx] = newrec;
                         }
-                        self.setValuesAfterSavingData(newrec);
+                        this.setValuesAfterSavingData(newrec);
                     });
                 }
             });
@@ -855,17 +854,17 @@ export class SmAddressComponent extends SupplierMasterCommonController implement
         }
     }
 
-    askReactivate () {
-        this.messageDialogBoxService.show("REACTIVATE_SITE_CODE", this.enums.MESSAGE_DIALOG_BOX.YESNO).then(choice => {
-            if (choice == this.enums.MESSAGE_DIALOG_BOX.YES) {
-                let params = {
+    askReactivate(): void {
+        this.showMessageBox("REACTIVATE_SITE_CODE", MESSAGE_DIALOG_BOX.YESNO).then(choice => {
+            if (choice == MESSAGE_DIALOG_BOX.YES) {
+                let params: SiteDetailsReactivateRequestDTO = {
                     "siteCode":     this.smRecord.siteCode,
                     "vnumber":      this.smRecord.vnumber,
                     "businessUnit": this.userData.businessUnit
                 };
-                this.dataService.reactivateSmAddress(params).then(result => result.data).then(data => {
-                    let newrec = data.smRecord;
-                    let customDataParam = lodash.cloneDeep(newrec);
+                this.smAddressService.reactivateSmAddress(params).subscribe(data => {
+                    let newrec: GVendorSites = data.smRecord;
+                    let customDataParam: GVendorSitesExt = lodash.cloneDeep(newrec);
                     customDataParam.supplier = customDataParam.vnumber;
                     this.saveCustomElementsData(customDataParam, false).then(() => {
                         if (this.activateBySiteCode) {
@@ -883,7 +882,7 @@ export class SmAddressComponent extends SupplierMasterCommonController implement
         });
     }
 
-    setValuesAfterSavingData(newrec) {
+    setValuesAfterSavingData(newrec: GVendorSites): void {
         this.gotoAddress();
         this.formatDate();
         this.eraseRedBorders();
@@ -902,22 +901,22 @@ export class SmAddressComponent extends SupplierMasterCommonController implement
 
     validateSiteCode(): boolean {
         $log.info("validateSiteCode");
-        let site = this.addressList.find( (item) => {
+        let site: SiteDetailsResultDTO = this.addressList.find((item) => {
             return item.siteCode == this.smRecord.siteCode;
         });
 
         if (!site || (site && site.gvendorSitesPk == this.smRecord.gvendorSitesPk)) {
             return true;
         } else {
-            this.messageDialogBoxService.show('SITE_CODE_ALREADY_EXISTS', this.enums.MESSAGE_DIALOG_BOX.OK);
+            this.showMessageBox('SITE_CODE_ALREADY_EXISTS', MESSAGE_DIALOG_BOX.OK);
             return false;
         }
     }
 
     /**Validate required fields */
     validateRequiredField(): boolean {
-        let isValid = true;
-        if ( !this.smRecord.siteCode) {
+        let isValid: boolean = true;
+        if (!this.smRecord.siteCode) {
             isValid = false;
         }
         if (this.lookUpUIElementById.get("entidLdDoDaac").isRequired && !this.smRecord.entidLdDoDaac) {
@@ -931,15 +930,15 @@ export class SmAddressComponent extends SupplierMasterCommonController implement
         }
         $log.info("isValid: ", isValid);
         if (!isValid) {
-            this.messageDialogBoxService.show('ENTER_REQUIRED_FIELDS', this.enums.MESSAGE_DIALOG_BOX.OK);
+            this.showMessageBox('ENTER_REQUIRED_FIELDS', MESSAGE_DIALOG_BOX.OK);
         }
         return isValid;
     }
 
     /**Draw red borders around required fields. */
-    drawRedBorders() {
+    drawRedBorders(): void {
         $log.info("drawRedBorders");
-        if ( !this.smRecord.siteCode ) {
+        if (!this.smRecord.siteCode) {
             this.lookUpUIElementById.get("siteCode").drawRedBorder = true;
         } else {
             this.lookUpUIElementById.get("siteCode").drawRedBorder = false;
@@ -962,19 +961,19 @@ export class SmAddressComponent extends SupplierMasterCommonController implement
     }
 
     /**Draw red borders around required fields. */
-    eraseRedBorders() {
+    eraseRedBorders(): void {
         this.lookUpUIElementById.get("siteCode").drawRedBorder = false;
         this.lookUpUIElementById.get("entidLdDoDaac").drawRedBorder = false;
         this.lookUpUIElementById.get("entidDCageCode").drawRedBorder = false;
         this.lookUpUIElementById.get("entidUnDuns").drawRedBorder = false;
     }
     /**Draw red asterisk after field label */
-    drawAsterisks() {
+    drawAsterisks(): void {
 
     }
 
     /** Convert all string date into javascript object to display in UI*/
-    formatDate() {
+    formatDate(): void {
         /*         this.smRecord.dateIdentified = this.smRecord.dateIdentified? this.frmtDateToDate(this.smRecord.dateIdentified) : null;
         this.smRecord.smDateReq = this.smRecord.smDateReq ? this.frmtDateToDate(this.smRecord.smDateReq) : null;
         this.smRecord.dateResponseReceived = this.smRecord.dateResponseReceived ? this.frmtDateToDate(this.smRecord.dateResponseReceived) : null;
@@ -983,10 +982,10 @@ export class SmAddressComponent extends SupplierMasterCommonController implement
 
     /** Load Ui layout from database. If there is not configuration exist in database it will load default config. */
     loadUILayout(): Promise<any>  {
-        let srCategory = this.isFromSupplierCategoryUIConfig ?
-            lodash.get( this.supplierCategoryDomain, 'srCategorySpecificData.supplierCategory.srCategory') : this.domain.srSetup.srCategory;
-        let typeRev = this.isFromSupplierCategoryUIConfig ?
-            lodash.get( this.supplierCategoryDomain, 'srCategorySpecificData.supplierCategory.srCategoryRev') : this.domain.srSetup.srCategoryRev;
+        let srCategory: string = this.isFromSupplierCategoryUIConfig ?
+            lodash.get(this.supplierCategoryDomain, 'srCategorySpecificData.supplierCategory.srCategory') : this.domain.srSetup.srCategory;
+        let typeRev: number = this.isFromSupplierCategoryUIConfig ?
+            lodash.get(this.supplierCategoryDomain, 'srCategorySpecificData.supplierCategory.srCategoryRev') : this.domain.srSetup.srCategoryRev;
         if (this.supplierCategoryDomain && this.supplierCategoryDomain.isCategoryCreating) {
             srCategory = "";
             typeRev = 0;
@@ -1003,11 +1002,11 @@ export class SmAddressComponent extends SupplierMasterCommonController implement
             };
             super.loadUILayout(params).then(result =>{
                 if (result && lodash.isString(result.layoutObject)) {
-                    let uiLayoutObj = JSON.parse(result.layoutObject);
+                    let uiLayoutObj: Record<string, TipQaUiElement[]> = JSON.parse(result.layoutObject);
                     if (uiLayoutObj) {
                         $log.info("Loading custom layout from server");
-                        let allSavedElements = uiLayoutUtils.createAndLoadLookUpMap([ uiLayoutObj.criticalView, uiLayoutObj.adminDrawerView ]);
-                        let allDefaultElements = uiLayoutUtils.createAndLoadLookUpMap([ this.criticalView, this.adminDrawerView ]);
+                        let allSavedElements: Map<string|number, TipQaUiElement> = uiLayoutUtils.createAndLoadLookUpMap([ uiLayoutObj.criticalView, uiLayoutObj.adminDrawerView ]);
+                        let allDefaultElements: Map<string|number, TipQaUiElement> = uiLayoutUtils.createAndLoadLookUpMap([ this.criticalView, this.adminDrawerView ]);
                         if (uiLayoutObj.criticalView) {
                             this.criticalView = uiLayoutUtils.mergeUiLayout(uiLayoutObj.criticalView, this.criticalView, allSavedElements, allDefaultElements);
                         }
@@ -1022,38 +1021,32 @@ export class SmAddressComponent extends SupplierMasterCommonController implement
                     }
                 }
                 this.assignViewDataSources(this.criticalView, this.adminDrawerView);
-                let combinedArrayOfAllSection = [ this.criticalView, this.adminDrawerView ];
+                let combinedArrayOfAllSection: TipQaUiElement[][] = [ this.criticalView, this.adminDrawerView ];
                 this.lookUpUIElementById = uiLayoutUtils.createAndLoadLookUpMap(combinedArrayOfAllSection);
                 this.enableDisableField();
                 this.drawAsterisks();
                 this.applyMenuItemAccess();
-                if ( this.isSmAddressViewOnly ) {
+                if (this.isSmAddressViewOnly) {
                     this.setScreenViewOnly();
                 }
                 if (this.isFromSupplierCategoryUIConfig) {
                     this.uiConfigSetup();
                 }
                 if (this.smRecord) {
-                    let customDataParam = lodash.cloneDeep(this.smRecord);
+                    let customDataParam: any = lodash.cloneDeep(this.smRecord);
                     customDataParam.supplier = customDataParam.vnumber;
                     this.loadCustomElementsData(customDataParam, false);
                 }
-                this.domain.allAttachmentBarSettings = this.getAllAttachmentBarSettings();
+                this.domain.allAttachmentBarComponents = uiLayoutUtils.getAllAttachmentBarComponents(this.elementComponentList);
             });
         });
     }
 
-    getAllAttachmentBarSettings () {
-        let attachmentSettingsArray = [];
-        this.criticalView.forEach(element => attachmentSettingsArray.push(element.attachmentSettings));
-        return attachmentSettingsArray.filter(settings => settings);
-    }
-
     /** Disable and enable field based on SM type */
-    enableDisableField() {
+    enableDisableField(): void {
     }
 
-    getSrSetupAndSaveConfiguration(categoryInfo) {
+    getSrSetupAndSaveConfiguration(categoryInfo: any): void {
         this.getSrSetupRecord(categoryInfo).then(data => {
             this.supplierCategoryDomain.srCategorySpecificData.supplierCategory = data;
             this.domain.setSrSetup(this.supplierCategoryDomain.srCategorySpecificData.supplierCategory);
@@ -1062,18 +1055,18 @@ export class SmAddressComponent extends SupplierMasterCommonController implement
     }
 
     /** Save UI layout configuration into the database */
-    saveConfiguration() {
+    saveConfiguration(): void {
         this.updateRecordsToElementsRelation();
-        let srCategory = lodash.get(this.supplierCategoryDomain, 'srCategorySpecificData.supplierCategory.srCategory');
-        let typeRev = lodash.get(this.supplierCategoryDomain, 'srCategorySpecificData.supplierCategory.srCategoryRev');
+        let srCategory: string = lodash.get(this.supplierCategoryDomain, 'srCategorySpecificData.supplierCategory.srCategory');
+        let typeRev: number = lodash.get(this.supplierCategoryDomain, 'srCategorySpecificData.supplierCategory.srCategoryRev');
 
         let criticalView: TipQaUiElement[] = uiLayoutUtils.getViewWithoutDataSources(this.criticalView, true);
         let adminDrawerView: TipQaUiElement[] = uiLayoutUtils.getViewWithoutDataSources(this.adminDrawerView, true);
 
-        let uiLayout = { "criticalView": criticalView, "adminDrawerView": adminDrawerView };
-        let uiLayoutString: string = JSON.stringify(uiLayout);  //Angular toJson strips out any $$ properties.
+        let uiLayout: Record<string, TipQaUiElement[]> = { "criticalView": criticalView, "adminDrawerView": adminDrawerView };
+        let uiLayoutString: string = JSON.stringify(uiLayout);  // Angular toJson strips out any $$ properties.
 
-        let params = {
+        let params: SaveLayoutRequestDTO = {
             "loginId":      this.userData.loginId,
             "screenName":   this.name,
             "typeCode":     srCategory,
@@ -1084,14 +1077,13 @@ export class SmAddressComponent extends SupplierMasterCommonController implement
         $log.info("UI Layout save obj:", params);
         super.saveUILayout(params).then(result =>{
             if (result.message) {
-                let warningMessage = "Error saving UI Layout. The layout was not saved. Error is: " + result.message;
-                this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                let warningMessage: string = "Error saving UI Layout. The layout was not saved. Error is: " + result.message;
+                this.showMessageBox(warningMessage, MESSAGE_DIALOG_BOX.OK);
             }
         });
     }
 
-    emptySiteInfo() {
-        // addressTab
+    emptySiteInfo(): void {
         this.smRecord.vnumber = '';
         this.smRecord.siteCode = '';
         this.smRecord.businessUnit = '';
@@ -1150,18 +1142,18 @@ export class SmAddressComponent extends SupplierMasterCommonController implement
         this.smRecord.supplierName = this.domain.currentSupplier.supplierName;
 
         // SrSetup for default contact info
-        let params = {
+        let params: SrCategoryRequestDTO = {
             "businessUnit":     this.domain.supplierBusinessUnit,
             "supplierCategory": this.domain.currentSupplier.srCategory
         };
-        this.dataService.getSrSetup(params).then(data => {
+        this.supplierMasterService.getSrSetup(params).subscribe(data => {
             $log.info("getSrSetup result", data);
-            this.smRecord.defaultInternalContact1 = data.data.supplierCategory.defaultInternalContact1;
-            this.smRecord.defaultInternalContact2 = data.data.supplierCategory.defaultInternalContact2;
+            this.smRecord.defaultInternalContact1 = data.supplierCategory.defaultInternalContact1;
+            this.smRecord.defaultInternalContact2 = data.supplierCategory.defaultInternalContact2;
         });
     }
 
-    applyMenuItemAccess() {
+    applyMenuItemAccess(): void {
         /*Based on menu item access set following flag
           For accessType == "E" default permissions will apply*/
         if (this.userData.menuAccessMap.SRfrmSupplier3.accessType == "V" || !this.userCanEdit) {
@@ -1169,7 +1161,7 @@ export class SmAddressComponent extends SupplierMasterCommonController implement
         }
     }
 
-    gotoAddress() {
+    gotoAddress(): void {
         this.smRecord = lodash.cloneDeep(this.addressList[this.addressIdx]);
         this.smRecord.isSmUpdating = "T";
         this.smRecord.isSmCreating = "F";
@@ -1186,13 +1178,13 @@ export class SmAddressComponent extends SupplierMasterCommonController implement
             }
         }
         if (this.smRecord) {
-            let customDataParam = lodash.cloneDeep(this.smRecord);
+            let customDataParam: any = lodash.cloneDeep(this.smRecord);
             customDataParam.supplier = customDataParam.vnumber;
             this.loadCustomElementsData(customDataParam, false);
         }
     }
 
-    cancelAddress() {
+    cancelAddress(): void {
         if (this.addressList.length > 0 && this.addressIdx != -1) {
             this.smRecord = lodash.cloneDeep(this.addressList[this.addressIdx]);
         }
@@ -1214,8 +1206,8 @@ export class SmAddressComponent extends SupplierMasterCommonController implement
 
     enableFields(): void {
         this.isSmAddressViewOnly = false;
-        let enable = true;
-        let combinedArrayOfAllSection = [ this.criticalView, this.adminDrawerView ];
+        let enable: boolean = true;
+        let combinedArrayOfAllSection: TipQaUiElement[][]= [ this.criticalView, this.adminDrawerView ];
         this.lookUpUIElementById = uiLayoutUtils.createAndLoadLookUpMap(combinedArrayOfAllSection);
         this.lookUpUIElementById.get("siteCode").isReadOnly = (this.smRecord && (this.smRecord.isSmUpdating == 'T'));
         this.lookUpUIElementById.get("useForReports").isReadOnly = (this.smRecord && (this.smRecord.useForReports == "T" || this.smRecord.isOnlySiteCode));
@@ -1247,26 +1239,9 @@ export class SmAddressComponent extends SupplierMasterCommonController implement
         this.lookUpUIElementById.get("entidLdDoDaac").isReadOnly = !enable;
         this.lookUpUIElementById.get("entidUnDuns").isReadOnly = !enable;
         this.assignViewDataSources(this.criticalView, this.adminDrawerView);
-
-        // this.defaultUiFields();
-        // this.lookUpUIElementById = super.createAndLoadLookUpMap(combinedArrayOfAllSection);
-        // this.lookUpUIElementById.get("siteCode.isReadOnly = false;
-        // if (this.smRecord.useForReports == 'T') {
-        //     this.lookUpUIElementById.get("useForReports.isReadOnly = true;
-        // } else {
-        //     this.lookUpUIElementById.get("useForReports.isReadOnly = false;
-        // }
     }
 
-    /**Set screen in view only mode */
-    setScreenViewOnly(): void {
-        this.isSmAddressViewOnly = true;
-        let combinedArrayOfAllSection = [ this.criticalView, this.adminDrawerView ];
-        this.assignViewDataSources(this.criticalView, this.adminDrawerView);
-        uiLayoutUtils.setScreenViewOnly(combinedArrayOfAllSection);
-    }
-
-    createAddress() {
+    createAddress(): void {
         this.emptySiteInfo();
         this.setDefaultValues();
         this.smRecord.isSmUpdating = "F";
@@ -1275,7 +1250,7 @@ export class SmAddressComponent extends SupplierMasterCommonController implement
         this.dataModified();
     }
 
-    getSiteDetails() {
+    getSiteDetails(): void {
         $log.info("getSiteDetails");
         let params: SiteDetailsRequestDTO = {
             "businessUnit":   this.domain.supplierBusinessUnit,
@@ -1285,8 +1260,7 @@ export class SmAddressComponent extends SupplierMasterCommonController implement
         this.smAddressService.getSiteDetails(params).subscribe(data => {
             this.addressList = [];
             this.smRecord = data ? data : {};
-            let s = lodash.cloneDeep(this.smRecord);
-            this.addressList.push(s);
+            this.addressList.push(lodash.cloneDeep(this.smRecord));
             this.addressIdx = 0;
             this.smRecord.isSmUpdating = "T";
             this.smRecord.isSmCreating = "F";
@@ -1294,43 +1268,39 @@ export class SmAddressComponent extends SupplierMasterCommonController implement
         });
     }
 
-    getSiteDetailsList() {
+    getSiteDetailsList(): void {
         $log.info("getSiteDetailsList");
         let params: BaseSupplierRequestDTO = {
             "businessUnit":   this.domain.supplierBusinessUnit,
             "supplierNumber": this.domain.currentSupplierNumber
         };
-        var self = this;
-        this.smAddressService.getSiteDetailsList(params).subscribe( data => {
+        this.smAddressService.getSiteDetailsList(params).subscribe(data => {
             $log.info("getSiteDetailsList: ", data);
             if (data.message) {
-                this.messageDialogBoxService.show(data.message, self.enums.MESSAGE_DIALOG_BOX.OK);
+                this.showMessageBox(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
-                self.addressList = data.addressDtoList;
-                self.addressIdx = -1;
-                if (self.addressList && self.addressList.length) {
-                    self.addressIdx = 0;
-                    self.gotoAddress();
+                this.addressList = data.addressDtoList;
+                this.addressIdx = -1;
+                if (this.addressList && this.addressList.length) {
+                    this.addressIdx = 0;
+                    this.gotoAddress();
                 }
-                //else {
-                //    self.createAddress();
-                //}
             }
         });
     }
 
-    validateInternalContact1() {
+    validateInternalContact1(): void {
         this.validateInternalContact("defaultInternalContact1");
     }
 
-    validateInternalContact2() {
+    validateInternalContact2(): void {
         this.validateInternalContact("defaultInternalContact2");
     }
 
-    isSingleCase(value) {
-        if ( value == value.toUpperCase() ) {
+    isSingleCase(value: string): string {
+        if (value == value.toUpperCase()) {
             return null;
-        } else if ( value == value.toLowerCase() ) {
+        } else if (value == value.toLowerCase()) {
             return null;
         } else {
             return this.vari[0].INVALID_MIXED;
@@ -1339,11 +1309,11 @@ export class SmAddressComponent extends SupplierMasterCommonController implement
 
     validateInternalContact(id: string): void {
         $log.info("validateInternalContact: ", this.smRecord[id]);
-        if ( this.smRecord[id] ) {
+        if (this.smRecord[id]) {
             // Check for mixed case
             this.warningMessage = this.isSingleCase(this.smRecord[id]);
-            if ( this.warningMessage ) {
-                this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+            if (this.warningMessage) {
+                this.showMessageBox(this.warningMessage, MESSAGE_DIALOG_BOX.OK);
                 this.smRecord[id] = "";
             } else {
                 let params: NcBaseDTO = {
@@ -1352,7 +1322,7 @@ export class SmAddressComponent extends SupplierMasterCommonController implement
                 this.smAddressService.validateInternalContact(params).subscribe(data =>{
                     $log.info('validateInternalContact', data);
                     if (data.message) {
-                        this.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
+                        this.showMessageBox(data.message, MESSAGE_DIALOG_BOX.OK);
                         this.smRecord[id] = "";
                     }
                 });
@@ -1362,8 +1332,7 @@ export class SmAddressComponent extends SupplierMasterCommonController implement
 
     validateContactsOnSave(): boolean {
         if (this.smRecord.defaultInternalContact2 != null && this.smRecord.defaultInternalContact1 == null) {
-            let warningMessage = this.getVariMessage("ENTER_PRIMARY_CONTACT");
-            this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
+            this.showMessageBox('ENTER_PRIMARY_CONTACT', MESSAGE_DIALOG_BOX.OK).then(() => {
                 $('#internalContact').focus();
             });
             return false;
@@ -1405,90 +1374,64 @@ export class SmAddressComponent extends SupplierMasterCommonController implement
         this.gotoAddress();
     }
 
-    openLoginIdFindFormForPrimaryInternalContact() {
-        // this.loginIdFindFromData = 'defaultInternalContact1';
-
-        // this.openLoginIdFindForm();
+    openLoginIdFindFormForPrimaryInternalContact(): void {
+        this.loginIdFindFromData = 'defaultInternalContact1';
+        this.openLoginIdFindForm();
     }
 
-    openLoginIdFindFormForSecondaryInternalContact() {
-        // this.loginIdFindFromData = 'defaultInternalContact2';
-
-        // this.openLoginIdFindForm();
+    openLoginIdFindFormForSecondaryInternalContact(): void {
+        this.loginIdFindFromData = 'defaultInternalContact2';
+        this.openLoginIdFindForm();
     }
 
-    openLoginIdFindForm() {
-        // this.findFormLoaded.loginId = true;
-        // setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
-        //     angular.element('#loginIdQuery').modal('show');
-        //     openLoginIdFindForm(this, false);
-        // }, 0);
+    openLoginIdFindForm(): void {
+        this.loginIdFindForm.loadComponent().then(element => {
+            element.showFindForm();
+        });
     }
 
-    loginIdFindFormGridClickOK(selectedRowsData) {
-        // angular.element("#loginIdQuery").modal("hide");
-        // if (selectedRowsData && selectedRowsData.length > 0) {
-        //     this.smRecord[this.loginIdFindFromData] = selectedRowsData[0].loginId;
-        //     this.dataModified();
-        // }
+    loginIdFindFormGridClickOK(selectedRowsData: LoginIdFindFormEvent): void {
+        if (selectedRowsData && selectedRowsData.length > 0) {
+            this.smRecord[this.loginIdFindFromData] = selectedRowsData[0].loginId;
+            this.dataModified();
+        }
     }
 
-    drilldownInternalContact1() {
-        // this.findFormLoaded.infoDrillDown = true;
-        // setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
-        //     this.viewInfoDrilldown( this.smRecord.defaultInternalContact1, this.vari[0].INTERNAL_CONTACT, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO );
-        // }, 0);
+    drilldownInternalContact1(): void {
+        this.infoDrillDown.loadComponent().then(element => {
+            element.viewInfoDrilldown(this.smRecord.defaultInternalContact1, this.getVariMessage('INTERNAL_CONTACT'), INFO_DRILLDOWN_TYPE.ASSIGNTO)
+        });
     }
 
-    drilldownInternalContact2() {
-        // this.findFormLoaded.infoDrillDown = true;
-        // setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
-        //     this.viewInfoDrilldown( this.smRecord.defaultInternalContact2, this.vari[0].INTERNAL_CONTACT2, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO );
-        // }, 0);
+    drilldownInternalContact2(): void {
+        this.infoDrillDown.loadComponent().then(element => {
+            element.viewInfoDrilldown(this.smRecord.defaultInternalContact2, this.getVariMessage('INTERNAL_CONTACT2'), INFO_DRILLDOWN_TYPE.ASSIGNTO)
+        });
     }
 
-    cleanup ( eventType?: CleanUpEvents, transitionInfo ?: StateTransitionInfo ): boolean {
+    cleanup(eventType: CleanUpEvents, transitionInfo?: StateTransitionInfo): boolean {
         $log.info("cleanup eventType =" + eventType);
-        var doLogout = true;
         switch (eventType) {
-            case "messageHandler":
-                super.cleanup();
-                doLogout = false;
-                break;
             case "stateChange":
-                if (transitionInfo) {
-                    //Need to show warning when user wants to navigate to different screen without creating a DM
-                    if (this.domain.dataEdited) {
-                        this.goingToStateWithoutSaving = transitionInfo.goingToState;
-                        doLogout = false;
-                        let warningMessage = this.vari[0].WARN_ON_NAVIGATION;
-                        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
-                            .then(response => {
-                                if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
-                                    if (this.goingToStateWithoutSaving) {
-                                        // cancelAttachmentBars(this.domain.allAttachmentBarSettings).then(() => {
-                                            this.domain.dataEdited = false;
-                                            this.domain.isCreating = false;
-                                            this.cancelAddress();
-                                            this.uiRouter.stateService.go(this.goingToStateWithoutSaving, {});
-                                        // });
-                                    }
-                                }
-                            });
-                        break;
-                    }
-                }
-                super.cleanup(eventType, transitionInfo);
-                $log.info("goingtostate=", transitionInfo.goingToState);
-                doLogout = false;
-                break;
-            case "unloadHandler": {
-                super.cleanup("unloadHandler");
-                break;
-            }
-            case "tip:logout":
                 super.cleanup();
-                doLogout = false;
+                $log.info("goingtostate=", transitionInfo.goingToState);
+                if (this.domain.dataEdited) {
+                    this.showMessageBox("WARN_ON_NAVIGATION", MESSAGE_DIALOG_BOX.YESNO).then(response => {
+                        if (response == MESSAGE_DIALOG_BOX.YES) {
+                            TipAttachmentBarComponent.cancelAttachmentBars(this.domain.allAttachmentBarComponents).then(() => {
+                                this.domain.dataEdited = false;
+                                this.domain.isCreating = false;
+                                this.cancelAddress();
+                                this.uiRouter.stateService.go(transitionInfo.goingToState, {});
+                            });
+                        }
+                    });
+                    return false;
+                }
+                break;
+            case "unloadHandler":
+            case "tip:logout":
+                super.cleanup(eventType);
                 break;
         }
         return true;

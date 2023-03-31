@@ -14,7 +14,7 @@ import { TipInfoDrilldownComponent } from '../../common/tipInfoDrilldown/tipInfo
 import { GridComponent } from '../../tipBasicComponents/grid/grid.component';
 import { TipGridConfig } from '../../tipBasicComponents/grid/grid.types';
 import { GridHelper } from '../../tipBasicComponents/grid/gridHelper.util';
-import dxDataGrid, { CellClickEvent, ContentReadyEvent, InitNewRowEvent, RowInsertedEvent, RowInsertingEvent, RowRemovingEvent, RowUpdatedEvent, RowUpdatingEvent } from 'devextreme/ui/data_grid';
+import dxDataGrid, { CellClickEvent, ContentReadyEvent, InitNewRowEvent, RowInsertedEvent, RowInsertingEvent, RowUpdatedEvent, RowUpdatingEvent } from 'devextreme/ui/data_grid';
 import { dateToFrmtDate } from 'src/sm_client/app/utils/dateUtils';
 import { GVendorRequestDTO } from 'src/sm_client/app/common/dataservice/dto/gVendorRequestDTO.model';
 import { CodeRequestDTO } from 'src/sm_client/app/common/dataservice/dto/codeRequestDTO.model';
@@ -91,7 +91,6 @@ export class SmPartStatusComponent extends SupplierMasterCommonController implem
         this.applyMenuItemAccess();
 
         this.subscribeToEventQueueService(this.domain, 'SITE_CODE_CHANGED',() => {
-            // this variable is a workaround to access scope variable in events
             if (this.domain.currentSupplier.businessUnit != this.userData.businessUnit || this.domain.currentSupplier.rstatus != 'A') {
                 this.domain.setSupplierReadOnly(true);
                 this.setScreenViewOnly();
@@ -111,7 +110,6 @@ export class SmPartStatusComponent extends SupplierMasterCommonController implem
         });
 
         this.subscribeToEventQueueService(this.domain, 'SUPPLIER_CHANGED',() => {
-            // this variable is a workaround to access scope variable in events
             if (this.domain.currentSupplier.businessUnit != this.userData.businessUnit || this.domain.currentSupplier.rstatus != 'A') {
                 this.domain.setSupplierReadOnly(true);
                 this.setScreenViewOnly();
@@ -346,23 +344,6 @@ export class SmPartStatusComponent extends SupplierMasterCommonController implem
         gridConfig.onRowUpdated = (e: RowUpdatedEvent<PartStatusResponseDTO, PartStatusResponseDTO>) => {
             $log.info('onRowUpdated', e);
             this.domain.dataEdited = true;
-        };
-
-        gridConfig.onRowRemoving = (e: RowRemovingEvent<PartStatusResponseDTO, PartStatusResponseDTO>) => {
-            $log.info('onRowRemoving', e);
-            let partStatusDeleteRequestDTO: PartStatusSaveRequestDTO = {
-                "businessUnit":     this.userData.businessUnit,
-                "siteCode":         e.data.siteCode,
-                "supplierNumber":   e.data.supplierNumber,
-                "supplierStatus":   e.data.supplierStatus,
-                "effectiveFrom":    e.data.effectiveFrom,
-                "effectiveTo":      e.data.effectiveTo,
-                "partNumber":       e.data.partNumber,
-                "hostOrganization": e.data.hostOrganization
-            };
-            this.smPartStatusService.deletePartStatus(partStatusDeleteRequestDTO).subscribe(data => {
-                $log.info('Received: ', data);
-            });
         };
 
         gridConfig.stateStoring = this.smPartStatusGridHelper.initGridStateStoring();

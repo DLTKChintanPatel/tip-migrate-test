@@ -1,6 +1,7 @@
 import { Injectable } from "@angular/core";
 import { map } from "rxjs/operators";
 import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
+import { SrValidStatus } from "src/sm_client/app/common/dataservice/domain/srValidStatus.model";
 import { SupplierStatusUpdateRequestDTO } from "src/sm_client/app/common/dataservice/dto/supplierStatusUpdateRequestDTO.model";
 import { TipGridColumn } from "../../tipBasicComponents/grid/grid.types";
 
@@ -11,7 +12,7 @@ export class SmStatusUpdateService {
     constructor ( private angularDataService: AngularDataService) {
     }
 
-    getSupplierStatusGridColumns (lang: Map<string, string>): TipGridColumn[] {
+    getSupplierStatusGridColumns (lang: Map<string, string>, statusCodes: SrValidStatus[]): TipGridColumn[] {
         let columns: TipGridColumn[] = [
             {
                 "allowEditing": false,
@@ -24,9 +25,14 @@ export class SmStatusUpdateService {
                 "alignment":    'center',
                 "dataField":    'supplierStatus',
                 "caption":      lang['SM_SUPPLIER_STATUS'],
-                "cellTemplate": function (container, options) {
+                "cellTemplate": (container, options) => {
                     $(container)[0].innerText = options.data.supplierStatus ? options.data.supplierStatus : "";
-                }
+                },
+                "lookup": {
+                    "dataSource":  statusCodes,
+                    "valueExpr":   'supplierStatus',
+                    "displayExpr": 'supplierStatus'
+                },
             },
             {
                 "allowEditing": false,
@@ -53,12 +59,7 @@ export class SmStatusUpdateService {
                 "alignment":    'center',
                 "dataField":    'loginid',
                 "caption":      lang['REVISED_BY'],
-                "cellTemplate": (container, options) => {
-                    // if (options.data.loginid) {
-                    //     container.append(`${options.data.loginid} `);
-                    //     container.append($compile(`<i class="glyphicon glyphicon-info-sign show-pointer" ng-click="vm.drilldownRevisedBy(${options.rowIndex})"></i>`)($scope));
-                    // } TODO- Implement
-                }
+                "cellTemplate": 'loginidViewTemplate',
             },
             {
                 "allowEditing": false,

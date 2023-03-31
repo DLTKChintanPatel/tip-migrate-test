@@ -92,7 +92,6 @@ export class SmProcessCapabilityComponent extends SupplierMasterCommonController
         this.loadCapabilityList();
 
         this.subscribeToEventQueueService(this.domain, 'SITE_CODE_CHANGED',() => {
-            // this variable is a workaround to access scope variable in events
             if (this.domain.currentSupplier.businessUnit != this.userData.businessUnit || this.domain.currentSupplier.rstatus != 'A') {
                 this.domain.setSupplierReadOnly(true);
                 this.setScreenViewOnly();
@@ -114,7 +113,6 @@ export class SmProcessCapabilityComponent extends SupplierMasterCommonController
         this.subscribeToEventQueueService(this.domain, 'SUPPLIER_CHANGED',() => {
             this.commentAttachSettings.attachmentGrp = 0;
             this.commentsText = '';
-            // this variable is a workaround to access scope variable in events
             if (this.domain.currentSupplier.businessUnit != this.userData.businessUnit || this.domain.currentSupplier.rstatus != 'A') {
                 this.domain.setSupplierReadOnly(true);
                 this.setScreenViewOnly();
