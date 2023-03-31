@@ -932,11 +932,7 @@
                             <div class="col-md-12 col-sm-12 col-xs-12">    
                                 <fieldset class="scheduler-border">
                                     <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].UPPER_LEVEL_COMMENTS}}">{{vm.vari[0].UPPER_LEVEL_COMMENTS}}</legend>
-                                    <div id="newUpperLevelCommentsContainer">
-
-                                    <dx-html-editor>
-                                        [(value)]= " "
-                                    </dx-html-editor>="vm.getEditorConfigForNewUpperCom()"></div>
+                                    <div id="newUpperLevelCommentsContainer" dx-html-editor="vm.getEditorConfigForNewUpperCom()"></div>
                                 </fieldset>
                             </div> 
                         </div>

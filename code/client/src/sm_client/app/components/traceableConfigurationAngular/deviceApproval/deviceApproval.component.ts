@@ -1,10 +1,7 @@
 // LINT_TAG 131A3165D626B4917DDACADB672F4C5C74925426F0297CDAE13A1387708944AB
 'use strict';
 import $log from 'hlog';
-import TraceableConfigurationController from '../traceableConfiguration.controller';
-import { checkItemMasterControl } from '../../common/itemMasterControlForm/itemMasterControlForm.controller';
-import GridController from '../../grid/grid.controller';
-import { getGridInstance, getToolBarConfig, initGridStateStoring, gridGetSelectedRowsDataAll } from '../../grid/grid.controller';
+
 import { AfterViewInit, Component, ElementRef, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { TraceableConfigurationCommonController } from '../traceableConfigurationCommon';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
@@ -129,20 +126,7 @@ export class DeviceApproval extends TraceableConfigurationCommonController imple
         }
     }
 
-    // setBraodcasts() {
-    //     this.$scope.$on('tip:logout', (event) => {
-    //         this.removeOrAddListeners(false);
-    //         var doLogout = this.cleanup("tip:logout");
-    //         if ( angular.isUndefined(doLogout) ) {
-    //             doLogout = true;
-    //         }
-    //         if (doLogout) {
-    //             this.logout(true);
-    //         } else {
-    //             this.springlogout();
-    //         }
-    //     });
-    // }
+   
 
     setWarningVisitedFlags() {
         this.hasItemMasterWarningVisited = false;
@@ -196,9 +180,7 @@ export class DeviceApproval extends TraceableConfigurationCommonController imple
             // isCheckClosedNonAcceptedDispoNC: this.isCheckClosedNonAcceptedDispoNC
         };
         this.deviceapprovalservice.getCheckDeviceApproval(param).subscribe(response =>{
-            // private Boolean deviceHistoryExists;
-            // private Boolean deviceApproved;
-            // private Boolean isConfigComplete;
+          
             this.exceptionResponse = response.results;
             this.exceptionTxt = response.results.join("\n");
             this.setWarningVisitedFlags();
@@ -253,11 +235,11 @@ export class DeviceApproval extends TraceableConfigurationCommonController imple
         this.preventMessageDeviceAppr = "";
         this.manageWarningOrExceptions();
         if (this.warningMessageYesNo) {
-            //angular.element("#warningYesNoModalDeviceAppr").modal("show");
+            
             ($(this.warningYesNoModalDeviceAppr.nativeElement) as any).modal('show');
             
         } else if (this.preventMessageDeviceAppr) {
-            //angular.element("#preventModalDeviceAppr").modal('show');
+         
             ($(this.preventModalDeviceAppr.nativeElement) as any).modal('show');
         }
     }

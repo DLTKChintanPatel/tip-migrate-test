@@ -418,3 +418,14 @@
 
 <!-- <tip-part-number-find-form [lang]="vari[0]" *ngIf="partNumberFindForm.componentLoaded" (onOkClicked)="partNumberFindFormGridClickOK($event)"></tip-part-number-find-form> -->
 <tip-asset-number-find-form [lang]="vari[0]" *ngIf="assetNumberFindForm.componentLoaded" (onOkClicked)="assetNumberFindFormGridClickOK($event)"></tip-asset-number-find-form>
+<ng-template #partNumberViewTemplate let-options="options">
+    <div class="cell-findform-editbox">
+        {{options.value}}
+     
+        <i  
+            class="fa fa-ellipsis-v pull-right cell-findform"
+			style = "cursor: pointer"
+           (click)="navigateToDetailScreen(options.rowIndex)">
+        </i>
+    </div>
+</ng-template>

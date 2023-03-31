@@ -26,6 +26,7 @@ import { GridHelper } from '../../tipBasicComponents/grid/gridHelper.util';
 import { QueryBuilderQueryType, QueryParamsType, QuerySourceType } from '../../tipBasicComponents/query-builder/query-builder.types';
 import DataSource from 'devextreme/data/data_source';
 import { ShopFloorExecutionDomain } from '../../shopFloorExecution/shopFloorExecution.domain';
+import { hideModal } from 'src/sm_client/app/utils/htmlComponentUtils';
 
 @Component({
 	selector: 'tc-list',
@@ -119,7 +120,7 @@ export class TcList extends TraceableConfigurationCommonController  implements O
 
 
        if ( this.vari ) {
-           //this.tcListGridConfig = this.getListGridConfig();
+           
        } else {
            this.subscribeToEventQueueService(this.domain, "LANGUAGE_READY", (event) => {
                self.vari = self.dataService.returnLanguage();
@@ -152,7 +153,7 @@ export class TcList extends TraceableConfigurationCommonController  implements O
            "loadFunction": this.getTcList,
            "autoLoad":     true,
            "ctx":          this,
-           "addCol":       this.addCol
+           //"addCol":       this.addCol
        };
 
       // this.loadMapSource();
@@ -211,10 +212,7 @@ export class TcList extends TraceableConfigurationCommonController  implements O
             this.domain.tcList = [];
         }
         this.tcListGridDataSource.refreshMapSource();
-        // this.mapSource = new DataSource({
-        //     "store":    this.domain.tcList.slice(),
-        //     "paginate": false
-        // });
+        
         this.domain.currentGridResults = this.tcListGridDataSource.getStoredArrayInMapSource();
     }
 
@@ -277,11 +275,11 @@ export class TcList extends TraceableConfigurationCommonController  implements O
 
     changeSelectedRow () {
         let dataGrid = this.dataGrid.getGridInstance();
-        dataGrid.selectRows([this.domain.tcSelectedRow], false);//.then(()=>{
-        //     setTimeout(()=> {
-        //         GridHelper.scrollToSelectedListRowAndPage(dataGrid, this.domain.currentRecordIndex, this.domain.tcSelectedRow);
-        //     }, 100);
-        // });
+        dataGrid.selectRows([this.domain.tcSelectedRow], false).then(()=>{
+            setTimeout(()=> {
+                GridHelper.scrollToSelectedListRowAndPage(dataGrid, this.domain.currentRecordIndex, this.domain.tcSelectedRow);
+            }, 100);
+        });
     }
 
     getListGridConfig () {
@@ -338,32 +336,6 @@ export class TcList extends TraceableConfigurationCommonController  implements O
 
             // self.domain.allSelectedListRows = e.component.getSelectedRowsData();
 
-            // self.mapSource.filter(self.filter ? self.filter : null);
-            // self.mapSource.sort(self.sortOptions ? self.sortOptions : null);
-            // let newFilter = e.component.getCombinedFilter();
-            // let newSortOptions = getAllSortOptions(e.component);
-
-            // let isFilterOrSortChanged = self.isNewFilterOrSortApplied(self.filter, newFilter, self.sortOptions, newSortOptions);
-
-            // if (isFilterOrSortChanged) {
-            //     self.filter = newFilter;
-            //     self.sortOptions = newSortOptions;
-            //     self.mapSource.filter(self.filter ? self.filter : null);
-            //     self.mapSource.sort(self.sortOptions ? self.sortOptions : null);
-            //     self.domain.currentGridResults = self.mapSource.store()._array.slice();
-
-            //     if (self.filter || self.sortOptions) {
-            //         self.mapSource.load().done((items) => {
-            //             $log.info('My filtered datasource', items);
-            //             self.domain.currentGridResults = items;
-            //             self.setRecordAfterSortOrFilterChanged();
-            //         });
-            //     } else {
-            //         self.setRecordAfterSortOrFilterChanged();
-            //     }
-            // }
-            // self.domain.gridSettings = e.component.state();
-            // e.component.endUpdate();
 
            
           
@@ -523,35 +495,7 @@ export class TcList extends TraceableConfigurationCommonController  implements O
         }
     }
 
-    // constructDownloadForm() {
-    //     this.API_BASE_URL = this.dataService.API_BASE_URL;
-    //     var url = this.API_BASE_URL + "tc/get" + "ConfigurationOrHistoryReport";
-    //     var form = document.createElement("form");
-    //     form.method = "POST";
-    //     form.action = url;
-    //     form.encoding = "application/x-www-form-urlencoded";
-
-    //     this.addFieldsToDownloadForm(form);
-
-    //     document.body.appendChild(form);
-
-    //     return form;
-    // }
-
-    // addFieldsToDownloadForm(form) {
-    //     let params = this.prepParamsForReport();
-
-    //     Object.keys(params).forEach(function (key) {
-    //         var value = params[key];
-
-    //         var hiddenField = document.createElement("input");
-    //         hiddenField.setAttribute("type", "hidden");
-    //         hiddenField.setAttribute("name", key);
-    //         hiddenField.setAttribute("value", value);
-
-    //         form.appendChild(hiddenField);
-    //     });
-    // }
+   
 
     massCompletionClicked() {
         let message = this.getVariMessage("CREATE_LIST_OF_TRACEABLE_CONFIGURATIONS_ELIGIBLE_FOR_COMPLETION_APPROVAL");
@@ -840,12 +784,7 @@ export class TcList extends TraceableConfigurationCommonController  implements O
         };
         this.findFormLoaded.assetNumber = true;
         setTimeout(() => {
-            //openAssetNumberFindForm(this, false, gtData);
-            //angular.element('#assetNumberQuery').modal('show');
-            // angular.element('#assetNumberQuery').on('hide.bs.modal', () => {
-            //     angular.element('#assetNumberQuery').on('hide.bs.modal', () => {
-            //     });
-            // });
+            
 
             this.assetNumberFindForm.loadComponent().then(element=>{
                 element.showFindForm(false, gtData)
@@ -944,6 +883,23 @@ export class TcList extends TraceableConfigurationCommonController  implements O
             }
         });
     }
+
+
+    navigateToDetailScreen(e, options){
+        let params = {
+                "serialNum":  options.data.ulSerialNumber,
+                "partNumber": options.data.ulPartNumber,
+                "ulsn":       options.data.ulsn
+            };
+            let navigateToState = 'app.traceableconfiguration.tcdetail';
+            if (this.tipSharedService.stateInfoService.getCurrentState().includes('shopfloorexecution')) {
+                navigateToState = 'app.shopfloorexecution.sfetraceableconfiguration.sfetcdetail';
+            }
+            this.domain.navigatingFromTcCompletionApprovalModal = true;
+            hideModal('#tcCompletionApprovalModal');
+            this.tipSharedService.uiRouter.stateService.go(navigateToState, params);
+       
+       }
 }
 
 

@@ -600,10 +600,10 @@
                                         <label (click)="openZoomMemoForm(lowerLevelTextArea)" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);line-height: 20px" class="form-control-feedback glyphicon glyphicon-fullscreen"></label>
                                     </span>
                                     <div>
-                                     <dx-html-editor>
+                                     <dx-html-editor
                                         #upperLevelCommentsContainer1
                                         [(value)]="upperLevelAuditComments"
-                                        [disabled] = 'false'
+                                        [disabled] = 'false'>
                                      </dx-html-editor>
                                     </div>
                                     <tip-attachment-bar
@@ -840,10 +840,10 @@
                                     <legend class="scheduler-border" attr.title="{{vari[0].OPTIONAL_COMMENTS_REASONS_FOR_CHANGE}}">{{vari[0].OPTIONAL_COMMENTS_REASONS_FOR_CHANGE}}</legend>
                                     <div id="modifyUpperLevelCommentsContainer">
 
-                                     <dx-html-editor>
+                                     <dx-html-editor
                                         #modifytcUpperLevelcomments
                                         [(value)]="modifyTcRecord.upperLevelComments"
-                                        [readOnly]="isFieldReadOnly()"
+                                       >
                                      </dx-html-editor>
                                     </div>
                                 </fieldset>
@@ -958,7 +958,7 @@
                                     <label >{{ vari[0].DATE_CODE}}</label>
                                 </div>
                                 <div class="col-md-5 col-sm-6 col-xs-6">    
-                                    <input class="form-control uppercase" [(ngModel)]="newTcRecord.ulDateCode" type="text" [ngClass]="[{'required-field': itemMasterRec.traceByDateCode == 'T' }]" name="none" autocomplete="off" (focus)="helpModalListener(vari[0].DATE_CODE, 'Date_Code', '51711fdad809e08da0e7502f92e57b8d11d23783d6df63f55685eed28103a74b:51')">
+                                    <input class="form-control uppercase" [(ngModel)]="newTcRecord.ulDateCode" type="text" [ngClass]="{'required-field': itemMasterRec.traceByDateCode == 'T' }" name="none" autocomplete="off" (focus)="helpModalListener(vari[0].DATE_CODE, 'Date_Code', '51711fdad809e08da0e7502f92e57b8d11d23783d6df63f55685eed28103a74b:51')">
                                 </div>
                             </div> 
                             <div class="row margin-btn-rows">
@@ -1017,10 +1017,10 @@
                                 <fieldset class="scheduler-border">
                                     <legend class="scheduler-border" attr.title="{{vari[0].UPPER_LEVEL_COMMENTS}}">{{vari[0].UPPER_LEVEL_COMMENTS}}</legend>
                                     <div id="newUpperLevelCommentsContainer">
-                                        <dx-html-editor>
+                                        <dx-html-editor
                                             #newUpperLevelCommentsContainer
                                             [(value)] = "newTcRecord.upperLevelComments"
-                                            [readOnly] = "false"
+                                            [readOnly] = "false">
                                         </dx-html-editor>
                                     </div> 
                                 </fieldset>
@@ -1453,6 +1453,7 @@
 <tip-receiver-find-form [lang]="vari[0]" *ngIf="receiverFindForm.componentLoaded" (onOkClicked)="receiverFindFormGridClickOK($event)"></tip-receiver-find-form>
 <tip-inventory-item-number-find-form [lang]="vari[0]" *ngIf="inventoryItemNumberFindForm.componentLoaded" (onOkClicked)="selectInventoryItemNumberFindClickOK($event)"></tip-inventory-item-number-find-form>
 <tip-asset-number-find-form [lang]="vari[0]" *ngIf="findFormLoaded.assetNumber" (onOkClicked)="assetNumberFindFormGridClickOK($event)"></tip-asset-number-find-form>
+
 <ng-template #llPartNumberViewTemplate let-options="options">
     <div class="cell-findform-editbox">
         {{options.value}}
@@ -1480,7 +1481,11 @@
 </ng-template>
 
 <ng-template #llSerialNumberViewTemplate let-options="options">
-    <div class="cell-findform-editbox">
+    <div class="cell-findform-editbox"
+     
+		 [ngClass]="{'tip-required-traceability-blue-background': options.data.traceBySerialNumber != 'F', 
+					'readonly': isTraceabilityReadOnly(options.data)}">
+
         {{options.value}}
         <!-- TODO -->
         <!-- <i  *ngIf = "gridCanEdit"
@@ -1507,7 +1512,9 @@
 </ng-template>
 
 <ng-template #lotCodeViewTemplate let-options="options">
-    <div class="cell-findform-editbox">
+    <div class="cell-findform-editbox"
+             [ngClass]="{'tip-required-traceability-blue-background': options.data.traceByLotCode != 'F', 
+					'readonly': isTraceabilityReadOnly(options.data)}">
         {{options.value}}
      
         <!-- <i  *ngIf = "gridCanEdit"
@@ -1534,7 +1541,9 @@
 
 
 <ng-template #heatCodeViewTemplate let-options="options">
-    <div class="cell-findform-editbox">
+    <div class="cell-findform-editbox"
+             [ngClass]="{'tip-required-traceability-blue-background': options.data.traceByHeatCode != 'F', 
+					'readonly': isTraceabilityReadOnly(options.data)}">
         {{options.value}}
      
         <!-- <i  *ngIf = "gridCanEdit"
@@ -1559,7 +1568,9 @@
 </ng-template>
 
 <ng-template #dateCodeViewTemplate let-options="options">
-    <div class="cell-findform-editbox">
+    <div class="cell-findform-editbox"
+         [ngClass]="{'tip-required-traceability-blue-background': options.data.traceByDateCode != 'F', 
+					'readonly': isTraceabilityReadOnly(options.data)}">
         {{options.value}}
      
         <!-- <i  *ngIf = "gridCanEdit"
@@ -1586,7 +1597,9 @@
 </ng-template>
 
 <ng-template #traceCodeViewTemplate let-options="options">
-    <div class="cell-findform-editbox">
+    <div class="cell-findform-editbox"
+                 [ngClass]="{'tip-required-traceability-blue-background': options.data.traceCode != 'F', 
+					'readonly': isTraceabilityReadOnly(options.data)}">
         {{options.value}}
      
         <!-- <i  *ngIf = "gridCanEdit"
@@ -1611,7 +1624,9 @@
 </ng-template>
 
 <ng-template #inventoryItemNumberViewTemplate let-options="options">
-    <div class="cell-findform-editbox">
+    <div class="cell-findform-editbox"
+                    [ngClass]="{'tip-required-traceability-blue-background': options.data.traceByInventoryItemNumber != 'F', 
+					'readonly': isTraceabilityReadOnly(options.data)}">
         {{options.value}}
      
         <!-- <i  *ngIf = "gridCanEdit"
@@ -1636,7 +1651,8 @@
 </ng-template>
 
 <ng-template #containerViewTemplate let-options="options">
-    <div class="cell-findform-editbox">
+    <div class="cell-findform-editbox"
+                [ngClass]="{'readonly': isTraceabilityReadOnly(options.data)}">
         {{options.value}}
      
         <!-- <i  *ngIf = "gridCanEdit"
@@ -1661,7 +1677,8 @@
 </ng-template>
 
 <ng-template #shelfLifeExpirationViewTemplate let-options="options">
-    <div class="cell-findform-editbox">
+    <div class="cell-findform-editbox"
+        [ngClass]="{'readonly': isTraceabilityReadOnly(options.data)}">
         {{options.value}}
      
         <!-- <i  *ngIf = "gridCanEdit"
@@ -1687,7 +1704,8 @@
 
 
 <ng-template #shelfLifeWipExpirationViewTemplate let-options="options">
-    <div class="cell-findform-editbox">
+    <div class="cell-findform-editbox"
+    [ngClass]="{'readonly': isTraceabilityReadOnly(options.data)}">
         {{options.value}}
      
         <!-- <i  *ngIf = "gridCanEdit"
@@ -1712,7 +1730,8 @@
 </ng-template>
 
 <ng-template #workOrderViewTemplate let-options="options">
-    <div class="cell-findform-editbox">
+    <div class="cell-findform-editbox"
+                [ngClass]="{'tip-light-blue-background': options.data.traceByWorkOrder == 'T'}">
         {{options.value}}
      
         <i  *ngIf = "gridCanEdit"
@@ -1739,7 +1758,8 @@
 </ng-template>
 
 <ng-template #receiverNumberViewTemplate let-options="options">
-    <div class="cell-findform-editbox">
+    <div class="cell-findform-editbox"
+            [ngClass]="{'tip-light-blue-background': options.data.traceByReceiverNumber != 'F'}">
         {{options.value}}
      
         <i  *ngIf = "gridCanEdit"
@@ -1777,7 +1797,8 @@
 </ng-template>
 
 <ng-template #storedUidEditTemplate let-options="options">
-    <div class="cell-findform-editbox">
+    <div class="cell-findform-editbox"
+    [ngClass]="{'tip-required-traceability-blue-background': options.data.traceByUid != 'F'}">
         <dx-text-box 
             [value]="options.data.storedUid" [maxLength]="20"
             (onValueChanged)="storedUidValueChanged($event, options)"

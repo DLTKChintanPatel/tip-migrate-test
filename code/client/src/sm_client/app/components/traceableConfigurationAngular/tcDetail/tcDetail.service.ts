@@ -30,125 +30,123 @@ export class TcDetailService {
     }
 
     filterTraceableConfiguration ( params ) {
-       // return this.dataService.filterTraceableConfiguration( params ).then( result => result.data );
        return this.angularDataService.filterTraceableConfiguration(params).pipe(map(response => response.body));
     }
 
     getSnSetup () {
-        //return this.dataService.getSnSetup().then( result => result.data );
         return this.angularDataService.getSnSetup().pipe(map(response => response.body));
     }
 
     getTraceableConfig ( params ) {
-        //return this.dataService.getTraceableConfig( params ).then( result => result.data );
+       
         return this.angularDataService.getTraceableConfig(params).pipe(map(response => response.body));
     }
 
     getTraceableDrillDownData( params ) {
-        //return this.dataService.getTraceableDrillDownData( params ).then( result => result.data );
+       
         return this.angularDataService.getTraceableDrillDownData(params).pipe(map(response => response.body));
     }
 
     getDrillUpTraceableConfig ( params ) {
-        //return this.dataService.getDrillUpTraceableConfig( params ).then( result => result.data );
+       
         return this.angularDataService.getDrillUpTraceableConfig(params).pipe(map(response => response.body));
     }
 
     getTcLowerLevelAudit ( params ) {
-        //return this.dataService.getTcLowerLevelAudit( params ).then( result => result.data );
+       
         return this.angularDataService.getTcLowerLevelAudit(params).pipe(map(response => response.body));
     }
 
     getTcUpperLevelAudit ( params ) {
-        //return this.dataService.getTcUpperLevelAudit( params ).then( result => result.data );
+       
         return this.angularDataService.getTcUpperLevelAudit(params).pipe(map(response => response.body));
     }
 
     getTcLowerAudit ( params ) {
-        //return this.dataService.getTcLowerAudit( params ).then( result => result.data );
+       
         return this.angularDataService.getTcLowerAudit(params).pipe(map(response => response.body));
     }
 
     getMemoText ( request ) {
-        //return this.dataService.getMemo( request ).then( result => result.data );
+       
         return this.angularDataService.getMemo(request).pipe(map(response => response.body));
     }
 
     getTcManageIndentureList ( request ) {
-        //return this.dataService.getTcManageIndentureList( request ).then( result => result.data );
+       
         return this.angularDataService.getTcManageIndentureList(request).pipe(map(response => response.body));
     }
 
     getPartData ( params ) {
-        //return this.dataService.getItemMaster( params ).then ( data => data.data );
+       
         return this.angularDataService.getItemMaster(params).pipe(map(response => response.body));
     }
 
     updateSnUpperLevel ( params ) {
-       //return this.dataService.updateSnUpperLevel( params ).then( result => result.data );
+     
        return this.angularDataService.updateSnUpperLevel(params).pipe(map(response => response.body));
     }
 
     updateTcLowerLevel ( params ) {
-        //return this.dataService.updateTcLowerLevel( params ).then( result => result.data );
+       
         return this.angularDataService.updateTcLowerLevel(params).pipe(map(response => response.body));
     }
 
     completeTraceableConfigureation ( params ) {
-       // return this.dataService.completeTraceableConfigureation( params ).then( result => result.data );
+      
        return this.angularDataService.completeTraceableConfigureation(params).pipe(map(response => response.body));
     }
 
     checkLowerLevelRowInputs ( qryParms ) {
          $log.info('checkLowerLevelRowInputs()', qryParms);
-        //return this.dataService.checkLowerLevelRowInputs( qryParms ).then( result => result.data );
+      
         return this.angularDataService.checkLowerLevelRowInputs(qryParms).pipe(map(response => response.body));
     }
 
     checkTcLlDups ( qryParms ) {
         $log.info( 'checkTcLlDups()', qryParms );
-        //return this.dataService.checkTcLlDups( qryParms ).then( result => result.data );
+       
         return this.angularDataService.checkTcLlDups(qryParms).pipe(map(response => response.body));
     }
 
     validateLowerLevel ( qryParms ) {
         $log.info( 'validateLowerLevel()', qryParms );
-       // return this.dataService.validateLowerLevel( qryParms ).then( result => result.data );
+     
        return this.angularDataService.validateLowerLevel(qryParms).pipe(map(response => response.body));
     }
 
     findSerialAssignList(request) {
-        //return this.dataService.findSerialAssignList( request ).then( result => result.data );
+     
         return this.angularDataService.findSerialAssignList(request);
     }
 
     deleteTcRecord(request) {
-        //return this.dataService.deleteTcRecord( request ).then( result => result.data );
+      
         return this.angularDataService.deleteTcRecord(request).pipe(map(response => response.body));
     }
 
     getWorkOrder ( params ) {
-        //return this.dataService.getWorkOrder( params ).then( result => result.data );
+      
         return this.angularDataService.getWorkOrder(params).pipe(map(response => response.body));
     }
 
     getAllCustomElements(params) {
-        //return this.dataService.getAllCustomElements(params).then(result => result.data);
+      
         return this.angularDataService.getAllCustomElements(params).pipe(map(response => response.body));
     }
 
     updateRecordsToElementsRelation(params) {
-        //eturn this.dataService.updateRecordsToElementsRelation(params).then(result => result.data);
+       
         return this.angularDataService.updateRecordsToElementsRelation(params).pipe(map(response => response.body));
     }
 
     saveCustomElementDataForTraceableConfig(params) {
-       // return this.dataService.saveCustomElementDataForTraceableConfig(params).then(result => result.data);
+      
        return this.angularDataService.saveCustomElementDataForTraceableConfig(params).pipe(map(response => response.body));
     }
 
     getSavedCustomElementDataForTraceableConfig(params) {
-        //return this.dataService.getSavedCustomElementDataForTraceableConfig(params).then(result => result.data);
+      
         return this.angularDataService.getSavedCustomElementDataForTraceableConfig(params).pipe(map(response => response.body));
     }
     getItemMaster(params, hideLoadPanel: boolean){
@@ -238,7 +236,7 @@ export class TcDetailService {
                 "allowEditing": userCanEdit && domain.snPwadmin && domain.snPwadmin.allowLowerConfigInsert == 'T',
                 "caption":      lang['LOWER_LEVEL_PART_NUMBER'],
                 "calculateCellValue": function ( data ) {
-                    return data.llPartNumber.toUpperCase();
+                    return data?.llPartNumber.toUpperCase();
                 },
                 "setCellValue": function ( rowData, value, currentRowData ) {
                     this.defaultSetCellValue( rowData, value.toUpperCase(), currentRowData );
@@ -297,7 +295,7 @@ export class TcDetailService {
                 "visible":            domain.snSetup && domain.snSetup.activateRevDeffCheck == 'T',
                 "dataType":           'boolean',
                 "calculateCellValue": function ( data ) {
-                    let cellvalue = ( data.allowRevDifference == 'T' || data.allowRevDifference == true ) ? true : false;
+                    let cellvalue = ( data?.allowRevDifference == 'T' || data?.allowRevDifference == true ) ? true : false;
                     return cellvalue;
                 },
                 "setCellValue": function ( rowData, value, currentRowData ) {
@@ -417,7 +415,7 @@ export class TcDetailService {
                 "caption":            lang['TRACE_BY_SERIAL_NUMBER'],
                 "dataType":           'boolean',
                 "calculateCellValue": function ( data ) {
-                    let cellvalue = ( data.traceBySerialNumber == 'T' || data.traceBySerialNumber == true ) ? true : false;
+                    let cellvalue = ( data?.traceBySerialNumber == 'T' || data?.traceBySerialNumber == true ) ? true : false;
                     return cellvalue;
                 },
                 "setCellValue": function ( rowData, value, currentRowData ) {
@@ -432,7 +430,7 @@ export class TcDetailService {
                 "allowEditing":       userCanEdit && domain.snPwadmin && domain.snPwadmin.allowChangeTraceMethod == 'T',
                 "caption":            lang['TRACE_BY_LOT_CODE'],
                 "calculateCellValue": function ( data ) {
-                    let cellvalue = ( data.traceByLotCode == 'T' || data.traceByLotCode == true ) ? true : false;
+                    let cellvalue = ( data?.traceByLotCode == 'T' ||  data?.traceByLotCode == true ) ? true : false;
                     return cellvalue;
                 },
                 "setCellValue": function ( rowData, value, currentRowData ) {
@@ -447,7 +445,7 @@ export class TcDetailService {
                 "caption":            lang['TRACE_BY_DATE_CODE'],
                 "dataType":           'boolean',
                 "calculateCellValue": function ( data ) {
-                    let cellvalue = ( data.traceByDateCode == 'T' || data.traceByDateCode == true ) ? true : false;
+                    let cellvalue = (  data?.traceByDateCode == 'T' ||  data?.traceByDateCode == true ) ? true : false;
                     return cellvalue;
                 },
                 "setCellValue": function ( rowData, value, currentRowData ) {
@@ -462,7 +460,7 @@ export class TcDetailService {
                 "caption":            lang['TRACE_BY_RECEIVER_NUMBER'],
                 "dataType":           'boolean',
                 "calculateCellValue": function ( data ) {
-                    let cellvalue = ( data.traceByReceiverNumber == 'T' || data.traceByReceiverNumber == true ) ? true : false;
+                    let cellvalue = (  data?.traceByReceiverNumber == 'T' ||  data?.traceByReceiverNumber == true ) ? true : false;
                     return cellvalue;
                 },
                 "setCellValue": function ( rowData, value, currentRowData ) {
@@ -477,7 +475,7 @@ export class TcDetailService {
                 "caption":            lang['TRACE_BY_HEAT_CODE'],
                 "dataType":           'boolean',
                 "calculateCellValue": function ( data ) {
-                    let cellvalue = ( data.traceByHeatCode == 'T' || data.traceByHeatCode == true ) ? true : false;
+                    let cellvalue = (  data?.traceByHeatCode == 'T' ||  data?.traceByHeatCode == true ) ? true : false;
                     return cellvalue;
                 },
                 "setCellValue": function ( rowData, value, currentRowData ) {
@@ -492,7 +490,7 @@ export class TcDetailService {
                 "caption":            lang['TRACE_BY_TRACE_CODE'],
                 "dataType":           'boolean',
                 "calculateCellValue": function ( data ) {
-                    let cellvalue = ( data.traceByTraceCode == 'T' || data.traceByTraceCode == true ) ? true : false;
+                    let cellvalue = (  data?.traceByTraceCode == 'T' ||  data?.traceByTraceCode == true ) ? true : false;
                     return cellvalue;
                 },
                 "setCellValue": function ( rowData, value, currentRowData ) {
@@ -507,7 +505,7 @@ export class TcDetailService {
                 "caption":            lang['TRACE_BY_WORK_ORDER'],
                 "dataType":           'boolean',
                 "calculateCellValue": function ( data ) {
-                    let cellvalue = ( data.traceByWorkOrder == 'T' || data.traceByWorkOrder == true ) ? true : false;
+                    let cellvalue = (  data?.traceByWorkOrder == 'T' ||  data?.traceByWorkOrder == true ) ? true : false;
                     return cellvalue;
                 },
                 "setCellValue": function ( rowData, value, currentRowData ) {
@@ -522,7 +520,7 @@ export class TcDetailService {
                 "caption":            lang['TRACE_BY_UID'],
                 "dataType":           'boolean',
                 "calculateCellValue": function ( data ) {
-                    let cellvalue = ( data.traceByUid == 'T' || data.traceByUid == true ) ? true : false;
+                    let cellvalue = (  data?.traceByUid == 'T' ||  data?.traceByUid == true ) ? true : false;
                     return cellvalue;
                 },
                 "setCellValue": function ( rowData, value, currentRowData ) {
@@ -538,10 +536,10 @@ export class TcDetailService {
                 "caption":            lang['TRACE_BY_SHELF_LIFE'],
                 "dataType":           'boolean',
                 "calculateCellValue": function ( data ) {
-                    let cellvalue = ( data.traceByShelfLife == 'T' || data.traceByShelfLife == true ) ? true : false;
+                    let cellvalue = ( data?.traceByShelfLife == 'T' ||  data?.traceByShelfLife == true ) ? true : false;
                     return cellvalue;
                 },
-                "setCellValue": function ( rowData, value, currentRowData ) {
+                "setCellValue":  function ( rowData, value, currentRowData) {
                     var newValue = ( value == true ? 'T' : 'F' ) ;
                     this.defaultSetCellValue( rowData, newValue, currentRowData );
                 }
@@ -553,7 +551,7 @@ export class TcDetailService {
                 "allowEditing":       userCanEdit,
                 "caption":            lang['TRACE_BY_INVENTORY_ITEM_NUMBER'],
                 "calculateCellValue": function ( data ) {
-                    let cellvalue = ( data.traceByInventoryItemNumber == 'T' || data.traceByInventoryItemNumber == true ) ? true : false;
+                    let cellvalue = (  data?.traceByInventoryItemNumber == 'T' ||  data?.traceByInventoryItemNumber == true ) ? true : false;
                     return cellvalue;
                 },
                 "setCellValue": function ( rowData, value, currentRowData ) {
@@ -582,7 +580,7 @@ export class TcDetailService {
                 "caption":            lang['SOFTWARE_REQUIRED'],
                 "dataType":           'boolean',
                 "calculateCellValue": function ( data ) {
-                    let cellvalue = ( data.softwareRequired == 'T' || data.softwareRequired == true ) ? true : false;
+                    let cellvalue = (  data?.softwareRequired == 'T' ||  data?.softwareRequired == true ) ? true : false;
                     return cellvalue;
                 },
                 "setCellValue": function ( rowData, value, currentRowData ) {
@@ -643,7 +641,7 @@ export class TcDetailService {
                 "caption":            lang['COMPONENT_RELEASED'],
                 "dataType":           'boolean',
                 "calculateCellValue": function ( data ) {
-                    let cellvalue = ( data.llComponentRelease == 'T' || data.llComponentRelease == true ) ? true : false;
+                    let cellvalue = (  data?.llComponentRelease == 'T' ||  data?.llComponentRelease == true ) ? true : false;
                     return cellvalue;
                 },
                 "setCellValue": function ( rowData, value, currentRowData ) {
@@ -720,7 +718,7 @@ export class TcDetailService {
                 "caption":            lang['TIME_CONTROLLED_ITEM'],
                 "dataType":           'boolean',
                 "calculateCellValue": function ( data ) {
-                    let cellvalue = ( data.timeControlledItem == 'T' || data.timeControlledItem == true ) ? true : false;
+                    let cellvalue = (  data?.timeControlledItem == 'T' ||  data?.timeControlledItem == true ) ? true : false;
                     return cellvalue;
                 },
                 "setCellValue": function ( rowData, value, currentRowData ) {
@@ -736,7 +734,7 @@ export class TcDetailService {
                 "caption":            lang['LINE_REPLACEABLE_UNIT'],
                 "dataType":           'boolean',
                 "calculateCellValue": function ( data ) {
-                    let cellvalue = ( data.lineReplaceableUnit == 'T' || data.lineReplaceableUnit == true ) ? true : false;
+                    let cellvalue = (  data?.lineReplaceableUnit == 'T' ||  data?.lineReplaceableUnit == true ) ? true : false;
                     return cellvalue;
                 },
                 "setCellValue": function ( rowData, value, currentRowData ) {
@@ -752,7 +750,7 @@ export class TcDetailService {
                 "caption":            lang['CUSTOMER_REPORTABLE'],
                 "dataType":           'boolean',
                 "calculateCellValue": function ( data ) {
-                    let cellvalue = ( data.customerReportable == 'T' || data.customerReportable == true ) ? true : false;
+                    let cellvalue = (  data?.customerReportable == 'T' ||  data?.customerReportable == true ) ? true : false;
                     return cellvalue;
                 },
                 "setCellValue": function ( rowData, value, currentRowData ) {
@@ -782,7 +780,7 @@ export class TcDetailService {
                 "caption":            lang['UID_CONFIRMED'],
                 "dataType":           'boolean',
                 "calculateCellValue": function ( data ) {
-                    let cellvalue = ( data.uidConfirmed == 'T' || data.uidConfirmed == true ) ? true : false;
+                    let cellvalue = (  data?.uidConfirmed == 'T' ||  data?.uidConfirmed == true ) ? true : false;
                     return cellvalue;
                 },
                 "setCellValue": function ( rowData, value,currentRowData ) {
@@ -871,7 +869,7 @@ export class TcDetailService {
                 "caption":            lang['EXTERNALLY_MANAGED'],
                 "dataType":           'boolean',
                 "calculateCellValue": function ( data ) {
-                    let cellvalue = ( data.externallyManaged == 'T' || data.externallyManaged == true ) ? true : false;
+                    let cellvalue = (  data?.externallyManaged == 'T' ||  data?.externallyManaged == true ) ? true : false;
                     return cellvalue;
                 },
                 "setCellValue": function ( rowData, value, currentRowData ) {
@@ -1226,7 +1224,7 @@ export class TcDetailService {
                 "dataField":          'ulPartRev',
                 "allowEditing":       false,
                 "caption":            lang['PART_REVISION'],
-                "calculateCellValue": (data) => data.ulPartRev ? data.ulPartRev : substPartRev
+                "calculateCellValue": (data) => data?.ulPartRev ? data?.ulPartRev : substPartRev
             },
             {
                 "alignment":    'center',
@@ -1825,11 +1823,6 @@ export class TcDetailService {
         }
         thisScope.domain.tcLowerLevelList.push(...tcLowerLevelListForResultList);
         thisScope.domain.tcLowerLevelListGridDataSource.refreshMapSource();
-        //if (this.snUpperLevel.isConfigComplete == 'T') {
-        //    this.userCanEditLower = false;
-        //    thisScope.domain.tcLowerLevelListCanEdit = this.userCanEditLower;
-        //    this.domain.snUpperLevel = this.snUpperLevel;
-        //}
     }
 
     convertRow ( row, isDeleted, isModified, isInserted ) {
@@ -2093,14 +2086,7 @@ export class TcDetailService {
 
     rowUpdating ( e, thisScope, columns?: any ) {
         $log.info( 'rowUpdating:e', e );
-        // this.stopNav = true;
-        // if((e.oldData.softwareRequired == "F" && ((!e.oldData.softwareVersion && !e.newData.softwareVersion) || (e.oldData.softwareVersion && e.oldData.softwareVersion == "") || (!e.oldData.softwareCscName && !e.newData.softwareCscName) || (e.oldData.softwareCscName && e.oldData.softwareCscName == "") ))){
-        //     e.cancel = true
-        //     this.warningMessage = "Software Name and Version entry is required for Lower Level Part Numbers ("+ e.oldData.llPartNumber +") that have not been entered."
-        //     angular.element( '#warningMessageTcDetail' ).modal( 'show' );
-        //     getGridInstance(tcLowerLevelGridContainer ).selectRows([e.oldData], false);
-        //     return
-        // }
+        
 
         if ( e.newData.llSerialNumber || e.newData.llSerialNumber === "" && e.oldData.llSerialNumber !== "" ) {
             if ( !e.oldData.isInserted ) {
@@ -2180,13 +2166,7 @@ export class TcDetailService {
             e.newData.validateReceiverNumber = false;
         }
 
-        // if(angular.isArray(e.oldData.lotCodeList)){
-        //    if(e.oldData.lotCodeList.length > 1){
-        //        if(e.oldData.lotCodeList[0] == e.newData.lotCode || e.oldData.lotCodeList[1] == e.newData.lotCode){
-        //            e.newData.validateLotCode = false;
-        //        }
-        //    }
-        // }
+       
         if ( ( e.newData.llPartNumber || e.newData.llPartNumber === "" && e.oldData.llPartNumber !== "" ) ||
             ( e.newData.inventoryItemNumber || e.newData.inventoryItemNumber === "" && e.oldData.inventoryItemNumber !== "" ) ||
             ( e.newData.llSerialNumber || e.newData.llSerialNumber === "" && e.oldData.llSerialNumber !== "" ) ||
@@ -2350,9 +2330,7 @@ export class TcDetailService {
                 this.validateLowerLevelRowInputs( e )
                     .then( data => {
                         if ( data.isValid ) {
-                            // e.newData.traceBySerialNumber = data.traceBySerialNumber;
-                            // e.newData.traceByLotCode = data.traceByLotCode;
-                            // e.newData.traceByHeatCode = data.traceByHeatCode;
+                          
                             e.newData.partDesc = data.partDesc;
                             thisScope.isFailedLowerLevelValidation = false;
                             d.resolve();
@@ -2368,12 +2346,7 @@ export class TcDetailService {
                                 d.resolve();
                             }
                             this.handleErrorAndWarnings( errors, warnings, inValidSnPnCombination, e, null, thisScope );
-                        //    this.successCheck = "F";
-                        //    angular.element('#warningMessageTcDetail').modal('show');
-                        //    let dataGrid = getGridInstance( tcLowerLevelGridContainer );
-                        //    dataGrid.selectRows(e.oldData.id, false);
-                        //    let row = dataGrid.getRowIndexByKey(e.oldData.id);
-                        //    dataGrid.editCell(row, 'llPartNumber');
+                       
                         }
                     } );
             }
@@ -2543,21 +2516,19 @@ export class TcDetailService {
         }
         if (warningStringShelf) {
             thisScope.warningMessageYesNo = warningStringShelf;
-            //angular.element('#warningMessageYesNoModal').modal('show');
-            //thisScope.tipSharedService.messageDialogBoxAngularService.show(thisScope.warningMessageYesNo, thisScope.enums.MESSAGE_DIALOG_BOX.YESNO);
+           
             showModal('#warningMessageYesNoModal')
         }
         if (warningStringShelfWip) {
             thisScope.warningMessageYesNo = warningStringShelfWip;
-            //angular.element('#warningMessageYesNoModal').modal('show');
-            //
-            showModal('#warningMessageYesNoModal')//isScope.tipSharedService.messageDialogBoxAngularService.show(thisScope.warningMessageYesNo, thisScope.enums.MESSAGE_DIALOG_BOX.YESNO);
+           
+            showModal('#warningMessageYesNoModal');
         }
         if ( invalidFields.length > 0 ) {
             thisScope.warningMessage = lang['FOLLOWING_FIELDS_ARE_INVALID + invalidFields'];
-            //angular.element( '#warningMessageTcDetail' ).modal( 'show' );
+           
             thisScope.tipSharedService.messageDialogBoxAngularService.show(thisScope.warningMessage, thisScope.enums.MESSAGE_DIALOG_BOX.OK);
-            //change the parameter thisScope.tcLowerLevelGridContainer to thisScope
+           
             this.showFailedCellRed( invalidFieldsArray, rowData, thisScope );
         } else if ( warningString && !inValidSnPnCombination ) {
             Object.keys( warningString ).some( function ( key, index, _arr ) {
@@ -2619,8 +2590,7 @@ export class TcDetailService {
                 if (notFoundFields.length == 0) {
                     thisScope.warningMessageYesNo = thisScope.warningMessageYesNo + "\n" + lang['DO_YOU_WISH_TO_CONTINUE'];
                 }
-                //angular.element( '#warningMessageYesNoModal' ).modal( 'show' );
-                //thisScope.tipSharedService.messageDialogBoxAngularService.show(thisScope.warningMessageYesNo, thisScope.enums.MESSAGE_DIALOG_BOX.YESNO);
+                
                 showModal('#warningMessageYesNoModal')
             }
         }
@@ -2727,7 +2697,6 @@ export class TcDetailService {
                         if ( cont && ( result.message ) && ( result.messageType == "ERROR" ) ) {
                             cont = false;
                             let warningMessage = "Cannot Complete this Configuration: " + result.message;
-                            //.element( '#warningMessageTcDetail' ).modal( 'show' );
                             thisScope.tipSharedService.messageDialogBoxAngularService.show(thisScope.warningMessage, thisScope.enums.MESSAGE_DIALOG_BOX.OK);
                             thisScope.isApplyClicked = false;
                         }
@@ -2757,7 +2726,7 @@ export class TcDetailService {
             thisScope.warningMessage = "You cannot have the upper level serial number and part number as a lower level serial number and part number.";
             //    this.successCheck = "F";
             thisScope.tcLowerLevelGrid.getGridInstance().selectRows( itemFound.id, false );
-            //angular.element( '#warningMess' ).modal( 'show' );
+    
             thisScope.tipSharedService.messageDialogBoxAngularService.show(thisScope.warningMessage, thisScope.enums.MESSAGE_DIALOG_BOX.OK);
             thisScope.isApplyClicked = false;
         }
@@ -2834,7 +2803,7 @@ export class TcDetailService {
                 grid.saveEditData();
                 grid.refresh();
             }
-            //angular.element( '#warningMessageTcDetail' ).modal( 'show' );
+            
             thisScope.tipSharedService.messageDialogBoxAngularService.show(thisScope.warningMessage, thisScope.enums.MESSAGE_DIALOG_BOX.OK);
             thisScope.isApplyClicked = false;
 
@@ -2872,13 +2841,13 @@ export class TcDetailService {
                 "alignment":          "center",
                 "dataField":          'ulPartRev',
                 "caption":            lang['PART_REVISION'],
-                "calculateCellValue": (data) => data.ulPartRev ? data.ulPartRev : substPartRev
+                "calculateCellValue": (data) => data?.ulPartRev ? data?.ulPartRev : substPartRev
             },
             {
                 "alignment":          "center",
                 "dataField":          'workOrder',
                 "caption":            lang['WORK_ORDER'],
-                "calculateCellValue": (data) => data.workOrder ? data.workOrder : substWorkOrder
+                "calculateCellValue": (data) => data?.workOrder ? data?.workOrder : substWorkOrder
             }
 
         ];
@@ -2886,7 +2855,7 @@ export class TcDetailService {
     }
 
     createIndependentTcRecord(params: TcCreateResponseDTO) {
-       // return this.dataService.createIndependentTcRecord( params ).then( result => result.data );
+      
        return this.angularDataService.createIndependentTcRecord(params).pipe(map(response => response.body));
     }
 
@@ -2925,7 +2894,7 @@ export class TcDetailService {
     }
 
     getWorkOrderForPNSN(params: SfeFindWorkOrderListRequestDTO) {
-       // return this.dataService.findWorkOrderList(params).then(result => result.data);
+   
        return this.angularDataService.findWorkOrderList(params);
     }
 
@@ -2984,17 +2953,17 @@ export class TcDetailService {
     }
 
     getTcShelfLifeUpdateData(params) {
-       //return this.dataService.getTcShelfLifeUpdateData(params).then(result => result.data);
+      
        return this.angularDataService.getTcShelfLifeUpdateData(params).pipe(map(response => response.body));
     }
 
     updateInventoryFromTC(params) {
-       // return this.dataService.updateInventoryFromTC(params).then(result => result.data);
+      
        return this.angularDataService.updateInventoryFromTC(params).pipe(map(response => response.body));
     }
 
     getLatestInventoryShelfLifeData(params) {
-        //return this.dataService.getLatestInventoryShelfLifeData(params).then(result => result.data);
+       
         return this.angularDataService.getLatestInventoryShelfLifeData(params).pipe(map(response => response.body));
     }
 

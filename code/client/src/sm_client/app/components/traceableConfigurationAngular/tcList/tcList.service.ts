@@ -272,31 +272,8 @@ export class DocumentViewerQueryService {
                 "alignment":    'center',
                 "dataField":    'ulPartNumber',
                 "caption":     lang['PART_NUMBER'],
-                //TODO
-                // "cellTemplate": (container, options) => {
-                //     container.append(options.data.ulPartNumber);
-                //     if (options.data.ulPartNumber) {
-                //         $('<i/>')
-                //             .addClass('glyphicon glyphicon-info-sign pull-right')
-                //             .attr('style', 'cursor: pointer')
-                //             .click( () => {
-                //                 //Do something with options.data;
-                //                 let params = {
-                //                     "serialNum":  options.data.ulSerialNumber,
-                //                     "partNumber": options.data.ulPartNumber,
-                //                     "ulsn":       options.data.ulsn
-                //                 };
-                //                 let navigateToState = 'app.traceableconfiguration.tcdetail';
-                //                 if (self.$state.current.name.includes('shopfloorexecution')) {
-                //                     navigateToState = 'app.shopfloorexecution.sfetraceableconfiguration.sfetcdetail';
-                //                 }
-                //                 self.domain.navigatingFromTcCompletionApprovalModal = true;
-                //                 //angular.element('#tcCompletionApprovalModal').modal('hide');
-                //                 self.$state.go(navigateToState, params);
-                //             })
-                //             .appendTo(container);
-                //     }
-                // }
+                "cellTemplate": "partNumberViewTemplate"
+                
             },
             {
                 "alignment":          'center',

@@ -155,19 +155,19 @@ export class TraceableConfigurationDomain extends EventQueueService<TraceableCon
     }
 
     getLowerLevelOriginalGridData(){
-        this.tcLowerLevelList;
+        return this.tcLowerLevelList;
     }
 
     getLowerLevelCurrentGridResults(){
-        this.lowerGridResults;
+        return this.lowerGridResults;
     }
 
     getLowerLevelCurrentRecordIndex(){
-        this.currentLowerIndex;
+        return this.currentLowerIndex;
     }
 
     getLowerLevelCurrentSelectedRecord(){
-        this.currentLowerRecord;
+        return  this.currentLowerRecord;
     }
 
     setLowerLevelCurrentGridResults(data){
@@ -184,18 +184,18 @@ export class TraceableConfigurationDomain extends EventQueueService<TraceableCon
    
 
     getOriginalMassEntryListGridResults(){
-        this.massEntryLowerLevelList;
+        return this.massEntryLowerLevelList;
     }
     getCurrentMassEntryListGridResults(){
-        this.massEntrylowerGridResults;
+        return this.massEntrylowerGridResults;
     }
 
     getSelectedMassEntryListRow(){
-        this.massEntrycurrentLowerRecord;
+        return this.massEntrycurrentLowerRecord;
     }
 
     getSelectedMassEntryRowIndex(){
-        this.massEntrycurrentLowerIndex;
+        return  this.massEntrycurrentLowerIndex;
     }
 
     setCurrentMassEntryListGridResults(data){
