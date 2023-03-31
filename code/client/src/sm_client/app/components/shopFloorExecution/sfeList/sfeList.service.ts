@@ -564,9 +564,9 @@ export class SfeListService {
                 "alignment":    'center',
                 "dataField":    'operationStatus',
                 "caption":      lang["OPERATION_STATUS"],
-                "setCellValue": function (rowData, value) {
+               "setCellValue": function (rowData, value, currentRowData) {
                     var newValue = (value ? value : '');
-                    this.defaultSetCellValue(rowData, newValue);
+                    this.defaultSetCellValue(rowData, newValue, currentRowData);
                 }
             },
             {
@@ -1001,9 +1001,9 @@ export class SfeListService {
                 "alignment":    'center',
                 "dataField":    'operationStatus',
                 "caption":      lang["OPERATION_STATUS"],
-                "setCellValue": function (rowData, value) {
+               "setCellValue": function (rowData, value, currentRowData) {
                     var newValue = (value ? value : '');
-                    this.defaultSetCellValue(rowData, newValue);
+                    this.defaultSetCellValue(rowData, newValue, currentRowData);
                 }
             },
             {

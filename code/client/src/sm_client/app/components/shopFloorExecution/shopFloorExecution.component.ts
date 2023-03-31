@@ -5381,9 +5381,9 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
                 "alignment":    'center',
                 "dataField":    'operationStatus',
                 "caption":      this.vari[0].OPERATION_STATUS,
-                "setCellValue": function (rowData, value) {
+               "setCellValue": function (rowData, value, currentRowData) {
                     var newValue = (value ? value : '');
-                    this.defaultSetCellValue(rowData, newValue);
+                    this.defaultSetCellValue(rowData, newValue, currentRowData);
                 }
             },
             {
@@ -11778,9 +11778,9 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
                                 let cellvalue = (data[key] == 'T' || data[key] == true) ? true : false;
                                 return cellvalue;
                             },
-                            "setCellValue": function (rowData, value) {
+                           "setCellValue": function (rowData, value, currentRowData) {
                                 let newValue = (value == true ? 'T' : 'F');
-                                this.defaultSetCellValue(rowData, newValue);
+                                this.defaultSetCellValue(rowData, newValue, currentRowData);
                             }
                         };
                         break;
@@ -11884,7 +11884,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
 
     disableShopDataFromGroupManagement(): boolean {
         let startLoginId = lodash.get(this, "domain.selectedGroupManagementWoTabListingRow.startLoginId", null);
-        let customElementsInOp = lodash.get(this, "domain.customElementsAssociatedToTheGroupOp.elements", []);
+        let customElementsInOp: any = lodash.get(this, "domain.customElementsAssociatedToTheGroupOp.elements", []);
 
         //shop data will be disabled until the group is started or if there is no custom elements associated to the group operation
         return customElementsInOp.length == 0 || !this.domain.allowGroupManagementOperation

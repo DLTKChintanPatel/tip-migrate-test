@@ -1,0 +1,28 @@
+import { CommonModule } from "@angular/common";
+import { NgModule } from "@angular/core";
+import { FormsModule } from "@angular/forms";
+import { GridModule } from "../../../tipBasicComponents/grid/grid.module";
+import { RISerialNumber } from "./RISerialNumber.component";
+import { TipQaUiModule } from "../../../tipBasicComponents/tip-qa-ui/tip-qa-ui.module";
+import { TipUiSortableModule } from "../../../tipBasicComponents/tip-ui-sortable/tip-ui-sortable.module";
+import { TipAttachmentBarModule } from "../../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.module";
+import { TipInfoDrilldownModule } from "../../../common/tipInfoDrilldown/tipInfoDrilldown.module";
+import { RITraceabilityModule } from "../RITraceability/RITraceability.module";
+@NgModule({
+  imports: [
+    CommonModule,
+    FormsModule,
+    GridModule,
+    TipQaUiModule,
+    TipUiSortableModule,
+    TipAttachmentBarModule,
+    TipInfoDrilldownModule,
+    RITraceabilityModule
+],
+  declarations: [RISerialNumber],
+  entryComponents: [],
+  exports:[RISerialNumber]
+})
+export class RISerialNumberModule { }
+
+

@@ -321,7 +321,7 @@ export class IpMainSerialComponent extends IpMainCommonController implements OnI
                     "moduleType":            'IP',
                     "businessUnit":          this.userData.businessUnit
                 };
-                this.dataService.validateSerialNumbers(params).then(data => {
+                this.ipMainSerialService.validateSerialNumbers(params).subscribe(data => {
                     if (data.message) {
                         this.invalidSerialRange = true;
                         this.invalidSerialRangeMessage = this.getVariMessage(data.message);

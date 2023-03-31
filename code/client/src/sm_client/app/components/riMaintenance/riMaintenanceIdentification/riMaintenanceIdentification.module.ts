@@ -28,9 +28,9 @@ import { TipAttachmentBarModule } from "../../tipBasicComponents/tip-attachment-
 import { TipQaUiModule } from "../../tipBasicComponents/tip-qa-ui/tip-qa-ui.module";
 import { TipUiSortableModule } from "../../tipBasicComponents/tip-ui-sortable/tip-ui-sortable.module";
 import { TipValidationTypeInfoModule } from "../../tipBasicComponents/tip-validation-type-info/tip-validation-type-info.module";
-import { TipAuditTrailModule } from "../../tipProcessComponents/tip-audit-trail/tip-audit-trail.module";
 import { RiMaintenanceIdentification } from "./riMaintenanceIdentification.component";
 import { RiMaintenanceIdentificationState } from "./riMaintenanceIdentification.state";
+import { RiAuditTrailModule } from "../../receivingInspection/receivingInspectionModals/RiAuditTrail/RiAuditTrail.module";
 
 
 @NgModule({
@@ -67,14 +67,10 @@ import { RiMaintenanceIdentificationState } from "./riMaintenanceIdentification.
     FactoryFindFormModule,
     LocationFindFormModule,
     PartCriticalityFindFormModule,
-    TipAuditTrailModule,
     TipValidationTypeInfoModule,
     TipUiSortableModule,
-    TipQaUiModule
-
-
-
- 
+    TipQaUiModule,
+    RiAuditTrailModule,
   ],
   declarations: [ RiMaintenanceIdentification ]
 })

@@ -1,7 +1,6 @@
 // LINT_TAG B59D9DF2C958A68AAFA16B94032678EDA318FA645115A2426681938C9997B8E0
 'use strict';
 import $log from 'hlog';
-// import { openSourceCreateModal } from '../sourceInspection/sourceCreate/sourceCreate.controller';
 import { RiMaintenanceCommonController } from './riMaintenanceCommon.controller';
 import { ReceivingMaintenanceService } from './riMaintenance.service';
 import { RiMaintenanceDomain } from './riMaintenance.domain';
@@ -20,6 +19,8 @@ import { TipAttachmentBarComponent } from '../tipBasicComponents/tip-attachment-
 import { DxHtmlEditorComponent } from 'devextreme-angular';
 import { CleanUpEvents, StateTransitionInfo } from '../baseComponent.controller';
 import { firstValueFrom } from '../../utils/observableUtils';
+import { LazyLoadedChildHelper } from '../../sharedTools/LazyLoadedChildHelper';
+import { SourceCreateComponent } from '../sourceInspection/sourceCreate/sourceCreate.component';
 @Component({
 	selector: 'ri-maintenance',
 	templateUrl: './riMaintenance.html'
@@ -33,6 +34,7 @@ export class RiMaintenanceComponent extends RiMaintenanceCommonController implem
     userAcceptedWarnings:string[];
     validData:boolean;
     confirmMessage:string;
+    thisContext: any;
   
     @ViewChild(WarehouseFindFormComponent) set WarehouseFindFormInit(e: WarehouseFindFormComponent) {
         this.domain.warehouseFindForm.componentSetter(e);
@@ -86,6 +88,13 @@ export class RiMaintenanceComponent extends RiMaintenanceCommonController implem
     @ViewChild("poLineHeaderTextHtmlEditor") poLineHeaderTextHtmlEditorComponent: DxHtmlEditorComponent;
     @ViewChild("clauseIdNotesTextAttachment") clauseIdNotesTextAttachment: TipAttachmentBarComponent;
     @ViewChild("clauseIdNotesTextHtmlEditor") clauseIdNotesTextHtmlEditorComponent: DxHtmlEditorComponent;
+
+    sourceCreateModal = new LazyLoadedChildHelper<SourceCreateComponent>();
+    @ViewChild(SourceCreateComponent) set sourceCreateModalInit(e: SourceCreateComponent) {
+        this.sourceCreateModal.componentSetter(e);
+    }
+
+    
     constructor (public receivingMaintenanceService: ReceivingMaintenanceService, public domain: RiMaintenanceDomain, public tipSharedService: TipSharedService  ) {
         super("riMaintenance", receivingMaintenanceService, domain, tipSharedService);
         this.riMaintenanceService = receivingMaintenanceService;
@@ -96,6 +105,7 @@ export class RiMaintenanceComponent extends RiMaintenanceCommonController implem
         this.findFormLoaded = {};
         this.domain.isScreenReadOnly = true;
         this.createInspOrigin = 'R';
+        this.thisContext = this;
 
         if (!this.domain.startMs) {
             this.domain.startMs = this.tipSharedService.angularDataService.getStartMs();
@@ -338,7 +348,9 @@ export class RiMaintenanceComponent extends RiMaintenanceCommonController implem
             this.findFormLoaded.tipsourcecreate = true;
             setTimeout(() => {
                 // TODO: integrate Source create modal
-                // openSourceCreateModal(this);
+                this.sourceCreateModal.loadComponent().then(element => {
+                    element.openSourceCreateModal();
+                })
             }, 0);
         }
     }
@@ -362,6 +374,12 @@ export class RiMaintenanceComponent extends RiMaintenanceCommonController implem
         this.domain.queryCheckBoxData.waitingSourceInspection = false;
         this.domain.queryCheckBoxData.startedSourceInspection = false;
         this.domain.queryCheckBoxData.completedSourceInspection = false;
+    }
+
+    openSourceCreateForm() {
+        this.sourceCreateModal.loadComponent().then(element => {
+            element.openSourceCreateModal();
+        })
     }
 
    

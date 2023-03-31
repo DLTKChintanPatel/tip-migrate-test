@@ -28,4 +28,8 @@ export class GenericCodeMaintenanceTabsComponent extends GenericCodeMaintenanceC
 		return item.url;
 	}
 
+	showTab(tabInfo) : boolean {
+		return (!tabInfo.isVisible || tabInfo.isVisible());
+	}
+
 }

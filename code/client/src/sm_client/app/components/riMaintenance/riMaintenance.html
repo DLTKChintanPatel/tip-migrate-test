@@ -517,6 +517,7 @@
 
 
 
+
 <tip-warehouse-find-form 
     [lang]="vari[0]"  *ngIf="domain.warehouseFindForm.componentLoaded" (onOkClicked)="warehouseFindFormGridClickOK">
 </tip-warehouse-find-form>
@@ -552,6 +553,6 @@
 <!-- <tipsourcecreate lang="vari[0]" pagescope="vm" *ngIf="findFormLoaded.tipsourcecreate"></tipsourcecreate> -->
 <!-- Initiation Modal -->
     
-
+<source-create #sourceCreateModal [lang]="vari[0]" *ngIf="sourceCreateModal.componentLoaded" [parentScope]="thisContext"></source-create>
 
     

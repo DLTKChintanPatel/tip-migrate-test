@@ -91,14 +91,7 @@
 </div>
 
 
-<!-- Todo -->
-<!-- <rimaintenanceserialnumbermodal parentscope="vm" saveevent="updateSerialList" confirmModalYesEvent="reinspectRecord"
-    confirmModalNoEvent="" warningModalOkEvent="reinspectRecord"></rimaintenanceserialnumbermodal>
-<ritraceabilitymodal ></ritraceabilitymodal>
-<riaudittrailmodal lang="vari[0]" parentscope="vm"></riaudittrailmodal> -->
-
-
-
+<ri-audit-trail-modal [lang]="vari[0]" *ngIf="riAuditTrailModal.componentLoaded"></ri-audit-trail-modal>
 
 <tip-zoom-memo-form [lang]="vari[0]"></tip-zoom-memo-form>
 <tip-po-number-find-form [lang]="vari[0]" *ngIf="poNumberFindForm.componentLoaded" (onOkClicked)="poNumberFindFormGridClickOK($event)"></tip-po-number-find-form>

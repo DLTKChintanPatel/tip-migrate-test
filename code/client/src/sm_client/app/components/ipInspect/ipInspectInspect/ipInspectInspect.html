@@ -130,7 +130,6 @@
                     <div class="col-sm-12" id="resultRemarksContainer">
                         <div id="resultRemarks"
                         (focus)="helpModalListener(vari[0].RESULT_REMARKS, 'Results', '269d8c44ef89422445b21fb9a4851806bcdbb760e1b94290af186cb8ce565200:2')" >
-                        <!-- TODO     -->
                            <dx-html-editor #ResultsCommentsTextEditor
                                             [(value)]="domain.selectedCriteria.result"
 
@@ -141,12 +140,11 @@
                 </div>
                 <div class="row" [hidden]="instructionsExpanded">
                     <div class="col-sm-12">
-<!--                        <attachmentbar  settings="resultRemarksAttachSettings" save-parent="saveResultRemarksAttachments(attachmentGrp)"-->
-<!--                        (focus)="helpModalListener(vari[0].RESULT_REMARKS, 'Results', '269d8c44ef89422445b21fb9a4851806bcdbb760e1b94290af186cb8ce565200:3')" ></attachmentbar>-->
                         <tip-attachment-bar #ResultsCommentsAttachment
-                                            [vari]="vari"
-                                            [(settings)]="resultRemarksAttachSettings"
-                                            (saveAttachmentGrp)="saveResultRemarksAttachments($event)">
+                            [vari]="vari"
+                            [(settings)]="resultRemarksAttachSettings"
+                            (saveAttachmentGrp)="saveResultRemarksAttachments($event)"
+                            (focus)="helpModalListener(vari[0].RESULT_REMARKS, 'Results', '269d8c44ef89422445b21fb9a4851806bcdbb760e1b94290af186cb8ce565200:3')">
                         </tip-attachment-bar>
                     </div>
                 </div>
@@ -164,7 +162,6 @@
             </div>
             <div class="modal-body">
                 <div class="row margin-btn-rows">
-                    <!-- TODO -->
                      <tip-grid-angular
                          #ipFaiDetailGrid
                         [gridContainer]= "ipFaiDetailGridContainer"
@@ -177,7 +174,6 @@
                 <div class="row margin-btn-rows">
                     <div class="slimAttachmentBar col-md-12 col-sm-12" id="faiTextArea" >
                         <textarea  class="form-control" rows="5" [(ngModel)]="faiTextArea" [disabled]="true" ></textarea>
-<!--                        <attachmentbar class="dropdown" settings="faiAttachSettings"></attachmentbar>-->
                         <tip-attachment-bar #FaiCommentsAttachment
                                             [vari]="vari"
                                             [(settings)]="faiAttachSettings"
@@ -357,7 +353,6 @@
 
             </div>
             <div class="modal-body">
-                <!-- TODO -->
                  <tip-grid-angular
                      #customDataCalcGrid
                      [gridContainer]="customDataCalcGridContainer"
@@ -526,5 +521,10 @@
 
 <!-- TODO: Will be migrated under TWJ-9508 -->
 <!--<tipcritassetusageentry lang='vari[0]' pagescope='vm'></tipcritassetusageentry>-->
-
+<crit-asset-usage-entry 
+    *ngIf="critAssetUsageEntry.componentLoaded" 
+    [domain]="domain"
+    [inspectionData]="inspectionData"
+    [selectedCriteria]="domain.selectedCriteria"
+></crit-asset-usage-entry>
 
