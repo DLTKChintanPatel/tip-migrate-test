@@ -5,6 +5,7 @@ import { warehousePartNumberState } from "./warehousePartNumber.state";
 import { WarehousePartNumber } from "./warehousePartNumber.component";
 import { FormsModule } from "@angular/forms";
 import { GridModule } from "../../../tipBasicComponents/grid/grid.module";
+import { DxCheckBoxModule } from "devextreme-angular";
 
 
 @NgModule({
@@ -12,6 +13,7 @@ import { GridModule } from "../../../tipBasicComponents/grid/grid.module";
         CommonModule,
         FormsModule,
         GridModule,
+        DxCheckBoxModule,
         UIRouterModule.forChild({
             states: [
                 warehousePartNumberState

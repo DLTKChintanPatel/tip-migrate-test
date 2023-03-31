@@ -16,6 +16,8 @@ import { GridComponent } from "../../../tipBasicComponents/grid/grid.component";
 import { showModal } from "src/sm_client/app/utils/htmlComponentUtils";
 import { GridHelper } from "../../../tipBasicComponents/grid/gridHelper.util";
 import { TipGridConfig } from "../../../tipBasicComponents/grid/grid.types";
+import { WarehouseItemRelationDTO } from "src/sm_client/app/common/dataservice/dto/warehouseItemRelationDTO.model";
+import { triStateCheckBoxToggled } from "src/sm_client/app/utils/dxUtils/dxCheckboxUtils";
 
 @Component({
     selector: 'warehouse-part-number',
@@ -38,7 +40,7 @@ export class WarehousePartNumber extends WarehouseCommonController implements On
     @ViewChild(GridComponent) dataGrid: GridComponent;
     gridHelper: GridHelper;
     readOnly: boolean;
-    warehouseGridConfig: TipGridConfig<any>;
+    warehouseGridConfig: TipGridConfig<WarehouseItemRelationDTO>;
     firstLoad: boolean;
     warehouseRowData: any;
     currentSelectedRecord: any;
@@ -148,7 +150,7 @@ export class WarehousePartNumber extends WarehouseCommonController implements On
         gridConfig.selection = {
             "mode": 'multiple'
         };
-        if (!this.readOnly) { //TODO vaue is never assigned.
+        if (!this.readOnly) {
             gridConfig.editing = {
                 "mode":          'row',
                 "allowUpdating": true,
@@ -194,7 +196,7 @@ export class WarehousePartNumber extends WarehouseCommonController implements On
                                 // selectedPartNumberRelations.push(self.domain.currentWarehouseRelationGridResults[self.domain.currentPartRelationRecordIndex]);
                                 self.changePartSelectedRow();
                             } else {
-                                self.firstLoad = false; //TODO value is never reassigned to true;
+                                self.firstLoad = false;
                             }
                         });
                 }
@@ -249,7 +251,7 @@ export class WarehousePartNumber extends WarehouseCommonController implements On
     }
 
     savePartChanges() {
-        let dataToSave = this.domain.warehousePartNumberData.filter(data => data.changed);
+        let dataToSave = this.domain.warehousePartNumberData.filter(data => data.changed); //TODO
         dataToSave.forEach(data => {
             if (typeof (data.traceByHeatCode) === 'boolean') {
                 data.traceByHeatCode = data.traceByHeatCode ? 'T' : 'F';
@@ -367,6 +369,10 @@ export class WarehousePartNumber extends WarehouseCommonController implements On
                 break;
             }
         }
+    }
+
+    checkBoxToggled(event: any): void { 
+        triStateCheckBoxToggled(event);
     }
 
 }

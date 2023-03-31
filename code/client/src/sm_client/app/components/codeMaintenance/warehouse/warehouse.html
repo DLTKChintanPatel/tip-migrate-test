@@ -6,7 +6,7 @@
                 <label>{{vari[0].WAREHOUSE}}</label>
             </div>
             <div class="col-md-5">
-                <input type="text" class="form-control" readonly [(value)]="domain.newRecord ? '' : domain.currentSelectedRecord.warehouse" name="none" autocomplete="off"
+                <input type="text" class="form-control" readonly [(value)]="(domain.newRecord || !domain.currentSelectedRecord.warehouse) ? '' : domain.currentSelectedRecord.warehouse" name="none" autocomplete="off"
                 (focus)="helpModalListener(vari[0].WAREHOUSE, 'Warehouse', 'ec4115b8cda26f4677fb12114bd76e75ca35b9002449f4cf1345cda94bd15d12:0')" >
             </div>
         </div>

@@ -138,7 +138,7 @@ export class WarehousePartNumberService {
         return columns;
     }
     
-    //TODO the method has no use, taken from old JS code.
+    //The method has no use, taken from old JS code.
     dateToFrmtDateDetailed(dateObj) {
         if (dateObj) {
             let date = new Date(dateObj);

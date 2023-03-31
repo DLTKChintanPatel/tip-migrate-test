@@ -1,5 +1,6 @@
+import { BaseInterface } from "../domain/baseInterface.model";
 
-export interface WarehouseItemRelationDTO {
+export interface WarehouseItemRelationDTO extends BaseInterface {
     partNumber?: string;
     description?: string;
     traceBySerialNumber?: string;
