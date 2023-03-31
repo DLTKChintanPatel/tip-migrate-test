@@ -128,6 +128,7 @@ import { TraceElementStatusModule } from "./serializedTestInspection/snGeneral/t
 
 import { CheckOutTransactionModule } from "./gageAndTool/process/transactions/checkOutTransaction/checkOutTransaction.module";
 import { RskTypeModule } from "./riskManagement/rskAdministration/rskModuleSetup/rskType/rskType.module";
+import { LogEventsModule } from "./logEvents/logEvents.module";
 import { SerialAssignModule } from "./serialAssign/serialAssign.module";
 import { FaiModule } from "./fai/fai.module";
 import { ConfigurationInterfaceModule } from "./configurationInterface/configurationInterface.module";
@@ -295,7 +296,8 @@ import { SourceInspectionModule } from "./sourceInspection/sourceInspection.modu
     TraceElementStatusModule,
     SpecificCalibrationModule,
     SnParamsModule,
-  SourceInspectionModule,
+    SourceInspectionModule,
+    LogEventsModule,
   ],
   entryComponents: []
 })

@@ -2619,6 +2619,13 @@ import { SaveGtIntervalResultRequestDTO } from './dto/saveGtIntervalResultReques
 import { GetWarehouseItemRelationListRequestDTO } from './dto/getWarehouseItemRelationListRequestDTO.model';
 import { GetWarehouseItemRelationListResponseDTO } from './dto/getWarehouseItemRelationListResponseDTO.model';
 import { WarehouseMassUpdateRequestDTO } from './dto/warehouseMassUpdateRequestDTO.model';
+import {CreateLogEventRequestDTO} from "./dto/createLogEventRequestDTO.model";
+import {LogEventSummaryListRequestDTO} from "./dto/logEventSummaryListRequestDTO.model";
+import {LogEventSummaryListResponseDTO} from "./dto/logEventSummaryListResponseDTO.model";
+import {EventAuditAtRevisionRequestDTO} from "./dto/eventAuditAtRevisionRequestDTO.model";
+import {EventAuditAtRevisionResponseDTO} from "./dto/eventAuditAtRevisionResponseDTO.model";
+import {LogEventListRequestDTO} from "./dto/logEventListRequestDTO.model";
+import {LogEventListResponseDTO} from "./dto/logEventListResponseDTO.model";
 
 
 const HTTP = new WeakMap();
@@ -6566,6 +6573,23 @@ export class AngularDataService {
 
     deleteCaTypeDefectLocRelRecord(params: CaTypeDefectLocRelRequestDTO) {
         return this.doPut<BaseDTO>('ca/deleteCaTypeDefectLocRelRecord', params);
+    }
+
+    /// SI > Log Events
+    createLogEvent (params : CreateLogEventRequestDTO ) {
+        return this.doPut<BaseDTO>('cm/createLogEvent', params);
+    }
+
+    getLogEventSummaryList (params : LogEventSummaryListRequestDTO) {
+        return this.doPut<LogEventSummaryListResponseDTO>('cm/getLogEventSummaryList', params);
+    }
+
+    getEventAuditAtRevision (params : EventAuditAtRevisionRequestDTO) {
+        return this.doPut<EventAuditAtRevisionResponseDTO>('cm/getEventAuditAtRevision', params);
+    }
+
+    getLogEventList (params : LogEventListRequestDTO) {
+        return this.doPut<LogEventListResponseDTO>('cm/getLogEventList', params);
     }
 
     saveUpdateRepairOrder(params: RepairOrderUpdateRequestDTO) {
@@ -10571,7 +10595,7 @@ getSecGrpToRskTypeRelList(params: SecGrpRelListRequestDTO) {
     listSpcPoints(params: SpcPointListRequestDTO) {
         return this.doPut<SpcPointListResponseDTO>('spc/listPoints', params);
     }
-	
+
     getSfeClock(params: SFEClockRequestDTO) {
         return this.doPut<SFEClockResponseDTO>('sf/getClockedTime', params);
     }
@@ -10868,7 +10892,7 @@ getSecGrpToRskTypeRelList(params: SecGrpRelListRequestDTO) {
     getIpRecord(params: IpRecordRequestDTO) {
         return this.doPut<IpRecordResponseDTO>("ip/getIpRecord", params);
     }
-    
+
     saveOrUpdateDefaultCalibration(params: GtCalCriteriaSpecificCalibrationRequestDTO) {
         return this.doPut<GtCalCriteriaSpecificCalibrationResponseDTO>("cm/saveOrUpdateSpecificCalibration", params);
     }
@@ -10986,7 +11010,7 @@ getSecGrpToRskTypeRelList(params: SecGrpRelListRequestDTO) {
         return this.doPut<CustomElementSaveResponseDTO>('ri/dataCapture/saveData', params);
     }
 
-    
+
     validateInspectionCompleteForInventoryList(params: RiResultSaveRequestDTO) {
         return this.doPut<AssociatedInventoryResponseDTO>("ri/validateInspectionCompleteForInventoryList", params);
     }
@@ -11003,7 +11027,7 @@ getSecGrpToRskTypeRelList(params: SecGrpRelListRequestDTO) {
         return this.doPut<BaseDTO>('ri/updateSiRecordTotalQty', params);
     }
 
-    
+
     skipRiInspect(params: RiSkipLotRequestDTO) {
         return this.doPut<RIIdentificationRecordDTO>("ri/skipRiInspect", params);
     }
@@ -11035,11 +11059,11 @@ getSecGrpToRskTypeRelList(params: SecGrpRelListRequestDTO) {
     saveRiSubTierAssociation(params: SaveRiSubTierAssociationRequestDTO) {
         return this.doPut<BaseDTO>('ri/saveRiSubTierAssociation', params);
     }
-    
+
     reProcessForAutomation(params: ReprocessForAutomationReqDTO) {
         return this.doPut<ReprocessForAutomationRespDTO>('ri/reprocessForAutomation', params);
     }
-    
+
     massReassignRi(params: RiMassReassignRequestDTO) {
         return this.doPut<RiMassReassignResponseDTO>('ri/massReassign', params);
     }
