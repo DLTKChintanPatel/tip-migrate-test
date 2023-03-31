@@ -2626,6 +2626,24 @@ import {EventAuditAtRevisionRequestDTO} from "./dto/eventAuditAtRevisionRequestD
 import {EventAuditAtRevisionResponseDTO} from "./dto/eventAuditAtRevisionResponseDTO.model";
 import {LogEventListRequestDTO} from "./dto/logEventListRequestDTO.model";
 import {LogEventListResponseDTO} from "./dto/logEventListResponseDTO.model";
+import { SupplierDashboardRequestDTO } from './dto/supplierDashboardRequestDTO.model';
+import { SupplierDashboardReponseDTO } from './dto/supplierDashboardReponseDTO.model';
+import { SFSWorkListQueryRequestDTO } from './dto/sFSWorkListQueryRequestDTO.model';
+import { SFSWorkListQueryResponseDTO } from './dto/sFSWorkListQueryResponseDTO.model';
+import { WorkOrderSerialsAndStatusRequestDTO } from './dto/workOrderSerialsAndStatusRequestDTO.model';
+import { WorkOrderSerialsAndStatusResponseDTO } from './dto/workOrderSerialsAndStatusResponseDTO.model';
+import { DashboardQueryDTO } from './dto/dashboardQueryDTO.model';
+import { ChartDTO } from './dto/chartDTO.model';
+import { SQMDashboardPrefsDTO } from './dto/sQMDashboardPrefsDTO.model';
+import { UserSavedQueryResponseDTO } from './dto/userSavedQueryResponseDTO.model';
+import { DashboardCountRequestDTO } from './dto/dashboardCountRequestDTO.model';
+import { DashboardCountResponseDTO } from './dto/dashboardCountResponseDTO.model';
+import { DashboardResponseDTO } from './dto/dashboardResponseDTO.model';
+import { DashboardDrillDownDTO } from './dto/dashboardDrillDownDTO.model';
+import { SupervisedLoginIdRequestDTO } from './dto/supervisedLoginIdRequestDTO.model';
+import { SupervisedLoginIdResponseDTO } from './dto/supervisedLoginIdResponseDTO.model';
+import { DashboardTrendDataListResponseDTO } from './dto/dashboardTrendDataListResponseDTO.model';
+import { DashboardUserTrendDeleteRequestDTO } from './dto/dashboardUserTrendDeleteRequestDTO.model';
 
 
 const HTTP = new WeakMap();
@@ -11400,6 +11418,113 @@ getSecGrpToRskTypeRelList(params: SecGrpRelListRequestDTO) {
     updateWarehouseItemRelations(params: WarehouseMassUpdateRequestDTO) {
         return this.doPut<SuccessDTO>("cm/updateWarehouseItemRelations", params);
     }
+    
+    getSupplierDashboard(params: SupplierDashboardRequestDTO) {
+        return this.doPut<SupplierDashboardReponseDTO>('dashboard/getSupplierRatingSummary', params);
+    }
 
+    dashboardGet(params: SFSWorkListQueryRequestDTO) {
+        console.log("data for dashboardget svc called");
+        const userData = this.getUser().getUserData();
+        let request: SFSWorkListQueryRequestDTO = {};
+        request.businessUnit = userData.businessUnit;
+        request.partNumber = params.partNumber;
+        request.workOrder = params.workOrder;
+        request.workCenter = params.workCenter;
+        request.currentOperation = params.currentOperation;
+        request.lastOperation = params.lastOperation;
+        request.dateReleased = params.dateReleased;
+        request.factoryCode = params.factoryCode;
+        request.warehouse = params.warehouse;
+        request.serialNumber = params.serialNumber;
+        request.workOrderStatus = params.workOrderStatus;
+        request.maxRecordCount = userData.setupObj.maxRecordCount; //not in the query form how to get
+        // them
+        request.masterBusinessUnit = userData.masterBusinessUnit;
+        request.projectAccess = params.projectAccess;
+        request.activateProjAccs = params.activateProjAccs;
+        request.sigNumOfPrjCh = params.sigNumOfPrjCh;
+        request.inclNullProjects = params.inclNullProjects;
+        request.loginId = params.loginId;
+        console.log(request);
+
+        // // do more error checking
+        return this.doPut<SFSWorkListQueryResponseDTO>('sfs/worklistquery', request);
+    }
+
+    getDashboardSerials(params: WorkOrderSerialsAndStatusRequestDTO) {
+        console.log("Calling getDashboardSerials");
+        const userData = this.getUser().getUserData();
+        let request: WorkOrderSerialsAndStatusRequestDTO = {};
+        request.businessUnit = userData.businessUnit;
+        request.workOrder = params.workOrder;
+        request.partNum = params.partNum;
+        request.masterBusinessUnit = params.masterBusinessUnit;
+        return this.doPut<WorkOrderSerialsAndStatusResponseDTO>('sfs/getWorkOrderSerialsAndStatus', request);
+    }
+    
+    getDashboardPreferences(params: DashboardQueryDTO) {
+        return this.doPut<ChartDTO[]>('dashboard/getDashboardPreferences', params);
+    }
+
+    updateDashboardPrefs(params: SQMDashboardPrefsDTO) {
+        return this.doPut<UserSavedQueryResponseDTO>('sqm/updateSQMDashboardPreferences', params);
+    }
+
+    loadCharts(params: DashboardQueryDTO) {
+        return this.doPut<Map<string, Object>[]>('dashboard/loadChartData', params);
+    }
+
+    getActionCountData(params: DashboardCountRequestDTO) {
+        return this.doPut<DashboardCountResponseDTO>('dashboard/getActionCounts', params);
+    }
+
+    getDataForDashboardChart(params: DashboardQueryDTO, hideLoadPanel?: boolean) {
+        return this.doPut<Map<string, Object>[]>("dashboard/loadChartData", params, hideLoadPanel);
+    }
+
+    getAllChartsForUserType(params: DashboardQueryDTO) {
+        return this.doPut<DashboardResponseDTO[]>("dashboard/getCharts", params);
+    }
+
+    getDashboardPreferencesForUserType(params: DashboardQueryDTO) {
+        return this.doPut<DashboardResponseDTO[]>("dashboard/getCharts", params);
+    }
+
+    assignChartToDashboard(params: DashboardQueryDTO) {
+        return this.doPut<string>("dashboard/assignChartToDashboard", params);
+    }
+
+    addChartToDashboard(params: DashboardQueryDTO) {
+        return this.doPut<boolean>('dashboard/addChartToDashboard', params);
+    }
+
+    removeChartFromDashboard(params: DashboardQueryDTO) {
+        return this.doPut<boolean>("dashboard/removeChartFromDashboard", params);
+    }
+
+    getAllCharts(params?) {
+        return this.doPut<DashboardResponseDTO[]>('dashboard/listAllCharts');
+    }
+
+    getDrillDownData(params: DashboardQueryDTO) {
+        return this.doPut<DashboardDrillDownDTO>("dashboard/drillDown", params);
+    }
+
+    getSupervisedLoginIdList(params: SupervisedLoginIdRequestDTO) {
+        return this.doPut<SupervisedLoginIdResponseDTO>('getSupervisedLoginIdList', params);
+    }
+
+    getDashboardTrendData(params: DashboardCountRequestDTO) {
+        return this.doPut<DashboardTrendDataListResponseDTO>('dashboard/getDashboardTrendData', params);
+    }
+
+    deleteDashboardTrendRow(params: DashboardUserTrendDeleteRequestDTO) {
+        return this.doPut<DashboardTrendDataListResponseDTO>('dashboard/deleteDashboardTrendRow', params);
+    }
+
+    getDashboardConfigListForCreate() {
+        return this.doPut('dashboard/getDashboardConfigListForCreate');
+    }
 }
 
