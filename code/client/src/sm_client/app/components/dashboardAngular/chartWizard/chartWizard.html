@@ -1,3 +1,4 @@
+<!-- --ignore-html-conversion -->
 <div class="row">
     <div class="col-md-6">
         <div class="margin-btn-rows">{{ vari[0].CHART_WIZARD }}</div>
@@ -22,7 +23,7 @@
     [gridContainer]= "chartWizardGridContainer"
     [gridConfig]= "chartWizardGridConfig"
     [results]= "chartWizardGridData"
-    [stateCenericName]= "chartWizardConfigGenericName"
+    [stateGenericName]= "chartWizardConfigGenericName"
     [lang]= "vari[0]"
    >
 </tip-grid-angular>
@@ -75,7 +76,7 @@
                 <div class="form-group col-md-offset-4"></div>
                 <div class="form-group col-md-4">
                     <label for="xAxis" class="label-block"> {{ vari[0].POINTS_TO_PLOT }} </label>
-                    <input type="number" class="form-control" [(ngModel)]="addChart.chartPointsToPlot" (ngModelChange)="chartModified()" name="none" autocomplete="off"></select>
+                    <input type="number" class="form-control" [(ngModel)]="addChart.chartPointsToPlot" (ngModelChange)="chartModified()" name="none" autocomplete="off">
                 </div>
             </form>
             <hr/>
