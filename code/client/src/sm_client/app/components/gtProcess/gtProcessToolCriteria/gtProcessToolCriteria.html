@@ -292,8 +292,10 @@
 </div> -->
 
 
-<!-- TODO: Will be migrated under TWJ-9508 -->
-<!--<tipcritassetusageentry lang='vari[0]' pagescope='vm'></tipcritassetusageentry>-->
+<crit-asset-usage-entry 
+    *ngIf="critAssetUsageEntry.componentLoaded"
+    [domain]="domain"
+></crit-asset-usage-entry>
 
 <tip-memo-text-find-form [lang]="vari[0]" *ngIf="memoTextFindForm.componentLoaded" [moduleType]="'appliesToGtCriteria'" (onOkClicked)="memoTextFindFormGridClickOK($event)"></tip-memo-text-find-form>
 <tip-common-criteria-find-form [lang]="vari[0]" *ngIf="commonCriteriaFindForm.componentLoaded" (onOkClicked)="commonCriteriaFindFormGridClickOK($event)"></tip-common-criteria-find-form>

@@ -41,6 +41,7 @@ import { GtResultToolUsage } from 'src/sm_client/app/common/dataservice/domain/g
 import dxDataGrid from 'devextreme/ui/data_grid';
 import { GFindingCodes } from 'src/sm_client/app/common/dataservice/domain/gFindingCodes.model';
 import { GActionCodes } from 'src/sm_client/app/common/dataservice/domain/gActionCodes.model';
+import { CritAssetUsageEntryComponent } from '../../common/findFormAngular/critAssetUsageEntry/critAssetUageEntry.component';
 
 @Component({
 	selector: 'gt-process-query',
@@ -132,6 +133,11 @@ export class GtProcessToolCriteria extends GtProcessCommonController implements 
     auditTrailComponent = new LazyLoadedChildHelper<TipAuditTrailComponent>();
     @ViewChild(TipAuditTrailComponent) set auditTrailComponentInit(element: TipAuditTrailComponent) {
         this.auditTrailComponent.componentSetter(element);
+    }
+
+    critAssetUsageEntry = new LazyLoadedChildHelper<CritAssetUsageEntryComponent>();
+    @ViewChild(CritAssetUsageEntryComponent) set CritAssetUsageEntryInit(e: CritAssetUsageEntryComponent) {
+        this.critAssetUsageEntry.componentSetter(e);
     }
     
     constructor(gtProcessToolCriteriaService: GtProcessToolCriteriaService, 
@@ -1661,9 +1667,11 @@ export class GtProcessToolCriteria extends GtProcessCommonController implements 
             }
         });
     }
-    //TODO: can't migrate this findForm to Angular.
+
     openAssetUsageEntryModal() {
-        //openAssetUsageEntry(this, "GT");
+        this.critAssetUsageEntry.loadComponent().then((element)=>{
+            element.openAssetUsageEntry("GT");
+        });
     }
 
     showAuditTrail(): void {

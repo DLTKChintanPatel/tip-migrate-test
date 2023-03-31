@@ -14,6 +14,7 @@ import { AssetNumberFindFormModule } from "../../common/findFormAngular/assetNum
 import { TipSkillLevelOverrideModule } from "../../common/tipSkillLevelOverride/tipSkillLevelOverride.module";
 import { TipSkillValidationModule } from "../../common/tipSkillValidation/tipSkillValidation.module";
 import { TipAuditTrailModule } from "../../tipProcessComponents/tip-audit-trail/tip-audit-trail.module";
+import { CritAssetUsageEntryModule } from "../../common/findFormAngular/critAssetUsageEntry/critAssetUsageEntry.module";
 
 
 @NgModule({
@@ -31,6 +32,7 @@ import { TipAuditTrailModule } from "../../tipProcessComponents/tip-audit-trail/
     TipSkillValidationModule,
     TipSkillLevelOverrideModule,
     TipAuditTrailModule,
+    CritAssetUsageEntryModule,
     UIRouterModule.forChild({
       states: [
         gtProcessToolCriteriaState
