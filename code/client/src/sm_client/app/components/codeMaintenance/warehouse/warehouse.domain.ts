@@ -1,6 +1,7 @@
 import { Injectable } from "@angular/core";
 import { EventQueueService } from "src/sm_client/app/appEvent/event.queue.service";
 import { GWarehouse } from "src/sm_client/app/common/dataservice/domain/gWarehouse.model";
+import { WarehouseItemRelationDTO } from "src/sm_client/app/common/dataservice/dto/warehouseItemRelationDTO.model";
 import { TabInfo } from "src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.types";
 import { CustomTabInfoListSettings, GenericCodeMaintenanceUtils } from "src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.utils";
 import { GridComponent } from "../../tipBasicComponents/grid/grid.component";
@@ -27,8 +28,8 @@ export class WarehouseDomain extends EventQueueService<WarehouseDomainEventTypes
     originalGridData: GWarehouse[];
     currentWarehouseGridResults: GWarehouse[];
     currentRecordIndex: number;
-    warehousePartNumberData: any[];
-    unchangedWarehouseData: any[];
+    warehousePartNumberData: WarehouseItemRelationDTO[];
+    unchangedWarehouseData: WarehouseItemRelationDTO[];
     currentSelectedPartRelation: {};
     currentWarehouseRelationGridResults: any[];
     currentPartRelationRecordIndex: number;
@@ -38,6 +39,8 @@ export class WarehouseDomain extends EventQueueService<WarehouseDomainEventTypes
     currentSelectedRecord: GWarehouse;
     dataGrid: GridComponent;
     gridSettings: any;
+    defaultItemType: string;
+    partNumberChanged: boolean;
     
     
     constructor() {
@@ -97,7 +100,7 @@ export class WarehouseDomain extends EventQueueService<WarehouseDomainEventTypes
     }
 
     setCurrentSelectedRecord(record: GWarehouse) {
-        this.currentSelectedRecord = record;
+        this.currentSelectedRecord = record || {};
     }
 
     setCurrentRecordIndex(index: number) {

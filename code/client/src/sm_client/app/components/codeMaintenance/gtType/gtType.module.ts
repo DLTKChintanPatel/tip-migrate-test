@@ -12,6 +12,7 @@ import { GtTypeIntegrationModule } from "./gtTypeIntegration/gtTypeIntegration.m
 import { GtTypeListModule } from "./gtTypeList/gtTypeList.module";
 import { GtTypeValidationModule } from "./gtTypeValidation/gtTypeValidation.module";
 import { GtTypeCalibrationModule } from "./gtTypeCalibration/gtTypeCalibration.module";
+import { GtTypeUiConfigModule } from "./gtTypeUiConfig/gtTypeUiConfig.module";
 
 @NgModule({
   imports: [
@@ -30,7 +31,7 @@ import { GtTypeCalibrationModule } from "./gtTypeCalibration/gtTypeCalibration.m
     GtTypeCommentsModule,
     GtTypeActivationModule,
     GtTypeCalibrationModule,
-    // GtTypeUiConfigModule,
+    GtTypeUiConfigModule
   ],
   declarations: [ GtType ],
   entryComponents: []

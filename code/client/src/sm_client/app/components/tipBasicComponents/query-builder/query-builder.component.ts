@@ -221,10 +221,12 @@ export class QueryBuilderComponent extends BaseComponentController implements On
 	}
 
     ngAfterViewInit(): void {
-        if (this.queryBuilderConfig.disableQuickFind) {
-            this.moveToQueryBuilder();
-        } else {
-            this.moveToQuickFind();
+        if (this.internalUser) {
+            if (this.queryBuilderConfig.disableQuickFind) {
+                this.moveToQueryBuilder();
+            } else {
+                this.moveToQuickFind();
+            }
         }
 	}
 
