@@ -411,4 +411,11 @@ export class GtResultsCommonController extends GtProcessCommonController {
             this.gtCalResultList = [];
         }
     }
+
+    convertStringToDateForListData(row: any, dateFields: string[]): any {
+        dateFields.forEach(field => {
+            row[field] = row[field] ? new Date(row[field]) : null;
+        });
+        return row;
+    }
 }

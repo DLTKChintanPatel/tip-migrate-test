@@ -77,7 +77,6 @@ export class GtProcessCaliResultsComponent extends GtResultsCommonController imp
     @ViewChild("inspectorRemarks") inspectorRemarksAttachmentBarComponent: TipAttachmentBarComponent;
     auditListGridHelper: GridHelper;
     generalFields: TipQaUiElement[];
-    passOrFailDropDownList: string[];
 
     supplierFindFormComponent = new LazyLoadedChildHelper<SupplierFindFormComponent>();
     locationFindFormCompnent = new LazyLoadedChildHelper<LocationFindFormComponent>();
@@ -153,10 +152,9 @@ export class GtProcessCaliResultsComponent extends GtResultsCommonController imp
         this.historyListGenericName = GRID_CONTAINERS_GENERIC_NAMES.GT_CALIB_STD_TOOL_NUM_HISTORY_LIST_GENERIC_NAME;
         this.historyList = [];
         this.loadDataFlag = true;
-        this.passOrFailDropDownList = ['P', 'F'];
+        this.currentCalibRec = {};
         this.parentScope = this;
         this.initializeData();
-        this.currentCalibRec = {};
     }
     ngOnDestroy(): void {
         super.onDestroy();
@@ -198,7 +196,7 @@ export class GtProcessCaliResultsComponent extends GtResultsCommonController imp
         }
     }
 
-    covertDateFieldsForDB(currentCalibRec: GtUpdateCaliResultsRequestObj): void {
+    covertDateFieldsForDB(currentCalibRec: any): void {
         if (!lodash.isEmpty(currentCalibRec)) {
             // currentCalibRec.dateModifiedString = this.dateToFrmtDateDetailed(currentCalibRec.dateModified);
             currentCalibRec.completeDate = dateToFrmtDate(currentCalibRec.completeDate);
@@ -220,7 +218,8 @@ export class GtProcessCaliResultsComponent extends GtResultsCommonController imp
                     showModal('#gtCalibResultsWarningModal');
                 } else {
                     this.currentCalibRec = data;
-                    // this.currentCalibRec.siteCodeList = [];
+                    this.currentCalibRec.siteCodeList = [];
+                    this.currentCalibRec.passOrFailDropDownList = ['P', 'F'];
                     this.orignalCalibRec = lodash.cloneDeep(data);
                     this.gtMaster = !lodash.isEmpty(data.gtMasterRec) ? data.gtMasterRec : {};
                     this.checkSupplier();
@@ -495,7 +494,7 @@ export class GtProcessCaliResultsComponent extends GtResultsCommonController imp
             "isReadOnly":        false,
             "dataSource":        this.currentCalibRec,
             "bindValue":         "completeDate",
-            "ngBlurEvent":       null, // TODO: no blur event ("")
+            // "ngBlurEvent":       null, // TODO: no blur event ("")
             "ngChangeEvent":     this.screenDataModified.bind(this),
             "helpdoc_key":       "DATE_COMPLETED"
 
@@ -532,7 +531,7 @@ export class GtProcessCaliResultsComponent extends GtResultsCommonController imp
             "isReadOnly":      true,
             "dataSource":      this.currentCalibRec,
             "bindValue":       "frequency",
-            "ngBlurEvent":     null, // TODO: no blur event ("")
+            // "ngBlurEvent":     null, // TODO: no blur event ("")
             "helpdoc_key":     "FREQUENCY"
         },
         {
@@ -566,7 +565,7 @@ export class GtProcessCaliResultsComponent extends GtResultsCommonController imp
             "dataSource":        this.currentCalibRec,
             "dropdownselection": "passOrFailDropDownList",
             "bindValue":         "passOrFail",
-            "ngBlurEvent":       null, // TODO: no blur event ("")
+            // "ngBlurEvent":       null, // TODO: no blur event ("")
             "ngChangeEvent":     this.screenDataModified.bind(this),
             "isRequired":        this.domain.gtType.reqPassFail == 'P',
             "helpdoc_key":       "PASS_OR_FAIL_CODE"
@@ -616,7 +615,7 @@ export class GtProcessCaliResultsComponent extends GtResultsCommonController imp
             "isReadOnly":      true,
             "dataSource":      this.currentCalibRec,
             "bindValue":       "startedBy",
-            "ngBlurEvent":     null, // TODO: no blur event ("")
+            // "ngBlurEvent":     null, // TODO: no blur event ("")
             "maxlength":       8,
             "helpdoc_key":     "STARTED_BY"
         },
@@ -648,7 +647,7 @@ export class GtProcessCaliResultsComponent extends GtResultsCommonController imp
             "isReadOnly":        false,
             "dataSource":        this.currentCalibRec,
             "bindValue":         "calibrationCost",
-            "ngBlurEvent":       null, // TODO: no blur event ("")
+            // "ngBlurEvent":       null, // TODO: no blur event ("")
             "ngChangeEvent":     this.screenDataModified.bind(this),
             "helpdoc_key":       "CALIBRATION_COST",
             "numMaxValue":       99999999999.9999,
