@@ -145,6 +145,7 @@ import { RiFaiModule } from "./riAdministration/riFai/riFai.module";
 import { SpecificCalibrationModule } from "./codeMaintenance/specificCalibration/specificCalibration.module";
 import { SnParamsModule } from "./serializedTestInspection/snModuleSetup/snParamsAngular/snParams.module";
 import { SourceInspectionModule } from "./sourceInspection/sourceInspection.module";
+import { GtMasterModule } from "./codeMaintenance/gtMaster/gtMaster.module";
 import { DashboardModule } from "./dashboardAngular/dashboard.module";
 
 @NgModule({
@@ -299,6 +300,7 @@ import { DashboardModule } from "./dashboardAngular/dashboard.module";
     SnParamsModule,
     SourceInspectionModule,
     LogEventsModule,
+    GtMasterModule,
     DashboardModule,
   ],
   entryComponents: []

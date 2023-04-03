@@ -1387,6 +1387,10 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
   GT_ASSET_TRANS_GRID_CONTAINER = 'gtAssetTransGridContainter',
   GT_ASSET_TRANS_GENERIC_NAME = 'gtAssetTransactionsList',
 
+  // GT gtMaster > Revision History
+  GT_MASTER_REVISION_LIST_GRID_CONTAINER = 'gtMasterRevisionHistoryListGridContainer',
+  GT_MASTER_REVISION_LIST_GENERIC_NAME = 'gtMasterRevisionHistoryList',
+
   SUPPLIER_RECOVERY_GRID_CONTAINER = 'gridContainer',
   SUPPLIER_RECOVERY_GRID_GENERIC_NAME = 'supplierrecovery',
 
@@ -1608,6 +1612,27 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
   EXPORT_IMPORT_LOG_GRID_CONTAINER = "exportImportLogGridContainer",
 
   SOURCE_INSPECTION_LIST_GENERIC_NAME = "siList",
+
+  // GT grids
+  GT_MASTER_LIST_GRID_CONTAINER = 'gtMasterListGridContainer',
+  GT_MASTER_LIST_GENERIC_NAME = 'gtMasterList',
+
+  GT_MASTER_LIST_PIVOT_CONTAINER = 'gtMasterListPivotContainer',
+  GT_MASTER_LIST_PIVOT_GENERIC_NAME = 'gtMasterListPivotGenericName',
+
+  GT_MASTER_ASSET_TO_STOCK_ROOM_RELATION_GRID_CONTAINER = 'gtMasterAssetToStockRoomLocationGridContainer',
+  GT_MASTER_ASSET_TO_STOCK_ROOM_RELATION_GRID_GENERIC_NAMER = 'gtMasterAssetToStockRoomLocationGridGenericName',
+
+  GT_MASTER_TEST_LIST_GRID_CONTAINER = 'gtMasterTestListGridContainer',
+  GT_MASTER_TEST_LIST_GENERIC_NAME = 'gtMasterTestList',
+
+  GT_MASTER_STANDARD_GRID_CONTAINER = 'gtMasterStandardListGridContainer',
+  GT_MASTER_STANDARD_GENERIC_NAME = 'gtMasterStandardList',
+
+  TEST_STATION_AUDIT_TRAIL_CONTAINER = 'testStationAuditTrailGridContainer',
+  TEST_STATION_AUDIT_TRAIL_GENERIC_NAME = 'testStationAuditTrailGenericName',
+  GT_TOOL_USAGE_LIST_GRID_CONTAINER = 'gtToolUsageListGridContainer',
+  GT_TOOL_USAGE_LIST_GENERIC_NAME = 'gtToolUsageListGridGenericName',
    
   DATAMANAGER_GRID_GENERIC_NAME = 'datamanagergrid',
   CHARTWIZARD_GRID_GENERIC_NAME = 'chartwizardgrid',
