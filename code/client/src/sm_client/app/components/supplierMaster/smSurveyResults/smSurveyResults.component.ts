@@ -929,6 +929,7 @@ export class SmSurveyResultsComponent extends SupplierMasterCommonController imp
                                     }
                                 }
                             });
+                            return false;
                         break;
                     }
                 }

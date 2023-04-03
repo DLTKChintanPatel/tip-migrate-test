@@ -1022,6 +1022,7 @@ export class SmReportSetupComponent extends SupplierMasterCommonController imple
                                     }
                                 }
                             });
+                            return false;
                         break;
                     }
                 }

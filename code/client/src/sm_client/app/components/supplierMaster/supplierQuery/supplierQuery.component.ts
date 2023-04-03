@@ -12,16 +12,16 @@ import { GridComponent, gridDoubleClick } from "../../tipBasicComponents/grid/gr
 import { GridHelper } from "../../tipBasicComponents/grid/gridHelper.util";
 import { TipPivotGridComponent } from "../../tipBasicComponents/tip-pivot-grid/tip-pivot-grid.component";
 import { dateToFrmtDate } from "src/sm_client/app/utils/dateUtils";
-import { TipQaUiElement } from "../../tipBasicComponents/tip-qa-ui/tip-qa-ui.types";
 import { showModal } from "src/sm_client/app/utils/htmlComponentUtils";
 import { TipPivotGridHelper } from "../../tipBasicComponents/tip-pivot-grid/tip-pivot-grid-helper";
 import PivotGridDataSource from "devextreme/ui/pivot_grid/data_source";
 import lodash from "lodash";
-import { uiLayoutUtils } from "src/sm_client/app/utils/uiLayoutUtils";
 import { GRID_CONTAINERS_GENERIC_NAMES } from "../../common/enums-angular";
 import { TipGridConfig } from "../../tipBasicComponents/grid/grid.types";
 import { TipPivotGridConfig } from "../../tipBasicComponents/tip-pivot-grid/tip-pivot-grid.types";
 import { SupplierListResultDTO } from "src/sm_client/app/common/dataservice/dto/supplierListResultDTO.model";
+import { firstValueFrom } from "src/sm_client/app/utils/observableUtils";
+import { GVendorRequestDTO } from "src/sm_client/app/common/dataservice/dto/gVendorRequestDTO.model";
 
 
 @Component({
@@ -212,7 +212,7 @@ export class SupplierQueryComponent extends SupplierMasterCommonController imple
                     } else {
                         self.domain.currentRecordIndex = self.domain.currentGridResults.indexOf(e.data);
                         self.domain.setSmRecord(self.smRowData);
-                        this.smRecord = self.smRowData;
+                        self.smRecord = self.smRowData;
                         self.domain.setCurrentSupplier(self.smRowData);
                         self.domain.setSupplierSelected(true);
                         self.domain.setCurrentSiteCode(self.smRowData.siteCode ? self.smRowData.siteCode : (self.userData.businessUnitObj.activateSupplierBySiteCode !== 'T' ? self.userData.businessUnitObj.defaultSiteCode : ""));
@@ -221,7 +221,9 @@ export class SupplierQueryComponent extends SupplierMasterCommonController imple
                         self.domain.setSupplierBusinessUnit(self.smRowData.businessUnit);
                         self.domain.setSupplierReadOnly((self.smRowData.businessUnit == self.userData.businessUnit && self.smRowData.rStatus == 'A') ? false : true);
                         setTimeout(() => {
-                            self.getSrSetupRecord(self.smRowData).then(data => self.domain.setSrSetup(data));
+                            self.getSrSetupRecord(self.smRowData).then(data => {
+                                self.domain.setSrSetup(data);
+                                self.domain.dispatchEvent('SUPPLIER_CHANGED');});
                         }, 360);
                     }
                 }
@@ -362,31 +364,30 @@ export class SupplierQueryComponent extends SupplierMasterCommonController imple
 
     loadGVendor(): Promise<any> {
         if (this.domain.getCurrentSupplierNumber() && this.domain.getSupplierBusinessUnit()) {
-            let gVendorRequestDto = {
+            let gVendorRequestDto: GVendorRequestDTO = {
                 "vnumber":      this.domain.getCurrentSupplierNumber(),
                 "businessUnit": this.domain.getSupplierBusinessUnit()
             };
-            return this.dataService.getGVendor(gVendorRequestDto)
+            return firstValueFrom(this.supplierQueryService.getGVendor(gVendorRequestDto))
                 .then(data => {
-                    this.smRecord.supplier = data.data.vnumber;
-                    this.smRecord.supplierName = data.data.vname;
-                    this.smRecord.mrp_Status = data.data.mrp_Status;
-                    this.smRecord.parentSupplierID = data.data.parentVNumber;
-                    this.smRecord.poYearToDate = data.data.poYrToDateAmt;
-                    this.smRecord.previousYearPOTotal = data.data.prevsYrPoTotalAmt;
-                    this.smRecord.paymentYearToDate = data.data.pymntYrToDateAmt;
-                    this.smRecord.supplierLimitedToToolManufacturing = data.data.toolMfgOnly;
-                    this.smRecord.attachmentGrp = data.data.attachmentGrp;
-                    this.smLineItem.vtype = data.data.vtype;
-                    this.smRecord.supplierMtsn = data.data.supplierMtsn;
-                    this.smRecord.appliesToFracas = data.data.appliesToFracas;
-                    this.smRecord.fromHost = data.data.fromHost;
-                    this.smRecord.vstatus = data.data.vstatus;
-                    this.smRecord.rStatus = data.data.rStatus;
-                    this.smRecord.supplierStatus = data.data.supplierStatus;
-                    this.smRecord.businessUnit = data.data.businessUnit;
-                    this.smRecord.dateLastLogin = data.data.dateLastLogin;
-                    this.smRecord.lastReceipt = data.data.VLastRec;
+                    this.smRecord.supplier = data.vnumber;
+                    this.smRecord.supplierName = data.vname;
+                    this.smRecord.parentSupplierID = data.parentVNumber;
+                    this.smRecord.poYearToDate = data.poYrToDateAmt;
+                    this.smRecord.previousYearPOTotal = data.prevsYrPoTotalAmt;
+                    this.smRecord.paymentYearToDate = data.pymntYrToDateAmt;
+                    this.smRecord.supplierLimitedToToolManufacturing = data.toolMfgOnly;
+                    this.smRecord.attachmentGrp = data.attachmentGrp;
+                    this.smLineItem.vtype = data.vtype;
+                    this.smRecord.supplierMtsn = data.supplierMtsn;
+                    this.smRecord.appliesToFracas = data.appliesToFracas;
+                    this.smRecord.fromHost = data.fromHost;
+                    this.smRecord.vstatus = data.vstatus;
+                    this.smRecord.rStatus = data.rstatus;
+                    this.smRecord.supplierStatus = data.supplierStatus;
+                    this.smRecord.businessUnit = data.businessUnit;
+                    this.smRecord.dateLastLogin = data.dateLastLogin;
+                    this.smRecord.lastReceipt = data.vlastRec;
 
                     // super.setHeaderInfo(this.smRecord);
                     if ( this.smRecord.businessUnit == this.userData.businessUnit && this.smRecord.rStatus == 'A') {

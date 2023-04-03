@@ -29,7 +29,7 @@ export interface GVendorSitesExt extends GVendorSites {
 })
 export class SupplierMasterDomainNew extends EventQueueService<SmDomainEvents,any> implements DomainInterface {
 
-    smResults: SupplierListResultDTOExt;
+    smResults: any;
     smRecords: SupplierListResultDTOExt;
     smPwadmin: SrPwadmin;
     dmPwadmin: DmPwadmin;

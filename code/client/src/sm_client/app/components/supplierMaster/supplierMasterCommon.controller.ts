@@ -6,7 +6,7 @@ import { MessageDialogBoxAngularService } from "../messageDialogBoxAngular/messa
 import { SupplierMasterService } from "./supplierMaster.svc";
 import { SupplierListResultDTOExt, SupplierMasterDomainNew } from "./supplierMasterNew.domain";
 import $log from 'hlog';
-import { INFO_DRILLDOWN_TYPE, MESSAGE_DIALOG_BOX } from "../common/enums-angular";
+import { MESSAGE_DIALOG_BOX } from "../common/enums-angular";
 import { CustomElementDataDTO } from "../../common/dataservice/dto/customElementDataDTO.model";
 import { isNullOrEmpty } from "../../utils/objectUtils";
 import { SrCategoryDTO } from "../../common/dataservice/dto/srCategoryDTO.model";
@@ -24,7 +24,6 @@ import { SrCustomDataSaveRequestDTO } from "../../common/dataservice/dto/srCusto
 import { hideModal } from "../../utils/htmlComponentUtils";
 import { LazyLoadedChildHelper } from "../../sharedTools/LazyLoadedChildHelper";
 import { DataSegmentFindFormComponent, DataSegmentFindFormEvent } from "../common/findFormAngular/dataSegmentFindForm/dataSegmentFindForm.component";
-import { TipInfoDrilldownComponent } from "../common/tipInfoDrilldown/tipInfoDrilldown.component";
 import { TipZoomMemoFormComponent } from "../common/tipZoomMemoForm/tipZoomMemoForm.component";
 import { SrSetup } from "../../common/dataservice/domain/srSetup.model";
 import { TipAttachmentBarComponent } from "../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
@@ -307,7 +306,6 @@ export class SupplierMasterCommonController extends BaseComponentController {
             elementToView.forceRequired = elementToView.isRequired;
             elementToView.typeCodeSetup = true;
             elementToView.typeCodeChangeEvent = () => {
-                //this.updateCmType(); TODO-Change
                 switch (this.name) {
                     case "smGeneral":
                         this.updateSMGeneral();
@@ -347,7 +345,7 @@ export class SupplierMasterCommonController extends BaseComponentController {
         }
         elementToView.dataSource = this.customElementData;
         elementToView.ngChangeEvent = this.dataModified.bind(this);
-        // TODO !: elementToView.zoomMemoEvent = this.openZoomMemoForm.bind(this);
+        elementToView.zoomMemoEvent = this.openZoomMemoForm.bind(this);
         elementToView.bindValue = customElement.elementId;
         elementToView.bindValue2 = elementToView.elementId + 'ev2';
         elementToView.bindValue3 = elementToView.elementId + 'ev3';

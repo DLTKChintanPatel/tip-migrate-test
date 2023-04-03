@@ -197,7 +197,7 @@ export class SupplierMasterComponent extends SupplierMasterCommonController impl
         showModal('#smWarningDelete');
     }
 
-    deleteSegment() {
+    deleteSegment(): void {
         let params: BaseSupplierRequestDTO = {
             "supplierNumber": this.domain.currentSupplier.supplier,
             "businessUnit":   this.domain.currentSupplier.businessUnit
@@ -228,12 +228,12 @@ export class SupplierMasterComponent extends SupplierMasterCommonController impl
         });
     }
 
-    isAuditHistoryDisabled() {
+    isAuditHistoryDisabled(): boolean {
         const supplier = this.domain.getCurrentSupplier();
         return !supplier || !supplier.supplier || !this.domain.getCurrentSiteCode();
     }
 
-    openAuditTrail() {
+    openAuditTrail(): void {
         this.auditTrailModal.loadComponent().then(element => {
             element.openSupplierMasterAuditTrail(this.domain.getCurrentSupplier().supplier,
                 this.domain.getCurrentSiteCode(),
