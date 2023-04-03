@@ -2676,6 +2676,14 @@ import {TraceableIndenturedViewRequestDTO} from "./dto/traceableIndenturedViewRe
 import {TraceableIndenturedViewResponseDTO} from "./dto/traceableIndenturedViewResponseDTO.model";
 import {TraceableIndenturedListsResponseDTO} from "./dto/traceableIndenturedListsResponseDTO.model";
 import { QFieldDTO } from './dto/qFieldDTO.model';
+import { SFEDashboardOperatorRequestDTO } from './dto/sFEDashboardOperatorRequestDTO.model';
+import { SFEDashboardOperatorResponseDTO } from './dto/sFEDashboardOperatorResponseDTO.model';
+import { SFEDashboardRecentActivityRequestDTO } from './dto/sFEDashboardRecentActivityRequestDTO.model';
+import { SFEDashboardRecentActivityResponseDTO } from './dto/sFEDashboardRecentActivityResponseDTO.model';
+import { SFEDashboardNcActivityResponseDTO } from './dto/sFEDashboardNcActivityResponseDTO.model';
+import { SFEDashboardSkillsResponseDTO } from './dto/sFEDashboardSkillsResponseDTO.model';
+import { SFEDashboardWorkAssignmentsResponseDTO } from './dto/sFEDashboardWorkAssignmentsResponseDTO.model';
+import { SFEDashboardSaveOperatorRequestDTO } from './dto/sFEDashboardSaveOperatorRequestDTO.model';
 
 
 const HTTP = new WeakMap();
@@ -11698,6 +11706,30 @@ getSecGrpToRskTypeRelList(params: SecGrpRelListRequestDTO) {
 
     getChart(params: DashboardQueryDTO) {
         return this.doPut<DashboardResponseDTO>("dashboard/getChart", params);
+    }
+
+    getOperatorStatus(params: SFEDashboardOperatorRequestDTO) {
+        return this.doPut<SFEDashboardOperatorResponseDTO>('SFEDashboard/getOperatorStatus', params);
+    }
+
+    getOperatorRecentActivity(params: SFEDashboardRecentActivityRequestDTO) {
+        return this.doPut<SFEDashboardRecentActivityResponseDTO>('SFEDashboard/getOperatorRecentActivity', params);
+    }
+
+    getOperatorNcActivity(params: SFEDashboardRecentActivityRequestDTO) {
+        return this.doPut<SFEDashboardNcActivityResponseDTO>('SFEDashboard/getOperatorNcActivity', params);
+    }
+
+    getOperatorSkills(params: SFEDashboardRecentActivityRequestDTO) {
+        return this.doPut<SFEDashboardSkillsResponseDTO>('SFEDashboard/getOperatorSkills', params);
+    }
+
+    getWorkAssignments(params: SFEDashboardOperatorRequestDTO) {
+        return this.doPut<SFEDashboardWorkAssignmentsResponseDTO>('SFEDashboard/getWorkAssignments', params);
+    }
+
+    saveSfeOperator(params: SFEDashboardSaveOperatorRequestDTO) {
+        return this.doPut<BaseDTO>('SFEDashboard/saveSfeOperator', params);
     }
 }
 

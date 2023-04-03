@@ -1,4 +1,4 @@
-import { Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
+import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
 import { UIRouter } from "@uirouter/core";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import DataService from "src/sm_client/app/common/dataservice/dataService";
@@ -11,13 +11,27 @@ import Globalize from "jquery/globalize";
 import { MessageDialogBoxAngularService } from "../../../messageDialogBoxAngular/messageDialogBoxAngular.service";
 import { TipGridConfig } from "../../../tipBasicComponents/grid/grid.types";
 import { GridComponent } from "../../../tipBasicComponents/grid/grid.component";
+import { GridHelper } from "../../../tipBasicComponents/grid/gridHelper.util";
+import { MESSAGE_DIALOG_BOX } from "../../../common/enums-angular";
+import { SFEDashboardOperatorDataDTO } from "src/sm_client/app/common/dataservice/dto/sFEDashboardOperatorDataDTO.model";
+import { SFEDashboardOperatorRequestDTO } from "src/sm_client/app/common/dataservice/dto/sFEDashboardOperatorRequestDTO.model";
+import { SFEDashboardWorkAssignmentsDataDTO } from "src/sm_client/app/common/dataservice/dto/sFEDashboardWorkAssignmentsDataDTO.model";
+import { hideModal } from "src/sm_client/app/utils/htmlComponentUtils";
+import { SFEDashboardRecentActivityDataDTO } from "src/sm_client/app/common/dataservice/dto/sFEDashboardRecentActivityDataDTO.model";
+import { SFEDashboardNcActivityDataDTO } from "src/sm_client/app/common/dataservice/dto/sFEDashboardNcActivityDataDTO.model";
+import { SFEDashboardSkillsDataDTO } from "src/sm_client/app/common/dataservice/dto/sFEDashboardSkillsDataDTO.model";
+import { map } from "rxjs/operators";
+import { of } from "rxjs";
+import { LazyLoadedChildHelper } from "src/sm_client/app/sharedTools/LazyLoadedChildHelper";
+import { SkillPersonnelFindFormComponent } from "../../../common/findFormAngular/skillPersonnelFindForm/skillPersonnelFindForm.component";
+import { TipInfoDrilldownComponent } from "../../../common/tipInfoDrilldown/tipInfoDrilldown.component";
 
 @Component({
     selector: 'sfe-dashboard',
     templateUrl: './sfeDashboard.html',
 })
 
-export class SfeDashboard extends BaseComponentController implements OnInit, OnDestroy{
+export class SfeDashboard extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit{
     sfeDashboardService: SfeDashboardService;
     dataService: DataService;
     domain: SfeDashboardDomain;
@@ -27,7 +41,7 @@ export class SfeDashboard extends BaseComponentController implements OnInit, OnD
 
     isModified: boolean;
     isWorkAssignmentDataEdited: boolean;
-    recentActivityGridContainter: string;
+    recentActivityGridContainer: string;
     recentActivityGridGenericName: string;
     recentActivityGridCanEdit: boolean;
     recentActivityGridCanDelete: boolean;
@@ -35,11 +49,11 @@ export class SfeDashboard extends BaseComponentController implements OnInit, OnD
     sfeDashboardGridGenericName: string;
     sfeDashboardGridCanEdit: boolean;
     sfeDashboardGridCanDelete:boolean;
-    ncActivityGridContainter: string;
+    ncActivityGridContainer: string;
     ncActivityGridGenericName: string;
     ncActivityGridCanEdit: boolean;
     ncActivityGridCanDelete: boolean;
-    operatorSkillsGridContainter: string;
+    operatorSkillsGridContainer: string;
     operatorSkillsGridGenericName: string;
     operatorSkillsGridCanEdit: boolean;
     operatorSkillsGridCanDelete: boolean;
@@ -62,7 +76,34 @@ export class SfeDashboard extends BaseComponentController implements OnInit, OnD
     operatorSkillsGridConfig: TipGridConfig<any>;
 
     operatorData: any;
+    @ViewChild('sfeDashboardDataGrid') sfeDashboardDataGrid: GridComponent;
+    @ViewChild('recentActivityDataGrid') recentActivityDataGrid: GridComponent;
+    @ViewChild('ncActivityDataGrid') ncActivityDataGrid: GridComponent;
+    @ViewChild('operatorSkillsDataGrid') operatorSkillsDataGrid: GridComponent;
     @ViewChild('workAssignmentsDataGrid') workAssignmentsDataGrid: GridComponent;
+    
+
+    sfeDashboardGridHelper: GridHelper;
+    recentActivityGridHelper: GridHelper;
+    ncActivityGridHelper: GridHelper;
+    operatorSkillsGridHelper: GridHelper;
+    workAssignmentsGridHelper: GridHelper;
+
+    workAssignmentsGridData: SFEDashboardWorkAssignmentsDataDTO[];
+    currentSelectedWorkAssignmentRecord: any;
+    operatorClicked: boolean;
+    operatorGridData: SFEDashboardOperatorDataDTO[];
+    recentActivityGridData: SFEDashboardRecentActivityDataDTO[];
+    operatorNCGridData: SFEDashboardNcActivityDataDTO[];
+    operatorSkillsGridData: SFEDashboardSkillsDataDTO[];
+    IsVisible: boolean;
+
+    skillPersonnelFindForm = new LazyLoadedChildHelper<SkillPersonnelFindFormComponent>();
+    @ViewChild(SkillPersonnelFindFormComponent) set skillPersonnelFindFormInit(e: SkillPersonnelFindFormComponent) {
+        this.skillPersonnelFindForm.componentSetter(e);
+    }
+
+    @ViewChild(TipInfoDrilldownComponent) infoDrilldown: TipInfoDrilldownComponent;
 
     constructor(sfeDashboardService: SfeDashboardService, dataService: DataService, sfeDashboardDomain: SfeDashboardDomain,
                 messageDialogBoxAngularService: MessageDialogBoxAngularService, uiRouter: UIRouter, tipSharedService: TipSharedService) {
@@ -74,6 +115,14 @@ export class SfeDashboard extends BaseComponentController implements OnInit, OnD
         this.messageDialogBoxAngularService = messageDialogBoxAngularService;
         this.uiRouter = uiRouter;
         this.vari = this.dataService.languageObject;
+    }
+
+    ngAfterViewInit(): void {
+        this.sfeDashboardGridHelper = new GridHelper(this.dataService, this.sfeDashboardGridContainer, this.sfeDashboardGridGenericName, this.sfeDashboardDataGrid.getGridInstance());
+        this.recentActivityGridHelper = new GridHelper(this.dataService, this.recentActivityGridContainer, this.recentActivityGridGenericName, this.recentActivityDataGrid.getGridInstance());
+        this.ncActivityGridHelper = new GridHelper(this.dataService, this.ncActivityGridContainer, this.ncActivityGridGenericName, this.ncActivityDataGrid.getGridInstance()); 
+        this.operatorSkillsGridHelper = new GridHelper(this.dataService, this.operatorSkillsGridContainer, this.operatorSkillsGridGenericName, this.operatorSkillsDataGrid.getGridInstance()); 
+        this.workAssignmentsGridHelper = new GridHelper(this.dataService, this.workAssignmentsGridContainer, this.workAssignmentsGridGenericName, this.workAssignmentsDataGrid.getGridInstance()); 
     }
 
     ngOnInit(): void {
@@ -93,7 +142,7 @@ export class SfeDashboard extends BaseComponentController implements OnInit, OnD
             this.initLanguage();
         }
 
-        this.recentActivityGridContainter = 'sfeRecentActivityGridContainer';
+        this.recentActivityGridContainer = 'sfeRecentActivityGridContainer';
         this.recentActivityGridGenericName = 'sfeRecentActivityGrid';
         this.recentActivityGridCanEdit = false;
         this.recentActivityGridCanDelete = true;
@@ -103,12 +152,12 @@ export class SfeDashboard extends BaseComponentController implements OnInit, OnD
         this.sfeDashboardGridCanEdit = false;
         this.sfeDashboardGridCanDelete = true;
 
-        this.ncActivityGridContainter = 'sfeNcActivityGridContainer';
+        this.ncActivityGridContainer = 'sfeNcActivityGridContainer';
         this.ncActivityGridGenericName = 'sfeNcActivityGridGenericName';
         this.ncActivityGridCanEdit = true;
         this.ncActivityGridCanDelete = false;
 
-        this.operatorSkillsGridContainter = 'sfeOperatorSkillsGridContainer';
+        this.operatorSkillsGridContainer = 'sfeOperatorSkillsGridContainer';
         this.operatorSkillsGridGenericName = 'sfeOperatorSkillsGridGenericName';
         this.operatorSkillsGridCanEdit = true;
         this.operatorSkillsGridCanDelete = false;
@@ -124,25 +173,26 @@ export class SfeDashboard extends BaseComponentController implements OnInit, OnD
         this.approvalGroupAssginedGridData = [];
         this.totalDashboardAssingedRecord = [];
         //$scope.IsVisible = false; //TODO
+        this.IsVisible = false;
         this.currentSelectedOperatorFromOperatorGrid = null;
         this.selectedInterval = "7D";
 
-        // this.subscribeToEventQueueService(this.domain, 'LANGUAGE_READY', ()=> {
-        //     self.vari = self.dataService.returnLanguage();
-        //     self.workAssignmentsGridConfig = self.getWorkAssignmentsGridConfig(self);
-        //     self.operatorStatusGridConfig = self.getOperatorStatusGridConfig(self);
-        //     self.recentActivityGridConfig = self.getRecentActivityGridConfig(self);
-        //     self.ncActivityGridConfig = self.getNcActivityGridConfig(self);
-        //     self.operatorSkillsGridConfig = self.getOperatorSkillsGridConfig(self);
-        // });
+        this.subscribeToEventQueueService(this.domain, 'LANGUAGE_READY', ()=> {
+            self.vari = self.dataService.returnLanguage();
+            self.workAssignmentsGridConfig = self.getWorkAssignmentsGridConfig();
+            self.operatorStatusGridConfig = self.getOperatorStatusGridConfig();
+            self.recentActivityGridConfig = self.getRecentActivityGridConfig();
+            self.ncActivityGridConfig = self.getNcActivityGridConfig();
+            self.operatorSkillsGridConfig = self.getOperatorSkillsGridConfig();
+        });
 
-        // if (self.vari) {
-        //     self.workAssignmentsGridConfig = self.getWorkAssignmentsGridConfig(self);
-        //     self.operatorStatusGridConfig = self.getOperatorStatusGridConfig(self);
-        //     self.recentActivityGridConfig = self.getRecentActivityGridConfig(self);
-        //     self.ncActivityGridConfig = self.getNcActivityGridConfig(self);
-        //     self.operatorSkillsGridConfig = self.getOperatorSkillsGridConfig(self);
-        // }
+        if (self.vari) {
+            self.workAssignmentsGridConfig = self.getWorkAssignmentsGridConfig();
+            self.operatorStatusGridConfig = self.getOperatorStatusGridConfig();
+            self.recentActivityGridConfig = self.getRecentActivityGridConfig();
+            self.ncActivityGridConfig = self.getNcActivityGridConfig();
+            self.operatorSkillsGridConfig = self.getOperatorSkillsGridConfig();
+        }
 
         this.subscribeToEventQueueService(this.domain, 'UPDATE_LANG', ()=> {
             self.vari = self.dataService.returnLanguage();
@@ -170,8 +220,8 @@ export class SfeDashboard extends BaseComponentController implements OnInit, OnD
                 "dxDataGrid-noDataText":         "No data"
             }
         });
-        // this.loadWorkAssignments();
-        // this.loadOperatorStatusGrid();
+        this.loadWorkAssignments();
+        this.loadOperatorStatusGrid();
     }
 
     ngOnDestroy(): void {
@@ -182,400 +232,393 @@ export class SfeDashboard extends BaseComponentController implements OnInit, OnD
         this.operatorData = this.domain.operatorData;
     }
 
-    // getOperatorStatusGridConfig(self) {
-    //     let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
-    //     gridConfig.columns = this.sfedashboardService.getOperatorStatusGridColumns(this.vari[0], self, this.scope, self.$compile );
-    //     gridConfig.editing = {
-    //         "mode": 'cell'
-    //     };
-    //     gridConfig.rowDragging = {
-    //         "allowReordering": false
-    //         // "onReorder":       function(e) {
-    //         //     self.reorderTrendGrid(e.toIndex, e.fromIndex, self);
-    //         // }
-    //     };
-    //     let superOnContentReady = gridConfig.onContentReady;
-    //     gridConfig.onContentReady = (e) => {
-    //         $log.info('onContentReady', e);
-    //         superOnContentReady(e);
-    //     };
+    getOperatorStatusGridConfig() {
+        let gridConfig = GridComponent.getGridDefaultConfig(this.sfeDashboardGridContainer); //Load default config from Grid Component
+        gridConfig.columns = this.sfeDashboardService.getOperatorStatusGridColumns(this.vari[0]);
+        gridConfig.editing = {
+            "mode": 'cell'
+        };
+        gridConfig.rowDragging = {
+            "allowReordering": false
+            // "onReorder":       function(e) {
+            //     self.reorderTrendGrid(e.toIndex, e.fromIndex, self);
+            // }
+        };
+        let superOnContentReady = gridConfig.onContentReady;
+        gridConfig.onContentReady = (e) => {
+            $log.info('onContentReady', e);
+            superOnContentReady(e);
+        };
 
-    //     gridConfig.height = 300;
+        gridConfig.height = 300;
 
-    //     gridConfig.onRowClick = (e) => {
-    //         $log.info('onRowClick', e);
-    //         this.currentSelectedOperatorFromOperatorGrid = lodash.get(e, 'data.operator');
-    //         this.loadGridsDataForSelectedTimeFrame();
-    //     };
+        gridConfig.onRowClick = (e) => {
+            $log.info('onRowClick', e);
+            this.currentSelectedOperatorFromOperatorGrid = lodash.get(e, 'data.operator');
+            this.loadGridsDataForSelectedTimeFrame();
+        };
 
-    //     gridConfig.onCellClick = (e) => {
-    //         if ((e.data && e.data.operator != null)) {
-    //             e.component.columnOption("operator", "allowEditing", true);
-    //         } else {
-    //             e.component.columnOption("operator", "allowEditing", false);
-    //         }
-    //     };
+        gridConfig.onCellClick = (e) => {
+            if ((e.data && e.data.operator != null)) {
+                e.component.columnOption("operator", "allowEditing", true);
+            } else {
+                e.component.columnOption("operator", "allowEditing", false);
+            }
+        };
+        gridConfig.stateStoring = this.sfeDashboardGridHelper.initGridStateStoring();
+        gridConfig.toolbar = this.sfeDashboardGridHelper.getToolBarConfig(gridConfig.columns);
+        return gridConfig;
+    }
 
-    //     gridConfig.stateStoring = initGridStateStoring(self, self.sfeDashboardGridContainer, self.sfeDashboardGridGenericName);
-    //     gridConfig.onToolbarPreparing = ( e ) => {
-    //         getToolBarConfig( e, self, self.sfeDashboardGridContainer, self.sfeDashboardGridGenericName, self.gridConfigList, self.vari[0] );
-    //     };
-    //     return gridConfig;
-    // }
+    getRecentActivityGridConfig() {
+        let gridConfig = GridComponent.getGridDefaultConfig(this.recentActivityGridContainer); //Load default config from Grid Component
+        gridConfig.columns = this.sfeDashboardService.getOperatorRecentActivityGridColumns(this.vari[0]);
+        gridConfig.editing.allowUpdating = this.recentActivityGridCanEdit;
+        gridConfig.rowDragging = {
+            "allowReordering": false,
+            // "onReorder":       function(e) {
+            //     self.reorderRecentActivityGrid(e.toIndex, e.fromIndex, self);
+            // }
+        };
+        let superOnContentReady = gridConfig.onContentReady;
+        gridConfig.onContentReady = (e) => {
+            $log.info('onContentReady', e);
+            superOnContentReady(e);
+        };
+        gridConfig.height = 500;
+        gridConfig.stateStoring = this.recentActivityGridHelper.initGridStateStoring();
+        gridConfig.toolbar = this.recentActivityGridHelper.getToolBarConfig(gridConfig.columns);
+        return gridConfig;
+    }
 
-    // getRecentActivityGridConfig(self) {
-    //     let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
-    //     gridConfig.columns = this.sfedashboardService.getOperatorRecentActivityGridColumns(this.vari[0], self, this.scope, self.$compile);
+    getNcActivityGridConfig() {
+        let gridConfig = GridComponent.getGridDefaultConfig(this.ncActivityGridContainer); //Load default config from Grid Component
+        gridConfig.columns = this.sfeDashboardService.getOperatorNcActivityGridColumns(this.vari[0]);
+        gridConfig.editing.allowUpdating = this.ncActivityGridCanEdit;
+        gridConfig.rowDragging = {
+            "allowReordering": false,
+            // "onReorder":       function(e) {
+            //     self.reorderRecentActivityGrid(e.toIndex, e.fromIndex, self);
+            // }
+        };
+        let superOnContentReady = gridConfig.onContentReady;
+        gridConfig.onContentReady = (e) => {
+            $log.info('onContentReady', e);
+            superOnContentReady(e);
+        };
+        gridConfig.height = 500;
+        gridConfig.stateStoring = this.ncActivityGridHelper.initGridStateStoring();
+        gridConfig.toolbar = this.ncActivityGridHelper.getToolBarConfig(gridConfig.columns);
+        return gridConfig;
+    }
 
-    //     gridConfig.rowDragging = {
-    //         "allowReordering": false,
-    //         // "onReorder":       function(e) {
-    //         //     self.reorderRecentActivityGrid(e.toIndex, e.fromIndex, self);
-    //         // }
-    //     };
-    //     let superOnContentReady = gridConfig.onContentReady;
-    //     gridConfig.onContentReady = (e) => {
-    //         $log.info('onContentReady', e);
-    //         superOnContentReady(e);
-    //     };
-    //     gridConfig.height = 500;
-    //     gridConfig.stateStoring = initGridStateStoring(self, self.recentActivityGridContainter, self.recentActivityGridGenericName);
-    //     gridConfig.onToolbarPreparing = ( e ) => {
-    //         getToolBarConfig( e, self, self.recentActivityGridContainter, self.recentActivityGridGenericName, self.gridConfigList, self.vari[0] );
-    //     };
-    //     return gridConfig;
-    // }
+    getOperatorSkillsGridConfig() {
+        let gridConfig = GridComponent.getGridDefaultConfig(this.operatorSkillsGridContainer); //Load default config from Grid Component
+        gridConfig.columns = this.sfeDashboardService.getOperatorSkillsGridColumns(this.vari[0]);
+        gridConfig.editing.allowUpdating = this.operatorSkillsGridCanEdit;
+        gridConfig.columnAutoWidth = true;
+        gridConfig.wordWrapEnabled = true;
+        gridConfig.selection = { "mode": 'single' };
+        gridConfig.export = {
+            "enabled": true
+        };
+        gridConfig.paging = {
+            "enabled": false
+        };
+        gridConfig.scrolling = {
+            "mode": "virtual"
+        };
+        gridConfig.rowDragging = {
+            "allowReordering": false,
+            // "onReorder":       function(e) {
+            //     self.reorderRecentActivityGrid(e.toIndex, e.fromIndex, self);
+            // }
+        };
+        let superOnContentReady = gridConfig.onContentReady;
+        gridConfig.onContentReady = (e) => {
+            $log.info('onContentReady', e);
+            superOnContentReady(e);
+        };
+        gridConfig.height = 300;
+        gridConfig.stateStoring = this.operatorSkillsGridHelper.initGridStateStoring();
+        gridConfig.toolbar = this.operatorSkillsGridHelper.getToolBarConfig(gridConfig.columns);
+        return gridConfig;
+    }
 
-    // getNcActivityGridConfig(self) {
-    //     let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
-    //     gridConfig.columns = this.sfedashboardService.getOperatorNcActivityGridColumns(this.vari[0], self, this.scope, self.$compile);
+    getWorkAssignmentsGridConfig() {
+        let gridConfig = GridComponent.getGridDefaultConfig(this.workAssignmentsGridContainer); //Load default config from Grid Component
+        gridConfig.columns = this.sfeDashboardService.getWorkAssignmentsGridColumns(this.vari[0]);
+        gridConfig.editing.allowUpdating = this.workAssignmentsGridCanEdit;
+        gridConfig.columnAutoWidth = true;
+        gridConfig.wordWrapEnabled = true;
+        gridConfig.selection = { "mode": 'single' };
+        gridConfig.export = {
+            "enabled": true
+        };
+        gridConfig.paging = {
+            "enabled": false
+        };
+        gridConfig.scrolling = {
+            "mode": "virtual"
+        };
 
-    //     gridConfig.rowDragging = {
-    //         "allowReordering": false,
-    //         // "onReorder":       function(e) {
-    //         //     self.reorderRecentActivityGrid(e.toIndex, e.fromIndex, self);
-    //         // }
-    //     };
-    //     let superOnContentReady = gridConfig.onContentReady;
-    //     gridConfig.onContentReady = (e) => {
-    //         $log.info('onContentReady', e);
-    //         superOnContentReady(e);
-    //     };
-    //     gridConfig.height = 500;
-    //     gridConfig.stateStoring = initGridStateStoring(self, self.ncActivityGridContainter, self.ncActivityGridGenericName);
-    //     gridConfig.onToolbarPreparing = ( e ) => {
-    //         getToolBarConfig( e, self, self.ncActivityGridContainter, self.ncActivityGridGenericName, self.gridConfigList, self.vari[0] );
-    //     };
-    //     return gridConfig;
-    // }
+        gridConfig.rowDragging = {
+            "allowReordering": false,
+            // "onReorder":       function(e) {
+            //     self.reorderRecentActivityGrid(e.toIndex, e.fromIndex, self);
+            // }
+        };
+        gridConfig.editing = {
+            "mode":          'cell',
+            "allowUpdating": false,
+        };
+        let superOnContentReady = gridConfig.onContentReady;
+        gridConfig.onContentReady = (e) => {
+            $log.info('onContentReady', e);
+            superOnContentReady(e);
+            if (this.workAssignmentsGridData && this.workAssignmentsGridData.length > 0) {
+                let selectedRowKeys = e.component.getSelectedRowKeys();
+                let lastSelectedRow = this.currentSelectedWorkAssignmentRecord;
+                if (selectedRowKeys.length == 0 && (lastSelectedRow == null || lodash.isEqual(lastSelectedRow, {}))) {
+                    e.component.selectRowsByIndexes([0]);
+                    this.currentSelectedWorkAssignmentRecord = e.component.getSelectedRowsData()[0];
+                } else {
+                    e.component.selectRows(this.currentSelectedWorkAssignmentRecord, false);
+                }
+            }
+        };
 
-    // getOperatorSkillsGridConfig(self) {
-    //     let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
-    //     gridConfig.columns = this.sfedashboardService.getOperatorSkillsGridColumns(this.vari[0], self, this.scope, self.$compile);
-    //     gridConfig.columnAutoWidth = true;
-    //     gridConfig.wordWrapEnabled = true;
-    //     gridConfig.selection = { "mode": 'single' };
-    //     gridConfig.export = {
-    //         "enabled": true
-    //     };
-    //     gridConfig.paging = {
-    //         "enabled": false
-    //     };
-    //     gridConfig.scrolling = {
-    //         "mode": "virtual"
-    //     };
-    //     gridConfig.rowDragging = {
-    //         "allowReordering": false,
-    //         // "onReorder":       function(e) {
-    //         //     self.reorderRecentActivityGrid(e.toIndex, e.fromIndex, self);
-    //         // }
-    //     };
-    //     let superOnContentReady = gridConfig.onContentReady;
-    //     gridConfig.onContentReady = (e) => {
-    //         $log.info('onContentReady', e);
-    //         superOnContentReady(e);
-    //     };
-    //     gridConfig.height = 300;
-    //     gridConfig.stateStoring = initGridStateStoring(self, self.operatorSkillsGridContainter, self.operatorSkillsGridGenericName);
-    //     gridConfig.onToolbarPreparing = ( e ) => {
-    //         getToolBarConfig( e, self, self.operatorSkillsGridContainter, self.operatorSkillsGridGenericName, self.gridConfigList, self.vari[0] );
-    //     };
-    //     return gridConfig;
-    // }
+        gridConfig.onSelectionChanged = (e) => {
+            if (e.selectedRowKeys.length > 0) {
+                if (!this.isWorkAssignmentDataEdited) {
+                    this.currentSelectedWorkAssignmentRecord = e.selectedRowKeys[0];
+                } else if (this.currentSelectedWorkAssignmentRecord != e.selectedRowKeys[0]) {
+                    e.component.selectRows([ this.currentSelectedWorkAssignmentRecord ], false);
+                }
+            }
+        };
 
-    // getWorkAssignmentsGridConfig(self) {
-    //     let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
-    //     gridConfig.columns = this.sfedashboardService.getWorkAssignmentsGridColumns(this.vari[0], self, this.scope, self.$compile);
-    //     gridConfig.columnAutoWidth = true;
-    //     gridConfig.wordWrapEnabled = true;
-    //     gridConfig.selection = { "mode": 'single' };
-    //     gridConfig.export = {
-    //         "enabled": true
-    //     };
-    //     gridConfig.paging = {
-    //         "enabled": false
-    //     };
-    //     gridConfig.scrolling = {
-    //         "mode": "virtual"
-    //     };
+        gridConfig.onRowClick = (e) => {
+            $log.info('onRowClick', e);
+            if (!this.isWorkAssignmentDataEdited && e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                this.currentSelectedWorkAssignmentRecord = e.data;
+                this.changeSelectedRow();
+            }
+        };
 
-    //     gridConfig.rowDragging = {
-    //         "allowReordering": false,
-    //         // "onReorder":       function(e) {
-    //         //     self.reorderRecentActivityGrid(e.toIndex, e.fromIndex, self);
-    //         // }
-    //     };
-    //     gridConfig.editing = {
-    //         "mode":          'cell',
-    //         "allowUpdating": false,
-    //     };
-    //     let superOnContentReady = gridConfig.onContentReady;
-    //     gridConfig.onContentReady = (e) => {
-    //         $log.info('onContentReady', e);
-    //         superOnContentReady(e);
-    //         if (this.workAssignmentsGridData && this.workAssignmentsGridData.length > 0) {
-    //             let selectedRowKeys = e.component.getSelectedRowKeys();
-    //             let lastSelectedRow = this.currentSelectedWorkAssignmentRecord;
-    //             if (selectedRowKeys.length == 0 && (lastSelectedRow == null || angular.equals(lastSelectedRow, {}))) {
-    //                 e.component.selectRowsByIndexes(0);
-    //                 this.currentSelectedWorkAssignmentRecord = e.component.getSelectedRowsData()[0];
-    //             } else {
-    //                 e.component.selectRows(this.currentSelectedWorkAssignmentRecord, false);
-    //             }
-    //         }
-    //     };
+        gridConfig.onEditingStart = (e) => {
+            if (this.currentSelectedWorkAssignmentRecord != e.data && this.isWorkAssignmentDataEdited) {
+                e.cancel = true;
+            } else {
+                this.currentSelectedWorkAssignmentRecord = e.data;
+                this.changeSelectedRow();
+            }
+        };
 
-    //     gridConfig.onSelectionChanged = (e) => {
-    //         if (e.selectedRowKeys.length > 0) {
-    //             if (!this.isWorkAssignmentDataEdited) {
-    //                 this.currentSelectedWorkAssignmentRecord = e.selectedRowKeys[0];
-    //             } else if (this.currentSelectedWorkAssignmentRecord != e.selectedRowKeys[0]) {
-    //                 e.component.selectRows([ this.currentSelectedWorkAssignmentRecord ], false);
-    //             }
-    //         }
-    //     };
+        gridConfig.onEditorPreparing = (e) => {
+            $log.info('onEditorPreparing', e);
+            if (e.dataField == 'operator' && e.row && e.row.rowType == 'data') {
+                e.editorOptions.onValueChanged = (args) => {
+                    e.row.data.operator = args.value;
+                    this.dataChanged();
+                };
+            }
+        };
+        gridConfig.height = 300;
+        gridConfig.stateStoring = this.workAssignmentsGridHelper.initGridStateStoring();
+        gridConfig.toolbar = this.workAssignmentsGridHelper.getToolBarConfig(gridConfig.columns);
+        return gridConfig;
+    }
 
-    //     gridConfig.onRowClick = (e) => {
-    //         $log.info('onRowClick', e);
-    //         if (!this.isWorkAssignmentDataEdited && e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
-    //             this.currentSelectedWorkAssignmentRecord = e.data;
-    //             this.changeSelectedRow();
-    //         }
-    //     };
+    intervalForRetrivingGridsData(interval) {
+        this.selectedInterval = interval;
+        this.loadGridsDataForSelectedTimeFrame();
+    }
 
-    //     gridConfig.onEditingStart = (e) => {
-    //         if (this.currentSelectedWorkAssignmentRecord != e.data && this.isWorkAssignmentDataEdited) {
-    //             e.cancel = true;
-    //         } else {
-    //             this.currentSelectedWorkAssignmentRecord = e.data;
-    //             this.changeSelectedRow();
-    //         }
-    //     };
+    loadOperatorStatusGrid() {
+        var self = this;
+        let params: SFEDashboardOperatorRequestDTO = {
+            "loginid":      this.userData.loginId,
+            "businessUnit": this.userData.businessUnit,
+            "interval":     "3M"
+        };
+        self.operatorClicked = true;
+        this.sfeDashboardService.getOperatorStatus(params).subscribe(data => {
+            if (data.message) {
+                this.warningMessage = data.message;
+                this.messageDialogBoxAngularService.show(this.warningMessage, MESSAGE_DIALOG_BOX.OK);
+            } else if (data.sfeOperatorDataList) {
+                self.operatorGridData = data.sfeOperatorDataList;
+            }
+        });
+    }
 
-    //     gridConfig.onEditorPreparing = (e) => {
-    //         $log.info('onEditorPreparing', e);
-    //         if (e.dataField == 'operator' && e.row && e.row.rowType == 'data') {
-    //             e.editorOptions.onValueChanged = (args) => {
-    //                 e.row.data.operator = args.value;
-    //                 this.dataChanged();
-    //             };
-    //         }
-    //     };
+    loadWorkAssignments() {
+        let self = this;
+        this.isWorkAssignmentDataEdited = false;
+        let params: SFEDashboardOperatorRequestDTO = {
+            "loginid":      this.userData.loginId,
+            "businessUnit": this.userData.businessUnit,
+            "interval":     "3M"
+        };
+        this.sfeDashboardService.getWorkAssignments(params).subscribe(data => {
+            if (data.message) {
+                this.warningMessage = data.message;
+                this.messageDialogBoxAngularService.show(this.warningMessage, MESSAGE_DIALOG_BOX.OK);
+            } else if (data.sfeWorkAssignmentsDataList) {
+                this.isWorkAssignmentDataEdited = false;
+                //  this.operatorData.operatorPk = data.sfeWorkAssignmentsDataList.setWorkOrderOperationStepsPk;
+                self.workAssignmentsGridData = data.sfeWorkAssignmentsDataList;
+            }
+        });
+    }
 
-    //     gridConfig.height = 300;
-    //     gridConfig.stateStoring = initGridStateStoring(self, self.workAssignmentsGridContainer, self.workAssignmentsGridGenericName);
-    //     gridConfig.onToolbarPreparing = ( e ) => {
-    //         getToolBarConfig( e, self, self.workAssignmentsGridContainer, self.workAssignmentsGridGenericName, self.gridConfigList, self.vari[0] );
-    //     };
-    //     return gridConfig;
-    // }
+    skillPersonnelFindFormGridClickOK(skillPersonnelData) {
+        hideModal("#skillPersonnelQuery"); //TODO does not exist in html
+        let rowIndex = this.currentSelectedWorkAssignmentRecord ? this.workAssignmentsGridData.indexOf(this.currentSelectedWorkAssignmentRecord) : -1;
+        if (skillPersonnelData && rowIndex > -1) {
+            this.workAssignmentsGridData[rowIndex].operator = skillPersonnelData.loginId;
+            this.dataChanged();
+            this.changeSelectedRow();
+        }
+    }
 
-    // intervalForRetrivingGridsData(interval) {
-    //     this.selectedInterval = interval;
-    //     this.loadGridsDataForSelectedTimeFrame();
-    // }
-
-    // loadOperatorStatusGrid() {
-    //     var self = this;
-    //     let params = {
-    //         "loginid":      this.userData.loginId,
-    //         "businessUnit": this.userData.businessUnit,
-    //         "interval":     "3M"
-    //     };
-    //     self.operatorClicked = true;
-    //     this.sfedashboardService.getOperatorStatus(params).then(data => {
-    //         if (data.message) {
-    //             this.warningMessage = data.message;
-    //             angular.element("#warningMess").modal("show");
-    //         } else if (data.sfeOperatorDataList) {
-    //             self.operatorGridData = data.sfeOperatorDataList;
-    //         }
-    //     });
-    // }
-    // loadWorkAssignments() {
-    //     var self = this;
-    //     this.isWorkAssignmentDataEdited = false;
-    //     let params = {
-    //         "loginid":      this.userData.loginId,
-    //         "businessUnit": this.userData.businessUnit,
-    //         "interval":     "3M"
-    //     };
-    //     this.sfedashboardService.getWorkAssignments(params).then(data => {
-    //         if (data.message) {
-    //             this.warningMessage = data.message;
-    //             angular.element("#warningMess").modal("show");
-    //         } else if (data.sfeWorkAssignmentsDataList) {
-    //             this.isWorkAssignmentDataEdited = false;
-    //             //  this.operatorData.operatorPk = data.sfeWorkAssignmentsDataList.setWorkOrderOperationStepsPk;
-    //             self.workAssignmentsGridData = data.sfeWorkAssignmentsDataList;
-    //         }
-    //     });
-    // }
-
-    // skillPersonnelFindFormGridClickOK(skillPersonnelData) {
-    //     angular.element("#skillPersonnelQuery").modal("hide");
-    //     let rowIndex = this.currentSelectedWorkAssignmentRecord ? this.workAssignmentsGridData.indexOf(this.currentSelectedWorkAssignmentRecord) : -1;
-    //     if (skillPersonnelData && rowIndex > -1) {
-    //         this.workAssignmentsGridData[rowIndex].operator = skillPersonnelData.loginId;
-    //         this.dataChanged();
-    //         this.changeSelectedRow();
-    //     }
-    // }
-
-    // changeSelectedRow() {
-    //     let dataGrid = getGridInstance(this.workAssignmentsGridContainer);
-    //     dataGrid.selectRows(this.currentSelectedWorkAssignmentRecord, false);
-    // }
+    changeSelectedRow() {
+        let dataGrid = this.workAssignmentsDataGrid.getGridInstance();
+        dataGrid.selectRows(this.currentSelectedWorkAssignmentRecord, false);
+    }
 
     dataChanged () {
         this.isWorkAssignmentDataEdited = true;
     }
 
-    // cancelChange() {
-    //     this.loadWorkAssignments();
-    // }
+    cancelChange() {
+        this.loadWorkAssignments();
+    }
 
-    // loadGridsDataForSelectedTimeFrame() {
-    //     this.scope.IsVisible = true;
-    //     let params = {
-    //         "loginid":      this.currentSelectedOperatorFromOperatorGrid,
-    //         "businessUnit": this.userData.businessUnit,
-    //         "interval":     this.selectedInterval
-    //     };
-    //     //Load operator related grids one by one
-    //     let promise1 = this.getOperatorRecentActivity(params);
-    //     let promise2 = this.getOperatorNcActivity(params);
-    //     let promise3 = this.getOperatorSkills(params);
+    loadGridsDataForSelectedTimeFrame() {
+        //this.scope.IsVisible = true; //TODO
+        this.IsVisible = true;
+        let params = {
+            "loginid":      this.currentSelectedOperatorFromOperatorGrid,
+            "businessUnit": this.userData.businessUnit,
+            "interval":     this.selectedInterval
+        };
+        //Load operator related grids one by one
+        let promise1 = this.getOperatorRecentActivity(params); //TODO does not return anything.
+        let promise2 = this.getOperatorNcActivity(params);
+        let promise3 = this.getOperatorSkills(params);
 
-    //     Promise.all([ promise1, promise2, promise3 ]).then(data => {
-    //         $log.info('Operator Dashboard Grid: ', data);
-    //     });
-    // }
+        Promise.all([ promise1, promise2, promise3 ]).then(data => { //TODO what is the use?
+            $log.info('Operator Dashboard Grid: ', data);
+        });
+    }
 
-    // loadOperatorGrid(rowIndex, operator) {
-    //     var self = this;
-    //     this.scope.IsVisible = true;
-    //     let datagrid = getGridInstance(this.sfeDashboardGridContainer);
-    //     let key = datagrid.getKeyByRowIndex(rowIndex);
-    //     if (key) {
-    //         datagrid.byKey(key).then(data => {
-    //             setTimeout(() => { // Timeout will push the execution until find form is loaded in DOM
-    //                 let params = {
-    //                     "loginid":      data[operator],
-    //                     "businessUnit": this.userData.businessUnit
-    //                 };
-    //                 //Load operator related grids one by one
-    //                 let promise1 = this.getOperatorRecentActivity(params);
-    //                 let promise2 = this.getOperatorNcActivity(params);
-    //                 let promise3 = this.getOperatorSkills(params);
+    loadOperatorGrid(rowIndex, operator) {
+        //this.scope.IsVisible = true; //TODO
+        this.IsVisible = true;
+        let datagrid = this.sfeDashboardDataGrid.getGridInstance();
+        let key = datagrid.getKeyByRowIndex(rowIndex);
+        if (key) {
+            datagrid.byKey(key).then(data => {
+                setTimeout(() => { // Timeout will push the execution until find form is loaded in DOM
+                    let params = {
+                        "loginid":      data[operator],
+                        "businessUnit": this.userData.businessUnit
+                    };
+                    //Load operator related grids one by one
+                    let promise1 = this.getOperatorRecentActivity(params);
+                    let promise2 = this.getOperatorNcActivity(params);
+                    let promise3 = this.getOperatorSkills(params);
 
-    //                 Promise.all([ promise1, promise2, promise3 ]).then(data => {
-    //                     $log.info('Operator Dashboard Grid: ', data);
-    //                 });
-    //             }, 0);
-    //         });
-    //     }
-    // }
+                    Promise.all([ promise1, promise2, promise3 ]).then(data => {
+                        $log.info('Operator Dashboard Grid: ', data);
+                    });
+                }, 0);
+            });
+        }
+    }
 
-    // getOperatorRecentActivity(params) {
-    //     var self = this;
-    //     this.scope.IsVisible = true;
-    //     this.sfedashboardService.getOperatorRecentActivity(params).then(data => {
-    //         if (data.message) {
-    //             this.warningMessage = data.message;
-    //             angular.element("#warningMess").modal("show");
-    //         } else if (data.sfeRecentActivityDataList) {
-    //             self.recentActivityGridData = data.sfeRecentActivityDataList;
-    //         }
-    //     });
-    // }
-    // getOperatorNcActivity(params) {
-    //     var self = this;
-    //     this.scope.IsVisible = true;
-    //     this.sfedashboardService.getOperatorNcActivity(params).then(data => {
-    //         if (data.message) {
-    //             this.warningMessage = data.message;
-    //             angular.element("#warningMess").modal("show");
-    //         } else if (data.sfeNcActivityDataList) {
-    //             self.operatorNCGridData = data.sfeNcActivityDataList;
-    //         }
-    //     });
-    // }
-    // getOperatorSkills(params) {
-    //     var self = this;
-    //     this.scope.IsVisible = true;
-    //     this.sfedashboardService.getOperatorSkills(params).then(data => {
-    //         if (data.message) {
-    //             this.warningMessage = data.message;
-    //             angular.element("#warningMess").modal("show");
-    //         } else if (data.sfeSkillsDataList) {
-    //             self.operatorSkillsGridData = data.sfeSkillsDataList;
-    //         }
-    //     });
-    // }
+    getOperatorRecentActivity(params) {
+        var self = this;
+        //this.scope.IsVisible = true; //TODO
+        this.IsVisible = true;
+        this.sfeDashboardService.getOperatorRecentActivity(params).subscribe(data => {
+            if (data.message) {
+                this.warningMessage = data.message;
+                this.messageDialogBoxAngularService.show(this.warningMessage, MESSAGE_DIALOG_BOX.OK);
+            } else if (data.sfeRecentActivityDataList) {
+                self.recentActivityGridData = data.sfeRecentActivityDataList;
+            }
+        });
+    }
 
-    // drilldownOperator() {
-    //     this.findFormLoaded.infoDrillDown = true;
-    //     setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
-    //         this.viewInfoDrilldown(this.domain.getOperatorRecord().operator, this.vari[0].ASSIGNED_TO, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
-    //     }, 0);
-    // }
+    getOperatorNcActivity(params) {
+        var self = this;
+        // this.scope.IsVisible = true; TODO
+        this.sfeDashboardService.getOperatorNcActivity(params).subscribe(data => {
+            if (data.message) {
+                this.warningMessage = data.message;
+                this.messageDialogBoxAngularService.show(this.warningMessage, MESSAGE_DIALOG_BOX.OK);
+            } else if (data.sfeNcActivityDataList) {
+                self.operatorNCGridData = data.sfeNcActivityDataList;
+            }
+        });
+    }
 
-    // openSkillPersonnelFindFormModal(workAssignmentPk) {
-    //     this.findFormLoaded.skillPersonnelFindForm = true;
-    //     let currentRecordPk = lodash.get(this, 'currentSelectedWorkAssignmentRecord.workOrderOperationStepsPk');
-    //     if (this.isWorkAssignmentDataEdited && currentRecordPk != workAssignmentPk) {
-    //         return;
-    //     }
-    //     this.currentSelectedWorkAssignmentRecord = this.workAssignmentsGridData.find(item => item.workOrderOperationStepsPk == workAssignmentPk);
+    getOperatorSkills(params) {
+        var self = this;
+        //this.scope.IsVisible = true; //TODO
+        this.IsVisible = true;
+        this.sfeDashboardService.getOperatorSkills(params).subscribe(data => {
+            if (data.message) {
+                this.warningMessage = data.message;
+                this.messageDialogBoxAngularService.show(this.warningMessage, MESSAGE_DIALOG_BOX.OK);
+            } else if (data.sfeSkillsDataList) {
+                self.operatorSkillsGridData = data.sfeSkillsDataList;
+            }
+        });
+    }
 
-    //     let params = {
-    //         "skillLevelList":     this.getSkillLevelListFromCommaSeparatedString(this.currentSelectedWorkAssignmentRecord.skillsRequired),
-    //         "businessUnit":       this.userData.businessUnit,
-    //         "operationType":      this.currentSelectedWorkAssignmentRecord.operationType,
-    //         "isFromSfeDashboard": true
-    //     };
-    //     this.timeout( () => {
-    //         openSkillPersonnelFindForm(this, params);
-    //     }, 0);
-    // }
+    drilldownOperator() {
+        this.infoDrilldown.viewInfoDrilldown(this.domain.getOperatorRecord().operator, this.vari[0].ASSIGNED_TO, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
+    }
 
-    // clearOperatorInWorkAssignmentGrid(workAssignmentPk) {
-    //     let currentRecordPk = lodash.get(this, 'currentSelectedWorkAssignmentRecord.workOrderOperationStepsPk');
-    //     if (this.isWorkAssignmentDataEdited && currentRecordPk != workAssignmentPk) {
-    //         return;
-    //     }
-    //     this.currentSelectedWorkAssignmentRecord = this.workAssignmentsGridData.find(item => item.workOrderOperationStepsPk == workAssignmentPk);
-    //     this.currentSelectedWorkAssignmentRecord.operator = null;
-    //     this.isWorkAssignmentDataEdited = true;
-    //     this.changeSelectedRow();
-    // }
+    openSkillPersonnelFindFormModal(workAssignmentPk) {
+        let currentRecordPk = lodash.get(this, 'currentSelectedWorkAssignmentRecord.workOrderOperationStepsPk');
+        if (this.isWorkAssignmentDataEdited && currentRecordPk != workAssignmentPk) {
+            return;
+        }
+        this.currentSelectedWorkAssignmentRecord = this.workAssignmentsGridData.find(item => item.workOrderOperationStepsPk == workAssignmentPk);
 
-    // saveSfeOperator() {
-    //     this.saveSfeOperatorData();
-    // }
+        let params = {
+            "skillLevelList":     this.getSkillLevelListFromCommaSeparatedString(this.currentSelectedWorkAssignmentRecord.skillsRequired),
+            "businessUnit":       this.userData.businessUnit,
+            "operationType":      this.currentSelectedWorkAssignmentRecord.operationType,
+            "isFromSfeDashboard": true
+        };
 
-    // saveSfeOperatorData() {
+        this.skillPersonnelFindForm.loadComponent().then(component => {
+            component.showFindForm(false, params);
+        })
+    }
+
+    clearOperatorInWorkAssignmentGrid(workAssignmentPk) {
+        let currentRecordPk = lodash.get(this, 'currentSelectedWorkAssignmentRecord.workOrderOperationStepsPk');
+        if (this.isWorkAssignmentDataEdited && currentRecordPk != workAssignmentPk) {
+            return;
+        }
+        this.currentSelectedWorkAssignmentRecord = this.workAssignmentsGridData.find(item => item.workOrderOperationStepsPk == workAssignmentPk);
+        this.currentSelectedWorkAssignmentRecord.operator = null;
+        this.isWorkAssignmentDataEdited = true;
+        this.changeSelectedRow();
+    }
+
+    saveSfeOperator() {
+        return this.saveSfeOperatorData(); //TODO this should return;
+    }
+
+    // saveSfeOperatorData() { //TODO remove
     //     let deferred = this.$q.defer();
     //     let errorMsg = "";
     //     let failedRowData = null;
@@ -597,7 +640,7 @@ export class SfeDashboard extends BaseComponentController implements OnInit, OnD
     //     };
     //     this.sfedashboardService.saveSfeOperator(request).then(data => {
     //         if (data.message) {
-    //             this.messageDialogBoxAngularService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
+    //             this.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
     //             deferred.resolve(false);
     //         } else {
     //             this.loadWorkAssignments();
@@ -606,17 +649,45 @@ export class SfeDashboard extends BaseComponentController implements OnInit, OnD
     //     return deferred.promise;
     // }
 
-    // saveAndNavBack() {
-    //     let dataGrid = this.workAssignmentsDataGrid.getGridInstance();
-    //     let selectedRows = dataGrid.getSelectedRowsData();
-    //     dataGrid.saveEditData().then(() => {
-    //         this.saveSfeOperator(selectedRows).then((data) => {
-    //             if (data) {
-    //                 this.navBackToSfeDashboard();
-    //             }
-    //         });
-    //     });
-    // }
+    saveSfeOperatorData() {
+        let isWarningShown: boolean = false;
+        let request = {
+            "workOrderOperationStepsPk": this.currentSelectedWorkAssignmentRecord.workOrderOperationStepsPk,
+            "loginId":                   this.userData.loginId,
+            "businessUnit":              this.userData.businessUnit,
+            "operator":                  this.currentSelectedWorkAssignmentRecord.operator,
+            "operationCode":             this.currentSelectedWorkAssignmentRecord.operationCode,
+            "workOrder":                 this.currentSelectedWorkAssignmentRecord.workOrder,
+            "skillLevel":                this.currentSelectedWorkAssignmentRecord.skillsRequired,
+            "partNumber":                this.currentSelectedWorkAssignmentRecord.partNumber,
+            "stepOrder":                 this.currentSelectedWorkAssignmentRecord.stepOrder ? this.currentSelectedWorkAssignmentRecord.stepOrder : 0,
+            "stepOrderSub":              this.currentSelectedWorkAssignmentRecord.stepOrderSub ? this.currentSelectedWorkAssignmentRecord.stepOrderSub : 0,
+            "whoModifiedStep":           this.userData.loginId
+            // "operatorData":  this.selectedRow
+        };
+        this.sfeDashboardService.saveSfeOperator(request).subscribe(data => {
+            if (data.message) {
+                this.messageDialogBoxAngularService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
+                isWarningShown = true;
+            } else {
+                this.loadWorkAssignments();
+            }
+        });
+        return isWarningShown ? of(false) : of(); //TODO subscription will not finish.
+    }
+
+    saveAndNavBack() {
+        let dataGrid = this.workAssignmentsDataGrid.getGridInstance();
+        let selectedRows = dataGrid.getSelectedRowsData();
+        dataGrid.saveEditData().then(() => {
+            //this.saveSfeOperator(selectedRows).then((data) => { //TODO
+            this.saveSfeOperator().subscribe((data) => {
+                if (data) {
+                    this.navBackToSfeDashboard();
+                }
+            });
+        });
+    }
 
     cancelAndNavBack() {
         this.isModified = false;
@@ -641,23 +712,59 @@ export class SfeDashboard extends BaseComponentController implements OnInit, OnD
         return skillLevelList;
     }
 
-    cleanup(eventType, transitionInfo?) {
-        $log.info("cleanup eventType =" + eventType);
-        switch (eventType) {
-            case "stateChange":
-                super.cleanup()
-                $log.info("goingtostate=", transitionInfo.goingToState);
-                if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
-                    let warningMessage = this.vari[0].SAVE_DATA_WARNING;
-                    this.messageDialogBoxAngularService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
-                    return false;
-                }
-                break;
-            case "unloadHandler":
-            case "tip:logout":
-                super.cleanup(eventType);
-                break;
-        }
-        return true;
+    getWorkOrderTemplateParams(workOrder) {
+        let params: any = {
+            "QEValue": workOrder,
+            "QEChoice": "WO"
+        };
+        params.menuAccessMap = 'SFEfrmSfeProcess822';
+        return params;
     }
+
+    getNcNumberTemplateParams(ncNumber) {
+        let params: any = {
+            "queryType":           "NC",
+            "isEnabledDoneButton": true,
+            "stateToReturn":       'app.dashboard'
+        };
+        let cond = {
+            "relation": "AND",
+            "conditions": [
+                {
+                    "columnValue":    115,
+                    "operationValue": "3",
+                    "criteriaValue":  [ncNumber]
+                }
+            ]
+        };
+        params.conditions = JSON.stringify(cond);
+        params.menuAccessMap = 'NCfrmNcProcess65';              
+        return params;
+    }
+
+    navigateToScreen(businessUnit, navigateToState, params) { //TODO
+      
+    }
+
+    // cleanup(eventType, transitionInfo?) {
+    //     $log.info("cleanup eventType =" + eventType);
+    //     switch (eventType) {
+    //         case "stateChange":
+    //             super.cleanup()
+    //             $log.info("goingtostate=", transitionInfo.goingToState);
+    //             if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
+    //                 let warningMessage = this.vari[0].SAVE_DATA_WARNING;
+    //                 this.messageDialogBoxAngularService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+    //                 return false;
+    //             }
+    //             break;
+    //         case "unloadHandler":
+    //         case "tip:logout":
+    //             super.cleanup(eventType);
+    //             break;
+    //     }
+    //     return true;
+    // }
 }
+
+//TODO SFEDashboardSkillsDataDTO

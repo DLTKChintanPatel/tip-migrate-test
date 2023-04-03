@@ -54,4 +54,21 @@ export class SfeDashboardDomain extends EventQueueService<SfeDashboardDomainEven
     clear () {  
 
     }
+
+    setOperatorRecord ( operatorRecord ) {
+        this.operatorData.operatorRecord = operatorRecord;
+    }
+
+    getOperatorRecord () {
+        return this.operatorData.operatorRecord;
+    }
+
+    setOperatorData ( result ) {
+        this.operatorData = result;
+    }
+
+    getOperatorData () {
+        return this.operatorData;
+    }
+
 }
