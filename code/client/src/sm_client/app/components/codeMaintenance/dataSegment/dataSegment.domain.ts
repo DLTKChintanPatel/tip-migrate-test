@@ -7,6 +7,7 @@ import { EventQueueService } from '../../../appEvent/event.queue.service';
 import { TempEmptyModel } from '../../../common/dataservice/domain/tempEmptyModel.model';
 import { DomainEventTypes } from '../genericCodeMaintenance/genericCodeMaintenance.types';
 import { CustomElementDTO } from 'src/sm_client/app/common/dataservice/dto/customElementDTO.model';
+import { SfeSpcDataEntryUpdateRequestDTO } from 'src/sm_client/app/common/dataservice/dto/sfeSpcDataEntryUpdateRequestDTO.model';
 
 export type DataSegmentDomainEventTypes = DomainEventTypes
         | 'CANCEL_DATA'
@@ -16,20 +17,79 @@ export type DataSegmentDomainEventTypes = DomainEventTypes
         | 'SAVE_DATA'
         | 'SEGMENT_RECORD_CHANGED'
         | 'UPDATE_LANG';
+type modifiedType = "appliesToAM" | "appliesToAPQ" | "appliesToCA"
+        | "appliesToCH" | "appliesToCM" | "appliesToDM" | "appliesToFME"
+        | "appliesToFleetManagement"
+        | "appliesToGT" | "appliesToIP" | "appliesToNC" | "appliesToOperation"
+        | "appliesToRI" | "appliesToRSK" | "appliesToSN" | "appliesToSR";
+export interface CustomElementDTOExtendedType extends Omit<CustomElementDTO, modifiedType>{
+    //* modified properties
+    appliesToAM?: string | boolean;
+    appliesToAPQ?: string | boolean;
+    appliesToCA?: string | boolean;
+    appliesToCH?: string | boolean;
+    appliesToCM?: string | boolean;
+    appliesToDM?: string | boolean;
+    appliesToFleetManagement?: string | boolean;
+    appliesToFME?: string | boolean;
+    appliesToGT?: string | boolean;
+    appliesToIP?: string | boolean;
+    appliesToNC?: string | boolean;
+    appliesToOperation?: string | boolean;
+    appliesToRI?: string | boolean;
+    appliesToRSK?: string | boolean;
+    appliesToSN?: string | boolean;
+    appliesToSR?: string | boolean;
+}
+export interface SfeSpcDataEntryUpdateRequestDTOExtendedType extends Omit<SfeSpcDataEntryUpdateRequestDTO, modifiedType>{
+    //* modified properties
+    appliesToAM?: string | boolean;
+    appliesToAPQ?: string | boolean;
+    appliesToCA?: string | boolean;
+    appliesToCH?: string | boolean;
+    appliesToCM?: string | boolean;
+    appliesToDM?: string | boolean;
+    appliesToFleetManagement?: string | boolean;
+    appliesToFME?: string | boolean;
+    appliesToGT?: string | boolean;
+    appliesToIP?: string | boolean;
+    appliesToNC?: string | boolean;
+    appliesToOperation?: string | boolean;
+    appliesToRI?: string | boolean;
+    appliesToRSK?: string | boolean;
+    appliesToSN?: string | boolean;
+    appliesToSR?: string | boolean;
+    //* added properties
+    assetInputType?: string;
+    defaultSelectedOption?: any; //string
+    dropDownOptions?: string;
+    dropdownselection?: string;
+    duration?: number;
+    maxLimitTc?: number;
+    maxlength?: number;
+    minLimitTc?: number;
+    numMaxValue?: any;
+    numMinValue?: any;
+    ovenAutoclaveNeeded?: any;
+    radioGroupOptions?: string;
+    receiverInterfaceField?: any;
+    requireInventoryItems?: any;
+    spcCritSn?: any;
+}
 
 @Injectable({
   providedIn: 'root',
 })
 export class DataSegmentDomain extends EventQueueService<DataSegmentDomainEventTypes, any> implements DomainInterface {
+    accessType                  : string;
     active                      : boolean;
     businessUnit                : string;
     createNewDisable            : boolean;
-    currentGridResults          : (TempEmptyModel) [];
     currentRecordIndex          : number;
-    currentSelectedDataSegment  : CustomElementDTO | any;
+    currentSelectedDataSegment  : CustomElementDTOExtendedType;
     currentSelectedRecord       : TempEmptyModel;
-    customDataCalcGridData      : any;
-    dataSegmentGridData         : CustomElementDTO[];
+    customDataCalcGridData      : any[];
+    dataSegmentGridData         : CustomElementDTOExtendedType[];
     dataGrid                    : GridComponent;
     deleteDisable               : boolean;
     disableNavigation           : boolean;
@@ -42,8 +102,8 @@ export class DataSegmentDomain extends EventQueueService<DataSegmentDomainEventT
     memoMap                     : any;
     menuAccessKey               : string;
     newRecord                   : boolean;
-    originalGridData            : (TempEmptyModel) [];
-    recordAssetGroupsGridData   : any;
+    originalGridData            : CustomElementDTOExtendedType[]; //TempEmptyModel[];
+    recordAssetGroupsGridData   : any[];
     recordEdited                : boolean;
     retrievalMethods            : any;
     saveDataDisable             : boolean;
@@ -65,7 +125,6 @@ export class DataSegmentDomain extends EventQueueService<DataSegmentDomainEventT
     }
 
     clear () {
-        this.currentGridResults = [];
         this.currentSelectedRecord = null;
         this.customDataCalcGridData = [];
         this.dataSegmentGridData = [];
@@ -84,19 +143,12 @@ export class DataSegmentDomain extends EventQueueService<DataSegmentDomainEventT
     clearFlags() {
         this.recordEdited = false;
         this.newRecord = false;
-        this.viewOnly = true;
+        this.viewOnly = false;// true;
         this.clearQueryData();
     }
     clearQueryData(){
         this.active= true;
         this.usingChildren = false;
-    }
-
-    getCurrentGridResults() {
-        return this.currentGridResults;
-    }
-    setCurrentGridResults(currentGridResults: TempEmptyModel[]) {
-        this.currentGridResults = currentGridResults;
     }
 
     getCurrentRecordIndex() {
@@ -143,7 +195,7 @@ export class DataSegmentDomain extends EventQueueService<DataSegmentDomainEventT
     getOriginalGridData() {
         return this.originalGridData;
     }
-    setOriginalGridData(originalGridData: TempEmptyModel[]) {
+    setOriginalGridData(originalGridData: CustomElementDTO[]) {
         this.originalGridData = originalGridData;
     }
 

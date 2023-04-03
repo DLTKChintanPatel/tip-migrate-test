@@ -38,8 +38,11 @@ export class DataSegment extends DataSegmentCommonController implements OnInit, 
         //     }
         // }
         let params = tipSharedService.uiRouter.globals.params;
-        if(params && params['accessType'] != "E"){ //! this remains undefined
-            this.domain.viewOnly = true;
+        if(params && params['accessType']){
+            this.domain.accessType = params['accessType'];
+            if (this.domain.accessType != "E") {
+                this.domain.viewOnly = true;
+            }
         }
     }
     ngOnInit(): void {
@@ -162,7 +165,7 @@ export class DataSegment extends DataSegmentCommonController implements OnInit, 
                     } else {
                         if (data.success) {
                             this.removeFromGrid();
-                            this.setRecord(this.domain.originalGridData[this.domain.currentRecordIndex]);
+                            this.setRecord(this.domain.originalGridData[this.domain.getCurrentRecordIndex()]);
                         }
                     }
                 });
@@ -182,10 +185,10 @@ export class DataSegment extends DataSegmentCommonController implements OnInit, 
     }
 
     removeFromGrid() {
-        this.domain.dataSegmentGridData.splice(this.domain.currentRecordIndex, 1);
+        this.domain.dataSegmentGridData.splice(this.domain.getCurrentRecordIndex(), 1);
         this.domain.originalGridData = this.domain.originalGridData.filter(item => !lodash.isEqual(item, this.domain.currentSelectedDataSegment));
         if (this.domain.dataSegmentGridData.length == 0) {
-            this.domain.currentRecordIndex = 0;
+            this.domain.setCurrentRecordIndex(0);
             this.domain.currentSelectedDataSegment = null;
             this.domain.elementType = "";
             this.domain.label = "";
@@ -197,36 +200,36 @@ export class DataSegment extends DataSegmentCommonController implements OnInit, 
     prevRecord() {
         if (this.domain.originalGridData && this.domain.originalGridData.length > 1 && this.domain.currentRecordIndex > 0) {
             this.domain.currentRecordIndex--;
-            this.setRecord(this.domain.originalGridData[this.domain.currentRecordIndex]);
+            this.setRecord(this.domain.originalGridData[this.domain.getCurrentRecordIndex()]);
         }
     }
 
     nextRecord() {
         if (this.domain.originalGridData && this.domain.originalGridData.length > 1 && this.domain.currentRecordIndex < this.domain.originalGridData.length - 1) {
             this.domain.currentRecordIndex++;
-            this.setRecord(this.domain.originalGridData[this.domain.currentRecordIndex]);
+            this.setRecord(this.domain.originalGridData[this.domain.getCurrentRecordIndex()]);
         }
     }
 
     firstRecord() {
         if (this.domain.originalGridData && this.domain.originalGridData.length > 1) {
-            this.domain.currentRecordIndex = 0;
-            this.setRecord(this.domain.originalGridData[this.domain.currentRecordIndex]);
+            this.domain.setCurrentRecordIndex(0);
+            this.setRecord(this.domain.originalGridData[this.domain.getCurrentRecordIndex()]);
         }
     }
 
     lastRecord() {
         if (this.domain.originalGridData && this.domain.originalGridData.length > 1) {
-            this.domain.currentRecordIndex = this.domain.originalGridData.length - 1;
-            this.setRecord(this.domain.originalGridData[this.domain.currentRecordIndex]);
+            this.domain.setCurrentRecordIndex(this.domain.originalGridData.length - 1);
+            this.setRecord(this.domain.originalGridData[this.domain.getCurrentRecordIndex()]);
         }
     }
 
     allowPrev () {
-        return ( this.domain.originalGridData && this.domain.saveDataDisable && this.domain.currentRecordIndex > 0 && !this.domain.disableNavigation) ? true : false;
+        return ( this.domain.originalGridData && this.domain.saveDataDisable && this.domain.getCurrentRecordIndex() > 0 && !this.domain.disableNavigation) ? true : false;
     }
 
     allowNext () {
-        return ( this.domain.originalGridData && this.domain.saveDataDisable && this.domain.currentRecordIndex < ( this.domain.originalGridData.length - 1 ) && !this.domain.disableNavigation) ? true : false;
+        return ( this.domain.originalGridData && this.domain.saveDataDisable && this.domain.getCurrentRecordIndex() < ( this.domain.originalGridData.length - 1 ) && !this.domain.disableNavigation) ? true : false;
     }
 }

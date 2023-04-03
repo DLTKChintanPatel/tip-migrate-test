@@ -6,7 +6,7 @@ import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from '@angular
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { UIRouter } from '@uirouter/angular';
 import { DataSegmentDetailService } from './dataSegmentDetail.service';
-import { DataSegmentDomain } from '../dataSegment.domain';
+import { CustomElementDTOExtendedType, DataSegmentDomain, SfeSpcDataEntryUpdateRequestDTOExtendedType } from '../dataSegment.domain';
 import { CleanUpEvents } from '../../../baseComponent.controller';
 import { isNullOrEmpty } from 'src/sm_client/app/utils/objectUtils';
 import { DataSegmentCommonController } from '../dataSegmentCommon.controller';
@@ -31,6 +31,7 @@ import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedC
 import { AssetNumberFindFormComponent, AssetNumberFindFormResponseType } from '../../../common/findFormAngular/assetNumberFindForm/assetNumberFindForm.component';
 import { AssetFamilyFindFormComponent, AssetFamilyFindFormEvent } from '../../../common/findFormAngular/assetFamilyFindForm/assetFamilyFindForm.component';
 import { InventoryItemNumberFindFormComponent, InventoryItemNumberFindFormEvent } from '../../../common/findFormAngular/inventoryItemNumberFindForm/inventoryItemNumberFindForm.component';
+import { TipQaUiElement } from '../../../tipBasicComponents/tip-qa-ui/tip-qa-ui.types';
 
 @Component({
     selector: 'data-segment-detail',
@@ -52,12 +53,17 @@ export class DataSegmentDetail extends DataSegmentCommonController implements On
     newRecordAssetGroupsGridRowId: number;
     nextTimeLapseId: number;
     numOfCurrentCustomRows: number;
+    oldSegmentStyle: string;
     pieceSegmentTypeList: { id: string; name: any; }[];
+    previousAssetInputType: string;
     receiverIntefaceFieldList: string[];
     redirectToState: any;
+    segmentRecord: SfeSpcDataEntryUpdateRequestDTOExtendedType;
     segmentTypeList: { id: string; name: any; }[];
     selectedElementType: { id: string; name: any; };
     selectedTimeLapseIndex: number;
+    submitData: {invItemNumber: string};
+    timeLapseRowLookUp: CustomElementDTO[];
     timeLapseRowLookUpCount: number;
     toleranceValidationList: { id: string; name: any; }[]
     uiRouter: UIRouter;
@@ -124,24 +130,19 @@ export class DataSegmentDetail extends DataSegmentCommonController implements On
     showRecordAssetGroupGrid: boolean;
 
     
-    currentCustomGrid: any;
-    assetNumberGroupGrid: any;
+    currentCustomGrid: any[];
+    assetNumberGroupGrid: any[];
     assetFamilyGroupGrid: any[];
-    previousAssetInputType: any;
     previewElement: any;
-    selectedElementId: any; //! no one is setting its value
-    updatedRecordAssetRow: any;
-    newCustomRowData: any;
-    newDataSegmentRecord: any;
-    oldSegmentStyle: any;
-    record: any;
-    segmentRecord: CustomElementDTO | any; //!
-    sortableOptionsCustomDataCaptureView: any;
-    submitData: any;
-    customDataCaptureView: any;
-    timeLapseRowLookUp: any;
-    segmentElementType: any;
-    newRecordAssetGroupsRow: any;
+    selectedElementId: any; //! one usage here, but no one is setting its value
+    updatedRecordAssetRow: any; //! only one usage at l-2005, setting it to null
+    //newCustomRowData: any;
+    //newDataSegmentRecord: any;
+    //record: any; //! ony usage was in initialization
+    sortableOptionsCustomDataCaptureView: any; //! no usage, only initialized
+    customDataCaptureView: TipQaUiElement[];
+    segmentElementType: any; //! only one usage here, setting it to null
+    // newRecordAssetGroupsRow: any;
 
     assetNumberFindFormComponent = new LazyLoadedChildHelper<AssetNumberFindFormComponent>();
     @ViewChild(AssetNumberFindFormComponent) set assetNumberFindFormInit(element: AssetNumberFindFormComponent) {
@@ -194,9 +195,6 @@ export class DataSegmentDetail extends DataSegmentCommonController implements On
         this.subscribeToEventQueueService(this.domain, 'CREATE_SEGMENT', ()=>{
             this.initNew();
         });
-        // if($stateParams.initNew) {
-        //     self.initNew();
-        // }
 
         this.initializeVariables();
     }
@@ -204,8 +202,6 @@ export class DataSegmentDetail extends DataSegmentCommonController implements On
         super.onDestroy();
     }
     ngAfterViewInit(): void {
-        //this.domain.dataGrid = this.dataGrid;
-
         this.customDataCalGridHelper        = new GridHelper(this.dataService, this.customDataCalcGridContainer, this.customDataCalGridGenericName, this.customDataCalcGridComponent.getGridInstance());
         this.dataSegmentHistoryGridHelper   = new GridHelper(this.dataService, this.dataSegmentHistoryGridContainer, this.dataSegmentHistoryGenericName, this.dataSegmentHistoryGridComponent.getGridInstance());
         this.invItemNumberGridHelper        = new GridHelper(this.dataService, this.invItemNumberGridContainer, this.invItemNumberGridGenericName, this.invItemNumberGridComponent.getGridInstance());
@@ -219,10 +215,16 @@ export class DataSegmentDetail extends DataSegmentCommonController implements On
 
         this.loadTimeLapseEventListGrid();
         this.loadData();
+        // if($stateParams.initNew) {
+        //     self.initNew();
+        // }
+        if(this.uiRouter.globals.params['initNew']){
+            this.initNew();
+        }
     }
 
     initializeVariables(){
-        this.record = {};
+        //this.record = {};
         this.customDataCalcGridContainer = "dataSegmentCustomDataGridContainer";
         this.editCustomDataRow = false;
         this.dataSegmentHistoryGridContainer = this.enums.DATA_SEGMENT_HISTORY_GRID_CONTAINER;
@@ -236,7 +238,7 @@ export class DataSegmentDetail extends DataSegmentCommonController implements On
         this.timeLapseEventListGenericName = this.enums.TIME_LAPSE_EVENT_LIST_GENERIC_NAME;
         this.timeLapseEventListData = [];
         
-        this.submitData = {};
+        this.submitData = { invItemNumber: '' };
         this.methods = [ '%', 'F' ];
         this.receiverIntefaceFieldList = [ 'CUSTOM1', 'CUSTOM2', 'CUSTOM3' ];
         this.toleranceValidationList = this.getToleranceValidationList();
@@ -259,7 +261,7 @@ export class DataSegmentDetail extends DataSegmentCommonController implements On
         this.oldSegmentStyle = null;
         this.domain.disableNavigation = false;
         this.domain.disableReactivate = false;
-        this.sortableOptionsCustomDataCaptureView = {
+        this.sortableOptionsCustomDataCaptureView = { //! this is the only usage. is it necessary?
             "connectWith": '#CAIdentificationParentId .tipitem',
             'ui-floating': true
         };
@@ -273,11 +275,12 @@ export class DataSegmentDetail extends DataSegmentCommonController implements On
             case "stateChange":
                 super.cleanup();
                 if (!this.domain.saveDataDisable || this.editCustomDataRow) {
-                    event.preventDefault();
+                    // event.preventDefault();
+                    doLogout = false;
                     this.warningMessage = this.vari[0].SAVE_DATA_WARNING;
                     showModal('#warningModal');
                 }
-                doLogout = false;
+                // doLogout = false;
                 break;
             case "tip:download":
                 doLogout = false;
@@ -362,8 +365,8 @@ export class DataSegmentDetail extends DataSegmentCommonController implements On
             this.segmentRecord.appliesToFME = ((this.domain.currentSelectedDataSegment.appliesToFME == true || this.domain.currentSelectedDataSegment.appliesToFME == 'T') ? true : false);
             this.segmentRecord.appliesToCM = ((this.domain.currentSelectedDataSegment.appliesToCM == true || this.domain.currentSelectedDataSegment.appliesToCM == 'T') ? true : false);
             this.segmentRecord.appliesToFleetManagement = ((this.domain.currentSelectedDataSegment.appliesToFleetManagement == true || this.domain.currentSelectedDataSegment.appliesToFleetManagement == 'T') ? true : false);
-            this.segmentRecord.radioGroupOptions = this.segmentRecord.radioGroupOptions && this.segmentRecord.radioGroupOptions.length > 0 ? this.segmentRecord.radioGroupOptions.join() : "";
-            this.segmentRecord.dropDownOptions = this.segmentRecord.dropdownselection && this.segmentRecord.dropdownselection.length > 0 ? this.segmentRecord.dropdownselection.join() : "";
+            this.segmentRecord.radioGroupOptions = this.segmentRecord.radioGroupOptions && this.segmentRecord.radioGroupOptions.length > 0 ? this.segmentRecord.radioGroupOptions : "";
+            this.segmentRecord.dropDownOptions = this.segmentRecord.dropdownselection && this.segmentRecord.dropdownselection.length > 0 ? this.segmentRecord.dropdownselection : "";
             
             if (this.segmentRecord.elementType == "customDataCalculation") {
                 this.domain.customDataCalcGridData = this.segmentRecord.customGrid ? this.segmentRecord.customGrid : [];
@@ -467,24 +470,25 @@ export class DataSegmentDetail extends DataSegmentCommonController implements On
     }
 
     filterSegmentTypeList() {
+        $log.info("datasegmentdetail - 475 ", this.segmentRecord);
         if (this.segmentRecord) {
             let sortedSegmentTypeList: { id: string; name: any; }[] = [];
             if ((this.segmentRecord.appliesToOperation == 'T' || this.segmentRecord.appliesToOperation == true) &&
-                    (this.segmentRecord.appliesToAM != 'T' || this.segmentRecord.appliesToAM == false) &&
-                    (this.segmentRecord.appliesToDM != 'T' || this.segmentRecord.appliesToDM == false) &&
-                    (this.segmentRecord.appliesToGT != 'T' || this.segmentRecord.appliesToGT == false) &&
-                    (this.segmentRecord.appliesToSN != 'T' || this.segmentRecord.appliesToSN == false) &&
-                    (this.segmentRecord.appliesToCA != 'T' || this.segmentRecord.appliesToCA == false) &&
-                    (this.segmentRecord.appliesToNC != 'T' || this.segmentRecord.appliesToNC == false) &&
-                    (this.segmentRecord.appliesToRI != 'T' || this.segmentRecord.appliesToRI == false) &&
-                    (this.segmentRecord.appliesToIP != 'T' || this.segmentRecord.appliesToIP == false) &&
-                    (this.segmentRecord.appliesToCH != 'T' || this.segmentRecord.appliesToCH == false) &&
-                    (this.segmentRecord.appliesToSR != 'T' || this.segmentRecord.appliesToSR == false) &&
-                    (this.segmentRecord.appliesToAPQ != 'T' || this.segmentRecord.appliesToAPQ == false) &&
-                    (this.segmentRecord.appliesToRSK != 'T' || this.segmentRecord.appliesToRSK == false) &&
-                    (this.segmentRecord.appliesToFME != 'T' || this.segmentRecord.appliesToFME == false) &&
-                    (this.segmentRecord.appliesToCM != 'T' || this.segmentRecord.appliesToCM == false) &&
-                    (this.segmentRecord.appliesToFleetManagement != 'T' || this.segmentRecord.appliesToFleetManagement == false)) {
+                    (this.segmentRecord.appliesToAM == false || this.segmentRecord.appliesToAM != 'T') &&
+                    (this.segmentRecord.appliesToDM == false || this.segmentRecord.appliesToDM != 'T') &&
+                    (this.segmentRecord.appliesToGT == false || this.segmentRecord.appliesToGT != 'T') &&
+                    (this.segmentRecord.appliesToSN == false || this.segmentRecord.appliesToSN != 'T') &&
+                    (this.segmentRecord.appliesToCA == false || this.segmentRecord.appliesToCA != 'T') &&
+                    (this.segmentRecord.appliesToNC == false || this.segmentRecord.appliesToNC != 'T') &&
+                    (this.segmentRecord.appliesToRI == false || this.segmentRecord.appliesToRI != 'T') &&
+                    (this.segmentRecord.appliesToIP == false || this.segmentRecord.appliesToIP != 'T') &&
+                    (this.segmentRecord.appliesToCH == false || this.segmentRecord.appliesToCH != 'T') &&
+                    (this.segmentRecord.appliesToSR == false || this.segmentRecord.appliesToSR != 'T') &&
+                    (this.segmentRecord.appliesToAPQ == false || this.segmentRecord.appliesToAPQ != 'T') &&
+                    (this.segmentRecord.appliesToRSK == false || this.segmentRecord.appliesToRSK != 'T') &&
+                    (this.segmentRecord.appliesToFME == false || this.segmentRecord.appliesToFME != 'T') &&
+                    (this.segmentRecord.appliesToCM == false || this.segmentRecord.appliesToCM != 'T') &&
+                    (this.segmentRecord.appliesToFleetManagement == false || this.segmentRecord.appliesToFleetManagement != 'T')) {
                 if (this.segmentRecord.dataCaptureLevel == 'P') {
                     sortedSegmentTypeList = this.pieceSegmentTypeList.slice();
                 } else {
@@ -500,12 +504,13 @@ export class DataSegmentDetail extends DataSegmentCommonController implements On
             if (!this.segmentRecord.appliesToNC && !this.segmentRecord.appliesToRI) {
                 sortedSegmentTypeList = sortedSegmentTypeList.filter(segmentType => segmentType.id !== 'receiverInterface');
             }
+            $log.info("datasegmentdetail: 507 ", sortedSegmentTypeList.sort((a, b) => (a.name > b.name) ? 1 : -1))
             return sortedSegmentTypeList.sort((a, b) => (a.name > b.name) ? 1 : -1);
         }
     }
 
     isSegmentStyleDisabled () {
-        switch (this.selectedElementType.id) {
+        switch (this.selectedElementType?.id) {
             case 'checkbox':
             case 'date':
             case 'datetimewithstamp':
@@ -824,14 +829,15 @@ export class DataSegmentDetail extends DataSegmentCommonController implements On
         this.selectedTimeLapseIndex = 0;
         this.editCustomDataRow = false;
         this.isTimeLapseRowInsertEditing = false;
-        var indexToRemove = this.timeLapseRowLookUp.find(x => x.guiElementsPk == -1);
+        var indexToRemove = this.timeLapseRowLookUp.findIndex(x => x.guiElementsPk == -1); //! previously it was find
         if (indexToRemove > -1) {
+            $log.info(this.timeLapseRowLookUp[indexToRemove]);
             this.timeLapseRowLookUp.splice(indexToRemove, 1);
         }
         this.loadData();
     }
 
-    updateDataSegmentGridListData(updatedSegmentRecord: CustomElementDTO) {
+    updateDataSegmentGridListData(updatedSegmentRecord: CustomElementDTOExtendedType) {
         if (updatedSegmentRecord && this.domain.dataSegmentGridData && this.domain.dataSegmentGridData.length > 0) {
             for (var i = 0; i < this.domain.dataSegmentGridData.length; i++) {
                 if (this.domain.dataSegmentGridData[i] && this.domain.dataSegmentGridData[i].elementId === updatedSegmentRecord.elementId) {
@@ -943,7 +949,7 @@ export class DataSegmentDetail extends DataSegmentCommonController implements On
                         this.newRecord = false;
                     }
                     this.setUserAccess();
-                    this.domain.saveDataDisable = true;
+                    this.domain.saveDataDisable = true; //! we are already setting it to true in setUserAccess()
                     this.domain.createNewDisable = false;
                     this.domain.deleteDisable = false;
                     //Redirect to previsous state when needed
@@ -997,7 +1003,7 @@ export class DataSegmentDetail extends DataSegmentCommonController implements On
             if (customDataCaptureView[i].dataCaptureLevel == 'P') {
                 let column: TipGridColumn = {
                     "alignment": 'center',
-                    "dataField": customDataCaptureView[i].elementId,
+                    "dataField": String(customDataCaptureView[i].elementId),
                     "caption":   customDataCaptureView[i].label,
                 };
                 columns.push(column);
@@ -1400,6 +1406,7 @@ export class DataSegmentDetail extends DataSegmentCommonController implements On
     /**
      ** previously named selectInventoryItemNumberFind()
      *! no one was calling this function
+     ** now added to the find form (click) event
      */
     inventoryItemNumberFindFormGridClickOk(data: InventoryItemNumberFindFormEvent) {
         this.submitData.invItemNumber = data[0].inventoryItemNumber;
@@ -1427,6 +1434,7 @@ export class DataSegmentDetail extends DataSegmentCommonController implements On
         || (this.segmentRecord.appliesToCM == true)
         || (this.segmentRecord.appliesToFleetManagement == true)
         || (this.segmentRecord.appliesToCH == true));
+        $log.info("datasegmentdetail - 1433 ", this.segmentRecord);
         if (!isValid) {
             this.warningMessage = this.vari[0].APPLIES_TO_SELECTION_IS_REQUIRED;
             showModal('#warningModal');
@@ -1891,9 +1899,10 @@ export class DataSegmentDetail extends DataSegmentCommonController implements On
     }
 
     addNewRowToCustomDataCalc() {
-        this.newCustomRowData = {};
-        var gridData = this.domain.customDataCalcGridData;
-        var highestIdentifier = 0;
+        let newCustomRowData: any = {}; //* this variable has no usage outside this function, so made it local
+        let gridData = this.domain.customDataCalcGridData;
+        let highestIdentifier = 0;
+
         if (gridData && gridData.length > 0) {
             gridData.sort((a, b)=>{
                 if (Number(a.identifier.substring(2)) < Number(b.identifier.substring(2))) {
@@ -1904,20 +1913,20 @@ export class DataSegmentDetail extends DataSegmentCommonController implements On
                 }
                 return 0;
             });
-            highestIdentifier = gridData[gridData.length - 1].identifier.substring(2);
+            highestIdentifier = gridData[gridData.length - 1].identifier.substring(2); //! this could cause problem, since highestIdentifier is number
             this.domain.customDataCalcGridData[this.domain.customDataCalcGridData.length - 1].finalChekbox = "F";
             this.domain.customDataCalcGridData[this.domain.customDataCalcGridData.length - 1].valueDesc = "";
         }
         highestIdentifier = Number(highestIdentifier) + 1;
-        this.newCustomRowData.identifier = "CH" + highestIdentifier;
-        this.newCustomRowData.displayOrder = highestIdentifier;
-        this.newCustomRowData.finalChekbox = "T";
-        this.newCustomRowData.retrievalMethod = "Formula";
-        this.newCustomRowData.valueDesc = "Custom Data Calculation";
+        newCustomRowData.identifier = "CH" + highestIdentifier;
+        newCustomRowData.displayOrder = highestIdentifier;
+        newCustomRowData.finalChekbox = "T";
+        newCustomRowData.retrievalMethod = "Formula";
+        newCustomRowData.valueDesc = "Custom Data Calculation";
+        newCustomRowData.formula = "";
+        newCustomRowData.testName = "";
         this.editCustomDataRow = true;
-        this.newCustomRowData.formula = "";
-        this.newCustomRowData.testName = "";
-        this.domain.customDataCalcGridData.push(this.newCustomRowData);
+        this.domain.customDataCalcGridData.push(newCustomRowData);
     }
 
     clickDelete() {
@@ -2267,7 +2276,7 @@ export class DataSegmentDetail extends DataSegmentCommonController implements On
     }
 
     addNewRecordAssetGroup() {
-        this.newRecordAssetGroupsRow = {};
+        let newRecordAssetGroupsRow: any = {}; //* no usage outside this function, made it local
         this.updatedRecordAssetRowIndex = -1;
         var gridData = lodash.cloneDeep(this.domain.recordAssetGroupsGridData);
         var highestGroup = 0;
@@ -2283,13 +2292,13 @@ export class DataSegmentDetail extends DataSegmentCommonController implements On
             });
             highestGroup = Number(gridData[gridData.length - 1].groupNo);
         }
-        this.newRecordAssetGroupsRow.groupNo = highestGroup + 1;
-        this.newRecordAssetGroupsRow.rowId = this.newRecordAssetGroupsGridRowId;
+        newRecordAssetGroupsRow.groupNo = highestGroup + 1;
+        newRecordAssetGroupsRow.rowId = this.newRecordAssetGroupsGridRowId;
         this.newRecordAssetGroupsGridRowId += 1;
-        this.newRecordAssetGroupsRow.groupName = "";
-        this.newRecordAssetGroupsRow.assetValue = "";
-        this.newRecordAssetGroupsRow.isRequired = "T";
-        this.domain.recordAssetGroupsGridData.push(this.newRecordAssetGroupsRow);
+        newRecordAssetGroupsRow.groupName = "";
+        newRecordAssetGroupsRow.assetValue = "";
+        newRecordAssetGroupsRow.isRequired = "T";
+        this.domain.recordAssetGroupsGridData.push(newRecordAssetGroupsRow);
         this.dataModified();
         this.updatePreviewElement();
     }
@@ -2334,7 +2343,7 @@ export class DataSegmentDetail extends DataSegmentCommonController implements On
 
     shouldValidateDataSegmentValue() {
         let needToValidateElements = [ 'customDataCalculation', 'number', 'spcDataEntry', 'timeControlled', 'timeLapseEvent' ];
-        return needToValidateElements.includes(this.selectedElementType.id);
+        return needToValidateElements.includes(this.selectedElementType?.id);
     }
 
     prepareRadioOptionsForPreview() {

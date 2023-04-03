@@ -4,6 +4,7 @@ import { Injectable } from '@angular/core';
 import { map } from 'rxjs/operators';
 import { CustomElementAuditTrailRequestDTO } from 'src/sm_client/app/common/dataservice/dto/customElementAuditTrailRequestDTO.model';
 import { CustomElementCreateRequestDTO } from 'src/sm_client/app/common/dataservice/dto/customElementCreateRequestDTO.model';
+import { CustomElementDTO } from 'src/sm_client/app/common/dataservice/dto/customElementDTO.model';
 import { FindCustomElementsRequestDTO } from 'src/sm_client/app/common/dataservice/dto/findCustomElementsRequestDTO.model';
 import { GetCustomElementRequestDTO } from 'src/sm_client/app/common/dataservice/dto/getCustomElementRequestDTO.model';
 import { GetInventoryRecordForTransactionOutRequestDTO } from 'src/sm_client/app/common/dataservice/dto/getInventoryRecordForTransactionOutRequestDTO.model';
@@ -71,8 +72,10 @@ export class DataSegmentDetailService {
                 "dataField"     : 'elementType',
                 "caption"       : lang['SEGMENT_TYPE'],
                 "cellTemplate"  : function (container, options) {
+                    let cellElement = $(container);
                     let segmentType = segmentTypeList.find( x => x.id === options.data.elementType );
-                    container[0].innerText = segmentType ? segmentType.name : options.data.elementType;
+                    // container[0].innerText = segmentType ? segmentType.name : options.data.elementType;
+                    cellElement[0].innerText = segmentType ? segmentType.name : options.data.elementType;
                 }
             },
             {
@@ -180,7 +183,7 @@ export class DataSegmentDetailService {
         return columns;
     }
 
-    getTimeLapseEventListColumns(lang: Map<string, string>, timeLapseRowLookUp: any) {
+    getTimeLapseEventListColumns(lang: Map<string, string>, timeLapseRowLookUp: CustomElementDTO[]) {
         let columns: TipGridColumn[] = [
             {
                 "alignment": 'center',

@@ -4,12 +4,11 @@ import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from '@angular
 import DataSource from 'devextreme/data/data_source';
 import $log from 'hlog';
 import lodash from 'lodash';
-import { CustomElementDTO } from 'src/sm_client/app/common/dataservice/dto/customElementDTO.model';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { GridComponent, gridDoubleClick } from '../../../tipBasicComponents/grid/grid.component';
 import { TipGridConfig } from '../../../tipBasicComponents/grid/grid.types';
 import { GridHelper } from '../../../tipBasicComponents/grid/gridHelper.util';
-import { DataSegmentDomain } from '../dataSegment.domain';
+import { CustomElementDTOExtendedType, DataSegmentDomain } from '../dataSegment.domain';
 import { DataSegmentService } from '../dataSegment.service';
 import { DataSegmentCommonController } from '../dataSegmentCommon.controller';
 import { DataSegmentListService } from './dataSegmentList.service';
@@ -19,12 +18,11 @@ import { DataSegmentListService } from './dataSegmentList.service';
     templateUrl: './dataSegmentList.html'
 })
 export class DataSegmentList extends DataSegmentCommonController implements OnInit, OnDestroy, AfterViewInit {
-    dataSegmentGridData             : CustomElementDTO[];
+    dataSegmentGridData             : CustomElementDTOExtendedType[];
     dataSegmentGridHelper           : GridHelper;
     dataSegmentListGenericName      : string;
     dataSegmentListGridCanEdit      : boolean;
     dataSegmentListGridConfig       : TipGridConfig<any>;
-    //{ allowColumnReordering: boolean; columnResizingMode: string; allowColumnResizing: boolean; columnAutoWidth: boolean; columnChooser: { visible: boolean; enabled: boolean; height: number; width: number; mode: string; emptyPanelText: string; }; bindingOptions: { dataSource: string; }; editorOptions: { inputAttr: { autocomplete: string; }; }; export: { enabled: boolean; fileName: string; allowExportSelectedData: boolean; }; grouping: { autoExpandAll: boolean; expandMode: string; }; groupPanel: { visible: boolean; }; filterRow: { visible: boolean; }; headerFilter: { visible: boolean; allowSearch: boolean; }; sorting: { mode: string; }; rowAlternationEnabled: boolean; selection: { mode: string; }; paging: { enabled: boolean; }; scrolling: { mode: string; showScrollbar: string; useNative: boolean; scrollByContent: boolean; scrollByThumb: boolean; }; height: number; wordWrapEnabled: boolean; cacheEnabled: boolean; onContentReady: (e: any, showRecordNum: any) => void; onCellClick: (e: any) => void; customizeColumns: (columns: any) => void; onRowScroll: (e: any) => void; onExporting: (e: any) => void; onContextMenuPreparing: (e: any) => void; };
     dataSegmentListGridContainer    : string;
     dataSegmentListService          : DataSegmentListService;
     dataSegmentService              : DataSegmentService;
@@ -74,6 +72,8 @@ export class DataSegmentList extends DataSegmentCommonController implements OnIn
             this.dataSegmentListGenericName,
             this.dataGrid.getGridInstance()
         );
+        this.dataSegmentListGridConfig = this.getListGridConfig();
+        this.refreshMapSource();
         this.loadData();
     }
 
@@ -82,15 +82,18 @@ export class DataSegmentList extends DataSegmentCommonController implements OnIn
         this.dataSegmentListGenericName     = this.enums.DATA_SEGMENT_LIST_GENERIC_NAME;
         this.dataSegmentListGridCanEdit     = false;
         this.dataSegmentGridData            = [];
-        this.warningMessage                 = "";
+        // this.warningMessage                 = "";
         this.domain.createNewDisable        = false;
         this.domain.deleteDisable           = false;
         this.domain.saveDataDisable         = true;
         this.domain.disableNavigation       = false;
         this.domain.disableReactivate       = false;
         this.segmentTypeList                = this.dataSegmentService.getSegmentTypeList(this.vari[0]);
+    }
+    
+    refreshMapSource(){
         this.mapSource                      = new DataSource({
-            "store"     : this.domain.dataSegmentGridData,
+            "store"     : this.domain.dataSegmentGridData.slice(),
             "paginate"  : false
         });
     }
@@ -101,7 +104,7 @@ export class DataSegmentList extends DataSegmentCommonController implements OnIn
         } else {
             this.dataSegmentGridData = [];
         }
-        this.dataSegmentListGridConfig = this.getListGridConfig();
+        // this.dataSegmentListGridConfig = this.getListGridConfig();
     }
 
     getListGridConfig() {
@@ -187,7 +190,7 @@ export class DataSegmentList extends DataSegmentCommonController implements OnIn
                 }
             }
         };
-        gridConfig.stateStoring = this.dataSegmentGridHelper.initGridStateStoring();
+        gridConfig.stateStoring = this.dataSegmentGridHelper.initGridStateStoring(this.domain.getGridSetting);
         gridConfig.toolbar = this.dataSegmentGridHelper.getToolBarConfig(gridConfig.columns);
 
         return gridConfig;
@@ -202,6 +205,6 @@ export class DataSegmentList extends DataSegmentCommonController implements OnIn
 
     changeSelectedRow() {
         let dataGrid = this.dataGrid.getGridInstance();
-        dataGrid.selectRows(this.domain.currentSelectedDataSegment, false);
+        dataGrid.selectRows([this.domain.currentSelectedDataSegment], false);
     }
 }

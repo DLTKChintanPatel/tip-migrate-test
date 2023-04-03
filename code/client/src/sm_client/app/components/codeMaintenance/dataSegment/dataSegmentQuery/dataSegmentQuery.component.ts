@@ -63,7 +63,10 @@ export class DataSegmentQuery extends DataSegmentCommonController implements OnI
         // if ($stateParams && $stateParams.accessType && $stateParams.accessType) {
         //     this.domain.viewOnly = $stateParams.accessType != "E";
         // }
-        // this.domain.originalGridData = this.domain.dataSegmentGridData; // why???
+        let params = tipSharedService.uiRouter.globals.params;
+        if (params && params['accessType']) {
+            this.domain.viewOnly = params['accessType'] != "E";
+        }
     }
     ngOnInit(): void {
         super.onInit();
@@ -77,7 +80,7 @@ export class DataSegmentQuery extends DataSegmentCommonController implements OnI
             this.uiRouter.stateService.go("app.datasegment.datasegmentdetail", { 'initNew': true });
         });
 
-        this.domain.clear();
+        // this.domain.clear();
         this.warningMessage = "";
         this.domain.disableNavigation = true;
         this.domain.disableReactivate = true;
@@ -88,7 +91,7 @@ export class DataSegmentQuery extends DataSegmentCommonController implements OnI
         super.onDestroy();
     }
 
-    clear() {
+    clear() { //* query clear button calls this function
         this.initializeVariables();
     }
 
@@ -128,6 +131,7 @@ export class DataSegmentQuery extends DataSegmentCommonController implements OnI
         this.domain.deleteDisable = true;
         this.domain.createNewDisable = false;
         this.domain.saveDataDisable = true;
+        this.domain.originalGridData = this.domain.dataSegmentGridData;
         this.domain.clearQueryData();
     }
 
