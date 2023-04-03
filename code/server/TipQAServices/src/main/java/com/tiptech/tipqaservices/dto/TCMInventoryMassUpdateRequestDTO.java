@@ -37,6 +37,8 @@ public class TCMInventoryMassUpdateRequestDTO extends BaseRequestDTO{
     private Long remainingRoomMinutesUpdate;
     private String massUpdateType;
     private boolean commentUpdated;
+    private String preReleaseNumber;
+    private String clearPreReleaseNumber;
 
     public String getNewInvnStatus(){
         return newInvnStatus;
@@ -124,5 +126,21 @@ public class TCMInventoryMassUpdateRequestDTO extends BaseRequestDTO{
 
     public void setCommentUpdated(boolean commentUpdated) {
         this.commentUpdated = commentUpdated;
+    }
+
+    public String getPreReleaseNumber() {
+        return preReleaseNumber;
+    }
+
+    public void setPreReleaseNumber(String preReleaseNumber) {
+        this.preReleaseNumber = preReleaseNumber;
+    }
+
+    public String getClearPreReleaseNumber() {
+        return clearPreReleaseNumber;
+    }
+
+    public void setClearPreReleaseNumber(String clearPreReleaseNumber) {
+        this.clearPreReleaseNumber = clearPreReleaseNumber;
     }
 }

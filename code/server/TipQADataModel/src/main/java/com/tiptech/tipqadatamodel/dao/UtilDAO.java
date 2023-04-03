@@ -312,7 +312,8 @@ public class UtilDAO extends BaseDAO {
         if(isNullorEmpty(serverOfTopBusinessUnit)) {
             logger.debug("CRON Default Agent Server not set in BU List: " + buList.toString());
         }
-        return (serverName.equals(serverOfTopBusinessUnit));
+        logger.debug("canRunSchedulerServices, serverOfTopBusinessUnit" + serverOfTopBusinessUnit);
+        return (serverName.equalsIgnoreCase(serverOfTopBusinessUnit));
     }
     
     //Returns the sql condition to check whether specified field is null or empty

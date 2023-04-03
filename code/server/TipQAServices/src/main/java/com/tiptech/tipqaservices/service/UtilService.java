@@ -500,6 +500,7 @@ public class UtilService {
         String serverName = "";
         try {
             serverName = getServerName();
+            logger.debug("canRunScheduler, ServerName: " + serverName);
         } catch (Exception ex) {
             logger.error("Could not parse server Name", ex);
             return false;
@@ -508,6 +509,7 @@ public class UtilService {
     }
     public boolean canRunScheduler(List<String> businessUnitList, String serverName) {
         if(businessUnitList.isEmpty()) {
+            logger.debug("canRunScheduler, businessUnitList.isEmpty()");
             return false;
         }
         return utilDAO.canRunSchedulerServices(serverName, businessUnitList);
