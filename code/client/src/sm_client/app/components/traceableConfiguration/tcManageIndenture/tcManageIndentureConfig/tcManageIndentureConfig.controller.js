@@ -1,7 +1,7 @@
 // LINT_TAG 8397664CD72D113390E3A7A522939F7ACB23BCDDE793A48F8818D5A1AD7484E0
 'use strict';
 import $log from 'hlog';
-import TcManageIndentureController from '../tcManageIndenture.controller';
+import TcManageIndentureController from '../tcManageIndenture.component';
 import GridController from '../../../grid/grid.controller';
 import { getGridInstance, getToolBarConfig, initGridStateStoring } from '../../../grid/grid.controller';
 import { saveAttachmentBars, cancelAttachmentBars } from '../../../attachmentBar/attachmentBar';

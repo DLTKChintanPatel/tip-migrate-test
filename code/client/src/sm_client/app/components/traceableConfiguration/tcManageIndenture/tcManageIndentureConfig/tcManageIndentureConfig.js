@@ -8,7 +8,7 @@ import * as dx from 'devextreme/dist/js/dx.all';
 import Grid from '../../../grid/grid';
 import TreeList from '../../../treeList/treeList';
 import tcManageIndentureConfigComponent from './tcManageIndentureConfig.component';
-import tcManageIndentureConfigService from './tcManageIndentureConfig.svc';
+import tcManageIndentureConfigService from './tcManageIndentureConfig.service';
 
 let tcManageIndentureConfig = angular.module( 'tcManageIndentureConfig', [
     'ui.router', 'dx', 'ngSanitize', 'app.common', 'grid'

@@ -1319,6 +1319,19 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
   ITEM_MASTER_PIVOT_CONTAINER = "itemMasterPivotContainer",
   ITEM_MASTER_PIVOT_GENERIC_NAME = "itemMasterPivotGenName",
 
+  // TC > Manage Indenture
+  TC_MI_DM_LIST_GRID_CONTAINER = "tcManageIndentureDmListGridContainer",
+  TC_MI_DM_LIST_GENERIC_NAME = "tcManageIndentureDmListGenericName",
+  TC_MI_IP_LIST_GRID_CONTAINER = "tcManageIndentureIpListGridContainer",
+  TC_MI_IP_LIST_GENERIC_NAME = "tcManageIndentureIpListGenericName",
+  TC_MI_NC_LIST_GRID_CONTAINER = "tcManageIndentureNcListGridContainer",
+  TC_MI_NC_LIST_GENERIC_NAME = "tcManageIndentureNcListGenericName",
+  TC_MI_RI_LIST_GRID_CONTAINER = "tcManageIndentureRiListGridContainer",
+  TC_MI_RI_LIST_GENERIC_NAME = "tcManageIndentureRiListGenericName",
+  TC_MI_TI_LIST_GRID_CONTAINER = "tcManageIndentureTiListGridContainer",
+  TC_MI_TI_LIST_GENERIC_NAME = "tcManageIndentureTiListGenericName",
+  TC_MI_ROUTING_LIST_GRID_CONTAINER = "tcManageIndentureRoutingListGridContainer",
+  TC_MI_ROUTING_LIST_GENERIC_NAME = "tcManageIndentureRoutingListGenericName",
 
   // SI -> Log Events
   LOG_EVENTS_GRID_CONTAINER = "logEventsGridContainer",
@@ -1596,7 +1609,7 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
   SPECIFIC_CALIBRATION_COPY_WIZ_CURR_SELECT_GENERIC_NAME = 'specificCalibrationCopyWizCurrSelectGenericName',
   SPECIFIC_CALIBRATION_COPY_WIZ_PREV_DATA_GRID_CONTAINER = 'specificCalibrationCopyWizPrevDataGridContainer',
   SPECIFIC_CALIBRATION_COPY_WIZ_PREV_DATA_GENERIC_NAME = 'specificCalibrationCopyWizPrevDataGenericName',
- 
+
  // TCM > Material Allocation
   MATERIAL_ALLOCATION_UPPER_GRID = 'materialAllocationUpperGrid',
   MATERIAL_ALLOCATION_LOWER_GRID = 'materialAllocationLowerGrid',

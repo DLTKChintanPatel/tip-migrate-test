@@ -1,7 +1,7 @@
 // LINT_TAG ABF5D89B9DE7477E8B4FE69750B3A4B843375A9A29E916E11EB0C2F563666317
 'use strict';
 import $log from 'hlog';
-import TcManageIndentureController from '../tcManageIndenture.controller';
+import TcManageIndentureController from '../tcManageIndenture.component';
 import GridController from '../../../grid/grid.controller';
 import { getGridInstance, getToolBarConfig, initGridStateStoring, gridDoubleClick, getAllSortOptions } from '../../../grid/grid.controller';
 
@@ -132,23 +132,6 @@ class TcManageIndentureEventHistoryController extends TcManageIndentureControlle
         }
     }
 
-    getEventTypeListGridColumns (lang) {
-        let columns = [
-            {
-                "alignment": 'center',
-                "dataField": 'eventType',
-                "dataType":  'string',
-                "caption":   lang.EVENT_TYPE
-            },
-            {
-                "alignment": 'center',
-                "dataField": 'description',
-                "dataType":  'string',
-                "caption":   lang.DESCRIPTION
-            },
-        ];
-        return columns;
-    }
 
     getEventTypeListGridConfig () {
         let self = this;
