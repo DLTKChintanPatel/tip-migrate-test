@@ -1,33 +1,32 @@
 'use strict';
-import {Injectable} from "@angular/core";
-import {AngularDataService} from "../../../../common/dataservice/angularDataService.service";
-import {map} from "rxjs/operators";
-import {TipGridColumn} from "../../../tipBasicComponents/grid/grid.types";
-import {EventAuditAtRevisionRequestDTO} from "../../../../common/dataservice/dto/eventAuditAtRevisionRequestDTO.model";
-import {EventListRequestDTO} from "../../../../common/dataservice/dto/eventListRequestDTO.model";
+import { Injectable } from "@angular/core";
+import { AngularDataService } from "../../../../common/dataservice/angularDataService.service";
+import { map } from "rxjs/operators";
+import { TipGridColumn } from "../../../tipBasicComponents/grid/grid.types";
+import { EventAuditAtRevisionRequestDTO } from "../../../../common/dataservice/dto/eventAuditAtRevisionRequestDTO.model";
+import { EventListRequestDTO } from "../../../../common/dataservice/dto/eventListRequestDTO.model";
+import { Observable } from "rxjs";
+import { EventAuditAtRevisionResponseDTO } from "src/sm_client/app/common/dataservice/dto/eventAuditAtRevisionResponseDTO.model";
+import { EventListResponseDTO } from "src/sm_client/app/common/dataservice/dto/eventListResponseDTO.model";
 
 @Injectable({
     providedIn: 'root',
 })
-
 export class TcManageIndentureEventHistoryService {
-    angularDataService: AngularDataService;
 
-    constructor(angularDataService: AngularDataService) {
-        this.angularDataService = angularDataService;
-    }
+    constructor(public angularDataService: AngularDataService) {}
 
-    getEventAuditAtRevision(params: EventAuditAtRevisionRequestDTO) {
+    getEventAuditAtRevision(params: EventAuditAtRevisionRequestDTO): Observable<EventAuditAtRevisionResponseDTO> {
         return this.angularDataService.getEventAuditAtRevision(params)
             .pipe(map(response => response.body));
     }
 
-    getEventList(params: EventListRequestDTO) {
+    getEventList(params: EventListRequestDTO): Observable<EventListResponseDTO> {
         return this.angularDataService.getEventList(params)
             .pipe(map(response => response.body));
     }
 
-    getEventTypeListGridColumns(lang : Map<string, string>) : Array<TipGridColumn> {
+    getEventTypeListGridColumns(lang: Map<string, string>): Array<TipGridColumn> {
         return [
             {
                 "alignment": 'center',
