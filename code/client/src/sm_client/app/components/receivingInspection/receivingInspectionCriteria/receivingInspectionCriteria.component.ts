@@ -56,6 +56,7 @@ import { RiFirstArticle } from 'src/sm_client/app/common/dataservice/domain/riFi
 import { RiFirstArticleTransact } from 'src/sm_client/app/common/dataservice/domain/riFirstArticleTransact.model';
 import { FindingCodeListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/findingCodeListRequestDTO.model';
 import { ActionCodeListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/actionCodeListRequestDTO.model';
+import { CritAssetUsageEntryComponent } from '../../common/findFormAngular/critAssetUsageEntry/critAssetUageEntry.component';
 let inputElem = null;
 
 @Component({
@@ -168,6 +169,11 @@ export class ReceivingInspectionCriteria extends ReceivingInspectionCommonContro
     critRecMeasurementPopUp = new LazyLoadedChildHelper<TipCritRecMeasurementPopUpComponent>();
     @ViewChild(TipCritRecMeasurementPopUpComponent) set CritRecMeasurementPopUpInit(e: TipCritRecMeasurementPopUpComponent) {
         this.critRecMeasurementPopUp.componentSetter(e);
+    }
+
+    critAssetUsageEntry = new LazyLoadedChildHelper<CritAssetUsageEntryComponent>();
+    @ViewChild(CritAssetUsageEntryComponent) set CritAssetUsageEntryInit(e: CritAssetUsageEntryComponent) {
+        this.critAssetUsageEntry.componentSetter(e);
     }
 
     @ViewChild("InstructionsCommentsTextEditor") instructionsCommentsTextEditor: DxHtmlEditorComponent;
@@ -3145,9 +3151,10 @@ export class ReceivingInspectionCriteria extends ReceivingInspectionCommonContro
         this.getAttachmentSettingsLocal();
     }
 
-    // Todo: Need to do it later
     openAssetUsageEntryModal() {
-        //     openAssetUsageEntry(this, "IP");
+        this.critAssetUsageEntry.loadComponent().then((element)=>{
+            element.openAssetUsageEntry("RI");
+        });
     }
 }
 

@@ -16,8 +16,7 @@ import {GridModule} from "../../tipBasicComponents/grid/grid.module";
 import {DxHtmlEditorModule} from "devextreme-angular";
 import {ReceivingInspectionCriteriaService} from "./receivingInspectionCriteria.service";
 import { CritRecMeasurementPopUpModule } from "../../common/critRecMeasurementsPopUpAngular/critRecMeasurementsPopUp.module";
-
-
+import { CritAssetUsageEntryModule } from "../../common/findFormAngular/critAssetUsageEntry/critAssetUsageEntry.module";
 
 @NgModule({
     imports: [
@@ -38,7 +37,8 @@ import { CritRecMeasurementPopUpModule } from "../../common/critRecMeasurementsP
         TipAttachmentBarModule,
         GridModule,
         DxHtmlEditorModule,
-        CritRecMeasurementPopUpModule
+        CritRecMeasurementPopUpModule,
+        CritAssetUsageEntryModule
     ],
     providers: [ReceivingInspectionCriteriaService],
     declarations: [ReceivingInspectionCriteria]

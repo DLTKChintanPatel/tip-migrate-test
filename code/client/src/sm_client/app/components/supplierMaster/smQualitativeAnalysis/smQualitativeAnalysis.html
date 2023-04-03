@@ -1,104 +1,54 @@
+<!-- --ignore-html-conversion -->
 <div role="tabpanel" class="tab-pane active" id="tab_identification">
     <div id="SMQAParentId" class="white-bk">
-        <!-- <tipadminuidrawer  sortable-obptions="vm.sortableOptionsSMDrawer" elements-array="vm.adminDrawerView" lang="vm.vari[0]" is-visible="true"></tipadminuidrawer> -->
         <div class="row">
             <div class="col-sm-4 col-md-4 col-xs-4" style="margin-bottom:8px">
-                <label >{{vm.vari[0].REVISED_BY}} </label>
-                <input type="text" class="form-control" ng-model="vm.selectedRow.revisedBy" ng-readonly="true" name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].REVISED_BY, 'Revised_By_or_Reviewed_By', '84d3767acf785ba280eda63891ca7400f93052005a760de04df61618a8afe5fb:0')" >
+                <label >{{vari[0].REVISED_BY}} </label>
+                <input type="text" class="form-control" [(ngModel)]="selectedRow.revisedBy" [readonly]="true" name="none" autocomplete="off" (focus)="helpModalListener(vari[0].REVISED_BY, 'Revised_By_or_Reviewed_By', '84d3767acf785ba280eda63891ca7400f93052005a760de04df61618a8afe5fb:0')" >
             </div>
             <div class=" col-sm-3 col-md-3 col-xs-3" style="margin-bottom:8px">
-                <label >{{vm.vari[0].REVISION}} </label>
-                <input type="text" class="form-control" ng-model="vm.selectedRow.revision" ng-readonly="true" name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].REVISION, 'Revision', '84d3767acf785ba280eda63891ca7400f93052005a760de04df61618a8afe5fb:1')" >
+                <label >{{vari[0].REVISION}} </label>
+                <input type="text" class="form-control" [(ngModel)]="selectedRow.revision" [readonly]="true" name="none" autocomplete="off" (focus)="helpModalListener(vari[0].REVISION, 'Revision', '84d3767acf785ba280eda63891ca7400f93052005a760de04df61618a8afe5fb:1')" >
             </div>
             <div class="row col-sm-5 col-md-5 col-xs-5" >
                 <div style="margin-top:23px" class="col-sm-6 col-md-6 col-xs-6">
-                    <button class="btn btn-primary btn-sm btn-inline" type="button" ng-mousedown="vm.cancelData()" ng-disabled="!vm.domain.recordEdited" >{{vm.vari[0].CANCEL}}</button>
-                    <button class="btn btn-primary btn-sm btn-inline" type="button" ng-click="vm.saveData()" ng-disabled="!vm.domain.recordEdited">{{vm.vari[0].APPLY}}</button>
+                    <button class="btn btn-primary btn-sm btn-inline" type="button" (mousedown)="cancelData()" [disabled]="!recordEdited" >{{vari[0].CANCEL}}</button>
+                    <button class="btn btn-primary btn-sm btn-inline" type="button" (click)="saveData()" [disabled]="!recordEdited">{{vari[0].APPLY}}</button>
                 </div>
                 <div class='form-group col-sm-6 col-md-6 col-xs-6' style="margin-top:23px">
-                    <button class="btn btn-primary btn-sm" type="button" name="button" ng-click="vm.getSrQicRanksAuditTrail()" ng-hide="vm.userData.consolidatedSecurityGroup.allowAcAuditTrail === 'F'">{{vm.vari[0].AUDIT_TRAIL}}</button>
+                    <button class="btn btn-primary btn-sm" type="button" name="button" (click)="getSrQicRanksAuditTrail()" [hidden]="userData?.consolidatedSecurityGroup?.allowAcAuditTrail === 'F'">{{vari[0].AUDIT_TRAIL}}</button>
                 </div>
             </div>
         </div>
         <div class="row">
             <div class="col-sm-12 col-md-12">
-                <tipgrid 
-                    gridcontainer="vm.smQAContainer" 
-                    gridconfig="vm.smQAGridConfig" 
-                    results="vm.smQAGridData" 
-                    gridcanedit="vm.gridCanEdit"
-                    stategenericname= "vm.smQAGenericName"
-                    selectedgridlayoutconfig= "vm.selectedGridLayoutConfig[vm.smQAContainer]" 
-                    lang= "vm.vari[0]"
-                    securitygroups= "vm.securityGroups"
-                    savestate= "vm.saveGridConfigOkClick"
-                    deletestate= "vm.onGridConfigDeleteClick"
-                    pagescope= "vm">
-                </tipgrid>
+                <tip-grid-angular #smQAGrid
+                    [gridContainer]="smQAGridContainer"
+                    [gridConfig]="smQAGridConfig"
+                    [stateGenericName]="smQAGenericName"
+                    [gridHelper]="smQAGridHelper"
+                    [results]="smQAGridData"
+                    [lang]="vari[0]">
+                </tip-grid-angular>
             </div>
         </div>
         <div class="row">
             <div class="col-sm-3 col-md-3 col-xs-3">
-                <label class="wrap-lablel" style="width:130px;" ng-attr-title="{{vm.vari[0].TOTAL_SCORE}}">{{vm.vari[0].TOTAL_SCORE}}</label>
-                <input type="text" class="form-control" ng-model="vm.totalScore" ng-readonly="true" name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].TOTAL_SCORE, 'Total_Score', '84d3767acf785ba280eda63891ca7400f93052005a760de04df61618a8afe5fb:2')" >
+                <label class="wrap-lablel" style="width:130px;" attr.title="{{vari[0].TOTAL_SCORE}}">{{vari[0].TOTAL_SCORE}}</label>
+                <input type="text" class="form-control" [(ngModel)]="totalScore" [readonly]="true" name="none" autocomplete="off" (focus)="helpModalListener(vari[0].TOTAL_SCORE, 'Total_Score', '84d3767acf785ba280eda63891ca7400f93052005a760de04df61618a8afe5fb:2')" >
             </div>
             <div class=" col-sm-3 col-md-3 col-xs-3">
-                <label class="wrap-lablel" style="width:130px;" ng-attr-title="{{vm.vari[0].TOTAL_WEIGHT}}">{{vm.vari[0].TOTAL_WEIGHT}}</label>
-                <input type="text" class="form-control" ng-model="vm.totalWeight" ng-readonly="true" name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].TOTAL_WEIGHT, 'Total_Weighted_Score', '84d3767acf785ba280eda63891ca7400f93052005a760de04df61618a8afe5fb:3')" >
+                <label class="wrap-lablel" style="width:130px;" attr.title="{{vari[0].TOTAL_WEIGHT}}">{{vari[0].TOTAL_WEIGHT}}</label>
+                <input type="text" class="form-control" [(ngModel)]="totalWeight" [readonly]="true" name="none" autocomplete="off" (focus)="helpModalListener(vari[0].TOTAL_WEIGHT, 'Total_Weighted_Score', '84d3767acf785ba280eda63891ca7400f93052005a760de04df61618a8afe5fb:3')" >
             </div>
             <div class=" col-sm-6 col-md-6 col-xs-6">
-                <label>{{ vm.vari[0].COMMENTS }}</label>
-            <textarea id="commentArea" class="form-control" rows="4" ng-model="vm.selectedRow.commentText" ng-disabled="vm.isSmQualitativeViewOnly" ng-change="vm.memoChanged()" ng-focus="vm.helpModalListener(vm.vari[0].COMMENTS, 'Comments_Global', '84d3767acf785ba280eda63891ca7400f93052005a760de04df61618a8afe5fb:4')" ></textarea>
-            <attachmentbar class="dropdown" settings="vm.commentAttachSettings" save-parent="vm.saveCommentAttachments(attachmentGrp)" ng-disabled="vm.isSmQualitativeViewOnly"></attachmentbar>
-            </div>
-        </div>
-        <!-- <div>
-            <div class="tipitem margin-betn-divs" ui-sortable="vm.sortableOptionsCriticalView" ng-model="vm.criticalView">
-                <div class="form-group col-xs-12 col-sm-6 col-md-4" ng-repeat="element in vm.criticalView">
-                    <tipqaui element="element" lang="vm.vari[0]"></tipqaui>
-                </div>
-                <div style="clear: both;"></div>
-            </div>
-            <div class="tipitem margin-betn-divs" ui-sortable="vm.sortableOptionsQuantityView" ng-model="vm.quantityView">
-                <b>{{vm.vari[0].QUANTITY}}</b><br/><br/>
-                <div class="form-group col-xs-12 col-sm-6 col-md-4" ng-repeat="element in vm.quantityView">
-                    <tipqaui element="element" lang="vm.vari[0]"></tipqaui>
-                </div>
-                <div style="clear: both;"></div>
-            </div>
-              <div class="tipitem margin-betn-divs" ui-sortable="vm.sortableOptionsStandardView" ng-model="vm.standardView">
-                <div class="form-group col-xs-12 col-sm-6 col-md-4" ng-repeat="element in vm.standardView">
-                    <tipqaui element="element" lang="vm.vari[0]"></tipqaui>
-                </div>
-                <div style="clear: both;"></div>
-            </div>
-        </div>      -->
-        <div class="fixed-footer-button">
-            <!-- <div class="div-display-inline"> 
-                <button class="btn btn-primary btn-md" type="button" name="button" ng-click="vm.clearFields()" ng-hide="vm.isSmQualitativeViewOnly">{{vm.vari[0].NEW}}</button>
-            </div>  -->
-            <!-- <div class="div-display-inline"> 
-                <button class="btn btn-primary btn-md" type="button" name="button" ng-click="vm.saveData()" ng-hide="vm.isSmQualitativeViewOnly">{{vm.vari[0].SAVE}}</button>
-            </div> -->
-            <!-- <div class="div-display-inline"> 
-                <button class="btn btn-primary btn-md" type="button" name="button" ng-click="" ng-hide="vm.isSmQualitativeViewOnly">{{vm.vari[0].CANCEL}}</button>
-            </div> -->
-            <!-- <div class="div-display-inline"> 
-                <button class="btn btn-primary btn-md" type="button" name="button" ng-click="vm.saveConfiguration()">{{vm.vari[0].SAVE_CONFIGURATION}}</button>
-            </div> -->
-        </div>
-    </div>
-</div>
-
-<!--  warning model -->
-<div class="modal" id="warningMess" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
-    <div class="modal-dialog" role="document" style="margin-top: 160px;">
-        <div class="modal-content">
-            <div class="modal-body" style="white-space:pre-line;">
-                {{vm.warningMessage}}
-            </div>
-            <div class="modal-footer">
-                <button type="button" class="btn btn-primary" data-dismiss="modal" ng-attr-title="{{vm.vari[0].OK }}" ng-click="vm.clickedOk()"><div class="fixed-length" style="width: 30px;">Ok</div></button>
+                <label>{{ vari[0].COMMENTS }}</label>
+            <textarea id="commentArea" class="form-control" rows="4" [(ngModel)]="selectedRow.commentText" [disabled]="isSmQualitativeViewOnly || selectedQaRowIndex < 0" (change)="memoChanged()" (focus)="helpModalListener(vari[0].COMMENTS, 'Comments_Global', '84d3767acf785ba280eda63891ca7400f93052005a760de04df61618a8afe5fb:4')" ></textarea>
+            <tip-attachment-bar #commentAttachment
+                [vari]="vari"
+                [(settings)]="commentAttachSettings"
+                (saveAttachmentGrp)="commentAttachmentSaveEvent($event)">
+            </tip-attachment-bar> 
             </div>
         </div>
     </div>
@@ -109,38 +59,36 @@
         <div class="modal-content">
             <div class="modal-header">
                 <h4 class="modal-title text-center">
-                    <span>{{vm.vari[0].SUPPLIER_MASTER_AUDIT_TRAIL}}</span>
+                    <span>{{vari[0].SUPPLIER_MASTER_AUDIT_TRAIL}}</span>
                 </h4>
             </div>
             <div class="modal-body">
                 <div class='row'>
                     <div class="col-md-12 col-sm-12 col-xs-12">
-                        <tipgrid 
-                            gridcontainer= "vm.smQAAuditContainer" 
-                            gridconfig= "vm.smQAAuditGridConfig" 
-                            results= "vm.smQAAuditGridData" 
-                            gridcanedit= "vm.gridCanEdit"
-                            stategenericname= "vm.smQAAuditGenericName"
-                            selectedgridlayoutconfig= "vm.selectedGridLayoutConfig[vm.smQAAuditContainer]" 
-                            lang= "vm.vari[0]"
-                            securitygroups="vm.securityGroups" 
-                            savestate="vm.saveGridConfigOkClick" 
-                            deletestate="vm.onGridConfigDeleteClick"
-                            pagescope= "vm">
-                        </tipgrid>
+                        <tip-grid-angular #smQAAuditGrid
+                            [gridContainer]="smQAAuditGridContainer"
+                            [gridConfig]="smQAAuditGridConfig"
+                            [stateGenericName]="smQAAuditGenericName"
+                            [gridHelper]="smQAAuditGridHelper"
+                            [results]="smQAAuditGridData"
+                            [lang]="vari[0]">
+                        </tip-grid-angular>
                     </div>
                 </div>
                 <div class='row'>
                     <div class=" col-sm-12 col-md-12 col-xs-12">
-                        <label>{{ vm.vari[0].COMMENTS }}</label>
-                        <textarea id="commentArea" class="form-control" rows="4" ng-readonly="true" ng-model="vm.selectedRowAudit.commentText"
-                        ng-focus="vm.helpModalListener(vm.vari[0].COMMENTS, 'Comments_Global', '84d3767acf785ba280eda63891ca7400f93052005a760de04df61618a8afe5fb:5')" ></textarea>
-                        <attachmentbar settings="vm.auditAttachmentSettings"></attachmentbar>
+                        <label>{{ vari[0].COMMENTS }}</label>
+                        <textarea id="commentArea" class="form-control" rows="4" [readonly]="true" [(ngModel)]="selectedRowAudit.commentText"
+                        (focus)="helpModalListener(vari[0].COMMENTS, 'Comments_Global', '84d3767acf785ba280eda63891ca7400f93052005a760de04df61618a8afe5fb:5')" ></textarea>
+                        <tip-attachment-bar #auditAttachment
+                            [vari]="vari"
+                            [(settings)]="auditAttachmentSettings">
+                        </tip-attachment-bar> 
                     </div>
                 </div>
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-primary" data-dismiss="modal" ng-attr-title="{{vm.lang.OK}}" >{{vm.vari[0].OK}}</button>
+                <button type="button" class="btn btn-primary" data-dismiss="modal" attr.title="{{vari[0].OK}}" >{{vari[0].OK}}</button>
             </div>
         </div>
     </div>

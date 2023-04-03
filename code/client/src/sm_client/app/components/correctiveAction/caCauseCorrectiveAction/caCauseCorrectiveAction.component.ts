@@ -35,6 +35,7 @@ import { CleanUpEvents, StateTransitionInfo } from "../../baseComponent.controll
 import { MemoRequestDTO } from "src/sm_client/app/common/dataservice/dto/memoRequestDTO.model";
 import {getDefaultHtmlEditorConfig, setHtmlConfigToComponent } from "src/sm_client/app/utils/dxUtils/dxHtmlUtils";
 import { StandardTextListRequestDTO } from "src/sm_client/app/common/dataservice/dto/standardTextListRequestDTO.model";
+import { Ca6mPopUpComponent } from "../ca6mPopUp/ca6mPopUp.component";
 
 @Component({
 	selector: 'ca-cause-corrective-action',
@@ -79,7 +80,6 @@ export class CaCauseCorrectiveActionComponent extends CorrectiveActionCommonCont
 	standardTextGridContainer: string = 'standardTextGridContainer';
 	standardTextGridConfig: TipGridConfig<GStandardText>;
 	standardTextGridData: GStandardText[];
-	reassignFindForm = new LazyLoadedChildHelper<ReassigneeFindFormComponent>();
 	zoomElement: TipQaUiElement;
 	firstPassYieldOptions: { displayKey: string; displayValue: any; }[];
 	caLineItemOrig: CaLineItem;
@@ -88,6 +88,9 @@ export class CaCauseCorrectiveActionComponent extends CorrectiveActionCommonCont
 	continueWithoutSaving: boolean;
 	standardTextModalValue: string;
     thisContext: any;
+
+	reassignFindForm = new LazyLoadedChildHelper<ReassigneeFindFormComponent>();
+    ca6mPopUpFindForm = new LazyLoadedChildHelper<Ca6mPopUpComponent>();
 
 	@ViewChildren(TipQaUiComponent) elementComponentList!: QueryList<TipQaUiComponent>;
 	@ViewChild(TipAdminUiDrawerComponent) adminUiDrawer: TipAdminUiDrawerComponent;
@@ -98,6 +101,9 @@ export class CaCauseCorrectiveActionComponent extends CorrectiveActionCommonCont
 	@ViewChild(ReassigneeFindFormComponent) set reassignFindFormInit(element: ReassigneeFindFormComponent) {
 		this.reassignFindForm.componentSetter(element);
 	}
+    @ViewChild(Ca6mPopUpComponent) set ca6mPopUpFindFormInit(element: Ca6mPopUpComponent) {
+        this.ca6mPopUpFindForm.componentSetter(element);
+    }
 	@ViewChild("standardTextAttachment") standardTextAttachment: TipAttachmentBarComponent;
 	@ViewChild("standardTextComments") standardTextComments: DxHtmlEditorComponent;
 	@ViewChild('forceLoginIdListGrid') forceLoginIdListGrid: GridComponent;
@@ -2336,36 +2342,40 @@ export class CaCauseCorrectiveActionComponent extends CorrectiveActionCommonCont
         setHtmlConfigToComponent(this.standardTextComments, editorConfig);
 	}
 
-    // showCAPopUp() {
-    //     if (this.caData.caTypes.typeCaPopup != null && this.caData.caTypes.typeCaPopup > 0) {
-    //         if (this.caData.caTypes.typeCaPopup == 81) {
-    //             this.ca6mPopUpLoaded = true;
-    //             setTimeout(() => {
-    //                 angular.element('#ca6mPopUpForm').modal('show');
-    //                 openCa6mPopUp(this, false);
-    //             }, 0);
-    //         }
-    //         if (this.caData.caTypes.typeCaPopup == 78) {
-    //             let params = {
-    //                 "casn":         this.caLineItem.casn,
-    //                 "caLetter":     this.caLineItem.caLetter,
-    //                 "businessUnit": this.caLineItem.businessUnit
-    //             };
-    //             this.dataService.getCaSupplierRecoveryDocumentTypes(params).then(data => {
-    //                 if (data.data.message) {
-    //                     this.showWarningMessage(data.data.message);
-    //                 } else {
-    //                     this.caSupplierRecoveryPopupCodes = data.data.documentTypeList;
-    //                     this.caSupplierRecoveryPopUpLoaded = true;
-    //                     setTimeout(() => {
-    //                         angular.element('#caSupplierRecoveryPopUpForm').modal('show');
-    //                         openCaSupplierRecoveryPopUp(this, false);
-    //                     }, 0);
-    //                 }
-    //             });
-    //         }
-    //     }
-    // }
+    showCAPopUp() {
+        if (this.caData.caTypes.typeCaPopup != null && this.caData.caTypes.typeCaPopup > 0) {
+            if (this.caData.caTypes.typeCaPopup == 81) {
+                let params = {
+                    "isStatusViewOnly": this.isStatusViewOnly,
+                    "caRecord": this.caRecord,
+                    "caLineItem": this.caLineItem
+                };
+
+                this.ca6mPopUpFindForm.loadComponent().then((element) => {
+                    element.openCa6mPopUp(params);
+                 });
+            }
+            // if (this.caData.caTypes.typeCaPopup == 78) {
+            //     let params = {
+            //         "casn":         this.caLineItem.casn,
+            //         "caLetter":     this.caLineItem.caLetter,
+            //         "businessUnit": this.caLineItem.businessUnit
+            //     };
+            //     this.dataService.getCaSupplierRecoveryDocumentTypes(params).then(data => {
+            //         if (data.data.message) {
+            //             this.showWarningMessage(data.data.message);
+            //         } else {
+            //             this.caSupplierRecoveryPopupCodes = data.data.documentTypeList;
+            //             this.caSupplierRecoveryPopUpLoaded = true;
+            //             setTimeout(() => {
+            //                 angular.element('#caSupplierRecoveryPopUpForm').modal('show');
+            //                 openCaSupplierRecoveryPopUp(this, false);
+            //             }, 0);
+            //         }
+            //     });
+            // }
+        }
+    }
 
 	shouldDisableRootCauseTextButton() {
         //root cause text button should not be editable when caStatus is passed WCA state

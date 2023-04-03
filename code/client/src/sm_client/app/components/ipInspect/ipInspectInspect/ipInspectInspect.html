@@ -521,5 +521,10 @@
 
 <!-- TODO: Will be migrated under TWJ-9508 -->
 <!--<tipcritassetusageentry lang='vari[0]' pagescope='vm'></tipcritassetusageentry>-->
-
+<crit-asset-usage-entry 
+    *ngIf="critAssetUsageEntry.componentLoaded" 
+    [domain]="domain"
+    [inspectionData]="inspectionData"
+    [selectedCriteria]="domain.selectedCriteria"
+></crit-asset-usage-entry>
 

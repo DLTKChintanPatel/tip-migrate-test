@@ -1,28 +1,35 @@
+<!-- --ignore-html-conversion -->
 <div class=" white-bk" style="padding:20px">
     <div class="row">
         <div class="col-md-12 col-sm-12">
             <div class="pull-right">
-                <button class="btn" title="Beginning" ng-disabled="!vm.allowPrevLogEvent()" ng-click="vm.firstLogEvent()"><i class="glyphicon glyphicon-step-backward noMargin"></i></button>
-                <button class="btn" title="Back" ng-disabled="!vm.allowPrevLogEvent()" ng-click="vm.prevLogEvent()"><i class="glyphicon glyphicon-backward noMargin"></i></button>
-                <button class="btn" title="Forward" ng-disabled="!vm.allowNextLogEvent()" ng-click="vm.nextLogEvent()"><i class="glyphicon glyphicon-forward noMargin"></i></button>
-                <button class="btn" title="End" ng-disabled="!vm.allowNextLogEvent()" ng-click="vm.lastLogEvent()"><i class="glyphicon glyphicon-step-forward noMargin"></i></button>
+                <button class="btn" title="Beginning" [disabled]="!allowPrevLogEvent()" (click)="firstLogEvent()"><i class="glyphicon glyphicon-step-backward noMargin"></i></button>
+                <button class="btn" title="Back" [disabled]="!allowPrevLogEvent()" (click)="prevLogEvent()"><i class="glyphicon glyphicon-backward noMargin"></i></button>
+                <button class="btn" title="Forward" [disabled]="!allowNextLogEvent()" (click)="nextLogEvent()"><i class="glyphicon glyphicon-forward noMargin"></i></button>
+                <button class="btn" title="End" [disabled]="!allowNextLogEvent()" (click)="lastLogEvent()"><i class="glyphicon glyphicon-step-forward noMargin"></i></button>
             </div>
         </div>
     </div>
-    <div class="row">
-        <div class='col-xs-12'>
-            <tipgrid
-                gridcontainer="vm.gridListContainer"
-                gridconfig="vm.gridListConfig"
-                results="vm.domain.originalLogEventGridData"
-                stategenericname="vm.genericName"
-                selectedgridlayoutconfig="vm.selectedGridLayoutConfig[vm.gridListContainer]" 
-                lang="vm.vari[0]"
-                securitygroups="vm.securityGroups"
-                savestate="vm.saveGridConfigOkClick" 
-                deletestate="vm.onGridConfigDeleteClick" 
-                pagescope="vm">
-            </tipgrid>
+    <div class=" white-bk" style="padding:20px">
+        <div class="row">
+            <div class='col-xs-12'>
+                <tip-grid-angular
+                        [gridContainer]="gridInfo.gridContainer"
+                        [gridConfig]="gridInfo.gridConfig"
+                        [results]="domain.originalLogEventGridData"
+                        [stateGenericName]="gridInfo.gridGenericName"
+                        [gridHelper]="gridInfo.gridHelper"
+                        [templates]="[{templateName: 'logEventsViewTemplate', template: logEventsViewTemplate}]"
+                        [lang]="vari[0]">
+                </tip-grid-angular>
+            </div>
         </div>
     </div>
 </div>
+
+<ng-template #logEventsViewTemplate let-options="options">
+    <div class="cell-findform-editbox">
+        <i class="glyphicon glyphicon-info-sign"
+           (click)="viewEvent(options.rowIndex)"></i>
+    </div>
+</ng-template>

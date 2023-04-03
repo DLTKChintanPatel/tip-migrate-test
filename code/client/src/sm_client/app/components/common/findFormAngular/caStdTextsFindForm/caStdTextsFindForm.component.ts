@@ -1,18 +1,18 @@
 import {Component, EventEmitter, Input, OnInit, Output, ViewChild, ElementRef} from '@angular/core';
 import { TipGridColumn} from '../../../tipBasicComponents/grid/grid.types';
-import { FindFormGridUtils } from '../findForm/findFormGrid/findFormGrid.utils';
+import { FindFormGridUtils } from '../genericFindForm/findFormGrid/findFormGrid.utils';
 import DataService from '../../../../common/dataservice/dataService';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import Enums from '../../enums';
-import { FindFormGridInfo } from '../findForm/findForm.types';
-import { FindFormGridComponent } from '../findForm/findFormGrid/findFormGrid.component';
+import { FindFormGridInfo } from '../genericFindForm/findForm.types';
+import { FindFormGridComponent } from '../genericFindForm/findFormGrid/findFormGrid.component';
 import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import { StandardTextListRequestDTO } from "../../../../common/dataservice/dto/standardTextListRequestDTO.model";
 import { GStandardText } from "../../../../common/dataservice/domain/gStandardText.model";
 import { TipAttachmentSettings } from "../../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
 import { GridComponent } from "../../../tipBasicComponents/grid/grid.component";
 import { Properties } from "devextreme/ui/html_editor";
-import { FindFormTextAttachmentUtils } from "../findForm/findFormTextAttachment/findFormTextAttachment.utils";
+import { FindFormTextAttachmentUtils } from "../genericFindForm/findFormTextAttachment/findFormTextAttachment.utils";
 
 @Component({
   selector: 'tip-ca-std-texts-find-form',
