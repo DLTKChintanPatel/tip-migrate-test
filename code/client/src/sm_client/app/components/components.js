@@ -101,7 +101,7 @@ import './statisticalProcessControl/statisticalProcessControl';
 import ComponentController from './components.controller';
 import 'angularjs-dropdown-multiselect';
 // import './documentManagement/documentManagement';
-import './codeMaintenance/gtMaster/gtMaster';
+// import './codeMaintenance/gtMaster/gtMaster';
 //import './codeMaintenance/assetInventory/assetInventory';
 //import './codeMaintenance/assetRepair/assetRepair';
 import './codeMaintenance/gtTransaction/gtTransaction';
@@ -151,7 +151,7 @@ import fmeEscalation from './failureModeEffects/fmeAdministration/fmeGeneral/fme
 //import changeManagement from './changeManagement/changeManagement';
 //import cmReports from './changeManagement/cmReports/cmReports';
 //import events from './codeMaintenance/events/events.module';
-import logEvents from './logEvents/logEvents';
+//import logEvents from './logEvents/logEvents';
 //import consumableTransaction from './gageAndTool/process/transactions/consumableTransaction/consumableTransaction';
 //import reorderPoint from './codeMaintenance/reorderPoint/reorderPoint';
 
@@ -253,7 +253,7 @@ export default angular.module('app.components', [
     // 'app.defaultcalibration',
     // 'app.gttype',
     // 'app.documentmanagement',
-    'app.gtmaster',
+    // 'app.gtmaster',
     //'app.assetrepair',
     //'app.assetinventory',
     'app.gttransaction',
@@ -318,7 +318,7 @@ export default angular.module('app.components', [
     //changeManagement.name,
     //events.name,
     dmViewer.name,
-    logEvents.name,
+    //logEvents.name,
     //cmReports.name,
     //consumableTransaction.name,
     //reorderPoint.name,

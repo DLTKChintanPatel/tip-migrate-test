@@ -9,6 +9,7 @@ import { LoginIdFindFormModule } from "../../../common/findFormAngular/loginIdFi
 import { PersonnelIdFindFormModule } from "../../../common/findFormAngular/personnelIdFindForm/personnelIdFindForm.module";
 import { SkillLevelFindFormModule } from "../../../common/findFormAngular/skillLevelFindForm/skillLevelFindForm.module";
 import { TipDownloadFileModule } from "../../../tipBasicComponents/tip-download-file/tip-download-file.module";
+import { DxCheckBoxModule } from "devextreme-angular";
 
 
 @NgModule({
@@ -20,6 +21,7 @@ import { TipDownloadFileModule } from "../../../tipBasicComponents/tip-download-
     CommonModule,
     FormsModule,
     TipAttributeDirectivesModule,
+    DxCheckBoxModule,
     UIRouterModule.forChild({
       states: [
         tmSkillLevelByPersonnelState

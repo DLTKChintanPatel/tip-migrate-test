@@ -11,7 +11,8 @@ import sourceListService from './sourceList.svc';
 import PoNumberFindForm from '../../common/poNumberFindForm/poNumberFindForm';
 
 let sourceList = angular.module('sourceList', [
-	'ui.router','dx','ngSanitize','app.common', 'grid','ponumberfindform'
+	'ui.router','dx','ngSanitize','app.common', 'grid',
+    PoNumberFindForm.name
 ])
     .config(($stateProvider, $urlRouterProvider)=>{
         $urlRouterProvider.otherwise('/');

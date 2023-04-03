@@ -44,6 +44,7 @@ import { GFindingCodes } from 'src/sm_client/app/common/dataservice/domain/gFind
 import { map } from 'rxjs/operators';
 import { QIFUploadDTO } from 'src/sm_client/app/common/dataservice/dto/qIFUploadDTO.model';
 import { TipCritRecMeasurementPopUpComponent } from '../../common/critRecMeasurementsPopUpAngular/critRecMeasurementsPopUp.component';
+import { CritAssetUsageEntryComponent } from '../../common/findFormAngular/critAssetUsageEntry/critAssetUageEntry.component';
 var inputElem = null;
 
 @Component({
@@ -161,6 +162,11 @@ export class IpInspectInspect extends IpInspectCommonController implements OnIni
     critRecMeasurementPopUp = new LazyLoadedChildHelper<TipCritRecMeasurementPopUpComponent>();
     @ViewChild(TipCritRecMeasurementPopUpComponent) set CritRecMeasurementPopUpInit(e: TipCritRecMeasurementPopUpComponent) {
         this.critRecMeasurementPopUp.componentSetter(e);
+    }
+
+    critAssetUsageEntry = new LazyLoadedChildHelper<CritAssetUsageEntryComponent>();
+    @ViewChild(CritAssetUsageEntryComponent) set CritAssetUsageEntryInit(e: CritAssetUsageEntryComponent) {
+        this.critAssetUsageEntry.componentSetter(e);
     }
 
     @ViewChild("InstructionsCommentsTextEditor") instructionsCommentsTextEditor: DxHtmlEditorComponent;
@@ -3577,9 +3583,11 @@ export class IpInspectInspect extends IpInspectCommonController implements OnIni
             this.isUpDownOrEnterKeyPressed = false;
         }
     }
-//TODO: can't migrate this findForm to Angular.
+    
     openAssetUsageEntryModal() {
-    //     openAssetUsageEntry(this, "IP");
+        this.critAssetUsageEntry.loadComponent().then((element)=>{
+            element.openAssetUsageEntry("IP");
+        });
     }
 }
 

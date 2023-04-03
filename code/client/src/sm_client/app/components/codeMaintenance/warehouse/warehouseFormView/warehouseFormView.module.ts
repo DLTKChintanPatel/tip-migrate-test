@@ -6,12 +6,14 @@ import { WarehouseFormView } from "./warehouseFormView.component";
 import { FormsModule } from "@angular/forms";
 import { LocationFindFormModule } from "../../../common/findFormAngular/locationFindForm/locationFindForm.module";
 import { DxCheckBoxModule } from "devextreme-angular";
+import { TipAttributeDirectivesModule } from "src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module";
 
 
 @NgModule({
     imports: [
         FormsModule,
         CommonModule,
+        TipAttributeDirectivesModule,
         UIRouterModule.forChild({
             states: [
                 warehouseFormViewState
