@@ -47,7 +47,6 @@ export class SfeListComponent extends ShopFloorExecutionCommonController impleme
     sfeListgridCanEdit: boolean;
     formattingConditions: ConditionalFormatItem[];
     clickTimer: any; 
-    //TODO: Chinmoy: need to check wheteher this variable is actually needed
     loadFunction: Function;
     stateParams: StateParams;
     currentDate: Date;
@@ -191,7 +190,7 @@ export class SfeListComponent extends ShopFloorExecutionCommonController impleme
         });
     }
 
-    //TODO: Chinmoy: Properly type e
+    
     getTcmImSetup(e: any): void  {
         let params: ModuleSetupRequestDTO = {
             "securityGroup": this.userData.securityGroup,
@@ -224,7 +223,6 @@ export class SfeListComponent extends ShopFloorExecutionCommonController impleme
     gotoClockedInTask(): void {
         let clock = this.domain.sfeClockState;
         // run main query
-        //TODO: CHinmoy: Properly type
         let params: QueryRequestDTO = {};
         let tempCondition: QueryConditionType = {};
         let crit = [ tempCondition ];
@@ -628,7 +626,6 @@ export class SfeListComponent extends ShopFloorExecutionCommonController impleme
                             selectedRow.customDataSegments.startTime.elementValue = data.startTime;
                             selectedRow.customDataSegments.elapsedTime.elementValue = 0;
                             //Start incrementing elapsed time every minute
-                            //TODO: Chinmoy: Test rxjs interval
                             let intervalSource = interval(60000);
                             selectedRow.customDataSegments.elapsedTime.timer = intervalSource.subscribe(() =>  {
                                 selectedRow.customDataSegments.elapsedTime.elementValue++;
@@ -662,7 +659,6 @@ export class SfeListComponent extends ShopFloorExecutionCommonController impleme
                         data.endTime = dateToFrmtDateDetailsWithMilliSeconds(endTime);
                     }
                     //calculate elapsed time
-                    //TODO: CHinmoy: Need to recheck and re-implement diff
                     let diff: number;
                     // diff = Math.abs(frmtDateToDate(data.startTime, true) - frmtDateToDate(data.endTime, true));
                     data.elapsedTime = Math.floor((diff / 1000) / 60); // In minutes
