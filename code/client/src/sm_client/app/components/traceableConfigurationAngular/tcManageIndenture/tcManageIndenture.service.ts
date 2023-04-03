@@ -1,22 +1,19 @@
 'use strict';
-import {Injectable} from "@angular/core";
-import {AngularDataService} from "../../../common/dataservice/angularDataService.service";
-import {map} from "rxjs/operators";
-import {
-    TraceableIndenturedListsRequestDTO
-} from "../../../common/dataservice/dto/traceableIndenturedListsRequestDTO.model";
-import {MemoRequestDTO} from "../../../common/dataservice/dto/memoRequestDTO.model";
-import {TipGridColumn} from "../../tipBasicComponents/grid/grid.types";
+import { Injectable } from "@angular/core";
+import { AngularDataService } from "../../../common/dataservice/angularDataService.service";
+import { map } from "rxjs/operators";
+import { TraceableIndenturedListsRequestDTO } from "../../../common/dataservice/dto/traceableIndenturedListsRequestDTO.model";
+import { MemoRequestDTO } from "../../../common/dataservice/dto/memoRequestDTO.model";
+import { Observable } from "rxjs";
+import { TraceableIndenturedViewRequestDTO } from "src/sm_client/app/common/dataservice/dto/traceableIndenturedViewRequestDTO.model";
+import { TraceableIndenturedViewResponseDTO } from "src/sm_client/app/common/dataservice/dto/traceableIndenturedViewResponseDTO.model";
+import { TipTreeListColumn } from "../../tipBasicComponents/tip-tree-list/tip-tree-list.types";
 
 @Injectable({
     providedIn: 'root',
 })
-
 export class TcManageIndentureService {
-    angularDataService: AngularDataService;
-    constructor(angularDataService: AngularDataService){
-        this.angularDataService = angularDataService;
-    }
+    constructor(public angularDataService: AngularDataService) {}
 
     getTraceableIndenturedLists(params: TraceableIndenturedListsRequestDTO) {
         return this.angularDataService.getTraceableIndenturedLists(params)
@@ -33,8 +30,13 @@ export class TcManageIndentureService {
             .pipe(map(response => response.body));
     }
 
-    getIndentureGridColumns(lang : Map<string, string>, showEventIntervalSegments) {
-        let firstColumns : Array<TipGridColumn> = [
+    getTcManageIndentureList(params: TraceableIndenturedViewRequestDTO): Observable<TraceableIndenturedViewResponseDTO> {
+        return this.angularDataService.getTcManageIndentureList(params)
+            .pipe(map(response => response.body));
+    }
+
+    getIndentureGridColumns(lang : Map<string, string>, showEventIntervalSegments: boolean): Array<TipTreeListColumn> {
+        let firstColumns: Array<TipTreeListColumn> = [
             //When Adding to this list please also add columns to snParamsTraceableConfigReport.controller
             {
                 "dataField":    "warningLimit",
@@ -68,7 +70,7 @@ export class TcManageIndentureService {
             },
         ];
 
-        let lastColumns : Array<TipGridColumn>= [
+        let lastColumns : Array<TipTreeListColumn>= [
             {
                 "dataField": "ncnumber",
                 "caption":   lang['NCNUMBER'],
@@ -89,12 +91,12 @@ export class TcManageIndentureService {
                 "dataField":          'externallyManaged',
                 "caption":            lang['EXTERNALLY_MANAGED'],
                 "dataType":           'boolean',
-                "calculateCellValue": function ( data ) {
+                "calculateCellValue": (data) => {
                     return (data.externallyManaged == 'T' || data.externallyManaged == true);
                 },
-                "setCellValue": function ( rowData, value ) {
-                    var newValue = ( value == true ? 'T' : 'F' ) ;
-                    this.defaultSetCellValue( rowData, newValue );
+                "setCellValue": function (rowData, value, currentRowData) {
+                    var newValue = (value == true ? 'T' : 'F') ;
+                    this.defaultSetCellValue(rowData, newValue, currentRowData);
                 }
             },
             {
@@ -117,7 +119,7 @@ export class TcManageIndentureService {
                 "dataField":          'isConfigComplete',
                 "caption":            lang['UPPER_LEVEL_CONFIGURATION_COMPLETE'],
                 "dataType":           'boolean',
-                "calculateCellValue": function ( data ) {
+                "calculateCellValue": (data) => {
                     let cellvalue = (data.isConfigComplete == 'T' || data.isConfigComplete == true);
                     return cellvalue;
                 }
@@ -127,7 +129,7 @@ export class TcManageIndentureService {
                 "dataField":          'deviceApproved',
                 "caption":            lang['UPPER_LEVEL_DEVICE_APPROVED'],
                 "dataType":           'boolean',
-                "calculateCellValue": function ( data ) {
+                "calculateCellValue": (data) => {
                     let cellvalue = (data.deviceApproved == 'T' || data.deviceApproved == true);
                     return cellvalue;
                 }
@@ -136,7 +138,7 @@ export class TcManageIndentureService {
                 "alignment":          'center',
                 "dataField":          'workOrder',
                 "caption":            lang['UPPER_LEVEL_WORK_ORDER'],
-                "calculateCellValue": function(data) {
+                "calculateCellValue": (data) => {
                     return data.ulsn ? data.workOrder : '';
                 }
             },
@@ -150,8 +152,8 @@ export class TcManageIndentureService {
                 "dataField":          'lineReplaceableUnit',
                 "caption":            lang['UPPER_LEVEL_LINE_REPLACEABLE_UNIT'],
                 "dataType":           'boolean',
-                "calculateCellValue": function ( data ) {
-                    let cellvalue = ( data.lineReplaceableUnit == 'T' || data.lineReplaceableUnit == true ) ? true : false;
+                "calculateCellValue": (data) => {
+                    let cellvalue = (data.lineReplaceableUnit == 'T' || data.lineReplaceableUnit == true) ? true : false;
                     return cellvalue;
                 }
             },
@@ -160,8 +162,8 @@ export class TcManageIndentureService {
                 "dataField":          'customerReportable',
                 "caption":            lang['UPPER_LEVEL_CUSTOMER_REPORTABLE'],
                 "dataType":           'boolean',
-                "calculateCellValue": function ( data ) {
-                    let cellvalue = ( data.customerReportable == 'T' || data.customerReportable == true ) ? true : false;
+                "calculateCellValue": (data) => {
+                    let cellvalue = (data.customerReportable == 'T' || data.customerReportable == true) ? true : false;
                     return cellvalue;
                 }
             },
@@ -250,8 +252,8 @@ export class TcManageIndentureService {
                 "dataField":          'traceBySerialNumber',
                 "caption":            lang['TRACE_BY_SERIAL_NUMBER'],
                 "dataType":           'boolean',
-                "calculateCellValue": function ( data ) {
-                    let cellvalue = ( data.traceBySerialNumber == 'T' || data.traceBySerialNumber == true ) ? true : false;
+                "calculateCellValue": (data) => {
+                    let cellvalue = (data.traceBySerialNumber == 'T' || data.traceBySerialNumber == true) ? true : false;
                     return cellvalue;
                 }
             },
@@ -260,8 +262,8 @@ export class TcManageIndentureService {
                 "dataField":          'traceByLotCode',
                 "dataType":           'boolean',
                 "caption":            lang['TRACE_BY_LOT_CODE'],
-                "calculateCellValue": function ( data ) {
-                    let cellvalue = ( data.traceByLotCode == 'T' || data.traceByLotCode == true ) ? true : false;
+                "calculateCellValue": (data) => {
+                    let cellvalue = (data.traceByLotCode == 'T' || data.traceByLotCode == true) ? true : false;
                     return cellvalue;
                 }
             },
@@ -270,8 +272,8 @@ export class TcManageIndentureService {
                 "dataField":          'traceByDateCode',
                 "caption":            lang['TRACE_BY_DATE_CODE'],
                 "dataType":           'boolean',
-                "calculateCellValue": function ( data ) {
-                    let cellvalue = ( data.traceByDateCode == 'T' || data.traceByDateCode == true ) ? true : false;
+                "calculateCellValue": (data) => {
+                    let cellvalue = (data.traceByDateCode == 'T' || data.traceByDateCode == true) ? true : false;
                     return cellvalue;
                 }
             },
@@ -279,8 +281,8 @@ export class TcManageIndentureService {
                 "alignment":          'center',
                 "dataField":          'traceByReceiverNumber',
                 "caption":            lang['TRACE_BY_RECEIVER_NUMBER'],
-                "calculateCellValue": function ( data ) {
-                    let cellvalue = ( data.traceByReceiverNumber == 'T' || data.traceByReceiverNumber == true ) ? true : false;
+                "calculateCellValue": (data) => {
+                    let cellvalue = (data.traceByReceiverNumber == 'T' || data.traceByReceiverNumber == true) ? true : false;
                     return cellvalue;
                 }
             },
@@ -289,8 +291,8 @@ export class TcManageIndentureService {
                 "dataField":          'traceByHeatCode',
                 "caption":            lang['TRACE_BY_HEAT_CODE'],
                 "dataType":           'boolean',
-                "calculateCellValue": function ( data ) {
-                    let cellvalue = ( data.traceByHeatCode == 'T' || data.traceByHeatCode == true ) ? true : false;
+                "calculateCellValue": (data) => {
+                    let cellvalue = (data.traceByHeatCode == 'T' || data.traceByHeatCode == true) ? true : false;
                     return cellvalue;
                 }
             },
@@ -298,8 +300,8 @@ export class TcManageIndentureService {
                 "alignment":          'center',
                 "dataField":          'traceByTraceCode',
                 "caption":            lang['TRACE_BY_TRACE_CODE'],
-                "calculateCellValue": function ( data ) {
-                    let cellvalue = ( data.traceByTraceCode == 'T' || data.traceByTraceCode == true ) ? true : false;
+                "calculateCellValue": (data) => {
+                    let cellvalue = (data.traceByTraceCode == 'T' || data.traceByTraceCode == true) ? true : false;
                     return cellvalue;
                 }
             },
@@ -308,8 +310,8 @@ export class TcManageIndentureService {
                 "dataField":          'traceByWorkOrder',
                 "caption":            lang['TRACE_BY_WORK_ORDER'],
                 "dataType":           'boolean',
-                "calculateCellValue": function ( data ) {
-                    let cellvalue = ( data.traceByWorkOrder == 'T' || data.traceByWorkOrder == true ) ? true : false;
+                "calculateCellValue": (data) => {
+                    let cellvalue = (data.traceByWorkOrder == 'T' || data.traceByWorkOrder == true) ? true : false;
                     return cellvalue;
                 }
             },
@@ -318,8 +320,8 @@ export class TcManageIndentureService {
                 "dataField":          'traceByUid',
                 "caption":            lang['TRACE_BY_UID'],
                 "dataType":           'boolean',
-                "calculateCellValue": function ( data ) {
-                    let cellvalue = ( data.traceByUid == 'T' || data.traceByUid == true ) ? true : false;
+                "calculateCellValue": (data) => {
+                    let cellvalue = (data.traceByUid == 'T' || data.traceByUid == true) ? true : false;
                     return cellvalue;
                 }
             },
@@ -328,8 +330,8 @@ export class TcManageIndentureService {
                 "dataField":          'traceByShelfLife',
                 "caption":            lang['TRACE_BY_SHELF_LIFE'],
                 "dataType":           'boolean',
-                "calculateCellValue": function ( data ) {
-                    let cellvalue = ( data.traceByShelfLife == 'T' || data.traceByShelfLife == true ) ? true : false;
+                "calculateCellValue": (data) => {
+                    let cellvalue = (data.traceByShelfLife == 'T' || data.traceByShelfLife == true) ? true : false;
                     return cellvalue;
                 }
             },
@@ -338,8 +340,8 @@ export class TcManageIndentureService {
                 "dataField":          'timeControlledItem',
                 "caption":            lang['TIME_CONTROLLED_ITEM'],
                 "dataType":           'boolean',
-                "calculateCellValue": function ( data ) {
-                    let cellvalue = ( data.timeControlledItem == 'T' || data.timeControlledItem == true ) ? true : false;
+                "calculateCellValue": (data) => {
+                    let cellvalue = (data.timeControlledItem == 'T' || data.timeControlledItem == true) ? true : false;
                     return cellvalue;
                 }
             },
@@ -353,7 +355,7 @@ export class TcManageIndentureService {
                 "dataField":          'uidConfirmed',
                 "caption":            lang['UID_CONFIRMED'],
                 "dataType":           'boolean',
-                "calculateCellValue": function ( data ) {
+                "calculateCellValue": (data) => {
                     return (data.uidConfirmed == 'T' || data.uidConfirmed == true);
                 }
             },
@@ -393,7 +395,7 @@ export class TcManageIndentureService {
                 "dataField":          'llComponentRelease',
                 "caption":            lang['COMPONENT_RELEASED'],
                 "dataType":           'boolean',
-                "calculateCellValue": function ( data ) {
+                "calculateCellValue": (data) => {
                     return (data.llComponentRelease == 'T' || data.llComponentRelease == true);
                 }
             },
@@ -539,7 +541,7 @@ export class TcManageIndentureService {
                 "dataField":          'intervalControlledItem',
                 "dataType":           'boolean',
                 "caption":            lang['INTERVAL_CONTROLLED_ITEM'],
-                "calculateCellValue": function(data) {
+                "calculateCellValue": (data) => {
                     return (data.intervalControlledItem == 'T' || data.intervalControlledItem == true);
                 },
             },
@@ -566,7 +568,7 @@ export class TcManageIndentureService {
                 "dataField":          'hoursLifeLimited',
                 "dataType":           'boolean',
                 "caption":            lang['HOURS_LIFE_LIMITED'],
-                "calculateCellValue": function(data) {
+                "calculateCellValue": (data) => {
                     return (data.hoursLifeLimited == 'T' || data.hoursLifeLimited == true);
                 },
             },
@@ -605,7 +607,7 @@ export class TcManageIndentureService {
                 "dataField":          'useLifeLimited',
                 "dataType":           'boolean',
                 "caption":            lang['USE_LIFE_LIMITED'],
-                "calculateCellValue": function(data) {
+                "calculateCellValue": (data) => {
                     return (data.useLifeLimited == 'T' || data.useLifeLimited == true);
                 },
             },
@@ -637,7 +639,7 @@ export class TcManageIndentureService {
         ];
 
         if (showEventIntervalSegments) {
-            let middleColumns = [
+            let middleColumns: Array<TipTreeListColumn> = [
                 {
                     "alignment": 'center',
                     "dataField": 'segmentName',

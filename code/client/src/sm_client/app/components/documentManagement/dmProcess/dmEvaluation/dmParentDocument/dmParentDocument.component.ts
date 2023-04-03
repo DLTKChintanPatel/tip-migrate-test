@@ -1550,7 +1550,7 @@ export class DmParentDocumentComponent extends DmProcessCommonController impleme
             if (e.data.docSuperseded == 'T') {
                 e.rowElement.classList.add('tip-yellow-background');
             } else if (e.data.dmStatus == 'OBS') {
-                e.rowElement.classList.add.addClass('tip-red-background');
+                e.rowElement.classList.add('tip-red-background');
             }
             e.rowElement.innerText = e.data.docRev ? e.data.docRev : "";
 			// Could not migrate, not sure what is the functionality

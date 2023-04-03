@@ -159,6 +159,7 @@ export class TcManageIndentureConfigComponent extends TcManageIndentureCommmonCo
         };
         this.setupAttachBars( this.serialAssignAttachSettings );
         this.domain.allAttachmentBarSettings = [ this.serialAssignAttachSettings ];
+        // this.domain.allAttachmentBarComponent = ;
     }
 
     serialAssignAttachmentsSaveEvent(attachmentGrp) : void {

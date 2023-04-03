@@ -1650,6 +1650,10 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
   // Traceable Configuration Event Type List Grid
   TC_EVENT_TYPE_LIST_GRID_CONTAINER = 'tcEventTypeListGridContainer',
   TC_EVENT_TYPE_LIST_GENERIC_NAME = 'tcEventTypeListGenericName',
+
+  // Manage indenture
+  TC_MANAGE_INDENTURE_CONTAINER = 'tcManageIndentureContainer',
+  TC_MANAGE_INDENTURE_GENERIC_NAME = 'tcManageIndentureGenericName',
 }
 
 export enum FIND_FORM_USE_CASES {

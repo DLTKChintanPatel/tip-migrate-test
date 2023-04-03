@@ -7,7 +7,6 @@ import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService
 import { GRID_CONTAINERS_GENERIC_NAMES } from '../../../common/enums-angular';
 import { GridComponent } from '../../../tipBasicComponents/grid/grid.component';
 import { TipGridConfig } from '../../../tipBasicComponents/grid/grid.types';
-import { TipGridDataSource } from '../../../tipBasicComponents/grid/gridDataSource.util';
 import { GridHelper } from '../../../tipBasicComponents/grid/gridHelper.util';
 import { TcManageIndentureCommmonController } from '../tcManageIndentureCommmon.controller';
 import { TcManageIndentureEventHistoryService } from './tcManageIndentureEventHistory.service';
@@ -37,7 +36,6 @@ export class TcManageIndentureEventHistoryComponent extends TcManageIndentureCom
     eventTypeListGenericName: GRID_CONTAINERS_GENERIC_NAMES;
     eventTypeListGridConfig: TipGridConfig<SnEvent>;
     eventTypeListGridHelper: GridHelper;
-    eventTypeListDataSource: TipGridDataSource<SnEvent>;
     eventTypeListGridData: SnEvent[];
     eventTypeOkDisabled: boolean;
     showGrid: boolean;

@@ -6,11 +6,11 @@
                 <div style="display: inline-block;" attr.title="{{vari[0].TRACEABLE_CONFIGURATION_INDENTURED_VIEW}}">{{vari[0].TRACEABLE_CONFIGURATION_INDENTURED_VIEW}}</div>
             </div>
             <div class = "col-md-6">
-                <div id="generateIP" dx-check-box="{bindingOptions: {disabled: 'disablePrintButton()'}}" [(ngModel)]="printEvaluateFields.ip"></div>
+                <dx-check-box id="generateIP" [(ngModel)]="printEvaluateFields.ip" [disabled] = "disablePrintButton()"></dx-check-box>
                 <label attr.title="{{vari[0].INPROCESS_INSPECTION}}" >IP</label>
-                <div id="generateNC" dx-check-box="{bindingOptions: {disabled: 'disablePrintButton()'}}" [(ngModel)]="printEvaluateFields.nc"></div>
+                <dx-check-box id="generateNC" [(ngModel)]="printEvaluateFields.nc" [disabled] = "disablePrintButton()"></dx-check-box>
                 <label attr.title="{{vari[0].NC}}">NC</label>
-                <div id="generateRI" dx-check-box="{bindingOptions: {disabled: 'disablePrintButton()'}}" [(ngModel)]="printEvaluateFields.ri"></div>
+                <dx-check-box id="generateRI" [(ngModel)]="printEvaluateFields.ri" [disabled] = "disablePrintButton()"></dx-check-box>
                 <label attr.title="{{vari[0].RECEIVING_INSPECTION}}">RI</label>
             </div>
         </div>
@@ -67,9 +67,13 @@
                     </div>
 
                     <div id="showChart" [hidden]="showChartView == 'false'">
-                        <tiptreelist treelistcontainer="tcManageIndentureContainer" treelistconfig="treeListOptions" results="tcIndenturedGridList"
-                            stategenericname="tcManageIndentureGenericName" selectedtreelistlayoutconfig="selectedGridLayoutConfig[tcManageIndentureContainer]"
-                            lang="vari[0]" securitygroups="securityGroups" savestate="saveTreeListConfigOkClick" deletestate="onGridConfigDeleteClick" pagescope="vm"></tiptreelist>
+                        <tip-tree-list
+                            [treeListContainer]="tcManageIndentureContainer"
+                            [treeListConfig]="treeListOptions"
+                            [results]="tcIndenturedGridList"
+                            [stateGenericName]="tcManageIndentureGenericName"
+                            [lang]="vari[0]">
+                        </tip-tree-list>
                     </div>
                     <div id="showNode" [hidden]="showChartView == 'true'">
                         <div>
@@ -78,7 +82,8 @@
                             <input type="radio" id="showNcFalse" name="showNc" [(ngModel)]="showNc" value="show" (change)='ncNodeView(showNc)'>
                             <label for="showNcFalse">{{vari[0].INCLUDE_NONCONFORMANCE}}</label>
                         </div>
-                        <div id="chart-container"></div>
+                        <!-- <div id="chart-container"></div> -->
+                        <tip-node-view></tip-node-view>
                     </div>
                 </div>
             </div>
@@ -126,8 +131,9 @@
     </div>
 </div>
 
-<!-- <tipsconditionformat lang='vari[0]' pagescope='vm'></tipsconditionformat> -->
-
-<tip-condition-format [lang]="vari[0]" moduleType="SN" [isQueryViewOnly]="false"
-                        (onContentReady)="formatConditionsUpdated($event)" (onConditionUpdated)="formatConditionsUpdated($event)">
+<tip-condition-format 
+    moduleType="FM" 
+    [lang]="vari[0]" 
+    (onContentReady)="formatConditionsUpdated($event)" 
+    (onConditionUpdated)="formatConditionsUpdated($event)">
 </tip-condition-format>
