@@ -1155,6 +1155,13 @@ public class GtMasterDAO extends BaseDAO {
                 conditions.add(new QueryCondition(ConditionType.EQ, "category", req.getCategory()));
             }
         }
+        if (!isNullorEmpty(req.getLocationCode())) {
+            if (req.getLocationCode().contains("%") || req.getLocationCode().contains("_")) {
+                conditions.add(new QueryCondition(ConditionType.LIKE, "locationCode", req.getLocationCode()));
+            } else {
+                conditions.add(new QueryCondition(ConditionType.EQ, "locationCode", req.getLocationCode()));
+            }
+        }
         if (!isNullorEmpty(req.getLocation())) {
             if (req.getLocation().contains("%") || req.getLocation().contains("_")) {
                 conditions.add(new QueryCondition(ConditionType.LIKE, "location", req.getLocation()));

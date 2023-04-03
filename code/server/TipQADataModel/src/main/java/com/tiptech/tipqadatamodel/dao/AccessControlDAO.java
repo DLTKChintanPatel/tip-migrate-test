@@ -2599,4 +2599,62 @@ public class AccessControlDAO extends BaseDAO {
 
         return result;
     }
+
+    public List<AcIdSupplierRel> getLoginIdsForSupplier(String supplierNumber, String siteCode, String businessUnit){
+
+        Session session = sessionFactory.getCurrentSession();
+        CriteriaBuilder builder = session.getCriteriaBuilder();
+        CriteriaQuery<AcIdSupplierRel> criteria = builder.createQuery(AcIdSupplierRel.class);
+        Root<AcIdSupplierRel> acIdSupplierRelRoot = criteria.from(AcIdSupplierRel.class);
+
+        List<Predicate> predicates = new ArrayList<>();
+        predicates.add(builder.equal(acIdSupplierRelRoot.get("businessUnit"), businessUnit));
+        predicates.add(builder.equal(acIdSupplierRelRoot.get("supplierNumber"), supplierNumber));
+        predicates.add(builder.equal(acIdSupplierRelRoot.get("siteCode"), siteCode));
+
+        criteria.select(acIdSupplierRelRoot).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
+        List<AcIdSupplierRel> acIdSupplierRelList = session.createQuery(criteria).getResultList();
+
+        return acIdSupplierRelList;
+
+    }
+
+    public List<AcIdsBum> getLoginIdsForRestrictedCustomer(String customerNumber, String businessUnit){
+
+        Session session = sessionFactory.getCurrentSession();
+        CriteriaBuilder builder = session.getCriteriaBuilder();
+        CriteriaQuery<AcIdsBum> criteria = builder.createQuery(AcIdsBum.class);
+        Root<AcIdsBum> acIdsBumRoot = criteria.from(AcIdsBum.class);
+
+        List<Predicate> predicates = new ArrayList<>();
+        predicates.add(builder.equal(acIdsBumRoot.get("businessUnit"), businessUnit));
+        predicates.add(builder.equal(acIdsBumRoot.get("restrictCustomer"), customerNumber));
+
+
+        criteria.select(acIdsBumRoot).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
+        List<AcIdsBum> acIdsBumList = session.createQuery(criteria).getResultList();
+
+        return acIdsBumList;
+
+    }
+
+    public AcIdsBum getCustomerLoginForDocument(long dmsn, String loginId, String businessUnit){
+
+        Session session = sessionFactory.getCurrentSession();
+        CriteriaBuilder builder = session.getCriteriaBuilder();
+        CriteriaQuery<AcIdsBum> criteria = builder.createQuery(AcIdsBum.class);
+        Root<AcIdsBum> acIdsBumRoot = criteria.from(AcIdsBum.class);
+
+        List<Predicate> predicates = new ArrayList<>();
+        predicates.add(builder.equal(acIdsBumRoot.get("businessUnit"), businessUnit));
+        predicates.add(builder.equal(acIdsBumRoot.get("loginid"), loginId));
+
+
+        criteria.select(acIdsBumRoot).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
+        AcIdsBum acIdsBum = session.createQuery(criteria).uniqueResult();
+
+        return acIdsBum;
+
+    }
+
 }

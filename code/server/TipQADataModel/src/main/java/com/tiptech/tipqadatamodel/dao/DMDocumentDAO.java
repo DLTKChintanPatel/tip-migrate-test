@@ -81,6 +81,8 @@ import java.util.Map;
 import java.util.Set;
 
 import static java.util.Objects.isNull;
+import com.tiptech.tipqadatamodel.domain.GVendor;
+import com.tiptech.tipqadatamodel.domain.GCustomer;
 
 /**
  *
@@ -106,6 +108,12 @@ public class DMDocumentDAO extends BaseDAO {
 
     @Autowired
     private ProgramAccess programAccess;
+
+    @Autowired
+    private GVendorDAO gVendorDAO;
+
+    @Autowired
+    private CustomerDAO customerDAO;
 
     public String majorRev(String docRev) {
         int len = docRev.length();
@@ -2893,6 +2901,27 @@ public class DMDocumentDAO extends BaseDAO {
         ca.add( Restrictions.eq( "dmsn", dmsn ) );
         ca.add( Restrictions.eq( "docRev", docRev ) );
         List<DmNotifications> result = ca.list();
+
+        if(result != null && result.size() > 0)
+        {
+            for(DmNotifications dm : result){
+                if(dm.getSupplier() != null){
+                    GVendor vendor = gVendorDAO.getGVendor(dm.getSupplier(), businessUnit);
+                    if(vendor != null){
+                        dm.setSupplierName(vendor.getVName());
+                    }
+
+                }else if(dm.getCustomer() != null){
+                    GCustomer gcustomer = customerDAO.getCustomerRecord(dm.getCustomer(),  new ArrayList<String>() {{
+                        add(businessUnit);
+                    }});
+
+                    if(gcustomer != null){
+                        dm.setCustomerName(gcustomer.getCustomerName());
+                    }
+                }
+            }
+        }
         return result;
     }
     

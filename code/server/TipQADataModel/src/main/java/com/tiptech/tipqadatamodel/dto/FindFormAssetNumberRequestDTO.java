@@ -23,6 +23,8 @@ public class FindFormAssetNumberRequestDTO extends BaseRequestDTO {
 
     private Boolean isForTransfer;
 
+    private String locationCode;
+
     public FindFormAssetNumberRequestDTO() {
     }
 
@@ -154,4 +156,19 @@ public class FindFormAssetNumberRequestDTO extends BaseRequestDTO {
         this.requestingEmployee = requestingEmployee;
     }
 
+    public Boolean getForTransfer() {
+        return isForTransfer;
+    }
+
+    public void setForTransfer(Boolean forTransfer) {
+        isForTransfer = forTransfer;
+    }
+
+    public String getLocationCode() {
+        return locationCode;
+    }
+
+    public void setLocationCode(String locationCode) {
+        this.locationCode = locationCode;
+    }
 }

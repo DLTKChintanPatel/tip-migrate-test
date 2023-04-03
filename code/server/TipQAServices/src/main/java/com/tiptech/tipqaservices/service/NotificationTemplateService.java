@@ -1175,7 +1175,7 @@ public class NotificationTemplateService {
             Set<String> primaryLogins = new HashSet<>();
             Set<String> ccLogins = new HashSet<>();
 
-            if (StringUtils.isEmpty(toId)) {
+            if (StringHelper.isNullorEmpty(toId)) {
                 toId = dmRecord.getWhoResp();
             }
             String rtype = "U";
