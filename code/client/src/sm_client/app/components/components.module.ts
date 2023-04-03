@@ -145,6 +145,7 @@ import { RiFaiModule } from "./riAdministration/riFai/riFai.module";
 import { SpecificCalibrationModule } from "./codeMaintenance/specificCalibration/specificCalibration.module";
 import { SnParamsModule } from "./serializedTestInspection/snModuleSetup/snParamsAngular/snParams.module";
 import { SourceInspectionModule } from "./sourceInspection/sourceInspection.module";
+import { GtMasterModule } from "./codeMaintenance/gtMaster/gtMaster.module";
 
 @NgModule({
   imports: [
@@ -298,6 +299,7 @@ import { SourceInspectionModule } from "./sourceInspection/sourceInspection.modu
     SnParamsModule,
     SourceInspectionModule,
     LogEventsModule,
+    GtMasterModule,
   ],
   entryComponents: []
 })
