@@ -1247,7 +1247,7 @@ export class CaDiscrepancyComponent extends CorrectiveActionCommonController imp
 			caType.typeStyle === 'T' ? this.lookUpUIElementById.get("descriptionText").displayLabelID = "D2_DISCREPANCY_DESCRIPTION" : this.lookUpUIElementById.get("descriptionText").displayLabelID = "DISCREPANCY_DESCRIPTION";
 
 			this.setElementState("descriptionText", "F", "O", caType.mustEnterDiscrepancyDesc == "P" ? "T" : "F", this.caType.editDiscDescOnDiscrepTab);
-			this.setElementState("d2ProblemDefined", "F", this.caType.typeStyle == "T" ? "O" : "D", "F");
+			this.setElementState("d2ProblemDefined", "F", this.caType.typeStyle == "T" ? "O" : "D", this.caType.typeStyle == "T" ? "T" : "F");
 			this.setElementState("dateContainmentDue", this.caPwadmin?.allowDateContainEdit == "F" ? "T" : "F", "O", "F");
 			this.setElementState("caCategory", caType.lockCategoryFld, caType.categoryValidate, caType.fillCatNew, this.caType.editCatOnDiscrepTab);
 			this.setElementState("processCode", caType.lockProcessFld, caType.processValidate, caType.fillPcNew, this.caType.editProcessOnDiscrepTab);
