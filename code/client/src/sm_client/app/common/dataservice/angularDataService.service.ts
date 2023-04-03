@@ -2712,8 +2712,6 @@ import { GtMasterUsageRequestDTO } from './dto/gtMasterUsageRequestDTO.model';
 import {TraceableIndenturedListsRequestDTO} from "./dto/traceableIndenturedListsRequestDTO.model";
 import {updateGSerialAssignRequestDTO} from "./dto/updateGSerialAssignRequestDTO.model";
 import {updateGSerialAssignResponse} from "./dto/updateGSerialAssignResponse.model";
-import {TraceableIndenturedViewRequestDTO} from "./dto/traceableIndenturedViewRequestDTO.model";
-import {TraceableIndenturedViewResponseDTO} from "./dto/traceableIndenturedViewResponseDTO.model";
 import {TraceableIndenturedListsResponseDTO} from "./dto/traceableIndenturedListsResponseDTO.model";
 
 
@@ -11538,10 +11536,6 @@ getSecGrpToRskTypeRelList(params: SecGrpRelListRequestDTO) {
 
      getTcLowerAudit(params: TcGetLowerAuditRequestDTO) {
         return this.doPut<TcGetResponseDTO>('tc/getLowerAudit', params);
-    }
-
-    getTcManageIndentureList(params: TraceableIndenturedViewRequestDTO) {
-        return this.doPut<TraceableIndenturedViewResponseDTO>('getTraceableIndenturedView', params);
     }
 
     updateSnUpperLevel(params: UpdateSnUpperLevelRequestDTO) {
