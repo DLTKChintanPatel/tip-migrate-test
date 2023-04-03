@@ -2560,6 +2560,48 @@ import { TraceElementStatusUpdateDeleteRequestDTO } from './dto/traceElementStat
 import { ExistingCriteriaRequestDTO } from './dto/existingCriteriaRequestDTO.model';
 import { ExistingCriteriaResponseDTO } from './dto/existingCriteriaResponseDTO.model';
 import { CopyGtCalCritsRequestDTO } from './dto/copyGtCalCritsRequestDTO.model';
+import { TcCheckUlValidationRequestDTO } from './dto/tcCheckUlValidationRequestDTO.model';
+import { TcCheckUlValidationResponseDTO } from './dto/tcCheckUlValidationResponseDTO.model';
+import { TcInventoryUpdateRequestDTO } from './dto/tcInventoryUpdateRequestDTO.model';
+import { TcLatestInventoryShelfLifeDataRequestDTO } from './dto/tcLatestInventoryShelfLifeDataRequestDTO.model';
+import { TcLatestInventoryShelfLifeDataResponseDTO } from './dto/tcLatestInventoryShelfLifeDataResponseDTO.model';
+import { TcShelfLifeUpdateDataRequestDTO } from './dto/tcShelfLifeUpdateDataRequestDTO.model';
+import { TcShelfLifeUpdateDataResponseDTO } from './dto/tcShelfLifeUpdateDataResponseDTO.model';
+import { TcmInventoryListMassCompeletionRequestDTO } from './dto/tcmInventoryListMassCompeletionRequestDTO.model';
+import { ConfigHistReportRequestDTO } from './dto/configHistReportRequestDTO.model';
+import { TraceableConfigurationSetupRequestDTO } from './dto/traceableConfigurationSetupRequestDTO.model';
+import { TraceableConfigurationSetupResponseDTO } from './dto/traceableConfigurationSetupResponseDTO.model';
+import { SnUpperLevelListRepsonseDTO } from './dto/snUpperLevelListRepsonseDTO.model';
+import { TcCompletionApprovalRecordsRequestDTO } from './dto/tcCompletionApprovalRecordsRequestDTO.model';
+import { TcMassApproveRequestDTO } from './dto/tcMassApproveRequestDTO.model';
+import { TcMassApproveCompleteResponseDTO } from './dto/tcMassApproveCompleteResponseDTO.model';
+import { TcMassCompleteRequestDTO } from './dto/tcMassCompleteRequestDTO.model';
+import { TcLowerLevelListsForMassCompleteResponseDTO } from './dto/tcLowerLevelListsForMassCompleteResponseDTO.model';
+import { TcLowerLevelListsForMassCompleteRequestDTO } from './dto/tcLowerLevelListsForMassCompleteRequestDTO.model';
+import { TcmInventoryListResponseDTO } from './dto/tcmInventoryListResponseDTO.tipqaservices.model';
+import { TcFilterResponseDTO } from './dto/tcFilterResponseDTO.model';
+import { TcFilterRequestDTO } from './dto/tcFilterRequestDTO.model';
+import { TraceableConfigurationLowerLevelAuditTrailRequestDTO } from './dto/traceableConfigurationLowerLevelAuditTrailRequestDTO.model';
+import { UpdateSnUpperLevelRequestDTO } from './dto/updateSnUpperLevelRequestDTO.model';
+import { UpdateSnUpperLevelResponseDTO } from './dto/updateSnUpperLevelResponseDTO.model';
+import { TraceableConfigCustomDataResponseDTO } from './dto/traceableConfigCustomDataResponseDTO.model';
+import { CustomElementTraceableConfigReqDTO } from './dto/customElementTraceableConfigReqDTO.model';
+import { TraceableConfigCustomDataRequestDTO } from './dto/traceableConfigCustomDataRequestDTO.model';
+import { TcGetRequestDTO } from './dto/tcGetRequestDTO.model';
+import { ValidateLowerLevelResponseDTO } from './dto/validateLowerLevelResponseDTO.model';
+import { ValidateLowerLevelRequestDTO } from './dto/validateLowerLevelRequestDTO.model';
+import { UlLlDupCheckResponseDTO } from './dto/ulLlDupCheckResponseDTO.model';
+import { TraceableConfigurationGetRequestDTO } from './dto/traceableConfigurationGetRequestDTO.model';
+import { LowerLevelRowValidationResponseDTO } from './dto/lowerLevelRowValidationResponseDTO.model';
+import { TraceableConfigurationPickListRequestDTO } from './dto/traceableConfigurationPickListRequestDTO.model';
+import { TraceableConfigurationLowerLevelAuditTrailRepsonseDTO } from './dto/traceableConfigurationLowerLevelAuditTrailRepsonseDTO.model copy';
+import { TraceableConfigurationUpperLevelAuditTrailRequestDTO } from './dto/traceableConfigurationUpperLevelAuditTrailRequestDTO.model copy';
+import { TcGetLowerAuditRequestDTO } from './dto/tcGetLowerAuditRequestDTO.model';
+import { TraceableIndenturedViewRequestDTO } from './dto/traceableIndenturedViewRequestDTO.model';
+import { TraceableIndenturedViewResponseDTO } from './dto/traceableIndenturedViewResponseDTO.model';
+import { traceableConfigurationCompleteRequestDTO } from './dto/traceableConfigurationCompleteRequestDTO.model';
+import { TraceableConfigurationUpdateLowerLevelRequestDTO } from './dto/traceableConfigurationUpdateLowerLevelRequestDTO.model';
+import { StandaloneTcCreateRequestDTO } from './dto/standaloneTcCreateRequestDTO.model';
 import { UpdateSnSetupRequestDTO } from './dto/updateSnSetupRequestDTO.model';
 import { SnParamsHistListResponseDTO } from './dto/snParamsHistListResponseDTO.model';
 import { NcSerialListRequestDTO } from './dto/ncSerialListRequestDTO.model';
@@ -2646,6 +2688,10 @@ import { SupervisedLoginIdRequestDTO } from './dto/supervisedLoginIdRequestDTO.m
 import { SupervisedLoginIdResponseDTO } from './dto/supervisedLoginIdResponseDTO.model';
 import { DashboardTrendDataListResponseDTO } from './dto/dashboardTrendDataListResponseDTO.model';
 import { DashboardUserTrendDeleteRequestDTO } from './dto/dashboardUserTrendDeleteRequestDTO.model';
+import { DeviceApprovalRequestDTO } from './dto/deviceApprovalRequestDTO.model';
+import { DeviceApprovalResponseDTO } from './dto/deviceApprovalResponseDTO.model';
+import { ApproveDeviceApprovalRequestDTO } from './dto/approveDeviceApprovalRequestDTO.model';
+import { UpdateDrillDownOperationsRequestDTO } from './dto/updateDrillDownOperationsRequestDTO.model';
 import { CopyWizardGtmasterRecordsSaveRequestDTO } from './dto/copyWizardGtmasterRecordsSaveRequestDTO.model';
 import { CopyWizardGtmasterRecordsSaveResponseDTO } from './dto/copyWizardGtmasterRecordsSaveResponseDTO.model';
 import { GtCustomDataGetRequestDTO } from './dto/gtCustomDataGetRequestDTO.model';
@@ -8123,6 +8169,158 @@ export class AngularDataService {
         return this.doPut<SaveMultipleIpSpecCritRequestDTO>('ipMaintenance/createMultipleIpCriteriaFromCopyWiz', params);
     }
 
+    updateSnSetup(params: UpdateSnSetupRequestDTO) {
+        return this.doPut<UpdateSnSetupRequestDTO>('sn/updateSnSetup', params);
+    }
+
+    getSnParamsHistList() {
+        return this.doPut<SnParamsHistListResponseDTO>('sn/snParamsHistList');
+    }
+
+    getExportTypeLists(params: BaseRequestDTO) {
+        return this.doPut<ExportTypeListResponseDTO>("importexportbusettings/typelists", params);
+    }
+
+    getExportImportLogs(params: BaseCursorRequestDTO) {
+        return this.doPut<ExportImportLogsResponseDTO>('importexportbuSettings/getExportImportLogs', params);
+    }
+
+    importBuSettings(file: any, overwriteSettings: boolean, businessUnit: string) {
+        return this.uploadFileMultipart<BaseDTO>('importexportbuSettings/importbusettings', file, { overwriteSettings, businessUnit });
+    }
+
+
+    getSiIdentiData(params: SiIdentificationRequestDTO) {
+        return this.doPut<SiIdentificationResponseDTO>('Si/getSiIdentification', params);
+    }
+
+
+    lockAudit(params: AuditIdentificationRequestDTO) {
+        return this.doPut<RecordLockingResponseDTO>('audit/lock', params, true);
+    }
+
+    //Receiving Inspection
+
+    getPoClauseDetailData(params: PoClauseDetailRequestDTO) {
+        return this.doPut<PoClauseDetailResponseDTO>('Si/getPoClauseDetailList', params);
+    }
+
+    getSiStandardText(params: SiStdLinesRequestDTO) {
+        return this.doPut<SiStdLinesResponseDTO>('Si/standardText', params);
+    }
+
+    getStandardRemarkData(moduleType: string) {
+        const params: StandardRemarkRequestDTO = {
+            "businessUnit":       this.getUser().getUserData().businessUnit,
+            "masterBusinessUnit": this.getUser().getUserData().masterBusinessUnit,
+            "module":             moduleType
+        };
+        return this.doPut<StandardRemarkResponseDTO>('getStandardRemarks', params);
+    }
+
+    getSupplierHistoryComments(params: MemoRequestDTO) {
+        return this.doPut<MemoResponseDTO>('memo', params);
+    }
+
+    saveInspection(saveRequest: SaveSourceInspectionRowRequestDTO, hideLoadPanel, sync?) {
+        if (sync) { //Force the call to be a synchronous call to server to workaround the page closing.  Used on onbeforeUnload event.
+            return this.doSyncPut<SaveSourceInspectionRowRequestDTO>('Si/cleanup', saveRequest, hideLoadPanel); //Supress loading panel if just rowsaving. cleanup performs save, unlock and logout.
+        } else {
+            return this.doPut<SaveSourceInspectionRowResponseDTO>('Si/save', saveRequest, hideLoadPanel); //Supress loading panel if just rowsaving.
+        }
+
+    }
+
+    unlockSourceInspection(params: SiIdentificationRequestDTO, cleanup) {
+        if (cleanup) {
+            return this.doSyncPut<RecordLockingResponseDTO>('Si/unlockLogout', params);
+        } else {
+            return this.doPut<RecordLockingResponseDTO>('Si/unlock', params);
+        }
+    }
+
+    lockSourceInspection(params: SiIdentificationRequestDTO) {
+        return this.doPut<RecordLockingResponseDTO>('Si/lock', params, true);
+    }
+
+   //Source Inspection
+
+    querySIList(params: QueryRequestDTO) {
+            return this.doPut<SiListResponseDTO>('Si/querySIList', params);
+    }
+
+    getInitiatedCritData(params: SiInitiateRequestDTO) {
+        return this.doPut<SiInitiateResponseDTO>('Si/criteriaInitiate', params);
+    }
+
+    reassignSi(params: ReassignSiRequestDTO) {
+        return this.doPut<ReassignSiResponseDTO>('Si/reassigSi', params);
+    }
+
+    getActiveWorkOrder(params: ActiveWorkOrderRequestDTO) {
+        return this.doPut<ActiveWorkOrderResponseDTO>('wo/getActiveWorkOrder', params);
+    }
+
+    getMaterialAllocationList(params: GetMaterialAllocationListRequestDTO) {
+        return this.doPut<GetMaterialAllocationListResponseDTO>('im/getMaterialAllocationList', params);
+    }
+
+    getMaterialAllocationListByInvItemNumber(params: AddMaterialAllocationToGridRequestDTO) {
+        return this.doPut<AddMaterialAllocationToGridResponseDTO>('im/addMaterialAllocationToGrid', params);
+    }
+
+    deleteInventoryList(params: DeleteMaterialAllocationRequestDTO) {
+        return this.doPut<BaseDTO>('im/deleteMaterialAllocation', params);
+    }
+
+    saveMaterialAllocations(params: SaveMaterialAllocationRequestDTO) {
+        return this.doPut<BaseDTO>('im/saveMaterialAllocations', params);
+    }
+
+    validateMatAllocForSingleUseItemNumber(params: ValidateInventoryForSingleUseItemNumberRequestDTO) {
+        return this.doPut<ValidateInventoryForSingleUseItemNumberResponseDTO>('tcm/validateMatAllocForSingleUseItemNumber', params);
+    }
+
+    setNcData(result: NonconformanceDTO) {
+        this.ncData = result;
+    }
+
+    getRiMultiCriteriaReqToolList(params: RiCriteriaMultiReqToolListRequestDTO) {
+        return this.doPut<RiCriteriaReqToolListResponseDTO>("ri/getRiMultiCriteriaReqToolList", params);
+    }
+
+    saveToolUsageList(params: RiAssetUsageListSaveRequestDTO) {
+        return this.doPut<RIAssetUsageListResponseDTO>("ri/saveToolUsageList", params);
+    }
+
+    ipSaveToolList(params: IpAssetUsageListSaveRequestDTO) {
+        return this.doPut<IpAssetUsageListResponseDTO>('IPInspection/saveToolList', params, true);
+    }
+
+    gtSaveToolList(params: GtAssetUsageListSaveDeleteRequestDTO) {
+        return this.doPut<GtAssetUsageListResponseDTO>('GTInspection/saveToolList', params, true);
+    }
+
+    deleteMultipleToolUsage(params: DeleteMultipleAssetsRecordedRequestDTO) {
+        return this.doPut<SuccessDTO>("ri/deleteMultipleToolUsage", params);
+    }
+
+    ipDeleteToolList(params: DeleteAssetsListRequestDTO) {
+        return this.doPut<BaseDTO>('IPInspection/deleteToolList', params, true);
+    }
+
+    gtDeleteToolList(params: GtAssetUsageListSaveDeleteRequestDTO) {
+        return this.doPut<BaseDTO>('GTInspection/deleteToolList', params, true);
+    }
+
+    getRiAssteRecordedHistList(params: RiResultToolUsageHistRequestDTO) {
+        return this.doPut<RiResultToolUsageHistResponseDTO>('ri/assetsrecordedHistList', params);
+    }
+
+    getIpAssteRecordedHistList(params: IpResultToolUsageHistRequestDTO) {
+        return this.doPut<IpResultToolUsageHistResponseDTO>('ip/assetsRecordedHistList', params, true);
+    }
+
     uploadIpCriteria(params: QIFUploadDTO) {
         return this.doPut<UploadIpCriteriaResponseDTO>("ip/uploadIpCriteria", params);
     }
@@ -10964,9 +11162,10 @@ getSecGrpToRskTypeRelList(params: SecGrpRelListRequestDTO) {
         return this.doPut<GtCalCriteriahstResponseListDTO>("cm/getSpecificCalibrationHist", params);
     }
 
+
     getTestInspectList(qryParms: TestInspectListRequestDTO) {
         return this.doPut<TestInspectListResponseDTO>('testinspect/gettestinspectlist', qryParms);
-    }
+}
 
     getTestInspectCreateSetup(parms: TestInspectCreateSetupRequestDTO) {
         return this.doPut<TestInspectCreateSetupResponseDTO>('testInspect/getSetup', parms).pipe(map(response => response.body));
@@ -11276,156 +11475,129 @@ getSecGrpToRskTypeRelList(params: SecGrpRelListRequestDTO) {
         return this.doPut<BaseDTO>('gt/createMultipleGtCriteriaFromCopyWiz', params);
     }
 
-    updateSnSetup(params: UpdateSnSetupRequestDTO) {
-        return this.doPut<UpdateSnSetupRequestDTO>('sn/updateSnSetup', params);
+    tcUlCompletionValidation(params: TcCheckUlValidationRequestDTO) {
+        return this.doPut<TcCheckUlValidationResponseDTO>('tc/checkUlValidation', params);
     }
 
-    getSnParamsHistList() {
-        return this.doPut<SnParamsHistListResponseDTO>('sn/snParamsHistList');
+    getTcShelfLifeUpdateData(params: TcShelfLifeUpdateDataRequestDTO) {
+        return this.doPut<TcShelfLifeUpdateDataResponseDTO>('tc/getTcShelfLifeUpdateData', params);
     }
 
-    getExportTypeLists(params: BaseRequestDTO) {
-        return this.doPut<ExportTypeListResponseDTO>("importexportbusettings/typelists", params);
+    getLatestInventoryShelfLifeData(params: TcLatestInventoryShelfLifeDataRequestDTO) {
+        return this.doPut<TcLatestInventoryShelfLifeDataResponseDTO>('tc/getLatestInventoryShelfLifeData', params);
     }
 
-    getExportImportLogs(params: BaseCursorRequestDTO) {
-        return this.doPut<ExportImportLogsResponseDTO>('importexportbuSettings/getExportImportLogs', params);
+    updateInventoryFromTC(params: TcInventoryUpdateRequestDTO) {
+        return this.doPut<BaseDTO>('tc/updateInventoryFromTC', params);
     }
 
-    importBuSettings(file: any, overwriteSettings: boolean, businessUnit: string) {
-        return this.uploadFileMultipart<BaseDTO>('importexportbuSettings/importbusettings', file, { overwriteSettings, businessUnit });
+    getTcmInventoryListByInventories(params: TcmInventoryListMassCompeletionRequestDTO) {
+        return this.doPut<TcmInventoryListResponseDTO>('tcm/getTcmInventoryListMassCompletion', params);
     }
 
-
-    getSiIdentiData(params: SiIdentificationRequestDTO) {
-        return this.doPut<SiIdentificationResponseDTO>('Si/getSiIdentification', params);
+    getValidationResultForUpplorLevel(params: ConfigHistReportRequestDTO) {
+        return this.doPut<BaseDTO>('tc/getValidationResultForUpplorLevel', params);
     }
 
-
-    lockAudit(params: AuditIdentificationRequestDTO) {
-        return this.doPut<RecordLockingResponseDTO>('audit/lock', params, true);
+    getTcSetup(qryParms: TraceableConfigurationSetupRequestDTO) {
+        return this.doPut<TraceableConfigurationSetupResponseDTO>('traceableConfiguration/setup', qryParms);
     }
 
-    //Receiving Inspection
-
-    getPoClauseDetailData(params: PoClauseDetailRequestDTO) {
-        return this.doPut<PoClauseDetailResponseDTO>('Si/getPoClauseDetailList', params);
+    queryTraceableList(params: QueryRequestDTO) {
+        return this.doPut<TcConfigListResponseDTO>('tc/queryTcList', params);
     }
 
-    getSiStandardText(params: SiStdLinesRequestDTO) {
-        return this.doPut<SiStdLinesResponseDTO>('Si/standardText', params);
+    getTcCompletionApprovalRecords(params: TcCompletionApprovalRecordsRequestDTO) {
+        return this.doPut<SnUpperLevelListRepsonseDTO>('tc/getTcCompletionApprovalRecords', params);
     }
 
-    getStandardRemarkData(moduleType: string) {
-        const params: StandardRemarkRequestDTO = {
-            "businessUnit":       this.getUser().getUserData().businessUnit,
-            "masterBusinessUnit": this.getUser().getUserData().masterBusinessUnit,
-            "module":             moduleType
-        };
-        return this.doPut<StandardRemarkResponseDTO>('getStandardRemarks', params);
+    
+    massApproveTc(params: TcMassApproveRequestDTO) {
+        return this.doPut<TcMassApproveCompleteResponseDTO>('tc/massApproveTc', params);
     }
 
-    getSupplierHistoryComments(params: MemoRequestDTO) {
-        return this.doPut<MemoResponseDTO>('memo', params);
+    massCompleteTc(params: TcMassCompleteRequestDTO) {
+        return this.doPut<TcMassApproveCompleteResponseDTO>('tc/massCompleteTc', params);
     }
 
-    saveInspection(saveRequest: SaveSourceInspectionRowRequestDTO, hideLoadPanel, sync?) {
-        if (sync) { //Force the call to be a synchronous call to server to workaround the page closing.  Used on onbeforeUnload event.
-            return this.doSyncPut<SaveSourceInspectionRowRequestDTO>('Si/cleanup', saveRequest, hideLoadPanel); //Supress loading panel if just rowsaving. cleanup performs save, unlock and logout.
-        } else {
-            return this.doPut<SaveSourceInspectionRowResponseDTO>('Si/save', saveRequest, hideLoadPanel); //Supress loading panel if just rowsaving.
-        }
-
+    getLowerLevelListByUlsnList(params: TcLowerLevelListsForMassCompleteRequestDTO) {
+        return this.doPut<TcLowerLevelListsForMassCompleteResponseDTO>('tc/getLowerLevelListByUlsnList', params);
     }
 
-    unlockSourceInspection(params: SiIdentificationRequestDTO, cleanup) {
-        if (cleanup) {
-            return this.doSyncPut<RecordLockingResponseDTO>('Si/unlockLogout', params);
-        } else {
-            return this.doPut<RecordLockingResponseDTO>('Si/unlock', params);
-        }
+     filterTraceableConfiguration(params: TcFilterRequestDTO) {
+        return this.doPut<TcFilterResponseDTO>('tc/filter', params);
     }
 
-    lockSourceInspection(params: SiIdentificationRequestDTO) {
-        return this.doPut<RecordLockingResponseDTO>('Si/lock', params, true);
+     getTraceableConfig(params: TcGetLowerRequestDTO) {
+        return this.doPut<TcGetResponseDTO>('tc/get', params);
     }
 
-   //Source Inspection
-
-    querySIList(params: QueryRequestDTO) {
-            return this.doPut<SiListResponseDTO>('Si/querySIList', params);
+     getTraceableDrillDownData(params: TcGetLowerRequestDTO) {
+        return this.doPut<TcGetResponseDTO>('tc/getTcDrillDownData', params);
     }
 
-    getInitiatedCritData(params: SiInitiateRequestDTO) {
-        return this.doPut<SiInitiateResponseDTO>('Si/criteriaInitiate', params);
+    getDrillUpTraceableConfig(params: TcGetLowerRequestDTO) {
+        return this.doPut<TcGetResponseDTO>('tc/drillup', params);
     }
 
-    reassignSi(params: ReassignSiRequestDTO) {
-        return this.doPut<ReassignSiResponseDTO>('Si/reassigSi', params);
+     getTcLowerLevelAudit(params: TraceableConfigurationLowerLevelAuditTrailRequestDTO) {
+        return this.doPut<TraceableConfigurationLowerLevelAuditTrailRepsonseDTO>('traceableConfiguration/snLowerLevelAuditTrail', params);
     }
 
-    getActiveWorkOrder(params: ActiveWorkOrderRequestDTO) {
-        return this.doPut<ActiveWorkOrderResponseDTO>('wo/getActiveWorkOrder', params);
+     getTcUpperLevelAudit(params: TraceableConfigurationUpperLevelAuditTrailRequestDTO) {
+        return this.doPut<TcConfigListResponseDTO>('traceableConfiguration/snUpperLevelAuditTrail', params);
     }
 
-    getMaterialAllocationList(params: GetMaterialAllocationListRequestDTO) {
-        return this.doPut<GetMaterialAllocationListResponseDTO>('im/getMaterialAllocationList', params);
+     getTcLowerAudit(params: TcGetLowerAuditRequestDTO) {
+        return this.doPut<TcGetResponseDTO>('tc/getLowerAudit', params);
     }
 
-    getMaterialAllocationListByInvItemNumber(params: AddMaterialAllocationToGridRequestDTO) {
-        return this.doPut<AddMaterialAllocationToGridResponseDTO>('im/addMaterialAllocationToGrid', params);
+    getTcManageIndentureList(params: TraceableIndenturedViewRequestDTO) {
+        return this.doPut<TraceableIndenturedViewResponseDTO>('getTraceableIndenturedView', params);
     }
 
-    deleteInventoryList(params: DeleteMaterialAllocationRequestDTO) {
-        return this.doPut<BaseDTO>('im/deleteMaterialAllocation', params);
+    updateSnUpperLevel(params: UpdateSnUpperLevelRequestDTO) {
+        return this.doPut<UpdateSnUpperLevelResponseDTO>('traceableConfiguration/updateSnUpperLevel', params);
     }
 
-    saveMaterialAllocations(params: SaveMaterialAllocationRequestDTO) {
-        return this.doPut<BaseDTO>('im/saveMaterialAllocations', params);
+    completeTraceableConfigureation(params: traceableConfigurationCompleteRequestDTO) {
+        return this.doPut<TcGetResponseDTO>('tc/complete', params);
     }
 
-    validateMatAllocForSingleUseItemNumber(params: ValidateInventoryForSingleUseItemNumberRequestDTO) {
-        return this.doPut<ValidateInventoryForSingleUseItemNumberResponseDTO>('tcm/validateMatAllocForSingleUseItemNumber', params);
+    updateTcLowerLevel(params: TraceableConfigurationUpdateLowerLevelRequestDTO) {
+        return this.doPut<TraceableConfigurationUpdateLowerLevelResponseDTO>('traceableConfiguration/updateLowerLevel', params);
     }
 
     getNcSerialList(params: NcSerialListRequestDTO) {
         return this.doPut<NcSerialListResponseDTO>('nc/getNcSerialList', params);
     }
 
-    getRiMultiCriteriaReqToolList(params: RiCriteriaMultiReqToolListRequestDTO) {
-        return this.doPut<RiCriteriaReqToolListResponseDTO>("ri/getRiMultiCriteriaReqToolList", params);
+    checkLowerLevelRowInputs(qryParms: TraceableConfigurationPickListRequestDTO) {
+        return this.doPut<LowerLevelRowValidationResponseDTO>('traceableConfiguration/validateLowerLevelRowInputs ', qryParms);
     }
 
-    saveToolUsageList(params: RiAssetUsageListSaveRequestDTO) {
-        return this.doPut<RIAssetUsageListResponseDTO>("ri/saveToolUsageList", params);
+    checkTcLlDups(qryParms: TraceableConfigurationGetRequestDTO) {
+        return this.doPut<UlLlDupCheckResponseDTO>('traceableConfiguration/checkDupSNPNinLL', qryParms);
     }
 
-    ipSaveToolList(params: IpAssetUsageListSaveRequestDTO) {
-        return this.doPut<IpAssetUsageListResponseDTO>('IPInspection/saveToolList', params, true);
+    validateLowerLevel(qryParms: ValidateLowerLevelRequestDTO) {
+        return this.doPut<ValidateLowerLevelResponseDTO>('traceableConfiguration/validateLowerLevel', qryParms);
     }
 
-    gtSaveToolList(params: GtAssetUsageListSaveDeleteRequestDTO) {
-        return this.doPut<GtAssetUsageListResponseDTO>('GTInspection/saveToolList', params, true);
+    deleteTcRecord(params: TcGetRequestDTO) {
+        return this.doPut<BaseDTO>('tc/deleteRecord', params);
     }
 
-    deleteMultipleToolUsage(params: DeleteMultipleAssetsRecordedRequestDTO) {
-        return this.doPut<SuccessDTO>("ri/deleteMultipleToolUsage", params);
+    saveCustomElementDataForTraceableConfig(params: CustomElementTraceableConfigReqDTO) {
+        return this.doPut<CustomElementSaveResponseDTO>('tc/dataCapture/saveData', params);
     }
 
-    ipDeleteToolList(params: DeleteAssetsListRequestDTO) {
-        return this.doPut<BaseDTO>('IPInspection/deleteToolList', params, true);
+    getSavedCustomElementDataForTraceableConfig(params: TraceableConfigCustomDataRequestDTO) {
+        return this.doPut<TraceableConfigCustomDataResponseDTO>('tc/dataCapture/getSavedData', params);
     }
 
-    gtDeleteToolList(params: GtAssetUsageListSaveDeleteRequestDTO) {
-        return this.doPut<BaseDTO>('GTInspection/deleteToolList', params, true);
-    }
-
-    getRiAssteRecordedHistList(params: RiResultToolUsageHistRequestDTO) {
-        return this.doPut<RiResultToolUsageHistResponseDTO>('ri/assetsrecordedHistList', params);
-    }
-
-    getIpAssteRecordedHistList(params: IpResultToolUsageHistRequestDTO) {
-        return this.doPut<IpResultToolUsageHistResponseDTO>('ip/assetsRecordedHistList', params, true);
+    createIndependentTcRecord(params: StandaloneTcCreateRequestDTO) {
+        return this.doPut<TcCreateResponseDTO>('tc/standaloneCreate', params);
     }
 
     getGtAssteRecordedHistList(params: GtResultToolUsageHistRequestDTO) {
@@ -11650,6 +11822,26 @@ getSecGrpToRskTypeRelList(params: SecGrpRelListRequestDTO) {
 
     updateGSerialAssign(params : updateGSerialAssignRequestDTO ) {
         return this.doPut<updateGSerialAssignResponse>('serial/updateGSerialAssign', params);
+    }
+
+    getCheckDeviceApproval(qryParms: DeviceApprovalRequestDTO) {
+        return this.doPut<DeviceApprovalResponseDTO>('checkDeviceApproval', qryParms);
+    }
+
+    getapproveDeviceApproval(qryParms: ApproveDeviceApprovalRequestDTO) {
+        return this.doPut<DeviceApprovalResponseDTO>('approveDeviceApproval', qryParms);
+    }
+
+    getSnUpperLevelHistory(params: TcGetRequestDTO) {
+        return this.doPut<SnUpperLevelListRepsonseDTO>('deviceApproval/snUpperLevelHistory', params);
+    }
+
+    updateDrillDownOperations (params: UpdateDrillDownOperationsRequestDTO) {
+        return this.doPut<BaseDTO>('traceableConfiguration/updateDrillDownOperations', params);
+    }
+
+    getSnProcReportTypeList() {
+        return this.doPut<SnProcReportTypeListDTO>('sn/getSnProcReportTypeList');
     }
 }
 
