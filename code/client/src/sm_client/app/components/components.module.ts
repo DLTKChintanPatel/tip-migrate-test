@@ -150,6 +150,7 @@ import { SourceInspectionModule } from "./sourceInspection/sourceInspection.modu
 import { GtMasterModule } from "./codeMaintenance/gtMaster/gtMaster.module";
 import { TraceableConfigurationModule } from "./traceableConfigurationAngular/traceableConfiguration.module";
 import { SupplierMasterModule } from "./supplierMaster/supplierMaster.module";
+import { TmPersonnelToSkillRelationModule } from "./trainingManagement/tmProcess/tmPersonnelToSkillRelation/tmPersonnelToSkillRelation.module";
 
 @NgModule({
   imports: [
@@ -304,6 +305,7 @@ import { SupplierMasterModule } from "./supplierMaster/supplierMaster.module";
     SourceInspectionModule,
     LogEventsModule,
     GtMasterModule,
+    TmPersonnelToSkillRelationModule,
     TraceableConfigurationModule,
     SupplierCategoryModule,
     SupplierMasterModule
