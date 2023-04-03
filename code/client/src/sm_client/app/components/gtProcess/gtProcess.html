@@ -1,45 +1,45 @@
 <div class="margin-btn-rows">
-    <h4>{{ vm.vari[0].GT_PROCESS}}</h4>
+    <h4>{{ vari[0].GT_PROCESS}}</h4>
 </div>
 <div class="row margin-btn-rows">
     <h4 class="header-contents col-md-12" style="margin: 0px;">
         <div class="hidden-xs" style="display: inline-block;">
             <span><i class="glyphicon glyphicon-remove-circle"></i></span>
         </div>
-        <div class="hidden-xs" style="display: inline-block;" ng-attr-title="{{vm.vari[0].SEQUENCE_NUMBER}}">{{vm.vari[0].SEQUENCE_NUMBER}} : &nbsp; {{vm.domain.gtSelectRow.gtsn}}</div>
+        <div class="hidden-xs" style="display: inline-block;" attr.title="{{vari[0].SEQUENCE_NUMBER}}">{{vari[0].SEQUENCE_NUMBER}} : &nbsp; {{domain.gtSelectRow.gtsn}}</div>
         <div class="header-contents fixed-length" style="display: inline-block;">&ensp;|&ensp;</div>
-        <div class="hidden-xs" style="display: inline-block;" ng-attr-title="{{vm.vari[0].TOOL_NUMBER}}">{{vm.vari[0].TOOL_NUMBER}} : &nbsp; {{vm.domain.gtSelectRow.toolNum}} : &nbsp; {{vm.domain.gtSelectRow.toolNumDesc}}</div>
+        <div class="hidden-xs" style="display: inline-block;" attr.title="{{vari[0].TOOL_NUMBER}}">{{vari[0].TOOL_NUMBER}} : &nbsp; {{domain.gtSelectRow.toolNum}} : &nbsp; {{domain.gtSelectRow.toolNumDesc}}</div>
         <div class="header-contents fixed-length" style="display: inline-block;">&ensp;|&ensp;</div>
-        <div class="hidden-xs" style="display: inline-block;" ng-attr-title="{{vm.vari[0].TOOL_TYPE}}">{{vm.vari[0].TOOL_TYPE}} : &nbsp; {{vm.domain.gtSelectRow.gtype}}</div>
+        <div class="hidden-xs" style="display: inline-block;" attr.title="{{vari[0].TOOL_TYPE}}">{{vari[0].TOOL_TYPE}} : &nbsp; {{domain.gtSelectRow.gtype}}</div>
         <div class="header-contents fixed-length" style="display: inline-block;">&ensp;|&ensp;</div>
-        <div class="hidden-xs" style="display: inline-block;" ng-attr-title="{{vm.vari[0].STOCK_ROOM}}">{{vm.vari[0].STOCK_ROOM}} : &nbsp; {{vm.domain.gtSelectRow.stockRoom}}</div>
+        <div class="hidden-xs" style="display: inline-block;" attr.title="{{vari[0].STOCK_ROOM}}">{{vari[0].STOCK_ROOM}} : &nbsp; {{domain.gtSelectRow.stockRoom}}</div>
         <div class="pull-right">
-            <button type="button" class="btn btn-md btn-primary" ng-attr-title="{{vm.vari[0].INITIATE}}" ng-disabled="!vm.canInitiate()" ng-click="vm.initiate()">
-                {{vm.vari[0].INITIATE }}
+            <button type="button" class="btn btn-md btn-primary" attr.title="{{vari[0].INITIATE}}" [disabled]="!canInitiate()" (click)="initiate()">
+                {{vari[0].INITIATE }}
             </button>
-            <button class="btn btn-md btn-primary" ng-attr-title="{{vm.vari[0].REVERSE}}" ng-disabled="!vm.domain.gtSelectRow || vm.domain.recordEdited || vm.domain.gtSelectRow.inspStatus == 'W' || vm.domain.viewOnlyUser" ng-if="(vm.domain.processChoice == 'C' && vm.userData.gtData.gtPwadmin.alwRvrsRvsCal == 'T') || (vm.domain.processChoice == 'P' && vm.userData.gtData.gtPwadmin.alwRvrsRvsPm == 'T')" ng-click="vm.reverseGT()">
-            {{ vm.vari[0].REVERSE }}
+            <button class="btn btn-md btn-primary" attr.title="{{vari[0].REVERSE}}" [disabled]="!domain.gtSelectRow || domain.recordEdited || domain.gtSelectRow.inspStatus == 'W' || domain.viewOnlyUser" *ngIf="(domain.processChoice == 'C' && userData.gtData.gtPwadmin.alwRvrsRvsCal == 'T') || (domain.processChoice == 'P' && userData.gtData.gtPwadmin.alwRvrsRvsPm == 'T')" (click)="reverseGT()">
+            {{ vari[0].REVERSE }}
             </button>
-            <button class="btn btn-primary" type="button" ng-click="vm.openPreviewCriteriaModal()" ng-disabled="vm.domain.recordEdited || !vm.canInitiate()" ng-attr-title="{{vm.vari[0].PREVIEW_CRITERIA}}" style="width: 140px;">{{vm.vari[0].PREVIEW_CRITERIA}}</button>
-            <button class="btn btn-primary" ng-attr-title="{{vm.domain.recordLockStatusMessage}}" ng-click="" ng-hide="vm.domain.lockedSn == 0 && !vm.domain.lockedByOther"><i class="fa fa-lock fa-lg"></i></button>
-            <button class="btn" ng-attr-title="{{vm.vari[0].RECORD_IS_NOT_LOCKED}}" ng-click="" ng-hide="vm.domain.lockedSn != 0 || vm.domain.lockedByOther" ng-disabled="vm.domain.viewOnlyUser"><i class="fa fa-unlock fa-lg"></i></button>
-            <button class="btn" ng-attr-title="{{vm.vari[0].BEGINNING}}" ng-disabled="!vm.allowPrevGT()" ng-click="vm.firstGT()">
+            <button class="btn btn-primary" type="button" (click)="openPreviewCriteriaModal()" [disabled]="domain.recordEdited || !canInitiate()" attr.title="{{vari[0].PREVIEW_CRITERIA}}" style="width: 140px;">{{vari[0].PREVIEW_CRITERIA}}</button>
+            <button class="btn btn-primary" attr.title="{{domain.recordLockStatusMessage}}" [hidden]="domain.lockedSn == 0 && !domain.lockedByOther"><i class="fa fa-lock fa-lg"></i></button>
+            <button class="btn" attr.title="{{vari[0].RECORD_IS_NOT_LOCKED}}" [hidden]="domain.lockedSn != 0 || domain.lockedByOther" [disabled]="domain.viewOnlyUser"><i class="fa fa-unlock fa-lg"></i></button>
+            <button class="btn" attr.title="{{vari[0].BEGINNING}}" [disabled]="!allowPrevGT()" (click)="firstGT()">
                 <i class="glyphicon glyphicon-step-backward noMargin"></i>
             </button>
-            <button class="btn" ng-attr-title="{{vm.vari[0].BACK}}" ng-disabled="!vm.allowPrevGT()" ng-click="vm.prevGT()">
+            <button class="btn" attr.title="{{vari[0].BACK}}" [disabled]="!allowPrevGT()" (click)="prevGT()">
                 <i class="glyphicon glyphicon-backward noMargin"></i>
             </button>
-            <button class="btn" ng-attr-title="{{vm.vari[0].FORWARD}}" ng-disabled="!vm.allowNextGT()" ng-click="vm.nextGT()">
+            <button class="btn" attr.title="{{vari[0].FORWARD}}" [disabled]="!allowNextGT()" (click)="nextGT()">
                 <i class="glyphicon glyphicon-forward noMargin"></i>
             </button>
-            <button class="btn" ng-attr-title="{{vm.vari[0].END}}" ng-disabled="!vm.allowNextGT()" ng-click="vm.lastGT()">
+            <button class="btn" attr.title="{{vari[0].END}}" [disabled]="!allowNextGT()" (click)="lastGT()">
                 <i class="glyphicon glyphicon-step-forward noMargin"></i>
             </button>
-            <button class="btn" title="Save" ng-disabled="vm.domain.viewOnlyUser || !vm.domain.recordEdited || (vm.domain.gtSelectRow.businessUnit != vm.userData.businessUnit)"
-                ng-hide="vm.domain.gtSelectRow.status == 'I'" ng-click="vm.triggerSave()"><i class="glyphicon glyphicon-ok noMargin"></i></button>
-            <button class="btn" title="Cancel" ng-disabled="vm.domain.viewOnlyUser || !vm.domain.recordEdited || (vm.domain.gtSelectRow.businessUnit != vm.userData.businessUnit)"
-                ng-hide="vm.domain.gtSelectRow.status == 'I'" ng-mousedown="vm.cancelData()"><i class="glyphicon glyphicon-remove noMargin"></i></button>
-            <button class="btn" title="Report" ng-click="vm.openReportModal()" ng-disabled="!vm.domain.gtSelectRow.toolNum"><i class="glyphicon glyphicon-download-alt noMargin"></i></button>
+            <button class="btn" title="Save" [disabled]="domain.viewOnlyUser || !domain.recordEdited || (domain.gtSelectRow.businessUnit != userData.businessUnit)"
+                [hidden]="domain.gtSelectRow.status == 'I'" (click)="triggerSave()"><i class="glyphicon glyphicon-ok noMargin"></i></button>
+            <button class="btn" title="Cancel" [disabled]="domain.viewOnlyUser || !domain.recordEdited || (domain.gtSelectRow.businessUnit != userData.businessUnit)"
+                [hidden]="domain.gtSelectRow.status == 'I'" (mousedown)="cancelData()"><i class="glyphicon glyphicon-remove noMargin"></i></button>
+            <button class="btn" title="Report" (click)="openReportModal()" [disabled]="!domain.gtSelectRow.toolNum"><i class="glyphicon glyphicon-download-alt noMargin"></i></button>
         </div>
     </h4>
 </div>
@@ -47,165 +47,105 @@
 <div>
     <div class="Header-drawable-wrapper">
         <ul class="nav nav-tabs" role="tablist">
-            <li id="ipListing" role="presentation" ui-sref-active="active" style="max-width:12em">
-                <a id="iplist" ng-attr-title="{{vm.vari[0].LISTING}}" class="inner_tab wrap-lablel" ui-sref="app.gtprocess.gtprocesslist"
+            <li id="ipListing" role="presentation" uiSrefActive="active" style="max-width:12em">
+                <a id="iplist" attr.title="{{vari[0].LISTING}}" class="inner_tab wrap-lablel" uiSref="app.gtprocess.gtprocesslist"
                     aria-controls="tab_disposition" role="tab">
-                        {{vm.vari[0].LISTING}}
+                        {{vari[0].LISTING}}
                     </a>
             </li>
-            <li id="ipIdentification" role="presentation" ui-sref-active="active" style="max-width:12em">
-                <a id="ipIdent" ng-attr-title="{{vm.vari[0].IDENTIFICATION}}" class="inner_tab wrap-lablel" ui-sref="app.gtprocess.gtprocessident"
+            <li id="ipIdentification" role="presentation" uiSrefActive="active" style="max-width:12em">
+                <a id="ipIdent" attr.title="{{vari[0].IDENTIFICATION}}" class="inner_tab wrap-lablel" uiSref="app.gtprocess.gtprocessident"
                     aria-controls="tab_disposition" role="tab">
-                        {{vm.vari[0].IDENTIFICATION}}
+                        {{vari[0].IDENTIFICATION}}
                     </a>
             </li>
-            <li id="ipToolCriteria" role="presentation" ui-sref-active="active" style="max-width:12em">
-                <a id="ipIdent" ng-attr-title="{{vm.vari[0].TOOL_CRITERIA}}" class="inner_tab wrap-lablel" ui-sref="app.gtprocess.gtprocesstoolcriteria"
+            <li id="ipToolCriteria" role="presentation" uiSrefActive="active" style="max-width:12em">
+                <a id="ipIdent" attr.title="{{vari[0].TOOL_CRITERIA}}" class="inner_tab wrap-lablel" uiSref="app.gtprocess.gtprocesstoolcriteria"
                     aria-controls="tab_disposition" role="tab">
-                        {{vm.domain.criteriaTabName}}
+                        {{domain.criteriaTabName}}
                     </a>
             </li>
-            <!-- <li id="ipInspection" role="presentation" ui-sref-active="active" style="max-width:12em">
-                <a id="ipInspect" ng-attr-title="{{vm.vari[0].INSPECTION}}" class="inner_tab wrap-lablel" ui-sref="app.gtprocess.gtprocesscalresult"
+            <li id="gtCaliResult" role="presentation" uiSrefActive="active" style="max-width:12em" *ngIf="domain.processChoice == 'C'">
+                <a id="caliResults" attr.title="{{vari[0].CALIBRATION_RESULTS}}" class="inner_tab wrap-lablel" uiSref="app.gtprocess.gtprocesscaliresults"
                     aria-controls="tab_disposition" role="tab">
-                        {{vm.vari[0].INSPECTION}}
-                    </a>
-            </li> -->
-            <!-- <li id="ipResult" role="presentation" ui-sref-active="active" style="max-width:12em">
-                <a id="ipRes" ng-attr-title="{{vm.vari[0].RESULT}}" class="inner_tab wrap-lablel" ui-sref="app.gtprocess.gtprocesspmresult"
-                    aria-controls="tab_disposition" role="tab">
-                        {{vm.vari[0].RESULT}}
-                    </a>
-            </li> -->
-            <!-- ng-if="vm.domain.processChoice == 'C'" -->
-            <li id="gtCaliResult" role="presentation" ui-sref-active="active" style="max-width:12em" ng-if="vm.domain.processChoice == 'C'">
-                <a id="caliResults" ng-attr-title="{{vm.vari[0].CALIBRATION_RESULTS}}" class="inner_tab wrap-lablel" ui-sref="app.gtprocess.gtprocesscaliresults"
-                    aria-controls="tab_disposition" role="tab">
-                    {{vm.domain.resultTabName}}
+                    {{domain.resultTabName}}
                 </a>
             </li>
-            <li id="gtPmResult" role="presentation" ui-sref-active="active" style="max-width:12em" ng-if="vm.domain.processChoice == 'P'">
-                <a id="pmResults" ng-attr-title="{{vm.vari[0].PM_RESULTS}}" class="inner_tab wrap-lablel" ui-sref="app.gtprocess.gtprocesspmresults"
+            <li id="gtPmResult" role="presentation" uiSrefActive="active" style="max-width:12em" *ngIf="domain.processChoice == 'P'">
+                <a id="pmResults" attr.title="{{vari[0].PM_RESULTS}}" class="inner_tab wrap-lablel" uiSref="app.gtprocess.gtprocesspmresults"
                     aria-controls="tab_disposition" role="tab">
-                    {{vm.vari[0].PM_RESULTS}}
+                    {{vari[0].PM_RESULTS}}
                 </a>
             </li>
-            <!-- <li id="auditResult" role="presentation" ui-sref-active="active" style="max-width:12em" ng-if="false">
-                <a id="tab_4" ng-attr-title="{{vm.vari[0].RESULTS}}" class="inner_tab wrap-lablel" ui-sref="app.receivinginspection.traceableresult"
-                    aria-controls="tab_disposition" role="tab">
-                    {{vm.vari[0].RESULTS}}
-                </a>
-            </li> -->
-            <li style="float:right" ng-if="vm.domain.locus === 'SFE'">
-                <button class="btn btn-md btn-sm btn-default pull-right" style="margin-top: 5px" ng-attr-title="{{vm.vari[0].FULL_SCREEN}}" ng-click="vm.fullScreenModal()"> <span class="glyphicon glyphicon-fullscreen"></span></button>
+            <li style="float:right" *ngIf="domain.locus === 'SFE'">
+                <button class="btn btn-md btn-sm btn-default pull-right" style="margin-top: 5px" attr.title="{{vari[0].FULL_SCREEN}}" (click)="fullScreenModal()"> <span class="glyphicon glyphicon-fullscreen"></span></button>
             </li>
         </ul>
     </div>
     <ui-view></ui-view>
     <div class="white-bk">
-        <div class="hidden-xs" style="display: inline-block;" ng-attr-title="{{vm.vari[0].TOOL_TYPE}}">{{vm.userData.gtData.gtype}} : &nbsp; {{vm.userData.gtData.gtTypeDesc}}</div>
+        <div class="hidden-xs" style="display: inline-block;" attr.title="{{vari[0].TOOL_TYPE}}">{{userData.gtData.gtype}} : &nbsp; {{userData.gtData.gtTypeDesc}}</div>
         <div class="header-contents fixed-length" style="display: inline-block;">&ensp;|&ensp;</div>
-        <div class="hidden-xs" style="display: inline-block;" ng-attr-title="{{vm.vari[0].STOCK_ROOM}}">{{vm.userData.gtData.stockRoom}}: &nbsp; {{vm.userData.gtData.stockRoomDesc}}</div>
+        <div class="hidden-xs" style="display: inline-block;" attr.title="{{vari[0].STOCK_ROOM}}">{{userData.gtData.stockRoom}}: &nbsp; {{userData.gtData.stockRoomDesc}}</div>
     </div>
 </div>
 
-
-<!-- General warning modal -->
-<div class="modal2" id="gtWarn" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
-    <div class="modal-dialog" role="document" style="margin-top: 160px;">
-        <div class="modal-content">
-            <div class="modal-body" style="white-space:pre-line;">
-                {{vm.warningMessage}}
-            </div>
-            <div class="modal-footer">
-                <button type="button" class="btn btn-primary" data-dismiss="modal" ng-click="vm.warningClickOk()" ng-attr-title="{{vm.vari[0].OK }}"><div class="fixed-length" style="width: 30px;">{{vm.vari[0].OK }}</div></button>
-            </div>
-        </div>
-    </div>
-</div>
-
-<!-- Yes/No Warning Modal -->
-<div class="modal2" id="gtProcesswarningMessYesNo" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
-    <div class="modal-dialog" role="document" style="margin-top: 160px;">
-        <div class="modal-content">
-            <div class="modal-body" style="white-space:pre-line;">
-                {{vm.gtProcessYesNoMessage}}
-            </div>
-            <div class="modal-footer">
-                <button type="button" class="btn btn-default"  ng-attr-title="{{vm.vari[0].YES}}" ng-click="vm.clickWarningYes()"><div class="fixed-length" style="width: 55px;">{{ vm.vari[0].YES}}</div></button>
-                <button type="button" class="btn btn-primary" ng-attr-title="{{vm.vari[0].NO}}" ng-click="vm.clickWarningNo()"><div class="fixed-length" style="width: 30px;" >{{vm.vari[0].NO}}</div></button>
-            </div>
-        </div>
-    </div>
-</div>
-
-<!-- General warning modal -->
-<div class="modal2" id="inspectionWarning" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
-    <div class="modal-dialog" role="document" style="margin-top: 160px;">
-        <div class="modal-content">
-            <div class="modal-body" style="white-space:pre-line;">
-                {{vm.gtInspectMessage}}
-            </div>
-            <div class="modal-footer">
-                <button type="button" class="btn btn-primary" data-dismiss="modal" ng-attr-title="{{vm.vari[0].OK }}"><div class="fixed-length" style="width: 30px;">{{vm.vari[0].OK }}</div></button>
-            </div>
-        </div>
-    </div>
-</div>
 <!-- Init calibration modal -->
 <div class="modal" id="initCalModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
     <div class="modal-dialog" role="document" style="margin-top: 160px;">
         <div class="modal-content">
             <div class="modal-header">
-                <h4 class="modal-title text-center">{{vm.initModalLabel}}</h4>
+                <h4 class="modal-title text-center">{{initModalLabel}}</h4>
             </div>
             <div class="modal-body">
                 <div class="row">
                     <div class="col-md-7 col-sm-7">
                         <div class="row">
                             <div class="col-sm-6">
-                                <label ng-attr-title="{{vm.vari[0].ASSET_NUMBER}}">{{vm.vari[0].ASSET_NUMBER}}</label>
+                                <label attr.title="{{vari[0].ASSET_NUMBER}}">{{vari[0].ASSET_NUMBER}}</label>
                             </div>
                             <div class="col-sm-6">
-                                <input type="text" class="form-control input-width" ng-model="vm.assetNumber" readonly name="none" autocomplete="off"
-                                ng-focus="vm.helpModalListener(vm.vari[0].ASSET_NUMBER, 'Asset_Number', 'f3e1cf74587efb786c7cd04fd0814ff60870b55468c049602447c34175855a40:0')" >
-                            </div>
-                        </div>
-                        <div class="row">
-                            <div class="col-sm-6">
-                                <label ng-attr-title="{{vm.typeLabel}}">{{vm.typeLabel}}</label>
-                            </div>
-                            <div class="col-sm-6">
-                                <select ng-model="vm.dynamicPrefixType" class="form-control input-width" ng-options="option.name for option in vm.calibrationTypeList track by option.id"></select>
+                                <input type="text" class="form-control input-width" [(ngModel)]="assetNumber" readonly name="assetNumber" autocomplete="off"
+                                (focus)="helpModalListener(vari[0].ASSET_NUMBER, 'Asset_Number', 'f3e1cf74587efb786c7cd04fd0814ff60870b55468c049602447c34175855a40:0')" >
                             </div>
                         </div>
                         <div class="row">
                             <div class="col-sm-6">
-                                <label ng-attr-title="{{vm.vari[0].TEMPERATURE}}">{{vm.vari[0].TEMPERATURE}}</label>
+                                <label attr.title="{{typeLabel}}">{{typeLabel}}</label>
                             </div>
                             <div class="col-sm-6">
-                                <input type="text" validate-number class="form-control input-width" ng-model="vm.temperature"
-                                ng-focus="vm.helpModalListener(vm.vari[0].TEMPERATURE, 'Temperature', 'f3e1cf74587efb786c7cd04fd0814ff60870b55468c049602447c34175855a40:1')">
+                                <select name="dynamicPrefixType" [(ngModel)]="dynamicPrefixType.name" class="form-control input-width">
+                                    <option *ngFor="let option of calibrationTypeList;trackBy: trackByFn;" [option.id]="option.id">{{option.name}}</option>
+                                </select>
                             </div>
                         </div>
                         <div class="row">
                             <div class="col-sm-6">
-                                <label ng-attr-title="{{vm.vari[0].HUMIDITY}}">{{vm.vari[0].HUMIDITY}}</label>
+                                <label attr.title="{{vari[0].TEMPERATURE}}">{{vari[0].TEMPERATURE}}</label>
                             </div>
                             <div class="col-sm-6">
-                                <input type="text" validate-number class="form-control input-width" ng-model="vm.humidity"
-                                ng-focus="vm.helpModalListener(vm.vari[0].HUMIDITY, 'Humidity', 'f3e1cf74587efb786c7cd04fd0814ff60870b55468c049602447c34175855a40:2')" >
+                                <input type="text" validate-number class="form-control input-width" [(ngModel)]="temperature" name="temperature"
+                                (focus)="helpModalListener(vari[0].TEMPERATURE, 'Temperature', 'f3e1cf74587efb786c7cd04fd0814ff60870b55468c049602447c34175855a40:1')">
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-sm-6">
+                                <label attr.title="{{vari[0].HUMIDITY}}">{{vari[0].HUMIDITY}}</label>
+                            </div>
+                            <div class="col-sm-6">
+                                <input type="text" validate-number class="form-control input-width" [(ngModel)]="humidity" name="humidity"
+                                (focus)="helpModalListener(vari[0].HUMIDITY, 'Humidity', 'f3e1cf74587efb786c7cd04fd0814ff60870b55468c049602447c34175855a40:2')" >
                             </div>
                         </div>
                     </div>
                 </div>
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-default" data-dismiss="modal" ng-attr-title="{{vm.vari[0].CANCEL}}">
-                    <div class="fixed-length" style="width: 50px;">{{ vm.vari[0].CANCEL }}</div>
+                <button type="button" class="btn btn-default" data-dismiss="modal" attr.title="{{vari[0].CANCEL}}">
+                    <div class="fixed-length" style="width: 50px;">{{ vari[0].CANCEL }}</div>
                 </button>
-                <button type="button" class="btn btn-primary" ng-attr-title="{{vm.vari[0].OK }}" ng-click="vm.initOkClick()">
-                    <div class="fixed-length" style="width: 30px;">{{ vm.vari[0].OK }}</div>
+                <button type="button" class="btn btn-primary" attr.title="{{vari[0].OK }}" (click)="initOkClick()">
+                    <div class="fixed-length" style="width: 30px;">{{ vari[0].OK }}</div>
                 </button>
             </div>
         </div>
@@ -216,76 +156,76 @@
     <div class="modal-dialog" role="document" style="margin-top: 160px;">
         <div class="modal-content">
             <div class="modal-header">
-                <h4 class="modal-title text-center">{{vm.vari[0].SET_PM_PARAMETERS}}</h4>
+                <h4 class="modal-title text-center">{{vari[0].SET_PM_PARAMETERS}}</h4>
             </div>
             <div class="modal-body">
                 <div class="row">
                     <div class="col-md-12">
                         <div class="row">
                             <div class="col-sm-6">
-                                <label ng-attr-title="{{vm.vari[0].ASSET_NUMBER}}">{{vm.vari[0].ASSET_NUMBER}}</label>
+                                <label attr.title="{{vari[0].ASSET_NUMBER}}">{{vari[0].ASSET_NUMBER}}</label>
                             </div>
                             <div class="col-sm-6">
-                                <input type="text" class="form-control input-width" ng-model="vm.assetNumber" readonly name="none" autocomplete="off"
-                                ng-focus="vm.helpModalListener(vm.vari[0].ASSET_NUMBER, 'Asset_Number', 'f3e1cf74587efb786c7cd04fd0814ff60870b55468c049602447c34175855a40:3')" >
-                            </div>
-                        </div>
-                        <div class="row">
-                            <div class="col-sm-6">
-                                <label ng-attr-title="{{vm.vari[0].TEMPERATURE}}">{{vm.vari[0].TEMPERATURE}}</label>
-                            </div>
-                            <div class="col-sm-6">
-                                <input type="text" validate-number class="form-control input-width" ng-model="vm.temperature"
-                                ng-focus="vm.helpModalListener(vm.vari[0].TEMPERATURE, 'Temperature', 'f3e1cf74587efb786c7cd04fd0814ff60870b55468c049602447c34175855a40:4')" >
+                                <input type="text" class="form-control input-width" [(ngModel)]="assetNumber" name="assetNumber" readonly name="none" autocomplete="off"
+                                (focus)="helpModalListener(vari[0].ASSET_NUMBER, 'Asset_Number', 'f3e1cf74587efb786c7cd04fd0814ff60870b55468c049602447c34175855a40:3')" >
                             </div>
                         </div>
                         <div class="row">
                             <div class="col-sm-6">
-                                <label ng-attr-title="{{vm.vari[0].DYNAMIC_PREFIX_TYPE}}">{{vm.vari[0].HUMIDITY}}</label>
+                                <label attr.title="{{vari[0].TEMPERATURE}}">{{vari[0].TEMPERATURE}}</label>
                             </div>
                             <div class="col-sm-6">
-                                <input type="text" validate-number class="form-control input-width" ng-model="vm.humidity"
-                                ng-focus="vm.helpModalListener(vm.vari[0].HUMIDITY, 'Humidity', 'f3e1cf74587efb786c7cd04fd0814ff60870b55468c049602447c34175855a40:5')" >
+                                <input type="text" validate-number class="form-control input-width" [(ngModel)]="temperature" name="temperature"
+                                (focus)="helpModalListener(vari[0].TEMPERATURE, 'Temperature', 'f3e1cf74587efb786c7cd04fd0814ff60870b55468c049602447c34175855a40:4')" >
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-sm-6">
+                                <label attr.title="{{vari[0].DYNAMIC_PREFIX_TYPE}}">{{vari[0].HUMIDITY}}</label>
+                            </div>
+                            <div class="col-sm-6">
+                                <input type="text" validate-number class="form-control input-width" [(ngModel)]="humidity" name="humidity"
+                                (focus)="helpModalListener(vari[0].HUMIDITY, 'Humidity', 'f3e1cf74587efb786c7cd04fd0814ff60870b55468c049602447c34175855a40:5')" >
                             </div>
                         </div>
                         <div>
                             <fieldset class="scheduler-border">
-                                <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].PM_TYPE}}">{{vm.vari[0].PM_TYPE}}</legend>
-                                <div class="col-sm-6" ng-repeat="option in vm.pmTypeList">
-                                    <input type="checkbox" ng-model="option.selected" ng-change="vm.changeSelectionForInitGird()" ng-disabled="!option.available"/>{{option.name}}
-                                    <span ng-show="!option.available && !option.alreadyStarted" class="required">{{vm.vari[0].UNAVAILABLE_LOWERCASE}}</span>
-                                    <span ng-show="option.alreadyStarted" class="required">{{vm.vari[0].ALREADY_STARTED_LOWERCASE}}</span>
+                                <legend class="scheduler-border" attr.title="{{vari[0].PM_TYPE}}">{{vari[0].PM_TYPE}}</legend>
+                                <div class="col-sm-6"  *ngFor="let option of pmTypeList">
+                                    <input type="checkbox" [(ngModel)]="option.selected" (ngModelChange)="changeSelectionForInitGird()" [disabled]="!option.available"/>{{option.name}}
+                                    <span *ngIf="!option.available && !option.alreadyStarted" class="required">{{vari[0].UNAVAILABLE_LOWERCASE}}</span>
+                                    <span *ngIf="option.alreadyStarted" class="required">{{vari[0].ALREADY_STARTED_LOWERCASE}}</span>
                                 </div>
                             </fieldset>
                         </div>
                         <div class="row">
                             <div class="col-sm-6">
-                                <button type="button" class="btn btn-default" class="form-control input-width" ng-click="vm.performAllPmDue()" ng-attr-title="{{vm.vari[0].PERFORM_ALL_PM_DUE}}">{{ vm.vari[0].PERFORM_ALL_PM_DUE}} </button>
+                                <button type="button" class="btn btn-default" class="form-control input-width" (click)="performAllPmDue()"  name="performAllPmDue" attr.title="{{vari[0].PERFORM_ALL_PM_DUE}}">{{ vari[0].PERFORM_ALL_PM_DUE}} </button>
                             </div>
                             <div class="col-sm-6">
-                                <button type="button" class="btn btn-default" class="form-control input-width" ng-click="vm.resetToSelectedPm()" ng-attr-title="{{vm.vari[0].RESET_TO_SELECTED_PM}}">{{ vm.vari[0].RESET_TO_SELECTED_PM}} </button>
+                                <button type="button" class="btn btn-default" class="form-control input-width" (click)="resetToSelectedPm()" name="resetToSelectedPm" attr.title="{{vari[0].RESET_TO_SELECTED_PM}}">{{ vari[0].RESET_TO_SELECTED_PM}} </button>
                             </div>
                         </div>
                         <div class="row">
                             <div class='col-xs-12'>
-                                <tipgrid 
-                                    gridcontainer="vm.procedureCodeGridContainer"
-                                    gridconfig="vm.procedureListGridConfig"
-                                    results="vm.procedureCodeList"
-                                    lang="vm.vari[0]"
-                                    pagescope="vm">
-                                </tipgrid>
+                            <tip-grid-angular #procedureListGrid
+                                [gridContainer]="procedureCodeGridContainer"
+                                [gridConfig]="procedureListGridConfig"
+                                [results]="procedureCodeList"
+                                [stateGenericName]="procedureCodeGridGenericName"
+                                [lang]="vari[0]">
+                            </tip-grid-angular>
                             </div>
                         </div>
                     </div>
                 </div>
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-default" data-dismiss="modal" ng-attr-title="{{vm.vari[0].CANCEL}}">
-                    <div class="fixed-length" style="width: 50px;">{{ vm.vari[0].CANCEL }}</div>
+                <button type="button" class="btn btn-default" data-dismiss="modal" attr.title="{{vari[0].CANCEL}}">
+                    <div class="fixed-length" style="width: 50px;">{{ vari[0].CANCEL }}</div>
                 </button>
-                <button type="button" class="btn btn-primary" ng-attr-title="{{vm.vari[0].OK }}" ng-click="vm.initOkClick()" ng-disabled="!vm.enableInitOk">
-                    <div class="fixed-length" style="width: 30px;">{{ vm.vari[0].OK }}</div>
+                <button type="button" class="btn btn-primary" attr.title="{{vari[0].OK }}" (click)="initOkClick()" [disabled]="!enableInitOk">
+                    <div class="fixed-length" style="width: 30px;">{{ vari[0].OK }}</div>
                 </button>
             </div>
         </div>
@@ -297,22 +237,28 @@
         <div class="modal-content">
             <div class="modal-header text-center">
                 <div class="center-text">
-                    <h5 class="modal-title " ng-attr-title="{{vm.vari[0].PREVIEW_CRITERIA}}">
-                        {{vm.vari[0].PREVIEW_CRITERIA}}
+                    <h5 class="modal-title " attr.title="{{vari[0].PREVIEW_CRITERIA}}">
+                        {{vari[0].PREVIEW_CRITERIA}}
                     </h5>
                 </div>
             </div>
             <div class="modal-body">
                 <div class="row">
                     <div class="col-md-12">
-                        <tipgrid gridcontainer="vm.gtPreviewCritGridContainer" gridconfig="vm.gtPreviewCritGridConfig" results="vm.domain.gtPreviewCriteria" lang="vm.vari[0]" pagescope="vm"></tipgrid>
+                        <tip-grid-angular #gtPreviewCritGrid
+                            [gridContainer]="gtPreviewCritGridContainer"
+                            [gridConfig]="gtPreviewCritGridConfig"
+                            [results]="domain.gtPreviewCriteria"
+                            [stateGenericName]="gtPreviewCritGridGenericName"
+                            [lang]="vari[0]">
+                        </tip-grid-angular>
                     </div>
                 </div>
             </div>
             <div class="modal-footer">
                 <div class="pull-right">
-                    <button type="button" class="btn btn-primary" data-dismiss="modal" ng-attr-title="{{vm.vari[0].OK }}">
-                        {{ vm.vari[0].OK }}
+                    <button type="button" class="btn btn-primary" data-dismiss="modal" attr.title="{{vari[0].OK }}">
+                        {{ vari[0].OK }}
                     </button>
                 </div>
             </div>
@@ -326,11 +272,11 @@
         <div class="modal-content">
             <div class="modal-header">
                 <button type="button" class="close" data-dismiss="modal">&times;</button>
-                <h5 class="modal-title text-center">{{vm.vari[0].GT_PROCESS}}</h5>
+                <h5 class="modal-title text-center">{{vari[0].GT_PROCESS}}</h5>
                 <div class="modal-title text-right">
-                    <button type="button" class="btn-sm" data-dismiss="modal">{{vm.vari[0].CANCEL}}</button>
-                    <button type="button" style="margin-left: 10px;" class="btn btn-default" ng-click="vm.emailReport()"><i class="glyphicon glyphicon-envelope noMargin"></i></button></button>
-                    <button type="button" class="btn-sm btn-primary" ng-click="vm.downloadReport()"><i
+                    <button type="button" class="btn-sm" data-dismiss="modal">{{vari[0].CANCEL}}</button>
+                    <button type="button" style="margin-left: 10px;" class="btn btn-default" (click)="emailReport()"><i class="glyphicon glyphicon-envelope noMargin"></i></button>
+                    <button type="button" class="btn-sm btn-primary" (click)="downloadReport()"><i
                             class="glyphicon glyphicon-download-alt noMargin"></i></button>
                 </div>
             </div>
@@ -338,43 +284,43 @@
                 <div class="row">
                     <div class="col-sm-6">
                         <fieldset class="scheduler-border">
-                            <legend class="scheduler-border">{{vm.vari[0].REPORT_OPTION}}</legend>
+                            <legend class="scheduler-border">{{vari[0].REPORT_OPTION}}</legend>
                             <div class="row">
                                 <div class="col-sm-12">
                                     <label>
-                                        <input type="radio" ng-model="vm.processReport.reportOption" value="currentToolNumber"
-                                        ng-focus="vm.helpModalListener(vm.vari[0].CURRENT_ASSET_NUMBER, 'Report_Option', 'f3e1cf74587efb786c7cd04fd0814ff60870b55468c049602447c34175855a40:6')"/>
-                                        {{vm.vari[0].CURRENT_ASSET_NUMBER}}</label>
+                                        <input type="radio" [(ngModel)]="processReport.reportOption" value="currentToolNumber"
+                                        (focus)="helpModalListener(vari[0].CURRENT_ASSET_NUMBER, 'Report_Option', 'f3e1cf74587efb786c7cd04fd0814ff60870b55468c049602447c34175855a40:6')"/>
+                                        {{vari[0].CURRENT_ASSET_NUMBER}}</label>
                                 </div>
                             </div>
                             <div class="row">
                                 <div class="col-sm-12">
                                     <label>
-                                        <input type="radio" ng-model="vm.processReport.reportOption" value="listOfAllToolNumbers"
-                                        ng-focus="vm.helpModalListener(vm.vari[0].LIST_OF_SELECTED_ASSET_NUMBERS, 'Report_Option', 'f3e1cf74587efb786c7cd04fd0814ff60870b55468c049602447c34175855a40:7')"/>
-                                        {{vm.vari[0].LIST_OF_SELECTED_ASSET_NUMBERS}}</label>
+                                        <input type="radio" [(ngModel)]="processReport.reportOption" value="listOfAllToolNumbers"
+                                        (focus)="helpModalListener(vari[0].LIST_OF_SELECTED_ASSET_NUMBERS, 'Report_Option', 'f3e1cf74587efb786c7cd04fd0814ff60870b55468c049602447c34175855a40:7')"/>
+                                        {{vari[0].LIST_OF_SELECTED_ASSET_NUMBERS}}</label>
                                 </div>
                             </div>
                             <div class="row">
                                 <div class="col-sm-12">
                                     <label>
-                                        <input type="radio" ng-model="vm.processReport.reportOption" value="selectedToolNumbers"
-                                        ng-focus="vm.helpModalListener(vm.vari[0].SELECTED_ASSET_NUMBERS, 'Report_Option', 'f3e1cf74587efb786c7cd04fd0814ff60870b55468c049602447c34175855a40:8')"/>
-                                        {{vm.vari[0].SELECTED_ASSET_NUMBERS}}</label>
+                                        <input type="radio" [(ngModel)]="processReport.reportOption" value="selectedToolNumbers"
+                                        (focus)="helpModalListener(vari[0].SELECTED_ASSET_NUMBERS, 'Report_Option', 'f3e1cf74587efb786c7cd04fd0814ff60870b55468c049602447c34175855a40:8')"/>
+                                        {{vari[0].SELECTED_ASSET_NUMBERS}}</label>
                                 </div>
                             </div>
                         </fieldset>
                     </div>
                     <div class="col-sm-6">
                         <fieldset class="scheduler-border">
-                            <legend class="scheduler-border">{{vm.vari[0].CRITERIA_OPTIONS}}</legend>
+                            <legend class="scheduler-border">{{vari[0].CRITERIA_OPTIONS}}</legend>
                             <div class="row">
                                 <div class="col-sm-12">
                                     <div class="pull-right">
-                                        <label>{{vm.vari[0].INCLUDE_INSPECTION_CRITERIA_ON_REPORT}}
-                                            <input type="checkbox" ng-model="vm.processReport.includeInspectionCriteria"
-                                                ng-change="vm.includeInspectionCriteriaChanged()"
-                                                ng-focus="vm.helpModalListener(vm.vari[0].INCLUDE_INSPECTION_CRITERIA_ON_REPORT, 'Include_Insp_Crit_on_Report', 'f3e1cf74587efb786c7cd04fd0814ff60870b55468c049602447c34175855a40:9')"/>
+                                        <label>{{vari[0].INCLUDE_INSPECTION_CRITERIA_ON_REPORT}}
+                                            <input type="checkbox" [(ngModel)]="processReport.includeInspectionCriteria"
+                                                (ngModelChange)="includeInspectionCriteriaChanged()"
+                                                (focus)="helpModalListener(vari[0].INCLUDE_INSPECTION_CRITERIA_ON_REPORT, 'Include_Insp_Crit_on_Report', 'f3e1cf74587efb786c7cd04fd0814ff60870b55468c049602447c34175855a40:9')"/>
                                         </label>
                                     </div>
                                 </div>
@@ -382,11 +328,11 @@
                             <div class="row">
                                 <div class="col-sm-12">
                                     <div class="pull-right">
-                                        <label>{{vm.vari[0].INCLUDE_DETAILED_MEASUREMENT_RESULTS}}
+                                        <label>{{vari[0].INCLUDE_DETAILED_MEASUREMENT_RESULTS}}
                                             <input type="checkbox"
-                                                ng-model="vm.processReport.includeDetailedMeasurement"
-                                                ng-disabled="vm.detailedMeasurementDisable"
-                                                ng-focus="vm.helpModalListener(vm.vari[0].INCLUDE_DETAILED_MEASUREMENT_RESULTS, 'INCLUDE_DETAILED_MEASUREMENT_RESULTS', 'f3e1cf74587efb786c7cd04fd0814ff60870b55468c049602447c34175855a40:10')" />
+                                                [(ngModel)]="processReport.includeDetailedMeasurement"
+                                                [disabled]="detailedMeasurementDisable"
+                                                (focus)="helpModalListener(vari[0].INCLUDE_DETAILED_MEASUREMENT_RESULTS, 'INCLUDE_DETAILED_MEASUREMENT_RESULTS', 'f3e1cf74587efb786c7cd04fd0814ff60870b55468c049602447c34175855a40:10')" />
                                         </label>
                                     </div>
                                 </div>
@@ -394,26 +340,26 @@
                             <div class="row">
                                 <div class="col-sm-12">
                                     <fieldset class="scheduler-border">
-                                        <legend class="scheduler-border">{{vm.vari[0].MEASUREMENTS}}</legend>
+                                        <legend class="scheduler-border">{{vari[0].MEASUREMENTS}}</legend>
                                         <div class="row">
                                             <div class="col-sm-12">
                                                 <label>
-                                                    <input type="radio" ng-model="vm.processReport.measurements"
+                                                    <input type="radio" [(ngModel)]="processReport.measurements"
                                                         value="printWithCriteria"
-                                                        ng-disabled="!vm.processReport.includeDetailedMeasurement"
-                                                        ng-focus="vm.helpModalListener(vm.vari[0].PRINT_WITH_CRITERIA, 'PRINT_WITH_CRITERIA', 'f3e1cf74587efb786c7cd04fd0814ff60870b55468c049602447c34175855a40:11')" />
-                                                    {{vm.vari[0].PRINT_WITH_CRITERIA}}
+                                                        [disabled]="!processReport.includeDetailedMeasurement"
+                                                        (focus)="helpModalListener(vari[0].PRINT_WITH_CRITERIA, 'PRINT_WITH_CRITERIA', 'f3e1cf74587efb786c7cd04fd0814ff60870b55468c049602447c34175855a40:11')" />
+                                                    {{vari[0].PRINT_WITH_CRITERIA}}
                                                 </label>
                                             </div>
                                         </div>
                                         <div class="row">
                                             <div class="col-sm-12">
                                                 <label>
-                                                    <input type="radio" ng-model="vm.processReport.measurements"
+                                                    <input type="radio" [(ngModel)]="processReport.measurements"
                                                         value="printAsCompletelist"
-                                                        ng-disabled="!vm.processReport.includeDetailedMeasurement"
-                                                        ng-focus="vm.helpModalListener(vm.vari[0].PRINT_AS_A_COMPLETE_LIST_AT_END_OF_REPORT, 'PRINT_AS_A_COMPLETE_LIST_AT_END_OF_REPORT', 'f3e1cf74587efb786c7cd04fd0814ff60870b55468c049602447c34175855a40:12')" />
-                                                    {{vm.vari[0].PRINT_AS_A_COMPLETE_LIST_AT_END_OF_REPORT}}
+                                                        [disabled]="!processReport.includeDetailedMeasurement"
+                                                        (focus)="helpModalListener(vari[0].PRINT_AS_A_COMPLETE_LIST_AT_END_OF_REPORT, 'PRINT_AS_A_COMPLETE_LIST_AT_END_OF_REPORT', 'f3e1cf74587efb786c7cd04fd0814ff60870b55468c049602447c34175855a40:12')" />
+                                                    {{vari[0].PRINT_AS_A_COMPLETE_LIST_AT_END_OF_REPORT}}
                                                 </label>
                                             </div>
                                         </div>
@@ -428,10 +374,10 @@
                         <div class="row">
                             <div class="col-sm-12">
                                 <div class="pull-right">
-                                    <label>{{vm.vari[0].PRINT_RESULTS_GROUP_BOX_BEFORE_INSPECTION_CRITERIA}}
+                                    <label>{{vari[0].PRINT_RESULTS_GROUP_BOX_BEFORE_INSPECTION_CRITERIA}}
                                         <input type="checkbox"
-                                            ng-model="vm.processReport.printResGrpBoxBeforeInspectionCriteria"
-                                            ng-focus="vm.helpModalListener(vm.vari[0].PRINT_RESULTS_GROUP_BOX_BEFORE_INSPECTION_CRITERIA, 'Print_Results_GB_Before', 'f3e1cf74587efb786c7cd04fd0814ff60870b55468c049602447c34175855a40:13')" />
+                                            [(ngModel)]="processReport.printResGrpBoxBeforeInspectionCriteria"
+                                            (focus)="helpModalListener(vari[0].PRINT_RESULTS_GROUP_BOX_BEFORE_INSPECTION_CRITERIA, 'Print_Results_GB_Before', 'f3e1cf74587efb786c7cd04fd0814ff60870b55468c049602447c34175855a40:13')" />
                                         </label>
                                 </div>
                             </div>
@@ -439,10 +385,10 @@
                         <div class="row">
                             <div class="col-sm-12">
                                 <div class="pull-right">
-                                    <label>{{vm.vari[0].PRINT_RELATED_ATTACHMENTS}}
+                                    <label>{{vari[0].PRINT_RELATED_ATTACHMENTS}}
                                         <input type="checkbox"
-                                            ng-model="vm.processReport.printRelatedAttachments"
-                                            ng-focus="vm.helpModalListener(vm.vari[0].PRINT_RELATED_ATTACHMENTS, 'Print_Related_Attachments', 'f3e1cf74587efb786c7cd04fd0814ff60870b55468c049602447c34175855a40:14')" />
+                                            [(ngModel)]="processReport.printRelatedAttachments"
+                                            (focus)="helpModalListener(vari[0].PRINT_RELATED_ATTACHMENTS, 'Print_Related_Attachments', 'f3e1cf74587efb786c7cd04fd0814ff60870b55468c049602447c34175855a40:14')" />
                                         </label>
                                 </div>
                             </div>
@@ -450,10 +396,10 @@
                         <div class="row">
                             <div class="col-sm-12">
                                 <div class="pull-right">
-                                    <label>{{vm.vari[0].INCLUDE_GRAPHIC_IMAGE_ON_HEADER}}
+                                    <label>{{vari[0].INCLUDE_GRAPHIC_IMAGE_ON_HEADER}}
                                         <input type="checkbox"
-                                            ng-model="vm.processReport.includeImageOnHeader"
-                                            ng-focus="vm.helpModalListener(vm.vari[0].INCLUDE_GRAPHIC_IMAGE_ON_HEADER, 'Include_Graphic_Image_on_Header', 'f3e1cf74587efb786c7cd04fd0814ff60870b55468c049602447c34175855a40:15')" />
+                                            [(ngModel)]="processReport.includeImageOnHeader"
+                                            (focus)="helpModalListener(vari[0].INCLUDE_GRAPHIC_IMAGE_ON_HEADER, 'Include_Graphic_Image_on_Header', 'f3e1cf74587efb786c7cd04fd0814ff60870b55468c049602447c34175855a40:15')" />
                                         </label>
                                 </div>
                             </div>
@@ -461,11 +407,11 @@
                         <div class="row">
                             <div class="col-sm-12">
                                 <div class="pull-right">
-                                    <label>{{vm.vari[0].SHOW_SQL_QUERY_ON_REPORT}}
+                                    <label>{{vari[0].SHOW_SQL_QUERY_ON_REPORT}}
                                         <input type="checkbox"
-                                            ng-model="vm.processReport.showSqlQueryOnReport"
-                                            ng-focus="vm.helpModalListener(vm.vari[0].SHOW_SQL_QUERY_ON_REPORT, 'Show_SQL_Query', 'f3e1cf74587efb786c7cd04fd0814ff60870b55468c049602447c34175855a40:16')" 
-                                            ng-disabled="vm.userData.consolidatedSecurityGroup.allowShowSqlForReport != 'T'"/>
+                                            [(ngModel)]="processReport.showSqlQueryOnReport"
+                                            (focus)="helpModalListener(vari[0].SHOW_SQL_QUERY_ON_REPORT, 'Show_SQL_Query', 'f3e1cf74587efb786c7cd04fd0814ff60870b55468c049602447c34175855a40:16')" 
+                                            [disabled]="userData.consolidatedSecurityGroup.allowShowSqlForReport != 'T'"/>
                                         </label>
                                 </div>
                             </div>
@@ -477,4 +423,6 @@
     </div>
 </div>
 
-<tipemailreport lang='vm.vari[0]' pagescope='vm'></tipemailreport>
+
+<tip-email-report [vari]="vari"></tip-email-report>
+<tip-download-file [vari]="vari"></tip-download-file>

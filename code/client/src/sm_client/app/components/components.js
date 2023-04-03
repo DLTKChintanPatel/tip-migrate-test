@@ -1,4 +1,4 @@
-// LINT_TAG F3493B62151AB2E09B5A37E6426D15E474B8899301E70BBAE8D31C488C16B159
+// LINT_TAG 188E2A52B027F928714E3E0040B66565DFB6F8DA8303853854E49D454C04C69C
 // import '../../styles/devExTheme.css!';
 import angular from 'angular';
 
@@ -112,7 +112,6 @@ import './codeMaintenance/gtInTransaction/gtInTransaction';
 // import chEscalation from './complaintHandling/chAdministration/chGeneral/chEscalation/chEscalation';
 // import './complaintHandling/chAdministration/chReports/chReports';
 //import './codeMaintenance/dmHeaderPage/dmHeaderPage';
-import './gtProcess/gtProcess';
 // import './workOrderTraveller/workOrderTraveller';
 // import './configurationInterface1/configurationInterface';
 //import approvalGroup from './codeMaintenance/approvalGroup/approvalGroup';
@@ -265,7 +264,6 @@ export default angular.module('app.components', [
     'app.tmpersonneltoskillrelation',
     // chEscalation.name,
     //'app.dmheaderpage',
-    'app.gtprocess',
     // 'workordertraveller',
     // 'app.massdocreassignment',
     // 'app.configurationInterface',
