@@ -11,6 +11,10 @@ import { TipGridDataSource } from '../tipBasicComponents/grid/gridDataSource.uti
 import { TipAttachmentBarCameraComponent } from '../tipBasicComponents/tip-attachment-bar/tip-attachment-bar-camera/tip-attachment-bar-camera.component';
 import { TipAttachmentBarComponent, TipAttachmentSettings } from '../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
 import { TipDownloadFileComponent } from '../tipBasicComponents/tip-download-file/tip-download-file.component';
+import {
+    TraceableIndenturedListsResponseDTO
+} from "../../common/dataservice/dto/traceableIndenturedListsResponseDTO.model";
+import {MemoResponseDTO} from "../../common/dataservice/dto/memoResponseDTO.model";
 
 export type TraceableConfigurationDomainEventTypes = "TRIGGER_DEVICE_APPROVAL" | "PREP_QUERYBUILDER" | "RELOAD_EVENT_HISTORY" | "RECORD_CHANGED";
 
@@ -20,10 +24,15 @@ export interface LowerLevelResponseDTOExtended extends LowerLevelResponseDTO {
     validateSerialNumber?:any
 }
 @Injectable({
-    providedIn: 'root' 
+    providedIn: 'root'
   })
 export class TraceableConfigurationDomain extends EventQueueService<TraceableConfigurationDomainEventTypes, any>  implements DomainInterface {
     memoMap: any;
+    viewOnly: boolean;
+    menuAccessKey: string;
+    manageIndenturedListsData: TraceableIndenturedListsResponseDTO;
+    isConfigUpdating: boolean;
+    manageIndenturedMemoText: MemoResponseDTO;
     fullView: boolean;
     showTraceCodes: boolean;
     partNumberList: any[];
@@ -97,6 +106,7 @@ export class TraceableConfigurationDomain extends EventQueueService<TraceableCon
 
     constructor () {
         super();
+        this.menuAccessKey = 'SNfrmSnConfiguration5';
         this.clear();
     }
     onBusinessUnitUpdated(userData: any) {
@@ -105,7 +115,7 @@ export class TraceableConfigurationDomain extends EventQueueService<TraceableCon
     shouldClear(userData: any): boolean {
         return (userData && this.userData && this.userData.businessUnit !== userData.businessUnit)
     }
-    
+
 
     clear () {
         this.memoMap = new Map();
@@ -184,7 +194,13 @@ export class TraceableConfigurationDomain extends EventQueueService<TraceableCon
         this.currentLowerIndex = index;
     }
 
-   
+    getMenuAccessKey() {
+        return this.menuAccessKey;
+    }
+
+    setViewOnly(viewOnly: boolean) {
+        this.viewOnly = viewOnly;
+    }
 
     getOriginalMassEntryListGridResults(){
         return this.massEntryLowerLevelList;
@@ -214,9 +230,9 @@ export class TraceableConfigurationDomain extends EventQueueService<TraceableCon
     }
 
 
-    
 
-   
+
+
 }
 
-   
+

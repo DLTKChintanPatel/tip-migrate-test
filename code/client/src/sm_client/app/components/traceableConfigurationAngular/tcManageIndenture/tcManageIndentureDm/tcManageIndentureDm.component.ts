@@ -9,6 +9,7 @@ import {TipGridConfig} from "../../../tipBasicComponents/grid/grid.types";
 import {GridComponent} from "../../../tipBasicComponents/grid/grid.component";
 import {GRID_CONTAINERS_GENERIC_NAMES} from "../../../common/enums-angular";
 import {GridHelper} from "../../../tipBasicComponents/grid/gridHelper.util";
+import {TraceableConfigurationDomain} from "../../traceableConfiguration.domain";
 
 @Component({
     selector: 'tc-manage-indenture-dm',
@@ -17,7 +18,7 @@ import {GridHelper} from "../../../tipBasicComponents/grid/gridHelper.util";
 
 export class TcManageIndentureDmComponent extends TcManageIndentureCommmonController implements OnInit, OnDestroy, AfterViewInit  {
     tcManageIndentureDmService : TcManageIndentureDmService;
-    domain : ;
+    domain : TraceableConfigurationDomain;
     gridContainer: string;
     gridGenericName: string;
     gridConfig: TipGridConfig<any>;
@@ -27,11 +28,11 @@ export class TcManageIndentureDmComponent extends TcManageIndentureCommmonContro
     @ViewChild(GridComponent) dataGrid: GridComponent;
 
     constructor(tcManageIndentureDmService : TcManageIndentureDmService,
-                logEventsDomain : ,tipSharedService: TipSharedService) {
-        super("tcManageIndentureDm", , tipSharedService )
+                traceableConfigurationDomain : TraceableConfigurationDomain,tipSharedService: TipSharedService) {
+        super("tcManageIndentureDm", traceableConfigurationDomain, tipSharedService )
 
         this.tcManageIndentureDmService = tcManageIndentureDmService;
-        this.domain = ;
+        this.domain = traceableConfigurationDomain;
 
     }
 
@@ -52,7 +53,7 @@ export class TcManageIndentureDmComponent extends TcManageIndentureCommmonContro
         this.gridConfig = this.getDmListGridConfig();
     }
 
-    getDmListGridConfig () : TipGridConfig<>{
+    getDmListGridConfig () : TipGridConfig<any>{
         let gridConfig = GridComponent.getGridDefaultConfig(this.gridContainer);
         gridConfig.columns = this.tcManageIndentureDmService.getTcDmListGridColumns( this.vari[0] );
         gridConfig.columnAutoWidth = true;

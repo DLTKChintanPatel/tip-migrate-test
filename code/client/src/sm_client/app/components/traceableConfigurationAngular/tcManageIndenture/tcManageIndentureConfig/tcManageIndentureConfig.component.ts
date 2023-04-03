@@ -6,7 +6,6 @@ import {TcManageIndentureCommmonController} from "../tcManageIndentureCommmon.co
 import {TcManageIndentureConfigService} from "./tcManageIndentureConfig.service";
 import lodash from "lodash";
 import {
-    TipAttachmentBarComponent,
     TipAttachmentSettings
 } from "../../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
 import {cancelAttachmentBars, saveAttachmentBars} from "../../../attachmentBar/attachmentBar";
@@ -14,7 +13,8 @@ import {updateGSerialAssignRequestDTO} from "../../../../common/dataservice/dto/
 import {TipQaUiElement, TipQaUiElementId} from "../../../tipBasicComponents/tip-qa-ui/tip-qa-ui.types";
 import {uiLayoutUtils} from "../../../../utils/uiLayoutUtils";
 import {GSerialAssign} from "../../../../common/dataservice/domain/gSerialAssign.model";
-import {DxHtmlEditorComponent} from "devextreme-angular";
+import {TraceableConfigurationDomain} from "../../traceableConfiguration.domain";
+import {MemoResponseDTO} from "../../../../common/dataservice/dto/memoResponseDTO.model";
 
 @Component({
     selector: 'tc-manage-indenture-config',
@@ -23,17 +23,17 @@ import {DxHtmlEditorComponent} from "devextreme-angular";
 
 export class TcManageIndentureConfigComponent extends TcManageIndentureCommmonController implements OnInit, OnDestroy, AfterViewInit  {
     tcManageIndentureConfigService : TcManageIndentureConfigService;
-    domain : ;
+    domain : TraceableConfigurationDomain;
     vari: any[];
     isScreenViewOnly: boolean;
 
     manageIndenturedConfig: GSerialAssign;
     manageIndenturedSelectedRow:;
-    memoText: string;
+    memoText: MemoResponseDTO;
     memoTextEdited: boolean;
     serialAssignAttachSettings: TipAttachmentSettings;
 
-     snRelation: TipQaUiElement[] = [];
+    snRelation: TipQaUiElement[] = [];
     securityControlled: TipQaUiElement[] = [];
     detailView: TipQaUiElement[] = [];
     lookUpUIElementById: Map<TipQaUiElementId, TipQaUiElement>;
@@ -41,11 +41,11 @@ export class TcManageIndentureConfigComponent extends TcManageIndentureCommmonCo
     @ViewChild(GridComponent) dataGrid: GridComponent;
 
     constructor(tcManageIndentureConfigService : TcManageIndentureConfigService,
-                logEventsDomain : ,tipSharedService: TipSharedService) {
-        super("tcManageIndentureConfig", , tipSharedService )
+                traceableConfigurationDomain : TraceableConfigurationDomain,tipSharedService: TipSharedService) {
+        super("tcManageIndentureConfig", traceableConfigurationDomain, tipSharedService )
 
         this.tcManageIndentureConfigService = tcManageIndentureConfigService;
-        this.domain = logEventsDomain;
+        this.domain = traceableConfigurationDomain;
         this.vari = this.dataService.languageObject;
     }
 
@@ -54,18 +54,10 @@ export class TcManageIndentureConfigComponent extends TcManageIndentureCommmonCo
 
         this.manageIndenturedConfig = [];
         this.manageIndenturedSelectedRow = [];
-        this.memoText = [];
+        this.memoText = {};
         this.domain.isConfigUpdating = false;
 
-        // todo after getting domain
-        if ( !this.userData.menuAccessMap.SNfrmSnConfiguration5 ) {
-            this.warningMessage = this.vari[0].NOT_AUTHORIZED_TC_CONFIGURATION;
-            this.$state.go( 'error', { "data": this.warningMessage } );
-        } else if ( this.userData.menuAccessMap.SNfrmSnConfiguration5.accessType == "E" ) {
-            this.isScreenViewOnly = false;
-        } else if ( this.userData.menuAccessMap.SNfrmSnConfiguration5.accessType == "V" ) {
-            this.isScreenViewOnly = true;
-        }
+        this.isScreenViewOnly = this.domain.viewOnly;
 
 
         if (this.domain.manageIndenturedListsData) {

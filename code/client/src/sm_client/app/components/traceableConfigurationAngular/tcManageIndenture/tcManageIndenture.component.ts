@@ -107,23 +107,23 @@ export class TcManageIndentureComponent extends TcManageIndentureCommmonControll
     ngAfterViewInit(): void {
     }
 
-    // getIndenturedList () {
-    //     let params = {
-    //         "businessUnit": this.userData.businessUnit,
-    //         "ulsn":         this.traceableconfigurationdomain.tcSelectedRow.ulsn,
-    //     };
-    //     this.dataService.getTcManageIndentureList(params).then(result => result.data).then(data => {
-    //         if (data.message) {
-    //             this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
-    //         } else {
-    //             this.traceableconfigurationdomain.manageIndenturedList = data;
-    //             this.tcIndenturedGridList = this.traceableconfigurationdomain.manageIndenturedList.traceableIndenturedTreeView;
-    //             this.tcIndenturedNodeList = this.traceableconfigurationdomain.manageIndenturedList.traceableIndenturedChartView;
-    //             this.generateMap(this.tcIndenturedNodeList);
-    //             this.populateGridWithCustomDataSegments();
-    //         }
-    //     });
-    // }
+    getIndenturedList () {
+        let params = {
+            "businessUnit": this.userData.businessUnit,
+            "ulsn":         this.traceableconfigurationdomain.tcSelectedRow.ulsn,
+        };
+        this.dataService.getTcManageIndentureList(params).then(result => result.data).then(data => {
+            if (data.message) {
+                this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
+            } else {
+                this.traceableconfigurationdomain.manageIndenturedList = data;
+                this.tcIndenturedGridList = this.traceableconfigurationdomain.manageIndenturedList.traceableIndenturedTreeView;
+                this.tcIndenturedNodeList = this.traceableconfigurationdomain.manageIndenturedList.traceableIndenturedChartView;
+                this.generateMap(this.tcIndenturedNodeList);
+                this.populateGridWithCustomDataSegments();
+            }
+        });
+    }
 
     // //get SnSetup Data
     // getSnSetup() {
@@ -359,23 +359,23 @@ export class TcManageIndentureComponent extends TcManageIndentureCommmonControll
     //         });
     // }
 
-    // getMemoData() {
-    //     let params = {
-    //         "moduleType":   "SN",
-    //         "rStatus":      "A",
-    //         "mtsn":         this.traceableconfigurationdomain.manageIndenturedListsData.serialRelation.custSnMtsn,
-    //         "businessUnit": this.traceableconfigurationdomain.manageIndenturedListsData.serialRelation.businessUnit
-    //     };
-    //     this.tcManageIndentureService.getMemoText(params)
-    //         .then(data => {
-    //             if (data.message) {
-    //                 this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
-    //             } else {
-    //                 this.traceableconfigurationdomain.manageIndenturedMemoText = data;
-    //                 this.scope.$broadcast('tcManageIndentureRowChange');
-    //             }
-    //         });
-    // }
+    getMemoData() {
+        let params = {
+            "moduleType":   "SN",
+            "rStatus":      "A",
+            "mtsn":         this.traceableconfigurationdomain.manageIndenturedListsData.serialRelation.custSnMtsn,
+            "businessUnit": this.traceableconfigurationdomain.manageIndenturedListsData.serialRelation.businessUnit
+        };
+        this.tcManageIndentureService.getMemoText(params)
+            .then(data => {
+                if (data.message) {
+                    this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
+                } else {
+                    this.traceableconfigurationdomain.manageIndenturedMemoText = data;
+                    this.scope.$broadcast('tcManageIndentureRowChange');
+                }
+            });
+    }
 
     // populateGridWithCustomDataSegments() {
     //     let treeList = getTreeListInstance(this.tcManageIndentureContainer);

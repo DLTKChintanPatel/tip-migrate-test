@@ -8,6 +8,8 @@ import {GridComponent} from "../../../tipBasicComponents/grid/grid.component";
 import {GRID_CONTAINERS_GENERIC_NAMES} from "../../../common/enums-angular";
 import {GridHelper} from "../../../tipBasicComponents/grid/gridHelper.util";
 import {TcManageIndentureRoutingService} from "./tcManageIndentureRouting.service";
+import {TraceableConfigurationDomain} from "../../traceableConfiguration.domain";
+import {WorkOrderOperationsResponseDTO} from "../../../../common/dataservice/dto/workOrderOperationsResponseDTO.model";
 
 @Component({
     selector: 'tc-manage-indenture-routing',
@@ -16,21 +18,21 @@ import {TcManageIndentureRoutingService} from "./tcManageIndentureRouting.servic
 
 export class TcManageIndentureRoutingComponent extends TcManageIndentureCommmonController implements OnInit, OnDestroy, AfterViewInit  {
     tcManageIndentureRoutingService : TcManageIndentureRoutingService;
-    domain : ;
+    domain : TraceableConfigurationDomain;
     gridContainer: string;
     gridGenericName: string;
-    gridConfig: TipGridConfig<any>;
+    gridConfig: TipGridConfig<WorkOrderOperationsResponseDTO>;
     gridHelper: GridHelper;
-    traceableConfigRoutingList: [];
+    traceableConfigRoutingList: WorkOrderOperationsResponseDTO[];
 
     @ViewChild(GridComponent) dataGrid: GridComponent;
 
     constructor(tcManageIndentureRoutingService : TcManageIndentureRoutingService,
-                logEventsDomain : ,tipSharedService: TipSharedService) {
-        super("tcManageIndentureRouting", , tipSharedService )
+                traceableConfigurationDomain : TraceableConfigurationDomain,tipSharedService: TipSharedService) {
+        super("tcManageIndentureRouting", traceableConfigurationDomain, tipSharedService )
 
         this.tcManageIndentureRoutingService = tcManageIndentureRoutingService;
-        this.domain = ;
+        this.domain = traceableConfigurationDomain;
 
     }
 
@@ -55,7 +57,7 @@ export class TcManageIndentureRoutingComponent extends TcManageIndentureCommmonC
         this.gridConfig = this.getIpListGridConfig();
     }
 
-    getIpListGridConfig () : TipGridConfig<>{
+    getIpListGridConfig () : TipGridConfig<WorkOrderOperationsResponseDTO>{
         let gridConfig = GridComponent.getGridDefaultConfig(this.gridContainer);
         gridConfig.columns = this.tcManageIndentureRoutingService.getTcRoutingListGridColumns( this.vari[0] );
         gridConfig.columnAutoWidth = true;

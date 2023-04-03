@@ -1,14 +1,15 @@
 import BaseComponentController from "src/sm_client/app/components/baseComponent.controller";
 import {TipSharedService} from "src/sm_client/app/sharedTools/tipSharedService.service";
 import {UIRouter} from "@uirouter/core";
+import {TraceableConfigurationDomain} from "../traceableConfiguration.domain";
 
 export class TcManageIndentureCommmonController extends BaseComponentController {
-    domain: LogEventsDomain;
+    domain: TraceableConfigurationDomain;
     uiRouter: UIRouter;
 
-    constructor(name: string, logEventsDomain: LogEventsDomain, tipSharedService: TipSharedService) {
-        super(name, tipSharedService.dataService, tipSharedService.uiRouter, logEventsDomain, tipSharedService);
-        this.domain = logEventsDomain;
+    constructor(name: string, traceableConfigurationDomain: TraceableConfigurationDomain, tipSharedService: TipSharedService) {
+        super(name, tipSharedService.dataService, tipSharedService.uiRouter, traceableConfigurationDomain, tipSharedService);
+        this.domain = traceableConfigurationDomain;
         this.uiRouter = tipSharedService.uiRouter;
 
         this.setAccess();
@@ -21,16 +22,6 @@ export class TcManageIndentureCommmonController extends BaseComponentController 
             this.uiRouter.stateService.go(url);
         }
 
-    }
-
-    isFieldReadOnly(): boolean {
-        return this.domain.isViewOnly() ||
-            (this.domain.newRecord == false &&
-                (this.objectIsNullOrEmpty(this.domain.currentSelectedRecord) ||
-                    this.domain.currentSelectedRecord.businessUnit != this.userData.businessUnit ||
-                    this.domain.currentSelectedRecord.RStatus == "I"
-                )
-            );
     }
 
     setAccess(): void {
@@ -47,7 +38,7 @@ export class TcManageIndentureCommmonController extends BaseComponentController 
         return this.tipSharedService.messageDialogBoxAngularService.show(this.getVariMessage(msg), this.enums.MESSAGE_DIALOG_BOX.OK);
     }
 
-    moveToRelatedScreenOnGridClick(recordSn, moduleName) {
+    moveToRelatedScreenOnGridClick(recordSn, moduleName) : void {
         if (recordSn && !this.domain.isShopFloorTc) {
             let recordSnList = [];
             switch (moduleName) {
@@ -63,12 +54,6 @@ export class TcManageIndentureCommmonController extends BaseComponentController 
                         this.generateRiQueryDataAndMove(recordSnList);
                     }
                     break;
-                // case "TI":
-                //     recordSnList = this.nodeMap[nodeText].tiList;
-                //     if (recordSnList.length > 0) {
-                //         this.generateIpQueryDataAndMove(recordSnList);
-                //     }
-                //     break;
                 case "IP":
                     recordSnList.push({ "ipsn": recordSn });
                     if (recordSnList.length > 0) {
@@ -80,9 +65,10 @@ export class TcManageIndentureCommmonController extends BaseComponentController 
             }
         }
     }
-    generateNcQueryDataAndMove(ncList) {
+    generateNcQueryDataAndMove(ncList) : void {
         let params = {
-            "queryType": "NC"
+            "queryType": "NC",
+            "conditions": ""
         };
         let cond = {
             "relation":   "AND",
@@ -100,9 +86,10 @@ export class TcManageIndentureCommmonController extends BaseComponentController 
         this.openInNewWindow('app.nonconformance.nclist', params);
     }
 
-    generateRiQueryDataAndMove(riRecList) {
+    generateRiQueryDataAndMove(riRecList) : void {
         let params = {
-            "queryType": "RI"
+            "queryType": "RI",
+            "conditions": ""
         };
         let cond = {
             "relation":   "AND",
@@ -120,9 +107,10 @@ export class TcManageIndentureCommmonController extends BaseComponentController 
         this.openInNewWindow('app.receivinginspection.receivinginspectionlist', params);
     }
 
-    generateIpQueryDataAndMove(ipRecList) {
+    generateIpQueryDataAndMove(ipRecList) : void {
         let params = {
-            "queryType": "IP"
+            "queryType": "IP",
+            "conditions": ""
         };
         let cond = {
             "relation":   "AND",
@@ -140,7 +128,7 @@ export class TcManageIndentureCommmonController extends BaseComponentController 
         this.openInNewWindow('app.ipinspect.ipinspectlist', params);
     }
 
-    openInNewWindow(state, query) {
+    openInNewWindow(state, query) : void {
         let link = window.location.href;
         let split = link.split("/", 3);
         let clipboardLink = "%http%//%url%/TipQAWeb/views/index.spa.html?state=%state%&query=%query%&module=TC#!/app/transfer";

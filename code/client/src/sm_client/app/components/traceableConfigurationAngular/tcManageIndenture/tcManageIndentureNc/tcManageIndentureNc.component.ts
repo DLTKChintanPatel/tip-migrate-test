@@ -10,6 +10,8 @@ import {GRID_CONTAINERS_GENERIC_NAMES} from "../../../common/enums-angular";
 import {GridHelper} from "../../../tipBasicComponents/grid/gridHelper.util";
 import {gridDoubleClick} from "../../../grid/grid.controller";
 import {TcManageIndentureNcService} from "./tcManageIndentureNc.service";
+import {TraceableConfigurationDomain} from "../../traceableConfiguration.domain";
+import {Nonconform} from "../../../../common/dataservice/domain/nonconform.model";
 
 @Component({
     selector: 'tc-manage-indenture-nc',
@@ -18,21 +20,21 @@ import {TcManageIndentureNcService} from "./tcManageIndentureNc.service";
 
 export class TcManageIndentureNcComponent extends TcManageIndentureCommmonController implements OnInit, OnDestroy, AfterViewInit  {
     tcManageIndentureNcService : TcManageIndentureNcService;
-    domain : ;
+    domain : TraceableConfigurationDomain;
     gridContainer: string;
     gridGenericName: string;
-    gridConfig: TipGridConfig<any>;
+    gridConfig: TipGridConfig<Nonconform>;
     gridHelper: GridHelper;
-    traceableConfigNcList: [];
+    traceableConfigNcList: Nonconform[];
 
     @ViewChild(GridComponent) dataGrid: GridComponent;
 
     constructor(tcManageIndentureNcService : TcManageIndentureNcService,
-                logEventsDomain : ,tipSharedService: TipSharedService) {
-        super("tcManageIndentureNc", , tipSharedService )
+                traceableConfigurationDomain : TraceableConfigurationDomain,tipSharedService: TipSharedService) {
+        super("tcManageIndentureNc", traceableConfigurationDomain, tipSharedService )
 
         this.tcManageIndentureNcService = tcManageIndentureNcService;
-        this.domain = ;
+        this.domain = traceableConfigurationDomain;
 
     }
 
@@ -60,7 +62,7 @@ export class TcManageIndentureNcComponent extends TcManageIndentureCommmonContro
         this.gridConfig = this.getIpListGridConfig();
     }
 
-    getIpListGridConfig () : TipGridConfig<>{
+    getIpListGridConfig () : TipGridConfig<Nonconform>{
         let gridConfig = GridComponent.getGridDefaultConfig(this.gridContainer);
         gridConfig.columns = this.tcManageIndentureNcService.getTcNcListGridColumns( this.vari[0] );
         gridConfig.columnAutoWidth = true;
