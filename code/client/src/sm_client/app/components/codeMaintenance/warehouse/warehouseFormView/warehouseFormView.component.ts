@@ -50,7 +50,7 @@ export class WarehouseFormView extends WarehouseCommonController implements OnIn
         if (this.domain.newRecord) {
             this.domain.recordEdited = true;
             this.domain.saveDataDisable = false;
-            this.changeRecordTo(this.getNewWarehouseRecord);
+            this.changeRecordTo(this.getNewWarehouseRecord());
         } else {
             this.changeRecordTo(this.domain.currentSelectedRecord);
         }

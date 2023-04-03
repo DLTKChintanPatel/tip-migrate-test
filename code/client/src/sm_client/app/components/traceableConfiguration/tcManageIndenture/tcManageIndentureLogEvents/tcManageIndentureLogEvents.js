@@ -4,10 +4,10 @@ import angular from 'angular';
 import 'angular-ui';
 import 'angular-ui-router';
 import 'angular-sanitize';
-import logEventsLogEventService from '../../../logEvents/logEventsLogEvent/logEventsLogEvent.svc';
-import controller from '../../../logEvents/logEventsLogEvent/logEventsLogEvent.controller';
-import template from '../../../logEvents/logEventsLogEvent/logEventsLogEvent.html-modified.js';
-import logEventsDomain from '../../../logEvents/logEvents.domain';
+//import logEventsLogEventService from '../../../logEvents/logEventsLogEvent/logEventsLogEvent.svc';
+//import controller from '../../../logEvents/logEventsLogEvent/logEventsLogEvent.controller';
+//import template from '../../../logEvents/logEventsLogEvent/logEventsLogEvent.html-modified.js';
+//import logEventsDomain from '../../../logEvents/logEvents.domain';
 //import eventsDomain from './../../../codeMaintenance/events/events.domain';
 
 let logEventsLogEventComponent = function() {
@@ -35,8 +35,10 @@ let tcmanageindenturelogevents = angular.module( 'tcmanageindenturelogevents', [
                 "template": '<tcmanageindenturelogevents></tcmanageindenturelogevents>'
             } );
     } )
-    .directive( 'tcmanageindenturelogevents', logEventsLogEventComponent )
-    .factory( 'logeventsdomain', logEventsDomain.factory )
+    //TODO migration: need to add migrated logEvents domain
+    .directive( 'tcmanageindenturelogevents', logEventsLogEventComponent );
+    //.factory( 'logeventsdomain', logEventsDomain.factory )
     //.factory( 'eventsdomain', eventsDomain.factory )
-    .factory( 'logEventsLogEventService', logEventsLogEventService.factory );
+    //.factory( 'logEventsLogEventService', logEventsLogEventService.factory );
+
 export default tcmanageindenturelogevents;

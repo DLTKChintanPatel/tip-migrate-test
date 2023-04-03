@@ -3,35 +3,69 @@
 import { Injectable } from '@angular/core';
 import $log from 'hlog';
 import lodash from 'lodash';
+import { EventQueueService } from '../../appEvent/event.queue.service';
+import { DmPwadmin } from '../../common/dataservice/domain/dmPwadmin.model';
+import { GVendorSites } from '../../common/dataservice/domain/gVendorSites.model';
+import { SrPwadmin } from '../../common/dataservice/domain/srPwadmin.model';
+import { SrSetup } from '../../common/dataservice/domain/srSetup.model';
+import { SupplierListResultDTO } from '../../common/dataservice/dto/supplierListResultDTO.model';
+import { LazyLoadedChildHelper } from '../../sharedTools/LazyLoadedChildHelper';
+import { TipInfoDrilldownComponent } from '../common/tipInfoDrilldown/tipInfoDrilldown.component';
+import { QueryBuilderQueryType } from '../tipBasicComponents/query-builder/query-builder.types';
+import { TipAttachmentBarComponent } from '../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
 const AP = new WeakMap();
+export type SmDomainEvents = "DELETE_DATA" | "SET_WARNING_MESS" | "SR_RECORD_CANCEL" | "SR_RECORD_CREATE" | "CREATE_SM" | "SR_RECORD_SAVE" | "SUPPLIER_CHANGED" | "MAKE_SCREEN_VIEW_ONLY"| "PROCESS_TO_NEXT_STATUS" | 'SITE_CODE_CHANGED';
+
+export interface SupplierListResultDTOExt extends SupplierListResultDTO {
+    smTypes?: string;
+    smResults?: any;
+    comments?: string;
+}
+export interface GVendorSitesExt extends GVendorSites {
+    supplier?: string;
+}
 @Injectable({
     providedIn: 'root',
 })
-export class SupplierMasterDomainNew {
+export class SupplierMasterDomainNew extends EventQueueService<SmDomainEvents,any> implements DomainInterface {
+
     smResults: any;
-    smRecords: any;
-    smPwadmin: any;
-    dmPwadmin: any;
-    supplierList: any[];
+    smRecords: SupplierListResultDTOExt;
+    smPwadmin: SrPwadmin;
+    dmPwadmin: DmPwadmin;
+    supplierList: SupplierListResultDTO[];
     query: string;
-    siteCodes: any;
-    currentSiteCode: any;
+    siteCodes: string[];
+    currentSiteCode: string;
     smRatingHistory: any;
     supplierSelected: boolean;
     supplierReadOnly: boolean;
     rwChange: boolean;
     dataEdited: boolean;
-    currentGridResults: any[];
+    currentGridResults: SupplierListResultDTO[];
     isCreating: boolean;
-    srSetup: any;
+    srSetup: SrSetup;
+    // TODO: remove allAttachmentBarSettings
     allAttachmentBarSettings: any[];
-    originalSrSetup: any;
-    selectedSrCategoryForNewSmRecord: any;
-    currentSupplier: any;
-    currentSupplierNumber: any;
-    supplierBusinessUnit: any;
+    originalSrSetup: SrSetup;
+    selectedSrCategoryForNewSmRecord: SrSetup;
+    currentSupplier: SupplierListResultDTOExt;
+    currentSupplierNumber: string;
+    supplierBusinessUnit: string;
+    accessMap: any;
+    userData: any;
+    userHasEditAccess: boolean;
+    fromSn: string;
+    doneReturn: string;
+    currentRecordIndex: number;
+    suppliers: any[];
+    viewOnly: boolean;
+    qfQuery: QueryBuilderQueryType;
+    allAttachmentBarComponents: TipAttachmentBarComponent[];
+    infoDrillDown = new LazyLoadedChildHelper<TipInfoDrilldownComponent>();
 
     constructor() {
+        super();
         AP.set(this, {});
         this.smResults = {};
         this.smRecords = {};
@@ -50,27 +84,42 @@ export class SupplierMasterDomainNew {
         this.currentGridResults = [];
         this.srSetup = {};
         this.allAttachmentBarSettings = [];
+        this.allAttachmentBarComponents = [];
         this.originalSrSetup = {};
         this.selectedSrCategoryForNewSmRecord = null;
+        this.currentSupplier = {};
+        this.accessMap = {};
+    }
+
+    onBusinessUnitUpdated(userData: any) {
+        this.setUserData(userData)
+    }
+    
+    setUserData(userData: any) {
+        this.userData = userData;
+    }    
+    
+    shouldClear(userData: any): boolean {
+        return (userData && this.userData && this.userData.businessUnit !== userData.businessUnit)
     }
 
     setSupplierList(supplierList) {
         this.supplierList = supplierList;
     }
 
-    getSupplierList() {
+    getSupplierList(): SupplierListResultDTO[] {
         return this.supplierList;
     }
 
-    setSupplierSelected(value) {
+    setSupplierSelected(value: boolean): void {
         this.supplierSelected = value;
     }
 
-    getSupplierSelected() {
+    getSupplierSelected(): boolean {
         return this.supplierSelected;
     }
 
-    setSupplierReadOnly(val) {
+    setSupplierReadOnly(val: boolean): void {
         if ( this.supplierReadOnly != val ) {
             this.rwChange = true;
         } else {
@@ -79,50 +128,41 @@ export class SupplierMasterDomainNew {
         this.supplierReadOnly = val;
     }
 
-    getSupplierReadOnly() {
+    getSupplierReadOnly(): boolean {
         return this.supplierReadOnly;
     }
 
-    clear() {
+    clear(): void {
         AP.set(this, {});
         this.setSMList({});
         this.setDomainData({});
-        this.setSmRatingHistory({});
     }
 
-    dumpToLog() {
+    dumpToLog(): void {
         $log.info('apDomain ', AP.get(this));
     }
 
-    setSmPwadmin(smPwadmin) {
+    setSmPwadmin(smPwadmin: SrPwadmin): void {
         this.smPwadmin = smPwadmin;
     }
 
-    getSmPwadmin() {
+    getSmPwadmin(): SrPwadmin {
         return this.smPwadmin;
     }
 
-    setSMList(smList) {
+    setSMList(smList): void {
         this.smResults = smList;
     }
 
-    getSMList() {
-        return this.smResults;
-    }
-
-    setDomainData(result) {
+    setDomainData(result: SupplierListResultDTOExt): void {
         this.smRecords = result;
     }
 
-    setSmType(smType) {
-        this.smRecords.smTypes = smType;
-    }
-
-    getDomainData() {
+    getDomainData(): SupplierListResultDTOExt {
         return this.smRecords;
     }
 
-    setSmRecord(smRecord) {
+    setSmRecord(smRecord: SupplierListResultDTOExt): void {
         if (!this.smRecords) {
             this.smRecords = {};
         }
@@ -132,50 +172,42 @@ export class SupplierMasterDomainNew {
         this.smRatingHistory = {};
     }
 
-    getSmRecord() {
+    getSmRecord(): any {
         if (!this.smRecords) {
             this.smRecords = {};
         }
         return this.smRecords.smResults;
     }
 
-    setQuery(query) {
+    setQuery(query: string): void {
         this.query = query;
     }
 
-    getQuery() {
+    getQuery(): string {
         return this.query;
     }
 
-    getSiteCodeList() {
+    getSiteCodeList(): string[] {
         return this.siteCodes;
     }
 
-    setSiteCodeList(siteCodes) {
+    setSiteCodeList(siteCodes: string[]) {
         this.siteCodes = siteCodes;
     }
 
-    getCurrentSiteCode() {
+    getCurrentSiteCode(): string {
         return this.currentSiteCode;
     }
 
-    setCurrentSiteCode(currentSiteCode) {
+    setCurrentSiteCode(currentSiteCode: string): void {
         this.currentSiteCode = currentSiteCode;
     }
 
-    setSmRatingHistory(data) {
-        this.smRatingHistory = data;
-    }
-
-    getSmRatingHistory() {
-        return this.smRatingHistory;
-    }
-
-    getCurrentSupplier() {
+    getCurrentSupplier(): SupplierListResultDTOExt {
         return this.currentSupplier;
     }
 
-    setCurrentSupplier(currentSupplier) {
+    setCurrentSupplier(currentSupplier: SupplierListResultDTOExt) {
         this.currentSupplier = currentSupplier;
         if (this.currentSupplier) {
             this.setCurrentSupplierNumber(this.currentSupplier.supplier);
@@ -184,33 +216,33 @@ export class SupplierMasterDomainNew {
         }
     }
 
-    setCurrentSupplierNumber(supplierNumber) {
+    setCurrentSupplierNumber(supplierNumber: string): void {
         this.currentSupplierNumber = supplierNumber;
         $log.info("currentSupplierNumber: " + this.currentSupplierNumber);
     }
 
-    getCurrentSupplierNumber() {
+    getCurrentSupplierNumber(): string {
         return this.currentSupplierNumber;
     }
 
-    setSupplierBusinessUnit(bu) {
+    setSupplierBusinessUnit(bu: string): void {
         this.supplierBusinessUnit = bu;
         $log.info("supplierBusinessUnit: " + this.supplierBusinessUnit);
     }
 
-    getSupplierBusinessUnit() {
+    getSupplierBusinessUnit(): string {
         return this.supplierBusinessUnit;
     }
 
-    setDmPwadmin ( dmPwadmin ) {
+    setDmPwadmin ( dmPwadmin: DmPwadmin ) {
         this.dmPwadmin = dmPwadmin;
     }
 
-    getDmPwadmin () {
+    getDmPwadmin (): DmPwadmin {
         return this.dmPwadmin;
     }
 
-    saveCancel () {
+    saveCancel (): void {
         this.dataEdited = false;
         this.isCreating = false;
     }
@@ -222,15 +254,15 @@ export class SupplierMasterDomainNew {
         }
     }
 
-    getSrSetup() {
+    getSrSetup(): SrSetup {
         return this.srSetup;
     }
 
-    setOriginalSrSetup(srSetup) {
+    setOriginalSrSetup(srSetup: SrSetup): void {
         this.originalSrSetup = lodash.cloneDeep(srSetup);
     }
 
-    getOriginalSrSetup() {
+    getOriginalSrSetup(): SrSetup {
         return this.originalSrSetup;
     }
 

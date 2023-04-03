@@ -1,58 +1,60 @@
+<!-- --ignore-html-conversion -->
 <div role="tabpanel" class="tab-pane active" id="tab_identification">
     <div id="SMAddressParentId" class="white-bk">
-        <div class="row" ng-if="!vm.activateBySiteCode && !vm.isFromSupplierCategoryUIConfig">
+        <div class="row" *ngIf="!activateBySiteCode && !isFromSupplierCategoryUIConfig">
             <span style="display:inline-block">
-                <button class="btn btn-default" ng-disabled="vm.addressEdited || !vm.hasPrevious()" ng-click="vm.first()"><i class="glyphicon glyphicon-step-backward noMargin"></i></button>
-                <button class="btn btn-default" ng-disabled="vm.addressEdited || !vm.hasPrevious()" ng-click="vm.prev()"><i class="glyphicon glyphicon-chevron-left noMargin"></i></button>
-                <button class="btn btn-default" ng-disabled="vm.addressEdited || !vm.hasNext()" ng-click="vm.next()"><i class="glyphicon glyphicon-chevron-right noMargin"></i></button>
-                <button class="btn btn-default" ng-disabled="vm.addressEdited || !vm.hasNext()" ng-click="vm.last()"><i class="glyphicon glyphicon-step-forward noMargin"></i></button>
-                <button class="btn btn-default" ng-disabled="vm.addressEdited || vm.isSmAddressViewOnly" ng-click="vm.createAddress()"><span class="glyphicon glyphicon-plus"></span></button>
-                <button class="btn btn-default" ng-disabled="!vm.canDelete() || vm.disableDelete " ng-click="vm.clickDeleteAddress()"><span class="glyphicon glyphicon-minus"></span></button>
+                <button class="btn btn-default" [disabled]="addressEdited || !hasPrevious()" (click)="first()"><i class="glyphicon glyphicon-step-backward noMargin"></i></button>
+                <button class="btn btn-default" [disabled]="addressEdited || !hasPrevious()" (click)="prev()"><i class="glyphicon glyphicon-chevron-left noMargin"></i></button>
+                <button class="btn btn-default" [disabled]="addressEdited || !hasNext()" (click)="next()"><i class="glyphicon glyphicon-chevron-right noMargin"></i></button>
+                <button class="btn btn-default" [disabled]="addressEdited || !hasNext()" (click)="last()"><i class="glyphicon glyphicon-step-forward noMargin"></i></button>
+                <button class="btn btn-default" [disabled]="addressEdited || isSmAddressViewOnly" (click)="createAddress()"><span class="glyphicon glyphicon-plus"></span></button>
+                <button class="btn btn-default" [disabled]="isSmAddressViewOnly || addressEdited || smRecord.useForReports == 'T'" (click)="clickDeleteAddress()"><span class="glyphicon glyphicon-minus"></span></button>
             </span>
         </div>
-        <div class="row" ng-if="vm.activateBySiteCode && !vm.isFromSupplierCategoryUIConfig">
+        <div class="row" *ngIf="activateBySiteCode && !isFromSupplierCategoryUIConfig">
             <span style="display:inline-block" class="pull-left">
-                <!-- <button class="btn btn-default" ng-disabled="vm.isSmAddressViewOnly || vm.addressEdited" ng-click="vm.createAddress()"><span class="glyphicon glyphicon-plus"></span></button> -->
-                <!-- <button class="btn btn-primary btn-md" type="button" name="button" ng-click="vm.createAddress()" ng-hide="vm.isSmAddressViewOnly">{{vm.vari[0].NEW}}</button> -->
-                <button class="btn btn-default" ng-disabled="vm.isSmAddressViewOnly || vm.addressEdited" ng-click="vm.createAddress()"><span class="glyphicon glyphicon-plus"></span></button>
-                <button class="btn btn-default" ng-disabled="vm.isSmAddressViewOnly || vm.addressEdited || vm.smRecord.useForReports == 'T'" ng-click="vm.clickDeleteAddressActivateBySiteCode()"><span class="glyphicon glyphicon-minus"></span></button>
+                <button class="btn btn-default" [disabled]="isSmAddressViewOnly || addressEdited" (click)="createAddress()"><span class="glyphicon glyphicon-plus"></span></button>
+                <button class="btn btn-default" [disabled]="isSmAddressViewOnly || addressEdited || smRecord.useForReports == 'T'" (click)="clickDeleteAddress()"><span class="glyphicon glyphicon-minus"></span></button>
             </span>
         </div>
-        <div class="row" ng-hide="!vm.isFromSupplierCategoryUIConfig">
+        <div class="row" [hidden]="!isFromSupplierCategoryUIConfig">
             <div class="col-sm-12">
                 <div class="pull-right">
-                    <button ng-hide="!vm.userData.isWebAdmin || vm.supplierCategoryDomain.isSrSetupReadOnly" class="btn btn-sm btn-primary" type="button" name="button"
-                        ng-click="vm.addDataSegment()">{{vm.vari[0].ADD_DATA_SEGMENT}}
+                    <button [hidden]="!userData.isWebAdmin || supplierCategoryDomain.isSrSetupReadOnly" class="btn btn-sm btn-primary" type="button" name="button"
+                        (click)="addDataSegment()">{{vari[0].ADD_DATA_SEGMENT}}
                     </button>
                 </div>
             </div>
         </div>
 
-        <!-- <div class="row">
-            <span style="white-space:nowrap; display:inline-block" class="pull-left">
-                <button class="btn btn-default" ng-disabled="vm.isSmAddressViewOnly || vm.addressEdited" ng-click="vm.createAddress()"><span class="glyphicon glyphicon-plus"></span></button>
-                <button class="btn btn-default" ng-disabled="vm.isSmAddressViewOnly || vm.addressEdited || vm.smRecord.useForReports == 'T'" ng-click="vm.clickDeleteAddress()"><span class="glyphicon glyphicon-minus"></span></button>
-            </span>
-        </div> -->
-        <tipadminuidrawer ng-show="vm.isFromSupplierCategoryUIConfig && vm.userData.isWebAdmin" 
-            sortable-obptions="vm.sortableOptionsSMDrawer" 
-            elements-array="vm.adminDrawerView" 
-            lang="vm.vari[0]" 
-            is-visible="true">
-        </tipadminuidrawer>
+        <tip-admin-ui-drawer 
+            connectWith="#SMAddressParentId .tipitem"
+            [elementsArray]="adminDrawerView"
+            [isVisible]="true"
+            [lang]="vari[0]"
+            *ngIf="isFromSupplierCategoryUIConfig && userData.isWebAdmin"
+            [sortableOptions]="sortableOptionsSMDrawer">
+        </tip-admin-ui-drawer>
         <div>
-            <div class="tipitem margin-betn-divs" ui-sortable="vm.sortableOptionsCriticalView" ng-model="vm.criticalView">
-                <div ng-class="{'form-group col-xs-12 col-sm-6 col-md-4': element.width == null && element.isVisible,'form-group {{element.width}}': element.width != null && element.isVisible}" ng-if="element.isVisible" ng-repeat="element in vm.criticalView">
-                    <tipqaui element="element" lang="vm.vari[0]"></tipqaui>
+            <tip-ui-sortable
+                connectWith="#SMAddressParentId .tipitem" 
+                className="row tipitem margin-betn-divs"
+                [(list)]="criticalView"
+                [options]="sortableOptionsCriticalView"
+                *ngIf="isFromSupplierCategoryUIConfig || (criticalView && criticalView.length > 0)">
+                <div *ngFor="let element of criticalView"
+                    class="tip-ui-sortable-item"
+                    [ngClass]="{'form-group col-xs-12 col-sm-6 col-md-4 col-lg-3': element.isVisible}" >
+                    <tip-qa-ui [lang]="vari[0]" [element]="element"></tip-qa-ui>
                 </div>
                 <div style="clear: both;"></div>
-            </div>
+            </tip-ui-sortable>
         </div>
     
         
     </div>
 </div>
 
-<tiploginidfindform lang="vm.vari[0]" pagescope="vm" ng-if="vm.findFormLoaded.loginId"></tiploginidfindform>
-
-<tipinfodrilldownform lang='vm.vari[0]' pagescope='vm' ng-if="vm.findFormLoaded.infoDrillDown"></tipinfodrilldownform>
+<tip-info-drill-down [lang]="vari[0]" *ngIf="infoDrillDown.componentLoaded"></tip-info-drill-down>
+<tip-login-id-find-form [lang]="vari[0]" *ngIf="loginIdFindForm.componentLoaded" (onOkClicked)="loginIdFindFormGridClickOK($event)"></tip-login-id-find-form>
+<tip-data-segment-find-form [lang]="vari[0]" *ngIf="dataSegmentFindForm.componentLoaded" (onOkClicked)="dataSegmentFindFormGridClickOK($event)"></tip-data-segment-find-form>
