@@ -17,7 +17,8 @@ import { TipAttachmentBarComponent, TipAttachmentSettings } from "../../tipBasic
 type loginIdEvent = "LOGIN_ID_SAVE_CHANGES" |
                      "REFRESH_SECURITY_GROUP_DATA" |
                      "LOGIN_ID_RECORD_CHANGED" |
-                      "CANCEL_EDIT_MODE" ;
+                      "CANCEL_EDIT_MODE" |
+                      "MODIFY_PASSWORD" ;
 
 @Injectable({
     providedIn: 'root'
