@@ -12,6 +12,7 @@ import { pwAdminRequestDTO } from "../../common/dataservice/dto/pwAdminRequestDT
 import { SFEClockRequestDTO } from "../../common/dataservice/dto/sfeClockRequestDTO.model";
 import { StockRoomValidationRequestDTO } from "../../common/dataservice/dto/stockRoomValidationRequestDTO.model";
 import { ToolNumLookUpRequestDTO } from "../../common/dataservice/dto/toolNumLookUpRequestDTO.model";
+import { TcCheckUlValidationRequestDTO } from "../../common/dataservice/dto/tcCheckUlValidationRequestDTO.model";
 
 @Injectable({
     providedIn: 'root' 
@@ -19,7 +20,7 @@ import { ToolNumLookUpRequestDTO } from "../../common/dataservice/dto/toolNumLoo
 export class TraceableConfigurationService {
     constructor ( public angularDataService: AngularDataService ){}
 
-    tcUlCompletionValidation ( params ) {
+    tcUlCompletionValidation ( params: TcCheckUlValidationRequestDTO ) {
         return this.angularDataService.tcUlCompletionValidation(params).pipe(map(response => response.body));
     }
 
