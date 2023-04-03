@@ -28,6 +28,9 @@ public class NcMutipleReceiversResponseDTO {
     private Long releaseNum;
     private String partNumber;
     private String supplier;
+
+    private String siteCode;
+
     private String inspBy;
     private String wdsProject;
     @JsonSerialize(using=JsonDateSerializer.class)
@@ -43,6 +46,14 @@ public class NcMutipleReceiversResponseDTO {
     @JsonDeserialize(using=JsonDateDeserializer.class)
     private Date dateCompleted;
     private BigDecimal lotQty;
+
+    public String getSiteCode() {
+        return siteCode;
+    }
+
+    public void setSiteCode(String siteCode) {
+        this.siteCode = siteCode;
+    }
 
     public NcMutipleReceiversResponseDTO() {
     }
@@ -67,6 +78,7 @@ public class NcMutipleReceiversResponseDTO {
         this.dueDate = (Date)element[14];
         this.dateCompleted = (Date)element[15];
         this.lotQty = (element[16] != null)?  new BigDecimal(((Number)element[16]).toString()) : BigDecimal.ZERO;
+        this.siteCode = (String)element[17];
     }
     
     
