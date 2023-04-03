@@ -8,6 +8,7 @@ import { SupplierFindFormModule } from "../../../common/findFormAngular/supplier
 import { ProcedureCodeFindFormModule } from "../../../common/findFormAngular/procedureCodeFindForm/procedureCodeFindForm.module";
 import { GridModule } from "../../../tipBasicComponents/grid/grid.module";
 import { DxTextBoxModule } from "devextreme-angular";
+import { MaintenanceDetailsModule } from "../../../gageAndTool/common/maintenanceDetails-angular/maintenanceDetails.module";
 
 @NgModule({
     imports: [
@@ -20,6 +21,7 @@ import { DxTextBoxModule } from "devextreme-angular";
         SupplierFindFormModule,
         ProcedureCodeFindFormModule,
         DxTextBoxModule,
+        MaintenanceDetailsModule,
 
     ],
     declarations: [GtMasterPreventiveMaintenanceComponent],

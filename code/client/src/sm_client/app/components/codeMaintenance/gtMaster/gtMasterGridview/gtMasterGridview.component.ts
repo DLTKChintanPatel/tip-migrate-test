@@ -23,7 +23,6 @@ import { PartNumberFindFormComponent, PartNumberFindFormEvent } from '../../../c
 import { AssetFamilyFindFormComponent, AssetFamilyFindFormEvent } from '../../../common/findFormAngular/assetFamilyFindForm/assetFamilyFindForm.component';
 import { firstValueFrom } from 'src/sm_client/app/utils/observableUtils';
 import { GtMasterHistRequestDTO } from 'src/sm_client/app/common/dataservice/dto/gtMasterHistRequestDTO.model';
-import { QueryRequestDTO } from 'src/sm_client/app/common/dataservice/dto/queryRequestDTO.model';
 import { GTMasterMassUpdateRequestDTO } from 'src/sm_client/app/common/dataservice/dto/gTMasterMassUpdateRequestDTO.model';
 import { triStateCheckBoxToggled } from 'src/sm_client/app/utils/dxUtils/dxCheckboxUtils';
 import { TipPivotGridConfig } from '../../../tipBasicComponents/tip-pivot-grid/tip-pivot-grid.types';

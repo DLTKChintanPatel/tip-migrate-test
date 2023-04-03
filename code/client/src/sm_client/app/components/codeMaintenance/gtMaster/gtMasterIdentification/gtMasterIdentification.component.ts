@@ -430,65 +430,6 @@ export class GtMasterIdentificationComponent extends GtMasterCommonController im
         }, 250);
     }
 
-    // getGtMasterInfo(data) {
-    //     let reqParams = {
-    //         "chnumber": data && data.gtMaster ? data.gtMaster.chnumber : this.domain.gtMaster.chnumber,
-    //         "loginId": this.userData.loginId,
-    //         "businessUnit": this.userData.businessUnit,
-    //         "toolNum": data && data.gtMaster ? data.gtMaster.toolNum : this.domain.gtMaster.toolNum,
-    //         "siteCode": this.domain.gtMaster.siteCode,
-    //         "supplierNumber": this.domain.gtMaster.chSupplier,
-    //         "securityGroups": this.userData.securityGroups
-    //     };
-
-    //     return this.chIdentificationService.getGtMaster(reqParams)
-    //         .then(gtMasterData => {
-    //             $log.info("getGtMaster: ", gtMasterData);
-    //             if (gtMasterData.message) {
-    //                 this.warningMessage = gtMasterData.message;
-    //                 angular.element('#warningMessGTMasterIdentification').modal('show');
-    //             } else {
-    //                 let self = this;
-    //                 self.dataLoading = true;
-    //                 if (this.domain.gtMaster.toolNum) {
-    //                     this.domain.setGtMasterData(gtMasterData);
-    //                     this.domain.gtMaster = gtMasterData.gtMaster;
-    //                     this.updateWithGtMaster(this.domain.gtMaster);
-    //                     this.formatDate();
-    //                 } else {
-    //                     this.domain.setGtMasterData(gtMasterData);
-    //                     this.domain.gtMaster = gtMasterData.gtMaster;
-    //                     this.addNewGtMaster(this.domain.gtMaster);
-    //                     this.formatDate();
-    //                 }
-    //                 this.setAccess();
-    //                 this.enableDisableFields();
-    //                 this.disableChQtyFldIfSerialized();
-
-    //                 if (this.isGtMasterUpdating) {
-    //                     this.updateViews();
-    //                     this.domain.isGtMasterUpdating = false;
-    //                     this.isGtMasterUpdating = false;
-    //                     this.newRecord = false;
-    //                     this.paDateCheckedStatus = null;
-    //                     this.isPaCommentsUpdating = false;
-    //                     this.paUpdatedComments = null;
-    //                 } else {
-    //                     this.domain.setGtType({});
-    //                     super.navigateToPage('chproductcomplaint');
-    //                 }
-    //                 if (this.userData.restrictSupplier) {
-    //                     this.getDefaultContacts();
-    //                 }
-    //                 this.userAcceptedAllWarnings = false;
-    //                 //Updating datasource may fire on change event
-    //                 setTimeout(function () {
-    //                     self.dataLoading = false;
-    //                 }, 250);
-    //             }
-    //         });
-    // }
-
     cancelData() {
         this.domain.gtMaster = lodash.cloneDeep(this.domain.gtMasterOrig);
         this.domain.isGtMasterUpdating = false;
@@ -1358,7 +1299,7 @@ export class GtMasterIdentificationComponent extends GtMasterCommonController im
                 "bindValue":               "gtStatusCode",
                 "codePropertyName":        "gtStatusCode",
                 "descriptionPropertyName": "statusDesc",
-                "ngChangeEvent":           this.gtStatusCodeUpdated.bind(this), //TODO: check
+                "ngChangeEvent":           this.gtStatusCodeUpdated.bind(this),
                 "isLockIconVisible":       false,
                 "isRequiredIconVisible":   false,
                 "isLookupIconVisible":     false,
@@ -2270,11 +2211,6 @@ export class GtMasterIdentificationComponent extends GtMasterCommonController im
         this.getAssetStatusList();
         this.assignDescriptionListToGtMaster();
     }
-
-    // getCurrentDate() {       //  TODO: asif commented this out
-    //     let currentDate = new Date();
-    //     return currentDate;
-    // }
 
     /** Save UI layout configuration into the database */
     saveConfiguration() {

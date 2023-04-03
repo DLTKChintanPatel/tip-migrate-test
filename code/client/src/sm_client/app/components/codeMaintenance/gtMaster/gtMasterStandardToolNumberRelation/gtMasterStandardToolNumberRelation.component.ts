@@ -186,6 +186,7 @@ export class GtMasterStandardToolNumberRelationComponent extends GtMasterCommonC
         gridConfig.wordWrapEnabled = true;
         gridConfig.editing = {
             "mode": 'cell',
+            "allowUpdating": this.gridCanEdit
         };
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = ( e ) => {
@@ -241,23 +242,21 @@ export class GtMasterStandardToolNumberRelationComponent extends GtMasterCommonC
             }
             if (this.relationDataEdited == false) {
                 this.stnCurrentSelectedRecordCopy = lodash.cloneDeep(e.data);
-            } else {
-                // e.cancel = true;     // TODO:
             }
         };
 
-        gridConfig.onEditorPreparing = (e) => {     // TODO:
+        gridConfig.onEditorPreparing = (e) => {
             $log.info('onEditorPreparing', e);
 
             if (e.dataField == "appliesToCalibration") {
-                e.editorOptions.onValueChanged = function (args) {
+                e.editorOptions.onValueChanged = (args) => {
                     $log.info('onValueChanged', args);
                     e.row.data.appliesToCalibration = args.value;
                     this.dataModified();
                 };
             }
             if (e.dataField == "appliesToPm") {
-                e.editorOptions.onValueChanged = function (args) {
+                e.editorOptions.onValueChanged = (args) => {
                     $log.info('onValueChanged', args);
                     e.row.data.appliesToPm = args.value;
                     this.dataModified();
@@ -353,19 +352,11 @@ export class GtMasterStandardToolNumberRelationComponent extends GtMasterCommonC
                 } else {
                     this.warningMessage = this.vari[0].DUPLICATE_STANDARD_TOOL_NUM_WARN;
                     this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
-                    // if (data[i].gtMasterPk == 0) {
-                    //     //this.setParamOnError();
-
-                    // } else {
-                    //     this.multiSelectProgramFindForm = false;
-                    // }
                 }
             } else {
-                // eslint-disable-next-line no-redeclare
                 let exists = true;
                 this.warningMessage = this.vari[0].ENTER_VALID_STANDARD_TOOL_NUMBER;
                 this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
-                //this.setParamOnError();
             }
         }
         if (params.gtStdUsedRequestList.length > 0) {
@@ -464,9 +455,6 @@ export class GtMasterStandardToolNumberRelationComponent extends GtMasterCommonC
             this.multiSelectProgramFindForm = false;
             let datagrid = this.gridStandardListGridComponent.getGridInstance();
             this.LocationGridkey = datagrid.getKeyByRowIndex(index);
-            // if (this.relationDataEdited && this.LocationGridkey != this.currentTestStationSelectedRecord) {
-            //     return;
-            // }
             this.gridDataCopyBeforeInserting = lodash.cloneDeep(this.standardToolNumListGridData);
             this.oldRecord = this.LocationGridkey;
             this.multiSelectProgramFindForm = false;
@@ -503,7 +491,7 @@ export class GtMasterStandardToolNumberRelationComponent extends GtMasterCommonC
         }, 0);
     }
 
-    assetNumberFindFormGridClickOK(data) {  // TODO: didn't put the type 'AssetNumberFindFormResponseType'. needed to extend lots of types
+    assetNumberFindFormGridClickOK(data) {
         if (data && data.selectedRows.length > 0) {
             let selectedRows = data.selectedRows;
             if (this.multiSelectProgramFindForm) {
@@ -554,7 +542,7 @@ export class GtMasterStandardToolNumberRelationComponent extends GtMasterCommonC
         }
     }
 
-    cleanup(eventType?: CleanUpEvents, transitionInfo?: StateTransitionInfo) {      // TODO: duplicate
+    cleanup(eventType?: CleanUpEvents, transitionInfo?: StateTransitionInfo) {
         $log.info("cleanup eventType =" + eventType);
         let doLogout = true;
         if (this.domain.currentSelectedRecord) {

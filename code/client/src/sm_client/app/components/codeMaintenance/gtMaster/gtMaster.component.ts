@@ -1,17 +1,14 @@
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
-import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
+import { Component, DoCheck, OnDestroy, OnInit, ViewChild } from "@angular/core";
 import { GtMasterCommonController } from "./gtMasterCommon.controller";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import { GtMasterService } from "./gtMaster.service";
 import { NotificationService } from "src/sm_client/app/common/notification/notification.svc";
-import { GtMasterDomain } from "./gtMaster.domain";
-import { MessageDialogBoxAngularService } from "../../messageDialogBoxAngular/messageDialogBoxAngular.service";
+import { ExtendedGtMaster, GtMasterDomain } from "./gtMaster.domain";
 import { hideModal, showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
-import { dateToFrmtDate, dateToFrmtDateDetailedWithoutAmPm, frmtDateDetailedToDate, frmtDateToDate } from 'src/sm_client/app/utils/dateUtils';
 import { firstValueFrom } from 'src/sm_client/app/utils/observableUtils';
-import { RecordLockingRequestDTO } from 'src/sm_client/app/common/dataservice/dto/recordLockingRequestDTO.model';
 import { GtMasterDeleteReactivetDTO } from 'src/sm_client/app/common/dataservice/dto/gtMasterDeleteReactiveDTO.model';
 import { CopyWizardGtmasterRecordsSaveRequestDTO } from 'src/sm_client/app/common/dataservice/dto/copyWizardGtmasterRecordsSaveRequestDTO.model';
 import { GtMasterRequestDTO } from 'src/sm_client/app/common/dataservice/dto/gtMasterRequestDTO.model';
@@ -31,12 +28,9 @@ type ProcessReportOption = {
     selector: 'gt-master',
     templateUrl: './gtMaster.html'
 })
-export class GtMasterComponent extends GtMasterCommonController implements OnInit, OnDestroy, AfterViewInit {
-    Scope: any;
-    segmentScope: any;
-    scope: any;
+export class GtMasterComponent extends GtMasterCommonController implements OnInit, OnDestroy, DoCheck {
     processReport: ProcessReportOption = {};
-    findFormLoaded: any;
+    watchValue: string;
 
     @ViewChild(TipDownloadFileComponent) tipDownloadFileComponent: TipDownloadFileComponent;
 
@@ -59,8 +53,6 @@ export class GtMasterComponent extends GtMasterCommonController implements OnIni
 
     ngOnInit(): void {
         super.onInit();
-        // this.segmentScope = $scope; //TODO: 
-        this.segmentScope = {};
         this.userData = this.tipSharedService.dataService.getUser().getUserData();
         this.vari = this.tipSharedService.dataService.returnLanguage();
         this.focusId = "";
@@ -69,19 +61,8 @@ export class GtMasterComponent extends GtMasterCommonController implements OnIni
             this.initLanguage();
         }
 
-
         this.domain.viewOnly = false;
-        // TODO: 
-        // if ($stateParams && $stateParams.accessType && $stateParams.accessType == "E") {
-        //     this.domain.viewOnly = false;
-        // } else if (!$stateParams) {
-        //     this.domain.viewOnly = !(this.getUserHasEditAccess());
-        // } else {
-        //     this.domain.viewOnly = true;
-        // }
-
         this.getAssetStatusList();
-        // this.watchGtData();
         this.getStockRoomLocationsList();
 
         this.tipSharedService.rootScope.$on('UPDATE_LANG', () => {
@@ -93,23 +74,16 @@ export class GtMasterComponent extends GtMasterCommonController implements OnIni
         super.onDestroy();
     }
 
-    ngAfterViewInit(): void {
+    ngDoCheck(): void {
+        if (!lodash.isEqual(this.watchValue, this.userData.gtData.gtype + '#' + this.userData.gtData.stockRoom)) {
+            this.watchValue = this.userData.gtData.gtype + '#' + this.userData.gtData.stockRoom;
+            this.domain.initialize();
+            if (this.domain.addCol && this.domain.addCol.gtTypeStockroom) {
+                this.domain.addCol.gtTypeStockroom.gtType = this.userData.gtData.gtype;
+                this.domain.addCol.gtTypeStockroom.stockroom = this.userData.gtData.stockRoom;
+            }
+        }
     }
-
-    // watchGtData() {
-    //     this.segmentScope.$watch(() => {
-    //         return this.userData.gtData.gtype + '#' + this.userData.gtData.stockRoom;
-    //     }, (newValue, oldValue) => {
-    //         if (newValue != oldValue) {
-    //             this.domain.initialize();
-    //             this.domain.addCol.gtTypeStockroom.gtType = this.userData.gtData.gtype;
-    //             this.domain.addCol.gtTypeStockroom.stockroom = this.userData.gtData.stockRoom;
-    //             this.segmentScope.$on('SEND_QB_PREP', () => {
-    //                 this.segmentScope.$boardcast("PREP_QUERYBUILDER", this.domain.queryArg);
-    //             });
-    //         }
-    //     });
-    // }
 
     triggerSave() {
         TipAttachmentBarComponent.saveAttachmentBars(this.domain.allAttachmentBarComponents).then(() => {
@@ -148,7 +122,7 @@ export class GtMasterComponent extends GtMasterCommonController implements OnIni
         showModal('#cmWarningDelete');
     }
 
-    getWarnMessageKeyForCheckedOut(warnDeletingCheckedOut, gtStatusCode) {
+    getWarnMessageKeyForCheckedOut(warnDeletingCheckedOut: string, gtStatusCode: string) {
         let messageKey = '';
         if (warnDeletingCheckedOut === 'M') {
             switch (gtStatusCode) {
@@ -188,7 +162,7 @@ export class GtMasterComponent extends GtMasterCommonController implements OnIni
         return messageKey;
     }
 
-    isStatusCheckedOut(gtStatusCode) {
+    isStatusCheckedOut(gtStatusCode: string) {
         return [ 'OC', 'OE', 'OS', 'TO' ].includes(gtStatusCode);
     }
 
@@ -340,7 +314,7 @@ export class GtMasterComponent extends GtMasterCommonController implements OnIni
         }
     }
 
-    setRecord(record) {
+    setRecord(record: ExtendedGtMaster) {
         this.domain.currentSelectedRecord = record;
         this.checkIfSelectedGtMasterHasReadOnlyToolStatus();
         this.domain.dispatchEvent('RECORD_CHANGED');
@@ -532,7 +506,6 @@ export class GtMasterComponent extends GtMasterCommonController implements OnIni
         if (this.validateRequestData()) {
             let params = this.prepParamsForReport();
             if (params && params.toolNumList && params.toolNumList.length) {
-                // downloadFileFromServer('POST', 'gt/getGtMasterReport', params); // TODO:
                 this.tipDownloadFileComponent.downloadFileFromServer({method: "POST", name: 'gt/getGtMasterReport', fields: this.prepParamsForReport()});
             }
         }

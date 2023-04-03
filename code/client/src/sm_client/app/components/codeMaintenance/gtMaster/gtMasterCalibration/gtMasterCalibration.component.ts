@@ -107,7 +107,7 @@ export class GtMasterCalibrationComponent extends GtMasterCommonController imple
             this.tipSharedService.uiRouter.stateService.go(this.tipSharedService.stateInfoService.getCurrentState(), {}, {"reload": this.tipSharedService.stateInfoService.getCurrentState()});
         });
 
-        this.subscribeToEventQueueService(this.gtTypeDomain, 'SAVE_CONFIGURATION', () => {        // TODO: asif changed this event name
+        this.subscribeToEventQueueService(this.gtTypeDomain, 'SAVE_CONFIGURATION', () => {
             this.saveConfiguration();
         });
 
@@ -242,17 +242,11 @@ export class GtMasterCalibrationComponent extends GtMasterCommonController imple
     /* initUISortingOptions sets the bootstrap ui-sortable options. these allow ui fields to be dragged and dropped. */
     initUISortingOptions() {
         this.sortableOptionsGTDrawer = {
-            // "connectWith": '#GTMasterIdentificationParentId .tipitem',
-            // 'ui-floating': true,
-            // "helper":      'clone',
             "stop":        () => {
                 this.updateGtType();
             },
         };
         this.sortableOptionsCriticalView = {
-            // "connectWith": '#GTMasterIdentificationParentId .tipitem',
-            // 'ui-floating': true,
-            // "helper":      'clone',
             "stop":        () => {
                 this.updateGtType();
             },
@@ -318,7 +312,7 @@ export class GtMasterCalibrationComponent extends GtMasterCommonController imple
         }
     }
 
-    setIsStatusViewOnly(disabled) {
+    setIsStatusViewOnly(disabled: boolean) {
         this.isStatusViewOnly = disabled;
         if (this.isStatusViewOnly) {
             if (this.domain.gtMaster && this.domain.gtMaster.toolNum) {
@@ -338,7 +332,7 @@ export class GtMasterCalibrationComponent extends GtMasterCommonController imple
         }
     }
 
-    isElementValid(element) {
+    isElementValid(element: TipQaUiElement) {
         $log.info("isElementValid --> " + element);
 
         if (element.isRequired &&
@@ -359,7 +353,7 @@ export class GtMasterCalibrationComponent extends GtMasterCommonController imple
                     this.warningMessage = this.vari[0].ENTER_VALID_VARIABLE;
                 }
                 this.warningMessage = this.warningMessage.replace("%1%", this.vari[0][element.displayLabelID] || element.label);
-                this.focusId = element.id;
+                this.focusId = element.id + "";
             }
         } else {
             this.lookUpUIElementById.get(element.id).drawRedBorder = false;
@@ -473,7 +467,6 @@ export class GtMasterCalibrationComponent extends GtMasterCommonController imple
 
     setAccess() {
         if (this.isFromGtMasterUIConfig) {
-            //this.setIsStatusViewOnly(true);
             this.setScreenViewOnly();
         } else {
             if (this.tabViewOnly || this.domain.isGtMasterRecReadOnly) {
@@ -483,7 +476,7 @@ export class GtMasterCalibrationComponent extends GtMasterCommonController imple
     }
 
     /** Set element state based on CH type */
-    setElementState(element, readOnlyValue, validateValue, forceRequired) {
+    setElementState(element: string, readOnlyValue: string, validateValue: string, forceRequired: string) {
         if (readOnlyValue == 'T' || this.getIsStatusViewOnly()) {
             this.lookUpUIElementById.get(element).isReadOnly = true;
         } else {
@@ -563,7 +556,7 @@ export class GtMasterCalibrationComponent extends GtMasterCommonController imple
     }
 
     dataModified() {
-        if (this.domain.gtMaster && this.domain.gtMaster.toolNum && !this.dataLoading && !this.getIsStatusViewOnly()) {     // TODO: this.dataLoading has no other usage
+        if (this.domain.gtMaster && this.domain.gtMaster.toolNum && !this.dataLoading && !this.getIsStatusViewOnly()) {
             this.domain.recordIsEdited();
             super.lockGtMaster(this.domain.gtMaster.toolNum);
         }
@@ -898,7 +891,7 @@ export class GtMasterCalibrationComponent extends GtMasterCommonController imple
         // getDefaultContacts
         if (this.userData.restrictSupplier) {
             this.domain.gtMaster.businessUnit = this.userData.businessUnit;
-            // this.getDefaultContacts();      // TODO:
+            // this.getDefaultContacts();
         }
         this.formatDate();
         if (this.domain.gtMaster.vnumber) {

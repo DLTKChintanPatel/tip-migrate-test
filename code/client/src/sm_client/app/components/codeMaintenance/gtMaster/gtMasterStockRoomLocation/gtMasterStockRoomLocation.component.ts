@@ -21,7 +21,7 @@ import { GtAssetToStockRoomDTO } from 'src/sm_client/app/common/dataservice/dto/
 import { GtAssetToStockRoomSaveUpdateDeleteRequestDTO } from 'src/sm_client/app/common/dataservice/dto/gtAssetToStockRoomSaveUpdateDeleteRequestDTO.model';
 import { TipGridConfig } from '../../../tipBasicComponents/grid/grid.types';
 import { GtLocationResponseDTO } from 'src/sm_client/app/common/dataservice/dto/gtLocationResponseDTO.model';
-import { dateToFrmtDateDetailed, frmtDateToDate } from 'src/sm_client/app/utils/dateUtils';
+import { dateToFrmtDateDetailed } from 'src/sm_client/app/utils/dateUtils';
 import { GtTypeDomain } from '../../gtType/gtType.domain';
 
 @Component({
@@ -551,7 +551,6 @@ export class GtMasterStockRoomLocationComponent extends GtMasterCommonController
     onLocationValueChanged(event: ValueChangedEvent, options: ColumnEditCellTemplateData) {
         let cellElement: HTMLElement = GridComponent.getCellElement(options);
         this.validateStockRoomLocation(event.value, options.rowIndex, cellElement);
-        // options.setValue(e.value);
     }
 
     prepareParamsForSave(dataList: GtLocationResponseDTO[]): GtAssetToStockRoomDTO[] {

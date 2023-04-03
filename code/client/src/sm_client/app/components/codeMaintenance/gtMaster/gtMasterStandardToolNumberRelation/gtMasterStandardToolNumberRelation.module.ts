@@ -5,7 +5,7 @@ import { UIRouterModule } from "@uirouter/angular";
 import { GridModule } from "../../../tipBasicComponents/grid/grid.module";
 import { gtMasterStandardToolNumberRelationState } from "./gtMasterStandardToolNumberRelation.state";
 import { GtMasterStandardToolNumberRelationComponent } from "./gtMasterStandardToolNumberRelation.component";
-import { DevExtremeModule, DxCheckBoxModule } from "devextreme-angular";
+import { DevExtremeModule, DxCheckBoxModule, DxTextBoxModule } from "devextreme-angular";
 import { TipPivotGridModule } from "../../../tipBasicComponents/tip-pivot-grid/tip-pivot-grid.module";
 import { AssetNumberFindFormModule } from "../../../common/findFormAngular/assetNumberFindForm/assetNumberFindForm.module";
 import { TipAttributeDirectivesModule } from "src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module";
@@ -23,6 +23,7 @@ import { TipAttributeDirectivesModule } from "src/sm_client/app/common/tipAttrib
         DxCheckBoxModule,
         TipAttributeDirectivesModule,
         AssetNumberFindFormModule,
+        DxTextBoxModule,
     ],
     declarations: [GtMasterStandardToolNumberRelationComponent],
 })

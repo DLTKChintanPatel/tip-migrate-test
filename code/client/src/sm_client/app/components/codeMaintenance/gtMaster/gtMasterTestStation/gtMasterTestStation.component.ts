@@ -8,10 +8,8 @@ import { NotificationService } from "src/sm_client/app/common/notification/notif
 import { GtMasterService } from "../gtMaster.service";
 import { GtMasterDomain } from "../gtMaster.domain";
 import { GtMasterTestStationService } from "./gtMasterTestStation.service";
-import DataSource from 'devextreme/data/data_source';
 import { GRID_CONTAINERS_GENERIC_NAMES } from '../../../common/enums-angular';
 import { AssetNumberFindFormComponent } from '../../../common/findFormAngular/assetNumberFindForm/assetNumberFindForm.component';
-import { dateToFrmtDate } from 'src/sm_client/app/utils/dateUtils';
 import { GtTstStationRequestDTO } from 'src/sm_client/app/common/dataservice/dto/gtTstStationRequestDTO.model';
 import { GtTstStationRequestListDTO } from 'src/sm_client/app/common/dataservice/dto/gtTstStationRequestListDTO.model';
 import { isNullOrEmpty } from 'src/sm_client/app/utils/objectUtils';
@@ -164,9 +162,7 @@ export class GtMasterTestStationComponent extends GtMasterCommonController imple
                     } else {
                         this.domain.testStationData = data.gtTstStationList;
                         this.gtMasterTestStationListGridData = this.domain.testStationData;
-                        // if (this.gtMasterTestStationListGridData && this.gtMasterTestStationListGridData.length > 0) {
                         this.useAsTestStation = true;
-                        // this.isUseAsTestStation = true;
                         this.relationDataEdited = false;
 
                         if (!this.domain.viewOnly) {
@@ -464,8 +460,6 @@ export class GtMasterTestStationComponent extends GtMasterCommonController imple
             }
             if (this.relationDataEdited == false) {
                 this.currentTestStationSelectedRecordCopy = lodash.cloneDeep(e.data);
-            } else {
-                // e.cancel = true;     // TODO:
             }
         };
 
@@ -541,7 +535,7 @@ export class GtMasterTestStationComponent extends GtMasterCommonController imple
         return (this.gtMasterTestStationListGridData && this.domain.saveDataDisable && this.masterTestStationRecordIndex < (this.gtMasterTestStationListGridData.length - 1)) ? true : false;
     }
 
-    openGridAssetNumberFindForm(index) {
+    openGridAssetNumberFindForm(index: number) {
         if (this.gridCanEdit) {
             this.multiSelectProgramFindForm = false;
             let datagrid = this.testStationListGridComponent.getGridInstance();

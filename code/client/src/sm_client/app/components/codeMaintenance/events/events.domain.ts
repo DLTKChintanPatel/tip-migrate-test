@@ -10,6 +10,7 @@ import {SnEvent} from "../../../common/dataservice/domain/snEvent.model";
 
 export type EventsDomainEventTypes = DomainEventTypes
     | 'SAVE_CONFIGURATION'
+    | 'UI_CONFIG_EDITED'
     | 'SAVE_DATA';
 
 @Injectable({

@@ -25,6 +25,7 @@ import { GtPreventMaintenance } from 'src/sm_client/app/common/dataservice/domai
 import { ValueChangedEvent } from 'devextreme/ui/text_box';
 import { ColumnEditCellTemplateData } from 'devextreme/ui/data_grid';
 import { GtTypeDomain } from '../../gtType/gtType.domain';
+import { MaintenanceDetailsComponent } from '../../../gageAndTool/common/maintenanceDetails-angular/maintenanceDetails.component';
 
 interface ExtendedGtPreventMaintenance extends GtPreventMaintenance {
     isNew?: boolean;
@@ -35,7 +36,6 @@ interface ExtendedGtPreventMaintenance extends GtPreventMaintenance {
     templateUrl: './gtMasterPreventiveMaintenance.html'
 })
 export class GtMasterPreventiveMaintenanceComponent extends GtMasterCommonController implements OnInit, OnDestroy, AfterViewInit {
-    oldRecord: any;
     tabViewOnly: boolean;
     preventiveMaintenanceDataEdited: boolean;
     preventiveMaintenanceGridContainer: string;
@@ -64,6 +64,11 @@ export class GtMasterPreventiveMaintenanceComponent extends GtMasterCommonContro
         this.procedureCodeFindForm.componentSetter(element);
     }
 
+    maintenanceDetails = new LazyLoadedChildHelper<MaintenanceDetailsComponent>();
+    @ViewChild(MaintenanceDetailsComponent) set maintenanceDetailsInit(element: MaintenanceDetailsComponent) {
+        this.maintenanceDetails.componentSetter(element);
+    }
+
     constructor(private gtMasterPreventiveMaintenanceService: GtMasterPreventiveMaintenanceService, 
         public gtMasterService: GtMasterService, 
         public domain: GtMasterDomain,
@@ -75,7 +80,6 @@ export class GtMasterPreventiveMaintenanceComponent extends GtMasterCommonContro
 
     ngOnInit(): void {
         super.onInit();
-        this.oldRecord = {};
         this.tabViewOnly = !this.doesUserHaveEditAccessOnTab("GTtsPreventiveMaintenance232");
         this.preventiveMaintenanceDataEdited = false;
         this.preventiveMaintenanceGridContainer = GRID_CONTAINERS_GENERIC_NAMES.GT_PREVENTIVE_MAINTENANCE_GRID_CONTAINER;
@@ -172,7 +176,7 @@ export class GtMasterPreventiveMaintenanceComponent extends GtMasterCommonContro
 
     getPreventiveMaintenanceGridConfigs() {
         let gridConfig = GridComponent.getGridDefaultConfig(this.preventiveMaintenanceGridContainer, true); //Load default config from Grid Component
-        gridConfig.columns = this.gtMasterPreventiveMaintenanceService.getListGridColumns(this.vari[0], this.intervalTypeList);
+        gridConfig.columns = this.gtMasterPreventiveMaintenanceService.getListGridColumns(this.vari[0], this);
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.editing = {
@@ -401,10 +405,6 @@ export class GtMasterPreventiveMaintenanceComponent extends GtMasterCommonContro
         return gridConfig;
     }
 
-    allowEditBasedOnCondition() {
-
-    }
-
     getIntervalTypes() {
         let params: GtIntervalRequestDTO = {
             "rstatus":       "A",
@@ -422,7 +422,7 @@ export class GtMasterPreventiveMaintenanceComponent extends GtMasterCommonContro
             } );
     }
 
-    maintenanceDetailCallback() {
+    maintenanceDetailCallback(event) {
         this.getMasterPreventiveMaintenance();
     }
 
@@ -612,16 +612,11 @@ export class GtMasterPreventiveMaintenanceComponent extends GtMasterCommonContro
         }
     }
 
-    validateSupplierAndGetSiteCodes() {
-        //Do nothing
-    }
-
     showMaintenanceDetails() {
-        // TODO: needs to implement after completing migration of Maintenance Details
-        // this.findFormLoaded.maintenanceDetails = true;
-        // this.timeout(() => {
-        //     openMaintenanceDetails(controller, controller.currentSelectedRecord, true);
-        // }, 0);
+        this.maintenanceDetails.loadComponent().then(component => {
+            component.showMaintenanceDetails(this.currentSelectedRecord, true)
+        });
+
     }
 
     openProcedureCodeFindForm() {
