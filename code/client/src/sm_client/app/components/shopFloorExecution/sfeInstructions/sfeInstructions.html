@@ -95,7 +95,7 @@
                         </div>
                         <div class="col-md-2">
                             <label class="wrap-lablel" style="width:170px;" attr.title="{{vari[0].WORKING_QUANTITY}}">{{vari[0].WORKING_QUANTITY}}</label>
-                            <input type="text" validate-number min="1" onkeydown="return event.keyCode !== 190 && event.keyCode !== 110" id="workingQty" class="form-control" [(ngModel)]="domain.currentSelectedBatch.quantity " [disabled]="disableBatchWorkingQuantity()" (ngModelChange)="batchRecordChanged()" />
+                            <input type="text" validateNumber min="1" onkeydown="return event.keyCode !== 190 && event.keyCode !== 110" id="workingQty" class="form-control" [(ngModel)]="domain.currentSelectedBatch.quantity " [disabled]="disableBatchWorkingQuantity()" (ngModelChange)="batchRecordChanged()" />
                         </div>
                         <div class="col-md-2">
                             <label class="wrap-lablel" style="width:170px;" attr.title="{{vari[0].BATCH_NUMBER}}">{{vari[0].BATCH_NUMBER}}</label>
@@ -116,13 +116,15 @@
         </div>
         <div class="row">
             <div id="resultInstructionsAndVisImgContainer" class="col-md-12">
-                <div id="opInstDiv" class="form-control" style='min-height: 300px; overflow: auto; height: 100%'></div>
+                <div id="opInstDiv" class="form-control" style='min-height: 300px; overflow: auto; height: 100%'>
+                    <spec-inst-component #specInstDisplayForSfeInt [screenName]="'shopFloor'" [parentScope]="this"></spec-inst-component>
+                </div>
                 <tip-attachment-bar #instructionAttachment
                     class="dropup"
                     [vari]="vari"
                     [(settings)]="instructionAttachSettings"
                 ></tip-attachment-bar>
-                <div *ngFor="item of instructionImage">
+                <div *ngFor="let item of instructionImage">
                     <!--Should we send vari or vari[0]-->
                     <tip-zoom-zoom-image [lang]="vari[0]" [fieldName]="item.critAttachPk" [visibleImage]="item.attachment"></tip-zoom-zoom-image>
                 </div>
@@ -152,7 +154,7 @@
 <!--SFE Machine Modal-->
 <div class="modal" style="z-index: 1200 !important;" id="sfeInstructionMachineModal" tabindex="-2" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel" width="20%">
     <div class="modal-dialog" role="document" style="margin-top: 5px; margin-bottom: 5px">
-        <div class="modal-content" >
+        <div class="modal-content" *ngIf="currentMachineElement">
             <div class="modal-header">
                 <div class="row">
                     <div class = "col-md-12">
@@ -182,15 +184,15 @@
                     <label class="wrap-lablel">{{ vari[0].DEVICE_ID }}</label>
                     <input id ="deviceId" type="text" [(ngModel)]="deviceId" [disabled]="" class="form-control"/>
                 </div>
-                <div ng-if="currentMachineElement.elementType == 'customDataCalculation'">
+                <div *ngIf="currentMachineElement.elementType == 'customDataCalculation'">
                     <label class="wrap-lablel">{{ vari[0].VARIABLE_ACTUAL }}</label>
                     <input id ="machineVariableActual" type="number" [(ngModel)]="machineVariableActual" class="form-control" readonly/>
                 </div>
-                <div ng-if="currentMachineElement.elementType == 'customDataCalculation'">
+                <div *ngIf="currentMachineElement.elementType == 'customDataCalculation'">
                     <div class="col-md-4">
                     </div>
                     <div class="col-md-4 text-center" style="margin-top: 10px;">
-                        <button type="button" class="btn btn-primary center-block" attr.title="{{vari[0].OBTAIN}}" (click)="initiateMachineFunction(currentMachineElement)"
+                        <button type="button" class="btn btn-primary center-block" attr.title="{{vari[0].OBTAIN}}" (click)="initiateMachineFunctionForCustomInstElement(currentMachineElement)"
                         [disabled]="(deviceId == null || deviceId.length == 0)"><div class="fixed-length" style="width: 60px;">{{ vari[0].OBTAIN }}</div></button>
                     </div>
                     <div class="col-md-4">

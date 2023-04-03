@@ -169,7 +169,8 @@ export class DmSecondaryDocumentComponent extends DmProcessCommonController impl
             "docRev":  data.docRev,
             "fileName":  data.filenameSecondary,
             "businessUnit":  data.businessUnit,
-            "useDmDocument":  true
+            "useDmDocument":  true,
+            "checkForCustomerRelation": true,
         };
         this.tipDownloadFileComponent.downloadFileFromServer({method: "POST", name: 'downloadDMDocument', fields: downloadFileParams});
     }

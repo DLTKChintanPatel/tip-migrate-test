@@ -23,4 +23,6 @@ export interface SfePwadmin extends DomainBase {
     alwEditApprType?: string;
     allowClockOffOtherUser?: string;
     alwEditRouteInspStepOnly?: string;
+    allowReverseStartedOpStep?: string;
+    allowReverseCompletedOpStep?: string;
 }

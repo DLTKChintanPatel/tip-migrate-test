@@ -9,7 +9,7 @@ import { TipQaDropDownSelectOptions, TipQaUiElement } from "../tip-qa-ui/tip-qa-
 
 export type TipQueryBuilderModuleType = "RI" | "AC" | "AM" | "CA" | "CH" | "DM" | "GT" | "IP" | "NC" | "SN" | "SPC" | "SR" | "TM" 
     | "TCM" | "APQ" | "FME" | "SFE_WO" | "SFE_TI" | "SN_TC" | "SI"| "TM_CLS"| "TM_CTP" | "TM_PTS" | "TM_PM" | "GT_AT"| "GT_MS" 
-    | "GT_PR" | "TCM_VIEW_TRANS" | "IM_VIEW_ALLOC" | "SFE_DS_EXP" | "CM" | "RI_M" | "RSK";
+    | "GT_PR" | "TCM_VIEW_TRANS" | "IM_VIEW_ALLOC" | "SFE_DS_EXP" | "CM" | "RI_M" | "RSK" | "SM";
 
 export type QueryBuilderConfig = {
     queryType?: TipQueryBuilderModuleType;

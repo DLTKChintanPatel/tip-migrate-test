@@ -404,7 +404,7 @@ export function gridSaveEditData ( containerName ) {
     return getGridInstance( containerName ).saveEditData();
 }
 
-export function findDataGridByContainerName(dataGridList: QueryList<GridComponent>, container: string): GridComponent {
+export function findDataGridByContainerName(dataGridList: QueryList<GridComponent> | GridComponent[], container: string): GridComponent {
     let targetGridComponet: GridComponent;
     if(lodash.size(dataGridList) > 0) {
         targetGridComponet = dataGridList.find(dataGrid => dataGrid.gridContainer == container);

@@ -21,7 +21,6 @@ import './serializedTestInspection/snGeneral/serialNumAssignments/serialNumAssig
 import './transfer/transfer';
 import './dashboard/dashboard';
 // import './auditProcess/auditProcess';
-import './supplierCategory/supplierCategory';
 import './codeMaintenance/codeMaintenance';
 //import './codeMaintenance/operationCodeOld/operationCode';
 //import './codeMaintenance/specificInstruction/specificInstruction';
@@ -31,15 +30,14 @@ import './auditAdministration/auditAdministration';
 // import './correctiveAction/correctiveAction';
 // import './sourceInspection1/sourceInspection';
 //import './processMonthlyResults/processMonthlyResults';
-import './supplierMaster/supplierMaster';
 // import './shopFloorExecution/shopFloorExecution';
 import './supplierManagement/supplierManagement';
 import './dashboard/dataManager/dataManager';
 import './dashboard/chartWizard/chartWizard';
 // import './fai/fai';
 import './snTestInspectionTracebleConfigMaintenance/snTestInspTcMaintenance';
-import './documentViewer/documentViewer';
-import './traceableConfiguration/traceableConfiguration';
+// import './documentViewer/documentViewer';
+// import './traceableConfiguration/traceableConfiguration';
 // import tcSessionVariables from './traceableConfiguration/tcSessionVariables1/tcSessionVariables';
 import './traceableConfiguration/traceConfigMassDataEntry/traceConfigMassDataEntry';
 import './masterData/masterData';
@@ -156,7 +154,7 @@ import fmeEscalation from './failureModeEffects/fmeAdministration/fmeGeneral/fme
 
 // import './dataSegmentExport/dataSegmentExport';
 
-import dmViewer from './unAuthorized/dmViewer/dmViewer';
+// import dmViewer from './unAuthorized/dmViewer/dmViewer';
 //import ipLotCertificationLetter from './ipInspect/ipReport/ipLotCertificationLetter/ipLotCertificationLetter';
 import stepOrderFindFormModule from './common/stepOrderFindForm/stepOrderFindForm';
 import { NotificationService } from './../common/notification/notification.svc';
@@ -175,13 +173,11 @@ export default angular.module('app.components', [
     //'app.operationcode',
     'dashboard',
     'transfer',
-    "app.suppliercategory",
     'app.codemaintenance',
     'app.auditadministration',
     // 'app.correctiveaction',
     // 'app.sourceinspection',
     //'app.processmonthlyresults',
-    'app.suppliermaster',
     'app.suppliermanagement',
     'ui.bootstrap',
     'dataManager',
@@ -191,10 +187,10 @@ export default angular.module('app.components', [
     stepOrderFindFormModule.name, // added to ignore stepOrderFindFormModule not found in ipInspect
     // 'app.fai',
     // serialAssign.name,
-    'app.documentviewer',
+    // 'app.documentviewer',
     // 'app.ipcommoncriteria',
     'app.masterdata',
-    'app.traceableconfiguration',
+    //'app.traceableconfiguration',
     // 'app.deviceapproval',
     'app.sntestinsptcmaintenance',
     // 'app.operationtocommonrelation',
@@ -315,7 +311,7 @@ export default angular.module('app.components', [
     // failureMode.name,
     //changeManagement.name,
     //events.name,
-    dmViewer.name,
+    // dmViewer.name,
     //logEvents.name,
     //cmReports.name,
     //consumableTransaction.name,

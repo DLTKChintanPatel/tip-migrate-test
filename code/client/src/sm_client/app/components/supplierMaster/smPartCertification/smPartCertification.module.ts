@@ -1,0 +1,25 @@
+import { CommonModule } from "@angular/common";
+import { NgModule } from "@angular/core";
+import { FormsModule } from "@angular/forms";
+import { UIRouterModule } from "@uirouter/angular";
+import { DxHtmlEditorModule } from "devextreme-angular";
+import { GridModule } from "../../tipBasicComponents/grid/grid.module";
+import { TipAttachmentBarModule } from "../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.module";
+import { SmPartCertificationComponent } from "./smPartCertification.component";
+import { smPartCertificationState } from "./smPartCertification.state";
+
+@NgModule({
+    imports: [
+        CommonModule,
+        FormsModule,
+        GridModule,
+        DxHtmlEditorModule,
+        TipAttachmentBarModule,
+        UIRouterModule.forChild({
+          states: [smPartCertificationState]
+        }),
+    ],
+    declarations: [SmPartCertificationComponent],
+    exports: []
+})
+export class SmPartCertificationModule {}

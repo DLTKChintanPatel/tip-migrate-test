@@ -181,7 +181,7 @@
                 <div class="col-sm-12">
                     <button class="btn btn-md btn-sm btn-primary" (click)="clearPartial()" [disabled]="inspectionViewOnly">{{vari[0].CLEAR_PARTIAL}}</button>
                     <button class="btn btn-md btn-sm btn-primary" (click)="clearAll()" [disabled]="inspectionViewOnly">{{vari[0].CLEAR_ALL}}</button>
-                    <button class="btn btn-md btn-sm btn-primary" (click)="printLabel()" [disabled]="!allowPrintLabel || inspectionViewOnly" [hidden]="userData.consolidatedSecurityGroup.allowAcLabelPrint === 'F'">{{vari[0].PRINT_LABEL}}</button>
+                    <button class="btn btn-md btn-sm btn-primary" (click)="printLabel()" [disabled]="!allowPrintLabel || inspectionViewOnly" [hidden]="userData.consolidatedSecurityGroup && userData.consolidatedSecurityGroup.allowAcLabelPrint === 'F'">{{vari[0].PRINT_LABEL}}</button>
                     <button class="btn btn-md btn-sm btn-primary" data-toggle="modal" data-target="#standardRemark" style="width:98px" (click)="showStandardText()"
                         [disabled]="recordIsViewOnly || disableStandardRemarkButton || inspectionViewOnly">{{vari[0].STD_REMARK}}</button>
                     <button class="btn btn-md btn-sm btn-primary" style="width:98px" (click)="createTimeStamp()" [disabled]="recordIsViewOnly || inspectionViewOnly">

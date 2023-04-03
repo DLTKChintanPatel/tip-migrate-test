@@ -102,6 +102,11 @@ export class ReceiverFindFormComponent implements OnInit {
             },
             {
                 alignment: 'center',
+                dataField: 'siteCode',
+                caption:   this.lang.SITE_CODE,
+            },
+            {
+                alignment: 'center',
                 dataField: 'dateRec',
                 dataType:  'date',
                 caption:   this.lang.DATE_RECEIVED,
@@ -323,7 +328,7 @@ export class ReceiverFindFormComponent implements OnInit {
             (this.userData.supplierSiteCodeMap[this.userData.suppliers[0]].length > 1 ? true : false);
     }
 
-    showFindForm(pageScope?: any, pnValue?: any, multiSelect?: boolean) {
+    showFindForm(pageScope?: any, pnValue?: any, multiSelect?: boolean, supplier?: string, siteCode?: string) {
         this.clearFields();
         this.findFormComponent.showFindForm();
         this.multiSelect = multiSelect ? multiSelect : false;
@@ -361,6 +366,16 @@ export class ReceiverFindFormComponent implements OnInit {
             this.findFormData.dateCompletedCheck = true;
             this.isDateCompletedCheckDisabled = true;
         }
+        if(!this.isNullOrEmpty(supplier) && !this.isNullOrEmpty(siteCode)) {
+            this.findFormData.supplier = supplier;
+            this.findFormData.siteCode = siteCode;
+            this.isSupplierReadOnly = true;
+            this.readOnlySupplierAndSite = true;
+        } else if (!this.isNullOrEmpty(supplier)) {
+            this.findFormData.supplier = supplier;
+            this.isSupplierReadOnly = true;
+        }
+
         if ( this.parentScope?.userData.restrictSupplier ) {
             let supplierDetails = this.getSupplierInfo();
             if (supplierDetails.singleSupplier) {

@@ -486,7 +486,7 @@ export class DmRelease extends DmProcessCommonController implements OnInit, OnDe
                 "lastEscLoginid":    '',
                 "docRev":            this.domain.dmData.dmRecord.docRev,
                 "Status":            '',
-                "isVerified":        'T',
+                "isVerified":        'F',
                 "docReviewDate":     null
             };
         this.dmReleaseGridData.push(params);
