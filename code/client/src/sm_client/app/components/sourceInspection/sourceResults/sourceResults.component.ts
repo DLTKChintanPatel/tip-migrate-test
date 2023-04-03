@@ -2887,21 +2887,6 @@ export class SourceResultsComponent extends SourceInspectionCommonController imp
 
     }
 
-    addToExistingNc() {
-
-    }
-
-    createNcPromptCancelClick() {
-
-    }
-
-    ipRecordToolsClick() {
-
-    }
-
-    saveInstructionAttachments(grp) {
-        
-    }
 
     getImage(): string {
         let img: any = `data:image/*;base64,${this.inpsectionImage}`;

@@ -9,6 +9,7 @@ import { WarehouseDomain } from "./warehouse.domain";
 import { WarehouseService } from "./warehouse.service";
 import { MESSAGE_DIALOG_BOX } from "../../common/enums-angular";
 import { SaveWarehouseRecordRequestDTO } from "src/sm_client/app/common/dataservice/dto/saveWarehouseRecordRequestDTO.model";
+import { TabInfo } from "../genericCodeMaintenance/genericCodeMaintenance.types";
 
 @Component({
     selector: 'warehouse',
@@ -22,6 +23,7 @@ export class Warehouse extends WarehouseCommonController implements OnInit, OnDe
     messageDialogBoxService: MessageDialogBoxService;
     uiRouter: UIRouter;
     vari: any[];
+    showPartNumberRelation: boolean;
 
     constructor(warehouseService: WarehouseService, dataService: DataService, warehouseDomain: WarehouseDomain,
                 messageDialogBoxService: MessageDialogBoxService, uiRouter: UIRouter, tipSharedService: TipSharedService) {
@@ -36,6 +38,7 @@ export class Warehouse extends WarehouseCommonController implements OnInit, OnDe
 
         this.validateUnAuthorizedAccess("MDfrmWarehouse953", "NOT_AUTHORIZED");
         this.domain.readOnly = this.userData.menuAccessMap.MDfrmWarehouse953.accessType == 'E' ? false : true;
+        this.showPartNumberRelation = (this.userData.businessUnitObj.enableWarehouseItemRel == 'T');
     }
 
     ngOnInit(): void {
@@ -167,6 +170,10 @@ export class Warehouse extends WarehouseCommonController implements OnInit, OnDe
                 }
             });
     }
+
+    trackTabBy(index: number, item: TabInfo) {
+		return item.url;
+	}
 
     cleanup(eventType, transitionInfo?) {
         $log.info("cleanup eventType =" + eventType);

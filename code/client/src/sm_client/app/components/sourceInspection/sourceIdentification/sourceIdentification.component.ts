@@ -100,13 +100,12 @@ export class SourceIdentificationComponent extends SourceInspectionCommonControl
 
     activate () {
         super.activate();
-        this.userData = this.dataService.getUser().getUserData();
         this.siRecord = {};
         this.selectedRowData = {};
     }
 
   
-    assingViewDataSources ( criticalView, quantityView ) {
+    assingViewDataSources ( criticalView: TipQaUiElement[], quantityView: TipQaUiElement[] ) {
      
         uiLayoutUtils.setEmptyDataSourceIfNullAndDefaultValues(criticalView);
         uiLayoutUtils.setEmptyDataSourceIfNullAndDefaultValues(quantityView);
@@ -490,7 +489,7 @@ export class SourceIdentificationComponent extends SourceInspectionCommonControl
 
   
 
-    unlockInspection ( isCleanup ) {
+    unlockInspection ( isCleanup: boolean ) {
         let params = {
             "businessUnit": this.userData.businessUnit,
             "whoModified":  this.userData.loginId,
