@@ -19,7 +19,7 @@ import { SnLogEventDTO } from 'src/sm_client/app/common/dataservice/dto/snLogEve
 import { LogEventsViewEventComponent } from '../../../logEvents/logEventsViewEvent/logEventsViewEvent.components';
 import { EventAuditAtRevisionRequestDTO } from 'src/sm_client/app/common/dataservice/dto/eventAuditAtRevisionRequestDTO.model';
 import { EventListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/eventListRequestDTO.model';
-import { TraceableConfigurationDomain } from '../../../traceableConfigurationAngular/traceableConfiguration.domain';
+import { TraceableConfigurationDomain } from '../../traceableConfiguration.domain';
 
 export type TcEventHistoryDTO = {
     partNumber?: string;

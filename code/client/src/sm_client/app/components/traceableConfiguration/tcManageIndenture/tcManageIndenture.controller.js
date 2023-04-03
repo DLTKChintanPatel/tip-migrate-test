@@ -2,7 +2,7 @@
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
-import TraceableConfigurationController from '../traceableConfiguration.controller';
+import TraceableConfigurationController from '../../traceableConfigurationAngular/traceableConfiguration.controller';
 import TreeListController from '../../treeList/treeList.controller';
 import NodeViewController from '../../nodeView/nodeView.controller';
 import { treeListDoubleClick, initTreeStateStoring, getTreeToolBarConfig, getTreeListInstance } from '../../treeList/treeList.controller';

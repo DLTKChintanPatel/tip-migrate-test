@@ -6,7 +6,7 @@ import { Component, OnInit, OnDestroy, AfterViewInit, ViewChild } from '@angular
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { TcManageIndentureService } from './tcManageIndenture.service';
 import { TcManageIndentureCommmonController } from './tcManageIndentureCommmon.controller';
-import { TraceableConfigurationDomain } from '../../traceableConfigurationAngular/traceableConfiguration.domain';
+import { TraceableConfigurationDomain } from '../traceableConfiguration.domain';
 @Component({
     selector: 'tc-manage-indenture',
     templateUrl: './tcManageIndenture.html'
