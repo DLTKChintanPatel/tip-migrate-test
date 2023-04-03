@@ -24,7 +24,7 @@ import {IpFirstReceipt} from "../../../common/dataservice/domain/ipFirstReceipt.
 import {TipSkillValidationComponent} from "../../common/tipSkillValidation/tipSkillValidation.component";
 import {TipSkillLevelOverrideComponent} from "../../common/tipSkillLevelOverride/tipSkillLevelOverride.component";
 import {IpNumCustDataCalcHistDTO} from "../../../common/dataservice/dto/ipNumCustDataCalcHistDTO.model";
-import {isNullOrEmpty} from "../../../utils/objectUtils";
+import {isNullOrEmpty, objectIsEmpty} from "../../../utils/objectUtils";
 import {CommonCriteriaFindFormComponent} from "../../common/findFormAngular/commonCriteriaFindForm/commonCriteriaFindForm.component";
 import {SerialDTO} from "../../../common/dataservice/dto/SerialDTO.model";
 import {AssetNumberFindFormComponent} from "../../common/findFormAngular/assetNumberFindForm/assetNumberFindForm.component";
@@ -44,6 +44,7 @@ import { GFindingCodes } from 'src/sm_client/app/common/dataservice/domain/gFind
 import { map } from 'rxjs/operators';
 import { QIFUploadDTO } from 'src/sm_client/app/common/dataservice/dto/qIFUploadDTO.model';
 import { TipCritRecMeasurementPopUpComponent } from '../../common/critRecMeasurementsPopUpAngular/critRecMeasurementsPopUp.component';
+import { CritAssetUsageEntryComponent } from '../../common/findFormAngular/critAssetUsageEntry/critAssetUageEntry.component';
 var inputElem = null;
 
 @Component({
@@ -161,6 +162,11 @@ export class IpInspectInspect extends IpInspectCommonController implements OnIni
     critRecMeasurementPopUp = new LazyLoadedChildHelper<TipCritRecMeasurementPopUpComponent>();
     @ViewChild(TipCritRecMeasurementPopUpComponent) set CritRecMeasurementPopUpInit(e: TipCritRecMeasurementPopUpComponent) {
         this.critRecMeasurementPopUp.componentSetter(e);
+    }
+
+    critAssetUsageEntry = new LazyLoadedChildHelper<CritAssetUsageEntryComponent>();
+    @ViewChild(CritAssetUsageEntryComponent) set CritAssetUsageEntryInit(e: CritAssetUsageEntryComponent) {
+        this.critAssetUsageEntry.componentSetter(e);
     }
 
     @ViewChild("InstructionsCommentsTextEditor") instructionsCommentsTextEditor: DxHtmlEditorComponent;
@@ -341,7 +347,7 @@ export class IpInspectInspect extends IpInspectCommonController implements OnIni
             if (this.canEditIP()) {
                 //Check the lock status, Subscribe to lock status update if record is unlock, make screen ready only if locked
                 this.checkRecordLockStatus(this.inspectionData.ipRec.ipsn).then( data => {
-                    if (!this.objectIsEmpty(data)) {
+                    if (!objectIsEmpty(data)) {
                         if (data.message) {
                             let warningMessage = this.getVariMessage(data.message);
                             this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
@@ -3577,9 +3583,11 @@ export class IpInspectInspect extends IpInspectCommonController implements OnIni
             this.isUpDownOrEnterKeyPressed = false;
         }
     }
-//TODO: can't migrate this findForm to Angular.
+    
     openAssetUsageEntryModal() {
-    //     openAssetUsageEntry(this, "IP");
+        this.critAssetUsageEntry.loadComponent().then((element)=>{
+            element.openAssetUsageEntry("IP");
+        });
     }
 }
 

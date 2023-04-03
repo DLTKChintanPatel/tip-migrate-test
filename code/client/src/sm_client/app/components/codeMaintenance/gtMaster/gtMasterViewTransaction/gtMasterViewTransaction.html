@@ -1,30 +1,15 @@
+<!-- ignore-html-conversion -->
 <div class="white-bk" style="padding:20px">
     <div class="row">
         <div class="col-xs-12">
-            <tipgrid 
-            gridcontainer="vm.gridListContainer" 
-            gridconfig="vm.gridListConfig"
-            stategenericname="vm.gridListGenericName"
-            selectedgridlayoutconfig="vm.selectedGridLayoutConfig[vm.gridListContainer]"
-            results="vm.viewTransactionListGridData"
-            securitygroups= "vm.securityGroups"
-            savestate="vm.saveGridConfigOkClick"
-            deletestate="vm.onGridConfigDeleteClick"
-            lang= "vm.vari[0]"
-            pagescope= "vm"></tipgrid>     
-        </div>
-    </div>
-</div>
-
-<div class="modal" id="warningAssetTransList" tabindex="-1" role="dialog" data-backdrop="static">
-    <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">
-        <div class="modal-content">
-            <div class="modal-body">
-                {{vm.warningMessage}}
-            </div>
-            <div class="modal-footer">
-                <button type="button" class="btn-sm btn-primary" data-dismiss="modal">{{vm.vari[0].OK}}</button>
-            </div>
+            <tip-grid-angular
+                [gridContainer]="gridListContainer" 
+                [gridConfig]="gridListConfig" 
+                [results]="viewTransactionListGridData"
+                [stateGenericName]="gridListGenericName"
+                [gridHelper]="gtMasterViewTransactionGridHelper"
+                [lang]="vari[0]">
+            </tip-grid-angular>
         </div>
     </div>
 </div>

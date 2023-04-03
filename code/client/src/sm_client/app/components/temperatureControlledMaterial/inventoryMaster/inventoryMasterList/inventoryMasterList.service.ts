@@ -309,6 +309,11 @@ export class InventoryMasterListService {
                 "alignment": 'center',
                 "dataField": 'reqLimitByPerformed',
                 "caption":   lang.REQUALIFICATION_LIMIT_VS_PERFORMED
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'preReleaseNumber',
+                "caption":   lang.PRE_RELEASE_NUMBER
             }
         ];
     }

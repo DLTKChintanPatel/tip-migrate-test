@@ -32,6 +32,9 @@ export class LoginIdComponent extends LoginIdCommonController implements OnInit,
 
     ngOnInit(): void {
         super.onInit();
+        this.subscribeToEventQueueService(this.domain, 'MODIFY_PASSWORD', () => {
+            this.modifyPasswordOpen();
+        });
     }
 
     ngOnDestroy(): void {

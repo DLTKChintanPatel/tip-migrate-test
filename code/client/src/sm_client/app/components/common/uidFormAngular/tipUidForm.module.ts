@@ -6,8 +6,8 @@ import { TipAttributeDirectivesModule } from "../../../common/tipAttributeDirect
 import { GridModule } from "../../tipBasicComponents/grid/grid.module";
 import { TipDownloadFileModule } from "../../tipBasicComponents/tip-download-file/tip-download-file.module";
 import { CustomerFindFormModule } from "../findFormAngular/customerFindForm/customerFindForm.module";
-import { FindFormModule } from "../findFormAngular/findForm/findForm.module";
-import { FindFormGridModule } from "../findFormAngular/findForm/findFormGrid/findFormGrid.module";
+import { FindFormModule } from "../findFormAngular/genericFindForm/findForm.module";
+import { FindFormGridModule } from "../findFormAngular/genericFindForm/findFormGrid/findFormGrid.module";
 import { SupplierFindFormModule } from "../findFormAngular/supplierFindForm/supplierFindForm.module";
 import { TipUidFormComponent } from "./tipUidForm.component";
 

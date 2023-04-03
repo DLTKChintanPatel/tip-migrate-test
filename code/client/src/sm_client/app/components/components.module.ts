@@ -125,9 +125,11 @@ import { GtTypeModule } from "./codeMaintenance/gtType/gtType.module";
 import { RiMaintenanceModule } from "./riMaintenance/riMaintenance.module";
 import { ShopFloorExecutionModule } from "./shopFloorExecution/shopFloorExecution.module";
 import { TraceElementStatusModule } from "./serializedTestInspection/snGeneral/traceElementStatus/traceElementStatus.module";
+import { SupplierCategoryModule } from "./supplierCategory/supplierCategory.module";
 
 import { CheckOutTransactionModule } from "./gageAndTool/process/transactions/checkOutTransaction/checkOutTransaction.module";
 import { RskTypeModule } from "./riskManagement/rskAdministration/rskModuleSetup/rskType/rskType.module";
+import { LogEventsModule } from "./logEvents/logEvents.module";
 import { SerialAssignModule } from "./serialAssign/serialAssign.module";
 import { FaiModule } from "./fai/fai.module";
 import { ConfigurationInterfaceModule } from "./configurationInterface/configurationInterface.module";
@@ -142,7 +144,12 @@ import { LoggedInUsersModule } from "./accessControl/acAdministration/acGeneral/
 import { TraceableElementTransactionsModule } from "./serializedTestInspection/snGeneral/traceableElementTransactions/traceableElementTransactions.module";
 import { RiFaiModule } from "./riAdministration/riFai/riFai.module";
 import { SpecificCalibrationModule } from "./codeMaintenance/specificCalibration/specificCalibration.module";
+//import { TraceableConfigurationModule } from "./traceableConfiguration/traceableConfiguration.module";
 import { SnParamsModule } from "./serializedTestInspection/snModuleSetup/snParamsAngular/snParams.module";
+import { SourceInspectionModule } from "./sourceInspection/sourceInspection.module";
+import { GtMasterModule } from "./codeMaintenance/gtMaster/gtMaster.module";
+import { TraceableConfigurationModule } from "./traceableConfigurationAngular/traceableConfiguration.module";
+import { SupplierMasterModule } from "./supplierMaster/supplierMaster.module";
 
 @NgModule({
   imports: [
@@ -294,6 +301,12 @@ import { SnParamsModule } from "./serializedTestInspection/snModuleSetup/snParam
     TraceElementStatusModule,
     SpecificCalibrationModule,
     SnParamsModule,
+    SourceInspectionModule,
+    LogEventsModule,
+    GtMasterModule,
+    TraceableConfigurationModule,
+    SupplierCategoryModule,
+    SupplierMasterModule
   ],
   entryComponents: []
 })

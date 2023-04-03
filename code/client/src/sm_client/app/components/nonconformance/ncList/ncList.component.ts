@@ -35,6 +35,8 @@ import { CopyMultiNcFormComponent } from '../../common/copyMultiNcFormAngular/co
 import { TipConditionFormatComponent } from '../../tipBasicComponents/tip-condition-format/tip-condition-format.component';
 import { ConditionFormatColumn, ConditionFormatEvent } from '../../tipBasicComponents/tip-condition-format/tip-condition-format.types';
 import { CONDITIONAL_FORMAT_COLUMN_MAP, CONDITIONAL_FORMAT_MODULE_NAMES } from '../../tipBasicComponents/tip-condition-format/tip-condition-format.enums';
+import { ShopFloorExecutionDomain } from '../../shopFloorExecution/shopFloorExecution.domain';
+import { ShopFloorWorkOrderItem } from '../../shopFloorExecution/shopFloorExecution.types';
 
 @Component({
     templateUrl: './ncList.html',
@@ -108,7 +110,7 @@ export class NcListComponent extends NonconformanceCommonController implements O
     @ViewChild(TipConditionFormatComponent) conditionFormatComponent: TipConditionFormatComponent;
 
     constructor(public domain: NonconformanceDomain, public tipSharedService: TipSharedService,
-        public notificationService: NotificationService,
+        public notificationService: NotificationService, public shopfloorexecutiondomain: ShopFloorExecutionDomain,
         public nonconformanceService: NonconformanceService, public ncListService: NcListService) {
 		super('ncList', domain, tipSharedService, notificationService, nonconformanceService);
     
@@ -135,8 +137,7 @@ export class NcListComponent extends NonconformanceCommonController implements O
 
         // as we add in more external links, we'll want to conditional assign of externalDomain
         if (this.domain.isShopFloorNc) {
-            // TODO Migration -> after shop floor migration
-            // this.domain.externalDomain = shopfloorexecutiondomain;
+            this.domain.externalDomain = shopfloorexecutiondomain;
             if (this.domain.externalDomain) {
                 this.domain.externalDomain.tab = 'NC';
                 if (this.domain.externalDomain.sfeViewOnly) {
@@ -145,12 +146,6 @@ export class NcListComponent extends NonconformanceCommonController implements O
             }
         } else {
             this.domain.externalDomain = null;
-        }
-
-        if (this.domain.isShopFloorNc && this.domain.externalDomain 
-            && this.userData.menuAccessMap.NCfrmNcProcess65 && this.userData.menuAccessMap.NCfrmNcProcess65 != 'N' 
-            && !this.objectIsEmpty(this.domain.externalDomain.selectedWorkOrderData)) {
-            this.loadSfeQuery(this.domain.externalDomain.selectedWorkOrderData);
         }
 
         this.loadPivotGrid = true;
@@ -218,6 +213,12 @@ export class NcListComponent extends NonconformanceCommonController implements O
                 this.vari = this.tipSharedService.dataService.returnLanguage();
                 this.ncListGridConfig = this.listGetGridConfig();
             });
+        }
+
+        if (this.domain.isShopFloorNc && this.domain.externalDomain 
+            && this.userData.menuAccessMap.NCfrmNcProcess65 && this.userData.menuAccessMap.NCfrmNcProcess65 != 'N' 
+            && !this.objectIsEmpty(this.domain.externalDomain.selectedWorkOrderData)) {
+            this.loadSfeQuery(this.domain.externalDomain.selectedWorkOrderData);
         }
 
         this.pivotGridHelper = new TipPivotGridHelper(this.tipSharedService.dataService, this.pivotGridContainer, this.pivotGridGenericName, this.pivotGridComponent.getPivotInstance());
@@ -844,7 +845,7 @@ export class NcListComponent extends NonconformanceCommonController implements O
         this.isDetailView = (this.listViewType == 'detail');
     }
 
-    loadSfeQuery(workOrder: string): void {
+    loadSfeQuery(workOrder: ShopFloorWorkOrderItem): void {
         if (this.domain.sfeWorkOrder != workOrder) {
             this.domain.sfeWorkOrder = workOrder;
             let params: QueryBuilderQueryType = {};
@@ -1067,7 +1068,7 @@ export class NcListComponent extends NonconformanceCommonController implements O
                         (this.goingToStateWithoutSaving.includes("app.shopfloorexecution.sfenonconformance"))) {
                             this.doExtendChecks = true;
                             this.domain.tipSfeClockComponent.loadComponent().then(element => {
-                                element.runClockOn( this.userData.loginId, this.domain.externalDomain, this).then(result => {
+                                element.runClockOn( this.userData.loginId, this.domain.externalDomain, this.userData).then(result => {
                                     this.alreadyWarnedForClockOn = true;
                                     if (result.clockedOn) {
                                         this.getClockState();

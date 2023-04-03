@@ -37,6 +37,8 @@ import { RITraceabilityModule } from "./receivingInspectionModals/RITraceability
 import { RiNcHistoryModule } from "./receivingInspectionModals/RiNcHistory/RiNcHistory.module";
 import { RISkipLotModule } from "./receivingInspectionModals/RISkipLot/RISkipLot.module";
 import { RIInventoryMasterModule } from "./receivingInspectionModals/RIInventoryMaster/RIInventoryMaster.module";
+import { SourceCreateModule } from "../sourceInspection/sourceCreate/sourceCreate.module";
+import { InspectionLevelToLotQtyModule } from "./inspectionLevelToLotQty/inspectionLevelToLotQty.module";
 
 @NgModule({
   imports: [
@@ -78,6 +80,8 @@ import { RIInventoryMasterModule } from "./receivingInspectionModals/RIInventory
   RISkipLotModule,
   RiNcHistoryModule,
   RIInventoryMasterModule,
+  SourceCreateModule,
+  InspectionLevelToLotQtyModule,
   ],
   entryComponents: [],
   declarations: [ReceivingInspection]

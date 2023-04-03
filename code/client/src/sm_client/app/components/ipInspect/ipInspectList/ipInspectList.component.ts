@@ -27,6 +27,8 @@ import { TipSfeClockComponent } from '../../common/tipSfeClockAngular/tipSfeCloc
 import { QueryBuilderConfig, QueryBuilderField, QueryBuilderQueryType, QueryParamsType, QuerySourceType } from '../../tipBasicComponents/query-builder/query-builder.types';
 import { IpTypeParamsDomain } from '../../ipInspectAdministration/ipTypeParams/ipTypeParams.domain';
 import { TipGridDataSource } from '../../tipBasicComponents/grid/gridDataSource.util';
+import { ShopFloorExecutionDomain } from '../../shopFloorExecution/shopFloorExecution.domain';
+import { objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
 
 @Component({
     templateUrl: './ipInspectList.html',
@@ -75,10 +77,9 @@ export class IpInspectListComponent extends IpInspectCommonController implements
     ipInspectListGridHelper: GridHelper;
 
 
-    // TODO: Needs shopfloordomain injection
     constructor(public domain: IpInspectDomain, public ipTypeParamsDomain: IpTypeParamsDomain, public tipSharedService: TipSharedService,
         public ipInspectService: IpInspectService, ipInspectListService: ipInspectListService,
-        public notificationService: NotificationService) {
+        public notificationService: NotificationService, shopFloorExecutionDomain: ShopFloorExecutionDomain) {
 		super('ipInspectList', domain, ipInspectService, ipTypeParamsDomain, tipSharedService, notificationService);
 
         this.angularDataService = tipSharedService.angularDataService;
@@ -86,7 +87,7 @@ export class IpInspectListComponent extends IpInspectCommonController implements
         this.uiRouter = tipSharedService.uiRouter;
         this.stateInfoService = tipSharedService.stateInfoService;
         this.ipListService = ipInspectListService;
-        // this.domain.externalDomain = shopFloorExecutionDomain;
+        this.domain.externalDomain = shopFloorExecutionDomain;
     }
 
     ngOnInit(): void {
@@ -186,19 +187,17 @@ export class IpInspectListComponent extends IpInspectCommonController implements
             this.setPivotGridConfig();
         }, 100);
         
-        if ( !this.domain.isShopFloorIP ) {
-            if (this.passedQuery) {
-                this.loadIPListGrid(lodash.cloneDeep(this.passedQuery));
-            } else {
-                this.getGridData();
-            }
+        if (!this.domain.isShopFloorIP && this.passedQuery) {
+            this.loadIPListGrid(lodash.cloneDeep(this.passedQuery));
+        } else {
+            this.getGridData();
         }
         
         this.activate();
         //check for part hold restrictions
         if ( this.domain && this.domain.woInfo && this.domain.woInfo.partNumber ) {
             this.domain.itemMasterControlForm.loadComponent().then(element=>{
-                element.showFindForm(this.domain.woInfo.partNumber, this.partHoldChecks, false ).then( result =>{
+                element.getItemMasterHold(this.domain.woInfo.partNumber, this.partHoldChecks, false ).then( result =>{
                     if ( result && result.length > 0 ) {
                         for ( let i = 0; i < result.length; i++ ) {
                             if ( result[i] == this.enums.ITEM_MASTER_HOLD.BEGINIPINSPECTION ) {
@@ -479,7 +478,7 @@ export class IpInspectListComponent extends IpInspectCommonController implements
     changeSelectedRow () {
         let dataGrid = this.domain.dataGrid.getGridInstance();
         dataGrid.selectRows( [ this.domain.ipSelectRow ], false );
-        if (!this.objectIsEmpty(this.domain.currentIpGridResults)) {
+        if (!objectIsEmpty(this.domain.currentIpGridResults)) {
             GridHelper.scrollToSelectedListRowAndPage(dataGrid,  this.domain.getCurrentRecordIndex(), this.domain.getSelectedListRow());
         }
     }

@@ -21,7 +21,6 @@ import './serializedTestInspection/snGeneral/serialNumAssignments/serialNumAssig
 import './transfer/transfer';
 import './dashboard/dashboard';
 // import './auditProcess/auditProcess';
-import './supplierCategory/supplierCategory';
 import './codeMaintenance/codeMaintenance';
 //import './codeMaintenance/operationCodeOld/operationCode';
 //import './codeMaintenance/specificInstruction/specificInstruction';
@@ -29,9 +28,8 @@ import './codeMaintenance/codeMaintenance';
 //import './codeMaintenance/itemMaster/itemMaster';
 import './auditAdministration/auditAdministration';
 // import './correctiveAction/correctiveAction';
-import './sourceInspection/sourceInspection';
+// import './sourceInspection1/sourceInspection';
 //import './processMonthlyResults/processMonthlyResults';
-import './supplierMaster/supplierMaster';
 // import './shopFloorExecution/shopFloorExecution';
 import './supplierManagement/supplierManagement';
 import './dashboard/dataManager/dataManager';
@@ -39,7 +37,7 @@ import './dashboard/chartWizard/chartWizard';
 // import './fai/fai';
 import './snTestInspectionTracebleConfigMaintenance/snTestInspTcMaintenance';
 import './documentViewer/documentViewer';
-import './traceableConfiguration/traceableConfiguration';
+//import './traceableConfiguration/traceableConfiguration';
 // import tcSessionVariables from './traceableConfiguration/tcSessionVariables1/tcSessionVariables';
 import './traceableConfiguration/traceConfigMassDataEntry/traceConfigMassDataEntry';
 import './masterData/masterData';
@@ -101,7 +99,7 @@ import './statisticalProcessControl/statisticalProcessControl';
 import ComponentController from './components.controller';
 import 'angularjs-dropdown-multiselect';
 // import './documentManagement/documentManagement';
-import './codeMaintenance/gtMaster/gtMaster';
+// import './codeMaintenance/gtMaster/gtMaster';
 //import './codeMaintenance/assetInventory/assetInventory';
 //import './codeMaintenance/assetRepair/assetRepair';
 import './codeMaintenance/gtTransaction/gtTransaction';
@@ -151,7 +149,7 @@ import fmeEscalation from './failureModeEffects/fmeAdministration/fmeGeneral/fme
 //import changeManagement from './changeManagement/changeManagement';
 //import cmReports from './changeManagement/cmReports/cmReports';
 //import events from './codeMaintenance/events/events.module';
-import logEvents from './logEvents/logEvents';
+//import logEvents from './logEvents/logEvents';
 //import consumableTransaction from './gageAndTool/process/transactions/consumableTransaction/consumableTransaction';
 //import reorderPoint from './codeMaintenance/reorderPoint/reorderPoint';
 
@@ -176,13 +174,11 @@ export default angular.module('app.components', [
     //'app.operationcode',
     'dashboard',
     'transfer',
-    "app.suppliercategory",
     'app.codemaintenance',
     'app.auditadministration',
     // 'app.correctiveaction',
-    'app.sourceinspection',
+    // 'app.sourceinspection',
     //'app.processmonthlyresults',
-    'app.suppliermaster',
     'app.suppliermanagement',
     'ui.bootstrap',
     'dataManager',
@@ -195,7 +191,7 @@ export default angular.module('app.components', [
     'app.documentviewer',
     // 'app.ipcommoncriteria',
     'app.masterdata',
-    'app.traceableconfiguration',
+    //'app.traceableconfiguration',
     // 'app.deviceapproval',
     'app.sntestinsptcmaintenance',
     // 'app.operationtocommonrelation',
@@ -253,7 +249,7 @@ export default angular.module('app.components', [
     // 'app.defaultcalibration',
     // 'app.gttype',
     // 'app.documentmanagement',
-    'app.gtmaster',
+    // 'app.gtmaster',
     //'app.assetrepair',
     //'app.assetinventory',
     'app.gttransaction',
@@ -318,7 +314,7 @@ export default angular.module('app.components', [
     //changeManagement.name,
     //events.name,
     dmViewer.name,
-    logEvents.name,
+    //logEvents.name,
     //cmReports.name,
     //consumableTransaction.name,
     //reorderPoint.name,

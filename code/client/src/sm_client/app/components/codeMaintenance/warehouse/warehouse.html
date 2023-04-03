@@ -1,4 +1,4 @@
-<!-- Add HTML here -->
+<!-- --ignore-html-conversion -->
 <div class="white-bk">
     <div class="row margin-btn-rows">
         <div class="col-md-4 col-sm-4">
@@ -6,7 +6,7 @@
                 <label>{{vari[0].WAREHOUSE}}</label>
             </div>
             <div class="col-md-5">
-                <input type="text" class="form-control" readonly [(value)]="domain.newRecord ? '' : domain.currentSelectedRecord.warehouse" name="none" autocomplete="off"
+                <input type="text" class="form-control" readonly [(value)]="(domain.newRecord || !domain.currentSelectedRecord.warehouse) ? '' : domain.currentSelectedRecord.warehouse" name="none" autocomplete="off"
                 (focus)="helpModalListener(vari[0].WAREHOUSE, 'Warehouse', 'ec4115b8cda26f4677fb12114bd76e75ca35b9002449f4cf1345cda94bd15d12:0')" >
             </div>
         </div>
@@ -38,6 +38,16 @@
             </div>
         </div>
     </div>
-    <tip-code-maintenance-tabs [lang]="vari[0]" [tabInfoList]="domain.getTabInfoList()">
-    </tip-code-maintenance-tabs>
+    <div id="print-view-container">
+        <div class="Header-drawable-wrapper">
+            <ul class="nav nav-tabs" role="tablist">
+                <li role="presentation" uiSrefActive="active" *ngFor="let tabInfo of domain.tabInfoList; trackBy: trackTabBy" [hidden]="tabInfo.name == 'partnumber' && !showPartNumberRelation">
+                    <a id="tab_7" class="inner_tab wrap-lablel" aria-controls="tab_disposition" uiSref="{{tabInfo.url}}" role="tab">
+                        {{vari[0][tabInfo.title]}}
+                    </a>
+                </li>
+            </ul>
+            <ui-view></ui-view>
+        </div>
+    </div>
 </div>

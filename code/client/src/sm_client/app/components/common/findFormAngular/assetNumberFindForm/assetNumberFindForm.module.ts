@@ -2,10 +2,10 @@ import { NgModule } from "@angular/core";
 import { CommonModule } from "@angular/common";
 import { FormsModule } from "@angular/forms";
 import { BrowserModule } from "@angular/platform-browser";
-import { FindFormModule } from "../findForm/findForm.module";
-import { FindFormButtonRowModule } from "../findForm/findFormButtonRow/findFormButtonRow.module";
+import { FindFormModule } from "../genericFindForm/findForm.module";
+import { FindFormButtonRowModule } from "../genericFindForm/findFormButtonRow/findFormButtonRow.module";
 import { AssetNumberFindFormComponent } from "./assetNumberFindForm.component";
-import { FindFormGridModule } from "../findForm/findFormGrid/findFormGrid.module";
+import { FindFormGridModule } from "../genericFindForm/findFormGrid/findFormGrid.module";
 import { GridModule } from "../../../tipBasicComponents/grid/grid.module";
 import { AssetCategoryFindFormModule } from '../assetCategoryFindForm/assetCategoryFindForm.module';
 import { SupplierFindFormModule } from '../supplierFindForm/supplierFindForm.module';
@@ -15,6 +15,7 @@ import { AssetFamilyFindFormModule } from '../assetFamilyFindForm/assetFamilyFin
 import { StockRoomLocFindFormModule } from '../stockRoomLocFindForm/stockRoomLocFindForm.module';
 import { TipTreeListModule } from 'src/sm_client/app/components/tipBasicComponents/tip-tree-list/tip-tree-list.module';
 import { TipAttributeDirectivesModule } from "src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module";
+import { LocationFindFormModule } from "../locationFindForm/locationFindForm.module";
 
 @NgModule({
     imports: [
@@ -31,6 +32,7 @@ import { TipAttributeDirectivesModule } from "src/sm_client/app/common/tipAttrib
         PartNumberFindFormModule,
         AssetFamilyFindFormModule,
         StockRoomLocFindFormModule,
+        LocationFindFormModule,
         TipTreeListModule,
         TipAttributeDirectivesModule
     ],

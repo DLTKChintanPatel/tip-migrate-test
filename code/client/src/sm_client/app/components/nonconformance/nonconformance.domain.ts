@@ -24,6 +24,8 @@ import { StepOrderFindFormComponent } from '../common/findFormAngular/stepOrderF
 import { ExtendedNonconformanceDTO } from './nonconformanceCommon.controller';
 import { SupplierRestrictionObj } from '../../types/tipBasicTypes';
 import { NcWorkFlowHoldStatusPromptComponent } from '../tipCommonComponents/nc-work-flow-hold-status-prompt/nc-work-flow-hold-status-prompt.component';
+import { ShopFloorExecutionDomain } from '../shopFloorExecution/shopFloorExecution.domain';
+import { ShopFloorOperationInfo, ShopFloorWorkOrderItem } from '../shopFloorExecution/shopFloorExecution.types';
 
 export type NcDomainEvents = "NC_RECORD_CHANGED" | "NC_RECORD_SAVE" | "CANCEL_DATA_ACTION_HISTORY" | "NC_RECORD_PROCESS" | "NC_MODIFY_KEY_DATA_UPDATED" 
     | "CUSTOM_DATE_TIME_MODIFIED" | "UPDATE_STEP_NC_STATUS";
@@ -86,10 +88,10 @@ export class NonconformanceDomain extends EventQueueService<NcDomainEvents, any>
     isNcCreateInit: boolean;
     ncTypeModified: boolean;
     recordLockStatusMessage: string;
-    externalDomain: any; 
+    externalDomain: ShopFloorExecutionDomain; 
     dispositionManagerDispositionChanged: boolean;
-    sfeWorkOrder: any; //TODO Migration: update type after migrating sfe
-    sfeOperation: any; //TODO Migration: update type after migrating sfe
+    sfeWorkOrder: ShopFloorWorkOrderItem;
+    sfeOperation: ShopFloorOperationInfo;
     sfeClockState: SfeClock;
     stateToReturn: string;
     parentncsn: number;
