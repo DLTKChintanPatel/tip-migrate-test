@@ -33,6 +33,7 @@ export class DocumentViewerDomain extends EventQueueService<DocumentViewerDomain
     viewOnly: boolean;
     dmPwadmin: DmPwadmin;
     dmTypes: any[];
+    parentDmNumber: number = 0;
 
     constructor () {
         super();
@@ -99,6 +100,7 @@ export class DocumentViewerDomain extends EventQueueService<DocumentViewerDomain
 
     setCurrentSelectedRecord(currentSelectedRecord: DmDocumentResultDTO) {
         this.currentSelectedRecord = currentSelectedRecord;
+        this.parentDmNumber = currentSelectedRecord.dmsn;
     }
 
     setCurrentRecordIndex(currentRecordIndex: number) {

@@ -6,6 +6,7 @@ import { AngularDataService } from 'src/sm_client/app/common/dataservice/angular
 import { DmTypeRequestDTO } from 'src/sm_client/app/common/dataservice/dto/dmTypeRequestDTO.model';
 import { DocumentFamilyViewRequestDTO } from 'src/sm_client/app/common/dataservice/dto/documentFamilyViewRequestDTO.model';
 import { map } from 'rxjs/operators';
+import { TipTreeListColumn } from '../../tipBasicComponents/tip-tree-list/tip-tree-list.types';
 
 @Injectable({
   providedIn: 'root',
@@ -232,8 +233,8 @@ export class DocumentViewerListService {
       ];
   }
 
-  getIndentureGridColumns(lang: Map<string, string>): TipGridColumn[] {
-      let columns: TipGridColumn[] = [
+  getIndentureGridColumns(lang: Map<string, string>): TipTreeListColumn[] {
+      let columns: TipTreeListColumn[] = [
           {
               "dataField": "dmsn",
               "caption":   lang["DOC_NUM"],
@@ -243,14 +244,10 @@ export class DocumentViewerListService {
               "dataField":    "docRev",
               "caption":      lang["DM_REVISION"],
               "alignment":    "center",
-              "cellTemplate": function ( container, options ) {
-                  if ( options.data.docSuperseded == 'T' ) {
-                      container.addClass( 'tip-yellow-background' );
-                  } else if (options.data.dmStatus == 'OBS') {
-                      container.addClass( 'tip-red-background' );
-                  }
-                  container[0].innerText = options.data.docRev ? options.data.docRev : "";
-              },
+              "setCellValue": function (rowData, value, currentRowData) {
+                   let newValue = value || "";
+                   this.defaultSetCellValue(rowData, newValue, currentRowData);
+               }
           },
           {
               "dataField": "dmStatus",
