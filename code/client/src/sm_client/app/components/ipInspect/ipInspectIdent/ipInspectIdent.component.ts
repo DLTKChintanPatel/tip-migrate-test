@@ -46,6 +46,7 @@ import { CustomElementGetRequestDTO } from 'src/sm_client/app/common/dataservice
 import { firstValueFrom } from 'src/sm_client/app/utils/observableUtils';
 import { TipZoomMemoFormComponent } from '../../common/tipZoomMemoForm/tipZoomMemoForm.component';
 import { TipAttachmentBarComponent } from '../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
+import { objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
 
 @Component({
     selector: 'ip-inspect-ident',
@@ -447,7 +448,7 @@ export class IpInspectIdent  extends IpInspectCommonController implements OnInit
                         if (this.canEditIP()) {
                             //Check the lock status, Subscribe to lock status update if record is unlock, make screen ready only if locked
                             this.checkRecordLockStatus(this.domain.inspectDetails.ipRec.ipsn).then( data => {
-                                if (!this.objectIsEmpty(data)) {
+                                if (!objectIsEmpty(data)) {
                                     if (data.message) {
                                         this.warningMessage = this.getVariMessage(data.message);
                                         this.tipSharedService.messageDialogBoxService.show(this.getVariMessage(this.warningMessage), this.enums.MESSAGE_DIALOG_BOX.OK);

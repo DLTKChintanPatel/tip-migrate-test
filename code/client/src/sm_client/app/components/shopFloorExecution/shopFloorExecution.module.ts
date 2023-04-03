@@ -31,6 +31,12 @@ import { SfeNonconformanceModule } from "./sfeNonconformance/sfeNonconformance.m
 import { SfeTestInspectModule } from "./sfeTestInspect/sfeTestInspect.module";
 import { TipQaUiModule } from "../tipBasicComponents/tip-qa-ui/tip-qa-ui.module";
 import { SfeInstructionsModule } from "./sfeInstructions/sfeInstructions.module";
+import { TipSfeIncompleteOperationModule } from "../common/tipSfeIncompleteOperation/tipSfeIncompleteOperation.module";
+import { SfeOrderStatusModule } from "./sfeOrderStatus/sfeOrderStatus.module";
+import { SfeTraceableElementTransactionsModule } from "./sfeTransactions/sfeTraceableElementTransactions.module";
+import { SpecInstComponentModule } from "../tipCommonComponents/specInstComponent/specInstComponent.module";
+import { SfeIpInspectModule } from "./sfeIPInspect/sfeIpInspect.module";
+import { SfeTraceableConfigurationModule } from "./sfeTraceableConfiguration/sfeTraceableConfiguration.module";
 
 @NgModule({
     imports: [
@@ -63,6 +69,12 @@ import { SfeInstructionsModule } from "./sfeInstructions/sfeInstructions.module"
         SfeTestInspectModule,
         TipQaUiModule,
         SfeInstructionsModule,
+        TipSfeIncompleteOperationModule,
+        SfeOrderStatusModule,
+        SfeTraceableElementTransactionsModule,
+        SpecInstComponentModule,
+        SfeIpInspectModule,
+        SfeTraceableConfigurationModule,
         UIRouterModule.forChild({
             states: [
                 shopFloorExecutionState

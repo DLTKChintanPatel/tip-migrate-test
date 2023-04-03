@@ -1,0 +1,75 @@
+// LINT_TAG 1B6D4FABD525FDD847D2564C228297CB21D298A2B0D16345F977231F75F1989A
+'use strict';
+import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
+import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import DataService from '../../common/dataservice/dataService';
+import $log from 'hlog';
+import {UIRouter} from '@uirouter/angular';
+import {DocumentViewerService} from './documentViewer.service';
+import {DocumentViewerDomain} from './documentViewer.domain';
+import BaseComponentController from '../baseComponent.controller';
+import { GenericCodeMaintenanceHeaderButtonRowComponent } from '../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceHeaderButtonRow/genericCodeMaintenanceHeaderButtonRow.component';
+import { MessageDialogBoxAngularService } from '../messageDialogBoxAngular/messageDialogBoxAngular.service';
+
+@Component({
+	selector: 'document-viewer',
+    templateUrl: './documentViewer.html'
+  })
+export class DocumentViewer extends BaseComponentController implements OnInit, OnDestroy{
+    documentViewerService: DocumentViewerService;
+    dataService: DataService;
+    vari: any[];
+    domain: DocumentViewerDomain;
+    messageDialogBoxService: MessageDialogBoxAngularService;
+    uiRouter: UIRouter;
+    userData: any;
+	@ViewChild(GenericCodeMaintenanceHeaderButtonRowComponent) headerButtonRowComponent: GenericCodeMaintenanceHeaderButtonRowComponent;
+
+    constructor(documentViewerService: DocumentViewerService,
+        documentViewerDomain: DocumentViewerDomain, tipSharedService: TipSharedService) {
+        super("documentViewer", tipSharedService.dataService, tipSharedService.uiRouter, documentViewerDomain, tipSharedService);
+
+        this.domain = documentViewerDomain;
+        this.dataService = tipSharedService.dataService;
+        this.messageDialogBoxService = tipSharedService.messageDialogBoxAngularService;
+        this.userData = this.dataService.getUser().getUserData();
+        this.documentViewerService = documentViewerService;
+        this.vari = this.dataService.returnLanguage();
+        this.uiRouter = tipSharedService.uiRouter;
+
+    }
+
+    ngOnInit(): void {
+        super.onInit();
+        super.activate();
+        this.domain.onBusinessUnitUpdated(this.userData);
+        this.getPwadmin();
+        if (this.userData && this.userData.dmViewerOnly) {
+            $("#stickySidebar").hide();
+            $('#pageContent').addClass("no-margin");
+        }
+    }
+
+    ngOnDestroy(): void {
+        super.onDestroy();
+    }
+
+    getPwadmin(): void {
+        if (this.userData) {
+            let params = {
+                "loginId":      this.userData.loginId,
+                "businessUnit": this.userData.businessUnit
+            };
+
+            this.documentViewerService.getDmPwAdmin(params)
+                .subscribe(data => {
+                    $log.info('get pwadmin: ', data);
+                    if (data.message) {
+                        this.messageDialogBoxService.show("UNABLE_TO_GET_LOCK", this.enums.MESSAGE_DIALOG_BOX.OK);
+                    } else {
+                        this.domain.setDmPwadmin(data.dmPwadmin);
+                    }
+                });
+        }
+    }
+}

@@ -49,7 +49,7 @@ export class TipHelpModalService {
         this.modalVisible = false;
         this.currentElement = "";
         if (!this.userData) {
-            this.userData = this.dataService.getUser().getUserData();
+            this.userData = this.dataService.getUser() ? this.dataService.getUser().getUserData() : {};
         }
         if (!this.vari) {
             this.vari = this.dataService.returnLanguage();
