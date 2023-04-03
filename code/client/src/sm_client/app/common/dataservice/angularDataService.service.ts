@@ -2639,6 +2639,12 @@ import { AddMaterialAllocationToGridRequestDTO } from './dto/addMaterialAllocati
 import { AddMaterialAllocationToGridResponseDTO } from './dto/addMaterialAllocationToGridResponseDTO.model';
 import { DeleteMaterialAllocationRequestDTO } from './dto/deleteMaterialAllocationRequestDTO.model';
 import { SaveMaterialAllocationRequestDTO } from './dto/saveMaterialAllocationRequestDTO.model';
+import { GtPwadminRequestDTO } from './dto/gtPwadminRequestDTO.model';
+import { GtPwadminResponseDTO } from './dto/gtPwadminResponseDTO.model';
+import { GtMenuItemAccessRequestDTO } from './dto/gtMenuItemAccessRequestDTO.model';
+import { MenuItemAccessMapRespDTO } from './dto/menuItemAccessMapRespDTO.model';
+import { UpdateLanguagePreferanceRequestDTO } from './dto/updateLanguagePreferanceRequestDTO.model';
+import { UpdateLanguagePreferanceResponseDTO } from './dto/updateLanguagePreferanceResponseDTO.model';
 import { GtIntervalResultRequestDTO } from './dto/gtIntervalResultRequestDTO.model';
 import { GtIntervalResultResponseListDTO } from './dto/gtIntervalResultResponseListDTO.model';
 import { SaveGtIntervalResultRequestDTO } from './dto/saveGtIntervalResultRequestDTO.model';
@@ -2812,11 +2818,14 @@ export class AngularDataService {
     customElementIdCache: any;
     systemDelimiter: string;
 
+    deleteOnUnload: boolean;
+    languageObject: any;
     constructor(private http: HttpClient, dataService: DataService) {
         this.dataService = dataService;
         this.http = http;
         this.customElementIdCache = {};
         this.systemDelimiter = '';
+        this.deleteOnUnload = true;
     }
 
     getBaseApiUrl() {
@@ -2829,6 +2838,35 @@ export class AngularDataService {
 
     getLanguage() {
         return this.dataService.vari;
+    }
+
+    // getLanguage(language: getLanguageRequestDTO) {
+    //     return this.doPut<any>('iframe/getLangProps', language);
+    // }
+
+    enableLanguages(language: UpdateLanguagePreferanceRequestDTO) {
+        return this.doPut<UpdateLanguagePreferanceResponseDTO>('setAvailableLanguages', language);
+    }
+
+    getEnabledLanguages(user: GetLanguagePreferanceRequestDTO) {
+        return this.doPut<LanguageResponseDTO>('getLanguagePreferance', user);
+    }
+
+    updateLanguagePreferanceToDB(language: UpdateLanguagePreferanceRequestDTO) {
+        let lang = {
+            "language": language
+        };
+        let requestObj = { "loginId": this.getUser().getUserData().loginId, "language": JSON.stringify(lang) };
+        return this.doPut<UpdateLanguagePreferanceResponseDTO>('updateLanguagePreferance', requestObj);
+    }
+
+    setLanguage(lang) {
+        // alert("ds  "+lang);
+        this.languageObject = lang;
+    }
+
+    getLanguageListFromServer() {
+        return this.doPut<LanguageResponseDTO>('getLanguages', {});
     }
 
     returnLanguage(){
@@ -3175,6 +3213,11 @@ export class AngularDataService {
                 this.hideLoadPanel();
             }
         }
+    }
+
+    forceHideLoadingModal() {
+        this.xhr = 0;
+        this.updateReponses(false);
     }
 
     hideLoadPanel() {
@@ -12163,6 +12206,34 @@ getSupplierSites(request: SupplierSiteCodeRequestDTO) {
 
     reactivateSmAddress(params: SiteDetailsReactivateRequestDTO) {
         return this.doPut<SiteDetailsCreateOrUpdateResponseDTO>('sm/reactivateSiteDetails', params);
+    }
+    getUserFavorites(params: UserSettingsRequestDTO) {
+        return this.doPut<UserSettingsResponseDTO>('web/getUserFavorites', params).pipe(map(response => response.body));
+    }
+
+    getGtMenuItemAccess(params: GtMenuItemAccessRequestDTO) {
+        return this.doPut<MenuItemAccessMapRespDTO>("getGtMenuItemAccess", params).pipe(map(response => response.body));
+    }
+
+    getGtPwadmin(params: GtPwadminRequestDTO) {
+        return this.doPut<GtPwadminResponseDTO>("gt/getGtPwadmin", params).pipe(map(response => response.body));
+    }
+
+    getSFEPwAdminApp(params: pwAdminRequestDTO) {
+        return this.doPut<sfePwAdminResponseDTO>('sf/pwAdmin', params).pipe(map(response => response.body));
+    }
+    
+
+    saveCaSupplierRecoveryPopupData(params: caSupplierRecoverySaveRequestDTO) {
+        return this.doPut<CaSupplierRecoveryDataDTO>("ca/saveCaSupplierRecoveryPopupData", params).pipe(map(response => response.body));
+    }
+
+    getCaSupplierRecoveryPopupData(params: CaClsLetterRequestDTO) {
+        return this.doPut<CaSupplierRecoveryDataDTO>("ca/getCaSupplierRecoveryPopupData", params).pipe(map(response => response.body));
+    }
+
+    getCaSupplierRecoveryDocumentTypes(params: CaClsLetterRequestDTO) {
+        return this.doPut<CaSupplierRecoveryDataDTO>("ca/getCaSupplierRecoveryDocumentTypes", params).pipe(map(response => response.body));
     }
 }
 

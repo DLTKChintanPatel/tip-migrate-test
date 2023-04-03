@@ -1,112 +1,47 @@
-
+<!-- --ignore-html-conversion -->
 <!--Anything you want to be on every page, place it in this file-->
 
 <script src="assets/global/scripts/app.min.js"></script>
 <script src="assets/layouts/layout/scripts/layout.min.js"></script>
 <!--<script src="./assets/layouts/layout/scripts/demo.min.js"></script> -->
 <!--<script src="./scripts/sortable.js"></script>-->
-<script>
-        function makeValidFloatingPointData (arg, left, right) {
-            if (left && right) {
-                let originalData = arg.value;
-                let negative = false;
-                if(originalData.startsWith('-')){
-                    negative = true;
-                    originalData = originalData.slice(1);
-                }
-                let integerVal = "", partialVal = "";
-                let indexOfPoint = originalData.indexOf(".");
-                let list = originalData.split(".");
-                if (indexOfPoint != 0) {
-                    integerVal = list[0].substr(0, Math.min(left, list[0].length));
-                }
-                if (indexOfPoint != -1 && (indexOfPoint + 1) != originalData.length) {
-                    partialVal = list[1].substr(0, Math.min(right, list[1].length));
-                }
-                let finalData = (indexOfPoint != -1 && right > 0) ? integerVal + "." + partialVal : integerVal;
-                if (negative){
-                    finalData = "-" + finalData;
-                }
-                arg.value = finalData;
-            }
-        }
-
-        function openTab(evt, idName, specificTab, specificTabLinks) {
-            console.log(evt, idName);
-            if (!document.getElementById(idName + "Tab") || !document.getElementById(idName + "Tab").className.includes("disabled")) {
-                var i, tabcontent, tablinks;
-                if(specificTab) {
-                    tabcontent = document.getElementsByClassName(specificTab);
-                } else {
-                    tabcontent = document.getElementsByClassName("tabcontent");
-                }
-                for (i = 0; i < tabcontent.length; i++) {
-                    tabcontent[i].style.display = "none";
-                }
-                if (specificTabLinks) {
-                    tablinks = document.getElementsByClassName(specificTabLinks);
-                }
-                if (!specificTabLinks || tablinks == null || tablinks.length == 0) {
-                    tablinks = document.getElementsByClassName("tablinks");
-                }
-                for (i = 0; i < tablinks.length; i++) {
-                    tablinks[i].className = tablinks[i].className.replace(" active", "");
-                    tablinks[i].className = tablinks[i].className.replace("active", "");
-                    tablinks[i].style.height = "";
-                }
-                document.getElementById(idName).style.display = "block";
-
-                // if(!evt.currentTarget){
-                $("#" + idName + "Tab").css("height", "40px");
-                $("#" + idName + "Tab").addClass("active");
-                // }
-                // else{
-                evt.target.style.height = "40px";
-                if (evt.currentTarget) {
-                    evt.currentTarget.className += " active";
-                }
-                // }
-            }
-        }
-
-    </script>
-
 <div>
     <!-- BEGIN HEADER -->
     <!--Anything you want to be on every page, place it in this file-->
     <div class="app">
-        <div id="myLoadPanel" style="vertical-align: middle" dx-load-panel="{
+         <!-- TO DO ANGULAR -->
+        <!-- <div id="myLoadPanel" style="vertical-align: middle" dx-load-panel="{
             shadingColor: 'rgba(0,0,0,0.4)',
             showIndicator: true,
             showPane: true,
             shading: true
             }">
-        </div>
+        </div> -->
     </div>
     <div class="page-header navbar navbar-fixed-top page-content-white" style="z-index:100;">
         <!-- BEGIN HEADER INNER -->
-        <div class="page-header-inner ng-scope" ng-if="vm.userData">
+        <div class="page-header-inner ng-scope" *ngIf="userData">
             <!-- BEGIN LOGO -->
             <div class="page-logo">
-                <a   ng-if="!vm.userData.dmViewerOnly" class="sidebar-toggler">
-                    <span class="glyphicon glyphicon-menu-hamburger" title="{{vm.vari[0].MAIN_MENU}}" />
+                <a   *ngIf="!userData.dmViewerOnly" class="sidebar-toggler">
+                    <span class="glyphicon glyphicon-menu-hamburger" title="{{vari[0].MAIN_MENU}}" ></span>
                 </a>
 
-                <a ui-sref="app.documentviewer.documentviewerquery">
-                    <span class="glyphicon glyphicon glyphicon-open-file" title="{{vm.vari[0].DOCUMENT_VIEWER}}" />
+                <a uiSref="app.documentviewer.documentviewerquery">
+                    <span class="glyphicon glyphicon glyphicon-open-file" title="{{vari[0].DOCUMENT_VIEWER}}" ></span>
                 </a>
-                <a   data-toggle="modal" ng-click="vm.showBusinessUnitInfo()">
-                    <span class="glyphicon glyphicon-info-sign" title="{{vm.vari[0].BUSINESS_UNIT_INFO}}" style="color: white;" />
+                <a   data-toggle="modal" (click)="showBusinessUnitInfo()">
+                    <span class="glyphicon glyphicon-info-sign" title="{{vari[0].BUSINESS_UNIT_INFO}}" style="color: white;" ></span>
                 </a>
-                <a ng-click="vm.updateDocumentTitleDefault()" ng-if="!vm.userData.dmViewerOnly" >
-                    <span class="glyphicon glyphicon-dashboard" title="{{vm.vari[0].DASHBOARD}}" />
+                <a (click)="updateDocumentTitleDefault()" *ngIf="!userData.dmViewerOnly" >
+                    <span class="glyphicon glyphicon-dashboard" title="{{vari[0].DASHBOARD}}"> </span>
                 </a>
-                <!-- <a ui-sref="app.transfer({'workFlow': vm.tabWorkFlow})" target="_blank"> -->
-                <a ng-click="vm.launchNewTab()">
-                    <span class="fa fa-external-link" title="{{vm.vari[0].OPEN_APPLICATION_IN_TAB}}"></span>
+                <!-- <a uiSref="app.transfer({'workFlow': tabWorkFlow})" target="_blank"> -->
+                <a (click)="launchNewTab()">
+                    <span class="fa fa-external-link" title="{{vari[0].OPEN_APPLICATION_IN_TAB}}"></span>
                 </a>
-                <a   ng-click="vm.openClockOnOffModal()" ng-if="vm.userData.businessUnitObj.gBusinessUnitExt.sendLaborChargingDataExt == 'T'">
-                    <span class="glyphicon glyphicon-time" title="{{vm.vari[0].CLOCK_ON_OFF}}"></span>
+                <a   (click)="openClockOnOffModal()" *ngIf="userData.businessUnitObj.gBusinessUnitExt.sendLaborChargingDataExt == 'T'">
+                    <span class="glyphicon glyphicon-time" title="{{vari[0].CLOCK_ON_OFF}}"></span>
                 </a>
             </div>
             <!-- END LOGO -->
@@ -124,22 +59,22 @@
     </form-->
             <!-- END HEADER SEARCH BOX -->
             <!-- BEGIN RESPONSIVE MENU TOGGLER -->
-            <span ng-if="!vm.userData.dmViewerOnly && !vm.userData.restrictSupplier && !vm.userData.restrictCustomer">
-                <span class="logo-title"><b>{{vm.vari[0].WORKFLOW_SELECT}}</b></span>
+            <span *ngIf="!userData.dmViewerOnly && !userData.restrictSupplier && !userData.restrictCustomer">
+                <span class="logo-title"><b>{{vari[0].WORKFLOW_SELECT}}</b></span>
                 &nbsp;&nbsp;&nbsp;&nbsp;
-                <a ng-click="vm.switchApplication('TIPQA')" >
-                    <img ng-if="vm.userData.moduleId == 'TIPQA'" src="images/logo_mine.png" alt="logo" class="logo-default" />
-                    <span class="logo-title" title="{{vm.vari[0].QUALITY_MANAGEMENT_SOLUTION}}">
+                <a (click)="switchApplication('TIPQA')" >
+                    <img *ngIf="userData.moduleId == 'TIPQA'" src="images/logo_mine.png" alt="logo" class="logo-default" />
+                    <span class="logo-title" title="{{vari[0].QUALITY_MANAGEMENT_SOLUTION}}">
                         <b>TIPQA</b>&#174;</span>
                 </a>
                 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
-                <a ng-click="vm.switchApplication('SFE')" >
-                    <img ng-if="vm.userData.moduleId == 'SFE'" src="images/logo_mine.png" alt="logo" class="logo-default" />
-                    <span class="logo-title" title="{{vm.vari[0].SHOP_FLOOR_EXECUTION}}">
+                <a (click)="switchApplication('SFE')" >
+                    <img *ngIf="userData.moduleId == 'SFE'" src="images/logo_mine.png" alt="logo" class="logo-default" />
+                    <span class="logo-title" title="{{vari[0].SHOP_FLOOR_EXECUTION}}">
                         <b>TIPSFE</b>&#174;</span>
                 </a>
-                <span ng-if="vm.companyName"><b>| {{vm.companyName}}</b></span>
-                <a href="javascript:;" class="menu-toggler responsive-toggler" data-toggle="collapse" data-target=".navbar-collapse">
+                <span *ngIf="companyName"><b>| {{companyName}}</b></span>
+                <a class="menu-toggler responsive-toggler" data-toggle="collapse" data-target=".navbar-collapse">
                     <span></span>
                 </a>
             </span>
@@ -150,13 +85,13 @@
                     <!-- BEGIN NOTIFICATION DROPDOWN -->
                     <!-- DOC: Apply "dropdown-dark" class after below "dropdown-extended" to change the dropdown styte -->
                     <li class="dropdown dropdown-extended dropdown-notification" id="header_notification_bar">
-                        <div class="header-user-info">{{vm.userData.firstName}} {{vm.userData.lastName}} | {{vm.userData.vendorName}} - {{vm.userData.restrictSupplier}}
-                            | {{vm.userData.businessUnit}}</div>
+                        <div class="header-user-info">{{userData.firstName}} {{userData.lastName}} | {{userData.vendorName}} - {{userData.restrictSupplier}}
+                            | {{userData.businessUnit}}</div>
                     </li>
                     <!-- END NOTIFICATION DROPDOWN -->
                     <!-- DOC: Apply "dropdown-dark" class after below "dropdown-extended" to change the dropdown styte -->
                     <li class="dropdown dropdown-user">
-                        <a href="javascript:;" class="dropdown-toggle" data-toggle="dropdown" data-hover="dropdown" data-close-others="false" aria-expanded="true"
+                        <a  class="dropdown-toggle" data-toggle="dropdown" data-hover="dropdown" data-close-others="false" aria-expanded="true"
                             id="dropdownAnchor">
                             <i class="icon-settings icon-dark"></i>
                             <!--img alt="" class="img-circle" src="../assets/layouts/layout/img/avatar3_small.jpg">
@@ -166,30 +101,30 @@
                         <ul class="dropdown-menu dropdown-menu-default multi-level">
 
                             <li>
-                                <a   ng-click="vm.openAboutModal()">{{vm.vari[0].ABOUT}}</a>
+                                <a   (click)="openAboutModal()">{{vari[0].ABOUT}}</a>
                             </li>
                             <li>
-                                <a   ng-click="vm.openApplicationHelp()">{{vm.vari[0].APPLICATION_HELP}}</a>
+                                <a   (click)="openApplicationHelp()">{{vari[0].APPLICATION_HELP}}</a>
                             </li>
                             <li>
-                                <a   data-toggle="modal" ng-click="vm.initiateChangeBU()">{{vm.vari[0].CHANGE_BUSINESS_UNIT}}</a>
-                            </li>
-
-                            <li>
-                                <a   ng-click="vm.changeLANG()"> {{vm.vari[0].CHANGE_LANGUAGE}} </a>
+                                <a   data-toggle="modal" (click)="initiateChangeBU()">{{vari[0].CHANGE_BUSINESS_UNIT}}</a>
                             </li>
 
                             <li>
-                                <a   data-toggle="modal" ng-click="vm.cleanData()">{{vm.vari[0].CHANGE_PASSWORD}}</a>
+                                <a   (click)="changeLANG()"> {{vari[0].CHANGE_LANGUAGE}} </a>
+                            </li>
+
+                            <li>
+                                <a   data-toggle="modal" (click)="cleanData()">{{vari[0].CHANGE_PASSWORD}}</a>
                             </li>
                             <li>
-                                <a   ng-click="vm.enableLanguage()">{{vm.vari[0].ENABLE_LANGUAGE}} </a>
+                                <a   (click)="enableLanguage()">{{vari[0].ENABLE_LANGUAGE}} </a>
                             </li>
                             <li>
-                                <a   data-toggle="modal" ng-click="vm.userPreference()">{{vm.vari[0].USER_PREFERENCE}}</a>
+                                <a   data-toggle="modal" (click)="userPreference()">{{vari[0].USER_PREFERENCE}}</a>
                             </li>
                             <li>
-                                <a   ng-click="vm.logout()">{{vm.vari[0].LOGOUT}}</a>
+                                <a   (click)="logout()">{{vari[0].LOGOUT}}</a>
                             </li>
                         </ul>
                     </li>
@@ -197,11 +132,11 @@
             </div>
             <!-- END TOP NAVIGATION MENU -->
         </div>
-        <div class="top-menu" id="loginButton" style="margin-top: 5px" ng-hide="!vm.vari[0].LOGIN_AS_NEW_USER" ng-if="!vm.userData">
-            <button class="btn btn-primary btn-md" type="button" name="button" ng-click="vm.loginButtonClick()">{{vm.vari[0].LOGIN_AS_NEW_USER}}</button>
+        <div class="top-menu" id="loginButton" style="margin-top: 5px" [hidden]="!vari[0].LOGIN_AS_NEW_USER" *ngIf="!userData">
+            <button class="btn btn-primary btn-md" type="button" name="button" (click)="loginButtonClick()">{{vari[0].LOGIN_AS_NEW_USER}}</button>
         </div>
-        <div class="top-menu" id="loginButton" style="margin-top: 5px" ng-hide="vm.vari[0].LOGIN_AS_NEW_USER" ng-if="!vm.userData">
-            <button class="btn btn-primary btn-md" type="button" name="button" ng-click="vm.loginButtonClick()">Login As New User</button>
+        <div class="top-menu" id="loginButton" style="margin-top: 5px" [hidden]="vari[0].LOGIN_AS_NEW_USER" *ngIf="!userData">
+            <button class="btn btn-primary btn-md" type="button" name="button" (click)="loginButtonClick()">Login As New User</button>
         </div>
         <!-- END HEADER INNER -->
     </div>
@@ -212,7 +147,7 @@
     <!-- BEGIN CONTAINER -->
     <div class="page-container">
         <!-- BEGIN SIDEBAR -->
-        <div class="page-sidebar-wrapper main-page-sidebar-wrapper ng-scope" style="position:fixed; z-index: 1000;" id="stickySidebar" ng-if="vm.userData">
+        <div class="page-sidebar-wrapper main-page-sidebar-wrapper ng-scope" style="position:fixed; z-index: 1000;" id="stickySidebar" *ngIf="userData">
             <div class="page-sidebar navbar-collapse ng-scope collapse" style="width: 235px;  background-color: var(--mega-color);" id="leftnavbar" >
                 <!-- BEGIN SIDEBAR MENU -->
                 <!-- DOC: Apply "page-sidebar-menu-light" class right after "page-sidebar-menu" to enable light sidebar menu style(without borders) -->
@@ -226,7 +161,7 @@
 
 
                 <ul id="sideBarMenu" class="page-sidebar-menu" data-keep-expanded="false" data-auto-scroll="true" data-slide-speed="200"
-                    ng-class="{'page-sidebar-menu-closed': settings.layout.pageSidebarClosed}">
+                     [ngClass]="{'page-sidebar-menu-closed': settings.layout.pageSidebarClosed}">
                     <!-- DOC: To remove the search box from the sidebar you just need to completely remove the below "sidebar-search-wrapper" LI element -->
                     <li class="sidebar-search-wrapper">
                         <!-- BEGIN RESPONSIVE QUICK SEARCH FORM -->
@@ -251,14 +186,14 @@
                         <!-- END RESPONSIVE QUICK SEARCH FORM -->
                     </li>
 
-                     <!-- <li class="nav-item" ng-if="vm.userData.moduleId == vm.enums.MODULE_NAME.SFE"> -->
+                     <!-- <li class="nav-item" *ngIf="userData.moduleId == enums.MODULE_NAME.SFE"> -->
                     <!-- Master Data is Global -->
-                    <li class="nav-item side_Menu" ng-if="!vm.userData.restrictSupplier && vm.hasModuleAccess('MD')">
-                        <a ng-click="vm.megaMenu('MASTER_DATA', 'images/icons/favorites.png')" id="masterDataMenuLink">
+                    <li class="nav-item side_Menu" *ngIf="!userData.restrictSupplier && hasModuleAccess('MD')">
+                        <a (click)="megaMenu('MASTER_DATA', 'images/icons/favorites.png')" id="masterDataMenuLink">
                             <span class="left-menu-icon">
                                 <img src="images/icons/favorites.png" title="Master Data">
                             </span>
-                            <span class="title">{{vm.vari[0].MASTER_DATA}}</span>
+                            <span class="title">{{vari[0].MASTER_DATA}}</span>
                         </a>
                     </li>
 
@@ -274,7 +209,7 @@
                                                     <span class="left-menu-icon">
                                                             <img src="images/icons/modules.png" title="Modules">
                                                         </span>
-                                                        <span class="title">{{vm.vari[0].MODULES}}&nbsp;</span>
+                                                        <span class="title">{{vari[0].MODULES}}&nbsp;</span>
 
                                               </a>
                                             </h4>
@@ -286,171 +221,171 @@
 
 
 
-                    <li class="nav-item side_Menu" ng-if="(!vm.userData.restrictSupplier && vm.hasModuleAccess('AC') && vm.userData.licenseInfo.ac)">
-                        <a ng-click="vm.megaMenu('AC', 'images/icons/access_control.png')" id="acMenuLink">
+                    <li class="nav-item side_Menu" *ngIf="(!userData.restrictSupplier && hasModuleAccess('AC') && userData.licenseInfo.ac)">
+                        <a (click)="megaMenu('AC', 'images/icons/access_control.png')" id="acMenuLink">
                             <span class="left-menu-icon">
                                 <img src="images/icons/access_control.png" title="Access Control">
                             </span>
-                            <span class="title">{{vm.vari[0].ACCESS_CONTROL}}</span>
+                            <span class="title">{{vari[0].ACCESS_CONTROL}}</span>
                         </a>
                     </li>
 
                     <!-- TODO: Need to remove true condition from ng-if after APQ module completion -->
-                    <li class="nav-item side_Menu" ng-if="(vm.userData.moduleId != vm.enums.MODULE_NAME.SFE && vm.hasModuleAccess('APQ') && vm.userData.licenseInfo.apq && vm.isAPQEnabled)">
-                        <a ng-click="vm.megaMenu('APQ', 'images/icons/adv_product_quality.png')" id="apqMenuLink">
+                    <li class="nav-item side_Menu" *ngIf="(userData.moduleId != enums.MODULE_NAME.SFE && hasModuleAccess('APQ') && userData.licenseInfo.apq && isAPQEnabled)">
+                        <a (click)="megaMenu('APQ', 'images/icons/adv_product_quality.png')" id="apqMenuLink">
                             <span class="left-menu-icon">
                                 <img src="images/icons/adv_product_quality.png" title="Adv. Product Quality">
                             </span>
-                            <span class="title">{{vm.vari[0].ADV_PRODUCT_QUALITY}}</span>
+                            <span class="title">{{vari[0].ADV_PRODUCT_QUALITY}}</span>
                         </a>
                     </li>
 
                     <li class="nav-item side_Menu"
-                        ng-if="vm.userData.moduleId != vm.enums.MODULE_NAME.SFE && vm.hasModuleAccess('AM') && vm.userData.licenseInfo.am && vm.isAMEnabled">
+                        *ngIf="userData.moduleId != enums.MODULE_NAME.SFE && hasModuleAccess('AM') && userData.licenseInfo.am && isAMEnabled">
                         <!-- TODO Change Back when mega menu has more then 1 Item -->
-                        <a ng-click="vm.megaMenu('AM', 'images/icons/audit_management.png')" id="amMenuLink">
-                        <!-- <a ui-sref="app.auditprocess.auditlist"> -->
+                        <a (click)="megaMenu('AM', 'images/icons/audit_management.png')" id="amMenuLink">
+                        <!-- <a uiSref="app.auditprocess.auditlist"> -->
                             <span class="left-menu-icon">
                                 <img src="images/icons/audit_management.png" title="Audit Management">
                             </span>
-                            <span class="title">{{vm.vari[0].AM}}</span>
+                            <span class="title">{{vari[0].AM}}</span>
                         </a>
                     </li>
-                    <li class="nav-item side_Menu" ng-if="(vm.userData.moduleId != vm.enums.MODULE_NAME.SFE && vm.hasModuleAccess('CM') && vm.userData.licenseInfo.cm && vm.isCMEnabled)">
-                        <a ng-click="vm.megaMenu('CM', 'images/icons/change_management.png')" id="cmMenuLink">
+                    <li class="nav-item side_Menu" *ngIf="(userData.moduleId != enums.MODULE_NAME.SFE && hasModuleAccess('CM') && userData.licenseInfo.cm && isCMEnabled)">
+                        <a (click)="megaMenu('CM', 'images/icons/change_management.png')" id="cmMenuLink">
                             <span class="left-menu-icon">
                                 <img src="images/icons/change_management.png" title="Change Management">
                             </span>
-                            <span class="title">{{vm.vari[0].CHANGE_MANAGEMENT}}</span>
+                            <span class="title">{{vari[0].CHANGE_MANAGEMENT}}</span>
                         </a>
                     </li>
                     <li class="start nav-item side_Menu"
-                        ng-if="vm.userData.moduleId != vm.enums.MODULE_NAME.SFE && vm.hasModuleAccess('CA') && vm.userData.licenseInfo.ca && vm.isCAEnabled">
+                        *ngIf="userData.moduleId != enums.MODULE_NAME.SFE && hasModuleAccess('CA') && userData.licenseInfo.ca && isCAEnabled">
                         <!-- TODO Change Back when mega menu has more then 1 Item -->
-                        <a ng-click="vm.megaMenu('CA', 'images/icons/corrective_action.png')" id="caMenuLink">
-                        <!-- <a ui-sref="app.correctiveaction.calist"> -->
+                        <a (click)="megaMenu('CA', 'images/icons/corrective_action.png')" id="caMenuLink">
+                        <!-- <a uiSref="app.correctiveaction.calist"> -->
                             <span class="left-menu-icon">
                                 <img src="images/icons/corrective_action.png" title="Corrective Action">
                             </span>
-                            <span class="title">{{vm.vari[0].CA}}</span>
+                            <span class="title">{{vari[0].CA}}</span>
                         </a>
                     </li>
-                    <li class="nav-item side_Menu" ng-if="(vm.userData.moduleId != vm.enums.MODULE_NAME.SFE) && vm.hasModuleAccess('CH') && vm.userData.licenseInfo.ch && vm.isCHEnabled">
-                        <a ng-click="vm.megaMenu('CH', 'images/icons/complaint_handling.png')" id="chMenuLink">
+                    <li class="nav-item side_Menu" *ngIf="(userData.moduleId != enums.MODULE_NAME.SFE) && hasModuleAccess('CH') && userData.licenseInfo.ch && isCHEnabled">
+                        <a (click)="megaMenu('CH', 'images/icons/complaint_handling.png')" id="chMenuLink">
                             <span class="left-menu-icon">
                                 <img src="images/icons/complaint_handling.png" title="Complaint Handling">
                             </span>
-                            <span class="title">{{vm.vari[0].COMPLAINT_HANDLING}}</span>
+                            <span class="title">{{vari[0].COMPLAINT_HANDLING}}</span>
                         </a>
                     </li>
-                    <li class="nav-item side_Menu" ng-if="vm.userData.moduleId != vm.enums.MODULE_NAME.SFE && vm.hasModuleAccess('DM') && vm.userData.licenseInfo.dm && vm.isDMEnabled">
-                        <a ng-click="vm.megaMenu('DM', 'images/icons/document_management.png')" id="dmMenuLink">
+                    <li class="nav-item side_Menu" *ngIf="userData.moduleId != enums.MODULE_NAME.SFE && hasModuleAccess('DM') && userData.licenseInfo.dm && isDMEnabled">
+                        <a (click)="megaMenu('DM', 'images/icons/document_management.png')" id="dmMenuLink">
                             <span class="left-menu-icon">
                                 <img src="images/icons/document_management.png" title="Document Management">
                             </span>
-                            <span class="title">{{vm.vari[0].DOCUMENT_MANAGEMENT}}</span>
+                            <span class="title">{{vari[0].DOCUMENT_MANAGEMENT}}</span>
                         </a>
                     </li>
-                    <li class="nav-item side_Menu" ng-if="vm.userData.moduleId != vm.enums.MODULE_NAME.SFE && vm.hasModuleAccess('FME') && vm.userData.licenseInfo.fme && vm.isFMEEnabled">
-                        <a ng-click="vm.megaMenu('FME', 'images/icons/failure_mode_effects.png')" id="fmeMenuLink">
+                    <li class="nav-item side_Menu" *ngIf="userData.moduleId != enums.MODULE_NAME.SFE && hasModuleAccess('FME') && userData.licenseInfo.fme && isFMEEnabled">
+                        <a (click)="megaMenu('FME', 'images/icons/failure_mode_effects.png')" id="fmeMenuLink">
                             <span class="left-menu-icon">
                                 <img src="images/icons/failure_mode_effects.png" title="Failure Mode & Effects">
                             </span>
-                            <span class="title">{{vm.vari[0].FAILURE_MODE_EFFECTS}}</span>
+                            <span class="title">{{vari[0].FAILURE_MODE_EFFECTS}}</span>
                         </a>
                     </li>
-                    <li class="nav-item side_Menu" ng-class="{'ng-hide': vm.userData.restrictSupplier}" ng-if="vm.userData.moduleId != vm.enums.MODULE_NAME.SFE && vm.userData.licenseInfo.gt && vm.isGTEnabled && !vm.disableGT">
-                        <a ng-click="vm.megaMenu('GT', 'images/icons/gage_tool.png')" id="gtMenuLink">
+                    <li class="nav-item side_Menu"  [ngClass]="{'ng-hide': userData.restrictSupplier}" *ngIf="userData.moduleId != enums.MODULE_NAME.SFE && userData.licenseInfo.gt && isGTEnabled && !disableGT">
+                        <a (click)="megaMenu('GT', 'images/icons/gage_tool.png')" id="gtMenuLink">
                             <span class="left-menu-icon">
                                 <img src="images/icons/gage_tool.png" title="Gage Tool">
                             </span>
-                            <span class="title">{{vm.vari[0].GAGE_AND_TOOL_MANAGEMENT}}</span>
+                            <span class="title">{{vari[0].GAGE_AND_TOOL_MANAGEMENT}}</span>
                         </a>
                     </li>
-                    <li class="nav-item side_Menu" ng-if="vm.userData.moduleId != vm.enums.MODULE_NAME.SFE && vm.hasModuleAccess('IP') && vm.userData.licenseInfo.ip && vm.isIPEnabled">
-                        <a ng-click="vm.megaMenu('IP', 'images/icons/ip_inspection.png')" id="ipMenuLink">
+                    <li class="nav-item side_Menu" *ngIf="userData.moduleId != enums.MODULE_NAME.SFE && hasModuleAccess('IP') && userData.licenseInfo.ip && isIPEnabled">
+                        <a (click)="megaMenu('IP', 'images/icons/ip_inspection.png')" id="ipMenuLink">
                             <span class="left-menu-icon">
                                 <img src="images/icons/ip_inspection.png" title="In-Process Inspection">
                             </span>
-                            <span class="title">{{vm.vari[0].IN_PROCESS_INSPECTION}}</span>
+                            <span class="title">{{vari[0].IN_PROCESS_INSPECTION}}</span>
                         </a>
                     </li>
-                    <li class="start nav-item side_Menu" ng-if="vm.userData.moduleId != vm.enums.MODULE_NAME.SFE && vm.hasModuleAccess('NC') && vm.userData.licenseInfo.nc && vm.isNCEnabled" id="ncMenu">
+                    <li class="start nav-item side_Menu" *ngIf="userData.moduleId != enums.MODULE_NAME.SFE && hasModuleAccess('NC') && userData.licenseInfo.nc && isNCEnabled" id="ncMenu">
                         <!-- TODO Change Back when mega menu has more then 1 Item -->
-                        <a ng-click="vm.megaMenu('NC', 'images/icons/nonconformance.png')" id="ncMenuLink">
-                        <!-- <a ui-sref="app.nonconformance.nclist"> -->
+                        <a (click)="megaMenu('NC', 'images/icons/nonconformance.png')" id="ncMenuLink">
+                        <!-- <a uiSref="app.nonconformance.nclist"> -->
                             <span class="left-menu-icon">
                                 <img src="images/icons/nonconformance.png" title="Nonconformance">
                             </span>
-                            <span class="title">{{vm.vari[0].NC}}</span>
+                            <span class="title">{{vari[0].NC}}</span>
                         </a>
                     </li>
-                    <li class="nav-item side_Menu" ng-class="{'ng-hide': !vm.userData.restrictSupplier}" ng-if="(vm.userData.moduleId != vm.enums.MODULE_NAME.SFE) && vm.hasModuleAccess('RI') && vm.userData.licenseInfo.ri && vm.isRIEnabled">
+                    <li class="nav-item side_Menu"  [ngClass]="{'ng-hide': !userData.restrictSupplier}" *ngIf="(userData.moduleId != enums.MODULE_NAME.SFE) && hasModuleAccess('RI') && userData.licenseInfo.ri && isRIEnabled">
                         <!-- TODO Change Back when mega menu has more then 1 Item -->
-                        <a ng-click="vm.megaMenu('RI', 'images/icons/receiving_inspection.png', 'siMenuLink')" id="siMenuLink">
-                        <!-- <a ui-sref="app.sourceinspection.sourcelist"> -->
+                        <a (click)="megaMenu('RI', 'images/icons/receiving_inspection.png', 'siMenuLink')" id="siMenuLink">
+                        <!-- <a uiSref="app.sourceinspection.sourcelist"> -->
                             <span class="left-menu-icon">
                                 <img src="images/icons/receiving_inspection.png" title="Source Inspection">
                             </span>
-                            <span class="title">{{vm.vari[0].SI}}</span>
+                            <span class="title">{{vari[0].SI}}</span>
                         </a>
                     </li>
-                    <li class="nav-item side_Menu" ng-class="{'ng-hide': vm.userData.restrictSupplier}" ng-if="(vm.userData.moduleId != vm.enums.MODULE_NAME.SFE) && vm.hasModuleAccess('RI') && vm.userData.licenseInfo.ri &&  vm.isRIEnabled">
-                        <a ng-click="vm.megaMenu('RI', 'images/icons/receiving_inspection.png','riMenuLink')" id="riMenuLink">
+                    <li class="nav-item side_Menu"  [ngClass]="{'ng-hide': userData.restrictSupplier}" *ngIf="(userData.moduleId != enums.MODULE_NAME.SFE) && hasModuleAccess('RI') && userData.licenseInfo.ri &&  isRIEnabled">
+                        <a (click)="megaMenu('RI', 'images/icons/receiving_inspection.png','riMenuLink')" id="riMenuLink">
                             <span class="left-menu-icon">
-                                <img src="images/icons/receiving_inspection.png" title="{{vm.vari[0].RECEIVING_INSPECTION}}">
+                                <img src="images/icons/receiving_inspection.png" title="{{vari[0].RECEIVING_INSPECTION}}">
                             </span>
-                            <span class="title">{{vm.vari[0].RECEIVING_INSPECTION}}</span>
+                            <span class="title">{{vari[0].RECEIVING_INSPECTION}}</span>
                         </a>
                     </li>
-                    <li class="nav-item side_Menu" ng-if="(vm.userData.moduleId != vm.enums.MODULE_NAME.SFE) && vm.hasModuleAccess('RSK') && vm.userData.licenseInfo.rsk &&  vm.isRSKEnabled">
-                        <a ng-click="vm.megaMenu('RSK', 'images/icons/Risk_Management.png','rskMenuLink')" id="rskMenuLink">
+                    <li class="nav-item side_Menu" *ngIf="(userData.moduleId != enums.MODULE_NAME.SFE) && hasModuleAccess('RSK') && userData.licenseInfo.rsk &&  isRSKEnabled">
+                        <a (click)="megaMenu('RSK', 'images/icons/Risk_Management.png','rskMenuLink')" id="rskMenuLink">
                             <span class="left-menu-icon">
-                                <img src="images/icons/Risk_Management.png" title="{{vm.vari[0].RISK_MANAGEMENT}}">
+                                <img src="images/icons/Risk_Management.png" title="{{vari[0].RISK_MANAGEMENT}}">
                             </span>
-                            <span class="title">{{vm.vari[0].RISK_MANAGEMENT}}</span>
+                            <span class="title">{{vari[0].RISK_MANAGEMENT}}</span>
                         </a>
                     </li>
-                    <li class="nav-item side_Menu" ng-if="vm.userData.moduleId != vm.enums.MODULE_NAME.SFE && vm.hasModuleAccess('SN') && vm.userData.licenseInfo.sn && vm.isSNEnabled">
-                        <a ng-click="vm.megaMenu('SN', 'images/icons/serialized_inspection.png')" id="snMenuLink">
+                    <li class="nav-item side_Menu" *ngIf="userData.moduleId != enums.MODULE_NAME.SFE && hasModuleAccess('SN') && userData.licenseInfo.sn && isSNEnabled">
+                        <a (click)="megaMenu('SN', 'images/icons/serialized_inspection.png')" id="snMenuLink">
                             <span class="left-menu-icon">
                                 <img src="images/icons/serialized_inspection.png" title="Serialized Inspection">
                             </span>
-                            <span class="title">{{vm.vari[0].SERIALIZED_TEST_AND_INSPECTION}}</span>
+                            <span class="title">{{vari[0].SERIALIZED_TEST_AND_INSPECTION}}</span>
                         </a>
                     </li>
-                    <li class="nav-item side_Menu" ng-if="vm.userData.moduleId != vm.enums.MODULE_NAME.SFE && vm.hasModuleAccess('SPC') && vm.userData.licenseInfo.spc && vm.isSPCEnabled">
-                        <a ng-click="vm.megaMenu('SPC', 'images/icons/statistical_process_control.png')" id="spcMenuLink">
+                    <li class="nav-item side_Menu" *ngIf="userData.moduleId != enums.MODULE_NAME.SFE && hasModuleAccess('SPC') && userData.licenseInfo.spc && isSPCEnabled">
+                        <a (click)="megaMenu('SPC', 'images/icons/statistical_process_control.png')" id="spcMenuLink">
                             <span class="left-menu-icon">
                                 <img src="images/icons/statistical_process_control.png" title="Statistical Process Control">
                             </span>
-                            <span class="title">{{vm.vari[0].STATISTICAL_PROCESS_CONTROL}}</span>
+                            <span class="title">{{vari[0].STATISTICAL_PROCESS_CONTROL}}</span>
                         </a>
                     </li>
 
-                    <li class="nav-item side_Menu" ng-if="(vm.userData.moduleId != vm.enums.MODULE_NAME.SFE) && vm.hasModuleAccess('SM') && vm.userData.licenseInfo.sm">
-                        <a ng-click="vm.megaMenu('SM', 'images/icons/supplier_management.png')" id="smMenuLink">
+                    <li class="nav-item side_Menu" *ngIf="(userData.moduleId != enums.MODULE_NAME.SFE) && hasModuleAccess('SM') && userData.licenseInfo.sm">
+                        <a (click)="megaMenu('SM', 'images/icons/supplier_management.png')" id="smMenuLink">
                             <span class="left-menu-icon">
                                 <img src="images/icons/supplier_management.png" title="Supplier Management">
                             </span>
-                            <span class="title">{{vm.vari[0].SUPPLIER_MANAGEMENT}}</span>
+                            <span class="title">{{vari[0].SUPPLIER_MANAGEMENT}}</span>
                         </a>
                     </li>
                     <li class="nav-item side_Menu"
-                        ng-if="vm.hasModuleAccess('TCM') && vm.userData && vm.userData.licenseInfo.tcm && vm.isTCMEnabled && vm.userData.businessUnitObj && vm.userData.businessUnitObj.buIsMasterBu != 'T'">
-                        <a ng-click="vm.megaMenu('TCM', 'images/icons/temperature_controlled_material.png')" id="tcmMenuLink">
+                        *ngIf="hasModuleAccess('TCM') && userData && userData.licenseInfo.tcm && isTCMEnabled && userData.businessUnitObj && userData.businessUnitObj.buIsMasterBu != 'T'">
+                        <a (click)="megaMenu('TCM', 'images/icons/temperature_controlled_material.png')" id="tcmMenuLink">
                             <span class="left-menu-icon">
                                 <img src="images/icons/temperature_controlled_material.png" title="Temperature Controlled Material">
                             </span>
-                            <span class="title">{{vm.vari[0].TEMPERATURE_CONTROLLED_MATERIAL}}</span>
+                            <span class="title">{{vari[0].TEMPERATURE_CONTROLLED_MATERIAL}}</span>
                         </a>
                     </li>
-                    <li class="nav-item side_Menu" ng-if="vm.userData.moduleId != vm.enums.MODULE_NAME.SFE && vm.hasModuleAccess('TM') && vm.userData.licenseInfo.tm && vm.isTMEnabled">
-                        <a ng-click="vm.megaMenu('TM', 'images/icons/training_management.png')" id="tmMenuLink">
+                    <li class="nav-item side_Menu" *ngIf="userData.moduleId != enums.MODULE_NAME.SFE && hasModuleAccess('TM') && userData.licenseInfo.tm && isTMEnabled">
+                        <a (click)="megaMenu('TM', 'images/icons/training_management.png')" id="tmMenuLink">
                             <span class="left-menu-icon">
                                 <img src="images/icons/training_management.png" title="Training Management">
                             </span>
-                            <span class="title">{{vm.vari[0].TRAINING_MANAGEMENT}}</span>
+                            <span class="title">{{vari[0].TRAINING_MANAGEMENT}}</span>
                         </a>
                     </li>
 
@@ -461,11 +396,11 @@
                           <div class="panel-heading" role="tab" id="headingThree">
                                 <li class="nav-item side_Menu">
                             <h4 class="panel-title">
-                              <a class="nav-link nav-toggle collapsed" id ="favMenuLink" role="button" data-toggle="collapse" data-parent="#accordion" href="#collapseThree" aria-expanded="false" aria-controls="collapseThree"  ng-click="vm.linkMenuClicked('favMenuLink')">
+                              <a class="nav-link nav-toggle collapsed" id ="favMenuLink" role="button" data-toggle="collapse" data-parent="#accordion" href="#collapseThree" aria-expanded="false" aria-controls="collapseThree"  (click)="linkMenuClicked('favMenuLink')">
                                     <span class="left-menu-icon">
                                             <img src="images/icons/favorites.png" title="Favorites">
                                         </span>
-                                        <span class="title arrow">{{vm.vari[0].FAVORITES}}</span>
+                                        <span class="title arrow">{{vari[0].FAVORITES}}</span>
 
                               </a>
                             </h4>
@@ -476,29 +411,29 @@
                           <div id="collapseThree" class="panel-collapse collapse" role="tabpanel" aria-labelledby="headingThree">
                             <div class="">
                                 <li class="nav-item side_Menu">
-                                    <a ng-click="vm.manageFavorites()" class="nav-link nav-toggle title"> &lt; {{vm.vari[0].MANAGE_FAVORITES}} &gt; </a>
+                                    <a (click)="manageFavorites()" class="nav-link nav-toggle title"> &lt; {{vari[0].MANAGE_FAVORITES}} &gt; </a>
                                 </li>
-                                <li class="nav-item side_Menu" ng-repeat="fm in vm.selectedFavoriteMenu" ng-if="fm.isAMIAccess">
-                                    <a ng-click="vm.updateDocumentTitle(fm);vm.isAccessForMenuItem(fm)"  >
+                                <li class="nav-item side_Menu" ng-repeat="fm in selectedFavoriteMenu" *ngIf="fm.isAMIAccess">
+                                    <a (click)="updateDocumentTitle(fm);isAccessForMenuItem(fm)"  >
                                         <span class="title">{{fm.name}} </span>
                                     </a>
                                 </li>
                             </div>
                           </div>
                         </div>
-                          <div class="panel panel-default" ng-if="vm.openItemsArray.length > 0">
+                          <div class="panel panel-default" *ngIf="openItemsArray.length > 0">
                             <div class="panel-heading" role="tab" id="headingFour">
 
                                     <li class="nav-item side_Menu">
-                                            <a class="collapsed" role="button" data-toggle="collapse" data-parent="#accordion" href="#collapseFour" aria-expanded="false" aria-controls="collapseFour" id="mruMenuLink" ng-click="vm.linkMenuClicked('mruMenuLink')">
-                                                <span class="title">{{vm.vari[0].MOST_RECENTLY_USED}}</span>
+                                            <a class="collapsed" role="button" data-toggle="collapse" data-parent="#accordion" href="#collapseFour" aria-expanded="false" aria-controls="collapseFour" id="mruMenuLink" (click)="linkMenuClicked('mruMenuLink')">
+                                                <span class="title">{{vari[0].MOST_RECENTLY_USED}}</span>
                                             </a>
                                         </li>
                                 </div>
                           <div id="collapseFour" class="panel-collapse collapse" role="tabpanel" aria-labelledby="headingFour">
                             <div>
-                                <li ng-repeat="openItem in vm.openItemsArray" class="side_Menu">
-                                    <a ng-click="vm.updateDocumentTitle(openItem);vm.navigateTo(openItem.url, openItem.accessType)" data-dismiss="modal" class="nav-link nav-toggle">
+                                <li ng-repeat="openItem in openItemsArray" class="side_Menu">
+                                    <a (click)="updateDocumentTitle(openItem);navigateTo(openItem.url, openItem.accessType)" data-dismiss="modal" class="nav-link nav-toggle">
                                         <span class="left-menu-icon">
                                             <img src="{{openItem.imageUri}}">
                                         </span>
@@ -515,19 +450,19 @@
                       </div>
                       </div>
 
-                    <li class="nav-item side_Menu " id="sfeMenu" ng-if="vm.userData && vm.userData.moduleId == vm.enums.MODULE_NAME.SFE && vm.userData.licenseInfo.sfe && vm.userData.businessUnitObj">
-                        <a ng-click="vm.megaMenu('SFE', 'images/icons/shop_floor_execution.png')">
+                    <li class="nav-item side_Menu " id="sfeMenu" *ngIf="userData && userData.moduleId == enums.MODULE_NAME.SFE && userData.licenseInfo.sfe && userData.businessUnitObj">
+                        <a (click)="megaMenu('SFE', 'images/icons/shop_floor_execution.png')">
                             <span class="left-menu-icon">
                                 <img src="images/icons/shop_floor_execution.png" title="Shop Floor Execution">
                             </span>
-                            <span class="title">{{vm.vari[0].SHOP_FLOOR_EXECUTION}}</span>
+                            <span class="title">{{vari[0].SHOP_FLOOR_EXECUTION}}</span>
                         </a>
                     </li>
-                    <!-- <li class="heading" ng-if="vm.openItemsArray.length > 0">
-                        <h3>{{vm.vari[0].MOST_RECENTLY_USED}}</h3>
+                    <!-- <li class="heading" *ngIf="openItemsArray.length > 0">
+                        <h3>{{vari[0].MOST_RECENTLY_USED}}</h3>
                     </li>
-                    <li ng-repeat="openItem in vm.openItemsArray">
-                        <a ng-click="vm.navigateTo(openItem.url, openItem.accessType)" data-dismiss="modal" class="nav-link nav-toggle">
+                    <li ng-repeat="openItem in openItemsArray">
+                        <a (click)="navigateTo(openItem.url, openItem.accessType)" data-dismiss="modal" class="nav-link nav-toggle">
                             <span class="left-menu-icon">
                                 <img src="{{openItem.imageUri}}">
                             </span>
@@ -542,7 +477,7 @@
         <!-- BEGIN CONTENT -->
         <div class="inner-scroll target-scroll">
             <div class="page-break page-content-wrapper">
-                <div id="pageContent" ng-class="{'page-content gray': vm.userData}">
+                <div id="pageContent"  [ngClass]="{'page-content gray': userData}">
                     <!-- Added in attempt to fix chrome autofill -->
                     <input type="password" autocomplete="new-password" style="visibility: hidden; position: absolute; top: -10000px" />
                     <!-- BEGIN ACTUAL CONTENT -->
@@ -575,11 +510,13 @@
                     </div>
                     <div class="row">
                         <div class="col-md-12" style="min-height: 400px;">
-                            <a ng-click="vm.manageFavorites()" class="nav-link nav-toggle"> &lt; Manage Favorites &gt; </a>
+                            <a (click)="manageFavorites()" class="nav-link nav-toggle"> &lt; Manage Favorites &gt; </a>
                             <ul>
-                                <li ng-repeat="fm in vm.selectedFavoriteMenu" ng-if="fm.isAMIAccess">
-                                    <a data-dismiss="modal" class="nav-link nav-toggle" ng-click="vm.isAccessForMenuItem(fm)"  > {{fm.name}} </a>
-                                </li>
+                                <ng-container *ngFor="let fm of selectedFavoriteMenu">
+                                    <li *ngIf="fm.isAMIAccess">
+                                        <a data-dismiss="modal" class="nav-link nav-toggle" (click)="isAccessForMenuItem(fm)"  > {{fm.name}} </a>
+                                    </li>
+                                  </ng-container>
                             </ul>
                         </div>
                     </div>
@@ -600,45 +537,50 @@
                 <div class="row">
                     <div class="col-md-12" style="min-height: 400px;">
                         <label>Module Filter</label>
-
-                        <select ng-model="vm.selectedModule" ng-options="x for x in vm.module" ng-change="vm.getFavoriteTreeView(vm.selectedModule);"></select>
-
-                        <tiptreelist treelistcontainer="vm.treeViewListGridContainer" treelistconfig="vm.treeListOptions" results="vm.dmTreeGridList"
-                            treelistcanedit="vm.userCanEditFavorites"></tiptreelist>
-                    </div>
+                        <select [(ngModel)]="selectedModule" (change)="getFavoriteTreeView(selectedModule)"
+                                class="form-control">
+                            <option *ngFor="let x of module" [ngValue]="x">{{x}}</option>
+                            </select>
+                        <tip-tree-list
+                            [treeListConfig]="treeListOptions"
+                            [treeListContainer]="treeViewListGridContainer"
+                            [results]="dmTreeGridList">
+                        </tip-tree-list>
+                        </div>
                 </div>
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-sm btn-primary" data-dismiss="modal" ng-click="vm.updateSelectedFavoriteMenu()"> Save</button>
-                <button type="button" class="btn btn-sm btn-default" data-dismiss="modal" ng-click="vm.cancelSelectedFavoriteMenu()">{{vm.vari[0].CANCEL}}</button>
+                <button type="button" class="btn btn-sm btn-primary" data-dismiss="modal" (click)="updateSelectedFavoriteMenu()"> Save</button>
+                <button type="button" class="btn btn-sm btn-default" data-dismiss="modal" (click)="cancelSelectedFavoriteMenu()">{{vari[0].CANCEL}}</button>
             </div>
         </div>
     </div>
 </div>
 
 <!-- Number validation warning model -->
-<div class="modal2" id="warningMessageNumberValidation" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+<!-- TO DO ANGULAR -->
+<!-- <div class="modal2" id="warningMessageNumberValidation" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
     <div class="modal-dialog" role="document" style="margin-top: 160px;">
         <div class="modal-content">
             <div class="modal-body" style="white-space:pre-line;">
-                {{vm.warningMessage}}
+                {{warningMessage}}
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-primary" data-dismiss="modal" ng-click="vm.handleNumberValidation()" ng-attr-title="{{vm.vari[0].OK}}" ><div class="fixed-length" style="width: 30px;">{{vm.vari[0].OK}}</div></button>
+                <button type="button" class="btn btn-primary" data-dismiss="modal" (click)="handleNumberValidation()" attr.title="{{vari[0].OK}}" ><div class="fixed-length" style="width: 30px;">{{vari[0].OK}}</div></button>
             </div>
         </div>
     </div>
-</div>
+</div> -->
 
 <!-- Permission warning model -->
 <div class="modal2" id="warningMessageAMIAccess" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
     <div class="modal-dialog" role="document" style="margin-top: 160px;">
         <div class="modal-content">
             <div class="modal-body" style="white-space:pre-line;">
-                {{vm.warningMessage}}
+                {{warningMessage}}
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-primary" data-dismiss="modal" ng-attr-title="{{vm.vari[0].OK}}" ><div class="fixed-length" style="width: 30px;">{{vm.vari[0].OK}}</div></button>
+                <button type="button" class="btn btn-primary" data-dismiss="modal" attr.title="{{vari[0].OK}}" ><div class="fixed-length" style="width: 30px;">{{vari[0].OK}}</div></button>
             </div>
         </div>
     </div>
@@ -649,11 +591,11 @@
     <div class="modal-dialog" role="document" style="margin-top: 160px;">
         <div class="modal-content">
             <div class="modal-body" style="white-space:pre-line;">
-                {{vm.warningMessage}}
+                {{warningMessage}}
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-primary" data-dismiss="modal" ng-attr-title="{{vm.vari[0].YES}}" ng-click="vm.switchApplication('', true)"><div class="fixed-length" style="width: 30px;">{{vm.vari[0].YES}}</div></button>
-                <button type="button" class="btn btn-primary" data-dismiss="modal" ng-attr-title="{{vm.vari[0].NO}}"><div class="fixed-length" style="width: 30px;">{{vm.vari[0].NO}}</div></button>
+                <button type="button" class="btn btn-primary" data-dismiss="modal" attr.title="{{vari[0].YES}}" (click)="switchApplication('', true)"><div class="fixed-length" style="width: 30px;">{{vari[0].YES}}</div></button>
+                <button type="button" class="btn btn-primary" data-dismiss="modal" attr.title="{{vari[0].NO}}"><div class="fixed-length" style="width: 30px;">{{vari[0].NO}}</div></button>
             </div>
         </div>
     </div>
@@ -666,49 +608,53 @@
             <div class="modal-body">
                 <div class="container-fluid">
                     <div class="row">
-                        <div class="col-md-6" ng-if="!vm.isGtMenu">
-                            <h2> {{vm.megaMenuItem.megaMenu.heading}} </h2>
+                        <div class="col-md-6" *ngIf="!isGtMenu">
+                            <h2> {{megaMenuItem.megaMenu.heading}} </h2>
                         </div>
-                        <div class="col-md-4" ng-if="vm.isGtMenu">
-                            <h2> {{vm.megaMenuItem.megaMenu.heading}} </h2>
+                        <div class="col-md-4" *ngIf="isGtMenu">
+                            <h2> {{megaMenuItem.megaMenu.heading}} </h2>
                         </div>
-                        <div class="col-md-2" ng-if="vm.isGtMenu">
+                        <div class="col-md-2" *ngIf="isGtMenu">
                             <div class="pull-right">
-                                <button class="btn btn-primary" ng-click="vm.selectAssetTypeStockRoom()">{{vm.vari[0].SELECT_TOOL_TYPE}}</button>
+                                <button class="btn btn-primary" (click)="selectAssetTypeStockRoom()">{{vari[0].SELECT_TOOL_TYPE}}</button>
                             </div>
                         </div>
-                        <div class="col-sm-2" ng-if="vm.isGtMenu">
+                        <div class="col-sm-2" *ngIf="isGtMenu">
                             <div class="pull-right">
-                                <label ng-attr-title="{{vm.vari[0].TOOL_TYPE}}">{{vm.vari[0].TOOL_TYPE}}</label>
+                                <label attr.title="{{vari[0].TOOL_TYPE}}">{{vari[0].TOOL_TYPE}}</label>
                             </div>
                         </div>
-                        <div class="col-sm-1" ng-if="vm.isGtMenu">
+                        <div class="col-sm-1" *ngIf="isGtMenu">
                             <div class="pull-left">
-                                <input type="text" class="form-control" style="width: 60px;" ng-model="vm.userData.gtData.gtype" readonly>
+                                <input type="text" class="form-control" style="width: 60px;" [(ngModel)]="userData.gtData.gtype" readonly>
                             </div>
                         </div>
-                        <div class="col-sm-2" ng-if="vm.isGtMenu">
+                        <div class="col-sm-2" *ngIf="isGtMenu">
                             <div class="pull-right">
-                                <label ng-attr-title="{{vm.vari[0].STOCK_ROOM}}">{{vm.vari[0].STOCK_ROOM}}</label>
+                                <label attr.title="{{vari[0].STOCK_ROOM}}">{{vari[0].STOCK_ROOM}}</label>
                             </div>
                         </div>
-                        <div class="col-sm-1" ng-if="vm.isGtMenu">
+                        <div class="col-sm-1" *ngIf="isGtMenu">
                             <div class="pull-left">
-                                <input type="text" class="form-control" style="width: 60px;" ng-model="vm.userData.gtData.stockRoom" readonly>
+                                <input type="text" class="form-control" style="width: 60px;" [(ngModel)]="userData.gtData.stockRoom" readonly>
                             </div>
                         </div>
-                            <!-- <label>{{vm.vari[0].SELECTED_TOOL_TYPE}}</label>
-                            <select ng-model="vm.selectedStockRoom" class="form-control" ng-options="option as (vm.vari[0].GT_TYPE + ' - '+ option.gtype + '; ' +vm.vari[0].STOCK_ROOM + ' - '+ option.stockRoom) for option in vm.gtStockRoomList track by option.gtsnGroup" ng-change="vm.loadMenuItemAccessByStockRoom()"></select> -->
+                            <!-- <label>{{vari[0].SELECTED_TOOL_TYPE}}</label>
+                            <select [(ngModel)]="selectedStockRoom" class="form-control" ng-options="option as (vari[0].GT_TYPE + ' - '+ option.gtype + '; ' +vari[0].STOCK_ROOM + ' - '+ option.stockRoom) for option in gtStockRoomList track by option.gtsnGroup" ng-change="loadMenuItemAccessByStockRoom()"></select> -->
                     </div>
                     <div class="row">
-                        <div class="col-md-3" style="min-height: 450px;" ng-repeat="menu in vm.megaMenuItem.megaMenu.menuItem">
+                        <div class="col-md-3" style="min-height: 450px;" *ngFor="menu in megaMenuItem.megaMenu.menuItem">
                             <label>{{menu.menuName}}</label>
-                            <ul class="list-unstyled" ng-repeat="ul in menu.ul" ng-if="menu.ul">
-                                <label ng-if="ul.name">{{ul.name}}</label>
-                                <li ng-repeat="li in ul.li" ng-if="li.isVisible">
-                                    <a ui-sref="{{li.url}}({ accessType: li.accessType, module: li.module })" ng-click="vm.updateDocumentTitle(li);vm.updateOpenItems(li, li.accessType);" data-dismiss="modal" class="nav-link nav-toggle"> {{li.name}} </a>
+                            <ng-container *ngFor="ul in menu.ul">
+                            <ul class="list-unstyled" *ngIf="menu.ul">
+                                <label *ngIf="ul.name">{{ul.name}}</label>
+                                <ng-container *ngFor="li in ul.li">
+                                <li *ngIf="li.isVisible">
+                                    <a uiSref="{{li.url}}({ accessType: li.accessType, module: li.module })" (click)="updateDocumentTitle(li);updateOpenItems(li, li.accessType);" data-dismiss="modal" class="nav-link nav-toggle"> {{li.name}} </a>
                                 </li>
+                                </ng-container>
                             </ul>
+                            </ng-container>
                         </div>
                     </div>
                 </div>
@@ -724,10 +670,10 @@
     <div class="modal-dialog" role="document" style="margin-top: 160px;">
         <div class="modal-content">
             <div class="modal-body" style="white-space:pre-line;">
-                {{vm.vari[0].NO_ACCESS_TO_DM}}
+                {{vari[0].NO_ACCESS_TO_DM}}
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-primary" data-dismiss="modal" ng-attr-title="{{vm.vari[0].OK }}"><div class="fixed-length" style="width: 30px;">{{vm.vari[0].OK }}</div></button>
+                <button type="button" class="btn btn-primary" data-dismiss="modal" attr.title="{{vari[0].OK }}"><div class="fixed-length" style="width: 30px;">{{vari[0].OK }}</div></button>
             </div>
         </div>
     </div>
@@ -740,24 +686,46 @@
         <div class="modal-content">
             <div class="modal-header">
                 <span>
-                    <label class="wrap-lablel" style="width:80px;" ng-attr-title="{{vm.vari[0].BUSINESS_UNIT_INFO}}">{{vm.vari[0].BUSINESS_UNIT_INFO}}</label>
-                    <img ng-hide="vm.userData.businessUnitObj.reportHeaderImage == null || vm.domain.currentBuRecord.businessUnitObj == '' " class="img-responsive center-block" ng-src="data:image/*;base64,{{vm.userData.businessUnitObj.reportHeaderImage}}" id="bu-header-image" style="max-height:100px;"/>
+                    <label class="wrap-lablel" style="width:80px;" attr.title="{{vari[0].BUSINESS_UNIT_INFO}}">{{vari[0].BUSINESS_UNIT_INFO}}</label>
+                    <img [hidden]="userData.businessUnitObj.reportHeaderImage == null || domain.currentBuRecord.businessUnitObj == '' " class="img-responsive center-block" [src]="'data:image/*;base64,' + userData.businessUnitObj.reportHeaderImage" id="bu-header-image" style="max-height:100px;"/>
                 </span>
             </div>
             <div class="modal-body" style="height: calc(100% - 220px);">
                 <div class="row margin-btn-rows" style="height: 95%;">
-                    <div id="buInfoContainer" dx-html-editor="vm.getEditorConfigBuConfig()"></div>
-                    <attachmentbar class="dropdown" settings="vm.buHomeScreenAttachSettings" save-parent=""></attachmentbar>
+                    <div id="buInfoContainer" dx-html-editor="getEditorConfigBuConfig()"></div>
+                    <tip-attachment-bar #buHomeScreenAttach
+                        [vari]="vari"
+                        [(settings)]="buHomeScreenAttachSettings"
+                    ></tip-attachment-bar>
                 </div>
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-primary" data-dismiss="modal" ng-attr-title="{{vm.vari[0].OK}}">
-                    <div class="fixed-length" style="width: 30px;">{{ vm.vari[0].OK }}</div>
+                <button type="button" class="btn btn-primary" data-dismiss="modal" attr.title="{{vari[0].OK}}">
+                    <div class="fixed-length" style="width: 30px;">{{ vari[0].OK }}</div>
                 </button>
             </div>
         </div>
     </div>
 </div>
+
+
+<!--Download File-->
+<tip-download-file [vari]="vari[0]"></tip-download-file>
+
+<!--Sfe multiple operation clock-->
+<tip-sfe-multi-op-clock [vari]="vari[0]">  </tip-sfe-multi-op-clock>
+
+<!--Clock On/Off-->
+<tip-sfe-clock [lang]="vari[0]"></tip-sfe-clock>
+
+<!-- Asset Type Stock Room selection -->
+<asset-type-stock-room-select [lang]="vari[0]" (onOkClicked)="assetTypeStockRoomSelectGridClickOK($event, $event)"></asset-type-stock-room-select>
+
+<!--Operation find form-->
+<tip-operation-find-form [lang]="vari[0]" (onOkClicked)="selectOperationFind($event)"></tip-operation-find-form>
+
+
+ <!-- TO DO ANGULAR -->
 <!--Change language Modal-->
 <div ng-include="'./app/common/html/admin/userpref/changeLanguage.html'"></div>
 <!--Enable language Modal-->
@@ -781,29 +749,15 @@
 <!-- Clock warning modal -->
 <div ng-include="'./app/common/html/sfe/clockONOFFhandler.html'"></div>
 
-<!--Operation find form-->
-<tipoperationfindform lang="vm.vari[0]" pagescope="vm"></tipoperationfindform>
-
 <!--commenting it out because popTheMotdPopUp is now migrated to angular.
 uncomment it when can use migrated popTheMotdPopUp. -->
 <!-- MOTD -->
-<!-- <themotdpopup lang='vm.vari[0]' pagescope='vm' ng-if="vm.motdPopUpLoaded"></themotdpopup> -->
-j
-<!-- Asset Type Stock Room selection -->
-<tipassettypestockroomselect lang="vm.vari[0]" pagescope="vm"></tipassettypestockroomselect>
+<!-- <themotdpopup lang='vari[0]' pagescope='vm' *ngIf="motdPopUpLoaded"></themotdpopup> -->
 
 <!--Modal Help-->
-<tiphelpform lang="vm.vari[0]" pagescope="vm"></tiphelpform>
+<!-- <tiphelpform lang="vari[0]" pagescope="vm"></tiphelpform> -->
 
-<!--Download File-->
-<tipdownloadfile lang="vm.vari[0]" pagescope="vm"></tipdownloadfile>
-
-<!--Sfe multiple operation clock-->
-<tipsfemultiopclock lang='vm.vari[0]' pagescope='vm'></tipsfemultiopclock>
-
-<!--Clock On/Off-->
-<tipsfeclock lang='vm.vari[0]' pagescope='vm' style="z-index: 1080;"></tipsfeclock>
-
+<motd-popup *ngIf="motdPopUpComponent.componentLoaded"></motd-popup>
 <script>
  $('.panel-collapse').on('show.bs.collapse', function () {
     $(this).siblings('.panel-heading').addClass('active');

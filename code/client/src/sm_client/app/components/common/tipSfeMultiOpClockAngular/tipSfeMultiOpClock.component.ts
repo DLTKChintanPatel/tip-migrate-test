@@ -138,9 +138,9 @@ export class TipSfeMultiOpClockComponent implements OnInit {
         });
     }
 
-    openMultiOpClockWarningModal(): void {
+    openMultiOpClockWarningModal(gridData): void {
         $log.info("SOFT-UM-003 modal");
-        this.multipleOperationClockOnWarningGridData = this.gridData ? this.gridData : [];
+        this.multipleOperationClockOnWarningGridData = gridData ? gridData : [];
         this.multipleOperationClockOnWarningGridConfig = this.getMultipeOperationClockOnWarningGridConfig();
         showModal('#multipleOperationClockOnWarning');
         this.firstLoad = true;
