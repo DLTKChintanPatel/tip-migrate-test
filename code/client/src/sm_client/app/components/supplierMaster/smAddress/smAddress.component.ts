@@ -110,7 +110,7 @@ export class SmAddressComponent extends SupplierMasterCommonController implement
                 this.getSiteDetailsList();
             }
 
-            if (this.domain.currentSupplier.businessUnit != this.userData.businessUnit || this.domain.currentSupplier.rstatus != 'A') {
+            if (this.domain.currentSupplier.businessUnit != this.userData.businessUnit || this.domain.currentSupplier.rStatus != 'A') {
                 this.domain.setSupplierReadOnly(true);
                 this.setScreenViewOnly();
             } else {
@@ -142,7 +142,7 @@ export class SmAddressComponent extends SupplierMasterCommonController implement
                 this.loadUILayout();
                 this.assignViewDataSources(this.criticalView, this.adminDrawerView);
             }
-            if (this.domain.currentSupplier.businessUnit != this.userData.businessUnit || this.domain.currentSupplier.rstatus != 'A') {
+            if (this.domain.currentSupplier.businessUnit != this.userData.businessUnit || this.domain.currentSupplier.rStatus != 'A') {
                 this.domain.setSupplierReadOnly(true);
                 this.setScreenViewOnly();
             } else {
@@ -786,7 +786,7 @@ export class SmAddressComponent extends SupplierMasterCommonController implement
         } else if (this.smRecord && this.smRecord.gvendorSitesPk) {
             let params: SiteDetailsCreateOrUpdateRequestDTO = lodash.cloneDeep(this.smRecord);
             params.rstatus = 'I'; // We don't actually delete, just mark inactive
-            params.srCategory = this.domain.currentSupplier.srCategory;
+            params.srCategory = this.domain.currentSupplier.SrCategory;
             params.isReportsUpdating = "F";
             params.isSmUpdating = "T";
             params.vnumber = this.domain.currentSupplier.supplier;
@@ -814,7 +814,7 @@ export class SmAddressComponent extends SupplierMasterCommonController implement
         if (this.validateSiteCode() && this.validateRequiredField() && this.validateContactsOnSave()) {
             this.smRecord.businessUnit = this.smRecord.businessUnit ? this.smRecord.businessUnit : this.userData.businessUnit;
             let smRecordParams: SiteDetailsCreateOrUpdateRequestDTO = lodash.cloneDeep(this.smRecord);
-            smRecordParams.srCategory = this.domain.currentSupplier.srCategory;
+            smRecordParams.srCategory = this.domain.currentSupplier.SrCategory;
             smRecordParams.vnumber = this.domain.currentSupplier.supplier;
             if (this.addressList.length && (this.addressIdx > -1) && this.smRecord.useForReports != this.addressList[this.addressIdx].useForReports) {
                 smRecordParams.isReportsUpdating = "T";
@@ -1120,7 +1120,7 @@ export class SmAddressComponent extends SupplierMasterCommonController implement
         this.smRecord.siteCode = '';
         this.smRecord.businessUnit = this.domain.supplierBusinessUnit;
         this.smRecord.useForReports = 'F';
-        this.smRecord.rstatus = 'A';
+        this.smRecord.rStatus = 'A';
         this.smRecord.iacDCageCode = 'F';
         this.smRecord.iacLbAnsiTi220 = 'F';
         this.smRecord.iacLdDoDaac = 'F';
@@ -1145,7 +1145,7 @@ export class SmAddressComponent extends SupplierMasterCommonController implement
         // SrSetup for default contact info
         let params: SrCategoryRequestDTO = {
             "businessUnit":     this.domain.supplierBusinessUnit,
-            "supplierCategory": this.domain.currentSupplier.srCategory
+            "supplierCategory": this.domain.currentSupplier.SrCategory
         };
         this.supplierMasterService.getSrSetup(params).subscribe(data => {
             $log.info("getSrSetup result", data);

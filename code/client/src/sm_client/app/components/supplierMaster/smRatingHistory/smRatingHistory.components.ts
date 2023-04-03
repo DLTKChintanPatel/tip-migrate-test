@@ -16,19 +16,23 @@ import { showModal } from "src/sm_client/app/utils/htmlComponentUtils";
 import { TipUiSortableOptions } from "../../tipBasicComponents/tip-ui-sortable/tip-ui-sortable.component";
 import { uiLayoutUtils } from "src/sm_client/app/utils/uiLayoutUtils";
 import lodash from "lodash";
+import { DataSegmentFindFormComponent } from "../../common/findFormAngular/dataSegmentFindForm/dataSegmentFindForm.component";
+import { SupplierRatingDTO } from "src/sm_client/app/common/dataservice/dto/supplierRatingDTO.model";
+import { TipGridConfig } from "../../tipBasicComponents/grid/grid.types";
+import { SupplierListResultDTO } from "src/sm_client/app/common/dataservice/dto/supplierListResultDTO.model";
 
 @Component({
     templateUrl: './smRatingHistory.html',
     selector: 'sm-rating-history'
 })
 export class SmRatingHistoryComponent extends SupplierMasterCommonController implements OnInit, OnDestroy, AfterViewInit {
-    lookUp: any;
-    currentRating: any;
+    
+    currentRating: SupplierRatingDTO;
     smListGridContainer: string;
     smListGenericName: string;
     smRatingHistoryGridContainer: string;
     smRatingHistGenericName: string;
-    smRatingHistoryGridConfig: any;
+    smRatingHistoryGridConfig: TipGridConfig<SupplierRatingDTO>;
     @ViewChild('smRatingHistoryGrid') smRatingHistoryGrid: GridComponent;
     smRatingHistoryGridHelper: GridHelper;
     pivotGridHelper: TipPivotGridHelper;
@@ -48,10 +52,10 @@ export class SmRatingHistoryComponent extends SupplierMasterCommonController imp
     individualView: TipQaUiElement[] = [];
     historyHeader: TipQaUiElement[] = [];
     performClickOk: (warningMess?: string) => void;
-    smRatingHistoryGridData: any;
+    smRatingHistoryGridData: SupplierRatingDTO[];
     showRatingHistoryDetailView: boolean;
     receiving: boolean;
-    updating: any;
+    updating: boolean;
     sortableOptionsSMDrawer: TipUiSortableOptions;
     sortableOptionsHistoryHeaderView: TipUiSortableOptions;
     sortableOptionsIndividualView: TipUiSortableOptions;
@@ -68,12 +72,16 @@ export class SmRatingHistoryComponent extends SupplierMasterCommonController imp
     sortableOptionsPoPercentageView: TipUiSortableOptions;
     isSmRatingViewOnly: boolean;
     gridCanEdit: boolean;
-    suppliermasterSelectedRow: any;
+    suppliermasterSelectedRow: SupplierListResultDTO;
+    lookUp: any;
     userCanEdit: boolean;
     stateName: string;
     pivotGridContainer: string;
     pivotGridGenericName: string;
     pivotGridConfig: any;
+    @ViewChild(DataSegmentFindFormComponent) set dataSegmentFindFormInit(element: DataSegmentFindFormComponent) {
+        this.dataSegmentFindForm.componentSetter(element);
+    }
 
     constructor(public domain: SupplierMasterDomainNew, public tipSharedService: TipSharedService,
         public notificationService: NotificationService,
@@ -109,7 +117,7 @@ export class SmRatingHistoryComponent extends SupplierMasterCommonController imp
             self.loadRatingHistoryGrid();
         });
         this.subscribeToEventQueueService(this.domain, "SUPPLIER_CHANGED", () => {
-            if ( self.domain.currentSupplier.businessUnit != self.userData.businessUnit || self.domain.currentSupplier.rstatus != 'A') {
+            if ( self.domain.currentSupplier.businessUnit != self.userData.businessUnit || self.domain.currentSupplier.rStatus != 'A') {
                 self.domain.setSupplierReadOnly(true);
                 self.setScreenViewOnly();
             } else {
@@ -140,14 +148,14 @@ export class SmRatingHistoryComponent extends SupplierMasterCommonController imp
 
     }
 
-    activate() {
+    activate(): void {
         super.activate();
         this.lookUp = {};
         this.currentRating = {};
         this.applyMenuItemAccess();
     }
 
-    getRatingHistoryGridConfig() {
+    getRatingHistoryGridConfig(): TipGridConfig<SupplierRatingDTO> {
         let gridConfig = GridComponent.getGridDefaultConfig(this.smRatingHistoryGridContainer, true);
         gridConfig['columns'] = this.smRatingHistoryService.getListGridColumns(this.vari[0]);
         gridConfig['editing'] = {
@@ -211,7 +219,7 @@ export class SmRatingHistoryComponent extends SupplierMasterCommonController imp
         return gridConfig;
     }
 
-    loadRatingHistoryGrid() {
+    loadRatingHistoryGrid(): void {
         $log.info('loadRatingHistoryGrid');
         let params = {
             "supplier":                 this.domain.currentSupplierNumber,
@@ -258,7 +266,6 @@ export class SmRatingHistoryComponent extends SupplierMasterCommonController imp
         }
     }
 
-
     getSortableOptionsProperties(viewName: string): TipUiSortableOptions {
         return {
             "receive":     () => {
@@ -286,7 +293,7 @@ export class SmRatingHistoryComponent extends SupplierMasterCommonController imp
     }
 
     /** initUISortingOptions sets the bootstrap ui-sortable options. these allow ui fields to be dragged and dropped. */
-    initUISortingOptions() {
+    initUISortingOptions(): void {
         this.sortableOptionsSMDrawer = this.getSortableOptionsProperties("adminDrawerView");
         this.sortableOptionsHistoryHeaderView = this.getSortableOptionsProperties("historyHeader");
         this.sortableOptionsIndividualView = this.getSortableOptionsProperties("individualView");
@@ -307,7 +314,10 @@ export class SmRatingHistoryComponent extends SupplierMasterCommonController imp
         // No Nothing. Added to complete generic Structure.
     }
 
-    assignViewDataSources(historyHeader, individualView, ratingOverall, ratingDelivery, ratingQuality, riDeliveryPieces, riDeliveryLots, riQualityPieces, riQualityLots, ncRating, caRating, poRatingQty, poRatingPct, adminDrawerView) {
+    assignViewDataSources(historyHeader: TipQaUiElement[], individualView: TipQaUiElement[], ratingOverall: TipQaUiElement[], 
+        ratingDelivery: TipQaUiElement[], ratingQuality: TipQaUiElement[], riDeliveryPieces: TipQaUiElement[], riDeliveryLots: TipQaUiElement[], 
+        riQualityPieces: TipQaUiElement[], riQualityLots: TipQaUiElement[], ncRating: TipQaUiElement[], caRating: TipQaUiElement[], poRatingQty: TipQaUiElement[], 
+        poRatingPct: TipQaUiElement[], adminDrawerView: TipQaUiElement[]): void {
         $log.info('assignViewDataSources');
         uiLayoutUtils.setEmptyDataSourceIfNullAndDefaultValues(historyHeader);    // non-collapsed
         uiLayoutUtils.setEmptyDataSourceIfNullAndDefaultValues(individualView);   // Blended - Rating Last Calculated
@@ -332,13 +342,13 @@ export class SmRatingHistoryComponent extends SupplierMasterCommonController imp
         this.lookUp = uiLayoutUtils.createAndLoadLookUpMap(combinedArrayOfAllSection);
     }
 
-    loadSMCurrentRatingData() {
+    loadSMCurrentRatingData(): void {
         $log.info('loadSMCurrentRatingData');
         this.loadUILayoutRatingHist();
         this.assignViewDataSources(this.historyHeader, this.individualView, this.ratingOverall, this.ratingDelivery, this.ratingQuality, this.riDeliveryPieces, this.riDeliveryLots, this.riQualityPieces, this.riQualityLots, this.ncRating, this.caRating, this.poRatingQty, this.poRatingPct, this.adminDrawerView);
     }
 
-    defaultUiFields() {
+    defaultUiFields(): void {
         this.adminDrawerView = [
 
         ];
@@ -1065,7 +1075,7 @@ export class SmRatingHistoryComponent extends SupplierMasterCommonController imp
         ];
     }
 
-    applyMenuItemAccess() {
+    applyMenuItemAccess(): void {
         /*Based on menu item access set following flag
           For accessType == "E" default permissions will apply*/
         let accessType = lodash.get(this, 'userData.menuAccessMap.SRfrmSupplier3.accessType');
@@ -1075,7 +1085,7 @@ export class SmRatingHistoryComponent extends SupplierMasterCommonController imp
     }
 
     /**Set screen in view only mode */
-    setScreenViewOnly() {
+    setScreenViewOnly(): void {
         this.isSmRatingViewOnly = true;
         this.gridCanEdit = false;
     }

@@ -89,8 +89,8 @@ export class SmPartStatusComponent extends SupplierMasterCommonController implem
         this.gridCanEdit = !this.isSmPartStatusViewOnly;
         this.applyMenuItemAccess();
 
-        this.subscribeToEventQueueService(this.domain, 'SITE_CODE_CHANGED', () => {
-            if (this.domain.currentSupplier.businessUnit != this.userData.businessUnit || this.domain.currentSupplier.rstatus != 'A') {
+        this.subscribeToEventQueueService(this.domain, 'SITE_CODE_CHANGED',() => {
+            if (this.domain.currentSupplier.businessUnit != this.userData.businessUnit || this.domain.currentSupplier.rStatus != 'A') {
                 this.domain.setSupplierReadOnly(true);
                 this.setScreenViewOnly();
             } else {
@@ -108,8 +108,8 @@ export class SmPartStatusComponent extends SupplierMasterCommonController implem
             this.loadSMPartStatusGrid();
         });
 
-        this.subscribeToEventQueueService(this.domain, 'SUPPLIER_CHANGED', () => {
-            if (this.domain.currentSupplier.businessUnit != this.userData.businessUnit || this.domain.currentSupplier.rstatus != 'A') {
+        this.subscribeToEventQueueService(this.domain, 'SUPPLIER_CHANGED',() => {
+            if (this.domain.currentSupplier.businessUnit != this.userData.businessUnit || this.domain.currentSupplier.rStatus != 'A') {
                 this.domain.setSupplierReadOnly(true);
                 this.setScreenViewOnly();
             } else {
@@ -171,7 +171,7 @@ export class SmPartStatusComponent extends SupplierMasterCommonController implem
 
     loadSMPartStatusGrid(): void {
         let partStatusRequestDTO: PartStatusRequestDTO = {
-            "srCategory":               this.domain.currentSupplier.srCategory,
+            "srCategory":               this.domain.currentSupplier.SrCategory,
             "businessUnit":             this.domain.currentSupplier.businessUnit,
             "supplierNumber":           this.domain.currentSupplierNumber,
             "siteCode":                 this.userData.businessUnitObj.activateSupplierBySiteCode == 'T' ? this.domain.getCurrentSiteCode() : this.userData.businessUnitObj.defaultSiteCode,

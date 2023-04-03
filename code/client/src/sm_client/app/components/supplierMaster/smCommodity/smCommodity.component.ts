@@ -80,8 +80,8 @@ export class SmCommodityComponent extends SupplierMasterCommonController impleme
         this.loadCommCodeList();
         this.activate();
 
-        this.subscribeToEventQueueService(this.domain, 'SITE_CODE_CHANGED', () => {
-            if (this.domain.currentSupplier.businessUnit != this.userData.businessUnit || this.domain.currentSupplier.rstatus != 'A') {
+        this.subscribeToEventQueueService(this.domain, 'SITE_CODE_CHANGED',() => {
+            if (this.domain.currentSupplier.businessUnit != this.userData.businessUnit || this.domain.currentSupplier.rStatus != 'A') {
                 this.domain.setSupplierReadOnly(true);
                 this.setScreenViewOnly();
                 if (this.domain.rwChange) {
@@ -102,8 +102,8 @@ export class SmCommodityComponent extends SupplierMasterCommonController impleme
             this.loadSMCommodityGrid();
         });
 
-        this.subscribeToEventQueueService(this.domain, 'SUPPLIER_CHANGED', () => {
-            if (this.domain.currentSupplier.businessUnit != this.userData.businessUnit || this.domain.currentSupplier.rstatus != 'A') {
+        this.subscribeToEventQueueService(this.domain, 'SUPPLIER_CHANGED',() => {
+            if (this.domain.currentSupplier.businessUnit != this.userData.businessUnit || this.domain.currentSupplier.rStatus != 'A') {
                 this.domain.setSupplierReadOnly(true);
                 this.setScreenViewOnly();
                 if (this.domain.rwChange) {

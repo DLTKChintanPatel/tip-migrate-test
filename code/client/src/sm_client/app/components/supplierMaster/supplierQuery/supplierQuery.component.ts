@@ -21,6 +21,7 @@ import { uiLayoutUtils } from "src/sm_client/app/utils/uiLayoutUtils";
 import { GRID_CONTAINERS_GENERIC_NAMES } from "../../common/enums-angular";
 import { TipGridConfig } from "../../tipBasicComponents/grid/grid.types";
 import { TipPivotGridConfig } from "../../tipBasicComponents/tip-pivot-grid/tip-pivot-grid.types";
+import { SupplierListResultDTO } from "src/sm_client/app/common/dataservice/dto/supplierListResultDTO.model";
 
 
 @Component({
@@ -35,15 +36,13 @@ export class SupplierQueryComponent extends SupplierMasterCommonController imple
     smListGridContainer: string;
     smListGenericName: string;
     caTypeListGridContainer: string;
-    vnumbers: any;
+    vnumbers: string;
     firstLoad: boolean;
     pivotGridConfig: TipPivotGridConfig = {};
     smListGridConfig: any;
-    fromState: any;
     loadPivotGrid: boolean;
     pivotGridContainer: string;
     pivotGridGenericName: string;
-    smDataLabels: any;
     counter: number;
     gridCanEdit: boolean;
     smRecord: any;
@@ -74,7 +73,6 @@ export class SupplierQueryComponent extends SupplierMasterCommonController imple
         this.caTypeListGridContainer = 'caTypeListGridContainer';
         this.vnumbers = this.userData.suppliers;
         this.firstLoad = true;
-        this.pivotGridConfig = null;
         this.domain.setSupplierSelected(false);
         $log.info("domain.supplierSelected: " + this.domain.supplierSelected);
         let self = this;
@@ -82,8 +80,6 @@ export class SupplierQueryComponent extends SupplierMasterCommonController imple
         this.loadPivotGrid = true;
         this.pivotGridContainer = this.enums.SUPPLIER_MASTER_LIST_PIVOT_CONTAINER;
         this.pivotGridGenericName = this.enums.SUPPLIER_MASTER_LIST_PIVOT_GENERIC_NAME;
-
-        this.smDataLabels = {};
         this.counter = 1;
 
         this.gridCanEdit = true;
@@ -138,7 +134,7 @@ export class SupplierQueryComponent extends SupplierMasterCommonController imple
         }, 100);
     }
 
-    getListGridConfig(): TipGridConfig<any> {
+    getListGridConfig(): TipGridConfig<SupplierListResultDTO> {
         let self = this;
         let gridConfig = GridComponent.getGridDefaultConfig(this.smListGridContainer, true);
         gridConfig.columns = this.supplierQueryService.getSupplierQueryGridColumnsT(this.vari[0], this.userData.activateSupplierBySiteCode);
@@ -180,7 +176,7 @@ export class SupplierQueryComponent extends SupplierMasterCommonController imple
                     super.getSupplierSites();
                     self.domain.setCurrentSupplierNumber(self.smRowData.supplier);
                     self.domain.setSupplierBusinessUnit(self.smRowData.businessUnit);
-                    self.domain.setSupplierReadOnly((self.smRowData.businessUnit == self.userData.businessUnit && self.smRowData.rstatus == 'A') ? false : true);
+                    self.domain.setSupplierReadOnly((self.smRowData.businessUnit == self.userData.businessUnit && self.smRowData.rStatus == 'A') ? false : true);
                     self.getSrSetupRecord(self.smRowData).then(data => self.domain.setSrSetup(data));
                 }
             }
@@ -223,7 +219,7 @@ export class SupplierQueryComponent extends SupplierMasterCommonController imple
                         $log.info("domain.supplierSelected: " + self.domain.supplierSelected);
                         self.domain.setCurrentSupplierNumber(self.smRowData.supplier);
                         self.domain.setSupplierBusinessUnit(self.smRowData.businessUnit);
-                        self.domain.setSupplierReadOnly((self.smRowData.businessUnit == self.userData.businessUnit && self.smRowData.rstatus == 'A') ? false : true);
+                        self.domain.setSupplierReadOnly((self.smRowData.businessUnit == self.userData.businessUnit && self.smRowData.rStatus == 'A') ? false : true);
                         setTimeout(() => {
                             self.getSrSetupRecord(self.smRowData).then(data => self.domain.setSrSetup(data));
                         }, 360);
@@ -248,17 +244,17 @@ export class SupplierQueryComponent extends SupplierMasterCommonController imple
     }
 
     defaultSuppliers(): void {
-        this.dataService.getDefaultVNumbers().then(data => { // !: Change
-            $log.info("defaultSuppliers: " + data.data);
+        this.angularDataService.getDefaultVNumbers().subscribe(data =>{
+            $log.info("defaultSuppliers: " + data);
             if ( data ) {
-                $log.info("vnumbers: " + data.data.vnumbers.length);
-                this.dataService.getUser().getUserData().suppliers = data.data.vnumbers;
+                $log.info("vnumbers: " + data.vnumbers.length);
+                this.dataService.getUser().getUserData().suppliers = data.vnumbers;
                 $log.info("suppliers: " + this.dataService.getUser().getUserData().suppliers.length);
             }
         });
     }
 
-    navigateToGeneralTab(smRecord): void {
+    navigateToGeneralTab(smRecord: SupplierListResultDTO): void {
         super.setHeaderInfo(smRecord);
         this.navigateToFirstAvailable(smRecord);
     }
@@ -307,10 +303,10 @@ export class SupplierQueryComponent extends SupplierMasterCommonController imple
                                 self.domain.setCurrentSupplier(self.domain.supplierList[0]);
                                 self.domain.setSupplierSelected(true);
                             } else {
-                                self.domain.setCurrentSupplier('UNKNOWN');
+                                self.domain.setCurrentSupplier({});
                                 self.domain.setSupplierSelected(false);
                             }
-                            self.domain.setDomainData(self.smListGridData);
+                            self.domain.setDomainData(self.smListGridData[0]);
                         }
                         setTimeout(() => {
                             self.loadPivotGrid = true;
@@ -342,7 +338,7 @@ export class SupplierQueryComponent extends SupplierMasterCommonController imple
                     this.domain.setCurrentSupplier(this.domain.supplierList[0]);
                     this.domain.setSupplierSelected(true);
                 } else {
-                    this.domain.setCurrentSupplier('UNKNOWN');
+                    this.domain.setCurrentSupplier({});
                     this.domain.setSupplierSelected(false);
                 }
             }
@@ -354,7 +350,7 @@ export class SupplierQueryComponent extends SupplierMasterCommonController imple
             if (this.domain.currentSupplier) {
                 let dataGrid = this.getGridInstance();
                 if ( dataGrid ) {
-                    dataGrid.selectRows(this.domain.currentSupplier, false);
+                    dataGrid.selectRows([this.domain.currentSupplier], false);
                 }
             }
         }
@@ -362,30 +358,6 @@ export class SupplierQueryComponent extends SupplierMasterCommonController imple
 
     getGridInstance() {
         return  this.smListGrid.getGridInstance();
-    }
-
-    populateCodes(): void {
-        var lang = this.vari[0];
-
-        this.smDataLabels.smSupplierName = lang.SUPPLIER_NAME;
-        this.smDataLabels.smSupplierType = lang.SUPPLIER_TYPE;
-        this.smDataLabels.smSRCategory = lang.SR_CATEGORY;
-        this.smDataLabels.smParentSupplier = lang.PARENT_SUPPLIER;
-        this.smDataLabels.smSubtierSupplier = lang.SUBTIER_SUPPLIER;
-        this.smDataLabels.smSupplierStatus = lang.SM_SUPPLIER_STATUS;
-        this.smDataLabels.smMRPStatus = lang.SM_MRP_STATUS;
-        this.smDataLabels.smProcessCode = lang.PROCESS_CODE;
-        this.smDataLabels.smCommodityCode = lang.COMMODITY_CODE;
-        this.smDataLabels.smCity = lang.CITY;
-        this.smDataLabels.smState = lang.STATE;
-        this.smDataLabels.smZip = lang.ZIP;
-        this.smDataLabels.smPartNumber = lang.PART_NUMBER;
-        this.smDataLabels.smDUNSNumber = lang.DUNS_NUMBER;
-        this.smDataLabels.smCageCode = lang.CAGE_CODE;
-        this.smDataLabels.smBusinessUnit = lang.BUSINESS_UNIT;
-        this.smDataLabels.smSiteCode = lang.SITE_CODE;
-        this.smDataLabels.smHostId = lang.HOST_ID;
-        this.smDataLabels.smCapabilityCode = lang.CAPABILITY_CODE;
     }
 
     loadGVendor(): Promise<any> {
@@ -410,14 +382,14 @@ export class SupplierQueryComponent extends SupplierMasterCommonController imple
                     this.smRecord.appliesToFracas = data.data.appliesToFracas;
                     this.smRecord.fromHost = data.data.fromHost;
                     this.smRecord.vstatus = data.data.vstatus;
-                    this.smRecord.rstatus = data.data.rstatus;
+                    this.smRecord.rStatus = data.data.rStatus;
                     this.smRecord.supplierStatus = data.data.supplierStatus;
                     this.smRecord.businessUnit = data.data.businessUnit;
                     this.smRecord.dateLastLogin = data.data.dateLastLogin;
                     this.smRecord.lastReceipt = data.data.VLastRec;
 
                     // super.setHeaderInfo(this.smRecord);
-                    if ( this.smRecord.businessUnit == this.userData.businessUnit && this.smRecord.rstatus == 'A') {
+                    if ( this.smRecord.businessUnit == this.userData.businessUnit && this.smRecord.rStatus == 'A') {
                         this.domain.setSupplierReadOnly(false);
                     } else {
                         this.domain.setSupplierReadOnly(true);

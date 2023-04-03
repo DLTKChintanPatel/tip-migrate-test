@@ -42,8 +42,6 @@ export class SupplierMasterComponent extends SupplierMasterCommonController impl
         this.activateBySiteCode = this.userData.businessUnitObj.activateSupplierBySiteCode == 'T' ? true : false;
         super.activate();
 
-        let self = this;
-
         this.getSuppliers();
 
         this.getPwadmin();
@@ -61,7 +59,7 @@ export class SupplierMasterComponent extends SupplierMasterCommonController impl
 
     viewReactivateButton(): boolean {
         let canReactivate = false;
-        if (this.domain.getCurrentSupplier() && this.domain.getCurrentSupplier().businessUnit == this.userData.businessUnit && this.domain.getCurrentSupplier().rstatus == 'I') {
+        if (this.domain.getCurrentSupplier() && this.domain.getCurrentSupplier().businessUnit == this.userData.businessUnit && this.domain.getCurrentSupplier().rStatus == 'I') {
             canReactivate = true;
         }
         return canReactivate;
@@ -78,7 +76,7 @@ export class SupplierMasterComponent extends SupplierMasterCommonController impl
                     this.warningMessage = data.message;
                     this.uiRouter.stateService.go('error', { "data": this.warningMessage });
                 } else {
-                    this.domain.getCurrentSupplier().rstatus = 'A';
+                    this.domain.getCurrentSupplier().rStatus = 'A';
                     this.domain.dispatchEvent('SUPPLIER_CHANGED');
                 }
             });
@@ -241,7 +239,7 @@ export class SupplierMasterComponent extends SupplierMasterCommonController impl
                 this.domain.getCurrentSiteCode(),
                 this.userData.businessUnit,
                 this.userData.businessUnitObj.activateSupplierBySiteCode == 'T',
-                this.domain.getCurrentSupplier().srCategory);
+                this.domain.getCurrentSupplier().SrCategory);
         });
     }
 }

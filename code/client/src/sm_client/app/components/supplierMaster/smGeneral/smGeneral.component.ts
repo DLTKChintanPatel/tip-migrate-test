@@ -10,7 +10,7 @@ import { TipQaUiElement } from "../../tipBasicComponents/tip-qa-ui/tip-qa-ui.typ
 import { TipUiSortableOptions } from "../../tipBasicComponents/tip-ui-sortable/tip-ui-sortable.component";
 import { SupplierMasterService } from "../supplierMaster.svc";
 import { SupplierMasterCommonController } from "../supplierMasterCommon.controller";
-import { SupplierMasterDomainNew } from "../supplierMasterNew.domain";
+import { SupplierListResultDTOExt, SupplierMasterDomainNew } from "../supplierMasterNew.domain";
 import { LoadLayoutRequestDTO } from "src/sm_client/app/common/dataservice/dto/loadLayoutRequestDTO.model";
 import { SmGeneralService } from "./smGeneral.svc";
 import { showModal } from "src/sm_client/app/utils/htmlComponentUtils";
@@ -42,15 +42,14 @@ import { GVendorRequestDTO } from "src/sm_client/app/common/dataservice/dto/gVen
 import { SrQicRanks } from "src/sm_client/app/common/dataservice/domain/srQicRanks.model";
 import { SupplierCategoryDomain } from "../../supplierCategory/supplierCategory.domain";
 import { TipQaUiComponent } from "../../tipBasicComponents/tip-qa-ui/tip-qa-ui.component";
+import { SupplierListResultDTO } from "src/sm_client/app/common/dataservice/dto/supplierListResultDTO.model";
 
 @Component({
     templateUrl: './smGeneral.html',
     selector: 'sm-general'
 })
 export class SmGeneralComponent extends SupplierMasterCommonController implements OnInit, OnDestroy, AfterViewInit {
-    smLineItem: any;
-    smRecord: any;
-    smGeneralData: any;
+    smGeneralData: SupplierListResultDTOExt;
     criticalView: TipQaUiElement[] = [];
     standardView: TipQaUiElement[] = [];
     quantityView: TipQaUiElement[] = [];
@@ -76,6 +75,8 @@ export class SmGeneralComponent extends SupplierMasterCommonController implement
     updating: boolean;
     tempCurrSiteCode: string;
     stateName: string;
+    smLineItem: any;
+    smRecord: any;
     @ViewChild(TipAdminUiDrawerComponent) adminUiDrawer: TipAdminUiDrawerComponent;
     infoDrillDown = new LazyLoadedChildHelper<TipInfoDrilldownComponent>();
     supplierFindForm = new LazyLoadedChildHelper<SupplierFindFormComponent>();
@@ -140,7 +141,7 @@ export class SmGeneralComponent extends SupplierMasterCommonController implement
         this.subscribeToEventQueueService(this.domain, "SUPPLIER_CHANGED", () => {
             this.loadGVendor();
             this.loadSMGeneralData();
-            if (this.domain.currentSupplier.businessUnit != this.userData.businessUnit || this.domain.currentSupplier.rstatus != 'A') {
+            if (this.domain.currentSupplier.businessUnit != this.userData.businessUnit || this.domain.currentSupplier.rStatus != 'A') {
                 this.domain.setSupplierReadOnly(true);
                 this.setScreenViewOnly();
             } else {
@@ -158,7 +159,7 @@ export class SmGeneralComponent extends SupplierMasterCommonController implement
         this.subscribeToEventQueueService(this.domain, "SITE_CODE_CHANGED", () => {
             this.loadGVendor();
             this.loadSMGeneralData();
-            if (this.domain.currentSupplier.businessUnit != this.userData.businessUnit || this.domain.currentSupplier.rstatus != 'A') {
+            if (this.domain.currentSupplier.businessUnit != this.userData.businessUnit || this.domain.currentSupplier.rStatus != 'A') {
                 this.domain.setSupplierReadOnly(true);
                 this.setScreenViewOnly();
             } else {
@@ -268,7 +269,7 @@ export class SmGeneralComponent extends SupplierMasterCommonController implement
     }
 
         /** initUISortingOptions sets the bootstrap ui-sortable options. these allow ui fields to be dragged and dropped. */
-    initUISortingOptions() {
+    initUISortingOptions(): void {
         this.sortableOptionsSMDrawer = this.getSortableOptionsProperties("adminDrawerView")
         this.sortableOptionsCriticalView = this.getSortableOptionsProperties("criticalView")
         this.sortableOptionsQuantityView = this.getSortableOptionsProperties("quantityView");
@@ -752,7 +753,7 @@ export class SmGeneralComponent extends SupplierMasterCommonController implement
                     "pymntYrToDateAmt":         this.smRecord.paymentYearToDate,
                     "businessUnit":             this.smRecord.businessUnit,
                     "fromHost":                 this.smRecord.fromHost,
-                    "rstatus":                  this.smRecord.rstatus,
+                    "rstatus":                  this.smRecord.rStatus,
                     "supplierStatus":           this.smRecord.supplierStatus,
                     "comments":                 this.smRecord.comments,
                     "manageSupplierBySiteCode": this.userData.businessUnitObj.activateSupplierBySiteCode == 'T' ? true : false,
@@ -1317,7 +1318,7 @@ export class SmGeneralComponent extends SupplierMasterCommonController implement
         this.smRecord.supplierName = data.vname;
 
         if (this.userData.businessUnitObj.activateSupplierBySiteCode === 'T' && this.domain.currentSupplier) {
-            this.smRecord.mrp_Status = this.domain.currentSupplier.mrp_Status;
+            this.smRecord.mrp_Status = this.domain.currentSupplier.MRP_Status;
             this.smRecord.supplierStatus = this.domain.currentSupplier.supplierStatus || "U";
         } else {
             this.smRecord.mrp_Status = data.vstatus;
@@ -1335,7 +1336,7 @@ export class SmGeneralComponent extends SupplierMasterCommonController implement
         this.smRecord.appliesToFracas = data.appliesToFracas;
         this.smRecord.fromHost = data.fromHost;
         this.smRecord.vstatus = data.vstatus;
-        this.smRecord.rstatus = data.rstatus;
+        this.smRecord.rStatus = data.rstatus;
         this.smRecord.businessUnit = data.businessUnit;
         this.smRecord.isSupplierSubtier = data.isVendorSubtier;
 
@@ -1394,7 +1395,7 @@ export class SmGeneralComponent extends SupplierMasterCommonController implement
 
     setDefaultValues(): void {
         this.smRecord.vstatus = 'U';
-        this.smRecord.rstatus = 'A';
+        this.smRecord.rStatus = 'A';
         this.smRecord.businessUnit = this.userData.businessUnit;
         this.smRecord.attachmentGrp = 0;
         this.smRecord.appliesToFracas = 'F';
@@ -1427,9 +1428,9 @@ export class SmGeneralComponent extends SupplierMasterCommonController implement
         }
         this.smRecord.isCommentsRevised = "F";
         this.domain.setCurrentSiteCode(this.tempCurrSiteCode);
-        }
+    }
 
-        onNotificationRatingChange(bindValue, id) {
+    onNotificationRatingChange(bindValue, id): void {
 
     }
 

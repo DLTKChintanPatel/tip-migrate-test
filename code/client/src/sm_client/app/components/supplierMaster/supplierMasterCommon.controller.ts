@@ -4,7 +4,7 @@ import { TipSharedService } from "../../sharedTools/tipSharedService.service";
 import BaseComponentController from "../baseComponent.controller";
 import { MessageDialogBoxAngularService } from "../messageDialogBoxAngular/messageDialogBoxAngular.service";
 import { SupplierMasterService } from "./supplierMaster.svc";
-import { SupplierMasterDomainNew } from "./supplierMasterNew.domain";
+import { SupplierListResultDTOExt, SupplierMasterDomainNew } from "./supplierMasterNew.domain";
 import $log from 'hlog';
 import { INFO_DRILLDOWN_TYPE, MESSAGE_DIALOG_BOX } from "../common/enums-angular";
 import { CustomElementDataDTO } from "../../common/dataservice/dto/customElementDataDTO.model";
@@ -42,7 +42,7 @@ export interface SrCategoryList extends SrCategoryDTO {
 
 export class SupplierMasterCommonController extends BaseComponentController {
     messageDialogBoxService: MessageDialogBoxAngularService;
-    currentSupplier: any;
+    currentSupplier: SupplierListResultDTOExt;
     activateBySiteCode: boolean;
     siteCodes: string[];
     currentSiteCode: string;
@@ -134,7 +134,7 @@ export class SupplierMasterCommonController extends BaseComponentController {
         this.domain.setCurrentSiteCode(newSup.siteCode ? newSup.siteCode : (this.userData.businessUnitObj.activateSupplierBySiteCode !== 'T' ? this.userData.businessUnitObj.defaultSiteCode : ""));
         this.domain.setCurrentSupplierNumber(newSup.supplier);
         this.domain.setSupplierBusinessUnit(newSup.businessUnit);
-        this.domain.setSupplierReadOnly((newSup.businessUnit == this.userData.businessUnit && newSup.rstatus == 'A') ? false : true);
+        this.domain.setSupplierReadOnly((newSup.businessUnit == this.userData.businessUnit && newSup.rStatus == 'A') ? false : true);
     }
 
     deepCopy(arr: any): any[] {
@@ -157,14 +157,14 @@ export class SupplierMasterCommonController extends BaseComponentController {
     }
 
     //Set the header information using jQuery.
-    setHeaderInfo(smRecord: any): void {
-        $("#headerMrpStatus").text(smRecord.mrp_Status);
+    setHeaderInfo(smRecord: SupplierListResultDTO): void {
+        $("#headerMrpStatus").text(smRecord.MRP_Status);
         $("#headerSuppStatus").text(smRecord.supplierStatus);
         $("#headerBusinessUnit").text(smRecord.businessUnit);
         $("#SM_LAST_RECEIPT").text(smRecord.lastReceipt);
     }
 
-    navigateToFirstAvailable(params: any): void {
+    navigateToFirstAvailable(params: SupplierListResultDTO): void {
         if (this.domain.accessMap.tsGeneralInfo7) {
             this.uiRouter.stateService.go('app.suppliermaster.smgeneral', params);
         } else if (this.domain.accessMap.tsAddress7 ) {
@@ -188,7 +188,6 @@ export class SupplierMasterCommonController extends BaseComponentController {
         }
         return 0;
     }
-
 
     checkUserPermission(module: string): string {
         let permName = "SR" + module;
@@ -294,7 +293,7 @@ export class SupplierMasterCommonController extends BaseComponentController {
     }
 
         /**Call this function for each custom element */
-    prepareElementToDisplay(customElement: CustomElementDTO, isReadOnly: boolean): void {
+    prepareElementToDisplay(customElement: CustomElementDTO, isReadOnly: boolean): TipQaUiElement {
         const elementToView: TipQaUiElement = customElement as unknown as TipQaUiElement;
         elementToView.id = elementToView.elementId;
         elementToView.isRequired = customElement.isRequired === "T" ? true : false;
@@ -309,6 +308,25 @@ export class SupplierMasterCommonController extends BaseComponentController {
             elementToView.typeCodeSetup = true;
             elementToView.typeCodeChangeEvent = () => {
                 //this.updateCmType(); TODO-Change
+                switch (this.name) {
+                    case "smGeneral":
+                        this.updateSMGeneral();
+                        break;
+                    case "smAddress":
+                        this.updateSMAddress();
+                        break;
+                    case "smReportSetup":
+                        this.updateSMReportSetup();
+                        break;
+                    case "smSurveyResults":
+                        this.updateSMSurveyResults();
+                        break;
+                    case "smCurrentRating":
+                        this.updateSMCurrentRating();
+                        break;
+                    default:
+                        break;
+                }
             };
         }
         if (elementToView.elementType === 'timeControlled') {
@@ -345,6 +363,8 @@ export class SupplierMasterCommonController extends BaseComponentController {
             elementToView.attachmentSettings = this.getAttachmentSettings(isReadOnly);
             elementToView.attachmentSaveEvent = this.dataModified.bind(this);
         }
+
+        return elementToView;
     }
 
     dataModified(): void {
@@ -522,7 +542,6 @@ export class SupplierMasterCommonController extends BaseComponentController {
         return Promise.resolve([]);
     }
 
-
     updateRecordsToElementsRelation(): void {
         let elementSpecData: ElementSpecificDataDTO[] = [];
         for (let element of this.lookUpUIElementById.keys()) {
@@ -600,50 +619,55 @@ export class SupplierMasterCommonController extends BaseComponentController {
     }
     
     /**Called when user click on Add Data segment from Sr Category setup */
+
     addDataSegment(): void {
-        let findFormParams = {
-            "appliesTo": "SR"
-        };
-        //TODO:! openDataSegmentFindForm(this, false, findFormParams, this.timeout);
+        this.dataSegmentFindForm.loadComponent()
+            .then(element => {
+                let findFormParams = {
+                    "appliesTo": "SR"
+                };
+                element.showFindForm(findFormParams, false, false, false, true);
+            });
     }
 
     /**Called when user click on Ok button in data segment find form*/
     dataSegmentFindFormGridClickOK(selectedRow: DataSegmentFindFormEvent): void {
         let selectedElements = selectedRow.length > 0 ? selectedRow : null;
-        // if (selectedElements) {
-        //     for (let i = 0; i < selectedElements.length; i++) {
-        //         let duplicateElement = this.lookUpUIElementById[selectedElements[i].elementId];
-        //         if (duplicateElement) {
-        //             this.messageDialogBoxService.show(this.vari[0].DUPLICATE_DATA_SEGMENT_IN_TAB, MESSAGE_DIALOG_BOX.OK);
-        //         } else {
-        //             let newElementToAdd = angular.copy(selectedElements[i]);
-        //             this.prepareElementToDisplay(newElementToAdd, true);
-        //             this.adminDrawerView.push(newElementToAdd);
-        //             this.lookUpUIElementById[newElementToAdd.id] = newElementToAdd;
-        //             this.hasCustomElement = true;
-        //             this.isCustomElementUpdated = true;
-        //             switch (this.name) {
-        //                 case "smGeneral":
-        //                     this.updateSMGeneral(this);
-        //                     break;
-        //                 case "smAddress":
-        //                     this.updateSMAddress(this);
-        //                     break;
-        //                 case "smReportSetup":
-        //                     this.updateSMReportSetup(this);
-        //                     break;
-        //                 case "smSurveyResults":
-        //                     this.updateSMSurveyResults(this);
-        //                     break;
-        //                 case "smCurrentRating":
-        //                     this.updateSMCurrentRating(this);
-        //                     break;
-        //                 default:
-        //                     break;
-        //             }
-        //         }
-        //     }
-        // }
+        if (selectedElements) {
+            for (let i = 0; i < selectedElements.length; i++) {
+                let duplicateElement = this.lookUpUIElementById.get(selectedElements[i].elementId);
+                if (duplicateElement) {
+                    this.messageDialogBoxService.show(this.vari[0].DUPLICATE_DATA_SEGMENT_IN_TAB, MESSAGE_DIALOG_BOX.OK);
+                } else {
+                    let newElement = lodash.cloneDeep(selectedElements[i]);
+                    let newElementToAdd = this.prepareElementToDisplay(newElement, true);
+                    this.adminDrawerView.push(newElementToAdd);
+                    this.lookUpUIElementById.set(newElementToAdd.id, newElementToAdd);
+                    this.hasCustomElement = true;
+                    this.isCustomElementUpdated = true;
+                }
+            }
+        }
+    }
+
+    updateSMGeneral() {
+        // Place Holder for General tab.
+    }
+
+    updateSMAddress() {
+        // Place Holder for Address Tab.
+    }
+
+    updateSMReportSetup() {
+        // Place Holder for Report Setup Tab.
+    }
+
+    updateSMSurveyResults() {
+        // Place Holder for Survey Results Tab.
+    }
+
+    updateSMCurrentRating() {
+        // Place Holder for Current Rating Tab.
     }
 
     handleValidationErrors(message: string, ignoreUiElements?: boolean): Record<string, string> {

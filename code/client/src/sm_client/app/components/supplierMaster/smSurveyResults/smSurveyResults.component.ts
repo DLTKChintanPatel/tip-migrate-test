@@ -1,4 +1,4 @@
-import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
+import { AfterViewInit, Component, OnDestroy, OnInit, QueryList, ViewChild, ViewChildren } from "@angular/core";
 import lodash from "lodash";
 import { FindFormSurveyApprovalListRequestDTO } from "src/sm_client/app/common/dataservice/dto/findFormSurveyApprovalListRequestDTO.model";
 import { LoadLayoutRequestDTO } from "src/sm_client/app/common/dataservice/dto/loadLayoutRequestDTO.model";
@@ -25,6 +25,9 @@ import { SupplierCategoryDomain } from "../../supplierCategory/supplierCategory.
 import { TipZoomMemoFormComponent } from "../../common/tipZoomMemoForm/tipZoomMemoForm.component";
 import { SurveyApprovalFindFormComponent } from "../../common/findFormAngular/surveyApprovalFindForm/surveyApprovalFindForm.component";
 import { LazyLoadedChildHelper } from "src/sm_client/app/sharedTools/LazyLoadedChildHelper";
+import { DataSegmentFindFormComponent } from "../../common/findFormAngular/dataSegmentFindForm/dataSegmentFindForm.component";
+import { TipAttachmentBarComponent } from "../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
+import { TipQaUiComponent } from "../../tipBasicComponents/tip-qa-ui/tip-qa-ui.component";
 
 @Component({
     templateUrl: './smSurveyResults.html',
@@ -49,9 +52,13 @@ export class SmSurveyResultsComponent extends SupplierMasterCommonController imp
     zoomElement: TipQaUiElement;
     goingToStateWithoutSaving: string;
     @ViewChild(TipAdminUiDrawerComponent) adminUiDrawer: TipAdminUiDrawerComponent;
+    @ViewChild(DataSegmentFindFormComponent) set dataSegmentFindFormInit(element: DataSegmentFindFormComponent) {
+        this.dataSegmentFindForm.componentSetter(element);
+    }
     stateName: string;
     userCanEdit: boolean;
     internalUser: boolean;
+    @ViewChildren(TipQaUiComponent) elementComponentList: QueryList<TipQaUiComponent>;
     @ViewChild(TipZoomMemoFormComponent) zoomMemoForm: TipZoomMemoFormComponent;
     surveyApprovalFindForm = new LazyLoadedChildHelper<SurveyApprovalFindFormComponent>();
     @ViewChild(SurveyApprovalFindFormComponent) set surveyApprovalFindFormInit(element: SurveyApprovalFindFormComponent) {
@@ -106,7 +113,7 @@ export class SmSurveyResultsComponent extends SupplierMasterCommonController imp
 
         this.subscribeToEventQueueService(this.domain, "SUPPLIER_CHANGED", () => {
             $log.info("SMSurveyResults SUPPLIER_CHANGED");
-            if (self.domain.currentSupplier.businessUnit != self.userData.businessUnit || self.domain.currentSupplier.rstatus != 'A') {
+            if (self.domain.currentSupplier.businessUnit != self.userData.businessUnit || self.domain.currentSupplier.rStatus != 'A') {
                 self.domain.setSupplierReadOnly(true);
                 self.setScreenViewOnly();
             } else {
@@ -236,6 +243,7 @@ export class SmSurveyResultsComponent extends SupplierMasterCommonController imp
                         this.setScreenViewOnly();
                     }
                     this.updateViews();
+                    this.loadUILayout();
                 }
             });
     }
@@ -691,6 +699,7 @@ export class SmSurveyResultsComponent extends SupplierMasterCommonController imp
                 this.loadCustomElementsData(this.smRecord, false);
                 this.updateViews();
                 this.domain.allAttachmentBarSettings = this.getAllAttachmentBarSettings();
+                this.domain.allAttachmentBarComponents = uiLayoutUtils.getAllAttachmentBarComponents(this.elementComponentList);
             });
         });
     }
@@ -840,7 +849,7 @@ export class SmSurveyResultsComponent extends SupplierMasterCommonController imp
 
     setScreenViewOnly(): void {
         this.isSmViewOnly = true;
-        let combinedArrayOfAllSection = [ this.criticalView, this.adminDrawerView ];
+        let combinedArrayOfAllSection = [ this.criticalView, this.adminDrawerView, this.auditResultsView ];
         uiLayoutUtils.setScreenViewOnly(combinedArrayOfAllSection);
     }
 
@@ -849,7 +858,7 @@ export class SmSurveyResultsComponent extends SupplierMasterCommonController imp
         this.zoomMemoForm.openZoomMemoForm(element)
     }
 
-    drilldownSurveyBy() {
+    drilldownSurveyBy(): void {
         this.showInfoDrillDown(this.vari[0].SURVEY_BY, {
             drilldownType: this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO,
             drilldownValue: this.smRecord.surveyBy,
@@ -857,13 +866,13 @@ export class SmSurveyResultsComponent extends SupplierMasterCommonController imp
         });
     }
 
-    openSurveyApprovalFind() {
+    openSurveyApprovalFind(): void {
         this.surveyApprovalFindForm.loadComponent().then(element => {
              element.showFindForm();
         })
      }
  
-     surveyApprovalFindFormGridClickOK(selectedRow) {
+     surveyApprovalFindFormGridClickOK(selectedRow): void {
          if (selectedRow != null) {
             this.smRecord.appClass = selectedRow[0].appClass;
             this.dataModified();         }
@@ -912,11 +921,11 @@ export class SmSurveyResultsComponent extends SupplierMasterCommonController imp
                             .then(response => {
                                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                                     if (this.goingToStateWithoutSaving) {
-                                        // cancelAttachmentBars(this.domain.allAttachmentBarSettings).then(() => {
+                                        TipAttachmentBarComponent.cancelAttachmentBars(this.domain.allAttachmentBarComponents).then(() => {
                                             this.domain.dataEdited = false;
                                             this.domain.isCreating = false;
                                             this.uiRouter.stateService.go(this.goingToStateWithoutSaving, {});
-                                        // });
+                                        });
                                     }
                                 }
                             });

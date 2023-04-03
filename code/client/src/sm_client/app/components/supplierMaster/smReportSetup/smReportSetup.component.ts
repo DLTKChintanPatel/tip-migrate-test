@@ -1,9 +1,7 @@
-import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
+import { AfterViewInit, Component, OnDestroy, OnInit, QueryList, ViewChild, ViewChildren } from "@angular/core";
 import lodash from "lodash";
 import { NotificationService } from "src/sm_client/app/common/notification/notification.svc";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
-import { cancelAttachmentBars } from "../../attachmentBar/attachmentBar";
-import { openLoginIdFindForm } from "../../common/loginIdFindForm/loginIdFindForm.controller";
 import { SupplierMasterService } from "../supplierMaster.svc";
 import { SupplierMasterCommonController } from "../supplierMasterCommon.controller";
 import { SupplierMasterDomainNew } from "../supplierMasterNew.domain";
@@ -12,7 +10,6 @@ import $log from 'hlog';
 import { uiLayoutUtils } from "src/sm_client/app/utils/uiLayoutUtils";
 import { TipQaUiElement } from "../../tipBasicComponents/tip-qa-ui/tip-qa-ui.types";
 import { TipUiSortableOptions } from "../../tipBasicComponents/tip-ui-sortable/tip-ui-sortable.component";
-import { LoadLayoutResponseDTO } from "src/sm_client/app/common/dataservice/dto/loadLayoutResponseDTO.model";
 import { LoadLayoutRequestDTO } from "src/sm_client/app/common/dataservice/dto/loadLayoutRequestDTO.model";
 import { SaveLayoutRequestDTO } from "src/sm_client/app/common/dataservice/dto/saveLayoutRequestDTO.model";
 import { CleanUpEvents, StateTransitionInfo } from "../../baseComponent.controller";
@@ -23,6 +20,12 @@ import { TipAdminUiDrawerComponent } from "../../tipBasicComponents/tip-admin-ui
 import { SupplierCategoryDomain } from "../../supplierCategory/supplierCategory.domain";
 import { VendorReportSetupResponseDTO } from "src/sm_client/app/common/dataservice/dto/vendorReportSetupResponseDTO.model";
 import { SrPwadmin } from "src/sm_client/app/common/dataservice/domain/srPwadmin.model";
+import { DataSegmentFindFormComponent } from "../../common/findFormAngular/dataSegmentFindForm/dataSegmentFindForm.component";
+import { TipAttachmentBarComponent } from "../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
+import { TipQaUiComponent } from "../../tipBasicComponents/tip-qa-ui/tip-qa-ui.component";
+import { RawParams } from "@uirouter/core";
+import { LoginIdFindFormComponent, LoginIdFindFormEvent } from "../../common/findFormAngular/loginIdFindForm/loginIdFindForm.component";
+import { LazyLoadedChildHelper } from "src/sm_client/app/sharedTools/LazyLoadedChildHelper";
 
 
 export interface VendorReportSetupResponseDTOExtended extends VendorReportSetupResponseDTO {
@@ -51,6 +54,7 @@ export class SmReportSetupComponent extends SupplierMasterCommonController imple
     printView: TipQaUiElement[] = [];
     destinationView: TipQaUiElement[] = [];
     ratingAlertView: TipQaUiElement[] = [];
+    standardView: TipQaUiElement[] = [];
     receiving: boolean;
     updating: boolean;
     sortableOptionsSMDrawer: TipUiSortableOptions;
@@ -59,12 +63,16 @@ export class SmReportSetupComponent extends SupplierMasterCommonController imple
     sortableOptionPrintView: TipUiSortableOptions;
     sortableOptionDestinationView: TipUiSortableOptions;
     sortableOptionsRatingAlertView: TipUiSortableOptions;
-    standardView: any[];
     setReportViewOnly: boolean;
     goingToStateWithoutSaving: string;
     stateName: string;
     internalUser: boolean;
     userCanEdit: boolean;
+    @ViewChild(DataSegmentFindFormComponent) set dataSegmentFindFormInit(element: DataSegmentFindFormComponent) {
+        this.dataSegmentFindForm.componentSetter(element);
+    }
+    loginIdFindForm = new LazyLoadedChildHelper<LoginIdFindFormComponent>();
+    @ViewChildren(TipQaUiComponent) elementComponentList: QueryList<TipQaUiComponent>;
     @ViewChild(TipAdminUiDrawerComponent) adminUiDrawer: TipAdminUiDrawerComponent;
 
     performClickOk: (warningMess?: string) => void;
@@ -134,7 +142,7 @@ export class SmReportSetupComponent extends SupplierMasterCommonController imple
 
         this.subscribeToEventQueueService(this.domain, "SUPPLIER_CHANGED", () => {
             $log.info("smReportSetup SUPPLIER_CHANGED");
-            if ( self.domain.currentSupplier.businessUnit != self.userData.businessUnit || self.domain.currentSupplier.rstatus != 'A') {
+            if ( self.domain.currentSupplier.businessUnit != self.userData.businessUnit || self.domain.currentSupplier.rStatus != 'A') {
                 self.domain.setSupplierReadOnly(true);
                 self.setScreenViewOnly();
             } else {
@@ -152,7 +160,7 @@ export class SmReportSetupComponent extends SupplierMasterCommonController imple
 
         this.subscribeToEventQueueService(this.domain, "SITE_CODE_CHANGED", () => {
             $log.info("smReportSetup SITE_CODE_CHANGED");
-            if ( self.domain.currentSupplier.businessUnit != self.userData.businessUnit || self.domain.currentSupplier.rstatus != 'A') {
+            if ( self.domain.currentSupplier.businessUnit != self.userData.businessUnit || self.domain.currentSupplier.rStatus != 'A') {
                 self.domain.setSupplierReadOnly(true);
                 self.setScreenViewOnly();
             } else {
@@ -204,13 +212,13 @@ export class SmReportSetupComponent extends SupplierMasterCommonController imple
     }
 
     ngAfterViewInit(): void {
-        if (this.isFromSupplierCategoryUIConfig &&this.userData.isWebAdmin) {
+        if (this.isFromSupplierCategoryUIConfig && this.userData.isWebAdmin) {
             this.adminUiDrawer.handleAdminUIPaneOpenClose("SMReportSetupParentId", false);
         }
         
     }
 
-    setLanguageFromUiConfiguration() {
+    setLanguageFromUiConfiguration(): void {
         const lang = lodash.get(this, "supplierCategoryDomain.localizationService.modifiedLang", null);
         if (lang) {
             this.vari = [ lang ];
@@ -267,7 +275,7 @@ export class SmReportSetupComponent extends SupplierMasterCommonController imple
         }
     }
 
-    updateSMReportSetup() {
+    updateSMReportSetup(): void {
         console.log('updateSMReportSetup');
 
         let criticalView = uiLayoutUtils.getViewWithoutDataSources(this.criticalView, true);
@@ -321,7 +329,7 @@ export class SmReportSetupComponent extends SupplierMasterCommonController imple
     }
 
     /** initUISortingOptions sets the bootstrap ui-sortable options. these allow ui fields to be dragged and dropped. */
-    initUISortingOptions() {
+    initUISortingOptions(): void {
         this.sortableOptionsSMDrawer = this.getSortableOptionsProperties("adminDrawer");
         this.sortableOptionsCriticalView = this.getSortableOptionsProperties("criticalView");
         this.sortableOptionTargetView = this.getSortableOptionsProperties("targetView");
@@ -352,7 +360,8 @@ export class SmReportSetupComponent extends SupplierMasterCommonController imple
         }
     }
 
-    assignViewDataSources(criticalView, adminDrawerView, targetView, printView, destinationView, ratingAlertView) {
+    assignViewDataSources(criticalView: TipQaUiElement[], adminDrawerView: TipQaUiElement[], targetView: TipQaUiElement[], 
+        printView: TipQaUiElement[], destinationView: TipQaUiElement[], ratingAlertView: TipQaUiElement[]): void {
         uiLayoutUtils.setEmptyDataSourceIfNullAndDefaultValues(criticalView);
         uiLayoutUtils.setEmptyDataSourceIfNullAndDefaultValues(adminDrawerView);
         uiLayoutUtils.setEmptyDataSourceIfNullAndDefaultValues(targetView);
@@ -361,7 +370,7 @@ export class SmReportSetupComponent extends SupplierMasterCommonController imple
         uiLayoutUtils.setEmptyDataSourceIfNullAndDefaultValues(ratingAlertView);
     }
 
-    populateCodes() {
+    populateCodes(): void {
         this.lookupCodes.alertUseRateOptions = [
             { "id": "O01", "name": this.vari[0].OVERALL_1_MONTH },
             { "id": "O03", "name": this.vari[0].OVERALL_3_MONTH },
@@ -392,7 +401,7 @@ export class SmReportSetupComponent extends SupplierMasterCommonController imple
         ];
     }
 
-    defaultUiFields() {
+    defaultUiFields(): void {
         $log.info("defaultUiFields");
         this.adminDrawerView = [];
         this.criticalView = [
@@ -535,7 +544,7 @@ export class SmReportSetupComponent extends SupplierMasterCommonController imple
                 "bindValue":         "ratingAlertUser",
                 "maxlength":         8,
                 "ngChangeEvent": this.dataModified.bind(this),
-                "ngClickEvent":  this.openloginIdFind.bind(this),
+                "ngClickEvent":  this.openLoginIdFind.bind(this),
                 "helpdoc_key":       "RATING_ALERT_NOTIFICATION"
             },
             {
@@ -617,11 +626,11 @@ export class SmReportSetupComponent extends SupplierMasterCommonController imple
         this.loadUILayout();
     }
 
-    navigateToReportSetup(params) {
+    navigateToReportSetup(params: RawParams) {
         this.uiRouter.stateService.go('app.suppliermaster.smreportsetup', params);
     }
 
-    saveData() {
+    saveData(): void {
         var self = this;
         if (this.validateRequiredField()) {
             //this.smRecord.alertUseRate = this.lookupCodes.alertUseRate;
@@ -674,31 +683,31 @@ export class SmReportSetupComponent extends SupplierMasterCommonController imple
         this.setTypeCodes();
     }
 
-    activateTypeCodeSetup() {
+    activateTypeCodeSetup(): void {
         let combinedArrayOfAllSection = [ this.criticalView, this.standardView, this.adminDrawerView, this.targetView, this.printView, this.destinationView, this.ratingAlertView ];
         uiLayoutUtils.activateTypeCodeSetup(combinedArrayOfAllSection);
     }
 
-    assignTypeCodeChangeEvent() {
+    assignTypeCodeChangeEvent(): void {
         let combinedArrayOfAllSection = [ this.criticalView, this.standardView, this.adminDrawerView, this.targetView, this.printView, this.destinationView, this.ratingAlertView ];
         uiLayoutUtils.assignTypeCodeChangeEvent(combinedArrayOfAllSection, this.updateSMReportSetup.bind(this));
     }
 
-    setTypeCodes() {
+    setTypeCodes(): void {
         // let self = this;
         // if (self.lookUpUIElementById) {
         //     self.lookUpUIElementById.supplierType.validationType = self.supplierCategoryDomain.srCategorySpecificData.supplierCategory.vendorTypeValidate;
         // }
     }
 
-    updateSrCategoryUiConfig(scope) {
+    updateSrCategoryUiConfig(scope): void {
         let self = scope;
         self.supplierCategoryDomain.dataModified();
         self.supplierCategoryDomain.setOriginalSrCategorySpecificData(self.supplierCategoryDomain.srCategorySpecificData);
     }
 
     /**Validate required fields */
-    validateRequiredField() {
+    validateRequiredField(): boolean {
         let isValid = true;
         if (this.smRecord.useAlertRating == "T") {
             if (!this.smRecord.ratingAlertUser || !this.smRecord.alertRatingPercnt) {
@@ -715,12 +724,6 @@ export class SmReportSetupComponent extends SupplierMasterCommonController imple
             this.lookUpUIElementById.get("alertUseRate").isRequired = true;
         }
 
-        // if (this.lookUpUIElementById.get("useAlertRating").isRequired && !this.smRecord.useAlertRating) {
-        //     isValid = isValid ? false : isValid;
-        // }
-        // if (this.lookUpUIElementById.get("alertUseRate").isRequired && !this.smRecord.alertUseRate) {
-        //     isValid = isValid ? false : isValid;
-        // }
         if (!isValid) {
             this.warningMessage = this.vari[0]['ENTER_REQUIRED_FIELDS'];
             this.showWarningMessage(this.warningMessage);
@@ -730,7 +733,7 @@ export class SmReportSetupComponent extends SupplierMasterCommonController imple
     }
 
     /**Draw red borders around required fields. */
-    drawRedBorders() {
+    drawRedBorders(): void {
         $log.info("drawRedBorders");
         if (this.lookUpUIElementById.get("alertUseRate").isRequired && !this.lookupCodes.alertUseRate) {
             this.lookUpUIElementById.get("alertUseRate").drawRedBorder = true;
@@ -750,14 +753,14 @@ export class SmReportSetupComponent extends SupplierMasterCommonController imple
     }
 
     /**Draw red borders around required fields. */
-    eraseRedBorders() {
+    eraseRedBorders(): void {
         this.lookUpUIElementById.get("alertUseRate").drawRedBorder = false;
         this.lookUpUIElementById.get("alertRatingPercnt").drawRedBorder = false;
         this.lookUpUIElementById.get("ratingAlertUser").drawRedBorder = false;
     }
 
     /**Draw red asterisk after field label */
-    drawAsterisks() {
+    drawAsterisks(): void {
 
     }
 
@@ -840,6 +843,7 @@ export class SmReportSetupComponent extends SupplierMasterCommonController imple
                 }
                 this.updateViews();
                 this.domain.allAttachmentBarSettings = this.getAllAttachmentBarSettings();
+                this.domain.allAttachmentBarComponents = uiLayoutUtils.getAllAttachmentBarComponents(this.elementComponentList);
             });
         });
     }
@@ -855,7 +859,7 @@ export class SmReportSetupComponent extends SupplierMasterCommonController imple
         return attachmentSettingsArray.filter(settings => settings);
     }
 
-    getSrSetupAndSaveConfiguration(categoryInfo) {
+    getSrSetupAndSaveConfiguration(categoryInfo): void {
         this.getSrSetupRecord(categoryInfo).then(data => {
             this.supplierCategoryDomain.srCategorySpecificData.supplierCategory = data;
             this.domain.setSrSetup(this.supplierCategoryDomain.srCategorySpecificData.supplierCategory);
@@ -864,7 +868,7 @@ export class SmReportSetupComponent extends SupplierMasterCommonController imple
     }
 
     /** Save UI layout configuration into the database */
-    saveConfiguration() {
+    saveConfiguration(): void {
         this.updateRecordsToElementsRelation();
         let srCategory = lodash.get(this.supplierCategoryDomain, 'srCategorySpecificData.supplierCategory.srCategory');
         let typeRev = lodash.get(this.supplierCategoryDomain, 'srCategorySpecificData.supplierCategory.srCategoryRev');
@@ -933,7 +937,7 @@ export class SmReportSetupComponent extends SupplierMasterCommonController imple
 
         let params = {
             "businessUnit":     this.domain.supplierBusinessUnit,
-            "supplierCategory": this.domain.currentSupplier.srCategory
+            "supplierCategory": this.domain.currentSupplier.SrCategory
         };
         this.supplierMasterService.getSrSetup(params).subscribe(data => {
             $log.info("getSrSetup result", data);
@@ -947,7 +951,7 @@ export class SmReportSetupComponent extends SupplierMasterCommonController imple
         });
     }
 
-    clearFields() {
+    clearFields(): void {
         if (!this.isFromSupplierCategoryUIConfig) {
             this.emptySiteInfo();
             this.setDefaultValues();
@@ -956,12 +960,12 @@ export class SmReportSetupComponent extends SupplierMasterCommonController imple
         }
     }
 
-    updateViews() {
+    updateViews(): void {
         $log.info('updateViews');
         this.assignViewDataSources(this.criticalView, this.adminDrawerView, this.targetView, this.printView, this.destinationView, this.ratingAlertView);
     }
 
-    applyMenuItemAccess() {
+    applyMenuItemAccess(): void {
         /*Based on menu item access set following flag
           For accessType == "E" default permissions will apply*/
         let accessType = lodash.get(this, 'userData.menuAccessMap.SRfrmSupplier3.accessType');
@@ -970,25 +974,25 @@ export class SmReportSetupComponent extends SupplierMasterCommonController imple
         }
     }
 
-    openloginIdFind() {
-    //     openLoginIdFindForm(this);
-    //     angular.element("#loginIdQuery").modal("show");
+    openLoginIdFind(): void {
+        this.loginIdFindForm.loadComponent().then(element => {
+            element.showFindForm();
+        });
     }
 
-    loginIdFindFormGridClickOK(rows) {
-        // if (rows && rows.length > 0) {
-        //     this.smRecord.ratingAlertUser = rows[0].loginId;
-        //     angular.element("#loginIdQuery").modal("hide");
-        //     this.dataModified();
-        // }
+    loginIdFindFormGridClickOK(selectedRowsData: LoginIdFindFormEvent): void {
+        if (selectedRowsData && selectedRowsData.length > 0) {
+            this.smRecord.ratingAlertUser = selectedRowsData[0].loginId;            
+            this.dataModified();
+        }
     }
 
-    clickedOk() {
-        // if (this.performClickOk) {
-        //     this.performClickOk("warningMess");
-        // } else {
-        //     angular.element("#warningMess").modal('hide');
-        // }
+    clickedOk(): void {
+        if (this.performClickOk) {
+            this.performClickOk("warningMess");
+        } else {
+            showModal("#warningMess");
+        }
     }
 
     cleanup ( eventType?: CleanUpEvents, transitionInfo ?: StateTransitionInfo ): boolean {
@@ -1010,12 +1014,11 @@ export class SmReportSetupComponent extends SupplierMasterCommonController imple
                             .then(response => {
                                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                                     if (this.goingToStateWithoutSaving) {
-                                        // cancelAttachmentBars(this.domain.allAttachmentBarSettings).then(() => {
+                                        TipAttachmentBarComponent.cancelAttachmentBars(this.domain.allAttachmentBarComponents).then(() => {
                                             this.domain.dataEdited = false;
                                             this.domain.isCreating = false;
-                                            // this.cancelClick();
                                             this.uiRouter.stateService.go(this.goingToStateWithoutSaving, {});
-                                        // }); TODO
+                                        });
                                     }
                                 }
                             });

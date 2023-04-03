@@ -113,8 +113,8 @@ export class SmPartCertificationComponent extends SupplierMasterCommonController
         this.applyMenuItemAccess();
         this.initAttachmentBars();
 
-        this.subscribeToEventQueueService(this.domain, 'SITE_CODE_CHANGED', () => {
-            if (this.domain.currentSupplier.businessUnit != this.userData.businessUnit || this.domain.currentSupplier.rstatus != 'A') {
+        this.subscribeToEventQueueService(this.domain, 'SITE_CODE_CHANGED',() => {
+            if (this.domain.currentSupplier.businessUnit != this.userData.businessUnit || this.domain.currentSupplier.rStatus != 'A') {
                 this.domain.setSupplierReadOnly(true);
                 this.setScreenViewOnly();
                 if (this.domain.rwChange) {
@@ -141,7 +141,7 @@ export class SmPartCertificationComponent extends SupplierMasterCommonController
         this.subscribeToEventQueueService(this.domain, 'SUPPLIER_CHANGED', () => {
             this.commentAttachSettings.attachmentGrp =   0;
             this.commentText = '';
-            if (this.domain.currentSupplier.businessUnit != this.userData.businessUnit || this.domain.currentSupplier.rstatus != 'A') {
+            if (this.domain.currentSupplier.businessUnit != this.userData.businessUnit || this.domain.currentSupplier.rStatus != 'A') {
                 this.domain.setSupplierReadOnly(true);
                 this.setScreenViewOnly();
                 if (this.domain.rwChange) {

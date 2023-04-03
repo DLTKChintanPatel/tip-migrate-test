@@ -95,7 +95,7 @@ export class SmQualitativeAnalysisComponent extends SupplierMasterCommonControll
         
         this.subscribeToEventQueueService(this.domain, 'SITE_CODE_CHANGED', () => {
             this.commentAttachSettings.attachmentGrp = 0;
-            if (this.domain.currentSupplier.businessUnit != this.userData.businessUnit || this.domain.currentSupplier.rstatus != 'A') {
+            if (this.domain.currentSupplier.businessUnit != this.userData.businessUnit || this.domain.currentSupplier.rStatus != 'A') {
                 this.domain.setSupplierReadOnly(true);
                 this.setScreenViewOnly();
             } else {
@@ -116,7 +116,7 @@ export class SmQualitativeAnalysisComponent extends SupplierMasterCommonControll
 
         this.subscribeToEventQueueService(this.domain, 'SUPPLIER_CHANGED', () => {
             this.commentAttachSettings.attachmentGrp = 0;
-            if (this.domain.currentSupplier.businessUnit != this.userData.businessUnit || this.domain.currentSupplier.rstatus != 'A') {
+            if (this.domain.currentSupplier.businessUnit != this.userData.businessUnit || this.domain.currentSupplier.rStatus != 'A') {
                 this.domain.setSupplierReadOnly(true);
                 this.setScreenViewOnly();
             } else {
@@ -215,7 +215,7 @@ export class SmQualitativeAnalysisComponent extends SupplierMasterCommonControll
             "supplierNumber":           this.domain.currentSupplierNumber,
             "siteCode":                 this.siteCode,
             "businessUnit":             this.domain.supplierBusinessUnit,
-            "srCategory":               this.domain.getCurrentSupplier().srCategory,
+            "srCategory":               this.domain.getCurrentSupplier().SrCategory,
             "manageSupplierBySiteCode": this.userData.businessUnitObj.activateSupplierBySiteCode === 'T' ? true : false
         };
         this.smQAService.getQualitativeAnalysisData(params).subscribe(data => {
@@ -358,7 +358,7 @@ export class SmQualitativeAnalysisComponent extends SupplierMasterCommonControll
             let params: SrQICRanksSaveRequestDTO = {
                 "srQicRanksList": this.smQAGridData,
                 "businessUnit":   this.userData.businessUnit,
-                "srCategory":     this.domain.getCurrentSupplier().srCategory,
+                "srCategory":     this.domain.getCurrentSupplier().SrCategory,
                 "supplierNumber": this.domain.currentSupplierNumber,
                 "siteCode":       this.siteCode
             };
