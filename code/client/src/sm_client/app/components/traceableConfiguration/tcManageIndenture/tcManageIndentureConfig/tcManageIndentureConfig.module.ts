@@ -2,8 +2,10 @@ import {NgModule} from "@angular/core";
 import {CommonModule} from "@angular/common";
 import {FormsModule} from "@angular/forms";
 import {UIRouterModule} from "@uirouter/angular";
-import {tcManageIndentureIpState} from "../tcManageIndentureIp/tcManageIndentureIp.state";
-import TcManageIndentureComponent from "../tcManageIndenture.component";
+import {TcManageIndentureConfigComponent} from "./tcManageIndentureConfig.component";
+import {tcManageIndentureConfigState} from "./tcManageIndentureConfig.state";
+import {TipAttachmentBarModule} from "../../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.module";
+import {TipQaUiModule} from "../../../tipBasicComponents/tip-qa-ui/tip-qa-ui.module";
 
 @NgModule({
     imports: [
@@ -11,14 +13,16 @@ import TcManageIndentureComponent from "../tcManageIndenture.component";
         FormsModule,
         UIRouterModule.forChild({
             states: [
-                tcManageIndentureIpState
+                tcManageIndentureConfigState
             ]
         }),
+        TipAttachmentBarModule,
+        TipQaUiModule,
     ],
 
-    declarations: [ TcManageIndentureComponent ],
+    declarations: [ TcManageIndentureConfigComponent ],
     entryComponents: []
 })
 
-class TcManageIndentureIpModule{ }
-export { TcManageIndentureIpModule }
+class TcManageIndentureConfigModule{ }
+export { TcManageIndentureConfigModule }

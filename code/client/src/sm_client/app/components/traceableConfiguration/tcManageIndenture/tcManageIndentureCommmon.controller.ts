@@ -35,7 +35,7 @@ export class TcManageIndentureCommmonController extends BaseComponentController 
 
     setAccess(): void {
         this.validateUnAuthorizedAccess(this.domain.getMenuAccessKey(), "NOT_AUTHORIZED");
-        this.domain.accessType = this.userData.menuAccessMap.SNfrmSnLogEvents5 ? this.userData.menuAccessMap.SNfrmSnLogEvents5.accessType : 'V';
+        this.domain.accessType = this.userData.menuAccessMap.SNfrmSnConfiguration5 ? this.userData.menuAccessMap.SNfrmSnConfiguration5.accessType : 'V';
         if (this.domain.accessType && this.domain.accessType == 'E') {
             this.domain.setViewOnly(false);
         } else {
