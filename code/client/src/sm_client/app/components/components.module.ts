@@ -125,6 +125,7 @@ import { GtTypeModule } from "./codeMaintenance/gtType/gtType.module";
 import { RiMaintenanceModule } from "./riMaintenance/riMaintenance.module";
 import { ShopFloorExecutionModule } from "./shopFloorExecution/shopFloorExecution.module";
 import { TraceElementStatusModule } from "./serializedTestInspection/snGeneral/traceElementStatus/traceElementStatus.module";
+import { SupplierCategoryModule } from "./supplierCategory/supplierCategory.module";
 
 import { CheckOutTransactionModule } from "./gageAndTool/process/transactions/checkOutTransaction/checkOutTransaction.module";
 import { RskTypeModule } from "./riskManagement/rskAdministration/rskModuleSetup/rskType/rskType.module";
@@ -148,6 +149,7 @@ import { SnParamsModule } from "./serializedTestInspection/snModuleSetup/snParam
 import { SourceInspectionModule } from "./sourceInspection/sourceInspection.module";
 import { GtMasterModule } from "./codeMaintenance/gtMaster/gtMaster.module";
 import { TraceableConfigurationModule } from "./traceableConfigurationAngular/traceableConfiguration.module";
+import { SupplierMasterModule } from "./supplierMaster/supplierMaster.module";
 
 @NgModule({
   imports: [
@@ -303,6 +305,8 @@ import { TraceableConfigurationModule } from "./traceableConfigurationAngular/tr
     LogEventsModule,
     GtMasterModule,
     TraceableConfigurationModule,
+    SupplierCategoryModule,
+    SupplierMasterModule
   ],
   entryComponents: []
 })
