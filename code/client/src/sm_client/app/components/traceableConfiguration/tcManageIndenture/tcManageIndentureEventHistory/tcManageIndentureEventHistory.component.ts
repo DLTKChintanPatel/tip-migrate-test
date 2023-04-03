@@ -19,6 +19,7 @@ import { SnLogEventDTO } from 'src/sm_client/app/common/dataservice/dto/snLogEve
 import { LogEventsViewEventComponent } from '../../../logEvents/logEventsViewEvent/logEventsViewEvent.components';
 import { EventAuditAtRevisionRequestDTO } from 'src/sm_client/app/common/dataservice/dto/eventAuditAtRevisionRequestDTO.model';
 import { EventListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/eventListRequestDTO.model';
+import { TraceableConfigurationDomain } from '../../../traceableConfigurationAngular/traceableConfiguration.domain';
 
 export type TcEventHistoryDTO = {
     partNumber?: string;
@@ -44,7 +45,7 @@ export class TcManageIndentureEventHistoryComponent extends TcManageIndentureCom
     @ViewChild(GridComponent) eventTypeListGrid: GridComponent;
     @ViewChild(LogEventsViewEventComponent) logEventsViewModal: LogEventsViewEventComponent;
 
-    constructor(public tcManageIndentureEventHistoryService: TcManageIndentureEventHistoryService, public domain: any, tipSharedService: TipSharedService) {
+    constructor(public tcManageIndentureEventHistoryService: TcManageIndentureEventHistoryService, public domain: TraceableConfigurationDomain, tipSharedService: TipSharedService) {
         super('tcManageIndentureEventHistory', domain, tipSharedService);
     }
 
@@ -63,6 +64,7 @@ export class TcManageIndentureEventHistoryComponent extends TcManageIndentureCom
             this.reloadGrid();
         });
 
+        // Test whether RELOAD_EVENT_HISTORY event is working or not
         this.subscribeToEventQueueService(this.domain, 'REQUEST_RELOAD_EVENT_HISTORY', () => {
             this.domain.dispatchEvent('RELOAD_EVENT_HISTORY');
         });
@@ -88,6 +90,7 @@ export class TcManageIndentureEventHistoryComponent extends TcManageIndentureCom
                 this.domain.manageIndenturedSelectedRow.businessUnit) {
             this.selectedRow = this.convertRow(this.domain.manageIndenturedSelectedRow);
             this.showGrid = true;
+            // Test whether RECORD_CHANGED event is working or not
             this.domain.dispatchEvent('RECORD_CHANGED', this.selectedRow);
         } else {
             this.selectedRow = {

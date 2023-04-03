@@ -6,12 +6,13 @@ import { EventQueueService } from '../../appEvent/event.queue.service';
 import { SnPwadmin } from '../../common/dataservice/domain/snPwadmin.model';
 import { LowerLevelResponseDTO } from '../../common/dataservice/dto/lowerLevelResponseDTO.model';
 import { SnUpperLevelDTO } from '../../common/dataservice/dto/snUpperLevelDTO.model';
+import { TraceableIndenturedTreeView } from '../../common/dataservice/dto/traceableIndenturedTreeView.model';
 import { TipGridDataSource } from '../tipBasicComponents/grid/gridDataSource.util';
 import { TipAttachmentBarCameraComponent } from '../tipBasicComponents/tip-attachment-bar/tip-attachment-bar-camera/tip-attachment-bar-camera.component';
 import { TipAttachmentBarComponent, TipAttachmentSettings } from '../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
 import { TipDownloadFileComponent } from '../tipBasicComponents/tip-download-file/tip-download-file.component';
 
-export type TraceableConfigurationDomainEventTypes = "TRIGGER_DEVICE_APPROVAL" | "PREP_QUERYBUILDER";
+export type TraceableConfigurationDomainEventTypes = "TRIGGER_DEVICE_APPROVAL" | "PREP_QUERYBUILDER" | "RELOAD_EVENT_HISTORY" | "RECORD_CHANGED";
 
 export interface LowerLevelResponseDTOExtended extends LowerLevelResponseDTO {
     id?:number;
@@ -92,6 +93,8 @@ export class TraceableConfigurationDomain extends EventQueueService<TraceableCon
     continueMessageTcDetail: ElementRef;
     shelfLifeUpdateModal: ElementRef;
     stockRoomLocation: ElementRef;
+    manageIndenturedSelectedRow: TraceableIndenturedTreeView;
+
     constructor () {
         super();
         this.clear();

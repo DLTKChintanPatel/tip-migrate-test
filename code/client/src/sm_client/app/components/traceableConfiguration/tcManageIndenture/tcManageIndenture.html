@@ -3,95 +3,86 @@
     <div id="" class="white-bk">
         <div class = "row">
             <div class = "col-md-3">
-                <div style="display: inline-block;" ng-attr-title="{{vm.vari[0].TRACEABLE_CONFIGURATION_INDENTURED_VIEW}}">{{vm.vari[0].TRACEABLE_CONFIGURATION_INDENTURED_VIEW}}</div>
+                <div style="display: inline-block;" attr.title="{{vari[0].TRACEABLE_CONFIGURATION_INDENTURED_VIEW}}">{{vari[0].TRACEABLE_CONFIGURATION_INDENTURED_VIEW}}</div>
             </div>
             <div class = "col-md-6">
-                <!-- <div id="generateCA" dx-check-box="{bindingOptions: {disabled: 'vm.disablePrintButton()'}}"  ng-model="vm.printEvaluateFields.ca"></div>
-                <label  ng-attr-title="{{vm.vari[0].CORRECTIVE_ACTION}}">CA</label>
-                <div id="generateCH" dx-check-box="{bindingOptions: {disabled: 'vm.disablePrintButton()'}}"  ng-model="vm.printEvaluateFields.ch"></div>
-                <label  ng-attr-title="{{vm.vari[0].COMPLAINT_HANDLING}}">CH</label> -->
-                <div id="generateIP" dx-check-box="{bindingOptions: {disabled: 'vm.disablePrintButton()'}}"  ng-model="vm.printEvaluateFields.ip"></div>
-                <label ng-attr-title="{{vm.vari[0].INPROCESS_INSPECTION}}" >IP</label>
-                <div id="generateNC" dx-check-box="{bindingOptions: {disabled: 'vm.disablePrintButton()'}}"  ng-model="vm.printEvaluateFields.nc"></div>
-                <label ng-attr-title="{{vm.vari[0].NC}}">NC</label>
-                <div id="generateRI" dx-check-box="{bindingOptions: {disabled: 'vm.disablePrintButton()'}}"  ng-model="vm.printEvaluateFields.ri"></div>
-                <label ng-attr-title="{{vm.vari[0].RECEIVING_INSPECTION}}">RI</label>
+                <div id="generateIP" dx-check-box="{bindingOptions: {disabled: 'disablePrintButton()'}}" [(ngModel)]="printEvaluateFields.ip"></div>
+                <label attr.title="{{vari[0].INPROCESS_INSPECTION}}" >IP</label>
+                <div id="generateNC" dx-check-box="{bindingOptions: {disabled: 'disablePrintButton()'}}" [(ngModel)]="printEvaluateFields.nc"></div>
+                <label attr.title="{{vari[0].NC}}">NC</label>
+                <div id="generateRI" dx-check-box="{bindingOptions: {disabled: 'disablePrintButton()'}}" [(ngModel)]="printEvaluateFields.ri"></div>
+                <label attr.title="{{vari[0].RECEIVING_INSPECTION}}">RI</label>
             </div>
         </div>
         <ul class="nav nav-tabs" role="tablist">
-            <li id="indentureConfig" role="presentation"  ui-sref-active="active" style="max-width:14em">
-                <a ng-attr-title="{{vm.vari[0].CONFIGURATION}}" class="inner_tab wrap-lablel" ng-click="vm.openPage()" ui-sref="app.traceableconfiguration.tcmanageindenture.tcmanageindentureconfig" aria-controls="tab_disposition" role="tab">
-                    {{vm.vari[0].CONFIGURATION}}
+            <li id="indentureConfig" role="presentation" uiSrefActive="active" style="max-width:14em">
+                <a attr.title="{{vari[0].CONFIGURATION}}" class="inner_tab wrap-lablel" (click)="openPage()" uiSref="app.traceableconfiguration.tcmanageindenture.tcmanageindentureconfig" aria-controls="tab_disposition" role="tab">
+                    {{vari[0].CONFIGURATION}}
                 </a>
             </li>
-            <li id="indentureRouting" role="presentation" ui-sref-active="active" style="max-width:7em">
-                <a ng-attr-title="{{vm.vari[0].ROUTING}}" class="inner_tab wrap-lablel" ng-hide="!vm.traceableconfigurationdomain.manageIndenturedSelectedRow.workOrder" ng-click="vm.openPage()" ui-sref="app.traceableconfiguration.tcmanageindenture.tcmanageindenturerouting" aria-controls="tab_disposition" role="tab">
-                    {{vm.vari[0].ROUTING}}
+            <li id="indentureRouting" role="presentation" uiSrefActive="active" style="max-width:7em">
+                <a attr.title="{{vari[0].ROUTING}}" class="inner_tab wrap-lablel" [hidden]="!traceableconfigurationdomain.manageIndenturedSelectedRow.workOrder" (click)="openPage()" uiSref="app.traceableconfiguration.tcmanageindenture.tcmanageindenturerouting" aria-controls="tab_disposition" role="tab">
+                    {{vari[0].ROUTING}}
                 </a>
             </li>
-            <li id="indentureIp" role="presentation" ui-sref-active="active" style="max-width:16em">
-                <a ng-attr-title="{{vm.vari[0].IP_INSPECTIONS}}" class="inner_tab wrap-lablel" ng-click="vm.openPage()" ui-sref="app.traceableconfiguration.tcmanageindenture.tcmanageindentureip" aria-controls="tab_disposition" role="tab">
-                    {{vm.vari[0].IP_INSPECTIONS}}
+            <li id="indentureIp" role="presentation" uiSrefActive="active" style="max-width:16em">
+                <a attr.title="{{vari[0].IP_INSPECTIONS}}" class="inner_tab wrap-lablel" (click)="openPage()" uiSref="app.traceableconfiguration.tcmanageindenture.tcmanageindentureip" aria-controls="tab_disposition" role="tab">
+                    {{vari[0].IP_INSPECTIONS}}
                 </a>
             </li>
-            <li id="indentureNc" role="presentation" ui-sref-active="active" style="max-width:12em">
-                <a ng-attr-title="{{vm.vari[0].NONCONFORMANCE}}" class="inner_tab wrap-lablel" ng-click="vm.openPage()" ui-sref="app.traceableconfiguration.tcmanageindenture.tcmanageindenturenc" aria-controls="tab_disposition" role="tab">
-                    {{vm.vari[0].NONCONFORMANCE}}
+            <li id="indentureNc" role="presentation" uiSrefActive="active" style="max-width:12em">
+                <a attr.title="{{vari[0].NONCONFORMANCE}}" class="inner_tab wrap-lablel" (click)="openPage()" uiSref="app.traceableconfiguration.tcmanageindenture.tcmanageindenturenc" aria-controls="tab_disposition" role="tab">
+                    {{vari[0].NONCONFORMANCE}}
                 </a>
             </li>
-            <li id="indentureRi" role="presentation" ui-sref-active="active" style="max-width:12em">
-                <a ng-attr-title="{{vm.vari[0].RECEIVING_INSPECTIONS}}" class="inner_tab wrap-lablel" ng-click="vm.openPage()" ui-sref="app.traceableconfiguration.tcmanageindenture.tcmanageindentureri" aria-controls="tab_disposition" role="tab">
-                    {{vm.vari[0].RECEIVING_INSPECTIONS}}
+            <li id="indentureRi" role="presentation" uiSrefActive="active" style="max-width:12em">
+                <a attr.title="{{vari[0].RECEIVING_INSPECTIONS}}" class="inner_tab wrap-lablel" (click)="openPage()" uiSref="app.traceableconfiguration.tcmanageindenture.tcmanageindentureri" aria-controls="tab_disposition" role="tab">
+                    {{vari[0].RECEIVING_INSPECTIONS}}
                 </a>
             </li>
-            <li id="indentureTi" role="presentation" ui-sref-active="active" style="max-width:12em">
-                <a ng-attr-title="{{vm.vari[0].TEST_INSPECTION}}" class="inner_tab wrap-lablel" ng-click="vm.openPage()" ui-sref="app.traceableconfiguration.tcmanageindenture.tcmanageindentureti" aria-controls="tab_disposition" role="tab">
-                    {{vm.vari[0].TEST_INSPECTION}}
+            <li id="indentureTi" role="presentation" uiSrefActive="active" style="max-width:12em">
+                <a attr.title="{{vari[0].TEST_INSPECTION}}" class="inner_tab wrap-lablel" (click)="openPage()" uiSref="app.traceableconfiguration.tcmanageindenture.tcmanageindentureti" aria-controls="tab_disposition" role="tab">
+                    {{vari[0].TEST_INSPECTION}}
                 </a>
             </li>
-            <li id="indentureEh" role="presentation" ui-sref-active="active" style="max-width:12em">
-                <a ng-attr-title="{{vm.vari[0].EVENT_HISTORY}}" class="inner_tab wrap-lablel" ng-click="vm.openPage()" ui-sref="app.traceableconfiguration.tcmanageindenture.tcmanageindentureeventhistory" aria-controls="tab_disposition" role="tab">
-                    {{vm.vari[0].EVENT_HISTORY}}
+            <li id="indentureEh" role="presentation" uiSrefActive="active" style="max-width:12em">
+                <a attr.title="{{vari[0].EVENT_HISTORY}}" class="inner_tab wrap-lablel" (click)="openPage()" uiSref="app.traceableconfiguration.tcmanageindenture.tcmanageindentureeventhistory" aria-controls="tab_disposition" role="tab">
+                    {{vari[0].EVENT_HISTORY}}
                 </a>
             </li>
-<!--            <li id="indentureDm" role="presentation" ui-sref-active="active" style="max-width:12em">-->
-<!--                <a ng-attr-title="{{vm.vari[0].RELATED_DOCUMENTS}}" class="inner_tab wrap-lablel" ng-click="vm.openPage()" ui-sref="app.traceableconfiguration.tcmanageindenture.tcmanageindenturedm" aria-controls="tab_disposition" role="tab">-->
-<!--                    {{vm.vari[0].RELATED_DOCUMENTS}}-->
-<!--                </a>-->
-<!--            </li>-->
         </ul>
-        <button class="btn btn-md btn-sm btn-default; pull-right" ng-disabled = "vm.disablePrintButton()" ng-click = "vm.printTraceableConfigReport()">{{vm.vari[0].PRINT}}</button>
-        <button class="btn btn-md btn-sm btn-default; pull-right" ng-click="vm.clickOk()" >{{vm.vari[0].OK}}</button>
+        <button class="btn btn-md btn-sm btn-default; pull-right" [disabled] = "disablePrintButton()" (click) = "printTraceableConfigReport()">{{vari[0].PRINT}}</button>
+        <button class="btn btn-md btn-sm btn-default; pull-right" (click)="clickOk()" >{{vari[0].OK}}</button>
         <div class="row margin-btn-rows">
-            <div class="{{vm.chartWidth}}">
+            <div class="{{chartWidth}}">
                 <div class="white-bk">
                     <div>
-                        <button class="btn btn-md btn-sm btn-default" ng-click="vm.toggleCharts()"> <span class="fa fa-arrows-h"></span> </button>
-                        <input type="radio" id="showTreeView" name="switchView" ng-model="vm.showChartView" ng-change='vm.traceableItemsOnlyChanged()' value="true" checked>
-                        <label for="showTreeView">{{vm.vari[0].SHOW_TREE_VIEW}}</label>
-                        <input type="radio" id="showNodeView" name="switchView" ng-model="vm.showChartView" ng-change='vm.traceableItemsOnlyChanged()' value="false">
-                        <label for="showNodeView">{{vm.vari[0].SHOW_NODE_VIEW}}</label>
-                        <input type="checkbox" ng-change="vm.traceableItemsOnlyChanged()" ng-model="vm.traceableItemsOnly" ng-disabled="vm.domain.externalDomain == null && vm.domain.accessType != 'E'"/><label>{{vm.vari[0].TRACEABLE_ITEMS_ONLY}}</label>
-                        <input type="checkbox" ng-change="vm.showEventIntervalSegmentsChanged()" ng-model="vm.traceableconfigurationdomain.showEventIntervalSegments"/><label>{{vm.vari[0].SHOW_EVENT_INTERVAL_SEGMENTS}}</label>
+                        <button class="btn btn-md btn-sm btn-default" (click)="toggleCharts()"> <span class="fa fa-arrows-h"></span> </button>
+                        <input type="radio" id="showTreeView" name="switchView" [(ngModel)]="showChartView" (change)='traceableItemsOnlyChanged()' value="true" checked>
+                        <label for="showTreeView">{{vari[0].SHOW_TREE_VIEW}}</label>
+                        <input type="radio" id="showNodeView" name="switchView" [(ngModel)]="showChartView" (change)='traceableItemsOnlyChanged()' value="false">
+                        <label for="showNodeView">{{vari[0].SHOW_NODE_VIEW}}</label>
+                        <input type="checkbox" (change)="traceableItemsOnlyChanged()" [(ngModel)]="traceableItemsOnly" [disabled]="domain.externalDomain == null && domain.accessType != 'E'"/><label>{{vari[0].TRACEABLE_ITEMS_ONLY}}</label>
+                        <input type="checkbox" (change)="showEventIntervalSegmentsChanged()" [(ngModel)]="traceableconfigurationdomain.showEventIntervalSegments"/><label>{{vari[0].SHOW_EVENT_INTERVAL_SEGMENTS}}</label>
                     </div>
 
-                    <div id="showChart" ng-hide="vm.showChartView == 'false'">
-                        <tiptreelist treelistcontainer="vm.tcManageIndentureContainer" treelistconfig="vm.treeListOptions" results="vm.tcIndenturedGridList"
-                            stategenericname="vm.tcManageIndentureGenericName" selectedtreelistlayoutconfig="vm.selectedGridLayoutConfig[vm.tcManageIndentureContainer]"
-                            lang="vm.vari[0]" securitygroups="vm.securityGroups" savestate="vm.saveTreeListConfigOkClick" deletestate="vm.onGridConfigDeleteClick" pagescope="vm"></tiptreelist>
+                    <div id="showChart" [hidden]="showChartView == 'false'">
+                        <tiptreelist treelistcontainer="tcManageIndentureContainer" treelistconfig="treeListOptions" results="tcIndenturedGridList"
+                            stategenericname="tcManageIndentureGenericName" selectedtreelistlayoutconfig="selectedGridLayoutConfig[tcManageIndentureContainer]"
+                            lang="vari[0]" securitygroups="securityGroups" savestate="saveTreeListConfigOkClick" deletestate="onGridConfigDeleteClick" pagescope="vm"></tiptreelist>
                     </div>
-                    <div id="showNode" ng-hide="vm.showChartView == 'true'">
+                    <div id="showNode" [hidden]="showChartView == 'true'">
                         <div>
-                            <input type="radio" id="showNcTrue" name="showNc" ng-model="vm.showNc" value="hide" ng-change='vm.ncNodeView(vm.showNc)'>
-                            <label for="showNcTrue">{{vm.vari[0].EXCLUDE_NONCONFORMANCE}}</label>
-                            <input type="radio" id="showNcFalse" name="showNc" ng-model="vm.showNc" value="show" ng-change='vm.ncNodeView(vm.showNc)'>
-                            <label for="showNcFalse">{{vm.vari[0].INCLUDE_NONCONFORMANCE}}</label>
+                            <input type="radio" id="showNcTrue" name="showNc" [(ngModel)]="showNc" value="hide" (change)='ncNodeView(showNc)'>
+                            <label for="showNcTrue">{{vari[0].EXCLUDE_NONCONFORMANCE}}</label>
+                            <input type="radio" id="showNcFalse" name="showNc" [(ngModel)]="showNc" value="show" (change)='ncNodeView(showNc)'>
+                            <label for="showNcFalse">{{vari[0].INCLUDE_NONCONFORMANCE}}</label>
                         </div>
                         <div id="chart-container"></div>
                     </div>
                 </div>
             </div>
-            <div class="{{vm.pageWidth}}" ng-hide="vm.pageWidth == 'hide'">
+            <div class="{{pageWidth}}" [hidden]="pageWidth == 'hide'">
                 <ui-view></ui-view>
             </div>
         </div>
@@ -102,32 +93,32 @@
     <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">
         <div class="modal-content">
             <div class="modal-header">
-                <h5 class="col-md-6">{{vm.vari[0].TRAVELER_REPORT_OPTIONS_FOR_GENEALOGY}}</h5>
+                <h5 class="col-md-6">{{vari[0].TRAVELER_REPORT_OPTIONS_FOR_GENEALOGY}}</h5>
                 <div class="pull-right">
-                    <button type="button" class="btn btn-sm btn-primary" data-dismiss="modal">{{vm.vari[0].CANCEL}}</button>
-                    <button type="button" class="btn btn-sm btn-primary" data-dismiss="modal" ng-click="vm.printTraceableConfigReport(true)">{{vm.vari[0].OK}}</button>
+                    <button type="button" class="btn btn-sm btn-primary" data-dismiss="modal">{{vari[0].CANCEL}}</button>
+                    <button type="button" class="btn btn-sm btn-primary" data-dismiss="modal" (click)="printTraceableConfigReport(true)">{{vari[0].OK}}</button>
                 </div>
             </div>
             <div class="modal-body">
                 <div class="row">
                     <div class="col-md-12">
                         <label style="margin-right: 8px;" class="switch">
-                            <input id="includeBatchData" type="checkbox" ng-change="vm.updateLocalStorage()" ng-model="vm.includeBatchData" ng-attr-title="{{vm.vari[0].INCLUDE_COMPLETED_BATCH_DATA}}" />
+                            <input id="includeBatchData" type="checkbox" (change)="updateLocalStorage()" [(ngModel)]="includeBatchData" attr.title="{{vari[0].INCLUDE_COMPLETED_BATCH_DATA}}" />
                             <span class="slider round"></span>
                         </label>
-                        <label ng-attr-title="{{vm.vari[0].INCLUDE_COMPLETED_BATCH_DATA}}">{{vm.vari[0].INCLUDE_COMPLETED_BATCH_DATA}}</label>
+                        <label attr.title="{{vari[0].INCLUDE_COMPLETED_BATCH_DATA}}">{{vari[0].INCLUDE_COMPLETED_BATCH_DATA}}</label>
                         <br/>
                         <label style="margin-right: 8px;" class="switch">
-                            <input id="includeInstructions" type="checkbox" ng-change="vm.updateLocalStorage()" ng-model="vm.includeInstructions" ng-attr-title="{{vm.vari[0].INCLUDE_INSTRUCTIONS}}" />
+                            <input id="includeInstructions" type="checkbox" (change)="updateLocalStorage()" [(ngModel)]="includeInstructions" attr.title="{{vari[0].INCLUDE_INSTRUCTIONS}}" />
                             <span class="slider round"></span>
                         </label>
-                        <label ng-attr-title="{{vm.vari[0].INCLUDE_INSTRUCTIONS}}">{{vm.vari[0].INCLUDE_INSTRUCTIONS}}</label>
+                        <label attr.title="{{vari[0].INCLUDE_INSTRUCTIONS}}">{{vari[0].INCLUDE_INSTRUCTIONS}}</label>
                         <br/>
-                        <label style="margin-right: 8px;" class="switch" ng-if="vm.userData.businessUnitObj.activateTimeCharging == 'T'">
-                            <input id="includeTimeCharges" type="checkbox" ng-change="vm.updateLocalStorage()" ng-model="vm.includeTimeCharges" ng-attr-title="{{vm.vari[0].INCLUDE_TIME_CHARGES}}" />
+                        <label style="margin-right: 8px;" class="switch" *ngIf="userData.businessUnitObj.activateTimeCharging == 'T'">
+                            <input id="includeTimeCharges" type="checkbox" (change)="updateLocalStorage()" [(ngModel)]="includeTimeCharges" attr.title="{{vari[0].INCLUDE_TIME_CHARGES}}" />
                             <span class="slider round"></span>
                         </label>
-                        <label ng-attr-title="{{vm.vari[0].INCLUDE_TIME_CHARGES}}" ng-if="vm.userData.businessUnitObj.activateTimeCharging == 'T'">{{vm.vari[0].INCLUDE_TIME_CHARGES}}</label>
+                        <label attr.title="{{vari[0].INCLUDE_TIME_CHARGES}}" *ngIf="userData.businessUnitObj.activateTimeCharging == 'T'">{{vari[0].INCLUDE_TIME_CHARGES}}</label>
                     </div>
                 </div>
             </div>
@@ -135,4 +126,8 @@
     </div>
 </div>
 
-<tipsconditionformat lang='vm.vari[0]' pagescope='vm'></tipsconditionformat>
+<!-- <tipsconditionformat lang='vari[0]' pagescope='vm'></tipsconditionformat> -->
+
+<tip-condition-format [lang]="vari[0]" moduleType="SN" [isQueryViewOnly]="false"
+                        (onContentReady)="formatConditionsUpdated($event)" (onConditionUpdated)="formatConditionsUpdated($event)">
+</tip-condition-format>
