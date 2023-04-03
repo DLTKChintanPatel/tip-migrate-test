@@ -2785,6 +2785,8 @@ import { BaseSupplierHistoryListResponseDTO } from './dto/baseSupplierHistoryLis
 import { BaseSupplierHistoryRequestDTO } from './dto/baseSupplierHistoryRequestDTO.model';
 import { SiteDetailsReactivateRequestDTO } from './dto/siteDetailsReactivateRequestDTO.model';
 import { Ca6MPopupDataDTO } from './dto/ca6MPopupDataDTO.model';
+import { caSupplierRecoverySaveRequestDTO } from './dto/caSupplierRecoverySaveRequestDTO.model';
+import { CaSupplierRecoveryDataDTO } from './dto/caSupplierRecoveryDataDTO.model';
 
 
 const HTTP = new WeakMap();
@@ -11933,7 +11935,7 @@ getSecGrpToRskTypeRelList(params: SecGrpRelListRequestDTO) {
         return this.doPut<SnProcReportTypeListDTO>('sn/getSnProcReportTypeList');
     }
 
-getSupplierSites(request: SupplierSiteCodeRequestDTO) {
+    getSupplierSites(request: SupplierSiteCodeRequestDTO) {
         return this.doPut<SupplierSiteCodeListDTO>('sm/getSupplierSites', request);
     }
 
@@ -12163,6 +12165,18 @@ getSupplierSites(request: SupplierSiteCodeRequestDTO) {
 
     reactivateSmAddress(params: SiteDetailsReactivateRequestDTO) {
         return this.doPut<SiteDetailsCreateOrUpdateResponseDTO>('sm/reactivateSiteDetails', params);
+    }
+
+    saveCaSupplierRecoveryPopupData(params: caSupplierRecoverySaveRequestDTO) {
+        return this.doPut<CaSupplierRecoveryDataDTO>("ca/saveCaSupplierRecoveryPopupData", params).pipe(map(response => response.body));
+    }
+
+    getCaSupplierRecoveryPopupData(params: CaClsLetterRequestDTO) {
+        return this.doPut<CaSupplierRecoveryDataDTO>("ca/getCaSupplierRecoveryPopupData", params).pipe(map(response => response.body));
+    }
+
+    getCaSupplierRecoveryDocumentTypes(params: CaClsLetterRequestDTO) {
+        return this.doPut<CaSupplierRecoveryDataDTO>("ca/getCaSupplierRecoveryDocumentTypes", params).pipe(map(response => response.body));
     }
 }
 

@@ -1618,7 +1618,7 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
   NC_SERIAL_LIST_GRID_GENERIC_NAME = "ncSerialList",
   EXPORT_IMPORT_LOG_GRID_CONTAINER = "exportImportLogGridContainer",
 
-  SOURCE_INSPECTION_LIST_GENERIC_NAME = "siList",
+  SOURCE_INSPECTION_LIST_GENERIC_NAME = "siList"
 
   // GT grids
   GT_MASTER_LIST_GRID_CONTAINER = 'gtMasterListGridContainer',
@@ -1687,6 +1687,11 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
   SUPPLIER_MASTER_AUDIT_TRAIL_UPPER_LIST_GENERIC_NAME = 'smAuditTrailUpperListGenericName',
   SUPPLIER_MASTER_AUDIT_TRAIL_LOWER_LIST_GRID_CONTAINER = 'smAuditTrailLowerListGridContainer',
   SUPPLIER_MASTER_AUDIT_TRAIL_LOWER_LIST_GENERIC_NAME = 'smAuditTrailLowerListGenericName',
+
+  // Popup 78 - Supplier Recovery
+  POP_UP_78_SUPPLIER_RECOVERY_CONTAINER = "caSupplierRecoveryContainer",
+  POP_UP_78_SUPPLIER_RECOVERY_GENERIC_NAME = "caSupplierRecoveryGenericName",
+
 }
 
 export enum FIND_FORM_USE_CASES {

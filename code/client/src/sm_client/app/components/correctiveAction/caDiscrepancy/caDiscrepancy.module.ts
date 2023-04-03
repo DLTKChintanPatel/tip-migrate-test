@@ -16,6 +16,7 @@ import { TipValidationTypeInfoModule } from "../../tipBasicComponents/tip-valida
 import { TipAttachmentBarModule } from "../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.module";
 import { ReassigneeFindFormModule } from "../../common/findFormAngular/reassigneeFindForm/reassigneeFindForm.module";
 import { Ca6mPopUpModule } from "../ca6mPopUp/ca6mPopUp.module";
+import { CaSupplierRecoveryPopUpModule } from "../caSupplierRecoveryPopUp/caSupplierRecoveryPopUp.module";
 
 @NgModule({
   imports: [
@@ -34,6 +35,7 @@ import { Ca6mPopUpModule } from "../ca6mPopUp/ca6mPopUp.module";
     TipZoomMemoFormModule,
     DxTextBoxModule,
     DxHtmlEditorModule,
+    CaSupplierRecoveryPopUpModule,
     UIRouterModule.forChild({
       states: [
         caDiscrepancyState
