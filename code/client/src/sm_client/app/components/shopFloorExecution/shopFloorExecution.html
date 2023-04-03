@@ -216,7 +216,7 @@
                     </a>
             </li>
             <li id="sfeTraceableConfig" role="presentation" uiSrefActive="active" style="max-width:12em" *ngIf="domain.currentOperationInfo?.woOperationStepRecord != undefined && domain.currentOperationInfo?.woOperationStepRecord?.workOrder != undefined && snTcAccess">
-                <a id="traceableConfig" attr.title="{{vari[0].CONFIGURATION}}" class="inner_tab wrap-lablel" uiSref="app.shopfloorexecution.sfetraceableconfiguration.sfetclist({accessType: domain.sfeViewOnly ? 'V' : 'E'})"
+                <a id="traceableConfig" (click)="showFirstPane()" attr.title="{{vari[0].CONFIGURATION}}" class="inner_tab wrap-lablel" uiSref="app.shopfloorexecution.sfetraceableconfiguration.sfetclist" [uiParams]="{accessType: domain.sfeViewOnly ? 'V' : 'E'}"
                     aria-controls="tab_disposition" role="tab">
                         {{vari[0].CONFIGURATION}}
                 </a>
