@@ -53,6 +53,13 @@ import { DataSegmentSupOverride } from "../../common/dataservice/domain/dataSegm
 import { MaterialExpirSupOverride } from "../../common/dataservice/domain/materialExpirSupOverride.model";
 import { TipSfeQueryBuilderModuleType } from "../tipBasicComponents/sfe-query-builder/sfe-query-builder.types";
 import { TipDownloadFileComponent } from "../tipBasicComponents/tip-download-file/tip-download-file.component";
+import { TipSfeIncompleteOperationComponent } from "../common/tipSfeIncompleteOperation/tipSfeIncompleteOperation.component";
+import { NcTypeExtDTO } from "../../common/dataservice/dto/ncTypeExtDTO.model";
+import { SnPwadmin } from "../../common/dataservice/domain/snPwadmin.model";
+import { SnSetupDTO } from "../../common/dataservice/dto/snSetupDTO.model";
+import { SfePwadmin } from "../../common/dataservice/domain/sfePwadmin.model";
+import { ImSetup } from "../../common/dataservice/domain/imSetup.model";
+import { SpecInstComponent } from "../tipCommonComponents/specInstComponent/specInstComponent.component";
 
 
 export type DmDomainEvents = "PROCESS_DM" | "BATCH_LOCKED" | "OP_STEP_READONLY_LOGIC_CHANGED" | "LOAD_OPERATIONS" | "GROUP_MANAGEMENT_MODAL_CLOSED" | "FOCUS_ON_INSTRUCTION_DATA_SEGMENT"
@@ -74,11 +81,10 @@ export class ShopFloorExecutionDomain extends EventQueueService<DmDomainEvents,a
     isNcSerialized: boolean;
     spcModalLoaded: boolean;
     ncSerailMasterList: any;
-    ncType: any;
+    ncType: NcTypeExtDTO;
     tab: string;
     highestLetter: string;
-    woNotificationSet: any;
-    customElementAttachmentBarSettings: any;
+    woNotificationSet: Map<string, boolean>;
     subscriptionId: number;
     showSfeHeader: boolean;
     isOperationAccesible: boolean;
@@ -93,15 +99,15 @@ export class ShopFloorExecutionDomain extends EventQueueService<DmDomainEvents,a
     failedOpSerialNumbers: any;
     openNcSerialNumbers: any;
     failedPreReleaseMaterialSerialNumbers: any;
-    snPwadmin: any;
-    tcmSetup: any;
+    snPwadmin: SnPwadmin;
+    tcmSetup: ImSetup;
     infoTI: SfeListInfo<ShopFloorWorkOrderItem>;
     infoWORoute: SfeListInfo<ShopFloorWorkOrderItem>;
     current: SfeListInfo<ShopFloorWorkOrderItem>;
     infoWO: SfeListInfo<ShopFloorWorkOrderItem>;
     listQuery: ListQueryType;
-    snSetup: any;
-    sfePwAdmin: any;
+    snSetup: SnSetupDTO;
+    sfePwAdmin: SfePwadmin;
     sfeList: any;
     sfeInstructionData: any;
     sfeOperationNotesData: any;
@@ -171,7 +177,7 @@ export class ShopFloorExecutionDomain extends EventQueueService<DmDomainEvents,a
     currentGroupManagementModalState: string;
     batchRecordLockStatusMessage: string;
     selectedWoRows: any;
-    currentSelectedBatch: SfeBatchRecords;
+    currentSelectedBatch: SfeBatchRecords = {};
     readonlyOpSteps: boolean;
     readonlyGroupOpStep: boolean;
     batchLockedByOther: boolean;
@@ -230,7 +236,7 @@ export class ShopFloorExecutionDomain extends EventQueueService<DmDomainEvents,a
     selectedGroupOperationListRows: ShopFloorWorkOrderItem[];
     operationListModifiedNotApproved: any[];
     batchToSerialNumsMap: Map<string, SfeBatchToSerialNums[]>;
-    currentBatchSerialNumbers: any[];
+    currentBatchSerialNumbers: GSerialAssign[];
     serialNumbersInfoFetchedForCompletion: boolean;
     notCompletedSerials: string[];
     currentSelectedBatchIndex: number;
@@ -288,7 +294,7 @@ export class ShopFloorExecutionDomain extends EventQueueService<DmDomainEvents,a
     groupManagementInfoForSaveCustomData: OperationStepBatchDTO;
     shopDataOpenedFromGroupManagement: boolean;
     batchInfoFetchedAfterSaving: boolean;
-    shopDataInfo: ShopDataInfoType;
+    shopDataInfo: ShopDataInfoType = {};
     snTransHistSnList: number[];
     customElementDtoList: SfeCustomElementsInfo[][];
     groupManagementWoTabListingSelectedIdx: number;
@@ -349,6 +355,8 @@ export class ShopFloorExecutionDomain extends EventQueueService<DmDomainEvents,a
     step: ShopFloorWorkOrderStep;
     woInfo: ShopFloorWorkOrderItem;
     clockState: SfeClock;
+    sfeIncompleteOpGridData: any[];
+    operationAttachSettings: TipAttachmentSettings;
     timeLapseWarningResolveFunc: () => void;
     groupManagementCompleteBatchDeferred: (groupManagementCompletionStatus: GroupManagementCompletionStatus) => void;
     timeLapsePromptCheckDeferred: (currentSetWorkingQuantityParams?: SetWorkingQuantityParam) => void;
@@ -368,7 +376,7 @@ export class ShopFloorExecutionDomain extends EventQueueService<DmDomainEvents,a
     sfeOperationsGridHelper: GridHelper;
     sfeOperationQuickDataGrid: GridComponent;
     sfeOperationsDataGrid: GridComponent;
-    customElementGridComponents: Map<TipQaUiElementId, GridComponent>;
+    customElementGridComponents: Map<TipQaUiElementId, GridComponent> = new Map();
 
     itemMasterControlFindFormComponent = new LazyLoadedChildHelper<ItemMasterControlFindFormComponent>();
     workOrderFindFormComponent = new LazyLoadedChildHelper<WorkOrderFindFormComponent>();
@@ -384,7 +392,7 @@ export class ShopFloorExecutionDomain extends EventQueueService<DmDomainEvents,a
     operationFindFormParams: any;
     reassignFindFormSettings: any;
 
-    allAttachmentBarComponents: TipAttachmentBarComponent[];
+    allAttachmentBarComponents: TipAttachmentBarComponent[] = [];
     opMapSource: DataSource;
     preventOpStepSelectionChangeDueToLinkedNCInProgress: boolean;
     serialNumbersClickOK: Function;
@@ -393,6 +401,11 @@ export class ShopFloorExecutionDomain extends EventQueueService<DmDomainEvents,a
     customDatCalcDataGridsOnShopData: QueryList<GridComponent>;
     invItemNumberDataGridsOnShopData: QueryList<GridComponent>;
     sfeTimeLapseDataGridsOnShopData: QueryList<GridComponent>;
+    customDataCalcDataGridsOnGroup: GridComponent[];
+    sfeTimeLapseInfoDataGridsOnGroup: GridComponent[];
+    customDataCalcDataGridsOnInstruction: GridComponent[];
+    sfeTimeLapseInfoDataGridsOnInstruction: GridComponent[];
+    specInstDispalyComponentForGroup: SpecInstComponent;
 
     constructor() {
         super();
@@ -419,8 +432,7 @@ export class ShopFloorExecutionDomain extends EventQueueService<DmDomainEvents,a
         this.isNcLotControlled = false;
         this.isNcSerialized = false;
         this.highestLetter = '';
-        this.woNotificationSet = {};
-        this.customElementAttachmentBarSettings = [];
+        this.woNotificationSet = new Map();
         this.spcModalLoaded = false;
         this.subscriptionId = -1;
         this.showSfeHeader = true;
@@ -492,7 +504,7 @@ export class ShopFloorExecutionDomain extends EventQueueService<DmDomainEvents,a
         this.revisionChangeWarningData = {};
         this.revisionChangeWarningInitializationInProgress = false;
         this.tcLowerLevelDataChanged = true;
-        this.woNotificationSet = {};
+        this.woNotificationSet = new Map();
         this.reloadExistingGridData = false;
         this.eligibleForPerformingReverse = false;
         this.singleModalDialogInstance = null;
@@ -623,11 +635,11 @@ export class ShopFloorExecutionDomain extends EventQueueService<DmDomainEvents,a
         return this.ncData;
     }
 
-    setNcType(type: any): void {
+    setNcType(type: NcTypeExtDTO): void {
         this.ncType = type;
     }
 
-    getNcType(): any {
+    getNcType(): NcTypeExtDTO {
         return this.ncType;
     }
 
