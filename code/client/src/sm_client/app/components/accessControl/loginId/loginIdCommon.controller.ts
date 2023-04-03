@@ -513,7 +513,7 @@ export class LoginIdCommonController extends BaseComponentController {
                     }
                     if (this.domain.isCreatingNew) {
                         if (!this.userData.samlUser || this.userData.samlUser != true) {
-                            this.modifyPasswordOpen();
+                            this.domain.dispatchEvent('MODIFY_PASSWORD');
                         }
                         this.domain.isCreatingNew = false;
                         this.domain.dispatchEvent("REFRESH_SECURITY_GROUP_DATA");

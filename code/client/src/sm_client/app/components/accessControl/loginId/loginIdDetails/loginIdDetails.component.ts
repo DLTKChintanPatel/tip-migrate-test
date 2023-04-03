@@ -269,7 +269,7 @@ export class LoginIdDetailsComponent extends LoginIdCommonController implements 
     }
 
     openModifyPassword() {
-        this.modifyPasswordOpen(); 
+        this.domain.dispatchEvent('MODIFY_PASSWORD');
     }
 
     countryCodeAuditTrail() {
