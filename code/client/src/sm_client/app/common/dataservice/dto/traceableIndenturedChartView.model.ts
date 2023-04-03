@@ -1,7 +1,6 @@
 import { IpRecMinimalInfoObj } from '../dto/ipRecMinimalInfoObj.model';
 import { Nonconform } from '../domain/nonconform.model';
 import { RiRecMinimalInfoObj } from '../dto/riRecMinimalInfoObj.model';
-//import { TraceableIndenturedChartView } from '../dto/traceableIndenturedChartView.model';
 export interface TraceableIndenturedChartView {
     description?: string;
     className?: string;
