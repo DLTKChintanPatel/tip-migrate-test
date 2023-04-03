@@ -14,7 +14,7 @@ import lodash from 'lodash';
 import { GridHelper } from '../../tipBasicComponents/grid/gridHelper.util';
 import { TipGridDataSource } from '../../tipBasicComponents/grid/gridDataSource.util';
 import { GridComponent } from '../../tipBasicComponents/grid/grid.component';
-import { AcGtAccess } from 'c:/TipGit/iframe/src/sm_client/app/common/dataservice/domain/acGtAccess.model';
+import { AcGtAccess } from 'src/sm_client/app/common/dataservice/domain/acGtAccess.model';
 import { BaseRequestDTO } from 'src/sm_client/app/common/dataservice/dto/baseRequestDTO.model';
 import { Subscription } from 'rxjs';
 import dxDataGrid from 'devextreme/ui/data_grid';
