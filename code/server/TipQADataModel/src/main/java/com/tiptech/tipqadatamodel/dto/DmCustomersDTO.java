@@ -36,6 +36,8 @@ public class DmCustomersDTO extends GCustomer{
     private String state;
     private String institution;
 
+    private String notification;
+
     public DmCustomersDTO() {
     }
 
@@ -63,6 +65,7 @@ public class DmCustomersDTO extends GCustomer{
         this.address2 = (String) temp[20];
         this.address3 = (String) temp[21];
         this.address4 = (String) temp[22];
+        this.setNotification((String) temp[23]);
     }
 
     public long getGDmCustomerRelPk() {
@@ -168,6 +171,32 @@ public class DmCustomersDTO extends GCustomer{
     public void setInstitution(String institution) {
         this.institution = institution;
     }
-    
-    
+
+    public String getNotification() {
+        return notification;
+    }
+
+    public void setNotification(String notification) {
+        this.notification = notification;
+    }
+
+    @Override
+    public String toString() {
+        return "DmCustomersDTO{" +
+                "GDmCustomerRelPk=" + GDmCustomerRelPk +
+                ", dmDocumentPk=" + dmDocumentPk +
+                ", customerPk=" + customerPk +
+                ", siteId=" + siteId +
+                ", businessUnit='" + businessUnit + '\'' +
+                ", whoModified='" + whoModified + '\'' +
+                ", dateModified=" + dateModified +
+                ", address1='" + address1 + '\'' +
+                ", address2='" + address2 + '\'' +
+                ", address3='" + address3 + '\'' +
+                ", address4='" + address4 + '\'' +
+                ", state='" + state + '\'' +
+                ", institution='" + institution + '\'' +
+                ", notification='" + notification + '\'' +
+                '}';
+    }
 }

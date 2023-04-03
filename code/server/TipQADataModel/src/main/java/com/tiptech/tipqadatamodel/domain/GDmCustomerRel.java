@@ -23,6 +23,8 @@ public class GDmCustomerRel extends DomainBase {
     private Date dateModified;
     private String customer;
 
+    private String notification;
+
     public String getCustomer() {
         return customer;
     }
@@ -98,4 +100,11 @@ public class GDmCustomerRel extends DomainBase {
         this.dateModified = dateModified;
     }
 
+    public String getNotification() {
+        return notification;
+    }
+
+    public void setNotification(String notification) {
+        this.notification = notification;
+    }
 }

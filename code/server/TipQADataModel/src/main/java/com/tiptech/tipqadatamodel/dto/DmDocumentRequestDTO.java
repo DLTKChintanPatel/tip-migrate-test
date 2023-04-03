@@ -25,6 +25,10 @@ public class DmDocumentRequestDTO {
     private String useSystemCalculatedDate;
     private int reqLevel;
 
+    private DmSupplierDTO[] suppliers;
+
+    private DmCustomersDTO[] customers;
+
     public DmDocumentRequestDTO() {
         reqLevel = 0;
     }
@@ -144,5 +148,21 @@ public class DmDocumentRequestDTO {
 
     public void setAssignTo(String assignTo) {
         this.assignTo = assignTo;
+    }
+
+    public DmSupplierDTO[] getSuppliers() {
+        return suppliers;
+    }
+
+    public void setSuppliers(DmSupplierDTO[] suppliers) {
+        this.suppliers = suppliers;
+    }
+
+    public DmCustomersDTO[] getCustomers() {
+        return customers;
+    }
+
+    public void setCustomers(DmCustomersDTO[] customers) {
+        this.customers = customers;
     }
 }

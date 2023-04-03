@@ -83,8 +83,8 @@ public class DatabaseConnection {
 
     public static Connection makeConnection (ConnectionSettings connectionSettings) throws Exception {
         if(connectionSettings == null) {
-			throw new Exception("no connection");
-		}
+            throw new Exception("no connection");
+        }
         String dataBaseType = connectionSettings.getDatabaseType();
         String connectionUrl = connectionSettings.getConnectionUrl();
         String userName = connectionSettings.getUserName();
@@ -110,8 +110,8 @@ public class DatabaseConnection {
 
     public static void runSQLScripts(ConnectionSettings connectionSettings,String databaseType, String directoryName, DbUpdaterSwingWorker swingWorker) throws  Exception {
         if(connectionSettings == null) {
-			return;
-		}
+            return;
+        }
         String serverName = getServerNameFromConnectionSettings(databaseType, connectionSettings);
 
         String currentDirectory = Settings.directory;
@@ -165,7 +165,7 @@ public class DatabaseConnection {
                     executeAMTypeUIConfigRecords(file, directoryName, connectionSettings);
                 }
                 if (file.getName().contains("221219b") && "Update".equals(directoryName)
-                && duplicatePersonnelIdExists(connectionSettings,tmPersonnelMasterUtil)) {
+                        && duplicatePersonnelIdExists(connectionSettings,tmPersonnelMasterUtil)) {
                     Log.appendLog(tmPersonnelMasterUtil.getDuplicatePersonnelIdWarningMessage(file.getName()));
                     continue;
                 }
@@ -211,14 +211,14 @@ public class DatabaseConnection {
 
     public static void executeAMTypeUIConfigRecords(File file, String directoryName, ConnectionSettings connectionSettings) throws Exception {
         String fileName = file.getName();
-            try {
-                new ConvertAmTypeUiconfigResult().convertAmTypeResult(connectionSettings, fileName.substring(0, fileName.length() - 4));
-            } catch (Exception e) {
-                Log.appendLog("Error occurred while executing sql file: "+ e.getMessage(), e);
-                e.printStackTrace();
-                throw e;
-            }
+        try {
+            new ConvertAmTypeUiconfigResult().convertAmTypeResult(connectionSettings, fileName.substring(0, fileName.length() - 4));
+        } catch (Exception e) {
+            Log.appendLog("Error occurred while executing sql file: "+ e.getMessage(), e);
+            e.printStackTrace();
+            throw e;
         }
+    }
 
 
     public static void executeConvertRiResult(ConnectionSettings connectionSetting) throws Exception {
@@ -268,8 +268,8 @@ public class DatabaseConnection {
         return connectionUrl;
     }
 
-    public static String getServerNameFromConnectionSettings(String databaseType, 
-            ConnectionSettings connectionSettings) {
+    public static String getServerNameFromConnectionSettings(String databaseType,
+                                                             ConnectionSettings connectionSettings) {
         String serverName = null;
         if("mssql".equalsIgnoreCase(databaseType)) {
             String connectionString = connectionSettings.getConnectionUrl();
@@ -281,7 +281,7 @@ public class DatabaseConnection {
 
             String [] connectionUrl = connectionString.split(";instanceName=");
             serverName = connectionSettings.getConnectionUrl();
-            
+
             if (connectionUrl.length == 2) {
                 serverName = connectionUrl[0] + "\\" + connectionUrl[1];
             }
@@ -306,8 +306,8 @@ public class DatabaseConnection {
         return serverName;
     }
 
-    public static void runSQLFile(ConnectionSettings connectionSettings, 
-            String serverName, File file) throws Exception {
+    public static void runSQLFile(ConnectionSettings connectionSettings,
+                                  String serverName, File file) throws Exception {
         ProcessBuilder processBuilder = new ProcessBuilder();
         String sqlCommand;
         Process proc;
@@ -329,19 +329,22 @@ public class DatabaseConnection {
                     sqlCommand = "sqlcmd -S " + serverName + "  -U  " + connectionSettings.getUserName() + "  -P " + connectionSettings.getPassword() + " -d " + connectionSettings.getDatabaseName() +
                             " -i \"" + file.getAbsolutePath() + "\" -I  -b -r ";
                 }
+                Log.appendLog("DB connection string: " + "sqlcmd -S " + serverName + "  -U  " + connectionSettings.getUserName() + "  -P " + connectionSettings.getPassword() + " -d " + connectionSettings.getDatabaseName());
             } else {
                 sqlCommand = "sqlplus -S "+ connectionSettings.getUserName() +"/"+connectionSettings.getPassword()+"@"+ serverName;
+                Log.appendLog("DB connection string: " + "sqlplus -S " + connectionSettings.getUserName() +"/"+ "<password>" +"@"+ serverName);
             }
-
+            Log.appendLog("About to establish DB connection");
             if(Settings.os.contains("win")) {
                 processBuilder.command("cmd.exe", "/c", sqlCommand);
             }else{
                 processBuilder.command("bash", "-c", sqlCommand);
             }
-
+            Log.appendLog("Done establishing DB connection");
             proc = processBuilder.start();
             BufferedReader stdInput = new BufferedReader(new InputStreamReader(proc.getInputStream()));
             BufferedReader stdError = new BufferedReader(new InputStreamReader(proc.getErrorStream()));
+            //BufferedReader stdOutPut = new BufferedReader(new InputStreamReader(proc.getOutputStream()));
             String s = null;
 
             if(!isMsSQL){
@@ -353,33 +356,70 @@ public class DatabaseConnection {
                     );
                     executeOracleScriptWithServerOutputAndParaMeters(proc, file, commandLineParameter);
                 } else {
+                    Log.appendLog("About to executeOracleScriptWithServerOutput ");
                     executeOracleScriptWithServerOutput(proc, file);
                 }
             }
-            
-            while ((s = stdInput.readLine()) != null) {
-                if (s.toLowerCase().contains("skipped")) {
-                    Log.appendLog(file.getName() + " : Skipped");
-                    break;
-                } else if(s.toLowerCase().contains("error")) {
-                    Log.appendLog(file.getName() + "-" +s +": Error");
-                    throw new Exception("SQL Error at " + file.getName() + "-" +s);
-                } else if(s.toLowerCase().contains("execute")) {
-                    String message = NotificationMessages.getMessageByFileName(file.getName());
-                    if (!message.trim().isEmpty()) {
-                        Notifications.addNotification(message);
+
+            try {
+                while ((s = stdInput.readLine()) != null) {
+                    if (s.toLowerCase().contains("skipped")) {
+                        Log.appendLog(file.getName() + " : Skipped");
+                        break;
+                    } else if (s.toLowerCase().contains("error")) {
+                        Log.appendLog(file.getName() + "-" + s + ": INPUT Stream Error");
+                        //throw new Exception("SQL Error at " + file.getName() + "-" + s);
+                    } else if (s.toLowerCase().contains("execute")) {
+                        String message = NotificationMessages.getMessageByFileName(file.getName());
+                        if (!message.trim().isEmpty()) {
+                            Notifications.addNotification(message);
+                        }
+                        Log.appendLog(file.getName() + ": Executing");
                     }
-                    Log.appendLog(file.getName() + ": Executing");
                 }
+            } catch (Throwable ex) {
+                Log.appendLog("Error in Input stream while executing sql file: "+ ex.getMessage(), ex);
+                ex.printStackTrace();
             }
-            
-            while ((s = stdError.readLine()) != null) {
-                if(!s.isEmpty()) {
-                    Log.appendLog(file.getName() + "-" +s +": Error");
-                    throw new Exception("SQL Error at " + file.getName() + "-" +s);
+
+            try {
+                boolean isErrorInErrorStream = false;
+                StringBuilder errorBuilder = new StringBuilder();
+                while ((s = stdError.readLine()) != null) {
+                    if(!s.isEmpty()) {
+                        isErrorInErrorStream = true;
+                        String message = file.getName() + "-" +s +": Error";
+                        Log.appendLog(message);
+                        errorBuilder.append(message);
+                    }
                 }
+                if(isErrorInErrorStream) {
+                    Log.appendLog("Errors in error stream : "+ errorBuilder.toString());
+                }
+            } catch (Throwable ex) {
+                Log.appendLog("Errors in error stream  while executing sql file: "+ ex.getMessage(), ex);
+                ex.printStackTrace();
             }
-            
+
+            /*try {
+                boolean isTextInOutputStream = false;
+                StringBuilder outputBuilder = new StringBuilder();
+                while ((s = stdOutPut.readLine()) != null) {
+                    if(!s.isEmpty()) {
+                        isTextInOutputStream = true;
+                        String message = file.getName() + "-" +s +": OUTPUT";
+                        Log.appendLog(message);
+                        outputBuilder.append(message);
+                    }
+                }
+                if(isTextInOutputStream) {
+                    Log.appendLog("Output stream details : "+ outputBuilder.toString());
+                }
+            } catch (Throwable ex) {
+                Log.appendLog("Error occurred while executing sql file: "+ ex.getMessage(), ex);
+                ex.printStackTrace();
+            }*/
+
         } catch (Exception e) {
             Log.appendLog("Error occurred while executing sql file: "+ e.getMessage(), e);
             e.printStackTrace();
@@ -394,8 +434,8 @@ public class DatabaseConnection {
 
     public static SessionFactory getSessionFactoryConfigurationForDBCreate(ConnectionSettings connectionSettings) throws Exception {
         if(connectionSettings == null) {
-			throw new Exception("no connection");
-		}
+            throw new Exception("no connection");
+        }
 
         Properties prop = new Properties();
 

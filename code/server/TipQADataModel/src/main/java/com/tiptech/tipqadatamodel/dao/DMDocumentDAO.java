@@ -81,6 +81,8 @@ import java.util.Map;
 import java.util.Set;
 
 import static java.util.Objects.isNull;
+import com.tiptech.tipqadatamodel.domain.GVendor;
+import com.tiptech.tipqadatamodel.domain.GCustomer;
 
 /**
  *
@@ -106,6 +108,12 @@ public class DMDocumentDAO extends BaseDAO {
 
     @Autowired
     private ProgramAccess programAccess;
+
+    @Autowired
+    private GVendorDAO gVendorDAO;
+
+    @Autowired
+    private CustomerDAO customerDAO;
 
     public String majorRev(String docRev) {
         int len = docRev.length();
@@ -2678,7 +2686,8 @@ public class DMDocumentDAO extends BaseDAO {
                 + " G_CUSTOMER_SITES.ADDRESS1, \n"
                 + " G_CUSTOMER_SITES.ADDRESS2, \n"
                 + " G_CUSTOMER_SITES.ADDRESS3, \n"
-                + " G_CUSTOMER_SITES.ADDRESS4 \n"
+                + " G_CUSTOMER_SITES.ADDRESS4, \n"
+                + " G_DM_CUSTOMER_REL.NOTIFICATION \n"
                 + " FROM G_DM_CUSTOMER_REL G_DM_CUSTOMER_REL \n"
                 + " LEFT JOIN DM_DOCUMENT DM_DOCUMENT \n"
                 + " ON (G_DM_CUSTOMER_REL.DM_DOCUMENT_PK = DM_DOCUMENT.DM_DOCUMENT_PK ) \n"
@@ -2715,10 +2724,11 @@ public class DMDocumentDAO extends BaseDAO {
     public List<DmSupplierDTO> getDmSupplierList(long dmsn, String businessUnit, List<String> businessUnitList) {
 
         StringBuilder sql = new StringBuilder(2048);
-        sql.append(" SELECT R.DMSN, R.SUPPLIER, R.SITE_CODE, R.BUSINESS_UNIT, R.WHO_MODIFIED, R.DATE_MODIFIED, R.DMSN_BUSINESS_UNIT, R.G_DM_VENDOR_REL_PK, \n"
+        sql.append(" SELECT R.DMSN, R.SUPPLIER, R.SITE_CODE, R.BUSINESS_UNIT, R.WHO_MODIFIED, R.DATE_MODIFIED, R.DMSN_BUSINESS_UNIT, R.G_DM_VENDOR_REL_PK,  \n"
                 + " V.V_NAME, \n"
                 + " V.V_TYPE, \n"
-                + " V.SR_CATEGORY \n"
+                + " V.SR_CATEGORY, \n"
+                + " R.NOTIFICATION \n"
                 + " FROM G_DM_VENDOR_REL R, G_VENDOR V \n"
                 + " WHERE     (R.SUPPLIER = V.V_NUMBER) \n"
                 + " AND (R.DMSN = :dmsn) \n"
@@ -2891,6 +2901,27 @@ public class DMDocumentDAO extends BaseDAO {
         ca.add( Restrictions.eq( "dmsn", dmsn ) );
         ca.add( Restrictions.eq( "docRev", docRev ) );
         List<DmNotifications> result = ca.list();
+
+        if(result != null && result.size() > 0)
+        {
+            for(DmNotifications dm : result){
+                if(dm.getSupplier() != null){
+                    GVendor vendor = gVendorDAO.getGVendor(dm.getSupplier(), businessUnit);
+                    if(vendor != null){
+                        dm.setSupplierName(vendor.getVName());
+                    }
+
+                }else if(dm.getCustomer() != null){
+                    GCustomer gcustomer = customerDAO.getCustomerRecord(dm.getCustomer(),  new ArrayList<String>() {{
+                        add(businessUnit);
+                    }});
+
+                    if(gcustomer != null){
+                        dm.setCustomerName(gcustomer.getCustomerName());
+                    }
+                }
+            }
+        }
         return result;
     }
     

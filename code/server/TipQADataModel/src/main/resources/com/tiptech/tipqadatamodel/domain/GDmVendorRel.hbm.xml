@@ -42,6 +42,9 @@
     <property name="dmsnBusinessUnit" type="string">
       <column length="3" name="DMSN_BUSINESS_UNIT"/>
     </property>
+    <property name="notification" type="string">
+      <column length="1" name="NOTIFICATION" not-null="true"/>
+    </property>
   </class>
 
   <database-object>

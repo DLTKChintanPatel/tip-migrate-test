@@ -37,6 +37,25 @@ import static com.tiptech.tipqadatamodel.util.PropertyHelper.copyProperties;
 import static com.tiptech.tipqadatamodel.util.PropertyHelper.getNullPropertyNames;
 import static java.util.Objects.isNull;
 
+import com.tiptech.tipqadatamodel.domain.DmNotifications;
+import com.tiptech.tipqadatamodel.dao.DmNotificationDAO;
+import com.tiptech.tipqadatamodel.domain.DmDocument;
+
+import com.tiptech.tipqadatamodel.dao.DMDocumentDAO;
+import com.tiptech.tipqadatamodel.domain.DmType;
+import com.tiptech.tipqadatamodel.dao.DMTypeDAO;
+
+import com.tiptech.tipqadatamodel.util.StringHelper;
+import com.tiptech.tipqadatamodel.dao.GDmVendorRelDAO;
+import com.tiptech.tipqadatamodel.domain.GDmVendorRel;
+import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
+
+import com.tiptech.tipqadatamodel.domain.AcIdSupplierRel;
+import com.tiptech.tipqadatamodel.domain.AcIdsBum;
+
+import com.tiptech.tipqadatamodel.dto.GDmVendorRelationRequestDTO;
+import java.util.ArrayList;
+
 /**
  *
  * @author rjw
@@ -56,7 +75,21 @@ public class AttachmentsService {
     
     @Autowired
     private UserInfo userInfo;
-    
+
+    @Autowired
+    private DmNotificationDAO dmNotificationDAO;
+
+    @Autowired
+    private DMDocumentDAO dmDocumentDAO;
+
+    @Autowired
+    GDmVendorRelDAO gDmVendorRelDAO;
+
+    @Autowired
+    private DMTypeDAO dmTypeDAO;
+
+    @Autowired
+    private  AccessControlDAO accessControlDAO;
     final static Logger logger = LogManager.getLogger(AttachmentsService.class);
     
     public List<AttachmentResponseDTO> getAttachmentList(AttachmentRequestDTO aRequest) throws SQLException {
@@ -166,9 +199,26 @@ public class AttachmentsService {
         AttachmentResponseDTO response = attachmentsDAO.getDMDocumentFileByRev(dmsn, docRev, businessUnit, useDmDocument);
         
         //TODO lgh: we also need to updateRelation DM_NOTIFICATIONS?
+
+
         
         response.setFilename(newFileName);
         return response;
+    }
+
+    public void updateDMNotificationsForViewedDocument(String supplier, String siteCode,
+                                                   String loginId,long dmsn, String docRev, String fileName, String businessUnit, String customerNumber) throws Throwable {
+
+        DmNotifications dmnotification = dmNotificationDAO.getExistingDmNotifications(dmsn, loginId, new java.util.ArrayList<String>(){{ add(businessUnit); }}, supplier, siteCode, customerNumber);
+        if(!isNull(dmnotification)){
+            dmnotification.setIsVerified("T");
+            dmNotificationDAO.saveOrUpdateDmNotifications(dmnotification);
+        }else{
+            DmNotifications dmNotificationNewObj =  new DmNotifications(0, dmsn, loginId,
+                    businessUnit, 1L, null, null, null, docRev, null, "T", supplier, siteCode, customerNumber);
+            dmNotificationDAO.saveOrUpdateDmNotifications(dmNotificationNewObj);
+        }
+
     }
 	
     public long copyAttachments(AttachmentCopyRequestDTO request) throws SQLException {
@@ -332,5 +382,27 @@ public class AttachmentsService {
         }
 
         return attachGrp;
+    }
+
+    public boolean checkForViewVisibilityForRelForDoctype(long dmsn, String businessUnit) {
+        boolean result = false;
+        DmDocument dmDocument = dmDocumentDAO.getDmDocumentRecord(dmsn, businessUnit);
+        if(dmDocument != null && !StringHelper.isNullorEmpty(dmDocument.getDmStatus()) && dmDocument.getDmStatus().equals("REL") &&  !StringHelper.isNullorEmpty(dmDocument.getDmTypeCode())){
+            DmType dmType = dmTypeDAO.getDmType(new ArrayList<String>(){{ add(businessUnit);}}, dmDocument.getDmTypeCode());
+            if(dmType != null && "T".equals(dmType.getActiveViewReleasedNoti())){
+                result = true;
+            }
+        }
+        return result;
+    }
+
+    public List<AcIdSupplierRel> getSupplierSiteRelationForDocument(String businessUnit, long dmsn, String loginId){
+        List<AcIdSupplierRel> acIdSupplierRelList = accessControlDAO.getAcidDmSupplierRel(loginId, businessUnit, true, dmsn);
+        return acIdSupplierRelList;
+    }
+
+    public AcIdsBum getCustomerLoginForDocument(long dmsn, String loginId, String businessUnit){
+        AcIdsBum acIdsBum = accessControlDAO.getCustomerLoginForDocument(dmsn, loginId, businessUnit);
+        return acIdsBum;
     }
 }

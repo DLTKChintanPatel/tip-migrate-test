@@ -48,6 +48,8 @@ public class GDmVendorRelationRequestDTO {
 
     }
 
+    public GDmVendorRelationRequestDTO(){};
+
     public BigDecimal getGDmVendorRelPk() {
         return GDmVendorRelPk;
     }

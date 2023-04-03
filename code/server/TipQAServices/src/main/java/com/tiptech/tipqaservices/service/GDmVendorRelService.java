@@ -79,6 +79,9 @@ public class GDmVendorRelService {
                 gDmVendorRelObj.setDmsn(req.getDmsn());
                 gDmVendorRelObj.setWhoModified(userInfo.getLoginId());
                 gDmVendorRelObj.setDateModified(dateUtils.getCurrentUTCDate());
+                if(StringHelper.isNullorEmpty(gDmVendorRelObj.getNotification())){
+                    gDmVendorRelObj.setNotification("T");
+                }
                 long latestRevision = gVendorDAO.getMaxSupplierRevision(vednor.getVNumber(), vednor.getBusinessUnit());
                 gDmVendorRelDAO.saveGDmVendorRel(gDmVendorRelObj, latestRevision);
                 success = gDmVendorRelObj.getGDmVendorRelPk() != 0 ? "RECORD_UPDATE" : "RECORD_SAVE";

@@ -19,6 +19,7 @@ public class DmSupplierDTO extends GDmVendorRel {
     private String VType;
     private String srCategory;
 
+
     public DmSupplierDTO() {
     }
     
@@ -34,6 +35,7 @@ public class DmSupplierDTO extends GDmVendorRel {
         this.setVName((String) temp[8]);
         this.setVType((String) temp[9]);
         this.setSrCategory((String) temp[10]);
+        this.setNotification((String) temp[11]);
     }
 
     public String getVName() {
@@ -58,5 +60,16 @@ public class DmSupplierDTO extends GDmVendorRel {
 
     public void setSrCategory(String srCategory) {
         this.srCategory = srCategory;
+    }
+
+
+    @Override
+    public String toString() {
+        super.toString();
+        return "DmSupplierDTO{" +
+                "VName='" + VName + '\'' +
+                ", VType='" + VType + '\'' +
+                ", srCategory='" + srCategory + '\'' +
+                '}';
     }
 }

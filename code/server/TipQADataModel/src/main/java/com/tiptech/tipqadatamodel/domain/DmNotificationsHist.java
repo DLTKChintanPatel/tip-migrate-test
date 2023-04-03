@@ -33,6 +33,12 @@ public class DmNotificationsHist {
      private String isVerified;
      private long dmNotificationsPk;
 
+    private String supplier;
+
+    private String siteCode;
+
+    private String customer;
+
     public DmNotificationsHist() {
     }
     
@@ -153,6 +159,28 @@ public class DmNotificationsHist {
     public void setDmNotificationsPk(long dmNotificationsPk) {
         this.dmNotificationsPk = dmNotificationsPk;
     }
-     
-     
+
+    public String getSupplier() {
+        return supplier;
+    }
+
+    public void setSupplier(String supplier) {
+        this.supplier = supplier;
+    }
+
+    public String getSiteCode() {
+        return siteCode;
+    }
+
+    public void setSiteCode(String siteCode) {
+        this.siteCode = siteCode;
+    }
+
+    public String getCustomer() {
+        return customer;
+    }
+
+    public void setCustomer(String customer) {
+        this.customer = customer;
+    }
 }

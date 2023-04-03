@@ -57,6 +57,9 @@
         <comment>Date Revised: The date the revision was posted to the system.</comment>
       </column>
     </property>
+    <property name="notification" type="string">
+      <column length="1" name="NOTIFICATION" not-null="true"/>
+    </property>
   </class>
 
   <database-object>

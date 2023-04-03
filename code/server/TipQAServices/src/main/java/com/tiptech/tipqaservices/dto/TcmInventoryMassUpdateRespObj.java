@@ -38,6 +38,7 @@ public class TcmInventoryMassUpdateRespObj {
     private Date shelfLifeWipExpirationDate;
     private Long remainingRoomMinutes;
     private Long requalificationPerformed;
+    private String preReleaseNumber;
 
     public String getInventoryItemNumber() {
         return inventoryItemNumber;
@@ -133,5 +134,13 @@ public class TcmInventoryMassUpdateRespObj {
 
     public void setRequalificationPerformed(Long requalificationPerformed) {
         this.requalificationPerformed = requalificationPerformed;
+    }
+
+    public String getPreReleaseNumber() {
+        return preReleaseNumber;
+    }
+
+    public void setPreReleaseNumber(String preReleaseNumber) {
+        this.preReleaseNumber = preReleaseNumber;
     }
 }

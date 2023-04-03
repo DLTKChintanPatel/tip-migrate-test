@@ -16,7 +16,7 @@
       </column>
     </property>
     <property name="approvalGroup" type="string">
-      <column length="8" name="APPROVAL_GROUP" not-null="true">
+      <column length="8" name="APPROVAL_GROUP">
         <comment>Approval Group: A user-defined alpha numeric ID that denotes the Group or Groups that would approve NC and/or CA actions. Individual people can be
                 assigned to one or many approval Groups.</comment>
       </column>
@@ -58,6 +58,16 @@
         <property name="dmNotificationsPk" type="long">
             <column name="DM_NOTIFICATIONS_PK" precision="10" scale="0" not-null="true"/>
         </property>
+      <property name="supplier" type="string">
+          <column length="30" name="SUPPLIER_NUMBER"/>
+      </property>
+      <property name="siteCode" type="string">
+          <column length="15" name="SUPPLIER_SITE_CODE"/>
+      </property>
+      <property name="customer" type="string">
+          <column length="30" name="CUSTOMER_NUMBER"/>
+      </property>
+
   </class>
 
   <database-object>
@@ -70,7 +80,7 @@
 
   <database-object>
     <create>
-      CREATE UNIQUE INDEX "DM_NOTIFICATIONSHIST01" ON "DM_NOTIFICATIONS_HIST" ("DMSN", "APPROVAL_GROUP", "DOC_REV", "REVISION", "BUSINESS_UNIT") 
+      CREATE INDEX "DM_NOTIFICATIONSHIST01" ON "DM_NOTIFICATIONS_HIST" ("DMSN", "DOC_REV", "REVISION", "BUSINESS_UNIT", "APPROVAL_GROUP", "SUPPLIER_NUMBER", "CUSTOMER_NUMBER")
     </create>
     <drop></drop>
   </database-object>
