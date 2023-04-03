@@ -246,9 +246,9 @@ export class TipConditionFormatComponent implements AfterViewInit {
                     let dayRemain = expirationDate.diff(currentDbDate, 'days');
     
                     if (val == 0) {
-                        return dayRemain < val;
+                        return dayRemain < (val as number);
                     } else {
-                        return dayRemain <= val;
+                        return dayRemain <= (val as number);
                     }
                 }
             }

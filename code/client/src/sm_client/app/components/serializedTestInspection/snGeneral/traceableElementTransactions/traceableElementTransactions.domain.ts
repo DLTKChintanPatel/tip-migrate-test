@@ -16,6 +16,8 @@ import { ShopFloorOperationInfo, ShopFloorWorkOrderItem } from 'src/sm_client/ap
 import { GridComponent } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
 import { TipAttachmentBarComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
 import { CodeMaintenanceDomainInterface } from 'src/sm_client/app/interfaces/codeMaintenanceDomain.interface';
+import { CODE_MAINTENANCE_TABS } from '../../../common/enums-angular';
+import { ExportLicensePartNumberRel } from '../../../codeMaintenance/exportLicense/exportLicensePartNumberRel/exportLicensePartNumberRel.component';
 
 export type TraceableElementTransactionsDomainEventTypes = DomainEventTypes | 'OPERATION_CHANGED' | 'DELETE_RECORD' | 'UPDATE_RECORD_AND_SAVE';
 
@@ -177,6 +179,30 @@ export class TraceableElementTransactionsDomain extends EventQueueService<Tracea
 
     isNewRecord() {
         return this.newRecord;
+    }
+
+    updateTabInfo() {
+        if (this.isShopFloorTransaction) {
+            this.tabInfoList = this.getTabInfoForSfe("app.shopfloorexecution.sfetransactions.sfetraceableelementtransactionslist", 
+                    "app.shopfloorexecution.sfetransactions.sfetraceableelementtransactionsformview");
+        } else {
+            this.tabInfoList = GenericCodeMaintenanceUtils.getDefaultTabInfoList("app.traceableelementtransactions");
+        }
+    }
+
+    getTabInfoForSfe(listUrl: string, formViewUrl: string): TabInfo[] {
+        return [
+            {
+                "name":     CODE_MAINTENANCE_TABS.LIST,
+                "url":      listUrl,
+                "title":    "LIST"
+            },
+            {
+                "name":     CODE_MAINTENANCE_TABS.FORM_VIEW,
+                "url":      formViewUrl,
+                "title":    "FORM_VIEW"
+            }
+        ]
     }
 
     clearQueryData(){
