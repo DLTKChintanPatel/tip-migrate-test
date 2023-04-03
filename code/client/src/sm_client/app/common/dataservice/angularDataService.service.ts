@@ -2791,6 +2791,8 @@ import { BaseSupplierHistoryListResponseDTO } from './dto/baseSupplierHistoryLis
 import { BaseSupplierHistoryRequestDTO } from './dto/baseSupplierHistoryRequestDTO.model';
 import { SiteDetailsReactivateRequestDTO } from './dto/siteDetailsReactivateRequestDTO.model';
 import { Ca6MPopupDataDTO } from './dto/ca6MPopupDataDTO.model';
+import { caSupplierRecoverySaveRequestDTO } from './dto/caSupplierRecoverySaveRequestDTO.model';
+import { CaSupplierRecoveryDataDTO } from './dto/caSupplierRecoveryDataDTO.model';
 
 
 const HTTP = new WeakMap();
