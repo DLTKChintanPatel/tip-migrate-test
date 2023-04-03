@@ -2676,6 +2676,12 @@ import {TraceableIndenturedViewRequestDTO} from "./dto/traceableIndenturedViewRe
 import {TraceableIndenturedViewResponseDTO} from "./dto/traceableIndenturedViewResponseDTO.model";
 import {TraceableIndenturedListsResponseDTO} from "./dto/traceableIndenturedListsResponseDTO.model";
 import { QFieldDTO } from './dto/qFieldDTO.model';
+import { GDashboardConfigListForCreateResponseDTO } from './dto/gDashboardConfigListForCreateResponseDTO.model';
+import { DashboardUserTrendInsertRequestDTO } from './dto/dashboardUserTrendInsertRequestDTO.model';
+import { RefreshDataRequestDTO } from './dto/refreshDataRequestDTO.model';
+import { ReorderDashboardTrendRequestDTO } from './dto/reorderDashboardTrendRequestDTO.model';
+import { SaveChartOrdersInGDashboardUserWebRequestDTO } from './dto/saveChartOrdersInGDashboardUserWebRequestDTO.model';
+import { MdPwadminResponseDTO } from './dto/mdPwadminResponseDTO.model';
 
 
 const HTTP = new WeakMap();
@@ -11556,7 +11562,7 @@ getSecGrpToRskTypeRelList(params: SecGrpRelListRequestDTO) {
     }
 
     getDashboardConfigListForCreate() {
-        return this.doPut('dashboard/getDashboardConfigListForCreate');
+        return this.doPut<GDashboardConfigListForCreateResponseDTO>('dashboard/getDashboardConfigListForCreate');
     }
 
     saveCopyWizardGtMasterRecords(params: CopyWizardGtmasterRecordsSaveRequestDTO) {
@@ -11699,5 +11705,46 @@ getSecGrpToRskTypeRelList(params: SecGrpRelListRequestDTO) {
     getChart(params: DashboardQueryDTO) {
         return this.doPut<DashboardResponseDTO>("dashboard/getChart", params);
     }
+
+    saveChart(params: DashboardQueryDTO) {
+        return this.doPut<boolean>("dashboard/saveChart", params);
+    }
+
+    updateChart(params: DashboardQueryDTO) {
+        return this.doPut<boolean>("dashboard/updateChart", params);
+    }
+
+    insertDashboardTrendRow(params: DashboardUserTrendInsertRequestDTO) {
+        return this.doPut<DashboardTrendDataListResponseDTO>('dashboard/insertDashboardTrendRow', params);
+    }
+
+    reorderDashboardTrendRows(params: ReorderDashboardTrendRequestDTO) {
+        return this.doPut<DashboardTrendDataListResponseDTO>('dashboard/reorderDashboardTrendRows', params);
+    }
+
+    getActionCountsForApporvalGroup(params: DashboardCountRequestDTO) {
+        return this.doPut<DashboardCountResponseDTO>('dashboard/getActionCountsForApprovalGroup', params);
+    }
+
+    refreshTrendData(params: RefreshDataRequestDTO) {
+        return this.doPut<DashboardTrendDataListResponseDTO>('dashboard/refreshTrendData', params);
+    }
+
+    saveChartOrdersForDashboard(params: SaveChartOrdersInGDashboardUserWebRequestDTO) {
+        return this.doPut<BaseDTO>('dashboard/saveChartOrdersInGDashboardUserWeb', params);
+    }
+
+    getDataForDashboardQuery(params) {
+        return this.doPut('dashboard/refreshChartData', params);
+    }
+
+    deleteChart(params: DashboardQueryDTO) {
+        return this.doPut<boolean>("dashboard/removeChartFromDashboard", params, true); // should be doPost
+    }
+
+    getDashboardModuleSetupData(params: ModuleSetupRequestDTO) {
+        return this.doPut<MdPwadminResponseDTO>('getmodulesetupdata', params);
+    }
+
 }
 

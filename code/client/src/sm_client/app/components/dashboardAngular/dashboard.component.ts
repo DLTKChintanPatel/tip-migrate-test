@@ -42,6 +42,14 @@ import { LazyLoadedChildHelper } from "../../sharedTools/LazyLoadedChildHelper";
 import { showModalOfDispositionCodeFindForm } from "../common/dispositionCodeFindForm/dispositionCodeFindForm.controller";
 import { TipUiSortableOptions } from "../tipBasicComponents/tip-ui-sortable/tip-ui-sortable.component";
 import { isNullOrUndefined } from "../../utils/objectUtils";
+import { firstValueFrom } from "../../utils/observableUtils";
+import { MdPwadminResponseDTO } from "../../common/dataservice/dto/mdPwadminResponseDTO.model";
+import { DashboardQueryDTO } from "../../common/dataservice/dto/dashboardQueryDTO.model";
+import { SaveChartOrdersInGDashboardUserWebRequestDTO } from "../../common/dataservice/dto/saveChartOrdersInGDashboardUserWebRequestDTO.model";
+import { DashboardCountRequestDTO } from "../../common/dataservice/dto/dashboardCountRequestDTO.model";
+import { DashboardUserTrendDeleteRequestDTO } from "../../common/dataservice/dto/dashboardUserTrendDeleteRequestDTO.model";
+import { ReorderDashboardTrendRequestDTO } from "../../common/dataservice/dto/reorderDashboardTrendRequestDTO.model";
+import { SupervisedLoginIdRequestDTO } from "../../common/dataservice/dto/supervisedLoginIdRequestDTO.model";
 
 @Component({
     selector: "dashboard",
@@ -110,7 +118,7 @@ export class DashboardComponent
     trendGridData: any[];
     drilldownTable: any = {};
     header: string;
-    newChartId: string;
+    newChartId: number;
     allChartsAvailable: any[] = [];
     selectDashboardConfigGridData: any[] = [];
     emailOnAlertHighCheckBoxValue: string;
@@ -466,10 +474,9 @@ export class DashboardComponent
             moduleType: "MD",
             businessUnit: this.userData.businessUnit,
         };
-        return this.dataService
-            .getModuleSetupData(params)
-            .then((result) => result.data)
-            .then((data) => {
+        return this.dashboardService
+            .getDashboardModuleSetupData(params)
+            .subscribe((data: MdPwadminResponseDTO) => {
                 this.mdSetup = data.mdPwadmin;
             });
     }
@@ -626,7 +633,7 @@ export class DashboardComponent
             defaultBusinessUnitSiteCode:
                 this.userData.businessUnitObj.defaultSiteCode,
         };
-        this.dashboardService.getSupplierDashboard(params).then((data) => {
+        this.dashboardService.getSupplierDashboard(params).subscribe((data) => {
             let self = this;
             this.allSupplierCharts = data.ratingSummary;
             this.showQualityChart = data.showQualityChart == "T" ? true : false;
@@ -682,7 +689,7 @@ export class DashboardComponent
 
     loadActionCountGrid(params) {
         let self = this;
-        this.dashboardService.getActionCountData(params).then((data) => {
+        this.dashboardService.getActionCountData(params).subscribe((data) => {
             self.totalDashboardAssingedRecord = [];
             self.actionCountGridData = data.dashboardAssignedToCountList;
             self.totalDashboardAssingedRecord = self.getAssingedRecordsCount(
@@ -760,7 +767,7 @@ export class DashboardComponent
             .getAllCharts({
                 userType: this.currentUserType,
             })
-            .then((data) => {
+            .subscribe((data) => {
                 this.allChartsAvailable = data;
                 this.allChartsAvailable.sort((chartObject1, chartObject2) =>
                     chartObject1.chartName.localeCompare(chartObject2.chartName)
@@ -834,7 +841,7 @@ export class DashboardComponent
         if (!this.isUserAllowedToUpdateDashboardPrefs()) {
             return;
         }
-        var params = {
+        var params: DashboardQueryDTO = {
             chartId: this.newChartId,
             userType: this.getCurrentView(),
         };
@@ -847,7 +854,7 @@ export class DashboardComponent
         //         $log.info('assignChartToDashboard saved successfully');
         //     });
         // } else {
-        this.dashboardService.addChartToDashboard(params).then((data) => {
+        this.dashboardService.addChartToDashboard(params).subscribe((data) => {
             $log.info("addChartToDashboard saved successfully");
         });
 
@@ -932,7 +939,7 @@ export class DashboardComponent
 
         this.dashboardService
             .getDashboardPreferences({ userType: userType })
-            .then((data) => {
+            .subscribe((data) => {
                 this.initDashboardView(data);
             });
     }
@@ -997,7 +1004,7 @@ export class DashboardComponent
         // return;
         this.dashboardService
             .getDataForDashboardChart(params, hideLoadPanel)
-            .then(this.refreshChart.bind(this, chartDetails));
+            .subscribe(this.refreshChart.bind(this, chartDetails));
     }
 
     formatTimeData(chartData) {
@@ -1089,7 +1096,7 @@ export class DashboardComponent
             .removeChartFromDashboard({
                 chartId: chartToBeRemoved[0].chartId,
             })
-            .then((data) => { });
+            .subscribe((data) => { });
 
         this.currChartToBeRemoved = null;
     }
@@ -1223,11 +1230,11 @@ export class DashboardComponent
 
                 var dcdata =
                     self.allChartsData["chart" + e.model.item.chartId][0];
-                self.dashboardService
+                this.dashboardService
                     .getDrillDownData({
                         gDashboardConfigWebPk: dcdata.key,
                     })
-                    .then((data) => {
+                    .subscribe((data) => {
                         $log.info("getDrillDownData: ", data);
                         self.drilldownTable.headerFieldNames = data.headers;
                         self.drilldownTable.headerDisplayKeys =
@@ -1819,13 +1826,13 @@ export class DashboardComponent
     }
 
     loadApprovalGroupGirdData() {
-        let params = {
+        let params: DashboardCountRequestDTO = {
             loginid: this.reqLoginId,
             businessUnit: this.userData.businessUnit,
             viewSupervised: false,
             supplierSiteCodeMap: this.userData.supplierSiteCodeMap,
         };
-        this.dashboardService.getApprovalGroupGridData(params).then((data) => {
+        this.dashboardService.getApprovalGroupGridData(params).subscribe((data) => {
             this.approvalGroupAssginedGridData = [];
             if (data.message) {
                 this.warningMessage = this.getVariMessage(data.message);
@@ -1872,9 +1879,9 @@ export class DashboardComponent
         return totalCountBasedOnColumns;
     }
 
-    loadTrendGrid(params) {
+    loadTrendGrid(params: DashboardCountRequestDTO) {
         let self = this;
-        this.dashboardService.getDashboardTrendData(params).then((data) => {
+        this.dashboardService.getDashboardTrendData(params).subscribe((data) => {
             if (data.message) {
                 this.warningMessage = data.message;
                 showModal(this.warningMess.nativeElement);
@@ -1925,14 +1932,14 @@ export class DashboardComponent
         let self = this;
         let dataGrid = this.trendGrid.getGridInstance();
         let selectedRow = dataGrid.getSelectedRowsData()[0];
-        let params = {
+        let params: DashboardUserTrendDeleteRequestDTO = {
             loginId: selectedRow.loginid,
             gDashboardUserWebPk: selectedRow.gDashboardUserWebPk,
             length: this.trendGridData.length,
             displayOrder: selectedRow.displayOrder,
         };
 
-        this.dashboardService.deleteDashboardTrendRow(params).then((data) => {
+        this.dashboardService.deleteDashboardTrendRow(params).subscribe((data) => {
             if (data.message) {
                 this.warningMessage = data.message;
                 showModal(this.warningMess.nativeElement);
@@ -1956,7 +1963,7 @@ export class DashboardComponent
     addTrendRow() {
         let self = this;
         self.selectDashboardConfigGridConfig = this.selectConfigGetGridConfig();
-        this.dashboardService.getDashboardConfigListForCreate().then((data) => {
+        this.dashboardService.getDashboardConfigListForCreate().subscribe((data) => {
             if (data.message) {
                 this.warningMessage = data.message;
                 showModal(this.warningMess.nativeElement);
@@ -2007,7 +2014,7 @@ export class DashboardComponent
 
             this.dashboardService
                 .insertDashboardTrendRow(params)
-                .then((data) => {
+                .subscribe((data) => {
                     if (data.message) {
                         this.warningMessage = data.message;
                         showModal(this.warningMess.nativeElement);
@@ -2026,12 +2033,12 @@ export class DashboardComponent
     }
 
     reorderTrendGrid(toIndex, fromIndex, self) {
-        let params = {
+        let params: ReorderDashboardTrendRequestDTO = {
             loginId: self.userData.loginId,
             toIndex: toIndex + 1,
             fromIndex: fromIndex + 1,
         };
-        self.dashboardService.reorderDashboardTrendRows(params).then((data) => {
+        this.dashboardService.reorderDashboardTrendRows(params).subscribe((data) => {
             if (data.message) {
                 self.warningMessage = data.message;
                 showModal(this.warningMess.nativeElement);
@@ -2059,10 +2066,10 @@ export class DashboardComponent
             self.dashboardService.getUniqueColumnInfoToNavigate(
                 gridKey.drillDownTable
             );
-        let params = {
+        let params: DashboardQueryDTO = {
             gDashboardConfigWebPk: gridKey.gDashboardValueWebPk,
         };
-        this.dashboardService.getDrillDownData(params).then((data) => {
+        this.dashboardService.getDrillDownData(params).subscribe((data) => {
             if (data.message) {
                 self.warningMessage = data.message;
                 showModal(this.warningMess.nativeElement);
@@ -2126,7 +2133,7 @@ export class DashboardComponent
             let self = this;
             this.dashboardService
                 .refreshParticularTrendData(params)
-                .then((result) => {
+                .subscribe((result) => {
                     if (result.message) {
                         let warningMessage = self.getVariMessage(
                             result.message
@@ -2217,15 +2224,15 @@ export class DashboardComponent
     initUiSortableOptions() {
         this.dashboardLayOutSortableOptions = {
             stop: () => {
-                let chartIdToChartOrderMap = {};
+                let chartIdToChartOrderMap: Map<number, number> = new Map;
                 let currentOrder = 0;
                 this.dashboardLayout.forEach((chart) => {
                     currentOrder++;
                     chart.chartOrder = currentOrder;
-                    chartIdToChartOrderMap[chart.chartId] = chart.chartOrder;
+                    chartIdToChartOrderMap.set(chart.chartId, chart.chartOrder);
                 });
 
-                let params = {
+                let params: SaveChartOrdersInGDashboardUserWebRequestDTO = {
                     loginId: this.userData.loginId,
                     businessUnit: this.userData.businessUnit,
                     chartIdsToOrders: chartIdToChartOrderMap,
@@ -2233,7 +2240,7 @@ export class DashboardComponent
 
                 this.dashboardService
                     .saveChartOrdersForDashboard(params)
-                    .then((data) => {
+                    .subscribe((data) => {
                         if (data.message) {
                             this.messageDialogBoxService.show(
                                 this.getVariMessage(data.message),
@@ -2270,13 +2277,13 @@ export class DashboardComponent
             lodash.size(this.domain.supervisedLoginIdList) == 0 &&
             this.userData.moduleId == this.enums.MODULE_NAME.SFE
         ) {
-            let params = {
+            let params: SupervisedLoginIdRequestDTO = {
                 loginId: this.userData.loginId,
                 businessUnit: this.userData.businessUnit,
             };
-            let data = await this.dashboardService.getSupervisedLoginIdList(
+            let data = await firstValueFrom(this.dashboardService.getSupervisedLoginIdList(
                 params
-            );
+            ));
             if (data.message) {
                 this.messageDialogBoxService.show(
                     this.getVariMessage(data.message),

@@ -4,6 +4,20 @@ import DataService from '../../common/dataservice/dataService';
 import lodash from 'lodash';
 import { showModal } from '../../utils/htmlComponentUtils';
 import { TipGridColumn } from '../tipBasicComponents/grid/grid.types';
+import { map } from 'rxjs/operators';
+import { DashboardCountRequestDTO } from '../../common/dataservice/dto/dashboardCountRequestDTO.model';
+import { DashboardQueryDTO } from '../../common/dataservice/dto/dashboardQueryDTO.model';
+import { DashboardUserTrendDeleteRequestDTO } from '../../common/dataservice/dto/dashboardUserTrendDeleteRequestDTO.model';
+import { DashboardUserTrendInsertRequestDTO } from '../../common/dataservice/dto/dashboardUserTrendInsertRequestDTO.model';
+import { ModuleSetupRequestDTO } from '../../common/dataservice/dto/moduleSetupRequestDTO.model';
+import { RefreshDataRequestDTO } from '../../common/dataservice/dto/refreshDataRequestDTO.model';
+import { ReorderDashboardTrendRequestDTO } from '../../common/dataservice/dto/reorderDashboardTrendRequestDTO.model';
+import { SaveChartOrdersInGDashboardUserWebRequestDTO } from '../../common/dataservice/dto/saveChartOrdersInGDashboardUserWebRequestDTO.model';
+import { SFSWorkListQueryRequestDTO } from '../../common/dataservice/dto/sFSWorkListQueryRequestDTO.model';
+import { SQMDashboardPrefsDTO } from '../../common/dataservice/dto/sQMDashboardPrefsDTO.model';
+import { SupervisedLoginIdRequestDTO } from '../../common/dataservice/dto/supervisedLoginIdRequestDTO.model';
+import { SupplierDashboardRequestDTO } from '../../common/dataservice/dto/supplierDashboardRequestDTO.model';
+import { WorkOrderSerialsAndStatusRequestDTO } from '../../common/dataservice/dto/workOrderSerialsAndStatusRequestDTO.model';
 
 @Injectable({
     providedIn: 'root'
@@ -13,79 +27,109 @@ export class DashboardService {
     dashboardGridData: any[];
     constructor(private angularDataService: AngularDataService, private dataservice: DataService) {}
 
-    getSupplierDashboard(params) {
-        return this.dataservice.getSupplierDashboard(params).then(result => result.data);
+    getSupplierDashboard(params: SupplierDashboardRequestDTO) {
+        return this.angularDataService.getSupplierDashboard(params).pipe(
+            map(response => response.body)
+        )
     }
 
-    getData(params) {
+    getData(params: SFSWorkListQueryRequestDTO) {
         console.log("dashboard svc called");
-        return this.dataservice.dashboardGet(params).then(result => result.data);
+        return this.angularDataService.dashboardGet(params).pipe(
+            map(response => response.body)
+        );
     }
 
-    getSerials(params) {
+    getSerials(params: WorkOrderSerialsAndStatusRequestDTO) {
         console.log("getSerials svc called");
-        return this.dataservice.getDashboardSerials(params).then(result => result.data);
+        return this.angularDataService.getDashboardSerials(params).pipe(
+            map(response => response.body)
+        );
     }
 
-    getDashboardPreferences(params) {
-        return this.dataservice.getDashboardPreferences(params).then(result => result.data);
+    getDashboardPreferences(params: DashboardQueryDTO) {
+        return this.angularDataService.getDashboardPreferences(params).pipe(
+            map(response => response.body)
+        );
     }
 
-    updateDashboardPrefs(params) {
-        return this.dataservice.updateDashboardPrefs(params).then(result => result.data);
+    updateDashboardPrefs(params: SQMDashboardPrefsDTO) {
+        return this.angularDataService.updateDashboardPrefs(params).pipe(
+            map(response => response.body)
+        );
     }
 
     getDataForDashboardQuery(params) {
-        return this.dataservice.getDataForDashboardQuery(params).then(result => result.data);
+        return this.angularDataService.getDataForDashboardQuery(params).pipe(
+            map(response => response.body)
+        );
     }
 
-    loadCharts(params) {
+    loadCharts(params: DashboardQueryDTO) {
         console.log("dashboardsvc:: loadcharts:: ", params);
-        return this.dataservice.loadCharts(params);
+        return this.angularDataService.loadCharts(params);
     }
 
-    deleteChart(params) {
-        return this.dataservice.deleteChart(params); // TODO: check
+    deleteChart(params: DashboardQueryDTO) {
+        return this.angularDataService.deleteChart(params); // TODO: check
     }
 
-    getActionCountData(params) {
-        return this.dataservice.getActionCountData(params).then(result => result.data);
+    getActionCountData(params: DashboardCountRequestDTO) {
+        return this.angularDataService.getActionCountData(params).pipe(
+            map(response => response.body)
+        );
     }
 
-    getDataForDashboardChart(params, hideLoadPanel) {
-        return this.dataservice.getDataForDashboardChart(params, hideLoadPanel).then(result => result.data);
+    getDataForDashboardChart(params: DashboardQueryDTO, hideLoadPanel: boolean) {
+        return this.angularDataService.getDataForDashboardChart(params, hideLoadPanel).pipe(
+            map(response => response.body)
+        );
     }
 
-    getAllChartsForUserType(params) {
-        return this.dataservice.getAllChartsForUserType(params);
+    getAllChartsForUserType(params: DashboardQueryDTO) {
+        return this.angularDataService.getAllChartsForUserType(params);
     }
 
-    getDashboardPreferencesForUserType(params) {
-        return this.dataservice.getDashboardPreferencesForUserType(params).then(result => result.data);
+    getDashboardPreferencesForUserType(params: DashboardQueryDTO) {
+        return this.angularDataService.getDashboardPreferencesForUserType(params).pipe(
+            map(response => response.body)
+        );
     }
 
-    assignChartToDashboard(params) {
-        return this.dataservice.assignChartToDashboard(params).then(result => result.data);
+    assignChartToDashboard(params: DashboardQueryDTO) {
+        return this.angularDataService.assignChartToDashboard(params).pipe(
+            map(response => response.body)
+        );
     }
 
-    addChartToDashboard(params) {
-        return this.dataservice.addChartToDashboard(params).then(result => result.data);
+    addChartToDashboard(params: DashboardQueryDTO) {
+        return this.angularDataService.addChartToDashboard(params).pipe(
+            map(response => response.body)
+        );
     }
 
-    removeChartFromDashboard(params) {
-        return this.dataservice.removeChartFromDashboard(params).then(result => result.data);
+    removeChartFromDashboard(params: DashboardQueryDTO) {
+        return this.angularDataService.removeChartFromDashboard(params).pipe(
+            map(response => response.body)
+        );
     }
 
     getAllCharts(params) {
-        return this.dataservice.getAllCharts(params).then(result => result.data);
+        return this.angularDataService.getAllCharts(params).pipe(
+            map(response => response.body)
+        );
     }
 
-    getDrillDownData(params) {
-        return this.dataservice.getDrillDownData(params).then(result => result.data);
+    getDrillDownData(params: DashboardQueryDTO) {
+        return this.angularDataService.getDrillDownData(params).pipe(
+            map(response => response.body)
+        );
     }
 
-    getSupervisedLoginIdList(params) {
-        return this.dataservice.getSupervisedLoginIdList(params).then(result => result.data);
+    getSupervisedLoginIdList(params: SupervisedLoginIdRequestDTO) {
+        return this.angularDataService.getSupervisedLoginIdList(params).pipe(
+            map(response => response.body)
+        );
     }
 
     navigateToScreen(self, businessUnit, navigateToState, params) {
@@ -3414,16 +3458,22 @@ export class DashboardService {
         return columns;
     }
 
-    getDashboardTrendData(params) {
-        return this.dataservice.getDashboardTrendData(params).then(result => result.data);
+    getDashboardTrendData(params: DashboardCountRequestDTO) {
+        return this.angularDataService.getDashboardTrendData(params).pipe(
+            map(response => response.body)
+        );
     }
 
-    deleteDashboardTrendRow(params) {
-        return this.dataservice.deleteDashboardTrendRow(params).then(result => result.data);
+    deleteDashboardTrendRow(params: DashboardUserTrendDeleteRequestDTO) {
+        return this.angularDataService.deleteDashboardTrendRow(params).pipe(
+            map(response => response.body)
+        );
     }
 
     getDashboardConfigListForCreate() {
-        return this.dataservice.getDashboardConfigListForCreate().then(result => result.data);
+        return this.angularDataService.getDashboardConfigListForCreate().pipe(
+            map(response => response.body)
+        );
     }
 
     getSelectConfigGridColumns(self) {
@@ -3481,20 +3531,28 @@ export class DashboardService {
         return columns;
     }
 
-    insertDashboardTrendRow(params) {
-        return this.dataservice.insertDashboardTrendRow(params).then(result => result.data);
+    insertDashboardTrendRow(params: DashboardUserTrendInsertRequestDTO) {
+        return this.angularDataService.insertDashboardTrendRow(params).pipe(
+            map(response => response.body)
+        );
     }
 
-    reorderDashboardTrendRows(params) {
-        return this.dataservice.reorderDashboardTrendRows(params).then(result => result.data);
+    reorderDashboardTrendRows(params: ReorderDashboardTrendRequestDTO) {
+        return this.angularDataService.reorderDashboardTrendRows(params).pipe(
+            map(response => response.body)
+        );
     }
 
-    getApprovalGroupGridData(params) {
-        return this.dataservice.getActionCountsForApporvalGroup(params).then(result => result.data);
+    getApprovalGroupGridData(params: DashboardCountRequestDTO) {
+        return this.angularDataService.getActionCountsForApporvalGroup(params).pipe(
+            map(response => response.body)
+        );
     }
 
-    refreshParticularTrendData(params) {
-        return this.dataservice.refreshTrendData(params).then(result => result.data);
+    refreshParticularTrendData(params: RefreshDataRequestDTO) {
+        return this.angularDataService.refreshTrendData(params).pipe(
+            map(response => response.body)
+        );
     }
 
     getUniqueColumnInfoToNavigate(drilldownTable) {
@@ -3549,7 +3607,15 @@ export class DashboardService {
         }
     }
 
-    saveChartOrdersForDashboard(params) {
-        return this.dataservice.saveChartOrdersForDashboard(params).then(data => data.data);
+    saveChartOrdersForDashboard(params: SaveChartOrdersInGDashboardUserWebRequestDTO) {
+        return this.angularDataService.saveChartOrdersForDashboard(params).pipe(
+            map(response => response.body)
+        );
+    }
+
+    getDashboardModuleSetupData(params: ModuleSetupRequestDTO) {
+        return this.angularDataService.getDashboardModuleSetupData(params).pipe(
+            map(response => response.body)
+        )
     }
 }

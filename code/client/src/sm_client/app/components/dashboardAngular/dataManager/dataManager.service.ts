@@ -133,4 +133,10 @@ export class DataManagerService {
         )
     }
 
+    getFieldsForQueryType(params: DashboardQueryDTO) { 
+        return this.angularDataService.getFieldsForQueryType(params).pipe(
+            map(response => response.body)
+        )
+    }
+
 }
