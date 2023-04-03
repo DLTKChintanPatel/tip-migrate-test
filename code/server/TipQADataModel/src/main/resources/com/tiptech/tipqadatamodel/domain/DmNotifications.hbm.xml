@@ -76,7 +76,7 @@
 
   <database-object>
     <create>
-      CREATE UNIQUE INDEX "DM_NOTIFICATIONS01" ON "DM_NOTIFICATIONS" ("DMSN", "DOC_REV", "BUSINESS_UNIT")
+      CREATE INDEX "DM_NOTIFICATIONS01" ON "DM_NOTIFICATIONS" ("DMSN", "DOC_REV", "BUSINESS_UNIT",  "APPROVAL_GROUP", "SUPPLIER_NUMBER", "CUSTOMER_NUMBER")
     </create>
     <drop></drop>
   </database-object>

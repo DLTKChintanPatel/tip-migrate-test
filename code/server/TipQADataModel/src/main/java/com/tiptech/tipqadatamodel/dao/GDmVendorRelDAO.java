@@ -226,5 +226,15 @@ public class GDmVendorRelDAO {
         
         return response;
     }
+
+    public List<GDmVendorRel> getGDmVendorRels(String businessUnit, long dmsn) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(GDmVendorRel.class);
+        cr.add(Restrictions.eq("businessUnit", businessUnit));
+        cr.add(Restrictions.eq("dmsn", dmsn));
+        List response = cr.list();
+
+        return response;
+    }
     
 }

@@ -41,6 +41,8 @@ public class DmNotificationDAO extends BaseDAO{
         cr.add(Restrictions.in("businessUnit", businessUnits));
         cr.add(Restrictions.in("dmsn", dmsn));
        List<DmNotifications> list = cr.list();
+
+
         return list;
    }
    
@@ -120,6 +122,78 @@ public class DmNotificationDAO extends BaseDAO{
         query.setParameter("BUSINESSUNIT", businessUnit);
         query.executeUpdate();
         return true;
+    }
+
+    public Boolean deleteDmNotificationsWithSupplierCustomer(long dmsn,String approvalGroup,String businessUnit, String supplier, String customer) {
+        Session session = sessionFactory.getCurrentSession();
+
+        StringBuilder sb = new StringBuilder(2000);
+        sb.append("DELETE FROM DM_NOTIFICATIONS \n"
+                + "WHERE   DMSN =:DMSN AND BUSINESS_UNIT=:BUSINESSUNIT");
+        if(!StringHelper.isNullorEmpty(approvalGroup)){
+            sb.append(" AND  APPROVAL_GROUP = :APPROVALGROUP");
+        }
+        if(!StringHelper.isNullorEmpty(supplier)){
+            sb.append(" AND SUPPLIER_NUMBER = :SUPPLIER");
+        }
+        if(!StringHelper.isNullorEmpty(customer)){
+            sb.append(" AND CUSTOMER_NUMBER = :CUSTOMER");
+        }
+
+        SQLQuery query = session.createSQLQuery(sb.toString());
+        query.setParameter("DMSN", dmsn);
+        if(!StringHelper.isNullorEmpty(approvalGroup)){
+            query.setParameter("APPROVALGROUP", approvalGroup);
+        }
+        if(!StringHelper.isNullorEmpty(supplier)){
+            query.setParameter("SUPPLIER", supplier);
+        }
+        if(!StringHelper.isNullorEmpty(customer)){
+            query.setParameter("CUSTOMER", customer);
+        }
+
+        query.setParameter("BUSINESSUNIT", businessUnit);
+        query.executeUpdate();
+        return true;
+    }
+
+    public DmNotifications getExistingDmNotifications(long dmsn ,String approvalGroup, List<String> businessUnits, String supplierNumber, String customerNumber) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria ca = session.createCriteria(DmNotifications.class);
+        ca.add(Restrictions.eq("dmsn", dmsn));
+        if (!StringHelper.isNullorEmpty(approvalGroup)) {
+            ca.add(Restrictions.eq("approvalGroup", approvalGroup));
+        }
+        if(!StringHelper.isNullorEmpty(supplierNumber)){
+            ca.add(Restrictions.eq("supplier", supplierNumber));
+        }
+        if(!StringHelper.isNullorEmpty(customerNumber)){
+            ca.add(Restrictions.eq("customer", customerNumber));
+        }
+        ca.add(Restrictions.in("businessUnit", businessUnits));
+        DmNotifications dmNotifications = (DmNotifications) ca.uniqueResult();
+        return dmNotifications;
+    }
+
+    public DmNotifications getExistingDmNotifications(long dmsn,String approvalGroup, List<String> businessUnits, String supplierNumber, String siteCode, String customerNumber) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria ca = session.createCriteria(DmNotifications.class);
+        ca.add(Restrictions.eq("dmsn", dmsn));
+        if (!StringHelper.isNullorEmpty(approvalGroup)) {
+            ca.add(Restrictions.eq("approvalGroup", approvalGroup));
+        }
+        if(!StringHelper.isNullorEmpty(supplierNumber)){
+            ca.add(Restrictions.eq("supplier", supplierNumber));
+        }
+        if(!StringHelper.isNullorEmpty(customerNumber)){
+            ca.add(Restrictions.eq("customer", customerNumber));
+        }
+        if(!StringHelper.isNullorEmpty(siteCode)){
+            ca.add(Restrictions.eq("siteCode", siteCode));
+        }
+        ca.add(Restrictions.in("businessUnit", businessUnits));
+        DmNotifications dmNotifications = (DmNotifications) ca.uniqueResult();
+        return dmNotifications;
     }
 
 }

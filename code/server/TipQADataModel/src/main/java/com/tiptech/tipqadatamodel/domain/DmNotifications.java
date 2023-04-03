@@ -36,6 +36,10 @@ public class DmNotifications  extends DomainBase {
      private String siteCode;
      private String customer;
 
+     private String supplierName;
+
+     private String customerName;
+
     public DmNotifications() {
     }
 
@@ -60,7 +64,23 @@ public class DmNotifications  extends DomainBase {
         this.Status = Status;
         this.isVerified = isVerified;
     }
-    
+
+    public DmNotifications(long dmNotificationsPk, long dmsn, String approvalGroup, String businessUnit, long revision, Date nextEscDate, String lastEscLoginid, Date docReviewDate, String docRev, String Status, String isVerified, String supplier, String siteCode, String customer) {
+        this.dmNotificationsPk = dmNotificationsPk;
+        this.dmsn = dmsn;
+        this.approvalGroup = approvalGroup;
+        this.businessUnit = businessUnit;
+        this.revision = revision;
+        this.nextEscDate = nextEscDate;
+        this.lastEscLoginid = lastEscLoginid;
+        this.docReviewDate = docReviewDate;
+        this.docRev = docRev;
+        this.Status = Status;
+        this.isVerified = isVerified;
+        this.supplier = supplier;
+        this.siteCode = siteCode;
+        this.customer = customer;
+    }
    
     public long getDmNotificationsPk() {
         return this.dmNotificationsPk;
@@ -169,6 +189,22 @@ public class DmNotifications  extends DomainBase {
 
     public void setSiteCode(String siteCode) {
         this.siteCode = siteCode;
+    }
+
+    public String getSupplierName() {
+        return supplierName;
+    }
+
+    public void setSupplierName(String supplierName) {
+        this.supplierName = supplierName;
+    }
+
+    public String getCustomerName() {
+        return customerName;
+    }
+
+    public void setCustomerName(String customerName) {
+        this.customerName = customerName;
     }
 }
 

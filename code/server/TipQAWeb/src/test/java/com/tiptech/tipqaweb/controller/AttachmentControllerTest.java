@@ -124,7 +124,7 @@ public class AttachmentControllerTest {
      */
     //@Ignore
     @Test
-    public void testDownloadDMDocument() {
+    public void testDownloadDMDocument() throws Throwable {
         try {
             //Arrange
             long dmsn = 0L;
@@ -133,8 +133,12 @@ public class AttachmentControllerTest {
             String businessUnit = null;
             AttachmentController instance = new AttachmentController();
             ResponseEntity expResult = null;
+            String supplier = null;
+            String siteCode = null;
+            String loginId = null;
+            String customer = null;
             //Act
-            ResponseEntity result = instance.downloadDMDocument(dmsn, docRev, fileName, businessUnit, false);
+            ResponseEntity result = instance.downloadDMDocument(dmsn, docRev, fileName, businessUnit, false, supplier, siteCode, loginId, customer, false);
             //Assert
             assertEquals(expResult, result);
             System.out.println(testDownloadDMDocument + nullRequest + testPassed);
@@ -309,16 +313,21 @@ public class AttachmentControllerTest {
      */
     //@Ignore
     @Test
-    public void testDownloadDMDocument_EmptyRequest() {
+    public void testDownloadDMDocument_EmptyRequest() throws Throwable{
         try {
             //Arrange
             long dmsn = 0L;
             String docRev = "";
             String fileName = "";
             String businessUnit = "";
+            String supplier = "";
+            String siteCode = "";
+            String loginId = "";
+            String customer = "";
+            boolean fromfromDMViewer = false;
             AttachmentController instance = new AttachmentController();
             //Act
-            ResponseEntity result = instance.downloadDMDocument(dmsn, docRev, fileName, businessUnit, false);
+            ResponseEntity result = instance.downloadDMDocument(dmsn, docRev, fileName, businessUnit, false, supplier, siteCode, loginId, customer, fromfromDMViewer);
             
             resultValue = result.getStatusCode().toString();
 

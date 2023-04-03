@@ -31,6 +31,16 @@ import java.util.Optional;
 import static java.util.Objects.isNull;
 import static org.springframework.http.MediaType.APPLICATION_FORM_URLENCODED_VALUE;
 
+import com.tiptech.tipqadatamodel.util.StringHelper;
+import com.tiptech.tipqaservices.service.UserInfo;
+
+import com.tiptech.tipqadatamodel.dto.GDmVendorRelationRequestDTO;
+import com.tiptech.tipqadatamodel.domain.GDmVendorRel;
+import java.util.HashMap;
+import java.util.Map;
+import com.tiptech.tipqadatamodel.domain.AcIdSupplierRel;
+import com.tiptech.tipqadatamodel.domain.AcIdsBum;
+
 /**
  *
  * @author rjw
@@ -42,6 +52,9 @@ public class AttachmentController {
 
     @Autowired
     AttachmentsService attachmentsService;
+
+    @Autowired
+    UserInfo userInfo;
     
     @LoggableAttachment
     @RequestMapping(value = "/getAttachmentList", method = RequestMethod.PUT)
@@ -139,11 +152,38 @@ public class AttachmentController {
     }
 
     @RequestMapping(value = "/downloadDMDocument", consumes = APPLICATION_FORM_URLENCODED_VALUE, method = RequestMethod.POST)
-    public ResponseEntity<byte[]> downloadDMDocument(@RequestParam(name = "dmsn", required = false) long dmsn, @RequestParam(name = "docRev", required = false) String docRev, @RequestParam(name = "fileName", required = false) String fileName, @RequestParam(name = "businessUnit", required = false) String businessUnit, @RequestParam(name = "useDmDocument", required = false) boolean useDmDocument) {
+    public ResponseEntity<byte[]> downloadDMDocument(@RequestParam(name = "dmsn", required = false) long dmsn, @RequestParam(name = "docRev", required = false) String docRev, @RequestParam(name = "fileName", required = false) String fileName, @RequestParam(name = "businessUnit", required = false) String businessUnit, @RequestParam(name = "useDmDocument", required = false) boolean useDmDocument,
+                                                     @RequestParam(name = "supplier", required = false) String supplier, @RequestParam(name = "siteCode", required = false) String siteCode, @RequestParam(name = "loginId", required = false) String loginId, @RequestParam(name = "customer", required = false) String customer, @RequestParam(name = "checkForCustomerRelation", required = false) boolean checkForCustomerRelation) throws Throwable{
         ResponseEntity<byte[]> response = null;
         try {
             if (fileName != null && businessUnit != null && docRev != null && Long.valueOf(dmsn) != null) {
                 AttachmentResponseDTO attachment = attachmentsService.getDMDocumentFile(dmsn, docRev, fileName, businessUnit, useDmDocument);
+
+                if(StringHelper.isNullorEmpty(loginId)){
+                    loginId = userInfo.getLoginId();
+                }
+
+                if(attachmentsService.checkForViewVisibilityForRelForDoctype(dmsn, businessUnit)){
+                    if(!StringHelper.isNullorEmpty(supplier) && !StringHelper.isNullorEmpty(siteCode)
+                            && !StringHelper.isNullorEmpty(loginId)){
+                        attachmentsService.updateDMNotificationsForViewedDocument(supplier, siteCode, loginId, dmsn, docRev,fileName, businessUnit, null);
+                    }else if(StringHelper.isNullorEmpty(supplier) && StringHelper.isNullorEmpty(siteCode)){
+                        List<AcIdSupplierRel> acSupplierLoginList = attachmentsService.getSupplierSiteRelationForDocument(businessUnit, dmsn, loginId);
+                        if(acSupplierLoginList != null && acSupplierLoginList.size() > 0){
+                            for(AcIdSupplierRel acIdSupplierRel: acSupplierLoginList){
+                                attachmentsService.updateDMNotificationsForViewedDocument(acIdSupplierRel.getSupplierNumber(), acIdSupplierRel.getSiteCode(), loginId, dmsn, docRev,fileName, businessUnit, null);
+                            }
+                        }
+                    }
+
+                    if(checkForCustomerRelation){
+                        AcIdsBum acIdsBum = attachmentsService.getCustomerLoginForDocument(dmsn, loginId, businessUnit);
+                        if(acIdsBum != null && !StringHelper.isNullorEmpty(acIdsBum.getRestrictCustomer())){
+                            attachmentsService.updateDMNotificationsForViewedDocument(null, null, loginId, dmsn, docRev,fileName, businessUnit, acIdsBum.getRestrictCustomer());
+                        }
+                    }
+
+                }
 
                 byte[] contents = attachment.getAttachment();
 
