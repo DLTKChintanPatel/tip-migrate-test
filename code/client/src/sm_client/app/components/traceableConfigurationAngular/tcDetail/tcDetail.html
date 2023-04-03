@@ -17,7 +17,8 @@
         <div *ngIf="!isFromUIConfig">
             <div>
                 <button class="btn btn-primary btn-sm btn-inline" type="button" name="massDataEntry" (click)="selectMassDataEntry()"
-            
+                [disabled]="(domain.externalDomain == null && domain.accessType != 'E' && snUpperLevel.workOrder == null)
+                || isFromUIConfig || isScreenViewOnly"[hidden]="userData.businessUnitObj.materialTransaction == 'T' && userData.businessUnitObj.usePickListCreateConfig == 'T'"
                         
                         id="massDataEntry">{{vari[0].MASS_DATA_ENTRY}}</button>
             </div>
@@ -1481,17 +1482,10 @@
 </ng-template>
 
 <ng-template #llSerialNumberViewTemplate let-options="options">
-    <div class="cell-findform-editbox"
-     
-		 [ngClass]="{'tip-required-traceability-blue-background': options.data.traceBySerialNumber != 'F', 
-					'readonly': isTraceabilityReadOnly(options.data)}">
+    <div class="cell-findform-editbox">
 
         {{options.value}}
-        <!-- TODO -->
-        <!-- <i  *ngIf = "gridCanEdit"
-            class="fa fa-ellipsis-v pull-right cell-findform"
-           (click)="openPartNumberFindFormModalForGrid(options.rowIndex)">
-        </i> -->
+
     </div>
 </ng-template>
 
@@ -1503,24 +1497,15 @@
                      
                      >
         </dx-text-box>
-        <!-- <i  *ngIf="gridCanEdit"
-           class="fa fa-ellipsis-v pull-right form-control-feedback"
-            style="pointer-events: auto;cursor: pointer;margin-top: 5px; width: 20.57px; height: 25.74px; padding-right: 6px"
-           (click)="openPartNumberFindFormModalForGrid(options.rowIndex)">
-        </i> -->
+       
     </div>
 </ng-template>
 
 <ng-template #lotCodeViewTemplate let-options="options">
-    <div class="cell-findform-editbox"
-             [ngClass]="{'tip-required-traceability-blue-background': options.data.traceByLotCode != 'F', 
-					'readonly': isTraceabilityReadOnly(options.data)}">
+    <div class="cell-findform-editbox">
         {{options.value}}
      
-        <!-- <i  *ngIf = "gridCanEdit"
-            class="fa fa-ellipsis-v pull-right cell-findform"
-           (click)="openPartNumberFindFormModalForGrid(options.rowIndex)">
-        </i> -->
+       
     </div>
 </ng-template>
 
@@ -1531,25 +1516,14 @@
             (onValueChanged)="lotCodeValueChanged($event, options)"
                      
         ></dx-text-box>
-        <!-- <i  *ngIf="gridCanEdit"
-           class="fa fa-ellipsis-v pull-right form-control-feedback"
-            style="pointer-events: auto;cursor: pointer;margin-top: 5px; width: 20.57px; height: 25.74px; padding-right: 6px"
-           (click)="openPartNumberFindFormModalForGrid(options.rowIndex)">
-        </i> -->
+
     </div>
 </ng-template>
 
 
 <ng-template #heatCodeViewTemplate let-options="options">
-    <div class="cell-findform-editbox"
-             [ngClass]="{'tip-required-traceability-blue-background': options.data.traceByHeatCode != 'F', 
-					'readonly': isTraceabilityReadOnly(options.data)}">
+    <div class="cell-findform-editbox">
         {{options.value}}
-     
-        <!-- <i  *ngIf = "gridCanEdit"
-            class="fa fa-ellipsis-v pull-right cell-findform"
-           (click)="openPartNumberFindFormModalForGrid(options.rowIndex)">
-        </i> -->
     </div>
 </ng-template>
 
@@ -1559,24 +1533,12 @@
             [value]="options.data.heatCode" [maxLength]="20"
             (onValueChanged)="heatCodeValueChanged($event, options)"
         ></dx-text-box>
-        <!-- <i  *ngIf="gridCanEdit"
-           class="fa fa-ellipsis-v pull-right form-control-feedback"
-            style="pointer-events: auto;cursor: pointer;margin-top: 5px; width: 20.57px; height: 25.74px; padding-right: 6px"
-           (click)="openPartNumberFindFormModalForGrid(options.rowIndex)">
-        </i> -->
     </div>
 </ng-template>
 
 <ng-template #dateCodeViewTemplate let-options="options">
-    <div class="cell-findform-editbox"
-         [ngClass]="{'tip-required-traceability-blue-background': options.data.traceByDateCode != 'F', 
-					'readonly': isTraceabilityReadOnly(options.data)}">
+    <div class="cell-findform-editbox">
         {{options.value}}
-     
-        <!-- <i  *ngIf = "gridCanEdit"
-            class="fa fa-ellipsis-v pull-right cell-findform"
-           (click)="openPartNumberFindFormModalForGrid(options.rowIndex)">
-        </i> -->
     </div>
 </ng-template>
 
@@ -1588,24 +1550,12 @@
                      
                      >
         </dx-text-box>
-        <!-- <i  *ngIf="gridCanEdit"
-           class="fa fa-ellipsis-v pull-right form-control-feedback"
-            style="pointer-events: auto;cursor: pointer;margin-top: 5px; width: 20.57px; height: 25.74px; padding-right: 6px"
-           (click)="openPartNumberFindFormModalForGrid(options.rowIndex)">
-        </i> -->
     </div>
 </ng-template>
 
 <ng-template #traceCodeViewTemplate let-options="options">
-    <div class="cell-findform-editbox"
-                 [ngClass]="{'tip-required-traceability-blue-background': options.data.traceCode != 'F', 
-					'readonly': isTraceabilityReadOnly(options.data)}">
+    <div class="cell-findform-editbox">
         {{options.value}}
-     
-        <!-- <i  *ngIf = "gridCanEdit"
-            class="fa fa-ellipsis-v pull-right cell-findform"
-           (click)="openPartNumberFindFormModalForGrid(options.rowIndex)">
-        </i> -->
     </div>
 </ng-template>
 
@@ -1615,24 +1565,13 @@
             [value]="options.data.traceCode" [maxLength]="20"
             (onValueChanged)="traceCodeValueChanged($event, options)"
         ></dx-text-box>
-        <!-- <i  *ngIf="gridCanEdit"
-           class="fa fa-ellipsis-v pull-right form-control-feedback"
-            style="pointer-events: auto;cursor: pointer;margin-top: 5px; width: 20.57px; height: 25.74px; padding-right: 6px"
-           (click)="openPartNumberFindFormModalForGrid(options.rowIndex)">
-        </i> -->
     </div>
 </ng-template>
 
 <ng-template #inventoryItemNumberViewTemplate let-options="options">
-    <div class="cell-findform-editbox"
-                    [ngClass]="{'tip-required-traceability-blue-background': options.data.traceByInventoryItemNumber != 'F', 
-					'readonly': isTraceabilityReadOnly(options.data)}">
+    <div class="cell-findform-editbox">
         {{options.value}}
      
-        <!-- <i  *ngIf = "gridCanEdit"
-            class="fa fa-ellipsis-v pull-right cell-findform"
-           (click)="openPartNumberFindFormModalForGrid(options.rowIndex)">
-        </i> -->
     </div>
 </ng-template>
 
@@ -1642,23 +1581,12 @@
             [value]="options.data.inventoryItemNumber" [maxLength]="20"
             (onValueChanged)="inventoryItemNumberValueChanged($event, options)"
         ></dx-text-box>
-        <!-- <i  *ngIf="gridCanEdit"
-           class="fa fa-ellipsis-v pull-right form-control-feedback"
-            style="pointer-events: auto;cursor: pointer;margin-top: 5px; width: 20.57px; height: 25.74px; padding-right: 6px"
-           (click)="openPartNumberFindFormModalForGrid(options.rowIndex)">
-        </i> -->
     </div>
 </ng-template>
 
 <ng-template #containerViewTemplate let-options="options">
-    <div class="cell-findform-editbox"
-                [ngClass]="{'readonly': isTraceabilityReadOnly(options.data)}">
+    <div class="cell-findform-editbox">
         {{options.value}}
-     
-        <!-- <i  *ngIf = "gridCanEdit"
-            class="fa fa-ellipsis-v pull-right cell-findform"
-           (click)="openPartNumberFindFormModalForGrid(options.rowIndex)">
-        </i> -->
     </div>
 </ng-template>
 
@@ -1668,23 +1596,12 @@
             [value]="options.data.container" [maxLength]="20"
             (onValueChanged)="containerValueChanged($event, options)"
         ></dx-text-box>
-        <!-- <i  *ngIf="gridCanEdit"
-           class="fa fa-ellipsis-v pull-right form-control-feedback"
-            style="pointer-events: auto;cursor: pointer;margin-top: 5px; width: 20.57px; height: 25.74px; padding-right: 6px"
-           (click)="openPartNumberFindFormModalForGrid(options.rowIndex)">
-        </i> -->
     </div>
 </ng-template>
 
 <ng-template #shelfLifeExpirationViewTemplate let-options="options">
-    <div class="cell-findform-editbox"
-        [ngClass]="{'readonly': isTraceabilityReadOnly(options.data)}">
+    <div class="cell-findform-editbox">
         {{options.value}}
-     
-        <!-- <i  *ngIf = "gridCanEdit"
-            class="fa fa-ellipsis-v pull-right cell-findform"
-           (click)="openPartNumberFindFormModalForGrid(options.rowIndex)">
-        </i> -->
     </div>
 </ng-template>
 
@@ -1694,24 +1611,13 @@
             [value]="options.data.shelfLifeExpiration" [maxLength]="20"
             (onValueChanged)="shelfLifeExpirationValueChanged($event, options)"
         ></dx-text-box>
-        <!-- <i  *ngIf="gridCanEdit"
-           class="fa fa-ellipsis-v pull-right form-control-feedback"
-            style="pointer-events: auto;cursor: pointer;margin-top: 5px; width: 20.57px; height: 25.74px; padding-right: 6px"
-           (click)="openPartNumberFindFormModalForGrid(options.rowIndex)">
-        </i> -->
     </div>
 </ng-template>
 
 
 <ng-template #shelfLifeWipExpirationViewTemplate let-options="options">
-    <div class="cell-findform-editbox"
-    [ngClass]="{'readonly': isTraceabilityReadOnly(options.data)}">
+    <div class="cell-findform-editbox">
         {{options.value}}
-     
-        <!-- <i  *ngIf = "gridCanEdit"
-            class="fa fa-ellipsis-v pull-right cell-findform"
-           (click)="openPartNumberFindFormModalForGrid(options.rowIndex)">
-        </i> -->
     </div>
 </ng-template>
 
@@ -1721,17 +1627,11 @@
             [value]="options.data.shelfLifeWipExpiration" [maxLength]="20"
             (onValueChanged)="shelfLifeWipExpirationValueChanged($event, options)"
         ></dx-text-box>
-        <!-- <i  *ngIf="gridCanEdit"
-           class="fa fa-ellipsis-v pull-right form-control-feedback"
-            style="pointer-events: auto;cursor: pointer;margin-top: 5px; width: 20.57px; height: 25.74px; padding-right: 6px"
-           (click)="openPartNumberFindFormModalForGrid(options.rowIndex)">
-        </i> -->
     </div>
 </ng-template>
 
 <ng-template #workOrderViewTemplate let-options="options">
-    <div class="cell-findform-editbox"
-                [ngClass]="{'tip-light-blue-background': options.data.traceByWorkOrder == 'T'}">
+    <div class="cell-findform-editbox">
         {{options.value}}
      
         <i  *ngIf = "gridCanEdit"
@@ -1758,8 +1658,7 @@
 </ng-template>
 
 <ng-template #receiverNumberViewTemplate let-options="options">
-    <div class="cell-findform-editbox"
-            [ngClass]="{'tip-light-blue-background': options.data.traceByReceiverNumber != 'F'}">
+    <div class="cell-findform-editbox">
         {{options.value}}
      
         <i  *ngIf = "gridCanEdit"
@@ -1788,11 +1687,6 @@
 <ng-template #storedUidViewTemplate let-options="options">
     <div class="cell-findform-editbox">
         {{options.value}}
-     
-        <!-- <i  *ngIf = "gridCanEdit"
-            class="fa fa-ellipsis-v pull-right cell-findform"
-           (click)="openPartNumberFindFormModalForGrid(options.rowIndex)">
-        </i> -->
     </div>
 </ng-template>
 
@@ -1803,11 +1697,6 @@
             [value]="options.data.storedUid" [maxLength]="20"
             (onValueChanged)="storedUidValueChanged($event, options)"
         ></dx-text-box>
-        <!-- <i  *ngIf="gridCanEdit"
-           class="fa fa-ellipsis-v pull-right form-control-feedback"
-            style="pointer-events: auto;cursor: pointer;margin-top: 5px; width: 20.57px; height: 25.74px; padding-right: 6px"
-           (click)="openPartNumberFindFormModalForGrid(options.rowIndex)">
-        </i> -->
     </div>
 </ng-template>
 

@@ -10,6 +10,8 @@ import { TipGridDataSource } from '../tipBasicComponents/grid/gridDataSource.uti
 import { TipAttachmentBarCameraComponent } from '../tipBasicComponents/tip-attachment-bar/tip-attachment-bar-camera/tip-attachment-bar-camera.component';
 import { TipAttachmentBarComponent, TipAttachmentSettings } from '../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
 import { TipDownloadFileComponent } from '../tipBasicComponents/tip-download-file/tip-download-file.component';
+import { LazyLoadedChildHelper } from '../../sharedTools/LazyLoadedChildHelper';
+import { PartNumberFindFormComponent } from '../common/findFormAngular/partNumberFindForm/partNumberFindForm.component';
 
 export type TraceableConfigurationDomainEventTypes = "TRIGGER_DEVICE_APPROVAL" | "PREP_QUERYBUILDER";
 
@@ -33,7 +35,9 @@ export class TraceableConfigurationDomain extends EventQueueService<TraceableCon
     lockedSn: number;
     currentGridResults: SnUpperLevelDTO[];
     currentRowIndex: number;
-    tcSelectedRow: SnUpperLevelDTO;
+    tcSelectedRow: SnUpperLevelDTO = {
+        "deviceApproved": ""
+    };
     isRowUpdated: boolean;
     navigatingFromTcCompletionApprovalModal: boolean;
     snUpperLevelFromModal: any;
@@ -92,6 +96,10 @@ export class TraceableConfigurationDomain extends EventQueueService<TraceableCon
     continueMessageTcDetail: ElementRef;
     shelfLifeUpdateModal: ElementRef;
     stockRoomLocation: ElementRef;
+
+
+
+    partNumberFindForm = new LazyLoadedChildHelper<PartNumberFindFormComponent>();
     constructor () {
         super();
         this.clear();
@@ -115,7 +123,7 @@ export class TraceableConfigurationDomain extends EventQueueService<TraceableCon
         this.lockedSn = 0;
         this.currentGridResults = [];
         this.currentRowIndex = 0;
-        this.tcSelectedRow = null;
+        this.tcSelectedRow = {};
         this.isRowUpdated = false;
         this.navigatingFromTcCompletionApprovalModal = false;
         this.snUpperLevelFromModal = {};
