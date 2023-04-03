@@ -1,12 +1,8 @@
 // LINT_TAG 8648B7BCD68EC05DC4E1CD83AB498EF824D9A853CB5AF3FED2FB20256A403F75
 'use strict';
 import $log from 'hlog';
-import GridController from '../../grid/grid.controller';
-import { gridGetSelectedRowKeys, getGridInstance, gridGetRowIndexByKey } from '../../grid/grid.controller';
-import Enums from '../../common/enums';
-import ComponentController from '../../components.controller';
 import BaseComponentController from '../../baseComponent.controller';
-import { AfterViewInit, OnInit, ViewChild } from '@angular/core';
+import { Component, OnInit, ViewChild } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import angular from 'angular';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
@@ -18,8 +14,8 @@ import { CaSuprecPopDetailAudit } from 'src/sm_client/app/common/dataservice/dom
 import { CaSuprecPopHeader } from 'src/sm_client/app/common/dataservice/domain/caSuprecPopHeader.model';
 import { CaSuprecPopHeaderAudit } from 'src/sm_client/app/common/dataservice/domain/caSuprecPopHeaderAudit.model';
 import { CaSuprecPopDetailDTO } from 'src/sm_client/app/common/dataservice/dto/caSuprecPopDetailDTO.model';
-import { isNullOrEmpty } from 'src/sm_client/app/utils/objectUtils';
-import { frmtDateToDate } from 'src/sm_client/app/utils/dateUtils';
+import { isObjectNullOrEmpty } from 'src/sm_client/app/utils/objectUtils';
+import { dateToFrmtDate, frmtDateToDate } from 'src/sm_client/app/utils/dateUtils';
 import { CaClsLetterRequestDTO } from 'src/sm_client/app/common/dataservice/dto/caClsLetterRequestDTO.model';
 import { map } from 'rxjs/operators';
 import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent } from 'src/sm_client/app/utils/dxUtils/dxHtmlUtils';
@@ -32,6 +28,7 @@ import { ExtendedCaRecord } from '../correctiveAction.domain';
 import { SupplierRecoveryDocTypeResponseDTO } from 'src/sm_client/app/common/dataservice/dto/supplierRecoveryDocTypeResponseDTO.model';
 import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
 import { TipAuditTrailComponent } from '../../tipProcessComponents/tip-audit-trail/tip-audit-trail.component';
+import lodash from 'lodash';
 
 type DateType = "dateModified" | "dateCompleted";
 interface ExtdCaSuprecPopHeader extends Omit<CaSuprecPopHeader, DateType> {
@@ -39,12 +36,17 @@ interface ExtdCaSuprecPopHeader extends Omit<CaSuprecPopHeader, DateType> {
     dateCompleted?: any;
 }
 
-export type CaSupRecPopUpParamType = {
+export type CaSupRecPopUpInitParamType = {
     caSupplierRecoveryPopupCodes?: SupplierRecoveryDocTypeResponseDTO[];
     caLineItem?: CaLineItem;
     caRecord?: ExtendedCaRecord;
     isStatusViewOnly?: boolean;
 }
+
+@Component({
+	selector: 'ca-supplier-recovery-popUp',
+	templateUrl: './caSupplierRecoveryPopUp.html',
+})
 
 export class CaSupplierRecoveryPopUpComponent extends BaseComponentController implements OnInit {
     angularDataService: AngularDataService;
@@ -100,6 +102,8 @@ export class CaSupplierRecoveryPopUpComponent extends BaseComponentController im
     ngOnInit(): void {
         this.userData = this.angularDataService.getUser().getUserData();
         this.vari = this.angularDataService.returnLanguage();
+        this.caSupplierRecoveryPopupData = {};
+        this.selectedRecord = {};
     }
 
 
@@ -124,6 +128,8 @@ export class CaSupplierRecoveryPopUpComponent extends BaseComponentController im
         this.isRecordReadOnly = this.isStatusViewOnly;
         this.getPopupData();
         this.initializeAttachmentBars();
+        this.setSummaryRemarksConfig();
+        this.setItemRemarksConfig();
     }
 
     initializeAttachmentBars() {
@@ -160,7 +166,7 @@ export class CaSupplierRecoveryPopUpComponent extends BaseComponentController im
     clickCaSupplierRecoveryPopUpOkFunction(): void {
         if (!this.gridDataEdited && this.recordEdited) {
             this.caSupplierRecoveryPopupData.whoModified = this.userData.loginId;
-            this.caSupplierRecoveryPopupData.dateCompleted = this.angularDataService.dateToFrmtDate(this.caSupplierRecoveryPopupData.dateCompleted);
+            this.caSupplierRecoveryPopupData.dateCompleted = dateToFrmtDate(this.caSupplierRecoveryPopupData.dateCompleted);
             let params: caSupplierRecoverySaveRequestDTO = {
                 "caSupplierRecoveryPopupData": this.caSupplierRecoveryPopupData,
                 "isSummaryRemarksModified":    this.isSummaryRemarksModified,
@@ -195,7 +201,7 @@ export class CaSupplierRecoveryPopUpComponent extends BaseComponentController im
             "caLetter":          this.caLineItem.caLetter,
             "referenceDocument": "",
             "documentType":      this.defaultDocumentType,
-            "dateAdded":         this.angularDataService.dateToFrmtDate( today ),
+            "dateAdded":         dateToFrmtDate( today ),
             "description":       "",
             "enteredBy":         this.userData.loginId,
             "laborHours":        null,
@@ -254,10 +260,10 @@ export class CaSupplierRecoveryPopUpComponent extends BaseComponentController im
             if (data.message) {
                 this.showWarningMessage(data.message);
             } else {
-                // this.caSupplierRecoveryPopupData = data.caSupplierRecoveryPopupHeaderData || []; //! not in dto. What to do?
-                // this.caSupplierRecoveryDetailGridData = data.caSupplierRecoveryPopupDetailData;
-                // this.caSupplierRecoveryPopupAuditData = data.caSupplierRecoveryPopupHeaderAuditData;
-                // this.caSupplierRecoveryDetailAuditData =  data.caSupplierRecoveryPopupDetailAuditData;
+                this.caSupplierRecoveryPopupData = data.caSupplierRecoveryPopupHeaderData || {};
+                this.caSupplierRecoveryDetailGridData = data.caSupplierRecoveryPopupDetailData;
+                this.caSupplierRecoveryPopupAuditData = data.caSupplierRecoveryPopupHeaderAuditData;
+                this.caSupplierRecoveryDetailAuditData =  data.caSupplierRecoveryPopupDetailAuditData;
                 let dataGrid = this.caSupplierRecoveryDataGrid.getGridInstance();
                 dataGrid.refresh();
                 dataGrid.repaint();
@@ -318,10 +324,10 @@ export class CaSupplierRecoveryPopUpComponent extends BaseComponentController im
                     this.isItemRemarksModified = false;
                     this.newGridRecord = false;
                     this.saveDataDisable = true;
-                    // this.caSupplierRecoveryPopupData = data.caSupplierRecoveryPopupHeaderData || []; //! not in dto..what to do?
-                    // this.caSupplierRecoveryDetailGridData = data.caSupplierRecoveryPopupDetailData;
-                    // this.caSupplierRecoveryPopupAuditData = data.caSupplierRecoveryPopupHeaderAuditData;
-                    // this.caSupplierRecoveryDetailAuditData =  data.caSupplierRecoveryPopupDetailAuditData;
+                    this.caSupplierRecoveryPopupData = data.caSupplierRecoveryPopupHeaderData || {};
+                    this.caSupplierRecoveryDetailGridData = data.caSupplierRecoveryPopupDetailData;
+                    this.caSupplierRecoveryPopupAuditData = data.caSupplierRecoveryPopupHeaderAuditData;
+                    this.caSupplierRecoveryDetailAuditData =  data.caSupplierRecoveryPopupDetailAuditData;
                     let dataGrid = this.caSupplierRecoveryDataGrid.getGridInstance();
                     dataGrid.refresh();
                     dataGrid.repaint();
@@ -385,10 +391,10 @@ export class CaSupplierRecoveryPopUpComponent extends BaseComponentController im
                 this.caSupplierRecoveryDetailGridData = data.caSupplierRecoveryPopupDetailData;
                 this.caSupplierRecoveryPopupAuditData = data.caSupplierRecoveryPopupHeaderAuditData;
                 this.caSupplierRecoveryDetailAuditData =  data.caSupplierRecoveryPopupDetailAuditData;
-                let dataGrid = this.caSupplierRecoveryDataGrid.getGridInstance(); //! migrate latter
+                let dataGrid = this.caSupplierRecoveryDataGrid.getGridInstance();
                 dataGrid.refresh();
                 dataGrid.repaint();
-                if (isNullOrEmpty(this.caSupplierRecoveryPopupData)) {
+                if (isObjectNullOrEmpty(this.caSupplierRecoveryPopupData)) {
                     this.caSupplierRecoveryPopupData = {
                         "casn":               this.caLineItem.casn,
                         "caLetter":           this.caLineItem.caLetter,
@@ -479,7 +485,7 @@ export class CaSupplierRecoveryPopUpComponent extends BaseComponentController im
         this.saveDataDisable = false;
     }
 
-    getItemRemarksConfig(): void { //! need
+    setItemRemarksConfig(): void {
         let editorConfig = getDefaultHtmlEditorConfig();
         editorConfig.height = 250;
         editorConfig.onContentReady = (e) => {
@@ -494,8 +500,7 @@ export class CaSupplierRecoveryPopUpComponent extends BaseComponentController im
         setHtmlConfigToComponent(this.itemRemarksMemoContainerComponent, editorConfig);
     }
 
-    getSummaryRemarksConfig(): void { //! need
-        let self = this;
+    setSummaryRemarksConfig(): void {
         let editorConfig = getDefaultHtmlEditorConfig();
         editorConfig.height = 250;
         editorConfig.onContentReady = (e) => {
@@ -527,15 +532,19 @@ export class CaSupplierRecoveryPopUpComponent extends BaseComponentController im
         };
         gridConfig.onContentReady = (e) => {
             $log.info('onContentReady', e);
-            var keys = e.component.getSelectedRowKeys();
-            if (keys.length == 0 && !this.newRec) {
-                e.component.selectRowsByIndexes([0]);
-                this.selectedRecordIndex = 0;
-                this.selectedRecord = this.caSupplierRecoveryDetailGridData[this.selectedRecordIndex];
-            } else {
-                if (this.gridDataEdited == false) {
-                    e.component.selectRowsByIndexes([this.newRec]);
+            if(this.caSupplierRecoveryDetailGridData.length > 0) {
+                let keys = e.component.getSelectedRowKeys();
+                if (keys.length == 0 && !this.newRec) {
+                    e.component.selectRowsByIndexes([0]);
+                    this.selectedRecordIndex = 0;
+                    this.selectedRecord = this.caSupplierRecoveryDetailGridData[this.selectedRecordIndex];
+                } else {
+                    if (this.gridDataEdited == false) {
+                        e.component.selectRowsByIndexes([this.newRec]);
+                    }
                 }
+            } else {
+                this.selectedRecordIndex = -1;
             }
         };
         gridConfig.onSelectionChanged = (e) => {
@@ -607,16 +616,16 @@ export class CaSupplierRecoveryPopUpComponent extends BaseComponentController im
                 this.newRec = this.caSupplierRecoveryDetailGridData.indexOf(e.data);
                 e.component.selectRowsByIndexes([this.newRec]);
             }
-            this.selectedRecordCopy = angular.copy(this.selectedRecord);
+            this.selectedRecordCopy = lodash.cloneDeep(this.selectedRecord);
         };
 
         gridConfig.onEditingStart = (e) => {
             $log.info('onEditingStart', e);
-            var index = this.caSupplierRecoveryDetailGridData.indexOf(e.data);
+            let index = this.caSupplierRecoveryDetailGridData.indexOf(e.data);
             if (this.gridDataEdited == true && index != this.selectedRecordIndex) {
                 e.cancel = true;
             }
-            this.gridDataCopyBeforeInserting = angular.copy(this.caSupplierRecoveryDetailGridData);
+            this.gridDataCopyBeforeInserting = lodash.cloneDeep(this.caSupplierRecoveryDetailGridData);
         };
 
         let superCustomizeColumns = gridConfig.customizeColumns;
@@ -655,7 +664,7 @@ export class CaSupplierRecoveryPopUpComponent extends BaseComponentController im
             $log.info('onEditorPreparing', e);
 
             if (e.dataField == "recoveryStatus") {
-                e.editorOptions.onValueChanged = function (args) {
+                e.editorOptions.onValueChanged = (args) => {
                     $log.info('onValueChanged', args);
                     e.row.data.recoveryStatus = args.value ? args.value.toUpperCase() : "";
                     e.row.data.processedBy = this.userData.loginId;
@@ -665,65 +674,65 @@ export class CaSupplierRecoveryPopUpComponent extends BaseComponentController im
                     this.saveDataDisable = false;
                 };
             } else if (e.dataField == "dateProcessed") {
-                e.editorOptions.onValueChanged = function (args) {
+                e.editorOptions.onValueChanged = (args) => {
                     $log.info('onValueChanged', args);
                     e.row.data.dateProcessed = args.value ? this.angularDataService.dateToFrmtDate( args.value ) : null;
                     this.gridDataEdited = true;
                     this.saveDataDisable = false;
                 };
             } else if (e.dataField == "referenceDocument") {
-                e.editorOptions.onValueChanged = function (args) {
+                e.editorOptions.onValueChanged = (args) => {
                     $log.info('onValueChanged', args);
                     e.row.data.referenceDocument = args.value ? args.value.toUpperCase() : "";
                     this.gridDataEdited = true;
                     this.saveDataDisable = false;
                 };
             } else if (e.dataField == "processedBy") {
-                e.editorOptions.onValueChanged = function (args) {
+                e.editorOptions.onValueChanged = (args) => {
                     $log.info('onValueChanged', args);
                     e.row.data.processedBy = args.value ? args.value.toLowerCase() : "";
                     this.gridDataEdited = true;
                     this.saveDataDisable = false;
                 };
             } else if (e.dataField == 'laborHours') {
-                e.editorOptions.onValueChanged = function (args) {
+                e.editorOptions.onValueChanged = (args) => {
                     $log.info('onValueChanged', args);
                     e.row.data.laborHours = this.roundNumberToTwoDecimalPlace(args.value);
                     this.gridDataEdited = true;
                     this.saveDataDisable = false;
                 };
             } else if (e.dataField == 'laborRate') {
-                e.editorOptions.onValueChanged = function (args) {
+                e.editorOptions.onValueChanged = (args) => {
                     $log.info('onValueChanged', args);
                     e.row.data.laborRate = this.roundNumberToTwoDecimalPlace(args.value);
                     this.gridDataEdited = true;
                     this.saveDataDisable = false;
                 };
             } else if (e.dataField == 'otherCost') {
-                e.editorOptions.onValueChanged = function (args) {
+                e.editorOptions.onValueChanged = (args) => {
                     $log.info('onValueChanged', args);
                     e.row.data.otherCost = this.roundNumberToTwoDecimalPlace(args.value);
                     this.gridDataEdited = true;
                     this.saveDataDisable = false;
                 };
             } else if (e.dataField == 'materialCost') {
-                e.editorOptions.onValueChanged = function (args) {
+                e.editorOptions.onValueChanged = (args) => {
                     $log.info('onValueChanged', args);
                     e.row.data.materialCost = this.roundNumberToTwoDecimalPlace(args.value);
                     this.gridDataEdited = true;
                     this.saveDataDisable = false;
                 };
             }  else if (e.dataField == 'recoveredAmount') {
-                e.editorOptions.onValueChanged = function (args) {
+                e.editorOptions.onValueChanged = (args) => {
                     $log.info('onValueChanged', args);
                     e.row.data.recoveredAmount = this.roundNumberToTwoDecimalPlace(args.value);
                     this.gridDataEdited = true;
                     this.saveDataDisable = false;
                 };
             } else {
-                var onValueChanged = e.editorOptions.onValueChanged;
-                e.editorOptions.onValueChanged = function (args) {
-                    onValueChanged.apply(this, arguments);
+                let onValueChanged = e.editorOptions.onValueChanged;
+                e.editorOptions.onValueChanged = (args) => {
+                    onValueChanged(args);
                     $log.info('onValueChanged', args);
                     this.gridDataEdited = true;
                     this.saveDataDisable = false;
@@ -737,6 +746,14 @@ export class CaSupplierRecoveryPopUpComponent extends BaseComponentController im
     roundNumberToTwoDecimalPlace(number) {
         return Math.round((number +  Number.EPSILON) * 100) / 100;
     }
+    // these all method is used in html but no implemented in componenet. so we add these placeholder methods
+    viewHeaderHistory(){}
+    allowPrev(){ return false; }
+    allowNext(){ return false; }
+    firstRecord(){}
+    prevRecord(){}
+    nextRecord(){}
+    lastRecord(){}
 
     showAuditTrail(): void {
         this.auditTrailComponent.loadComponent()
@@ -879,12 +896,14 @@ export class CaSupplierRecoveryPopUpComponent extends BaseComponentController im
         return columns;
     }
 
-    showCaSupplierRecoveryPopUp(param: CaSupRecPopUpParamType) {
+    showCaSupplierRecoveryPopUp(param: CaSupRecPopUpInitParamType) {
         showModal("#caSupplierRecoveryPopUpForm");
         this.caSupplierRecoveryPopupCodes = param.caSupplierRecoveryPopupCodes;
         this.caLineItem = param.caLineItem;
         this.caRecord = param.caRecord;
         this.isStatusViewOnly = param.isStatusViewOnly;
+        this.caSupplierRecoveryPopupData = {};
+        this.selectedRecord = {};
         this.configure();
     }
 }

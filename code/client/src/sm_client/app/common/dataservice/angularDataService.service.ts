@@ -11369,11 +11369,15 @@ getSecGrpToRskTypeRelList(params: SecGrpRelListRequestDTO) {
     }
 
     saveCaSupplierRecoveryPopupData(params: caSupplierRecoverySaveRequestDTO) {
-        return this.doPut<BaseDTO>("ca/saveCaSupplierRecoveryPopupData", params).pipe(map(response => response.body));
+        return this.doPut<CaSupplierRecoveryDataDTO>("ca/saveCaSupplierRecoveryPopupData", params).pipe(map(response => response.body));
     }
 
     getCaSupplierRecoveryPopupData(params: CaClsLetterRequestDTO) {
         return this.doPut<CaSupplierRecoveryDataDTO>("ca/getCaSupplierRecoveryPopupData", params).pipe(map(response => response.body));
+    }
+
+    getCaSupplierRecoveryDocumentTypes(params: CaClsLetterRequestDTO) {
+        return this.doPut<CaSupplierRecoveryDataDTO>("ca/getCaSupplierRecoveryDocumentTypes", params).pipe(map(response => response.body));
     }
 
 }

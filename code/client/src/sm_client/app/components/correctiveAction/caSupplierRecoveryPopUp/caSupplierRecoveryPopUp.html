@@ -51,37 +51,37 @@
                             <div class="row margin-btn-rows">
                                 <div class="col-md-6">
                                     <label>{{vari[0].TOTAL_COST_INCURRED}}</label>
-                                    <input type="text" [ngValue]="caSupplierRecoveryPopupData.totalCostIncurred | number : 2" class="form-control" readonly>
+                                    <input type="text" [ngModel]="caSupplierRecoveryPopupData.totalCostIncurred" class="form-control" readonly>
                                 </div>
                                 <div class="col-md-6">
                                     <label>{{vari[0].TOTAL_RECOVERED_AMOUNT}}</label>
-                                    <input type="text" [ngValue]="caSupplierRecoveryPopupData.totalCostRecovered | number : 2" class="form-control" readonly>
+                                    <input type="text" [ngModel]="caSupplierRecoveryPopupData.totalCostRecovered" class="form-control" readonly>
                                 </div>
                             </div>
                             <div class="row margin-btn-rows">
                                 <div class="col-md-6">
                                     <label>{{vari[0].RECOVERY_PERCENTAGE}}</label>
-                                    <input type="text" [ngValue]="caSupplierRecoveryPopupData.recoveryPct | number : 2" class="form-control" readonly>
+                                    <input type="text" [ngModel]="caSupplierRecoveryPopupData.recoveryPct" class="form-control" readonly>
                                 </div>
                                 <div class="col-md-6">
                                     <label>{{vari[0].TOTAL_LABOR_HOURS}}</label>
-                                    <input type="text" [ngValue]="caSupplierRecoveryPopupData.totalLabor | number : 2" class="form-control" readonly>
+                                    <input type="text" [ngModel]="caSupplierRecoveryPopupData.totalLabor" class="form-control" readonly>
                                 </div>
                             </div>
                             <div class="row margin-btn-rows">
                                 <div class="col-md-6">
                                     <label>{{vari[0].TOTAL_LABOR_COST}}</label>
-                                    <input type="text" [ngValue]="caSupplierRecoveryPopupData.totalLaborCost | number : 2" class="form-control" readonly>
+                                    <input type="text" [ngModel]="caSupplierRecoveryPopupData.totalLaborCost" class="form-control" readonly>
                                 </div>
                                 <div class="col-md-6">
                                     <label>{{vari[0].TOTAL_OTHER_COST}}</label>
-                                    <input type="text" [ngValue]="caSupplierRecoveryPopupData.totalOther | number : 2" class="form-control" readonly>
+                                    <input type="text" [ngModel]="caSupplierRecoveryPopupData.totalOther" class="form-control" readonly>
                                 </div>
                             </div>
                             <div class="row margin-btn-rows">
                                 <div class="col-md-6">
                                     <label>{{vari[0].TOTAL_MATERIAL_COST}}</label>
-                                    <input type="text" [ngValue]="caSupplierRecoveryPopupData.totalMaterial | number : 2" class="form-control" readonly>
+                                    <input type="text" [ngModel]="caSupplierRecoveryPopupData.totalMaterial" class="form-control" readonly>
                                 </div>
                                 <div class="col-md-6">
                                     <label>{{vari[0].DATE_COMPLETED}}</label>
@@ -97,7 +97,7 @@
                                     <label class="wrap-lablel equal-margin" attr.title="{{vari[0].SUMMARY_REMARKS}}">{{vari[0].SUMMARY_REMARKS}}</label>
                                     <dx-html-editor #summaryRemarksMemoContainer
                                         [(value)]="summaryRemarks"
-                                        [readOnly]="isScreenViewOnly"
+                                        [readOnly]="isRecordReadOnly"
                                         [disabled]="false"
                                     ></dx-html-editor>
                                     <tip-attachment-bar #summaryRemarksAttachmentComponent
@@ -137,7 +137,6 @@
                                     [gridConfig]="caSupplierRecoveryGridConfig"
                                     [results]="caSupplierRecoveryDetailGridData" 
                                     [stateGenericName]="caSupplierRecoveryGenericName" 
-                                    [gridHelper]="caSupplierRecoveryGridHelper"
                                     [lang]="vari[0]">
                                 </tip-grid-angular>
                             </legend>
@@ -168,7 +167,7 @@
                                 <label class="wrap-lablel equal-margin" attr.title="{{vari[0].ITEM_SPECIFIC_REMARKS}}">{{vari[0].ITEM_SPECIFIC_REMARKS}}</label>
                                 <dx-html-editor #itemRemarksMemoContainer
                                     [(value)]="itemSpecificRemarks"
-                                    [readOnly]="isScreenViewOnly"
+                                    [readOnly]="isRecordReadOnly"
                                     [disabled]="false"
                                 ></dx-html-editor>
                                 <tip-attachment-bar #itemRemarksAttachmentComponent

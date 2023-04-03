@@ -35,6 +35,8 @@ import { CleanUpEvents, StateTransitionInfo } from "../../baseComponent.controll
 import { MemoRequestDTO } from "src/sm_client/app/common/dataservice/dto/memoRequestDTO.model";
 import {getDefaultHtmlEditorConfig, setHtmlConfigToComponent } from "src/sm_client/app/utils/dxUtils/dxHtmlUtils";
 import { StandardTextListRequestDTO } from "src/sm_client/app/common/dataservice/dto/standardTextListRequestDTO.model";
+import { CaSupplierRecoveryPopUpComponent, CaSupRecPopUpInitParamType } from "../caSupplierRecoveryPopUp/caSupplierRecoveryPopUp.component";
+import { SupplierRecoveryDocTypeResponseDTO } from "src/sm_client/app/common/dataservice/dto/supplierRecoveryDocTypeResponseDTO.model";
 
 @Component({
 	selector: 'ca-cause-corrective-action',
@@ -92,6 +94,8 @@ export class CaCauseCorrectiveActionComponent extends CorrectiveActionCommonCont
 	@ViewChildren(TipQaUiComponent) elementComponentList!: QueryList<TipQaUiComponent>;
 	@ViewChild(TipAdminUiDrawerComponent) adminUiDrawer: TipAdminUiDrawerComponent;
 	@ViewChild(TipZoomMemoFormComponent) zoomMemoForm: TipZoomMemoFormComponent;
+    caSupplierRecoveryPopupCodes: SupplierRecoveryDocTypeResponseDTO[];
+    caSupplierRecoveryPopUpLoaded: boolean;
 	@ViewChild(DataSegmentFindFormComponent) set dataSegmentFindFormInit(element: DataSegmentFindFormComponent) {
 		this.dataSegmentFindForm.componentSetter(element)
 	}
@@ -101,6 +105,7 @@ export class CaCauseCorrectiveActionComponent extends CorrectiveActionCommonCont
 	@ViewChild("standardTextAttachment") standardTextAttachment: TipAttachmentBarComponent;
 	@ViewChild("standardTextComments") standardTextComments: DxHtmlEditorComponent;
 	@ViewChild('forceLoginIdListGrid') forceLoginIdListGrid: GridComponent;
+    @ViewChild(CaSupplierRecoveryPopUpComponent) caSupplierRecoveryPopUpComponent: CaSupplierRecoveryPopUpComponent;
 
 	constructor(public domain: CorrectiveActionDomain, public tipSharedService: TipSharedService,
 		public notificationService: NotificationService, public caTypeDomain: CaTypeDomain,
@@ -2336,36 +2341,39 @@ export class CaCauseCorrectiveActionComponent extends CorrectiveActionCommonCont
         setHtmlConfigToComponent(this.standardTextComments, editorConfig);
 	}
 
-    // showCAPopUp() {
-    //     if (this.caData.caTypes.typeCaPopup != null && this.caData.caTypes.typeCaPopup > 0) {
-    //         if (this.caData.caTypes.typeCaPopup == 81) {
-    //             this.ca6mPopUpLoaded = true;
-    //             setTimeout(() => {
-    //                 angular.element('#ca6mPopUpForm').modal('show');
-    //                 openCa6mPopUp(this, false);
-    //             }, 0);
-    //         }
-    //         if (this.caData.caTypes.typeCaPopup == 78) {
-    //             let params = {
-    //                 "casn":         this.caLineItem.casn,
-    //                 "caLetter":     this.caLineItem.caLetter,
-    //                 "businessUnit": this.caLineItem.businessUnit
-    //             };
-    //             this.dataService.getCaSupplierRecoveryDocumentTypes(params).then(data => {
-    //                 if (data.data.message) {
-    //                     this.showWarningMessage(data.data.message);
-    //                 } else {
-    //                     this.caSupplierRecoveryPopupCodes = data.data.documentTypeList;
-    //                     this.caSupplierRecoveryPopUpLoaded = true;
-    //                     setTimeout(() => {
-    //                         angular.element('#caSupplierRecoveryPopUpForm').modal('show');
-    //                         openCaSupplierRecoveryPopUp(this, false);
-    //                     }, 0);
-    //                 }
-    //             });
-    //         }
-    //     }
-    // }
+    showCAPopUp() {
+        if (this.caData.caTypes.typeCaPopup != null && this.caData.caTypes.typeCaPopup > 0) {
+            if (this.caData.caTypes.typeCaPopup == 81) {
+                // this.ca6mPopUpLoaded = true;
+                // setTimeout(() => {
+                //     angular.element('#ca6mPopUpForm').modal('show');
+                //     openCa6mPopUp(this, false);
+                // }, 0);
+            }
+            if (this.caData.caTypes.typeCaPopup == 78) {
+                let params = {
+                    "casn":         this.caLineItem.casn,
+                    "caLetter":     this.caLineItem.caLetter,
+                    "businessUnit": this.caLineItem.businessUnit
+                };
+                this.tipSharedService.angularDataService.getCaSupplierRecoveryDocumentTypes(params).subscribe(data => {
+                    if (data.message) {
+                        this.showWarningMessage(data.message);
+                    } else {
+                        this.caSupplierRecoveryPopupCodes = data.documentTypeList;
+                        this.caSupplierRecoveryPopUpLoaded = true;
+						let popUpParam: CaSupRecPopUpInitParamType = {
+							caSupplierRecoveryPopupCodes: this.caSupplierRecoveryPopupCodes,
+							caLineItem: this.caLineItem,
+							caRecord: this.caRecord,
+							isStatusViewOnly: this.isStatusViewOnly,
+						}
+						this.caSupplierRecoveryPopUpComponent.showCaSupplierRecoveryPopUp(popUpParam);
+                    }
+                });
+            }
+        }
+    }
 
 	shouldDisableRootCauseTextButton() {
         //root cause text button should not be editable when caStatus is passed WCA state
