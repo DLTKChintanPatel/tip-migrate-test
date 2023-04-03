@@ -5,6 +5,6 @@ import { SmReportSetupComponent } from "../../../supplierMaster/smReportSetup/sm
 
 export const supplierCategoryUiConfigReportSetupState: Ng2StateDeclaration = { 
     name: "app.suppliercategory.suppliercategoryuiconfig.reportsetup",
-    url: "/general",
+    url: "/reportsetup",
     component: SmReportSetupComponent,
   };
