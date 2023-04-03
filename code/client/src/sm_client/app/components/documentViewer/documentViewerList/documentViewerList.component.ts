@@ -7,7 +7,6 @@ import { DocumentViewerListService } from './documentViewerList.service';
 import {DocumentViewerDomain, DocumentViewerDomainEventTypes} from '../documentViewer.domain';
 import BaseComponentController from '../../baseComponent.controller';
 import DataService from 'src/sm_client/app/common/dataservice/dataService';
-import { TempEmptyModel } from 'src/sm_client/app/common/dataservice/domain/tempEmptyModel.model';
 import { DmDocumentResultDTO } from 'src/sm_client/app/common/dataservice/dto/dmDocumentResultDTO.model';
 import { CodeMaintenanceGridInfo } from '../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.types';
 import { GenericCodeMaintenanceUtils } from '../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.utils';
@@ -82,44 +81,45 @@ export class DocumentViewerList extends BaseComponentController implements OnIni
     }
     
     ngAfterViewInit() {
-        // This prepares and return all necessary info needed for the code maintenance grid, check the method for parameters and return infos.
-        this.gridInfo = GenericCodeMaintenanceUtils.prepareDefaultCodeMaintenanceGrid<TempEmptyModel, DocumentViewerDomainEventTypes>(this.gridInfo, 
-            this.dataService, this.domain,
-            this.codeMaintenanceListComponent.changeSelectedRow.bind(this.codeMaintenanceListComponent), 
-            this.documentViewerListService.getDmViewerListColumns(this.vari[0]), 
-            this.codeMaintenanceListComponent.navToTab.bind(this.codeMaintenanceListComponent));
-
         if (this.vari) {
-            this.gridInfo = GenericCodeMaintenanceUtils.prepareDefaultCodeMaintenanceGrid<TempEmptyModel, DocumentViewerDomainEventTypes>(this.gridInfo, this.dataService, this.domain,
-                this.codeMaintenanceListComponent.changeSelectedRow.bind(this.codeMaintenanceListComponent), 
-                this.documentViewerListService.getDmViewerListColumns(this.vari[0]), 
-                this.codeMaintenanceListComponent.navToTab.bind(this.codeMaintenanceListComponent));
-            
-            if (this.domain.originalGridData) {
-                this.domain.currentSelectedRecord = this.domain.originalGridData[0];
-                this.domain.currentRecordIndex = 0;
-            }
+            this.initiateGrid();
         } else {
             this.tipSharedService.rootScope.$on('LANGUAGE_READY', () => {
                 this.vari = this.dataService.returnLanguage();
-                this.gridInfo = GenericCodeMaintenanceUtils.prepareDefaultCodeMaintenanceGrid<TempEmptyModel, DocumentViewerDomainEventTypes>(this.gridInfo, this.dataService, this.domain,
-                    this.codeMaintenanceListComponent.changeSelectedRow.bind(this.codeMaintenanceListComponent), 
-                    this.documentViewerListService.getDmViewerListColumns(this.vari[0]), 
-                    this.validationBeforeDownload.bind(this));
-                
-                if (this.domain.originalGridData) {
-                    this.domain.currentSelectedRecord = this.domain.originalGridData[0];
-                    this.domain.currentRecordIndex = 0;
-                }
+                this.initiateGrid();
             });
         }
+    }
+
+    initiateGrid() {
+        this.gridInfo = GenericCodeMaintenanceUtils.prepareDefaultCodeMaintenanceGrid<DmDocumentResultDTO, DocumentViewerDomainEventTypes>(this.gridInfo, this.dataService, this.domain,
+            this.codeMaintenanceListComponent.changeSelectedRow.bind(this.codeMaintenanceListComponent), 
+            this.documentViewerListService.getDmViewerListColumns(this.vari[0]), 
+            this.validationBeforeDownload.bind(this));
+
+            this.gridInfo.gridConfig['onCellPrepared'] = (e) => {
+                $log.info('onCellPrepared', e);
+                if (e.rowType == "data" && e.column.dataField == "documentRevision") {
+                    if (e.data.docSuperseded == 'T') {
+                        e.cellElement.classList.add('tip-yellow-background');
+                    } else if (e.data.dmStatus == 'OBS') {
+                        e.cellElement.classList.add('tip-red-background');
+                    }
+                }
+            };
+        
+        if (this.domain.originalGridData) {
+            this.domain.currentSelectedRecord = this.domain.originalGridData[0];
+            this.domain.currentRecordIndex = 0;
+        }
+
     }
 
     ngOnDestroy(): void {
         super.onDestroy();
     }
 
-    validationBeforeDownload(): void {
+    validationBeforeDownload(placeHolderParam: string = ""): void {
         let params: DmTypeRequestDTO = {
             "businessUnit": this.domain.currentSelectedRecord.businessUnit,
             "dmType":       this.domain.currentSelectedRecord.dmTypeCode

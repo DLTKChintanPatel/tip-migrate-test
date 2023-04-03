@@ -56,15 +56,10 @@ export class DocumentViewerListService {
               "alignment":    "center",
               "dataField":    'documentRevision',
               "caption":      lang["DOCUMENT_REVISION"],
-              "cellTemplate": function ( container, options ) {
-                  if ( options.data.docSuperseded == 'T' ) {
-                      container.addClass( 'tip-yellow-background' );
-                  } else if (options.data.dmStatus == 'OBS') {
-                      container.addClass( 'tip-red-background' );
-                  }
-                  //container[0].innerText = options.data.docRev ? options.data.docRev : "";
-                  container[0].innerText = options.data.documentRevision ? options.data.documentRevision : "";
-              },
+              "calculateCellValue": function (data) {
+                  let cellvalue = (data.docSuperseded == 'T' || data.docSuperseded == true) ? true : false;
+                  return cellvalue;
+              }
           },
           {
               "alignment": "center",

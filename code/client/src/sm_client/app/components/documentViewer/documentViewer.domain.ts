@@ -10,6 +10,8 @@ import { DomainEventTypes, TabInfo } from '../codeMaintenance/genericCodeMainten
 import { CodeMaintenanceDomainInterface } from '../../interfaces/codeMaintenanceDomain.interface';
 import { DMDocumentQueryRequestDTO } from '../../common/dataservice/dto/dmDocumentQueryRequestDTO.model';
 import { DmPwadmin } from '../../common/dataservice/domain/dmPwadmin.model';
+import { SupplierRestrictionObj } from '../../types/tipBasicTypes';
+import { BusinessUnitDTO } from '../../common/dataservice/dto/businessUnitDTO.model';
 
 export type DocumentViewerDomainEventTypes = DomainEventTypes;
 
@@ -34,6 +36,8 @@ export class DocumentViewerDomain extends EventQueueService<DocumentViewerDomain
     dmPwadmin: DmPwadmin;
     dmTypes: any[];
     parentDmNumber: number = 0;
+    supplierRestrictionObj: SupplierRestrictionObj;
+    businessUnitList: BusinessUnitDTO[];
 
     constructor () {
         super();
@@ -41,8 +45,6 @@ export class DocumentViewerDomain extends EventQueueService<DocumentViewerDomain
 
         // Returns tab list of 3 tabs - Query, List, Form View - Check method info
         // In case your tabs are different add to the default list or prepare your own list.
-        this.tabInfoList = GenericCodeMaintenanceUtils.getDefaultTabInfoList("app.documentviewer", "DOCUMENT_VIEWER");
-        this.tabInfoList.pop();
         this.dmPwadmin = {};
         this.clear();
     }
@@ -55,11 +57,14 @@ export class DocumentViewerDomain extends EventQueueService<DocumentViewerDomain
         return !this.isBuIndependent() && (!userData || !this.businessUnit || this.businessUnit !== userData.businessUnit);
     }
 
-    clear () {
+    clear(unAuthorized: boolean = false) {
         this.dmTypes = [];
         this.originalGridData = [];
         this.currentGridResults = [];
         this.currentSelectedRecord = null;
+        this.tabInfoList = GenericCodeMaintenanceUtils.getDefaultTabInfoList(
+            unAuthorized ? "app.unauthorizeddocumentviewer" : "app.documentviewer", "DOCUMENT_VIEWER");
+        this.tabInfoList.pop();
     }
     
     setDmPwadmin (dmPwadmin: DmPwadmin): void {
@@ -167,7 +172,7 @@ export class DocumentViewerDomain extends EventQueueService<DocumentViewerDomain
     }
 
     clearQueryData(){
-        this.queryData.dmDocumentNumber = "";
+        this.queryData.dmDocumentNumber = null;
         this.queryData.identifier = "";
         this.queryData.title = "";
         this.queryData.referenceDocument = "";
@@ -208,41 +213,41 @@ export class DocumentViewerDomain extends EventQueueService<DocumentViewerDomain
 }
 
 type DocumentViewerQueryType = {
-    dmDocumentNumber: string;
-    identifier: string;
-    title: string;
-    referenceDocument: string;
-    dmType: string;
-    dmCategoryCode: string;
-    departmentNumber: string;
-    customer: string;
-    author: string;
-    owner: string;
-    dateCreated: string;
-    dateReleased: string;
-    datePeriodicReviewDue: string;
-    factoryCode: string;
-    locationCode: string;
-    programCode: string;
-    keyword: string;
-    contract: string;
-    project: string;
-    priorityRating: string;
-    docSuperseded: boolean;
-    showObsoleteDoc: boolean;
-    docUsedAsTemplates: boolean;
-    partNumber: string;
-    supplier: string;
-    siteCode: string;
-    showWhereUsed: boolean;
-    parentDoc: boolean;
-    isOwnedByparent: boolean;
-    assignedTo: string;
-    dateCreatedFrom: string;
-    dateCreatedTo: string;
-    dateReleasedFrom: string;
-    dateReleasedTo: string;
-    docReviewDateFrom: string;
-    docReviewDateTo: string;
+    dmDocumentNumber?: number;
+    identifier?: string;
+    title?: string;
+    referenceDocument?: string;
+    dmType?: string;
+    dmCategoryCode?: string;
+    departmentNumber?: string;
+    customer?: string;
+    author?: string;
+    owner?: string;
+    dateCreated?: string;
+    dateReleased?: string;
+    datePeriodicReviewDue?: string;
+    factoryCode?: string;
+    locationCode?: string;
+    programCode?: string;
+    keyword?: string;
+    contract?: string;
+    project?: string;
+    priorityRating?: string;
+    docSuperseded?: boolean;
+    showObsoleteDoc?: boolean;
+    docUsedAsTemplates?: boolean;
+    partNumber?: string;
+    supplier?: string;
+    siteCode?: string;
+    showWhereUsed?: boolean;
+    parentDoc?: boolean;
+    isOwnedByparent?: boolean;
+    assignedTo?: string;
+    dateCreatedFrom?: string;
+    dateCreatedTo?: string;
+    dateReleasedFrom?: string;
+    dateReleasedTo?: string;
+    docReviewDateFrom?: string;
+    docReviewDateTo?: string;
 
 }
