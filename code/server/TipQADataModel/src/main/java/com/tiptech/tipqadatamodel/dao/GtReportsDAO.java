@@ -1636,7 +1636,7 @@ public class GtReportsDAO {
             
         }
         if(req.getUseToolFilter()){
-            sql.append(" AND PREVENT_TOOLS_FROM_REPORT = 'F' \n");
+            sql.append(" AND (PREVENT_TOOLS_FROM_REPORT IS NULL OR  PREVENT_TOOLS_FROM_REPORT = '' OR PREVENT_TOOLS_FROM_REPORT = 'F') \n");
         }
         if("P".equals(req.getReportSelection())) {
             String date = new SimpleDateFormat("MM/dd/yyyy").format(currentDbDate);
