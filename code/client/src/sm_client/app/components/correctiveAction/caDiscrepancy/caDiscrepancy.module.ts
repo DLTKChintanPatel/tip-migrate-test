@@ -15,6 +15,7 @@ import { DxHtmlEditorModule, DxTextBoxModule } from "devextreme-angular";
 import { TipValidationTypeInfoModule } from "../../tipBasicComponents/tip-validation-type-info/tip-validation-type-info.module";
 import { TipAttachmentBarModule } from "../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.module";
 import { ReassigneeFindFormModule } from "../../common/findFormAngular/reassigneeFindForm/reassigneeFindForm.module";
+import { Ca6mPopUpModule } from "../ca6mPopUp/ca6mPopUp.module";
 import { CaSupplierRecoveryPopUpModule } from "../caSupplierRecoveryPopUp/caSupplierRecoveryPopUp.module";
 
 @NgModule({
@@ -24,6 +25,7 @@ import { CaSupplierRecoveryPopUpModule } from "../caSupplierRecoveryPopUp/caSupp
     FormsModule,
     TipAdminUiDrawerModule,
     TipQaUiModule,
+    Ca6mPopUpModule,
     TipUiSortableModule,
     TipInfoDrilldownModule,
     TipValidationTypeInfoModule,

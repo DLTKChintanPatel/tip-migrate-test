@@ -479,6 +479,10 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
     CA_VOID_GRID_CONTAINER = 'caVoidCorrectiveActionListGridContainer',
     CA_VOID_GRID_GENERIC_NAME = 'caVoidCorrectiveActionListGridGenericName',
 
+    // Ca > Ca6mPopUp
+    CA6M_POPUP_GRID_CONTAINER = 'ca6mPopUpGridContainer',
+    CA6M_POPUP_ADD_CODES_GRID_CONTAINER = 'ca6mPopUpAddCodesGridContainer',
+
     // RSK Void
     RSK_VOID_LIST_GRID_CONTAINER = 'rskVoidGridContainer',
     RSK_VOID_LIST_GENERIC_NAME = "rskVoidListGenericName",

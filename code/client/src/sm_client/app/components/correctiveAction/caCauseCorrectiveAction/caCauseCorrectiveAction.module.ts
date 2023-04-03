@@ -15,6 +15,7 @@ import { TipAttachmentBarModule } from "../../tipBasicComponents/tip-attachment-
 import { ReassigneeFindFormModule } from "../../common/findFormAngular/reassigneeFindForm/reassigneeFindForm.module";
 import { TipValidationTypeInfoModule } from "../../tipBasicComponents/tip-validation-type-info/tip-validation-type-info.module";
 import { DataSegmentFindFormModule } from "../../common/findFormAngular/dataSegmentFindForm/dataSegmentFindForm.module";
+import { Ca6mPopUpModule } from "../ca6mPopUp/ca6mPopUp.module";
 import { CaSupplierRecoveryPopUpModule } from "../caSupplierRecoveryPopUp/caSupplierRecoveryPopUp.module";
 
 @NgModule({
@@ -26,6 +27,7 @@ import { CaSupplierRecoveryPopUpModule } from "../caSupplierRecoveryPopUp/caSupp
     TipQaUiModule,
     TipUiSortableModule,
     TipInfoDrilldownModule,
+    Ca6mPopUpModule,
     TipValidationTypeInfoModule,
     TipAttachmentBarModule,
     DataSegmentFindFormModule,
