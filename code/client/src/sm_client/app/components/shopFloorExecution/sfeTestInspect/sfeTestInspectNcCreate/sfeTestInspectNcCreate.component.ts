@@ -170,7 +170,7 @@ export class SfeTestInspectNcCreateComponent extends ShopFloorExecutionCommonCon
 
     onclickCreateNC(): void {
         $log.info('Create NC Onclick');  //Only gives the Key row.
-        let selectedKeys = gridGetSelectedRowKeys(this.sourceNcGridContainer); //! TODO Migrate after html
+        let selectedKeys = this.sourceNcListDataGrid.getGridInstance().getSelectedRowKeys(); 
         $log.info('Selected key row: ', selectedKeys);
         if (selectedKeys.length > 0) {
             this.generateNC();
@@ -361,7 +361,7 @@ export class SfeTestInspectNcCreateComponent extends ShopFloorExecutionCommonCon
                                 this.domain.preventOpStepSelectionChangeDueToLinkedNCInProgress = true; // User should not be able to change the Op Step selection until the 'Done' button is clicked from NC screen.
                                 this.dataService.setNcData(ncData);
                                 this.ncRecord = ncData.ncRecord;
-                                this.domain.dispatchEvent("UPDATE_STEP_NC_STATUS"); //! TODO Migrate latter
+                                this.domain.dispatchEvent("UPDATE_STEP_NC_STATUS"); 
                                 this.uiRouter.stateService.go('app.shopfloorexecution.sfenonconformance.sfencdiscrepancy');
                             }
                         });
@@ -502,7 +502,6 @@ export class SfeTestInspectNcCreateComponent extends ShopFloorExecutionCommonCon
                 "defectQty":                  this.defectList[index].defectQty,
                 "businessUnit":               this.userData.businessUnit,
                 "defectLocation":             '',
-                // "complainCode":               '', //! TODO not in type
                 "revision":                   1,
                 "isTextRevised":              'F',
                 "dispPn":                     '',

@@ -214,7 +214,6 @@ export class NonconformanceCommonController extends BaseComponentController {
         if (!this.domain.startMs) {
             this.domain.startMs = this.tipSharedService.dataService.getStartMs();
         }
-        this.domain.externalCreateFlag = (!this.domain.isShopFloorNc);
         this.domain.allAttachmentBarComponents = [];
         this.domain.updateTcModalRecord = {};
         this.domain.isNcUpdating = false;

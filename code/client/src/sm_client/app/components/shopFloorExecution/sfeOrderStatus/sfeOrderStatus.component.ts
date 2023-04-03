@@ -1,13 +1,8 @@
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
-import angular from "angular";
-import { WOIPRecordsDTO } from "src/sm_client/app/common/dataservice/dto/wOIPRecordsDTO.model";
 import { WONCRecordsDTO } from "src/sm_client/app/common/dataservice/dto/wONCRecordsDTO.model";
 import { WOStatusResponseDTO } from "src/sm_client/app/common/dataservice/dto/wOStatusResponseDTO.model";
 import { WOTCRecordsDTO } from "src/sm_client/app/common/dataservice/dto/wOTCRecordsDTO.model";
-import { WOTIRecordsDTO } from "src/sm_client/app/common/dataservice/dto/wOTIRecordsDTO.model";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
-import GridController, { getGridInstance } from "../../grid/grid.controller";
-import { showFirstPane } from "../../splitter/splitter";
 import { GridComponent } from "../../tipBasicComponents/grid/grid.component";
 import { TipGridColumn, TipGridConfig } from "../../tipBasicComponents/grid/grid.types";
 import { GridHelper } from "../../tipBasicComponents/grid/gridHelper.util";
@@ -89,7 +84,7 @@ export class SfeOrderStatusComponent extends ShopFloorExecutionCommonController 
         this.testInspectRecordDetailListExpanded = false;
         this.nonconformanceListExpanded = false;
         this.traceableConfigurationListExpanded = false;
-        showFirstPane("ShopFloorSplitter");
+        this.showFirstPane();
 
         this.domain.tab = 'OS';
         let self1 = this;

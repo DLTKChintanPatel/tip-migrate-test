@@ -7,14 +7,24 @@ import { SfeInstructionsComponent } from "./sfeInstructions.component";
 import { sfeInstructionsState } from "./sfeInstructions.state";
 import { TipAttachmentBarModule } from "../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.module";
 import { TipQaUiModule } from "../../tipBasicComponents/tip-qa-ui/tip-qa-ui.module";
+import { TipAttributeDirectivesModule } from "src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module";
+import { DxHtmlEditorModule } from "devextreme-angular";
+import { TipZoomZoomImageModule } from "../../common/tipZoomZoomImage/tipZoomZoomImage.module";
+import { BrowserModule } from "@angular/platform-browser";
+import { SpecInstComponentModule } from "../../tipCommonComponents/specInstComponent/specInstComponent.module";
 
 @NgModule({
   imports: [
       CommonModule,
       GridModule,
       FormsModule,
+      BrowserModule,
       TipAttachmentBarModule,
       TipQaUiModule,
+      TipAttributeDirectivesModule,
+      DxHtmlEditorModule,
+      TipZoomZoomImageModule,
+      SpecInstComponentModule,
       UIRouterModule.forChild({
         states: [
           sfeInstructionsState
