@@ -26,12 +26,14 @@ export class TraceableConfiguration extends TraceableConfigurationCommonControll
     processReport: any;
     disableLimitInput: boolean;
     disableDeviceHistoryReportOpt: boolean;
+    tcTabUrlMap: Map<string, string>;
     
     @ViewChild(TipDownloadFileComponent) tipDownloadFileComponent: TipDownloadFileComponent;
     warningMessage: string;
     constructor (public domain: TraceableConfigurationDomain, public traceableConfigurationService: TraceableConfigurationService , public tipSharedService: TipSharedService ) {
         super( "traceableconfiguration", domain, traceableConfigurationService, tipSharedService );
-
+        this.tcTabUrlMap =  new Map();
+        this.updateTcTabUrls();
        
     }
     ngOnInit(): void {
@@ -43,11 +45,12 @@ export class TraceableConfiguration extends TraceableConfigurationCommonControll
             this.initLanguage();
         }
 
-        if (this.tipSharedService.stateInfoService.getCurrentState().includes("app.shopfloorexecution.sfetraceableconfiguration.sfetclist")) {
-            showFirstPane("ShopFloorSplitter");
-        }
+        // if (this.tipSharedService.stateInfoService.getCurrentState().includes("app.shopfloorexecution.sfetraceableconfiguration.sfetclist")) {
+        //     showFirstPane("ShopFloorSplitter");
+        // }
 
         this.domain.isShopFloorTc = ( this.tipSharedService.stateInfoService.getCurrentState().includes( 'shopfloorexecution' ) );
+        this.updateTcTabUrls(this.domain.isShopFloorTc);
         this.imSetup = null;
 
         this.domain.reportTypeList = [];
@@ -63,32 +66,9 @@ export class TraceableConfiguration extends TraceableConfigurationCommonControll
         this.domain.tipDownloadFileComponent = this.tipDownloadFileComponent;
     }
 
+    updateTcTabUrls(fromSfe: boolean = false): void {
+        this.tcTabUrlMap.set("tcList", fromSfe ? "app.shopfloorexecution.sfetraceableconfiguration.sfetclist" : "app.traceableconfiguration.tclist"); 
+        this.tcTabUrlMap.set("tcDetails", fromSfe ? "app.shopfloorexecution.sfetraceableconfiguration.sfetcdetail" : "app.traceableconfiguration.tcdetail"); 
+    }
    
-
- 
-
-    
-
-   
-
-
-    
-
-  
-
-   
-
-   
-
-    
-
-    
-
-
-   
-
-
-   
-}
-
-
+}     

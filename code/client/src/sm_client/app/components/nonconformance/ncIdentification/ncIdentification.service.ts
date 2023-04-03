@@ -38,6 +38,7 @@ import { WorkOrderRequestDTO } from "src/sm_client/app/common/dataservice/dto/wo
 import { WoSerialNumbersRequestDTO } from "src/sm_client/app/common/dataservice/dto/woSerialNumbersRequestDTO.model";
 import { TipGridColumn } from "../../tipBasicComponents/grid/grid.types";
 import { GetWorkOrderOperationStepsForMassUpdateRequestDTO } from "src/sm_client/app/common/dataservice/dto/getWorkOrderOperationStepsForMassUpdateRequestDTO.model";
+import { NcSerialListRequestDTO } from "src/sm_client/app/common/dataservice/dto/ncSerialListRequestDTO.model";
 
 @Injectable({
     providedIn: "root"
@@ -198,6 +199,10 @@ export class NcIdentificationService {
         return this.angularDataService.findWorkCenterList(request).pipe(map(result => result.body));
     }
 
+    getNcSerialList(request: NcSerialListRequestDTO) {
+        return this.angularDataService.getNcSerialList(request).pipe(map(result => result.body));
+    }
+
     getAssociatedReceiversGridColumns(lang: Map<string, string>): TipGridColumn[] {
         let columns: TipGridColumn[] = [
             {
@@ -234,6 +239,11 @@ export class NcIdentificationService {
                 "alignment": 'center',
                 "dataField": 'supplier',
                 "caption":   lang["SUPPLIER"],
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'siteCode',
+                "caption":   lang["SITE_CODE"],
             },
             {
                 "alignment": 'center',
@@ -588,6 +598,45 @@ export class NcIdentificationService {
                 "caption":   lang["QUANTITY"],
                 "width":     110
             },
+        ];
+        return columns;
+    }
+
+    getNcSerialListGridColumns(lang: Map<string, string>): TipGridColumn[] {
+        let columns: TipGridColumn[] = [
+            {
+                "alignment": 'center',
+                "dataField": 'ncnumber',
+                "dataType":  'string',
+                "sortOrder": 'asc',
+                "caption":   lang["NC_NUMBER"]
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'ncPn',
+                "dataType":  'string',
+                "caption":   lang["PART_NUMBER"]
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'ncStatus',
+                "dataType":  'string',
+                "caption":   lang["STATUS"]
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'sn',
+                "dataType":  'string',
+                "caption":   lang["SERIAL_NUMBER"]
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'ncDateCreat',
+                "dataType":  "datetime",
+                "format":    "MM/dd/yyyy hh:mm:ss a",
+                "caption":   lang["DATE_CREATED"]
+            }
+
         ];
         return columns;
     }

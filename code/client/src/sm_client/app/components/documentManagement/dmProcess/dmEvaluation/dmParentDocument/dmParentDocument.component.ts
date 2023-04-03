@@ -916,7 +916,7 @@ export class DmParentDocumentComponent extends DmProcessCommonController impleme
             "pageHeader":   this.domain.dmData.dmType.rptHeader,
             "businessUnit": this.userData.businessUnit
         };
-        this.tipDownloadFileComponent.downloadFileFromServer({method: "PUT", name: 'dm/printReportHeader', fields: params});
+        this.tipDownloadFileComponent.downloadFileFromServer({method: "PUT", name: 'dm/printReportHeader', fields: params}).then(() => this.downloadFile(this.domain.dmData.dmRecord));
     }
 
     downloadFile(data: DmDocument): Promise<boolean> {
@@ -927,7 +927,8 @@ export class DmParentDocumentComponent extends DmProcessCommonController impleme
                 "fileName": data.filename,
                 "businessUnit": data.businessUnit,
                 "useDmDocument": true,
-                "_csrf": data._csrf
+                "_csrf": data._csrf,
+                "checkForCustomerRelation": true,
             };
             return this.tipDownloadFileComponent.downloadFileFromServer(
                 {method: "PUT", name: 'downloadDMDocument', fields: downloadFileParams});
@@ -1108,7 +1109,8 @@ export class DmParentDocumentComponent extends DmProcessCommonController impleme
             "fileName":      this.domain.dmData.dmRecord.filename,
             "businessUnit":  this.domain.dmData.dmRecord.businessUnit,
             "useDmDocument": true,
-            "_csrf":         this.domain.dmData.dmRecord._csrf
+            "_csrf":         this.domain.dmData.dmRecord._csrf,
+            "checkForCustomerRelation": true,
         };
         return this.tipDownloadFileComponent.downloadFileAsDataFromServer(
             {method: "POST", name: 'downloadDMDocument', fields: downloadFileParams}).then(data => {

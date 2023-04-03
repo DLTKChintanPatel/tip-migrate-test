@@ -125,6 +125,7 @@ import { GtTypeModule } from "./codeMaintenance/gtType/gtType.module";
 import { RiMaintenanceModule } from "./riMaintenance/riMaintenance.module";
 import { ShopFloorExecutionModule } from "./shopFloorExecution/shopFloorExecution.module";
 import { TraceElementStatusModule } from "./serializedTestInspection/snGeneral/traceElementStatus/traceElementStatus.module";
+import { SupplierCategoryModule } from "./supplierCategory/supplierCategory.module";
 
 import { CheckOutTransactionModule } from "./gageAndTool/process/transactions/checkOutTransaction/checkOutTransaction.module";
 import { RskTypeModule } from "./riskManagement/rskAdministration/rskModuleSetup/rskType/rskType.module";
@@ -148,7 +149,11 @@ import { SnParamsModule } from "./serializedTestInspection/snModuleSetup/snParam
 import { SourceInspectionModule } from "./sourceInspection/sourceInspection.module";
 import { GtMasterModule } from "./codeMaintenance/gtMaster/gtMaster.module";
 import { TraceableConfigurationModule } from "./traceableConfigurationAngular/traceableConfiguration.module";
+import { SupplierMasterModule } from "./supplierMaster/supplierMaster.module";
+import { DocumentViewerModule } from "./documentViewer/documentViewer.module";
+import { UnauthorizedDocumentViewerModule } from "./unAuthorized/dmViewer/dmViewer.module";
 
+import { GtProcessModule } from "./gtProcess/gtProcess.module";
 @NgModule({
   imports: [
     BrowserModule,
@@ -293,16 +298,22 @@ import { TraceableConfigurationModule } from "./traceableConfigurationAngular/tr
     ProgramToNcrApprovalRelationModule,
     ProjectToNcrApprovalRelationModule,
     IpMainModule,
+
     ViewDpmResultsModule,
     TraceableElementTransactionsModule,
     RiFaiModule,
     TraceElementStatusModule,
     SpecificCalibrationModule,
     SnParamsModule,
-    SourceInspectionModule,
+  SourceInspectionModule,
     LogEventsModule,
     GtMasterModule,
     TraceableConfigurationModule,
+    SupplierCategoryModule,
+    SupplierMasterModule,
+    DocumentViewerModule,
+    UnauthorizedDocumentViewerModule,
+    GtProcessModule,
   ],
   entryComponents: []
 })

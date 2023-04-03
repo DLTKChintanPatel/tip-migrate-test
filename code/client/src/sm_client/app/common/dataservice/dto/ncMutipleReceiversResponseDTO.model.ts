@@ -17,4 +17,5 @@ export interface NcMutipleReceiversResponseDTO {
     dueDate?: string;
     dateCompleted?: string;
     lotQty?: number;
+    siteCode?: string;
 }

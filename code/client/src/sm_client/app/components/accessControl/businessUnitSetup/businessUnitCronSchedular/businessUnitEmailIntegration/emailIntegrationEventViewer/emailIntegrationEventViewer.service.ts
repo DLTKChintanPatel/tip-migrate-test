@@ -80,6 +80,19 @@ export class EmailIntegrationEventViewerService {
             },
             {
                 "alignment":    'center',
+               //"dataField":    'ccEmailAddr',
+               "calculateCellValue": (rowData) => {
+                let ccText = "";
+                if (rowData) {
+                    ccText = rowData.ccEmailAddr ? rowData.ccEmailAddr : ""+ rowData.ccEmailAddr2 ? rowData.ccEmailAddr2 : "";
+                }
+                return ccText;
+                },   
+                "caption":      lang.CC_EMAIL_ADDR,
+                "allowEditing": false,
+            },
+            {
+                "alignment":    'center',
                 "dataField":    'enteredDate',
                 "dataType":     'datetime',
                 "caption":      lang.CREATED_DATE,
