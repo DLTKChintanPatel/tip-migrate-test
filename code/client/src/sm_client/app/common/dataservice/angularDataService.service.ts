@@ -8348,10 +8348,6 @@ export class AngularDataService {
         return this.doPut<ValidateInventoryForSingleUseItemNumberResponseDTO>('tcm/validateMatAllocForSingleUseItemNumber', params);
     }
 
-    setNcData(result: NonconformanceDTO) {
-        this.ncData = result;
-    }
-
     getRiMultiCriteriaReqToolList(params: RiCriteriaMultiReqToolListRequestDTO) {
         return this.doPut<RiCriteriaReqToolListResponseDTO>("ri/getRiMultiCriteriaReqToolList", params);
     }
