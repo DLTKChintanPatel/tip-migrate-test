@@ -2639,24 +2639,6 @@ import { AddMaterialAllocationToGridRequestDTO } from './dto/addMaterialAllocati
 import { AddMaterialAllocationToGridResponseDTO } from './dto/addMaterialAllocationToGridResponseDTO.model';
 import { DeleteMaterialAllocationRequestDTO } from './dto/deleteMaterialAllocationRequestDTO.model';
 import { SaveMaterialAllocationRequestDTO } from './dto/saveMaterialAllocationRequestDTO.model';
-import { RiCriteriaMultiReqToolListRequestDTO } from './dto/riCriteriaMultiReqToolListRequestDTO.model';
-import { RiAssetUsageListSaveRequestDTO } from './dto/riAssetUsageListSaveRequestDTO.model';
-import { RIAssetUsageListResponseDTO } from './dto/rIAssetUsageListResponseDTO.model';
-import { IpAssetUsageListSaveRequestDTO } from './dto/ipAssetUsageListSaveRequestDTO.model';
-import { IpAssetUsageListResponseDTO } from './dto/ipAssetUsageListResponseDTO.model';
-import { GtAssetUsageListSaveDeleteRequestDTO } from './dto/gtAssetUsageListSaveDeleteRequestDTO.model';
-import { GtAssetUsageListResponseDTO } from './dto/gtAssetUsageListResponseDTO.model';
-import { DeleteMultipleAssetsRecordedRequestDTO } from './dto/deleteMultipleAssetsRecordedRequestDTO.model';
-import { DeleteAssetsListRequestDTO } from './dto/deleteAssetsListRequestDTO.model';
-import { GtResultToolUsageHistRequestDTO } from './dto/gtResultToolUsageHistRequestDTO.model';
-import { GtResultToolUsageHistResponseDTO } from './dto/gtResultToolUsageHistResponseDTO.model';
-import { IpResultToolUsageHistRequestDTO } from './dto/ipResultToolUsageHistRequestDTO.model';
-import { IpResultToolUsageHistResponseDTO } from './dto/ipResultToolUsageHistResponseDTO.model';
-import { RiResultToolUsageHistRequestDTO } from './dto/riResultToolUsageHistRequestDTO.model';
-import { RiResultToolUsageHistResponseDTO } from './dto/riResultToolUsageHistResponseDTO.model';
-import { GetInspToLotQtyListRequestDTO } from './dto/getInspToLotQtyListRequestDTO.model';
-import { GetInspToLotQtyListResponseDTO } from './dto/getInspToLotQtyListResponseDTO.model';
-import { InspToLotQtySaveOrUpdateRequestDTO } from './dto/inspToLotQtySaveOrUpdateRequestDTO.model';
 import { GtIntervalResultRequestDTO } from './dto/gtIntervalResultRequestDTO.model';
 import { GtIntervalResultResponseListDTO } from './dto/gtIntervalResultResponseListDTO.model';
 import { SaveGtIntervalResultRequestDTO } from './dto/saveGtIntervalResultRequestDTO.model';
@@ -2711,6 +2693,24 @@ import { GtStdUsedRequestListDTO } from './dto/gtStdUsedRequestListDTO.model';
 import { GtStdUsedRequestDTO } from './dto/gtStdUsedRequestDTO.model';
 import { GtMasterUsageResponseListDTO } from './dto/gtMasterUsageResponseListDTO.model';
 import { GtMasterUsageRequestDTO } from './dto/gtMasterUsageRequestDTO.model';
+import { RiCriteriaMultiReqToolListRequestDTO } from './dto/riCriteriaMultiReqToolListRequestDTO.model';
+import { RiAssetUsageListSaveRequestDTO } from './dto/riAssetUsageListSaveRequestDTO.model';
+import { RIAssetUsageListResponseDTO } from './dto/rIAssetUsageListResponseDTO.model';
+import { IpAssetUsageListSaveRequestDTO } from './dto/ipAssetUsageListSaveRequestDTO.model';
+import { IpAssetUsageListResponseDTO } from './dto/ipAssetUsageListResponseDTO.model';
+import { GtAssetUsageListSaveDeleteRequestDTO } from './dto/gtAssetUsageListSaveDeleteRequestDTO.model';
+import { GtAssetUsageListResponseDTO } from './dto/gtAssetUsageListResponseDTO.model';
+import { DeleteMultipleAssetsRecordedRequestDTO } from './dto/deleteMultipleAssetsRecordedRequestDTO.model';
+import { DeleteAssetsListRequestDTO } from './dto/deleteAssetsListRequestDTO.model';
+import { GtResultToolUsageHistRequestDTO } from './dto/gtResultToolUsageHistRequestDTO.model';
+import { GtResultToolUsageHistResponseDTO } from './dto/gtResultToolUsageHistResponseDTO.model';
+import { IpResultToolUsageHistRequestDTO } from './dto/ipResultToolUsageHistRequestDTO.model';
+import { IpResultToolUsageHistResponseDTO } from './dto/ipResultToolUsageHistResponseDTO.model';
+import { RiResultToolUsageHistRequestDTO } from './dto/riResultToolUsageHistRequestDTO.model';
+import { RiResultToolUsageHistResponseDTO } from './dto/riResultToolUsageHistResponseDTO.model';
+import { GetInspToLotQtyListRequestDTO } from './dto/getInspToLotQtyListRequestDTO.model';
+import { GetInspToLotQtyListResponseDTO } from './dto/getInspToLotQtyListResponseDTO.model';
+import { InspToLotQtySaveOrUpdateRequestDTO } from './dto/inspToLotQtySaveOrUpdateRequestDTO.model';
 import {TraceableIndenturedListsRequestDTO} from "./dto/traceableIndenturedListsRequestDTO.model";
 import {updateGSerialAssignRequestDTO} from "./dto/updateGSerialAssignRequestDTO.model";
 import {updateGSerialAssignResponse} from "./dto/updateGSerialAssignResponse.model";
@@ -2784,6 +2784,7 @@ import { BaseSupplierChildHistoryRequestDTO } from './dto/baseSupplierChildHisto
 import { BaseSupplierHistoryListResponseDTO } from './dto/baseSupplierHistoryListResponseDTO.model';
 import { BaseSupplierHistoryRequestDTO } from './dto/baseSupplierHistoryRequestDTO.model';
 import { SiteDetailsReactivateRequestDTO } from './dto/siteDetailsReactivateRequestDTO.model';
+import { Ca6MPopupDataDTO } from './dto/ca6MPopupDataDTO.model';
 
 
 const HTTP = new WeakMap();
@@ -9413,6 +9414,14 @@ export class AngularDataService {
 
     getCaTypesListForCaGeneration(params: CaTypesForAmRequestDTO) {
         return this.doPut<CaTypesResponseDTO>('ca/getCATypesToGenerateCAFromAM', params);
+    }
+
+    saveCa6MPopupData(params: Ca6MPopupDataDTO) {
+        return this.doPut<BaseDTO>("ca/saveCa6MPopupData", params);
+    }
+
+    getCa6MPopupData(params: CaClsLetterRequestDTO) {
+        return this.doPut<Ca6MPopupDataDTO>("ca/getCa6MPopupData", params);
     }
 
     getMonthlyResultsLists(params: SupplierMonthlyResultRequestDTO) {
