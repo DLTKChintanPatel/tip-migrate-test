@@ -89,7 +89,7 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
     continueWithoutSaving: boolean;
     snUpperLevelFilter: any = {};
     oldSnUpperLevelFilter: any;
-    snUpperLevel: any;
+    snUpperLevel: any = {};
     tcLowerLevelList: LowerLevelResponseDTOExtended[];
     tcOldLowerLevelList: LowerLevelResponseDTOExtended[];
     tcModifiedLowerLevelList: any[];
