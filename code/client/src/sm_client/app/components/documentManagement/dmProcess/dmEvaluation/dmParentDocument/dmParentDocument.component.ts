@@ -916,7 +916,7 @@ export class DmParentDocumentComponent extends DmProcessCommonController impleme
             "pageHeader":   this.domain.dmData.dmType.rptHeader,
             "businessUnit": this.userData.businessUnit
         };
-        this.tipDownloadFileComponent.downloadFileFromServer({method: "PUT", name: 'dm/printReportHeader', fields: params});
+        this.tipDownloadFileComponent.downloadFileFromServer({method: "PUT", name: 'dm/printReportHeader', fields: params}).then(() => this.downloadFile(this.domain.dmData.dmRecord));
     }
 
     downloadFile(data: DmDocument): Promise<boolean> {

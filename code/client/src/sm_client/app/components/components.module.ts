@@ -150,6 +150,8 @@ import { SourceInspectionModule } from "./sourceInspection/sourceInspection.modu
 import { GtMasterModule } from "./codeMaintenance/gtMaster/gtMaster.module";
 import { TraceableConfigurationModule } from "./traceableConfigurationAngular/traceableConfiguration.module";
 import { SupplierMasterModule } from "./supplierMaster/supplierMaster.module";
+import { DocumentViewerModule } from "./documentViewer/documentViewer.module";
+import { UnauthorizedDocumentViewerModule } from "./unAuthorized/dmViewer/dmViewer.module";
 
 @NgModule({
   imports: [
@@ -306,7 +308,9 @@ import { SupplierMasterModule } from "./supplierMaster/supplierMaster.module";
     GtMasterModule,
     TraceableConfigurationModule,
     SupplierCategoryModule,
-    SupplierMasterModule
+    SupplierMasterModule,
+    DocumentViewerModule,
+    UnauthorizedDocumentViewerModule
   ],
   entryComponents: []
 })

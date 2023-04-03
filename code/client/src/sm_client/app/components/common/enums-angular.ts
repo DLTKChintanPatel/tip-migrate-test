@@ -1692,6 +1692,12 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
   POP_UP_78_SUPPLIER_RECOVERY_CONTAINER = "caSupplierRecoveryContainer",
   POP_UP_78_SUPPLIER_RECOVERY_GENERIC_NAME = "caSupplierRecoveryGenericName",
 
+  /** DM VIEWER GRID CONFIG */
+  DV_LIST_GRID_CONTAINER = "dvListGridContainer",
+  DV_LIST_GENERIC_NAME = "dvListGenericName",
+
+  
+  DM_VIEWR_BUSINESS_UNIT_GRID_CONTAINER = "dmViewertBusinessunitListGridContainer"
 }
 
 export enum FIND_FORM_USE_CASES {
