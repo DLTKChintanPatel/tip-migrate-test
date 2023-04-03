@@ -13,6 +13,7 @@ import { CellClickEvent } from "devextreme/ui/data_grid";
 import { QFieldDTO } from "src/sm_client/app/common/dataservice/dto/qFieldDTO.model";
 import Globalize from "jquery/globalize";
 import lodash from "lodash";
+import { DashboardQueryDTO } from "src/sm_client/app/common/dataservice/dto/dashboardQueryDTO.model";
 
 
 
@@ -23,12 +24,12 @@ import lodash from "lodash";
 export class ChartWizardComponent extends BaseComponentController implements OnInit, OnDestroy {
     canSaveChart: boolean;
     addingChart: boolean;
-    chartWizardGridConfig: TipGridConfig<any>;
+    chartWizardGridConfig: TipGridConfig<DashboardResponseDTO>;
     chartWizardGridContainer: string;
     chartWizardGridData: DashboardResponseDTO[];
     chartWizardConfigGenericName: string;
     isRstatus: boolean;
-    addChart: any;
+    addChart: ChartType;
     lastClickedCell: CellClickEvent;
     queries: DashboardResponseDTO[];
     dataSetQueries: DashboardResponseDTO[];
@@ -278,7 +279,7 @@ export class ChartWizardComponent extends BaseComponentController implements OnI
         ];
     }
 
-    fetchFieldsForQueryType(queryType) {
+    fetchFieldsForQueryType(queryType: string) {
         return  firstValueFrom(this
             .chartWizardService
             .getFieldsForQueryType({
@@ -292,7 +293,7 @@ export class ChartWizardComponent extends BaseComponentController implements OnI
     }
 
     saveUpdateChart() {
-        var dataToBeSaved = {
+        var dataToBeSaved: DashboardQueryDTO = {
             "chartName":         this.addChart.chartName,
             "chartType":         this.addChart.chartType,
             "queryId":           this.addChart.queryId,
@@ -309,16 +310,19 @@ export class ChartWizardComponent extends BaseComponentController implements OnI
             methodToBeCalled = 'updateChart';
         }
 
-        this
-            .dataService[methodToBeCalled](dataToBeSaved)
-            .then(data => {
-                this.lastClickedCell = null;
-                this.loadChartWizardGrid();
-            });
-        /* , err => {
-                this.lastClickedCell = null;
-                this.loadChartWizardGrid();
-            } */
+        let observerCall;
+
+        if(methodToBeCalled ==='saveChart') {
+            observerCall = this.chartWizardService.saveChart(dataToBeSaved);
+        } else {
+            observerCall = this.chartWizardService.updateChart(dataToBeSaved);
+        }
+
+        observerCall.subscribe(data => {
+            this.lastClickedCell = null;
+            this.loadChartWizardGrid();
+        })
+       
     }
 
     initAddChart() {
@@ -343,5 +347,18 @@ export class ChartWizardComponent extends BaseComponentController implements OnI
     }
 
 
+
+}
+
+
+type ChartType = {
+
+    chartName?: string;
+    chartType?: string;
+    queryId?: number;
+    xAxis?: string;
+    yAxis?: string;
+    chartPointsToPlot?: number;
+    dataSource?: string
 
 }

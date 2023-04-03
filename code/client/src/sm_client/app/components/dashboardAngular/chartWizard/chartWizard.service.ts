@@ -44,8 +44,20 @@ export class ChartWizardService {
 
    
 
-    getChart(params) {
+    getChart(params: DashboardQueryDTO) {
         return this.angularDataService.getChart(params).pipe(
+            map(response => response.body)
+        )
+    }
+
+    saveChart(params: DashboardQueryDTO) {
+        return this.angularDataService.saveChart(params).pipe(
+            map(response => response.body)
+        )
+    }
+
+    updateChart(params: DashboardQueryDTO) {
+        return this.angularDataService.updateChart(params).pipe(
             map(response => response.body)
         )
     }
