@@ -215,7 +215,7 @@ export class SmQualitativeAnalysisComponent extends SupplierMasterCommonControll
             "supplierNumber":           this.domain.currentSupplierNumber,
             "siteCode":                 this.siteCode,
             "businessUnit":             this.domain.supplierBusinessUnit,
-            "srCategory":               this.domain.getCurrentSupplier().SrCategory,
+            "srCategory":               this.domain.getCurrentSupplier().srCategory,
             "manageSupplierBySiteCode": this.userData.businessUnitObj.activateSupplierBySiteCode === 'T' ? true : false
         };
         this.smQAService.getQualitativeAnalysisData(params).subscribe(data => {
@@ -358,7 +358,7 @@ export class SmQualitativeAnalysisComponent extends SupplierMasterCommonControll
             let params: SrQICRanksSaveRequestDTO = {
                 "srQicRanksList": this.smQAGridData,
                 "businessUnit":   this.userData.businessUnit,
-                "srCategory":     this.domain.getCurrentSupplier().SrCategory,
+                "srCategory":     this.domain.getCurrentSupplier().srCategory,
                 "supplierNumber": this.domain.currentSupplierNumber,
                 "siteCode":       this.siteCode
             };

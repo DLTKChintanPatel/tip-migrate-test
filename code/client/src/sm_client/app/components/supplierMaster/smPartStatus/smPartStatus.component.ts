@@ -171,7 +171,7 @@ export class SmPartStatusComponent extends SupplierMasterCommonController implem
 
     loadSMPartStatusGrid(): void {
         let partStatusRequestDTO: PartStatusRequestDTO = {
-            "srCategory":               this.domain.currentSupplier.SrCategory,
+            "srCategory":               this.domain.currentSupplier.srCategory,
             "businessUnit":             this.domain.currentSupplier.businessUnit,
             "supplierNumber":           this.domain.currentSupplierNumber,
             "siteCode":                 this.userData.businessUnitObj.activateSupplierBySiteCode == 'T' ? this.domain.getCurrentSiteCode() : this.userData.businessUnitObj.defaultSiteCode,

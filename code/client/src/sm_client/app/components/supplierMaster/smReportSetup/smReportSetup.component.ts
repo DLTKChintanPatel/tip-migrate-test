@@ -937,7 +937,7 @@ export class SmReportSetupComponent extends SupplierMasterCommonController imple
 
         let params = {
             "businessUnit":     this.domain.supplierBusinessUnit,
-            "supplierCategory": this.domain.currentSupplier.SrCategory
+            "supplierCategory": this.domain.currentSupplier.srCategory
         };
         this.supplierMasterService.getSrSetup(params).subscribe(data => {
             $log.info("getSrSetup result", data);

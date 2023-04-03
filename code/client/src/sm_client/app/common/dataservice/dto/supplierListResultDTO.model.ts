@@ -3,7 +3,8 @@ export interface SupplierListResultDTO {
     supplier?: string;
     supplierName?: string;
     supplierStatus?: string;
-    MRP_Status?: string;
+    // MRP_Status?: string;
+    mrp_Status?: string;
     parentSupplierID?: string;
     lastReceipt?: string;
     BusinessCode?: string;
@@ -49,6 +50,7 @@ export interface SupplierListResultDTO {
     printGroup?: string;
     businessUnit?: string;
     SrCategory?: string;
+    srCategory?: string;
     subtierType?: string;
     dateSupplierLastLoggedIn?: string;
     paymentYearToDate?: number;

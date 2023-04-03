@@ -239,7 +239,7 @@ export class SupplierMasterComponent extends SupplierMasterCommonController impl
                 this.domain.getCurrentSiteCode(),
                 this.userData.businessUnit,
                 this.userData.businessUnitObj.activateSupplierBySiteCode == 'T',
-                this.domain.getCurrentSupplier().SrCategory);
+                this.domain.getCurrentSupplier().srCategory);
         });
     }
 }

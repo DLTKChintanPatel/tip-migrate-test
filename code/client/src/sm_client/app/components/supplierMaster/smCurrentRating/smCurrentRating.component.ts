@@ -763,7 +763,7 @@ export class SmCurrentRatingComponent extends SupplierMasterCommonController imp
             "vnumber":                  this.orignalSmRecord.vnumber,
             "vname":                    this.orignalSmRecord.vname,
             "vstatus":                  this.orignalSmRecord.vstatus,
-            "mrp_Status":               this.orignalSmRecord.MRP_Status,
+            "mrp_Status":               this.orignalSmRecord.mrp_Status,
             "parentVNumber":            this.orignalSmRecord.parentVNumber,
             "poYrToDateAmt":            this.orignalSmRecord.poYrToDateAmt,
             "prevsYrPoTotalAmt":        this.orignalSmRecord.prevsYrPoTotalAmt,
@@ -865,6 +865,7 @@ export class SmCurrentRatingComponent extends SupplierMasterCommonController imp
                                     }
                                 }
                             });
+                            return false;
                         break;
                     }
                 }

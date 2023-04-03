@@ -1318,7 +1318,7 @@ export class SmGeneralComponent extends SupplierMasterCommonController implement
         this.smRecord.supplierName = data.vname;
 
         if (this.userData.businessUnitObj.activateSupplierBySiteCode === 'T' && this.domain.currentSupplier) {
-            this.smRecord.mrp_Status = this.domain.currentSupplier.MRP_Status;
+            this.smRecord.mrp_Status = this.domain.currentSupplier.mrp_Status;
             this.smRecord.supplierStatus = this.domain.currentSupplier.supplierStatus || "U";
         } else {
             this.smRecord.mrp_Status = data.vstatus;

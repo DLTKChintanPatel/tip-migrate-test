@@ -9,7 +9,7 @@ import { TipQaUiElement } from "../../tipBasicComponents/tip-qa-ui/tip-qa-ui.typ
 import { TipUiSortableOptions } from "../../tipBasicComponents/tip-ui-sortable/tip-ui-sortable.component";
 import { SupplierMasterService } from "../supplierMaster.svc";
 import { SupplierMasterCommonController } from "../supplierMasterCommon.controller";
-import { GVendorSitesExt, SupplierMasterDomainNew } from "../supplierMasterNew.domain";
+import { GVendorSitesExt, SupplierListResultDTOExt, SupplierMasterDomainNew } from "../supplierMasterNew.domain";
 import { SmAddressService } from "./smAddress.svc";
 import $log from 'hlog';
 import { SiteDetailsCreateOrUpdateRequestDTO } from "src/sm_client/app/common/dataservice/dto/siteDetailsCreateOrUpdateRequestDTO.model";
@@ -38,8 +38,6 @@ import { SrCategoryRequestDTO } from "src/sm_client/app/common/dataservice/dto/s
     selector: 'sm-address'
 })
 export class SmAddressComponent extends SupplierMasterCommonController implements OnInit, OnDestroy, AfterViewInit {
-    smRecord: any;
-    smAddressData: any;
     receiving: boolean;
     updating: boolean;
     sortableOptionsCriticalView: TipUiSortableOptions;
@@ -54,6 +52,8 @@ export class SmAddressComponent extends SupplierMasterCommonController implement
     userCanEdit: boolean;
     stateName: string;
     loginIdFindFromData: string;
+    smRecord: any;
+    smAddressData: SupplierListResultDTOExt;
     @ViewChild(TipAdminUiDrawerComponent) adminUiDrawer: TipAdminUiDrawerComponent;
     loginIdFindForm = new LazyLoadedChildHelper<LoginIdFindFormComponent>();
     infoDrillDown = new LazyLoadedChildHelper<TipInfoDrilldownComponent>();
@@ -786,7 +786,7 @@ export class SmAddressComponent extends SupplierMasterCommonController implement
         } else if (this.smRecord && this.smRecord.gvendorSitesPk) {
             let params: SiteDetailsCreateOrUpdateRequestDTO = lodash.cloneDeep(this.smRecord);
             params.rstatus = 'I'; // We don't actually delete, just mark inactive
-            params.srCategory = this.domain.currentSupplier.SrCategory;
+            params.srCategory = this.domain.currentSupplier.srCategory;
             params.isReportsUpdating = "F";
             params.isSmUpdating = "T";
             params.vnumber = this.domain.currentSupplier.supplier;
@@ -814,7 +814,7 @@ export class SmAddressComponent extends SupplierMasterCommonController implement
         if (this.validateSiteCode() && this.validateRequiredField() && this.validateContactsOnSave()) {
             this.smRecord.businessUnit = this.smRecord.businessUnit ? this.smRecord.businessUnit : this.userData.businessUnit;
             let smRecordParams: SiteDetailsCreateOrUpdateRequestDTO = lodash.cloneDeep(this.smRecord);
-            smRecordParams.srCategory = this.domain.currentSupplier.SrCategory;
+            smRecordParams.srCategory = this.domain.currentSupplier.srCategory;
             smRecordParams.vnumber = this.domain.currentSupplier.supplier;
             if (this.addressList.length && (this.addressIdx > -1) && this.smRecord.useForReports != this.addressList[this.addressIdx].useForReports) {
                 smRecordParams.isReportsUpdating = "T";
@@ -1145,7 +1145,7 @@ export class SmAddressComponent extends SupplierMasterCommonController implement
         // SrSetup for default contact info
         let params: SrCategoryRequestDTO = {
             "businessUnit":     this.domain.supplierBusinessUnit,
-            "supplierCategory": this.domain.currentSupplier.SrCategory
+            "supplierCategory": this.domain.currentSupplier.srCategory
         };
         this.supplierMasterService.getSrSetup(params).subscribe(data => {
             $log.info("getSrSetup result", data);
