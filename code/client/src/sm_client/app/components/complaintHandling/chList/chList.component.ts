@@ -25,6 +25,7 @@ import { ChIdentification } from "src/sm_client/app/common/dataservice/domain/ch
 import { CleanUpEvents, StateTransitionInfo } from "../../baseComponent.controller";
 import { ComplaintHandlingDomain } from "../complaintHandling.domain";
 import { ChTypeDomain } from "../chAdministration/chModuleSetup/chType/chType.domain";
+import { ShopFloorWorkOrderItem } from "../../shopFloorExecution/shopFloorExecution.types";
 
 @Component({
     selector: "ch-list",
@@ -72,17 +73,14 @@ export class ChListComponent extends ComplaintHandlingCommonController implement
     @ViewChild(TipPivotGridComponent) pivotGridComponent: TipPivotGridComponent;
 
 
-    //TODO: update chTypeDomain and shopFloorExecution domain injection and import after both of them gets migrated
     constructor(public chListService: ChListService, public domain: ComplaintHandlingDomain, public tipSharedService: TipSharedService, public complainthandlingservice: ComplaintHandlingService,
-        public notificationService: NotificationService, public chTypeDomain: ChTypeDomain) {
+        public notificationService: NotificationService, public chTypeDomain: ChTypeDomain, shopFloorExecutionDomain: ShopFloorExecutionDomain) {
         super("chList", domain, tipSharedService, notificationService, complainthandlingservice, chTypeDomain);
         this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
 
         if(this.domain.isShopFloorCh) {
-            //TODO: External domain should be set to shopFloorExecutionDomain after sfe gets migrated
-            this.domain.externalDomain = {};
-            
-        }
+            this.domain.externalDomain = shopFloorExecutionDomain;
+        } 
 
         
         // this.loadChListGrid( this.domain.query );
@@ -677,8 +675,8 @@ export class ChListComponent extends ComplaintHandlingCommonController implement
         this.isDetailView = (this.listViewType == 'detail');
     }
 
-    loadSfeQuery(workOrder: string): void {
-        if (this.domain.sfeWorkOrder != workOrder) {
+    loadSfeQuery(workOrder: ShopFloorWorkOrderItem): void {
+        if (!lodash.isEqual(this.domain.sfeWorkOrder, workOrder)) {
             this.domain.sfeWorkOrder = workOrder;
             let params: QueryBuilderQueryType = {};
             let tempCondition: QueryConditionType = {};

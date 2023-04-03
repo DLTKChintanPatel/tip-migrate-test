@@ -9,10 +9,10 @@ import lodash from 'lodash';
 import MessageDialogBoxService from "../../messageDialogBox/messageDialogBox.service";
 import { MessageDialogBoxAngular } from "../../messageDialogBoxAngular/messageDialogBoxAngular.component";
 import { StateParams } from "@uirouter/core";
-import { ConditionFormatEvent } from "../../tipBasicComponents/tip-condition-format/tip-condition-format.types";
+import { ConditionFormatColumn, ConditionFormatEvent, ConditionalFormatItem } from "../../tipBasicComponents/tip-condition-format/tip-condition-format.types";
 import { TipBooleanType } from "src/sm_client/app/types/tipBasicTypes";
 import { SfeQueryBuilderComponent } from "../../tipBasicComponents/sfe-query-builder/sfe-query-builder.component";
-import { SfeDefaultQueryType } from "../../tipBasicComponents/sfe-query-builder/sfe-query-builder.types";
+import { QueryConditionType, QueryDetailsType, SfeDefaultQueryType } from "../../tipBasicComponents/sfe-query-builder/sfe-query-builder.types";
 import { GridComponent } from "../../tipBasicComponents/grid/grid.component";
 import { TipConditionFormatComponent } from "../../tipBasicComponents/tip-condition-format/tip-condition-format.component";
 import { GridHelper } from "../../tipBasicComponents/grid/gridHelper.util";
@@ -34,6 +34,8 @@ import { SfeMaterialAllocationDTO } from "src/sm_client/app/common/dataservice/d
 import { CustomElementSaveRequestDto } from "src/sm_client/app/common/dataservice/dto/customElementSaveRequestDto.model";
 import { CustomDataFieldDTO } from "src/sm_client/app/common/dataservice/dto/customDataFieldDTO.model";
 import { UpdateWorkOrderOperationStepsRequestDTO } from "src/sm_client/app/common/dataservice/dto/updateWorkOrderOperationStepsRequestDTO.model";
+import { CONDITIONAL_FORMAT_COLUMN_MAP, CONDITIONAL_FORMAT_MODULE_NAMES } from "../../tipBasicComponents/tip-condition-format/tip-condition-format.enums";
+import { objectIsEmpty } from "src/sm_client/app/utils/objectUtils";
 
 @Component({
     selector: "sfe-list",
@@ -43,10 +45,8 @@ export class SfeListComponent extends ShopFloorExecutionCommonController impleme
 
     fromState: String;
     sfeListgridCanEdit: boolean;
-    //TODO: Chinmoy: need to properly type this
-    formattingConditions: any[];
+    formattingConditions: ConditionalFormatItem[];
     clickTimer: any; 
-    //TODO: Chinmoy: need to check wheteher this variable is actually needed
     loadFunction: Function;
     stateParams: StateParams;
     currentDate: Date;
@@ -77,10 +77,6 @@ export class SfeListComponent extends ShopFloorExecutionCommonController impleme
         this.hideSideBar();
         this.fromState = this.tipSharedService.stateInfoService.getPreviousState();
         this.formattingConditions = [];
-        //TODO: Migration: need to handle after splitter being integrated
-        // angular.element(document).ready(function () {
-        //     hideFirstPane('ShopFloorSplitter');
-        // });
         this.hideFirstPane();
         super.disableSubMenu();
 
@@ -123,7 +119,7 @@ export class SfeListComponent extends ShopFloorExecutionCommonController impleme
         });
 
         if (this.tipSharedService.stateInfoService.getPreviousState() && !this.tipSharedService.stateInfoService.getPreviousState().includes("app.shopfloorexecution")
-            && !this.objectIsEmpty(this.domain.current.lastQuery) && (!queryParams || !queryParams.isFromDashboard)) {
+            && !objectIsEmpty(this.domain.current.lastQuery) && (!queryParams || !queryParams.isFromDashboard)) {
             this.domain.reloadExistingGridData = true;
         }
 
@@ -138,7 +134,7 @@ export class SfeListComponent extends ShopFloorExecutionCommonController impleme
             if (queryType === 'SFE_WO') {
                 this.domain.infoWORoute.lastQuery = params;
             }
-            this.domain.QEChoice = params.QEChoice;
+            this.domain.QEChoice = (params.QEChoice && params.QEChoice != "NO_COND") ? params.QEChoice : this.domain.QEChoice;
             this.qeQueryBegin(true, params);
         }
     }
@@ -194,7 +190,7 @@ export class SfeListComponent extends ShopFloorExecutionCommonController impleme
         });
     }
 
-    //TODO: Chinmoy: Properly type e
+    
     getTcmImSetup(e: any): void  {
         let params: ModuleSetupRequestDTO = {
             "securityGroup": this.userData.securityGroup,
@@ -227,12 +223,11 @@ export class SfeListComponent extends ShopFloorExecutionCommonController impleme
     gotoClockedInTask(): void {
         let clock = this.domain.sfeClockState;
         // run main query
-        //TODO: CHinmoy: Properly type
-        let params: any = {};
-        let tempCondition: any = {};
+        let params: QueryRequestDTO = {};
+        let tempCondition: QueryConditionType = {};
         let crit = [ tempCondition ];
         params.queryType = "SFE_WO";
-        tempCondition.columnValue = "165";
+        tempCondition.columnValue = 165;
         tempCondition.operationValue = "1";
         tempCondition.criteriaValue = [ clock.workOrder ];
         let allowedQueryTypes: string[] = ["SFE_WO", "SFE_WO_ROUTE"];
@@ -240,7 +235,7 @@ export class SfeListComponent extends ShopFloorExecutionCommonController impleme
             this.domain.setQueryType("SFE_WO");
             this.saveSessionVars();
         }
-        let q = {
+        let q: QueryDetailsType = {
             "conditions": crit
         };
         params.conditions = JSON.stringify(q);
@@ -397,48 +392,13 @@ export class SfeListComponent extends ShopFloorExecutionCommonController impleme
                     e.component.endUpdate();
                 }
             }
-            // if there is only 1 work order, and that work order does not have any operations
-            // if ( this.domain.current.gridData.length == 1 && !( this.domain.selectedWorkOrderData && this.domain.selectedWorkOrderData.routeReleased == "T" ) ) {
-            //     $log.info( 'noRoutingModal' );
-            //     super.noRoutingModal( this.parentScope );
-            // } else {
-            //     // logic value for focusing quickQuery box. is only relevant in the 'if' portion.
-            //     // is used only during quickEntry query. is set to false after in noRoutingModal in shopFloorExecution.Controller
-            //     this.parentScope.isQuickQueryEntry = false;
-            // }
         };
 
         gridConfig.onSelectionChanged = (e) => {
             $log.info('onSelectionChanged', e);
-            // if (e.key) {
-            //     var rowData = e.key;
-            //     super.setSelectedWorkOrderData(rowData, this.parentScope);
-            // }
-            // this.domain.selectedWorkOrderData = rowData;
-            // this.domain.currentOperationInfo = {};
-            //this.domain.current.recordIndex = this.domain.current.gridData.indexOf(e.data);
-            //super.setHeaderInfo(rowData, this.parentScope);
             if (lodash.size(e.selectedRowsData) > 0) {
                 if (this.domain.showGroupOperationList) {
-                    // if (e.currentSelectedRowKeys && e.currentSelectedRowKeys[0]) {
-                    //     if (!this.domain.selectedGroupOperationListRows || this.domain.selectedGroupOperationListRows.length == 0
-                    //         && e.currentSelectedRowKeys.length > 1) {
-                    //         if (this.canSelectMultipleRowsAtaTime(e.currentSelectedRowKeys)) {
-                    //             this.domain.selectedGroupOperationListRows = lodash.cloneDeep(e.selectedRowsData);
-                    //         } else {
-                    //             e.component.selectRows([]);
-                    //         }
-                    //     } else {
-                    //         if (this.canSelectOperationRow(e.currentSelectedRowKeys[0])) {
-                    //             this.domain.selectedGroupOperationListRows = lodash.cloneDeep(e.selectedRowsData);
-                    //         } else {
-                    //             e.component.selectRows(this.domain.selectedGroupOperationListRows);
-                    //             // e.cancel = true;
-                    //         }
-                    //     }
-                    // } else {
                     this.domain.selectedGroupOperationListRows = lodash.cloneDeep(e.selectedRowsData);
-                    // }
                 } else {
                     if (e.selectedRowsData.length > 1) {
                         if (e.currentSelectedRowKeys && e.currentSelectedRowKeys[0]) {
@@ -467,7 +427,6 @@ export class SfeListComponent extends ShopFloorExecutionCommonController impleme
                         let dataIndex = this.domain.current.gridData.indexOf(rowData);
                         let promise1 = this.setSelectedWorkOrderData(rowData, true, dataIndex, false);
                         promise1.then(() => {
-                            // this.scope.$emit("SELECT_OPERATION_ROW", rowData);
                             this.navigateToInstructionTab(rowData);
                         });
                     }
@@ -541,6 +500,7 @@ export class SfeListComponent extends ShopFloorExecutionCommonController impleme
     }
 
     showRouteOperationCheckBoxOnValueChangedFunction(data: any): void {
+        this.domain.isFromDashboard = false;
         if (data.value) {
             this.domain.setQueryType("SFE_WO_ROUTE");
         } else {
@@ -550,6 +510,7 @@ export class SfeListComponent extends ShopFloorExecutionCommonController impleme
             }
         }
         this.domain.current.showRouteOperations = data.value;
+        this.saveSessionVars();
         this.refreshData();
     }
 
@@ -649,9 +610,9 @@ export class SfeListComponent extends ShopFloorExecutionCommonController impleme
                 let customElementDataDTO: SnCustomElementDataDTO[] = [];
                 let startTime = null;
                 //Get current db time
-                self.dataService.getCurrentDBTime().then(result => {
+                self.shopFloorExecutionService.getCurrentDBTime().subscribe(result => {
                     //Create dto to save
-                    startTime = frmtDateToDate(result.data.currentDate, true);
+                    startTime = frmtDateToDate(result.currentDate, true);
                     let data: SnCustomElementDataDTO = {};
                     data.elementId = selectedRow.customDataSegments.startTime.timeControlElementId;
                     data.elapsedTime = 0;
@@ -665,7 +626,6 @@ export class SfeListComponent extends ShopFloorExecutionCommonController impleme
                             selectedRow.customDataSegments.startTime.elementValue = data.startTime;
                             selectedRow.customDataSegments.elapsedTime.elementValue = 0;
                             //Start incrementing elapsed time every minute
-                            //TODO: Chinmoy: Test rxjs interval
                             let intervalSource = interval(60000);
                             selectedRow.customDataSegments.elapsedTime.timer = intervalSource.subscribe(() =>  {
                                 selectedRow.customDataSegments.elapsedTime.elementValue++;
@@ -689,9 +649,9 @@ export class SfeListComponent extends ShopFloorExecutionCommonController impleme
         self.performValidationForSelectedRow(selectedRow, true).then(cont => {
             if (cont) {
                 //Get current db time
-                this.dataService.getCurrentDBTime().then(result => {
+                this.shopFloorExecutionService.getCurrentDBTime().subscribe(result => {
                     //Create dto to save
-                    endTime = frmtDateToDate(result.data.currentDate, true);
+                    endTime = frmtDateToDate(result.currentDate, true);
                     let data: SnCustomElementDataDTO = {};
                     data.elementId = selectedRow.customDataSegments.endTime.timeControlElementId;
                     data.startTime = selectedRow.customDataSegments.startTime.elementValue;
@@ -699,7 +659,6 @@ export class SfeListComponent extends ShopFloorExecutionCommonController impleme
                         data.endTime = dateToFrmtDateDetailsWithMilliSeconds(endTime);
                     }
                     //calculate elapsed time
-                    //TODO: CHinmoy: Need to recheck and re-implement diff
                     let diff: number;
                     // diff = Math.abs(frmtDateToDate(data.startTime, true) - frmtDateToDate(data.endTime, true));
                     data.elapsedTime = Math.floor((diff / 1000) / 60); // In minutes
@@ -1119,56 +1078,9 @@ export class SfeListComponent extends ShopFloorExecutionCommonController impleme
         }
     }
 
-    // getFormattingConditionFromDb() {
-    //     this.formattingConditions = [];
-    //     let params = this.createGUserSettingsDTO( "4", "GLOBAL_SETTING", "SFE_LIST_SETTINGS" );
-    //     return this.dataService.getGUserSettings( params ).then( result => {
-    //         if ( result.data.message ) {
-    //             this.warningMessage = result.data.message;
-    //             angular.element( '#warningMess' ).modal( 'show' );
-    //         } else if ( result.data.ldata ) {
-    //             let userSettingsdata = JSON.parse( result.data.ldata );
-    //             this.formattingConditions = userSettingsdata.formattingConditions;
-    //         } else {
-    //             this.formattingConditions = [];
-    //         }
-    //     } );
-    // }
-
     openConditionalFormattingModal(): void {
         this.conditionFormatComponent.openConditionFormat();
     }
-
-    // addEmptyCondition() {
-    //     this.formattingConditions.push({
-    //         color: "",
-    //         operator: "lessThan",
-    //         value: ""
-    //     })
-    // }
-
-    // deleteCondition(index) {
-    //     if( index !== -1 ) {
-    //         this.formattingConditions.splice(index, 1);
-    //     }
-    // }
-
-    // saveConditionalFormatting() {
-    //     angular.element( '#conditionalFormatting' ).modal( 'hide' );
-    //     let userSettings = {
-    //         "formattingConditions":   this.formattingConditions
-    //     };
-    //     let userSettingsString = angular.toJson( userSettings ); //Angular toJson strips out any $$ properties.
-    //     let params = this.createGUserSettingsDTO( "4", "GLOBAL_SETTING", "SFE_LIST_SETTINGS" );
-    //     params.lData = userSettingsString;
-    //     $log.info( "User Settings save obj:", params );
-    //     this.dataService.saveGUserSettings( params ).then( result =>{
-    //         if ( result.message ) {
-    //             this.warningMessage = result.message;
-    //             angular.element( '#warningMess' ).modal( 'show' );
-    //         }
-    //     } );
-    // }
 
     saveCustomElementData(customElementDataDTO: SnCustomElementDataDTO[], row: ShopFloorWorkOrderItem): Promise<any> {
         //Save the data
@@ -1378,6 +1290,7 @@ export class SfeListComponent extends ShopFloorExecutionCommonController impleme
     }
 
     formatConditionsUpdated(e: ConditionFormatEvent) {
+        this.formattingConditions = e.conditionList;
         let dataGrid = this.getDataGridBasedOnQueryType(this.domain.current.queryType);
         dataGrid.refresh();
     }

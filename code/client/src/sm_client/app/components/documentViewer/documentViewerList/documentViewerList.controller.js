@@ -257,6 +257,8 @@ class DocumentViewerListController extends DocumentViewerController {
         downloadFileParams.fileName = data.fileName;
         downloadFileParams.businessUnit = data.businessUnit;
         downloadFileParams.useDmDocument = true;
+        downloadFileParams.loginId = this.userData.loginId;
+        downloadFileParams.checkForCustomerRelation = true;
         downloadFileParams._csrf = this.xsrf;
         return downloadFileFromServer('POST', 'downloadDMDocument', downloadFileParams);
         // this.dataService.updateRequests(false); //Show load panel
