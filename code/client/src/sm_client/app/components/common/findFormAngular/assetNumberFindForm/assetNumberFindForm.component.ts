@@ -25,6 +25,7 @@ import { GtTransUseInfoObj } from 'src/sm_client/app/common/dataservice/domain/g
 import { GtStatus } from 'src/sm_client/app/common/dataservice/domain/gtStatus.model';
 import { GetAssetStatusListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/getAssetStatusListRequestDTO.model';
 import { FindFormAssetNumberRequestDTO } from 'src/sm_client/app/common/dataservice/dto/findFormAssetNumberRequestDTO.model';
+import { LocationFindFormComponent, LocationFindFormEvent } from '../locationFindForm/locationFindForm.component';
 
 @Component({
   selector: 'tip-asset-number-find-form',
@@ -68,7 +69,7 @@ export class AssetNumberFindFormComponent implements OnInit, AfterViewInit {
     @ViewChild(StockRoomLocFindFormComponent) stockRoomLocFindFormComponent : StockRoomLocFindFormComponent;
     @ViewChild(GridComponent) assetStatusDataGrid: GridComponent;
     @ViewChild(TipTreeListComponent) treeListComponent: TipTreeListComponent;
-
+    @ViewChild(LocationFindFormComponent) locationFindFormComponent: LocationFindFormComponent;
     
 	constructor(dataService: DataService, messageDialogBoxService: MessageDialogBoxService, angularDataService: AngularDataService) {
 		this.findFormData = {}
@@ -175,6 +176,11 @@ export class AssetNumberFindFormComponent implements OnInit, AfterViewInit {
                 "alignment": 'center',
                 "dataField": 'category',
                 "caption":   this.lang.CATEGORY_CODE
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'locationCode',
+                "caption":   this.lang.LOCATION_CODE
             },
             {
                 "alignment": 'center',
@@ -789,6 +795,16 @@ export class AssetNumberFindFormComponent implements OnInit, AfterViewInit {
         this.findFormData.toolFamily = rows[0].toolFamily;
     }
 
+    openLocationFindForm() {
+        this.locationFindFormComponent.showFindForm({moduleType: 'GT'});
+    }
+     
+    locationFindFormGridClickOK(rows: LocationFindFormEvent) {
+        if (rows && rows.length > 0) {
+            this.findFormData.locationCode = rows[0].locateCode;
+        }
+    }
+
     openStockRoomLocFindForm () {
         this.findFormLoaded.stockRoomLocFindForm = true;
         setTimeout(() => {
@@ -809,6 +825,7 @@ type FindFormDataType = {
     partNumber?: string;
     category?: string;
     location?: string;
+    locationCode?: string;
     manufacturerSn?: string;
     rangeNum?: string;
     vnumber?: string;
