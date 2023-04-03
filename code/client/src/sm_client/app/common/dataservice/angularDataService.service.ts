@@ -2669,6 +2669,9 @@ import {updateGSerialAssignResponse} from "./dto/updateGSerialAssignResponse.mod
 import {TraceableIndenturedViewRequestDTO} from "./dto/traceableIndenturedViewRequestDTO.model";
 import {TraceableIndenturedViewResponseDTO} from "./dto/traceableIndenturedViewResponseDTO.model";
 import {TraceableIndenturedListsResponseDTO} from "./dto/traceableIndenturedListsResponseDTO.model";
+import { PersonnelToSkillRelationSaveUpdateDelRequestDTO } from './dto/personnelToSkillRelationSaveUpdateDelRequestDTO.model';
+import { SkillsTestResultsResponseDTO } from './dto/skillsTestResultsResponseDTO.model';
+import { EmployeeToSkillRelationHistoryResponseDTO } from './dto/employeeToSkillRelationHistoryResponseDTO.model';
 
 
 const HTTP = new WeakMap();
@@ -11638,6 +11641,22 @@ getSecGrpToRskTypeRelList(params: SecGrpRelListRequestDTO) {
 
     updateGSerialAssign(params : updateGSerialAssignRequestDTO ) {
         return this.doPut<updateGSerialAssignResponse>('serial/updateGSerialAssign', params);
+    }
+
+    getSkillLevelListByPersonnel(params: SkillRelationListByPersonnelCommonRequestDTO) {
+        return this.doPut<SkillRelationRecordsListResponseDTO>('tm/getSkillLevelListByPersonnel', params);
+    }
+
+    saveUpdateDeletePersonnelToSkillRel(params: PersonnelToSkillRelationSaveUpdateDelRequestDTO) {
+        return this.doPut<BaseDTO>('tm/saveUpdateDeletePersonnelToSkillRel', params);
+    }
+
+    getSkillToEmpTestList(params: SkillRelationListByPersonnelCommonRequestDTO) {
+        return this.doPut<SkillsTestResultsResponseDTO>('tm/getSkillToEmpTestList', params);
+    }
+
+    getTmEmptToSkillHistoryList(params: SkillRelationListByPersonnelCommonRequestDTO) {
+        return this.doPut<EmployeeToSkillRelationHistoryResponseDTO>('tm/tmEmptToSkillHistoryList', params);
     }
 }
 

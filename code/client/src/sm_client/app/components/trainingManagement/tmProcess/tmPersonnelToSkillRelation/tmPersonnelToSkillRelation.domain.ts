@@ -1,6 +1,7 @@
 import lodash from 'lodash';
 import { Injectable } from "@angular/core";
 import { EventQueueService } from "src/sm_client/app/appEvent/event.queue.service";
+import { TipAttachmentBarComponent, TipAttachmentSettings } from '../../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
 
 export type TmPersonnelToSkillRelationDomainEventType = "RECORD_CHANGED_OR_SAVED_OR_CANCELED";
 
@@ -24,10 +25,12 @@ export class TmPersonnelToSkillRelationDomain extends EventQueueService<TmPerson
     currentRecordIndex: number;
     currentGridResults: any[];
     tmPwadmin: any;
-    allAttachmentBarSettings: any[];
+    allAttachmentBarSettings: TipAttachmentSettings[];
+    allAttachmentBarComponents: TipAttachmentBarComponent[];
     gridSettings: {};
     startMs: any;
     accessType: string;
+    tmSkillRelationListData: any;
 
     constructor() {
         super();

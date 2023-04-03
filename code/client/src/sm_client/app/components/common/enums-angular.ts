@@ -1634,6 +1634,11 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
   GT_TOOL_USAGE_LIST_GRID_CONTAINER = 'gtToolUsageListGridContainer',
   GT_TOOL_USAGE_LIST_GENERIC_NAME = 'gtToolUsageListGridGenericName',
 
+  // TM > Personnel To Skill Relation
+  TM_TEST_RESULT_GRID_CONTAINER = "tmTestResultListGridContainer",
+  TM_TEST_RESULT_GRID_GENERIC_NAME = "tmTestResultListGenericName",
+  TM_EMP_TO_SKILL_HIST_GRID_CONTAINER = "tmEmpToSkillHistListGridContainer",
+  TM_EMP_TO_SKILL_HIST_GRID_GENERIC_NAME = "tmEmpToSkillHistListGenericName",
 }
 
 export enum FIND_FORM_USE_CASES {

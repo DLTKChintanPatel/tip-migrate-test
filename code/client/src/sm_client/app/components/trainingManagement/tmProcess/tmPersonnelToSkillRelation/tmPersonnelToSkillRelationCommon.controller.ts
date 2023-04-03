@@ -10,4 +10,12 @@ export class TmPersonnelToSkillRelationCommonController extends BaseComponentCon
         public tipSharedService: TipSharedService) {
         super(name, tipSharedService.dataService, tipSharedService.uiRouter, domain, tipSharedService);
     }
+
+    isTmSkillRelationByPersonnelViewOnly() {
+        let isViewOnly = false;
+        if (this.domain.accessType != 'E' || !this.domain.selectedListRow || this.domain.selectedListRow.businessUnit != this.userData.businessUnit) {
+            isViewOnly = true;
+        }
+        return isViewOnly;
+    }
 }
