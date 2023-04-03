@@ -4954,7 +4954,6 @@ public class InterfaceToTipQaDataService {
 
                         try {
                             if (saveResult && newRecord && "F".equals(ASBSC)) {
-
                                 GVendorSites gVendorSites = stgVendorDAO.getGVendorSites(businessUnit,
                                         stgVendor.getVNumber(), gBusinessUnit.getDefaultSiteCode(),
                                         false);
@@ -5060,17 +5059,20 @@ public class InterfaceToTipQaDataService {
                         }
 
                         copyProperties(stgSites, vendorSites, propertiesToSkip);
-
-                        boolean noSiteCodeAvailable = false;
-                        if(isNull(siteCodeExistForSupplier.get(stgSites.getvNumber()))){
-                            siteCodeExistForSupplier.put(stgSites.getvNumber(), true);
-                            List<GVendorSites> list = gVendorSitesDAO.getVendorSiteList(stgSites.getvNumber(), stgSites.getBusinessUnit(), "A", null, gBusinessUnit.getDefaultSiteCode());
-                            if (list.isEmpty()) {
-                                noSiteCodeAvailable = true;
+                        vendorSites.setUseForReports("T".equals(stgSites.getUseForReports()) ? "T" : "F");
+                        if ("A".equals(vendorSites.getRStatus()) &&
+                                "T".equals(vendorSites.getUseForReports())) {
+                            List<GVendorSites> gVendorSitesList = gVendorSitesDAO.getVendorSiteList(
+                                    vendorSites.getVNumber(), agentInfo.getBusinessUnit(), "A", null, null);
+                            for(GVendorSites vendorSiteFromDB : gVendorSitesList) {
+                                if("T".equals(vendorSiteFromDB.getUseForReports()) &&
+                                        (!(vendorSites.getSiteCode().equalsIgnoreCase(vendorSiteFromDB.getSiteCode())))) {
+                                    vendorSiteFromDB.setUseForReports("F");
+                                    gVendorSitesDAO.saveOrUpdateGVendorSites(vendorSiteFromDB);
+                                }
                             }
-
                         }
-                        vendorSites.setUseForReports((noSiteCodeAvailable || ("T".equals(stgSites.getUseForReports()))) ? "T" : "F");
+
                         Boolean saveResult = false;
                         try {
                             saveResult = gVendorSitesDAO.saveOrUpdateGVendorSites(vendorSites);

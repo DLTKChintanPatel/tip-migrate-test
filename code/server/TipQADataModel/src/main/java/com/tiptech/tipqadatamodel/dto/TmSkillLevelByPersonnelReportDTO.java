@@ -18,6 +18,7 @@ public class TmSkillLevelByPersonnelReportDTO  {
     private String loginId;
     private String fullName;
     private String personnelId;
+    private String rStatus;
 
     public String getSkillLevel() {
         return skillLevel;
@@ -129,5 +130,13 @@ public class TmSkillLevelByPersonnelReportDTO  {
 
     public void setPersonnelId(String personnelId) {
         this.personnelId = personnelId;
+    }
+
+    public String getrStatus() {
+        return rStatus;
+    }
+
+    public void setrStatus(String rStatus) {
+        this.rStatus = rStatus;
     }
 }

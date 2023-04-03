@@ -13,10 +13,12 @@ DECLARE
   res NUMBER;
   object_exists EXCEPTION;
   PRAGMA EXCEPTION_INIT(object_exists, -955);
+  object_not_exists EXCEPTION;
+  PRAGMA EXCEPTION_INIT(object_not_exists, -1418);
   column_exists EXCEPTION;
   PRAGMA EXCEPTION_INIT(column_exists, -1430);
-  allready_null EXCEPTION;
-  PRAGMA EXCEPTION_INIT(allready_null, -1451);
+  already_null EXCEPTION;
+  PRAGMA EXCEPTION_INIT(already_null, -1451);
 BEGIN
   filename := 'o230329a';
   res := update_begin_step(filename, '10.0.0.17');
@@ -38,17 +40,11 @@ BEGIN
 		  NULL;
         END;
 	  
-		BEGIN
-          Execute Immediate 'CREATE UNIQUE INDEX DM_NOTIFICATIONS01 ON DM_NOTIFICATIONS(DMSN, DOC_REV, BUSINESS_UNIT)';
-		  EXCEPTION
-		  WHEN object_exists THEN
-		  NULL;
-        END;
           
         BEGIN
           Execute Immediate 'ALTER TABLE DM_NOTIFICATIONS MODIFY APPROVAL_GROUP VARCHAR2(8) NULL';
         EXCEPTION
-          WHEN column_exists THEN
+          WHEN already_null THEN
             NULL;
         END;
 		
@@ -58,18 +54,12 @@ BEGIN
 		  WHEN object_not_exists THEN
 		  NULL;
         END;
-	  
-		BEGIN
-          Execute Immediate 'CREATE UNIQUE INDEX DM_NOTIFICATIONSHIST01 ON DM_NOTIFICATIONS_HIST(DMSN, DOC_REV, BUSINESS_UNIT, REVISION)';
-		  EXCEPTION
-		  WHEN object_exists THEN
-		  NULL;
-        END;
+	 
           
         BEGIN
           Execute Immediate 'ALTER TABLE DM_NOTIFICATIONS_HIST MODIFY APPROVAL_GROUP VARCHAR2(8) NULL';
         EXCEPTION
-          WHEN column_exists THEN
+          WHEN already_null THEN
             NULL;
         END;
 		
@@ -113,6 +103,20 @@ BEGIN
         EXCEPTION
           WHEN column_exists THEN
             NULL;
+        END;
+		
+		BEGIN
+          Execute Immediate 'CREATE INDEX DM_NOTIFICATIONS01 ON DM_NOTIFICATIONS(DMSN, DOC_REV, BUSINESS_UNIT, APPROVAL_GROUP, SUPPLIER_NUMBER, CUSTOMER_NUMBER)';
+		  EXCEPTION
+		  WHEN object_exists THEN
+		  NULL;
+        END;
+		
+		BEGIN
+          Execute Immediate 'CREATE INDEX DM_NOTIFICATIONSHIST01 ON DM_NOTIFICATIONS_HIST(DMSN, DOC_REV, BUSINESS_UNIT, REVISION, APPROVAL_GROUP, SUPPLIER_NUMBER, CUSTOMER_NUMBER)';
+		  EXCEPTION
+		  WHEN object_exists THEN
+		  NULL;
         END;
       -- ----------------------------------------------------------------------
       -- This EXECUTE MUST be here to prevent this batch from running again

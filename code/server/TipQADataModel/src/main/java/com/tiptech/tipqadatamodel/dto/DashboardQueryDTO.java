@@ -6,6 +6,11 @@
  */
 package com.tiptech.tipqadatamodel.dto;
 
+import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
+import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+import com.tiptech.tipqadatamodel.util.UTCDateDeserializer;
+import com.tiptech.tipqadatamodel.util.UTCDateSerializer;
+
 import java.io.Serializable;
 import java.math.BigDecimal;
 import java.util.Date;
@@ -22,7 +27,11 @@ public class DashboardQueryDTO extends BaseDTO implements Serializable {
     private String sqlQuery;
     private String frequency;
 
+    @JsonSerialize(using= UTCDateSerializer.class)
+    @JsonDeserialize(using= UTCDateDeserializer.class)
     private Date lastRunTime;
+    @JsonSerialize(using= UTCDateSerializer.class)
+    @JsonDeserialize(using= UTCDateDeserializer.class)
     private Date nextStartTime;
     private int threshold;
     private int highAlert;
@@ -33,6 +42,8 @@ public class DashboardQueryDTO extends BaseDTO implements Serializable {
     private int lowAlarm;
     private String businessUnit;
     private String lastModifiedBy;
+    @JsonSerialize(using= UTCDateSerializer.class)
+    @JsonDeserialize(using= UTCDateDeserializer.class)
     private Date lastModifiedDate;
 
     Long chartId;

@@ -584,8 +584,23 @@ public class BusinessUnitService {
             BeanUtils.copyProperties(requestBusinessUnit.getgBusinessUnitExt(), businessUnitExt);
         }
         BeanUtils.copyProperties(currentBusinessUnit, businessUnitExt);
+        setBUDefaultValuesWhenMissing(businessUnitExt);
         currentBusinessUnit.setgBusinessUnitExt(businessUnitExt);
         businessUnitExt.setgBusinessUnit(currentBusinessUnit);
+    }
+
+    private void setBUDefaultValuesWhenMissing(GBusinessUnitExt businessUnitExt) {
+
+        businessUnitExt.setSendLaborChargingDataExt(
+                businessUnitExt.getSendLaborChargingDataExt() == null ? "F" : businessUnitExt.getSendLaborChargingDataExt());
+        businessUnitExt.setHostMatConsumption(
+                businessUnitExt.getHostMatConsumption() == null ? "T" : businessUnitExt.getHostMatConsumption());
+        businessUnitExt.setActivateAcByProgCode(
+                businessUnitExt.getActivateAcByProgCode() == null ? "F" : businessUnitExt.getActivateAcByProgCode());
+        businessUnitExt.setEnableExternalLink(
+                businessUnitExt.getEnableExternalLink() == null ? "T" : businessUnitExt.getEnableExternalLink());
+        businessUnitExt.setPrvntNonHostStepLaborChrg(
+                businessUnitExt.getPrvntNonHostStepLaborChrg() == null ? "F" : businessUnitExt.getPrvntNonHostStepLaborChrg());
     }
     
     public getToolForBuCreateRequestDTO getToolForBuCreate(BaseRequestDTO req){

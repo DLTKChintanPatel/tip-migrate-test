@@ -11632,3 +11632,4 @@ USE_INSERT_TAG = Use Insert Tag
 USE_UPDATE_TAG = Use Update Tag
 ENTER_CH_TYPE = Enter CH Type
 INVALID_REASSIGNMENT=The Login ID selected is not associated to the record's Supplier / Site Code and cannot be assigned to this user
+ACTIVE_LOGIN_ID=Active Login ID

@@ -126,6 +126,7 @@ public class LicenseDAO extends BaseDAO {
         GAuditHourlyCnt gAuditHourlyCnt = (GAuditHourlyCnt) cr.uniqueResult();
 
         if(gAuditHourlyCnt == null) {
+            logger.debug("recordHourlyCount != null");
             List<GAudit> gAudits = session.createCriteria(GAudit.class).list();
             GAuditHourlyCnt hourlyCount = new GAuditHourlyCnt();
             hourlyCount.setDateHour(timeNow);
