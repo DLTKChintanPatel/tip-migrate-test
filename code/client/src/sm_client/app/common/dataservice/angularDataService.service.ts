@@ -2322,7 +2322,7 @@ import { PurchasingDetailUpdateRequestDTO } from './dto/purchasingDetailUpdateRe
 import { PurchasingDetailAuditTrailResponseDTO } from './dto/purchasingDetailAuditTrailResponseDTO.model';
 import { InspectionPlanRequestDTO } from './dto/inspectionPlanRequestDTO.model';
 import { InspectionPlanResponseDTO } from './dto/inspectionPlanResponseDTO.model';
-import { ShopFloorWorkOrderItem } from '../../components/shopFloorExecution/shopFloorExecution.types';
+import { ShopFloorWorkOrderItem, ShopFloorOperationInfo, ShopFloorWorkOrderStep } from '../../components/shopFloorExecution/shopFloorExecution.types';
 import { SecurityGroupSaveRequestDTO } from './dto/securityGroupSaveRequestDTO.model';
 import { SecurityGroupSaveResponseDTO } from './dto/securityGroupSaveResponseDTO.model';
 import { UpdateItemMasterUiConfigRequestDTO } from './dto/updateItemMasterUiConfigRequestDTO.model';
@@ -2604,6 +2604,8 @@ import { TraceableConfigurationUpdateLowerLevelRequestDTO } from './dto/traceabl
 import { StandaloneTcCreateRequestDTO } from './dto/standaloneTcCreateRequestDTO.model';
 import { UpdateSnSetupRequestDTO } from './dto/updateSnSetupRequestDTO.model';
 import { SnParamsHistListResponseDTO } from './dto/snParamsHistListResponseDTO.model';
+import { NcSerialListRequestDTO } from './dto/ncSerialListRequestDTO.model';
+import { NcSerialListResponseDTO } from './dto/ncSerialListResponseDTO.model';
 import { ExportTypeListResponseDTO } from './dto/exportTypeListResponseDTO.model';
 import { BaseCursorRequestDTO } from './dto/baseCursorRequestDTO.model';
 import { ExportImportLogsResponseDTO } from './dto/exportImportLogsResponseDTO.model';
@@ -2802,13 +2804,14 @@ export class AngularDataService {
     mruMap: Map<string, string[]> = new Map();
     //TODO: migration: Check the type
     selectedWorkOrderData: ShopFloorWorkOrderItem;
-    currentOperationInfo: any;
-    originalOperationGridData: any[];
-    sfeOperationQuickGridData: any[];
+    ncData: NonconformanceDTO;
+    currentOperationInfo: ShopFloorOperationInfo;
+    originalOperationGridData: ShopFloorWorkOrderStep[];
+    sfeOperationQuickGridData: ShopFloorWorkOrderStep[];
 
     customElementIdCache: any;
     systemDelimiter: string;
-    ncData: NonconformanceDTO;
+
     constructor(private http: HttpClient, dataService: DataService) {
         this.dataService = dataService;
         this.http = http;
@@ -8346,10 +8349,6 @@ export class AngularDataService {
         return this.doPut<ValidateInventoryForSingleUseItemNumberResponseDTO>('tcm/validateMatAllocForSingleUseItemNumber', params);
     }
 
-    setNcData(result: NonconformanceDTO) {
-        this.ncData = result;
-    }
-
     getRiMultiCriteriaReqToolList(params: RiCriteriaMultiReqToolListRequestDTO) {
         return this.doPut<RiCriteriaReqToolListResponseDTO>("ri/getRiMultiCriteriaReqToolList", params);
     }
@@ -9063,12 +9062,12 @@ export class AngularDataService {
         this.setMRUItems(this.mruMap);
     }
 
-    setMRUItems(map: Map<string, string[]>): void {
+    setMRUItems(mruMap: Map<string, string[]>): void {
         let req: UserSettingsRequestDTO = {
             "loginId": this.getUser().getUserData().loginId,
-            "lData":   JSON.stringify([ ...map ])
+            "lData":   JSON.stringify([ ...mruMap ])
         };
-        this.doPut("web/setMRUItems", req);
+        this.doPut<UserSettingsResponseDTO>("web/setMRUItems", req).pipe(map(response => response.body)).subscribe(() => true);
     }
 
     addToArray(arr: string[], val: string, limit: number): void {
@@ -9727,19 +9726,28 @@ export class AngularDataService {
         return this.doPut<ValidateInventoryForSingleUseItemNumberResponseDTO>('tc/validateLowerTcForSingleUseItemNumber', params);
     }
 
-    setSelectedWorkOrderData(data) {
+    setSelectedWorkOrderData(data: ShopFloorWorkOrderItem): void {
         this.selectedWorkOrderData = data;
     }
 
-    getSelectedWorkOrderData() {
+    getSelectedWorkOrderData(): ShopFloorWorkOrderItem {
         return this.selectedWorkOrderData;
     }
 
-    setCurrentOperationInfo(data) {
+    setNcData(result: NonconformanceDTO): void {
+        this.ncData = result;
+    }
+
+    getNcData(): NonconformanceDTO {
+        return this.ncData;
+    }
+
+
+    setCurrentOperationInfo(data: ShopFloorOperationInfo): void {
         this.currentOperationInfo = data;
     }
 
-    getCurrentOperationInfo() {
+    getCurrentOperationInfo(): ShopFloorOperationInfo {
         return this.currentOperationInfo;
     }
 
@@ -9917,11 +9925,11 @@ export class AngularDataService {
         return this.doPut<GetOpStepsInfoListForGroupCreationResponseDTO>('sf/verifyOpAndGetStepsListForGroupCreation', params, true);
     }
 
-    getOriginalOperationGridData() {
+    getOriginalOperationGridData(): ShopFloorWorkOrderStep[] {
         return this.originalOperationGridData;
     }
 
-    setOriginalOperationGridData(data) {
+    setOriginalOperationGridData(data: ShopFloorWorkOrderStep[]): void {
         this.originalOperationGridData = data;
     }
 
@@ -11638,6 +11646,10 @@ getSecGrpToRskTypeRelList(params: SecGrpRelListRequestDTO) {
 
     updateTcLowerLevel(params: TraceableConfigurationUpdateLowerLevelRequestDTO) {
         return this.doPut<TraceableConfigurationUpdateLowerLevelResponseDTO>('traceableConfiguration/updateLowerLevel', params);
+    }
+
+    getNcSerialList(params: NcSerialListRequestDTO) {
+        return this.doPut<NcSerialListResponseDTO>('nc/getNcSerialList', params);
     }
 
     checkLowerLevelRowInputs(qryParms: TraceableConfigurationPickListRequestDTO) {

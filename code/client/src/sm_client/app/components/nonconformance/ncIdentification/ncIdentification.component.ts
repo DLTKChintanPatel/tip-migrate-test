@@ -99,6 +99,10 @@ import { NcHoldOrReleaseRequestDTO } from "src/sm_client/app/common/dataservice/
 import { WorkCenterListRequestDTO } from "src/sm_client/app/common/dataservice/dto/workCenterListRequestDTO.model";
 import { LoadLayoutRequestDTO } from "src/sm_client/app/common/dataservice/dto/loadLayoutRequestDTO.model";
 import { listNullOrEmpty } from "src/sm_client/app/utils/listUtils";
+import { GRID_CONTAINERS_GENERIC_NAMES } from "../../common/enums-angular";
+import { NcSerialList } from "src/sm_client/app/common/dataservice/domain/ncSerialList.model";
+import { NcSerialListRequestDTO } from "src/sm_client/app/common/dataservice/dto/ncSerialListRequestDTO.model";
+import { RICriteriaRecordDTO } from "src/sm_client/app/common/dataservice/dto/rICriteriaRecordDTO.model";
 
 type SerialNumberObjectType = {
     serialNumber: string;
@@ -224,6 +228,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
     @ViewChild('assignGrid') assignGrid: GridComponent;
     @ViewChild('associatedWoListGrid') associatedWoListGrid: GridComponent;
     @ViewChild('ncTypeUpdateListGrid') ncTypeUpdateListGrid: GridComponent;
+    @ViewChild('ncSerialListGrid') ncSerialListGrid: GridComponent;
     @ViewChild('ncLetterListGrid') ncLetterListGrid: GridComponent;
     @ViewChild(TipTwoPaneFormComponent) tipTwoPaneForm: TipTwoPaneFormComponent;
     @ViewChild(TipAdminUiDrawerComponent) adminUiDrawer: TipAdminUiDrawerComponent;
@@ -363,6 +368,12 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
     assocWoCount: number;
     woQtyToAdd: number;
     woQtyMax: number;
+    ncSerialListGridContainer: GRID_CONTAINERS_GENERIC_NAMES;
+    ncSerialListGenericName: GRID_CONTAINERS_GENERIC_NAMES;
+    ncSerialListGridData: NcSerialList[];
+    ncSerialListGridConfig: TipGridConfig<NcSerialList>;
+    ncSerialListGridHelper: GridHelper;
+    disableValidateSerial: boolean = false;
     
     constructor(public domain: NonconformanceDomain, public tipSharedService: TipSharedService,
         public notificationService: NotificationService, public ncTypeSetupDomain: NcTypeSetupDomain,
@@ -373,6 +384,8 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
         this.isFromNcUIConfig = false;
         this.ncTypeSetupDomain = ncTypeSetupDomain;
         this.domain.updateNcType = this.updateNcType.bind(this);
+        this.ncSerialListGridContainer = GRID_CONTAINERS_GENERIC_NAMES.NC_SERIAL_LIST_GRID_CONTAINER; 
+        this.ncSerialListGenericName = GRID_CONTAINERS_GENERIC_NAMES.NC_SERIAL_LIST_GRID_GENERIC_NAME; 
     }
 
     ngOnInit(): void {
@@ -466,6 +479,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
     
     ngAfterViewInit(): void {
         this.ncTypeListGridHelper = new GridHelper(this.tipSharedService.dataService, this.ncTypeUpdateListGridContainer, this.ncTypeListGenericName, this.ncTypeUpdateListGrid.getGridInstance());
+        this.ncSerialListGridHelper = new GridHelper(this.tipSharedService.dataService, this.ncSerialListGridContainer, this.ncSerialListGenericName, this.ncSerialListGrid.getGridInstance());
         this.activate();
         if (this.isFromNcUIConfig && this.userData.isWebAdmin) {
             this.adminUiDrawer.handleAdminUIPaneOpenClose("NCIdentificationParentId", false);
@@ -1093,8 +1107,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
                             super.ncDataWasSaved();
                             if (this.domain.isShopFloorNc) {
                                 this.domain.dispatchEvent("UPDATE_STEP_NC_STATUS");
-                                //TODO Migration Need to test if it works after sfe is done
-                                this.tipSharedService.rootScope.$broadcast('UPDATE_STEP_NC_STATUS');
+                                this.domain.externalDomain.dispatchEvent('UPDATE_STEP_NC_STATUS');
                             } else {
                                 if (this.stateParams.isCreateFromOtherMod) {
                                     this.handleCreatedNcRecordFromOtherMods();
@@ -1904,6 +1917,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
     }
 
     traceBySerialOk(disableValidateSerial: boolean = false, confirm: boolean = false): void {
+        this.disableValidateSerial = disableValidateSerial;
         if (this.traceBySerialGridData.length == 0 && !confirm) {
             this.warningMessage = this.vari[0].NO_SERIAL_NUMBER_WARN;
             this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
@@ -1922,7 +1936,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
                 this.validateTraceBySerial().then(success => {
                     if (success) {
                         hideModal('#traceBySerial');
-                        this.processNextFromSerialModel();
+                        this.isShowAlertMessageForDuplicateSerialNumber();
                     }
                 });
             } else {
@@ -1943,6 +1957,38 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
                 }
             }
         }
+    }
+
+    isShowAlertMessageForDuplicateSerialNumber(): void {
+        if (!this.isNullOrEmpty(this.ncRecord.ncPn) && this.traceBySerialGridData.length != 0
+            && this.domain.ncType.notifyPriorSnPnUsage == "T") {
+            this.isDuplicateSerialExistInOtherNC();
+        } else {
+            this.processNextFromSerialModel();
+        }
+    }
+    isDuplicateSerialExistInOtherNC(): void {
+        this.ncSerialListGridConfig = this.getNcSerialListGridConfigs();
+        let serialList = [];
+        serialList = this.traceBySerialGridData.map(item => item.serialNumber);
+        let params: NcSerialListRequestDTO = {
+            "partNumber":   this.ncRecord.ncPn,
+            "serialList":   serialList,
+            "businessUnit": this.userData.businessUnit
+        };
+        this.ncIdentificationService.getNcSerialList(params)
+            .subscribe(data => {
+                if (data.message) {
+                    this.tipSharedService.messageDialogBoxService.show(this.getVariMessage( data.message ), this.enums.MESSAGE_DIALOG_BOX.OK);
+                } else {
+                    if (data.serialList.length !== 0) {
+                        this.ncSerialListGridData = data.serialList;
+                        showModal('#NcSerialList');
+                    } else {
+                        this.processNextFromSerialModel();
+                    }
+                }
+            });
     }
 
     twoPaneDone(autoAssign?: boolean, confirm?: boolean): void {
@@ -6288,8 +6334,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
 
     addAssocWO() {
         this.workOrderFindForm.loadComponent().then(element => {
-            //TODO Migration: work order find form need to be fixed.
-            element.showFindForm();
+            element.showFindForm(false, false, this.ncRecord.ncSerials == 'T' ? "S" : "", null, this.ncRecord.ncPn);
         });
     }
 
@@ -7141,8 +7186,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
         }
     }
 
-    // TODO Migration: update dataType of rowData after Ri Criteria is migrated 
-    saveMultiRow(rowData: any[]): Promise<boolean> {
+    saveMultiRow(rowData: RICriteriaRecordDTO[]): Promise<boolean> {
         let parentRecord = this.stateParams.ncDataInfo.parentRecord;
 
         if (!rowData || rowData.length == 0) {
@@ -7316,5 +7360,13 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
 
     isNcPopulatedFromIP(): boolean {
         return this.ncRecord.modLinkFrom == "IP" && !this.isNullOrEmpty(this.ncRecord.modLinkSn);
+    }
+
+    getNcSerialListGridConfigs(): TipGridConfig<NcSerialList> {
+        let gridConfig = GridComponent.getGridDefaultConfig(this.ncSerialListGridContainer); //Load default config from Grid Component
+        gridConfig.columns = this.ncIdentificationService.getNcSerialListGridColumns(this.vari[0]);
+        gridConfig.columnAutoWidth = true;
+        gridConfig.wordWrapEnabled = true;
+        return gridConfig;
     }
 }

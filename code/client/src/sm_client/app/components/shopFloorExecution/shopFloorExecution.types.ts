@@ -294,3 +294,10 @@ export type SfeTestInspCreateSetup = TestInspectCreateSetupResponseDTO & {
     multipleDefectFailureParentPartNumber?: string
     parentPartNumber?: string
 }
+
+export type ProductIdentReportType = {
+    labelOption?: string;
+    barcodeLabelOption?: string;
+    pdfType?: string;
+    optionDisabled?: boolean;
+}
