@@ -42,7 +42,6 @@ import { GVendorRequestDTO } from "src/sm_client/app/common/dataservice/dto/gVen
 import { SrQicRanks } from "src/sm_client/app/common/dataservice/domain/srQicRanks.model";
 import { SupplierCategoryDomain } from "../../supplierCategory/supplierCategory.domain";
 import { TipQaUiComponent } from "../../tipBasicComponents/tip-qa-ui/tip-qa-ui.component";
-import { SupplierListResultDTO } from "src/sm_client/app/common/dataservice/dto/supplierListResultDTO.model";
 
 @Component({
     templateUrl: './smGeneral.html',
