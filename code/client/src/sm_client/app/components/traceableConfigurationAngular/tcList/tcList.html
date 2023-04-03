@@ -416,7 +416,7 @@
     </div>
 </div>
 
-<!-- <tip-part-number-find-form [lang]="vari[0]" *ngIf="partNumberFindForm.componentLoaded" (onOkClicked)="partNumberFindFormGridClickOK($event)"></tip-part-number-find-form> -->
+<tip-part-number-find-form [lang]="vari[0]" *ngIf="domain.partNumberFindForm.componentLoaded" (onOkClicked)="partNumberFindFormGridClickOK($event)"></tip-part-number-find-form>
 <tip-asset-number-find-form [lang]="vari[0]" *ngIf="assetNumberFindForm.componentLoaded" (onOkClicked)="assetNumberFindFormGridClickOK($event)"></tip-asset-number-find-form>
 <ng-template #partNumberViewTemplate let-options="options">
     <div class="cell-findform-editbox">

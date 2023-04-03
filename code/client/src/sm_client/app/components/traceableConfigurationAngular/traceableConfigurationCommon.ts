@@ -220,7 +220,7 @@ export class TraceableConfigurationCommonController extends BaseComponentControl
                         } else {
                             //angular.element( '#warningMessageTcDetail' ).modal( 'show' );
                             this.tipSharedService.messageDialogBoxAngularService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
-                            self.$timeout(() => {}, 0);
+                            setTimeout(() => {}, 0);
                             // reject( self.warningMessage );
                         }
                     } else {
@@ -254,7 +254,7 @@ export class TraceableConfigurationCommonController extends BaseComponentControl
                 if ( lowerQaConfList.length > 0 ) {
                     if (!failSilent) {
                         self.warningMessage = self.vari[0].QA_NOT_CONFIRMED;
-                        this.tipSharedService.messageDialogBoxAngularService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                        self.tipSharedService.messageDialogBoxAngularService.show(self.warningMessage, self.enums.MESSAGE_DIALOG_BOX.OK);
                         // reject( self.warningMessage );
                     } else {
                         resolve(false);
@@ -290,7 +290,7 @@ export class TraceableConfigurationCommonController extends BaseComponentControl
                     if (!failSilent) {
                         self.warningMessage = self.vari[0].DESIGN_AND_BUILD_REV_MISMATCH;
                         self.warningMessage = self.warningMessage.replace( "%1%", elementList );
-                        this.tipSharedService.messageDialogBoxAngularService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                        self.tipSharedService.messageDialogBoxAngularService.show(self.warningMessage, self.enums.MESSAGE_DIALOG_BOX.OK);
                         // reject( self.warningMessage );
                     } else {
                         resolve(false);
@@ -339,6 +339,7 @@ export class TraceableConfigurationCommonController extends BaseComponentControl
             }
         } );
     }
+    //tcUlCompletionValidation
 
     ulValLlConfigsComp ( self, snUpperLevel, failSilent ) {
         //All lower level configurations are complete
@@ -349,11 +350,11 @@ export class TraceableConfigurationCommonController extends BaseComponentControl
                         "ulsn":         snUpperLevel.ulsn,
                         "businessUnit": self.userData.businessUnit,
                     };
-                    self.traceableConfigurationService.tcUlCompletionValidation( params ).then( data => {
+                    self.traceableConfigurationService.tcUlCompletionValidation( params ).subscribe( data => {
                         if (data.message) {
                             self.warningMessage = data.message;
-                            //self.warningMessage = self.vari[0].self.warningMessage;
-                            this.tipSharedService.messageDialogBoxAngularService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                           
+                            self.tipSharedService.messageDialogBoxAngularService.show(self.warningMessage, self.enums.MESSAGE_DIALOG_BOX.OK);
                         } else if ( data.lowerLevelCompleted == true ) {
                             resolve( true );
                         } else {
@@ -372,7 +373,7 @@ export class TraceableConfigurationCommonController extends BaseComponentControl
                             } else {
                                 self.warningMessage = self.vari[0].TC_LL_TC_NOT_COMPLETED;
                                 self.warningMessage = self.warningMessage.replace( "%1%", data.records );
-                                this.tipSharedService.messageDialogBoxAngularService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                                self.tipSharedService.messageDialogBoxAngularService.show(self.warningMessage, self.enums.MESSAGE_DIALOG_BOX.OK);
                                 // reject( self.warningMessage );
                             }
                         }
@@ -382,7 +383,7 @@ export class TraceableConfigurationCommonController extends BaseComponentControl
                         "ulsn":         snUpperLevel.ulsn,
                         "businessUnit": snUpperLevel.businessUnit,
                     };
-                    self.traceableConfigurationService.tcUlCompletionValidation(params).then(data => {
+                    self.traceableConfigurationService.tcUlCompletionValidation(params).subscribe(data => {
                         resolve(data.lowerLevelCompleted ? true : false);
                     });
                 }
@@ -754,7 +755,9 @@ export class TraceableConfigurationCommonController extends BaseComponentControl
     openPartNumberFindForm() {
         this.findFormLoaded.partNumber = true;
         setTimeout(() => {
-            openPartNumberFindForm(this, true);
+            this.domain.partNumberFindForm.loadComponent().then(element=>{
+                element.showFindForm(true);
+            })
         }, 0);
     }
 

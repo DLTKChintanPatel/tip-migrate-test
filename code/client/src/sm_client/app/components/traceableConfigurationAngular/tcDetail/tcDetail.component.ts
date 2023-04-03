@@ -1256,45 +1256,7 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
             this.domain.tcLowerLevelListGridDataSource.applyFilterAndSortingChanges(e.component, {
                 changeRecordSelection: this.changeSelectedRow.bind(this),
             });
-                //TODO
-            // let dataGrid = getGridInstance( self.tcLowerLevelGridContainer );
-
-            // if ( self.domain.tcLowerLevelList.length > 0 && e.component._isReady ) {
-            //     let filter = dataGrid.getCombinedFilter();
-            //     let sortOptions = dataGrid.getDataSource() ? dataGrid.getDataSource().sort() : null;
-
-            //     let lastSelectedRow = self.domain.currentLowerRecord;
-            //     let keys = dataGrid.getSelectedRowKeys();
-            //     if ( keys.length == 0 && ( lastSelectedRow == null || angular.equals( lastSelectedRow, {} ) ) ) {
-            //         e.component.selectRowsByIndexes( 0 );
-            //         self.lowerRowData = e.component.getSelectedRowsData( 0 )[0];
-            //         if ( self.lowerRowData ) {
-            //             self.domain.currentLowerRecord = self.lowerRowData;
-            //             self.uidLowerEnabled = self.lowerRowData.llSerialNumber ? true : false;
-            //         } else {
-            //             self.uidLowerEnabled = false;
-            //         }
-            //     }
-
-            //     self.mapSource.filter( filter ? filter : null );
-            //     self.mapSource.sort( sortOptions ? sortOptions : null );
-
-            //     self.domain.lowerGridResults = self.mapSource.store()._array;
-
-            //     if ( filter || sortOptions ) {
-            //         self.mapSource.load()
-            //             .done( function ( items ) {
-            //                 self.domain.lowerGridResults = items;
-            //                 if ( self.firstLoad ) {
-            //                     self.domain.currentLowerIndex = 0;
-            //                     self.uidLowerEnabled = items[0] ? (items[0].llSerialNumber ? true : false) : false;
-            //                     self.changeSelectedRow();
-            //                 } else {
-            //                     self.firstLoad = false;
-            //                 }
-            //             } );
-            //     }
-            // }
+ 
 
              e.component.endUpdate();
         };
@@ -1533,6 +1495,95 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
             this.haveChangesBeenMade = true;
             this.tcLowerLevelGrid.getGridInstance().refresh();
         };
+
+        gridConfig.onCellPrepared = (e) => {
+            $log.info('onCellPrepared', e);
+            if (e.rowType == "data" && e.column.dataField == "llSerialNumber") {
+                if (e.data.traceBySerialNumber !='F') {
+                    e.cellElement.classList.add('tip-required-traceability-blue-background');
+                } else if (this.isTraceabilityReadOnly(e.data)) {
+                    e.cellElement.classList.add('readonly');
+                } 
+            }
+
+            if (e.rowType == "data" && e.column.dataField == "lotCode") {
+                if (e.data.traceByLotCode !='F') {
+                    e.cellElement.classList.add('tip-required-traceability-blue-background');
+                } else if (this.isTraceabilityReadOnly(e.data)) {
+                    e.cellElement.classList.add('readonly');
+                } 
+            }
+
+            if (e.rowType == "data" && e.column.dataField == "heatCode") {
+                if (e.data.traceByHeatCode !='F') {
+                    e.cellElement.classList.add('tip-required-traceability-blue-background');
+                } else if (this.isTraceabilityReadOnly(e.data)) {
+                    e.cellElement.classList.add('readonly');
+                } 
+            }
+
+            if (e.rowType == "data" && e.column.dataField == "dateCode") {
+                if (e.data.traceByDateCode !='F') {
+                    e.cellElement.classList.add('tip-required-traceability-blue-background');
+                } else if (this.isTraceabilityReadOnly(e.data)) {
+                    e.cellElement.classList.add('readonly');
+                } 
+            }
+
+            if (e.rowType == "data" && e.column.dataField == "traceCode") {
+                if (e.data.traceByTraceCode !='F') {
+                    e.cellElement.classList.add('tip-required-traceability-blue-background');
+                } else if (this.isTraceabilityReadOnly(e.data)) {
+                    e.cellElement.classList.add('readonly');
+                } 
+            }
+
+            if (e.rowType == "data" && e.column.dataField == "inventoryItemNumber") {
+                if (e.data.traceByInventoryItemNumber !='F') {
+                    e.cellElement.classList.add('tip-required-traceability-blue-background');
+                } else if (this.isTraceabilityReadOnly(e.data)) {
+                    e.cellElement.classList.add('readonly');
+                } 
+            }
+
+            if (e.rowType == "data" && e.column.dataField == "container") {
+                 if (this.isTraceabilityReadOnly(e.data)) {
+                    e.cellElement.classList.add('readonly');
+                } 
+            }
+
+            if (e.rowType == "data" && e.column.dataField == "shelfLifeExpiration") {
+                if (this.isTraceabilityReadOnly(e.data)) {
+                   e.cellElement.classList.add('readonly');
+               } 
+           }
+
+           if (e.rowType == "data" && e.column.dataField == "shelfLifeWipExpiration") {
+            if (this.isTraceabilityReadOnly(e.data)) {
+               e.cellElement.classList.add('readonly');
+            }
+           } 
+
+           if (e.rowType == "data" && e.column.dataField == "workOrder") {
+            if (e.data.traceByWorkOrder !='F') {
+                e.cellElement.classList.add('tip-light-blue-background');
+            }
+          }
+
+          if (e.rowType == "data" && e.column.dataField == "receiverNumber") {
+            if (e.data.traceByReceiverNumber !='F') {
+                e.cellElement.classList.add('tip-required-traceability-blue-background');
+            }
+         }
+
+         if (e.rowType == "data" && e.column.dataField == "storedUid") {
+            if (e.data.traceByUid !='F') {
+                e.cellElement.classList.add('tip-required-traceability-blue-background');
+            }
+         }
+       };
+
+
         gridConfig.stateStoring = this.tcLowerLevelListGridHelper?.initGridStateStoring();
         gridConfig.toolbar = this.tcLowerLevelListGridHelper?.getToolBarConfig(gridConfig.columns);
         return gridConfig;
@@ -3100,7 +3151,7 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
                 return;
             }
         }
-        var self = this;
+        let self = this;
         if ( this.massDataEntry || this.configurationComplete != true ) {
             if (!this.massDataEntry) {
                 this.validateCustomElementRequiredFields(false, false, false, true).then(result => {
