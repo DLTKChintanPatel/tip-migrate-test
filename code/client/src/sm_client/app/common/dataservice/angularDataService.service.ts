@@ -2713,6 +2713,75 @@ import {TraceableIndenturedListsRequestDTO} from "./dto/traceableIndenturedLists
 import {updateGSerialAssignRequestDTO} from "./dto/updateGSerialAssignRequestDTO.model";
 import {updateGSerialAssignResponse} from "./dto/updateGSerialAssignResponse.model";
 import {TraceableIndenturedListsResponseDTO} from "./dto/traceableIndenturedListsResponseDTO.model";
+import { DuplicateSrCategoryResponseDTO } from './dto/duplicateSrCategoryResponseDTO.model';
+import { SrCategoryRequestDTO } from './dto/srCategoryRequestDTO.model';
+import { SrCategoryResponseDTO } from './dto/srCategoryResponseDTO.model';
+import { SrCategoryUpdateRequestDTO } from './dto/srCategoryUpdateRequestDTO.model';
+import { SrCategoryUpdateResponseDTO } from './dto/srCategoryUpdateResponseDTO.model';
+import { SupplierListResponseDTO } from './dto/supplierListResponseDTO.model';
+import { SupplierSiteCodeRequestDTO } from './dto/supplierSiteCodeRequestDTO.model';
+import { SupplierSiteCodeListDTO } from './dto/supplierSiteCodeListDTO.model';
+import { BaseSupplierRequestDTO } from './dto/baseSupplierRequestDTO.model';
+import { SmCreateOrUpdateResponseDTO } from './dto/smCreateOrUpdateResponseDTO.model';
+import { SmCreateOrUpdateRequestDTO } from './dto/smCreateOrUpdateRequestDTO.model';
+import { SrCustomDataGetResponseDTO } from './dto/srCustomDataGetResponseDTO.model';
+import { SrCustomDataGetRequestDTO } from './dto/srCustomDataGetRequestDTO.model';
+import { SubtierSupplierResponseDTO } from './dto/subtierSupplierResponseDTO.model';
+import { SrQICRanksPreviewRequestDTO } from './dto/srQICRanksPreviewRequestDTO.model';
+import { SrQICRanksPreviewResponseDTO } from './dto/srQICRanksPreviewResponseDTO.model';
+import { SupplierStatusListResponseDTO } from './dto/supplierStatusListResponseDTO.model';
+import { SupplierStatusUpdateRequestDTO } from './dto/supplierStatusUpdateRequestDTO.model';
+import { GBusinessUnitResponseDTO } from './dto/gBusinessUnitResponseDTO.model';
+import { GDmVendorRelResultDTO } from './dto/gDmVendorRelResultDTO.model';
+import { GVendorRequestDTO } from './dto/gVendorRequestDTO.model';
+import { GVendorResultDTO } from './dto/gVendorResultDTO.model';
+import { PartStatusListResponseDTO } from './dto/partStatusListResponseDTO.model';
+import { PartStatusMassUpdateRequestDTO } from './dto/partStatusMassUpdateRequestDTO.model';
+import { PartStatusMassUpdateResponseDTO } from './dto/partStatusMassUpdateResponseDTO.model';
+import { PartStatusSaveRequestDTO } from './dto/partStatusSaveRequestDTO.model';
+import { PartValidateRequestDTO } from './dto/partValidateRequestDTO.model';
+import { ProcessCapabilityUpdateRequestDTO } from './dto/processCapabilityUpdateRequestDTO.model';
+import { ProcessCapabilityUpdateResponseDTO } from './dto/processCapabilityUpdateResponseDTO.model';
+import { SrCommodityStatusListResponseDTO } from './dto/srCommodityStatusListResponseDTO.model';
+import { SrCommodityStatusMassUpdateRequestDTO } from './dto/srCommodityStatusMassUpdateRequestDTO.model';
+import { SrCommodityStatusMassUpdateResponseDTO } from './dto/srCommodityStatusMassUpdateResponseDTO.model';
+import { SrCommodityStatusRequestDTO } from './dto/srCommodityStatusRequestDTO.model';
+import { SrCommodityStatusSaveRequestDTO } from './dto/srCommodityStatusSaveRequestDTO.model';
+import { SrCommodityStatusSaveResponseDTO } from './dto/srCommodityStatusSaveResponseDTO.model';
+import { SrPnCertListDTO } from './dto/srPnCertListDTO.model';
+import { SrPnCertParamsResponseDTO } from './dto/srPnCertParamsResponseDTO.model';
+import { SrQICRanksAuditRequestDTO } from './dto/srQICRanksAuditRequestDTO.model';
+import { SrQICRanksAuditResponseDTO } from './dto/srQICRanksAuditResponseDTO.model';
+import { SrQICRanksRequestDTO } from './dto/srQICRanksRequestDTO.model';
+import { SrQICRanksResponseDTO } from './dto/srQICRanksResponseDTO.model';
+import { SrQICRanksSaveRequestDTO } from './dto/srQICRanksSaveRequestDTO.model';
+import { SrQICRanksSaveResponseDTO } from './dto/srQICRanksSaveResponseDTO.model';
+import { SupplierPartCertificationListDTO } from './dto/supplierPartCertificationListDTO.model';
+import { SupplierProcessCapabilityListResponseDTO } from './dto/supplierProcessCapabilityListResponseDTO.model';
+import { ResultAndMessage } from './util/resultAndMessage.model';
+import { SubtierSupplierAddDTO } from './dto/subtierSupplierAddDTO.model';
+import { SiteDetailsCreateOrUpdateRequestDTO } from './dto/siteDetailsCreateOrUpdateRequestDTO.model';
+import { SiteDetailsCreateOrUpdateResponseDTO } from './dto/siteDetailsCreateOrUpdateResponseDTO.model';
+import { SrCustomDataSaveRequestDTO } from './dto/srCustomDataSaveRequestDTO.model';
+import { SiteDetailsRequestDTO } from './dto/siteDetailsRequestDTO.model';
+import { SiteDetailsResultDTO } from './dto/siteDetailsResultDTO.model';
+import { SiteDetailsListResultDTO } from './dto/siteDetailsListResultDTO.model';
+import { SubtierSupplierDeleteDTO } from './dto/subtierSupplierDeleteDTO.model';
+import { VendorReportSetupResponseDTO } from './dto/vendorReportSetupResponseDTO.model';
+import { VendorReportSetupRequestDTO } from './dto/vendorReportSetupRequestDTO.model';
+import { VendorReportSetupSaveRequestDTO } from './dto/vendorReportSetupSaveRequestDTO.model';
+import { VendorReportSetupSaveResponseDTO } from './dto/vendorReportSetupSaveResponseDTO.model';
+import { VendorSurveyRequestDTO } from './dto/vendorSurveyRequestDTO.model';
+import { VendorSurveyResponseDTO } from './dto/vendorSurveyResponseDTO.model';
+import { VendorSurveyCreateOrUpdateRequestDTO } from './dto/vendorSurveyCreateOrUpdateRequestDTO.model';
+import { VendorSurveyCreateOrUpdateResponseDTO } from './dto/vendorSurveyCreateOrUpdateResponseDTO.model';
+import { SupplierRatingDTO } from './dto/supplierRatingDTO.model';
+import { SupplierRatingHistoryRequestDTO } from './dto/supplierRatingHistoryRequestDTO.model';
+import { SupplierRatingListDTO } from './dto/supplierRatingListDTO.model';
+import { BaseSupplierChildHistoryRequestDTO } from './dto/baseSupplierChildHistoryRequestDTO.model';
+import { BaseSupplierHistoryListResponseDTO } from './dto/baseSupplierHistoryListResponseDTO.model';
+import { BaseSupplierHistoryRequestDTO } from './dto/baseSupplierHistoryRequestDTO.model';
+import { SiteDetailsReactivateRequestDTO } from './dto/siteDetailsReactivateRequestDTO.model';
 
 
 const HTTP = new WeakMap();
@@ -4575,7 +4644,7 @@ export class AngularDataService {
 
     getSupplierTypeList(params : CodeRequestDTO) {
         return this.doPut<SupplierTypeListingResponseDTO>('configuration/supplierType/list', params);
-    }
+    } 
 
     voidCorrectiveAction(params: CaVoidDTO) {
         return this.doPut<ResultDTO>('ca/voidCorrectiveAction', params);
@@ -11148,10 +11217,25 @@ getSecGrpToRskTypeRelList(params: SecGrpRelListRequestDTO) {
         return this.doPut<GtCalCriteriahstResponseListDTO>("cm/getSpecificCalibrationHist", params);
     }
 
+    getSrCategoryData(params: SrCategoryRequestDTO) {
+        return this.doPut<SrCategoryResponseDTO>('configuration/suppliercategory/get', params);
+    }
+
+    deleteSrCategory(params: SrCategoryUpdateRequestDTO) {
+        return this.doPut<SrCategoryUpdateResponseDTO>('configuration/suppliercategory/delete', params);
+    }
+
+    checkForDupplicateCategory(params: SrCategoryRequestDTO) {
+        return this.doPut<DuplicateSrCategoryResponseDTO>('configuration/suppliercategory/getduplicatecategory', params);
+    }
+
+    getSupplierListData(params: QueryRequestDTO) {
+        return this.doPut<SupplierListResponseDTO>('supplierMaster/getSupplierList', params);
+    }
 
     getTestInspectList(qryParms: TestInspectListRequestDTO) {
         return this.doPut<TestInspectListResponseDTO>('testinspect/gettestinspectlist', qryParms);
-}
+    }
 
     getTestInspectCreateSetup(parms: TestInspectCreateSetupRequestDTO) {
         return this.doPut<TestInspectCreateSetupResponseDTO>('testInspect/getSetup', parms).pipe(map(response => response.body));
@@ -11237,7 +11321,6 @@ getSecGrpToRskTypeRelList(params: SecGrpRelListRequestDTO) {
         return this.doPut<GetWorkOrderOperationStepsForMassUpdateResponseDTO>('massUpdateRoutingForWorkOrder', params);
     }
 
-
     getRiInstructionMemoText(params: InspectionMemoRequestDTO) {
         return this.doPut<MemoResponseDTO>('RIInspection/memotext', params);
     }
@@ -11249,7 +11332,6 @@ getSecGrpToRskTypeRelList(params: SecGrpRelListRequestDTO) {
     saveCustomElementDataForRi(params: RiCustomDataSaveRequestDTO) {
         return this.doPut<CustomElementSaveResponseDTO>('ri/dataCapture/saveData', params);
     }
-
 
     validateInspectionCompleteForInventoryList(params: RiResultSaveRequestDTO) {
         return this.doPut<AssociatedInventoryResponseDTO>("ri/validateInspectionCompleteForInventoryList", params);
@@ -11266,7 +11348,6 @@ getSecGrpToRskTypeRelList(params: SecGrpRelListRequestDTO) {
     updateSiRecordTotalQty(params: UpdateSiRecordTotalQtyRequestDTO) {
         return this.doPut<BaseDTO>('ri/updateSiRecordTotalQty', params);
     }
-
 
     skipRiInspect(params: RiSkipLotRequestDTO) {
         return this.doPut<RIIdentificationRecordDTO>("ri/skipRiInspect", params);
@@ -11582,9 +11663,18 @@ getSecGrpToRskTypeRelList(params: SecGrpRelListRequestDTO) {
         return this.doPut<GtResultToolUsageHistResponseDTO>('gt/assetsRecordedHistList', params, true);
     }
 
+    getSrSetup(params: SrCategoryRequestDTO) {
+        return this.doPut<SrCategoryResponseDTO>('configuration/suppliercategory/byName', params);
+    }
+
     getInspToLotQtyList(params: GetInspToLotQtyListRequestDTO) {
         return this.doPut<GetInspToLotQtyListResponseDTO>('cm/getInspToLotQtyList', params);
     }
+
+    saveSrCategory(params: SrCategoryUpdateRequestDTO) {
+        return this.doPut<SrCategoryUpdateResponseDTO>('configuration/suppliercategory/update', params);
+    }
+
 
     inspToLotQtySaveOrUpdate(params: InspToLotQtySaveOrUpdateRequestDTO) {
         return this.doPut<GetInspToLotQtyListResponseDTO>('cm/InspToLotQtySaveOrUpdate', params);
@@ -11820,6 +11910,238 @@ getSecGrpToRskTypeRelList(params: SecGrpRelListRequestDTO) {
 
     getSnProcReportTypeList() {
         return this.doPut<SnProcReportTypeListDTO>('sn/getSnProcReportTypeList');
+    }
+
+getSupplierSites(request: SupplierSiteCodeRequestDTO) {
+        return this.doPut<SupplierSiteCodeListDTO>('sm/getSupplierSites', request);
+    }
+
+    reactivateSupplier(params: BaseSupplierRequestDTO) {
+        return this.doPut<SmCreateOrUpdateResponseDTO>('sm/reactivateSupplier', params);
+    }
+
+    deleteSmRecord(params: BaseSupplierRequestDTO) {
+        return this.doPut<SmCreateOrUpdateResponseDTO>('sm/supplier/delete', params);
+    }
+
+    saveSmRecord(params: SmCreateOrUpdateRequestDTO) {
+        return this.doPut<SmCreateOrUpdateResponseDTO>('sm/createOrUpdate', params);
+    }
+
+    getSavedCustomElementDataForSr(params: SrCustomDataGetRequestDTO) {
+        return this.doPut<SrCustomDataGetResponseDTO>('sr/dataCapture/getSavedData', params);
+    }
+
+    getSupplierType(params: CodeRequestDTO) {
+        return this.doPut<SupplierTypeListingResponseDTO>('configuration/supplierType/list', params);
+    }
+
+    getSupplierSubtiers(request: SupplierListRequestDTO) {
+        return this.doPut<SubtierSupplierResponseDTO>('supplierMaster/getSubtierSuppliers', request);
+    }
+
+    previewSrQICRanks(params: SrQICRanksPreviewRequestDTO) {
+        return this.doPut<SrQICRanksPreviewResponseDTO>('sm/previewSrQICRanks', params);
+    }
+
+    getSupplierStatus(request: BaseSupplierRequestDTO) {
+        return this.doPut<SupplierStatusListResponseDTO>('supplierMaster/supplierStatus/list', request);
+    }
+
+    saveSupplierStatus(request: SupplierStatusUpdateRequestDTO, hideLoadPanel) {
+        return this.doPut<SupplierStatusListResponseDTO>('supplierMaster/supplierStatus/update', request, hideLoadPanel);
+    }
+
+    validatePartAndMfgPart(params: PartValidateRequestDTO, hideLoadPanel?: boolean) {
+        return this.doPut<ResultAndMessage>('sm/validatePart', params, hideLoadPanel);
+    }
+    
+    saveSmAddress(params: SiteDetailsCreateOrUpdateRequestDTO) {
+        return this.doPut<SiteDetailsCreateOrUpdateResponseDTO>('sm/createOrUpdateSiteDetails', params);
+    }
+
+    getSMPartCertification(params: BaseSupplierRequestDTO) {
+        return this.doPut<SrPnCertListDTO>('sm/supplierPartCertifications/list', params);
+    }
+
+    updatePartCertification(params: SupplierPartCertificationListDTO, hideLoadPanel?: boolean) {
+        return this.doPut<SrPnCertListDTO>('sm/supplierPartCertifications/update', params, hideLoadPanel);
+    }
+
+    getPnCertParams(params: SrCategoryRequestDTO, hideLoadPanel?: boolean) {
+        return this.doPut<SrPnCertParamsResponseDTO>('sm/supplierPartCertifications/params', params, hideLoadPanel);
+    }
+
+    getQualitativeAnalysisData(params: SrQICRanksRequestDTO) {
+        return this.doPut<SrQICRanksResponseDTO>('sm/getQualitativeAnalysisData', params);
+    }
+
+    saveQualitativeAnalysisData(params: SrQICRanksSaveRequestDTO) {
+        return this.doPut<SrQICRanksSaveResponseDTO>('sm/updateSrQICRanks', params);
+    }
+
+    getSrQicRanksAudit(params: SrQICRanksAuditRequestDTO) {
+        return this.doPut<SrQICRanksAuditResponseDTO>('sm/getSrQICRanksAudit', params);
+    }
+
+    deleteGDmVendorRel(params: DmDocumentSaveRequestDTO) {
+        return this.doPut<GDmVendorRelResultDTO>('sm/deleteGDmVendorRel', params);
+    }
+
+    getDmDocumentList(params: DmDocumentRequestDTO) {
+        return this.doPut<DmDocumentListResultDTO>('sm/dmDocumentList', params);
+    }
+
+    addGDmVendorRel(params: DmDocumentSaveRequestDTO) {
+        return this.doPut<DMRepositoryResultDTO>('sm/addGDmVendorRel', params);
+    }
+
+    getCommodityStatusList(params: SrCommodityStatusRequestDTO) {
+        return this.doPut<SrCommodityStatusListResponseDTO>('sm/commodityStatusList', params);
+    }
+
+    saveCommodityStatus(params: SrCommodityStatusSaveRequestDTO) {
+        return this.doPut<SrCommodityStatusSaveResponseDTO>('sm/saveCommodityStatus', params);
+    }
+
+    processCommodityStatusMassUpdate(params: SrCommodityStatusMassUpdateRequestDTO) {
+        return this.doPut<SrCommodityStatusMassUpdateResponseDTO>('sm/commodityStatusMassUpdate', params);
+    }
+
+    deleteCommodityStatus(params: SrCommodityStatusSaveRequestDTO) {
+        return this.doPut<boolean>('sm/deleteCommodityStatus', params);
+    }
+
+    getCommCodeList(params: CodeRequestDTO) {
+        return this.doPut<CommCodeListResponseDTO>('sm/getCommCodeList', params);
+    }
+
+    getHostOrganizationList(params: CodeRequestDTO) {
+        return this.doPut<GBusinessUnitResponseDTO>('sm/getHostOrganization', params);
+    }
+
+    getGVendor(params: GVendorRequestDTO) {
+        return this.doPut<GVendorResultDTO>('sm/getGVendor', params);
+    }
+
+    deletePartStatus(params: PartStatusSaveRequestDTO) {
+        return this.doPut<boolean>('sm/deletePartStatus', params);
+    }
+
+    getPartStatusList(params: PartStatusRequestDTO) {
+        return this.doPut<PartStatusListResponseDTO>('sm/partStatusList', params);
+    }
+
+    processPartStatusMassUpdate(params: PartStatusMassUpdateRequestDTO) {
+        return this.doPut<PartStatusMassUpdateResponseDTO>('sm/partStatusMassUpdate', params);
+    }
+
+    getCapabilities(params: CodeRequestDTO) {
+        return this.doPut<CapabilityCodesListResponseDTO>('configuration/capability/list', params);
+    }
+
+    getProcessCapabilities(params: BaseSupplierRequestDTO) {
+        return this.doPut<SupplierProcessCapabilityListResponseDTO>('supplierMaster/supplierProcessCapability/list', params);
+    }
+
+    updateProcessCapabilities(params: ProcessCapabilityUpdateRequestDTO, hideLoadPanel: boolean) {
+        return this.doPut<ProcessCapabilityUpdateResponseDTO>('supplierMaster/supplierProcessCapability/update', params, hideLoadPanel);
+    }
+
+    addSupplierSubtier(params: SubtierSupplierAddDTO) {
+        return this.doPut<SubtierSupplierListResponseDTO>('supplierMaster/addSubtierSupplier', params);
+    }
+
+    delSupplierSubtier(params: SubtierSupplierDeleteDTO) {
+        return this.doPut<SubtierSupplierListResponseDTO>('supplierMaster/delSubtierSupplier', params);
+    }
+
+   saveCustomElementDataForSr(params: SrCustomDataSaveRequestDTO) {
+        return this.doPut<CustomElementSaveResponseDTO>('sr/dataCapture/saveData', params);
+    }
+
+    getSiteDetails(params: SiteDetailsRequestDTO) {
+        return this.doPut<SiteDetailsResultDTO>('supplierMaster/getSiteDetails', params);
+    }
+
+    getSiteDetailsList(params: BaseSupplierRequestDTO) {
+        return this.doPut<SiteDetailsListResultDTO>('sm/getSiteDetailsList', params);
+    }
+
+    getReportSetupRecord(params: VendorReportSetupRequestDTO) {
+        return this.doPut<VendorReportSetupResponseDTO>('sm/getReportSetupRecord', params);
+    }
+
+    saveReportSetupRecord(params: VendorReportSetupSaveRequestDTO) {
+        return this.doPut<VendorReportSetupSaveResponseDTO>('sm/saveReportSetupRecord', params);
+    }
+
+    getSurveyRecord(params: VendorSurveyRequestDTO) {
+        return this.doPut<VendorSurveyResponseDTO>('sm/getSurveyRecord', params);
+    }
+
+    saveSurveyRecord(params: VendorSurveyCreateOrUpdateRequestDTO) {
+        return this.doPut<VendorSurveyCreateOrUpdateResponseDTO>('sm/saveSurveyRecord', params);
+    }
+
+    getCurrentRating(request: BaseSupplierRequestDTO) {
+        return this.doPut<SupplierRatingDTO>('SupplierPerformance/getCurrentRatings', request);
+    }
+
+    getSMRatingHistory(params: SupplierRatingHistoryRequestDTO) {
+        return this.doPut<SupplierRatingListDTO>('SupplierPerformance/getRatingHistory', params);
+    }
+
+    getSupplierAuditList(params: BaseSupplierHistoryRequestDTO) {
+        return this.doPut<BaseSupplierHistoryListResponseDTO>('sm/supplierHistory', params).pipe(map(response => response.body));
+    }
+
+    getSupplierProcessCapabilitiesForHist(params: BaseSupplierChildHistoryRequestDTO) {
+        return this.doPut<BaseSupplierHistoryListResponseDTO>('sm/supplierProcessCapability/history', params).pipe(map(response => response.body));
+    }
+
+    getPartStatusBySupplierRevision(params: BaseSupplierChildHistoryRequestDTO) {
+        return this.doPut<BaseSupplierHistoryListResponseDTO>('sm/getPartStatusBySupplierRevision', params).pipe(map(response => response.body));
+    }
+
+    getSupplierAddressBySupplierRevision(params: BaseSupplierChildHistoryRequestDTO) {
+        return this.doPut<BaseSupplierHistoryListResponseDTO>('sm/supplierAddress/history', params).pipe(map(response => response.body));
+    }
+
+    getSupplierReportSetupBySupplierRevision(params: BaseSupplierChildHistoryRequestDTO) {
+        return this.doPut<BaseSupplierHistoryListResponseDTO>('sm/supplierReportSetup/history', params).pipe(map(response => response.body));
+    }
+
+    getSupplierStatusHistBySupplierRevision(params: BaseSupplierChildHistoryRequestDTO) {
+        return this.doPut<BaseSupplierHistoryListResponseDTO>('sm/supplierStatus/history', params).pipe(map(response => response.body));
+    }
+
+    getCommodityStatusBySupplierRevision(params: BaseSupplierChildHistoryRequestDTO) {
+        return this.doPut<BaseSupplierHistoryListResponseDTO>('sm/getCommodityStatusBySupplierRevision', params).pipe(map(response => response.body));
+    }
+
+    getSupplierCurrentRatingBySupplierRevision(params: BaseSupplierChildHistoryRequestDTO) {
+        return this.doPut<BaseSupplierHistoryListResponseDTO>('sm/currentRating/history', params).pipe(map(response => response.body));
+    }
+
+    getDocumentsForSupplierRevision(params: BaseSupplierChildHistoryRequestDTO) {
+        return this.doPut<BaseSupplierHistoryListResponseDTO>('sm/getDocumentsForSupplierRevision', params).pipe(map(response => response.body));
+    }
+
+    getSupplierSurveyResultsBySupplierRevision(params: BaseSupplierChildHistoryRequestDTO) {
+        return this.doPut<BaseSupplierHistoryListResponseDTO>('sm/surveyResults/history', params).pipe(map(response => response.body));
+    }
+
+    getSubtiersForSupplierRevision(params: BaseSupplierChildHistoryRequestDTO) {
+        return this.doPut<BaseSupplierHistoryListResponseDTO>('sm/getSubtiersForSupplierRevision', params).pipe(map(response => response.body));
+    }
+
+    getPartCertificationBySupplierRevision(params: BaseSupplierChildHistoryRequestDTO) {
+        return this.doPut<BaseSupplierHistoryListResponseDTO>('sm/getPartCertificationBySupplierRevision', params).pipe(map(response => response.body));
+    }
+
+    reactivateSmAddress(params: SiteDetailsReactivateRequestDTO) {
+        return this.doPut<SiteDetailsCreateOrUpdateResponseDTO>('sm/reactivateSiteDetails', params);
     }
 }
 
