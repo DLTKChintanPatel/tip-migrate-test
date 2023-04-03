@@ -15,6 +15,7 @@ import { TipAttachmentBarModule } from "../../tipBasicComponents/tip-attachment-
 import { ReassigneeFindFormModule } from "../../common/findFormAngular/reassigneeFindForm/reassigneeFindForm.module";
 import { TipValidationTypeInfoModule } from "../../tipBasicComponents/tip-validation-type-info/tip-validation-type-info.module";
 import { DataSegmentFindFormModule } from "../../common/findFormAngular/dataSegmentFindForm/dataSegmentFindForm.module";
+import { CaSupplierRecoveryPopUpModule } from "../caSupplierRecoveryPopUp/caSupplierRecoveryPopUp.module";
 
 @NgModule({
   imports: [
@@ -32,6 +33,7 @@ import { DataSegmentFindFormModule } from "../../common/findFormAngular/dataSegm
     TipZoomMemoFormModule,
     DxTextBoxModule,
     DxHtmlEditorModule,
+    CaSupplierRecoveryPopUpModule,
     UIRouterModule.forChild({
       states: [
         caCauseCorrectiveActionState
