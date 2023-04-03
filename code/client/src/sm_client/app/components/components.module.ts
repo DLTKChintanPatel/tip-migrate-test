@@ -146,6 +146,7 @@ import { SpecificCalibrationModule } from "./codeMaintenance/specificCalibration
 import { SnParamsModule } from "./serializedTestInspection/snModuleSetup/snParamsAngular/snParams.module";
 import { SourceInspectionModule } from "./sourceInspection/sourceInspection.module";
 import { GtMasterModule } from "./codeMaintenance/gtMaster/gtMaster.module";
+import { TmPersonnelToSkillRelationModule } from "./trainingManagement/tmProcess/tmPersonnelToSkillRelation/tmPersonnelToSkillRelation.module";
 
 @NgModule({
   imports: [
@@ -300,6 +301,7 @@ import { GtMasterModule } from "./codeMaintenance/gtMaster/gtMaster.module";
     SourceInspectionModule,
     LogEventsModule,
     GtMasterModule,
+    TmPersonnelToSkillRelationModule,
   ],
   entryComponents: []
 })

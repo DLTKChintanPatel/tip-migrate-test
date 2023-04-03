@@ -64,7 +64,7 @@ import './accessControl/accessControl';
 // import './codeMaintenance/dmType/dmType';
 import './trainingManagement/trainingManagement';
 // import './trainingManagement/tmProcess/tmSkillLevel/tmSkillLevel';
-import './trainingManagement/tmProcess/tmPersonnelToSkillRelation/tmPersonnelToSkillRelation';
+// import './trainingManagement/tmProcess/tmPersonnelToSkillRelation/tmPersonnelToSkillRelation';
 import './auditAdministration/amCommonCriteria/amCommonCriteria';
 // import './auditAdministration/auditObjectiveComments/auditObjectiveComments';
 // import './auditAdministration/amPassFailCode/amPassFailCode';
@@ -266,7 +266,7 @@ export default angular.module('app.components', [
     // 'app.chlettertype',
     // 'app.chreports',
     // 'app.tmskilllevel',
-    'app.tmpersonneltoskillrelation',
+    // 'app.tmpersonneltoskillrelation',
     // chEscalation.name,
     //'app.dmheaderpage',
     'app.gtprocess',
