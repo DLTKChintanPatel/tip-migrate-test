@@ -2669,6 +2669,7 @@ import {updateGSerialAssignResponse} from "./dto/updateGSerialAssignResponse.mod
 import {TraceableIndenturedViewRequestDTO} from "./dto/traceableIndenturedViewRequestDTO.model";
 import {TraceableIndenturedViewResponseDTO} from "./dto/traceableIndenturedViewResponseDTO.model";
 import {TraceableIndenturedListsResponseDTO} from "./dto/traceableIndenturedListsResponseDTO.model";
+import { Ca6MPopupDataDTO } from './dto/ca6MPopupDataDTO.model';
 
 
 const HTTP = new WeakMap();
@@ -9149,6 +9150,14 @@ export class AngularDataService {
 
     getCaTypesListForCaGeneration(params: CaTypesForAmRequestDTO) {
         return this.doPut<CaTypesResponseDTO>('ca/getCATypesToGenerateCAFromAM', params);
+    }
+
+    saveCa6MPopupData(params: Ca6MPopupDataDTO) {
+        return this.doPut<BaseDTO>("ca/saveCa6MPopupData", params);
+    }
+
+    getCa6MPopupData(params: CaClsLetterRequestDTO) {
+        return this.doPut<Ca6MPopupDataDTO>("ca/getCa6MPopupData", params);
     }
 
     getMonthlyResultsLists(params: SupplierMonthlyResultRequestDTO) {

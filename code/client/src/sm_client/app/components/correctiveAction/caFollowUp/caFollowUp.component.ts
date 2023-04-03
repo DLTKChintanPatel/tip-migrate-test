@@ -1,8 +1,9 @@
+import $log from 'hlog';
+import lodash from "lodash";
+import { Ca6mPopUpComponent } from './../ca6mPopUp/ca6mPopUp.component';
 import { AfterViewInit, ChangeDetectorRef, Component, OnDestroy, OnInit, QueryList, ViewChild, ViewChildren } from "@angular/core";
 import { StateParams } from "@uirouter/core";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
-import $log from 'hlog';
-import lodash from "lodash";
 import { CorrectiveActionCommonController } from "../correctiveActionCommon.controller";
 import { CorrectiveActionDomain, ExtendedCaRecord } from "../correctiveAction.domain";
 import { NotificationService } from "src/sm_client/app/common/notification/notification.svc";
@@ -24,7 +25,6 @@ import { GStandardText } from "src/sm_client/app/common/dataservice/domain/gStan
 import { TipGridConfig } from "../../tipBasicComponents/grid/grid.types";
 import { uiLayoutUtils } from "src/sm_client/app/utils/uiLayoutUtils";
 import { TipQaUiElement, TipQaUiElementId, TipQaUiEvent } from "../../tipBasicComponents/tip-qa-ui/tip-qa-ui.types";
-import supplierManagement from "../../supplierManagement/supplierManagement";
 import { hideModal, showModal } from "src/sm_client/app/utils/htmlComponentUtils";
 import { isNullOrEmpty } from "src/sm_client/app/utils/objectUtils";
 import { listNullOrEmpty } from "src/sm_client/app/utils/listUtils";
@@ -89,6 +89,10 @@ export class CaFollowUpComponent extends CorrectiveActionCommonController implem
 	@ViewChild(ReassigneeFindFormComponent) set reassignFindFormInit(element: ReassigneeFindFormComponent) {
 		this.reassignFindForm.componentSetter(element);
 	}
+    ca6mPopUpFindForm = new LazyLoadedChildHelper<Ca6mPopUpComponent>();
+    @ViewChild(Ca6mPopUpComponent) set ca6mPopUpFindFormInit(element: Ca6mPopUpComponent) {
+        this.ca6mPopUpFindForm.componentSetter(element);
+    }
 	@ViewChild("standardTextAttachment") standardTextAttachment: TipAttachmentBarComponent;
 	@ViewChild("standardTextComments") standardTextComments: DxHtmlEditorComponent;
 	@ViewChild('forceLoginIdListGrid') forceLoginIdListGrid: GridComponent;
@@ -1667,16 +1671,19 @@ export class CaFollowUpComponent extends CorrectiveActionCommonController implem
     }
 
 	showFlwPopUp() {
-	// need to add this code once migration of Ca6mpopup completed.
-    //     if (this.caData.caTypes.typeFlwPopup != null && this.caData.caTypes.typeFlwPopup > 0) {
-    //         if (this.caData.caTypes.typeFlwPopup == 81) {
-    //             this.ca6mPopUpLoaded = true;
-    //             setTimeout(() => {
-    //                 angular.element('#ca6mPopUpForm').modal('show');
-    //                 openCa6mPopUp(this, false);
-    //             }, 0);
-    //         }
-    //     }
+        if (this.caData.caTypes.typeFlwPopup != null && this.caData.caTypes.typeFlwPopup > 0) {
+            if (this.caData.caTypes.typeFlwPopup == 81) {
+                let params = {
+                    "isStatusViewOnly": this.isStatusViewOnly,
+                    "caRecord": this.caRecord,
+                    "caLineItem": this.caLineItem
+                };
+
+                this.ca6mPopUpFindForm.loadComponent().then((element) => {
+                    element.openCa6mPopUp(params);
+                 });
+            }
+        }
      }
 
 	 cleanup(eventType?: CleanUpEvents, transitionInfo?: StateTransitionInfo): boolean {

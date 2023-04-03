@@ -15,6 +15,7 @@ import { DataSegmentFindFormModule } from "../../common/findFormAngular/dataSegm
 import { ReassigneeFindFormModule } from "../../common/findFormAngular/reassigneeFindForm/reassigneeFindForm.module";
 import { DxHtmlEditorModule, DxTextBoxModule } from "devextreme-angular";
 import { TipZoomMemoFormModule } from "../../common/tipZoomMemoForm/tipZoomMemoForm.module";
+import { Ca6mPopUpModule } from "../ca6mPopUp/ca6mPopUp.module";
 
 @NgModule({
   imports: [
@@ -31,6 +32,7 @@ import { TipZoomMemoFormModule } from "../../common/tipZoomMemoForm/tipZoomMemoF
     ReassigneeFindFormModule,
     TipZoomMemoFormModule,
     DxTextBoxModule,
+    Ca6mPopUpModule,
     DxHtmlEditorModule,
     UIRouterModule.forChild({
       states: [
