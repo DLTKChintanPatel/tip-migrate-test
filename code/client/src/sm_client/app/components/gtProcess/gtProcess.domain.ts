@@ -20,6 +20,9 @@ import { GtCalRecord } from '../../common/dataservice/domain/gtCalRecord.model';
 import { NcPwadmin } from '../../common/dataservice/domain/ncPwadmin.model';
 import { GtType } from '../../common/dataservice/domain/gtType.model';
 import { TipEmailReportComponent } from '../tipBasicComponents/tip-email-report/tip-email-report.component';
+import { GtCalResult } from '../../common/dataservice/domain/gtCalResult.model';
+import { GtProcCalibResultsResponseDTO } from '../../common/dataservice/dto/gtProcCalibResultsResponseDTO.model';
+import { GtUpdateCaliResultsRequestObj } from '../../common/dataservice/dto/gtUpdateCaliResultsRequestObj.model';
 
 
 
@@ -30,6 +33,10 @@ export type GtProcessDomainEventTypes = DomainEventTypes | 'GT_PROCESS_CHANGED'
 | 'CANCEL_DATA'
 | 'LANGUAGE_READY'
 | 'SAVE_DATA';
+
+export type GtCalResultExt = GtCalResult & {
+    memoText?: string;
+};
 
 @Injectable({
   providedIn: 'root',

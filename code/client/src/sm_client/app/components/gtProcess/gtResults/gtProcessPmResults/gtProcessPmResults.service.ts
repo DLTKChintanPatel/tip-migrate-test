@@ -14,7 +14,6 @@ import { GtProcCalibResultsResponseDTO } from "src/sm_client/app/common/dataserv
 import { GtUpdateCaliResultsRequestDTO } from "src/sm_client/app/common/dataservice/dto/gtUpdateCaliResultsRequestDTO.model";
 import { MemoRequestDTO } from "src/sm_client/app/common/dataservice/dto/memoRequestDTO.model";
 import { MemoResponseDTO } from "src/sm_client/app/common/dataservice/dto/memoResponseDTO.model";
-import { StandardToolUsedHistoryResponseDTO } from "src/sm_client/app/common/dataservice/dto/standardToolUsedHistoryResponseDTO.model";
 import { StandardToolUsedResponseList } from "src/sm_client/app/common/dataservice/dto/standardToolUsedResponseList.model";
 
 @Injectable({
@@ -33,16 +32,6 @@ export class GtProcessPmResultsService {
 
     getGtStdToolsUsed(request: GtProcCalibPmResultsRequestDTO): Observable<StandardToolUsedResponseList> {
         return this.angularDataService.getGtStdToolsUsed(request)
-            .pipe(map(response => response.body));
-    }
-
-    getGtStdToolsUsedHistoryList(request: GtProcCalibPmResultsRequestDTO): Observable<StandardToolUsedHistoryResponseDTO> {
-        return this.angularDataService.getGtStdToolsUsedHistoryList(request)
-            .pipe(map(response => response.body));
-    }
-
-    getMemoText(request: MemoRequestDTO, hideLoadPanal?: boolean): Observable<MemoResponseDTO> {
-        return this.angularDataService.getMemo(request, hideLoadPanal)
             .pipe(map(response => response.body));
     }
 

@@ -1,3 +1,4 @@
+<!-- --ignore-html-conversion -->
 <div class=" white-bk" style="padding:20px">
     <div class="row margin-btn-rows">
         <div class="col-md-12">
@@ -18,7 +19,7 @@
                 <legend class="scheduler-border" attr.title="vari[0].STANDARD_TOOL_NUMBERS">{{vari[0].STANDARD_TOOL_NUMBERS}}</legend>
                 <div class="row">
                     <div class="col-md-12">
-                        <button class="btn btn-md btn-default" [hidden]="userData.consolidatedSecurityGroup.allowAcAuditTrail === 'F'" (click)="openStdToolNumAuditTrail()" [disabled] = "!domain.gtSelectRow || !domain.gtSelectRow.businessUnit">{{vari[0].AUDIT_TRAIL}}</button>
+                        <button class="btn btn-md btn-default" [hidden]="userData.consolidatedSecurityGroup.allowAcAuditTrail === 'F'" (click)="openStdToolNumAuditTrail(parentScope)" [disabled] = "!domain.gtSelectRow || !domain.gtSelectRow.businessUnit">{{vari[0].AUDIT_TRAIL}}</button>
                         <button class="btn btn-md btn-default" (click)="openAssetNumberFindFormModalMutiple()" [disabled]="isReadOnlyOrNoEditClsAccess()">{{vari[0].INSERT_MULTIPLE}}</button>
                         <div class="pull-right">
                             <button class="btn" attr.title="{{vari[0].NEW}}" [disabled]="isReadOnlyOrNoEditClsAccess()" (click)="addSingleToolRecord()">
@@ -58,16 +59,14 @@
     <div class="row margin-btn-rows">
         <div class="col-md-12">
             <label>{{ vari[0].INSPECTORS_REMARKS }}</label>
-            <!-- <div id="inspRemarkContainer" dx-html-editor="getEditorConfig()"
-            (focus)="helpModalListener(vari[0].INSPECTORS_REMARKS, 'Inspectors_Remarks', '8daed493c93c802795a31975c902830ef5a54763e2252870c1a1bfb3289d3252:0')" ></div> -->
+            
             <dx-html-editor #inspRemarkContainer
                 [(value)]="currentCalibRec.remarkText"
                 [readOnly]="isReadOnlyOrNoEditClsAccess()"
                 [disabled]="false"
                 (focus)="helpModalListener(vari[0].INSPECTORS_REMARKS, 'Inspectors_Remarks', '8daed493c93c802795a31975c902830ef5a54763e2252870c1a1bfb3289d3252:0')">
             </dx-html-editor>
-            <!-- <attachmentbar class="dropdown" settings="inspectorsRemarksSettings" save-parent="inspectorsRemarksSaveEvent(attachmentGrp)"
-            (focus)="helpModalListener(vari[0].INSPECTORS_REMARKS, 'Inspectors_Remarks', '8daed493c93c802795a31975c902830ef5a54763e2252870c1a1bfb3289d3252:1')"></attachmentbar> -->
+            
             <tip-attachment-bar #inspectorRemarks
                 class="dropdown"
                 [vari]="vari"
@@ -94,6 +93,7 @@
 <tip-location-find-form [lang]='vari[0]' *ngIf="locationFindFormCompnent.componentLoaded" (onOkClicked)="locationFindFormGridClickOK($event)"></tip-location-find-form>
 <tip-supplier-find-form [lang]="vari[0]" *ngIf="supplierFindFormComponent.componentLoaded" (onOkClicked)="supplierFindFormGridClickOK($event)"></tip-supplier-find-form>
 <tip-info-drill-down [lang]="vari[0]" *ngIf="infoDrillDownComponent.componentLoaded" style="z-index: 1070;"></tip-info-drill-down>
+<tip-download-file [vari]="vari[0]"></tip-download-file>
 <!-- Reassign and Find Assignee model -->
 <tip-reassignee-find-form [lang]='vari[0]' *ngIf="reassigneeFindFormComponent.componentLoaded" fromModuleScreen="GT_PROCESS" [parentScope]="parentScope" (onReassign)="setValueFromAssigneeFindForm($event)"></tip-reassignee-find-form>
 
@@ -202,7 +202,7 @@
                 <h5 class="modal-title text-center">{{vari[0].CALIBRATION_LABEL_OPTION}}</h5>
                 <div class="modal-title text-right">
                     <button type="button" class="btn-sm" data-dismiss="modal">{{vari[0].CANCEL}}</button>
-                    <button type="button" class="btn-sm btn-primary" (click)="printLabel()">
+                    <button type="button" class="btn-sm btn-primary" (click)="printCsvLabel()"> <!-- previously printLabel() -->
                         <i class="glyphicon glyphicon-download-alt noMargin"></i>
                     </button>
                 </div>
@@ -235,17 +235,17 @@
 <ng-template #assetNumberViewTemplate let-options="options">
     <div class="cell-findform-editbox">
         {{options.value}}
-        <i *ngIf="showFindFormEllipsis(options.data)" class="fa fa-ellipsis-v absolute-icon-middle-right"
+        <i class="fa fa-ellipsis-v absolute-icon-middle-right"
             (click)="openAssetNumberFindFormModal(options.rowIndex)"></i>
     </div>
 </ng-template>
 
 <ng-template #assetNumberEditTemplate let-options="options" class="cell-findform-editbox">
     <div class="cell-findform-editbox">
-        <dx-text-box [value]="options.data.toolNum" [maxLength]="8"
+        <dx-text-box [value]="options.data.toolNum" [maxLength]="8" (onValueChanged)="onAssetNumberValueChanged($event,options)"
             [inputAttr]="{'style': 'text-transform: uppercase'}">
         </dx-text-box>
-        <i *ngIf="showFindFormEllipsis(options.data)" class="fa fa-ellipsis-v absolute-icon-middle-right"
+        <i class="fa fa-ellipsis-v absolute-icon-middle-right"
             (click)="openAssetNumberFindFormModal(options.rowIndex)"></i>
     </div>
 </ng-template>

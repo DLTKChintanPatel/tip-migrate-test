@@ -16,6 +16,7 @@ import { TipInfoDrilldownModule } from "../../../common/tipInfoDrilldown/tipInfo
 import { AssetNumberFindFormModule } from "../../../common/findFormAngular/assetNumberFindForm/assetNumberFindForm.module";
 import { ReassigneeFindFormModule } from "../../../common/findFormAngular/reassigneeFindForm/reassigneeFindForm.module";
 import { GtProcessPmResultsComponent } from "./gtProcessPmResults.component";
+import { MaintenanceDetailsModule } from "../../../gageAndTool/common/maintenanceDetails-angular/maintenanceDetails.module";
 
 @NgModule({
     imports: [
@@ -38,6 +39,7 @@ import { GtProcessPmResultsComponent } from "./gtProcessPmResults.component";
         SupplierFindFormModule,
         TipInfoDrilldownModule,
         ReassigneeFindFormModule,
+        MaintenanceDetailsModule,
     ],
     declarations: [GtProcessPmResultsComponent],
 })

@@ -331,7 +331,7 @@ export class GtProcessListComponent extends GtProcessCommonController implements
             e.component.beginUpdate();
             superOnContentReady( e );
             let dataGrid: dxDataGrid = this.gtProcessDataGrid.getGridInstance();
-
+            let self = this;
             let filter = dataGrid.getCombinedFilter();
             $log.info( 'filter', filter );
             let sortOptions = dataGrid.getDataSource() ? dataGrid.getDataSource().sort() : null;
@@ -352,8 +352,8 @@ export class GtProcessListComponent extends GtProcessCommonController implements
                 this.domain.gtMapSource.load()
                     .done( function ( items ) {
                         $log.info( 'My filtered datasource', items );
-                        this.domain.currentGtGridResults = items;
-                        this.domain.currentGtRecordIndex = this.domain.currentGtGridResults.indexOf(this.domain.gtSelectRow);
+                        self.domain.currentGtGridResults = items;
+                        self.domain.currentGtRecordIndex = self.domain.currentGtGridResults.indexOf(self.domain.gtSelectRow);
                     } );
             } else {
                 this.domain.currentGtRecordIndex = this.domain.currentGtGridResults.indexOf(this.domain.gtSelectRow);
