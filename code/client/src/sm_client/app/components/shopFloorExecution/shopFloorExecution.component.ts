@@ -7886,7 +7886,8 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
     }
 
     checkTraceability(): void {
-        if (this.userData.businessUnitObj.gBusinessUnitExt.sfeClockOnAutoPrompt === "T" && this.doesUserHaveSkill()) {
+        if (this.userData && this.userData.businessUnitObj && this.userData.businessUnitObj.gBusinessUnitExt &&
+            this.userData.businessUnitObj.gBusinessUnitExt.sfeClockOnAutoPrompt === "T" && this.doesUserHaveSkill()) {
             this.tipSfeClockComponent.runClockOn(this.userData.loginId, this.domain, this.userData).then(result => {
                 $log.info("checkTraceabilityClockOnCheck", result.clockedOn);
                 if (result.lessSerialValidationFailed) {
