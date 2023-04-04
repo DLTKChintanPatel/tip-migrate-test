@@ -1,8 +1,4 @@
 <!-- --ignore-html-conversion -->
-<!-- <div class="white-bk">
-    <tip-code-maintenance-tabs [lang]="vari[0]" [tabInfoList]="domain.getTabInfoList()">
-    </tip-code-maintenance-tabs>
-</div> -->
 <div id="print-view-container">
     <div class="Header-drawable-wrapper">
         <div id="dashboardSfeSummary" class="white-bk" style="display: block;">
@@ -31,8 +27,18 @@
                             [stateGenericName]="workAssignmentsGridGenericName"
                             [lang]="vari[0]"
                             [gridHelper]="workAssignmentsGridHelper"
+                            [templates]="[
+                                {
+                                    templateName: 'operatorAssignedViewTemplate',
+                                    template: operatorAssignedViewTemplate
+                                },
+                                {
+                                    templateName: 'workAssignmentsWorkOrderViewTemplate',
+                                    template: workAssignmentsWorkOrderViewTemplate 
+                                },
+                            ]"
                         >
-                    </tip-grid-angular>
+                        </tip-grid-angular>
                     </div>
                 </div>
             </div>
@@ -48,7 +54,22 @@
                             [results]="operatorGridData"
                             [stateGenericName]="sfeDashboardGridGenericName"
                             [lang]="vari[0]" 
-                            [gridHelper]="sfeDashboardGridHelper">
+                            [gridHelper]="sfeDashboardGridHelper"
+                            [templates]="[
+                                {
+                                    templateName: 'operatorIdViewTemplate',
+                                    template: operatorIdViewTemplate
+                                },
+                                {
+                                    templateName: 'operatorStatusWorkOrderViewTemplate',
+                                    template: operatorStatusWorkOrderViewTemplate
+                                },
+                                {
+                                    templateName: 'operatorStatusPercentageConsumedViewTemplate',
+                                    template: operatorStatusPercentageConsumedViewTemplate
+                                }
+                            ]"
+                        >
                         </tip-grid-angular>
                     </div>
                 </div>
@@ -77,8 +98,18 @@
                             [stateGenericName]="recentActivityGridGenericName"
                             [lang]="vari[0]" 
                             [gridHelper]="recentActivityGridHelper"
+                            [templates]="[
+                                {
+                                    templateName: 'recentActivityWorkOrderViewTemplate',
+                                    template: recentActivityWorkOrderViewTemplate
+                                },
+                                {
+                                    templateName: 'recentActivityPercentageConsumedViewTemplate',
+                                    template: recentActivityPercentageConsumedViewTemplate
+                                }
+                            ]"
                         >
-                    </tip-grid-angular>
+                        </tip-grid-angular>
                     </div>
                 </div>
             </div>
@@ -95,6 +126,12 @@
                             [stateGenericName]="ncActivityGridGenericName"
                             [lang]="vari[0]"
                             [gridHelper]="ncActivityGridHelper"
+                            [templates]="[
+                                {
+                                    templateName: 'ncNumberViewTemplate',
+                                    template: ncNumberViewTemplate
+                                }
+                            ]"
                         >
                         </tip-grid-angular>
                     </div>
@@ -118,14 +155,12 @@
                     </div>
                 </div>
             </div>
-
             <br>
         </div>
     </div>
 </div>
 
-
-<ng-template #operatorStatusOperatorViewTemplate let-options="options">
+<ng-template #operatorIdViewTemplate let-options="options">
     <div class="cell-findform-editbox">
         {{options.data.operator ? options.data.operator : 'Unassgined'}}
         <i class="glyphicon glyphicon-user pull-right show-pointer"></i>
@@ -135,25 +170,47 @@
 <ng-template #operatorStatusWorkOrderViewTemplate let-options="options">
     <div class="cell-findform-editbox">
         {{options.data.workOrder}}
-        <i class="glyphicon glyphicon-info-sign pull-right" style="cursor: pointer" 
+        <i class="glyphicon glyphicon-info-sign pull-right" style="cursor: pointer"
             (click)="navigateToScreen(userData.businessUnit, 'app.shopfloorexecution.sfelist', getWorkOrderTemplateParams(options.data.workOrder))"
         ></i>
+    </div>
+</ng-template>
+
+<ng-template #operatorStatusPercentageConsumedViewTemplate let-options="options">
+    <div [ngClass]="{'tip-red-background': options.data.timeSpentPercentage > 100, 
+                     'tip-yellow-background': options.data.timeSpentPercentage >= 90 && options.data.timeSpentPercentage < 100,
+                     'tip-green-background': options.data.timeSpentPercentage < 90
+                    }"
+    >
+        {{options.data.timeSpentPercentage}}%
+    
     </div>
 </ng-template>
 
 <ng-template #recentActivityWorkOrderViewTemplate let-options="options">
     <div class="cell-findform-editbox">
         {{options.data.workOrder}}
-        <i class="glyphicon glyphicon-info-sign pull-right" style="cursor: pointer" 
+        <i class="glyphicon glyphicon-info-sign pull-right" style="cursor: pointer"
             (click)="navigateToScreen(userData.businessUnit, 'app.shopfloorexecution.sfelist', getWorkOrderTemplateParams(options.data.workOrder))"
         ></i>
+    </div>
+</ng-template>
+
+<ng-template #recentActivityPercentageConsumedViewTemplate let-options="options">
+    <div [ngClass]="{'tip-red-background': options.data.timeSpentPercentage > 100, 
+                     'tip-yellow-background': options.data.timeSpentPercentage >= 90 && options.data.timeSpentPercentage < 100,
+                     'tip-green-background': options.data.timeSpentPercentage < 90
+                    }"
+    >
+        {{options.data.timeSpentPercentage}}%
+    
     </div>
 </ng-template>
 
 <ng-template #ncNumberViewTemplate let-options="options">
     <div class="cell-findform-editbox">
         {{options.data.ncNumber}}
-        <i class="glyphicon glyphicon-info-sign pull-right" style="cursor: pointer" 
+        <i class="glyphicon glyphicon-info-sign pull-right" style="cursor: pointer"
             (click)="navigateToScreen(options.data.businessUnit, 'app.nonconformance.nclist', getNcNumberTemplateParams(options.data.ncNumber))">
         </i>
     </div>
@@ -161,15 +218,25 @@
 
 <ng-template #operatorAssignedViewTemplate let-options="options">
     <div class="cell-findform-editbox">
-        {{options.data.operator}}
-        <i class="glyphicon glyphicon-info-sign pull-right" style="cursor: pointer" 
-            (click)="navigateToScreen(options.data.businessUnit, 'app.nonconformance.nclist', getNcNumberTemplateParams(options.data.ncNumber))">
-        </i>
+        <span *ngIf="options.data.operator">
+            {{options.data.operator}}
+            <i  class="glyphicon glyphicon-erase pull-right" style="cursor: pointer"
+                (click)="clearOperatorInWorkAssignmentGrid(options.data.workOrderOperationStepsPk)">
+            </i>
+        </span>
+        <i *ngIf="options.data.isHeader !== 'T'" class="fa fa-ellipsis-v pull-right cell-findform" (click)="openSkillPersonnelFindFormModal(options.data.workOrderOperationStepsPk)"></i>
     </div>
 </ng-template>
 
+<ng-template #workAssignmentsWorkOrderViewTemplate let-options="options">
+    <div class="cell-findform-editbox">
+        {{options.data.workOrder}}
+        <i class="glyphicon glyphicon-info-sign pull-right" style="cursor: pointer"
+            (click)="navigateToScreen(userData.businessUnit, 'app.shopfloorexecution.sfelist', getWorkOrderTemplateParams(options.data.workOrder))"
+        ></i>
+    </div>
+</ng-template>
 
-
-
-
-
+<tip-skill-personnel-find-form [lang]="vari[0]" *ngIf="skillPersonnelFindForm.componentLoaded" (onOkClicked)="skillPersonnelFindFormGridClickOK($event)"></tip-skill-personnel-find-form>
+<tip-info-drill-down [lang]="vari[0]" *ngIf="infoDrillDown.componentLoaded" ></tip-info-drill-down>
+<!-- TODO -->

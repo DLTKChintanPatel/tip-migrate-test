@@ -57,17 +57,7 @@ export class SfeDashboardService {
                 "alignment":    'center',
                 "dataField":    'operator',
                 "caption":      lang.OPERATOR_ID,
-                // "cellTemplate": (container, options) => {//TODO
-                //     let operator = options.data.operator;
-                //     if (operator === null) {
-                //         operator = 'Unassgined';
-                //         container.append(`${operator} `);
-                //         container.append($compile(`<i class="glyphicon glyphicon-user pull-right show-pointer"></i>`)($scope));
-                //     } else {
-                //         container.append(`${options.data.operator} `);
-                //         container.append($compile(`<i class="glyphicon glyphicon-user pull-right show-pointer"></i>`)($scope));
-                //     }
-                // }
+                "cellTemplate": "operatorIdViewTemplate"
             },
             {
                 "alignment": 'center',
@@ -85,26 +75,8 @@ export class SfeDashboardService {
                 "alignment":    'center',
                 "dataField":    'workOrder',
                 "caption":      lang.WORK_ORDER,
-                // "cellTemplate": (container, options) => { //TODO
-                //     container.append(options.data.workOrder);
-                //     if (options.data.workOrder) {
-                //         $('<i/>')
-                //             .addClass('glyphicon glyphicon-info-sign pull-right')
-                //             .attr('style', 'cursor: pointer')
-                //             .click(() => {
-                //                 let params = {
-                //                     "QEValue":  options.data.workOrder,
-                //                     "QEChoice": "WO"
-                //                 };
-                //                 let navigateToState = 'app.shopfloorexecution.sfelist';
-                //                 params.menuAccessMap = 'SFEfrmSfeProcess822';
-                //                 thisSvc.navigateToScreen(self, self.userData.businessUnit, navigateToState, params);
-                //             })
-                //             .appendTo(container);
-                //     }
-                // }
+                "cellTemplate": "operatorStatusWorkOrderViewTemplate"
             },
-
             {
                 "alignment": 'center',
                 "dataField": 'partNumber',
@@ -140,19 +112,7 @@ export class SfeDashboardService {
                 "alignment":    'center',
                 "dataField":    'timeSpentPercentage',
                 "caption":      lang.PERCENTAGE_CONSUMED,
-                "cellTemplate": function ( container, options ) { //TODO
-                    container[0].innerText = options.data.timeSpentPercentage;
-                    if (options.data.timeSpentPercentage > '100') {
-                        container.addClass('tip-red-background');
-                        container[0].innerText = options.data.timeSpentPercentage + "%";
-                    } else if (options.data.timeSpentPercentage >= '90' && options.data.timeSpentPercentage < 100)  {
-                        container.addClass('tip-yellow-background');
-                        container[0].innerText = options.data.timeSpentPercentage + "%";
-                    } else if (options.data.timeSpentPercentage < 90 ) {
-                        container.addClass('tip-green-background');
-                        container[0].innerText = options.data.timeSpentPercentage + "%";
-                    }
-                }
+                "cellTemplate": "operatorStatusPercentageConsumedViewTemplate"
             },
             {
                 "alignment": 'center',
@@ -200,24 +160,7 @@ export class SfeDashboardService {
                 "alignment":    'center',
                 "dataField":    'workOrder',
                 "caption":      lang.WORK_ORDER,
-                // "cellTemplate": (container, options) => { //TODO
-                //     container.append(options.data.workOrder);
-                //     if (options.data.workOrder) {
-                //         $('<i/>')
-                //             .addClass('glyphicon glyphicon-info-sign pull-right')
-                //             .attr('style', 'cursor: pointer')
-                //             .click(() => {
-                //                 let params = {
-                //                     "QEValue":  options.data.workOrder,
-                //                     "QEChoice": "WO"
-                //                 };
-                //                 let navigateToState = 'app.shopfloorexecution.sfelist';
-                //                 params.menuAccessMap = 'SFEfrmSfeProcess822';
-                //                 thisSvc.navigateToScreen(self, options.data.businessUnit, navigateToState, params);
-                //             })
-                //             .appendTo(container);
-                //     }
-                // }
+                "cellTemplate": "recentActivityWorkOrderViewTemplate"
             },
             {
                 "alignment": 'center',
@@ -233,19 +176,7 @@ export class SfeDashboardService {
                 "alignment":    'center',
                 "dataField":    'timeSpentPercentage',
                 "caption":      lang.PERCENTAGE_CONSUMED,
-                "cellTemplate": function ( container, options ) { //TODO
-                    container[0].innerText = options.data.timeSpentPercentage;
-                    if (options.data.timeSpentPercentage > '100') {
-                        container.addClass('tip-red-background');
-                        container[0].innerText = options.data.timeSpentPercentage + "%";
-                    } else if (options.data.timeSpentPercentage >= '90' && options.data.timeSpentPercentage < 100)  {
-                        container.addClass('tip-yellow-background');
-                        container[0].innerText = options.data.timeSpentPercentage + "%";
-                    } else if (options.data.timeSpentPercentage < 90 ) {
-                        container.addClass('tip-green-background');
-                        container[0].innerText = options.data.timeSpentPercentage + "%";
-                    }
-                }
+                "cellTemplate": "recentActivityPercentageConsumedViewTemplate"
             },
             {
                 "alignment": 'center',
@@ -263,37 +194,7 @@ export class SfeDashboardService {
                 "alignment":    'center',
                 "dataField":    'ncNumber',
                 "caption":      lang.NONCONFORMANCE_NUMBER,
-                // "cellTemplate": (container, options) => {
-                //     container.append(options.data.ncNumber);
-                //     if (options.data.ncNumber) {
-                //         $('<i/>')
-                //             .addClass('glyphicon glyphicon-info-sign pull-right')
-                //             .attr('style', 'cursor: pointer')
-                //             .click(() => {
-                //                 let params = {
-                //                     "queryType":           "NC",
-                //                     "isEnabledDoneButton": true,
-                //                     "stateToReturn":       'app.dashboard'
-                //                 };
-
-                //                 let cond = {
-                //                     "relation":   "AND",
-                //                     "conditions": [
-                //                         {
-                //                             "columnValue":    115,
-                //                             "operationValue": "3",
-                //                             "criteriaValue":  [ options.data.ncNumber ]
-                //                         }
-                //                     ]
-                //                 };
-                //                 params.conditions = JSON.stringify(cond);
-                //                 let navigateToState = 'app.nonconformance.nclist';
-                //                 params.menuAccessMap = 'NCfrmNcProcess65';
-                //                 thisSvc.navigateToScreen(self, options.data.businessUnit, navigateToState, params);
-                //             })
-                //             .appendTo(container);
-                //     }
-                // }
+                "cellTemplate": "ncNumberViewTemplate"
             },
             {
                 "alignment": 'center',
@@ -396,16 +297,7 @@ export class SfeDashboardService {
                 "alignment":    'center',
                 "dataField":    'operator',
                 "caption":      lang.OPERATOR_ASSIGNED,
-                // "cellTemplate": (container, options) => {
-                //     if (options.data.operator) {
-                //         container.append(`${options.data.operator} `);
-                //         container.append($compile(`<i class="glyphicon glyphicon-erase pull-right" ng-click="vm.clearOperatorInWorkAssignmentGrid(${options.data.workOrderOperationStepsPk})"></i>`)($scope));
-                //     }
-                //     // if (!self.isScreenReadOnly() && options.data.isHeader !== "T") {
-                //     if (options.data.isHeader !== "T") {
-                //         container.append($compile(`<i class="fa fa-ellipsis-v pull-right cell-findform" ng-click="vm.openSkillPersonnelFindFormModal(${options.data.workOrderOperationStepsPk})"></i>`)($scope));
-                //     }
-                // },
+                "cellTemplate": "operatorAssignedViewTemplate"
             },
             {
                 "alignment": 'center',
@@ -421,24 +313,7 @@ export class SfeDashboardService {
                 "alignment":    'center',
                 "dataField":    'workOrder',
                 "caption":      lang.WORK_ORDER,
-                // "cellTemplate": (container, options) => {
-                //     container.append(options.data.workOrder);
-                //     if (options.data.workOrder) {
-                //         $('<i/>')
-                //             .addClass('glyphicon glyphicon-info-sign pull-right')
-                //             .attr('style', 'cursor: pointer')
-                //             .click(() => {
-                //                 let params = {
-                //                     "QEValue":  options.data.workOrder,
-                //                     "QEChoice": "WO"
-                //                 };
-                //                 let navigateToState = 'app.shopfloorexecution.sfelist';
-                //                 params.menuAccessMap = 'SFEfrmSfeProcess822';
-                //                 thisSvc.navigateToScreen(self, options.data.businessUnit, navigateToState, params);
-                //             })
-                //             .appendTo(container);
-                //     }
-                // }
+                "cellTemplate": "workAssignmentsWorkOrderViewTemplate"
             },
             {
                 "alignment": 'center',

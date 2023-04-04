@@ -147,6 +147,7 @@ import { SnParamsModule } from "./serializedTestInspection/snModuleSetup/snParam
 import { SourceInspectionModule } from "./sourceInspection/sourceInspection.module";
 import { GtMasterModule } from "./codeMaintenance/gtMaster/gtMaster.module";
 import { DashboardModule } from "./dashboardAngular/dashboard.module";
+import { SfeDashboardModule } from "./sfeDashboard/angular/sfeDashboard/sfeDashboard.module";
 
 @NgModule({
   imports: [
@@ -302,6 +303,7 @@ import { DashboardModule } from "./dashboardAngular/dashboard.module";
     LogEventsModule,
     GtMasterModule,
     DashboardModule,
+    SfeDashboardModule
   ],
   entryComponents: []
 })

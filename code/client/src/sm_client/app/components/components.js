@@ -139,7 +139,7 @@ import temperatureControlledMaterial from './temperatureControlledMaterial/tempe
 //import aqpReports from './advProductQuality/apqReports/apqReports';
 import apqEscalation from './advProductQuality/apqAdministration/apqGeneral/apqEscalation/apqEscalation';
 // import ipSkipLot from './ipInspectAdministration/ipSkipLot/ipSkipLot';
-import './sfeDashboard/sfeDashboard';
+// import './sfeDashboard/sfeDashboard';
 //import rskReports from './riskManagement/rskReports/rskReports';
 // import failureModeEffects from './failureModeEffects/failureModeEffects';
 // import fmeType from './failureModeEffects/fmeAdministration/moduleSetup/fmeType/fmeType';
@@ -188,7 +188,7 @@ export default angular.module('app.components', [
     // 'dataManager',
     // 'chartWizard',
     // 'app.shopfloorexecution',
-    'app.sfedashboard',
+    // 'app.sfedashboard',
     stepOrderFindFormModule.name, // added to ignore stepOrderFindFormModule not found in ipInspect
     // 'app.fai',
     // serialAssign.name,

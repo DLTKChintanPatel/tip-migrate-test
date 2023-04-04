@@ -6,6 +6,7 @@ import { CustomTabInfoListSettings, GenericCodeMaintenanceUtils } from "src/sm_c
 export type SfeDashboardDomainEventTypes = "";
 
 const AP = new WeakMap();
+const SFEDASH = new WeakMap();
 
 @Injectable({
     providedIn: 'root',
@@ -13,34 +14,17 @@ const AP = new WeakMap();
 
 export class SfeDashboardDomain extends EventQueueService<SfeDashboardDomainEventTypes, any> implements DomainInterface{
     businessUnit: string;
-    customTabSettings: CustomTabInfoListSettings;
-    tabInfoList: TabInfo[];
-    readOnly: boolean;
-    recordEdited: boolean;
-
     allowDashboardConfig: boolean;
     operatorData: any;
+    clicked: any;
     
     constructor() {
         super();
         this.clear();
-        this.customTabSettings = this.getTabSettings();
-        /** First argument in getCustomTabInfoList is the state name from *.state file */
-        this.tabInfoList = GenericCodeMaintenanceUtils.getCustomTabInfoList('app.codemaintenance.sfedashboard', this.customTabSettings);
-    }
-
-    getTabSettings() {
-        return [
-            {
-                title:'QUERY',
-                url:'query',
-                name:'query',
-            },
-        ]
-    }
-
-    getTabInfoList() {
-        return this.tabInfoList;
+        console.log("Domain");
+        this.clicked = false;
+        this.allowDashboardConfig = false;
+        this.clearData();
     }
 
     onBusinessUnitUpdated(userData: any) {
@@ -53,6 +37,35 @@ export class SfeDashboardDomain extends EventQueueService<SfeDashboardDomainEven
 
     clear () {  
 
+    }
+
+    clearData() {
+        SFEDASH.set( this, {} );
+        this.operatorData = {};
+    }
+
+    setCleanStorage(){
+        console.log("Deleted.....");
+        SFEDASH.set(this,{});
+    }
+
+    setFlag(){
+        this.clicked = true;
+        console.log(this.clicked,"setFlag");
+    }
+
+    get isClicked(){
+        return this.clicked;
+    }
+
+    setStoreData(data) {
+        SFEDASH.set(this, data);
+        //this.setCleanStorage1();
+        //console.log(!(WO.get(this)));
+    }
+
+    get queryData(){
+        return SFEDASH.get(this);
     }
 
     setOperatorRecord ( operatorRecord ) {
@@ -70,5 +83,4 @@ export class SfeDashboardDomain extends EventQueueService<SfeDashboardDomainEven
     getOperatorData () {
         return this.operatorData;
     }
-
 }

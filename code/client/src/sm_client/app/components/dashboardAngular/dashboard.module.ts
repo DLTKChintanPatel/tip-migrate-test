@@ -11,6 +11,7 @@ import { LoginIdFindFormModule } from '../common/findFormAngular/loginIdFindForm
 import { ChartWizardModule } from './chartWizard/chartWizard.module';
 import { DataManagerModule } from './dataManager/dataManager.module';
 import { BrowserModule } from '@angular/platform-browser';
+import { SfeDashboardModule } from '../sfeDashboard/angular/sfeDashboard/sfeDashboard.module';
 
 @NgModule({
     imports: [ 
@@ -24,6 +25,7 @@ import { BrowserModule } from '@angular/platform-browser';
         LoginIdFindFormModule,
         DataManagerModule,
         ChartWizardModule,
+        SfeDashboardModule,
         UIRouterModule.forChild({
             states: [
                 dashboardState

@@ -22,6 +22,7 @@ import { GridModule } from "../../../tipBasicComponents/grid/grid.module";
             ]
         }),
     ],
+    exports: [SfeDashboard],
     declarations: [ SfeDashboard ]
 })
 
