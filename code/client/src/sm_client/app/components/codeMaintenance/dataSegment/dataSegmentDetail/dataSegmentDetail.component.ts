@@ -136,7 +136,7 @@ export class DataSegmentDetail extends DataSegmentCommonController implements On
     assetNumberGroupGrid: any[];
     assetFamilyGroupGrid: any[];
     previewElement: any;
-    selectedElementId: any; //! one usage here, but no one is setting its value
+    selectedElementId: any = {}; //! one usage here, but no one is setting its value
     updatedRecordAssetRow: any; //! only one usage at l-2005, setting it to null
     //newCustomRowData: any;
     //newDataSegmentRecord: any;
@@ -200,6 +200,7 @@ export class DataSegmentDetail extends DataSegmentCommonController implements On
 
         this.initializeVariables();
         this.loadData();
+        this.filterSegmentTypeList();
         // if($stateParams.initNew) {
         //     self.initNew();
         // }
@@ -235,6 +236,7 @@ export class DataSegmentDetail extends DataSegmentCommonController implements On
         this.invItemNumberGridGenericName = this.enums.DATA_SEGMENT_INVENTORY_GRID_GENERIC_NAME;
         this.invItemNumberGridData = [];
         this.currentInvItemNumberSelectedRecord = {};
+        this.pieceLevelDataCaptureGridContainer = "pieceLevelDataCaptureGridContainer";
         this.recordAssetGroupsGridContainer = this.enums.DATA_SEGMENT_RECORD_ASSET_GROUPS_GRID_CONTAINER;
         this.timeLapseEventListGridConainer = this.enums.TIME_LAPSE_EVENT_LIST_GRID_CONTAINER;
         this.timeLapseEventListGenericName = this.enums.TIME_LAPSE_EVENT_LIST_GENERIC_NAME;
@@ -978,10 +980,9 @@ export class DataSegmentDetail extends DataSegmentCommonController implements On
 
     loadPieceLevelDataCaptureGrid() {
         this.pieceLevelElementsGridData = [];
-        this.pieceLevelDataCaptureGridContainer = "pieceLevelDataCaptureGridContainer";
         this.pieceLevelElementsGridCanEdit = false;
         this.pieceLevelElementsGridConfig = this.getPieceLevelElementsGridConfig();
-        let gridInstance = this.pieceLevelElementsGridComponent.getGridInstance();
+        let gridInstance = this.pieceLevelElementsGridComponent?.getGridInstance();
         if (gridInstance) {
             gridInstance.option("columns", this.pieceLevelElementsGridConfig.columns as Column[]);
         }
@@ -1564,13 +1565,13 @@ export class DataSegmentDetail extends DataSegmentCommonController implements On
 
         gridConfig.onCellPrepared = (e) => {
             if (e.row && (e.column.dataField == 'warnPriorToFailure' && (e.data.isFirstRow || !e.data.maxDuration))) {
-                (e.cellElement as any).addClass('readonly');
+                $(e.cellElement).addClass('readonly');
             } else if (e.row &&
                 ((e.column.dataField == 'label' && !e.data.isFirstRow) ||
                 ((e.column.dataField === "warnMinutes" || e.column.dataField === "minDuration" || e.column.dataField === "maxDuration") && e.data.isFirstRow))) {
-                (e.cellElement as any).addClass('readonly');
+                $(e.cellElement).addClass('readonly');
                 let fieldHtml = "<div>" + (e.displayValue || "") + "</div>";
-                (e.cellElement as any).html(fieldHtml);
+                $(e.cellElement).html(fieldHtml);
             }
         };
 
@@ -2074,6 +2075,7 @@ export class DataSegmentDetail extends DataSegmentCommonController implements On
     }
 
     segmentTypeChanged () {
+        this.selectedElementType = this.segmentTypeList.find(x => x.name === this.selectedElementType.name);
         if (this.newRecord && this.selectedElementType.id == 'recordAsset') {
             this.setDefaultForRecordAsset();
         }
