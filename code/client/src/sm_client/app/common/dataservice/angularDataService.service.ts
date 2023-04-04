@@ -6874,6 +6874,10 @@ export class AngularDataService {
         return this.doPut<RskPwAdminResponseDTO>('getmodulesetupdata', params);
     }
 
+    getModuleSetupDataForSN(params) {
+        return this.doPut<SnPwAdminResponseDTO>('getmodulesetupdata', params);
+    }
+
     getLoginIdDetailList(params: LoginIdDetailListDTO) {
         return this.doPut<FindFormLoginIdResponseDTO>('find/getLoginIdDetailList', params);
     }
@@ -11150,6 +11154,10 @@ export class AngularDataService {
 
     saveOrUpdateRiskManagementModule(params) {
         return this.doPut('saveOrUpdateRiskManagementModule', params);
+    }
+
+    saveOrUpdateSerialNumberModule(params) {
+        return this.doPut('saveserialnumbermoduledata', params);
     }
 
 }

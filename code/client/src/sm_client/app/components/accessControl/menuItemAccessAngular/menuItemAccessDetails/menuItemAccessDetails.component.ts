@@ -55,6 +55,7 @@ import { StatisticalProcessControlModuleComponent } from '../../../common/module
 import { ShopFloorExecutionModuleComponent } from '../../../common/moduleSetupAngular/shopFloorExecutionModule/shopFloorExecutionModule.component';
 import { element } from 'angular';
 import { RiskManagementModuleComponent } from '../../../common/moduleSetupAngular/riskManagementModule/riskManagementModule.component';
+import { GageAndToolModuleComponent } from '../../../common/moduleSetupAngular/gageAndToolModule/gageAndToolModule.component';
 
 export interface ExtendedAcMenuItemDTO extends AcMenuItemDTO {
     level?: number;
@@ -153,6 +154,11 @@ export class MenuItemAccessDetails extends MenuItemAccessCommonController implem
     riskManagementModule = new LazyLoadedChildHelper<RiskManagementModuleComponent>();
     @ViewChild(RiskManagementModuleComponent) set riskManagementModuleInit(element: RiskManagementModuleComponent) {
         this.riskManagementModule.componentSetter(element);
+    }
+
+    gageAndToolModule = new LazyLoadedChildHelper<GageAndToolModuleComponent>();
+    @ViewChild(GageAndToolModuleComponent) set gageAndToolModuleInit(element: GageAndToolModuleComponent) {
+        this.gageAndToolModule.componentSetter(element);
     }
 
 
@@ -724,7 +730,13 @@ export class MenuItemAccessDetails extends MenuItemAccessCommonController implem
     loadRiskManagementModule(){
         this.riskManagementModule.loadComponent().then(element => {
             element.openRiskManagementModule(this.domain.currentSelectedSecurityGroupRecord.securityGroup, 'RSK');
-        })
+        });
+    }
+
+    loadGageAndToolModule(){
+        this.gageAndToolModule.loadComponent().then(element => {
+            element.openGageAndToolModule(this);
+        });
     }
     
     
@@ -770,9 +782,9 @@ export class MenuItemAccessDetails extends MenuItemAccessCommonController implem
         //     case "SPC":
         //         openStatisticalProcessControlModule(this);
         //         break;
-        //     case "GT":
-        //         openGageAndToolModule(this);
-        //         break;
+            case "GT":
+                this.loadGageAndToolModule();
+                break;
             // case "SFE":
             //     this.loadShopFloorExecutionModule();
             //     break;

@@ -13,30 +13,14 @@ export class AccessControlModuleService {
         this.angularDataService = angularDataService;
     }
 
-    /*
-    this.dataService.getModuleSetupData(params).subscribe(result => {
-        let data = result.data;
-        if (data) {
-            data.acPwadmin.alwApprScheduleRecPurge = data.acPwadmin.alwApprScheduleRecPurge == 'T' ? true : false;
-            self.accessControl = data.acPwadmin;
-        }
-    });
-    */
+    
 
     getModuleSetupData(params) {
         return this.angularDataService.getModuleSetupDataForAC(params)
             .pipe(map(response => response.body));
     }
 
-    /*
-    this.dataService.saveOrUpdateAccessControlModule(params).subscribe(result => {
-            let data = result["data"];
-            if (data && data.acPwadmin) {
-                //angular.element('#accessControlModule').modal('hide');
-                showModal("#accessControlModule");
-            }
-        });
-    */
+    
     saveOrUpdateAccessControlModule(params) {
         return this.angularDataService.saveOrUpdateAccessControlModule(params)
             .pipe(map(response => response.body));

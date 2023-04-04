@@ -9,51 +9,51 @@ import { hideModal, showModal } from "src/sm_client/app/utils/htmlComponentUtils
 import { GageAndToolModuleService } from "./gageAndToolModule.service";
 
 export type gtPwadminKeys = 'allowCalibrationInspection' |
-'allowEditCalPf' |
-'allowEditClosedPm' |
-'allowEditDueDate' |
-'allowEditInvLastAccounted' |
-'allowEditRecalcDueDate' |
-'allowEditViewTransaction' |
-'allowMaintainRecalcStatus' |
-'allowPreventMaint' |
-'allowPrintCert' |
-'allowSubToolDeletion' |
-'allowToolTypeTransfer' |
-'alwRvrsRvsCal' |
-'alwRvrsRvsPm' |
-'editClosedCal' |
-'editContractFields' |
-'editInventoryFields' |
-'insertCriteria' |
-'limitRepairToCurrGtype' |
-'modSpecificHlp' |
-'modSpecificMotd' |
-'stkRoomChecking';
+    'allowEditCalPf' |
+    'allowEditClosedPm' |
+    'allowEditDueDate' |
+    'allowEditInvLastAccounted' |
+    'allowEditRecalcDueDate' |
+    'allowEditViewTransaction' |
+    'allowMaintainRecalcStatus' |
+    'allowPreventMaint' |
+    'allowPrintCert' |
+    'allowSubToolDeletion' |
+    'allowToolTypeTransfer' |
+    'alwRvrsRvsCal' |
+    'alwRvrsRvsPm' |
+    'editClosedCal' |
+    'editContractFields' |
+    'editInventoryFields' |
+    'insertCriteria' |
+    'limitRepairToCurrGtype' |
+    'modSpecificHlp' |
+    'modSpecificMotd' |
+    'stkRoomChecking';
 
-export interface gtPwadminExtended extends Omit<GtPwadmin,gtPwadminKeys >{
+export interface gtPwadminExtended extends Omit<GtPwadmin, gtPwadminKeys> {
     allowCalibrationInspection?: boolean | string;
-allowEditCalPf?: boolean | string;
-allowEditClosedPm?: boolean | string;
-allowEditDueDate?: boolean | string;
-allowEditInvLastAccounted?: boolean | string;
-allowEditRecalcDueDate?: boolean | string;
-allowEditViewTransaction?: boolean | string;
-allowMaintainRecalcStatus?: boolean | string;
-allowPreventMaint?: boolean | string;
-allowPrintCert?: boolean | string;
-allowSubToolDeletion?: boolean | string;
-allowToolTypeTransfer?: boolean | string;
-alwRvrsRvsCal?: boolean | string;
-alwRvrsRvsPm?: boolean | string;
-editClosedCal?: boolean | string;
-editContractFields?: boolean | string;
-editInventoryFields?: boolean | string;
-insertCriteria?: boolean | string;
-limitRepairToCurrGtype?: boolean | string;
-modSpecificHlp?: boolean | string;
-modSpecificMotd?: boolean | string;
-stkRoomChecking?: boolean | string;
+    allowEditCalPf?: boolean | string;
+    allowEditClosedPm?: boolean | string;
+    allowEditDueDate?: boolean | string;
+    allowEditInvLastAccounted?: boolean | string;
+    allowEditRecalcDueDate?: boolean | string;
+    allowEditViewTransaction?: boolean | string;
+    allowMaintainRecalcStatus?: boolean | string;
+    allowPreventMaint?: boolean | string;
+    allowPrintCert?: boolean | string;
+    allowSubToolDeletion?: boolean | string;
+    allowToolTypeTransfer?: boolean | string;
+    alwRvrsRvsCal?: boolean | string;
+    alwRvrsRvsPm?: boolean | string;
+    editClosedCal?: boolean | string;
+    editContractFields?: boolean | string;
+    editInventoryFields?: boolean | string;
+    insertCriteria?: boolean | string;
+    limitRepairToCurrGtype?: boolean | string;
+    modSpecificHlp?: boolean | string;
+    modSpecificMotd?: boolean | string;
+    stkRoomChecking?: boolean | string;
 }
 
 
@@ -75,10 +75,10 @@ export class GageAndToolModuleComponent {
     gageAndTool: gtPwadminExtended;
 
     constructor(angularDataService: AngularDataService,
-        gageAndToolModuleService: GageAndToolModuleService ){
-            this.name = 'gageAndToolModule';
+        gageAndToolModuleService: GageAndToolModuleService) {
+        this.name = 'gageAndToolModule';
         this.dataService = angularDataService;
-        
+
         this.userData = this.dataService.getUser().getUserData();
         this.vari = this.dataService.returnLanguage();
         this.gageAndToolModuleService = gageAndToolModuleService;
@@ -165,8 +165,8 @@ export class GageAndToolModuleComponent {
         this.gageAndTool = {};
         let params = {
             "businessUnit": this.userData.businessUnit,
-            "moduleType":   this.parentScope.domain.currentSelectedModule,
-            "acGtsn":       this.parentScope.domain.gtTool.menuGtAccessRecord.acGtsn
+            "moduleType": this.parentScope.domain.currentSelectedModule,
+            "acGtsn": this.parentScope.domain.gtTool.menuGtAccessRecord.acGtsn
         };
 
         /*
@@ -198,7 +198,7 @@ export class GageAndToolModuleComponent {
         let requestgageAndTool = this.processRequestForSave(lodash.cloneDeep(this.gageAndTool));
         let params = {
             "gtPwadmin": requestgageAndTool,
-            "acGtsn":    this.parentScope.domain.gtTool.menuGtAccessRecord.acGtsn
+            "acGtsn": this.parentScope.domain.gtTool.menuGtAccessRecord.acGtsn
         };
 
         /*
@@ -210,11 +210,11 @@ export class GageAndToolModuleComponent {
         });
         */
         this.gageAndToolModuleService.saveOrUpdateGageAndToolModule(params)
-        .subscribe(data => {
-            if (data) {
-                hideModal('#gageAndToolModule');
-            }
-        });
+            .subscribe(data => {
+                if (data) {
+                    hideModal('#gageAndToolModule');
+                }
+            });
 
     }
 
@@ -228,12 +228,12 @@ export class GageAndToolModuleComponent {
         }
     }
 
-    
+
     openGageAndToolModule(param) {
         this.parentScope = param;
         this.initializeData();
     }
-    
+
 }
 
 

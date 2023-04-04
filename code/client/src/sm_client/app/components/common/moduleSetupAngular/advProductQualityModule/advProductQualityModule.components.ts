@@ -128,8 +128,8 @@ export class AdvProductQualityModuleComponent {
     */
 
     processDataFromResponse(data) {
-        //this.dataToConvert.forEach(x => data.apqPwadmin[x] = data.apqPwadmin[x] == "T");
-        
+        this.dataToConvert.forEach(x => data.apqPwadmin[x] = data.apqPwadmin[x] == "T");
+        /*
         for(var element of this.dataToConvert){
             if(data.apqPwadmin[element] == "T") {
                 data.apqPwadmin[element] = true;
@@ -137,15 +137,17 @@ export class AdvProductQualityModuleComponent {
                 data.apqPwadmin[element] = false;
             }
         }
+        */
         return data;
     }
 
     processRequestForSave(advProductQuality) {
-        //this.dataToConvert.forEach(x => advProductQuality[x] = advProductQuality[x] ? "T" : "F");
-        
+        this.dataToConvert.forEach(x => advProductQuality[x] = advProductQuality[x] ? "T" : "F");
+        /*
         for(var element of this.dataToConvert){
             advProductQuality[element] = advProductQuality[element] == "T" ;
         }
+        */
         if (!advProductQuality.securityGroup) {
             // todo: check this.domain 
             // advProductQuality.securityGroup = this.domain.currentSelectedSecurityGroupRecord.securityGroup;

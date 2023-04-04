@@ -19,6 +19,7 @@ import { StatisticalProcessControlModuleModule } from "../../../common/moduleSet
 import { SupplierRatingModuleModule } from "../../../common/moduleSetupAngular/supplierRatingModule/supplierRatingModule.module";
 import { TemperatureControlledInventoryModuleModule } from "../../../common/moduleSetupAngular/temperatureControlledInventoryModule/temperatureControlledInventoryModule.module";
 import { RiskManagementModuleModule } from "../../../common/moduleSetupAngular/riskManagementModule/riskManagementModule.module";
+import { GageAndToolModuleModule } from "../../../common/moduleSetupAngular/gageAndToolModule/gageAndToolModule.module";
 
 @NgModule({
   imports: [
@@ -39,6 +40,7 @@ import { RiskManagementModuleModule } from "../../../common/moduleSetupAngular/r
     SupplierRatingModuleModule,
     StatisticalProcessControlModuleModule,
     RiskManagementModuleModule,
+    GageAndToolModuleModule,
     UIRouterModule.forChild({
       states: [
         menuItemAccessDetailsState
