@@ -3,6 +3,7 @@ import { Injectable } from "@angular/core";
 import { EventQueueService } from "src/sm_client/app/appEvent/event.queue.service";
 import { QueryBuilderField, QueryBuilderQueryType } from '../../../tipBasicComponents/query-builder/query-builder.types';
 import { PersonnelToSkillRelationObject } from 'src/sm_client/app/common/dataservice/dto/personnelToSkillRelationObject.model';
+import { TipAttachmentBarComponent, TipAttachmentSettings } from '../../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
 
 export type TmPersonnelToSkillRelationDomainEventType = "RECORD_CHANGED_OR_SAVED_OR_CANCELED" | "PREP_QUERYBUILDER";
 
@@ -26,13 +27,15 @@ export class TmPersonnelToSkillRelationDomain extends EventQueueService<TmPerson
     currentRecordIndex: number;
     currentGridResults: any[];
     tmPwadmin: any;
-    allAttachmentBarSettings: any[];
+    allAttachmentBarSettings: TipAttachmentSettings[];
+    allAttachmentBarComponents: TipAttachmentBarComponent[];
     gridSettings: any;
     startMs: any;
     accessType: string;
     addCol: {[key: string]: QueryBuilderField;};
     qfQuery: QueryBuilderQueryType;
     modifiedCritRecord: PersonnelToSkillRelationObject;
+    tmSkillRelationListData: any;
 
     constructor() {
         super();

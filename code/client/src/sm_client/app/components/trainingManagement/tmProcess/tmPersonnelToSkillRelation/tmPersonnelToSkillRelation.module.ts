@@ -5,6 +5,7 @@ import { tmPersonnelToSkillRelationState } from "./tmPersonnelToSkillRelation.st
 import { TmPersonnelToSkillRelationComponent } from "./tmPersonnelToSkillRelation.component";
 import { FormsModule } from "@angular/forms";
 import { TmPersonnelToSkillRelationListModule } from "./tmPersonnelToSkillRelationList/tmPersonnelToSkillRelationList.module";
+import { TmSkillRelationListModule } from "./tmSkillRelationList/tmSkillRelationList.module";
 
 @NgModule({
     imports: [
@@ -14,6 +15,7 @@ import { TmPersonnelToSkillRelationListModule } from "./tmPersonnelToSkillRelati
             states: [tmPersonnelToSkillRelationState]
         }),
         TmPersonnelToSkillRelationListModule,
+        TmSkillRelationListModule,
     ],
     declarations: [TmPersonnelToSkillRelationComponent]
 })

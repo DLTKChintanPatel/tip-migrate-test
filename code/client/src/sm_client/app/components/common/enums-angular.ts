@@ -1724,7 +1724,13 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
   DV_LIST_GENERIC_NAME = "dvListGenericName",
 
   
-  DM_VIEWR_BUSINESS_UNIT_GRID_CONTAINER = "dmViewertBusinessunitListGridContainer"
+  DM_VIEWR_BUSINESS_UNIT_GRID_CONTAINER = "dmViewertBusinessunitListGridContainer",
+
+  // TM > Personnel To Skill Relation
+  TM_TEST_RESULT_GRID_CONTAINER = "tmTestResultListGridContainer",
+  TM_TEST_RESULT_GRID_GENERIC_NAME = "tmTestResultListGenericName",
+  TM_EMP_TO_SKILL_HIST_GRID_CONTAINER = "tmEmpToSkillHistListGridContainer",
+  TM_EMP_TO_SKILL_HIST_GRID_GENERIC_NAME = "tmEmpToSkillHistListGenericName",
 }
 
 export enum FIND_FORM_USE_CASES {

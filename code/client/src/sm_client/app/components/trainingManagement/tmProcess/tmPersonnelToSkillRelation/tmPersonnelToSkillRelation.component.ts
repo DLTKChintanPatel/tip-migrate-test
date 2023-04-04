@@ -157,14 +157,6 @@ export class TmPersonnelToSkillRelationComponent extends TmPersonnelToSkillRelat
         return ( !this.domain.dataChanged && this.domain.currentGridResults && this.domain.saveDataDisable && this.domain.currentTmPersonalToSkillRelationRecordIndex < ( this.domain.currentGridResults.length - 1 ) ) ? true : false;
     }
 
-    isTmSkillRelationByPersonnelViewOnly() {
-        let isViewOnly = false;
-        if (this.domain.accessType != 'E' || !this.domain.selectedListRow || this.domain.selectedListRow.businessUnit != this.userData.businessUnit) {
-            isViewOnly = true;
-        }
-        return isViewOnly;
-    }
-
     validateData() {
         let isValid = true;
         this.warningMessage = "";

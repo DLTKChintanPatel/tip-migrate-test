@@ -1,87 +1,99 @@
+<!-- ignore-html-conversion -->
 <div id="tmSkillRelationList" class=" white-bk" style="padding:20px">
     <div class="row margin-btn-rows">
         <div class="col-md-2">
-            <button class="btn btn-default" ng-hide="vm.userData.consolidatedSecurityGroup.allowAcAuditTrail === 'F'" ng-attr-title="{{vm.vari[0].AUDIT_TRAIL}}" ng-disabled="!vm.domain.selectedListRow || !vm.selectedSkillRowData" ng-click="vm.loadAuditTrailData()"> {{vm.vari[0].AUDIT_TRAIL}} </button>
+            <button class="btn btn-default" [hidden]="userData.consolidatedSecurityGroup.allowAcAuditTrail === 'F'" attr.title="{{vari[0].AUDIT_TRAIL}}" [disabled]="!domain.selectedListRow || !selectedSkillRowData" (click)="loadAuditTrailData()"> {{vari[0].AUDIT_TRAIL}} </button>
         </div>
         <div class="col-md-4">
             <fieldset class="scheduler-border">
-                <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].APPLIES_TO_MODULE_OR_SCREEN}}">{{vm.vari[0].APPLIES_TO_MODULE_OR_SCREEN}}</legend>
-                <label ng-attr-title="{{vm.vari[0].AUDIT_MANAGEMENT}}">{{vm.vari[0].AM_MODULE}}</label> <input type="checkbox" ng-model="vm.selectedSkillRowData.appliesToAm" ng-true-value="'T'" ng-false-value="'F'" ng-disabled="true" ng-focus="vm.helpModalListener(vm.vari[0].AM_MODULE, 'Applies_to', '3acd759c526bf40fbfdd2c7e58d5d6fb9a926445e99499d2dbe1b0d038f4651b:0')"> 
-                <label ng-attr-title="{{vm.vari[0].CORRECTIVE_ACTION}}">{{vm.vari[0].CA_MODULE}}</label> <input type="checkbox" ng-model="vm.selectedSkillRowData.appliesToCa" ng-true-value="'T'" ng-false-value="'F'" ng-disabled="true" ng-focus="vm.helpModalListener(vm.vari[0].CA_MODULE, 'Applies_to', '3acd759c526bf40fbfdd2c7e58d5d6fb9a926445e99499d2dbe1b0d038f4651b:1')"> 
-                <label ng-attr-title="{{vm.vari[0].GAGE_AND_TOOL_MANAGEMENT}}">{{vm.vari[0].GT_MODULE}}</label> <input type="checkbox" ng-model="vm.selectedSkillRowData.appliesToGt" ng-true-value="'T'" ng-false-value="'F'" ng-disabled="true" ng-focus="vm.helpModalListener(vm.vari[0].GT_MODULE, 'Applies_to', '3acd759c526bf40fbfdd2c7e58d5d6fb9a926445e99499d2dbe1b0d038f4651b:2')"> 
-                <label ng-attr-title="{{vm.vari[0].INPROCESS_INSPECTION}}" >{{vm.vari[0].IP_MODULE}}</label> <input type="checkbox" ng-model="vm.selectedSkillRowData.appliesToIp" ng-true-value="'T'" ng-false-value="'F'" ng-disabled="true" ng-focus="vm.helpModalListener(vm.vari[0].IP_MODULE, 'Applies_to', '3acd759c526bf40fbfdd2c7e58d5d6fb9a926445e99499d2dbe1b0d038f4651b:3')"> 
-                <label ng-attr-title="{{vm.vari[0].NC}}">{{vm.vari[0].NC_MODULE}}</label> <input type="checkbox" ng-model="vm.selectedSkillRowData.appliesToNc" ng-true-value="'T'" ng-false-value="'F'" ng-disabled="true" ng-focus="vm.helpModalListener(vm.vari[0].NC_MODULE, 'Applies_to', '3acd759c526bf40fbfdd2c7e58d5d6fb9a926445e99499d2dbe1b0d038f4651b:4')"> 
-                <label ng-attr-title="{{vm.vari[0].RECEIVING_INSPECTION}}">{{vm.vari[0].RI_MODULE}}</label> <input type="checkbox" ng-model="vm.selectedSkillRowData.appliesToRi" ng-true-value="'T'" ng-false-value="'F'" ng-disabled="true" ng-focus="vm.helpModalListener(vm.vari[0].RI_MODULE, 'Applies_to', '3acd759c526bf40fbfdd2c7e58d5d6fb9a926445e99499d2dbe1b0d038f4651b:5')"> 
-                <label ng-attr-title="{{vm.vari[0].SERIALIZED_TEST_INSPECTION}}">{{vm.vari[0].SN_MODULE}}</label> <input type="checkbox" ng-model="vm.selectedSkillRowData.appliesToSn" ng-true-value="'T'" ng-false-value="'F'" ng-disabled="true" ng-focus="vm.helpModalListener(vm.vari[0].SN_MODULE, 'Applies_to', '3acd759c526bf40fbfdd2c7e58d5d6fb9a926445e99499d2dbe1b0d038f4651b:6')"> 
-                <label ng-attr-title="{{vm.vari[0].TRAINING_MANAGEMENT}}">{{vm.vari[0].TM_MODULE}}</label> <input type="checkbox" ng-model="vm.selectedSkillRowData.appliesToTm" ng-true-value="'T'" ng-false-value="'F'" ng-disabled="true" ng-focus="vm.helpModalListener(vm.vari[0].TM_MODULE, 'Applies_to', '3acd759c526bf40fbfdd2c7e58d5d6fb9a926445e99499d2dbe1b0d038f4651b:7')"> 
+                <legend class="scheduler-border" attr.title="{{vari[0].APPLIES_TO_MODULE_OR_SCREEN}}">{{vari[0].APPLIES_TO_MODULE_OR_SCREEN}}</legend>
+                <label attr.title="{{vari[0].AUDIT_MANAGEMENT}}">{{vari[0].AM_MODULE}}</label> <input type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F" [(ngModel)]="selectedSkillRowData.appliesToAm" [disabled]="true" (focus)="helpModalListener(vari[0].AM_MODULE, 'Applies_to', '3acd759c526bf40fbfdd2c7e58d5d6fb9a926445e99499d2dbe1b0d038f4651b:0')"> 
+                <label attr.title="{{vari[0].CORRECTIVE_ACTION}}">{{vari[0].CA_MODULE}}</label> <input type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F" [(ngModel)]="selectedSkillRowData.appliesToCa" [disabled]="true" (focus)="helpModalListener(vari[0].CA_MODULE, 'Applies_to', '3acd759c526bf40fbfdd2c7e58d5d6fb9a926445e99499d2dbe1b0d038f4651b:1')"> 
+                <label attr.title="{{vari[0].GAGE_AND_TOOL_MANAGEMENT}}">{{vari[0].GT_MODULE}}</label> <input type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F" [(ngModel)]="selectedSkillRowData.appliesToGt" [disabled]="true" (focus)="helpModalListener(vari[0].GT_MODULE, 'Applies_to', '3acd759c526bf40fbfdd2c7e58d5d6fb9a926445e99499d2dbe1b0d038f4651b:2')"> 
+                <label attr.title="{{vari[0].INPROCESS_INSPECTION}}" >{{vari[0].IP_MODULE}}</label> <input type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F" [(ngModel)]="selectedSkillRowData.appliesToIp" [disabled]="true" (focus)="helpModalListener(vari[0].IP_MODULE, 'Applies_to', '3acd759c526bf40fbfdd2c7e58d5d6fb9a926445e99499d2dbe1b0d038f4651b:3')"> 
+                <label attr.title="{{vari[0].NC}}">{{vari[0].NC_MODULE}}</label> <input type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F" [(ngModel)]="selectedSkillRowData.appliesToNc" [disabled]="true" (focus)="helpModalListener(vari[0].NC_MODULE, 'Applies_to', '3acd759c526bf40fbfdd2c7e58d5d6fb9a926445e99499d2dbe1b0d038f4651b:4')"> 
+                <label attr.title="{{vari[0].RECEIVING_INSPECTION}}">{{vari[0].RI_MODULE}}</label> <input type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F" [(ngModel)]="selectedSkillRowData.appliesToRi" [disabled]="true" (focus)="helpModalListener(vari[0].RI_MODULE, 'Applies_to', '3acd759c526bf40fbfdd2c7e58d5d6fb9a926445e99499d2dbe1b0d038f4651b:5')"> 
+                <label attr.title="{{vari[0].SERIALIZED_TEST_INSPECTION}}">{{vari[0].SN_MODULE}}</label> <input type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F" [(ngModel)]="selectedSkillRowData.appliesToSn" [disabled]="true" (focus)="helpModalListener(vari[0].SN_MODULE, 'Applies_to', '3acd759c526bf40fbfdd2c7e58d5d6fb9a926445e99499d2dbe1b0d038f4651b:6')"> 
+                <label attr.title="{{vari[0].TRAINING_MANAGEMENT}}">{{vari[0].TM_MODULE}}</label> <input type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F" [(ngModel)]="selectedSkillRowData.appliesToTm" [disabled]="true" (focus)="helpModalListener(vari[0].TM_MODULE, 'Applies_to', '3acd759c526bf40fbfdd2c7e58d5d6fb9a926445e99499d2dbe1b0d038f4651b:7')"> 
             </fieldset>
         </div>
         <div class="col-md-3">
-            <button class="btn btn-default" ng-attr-title="{{vm.vari[0].TEST_RESULT}}" ng-disabled="!vm.domain.selectedListRow || !vm.selectedSkillRowData || vm.isTmSkillRelationByPersonnelViewOnly() || vm.selectedSkillRowData.classesReq == 'T'  || (vm.selectedSkillRowData.classesReq == 'F' && vm.selectedSkillRowData.testingReq == 'F')" ng-click="vm.openTestResultModal()"> {{vm.vari[0].TEST_RESULT}} </button>
-            <button class="btn btn-default" ng-attr-title="{{vm.vari[0].MASS_INSERT}}" ng-disabled="!vm.domain.selectedListRow || vm.isTmSkillRelationByPersonnelViewOnly() || vm.isGridDataModified" ng-click="vm.openSkillLevelFindFormMultiple()"> {{vm.vari[0].MASS_INSERT}} </button>
+            <button class="btn btn-default" attr.title="{{vari[0].TEST_RESULT}}" [disabled]="!domain.selectedListRow || !selectedSkillRowData || isTmSkillRelationByPersonnelViewOnly() || selectedSkillRowData.classesReq == 'T'  || (selectedSkillRowData.classesReq == 'F' && selectedSkillRowData.testingReq == 'F')" (click)="openTestResultModal()"> {{vari[0].TEST_RESULT}} </button>
+            <button class="btn btn-default" attr.title="{{vari[0].MASS_INSERT}}" [disabled]="!domain.selectedListRow || isTmSkillRelationByPersonnelViewOnly() || isGridDataModified" (click)="openSkillLevelFindFormMultiple()"> {{vari[0].MASS_INSERT}} </button>
         </div>
         <div class="col-md-3">
-            <button class="btn btn-default" ng-attr-title="{{vm.vari[0].NEW}}" ng-disabled="vm.disableAddRemove || !vm.domain.selectedListRow || vm.isTmSkillRelationByPersonnelViewOnly()"
-                ng-click="vm.addRowSkillRecord()">
+            <button class="btn btn-default" attr.title="{{vari[0].NEW}}" [disabled]="disableAddRemove || !domain.selectedListRow || isTmSkillRelationByPersonnelViewOnly()"
+                (click)="addRowSkillRecord()">
                 <i class="glyphicon glyphicon-plus noMargin"></i>
             </button>
-            <button class="btn btn-default" ng-attr-title="{{vm.vari[0].DELETE}}" ng-disabled="vm.disableAddRemove || !vm.domain.selectedListRow || vm.isTmSkillRelationByPersonnelViewOnly() || vm.selectedSkillRowData.businessUnit != vm.userData.businessUnit"
-                ng-click="vm.deleteWarn(vm.tmSkillRelationListGridContainer, vm.deleteRowFromGrid)">
+            <button class="btn btn-default" attr.title="{{vari[0].DELETE}}" [disabled]="disableAddRemove || !domain.selectedListRow || isTmSkillRelationByPersonnelViewOnly() || selectedSkillRowData.businessUnit != userData.businessUnit"
+                (click)="deleteWarn(tmSkillRelationListGridContainer, deleteRowFromGrid)">
                 <i class="glyphicon glyphicon-minus noMargin"></i>
             </button>
-            <button class="btn btn-default" ng-attr-title="{{vm.vari[0].SAVE}}" ng-disabled="!vm.isGridDataModified || vm.isTmSkillRelationByPersonnelViewOnly() || !vm.domain.selectedListRow"
-                ng-click="vm.saveDataToDb()">
+            <button class="btn btn-default" attr.title="{{vari[0].SAVE}}" [disabled]="!isGridDataModified || isTmSkillRelationByPersonnelViewOnly() || !domain.selectedListRow"
+                (click)="saveDataToDb()">
                 <i class="glyphicon glyphicon-ok noMargin"></i>
             </button>
-            <button class="btn btn-default" ng-attr-title="{{vm.vari[0].CANCEL}}" ng-disabled="!vm.isGridDataModified || vm.isTmSkillRelationByPersonnelViewOnly() || !vm.domain.selectedListRow"
-                ng-mousedown="vm.cancelChange()">
+            <button class="btn btn-default" attr.title="{{vari[0].CANCEL}}" [disabled]="!isGridDataModified || isTmSkillRelationByPersonnelViewOnly() || !domain.selectedListRow"
+                (mousedown)="cancelChange()">
                 <i class="glyphicon glyphicon-remove noMargin"></i>
             </button>
         </div>
     </div>
     <div class="row margin-btn-rows">   
         <div class="col-md-12 col-sm-12 col-xs-12">
-            <tipgrid 
-                gridcontainer= "vm.tmSkillRelationListGridContainer" 
-                gridconfig= "vm.tmSkillRelationListGridConfig" 
-                results= "vm.tmSkillRelationListGridData" 
-                gridcanedit= "vm.gridCanEdit"
-                stategenericname= "vm.tmSkillRelationListGenericName"
-                selectedgridlayoutconfig= "vm.selectedGridLayoutConfig[vm.tmSkillRelationListGridContainer]" 
-                lang= "vm.vari[0]"
-                securitygroups= "vm.securityGroups"
-                savestate= "vm.saveGridConfigOkClick"
-                deletestate= "vm.onGridConfigDeleteClick"
-                pagescope= "vm">
-            </tipgrid>
+            <tip-grid-angular #tmSkillRelationListGrid
+                [gridContainer]="tmSkillRelationListGridContainer"
+                [gridConfig]="tmSkillRelationListGridConfig" 
+                [results]="tmSkillRelationListGridData" 
+                [stateGenericName]="tmSkillRelationListGenericName"
+                [gridHelper]="tmSkillRelationListGridHelper"
+                [lang]="vari[0]"
+                [templates]="[
+                    {
+                        templateName: 'skillLevelViewTemplate',
+                        template: skillLevelViewTemplate
+                    },
+                    {
+                        templateName: 'skillLevelEditTemplate',
+                        template: skillLevelEditTemplate
+                    }
+                ]">
+            </tip-grid-angular>
         </div>
     </div>
     <div class="row margin-btn-rows">   
         <div class="col-md-12 col-sm-12 col-xs-12">
             <fieldset class="scheduler-border">
-                <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].TEST_RESULTS}}">{{vm.vari[0].TEST_RESULTS}}</legend>
-                <tipgrid 
-                    gridcontainer= "vm.tmTestResultListGridContainer" 
-                    gridconfig= "vm.tmTestResultListGridConfig" 
-                    results= "vm.tmTestResultGridData" 
-                    gridcanedit= "false"
-                    stategenericname= "vm.tmTestResultListGenericName"
-                    selectedgridlayoutconfig= "vm.selectedGridLayoutConfig[vm.tmTestResultListGridContainer]" 
-                    lang= "vm.vari[0]"
-                    securitygroups= "vm.securityGroups"
-                    savestate= "vm.saveGridConfigOkClick"
-                    deletestate= "vm.onGridConfigDeleteClick"
-                    pagescope= "vm">
-                </tipgrid>
+                <legend class="scheduler-border" attr.title="{{vari[0].TEST_RESULTS}}">{{vari[0].TEST_RESULTS}}</legend>
+                <tip-grid-angular #tmTestResultListGrid
+                    [gridContainer]="tmTestResultListGridContainer" 
+                    [gridConfig]="tmTestResultListGridConfig" 
+                    [results]="tmTestResultGridData" 
+                    [stateGenericName]="tmTestResultListGenericName"
+                    [gridHelper]="tmTestResultListGridHelper"
+                    [lang]="vari[0]">
+                </tip-grid-angular>
             </fieldset>
         </div>
     </div>
     <div class="row margin-btn-rows">   
         <div class="col-md-12 col-sm-12 col-xs-12">
             <fieldset class="scheduler-border">
-                <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].COMMENTS}}">{{vm.vari[0].COMMENTS}}</legend>
-                <div id="commentsTextContainer" dx-html-editor="vm.getEditorConfigForComments()"></div>
-                <attachmentbar class="dropdown" settings="vm.commentAttachmentSetting" save-parent="vm.commentAttachmentSaveEvent(attachmentGrp)"></attachmentbar>
+                <legend class="scheduler-border" attr.title="{{vari[0].COMMENTS}}">{{vari[0].COMMENTS}}</legend>
+                <!-- <div id="commentsTextContainer" dx-html-editor="getEditorConfigForComments()"></div>
+                <attachmentbar class="dropdown" settings="commentAttachmentSetting" save-parent="commentAttachmentSaveEvent(attachmentGrp)"></attachmentbar> -->
+                <dx-html-editor #commentsHtmlEditor
+                    [(value)]="commentsText"
+                    [readOnly]="isCommentsReadOnly">
+                </dx-html-editor>
+
+                <tip-attachment-bar #commentsAttachment
+                    [vari]="vari"
+                    [(settings)]="commentAttachmentSetting"
+                    (saveAttachmentGrp)="commentAttachmentSaveEvent($event)">
+                </tip-attachment-bar>
+
             </fieldset>
         </div>
     </div>
@@ -92,10 +104,10 @@
     <div class="modal-dialog" role="document" style="margin-top: 160px;">
         <div class="modal-content">
             <div class="modal-body" style="white-space:pre-line;">
-                {{vm.warningMessage}}
+                {{warningMessage}}
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-primary" data-dismiss="modal" ng-attr-title="{{vm.vari[0].OK}}" ng-click="vm.listWarningMessageClickOk()"><div class="fixed-length" style="width: 30px;">{{vm.vari[0].OK}}</div></button>
+                <button type="button" class="btn btn-primary" data-dismiss="modal" attr.title="{{vari[0].OK}}"><div class="fixed-length" style="width: 30px;">{{vari[0].OK}}</div></button>
             </div>
         </div>
     </div>
@@ -106,11 +118,11 @@
     <div class="modal-dialog" role="document" style="margin-top: 160px;">
         <div class="modal-content">
             <div class="modal-body" style="white-space:pre-line;">
-                {{vm.warningYesNoMessage}}
+                {{warningYesNoMessage}}
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-default" data-dismiss="modal" ng-attr-title="{{vm.vari[0].NO}}" ng-click="vm.softWarningMessageClickNo()"><div class="fixed-length" >{{vm.vari[0].NO}}</div></button>
-                <button type="button" class="btn btn-primary" data-dismiss="modal" ng-attr-title="{{vm.vari[0].YES}}" ng-click="vm.softWarningMessageClickYes()"><div class="fixed-length" >{{vm.vari[0].YES}}</div></button>
+                <button type="button" class="btn btn-default" data-dismiss="modal" attr.title="{{vari[0].NO}}" (click)="softWarningMessageClickNo()"><div class="fixed-length" >{{vari[0].NO}}</div></button>
+                <button type="button" class="btn btn-primary" data-dismiss="modal" attr.title="{{vari[0].YES}}" (click)="softWarningMessageClickYes()"><div class="fixed-length" >{{vari[0].YES}}</div></button>
             </div>
         </div>
     </div>
@@ -121,46 +133,48 @@
     <div class="modal-dialog" role="document" style="margin-top: 160px;">
         <div class="modal-content">
             <div class="modal-header">
-                <h5 class="modal-title">{{vm.vari[0].TEST_RESULT}}</h5>
+                <h5 class="modal-title">{{vari[0].TEST_RESULT}}</h5>
             </div>
             <div class="modal-body" >
                 <div class="row margin-btn-rows">
                     <div class="col-md-4">
-                        <label>{{ vm.vari[0].TEST_SCORE}}</label>
+                        <label>{{ vari[0].TEST_SCORE}}</label>
                     </div>
                     <div class="col-md-4">
-                        <input type="text" class="form-control" ng-model="vm.testModalRecord.testScore" readonly name="none" autocomplete="off">
+                        <input type="text" class="form-control" [(ngModel)]="testModalRecord.testScore" readonly name="none" autocomplete="off">
                     </div>
                     <div class="col-md-4">
-                        <input type="text" class="form-control" ng-model="vm.testModalRecord.newTestScore" name="none" autocomplete="off">
+                        <input type="text" class="form-control" [(ngModel)]="testModalRecord.newTestScore" name="none" autocomplete="off">
                     </div>
                 </div>                
                 <div class="row margin-btn-rows">
                     <div class="col-md-4">
-                        <label >{{ vm.vari[0].TEST_RESULT}}</label>
+                        <label >{{ vari[0].TEST_RESULT}}</label>
                     </div>
                     <div class="col-md-4">
-                        <input type="text" class="form-control" ng-model="vm.testModalRecord.testResult" readonly name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].TEST_RESULT, 'Test_Results_button', '3acd759c526bf40fbfdd2c7e58d5d6fb9a926445e99499d2dbe1b0d038f4651b:8')">                    
+                        <input type="text" class="form-control" [(ngModel)]="testModalRecord.testResult" readonly name="none" autocomplete="off" (focus)="helpModalListener(vari[0].TEST_RESULT, 'Test_Results_button', '3acd759c526bf40fbfdd2c7e58d5d6fb9a926445e99499d2dbe1b0d038f4651b:8')">                    
                     </div>
                     <div class="col-md-4">
-                        <select ng-model="vm.testModalRecord.newTestResult" class="form-control"  ng-options="temp for temp in vm.testResultArray" ng-focus="vm.helpModalListener(vm.vari[0].TEST_RESULT, 'Test_Results_button', '3acd759c526bf40fbfdd2c7e58d5d6fb9a926445e99499d2dbe1b0d038f4651b:9')"></select>
+                        <select [(ngModel)]="testModalRecord.newTestResult" class="form-control" (focus)="helpModalListener(vari[0].TEST_RESULT, 'Test_Results_button', '3acd759c526bf40fbfdd2c7e58d5d6fb9a926445e99499d2dbe1b0d038f4651b:9')">
+                            <option *ngFor="let temp of testResultArray"></option>
+                        </select>
                     </div>
                 </div>
                 <div class="row margin-btn-rows">
                     <div class="col-md-4">
-                        <label >{{ vm.vari[0].DATE_TESTED}}</label>
+                        <label >{{ vari[0].DATE_TESTED}}</label>
                     </div>
                     <div class="col-md-4">
-                        <input type="text" class="form-control" ng-model="vm.testModalRecord.dateTested" ng-attr-title="{{vm.testModalRecord.dateTested}}"  readonly name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].DATE_TESTED, 'Date_Tested', '3acd759c526bf40fbfdd2c7e58d5d6fb9a926445e99499d2dbe1b0d038f4651b:10')">
+                        <input type="text" class="form-control" [(ngModel)]="testModalRecord.dateTested" attr.title="{{testModalRecord.dateTested}}"  readonly name="none" autocomplete="off" (focus)="helpModalListener(vari[0].DATE_TESTED, 'Date_Tested', '3acd759c526bf40fbfdd2c7e58d5d6fb9a926445e99499d2dbe1b0d038f4651b:10')">
                     </div>
                     <div class="col-md-4">
-                        <input type="date" class="form-control" ng-model="vm.testModalRecord.newDateTested" max="{{vm.currentDate}}" ng-focus="vm.helpModalListener(vm.vari[0].DATE_TESTED, 'Date_Tested', '3acd759c526bf40fbfdd2c7e58d5d6fb9a926445e99499d2dbe1b0d038f4651b:11')">
+                        <input type="date" class="form-control" [(ngModel)]="testModalRecord.newDateTested" max="{{currentDate}}" (focus)="helpModalListener(vari[0].DATE_TESTED, 'Date_Tested', '3acd759c526bf40fbfdd2c7e58d5d6fb9a926445e99499d2dbe1b0d038f4651b:11')">
                     </div>
                 </div>
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-default" data-dismiss="modal" ng-attr-title="{{vm.vari[0].CANCEL}}" ><div class="fixed-length" style="width: 70px;">{{vm.vari[0].CANCEL}}</div></button>
-                <button type="button" class="btn btn-primary" data-dismiss="modal" ng-attr-title="{{vm.vari[0].OK}}" ng-click="vm.testResultModalClickOk()"><div class="fixed-length" style="width: 30px;">{{vm.vari[0].OK}}</div></button>
+                <button type="button" class="btn btn-default" data-dismiss="modal" attr.title="{{vari[0].CANCEL}}" ><div class="fixed-length" style="width: 70px;">{{vari[0].CANCEL}}</div></button>
+                <button type="button" class="btn btn-primary" data-dismiss="modal" attr.title="{{vari[0].OK}}" (click)="testResultModalClickOk()"><div class="fixed-length" style="width: 30px;">{{vari[0].OK}}</div></button>
             </div>
         </div>
     </div>
@@ -171,61 +185,87 @@
     <div class="modal-dialog modal-lg" role="document" style="margin-top: 160px;">
         <div class="modal-content">
             <div class="modal-header">
-                <h5 class="modal-title">{{vm.vari[0].EMP_TO_SKILL_LEVEL_RELATION_HISTORY}}</h5>
+                <h5 class="modal-title">{{vari[0].EMP_TO_SKILL_LEVEL_RELATION_HISTORY}}</h5>
             </div>
             <div class="modal-body" >
                 <div class="row margin-btn-rows">
                     <div class="col-md-3 col-sm-6">
-                        <label >{{ vm.vari[0].LOGIN_ID}}</label>
+                        <label >{{ vari[0].LOGIN_ID}}</label>
                     </div>
                     <div class="col-md-3 col-sm-6 ">
-                        <input type="text" ng-model="vm.domain.selectedListRow.loginId" class="form-control" ng-disabled="true" name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].LOGIN_ID, 'Login_ID', '3acd759c526bf40fbfdd2c7e58d5d6fb9a926445e99499d2dbe1b0d038f4651b:12')">
+                        <input type="text" [(ngModel)]="domain.selectedListRow.loginId" class="form-control" [disabled]="true" name="none" autocomplete="off" (focus)="helpModalListener(vari[0].LOGIN_ID, 'Login_ID', '3acd759c526bf40fbfdd2c7e58d5d6fb9a926445e99499d2dbe1b0d038f4651b:12')">
                     </div>
                 </div>
                 <div class="row margin-btn-rows">
                     <div class="col-md-3 col-sm-6">
-                        <label >{{ vm.vari[0].NAME}}</label>
+                        <label >{{ vari[0].NAME}}</label>
                     </div>
                     <div class="col-md-3 col-sm-6 ">
-                        <input type="text" ng-model="vm.domain.selectedListRow.firstname" class="form-control" ng-disabled="true" name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].NAME, 'Name', '3acd759c526bf40fbfdd2c7e58d5d6fb9a926445e99499d2dbe1b0d038f4651b:13')">
+                        <input type="text" [(ngModel)]="domain.selectedListRow.firstname" class="form-control" [disabled]="true" name="none" autocomplete="off" (focus)="helpModalListener(vari[0].NAME, 'Name', '3acd759c526bf40fbfdd2c7e58d5d6fb9a926445e99499d2dbe1b0d038f4651b:13')">
                     </div>
                     <div class="col-md-3 col-sm-6 ">
-                        <input type="text" ng-model="vm.domain.selectedListRow.lastname" class="form-control" ng-disabled="true" name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].NAME, 'Name', '3acd759c526bf40fbfdd2c7e58d5d6fb9a926445e99499d2dbe1b0d038f4651b:14')">
+                        <input type="text" [(ngModel)]="domain.selectedListRow.lastname" class="form-control" [disabled]="true" name="none" autocomplete="off" (focus)="helpModalListener(vari[0].NAME, 'Name', '3acd759c526bf40fbfdd2c7e58d5d6fb9a926445e99499d2dbe1b0d038f4651b:14')">
                     </div>
                 </div>
                 <div class="row margin-btn-rows">   
                     <div class="col-md-12 col-sm-12 col-xs-12">
-                        <tipgrid 
-                            gridcontainer= "vm.tmEmpToSkillHistListGridContainer" 
-                            gridconfig= "vm.empToSkillHistoryListGridConfig" 
-                            results= "vm.tmEmpToSkillHistList" 
-                            gridcanedit= "vm.gridCanEdit"
-                            stategenericname= "vm.tmEmpToSkillHistListGenericName"
-                            selectedgridlayoutconfig= "vm.selectedGridLayoutConfig[vm.tmEmpToSkillHistListGridContainer]" 
-                            lang= "vm.vari[0]"
-                            securitygroups= "vm.securityGroups"
-                            savestate= "vm.saveGridConfigOkClick"
-                            deletestate= "vm.onGridConfigDeleteClick"
-                            pagescope= "vm">
-                        </tipgrid>
+                        <tip-grid-angular #tmEmpToSkillHistListGrid
+                            [gridContainer]="tmEmpToSkillHistListGridContainer" 
+                            [gridConfig]="empToSkillHistoryListGridConfig" 
+                            [results]="tmEmpToSkillHistList" 
+                            [stateGenericName]="tmEmpToSkillHistListGenericName"
+                            [gridHelper]="tmEmpToSkillHistListGridHelper"
+                            [lang]="vari[0]">
+                        </tip-grid-angular>
                     </div>
                 </div>
                 <div class="row margin-btn-rows">   
                     <div class="col-md-12 col-sm-12 col-xs-12">
                         <fieldset class="scheduler-border">
-                            <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].COMMENTS}}">{{vm.vari[0].COMMENTS}}</legend>
-                            <div id="commentsTextAuditContainer" dx-html-editor="vm.getEditorConfigForCommentsAudit()"></div>
-                            <attachmentbar class="dropdown" settings="vm.commentAttachmentAuditSetting"></attachmentbar>
+                            <legend class="scheduler-border" attr.title="{{vari[0].COMMENTS}}">{{vari[0].COMMENTS}}</legend>
+                            <!-- <div id="commentsTextAuditContainer" dx-html-editor="getEditorConfigForCommentsAudit()"></div>
+                            <attachmentbar class="dropdown" settings="commentAttachmentAuditSetting"></attachmentbar> -->
+                            <dx-html-editor #commentsAuditHtmlEditor
+                                [(value)]="commentsTextAudit"
+                                [readOnly]="true">
+                            </dx-html-editor>
+            
+                            <tip-attachment-bar #commentAuidtAttachment
+                                [vari]="vari"
+                                [(settings)]="commentAttachmentAuditSetting">
+                            </tip-attachment-bar>
+
                         </fieldset>
                     </div>
                 </div>
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-primary" data-dismiss="modal" ng-attr-title="{{vm.vari[0].OK}}"><div class="fixed-length" style="width: 30px;">{{vm.vari[0].OK}}</div></button>
+                <button type="button" class="btn btn-primary" data-dismiss="modal" attr.title="{{vari[0].OK}}"><div class="fixed-length" style="width: 30px;">{{vari[0].OK}}</div></button>
             </div>
         </div>
     </div>
 </div>
 
+<ng-template #skillLevelViewTemplate let-options="options">
+    <div class="cell-findform-editbox">
+        {{options.value}}
+        <i class="fa fa-ellipsis-v pull-right cell-findform" *ngIf="domain.selectedListRow.businessUnit == userData.businessUnit" 
+            (click)="openSkillLevelFindFormModal(options.rowIndex)"></i> 
+    </div>
+</ng-template>
+
+<ng-template #skillLevelEditTemplate let-options="options">
+    <div class="cell-findform-editbox">
+        <dx-text-box [value]="options.data.skillLevel"
+            maxlength="10"
+            [inputAttr]="{'style': 'text-transform: uppercase'}" (onValueChanged)="onSkillLevelValueChanged($event, options)">
+        </dx-text-box>
+        <i *ngIf="options.data.businessUnit == userData.businessUnit" class="fa fa-ellipsis-v pull-right form-control-feedback" 
+            style="pointer-events: auto;cursor: pointer;margin-top: 5px; width: 20.57px; height: 25.74px; padding-right: 6px"
+            (click)="openSkillLevelFindFormModal(options.rowIndex)"></i>
+    </div>
+</ng-template>
+
 <!-- Skill Level Find Form -->
-<tipskilllevelfindform lang="vm.vari[0]" pagescope="vm"></tipskilllevelfindform>
+<tip-skill-level-find-form [lang]="vari[0]"></tip-skill-level-find-form>
+<tip-skill-level-find-form [lang]="vari[0]" *ngIf="skillLevelFindForm.componentLoaded" (onOkClicked)="skillLevelFindFormGridClickOK($event)"></tip-skill-level-find-form>

@@ -12,7 +12,7 @@ import { TmPersonnelToSkillRelationDomain } from './../tmPersonnelToSkillRelatio
 import { gridDoubleClick } from 'src/sm_client/app/components/grid/grid.controller';
 import { TmPersonnelToSkillRelationListService } from './tmPersonnelToSkillRelationList.service';
 import { GRID_CONTAINERS_GENERIC_NAMES } from 'src/sm_client/app/components/common/enums-angular';
-import { QueryBuilderQueryType, QueryParamsType, QuerySourceType } from 'src/sm_client/app/components/tipBasicComponents/query-builder/query-builder.types';
+import { QueryBuilderQueryType, QueryParamsType, QuerySourceType, QueryBuilderConfig } from 'src/sm_client/app/components/tipBasicComponents/query-builder/query-builder.types';
 import DataSource from 'devextreme/data/data_source';
 import { PersonnelToSkillRelationObject } from 'src/sm_client/app/common/dataservice/dto/personnelToSkillRelationObject.model';
 
@@ -26,7 +26,7 @@ export class TmPersonnelToSkillRelationListComponent extends TmPersonnelToSkillR
     tmPersonnelToSkillRelationListGridContainer: GRID_CONTAINERS_GENERIC_NAMES;
     tmPersonnelToSkillRelationListGenericName: GRID_CONTAINERS_GENERIC_NAMES;
     tmPersonnelToSkillRelationListGridConfig: TipGridConfig<PersonnelToSkillRelationObject>;       
-    queryArg: any;  // TODO: coulnd't use QueryBuilderConfig due to "loadFunction" error
+    queryArg: QueryBuilderConfig;  
     mapSource: DataSource;
     gridCanEdit: boolean;
     qyeryButton: boolean;
@@ -68,9 +68,7 @@ export class TmPersonnelToSkillRelationListComponent extends TmPersonnelToSkillR
             "queryType":    'TM_PTS',
             "accessName":   '',
             "useDefault":   true,
-            // "loadFunction": this.performQuery,       // TODO: added queryData function
             "autoLoad":     true,
-            "ctx":          this,
             "addCol":       this.domain.addCol
         }
 
