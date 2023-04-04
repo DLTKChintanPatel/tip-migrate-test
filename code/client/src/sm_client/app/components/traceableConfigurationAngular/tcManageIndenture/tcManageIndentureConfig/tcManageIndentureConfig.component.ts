@@ -63,9 +63,6 @@ export class TcManageIndentureConfigComponent extends TcManageIndentureCommmonCo
 
         if (this.domain.manageIndenturedListsData) {
             this.manageIndenturedConfig = lodash.cloneDeep(this.domain.manageIndenturedListsData.serialRelation);
-            if (this.manageIndenturedConfig) {
-                this.serialAssignAttachSettings.attachmentGrp = lodash.cloneDeep(this.manageIndenturedConfig.custSnAttachmentGrp);
-            }
             this.memoText = this.domain.manageIndenturedMemoText;
             if (!this.domain.manageIndenturedListsData.serialRelation) {
                 this.setScreenViewOnly();
@@ -78,7 +75,7 @@ export class TcManageIndentureConfigComponent extends TcManageIndentureCommmonCo
         }
         this.loadUi();
 
-        this.subscribeToEventQueueService(this.domain, "TC_MI_ROW_CHANGED", () => {
+        this.subscribeToEventQueueService(this.domain, "tcManageIndentureRowChange", () => {
             this.manageIndenturedSelectedRow = lodash.cloneDeep(this.domain.manageIndenturedSelectedRow);
             this.manageIndenturedConfig = lodash.cloneDeep(this.domain.manageIndenturedListsData.serialRelation);
             this.serialAssignAttachSettings.attachmentGrp = 0;
@@ -160,7 +157,9 @@ export class TcManageIndentureConfigComponent extends TcManageIndentureCommmonCo
         };
         this.setupAttachBars( this.serialAssignAttachSettings );
         this.domain.allAttachmentBarSettings = [ this.serialAssignAttachSettings ];
-        // this.domain.allAttachmentBarComponent = ;
+        if (this.manageIndenturedConfig) {
+            this.serialAssignAttachSettings.attachmentGrp = lodash.cloneDeep(this.manageIndenturedConfig.custSnAttachmentGrp);
+        }
     }
 
     serialAssignAttachmentsSaveEvent(attachmentGrp) : void {

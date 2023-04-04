@@ -46,6 +46,11 @@ export class TcManageIndentureRoutingComponent extends TcManageIndentureCommmonC
         if (this.domain.manageIndenturedListsData) {
             this.traceableConfigRoutingList = this.domain.manageIndenturedListsData.routerList.workOrderOperationsList;
         }
+        this.subscribeToEventQueueService(this.domain, "tcManageIndentureRowChange", () => {
+            if (this.domain.manageIndenturedListsData) {
+                this.traceableConfigRoutingList = this.domain.manageIndenturedListsData.routerList.workOrderOperationsList;
+            }
+        });
     }
 
     ngOnDestroy(): void {

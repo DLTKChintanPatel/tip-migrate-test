@@ -66,19 +66,19 @@
                     <div class='col-md-3 col-sm-6 col-xs-12'>
                         <div class='form-group'>
                             <label>{{vari[0].REVISION}}</label>
-                            <input class="form-control" [disabled]="true" [(ngModel)]="manageIndenturedConfig.revision" type="text"  name="none" autocomplete="off"/>
+                            <input class="form-control" [disabled]="true" [value]="manageIndenturedConfig?.revision" type="text"  name="none" autocomplete="off"/>
                         </div>
                     </div>
                     <div class='col-md-3 col-sm-6 col-xs-12'>
                         <div class='form-group'>
                             <label>{{vari[0].DATE_REVISED}}</label>
-                            <input class="form-control" [disabled]="true" [(ngModel)]="manageIndenturedConfig.dateModified"  />
+                            <input class="form-control" [disabled]="true" [value]="manageIndenturedConfig?.dateModified"  />
                         </div>
                     </div>
                     <div class='col-md-4 col-sm-6 col-xs-12'>
                         <div class='form-group'>
                             <label>{{vari[0].REVISED_BY}}</label>
-                            <input class="form-control" [disabled]="true" [(ngModel)]="manageIndenturedConfig.whoModified" type="text"  name="none" autocomplete="off"/>
+                            <input class="form-control" [disabled]="true" [value]="manageIndenturedConfig?.whoModified" type="text"  name="none" autocomplete="off"/>
                         </div>
                     </div>
                 </div>

@@ -48,7 +48,7 @@ export class TcManageIndentureIpComponent extends TcManageIndentureCommmonContro
         if (this.domain.manageIndenturedListsData) {
             this.traceableConfigIpList = this.domain.manageIndenturedListsData.ipList;
         }
-        this.subscribeToEventQueueService(this.domain, "TC_MI_ROW_CHANGED", () => {
+        this.subscribeToEventQueueService(this.domain, "tcManageIndentureRowChange", () => {
             this.traceableConfigIpList = this.domain.manageIndenturedListsData.ipList;
         });
     }

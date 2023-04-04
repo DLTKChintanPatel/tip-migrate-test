@@ -46,7 +46,7 @@ export class TcManageIndentureTiComponent extends TcManageIndentureCommmonContro
         if (this.domain.manageIndenturedListsData) {
             this.traceableConfigTiList = this.domain.manageIndenturedListsData.tiList;
         }
-        this.subscribeToEventQueueService(this.domain, "TC_MI_ROW_CHANGED", () => {
+        this.subscribeToEventQueueService(this.domain, "tcManageIndentureRowChange", () => {
             this.traceableConfigTiList = this.domain.manageIndenturedListsData.tiList;
         });
     }

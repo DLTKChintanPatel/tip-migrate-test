@@ -48,7 +48,7 @@ export class TcManageIndentureNcComponent extends TcManageIndentureCommmonContro
         if (this.domain.manageIndenturedListsData) {
             this.traceableConfigNcList = this.domain.manageIndenturedListsData.ncList;
         }
-        this.subscribeToEventQueueService(this.domain, "TC_MI_ROW_CHANGED", () => {
+        this.subscribeToEventQueueService(this.domain, "tcManageIndentureRowChange", () => {
             this.traceableConfigNcList = this.domain.manageIndenturedListsData.ncList;
         });
     }
