@@ -41,6 +41,16 @@ import { AssetNumberFindFormComponent, AssetNumberFindFormResponseType } from ".
 import { CaVoidDTO } from "src/sm_client/app/common/dataservice/dto/caVoidDTO.model";
 import { SupervisorAuthenticateRequestDTO } from "src/sm_client/app/common/dataservice/dto/supervisorAuthenticateRequestDTO.model";
 import { TestInspectSerialRequestDTO } from "src/sm_client/app/common/dataservice/dto/testInspectSerialRequestDTO.model";
+import { OperationFindFormComponent } from "../../../common/findFormAngular/operationFindForm/operationFindForm.component";
+import { WorkOrderOperationStepsFindFormComponent } from "../../../common/findFormAngular/workOrderOperationStepsFindForm/workOrderOperationStepsFindForm.component";
+import { OperationCodeRequestDTO } from "src/sm_client/app/common/dataservice/dto/operationCodeRequestDTO.model";
+import { PartNumberFindFormComponent, PartNumberFindFormEvent } from "../../../common/findFormAngular/partNumberFindForm/partNumberFindForm.component";
+import { FindPartNumberRequestDTO } from "src/sm_client/app/common/dataservice/dto/findPartNumberRequestDTO.model";
+import { SfeFindWorkOrderListRequestDTO } from "src/sm_client/app/common/dataservice/dto/sfeFindWorkOrderRequestDTO.model";
+import { WorkCenterFindFormComponent, WorkCenterFindFormEvent } from "../../../common/findFormAngular/workCenterFindForm/workCenterFindForm.component";
+import { NcWorkflowHoldStatusRequestDTO } from "src/sm_client/app/common/dataservice/dto/ncWorkflowHoldStatusRequestDTO.model";
+import { NcWorkFlowHoldStatusPromptComponent } from "../../../tipCommonComponents/nc-work-flow-hold-status-prompt/nc-work-flow-hold-status-prompt.component";
+import { CleanUpEvents, StateTransitionInfo } from "../../../baseComponent.controller";
 
 export class TestInspectCreateComponent extends TestInspectCommonController implements OnInit, OnDestroy, AfterViewInit {
     shopToolsGridData: any[];
@@ -150,6 +160,29 @@ export class TestInspectCreateComponent extends TestInspectCommonController impl
     @ViewChild(WorkOrderFindFormComponent) set workOrderFindFormComponentInit(element: WorkOrderFindFormComponent) {
         this.workOrderFindFormComponent.componentSetter(element);
     }
+    operationFindForm = new LazyLoadedChildHelper<OperationFindFormComponent>();
+    @ViewChild(WorkOrderFindFormComponent) set operationFindFormComponentInit(element: OperationFindFormComponent) {
+        this.operationFindForm.componentSetter(element);
+    }
+    workOrderOperationStepFind = new LazyLoadedChildHelper<WorkOrderOperationStepsFindFormComponent>();
+    @ViewChild(WorkOrderFindFormComponent) set workOrderOperationStepFindComponentInit(element: WorkOrderOperationStepsFindFormComponent) {
+        this.workOrderOperationStepFind.componentSetter(element);
+    }
+    partNumberFindFormComponent = new LazyLoadedChildHelper<PartNumberFindFormComponent>();
+    @ViewChild(PartNumberFindFormComponent) set partNumberFindFormComponentInit(element: PartNumberFindFormComponent) {
+        this.partNumberFindFormComponent.componentSetter(element);
+    }
+    ncWorkFlowStatus = new LazyLoadedChildHelper<NcWorkFlowHoldStatusPromptComponent>();
+    @ViewChild(NcWorkFlowHoldStatusPromptComponent) set ncWorkFlowStatusInit(element: NcWorkFlowHoldStatusPromptComponent) {
+        this.ncWorkFlowStatus.componentSetter(element);
+    }
+    workCenterFindFormComponent: WorkCenterFindFormComponent;
+    @ViewChild(WorkCenterFindFormComponent) set workCenterFindFormInit(element: WorkCenterFindFormComponent) {
+        if (element && this.findFormLoaded.workCenter) {
+            this.workCenterFindFormComponent = element;
+            this.openWorkCenterFindFormModal();
+        }
+    }
     @ViewChild("standardRemarkAttachmentComponent") standardRemarkAttachmentComponent: TipAttachmentBarComponent;
     @ViewChild("resultAttachmentComponent") resultAttachmentComponent: TipAttachmentBarComponent;
     @ViewChild("instructionAttachComponent") instructionAttachComponent: TipAttachmentBarComponent;
@@ -164,6 +197,8 @@ export class TestInspectCreateComponent extends TestInspectCommonController impl
             this.openAssetNumberFindForm();
         }
     }
+    operationFindFormParams: any = {};
+    lookUpParams: any = {};
     constructor( public domain: TestInspectDomain, public tipSharedService: TipSharedService, public testInspectCreateService: TestInspectCreateService,
         public notificationService: NotificationService) {
         super('testInspectCreate', domain, tipSharedService, notificationService);
@@ -2325,28 +2360,25 @@ export class TestInspectCreateComponent extends TestInspectCommonController impl
         }
     }
 
-    openOperationFindForm() {
+    openOperationFindForm(): void {
         if (this.dataObject.workOrder) {
             this.openWorkOrderOperationStepFindForm();
         } else {
             this.openOperationCodeFindForm();
         }
     }
+    
+    openOperationCodeFindForm (): void {
+        this.operationFindFormParams = {
+            appliesTo: ["APPLIES_TO_ROUTING"],
+        };
 
-    openOperationCodeFindForm() {
-        this.findFormLoaded.operationFindForm = true;
-        this.timeout(() => {
-            let findFormParams = {};
-            findFormParams.appliesTo = [ "APPLIES_TO_ROUTING" ];
-            openOperationFindForm(this, findFormParams);
-            this.timeout(() => {
-                angular.element("#OperationFind").modal("show");
-            }, 0);
-        }, 0);
+        this.operationFindForm.loadComponent().then(element => {
+            element.showFindForm();
+        });
     }
 
-    selectOperationFind(selectRow) {
-        angular.element("#OperationFind").modal("hide");
+    selectOperationFind(selectRow): void {
         if (selectRow && selectRow.length > 0) {
             if (selectRow[0].appliesToRouting == 'T') {
                 this.dataObject.operationCode = selectRow[0].operationCode;
@@ -2357,27 +2389,25 @@ export class TestInspectCreateComponent extends TestInspectCommonController impl
         }
     }
 
-    openWorkOrderOperationStepFindForm() {
+    openWorkOrderOperationStepFindForm(): void {
         if (this.dataObject.workOrder) {
             this.findFormLoaded.workOrderOperationStepsFindForm = true;
-            this.timeout(() => {
-                angular.element('#workOrderOperationStepsQuery').modal('show');
-                let lookUpParams = {
-                    'workOrder': this.dataObject.workOrder
-                };
-                openWorkOrderOperationStepsFindForm(this, false, lookUpParams);
-            }, 0);
+            this.lookUpParams = {
+                'workOrder': this.dataObject.workOrder
+            };
+            this.workOrderOperationStepFind.loadComponent().then(element => {
+                element.showFindForm(this.lookUpParams);
+            });
         }
     }
 
-    workOrderOperationStepsFindFormGridClickOK(selectedData) {
-        angular.element('#workOrderOperationStepsQuery').modal('hide');
+    workOrderOperationStepsGridClickOK(selectedData): void {
         if (selectedData && selectedData.length > 0) {
-            let params = {
+            let params: OperationCodeRequestDTO = {
                 "operation":    selectedData[0].operationCode,
                 "businessUnit": this.userData.businessUnit
             };
-            this.dataService.getOperation(params).then(result => result.data).then(data => {
+            this.testInspectCreateService.getOperation(params).subscribe(result => result.data).then(data => {
                 if (data && !data.message) {
                     if (data.appliesToRouting == 'T') {
                         let selectedOperation = selectedData[0];
@@ -2393,33 +2423,33 @@ export class TestInspectCreateComponent extends TestInspectCommonController impl
         }
     }
 
-    operationCodeBlurred () {
+    operationCodeBlurred (): void {
         if (this.dataObject.operationCode) {
-            let params = {
+            let params: OperationCodeRequestDTO = {
                 "operation":    this.dataObject.operationCode,
                 "businessUnit": this.userData.businessUnit
             };
-            this.dataService.getOperation(params).then(result => result.data).then(data => {
+            this.testInspectCreateService.getOperation(params).subscribe(result => result.data).then(data => {
                 if (data && !data.message) {
                     if (data.appliesToRouting == 'T') {
                         this.getDefectCodeList();
                     } else {
                         this.messageDialogBoxService.show(this.getVariMessage('OP_NOT_APPLICABLE_TO_SERIALIZED_TEST_INSPECTION'), this.enums.MESSAGE_DIALOG_BOX.OK).then(choice => {
-                            this.timeout(() => {
-                                $('#operationCode').focus();
+                            setTimeout(() => {
+                                this.doFocus("operationCode");
                             }, 100);
                         });
                     }
                 } else if (data && data.message) {
                     this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK).then(choice => {
-                        this.timeout(() => {
-                            $('#operationCode').focus();
+                        setTimeout(() => {
+                            this.doFocus("operationCode");
                         }, 100);
                     });
                 } else {
                     this.messageDialogBoxService.show(this.getVariMessage('ENTER_VALID_OPERATION'), this.enums.MESSAGE_DIALOG_BOX.OK).then(choice => {
-                        this.timeout(() => {
-                            $('#operationCode').focus();
+                        setTimeout(() => {
+                            this.doFocus("operationCode");
                         }, 100);
                     });
                 }
@@ -2427,15 +2457,13 @@ export class TestInspectCreateComponent extends TestInspectCommonController impl
         }
     }
 
-    openPartFindForm () {
-        this.findFormLoaded.partNumberFindForm = true;
-        this.timeout(() => {
-            openPartNumberFindForm( this, true );
-        }, 0);
+    openPartFindForm(): void {
+        this.partNumberFindFormComponent.loadComponent().then(component => {
+            component.showFindForm();
+        });
     }
 
-    partNumberFindFormGridClickOK ( rowData ) {
-        angular.element( '#partNumberQuery' ).modal( 'hide' );
+    partNumberFindFormGridClickOK ( rowData: PartNumberFindFormEvent ) {
         if (rowData && rowData[0] && rowData[0].partNumber &&  rowData[0].partNumber !== this.lastPartNumber) {
             this.dataObject.partNumber = rowData[0].partNumber;
             this.dataObject.itemMasterPartRev = rowData[0].partRevision;
@@ -2444,54 +2472,54 @@ export class TestInspectCreateComponent extends TestInspectCommonController impl
         }
     }
 
-    getPartNumber() {
+    getPartNumber(): void {
         if (this.dataObject.partNumber) {
-            let params = {
+            let params: FindPartNumberRequestDTO = {
                 "businessUnit": this.userData.businessUnit,
                 "altMfgPart":   null,
                 "isTypeAhead":  false,
                 "partNumber":   this.dataObject.partNumber
             };
-            this.dataService.getPartNumberList(params)
-                .then(data => {
-                    if (data.data.message) {
-                        this.validationWarningMessage = data.data.message;
+            this.testInspectCreateService.getPartNumberList(params)
+                .subscribe(data => {
+                    if (data.message) {
+                        this.validationWarningMessage = data.message;
                         this.dataObject.partNumber = null;
-                        angular.element('#validationWarningMess').modal('show');
+                        showModal('#validationWarningMess');
                     } else {
-                        this.partNumberList = data.data.gItemMasterList;
+                        this.partNumberList = data.gItemMasterList;
                         this.populatePartNumberFields();
                     }
                 });
         }
     }
 
-    validateWorkOrder() {
+    validateWorkOrder(): void {
         if (this.dataObject.workOrder) {
-            let params = {
+            let params: SfeFindWorkOrderListRequestDTO = {
                 "businessUnit": this.userData.businessUnit,
                 "workOrder":    this.dataObject.workOrder
             };
-            this.dataService.findWorkOrderList(params)
-                .then(data => {
-                    if (data.data.message) {
-                        this.validationWarningMessage =  this.getVariMessage(data.data.message);
+            this.testInspectCreateService.findWorkOrderList(params)
+                .subscribe(data => {
+                    if (data.message) {
+                        this.validationWarningMessage =  this.getVariMessage(data.message);
                         this.dataObject.workOrder = null;
-                        angular.element('#validationWarningMess').modal('show');
+                        showModal('#validationWarningMess');
                     } else {
-                        this.workOrderList = data.data.list;
+                        this.workOrderList = data.list;
                         this.populateWorkOrderFields();
                     }
                 });
         }
     }
 
-    populateWorkOrderFields() {
+    populateWorkOrderFields(): void {
         let workOrderRecord = this.workOrderList.find( record =>  record.workOrder === this.dataObject.workOrder);
         if (!workOrderRecord) {
             this.validationWarningMessage = this.vari[0].WORK_ORDER_NOT_FOUND;
             this.dataObject.workOrder = null;
-            angular.element('#validationWarningMess').modal('show');
+            showModal('#validationWarningMess');
         } else {
             this.dataObject.workOrderpartRevision = workOrderRecord.partRevision;
             this.workOrder = workOrderRecord;
@@ -2504,36 +2532,37 @@ export class TestInspectCreateComponent extends TestInspectCommonController impl
         }
     }
 
-    validateInspQty() {
+    validateInspQty(): void {
         if (this.workOrder && this.dataObject.inspQty > this.workOrder.orderQty) {
             this.warningMessage = this.vari[0].INSP_QTY_GREATER_THAN_WO_QTY;
-            angular.element('#warningMess').modal('show');
+            showModal('#warningMess');
             this.dataObject.inspQty = this.workOrder.orderQty;
         }
     }
 
-    populatePartNumberFields() {
+    populatePartNumberFields(): void {
         let partNumberRecord = this.partNumberList.find(record => record.partNumber === this.dataObject.partNumber);
         if (!partNumberRecord) {
             this.validationWarningMessage = this.vari[0].RECORD_NOT_FOUND;
             this.dataObject.partNumber = null;
-            angular.element('#validationWarningMess').modal('show');
+            showModal('#validationWarningMess');
         } else {
             this.dataObject.itemMasterPartRev = partNumberRecord.partRevision;
             this.getWorkOrder();
         }
     }
 
-    openWorkCenterFindFormModal() {
-        this.findFormLoaded.workCenterFindForm = true;
-        this.timeout(() => {
-            openWorkCenterFindForm(this);
-        }, 0);
+    openWorkCenterFindFormModal (): void {
+        if (this.findFormLoaded.workCenter) {
+            this.workCenterFindFormComponent.showFindForm();            
+        } else {
+            this.findFormLoaded.workCenter = true;
+        }
     }
 
-    workCenterFindFormGridClickOK(selectedRow) {
-        if (selectedRow && selectedRow.workCenter) {
-            this.dataObject.workCenter = selectedRow.workCenter;
+    workCenterFindFormGridClickOK(selectedRows: WorkCenterFindFormEvent): void {
+        if (selectedRows && selectedRows[0].workCenter) {
+            this.dataObject.workCenter = selectedRows[0].workCenter;
         }
     }
 
@@ -2586,37 +2615,30 @@ export class TestInspectCreateComponent extends TestInspectCommonController impl
     //     }
     // }
 
-    clickSubmitSNBeforeValidation() {
+    clickSubmitSNBeforeValidation(): void {
         this.checkSerialsForNcHoldStatusWorkflow().then(() => {
             this.clickSubmitSN();
         });
     }
 
     checkSerialsForNcHoldStatusWorkflow() {
-        let deferred = this.$q.defer();
-        let params = {
-            "workOrder":     this.dataObject.workOrder,
-            "operationCode": this.dataObject.operationCode,
-            "stepOrder":     this.dataObject.stepOrder,
-            "stepOrderSub":  this.dataObject.stepOrderSub,
-            "serialList":    this.assignedSerialNumbers,
-            "moduleType":    "TI",
-            "businessUnit":  this.userData.businessUnit
-        };
-        this.findFormLoaded.ncWorkflowHoldStatusPrompt = true;
-        this.timeout(() => {
-            openNcWorkflowHoldStatusPrompt(this, params, deferred);
-        }, 0);
-        return deferred.promise;
+        return new Promise<void>(resolve => {
+            let params: NcWorkflowHoldStatusRequestDTO = {
+                "workOrder":     this.dataObject.workOrder,
+                "operationCode": this.dataObject.operationCode,
+                "stepOrder":     this.dataObject.stepOrder,
+                "stepOrderSub":  this.dataObject.stepOrderSub,
+                "serialList":    this.assignedSerialNumbers,
+                "moduleType":    "TI",
+                "businessUnit":  this.userData.businessUnit
+            };
+            return this.ncWorkFlowStatus.loadComponent().then(element => {
+                return element.openNcWorkflowHoldStatusPrompt(params);
+            });
+        });
     }
 
-    ncWorkFlowHoldStatusPromptOkClicked() {
-        this.timeout(() => {
-            this.findFormLoaded.ncWorkflowHoldStatusPrompt = false;
-        }, 0);
-    }
-
-    cleanup ( eventType, event ) {
+    cleanup(eventType?: CleanUpEvents, transitionInfo?: StateTransitionInfo) { 
         $log.info( "cleanup eventType =" + eventType );
         var doLogout = true;
         switch ( eventType ) {
@@ -2624,15 +2646,14 @@ export class TestInspectCreateComponent extends TestInspectCommonController impl
                 super.cleanup();
                 $log.info( "goingtostate=", super.getGoingToState() );
                 if (!this.hasCanceledAttachmentBars) {
-                    event.preventDefault();
-                    let goingToState = super.getGoingToState();
-                    let goingToStateParams = super.getGoingToStateParams();
-                    cancelAttachmentBars(this.domain.allAttachmentBarSettings).then(() => {
+                    let goingToState = transitionInfo.goingToState;
+                    let goingToStateParams = transitionInfo.goingToStateParams;
+                    TipAttachmentBarComponent.cancelAttachmentBars([this.standardRemarkAttachmentComponent, this.resultAttachmentComponent]).then(() => {
                         this.hasCanceledAttachmentBars = true;
                         this.$state.go(goingToState, goingToStateParams);
                     });
                 } else {
-                    this.timeout(() => {
+                    setTimeout(() => {
                         this.hasCanceledAttachmentBars = false;
                     }, 0);
                 }

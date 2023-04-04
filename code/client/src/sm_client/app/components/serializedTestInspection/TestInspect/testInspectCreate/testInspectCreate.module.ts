@@ -3,10 +3,15 @@ import { NgModule } from "@angular/core";
 import { FormsModule } from "@angular/forms";
 import { UIRouterModule } from "@uirouter/angular";
 import { AssetNumberFindFormModule } from "../../../common/findFormAngular/assetNumberFindForm/assetNumberFindForm.module";
+import { OperationFindFormModule } from "../../../common/findFormAngular/operationFindForm/operationFindForm.module";
+import { PartNumberFindFormModule } from "../../../common/findFormAngular/partNumberFindForm/partNumberFindForm.module";
+import { WorkCenterFindFormModule } from "../../../common/findFormAngular/workCenterFindForm/workCenterFindForm.module";
 import { WorkOrderFindFormModule } from "../../../common/findFormAngular/workOrderFindForm/workOrderFindForm.module";
+import { WorkOrderOperationStepsFindFormModule } from "../../../common/findFormAngular/workOrderOperationStepsFindForm/workOrderOperationStepsFindForm.module";
 import { GridModule } from "../../../tipBasicComponents/grid/grid.module";
 import { TipAttachmentBarModule } from "../../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.module";
 import { TipDownloadFileModule } from "../../../tipBasicComponents/tip-download-file/tip-download-file.module";
+import { NcWorkFlowHoldStatusPromptModule } from "../../../tipCommonComponents/nc-work-flow-hold-status-prompt/nc-work-flow-hold-status-prompt.module";
 import { TestInspectCreateComponent } from "./testInspectCreate.component";
 import { testInspectCreateState } from "./testInspectCreate.state";
 
@@ -19,6 +24,11 @@ import { testInspectCreateState } from "./testInspectCreate.state";
         TipAttachmentBarModule,
         TipDownloadFileModule,
         AssetNumberFindFormModule,
+        OperationFindFormModule,
+        PartNumberFindFormModule,
+        WorkCenterFindFormModule,
+        WorkOrderOperationStepsFindFormModule,
+        NcWorkFlowHoldStatusPromptModule,
         UIRouterModule.forChild({
           states: [
             testInspectCreateState

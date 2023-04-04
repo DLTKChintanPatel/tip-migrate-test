@@ -866,3 +866,8 @@
 
 <tip-work-order-find-form [lang]="lang" style="z-index: 1070;" *ngIf="workOrderFindFormComponent.componentLoaded" (onOkClicked)="selectWorkOrderFind($event)"></tip-work-order-find-form>
 <tip-asset-number-find-form [lang]="vari[0]" *ngIf="findFormLoaded.assetNumber" (onOkClicked)="assetNumberFindFormGridClickOK($event)"></tip-asset-number-find-form>
+<tip-operation-find-form [lang]="vari[0]" [lookupParams]="operationFindFormParams" *ngIf="operationFindForm.componentLoaded" style="z-index: 1090;" (onOkClicked)="selectOperationFind($event)"></tip-operation-find-form>
+<tip-work-order-operation-steps-find-form [lang]="vari[0]" [lookupParams]="lookUpParams" *ngIf="workOrderOperationStepFind.componentLoaded" style="z-index: 1090;" (onOkClicked)="workOrderOperationStepsGridClickOK($event)"></tip-operation-find-form>
+<tip-part-number-find-form *ngIf="partNumberFindFormComponent.componentLoaded" [lang]="vari[0]" (onOkClicked)="partNumberFindFormGridClickOK($event)"></tip-part-number-find-form>
+<tip-work-center-find-form [lang]="vari[0]" *ngIf="findFormLoaded.workCenter" (onOkClicked)="workCenterFindFormGridClickOK($event)"></tip-work-center-find-form>
+<nc-work-flow-hold-status-prompt [lang]="vari" *ngIf="ncWorkFlowStatus.componentLoaded"></nc-work-flow-hold-status-prompt>
