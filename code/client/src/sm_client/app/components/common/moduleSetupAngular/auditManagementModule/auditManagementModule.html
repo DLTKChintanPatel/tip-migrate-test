@@ -1,3 +1,4 @@
+<!-- --ignore-html-conversion -->
 <style>
     .module-setup fieldset{
     padding: 16px;
@@ -14,7 +15,7 @@
             <div class="modal-header">
                 <h3 class="modal-title text-center">{{ vari[0].AUDIT_MANAGEMENT_SETUP }}</h3>
             </div>
-            <div class="modal-body module-setup">
+            <div class="modal-body module-setup" *ngIf ='auditManagement'>
              
                 <fieldset>
                     <legend>{{ vari[0].GENERAL_AM_SETUP }}</legend>
@@ -36,81 +37,81 @@
                     </div>
                 </fieldset>
 
-                <!--
+                
 
                 <fieldset>
-                    <legend>{{ vm.vari[0].AUDIT_MANAGEMENT_AFTER_DATA_IS_PROCESSED }}</legend>
+                    <legend>{{ vari[0].AUDIT_MANAGEMENT_AFTER_DATA_IS_PROCESSED }}</legend>
                     <div>
                         <div class="row">
                             <label>
-                                <div dx-check-box="{value: true, bindingOptions: {disabled: 'vm.viewOnlyUser'}}" ng-model="vm.auditManagement.alwCompleteAudit"></div>
-                                {{vm.vari[0].ALLOW_AUDIT_TO_BE_COMPLETED}}
+                                <dx-check-box (value) = 'true' [(ngModel)] = 'auditManagement.alwCompleteAudit'  [disabled]="viewOnlyUser" ></dx-check-box>
+                                {{vari[0].ALLOW_AUDIT_TO_BE_COMPLETED}}
                             </label>
                         </div>
                         <div class="row">
                             <label>
-                                <div dx-check-box="{value: true, bindingOptions: {disabled: 'vm.viewOnlyUser'}}" ng-model="vm.auditManagement.editCompletedAudit"></div>
-                                {{vm.vari[0].ALLOW_EDIT_OF_COMPLETED_AUDITS}}
+                                <dx-check-box (value) = 'true' [(ngModel)] = 'auditManagement.editCompletedAudit'  [disabled]="viewOnlyUser" ></dx-check-box>
+                                {{vari[0].ALLOW_EDIT_OF_COMPLETED_AUDITS}}
                             </label>
                         </div>
                         <div class="row">
                             <label>
-                                <div dx-check-box="{value: true, bindingOptions: {disabled: 'vm.viewOnlyUser'}}" ng-model="vm.auditManagement.alwRvrsRvsOther"></div>
-                                {{vm.vari[0].ALLOW_REVERSE_REVISE_FOR_STATUSES_OTHER_THAN_CLOSED}}
+                                <dx-check-box (value) = 'true' [(ngModel)] = 'auditManagement.alwRvrsRvsOther'  [disabled]="viewOnlyUser" ></dx-check-box>
+                                {{vari[0].ALLOW_REVERSE_REVISE_FOR_STATUSES_OTHER_THAN_CLOSED}}
                             </label>
                         </div>
                         <div class="row">
                             <label>
-                                <div dx-check-box="{value: true, bindingOptions: {disabled: 'vm.viewOnlyUser'}}" ng-model="vm.auditManagement.alwRvrsRvsCls"></div>
-                                {{vm.vari[0].ALLOW_REVERSE_REVISE_FOR_STATUS_CLOSED}}
+                                <dx-check-box (value) = 'true' [(ngModel)] = 'auditManagement.alwRvrsRvsCls'  [disabled]="viewOnlyUser" ></dx-check-box>
+                                {{vari[0].ALLOW_REVERSE_REVISE_FOR_STATUS_CLOSED}}
                             </label>
                         </div>
                         <div class="row">
                             <label>
-                                <div dx-check-box="{value: true, bindingOptions: {disabled: 'vm.viewOnlyUser'}}" ng-model="vm.auditManagement.alwDelStatWa"></div>
-                                {{vm.vari[0].ALLOW_DELETE_ONLY_FOR_STATUS_OF_NEW}}
+                                <dx-check-box (value) = 'true' [(ngModel)] = 'auditManagement.alwDelStatWa'  [disabled]="viewOnlyUser" ></dx-check-box>
+                                {{vari[0].ALLOW_DELETE_ONLY_FOR_STATUS_OF_NEW}}
                             </label>
                         </div>
                         <div class="row">
                             <label>
-                                <div dx-check-box="{value: true, bindingOptions: {disabled: 'vm.viewOnlyUser'}}" ng-model="vm.auditManagement.alwDelStatAll"></div>
-                                {{vm.vari[0].ALLOW_DELETE_ONLY_FOR_ANY_STATUS}}
+                                <dx-check-box (value) = 'true' [(ngModel)] = 'auditManagement.alwDelStatAll'  [disabled]="viewOnlyUser" ></dx-check-box>
+                                {{vari[0].ALLOW_DELETE_ONLY_FOR_ANY_STATUS}}
                             </label>
                         </div>
                         <div class="row">
                             <label>
-                                <div dx-check-box="{value: true, bindingOptions: {disabled: 'vm.viewOnlyUser'}}" ng-model="vm.auditManagement.alwAssignedToEditOnly"></div>
-                                {{vm.vari[0].ALLOW_EDIT_ONLY_IF_THE_AUDIT_IS_ASSIGNED_TO_THE_CURRENT_USER}}
+                                <dx-check-box (value) = 'true' [(ngModel)] = 'auditManagement.alwAssignedToEditOnly'  [disabled]="viewOnlyUser" ></dx-check-box>
+                                {{vari[0].ALLOW_EDIT_ONLY_IF_THE_AUDIT_IS_ASSIGNED_TO_THE_CURRENT_USER}}
                             </label>
                         </div>
                         <div class="row">
                             <label>
-                                <div dx-check-box="{value: true, bindingOptions: {disabled: 'vm.viewOnlyUser'}}" ng-model="vm.auditManagement.insertCriteria"></div>
-                                {{vm.vari[0].ALLOW_INSERT_EDIT_DELETE_OF_CRITERIA_STEPS_FROM_EXISTING_STARTED_OR_COMPLETED_AUDITS}}
+                                <dx-check-box (value) = 'true' [(ngModel)] = 'auditManagement.insertCriteria'  [disabled]="viewOnlyUser" ></dx-check-box>
+                                {{vari[0].ALLOW_INSERT_EDIT_DELETE_OF_CRITERIA_STEPS_FROM_EXISTING_STARTED_OR_COMPLETED_AUDITS}}
                             </label>
                         </div>
                         <div class="row">
                             <label>
-                                <div dx-check-box="{value: true, bindingOptions: {disabled: 'vm.viewOnlyUser'}}" ng-model="vm.auditManagement.alwProcessRptPrint"></div>
-                                {{vm.vari[0].ALLOW_PROCESS_REPORT_TO_BE_DOWNLOADED}}
+                                <dx-check-box (value) = 'true' [(ngModel)] = 'auditManagement.alwProcessRptPrint'  [disabled]="viewOnlyUser" ></dx-check-box>
+                                {{vari[0].ALLOW_PROCESS_REPORT_TO_BE_DOWNLOADED}}
                             </label>
                         </div>
                         <div class="row">
                             <label>
-                                <div dx-check-box="{value: true, bindingOptions: {disabled: 'vm.viewOnlyUser'}}" ng-model="vm.auditManagement.alwProcessGridExport"></div>
-                                {{vm.vari[0].ALLOW_PROCESS_DATA_GRID_TO_BE_DOWNLOADED}}
+                                <dx-check-box (value) = 'true' [(ngModel)] = 'auditManagement.alwProcessGridExport'  [disabled]="viewOnlyUser" ></dx-check-box>
+                                {{vari[0].ALLOW_PROCESS_DATA_GRID_TO_BE_DOWNLOADED}}
                             </label>
                         </div>
                         <div class="row">
                             <label>
-                                <div dx-check-box="{value: true, bindingOptions: {disabled: 'vm.viewOnlyUser'}}" ng-model="vm.auditManagement.allowAuditApprove"></div>
-                                {{vm.vari[0].ALLOW_USER_TO_APPROVE_AN_AUDIT}}
+                                <dx-check-box (value) = 'true' [(ngModel)] = 'auditManagement.allowAuditApprove'  [disabled]="viewOnlyUser" ></dx-check-box>
+                                {{vari[0].ALLOW_USER_TO_APPROVE_AN_AUDIT}}
                             </label>
                         </div>
                         <div class="row">
                             <label>
-                                <div dx-check-box="{value: true, bindingOptions: {disabled: 'vm.viewOnlyUser'}}" ng-model="vm.auditManagement.allowAuditUnapprove"></div>
-                                {{vm.vari[0].ALLOW_USER_TO_UNAPPROVE_AN_AUDIT}}
+                                <dx-check-box (value) = 'true' [(ngModel)] = 'auditManagement.allowAuditUnapprove'  [disabled]="viewOnlyUser" ></dx-check-box>
+                                {{vari[0].ALLOW_USER_TO_UNAPPROVE_AN_AUDIT}}
                             </label>
                         </div>
                         
@@ -119,24 +120,24 @@
                 </fieldset>
 
                 <fieldset>
-                    <legend>{{ vm.vari[0].SUPPLIER_STATUS_VIEW_EDIT_CAPABILITY }}</legend>
+                    <legend>{{ vari[0].SUPPLIER_STATUS_VIEW_EDIT_CAPABILITY }}</legend>
                     <div>
                         <div class="row">
                             <label>
-                                <div dx-check-box="{value: true, bindingOptions: {disabled: 'vm.viewOnlyUser'}}" ng-model="vm.auditManagement.allowViewSupplierStatus"></div>
-                                {{vm.vari[0].ALLOW_USER_TO_VIEW_THE_SUPPLIER_STATUS_FROM_THE_AUDIT_RESULT_SCREEN}}
+                                <dx-check-box (value) = 'true' [(ngModel)] = 'auditManagement.allowViewSupplierStatus'  [disabled]="viewOnlyUser" ></dx-check-box>
+                                {{vari[0].ALLOW_USER_TO_VIEW_THE_SUPPLIER_STATUS_FROM_THE_AUDIT_RESULT_SCREEN}}
                             </label>
                         </div>
                         <div class="row">
                             <label>
-                                <div dx-check-box="{value: true, bindingOptions: {disabled: 'vm.viewOnlyUser'}}" ng-model="vm.auditManagement.allowEditSupplierStatus"></div>
-                                {{vm.vari[0].ALLOW_USER_TO_EDIT_THE_SUPPLIER_STATUS_FROM_THE_AUDIT_RESULT_SCREEN}}
+                                <dx-check-box (value) = 'true' [(ngModel)] = 'auditManagement.allowEditSupplierStatus'  [disabled]="viewOnlyUser" ></dx-check-box>
+                                {{vari[0].ALLOW_USER_TO_EDIT_THE_SUPPLIER_STATUS_FROM_THE_AUDIT_RESULT_SCREEN}}
                             </label>
                         </div>
                     </div>
                 </fieldset>
 
-                 -->
+                 
                 <div class="row">
                     <div class="col-sm-6 text-right">
                         <button id="okButton" type="button" [disabled]="viewOnlyUser" class="btn btn-primary" (click)="performUpdate()"
