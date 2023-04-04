@@ -1726,6 +1726,11 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
   
   DM_VIEWR_BUSINESS_UNIT_GRID_CONTAINER = "dmViewertBusinessunitListGridContainer",
 
+  
+  //Tcm Host Inventory
+  TCM_HOST_INVENTORY_LIST_GRID_CONTAINER = "tcmHostInventoryGridContainer",
+  TCM_HOST_INVENTORY_LIST_GRID_GENERIC_NAME = "tcmHostInventoryGridGenericName",
+
   // TM > Personnel To Skill Relation
   TM_TEST_RESULT_GRID_CONTAINER = "tmTestResultListGridContainer",
   TM_TEST_RESULT_GRID_GENERIC_NAME = "tmTestResultListGenericName",
