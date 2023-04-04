@@ -22,7 +22,7 @@
                     <label style="font-size: 1.5em">{{vari[0].INTERNAL_CUSTOMER_SERIAL_NUMBER_RELATION}}</label>
                 </div>
                 <div class="row">
-                    <div class="tipitem margin-betn-divs" [(ngModel)]="snRelation" style="border:none">
+                    <div class="tipitem margin-betn-divs" style="border:none">
                         <div *ngFor="let element of snRelation; let i = index">
                             <div class="form-group col-xs-12 col-sm-6 col-md-4">
                                 <tip-qa-ui [(element)]="snRelation[i]" [lang]="vari[0]"></tip-qa-ui>
@@ -34,7 +34,7 @@
                     <label style="font-size: 1.5em">{{vari[0].SECURITY_CONTROLLED_DATA}}</label>
                 </div>
                 <div class="row">
-                    <div class="tipitem margin-betn-divs" [(ngModel)]="securityControlled" style="border:none">
+                    <div class="tipitem margin-betn-divs" style="border:none">
                         <div *ngFor="let element of securityControlled; let i = index">
                             <div class="form-group col-xs-12 col-sm-6 col-md-4">
                                 <tip-qa-ui [(element)]="securityControlled[i]" [lang]="vari[0]"></tip-qa-ui>
@@ -83,9 +83,9 @@
                     </div>
                 </div>
             </div>
-            <div id="indentureConfigDetail" class="tab-pane">
+            <div id="indentureConfigDetail" class="tab-pane" style="width: 1000px">
                 <div class="row">
-                    <div class="tipitem margin-betn-divs" [(ngModel)]="detailView">
+                    <div class="tipitem margin-betn-divs">
                         <div *ngFor="let element of detailView; let i = index">
                             <div class="form-group col-xs-12 col-sm-6 col-md-4">
                                 <tip-qa-ui [(element)]="detailView[i]" [lang]="vari[0]"></tip-qa-ui>
