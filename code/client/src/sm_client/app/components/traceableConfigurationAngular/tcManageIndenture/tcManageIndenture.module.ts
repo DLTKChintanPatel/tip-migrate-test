@@ -8,6 +8,15 @@ import { TcManageIndentureEventHistoryModule } from "./tcManageIndentureEventHis
 import { TipTreeListModule } from "../../tipBasicComponents/tip-tree-list/tip-tree-list.module";
 import { TipConditionFormatModule } from "../../tipBasicComponents/tip-condition-format/tip-condition-format.module";
 import { DxCheckBoxModule } from "devextreme-angular";
+import {TcManageIndentureNcModule} from "./tcManageIndentureNc/tcManageIndentureNc.module";
+import {TcManageIndentureIpModule} from "./tcManageIndentureIp/tcManageIndentureIp.module";
+import {TcManageIndentureDmModule} from "./tcManageIndentureDm/tcManageIndentureDm.module";
+import {TcManageIndentureRiModule} from "./tcManageIndentureRi/tcManageIndentureRi.module";
+import {TcManageIndentureTiModule} from "./tcManageIndentureTi/tcManageIndentureTi.module";
+import {TcManageIndentureConfigModule} from "./tcManageIndentureConfig/tcManageIndentureConfig.module";
+import {TcManageIndentureRoutingModule} from "./tcManageIndentureRouting/tcManageIndentureRouting.module";
+import {TcManageIndentureLogEventsModule} from "./tcManageIndentureLogEvents/tcManageIndentureLogEvents.module";
+import {TcManageIndentureViewEventModule} from "./tcManageIndentureViewEvent/tcManageIndentureViewEvent.module";
 
 @NgModule({
     imports: [
@@ -17,6 +26,15 @@ import { DxCheckBoxModule } from "devextreme-angular";
         TipTreeListModule,
         TipConditionFormatModule,
         TcManageIndentureEventHistoryModule,
+        TcManageIndentureNcModule,
+        TcManageIndentureIpModule,
+        TcManageIndentureDmModule,
+        TcManageIndentureRiModule,
+        TcManageIndentureTiModule,
+        TcManageIndentureConfigModule,
+        TcManageIndentureRoutingModule,
+        TcManageIndentureLogEventsModule,
+        TcManageIndentureViewEventModule,
         UIRouterModule.forChild({
             states: [
                 tcManageIndentureState

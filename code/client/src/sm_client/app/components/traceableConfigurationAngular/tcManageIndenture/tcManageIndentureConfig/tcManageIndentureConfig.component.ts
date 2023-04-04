@@ -15,6 +15,7 @@ import {uiLayoutUtils} from "../../../../utils/uiLayoutUtils";
 import {GSerialAssign} from "../../../../common/dataservice/domain/gSerialAssign.model";
 import {TraceableConfigurationDomain} from "../../traceableConfiguration.domain";
 import {MemoResponseDTO} from "../../../../common/dataservice/dto/memoResponseDTO.model";
+import {TraceableIndenturedTreeView} from "../../../../common/dataservice/dto/traceableIndenturedTreeView.model";
 
 @Component({
     selector: 'tc-manage-indenture-config',
@@ -28,7 +29,7 @@ export class TcManageIndentureConfigComponent extends TcManageIndentureCommmonCo
     isScreenViewOnly: boolean;
 
     manageIndenturedConfig: GSerialAssign;
-    manageIndenturedSelectedRow:;
+    manageIndenturedSelectedRow:TraceableIndenturedTreeView;
     memoText: MemoResponseDTO;
     memoTextEdited: boolean;
     serialAssignAttachSettings: TipAttachmentSettings;
@@ -52,8 +53,8 @@ export class TcManageIndentureConfigComponent extends TcManageIndentureCommmonCo
     ngOnInit(): void {
         super.onInit();
 
-        this.manageIndenturedConfig = [];
-        this.manageIndenturedSelectedRow = [];
+        this.manageIndenturedConfig = {};
+        this.manageIndenturedSelectedRow = {};
         this.memoText = {};
         this.domain.isConfigUpdating = false;
 
@@ -95,11 +96,11 @@ export class TcManageIndentureConfigComponent extends TcManageIndentureCommmonCo
         super.onDestroy();
     }
 
-    ngAfterViewInit() {
+    ngAfterViewInit() : void {
         this.initAttachmentBars();
     }
 
-    loadUi() {
+    loadUi() : void {
         this.defaultUiFields();
         let combinedArrayOfAllSection = [ this.snRelation, this.securityControlled, this.detailView ];
         combinedArrayOfAllSection.forEach(view => uiLayoutUtils.setEmptyDataSourceIfNullAndDefaultValues(view));
@@ -140,7 +141,7 @@ export class TcManageIndentureConfigComponent extends TcManageIndentureCommmonCo
     }
 
     //length is erroring out in super
-    setScreenViewOnly () {
+    setScreenViewOnly () : void {
         let combinedArrayOfAllSection = [ this.snRelation, this.securityControlled, this.detailView ];
         uiLayoutUtils.setScreenViewOnly( combinedArrayOfAllSection );
     }
