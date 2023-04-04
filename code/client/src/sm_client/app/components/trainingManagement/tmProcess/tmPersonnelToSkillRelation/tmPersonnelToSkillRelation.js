@@ -7,7 +7,7 @@ import tmPersonnelToSkillRelationComponent from './tmPersonnelToSkillRelation.co
 import 'angular-sanitize';
 import tmPersonnelToSkillRelationService from './tmPersonnelToSkillRelation.svc';
 import tmPersonnelToSkillRelationQuery from './tmPersonnelToSkillRelationQuery/tmPersonnelToSkillRelationQuery';
-import tmPersonnelToSkillRelationList from './tmPersonnelToSkillRelationList/tmPersonnelToSkillRelationList';
+// import tmPersonnelToSkillRelationList from './tmPersonnelToSkillRelationList/tmPersonnelToSkillRelationList';
 import tmSkillRelationList from './tmSkillRelationList/tmSkillRelationList';
 // import tmPersonnelToSkillRelationTraining from './tmPersonnelToSkillRelationTraining/tmPersonnelToSkillRelationTraining';
 import tmPersonnelToSkillRelationDomain from './tmPersonnelToSkillRelation.domain';
@@ -19,7 +19,7 @@ let tmPersonnelToSkillRelation = angular.module('app.tmpersonneltoskillrelation'
     'ui.router',
     'ui.bootstrap',
     tmPersonnelToSkillRelationQuery.name,
-    tmPersonnelToSkillRelationList.name,
+    // tmPersonnelToSkillRelationList.name,
     tmSkillRelationList.name,
     MessageDialogBox.name
 ])

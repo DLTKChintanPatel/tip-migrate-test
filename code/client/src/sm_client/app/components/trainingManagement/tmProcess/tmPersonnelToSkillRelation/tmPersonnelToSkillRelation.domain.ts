@@ -1,8 +1,10 @@
 import lodash from 'lodash';
 import { Injectable } from "@angular/core";
 import { EventQueueService } from "src/sm_client/app/appEvent/event.queue.service";
+import { QueryBuilderField, QueryBuilderQueryType } from '../../../tipBasicComponents/query-builder/query-builder.types';
+import { PersonnelToSkillRelationObject } from 'src/sm_client/app/common/dataservice/dto/personnelToSkillRelationObject.model';
 
-export type TmPersonnelToSkillRelationDomainEventType = "RECORD_CHANGED_OR_SAVED_OR_CANCELED";
+export type TmPersonnelToSkillRelationDomainEventType = "RECORD_CHANGED_OR_SAVED_OR_CANCELED" | "PREP_QUERYBUILDER";
 
 @Injectable({
     providedIn: 'root'
@@ -17,7 +19,7 @@ export class TmPersonnelToSkillRelationDomain extends EventQueueService<TmPerson
     dataChanged: boolean;
     queryObject: {};
     mapSource: any[];
-    tmPersonnelToSkillRelGridData: any[];
+    tmPersonnelToSkillRelGridData: PersonnelToSkillRelationObject[];
     selectedListRow: any;
     originalRecord: any;
     currentTmPersonalToSkillRelationRecordIndex: number;
@@ -25,9 +27,12 @@ export class TmPersonnelToSkillRelationDomain extends EventQueueService<TmPerson
     currentGridResults: any[];
     tmPwadmin: any;
     allAttachmentBarSettings: any[];
-    gridSettings: {};
+    gridSettings: any;
     startMs: any;
     accessType: string;
+    addCol: {[key: string]: QueryBuilderField;};
+    qfQuery: QueryBuilderQueryType;
+    modifiedCritRecord: PersonnelToSkillRelationObject;
 
     constructor() {
         super();
@@ -40,7 +45,7 @@ export class TmPersonnelToSkillRelationDomain extends EventQueueService<TmPerson
         this.queryObject = {};
         this.mapSource = [];
         this.tmPersonnelToSkillRelGridData = [];
-        this.selectedListRow = null;
+        this.selectedListRow = {};
         this.originalRecord = null;
         this.currentTmPersonalToSkillRelationRecordIndex = 0;
         this.currentRecordIndex = 0;
@@ -65,7 +70,7 @@ export class TmPersonnelToSkillRelationDomain extends EventQueueService<TmPerson
     clear() {
         this.mapSource = [];
         this.tmPersonnelToSkillRelGridData = [];
-        this.selectedListRow = null;
+        this.selectedListRow = {};
         this.originalRecord = null;
         this.currentTmPersonalToSkillRelationRecordIndex = 0;
         this.currentRecordIndex = 0;

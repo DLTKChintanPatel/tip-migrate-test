@@ -2808,6 +2808,7 @@ import { GtCalibStdToolSaveUpdateRequestDTO } from './dto/gtCalibStdToolSaveUpda
 import { GtUpdateCaliResultsRequestDTO } from './dto/gtUpdateCaliResultsRequestDTO.model';
 import { GtProcCalibResultsResponseDTO } from './dto/gtProcCalibResultsResponseDTO.model';
 import { GtPrevMaintSchedulingResponseDTO } from './dto/gtPrevMaintSchedulingResponseDTO.model';
+import { PersonnelToSkillRelationQueryResponseDTO } from './dto/personnelToSkillRelationQueryResponseDTO.model';
 
 
 const HTTP = new WeakMap();
@@ -12257,5 +12258,8 @@ getSecGrpToRskTypeRelList(params: SecGrpRelListRequestDTO) {
         return this.doPut<GtPrevMaintSchedulingResponseDTO>('gt/getGtPmSchedulingList', params);
     }
 
+    queryPersonnelToSkillRel(params: QueryRequestDTO) {
+        return this.doPut<PersonnelToSkillRelationQueryResponseDTO>('tm/queryPersonnelToSkillRel', params);
+    }
 }
 
