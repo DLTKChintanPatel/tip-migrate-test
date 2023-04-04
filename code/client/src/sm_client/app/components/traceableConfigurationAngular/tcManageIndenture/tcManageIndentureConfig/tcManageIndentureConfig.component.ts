@@ -78,10 +78,14 @@ export class TcManageIndentureConfigComponent extends TcManageIndentureCommmonCo
         this.subscribeToEventQueueService(this.domain, "tcManageIndentureRowChange", () => {
             this.manageIndenturedSelectedRow = lodash.cloneDeep(this.domain.manageIndenturedSelectedRow);
             this.manageIndenturedConfig = lodash.cloneDeep(this.domain.manageIndenturedListsData.serialRelation);
-            this.serialAssignAttachSettings.attachmentGrp = 0;
+            if(this.serialAssignAttachSettings) {
+                this.serialAssignAttachSettings.attachmentGrp = 0;
+            }
             this.memoText = lodash.cloneDeep(this.domain.manageIndenturedMemoText);
             if (this.domain.manageIndenturedListsData.serialRelation) {
-                this.serialAssignAttachSettings.attachmentGrp = lodash.cloneDeep(this.manageIndenturedConfig.custSnAttachmentGrp);
+                if(this.serialAssignAttachSettings) {
+                    this.serialAssignAttachSettings.attachmentGrp = lodash.cloneDeep(this.manageIndenturedConfig.custSnAttachmentGrp);
+                }
             } else {
                 this.setScreenViewOnly();
             }

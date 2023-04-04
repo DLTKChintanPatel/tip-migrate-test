@@ -58,12 +58,12 @@
                 <div class="white-bk">
                     <div>
                         <button class="btn btn-md btn-sm btn-default" (click)="toggleCharts()"> <span class="fa fa-arrows-h"></span> </button>
-                        <input type="radio" id="showTreeView" name="switchView" [(ngModel)]="showChartView" (change)='traceableItemsOnlyChanged()' value="true" checked>
+                        <input type="radio" id="showTreeView" name="switchView" [(ngModel)]="showChartView" (ngModelChange)='traceableItemsOnlyChanged()' value="true" checked>
                         <label for="showTreeView">{{vari[0].SHOW_TREE_VIEW}}</label>
-                        <input type="radio" id="showNodeView" name="switchView" [(ngModel)]="showChartView" (change)='traceableItemsOnlyChanged()' value="false">
+                        <input type="radio" id="showNodeView" name="switchView" [(ngModel)]="showChartView" (ngModelChange)='traceableItemsOnlyChanged()' value="false">
                         <label for="showNodeView">{{vari[0].SHOW_NODE_VIEW}}</label>
-                        <input type="checkbox" (change)="traceableItemsOnlyChanged()" [(ngModel)]="traceableItemsOnly" [disabled]="domain.externalDomain == null && domain.accessType != 'E'"/><label>{{vari[0].TRACEABLE_ITEMS_ONLY}}</label>
-                        <input type="checkbox" (change)="showEventIntervalSegmentsChanged()" [(ngModel)]="domain.showEventIntervalSegments"/><label>{{vari[0].SHOW_EVENT_INTERVAL_SEGMENTS}}</label>
+                        <input type="checkbox" [(ngModel)]="traceableItemsOnly" (ngModelChange)="traceableItemsOnlyChanged()" [disabled]="domain.externalDomain == null && domain.accessType != 'E'"/><label>{{vari[0].TRACEABLE_ITEMS_ONLY}}</label>
+                        <input type="checkbox" [(ngModel)]="domain.showEventIntervalSegments" (ngModelChange)="showEventIntervalSegmentsChanged()"/><label>{{vari[0].SHOW_EVENT_INTERVAL_SEGMENTS}}</label>
                     </div>
 
                     <div id="showChart" [hidden]="showChartView == 'false'">
@@ -77,9 +77,9 @@
                     </div>
                     <div id="showNode" [hidden]="showChartView == 'true'">
                         <div>
-                            <input type="radio" id="showNcTrue" name="showNc" [(ngModel)]="showNc" value="hide" (change)='ncNodeView(showNc)'>
+                            <input type="radio" id="showNcTrue" name="showNc" [(ngModel)]="showNc" value="hide" (ngModelChange)='ncNodeView(showNc)'>
                             <label for="showNcTrue">{{vari[0].EXCLUDE_NONCONFORMANCE}}</label>
-                            <input type="radio" id="showNcFalse" name="showNc" [(ngModel)]="showNc" value="show" (change)='ncNodeView(showNc)'>
+                            <input type="radio" id="showNcFalse" name="showNc" [(ngModel)]="showNc" value="show" (ngModelChange)='ncNodeView(showNc)'>
                             <label for="showNcFalse">{{vari[0].INCLUDE_NONCONFORMANCE}}</label>
                         </div>
                         <tip-node-view
@@ -111,19 +111,19 @@
                 <div class="row">
                     <div class="col-md-12">
                         <label style="margin-right: 8px;" class="switch">
-                            <input id="includeBatchData" type="checkbox" (change)="updateLocalStorage()" [(ngModel)]="includeBatchData" attr.title="{{vari[0].INCLUDE_COMPLETED_BATCH_DATA}}" />
+                            <input id="includeBatchData" type="checkbox" [(ngModel)]="includeBatchData" (ngModelChange)="updateLocalStorage()" attr.title="{{vari[0].INCLUDE_COMPLETED_BATCH_DATA}}" />
                             <span class="slider round"></span>
                         </label>
                         <label attr.title="{{vari[0].INCLUDE_COMPLETED_BATCH_DATA}}">{{vari[0].INCLUDE_COMPLETED_BATCH_DATA}}</label>
                         <br/>
                         <label style="margin-right: 8px;" class="switch">
-                            <input id="includeInstructions" type="checkbox" (change)="updateLocalStorage()" [(ngModel)]="includeInstructions" attr.title="{{vari[0].INCLUDE_INSTRUCTIONS}}" />
+                            <input id="includeInstructions" type="checkbox" [(ngModel)]="includeInstructions" (ngModelChange)="updateLocalStorage()" attr.title="{{vari[0].INCLUDE_INSTRUCTIONS}}" />
                             <span class="slider round"></span>
                         </label>
                         <label attr.title="{{vari[0].INCLUDE_INSTRUCTIONS}}">{{vari[0].INCLUDE_INSTRUCTIONS}}</label>
                         <br/>
                         <label style="margin-right: 8px;" class="switch" *ngIf="userData?.businessUnitObj?.activateTimeCharging == 'T'">
-                            <input id="includeTimeCharges" type="checkbox" (change)="updateLocalStorage()" [(ngModel)]="includeTimeCharges" attr.title="{{vari[0].INCLUDE_TIME_CHARGES}}" />
+                            <input id="includeTimeCharges" type="checkbox" [(ngModel)]="includeTimeCharges" (ngModelChange)="updateLocalStorage()" attr.title="{{vari[0].INCLUDE_TIME_CHARGES}}" />
                             <span class="slider round"></span>
                         </label>
                         <label attr.title="{{vari[0].INCLUDE_TIME_CHARGES}}" *ngIf="userData?.businessUnitObj?.activateTimeCharging == 'T'">{{vari[0].INCLUDE_TIME_CHARGES}}</label>
