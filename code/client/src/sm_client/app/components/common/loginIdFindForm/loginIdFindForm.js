@@ -11,7 +11,7 @@ import loginIdFindFormComponent from './loginIdFindForm.component';
 import infoDrilldownForm from '../../common/infoDrilldownForm/infoDrilldownForm';
 
 let loginIdFindFormModule = angular.module('loginidfindform', [
-    'ui.router', 'ui.bootstrap', 'app.common', 'ui.sortable', 'attachmentBar', 'documentBar', infoDrilldownForm.name
+    'ui.router', 'ui.bootstrap', 'app.common', 'ui.sortable', 'attachmentBar', 'documentBar', 'infodrilldownform'
 ])
     .directive('tiploginidfindform', loginIdFindFormComponent);
 
