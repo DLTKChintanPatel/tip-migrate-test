@@ -2773,7 +2773,6 @@ export class TestInspectCreateComponent extends TestInspectCommonController impl
         switch ( eventType ) {
             case "stateChange":
                 super.cleanup();
-                $log.info( "goingtostate=", super.getGoingToState() );
                 if (!this.hasCanceledAttachmentBars) {
                     let goingToState = transitionInfo.goingToState;
                     let goingToStateParams = transitionInfo.goingToStateParams;
