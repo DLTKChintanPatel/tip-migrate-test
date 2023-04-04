@@ -6,6 +6,7 @@ import { UIRouterModule } from "@uirouter/angular";
 import { TestInspectComponent } from "./testInspect.component";
 import { testInspectState } from "./testInspect.state";
 import { TestInspectCreateModule } from "./testInspectCreate/testInspectCreate.module";
+import { TestInspectionNcCreateModule } from "./testInspectNcCreate/testInspectNcCreate.module";
 
 @NgModule({
     imports: [
@@ -13,6 +14,7 @@ import { TestInspectCreateModule } from "./testInspectCreate/testInspectCreate.m
       CommonModule,
       FormsModule,
       TestInspectCreateModule,
+      TestInspectionNcCreateModule,
       UIRouterModule.forChild({
         states: [
             testInspectState

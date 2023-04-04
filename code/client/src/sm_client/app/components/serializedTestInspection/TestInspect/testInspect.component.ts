@@ -5,7 +5,7 @@ import { TestInspectDomain } from "./testInspect.domain";
 import { TestInspectCommonController } from "./testInspectCommon.controller";
 @Component({
     selector: 'test-inspect',
-    templateUrl: './testInspeeect.html'
+    templateUrl: './testInspect.html'
 })
 export class TestInspectComponent extends TestInspectCommonController implements OnInit, OnDestroy, AfterViewInit {
     

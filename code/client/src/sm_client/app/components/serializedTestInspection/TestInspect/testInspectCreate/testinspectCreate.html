@@ -1,6 +1,6 @@
 <!-- --ignore-html-conversion -->
 <div class="container-fluid white-bk" id="test-inspect-create-container">
-    <div [hidden]="upper">
+    <div>
         <!-- top row -->
         <div class="row margin-btn-rows" style="min-height: 35px;">
             <div class="col-sm-3 zeroLeftPadding">
@@ -143,7 +143,7 @@
                             <div class="has-feedback">
                                 <label>{{vari[0].PART_NUMBER}}</label> <span class="required"> *</span>
                                 <input type="text" class="form-control uppercase" onchange="this.value = this.value.toUpperCase()" [(ngModel)]="dataObject.partNumber" list="partNumberMRUList" [disabled]="inspectionViewOnly || dataObject.snSetup.snUniqueOrSnPn == 'S'" (blur)="getPartNumber()" name="none" autocomplete="off">
-                                <datalist id="partNumberMRUList" [disabled]="inspectionViewOnly">
+                                <datalist id="partNumberMRUList">
                                     <option *ngFor="let partNumberMRUData of partNumberMRUValues" [value]="partNumberMRUData"></option>
                                 </datalist>
                                 <span (click)="!inspectionViewOnly && openPartFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)"
@@ -222,21 +222,27 @@
                 <div class="col-sm-12">
                     <span>{{dataObject.operationCustomPopup.popupDescription}}</span>
                 </div>
-                <div *ngFor="let nums of dataObject.operationCustomPopup.numericFields" *ngIf="nums.enableStatus !== 'F'">
-                    <div class="col-sm-12">
-                        <label class="control-label col-sm-6 text-right"> {{nums.label}} </label>
-                        <div class="col-sm-6">
-                            <input type="number" class="form-control" [ngClass]="{'required-field': nums.enableStatus === 'R'}" max="9999.999999" [(ngModel)]="nums.value"
-                                   [readOnly]="recordIsViewOnly">
+                
+                <div *ngFor="let nums of dataObject.operationCustomPopup.numericFields">
+                    <div *ngIf="nums.enableStatus !== 'F'">
+                        <div class="col-sm-12">
+                            <label class="control-label col-sm-6 text-right"> {{nums.label}} </label>
+                            <div class="col-sm-6">
+                                <input type="number" class="form-control" [ngClass]="{'required-field': nums.enableStatus === 'R'}" max="9999.999999" [(ngModel)]="nums.value"
+                                    [readOnly]="recordIsViewOnly">
+                            </div>
                         </div>
                     </div>
                 </div>
-                <div *ngFor="let str of dataObject.operationCustomPopup.textFields" *ngIf="str.enableStatus !== 'F'">
-                    <div class="col-sm-12">
-                        <label class="control-label col-sm-6 text-right"> {{str.label}} </label>
-                        <div class="col-sm-6">
-                            <input class="form-control" [ngClass]="{'required-field': str.enableStatus === 'R'}" maxlength="40" size="39" [(ngModel)]="str.value"
-                                   [readOnly]="recordIsViewOnly">
+                
+                <div *ngFor="let str of dataObject.operationCustomPopup.textFields">
+                    <div *ngIf="str.enableStatus !== 'F'">    
+                        <div class="col-sm-12">
+                            <label class="control-label col-sm-6 text-right"> {{str.label}} </label>
+                            <div class="col-sm-6">
+                                <input class="form-control" [ngClass]="{'required-field': str.enableStatus === 'R'}" maxlength="40" size="39" [(ngModel)]="str.value"
+                                    [readOnly]="recordIsViewOnly">
+                            </div>
                         </div>
                     </div>
                 </div>
@@ -252,8 +258,7 @@
                         <label for="defCode" class="control-label col-sm-2 text-right">{{vari[0].DEFECT_CODE}}</label>
                         <div class="col-sm-2">
                             <select class="form-control input-sm" id="defCode" [(ngModel)]="dataObject.selectedDefectCode" (ngModelChange)="selectDefectCode()"
-                                    [readOnly]="recordIsViewOnly || (dataObject.snSetup.skipDefectNoPF === 'T' && isOperationFail)"
-                                    [disabled]="dataObject.isPass || isMultiple || inspectionViewOnly" [ngClass]="{'required-field': validations.defCode.required}">
+                                    [disabled]="recordIsViewOnly || (dataObject.snSetup.skipDefectNoPF === 'T' && isOperationFail) || dataObject.isPass || isMultiple || inspectionViewOnly" [ngClass]="{'required-field': validations.defCode.required}">
                                 <option *ngFor="let option of dataObject.defectCodeList" [value]="option" title="{{option.defLongDesc}}">{{option.defectCode}}</option>
                             </select>
                         </div>
@@ -274,7 +279,7 @@
             <div>
                 <!-- Single Defect -->
                 <div class="form-horizontal" id="singleDefect" [hidden]="!(!isMultiple && !hideSingle)">
-                    <div [ngClass]="form-group" [hidden]="hideComponentdetail">
+                    <div class="form-group" [hidden]="hideComponentdetail">
                         <div class="row margin-btn-rows">
                             <div class="col-sm-12 col-md-4 col-lg-4">
                                 <label style="font-size:12pt;">{{vari[0].COMPONENT_DETAILS}}</label>
@@ -284,7 +289,7 @@
                             <div class="col-sm-12 col-md-4 col-lg-4">
                                 <label for="partNumber" [hidden]="dataObject.snSetup.componentValidate === 'D'">{{vari[0].PART_NUMBER}}</label><span [hidden]="!validations.comPartNumber.required" class="required">*</span>
                                 <input class="form-control   input-sm" id="partNumber" list="partNumberMRUListComp" [(ngModel)]="componentDetails.partNumber"  [hidden]="dataObject.snSetup.componentValidate === 'D'" (blur)="partNumberExit()" [disabled]="inspectionViewOnly" capitalize="true">
-                                <datalist id="partNumberMRUListComp" [disabled]="dataObject.snSetup.componentValidate === 'D' || inspectionViewOnly">
+                                <datalist id="partNumberMRUListComp">
                                     <option *ngFor="let partNumberMRUData of partNumberMRUValues" [value]="partNumberMRUData"></option>
                                 </datalist>
                             </div>
@@ -334,7 +339,7 @@
                             <div class="col-sm-12 col-md-4 col-lg-4">
                                 <label for="supplier" [hidden]="dataObject.snSetup.supplierValidate === 'D'">{{vari[0].SUPPLIER}}</label><span [hidden]="!validations.comSupplier.required" class="required">*</span>
                                 <input class="form-control  text-sm input-sm" id="supplier" list="supplierMRUList" [(ngModel)]="componentDetails.supplier" [hidden]="dataObject.snSetup.supplierValidate === 'D'" (blur)="clickSelectSite()" [disabled]="inspectionViewOnly" capitalize="true">
-                                <datalist id="supplierMRUList" [disabled]="dataObject.snSetup.supplierValidate === 'D' || inspectionViewOnly">
+                                <datalist id="supplierMRUList">
                                     <option *ngFor="let supplierMRUData of supplierMRUValues" [value]="supplierMRUData"></option>
                                 </datalist>
                             </div>
@@ -589,7 +594,7 @@
                 </div>
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-sm btn-default" data-dismiss="modal" (click)="">{{vari[0].CANCEL}}</button>
+                <button type="button" class="btn btn-sm btn-default" data-dismiss="modal">{{vari[0].CANCEL}}</button>
                 <button type="button" [disabled]="assignedSerialNumbers.length < 1" class="btn btn-sm btn-primary" (click)="clickSubmitSNBeforeValidation()">{{vari[0].OK}}</button>
             </div>
         </div>
@@ -820,20 +825,11 @@
     </div>
 </div>
 
-<!-- TODO <tipinfodrilldownform lang='vari[0]' pagescope='vm'></tipinfodrilldownform>
-<tipworkorderfindform lang="lang" *ngIf="findFormLoaded.workOrderFindForm" pagescope="vm"></tipworkorderfindform>
-<tipassetnumberfindform lang="vari[0]" *ngIf="findFormLoaded.assetNumberFindForm" pagescope="vm"></tipassetnumberfindform>
-<tipworkorderoperationstepsfindform lang="vari[0]" *ngIf="findFormLoaded.workOrderOperationStepsFindForm" pagescope="vm"></tipworkorderoperationstepsfindform>
-<tippartnumberfindform lang="vari[0]" *ngIf="findFormLoaded.partNumberFindForm" pagescope="vm"></tippartnumberfindform>
-<tipoperationfindform lang="vari[0]" *ngIf="findFormLoaded.operationFindForm" pagescope="vm"></tipoperationfindform>
-<tipworkcenterfind lang="vari[0]" *ngIf="findFormLoaded.workCenterFindForm" pagescope="vm"></tipworkcenterfind>
-
-<tipncworkflowholdstatusprompt lang="vari[0]" *ngIf="findFormLoaded.ncWorkflowHoldStatusPrompt" pagescope="vm"></tipncworkflowholdstatusprompt> -->
-
 <tip-work-order-find-form [lang]="lang" style="z-index: 1070;" *ngIf="workOrderFindFormComponent.componentLoaded" (onOkClicked)="selectWorkOrderFind($event)"></tip-work-order-find-form>
 <tip-asset-number-find-form [lang]="vari[0]" *ngIf="findFormLoaded.assetNumber" (onOkClicked)="assetNumberFindFormGridClickOK($event)"></tip-asset-number-find-form>
 <tip-operation-find-form [lang]="vari[0]" [lookupParams]="operationFindFormParams" *ngIf="operationFindForm.componentLoaded" style="z-index: 1090;" (onOkClicked)="selectOperationFind($event)"></tip-operation-find-form>
-<tip-work-order-operation-steps-find-form [lang]="vari[0]" [lookupParams]="lookUpParams" *ngIf="workOrderOperationStepFind.componentLoaded" style="z-index: 1090;" (onOkClicked)="workOrderOperationStepsGridClickOK($event)"></tip-operation-find-form>
+<tip-work-order-operation-steps-find-form [lang]="vari[0]" [lookupParams]="lookUpParams" *ngIf="workOrderOperationStepFind.componentLoaded" style="z-index: 1090;" (onOkClicked)="workOrderOperationStepsGridClickOK($event)"></tip-work-order-operation-steps-find-form>
 <tip-part-number-find-form *ngIf="partNumberFindFormComponent.componentLoaded" [lang]="vari[0]" (onOkClicked)="partNumberFindFormGridClickOK($event)"></tip-part-number-find-form>
 <tip-work-center-find-form [lang]="vari[0]" *ngIf="findFormLoaded.workCenter" (onOkClicked)="workCenterFindFormGridClickOK($event)"></tip-work-center-find-form>
 <nc-work-flow-hold-status-prompt [lang]="vari" *ngIf="ncWorkFlowStatus.componentLoaded"></nc-work-flow-hold-status-prompt>
+<tip-info-drill-down [lang]="vari[0]" *ngIf="infoDrillDownComponent.componentLoaded"></tip-info-drill-down>

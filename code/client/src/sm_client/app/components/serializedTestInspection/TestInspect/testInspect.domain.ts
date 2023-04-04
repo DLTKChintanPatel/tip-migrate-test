@@ -12,14 +12,16 @@ export class TestInspectDomain extends EventQueueService<TestInspectEvents,any> 
     snSetup: SnSetupDTO;
     operation: any;
     workOrder: any;
-    isMultiple: any;
+    isMultiple: boolean;
     allAttachmentBarComponents: TipAttachmentBarComponent[] = [];
+    sfeViewOnly: boolean;
 
     constructor () {
         super();
         this.userData = {};
         this.currentTestInspection = {};
         this.allAttachmentBarSettings = [];
+        this.sfeViewOnly = false;
     }
 
     onBusinessUnitUpdated(userData: any): void {

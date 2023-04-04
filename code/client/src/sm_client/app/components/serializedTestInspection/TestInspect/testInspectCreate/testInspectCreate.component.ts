@@ -1,4 +1,4 @@
-import { OnInit, OnDestroy, AfterViewInit, ViewChild } from "@angular/core";
+import { OnInit, OnDestroy, AfterViewInit, ViewChild, Component } from "@angular/core";
 import lodash from "lodash";
 import moment from "moment";
 import $log from "hlog";
@@ -15,7 +15,7 @@ import { hideModal, showModal } from "src/sm_client/app/utils/htmlComponentUtils
 import { isNullOrEmpty, isNullOrUndefined } from "src/sm_client/app/utils/objectUtils";
 import { TestInspectCreateSetupRequestDTO } from "../../../../common/dataservice/dto/testInspectCreateSetupRequestDTO.model";
 import { TestInspectDefectCodeListRequestDTO } from "../../../../common/dataservice/dto/testInspectDefectCodeListRequestDTO.model";
-import { MESSAGE_DIALOG_BOX } from "../../../common/enums-angular";
+import { INFO_DRILLDOWN_TYPE, MESSAGE_DIALOG_BOX } from "../../../common/enums-angular";
 import { WorkOrderFindFormComponent, WorkOrderFindFormEvent } from "../../../common/findFormAngular/workOrderFindForm/workOrderFindForm.component";
 import { SfeTestInspCreateSetup, ValidateToolNumberPromiseType } from "../../../shopFloorExecution/shopFloorExecution.types";
 import { GridComponent } from "../../../tipBasicComponents/grid/grid.component";
@@ -51,8 +51,19 @@ import { WorkCenterFindFormComponent, WorkCenterFindFormEvent } from "../../../c
 import { NcWorkflowHoldStatusRequestDTO } from "src/sm_client/app/common/dataservice/dto/ncWorkflowHoldStatusRequestDTO.model";
 import { NcWorkFlowHoldStatusPromptComponent } from "../../../tipCommonComponents/nc-work-flow-hold-status-prompt/nc-work-flow-hold-status-prompt.component";
 import { CleanUpEvents, StateTransitionInfo } from "../../../baseComponent.controller";
+import { InfoDrilldownRequestDTO } from "src/sm_client/app/common/dataservice/dto/infoDrilldownRequestDTO.model";
+import { TipInfoDrilldownComponent } from "../../../common/tipInfoDrilldown/tipInfoDrilldown.component";
 
+@Component({
+    selector: 'test-inspect-create',
+    templateUrl: './testInspectCreate.html'
+})
 export class TestInspectCreateComponent extends TestInspectCommonController implements OnInit, OnDestroy, AfterViewInit {
+    tiBOMGridContainer: string;
+    tiBOMPartRevGridContainer: string;
+    showCustom: boolean;
+    shopDataDisabled: boolean;
+    isOperationFail: boolean;
     shopToolsGridData: any[];
     dataObject: any & SfeTestInspCreateSetup;
     partNumberMRUValues: any;
@@ -197,14 +208,23 @@ export class TestInspectCreateComponent extends TestInspectCommonController impl
             this.openAssetNumberFindForm();
         }
     }
+    infoDrillDownComponent = new LazyLoadedChildHelper<TipInfoDrilldownComponent>();
+    @ViewChild(TipInfoDrilldownComponent) set infoDrillDownComponentInit(element: TipInfoDrilldownComponent) {
+        this.infoDrillDownComponent.componentSetter(element);
+    }
     operationFindFormParams: any = {};
     lookUpParams: any = {};
+    inspectionQuantity: number;
     constructor( public domain: TestInspectDomain, public tipSharedService: TipSharedService, public testInspectCreateService: TestInspectCreateService,
         public notificationService: NotificationService) {
         super('testInspectCreate', domain, tipSharedService, notificationService);
         this.domain.setUserData(this.userData);
+        this.shopDataDisabled = false;
+        this.isOperationFail = false;
+        this.inspectionQuantity = 0;
         this.shopToolsGridData = [];
         this.dataObject = {};
+        this.showCustom = false;
         this.userData = this.dataService.getUser().getUserData();
         this.partNumberMRUValues = this.dataService.getMRUList("partNumberMRU");
         this.workOrderMRUValues = this.dataService.getMRUList("workOrderMRU");
@@ -214,6 +234,8 @@ export class TestInspectCreateComponent extends TestInspectCommonController impl
         this.multiDefectGridContainer = 'multiDefectGridContainer';
         this.shopToolsGridContainer = "shopToolsGridContainer";
         this.standardTextGridContainer = 'standardTextGridContainer';
+        this.tiBOMGridContainer = 'tiBOMGridContainer'; // TODO
+        this.tiBOMPartRevGridContainer = 'tiBOMPartRevGridContainer';
         this.shopToolsGridData = [];
         this.multiDefectGridCanEdit = true;
         this.validateUnAuthorizedAccess('SNfrmSnTestInsp5');
@@ -253,6 +275,22 @@ export class TestInspectCreateComponent extends TestInspectCommonController impl
                 this.domain.snSetup = data.snSetup;
             }
         });
+    }
+
+    refDesignatorExit(): void {
+        // Functionality is not implemented. Added for support of HTML.
+    }
+
+    modalResponseYes(): void {
+        // Do Nothing.
+    }
+
+    clickCancelBOMRevision(): void {
+        // Do Nothing.
+    }
+
+    clearStandardRemarkModalValue(): void {
+        // Do nothing.
     }
 
     initProperties(): void {
@@ -543,6 +581,14 @@ export class TestInspectCreateComponent extends TestInspectCommonController impl
 
     warningResponse(gridInstance?: any): void {
         // Found no use case so far.
+    }
+
+    componentPartRevModalSubmit(): void {
+        // Nothing to Implement.
+    }
+
+    gridPartRevModalSubmit(): void {
+        // Nothing to Implement.
     }
 
     getDefectCodeList(): void {
@@ -2700,6 +2746,25 @@ export class TestInspectCreateComponent extends TestInspectCommonController impl
                 return element.openNcWorkflowHoldStatusPrompt(params);
             });
         });
+    }
+
+    viewInfoDrilldown(fieldData: string, caption: string, type: number, fieldData2?: string): void {
+        if (!isNullOrEmpty(fieldData) && type != null) {
+            this.infoDrillDownComponent.loadComponent()
+                .then(element => {
+                    let params: InfoDrilldownRequestDTO = {
+                        "drilldownValue":  fieldData,
+                        "drilldownValue2": fieldData2,
+                        "businessUnit":    this.userData.businessUnit,
+                        "drilldownType":   type
+                    };
+                    element.showInfoDrilldown(caption, params);
+                });
+        }
+    }
+
+    openUidForm(): void {
+        // Not Implemented. Added for Place holder.
     }
 
     cleanup(eventType?: CleanUpEvents, transitionInfo?: StateTransitionInfo) { 
