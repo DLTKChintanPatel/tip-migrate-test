@@ -25,6 +25,7 @@ export type fmePwadminBooleanKeys = "modSpecificMotd" |
     "alwOverrideCaReq";
 
 export interface fmePwadminExtended extends Omit<FmePwadmin, fmePwadminBooleanKeys> {
+    modSpecificMotd?: boolean | string;
     allowDocumentCreation?: boolean | string;
     allowCaDocumentCreation?: boolean | string;
     alwApprGroupAdd?: boolean | string;

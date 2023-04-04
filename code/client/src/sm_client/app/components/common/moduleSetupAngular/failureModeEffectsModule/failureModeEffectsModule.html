@@ -1,3 +1,4 @@
+<!-- --ignore-html-conversion -->
 <style>
     .module-setup fieldset{
     padding: 4px;
@@ -14,30 +15,33 @@
             <div class="modal-header">
                 <h3 class="modal-title text-center">{{vari[0].FAILURE_MODE_EFFECTS_SETUP}}</h3>
             </div>
-            <div class="modal-body module-setup">
-                <!--
+            <div class="modal-body module-setup" *ngIf = 'failureModeEffects' >
+                
                 <fieldset>
-                    <legend>{{vm.vari[0].GENERAL_SETUP}}</legend>
+                    <legend>{{vari[0].GENERAL_SETUP}}</legend>
                     <div>
                         <div class="row">
                             <div class="col-sm-6">
                                 <label>
-                                    <div dx-check-box="{value: true, bindingOptions: {disabled: 'vm.viewOnlyUser'}}" ng-model="vm.failureModeEffects.modSpecificMotd"></div>
-                                    {{vm.vari[0].MAINTAIN_MODULE_SPECIFIC_MESSAGE_OF_THE_DAY}}
+                                    <dx-check-box (value) = 'true' [(ngModel)] = 'failureModeEffects.modSpecificMotd'  [disabled]="viewOnlyUser" ></dx-check-box>
+                                    {{vari[0].MAINTAIN_MODULE_SPECIFIC_MESSAGE_OF_THE_DAY}}
                                 </label>
                             </div>
                             <div class="col-sm-6">
                                 <label>
-                                    <div dx-check-box="{value: true, bindingOptions: {disabled: 'vm.viewOnlyUser'}}" ng-model="vm.failureModeEffects.allowDocumentCreation"></div>
-                                    {{vm.vari[0].ALLOW_CREATION_OF_FME_DOCUMENTS}}
+                                    
+
+                                    <dx-check-box (value) = 'true' [(ngModel)] = 'failureModeEffects.allowDocumentCreation'  [disabled]="viewOnlyUser" ></dx-check-box>
+                                    
+                                    {{vari[0].ALLOW_CREATION_OF_FME_DOCUMENTS}}
                                 </label>
                             </div>
                         </div>
                         <div class="row">
                             <div class="col-sm-6">
                                 <label>
-                                    <div dx-check-box="{value: true, bindingOptions: {disabled: 'vm.viewOnlyUser'}}" ng-model="vm.failureModeEffects.allowCaDocumentCreation"></div>
-                                    {{vm.vari[0].ALLOW_CREATION_OF_CA_DOCUMENTS}}
+                                    <dx-check-box (value) = 'true' [(ngModel)] = 'failureModeEffects.allowCaDocumentCreation'  [disabled]="viewOnlyUser" ></dx-check-box>
+                                    {{vari[0].ALLOW_CREATION_OF_CA_DOCUMENTS}}
                                 </label>
                             </div>
                         </div>
@@ -45,19 +49,20 @@
                 </fieldset>
 
                 <fieldset>
-                    <legend>{{vm.vari[0].APPROVALS_TAB_SHEET_LOCATED_IN_PROCESS_MENU_ITEM}}</legend>
+                    <legend>{{vari[0].APPROVALS_TAB_SHEET_LOCATED_IN_PROCESS_MENU_ITEM}}</legend>
                     <div>
                         <div class="row">
                             <div class="col-sm-6">
                                 <label>
-                                    <div dx-check-box="{value: true, bindingOptions: {disabled: 'vm.viewOnlyUser'}}" ng-model="vm.failureModeEffects.alwApprGroupAdd"></div>
-                                    {{vm.vari[0].ALLOW_REQUIREMENTS_TO_BE_ADDED}}
+                                    <dx-check-box (value) = 'true' [(ngModel)] = 'failureModeEffects.alwApprGroupAdd'  [disabled]="viewOnlyUser" ></dx-check-box>
+                                    
+                                    {{vari[0].ALLOW_REQUIREMENTS_TO_BE_ADDED}}
                                 </label>
                             </div>
                             <div class="col-sm-6">
                                 <label>
-                                    <div dx-check-box="{value: true, bindingOptions: {disabled: 'vm.viewOnlyUser'}}" ng-model="vm.failureModeEffects.apprOverride"></div>
-                                    {{vm.vari[0].ALLOW_APPROVAL_OVERRIDE_TO_MARK_AS_NOT_APPLICABLE}}
+                                    <dx-check-box (value) = 'true' [(ngModel)] = 'failureModeEffects.apprOverride'  [disabled]="viewOnlyUser" ></dx-check-box>
+                                    {{vari[0].ALLOW_APPROVAL_OVERRIDE_TO_MARK_AS_NOT_APPLICABLE}}
                                 </label>
                             </div>
                         </div>
@@ -65,33 +70,38 @@
                 </fieldset>
 
                 <fieldset>
-                    <legend>{{vm.vari[0].FME_ACTION_PRIVILEGE_AFTER_DATA_IS_PROCESSED}}</legend>
+                    <legend>{{vari[0].FME_ACTION_PRIVILEGE_AFTER_DATA_IS_PROCESSED}}</legend>
                     <div>
                         <div class="row">
                             <div class="col-sm-6">
                                 <label>
-                                    <div dx-check-box="{value: true, bindingOptions: {disabled: 'vm.viewOnlyUser'}}" ng-model="vm.failureModeEffects.alwReassign"></div>
-                                    {{vm.vari[0].ALLOW_REASSIGN}}
+                                    <dx-check-box (value) = 'true' [(ngModel)] = 'failureModeEffects.alwReassign'  [disabled]="viewOnlyUser" ></dx-check-box>
+                                    
+                                    {{vari[0].ALLOW_REASSIGN}}
                                 </label>
                             </div>
                             <div class="col-sm-6">
                                 <label>
-                                    <div dx-check-box="{value: true, bindingOptions: {disabled: 'vm.viewOnlyUser'}}" ng-model="vm.failureModeEffects.alwRvrsRvsOther"></div>
-                                    {{vm.vari[0].ALLOW_REVERSE_REVISE_FOR_STATUSES_OTHER_THAN_CLOSED}}
+                                    
+                                    <dx-check-box (value) = 'true' [(ngModel)] = 'failureModeEffects.alwRvrsRvsOther'  [disabled]="viewOnlyUser" ></dx-check-box>
+                                    {{vari[0].ALLOW_REVERSE_REVISE_FOR_STATUSES_OTHER_THAN_CLOSED}}
                                 </label>
                             </div>
                         </div>
                         <div class="row">
                             <div class="col-sm-6">
                                 <label>
-                                    <div dx-check-box="{value: true, bindingOptions: {disabled: 'vm.viewOnlyUser'}}" ng-model="vm.failureModeEffects.alwRvrsRvsCls"></div>
-                                    {{vm.vari[0].ALLOW_REVERSE_REVISE_FOR_STATUS_OF_CLOSED}}
+                                    
+                                    <dx-check-box (value) = 'true' [(ngModel)] = 'failureModeEffects.alwRvrsRvsCls'  [disabled]="viewOnlyUser" ></dx-check-box>
+                                    
+                                    {{vari[0].ALLOW_REVERSE_REVISE_FOR_STATUS_OF_CLOSED}}
                                 </label>
                             </div>
                             <div class="col-sm-6">
                                 <label>
-                                    <div dx-check-box="{value: false, bindingOptions: {disabled: 'vm.viewOnlyUser'}}" ng-model="vm.failureModeEffects.allowReassignEmailCc"></div>
-                                    {{vm.vari[0].ALLOW_SELECTION_OF_CC_EMAIL_LOGIN_ID_WHEN_REASSIGNING_A_DOCUMENT}}
+                                    
+                                    <dx-check-box (value) = 'true' [(ngModel)] = 'failureModeEffects.allowReassignEmailCc'  [disabled]="viewOnlyUser" ></dx-check-box>
+                                    {{vari[0].ALLOW_SELECTION_OF_CC_EMAIL_LOGIN_ID_WHEN_REASSIGNING_A_DOCUMENT}}
                                 </label>
                             </div>
                         </div>
@@ -99,55 +109,56 @@
                 </fieldset>
 
                 <fieldset>
-                    <legend>{{vm.vari[0].ALLOW_PROCESS_FROM_STATUS}}</legend>
+                    <legend>{{vari[0].ALLOW_PROCESS_FROM_STATUS}}</legend>
                     <div class="row">
                         <div class="col-sm-6">
                             <label>
-                                <div dx-check-box="{value: true, bindingOptions: {disabled: 'vm.viewOnlyUser'}}" ng-model="vm.failureModeEffects.allowProcNew"></div>
-                                {{vm.vari[0].ALLOW_PROCESS_FROM_NEW}}
+                                <dx-check-box (value) = 'true' [(ngModel)] = 'failureModeEffects.allowProcNew'  [disabled]="viewOnlyUser" ></dx-check-box>
+                                {{vari[0].ALLOW_PROCESS_FROM_NEW}}
                             </label>
                         </div>
                         <div class="col-sm-6">
                             <label>
-                                <div dx-check-box="{value: true, bindingOptions: {disabled: 'vm.viewOnlyUser'}}" ng-model="vm.failureModeEffects.allowProcWcl"></div>
-                                {{vm.vari[0].ALLOW_PROCESS_FROM_WCL}}
+                                <dx-check-box (value) = 'true' [(ngModel)] = 'failureModeEffects.allowProcWcl'  [disabled]="viewOnlyUser" ></dx-check-box>
+                                {{vari[0].ALLOW_PROCESS_FROM_WCL}}
                             </label>
                         </div>
                     </div>
                     <div class="row">
                         <div class="col-sm-6">
                             <label>
-                                <div dx-check-box="{value: true, bindingOptions: {disabled: 'vm.viewOnlyUser'}}" ng-model="vm.failureModeEffects.allowProcWp"></div>
-                                {{vm.vari[0].ALLOW_PROCESS_FROM_WP}}
+                                <dx-check-box (value) = 'true' [(ngModel)] = 'failureModeEffects.allowProcWp'  [disabled]="viewOnlyUser" ></dx-check-box>
+                                {{vari[0].ALLOW_PROCESS_FROM_WP}}
                             </label>
                         </div>
                         <div class="col-sm-6">
                             <label>
-                                <div dx-check-box="{value: true, bindingOptions: {disabled: 'vm.viewOnlyUser'}}" ng-model="vm.failureModeEffects.alwOverrideCaReq"></div>
-                                {{vm.vari[0].ALLOW_USER_TO_OVERRIDE_FME_TYPE_CA_REQUIRED_SETTING_FOR_ASSOCIATED_RPN_VALUE}}
+                                
+                                <dx-check-box (value) = 'true' [(ngModel)] = 'failureModeEffects.alwOverrideCaReq'  [disabled]="viewOnlyUser" ></dx-check-box>
+                                {{vari[0].ALLOW_USER_TO_OVERRIDE_FME_TYPE_CA_REQUIRED_SETTING_FOR_ASSOCIATED_RPN_VALUE}}
                             </label>
                         </div>
                     </div>
                 </fieldset>
 
                 <fieldset>
-                    <legend>{{vm.vari[0].ALLOW_USERS_TO_SUBSCRIBE_TO_DOCUMENTS}}</legend>
+                    <legend>{{vari[0].ALLOW_USERS_TO_SUBSCRIBE_TO_DOCUMENTS}}</legend>
                     <div class="row">
                         <div class="col-sm-6">
-                            <label>
-                                <div dx-check-box="{value: true, onValueChanged: vm.allowSubscribeOwnLoginUpdated, bindingOptions: {disabled: 'vm.viewOnlyUser'}}" ng-model="vm.failureModeEffects.allowSubscribeOwnLogin"></div>
-                                {{vm.vari[0].ALLOW_SUBSCRIPTION_OF_DOCUMENTS_TO_CURRENTLY_LOGGED_IN_USER_ONLY}}
+                            <label>                                
+                                <dx-check-box (value) = 'true' [(ngModel)] = 'failureModeEffects.allowSubscribeOwnLogin'  [disabled]="viewOnlyUser" ></dx-check-box>
+                                {{vari[0].ALLOW_SUBSCRIPTION_OF_DOCUMENTS_TO_CURRENTLY_LOGGED_IN_USER_ONLY}}
                             </label>
                         </div>
                         <div class="col-sm-6">
-                            <label>
-                                <div dx-check-box="{value: true, onValueChanged: vm.allowSubscribeAllLoginUpdated, bindingOptions: {disabled: 'vm.viewOnlyUser'}}" ng-model="vm.failureModeEffects.allowSubscribeAllLogin"></div>
-                                {{vm.vari[0].ALLOW_SUBSCRIPTION_OF_DOCUMENTS_TO_ANY_LOGIN_ID}}
+                            <label>                               
+                                <dx-check-box (value) = 'true' [(ngModel)] = 'failureModeEffects.allowSubscribeAllLogin'  [disabled]="viewOnlyUser" ></dx-check-box>
+                                {{vari[0].ALLOW_SUBSCRIPTION_OF_DOCUMENTS_TO_ANY_LOGIN_ID}}
                             </label>
                         </div>
                     </div>
                 </fieldset>
-            -->
+            
 
                 <!-- <fieldset> pre commented 
                     <legend>{{vm.vari[0].TASK_PLANS}}</legend>
@@ -161,16 +172,16 @@
                     </div>
                 </fieldset> -->
 
-                <!--
+                
                 <div class="row">
                     <div class="col-sm-6 text-right">
-                        <button id="okButton" type="button" ng-disabled="vm.viewOnlyUser" class="btn btn-primary" ng-click="vm.performUpdate()" ng-attr-title="{{vm.vari[0].OK}}">{{vm.vari[0].OK }}</button>
+                        <button id="okButton" type="button" [disabled]="viewOnlyUser" class="btn btn-primary" (click)="performUpdate()" attr.title="{{vari[0].OK}}"> {{vari[0].OK }} </button>
                     </div>
                     <div class="col-sm-6">
-                        <button type="button" class="btn btn-default" data-dismiss="modal" ng-attr-title="{{vm.vari[0].CANCEL}}">{{vm.vari[0].CANCEL}}</button>
+                        <button type="button" class="btn btn-default" data-dismiss="modal" attr.title="{{vari[0].CANCEL}}"> {{vari[0].CANCEL}} </button>
                     </div>
                 </div>
-                -->
+                
             </div>
         </div>
     </div>

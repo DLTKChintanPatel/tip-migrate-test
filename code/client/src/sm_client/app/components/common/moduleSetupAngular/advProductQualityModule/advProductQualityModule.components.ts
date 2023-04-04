@@ -143,7 +143,9 @@ export class AdvProductQualityModuleComponent {
     processRequestForSave(advProductQuality) {
         //this.dataToConvert.forEach(x => advProductQuality[x] = advProductQuality[x] ? "T" : "F");
         
-
+        for(var element of this.dataToConvert){
+            advProductQuality[element] = advProductQuality[element] == "T" ;
+        }
         if (!advProductQuality.securityGroup) {
             // todo: check this.domain 
             // advProductQuality.securityGroup = this.domain.currentSelectedSecurityGroupRecord.securityGroup;
