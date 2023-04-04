@@ -21,7 +21,7 @@
                 </a>
             </li>
             <li id="indentureRouting" role="presentation" uiSrefActive="active" style="max-width:7em">
-                <a attr.title="{{vari[0].ROUTING}}" class="inner_tab wrap-lablel" [hidden]="!domain.manageIndenturedSelectedRow.workOrder" (click)="openPage()" uiSref="app.traceableconfiguration.tcmanageindenture.tcmanageindenturerouting" aria-controls="tab_disposition" role="tab">
+                <a attr.title="{{vari[0].ROUTING}}" class="inner_tab wrap-lablel" [hidden]="!domain.manageIndenturedSelectedRow?.workOrder" (click)="openPage()" uiSref="app.traceableconfiguration.tcmanageindenture.tcmanageindenturerouting" aria-controls="tab_disposition" role="tab">
                     {{vari[0].ROUTING}}
                 </a>
             </li>
@@ -72,6 +72,7 @@
                             [treeListConfig]="treeListOptions"
                             [results]="tcIndenturedGridList"
                             [stateGenericName]="tcManageIndentureGenericName"
+                            [treeHelper]="tcManageIndentureGridHelper"
                             [lang]="vari[0]">
                         </tip-tree-list>
                     </div>

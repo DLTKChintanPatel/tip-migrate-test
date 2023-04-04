@@ -78,7 +78,6 @@ export class TcManageIndentureComponent extends TcManageIndentureCommmonControll
         super.onInit();
         this.tcManageIndentureContainer = GRID_CONTAINERS_GENERIC_NAMES.TC_MANAGE_INDENTURE_CONTAINER;
         this.tcManageIndentureGenericName = GRID_CONTAINERS_GENERIC_NAMES.TC_MANAGE_INDENTURE_GENERIC_NAME;
-        // dynamic setting of column width
         this.chartWidth = "col-md-12";
         this.pageWidth = "hide";
         this.showChartView = "true";
@@ -125,7 +124,6 @@ export class TcManageIndentureComponent extends TcManageIndentureCommmonControll
         }
     }
 
-    // get SnSetup Data
     getSnSetup(): void {
         this.tcManageIndentureService.getSnSetup().subscribe(data => {
             $log.info('get snSetup: ', data);
@@ -186,10 +184,8 @@ export class TcManageIndentureComponent extends TcManageIndentureCommmonControll
     ncNodeView(value: string): void {
         if (value == "show" && !this.traceableItemsOnly) {
             this.tipNodeViewComponent.updateChart(this.tcIndenturedNodeList as TipChartNode);
-        } else {
-            if (this.tcIndenturedNodeList) {
-                this.filterChartViewList(this.tcIndenturedNodeList);
-            }
+        } else if (this.tcIndenturedNodeList) {
+            this.filterChartViewList(this.tcIndenturedNodeList);
         }
         if (value == "show") {
             $(".isNcButOpen").css("background-color", "#ff3333");
@@ -199,15 +195,15 @@ export class TcManageIndentureComponent extends TcManageIndentureCommmonControll
     }
 
     filterChartViewList(listData: TraceableIndenturedChartView): void {
-        this.removeFilteredNodes(lodash.cloneDeep(listData));
-        this.tipNodeViewComponent.updateChart(this.tcIndenturedNodeList as TipChartNode);
+        let temp: TraceableIndenturedChartView = lodash.cloneDeep(listData);
+        this.removeFilteredNodes(temp);
+        this.tipNodeViewComponent.updateChart(temp as TipChartNode);
     }
 
     removeFilteredNodes(nodes: TraceableIndenturedChartView): void {
         if (nodes.children) {
             let filtered: TraceableIndenturedChartView[] = nodes.children.filter(record => {
                 if (this.traceableItemsOnly) {
-                    // return record.traceableItem || (this.showNc == "show" && record.ncnumber);
                     return record.isTraceableItem || (this.showNc == "show" && record.ncnumber);
                 } else {
                     return this.showNc == "show" || !record.ncnumber;
@@ -444,8 +440,6 @@ export class TcManageIndentureComponent extends TcManageIndentureCommmonControll
             }
             if (relSegment.segmentStyleUse == 'T') {
                 newRow.currentIntervalUse = customDataSegment.numberValue;
-                // newRow.useIntervalHours = customDataSegment.numberValue;
-                newRow.useInterval = customDataSegment.numberValue;
                 newRow.useInterval = relSegment.intervalUse;
                 newRow.useWarnAt = relSegment.intervalUseWarn;
                 newRow.useLifeLimited = relSegment.lifeLimitUse ? 'T' : 'F';
@@ -605,7 +599,14 @@ export class TcManageIndentureComponent extends TcManageIndentureCommmonControll
         return isNullOrEmpty(this.domain.manageIndenturedSelectedRow);
     }
 
-    setCurrentSelectedFromChartView(partNumber: NodeClickEvent): void {
+    setCurrentSelectedFromChartView(e: NodeClickEvent): void {
+        let partNumber: string = null;
+        let texts: string[] = e.split("</br>");
+        texts.forEach(text => {
+            if (text.startsWith('P/N')) {
+                partNumber = text.slice(5);
+            }
+        });
         this.domain.manageIndenturedSelectedRow = this.tcIndenturedGridList.find(row => row.partNumber === partNumber);
         if (this.domain.manageIndenturedSelectedRow) {
             this.traceableIndenturedListsData(this.domain.manageIndenturedSelectedRow);
