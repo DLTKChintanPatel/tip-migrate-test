@@ -15,6 +15,7 @@ import { GRID_CONTAINERS_GENERIC_NAMES } from 'src/sm_client/app/components/comm
 import { QueryBuilderQueryType, QueryParamsType, QuerySourceType, QueryBuilderConfig } from 'src/sm_client/app/components/tipBasicComponents/query-builder/query-builder.types';
 import DataSource from 'devextreme/data/data_source';
 import { PersonnelToSkillRelationObject } from 'src/sm_client/app/common/dataservice/dto/personnelToSkillRelationObject.model';
+import { objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
 
 @Component({
 	selector: 'tm-personnel-to-skill-relation-list',
@@ -154,7 +155,7 @@ export class TmPersonnelToSkillRelationListComponent extends TmPersonnelToSkillR
                         e.component.state(this.domain.gridSettings);
                     }
                     let selectedKeys = e.component.getSelectedRowKeys();
-                    if (selectedKeys.length == 0 && this.domain.selectedListRow == null) {
+                    if (selectedKeys.length == 0 && objectIsEmpty(this.domain.selectedListRow)) {
                         this.domain.selectedListRow = this.domain.currentGridResults[0];
                     }
                     this.domain.currentTmPersonalToSkillRelationRecordIndex = this.domain.currentGridResults.indexOf(this.domain.selectedListRow);
@@ -246,16 +247,13 @@ export class TmPersonnelToSkillRelationListComponent extends TmPersonnelToSkillR
 
     changeSelectedRow() {
         let dataGrid = this.tmPersonnelToSkillRelationListGrid.getGridInstance();
-        dataGrid.selectRows(this.domain.selectedListRow, false ).then(() => {
-            setTimeout(()=> {
-                this.scrollToSelectedListRow(dataGrid, this.domain.currentTmPersonalToSkillRelationRecordIndex);
-            }, 300);
-        });
+        dataGrid.selectRows([this.domain.selectedListRow], false);
+        GridHelper.scrollToSelectedListRowAndPage(dataGrid, this.domain.currentTmPersonalToSkillRelationRecordIndex, this.domain.selectedListRow);
     }
 
     clearGridSelection() {
         this.domain.currentTmPersonalToSkillRelationRecordIndex = -1;
-        this.domain.selectedListRow = null;
+        this.domain.selectedListRow = {};
         let dataGrid = this.tmPersonnelToSkillRelationListGrid.getGridInstance();
         if (dataGrid) {
             let selectedKeys = dataGrid.getSelectedRowKeys();
