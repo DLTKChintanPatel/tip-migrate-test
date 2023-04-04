@@ -152,6 +152,7 @@ import { TraceableConfigurationModule } from "./traceableConfigurationAngular/tr
 import { SupplierMasterModule } from "./supplierMaster/supplierMaster.module";
 import { DocumentViewerModule } from "./documentViewer/documentViewer.module";
 import { UnauthorizedDocumentViewerModule } from "./unAuthorized/dmViewer/dmViewer.module";
+import { TmPersonnelToSkillRelationModule } from "./trainingManagement/tmProcess/tmPersonnelToSkillRelation/tmPersonnelToSkillRelation.module";
 
 import { GtProcessModule } from "./gtProcess/gtProcess.module";
 import { TestInspectModule } from "./serializedTestInspection/TestInspect/testInspect.module";
@@ -309,6 +310,7 @@ import { TestInspectModule } from "./serializedTestInspection/TestInspect/testIn
   SourceInspectionModule,
     LogEventsModule,
     GtMasterModule,
+    TmPersonnelToSkillRelationModule,
     TraceableConfigurationModule,
     SupplierCategoryModule,
     SupplierMasterModule,

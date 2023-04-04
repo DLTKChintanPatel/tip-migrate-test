@@ -49,7 +49,7 @@ export class TipDxListHelper {
         }
         this.configList = [];
         this.configListMap = new Map();
-        this.userData = dataService.getUser().getUserData();
+        this.userData = dataService.getUser() ? dataService.getUser().getUserData() : null;
         this.securityGroups = {};
         this.selectedLayoutConfig = {}
     }
