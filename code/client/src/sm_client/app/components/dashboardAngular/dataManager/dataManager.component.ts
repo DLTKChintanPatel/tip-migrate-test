@@ -25,6 +25,7 @@ import { QueryOperationDTO } from "src/sm_client/app/common/dataservice/dto/quer
 import { firstValueFrom } from "src/sm_client/app/utils/observableUtils";
 import { QuerySetupResponseDTO } from "src/sm_client/app/common/dataservice/dto/querySetupResponseDTO.model";
 import { GRID_CONTAINERS_GENERIC_NAMES } from "../../common/enums-angular";
+import { GDashboardConfigWebQuery } from "src/sm_client/app/common/dataservice/util/gDashboardConfigWebQuery.model";
 
 
 
@@ -92,7 +93,7 @@ export class DataManagerComponent extends BaseComponentController implements OnI
     }
 
 
-    onConstructor() {
+    onConstructor(): void {
 
         // REST.set(this, dataService);
      
@@ -181,14 +182,14 @@ export class DataManagerComponent extends BaseComponentController implements OnI
 
    
 
-    setLanguage() {
+    setLanguage(): void {
         this.vari = this.dataService.returnLanguage();
         if (this.vari && this.vari.length > 0) {
             this.lang = this.vari[0];
         }
     }
 
-    isAddDataSetModalSubmitBtnDisabled() {
+    isAddDataSetModalSubmitBtnDisabled(): boolean {
         // return !!this.addDataSet.title && !!this.addChart.chartType ? false : true;
         if (!this.isFreeFormDataset) {
             var isDisabled = !!this.addDataSet.dataSetName &&
@@ -214,7 +215,7 @@ export class DataManagerComponent extends BaseComponentController implements OnI
         return isDisabled;
     }
 
-    isAggregateColumnValid() {
+    isAggregateColumnValid(): boolean {
         let isValid = false;
         if (this.addDataSet.aggregateColumn != 0) {
             if (this.addDataSet.aggregateColumns.length > 0) {
@@ -229,7 +230,7 @@ export class DataManagerComponent extends BaseComponentController implements OnI
         return isValid;
     }
 
-    isCustomFrequencyTypeValid() {
+    isCustomFrequencyTypeValid(): boolean {
         let isNotValid = !!this.addDataSet.customFrequencyType &&
                     !!this.addDataSet.customFrequencyNumber ? false : true;
         try {
@@ -245,7 +246,7 @@ export class DataManagerComponent extends BaseComponentController implements OnI
         return !isNotValid;
     }
 
-    getDataManagerGridConfig() {
+    getDataManagerGridConfig(): TipGridConfig<DashboardResponseDTO> {
         let gridConfig = GridComponent.getGridDefaultConfig();   //Load default config from Grid Component
         gridConfig.columns = this.dataManagerService.getDataManagerGridColumns(this.vari[0]);
         gridConfig.columnAutoWidth = true;
@@ -263,7 +264,6 @@ export class DataManagerComponent extends BaseComponentController implements OnI
         gridConfig.paging = {
             "pageSize": 15
         };
-        // gridConfig.toolbarOptions = {};
         gridConfig.onCellClick =  (clickedCell) => {
             if (typeof clickedCell.data === "undefined" || (clickedCell.column.dataField !== "actionDeactivate" && clickedCell.column.dataField !== "actionEdit")) {
                 return;
@@ -285,12 +285,11 @@ export class DataManagerComponent extends BaseComponentController implements OnI
         gridConfig.columnChooser = {
             "enabled": false
         };
-        // gridConfig['stateStoring'] = initGridStateStoring(this, this.caListGridContainer, this.caListConfigGenericName);
-        // gridConfig['onToolbarPreparing'] = (e) => getToolBarConfig(e, this, this.caListGridContainer, this.caListConfigGenericName, this.gridConfigList, this.vari[0], this.qyeryButton);
+     
         return gridConfig;
     }
 
-    initAddDataSet() {
+    initAddDataSet(): void {
         this.addDataSet = {};
         this.addDataSet.remainingColumns = [];
         this.addDataSet.selectedColumns = [];
@@ -319,7 +318,7 @@ export class DataManagerComponent extends BaseComponentController implements OnI
     }
     
 
-    loadAddDataSetModalWithRecordData() {
+    loadAddDataSetModalWithRecordData(): void {
         this.initAddDataSet();
 
         let params: DashboardQueryDTO = {"gDashboardConfigWebPk": this.lastClickedCell.data.gDashboardConfigWebPk };
@@ -411,7 +410,7 @@ export class DataManagerComponent extends BaseComponentController implements OnI
             });
     }
 
-    normalizeQueryConditionsData() {
+    normalizeQueryConditionsData(): void {
         if (this.queryConditions && this.queryConditions.length) {
             this.queryConditions.forEach((item) => {
                 item.columnValue = parseInt(item.columnValue).toString();
@@ -419,7 +418,7 @@ export class DataManagerComponent extends BaseComponentController implements OnI
         }
     }
 
-    setUpDataForEditDataSet(data) {  // found no usage
+    setUpDataForEditDataSet(data): void {  // found no usage
         this.addDataSet.dataSetName = data.description;
         this.addDataSet.dataSource = data.queryType;
         this.addDataSet.updateFrequency = data.scheduleType;
@@ -432,7 +431,7 @@ export class DataManagerComponent extends BaseComponentController implements OnI
         this
             .fetchFieldsForQueryType(this.addDataSet.dataSource)
             .then(res => {
-                this.fieldsForQueryType =data;
+                this.fieldsForQueryType = data;
                 // this.addDataSet.remainingColumns = this.filterRemainingColumns(res); // to do
                 this.addDataSet.selectedColumns = [];
                 this.addDataSet.columnsToSelect = selectedColumns;
@@ -442,7 +441,7 @@ export class DataManagerComponent extends BaseComponentController implements OnI
             });
     }
 
-    loadDataSources() {
+    loadDataSources(): void {
         this
             .dataManagerService
             .getDataManagerDataSources()
@@ -456,7 +455,7 @@ export class DataManagerComponent extends BaseComponentController implements OnI
             });
     }
 
-    loadAllFrequencies() {
+    loadAllFrequencies(): void {
         this.frequencyOptions = [
             {
                 "displayLabel": 'Daily',
@@ -481,7 +480,7 @@ export class DataManagerComponent extends BaseComponentController implements OnI
         ];
     }
 
-    loadAllFrequenceIntervals() {
+    loadAllFrequenceIntervals(): void {
         this.frequencyIntervals = [
             {
                 "displayLabel": 'Days',
@@ -1497,7 +1496,7 @@ export class DataManagerComponent extends BaseComponentController implements OnI
             return;
         }
 
-        var params: any = {
+        var params: GDashboardConfigWebQuery = {
             "queryType":         this.addDataSet.dataSource,
             "aggregateFunction": this.addDataSet.aggregateFunction,
             "aggregateColumn":   this.addDataSet.aggregateColumn,
@@ -1594,9 +1593,10 @@ export class DataManagerComponent extends BaseComponentController implements OnI
         return remColumns;
     }
 
-    
+    getClassForTipQaUi(element: TipQaUiElement) {
+        return element.width === null ? 'col-xs-12 col-sm-6 col-md-4' : element.width;
+    }
 
-    
 }
 
 
