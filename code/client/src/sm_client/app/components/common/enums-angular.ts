@@ -1720,7 +1720,12 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
   DV_LIST_GENERIC_NAME = "dvListGenericName",
 
   
-  DM_VIEWR_BUSINESS_UNIT_GRID_CONTAINER = "dmViewertBusinessunitListGridContainer"
+  DM_VIEWR_BUSINESS_UNIT_GRID_CONTAINER = "dmViewertBusinessunitListGridContainer",
+
+  
+  //Tcm Host Inventory
+  TCM_HOST_INVENTORY_LIST_GRID_CONTAINER = "tcmHostInventoryGridContainer",
+  TCM_HOST_INVENTORY_LIST_GRID_GENERIC_NAME = "tcmHostInventoryGridGenericName",
 }
 
 export enum FIND_FORM_USE_CASES {

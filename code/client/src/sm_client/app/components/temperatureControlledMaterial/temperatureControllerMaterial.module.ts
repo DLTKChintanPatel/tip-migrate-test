@@ -8,6 +8,7 @@ import { InventoryMasterModule } from "./inventoryMaster/inventoryMaster.module"
 import { TcmTransactionInModule } from "./tcmTransactionIn/tcmTransactionIn.module";
 import { TcmWorkOrderRelationModule } from "./tcmWorkOrderRelation/tcmWorkOrderRelation.module";
 import { MaterialAllocationModule } from "./imProcess/materialAllocation/materialAllocation.module";
+import { TcmHostInventoryModule } from "./tcmHostInventory/tcmHostInventory.module";
 
 @NgModule({
   imports: [
@@ -20,6 +21,7 @@ import { MaterialAllocationModule } from "./imProcess/materialAllocation/materia
     ImSetupModule,
     InventoryMasterModule,
     MaterialAllocationModule,
+    TcmHostInventoryModule
   ],
   entryComponents: []
 })
