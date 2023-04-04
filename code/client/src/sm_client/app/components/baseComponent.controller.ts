@@ -91,7 +91,7 @@ class BaseComponentController {
         this.rootScope = this.tipSharedService?.rootScope;
         this.eventQueueServiceSubscriptions = [];
         //Added to clear domain on business Unit change
-        this.userData = dataService.getUser().getUserData();
+        this.userData = dataService.getUser() ? dataService.getUser().getUserData() : null;
         if (domain) {
             if (this.userData) {
                 if(domain.shouldClear(this.userData)) {
