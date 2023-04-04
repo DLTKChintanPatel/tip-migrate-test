@@ -52,6 +52,9 @@ import { TrainingManagementModuleComponent } from '../../../common/moduleSetupAn
 import { TemperatureControlledInventoryModuleComponent } from '../../../common/moduleSetupAngular/temperatureControlledInventoryModule/temperatureControlledInventoryModule.component';
 import { SupplierRatingModuleComponent } from '../../../common/moduleSetupAngular/supplierRatingModule/supplierRatingModule.component';
 import { StatisticalProcessControlModuleComponent } from '../../../common/moduleSetupAngular/statisticalProcessControlModule/statisticalProcessControlModule.component';
+import { ShopFloorExecutionModuleComponent } from '../../../common/moduleSetupAngular/shopFloorExecutionModule/shopFloorExecutionModule.component';
+import { element } from 'angular';
+import { RiskManagementModuleComponent } from '../../../common/moduleSetupAngular/riskManagementModule/riskManagementModule.component';
 
 export interface ExtendedAcMenuItemDTO extends AcMenuItemDTO {
     level?: number;
@@ -146,6 +149,13 @@ export class MenuItemAccessDetails extends MenuItemAccessCommonController implem
     @ViewChild(StatisticalProcessControlModuleComponent) set statisticalProcessControlModuleInit(element: StatisticalProcessControlModuleComponent) {
         this.statisticalProcessControlModule.componentSetter(element);
     }
+
+    riskManagementModule = new LazyLoadedChildHelper<RiskManagementModuleComponent>();
+    @ViewChild(RiskManagementModuleComponent) set riskManagementModuleInit(element: RiskManagementModuleComponent) {
+        this.riskManagementModule.componentSetter(element);
+    }
+
+
 
 
 
@@ -711,6 +721,14 @@ export class MenuItemAccessDetails extends MenuItemAccessCommonController implem
         });
     }
 
+    loadRiskManagementModule(){
+        this.riskManagementModule.loadComponent().then(element => {
+            element.openRiskManagementModule(this.domain.currentSelectedSecurityGroupRecord.securityGroup, 'RSK');
+        })
+    }
+    
+    
+
 
 
     // TODO: Integrate when module setups are migrated
@@ -755,9 +773,9 @@ export class MenuItemAccessDetails extends MenuItemAccessCommonController implem
         //     case "GT":
         //         openGageAndToolModule(this);
         //         break;
-        //     case "SFE":
-        //         openShopFloorExecutionModule(this);
-        //         break;
+            // case "SFE":
+            //     this.loadShopFloorExecutionModule();
+            //     break;
         //     case "TCM":
         //         openTemperatureControlledInventoryModule(this);
         //         break;
@@ -767,9 +785,9 @@ export class MenuItemAccessDetails extends MenuItemAccessCommonController implem
             case "APQ":
                 this.loadAdvProductQualityModule();
                 break;
-        //     case "RSK":
-        //         openRiskManagementModule(this);
-        //         break;
+            case "RSK":
+                this.loadRiskManagementModule();
+                break;
             case "FME":
                 this.loadFailureModeEffectsModule();
                 break;

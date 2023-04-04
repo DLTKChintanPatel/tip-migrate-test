@@ -6870,6 +6870,10 @@ export class AngularDataService {
         return this.doPut<ncPwAdminResponseDTO>('getmodulesetupdata', params);
     }
 
+    getModuleSetupDataForRSK(params) {
+        return this.doPut<RskPwAdminResponseDTO>('getmodulesetupdata', params);
+    }
+
     getLoginIdDetailList(params: LoginIdDetailListDTO) {
         return this.doPut<FindFormLoginIdResponseDTO>('find/getLoginIdDetailList', params);
     }
@@ -11104,6 +11108,14 @@ export class AngularDataService {
         return this.doPut<TmPwAdminResponseDTO>('getmodulesetupdata', params);
     }
 
+    getModuleSetupDataForSFE(params: ModuleSetupRequestDTO) {
+        return this.doPut<sfePwAdminResponseDTO>('getmodulesetupdata', params);
+    }
+
+    getModuleSetupDataForRI(params: ModuleSetupRequestDTO) {
+        return this.doPut<RiPwadminResponseDTO>('getmodulesetupdata', params);
+    }
+
     saveOrUpdateTrainingManagementModule(params: SaveTrainingManagementModuleDTO) {
         return this.doPut<TmPwAdminResponseDTO>('savetrainingmanagementmoduledata', params);
     }
@@ -11126,6 +11138,18 @@ export class AngularDataService {
 
     saveOrUpdateStatisticalProcessControlModule(params: SaveStatisticalProcessControlModuleDTO) {
         return this.doPut<SpcPwAdminResponseDTO>('savestatisticalprocesscontrolmoduledata', params);
+    }
+
+    saveOrUpdateShopFloorExecutionModule(params) {
+        return this.doPut('saveshopfloorexecutionmoduledata', params);
+    }
+
+    saveOrUpdateReceivingInspectionModule(params) {
+        return this.doPut('savereceivinginspectionmoduledata', params);
+    }
+
+    saveOrUpdateRiskManagementModule(params) {
+        return this.doPut('saveOrUpdateRiskManagementModule', params);
     }
 
 }

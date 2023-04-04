@@ -1,10 +1,47 @@
 // LINT_TAG 34E14BCB878B80812DB51CA4ED988ECDBD075E77E479C8C8CA7EF062CA4A0A4B
 'use strict';
-var parentScope = {};
-var currentScope = {};
 
+import { Component, ElementRef, Input, ViewChild } from "@angular/core";
 import lodash from "lodash";
-class ReceivingInspectionModuleController {
+import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
+import { hideModal, showModal } from "src/sm_client/app/utils/htmlComponentUtils";
+import { firstValueFrom } from "src/sm_client/app/utils/observableUtils";
+import { ReceivingInspectionModuleService } from "./receivingInspectionModule.service";
+import { RiPwadmin } from "c:/TipGit/iframe_angular/src/sm_client/app/common/dataservice/domain/riPwadmin.model";
+
+@Component({
+    selector: 'receiving-inspection-module',
+    templateUrl: './receivingInspectionModule.html'
+})
+export class ReceivingInspectionModuleComponent {
+
+    @Input() lang: any;
+    userData: any;
+    vari: any;
+    viewOnlyUser: boolean;
+    name: string;
+    securityGroup: string;
+    selectedModule: string;
+
+    @ViewChild('receivingInspectionModule') receivingInspectionModule: ElementRef;
+    receivingInspection: riPwadminExtended;
+
+
+    constructor(private receivingInspectionModuleService: ReceivingInspectionModuleService,
+        private tipSharedService: TipSharedService) {
+        this.name = 'receivingInspectionModule';
+        this.userData = this.tipSharedService.dataService.getUser().getUserData();
+        this.vari = this.tipSharedService.dataService.returnLanguage();
+
+
+        if (this.userData.menuAccessMap.ACfrmAcAccessSetup318.accessType == "E") {
+            this.viewOnlyUser = false;
+        } else {
+            this.viewOnlyUser = true;
+        }
+    }
+
+    /*
     constructor($stateParams, $state, $q, $scope, dataService) {
         this.name = 'receivingInspectionModule';
         this.dataService = dataService;
@@ -19,6 +56,7 @@ class ReceivingInspectionModuleController {
             this.viewOnlyUser = true;
         }
     }
+    */
 
     editClosedInspChanged() {
         let that = this;
@@ -88,20 +126,31 @@ class ReceivingInspectionModuleController {
         receivingInspection.allowMassUpdateRi = receivingInspection.allowMassUpdateRi == true ? 'T' : 'F';
         receivingInspection.alwApproveInsp = receivingInspection.alwApproveInsp == true ? 'T' : 'F';
         receivingInspection.alwUnapproveInsp = receivingInspection.alwUnapproveInsp == true ? 'T' : 'F';
-        if (!receivingInspection.securityGroup) receivingInspection.securityGroup = this.domain.currentSelectedSecurityGroupRecord.securityGroup;
+        if (!receivingInspection.securityGroup) receivingInspection.securityGroup = this.securityGroup;
         if (!receivingInspection.businessUnit) receivingInspection.businessUnit = this.userData.businessUnit;
         receivingInspection.allowUserToEditSrcInsp = receivingInspection.allowUserToEditSrcInsp == true ? 'T' : 'F';
         return receivingInspection;
     }
 
     initializeData() {
-        this.receivingInspection = {};
+
         let params = {
-            "securityGroup": parentScope.domain.currentSelectedSecurityGroupRecord.securityGroup,
-            "businessUnit":  this.userData.businessUnit,
-            "moduleType":    parentScope.domain.currentSelectedModule
+            "securityGroup": this.securityGroup,
+            "businessUnit": this.userData.businessUnit,
+            "moduleType": this.selectedModule
         };
 
+
+        return firstValueFrom(this.receivingInspectionModuleService.getModuleSetupDataForRI(params)).then(data => {
+            if (data) {
+                data.riPwadmin = data.riPwadmin;
+                data = this.processDataFromResponse(data);
+                this.receivingInspection = data.riPwadmin;
+
+            }
+        });
+
+        /*
         let self = this;
         this.dataService.getModuleSetupData(params).then(result => {
             let data = result.data;
@@ -112,6 +161,7 @@ class ReceivingInspectionModuleController {
                 angular.element("#receivingInspectionModule").modal("show");
             }
         });
+        */
     }
 
     performUpdate() {
@@ -120,18 +170,81 @@ class ReceivingInspectionModuleController {
             "riPwadmin": requestreceivingInspection
         };
 
-        this.dataService.saveOrUpdateReceivingInspectionModule(params).then(result => {
-            let data = result.data;
-            if (data && data.riPwadmin) {
-                angular.element('#receivingInspectionModule').modal('hide');
+        this.receivingInspectionModuleService.saveOrUpdateReceivingInspectionModule(params).subscribe(data => {
+            
+            if (data  /* && data.riPwadmin todo: check   */) {
+                hideModal(this.receivingInspectionModule.nativeElement);
             }
         });
     }
+
+    openReceivingInspectionModule(securityGroup: string, selectedModule: string): void {
+        this.securityGroup = securityGroup;
+        this.selectedModule = selectedModule;
+        this.initializeData().then(() => {
+            showModal(this.receivingInspectionModule.nativeElement);
+        });
+    }
+
 }
 
-export function openReceivingInspectionModule(pageScope) {
-    parentScope = pageScope;
-    currentScope.initializeData();
+export type riPwadminBooleanKeys = 'allowAddRemoveClause' |
+    'allowCheckFaiRecComplete' |
+    'allowConfigCreate' |
+    'allowConfigUpdate' |
+    'allowDestroy' |
+    'allowEditKeyData' |
+    'allowMassUpdateMaster' |
+    'allowMassUpdateRi' |
+    'allowNcr' |
+    'allowReprocessAutomation' |
+    'allowRiCriteriaImport' |
+    'allowRiResultsImport' |
+    'allowRtv' |
+    'allowScrap' |
+    'allowUserToEditSrcInsp' |
+    'allowViewEditInspections' |
+    'alwApproveInsp' |
+    'alwInspReverse' |
+    'alwUnapproveInsp' |
+    'editClosedInsp' |
+    'editClosedQty' |
+    'editClosedSerial' |
+    'editQtysOnMaint' |
+    'insertCriteria' |
+    'modSpecificHlp' |
+    'modSpecificMotd' |
+    'recordSourceInsp' |
+    'useTemplates';
+
+export interface riPwadminExtended extends Omit<RiPwadmin, riPwadminBooleanKeys> {
+    allowAddRemoveClause?: boolean | string;
+    allowCheckFaiRecComplete?: boolean | string;
+    allowConfigCreate?: boolean | string;
+    allowConfigUpdate?: boolean | string;
+    allowDestroy?: boolean | string;
+    allowEditKeyData?: boolean | string;
+    allowMassUpdateMaster?: boolean | string;
+    allowMassUpdateRi?: boolean | string;
+    allowNcr?: boolean | string;
+    allowReprocessAutomation?: boolean | string;
+    allowRiCriteriaImport?: boolean | string;
+    allowRiResultsImport?: boolean | string;
+    allowRtv?: boolean | string;
+    allowScrap?: boolean | string;
+    allowUserToEditSrcInsp?: boolean | string;
+    allowViewEditInspections?: boolean | string;
+    alwApproveInsp?: boolean | string;
+    alwInspReverse?: boolean | string;
+    alwUnapproveInsp?: boolean | string;
+    editClosedInsp?: boolean | string;
+    editClosedQty?: boolean | string;
+    editClosedSerial?: boolean | string;
+    editQtysOnMaint?: boolean | string;
+    insertCriteria?: boolean | string;
+    modSpecificHlp?: boolean | string;
+    modSpecificMotd?: boolean | string;
+    recordSourceInsp?: boolean | string;
+    useTemplates?: boolean | string;
 }
 
-export default ReceivingInspectionModuleController;
