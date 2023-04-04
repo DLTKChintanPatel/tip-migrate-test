@@ -2140,16 +2140,16 @@ public class TraceableConfigurationListService {
         } else {
             SnUpperLevel upperLevel = itemDAO.getSnUpperLevel(req.getBusinessUnit(), req.getUlsn());
             TraceableIndenturedListRec indentRecList = getTraceableIndenturedRec(upperLevel);
-            if(indentRecList.getNcList().size() > 0) {
+            if(!isNull(indentRecList.getNcList()) && indentRecList.getNcList().size() > 0) {
                 response.setNcList(nonconformanceDAO.getNonconformList(indentRecList.getNcList(), req.getBusinessUnit()));
             }
-            if(indentRecList.getIpList().size() > 0) {
+            if(!isNull(indentRecList.getIpList()) && indentRecList.getIpList().size() > 0) {
                 response.setIpList(inspectionDAO.getIPInspectList(businessUnits, indentRecList.getIpList()));
             }
-            if(indentRecList.getRiList().size() > 0) {
+            if(!isNull(indentRecList.getRiList()) && indentRecList.getRiList().size() > 0) {
                 response.setRiList(riRecordDAO.getSiRecordByRisn(indentRecList.getRiList(), businessUnits));
             }
-            if(indentRecList.getTiList().size() > 0) {
+            if(!isNull(indentRecList.getTiList()) && indentRecList.getTiList().size() > 0) {
                 response.setTiList(testInspectListDAO.getTestInspectList(indentRecList.getTiList(), businessUnits));
             }
             GWorkOrders workOrder = workOrderDAO.getGWorkOrder(upperLevel.getWorkOrder(), upperLevel.getBusinessUnit());
