@@ -172,7 +172,7 @@ export class SnParams extends SnParamsCommonController implements OnInit, OnDest
                         this.domain.originalRecord = lodash.cloneDeep(this.domain.selectedListRow);
                         this.domain.snParamsGridData.splice(0, 0, this.domain.selectedListRow);
                         this.domain.currentGridResults = lodash.cloneDeep(this.domain.snParamsGridData);
-                        if (!this.tipSharedService.stateInfoService.getCurrentState().includes('snparamsuiconfig.tcdetail')) {
+                        if (!this.tipSharedService.stateInfoService.getCurrentState().includes('snparamsuiconfig')) {
                             this.tipSharedService.uiRouter.stateService.go( this.tipSharedService.stateInfoService.getCurrentState(), {},  { "reload": this.tipSharedService.stateInfoService.getCurrentState() } );
                         }
                     }

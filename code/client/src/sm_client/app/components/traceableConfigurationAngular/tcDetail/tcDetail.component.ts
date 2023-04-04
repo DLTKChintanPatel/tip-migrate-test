@@ -431,7 +431,7 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
        }
        if ( !this.domain.snPwadmin ) {
            //If user is comming from IP result screen
-           this.domain.snPwadmin = this.stateParams.snPwadmin ? this.stateParams.snPwadmin : {};
+           this.domain.snPwadmin = this.stateParams.snPwadmin ? this.stateParams.snPwadmin : null;
        }
        this.allowShowConfirmRow = ( this.domain.snSetup && this.domain.snSetup.enableLowerQaConfirm === 'T' );
        this.savedEnableConfirmRow = ( this.domain.snPwadmin && this.allowShowConfirmRow && this.domain.snPwadmin.allowLowerQaConfirm === 'T' );
