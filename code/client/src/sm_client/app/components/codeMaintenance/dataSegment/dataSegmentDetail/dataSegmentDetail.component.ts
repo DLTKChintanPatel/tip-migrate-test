@@ -197,6 +197,13 @@ export class DataSegmentDetail extends DataSegmentCommonController implements On
         });
 
         this.initializeVariables();
+        this.loadData();
+        // if($stateParams.initNew) {
+        //     self.initNew();
+        // }
+        if(this.uiRouter.globals.params['initNew']){
+            this.initNew();
+        }
     }
     ngOnDestroy(): void {
         super.onDestroy();
@@ -214,13 +221,6 @@ export class DataSegmentDetail extends DataSegmentCommonController implements On
         this.recordAssetGroupsGridConfig = this.getRecordAssetGroupsGridConfig(this);
 
         this.loadTimeLapseEventListGrid();
-        this.loadData();
-        // if($stateParams.initNew) {
-        //     self.initNew();
-        // }
-        if(this.uiRouter.globals.params['initNew']){
-            this.initNew();
-        }
     }
 
     initializeVariables(){

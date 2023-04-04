@@ -18,10 +18,10 @@
                     (focus)="helpModalListener(vari[0].SEGMENT_NAME, 'Segment_Name')" />
                 </div>
                 <div class="equal-margin">
-                    <label>{{vari[0].SEGMENT_TYPE }}</label>
+                    <label>{{vari[0].SEGMENT_TYPE}}</label>
                     <select class="form-control"
                     [disabled]="screenIsViewOnly || segmentRecord?.guiElementsPk || !isAppliesToSelected() || domain.viewOnly"
-                    [ngModel]="selectedElementType" (ngModelChange)="segmentTypeChanged()"
+                    [(ngModel)]="selectedElementType" (ngModelChange)="segmentTypeChanged()"
                     (focus)="helpModalListener(vari[0].SEGMENT_TYPE, 'Segment_Type')">
                         <option *ngFor="let option of filterSegmentTypeList(); trackBy: trackById;" [value]="option.name">{{option.name}}</option>
                     </select>
@@ -88,7 +88,7 @@
                     <div class="row">
                         <div class="col-sm-3 col-md-3">
                             <dx-check-box id="appliesToAM"
-                                [ngModel]="segmentRecord?.appliesToAM"
+                                [(ngModel)]="segmentRecord.appliesToAM"
                                 (ngModelChange)="dataModified()" 
                                 [disabled]="screenIsViewOnly || isCustomDataCalculation || segmentRecord?.appliesToOperation || segmentRecord?.appliesToFleetManagement || domain.viewOnly"
                                 (focus)="helpModalListener('AM', 'Applies_to', 'ebd176013c38adf7d7cc1734dcf74e467d3c5a0d198074a6aa3e17edff5ede43:2')"
@@ -261,7 +261,6 @@
             </div>
         </div>
         <div class="col-md-4 col-sm-4">
-            <!-- <fieldset class="scheduler-border" *ngIf="segmentRecord.appliesToOperation == true && segmentRecord.appliesToAM != true && segmentRecord.appliesToDM != true && segmentRecord.appliesToGT != true && segmentRecord.appliesToSN != true && segmentRecord.appliesToCA != true && segmentRecord.appliesToNC != true && segmentRecord.appliesToCH != true && segmentRecord.appliesToRI != true && segmentRecord.appliesToIP != true"> -->
             <fieldset class="scheduler-border">
                 <legend class="scheduler-border" attr.title="{{vari[0].DATA_CAPTURE_LEVEL}}">{{vari[0].DATA_CAPTURE_LEVEL}}<span class="required">*</span></legend>
                 <div class="row">
