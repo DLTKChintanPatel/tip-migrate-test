@@ -50,6 +50,13 @@ import { DashboardCountRequestDTO } from "../../common/dataservice/dto/dashboard
 import { DashboardUserTrendDeleteRequestDTO } from "../../common/dataservice/dto/dashboardUserTrendDeleteRequestDTO.model";
 import { ReorderDashboardTrendRequestDTO } from "../../common/dataservice/dto/reorderDashboardTrendRequestDTO.model";
 import { SupervisedLoginIdRequestDTO } from "../../common/dataservice/dto/supervisedLoginIdRequestDTO.model";
+import { DashboardSummaryBySupplierDTO } from "../../common/dataservice/dto/dashboardSummaryBySupplierDTO.model";
+import { DashboardActionCountDTO } from "../../common/dataservice/dto/dashboardActionCountDTO.model";
+import { DashboardApprGrpCountDTO } from "../../common/dataservice/dto/dashboardApprGrpCountDTO.model";
+import { DashboardCallBoardCountDTO } from "../../common/dataservice/dto/dashboardCallBoardCountDTO.model";
+import { DashboardTrendDataDTO } from "../../common/dataservice/dto/dashboardTrendDataDTO.model";
+import { GDashboardConfigListForCreateDTO } from "../../common/dataservice/dto/gDashboardConfigListForCreateDTO.model";
+import { MdPwadmin } from "../../common/dataservice/domain/mdPwadmin.model";
 
 @Component({
     selector: "dashboard",
@@ -77,7 +84,7 @@ export class DashboardComponent
 
     trendDrillDownGridContainer: string;
     trendDrillDownGridGenericName: string;
-    trendDrillDownGridData: any[];
+    trendDrillDownGridData: Map<string, Object>[];
     showTrendDrillDownGrid: boolean;
 
     workOrderCallBoardGridContainer: string;
@@ -91,10 +98,10 @@ export class DashboardComponent
     currentSelectedActionCountGridRow: any = {};
     reqLoginId: string;
     viewSupervised: boolean;
-    approvalGroupAssginedGridData: any[];
-    workOrderCallBoardGridData: any[];
-    totalDashboardAssingedRecord: any[];
-    mappingValue: any;
+    approvalGroupAssginedGridData: DashboardApprGrpCountDTO[];
+    workOrderCallBoardGridData: DashboardCallBoardCountDTO[];
+    totalDashboardAssingedRecord: any;
+    mappingValue: Map<string,any>;
     columnsForCountTotalAssigned: string[];
     addChart: any;
     currentUserType: string;
@@ -104,23 +111,23 @@ export class DashboardComponent
     supplierPerformanceDeliveryChartDataSource: any;
     showDeliveryChart: boolean;
     showQualityChart: boolean;
-    allSupplierCharts: any[];
+    allSupplierCharts: DashboardSummaryBySupplierDTO[];
     sfeDashboardGridData: any[];
     sfeDashboardGridConfig: TipGridConfig<any>;
-    actionCountGridConfig: TipGridConfig<any>;
-    approvalGroupAssginedGridConfig: TipGridConfig<any>;
-    workOrderCallBoardGridConfig: TipGridConfig<any>;
-    trendGridConfig: TipGridConfig<any>;
+    actionCountGridConfig: TipGridConfig<DashboardActionCountDTO>;
+    approvalGroupAssginedGridConfig: TipGridConfig<DashboardApprGrpCountDTO>;
+    workOrderCallBoardGridConfig: TipGridConfig<DashboardCallBoardCountDTO>;
+    trendGridConfig: TipGridConfig<DashboardTrendDataDTO>;
     trendDrillDownGridConfig: TipGridConfig<any>;
-    selectDashboardConfigGridConfig: TipGridConfig<any>;
-    mdSetup: any;
-    actionCountGridData: any[];
-    trendGridData: any[];
+    selectDashboardConfigGridConfig: TipGridConfig<GDashboardConfigListForCreateDTO>;
+    mdSetup: MdPwadmin;
+    actionCountGridData: DashboardActionCountDTO[];
+    trendGridData: DashboardTrendDataDTO[];
     drilldownTable: any = {};
     header: string;
     newChartId: number;
     allChartsAvailable: any[] = [];
-    selectDashboardConfigGridData: any[] = [];
+    selectDashboardConfigGridData: GDashboardConfigListForCreateDTO[] = [];
     emailOnAlertHighCheckBoxValue: string;
     emailOnAlertLowCheckBoxValue: string;
     trendDrillDownHeader: string;
@@ -1851,7 +1858,7 @@ export class DashboardComponent
     }
 
     getAssingedRecordsCount(loginIdAssignedList, approvalGrpAssignedList) {
-        let totalCountBasedOnColumns = [];
+        let totalCountBasedOnColumns = {};
         this.columnsForCountTotalAssigned.forEach((item) => {
             totalCountBasedOnColumns[item] = 0;
         });
