@@ -17,13 +17,13 @@
                     <div class="row">
                         <div class="col-sm-12">
                             <label attr.title="{{vari[0].PART_NUMBER}}">{{vari[0].PART_NUMBER}}</label>
-                            <input type="text" class="form-control" [ngModel]="selectedRow?.partNumber" readonly name="none" autocomplete="off"/>
+                            <input type="text" class="form-control" ngDefaultControl [ngModel]="selectedRow?.partNumber" readonly name="none" autocomplete="off"/>
                         </div>
                     </div>
                     <div class="row">
                         <div class="col-sm-12">
                             <label attr.title="{{vari[0].SERIAL_NUMBER}}">{{vari[0].SERIAL_NUMBER}}</label>
-                            <input type="text" class="form-control" [ngModel]="selectedRow?.serialNumber" readonly name="none" autocomplete="off"/>
+                            <input type="text" class="form-control" ngDefaultControl [ngModel]="selectedRow?.serialNumber" readonly name="none" autocomplete="off"/>
                         </div>
                     </div>
                 </div>
@@ -39,7 +39,7 @@
 </div>
 
 <!-- <tcmanageindentureviewevent></tcmanageindentureviewevent> -->
-<log-events-view-event *ngIf="showGrid"></log-events-view-event>
+<log-events-view-event></log-events-view-event>
 
 <!--Event Type prompt modal-->
 <div class="modal" id="eventTypeModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">

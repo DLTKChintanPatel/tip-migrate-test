@@ -15,11 +15,8 @@ import { TipConditionFormatComponent } from '../../tipBasicComponents/tip-condit
 import { CONDITIONAL_FORMAT_COLUMN_MAP, CONDITIONAL_FORMAT_MODULE_NAMES } from '../../tipBasicComponents/tip-condition-format/tip-condition-format.enums';
 import { TraceableConfigurationDomain } from '../traceableConfiguration.domain';
 import { TipAttachmentBarComponent } from '../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
-import {
-    ConditionFormatColumn,
-    ConditionFormatEvent
-} from '../../tipBasicComponents/tip-condition-format/tip-condition-format.types';
-import dxTreeList, { Column, ToolbarItemLocation } from 'devextreme/ui/tree_list';
+import { ConditionFormatColumn, ConditionFormatEvent } from '../../tipBasicComponents/tip-condition-format/tip-condition-format.types';
+import dxTreeList, { Column, ContentReadyEvent, RowClickEvent, RowPreparedEvent, SelectionChangedEvent, ToolbarItemLocation } from 'devextreme/ui/tree_list';
 import { SnSetupDTO } from 'src/sm_client/app/common/dataservice/dto/snSetupDTO.model';
 import { TraceableIndenturedListsRequestDTO } from 'src/sm_client/app/common/dataservice/dto/traceableIndenturedListsRequestDTO.model';
 import { showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
@@ -30,14 +27,20 @@ import { TipChartNode, TipNodeViewComponent } from '../../tipBasicComponents/tip
 import { isNullOrEmpty } from 'src/sm_client/app/utils/objectUtils';
 import { ToolbarItemComponent } from 'devextreme/common';
 import { TraceableIndenturedViewRequestDTO } from 'src/sm_client/app/common/dataservice/dto/traceableIndenturedViewRequestDTO.model';
+import { TraceableIndenturedTreeView } from 'src/sm_client/app/common/dataservice/dto/traceableIndenturedTreeView.model';
+import { TraceableIndenturedChartView } from 'src/sm_client/app/common/dataservice/dto/traceableIndenturedChartView.model';
+import { GUiElementsDTO } from 'src/sm_client/app/common/dataservice/dto/gUiElementsDTO.model';
+import { ItemMasterRelSegmentDTO } from 'src/sm_client/app/common/dataservice/dto/itemMasterRelSegmentDTO.model';
+import { SnCustomData } from 'src/sm_client/app/common/dataservice/domain/snCustomData.model';
+import { IpRecMinimalInfoObj } from 'src/sm_client/app/common/dataservice/dto/ipRecMinimalInfoObj.model';
+import { RiRecMinimalInfoObj } from 'src/sm_client/app/common/dataservice/dto/riRecMinimalInfoObj.model';
+import { Nonconform } from 'src/sm_client/app/common/dataservice/domain/nonconform.model';
+import { TraceableConfigurationReportRequestDTO } from 'src/sm_client/app/common/dataservice/dto/traceableConfigurationReportRequestDTO.model';
 
-// export interface TcIndentureDTO extends TraceableIndenturedChartView {
-//     partNumber?: any;
-//     segmentName?: any;
-//     customDataSegments?: any;
-//     relSegmentList?: any;
-//     gUiElementsList?: any;
-// }
+export interface TcIndentureGridDTO extends TraceableIndenturedTreeView {
+    segmentName?: string;
+    segmentType?: string;
+}
 
 @Component({
     selector: 'tc-manage-indenture',
@@ -46,19 +49,19 @@ import { TraceableIndenturedViewRequestDTO } from 'src/sm_client/app/common/data
 export class TcManageIndentureComponent extends TcManageIndentureCommmonController implements OnInit, OnDestroy, AfterViewInit  {
     tcManageIndentureContainer: GRID_CONTAINERS_GENERIC_NAMES;
     tcManageIndentureGenericName: GRID_CONTAINERS_GENERIC_NAMES;
-    treeListOptions: TipTreeListConfig<any>;
+    treeListOptions: TipTreeListConfig<TcIndentureGridDTO>;
     tcManageIndentureGridHelper: TipTreeListHelper;
-    tcIndenturedGridList: any[];
-    tcIndenturedNodeList: any;
+    tcIndenturedGridList: TcIndentureGridDTO[];
+    tcIndenturedNodeList: TraceableIndenturedChartView;
     printEvaluateFields: { ca: boolean; ch: boolean; ip: boolean; nc: boolean; ri: boolean; };
     showNc: string;
     chartWidth: string;
     pageWidth: string;
     showChartView: string;
-    nodeMap: Map<string, any>;
-    includeBatchData: any;
-    includeInstructions: any;
-    includeTimeCharges: any;
+    nodeMap: Map<string, TraceableIndenturedChartView>;
+    includeBatchData: boolean;
+    includeInstructions: boolean;
+    includeTimeCharges: boolean;
     snSetup: SnSetupDTO;
     traceableItemsOnly: boolean;
 
@@ -88,6 +91,7 @@ export class TcManageIndentureComponent extends TcManageIndentureCommmonControll
             'ri': true,
         };
         this.nodeMap = new Map();
+        this.domain.manageIndenturedSelectedRow = {};
         this.includeBatchData = window.localStorage.getItem('includeBatchData') == "false" ? false : true;
         this.includeInstructions = window.localStorage.getItem('includeInstructions') == "false" ? false : true;
         this.includeTimeCharges = window.localStorage.getItem('includeTimeCharges') == "false" ? false : true;
@@ -118,7 +122,7 @@ export class TcManageIndentureComponent extends TcManageIndentureCommmonControll
     ngAfterViewInit(): void {
         this.tcManageIndentureGridHelper = new TipTreeListHelper(this.dataService, this.tcManageIndentureContainer, this.tcManageIndentureGenericName, this.treeListComponent.getTreeListInstance());
         this.treeListOptions = this.getTreeListGridConfig();
-        this.populateGridWithCustomDataSegments();
+        this.showEventIntervalSegmentsChanged();
         if (this.tcIndenturedNodeList) {
             this.ncNodeView(this.showNc);
         }
@@ -167,12 +171,12 @@ export class TcManageIndentureComponent extends TcManageIndentureCommmonControll
         });
     }
 
-    generateMap(nodeData: any): void {
+    generateMap(nodeData: TraceableIndenturedChartView): void {
         if (nodeData) {
             if (nodeData.description) {
-                let desc: any = nodeData.description;
+                let desc: string = nodeData.description;
                 desc = desc.replace(/<\/?[^>]+(>|$)/g, "");
-                this.nodeMap[desc] = nodeData;
+                this.nodeMap.set(desc, nodeData);
             }
             if (nodeData.children && nodeData.children.length > 0) {
                 for (let child of  nodeData.children) {
@@ -197,16 +201,17 @@ export class TcManageIndentureComponent extends TcManageIndentureCommmonControll
         }
     }
 
-    filterChartViewList(listData: any): void {
+    filterChartViewList(listData: TraceableIndenturedChartView): void {
         this.removeFilteredNodes(lodash.cloneDeep(listData));
         this.tipNodeViewComponent.updateChart(this.tcIndenturedNodeList as TipChartNode);
     }
 
-    removeFilteredNodes(nodes: any): void {
+    removeFilteredNodes(nodes: TraceableIndenturedChartView): void {
         if (nodes.children) {
-            let filtered: boolean = nodes.children.filter(record => {
+            let filtered: TraceableIndenturedChartView[] = nodes.children.filter(record => {
                 if (this.traceableItemsOnly) {
-                    return record.traceableItem || (this.showNc == "show" && record.ncnumber);
+                    // return record.traceableItem || (this.showNc == "show" && record.ncnumber);
+                    return record.isTraceableItem || (this.showNc == "show" && record.ncnumber);
                 } else {
                     return this.showNc == "show" || !record.ncnumber;
                 }
@@ -220,8 +225,8 @@ export class TcManageIndentureComponent extends TcManageIndentureCommmonControll
         }
     }
 
-    getTreeListGridConfig(): TipTreeListConfig<any> {
-        let gridConfig: TipTreeListConfig<any> = TipTreeListComponent.getTreeListDefaultConfig();
+    getTreeListGridConfig(): TipTreeListConfig<TcIndentureGridDTO> {
+        let gridConfig: TipTreeListConfig<TcIndentureGridDTO> = TipTreeListComponent.getTreeListDefaultConfig();
         gridConfig.columns = this.tcManageIndentureService.getIndentureGridColumns(this.vari[0], this.domain.showEventIntervalSegments);
         gridConfig.height = 550;
         gridConfig.columnChooser = {
@@ -236,7 +241,7 @@ export class TcManageIndentureComponent extends TcManageIndentureCommmonControll
         gridConfig.keyExpr = "keyId";
         gridConfig.parentIdExpr = "parentId";
         gridConfig.showRowLines = true;
-        gridConfig.onSelectionChanged = (e) => {
+        gridConfig.onSelectionChanged = (e: SelectionChangedEvent<TcIndentureGridDTO, TcIndentureGridDTO>) => {
             if (e.selectedRowsData[0] && !e.selectedRowsData[0].ncnumber) {
                 this.traceableIndenturedListsData(e.selectedRowsData[0]);
                 this.domain.manageIndenturedSelectedRow = e.selectedRowsData[0];
@@ -251,15 +256,15 @@ export class TcManageIndentureComponent extends TcManageIndentureCommmonControll
             }
         };
         let superOnContentReady: any = gridConfig.onContentReady;
-        gridConfig.onContentReady = (e) => {
+        gridConfig.onContentReady = (e: ContentReadyEvent<TcIndentureGridDTO, TcIndentureGridDTO>) => {
             superOnContentReady(e);
             $log.info('onContentReady', e);
             e.component.selectRowsByIndexes([0]);
         };
-        gridConfig.onRowClick = (e) => {
+        gridConfig.onRowClick = (e: RowClickEvent<TcIndentureGridDTO, TcIndentureGridDTO>) => {
             $log.info('onRowClick', e);
         };
-        gridConfig.onRowPrepared = (e) => {
+        gridConfig.onRowPrepared = (e: RowPreparedEvent<TcIndentureGridDTO, TcIndentureGridDTO>) => {
             $log.info('onRowPrepared', e);
             if (e.rowType == 'data') {
                 if (e.data.ncnumber) {
@@ -289,7 +294,7 @@ export class TcManageIndentureComponent extends TcManageIndentureCommmonControll
                     "onClick":  () => {
                         this.openConditionalFormattingModal.bind(this);
                     },
-                    "onInitialized": (e) => {
+                    "onInitialized": (e: SelectionChangedEvent<TcIndentureGridDTO, TcIndentureGridDTO>) => {
                     }
                 }
             };
@@ -305,16 +310,16 @@ export class TcManageIndentureComponent extends TcManageIndentureCommmonControll
     formatRows(e: any): void {
         let conditionalFormatMap: Map<string, ConditionFormatColumn> = CONDITIONAL_FORMAT_COLUMN_MAP.get(CONDITIONAL_FORMAT_MODULE_NAMES.FLEET_MANAGEMENT);
         let getterMap: Map<string, Function> = new Map();
-        getterMap[conditionalFormatMap.get("segmentName").columnValue] = (data) => data.segmentName;
-        getterMap[conditionalFormatMap.get("segmentType").columnValue] = (data) => data.segmentType;
-        getterMap[conditionalFormatMap.get("intervalHours").columnValue] = (data) => data.hoursInterval;
-        getterMap[conditionalFormatMap.get("intervalHoursWarn").columnValue] = (data) => data.hoursWarnAt;
-        getterMap[conditionalFormatMap.get("intervalHoursLifeLimit").columnValue] = (data) => data.hoursLifeLimit;
-        getterMap[conditionalFormatMap.get("intervalHoursLifeLimitWarn").columnValue] = (data) => data.hourslifeLimitWarnAt;
-        getterMap[conditionalFormatMap.get("intervalUse").columnValue] = (data) => data.useInterval;
-        getterMap[conditionalFormatMap.get("intervalUseWarn").columnValue] = (data) => data.useWarnAt;
-        getterMap[conditionalFormatMap.get("intervalUseLifeLimit").columnValue] = (data) => data.useLifeLimit;
-        getterMap[conditionalFormatMap.get("intervalUseLifeLimitWarn").columnValue] = (data) => data.uselifeLimitWarnAt;
+        getterMap.set(conditionalFormatMap.get("segmentName").columnValue, (data) => data.segmentName);
+        getterMap.set(conditionalFormatMap.get("segmentType").columnValue, (data) => data.segmentType);
+        getterMap.set(conditionalFormatMap.get("intervalHours").columnValue, (data) => data.hoursInterval);
+        getterMap.set(conditionalFormatMap.get("intervalHoursWarn").columnValue, (data) => data.hoursWarnAt);
+        getterMap.set(conditionalFormatMap.get("intervalHoursLifeLimit").columnValue, (data) => data.hoursLifeLimit);
+        getterMap.set(conditionalFormatMap.get("intervalHoursLifeLimitWarn").columnValue, (data) => data.hourslifeLimitWarnAt);
+        getterMap.set(conditionalFormatMap.get("intervalUse").columnValue, (data) => data.useInterval);
+        getterMap.set(conditionalFormatMap.get("intervalUseWarn").columnValue, (data) => data.useWarnAt);
+        getterMap.set(conditionalFormatMap.get("intervalUseLifeLimit").columnValue, (data) => data.useLifeLimit);
+        getterMap.set(conditionalFormatMap.get("intervalUseLifeLimitWarn").columnValue, (data) => data.uselifeLimitWarnAt);
 
         this.conditionFormatComponent.formatGridRows(e, getterMap, CONDITIONAL_FORMAT_MODULE_NAMES.FLEET_MANAGEMENT);
     }
@@ -324,7 +329,7 @@ export class TcManageIndentureComponent extends TcManageIndentureCommmonControll
         treeList.refresh();
     }
 
-    traceableIndenturedListsData(data: any): void {
+    traceableIndenturedListsData(data: TcIndentureGridDTO): void {
         let params: TraceableIndenturedListsRequestDTO;
         if (data.ulsn) {
             params = {
@@ -380,11 +385,11 @@ export class TcManageIndentureComponent extends TcManageIndentureCommmonControll
     populateGridWithCustomDataSegments(): void {
         let treeList: dxTreeList = this.treeListComponent.getTreeListInstance();
         treeList.beginUpdate();
-        let filteredList: any[] = this.tcIndenturedGridList.filter(item => !item.segmentName);
+        let filteredList: TcIndentureGridDTO[] = this.tcIndenturedGridList.filter(item => !item.segmentName);
         this.tcIndenturedGridList.splice(0, this.tcIndenturedGridList.length, ...filteredList);
         if (this.domain.showEventIntervalSegments) {
-            let gUiElementsMap: Map<any, any> = new Map();
-            let gUiElementsList: any[] = [];
+            let gUiElementsMap: Map<string, GUiElementsDTO> = new Map();
+            let gUiElementsList: GUiElementsDTO[] = [];
             this.tcIndenturedGridList.forEach(row => {
                 if (row.gUiElementsList) {
                     row.gUiElementsList.forEach(gUiElement => {
@@ -396,16 +401,16 @@ export class TcManageIndentureComponent extends TcManageIndentureCommmonControll
                 gUiElementsList.push(gUiElement);
             }
             gUiElementsList.sort((a, b) => a.elementId - b.elementId);
-            let newTcIndenturedGridList: any[] = this.tcIndenturedGridList.slice();
+            let newTcIndenturedGridList: TcIndentureGridDTO[] = this.tcIndenturedGridList.slice();
             this.tcIndenturedGridList.forEach(row => {
                 if (row.customDataSegments) {
                     let index: number = newTcIndenturedGridList.findIndex(row1 => row1 == row);
                     row.customDataSegments.forEach(customDataSegment => {
-                        let gUiElement : any= gUiElementsMap.get(`${customDataSegment.elementId}`);
+                        let gUiElement: GUiElementsDTO = gUiElementsMap.get(`${customDataSegment.elementId}`);
                         this.createCustomDataSegmentEntry(customDataSegment, gUiElement).then(data => {
                             row[`${customDataSegment.elementId}`] = data;
                         });
-                        let relSegment: any = row.relSegmentList.find(relSegment => relSegment.elementId == customDataSegment.elementId);
+                        let relSegment: ItemMasterRelSegmentDTO = row.relSegmentList.find(relSegment => relSegment.elementId == customDataSegment.elementId);
                         newTcIndenturedGridList.splice(index + 1, 0, this.createSegmentRow(row, relSegment, customDataSegment, gUiElement));
                         index++;
                     });
@@ -423,15 +428,15 @@ export class TcManageIndentureComponent extends TcManageIndentureCommmonControll
         treeList.endUpdate();
     }
 
-    createSegmentRow(row: any, relSegment: any, customDataSegment: any, gUiElement: any): any {
-        let newRow: any = {
-            "keyId":       `customDataSegment:${customDataSegment.snCustomDataPk}`,
+    createSegmentRow(row: TcIndentureGridDTO, relSegment: ItemMasterRelSegmentDTO, customDataSegment: SnCustomData, gUiElement: GUiElementsDTO): TcIndentureGridDTO {
+        let newRow: TcIndentureGridDTO = {
+            "keyId":       `customDataSegment:${customDataSegment.snCustomDataPk}` as unknown as number,
             "parentId":    row.keyId,
             "segmentName": gUiElement.label,
             "segmentType": gUiElement.elementType
         };
         if (gUiElement.elementType == 'number') {
-            if (relSegment.segmentStyleHours == true || relSegment.segmentStyleHours == 'T') {
+            if (relSegment.segmentStyleHours == 'T') {
                 newRow.currentIntervalHours = customDataSegment.numberValue;
                 newRow.totalIntervalHours = customDataSegment.numberValue;
                 newRow.hoursInterval = relSegment.intervalHours;
@@ -440,9 +445,10 @@ export class TcManageIndentureComponent extends TcManageIndentureCommmonControll
                 newRow.hoursLifeLimit = relSegment.lifeLimitHours;
                 newRow.hoursLifeLimitWarnAt = relSegment.lifeHoursWarn;
             }
-            if (relSegment.segmentStyleUse == true || relSegment.segmentStyleUse == 'T') {
+            if (relSegment.segmentStyleUse == 'T') {
                 newRow.currentIntervalUse = customDataSegment.numberValue;
-                newRow.useIntervalHours = customDataSegment.numberValue;
+                // newRow.useIntervalHours = customDataSegment.numberValue;
+                newRow.useInterval = customDataSegment.numberValue;
                 newRow.useInterval = relSegment.intervalUse;
                 newRow.useWarnAt = relSegment.intervalUseWarn;
                 newRow.useLifeLimited = relSegment.lifeLimitUse ? 'T' : 'F';
@@ -456,7 +462,7 @@ export class TcManageIndentureComponent extends TcManageIndentureCommmonControll
         return newRow;
     }
 
-    createCustomDataSegmentEntry(customDataSegment: any, gUiElement: any): Promise<any> {
+    createCustomDataSegmentEntry(customDataSegment: SnCustomData, gUiElement: GUiElementsDTO): Promise<any> {
         switch (gUiElement.elementType) {
             case 'date':
             case 'datetime':
@@ -482,7 +488,7 @@ export class TcManageIndentureComponent extends TcManageIndentureCommmonControll
         }
     }
 
-    createCustomDataSegmentColumn(gUiElement: any): any {
+    createCustomDataSegmentColumn(gUiElement: GUiElementsDTO): TipTreeListColumn {
         let field = null;
         // The below is structured as it is because in the future, 'dropdown', 'checkbox', and 'radiogroup' will need
         // to set more fields than just 'dataType'. This is the way it is just for the time being.
@@ -572,7 +578,7 @@ export class TcManageIndentureComponent extends TcManageIndentureCommmonControll
         if (this.disablePrintButton()) {
             return;
         }
-        let params: any = {
+        let params: TraceableConfigurationReportRequestDTO = {
             "traceableIndenturedTreeView": this.tcIndenturedGridList,
             "upperLevelRecord":            this.domain.tcSelectedRow,
             "selectedIndenturedRecord":    this.domain.manageIndenturedSelectedRow,
@@ -593,9 +599,9 @@ export class TcManageIndentureComponent extends TcManageIndentureCommmonControll
     }
 
     updateLocalStorage(): void {
-        window.localStorage.setItem('includeBatchData', this.includeBatchData);
-        window.localStorage.setItem('includeInstructions', this.includeInstructions);
-        window.localStorage.setItem('includeTimeCharges', this.includeTimeCharges);
+        window.localStorage.setItem('includeBatchData', this.includeBatchData == false ? "false" : "true");
+        window.localStorage.setItem('includeInstructions', this.includeInstructions== false ? "false" : "true");
+        window.localStorage.setItem('includeTimeCharges', this.includeTimeCharges== false ? "false" : "true");
     }
 
     disablePrintButton(): boolean {
@@ -612,23 +618,23 @@ export class TcManageIndentureComponent extends TcManageIndentureCommmonControll
 
     // nodeView.controller.js method
     moveToRelatedScreen(nodeText: string, moduleName: string): void {
-        if (this.nodeMap[nodeText] && !this.domain.isShopFloorTc) {
-            let recordSnList: any[] = [];
+        if (this.nodeMap.get(nodeText) && !this.domain.isShopFloorTc) {
+            let recordSnList: Nonconform[] | RiRecMinimalInfoObj[] | IpRecMinimalInfoObj[] = [];
             switch (moduleName) {
                 case "NC":
-                    recordSnList = this.nodeMap[nodeText].ncList;
+                    recordSnList = this.nodeMap.get(nodeText).ncList;
                     if (recordSnList.length > 0) {
                         this.generateNcQueryDataAndMove(recordSnList);
                     }
                     break;
                 case "RI":
-                    recordSnList = this.nodeMap[nodeText].riRecList;
+                    recordSnList = this.nodeMap.get(nodeText).riRecList;
                     if (recordSnList.length > 0) {
                         this.generateRiQueryDataAndMove(recordSnList);
                     }
                     break;
                 case "IP":
-                    recordSnList = this.nodeMap[nodeText].ipRecList;
+                    recordSnList = this.nodeMap.get(nodeText).ipRecList;
                     if (recordSnList.length > 0) {
                         this.generateIpQueryDataAndMove(recordSnList);
                     }

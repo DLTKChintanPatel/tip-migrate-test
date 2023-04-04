@@ -144,6 +144,7 @@ export class TraceableConfigurationDomain extends EventQueueService<TraceableCon
         this.listRefreshForDetail = false;
         this.allAttachmentBarSettings = [];
         this.showEventIntervalSegments = false;
+        this.manageIndenturedSelectedRow = {};
     }
 
     getOriginalTcListGridResults(){

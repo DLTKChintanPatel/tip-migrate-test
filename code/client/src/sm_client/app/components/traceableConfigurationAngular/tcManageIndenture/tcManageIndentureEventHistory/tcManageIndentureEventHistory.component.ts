@@ -89,7 +89,9 @@ export class TcManageIndentureEventHistoryComponent extends TcManageIndentureCom
             this.selectedRow = this.convertRow(this.domain.manageIndenturedSelectedRow);
             this.showGrid = true;
             // Test whether RECORD_CHANGED event is working or not
-            this.domain.dispatchEvent('RECORD_CHANGED', this.selectedRow);
+            setTimeout(() => {
+                this.domain.dispatchEvent('RECORD_CHANGED', this.selectedRow);
+            }, 0);
         } else {
             this.selectedRow = {
                 "partNumber":   null,
