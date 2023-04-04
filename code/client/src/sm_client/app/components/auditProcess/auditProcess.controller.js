@@ -175,7 +175,8 @@ class AuditProcessController extends ComponentController {
         if (!this.domain.recordChanged) {
             return false;
         }
-        if (this.domain.getAmPwadmin() && this.domain.getAmPwadmin().alwCreateSchedAudit == "T") {
+        if (this.$state.current.name == 'app.auditprocess.auditresult' || 
+            (this.domain.getAmPwadmin() && this.domain.getAmPwadmin().alwCreateSchedAudit == "T")) {
             if (this.domain.getAuditIdentificationParams() && !this.domain.isAuditReadOnly && this.canEditThisRecord) { //TWJ-9568
                 if (this.$state.current.name == 'app.auditprocess.auditresult') {
                     if (this.domain.auditCriteriaAndDetails) {
