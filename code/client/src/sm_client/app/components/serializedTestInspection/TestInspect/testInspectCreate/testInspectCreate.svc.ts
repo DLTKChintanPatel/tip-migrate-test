@@ -284,6 +284,130 @@ export class TestInspectCreateService {
         })
     }
 
+    getValidationOjbect() {
+        return {
+            "inspPartRev": {
+                "required": true,
+                "invalid":  false,
+                "tooltip":  ""
+            },
+            "comPartNumber": {
+                "required": true,
+                "invalid":  false,
+                "tooltip":  ""
+            },
+            "comSupplier": {
+                "required": false,
+                "invalid":  false,
+                "tooltip":  ""
+            },
+            "comSiteCode": {
+                "required": false,
+                "invalid":  false,
+                "tooltip":  ""
+            },
+            "comRefDes": {
+                "required": true,
+                "invalid":  false,
+                "tooltip":  ""
+            },
+            "defCode": {
+                "required": false,
+                "invalid":  false,
+                "tooltip":  ""
+            },
+            "reqTool": {
+                "required": false,
+                "invalid":  false,
+                "tooltip":  ""
+            },
+            "resultRemarks": {
+                "required": false,
+                "invalid":  false,
+                "tooltip":  ""
+            }
+        };
+    }
+
+    getMiscObjects() {
+        // for the single Defect
+        return {
+            "componentDetails": {
+                "partNumber":          null,
+                "serialNumber":        null,
+                "refDesignator":       null,
+                "dateCode":            null,
+                "heatCode":            null,
+                "lotCode":             null,
+                "traceCode":           null,
+                "supplier":            null,
+                "siteCode":            null,
+                "operatorResponsible": null
+            },
+            // for multiple defect table
+            "componentItem": {
+                "defectCode":        0,
+                "defectQty":         null,
+                "refDesignator":     null,
+                "partNumber":        null,
+                "ncRequired":        null,
+                "failChainRequired": null,
+                "serialNumber":      null,
+                "lotCode":           null,
+                "heatCode":          null,
+                "dateCode":          null
+            },
+            "toolNumEntry": {
+                "toolNumDesc":        "",
+                "toolNum":            "",
+                "toolBeingValidated": false
+            }
+        };
+    }
+
+    getAttachSettings(isViewOnly) {
+        return {
+            "instructionAttachSettings": {
+                "isViewOnly":          true,
+                "moduleType":          "SN",
+                "canInsertAttachment": false,
+                "maxAttachmentSize":   0,
+                "allowProprietary":    false,
+                "canShowProprietary":  false,
+                "businessUnit":        "",
+                "attachmentGrp":       0,
+                "viewingDoc":          false
+            },
+            "resultAttachSettings": {
+                "isViewOnly":              isViewOnly,
+                "moduleType":              "SN",
+                "canInsertAttachment":     true,
+                "maxAttachmentSize":       0,
+                "allowProprietary":        false,
+                "canShowProprietary":      false,
+                "businessUnit":            "",
+                "attachmentGrp":           0,
+                "viewingDoc":              false,
+                "excludeDocRev":           true,
+                "requirePagesForPdfFiles": true
+            },
+            "standardRemarkAttachSettings": {
+                "isViewOnly":          true,
+                "moduleType":          "G",
+                "canInsertAttachment": false,
+                "maxAttachmentSize":   0,
+                "allowProprietary":    false,
+                "canShowProprietary":  false,
+                "businessUnit":        "",
+                "attachmentGrp":       0,
+                "viewingDoc":          false,
+                "isNotLegacy":         true
+            }
+        };
+    }
+
+
+
     getSerialRework(qryParams: SerialReworkRequestDTO) {
         return this.angularDataService.getSerialRework(qryParams).pipe(map(response => response.body));
     }

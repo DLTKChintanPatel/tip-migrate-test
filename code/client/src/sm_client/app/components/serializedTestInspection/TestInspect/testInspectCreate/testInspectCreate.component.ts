@@ -84,7 +84,7 @@ export class TestInspectCreateComponent extends TestInspectCommonController impl
     BOMPartRevList: any;
     tiBomRefDesSubmitFn: string;
     tiBomPartRevisionSubmitFn: string;
-    tiRefDesRowSelected: string;
+    tiRefDesRowSelected: string | boolean;
     tiPartRevSelected: string;
     fromGridRefDes: string;
     fromGridPartRev: string;
@@ -292,21 +292,23 @@ export class TestInspectCreateComponent extends TestInspectCommonController impl
         this.dataObject.inspQty = 0;
         this.dataObject.defectQty = 0;
         this.toggleSerialWorkOrder(true);
-        this.validations = this.testInspectService.getValidationOjbect();
+        this.validations = this.testInspectCreateService.getValidationOjbect();
         this.dataObject.defectCodeList = [ { "defectCode": '0', "defLongDesc": 'No Defect', "forceFailChain": 'F' } ];
         this.dataObject.selectedDefectCode = JSON.stringify({ "defectCode": '0', "defLongDesc": 'No Defect', "forceFailChain": 'F' });
         this.dataObject.defectCodeDesc = 'No Defect';
     }
 
+    
+
     initMiscObjects(): void {
-        let miscObjects = this.testInspectService.getMiscObjects();
+        let miscObjects = this.testInspectCreateService.getMiscObjects();
         this.componentDetails = miscObjects.componentDetails;
         this.componentItem = miscObjects.componentItem;
         this.toolNumEntry = miscObjects.toolNumEntry;
     }
 
     initAttachSettingsObjects(): void {
-        let attachSettings = this.testInspectService.getAttachSettings(this.inspectionViewOnly);
+        let attachSettings = this.testInspectCreateService.getAttachSettings(this.inspectionViewOnly);
         this.instructionAttachSettings = attachSettings.instructionAttachSettings;
         this.resultAttachSettings = attachSettings.resultAttachSettings;
         this.standardRemarkAttachSettings = attachSettings.standardRemarkAttachSettings;
@@ -372,8 +374,8 @@ export class TestInspectCreateComponent extends TestInspectCommonController impl
             this.setupAttachBars(this.resultAttachSettings);
             this.setupAttachBars(this.standardRemarkAttachSettings);
             this.updateDataGripdDefectCodeDropDown();
-            this.tiBOMRefDesGridConfiguration = this.testInspectService.gettiBOMRefDesGridConfiguration(this);
-            this.tiBOMPartRevGridConfiguration = this.testInspectService.gettiBOMPartRevGridConfiguration(this);
+            this.tiBOMRefDesGridConfiguration = this.gettiBOMRefDesGridConfiguration();
+            this.tiBOMPartRevGridConfiguration = this.gettiBOMPartRevGridConfiguration();
             if (this.$state.previousState.name.includes("app.nonconformance") ||
                 this.$state.previousState.name.includes("app.testinspect.testinspectnccreate")) {
                 this.componentDetails = this.domain.currentTestInspection.componentDetails;
@@ -398,6 +400,45 @@ export class TestInspectCreateComponent extends TestInspectCommonController impl
         });
     }
 
+    gettiBOMRefDesGridConfiguration() {
+        $log.info('gettiBOMRefDesGridConfiguration');
+        let gridConfig = GridComponent.getGridDefaultConfig();
+        gridConfig.columns = [
+            {
+                "alignment":    "center",
+                "allowEditing": false,
+                "caption":      'Reference Designator',
+                "dataField":    'llRefDesignator'
+            } ];
+        gridConfig.onSelectionChanged = (e) => {
+            $log.info('onSelectionChanged', e);
+            this.tiRefDesRowSelected = lodash.isObject(e) && lodash.isObject(e.selectedRowsData[0]);
+        };
+        return gridConfig;
+    }
+
+    gettiBOMPartRevGridConfiguration() {
+        $log.info('gettiBOMPartRevGridConfiguration');
+        let gridConfig = GridComponent.getGridDefaultConfig();
+        gridConfig.columns = [
+            {
+                "alignment":    'center',
+                "caption":      'Part Rev',
+                "allowEditing": false,
+                "dataField":    'partRev'
+            }, {
+                "alignment":    'center',
+                "caption":      'Part Number',
+                "allowEditing": false,
+                "dataField":    'partNumber'
+            } ];
+        gridConfig.onSelectionChanged = (e) => {
+            $log.info('onSelectionChanged', e);
+            this.tiRefDesRowSelected = lodash.isObject(e) && lodash.isObject(e.selectedRowsData[0]);
+        };
+        return gridConfig;
+    }
+
     resetDefaultFlagsAfterNcCreation(): void {
         this.dataObject.isPass = true;
         this.isMultiple = false;
@@ -416,7 +457,7 @@ export class TestInspectCreateComponent extends TestInspectCommonController impl
         }
     }
 
-    queryWorkOrder() {
+    queryWorkOrder(): void {
         this.workOrderFindFormComponent.loadComponent().then(element => {
             element.showFindForm();
         });
@@ -1465,7 +1506,7 @@ export class TestInspectCreateComponent extends TestInspectCommonController impl
                     "isNcRequired":             row.isNcRequired
                 };
                 if (param.isNcRequired == true) {
-                    defects.push(this.testInspectService.createNCDefectRecord(param));
+                    defects.push(this.createNCDefectRecord(param));
                 }
             });
         } else {
@@ -1482,7 +1523,7 @@ export class TestInspectCreateComponent extends TestInspectCommonController impl
                 "supplier":                 this.componentDetails.supplier,
                 "siteCode":                 this.componentDetails.siteCode
             };
-            defects.push(this.testInspectService.createNCDefectRecord(param));
+            defects.push(this.createNCDefectRecord(param));
         }
 
         let nonconformanceListDto = {
@@ -1513,6 +1554,29 @@ export class TestInspectCreateComponent extends TestInspectCommonController impl
         //     this.navigateToQtySelect(nonconformanceListDto, null, 'app.testinspect.testinspectcreate');
         //     }, 250);
         // }
+    }
+
+    createNCDefectRecord(params): any {
+        return {
+            "critCode":        null,
+            "critSN":          null,
+            "critType":        null,
+            "defectCode":      params.defectCode,
+            "failQty":         params.defectQty,
+            "instructions":    params.snSpecialInstructionText,
+            "defectLocation":  "",
+            "remarks":         params.resultRemarks,
+            "measurementText": "",
+            "loginId":         params.loginId,
+            "modLinkFrom":     "SN",
+            "modLinkSn":       0,
+            "serials":         params.serials,
+            "componentPart":   params.partNumber,
+            "componentSerial": params.serialNumber,
+            "refDesignator":   params.refDesignator,
+            "supplier":        params.supplier,
+            "siteCode":        params.siteCode
+        };
     }
 
     createNC(): void {
@@ -1802,7 +1866,7 @@ export class TestInspectCreateComponent extends TestInspectCommonController impl
                 } else if (!data.data.isValid && this.dataObject.snSetup.componentValidate == 'L') {
                     this.gridInstanceTemp = e;
                     this.validationWarningMessage = this.vari[0].YES_NO_PART_NUMBER;
-                    this.showYesNoWarningMessageForTestInspCret(this.validationWarningMessage, this.modalResponseYes.bind(this), () =>this.warningResponse(this.gridInstanceTemp) );
+                    showModal('#validationWarningMessYesNo');                    
                     this.partNumberField = true;
                 }
             });
@@ -2407,7 +2471,7 @@ export class TestInspectCreateComponent extends TestInspectCommonController impl
                 "operation":    selectedData[0].operationCode,
                 "businessUnit": this.userData.businessUnit
             };
-            this.testInspectCreateService.getOperation(params).subscribe(result => result.data).then(data => {
+            this.testInspectCreateService.getOperation(params).subscribe(data => {
                 if (data && !data.message) {
                     if (data.appliesToRouting == 'T') {
                         let selectedOperation = selectedData[0];
@@ -2429,7 +2493,7 @@ export class TestInspectCreateComponent extends TestInspectCommonController impl
                 "operation":    this.dataObject.operationCode,
                 "businessUnit": this.userData.businessUnit
             };
-            this.testInspectCreateService.getOperation(params).subscribe(result => result.data).then(data => {
+            this.testInspectCreateService.getOperation(params).subscribe(data => {
                 if (data && !data.message) {
                     if (data.appliesToRouting == 'T') {
                         this.getDefectCodeList();
