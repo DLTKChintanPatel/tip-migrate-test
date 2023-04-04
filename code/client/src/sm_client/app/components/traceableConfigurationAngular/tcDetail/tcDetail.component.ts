@@ -29,7 +29,7 @@ import { firstValueFrom } from 'src/sm_client/app/utils/observableUtils';
 import { dateToFrmtDate, dateToFrmtDateDetailedWithoutAmPm, frmtDateDetailedToDate, frmtDateToDate } from 'src/sm_client/app/utils/dateUtils';
 import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent } from 'src/sm_client/app/utils/dxUtils/dxHtmlUtils';
 import { uiLayoutUtils } from 'src/sm_client/app/utils/uiLayoutUtils';
-import { isNullOrEmpty, isNullOrEmptyString, isNullOrEmptyZeroAsNotNull, isNullOrUndefined } from 'src/sm_client/app/utils/objectUtils';
+import { isNullOrEmpty, isNullOrEmptyString, isNullOrEmptyZeroAsNotNull, isNullOrUndefined, objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
 import { GridComponent } from '../../tipBasicComponents/grid/grid.component';
 import { GridHelper } from '../../tipBasicComponents/grid/gridHelper.util';
 import { TipGridDataSource } from '../../tipBasicComponents/grid/gridDataSource.util';
@@ -1857,7 +1857,7 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
                     return  Promise.resolve();
                    
                 } );
-            } else if ( this.domain.tcSelectedRow ) {
+            } else if ( !objectIsEmpty(this.domain.tcSelectedRow) ) {
                 let params = {
                     "ulsn":         this.domain.tcSelectedRow.ulsn,
                     "rStatus":      this.domain.tcSelectedRow.rstatus,
@@ -4725,7 +4725,7 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
 
     // Delete record
     promptForDeleteRecord() {
-        if (this.domain.tcSelectedRow && this.domain.tcSelectedRow.ulsn) {
+        if (!objectIsEmpty(this.domain.tcSelectedRow) && this.domain.tcSelectedRow.ulsn) {
             this.errorMessageKeyValue = "DELETE_TC_RECORD";
             this.warningMessageYesNo3 = this.vari[0].DELETE_RECORD_CONFIRM;
        
@@ -4741,7 +4741,7 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
     }
 
     deleteTcRecord() {
-        if (this.domain.tcSelectedRow && this.domain.tcSelectedRow.ulsn) {
+        if (!objectIsEmpty(this.domain.tcSelectedRow) && this.domain.tcSelectedRow.ulsn) {
             let params = {
                 "ulsn":         this.domain.tcSelectedRow.ulsn,
                 "businessUnit": this.domain.tcSelectedRow.businessUnit

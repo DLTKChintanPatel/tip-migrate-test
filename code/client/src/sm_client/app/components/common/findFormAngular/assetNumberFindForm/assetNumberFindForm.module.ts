@@ -15,6 +15,7 @@ import { AssetFamilyFindFormModule } from '../assetFamilyFindForm/assetFamilyFin
 import { StockRoomLocFindFormModule } from '../stockRoomLocFindForm/stockRoomLocFindForm.module';
 import { TipTreeListModule } from 'src/sm_client/app/components/tipBasicComponents/tip-tree-list/tip-tree-list.module';
 import { TipAttributeDirectivesModule } from "src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module";
+import { LocationFindFormModule } from "../locationFindForm/locationFindForm.module";
 
 @NgModule({
     imports: [
@@ -31,6 +32,7 @@ import { TipAttributeDirectivesModule } from "src/sm_client/app/common/tipAttrib
         PartNumberFindFormModule,
         AssetFamilyFindFormModule,
         StockRoomLocFindFormModule,
+        LocationFindFormModule,
         TipTreeListModule,
         TipAttributeDirectivesModule
     ],

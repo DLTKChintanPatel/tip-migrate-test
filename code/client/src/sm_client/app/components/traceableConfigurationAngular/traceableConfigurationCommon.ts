@@ -5,7 +5,7 @@ import lodash from 'lodash';
 import { TipSharedService } from '../../sharedTools/tipSharedService.service';
 import { dateToFrmtDate, frmtDateToDate } from '../../utils/dateUtils';
 import { showModal } from '../../utils/htmlComponentUtils';
-import { isNullOrEmpty, isNullOrEmptyString, isNullOrUndefined } from '../../utils/objectUtils';
+import { isNullOrEmpty, isNullOrEmptyString, isNullOrUndefined, objectIsEmpty } from '../../utils/objectUtils';
 import { firstValueFrom } from '../../utils/observableUtils';
 import BaseComponentController from '../baseComponent.controller';
 import { openPartNumberFindForm } from '../common/partNumberFindForm/partNumberFindForm.controller';
@@ -853,7 +853,7 @@ export class TraceableConfigurationCommonController extends BaseComponentControl
         };
         this.disableLimitInput = true;
         this.reportTypeChanged();
-        if (this.domain.tcSelectedRow) {
+        if (!objectIsEmpty(this.domain.tcSelectedRow)) {
             this.initializeUpperLvlValuesForReport();
         }
         

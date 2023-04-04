@@ -1,4 +1,4 @@
-// LINT_TAG F3493B62151AB2E09B5A37E6426D15E474B8899301E70BBAE8D31C488C16B159
+// LINT_TAG 188E2A52B027F928714E3E0040B66565DFB6F8DA8303853854E49D454C04C69C
 // import '../../styles/devExTheme.css!';
 import angular from 'angular';
 
@@ -36,8 +36,8 @@ import './dashboard/dataManager/dataManager';
 import './dashboard/chartWizard/chartWizard';
 // import './fai/fai';
 import './snTestInspectionTracebleConfigMaintenance/snTestInspTcMaintenance';
-import './documentViewer/documentViewer';
-//import './traceableConfiguration/traceableConfiguration';
+// import './documentViewer/documentViewer';
+// import './traceableConfiguration/traceableConfiguration';
 // import tcSessionVariables from './traceableConfiguration/tcSessionVariables1/tcSessionVariables';
 import './traceableConfiguration/traceConfigMassDataEntry/traceConfigMassDataEntry';
 import './masterData/masterData';
@@ -112,7 +112,6 @@ import './codeMaintenance/gtInTransaction/gtInTransaction';
 // import chEscalation from './complaintHandling/chAdministration/chGeneral/chEscalation/chEscalation';
 // import './complaintHandling/chAdministration/chReports/chReports';
 //import './codeMaintenance/dmHeaderPage/dmHeaderPage';
-import './gtProcess/gtProcess';
 // import './workOrderTraveller/workOrderTraveller';
 // import './configurationInterface1/configurationInterface';
 //import approvalGroup from './codeMaintenance/approvalGroup/approvalGroup';
@@ -155,7 +154,7 @@ import fmeEscalation from './failureModeEffects/fmeAdministration/fmeGeneral/fme
 
 // import './dataSegmentExport/dataSegmentExport';
 
-import dmViewer from './unAuthorized/dmViewer/dmViewer';
+// import dmViewer from './unAuthorized/dmViewer/dmViewer';
 //import ipLotCertificationLetter from './ipInspect/ipReport/ipLotCertificationLetter/ipLotCertificationLetter';
 import stepOrderFindFormModule from './common/stepOrderFindForm/stepOrderFindForm';
 import { NotificationService } from './../common/notification/notification.svc';
@@ -188,7 +187,7 @@ export default angular.module('app.components', [
     stepOrderFindFormModule.name, // added to ignore stepOrderFindFormModule not found in ipInspect
     // 'app.fai',
     // serialAssign.name,
-    'app.documentviewer',
+    // 'app.documentviewer',
     // 'app.ipcommoncriteria',
     'app.masterdata',
     //'app.traceableconfiguration',
@@ -265,7 +264,6 @@ export default angular.module('app.components', [
     // 'app.tmpersonneltoskillrelation',
     // chEscalation.name,
     //'app.dmheaderpage',
-    'app.gtprocess',
     // 'workordertraveller',
     // 'app.massdocreassignment',
     // 'app.configurationInterface',
@@ -313,7 +311,7 @@ export default angular.module('app.components', [
     // failureMode.name,
     //changeManagement.name,
     //events.name,
-    dmViewer.name,
+    // dmViewer.name,
     //logEvents.name,
     //cmReports.name,
     //consumableTransaction.name,

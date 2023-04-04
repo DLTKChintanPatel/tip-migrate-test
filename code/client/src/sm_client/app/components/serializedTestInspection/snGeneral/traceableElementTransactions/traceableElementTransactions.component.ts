@@ -46,8 +46,8 @@ export class TraceableElementTransactions extends BaseComponentController implem
     ngOnInit(): void {
         super.onInit();
         this.domain.onBusinessUnitUpdated(this.userData);
-        this.domain.isShopFloorTransaction = this.tipSharedService.rootScope.currentState.includes('shopfloorexecution')
-        
+        this.domain.isShopFloorTransaction = this.tipSharedService.rootScope.currentState.includes('shopfloorexecution');
+        this.domain.updateTabInfo();
         this.domain.allAttachmentBarSettings = [];
         this.activate();
         this.getSnSetUp();
@@ -57,9 +57,6 @@ export class TraceableElementTransactions extends BaseComponentController implem
         this.subscribeToEventQueueService(this.domain, 'OPERATION_CHANGED', ()=> {
             // self.activate();
         });
-        if ( self.domain.isShopFloorTransaction) {
-            showFirstPane("ShopFloorSplitter");
-        }
         super.activate();
 
         this.subscribeToEventQueueService(this.domain, DOMAIN_EVENT_TYPES.CREATE_RECORD, ()=> {

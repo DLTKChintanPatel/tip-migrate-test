@@ -22,6 +22,8 @@ import { ReassigneeFindFormComponent, ReassignFindFormReassignEvent } from "../c
 import { TipLinkedCaCreationPromptComponent } from "../tipProcessComponents/tip-linked-ca-creation-prompt/tip-linked-ca-creation-prompt.component";
 import { LoginIdFindFormComponent, LoginIdFindFormEvent } from "../common/findFormAngular/loginIdFindForm/loginIdFindForm.component";
 import { TipLinkedNcCreationPromptComponent } from "../tipProcessComponents/linkedNcCreationPrompt/linkedNcCreationPrompt.component";
+import { ShopFloorWorkOrderItem, ShopFloorOperationInfo } from "../shopFloorExecution/shopFloorExecution.types";
+import { ShopFloorExecutionDomain } from "../shopFloorExecution/shopFloorExecution.domain";
 
 export type ChDomaintEvents = "CH_RECORD_CHANGED" 
     | "CH_RECORD_SAVE" 
@@ -144,15 +146,15 @@ export class ComplaintHandlingDomain extends EventQueueService<ChDomaintEvents, 
         parentType?: any;
     } = {}
     recordLockStatusMessage: string;
-    externalDomain: any;
+    externalDomain: ShopFloorExecutionDomain;
     serialsAddedToCh: boolean;
     typeMap: Map<string, string>;
     rowCount: number;
     typeReportList: string[];
     sName: string;
     allAttachmentBarComponents: TipAttachmentBarComponent[] = [];
-    sfeWorkOrder: any; //TODO Migration: update type after migrating sfe
-    sfeOperation: any; //TODO Migration: update type after migrating sfe
+    sfeWorkOrder: ShopFloorWorkOrderItem;
+    sfeOperation: ShopFloorOperationInfo;
     sfeClockState: SfeClock;
     isFromChUIConfig: boolean;
     currentNumber: number;

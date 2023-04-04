@@ -730,7 +730,7 @@
                                 <label >{{ vari[0].PART_NUMBER}}</label>
                             </div>
                             <div class="col-md-7 col-sm-6 col-xs-6 has-feedback">    
-                                <input class="form-control required-field" list="partNumberMRUList" [disabled]="isScreenViewOnly || domain.snPwadmin.allowModifyKeyDataConfig != 'T'" [(ngModel)]="modifyTcRecord.ulPartNumber" (blur)="getItemMasterRecordData(true)" type="text" capitalize="true" name="none" autocomplete="off" (focus)="helpModalListener(vari[0].PART_NUMBER, 'Part_Number', '51711fdad809e08da0e7502f92e57b8d11d23783d6df63f55685eed28103a74b:33')">
+                                <input class="form-control required-field" list="partNumberMRUList" [disabled]="isScreenViewOnly || domain.snPwadmin?.allowModifyKeyDataConfig != 'T'" [(ngModel)]="modifyTcRecord.ulPartNumber" (blur)="getItemMasterRecordData(true)" type="text" capitalize="true" name="none" autocomplete="off" (focus)="helpModalListener(vari[0].PART_NUMBER, 'Part_Number', '51711fdad809e08da0e7502f92e57b8d11d23783d6df63f55685eed28103a74b:33')">
                                 <datalist id="partNumberMRUList" >
                                     <option *ngFor="let partNumberMRUData of partNumberMRUValues" value="{{partNumberMRUData}}">{{partNumberMRUData}}</option>
                                 </datalist>

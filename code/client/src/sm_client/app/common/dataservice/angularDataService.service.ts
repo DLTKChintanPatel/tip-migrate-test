@@ -2322,7 +2322,7 @@ import { PurchasingDetailUpdateRequestDTO } from './dto/purchasingDetailUpdateRe
 import { PurchasingDetailAuditTrailResponseDTO } from './dto/purchasingDetailAuditTrailResponseDTO.model';
 import { InspectionPlanRequestDTO } from './dto/inspectionPlanRequestDTO.model';
 import { InspectionPlanResponseDTO } from './dto/inspectionPlanResponseDTO.model';
-import { ShopFloorWorkOrderItem } from '../../components/shopFloorExecution/shopFloorExecution.types';
+import { ShopFloorWorkOrderItem, ShopFloorOperationInfo, ShopFloorWorkOrderStep } from '../../components/shopFloorExecution/shopFloorExecution.types';
 import { SecurityGroupSaveRequestDTO } from './dto/securityGroupSaveRequestDTO.model';
 import { SecurityGroupSaveResponseDTO } from './dto/securityGroupSaveResponseDTO.model';
 import { UpdateItemMasterUiConfigRequestDTO } from './dto/updateItemMasterUiConfigRequestDTO.model';
@@ -2604,6 +2604,8 @@ import { TraceableConfigurationUpdateLowerLevelRequestDTO } from './dto/traceabl
 import { StandaloneTcCreateRequestDTO } from './dto/standaloneTcCreateRequestDTO.model';
 import { UpdateSnSetupRequestDTO } from './dto/updateSnSetupRequestDTO.model';
 import { SnParamsHistListResponseDTO } from './dto/snParamsHistListResponseDTO.model';
+import { NcSerialListRequestDTO } from './dto/ncSerialListRequestDTO.model';
+import { NcSerialListResponseDTO } from './dto/ncSerialListResponseDTO.model';
 import { ExportTypeListResponseDTO } from './dto/exportTypeListResponseDTO.model';
 import { BaseCursorRequestDTO } from './dto/baseCursorRequestDTO.model';
 import { ExportImportLogsResponseDTO } from './dto/exportImportLogsResponseDTO.model';
@@ -2640,6 +2642,7 @@ import { SaveMaterialAllocationRequestDTO } from './dto/saveMaterialAllocationRe
 import { GtIntervalResultRequestDTO } from './dto/gtIntervalResultRequestDTO.model';
 import { GtIntervalResultResponseListDTO } from './dto/gtIntervalResultResponseListDTO.model';
 import { SaveGtIntervalResultRequestDTO } from './dto/saveGtIntervalResultRequestDTO.model';
+import { DMViewerBUResponseDTO } from './dto/dMViewerBUResponseDTO.model';
 import { GetWarehouseItemRelationListRequestDTO } from './dto/getWarehouseItemRelationListRequestDTO.model';
 import { GetWarehouseItemRelationListResponseDTO } from './dto/getWarehouseItemRelationListResponseDTO.model';
 import { WarehouseMassUpdateRequestDTO } from './dto/warehouseMassUpdateRequestDTO.model';
@@ -2783,6 +2786,28 @@ import { BaseSupplierHistoryListResponseDTO } from './dto/baseSupplierHistoryLis
 import { BaseSupplierHistoryRequestDTO } from './dto/baseSupplierHistoryRequestDTO.model';
 import { SiteDetailsReactivateRequestDTO } from './dto/siteDetailsReactivateRequestDTO.model';
 import { Ca6MPopupDataDTO } from './dto/ca6MPopupDataDTO.model';
+import { caSupplierRecoverySaveRequestDTO } from './dto/caSupplierRecoverySaveRequestDTO.model';
+import { CaSupplierRecoveryDataDTO } from './dto/caSupplierRecoveryDataDTO.model';
+import { GtProcessResponseDTO } from './dto/gtProcessResponseDTO.model';
+import { SaveUpdateGtProcessRequestDTO } from './dto/saveUpdateGtProcessRequestDTO.model';
+import { GtProcessRequestDTO } from './dto/gtProcessRequestDTO.model';
+import { GtReverseRequestDTO } from './dto/gtReverseRequestDTO.model';
+import { SkillLevelListByLogInIdRequestDTO } from './dto/skillLevelListByLogInIdRequestDTO.model';
+import { SkillLevelListByLoginIdResponseDTO } from './dto/skillLevelListByLoginIdResponseDTO.model';
+import { DeleteGtProcessRowRequestDTO } from './dto/deleteGtProcessRowRequestDTO.model';
+import { GtProcessResponseListDTO } from './dto/gtProcessResponseListDTO.model';
+import { GtStockRoomListResponse } from './dto/gtStockRoomListResponse.model';
+import { SaveGtIssuedToUpdateRequestDTO } from './dto/saveGtIssuedToUpdateRequestDTO.model';
+import { SaveGtIssuedToUpdateResponseDTO } from './dto/saveGtIssuedToUpdateResponseDTO.model';
+import { GtCalResultRequestDTO } from './dto/gtCalResultRequestDTO.model';
+import { GtCalResultResponseDTO } from './dto/gtCalResultResponseDTO.model';
+import { StandardToolUsedResponseList } from './dto/standardToolUsedResponseList.model';
+import { GtProcCalibPmResultsRequestDTO } from './dto/gtProcCalibPmResultsRequestDTO.model';
+import { StandardToolUsedHistoryResponseDTO } from './dto/standardToolUsedHistoryResponseDTO.model';
+import { GtCalibStdToolSaveUpdateRequestDTO } from './dto/gtCalibStdToolSaveUpdateRequestDTO.model';
+import { GtUpdateCaliResultsRequestDTO } from './dto/gtUpdateCaliResultsRequestDTO.model';
+import { GtProcCalibResultsResponseDTO } from './dto/gtProcCalibResultsResponseDTO.model';
+import { GtPrevMaintSchedulingResponseDTO } from './dto/gtPrevMaintSchedulingResponseDTO.model';
 
 
 const HTTP = new WeakMap();
@@ -2802,13 +2827,14 @@ export class AngularDataService {
     mruMap: Map<string, string[]> = new Map();
     //TODO: migration: Check the type
     selectedWorkOrderData: ShopFloorWorkOrderItem;
-    currentOperationInfo: any;
-    originalOperationGridData: any[];
-    sfeOperationQuickGridData: any[];
+    ncData: NonconformanceDTO;
+    currentOperationInfo: ShopFloorOperationInfo;
+    originalOperationGridData: ShopFloorWorkOrderStep[];
+    sfeOperationQuickGridData: ShopFloorWorkOrderStep[];
 
     customElementIdCache: any;
     systemDelimiter: string;
-    ncData: NonconformanceDTO;
+
     constructor(private http: HttpClient, dataService: DataService) {
         this.dataService = dataService;
         this.http = http;
@@ -4756,7 +4782,7 @@ export class AngularDataService {
     }
 
     getToolTypeToStockRoom(params: BaseRequestDTO) {
-        return this.doPut<GtStockRoomListResponseDTO>("gt/toolTypeStockRoomRel", params).pipe(map(response => response.body));
+        return this.doPut<GtStockRoomListResponse>("gt/toolTypeStockRoomRel", params).pipe(map(response => response.body));
     }
 
 
@@ -8346,10 +8372,6 @@ export class AngularDataService {
         return this.doPut<ValidateInventoryForSingleUseItemNumberResponseDTO>('tcm/validateMatAllocForSingleUseItemNumber', params);
     }
 
-    setNcData(result: NonconformanceDTO) {
-        this.ncData = result;
-    }
-
     getRiMultiCriteriaReqToolList(params: RiCriteriaMultiReqToolListRequestDTO) {
         return this.doPut<RiCriteriaReqToolListResponseDTO>("ri/getRiMultiCriteriaReqToolList", params);
     }
@@ -9063,12 +9085,12 @@ export class AngularDataService {
         this.setMRUItems(this.mruMap);
     }
 
-    setMRUItems(map: Map<string, string[]>): void {
+    setMRUItems(mruMap: Map<string, string[]>): void {
         let req: UserSettingsRequestDTO = {
             "loginId": this.getUser().getUserData().loginId,
-            "lData":   JSON.stringify([ ...map ])
+            "lData":   JSON.stringify([ ...mruMap ])
         };
-        this.doPut("web/setMRUItems", req);
+        this.doPut<UserSettingsResponseDTO>("web/setMRUItems", req).pipe(map(response => response.body)).subscribe(() => true);
     }
 
     addToArray(arr: string[], val: string, limit: number): void {
@@ -9727,19 +9749,28 @@ export class AngularDataService {
         return this.doPut<ValidateInventoryForSingleUseItemNumberResponseDTO>('tc/validateLowerTcForSingleUseItemNumber', params);
     }
 
-    setSelectedWorkOrderData(data) {
+    setSelectedWorkOrderData(data: ShopFloorWorkOrderItem): void {
         this.selectedWorkOrderData = data;
     }
 
-    getSelectedWorkOrderData() {
+    getSelectedWorkOrderData(): ShopFloorWorkOrderItem {
         return this.selectedWorkOrderData;
     }
 
-    setCurrentOperationInfo(data) {
+    setNcData(result: NonconformanceDTO): void {
+        this.ncData = result;
+    }
+
+    getNcData(): NonconformanceDTO {
+        return this.ncData;
+    }
+
+
+    setCurrentOperationInfo(data: ShopFloorOperationInfo): void {
         this.currentOperationInfo = data;
     }
 
-    getCurrentOperationInfo() {
+    getCurrentOperationInfo(): ShopFloorOperationInfo {
         return this.currentOperationInfo;
     }
 
@@ -9917,11 +9948,11 @@ export class AngularDataService {
         return this.doPut<GetOpStepsInfoListForGroupCreationResponseDTO>('sf/verifyOpAndGetStepsListForGroupCreation', params, true);
     }
 
-    getOriginalOperationGridData() {
+    getOriginalOperationGridData(): ShopFloorWorkOrderStep[] {
         return this.originalOperationGridData;
     }
 
-    setOriginalOperationGridData(data) {
+    setOriginalOperationGridData(data: ShopFloorWorkOrderStep[]): void {
         this.originalOperationGridData = data;
     }
 
@@ -11330,6 +11361,11 @@ getSecGrpToRskTypeRelList(params: SecGrpRelListRequestDTO) {
         return this.doPut<GetWorkOrderOperationStepsForMassUpdateResponseDTO>('massUpdateRoutingForWorkOrder', params);
     }
 
+    saveUpdateGtProcess(params: SaveUpdateGtProcessRequestDTO) {
+        return this.doPut<GtProcessResponseDTO>('gt/saveUpdateGtProcess', params);
+    }
+
+
     getRiInstructionMemoText(params: InspectionMemoRequestDTO) {
         return this.doPut<MemoResponseDTO>('RIInspection/memotext', params);
     }
@@ -11640,6 +11676,10 @@ getSecGrpToRskTypeRelList(params: SecGrpRelListRequestDTO) {
         return this.doPut<TraceableConfigurationUpdateLowerLevelResponseDTO>('traceableConfiguration/updateLowerLevel', params);
     }
 
+    getNcSerialList(params: NcSerialListRequestDTO) {
+        return this.doPut<NcSerialListResponseDTO>('nc/getNcSerialList', params);
+    }
+
     checkLowerLevelRowInputs(qryParms: TraceableConfigurationPickListRequestDTO) {
         return this.doPut<LowerLevelRowValidationResponseDTO>('traceableConfiguration/validateLowerLevelRowInputs ', qryParms);
     }
@@ -11695,6 +11735,10 @@ getSecGrpToRskTypeRelList(params: SecGrpRelListRequestDTO) {
 
     saveOrUpdateGtIntervalResult(params: SaveGtIntervalResultRequestDTO) {
         return this.doPut<SuccessDTO>('gt/saveOrUpdateMaintenanceDetails', params).pipe(map(response => response.body));
+    }
+
+    getDmViewerBusinessUnitObjList(params: DMDocumentQueryRequestDTO) {
+        return this.doPut<DMViewerBUResponseDTO>("getDmViewerBusinessUnitObjList", params);
     }
 
     getWarehouseItemRelationList(params: GetWarehouseItemRelationListRequestDTO) {
@@ -11921,7 +11965,7 @@ getSecGrpToRskTypeRelList(params: SecGrpRelListRequestDTO) {
         return this.doPut<SnProcReportTypeListDTO>('sn/getSnProcReportTypeList');
     }
 
-getSupplierSites(request: SupplierSiteCodeRequestDTO) {
+    getSupplierSites(request: SupplierSiteCodeRequestDTO) {
         return this.doPut<SupplierSiteCodeListDTO>('sm/getSupplierSites', request);
     }
 
@@ -12152,5 +12196,66 @@ getSupplierSites(request: SupplierSiteCodeRequestDTO) {
     reactivateSmAddress(params: SiteDetailsReactivateRequestDTO) {
         return this.doPut<SiteDetailsCreateOrUpdateResponseDTO>('sm/reactivateSiteDetails', params);
     }
+
+    saveCaSupplierRecoveryPopupData(params: caSupplierRecoverySaveRequestDTO) {
+        return this.doPut<CaSupplierRecoveryDataDTO>("ca/saveCaSupplierRecoveryPopupData", params).pipe(map(response => response.body));
+    }
+
+    getCaSupplierRecoveryPopupData(params: CaClsLetterRequestDTO) {
+        return this.doPut<CaSupplierRecoveryDataDTO>("ca/getCaSupplierRecoveryPopupData", params).pipe(map(response => response.body));
+    }
+
+    getCaSupplierRecoveryDocumentTypes(params: CaClsLetterRequestDTO) {
+        return this.doPut<CaSupplierRecoveryDataDTO>("ca/getCaSupplierRecoveryDocumentTypes", params).pipe(map(response => response.body));
+    }
+
+    getgtProcessData(params: GtProcessRequestDTO) {
+        return this.doPut<GtProcessResponseDTO>('gt/gtProcessData', params);
+    }
+
+    reverseCalibrationRecord(params: GtReverseRequestDTO) {
+        return this.doPut<BaseDTO>('gt/reverseCalibrationRecord', params);
+    }
+
+    getSkillLevelListByLoginId(params: SkillLevelListByLogInIdRequestDTO) {
+        return this.doPut<SkillLevelListByLoginIdResponseDTO>('tm/getSkillLevelListByLoginId', params);
+    }
+
+    gtProcessDeleteCritRow(params: DeleteGtProcessRowRequestDTO) {
+        return this.doPut<GtProcessResponseDTO>('gt/gtProcessDeleteCritRow', params);
+    }
+
+    queryGtProcessList(params: QueryRequestDTO) {
+        return this.doPut<GtProcessResponseListDTO>("gt/queryGtProcess", params);
+    }
+
+    getGtCalibrationRecord(params: GtProcCalibPmResultsRequestDTO) {
+        return this.doPut<GtProcCalibResultsResponseDTO>('gt/getGtCalibrationRecord', params);
+    }
+    
+    getGtCalResultList(params: GtCalResultRequestDTO) {
+        return this.doPut<GtCalResultResponseDTO>('gt/getGtCalResultList', params);
+    }
+
+    getGtStdToolsUsed(params: GtProcCalibPmResultsRequestDTO) {
+        return this.doPut<StandardToolUsedResponseList>('gt/getGtStdToolsUsed', params);
+    }
+
+    getGtStdToolsUsedHistoryList(params: GtProcCalibPmResultsRequestDTO) {
+        return this.doPut<StandardToolUsedHistoryResponseDTO>('gt/getGtStdToolsUsedHistoryList', params);
+    }
+
+    saveUpdateDeleteCalibStdTools(params: GtCalibStdToolSaveUpdateRequestDTO) {
+        return this.doPut<GtCalibStdToolSaveUpdateRequestDTO>('gt/saveUpdateDeleteCalibStdTools', params);
+    }
+
+    updateGtCalibResultRecord(params: GtUpdateCaliResultsRequestDTO) {
+        return this.doPut<GtProcCalibResultsResponseDTO>('gt/updateGtCalibResultRecord', params);
+    }
+
+    getGtPmSchedulingList(params: GtProcCalibPmResultsRequestDTO) {
+        return this.doPut<GtPrevMaintSchedulingResponseDTO>('gt/getGtPmSchedulingList', params);
+    }
+
 }
 
