@@ -99,20 +99,6 @@
     </div>
 </div>
 
-<!-- Warning Modal -->
-<div class="modal2" id="tmSkillRelationWarningModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
-    <div class="modal-dialog" role="document" style="margin-top: 160px;">
-        <div class="modal-content">
-            <div class="modal-body" style="white-space:pre-line;">
-                {{warningMessage}}
-            </div>
-            <div class="modal-footer">
-                <button type="button" class="btn btn-primary" data-dismiss="modal" attr.title="{{vari[0].OK}}"><div class="fixed-length" style="width: 30px;">{{vari[0].OK}}</div></button>
-            </div>
-        </div>
-    </div>
-</div>
-
 <!-- Yes/No Modal -->
 <div class="modal2" id="tmSkillRelationListByPersonnelYesNoParentWarningModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
     <div class="modal-dialog" role="document" style="margin-top: 160px;">
@@ -267,5 +253,5 @@
 </ng-template>
 
 <!-- Skill Level Find Form -->
-<tip-skill-level-find-form [lang]="vari[0]"></tip-skill-level-find-form>
+<!-- <tip-skill-level-find-form [lang]="vari[0]"></tip-skill-level-find-form> -->
 <tip-skill-level-find-form [lang]="vari[0]" *ngIf="skillLevelFindForm.componentLoaded" (onOkClicked)="skillLevelFindFormGridClickOK($event)"></tip-skill-level-find-form>

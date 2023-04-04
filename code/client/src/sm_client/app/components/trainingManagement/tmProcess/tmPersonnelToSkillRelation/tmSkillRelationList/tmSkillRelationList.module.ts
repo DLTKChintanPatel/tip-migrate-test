@@ -8,6 +8,7 @@ import { TipAttachmentBarModule } from "src/sm_client/app/components/tipBasicCom
 import { DxHtmlEditorModule } from "devextreme-angular";
 import { TipAttributeDirectivesModule } from "src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module";
 import { SkillLevelFindFormModule } from "src/sm_client/app/components/common/findFormAngular/skillLevelFindForm/skillLevelFindForm.module";
+import { GridModule } from "src/sm_client/app/components/tipBasicComponents/grid/grid.module";
 
 @NgModule({
     imports: [
@@ -16,6 +17,7 @@ import { SkillLevelFindFormModule } from "src/sm_client/app/components/common/fi
         TipAttachmentBarModule,
         DxHtmlEditorModule,
         TipAttributeDirectivesModule,
+        GridModule,
         UIRouterModule.forChild({
             states: [tmSkillRelationListState]
         }),

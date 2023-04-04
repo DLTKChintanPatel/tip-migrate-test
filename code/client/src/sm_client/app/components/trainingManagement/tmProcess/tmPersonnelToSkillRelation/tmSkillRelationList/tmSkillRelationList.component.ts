@@ -8,7 +8,7 @@ import { TmPersonnelToSkillRelationDomain } from "../tmPersonnelToSkillRelation.
 import { TmPersonnelToSkillRelationService } from "../tmPersonnelToSkillRelation.service";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import { TipAttachmentBarComponent, TipAttachmentSettings } from 'src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
-import { GRID_CONTAINERS_GENERIC_NAMES } from 'src/sm_client/app/components/common/enums-angular';
+import { GRID_CONTAINERS_GENERIC_NAMES, MESSAGE_DIALOG_BOX } from 'src/sm_client/app/components/common/enums-angular';
 import { showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
 import DataSource from 'devextreme/data/data_source';
 import { SkillRelationListByPersonnelCommonRequestDTO } from 'src/sm_client/app/common/dataservice/dto/skillRelationListByPersonnelCommonRequestDTO.model';
@@ -26,49 +26,52 @@ import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedC
 import { SkillLevelFindFormComponent, SkillLevelFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/skillLevelFindForm/skillLevelFindForm.component';
 import { MemoRequestDTO } from 'src/sm_client/app/common/dataservice/dto/memoRequestDTO.model';
 import { GInspSkillLevel } from 'src/sm_client/app/common/dataservice/domain/gInspSkillLevel.model';
+import { SkillRelationRecord } from 'src/sm_client/app/common/dataservice/dto/skillRelationRecord.model';
+import { SkillToEmpTestRecord } from 'src/sm_client/app/common/dataservice/dto/skillToEmpTestRecord.model';
+import { GSkillsToEmpHist } from 'src/sm_client/app/common/dataservice/domain/gSkillsToEmpHist.model';
+import { MessageDialogBoxAngular } from 'src/sm_client/app/components/messageDialogBoxAngular/messageDialogBoxAngular.component';
 
 @Component({
     selector: 'tm-skill-relation-list',
     templateUrl: './tmSkillRelationList.html'
 })
 export class TmSkillRelationListComponent extends TmPersonnelToSkillRelationCommonController implements OnInit, OnDestroy, AfterViewInit {
-    findFormLoaded: {};
     tmSkillRelationListGridContainer: string;
     tmSkillRelationListGenericName: string;
-    tmSkillRelationListGridData: any[];
+    tmSkillRelationListGridData: SkillRelationRecord[];
     selectedRelationIndex: number;
     newRecIndex: number;
     isGridDataModified: boolean;
     tmTestResultListGridContainer: string;
     tmTestResultListGenericName: string;
-    tmTestResultGridData: any[];
+    tmTestResultGridData: SkillToEmpTestRecord[];
     tmEmpToSkillHistListGridContainer: string;
     tmEmpToSkillHistListGenericName: string;
-    tmEmpToSkillHistList: any[];
+    tmEmpToSkillHistList: GSkillsToEmpHist[];
     gridCanEdit: boolean;
     qyeryButton: boolean;
     repaintGrid: boolean;
     firstLoad: boolean;
     testResultArray: string[];
-    selectedSkillRowData: any;
-    targetRow: any;
-    tmSkillRelationListGridConfig: TipGridConfig<any>;
-    tmTestResultListGridConfig: TipGridConfig<any>;
-    messageDialogBoxService: any;
+    selectedSkillRowData: SkillRelationRecord;
+    tmSkillRelationListGridConfig: TipGridConfig<SkillRelationRecord>;
+    tmTestResultListGridConfig: TipGridConfig<SkillToEmpTestRecord>;
+    messageDialogBoxService: MessageDialogBoxAngular;
     mapSource: DataSource;
     commentAttachmentSetting: TipAttachmentSettings;
     commentAttachmentAuditSetting: TipAttachmentSettings;
     disableAddRemove: boolean;
-    warningYesNoMessage: any;
-    softWarningMessageClickYes: any;
+    warningYesNoMessage: string;
+    softWarningMessageClickYes: Function;
     softWarningMessageClickNo: any;
     gridDataKey: any;
-    commentsText: any;
-    currentDate: string;
+    targetRow: any;
     testModalRecord: any;
+    commentsText: string;
+    currentDate: string;
     commentsTextAudit: string;
     isMultiSelectedSkillLevel: boolean;
-    empToSkillHistoryListGridConfig: TipGridConfig<any>;
+    empToSkillHistoryListGridConfig: TipGridConfig<GSkillsToEmpHist>;
     tmSkillRelationListGridHelper: GridHelper;
     tmTestResultListGridHelper: GridHelper;
     tmEmpToSkillHistListGridHelper: GridHelper;
@@ -96,7 +99,6 @@ export class TmSkillRelationListComponent extends TmPersonnelToSkillRelationComm
     ngOnInit(): void {
         super.onInit();
         this.userData = this.tipSharedService.angularDataService.getUser().getUserData();
-        this.findFormLoaded = {};
         this.tmSkillRelationListGridContainer = GRID_CONTAINERS_GENERIC_NAMES.TM_SKILL_RELATION_BY_PERSONNEL_GRID_CONTAINER;
         this.tmSkillRelationListGenericName = GRID_CONTAINERS_GENERIC_NAMES.TM_SKILL_RELATION_BY_PERSONNEL_GRID_GENERIC_NAME;
         this.tmSkillRelationListGridData = [];
@@ -227,8 +229,7 @@ export class TmSkillRelationListComponent extends TmPersonnelToSkillRelationComm
             };
             this.tmSkillRelationListService.getSkillLevelListByPersonnel(params).subscribe(data =>{
                 if (data.message) {
-                    this.warningMessage = data.message;
-                    showModal("#tmSkillRelationWarningModal");
+                    this.showWarningMessage(data.message);
                 } else {
                     this.tmSkillRelationListGridData = data.skillRealtionList ? data.skillRealtionList : [];
                     this.refreshMapSource();
@@ -498,14 +499,13 @@ export class TmSkillRelationListComponent extends TmPersonnelToSkillRelationComm
                 let selectedRows = dataGrid.getSelectedRowsData();
                 if ( selectedRows ) {
                     let rowKeys = dataGrid.getSelectedRowKeys();
-                    let self = this;
                     lodash.forEach( rowKeys, ( row ) => {
                         $log.info( 'clickDelete row', row );
-                        self.tmSkillRelationListGridData = self.tmSkillRelationListGridData.filter(tmSkillRelationGridItem => !lodash.isEqual(tmSkillRelationGridItem, row));
+                        this.tmSkillRelationListGridData = this.tmSkillRelationListGridData.filter(tmSkillRelationGridItem => !lodash.isEqual(tmSkillRelationGridItem, row));
                     } );
                     this.commentAttachmentSetting.attachmentGrp = 0;
                     this.refreshMapSource();
-                    self.dataChanged();
+                    this.dataChanged();
                 }
             }, 0);
         });
@@ -563,9 +563,9 @@ export class TmSkillRelationListComponent extends TmPersonnelToSkillRelationComm
                 this.gridDataKey.origBusinessUnit = selectedRowData[0].businessUnit;
                 this.dataChanged();
             } else {
-                this.warningMessage = this.vari[0].DUPLICATE_SKILL_LEVEL_EXIST;
-                this.warningMessage = this.warningMessage.replace("%1%", selectedRowData[0].skillLevel);
-                showModal("#tmSkillRelationWarningModal");
+                let warningMessage = this.vari[0].DUPLICATE_SKILL_LEVEL_EXIST;
+                warningMessage = warningMessage.replace("%1%", selectedRowData[0].skillLevel);
+                this.showWarningMessage(warningMessage);
             }
         }
     }
@@ -592,13 +592,14 @@ export class TmSkillRelationListComponent extends TmPersonnelToSkillRelationComm
                     };
                     this.tmSkillRelationListService.saveUpdateDeletePersonnelToSkillRel(params).subscribe(data =>{
                         if (data.message) {
+                            let warningMessage = null;
                             if (data.message.includes("Skill Level:")) {
-                                this.warningMessage = this.vari[0].PREREQ_SKILL_REQUIRED_OR_EXPIRED;
-                                this.warningMessage = this.warningMessage + "\n" + data.message;
+                                warningMessage = this.vari[0].PREREQ_SKILL_REQUIRED_OR_EXPIRED;
+                                warningMessage = warningMessage + "\n" + data.message;
                             } else {
-                                this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
+                                warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
                             }
-                            showModal("#tmSkillRelationWarningModal");
+                            this.showWarningMessage(warningMessage);
                         } else {
                             this.loadListData(this.selectedRelationIndex, this.newRecIndex);
                             this.tmSkillRelationListGridData.forEach( (element) => {
@@ -706,10 +707,9 @@ export class TmSkillRelationListComponent extends TmPersonnelToSkillRelationComm
         for (let i = 0;i < this.tmSkillRelationListGridData.length && isValid;i++) {
             if (this.tmSkillRelationListGridData[i].isNewOrModified) {
                 this.tmSkillRelationListGridData[i].commentText = this.removeHeadAndBodyTagsFromHTML(this.tmSkillRelationListGridData[i].commentText);
-                this.tmSkillRelationListGridData[i].skillReq = (this.tmSkillRelationListGridData[i].skillReq == true || this.tmSkillRelationListGridData[i].skillReq == "T") ? "T" : "F";
+                // this.tmSkillRelationListGridData[i].skillReq = (this.tmSkillRelationListGridData[i].skillReq == true || this.tmSkillRelationListGridData[i].skillReq == "T") ? "T" : "F"; //TODO:
                 if (!this.tmSkillRelationListGridData[i].skillLevel) {
-                    this.warningMessage = this.vari[0].PLEASE_ENTER_SKILL_LEVEL;
-                    showModal("#tmSkillRelationWarningModal");
+                    this.showWarningMessage("PLEASE_ENTER_SKILL_LEVEL");
                     isValid = false;
                 } else if (!this.dateSkilledObtainedValidate(this.tmSkillRelationListGridData[i])) {
                     isValid = false;
@@ -722,19 +722,19 @@ export class TmSkillRelationListComponent extends TmPersonnelToSkillRelationComm
     dateSkilledObtainedValidate(record) {
         if (record.dateSkillObtained) {
             if (record.testingReq == 'T' && (record.testResult == 'F' || !record.dateTested)) {
-                this.warningMessage = this.getVariMessage('SKILL_LEVEL_REQS_THAT_A_TEST_RESULT_OTHER_THAN_FAIL');
-                this.warningMessage = this.warningMessage.replace("%1%", record.skillLevel);
-                showModal("#tmSkillRelationWarningModal");
+                let warningMessage = this.getVariMessage('SKILL_LEVEL_REQS_THAT_A_TEST_RESULT_OTHER_THAN_FAIL');
+                warningMessage = warningMessage.replace("%1%", record.skillLevel);
+                this.showWarningMessage(warningMessage);
                 return false;
             } else if (this.domain.tmPwadmin.alwSkillValidationOverride == "F" && record.gradeReq == 'T' && !record.testScore) {
-                this.warningMessage = this.getVariMessage('SKILL_LEVEL_REQUIRES_TETS_SCORE');
-                this.warningMessage = this.warningMessage.replace("%1%", record.skillLevel);
-                showModal("#tmSkillRelationWarningModal");
+                let warningMessage = this.getVariMessage('SKILL_LEVEL_REQUIRES_TETS_SCORE');
+                warningMessage = warningMessage.replace("%1%", record.skillLevel);
+                this.showWarningMessage(warningMessage);
                 return false;
             } else if (this.domain.tmPwadmin.alwSkillValidationOverride == "F" && record.certificateReq == 'T' && !record.documentAchieved) {
-                this.warningMessage = this.getVariMessage('SKILL_LEVEL_REQUIRES_CERTIFICATE');
-                this.warningMessage = this.warningMessage.replace("%1%", record.skillLevel);
-                showModal("#tmSkillRelationWarningModal");
+                let warningMessage = this.getVariMessage('SKILL_LEVEL_REQUIRES_CERTIFICATE');
+                warningMessage = warningMessage.replace("%1%", record.skillLevel);
+                this.showWarningMessage(warningMessage);
                 return false;
             }
         }
@@ -805,9 +805,9 @@ export class TmSkillRelationListComponent extends TmPersonnelToSkillRelationComm
                             this.dataChanged();
                         } else {
                             isDuplicateFound = true;
-                            this.warningMessage = this.vari[0].DUPLICATE_SKILL_LEVEL_EXIST;
-                            this.warningMessage = this.warningMessage.replace("%1%", selectedRowData[j].skillLevel);
-                            showModal("#tmSkillRelationWarningModal");
+                            let warningMessage = this.vari[0].DUPLICATE_SKILL_LEVEL_EXIST;
+                            warningMessage = warningMessage.replace("%1%", selectedRowData[j].skillLevel);
+                            this.showWarningMessage(warningMessage);
                         }
                     }
                 }, 0);
@@ -853,8 +853,7 @@ export class TmSkillRelationListComponent extends TmPersonnelToSkillRelationComm
             };
             this.tmSkillRelationListService.getSkillToEmpTestList(params).subscribe(data =>{
                 if (data.message) {
-                    this.warningMessage = data.message;
-                    showModal("#tmSkillRelationWarningModal");
+                    this.showWarningMessage(data.message);
                 } else {
                     this.tmTestResultGridData = data.skillTestResultList ? data.skillTestResultList : [];
                 }
@@ -998,8 +997,7 @@ export class TmSkillRelationListComponent extends TmPersonnelToSkillRelationComm
         let index = options.rowIndex;
         this.tipSharedService.angularDataService.findSkillLevelList(params).subscribe(data =>{
             if (data.message) {
-                this.warningMessage = data.message;
-                showModal('#tmSkillRelationWarningModal');
+                this.showWarningMessage(data.message);
             } else {
                 if (data.skillLevelList && data.skillLevelList.length > 0) {
                     let datagrid = this.tmSkillRelationListGridComponent.getGridInstance();
@@ -1010,5 +1008,9 @@ export class TmSkillRelationListComponent extends TmPersonnelToSkillRelationComm
                 }
             }
         });
+    }
+
+    showWarningMessage(message: string) {
+        this.tipSharedService.messageDialogBoxService.show(this.getVariMessage(message), MESSAGE_DIALOG_BOX.OK);
     }
 }
