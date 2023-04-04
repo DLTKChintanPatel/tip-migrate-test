@@ -2799,6 +2799,7 @@ import { setDefaultBURequestDTO } from './dto/setDefaultBURequestDTO.model';
 import { setDefaultBUResponseDTO } from './dto/setDefaultBUResponseDTO.model';
 import { UserChangePasswordRequestDTO } from './dto/userChangePasswordRequestDTO.model';
 import { UserChangePasswordResponseDTO } from './dto/userChangePasswordResponseDTO.model';
+import { OtherUserChangePasswordRequestDTO } from './dto/otherUserChangePasswordRequestDTO.model';
 
 
 const HTTP = new WeakMap();
@@ -12590,6 +12591,14 @@ getSupplierSites(request: SupplierSiteCodeRequestDTO) {
 
     changePassword(userInfo: UserChangePasswordRequestDTO) {
         return this.doPut<UserChangePasswordResponseDTO>('changePassword', userInfo).pipe(map(response => response.body));
+    }
+
+    changeOtherPassword(userInfo: OtherUserChangePasswordRequestDTO) {
+        return this.doPut<UserChangePasswordResponseDTO>('changeOtherUserPassword', userInfo).pipe(map(response => response.body));
+    }
+
+    supervisorAuthenticateForSamlUsers(params: SupervisorAuthenticateRequestDTO) {
+        return this.doPut<SupervisorAuthenticateResponseDTO>('sf/supervisorValidateForSamlUsers', params).pipe(map(response => response.body));
     }
 
     loginSuccess(loginId: string, businessUnit: string) {

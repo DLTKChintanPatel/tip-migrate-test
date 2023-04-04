@@ -414,11 +414,13 @@
                                 <li class="nav-item side_Menu">
                                     <a (click)="manageFavorites()" class="nav-link nav-toggle title"> &lt; {{vari[0].MANAGE_FAVORITES}} &gt; </a>
                                 </li>
-                                <li class="nav-item side_Menu" ng-repeat="fm in selectedFavoriteMenu" *ngIf="fm.isAMIAccess">
-                                    <a (click)="updateDocumentTitle(fm);isAccessForMenuItem(fm)"  >
-                                        <span class="title">{{fm.name}} </span>
-                                    </a>
-                                </li>
+                                <ng-container *ngFor="let fm of selectedFavoriteMenu">
+                                    <li class="nav-item side_Menu" *ngIf="fm.isAMIAccess">
+                                        <a (click)="updateDocumentTitle(fm);isAccessForMenuItem(fm)">
+                                            <span class="title">{{fm.name}} </span>
+                                        </a>
+                                    </li>
+                                </ng-container>
                             </div>
                           </div>
                         </div>
@@ -433,7 +435,7 @@
                                 </div>
                           <div id="collapseFour" class="panel-collapse collapse" role="tabpanel" aria-labelledby="headingFour">
                             <div>
-                                <li ng-repeat="openItem in openItemsArray" class="side_Menu">
+                                <li *ngFor="let openItem of openItemsArray" class="side_Menu">
                                     <a (click)="updateDocumentTitle(openItem);navigateTo(openItem.url, openItem.accessType)" data-dismiss="modal" class="nav-link nav-toggle">
                                         <span class="left-menu-icon">
                                             <img src="{{openItem.imageUri}}">

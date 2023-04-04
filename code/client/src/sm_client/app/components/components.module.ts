@@ -150,6 +150,7 @@ import { SourceInspectionModule } from "./sourceInspection/sourceInspection.modu
 import { GtMasterModule } from "./codeMaintenance/gtMaster/gtMaster.module";
 import { TraceableConfigurationModule } from "./traceableConfigurationAngular/traceableConfiguration.module";
 import { SupplierMasterModule } from "./supplierMaster/supplierMaster.module";
+import { TransferModule } from "./transfer/transfer.module";
 
 @NgModule({
   imports: [
@@ -306,7 +307,8 @@ import { SupplierMasterModule } from "./supplierMaster/supplierMaster.module";
     GtMasterModule,
     TraceableConfigurationModule,
     SupplierCategoryModule,
-    SupplierMasterModule
+    SupplierMasterModule,
+    TransferModule
   ],
   entryComponents: []
 })
