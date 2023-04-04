@@ -62,10 +62,7 @@ export class TmSkillRelationListComponent extends TmPersonnelToSkillRelationComm
     commentAttachmentSetting: TipAttachmentSettings;
     commentAttachmentAuditSetting: TipAttachmentSettings;
     disableAddRemove: boolean;
-    warningYesNoMessage: string;
-    softWarningMessageClickYes: Function;
-    softWarningMessageClickNo: any;
-    gridDataKey: any;
+    gridDataKey: SkillRelationRecord;
     targetRow: any;
     testModalRecord: any = {};
     commentsText: string;

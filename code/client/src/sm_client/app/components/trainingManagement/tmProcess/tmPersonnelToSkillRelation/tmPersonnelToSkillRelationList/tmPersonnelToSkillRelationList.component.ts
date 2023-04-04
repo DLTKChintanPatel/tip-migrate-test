@@ -8,13 +8,12 @@ import { GridHelper } from 'src/sm_client/app/components/tipBasicComponents/grid
 import { TipGridConfig } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
 import { TmPersonnelToSkillRelationCommonController } from './../tmPersonnelToSkillRelationCommon.controller';
 import { TmPersonnelToSkillRelationService } from './../tmPersonnelToSkillRelation.service';
-import { TmPersonnelToSkillRelationDomain } from './../tmPersonnelToSkillRelation.domain';
+import { ExtendedPersonnelToSkillRelationObject, TmPersonnelToSkillRelationDomain } from './../tmPersonnelToSkillRelation.domain';
 import { gridDoubleClick } from 'src/sm_client/app/components/grid/grid.controller';
 import { TmPersonnelToSkillRelationListService } from './tmPersonnelToSkillRelationList.service';
 import { GRID_CONTAINERS_GENERIC_NAMES } from 'src/sm_client/app/components/common/enums-angular';
 import { QueryBuilderQueryType, QueryParamsType, QuerySourceType, QueryBuilderConfig } from 'src/sm_client/app/components/tipBasicComponents/query-builder/query-builder.types';
 import DataSource from 'devextreme/data/data_source';
-import { PersonnelToSkillRelationObject } from 'src/sm_client/app/common/dataservice/dto/personnelToSkillRelationObject.model';
 import { objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
 
 @Component({
@@ -26,7 +25,7 @@ export class TmPersonnelToSkillRelationListComponent extends TmPersonnelToSkillR
     tmPersonnelToSkillRelationListGridHelper: GridHelper;
     tmPersonnelToSkillRelationListGridContainer: GRID_CONTAINERS_GENERIC_NAMES;
     tmPersonnelToSkillRelationListGenericName: GRID_CONTAINERS_GENERIC_NAMES;
-    tmPersonnelToSkillRelationListGridConfig: TipGridConfig<PersonnelToSkillRelationObject>;       
+    tmPersonnelToSkillRelationListGridConfig: TipGridConfig<ExtendedPersonnelToSkillRelationObject>;      
     queryArg: QueryBuilderConfig;  
     mapSource: DataSource;
     gridCanEdit: boolean;

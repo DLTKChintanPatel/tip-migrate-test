@@ -99,21 +99,6 @@
     </div>
 </div>
 
-<!-- Yes/No Modal -->
-<div class="modal2" id="tmSkillRelationListByPersonnelYesNoParentWarningModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
-    <div class="modal-dialog" role="document" style="margin-top: 160px;">
-        <div class="modal-content">
-            <div class="modal-body" style="white-space:pre-line;">
-                {{warningYesNoMessage}}
-            </div>
-            <div class="modal-footer">
-                <button type="button" class="btn btn-default" data-dismiss="modal" attr.title="{{vari[0].NO}}" (click)="softWarningMessageClickNo()"><div class="fixed-length" >{{vari[0].NO}}</div></button>
-                <button type="button" class="btn btn-primary" data-dismiss="modal" attr.title="{{vari[0].YES}}" (click)="softWarningMessageClickYes()"><div class="fixed-length" >{{vari[0].YES}}</div></button>
-            </div>
-        </div>
-    </div>
-</div>
-
 <!-- Warning Modal -->
 <div class="modal" id="testResultModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
     <div class="modal-dialog" role="document" style="margin-top: 160px;">
@@ -263,5 +248,4 @@
 </ng-template>
 
 <!-- Skill Level Find Form -->
-<!-- <tip-skill-level-find-form [lang]="vari[0]"></tip-skill-level-find-form> -->
 <tip-skill-level-find-form [lang]="vari[0]" *ngIf="skillLevelFindForm.componentLoaded" (onOkClicked)="skillLevelFindFormGridClickOK($event)"></tip-skill-level-find-form>
