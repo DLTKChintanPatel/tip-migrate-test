@@ -18,6 +18,7 @@ import {TcManageIndentureRoutingModule} from "./tcManageIndentureRouting/tcManag
 import {TcManageIndentureLogEventsModule} from "./tcManageIndentureLogEvents/tcManageIndentureLogEvents.module";
 import {TcManageIndentureViewEventModule} from "./tcManageIndentureViewEvent/tcManageIndentureViewEvent.module";
 import {TipNodeViewModule} from "../../tipBasicComponents/tip-node-view/tip-node-view.module";
+import { TipDownloadFileModule } from "../../tipBasicComponents/tip-download-file/tip-download-file.module";
 
 @NgModule({
     imports: [
@@ -26,6 +27,7 @@ import {TipNodeViewModule} from "../../tipBasicComponents/tip-node-view/tip-node
         DxCheckBoxModule,
         TipTreeListModule,
         TipConditionFormatModule,
+        TipDownloadFileModule,
         TcManageIndentureEventHistoryModule,
         TcManageIndentureNcModule,
         TcManageIndentureIpModule,

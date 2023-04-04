@@ -23,7 +23,7 @@ import { showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
 import { MemoRequestDTO } from 'src/sm_client/app/common/dataservice/dto/memoRequestDTO.model';
 import { firstValueFrom } from 'src/sm_client/app/utils/observableUtils';
 import { MemoResponseDTO } from 'src/sm_client/app/common/dataservice/dto/memoResponseDTO.model';
-import { TipChartNode, TipNodeViewComponent } from '../../tipBasicComponents/tip-node-view/tip-node-view.component';
+import { IconClickEvent, NodeClickEvent, TipChartNode, TipNodeViewComponent } from '../../tipBasicComponents/tip-node-view/tip-node-view.component';
 import { isNullOrEmpty } from 'src/sm_client/app/utils/objectUtils';
 import { ToolbarItemComponent } from 'devextreme/common';
 import { TraceableIndenturedViewRequestDTO } from 'src/sm_client/app/common/dataservice/dto/traceableIndenturedViewRequestDTO.model';
@@ -109,10 +109,6 @@ export class TcManageIndentureComponent extends TcManageIndentureCommmonControll
         this.subscribeToEventQueueService(this.domain, 'REQUEST_RELOAD_EVENT_HISTORY', () => {
             this.getIndenturedList();
         });
-
-        this.subscribeToEventQueueService(this.domain, 'CONDITIONFORMAT_READY', () => {
-            this.conditionFormatComponent.setupConditionFormat();
-        });
     }
 
     ngOnDestroy(): void {
@@ -122,6 +118,7 @@ export class TcManageIndentureComponent extends TcManageIndentureCommmonControll
     ngAfterViewInit(): void {
         this.tcManageIndentureGridHelper = new TipTreeListHelper(this.dataService, this.tcManageIndentureContainer, this.tcManageIndentureGenericName, this.treeListComponent.getTreeListInstance());
         this.treeListOptions = this.getTreeListGridConfig();
+        this.conditionFormatComponent.setupConditionFormat();
         this.showEventIntervalSegmentsChanged();
         if (this.tcIndenturedNodeList) {
             this.ncNodeView(this.showNc);
@@ -292,7 +289,7 @@ export class TcManageIndentureComponent extends TcManageIndentureCommmonControll
                     "disabled": false,
                     "icon":     "fa fa-dashboard",
                     "onClick":  () => {
-                        this.openConditionalFormattingModal.bind(this);
+                        this.openConditionalFormattingModal();
                     },
                     "onInitialized": (e: SelectionChangedEvent<TcIndentureGridDTO, TcIndentureGridDTO>) => {
                     }
@@ -608,16 +605,16 @@ export class TcManageIndentureComponent extends TcManageIndentureCommmonControll
         return isNullOrEmpty(this.domain.manageIndenturedSelectedRow);
     }
 
-    // nodeView.controller.js method
-    setCurrentSelectedFromChartView(partNumber: string): void {
+    setCurrentSelectedFromChartView(partNumber: NodeClickEvent): void {
         this.domain.manageIndenturedSelectedRow = this.tcIndenturedGridList.find(row => row.partNumber === partNumber);
         if (this.domain.manageIndenturedSelectedRow) {
             this.traceableIndenturedListsData(this.domain.manageIndenturedSelectedRow);
         }
     }
 
-    // nodeView.controller.js method
-    moveToRelatedScreen(nodeText: string, moduleName: string): void {
+    moveToRelatedScreen(e: IconClickEvent): void {
+        let nodeText: string = e.nodeText;
+        let moduleName: string = e.iconType;
         if (this.nodeMap.get(nodeText) && !this.domain.isShopFloorTc) {
             let recordSnList: Nonconform[] | RiRecMinimalInfoObj[] | IpRecMinimalInfoObj[] = [];
             switch (moduleName) {
