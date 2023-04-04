@@ -1,63 +1,69 @@
-// LINT_TAG 347E602D22064A7B8999C10B95EF4FADB1D1AE3B4D51C21102FC3CA4064BFD3
-'use strict';
 import $log from 'hlog';
-//import TrainingManagementController from '../../trainingManagement.controller';
-import ComponentController from '../../../components.controller';
+import lodash from 'lodash';
+import { AfterViewInit, Component, OnDestroy, OnInit } from "@angular/core";
+import { TmPersonnelToSkillRelationCommonController } from "./tmPersonnelToSkillRelationCommon.controller";
+import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
+import { ExtendedPersonnelToSkillRelationObject, TmPersonnelToSkillRelationDomain } from "./tmPersonnelToSkillRelation.domain";
+import { TmPersonnelToSkillRelationService } from "./tmPersonnelToSkillRelation.service";
+import { MessageDialogBoxAngularService } from '../../../messageDialogBoxAngular/messageDialogBoxAngular.service';
+import { showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
+import { BaseRequestDTO } from 'src/sm_client/app/common/dataservice/dto/baseRequestDTO.model';
 
-class TmPersonnelToSkillRelationController extends ComponentController {
-    constructor ( name, dataService, tmpersonneltoskillrelationdomain, tmpersonneltoskillrelationservice, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService ) {
-        super( name, dataService, $state, $q, $scope, tmpersonneltoskillrelationdomain );
-        this.domain = tmpersonneltoskillrelationdomain;
+@Component({
+    selector: 'tm-personnel-to-skill-relation',
+    templateUrl: './tmPersonnelToSkillRelation.html'
+})
+export class TmPersonnelToSkillRelationComponent extends TmPersonnelToSkillRelationCommonController implements OnInit, OnDestroy, AfterViewInit {
+    messageDialogBoxService: MessageDialogBoxAngularService;
+    warningYesNoMessage: string;
+    softWarningMessageClickYes: Function;
+
+    constructor(public tmPersonnelToSkillRelationService: TmPersonnelToSkillRelationService, 
+        public domain: TmPersonnelToSkillRelationDomain, 
+        public tipSharedService: TipSharedService) {
+        super('tmpersonneltoskillrelation', tmPersonnelToSkillRelationService, domain, tipSharedService);
+    }
+
+    ngOnInit(): void {
+        super.onInit();
         if (!this.domain.startMs) {
-            this.domain.startMs = dataService.getStartMs();
+            this.domain.startMs = this.tipSharedService.angularDataService.getStartMs();
         }
-        this.Scope = $scope.vm;
-        this.timeout = $timeout;
-        this.parentScope = $scope;
-        this.dataService = dataService;
-        this.userData = this.dataService.getUser().getUserData();
-        this.tmpersonneltoskillrelationservice = tmpersonneltoskillrelationservice;
-        this.messageDialogBoxService = messageDialogBoxService;
-        this.vari = this.dataService.returnLanguage();
+        this.userData = this.tipSharedService.angularDataService.getUser().getUserData();
+        this.messageDialogBoxService = this.tipSharedService.messageDialogBoxAngularService;
+        this.vari = this.tipSharedService.angularDataService.returnLanguage();
         this.domain.allAttachmentBarSettings = [];
 
-        if ( !this.vari ) {
-            this.initLanguage( $timeout );
+        if (!this.vari) {
+            this.initLanguage();
         }
-
-        let self = this;
-        $scope.$on('UPDATE_LANG', function ( ) {
-            self.vari = self.dataService.returnLanguage();
-        });
-        $scope.$on('tip:logout', ( ) => {
-            $log.info("TmClassSchedulingController tip:logout");
-            this.removeOrAddListeners(false);
-            var doLogout = this.cleanup("tip:logout");
-            if ( angular.isUndefined(doLogout) ) {
-                doLogout = true;
-            }
-            if (doLogout) {
-                this.logout(true);
-            } else {
-                this.springlogout();
-            }
+        this.tipSharedService.rootScope.$on('UPDATE_LANG', () => {
+            this.vari = this.tipSharedService.angularDataService.returnLanguage();
         });
 
         this.loadTmPwAdmin();
         super.activate();
     }
 
+    ngOnDestroy(): void {
+        super.onDestroy();
+    }
+
+    ngAfterViewInit(): void {
+    }
+
+    
     loadTmPwAdmin() {
         if (!this.domain.tmPwadmin || !this.domain.tmPwadmin.businessUnit) {
-            let params = {
+            let params: BaseRequestDTO = {
                 "businessUnit": this.userData.businessUnit
             };
-            this.dataService.getTmPwadmin(params).then(data =>{
-                if (data.data.message) {
-                    this.warningMessage = data.data.message;
-                    angular.element("#tmPersonnelToSkillRelParentWarningModal").modal("show");
+            this.tmPersonnelToSkillRelationService.getTmPwadmin(params).subscribe(data =>{
+                if (data.message) {
+                    this.warningMessage = data.message;
+                    showModal("#tmPersonnelToSkillRelParentWarningModal");
                 } else {
-                    this.domain.tmPwadmin = data.data.tmPwadmin;
+                    this.domain.tmPwadmin = data.tmPwadmin;
                 }
             });
         }
@@ -67,17 +73,17 @@ class TmPersonnelToSkillRelationController extends ComponentController {
         return this.domain.saveDataDisable;
     }
 
-    setRecord ( record, scope ) {
+    setRecord(record: ExtendedPersonnelToSkillRelationObject) {
         // this.domain.modifiedCritRecord = null;
         this.domain.selectedListRow = record;
-        this.domain.originalRecord = angular.copy(this.domain.selectedListRow);
+        this.domain.originalRecord = lodash.cloneDeep(this.domain.selectedListRow);
         this.domain.recordCreationInProcess = false;
         this.domain.dataChanged = false;
         this.domain.deleteDisable =  false;
         this.domain.createNewDisable =  false;
         this.domain.saveDataDisable = true;
         // this.domain.headerDisable = false;
-        this.scope.$broadcast( 'RECORD_CHANGED_OR_SAVED_OR_CANCELED' );
+        this.domain.dispatchEvent( 'RECORD_CHANGED_OR_SAVED_OR_CANCELED' );
     }
 
     // Navigation
@@ -86,7 +92,7 @@ class TmPersonnelToSkillRelationController extends ComponentController {
         if ( !this.checkIfUnsavedDataAvailable() ) {
             if ( this.domain.currentGridResults && this.domain.currentGridResults.length > 1 && this.domain.currentTmPersonalToSkillRelationRecordIndex > 0 ) {
                 this.domain.currentTmPersonalToSkillRelationRecordIndex--;
-                this.setRecord( this.domain.currentGridResults[this.domain.currentTmPersonalToSkillRelationRecordIndex], this.Scope );
+                this.setRecord( this.domain.currentGridResults[this.domain.currentTmPersonalToSkillRelationRecordIndex] );
             }
         }
     }
@@ -96,7 +102,7 @@ class TmPersonnelToSkillRelationController extends ComponentController {
         if ( !this.checkIfUnsavedDataAvailable() ) {
             if ( this.domain.currentGridResults && this.domain.currentGridResults.length > 1 && this.domain.currentTmPersonalToSkillRelationRecordIndex < this.domain.currentGridResults.length - 1 ) {
                 this.domain.currentTmPersonalToSkillRelationRecordIndex++;
-                this.setRecord( this.domain.currentGridResults[this.domain.currentTmPersonalToSkillRelationRecordIndex], this.Scope );
+                this.setRecord( this.domain.currentGridResults[this.domain.currentTmPersonalToSkillRelationRecordIndex] );
             }
         }
     }
@@ -106,7 +112,7 @@ class TmPersonnelToSkillRelationController extends ComponentController {
         if ( !this.checkIfUnsavedDataAvailable() ) {
             if ( this.domain.currentGridResults && this.domain.currentGridResults.length > 1 ) {
                 this.domain.currentTmPersonalToSkillRelationRecordIndex = 0;
-                this.setRecord( this.domain.currentGridResults[this.domain.currentTmPersonalToSkillRelationRecordIndex], this.Scope );
+                this.setRecord( this.domain.currentGridResults[this.domain.currentTmPersonalToSkillRelationRecordIndex] );
             }
         }
     }
@@ -116,19 +122,19 @@ class TmPersonnelToSkillRelationController extends ComponentController {
         if ( !this.checkIfUnsavedDataAvailable() ) {
             if ( this.domain.currentGridResults && this.domain.currentGridResults.length > 1 ) {
                 this.domain.currentTmPersonalToSkillRelationRecordIndex = this.domain.currentGridResults.length - 1;
-                this.setRecord( this.domain.currentGridResults[this.domain.currentTmPersonalToSkillRelationRecordIndex], this.Scope );
+                this.setRecord( this.domain.currentGridResults[this.domain.currentTmPersonalToSkillRelationRecordIndex] );
             }
         }
     }
 
     deleteWarning() {
         this.warningYesNoMessage = this.vari[0].DELETE_RECORD_CONFIRM;
-        angular.element( "#tmSkillLevelYesNoParentWarningModal" ).modal( "show" );
+        showModal( "#tmSkillLevelYesNoParentWarningModal" );
         this.softWarningMessageClickYes = this.deleteRecord;
     }
 
     deleteRecord() {
-        this.saveDataToDb(true, false);
+        // this.saveDataToDb(true, false); TODO:
     }
 
     allowPrev () {
@@ -137,14 +143,6 @@ class TmPersonnelToSkillRelationController extends ComponentController {
 
     allowNext () {
         return ( !this.domain.dataChanged && this.domain.currentGridResults && this.domain.saveDataDisable && this.domain.currentTmPersonalToSkillRelationRecordIndex < ( this.domain.currentGridResults.length - 1 ) ) ? true : false;
-    }
-
-    isTmSkillRelationByPersonnelViewOnly() {
-        let isViewOnly = false;
-        if (this.domain.accessType != 'E' || !this.domain.selectedListRow || this.domain.selectedListRow.businessUnit != this.userData.businessUnit) {
-            isViewOnly = true;
-        }
-        return isViewOnly;
     }
 
     validateData() {
@@ -160,7 +158,7 @@ class TmPersonnelToSkillRelationController extends ComponentController {
 
         if (this.warningMessage) {
             isValid = false;
-            angular.element( "#tmPersonnelToSkillRelParentWarningModal" ).modal( "show" );
+            showModal( "#tmPersonnelToSkillRelParentWarningModal" );
         }
         return isValid;
     }
@@ -173,5 +171,3 @@ class TmPersonnelToSkillRelationController extends ComponentController {
         return false;
     }
 }
-
-export default TmPersonnelToSkillRelationController;

@@ -1,29 +1,49 @@
-// LINT_TAG 8930392151DD7CE6CA1BCDCA519AC264B79B9C55A8C15C8F9E75009DD18630F5
-'use strict';
+import { Injectable } from "@angular/core";
+import { map } from "rxjs/operators";
+import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
+import { MemoRequestDTO } from "src/sm_client/app/common/dataservice/dto/memoRequestDTO.model";
+import { PersonnelToSkillRelationSaveUpdateDelRequestDTO } from "src/sm_client/app/common/dataservice/dto/personnelToSkillRelationSaveUpdateDelRequestDTO.model";
+import { SkillRelationListByPersonnelCommonRequestDTO } from "src/sm_client/app/common/dataservice/dto/skillRelationListByPersonnelCommonRequestDTO.model";
+import { TipGridColumn } from "src/sm_client/app/components/tipBasicComponents/grid/grid.types";
 
-class tmSkillRelationListService {
-    constructor ( dataService ) {
-        this.dataService = dataService;
+@Injectable({
+    providedIn: 'root'
+})
+export class TmSkillRelationListService {
+    constructor(private angularDataService: AngularDataService) {}
+
+    getSkillLevelListByPersonnel(params: SkillRelationListByPersonnelCommonRequestDTO) {
+        return this.angularDataService.getSkillLevelListByPersonnel(params).pipe(
+            map(res => res.body)
+        );
     }
 
-    getSkillLevelListByPersonnel(request) {
-        return this.dataService.getSkillLevelListByPersonnel(request).then(result => result.data);
+    saveUpdateDeletePersonnelToSkillRel(params: PersonnelToSkillRelationSaveUpdateDelRequestDTO) {
+        return this.angularDataService.saveUpdateDeletePersonnelToSkillRel(params).pipe(
+            map(res => res.body)
+        );
     }
 
-    saveUpdateDeletePersonnelToSkillRel(request) {
-        return this.dataService.saveUpdateDeletePersonnelToSkillRel(request).then(result => result.data);
+    getSkillToEmpTestList(params: SkillRelationListByPersonnelCommonRequestDTO) {
+        return this.angularDataService.getSkillToEmpTestList(params).pipe(
+            map(res => res.body)
+        );
     }
 
-    getSkillToEmpTestList(request) {
-        return this.dataService.getSkillToEmpTestList(request).then(result => result.data);
+    getTmEmptToSkillHistoryList(params: SkillRelationListByPersonnelCommonRequestDTO) {
+        return this.angularDataService.getTmEmptToSkillHistoryList(params).pipe(
+            map(res => res.body)
+        );
+    }
+    
+    getMemo(params: MemoRequestDTO) {
+        return this.angularDataService.getMemo(params).pipe(
+            map(res => res.body)
+        );
     }
 
-    getTmEmptToSkillHistoryList(request) {
-        return this.dataService.getTmEmptToSkillHistoryList(request).then(result => result.data);
-    }
-
-    getListGridColumns(lang, viewOnly) {
-        let columns = [
+    getListGridColumns(lang, viewOnly: boolean): TipGridColumn[] {
+        let columns: TipGridColumn[] = [
             {
                 "alignment":          'center',
                 "dataField":          'skillReq',
@@ -33,9 +53,9 @@ class tmSkillRelationListService {
                     let cellvalue = (data.skillReq == "T" || data.skillReq == true) ? true : false;
                     return cellvalue;
                 },
-                "setCellValue": function (rowData, value) {
+                "setCellValue": function (rowData, value, currentRowData) {
                     var newValue = (value == true ? 'T' : "F") ;
-                    this.defaultSetCellValue(rowData, newValue);
+                    this.defaultSetCellValue(rowData, newValue, currentRowData);
                 },
                 "allowEditing": !viewOnly
             },
@@ -44,7 +64,9 @@ class tmSkillRelationListService {
                 "dataField":    'skillLevel',
                 "dataType":     'string',
                 "caption":      lang.SKILL_LEVEL,
-                "allowEditing": !viewOnly
+                "allowEditing": !viewOnly,
+                "cellTemplate": 'skillLevelViewTemplate',
+                "editCellTemplate": 'skillLevelEditTemplate'
             },
             {
                 "alignment":    'center',
@@ -176,8 +198,8 @@ class tmSkillRelationListService {
         return columns;
     }
 
-    getTestResultListGridColumns(lang) {
-        let columns = [
+    getTestResultListGridColumns(lang): TipGridColumn[] {
+        let columns: TipGridColumn[] = [
             {
                 "alignment": 'center',
                 "dataField": 'classId',
@@ -255,11 +277,4 @@ class tmSkillRelationListService {
         ];
         return columns;
     }
-
-    static factory ( dataService ) {
-        return new tmSkillRelationListService( dataService );
-    }
 }
-
-tmSkillRelationListService.factory.$inject = [ 'dataService' ];
-export default tmSkillRelationListService;

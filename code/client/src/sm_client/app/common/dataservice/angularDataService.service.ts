@@ -2809,6 +2809,10 @@ import { GtUpdateCaliResultsRequestDTO } from './dto/gtUpdateCaliResultsRequestD
 import { GtProcCalibResultsResponseDTO } from './dto/gtProcCalibResultsResponseDTO.model';
 import { GtPrevMaintSchedulingResponseDTO } from './dto/gtPrevMaintSchedulingResponseDTO.model';
 import { TcmHostInventoryListResponseDTO } from './dto/tcmHostInventoryListResponseDTO.model';
+import { PersonnelToSkillRelationQueryResponseDTO } from './dto/personnelToSkillRelationQueryResponseDTO.model';
+import { PersonnelToSkillRelationSaveUpdateDelRequestDTO } from './dto/personnelToSkillRelationSaveUpdateDelRequestDTO.model';
+import { SkillsTestResultsResponseDTO } from './dto/skillsTestResultsResponseDTO.model';
+import { EmployeeToSkillRelationHistoryResponseDTO } from './dto/employeeToSkillRelationHistoryResponseDTO.model';
 
 
 const HTTP = new WeakMap();
@@ -12262,5 +12266,24 @@ getSecGrpToRskTypeRelList(params: SecGrpRelListRequestDTO) {
         return this.doPut<TcmHostInventoryListResponseDTO>('tcm/getHostInventoryList', params);
     }
 
+    queryPersonnelToSkillRel(params: QueryRequestDTO) {
+        return this.doPut<PersonnelToSkillRelationQueryResponseDTO>('tm/queryPersonnelToSkillRel', params);
+    }
+
+    getSkillLevelListByPersonnel(params: SkillRelationListByPersonnelCommonRequestDTO) {
+        return this.doPut<SkillRelationRecordsListResponseDTO>('tm/getSkillLevelListByPersonnel', params);
+    }
+
+    saveUpdateDeletePersonnelToSkillRel(params: PersonnelToSkillRelationSaveUpdateDelRequestDTO) {
+        return this.doPut<BaseDTO>('tm/saveUpdateDeletePersonnelToSkillRel', params);
+    }
+
+    getSkillToEmpTestList(params: SkillRelationListByPersonnelCommonRequestDTO) {
+        return this.doPut<SkillsTestResultsResponseDTO>('tm/getSkillToEmpTestList', params);
+    }
+
+    getTmEmptToSkillHistoryList(params: SkillRelationListByPersonnelCommonRequestDTO) {
+        return this.doPut<EmployeeToSkillRelationHistoryResponseDTO>('tm/tmEmptToSkillHistoryList', params);
+    }
 }
 
