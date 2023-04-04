@@ -136,6 +136,10 @@ import org.springframework.web.bind.annotation.RestController;
 import javax.servlet.ServletContext;
 import javax.servlet.http.HttpServletRequest;
 import java.util.List;
+import com.tiptech.tipqadatamodel.dto.MenuItemDTO;
+import javax.servlet.http.HttpSession;
+import java.util.Map;
+import com.tiptech.tipqadatamodel.util.StringHelper;
 
 import static org.springframework.http.MediaType.APPLICATION_FORM_URLENCODED_VALUE;
 
@@ -175,17 +179,27 @@ public class AuditController {
     
     @Autowired
     AuditReportService auditReportService;
+
+    @Autowired
+    private HttpSession httpSession;
     
     public AuditController() {
     }
-    
+
+
     @LoggableProcessScreen
     @RequestMapping(value = "/audit/getAuditIdentification", method = RequestMethod.PUT)
     public @ResponseBody AuditIdentificationResponseDTO getAuditIdentification(@RequestBody AuditIdentificationRequestDTO req){
         AuditIdentificationResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
         try {
-            if (req != null && req.validate()) {
-                response = auditService.getAuditIdentification(req, true);
+            String[] menuAccessMapValues = { "AMfrmAMAudit384" };
+            if (StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (req != null && req.validate()) {
+                    response = auditService.getAuditIdentification(req, true);
+                }
+            } else {
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             System.out.println(req.toString());
@@ -200,9 +214,15 @@ public class AuditController {
     @RequestMapping(value = "/audit/queryAuditList", method = RequestMethod.PUT)
     public @ResponseBody AuditListResponseDTO queryAuditList(@RequestBody QueryRequestDTO req) {
         AuditListResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
         try {
-            if (req != null && req.validate()) {
-                response = auditService.queryAuditList(req);
+            String[] menuAccessMapValues = { "AMfrmAMAudit384" };
+            if (StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (req != null && req.validate()) {
+                    response = auditService.queryAuditList(req);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Throwable e) {
             response = new AuditListResponseDTO();
@@ -236,9 +256,15 @@ public class AuditController {
     @RequestMapping(value = "/audit/getAuditResult", method = RequestMethod.PUT)
     public @ResponseBody SavedCriteriaListResponseDTO getAuditResult(@RequestBody SavedCriteriaListRequestDTO req){
         SavedCriteriaListResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
         try {
-            if (req != null && req.validate()) {
-                response = auditService.getCriteria(req);
+            String[] menuAccessMapValues = { "AMfrmAMAudit384" };
+            if (StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (req != null && req.validate()) {
+                    response = auditService.getCriteria(req);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             response = new SavedCriteriaListResponseDTO();
@@ -252,9 +278,15 @@ public class AuditController {
     @RequestMapping(value = "/audit/addAuditResult", method = RequestMethod.PUT)
     public @ResponseBody CriteriaDetailsResponseDTO addAuditResult(@RequestBody AuditResultAddRequestDTO req){
         CriteriaDetailsResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
         try {
-            if (req != null && req.validate()) {
-                response = auditService.addAuditResult(req);
+            String[] menuAccessMapValues = { "AMfrmAMAudit384" };
+            if (StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (req != null && req.validate()) {
+                    response = auditService.addAuditResult(req);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             response = new CriteriaDetailsResponseDTO();
@@ -268,9 +300,15 @@ public class AuditController {
     @RequestMapping(value = "audit/updateBlankResult", method = RequestMethod.PUT)
     public @ResponseBody AuditSaveResponseDTO updateBlankResult(@RequestBody UpdateBlankResultRequestDTO req){
         AuditSaveResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
         try {
-            if (req != null && req.validate()) {
-                response = auditService.updateBlankResult(req);
+            String[] menuAccessMapValues = { "AMfrmAMAudit384" };
+            if (StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (req != null && req.validate()) {
+                    response = auditService.updateBlankResult(req);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             response = new AuditSaveResponseDTO();
@@ -284,9 +322,15 @@ public class AuditController {
     @RequestMapping(value = "audit/deleteBlankResult", method = RequestMethod.PUT)
     public @ResponseBody SuccessDTO deleteBlankResult(@RequestBody DeleteBlankResultRequestDTO req){
         SuccessDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
         try {
-            if (req != null && req.validate()) {
-                response = auditService.deleteBlankResult(req);
+            String[] menuAccessMapValues = { "AMfrmAMAudit384" };
+            if (StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (req != null && req.validate()) {
+                    response = auditService.deleteBlankResult(req);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             response = new SuccessDTO();
@@ -300,15 +344,21 @@ public class AuditController {
     @RequestMapping(value = "/audit/updateCriteria", method = RequestMethod.PUT)
     public @ResponseBody AuditSaveResponseDTO updateCriteria(@RequestBody UpdateCriteriaRequestDTO req, HttpServletRequest request){
         AuditSaveResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
         try {
-            if (req != null && req.validate()) {
-                if (req.getAmsn() == 0) {
-                    response = new AuditSaveResponseDTO();
-                    response.setIsSuccess(Boolean.TRUE);
-                } else {
+            String[] menuAccessMapValues = { "AMfrmAMAudit384" };
+            if (StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (req != null && req.validate()) {
+                    if (req.getAmsn() == 0) {
+                        response = new AuditSaveResponseDTO();
+                        response.setIsSuccess(Boolean.TRUE);
+                    } else {
 
-                    response = auditService.updateCriteria(req, request.getRemoteHost());
+                        response = auditService.updateCriteria(req, request.getRemoteHost());
+                    }
                 }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             response = new AuditSaveResponseDTO();
@@ -322,9 +372,15 @@ public class AuditController {
     @RequestMapping(value = "/audit/save", method = RequestMethod.PUT)
     public @ResponseBody AuditSaveResponseDTO saveAuditRecord(@RequestBody SaveAuditRequestDTO req, HttpServletRequest request){
         AuditSaveResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
         try {
-            if (req != null && req.validate()) {
-                response = auditService.saveAudit(req, request.getRemoteHost());
+            String[] menuAccessMapValues = { "AMfrmAMAudit384" };
+            if (StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (req != null && req.validate()) {
+                    response = auditService.saveAudit(req, request.getRemoteHost());
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             response = new AuditSaveResponseDTO();
@@ -338,9 +394,15 @@ public class AuditController {
     @RequestMapping(value = "/audit/memotext", method = RequestMethod.PUT)
     public @ResponseBody MemoResponseDTO getAuditMemoText(@RequestBody MemoRequestDTO req){
         MemoResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
         try {
-            if (req != null && req.validate()) {
-                response = auditService.getMemoText(req, false);
+            String[] menuAccessMapValues = { "AMfrmAMAudit384" };
+            if (StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (req != null && req.validate()) {
+                    response = auditService.getMemoText(req, false);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             response = new MemoResponseDTO();
@@ -354,9 +416,15 @@ public class AuditController {
     @RequestMapping(value = "/audit/reassign", method = RequestMethod.PUT)
     public @ResponseBody ReassignAuditResponseDTO reassignAudit(@RequestBody ReassignAuditRequestDTO req, HttpServletRequest httpReq){
         ReassignAuditResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
         try {
-            if (req != null && req.validate()) {
-                response = auditService.reassignAudit(req, httpReq.getRemoteHost());
+            String[] menuAccessMapValues = { "AMfrmAMAudit384" };
+            if (StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (req != null && req.validate()) {
+                    response = auditService.reassignAudit(req, httpReq.getRemoteHost());
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             response = new ReassignAuditResponseDTO();
@@ -371,9 +439,14 @@ public class AuditController {
     @RequestMapping(value = "/audit/getViewableAuditTypeList", method = RequestMethod.PUT)
     public @ResponseBody AmTypeListResponseDTO getViewableAuditTypeList(@RequestBody ViewableAuditTypeListRequestDTO req){
         AmTypeListResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
         try {
-            
-            response = auditService.getAvailableAmTypeForView(req);
+            String[] menuAccessMapValues = { "AMfrmAmAuditToCrit389" };
+            if (StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                response = auditService.getAvailableAmTypeForView(req);
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
+            }
             
         } catch (Exception e) {
             response = new AmTypeListResponseDTO();
@@ -387,9 +460,15 @@ public class AuditController {
     @RequestMapping(value = "/audit/getAvailableAuditTypes", method = RequestMethod.PUT)
     public @ResponseBody AmTypeListResponseDTO getAvailableAuditTypes(@RequestBody AuditTypesRequestDTO req){
         AmTypeListResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
         try {
-            if (req != null && req.validate()) {
-                response = auditService.getAvailableAmTypeForEdit(req.getBusinessUnit());
+            String[] menuAccessMapValues = { "AMfrmAmType472" };
+            if (StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (req != null && req.validate()) {
+                    response = auditService.getAvailableAmTypeForEdit(req.getBusinessUnit());
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             response = new AmTypeListResponseDTO();
@@ -403,9 +482,15 @@ public class AuditController {
     @RequestMapping(value = "/audit/getAuditTypeHistory", method = RequestMethod.PUT)
     public @ResponseBody AmTypeListResponseDTO getAuditTypeHistory(@RequestBody AuditTypeHistoryRequestDTO req){
         AmTypeListResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
         try {
-            if (req != null && req.validate()) {
-                response = auditService.getAuditTypeHistory(req);
+            String[] menuAccessMapValues = { "AMfrmAmType472" };
+            if (StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (req != null && req.validate()) {
+                    response = auditService.getAuditTypeHistory(req);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             response = new AmTypeListResponseDTO();
@@ -419,9 +504,15 @@ public class AuditController {
     @RequestMapping(value = "/audit/lock", method = RequestMethod.PUT)
     public @ResponseBody RecordLockingResponseDTO lockAudit(@RequestBody AuditIdentificationRequestDTO aRequest) {
         RecordLockingResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
         try {
-            if (aRequest != null && aRequest.validate()) {
-                return recordLockingService.lockRecord(aRequest.getAmSn(), "AM", aRequest.getLoginId(), aRequest.getBusinessUnit(), false);
+            String[] menuAccessMapValues = { "AMfrmAMAudit384" };
+            if (StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (aRequest != null && aRequest.validate()) {
+                    return recordLockingService.lockRecord(aRequest.getAmSn(), "AM", aRequest.getLoginId(), aRequest.getBusinessUnit(), false);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
@@ -437,9 +528,15 @@ public class AuditController {
     @RequestMapping(value = "/audit/unlock", method = RequestMethod.PUT)
     public @ResponseBody RecordLockingResponseDTO unlockAudit(@RequestBody AuditIdentificationRequestDTO aRequest) {
         RecordLockingResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
         try {
-            if (aRequest != null && aRequest.validate()) {
-                return recordLockingService.unLockRecord(aRequest.getAmSn(), "AM", aRequest.getLoginId(), aRequest.getBusinessUnit());
+            String[] menuAccessMapValues = { "AMfrmAMAudit384" };
+            if (StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (aRequest != null && aRequest.validate()) {
+                    return recordLockingService.unLockRecord(aRequest.getAmSn(), "AM", aRequest.getLoginId(), aRequest.getBusinessUnit());
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
@@ -455,12 +552,19 @@ public class AuditController {
     @RequestMapping(value = "/audit/cleanup", method = RequestMethod.PUT)
     public @ResponseBody AuditSaveResponseDTO auditCleanup(@RequestBody SaveAuditRequestDTO aRequest, HttpServletRequest request) {
         AuditSaveResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = { "AMfrmAMAudit384" };
         try {
-            if (aRequest != null && aRequest.validate()) {
-                UserLoginRequestDTO userLoginRequestDTO = new UserLoginRequestDTO();
-                userLoginRequestDTO.setLoginId(aRequest.getLoginId());
-                userLoginRequestDTO.setBusinessUnit(aRequest.getBusinessUnit());
-                userService.logout(userLoginRequestDTO, request.getRemoteHost(), context.getRealPath(""), EnumTypes.APPLICATION_ID.SQM.toString(), false, request.getSession().getId());
+
+            if (StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (aRequest != null && aRequest.validate()) {
+                    UserLoginRequestDTO userLoginRequestDTO = new UserLoginRequestDTO();
+                    userLoginRequestDTO.setLoginId(aRequest.getLoginId());
+                    userLoginRequestDTO.setBusinessUnit(aRequest.getBusinessUnit());
+                    userService.logout(userLoginRequestDTO, request.getRemoteHost(), context.getRealPath(""), EnumTypes.APPLICATION_ID.SQM.toString(), false, request.getSession().getId());
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
@@ -470,8 +574,12 @@ public class AuditController {
             return response;
         }        
         try {
-            if (aRequest != null && aRequest.validate()) {
-                response = auditService.saveAudit(aRequest, request.getRemoteHost());
+            if (StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (aRequest != null && aRequest.validate()) {
+                    response = auditService.saveAudit(aRequest, request.getRemoteHost());
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             response = new AuditSaveResponseDTO();
@@ -480,8 +588,12 @@ public class AuditController {
             return response;
         }
         try {
-            if (aRequest != null && aRequest.validate()) {
-                recordLockingService.unLockRecord(aRequest.getAmSn(), "AM", aRequest.getLoginId(), aRequest.getBusinessUnit());
+            if (StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (aRequest != null && aRequest.validate()) {
+                    recordLockingService.unLockRecord(aRequest.getAmSn(), "AM", aRequest.getLoginId(), aRequest.getBusinessUnit());
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
@@ -497,12 +609,18 @@ public class AuditController {
     @RequestMapping(value = "/audit/unlockLogout", method = RequestMethod.PUT)
     public @ResponseBody AuditSaveResponseDTO auditUnlockLogout(@RequestBody SaveAuditRequestDTO aRequest, HttpServletRequest request) {
         AuditSaveResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = { "AMfrmAMAudit384" };
         try {
-            if (aRequest != null && aRequest.validate()) {
-                UserLoginRequestDTO userLoginRequestDTO = new UserLoginRequestDTO();
-                userLoginRequestDTO.setLoginId(aRequest.getLoginId());
-                userLoginRequestDTO.setBusinessUnit(aRequest.getBusinessUnit());
-                userService.logout(userLoginRequestDTO, request.getRemoteHost(), context.getRealPath(""), EnumTypes.APPLICATION_ID.SQM.toString(), false, request.getSession().getId());
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)){
+                if (aRequest != null && aRequest.validate()) {
+                    UserLoginRequestDTO userLoginRequestDTO = new UserLoginRequestDTO();
+                    userLoginRequestDTO.setLoginId(aRequest.getLoginId());
+                    userLoginRequestDTO.setBusinessUnit(aRequest.getBusinessUnit());
+                    userService.logout(userLoginRequestDTO, request.getRemoteHost(), context.getRealPath(""), EnumTypes.APPLICATION_ID.SQM.toString(), false, request.getSession().getId());
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
@@ -512,8 +630,12 @@ public class AuditController {
         }
 
         try {
-            if (aRequest != null && aRequest.validate()) {
-                recordLockingService.unLockRecord(aRequest.getAmSn(), "AM", aRequest.getLoginId(), aRequest.getBusinessUnit());
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (aRequest != null && aRequest.validate()) {
+                    recordLockingService.unLockRecord(aRequest.getAmSn(), "AM", aRequest.getLoginId(), aRequest.getBusinessUnit());
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
@@ -528,9 +650,15 @@ public class AuditController {
     @RequestMapping(value = "/audit/getCommodityList", method = RequestMethod.PUT)
     public @ResponseBody GetCommodityCodesResponseDTO getCommodityCodeList(@RequestBody GetCommodityCodesRequestDTO aRequest) {
         GetCommodityCodesResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"AMfrmAmCommodityToCriteria389", "MDfrmItemMaster953", "IPfrmIpCommodityToCriteria121"};
         try {
-            if (aRequest != null) {
-                response = auditService.getCommodityCodeList(aRequest);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (aRequest != null) {
+                    response = auditService.getCommodityCodeList(aRequest);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
@@ -545,9 +673,15 @@ public class AuditController {
     @RequestMapping(value = "/audit/getAmCommtoCommonCritRelList", method = RequestMethod.PUT)
     public @ResponseBody GetAmCommodityCodeToCommonCritListResponseDTO getCommodityToCommonCritRelationList(@RequestBody GetAmCommodityCodeToCommonCritListRequestDTO request) {
         GetAmCommodityCodeToCommonCritListResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"AMfrmAmCommodityToCriteria389"};
         try {
-            if (request != null && request.validate()) {
-                response = auditService.getActivatedAndOrDeactivatedCommodityToCommonCritRelList(request);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (request != null && request.validate()) {
+                    response = auditService.getActivatedAndOrDeactivatedCommodityToCommonCritRelList(request);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
@@ -561,6 +695,7 @@ public class AuditController {
     
     @RequestMapping(value = "/audit/getAMCommonCriteria", method = RequestMethod.PUT)
     public @ResponseBody GetAuditCommonCriteriaListResponseDTO getAMCommonCriteria() {
+        //This end point is not being called from front-end
         GetAuditCommonCriteriaListResponseDTO response = null;
         try {
             response = auditService.getAMCommonCriteria();
@@ -577,9 +712,15 @@ public class AuditController {
     @RequestMapping(value = "/audit/getAmCommonCriteriaList", method = RequestMethod.PUT)
     public @ResponseBody GetAuditCommonCriteriaListResponseDTO getAmCommonCritRelationList(@RequestBody GetAuditCommonCriteriaListRequestDTO request) {
         GetAuditCommonCriteriaListResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"AMfrmAmCommodityToCriteria389"};
         try {
-            if (request != null && request.validate()) {
-                response = auditService.getAmCommonCriteriaList(request);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (request != null && request.validate()) {
+                    response = auditService.getAmCommonCriteriaList(request);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
@@ -594,9 +735,15 @@ public class AuditController {
     @RequestMapping(value = "/audit/getAmSpecificCriteriaList", method = RequestMethod.PUT)
     public @ResponseBody GetAmSpecificCriteriaListResponseDTO getAmSpecificCriteriaList(@RequestBody GetAmSpecificCriteriaListRequestDTO request) {
         GetAmSpecificCriteriaListResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"AMfrmAmCriteria389"};
         try {
-            if (request != null && request.validate()) {
-                response = auditService.getAmSpecificCriteriaList(request);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (request != null && request.validate()) {
+                    response = auditService.getAmSpecificCriteriaList(request);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
@@ -611,9 +758,15 @@ public class AuditController {
     @RequestMapping(value = "/audit/updateAmCommonCriteria", method = RequestMethod.PUT)
     public @ResponseBody AuditCommonCriteriaUpdateResponseDTO updateAmCommonCriteria(@RequestBody AuditCommonCriteriaUpdateRequestDTO request) {
         AuditCommonCriteriaUpdateResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"AMfrmAmCommCrit389"};
         try {
-            if (request != null && request.validate()) {
-                response = auditService.updateAmCommonCriteria(request);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (request != null && request.validate()) {
+                    response = auditService.updateAmCommonCriteria(request);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
@@ -628,9 +781,15 @@ public class AuditController {
     @RequestMapping(value = "/audit/updateAmSpecificCriteria", method = RequestMethod.PUT)
     public @ResponseBody AuditSpecificCriteriaUpdateResponseDTO updateAmSpecificCriteria(@RequestBody AuditSpecificCriteriaUpdateRequestDTO request) {
         AuditSpecificCriteriaUpdateResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"AMfrmAmCriteria389"};
         try {
-            if (request != null && request.validate()) {
-                response = auditService.updateAmSpecificCriteria(request);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (request != null && request.validate()) {
+                    response = auditService.updateAmSpecificCriteria(request);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
@@ -641,13 +800,19 @@ public class AuditController {
         }   
         return response;
     }
-    
+    //marker from here
     @RequestMapping(value = "/audit/getAmCommonCriteriaHist", method = RequestMethod.PUT)
     public @ResponseBody GetAuditCommonCriteriaListResponseDTO getAmCommonCriteriaHist(@RequestBody AmCommonCriteriaHistRequestDTO request) {
         GetAuditCommonCriteriaListResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"AMfrmAmCommCrit389"};
         try {
-            if (request != null && request.validate()) {
-                response = auditService.getAmCommonCriteriaHist(request);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (request != null && request.validate()) {
+                    response = auditService.getAmCommonCriteriaHist(request);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
@@ -662,9 +827,15 @@ public class AuditController {
     @RequestMapping(value = "/audit/getAmSpecificCriteriaHist", method = RequestMethod.PUT)
     public @ResponseBody GetAuditSpecificCriteriaListResponseDTO getAmSpecificCriteriaHist(@RequestBody AmSpecificCriteriaHistRequestDTO request) {
         GetAuditSpecificCriteriaListResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"AMfrmAmCriteria389"};
         try {
-            if (request != null && request.validate()) {
-                response = auditService.getAmSpecificCriteriaHist(request);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (request != null && request.validate()) {
+                    response = auditService.getAmSpecificCriteriaHist(request);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
@@ -679,9 +850,14 @@ public class AuditController {
     @RequestMapping(value = "/audit/getAmCriteriaDropDownInfo", method = RequestMethod.PUT)
     public @ResponseBody AuditCriteriaDropDownInfoResponseDTO getAmCriteriaDropDownInfo() {
         AuditCriteriaDropDownInfoResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"AMfrmAmCriteria389", "AMfrmAmCommCrit389"};
         try {
-            response = auditService.getAmCriteriaDropDownInfo();
-            
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                response = auditService.getAmCriteriaDropDownInfo();
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
+            }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
             response = new AuditCriteriaDropDownInfoResponseDTO();
@@ -695,9 +871,15 @@ public class AuditController {
     @RequestMapping(value = "/audit/amCommToCommonCritSaveOrUpdate", method = RequestMethod.PUT)
     public @ResponseBody AmCommToCritSaveOrUpdateRequestDTO amCommodityToCommonCritSaveOrUpdate(@RequestBody AmCommToCritSaveOrUpdateRequestDTO request) {
         AmCommToCritSaveOrUpdateRequestDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"AMfrmAmCommodityToCriteria389", "RIfrmRiCommodityToCriteria70"};
         try {
-            if (request != null && request.validate()) {
-                response = auditService.amCommodityToCommonCritSaveOrUpdate(request);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (request != null && request.validate()) {
+                    response = auditService.amCommodityToCommonCritSaveOrUpdate(request);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
@@ -711,9 +893,15 @@ public class AuditController {
     @RequestMapping(value = "/audit/getProcessCodeListForProcessCodesToCommonCritRel", method = RequestMethod.PUT)
     public @ResponseBody GetAmProccessCodeListResponseDTO getAmProccessCodeListList(@RequestBody GetAmProccessCodeListRequestDTO request) {
         GetAmProccessCodeListResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"AMfrmAmProcToCrit389"};
         try {
-            if (request != null && request.validate()) {
-                response = auditService.getAmProccessCodeListList(request);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (request != null && request.validate()) {
+                    response = auditService.getAmProccessCodeListList(request);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
@@ -728,9 +916,15 @@ public class AuditController {
     @RequestMapping(value = "/audit/getAmProcessToCommonCritRelList", method = RequestMethod.PUT)
     public @ResponseBody GetAmProcessCodesToCommonCritListResponseDTO getProcessToCommonCritRelationList(@RequestBody GetAmProcessCodesToCommonCritListRequestDTO request) {
         GetAmProcessCodesToCommonCritListResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"AMfrmAmProcToCrit389"};
         try {
-            if (request != null && request.validate()) {
-                response = auditService.getActivatedAndOrDeactivatedProcessToCommonCritRelList(request);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (request != null && request.validate()) {
+                    response = auditService.getActivatedAndOrDeactivatedProcessToCommonCritRelList(request);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
@@ -745,9 +939,16 @@ public class AuditController {
     @RequestMapping(value = "/audit/amProcessToCommonCritSaveOrUpdate", method = RequestMethod.PUT)
     public @ResponseBody AmProcessToCritSaveOrUpdateRequestDTO amProcessToCommonCritSaveOrUpdate(@RequestBody AmProcessToCritSaveOrUpdateRequestDTO request) {
         AmProcessToCritSaveOrUpdateRequestDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"AMfrmAmProcToCrit389"};
+        //AMfrmAmProcToCrit389
         try {
-            if (request != null && request.validate()) {
-                response = auditService.amProcessToCommonCritSaveOrUpdate(request);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (request != null && request.validate()) {
+                    response = auditService.amProcessToCommonCritSaveOrUpdate(request);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
@@ -761,9 +962,15 @@ public class AuditController {
     @RequestMapping(value = "/audit/getAuditTypeToCommonCriteriaRelList", method = RequestMethod.PUT)
     public @ResponseBody AuditTypeCommonCritResponseDTO getAuditTypeCommonCriteria(@RequestBody AuditTypeCommonCritRequestDTO request) {
         AuditTypeCommonCritResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"AMfrmAmAuditToCrit389"};
         try {
-            if (request != null && request.validate()) {
-                response = auditService.getActivatedAndOrDeactivatedAuditTypeToCommonCritRelList(request);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (request != null && request.validate()) {
+                    response = auditService.getActivatedAndOrDeactivatedAuditTypeToCommonCritRelList(request);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
@@ -777,9 +984,15 @@ public class AuditController {
     @RequestMapping(value = "/audit/amAuditTypeToCommonCritSaveOrUpdate", method = RequestMethod.PUT)
     public @ResponseBody AuditTypeCommonCritResponseDTO saveAuditTypeCommonCriteria(@RequestBody AuditTypeCommCritSaveRequestDTO request) {
         AuditTypeCommonCritResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"AMfrmAmAuditToCrit389"};
         try {
-            if (request != null && request.validate()) {
-                response = auditService.amAuditTypeToCommonCritSaveOrUpdate(request);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (request != null && request.validate()) {
+                    response = auditService.amAuditTypeToCommonCritSaveOrUpdate(request);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
@@ -793,9 +1006,15 @@ public class AuditController {
     @RequestMapping(value = "/audit/getPartGroupListForPartGroupToCommonCritRel", method = RequestMethod.PUT)
     public @ResponseBody GetPartGroupResponseDTO getPartGroupListForPartGroupToCommonCritRelation(@RequestBody GetPartGroupForAMRequestDTO aRequest) {
         GetPartGroupResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"AMfrmAmPgrpToCrit389", "RIfrmRiPgrpToCrit70"};
         try {
-            if (aRequest != null) {
-                response = auditService.getPartGroupForPartGroupToCommonInAudit(aRequest);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (aRequest != null) {
+                    response = auditService.getPartGroupForPartGroupToCommonInAudit(aRequest);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
@@ -810,9 +1029,15 @@ public class AuditController {
     @RequestMapping(value = "/audit/getAmPartGroupToCommonCritRelList", method = RequestMethod.PUT)
     public @ResponseBody GetAmPartGroupToCommonCritListResponseDTO getPartGroupToCommonCritRelationList(@RequestBody GetAmPartGroupToCommonCritListRequestDTO request) {
         GetAmPartGroupToCommonCritListResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"AMfrmAmPgrpToCrit389"};
         try {
-            if (request != null && request.validate()) {
-                response = auditService.getActivatedAndOrDeactivatedPartGroupToCommonCritRelList(request);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (request != null && request.validate()) {
+                    response = auditService.getActivatedAndOrDeactivatedPartGroupToCommonCritRelList(request);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
@@ -828,9 +1053,15 @@ public class AuditController {
     @RequestMapping(value = "/audit/amPartGroupToCommonCritSaveOrUpdate", method = RequestMethod.PUT)
     public @ResponseBody AmPartGroupToCritSaveOrUpdateRequestDTO amPartGroupToCommonCritSaveOrUpdate(@RequestBody AmPartGroupToCritSaveOrUpdateRequestDTO request) {
         AmPartGroupToCritSaveOrUpdateRequestDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"AMfrmAmPgrpToCrit389"};
         try {
-            if (request != null && request.validate()) {
-                response = auditService.amPartGroupToCommonCritSaveOrUpdate(request);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (request != null && request.validate()) {
+                    response = auditService.amPartGroupToCommonCritSaveOrUpdate(request);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
@@ -844,9 +1075,15 @@ public class AuditController {
     @RequestMapping(value = "/audit/amSchedulingGetList", method = RequestMethod.PUT)
     public @ResponseBody AuditSchedulingQueryResponseDTO amSchedulingGetList(@RequestBody AuditSchedulingQueryRequestDTO request) {
         AuditSchedulingQueryResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"AMfrmAMAudit384"};
         try {
-            if (request != null && request.validate()) {
-                response = auditService.getAuditSchedulingList(request);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (request != null && request.validate()) {
+                    response = auditService.getAuditSchedulingList(request);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
@@ -860,9 +1097,15 @@ public class AuditController {
     @RequestMapping(value = "/audit/amSchedulingTypeSelect", method = RequestMethod.PUT)
     public @ResponseBody List<AmType> amSchedulingTypeSelect(@RequestBody AuditSchedulingTypeRequestDTO request) {
         List<AmType> response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"AMfrmAMAudit384"};
         try {
-            if (request != null && request.validate()) {
-                response = auditService.getAuditSchedulingTypeSelect(request);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (request != null && request.validate()) {
+                    response = auditService.getAuditSchedulingTypeSelect(request);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
@@ -875,6 +1118,7 @@ public class AuditController {
     
     @RequestMapping(value = "/audit/amProcessCodeList", method = RequestMethod.PUT)
     public @ResponseBody ProcessCodeListDTO getProcessCodeList() {
+        //This end point is not being called from front-end
         ProcessCodeListDTO response = null;
         try {
             response = processCodeService.getProcessCodeList();
@@ -889,6 +1133,7 @@ public class AuditController {
     
     @RequestMapping(value = "/audit/amPartGroupList", method = RequestMethod.PUT)
     public @ResponseBody GetPartGroupResponseDTO getPartGroupList() {
+        //This end point is not being called from front-end
         GetPartGroupResponseDTO response = null;
         try {
             response = partGroupService.getPartGroupList();
@@ -904,9 +1149,15 @@ public class AuditController {
     @RequestMapping(value = "audit/amPassFailCodes", method = RequestMethod.PUT)
     public @ResponseBody AmPassFailCodesResponseDTO getAmPassFailCodes(@RequestBody AmPassFailCodesRequestDTO req) {
         AmPassFailCodesResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"AMfrmAmPassFailCodes398"};
         try {
-            if (req != null && req.validate()) {
-                response = auditService.getAmPassFailCodes(req);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (req != null && req.validate()) {
+                    response = auditService.getAmPassFailCodes(req);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Throwable e) {
             logger.error(e.getMessage(), e);
@@ -921,9 +1172,15 @@ public class AuditController {
     @RequestMapping(value = "audit/saveAmPassFailCode", method = RequestMethod.PUT)
     public @ResponseBody AmPassFailCodeSaveResponseDTO saveAmPassFailCode(@RequestBody AmPassFailCodeSaveRequestDTO req) {
         AmPassFailCodeSaveResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"AMfrmAmPassFailCodes398"};
         try {
-            if (req != null && req.validate()) {
-                response = auditService.saveAmPassFailCode(req);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (req != null && req.validate()) {
+                    response = auditService.saveAmPassFailCode(req);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Throwable e) {
             logger.error(e.getMessage(), e);
@@ -938,9 +1195,15 @@ public class AuditController {
     @RequestMapping(value = "audit/amObjectiveComments", method = RequestMethod.PUT)
     public @ResponseBody AmObjectiveCommentsResponseDTO getObjectiveComments(@RequestBody AmObjectiveCommentsRequestDTO req) {
         AmObjectiveCommentsResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"AMfrmAmObjectiveComments398"};
         try {
-            if (req != null && req.validate()) {
-                response = auditService.getObjectiveComments(req);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (req != null && req.validate()) {
+                    response = auditService.getObjectiveComments(req);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Throwable e) {
             logger.error(e.getMessage(), e);
@@ -955,9 +1218,15 @@ public class AuditController {
     @RequestMapping(value = "audit/saveAmObjectiveComment", method = RequestMethod.PUT)
     public @ResponseBody AmObjectiveCommentSaveResponseDTO saveAmObjectiveComment(@RequestBody AmObjectiveCommentSaveRequestDTO req) {
         AmObjectiveCommentSaveResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"AMfrmAmObjectiveComments398"};
         try {
-            if (req != null && req.validate()) {
-                response = auditService.saveAmObjectiveComment(req);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (req != null && req.validate()) {
+                    response = auditService.saveAmObjectiveComment(req);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Throwable e) {
             logger.error(e.getMessage(), e);
@@ -972,9 +1241,15 @@ public class AuditController {
     @RequestMapping(value = "/audit/saveAmAuditToCommodity", method = RequestMethod.PUT)
     public @ResponseBody AmAuditToCommSaveOrDeleteRequestDTO saveAmAuditToCommodity(@RequestBody AmAuditToCommSaveOrDeleteRequestDTO request) {
         AmAuditToCommSaveOrDeleteRequestDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"AMfrmAMAudit384"};
         try {
-            if (request != null && request.validate()) {
-                response = auditService.saveAmAuditToComm(request);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (request != null && request.validate()) {
+                    response = auditService.saveAmAuditToComm(request);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
@@ -988,9 +1263,15 @@ public class AuditController {
     @RequestMapping(value = "/audit/deleteAmAuditToCommodity", method = RequestMethod.PUT)
     public @ResponseBody AmAuditToCommSaveOrDeleteRequestDTO deleteAmAuditToCommodity(@RequestBody AmAuditToCommSaveOrDeleteRequestDTO request) {
         AmAuditToCommSaveOrDeleteRequestDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"AMfrmAMAudit384"};
         try {
-            if (request != null && request.validate()) {
-                response = auditService.deleteAmAuditToComm(request);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (request != null && request.validate()) {
+                    response = auditService.deleteAmAuditToComm(request);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
@@ -1004,9 +1285,15 @@ public class AuditController {
     @RequestMapping(value = "/audit/saveAmAuditToPartNumber", method = RequestMethod.PUT)
     public @ResponseBody AmAuditToPartNumberSaveOrDeleteRequestDTO saveAmAuditToPartNumber(@RequestBody AmAuditToPartNumberSaveOrDeleteRequestDTO request) {
         AmAuditToPartNumberSaveOrDeleteRequestDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"AMfrmAMAudit384"};
         try {
-            if (request != null && request.validate()) {
-                response = auditService.saveAmAuditToPartNumber(request);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (request != null && request.validate()) {
+                    response = auditService.saveAmAuditToPartNumber(request);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
@@ -1021,9 +1308,15 @@ public class AuditController {
     @RequestMapping(value = "/audit/deleteAmAuditToPartNumber", method = RequestMethod.PUT)
     public @ResponseBody AmAuditToPartNumberSaveOrDeleteRequestDTO deleteAmAuditToPartNumber(@RequestBody AmAuditToPartNumberSaveOrDeleteRequestDTO request) {
         AmAuditToPartNumberSaveOrDeleteRequestDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"AMfrmAMAudit384"};
         try {
-            if (request != null && request.validate()) {
-                response = auditService.deleteAmAuditToPartNumber(request);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (request != null && request.validate()) {
+                    response = auditService.deleteAmAuditToPartNumber(request);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
@@ -1038,9 +1331,15 @@ public class AuditController {
     @RequestMapping(value = "/audit/saveAmAuditToPartGroup", method = RequestMethod.PUT)
     public @ResponseBody AmAuditToPartGroupSaveOrDeleteRequestDTO saveAmAuditToPartGroup(@RequestBody AmAuditToPartGroupSaveOrDeleteRequestDTO request) {
         AmAuditToPartGroupSaveOrDeleteRequestDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"AMfrmAMAudit384"};
         try {
-            if (request != null && request.validate()) {
-                response = auditService.saveAmAuditToPartGroup(request);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (request != null && request.validate()) {
+                    response = auditService.saveAmAuditToPartGroup(request);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
@@ -1055,9 +1354,15 @@ public class AuditController {
     @RequestMapping(value = "/audit/deleteAmAuditToPartGroup", method = RequestMethod.PUT)
     public @ResponseBody AmAuditToPartGroupSaveOrDeleteRequestDTO deleteAmAuditToPartGroup(@RequestBody AmAuditToPartGroupSaveOrDeleteRequestDTO request) {
         AmAuditToPartGroupSaveOrDeleteRequestDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"AMfrmAMAudit384"};
         try {
-            if (request != null && request.validate()) {
-                response = auditService.deleteAmAuditToPartGroup(request);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (request != null && request.validate()) {
+                    response = auditService.deleteAmAuditToPartGroup(request);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
@@ -1071,9 +1376,15 @@ public class AuditController {
     @RequestMapping(value = "/audit/saveAmAuditToProcessCode", method = RequestMethod.PUT)
     public @ResponseBody AmAuditToProcessCodeSaveOrDeleteRequestDTO saveAmAuditToProcessCode(@RequestBody AmAuditToProcessCodeSaveOrDeleteRequestDTO request) {
         AmAuditToProcessCodeSaveOrDeleteRequestDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"AMfrmAMAudit384"};
         try {
-            if (request != null && request.validate()) {
-                response = auditService.saveAmAuditToProcessCode(request);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (request != null && request.validate()) {
+                    response = auditService.saveAmAuditToProcessCode(request);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
@@ -1088,9 +1399,15 @@ public class AuditController {
     @RequestMapping(value = "/audit/deleteAmAuditToProcessCode", method = RequestMethod.PUT)
     public @ResponseBody AmAuditToProcessCodeSaveOrDeleteRequestDTO deleteAmAuditToProcessCode(@RequestBody AmAuditToProcessCodeSaveOrDeleteRequestDTO request) {
         AmAuditToProcessCodeSaveOrDeleteRequestDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"AMfrmAMAudit384"};
         try {
-            if (request != null && request.validate()) {
-                response = auditService.deleteAmAuditToProcessCode(request);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (request != null && request.validate()) {
+                    response = auditService.deleteAmAuditToProcessCode(request);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
@@ -1105,9 +1422,15 @@ public class AuditController {
     @RequestMapping(value = "/audit/createOrUpdateAuditRecord", method = RequestMethod.PUT)
     public @ResponseBody CreateOrUpdateAuditRequestDTO createOrUpdateAudit(@RequestBody CreateOrUpdateAuditRequestDTO request) {
         CreateOrUpdateAuditRequestDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"AMfrmAMAudit384"};
         try {
-            if (request != null && request.validate()) {
-                response = auditService.createOrUpdateAudit(request);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (request != null && request.validate()) {
+                    response = auditService.createOrUpdateAudit(request);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
@@ -1122,10 +1445,16 @@ public class AuditController {
     @RequestMapping(value = "/audit/deleteScheduledAudit", method = RequestMethod.PUT)
     public @ResponseBody AuditListResponseDTO deleteScheduledAudit(@RequestBody AmDeleteScheduledAuditRequestDTO request) {
         AuditListResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"AMfrmAMAudit384"};
         try {
-            if (request != null && request.validate()) {
-                recordLockingService.unLockRecord(request.getAmsn(), "AM", request.getLoginID(), request.getBusinessUnit());
-                response = auditService.deleteScheduledAudit(request);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (request != null && request.validate()) {
+                    recordLockingService.unLockRecord(request.getAmsn(), "AM", request.getLoginID(), request.getBusinessUnit());
+                    response = auditService.deleteScheduledAudit(request);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Throwable e) {
             logger.error(e.getMessage(), e);
@@ -1139,9 +1468,15 @@ public class AuditController {
     @RequestMapping(value = "/audit/reactivateScheduledAudit", method = RequestMethod.PUT)
     public @ResponseBody AuditListResponseDTO reactivateScheduledAudit(@RequestBody AmReactivateScheduledAuditRequestDTO request) {
         AuditListResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"AMfrmAMAudit384"};
         try {
-            if (request != null && request.validate()) {
-                response = auditService.reactivateScheduledAudit(request);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (request != null && request.validate()) {
+                    response = auditService.reactivateScheduledAudit(request);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Throwable e) {
             logger.error(e.getMessage(), e);
@@ -1156,8 +1491,14 @@ public class AuditController {
     @RequestMapping(value = "/audit/getAmPwadmin", method = RequestMethod.PUT)
     public @ResponseBody AmPwadminDTO getAmPwadmin() {
         AmPwadminDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"AMfrmAMAudit384"};
         try {
-            response = auditService.getAmPwadmin();
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                response = auditService.getAmPwadmin();
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
+            }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
             response = new AmPwadminDTO();
@@ -1169,9 +1510,15 @@ public class AuditController {
     @RequestMapping(value = "/audit/auditInitiate", method = RequestMethod.PUT)
     public @ResponseBody CreateOrUpdateAuditRequestDTO auditInitiate(@RequestBody AuditInitiateRequestDTO request) {
         CreateOrUpdateAuditRequestDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"AMfrmAMAudit384"};
         try {
-            if (request != null && request.validate()) {
-                response = auditService.auditInitiate(request);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (request != null && request.validate()) {
+                    response = auditService.auditInitiate(request);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
@@ -1187,21 +1534,27 @@ public class AuditController {
     @RequestMapping(value = "/audit/reverseAudit", method = RequestMethod.PUT)
     public @ResponseBody AmReverseAuditResponseDTO reverseAudit(@RequestBody AmReverseAuditRequestDTO req) {
         AmReverseAuditResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"AMfrmAMAudit384"};
         try {
-            if (req != null && req.validate()) {
-                RecordLockingResponseDTO lockRes = recordLockingService.lockRecord(req.getAmsn(), "AM", req.getLoginId(), req.getBusinessUnit(), false);
-                if (lockRes.isSuccess() ) {
-                    pushNotificationService.publish("AM" + req.getAmsn()+req.getBusinessUnit(), lockRes.getLockStatus());
-                } else {
-                    response = new AmReverseAuditResponseDTO();
-                    response.setMessage("UNABLE_TO_GET_LOCK");
-                    response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
-                    return response;
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (req != null && req.validate()) {
+                    RecordLockingResponseDTO lockRes = recordLockingService.lockRecord(req.getAmsn(), "AM", req.getLoginId(), req.getBusinessUnit(), false);
+                    if (lockRes.isSuccess()) {
+                        pushNotificationService.publish("AM" + req.getAmsn() + req.getBusinessUnit(), lockRes.getLockStatus());
+                    } else {
+                        response = new AmReverseAuditResponseDTO();
+                        response.setMessage("UNABLE_TO_GET_LOCK");
+                        response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+                        return response;
+                    }
+
+                    response = auditService.reverseAudit(req);
+
+                    recordLockingService.unLockRecord(req.getAmsn(), "AM", req.getLoginId(), req.getBusinessUnit());
                 }
-
-                response = auditService.reverseAudit(req);
-
-                recordLockingService.unLockRecord(req.getAmsn(), "AM", req.getLoginId(), req.getBusinessUnit());
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
@@ -1216,21 +1569,27 @@ public class AuditController {
     @RequestMapping(value = "/am/getReport", consumes=APPLICATION_FORM_URLENCODED_VALUE, method=RequestMethod.POST)
     public ResponseEntity<byte[]> downloadReport(@ModelAttribute AmProcessReportDTO req) {
         ResponseEntity<byte[]> response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"AMfrmAMAudit384"};
         try {
-            if (req != null && req.validate()) {
-                ReportResponseDTO attachment = auditProcessReportService.generateAuditProcessReport(req);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (req != null && req.validate()) {
+                    ReportResponseDTO attachment = auditProcessReportService.generateAuditProcessReport(req);
 
-                byte[] contents = attachment.getAttachment();
+                    byte[] contents = attachment.getAttachment();
 
-                HttpHeaders headers = new HttpHeaders();
-                headers.setContentType(MediaType.APPLICATION_OCTET_STREAM);
-                String filename = attachment.getFilename();
-                headers.setContentDispositionFormData("attachment", filename);
-                headers.setCacheControl("must-revalidate, post-check=0, pre-check=0");
-                headers.add("Access-Control-Expose-Headers", "Content-Disposition");
-                //ResponseEntity<byte[]> response = new ResponseEntity<>(contents, headers, HttpStatus.OK);
-                response = new ResponseEntity<>(contents, headers, HttpStatus.OK);
-                return response;
+                    HttpHeaders headers = new HttpHeaders();
+                    headers.setContentType(MediaType.APPLICATION_OCTET_STREAM);
+                    String filename = attachment.getFilename();
+                    headers.setContentDispositionFormData("attachment", filename);
+                    headers.setCacheControl("must-revalidate, post-check=0, pre-check=0");
+                    headers.add("Access-Control-Expose-Headers", "Content-Disposition");
+                    //ResponseEntity<byte[]> response = new ResponseEntity<>(contents, headers, HttpStatus.OK);
+                    response = new ResponseEntity<>(contents, headers, HttpStatus.OK);
+                    return response;
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
@@ -1248,9 +1607,15 @@ public class AuditController {
     @RequestMapping(value = "/audit/AmTypeToCommCritAuditList", method = RequestMethod.PUT)
     public @ResponseBody AmTypeToCommCritAuditListResponseDTO AmTypeToCommCritAuditList(@RequestBody AmTypeToCommCritAuditListRequestDTO request) {
         AmTypeToCommCritAuditListResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"AMfrmAmRelationToCaRpt406", "AMfrmAuditCompletionReport406", "AMfrmAuditScheduleReport406", "AMfrmAuditScheduleCalendarReport406"};
         try {
-            if (request != null && request.validate()) {
-                response = auditService.AmTypeToCommCritAuditList(request);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (request != null && request.validate()) {
+                    response = auditService.AmTypeToCommCritAuditList(request);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
@@ -1264,6 +1629,7 @@ public class AuditController {
     
     @RequestMapping(value = "/audit/getAmTypeToCommCritList", method = RequestMethod.PUT)
     public @ResponseBody AmTypeToCommCritListResponseDTO getAmTypeToCommCritList(@RequestBody AmTypeToCommCritListRequestDTO request) {
+        //This end-point is not being called from front-end
         AmTypeToCommCritListResponseDTO response = null;
         try {
             if (request != null && request.validate()) {
@@ -1281,6 +1647,7 @@ public class AuditController {
     
     @RequestMapping(value = "/audit/updateAmTypeToCommCrit", method = RequestMethod.PUT)
     public @ResponseBody AmTypeToCommCritListResponseDTO updateAmTypeToCommCrit(@RequestBody UpdateAmTypeToCommCritRequestDTO request) {
+        //This end-point is not being called from front-end
         AmTypeToCommCritListResponseDTO response = null;
         try {
             if (request != null && request.validate()) {
@@ -1299,9 +1666,15 @@ public class AuditController {
     @RequestMapping(value = "/audit/updateAmTypeToCaType", method = RequestMethod.PUT)
     public @ResponseBody AmTypeToCaTypeListResponseDTO updateAmTypeToCaType(@RequestBody UpdateAmTypeToCaTypeRequestDTO request) {
         AmTypeToCaTypeListResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"AMfrmAmType472"};
         try {
-            if (request != null && request.validate()) {
-                response = auditService.updateAmTypeToCaType(request);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (request != null && request.validate()) {
+                    response = auditService.updateAmTypeToCaType(request);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
@@ -1316,9 +1689,15 @@ public class AuditController {
     @RequestMapping(value = "/audit/getAmTypeToCaTypeList", method = RequestMethod.PUT)
     public @ResponseBody AmTypeToCaTypeListResponseDTO getAmTypeToCaTypeList(@RequestBody AmTypeToCaTypeListRequestDTO request) {
         AmTypeToCaTypeListResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"AMfrmAmType472"};
         try {
-            if (request != null && request.validate()) {
-                response = auditService.getAmTypeToCaTypeList(request);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (request != null && request.validate()) {
+                    response = auditService.getAmTypeToCaTypeList(request);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
@@ -1333,22 +1712,27 @@ public class AuditController {
     @RequestMapping(value = "/audit/amToCaRelationReport", method = RequestMethod.PUT)
     public ResponseEntity<byte[]> amToCaRelationReport(@RequestBody AmToCaRelReportDTO req) {
         ResponseEntity<byte[]> response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"AMfrmAmRelationToCaRpt406"};
         try {
-            if (req != null && req.validate()) {
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (req != null && req.validate()) {
 
-                ReportResponseDTO attachment = auditReportService.generateAmToCaRelReport(req);
+                    ReportResponseDTO attachment = auditReportService.generateAmToCaRelReport(req);
 
-                byte[] contents = attachment.getAttachment();
+                    byte[] contents = attachment.getAttachment();
 
-                HttpHeaders headers = new HttpHeaders();
-                headers.setContentType(MediaType.APPLICATION_OCTET_STREAM);
-                String filename = attachment.getFilename();
-                headers.setContentDispositionFormData("attachment", filename);
-                headers.add("Access-Control-Expose-Headers", "Content-Disposition");
-                headers.setCacheControl("must-revalidate, post-check=0, pre-check=0");
-                response = new ResponseEntity<>(contents, headers, HttpStatus.OK);
+                    HttpHeaders headers = new HttpHeaders();
+                    headers.setContentType(MediaType.APPLICATION_OCTET_STREAM);
+                    String filename = attachment.getFilename();
+                    headers.setContentDispositionFormData("attachment", filename);
+                    headers.add("Access-Control-Expose-Headers", "Content-Disposition");
+                    headers.setCacheControl("must-revalidate, post-check=0, pre-check=0");
+                    response = new ResponseEntity<>(contents, headers, HttpStatus.OK);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
-
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
             HttpHeaders headers = new HttpHeaders();
@@ -1364,20 +1748,26 @@ public class AuditController {
     @RequestMapping(value = "/audit/auditCompletionReport", method = RequestMethod.PUT)
     public ResponseEntity<byte[]> auditCompletionReport(@RequestBody AuditCompletionReportDTO req) {
         ResponseEntity<byte[]> response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"AMfrmAuditCompletionReport406"};
         try {
-            if (req != null && req.validate()) {
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (req != null && req.validate()) {
 
-                ReportResponseDTO attachment = auditReportService.generateAuditCompletionReport(req);
+                    ReportResponseDTO attachment = auditReportService.generateAuditCompletionReport(req);
 
-                byte[] contents = attachment.getAttachment();
+                    byte[] contents = attachment.getAttachment();
 
-                HttpHeaders headers = new HttpHeaders();
-                headers.setContentType(MediaType.APPLICATION_OCTET_STREAM);
-                String filename = attachment.getFilename();
-                headers.setContentDispositionFormData("attachment", filename);
-                headers.add("Access-Control-Expose-Headers", "Content-Disposition");
-                headers.setCacheControl("must-revalidate, post-check=0, pre-check=0");
-                response = new ResponseEntity<>(contents, headers, HttpStatus.OK);
+                    HttpHeaders headers = new HttpHeaders();
+                    headers.setContentType(MediaType.APPLICATION_OCTET_STREAM);
+                    String filename = attachment.getFilename();
+                    headers.setContentDispositionFormData("attachment", filename);
+                    headers.add("Access-Control-Expose-Headers", "Content-Disposition");
+                    headers.setCacheControl("must-revalidate, post-check=0, pre-check=0");
+                    response = new ResponseEntity<>(contents, headers, HttpStatus.OK);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
 
         } catch (Exception e) {
@@ -1395,22 +1785,27 @@ public class AuditController {
     @RequestMapping(value = "/audit/auditScheduleReport", method = RequestMethod.PUT)
     public ResponseEntity<byte[]> auditScheduleReport(@RequestBody AuditScheduleReportRequestDTO req) {
         ResponseEntity<byte[]> response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"AMfrmAuditScheduleReport406"};
         try {
-            if (req != null && req.validate()) {
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (req != null && req.validate()) {
 
-                ReportResponseDTO attachment = auditReportService.generateAuditScheduleReport(req);
+                    ReportResponseDTO attachment = auditReportService.generateAuditScheduleReport(req);
 
-                byte[] contents = attachment.getAttachment();
+                    byte[] contents = attachment.getAttachment();
 
-                HttpHeaders headers = new HttpHeaders();
-                headers.setContentType(MediaType.APPLICATION_OCTET_STREAM);
-                String filename = attachment.getFilename();
-                headers.setContentDispositionFormData("attachment", filename);
-                headers.add("Access-Control-Expose-Headers", "Content-Disposition");
-                headers.setCacheControl("must-revalidate, post-check=0, pre-check=0");
-                response = new ResponseEntity<>(contents, headers, HttpStatus.OK);
+                    HttpHeaders headers = new HttpHeaders();
+                    headers.setContentType(MediaType.APPLICATION_OCTET_STREAM);
+                    String filename = attachment.getFilename();
+                    headers.setContentDispositionFormData("attachment", filename);
+                    headers.add("Access-Control-Expose-Headers", "Content-Disposition");
+                    headers.setCacheControl("must-revalidate, post-check=0, pre-check=0");
+                    response = new ResponseEntity<>(contents, headers, HttpStatus.OK);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
-
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
             HttpHeaders headers = new HttpHeaders();
@@ -1426,20 +1821,26 @@ public class AuditController {
     @RequestMapping(value = "/audit/auditScheduleCalendarReport", method = RequestMethod.PUT)
     public ResponseEntity<byte[]> auditScheduleCalendarReport(@RequestBody AuditScheduleCalendarReportRequestDTO req) {
         ResponseEntity<byte[]> response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"AMfrmAuditScheduleCalendarReport406"};
         try {
-            if (req != null && req.validate()) {
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (req != null && req.validate()) {
 
-                ReportResponseDTO attachment = auditReportService.generateAuditScheduleCalendarReport(req);
+                    ReportResponseDTO attachment = auditReportService.generateAuditScheduleCalendarReport(req);
 
-                byte[] contents = attachment.getAttachment();
+                    byte[] contents = attachment.getAttachment();
 
-                HttpHeaders headers = new HttpHeaders();
-                headers.setContentType(MediaType.APPLICATION_OCTET_STREAM);
-                String filename = attachment.getFilename();
-                headers.setContentDispositionFormData("attachment", filename);
-                headers.add("Access-Control-Expose-Headers", "Content-Disposition");
-                headers.setCacheControl("must-revalidate, post-check=0, pre-check=0");
-                response = new ResponseEntity<>(contents, headers, HttpStatus.OK);
+                    HttpHeaders headers = new HttpHeaders();
+                    headers.setContentType(MediaType.APPLICATION_OCTET_STREAM);
+                    String filename = attachment.getFilename();
+                    headers.setContentDispositionFormData("attachment", filename);
+                    headers.add("Access-Control-Expose-Headers", "Content-Disposition");
+                    headers.setCacheControl("must-revalidate, post-check=0, pre-check=0");
+                    response = new ResponseEntity<>(contents, headers, HttpStatus.OK);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
 
         } catch (Exception e) {
@@ -1457,6 +1858,7 @@ public class AuditController {
     @RequestMapping(value = "/audit/amTypeFindForm", method = RequestMethod.PUT)
     public @ResponseBody AmTypeFindFormResponseDTO amTypeFindForm(@RequestBody AmTypeFindFormRequestDTO request) {
         AmTypeFindFormResponseDTO response = null;
+        //Being called from find-form
         try {
             if (request != null && request.validate()) {
                 response = auditService.amTypeFindForm(request);
@@ -1474,8 +1876,14 @@ public class AuditController {
     @RequestMapping(value = "/audit/updateSaveAmTypeRecord", method = RequestMethod.PUT)
     public @ResponseBody AmTypeUpdateSaveResponseDTO updateSaveAmTypeRecord(@RequestBody AmTypeUpdateSaveRequestDTO request){
         AmTypeUpdateSaveResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"AMfrmAMAudit384", "AMfrmAmType472"};
         try {
-            response = auditService.updateSaveAmTypeRecord(request);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                response = auditService.updateSaveAmTypeRecord(request);
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
+            }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
             response = new AmTypeUpdateSaveResponseDTO();
@@ -1489,9 +1897,15 @@ public class AuditController {
     @RequestMapping(value = "audit/getEscalationList", method = RequestMethod.PUT)
     public @ResponseBody AmEscalationListResponseDTO getEscalationList(@RequestBody AmEscalationListRequestDTO request) {
         AmEscalationListResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"AMfrmAmEscalation389"};
         try {
-            if (request != null && request.validate()) {
-                response = auditService.getEscalationList(request);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (request != null && request.validate()) {
+                    response = auditService.getEscalationList(request);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
@@ -1506,9 +1920,15 @@ public class AuditController {
     @RequestMapping(value = "audit/updateEscalation", method = RequestMethod.PUT)
     public @ResponseBody SuccessDTO updateEscalation(@RequestBody AmEscalationRequestDTO request) {
         SuccessDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"AMfrmAmEscalation389"};
         try {
-            if (request != null && request.validate()) {
-                response = auditService.updateEscalation(request);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (request != null && request.validate()) {
+                    response = auditService.updateEscalation(request);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
@@ -1523,9 +1943,15 @@ public class AuditController {
     @RequestMapping(value = "audit/setApproval", method = RequestMethod.PUT)
     public @ResponseBody AmApprovalResponseDTO setAuditApproval(@RequestBody AmApprovalRequestDTO request) {
         AmApprovalResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"AMfrmAMAudit384"};
         try {
-            if (request != null && request.validate()) {
-                response = auditService.setAuditApproval(request);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (request != null && request.validate()) {
+                    response = auditService.setAuditApproval(request);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);

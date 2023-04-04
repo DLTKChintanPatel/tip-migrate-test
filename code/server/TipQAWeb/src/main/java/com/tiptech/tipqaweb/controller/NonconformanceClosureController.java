@@ -23,6 +23,11 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestMethod;
 import org.springframework.web.bind.annotation.RestController;
 
+import com.tiptech.tipqadatamodel.dto.MenuItemDTO;
+import javax.servlet.http.HttpSession;
+import java.util.Map;
+import com.tiptech.tipqadatamodel.util.StringHelper;
+
 @RestController(value = "NonconformanceClosureController")
 public class NonconformanceClosureController {
 
@@ -40,9 +45,14 @@ public class NonconformanceClosureController {
     @Autowired
     private RecordLockingService recordLockingService;
 
+    @Autowired
+    private HttpSession httpSession;
+
     @RequestMapping(value = "/getNonconformanceClosureInfo", method = RequestMethod.PUT)
     public NonconformCloseResponseDTO getNonconformanceClosureInfo(@RequestBody NonconformCloseRequestDTO request) {
         NonconformCloseResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+
         try {
             if (request != null && request.validate()) {
                 response = nonconformanceClosureService.getNonconformanceClosureInfo(request);

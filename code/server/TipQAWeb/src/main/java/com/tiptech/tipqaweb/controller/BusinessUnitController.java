@@ -23,7 +23,10 @@ import org.springframework.web.bind.annotation.ResponseBody;
 import org.springframework.web.bind.annotation.RestController;
 
 import java.util.List;
-
+import com.tiptech.tipqadatamodel.dto.MenuItemDTO;
+import javax.servlet.http.HttpSession;
+import java.util.Map;
+import com.tiptech.tipqadatamodel.util.StringHelper;
 /**
  *
  * @author Dhaivat
@@ -35,12 +38,21 @@ public class BusinessUnitController {
     
     @Autowired
     private BusinessUnitService businessUnitService;
+
+    @Autowired
+    private HttpSession httpSession;
     
     @RequestMapping(value = "/getAllBusinessUnitObjList", method = RequestMethod.PUT)
     public @ResponseBody BusinessUnitListResponseDTO getAllBusinessUnitList() {
         BusinessUnitListResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"ACfrmAcBum332"};
         try{
-            response = businessUnitService.getAllBusinessUnitList();
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                response = businessUnitService.getAllBusinessUnitList();
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
+            }
         } catch(Exception e) {
             logger.error(e.getMessage(), e);
             response = new BusinessUnitListResponseDTO();
@@ -54,8 +66,14 @@ public class BusinessUnitController {
     @RequestMapping(value = "/saveOrUpdateBusinessUnit", method = RequestMethod.PUT)
     public @ResponseBody SaveOrUpdateBusinessUnitRequestDTO saveOrUpdateBusinessUnit(@RequestBody SaveOrUpdateBusinessUnitRequestDTO request) {
         SaveOrUpdateBusinessUnitRequestDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"ACfrmAcBum332"};
         try{
-            response = businessUnitService.saveOrUpdateBusinessUnit(request);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                response = businessUnitService.saveOrUpdateBusinessUnit(request);
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
+            }
         } catch(NullPointerException n) {
             logger.error(n.getMessage(), n);
             response = new SaveOrUpdateBusinessUnitRequestDTO();
@@ -74,8 +92,14 @@ public class BusinessUnitController {
     @RequestMapping(value = "/getToolForBuCreate", method = RequestMethod.PUT)
     public @ResponseBody getToolForBuCreateRequestDTO getToolForBuCreate(@RequestBody BaseRequestDTO request) {
         getToolForBuCreateRequestDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"ACfrmAcBum332"};
         try{
-            response = businessUnitService.getToolForBuCreate(request);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                response = businessUnitService.getToolForBuCreate(request);
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
+            }
         } catch(Exception e) {
             logger.error(e.getMessage(), e);
             response = new getToolForBuCreateRequestDTO();
@@ -89,8 +113,14 @@ public class BusinessUnitController {
     @RequestMapping(value = "/getBusinessUnitHistory", method = RequestMethod.PUT)
     public @ResponseBody BusinessUnitListResponseDTO getBusinessUnitHistory(@RequestBody BaseRequestDTO request) {
         BusinessUnitListResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"ACfrmAcBum332"};
         try{
-            response = businessUnitService.getBusinessUnitHistory(request);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                response = businessUnitService.getBusinessUnitHistory(request);
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
+            }
         } catch(Exception e) {
             logger.error(e.getMessage(), e);
             response = new BusinessUnitListResponseDTO();

@@ -40,6 +40,9 @@ import java.util.HashMap;
 import java.util.Map;
 import com.tiptech.tipqadatamodel.domain.AcIdSupplierRel;
 import com.tiptech.tipqadatamodel.domain.AcIdsBum;
+import javax.servlet.http.HttpSession;
+import com.tiptech.tipqadatamodel.dto.MenuItemDTO;
+
 
 /**
  *
@@ -55,12 +58,16 @@ public class AttachmentController {
 
     @Autowired
     UserInfo userInfo;
+
+    @Autowired
+    private HttpSession httpSession;
     
     @LoggableAttachment
     @RequestMapping(value = "/getAttachmentList", method = RequestMethod.PUT)
     public @ResponseBody
     List<AttachmentResponseDTO> getAttachmentList(@RequestBody AttachmentRequestDTO req) {
         List<AttachmentResponseDTO> response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
         try {
             if (req != null && req.validate()) {
                 return attachmentsService.getAttachmentList(req);

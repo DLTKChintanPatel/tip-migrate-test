@@ -30,6 +30,7 @@ public class AuditTrailController {
     @RequestMapping(value = "/getAuditTrail", method = RequestMethod.PUT)
     public @ResponseBody
     AuditTrailResponseDTO getAuditTrail(@RequestBody AuditTrailRequestDTO req) {
+        //Being called from tip-audit-trail (generic) component
         AuditTrailResponseDTO response = null;
         try {
             response = auditTrailService.getAuditTrailRecords(req.getModuleParam(), req.getModuleName(), req.getBusinessUnit());
