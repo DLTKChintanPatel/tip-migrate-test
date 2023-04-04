@@ -52,7 +52,7 @@ export class ChartWizardComponent extends BaseComponentController implements OnI
         super.onDestroy();
     }
 
-    onConstructor() {
+    onConstructor(): void {
         // REST.set(this, dataService);
         this.canSaveChart = false;
         this.addingChart = false;
@@ -100,11 +100,11 @@ export class ChartWizardComponent extends BaseComponentController implements OnI
     }
 
 
-    setLanguage() {
+    setLanguage(): void {
         this.vari = this.dataService.returnLanguage();
     }
 
-    getChartWizardGridConfig() {
+    getChartWizardGridConfig(): TipGridConfig<DashboardResponseDTO> {
        
         let gridConfig = GridComponent.getGridDefaultConfig();   //Load default config from Grid Component
         gridConfig.columns = this.chartWizardService.getChartWizardGridColumns(this.vari[0]);
@@ -147,7 +147,7 @@ export class ChartWizardComponent extends BaseComponentController implements OnI
         return gridConfig;
     }
 
-    deactivateChart() {
+    deactivateChart(): void {
         this
             .chartWizardService
             .deactivateChart({
@@ -165,7 +165,7 @@ export class ChartWizardComponent extends BaseComponentController implements OnI
             });
     }
 
-    loadAddChartModalWithRecordData() {
+    loadAddChartModalWithRecordData(): void {
         this.initAddChart();
         this
             .chartWizardService
@@ -210,7 +210,7 @@ export class ChartWizardComponent extends BaseComponentController implements OnI
             });
     }
 
-    loadChartWizardGrid() {
+    loadChartWizardGrid(): void {
          this.chartWizardService.getCharts({})
             .subscribe(data => {
                 $log.info('loadChartWizardGrid Received: ', data);
@@ -224,7 +224,7 @@ export class ChartWizardComponent extends BaseComponentController implements OnI
     }
    
 
-    loadQueries() {
+    loadQueries(): void {
         this
             .chartWizardService
             .getQueries()
@@ -239,7 +239,7 @@ export class ChartWizardComponent extends BaseComponentController implements OnI
             });
     }
 
-    onChangeOfDataset() {
+    onChangeOfDataset(): void {
         console.log(this.addChart.queryId);
         var selectedQuery = this.queries.filter((rec) => {
             return rec.itemId === this.addChart.queryId;
@@ -262,7 +262,7 @@ export class ChartWizardComponent extends BaseComponentController implements OnI
             });
     }
 
-    loadChartTypes() {
+    loadChartTypes(): void {
         this.chartTypes = [
             {
                 "displayLabel": 'Bar',
@@ -279,7 +279,7 @@ export class ChartWizardComponent extends BaseComponentController implements OnI
         ];
     }
 
-    fetchFieldsForQueryType(queryType: string) {
+    fetchFieldsForQueryType(queryType: string): Promise<QFieldDTO[]> {
         return  firstValueFrom(this
             .chartWizardService
             .getFieldsForQueryType({
@@ -287,12 +287,12 @@ export class ChartWizardComponent extends BaseComponentController implements OnI
             }));
     }
 
-    addChartMethod() {
+    addChartMethod(): void {
         this.initAddChart();
         showModal("#AddChartWizardModal");
     }
 
-    saveUpdateChart() {
+    saveUpdateChart(): void {
         var dataToBeSaved: DashboardQueryDTO = {
             "chartName":         this.addChart.chartName,
             "chartType":         this.addChart.chartType,
@@ -325,7 +325,7 @@ export class ChartWizardComponent extends BaseComponentController implements OnI
        
     }
 
-    initAddChart() {
+    initAddChart(): void {
         this.addChart = {};
         this.addChart.chartName = '';
         this.addChart.chartType = 'line';
@@ -337,12 +337,12 @@ export class ChartWizardComponent extends BaseComponentController implements OnI
         this.addingChart = true;
     }
 
-    chartModified() {
+    chartModified(): void {
         this.canSaveChart = (this.addChart.chartName != "" && this.addChart.queryId > 0);
         // this.canSaveChart = (this.addChart.chartName != "" && this.addChart.queryId > 0 && this.addChart.yAxis != "");
     }
 
-    goBackToDashboard() {
+    goBackToDashboard(): void {
         this.tipSharedService.uiRouter.stateService.go('app.dashboard');
     }
 
