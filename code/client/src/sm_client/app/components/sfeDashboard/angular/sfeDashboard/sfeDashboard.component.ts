@@ -25,6 +25,7 @@ import { of } from "rxjs";
 import { LazyLoadedChildHelper } from "src/sm_client/app/sharedTools/LazyLoadedChildHelper";
 import { SkillPersonnelFindFormComponent } from "../../../common/findFormAngular/skillPersonnelFindForm/skillPersonnelFindForm.component";
 import { TipInfoDrilldownComponent } from "../../../common/tipInfoDrilldown/tipInfoDrilldown.component";
+import { firstValueFrom } from "src/sm_client/app/utils/observableUtils";
 
 @Component({
     selector: 'sfe-dashboard',
@@ -166,7 +167,6 @@ export class SfeDashboard extends BaseComponentController implements OnInit, OnD
         this.viewSupervised = false;
         this.approvalGroupAssginedGridData = [];
         this.totalDashboardAssingedRecord = [];
-        //$scope.IsVisible = false; //TODO
         this.IsVisible = false;
         this.currentSelectedOperatorFromOperatorGrid = null;
         this.selectedInterval = "7D";
@@ -504,11 +504,11 @@ export class SfeDashboard extends BaseComponentController implements OnInit, OnD
             "interval":     this.selectedInterval
         };
         //Load operator related grids one by one
-        let promise1 = this.getOperatorRecentActivity(params); //TODO does not return anything.
+        let promise1 = this.getOperatorRecentActivity(params); 
         let promise2 = this.getOperatorNcActivity(params);
         let promise3 = this.getOperatorSkills(params);
 
-        Promise.all([ promise1, promise2, promise3 ]).then(data => { //TODO what is the use?
+        Promise.all([ promise1, promise2, promise3 ]).then(data => {
             $log.info('Operator Dashboard Grid: ', data);
         });
     }
@@ -576,7 +576,7 @@ export class SfeDashboard extends BaseComponentController implements OnInit, OnD
         });
     }
 
-    drilldownOperator() { //TODO
+    drilldownOperator() {
         this.infoDrillDown.loadComponent().then(element => {
             element.viewInfoDrilldown(this.domain.getOperatorRecord().operator, this.vari[0].ASSIGNED_TO, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
         })
@@ -613,42 +613,10 @@ export class SfeDashboard extends BaseComponentController implements OnInit, OnD
     }
 
     saveSfeOperator() {
-        return this.saveSfeOperatorData(); //TODO this should return;
+        return this.saveSfeOperatorData();
     }
 
-    // saveSfeOperatorData() { //TODO remove
-    //     let deferred = this.$q.defer();
-    //     let errorMsg = "";
-    //     let failedRowData = null;
-    //     let self = this;
-
-    //     let request = {
-    //         "workOrderOperationStepsPk": this.currentSelectedWorkAssignmentRecord.workOrderOperationStepsPk,
-    //         "loginId":                   this.userData.loginId,
-    //         "businessUnit":              this.userData.businessUnit,
-    //         "operator":                  this.currentSelectedWorkAssignmentRecord.operator,
-    //         "operationCode":             this.currentSelectedWorkAssignmentRecord.operationCode,
-    //         "workOrder":                 this.currentSelectedWorkAssignmentRecord.workOrder,
-    //         "skillLevel":                this.currentSelectedWorkAssignmentRecord.skillsRequired,
-    //         "partNumber":                this.currentSelectedWorkAssignmentRecord.partNumber,
-    //         "stepOrder":                 this.currentSelectedWorkAssignmentRecord.stepOrder ? this.currentSelectedWorkAssignmentRecord.stepOrder : 0,
-    //         "stepOrderSub":              this.currentSelectedWorkAssignmentRecord.stepOrderSub ? this.currentSelectedWorkAssignmentRecord.stepOrderSub : 0,
-    //         "whoModifiedStep":           this.userData.loginId
-    //         // "operatorData":  this.selectedRow
-    //     };
-    //     this.sfedashboardService.saveSfeOperator(request).then(data => {
-    //         if (data.message) {
-    //             this.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
-    //             deferred.resolve(false);
-    //         } else {
-    //             this.loadWorkAssignments();
-    //         }
-    //     });
-    //     return deferred.promise;
-    // }
-
     saveSfeOperatorData() {
-        let isWarningShown: boolean = false;
         let request = {
             "workOrderOperationStepsPk": this.currentSelectedWorkAssignmentRecord.workOrderOperationStepsPk,
             "loginId":                   this.userData.loginId,
@@ -663,23 +631,22 @@ export class SfeDashboard extends BaseComponentController implements OnInit, OnD
             "whoModifiedStep":           this.userData.loginId
             // "operatorData":  this.selectedRow
         };
-        this.sfeDashboardService.saveSfeOperator(request).subscribe(data => {
+
+        return firstValueFrom(this.sfeDashboardService.saveSfeOperator(request)).then(data => {
             if (data.message) {
                 this.messageDialogBoxAngularService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
-                isWarningShown = true;
+                return Promise.resolve(false);
             } else {
                 this.loadWorkAssignments();
+                return Promise.resolve(true);
             }
         });
-        return isWarningShown ? of(false) : of(); //TODO subscription will not finish.
     }
 
     saveAndNavBack() {
         let dataGrid = this.workAssignmentsDataGrid.getGridInstance();
-        let selectedRows = dataGrid.getSelectedRowsData();
         dataGrid.saveEditData().then(() => {
-            //this.saveSfeOperator(selectedRows).then((data) => { //TODO
-            this.saveSfeOperator().subscribe((data) => {
+            this.saveSfeOperator().then((data) => {
                 if (data) {
                     this.navBackToSfeDashboard();
                 }
@@ -693,7 +660,6 @@ export class SfeDashboard extends BaseComponentController implements OnInit, OnD
     }
 
     navBackToSfeDashboard() {//TODO
-        this.uiRouter.stateService.go('app.sfedashboard')
     }
 
     setLanguage() {
