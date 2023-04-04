@@ -14,6 +14,7 @@ export class GenericCodeMaintenanceComponent extends GenericCodeMaintenanceCommo
     @Input() customTitleLabel: boolean = false;
 	@Input() domain: CodeMaintenanceDomainInterface<any, any>;
 	@Input() lang: Map<string, string>;
+    @Input() ignoreAccessCheck: boolean = false;
 
     constructor(dataService: DataService, uiRouter: UIRouter, tipSharedService: TipSharedService) {
         super("genericFormView", dataService, uiRouter, tipSharedService);
@@ -21,7 +22,9 @@ export class GenericCodeMaintenanceComponent extends GenericCodeMaintenanceCommo
 
     ngOnInit(): void {
         super.onInit(this.domain);
-        this.setAccess();
+        if (!this.ignoreAccessCheck) {
+            this.setAccess();
+        }
     }
 
 }

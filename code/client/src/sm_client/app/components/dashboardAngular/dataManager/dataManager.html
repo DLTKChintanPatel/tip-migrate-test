@@ -127,7 +127,7 @@
                                 </button>
                             </div>
                             <div  *ngFor="let element of queryView">
-                                <div class="{{element.width}}">
+                                <div [ngClass]="getClassForTipQaUi(element)">
                                     <tip-qa-ui [lang]="vari[0]" 
                                     [element]="element" 
                                     *ngIf="element.isVisible && element.dataSource"></tip-qa-ui>

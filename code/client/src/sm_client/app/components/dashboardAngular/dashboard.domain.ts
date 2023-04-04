@@ -16,7 +16,7 @@ const DASH = new WeakMap();
 export class DashboardDomain extends EventQueueService<DashboardtDomainEventType, any> implements DomainInterface {
     clicked: boolean;
     allowDashboardConfig: boolean;
-    supervisedLoginIdList: any[];
+    supervisedLoginIdList: string[];
     userData: any;
 
     constructor() {

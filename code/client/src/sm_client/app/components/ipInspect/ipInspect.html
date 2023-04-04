@@ -58,7 +58,7 @@
     </div>
 </div>
 
-<div class="row">
+<div class="row" *ngIf="!domain.isShopFloorIP">
     <div class="col-sm-2 text-right">
         <label (focus)="helpModalListener(vari[0].WORK_ORDER, 'Work_Order', 'c906f767d000d01ae00ff6f164434b69e4fbb71176dd47a17e374b5d8611b727:0')" >{{vari[0].WORK_ORDER}} :</label>
     </div>
@@ -79,7 +79,7 @@
     </div>
 </div>
 
-<div class="row">
+<div class="row" *ngIf="!domain.isShopFloorIP">
     <div class="col-sm-2 text-right">
         <label (focus)="helpModalListener(vari[0].OPERATION_CODE, 'Operation_Code', 'c906f767d000d01ae00ff6f164434b69e4fbb71176dd47a17e374b5d8611b727:3')" >{{vari[0].OPERATION_CODE}} :</label>
     </div>
@@ -104,32 +104,29 @@
     <div class="Header-drawable-wrapper">
         <ul class="nav nav-tabs" role="tablist">
             <li id="ipListing" role="presentation" uiSrefActive="active" style="max-width:12em">
-                <a id="iplist" attr.title="{{vari[0].LISTING}}" class="inner_tab wrap-lablel" uiSref="app.ipinspect.ipinspectlist"
+                <a id="iplist" attr.title="{{vari[0].LISTING}}" class="inner_tab wrap-lablel" [uiSref]="ipTabUrlMap.get('ipListing')"
                     aria-controls="tab_disposition" role="tab">
                         {{vari[0].LISTING}}
                     </a>
             </li>
             <li id="ipIdentification" role="presentation" uiSrefActive="active" style="max-width:12em">
-                <a id="ipIdent" attr.title="{{vari[0].IDENTIFICATION}}" class="inner_tab wrap-lablel" uiSref="app.ipinspect.ipinspectident"
+                <a id="ipIdent" attr.title="{{vari[0].IDENTIFICATION}}" class="inner_tab wrap-lablel" [uiSref]="ipTabUrlMap.get('ipIdentification')"
                     aria-controls="tab_disposition" role="tab">
                         {{vari[0].IDENTIFICATION}}
                     </a>
             </li>
             <li id="ipInspection" role="presentation" uiSrefActive="active" style="max-width:12em">
-                <a id="ipInspect" attr.title="{{vari[0].INSPECTION}}" class="inner_tab wrap-lablel" uiSref="app.ipinspect.ipinspectinspect"
+                <a id="ipInspect" attr.title="{{vari[0].INSPECTION}}" class="inner_tab wrap-lablel" [uiSref]="ipTabUrlMap.get('ipInspection')"
                     aria-controls="tab_disposition" role="tab">
                         {{vari[0].INSPECTION}}
                     </a>
             </li>
            <li id="ipResult" role="presentation" uiSrefActive="active" style="max-width:12em">
-                <a id="ipRes" attr.title="{{vari[0].RESULT}}" class="inner_tab wrap-lablel" uiSref="app.ipinspect.ipinspectresult"
+                <a id="ipRes" attr.title="{{vari[0].RESULT}}" class="inner_tab wrap-lablel" [uiSref]="ipTabUrlMap.get('ipResult')"
                     aria-controls="tab_disposition" role="tab">
                         {{vari[0].RESULT}}
                     </a>
                 </li>
-            <li style="float:right" *ngIf="domain.locus === 'SFE'">
-                <button class="btn btn-md btn-sm btn-default pull-right" style="margin-top: 5px" attr.title="{{vari[0].FULL_SCREEN}}" (click)="fullScreenModal()"> <span class="glyphicon glyphicon-fullscreen"></span></button>
-            </li>
         </ul>
     </div>
     <ui-view></ui-view>

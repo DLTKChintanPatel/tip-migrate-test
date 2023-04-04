@@ -39,6 +39,9 @@ import { CaProcessRequestDTO } from "src/sm_client/app/common/dataservice/dto/ca
 import {getDefaultHtmlEditorConfig, setHtmlConfigToComponent } from "src/sm_client/app/utils/dxUtils/dxHtmlUtils";
 import { ReassigneeFindFormComponent } from "../../common/findFormAngular/reassigneeFindForm/reassigneeFindForm.component";
 import { LazyLoadedChildHelper } from "src/sm_client/app/sharedTools/LazyLoadedChildHelper";
+import { Ca6mPopUpComponent } from "../ca6mPopUp/ca6mPopUp.component";
+import { SupplierRecoveryDocTypeResponseDTO } from "src/sm_client/app/common/dataservice/dto/supplierRecoveryDocTypeResponseDTO.model";
+import { CaSupplierRecoveryPopUpComponent, CaSupRecPopUpInitParamType } from "../caSupplierRecoveryPopUp/caSupplierRecoveryPopUp.component";
 
 
 @Component({
@@ -90,8 +93,8 @@ export class CaDiscrepancyComponent extends CorrectiveActionCommonController imp
     loginIdGridConfig: TipGridConfig<AcIds>;
 	continueWithoutSaving: boolean;
 	closureCommentsModel: string;
-	ca6mPopUpLoaded: boolean;
 	reassignFindForm = new LazyLoadedChildHelper<ReassigneeFindFormComponent>();
+	ca6mPopUpFindForm = new LazyLoadedChildHelper<Ca6mPopUpComponent>();
 
 
     @ViewChildren(TipQaUiComponent) elementComponentList!: QueryList<TipQaUiComponent>;
@@ -99,6 +102,8 @@ export class CaDiscrepancyComponent extends CorrectiveActionCommonController imp
 	@ViewChild('caTypeUpdateListGrid') caTypeUpdateListGrid: GridComponent;
 	@ViewChild(TipAdminUiDrawerComponent) adminUiDrawer: TipAdminUiDrawerComponent;
 	@ViewChild(TipZoomMemoFormComponent) zoomMemoForm: TipZoomMemoFormComponent;
+	caSupplierRecoveryPopupCodes: SupplierRecoveryDocTypeResponseDTO[];
+	caSupplierRecoveryPopUpLoaded: boolean;
 	@ViewChild(DataSegmentFindFormComponent) set dataSegmentFindFormInit(element: DataSegmentFindFormComponent) {
 		this.dataSegmentFindForm.componentSetter(element)
 	}
@@ -108,6 +113,10 @@ export class CaDiscrepancyComponent extends CorrectiveActionCommonController imp
 	@ViewChild("standardTextAttachment") standardTextAttachment: TipAttachmentBarComponent;
     @ViewChild("standardTextComments") standardTextComments: DxHtmlEditorComponent;
 	@ViewChild("closureComments") closureComments: DxHtmlEditorComponent;
+    @ViewChild(Ca6mPopUpComponent) set ca6mPopUpFindFormInit(element: Ca6mPopUpComponent) {
+        this.ca6mPopUpFindForm.componentSetter(element);
+    }
+	@ViewChild(CaSupplierRecoveryPopUpComponent) caSupplierRecoveryPopUpComponent: CaSupplierRecoveryPopUpComponent;
 
 	constructor(public domain: CorrectiveActionDomain, public tipSharedService: TipSharedService,
 		public notificationService: NotificationService, public caTypeDomain: CaTypeDomain,
@@ -1238,7 +1247,7 @@ export class CaDiscrepancyComponent extends CorrectiveActionCommonController imp
 			caType.typeStyle === 'T' ? this.lookUpUIElementById.get("descriptionText").displayLabelID = "D2_DISCREPANCY_DESCRIPTION" : this.lookUpUIElementById.get("descriptionText").displayLabelID = "DISCREPANCY_DESCRIPTION";
 
 			this.setElementState("descriptionText", "F", "O", caType.mustEnterDiscrepancyDesc == "P" ? "T" : "F", this.caType.editDiscDescOnDiscrepTab);
-			this.setElementState("d2ProblemDefined", "F", this.caType.typeStyle == "T" ? "O" : "D", "F");
+			this.setElementState("d2ProblemDefined", "F", this.caType.typeStyle == "T" ? "O" : "D", this.caType.typeStyle == "T" ? "T" : "F");
 			this.setElementState("dateContainmentDue", this.caPwadmin?.allowDateContainEdit == "F" ? "T" : "F", "O", "F");
 			this.setElementState("caCategory", caType.lockCategoryFld, caType.categoryValidate, caType.fillCatNew, this.caType.editCatOnDiscrepTab);
 			this.setElementState("processCode", caType.lockProcessFld, caType.processValidate, caType.fillPcNew, this.caType.editProcessOnDiscrepTab);
@@ -2625,36 +2634,43 @@ export class CaDiscrepancyComponent extends CorrectiveActionCommonController imp
         this.closureAttachmentSettings.attachmentGrp = attach;
     }
 
-    // showDispPopUp() {
-    //     if (this.caData.caTypes.typeDisPopup != null && this.caData.caTypes.typeDisPopup > 0) {
-    //         if (this.caData.caTypes.typeDisPopup == 81) {
-    //             this.ca6mPopUpLoaded = true;
-    //             setTimeout(() => {
-	// 				showModal('#ca6mPopUpForm');
-    //                 openCa6mPopUp(this, false);
-    //             }, 0);
-    //         }
-    //         if (this.caData.caTypes.typeDisPopup == 78) {
-    //             let params = {
-    //                 "casn":         this.caLineItem.casn,
-    //                 "caLetter":     this.caLineItem.caLetter,
-    //                 "businessUnit": this.caLineItem.businessUnit
-    //             };
-    //             this.dataService.getCaSupplierRecoveryDocumentTypes(params).then(data => {
-    //                 if (data.data.message) {
-    //                     this.showWarningMessage(data.data.message);
-    //                 } else {
-    //                     this.caSupplierRecoveryPopupCodes = data.data.documentTypeList;
-    //                     this.caSupplierRecoveryPopUpLoaded = true;
-    //                     setTimeout(() => {
-	// 						showModal('#caSupplierRecoveryPopUpForm');
-    //                         openCaSupplierRecoveryPopUp(this, false);
-    //                     }, 0);
-    //                 }
-    //             });
-    //         }
-    //     }
-    // }
+    showDispPopUp() {
+        if (this.caData.caTypes.typeDisPopup != null && this.caData.caTypes.typeDisPopup > 0) {
+            if (this.caData.caTypes.typeDisPopup == 81) {
+				let params = {
+                    "isStatusViewOnly": this.isStatusViewOnly,
+                    "caRecord": this.caRecord,
+                    "caLineItem": this.caLineItem
+                };
+
+                this.ca6mPopUpFindForm.loadComponent().then((element) => {
+                    element.openCa6mPopUp(params);
+                 });
+            }
+            if (this.caData.caTypes.typeDisPopup == 78) {
+                let params = {
+                    "casn":         this.caLineItem.casn,
+                    "caLetter":     this.caLineItem.caLetter,
+                    "businessUnit": this.caLineItem.businessUnit
+                };
+                this.tipSharedService.angularDataService.getCaSupplierRecoveryDocumentTypes(params).subscribe(data => {
+                    if (data.message) {
+                        this.showWarningMessage(data.message);
+                    } else {
+                        this.caSupplierRecoveryPopupCodes = data.documentTypeList;
+                        this.caSupplierRecoveryPopUpLoaded = true;
+						let popUpParam: CaSupRecPopUpInitParamType = {
+							caSupplierRecoveryPopupCodes: this.caSupplierRecoveryPopupCodes,
+							caLineItem: this.caLineItem,
+							caRecord: this.caRecord,
+							isStatusViewOnly: this.isStatusViewOnly,
+						}
+						this.caSupplierRecoveryPopUpComponent.showCaSupplierRecoveryPopUp(popUpParam);
+                    }
+                });
+            }
+        }
+    }
 
 	getDefaultContacts(): void {
 		if (this.caRecord && this.caRecord.caSupplier) {

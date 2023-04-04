@@ -1,112 +1,110 @@
+<!-- --ignore-html-conversion -->
 <div role="tabpanel" class="tab-pane active" id="tab_identification">
     <div id="SMListParentId" class="white-bk">
         <div class="row">
             <div class="col-sm-4">
-                <button type="button" class="btn btn-primary" ng-click="vm.initSubmitDocument()" ng-hide="vm.internalUser || vm.restrictCustomer" ng-disabled="vm.dmPwadmin.allowDocumentCreation == 'F'" ng-attr-title="{{ vm.vari[0].SUBMIT_DOC }}">
-                    <div class="fixed-length" style="width: 150px;">{{vm.vari[0].SUBMIT_DOC}}</div>
+                <button type="button" class="btn btn-primary" (click)="initSubmitDocument()" [hidden]="internalUser || restrictCustomer" [disabled]="isSmAssocViewOnly || domain.dmPwadmin?.allowDocumentCreation == 'F'" attr.title="{{ vari[0].SUBMIT_DOC }}">
+                    <div class="fixed-length" style="width: 150px;">{{vari[0].SUBMIT_DOC}}</div>
                 </button>
-                <button class="btn btn-default" ng-hide="!vm.internalUser || vm.restrictCustomer" ng-disabled="vm.isSmAssocViewOnly" ng-click="vm.openDmDocumentFindForm()">
+                <button class="btn btn-default" [hidden]="!internalUser || restrictCustomer" [disabled]="isSmAssocViewOnly" (click)="openDmDocumentFindForm()">
                     <span class="glyphicon glyphicon-plus"></span>
                 </button>
-                <button class="btn btn-default" ng-hide="!vm.internalUser || vm.restrictCustomer" ng-disabled="vm.isSmAssocViewOnly || vm.disableDeleteButton()" ng-click="vm.clickDelete()">
+                <button class="btn btn-default" [hidden]="!internalUser || restrictCustomer" [disabled]="isSmAssocViewOnly || disableDeleteButton()" (click)="clickDelete()">
                     <span class="glyphicon glyphicon-minus"></span>
                 </button>
             </div>
             <div class="col-md-8 ">
-                <p>{{vm.vari[0].DOUBLE_CLICK_TO_VIEW_DOC}}</p>
+                <p>{{vari[0].DOUBLE_CLICK_TO_VIEW_DOC}}</p>
             </div>
         </div>
-        <tipgrid gridcontainer="vm.smAssociatedDocumentsGridContainer" gridconfig="vm.smAssociatedDocumentsGridConfig" results="vm.smAssociatedDocumentsGridData"
-            gridcanedit="false" stategenericname="vm.smAssociatedDocumentsGenericName" selectedgridlayoutconfig="vm.selectedGridLayoutConfig[vm.smAssociatedDocumentsGridContainer]"
-            lang="vm.vari[0]" securitygroups="vm.securityGroups" savestate="vm.saveGridConfigOkClick" deletestate="vm.onGridConfigDeleteClick"
-            pagescope="vm">
-        </tipgrid>
+        <tip-grid-angular #smAssociatedDocumentsGrid
+            [gridContainer]="smAssociatedDocumentsGridContainer"
+            [gridConfig]="smAssociatedDocumentsGridConfig"
+            [stateGenericName]="smAssociatedDocumentsGenericName"
+            [gridHelper]="smAssociatedDocumentsGridHelper"
+            [results]="smAssociatedDocumentsGridData"
+            [lang]="vari[0]"
+            [templates]="[
+                {templateName: 'filenameViewTemplate', template: filenameViewTemplate},
+            ]">
+        </tip-grid-angular>
     </div>
 </div>
-<div class="modal2" id="warningMess" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
-    <div class="modal-dialog" role="document" style="margin-top: 160px;">
-        <div class="modal-content">
-            <div class="modal-body" style="white-space:pre-line;">
-                {{vm.warningMessage}}
-            </div>
-            <div class="modal-footer">
-                <button type="button" class="btn btn-primary" data-dismiss="modal" ng-attr-title="{{vm.vari[0].OK }}">
-                    <div class="fixed-length" style="width: 30px;">{{vm.vari[0].OK}}</div>
-                </button>
-            </div>
-        </div>
+
+<ng-template #filenameViewTemplate let-options="options">
+    <div *ngIf="options.data.filename && options.data.dmStatus == 'REL'">
+        {{options.data.filename}}
+        <i class="glyphicon glyphicon-download-alt show-pointer" (click)="showDocumentByRowIndex(options.rowIndex)"></i>
     </div>
-</div>
+</ng-template>
 
 <!--Modal to Submit Document-->
 <div class="modal" id="submitDocument" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
     <div class="modal-dialog modal-lg" role="document" style="margin-top: 160px;">
         <div class="modal-content">
             <div class="modal-header">
-                <h5 class="modal-title">{{vm.vari[0].DOC_SUBMITTAL}}</h5>
+                <h5 class="modal-title">{{vari[0].DOC_SUBMITTAL}}</h5>
             </div>
             <div class="modal-body">
                 <div class="row">
                     <div class="pull-right">
-                        <button class="btn btn-md btn-primary" ng-click="vm.selectFiles()" ng-disabled="vm.initViewOnlyDocSubmittal" ng-attr-title="{{vm.vari[0].SELECT_FILES}}">{{vm.vari[0].SELECT_FILES}}</button>
-                        <button class="btn btn-md btn-primary" ng-mousedown="vm.cancelDocumentSubmit()" ng-attr-title="{{vm.vari[0].CANCEL}}">{{vm.vari[0].CANCEL}}</button>
-                        <button class="btn btn-md btn-primary" ng-click="vm.submitAttachedDocs()" ng-disabled="vm.disableSubmitBtn" ng-attr-title="{{vm.vari[0].SUBMIT}}">{{vm.vari[0].SUBMIT}}</button>
-                        <span  style"padding-right: 15px;">&nbsp;&nbsp;&nbsp;</span>
+                        <button class="btn btn-md btn-primary" (click)="selectFiles()" [disabled]="initViewOnlyDocSubmittal" attr.title="{{vari[0].SELECT_FILES}}">{{vari[0].SELECT_FILES}}</button>
+                        <button class="btn btn-md btn-primary" (mousedown)="cancelDocumentSubmit()" attr.title="{{vari[0].CANCEL}}">{{vari[0].CANCEL}}</button>
+                        <button class="btn btn-md btn-primary" (click)="submitAttachedDocs()" [disabled]="disableSubmitBtn" attr.title="{{vari[0].SUBMIT}}">{{vari[0].SUBMIT}}</button>
+                        <span  style="padding-right: 15px;">&nbsp;&nbsp;&nbsp;</span>
                     </div>
                 </div>
                 <div class="row">
                     <div class="col-sm-12 col-md-4 col-lg-4">
-                        <label for="mdRoutingNum">{{vm.vari[0].DOCUMENT_TYPE}}</label>
-                        <select ng-model="vm.smDocumentsSubmittal.selectedDmType" ng-click="vm.getDmType()" class="form-control input-sm" ng-options="dmType.dmTypeCode for dmType in vm.smDocumentsSubmittal.dmTypeList" ng-focus="vm.helpModalListener(vm.vari[0].DOCUMENT_TYPE, 'Document_Type', 'c82a7dfc458dc478d25a41fd61196a206082bbe67bb9821531edd9b036c7f455:0')"></select>
+                        <label for="mdRoutingNum">{{vari[0].DOCUMENT_TYPE}}</label>
+                        <select [(ngModel)]="smDocumentsSubmittal.selectedDmType" (click)="getDmType()" class="form-control input-sm" (focus)="helpModalListener(vari[0].DOCUMENT_TYPE, 'Document_Type', 'c82a7dfc458dc478d25a41fd61196a206082bbe67bb9821531edd9b036c7f455:0')">
+                            <option *ngFor="let dmType of smDocumentsSubmittal.dmTypeList" [ngValue]="dmType.dmTypeCode">{{dmType.dmTypeCode}}</option>
+                        </select>
                     </div>
                     <div class="col-sm-12 col-md-4 col-lg-4">
-                        <label for="mdRoutingNum">{{vm.vari[0].DESCRIPTION}}</label>
-                        <input class="form-control  input-sm" ng-model="vm.smDocumentsSubmittal.dmTypeDesc" readonly capitalize="true" ng-focus="vm.helpModalListener(vm.vari[0].DESCRIPTION, 'Description', 'c82a7dfc458dc478d25a41fd61196a206082bbe67bb9821531edd9b036c7f455:1')">
+                        <label for="mdRoutingNum">{{vari[0].DESCRIPTION}}</label>
+                        <input class="form-control  input-sm" [(ngModel)]="smDocumentsSubmittal.dmTypeDesc" readonly capitalize="true" (focus)="helpModalListener(vari[0].DESCRIPTION, 'Description', 'c82a7dfc458dc478d25a41fd61196a206082bbe67bb9821531edd9b036c7f455:1')">
                     </div>
                     <div class="col-sm-12 col-md-4 col-lg-4 has-feedback">
-                        <label for="mdRoutingNum">{{vm.vari[0].RECEIVER_NUMBER}}</label>
-                        <input class="form-control   input-sm" ng-model="vm.smDocumentsSubmittal.receiverNum" ng-disabled="vm.initViewOnlyDocSubmittal || vm.typeCodeNotR" capitalize="true" ng-focus="vm.helpModalListener(vm.vari[0].RECEIVER_NUMBER, 'Receiver_Number', 'c82a7dfc458dc478d25a41fd61196a206082bbe67bb9821531edd9b036c7f455:2')">
-                        <span ng-click="vm.openReceiverFindForm()" ng-hide="!vm.enableReceiverNumFindForm" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback">
+                        <label for="mdRoutingNum">{{vari[0].RECEIVER_NUMBER}}</label>
+                        <input class="form-control   input-sm" [(ngModel)]="smDocumentsSubmittal.receiverNum" [disabled]="initViewOnlyDocSubmittal || typeCodeNotR" capitalize="true" (focus)="helpModalListener(vari[0].RECEIVER_NUMBER, 'Receiver_Number', 'c82a7dfc458dc478d25a41fd61196a206082bbe67bb9821531edd9b036c7f455:2')">
+                        <span (click)="openReceiverFindForm()" [hidden]="!enableReceiverNumFindForm" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback">
                             <i class="fa fa-ellipsis-v"></i>
                         </span>
                     </div>
                 </div>
                 <div class="row">
                     <div class="col-sm-12 col-md-4 col-lg-4 has-feedback">
-                        <label for="mdRoutingNum">{{vm.vari[0].PO_NUMBER}}</label>
-                        <input class="form-control   input-sm" ng-model="vm.smDocumentsSubmittal.poNumber" ng-disabled="vm.initViewOnlyDocSubmittal || vm.typeCodeNotP" capitalize="true" ng-focus="vm.helpModalListener(vm.vari[0].PO_NUMBER, 'PO_Number', 'c82a7dfc458dc478d25a41fd61196a206082bbe67bb9821531edd9b036c7f455:3')" >
-                        <span ng-click="vm.insertPoNumber()" ng-hide="!vm.enablePoNumberFindForm" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback">
+                        <label for="mdRoutingNum">{{vari[0].PO_NUMBER}}</label>
+                        <input class="form-control   input-sm" [(ngModel)]="smDocumentsSubmittal.poNumber" [disabled]="initViewOnlyDocSubmittal || typeCodeNotP" capitalize="true" (focus)="helpModalListener(vari[0].PO_NUMBER, 'PO_Number', 'c82a7dfc458dc478d25a41fd61196a206082bbe67bb9821531edd9b036c7f455:3')" >
+                        <span (click)="insertPoNumber()" [hidden]="!enablePoNumberFindForm" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback">
                             <i class="fa fa-ellipsis-v"></i>
                         </span>
                     </div>
                     <div class="col-sm-12 col-md-4 col-lg-4">
-                        <label for="mdRoutingNum">{{vm.vari[0].PO_REL_NUM}}</label>
-                        <input class="form-control   input-sm" ng-model="vm.smDocumentsSubmittal.poReleaseNum" ng-disabled="vm.initViewOnlyDocSubmittal || vm.typeCodeNotP" capitalize="true" ng-focus="vm.helpModalListener(vm.vari[0].PO_REL_NUM, 'Release_Number', 'c82a7dfc458dc478d25a41fd61196a206082bbe67bb9821531edd9b036c7f455:4')">
+                        <label for="mdRoutingNum">{{vari[0].PO_REL_NUM}}</label>
+                        <input class="form-control   input-sm" [(ngModel)]="smDocumentsSubmittal.poReleaseNum" [disabled]="initViewOnlyDocSubmittal || typeCodeNotP" capitalize="true" (focus)="helpModalListener(vari[0].PO_REL_NUM, 'Release_Number', 'c82a7dfc458dc478d25a41fd61196a206082bbe67bb9821531edd9b036c7f455:4')">
                     </div>
                     <div class="col-sm-12 col-md-4 col-lg-4">
-                        <label for="mdRoutingNum">{{vm.vari[0].PO_LINE_NUMBER}}</label>
-                        <input class="form-control   input-sm" ng-model="vm.smDocumentsSubmittal.poLineNum" ng-disabled="vm.initViewOnlyDocSubmittal || vm.typeCodeNotP" capitalize="true" ng-focus="vm.helpModalListener(vm.vari[0].PO_LINE_NUMBER, 'PO_Line_Number', 'c82a7dfc458dc478d25a41fd61196a206082bbe67bb9821531edd9b036c7f455:5')">
+                        <label for="mdRoutingNum">{{vari[0].PO_LINE_NUMBER}}</label>
+                        <input class="form-control   input-sm" [(ngModel)]="smDocumentsSubmittal.poLineNum" [disabled]="initViewOnlyDocSubmittal || typeCodeNotP" capitalize="true" (focus)="helpModalListener(vari[0].PO_LINE_NUMBER, 'PO_Line_Number', 'c82a7dfc458dc478d25a41fd61196a206082bbe67bb9821531edd9b036c7f455:5')">
                     </div>
                 </div>
-                <tipgrid 
-                    gridcontainer="vm.smDocumentsSubmittalGridContainer" 
-                    gridconfig="vm.smDocumentsSubmittalGridConfig" 
-                    results="vm.smDocumentsSubmittalGridData"
-                    gridcanedit="vm.submitGridCanEdit" 
-                    stategenericname="vm.smDocumentsSubmittalGenericName" 
-                    selectedgridlayoutconfig="vm.selectedGridLayoutConfig[vm.smDocumentsSubmittalGridContainer]"
-                    lang="vm.vari[0]" 
-                    securitygroups="vm.securityGroups" 
-                    savestate="vm.saveGridConfigOkClick" 
-                    deletestate="vm.onGridConfigDeleteClick"
-                    pagescope="vm">
-                </tipgrid>
+                <tip-grid-angular #smDocumentsSubmittalGrid
+                    [gridContainer]="smDocumentsSubmittalGridContainer"
+                    [gridConfig]="smDocumentsSubmittalGridConfig"
+                    [stateGenericName]="smDocumentsSubmittalGenericName"
+                    [gridHelper]="smDocumentsSubmittalGridHelper"
+                    [results]="smDocumentsSubmittalGridData"
+                    [lang]="vari[0]">
+                </tip-grid-angular>
             </div>
             <div class="modal-footer"></div>
         </div>
     </div>
 </div>
 
-<tipreceiverfindform lang="vm.vari[0]" ng-if="vm.findFormLoaded.receiverFindForm" pagescope="vm"></tipreceiverfindform>
-<tipponumberfindform lang="vm.vari[0]" ng-if="vm.findFormLoaded.poNumberFindForm" pagescope="vm"></tipponumberfindform>
-<tipdmtemplatefindform lang="vm.vari[0]" ng-if="vm.findFormLoaded.dmTemplateFindForm" pagescope="vm"></tipdmtemplatefindform>
+<tip-receiver-find-form [lang]="vari[0]" *ngIf="receiverFindForm.componentLoaded" (onOkClicked)="receiverFindFormGridClickOK($event)"></tip-receiver-find-form>
+<tip-po-number-find-form [lang]="vari[0]" *ngIf="poNumberFindForm.componentLoaded" (onOkClicked)="poNumberFindFormGridClickOK($event)"></tip-po-number-find-form>
+<tip-dm-document-find-form [lang]="vari[0]" *ngIf="dmDocumentFindForm.componentLoaded" (onOkClicked)="selectDmDocumentFind($event)"></tip-dm-document-find-form>
+<tip-download-file [vari]="vari"></tip-download-file>

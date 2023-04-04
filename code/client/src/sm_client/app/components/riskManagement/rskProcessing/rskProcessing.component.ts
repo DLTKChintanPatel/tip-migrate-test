@@ -357,7 +357,7 @@ export class RskProcessingComponent extends RiskManagementCommonController imple
 
     /* Set all fields of the scrren in view only mode */
     setScreenViewOnly(): void {
-        super.setScreenViewOnly(this.getCombinedArrayOfAllSection());
+        uiLayoutUtils.setScreenViewOnly(this.getCombinedArrayOfAllSection());
     }
 
     initializeRskProcessingFields(): void {
