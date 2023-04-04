@@ -441,6 +441,9 @@ public class RiRecordDAO extends BaseDAO{
                 predicates.add(builder.equal(root.get("supplier"), req.getSupplier()));
             }
         }
+        if(!isNullorEmpty(req.getSiteCode())){
+            predicates.add(builder.equal(root.get("siteCode"), req.getSiteCode()));
+        }
         if(!isNullorEmpty(req.getInspectedBy())){
             if(req.getInspectedBy().contains("%") || req.getInspectedBy().contains("_")){
                 predicates.add(builder.like(root.get("inspBy"), req.getInspectedBy()));

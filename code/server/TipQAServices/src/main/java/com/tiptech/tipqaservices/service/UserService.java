@@ -1227,7 +1227,8 @@ public class UserService {
         if (!isNull(req.getGOperationHistPk())) {
             operationRecord = operationDAO.getOperationByHist(req.getGOperationHistPk());
         } else {
-            operationRecord = operationDAO.getOperationByRev(businessUnitList, req.getgOperationPk(), req.getOperationCodeRevision());
+            operationRecord = operationDAO.getOperationByRev(businessUnitList, req.getgOperationPk() != null
+                    ? req.getgOperationPk().longValue(): 0, req.getOperationCodeRevision());
             if (operationRecord == null) {
                 operationRecord = operationDAO.getOperationByRev(req.getOperationCode(), businessUnitList,
                         req.getOperationCodeRevision());

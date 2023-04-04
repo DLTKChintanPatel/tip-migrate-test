@@ -5,6 +5,7 @@
  * and open the template in the editor.
  */
 package com.tiptech.tipqadatamodel.dto;
+import com.fasterxml.jackson.annotation.JsonProperty;
 import com.tiptech.tipqadatamodel.domain.Nonconform;
 import java.util.List;
 
@@ -29,6 +30,7 @@ public class TraceableIndenturedChartView {
     private String ncnumber;
     private String ncStatus;
     private String ncWhoResp;
+    @JsonProperty("isTraceableItem")
     private boolean isTraceableItem;
     private List<TraceableIndenturedChartView> children;
 

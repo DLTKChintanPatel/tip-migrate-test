@@ -1643,12 +1643,12 @@ public class CorrectiveActionController {
     }
     
     @RequestMapping(value = "/ca/saveCaSupplierRecoveryPopupData", method = RequestMethod.PUT)
-    public @ResponseBody BaseDTO saveCaSupplierRecoveryPopupData(@RequestBody caSupplierRecoverySaveRequestDTO req) {
-        BaseDTO response = null;
+    public @ResponseBody CaSupplierRecoveryDataDTO saveCaSupplierRecoveryPopupData(@RequestBody caSupplierRecoverySaveRequestDTO req) {
+        CaSupplierRecoveryDataDTO response = null;
         try {
             response = correctiveActionService.saveCaSupplierRecoveryPopupData(req);
         } catch (Exception e) {
-            response = new BaseDTO();
+            response = new CaSupplierRecoveryDataDTO();
             response.setMessage(e.getMessage());
             logger.error(e.getMessage(), e);
         }

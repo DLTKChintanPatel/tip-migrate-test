@@ -6,9 +6,12 @@
  */
 package com.tiptech.tipqaweb.controller;
 
+import com.tiptech.tipqadatamodel.dto.MenuItemDTO;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.EnumTypes.MESSAGE_TYPE;
 import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
+
+import com.tiptech.tipqadatamodel.util.StringHelper;
 import com.tiptech.tipqaservices.dto.AssetRequestDTO;
 import com.tiptech.tipqaservices.dto.AssetResponseDTO;
 import com.tiptech.tipqaservices.dto.AssetSaveRequestListDTO;
@@ -37,6 +40,8 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.RestController;
 
 import javax.servlet.http.HttpServletRequest;
+import javax.servlet.http.HttpSession;
+import java.util.Map;
 
 /**
  *
@@ -54,13 +59,28 @@ public class AssetManagementController {
     @Autowired
     LocationService locationCodeService;
 
+    @Autowired
+    private HttpSession httpSession;
+
+    /**
+     * NO REFERENCES TO ANY OF BELOW ENDPOINTS IN IFRAME 4/3/2023
+     * ADD ACCESS CONTROL MAP WHEN USING
+     */
+
     @RequestMapping(value = "/AssetManagement/getLocationCodes", method = RequestMethod.PUT)
     public LocationCodeResponseListDTO getLocationCodes(@RequestBody LocationCodeRequestDTO req) {
         LocationCodeResponseListDTO response = null;
+
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
         try {
-            if (req != null && req.validate()) {
-                response = locationCodeService.getLocationCodes(req);
-            }
+            String[] menuAccessMapValues = { "" };
+//            if (StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (req != null && req.validate()) {
+                    response = locationCodeService.getLocationCodes(req);
+                }
+//            } else {
+//                throw new IllegalStateException("Unauthorized Access");
+//            }
         } catch (Exception e) {
             logger.error("Exception Occured : " + e.getMessage(), e);
             response = new LocationCodeResponseListDTO();
@@ -73,10 +93,17 @@ public class AssetManagementController {
     @RequestMapping(value = "/AssetManagement/updateLocations", method = RequestMethod.PUT)
     public AssetSaveResponseDTO updateLocations(@RequestBody AssetSaveRequestListDTO req) {
         AssetSaveResponseDTO response = null;
+
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
         try {
-            if (req != null && req.validate()) {
-                response = assetManagementService.updateAssetLocations(req);
-            }
+            String[] menuAccessMapValues = { "" };
+//            if (StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (req != null && req.validate()) {
+                    response = assetManagementService.updateAssetLocations(req);
+                }
+//            } else {
+//                throw new IllegalStateException("Unauthorized Access");
+//            }
         } catch (Exception e) {
             logger.error("Exception Occured : " + e.getMessage(), e);
             response = new AssetSaveResponseDTO();
@@ -94,10 +121,17 @@ public class AssetManagementController {
     @RequestMapping(value = "/AssetManagement/getAsset", method = RequestMethod.PUT)
     public AssetResponseDTO getAsset(@RequestBody AssetRequestDTO req) {
         AssetResponseDTO response = null;
+
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
         try {
-            if (req != null && req.validate()) {
-                response = assetManagementService.getAsset(req);
-            }
+            String[] menuAccessMapValues = { "" };
+//            if (StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (req != null && req.validate()) {
+                    response = assetManagementService.getAsset(req);
+                }
+//            } else {
+//                throw new IllegalStateException("Unauthorized Access");
+//            }
         } catch (Exception e) {
             logger.error("Exception Occured : " + e.getMessage(), e);
             response = new AssetResponseDTO();
@@ -110,10 +144,17 @@ public class AssetManagementController {
     @RequestMapping(value = "/AssetManagement/checkOutAssets", method = RequestMethod.PUT)
     public AssetSaveResponseDTO checkOutAssets(@RequestBody AssetSaveRequestListDTO req) {
         AssetSaveResponseDTO response = null;
+
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
         try {
-            if (req != null  && req.validate()) {
-                response = assetManagementService.checkOutAssets(req);
-            }
+            String[] menuAccessMapValues = { "" };
+//            if (StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (req != null  && req.validate()) {
+                    response = assetManagementService.checkOutAssets(req);
+                }
+//            } else {
+//                throw new IllegalStateException("Unauthorized Access");
+//            }
         } catch (Exception e) {
             logger.error("Exception Occured : " + e.getMessage(), e);
             response = new AssetSaveResponseDTO();
@@ -126,10 +167,17 @@ public class AssetManagementController {
     @RequestMapping(value = "/AssetManagement/checkInAssets", method = RequestMethod.PUT)
     public AssetSaveResponseDTO checkInAssets(@RequestBody AssetSaveRequestListDTO req, HttpServletRequest request) {
         AssetSaveResponseDTO response = null;
+
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
         try {
-            if (req != null && req.validate()) {
-                response = assetManagementService.checkInAssets(req, null, null, null, request.getSession().getId());
-            }
+            String[] menuAccessMapValues = { "" };
+//            if (StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (req != null && req.validate()) {
+                    response = assetManagementService.checkInAssets(req, null, null, null, request.getSession().getId());
+                }
+//            } else {
+//                throw new IllegalStateException("Unauthorized Access");
+//            }
         } catch (Exception e) {
             logger.error("Exception Occured : " + e.getMessage(), e);
             response = new AssetSaveResponseDTO();
@@ -142,10 +190,17 @@ public class AssetManagementController {
     @RequestMapping(value = "/AssetManagement/getGtStatuses", method = RequestMethod.PUT)
     public GtStatusResponseListDTO getGtStatuses(@RequestBody GtStatusRequestDTO req) {
         GtStatusResponseListDTO response = null;
+
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
         try {
-            if (req != null && req.validate()) {
-                response = assetManagementService.getGtStatuses(req);
-            }
+            String[] menuAccessMapValues = { "" };
+//            if (StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (req != null && req.validate()) {
+                    response = assetManagementService.getGtStatuses(req);
+                }
+//            } else {
+//                throw new IllegalStateException("Unauthorized Access");
+//            }
         } catch (Exception e) {
             logger.error("Exception Occured : " + e.getMessage(), e);
             response = new GtStatusResponseListDTO();
@@ -158,10 +213,17 @@ public class AssetManagementController {
     @RequestMapping(value = "/AssetManagement/getGtToolCriticalities", method = RequestMethod.PUT)
     public GtToolCriticalityResponseListDTO getGtToolCriticalities(@RequestBody GtToolCriticalityRequestDTO req) {
         GtToolCriticalityResponseListDTO response = null;
+
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
         try {
-            if (req != null && req.validate()) {
-                response = assetManagementService.getGtToolCriticalities(req);
-            }
+            String[] menuAccessMapValues = { "" };
+//            if (StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (req != null && req.validate()) {
+                    response = assetManagementService.getGtToolCriticalities(req);
+                }
+//            } else {
+//                throw new IllegalStateException("Unauthorized Access");
+//            }
         } catch (Exception e) {
             logger.error("Exception Occured : " + e.getMessage(), e);
             response = new GtToolCriticalityResponseListDTO();
@@ -174,10 +236,17 @@ public class AssetManagementController {
     @RequestMapping(value = "/AssetManagement/getStockRoomLocations", method = RequestMethod.PUT)
     public StockRoomLocationResponseListDTO getStockRoomLocations(@RequestBody StockRoomLocationRequestDTO req) {
         StockRoomLocationResponseListDTO response = null;
+
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
         try {
-            if (req != null && req.validate()) {
-                response = assetManagementService.getStockRoomLocations(req);
-            }
+            String[] menuAccessMapValues = { "" };
+//            if (StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (req != null && req.validate()) {
+                    response = assetManagementService.getStockRoomLocations(req);
+                }
+//            } else {
+//                throw new IllegalStateException("Unauthorized Access");
+//            }
         } catch (Exception e) {
             logger.error("Exception Occured : " + e.getMessage(), e);
             response = new StockRoomLocationResponseListDTO();
@@ -190,17 +259,24 @@ public class AssetManagementController {
     @RequestMapping(value = "/AssetManagement/getWorkOrderOperations", method = RequestMethod.PUT)
     public WorkOrderOperationResponseListDTO getWorkOrderOperations(@RequestBody WorkOrderOperationRequestDTO req) {
         WorkOrderOperationResponseListDTO response = null;
-        try {
-            if (req != null && req.validate()) {
-                response = assetManagementService.getWorkOrderOperations(req);
 
-                if (response.getMessageType().equals(MESSAGE_TYPE.ERROR) && !isNullorEmpty(response.getMessage())) {
-                    String workOrder = req.getWorkOrder();
-                    workOrder = workOrder.substring(3); //GE's workOrder bar codes may have 3 char appended, so try again.
-                    req.setWorkOrder(workOrder);
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        try {
+            String[] menuAccessMapValues = { "" };
+//            if (StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (req != null && req.validate()) {
                     response = assetManagementService.getWorkOrderOperations(req);
+
+                    if (response.getMessageType().equals(MESSAGE_TYPE.ERROR) && !isNullorEmpty(response.getMessage())) {
+                        String workOrder = req.getWorkOrder();
+                        workOrder = workOrder.substring(3); //GE's workOrder bar codes may have 3 char appended, so try again.
+                        req.setWorkOrder(workOrder);
+                        response = assetManagementService.getWorkOrderOperations(req);
+                    }
                 }
-            }
+//            } else {
+//                throw new IllegalStateException("Unauthorized Access");
+//            }
         } catch (Exception e) {
             logger.error("Exception Occured : " + e.getMessage(), e);
             response = new WorkOrderOperationResponseListDTO();
@@ -213,10 +289,17 @@ public class AssetManagementController {
     @RequestMapping(value = "/AssetManagement/updateAssetsUsageWO", method = RequestMethod.PUT)
     public AssetSaveResponseDTO updateAssetsUsageWO(@RequestBody AssetUsageSaveRequestListDTO req) {
         AssetSaveResponseDTO response = null;
+
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
         try {
-            if (req != null && req.validate()) {
-                response = assetManagementService.updateAssetUsageWOs(req);
-            }
+            String[] menuAccessMapValues = { "" };
+//            if (StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (req != null && req.validate()) {
+                    response = assetManagementService.updateAssetUsageWOs(req);
+                }
+//            } else {
+//                throw new IllegalStateException("Unauthorized Access");
+//            }
         } catch (Exception e) {
             logger.error("Exception Occured : " + e.getMessage(), e);
             response = new AssetSaveResponseDTO();
@@ -229,10 +312,17 @@ public class AssetManagementController {
     @RequestMapping(value = "/AssetManagement/getAssetUsageIpSns ", method = RequestMethod.PUT)
     public AssetUsageIpSnResponseListDTO getAssetUsageIpSns(@RequestBody AssetUsageIpSnRequestDTO req) {
         AssetUsageIpSnResponseListDTO response = null;
+
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
         try {
-            if (req != null && req.validate()) {
-                response = assetManagementService.getAssetUsageIpSns(req);
-            }
+            String[] menuAccessMapValues = { "" };
+//            if (StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (req != null && req.validate()) {
+                    response = assetManagementService.getAssetUsageIpSns(req);
+                }
+//            } else {
+//                throw new IllegalStateException("Unauthorized Access");
+//            }
         } catch (Exception e) {
             logger.error("Exception Occured : " + e.getMessage(), e);
             response = new AssetUsageIpSnResponseListDTO();
@@ -249,10 +339,17 @@ public class AssetManagementController {
     @RequestMapping(value = "/AssetManagement/updateAssetsUsageIP", method = RequestMethod.PUT)
     public AssetSaveResponseDTO updateAssetsUsageIP(@RequestBody AssetUsageSaveRequestListDTO req) {
         AssetSaveResponseDTO response = null;
+
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
         try {
-            if (req != null && req.validate()) {
-                response = assetManagementService.updateAssetUsageIPs(req);
-            }
+            String[] menuAccessMapValues = { "" };
+//            if (StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (req != null && req.validate()) {
+                    response = assetManagementService.updateAssetUsageIPs(req);
+                }
+//            } else {
+//                throw new IllegalStateException("Unauthorized Access");
+//            }
         } catch (Exception e) {
             logger.error("Exception Occured : " + e.getMessage(), e);
             response = new AssetSaveResponseDTO();
