@@ -21,7 +21,7 @@
                 </a>
             </li>
             <li id="indentureRouting" role="presentation" uiSrefActive="active" style="max-width:7em">
-                <a attr.title="{{vari[0].ROUTING}}" class="inner_tab wrap-lablel" [hidden]="!traceableconfigurationdomain.manageIndenturedSelectedRow.workOrder" (click)="openPage()" uiSref="app.traceableconfiguration.tcmanageindenture.tcmanageindenturerouting" aria-controls="tab_disposition" role="tab">
+                <a attr.title="{{vari[0].ROUTING}}" class="inner_tab wrap-lablel" [hidden]="!domain.manageIndenturedSelectedRow.workOrder" (click)="openPage()" uiSref="app.traceableconfiguration.tcmanageindenture.tcmanageindenturerouting" aria-controls="tab_disposition" role="tab">
                     {{vari[0].ROUTING}}
                 </a>
             </li>
@@ -63,7 +63,7 @@
                         <input type="radio" id="showNodeView" name="switchView" [(ngModel)]="showChartView" (change)='traceableItemsOnlyChanged()' value="false">
                         <label for="showNodeView">{{vari[0].SHOW_NODE_VIEW}}</label>
                         <input type="checkbox" (change)="traceableItemsOnlyChanged()" [(ngModel)]="traceableItemsOnly" [disabled]="domain.externalDomain == null && domain.accessType != 'E'"/><label>{{vari[0].TRACEABLE_ITEMS_ONLY}}</label>
-                        <input type="checkbox" (change)="showEventIntervalSegmentsChanged()" [(ngModel)]="traceableconfigurationdomain.showEventIntervalSegments"/><label>{{vari[0].SHOW_EVENT_INTERVAL_SEGMENTS}}</label>
+                        <input type="checkbox" (change)="showEventIntervalSegmentsChanged()" [(ngModel)]="domain.showEventIntervalSegments"/><label>{{vari[0].SHOW_EVENT_INTERVAL_SEGMENTS}}</label>
                     </div>
 
                     <div id="showChart" [hidden]="showChartView == 'false'">
@@ -131,9 +131,9 @@
     </div>
 </div>
 
-<tip-condition-format 
-    moduleType="FM" 
-    [lang]="vari[0]" 
-    (onContentReady)="formatConditionsUpdated($event)" 
+<tip-condition-format
+    moduleType="FM"
+    [lang]="vari[0]"
+    (onContentReady)="formatConditionsUpdated($event)"
     (onConditionUpdated)="formatConditionsUpdated($event)">
 </tip-condition-format>

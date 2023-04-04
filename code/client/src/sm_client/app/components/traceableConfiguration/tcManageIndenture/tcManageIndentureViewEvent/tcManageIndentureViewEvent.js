@@ -4,11 +4,11 @@ import angular from 'angular';
 import 'angular-ui';
 import 'angular-ui-router';
 import 'angular-sanitize';
-import logEventsViewEventService from '../../../logEvents/logEventsViewEvent/logEventsViewEvent.svc';
-import controller from '../../../logEvents/logEventsViewEvent/logEventsViewEvent.controller';
-import template from '../../../logEvents/logEventsViewEvent/logEventsViewEvent.html-modified.js';
-import logEventsDomain from '../../../logEvents/logEvents.domain';
-import eventsDomain from './../../../codeMaintenance/events/events.domain';
+// import logEventsViewEventService from '../../../logEvents/logEventsViewEvent/logEventsViewEvent.svc';
+// import controller from '../../../logEvents/logEventsViewEvent/logEventsViewEvent.controller';
+// import template from '../../../logEvents/logEventsViewEvent/logEventsViewEvent.html-modified.js';
+//import logEventsDomain from '../../../logEvents/logEvents.domain';
+//import eventsDomain from './../../../codeMaintenance/events/events.domain';
 let tcManageIndentureViewEventComponent = function() {
     return {
         template,
@@ -35,8 +35,8 @@ let tcManageIndentureViewEvent = angular.module( 'tcmanageindentureviewevent', [
             } );
     } )
     .directive( 'tcmanageindentureviewevent', tcManageIndentureViewEventComponent )
-    .factory( 'logeventsdomain', logEventsDomain.factory )
-    .factory( 'eventsdomain', eventsDomain.factory )
-    .factory( 'logEventsViewEventService', logEventsViewEventService.factory );
+    // .factory( 'logeventsdomain', logEventsDomain.factory )
+    // .factory( 'eventsdomain', eventsDomain.factory )
+    // .factory( 'logEventsViewEventService', logEventsViewEventService.factory );
 
 export default tcManageIndentureViewEvent;

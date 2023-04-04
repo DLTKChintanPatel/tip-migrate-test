@@ -15,7 +15,10 @@ import { TipConditionFormatComponent } from '../../tipBasicComponents/tip-condit
 import { CONDITIONAL_FORMAT_COLUMN_MAP, CONDITIONAL_FORMAT_MODULE_NAMES } from '../../tipBasicComponents/tip-condition-format/tip-condition-format.enums';
 import { TraceableConfigurationDomain } from '../traceableConfiguration.domain';
 import { TipAttachmentBarComponent } from '../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
-import { ConditionFormatColumn } from '../../tipBasicComponents/tip-condition-format/tip-condition-format.types';
+import {
+    ConditionFormatColumn,
+    ConditionFormatEvent
+} from '../../tipBasicComponents/tip-condition-format/tip-condition-format.types';
 import dxTreeList, { Column, ToolbarItemLocation } from 'devextreme/ui/tree_list';
 import { SnSetupDTO } from 'src/sm_client/app/common/dataservice/dto/snSetupDTO.model';
 import { TraceableIndenturedListsRequestDTO } from 'src/sm_client/app/common/dataservice/dto/traceableIndenturedListsRequestDTO.model';
@@ -58,7 +61,7 @@ export class TcManageIndentureComponent extends TcManageIndentureCommmonControll
     includeTimeCharges: any;
     snSetup: SnSetupDTO;
     traceableItemsOnly: boolean;
-    
+
     @ViewChild(TipDownloadFileComponent) tipDownloadFileComponent: TipDownloadFileComponent;
     @ViewChild(TipConditionFormatComponent) conditionFormatComponent: TipConditionFormatComponent;
     @ViewChild(TipTreeListComponent) treeListComponent: TipTreeListComponent;
@@ -316,7 +319,7 @@ export class TcManageIndentureComponent extends TcManageIndentureCommmonControll
         this.conditionFormatComponent.formatGridRows(e, getterMap, CONDITIONAL_FORMAT_MODULE_NAMES.FLEET_MANAGEMENT);
     }
 
-    formatConditionsUpdated (): void {
+    formatConditionsUpdated (e: ConditionFormatEvent): void {
         let treeList: dxTreeList = this.treeListComponent.getTreeListInstance();
         treeList.refresh();
     }

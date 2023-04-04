@@ -17,6 +17,7 @@ import {TcManageIndentureConfigModule} from "./tcManageIndentureConfig/tcManageI
 import {TcManageIndentureRoutingModule} from "./tcManageIndentureRouting/tcManageIndentureRouting.module";
 import {TcManageIndentureLogEventsModule} from "./tcManageIndentureLogEvents/tcManageIndentureLogEvents.module";
 import {TcManageIndentureViewEventModule} from "./tcManageIndentureViewEvent/tcManageIndentureViewEvent.module";
+import {TipNodeViewModule} from "../../tipBasicComponents/tip-node-view/tip-node-view.module";
 
 @NgModule({
     imports: [
@@ -33,8 +34,9 @@ import {TcManageIndentureViewEventModule} from "./tcManageIndentureViewEvent/tcM
         TcManageIndentureTiModule,
         TcManageIndentureConfigModule,
         TcManageIndentureRoutingModule,
-        TcManageIndentureLogEventsModule,
-        TcManageIndentureViewEventModule,
+        TipNodeViewModule,
+        //TcManageIndentureLogEventsModule,
+        //TcManageIndentureViewEventModule,
         UIRouterModule.forChild({
             states: [
                 tcManageIndentureState

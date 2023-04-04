@@ -3,7 +3,6 @@ import {CommonModule} from "@angular/common";
 import {FormsModule} from "@angular/forms";
 import {UIRouterModule} from "@uirouter/angular";
 import {tcManageIndentureLogEventsState} from "./tcManageIndentureLogEvents.state";
-import {LogEventsLogEvent} from "../../../logEvents/logEventsLogEvent/logEventsLogEvent.component";
 
 @NgModule({
     imports: [
@@ -15,8 +14,6 @@ import {LogEventsLogEvent} from "../../../logEvents/logEventsLogEvent/logEventsL
             ]
         }),
     ],
-
-    declarations: [ LogEventsLogEvent ],
     entryComponents: []
 })
 
