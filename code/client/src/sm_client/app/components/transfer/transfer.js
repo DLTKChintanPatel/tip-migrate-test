@@ -12,7 +12,7 @@ import infoDrilldownForm from '../common/infoDrilldownForm/infoDrilldownForm';
 import domain from './transfer.domain';
 
 let transferModule = angular.module('transfer', [
-    'ui.router', 'ui.bootstrap', 'app.common', 'grid', 'dx', 'ui.bootstrap', 'infodrilldownform', 'attachmentBar'
+    'ui.router', 'ui.bootstrap', 'app.common', 'grid', 'dx', 'ui.bootstrap', infoDrilldownForm.name, 'attachmentBar'
 ])
     .config(($stateProvider, $urlRouterProvider)=>{
         $urlRouterProvider.otherwise('/');

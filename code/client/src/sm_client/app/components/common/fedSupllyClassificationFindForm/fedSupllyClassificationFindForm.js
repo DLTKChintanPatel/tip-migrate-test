@@ -11,7 +11,7 @@ import fedSupllyClassificationFindFormComponent from './fedSupllyClassificationF
 import infoDrilldownForm from '../../common/infoDrilldownForm/infoDrilldownForm';
 
 let fedSupllyClassificationFindFormModule = angular.module('tipffedsupllyclassificationfindform', [
-    'ui.router', 'ui.bootstrap', 'app.common', 'ui.sortable', 'attachmentBar', 'documentBar', 'infodrilldownform'
+    'ui.router', 'ui.bootstrap', 'app.common', 'ui.sortable', 'attachmentBar', 'documentBar', infoDrilldownForm.name
 ])
     .directive('tipffedsupllyclassificationfindform', fedSupllyClassificationFindFormComponent);
 

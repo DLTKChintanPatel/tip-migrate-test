@@ -12,7 +12,7 @@ import treeList from "../../treeList/treeList";
 import messageDialogBox from "../../messageDialogBox/messageDialogBox";
 
 let ca6mPopUpModule = angular.module('ca6mpopup', [
-    'ui.router', 'ui.bootstrap', 'app.common', 'ui.sortable', 'attachmentBar', 'documentBar', 'infodrilldownform',
+    'ui.router', 'ui.bootstrap', 'app.common', 'ui.sortable', 'attachmentBar', 'documentBar', infoDrilldownForm.name,
     treeList.name,
     messageDialogBox.name
 ])

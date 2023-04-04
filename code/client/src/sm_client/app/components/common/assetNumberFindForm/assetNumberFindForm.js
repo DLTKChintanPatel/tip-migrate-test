@@ -16,9 +16,10 @@ import assetFamilyFindForm from '../../common/assetFamilyFindForm/assetFamilyFin
 import stockRoomLocFindForm from '../../common/stockRoomLocFindForm/stockRoomLocFindForm';
 import treeList from "../../treeList/treeList";
 import messageDialogBox from "../../messageDialogBox/messageDialogBox";
+import infoDrilldownForm from '../../common/infoDrilldownForm/infoDrilldownForm';
 
 let assetNumberFindFormModule = angular.module('assetnumberfindform', [
-    'ui.router', 'ui.bootstrap', 'app.common', 'ui.sortable', 'attachmentBar', 'documentBar', 'infodrilldownform',
+    'ui.router', 'ui.bootstrap', 'app.common', 'ui.sortable', 'attachmentBar', 'documentBar', infoDrilldownForm.name,
     partNumberFindForm.name,
     assetCategoryFindForm.name,
     SupplierFindForm.name,

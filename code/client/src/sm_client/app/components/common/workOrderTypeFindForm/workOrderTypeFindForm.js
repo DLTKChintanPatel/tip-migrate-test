@@ -11,7 +11,7 @@ import workOrderTypeFindFormComponent from './workOrderTypeFindForm.component';
 import infoDrilldownForm from '../infoDrilldownForm/infoDrilldownForm';
 
 let workOrderTypeFindFormModule = angular.module('workordertypefindform', [
-    'ui.router', 'ui.bootstrap', 'app.common', 'ui.sortable', 'attachmentBar', 'documentBar', 'infodrilldownform'
+    'ui.router', 'ui.bootstrap', 'app.common', 'ui.sortable', 'attachmentBar', 'documentBar', infoDrilldownForm.name
 ])
     .directive('tipworkordertypefindform', workOrderTypeFindFormComponent);
 
