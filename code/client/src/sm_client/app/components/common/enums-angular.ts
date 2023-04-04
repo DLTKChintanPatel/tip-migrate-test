@@ -479,6 +479,10 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
     CA_VOID_GRID_CONTAINER = 'caVoidCorrectiveActionListGridContainer',
     CA_VOID_GRID_GENERIC_NAME = 'caVoidCorrectiveActionListGridGenericName',
 
+    // Ca > Ca6mPopUp
+    CA6M_POPUP_GRID_CONTAINER = 'ca6mPopUpGridContainer',
+    CA6M_POPUP_ADD_CODES_GRID_CONTAINER = 'ca6mPopUpAddCodesGridContainer',
+
     // RSK Void
     RSK_VOID_LIST_GRID_CONTAINER = 'rskVoidGridContainer',
     RSK_VOID_LIST_GENERIC_NAME = "rskVoidListGenericName",
@@ -1523,12 +1527,35 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
   MASS_UPDATE_WO_WORK_INSTRUCTION_GRID_CONTAINER = "massUpdateWoWorkInstructionGridContainer",
   MASS_UPDATE_WO_OPERATION_STEPS_WORK_INSTRUCTION_GRID_CONTAINER = "massUpdateWoOperationStepsWorkInstructionGridContainer",
 
+  
+  // procedure Code action
+  PROCEDURE_CODE_LIST_GENERIC_NAME = "procedureCodeListGenericName",
+  PROCEDURE_CODE_LIST_GRID_CONTAINER = "procedureCodeGridContainer",
 
+  GT_PREVIEW_CRIT_GRID_CONTAINER = "gtPreviewCritGridContainer",
+  GT_PREVIEW_CRIT_GRID_GENERIC_NAME = "gtPreviewCritGridGenericName",
+
+  GT_TOOL_CRITERIA_GRID_CONTAINER = 'gtToolCriteriaGridContainer',
+  GT_TOOL_CRITERIA_GENERIC_NAME = 'gtToolCriteriaGenericName',
+  GT_REQUIRED_TOOL_LISTING_GRID_CONTAINER = 'gtRequiredToolListingGridContainer',
+  // GT Process -> List
+  GT_PROCESS_LIST_GRID_CONTAINER = 'gtProcessListGridContainer',
+  GT_PROCESS_LIST_GENERIC_NAME = 'gtProcessList',
+  
+  GT_STD_TOOL_NUM_CONTAINER = "stdToolNumGridContainer",
+  GT_STD_TOOL_NUM_GENERIC_NAME = "stdToolNumGenericName",
+  GT_CALIB_STD_TOOL_NUM_HISTORY_LIST_GRID_CONTAINER = "gtCalibStdToolNumHistGridContainer",
+  GT_CALIB_STD_TOOL_NUM_HISTORY_LIST_GENERIC_NAME = "gtCalibStdToolNumHistListGenericName",
+  MAINT_SCHEDULING_CONTAINER = "maintSchedulingContainer",
+  MAINT_SCHEDULING_GENERIC_NAME = "maintSchedulingGenericName",
+
+  
  //Ip inspection maintenance
  IP_MAIN_LIST_GRID_CONTAINER = 'ipMainListGridContainer',
  IP_MAIN_LIST_GRID_GENERIC_NAME = 'ipMainListGridGenericName',
  IP_MAIN_SERIAL_GRID_CONTAINER = 'ipMainSerialGridContainer',
  IP_MAIN_SERIAL_GRID_GENERIC_NAME = 'ipMainSerialGridGenericName',
+
 //RI Audit Trail
   RI_IDENT_AUDIT_GRID_CONTAINER = "riIdentAuditGridContainer",
   RI_IDENT_AUDIT_GENERIC_NAME = "riIdentAuditGenericName",
@@ -1609,6 +1636,9 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
   SN_PARAMS_TRACEABLE_REPORT_GRID_CONTAINER = "snParametersTraceableReportGridContainer",
   SN_PARAMS_TRACEABLE_REPORT_GRID_GENERIC_NAME = "snParametersTraceableReportGridGenericName",
 
+  
+  NC_SERIAL_LIST_GRID_CONTAINER = 'ncSerialListGridContainer',
+  NC_SERIAL_LIST_GRID_GENERIC_NAME = "ncSerialList",
   EXPORT_IMPORT_LOG_GRID_CONTAINER = "exportImportLogGridContainer",
 
   SOURCE_INSPECTION_LIST_GENERIC_NAME = "siList",
@@ -1637,6 +1667,63 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
   DATAMANAGER_GRID_GENERIC_NAME = 'datamanagergrid',
   CHARTWIZARD_GRID_GENERIC_NAME = 'chartwizardgrid',
 
+  // Supplier Category
+  SUPPLIER_CATEGORY_LIST_GRID_CONTAINER = 'supplierCategoryListGridContainer',
+  SUPPLIER_CATEGORY_LIST_GRID_GENERIC_NAME = 'supplierCategoryListGridGenericName',
+  REC_DELIVERY_GRID_CONTAINER = 'recDeliveryGridContainer',
+  REC_DELIVERY_GRID_GENERIC_NAME = 'recDeliveryGridGenericName',
+  NC_SCALE_GRID_CONTAINER = 'ncScaleGridContainer',
+  NC_SCALE_GRID_GENERIC_NAME = 'ncScaleGridGenericName',
+  PO_DELIVERY_GRID_CONTAINER = 'poDeliveryGridContainer',
+  PO_DELIVERY_GRID_GENERIC_NAME = 'poDeliveryGridGenericName',
+  QIC_WEIGHTS_GRID_CONTAINER = 'qicWeightsGridContainer',
+  QIC_WEIGHTS_GRID_GENERIC_NAME = 'qicWeightsGridGenericName',
+  SUPPLIER_CATEGORY_HISTORY_GRID_CONTAINER = 'supplierCategoryHistoryGridContainer',
+  SUPPLIER_CATEGORY_HISTORY_GRID_GENERIC_NAME = 'supplierCategoryHistoryGridGenericName',
+
+  // Supplier Master
+  SUPPLIER_MASTER_LIST_CONTAINER = "smListGridContainer",
+  SUPPLIER_MASTER_QUERY_GENERIC_NAME_SITE_MANAGED = "smSupMasterListSiteManaged",
+  SUPPLIER_MASTER_QUERY_GENERIC_NAME_NON_SITE_MANAGED = "smSupMasterListNotSiteManaged",
+  SUPPLIER_MASTER_STATUS_UPDATE_GRID_CONTAINER = "smStatusUpdateGridContainer",
+  SUPPLIER_MASTER_STATUS_UPDATE_GENERIC_NAME = "smStatusUpdateGenericName",
+  SUPPLIER_MASTER_PART_STATUS_GRID_CONTAINER = 'smPartStatusGridContainer',
+  SUPPLIER_MASTER_PART_STATUS_GENERIC_NAME = 'smPartStatusGenericName',
+  SUPPLIER_MASTER_PART_CERT_GRID_CONTAINER = 'smPartCertificationGridContainer',
+  SUPPLIER_MASTER_PART_CERT_GENERIC_NAME = 'smPartCertificationGenericName',
+  PART_LIST_GRID_CONTAINER = 'partListGridContainer',
+  PART_LIST_GENERIC_NAME = 'partListGenericName',
+  SUPPLIER_MASTER_COMMODITY_GRID_CONTAINER = 'smCommodityGridContainer',
+  SUPPLIER_MASTER_COMMODITY_GENERIC_NAME = 'smCommodityGenericName',
+  SUPPLIER_MASTER_PROCESS_CAPABILITY_GRID_CONTAINER = 'smProcessCapabilityGridContainer',
+  SUPPLIER_MASTER_PROCESS_CAPABILITY_GENERIC_NAME = 'smProcessCapabilityGenericName',
+  PROCESS_CODES_SELECT_GRID_CONTAINER = 'processCodesSelectGridContainer',
+  PROCESS_CODES_SELECT_GENERIC_NAME = 'processCodesSelectGenericName',
+  SUPPLIER_MASTER_QUALITATIVE_GRID_CONTAINER = 'smQualitativeGridContainer',
+  SUPPLIER_MASTER_QUALITATIVE_GENERIC_NAME = 'smQualitativeGenericName',
+  SUPPLIER_MASTER_QUALITATIVE_AUDIT_GRID_CONTAINER = 'smQualitativeAuditGridContainer',
+  SUPPLIER_MASTER_QUALITATIVE_AUDIT_GENERIC_NAME = 'smQualitativeAuditGenericName',
+  SUPPLIER_MASTER_ASSOCIATED_DOCUMENTS_GRID_CONTAINER = 'smAssociatedDocumentsGridContainer',
+  SUPPLIER_MASTER_ASSOCIATED_DOCUMENTS_GENERIC_NAME = 'smAssociatedDocumentsGenericName',
+  SUPPLIER_MASTER_DOCUMENTS_SUBMITAL_GRID_CONTAINER = 'smDocumentsSubmittalGridContainer',
+  SUPPLIER_MASTER_DOCUMENTS_SUBMITAL_GENERIC_NAME = 'smDocumentsSubmittalGenericName',
+  SUPPLIER_MASTER_ASSOCIATED_SUBTIERS_GRID_CONTAINER = 'smAssociatedSubtiersGridContainer',
+  SUPPLIER_MASTER_ASSOCIATED_SUBTIERS_GENERIC_NAME = 'smAssociatedSubtiersGenericName',
+  SUPPLIER_MASTER_AUDIT_TRAIL_UPPER_LIST_GRID_CONTAINER = 'smAuditTrailUpperListGridContainer',
+  SUPPLIER_MASTER_AUDIT_TRAIL_UPPER_LIST_GENERIC_NAME = 'smAuditTrailUpperListGenericName',
+  SUPPLIER_MASTER_AUDIT_TRAIL_LOWER_LIST_GRID_CONTAINER = 'smAuditTrailLowerListGridContainer',
+  SUPPLIER_MASTER_AUDIT_TRAIL_LOWER_LIST_GENERIC_NAME = 'smAuditTrailLowerListGenericName',
+
+  // Popup 78 - Supplier Recovery
+  POP_UP_78_SUPPLIER_RECOVERY_CONTAINER = "caSupplierRecoveryContainer",
+  POP_UP_78_SUPPLIER_RECOVERY_GENERIC_NAME = "caSupplierRecoveryGenericName",
+
+  /** DM VIEWER GRID CONFIG */
+  DV_LIST_GRID_CONTAINER = "dvListGridContainer",
+  DV_LIST_GENERIC_NAME = "dvListGenericName",
+
+  
+  DM_VIEWR_BUSINESS_UNIT_GRID_CONTAINER = "dmViewertBusinessunitListGridContainer"
 }
 
 export enum FIND_FORM_USE_CASES {
@@ -1797,4 +1884,80 @@ export enum VALIDATION_TYPE {
   'VALIDATION' = 'V',
   'NULL_ALLOW' = 'N',
   'DISABLED' =   'D',
-}
+};
+
+export const gtProcessChoice = [
+  {
+      "key":     "C",
+      "display": "CALIBRATION_STATUS"
+  },
+  {
+      "key":     "P",
+      "display": "PREVENTIVE_MAINTENANCE_STATUS"
+  }
+];
+
+export const gtCalibrationChoice = [
+  {
+      "key":     "W",
+      "display": "WAITING_CALIBRATION"
+  },
+  {
+      "key":     "S",
+      "display": "STARTED_CALIBRATION"
+  },
+  {
+      "key":     "C",
+      "display": "COMPLETED_CALIBRATION"
+  }
+];
+
+export const gtPmChoice = [
+  {
+      "key":     "W",
+      "display": "WAITING_PM"
+  },
+  {
+      "key":     "S",
+      "display": "STARTED_PM"
+  },
+  {
+      "key":     "C",
+      "display": "COMPLETED_PM"
+  }
+];
+
+export const gtPmType = [
+  {
+      "key":     "New Article",
+      "display": "NEW_ARTICLE"
+  },
+  {
+      "key":     "Weekly",
+      "display": "WEEKLY"
+  },
+  {
+      "key":     "Monthly",
+      "display": "MONTHLY"
+  },
+  {
+      "key":     "Quarterly",
+      "display": "QUARTERLY"
+  },
+  {
+      "key":     "Semi-Annual",
+      "display": "SEMI_ANNUAL"
+  },
+  {
+      "key":     "Annual",
+      "display": "ANNUAL"
+  },
+  {
+      "key":     "Uses",
+      "display": "USES"
+  },
+  {
+      "key":     "Interval",
+      "display": "INTERVAL"
+  }
+];

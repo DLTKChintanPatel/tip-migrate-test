@@ -125,6 +125,7 @@ import { GtTypeModule } from "./codeMaintenance/gtType/gtType.module";
 import { RiMaintenanceModule } from "./riMaintenance/riMaintenance.module";
 import { ShopFloorExecutionModule } from "./shopFloorExecution/shopFloorExecution.module";
 import { TraceElementStatusModule } from "./serializedTestInspection/snGeneral/traceElementStatus/traceElementStatus.module";
+import { SupplierCategoryModule } from "./supplierCategory/supplierCategory.module";
 
 import { CheckOutTransactionModule } from "./gageAndTool/process/transactions/checkOutTransaction/checkOutTransaction.module";
 import { RskTypeModule } from "./riskManagement/rskAdministration/rskModuleSetup/rskType/rskType.module";
@@ -143,11 +144,17 @@ import { LoggedInUsersModule } from "./accessControl/acAdministration/acGeneral/
 import { TraceableElementTransactionsModule } from "./serializedTestInspection/snGeneral/traceableElementTransactions/traceableElementTransactions.module";
 import { RiFaiModule } from "./riAdministration/riFai/riFai.module";
 import { SpecificCalibrationModule } from "./codeMaintenance/specificCalibration/specificCalibration.module";
+//import { TraceableConfigurationModule } from "./traceableConfiguration/traceableConfiguration.module";
 import { SnParamsModule } from "./serializedTestInspection/snModuleSetup/snParamsAngular/snParams.module";
 import { SourceInspectionModule } from "./sourceInspection/sourceInspection.module";
 import { GtMasterModule } from "./codeMaintenance/gtMaster/gtMaster.module";
+import { TraceableConfigurationModule } from "./traceableConfigurationAngular/traceableConfiguration.module";
+import { SupplierMasterModule } from "./supplierMaster/supplierMaster.module";
+import { DocumentViewerModule } from "./documentViewer/documentViewer.module";
+import { UnauthorizedDocumentViewerModule } from "./unAuthorized/dmViewer/dmViewer.module";
 import { DashboardModule } from "./dashboardAngular/dashboard.module";
 
+import { GtProcessModule } from "./gtProcess/gtProcess.module";
 @NgModule({
   imports: [
     BrowserModule,
@@ -292,15 +299,22 @@ import { DashboardModule } from "./dashboardAngular/dashboard.module";
     ProgramToNcrApprovalRelationModule,
     ProjectToNcrApprovalRelationModule,
     IpMainModule,
+
     ViewDpmResultsModule,
     TraceableElementTransactionsModule,
     RiFaiModule,
     TraceElementStatusModule,
     SpecificCalibrationModule,
     SnParamsModule,
-    SourceInspectionModule,
+  SourceInspectionModule,
     LogEventsModule,
     GtMasterModule,
+    TraceableConfigurationModule,
+    SupplierCategoryModule,
+    SupplierMasterModule,
+    DocumentViewerModule,
+    UnauthorizedDocumentViewerModule,
+    GtProcessModule,
     DashboardModule,
   ],
   entryComponents: []
