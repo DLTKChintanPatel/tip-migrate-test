@@ -23,7 +23,7 @@
                     [disabled]="screenIsViewOnly || segmentRecord?.guiElementsPk || !isAppliesToSelected() || domain.viewOnly"
                     [(ngModel)]="selectedElementType" (ngModelChange)="segmentTypeChanged()"
                     (focus)="helpModalListener(vari[0].SEGMENT_TYPE, 'Segment_Type')">
-                        <option *ngFor="let option of filterSegmentTypeList(); trackBy: trackById;" [value]="option.name">{{option.name}}</option>
+                        <option *ngFor="let option of dataSegmentTypeList; trackBy: trackById;" value="{{option.name}}">{{option.name}}</option>
                     </select>
                 </div>
                 <div class="equal-margin" *ngIf="selectedElementType?.id == 'number'">
@@ -493,7 +493,7 @@
                         class="form-group {{element.width}}" [ngClass]="{'col-xs-12 col-sm-6 col-md-6': element.width == null}">
                             <div>
                                 <div class="col-sm-12 tipqaui-dotted-border">
-                                    <tip-qa-ui [(element)]="customDataCaptureView[i]" [lang]="vari[0]"></tip-qa-ui>
+                                    <tip-qa-ui [element]="element" [lang]="vari[0]"></tip-qa-ui>
                                     <div *ngIf="selectedElementType.id == 'timeControlled'">
                                         <div class="row" style="margin-bottom: 10px;" *ngIf="segmentRecord.oven">
                                             <div class="col-sm-6" style="padding-left: 0px">

@@ -8,7 +8,7 @@ import { UIRouter } from '@uirouter/angular';
 import { DataSegmentDetailService } from './dataSegmentDetail.service';
 import { CustomElementDTOExtendedType, DataSegmentDomain, SfeSpcDataEntryUpdateRequestDTOExtendedType } from '../dataSegment.domain';
 import { CleanUpEvents } from '../../../baseComponent.controller';
-import { isNullOrEmpty } from 'src/sm_client/app/utils/objectUtils';
+import { isNullOrEmpty, isNullOrUndefined } from 'src/sm_client/app/utils/objectUtils';
 import { DataSegmentCommonController } from '../dataSegmentCommon.controller';
 import { DataSegmentService } from '../dataSegment.service';
 import { GridComponent } from '../../../tipBasicComponents/grid/grid.component';
@@ -58,9 +58,10 @@ export class DataSegmentDetail extends DataSegmentCommonController implements On
     previousAssetInputType: string;
     receiverIntefaceFieldList: string[];
     redirectToState: any;
-    segmentRecord: SfeSpcDataEntryUpdateRequestDTOExtendedType;
+    segmentRecord: SfeSpcDataEntryUpdateRequestDTOExtendedType = {};
     segmentTypeList: { id: string; name: any; }[];
-    selectedElementType: { id: string; name: any; };
+    selectedElementType: { id: string; name: any; } = {id: "", "name": ""};
+    
     selectedTimeLapseIndex: number;
     submitData: {invItemNumber: string};
     timeLapseRowLookUp: CustomElementDTO[];
@@ -68,6 +69,7 @@ export class DataSegmentDetail extends DataSegmentCommonController implements On
     toleranceValidationList: { id: string; name: any; }[]
     uiRouter: UIRouter;
     updatedRecordAssetRowIndex: number;
+    dataSegmentTypeList: any[];
     vari: any[];
     
     //* grid containers
@@ -140,7 +142,7 @@ export class DataSegmentDetail extends DataSegmentCommonController implements On
     //newDataSegmentRecord: any;
     //record: any; //! ony usage was in initialization
     sortableOptionsCustomDataCaptureView: any; //! no usage, only initialized
-    customDataCaptureView: TipQaUiElement[];
+    customDataCaptureView: TipQaUiElement[] = [];
     segmentElementType: any; //! only one usage here, setting it to null
     // newRecordAssetGroupsRow: any;
 
@@ -505,7 +507,8 @@ export class DataSegmentDetail extends DataSegmentCommonController implements On
                 sortedSegmentTypeList = sortedSegmentTypeList.filter(segmentType => segmentType.id !== 'receiverInterface');
             }
             $log.info("datasegmentdetail: 507 ", sortedSegmentTypeList.sort((a, b) => (a.name > b.name) ? 1 : -1))
-            return sortedSegmentTypeList.sort((a, b) => (a.name > b.name) ? 1 : -1);
+            //return sortedSegmentTypeList.sort((a, b) => (a.name > b.name) ? 1 : -1);
+            this.dataSegmentTypeList = sortedSegmentTypeList.sort((a, b) => (a.name > b.name) ? 1 : -1);
         }
     }
 
@@ -606,6 +609,9 @@ export class DataSegmentDetail extends DataSegmentCommonController implements On
                 }
                 this.previewElement.subElements = subElements;
             }
+            if(isNullOrUndefined(this.previewElement.dataSource)){
+                this.previewElement.dataSource = {};
+            }
             this.customDataCaptureView.push(this.previewElement);
             this.loadPieceLevelDataCaptureGrid();
         } else {
@@ -616,6 +622,9 @@ export class DataSegmentDetail extends DataSegmentCommonController implements On
             this.previewElement.isReadOnly = true;
             this.previewElement.isVisible = false;
             this.previewElement.canDelete = false;
+            if(isNullOrUndefined(this.previewElement.dataSource)){
+                this.previewElement.dataSource = {};
+            }
             this.customDataCaptureView.push(this.previewElement);
             this.loadPieceLevelDataCaptureGrid();
         }
