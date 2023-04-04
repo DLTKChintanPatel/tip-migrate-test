@@ -62,7 +62,6 @@ export class TcManageIndentureEventHistoryComponent extends TcManageIndentureCom
             this.reloadGrid();
         });
 
-        // Test whether RELOAD_EVENT_HISTORY event is working or not
         this.subscribeToEventQueueService(this.domain, 'REQUEST_RELOAD_EVENT_HISTORY', () => {
             this.domain.dispatchEvent('RELOAD_EVENT_HISTORY');
         });
@@ -88,10 +87,8 @@ export class TcManageIndentureEventHistoryComponent extends TcManageIndentureCom
                 this.domain.manageIndenturedSelectedRow.businessUnit) {
             this.selectedRow = this.convertRow(this.domain.manageIndenturedSelectedRow);
             this.showGrid = true;
-            // Test whether RECORD_CHANGED event is working or not
-            setTimeout(() => {
-                this.domain.dispatchEvent('RECORD_CHANGED', this.selectedRow);
-            }, 0);
+            // may need to add Lazyloader for log-events-log-events
+            this.domain.dispatchEvent('RECORD_CHANGED', this.selectedRow);
         } else {
             this.selectedRow = {
                 "partNumber":   null,
