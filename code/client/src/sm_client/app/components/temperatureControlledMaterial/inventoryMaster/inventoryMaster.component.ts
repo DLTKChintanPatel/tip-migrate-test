@@ -73,7 +73,7 @@ export class InventoryMasterComponent extends InventoryMasterCommonController im
         public tipSharedService: TipSharedService) {
         super('inventorymaster', inventoryMasterService, domain, tipSharedService);
 
-        this.userData = this.tipSharedService.dataService.getUser().getUserData();
+        this.userData = this.tipSharedService.angularDataService.getUser().getUserData();
         this.domain.isImUpdating = false;
         this.domain.isImCreating = false;
         this.requalificationCommentText = '';
@@ -87,7 +87,7 @@ export class InventoryMasterComponent extends InventoryMasterCommonController im
             this.initLanguage();
         }
         tipSharedService.rootScope.$on('UPDATE_LANG', () => {
-            this.vari = this.tipSharedService.dataService.returnLanguage();
+            this.vari = this.tipSharedService.angularDataService.returnLanguage();
         });
     }
     ngOnInit(): void {

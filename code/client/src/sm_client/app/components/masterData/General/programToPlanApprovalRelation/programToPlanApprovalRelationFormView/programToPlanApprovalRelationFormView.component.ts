@@ -29,7 +29,6 @@ import BaseComponentController from 'src/sm_client/app/components/baseComponent.
 })
 export class ProgramToPlanApprovalRelationFormView extends BaseComponentController implements OnInit, OnDestroy {
     programToPlanApprovalRelationFormViewService: ProgramToPlanApprovalRelationFormViewService;
-    dataService: DataService;
     domain: ProgramToPlanApprovalRelationDomain;
     messageDialogBoxService: MessageDialogBoxService;
     uiRouter: UIRouter;
@@ -59,7 +58,7 @@ export class ProgramToPlanApprovalRelationFormView extends BaseComponentControll
 
         this.programToPlanApprovalRelationFormViewService = programToPlanApprovalRelationFormViewService;
         this.domain = programToPlanApprovalRelationDomain;
-        this.dataService = dataService;
+        this.dataService = tipSharedService.angularDataService;
         this.messageDialogBoxService = messageDialogBoxService;
         this.multiSelectFormViewFindForm = false;
         this.relationDataEdited = false;

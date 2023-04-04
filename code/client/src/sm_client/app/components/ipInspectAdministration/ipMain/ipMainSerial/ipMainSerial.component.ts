@@ -63,7 +63,7 @@ export class IpMainSerialComponent extends IpMainCommonController implements OnI
         this.onConstructor();
     }
     ngAfterViewInit(): void {
-        this.gridHelper = new GridHelper(this.tipSharedService.dataService, this.gridContainer, this.ipSerialGenericName,
+        this.gridHelper = new GridHelper(this.tipSharedService.angularDataService, this.gridContainer, this.ipSerialGenericName,
           this.serialGridComponent.getGridInstance() )
         this.ipMaintenanceSerialGridConfig = this.getSerialGridConfig();
 

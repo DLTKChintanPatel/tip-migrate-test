@@ -181,7 +181,7 @@ export class GtMasterIdentificationComponent extends GtMasterCommonController im
         } );
 
         this.tipSharedService.rootScope.$on( 'LANGUAGE_READY', () => {
-            this.vari = this.tipSharedService.dataService.returnLanguage();
+            this.vari = this.tipSharedService.angularDataService.returnLanguage();
         });
         
         this.subscribeToEventQueueService(this.domain, 'GT_MASTER_PRINT_LABELS', () => {

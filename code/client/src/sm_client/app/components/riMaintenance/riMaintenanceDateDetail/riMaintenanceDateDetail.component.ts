@@ -139,7 +139,7 @@ export class RiMaintenanceDateDetail extends RiMaintenanceCommonController imple
     }
 
     ngAfterViewInit(): void {
-        this.riMaintenanceDateDetailGridHelper = new GridHelper(this.tipSharedService.dataService, 
+        this.riMaintenanceDateDetailGridHelper = new GridHelper(this.tipSharedService.angularDataService, 
             this.riMaintenanceDateDetailListGridContainer, this.riMaintenanceDateDetailListGenericName, this.dataGrid.getGridInstance());
 
         this.riMaintenanceDateDetailDataSource = new TipGridDataSource(

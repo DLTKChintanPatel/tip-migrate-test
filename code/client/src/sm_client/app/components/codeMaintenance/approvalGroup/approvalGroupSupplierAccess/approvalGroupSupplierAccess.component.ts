@@ -75,10 +75,10 @@ export class ApprovalGroupSupplierAccessComponent extends ApprovalGroupCommonCon
 
     }
     ngAfterViewInit(): void {
-        this.supplierAccessGridHelper = new GridHelper(this.tipSharedService.dataService, this.approvalGroupSupplierAccessGridContainer, this.approvalGroupSupplierAccessGenericName, this.supplierAccessGridComponent.getGridInstance());
+        this.supplierAccessGridHelper = new GridHelper(this.tipSharedService.angularDataService, this.approvalGroupSupplierAccessGridContainer, this.approvalGroupSupplierAccessGenericName, this.supplierAccessGridComponent.getGridInstance());
         this.approvalGroupSupplierAccessGridConfig = this.listGetGridConfig();
 
-        this.supplierHistoryGridHelper = new GridHelper(this.tipSharedService.dataService, this.supplierHistoryGridContainer, this.supplierHistoryGenericName, this.supplierHistoryGridComponent.getGridInstance());
+        this.supplierHistoryGridHelper = new GridHelper(this.tipSharedService.angularDataService, this.supplierHistoryGridContainer, this.supplierHistoryGenericName, this.supplierHistoryGridComponent.getGridInstance());
 
 
     }
@@ -95,7 +95,7 @@ export class ApprovalGroupSupplierAccessComponent extends ApprovalGroupCommonCon
         this.approvalGroupSupplierAccessGridData = [];
         this.supplierHistoryData = [];
         this.addOrDeleteSupplierAccessData = [];
-        this.userData = this.tipSharedService.dataService.getUser().getUserData();
+        this.userData = this.tipSharedService.angularDataService.getUser().getUserData();
         this.activateBySiteCode = this.userData.businessUnitObj.activateSupplierBySiteCode == 'T';
         this.loadApprovalGroupSupplierAccess();
 

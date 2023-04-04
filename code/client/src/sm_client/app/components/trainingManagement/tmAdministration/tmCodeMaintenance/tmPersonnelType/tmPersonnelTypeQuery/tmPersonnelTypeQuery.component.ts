@@ -22,9 +22,9 @@ export class TmPersonnelTypeQuery extends TmPersonnelTypeCommonController implem
     messageDialogBoxService: MessageDialogBoxService;
 
    
-    constructor(tmPersonnelTypeQueryService: TmPersonnelTypeQueryService, dataService: DataService, tmPersonnelTypeDomain: TmPersonnelTypeDomain, messageDialogBoxService: MessageDialogBoxService, uiRouter: UIRouter, tipSharedService: TipSharedService) {
-        super('tmPersonnelTypeQueryService', dataService, uiRouter, tmPersonnelTypeDomain, tipSharedService);
-      
+    constructor(tmPersonnelTypeQueryService: TmPersonnelTypeQueryService, tmPersonnelTypeDomain: TmPersonnelTypeDomain, messageDialogBoxService: MessageDialogBoxService, uiRouter: UIRouter, tipSharedService: TipSharedService) {
+        super('tmPersonnelTypeQueryService', uiRouter, tmPersonnelTypeDomain, tipSharedService);
+        this.dataService = tipSharedService.angularDataService;
         this.tmPersonnelTypeQueryService = tmPersonnelTypeQueryService;
         this.domain = tmPersonnelTypeDomain;
         this.messageDialogBoxService = messageDialogBoxService;

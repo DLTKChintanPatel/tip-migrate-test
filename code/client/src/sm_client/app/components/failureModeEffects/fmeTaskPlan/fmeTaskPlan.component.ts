@@ -129,8 +129,8 @@ export class FmeTaskPlanComponent extends FailureModeEffectsCommonController imp
     }
 
     ngAfterViewInit(): void {
-        this.fmeTaskPlanGridHelper = new GridHelper(this.tipSharedService.dataService, this.fmeTaskPlanGridContainer, this.fmeTaskPlanGridGenericName, this.fmeTaskPlanGridComponent.getGridInstance());
-        this.fmeTaskPlanRecordsForCaGridHelper = new GridHelper(this.tipSharedService.dataService, this.fmeTaskPlanRecordsForCaGridContainer, 
+        this.fmeTaskPlanGridHelper = new GridHelper(this.tipSharedService.angularDataService, this.fmeTaskPlanGridContainer, this.fmeTaskPlanGridGenericName, this.fmeTaskPlanGridComponent.getGridInstance());
+        this.fmeTaskPlanRecordsForCaGridHelper = new GridHelper(this.tipSharedService.angularDataService, this.fmeTaskPlanRecordsForCaGridContainer, 
             this.fmeTaskPlanRecordsForCaGridGenericName, this.fmeTaskPlanRecordsForCaGridComponent.getGridInstance());
         this.activate();
     }

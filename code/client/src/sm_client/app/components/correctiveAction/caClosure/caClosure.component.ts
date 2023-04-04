@@ -83,7 +83,7 @@ export class CaClosureComponent extends CorrectiveActionCommonController impleme
 		this.caPwadmin = this.domain.getCaPwadmin();
 		this.caRecord = this.caData.caResults;
 		this.caTypeDomain = caTypeDomain;
-		this.userData = this.tipSharedService.dataService.getUser().getUserData();
+		this.userData = this.tipSharedService.angularDataService.getUser().getUserData();
 		this.internalUser = (this.userData.restrictSupplier == null ? true : false);
 		this.caLineItem = {};
 		this.currentLetterScope.letterHighest = 'A';

@@ -10,16 +10,15 @@ import { ProgramToPlanApprovalRelationDomain } from "./programToPlanApprovalRela
     templateUrl: './programToPlanApprovalRelation.html'
   })
 export class ProgramToPlanApprovalRelation extends BaseComponentController implements OnInit, OnDestroy{
-    dataService: DataService;
     vari: any[];
     domain: ProgramToPlanApprovalRelationDomain;
 
-    constructor(dataService: DataService, programToPlanApprovalRelationDomain: ProgramToPlanApprovalRelationDomain,
+    constructor(programToPlanApprovalRelationDomain: ProgramToPlanApprovalRelationDomain,
         uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("programToPlanApprovalRelation", dataService, uiRouter, programToPlanApprovalRelationDomain, tipSharedService);
+        super("programToPlanApprovalRelation", tipSharedService.dataService, uiRouter, programToPlanApprovalRelationDomain, tipSharedService);
 
         this.domain = programToPlanApprovalRelationDomain;
-        this.dataService = dataService;
+        this.dataService = tipSharedService.angularDataService;
         this.userData = this.dataService.getUser().getUserData();
         this.vari = this.dataService.returnLanguage();
     }

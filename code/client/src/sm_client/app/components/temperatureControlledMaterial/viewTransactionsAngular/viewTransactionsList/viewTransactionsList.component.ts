@@ -53,8 +53,8 @@ export class ViewTransactionsListComponent extends ViewTransactionsCommonControl
     
     constructor(private viewTransactionsListService: ViewTransactionsListService, public domain: ViewTransactionsDomain, 
         public tipSharedService: TipSharedService, public viewTransactionsService: ViewTransactionsService) {
-        super("viewTransactionsList", tipSharedService.dataService, tipSharedService.uiRouter, domain, tipSharedService, viewTransactionsService);
-
+        super("viewTransactionsList", tipSharedService.uiRouter, domain, tipSharedService, viewTransactionsService);
+        this.dataService = tipSharedService.angularDataService;
         this.domain.clear();
         this.gridListContainer = this.enums.VIEW_TRANSACTIONS_GRID_LIST_CONTAINER;
         this.gridListGenericName = this.enums.VIEW_TRANSACTIONS_GRID_LIST_GENERIC_NAME;
@@ -117,11 +117,11 @@ export class ViewTransactionsListComponent extends ViewTransactionsCommonControl
     }
 
     getCurrentDate() {
-        this.dataService.getCurrentDBTime().then(data => {
+        this.dataService.getCurrentDBTime().subscribe(data => {
             if (data.message) {
                 this.currentDate = new Date();
             } else {
-                this.currentDate = moment(data.data.currentDate, "MM/DD/YYYY HH:mm:ss.SSS").toDate();
+                this.currentDate = moment(data.currentDate, "MM/DD/YYYY HH:mm:ss.SSS").toDate();
             }
         });
     }

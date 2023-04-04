@@ -12,6 +12,7 @@ import lodash from 'lodash'
 import dxPivotGrid from "devextreme/ui/pivot_grid";
 import { TipPivotGridComponent } from "../tip-pivot-grid/tip-pivot-grid.component";
 import { LazyLoadedChildHelper } from "src/sm_client/app/sharedTools/LazyLoadedChildHelper";
+import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
 
 export type CommonStateStoringConfig = {
     enabled?: DxoStateStoringComponent["enabled"];

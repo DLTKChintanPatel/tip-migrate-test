@@ -65,7 +65,7 @@ export class IpSkipLotList extends IpSkipLotCommonController implements OnInit, 
     
     ngAfterViewInit(): void { 
         this.domain.ipSkipLotGridComponent = this.ipSkipLotGridComponent;
-        this.ipSkipLotListGridHelper = new GridHelper(this.tipSharedService.dataService, this.gridListContainer, this.gridListGenericName, this.ipSkipLotGridComponent.getGridInstance());
+        this.ipSkipLotListGridHelper = new GridHelper(this.tipSharedService.angularDataService, this.gridListContainer, this.gridListGenericName, this.ipSkipLotGridComponent.getGridInstance());
         this.ipSkipListGridDataSource = new TipGridDataSource(
             this.domain.getOriginalGridData.bind(this.domain),
             this.domain.getCurrentGridResults.bind(this.domain),

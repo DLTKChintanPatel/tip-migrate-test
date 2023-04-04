@@ -214,7 +214,7 @@ export class NcClosureComponent extends NonconformanceCommonController implement
         }
 
 		this.tipSharedService.rootScope.$on('LANGUAGE_READY', () => {
-            this.vari = this.tipSharedService.dataService.returnLanguage();
+            this.vari = this.tipSharedService.angularDataService.returnLanguage();
             this.serialAssignGridConfig = this.getSerialAssignGridConfig();
         });
         if (this.vari) {

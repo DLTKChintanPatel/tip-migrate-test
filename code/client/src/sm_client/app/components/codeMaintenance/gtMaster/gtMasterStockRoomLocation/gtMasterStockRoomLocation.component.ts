@@ -80,7 +80,7 @@ export class GtMasterStockRoomLocationComponent extends GtMasterCommonController
         this.gridSettings = {};
         this.originalGridData = [];
         this.tipSharedService.rootScope.$on( 'LANGUAGE_READY', () => {
-            this.vari = this.tipSharedService.dataService.returnLanguage();
+            this.vari = this.tipSharedService.angularDataService.returnLanguage();
         });
 
         this.subscribeToEventQueueService(this.domain, 'SAVE_DATA', () => {
@@ -103,7 +103,7 @@ export class GtMasterStockRoomLocationComponent extends GtMasterCommonController
     }
     
     ngAfterViewInit(): void {
-        this.assetToStockRoomLocationGridHelper = new GridHelper(this.tipSharedService.dataService, this.assetToStockRoomLocationGridContainer, 
+        this.assetToStockRoomLocationGridHelper = new GridHelper(this.tipSharedService.angularDataService, this.assetToStockRoomLocationGridContainer, 
             this.assetToStockRoomLocationGridGenericName, this.assetToStockRoomLocationGridComponent.getGridInstance());
         this.assetToStockRoomLocationGridConfig = this.getAssetToStockRoomLocationGridConfig();
     }

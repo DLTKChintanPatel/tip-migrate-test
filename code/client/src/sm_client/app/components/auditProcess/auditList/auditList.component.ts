@@ -104,7 +104,7 @@ export class AuditListComponent extends AuditProcessCommonController implements 
     }
 
     ngAfterViewInit(): void {
-        this.auditListGridHelper = new GridHelper(this.tipSharedService.dataService, this.gridContainer, this.auditListGenericName, this.auditListGridComponent.getGridInstance());
+        this.auditListGridHelper = new GridHelper(this.tipSharedService.angularDataService, this.gridContainer, this.auditListGenericName, this.auditListGridComponent.getGridInstance());
         this.setPwadmin().then(() => {
             if (this.vari) {
                 this.activate();
@@ -116,7 +116,7 @@ export class AuditListComponent extends AuditProcessCommonController implements 
             }
         });
 
-        this.pivotGridHelper = new TipPivotGridHelper(this.tipSharedService.dataService, this.pivotGridContainer, this.pivotGridGenericName, this.pivotGridComponent.getPivotInstance());
+        this.pivotGridHelper = new TipPivotGridHelper(this.tipSharedService.angularDataService, this.pivotGridContainer, this.pivotGridGenericName, this.pivotGridComponent.getPivotInstance());
         if (this.passedQuery) {
             this.mapSource = null;
             this.loadAuditList(this.passedQuery);

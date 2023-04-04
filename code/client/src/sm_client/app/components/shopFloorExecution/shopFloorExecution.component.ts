@@ -890,11 +890,11 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
             this.domain.setCurrentOpIndex.bind(this.domain),
         );
         this.domain.timeLapseNonSerializedBatchSelectDataGrid = this.timeLapseNonSerializedBatchSelectDataGrid;
-        this.domain.timeLapseNonSerializedBatchSelectGridHelper = new GridHelper(this.tipSharedService.dataService, this.domain.timeLapseNonSerializedBatchSelectGenericName,
+        this.domain.timeLapseNonSerializedBatchSelectGridHelper = new GridHelper(this.tipSharedService.angularDataService, this.domain.timeLapseNonSerializedBatchSelectGenericName,
             this.domain.timeLapseNonSerializedBatchSelectGenericName, this.domain.timeLapseNonSerializedBatchSelectDataGrid.getGridInstance());
         this.lang = this.vari[0];
         this.domain.sfeOperationQuickDataGrid = this.sfeOperationQuickDataGrid;
-        this.domain.sfeOperationQuickGridHelper = new GridHelper(this.tipSharedService.dataService,this.domain.sfeOperationQuickGridContainer,
+        this.domain.sfeOperationQuickGridHelper = new GridHelper(this.tipSharedService.angularDataService,this.domain.sfeOperationQuickGridContainer,
             this.domain.sfeOperationQuickListGenericName, this.sfeOperationQuickDataGrid.getGridInstance());
         this.domain.sfeOperationQuickGridConfig = this.OperationQuickGetGridConfig();
         this.domain.tipSfeClockComponent = this.tipSfeClockComponent;
@@ -4678,7 +4678,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
 
     getLowerLevelGridConfig(userCanEdit: boolean, isSerialized: boolean, sendWoMaterialTransactToOracle: boolean): TipGridConfig<SfeTcLowerLevel> {
         let gridConfig = GridComponent.getGridDefaultConfig(this.tcLowerLevelGridContainer); //Load default config from Grid Component
-        this.tcLowerLevelGridHelper = new GridHelper(this.tipSharedService.dataService, this.tcLowerLevelGridContainer, 
+        this.tcLowerLevelGridHelper = new GridHelper(this.tipSharedService.angularDataService, this.tcLowerLevelGridContainer, 
             this.tcLowerLevelConfigGenericName, this.tcLowerLevelDataGrid.getGridInstance());
         gridConfig.columns = this.shopFloorExecutionService.getLowerLevelGridColumns(this, userCanEdit, isSerialized, sendWoMaterialTransactToOracle);
         gridConfig.columnAutoWidth = true;
@@ -5447,7 +5447,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
                 }
             }
         };
-        this.domain.traverReportGridHelper = new GridHelper(this.tipSharedService.dataService, this.domain.opGridContainer,
+        this.domain.traverReportGridHelper = new GridHelper(this.tipSharedService.angularDataService, this.domain.opGridContainer,
             this.domain.sfeOperationsGenericName, this.traverReportDataGrid.getGridInstance());
         travelerReportGridConfig.stateStoring = this.domain.traverReportGridHelper.initGridStateStoring();
         return travelerReportGridConfig;
@@ -8224,7 +8224,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
 
     populateGroupListing(selectedRows: OperationStepBatchDTO[], afterCreateGroup: boolean, filterOutCompleteGroups: boolean = false, 
                 useAllSelectedRowsWithoutFiltering: boolean = false): void {
-        this.domain.sfeGroupListingGridHelper = new GridHelper(this.tipSharedService.dataService, this.domain.sfeGroupListingGridContainer, this.domain.sfeGroupListingGenericName, 
+        this.domain.sfeGroupListingGridHelper = new GridHelper(this.tipSharedService.angularDataService, this.domain.sfeGroupListingGridContainer, this.domain.sfeGroupListingGenericName, 
             this.sfeGroupListingDataGrid.getGridInstance());
         this.domain.sfeGroupListingGridConfig = this.getGroupListingGridConfig();
         this.domain.currentlySelectedGroupManagementRow = {};
@@ -8521,7 +8521,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
         this.domain.customElementDtoList = [];
         this.domain.instructionDataList = [];
         this.customDataCaptureView = [];
-        this.domain.sfeGroupManagementWoGridHelper = new GridHelper(this.tipSharedService.dataService, this.domain.sfeGroupManagementWoGridContainer, this.domain.sfeGroupManagementWoGridGenericName,
+        this.domain.sfeGroupManagementWoGridHelper = new GridHelper(this.tipSharedService.angularDataService, this.domain.sfeGroupManagementWoGridContainer, this.domain.sfeGroupManagementWoGridGenericName,
             this.sfeGroupManagementWoDataGrid.getGridInstance());
         this.domain.sfeGroupManagementWoGridConfig = this.getGroupManagementWoGridConfig();
         this.domain.showGroupManagementFooter = true;
@@ -10489,7 +10489,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
     createSfeWorkOrderGroupsBySelectingSerialNum(): void {
         hideModal('#createGroupModal');
         this.initializeOrResetSerializedGroupcreationValues();
-        this.domain.sfeSerialListingForGroupCreationGridHelper = new GridHelper(this.tipSharedService.dataService, this.domain.sfeSerialListingForGroupCreationGridContainer,
+        this.domain.sfeSerialListingForGroupCreationGridHelper = new GridHelper(this.tipSharedService.angularDataService, this.domain.sfeSerialListingForGroupCreationGridContainer,
             this.domain.sfeSerialListingForGroupCreationGenericName, this.sfeSerialListingForGroupCreationDataGrid.getGridInstance());
         this.domain.sfeSerialListingForGroupCreationGridConfig = this.getSerialListingForGroupCreationGridConfig();
         this.domain.rowIdentifierForGroupCreationRow = 0;
@@ -11873,7 +11873,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
                 }
             }
         };
-        this.actionItemGridHelper = new GridHelper(this.tipSharedService.dataService, this.actionItemsGridContainer, 
+        this.actionItemGridHelper = new GridHelper(this.tipSharedService.angularDataService, this.actionItemsGridContainer, 
             this.actionItemsListGridGenericName, this.actionItemDataGrid.getGridInstance());
         
         gridConfig.stateStoring = this.actionItemGridHelper.initGridStateStoring();

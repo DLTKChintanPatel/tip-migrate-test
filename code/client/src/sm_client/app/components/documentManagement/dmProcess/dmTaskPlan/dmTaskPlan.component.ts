@@ -158,7 +158,7 @@ export class DmTaskPlanComponent extends DmProcessCommonController implements On
 	}
 
 	ngAfterViewInit(): void {
-		this.dmTaskPlanGridHelper = new GridHelper(this.tipSharedService.dataService, this.dmTaskCodesGridContainer, this.dmTaskPlanGridGenericName, this.dmTaskPlanGrid.getGridInstance());	
+		this.dmTaskPlanGridHelper = new GridHelper(this.tipSharedService.angularDataService, this.dmTaskCodesGridContainer, this.dmTaskPlanGridGenericName, this.dmTaskPlanGrid.getGridInstance());	
 
 		if (this.vari) {
             this.activate();

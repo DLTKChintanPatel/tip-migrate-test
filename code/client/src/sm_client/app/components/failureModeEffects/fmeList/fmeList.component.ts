@@ -112,12 +112,12 @@ export class FmeListComponent extends FailureModeEffectsCommonController impleme
     }
 
     ngAfterViewInit(): void {
-        this.fmeListGridHelper = new GridHelper(this.tipSharedService.dataService, this.fmeListGridContainer, this.fmeListGenericName, this.fmeListGridComponent.getGridInstance());
+        this.fmeListGridHelper = new GridHelper(this.tipSharedService.angularDataService, this.fmeListGridContainer, this.fmeListGenericName, this.fmeListGridComponent.getGridInstance());
         if ( this.vari ) {
             this.fmeListGridConfig = this.getListGridConfig(this.vari);
         } else {
             this.tipSharedService.rootScope.$on( 'LANGUAGE_READY', () => {
-                this.vari = this.tipSharedService.dataService.returnLanguage();
+                this.vari = this.tipSharedService.angularDataService.returnLanguage();
                 this.fmeListGridConfig = this.getListGridConfig(this.vari);
             } );
         }

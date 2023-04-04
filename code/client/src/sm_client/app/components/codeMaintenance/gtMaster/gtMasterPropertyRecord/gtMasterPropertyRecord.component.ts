@@ -126,7 +126,7 @@ export class GtMasterPropertyRecordComponent extends GtMasterCommonController im
         } );
 
         this.tipSharedService.rootScope.$on( 'LANGUAGE_READY', () => {
-            this.vari = this.tipSharedService.dataService.returnLanguage();
+            this.vari = this.tipSharedService.angularDataService.returnLanguage();
         });
 
         this.subscribeToEventQueueService(this.gtTypeDomain, 'UI_CONFIG_LANGUAGE_CHANGED', () => {

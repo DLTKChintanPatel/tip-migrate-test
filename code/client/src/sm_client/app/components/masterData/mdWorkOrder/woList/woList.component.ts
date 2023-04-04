@@ -56,7 +56,7 @@ export class WOListComponent extends MdWorkOrderCommonController implements OnIn
     }
     ngAfterViewInit(): void {
 
-       this.woListGridHelper = new GridHelper(this.tipSharedService.dataService, this.woListGridContainer, this.woListGridGenericName,
+       this.woListGridHelper = new GridHelper(this.tipSharedService.angularDataService, this.woListGridContainer, this.woListGridGenericName,
                                 this.woListGridComponent.getGridInstance());
        if ( this.vari ) { 
         this.woListGridConfig = this.listGetGridConfig(  );

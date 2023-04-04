@@ -113,7 +113,7 @@ export class GtMasterStandardToolNumberRelationComponent extends GtMasterCommonC
     }
 
     ngAfterViewInit(): void {
-        this.gridStandardListGridHelper = new GridHelper(this.tipSharedService.dataService, this.gridStandardListContainer, this.gridListGenericName, this.gridStandardListGridComponent.getGridInstance());
+        this.gridStandardListGridHelper = new GridHelper(this.tipSharedService.angularDataService, this.gridStandardListContainer, this.gridListGenericName, this.gridStandardListGridComponent.getGridInstance());
         this.gridStandardListConfig = this.getListGridConfigs();
     }
 

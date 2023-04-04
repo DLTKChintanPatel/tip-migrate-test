@@ -167,9 +167,9 @@ export class GtMasterGridViewComponent extends GtMasterCommonController implemen
     }
 
     ngAfterViewInit(): void {
-        this.gtMasterListGridHelper = new GridHelper(this.tipSharedService.dataService, this.gridListContainer, this.gridListGenericName, this.gtMasterListGridComponent.getGridInstance());
+        this.gtMasterListGridHelper = new GridHelper(this.tipSharedService.angularDataService, this.gridListContainer, this.gridListGenericName, this.gtMasterListGridComponent.getGridInstance());
         this.gridListConfig = this.getListGridConfigs();
-        this.pivotGridHelper = new TipPivotGridHelper(this.tipSharedService.dataService, this.pivotGridContainer, this.pivotGridGenericName, this.pivotGridComponent.getPivotInstance());
+        this.pivotGridHelper = new TipPivotGridHelper(this.tipSharedService.angularDataService, this.pivotGridContainer, this.pivotGridGenericName, this.pivotGridComponent.getPivotInstance());
         setTimeout(() => {
             this.setPivotGridConfig();
         }, 100);

@@ -106,7 +106,7 @@ export class GtMasterPreventiveMaintenanceComponent extends GtMasterCommonContro
     }
 
     ngAfterViewInit(): void {
-        this.preventiveMaintenanceListGridHelp = new GridHelper(this.tipSharedService.dataService, this.preventiveMaintenanceGridContainer, 
+        this.preventiveMaintenanceListGridHelp = new GridHelper(this.tipSharedService.angularDataService, this.preventiveMaintenanceGridContainer, 
             this.preventiveMaintenanceGridGenericName, this.preventiveMaintenanceGridCompopnent.getGridInstance());
         this.gridPreventiveMaintenanceConfig = this.getPreventiveMaintenanceGridConfigs();
     }

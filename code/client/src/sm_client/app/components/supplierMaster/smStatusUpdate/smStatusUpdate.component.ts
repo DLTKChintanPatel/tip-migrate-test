@@ -106,7 +106,7 @@ export class SmStatusUpdateComponent extends SupplierMasterCommonController impl
     }
 
     ngAfterViewInit(): void {
-        this.smSupStatusGridHelper = new GridHelper(this.tipSharedService.dataService, this.smSupStatusGridContainer, this.smSupStatusGridGenericName, this.smSupStatusGrid.getGridInstance());
+        this.smSupStatusGridHelper = new GridHelper(this.tipSharedService.angularDataService, this.smSupStatusGridContainer, this.smSupStatusGridGenericName, this.smSupStatusGrid.getGridInstance());
         this.loadData().then(() => {
             this.smSupStatusGridConfig = this.getListGridConfig();
         });

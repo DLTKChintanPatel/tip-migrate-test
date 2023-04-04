@@ -68,7 +68,7 @@ export class RiMaintenanceClauseCodeComponent extends RiMaintenanceCommonControl
        let self_ = this;
        
        this.subscribeToEventQueueService(this.domain, "LANGUAGE_READY", (event) => {
-           self_.vari = this.tipSharedService.dataService.returnLanguage();
+           self_.vari = this.tipSharedService.angularDataService.returnLanguage();
        });
       
        this.subscribeToEventQueueService(this.domain, "RI_MAINTENANCE_RECORD_CHANGED", (event) => {

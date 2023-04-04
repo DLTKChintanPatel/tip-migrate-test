@@ -225,7 +225,7 @@ export class ChCauseCorrectiveActionComponent extends ComplaintHandlingCommonCon
     }
 
     ngAfterViewInit(): void {
-        this.loginIdGridHelper = new GridHelper(this.tipSharedService.dataService, this.loginIdContainer, this.loginIdGridGenericName, this.loginIdDataGrid.getGridInstance());
+        this.loginIdGridHelper = new GridHelper(this.tipSharedService.angularDataService, this.loginIdContainer, this.loginIdGridGenericName, this.loginIdDataGrid.getGridInstance());
         if (this.domain.isFromChUIConfig && this.userData.isWebAdmin) {
             this.adminUiDrawer.handleAdminUIPaneOpenClose("CHIdentificationParentId", false);
         }

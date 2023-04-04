@@ -77,15 +77,15 @@ export class LoginIdProjectAccessComponent extends LoginIdCommonController imple
 
      }
     ngAfterViewInit(): void {
-        this.loginIdProjectAccessGridHelper = new GridHelper(this.tipSharedService.dataService, this.loginIdProjectAccessGridContainer, this.loginIdProjectAccessGenericName,
+        this.loginIdProjectAccessGridHelper = new GridHelper(this.tipSharedService.angularDataService, this.loginIdProjectAccessGridContainer, this.loginIdProjectAccessGenericName,
             this.loginIdProjectAccessDataGrid.getGridInstance());
         
         this.loginIdProjectAccessGridConfig = this.listGetGridConfig();
 
-        this.projectHistoryGridHelper = new GridHelper(this.tipSharedService.dataService, this.projectHistoryGridContainer, this.projectHistoryGenericName,
+        this.projectHistoryGridHelper = new GridHelper(this.tipSharedService.angularDataService, this.projectHistoryGridContainer, this.projectHistoryGenericName,
             this.projectHistoryDataGrid.getGridInstance());
 
-        this.allBusinessUnitsGridHelper = new GridHelper(this.tipSharedService.dataService, this.allBusinessUnitsGridContainer, this.allBusinessUnitsGenericName,
+        this.allBusinessUnitsGridHelper = new GridHelper(this.tipSharedService.angularDataService, this.allBusinessUnitsGridContainer, this.allBusinessUnitsGenericName,
             this.allBusinessUnitsDataGrid.getGridInstance());
     }
     ngOnDestroy(): void {

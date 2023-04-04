@@ -114,7 +114,6 @@ export class QueryBuilderComponent extends BaseComponentController implements On
     @ViewChild(ProcessFindFormComponent) processFindFormComponent: ProcessFindFormComponent; 
     //Find form component view child - end
 
-    dataService: DataService;
     messageDialogBoxService: MessageDialogBoxService;
     defaultQueryId: number = null;
     isDefault: TipBooleanType = 'F';
@@ -172,11 +171,11 @@ export class QueryBuilderComponent extends BaseComponentController implements On
     findFormModuleType: string;
     scope: QueryBuilderComponent;
 	
-    constructor(dataService: DataService, uiRouter : UIRouter, tipSharedService: TipSharedService, 
+    constructor(uiRouter : UIRouter, tipSharedService: TipSharedService, 
             messageDialogBoxService: MessageDialogBoxService, angularDataService: AngularDataService) {
-        super("queryBuilder", dataService, uiRouter, null, tipSharedService);
+        super("queryBuilder", tipSharedService.dataService, uiRouter, null, tipSharedService);
         
-		this.dataService = dataService;
+		this.dataService = tipSharedService.angularDataService;
         this.userData = this.dataService.getUser().getUserData();
         this.messageDialogBoxService = messageDialogBoxService;
         this.angularDataService = angularDataService;

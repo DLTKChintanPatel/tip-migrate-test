@@ -159,15 +159,15 @@ export class ChApprovalsComponent extends ComplaintHandlingCommonController impl
     }
     
     ngAfterViewInit(): void {
-        this.chApprovalsGridHelper = new GridHelper(this.tipSharedService.dataService, this.chApprovalsGridContainer, this.chApprovalsGridGenericName, this.chApprovalsDataGrid.getGridInstance());
-        this.loginIdGridHelper = new GridHelper(this.tipSharedService.dataService, this.loginIdGridContainer, this.loginIdGridGenericName, this.loginIdDataGrid.getGridInstance());
+        this.chApprovalsGridHelper = new GridHelper(this.tipSharedService.angularDataService, this.chApprovalsGridContainer, this.chApprovalsGridGenericName, this.chApprovalsDataGrid.getGridInstance());
+        this.loginIdGridHelper = new GridHelper(this.tipSharedService.angularDataService, this.loginIdGridContainer, this.loginIdGridGenericName, this.loginIdDataGrid.getGridInstance());
         this.loadData();
 
         if ( this.vari ) {
             this.chApprovalsGridConfig = this.getApprovalsGridConfig();
         } else {
             this.tipSharedService.rootScope.$on( 'LANGUAGE_READY', function () {
-                this.vari = this.tipSharedService.dataService.returnLanguage();
+                this.vari = this.tipSharedService.angularDataService.returnLanguage();
                 this.chApprovalsGridConfig = this.getApprovalsGridConfig();
             } );
         }

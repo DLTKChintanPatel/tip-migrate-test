@@ -171,11 +171,11 @@ export class SfeListComponent extends ShopFloorExecutionCommonController impleme
     }
 
     initializeGridHelper(): void {
-        this.domain.infoWO.gridHelper = new GridHelper(this.tipSharedService.dataService, this.domain.infoWO.gridContainer, this.domain.infoWO.genericName, 
+        this.domain.infoWO.gridHelper = new GridHelper(this.tipSharedService.angularDataService, this.domain.infoWO.gridContainer, this.domain.infoWO.genericName, 
                 this.infoWoDataGrid.getGridInstance());
-        this.domain.infoTI.gridHelper = new GridHelper(this.tipSharedService.dataService, this.domain.infoTI.gridContainer, this.domain.infoTI.genericName, 
+        this.domain.infoTI.gridHelper = new GridHelper(this.tipSharedService.angularDataService, this.domain.infoTI.gridContainer, this.domain.infoTI.genericName, 
                 this.infoTiDataGrid.getGridInstance());
-        this.domain.infoWORoute.gridHelper = new GridHelper(this.tipSharedService.dataService, this.domain.infoWORoute.gridContainer, this.domain.infoWORoute.genericName, 
+        this.domain.infoWORoute.gridHelper = new GridHelper(this.tipSharedService.angularDataService, this.domain.infoWORoute.gridContainer, this.domain.infoWORoute.genericName, 
                 this.infoWoRouteGrid.getGridInstance());
         
     }

@@ -127,8 +127,8 @@ export class SupplierMasterAuditTrailComponent implements OnInit, AfterViewInit 
 
     ngAfterViewInit(): void {
         makeModalResizableAndDraggable(this.supplierAuditTrailModal.nativeElement);
-        this.upperListGridHelper = new GridHelper(this.tipSharedService.dataService, this.upperListGridContainer, this.upperListGenericName, this.upperListGrid.getGridInstance());
-        this.lowerListGridHelper = new GridHelper(this.tipSharedService.dataService, this.lowerListGridContainer, this.lowerListGenericName, this.lowerListGrid.getGridInstance());
+        this.upperListGridHelper = new GridHelper(this.tipSharedService.angularDataService, this.upperListGridContainer, this.upperListGenericName, this.upperListGrid.getGridInstance());
+        this.lowerListGridHelper = new GridHelper(this.tipSharedService.angularDataService, this.lowerListGridContainer, this.lowerListGenericName, this.lowerListGrid.getGridInstance());
         this.upperListGridConfig = this.getUpperListGridConfig();
         this.lowerListGridConfig = this.getLowerListGridConfig();
         this.loadTab(this.tabs[0]);

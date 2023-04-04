@@ -59,7 +59,7 @@ export class GtMasterViewTransactionComponent extends GtMasterCommonController i
     }
 
     ngAfterViewInit(): void {
-        this.gtMasterViewTransactionGridHelper = new GridHelper(this.tipSharedService.dataService, this.gridListContainer, this.gridListGenericName, this.gtMasterViewTransactionGridComponent.getGridInstance());
+        this.gtMasterViewTransactionGridHelper = new GridHelper(this.tipSharedService.angularDataService, this.gridListContainer, this.gridListGenericName, this.gtMasterViewTransactionGridComponent.getGridInstance());
         this.gridListConfig = this.getListGridConfigs();
     }
 

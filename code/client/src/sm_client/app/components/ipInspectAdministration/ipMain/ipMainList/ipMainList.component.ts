@@ -49,7 +49,7 @@ export class IpMainListComponent extends IpMainCommonController implements OnIni
 
     ngAfterViewInit(): void {
 
-        this.gridHelper = new GridHelper(this.tipSharedService.dataService, this.gridContainer, this.ipListGenericName,
+        this.gridHelper = new GridHelper(this.tipSharedService.angularDataService, this.gridContainer, this.ipListGenericName,
             this.gridComponent.getGridInstance());
         this.ipMaintenanceListGridConfig = this.getListGridConfig();
         

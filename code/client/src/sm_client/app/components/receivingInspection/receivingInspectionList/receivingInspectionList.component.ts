@@ -164,7 +164,7 @@ export class ReceivingInspectionList extends ReceivingInspectionCommonController
         this.receivingInspectionGridConfig = this.getListGridConfig(this);
 
         setTimeout(() => {
-            this.pivotGridHelper = new TipPivotGridHelper(this.tipSharedService.dataService, this.pivotGridContainer, this.pivotGridGenericName, this.pivotGridComponent.getPivotInstance());
+            this.pivotGridHelper = new TipPivotGridHelper(this.tipSharedService.angularDataService, this.pivotGridContainer, this.pivotGridGenericName, this.pivotGridComponent.getPivotInstance());
             this.setPivotGridConfig();
         }, 100);
     }

@@ -172,7 +172,7 @@ export class SourceResultsComponent extends SourceInspectionCommonController imp
     }
 
     ngAfterViewInit(): void {
-        this.sourceResultsGridHelper = new GridHelper(this.tipSharedService.dataService, this.sourceResultsGridContainer,
+        this.sourceResultsGridHelper = new GridHelper(this.tipSharedService.angularDataService, this.sourceResultsGridContainer,
             this.sourceResultsGenericName, this.sourceResultsGridComponent.getGridInstance());
         this.sourceResultsGridConfig = this.listGridConfig();
         this.setEditorConfig();

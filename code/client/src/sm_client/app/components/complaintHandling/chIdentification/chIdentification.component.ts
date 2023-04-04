@@ -286,7 +286,7 @@ export class ChIdentificationComponent extends ComplaintHandlingCommonController
     }
 
     ngAfterViewInit(): void {
-        this.traceBySerialGridHelper = new GridHelper(this.tipSharedService.dataService, this.traceBySerialGridContainer, this.traceBySerialGridGenericName,
+        this.traceBySerialGridHelper = new GridHelper(this.tipSharedService.angularDataService, this.traceBySerialGridContainer, this.traceBySerialGridGenericName,
             this.traceBySerialDataGrid.getGridInstance());
         if (this.domain.isFromChUIConfig && this.userData.isWebAdmin) {
             this.adminUiDrawer.handleAdminUIPaneOpenClose("CHIdentificationParentId", false);

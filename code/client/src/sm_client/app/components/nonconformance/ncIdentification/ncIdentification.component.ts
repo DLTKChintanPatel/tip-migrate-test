@@ -457,7 +457,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
         });
 
         this.tipSharedService.rootScope.$on('LANGUAGE_READY', () => {
-            this.vari = this.tipSharedService.dataService.returnLanguage();
+            this.vari = this.tipSharedService.angularDataService.returnLanguage();
         });
         
 
@@ -478,8 +478,8 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
     }
     
     ngAfterViewInit(): void {
-        this.ncTypeListGridHelper = new GridHelper(this.tipSharedService.dataService, this.ncTypeUpdateListGridContainer, this.ncTypeListGenericName, this.ncTypeUpdateListGrid.getGridInstance());
-        this.ncSerialListGridHelper = new GridHelper(this.tipSharedService.dataService, this.ncSerialListGridContainer, this.ncSerialListGenericName, this.ncSerialListGrid.getGridInstance());
+        this.ncTypeListGridHelper = new GridHelper(this.tipSharedService.angularDataService, this.ncTypeUpdateListGridContainer, this.ncTypeListGenericName, this.ncTypeUpdateListGrid.getGridInstance());
+        this.ncSerialListGridHelper = new GridHelper(this.tipSharedService.angularDataService, this.ncSerialListGridContainer, this.ncSerialListGenericName, this.ncSerialListGrid.getGridInstance());
         this.activate();
         if (this.isFromNcUIConfig && this.userData.isWebAdmin) {
             this.adminUiDrawer.handleAdminUIPaneOpenClose("NCIdentificationParentId", false);

@@ -42,7 +42,7 @@ export class ApprGrpRelationOverviewComponent extends ApprovalGroupCommonControl
     }
     ngAfterViewInit(): void {
 
-        this.gridHelper = new GridHelper(this.tipSharedService.dataService, this.gridListContainer, this.gridListGenericName, this.gridComponent.getGridInstance());
+        this.gridHelper = new GridHelper(this.tipSharedService.angularDataService, this.gridListContainer, this.gridListGenericName, this.gridComponent.getGridInstance());
         this.gridListConfig = this.getListGridConfigs(); 
        
     }

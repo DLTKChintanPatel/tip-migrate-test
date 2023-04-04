@@ -21,7 +21,6 @@ import { GetTmJobCodeListRequestDTO } from 'src/sm_client/app/common/dataservice
   })
 export class TmJobToSkillQuery extends BaseComponentController implements OnInit, OnDestroy {
     tmJobToSkillQueryService: TmJobToSkillQueryService;
-    dataService: DataService;
     vari: any[];
     domain: TmJobToSkillDomain;
     messageDialogBoxService: MessageDialogBoxService;
@@ -30,12 +29,12 @@ export class TmJobToSkillQuery extends BaseComponentController implements OnInit
 
     @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;
 
-    constructor(tmJobToSkillQueryService: TmJobToSkillQueryService, dataService: DataService, 
+    constructor(tmJobToSkillQueryService: TmJobToSkillQueryService,
         tmJobToSkillDomain: TmJobToSkillDomain, messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("tmJobToSkillQuery", dataService, uiRouter, tmJobToSkillDomain, tipSharedService);
+        super("tmJobToSkillQuery", tipSharedService.dataService, uiRouter, tmJobToSkillDomain, tipSharedService);
         
         this.tmJobToSkillQueryService = tmJobToSkillQueryService;
-        this.dataService = dataService;
+        this.dataService = tipSharedService.angularDataService;
         this.domain = tmJobToSkillDomain;
         this.messageDialogBoxService = messageDialogBoxService;
         this.uiRouter = uiRouter;

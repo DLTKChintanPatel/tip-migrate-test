@@ -114,7 +114,7 @@ export class SupplierQueryComponent extends SupplierMasterCommonController imple
     }
 
     ngAfterViewInit(): void {
-        this.smListGridHelper = new GridHelper(this.tipSharedService.dataService, this.smListGridContainer, this.smListGenericName, this.smListGrid.getGridInstance());
+        this.smListGridHelper = new GridHelper(this.tipSharedService.angularDataService, this.smListGridContainer, this.smListGenericName, this.smListGrid.getGridInstance());
 
         if (this.vari) {
             this.smListGridConfig = this.getListGridConfig();
@@ -128,7 +128,7 @@ export class SupplierQueryComponent extends SupplierMasterCommonController imple
             this.vari = this.dataService.returnLanguage();
             this.smListGridConfig = this.getListGridConfig();
         });
-        this.pivotGridHelper = new TipPivotGridHelper(this.tipSharedService.dataService, this.pivotGridContainer, this.pivotGridGenericName, this.pivotGridComponent.getPivotInstance());
+        this.pivotGridHelper = new TipPivotGridHelper(this.tipSharedService.angularDataService, this.pivotGridContainer, this.pivotGridGenericName, this.pivotGridComponent.getPivotInstance());
         setTimeout(() => {
             this.setPivotGridConfig();
         }, 100);

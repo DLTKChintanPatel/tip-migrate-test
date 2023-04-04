@@ -44,7 +44,7 @@ export class ApprovalGroupListComponent extends ApprovalGroupCommonController im
         })
     }
     ngAfterViewInit(): void {
-        this.approvalGroupGridHelper = new GridHelper(this.tipSharedService.dataService, this.approvalGroupListGridContainer, this.approvalGroupListGenericName, this.gridComponent.getGridInstance());
+        this.approvalGroupGridHelper = new GridHelper(this.tipSharedService.angularDataService, this.approvalGroupListGridContainer, this.approvalGroupListGenericName, this.gridComponent.getGridInstance());
         this.loadData();
     }
     ngOnDestroy(): void {

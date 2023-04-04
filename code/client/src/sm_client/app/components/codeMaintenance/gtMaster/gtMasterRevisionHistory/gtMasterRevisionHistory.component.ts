@@ -57,7 +57,7 @@ export class GtMasterRevisionHistoryComponent extends GtMasterCommonController i
     }
 
     ngAfterViewInit(): void {
-        this.gtMasterRevisionHistoryGridHelper = new GridHelper(this.tipSharedService.dataService, this.gridListContainer, this.gridListGenericName, this.gtMasterRevisionHistoryGridComponent.getGridInstance());
+        this.gtMasterRevisionHistoryGridHelper = new GridHelper(this.tipSharedService.angularDataService, this.gridListContainer, this.gridListGenericName, this.gtMasterRevisionHistoryGridComponent.getGridInstance());
         this.gridListConfig = this.getListGridConfigs();
     }
 

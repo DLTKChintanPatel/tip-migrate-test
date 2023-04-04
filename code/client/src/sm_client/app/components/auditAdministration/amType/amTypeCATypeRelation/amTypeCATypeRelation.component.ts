@@ -61,7 +61,7 @@ export class AmTypeCATypeRelationComponent extends AmTypeCommonController implem
         this.domain.relationDataEdited = false;
 
         this.subscribeToEventQueueService(this.domain, "LANGUAGE_READY", () => {
-            this.vari = this.tipSharedService.dataService.returnLanguage();
+            this.vari = this.tipSharedService.angularDataService.returnLanguage();
             this.gridConfig = this.getGridConfig();
         });
         

@@ -21,7 +21,6 @@ import { GPlanningTypeUpdateRequestDTO } from 'src/sm_client/app/common/dataserv
   })
 export class PlanningTypeFormView extends PlanningTypeCommonController implements OnInit, OnDestroy {
     planningTypeFormViewService: PlanningTypeFormViewService;
-    dataService: DataService;
     domain: PlanningTypeDomain;
     messageDialogBoxService: MessageDialogBoxService;
     uiRouter: UIRouter;
@@ -32,12 +31,12 @@ export class PlanningTypeFormView extends PlanningTypeCommonController implement
     viewOnly: boolean;
     dataChanged: boolean;
     isDefault: boolean;
-    constructor(planningTypeFormViewService: PlanningTypeFormViewService, dataService: DataService,
+    constructor(planningTypeFormViewService: PlanningTypeFormViewService,
         planningTypeDomain: PlanningTypeDomain, messageDialogBoxService: MessageDialogBoxService,
         uiRouter: UIRouter, tipSharedService: TipSharedService) {
-        super("planningTypeFormView",planningTypeFormViewService, dataService, messageDialogBoxService,uiRouter, planningTypeDomain, tipSharedService);
+        super("planningTypeFormView",planningTypeFormViewService, messageDialogBoxService,uiRouter, planningTypeDomain, tipSharedService);
         this.planningTypeFormViewService = planningTypeFormViewService;
-        this.dataService = dataService;
+        this.dataService = tipSharedService.angularDataService;
         this.domain = planningTypeDomain;
         this.messageDialogBoxService = messageDialogBoxService;
         let self = this;

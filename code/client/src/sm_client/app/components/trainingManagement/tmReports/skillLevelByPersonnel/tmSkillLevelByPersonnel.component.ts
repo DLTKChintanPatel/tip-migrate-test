@@ -15,6 +15,7 @@ import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.
 import { TmReportsCommonController } from '../tmReportsCommon.controller';
 import { TmSkillsReportRequestDTO } from 'src/sm_client/app/common/dataservice/dto/tmSkillsReportRequestDTO.model';
 import { triStateCheckBoxToggled } from 'src/sm_client/app/utils/dxUtils/dxCheckboxUtils';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 
 
 @Component({
@@ -23,7 +24,7 @@ import { triStateCheckBoxToggled } from 'src/sm_client/app/utils/dxUtils/dxCheck
   })
 export class TmSkillLevelByPersonnel extends TmReportsCommonController implements OnInit, OnDestroy {
     tmSkillLevelByPersonnelService: TmSkillLevelByPersonnelService;
-    dataService: DataService;
+    dataService: AngularDataService;
     vari: any[];
     domain: TmReportsDomain;
     uiRouter: UIRouter;
@@ -39,12 +40,12 @@ export class TmSkillLevelByPersonnel extends TmReportsCommonController implement
     record: TmSkillsReportRequestDTO;
     isSupervisorFindForm: boolean;
 
-    constructor(tmSkillLevelByPersonnelService: TmSkillLevelByPersonnelService, dataService: DataService, 
+    constructor(tmSkillLevelByPersonnelService: TmSkillLevelByPersonnelService,
         tmReportsDomain: TmReportsDomain, messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super('tmSkillLevelByPersonnel',tmSkillLevelByPersonnelService, dataService, messageDialogBoxService, uiRouter, tmReportsDomain, tipSharedService);
+        super('tmSkillLevelByPersonnel',tmSkillLevelByPersonnelService, messageDialogBoxService, uiRouter, tmReportsDomain, tipSharedService);
         
         this.tmSkillLevelByPersonnelService = tmSkillLevelByPersonnelService;
-        this.dataService = dataService;
+        this.dataService = tipSharedService.angularDataService;
         this.domain = tmReportsDomain;
         this.vari = this.dataService.languageObject;
         this.record = {};

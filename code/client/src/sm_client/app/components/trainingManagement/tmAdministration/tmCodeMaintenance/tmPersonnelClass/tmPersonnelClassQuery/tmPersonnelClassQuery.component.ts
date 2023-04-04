@@ -18,16 +18,15 @@ import $log from 'hlog';
 
   export class TmPersonnelClassQuery extends TmPersonnelClassCommonController implements OnInit, OnDestroy {
     tmPersonnelClassQueryService: TmPersonnelClassQueryService;
-    dataService: DataService;
     vari: any[];
     domain: TmPersonnelClassDomain;
     messageDialogBoxService: MessageDialogBoxService;
     uiRouter: UIRouter;
-    constructor(tmPersonnelClassQueryService: TmPersonnelClassQueryService, dataService: DataService, 
+    constructor(tmPersonnelClassQueryService: TmPersonnelClassQueryService, 
         tmPersonnelClassDomain: TmPersonnelClassDomain, messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("tmPersonnelClassQuery",tmPersonnelClassQueryService, dataService,messageDialogBoxService, uiRouter, tmPersonnelClassDomain, tipSharedService);
+        super("tmPersonnelClassQuery",tmPersonnelClassQueryService,messageDialogBoxService, uiRouter, tmPersonnelClassDomain, tipSharedService);
         this.tmPersonnelClassQueryService = tmPersonnelClassQueryService;
-        this.dataService = dataService;
+        this.dataService = tipSharedService.angularDataService;
         this.domain = tmPersonnelClassDomain;
         this.messageDialogBoxService = messageDialogBoxService;
         this.uiRouter = uiRouter;

@@ -109,10 +109,10 @@ export class CurrentBusinessUnitComponent extends LoginIdCommonController implem
 
     ngAfterViewInit(): void {
 
-        this.currentBusinessUnitAuditTrailListGridHelper = new GridHelper(this.tipSharedService.dataService, this.currentBusinessUnitAuditTrailListGridContainer,
+        this.currentBusinessUnitAuditTrailListGridHelper = new GridHelper(this.tipSharedService.angularDataService, this.currentBusinessUnitAuditTrailListGridContainer,
              this.currentBusinessUnitAuditTrailListGenericName, this.currentBusinessUnitAuditTrailDataGrid.getGridInstance());
         
-        this.allBusinessUnitGridHelper = new GridHelper(this.tipSharedService.dataService,this.allBusinessUnitListGridContainer,
+        this.allBusinessUnitGridHelper = new GridHelper(this.tipSharedService.angularDataService,this.allBusinessUnitListGridContainer,
              this.allBusinessUnitListGridGenericName, this.allBusinessUnitDataGrid.getGridInstance());
        
     }

@@ -182,7 +182,7 @@ export class IpInspectListComponent extends IpInspectCommonController implements
         this.ipInspectListGridConfig = this.getListGridConfig( this.vari[0] );
         setTimeout(() => {
             this.loadPivotGrid = true;
-            this.pivotGridHelper = new TipPivotGridHelper(this.tipSharedService.dataService, this.pivotGridContainer, this.pivotGridGenericName, this.pivotGridComponent.getPivotInstance());
+            this.pivotGridHelper = new TipPivotGridHelper(this.tipSharedService.angularDataService, this.pivotGridContainer, this.pivotGridGenericName, this.pivotGridComponent.getPivotInstance());
             this.updatePivotDataSource();
             this.setPivotGridConfig();
         }, 100);

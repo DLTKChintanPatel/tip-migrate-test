@@ -132,7 +132,7 @@ export class NcTaskPlanComponent extends NonconformanceCommonController implemen
 		super.onInit();	
 		this.fromState = this.tipSharedService.stateInfoService.getPreviousState();
         this.ncDomainData = this.domain.getNcData();
-        this.userData = this.tipSharedService.dataService.getUser().getUserData();
+        this.userData = this.tipSharedService.angularDataService.getUser().getUserData();
 		this.stateParams = this.tipSharedService.uiRouter.globals.params;
 		this.recordIsViewOnly = this.stateParams.recordIsViewOnly != null ? this.stateParams.recordIsViewOnly : true;//fromState Params
         if (this.recordIsViewOnly == false && (this.ncDomainData.ncRecord.ncStatus == 'CLS' ||  this.ncDomainData.ncRecord.ncStatus == 'VD' || this.ncDomainData.ncRecord.ncStatus == 'WA')) { // Badri sent email to fix in NC and CA on WA status
@@ -175,13 +175,13 @@ export class NcTaskPlanComponent extends NonconformanceCommonController implemen
 	}
 
 	ngAfterViewInit(): void {
-		this.ncTaskPlanGridHelper = new GridHelper(this.tipSharedService.dataService, this.ncTaskCodesGridContainer, this.ncTaskPlanGridGenericName, this.ncTaskPlanGrid.getGridInstance());	
+		this.ncTaskPlanGridHelper = new GridHelper(this.tipSharedService.angularDataService, this.ncTaskCodesGridContainer, this.ncTaskPlanGridGenericName, this.ncTaskPlanGrid.getGridInstance());	
 
 		if (this.vari) {
             this.activate();
         } else {
             this.tipSharedService.rootScope.$on('LANGUAGE_READY', () => {
-                this.vari = this.tipSharedService.dataService.returnLanguage();
+                this.vari = this.tipSharedService.angularDataService.returnLanguage();
                 this.activate();
             });
         }

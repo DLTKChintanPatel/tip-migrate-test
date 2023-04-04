@@ -114,7 +114,7 @@ export class GenericApprovalComponent extends BaseComponentController implements
 
     }
     ngAfterViewInit(): void {
-       this.gaApprovalsGridHelper = new GridHelper(this.tipSharedService.dataService, this.gaApprovalsGridContainer, this.gaApprovalsGridGenericName, this.gaApprovalsGridComponent.getGridInstance());
+       this.gaApprovalsGridHelper = new GridHelper(this.tipSharedService.angularDataService, this.gaApprovalsGridContainer, this.gaApprovalsGridGenericName, this.gaApprovalsGridComponent.getGridInstance());
        this.gaApprovalsGridConfig = this.getApprovalsGridConfig(this.vari ? this.vari[0] : {});
        this.getEditorConfigForIns();
        this.getEditorConfigForComments();
@@ -127,7 +127,7 @@ export class GenericApprovalComponent extends BaseComponentController implements
         this.vari = this.dataService.returnLanguage();
         this.gaApprovalsGridContainer = GRID_CONTAINERS_GENERIC_NAMES.GENERIC_APPROVALS_GRID_CONTAINER;
         this.gaApprovalsGridGenericName = GRID_CONTAINERS_GENERIC_NAMES.GENERIC_APPROVALS_GRID_GENERIC_NAME;
-        this.userData = this.tipSharedService.dataService.getUser().getUserData();
+        this.userData = this.tipSharedService.angularDataService.getUser().getUserData();
         this.gaApprovalsgridCanEdit = false;
     
 

@@ -137,7 +137,7 @@ export class NcApprovalsComponent extends NonconformanceCommonController impleme
 			this.ncApprovalsGridConfig = this.getApprovalsGridConfig();
 		} else {
 			this.tipSharedService.rootScope.$on('LANGUAGE_READY', () => {
-				this.vari = this.tipSharedService.dataService.returnLanguage();
+				this.vari = this.tipSharedService.angularDataService.returnLanguage();
 				this.ncApprovalsGridConfig = this.getApprovalsGridConfig();
 			});
 		}

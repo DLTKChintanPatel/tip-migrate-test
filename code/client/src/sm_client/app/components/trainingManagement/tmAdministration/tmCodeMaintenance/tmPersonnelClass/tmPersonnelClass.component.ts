@@ -19,19 +19,18 @@ import { dateToFrmtDateDetailed } from '../../../../../utils/dateUtils';
   })
   export class TmPersonnelClass extends TmPersonnelClassCommonController implements OnInit, OnDestroy {
     tmPersonnelClassService: TmPersonnelClassService;
-    dataService: DataService;
     vari: any[];
     domain: TmPersonnelClassDomain;
     messageDialogBoxService: MessageDialogBoxService;
     uiRouter: UIRouter;
     readOnly: boolean;
-    constructor(tmPersonnelClassService: TmPersonnelClassService, dataService: DataService,
+    constructor(tmPersonnelClassService: TmPersonnelClassService,
         tmPersonnelClassDomain: TmPersonnelClassDomain, messageDialogBoxService: MessageDialogBoxService,
         uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("tmPersonnelClass", tmPersonnelClassService,dataService,messageDialogBoxService, uiRouter, tmPersonnelClassDomain, tipSharedService);
+        super("tmPersonnelClass", tmPersonnelClassService,messageDialogBoxService, uiRouter, tmPersonnelClassDomain, tipSharedService);
         this.domain = tmPersonnelClassDomain;
         this.messageDialogBoxService = messageDialogBoxService;
-        this.dataService = dataService;
+        this.dataService = tipSharedService.angularDataService;
         this.userData = this.dataService.getUser().getUserData();
         this.tmPersonnelClassService = tmPersonnelClassService;
         this.vari = this.dataService.returnLanguage();

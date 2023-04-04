@@ -123,7 +123,8 @@ export class CaDiscrepancyComponent extends CorrectiveActionCommonController imp
 		this.caPwadmin = this.domain.getCaPwadmin();
 		this.caRecord = this.caData.caResults;
 		this.caTypeDomain = caTypeDomain;
-		this.userData = this.tipSharedService.dataService.getUser().getUserData();
+		this.dataService = tipSharedService.angularDataService;
+		this.userData = this.tipSharedService.angularDataService.getUser().getUserData();
 		this.caLineItem = {};
 		this.currentLetterScope.letterHighest = 'A';
 	}
@@ -195,7 +196,7 @@ export class CaDiscrepancyComponent extends CorrectiveActionCommonController imp
 	}
 
 	ngAfterViewInit(): void {
-		this.caTypeListGridHelper = new GridHelper(this.tipSharedService.dataService, this.caTypeListGridContainer, this.caTypeListConfigGenericName, this.caTypeUpdateListGrid.getGridInstance());
+		this.caTypeListGridHelper = new GridHelper(this.tipSharedService.angularDataService, this.caTypeListGridContainer, this.caTypeListConfigGenericName, this.caTypeUpdateListGrid.getGridInstance());
 		if (this.tipSharedService.stateInfoService.getCurrentState().includes('catypeuiconfig')) {
 			this.setLanguageFromUiConfiguration();
 		}
@@ -218,7 +219,7 @@ export class CaDiscrepancyComponent extends CorrectiveActionCommonController imp
 
 	activate(): void {
 		super.activate();
-		this.userData = this.dataService.getUser().getUserData();
+		this.userData = this.tipSharedService.angularDataService.getUser().getUserData();
 		this.initAttachmentBars();
 		this.initUISortingOptions();
 		this.loadCADiscrepancyData();
@@ -2451,10 +2452,9 @@ export class CaDiscrepancyComponent extends CorrectiveActionCommonController imp
 			copyAttachmentsDTO.copyToAttachmentDTO.rStatus = "A";
 			copyAttachmentsDTO.copyToAttachmentDTO.businessUnit = this.discrepancyAttachSettings.businessUnit;
 			copyAttachmentsDTO.copyToAttachmentDTO.attachmentGrp = this.discrepancyAttachSettings.attachmentGrp;
-
-			responsePromise = this.dataService.copyAttachments(copyAttachmentsDTO)
+			responsePromise = firstValueFrom(this.dataService.copyAttachments(copyAttachmentsDTO))
 				.then(result => {
-					this.caLineItem.attachmentGrp = this.discrepancyAttachSettings.attachmentGrp = result.data;
+					this.caLineItem.attachmentGrp = this.discrepancyAttachSettings.attachmentGrp = result;
 					this.caLineItem.isAttachmentRevised = 'T';
 				});
 		}

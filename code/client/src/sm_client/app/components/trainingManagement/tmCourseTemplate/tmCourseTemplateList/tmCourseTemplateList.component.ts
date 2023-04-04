@@ -31,11 +31,11 @@ export class TmCourseTemplateList extends TmCourseTemplateCommonController imple
     tmCourseTemplateRowData: TmCourseTemplates;
     @ViewChild(GridComponent) tmCourseTemplateListGrid: GridComponent;
 
-    constructor(private tmCourseTemplateListService: TmCourseTemplateListSerivce, public dataService: DataService, 
+    constructor(private tmCourseTemplateListService: TmCourseTemplateListSerivce,
         public uiRouter: UIRouter, public domain: TmCourseTemplateDomain, 
         public tipSharedService: TipSharedService, public tmCourseTemplateService: TmCourseTemplateService) {
-        super("tmCourseTemplateList", dataService, uiRouter, domain, tipSharedService, tmCourseTemplateService);
-        
+        super("tmCourseTemplateList", uiRouter, domain, tipSharedService, tmCourseTemplateService);
+        this.dataService = tipSharedService.angularDataService;
         this.tmCourseTemplateGridContainer = this.enums.TM_COURSE_TEMPLATE_LIST_GRID_CONTAINER;
         this.tmCourseTemplateGenericName = this.enums.TM_COURSE_TEMPLATE_LIST_GENERIC_NAME;
         this.mapSource = null;

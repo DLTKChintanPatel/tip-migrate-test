@@ -12,10 +12,9 @@ import { PlanningApprovalTypeCommonController } from "./planningApprovalTypeComm
 	templateUrl: "./planningApprovalType.html"
 })
 export class PlanningApprovalTypeComponent extends PlanningApprovalTypeCommonController  implements OnInit, OnDestroy {
-    constructor(private planningApprovalTypeService: PlanningApprovalTypeService,
-        dataService: DataService, planningApprovalTypeDomain: PlanningApprovalTypeDomain,
+    constructor(private planningApprovalTypeService: PlanningApprovalTypeService, planningApprovalTypeDomain: PlanningApprovalTypeDomain,
         uiRouter: UIRouter, private messageDialogBoxService: MessageDialogBoxService, tipSharedService: TipSharedService) {	
-		super("planningApprovalType", dataService, uiRouter, planningApprovalTypeDomain, tipSharedService);
+		super("planningApprovalType", uiRouter, planningApprovalTypeDomain, tipSharedService);
 
         this.domain.resetDomain();
         this.domain.setUserData(this.userData);

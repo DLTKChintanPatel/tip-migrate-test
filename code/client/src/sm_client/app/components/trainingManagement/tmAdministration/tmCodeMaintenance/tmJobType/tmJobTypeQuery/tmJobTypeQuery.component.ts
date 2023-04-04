@@ -17,16 +17,15 @@ import $log from 'hlog';
   })
   export class TmJobTypeQuery extends TmJobTypeCommonController implements OnInit, OnDestroy {
     tmJobTypeQueryService: TmJobTypeQueryService;
-    dataService: DataService;
     vari: any[];
     domain: TmJobTypeDomain;
     messageDialogBoxService: MessageDialogBoxService;
     uiRouter: UIRouter;
-    constructor(tmJobTypeQueryService: TmJobTypeQueryService, dataService: DataService, 
+    constructor(tmJobTypeQueryService: TmJobTypeQueryService,
         tmJobTypeDomain: TmJobTypeDomain, messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("tmJobTypeQuery",tmJobTypeQueryService, dataService,messageDialogBoxService, uiRouter, tmJobTypeDomain, tipSharedService);
+        super("tmJobTypeQuery",tmJobTypeQueryService,messageDialogBoxService, uiRouter, tmJobTypeDomain, tipSharedService);
         this.tmJobTypeQueryService = tmJobTypeQueryService;
-        this.dataService = dataService;
+        this.dataService = tipSharedService.angularDataService;
         this.domain = tmJobTypeDomain;
         this.messageDialogBoxService = messageDialogBoxService;
         this.uiRouter = uiRouter;

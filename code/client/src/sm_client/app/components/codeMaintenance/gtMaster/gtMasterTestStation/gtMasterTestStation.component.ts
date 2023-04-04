@@ -129,10 +129,10 @@ export class GtMasterTestStationComponent extends GtMasterCommonController imple
     }
 
     ngAfterViewInit(): void {
-        this.testStationListGridHelper = new GridHelper(this.tipSharedService.dataService, this.gridTestStationListContainer, this.gridTestStationListGenericName, this.testStationListGridComponent.getGridInstance());
+        this.testStationListGridHelper = new GridHelper(this.tipSharedService.angularDataService, this.gridTestStationListContainer, this.gridTestStationListGenericName, this.testStationListGridComponent.getGridInstance());
         this.testStationListConfig = this.getMasterTestListGridConfigs();
 
-        this.testStationAuditTrailGridHelper = new GridHelper(this.tipSharedService.dataService, this.testStationAuditTrailGridContainer, this.testStationAuditTrailGenericName, this.testStationAuditTrailGridComponent.getGridInstance());
+        this.testStationAuditTrailGridHelper = new GridHelper(this.tipSharedService.angularDataService, this.testStationAuditTrailGridContainer, this.testStationAuditTrailGenericName, this.testStationAuditTrailGridComponent.getGridInstance());
     }
 
     dataModified() {

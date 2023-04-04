@@ -35,21 +35,20 @@ import lodash from 'lodash';
     domain: TmPersonnelClassDomain;
     tmPersonnelClassListGridConfig: TipGridConfig<any>;
     tmPersonnelClassGridHelper: GridHelper;
-    dataService: DataService;
     uiRouter: UIRouter;
     vari: any[];
     @ViewChild(GridComponent) dataGrid: GridComponent;
-    constructor(tmPersonnelClassListService: TmPersonnelClassListService, dataService: DataService,
+    constructor(tmPersonnelClassListService: TmPersonnelClassListService,
         tmPersonnelClassDomain: TmPersonnelClassDomain, messageDialogBoxService: MessageDialogBoxService,
         uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("tmPersonnelClassList", tmPersonnelClassListService,dataService, messageDialogBoxService,uiRouter, tmPersonnelClassDomain, tipSharedService);
+        super("tmPersonnelClassList", tmPersonnelClassListService, messageDialogBoxService,uiRouter, tmPersonnelClassDomain, tipSharedService);
         this.tmPersonnelClassListGridContainer = GRID_CONTAINERS_GENERIC_NAMES.TM_PERSONNEL_CLASS_LIST_GRID_CONTAINER;
         this.tmPersonnelClassListGenericName = GRID_CONTAINERS_GENERIC_NAMES.TM_PERSONNEL_CLASS_LIST_GRID_GENERIC_NAME;
         this.tmPersonnelClassListService = tmPersonnelClassListService;
         this.originalGridData = [];
         this.domain = tmPersonnelClassDomain;
         this.uiRouter = uiRouter;
-        this.dataService = dataService;
+        this.dataService = tipSharedService.angularDataService;
         this.vari = this.dataService.languageObject;
         this.setAccess();
     }

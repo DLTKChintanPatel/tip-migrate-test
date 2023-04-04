@@ -15,8 +15,8 @@ export class TmJobTypeCommonController extends BaseComponentController {
     tmJobTypeService: any;
     domain: TmJobTypeDomain;
  
-    constructor(name: string,tmJobTypeService: any, dataService: DataService, messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, tmJobTypeDomain: TmJobTypeDomain, tipSharedService: TipSharedService) {
-        super(name, dataService, uiRouter, tmJobTypeDomain, tipSharedService);
+    constructor(name: string,tmJobTypeService: any, messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, tmJobTypeDomain: TmJobTypeDomain, tipSharedService: TipSharedService) {
+        super(name, tipSharedService.dataService, uiRouter, tmJobTypeDomain, tipSharedService);
         this.domain = tmJobTypeDomain;
         this.tmJobTypeService = tmJobTypeService;
         this.messageDialogBoxService = messageDialogBoxService;

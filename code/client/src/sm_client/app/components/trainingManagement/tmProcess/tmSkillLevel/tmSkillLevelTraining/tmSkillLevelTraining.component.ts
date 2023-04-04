@@ -118,7 +118,7 @@ export class TmSkillLevelTraining extends TmSkillLevelCommonController implement
     constructor(tmSkillLevelTrainingService: TmSkillLevelTrainingService,
         tmSkillLevelDomain: TmSkillLevelDomain, tipSharedService: TipSharedService, tmSkillLevelService: TmSkillLevelService) {
             super("tmSkillLevelDetail", tmSkillLevelDomain, tipSharedService, tmSkillLevelService);
-            this.dataService = tipSharedService.dataService;
+            this.dataService = tipSharedService.angularDataService;
             this.domain = tmSkillLevelDomain;
             this.tmSkillLevelTrainingService = tmSkillLevelTrainingService;
     }

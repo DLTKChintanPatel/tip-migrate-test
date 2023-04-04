@@ -132,7 +132,7 @@ export class TcmTransactionOutComponent extends BaseComponentController implemen
         public tipSharedService: TipSharedService) {
         super('tcmTransactionOut', tipSharedService.dataService, tipSharedService.uiRouter, domain, tipSharedService);
         this.messageDialogBoxService = this.tipSharedService.messageDialogBoxService;
-        this.dataService = this.tipSharedService.dataService;
+        this.dataService = this.tipSharedService.angularDataService;
         this.uiRouter = this.tipSharedService.uiRouter;
         this.hideWorkOrderRefresh = true;
         this.islocateMaterialDisabled = true;

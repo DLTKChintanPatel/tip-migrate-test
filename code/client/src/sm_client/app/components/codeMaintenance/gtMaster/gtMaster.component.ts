@@ -53,8 +53,8 @@ export class GtMasterComponent extends GtMasterCommonController implements OnIni
 
     ngOnInit(): void {
         super.onInit();
-        this.userData = this.tipSharedService.dataService.getUser().getUserData();
-        this.vari = this.tipSharedService.dataService.returnLanguage();
+        this.userData = this.tipSharedService.angularDataService.getUser().getUserData();
+        this.vari = this.tipSharedService.angularDataService.returnLanguage();
         this.focusId = "";
         this.domain.allAttachmentBarSettings = [];
         if (!this.vari) {
@@ -66,7 +66,7 @@ export class GtMasterComponent extends GtMasterCommonController implements OnIni
         this.getStockRoomLocationsList();
 
         this.tipSharedService.rootScope.$on('UPDATE_LANG', () => {
-            this.vari = this.tipSharedService.dataService.returnLanguage();
+            this.vari = this.tipSharedService.angularDataService.returnLanguage();
         });
     }
 

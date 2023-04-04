@@ -72,7 +72,7 @@ export class DmTypeCategoryRelation extends DmTypeCommonController implements On
         this.clearEditFlags();
 
         this.subscribeToEventQueueService(this.domain, "LANGUAGE_READY", () => {
-            this.vari = this.tipSharedService.dataService.returnLanguage();
+            this.vari = this.tipSharedService.angularDataService.returnLanguage();
             this.gridConfig = this.getGridConfig();
         });
         

@@ -110,7 +110,7 @@ export class LoginIdDetailsComponent extends LoginIdCommonController implements 
 
 
         this.subscribeToEventQueueService(this.domain, 'LANGUAGE_READY', () => {
-            this.vari = this.tipSharedService.dataService.returnLanguage();
+            this.vari = this.tipSharedService.angularDataService.returnLanguage();
         });
     }
 

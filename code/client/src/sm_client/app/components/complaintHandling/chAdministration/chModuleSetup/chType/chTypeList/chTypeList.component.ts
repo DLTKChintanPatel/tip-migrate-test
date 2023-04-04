@@ -54,7 +54,7 @@ export class ChTypeListComponent extends ChTypeCommonController implements OnIni
         super.onDestroy();
     }
     ngAfterViewInit(): void {
-        this.chTypeListGridHelper = new GridHelper(this.tipSharedService.dataService, this.chTypeListGridContainer, this.chTypeListGenericName, this.chTypeListDataGrid.getGridInstance());
+        this.chTypeListGridHelper = new GridHelper(this.tipSharedService.angularDataService, this.chTypeListGridContainer, this.chTypeListGenericName, this.chTypeListDataGrid.getGridInstance());
         this.domain.chTypeListGridDataSource = new TipGridDataSource(
             this.domain.getChTypeGridOriginalData.bind(this.domain),
             this.domain.getChTypeGridData.bind(this.domain),

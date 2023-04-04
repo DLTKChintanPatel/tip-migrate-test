@@ -168,18 +168,18 @@ export class ChListComponent extends ComplaintHandlingCommonController implement
         super.onDestroy();
     }
     ngAfterViewInit(): void {
-        this.chListGridHelper = new GridHelper(this.tipSharedService.dataService, this.chListGridContainer, this.chListGenericName, 
+        this.chListGridHelper = new GridHelper(this.tipSharedService.angularDataService, this.chListGridContainer, this.chListGenericName, 
             this.chListDataGrid.getGridInstance())
         if (this.vari) {
             this.chListGridConfig = this.listGetGridConfig();
         } else {
             this.tipSharedService.rootScope.$on('LANGUAGE_READY', () => {
-                this.vari = this.tipSharedService.dataService.returnLanguage();
+                this.vari = this.tipSharedService.angularDataService.returnLanguage();
                 this.chListGridConfig = this.listGetGridConfig();
             });
         }
 
-        this.pivotGridHelper = new TipPivotGridHelper(this.tipSharedService.dataService, this.pivotGridContainer, this.pivotGridGenericName, 
+        this.pivotGridHelper = new TipPivotGridHelper(this.tipSharedService.angularDataService, this.pivotGridContainer, this.pivotGridGenericName, 
             this.pivotGridComponent.getPivotInstance());
         
         this.chListGridData = [];

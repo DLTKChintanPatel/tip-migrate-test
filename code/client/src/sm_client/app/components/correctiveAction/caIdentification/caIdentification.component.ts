@@ -362,12 +362,12 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
 	}
 
 	ngAfterViewInit(): void {
-		this.caTypeListGridHelper = new GridHelper(this.tipSharedService.dataService, this.caTypeListGridContainer, this.caTypeListConfigGenericName, this.caTypeUpdateListGrid.getGridInstance());
-		this.associatedPartNumbersGridHelper = new GridHelper(this.tipSharedService.dataService, this.associatedPartNumbersListContainer, this.associatedPartNumbersListConfigGenericName, this.associatedPartListGrid.getGridInstance());
+		this.caTypeListGridHelper = new GridHelper(this.tipSharedService.angularDataService, this.caTypeListGridContainer, this.caTypeListConfigGenericName, this.caTypeUpdateListGrid.getGridInstance());
+		this.associatedPartNumbersGridHelper = new GridHelper(this.tipSharedService.angularDataService, this.associatedPartNumbersListContainer, this.associatedPartNumbersListConfigGenericName, this.associatedPartListGrid.getGridInstance());
 		if (!this.tipSharedService.stateInfoService.getCurrentState().includes('catypeuiconfig')) {
-			this.caLinkedDocumentGridHelper = new GridHelper(this.tipSharedService.dataService, this.caLinkedDocumentGridContainer, this.caLinkedDocumentGridGenericName, this.caLinkedDocumentGrid.getGridInstance());
+			this.caLinkedDocumentGridHelper = new GridHelper(this.tipSharedService.angularDataService, this.caLinkedDocumentGridContainer, this.caLinkedDocumentGridGenericName, this.caLinkedDocumentGrid.getGridInstance());
 		}
-		this.associatedNcLetterListGridHelper = new GridHelper(this.tipSharedService.dataService, this.associatedNcLetterListGridContainer, this.associatedNcLetterListConfigGenericName, this.associatedNcLetterListGrid.getGridInstance());
+		this.associatedNcLetterListGridHelper = new GridHelper(this.tipSharedService.angularDataService, this.associatedNcLetterListGridContainer, this.associatedNcLetterListConfigGenericName, this.associatedNcLetterListGrid.getGridInstance());
 		this.activate();
 		if (this.isFromCaUIConfig && this.userData.isWebAdmin) {
 			let displayAdminPane = false;

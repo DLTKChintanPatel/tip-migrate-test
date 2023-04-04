@@ -14,17 +14,16 @@ import BaseComponentController from 'src/sm_client/app/components/baseComponent.
     templateUrl: './caEscalation.html'
   })
 export class CaEscalation extends BaseComponentController implements OnInit, OnDestroy{
-    dataService: DataService;
     vari: any[];
     domain: CaEscalationDomain;
 	@ViewChild(GenericCodeMaintenanceHeaderButtonRowComponent) headerButtonRowComponent: GenericCodeMaintenanceHeaderButtonRowComponent;
 
-    constructor(private caEscalationService: CaEscalationService, dataService: DataService,
+    constructor(private caEscalationService: CaEscalationService,
         caEscalationDomain: CaEscalationDomain, private messageDialogBoxService: MessageDialogBoxService,
         uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("caEscalation", dataService, uiRouter, caEscalationDomain, tipSharedService);
+        super("caEscalation", tipSharedService.dataService, uiRouter, caEscalationDomain, tipSharedService);
         this.domain = caEscalationDomain;
-        this.dataService = dataService;
+        this.dataService =  tipSharedService.angularDataService;
         this.userData = this.dataService.getUser().getUserData();
         this.vari = this.dataService.returnLanguage();
     }

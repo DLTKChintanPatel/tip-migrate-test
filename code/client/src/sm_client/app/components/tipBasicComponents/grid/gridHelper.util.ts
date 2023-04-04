@@ -6,9 +6,10 @@ import lodash from "lodash";
 import { TipGridColumn } from "./grid.types";
 import { getGridInstance, GridComponent } from "./grid.component";
 import { TipPivotGridComponent } from "../tip-pivot-grid/tip-pivot-grid.component";
+import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
 
 export class GridHelper extends TipDxListHelper{
-    constructor(dataService: DataService, gridContainer: string, genericConfigName: string, gridInstance: dxDataGrid) {
+    constructor(dataService: AngularDataService, gridContainer: string, genericConfigName: string, gridInstance: dxDataGrid) {
         super(dataService, gridContainer, genericConfigName, gridInstance)
     }
     static scrollToSelectedListRowAndPage (dataGrid: dxDataGrid, rowIndex: number, rowKey?: any) {

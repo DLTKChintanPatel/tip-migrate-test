@@ -15,11 +15,10 @@ import { ViewTransactionsCommonController } from './viewTransactionsCommon.contr
 export class ViewTransactionsComponent extends ViewTransactionsCommonController implements OnInit, OnDestroy {
     screenIsViewOnly: boolean;
     
-    constructor(public dataService: DataService, 
-        public domain: ViewTransactionsDomain,
+    constructor(public domain: ViewTransactionsDomain,
         public uiRouter: UIRouter, public tipSharedService: TipSharedService,
         public viewTransactionsService: ViewTransactionsService) {
-        super("viewTransactions", dataService, uiRouter, domain, tipSharedService, viewTransactionsService);
+        super("viewTransactions", uiRouter, domain, tipSharedService, viewTransactionsService);
 
         this.screenIsViewOnly = true;
         if (this.userData.menuAccessMap.TCMfrmViewTransactions998 && this.userData.menuAccessMap.TCMfrmViewTransactions998.accessType == 'E') {

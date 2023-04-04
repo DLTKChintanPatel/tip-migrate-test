@@ -19,13 +19,14 @@ import { WorkOrderTravellerValidationResponseDTO } from '../../common/dataservic
 import { WorkOrderQueryRequestDTO } from '../../common/dataservice/dto/workOrderQueryRequestDTO.model';
 import { firstValueFrom } from '../../utils/observableUtils';
 import { MESSAGE_DIALOG_BOX } from '../common/enums-angular';
+import { AngularDataService } from '../../common/dataservice/angularDataService.service';
 
 @Component({
     selector: 'work-order-traveller',
     templateUrl: './workordertraveller.html'
 })
 export class WorkOrderTraveller extends BaseComponentController implements OnInit, OnDestroy {
-    dataService: DataService;
+    dataService: AngularDataService;
     partNumberMRUValues: string[];
     workOrderMRUValues: string[];
     workCenterMRUValues: string[];
@@ -66,7 +67,7 @@ export class WorkOrderTraveller extends BaseComponentController implements OnIni
     constructor(workOrderTravellerService: WorkOrderTravellerService, tipSharedService: TipSharedService) {
         super('workOrderTraveller', tipSharedService.dataService, tipSharedService.uiRouter, null/* no domain */, tipSharedService);
 
-        this.dataService = tipSharedService.dataService;
+        this.dataService = tipSharedService.angularDataService;
         this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
     }
     ngOnInit(): void {

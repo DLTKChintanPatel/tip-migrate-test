@@ -1336,7 +1336,7 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
                 e.rowElement.classList.add('tip-light-gray-background');
             }
         };
-        this.domain.timeLapseNonSerializedBatchSelectGridHelper = new GridHelper(this.tipSharedService.dataService, this.domain.timeLapseNonSerializedBatchSelectGridContainer, 
+        this.domain.timeLapseNonSerializedBatchSelectGridHelper = new GridHelper(this.tipSharedService.angularDataService, this.domain.timeLapseNonSerializedBatchSelectGridContainer, 
             this.domain.timeLapseNonSerializedBatchSelectGenericName, this.domain.timeLapseNonSerializedBatchSelectDataGrid.getGridInstance());
         gridConfig.stateStoring = this.domain.timeLapseNonSerializedBatchSelectGridHelper.initGridStateStoring();
         gridConfig.toolbar = this.domain.timeLapseNonSerializedBatchSelectGridHelper.getToolBarConfig(gridConfig.columns);
@@ -1389,7 +1389,7 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
             }
         };
         
-        this.domain.timeLapseSerializedBatchSelectGridHelper = new GridHelper(this.tipSharedService.dataService, this.domain.timeLapseSerializedBatchSelectGridContainer, 
+        this.domain.timeLapseSerializedBatchSelectGridHelper = new GridHelper(this.tipSharedService.angularDataService, this.domain.timeLapseSerializedBatchSelectGridContainer, 
             this.domain.timeLapseSerializedBatchSelectGenericName, this.domain.timeLapseSerializedBatchSelectDataGrid.getGridInstance());
         gridConfig.stateStoring = this.domain.timeLapseSerializedBatchSelectGridHelper.initGridStateStoring();
         gridConfig.toolbar = this.domain.timeLapseSerializedBatchSelectGridHelper.getToolBarConfig(gridConfig.columns);
@@ -3700,7 +3700,7 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
                         element.dataGrid = findDataGridByContainerName(this.domain.sfeTimeLapseDataGridsOnShopData, 
                             this.sfeTimeLapseInfoGridContainer + element.elementId.toString());
                         if (element.dataGrid) {
-                            this.sfeTimeLapseInfoGridHelper.set(element.elementId, new GridHelper(this.tipSharedService.dataService, 
+                            this.sfeTimeLapseInfoGridHelper.set(element.elementId, new GridHelper(this.tipSharedService.angularDataService, 
                                 this.sfeTimeLapseInfoGridContainer + element.elementId.toString(), this.sfeTimeLapseInfoGridGenericName, 
                                 element.dataGrid.getGridInstance()));
                         }
@@ -4405,7 +4405,7 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
             this.useLowerLevelTransactionMaterial(e.selectedRowsData[0]);
         };
 
-        this.domain.parentScope.sfeTransactMaterialGridHelper = new GridHelper(this.tipSharedService.dataService, 
+        this.domain.parentScope.sfeTransactMaterialGridHelper = new GridHelper(this.tipSharedService.angularDataService, 
             this.domain.parentScope.sfeTransactMaterialGridContainer, this.domain.parentScope.sfeTransactMaterialGridGenericName, 
             this.domain.parentScope.sfeTransactMaterialDataGrid.getGridInstance());
         gridConfig.stateStoring = this.domain.parentScope.sfeTransactMaterialGridHelper.initGridStateStoring();
@@ -4639,7 +4639,7 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
             }
         };
 
-        this.domain.parentScope.sfeBatchPartialCompletionGridHelper = new GridHelper(this.tipSharedService.dataService, 
+        this.domain.parentScope.sfeBatchPartialCompletionGridHelper = new GridHelper(this.tipSharedService.angularDataService, 
             this.domain.parentScope.sfeBatchPartialCompletionGridContainer, this.domain.parentScope.sfeBatchPartialCompletionGridGenericName, 
             this.domain.parentScope.sfeBatchPartialCompletionDataGrid.getGridInstance())
 
@@ -7155,7 +7155,7 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
                     element.startDateFieldChangeEvent = this.startStampClickEvent.bind(this);
                     element.stopDateFieldChangeEvent = this.stopStampClickEvent.bind(this);
                     if (element.dataGrid) {
-                        this.invItemNumberGridHelper.set(element.elementId, new GridHelper(this.tipSharedService.dataService, 
+                        this.invItemNumberGridHelper.set(element.elementId, new GridHelper(this.tipSharedService.angularDataService, 
                             this.invItemNumberGridContainer + element.elementId.toString(), this.invItemNumberGridGenericName, 
                             element.dataGrid.getGridInstance()));
                     }
@@ -7256,7 +7256,7 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
                                     element.dataGrid = findDataGridByContainerName(this.domain.sfeTimeLapseInfoDataGridsOnGroup, 
                                         this.sfeTimeLapseInfoGridContainer + element.elementId.toString());
                                     if (element.dataGrid) {
-                                        this.sfeTimeLapseInfoGridHelper.set(element.elementId, new GridHelper(this.tipSharedService.dataService, 
+                                        this.sfeTimeLapseInfoGridHelper.set(element.elementId, new GridHelper(this.tipSharedService.angularDataService, 
                                             this.sfeTimeLapseInfoGridContainer + element.elementId.toString(), this.sfeTimeLapseInfoGridGenericName, 
                                             element.dataGrid.getGridInstance()));
                                     }
@@ -7297,7 +7297,7 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
                     this.elementIdtoCustomElement.set(element.id, this.customDataCalculationElements.length - 1);
                     element.dataGrid = findDataGridByContainerName(this.domain.customDataCalcDataGridsOnGroup, this.customDataCalcGridContainer + element.elementId.toString());
                     if (element.dataGrid) {
-                        this.customDataCalcGridHelper.set(element.elementId, new GridHelper(this.tipSharedService.dataService, 
+                        this.customDataCalcGridHelper.set(element.elementId, new GridHelper(this.tipSharedService.angularDataService, 
                             this.customDataCalcGridContainer + element.elementId.toString(), this.customDataCalcGridGenericName + element.elementId.toString(), 
                             element.dataGrid.getGridInstance()));
                         this.domain.customElementGridComponents.set(element.elementId, element.dataGrid);
@@ -7401,7 +7401,7 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
                 customDataCalElements.forEach(customDataCalcElement => {
                     customDataCalcElement.dataGrid = findDataGridByContainerName(this.domain.customDataCalcDataGridsOnGroup, this.customDataCalcGridContainer + customDataCalcElement.elementId.toString());
                     if (customDataCalcElement.dataGrid) {
-                        this.customDataCalcGridHelper.set(customDataCalcElement.elementId, new GridHelper(this.tipSharedService.dataService, 
+                        this.customDataCalcGridHelper.set(customDataCalcElement.elementId, new GridHelper(this.tipSharedService.angularDataService, 
                             this.customDataCalcGridContainer + customDataCalcElement.elementId.toString(), this.customDataCalcGridGenericName + customDataCalcElement.elementId.toString(), 
                             customDataCalcElement.dataGrid.getGridInstance()));
                         this.domain.customElementGridComponents.set(customDataCalcElement.elementId, customDataCalcElement.dataGrid);
@@ -7414,7 +7414,7 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
                     timeLapseElement.dataGrid = findDataGridByContainerName(this.domain.sfeTimeLapseInfoDataGridsOnGroup, 
                         this.sfeTimeLapseInfoGridContainer + timeLapseElement.elementId.toString());
                     if (timeLapseElement.dataGrid) {
-                        this.sfeTimeLapseInfoGridHelper.set(timeLapseElement.elementId, new GridHelper(this.tipSharedService.dataService, 
+                        this.sfeTimeLapseInfoGridHelper.set(timeLapseElement.elementId, new GridHelper(this.tipSharedService.angularDataService, 
                             this.sfeTimeLapseInfoGridContainer + timeLapseElement.elementId.toString(), this.sfeTimeLapseInfoGridGenericName, 
                             timeLapseElement.dataGrid.getGridInstance()));
                     }

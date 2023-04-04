@@ -7,6 +7,7 @@ import { TipGridDataSource } from "../../tipBasicComponents/grid/gridDataSource.
 import { GridHelper } from "../../tipBasicComponents/grid/gridHelper.util";
 import DataService from "src/sm_client/app/common/dataservice/dataService";
 import { CodeMaintenanceDomainInterface } from "src/sm_client/app/interfaces/codeMaintenanceDomain.interface";
+import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
 
 export class GenericCodeMaintenanceUtils {
     constructor() {
@@ -73,7 +74,7 @@ export class GenericCodeMaintenanceUtils {
     * @param  navToTab  method which is used to navigate to a tab
     * @returns gridInfo which contains necessary info for a code maintenance grid
     */
-    static prepareDefaultCodeMaintenanceGrid<T, R>(gridInfo: CodeMaintenanceGridInfo<T>, dataService: DataService, 
+    static prepareDefaultCodeMaintenanceGrid<T, R>(gridInfo: CodeMaintenanceGridInfo<T>, dataService: AngularDataService, 
             domain: CodeMaintenanceDomainInterface<T, R>, changeSelectedRow: (record: T) => any, columns: TipGridColumn[], navToTab: Function) {
                 
         gridInfo.gridHelper = new GridHelper(dataService, gridInfo.gridContainer, gridInfo.gridGenericName, domain.getDataGrid().getGridInstance());

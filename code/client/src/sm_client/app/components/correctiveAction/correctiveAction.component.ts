@@ -120,7 +120,7 @@ export class CorrectiveActionComponent extends CorrectiveActionCommonController 
         parentType?: any;
     } = {}
 
-	constructor(public dataService: DataService, public uiRouter: UIRouter,
+	constructor(public uiRouter: UIRouter,
 		public domain: CorrectiveActionDomain, public tipSharedService: TipSharedService,
 		public notificationService: NotificationService,
 		public correctiveActionService: CorrectiveActionService) {
@@ -137,6 +137,7 @@ export class CorrectiveActionComponent extends CorrectiveActionCommonController 
             businessUnit: this.userData.businessUnit
         };
 	    this.domain.allAttachmentBarSettings = [];
+        this.dataService = tipSharedService.angularDataService;
         this.thisContext = this;
 		this.domain.supplierRestrictionObj = this.getSupplierRestrictionInformation();
 		this.okAction = () => {

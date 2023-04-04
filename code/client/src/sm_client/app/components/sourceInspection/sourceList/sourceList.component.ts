@@ -90,11 +90,11 @@ export class SourceListComponent extends SourceInspectionCommonController implem
         });
     }
     ngAfterViewInit(): void {
-       this.sourceListGridHelper = new GridHelper(this.tipSharedService.dataService, this.sourceListGridContainer, 
+       this.sourceListGridHelper = new GridHelper(this.tipSharedService.angularDataService, this.sourceListGridContainer, 
         this.sourceListGenericName, this.sourceListGridComponent.getGridInstance());
         this.sourceListGridConfig = this.listGridConfig();
 
-        this.pivotGridHelper = new TipPivotGridHelper(this.tipSharedService.dataService, this.pivotGridContainer, this.pivotGridGenericName, this.pivotGridComponent.getPivotInstance());
+        this.pivotGridHelper = new TipPivotGridHelper(this.tipSharedService.angularDataService, this.pivotGridContainer, this.pivotGridGenericName, this.pivotGridComponent.getPivotInstance());
         this.buildAdditionalGridColumns();
         this.pivotGridConfig = this.setPivotGridConfig();
     }

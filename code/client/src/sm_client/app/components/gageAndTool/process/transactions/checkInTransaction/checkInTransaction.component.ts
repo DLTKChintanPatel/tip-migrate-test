@@ -147,7 +147,7 @@ export class CheckInTransactionComponent extends CheckInTransactionCommonControl
         super.onDestroy();
     }
     ngAfterViewInit(): void {
-        this.gridHelper = new GridHelper(this.tipSharedService.dataService, this.preventDefaultGridContainer, this.preventDefaultGridGenericName, this.preventDefaultGridComponent.getGridInstance());
+        this.gridHelper = new GridHelper(this.tipSharedService.angularDataService, this.preventDefaultGridContainer, this.preventDefaultGridGenericName, this.preventDefaultGridComponent.getGridInstance());
         this.preventDefaultGridConfig = this.getPreventDefaultGridConfig();
         this.setEditorConfigCheckOut();
         this.setEditorConfigCheckIn();

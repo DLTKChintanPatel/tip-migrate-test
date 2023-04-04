@@ -77,7 +77,7 @@ export class CaListComponent extends CorrectiveActionCommonController implements
 
     @ViewChild(TipConditionFormatComponent) conditionFormatComponent: TipConditionFormatComponent;
 
-    constructor(private caListService: CaListService, public dataService: DataService, public uiRouter: UIRouter,
+    constructor(private caListService: CaListService, public uiRouter: UIRouter,
         public domain: CorrectiveActionDomain, public tipSharedService: TipSharedService,
         public notificationService: NotificationService,
         public correctiveActionService: CorrectiveActionService) {
@@ -91,6 +91,7 @@ export class CaListComponent extends CorrectiveActionCommonController implements
 
         this.caListService = caListService;
         this.caListGridContainer = 'caListGridContainer';
+        this.dataService = tipSharedService.angularDataService;
         this.caListConfigGenericName = this.enums.CORRECTIVE_ACTION_LIST_GENERIC_NAME;
         this.firstLoad = true;
         this.caListGridData = [];
@@ -166,7 +167,7 @@ export class CaListComponent extends CorrectiveActionCommonController implements
             });
         }
 
-        this.pivotGridHelper = new TipPivotGridHelper(this.tipSharedService.dataService, this.pivotGridContainer, this.pivotGridGenericName, this.pivotGridComponent.getPivotInstance());
+        this.pivotGridHelper = new TipPivotGridHelper(this.tipSharedService.angularDataService, this.pivotGridContainer, this.pivotGridGenericName, this.pivotGridComponent.getPivotInstance());
         this.activate();
         this.conditionFormatComponent.setupConditionFormat();
     }

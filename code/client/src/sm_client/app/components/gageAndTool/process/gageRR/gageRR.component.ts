@@ -97,7 +97,7 @@ export class GageRR extends GageRRCommonController implements OnInit, OnDestroy{
         })
 
         this.subscribeToEventQueueService(this.domain, 'UPDATE_LANG', (event) => {
-            this.vari = this.tipSharedService.dataService.returnLanguage();
+            this.vari = this.tipSharedService.angularDataService.returnLanguage();
         })
 
         this.subscribeToEventQueueService(this.domain,'tip:logout', ( ) => {

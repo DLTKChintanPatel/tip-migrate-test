@@ -98,16 +98,16 @@ export class CmListComponent extends ChangemanagementCommonController implements
     }
 
     ngAfterViewInit(): void {
-        this.cmListGridHelper = new GridHelper(this.tipSharedService.dataService, this.cmListGridContainer, this.cmListGenericName, this.cmListGrid.getGridInstance());
+        this.cmListGridHelper = new GridHelper(this.tipSharedService.angularDataService, this.cmListGridContainer, this.cmListGenericName, this.cmListGrid.getGridInstance());
         if (this.vari) {
             this.cmListGridConfig = this.getListGridConfig(this.vari);
         } else {
             this.tipSharedService.rootScope.$on('LANGUAGE_READY', () => {
-                this.vari = this.tipSharedService.dataService.returnLanguage();
+                this.vari = this.tipSharedService.angularDataService.returnLanguage();
                 this.cmListGridConfig = this.getListGridConfig(this.vari);
             });
         }
-        this.pivotGridHelper = new TipPivotGridHelper(this.tipSharedService.dataService, this.pivotGridContainer, this.pivotGridGenericName, this.pivotGridComponent.getPivotInstance());
+        this.pivotGridHelper = new TipPivotGridHelper(this.tipSharedService.angularDataService, this.pivotGridContainer, this.pivotGridGenericName, this.pivotGridComponent.getPivotInstance());
         if (this.passedQuery) {
             this.loadCmList(this.passedQuery);
             this.passedQuery = null;

@@ -88,7 +88,7 @@ implements OnInit, AfterViewInit, OnDestroy {
     }
     ngAfterViewInit(): void {
 
-        this.gridHelper = new GridHelper(this.tipSharedService.dataService, this.eventViewerEmailRecordGridContainer,
+        this.gridHelper = new GridHelper(this.tipSharedService.angularDataService, this.eventViewerEmailRecordGridContainer,
            this.eventViewerEmailRecordGenericName, this.gridComponent.getGridInstance() );
         this.eventViewerEmailRecordGridConfig = this.getEventViewerEmailRecordGridConfig();
 

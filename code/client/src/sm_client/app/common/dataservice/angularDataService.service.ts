@@ -2840,6 +2840,7 @@ export class AngularDataService {
     editedFiles: any[];
     lastUserActivityUpdated: number;
     vari: any;
+    listDelimiters: any;
 
     constructor(private http: HttpClient, private restService: RestService) {
         this.http = http;
@@ -3558,6 +3559,10 @@ export class AngularDataService {
 
     getStartMs() {
         return this.startMs;
+    }
+
+    getListDelimiters() {
+        return this.listDelimiters;
     }
 
 

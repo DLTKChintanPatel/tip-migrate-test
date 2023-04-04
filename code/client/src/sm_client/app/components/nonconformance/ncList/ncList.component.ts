@@ -168,7 +168,7 @@ export class NcListComponent extends NonconformanceCommonController implements O
             "addCol":       this.addCol
         };
         this.gridCanExport = false;
-        this.userData = this.tipSharedService.dataService.getUser().getUserData();
+        this.userData = this.tipSharedService.angularDataService.getUser().getUserData();
         this.domain.setIsStateFromNcUIConfig(false);
         this.hidePhysicalAccountability = true;
         this.disablePhysicalAccountability = true;
@@ -205,12 +205,12 @@ export class NcListComponent extends NonconformanceCommonController implements O
     }
 
     ngAfterViewInit(): void {
-        this.ncListGridHelper = new GridHelper(this.tipSharedService.dataService, this.ncListGridContainer, this.ncListGenericName, this.ncListGrid.getGridInstance());
+        this.ncListGridHelper = new GridHelper(this.tipSharedService.angularDataService, this.ncListGridContainer, this.ncListGenericName, this.ncListGrid.getGridInstance());
         if (this.vari) {
             this.ncListGridConfig = this.listGetGridConfig();
         } else {
             this.tipSharedService.rootScope.$on('LANGUAGE_READY', () => {
-                this.vari = this.tipSharedService.dataService.returnLanguage();
+                this.vari = this.tipSharedService.angularDataService.returnLanguage();
                 this.ncListGridConfig = this.listGetGridConfig();
             });
         }
@@ -221,7 +221,7 @@ export class NcListComponent extends NonconformanceCommonController implements O
             this.loadSfeQuery(this.domain.externalDomain.selectedWorkOrderData);
         }
 
-        this.pivotGridHelper = new TipPivotGridHelper(this.tipSharedService.dataService, this.pivotGridContainer, this.pivotGridGenericName, this.pivotGridComponent.getPivotInstance());
+        this.pivotGridHelper = new TipPivotGridHelper(this.tipSharedService.angularDataService, this.pivotGridContainer, this.pivotGridGenericName, this.pivotGridComponent.getPivotInstance());
         
         this.ncListGridData = [];
         this.activate();

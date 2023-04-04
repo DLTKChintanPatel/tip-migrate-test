@@ -97,16 +97,16 @@ export class RskListComponent extends RiskManagementCommonController implements 
     }
     
     ngAfterViewInit(): void {
-        this.rskListGridHelper = new GridHelper(this.tipSharedService.dataService, this.rskListGridContainer, this.rskListGenericName, this.rskListGrid.getGridInstance());
+        this.rskListGridHelper = new GridHelper(this.tipSharedService.angularDataService, this.rskListGridContainer, this.rskListGenericName, this.rskListGrid.getGridInstance());
         if (this.vari) {
             this.rskListGridConfig = this.getListGridConfig(this.vari);
         } else {
             this.tipSharedService.rootScope.$on('LANGUAGE_READY', () => {
-                this.vari = this.tipSharedService.dataService.returnLanguage();
+                this.vari = this.tipSharedService.angularDataService.returnLanguage();
                 this.rskListGridConfig = this.getListGridConfig(this.vari);
             });
         }
-        this.pivotGridHelper = new TipPivotGridHelper(this.tipSharedService.dataService, this.pivotGridContainer, this.pivotGridGenericName, this.pivotGridComponent.getPivotInstance());
+        this.pivotGridHelper = new TipPivotGridHelper(this.tipSharedService.angularDataService, this.pivotGridContainer, this.pivotGridGenericName, this.pivotGridComponent.getPivotInstance());
         if (this.passedQuery) {
             this.loadRskList(this.passedQuery);
             this.passedQuery = null;

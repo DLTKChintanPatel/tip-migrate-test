@@ -61,7 +61,7 @@ export class SfeOperationsComponent extends ShopFloorExecutionCommonController i
                 // self.sfeOperationsGridConfig = self.listGetGridConfig(self);
             } );
         }
-        this.domain.sfeOperationsGridHelper = new GridHelper(this.tipSharedService.dataService, this.domain.opGridController, this.domain.sfeOperationsGenericName, 
+        this.domain.sfeOperationsGridHelper = new GridHelper(this.tipSharedService.angularDataService, this.domain.opGridController, this.domain.sfeOperationsGenericName, 
             this.sfeOperationsDataGrid.getGridInstance());
         this.domain.sfeOperationsDataGrid = this.sfeOperationsDataGrid;
         if (!this.domain.opGridConfig) {

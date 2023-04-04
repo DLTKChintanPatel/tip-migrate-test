@@ -114,7 +114,7 @@ export class CaApprovalsComponent extends CorrectiveActionCommonController imple
 		this.caRecord = {};
 		this.caTypeDomain = caTypeDomain;
 		this.thisContext = this;
-		this.userData = this.tipSharedService.dataService.getUser().getUserData();
+		this.userData = this.tipSharedService.angularDataService.getUser().getUserData();
 		this.internalUser = (this.userData.restrictSupplier == null ? true : false);
 	}
 
@@ -163,7 +163,7 @@ export class CaApprovalsComponent extends CorrectiveActionCommonController imple
 			this.caApprovalsGridConfig = this.getApprovalsGridConfig();
 		} else {
 			this.tipSharedService.rootScope.$on('LANGUAGE_READY', () => {
-				this.vari = this.tipSharedService.dataService.returnLanguage();
+				this.vari = this.tipSharedService.angularDataService.returnLanguage();
 				this.caApprovalsGridConfig = this.getApprovalsGridConfig();
 			});
 		}

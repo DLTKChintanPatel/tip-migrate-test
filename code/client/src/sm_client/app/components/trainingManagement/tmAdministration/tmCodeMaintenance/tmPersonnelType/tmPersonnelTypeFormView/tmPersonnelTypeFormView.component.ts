@@ -26,8 +26,8 @@ export class TmPersonnelTypeFormView extends TmPersonnelTypeCommonController imp
     record: TmPersonnelType;
     messageDialogBoxService: MessageDialogBoxService;
    
-    constructor(tmPersonnelTypeFormViewService: TmPersonnelTypeFormViewService, dataService: DataService, tmPersonnelTypeDomain: TmPersonnelTypeDomain, messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super('tmPersonnelTypeFormView', dataService, uiRouter, tmPersonnelTypeDomain, tipSharedService);
+    constructor(tmPersonnelTypeFormViewService: TmPersonnelTypeFormViewService, tmPersonnelTypeDomain: TmPersonnelTypeDomain, messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, tipSharedService: TipSharedService) {
+        super('tmPersonnelTypeFormView', uiRouter, tmPersonnelTypeDomain, tipSharedService);
       
         this.tmPersonnelTypeFormViewService = tmPersonnelTypeFormViewService;
         this.domain = tmPersonnelTypeDomain;

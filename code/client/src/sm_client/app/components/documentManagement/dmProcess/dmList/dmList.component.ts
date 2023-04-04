@@ -101,7 +101,7 @@ export class DmList extends  DmProcessCommonController implements OnInit, OnDest
 
     ngAfterViewInit(): void {
         this.gridHelper = new GridHelper(this.dataService, this.dmListGridContainer, this.dmListGenericName, this.dataGrid.getGridInstance());
-        this.pivotGridHelper = new TipPivotGridHelper(this.tipSharedService.dataService, this.pivotGridContainer, this.pivotGridGenericName, this.pivotGridComponent.getPivotInstance());
+        this.pivotGridHelper = new TipPivotGridHelper(this.tipSharedService.angularDataService, this.pivotGridContainer, this.pivotGridGenericName, this.pivotGridComponent.getPivotInstance());
         this.gridDataSource = new TipGridDataSource(
             this.domain.getOriginalGridData.bind(this.domain),
             this.domain.getCurrentGridResults.bind(this.domain),

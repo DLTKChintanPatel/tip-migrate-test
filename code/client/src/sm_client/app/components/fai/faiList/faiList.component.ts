@@ -59,7 +59,7 @@ export class FaiListComponent extends FaiCommonController implements OnInit, OnD
 
     activate () {
         super.activate();
-        this.faiListGridHelper = new GridHelper(this.tipSharedService.dataService, this.gridContainer, this.faiListGridName, this.faiListGrid.getGridInstance());
+        this.faiListGridHelper = new GridHelper(this.tipSharedService.angularDataService, this.gridContainer, this.faiListGridName, this.faiListGrid.getGridInstance());
         this.gridListConfig = this.getListGridConfig();
     }
 

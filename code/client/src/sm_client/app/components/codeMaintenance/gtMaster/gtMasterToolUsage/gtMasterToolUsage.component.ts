@@ -61,7 +61,7 @@ export class GtMasterToolUsageComponent extends GtMasterCommonController impleme
     }
 
     ngAfterViewInit(): void {
-        this.toolUsageListGridHelper = new GridHelper(this.tipSharedService.dataService, this.gridToolUsageListContainer, 
+        this.toolUsageListGridHelper = new GridHelper(this.tipSharedService.angularDataService, this.gridToolUsageListContainer, 
             this.gridToolUsageListGenericName, this.toolUsageListGridComponent.getGridInstance());
         this.gridToolUsageListConfig = this.getToolUsageListGridConfigs();
     }
