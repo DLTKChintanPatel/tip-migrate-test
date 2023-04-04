@@ -2808,6 +2808,10 @@ import { GtCalibStdToolSaveUpdateRequestDTO } from './dto/gtCalibStdToolSaveUpda
 import { GtUpdateCaliResultsRequestDTO } from './dto/gtUpdateCaliResultsRequestDTO.model';
 import { GtProcCalibResultsResponseDTO } from './dto/gtProcCalibResultsResponseDTO.model';
 import { GtPrevMaintSchedulingResponseDTO } from './dto/gtPrevMaintSchedulingResponseDTO.model';
+import { TestInspectDefectCodeListRequestDTO } from './dto/testInspectDefectCodeListRequestDTO.model';
+import { TestInspectDefectCodeResponseDTO } from './dto/testInspectDefectCodeResponseDTO.model';
+import { TestInspectSerialResponseDTO } from './dto/testInspectSerialResponseDTO.model';
+import { TestInspectSerialRequestDTO } from './dto/testInspectSerialRequestDTO.model';
 
 
 const HTTP = new WeakMap();
@@ -12201,6 +12205,14 @@ getSecGrpToRskTypeRelList(params: SecGrpRelListRequestDTO) {
         return this.doPut<CaSupplierRecoveryDataDTO>("ca/saveCaSupplierRecoveryPopupData", params).pipe(map(response => response.body));
     }
 
+   getDefectCodeListByOperation(params: TestInspectDefectCodeListRequestDTO) {
+        return this.doPut<TestInspectDefectCodeResponseDTO>('testInspect/getDefectCodeListByOperation', params);
+    }
+
+    getTestInspectionSetup(params: TestInspectCreateSetupRequestDTO) {
+        return this.doPut<TestInspectCreateSetupResponseDTO>('testInspect/getTestInspectSetup', params);
+    }
+
     getCaSupplierRecoveryPopupData(params: CaClsLetterRequestDTO) {
         return this.doPut<CaSupplierRecoveryDataDTO>("ca/getCaSupplierRecoveryPopupData", params).pipe(map(response => response.body));
     }
@@ -12255,6 +12267,10 @@ getSecGrpToRskTypeRelList(params: SecGrpRelListRequestDTO) {
 
     getGtPmSchedulingList(params: GtProcCalibPmResultsRequestDTO) {
         return this.doPut<GtPrevMaintSchedulingResponseDTO>('gt/getGtPmSchedulingList', params);
+    }
+
+    getTestInspectSerialAssign(params: TestInspectSerialRequestDTO) {
+        return this.doPut<TestInspectSerialResponseDTO>('testInspect/getTestInspectSerialAssign', params);
     }
 
 }

@@ -854,7 +854,7 @@
     </div>
 </div>
 
-<tipinfodrilldownform lang='vm.vari[0]' pagescope='vm'></tipinfodrilldownform>
+<!-- TODO <tipinfodrilldownform lang='vm.vari[0]' pagescope='vm'></tipinfodrilldownform>
 <tipworkorderfindform lang="vm.lang" ng-if="vm.findFormLoaded.workOrderFindForm" pagescope="vm"></tipworkorderfindform>
 <tipassetnumberfindform lang="vm.vari[0]" ng-if="vm.findFormLoaded.assetNumberFindForm" pagescope="vm"></tipassetnumberfindform>
 <tipworkorderoperationstepsfindform lang="vm.vari[0]" ng-if="vm.findFormLoaded.workOrderOperationStepsFindForm" pagescope="vm"></tipworkorderoperationstepsfindform>
@@ -862,5 +862,7 @@
 <tipoperationfindform lang="vm.vari[0]" ng-if="vm.findFormLoaded.operationFindForm" pagescope="vm"></tipoperationfindform>
 <tipworkcenterfind lang="vm.vari[0]" ng-if="vm.findFormLoaded.workCenterFindForm" pagescope="vm"></tipworkcenterfind>
 
-<tipncworkflowholdstatusprompt lang="vm.vari[0]" ng-if="vm.findFormLoaded.ncWorkflowHoldStatusPrompt" pagescope="vm"></tipncworkflowholdstatusprompt>
+<tipncworkflowholdstatusprompt lang="vm.vari[0]" ng-if="vm.findFormLoaded.ncWorkflowHoldStatusPrompt" pagescope="vm"></tipncworkflowholdstatusprompt> -->
 
+<tip-work-order-find-form [lang]="lang" style="z-index: 1070;" *ngIf="workOrderFindFormComponent.componentLoaded" (onOkClicked)="selectWorkOrderFind($event)"></tip-work-order-find-form>
+<tip-asset-number-find-form [lang]="vari[0]" *ngIf="findFormLoaded.assetNumber" (onOkClicked)="assetNumberFindFormGridClickOK($event)"></tip-asset-number-find-form>
