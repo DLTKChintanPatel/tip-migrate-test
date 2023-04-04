@@ -55,6 +55,7 @@ export class TmPersonnelToSkillRelationListComponent extends TmPersonnelToSkillR
         this.repaintGrid = false;
         this.firstLoad = true;
         this.multipleSelection = false;
+        this.domain.accessType = lodash.get(this.userData, 'menuAccessMap.TMfrmGEmpToInspSkills571.accessType');
 
         if (!this.domain.addCol) {
             this.domain.addCol = {};
@@ -76,12 +77,6 @@ export class TmPersonnelToSkillRelationListComponent extends TmPersonnelToSkillR
         this.subscribeToEventQueueService(this.domain, "RECORD_CHANGED_OR_SAVED_OR_CANCELED", () => {
             this.changeSelectedRow();
         });
-
-        this.subscribeToEventQueueService(this.domain, "SEND_QB_PREP", () => {
-            $log.info("Broadcast for prep_querybuilder");
-            this.domain.dispatchEvent("PREP_QUERYBUILDER", this.queryArg);
-        });
-
         this.loadListData();
     }
 
@@ -95,7 +90,7 @@ export class TmPersonnelToSkillRelationListComponent extends TmPersonnelToSkillR
         if ( this.vari ) {
             this.tmPersonnelToSkillRelationListGridConfig = this.listGetGridConfig();
         } else {
-            this.subscribeToEventQueueService(this.domain, "LANGUAGE_READY", () => {
+            this.tipSharedService.rootScope.$on('LANGUAGE_READY', () => {
                 this.vari = this.dataService.returnLanguage();
                 this.tmPersonnelToSkillRelationListGridConfig = this.listGetGridConfig();
             });

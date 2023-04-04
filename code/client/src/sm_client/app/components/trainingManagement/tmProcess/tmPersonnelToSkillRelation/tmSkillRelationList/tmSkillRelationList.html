@@ -2,7 +2,7 @@
 <div id="tmSkillRelationList" class=" white-bk" style="padding:20px">
     <div class="row margin-btn-rows">
         <div class="col-md-2">
-            <button class="btn btn-default" [hidden]="userData.consolidatedSecurityGroup.allowAcAuditTrail === 'F'" attr.title="{{vari[0].AUDIT_TRAIL}}" [disabled]="!domain.selectedListRow || !selectedSkillRowData" (click)="loadAuditTrailData()"> {{vari[0].AUDIT_TRAIL}} </button>
+            <button class="btn btn-default" [hidden]="userData.consolidatedSecurityGroup.allowAcAuditTrail === 'F'" attr.title="{{vari[0].AUDIT_TRAIL}}" [disabled]="objectIsEmpty(domain.selectedListRow) || objectIsEmpty(selectedSkillRowData)" (click)="loadAuditTrailData()"> {{vari[0].AUDIT_TRAIL}} </button>
         </div>
         <div class="col-md-4">
             <fieldset class="scheduler-border">
@@ -18,23 +18,23 @@
             </fieldset>
         </div>
         <div class="col-md-3">
-            <button class="btn btn-default" attr.title="{{vari[0].TEST_RESULT}}" [disabled]="!domain.selectedListRow || !selectedSkillRowData || isTmSkillRelationByPersonnelViewOnly() || selectedSkillRowData.classesReq == 'T'  || (selectedSkillRowData.classesReq == 'F' && selectedSkillRowData.testingReq == 'F')" (click)="openTestResultModal()"> {{vari[0].TEST_RESULT}} </button>
-            <button class="btn btn-default" attr.title="{{vari[0].MASS_INSERT}}" [disabled]="!domain.selectedListRow || isTmSkillRelationByPersonnelViewOnly() || isGridDataModified" (click)="openSkillLevelFindFormMultiple()"> {{vari[0].MASS_INSERT}} </button>
+            <button class="btn btn-default" attr.title="{{vari[0].TEST_RESULT}}" [disabled]="objectIsEmpty(domain.selectedListRow) || objectIsEmpty(selectedSkillRowData) || isTmSkillRelationByPersonnelViewOnly() || selectedSkillRowData.classesReq == 'T'  || (selectedSkillRowData.classesReq == 'F' && selectedSkillRowData.testingReq == 'F')" (click)="openTestResultModal()"> {{vari[0].TEST_RESULT}} </button>
+            <button class="btn btn-default" attr.title="{{vari[0].MASS_INSERT}}" [disabled]="objectIsEmpty(domain.selectedListRow) || isTmSkillRelationByPersonnelViewOnly() || isGridDataModified" (click)="openSkillLevelFindFormMultiple()"> {{vari[0].MASS_INSERT}} </button>
         </div>
         <div class="col-md-3">
-            <button class="btn btn-default" attr.title="{{vari[0].NEW}}" [disabled]="disableAddRemove || !domain.selectedListRow || isTmSkillRelationByPersonnelViewOnly()"
+            <button class="btn btn-default" attr.title="{{vari[0].NEW}}" [disabled]="disableAddRemove || objectIsEmpty(domain.selectedListRow) || isTmSkillRelationByPersonnelViewOnly()"
                 (click)="addRowSkillRecord()">
                 <i class="glyphicon glyphicon-plus noMargin"></i>
             </button>
-            <button class="btn btn-default" attr.title="{{vari[0].DELETE}}" [disabled]="disableAddRemove || !domain.selectedListRow || isTmSkillRelationByPersonnelViewOnly() || selectedSkillRowData.businessUnit != userData.businessUnit"
-                (click)="deleteWarn(tmSkillRelationListGridContainer, deleteRowFromGrid)">
+            <button class="btn btn-default" attr.title="{{vari[0].DELETE}}" [disabled]="disableAddRemove || objectIsEmpty(domain.selectedListRow) || isTmSkillRelationByPersonnelViewOnly() || selectedSkillRowData.businessUnit != userData.businessUnit"
+                (click)="deleteWarn()">
                 <i class="glyphicon glyphicon-minus noMargin"></i>
             </button>
-            <button class="btn btn-default" attr.title="{{vari[0].SAVE}}" [disabled]="!isGridDataModified || isTmSkillRelationByPersonnelViewOnly() || !domain.selectedListRow"
+            <button class="btn btn-default" attr.title="{{vari[0].SAVE}}" [disabled]="!isGridDataModified || isTmSkillRelationByPersonnelViewOnly() || objectIsEmpty(domain.selectedListRow)"
                 (click)="saveDataToDb()">
                 <i class="glyphicon glyphicon-ok noMargin"></i>
             </button>
-            <button class="btn btn-default" attr.title="{{vari[0].CANCEL}}" [disabled]="!isGridDataModified || isTmSkillRelationByPersonnelViewOnly() || !domain.selectedListRow"
+            <button class="btn btn-default" attr.title="{{vari[0].CANCEL}}" [disabled]="!isGridDataModified || isTmSkillRelationByPersonnelViewOnly() || objectIsEmpty(domain.selectedListRow)"
                 (mousedown)="cancelChange()">
                 <i class="glyphicon glyphicon-remove noMargin"></i>
             </button>
@@ -85,7 +85,7 @@
                 <attachmentbar class="dropdown" settings="commentAttachmentSetting" save-parent="commentAttachmentSaveEvent(attachmentGrp)"></attachmentbar> -->
                 <dx-html-editor #commentsHtmlEditor
                     [(value)]="commentsText"
-                    [readOnly]="isCommentsReadOnly">
+                    [readOnly]="isCommentsReadOnly()">
                 </dx-html-editor>
 
                 <tip-attachment-bar #commentsAttachment
@@ -142,7 +142,7 @@
                     </div>
                     <div class="col-md-4">
                         <select [(ngModel)]="testModalRecord.newTestResult" class="form-control" (focus)="helpModalListener(vari[0].TEST_RESULT, 'Test_Results_button', '3acd759c526bf40fbfdd2c7e58d5d6fb9a926445e99499d2dbe1b0d038f4651b:9')">
-                            <option *ngFor="let temp of testResultArray"></option>
+                            <option *ngFor="let temp of testResultArray">{{temp}}</option>
                         </select>
                     </div>
                 </div>
@@ -201,7 +201,17 @@
                             [results]="tmEmpToSkillHistList" 
                             [stateGenericName]="tmEmpToSkillHistListGenericName"
                             [gridHelper]="tmEmpToSkillHistListGridHelper"
-                            [lang]="vari[0]">
+                            [lang]="vari[0]"
+                            [templates]="[
+                                {
+                                    templateName: 'skillLevelViewTemplate',
+                                    template: skillLevelViewTemplate
+                                },
+                                {
+                                    templateName: 'skillLevelEditTemplate',
+                                    template: skillLevelEditTemplate
+                                }
+                            ]">
                         </tip-grid-angular>
                     </div>
                 </div>

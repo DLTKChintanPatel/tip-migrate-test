@@ -14,8 +14,8 @@ import { showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
 })
 export class TmPersonnelToSkillRelationComponent extends TmPersonnelToSkillRelationCommonController implements OnInit, OnDestroy, AfterViewInit {
     messageDialogBoxService: MessageDialogBoxAngularService;
-    warningYesNoMessage: any;
-    softWarningMessageClickYes: () => void;
+    warningYesNoMessage: string;
+    softWarningMessageClickYes: Function;
 
     constructor(public tmPersonnelToSkillRelationService: TmPersonnelToSkillRelationService, 
         public domain: TmPersonnelToSkillRelationDomain, 
@@ -39,19 +39,6 @@ export class TmPersonnelToSkillRelationComponent extends TmPersonnelToSkillRelat
         this.tipSharedService.rootScope.$on('UPDATE_LANG', () => {
             this.vari = this.tipSharedService.angularDataService.returnLanguage();
         });
-        // $scope.$on('tip:logout', ( ) => {
-        //     $log.info("TmClassSchedulingController tip:logout");
-        //     this.removeOrAddListeners(false);
-        //     var doLogout = this.cleanup("tip:logout");
-        //     if ( angular.isUndefined(doLogout) ) {
-        //         doLogout = true;
-        //     }
-        //     if (doLogout) {
-        //         this.logout(true);
-        //     } else {
-        //         this.springlogout();
-        //     }
-        // });
 
         this.loadTmPwAdmin();
         super.activate();
