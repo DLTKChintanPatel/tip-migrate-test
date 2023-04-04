@@ -1,13 +1,15 @@
 import { Injectable } from "@angular/core";
 import { EventQueueService } from "./appEvent/event.queue.service";
+import { CleanUpEvents } from "./components/baseComponent.controller";
 
-export type AppDomainEvents = "ESCAPE_PRESSED_MODAL_CLOSED" | "DEL_BUTTON_PRESSED" | "USER_DATA_CHANGED_DUE_TO_BU_CHANGE" | "DASHBOARD_MENU_ITEM.OPEN_ADD_CHART_MODAL";
-
+export type AppDomainEvents = "ESCAPE_PRESSED_MODAL_CLOSED" | "DEL_BUTTON_PRESSED" | "USER_DATA_CHANGED_DUE_TO_BU_CHANGE" 
+    | "DASHBOARD_MENU_ITEM.OPEN_ADD_CHART_MODAL" | "LANGUAGE_READY" | "UPDATE_LANG" | "BUSINESS_UNIT_CHANGED"
+    | "CHANGE_BUSINESS_UNIT_TO" | CleanUpEvents;
 
 @Injectable({
     providedIn: "root"
 })
-export class AppDomain extends EventQueueService<AppDomainEvents,any> implements DomainInterface{
+export class AppDomain extends EventQueueService<AppDomainEvents, any> implements DomainInterface{
     userData: any;
    
     constructor () {

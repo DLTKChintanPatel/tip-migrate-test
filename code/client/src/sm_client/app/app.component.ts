@@ -23,12 +23,18 @@ import { TipDownloadFileComponent } from './components/tipBasicComponents/tip-do
 import { MotdPopUp } from './components/accessControl/acAdministration/acGeneral/motd/motdPopUp/motdPopUp.component';
 import { TipSfeMultiOpClockComponent } from './components/common/tipSfeMultiOpClockAngular/tipSfeMultiOpClock.component';
 import { firstValueFrom } from './utils/observableUtils';
+import { IDropdownSettings } from 'ng-multiselect-dropdown';
+import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent } from './utils/dxUtils/dxHtmlUtils';
+import { DxHtmlEditorComponent } from 'devextreme-angular';
+import { AppEvent } from './appEvent/event.class';
+import { RestService } from './common/dataservice/restService.service';
+import { environment } from 'src/environments/environment';
 
+let context: AppComponent;
 @Component({
     selector: 'app',
     templateUrl: './app.html',
 })
-// let context: any;
 export default class AppComponent extends BaseComponentController implements OnInit, OnDestroy {
 
     angularDataService: AngularDataService;
@@ -94,7 +100,7 @@ export default class AppComponent extends BaseComponentController implements OnI
     isGtMenu: boolean;
     megaMenuName: {};
     openItemsArray: any;
-    buHomeScreenComment: any;
+    buHomeScreenComment: string;
     defaultOperationCode: any;
     openedModules: any;
     motdPopUpLoaded: boolean;
@@ -131,12 +137,14 @@ export default class AppComponent extends BaseComponentController implements OnI
     handleNumberValidation: () => void;
     workOrderData: any;
     MRUData: any;
+    dropdownSettings: IDropdownSettings;
 
     @ViewChild(TipTreeListComponent) treeListComponent: TipTreeListComponent;
     @ViewChild(TipSfeClockComponent) tipSfeClockComponent: TipSfeClockComponent;
     @ViewChild("buHomeScreenAttach") buHomeScreenAttach: TipAttachmentBarComponent;
     @HostListener('document:keydown', ['$event'])
     assetTypeStockRoomSelect = new LazyLoadedChildHelper<AssetTypeStockRoomSelectComponent>();
+    deregisterTransitionOnSuccess: Function;
     @ViewChild(AssetTypeStockRoomSelectComponent) set assetTypeStockRoomSelectInit(element: AssetTypeStockRoomSelectComponent) {
         this.assetTypeStockRoomSelect.componentSetter(element);
     }
@@ -154,6 +162,7 @@ export default class AppComponent extends BaseComponentController implements OnI
     @ViewChild(TipSfeMultiOpClockComponent) set tipSfeMultiOpClockInit(element: TipSfeMultiOpClockComponent) {
         this.tipSfeMultiOpClockComponent.componentSetter(element);
     }
+    @ViewChild('buHomeScreenEditor') buHomeScreenEditorComponent: DxHtmlEditorComponent;
     handleKeyboardEvent(event: KeyboardEvent) {
         let isEscape = false;
         if (event.isComposing || event.keyCode === 229) {
@@ -199,13 +208,17 @@ export default class AppComponent extends BaseComponentController implements OnI
         }
     };
 
-    constructor( public dataService: DataService, public appDomain: AppDomain, public uiRouter: UIRouter, tipSharedService: TipSharedService, angularDataService: AngularDataService){
+    constructor( public dataService: DataService, public appDomain: AppDomain, public uiRouter: UIRouter, tipSharedService: TipSharedService, 
+            angularDataService: AngularDataService, private restService: RestService){
         super("app", dataService, uiRouter, appDomain, tipSharedService);
         this.messageDialogBoxService = tipSharedService?.messageDialogBoxService;
         this.angularDataService = angularDataService;
         this.userData = this.angularDataService.getUser().getUserData();
         this.vari = this.angularDataService.returnLanguage();
         this.domain = appDomain;
+        context = this;
+        restService.setBaseUrl(environment.production ? '' : 'http://localhost:8080');
+        restService.setApiPath(environment.production ? './../../TipQAWeb/': '/TipQAWeb/');
     }
     ngOnInit(): void{
         this.module = [ "AC", "AM", "APQ", "CA", "CH", "DM", "FME", "GT", "IP", "MD", "NC", "RI", "RSK", "SN", "SPC", "SM", "TM", "TCM", "RSK", "CM" ];
@@ -259,11 +272,11 @@ export default class AppComponent extends BaseComponentController implements OnI
             }
         });
 
-        this.tipSharedService.rootScope.$on('UPDATE_LANG', (event, arg) => {
+        this.subscribeToEventQueueService(this.domain, "UPDATE_LANG", () => {
             this.getUserFavorites();
         });
 
-        this.tipSharedService.rootScope.$on('BUSINESS_UNIT_CHANGED', (event, arg) => {
+        this.subscribeToEventQueueService(this.domain, "BUSINESS_UNIT_CHANGED", () => {
             this.userData = this.angularDataService.getUser().getUserData();
             this.disableGT = true;
             this.loadGtAllAccessItem = true;
@@ -271,18 +284,17 @@ export default class AppComponent extends BaseComponentController implements OnI
             this.updateAssetTypeStockRoom();
         });
 
-        
-        this.tipSharedService.rootScope.$on('$stateChangeSuccess', (event, toState, toParams, fromState, fromParams) => {
-            //assign the "from" parameter to something
-            console.log('toState ' + toState);
-            this.checkMotd(toState, fromState);
-            this.modifyOpenItemsArray(toState);
+        this.subscribeToEventQueueService(this.domain, "CHANGE_BUSINESS_UNIT_TO", (event: AppEvent<any, any>) => {
+            this.newBUSubmit(event.payload.toBusinessUnit, event.payload.navigateToState, event.payload.navigateWithStateParams);
         });
 
-        
-        this.tipSharedService.rootScope.$on('CHANGE_BUSINESS_UNIT_TO', function (event, data) {
-            this.newBUSubmit(data.toBusinessUnit, data.navigateToState, data.navigateWithStateParams);
+        this.deregisterTransitionOnSuccess = this.uiRouter.transitionService.onSuccess({to: "**"}, (transition) => {
+            //assign the "from" parameter to something
+            console.log('toState ' + transition.to());
+            this.checkMotd(transition.to(), transition.from());
+            this.modifyOpenItemsArray(transition.to());
         });
+
 
         this.modalShowBsHandler();
 
@@ -308,141 +320,36 @@ export default class AppComponent extends BaseComponentController implements OnI
             showModal('#warnEmptySerials');
         });
 
-
-        // TO DO ANGULAR
-        // this.mutationObserver = new MutationObserver((mutations) => {
-        //     for (let mutation of mutations) {
-        //         if (mutation.type == 'childList') {
-        //             for (let node of mutation.addedNodes) {
-        //                 if ($(node).hasClass('modal-content')) {
-        //                     console.log('resizable!');
-        //                     $('.modal-content').resizable({});
-        //                 }
-        //                 if ($(node).hasClass('modal-dialog')) {
-        //                     console.log('draggable!');
-        //                     $('.modal-dialog').draggable();
-        //                 }
-        //                 if ($(node).hasClass('modal') || $(node).hasClass('modal2') || $(node).hasClass('modal3')) {
-        //                     console.log('+show.bs.modal!');
-        //                     $('.modal-content').resizable({});
-        //                     $('.modal-dialog').draggable();
-        //                     $(node).on('show.bs.modal', this.modalShowBsHandler);
-        //                 }
-        //             }
-        //             for (let node of mutation.removedNodes) {
-        //                 if ($(node).hasClass('modal') || $(node).hasClass('modal2') || $(node).hasClass('modal3')) {
-        //                     console.log('-show.bs.modal!');
-        //                     $(node).unbind('show.bs.modal', this.modalShowBsHandler);
-        //                 }
-        //             }
-        //         } else if (mutation.type == 'attributes' && mutation.attributeName == 'class') {
-        //             let target = $(mutation.target);
-        //             if (target.hasClass('invalid-number-format') || target.hasClass('invalid-number-range')) {
-        //                 if (target.hasClass('invalid-number-format')) {
-        //                     this.warningMessage = this.vari[0].INVALID_NUMERIC_FORMAT;
-        //                 } else {
-        //                     if (target.attr('min') !== undefined && target.attr('min') !== null && target.attr('min') !== '') {
-        //                         if (target.attr('max') !== undefined && target.attr('max') !== null && target.attr('max') !== '') {
-        //                             this.warningMessage = this.vari[0].INVALID_NUMERIC_RANGE_MIN_MAX.replace('%1%', target.attr('min')).replace('%2%', target.attr('max'));
-        //                         } else {
-        //                             this.warningMessage = this.vari[0].INVALID_NUMERIC_RANGE_MIN.replace('%1%', target.attr('min'));
-        //                         }
-        //                     } else if (target.attr('max') !== undefined && target.attr('max') !== null && target.attr('max') !== '') {
-        //                         this.warningMessage = this.vari[0].INVALID_NUMERIC_RANGE_MAX.replace('%1%', target.attr('max'));
-        //                     } else {
-        //                         this.warningMessage = this.vari[0].INVALID_NUMERIC_RANGE;
-        //                     }
-        //                 }
-        //                 angular.element("#warningMessageNumberValidation").modal("show");
-        //                 target.removeClass('invalid-number-format');
-        //                 target.removeClass('invalid-number-range');
-        //                 this.handleNumberValidation = () => {
-        //                     setTimeout(() => {
-        //                         target.focus();
-        //                     }, 0);
-        //                 };
-
-        //                 $scope.$apply();
-        //             }
-        //         }
-        //     }
-        // });
-
-        // this.mutationObserver = new MutationObserver((mutations) => {
-        //     for (let mutation of mutations) {
-        //         if (mutation.type == 'attributes' && mutation.attributeName == 'class') {
-        //             let target = $(mutation.target);
-        //             if (target.hasClass('invalid-number-format') || target.hasClass('invalid-number-range')) {
-        //                 if (target.hasClass('invalid-number-format')) {
-        //                     this.warningMessage = this.vari[0].INVALID_NUMERIC_FORMAT;
-        //                 } else {
-        //                     if (target.attr('min') !== undefined && target.attr('min') !== null && target.attr('min') !== '') {
-        //                         if (target.attr('max') !== undefined && target.attr('max') !== null && target.attr('max') !== '') {
-        //                             this.warningMessage = this.vari[0].INVALID_NUMERIC_RANGE_MIN_MAX.replace('%1%', target.attr('min')).replace('%2%', target.attr('max'));
-        //                         } else {
-        //                             this.warningMessage = this.vari[0].INVALID_NUMERIC_RANGE_MIN.replace('%1%', target.attr('min'));
-        //                         }
-        //                     } else if (target.attr('max') !== undefined && target.attr('max') !== null && target.attr('max') !== '') {
-        //                         this.warningMessage = this.vari[0].INVALID_NUMERIC_RANGE_MAX.replace('%1%', target.attr('max'));
-        //                     } else {
-        //                         this.warningMessage = this.vari[0].INVALID_NUMERIC_RANGE;
-        //                     }
-        //                 }
-        //                 angular.element("#warningMessageNumberValidation").modal("show");
-        //                 target.removeClass('invalid-number-format');
-        //                 target.removeClass('invalid-number-range');
-        //                 this.handleNumberValidation = () => {
-        //                     setTimeout(() => {
-        //                         target.focus();
-        //                     }, 0);
-        //                 };
-
-        //                 $scope.$apply();
-        //             }
-        //         }
-        //     }
-        // });
-
-        // $scope.$on('$destroy', () => {
-        //     this.mutationObserver.disconnect();
-        // });
-
-        // this.mutationObserver.observe(document.documentElement || document.body, {
-        //     // "childList":             true,
-        //     "childList":             false,
-        //     "attributes":            true,
-        //     "characterData":         false,
-        //     "subtree":               true,
-        //     "attributeFilter":       [ 'class' ],
-        //     "attributeOldValue":     false,
-        //     "characterDataOldValue": false
-        // });
-
-        // this.dropdownSettings = {
-        //     "scrollableHeight": '300px',
-        //     "scrollable":       true,
-        //     "enableSearch":     true,
-        //     "displayProp":      'language',
-        //     "idProp":           'langLocale'
-        // };
+        this.dropdownSettings = {
+            "maxHeight":        300,
+            "defaultOpen":      true,
+            "singleSelection":  false,
+            "enableCheckAll":   true,
+            "allowSearchFilter":true,
+            "textField":        'language',
+            "idField":          'langLocale'
+        };
           
     }
 
     ngOnDestroy(): void {
-        super.onInit();
+        super.onDestroy();
+        if (this.deregisterTransitionOnSuccess) {
+            this.deregisterTransitionOnSuccess();
+        }
     }
 
     ngAfterViewInit(): void {
-
+        this.setEditorConfigBuConfig();
     }
-        // TO DO ANGULAR
-        // this.cancelEnabledLanguages = () => {
-        //     angular.element("#enableLanguage").modal("hide");
-        // };
 
-        // this.cancelLANG = () => {
-        //     angular.element("#selectLang").modal("hide");
-        // };
+    cancelEnabledLanguages() {
+        hideModal("#enableLanguage");
+    };
+
+    cancelLANG(){
+        hideModal("#selectLang");
+    };
 
     //Available to Admin only
     enableLanguage() {
@@ -850,7 +757,7 @@ export default class AppComponent extends BaseComponentController implements OnI
         this.domain.dispatch('DASHBOARD_MENU_ITEM.OPEN_ADD_CHART_MODAL', data);
     }
 
-    tnewBUSubmit (toBusinessUnit, navigateToState, navigateWithStateParams) {
+    newBUSubmit (toBusinessUnit, navigateToState, navigateWithStateParams) {
         this.newBU = toBusinessUnit ? toBusinessUnit : this.newBU;
         if (this.newBU !== this.userData.businessUnit) {
             let buObj = {
@@ -1494,29 +1401,30 @@ export default class AppComponent extends BaseComponentController implements OnI
         return columns;
     }
 
+    // keeping it commented out as now we show helpModal with alt+F1 and use TipHelpModalComponent for it.
     openHelpInfo(helpId, self_) {
-        //    Syntax:
-        //    FMCOpenHelp( id, skinName, searchQuery, firstPick )
-        //
-        //    id          - Identifier that was created in Flare. This can be either the identifier name or value. The topic and skin
-        //                  that is associated with the id will be used. If no skin is associated with the id, skinName will be used.
-        //                  Alternatively, id may contain a topic path. In this case, the specified topic will be loaded with the skin
-        //                  that is specified in skinName. Specify null to use the help system's default starting topic.
-        //    skinName    - This is a string indicating the name of the skin to use when opening the help system. Specify null to use
-        //                  the default skin or to use the skin that is associated with id. If a skin is associated with id AND a skin
-        //                  is specified in skinName, skinName will take precedence.
-        //    searchQuery - This is a string indicating the search query used when opening the help system. If a search query is specified,
-        //                  the help system will start with the search pane open and the search query executed. Specify null to open
-        //                  the help system without a search query.
-        //    firstPick   - This is a boolean indicating whether to automatically open the topic from the first search result that is
-        //                  returned by the search query (see searchQuery parameter). Use null if no search query was specified.
-        //
-        let timer = setTimeout(function () {
+        // //    Syntax:
+        // //    FMCOpenHelp( id, skinName, searchQuery, firstPick )
+        // //
+        // //    id          - Identifier that was created in Flare. This can be either the identifier name or value. The topic and skin
+        // //                  that is associated with the id will be used. If no skin is associated with the id, skinName will be used.
+        // //                  Alternatively, id may contain a topic path. In this case, the specified topic will be loaded with the skin
+        // //                  that is specified in skinName. Specify null to use the help system's default starting topic.
+        // //    skinName    - This is a string indicating the name of the skin to use when opening the help system. Specify null to use
+        // //                  the default skin or to use the skin that is associated with id. If a skin is associated with id AND a skin
+        // //                  is specified in skinName, skinName will take precedence.
+        // //    searchQuery - This is a string indicating the search query used when opening the help system. If a search query is specified,
+        // //                  the help system will start with the search pane open and the search query executed. Specify null to open
+        // //                  the help system without a search query.
+        // //    firstPick   - This is a boolean indicating whether to automatically open the topic from the first search result that is
+        // //                  returned by the search query (see searchQuery parameter). Use null if no search query was specified.
+        // //
+        // let timer = setTimeout(function () {
 
-            // TO DO ANGULAR
-            // FMCOpenHelp( helpId, null, null, null );
-        }, 5000);
-        self_.timer = timer;
+        //     // TO DO ANGULAR
+        //     // FMCOpenHelp( helpId, null, null, null );
+        // }, 5000);
+        // self_.timer = timer;
     }
 
     manageFavorites() {
@@ -6795,42 +6703,24 @@ export default class AppComponent extends BaseComponentController implements OnI
         });
     }
     
-    // TO DO ANGULAR
-    // getEditorConfigBuConfig() {
-    //     let self = this;
-    //     let editorConfig = this.getDefaultHtmlEditorConfig();
-    //     editorConfig.height = '100%';
-    //     editorConfig.readOnly = 'true'; // Readonly parms or function
-    //     editorConfig.bindingOptions = {
-    //         "value":    'vm.buHomeScreenComment',
-    //         "readOnly": 'true',  // Readonly parms or function
-    //         "disabled": 'false'
-    //     };
-    //     editorConfig.onInitialized = function(e) {
-    //         var htmlEditor = e.component;
-    //         // const Link = htmlEditor.get("formats/link");
-    //         // class PrefixLink extends Link {
-    //         //     static sanitize(url) {
-    //         //         let newUrl = super.sanitize(url, this.PROTOCOL_WHITELIST) ? (url.includes('https://') ? url : `https://${url}`) : this.SANITIZED_URL;
-    //         //         return newUrl;
-    //         //     }
-    //         // }
-    //         // htmlEditor.register({ "formats/link": PrefixLink });
-    //         var Link = htmlEditor.get("formats/link");
-    //         var builtInFunc = Link.sanitize;
-    //         Link.sanitize = function customSanitizeLinkInput(linkValueInput) {
-    //             var val = linkValueInput;
+    setEditorConfigBuConfig() {
+        let editorConfig = getDefaultHtmlEditorConfig();
+        editorConfig.height = '100%';
+        editorConfig.onInitialized = function(e) {
+            let htmlEditor = e.component;
+            var Link = htmlEditor.get("formats/link");
+            var builtInFunc = Link.sanitize;
+            Link.sanitize = function customSanitizeLinkInput(linkValueInput) {
+                var val = linkValueInput;
+                if (!/^\w+:/.test(val) && !/^https?:/.test(val)) {
+                    val = "http://" + val;
+                }
 
-    //             // do nothing, since this implies user's already using a custom protocol
-    //             if (/^\w+:/.test(val));
-    //             else if (!/^https?:/.test(val))
-    //                 val = "http://" + val;
-
-    //             return builtInFunc.call(this, val); // retain the built-in logic
-    //         };
-    //     };
-    //     return editorConfig;
-    // }
+                return builtInFunc.call(this, val); // retain the built-in logic
+            };
+        };
+        setHtmlConfigToComponent(this.buHomeScreenEditorComponent, editorConfig);
+    }
 
 
 
@@ -6872,18 +6762,18 @@ export default class AppComponent extends BaseComponentController implements OnI
 
     getSFELoadURL() {
         let sfeLoadUrl = null;
-        // TO DO ANGULAR
-        // let menuList = getSFEMenuList(this);
-        // let menuItem = lodash.get(menuList, 'megaMenu.menuItem');
-        // if (!isNullOrUndefined(menuItem)) {
-        //     sfeLoadUrl = this.getSFEUrlFromSFEMenuItem(menuItem);
-        // }
+        let menuList = getSFEMenuList(this);
+        let menuItem = lodash.get(menuList, 'megaMenu.menuItem');
+        if (!isNullOrUndefined(menuItem)) {
+            sfeLoadUrl = this.getSFEUrlFromSFEMenuItem(menuItem);
+        }
         return sfeLoadUrl;
     }
 }
-// TO DO ANGULAR
-// export function getSFEMenuList(parentScope) {
-//     context.userData = parentScope.userData;
-//     return context.getShopFloorExecution(parentScope.vari[0]);
-// }
+
+// Exported to used from transfer module
+export function getSFEMenuList(parentScope) {
+    context.userData = parentScope.userData;
+    return context.getShopFloorExecution(parentScope.vari[0]);
+}
 

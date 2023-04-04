@@ -30,6 +30,7 @@ import { InterfaceProfileRequestDTO } from '../common/dataservice/dto/interfaceP
 import { InterfaceProfileListResponseDTO } from '../common/dataservice/dto/interfaceProfileListResponseDTO.model';
 import { dateToFrmtDateDetailed, dateToFrmtDateDetailedCorrectHours, frmtDateToDate } from '../utils/dateUtils';
 import { RecordLockingRequestDTO } from '../common/dataservice/dto/recordLockingRequestDTO.model';
+import { AppDomain } from '../app.domain';
 
 
 export type StateTransitionInfo = {
@@ -66,15 +67,13 @@ class BaseComponentController {
     warningMessage: any;
     lang: any;
     deregisterTransitionOnStart?: Function;
-    deregisterLogOutListener?: Function;
-    deregisterLanguageListener?: Function;
     selectedGridColumnsWithOriginalOrder: any;
-    rootScope: any;
     private eventQueueServiceSubscriptions: Subscription[];
     supplierRestrictionObj: SupplierRestrictionObj;
     lookUpMap: any;
     workOrderStatusList: any;
     workOrderStatusListWithEmptyString: any;
+    appDomain: AppDomain;
 
     constructor(public name: string, public dataService: DataService, public uiRouter: UIRouter,
         domain: DomainInterface|null, public tipSharedService: TipSharedService) {
@@ -88,7 +87,7 @@ class BaseComponentController {
         this.configListMap = {};
         this.securityGroups = {};
         this.enums = new Enums();
-        this.rootScope = this.tipSharedService?.rootScope;
+        this.appDomain = this.tipSharedService?.appDomain;
         this.eventQueueServiceSubscriptions = [];
         //Added to clear domain on business Unit change
         this.userData = dataService.getUser().getUserData();
@@ -173,7 +172,7 @@ class BaseComponentController {
     }
 
     deregisterAllEvents() {
-        const deregisterFunctions = [this.deregisterTransitionOnStart, this.deregisterLogOutListener, this.deregisterLanguageListener]
+        const deregisterFunctions = [this.deregisterTransitionOnStart]
         deregisterFunctions
             .filter(func => Boolean(func))
             .forEach(func => func());
@@ -255,7 +254,7 @@ class BaseComponentController {
     }
 
     languageReady() {
-        this.rootScope.$broadcast('LANGUAGE_READY');
+        this.appDomain.dispatchEvent('LANGUAGE_READY');
     }
 
     setLanguage() {
@@ -1119,7 +1118,7 @@ class BaseComponentController {
      *
      */
     addLogoutEventListener(listener?) {
-        this.deregisterLogOutListener = this.rootScope.$on('tip:logout', () => {
+        this.subscribeToEventQueueService(this.appDomain, 'tip:logout', () => {
             if (listener) {
                 listener();
             } else {
@@ -1137,7 +1136,7 @@ class BaseComponentController {
     }
 
     updateLanguageListener() {
-        this.deregisterLanguageListener = this.rootScope.$on('UPDATE_LANG', () => {
+        this.subscribeToEventQueueService(this.appDomain, 'UPDATE_LANG', () => {
             this.vari = this.dataService.returnLanguage();
         });
     }

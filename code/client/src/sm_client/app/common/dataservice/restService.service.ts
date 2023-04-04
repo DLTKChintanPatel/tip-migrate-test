@@ -1,9 +1,12 @@
-/**
- * Created by cmorton on 12/4/15.
- */
-'use strict';
+import { Injectable } from "@angular/core";
 
-class RestServiceProvider {
+@Injectable({
+    providedIn: 'root',
+})
+export class RestService {
+    baseUrl: string;
+    apiPath: string;
+    
     constructor() {
         this.baseUrl = '';
         this.apiPath = '';
@@ -17,12 +20,13 @@ class RestServiceProvider {
         this.baseUrl = url;
     }
 
+    getUrl() {
+        
+    }
+
     $get() {
         return {
             getUrl: () => this.baseUrl+this.apiPath
         };
     }
-
 }
-
-export default RestServiceProvider;

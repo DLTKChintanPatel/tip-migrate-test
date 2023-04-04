@@ -2,7 +2,6 @@
 'use strict';
 import { Injectable } from '@angular/core';
 import $log from 'hlog';
-import DataService from './dataService';
 import { HttpClient, HttpErrorResponse, HttpHeaders, HttpResponse } from '@angular/common/http';
 import { tap, catchError, map } from 'rxjs/operators';
 import { hideModal, showModal } from '../../utils/htmlComponentUtils'
@@ -2793,6 +2792,8 @@ import { SiteDetailsReactivateRequestDTO } from './dto/siteDetailsReactivateRequ
 import { Ca6MPopupDataDTO } from './dto/ca6MPopupDataDTO.model';
 import { caSupplierRecoverySaveRequestDTO } from './dto/caSupplierRecoverySaveRequestDTO.model';
 import { CaSupplierRecoveryDataDTO } from './dto/caSupplierRecoveryDataDTO.model';
+import { RestService } from './restService.service';
+import DataService from './dataService';
 
 
 const HTTP = new WeakMap();
@@ -2803,9 +2804,8 @@ const Q = new WeakMap();
 
 export class AngularDataService {
     serverIpAddress: string;
-    dataService: DataService;
     gridLayoutConfigCache: any = {};
-    xhr: number;
+    xhr: number = 0;
     startMs: number;
     chData: ComplaintHandlingDTO = {};
     mruMapLoaded: boolean = false;
@@ -2822,8 +2822,9 @@ export class AngularDataService {
 
     deleteOnUnload: boolean;
     languageObject: any;
-    constructor(private http: HttpClient, dataService: DataService) {
-        this.dataService = dataService;
+    loadingVisible: boolean;
+
+    constructor(private http: HttpClient, private restService: RestService, private dataService: DataService) {
         this.http = http;
         this.customElementIdCache = {};
         this.systemDelimiter = '';
@@ -2831,7 +2832,7 @@ export class AngularDataService {
     }
 
     getBaseApiUrl() {
-        return this.dataService.API_BASE_URL;
+        return this.restService.getUrl();
     }
 
     getPollForLoggedInUsersTimeout() {
@@ -2872,7 +2873,7 @@ export class AngularDataService {
     }
 
     returnLanguage(){
-        return this.dataService.returnLanguage();
+        return this.languageObject;
     }
 
     getUser() {
@@ -3070,16 +3071,40 @@ export class AngularDataService {
         this.dataService.updateLoggedInUsers("ServiceCall");
     }
 
-    updateRequests(hideLoadPanel: boolean | null) {
-        this.dataService.updateRequests(hideLoadPanel);
+    updateRequests(hideLoadPanel: boolean) {
+        if (this.isUndefinedOrNull(hideLoadPanel) || hideLoadPanel == false) {
+            this.xhr++;
+            this.showLoadPanel();
+        }
+    }
+
+    updateResponses(hideLoadPanel: boolean) {
+        if (this.isUndefinedOrNull(hideLoadPanel) || hideLoadPanel == false) {
+            this.xhr--;
+            if (this.xhr < 0) {
+                this.xhr = 0;
+            }
+            if (this.xhr == 0) {
+                this.hideLoadPanel();
+            }
+        }
+    }
+
+    showLoadPanel() {
+        this.loadingVisible = true;
+    }
+
+    hideLoadPanel() {
+        this.loadingVisible = false;
+    }
+
+    forceHideLoadingModal() {
+        this.xhr = 0;
+        this.updateResponses(false);
     }
 
     detectNewUserLogin() {
         this.dataService.detectNewUserLogin();
-    }
-
-    updateResponses(hideLoadPanel: boolean | null) {
-        this.dataService.updateReponses(hideLoadPanel);
     }
 
     updateSessionTimeout() {
@@ -3192,7 +3217,7 @@ export class AngularDataService {
         this.updateRequests(hideLoadPanel);
         const queryJson = JSON.stringify(queryData);
         return HTTP.get(this).get(url, queryJson).then(data => {
-            this.updateReponses(hideLoadPanel);
+            this.updateResponses(hideLoadPanel);
             return data.data;
         }, response => {
             $log.error('Server Request Error: ', response);
@@ -3200,30 +3225,9 @@ export class AngularDataService {
             if (response.status == 401 || response.statusText == 'Unauthorized') {
                 showModal('#loggedoutMessage') //Modal will redirect user to home.html
             }
-            this.updateReponses(hideLoadPanel);
+            this.updateResponses(hideLoadPanel);
             return Q.get(this).reject(response);
         });
-    }
-
-    updateReponses(hideLoadPanel?: boolean) {
-        if (this.isUndefinedOrNull(hideLoadPanel) || ( hideLoadPanel == false)) {
-            this.xhr--;
-            if (this.xhr < 0) {
-                this.xhr = 0;
-            }
-            if (this.xhr == 0) {
-                this.hideLoadPanel();
-            }
-        }
-    }
-
-    forceHideLoadingModal() {
-        this.xhr = 0;
-        this.updateReponses(false);
-    }
-
-    hideLoadPanel() {
-        hideModal("#myLoadPanel");
     }
 
     initStartMs() {

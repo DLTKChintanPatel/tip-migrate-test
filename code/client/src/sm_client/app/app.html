@@ -9,14 +9,15 @@
     <!-- BEGIN HEADER -->
     <!--Anything you want to be on every page, place it in this file-->
     <div class="app">
-         <!-- TO DO ANGULAR -->
-        <!-- <div id="myLoadPanel" style="vertical-align: middle" dx-load-panel="{
-            shadingColor: 'rgba(0,0,0,0.4)',
-            showIndicator: true,
-            showPane: true,
-            shading: true
-            }">
-        </div> -->
+        <dx-load-panel
+            #loadPanel
+            shadingColor="rgba(0,0,0,0.4)"
+            [(visible)]="angularDataService.loadingVisible"
+            [showIndicator]="true"
+            [showPane]="true"
+            [shading]="true"
+            [hideOnOutsideClick]="false">
+        </dx-load-panel>
     </div>
     <div class="page-header navbar navbar-fixed-top page-content-white" style="z-index:100;">
         <!-- BEGIN HEADER INNER -->
@@ -692,7 +693,11 @@
             </div>
             <div class="modal-body" style="height: calc(100% - 220px);">
                 <div class="row margin-btn-rows" style="height: 95%;">
-                    <div id="buInfoContainer" dx-html-editor="getEditorConfigBuConfig()"></div>
+                    <dx-html-editor #buHomeScreenEditor
+                        [(value)]="buHomeScreenComment"
+                        [readOnly]="true"
+                        [disabled]="false"
+                    ></dx-html-editor>
                     <tip-attachment-bar #buHomeScreenAttach
                         [vari]="vari"
                         [(settings)]="buHomeScreenAttachSettings"
