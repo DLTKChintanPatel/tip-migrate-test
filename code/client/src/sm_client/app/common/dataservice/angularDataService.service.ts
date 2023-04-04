@@ -2793,7 +2793,12 @@ import { Ca6MPopupDataDTO } from './dto/ca6MPopupDataDTO.model';
 import { caSupplierRecoverySaveRequestDTO } from './dto/caSupplierRecoverySaveRequestDTO.model';
 import { CaSupplierRecoveryDataDTO } from './dto/caSupplierRecoveryDataDTO.model';
 import { RestService } from './restService.service';
-import DataService from './dataService';
+import { UserLoginResponseDTO } from './dto/userLoginResponseDTO.model';
+import { UserLoginRequestDTO } from './dto/userLoginRequestDTO.model';
+import { setDefaultBURequestDTO } from './dto/setDefaultBURequestDTO.model';
+import { setDefaultBUResponseDTO } from './dto/setDefaultBUResponseDTO.model';
+import { UserChangePasswordRequestDTO } from './dto/userChangePasswordRequestDTO.model';
+import { UserChangePasswordResponseDTO } from './dto/userChangePasswordResponseDTO.model';
 
 
 const HTTP = new WeakMap();
@@ -2810,7 +2815,6 @@ export class AngularDataService {
     chData: ComplaintHandlingDTO = {};
     mruMapLoaded: boolean = false;
     mruMap: Map<string, string[]> = new Map();
-    //TODO: migration: Check the type
     selectedWorkOrderData: ShopFloorWorkOrderItem;
     ncData: NonconformanceDTO;
     currentOperationInfo: ShopFloorOperationInfo;
@@ -2822,13 +2826,26 @@ export class AngularDataService {
 
     deleteOnUnload: boolean;
     languageObject: any;
-    loadingVisible: boolean;
 
-    constructor(private http: HttpClient, private restService: RestService, private dataService: DataService) {
+    loadingVisible: boolean;
+    pollForLoggedInUsersTimeout: number;
+    lastUserActivity: number;
+    API_BASE_URL: string;
+    sessionTimeout: number;
+    dateCalibration: number;
+    user: any; // Need to migrate User class
+    directoryHandle: any;
+    savedFiles: any[];
+    editedFiles: any[];
+    lastUserActivityUpdated: number;
+    vari: any;
+
+    constructor(private http: HttpClient, private restService: RestService) {
         this.http = http;
         this.customElementIdCache = {};
         this.systemDelimiter = '';
         this.deleteOnUnload = true;
+        this.API_BASE_URL = restService.getUrl();
     }
 
     getBaseApiUrl() {
@@ -2836,16 +2853,8 @@ export class AngularDataService {
     }
 
     getPollForLoggedInUsersTimeout() {
-        return this.dataService.pollForLoggedInUsersTimeout;
+        return this.pollForLoggedInUsersTimeout;
     }
-
-    getLanguage() {
-        return this.dataService.vari;
-    }
-
-    // getLanguage(language: getLanguageRequestDTO) {
-    //     return this.doPut<any>('iframe/getLangProps', language);
-    // }
 
     enableLanguages(language: UpdateLanguagePreferanceRequestDTO) {
         return this.doPut<UpdateLanguagePreferanceResponseDTO>('setAvailableLanguages', language);
@@ -2877,34 +2886,52 @@ export class AngularDataService {
     }
 
     getUser() {
-        return this.dataService.getUser();
+        return this.user.getUserData();
     }
 
     getDefinedDownloadDirectoryHandle() {
-        return this.dataService.directoryHandle;
+        return this.directoryHandle;
     }
 
     setDefinedDownloadDirectoryHandle(directoryHandle) {
-        return this.dataService.directoryHandle = directoryHandle;
+        return this.directoryHandle = directoryHandle;
+    }
+
+    deleteFilesFromDirectory() {
+        let savedFiles = this.savedFiles;
+        this.savedFiles = [];
+        this.editedFiles = [];
+        return Promise.all(savedFiles.map(item => {
+            return this.directoryHandle.removeEntry(item.filename).then(() => {
+            }, () => {
+            });
+        }));
+    }
+
+    deleteEditedFilesFromDirectory() {
+        let editedFiles = this.editedFiles;
+        this.savedFiles = this.savedFiles.filter(aFile => editedFiles.findIndex(otherFile => otherFile.filename == aFile.filename) == -1);
+        this.editedFiles = [];
+        return Promise.all(editedFiles.map(item => {
+            return this.directoryHandle.removeEntry(item.filename).then(() => {
+            }, () => {
+            });
+        }));
     }
 
     getEditedFilesInDefinedDownloadDirectory() {
-        return this.dataService.editedFiles;
-    }
-
-    deleteEditedFilesFromDirectory () {
-        return this.dataService.deleteEditedFilesFromDirectory();
+        return this.editedFiles;
     }
 
     getSavedFilesInDefinedDownloadDirectory() {
-        return this.dataService.savedFiles;
+        return this.savedFiles;
     }
 
     setSavedFilesInDefinedDownloadDirectory(savedFiles) {
-        this.dataService.savedFiles = savedFiles;
+        this.savedFiles = savedFiles;
     }
     setEditedFilesInDefinedDownloadDirectory(editedFiles) {
-        this.dataService.editedFiles = editedFiles;
+        this.editedFiles = editedFiles;
     }
 
     preProcessPutRequest(queryData, hideLoadPanel: boolean) {
@@ -2937,7 +2964,7 @@ export class AngularDataService {
                 console.error('Server Request Error Response: ', response);
                 console.info('response: ', response.statusText);
                 if (response.status == 401 || response.statusText == 'Unauthorized') {
-                    let vari = this.getLanguage();
+                    let vari = this.getLanguageObject();
                     if (!vari || !vari[0]) {
                         vari = [];
                         vari.push({ "LOGIN_EXPIRED_RELOGIN": "Invalid login id or Password or Access" });
@@ -2948,6 +2975,10 @@ export class AngularDataService {
                 return throwError(response);
             }),
         );
+    }
+
+    getLanguageObject() {
+        return this.languageObject;
     }
 
     getDummyObservable<T>() {
@@ -3067,8 +3098,50 @@ export class AngularDataService {
             )
     }
 
-    updateLoggedInUsers() {
-        this.dataService.updateLoggedInUsers("ServiceCall");
+    updateLoggedInUsers(api: string = "ServiceCall", bypassTime: boolean = false) {
+        this.getDateCalibration().then(dateCalibration => {
+            this.lastUserActivity = dateCalibration + new Date().getTime();
+            if ((this.lastUserActivity - this.lastUserActivityUpdated < this.getUserActivityCheckInterval()) && !bypassTime) {
+                return;
+            }
+            if (this.getUser() == undefined) {
+                return;
+            }
+            if (this.getUser().getUserData() == undefined) {
+                return;
+            }
+            if (this.getUser().getUserData().loginId == undefined) {
+                return;
+            }
+            if ((this.getUser().getUserData().businessUnit == undefined)) {
+                return;
+            } else {
+                let loginId = this.getUser().getUserData().loginId;
+                let businessUnit = this.getUser().getUserData().businessUnit;
+                let params: LoggedInUsersRequestDTO = {
+                    "loginId":      loginId,
+                    "businessUnit": businessUnit,
+                    "api":          api
+                };
+                let queryUrl = this.API_BASE_URL + "saveOrUpdateLoggedInUsers";
+                let queryParams = JSON.stringify(params);
+                this.lastUserActivityUpdated = this.lastUserActivity;
+                //$log.info('DataService::doPut Url and parameters: ', [ url, queryData ]);
+                const putObservable = this.http.put<void>(queryUrl, queryParams);
+                return firstValueFrom(this.processPutResponse(putObservable, false, () => {}).pipe(map(response => response))).then(() => {
+                    }, response => {
+                    $log.error('Server Request Error: ', response);
+                    $log.info('response: ', response.statusText);
+                    if (response.status == 401 || response.statusText == 'Unauthorized') {
+                        if (!this.vari || !this.vari[0]) {
+                            this.vari = [];
+                            this.vari.push({ "LOGIN_EXPIRED_RELOGIN": "Invalid login id or Password or Access" });
+                        }
+                        showModal('#loggedoutMessage'); //Modal will redirect user to home.html
+                    }
+                });
+            }
+        });
     }
 
     updateRequests(hideLoadPanel: boolean) {
@@ -3104,15 +3177,263 @@ export class AngularDataService {
     }
 
     detectNewUserLogin() {
-        this.dataService.detectNewUserLogin();
+        let firstLoginUser = window.localStorage.getItem('loginId');
+
+        if (this.getUser() && firstLoginUser != this.getUser().getLoginId()) {
+            showModal('#newuserDetectMessage');
+        }
     }
 
-    updateSessionTimeout() {
-        this.dataService.updateSessionTimout();
+    updateSessionTimeout(inactiveUserTime: number = null) {
+        clearTimeout(this.sessionTimeout);
+        if (this.getUser() && this.getUser().getUserData() && this.getUser().getUserData().setupObj) {
+            if (inactiveUserTime == null) {
+                inactiveUserTime = 1000 * 60 * (this.getInactiveUserTime() - .5);
+            }
+            this.sessionTimeout = setTimeout(() => {
+                this.getLastActivityTime("ServiceCall").then(time => {
+                    if (time == null || time <= (this.lastUserActivity + 1000)) {
+                        showModal('#timeoutWarning');
+                    } else if (time != null) {
+                        this.lastUserActivity = time;
+                        this.getDateCalibration().then(dateCalibration => {
+                            let currentTime = new Date().getTime() + dateCalibration;
+                            this.updateSessionTimeout((1000 * 60 * (this.getInactiveUserTime() - .5)) - (currentTime - time));
+                        });
+                    }
+                });
+            }, inactiveUserTime);
+        }
     }
 
-    pollForLoggedInUsers() {
-        this.dataService.pollForLoggedInUsers("ServiceCall");
+    getDateCalibration() {
+        if (this.dateCalibration == null) {
+            let url = this.API_BASE_URL + "getCurrentDBDate";
+            let params = {};
+            let queryJson = JSON.stringify(params);
+            return firstValueFrom(this.getCurrentDBTime()).then(data => { 
+                this.dateCalibration = new Date(data.currentDate).getTime() - new Date().getTime();
+                return this.dateCalibration;
+            });
+        } else {
+            return Promise.resolve(this.dateCalibration);
+        }
+    }
+
+    // If inactive user time is set to 0 in DB then get the default inactive user time (120 minutes)
+    getInactiveUserTime() {
+        let inactiveUserTime = 120;
+        let dbInactiveUserTime = this.getUser().getUserData().setupObj.inactiveUserTime;
+        if (dbInactiveUserTime && dbInactiveUserTime > 0) {
+            inactiveUserTime = dbInactiveUserTime;
+        }
+        return inactiveUserTime;
+    }
+
+    pollForLoggedInUsers(api?: string) {
+        this.pollForLoggedInUsersTimeout = setTimeout(() => {
+            this.getLastActivityTime(api).then(time => {
+                if (time != null) {
+                    if (time > this.lastUserActivity) {
+                        this.lastUserActivity = time;
+                        this.updateSessionTimeout();
+                    }
+                    this.pollForLoggedInUsers(api);
+                } else {
+                    clearTimeout(this.pollForLoggedInUsersTimeout);
+                    this.pollForLoggedInUsersTimeout = null;
+                }
+            });
+        }, this.getUserActivityCheckInterval());
+    }
+
+    getUserActivityCheckInterval() {
+        return 60 * 1000;
+        // if (this.getUser() && this.getUser().getUserData() && this.getUser().getUserData().setupObj && this.getUser().getUserData().setupObj.inactiveUserTime < 25) {
+        //     //If global product parameter timeout is less than 25 then reduce the activityCheckInterval
+        //     this.activityCheckInterval = this.getUser().getUserData().setupObj.inactiveUserTime / 2;
+        // }
+        // return this.activityCheckInterval * 60 * 1000;
+    }
+
+    getLastActivityTime(api?: string) {
+        let url = this.API_BASE_URL + "getLoggedInUsersList";
+        if (this.getUser() && this.getUser().getUserData() && this.getUser().getUserData().loginId && this.getUser().getUserData().businessUnit) {
+            let loginId = this.getUser().getUserData().loginId;
+            let businessUnit = this.getUser().getUserData().businessUnit;
+            let params: LoggedInUsersRequestDTO = {
+                "loginId":      loginId,
+                "businessUnit": businessUnit,
+                "api":          api,
+                "showAllBu":    true
+            };
+            let queryJson = JSON.stringify(params);
+            const putObservable = this.http.put<LoggedInUsersResponseDTO>(url, queryJson, { observe: 'response'});
+            return firstValueFrom(this.processPutResponse(putObservable, false, () => {}).pipe(map(response => response.body))).then(data => {
+                let actualLastActive: number = this.lastUserActivity;
+                data.loggedInUsersList.forEach(item => {
+                    if (item.loginId == this.getUser().getUserData().loginId) {
+                        let lastActive = new Date(item.lastActive).getTime();
+                        if (lastActive > actualLastActive) {
+                            actualLastActive = lastActive;
+                        }
+                    }
+                });
+                return actualLastActive;
+            }, response => {
+                $log.error('Server Request Error: ', response);
+                $log.info('response: ', response.statusText);
+                if (response.status == 401 || response.statusText == 'Unauthorized') {
+                    if (!this.languageObject || !this.languageObject[0]) {
+                        this.languageObject = [];
+                        this.languageObject.push({ "LOGIN_EXPIRED_RELOGIN": "Invalid login id or Password or Access" });
+                    }
+                    showModal('#loggedoutMessage'); //Modal will redirect user to home.html
+                }
+                return null;
+            });
+        } else {
+            return Promise.resolve(null);
+        }
+    }
+
+    logout(loginId, businessUnit, loginSessionID, sync) {
+        window.localStorage.removeItem('ssoapproverlogin');
+        window.localStorage.removeItem('moduleSn');
+        window.localStorage.removeItem('ncType');
+        window.localStorage.removeItem('businessUnit');
+        window.localStorage.removeItem('groupId');
+        window.localStorage.removeItem('responsibleForAppr');
+        window.localStorage.removeItem('ncApprPk');
+        window.localStorage.removeItem('asmntOrder');
+        window.localStorage.removeItem('revision');
+        window.localStorage.removeItem('markNoNaAppr');
+        window.localStorage.removeItem('apprGroup');
+        window.localStorage.removeItem('userChanged');
+        window.localStorage.removeItem('approvalStatus');
+        window.localStorage.removeItem('moduleName');
+        window.localStorage.removeItem('dmApprPk');
+        window.localStorage.removeItem('docRev');
+        window.localStorage.removeItem('approvedBy');
+        window.localStorage.removeItem('presp');
+        window.localStorage.removeItem('asmntOrder');
+        window.localStorage.removeItem('approvalStatus');
+        window.localStorage.removeItem('isNew');
+        window.localStorage.removeItem('groupId');
+        window.localStorage.removeItem('caType');
+        window.localStorage.removeItem('caWhoResp');
+        window.localStorage.removeItem('caApprPk');
+        window.localStorage.removeItem('isInsert');
+        window.localStorage.removeItem('chsn');
+        window.localStorage.removeItem('chType');
+        window.localStorage.removeItem('chWhoResp');
+        window.localStorage.removeItem('chApprPk');
+        window.localStorage.removeItem('password');
+        window.localStorage.removeItem('newpassword');
+        window.localStorage.removeItem('confirmpassword');
+        window.localStorage.removeItem('chgPwNextLogin');
+        window.localStorage.removeItem('loginIdToChangePassword');
+        window.localStorage.removeItem('loginIdModify');
+        window.localStorage.removeItem('ncNumber');
+        if (sync) { //Force the call to be a synchronous call to server to workaround the page closing.  Used on onbeforeUnload event.
+            return this.doSyncPut<UserLoginResponseDTO>('iframe/logout', { "loginId": loginId, "businessUnit": businessUnit, "loginSessionID": loginSessionID });
+        } else {
+            return this.doPut<UserLoginResponseDTO>('iframe/logout', { "loginId": loginId, "businessUnit": businessUnit, "loginSessionID": loginSessionID });
+        }
+    }
+    springLogout(sync?) {
+        window.localStorage.removeItem('ssoapproverlogin');
+        window.localStorage.removeItem('moduleSn');
+        window.localStorage.removeItem('ncType');
+        window.localStorage.removeItem('businessUnit');
+        window.localStorage.removeItem('groupId');
+        window.localStorage.removeItem('responsibleForAppr');
+        window.localStorage.removeItem('ncApprPk');
+        window.localStorage.removeItem('asmntOrder');
+        window.localStorage.removeItem('revision');
+        window.localStorage.removeItem('markNoNaAppr');
+        window.localStorage.removeItem('apprGroup');
+        window.localStorage.removeItem('userChanged');
+        window.localStorage.removeItem('approvalStatus');
+        window.localStorage.removeItem('moduleName');
+        window.localStorage.removeItem('dmApprPk');
+        window.localStorage.removeItem('docRev');
+        window.localStorage.removeItem('approvedBy');
+        window.localStorage.removeItem('presp');
+        window.localStorage.removeItem('asmntOrder');
+        window.localStorage.removeItem('approvalStatus');
+        window.localStorage.removeItem('isNew');
+        window.localStorage.removeItem('groupId');
+        window.localStorage.removeItem('caType');
+        window.localStorage.removeItem('caWhoResp');
+        window.localStorage.removeItem('caApprPk');
+        window.localStorage.removeItem('isInsert');
+        window.localStorage.removeItem('chsn');
+        window.localStorage.removeItem('chType');
+        window.localStorage.removeItem('chWhoResp');
+        window.localStorage.removeItem('chApprPk');
+        window.localStorage.removeItem('password');
+        window.localStorage.removeItem('newpassword');
+        window.localStorage.removeItem('confirmpassword');
+        window.localStorage.removeItem('chgPwNextLogin');
+        window.localStorage.removeItem('loginIdToChangePassword');
+        window.localStorage.removeItem('loginIdModify');
+        window.localStorage.removeItem('ncNumber');
+        if (sync) { //Force the call to be a synchronous call to server to workaround the page closing.  Used on onbeforeUnload event.
+            this.doSyncPut<void>('j_spring_security_logout', {});
+        } else {
+            return this.doPut<void>('j_spring_security_logout', {});
+        }
+    }
+    
+    deleteLoggedInUsers(loginId, businessUnit, sync?) {
+        window.localStorage.removeItem('ssoapproverlogin');
+        window.localStorage.removeItem('moduleSn');
+        window.localStorage.removeItem('ncType');
+        window.localStorage.removeItem('businessUnit');
+        window.localStorage.removeItem('groupId');
+        window.localStorage.removeItem('responsibleForAppr');
+        window.localStorage.removeItem('ncApprPk');
+        window.localStorage.removeItem('asmntOrder');
+        window.localStorage.removeItem('revision');
+        window.localStorage.removeItem('markNoNaAppr');
+        window.localStorage.removeItem('apprGroup');
+        window.localStorage.removeItem('userChanged');
+        window.localStorage.removeItem('approvalStatus');
+        window.localStorage.removeItem('moduleName');
+        window.localStorage.removeItem('dmApprPk');
+        window.localStorage.removeItem('docRev');
+        window.localStorage.removeItem('approvedBy');
+        window.localStorage.removeItem('presp');
+        window.localStorage.removeItem('asmntOrder');
+        window.localStorage.removeItem('approvalStatus');
+        window.localStorage.removeItem('isNew');
+        window.localStorage.removeItem('groupId');
+        window.localStorage.removeItem('caType');
+        window.localStorage.removeItem('caWhoResp');
+        window.localStorage.removeItem('caApprPk');
+        window.localStorage.removeItem('isInsert');
+        window.localStorage.removeItem('chsn');
+        window.localStorage.removeItem('chType');
+        window.localStorage.removeItem('chWhoResp');
+        window.localStorage.removeItem('chApprPk');
+        window.localStorage.removeItem('password');
+        window.localStorage.removeItem('newpassword');
+        window.localStorage.removeItem('confirmpassword');
+        window.localStorage.removeItem('chgPwNextLogin');
+        window.localStorage.removeItem('loginIdToChangePassword');
+        window.localStorage.removeItem('loginIdModify');
+        window.localStorage.removeItem('ncNumber');
+        let params: LoggedInUsersRequestDTO = {
+            "loginId":      loginId,
+            "businessUnit": businessUnit
+        };
+        //return this.doSyncPut('/deleteLoggedInUsers', params);
+        if (sync) { //Force the call to be a synchronous call to server to workaround the page closing.  Used on onbeforeUnload event.
+            return this.doSyncPut<void>('deleteLoggedInUsers', params);
+        } else {
+            return this.doPut<void>('deleteLoggedInUsers', params);
+        }
     }
 
     isUndefinedOrNull(obj) {
@@ -4320,29 +4641,30 @@ export class AngularDataService {
         } else {
             return of({});
         }
-    }
+    }    
 
-    getGridLayoutConfigList(params: GetGridLayoutRequestDTO) {
-
-        if (params.screenName) {
+    
+    getGridLayoutConfigList(user, gridName: string, whereFrom?: string) {
+        let params: GetGridLayoutRequestDTO = {
+            "loginId":      user ? user.getLoginId() : null,
+            "moduleId":     'WEB',
+            "screenName":   gridName,
+            "businessUnit": user ? user.getUserData().businessUnit : null,
+            "whereFrom":    whereFrom
+        };
+        if (gridName) {
             let key = JSON.stringify(params);
             if (this.gridLayoutConfigCache[key]) {
-               return of(lodash.cloneDeep(this.gridLayoutConfigCache[key]))
+                return Promise.resolve(lodash.clone(this.gridLayoutConfigCache[key]));
             } else {
-               return this.doPut<GridConfigListDTO>('getGridConfigList', params, true).pipe(
-                    map(response => {
-                        return response.body;
-                    }),
-                    map(data => {
-                        this.gridLayoutConfigCache[key] = data.gridConfigs;
-                        return data.gridConfigs;
-                    })
-                );
+                return firstValueFrom(this.doPut<GridConfigListDTO>('getGridConfigList', params, true).pipe(map(response => response.body))).then(result => {
+                    this.gridLayoutConfigCache[key] = result.gridConfigs;
+                    return lodash.clone(result.gridConfigs);
+                });
             }
         } else {
-            return of();
+            return Promise.resolve(null);
         }
-        return of();
     }
 
     deleteGridLayoutCofig(params: GridConfigDeleteRequestDTO) {
@@ -6265,7 +6587,7 @@ export class AngularDataService {
 
     getStandardClosureData() {
         let params: StandardClosureRequestDTO = {
-            "businessUnit": this.dataService.getUser().getUserData().businessUnit,
+            "businessUnit": this.getUser().getUserData().businessUnit,
         };
         return this.doPut<StandardClosureResponseDTO>('getStandardClosure', params, true);
     }
@@ -6603,8 +6925,8 @@ export class AngularDataService {
 
     getStandardDispData(useNcFactoryRelationship: boolean, factoryCode: string) {
         const params: StandardDispRequestDTO = {
-            "businessUnit":             this.dataService.getUser().getUserData().businessUnit,
-            "masterBusinessUnit":       this.dataService.getUser().getUserData().masterBusinessUnit,
+            "businessUnit":             this.getUser().getUserData().businessUnit,
+            "masterBusinessUnit":       this.getUser().getUserData().masterBusinessUnit,
             "useNcFactoryRelationship": useNcFactoryRelationship,
             "factoryCode":              factoryCode
         };
@@ -9081,7 +9403,7 @@ export class AngularDataService {
         return this.doPut<FmeTypeResponseDTO>('fme/getFmeTypeList', params);
     }
 
-    getMRUList(mapname: string): string[] {
+    getMRUList(mapname?: string): string[] {
         if (!this.mruMapLoaded) {
             this.readMRUItems().then(() => {
                 if (mapname) {
@@ -12240,6 +12562,46 @@ getSupplierSites(request: SupplierSiteCodeRequestDTO) {
 
     getCaSupplierRecoveryDocumentTypes(params: CaClsLetterRequestDTO) {
         return this.doPut<CaSupplierRecoveryDataDTO>("ca/getCaSupplierRecoveryDocumentTypes", params).pipe(map(response => response.body));
+    }
+
+    getUserFromServer() {
+        return this.doPut<UserLoginResponseDTO>('sqm/getUser', {});
+    }
+
+    getUserFromServerWhenChangeBusinessUnit(params: UserLoginRequestDTO) {
+        return this.doPut<UserLoginResponseDTO>('sqm/getUser', params);
+    }
+
+    getLanguage(language: getLanguageRequestDTO) {
+        return this.doPut<Object>('iframe/getLangProps', language);
+    }
+
+    checkWhoRespInternal(params: UserLoginRequestDTO) {
+        return this.doPut<boolean>('checkWhoRespInternal', params).pipe(map(response => response.body));
+    }
+
+    setDefaultBusinessUnit(BUInfo: setDefaultBURequestDTO) {
+        return this.doPut<setDefaultBUResponseDTO>('setDefaultBU', BUInfo).pipe(map(response => response.body));
+    }
+
+    saveUserPref(params: UserSettingsRequestDTO) {
+        return this.doPut<UserSettingsRequestDTO>('web/setUserPreferences', params).pipe(map(response => response.body));
+    }
+
+    changePassword(userInfo: UserChangePasswordRequestDTO) {
+        return this.doPut<UserChangePasswordResponseDTO>('changePassword', userInfo).pipe(map(response => response.body));
+    }
+
+    loginSuccess(loginId: string, businessUnit: string) {
+        let params: UserLoginRequestDTO = {
+            "loginId":      loginId,
+            "businessUnit": businessUnit
+        };
+        return this.doPut<UserLoginResponseDTO>('loginSuccess', params);
+    }
+
+    saveUserFavorites(params: UserSettingsRequestDTO) {
+        return this.doPut<UserSettingsRequestDTO>('web/setUserFavorites', params).pipe(map(response => response.body));
     }
 }
 

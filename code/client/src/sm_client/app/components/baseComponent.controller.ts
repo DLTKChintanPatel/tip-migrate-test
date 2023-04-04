@@ -10,7 +10,6 @@ import { getGridInstance } from './grid/grid.controller';
 import { getTreeListInstance } from './treeList/treeList.controller';
 import Enums from './common/enums';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import DataService from '../common/dataservice/dataService';
 import { Transition, UIRouter } from '@uirouter/core';
 import { hideModal, makeAllTipUsedModalResizableAndDraggable, showModal, unhideBackgroundTab } from '../utils/htmlComponentUtils';
 import { fillUpFromToDatesIfNull } from '../utils/tipElementUtils';
@@ -31,6 +30,8 @@ import { InterfaceProfileListResponseDTO } from '../common/dataservice/dto/inter
 import { dateToFrmtDateDetailed, dateToFrmtDateDetailedCorrectHours, frmtDateToDate } from '../utils/dateUtils';
 import { RecordLockingRequestDTO } from '../common/dataservice/dto/recordLockingRequestDTO.model';
 import { AppDomain } from '../app.domain';
+import { AngularDataService } from '../common/dataservice/angularDataService.service';
+import DataService from '../common/dataservice/dataService';
 
 
 export type StateTransitionInfo = {
@@ -74,10 +75,12 @@ class BaseComponentController {
     workOrderStatusList: any;
     workOrderStatusListWithEmptyString: any;
     appDomain: AppDomain;
+    dataService: AngularDataService;
 
-    constructor(public name: string, public dataService: DataService, public uiRouter: UIRouter,
+    constructor(public name: string, oldDataService: DataService, public uiRouter: UIRouter,
         domain: DomainInterface|null, public tipSharedService: TipSharedService) {
-        USER.set(this, dataService.getUser());
+        this.dataService = tipSharedService.angularDataService;
+        USER.set(this, this.dataService.getUser());
         this.initialize();
         this.stateTransitionList = [ "app.ipinspection.ipinspectiondetail", "app.nonconformance.nccreate", "app.nonconformance.ncclosure", "app.nonconformance.ncdispositionmanager", "app.nonconformance.nctaskplan", "app.traceableconfiguration.tcdetail" ];
         this.stateToList = [ "app.transfer", "app.dashboard", /*"app.auditscheduling",*/ "app.auditprocessing", "app.correctiveaction", "app.nonconformance.nclist", "app.auditprocess.auditlist", "app.ipinspection.ipinspectionlist", "app.wostatus", "app.processmonthlyresults", "app.suppliermaster.supplierquery" ];
@@ -90,7 +93,7 @@ class BaseComponentController {
         this.appDomain = this.tipSharedService?.appDomain;
         this.eventQueueServiceSubscriptions = [];
         //Added to clear domain on business Unit change
-        this.userData = dataService.getUser().getUserData();
+        this.userData = this.dataService.getUser().getUserData();
         if (domain) {
             if (this.userData) {
                 if(domain.shouldClear(this.userData)) {
@@ -207,34 +210,38 @@ class BaseComponentController {
             if (!hasLangObj || (!this.dataService.getUser() && !this.hasLanguageLoadedForUnAuthenticated)) {
                 let loginId = this.dataService.getUser() ? this.dataService.getUser().getUserData().loginId : null;
                 let loginIdObj = { "loginId": loginId, "authenticated": !!this.dataService.getUser() };
-                this.dataService.getLanguagePreferanceFromDB(loginIdObj).then(result => {
-                    let tempLData = null;
-                    let availablelanguages = result.data.langList;
-                    let selectedLanguage = null;
-                    for (var i = 0; i < result.data.langList.length; i++) {
-                        if (result.data.langList[i].isEnabled == true) {
-                            selectedLanguage = result.data.langList[i].langLocale;
+                this.dataService.getLanguagePreferanceFromDB(loginIdObj)
+                    .pipe(map(response => response.body))
+                    .subscribe(result => {
+                        let tempLData = null;
+                        let availablelanguages = result.langList;
+                        let selectedLanguage = null;
+                        for (var i = 0; i < result.langList.length; i++) {
+                            if (result.langList[i].isEnabled == true) {
+                                selectedLanguage = result.langList[i].langLocale;
+                            }
                         }
-                    }
-                    if (!selectedLanguage) {
-                        selectedLanguage = 'en_US';
-                    }
-                    let langObj = {
-                        "language": selectedLanguage
-                    };
-                    this.locale = selectedLanguage;
-                    tempLData = { "workorder": [], "language": selectedLanguage };
-                    this.dataService.getLanguage(langObj).then(resultLang => {
-                        this.language = resultLang.data;
-                        this.dataService.setLanguage(this.language); //alert("usersvc",this.language);
-                        if (this.dataService.getUser()) {
-                            this.dataService.getUser().getUserData().hasLangObj = true;
-                        } else {
-                            this.hasLanguageLoadedForUnAuthenticated = true;
+                        if (!selectedLanguage) {
+                            selectedLanguage = 'en_US';
                         }
-                        this.setLanguage();
-                        this.waitForLanguage(1);
-                    });
+                        let langObj = {
+                            "language": selectedLanguage
+                        };
+                        this.locale = selectedLanguage;
+                        tempLData = { "workorder": [], "language": selectedLanguage };
+                        this.dataService.getLanguage(langObj)
+                            .pipe(map(response => response.body))
+                            .subscribe(resultLang => {
+                                this.language = resultLang;
+                                this.dataService.setLanguage(this.language); //alert("usersvc",this.language);
+                                if (this.dataService.getUser()) {
+                                    this.dataService.getUser().getUserData().hasLangObj = true;
+                                } else {
+                                    this.hasLanguageLoadedForUnAuthenticated = true;
+                                }
+                                this.setLanguage();
+                                this.waitForLanguage(1);
+                        });
                 });
             } else {
                 this.setLanguage();
@@ -390,7 +397,7 @@ class BaseComponentController {
     }
 
     springlogout() {
-        this.dataService.springLogout().then(() => {
+        this.dataService.springLogout().subscribe(() => {
             let link = window.location.href;
             if (link.includes("/sfe/")) {
                 window.location.replace("./../sfe/login.html");
@@ -1055,9 +1062,9 @@ class BaseComponentController {
                 "rStatus":      'A',
                 "mtsn":         mtsn
             };
-            const result = await this.dataService.getMemoText( params );
-            if(result.data) {
-                return result.data
+            const result = await firstValueFrom(this.dataService.getMemoText( params ).pipe(map(response => response.body)));
+            if(result) {
+                return result
             }
         }
         return {};
@@ -1084,8 +1091,10 @@ class BaseComponentController {
             copyAttachmentsDTO.copyToAttachmentDTO.businessUnit = destBusinessUnit;
             copyAttachmentsDTO.copyToAttachmentDTO.attachmentGrp = 0;
 
-            const result = await this.dataService.copyAttachments( copyAttachmentsDTO )
-            return result.data;
+            const result = await firstValueFrom(this.dataService.copyAttachments( copyAttachmentsDTO ));
+            if(result) {
+                return result
+            }
         }
         return 0;
     }
@@ -1199,7 +1208,7 @@ class BaseComponentController {
             "lockSN":       sn,
             "moduleCode":   moduleCode
         };
-        return this.dataService.recordLockStatus(params);
+        return firstValueFrom(this.dataService.recordLockStatus(params).pipe(map(response => response.body)));
     }
 
     handleRecordLockForSameUserOnNotificationArrived(data, moduleCode, {
@@ -1216,7 +1225,6 @@ class BaseComponentController {
         messageDialogBoxService: null,
     }) {
         return this.fetchRecordLockStatus(data.lockSn, moduleCode)
-            .then(result => result.data)
             .then(data => {
                 if (data.message) {
                     if (messageDialogBoxService) {
@@ -1365,9 +1373,8 @@ class BaseComponentController {
                 "loginId":      whoResp,
                 "businessUnit": businessUnit
             };
-            const result = await this.dataService.checkWhoRespInternal(params);
-            let data = result.data;
-            if (data) {
+            const result = await firstValueFrom(this.dataService.checkWhoRespInternal(params));
+            if (result) {
                 let isValid = this.userData.suppliers.indexOf(supplier) > -1;
                 if (isValid && siteCodeEnabled == 'T') {
                     isValid = this.userData.supplierSiteCodeMap[supplier].indexOf(siteCode) > -1;

@@ -11,7 +11,6 @@ import { TipTreeListComponent } from './components/tipBasicComponents/tip-tree-l
 import { TipTreeListColumn, TipTreeListConfig } from './components/tipBasicComponents/tip-tree-list/tip-tree-list.types';
 import { TipAttachmentBarComponent, TipAttachmentSettings } from './components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
 import { UIRouter } from '@uirouter/core';
-import DataService from './common/dataservice/dataService';
 import { AppDomain } from './app.domain';
 import { hideModal, showModal } from './utils/htmlComponentUtils';
 import { isNullOrEmpty, isNullOrUndefined } from './utils/objectUtils';
@@ -29,6 +28,8 @@ import { DxHtmlEditorComponent } from 'devextreme-angular';
 import { AppEvent } from './appEvent/event.class';
 import { RestService } from './common/dataservice/restService.service';
 import { environment } from 'src/environments/environment';
+import DataService from './common/dataservice/dataService';
+import { map } from 'rxjs/operators';
 
 let context: AppComponent;
 @Component({
@@ -208,13 +209,13 @@ export default class AppComponent extends BaseComponentController implements OnI
         }
     };
 
-    constructor( public dataService: DataService, public appDomain: AppDomain, public uiRouter: UIRouter, tipSharedService: TipSharedService, 
+    constructor( public olddataService: DataService, public appDomain: AppDomain, public uiRouter: UIRouter, tipSharedService: TipSharedService, 
             angularDataService: AngularDataService, private restService: RestService){
-        super("app", dataService, uiRouter, appDomain, tipSharedService);
+        super("app", olddataService, uiRouter, appDomain, tipSharedService);
         this.messageDialogBoxService = tipSharedService?.messageDialogBoxService;
-        this.angularDataService = angularDataService;
-        this.userData = this.angularDataService.getUser().getUserData();
-        this.vari = this.angularDataService.returnLanguage();
+        this.dataService = angularDataService;
+        this.userData = this.dataService.getUser().getUserData();
+        this.vari = this.dataService.returnLanguage();
         this.domain = appDomain;
         context = this;
         restService.setBaseUrl(environment.production ? '' : 'http://localhost:8080');
@@ -277,7 +278,7 @@ export default class AppComponent extends BaseComponentController implements OnI
         });
 
         this.subscribeToEventQueueService(this.domain, "BUSINESS_UNIT_CHANGED", () => {
-            this.userData = this.angularDataService.getUser().getUserData();
+            this.userData = this.dataService.getUser().getUserData();
             this.disableGT = true;
             this.loadGtAllAccessItem = true;
             this.getUserFavorites();
@@ -355,14 +356,14 @@ export default class AppComponent extends BaseComponentController implements OnI
     enableLanguage() {
         this.allLanguages = [];
         this.selectedLanguages = [];
-        this.dataService.getLanguageListFromServer().then(result => {
-            for (var i = 0; i < result.data.langList.length; i++) {
+        this.dataService.getLanguageListFromServer().pipe(map(response => response.body)).subscribe(result => {
+            for (var i = 0; i < result.langList.length; i++) {
                 let language = {
-                    "language": result.data.langList[i].language,
-                    "langLocale": result.data.langList[i].langLocale
+                    "language": result.langList[i].language,
+                    "langLocale": result.langList[i].langLocale
                 };
                 this.allLanguages.push(language);
-                if (result.data.langList[i].isEnabled) {
+                if (result.langList[i].isEnabled) {
                     this.selectedLanguages.push(this.allLanguages[i]);
                 }
             }
@@ -378,7 +379,7 @@ export default class AppComponent extends BaseComponentController implements OnI
         };
         console.log(requestDTO);
         if (this.selectedLanguages.length > 0) {
-            this.angularDataService.enableLanguages(requestDTO).subscribe(result => {
+            this.dataService.enableLanguages(requestDTO).subscribe(result => {
                 console.log(result);
                 hideModal("#enableLanguage");
             });
@@ -390,14 +391,14 @@ export default class AppComponent extends BaseComponentController implements OnI
         this.languageArray = [];
         this.languageCodeArray = [];
         this.selectedLang = "";
-        this.dataService.getEnabledLanguages(this.userData.loginId).then(result => {
-            console.log(result.data);
-            this.languageListResponseDTO = result.data.langList;
-            for (var i = 0; i < result.data.langList.length; i++) {
-                this.languageArray.push(result.data.langList[i].language);
-                this.languageCodeArray.push(result.data.langList[i].langLocale);
-                if (result.data.langList[i].isEnabled == true) {
-                    this.selectedLang = result.data.langList[i].language;
+        this.dataService.getEnabledLanguages(this.userData.loginId).pipe(map(response => response.body)).subscribe(result => {
+            console.log(result);
+            this.languageListResponseDTO = result.langList;
+            for (var i = 0; i < result.langList.length; i++) {
+                this.languageArray.push(result.langList[i].language);
+                this.languageCodeArray.push(result.langList[i].langLocale);
+                if (result.langList[i].isEnabled == true) {
+                    this.selectedLang = result.langList[i].language;
                 }
             }
             this.languages = this.languageArray;
@@ -416,14 +417,14 @@ export default class AppComponent extends BaseComponentController implements OnI
                 "language": this.languageLocaleCode
             };
             console.log("languageObj", languageObj);
-            this.dataService.getLanguage(languageObj).then(result => {
-                console.log(result.data[0].LANGUAGE_SELECTED);
-                if (result.data[0].LANGUAGE_SELECTED == "English") {
+            this.dataService.getLanguage(languageObj).pipe(map(response => response.body)).subscribe(result => {
+                console.log(result[0].LANGUAGE_SELECTED);
+                if (result[0].LANGUAGE_SELECTED == "English") {
                     this.languageLocaleCode = "en_US";
                 }
-                this.dataService.setLanguage(result.data);
-                this.angularDataService.updateLanguagePreferanceToDB(this.languageLocaleCode);
-                this.vari = this.angularDataService.returnLanguage();
+                this.dataService.setLanguage(result);
+                this.dataService.updateLanguagePreferanceToDB(this.languageLocaleCode);
+                this.vari = this.dataService.returnLanguage();
                 hideModal("#selectLang");
                 super.updateLanguageListener();
             });
@@ -435,12 +436,12 @@ export default class AppComponent extends BaseComponentController implements OnI
             "loginId": this.userData.loginId,
         };
         $log.info("Get User Preference obj:", params);
-        this.dataService.getUserPref(params).then(result => {
-            if (result.data.message) {
-                this.warningMessage = result.data.message;
+        this.dataService.getUserPref(params).pipe(map(response => response.body)).subscribe(result => {
+            if (result.message) {
+                this.warningMessage = result.message;
                 showModal("#warningMess");
-            } else if (result.data.ldata) {
-                let userPrefdata = JSON.parse(result.data.ldata);
+            } else if (result.ldata) {
+                let userPrefdata = JSON.parse(result.ldata);
                 this.ShowDashboard = userPrefdata.ShowDashboard;
                 this.ClockOffCompletingSFEOP = userPrefdata.ClockOffCompletingSFEOP;
                 this.enableDefaultOperationCodeForNewTC = userPrefdata.enableDefaultOperationCodeForNewTC;
@@ -473,7 +474,7 @@ export default class AppComponent extends BaseComponentController implements OnI
             "lData": userPreference
         };
         $log.info("User Preference save obj:", params);
-        this.dataService.saveUserPref(params).then(result => {
+        this.dataService.saveUserPref(params).subscribe(result => {
             if (result.message) {
                 this.warningMessage = result.message;
                 showModal("#warningMess");
@@ -488,18 +489,18 @@ export default class AppComponent extends BaseComponentController implements OnI
     }
 
     setDefaultBU () {
-        let loginId = this.angularDataService.getUser().getUserData().loginId;
+        let loginId = this.dataService.getUser().getUserData().loginId;
         let defaultBU = this.newBU;
         console.log("SET DEFAULTdata", defaultBU);
         let obj = {
             "loginId":   loginId,
             "defaultBU": defaultBU
         };
-        this.dataService.setDefaultBusinessUnit(obj).then(result => {
-            console.log("SET DEFAULT", result.data);
-            if (result.data.message == "Success") {
-                this.angularDataService.getUser().getUserData().defaultBU = defaultBU;
-                console.log(this.angularDataService.getUser().getUserData());
+        this.dataService.setDefaultBusinessUnit(obj).subscribe(result => {
+            console.log("SET DEFAULT", result);
+            if (result.message == "Success") {
+                this.dataService.getUser().getUserData().defaultBU = defaultBU;
+                console.log(this.dataService.getUser().getUserData());
                 hideModal("#selectBU");
                 // document.getElementById("defaultBUBtn").disabled = true;
                 (document.getElementById("submitBU") as any).disabled = true;
@@ -528,16 +529,16 @@ export default class AppComponent extends BaseComponentController implements OnI
             "loginId":          this.dataService.getUser().getUserData().loginId
         };
         console.log(woNumber);
-        this.dataService.dashboardGet(woNumber).then(data => {
-            if (data.data.messageType == "INFO" && data.data.message == "So many records") {
+        this.dataService.dashboardGet(woNumber).pipe(map(response => response.body)).subscribe(data => {
+            if (data.messageType == "INFO" && data.message == "So many records") {
                 showModal("#warnWorkOrderRecords");
             } else {
-                if (data.data.workListResults.length <= 0) {
+                if (data.workListResults.length <= 0) {
                     $("#txtworkOrder").css("border-color", "red");
                 } else {
-                    this.angularDataService.addMRUEntry('workorder', woNumber.workOrder);
+                    this.dataService.addMRUEntry('workorder', woNumber.workOrder);
                     $("#txtworkOrder").css("border-color", "rgb(102,175,233)");
-                    this.MRUData = this.dataService.getMRUList().workorder;
+                    // this.MRUData = this.dataService.getMRUList().workorder;
 
                     // REST.get(this).setMRUToDb().then(mruData1 => {
                     //     let asd = mruData1.data;
@@ -547,10 +548,10 @@ export default class AppComponent extends BaseComponentController implements OnI
                 this.hasSelectedSerials = false;
                 this.uiRouter.stateService.go("app.dashboard");
                 // this.$state.go('app.dashboard',{}, { reload: 'app.dashboard' });
-                // super.changes(data.data.workListResults);
+                // super.changes(data.workListResults);
                 this.hasSerials = false;
-                // $element.trigger('LOAD_DASHBOARD', [ data.data.workListResults ]);
-                console.log("DATA FROM APP...............", data.data.workListResults);
+                // $element.trigger('LOAD_DASHBOARD', [ data.workListResults ]);
+                console.log("DATA FROM APP...............", data.workListResults);
             }
         });
     }
@@ -569,7 +570,7 @@ export default class AppComponent extends BaseComponentController implements OnI
         this.hasSelectedSerials = true;
         $('#woStatus,#tc,#nonconformance,#ipInspection').removeClass('disabled');
         hideModal('#warnEmptySerials');
-        this.angularDataService.getUser().getUserData().serials = [];
+        this.dataService.getUser().getUserData().serials = [];
         this.uiRouter.stateService.go('app.wostatus');
     }
 
@@ -602,8 +603,8 @@ export default class AppComponent extends BaseComponentController implements OnI
         };
         console.log(userInfo);
 
-        this.dataService.changePassword(userInfo).then(result => {
-            let message = result.data.message;
+        this.dataService.changePassword(userInfo).subscribe(result => {
+            let message = result.message;
             console.log(message);
             if (message == "SUCCESS") {
                 this.frcPasswordChange = false;
@@ -628,14 +629,14 @@ export default class AppComponent extends BaseComponentController implements OnI
         // this.openSelectSerialNumbers();
         console.log("select serials cliked");
 
-        this.selectedSerialNumbers = this.angularDataService.getUser().getUserData().workOrderSerials;
+        this.selectedSerialNumbers = this.dataService.getUser().getUserData().workOrderSerials;
 
-        if (typeof this.angularDataService.getUser().getUserData().selectedSerialNums == "undefined") {
+        if (typeof this.dataService.getUser().getUserData().selectedSerialNums == "undefined") {
             this.serialNumberList = lodash.map(this.selectedSerialNumbers, function (serialNumber) {
                 return { "SerialNumber": serialNumber, "Selected": false };
             });
         } else {
-            this.serialNumberList = this.angularDataService.getUser().getUserData().selectedSerialNums;
+            this.serialNumberList = this.dataService.getUser().getUserData().selectedSerialNums;
         }
         if (this.isAllSelectedButton == false && this.enableAutoSelected == true) {
             this.allSelected = false;
@@ -650,7 +651,7 @@ export default class AppComponent extends BaseComponentController implements OnI
             this.hasSerials = false;
             this.hasSelectedSerials = false;
         }
-        this.vari = this.angularDataService.returnLanguage();
+        this.vari = this.dataService.returnLanguage();
         console.log("serialNumbers :" + this.selectedSerialNumbers);
         hideModal("#successUpdatePWD");
         hideModal("#changePassword");
@@ -676,7 +677,7 @@ export default class AppComponent extends BaseComponentController implements OnI
     }
 
     clickCancelSN () {
-        this.angularDataService.getUser().getUserData().selectedSerialNums = this.tempSelectedSerialNums;
+        this.dataService.getUser().getUserData().selectedSerialNums = this.tempSelectedSerialNums;
         this.tempSelectedSerialNums = [];
         $log.info('selectSerials Cancel Onclick');
         hideModal("#selectSerials");
@@ -701,8 +702,8 @@ export default class AppComponent extends BaseComponentController implements OnI
             }
             console.log("selectedserial :" + JSON.stringify(this.serialNumberList));
             console.log("selectedSerials :" + selectedSerials);
-            this.angularDataService.getUser().getUserData().serials = selectedSerials;
-            this.angularDataService.getUser().getUserData().selectedSerialNums = this.serialNumberList;
+            this.dataService.getUser().getUserData().serials = selectedSerials;
+            this.dataService.getUser().getUserData().selectedSerialNums = this.serialNumberList;
             this.hasSelectedSerials = true;
             $('#woStatus,#tc,#nonconformance,#ipInspection').removeClass('disabled');
             this.uiRouter.stateService.go('app.wostatus', {}, { "reload": 'app.wostatus' });
@@ -730,9 +731,9 @@ export default class AppComponent extends BaseComponentController implements OnI
     extendSession ()  {
         console.log("extendSession", this);
         this.sessionTimoutCounter = -1;
-        this.dataService.getCurrentDBTime().then(data => {
-            if (data.data.message) {
-                this.warningMessage = data.data.message;
+        this.dataService.getCurrentDBTime().subscribe(data => {
+            if (data.message) {
+                this.warningMessage = data.message;
                 showModal("#warningMess");
             }
         });
@@ -765,13 +766,13 @@ export default class AppComponent extends BaseComponentController implements OnI
                 "samlUser":     this.userData.samlUser
             };
             this.dataService.deleteLoggedInUsers(this.userData.loginId, this.userData.businessUnit);
-            this.dataService.getUserFromServerWhenChangeBusinessUnit(buObj).then(result => {
-                console.log("NEW User Data", result.data);
-                if (result.data.message) {
+            this.dataService.getUserFromServerWhenChangeBusinessUnit(buObj).pipe(map(response => response.body)).subscribe(result => {
+                console.log("NEW User Data", result);
+                if (result.message) {
                     hideModal("#selectBU");
                     hideModal("#buChangeFailed");
                 } else {
-                    this.dataService.getUser().setUserData(result.data);
+                    this.dataService.getUser().setUserData(result);
                     console.log("NEW Dataservice user Data", this.dataService.getUser().getUserData());
                     this.openedModules = [];
                     this.userData = this.dataService.getUser().getUserData();
@@ -1082,16 +1083,16 @@ export default class AppComponent extends BaseComponentController implements OnI
         if (this.tipQaVersion && this.tipQaBuildDate) {
             showModal("#aboutTipQA");
         } else {
-            this.dataService.getVersionInfo().then(data => {
-                this.tipQaVersion = data.data.buildNumber;
+            this.dataService.getVersionInfo().pipe(map(response => response.body)).subscribe(data => {
+                this.tipQaVersion = data.buildNumber;
                 let li = this.userData.licenseInfo;
                 if ( !li.licenseType || li.licenseType.toUpperCase() != "PRODUCTION") {
-                    this.tipQaVersion = ''.concat(this.tipQaVersion, '[', data.data.ciBuildNumber, ']');
+                    this.tipQaVersion = ''.concat(this.tipQaVersion, '[', data.ciBuildNumber, ']');
                 }
-                if (data.data.canonicalHostName) {
-                    this.tipQAServerName = data.data.canonicalHostName;
+                if (data.canonicalHostName) {
+                    this.tipQAServerName = data.canonicalHostName;
                 }
-                this.tipQaBuildDate = data.data.buildDate;
+                this.tipQaBuildDate = data.buildDate;
                 showModal("#aboutTipQA");
             });
         }
@@ -1155,13 +1156,13 @@ export default class AppComponent extends BaseComponentController implements OnI
             "moduleId":     newModuleId,
             "samlUser":     this.userData.samlUser
         };
-        this.dataService.getUserFromServerWhenChangeBusinessUnit(buObj).then(result => {
+        this.dataService.getUserFromServerWhenChangeBusinessUnit(buObj).pipe(map(response => response.body)).subscribe(result => {
             // console.log("NEW User Data", result.data);
-            if (result.data.message) {
+            if (result.message) {
                 // angular.element("#selectBU").modal("hide");
                 // angular.element("#buChangeFailed").modal("hide");
             } else {
-                this.dataService.getUser().setUserData(result.data);
+                this.dataService.getUser().setUserData(result);
                 this.openedModules = [];
                 this.userData = this.dataService.getUser().getUserData();
                 this.tabWorkFlow = this.userData.moduleId;
@@ -1434,10 +1435,10 @@ export default class AppComponent extends BaseComponentController implements OnI
     }
 
     waitForUserData() {
-        if (typeof (this.angularDataService.getUser()) == 'object' || this.angularDataService.getUser() === null) {
+        if (typeof (this.dataService.getUser()) == 'object' || this.dataService.getUser() === null) {
             //variable exists, do what you want
-            this.userData = this.angularDataService.getUser() ? this.angularDataService.getUser().getUserData() : null;
-            this.vari = this.angularDataService.returnLanguage();
+            this.userData = this.dataService.getUser() ? this.dataService.getUser().getUserData() : null;
+            this.vari = this.dataService.returnLanguage();
 
             if (!this.vari) {
                 this.initLanguage();
@@ -1509,15 +1510,15 @@ export default class AppComponent extends BaseComponentController implements OnI
     }
 
     getUserFavorites() {
-        if (!this.angularDataService.getUser()) {
+        if (!this.dataService.getUser()) {
             return;
         }
-        let loginId = this.angularDataService.getUser().getUserData().loginId;
+        let loginId = this.dataService.getUser().getUserData().loginId;
         let params = {
             "loginId": loginId
         };
 
-        this.angularDataService.getUserFavorites(params).subscribe(result => {
+        this.dataService.getUserFavorites(params).subscribe(result => {
             console.log("getUserFavorites", result);
             if (result?.ldata) {
                 let ldata = JSON.parse(result.ldata);
@@ -1571,7 +1572,7 @@ export default class AppComponent extends BaseComponentController implements OnI
                 "loginId": loginId,
                 "lData":   ldata
             };
-            this.dataService.saveUserFavorites(params).then(result => {
+            this.dataService.saveUserFavorites(params).subscribe(result => {
                 console.log("result", result);
             });
         });
@@ -1630,9 +1631,9 @@ export default class AppComponent extends BaseComponentController implements OnI
             "sfeClock":       sfeClock,
             "gWorkOrderStep": gWorkOrderStep
         };
-        this.dataService.saveClockOnClockOffData(params).then(data => {
-            if (data.data.message) {
-                this.warningMessage = data.data.message;
+        this.dataService.saveClockOnClockOffData(params).subscribe(data => {
+            if (data.message) {
+                this.warningMessage = data.message;
                 showModal("#warningMess");
             } else {
                 this.actuallyLogout(true);
@@ -1641,7 +1642,7 @@ export default class AppComponent extends BaseComponentController implements OnI
     }
 
     actuallyLogout (deleteFiles)  {
-        this.angularDataService.deleteOnUnload = deleteFiles;
+        this.dataService.deleteOnUnload = deleteFiles;
         if (deleteFiles) {
             this.dataService.deleteFilesFromDirectory().then(() => {
                 this.domain.dispatch("tip:logout", "logout");
@@ -1679,10 +1680,10 @@ export default class AppComponent extends BaseComponentController implements OnI
             "businessUnit": this.userData.businessUnit
         };
         if (memoTextReqDto.mtsn != null && memoTextReqDto.mtsn != 0) {
-            this.dataService.getMemoText(memoTextReqDto)
-                .then(data => {
-                    if (data.data && data.data.text !== null && data.data.text !== "") {
-                        this.buHomeScreenComment = data.data.text;
+            this.dataService.getMemoText(memoTextReqDto).pipe(map(response => response.body))
+                .subscribe(data => {
+                    if (data && data.text !== null && data.text !== "") {
+                        this.buHomeScreenComment = data.text;
                     }
                 });
             showModal("#businessUnitInfo");
@@ -6364,9 +6365,9 @@ export default class AppComponent extends BaseComponentController implements OnI
             "gtsnGroup":    selectedStockRoom.gtsnGroup
         };
         return this.dataService.getGtMenuItemAccess(request)
-            .then(data => {
-                if (!data.data.message && Object.keys(data.data.menuItemAccess).length > 0) {
-                    this.gtMenuItemArray.push(data.data.menuItemAccess);
+            .subscribe(data => {
+                if (!data.message && Object.keys(data.menuItemAccess).length > 0) {
+                    this.gtMenuItemArray.push(data.menuItemAccess);
                 }
             });
     }
@@ -6398,13 +6399,13 @@ export default class AppComponent extends BaseComponentController implements OnI
         params.businessUnit = this.userData.businessUnit;
         params.gtype = this.userData.gtData.gtype;
         params.stockRoom = this.userData.gtData.stockRoom;
-        return this.angularDataService.getGtPwadmin(params).subscribe(data => {
+        return this.dataService.getGtPwadmin(params).subscribe(data => {
             $log.info("updatePwAdminForGt: ", data);
             if (data?.message) {
                 this.uiRouter.stateService.go('error', { "data": data.message });
             } else {
                 this.userData.gtData.gtPwadmin = data.gtPwadmin;
-                this.angularDataService.getUser().setUserData(this.userData);
+                this.dataService.getUser().setUserData(this.userData);
             }
         });
     }
@@ -6414,7 +6415,7 @@ export default class AppComponent extends BaseComponentController implements OnI
             "businessUnit": this.userData.businessUnit,
             "gtsnGroup":    selectedStockRoom.gtsnGroup
         };
-        return this.angularDataService.getGtMenuItemAccess(request)
+        return this.dataService.getGtMenuItemAccess(request)
             .subscribe(data => {
                 if (data?.message) {
                     this.uiRouter.stateService.go('error', { "data": data?.message });
@@ -6422,7 +6423,7 @@ export default class AppComponent extends BaseComponentController implements OnI
                     this.gtMenuItemAccess = data?.menuItemAccess;
                     this.userData.gtData.gtAccessMap = data?.menuItemAccess;
                     this.megaMenuItem = this.getGageTool(this.vari[0]);
-                    this.angularDataService.getUser().setUserData(this.userData);
+                    this.dataService.getUser().setUserData(this.userData);
                     if (updateGtFlag) {
                         this.disableGT = !(this.getActiveMenuObjForMegaMennPerModule(this.megaMenuItem).activeMenus > 0);
                     }
@@ -6655,14 +6656,14 @@ export default class AppComponent extends BaseComponentController implements OnI
             "businessUnit": this.userData.businessUnit,
             "transactType": "I"
         };
-        return this.dataService.getSfeMultipleOperationClockOnWarningData(clockOnRecParam).then(data => {
+        return this.dataService.getSfeMultipleOperationClockOnWarningData(clockOnRecParam).pipe(map(response => response.body)).subscribe(data => {
             $log.info('getClockState: ', data);
-            if (data.data.message) {
-                this.warningMessage = data.data.message;
+            if (data.message) {
+                this.warningMessage = data.message;
                 showModal("warningMess");
-            } else if (data.data.sfeClockData && data.data.sfeClockData.length > 0) {
+            } else if (data.sfeClockData && data.sfeClockData.length > 0) {
                 this.tipSfeMultiOpClockComponent.loadComponent().then(element => {
-                    element.openMultiOpClockWarningModal(data.data.sfeClockData);
+                    element.openMultiOpClockWarningModal(data.sfeClockData);
                 });
             } else {
                 this.sfePreventionCheckOverMethod();
@@ -6693,7 +6694,7 @@ export default class AppComponent extends BaseComponentController implements OnI
             "loginId":      this.userData.loginId,
             "businessUnit": this.userData.businessUnit
         };
-        return firstValueFrom(this.angularDataService.getSFEPwAdminApp(params)).then(data => {
+        return firstValueFrom(this.dataService.getSFEPwAdminApp(params)).then(data => {
             if (data?.message) {
                 this.warningMessage = data.message;
                 showModal("warningMess");

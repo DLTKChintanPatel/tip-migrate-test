@@ -21,12 +21,6 @@ export class RestService {
     }
 
     getUrl() {
-        
-    }
-
-    $get() {
-        return {
-            getUrl: () => this.baseUrl+this.apiPath
-        };
+        return this.baseUrl+this.apiPath;
     }
 }
