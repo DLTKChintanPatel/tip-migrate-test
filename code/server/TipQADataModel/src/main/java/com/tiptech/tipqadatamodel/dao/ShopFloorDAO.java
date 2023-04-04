@@ -2004,8 +2004,6 @@ public class ShopFloorDAO extends BaseDAO {
                 + "         AND (SN_TRANS_HIST.WORK_ORDER = :workOrder)\n"
                 + "         AND (SN_TRANS_HIST.BUSINESS_UNIT = :businessUnit)\n"
                 + "         AND (SN_TRANS_HIST.R_STATUS = 'A')\n"
-                + "         AND (SN_TRANS_HIST.DATE_CODE_QUANTITY > 0 OR "
-                + "             (SN_TRANS_HIST.MFG_PCT_COMPLETE IS NOT NULL AND SN_TRANS_HIST.MFG_PCT_COMPLETE > 0)) \n"
                 + "ORDER BY SN_TRANS_HIST.SERIALNUM,\n"
                 + "         SN_TRANS_HIST.PART_NUMBER,\n"
                 + "         SN_TRANS_HIST.OPDATETIME \n" );
