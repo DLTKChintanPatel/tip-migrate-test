@@ -1,5 +1,4 @@
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
-import { UIRouter } from "@uirouter/core";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import DataService from "src/sm_client/app/common/dataservice/dataService";
 import $log from 'hlog';
@@ -8,7 +7,6 @@ import { SfeDashboardService } from "./sfeDashboard.service";
 import BaseComponentController from "../../../baseComponent.controller";
 import lodash from "lodash";
 import Globalize from "jquery/globalize";
-import { MessageDialogBoxAngularService } from "../../../messageDialogBoxAngular/messageDialogBoxAngular.service";
 import { TipGridConfig } from "../../../tipBasicComponents/grid/grid.types";
 import { GridComponent } from "../../../tipBasicComponents/grid/grid.component";
 import { GridHelper } from "../../../tipBasicComponents/grid/gridHelper.util";
@@ -20,12 +18,11 @@ import { hideModal } from "src/sm_client/app/utils/htmlComponentUtils";
 import { SFEDashboardRecentActivityDataDTO } from "src/sm_client/app/common/dataservice/dto/sFEDashboardRecentActivityDataDTO.model";
 import { SFEDashboardNcActivityDataDTO } from "src/sm_client/app/common/dataservice/dto/sFEDashboardNcActivityDataDTO.model";
 import { SFEDashboardSkillsDataDTO } from "src/sm_client/app/common/dataservice/dto/sFEDashboardSkillsDataDTO.model";
-import { map } from "rxjs/operators";
-import { of } from "rxjs";
 import { LazyLoadedChildHelper } from "src/sm_client/app/sharedTools/LazyLoadedChildHelper";
 import { SkillPersonnelFindFormComponent } from "../../../common/findFormAngular/skillPersonnelFindForm/skillPersonnelFindForm.component";
 import { TipInfoDrilldownComponent } from "../../../common/tipInfoDrilldown/tipInfoDrilldown.component";
 import { firstValueFrom } from "src/sm_client/app/utils/observableUtils";
+import { isNullOrEmpty } from "src/sm_client/app/utils/objectUtils";
 
 @Component({
     selector: 'sfe-dashboard',
@@ -36,8 +33,6 @@ export class SfeDashboard extends BaseComponentController implements OnInit, OnD
     sfeDashboardService: SfeDashboardService;
     dataService: DataService;
     domain: SfeDashboardDomain;
-    messageDialogBoxAngularService: MessageDialogBoxAngularService;
-    uiRouter: UIRouter;
     vari: any[];
 
     isModified: boolean;
@@ -62,12 +57,10 @@ export class SfeDashboard extends BaseComponentController implements OnInit, OnD
     workAssignmentsGridGenericName: string;
     workAssignmentsGridCanEdit: boolean;
     workAssignmentsGridCanDelete: boolean;
-    currentSelectedActionCountGridRow: any;
     reqLoginId: any;
     viewSupervised: boolean;
-    approvalGroupAssginedGridData: any[];
-    totalDashboardAssingedRecord: any[];
-    currentSelectedOperatorFromOperatorGrid: any;
+    currentSelectedOperatorFromOperatorGrid: string;
+    operatorData: any;
     selectedInterval: string;
 
     workAssignmentsGridConfig: TipGridConfig<SFEDashboardWorkAssignmentsDataDTO>;
@@ -76,7 +69,6 @@ export class SfeDashboard extends BaseComponentController implements OnInit, OnD
     ncActivityGridConfig: TipGridConfig<SFEDashboardNcActivityDataDTO>;
     operatorSkillsGridConfig: TipGridConfig<SFEDashboardSkillsDataDTO>;
 
-    operatorData: any;
     @ViewChild('sfeDashboardDataGrid') sfeDashboardDataGrid: GridComponent;
     @ViewChild('recentActivityDataGrid') recentActivityDataGrid: GridComponent;
     @ViewChild('ncActivityDataGrid') ncActivityDataGrid: GridComponent;
@@ -91,7 +83,7 @@ export class SfeDashboard extends BaseComponentController implements OnInit, OnD
     workAssignmentsGridHelper: GridHelper;
 
     workAssignmentsGridData: SFEDashboardWorkAssignmentsDataDTO[];
-    currentSelectedWorkAssignmentRecord: any;
+    currentSelectedWorkAssignmentRecord: SFEDashboardWorkAssignmentsDataDTO;
     operatorClicked: boolean;
     operatorGridData: SFEDashboardOperatorDataDTO[];
     recentActivityGridData: SFEDashboardRecentActivityDataDTO[];
@@ -110,14 +102,12 @@ export class SfeDashboard extends BaseComponentController implements OnInit, OnD
     }
 
     constructor(sfeDashboardService: SfeDashboardService, dataService: DataService, sfeDashboardDomain: SfeDashboardDomain,
-                messageDialogBoxAngularService: MessageDialogBoxAngularService, uiRouter: UIRouter, tipSharedService: TipSharedService) {
-        super("sfeDashboard", dataService, uiRouter, sfeDashboardDomain, tipSharedService);
+                tipSharedService: TipSharedService) {
+        super("sfeDashboard", dataService, tipSharedService.uiRouter, sfeDashboardDomain, tipSharedService);
         
         this.sfeDashboardService = sfeDashboardService;
         this.dataService = dataService;
         this.domain = sfeDashboardDomain;
-        this.messageDialogBoxAngularService = messageDialogBoxAngularService;
-        this.uiRouter = uiRouter;
         this.vari = this.dataService.languageObject;
     }
 
@@ -162,11 +152,8 @@ export class SfeDashboard extends BaseComponentController implements OnInit, OnD
         this.workAssignmentsGridCanEdit = true;
         this.workAssignmentsGridCanDelete = false;
 
-        this.currentSelectedActionCountGridRow = null;
         this.reqLoginId = this.userData.loginId;
         this.viewSupervised = false;
-        this.approvalGroupAssginedGridData = [];
-        this.totalDashboardAssingedRecord = [];
         this.IsVisible = false;
         this.currentSelectedOperatorFromOperatorGrid = null;
         this.selectedInterval = "7D";
@@ -383,7 +370,7 @@ export class SfeDashboard extends BaseComponentController implements OnInit, OnD
                     e.component.selectRowsByIndexes([0]);
                     this.currentSelectedWorkAssignmentRecord = e.component.getSelectedRowsData()[0];
                 } else {
-                    e.component.selectRows(this.currentSelectedWorkAssignmentRecord, false);
+                    e.component.selectRows([this.currentSelectedWorkAssignmentRecord], false);
                 }
             }
         };
@@ -430,7 +417,7 @@ export class SfeDashboard extends BaseComponentController implements OnInit, OnD
         return gridConfig;
     }
 
-    intervalForRetrivingGridsData(interval) {
+    intervalForRetrivingGridsData(interval: string) {
         this.selectedInterval = interval;
         this.loadGridsDataForSelectedTimeFrame();
     }
@@ -446,7 +433,7 @@ export class SfeDashboard extends BaseComponentController implements OnInit, OnD
         this.sfeDashboardService.getOperatorStatus(params).subscribe(data => {
             if (data.message) {
                 this.warningMessage = data.message;
-                this.messageDialogBoxAngularService.show(this.warningMessage, MESSAGE_DIALOG_BOX.OK);
+                this.tipSharedService.messageDialogBoxAngularService.show(this.warningMessage, MESSAGE_DIALOG_BOX.OK);
             } else if (data.sfeOperatorDataList) {
                 self.operatorGridData = data.sfeOperatorDataList;
             }
@@ -464,7 +451,7 @@ export class SfeDashboard extends BaseComponentController implements OnInit, OnD
         this.sfeDashboardService.getWorkAssignments(params).subscribe(data => {
             if (data.message) {
                 this.warningMessage = data.message;
-                this.messageDialogBoxAngularService.show(this.warningMessage, MESSAGE_DIALOG_BOX.OK);
+                this.tipSharedService.messageDialogBoxAngularService.show(this.warningMessage, MESSAGE_DIALOG_BOX.OK);
             } else if (data.sfeWorkAssignmentsDataList) {
                 this.isWorkAssignmentDataEdited = false;
                 //  this.operatorData.operatorPk = data.sfeWorkAssignmentsDataList.setWorkOrderOperationStepsPk;
@@ -485,7 +472,7 @@ export class SfeDashboard extends BaseComponentController implements OnInit, OnD
 
     changeSelectedRow() {
         let dataGrid = this.workAssignmentsDataGrid.getGridInstance();
-        dataGrid.selectRows(this.currentSelectedWorkAssignmentRecord, false);
+        dataGrid.selectRows([this.currentSelectedWorkAssignmentRecord], false);
     }
 
     dataChanged () {
@@ -543,7 +530,7 @@ export class SfeDashboard extends BaseComponentController implements OnInit, OnD
         this.sfeDashboardService.getOperatorRecentActivity(params).subscribe(data => {
             if (data.message) {
                 this.warningMessage = data.message;
-                this.messageDialogBoxAngularService.show(this.warningMessage, MESSAGE_DIALOG_BOX.OK);
+                this.tipSharedService.messageDialogBoxAngularService.show(this.warningMessage, MESSAGE_DIALOG_BOX.OK);
             } else if (data.sfeRecentActivityDataList) {
                 self.recentActivityGridData = data.sfeRecentActivityDataList;
             }
@@ -556,7 +543,7 @@ export class SfeDashboard extends BaseComponentController implements OnInit, OnD
         this.sfeDashboardService.getOperatorNcActivity(params).subscribe(data => {
             if (data.message) {
                 this.warningMessage = data.message;
-                this.messageDialogBoxAngularService.show(this.warningMessage, MESSAGE_DIALOG_BOX.OK);
+                this.tipSharedService.messageDialogBoxAngularService.show(this.warningMessage, MESSAGE_DIALOG_BOX.OK);
             } else if (data.sfeNcActivityDataList) {
                 self.operatorNCGridData = data.sfeNcActivityDataList;
             }
@@ -569,7 +556,7 @@ export class SfeDashboard extends BaseComponentController implements OnInit, OnD
         this.sfeDashboardService.getOperatorSkills(params).subscribe(data => {
             if (data.message) {
                 this.warningMessage = data.message;
-                this.messageDialogBoxAngularService.show(this.warningMessage, MESSAGE_DIALOG_BOX.OK);
+                this.tipSharedService.messageDialogBoxAngularService.show(this.warningMessage, MESSAGE_DIALOG_BOX.OK);
             } else if (data.sfeSkillsDataList) {
                 self.operatorSkillsGridData = data.sfeSkillsDataList;
             }
@@ -634,7 +621,7 @@ export class SfeDashboard extends BaseComponentController implements OnInit, OnD
 
         return firstValueFrom(this.sfeDashboardService.saveSfeOperator(request)).then(data => {
             if (data.message) {
-                this.messageDialogBoxAngularService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
+                this.tipSharedService.messageDialogBoxAngularService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
                 return Promise.resolve(false);
             } else {
                 this.loadWorkAssignments();
@@ -659,7 +646,8 @@ export class SfeDashboard extends BaseComponentController implements OnInit, OnD
         this.navBackToSfeDashboard();
     }
 
-    navBackToSfeDashboard() {//TODO
+    //the old JS code does have any implemented method named navBackToSfeDashboard
+    navBackToSfeDashboard() {
     }
 
     setLanguage() {
@@ -668,7 +656,7 @@ export class SfeDashboard extends BaseComponentController implements OnInit, OnD
 
     getSkillLevelListFromCommaSeparatedString(skillLevelString) {
         let skillLevelList = [];
-        if (!this.isNullOrEmpty(skillLevelString)) {
+        if (!isNullOrEmpty(skillLevelString)) {
             skillLevelList = skillLevelString.split(",").map(item => {
                 return item.trim();
             });
@@ -715,36 +703,13 @@ export class SfeDashboard extends BaseComponentController implements OnInit, OnD
             this.uiRouter.stateService.go(navigateToState, { "data": { "params": params } } );
         } else if (businessUnit === self.userData.businessUnit && !haveAccessPermission) {
             self.warningMessage = self.vari[0].NO_ACCESS;
-            this.messageDialogBoxAngularService.show(this.warningMessage, MESSAGE_DIALOG_BOX.OK);
+            this.tipSharedService.messageDialogBoxAngularService.show(this.warningMessage, MESSAGE_DIALOG_BOX.OK);
             return;
         }
     }
 
     checkNavigatePermissionToState(menuAccessMap, menuItem) {
-        let self = this;
-        return (!self.isNullOrEmpty(menuAccessMap) && !self.isNullOrEmpty(menuItem)
+        return (!isNullOrEmpty(menuAccessMap) && !isNullOrEmpty(menuItem)
             && menuAccessMap[menuItem] && menuAccessMap[menuItem].accessType !== 'N');
     }
-
-    cleanup(eventType, transitionInfo?) {
-        $log.info("cleanup eventType =" + eventType);
-        switch (eventType) {
-            case "stateChange":
-                super.cleanup()
-                $log.info("goingtostate=", transitionInfo.goingToState);
-                if (this.isWorkAssignmentDataEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
-                    let warningMessage = this.vari[0].SAVE_DATA_WARNING;
-                    this.messageDialogBoxAngularService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
-                    return false;
-                }
-                break;
-            case "unloadHandler":
-            case "tip:logout":
-                super.cleanup(eventType);
-                break;
-        }
-        return true;
-    }
 }
-
-//TODO SFEDashboardSkillsDataDTO
