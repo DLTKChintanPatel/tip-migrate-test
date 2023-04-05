@@ -192,118 +192,111 @@
                 </div>
             </div>
             <div>
+                <!-- [(ngModel)]="dashboardLayout" -->
                 <tip-ui-sortable
                     [options]="dashboardLayOutSortableOptions"
-                    [(ngModel)]="dashboardLayout"
                     *ngIf="!userData.isSupplier && userData.moduleId != enums.MODULE_NAME.SFE && vari && vari.length">
-                    <div class="col-md-6 dashboard-chart-{{$index+1}}" style="margin-top:20px;">
-                        <ng-container *ngFor="let item of dashboardLayout">
+                    <ng-container *ngFor="let item of dashboardLayout; index as chartOrder;">
+                        <div class="col-md-6 dashboard-chart-{{chartOrder+1}}" style="margin-top:20px;">
                             <a (click)="getDataForDashboardChart(item);" class="refresh-chart-control">
                                 <icon class="fa fa-refresh"></icon>
                             </a>
-                            <a (click)="openRemoveChartModal($index);" class="remove-chart-control"
+                            <a (click)="openRemoveChartModal(chartOrder);" class="remove-chart-control"
                                 *ngIf="domain.allowDashboardConfig || !userData.isSupplier">
                                 <icon class="fa fa-times"></icon>
                             </a>
-                            <div class="widget widget-chart white-bg padding-0 red-border-top" *ngIf="item.chartType != 'circleGauge'">
-                                <!-- TODO -->
-                                <!-- <div id="chart" attr.id="{{ 'dashboardChart-' + item.chartId }}" class="pointer-on-bars"
-                                    dx-chart="getBarChartOptions(item);"></div> -->
-                                <!-- <dx-chart attr.id="{{ 'dashboardChart-' + item.chartId }}"
-                                    class="pointer-on-bars"
-                                    id="{{ 'dashboardChart-' + item.chartId }}"
-                                    [dataSource]="xbarData" 
-                                    [commonSeriesSettings]="commonSeriesSettingsXbarData" 
-                                    [legend]="legendXbarData" 
-                                    [series]="seriesXbarData"
-                                    [argumentAxis]="argumentAxisXbarData"
-                                    [valueAxis]="valueAxisXbarData"
-                                    (onPointClick)="onPointClickXbarData($event)"
-                                    [customizePoint]="customizePointXbarData"
-                                    [adaptiveLayout]="adaptiveLayoutXbarData"
-                                    [zoomAndPan]="zoomAndPanXbar">
-                                    <dxo-title
-                                        text="{{vari[0].XBAR_CHART}}">
-                                    </dxo-title>
-                                </dx-chart> -->
+                            <div class="widget widget-chart white-bg padding-0 red-border-top" 
+                                *ngIf="item.chartType != 'circleGauge' && barChartOptionsMap.get(item.chartId)">                                    
+                                <!-- [ngClass]="pointer-on-bars" -->
+                                    <dx-chart
+                                        id="{{ 'dashboardChart-' + (item.chartId | number) }}"
+                                        [dataSource]="barChartOptionsMap.get(item.chartId).dataSource" 
+                                        [commonSeriesSettings]="barChartOptionsMap.get(item.chartId).commonSeriesSettings" 
+                                        [legend]="barChartOptionsMap.get(item.chartId).legend" 
+                                        [series]="barChartOptionsMap.get(item.chartId).series"
+                                        [seriesTemplate]="barChartOptionsMap.get(item.chartId).seriesTemplate"
+                                        [argumentAxis]="barChartOptionsMap.get(item.chartId).argumentAxis"
+                                        [valueAxis]="barChartOptionsMap.get(item.chartId).valueAxis"
+                                        [export]="barChartOptionsMap.get(item.chartId).export"
+                                        [tooltip]="barChartOptionsMap.get(item.chartId).tooltip"
+                                        [title]="barChartOptionsMap.get(item.chartId).title"
+                                        (onPointClick)="barChartOptionsMap.get(item.chartId).onPointClick($event)">
+                                        <dxo-size
+                                            [height]="400">
+                                        </dxo-size>
+                                    </dx-chart>
                             </div>
-                            <div class="widget widget-chart white-bg padding-0 red-border-top" *ngIf="item.chartType == 'circleGauge'">
-                                <!-- TODO -->
-                                <!-- <div attr.id="{{ 'dashboardChart-' + item.chartId }}"
-                                    dx-circular-gauge="getGaugeOptions(item)">
-                                </div> -->
-                            </div>
-                        </ng-container>
-                    </div>
-                </tip-ui-sortable>
-            </div>
-            <!-- TODO -->
-            <!-- <div ui-sortable="dashboardLayOutSortableOptions" [(ngModel)]="dashboardLayout" *ngIf="!userData.isSupplier && userData.moduleId != enums.MODULE_NAME.SFE && vari && vari.length">
-                <div class="col-md-6 dashboard-chart-{{$index+1}}" style="margin-top:20px;">
-                    <ng-container *ngFor="let item of dashboardLayout">
-                        <a (click)="getDataForDashboardChart(item);" class="refresh-chart-control">
-                            <icon class="fa fa-refresh"></icon>
-                        </a>
-                        <a (click)="openRemoveChartModal($index);" class="remove-chart-control"
-                            *ngIf="domain.allowDashboardConfig || !userData.isSupplier">
-                            <icon class="fa fa-times"></icon>
-                        </a>
-                        <div class="widget widget-chart white-bg padding-0 red-border-top" *ngIf="item.chartType != 'circleGauge'">
-                            <div id="chart" attr.id="{{ 'dashboardChart-' + item.chartId }}" class="pointer-on-bars"
-                                dx-chart="getBarChartOptions(item);"></div>
-                        </div>
-                        <div class="widget widget-chart white-bg padding-0 red-border-top" *ngIf="item.chartType == 'circleGauge'">
-                            <div attr.id="{{ 'dashboardChart-' + item.chartId }}"
-                                dx-circular-gauge="getGaugeOptions(item)">
+                            <div class="widget widget-chart white-bg padding-0 red-border-top" 
+                                *ngIf="item.chartType == 'circleGauge' && gaugeOptionsMap.get(item.chartId)">
+                                <dx-circular-gauge
+                                    id="{{ 'dashboardChart-' + (item.chartId | number) }}"
+                                    [scale]="gaugeOptionsMap.get(item.chartId).scale"
+                                    [rangeContainer]="gaugeOptionsMap.get(item.chartId).rangeContainer"
+                                    [title]="gaugeOptionsMap.get(item.chartId).title"
+                                    [export]="gaugeOptionsMap.get(item.chartId).export"
+                                    [value]="gaugeOptionsMap.get(item.chartId).value"
+                                >
+                                    <dxo-size
+                                        [height]="400">
+                                    </dxo-size> 
+                                </dx-circular-gauge>
                             </div>
                         </div>
                     </ng-container>
-                </div>
-            </div> -->
+                </tip-ui-sortable>
+            </div>
 
             <div>
                 <tip-ui-sortable
-                    [options]="supplierChartSortableOptions"
                     *ngIf="userData.isSupplier && userData.moduleId != enums.MODULE_NAME.SFE">
                     <div class="col-md-12">
                         <ng-container *ngFor=" let item of allSupplierCharts">
-                            <div class="col-md-6" *ngIf="vari && vari.length && showQualityChart">
+                            <div class="col-md-6" *ngIf="vari && vari.length && showQualityChart && qualityChartOptionsMap.get(item.chartId)">
                                 <div class="widget widget-chart white-bg padding-0 red-border-top">
-                                    <!-- TODO -->
-                                    <!-- <div id="bar" dx-chart="getSupplierPerformanceChartOptions(item.chartId, 'quality', item);">
-                                    </div> -->
+                                    <dx-chart
+                                        id="bar"
+                                        [dataSource]="qualityChartOptionsMap.get(item.chartId).dataSource" 
+                                        [commonSeriesSettings]="qualityChartOptionsMap.get(item.chartId).commonSeriesSettings" 
+                                        [legend]="qualityChartOptionsMap.get(item.chartId).legend" 
+                                        [series]="qualityChartOptionsMap.get(item.chartId).series"
+                                        [seriesTemplate]="qualityChartOptionsMap.get(item.chartId).seriesTemplate"
+                                        [argumentAxis]="qualityChartOptionsMap.get(item.chartId).argumentAxis"
+                                        [valueAxis]="qualityChartOptionsMap.get(item.chartId).valueAxis"
+                                        [export]="qualityChartOptionsMap.get(item.chartId).export"
+                                        [tooltip]="qualityChartOptionsMap.get(item.chartId).tooltip"
+                                        [title]="qualityChartOptionsMap.get(item.chartId).title"
+                                        (onPointClick)="qualityChartOptionsMap.get(item.chartId).onPointClick($event)">
+                                        <dxo-size 
+                                            [height]="400">
+                                        </dxo-size>
+                                    </dx-chart>
                                 </div>
                             </div>
-                            <div class="col-md-6" *ngIf="vari && vari.length && showDeliveryChart">
+                            <div class="col-md-6" *ngIf="vari && vari.length && showDeliveryChart && deliveryChartOptionsMap.get(item.chartId)">
                                 <div class="widget widget-chart white-bg padding-0 red-border-top">
-                                    <!-- TODO -->
-                                    <!-- <div id="bar" dx-chart="getSupplierPerformanceChartOptions(item.chartId, 'delivery', item);">
-                                    </div> -->
+                                    <dx-chart
+                                        id="bar"
+                                        [dataSource]="deliveryChartOptionsMap.get(item.chartId).dataSource" 
+                                        [commonSeriesSettings]="deliveryChartOptionsMap.get(item.chartId).commonSeriesSettings" 
+                                        [legend]="deliveryChartOptionsMap.get(item.chartId).legend" 
+                                        [series]="deliveryChartOptionsMap.get(item.chartId).series"
+                                        [seriesTemplate]="deliveryChartOptionsMap.get(item.chartId).seriesTemplate"
+                                        [argumentAxis]="deliveryChartOptionsMap.get(item.chartId).argumentAxis"
+                                        [valueAxis]="deliveryChartOptionsMap.get(item.chartId).valueAxis"
+                                        [export]="deliveryChartOptionsMap.get(item.chartId).export"
+                                        [tooltip]="deliveryChartOptionsMap.get(item.chartId).tooltip"
+                                        [title]="deliveryChartOptionsMap.get(item.chartId).title"
+                                        (onPointClick)="deliveryChartOptionsMap.get(item.chartId).onPointClick($event)">
+                                        <dxo-size
+                                            [height]="400">
+                                        </dxo-size>
+                                    </dx-chart>
                                 </div>
                             </div>
                         </ng-container>
                     </div>
                 </tip-ui-sortable>
             </div>
-            <!-- TODO -->
-            <!-- <div ui-sortable="supplierChartSortableOptions" [(ngModel)]="allSupplierCharts" *ngIf="userData.isSupplier && userData.moduleId != enums.MODULE_NAME.SFE">
-                <div class="col-md-12">
-                    <ng-container *ngFor=" let item of allSupplierCharts">
-                        <div class="col-md-6" *ngIf="vari && vari.length && showQualityChart">
-                            <div class="widget widget-chart white-bg padding-0 red-border-top">
-                                <div id="bar" dx-chart="getSupplierPerformanceChartOptions(item.chartId, 'quality', item);">
-                                </div>
-                            </div>
-                        </div>
-                        <div class="col-md-6" *ngIf="vari && vari.length && showDeliveryChart">
-                            <div class="widget widget-chart white-bg padding-0 red-border-top">
-                                <div id="bar" dx-chart="getSupplierPerformanceChartOptions(item.chartId, 'delivery', item);">
-                                </div>
-                            </div>
-                        </div>
-                    </ng-container>
-                </div>
-            </div> -->
         </div>
     </div>
 </div>
@@ -316,9 +309,26 @@
     </div> -->
             <br /> <b> NOTE: </b>The results below are based on most recent datapoint.<br />
             <div class="modal-body">
-                <div id="drillDownMiniChart" class="pointer-on-bars"
-                    dx-chart="getBarChartOptions(lastClickedChart);"></div>
-                <br />
+                <ng-container *ngIf="!objectIsNullOrEmpty(miniChartOptions)">
+                    <dx-chart
+                        id="drillDownMiniChart"
+                        [dataSource]="miniChartOptions.dataSource" 
+                        [commonSeriesSettings]="miniChartOptions.commonSeriesSettings" 
+                        [legend]="miniChartOptions.legend" 
+                        [series]="miniChartOptions.series"
+                        [seriesTemplate]="miniChartOptions.seriesTemplate"
+                        [argumentAxis]="miniChartOptions.argumentAxis"
+                        [valueAxis]="miniChartOptions.valueAxis"
+                        [export]="miniChartOptions.export"
+                        [tooltip]="miniChartOptions.tooltip"
+                        [title]="miniChartOptions.title"
+                        (onPointClick)="miniChartOptions.onPointClick($event)">
+                        <dxo-size
+                            [height]="400">
+                        </dxo-size>
+                    </dx-chart>
+                </ng-container>
+                    <br />
                 <div class="col-sm-5 col-xs-5">
                     <label for="businessUnit">{{vari[0].BUSINESS_UNIT}}
                         :</label>{{drilldownTable.executeBusinessUnit}}
@@ -462,8 +472,25 @@
     </div> -->
             <br /> <b> NOTE: </b>The results below are based on most recent datapoint.<br />
             <div class="modal-body">
-                <div id="drillDownMiniChart" class="pointer-on-bars"
-                    dx-chart="getBarChartOptions(lastClickedChart);"></div>
+                    <ng-container *ngIf="!objectIsNullOrEmpty(miniChartOptions)">
+                        <dx-chart
+                            id="drillDownMiniChart"
+                            [dataSource]="miniChartOptions.dataSource" 
+                            [commonSeriesSettings]="miniChartOptions.commonSeriesSettings" 
+                            [legend]="miniChartOptions.legend" 
+                            [series]="miniChartOptions.series"
+                            [seriesTemplate]="miniChartOptions.seriesTemplate"
+                            [argumentAxis]="miniChartOptions.argumentAxis"
+                            [valueAxis]="miniChartOptions.valueAxis"
+                            [export]="miniChartOptions.export"
+                            [tooltip]="miniChartOptions.tooltip"
+                            [title]="miniChartOptions.title"
+                            (onPointClick)="miniChartOptions.onPointClick($event)">
+                            <dxo-size
+                                [height]="400">
+                            </dxo-size>
+                        </dx-chart>
+                    </ng-container>
                 <br />
                 <div class="col-sm-5 col-xs-5">
                     <label for="businessUnit">{{vari[0].BUSINESS_UNIT}}

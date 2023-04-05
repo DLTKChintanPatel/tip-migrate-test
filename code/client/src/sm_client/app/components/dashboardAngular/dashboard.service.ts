@@ -81,7 +81,7 @@ export class DashboardService {
         );
     }
 
-    getDataForDashboardChart(params: DashboardQueryDTO, hideLoadPanel: boolean) {
+    getDataForDashboardChart(params: DashboardQueryDTO, hideLoadPanel?: boolean) {
         return this.angularDataService.getDataForDashboardChart(params, hideLoadPanel).pipe(
             map(response => response.body)
         );
