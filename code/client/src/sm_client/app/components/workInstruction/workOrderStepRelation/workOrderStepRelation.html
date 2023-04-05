@@ -2,57 +2,56 @@
     <div class = "col-md-2">
     </div>
     <div class= "col-md-3">
-        <button class="btn" ng-attr-title="" ng-disabled = "!(vm.firstPaneVisible && vm.secondPaneVisible)" ng-click="vm.hideFirstPane()">
+        <button class="btn" attr.title="" [disabled] = "!(firstPaneVisible && secondPaneVisible)" (click)="hideFirstPane()">
             <i class="glyphicon glyphicon-arrow-left noMargin"></i>
         </button>
-        <button class="btn" ng-attr-title="" ng-disabled = "(vm.firstPaneVisible && vm.secondPaneVisible)" ng-click="vm.showBothPane()">
+        <button class="btn" attr.title="" [disabled] = "(firstPaneVisible && secondPaneVisible)" (click)="showBothPane()">
             <i class="glyphicon glyphicon-arrow-up noMargin"></i>
         </button>
-        <button class="btn" ng-attr-title="" ng-disabled = "!(vm.firstPaneVisible && vm.secondPaneVisible)"  ng-click="vm.hideSecondPane()">
+        <button class="btn" attr.title="" [disabled] = "!(firstPaneVisible && secondPaneVisible)"  (click)="hideSecondPane()">
             <i class="glyphicon glyphicon-arrow-right noMargin"></i>
         </button>
     </div>
 </div>
 
-<tip-splitter orientation="horizontal" pagescope="vm" id="workOrderStepSplitter" after-drag="vm.afterSplitterDrag()">
-    <tip-pane min-size="0">
+<!-- <tip-splitter orientation="horizontal" pagescope="vm" id="workOrderStepSplitter" after-drag="afterSplitterDrag()"> -->
+    <!-- <tip-pane min-size="0"> -->
         <div id="operationStepsView" style="height:100%;z-index: 1;overflow-x: hidden;transition: 0.5s;">
             <div class="white-bk" style="margin-bottom: 100px">
                 <div class="row">
                     <div class="col-sm-12 col-md-4 col-lg-4">
-                        <label for="mdRoutingNum">{{vm.vari[0].CURR_ROUTING_HEADER_REV}}</label>
-                        <input class="form-control   input-sm" ng-model="vm.domain.workInstructions.selectedWo.routeRev" readonly capitalize="true"> 
+                        <label for="mdRoutingNum">{{vari[0].CURR_ROUTING_HEADER_REV}}</label>
+                        <input class="form-control   input-sm" [(ngModel)]="domain.workInstructions.selectedWo.routeRev" readonly capitalize="true"> 
                     </div>
                     <div class="col-sm-12 col-md-4 col-lg-4">
-                        <label for="mdRoutingNum">{{vm.vari[0].AUDIT_TRAIL_ROUTING_HEADER_REV}}</label>
-                        <input type="text" validate-number class="form-control input-sm" ng-model="vm.auditTrailRouteRev" ng-disabled="vm.domain.screenIsViewOnly" ng-change="vm.getRouteCodeData()" min="1" max="{{vm.maxRouteRev}}">
+                        <label for="mdRoutingNum">{{vari[0].AUDIT_TRAIL_ROUTING_HEADER_REV}}</label>
+                        <input type="text" validate-number class="form-control input-sm" [(ngModel)]="auditTrailRouteRev" [disabled]="domain.screenIsViewOnly" (change)="getRouteCodeData()" min="1" max="{{maxRouteRev}}">
                     </div>  
                     <div class="col-sm-12 col-md-4 col-lg-4">
                         <div style="padding-bottom: 10px" class="pull-right">
-                            <button class="btn btn-md btn-primary" ng-disabled="vm.domain.recordEdited == true || vm.domain.active == false || vm.domain.screenIsViewOnly == true || vm.domain.workInstructions.selectedWo.planNumber == 0 || (vm.domain.workInstructions.selectedWo.planApprovalStatus && vm.domain.workInstructions.selectedWo.planApprovalStatus != 'NEW') || vm.hasChangeEventParent()" ng-click="vm.chooseCopyStepsOption()">{{vm.vari[0].COPY_STEPS}}</button>
-                            <button class="btn btn-md btn-primary" ng-disabled="!vm.domain.recordEdited == true || vm.domain.active == false || vm.domain.screenIsViewOnly == true || vm.opRecordedEdited == true" ng-mousedown="vm.cancelRequest()">{{vm.vari[0].CANCEL}}</button>
-                            <button class="btn btn-md btn-primary" ng-disabled="!vm.domain.recordEdited == true || vm.domain.active == false || vm.domain.screenIsViewOnly == true || vm.opRecordedEdited == true" ng-click="vm.applyRequest()">{{vm.vari[0].APPLY}}</button>
-                            <button class="btn" ng-attr-title="{{vm.vari[0].NEW}}" ng-disabled="vm.domain.workInstructions.selectedWo.planApprovalStatus != 'NEW' || vm.opRecordedEdited == true || vm.domain.active == false || vm.domain.screenIsViewOnly == true || vm.hasChangeEventParent()"
-                                ng-click="vm.addStepRelation()">
+                            <button class="btn btn-md btn-primary" [disabled]="domain.recordEdited == true || domain.active == false || domain.screenIsViewOnly == true || domain.workInstructions.selectedWo.planNumber == 0 || (domain.workInstructions.selectedWo.planApprovalStatus && domain.workInstructions.selectedWo.planApprovalStatus != 'NEW') || hasChangeEventParent()" (click)="chooseCopyStepsOption()">{{vari[0].COPY_STEPS}}</button>
+                            <button class="btn btn-md btn-primary" [disabled]="!domain.recordEdited == true || domain.active == false || domain.screenIsViewOnly == true || opRecordedEdited == true" (mousedown)="cancelRequest()">{{vari[0].CANCEL}}</button>
+                            <button class="btn btn-md btn-primary" [disabled]="!domain.recordEdited == true || domain.active == false || domain.screenIsViewOnly == true || opRecordedEdited == true" (click)="applyRequest()">{{vari[0].APPLY}}</button>
+                            <button class="btn" attr.title="{{vari[0].NEW}}" [disabled]="domain.workInstructions.selectedWo.planApprovalStatus != 'NEW' || opRecordedEdited == true || domain.active == false || domain.screenIsViewOnly == true || hasChangeEventParent()"
+                                (click)="addStepRelation()">
                                 <i class="glyphicon glyphicon-plus noMargin"></i>
                             </button>
-                            <button class="btn" ng-attr-title="{{vm.vari[0].DELETE}}" 
-                                ng-disabled="vm.domain.workInstructions.selectedWo.planApprovalStatus != 'NEW' 
-                                || vm.opRecordedEdited == true || vm.domain.active == false || vm.domain.screenIsViewOnly == true 
-                                || (vm.domain.workInstructions.selectedOperationStep && (vm.domain.workInstructions.selectedOperationStep.operationStatus == 'C' 
-                                || vm.preventPriorCompleteForOperationSteps(vm.domain.workInstructions.selectedOperationStep))) 
-                                || vm.hasChangeEventParent() 
-                                || vm.isStepOnHold(vm.domain.workInstructions.selectedOperationStep, true)
-                                || !vm.canEditOpStep(vm, vm.domain.workInstructions.selectedOperationStep)"
-                                ng-click="vm.deleteStepRelation()">
+                            <button class="btn" attr.title="{{vari[0].DELETE}}" 
+                                [disabled]="domain.workInstructions.selectedWo.planApprovalStatus != 'NEW' 
+                                || opRecordedEdited == true || domain.active == false || domain.screenIsViewOnly == true 
+                                || (domain.workInstructions.selectedOperationStep && (domain.workInstructions.selectedOperationStep.operationStatus == 'C')) 
+                                || hasChangeEventParent() 
+                                || isStepOnHold(domain.workInstructions.selectedOperationStep, true)
+                                || !canEditOpStep(this, domain.workInstructions.selectedOperationStep)"
+                                (click)="deleteStepRelation()">
                                 <i class="glyphicon glyphicon-minus noMargin"></i>
                             </button>
-                            <button class="btn" ng-attr-title="{{vm.vari[0].SAVE}}" ng-disabled="vm.opRecordedEdited == false || vm.domain.active == false || vm.domain.screenIsViewOnly == true"
-                                ng-click="vm.saveStepRelation()">
+                            <button class="btn" attr.title="{{vari[0].SAVE}}" [disabled]="opRecordedEdited == false || domain.active == false || domain.screenIsViewOnly == true"
+                                (click)="saveStepRelation(null)">
                                 <i class="glyphicon glyphicon-ok noMargin"></i>
                             </button>
-                            <button class="btn" ng-attr-title="{{vm.vari[0].CANCEL}}" ng-disabled="vm.opRecordedEdited == false || vm.domain.active == false || vm.domain.screenIsViewOnly == true"
-                                ng-click="vm.rowCancelChanges()">
+                            <button class="btn" attr.title="{{vari[0].CANCEL}}" [disabled]="opRecordedEdited == false || domain.active == false || domain.screenIsViewOnly == true"
+                                (click)="rowCancelChanges()">
                                 <i class="glyphicon glyphicon-remove noMargin"></i>
                             </button>
                         </div>
@@ -60,67 +59,70 @@
                 </div>
                 <div class="row">
                     <div class="col-xs-12">
-                        <tipgrid gridcontainer="vm.workOrderStepGridContainer" 
-                            gridconfig="vm.gridListConfig" 
-                            results="vm.opStepListGridData"
-                            stategenericname= "vm.workOrderStepGridGenericName"
-                            gridcanedit="vm.domain.workInstructions.selectedWo.planApprovalStatus == 'NEW' && !vm.domain.screenIsViewOnly && !vm.domain.workInstructions.selectedWo.changeEventParentWorkOrder"
-                            selectedgridlayoutconfig= "vm.selectedGridLayoutConfig[vm.workOrderStepGridContainer]" 
-                            lang= "vm.vari[0]"
-                            securitygroups= "vm.securityGroups"
-                            savestate= "vm.saveGridConfigOkClick"
-                            deletestate= "vm.onGridConfigDeleteClick"
-                            pagescope= "vm">
-                        </tipgrid>
+                        <tip-grid-angular
+                            #workOrderStepGrid
+                            [gridContainer]="workOrderStepGridContainer"
+                            [gridConfig]="gridListConfig"
+                            [results]="opStepListGridData"
+                            [gridHelper]="workOrderStepGridHelper"
+                            [stateGenericName]="workOrderStepGridGenericName"
+                            [templates]="[
+                            {templateName: 'findFormDataEditTemplate', template: findFormDataEditTemplate},
+                            {templateName: 'findFormDataViewTemplate', template: findFormDataViewTemplate} ]"
+                            [lang]="vari[0]">
+                        </tip-grid-angular>
                     </div>
                 </div>
                 <div class="row">
                         <div class="col-xs-12">
-                            <label>{{vm.vari[0].STEP_ORDER_NOTES}}</label>
+                            <label>{{vari[0].STEP_ORDER_NOTES}}</label>
                         </div>
                 </div>
                 <div class="row">
                     <div class="col-sm-12 col-md-12 col-lg-12" id="approvalsContainer">
-                        <textarea ng-change="vm.updateText()" 
-                        ng-disabled="vm.domain.active == false || vm.domain.screenIsViewOnly == true 
-                        || (vm.domain.workInstructions.selectedOperationStep && (vm.domain.workInstructions.selectedOperationStep.operationStatus == 'C' 
-                        || (vm.domain.workInstructions.header.approvalStatus !== 'NEW' && vm.domain.workInstructions.header.planNumber !== 0) 
-                        || vm.preventPriorCompleteForOperationSteps(vm.domain.workInstructions.selectedOperationStep)))
-                        || !vm.canEditOpStep(vm, vm.domain.workInstructions.selectedOperationStep)" 
+                        <textarea (change)="updateText()" 
+                        [disabled]="domain.active == false || domain.screenIsViewOnly == true 
+                        || (domain.workInstructions.selectedOperationStep && (domain.workInstructions.selectedOperationStep.operationStatus == 'C' 
+                        || (domain.workInstructions.header.approvalStatus !== 'NEW' && domain.workInstructions.header.planNumber !== 0)))
+                        || !canEditOpStep(this, domain.workInstructions.selectedOperationStep)" 
                         id="instructionsMemo" class="form-control textarea-smaller" rows="7" 
-                        ng-model="vm.operationNotes" ng-attr-title="{{vm.validations.resultRemarks.tooltip}}"></textarea>
+                        [(ngModel)]="operationNotes"></textarea>
                     </div>
                 </div>
                 <div class="row">
                     <div class="col-sm-12 col-md-12 col-lg-12">
-                        <attachmentbar settings="vm.stepOrderAttachSettings" save-parent="vm.saveAttachments(attachmentGrp)"></attachmentbar>
+                        <tip-attachment-bar #stepOrderAttachment
+                            [vari]="vari"
+                            [(settings)]="stepOrderAttachSettings"
+                            (saveAttachmentGrp)="saveAttachments($event)">
+                        </tip-attachment-bar>
                     </div>
                 </div>
             </div>
         </div>
-    </tip-pane>
-    <tip-pane min-size="10">
+    <!-- </tip-pane>
+    <tip-pane min-size="10"> -->
         <div class="Header-drawable-wrapper">
             <ul class="nav nav-tabs" role="tablist">
-                <li id="workInstructionSpecificInstructions" role="presentation" ui-sref-active="{'active': 'app.workinstruction.workordersteprelation.workorderstepspecificinstructions.**'}" style="max-width:18em">
-                    <a id="sfe_workinstruction_specificinstructions" ng-attr-title="{{vm.vari[0].SPECIFIC_INSTRUCTIONS}}" class="inner_tab wrap-lablel" ui-sref="app.workinstruction.workordersteprelation.workorderstepspecificinstructions.workorderstepspecificinstructionslist"
+                <li id="workInstructionSpecificInstructions" role="presentation" uiSrefActive="{'active': 'app.workinstruction.workordersteprelation.workorderstepspecificinstructions.**'}" style="max-width:18em">
+                    <a id="sfe_workinstruction_specificinstructions" attr.title="{{vari[0].SPECIFIC_INSTRUCTIONS}}" class="inner_tab wrap-lablel" uiSref="app.workinstruction.workordersteprelation.workorderstepspecificinstructions.workorderstepspecificinstructionslist"
                         aria-controls="tab_disposition"
                         role="tab">
-                        {{vm.vari[0].SPECIFIC_INSTRUCTIONS}}
+                        {{vari[0].SPECIFIC_INSTRUCTIONS}}
                     </a>
                 </li>
-                <li id="workInstructionIpSpecificCriteria" role="presentation" ui-sref-active="{'active': 'app.workinstruction.workordersteprelation.workorderstepspecificcriteria.**'}" style="max-width:18em" ng-if="vm.domain.ipSetup.inclIpSpecCritInSfe == 'T'">
-                    <a id="sfe_workinstruction_ipspecificcriteria" ng-attr-title="{{vm.vari[0].IP_SPECIFIC_CRITERIA}}" class="inner_tab wrap-lablel" ui-sref="app.workinstruction.workordersteprelation.workorderstepspecificcriteria.workorderstepspeccritlist({ accessType: vm.domain.accessType })"
+                <li id="workInstructionIpSpecificCriteria" role="presentation" uiSrefActive="{'active': 'app.workinstruction.workordersteprelation.workorderstepspecificcriteria.**'}" style="max-width:18em" *ngIf="domain.ipSetup.inclIpSpecCritInSfe == 'T'">
+                    <a id="sfe_workinstruction_ipspecificcriteria" attr.title="{{vari[0].IP_SPECIFIC_CRITERIA}}" class="inner_tab wrap-lablel" uiSref="app.workinstruction.workordersteprelation.workorderstepspecificcriteria.workorderstepspeccritlist"
                         aria-controls="tab_disposition"                                                                                                         
                         role="tab">
-                        {{vm.vari[0].IP_SPECIFIC_CRITERIA}}
+                        {{vari[0].IP_SPECIFIC_CRITERIA}}
                     </a>
                 </li>
             </ul>
             <ui-view></ui-view>
         </div>
-    </tip-pane>
-</tip-splitter>
+   <!-- </tip-pane> -->
+<!-- </tip-splitter> -->
 
 
 <!-- General routing Warning -->
@@ -128,10 +130,10 @@
     <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">
         <div class="modal-content">
             <div class="modal-body">
-                {{vm.warningMessage}}
+                {{warningMessage}}
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn-sm btn-primary" data-dismiss="modal">{{vm.vari[0].OK}}</button>
+                <button type="button" class="btn-sm btn-primary" data-dismiss="modal">{{vari[0].OK}}</button>
             </div>
         </div>
     </div>
@@ -142,11 +144,11 @@
     <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">
         <div class="modal-content">
             <div class="modal-body">
-                {{vm.warningMessage}}
+                {{warningMessage}}
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn-sm btn-primary" data-dismiss="modal">{{vm.vari[0].NO}}</button>
-                <button type="button" class="btn-sm btn-primary" ng-click="vm.modelClickYes()" data-dismiss="modal">{{vm.vari[0].YES}}</button>
+                <button type="button" class="btn-sm btn-primary" data-dismiss="modal">{{vari[0].NO}}</button>
+                <button type="button" class="btn-sm btn-primary" (click)="modelClickYes()" data-dismiss="modal">{{vari[0].YES}}</button>
             </div>
         </div>
     </div>
@@ -157,32 +159,33 @@
     <div class="modal-dialog" role="document">
         <div class="modal-content" style="min-width: 750px;">
             <div class="modal-header">
-                <h5 class="modal-title text-center">{{vm.selectCopyStepsGridModalHeader}}</h5>
+                <h5 class="modal-title text-center">{{selectCopyStepsGridModalHeader}}</h5>
             </div>
             <div class="modal-header">
                 <div class="row">
                     <div class="col-sm-12">
                         <div class="pull-left">
-                            <h5 class="text-center">{{vm.vari[0].STEP_ORDER_AND_SUB_STEP_ORDER_CAN_BE_EDITED}}</h5>
+                            <h5 class="text-center">{{vari[0].STEP_ORDER_AND_SUB_STEP_ORDER_CAN_BE_EDITED}}</h5>
                         </div>
                         <div class="pull-right">
-                            <button class="btn btn-md btn-sm btn-primary" ng-disabled = "!vm.enableEditOption" ng-click="vm.saveTempCopySteps()">{{vm.vari[0].SAVE}}</button>
-                            <button class="btn btn-md btn-sm btn-primary" ng-disabled = "!vm.enableEditOption" ng-click="vm.cancelTempCopySteps()">{{vm.vari[0].CANCEL}}</button>
+                            <button class="btn btn-md btn-sm btn-primary" [disabled] = "!enableEditOption" (click)="saveTempCopySteps()">{{vari[0].SAVE}}</button>
+                            <button class="btn btn-md btn-sm btn-primary" [disabled] = "!enableEditOption" (click)="cancelTempCopySteps()">{{vari[0].CANCEL}}</button>
                         </div>
                     </div>
                 </div>
             </div>
             <div class="modal-body">
-                <tipgrid
-                    gridcontainer="vm.selectCopyStepsGridContainer"
-                    gridconfig="vm.selectCopyStepsGridConfig"
-                    results="vm.selectCopyStepsGridData"
-                    gridcanedit="true">
-                </tipgrid>
+                <tip-grid-angular
+                    #selectCopyStepsGrid
+                    [gridContainer]="selectCopyStepsGridContainer"
+                    [gridConfig]="selectCopyStepsGridConfig"
+                    [results]="selectCopyStepsGridData"
+                    [lang]="vari[0]">
+                </tip-grid-angular>
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-primary" data-dismiss="modal" ng-disabled = "vm.enableEditOption">{{vm.vari[0].CANCEL}}</button>
-                <button type="button" class="btn btn-primary" data-dismiss="modal" ng-click="vm.continueCopySteps()" ng-disabled = "vm.enableEditOption">{{vm.vari[0].OK}}</button>
+                <button type="button" class="btn btn-primary" data-dismiss="modal" [disabled] = "enableEditOption">{{vari[0].CANCEL}}</button>
+                <button type="button" class="btn btn-primary" data-dismiss="modal" (click)="continueCopySteps()" [disabled] = "enableEditOption">{{vari[0].OK}}</button>
             </div>
         </div>
     </div>
@@ -195,20 +198,20 @@
         <div style="margin-top:50px;" class="mainbox col-md-6 col-md-offset-3 col-sm-8 col-sm-offset-2">
             <div class="panel panel-info">
                 <div class="modal-header">
-                    <div class="modal-title text-center">{{vm.vari[0].COPY_STEPS}}</div>
+                    <div class="modal-title text-center">{{vari[0].COPY_STEPS}}</div>
                 </div>
                 <div style="padding-top:30px" class="panel-body">
                     <div class="row" style="margin-left: 10px;">
                         <div class="row">
                             <div class="col-md-12">
-                                <input type="radio" ng-model="vm.copyStepsOption" value="routing"/>
-                                <label>{{vm.vari[0].ROUTING}}</label>
+                                <input type="radio" [(ngModel)]="copyStepsOption" value="routing"/>
+                                <label>{{vari[0].ROUTING}}</label>
                             </div>
                         </div>
                         <div class="row">
                             <div class="col-md-12">
-                                <input type="radio" ng-model="vm.copyStepsOption" value="workOrder"/>
-                                <label>{{vm.vari[0].WORK_ORDER}}</label>
+                                <input type="radio" [(ngModel)]="copyStepsOption" value="workOrder"/>
+                                <label>{{vari[0].WORK_ORDER}}</label>
                             </div>
                         </div>
                     </div>
@@ -216,9 +219,9 @@
                         <!-- Button -->
                         <div class="col-sm-12 controls">
                             <a   class="btn btn-default" data-dismiss="modal"
-                                ng-attr-title="{{vm.vari[0].CANCEL}}">{{vm.vari[0].CANCEL}}</a>
-                            <a   class="btn btn-primary" ng-click="vm.initCopySteps()"
-                                ng-attr-title="{{vm.vari[0].OK }}">{{vm.vari[0].OK}}</a>
+                                attr.title="{{vari[0].CANCEL}}">{{vari[0].CANCEL}}</a>
+                            <a   class="btn btn-primary" (click)="initCopySteps()"
+                                attr.title="{{vari[0].OK }}">{{vari[0].OK}}</a>
                         </div>
                     </div>
                 </div>
@@ -227,5 +230,30 @@
     </div>
 </div>
 
-<tipworkcenterfind lang="vm.lang" pagescope="vm" ng-if="vm.findFormLoaded.workCenterFindForm"></tipworkcenterfind>
-<tipdepartmentfindform lang="vm.lang" pagescope="vm" ng-if="vm.findFormLoaded.departmentFindForm"></tipdepartmentfindform>
+<tip-department-find-form [lang]="vari[0]" *ngIf="departmentFindForm.componentLoaded" (onOkClicked)="departmentFindFormGridClickOK($event)" ></tip-department-find-form>
+<tip-work-center-find-form [lang]="vari[0]" *ngIf="workCenterFindForm.componentLoaded" (onOkClicked)="workCenterFindFormGridClickOK($event)"></tip-work-center-find-form>
+<tip-operation-find-form [lang]="vari[0]" *ngIf="operationFindForm.componentLoaded" (onOkClicked)="selectOperationFind($event)" [lookupParams]="lookUpParams"></tip-operation-find-form>
+<tip-route-code-find-form [lang]="vari[0]" *ngIf="routeCodeFindForm.componentLoaded" (onOkClicked)="routeCodeFindFormGridClickOK($event)"></tip-route-code-find-form>
+<tip-work-order-find-form [lang]="lang"  *ngIf="workOrderFindFormComponent.componentLoaded" (onOkClicked)="selectWorkOrderFind($event)"></tip-work-order-find-form>
+
+
+<ng-template #findFormDataViewTemplate let-options="options">
+    <div class="cell-findform-editbox">
+        {{options.value}}
+        <i class="fa fa-ellipsis-v pull-right cell-findform"  *ngIf="showFindFormEllipses(options)" (click)="openFindFormFromGridRow(options)"></i>
+    </div>
+</ng-template>
+
+<ng-template #findFormDataEditTemplate let-options="options">
+    <div class="cell-findform-editbox">
+        <dx-text-box [value]="options.data[options.column.name]" (onValueChanged)="onValueChanged($event, options)" 
+            [inputAttr]="{'style': 'text-transform: uppercase'}">
+        </dx-text-box>
+        <i class="fa fa-ellipsis-v pull-right form-control-feedback" 
+        style="pointer-events: auto;cursor: pointer;margin-top: 5px; 
+        width: 20.57px; height: 25.74px; padding-right: 6px"
+        *ngIf="showFindFormEllipses(options)"
+        (click)="openFindFormFromGridRow(options)">`;
+        </i>
+    </div>
+</ng-template>

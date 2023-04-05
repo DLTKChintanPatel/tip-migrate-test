@@ -127,6 +127,7 @@ import { PartGroupModule } from "./partGroup/partGroup.module";
 import { SpecificInstructionModule } from "./specificInstruction/specificInstruction.module";
 import { LoggedInUsersModule } from "../accessControl/acAdministration/acGeneral/loggedInUsers/loggedInUsers.module";
 import { EventsModule } from "./events/events.module";
+import { DataSegmentModule } from "./dataSegment/dataSegment.module";
 
 @NgModule({
   imports: [
@@ -255,7 +256,8 @@ import { EventsModule } from "./events/events.module";
     EventsModule,
     CustomerMasterModule,
     PartGroupModule,
-    SpecificInstructionModule
+    SpecificInstructionModule,
+    DataSegmentModule
   ],
   entryComponents: []
 })

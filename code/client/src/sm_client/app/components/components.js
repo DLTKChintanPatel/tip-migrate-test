@@ -43,9 +43,9 @@ import './masterData/masterData';
 // import './ipCommodityToCommonRelation1/ipCommodityToCommonRelation';
 //import './processToCommonRelation/processToCommonRelation';
 // import serialAssign from './serialAssign/serialAssign';
-import './codeMaintenance/dataSegment/dataSegment';
+// import './codeMaintenance/dataSegment/dataSegment';
 // import './codeMaintenance/approvalGroup/approvalGroup';
-import './workInstruction/workInstruction';
+//import './workInstruction/workInstruction';
 import './accessControl/accessControl';
 // import './accessControl/acAdministration/acGeneral/massDocReassignment/massDocReassignment';
 //import './receivingInspection/receivingInspection';
@@ -189,7 +189,7 @@ export default angular.module('app.components', [
     //'app.partgrouptocommonrelation',
     // 'app.ipcommoditytocommonrelation',
     //'app.processtocommonrelation',
-    'app.datasegment',
+    // 'app.datasegment',
     //'app.approvalgroup',
     //'app.workinstruction',
     //'app.itemmaster',

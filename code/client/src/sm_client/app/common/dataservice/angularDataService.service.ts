@@ -2597,6 +2597,8 @@ import { TraceableConfigurationPickListRequestDTO } from './dto/traceableConfigu
 import { TraceableConfigurationLowerLevelAuditTrailRepsonseDTO } from './dto/traceableConfigurationLowerLevelAuditTrailRepsonseDTO.model copy';
 import { TraceableConfigurationUpperLevelAuditTrailRequestDTO } from './dto/traceableConfigurationUpperLevelAuditTrailRequestDTO.model copy';
 import { TcGetLowerAuditRequestDTO } from './dto/tcGetLowerAuditRequestDTO.model';
+import { TraceableIndenturedViewRequestDTO } from './dto/traceableIndenturedViewRequestDTO.model';
+import { TraceableIndenturedViewResponseDTO } from './dto/traceableIndenturedViewResponseDTO.model';
 import { traceableConfigurationCompleteRequestDTO } from './dto/traceableConfigurationCompleteRequestDTO.model';
 import { TraceableConfigurationUpdateLowerLevelRequestDTO } from './dto/traceableConfigurationUpdateLowerLevelRequestDTO.model';
 import { StandaloneTcCreateRequestDTO } from './dto/standaloneTcCreateRequestDTO.model';
@@ -2719,8 +2721,6 @@ import { InspToLotQtySaveOrUpdateRequestDTO } from './dto/inspToLotQtySaveOrUpda
 import {TraceableIndenturedListsRequestDTO} from "./dto/traceableIndenturedListsRequestDTO.model";
 import {updateGSerialAssignRequestDTO} from "./dto/updateGSerialAssignRequestDTO.model";
 import {updateGSerialAssignResponse} from "./dto/updateGSerialAssignResponse.model";
-import {TraceableIndenturedViewRequestDTO} from "./dto/traceableIndenturedViewRequestDTO.model";
-import {TraceableIndenturedViewResponseDTO} from "./dto/traceableIndenturedViewResponseDTO.model";
 import {TraceableIndenturedListsResponseDTO} from "./dto/traceableIndenturedListsResponseDTO.model";
 import { DuplicateSrCategoryResponseDTO } from './dto/duplicateSrCategoryResponseDTO.model';
 import { SrCategoryRequestDTO } from './dto/srCategoryRequestDTO.model';
@@ -2826,6 +2826,15 @@ import { TestInspectDefectCodeListRequestDTO } from './dto/testInspectDefectCode
 import { TestInspectDefectCodeResponseDTO } from './dto/testInspectDefectCodeResponseDTO.model';
 import { TestInspectSerialResponseDTO } from './dto/testInspectSerialResponseDTO.model';
 import { TestInspectSerialRequestDTO } from './dto/testInspectSerialRequestDTO.model';
+import { CustomElementCreateResponseDTO } from './dto/customElementCreateResponseDTO.model';
+import { CustomElementDeleteReactivateRequestDTO } from './dto/customElementDeleteReactivateRequestDTO.model';
+import { CustomElementDeleteReactivateResponseDTO } from './dto/customElementDeleteReactivateResponseDTO.model';
+import { CustomElementGetByPkDTO } from './dto/customElementGetByPkDTO.model';
+import { CustomElementResponseDTO } from './dto/customElementResponseDTO.model';
+import { CustomElementAuditTrailRequestDTO } from './dto/customElementAuditTrailRequestDTO.model';
+import { DataSegmentAuditTrailDTO } from './dto/dataSegmentAuditTrailDTO.model';
+import { SfeSpcDataEntryUpdateRequestDTO } from './dto/sfeSpcDataEntryUpdateRequestDTO.model';
+import { SfeSpcDataEntryUpdateResponseDTO } from './dto/sfeSpcDataEntryUpdateResponseDTO.model';
 import { QFieldDTO } from './dto/qFieldDTO.model';
 import { GDashboardConfigListForCreateResponseDTO } from './dto/gDashboardConfigListForCreateResponseDTO.model';
 import { DashboardUserTrendInsertRequestDTO } from './dto/dashboardUserTrendInsertRequestDTO.model';
@@ -4199,6 +4208,28 @@ export class AngularDataService {
     findCustomElement(params: FindCustomElementsRequestDTO) {
         return this.doPut<FindCustomElementsResponseDTO>('dataCapture/findElements', params).pipe(map(response => response.body));
 
+    }
+
+    getCustomElementByPk(params: CustomElementGetByPkDTO) {
+        return this.doPut<CustomElementResponseDTO>('dataCapture/getElementByPk', params);
+    }
+    createOrUpdateCustomElement(params: CustomElementCreateRequestDTO) {
+        return this.doPut<CustomElementCreateResponseDTO>('dataCapture/createOrUpdateCustomElement', params);
+    }
+    deleteCustomElement(params: CustomElementDeleteReactivateRequestDTO) {
+        return this.doPut<CustomElementDeleteReactivateResponseDTO>('dataCapture/deleteCustomElement', params);
+    }
+    reactivateCustomElement(params: CustomElementDeleteReactivateRequestDTO) {
+        return this.doPut<CustomElementDeleteReactivateResponseDTO>('dataCapture/reactivateCustomElement', params);
+    }
+    customElementAuditTrail(params: CustomElementAuditTrailRequestDTO) {
+        return this.doPut<DataSegmentAuditTrailDTO>('dataCapture/dataSegment/auditTrail', params);
+    }
+    updateSaveSfeSpcDataEntry(params: SfeSpcDataEntryUpdateRequestDTO) {
+        return this.doPut<SfeSpcDataEntryUpdateResponseDTO>('dataCapture/updateSaveSfeSpcDataEntry', params);
+    }
+    getInventoryItemNumberRecords(params: GetInventoryRecordForTransactionOutRequestDTO) {
+        return this.doPut<TCMInventoryListResponseDTO>('tcm/getInventoryItemNumberRecords', params);
     }
 
     getInspectionSkillLevelList(params: FindFormInspectionSkillLevelRequestDTO) {
