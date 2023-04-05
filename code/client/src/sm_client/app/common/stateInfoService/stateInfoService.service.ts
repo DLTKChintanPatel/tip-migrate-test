@@ -2,7 +2,7 @@
 import { Inject, Injectable } from '@angular/core';
 import { UIRouter } from '@uirouter/core';
 import lodash from 'lodash';
-import DataService from '../dataservice/dataService';
+import { AngularDataService } from '../dataservice/angularDataService.service';
 export type StateInfo = {
     previousState: string,
     currentState: string,
@@ -16,7 +16,7 @@ export type StateInfo = {
 export class StateInfoService {
     stateInfo : StateInfo;
     deregisterTransitionOnSuccess: Function;
-    constructor(private uiRouter: UIRouter, private dataService: DataService, @Inject('$rootScope') private rootScope: any) {
+    constructor(private uiRouter: UIRouter, private angularDataService: AngularDataService, @Inject('$rootScope') private rootScope: any) {
         this.registerDefaultTransitionSuccess();
     }
 
@@ -38,7 +38,7 @@ export class StateInfoService {
             }
             this.setTransitionInfo(stateTransitionInfoOnSuccess);
             this.updateRootScope(stateTransitionInfoOnSuccess);
-            this.dataService.updateLoggedInUsers();
+            this.angularDataService.updateLoggedInUsers();
         });
     }
 

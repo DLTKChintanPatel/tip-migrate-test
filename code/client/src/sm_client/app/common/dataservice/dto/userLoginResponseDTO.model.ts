@@ -55,4 +55,10 @@ export interface UserLoginResponseDTO extends BaseDTO {
     primarySecurityGroup?: string;
     samlUser?: boolean;
     userParameters?: Map<string, string>;
+    //Extra field added used in UserService
+    subStepOrder?: number;
+    serials?: string[];
+    workOrderSerials?: string[];
+    selectedSerialNums?: string[];
+
 }

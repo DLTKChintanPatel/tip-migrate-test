@@ -1132,7 +1132,7 @@ class DataService {
             return this.doPut('iframe/logout', { "loginId": loginId, "businessUnit": businessUnit, "loginSessionID": loginSessionID });
         }
     }
-    springLogout(sync?) {
+    springLogout(sync) {
         window.localStorage.removeItem('ssoapproverlogin');
         window.localStorage.removeItem('moduleSn');
         window.localStorage.removeItem('ncType');

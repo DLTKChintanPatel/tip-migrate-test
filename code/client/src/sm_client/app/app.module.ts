@@ -20,6 +20,8 @@ import AppComponent from './app.component';
 import { setTheme } from 'ngx-bootstrap/utils';
 import { OperationFindFormModule } from './components/common/findFormAngular/operationFindForm/operationFindForm.module';
 import { TipDownloadFileModule } from './components/tipBasicComponents/tip-download-file/tip-download-file.module';
+import { UIRouterModule } from '@uirouter/angular';
+import { appState } from './app.state';
 
 @NgModule({
   imports: [
@@ -42,6 +44,7 @@ import { TipDownloadFileModule } from './components/tipBasicComponents/tip-downl
     DxLoadPanelModule,
     DxHtmlEditorModule,
     ModalModule.forRoot(),
+    UIRouterModule.forRoot({ states: [ appState ]})
   ],
   providers: [
     rootScopeProvider, 
