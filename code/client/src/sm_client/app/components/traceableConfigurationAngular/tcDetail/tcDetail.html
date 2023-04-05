@@ -19,7 +19,6 @@
                 <button class="btn btn-primary btn-sm btn-inline" type="button" name="massDataEntry" (click)="selectMassDataEntry()"
                 [disabled]="(domain.externalDomain == null && domain.accessType != 'E' && snUpperLevel.workOrder == null)
                 || isFromUIConfig || isScreenViewOnly"[hidden]="userData.businessUnitObj.materialTransaction == 'T' && userData.businessUnitObj.usePickListCreateConfig == 'T'"
-                        
                         id="massDataEntry">{{vari[0].MASS_DATA_ENTRY}}</button>
             </div>
             <div>
