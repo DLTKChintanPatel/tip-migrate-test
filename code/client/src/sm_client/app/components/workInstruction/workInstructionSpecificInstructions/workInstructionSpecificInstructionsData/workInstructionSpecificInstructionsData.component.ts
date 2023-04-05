@@ -1691,9 +1691,9 @@ export class WorkInstructionSpecificInstructionsDataComponent extends BaseCompon
                     let cellvalue = data.finalChekbox == 'T' ? true : false;
                     return cellvalue;
                 },
-                "setCellValue": function (rowData, value) {
+                "setCellValue": function (rowData, value, currentRowData) {
                     var newValue = (value == true ? 'T' : 'F');
-                    this.defaultSetCellValue(rowData, newValue);
+                    this.defaultSetCellValue(rowData, newValue, currentRowData);
                 },
             },
             {
@@ -1785,9 +1785,9 @@ export class WorkInstructionSpecificInstructionsDataComponent extends BaseCompon
                     let cellvalue = data.isRequired == 'T' ? true : false;
                     return cellvalue;
                 },
-                "setCellValue": function (rowData, value) {
+                "setCellValue": function (rowData, value, currentRowData) {
                     var newValue = (value == true ? 'T' : 'F');
-                    this.defaultSetCellValue(rowData, newValue);
+                    this.defaultSetCellValue(rowData, newValue, currentRowData);
                 },
             }
         ];

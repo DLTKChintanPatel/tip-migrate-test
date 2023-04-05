@@ -291,7 +291,7 @@ import { TestInspectModule } from "./serializedTestInspection/TestInspect/testIn
     AssetTransactionModule,
     RskTypeModule,
     GtTypeModule,
-    WorkInstructionModule
+    WorkInstructionModule,
     RiMaintenanceModule,
     CheckOutTransactionModule,
     SerialAssignModule,
