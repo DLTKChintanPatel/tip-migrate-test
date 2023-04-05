@@ -261,14 +261,16 @@ class DashboardController extends ComponentController {
             if (fieldName == "loginid" || fieldName == "name") {
                 newColumnList.push(column);
             } else {
-                let moduleName = this.mappingValue.get(fieldName).module;
-                let isEnabledInClient = this.isEnabledInClientList(moduleName);
-                moduleName = lodash.toLower(moduleName);
-                let keyValue = this.mappingValue.get(fieldName).key;
-                let accessType = menuAccessTypeList.hasOwnProperty(keyValue);
-                let isRegisteredModule = registeredModuleList[moduleName];
-                if (isRegisteredModule && accessType && isEnabledInClient) {
-                    newColumnList.push(column);
+                if(this.mappingValue.has(fieldName)) {
+                    let moduleName = this.mappingValue.get(fieldName).module;
+                    let isEnabledInClient = this.isEnabledInClientList(moduleName);
+                    moduleName = lodash.toLower(moduleName);
+                    let keyValue = this.mappingValue.get(fieldName).key;
+                    let accessType = menuAccessTypeList.hasOwnProperty(keyValue);
+                    let isRegisteredModule = registeredModuleList[moduleName];
+                    if (isRegisteredModule && accessType && isEnabledInClient) {
+                        newColumnList.push(column);
+                    }
                 }
             }
         });
