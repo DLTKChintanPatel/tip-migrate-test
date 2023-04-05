@@ -24,7 +24,7 @@ let sourceInspection = angular.module('app.sourceinspection', [
     sourceIdentification.name,
     sourceResult.name,
     sourceNcCriteriaSelect.name,
-    'infodrilldownform',
+    infoDrilldownForm.name,
     ManufacturerFindForm.name,
 ])
     .config(($stateProvider, $urlRouterProvider)=>{

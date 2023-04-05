@@ -12,7 +12,7 @@ import TipqaUi from '../../common/tipqaui/tipqaUi';
 import infoDrilldownForm from '../../common/infoDrilldownForm/infoDrilldownForm';
 
 let receiverFindFormModule = angular.module('receiverfindform', [
-    'ui.router', 'ui.bootstrap', 'app.common', 'ui.sortable', 'attachmentBar', 'documentBar', 'infodrilldownform'
+    'ui.router', 'ui.bootstrap', 'app.common', 'ui.sortable', 'attachmentBar', 'documentBar', infoDrilldownForm.name
 ])
 .directive('tipreceiverfindform', receiverFindFormComponent);
 

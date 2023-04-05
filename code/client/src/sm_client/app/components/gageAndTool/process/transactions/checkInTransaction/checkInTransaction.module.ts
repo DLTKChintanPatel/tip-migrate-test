@@ -15,6 +15,7 @@ import { checkInTransactionState } from "./checkInTransaction.state";
 import { CheckInTransactionFromCustomerModule } from "./fromCustomer/fromCustomer.module";
 import { CheckInTransactionFromSupplierModule } from "./fromSupplier/fromSupplier.module";
 import { CheckInTransactionTransferInModule } from "./transferIn/transferIn.module";
+import { MaintenanceDetailsModule } from "../../../common/maintenanceDetails-angular/maintenanceDetails.module";
 
 @NgModule({
     imports: [
@@ -32,6 +33,7 @@ import { CheckInTransactionTransferInModule } from "./transferIn/transferIn.modu
         }),
         LoginIdFindFormModule,
         AssetNumberFindFormModule,
+        MaintenanceDetailsModule,
         CheckInTransactionByEmployeeModule,
         CheckInTransactionFromCustomerModule,
         CheckInTransactionFromSupplierModule,

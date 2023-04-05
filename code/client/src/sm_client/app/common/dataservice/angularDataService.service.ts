@@ -2813,6 +2813,9 @@ import { PersonnelToSkillRelationQueryResponseDTO } from './dto/personnelToSkill
 import { PersonnelToSkillRelationSaveUpdateDelRequestDTO } from './dto/personnelToSkillRelationSaveUpdateDelRequestDTO.model';
 import { SkillsTestResultsResponseDTO } from './dto/skillsTestResultsResponseDTO.model';
 import { EmployeeToSkillRelationHistoryResponseDTO } from './dto/employeeToSkillRelationHistoryResponseDTO.model';
+import { ServerLogResponseDTO } from './dto/serverLogResponseDTO.model';
+import { ServerLogRequestDTO } from './dto/serverLogRequestDTO.model';
+import { EmailWithAttachmentSendDTO } from './dto/emailWithAttachmentSendDTO.model';
 import { CustomElementCreateResponseDTO } from './dto/customElementCreateResponseDTO.model';
 import { CustomElementDeleteReactivateRequestDTO } from './dto/customElementDeleteReactivateRequestDTO.model';
 import { CustomElementDeleteReactivateResponseDTO } from './dto/customElementDeleteReactivateResponseDTO.model';
@@ -3188,9 +3191,9 @@ export class AngularDataService {
         $log.info('DataService::doGet and parameters: ', [ url, queryData ]);
         this.updateRequests(hideLoadPanel);
         const queryJson = JSON.stringify(queryData);
-        return HTTP.get(this).get(url, queryJson).then(data => {
+        return firstValueFrom(this.http.get<any>(url, {params: queryData})).then((data: any) => {
             this.updateReponses(hideLoadPanel);
-            return data.data;
+            return data;
         }, response => {
             $log.error('Server Request Error: ', response);
             $log.info('response: ', response.statusText);
@@ -3198,9 +3201,10 @@ export class AngularDataService {
                 showModal('#loggedoutMessage') //Modal will redirect user to home.html
             }
             this.updateReponses(hideLoadPanel);
-            return Q.get(this).reject(response);
+            return Promise.reject(response);
         });
     }
+
 
     updateReponses(hideLoadPanel?: boolean) {
         if (this.isUndefinedOrNull(hideLoadPanel) || ( hideLoadPanel == false)) {
@@ -12315,6 +12319,22 @@ getSecGrpToRskTypeRelList(params: SecGrpRelListRequestDTO) {
 
     getTmEmptToSkillHistoryList(params: SkillRelationListByPersonnelCommonRequestDTO) {
         return this.doPut<EmployeeToSkillRelationHistoryResponseDTO>('tm/tmEmptToSkillHistoryList', params);
+    }
+
+    getServerLogs(params: ServerLogRequestDTO) {
+        return this.doPut<ServerLogResponseDTO>('getServerLogs', params);
+    }
+
+    getServerLogsForEmail(params: ServerLogRequestDTO) {
+        return this.doPut<AttachmentResponseDTO>('getServerLogsForEmail', params);
+    }
+
+    sendServerLogEmail(params: EmailWithAttachmentSendDTO) {
+        return this.doPut<BaseDTO>('sendServerLogEmail', params);
+    }
+
+    deleteServerLogEmailAttachments(params: AttachmentRequestDTO, hideLoadPanel: boolean) {
+        return this.doPut<BaseDTO>('deleteServerLogEmailAttachments', params, hideLoadPanel);
     }
 }
 

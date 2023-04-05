@@ -11,7 +11,7 @@ import assetTypeStockRoomSelectComponent from './assetTypeStockRoomSelect.compon
 import infoDrilldownForm from '../infoDrilldownForm/infoDrilldownForm';
 
 let assetTypeStockRoomSelectModule = angular.module('assettypestockroomselect', [
-    'ui.router', 'ui.bootstrap', 'app.common', 'ui.sortable', 'attachmentBar', 'documentBar', 'infodrilldownform'
+    'ui.router', 'ui.bootstrap', 'app.common', 'ui.sortable', 'attachmentBar', 'documentBar', infoDrilldownForm.name
 ])
     .directive('tipassettypestockroomselect', assetTypeStockRoomSelectComponent);
 

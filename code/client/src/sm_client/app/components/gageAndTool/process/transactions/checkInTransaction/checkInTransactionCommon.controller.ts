@@ -13,7 +13,6 @@ import { LazyLoadedChildHelper } from "src/sm_client/app/sharedTools/LazyLoadedC
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service"
 import { showModal } from "src/sm_client/app/utils/htmlComponentUtils";
 import { isNullOrUndefined, objectIsEmpty } from "src/sm_client/app/utils/objectUtils";
-import { openMaintenanceDetails } from "../../../common/maintenanceDetails/maintenanceDetails.controller";
 import { CheckInTransactionDomain, GridRecordInterface } from "./checkInTransaction.domain"
 import { CheckInTransactionService } from "./checkInTransaction.service";
 
@@ -24,11 +23,12 @@ export class CheckInTransactionCommonController extends BaseComponentController 
     messageDialogBoxAngularService: MessageDialogBoxAngularService;
     toolNumbers: string[];
     @ViewChild(TipTreeListComponent) treeListComponent: TipTreeListComponent;
+
     assetNumberFindFormComponent = new LazyLoadedChildHelper<AssetNumberFindFormComponent>();
-    
     @ViewChild(AssetNumberFindFormComponent) set assetNumberFindFormInit(element: AssetNumberFindFormComponent) {
         this.assetNumberFindFormComponent.componentSetter(element);
     }
+
     constructor(name: string, public checkInTransactionService: CheckInTransactionService, public domain: CheckInTransactionDomain, public tipSharedService: TipSharedService) {
         super(name, tipSharedService.dataService, tipSharedService.uiRouter, domain, tipSharedService);
         this.messageDialogBoxAngularService = this.tipSharedService.messageDialogBoxAngularService;
@@ -350,22 +350,7 @@ export class CheckInTransactionCommonController extends BaseComponentController 
     }
 
     maintenanceDetails(): void {
-        let params: GtPreventMaintenanceRequestDTO = {
-            "businessUnit": this.userData.businessUnit,
-            "toolNum":      this.domain.currentSelectedRecord.toolNum
-        };
-        this.checkInTransactionService.getgtMasterPreventiveMaintenance(params).subscribe(data => {
-            if (data.message) {
-                this.messageDialogBoxAngularService.show(this.getVariMessage(data.message), MESSAGE_DIALOG_BOX.OK);
-            } else {
-                this.domain.preventDefaultGridData = data.gtPreventMaintenanceList.filter(item => item.pmType == 'Interval');
-                if (this.domain.preventDefaultGridData.length == 1) {
-                    openMaintenanceDetails(this, this.domain.preventDefaultGridData[0]);
-                } else {
-                    showModal('preventDefaultModal');
-                }
-            }
-        });
+        this.domain.dispatchEvent('SHOW_MAINTENANCE_DETAIL');
     }
 
     openSaveCancelWarningModal(): void {
