@@ -53,12 +53,18 @@ import { NcWorkFlowHoldStatusPromptComponent } from "../../../tipCommonComponent
 import { CleanUpEvents, StateTransitionInfo } from "../../../baseComponent.controller";
 import { InfoDrilldownRequestDTO } from "src/sm_client/app/common/dataservice/dto/infoDrilldownRequestDTO.model";
 import { TipInfoDrilldownComponent } from "../../../common/tipInfoDrilldown/tipInfoDrilldown.component";
+import { SnRefDesignatorDTO } from "src/sm_client/app/common/dataservice/dto/snRefDesignatorDTO.model";
+import { ComponentPartFromBOMDTO } from "src/sm_client/app/common/dataservice/dto/componentPartFromBOMDTO.model";
 
 @Component({
     selector: 'test-inspect-create',
     templateUrl: './testInspectCreate.html'
 })
 export class TestInspectCreateComponent extends TestInspectCommonController implements OnInit, OnDestroy, AfterViewInit {
+    findFormLoaded: {
+        assetNumber?: boolean;
+        workCenter?: boolean;
+    } = {}
     tiBOMGridContainer: string;
     tiBOMPartRevGridContainer: string;
     showCustom: boolean;
@@ -84,15 +90,15 @@ export class TestInspectCreateComponent extends TestInspectCommonController impl
     isSerialized: boolean;
     standardRemarkModalValue: any;
     tiToolUsageGridConfiguration: any;
-    parentSerialNumber: any;
+    parentSerialNumber: string;
     isRetest: boolean;
     uniqueId: number;
     siteCodesList: string[];
-    lastSupplier: any;
-    focusId: any;
-    BOMRefDesList: any;
+    lastSupplier: string;
+    focusId: string;
+    BOMRefDesList: SnRefDesignatorDTO[];
     BOMPartRev: any;
-    BOMPartRevList: any;
+    BOMPartRevList: ComponentPartFromBOMDTO[];
     tiBomRefDesSubmitFn: string;
     tiBomPartRevisionSubmitFn: string;
     tiRefDesRowSelected: string | boolean;
@@ -127,12 +133,10 @@ export class TestInspectCreateComponent extends TestInspectCommonController impl
     multiDefectGridConfig: any;
     tiBOMRefDesGridConfiguration: any;
     tiBOMPartRevGridConfiguration: any;
-    $state: any;
     ncCreationDone: boolean;
     operation: any;
     workOrder: any;
     $stateParams: any;
-    findFormLoaded: any;
     lastWorkOrder: any;
     lastPartNumber: any;
     validationWarningMessage: any;
@@ -142,7 +146,6 @@ export class TestInspectCreateComponent extends TestInspectCommonController impl
     isToolsValidationFail: any;
     skipPartValidation: any;
     skipSupplierValidation: any;
-    messageDialogBoxService: any;
     disableRetestCheckbox: boolean;
     hasDestroyedSerial: boolean;
     serialNumbers: any[];
@@ -160,7 +163,6 @@ export class TestInspectCreateComponent extends TestInspectCommonController impl
     selectedRowPartNumber: any;
     partNumberField: boolean;
     gridInstanceTemp: any;
-    $q: any;
     standardTextGridConfig: any;
     standardTextGridData: any;
     BOMPartNumber: any;
@@ -172,11 +174,11 @@ export class TestInspectCreateComponent extends TestInspectCommonController impl
         this.workOrderFindFormComponent.componentSetter(element);
     }
     operationFindForm = new LazyLoadedChildHelper<OperationFindFormComponent>();
-    @ViewChild(WorkOrderFindFormComponent) set operationFindFormComponentInit(element: OperationFindFormComponent) {
+    @ViewChild(OperationFindFormComponent) set operationFindFormComponentInit(element: OperationFindFormComponent) {
         this.operationFindForm.componentSetter(element);
     }
     workOrderOperationStepFind = new LazyLoadedChildHelper<WorkOrderOperationStepsFindFormComponent>();
-    @ViewChild(WorkOrderFindFormComponent) set workOrderOperationStepFindComponentInit(element: WorkOrderOperationStepsFindFormComponent) {
+    @ViewChild(WorkOrderOperationStepsFindFormComponent) set workOrderOperationStepFindComponentInit(element: WorkOrderOperationStepsFindFormComponent) {
         this.workOrderOperationStepFind.componentSetter(element);
     }
     partNumberFindFormComponent = new LazyLoadedChildHelper<PartNumberFindFormComponent>();
@@ -219,6 +221,10 @@ export class TestInspectCreateComponent extends TestInspectCommonController impl
         public notificationService: NotificationService) {
         super('testInspectCreate', domain, tipSharedService, notificationService);
         this.domain.setUserData(this.userData);
+    }
+
+    ngOnInit(): void {
+        super.onInit();
         this.shopDataDisabled = false;
         this.isOperationFail = false;
         this.inspectionQuantity = 0;
@@ -251,13 +257,7 @@ export class TestInspectCreateComponent extends TestInspectCommonController impl
             this.inspectionViewOnly = false;
         }
         this.initAttachSettingsObjects();
-
         this.loadSnSetup();
-
-    }
-
-    ngOnInit(): void {
-        super.onInit();
     }
 
     ngOnDestroy(): void {
@@ -266,6 +266,39 @@ export class TestInspectCreateComponent extends TestInspectCommonController impl
 
     ngAfterViewInit(): void {
 
+    }
+
+    initMiscProperties(): void {
+        this.dataObject = {};
+        this.allSelected = false;
+        this.allowSubmit = false;
+        this.dataObject.serialNumberList = [""];
+        this.dataObject.selectedSerials = [];
+        this.dataObject.component = [];
+        this.dataObject.snSetup = {};
+        this.dataObject.gWorkOrders = {};
+        this.dataObject.operationCustomPopup = {};
+        this.isMultiple = false;
+        this.isSerialized = false;
+        this.dataObject.inspQty = null;
+        this.standardRemarkModalValue = null;
+        this.tiToolUsageGridConfiguration = null;
+        this.parentSerialNumber = null;
+        this.isRetest = false;
+        this.uniqueId = 0;
+        this.siteCodesList = [ "", " ", "  " ];
+        this.lastSupplier = null;
+        this.focusId = null;
+        this.BOMRefDesList = null;
+        this.BOMPartRev = null;
+        this.BOMPartRevList = null;
+        this.tiRefDesRowSelected = false;
+        this.fromGridRefDes = 'false';
+        this.fromGridPartRev = 'false';
+        this.needsFailChain = false;
+        this.dateCodeEntry = {};
+        this.currentDateCodeEntry = {};
+        this.assignedSerialNumbers = [];
     }
 
     loadSnSetup(): void {
@@ -300,9 +333,13 @@ export class TestInspectCreateComponent extends TestInspectCommonController impl
         this.dataObject.isPass = true;
         this.allSelected = false;
         this.allowSubmit = false;
+        this.dataObject.serialNumberList = [""];
         this.dataObject.selectedSerials = [];
         this.dataObject.component = [];
-        this.dataObject.defectCodeList = [];
+        this.dataObject.snSetup = {};
+        this.dataObject.gWorkOrders = {};
+        this.dataObject.operationCustomPopup = {};
+        this.isMultiple = false;
         this.isMultiple = false;
         this.isSerialized = false;
         this.dataObject.inspQty = null;
@@ -395,6 +432,8 @@ export class TestInspectCreateComponent extends TestInspectCommonController impl
             if (data.defectCodeList.length > 0) {
                 this.dataObject.selectedDefectCode = JSON.stringify(data.defectCodeList[0]);
                 this.selectDefectCode();
+            } else {
+                this.setupRedborders();
             }
             // this.isSerialized = data.isSerialized;
             this.showImgPlus = data.snSetup.usingSpecInstructions !== "F";
@@ -414,8 +453,8 @@ export class TestInspectCreateComponent extends TestInspectCommonController impl
             this.updateDataGripdDefectCodeDropDown();
             this.tiBOMRefDesGridConfiguration = this.gettiBOMRefDesGridConfiguration();
             this.tiBOMPartRevGridConfiguration = this.gettiBOMPartRevGridConfiguration();
-            if (this.$state.previousState.name.includes("app.nonconformance") ||
-                this.$state.previousState.name.includes("app.testinspect.testinspectnccreate")) {
+            if (this.uiRouter.globals.current.name.includes("app.nonconformance") ||
+                this.uiRouter.globals.current.name.includes("app.testinspect.testinspectnccreate")) {
                 this.componentDetails = this.domain.currentTestInspection.componentDetails;
                 this.dataObject = this.domain.currentTestInspection.dataObject;
                 this.ncCreationDone = true;
@@ -1500,7 +1539,7 @@ export class TestInspectCreateComponent extends TestInspectCommonController impl
         this.saveCurrentState();
         //this.saveCurrentState();
         $log.info('navigateToCreateNC', [ ncCreateObj, nonconformanceListDto, ncSerial, ipStateData, fromState ]);
-        this.$state.go('app.testinspect.testinspectnccreate', { "data": params });
+        this.uiRouter.stateService.go('app.testinspect.testinspectnccreate', { "data": params });
     }
 
     saveCurrentState(): void {
@@ -2501,7 +2540,6 @@ export class TestInspectCreateComponent extends TestInspectCommonController impl
 
     openWorkOrderOperationStepFindForm(): void {
         if (this.dataObject.workOrder) {
-            this.findFormLoaded.workOrderOperationStepsFindForm = true;
             this.lookUpParams = {
                 'workOrder': this.dataObject.workOrder
             };
@@ -2776,9 +2814,9 @@ export class TestInspectCreateComponent extends TestInspectCommonController impl
                 if (!this.hasCanceledAttachmentBars) {
                     let goingToState = transitionInfo.goingToState;
                     let goingToStateParams = transitionInfo.goingToStateParams;
-                    TipAttachmentBarComponent.cancelAttachmentBars([this.standardRemarkAttachmentComponent, this.resultAttachmentComponent]).then(() => {
+                    TipAttachmentBarComponent.cancelAttachmentBars(this.domain.allAttachmentBarComponents).then(() => {
                         this.hasCanceledAttachmentBars = true;
-                        this.$state.go(goingToState, goingToStateParams);
+                        this.uiRouter.stateService.go(goingToState, goingToStateParams);
                     });
                 } else {
                     setTimeout(() => {

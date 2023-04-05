@@ -325,7 +325,12 @@ export class TestInspectCreateService {
                 "required": false,
                 "invalid":  false,
                 "tooltip":  ""
-            }
+            },
+            "comSn": {
+                "required": true,
+                "invalid":  false,
+                "tooltip":  ""
+            },
         };
     }
 

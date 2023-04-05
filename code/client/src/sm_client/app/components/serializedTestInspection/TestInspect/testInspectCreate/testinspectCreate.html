@@ -171,7 +171,7 @@
                             </dx-html-editor>
                         </div>
                         <div>
-                            <tip-attachment-bar #motdDetailAttachments
+                            <tip-attachment-bar #resultAttachmentComponent
                                 [vari]="vari"
                                 [(settings)]="resultAttachSettings"
                                 (saveAttachmentGrp)="saveResultAttachments($event)">
@@ -217,7 +217,7 @@
                 </div>
             </div>
             <!-- Custom Popup -->
-            <div class="row margin-btn-rows form-horizontal panel panel-default" style="border:1px solid black; margin-bottom: 3px" [hidden]="!showCustom"
+            <div class="row margin-btn-rows form-horizontal panel panel-default" style="border:1px solid black; margin-bottom: 3px" *ngIf="showCustom"
                  id="custumPopupDiv">
                 <div class="col-sm-12">
                     <span>{{dataObject.operationCustomPopup.popupDescription}}</span>
@@ -521,7 +521,7 @@
                 </div>
                 <div class="row">
                     <div class="col-sm-12">
-                        <tip-attachment-bar #standardRemarkAttachments
+                        <tip-attachment-bar #standardRemarkAttachmentComponent
                             [vari]="vari"
                             [(settings)]="standardRemarkAttachSettings">
                         </tip-attachment-bar>
@@ -564,16 +564,16 @@
                     </div>
                     <div class="col-sm-2 text-center" style="margin-top: 100px">
                         <div>
-                            <button style="width:30px" class="btn btn-md btn-sm btn-default" [disabled]="assignedSerialNumbers.length === 1" (click)="snCompletionLeft()"> <i class="fa fa-angle-left"></i></button>
+                            <button style="width:30px" class="btn btn-md btn-sm btn-default" [disabled]="assignedSerialNumbers && assignedSerialNumbers.length === 1" (click)="snCompletionLeft()"> <i class="fa fa-angle-left"></i></button>
                         </div>
                         <div>
-                            <button style="width:30px" class="btn btn-md btn-sm btn-default" [disabled]="assignedSerialNumbers.length === 1" (click)="snCompletionLeftAll()"> <i class="fa fa-angle-double-left"></i></button>
+                            <button style="width:30px" class="btn btn-md btn-sm btn-default" [disabled]="assignedSerialNumbers && assignedSerialNumbers.length === 1" (click)="snCompletionLeftAll()"> <i class="fa fa-angle-double-left"></i></button>
                         </div>
                         <div>
-                            <button style="width:30px" class="btn btn-md btn-sm btn-default" [disabled]="assignedSerialNumbers.length === 1" (click)="snCompletionRight()"> <i class="fa fa-angle-right"></i></button>
+                            <button style="width:30px" class="btn btn-md btn-sm btn-default" [disabled]="assignedSerialNumbers && assignedSerialNumbers.length === 1" (click)="snCompletionRight()"> <i class="fa fa-angle-right"></i></button>
                         </div>
                         <div>
-                            <button style="width:30px" class="btn btn-md btn-sm btn-default" [disabled]="assignedSerialNumbers.length === 1" (click)="snCompletionRightAll()"> <i class="fa fa-angle-double-right"></i></button>
+                            <button style="width:30px" class="btn btn-md btn-sm btn-default" [disabled]="assignedSerialNumbers && assignedSerialNumbers.length === 1" (click)="snCompletionRightAll()"> <i class="fa fa-angle-double-right"></i></button>
                         </div>
                     </div>
                     <div class="col-sm-5">
@@ -586,7 +586,7 @@
                 </div>
                 <div class="row">
                     <div style="padding-top:10px; margin-left:auto;margin-right:auto ;display:block;width:40%">
-                        <label>Serial Number</label><input id="inputAssignedSerial" [disabled]="assignedSerialNumbers.length === 1" ng-keydown="($event.keyCode == 13 || $event.keyCode == 9) && inputSerial()" class="form-control input-sm" type="text"  name="inputAssignedSerial" autocomplete="off"/>
+                        <label>Serial Number</label><input id="inputAssignedSerial" [disabled]="assignedSerialNumbers && assignedSerialNumbers.length === 1" ng-keydown="($event.keyCode == 13 || $event.keyCode == 9) && inputSerial()" class="form-control input-sm" type="text"  name="inputAssignedSerial" autocomplete="off"/>
                     </div>
                 </div>
                 <div class="red-color" *ngIf="hasDestroyedSerial">
@@ -595,7 +595,7 @@
             </div>
             <div class="modal-footer">
                 <button type="button" class="btn btn-sm btn-default" data-dismiss="modal">{{vari[0].CANCEL}}</button>
-                <button type="button" [disabled]="assignedSerialNumbers.length < 1" class="btn btn-sm btn-primary" (click)="clickSubmitSNBeforeValidation()">{{vari[0].OK}}</button>
+                <button type="button" [disabled]="assignedSerialNumbers && assignedSerialNumbers.length < 1" class="btn btn-sm btn-primary" (click)="clickSubmitSNBeforeValidation()">{{vari[0].OK}}</button>
             </div>
         </div>
     </div>
@@ -825,7 +825,7 @@
     </div>
 </div>
 
-<tip-work-order-find-form [lang]="lang" style="z-index: 1070;" *ngIf="workOrderFindFormComponent.componentLoaded" (onOkClicked)="selectWorkOrderFind($event)"></tip-work-order-find-form>
+<tip-work-order-find-form [lang]="vari[0]" style="z-index: 1070;" *ngIf="workOrderFindFormComponent.componentLoaded" (onOkClicked)="selectWorkOrderFind($event)"></tip-work-order-find-form>
 <tip-asset-number-find-form [lang]="vari[0]" *ngIf="findFormLoaded.assetNumber" (onOkClicked)="assetNumberFindFormGridClickOK($event)"></tip-asset-number-find-form>
 <tip-operation-find-form [lang]="vari[0]" [lookupParams]="operationFindFormParams" *ngIf="operationFindForm.componentLoaded" style="z-index: 1090;" (onOkClicked)="selectOperationFind($event)"></tip-operation-find-form>
 <tip-work-order-operation-steps-find-form [lang]="vari[0]" [lookupParams]="lookUpParams" *ngIf="workOrderOperationStepFind.componentLoaded" style="z-index: 1090;" (onOkClicked)="workOrderOperationStepsGridClickOK($event)"></tip-work-order-operation-steps-find-form>

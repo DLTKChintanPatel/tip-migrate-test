@@ -1,10 +1,13 @@
+import { Injectable } from "@angular/core";
 import { EventQueueService } from "src/sm_client/app/appEvent/event.queue.service";
 import { SnSetupDTO } from "src/sm_client/app/common/dataservice/dto/snSetupDTO.model";
 import { snSetupResponseDTO } from "src/sm_client/app/common/dataservice/dto/snSetupResponseDTO.model";
 import { TipAttachmentBarComponent } from "../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
 
 export type TestInspectEvents = "";
-
+@Injectable({
+    providedIn: "root"
+})
 export class TestInspectDomain extends EventQueueService<TestInspectEvents,any> implements DomainInterface {
     userData: any;
     currentTestInspection: any;
