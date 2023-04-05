@@ -22,7 +22,7 @@ export const dataServiceProvider = getService('dataService', DataService);
 export const messageDialogBoxServiceProvider = getService('messageDialogBoxService', MessageDialogBoxService);
 export const notificationServiceProvider = getService('notificationService', NotificationService);
 
-export const tcDetailServiceProvider = getService('tcDetailService', TcDetailService);
+// export const tcDetailServiceProvider = getService('tcDetailService', TcDetailService);
 
 // this list will contain all the angular js services that are not screen-specific but used by all as global service
 // Please remove once migration done.
@@ -35,6 +35,6 @@ export const commonAJSProviders = [dataServiceProvider, messageDialogBoxServiceP
 // Instructions:
 // Please remove once migration done.
 // Also it is recommended to put a comment besides each provider added into list to explain the reason and dependents
-export const sharedAJSProviders = [ 
-  tcDetailServiceProvider
+export const sharedAJSProviders = [
+  // tcDetailServiceProvider
 ];
