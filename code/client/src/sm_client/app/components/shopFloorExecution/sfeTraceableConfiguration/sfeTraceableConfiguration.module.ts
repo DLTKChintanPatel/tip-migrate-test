@@ -1,6 +1,7 @@
 import { CommonModule } from "@angular/common";
 import { NgModule } from "@angular/core";
 import { FormsModule } from "@angular/forms";
+import { SfeTcManageIndentureModule } from "./sfeTcManageIndenture/sfeTcManageIndenture.module";
 import { UIRouterModule } from "@uirouter/angular";
 import { TipDownloadFileModule } from "../../tipBasicComponents/tip-download-file/tip-download-file.module";
 import { SfeTcDetailModule } from "./sfeTcDetail/sfeTcDetail.module";
@@ -13,6 +14,7 @@ import { SfeTcDeviceApprovalModule } from "./sfeDeviceApproval/sfeDeviceApproval
     imports: [
         FormsModule,
         CommonModule,
+        SfeTcManageIndentureModule,
         TipDownloadFileModule,
         SfeTcMassDataEntryModule,
         SfeTcListModule,
