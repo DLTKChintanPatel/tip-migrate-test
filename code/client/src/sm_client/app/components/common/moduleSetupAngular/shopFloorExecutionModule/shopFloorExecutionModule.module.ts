@@ -21,6 +21,5 @@ import { ShopFloorExecutionModuleComponent } from "./shopFloorExecutionModule.co
     ]
 })
 
-
 class ShopFloorExecutionModuleModule { }
 export {ShopFloorExecutionModuleModule }

@@ -36,15 +36,12 @@ export class ShopFloorExecutionModuleComponent {
         this.vari = this.tipSharedService.dataService.returnLanguage();
         this.messageDialogBoxService = messageDialogBoxService;
 
-
         if (this.userData.menuAccessMap.ACfrmAcAccessSetup318.accessType == "E") {
             this.viewOnlyUser = false;
         } else {
             this.viewOnlyUser = true;
         }
     }
-
-    
 
     processDataFromResponse(data) {
         if (!data.sfePwadmin) {
@@ -102,16 +99,13 @@ export class ShopFloorExecutionModuleComponent {
         return shopFloorExecution;
     }
 
-    initializeData() {
+    initializeData(): Promise<any> {
 
         let params: ModuleSetupRequestDTO = {
             securityGroup: this.securityGroup,
             businessUnit: this.userData.businessUnit,
             moduleType: this.selectedModule
         };
-
-
-
         return firstValueFrom(this.shopFloorExecutionModuleService.getModuleSetupDataForSFE(params)).then(data => {
             if (data.message) {
                 this.showWarningMessage(data.message);
@@ -120,11 +114,10 @@ export class ShopFloorExecutionModuleComponent {
                 this.shopFloorExecution = data.sfePwadmin;                         
             }
         });
-
         
     }
 
-    toggleAllowViewAlWorkOrder() {
+    toggleAllowViewAlWorkOrder(): void {
         /**  dx-check-box updates value of allowViewallWorkOrderTime AFTER click is processed. So we check for true
         /   to toggle allowClockOffOtherUser to false.
         */
@@ -133,22 +126,21 @@ export class ShopFloorExecutionModuleComponent {
         }
     }
 
-    performUpdate() {
+    performUpdate(): void {
 
         let requestShopFloorExecution = this.processRequestForSave(lodash.cloneDeep(this.shopFloorExecution));
         let params = {
             "sfePwadmin": requestShopFloorExecution
         };
 
-        
         this.shopFloorExecutionModuleService.saveOrUpdateShopFloorExecutionModule(params).subscribe(data => {
-            if (data) { // todo: check for data.sfePwadmin
+            if (data) {
                 hideModal(this.shopFloorExecutionModule.nativeElement);
             }
         });
     }
 
-    showWarningMessage(keyFori18nTranslation) {
+    showWarningMessage(keyFori18nTranslation): void {
         let translatedi18nPropertyValue = keyFori18nTranslation.trim();
         if (this.vari[0][translatedi18nPropertyValue]) {
             translatedi18nPropertyValue = this.vari[0][translatedi18nPropertyValue];
