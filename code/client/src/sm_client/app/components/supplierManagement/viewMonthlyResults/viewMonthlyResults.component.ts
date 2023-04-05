@@ -7,7 +7,7 @@ import { ViewMonthlyResultsCommonController } from "./viewMonthlyResultsCommon.c
 import { ViewMonthlyResultsDomain } from "./viewMonthlyResults.domain";
 import { ViewMonthlyResultsService } from "./viewMonthlyResults.service";
 import { TabInfo } from "../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.types";
-import { MessageDialogBoxAngularService } from "../../messageDialogBoxAngular/messageDialogBoxAngular.service";
+import MessageDialogBoxService from "../../messageDialogBox/messageDialogBox.service";
 
 @Component({
     selector: 'view-monthly-results',
@@ -18,19 +18,19 @@ export class ViewMonthlyResults extends ViewMonthlyResultsCommonController imple
     viewMonthlyResultsService: ViewMonthlyResultsService;
     dataService: DataService;
     domain: ViewMonthlyResultsDomain;
-    messageDialogBoxAngularService: MessageDialogBoxAngularService;
+    messageDialogBoxService: MessageDialogBoxService;
     uiRouter: UIRouter;
     vari: any[];
     userCanEdit: boolean;
 
     constructor(viewMonthlyResultsService: ViewMonthlyResultsService, dataService: DataService, viewMonthlyResultsDomain: ViewMonthlyResultsDomain,
-                messageDialogBoxAngularService: MessageDialogBoxAngularService, uiRouter: UIRouter, tipSharedService: TipSharedService) {
+                messageDialogBoxService: MessageDialogBoxService, uiRouter: UIRouter, tipSharedService: TipSharedService) {
         super("viewMonthlyResults", dataService, uiRouter, viewMonthlyResultsDomain, tipSharedService, viewMonthlyResultsService);
         
         this.viewMonthlyResultsService = viewMonthlyResultsService;
         this.dataService = dataService;
         this.domain = viewMonthlyResultsDomain;
-        this.messageDialogBoxAngularService = messageDialogBoxAngularService;
+        this.messageDialogBoxService = messageDialogBoxService;
         this.uiRouter = uiRouter;
         this.vari = this.dataService.languageObject;
 

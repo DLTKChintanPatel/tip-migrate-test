@@ -128,7 +128,7 @@ export class RiSelectSI extends  ReceivingInspectionCommonController implements 
                // this.parentscope[this.okfunction](row);
                 this.okfunction.emit(row);
             } else {
-                this.tipSharedService.messageDialogBoxAngularService.show(this.getVariMessage('RECEIVER_QUANTITY_GREATER_THAN_SI_QUANTITY'), this.enums.MESSAGE_DIALOG_BOX.YESNO).then(choice => {
+                this.tipSharedService.messageDialogBoxService.show(this.getVariMessage('RECEIVER_QUANTITY_GREATER_THAN_SI_QUANTITY'), this.enums.MESSAGE_DIALOG_BOX.YESNO).then(choice => {
                     if (choice == this.enums.MESSAGE_DIALOG_BOX.YES) {
                       //this.parentscope[this.okfunction](row);
                       this.okfunction.emit(row);

@@ -91,7 +91,7 @@ export class FmeTypeRelProcessReportComponent extends FmeTypeCommonController im
             };
             this.relationService.getFmeProcessReportList(params).subscribe(data => {
                 if (data.message) {
-                    this.tipSharedService.messageDialogBoxAngularService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
+                    this.tipSharedService.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
                     if (data.fmeProcessReportList != null) {
                         this.processReportList = data.fmeProcessReportList;
@@ -115,7 +115,7 @@ export class FmeTypeRelProcessReportComponent extends FmeTypeCommonController im
             };
             this.relationService.getRelationRecordList(params).subscribe(data => {
                 if (data.message) {
-                    this.tipSharedService.messageDialogBoxAngularService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
+                    this.tipSharedService.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
                     if (data.fmeTypeReportTypeRelList != null) {
                         this.gridData = data.fmeTypeReportTypeRelList;
@@ -200,7 +200,7 @@ export class FmeTypeRelProcessReportComponent extends FmeTypeCommonController im
         if (params.fmeTypeReportTypeRelRecord.fmeRptType) {
             this.relationService.updateSaveRelationRecord(params).subscribe(data => {
                 if (data.message) {
-                    this.tipSharedService.messageDialogBoxAngularService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
+                    this.tipSharedService.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
                     let index = this.gridData.indexOf(this.selectedRelation);
                     if (index != -1) {
@@ -211,12 +211,12 @@ export class FmeTypeRelProcessReportComponent extends FmeTypeCommonController im
                 }
             });
         } else {
-            this.tipSharedService.messageDialogBoxAngularService.show(this.getVariMessage("PLEASE_ENTER_A_VALUE_BEFORE_CONTINUING"), this.enums.MESSAGE_DIALOG_BOX.OK);
+            this.tipSharedService.messageDialogBoxService.show(this.getVariMessage("PLEASE_ENTER_A_VALUE_BEFORE_CONTINUING"), this.enums.MESSAGE_DIALOG_BOX.OK);
         }
     }
 
     openDeleteRelationConfirmation() {
-        this.tipSharedService.messageDialogBoxAngularService.show(this.vari[0].DELETE_RECORD_CONFIRM, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
+        this.tipSharedService.messageDialogBoxService.show(this.vari[0].DELETE_RECORD_CONFIRM, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
             if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                 this.deleteRelation();
             }
@@ -230,7 +230,7 @@ export class FmeTypeRelProcessReportComponent extends FmeTypeCommonController im
         };
         this.relationService.deleteRelationRecord(params).subscribe(data => {
             if (data.message) {
-                this.tipSharedService.messageDialogBoxAngularService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
+                this.tipSharedService.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
                 this.removeFromRelationGrid();
             }

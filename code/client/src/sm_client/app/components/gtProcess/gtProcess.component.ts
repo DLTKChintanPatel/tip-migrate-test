@@ -7,7 +7,7 @@ import {GtProcessService} from './gtProcess.service';
 import {GtProcessDomain} from './gtProcess.domain';
 import DataService from '../../common/dataservice/dataService';
 import $log from 'hlog';
-import { MessageDialogBoxAngularService } from '../messageDialogBoxAngular/messageDialogBoxAngular.service';
+import MessageDialogBoxService from '../messageDialogBox/messageDialogBox.service';
 import { GtProcessCommonController } from './gtProcessCommon.controller';
 import { TipDownloadFileComponent } from '../tipBasicComponents/tip-download-file/tip-download-file.component';
 import { GridHelper } from '../tipBasicComponents/grid/gridHelper.util';
@@ -23,7 +23,7 @@ export class GtProcess extends GtProcessCommonController implements OnInit, OnDe
     dataService: DataService;
     vari: any[];
     domain: GtProcessDomain;
-    messageDialogBoxService: MessageDialogBoxAngularService;
+    messageDialogBoxService: MessageDialogBoxService;
     uiRouter: UIRouter;
     @ViewChild(TipDownloadFileComponent) tipDownloadFileComponent: TipDownloadFileComponent;
     @ViewChild('procedureList') procedureListGridComponent: GridComponent;
@@ -32,7 +32,7 @@ export class GtProcess extends GtProcessCommonController implements OnInit, OnDe
     constructor(gtProcessDomain: GtProcessDomain, tipSharedService: TipSharedService,public gtProcessService: GtProcessService, public notificationService: NotificationService) {
         super("gtProcess", tipSharedService.dataService, tipSharedService.uiRouter, tipSharedService, gtProcessService, gtProcessDomain, notificationService);
         this.domain = gtProcessDomain;
-        this.messageDialogBoxService = this.tipSharedService.messageDialogBoxAngularService;
+        this.messageDialogBoxService = this.tipSharedService.messageDialogBoxService;
     }
 
     ngOnInit(): void {

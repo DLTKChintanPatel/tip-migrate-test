@@ -194,7 +194,7 @@ export class IpMainSerialComponent extends IpMainCommonController implements OnI
             if (data.serialList && data.serialList.length > 0) {
                 let warningMessage = this.vari[0].NO_USE_SERIALS;
                 warningMessage = warningMessage.replace("%1%", data.serialList);
-                this.tipSharedService.messageDialogBoxAngularService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 this.cancelSerialChanges();
             } else {
                 this.domain.inspectDetails.serialList = (this.domain.inspectDetails.assignedSerialNumbers.map(serial => {
@@ -305,7 +305,7 @@ export class IpMainSerialComponent extends IpMainCommonController implements OnI
             this.traceBySerialGridComponent.getGridInstance().refresh();
         
         } else {
-            this.tipSharedService.messageDialogBoxAngularService.show(this.getVariMessage("PLEASE_SELECT_THE_SERIAL_NUMBER"), this.enums.MESSAGE_DIALOG_BOX.OK);
+            this.tipSharedService.messageDialogBoxService.show(this.getVariMessage("PLEASE_SELECT_THE_SERIAL_NUMBER"), this.enums.MESSAGE_DIALOG_BOX.OK);
         }
     }
 
@@ -349,7 +349,7 @@ export class IpMainSerialComponent extends IpMainCommonController implements OnI
 
     validateTraceBySerial(): void {
         if (this.traceBySerialGridData.length < this.domain.inspectDetails.ipRec.lotQty) {
-            this.tipSharedService.messageDialogBoxAngularService.show(this.getVariMessage("SERIAL_NUMS_LESS_THAN_LOT"), this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
+            this.tipSharedService.messageDialogBoxService.show(this.getVariMessage("SERIAL_NUMS_LESS_THAN_LOT"), this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                     this.setSerialNumbersForCreateIP();
                 } else {
@@ -357,7 +357,7 @@ export class IpMainSerialComponent extends IpMainCommonController implements OnI
                 }
             });
         } else if (this.traceBySerialGridData.length > this.domain.inspectDetails.ipRec.lotQty) {
-            this.tipSharedService.messageDialogBoxAngularService.show(this.getVariMessage("SERIAL_NUMS_CANNOT_BE_GREATER_THAN_LOT_QTY"), this.enums.MESSAGE_DIALOG_BOX.OK).then(response => {
+            this.tipSharedService.messageDialogBoxService.show(this.getVariMessage("SERIAL_NUMS_CANNOT_BE_GREATER_THAN_LOT_QTY"), this.enums.MESSAGE_DIALOG_BOX.OK).then(response => {
                 if (response == this.enums.MESSAGE_DIALOG_BOX.OK) {
                    showModal("#traceBySerial");
                 } else {
@@ -401,7 +401,7 @@ export class IpMainSerialComponent extends IpMainCommonController implements OnI
         this.ipMainSerialService.saveIpIdent(params).subscribe(data => {
             if (data.message) {
                 let warningMessage = this.getVariMessage(data.message);
-                this.tipSharedService.messageDialogBoxAngularService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
                 this.domain.inspectDetails = data;
                 this.domain.origDetails = lodash.cloneDeep(this.domain.inspectDetails)
@@ -434,7 +434,7 @@ export class IpMainSerialComponent extends IpMainCommonController implements OnI
                 $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
                     let warningMessage = this.vari[0].SAVE_DATA_WARNING;
-                    this.tipSharedService.messageDialogBoxAngularService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                    this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                     return false;
                 }
                 break;

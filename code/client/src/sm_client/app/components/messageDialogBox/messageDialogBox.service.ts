@@ -3,14 +3,14 @@ import { Injectable } from "@angular/core";
 import { BsModalRef, BsModalService, ModalOptions } from 'ngx-bootstrap/modal';
 
 import DataService from '../../common/dataservice/dataService';
-import { MessageDialogBoxAngular } from './messageDialogBoxAngular.component';
+import { MessageDialogBox } from './messageDialogBox.component';
 import { AngularDataService } from '../../common/dataservice/angularDataService.service';
 
 @Injectable({
     providedIn: 'root',
 })
 
-export class MessageDialogBoxAngularService {
+export default class MessageDialogBoxService {
     
     bsModalRef?: BsModalRef;
     vari: any[];
@@ -34,7 +34,7 @@ export class MessageDialogBoxAngularService {
                 vari: this.vari,
             };
 
-            this.bsModalRef = this.modalService.show(MessageDialogBoxAngular, {
+            this.bsModalRef = this.modalService.show(MessageDialogBox, {
                 keyboard: true,
                 ignoreBackdropClick: false,
                 animated: false,

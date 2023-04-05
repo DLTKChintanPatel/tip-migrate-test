@@ -1,4 +1,4 @@
-import { MessageDialogBoxAngularService } from './../../messageDialogBoxAngular/messageDialogBoxAngular.service';
+import MessageDialogBoxService from './../../messageDialogBox/messageDialogBox.service';
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import BaseComponentController from "../../baseComponent.controller"
 import { MESSAGE_DIALOG_BOX } from '../../common/enums-angular';
@@ -15,7 +15,7 @@ import $log from 'hlog';
 
 export class RiCommonCriteriaCommonController extends BaseComponentController {
 
-    messageDialogBoxService: MessageDialogBoxAngularService
+    messageDialogBoxService: MessageDialogBoxService
     displayToleranceWarning: boolean;
 
     constructor(public name: string, public domain: RiCommonCriteriaDomain, 
@@ -23,7 +23,7 @@ export class RiCommonCriteriaCommonController extends BaseComponentController {
 		
         super(name, tipSharedService.dataService, tipSharedService.uiRouter, domain, tipSharedService);
 
-        this.messageDialogBoxService = tipSharedService.messageDialogBoxAngularService;
+        this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
 
 	}
 

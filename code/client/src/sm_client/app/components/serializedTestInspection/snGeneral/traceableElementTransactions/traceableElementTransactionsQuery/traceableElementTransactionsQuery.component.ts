@@ -12,7 +12,7 @@ import BaseComponentController from 'src/sm_client/app/components/baseComponent.
 import { GenericCodeMaintenanceQueryComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQuery.component';
 import { CODE_MAINTENANCE_TABS, MESSAGE_DIALOG_BOX } from 'src/sm_client/app/components/common/enums-angular';
 import { dateToFrmtDate } from 'src/sm_client/app/utils/dateUtils';
-import { MessageDialogBoxAngularService } from 'src/sm_client/app/components/messageDialogBoxAngular/messageDialogBoxAngular.service';
+import MessageDialogBoxService from 'src/sm_client/app/components/messageDialogBox/messageDialogBox.service';
 import { TraceElemTransactionsQueryRequestDTO } from 'src/sm_client/app/common/dataservice/dto/traceElemTransactionsQueryRequestDTO.model';
 import lodash from 'lodash';
 import { PartNumberFindFormComponent, PartNumberFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/partNumberFindForm/partNumberFindForm.component';
@@ -44,7 +44,7 @@ export class TraceableElementTransactionsQuery extends BaseComponentController i
     dataService: DataService;
     vari: any[];
     domain: TraceableElementTransactionsDomain;
-    messageDialogBoxAngularService: MessageDialogBoxAngularService;
+    messageDialogBoxService: MessageDialogBoxService;
     uiRouter: UIRouter;
     partNumberMRUValues: string[];
     workOrderMRUValues: string[];
@@ -132,7 +132,7 @@ export class TraceableElementTransactionsQuery extends BaseComponentController i
         this.traceableElementTransactionsQueryService = traceableElementTransactionsQueryService;
         this.dataService = tipSharedService.dataService;
         this.domain = traceableElementTransactionsDomain;
-        this.messageDialogBoxAngularService = tipSharedService.messageDialogBoxAngularService;
+        this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
         this.uiRouter = tipSharedService.uiRouter;
         this.vari = this.dataService.languageObject;
     }
@@ -259,7 +259,7 @@ export class TraceableElementTransactionsQuery extends BaseComponentController i
         this.traceableElementTransactionsQueryService.getTraceElemTransactionsQueryResult(params).subscribe(data =>{
             if (data.message) {
                 this.warningMessage = data.message;
-                this.messageDialogBoxAngularService.show(this.warningMessage, MESSAGE_DIALOG_BOX.OK);
+                this.messageDialogBoxService.show(this.warningMessage, MESSAGE_DIALOG_BOX.OK);
             } else {
                 this.domain.clear();
                 this.domain.gridSettings = {};

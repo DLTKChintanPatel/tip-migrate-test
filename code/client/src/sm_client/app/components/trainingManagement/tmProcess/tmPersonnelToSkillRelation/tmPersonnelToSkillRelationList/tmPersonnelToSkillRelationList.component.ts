@@ -223,7 +223,7 @@ export class TmPersonnelToSkillRelationListComponent extends TmPersonnelToSkillR
             $log.info(`queryPersonnelToSkillRel received: ${new Date().getTime() - this.domain.startMs}`);
             if (data.message && !this.isMessageTypeInfo(data.message, data.messageType)) {
                 this.warningMessage = data.message;
-                this.tipSharedService.messageDialogBoxAngularService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
                 this.domain.clear();
                 // this.domain.headerFlagsReset();

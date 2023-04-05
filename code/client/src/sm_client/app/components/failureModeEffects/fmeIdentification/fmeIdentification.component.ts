@@ -141,7 +141,7 @@ export class FmeIdentificationComponent extends FailureModeEffectsCommonControll
 
     ngOnInit(): void {
         super.onInit();
-        this.messageDialogBoxService = this.tipSharedService.messageDialogBoxAngularService;
+        this.messageDialogBoxService = this.tipSharedService.messageDialogBoxService;
         this.findFormLoaded = {};
         this.isFromUIConfig = false;
         if (this.tipSharedService.stateInfoService.getCurrentState().includes('fmetypeuiconfig')) {

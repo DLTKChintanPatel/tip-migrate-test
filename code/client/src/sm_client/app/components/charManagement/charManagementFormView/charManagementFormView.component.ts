@@ -30,7 +30,7 @@ import { TipAdminUiDrawerComponent } from '../../tipBasicComponents/tip-admin-ui
 import { CharManagementService } from '../charManagement.service';
 import { RiSpecificCriteriaFormView } from '../../riAdministration/riSpecificCriteria/riSpecificCriteriaFormView/riSpecificCriteriaFormView.component';
 import { SpecificCriteriaFormView } from '../../codeMaintenance/specificCriteria/specificCriteriaFormView/specificCriteriaFormView.component';
-import { MessageDialogBoxAngularService } from '../../messageDialogBoxAngular/messageDialogBoxAngular.service';
+import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
 import { GCharMngmntBubbles } from 'src/sm_client/app/common/dataservice/domain/gCharMngmntBubbles.model';
 import { CleanUpEvents, StateTransitionInfo } from '../../baseComponent.controller';
 import { CharManagementDataRequestDTO } from 'src/sm_client/app/common/dataservice/dto/charManagementDataRequestDTO.model';
@@ -54,7 +54,7 @@ export class CharManagementFormView extends CharManagementCommonController imple
     charManagementFormViewService: CharManagementFormViewService;
     dataService: DataService;
     domain: CharManagementDomain;
-    messageDialogBoxService: MessageDialogBoxAngularService;
+    messageDialogBoxService: MessageDialogBoxService;
     uiRouter: UIRouter;
     vari: any[];
     readOnly: boolean;
@@ -250,7 +250,7 @@ export class CharManagementFormView extends CharManagementCommonController imple
         this.charManagementFormViewService = charManagementFormViewService;
         this.domain = charManagementDomain;
         this.dataService = tipSharedService.dataService;
-        this.messageDialogBoxService = tipSharedService.messageDialogBoxAngularService;;
+        this.messageDialogBoxService = tipSharedService.messageDialogBoxService;;
         $log.info("CharManagementFormViewController");
         this.charManagementFormViewService = charManagementFormViewService;
         this.charManagementDomain = charManagementDomain;

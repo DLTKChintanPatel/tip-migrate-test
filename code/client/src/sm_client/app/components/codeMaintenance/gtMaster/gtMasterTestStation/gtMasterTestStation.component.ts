@@ -692,7 +692,7 @@ export class GtMasterTestStationComponent extends GtMasterCommonController imple
             this.LocationGridkey = dataGrid.getKeyByRowIndex(rowIndex);
             this.setSubToolNumData(this.assetNumberList[index]);
         } else {
-            this.tipSharedService.messageDialogBoxAngularService.show(this.getVariMessage("PLEASE_ENTER_A_VALID_ASSET_NUMBER"), this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
+            this.tipSharedService.messageDialogBoxService.show(this.getVariMessage("PLEASE_ENTER_A_VALID_ASSET_NUMBER"), this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
                 dataGrid.focus(cellElement);
                 dataGrid.editCell(rowIndex, "subToolNum");
             });

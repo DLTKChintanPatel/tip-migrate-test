@@ -140,7 +140,7 @@ export class BusinessUnitSetupCommonController extends BaseComponentController {
         let warningYesNoMessage = this.vari[0].CONFIRM_BU_DELETE;
         this.softWarningMessageClickYes = this.deleteRecord;
         this.softWarningMessageClickNo = null;
-        this.tipSharedService.messageDialogBoxAngularService.show(warningYesNoMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(res => {
+        this.tipSharedService.messageDialogBoxService.show(warningYesNoMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(res => {
             if(res === this.enums.MESSAGE_DIALOG_BOX.YES) {
                 this.softWarningMessageClickYes();
             } 
@@ -162,7 +162,7 @@ export class BusinessUnitSetupCommonController extends BaseComponentController {
 
         this.businessUnitSetupService.saveOrUpdateBusinessUnit(params).subscribe(data =>{
             if (data.message) {
-                this.tipSharedService.messageDialogBoxAngularService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
+                this.tipSharedService.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
                 // this.domain.businessUnitList = [];
                 this.domain.businessUnitList.splice(this.domain.currentRecordIndex, 1);
@@ -184,7 +184,7 @@ export class BusinessUnitSetupCommonController extends BaseComponentController {
     autoClockOnPromptBeforeSave() {
         if (this.domain.currentBuRecord.gBusinessUnitExt.sfeClockOnAutoPrompt == 'F' && this.domain.toggledAutoClock) {
             this.warningMessage = this.vari[0].SFE_AUTO_CLOCK_DISABLED;
-            this.tipSharedService.messageDialogBoxAngularService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then((res) => {
+            this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then((res) => {
                 if (res == this.enums.MESSAGE_DIALOG_BOX.YES) {
                     this.saveData();
                 } else {
@@ -203,7 +203,7 @@ export class BusinessUnitSetupCommonController extends BaseComponentController {
     // save data
     saveData() {
         if (!this.domain.currentBuRecord.businessUnit || (this.domain.newRec && this.domain.currentBuRecord.businessUnit.length < 3)) {
-            this.tipSharedService.messageDialogBoxAngularService.show(this.vari[0].PLEASE_ENTER_VALID_BUSINESS_UNIT, this.enums.MESSAGE_DIALOG_BOX.OK);
+            this.tipSharedService.messageDialogBoxService.show(this.vari[0].PLEASE_ENTER_VALID_BUSINESS_UNIT, this.enums.MESSAGE_DIALOG_BOX.OK);
             return;
         }
 
@@ -238,7 +238,7 @@ export class BusinessUnitSetupCommonController extends BaseComponentController {
 
             this.businessUnitSetupService.saveOrUpdateBusinessUnit(params).subscribe(data =>{
                 if (data.message) {
-                    this.tipSharedService.messageDialogBoxAngularService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
+                    this.tipSharedService.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
                     if (data.businessUnitObj) {
                         // this.useHistory = false
@@ -319,7 +319,7 @@ export class BusinessUnitSetupCommonController extends BaseComponentController {
         if (this.addBusinessUnit.businessUnit != null && this.addBusinessUnit.businessUnit != "") {
             if (this.addBusinessUnit.buType == "CHILD" && this.addBusinessUnit.parentBu == "") {
                 let warningMessage = this.vari[0].PLEASE_ENTER_A_BUSINESS_UNIT_BEFORE_CONTINUING;
-                this.tipSharedService.messageDialogBoxAngularService.show(warningMessage,this.enums.MESSAGE_DIALOG_BOX.OK);
+                this.tipSharedService.messageDialogBoxService.show(warningMessage,this.enums.MESSAGE_DIALOG_BOX.OK);
             } else if (this.addBusinessUnit.buType != "MASTER") {
                 hideModal("#buCreateModal");
                 this.selectToolType();
@@ -329,7 +329,7 @@ export class BusinessUnitSetupCommonController extends BaseComponentController {
             }
         } else {
             let warningMessage = this.vari[0].PLEASE_ENTER_A_BUSINESS_UNIT_BEFORE_CONTINUING;
-            this.tipSharedService.messageDialogBoxAngularService.show(warningMessage,this.enums.MESSAGE_DIALOG_BOX.OK);
+            this.tipSharedService.messageDialogBoxService.show(warningMessage,this.enums.MESSAGE_DIALOG_BOX.OK);
         }
     }
 
@@ -342,7 +342,7 @@ export class BusinessUnitSetupCommonController extends BaseComponentController {
 
         this.businessUnitSetupService.getToolForBuCreate(params).subscribe(data =>{
             if (data.message) {
-                this.tipSharedService.messageDialogBoxAngularService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
+                this.tipSharedService.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
                 this.createToolSelect = data.toolType;
                 this.gridGtContainer = "gridGtContainer";
@@ -406,7 +406,7 @@ export class BusinessUnitSetupCommonController extends BaseComponentController {
         };
         this.businessUnitSetupService.getBusinessUnitHistory(params).subscribe(data => {
             if (data.message) {
-                this.tipSharedService.messageDialogBoxAngularService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
+                this.tipSharedService.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
                 if (data.businessUnitList) {
                     this.domain.businessUnitList = data.businessUnitList;
@@ -423,7 +423,7 @@ export class BusinessUnitSetupCommonController extends BaseComponentController {
     getBusinessUnitList() {
         this.businessUnitSetupService.getAllBusinessUnitList().subscribe(data => {
             if (data.message) {
-                this.tipSharedService.messageDialogBoxAngularService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
+                this.tipSharedService.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
                 if (data.businessUnitList) {
                     this.domain.businessUnitList = data.businessUnitList;
@@ -440,7 +440,7 @@ export class BusinessUnitSetupCommonController extends BaseComponentController {
     changeState(event: any) {
         if (!this.domain.saveDataDisable) {
             event.preventDefault();
-            this.tipSharedService.messageDialogBoxAngularService.show(this.getVariMessage('SAVE_DATA_WARNING'), this.enums.MESSAGE_DIALOG_BOX.OK);
+            this.tipSharedService.messageDialogBoxService.show(this.getVariMessage('SAVE_DATA_WARNING'), this.enums.MESSAGE_DIALOG_BOX.OK);
         }
     }
 

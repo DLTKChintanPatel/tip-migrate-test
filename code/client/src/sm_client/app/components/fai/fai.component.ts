@@ -201,7 +201,7 @@ export class FaiComponent extends FaiCommonController implements OnInit, OnDestr
                 } else {
                     this.faiWarningMessage = data.message;
                 }
-                this.tipSharedService.messageDialogBoxAngularService.show(this.faiWarningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                this.tipSharedService.messageDialogBoxService.show(this.faiWarningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
                 let fai = data;
                 if ( fai.ipFirstReceiptPk ) {
@@ -219,7 +219,7 @@ export class FaiComponent extends FaiCommonController implements OnInit, OnDestr
                         }
                     }
                 } else {
-                    this.tipSharedService.messageDialogBoxAngularService.show(this.vari[0].DELETE_FAILED, this.enums.MESSAGE_DIALOG_BOX.OK);
+                    this.tipSharedService.messageDialogBoxService.show(this.vari[0].DELETE_FAILED, this.enums.MESSAGE_DIALOG_BOX.OK);
                 }
             }
         });

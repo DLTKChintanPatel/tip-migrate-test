@@ -301,7 +301,7 @@ export class LogEventsViewEventComponent extends LogEventsCommonController imple
             for (let i = 0; i < selectedElements.length; i++) {
                 let duplicateElement = this.lookUpUIElementById.get(selectedElements[i].elementId);
                 if (duplicateElement) {
-                    this.tipSharedService.messageDialogBoxAngularService.show(this.getVariMessage("DUPLICATE_DATA_SEGMENT_IN_TAB"), this.enums.MESSAGE_DIALOG_BOX.OK);
+                    this.tipSharedService.messageDialogBoxService.show(this.getVariMessage("DUPLICATE_DATA_SEGMENT_IN_TAB"), this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
                     let newElementToAdd: TipQaUiElement = {};
                     newElementToAdd = this.prepareElementToDisplay(selectedElements[i], true);
@@ -456,7 +456,7 @@ export class LogEventsViewEventComponent extends LogEventsCommonController imple
                 if (this.validCustomaData) {
                     this.logEventsViewEventService.createLogEvent(params).subscribe(data => {
                         if (data.message) {
-                            this.tipSharedService.messageDialogBoxAngularService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
+                            this.tipSharedService.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
                                 setTimeout(() => {
                                     switch (data.message) {
                                         case "PLEASE_FILL_IN_ALL_REQUIRED_FIELDS": {
@@ -500,7 +500,7 @@ export class LogEventsViewEventComponent extends LogEventsCommonController imple
             if (element.isCustomElement) {
                 if (element.isRequired && (isNullOrEmpty(this.customElementData[element.elementId]))) {
                     this.validCustomaData = false;
-                    this.tipSharedService.messageDialogBoxAngularService.show(this.vari[0].PLEASE_FILL_IN_ALL_REQUIRED_FIELDS, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
+                    this.tipSharedService.messageDialogBoxService.show(this.vari[0].PLEASE_FILL_IN_ALL_REQUIRED_FIELDS, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
                         setTimeout(() => {
                             this.doFocus(element.elementId);
                             return false;
@@ -607,7 +607,7 @@ export class LogEventsViewEventComponent extends LogEventsCommonController imple
             $log.info("UI Layout save obj:", params);
             super.saveUILayout(params).then(result => {
                 if (result.message) {
-                    this.tipSharedService.messageDialogBoxAngularService.show(this.getVariMessage('ERROR_SAVING_UI_LAYOUT') + ' ' + this.getVariMessage(result.message), this.enums.MESSAGE_DIALOG_BOX.OK);
+                    this.tipSharedService.messageDialogBoxService.show(this.getVariMessage('ERROR_SAVING_UI_LAYOUT') + ' ' + this.getVariMessage(result.message), this.enums.MESSAGE_DIALOG_BOX.OK);
                 }
                 this.refreshUiConfig();
             });
@@ -1087,7 +1087,7 @@ export class LogEventsViewEventComponent extends LogEventsCommonController imple
                     } else {
                         this.record.partNumber = null;
                         this.record.partDesc = null;
-                        return this.tipSharedService.messageDialogBoxAngularService.show(this.getVariMessage('PART_NUMBER_IS_NOT_TRACEABLE_BY_SERIAL_NUMBER').replace('%1%', data.itemMaster.partNumber), this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
+                        return this.tipSharedService.messageDialogBoxService.show(this.getVariMessage('PART_NUMBER_IS_NOT_TRACEABLE_BY_SERIAL_NUMBER').replace('%1%', data.itemMaster.partNumber), this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
                             setTimeout(() => {
                                 this.doFocus("fromElse");
                             }, 100);
@@ -1098,7 +1098,7 @@ export class LogEventsViewEventComponent extends LogEventsCommonController imple
                     let savedPartNumber = this.record.partNumber;
                     this.record.partNumber = null;
                     this.record.partDesc = null;
-                    return this.tipSharedService.messageDialogBoxAngularService.show(this.getVariMessage('PART_NUMBER_DOES_NOT_EXIST').replace('%1%', savedPartNumber), this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
+                    return this.tipSharedService.messageDialogBoxService.show(this.getVariMessage('PART_NUMBER_DOES_NOT_EXIST').replace('%1%', savedPartNumber), this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
                         setTimeout(() => {
                             this.doFocus("fromElse");
                         }, 100);
@@ -1123,7 +1123,7 @@ export class LogEventsViewEventComponent extends LogEventsCommonController imple
                 } else {
                     let savedWorkOrder = this.record.workOrder;
                     this.record.workOrder = null;
-                    this.tipSharedService.messageDialogBoxAngularService.show(this.getVariMessage('WORK_ORDER_DOES_NOT_EXIST').replace('%1%', savedWorkOrder), this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
+                    this.tipSharedService.messageDialogBoxService.show(this.getVariMessage('WORK_ORDER_DOES_NOT_EXIST').replace('%1%', savedWorkOrder), this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
                         setTimeout(() => {
                             this.doFocus("logEventWorkOrder");
                         }, 100);
@@ -1286,7 +1286,7 @@ export class LogEventsViewEventComponent extends LogEventsCommonController imple
                 $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.isFromUIConfig && this.uiconfigdomain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
                     let warningMessage = this.vari[0].SAVE_DATA_WARNING;
-                    this.tipSharedService.messageDialogBoxAngularService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                    this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                     return false;
                 }
                 break;

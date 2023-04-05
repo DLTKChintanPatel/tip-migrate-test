@@ -10,7 +10,7 @@ import BaseComponentController from 'src/sm_client/app/components/baseComponent.
 import { GenericCodeMaintenanceHeaderButtonRowComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceHeaderButtonRow/genericCodeMaintenanceHeaderButtonRow.component';
 import DataService from 'src/sm_client/app/common/dataservice/dataService';
 import { DOMAIN_EVENT_TYPES, MESSAGE_DIALOG_BOX } from 'src/sm_client/app/components/common/enums-angular';
-import { MessageDialogBoxAngularService } from 'src/sm_client/app/components/messageDialogBoxAngular/messageDialogBoxAngular.service';
+import MessageDialogBoxService from 'src/sm_client/app/components/messageDialogBox/messageDialogBox.service';
 import { showFirstPane } from 'src/sm_client/app/components/splitter/splitter';
 import { pwAdminRequestDTO } from 'src/sm_client/app/common/dataservice/dto/pwAdminRequestDTO.model';
 import { TipAttachmentBarComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
@@ -26,7 +26,7 @@ export class TraceableElementTransactions extends BaseComponentController implem
     dataService: DataService;
     vari: any[];
     domain: TraceableElementTransactionsDomain;
-    messageDialogBoxAngularService: MessageDialogBoxAngularService;
+    messageDialogBoxService: MessageDialogBoxService;
     uiRouter: UIRouter;
 	@ViewChild(GenericCodeMaintenanceHeaderButtonRowComponent) headerButtonRowComponent: GenericCodeMaintenanceHeaderButtonRowComponent;
 
@@ -36,7 +36,7 @@ export class TraceableElementTransactions extends BaseComponentController implem
 
         this.domain = traceableElementTransactionsDomain;
         this.dataService = tipSharedService.dataService;
-        this.messageDialogBoxAngularService = tipSharedService.messageDialogBoxAngularService;
+        this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
         this.userData = this.dataService.getUser().getUserData();
         this.traceableElementTransactionsService = traceableElementTransactionsService;
         this.vari = this.dataService.returnLanguage();
@@ -168,7 +168,7 @@ export class TraceableElementTransactions extends BaseComponentController implem
         this.traceableElementTransactionsService.getSnSetup().subscribe( data =>{
             if ( data.message ) {
                 this.warningMessage = data.message;
-                this.messageDialogBoxAngularService.show(this.warningMessage, MESSAGE_DIALOG_BOX.OK);
+                this.messageDialogBoxService.show(this.warningMessage, MESSAGE_DIALOG_BOX.OK);
             } else {
                 this.domain.snSetupObj = data.snSetup;
             }
@@ -184,7 +184,7 @@ export class TraceableElementTransactions extends BaseComponentController implem
             $log.info('get pwadmin: ', data);
             if (data.message) {
                 let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
-                this.messageDialogBoxAngularService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
                 this.domain.ncPwAdmin = data.ncPwAdmin;
             }
@@ -194,7 +194,7 @@ export class TraceableElementTransactions extends BaseComponentController implem
     reactivateSelectedRecord() {
         let warningMessage = this.vari[0].REACTIVATE_CONFIRMATION_MESSAGE;
         warningMessage = warningMessage.replace("%1%", this.vari[0].TRACEABLE_ELEMENT_TRANSACTIONS);
-        this.messageDialogBoxAngularService.show(warningMessage, MESSAGE_DIALOG_BOX.YESNO)
+        this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.YESNO)
             .then(response => {
                 if (response == MESSAGE_DIALOG_BOX.YES) {
                     this.saveDataToDb(false, true);
@@ -246,7 +246,7 @@ export class TraceableElementTransactions extends BaseComponentController implem
                     if ( data.message ) {
                         if (data.message != "NO_CHANGES_MADE") {
                             this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
-                            this.messageDialogBoxAngularService.show(this.warningMessage, MESSAGE_DIALOG_BOX.OK);
+                            this.messageDialogBoxService.show(this.warningMessage, MESSAGE_DIALOG_BOX.OK);
                         }
                     } else {
                         if (params.isCreating) {

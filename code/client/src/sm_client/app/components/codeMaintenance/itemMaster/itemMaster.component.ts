@@ -18,7 +18,7 @@ import {
     frmtDateToDate
 } from "../../../utils/dateUtils";
 import $log from "hlog";
-import {MessageDialogBoxAngularService} from "../../messageDialogBoxAngular/messageDialogBoxAngular.service";
+import {MessageDialogBoxService} from "../../messageDialogBox/messageDialogBox.service";
 import {SaveItemMasterRequestDTO} from "../../../common/dataservice/dto/saveItemMasterRequestDTO.model";
 import lodash from "lodash";
 import {showModal} from "../../../utils/htmlComponentUtils";
@@ -53,7 +53,7 @@ import {map} from "rxjs/operators";
 export class ItemMaster extends ItemMasterCommonController implements OnInit, OnDestroy {
     itemMasterService: ItemMasterService;
     domain: ItemMasterDomain;
-    messageDialogBoxService: MessageDialogBoxAngularService;
+    messageDialogBoxService: MessageDialogBoxService;
     uiRouter: UIRouter;
 
     updateTcBomGridContainer: string;
@@ -89,7 +89,7 @@ export class ItemMaster extends ItemMasterCommonController implements OnInit, On
         super("ItemMaster", itemMasterDomain, tipSharedService);
 
         this.domain = itemMasterDomain;
-        this.messageDialogBoxService = tipSharedService.messageDialogBoxAngularService;
+        this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
         this.itemMasterService = itemMasterService;
         this.stateInfoService = tipSharedService.stateInfoService;
     }

@@ -6,7 +6,7 @@ import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService
 import {UIRouter} from '@uirouter/angular';
 import { DocumentViewerQueryService } from './documentViewerQuery.service';
 import {DocumentViewerDomain} from '../documentViewer.domain';
-import { MessageDialogBoxAngularService } from '../../messageDialogBoxAngular/messageDialogBoxAngular.service';
+import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
 import { GRID_CONTAINERS_GENERIC_NAMES, MESSAGE_DIALOG_BOX } from '../../common/enums-angular';
 import BaseComponentController from '../../baseComponent.controller';
 import DataService from 'src/sm_client/app/common/dataservice/dataService';
@@ -50,7 +50,7 @@ export class DocumentViewerQuery extends BaseComponentController implements OnIn
     dataService: DataService;
     vari: any[];
     domain: DocumentViewerDomain;
-    messageDialogBoxService: MessageDialogBoxAngularService;
+    messageDialogBoxService: MessageDialogBoxService;
     uiRouter: UIRouter;
     currentSelectedBusinessUnits: any[] = [];
     dmViewerBusinessUnitListGridContainer: string;
@@ -122,7 +122,7 @@ export class DocumentViewerQuery extends BaseComponentController implements OnIn
         this.documentViewerQueryService = documentViewerQueryService;
         this.dataService = tipSharedService.dataService;7
         this.domain = documentViewerDomain;
-        this.messageDialogBoxService = tipSharedService.messageDialogBoxAngularService;
+        this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
         this.uiRouter = tipSharedService.uiRouter;
         this.vari = this.dataService.languageObject;
         this.dmViewerBusinessUnitListGridContainer = GRID_CONTAINERS_GENERIC_NAMES.DM_VIEWR_BUSINESS_UNIT_GRID_CONTAINER;

@@ -86,7 +86,7 @@ export class TraceableElementTransactionsList extends BaseComponentController im
                 .subscribe( data => {
                     $log.info( 'Received: ', data );
                     if ( data.message && data.messageType == 'ERROR' ) {
-                        this.tipSharedService.messageDialogBoxAngularService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
+                        this.tipSharedService.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
                     } else {
                         this.domain.originalGridData = data.snTransHist;
                         this.clearDomainSelectedRow();

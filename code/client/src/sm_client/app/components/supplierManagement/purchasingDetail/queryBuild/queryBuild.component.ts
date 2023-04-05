@@ -16,7 +16,7 @@ import { PartGroupFindFormComponent, PartGroupFindFormEvent } from "src/sm_clien
 import { FindFormPartCriticalityResponseDTO } from "src/sm_client/app/common/dataservice/dto/findFormPartCriticalityResponseDTO.model";
 import { PartCriticalityFindFormComponent } from "src/sm_client/app/components/common/findFormAngular/partCriticalityFindForm/partCriticalityFindForm.component";
 import { triStateCheckBoxToggled } from "src/sm_client/app/utils/dxUtils/dxCheckboxUtils";
-import { MessageDialogBoxAngularService } from "src/sm_client/app/components/messageDialogBoxAngular/messageDialogBoxAngular.service";
+import MessageDialogBoxService from "src/sm_client/app/components/messageDialogBox/messageDialogBox.service";
 
 @Component({
     selector: 'query-build',
@@ -27,7 +27,7 @@ export class QueryBuild extends PurchasingDetailCommonController implements OnIn
     queryBuildService: QueryBuildService;
     dataService: DataService;
     domain: PurchasingDetailDomain;
-    messageDialogBoxAngularService: MessageDialogBoxAngularService;
+    messageDialogBoxService: MessageDialogBoxService;
     uiRouter: UIRouter;
     vari: any[];
     purchasingDetailService: PurchasingDetailService
@@ -72,13 +72,13 @@ export class QueryBuild extends PurchasingDetailCommonController implements OnIn
     }
 
     constructor(queryBuildService: QueryBuildService, dataService: DataService, purchasingDetailDomain: PurchasingDetailDomain,
-        messageDialogBoxAngularService: MessageDialogBoxAngularService, uiRouter: UIRouter, tipSharedService: TipSharedService,
+        messageDialogBoxService: MessageDialogBoxService, uiRouter: UIRouter, tipSharedService: TipSharedService,
                 purchasingDetailService: PurchasingDetailService) {
         super("queryBuild", dataService, uiRouter, purchasingDetailDomain, tipSharedService, purchasingDetailService);
         this.queryBuildService = queryBuildService;
         this.dataService = dataService;
         this.domain = purchasingDetailDomain;
-        this.messageDialogBoxAngularService = messageDialogBoxAngularService;
+        this.messageDialogBoxService = messageDialogBoxService;
         this.uiRouter = uiRouter;
         this.vari = this.dataService.languageObject;
         this.purchasingDetailService = purchasingDetailService;

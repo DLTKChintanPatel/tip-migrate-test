@@ -92,7 +92,7 @@ export class ConfigurationInterfaceCommonController extends BaseComponentControl
     }
 
     showWarningMessage(message: string) {
-        return this.tipSharedService.messageDialogBoxAngularService.show(this.getVariMessage(message), this.enums.MESSAGE_DIALOG_BOX.OK);
+        return this.tipSharedService.messageDialogBoxService.show(this.getVariMessage(message), this.enums.MESSAGE_DIALOG_BOX.OK);
     }
 
     clickAgent(agent: ExtAgentInfoDTO) {
