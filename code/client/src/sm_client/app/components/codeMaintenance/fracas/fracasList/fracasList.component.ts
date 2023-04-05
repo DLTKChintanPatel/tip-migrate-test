@@ -1,7 +1,6 @@
 // LINT_TAG 7AF774D8028A0ADEBECC4A8A68444C1BF2B4940D97F3FDFD1250F4B2C2987440
 'use strict';
 import $log from 'hlog';
-import { gridDoubleClick } from './../../../grid/grid.controller';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import DataService from "../../../../common/dataservice/dataService";
 import {FracasDomain} from "../fracas.domain";
@@ -14,7 +13,7 @@ import {GRID_CONTAINERS_GENERIC_NAMES} from "../../../common/enums-angular";
 import {TipGridConfig} from "../../../tipBasicComponents/grid/grid.types";
 import {GridHelper} from "../../../tipBasicComponents/grid/gridHelper.util";
 import {TipGridDataSource} from "../../../tipBasicComponents/grid/gridDataSource.util";
-import {GridComponent} from "../../../tipBasicComponents/grid/grid.component";
+import {GridComponent, gridDoubleClick} from "../../../tipBasicComponents/grid/grid.component";
 
 @Component({
     selector: 'fracas-list',

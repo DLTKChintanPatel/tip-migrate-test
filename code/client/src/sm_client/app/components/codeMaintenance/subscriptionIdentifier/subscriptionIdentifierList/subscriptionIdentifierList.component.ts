@@ -6,13 +6,12 @@ import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService
 import DataService from 'src/sm_client/app/common/dataservice/dataService';
 import { GSubscriptionIdent } from 'src/sm_client/app/common/dataservice/domain/gSubscriptionIdent.model';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
-import { GridComponent } from '../../../tipBasicComponents/grid/grid.component';
+import { GridComponent, gridDoubleClick } from '../../../tipBasicComponents/grid/grid.component';
 import { TipGridConfig } from '../../../tipBasicComponents/grid/grid.types';
 import { TipGridDataSource } from '../../../tipBasicComponents/grid/gridDataSource.util';
 import { GridHelper } from '../../../tipBasicComponents/grid/gridHelper.util';
 import { SubscriptionIdentifierDomain } from '../subscriptionIdentifier.domain';
 import { SubscriptionIdentifierCommonController } from '../subscriptionIdentifierCommon.controller';
-import { gridDoubleClick } from './../../../grid/grid.controller';
 import { SubscriptionIdentifierListService } from './subscriptionIdentifierList.service';
 
 @Component({

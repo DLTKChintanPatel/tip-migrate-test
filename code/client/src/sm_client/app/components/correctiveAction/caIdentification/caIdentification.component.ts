@@ -22,7 +22,7 @@ import { listNullOrEmpty } from "src/sm_client/app/utils/listUtils";
 import { isNullOrEmpty, isNullOrUndefined } from "src/sm_client/app/utils/objectUtils";
 import { generateRecordLockInfoMessage } from "src/sm_client/app/utils/recordLockUtils";
 import { TipGridColumn, TipGridConfig } from "../../tipBasicComponents/grid/grid.types";
-import { GridComponent } from "../../tipBasicComponents/grid/grid.component";
+import { GridComponent, gridDoubleClick } from "../../tipBasicComponents/grid/grid.component";
 import { TipAdminUiDrawerComponent } from "../../tipBasicComponents/tip-admin-ui-drawer/tip-admin-ui-drawer.component";
 import { PartNumberResponseDTO } from "src/sm_client/app/common/dataservice/dto/partNumberResponseDTO.model";
 import { PoNumberFindFormComponent, PoNumberFindFormEvent } from "../../common/findFormAngular/poNumberFindForm/poNumberFindForm.component";
@@ -50,7 +50,6 @@ import { GProject } from "src/sm_client/app/common/dataservice/domain/gProject.m
 import { FindFormProjectListRequestDTO } from "src/sm_client/app/common/dataservice/dto/findFormProjectListRequestDTO.model";
 import { CustomerFindFormComponent, CustomerFindFormEvent } from "../../common/findFormAngular/customerFindForm/customerFindForm.component";
 import { GridHelper } from "../../tipBasicComponents/grid/gridHelper.util";
-import { gridDoubleClick } from "../../grid/grid.controller";
 import { CaType } from "../../../common/dataservice/domain/caType.model";
 import { TipZoomMemoFormComponent } from "../../common/tipZoomMemoForm/tipZoomMemoForm.component";
 import { CleanUpEvents, StateTransitionInfo } from "../../baseComponent.controller";

@@ -1,7 +1,6 @@
 // LINT_TAG D85274360E7E7DF2A0D3FC0F010E8C29FC1B165A9397F6EA0F42288AACA8BFF7
 'use strict';
 import $log from 'hlog';
-import { gridDoubleClick } from '../../../grid/grid.controller';
 import {ProductSubgroupCommonController} from "../productSubgroupCommon.controller";
 import {AfterViewInit, Component, Inject, OnDestroy, OnInit, ViewChild} from "@angular/core";
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
@@ -10,7 +9,7 @@ import {ProductSubgroupDomain} from "../productSubgroup.domain";
 import MessageDialogBoxService from "../../../messageDialogBox/messageDialogBox.service";
 import {UIRouter} from "@uirouter/angular";
 import {ProductSubgroupListService} from "./productSubgroupList.service";
-import {GridComponent} from "../../../tipBasicComponents/grid/grid.component";
+import {GridComponent, gridDoubleClick} from "../../../tipBasicComponents/grid/grid.component";
 import {GridHelper} from "../../../tipBasicComponents/grid/gridHelper.util";
 import {TipGridDataSource} from "../../../tipBasicComponents/grid/gridDataSource.util";
 import {TipGridConfig} from "../../../tipBasicComponents/grid/grid.types";

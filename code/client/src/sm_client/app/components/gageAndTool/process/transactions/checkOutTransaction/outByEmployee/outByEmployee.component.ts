@@ -44,11 +44,11 @@ export class OutByEmployeeComponent extends CheckOutTransactionCommonController 
     employeeCheckedOutGridContainer: string;
     printSelection: string;
     employeeCheckedOutGridConfig: TipGridConfig<any>;
-    gridListComponent: GridComponent;
     API_BASE_URL: string;
     gridHelper: GridHelper;
 
     @ViewChild("checkOutEmployeeCommentsContainer") checkOutCommentsHtmlEditorComponent: DxHtmlEditorComponent;
+    @ViewChild("employeeCheckedOutGrid") employeeCheckedOutGrid: GridComponent;
 
     factoryFindFormComponent = new LazyLoadedChildHelper<FactoryFindFormComponent>();
     locationFindFormComponent = new LazyLoadedChildHelper<LocationFindFormComponent>();
@@ -299,14 +299,14 @@ export class OutByEmployeeComponent extends CheckOutTransactionCommonController 
     }
 
     printOptionChangedToAll(): void {
-        gridSelectAll(this.employeeCheckedOutGridContainer); // TODO: use grid helper method instead.
+        this.employeeCheckedOutGrid.getGridInstance().selectAll(); // TODO: use grid helper method instead.
         
     }
 
     fetchLabels(): void {
         let selectedRows: any = [];
         if (this.printSelection == "S") {
-            let dataGrid: dxDataGrid = this.gridListComponent.getGridInstance();
+            let dataGrid: dxDataGrid = this.employeeCheckedOutGrid.getGridInstance();
             selectedRows = dataGrid.getSelectedRowsData();
         } else {
             selectedRows = this.domain.employeeCheckedOutTempList;

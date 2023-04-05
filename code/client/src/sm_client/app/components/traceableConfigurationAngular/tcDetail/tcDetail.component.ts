@@ -1,7 +1,6 @@
 // LINT_TAG C095F2B2325A0EFCB9612DE07E05A91848D84D4DE3A7E6FF03569A27F7969472
 'use strict';
 import $log from 'hlog';
-import GridController from '../../grid/grid.controller';
 import { openOperationFindForm } from '../../common/operationFindForm/operationFindForm.controller';
 
 import { openWorkOrderFindForm } from '../../common/workOrderFindForm/workOrderFindForm.controller';
@@ -1219,7 +1218,7 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
     }
 
     getLowerAuditGridConfig ( lang, activateMassDataEntry?:any ) {
-        let gridConfig = new GridController().getGridDefaultConfig();
+        let gridConfig = GridComponent.getGridDefaultConfig();
         gridConfig.columns = this.tcDetailService.getLowerLevelGridColumns( lang, false, this.domain, activateMassDataEntry );
         gridConfig.columnAutoWidth = true;
         gridConfig.editing = {

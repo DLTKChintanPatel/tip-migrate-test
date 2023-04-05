@@ -1,7 +1,6 @@
 // LINT_TAG F15A096EFC12706D08673D61EAFDC708841B22B5B3DCB7B4C95BD2EE7B71E5E5
 'use strict';
 import $log from 'hlog';
-import { gridDoubleClick } from './../../../grid/grid.controller';
 import { FactoryCodeCommonController } from '../factoryCodeCommon.controller';
 import { TipGridConfig } from '../../../tipBasicComponents/grid/grid.types';
 import { AfterViewInit, Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
@@ -11,7 +10,7 @@ import DataService from '../../../../common/dataservice/dataService';
 import {FactoryCodeDomain} from '../factoryCode.domain';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import { UIRouter } from '@uirouter/core';
-import { GridComponent } from '../../../tipBasicComponents/grid/grid.component';
+import { GridComponent, gridDoubleClick } from '../../../tipBasicComponents/grid/grid.component';
 import { GridHelper } from '../../../tipBasicComponents/grid/gridHelper.util';
 import { TipGridDataSource } from '../../../tipBasicComponents/grid/gridDataSource.util';
 import { GRID_CONTAINERS_GENERIC_NAMES } from '../../../common/enums-angular';

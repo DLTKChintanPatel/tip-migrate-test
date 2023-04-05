@@ -60,5 +60,6 @@ export interface UserLoginResponseDTO extends BaseDTO {
     serials?: string[];
     workOrderSerials?: string[];
     selectedSerialNums?: string[];
+    hasLangObj?: boolean;
 
 }

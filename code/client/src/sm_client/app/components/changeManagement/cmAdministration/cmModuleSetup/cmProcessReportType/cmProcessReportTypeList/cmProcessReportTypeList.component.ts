@@ -9,13 +9,12 @@ import {UIRouter} from '@uirouter/angular';
 import {GRID_CONTAINERS_GENERIC_NAMES} from "../../../../../common/enums-angular";
 import DataService from "../../../../../../common/dataservice/dataService";
 import {TipGridConfig} from "../../../../../tipBasicComponents/grid/grid.types";
-import {GridComponent} from "../../../../../tipBasicComponents/grid/grid.component";
+import {GridComponent, gridDoubleClick} from "../../../../../tipBasicComponents/grid/grid.component";
 import {GridHelper} from "../../../../../tipBasicComponents/grid/gridHelper.util";
 import {TipGridDataSource} from "../../../../../tipBasicComponents/grid/gridDataSource.util";
 import {CmProcessReportTypeCommonController} from "../cmProcessReportTypeCommon.controller";
 import MessageDialogBoxService from "../../../../../messageDialogBox/messageDialogBox.service";
 import $log from "hlog";
-import {gridDoubleClick} from "../../../../../grid/grid.controller";
 import {BaseRequestDTO} from "../../../../../../common/dataservice/dto/baseRequestDTO.model";
 import lodash from "lodash";
 

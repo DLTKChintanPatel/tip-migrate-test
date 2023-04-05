@@ -6,11 +6,10 @@ import { FmeTypeCommonController } from '../fmeTypeCommon.controller';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { FmeTypeService } from '../fmeType.service';
 import { FmeTypeDomain } from '../fmeType.domain';
-import { GridComponent } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
+import { GridComponent, getGridInstance } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
 import { GridHelper } from 'src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util';
 import { TipGridConfig } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
 import { dateToFrmtDateDetailed } from 'src/sm_client/app/utils/dateUtils';
-import { gridDoubleClick } from 'src/sm_client/app/components/grid/grid.controller';
 import { FmeTypeExtendedType } from './../fmeTypeCommon.controller';
 import { FmeTypeListService } from './fmeTypeList.service';
 

@@ -749,13 +749,13 @@
 <!--User Preference Modal-->
 <div ng-include="'./app/common/html/admin/userpref/userPreference.html'"></div>
 <!-- New session with different login id is detected / relogin message and redirect to home.html -->
-<div ng-include="'./app/common/html/admin/newUserDetectAndLogout.html'"></div>
+<new-user-detect-and-logout [scope]="context"></new-user-detect-and-logout>
 <!-- General warning modal -->
-<div ng-include="'./app/common/html/global/warningMessage.html'"></div>
+<warning-message [scope]="context"></warning-message>
 <!-- License verification message modal -->
-<div ng-include="'./app/common/html/global/licenseVerification.html'"></div>
+<license-verification [scope]="context"></license-verification>
 <!-- Clock warning modal -->
-<div ng-include="'./app/common/html/sfe/clockONOFFhandler.html'"></div>
+<clock-on-off-handler [scope]="context"></clock-on-off-handler>
 
 <!--commenting it out because popTheMotdPopUp is now migrated to angular.
 uncomment it when can use migrated popTheMotdPopUp. -->

@@ -4,14 +4,13 @@ import { Component, OnInit, OnDestroy, AfterViewInit, ViewChild } from '@angular
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { CodeMaintenanceGridInfo } from '../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.types';
 import { GRID_CONTAINERS_GENERIC_NAMES } from '../../common/enums-angular';
-import { gridDoubleClick } from '../../grid/grid.controller';
 import { TipGridConfig} from '../../tipBasicComponents/grid/grid.types';
 import { LogEventsDomain } from '../logEvents.domain';
 import { LogEventsLogEventService } from './logEventsLogEvent.service';
 import {LogEventsCommonController} from "../logEventsCommon.controller";
 import {GridHelper} from "../../tipBasicComponents/grid/gridHelper.util";
 import {TipGridDataSource} from "../../tipBasicComponents/grid/gridDataSource.util";
-import {GridComponent} from "../../tipBasicComponents/grid/grid.component";
+import {GridComponent, gridDoubleClick} from "../../tipBasicComponents/grid/grid.component";
 import {LogEventListRequestDTO} from "../../../common/dataservice/dto/logEventListRequestDTO.model";
 import {firstValueFrom} from "../../../utils/observableUtils";
 import {SnLogEventDTO} from "../../../common/dataservice/dto/snLogEventDTO.model";
