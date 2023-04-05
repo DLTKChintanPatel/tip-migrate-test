@@ -3,11 +3,11 @@
 
 import { Component, ElementRef, Input, ViewChild } from "@angular/core";
 import lodash from "lodash";
+import { RiPwadmin } from "src/sm_client/app/common/dataservice/domain/riPwadmin.model";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import { hideModal, showModal } from "src/sm_client/app/utils/htmlComponentUtils";
 import { firstValueFrom } from "src/sm_client/app/utils/observableUtils";
 import { ReceivingInspectionModuleService } from "./receivingInspectionModule.service";
-import { RiPwadmin } from "c:/TipGit/iframe_angular/src/sm_client/app/common/dataservice/domain/riPwadmin.model";
 
 @Component({
     selector: 'receiving-inspection-module',
@@ -41,9 +41,7 @@ export class ReceivingInspectionModuleComponent {
         }
     }
 
-    
-
-    editClosedInspChanged() {
+    editClosedInspChanged(): void {
         let that = this;
         if (!that.receivingInspection.editClosedInsp) {
             that.receivingInspection.editClosedQty = false;
@@ -117,14 +115,13 @@ export class ReceivingInspectionModuleComponent {
         return receivingInspection;
     }
 
-    initializeData() {
+    initializeData(): Promise<any> {
 
         let params = {
             "securityGroup": this.securityGroup,
             "businessUnit": this.userData.businessUnit,
             "moduleType": this.selectedModule
         };
-
 
         return firstValueFrom(this.receivingInspectionModuleService.getModuleSetupDataForRI(params)).then(data => {
             if (data) {
@@ -138,7 +135,7 @@ export class ReceivingInspectionModuleComponent {
         
     }
 
-    performUpdate() {
+    performUpdate(): void {
         let requestreceivingInspection = this.processRequestForSave(lodash.cloneDeep(this.receivingInspection));
         let params = {
             "riPwadmin": requestreceivingInspection
@@ -146,7 +143,7 @@ export class ReceivingInspectionModuleComponent {
 
         this.receivingInspectionModuleService.saveOrUpdateReceivingInspectionModule(params).subscribe(data => {
             
-            if (data  /* && data.riPwadmin todo: check   */) {
+            if (data) {
                 hideModal(this.receivingInspectionModule.nativeElement);
             }
         });

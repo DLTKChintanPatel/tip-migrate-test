@@ -31,7 +31,6 @@ export class SerialNumberModuleComponent {
     checkBoxesDefaultTrue: string[];
     snPwadmin: snPwadminExtended;
 
-
     constructor(angulearDataService: AngularDataService,
         serialNumberModuleService: SerialNumberModuleService,
         messageDialogBoxService: MessageDialogBoxService) {
@@ -81,9 +80,7 @@ export class SerialNumberModuleComponent {
         }
     }
 
-    
-
-    processDataFromResponse(data) {
+    processDataFromResponse(data): any {
         if (!data) {
             data = {};
         }
@@ -96,7 +93,7 @@ export class SerialNumberModuleComponent {
         return data;
     }
 
-    processRequestForSave(data) {
+    processRequestForSave(data): any {
         let checkBoxes = this.checkBoxesDefaultTrue.concat(this.checkBoxesDefaultFalse);
         checkBoxes.forEach(checkBox => {
             data[checkBox] = data[checkBox] == true ? 'T' : 'F';
@@ -104,7 +101,7 @@ export class SerialNumberModuleComponent {
         return data;
     }
 
-    initializeData() {
+    initializeData(): void {
         let params = {
             "securityGroup": this.parentScope.domain.currentSelectedSecurityGroupRecord.securityGroup,
             "businessUnit": this.userData.businessUnit,
@@ -120,12 +117,9 @@ export class SerialNumberModuleComponent {
             }
         });
 
-        
-
-
     }
 
-    showWarningMessage(keyFori18nTranslation) {
+    showWarningMessage(keyFori18nTranslation: any): void {
         let translatedi18nPropertyValue = keyFori18nTranslation.trim();
         if (this.vari[0][translatedi18nPropertyValue]) {
             translatedi18nPropertyValue = this.vari[0][translatedi18nPropertyValue];
@@ -133,7 +127,7 @@ export class SerialNumberModuleComponent {
         this.messageDialogBoxService.show(translatedi18nPropertyValue, MESSAGE_DIALOG_BOX.OK);
     }
 
-    performUpdate() {
+    performUpdate(): void {
         let snPwadmin = this.processRequestForSave(lodash.cloneDeep(this.snPwadmin));
         let params = {
             "securityGroup": this.parentScope.domain.currentSelectedSecurityGroupRecord.securityGroup,
@@ -153,10 +147,9 @@ export class SerialNumberModuleComponent {
             }
         });
 
-        
     }
 
-    openSerialNumberModule(params) {
+    openSerialNumberModule(params): void {
         this.parentScope = params;
         this.initializeData();
     }

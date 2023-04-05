@@ -32,7 +32,6 @@ export class RiskManagementModuleComponent {
         this.userData = this.tipSharedService.dataService.getUser().getUserData();
         this.vari = this.tipSharedService.dataService.returnLanguage();
 
-
         if (this.userData.menuAccessMap.ACfrmAcAccessSetup318.accessType == "E") {
             this.viewOnlyUser = false;
         } else {
@@ -58,42 +57,7 @@ export class RiskManagementModuleComponent {
         ];
     }
 
-    /*
-    constructor($stateParams, $state, $q, $scope, dataService) {
-        this.name = 'riskManagementModule';
-        this.dataService = dataService;
-        this.scope = $scope;
-        this.userData = this.dataService.getUser().getUserData();
-        this.vari = this.dataService.returnLanguage();
-        currentScope = this;
-
-        if (this.userData.menuAccessMap.ACfrmAcAccessSetup318.accessType == "E") {
-            this.viewOnlyUser = false;
-        } else {
-            this.viewOnlyUser = true;
-        }
-
-        this.dataToConvert = [
-            "modSpecificMotd",
-            "allowDocumentCreation",
-            "alwApprGroupAdd",
-            "apprOverride",
-            "alwReassign",
-            "alwRvrsRvsOther",
-            "alwRvrsRvsCls",
-            "allowProcNew",
-            "allowProcWp",
-            "allowProcWcl",
-            "allowSubscribeOwnLogin",
-            "allowSubscribeAllLogin",
-            "allowReassignEmailCc",
-            "allowCaDocumentCreation",
-            "alwOverrideCaReq"
-        ];
-    }
-    */
-
-    processDataFromResponse(data) {
+    processDataFromResponse(data: any): any {
         this.dataToConvert.forEach(x => {
             if (data.rskPwadmin[x]) {
                 data.rskPwadmin[x] = data.rskPwadmin[x] == "T";
@@ -102,7 +66,7 @@ export class RiskManagementModuleComponent {
         return data;
     }
 
-    processRequestForSave(riskManagement) {
+    processRequestForSave(riskManagement: any): any {
         this.dataToConvert.forEach(x => riskManagement[x] = riskManagement[x] ? "T" : "F");
         if (!riskManagement.securityGroup) {
             riskManagement.securityGroup = this.securityGroup;
@@ -113,7 +77,7 @@ export class RiskManagementModuleComponent {
         return riskManagement;
     }
 
-    initializeData() {
+    initializeData(): Promise<any> {
         let params: ModuleSetupRequestDTO = {
             securityGroup: this.securityGroup,
             businessUnit: this.userData.businessUnit,
@@ -126,12 +90,10 @@ export class RiskManagementModuleComponent {
                 this.riskManagement = data.rskPwadmin;
             }
         });
-
         
     }
 
-    performUpdate() {
-
+    performUpdate(): void {
         let params = {
             "rskPwadmin": this.processRequestForSave(this.riskManagement),
         };
@@ -146,19 +108,19 @@ export class RiskManagementModuleComponent {
         });
     }
 
-    allowSubscribeAllLoginUpdated() {
+    allowSubscribeAllLoginUpdated(): void {
         if (this.riskManagement) {
             this.riskManagement.allowSubscribeOwnLogin = this.riskManagement.allowSubscribeAllLogin ? false : this.riskManagement.allowSubscribeOwnLogin;
         }
     }
 
-    allowSubscribeOwnLoginUpdated() {
+    allowSubscribeOwnLoginUpdated(): void {
         if (this.riskManagement) {
             this.riskManagement.allowSubscribeAllLogin = this.riskManagement.allowSubscribeOwnLogin ? false : this.riskManagement.allowSubscribeAllLogin;
         }
     }
 
-    openRiskManagementModule(securityGroup: string, selectedModule: string) {
+    openRiskManagementModule(securityGroup: string, selectedModule: string): void {
         this.securityGroup = securityGroup;
         this.selectedModule = selectedModule;
         this.initializeData().then(() => {
@@ -166,7 +128,6 @@ export class RiskManagementModuleComponent {
         });
     }
 }
-
 
 export type rskPwadminBooleanKeys = "modSpecificMotd" |
     "allowDocumentCreation" |
