@@ -27,7 +27,7 @@ import { WorkOrderTypeFindFormModule  } from "../../common/findFormAngular/workO
 import { TipInfoDrilldownModule } from "../../common/tipInfoDrilldown/tipInfoDrilldown.module";
 
 import { workInstructionQueryState } from "./workInstructionQuery.state"
-import { WorkInstructionQueryComponent } from "./WorkInstructionQuery.component"
+import { WorkInstructionQueryComponent } from "./workInstructionQuery.component"
 
 @NgModule({
     imports: [
