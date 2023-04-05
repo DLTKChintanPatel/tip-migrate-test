@@ -21,11 +21,11 @@
             </div>
             <div class="col-sm-4">
                 <label class="radio-inline" [hidden]="!showSingleMultiple">
-                    <input type="radio" name="singleOrMultipleDefect" [disabled]="dataObject.isPass || inspectionViewOnly" id="single" value="false" [(ngModel)]="isMultiple"
+                    <input type="radio" name="singleOrMultipleDefect" [disabled]="dataObject.isPass || inspectionViewOnly" id="single" [value]="false" [(ngModel)]="isMultiple"
                         (click)="defectToggle('single')" (focus)="helpModalListener(vari[0].SINGLE_OR_MULTIPLE_DEFECT, 'Single_Defect')"> {{vari[0].SINGLE_DEFECT}}
                 </label>
                 <label class="radio-inline" [hidden]="!showSingleMultiple">
-                    <input type="radio" name="singleOrMultipleDefect" [disabled]="dataObject.isPass || inspectionViewOnly" id="multiple" value="true" [(ngModel)]="isMultiple"
+                    <input type="radio" name="singleOrMultipleDefect" [disabled]="dataObject.isPass || inspectionViewOnly" id="multiple" [value]="true" [(ngModel)]="isMultiple"
                         (click)="defectToggle('multiple')" (focus)="helpModalListener(vari[0].SINGLE_OR_MULTIPLE_DEFECT, 'Multiple_Defects')"> {{vari[0].MULTIPLE_DEFECTS}}
                 </label>
                 <label>&nbsp;</label>
@@ -36,10 +36,10 @@
             <div class="col-sm-2">
                 <div id="Serial-NonSerial">
                     <label class="radio-inline">
-                        <input type="radio" name="radioOptions" (click)="toggleSerialWorkOrder(true)" id="Serialized" [(ngModel)]="dataObject.isSerialOnly" [disabled]="inspectionViewOnly" value="true"> {{vari[0].SERIAL_ONLY}}
+                        <input type="radio" name="radioOptions" (click)="toggleSerialWorkOrder(true)" id="Serialized" [(ngModel)]="dataObject.isSerialOnly" [disabled]="inspectionViewOnly" [value]="true"> {{vari[0].SERIAL_ONLY}}
                     </label>
                     <label class="radio-inline remove-left-margin">
-                        <input type="radio" name="radioOptions" (click)="toggleSerialWorkOrder(false)" id="Non-Serialized" [(ngModel)]="dataObject.isSerialOnly" [disabled]="inspectionViewOnly" value="false"> {{vari[0].WORK_ORDER_ONLY}}
+                        <input type="radio" name="radioOptions" (click)="toggleSerialWorkOrder(false)" id="Non-Serialized" [(ngModel)]="dataObject.isSerialOnly" [disabled]="inspectionViewOnly" [value]="false"> {{vari[0].WORK_ORDER_ONLY}}
                     </label>
                 </div>
             </div>
@@ -164,11 +164,9 @@
                     </div>
                     <div class="col-sm-12" id="resultRemarksContainer">
                         <div>
-                            <dx-html-editor #resultsMemo
-                                [(value)]="dataObject.resultRemarks"
-                                [readOnly]="recordIsViewOnly"
-                                [disabled]="disallowDefectFreeComments || inspectionViewOnly">
-                            </dx-html-editor>
+                            <textarea id="resultsMemo" class="form-control textarea-smaller" rows="3" [(ngModel)]="dataObject.resultRemarks"
+                                [ngClass]="{'required-field': validations.resultRemarks.required}" 
+                                [disabled]="recordIsViewOnly || disallowDefectFreeComments || inspectionViewOnly" attr.title="{{validations.resultRemarks.tooltip}}"></textarea>
                         </div>
                         <div>
                             <tip-attachment-bar #resultAttachmentComponent
@@ -259,7 +257,7 @@
                         <div class="col-sm-2">
                             <select class="form-control input-sm" id="defCode" [(ngModel)]="dataObject.selectedDefectCode" (ngModelChange)="selectDefectCode()"
                                     [disabled]="recordIsViewOnly || (dataObject.snSetup.skipDefectNoPF === 'T' && isOperationFail) || dataObject.isPass || isMultiple || inspectionViewOnly" [ngClass]="{'required-field': validations.defCode.required}">
-                                <option *ngFor="let option of dataObject.defectCodeList" [value]="option" title="{{option.defLongDesc}}">{{option.defectCode}}</option>
+                                <option *ngFor="let option of dataObject.defectCodeList" [ngValue]="option" title="{{option.defLongDesc}}">{{option.defectCode}}</option>
                             </select>
                         </div>
                         <div class="col-sm-3 form-group">
@@ -513,10 +511,9 @@
 
                 <div class="row">
                     <div class="col-sm-12">
-                        <dx-html-editor #standardRemarkContainer
-                            [(value)]="standardRemarkModalValue"
-                            [readOnly]="true">
-                        </dx-html-editor>
+                        <div class="col-sm-12">
+                            <textarea class="form-control form-control-static" resize="none" rows="4" readonly [(ngModel)]="standardRemarkModalValue"></textarea>
+                        </div>
                     </div>
                 </div>
                 <div class="row">

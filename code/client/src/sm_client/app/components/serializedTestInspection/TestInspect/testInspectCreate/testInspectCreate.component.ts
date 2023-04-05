@@ -395,7 +395,6 @@ export class TestInspectCreateComponent extends TestInspectCommonController impl
         this.domain.allAttachmentBarComponents = [
             this.standardRemarkAttachmentComponent,
             this.resultAttachmentComponent,
-            this.instructionAttachComponent
         ];
     }
 
@@ -753,7 +752,7 @@ export class TestInspectCreateComponent extends TestInspectCommonController impl
     setBaseParams(): TestInspectValidationRequestDTO {
         let componentArr = this.dataObject.component;
         if (!this.isMultiple) {
-            let selectedDefectCode = JSON.parse(this.dataObject.selectedDefectCode);
+            let selectedDefectCode = this.dataObject.selectedDefectCode;
             this.componentDetails.defectCode = selectedDefectCode ? selectedDefectCode.defectCode : null;
             this.componentDetails.defectQty = this.dataObject.defectQty;
             componentArr = [ this.componentDetails ];
@@ -1203,7 +1202,7 @@ export class TestInspectCreateComponent extends TestInspectCommonController impl
 
     selectDefectCode(): void {
         //$log.info("selectDefectCode::dataObject.selectedDefectCode", angular.fromJson(this.dataObject.selectedDefectCode));
-        let tempCode = JSON.parse(this.dataObject.selectedDefectCode);
+        let tempCode = this.dataObject.selectedDefectCode;
         if (tempCode) {
             this.dataObject.defectCodeDesc = tempCode.defLongDesc;
         } else {
@@ -1752,7 +1751,7 @@ export class TestInspectCreateComponent extends TestInspectCommonController impl
     }
 
     cellPrepared(e) {
-        e.cellElement.mousemove(() => {
+        $(e.cellElement).on("mousemove",() => {
             if (e.rowType == 'data' && e.column.dataField == 'defectCode') {
                 let found = false;
                 let tooltip = "";

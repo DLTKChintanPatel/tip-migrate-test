@@ -1,6 +1,7 @@
 import { CommonModule } from "@angular/common";
 import { NgModule } from "@angular/core";
 import { FormsModule } from "@angular/forms";
+import { BrowserModule } from "@angular/platform-browser";
 import { UIRouterModule } from "@uirouter/angular";
 import { DxHtmlEditorModule } from "devextreme-angular";
 import { AssetNumberFindFormModule } from "../../../common/findFormAngular/assetNumberFindForm/assetNumberFindForm.module";
@@ -21,6 +22,7 @@ import { testInspectCreateState } from "./testInspectCreate.state";
     imports: [
         CommonModule,
         FormsModule,
+        BrowserModule,
         GridModule,
         WorkOrderFindFormModule,
         TipAttachmentBarModule,
