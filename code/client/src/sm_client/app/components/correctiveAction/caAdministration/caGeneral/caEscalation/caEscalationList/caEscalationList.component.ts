@@ -19,22 +19,21 @@ import { Correct } from 'src/sm_client/app/common/dataservice/domain/Correct.mod
 export class CaEscalationList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
     caEscalationListService: CaEscalationListService;
     domain: CaEscalationDomain;
-    dataService: DataService;
     vari: any[];
     gridInfo: CodeMaintenanceGridInfo<Correct> = {};
     @ViewChild(GenericCodeMaintenanceListComponent) codeMaintenanceListComponent: GenericCodeMaintenanceListComponent;
 
-    constructor(caEscalationListService: CaEscalationListService, dataService: DataService,
+    constructor(caEscalationListService: CaEscalationListService,
         caEscalationDomain: CaEscalationDomain, 
         uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("caEscalationList", dataService, uiRouter, caEscalationDomain, tipSharedService);
+        super("caEscalationList", tipSharedService.dataService, uiRouter, caEscalationDomain, tipSharedService);
 
         this.caEscalationListService = caEscalationListService;
         this.gridInfo.gridContainer = GRID_CONTAINERS_GENERIC_NAMES.CA_ESCALATION_GRID_CONTAINER;
         this.gridInfo.gridGenericName = GRID_CONTAINERS_GENERIC_NAMES.CA_ESCALATION_LIST_GENERIC_NAME;
 
         this.domain = caEscalationDomain;
-        this.dataService = dataService;
+        this.dataService = tipSharedService.angularDataService;
 
         this.vari = this.dataService.languageObject;
     }

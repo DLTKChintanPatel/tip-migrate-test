@@ -20,7 +20,7 @@ import { RiMaintenanceCommonController } from '../riMaintenanceCommon.controller
 import { triStateCheckBoxToggled } from 'src/sm_client/app/utils/dxUtils/dxCheckboxUtils';
 import { UIRouter } from '@uirouter/core';
 import { ReceivingInspectionRecordDTO } from 'src/sm_client/app/common/dataservice/dto/receivingInspectionRecordDTO.model';
-import { MessageDialogBoxAngularService } from '../../messageDialogBoxAngular/messageDialogBoxAngular.service';
+import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
 
 @Component({
     templateUrl: './riMaintenanceList.html',
@@ -28,7 +28,7 @@ import { MessageDialogBoxAngularService } from '../../messageDialogBoxAngular/me
 })
 export class RiMaintenanceList extends RiMaintenanceCommonController implements OnInit, OnDestroy, AfterViewInit {
     angularDataService: AngularDataService;
-    messageDialogBoxService: MessageDialogBoxAngularService;
+    messageDialogBoxService: MessageDialogBoxService;
     stateInfoService: StateInfoService;
     addCol: {[key: string]: QueryBuilderField;};
     queryArg: QueryBuilderConfig;
@@ -47,7 +47,7 @@ export class RiMaintenanceList extends RiMaintenanceCommonController implements 
 		super('riMaintenanceList', receivingMaintenanceService, domain, tipSharedService);
 
         this.angularDataService = tipSharedService.angularDataService;
-        this.messageDialogBoxService = tipSharedService.messageDialogBoxAngularService;
+        this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
         this.uiRouter = tipSharedService.uiRouter;
         this.stateInfoService = tipSharedService.stateInfoService;
     }

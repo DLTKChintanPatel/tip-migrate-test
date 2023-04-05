@@ -5,7 +5,7 @@ import BaseComponentController from '../../baseComponent.controller';
 import { DmHeaderPageService } from './dmHeaderPage.service';
 import DataService from '../../../common/dataservice/dataService';
 import { DmHeaderPageDomain } from './dmHeaderPage.domain';
-import { MessageDialogBoxAngularService } from '../../messageDialogBoxAngular/messageDialogBoxAngular.service';
+import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
 import {UIRouter} from '@uirouter/angular';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { DmProcessReport } from '../../../common/dataservice/domain/dmProcessReport.model';
@@ -21,12 +21,12 @@ export class DmHeaderPage extends BaseComponentController implements OnInit, OnD
     dmHeaderPageService: DmHeaderPageService;
     dataService: DataService;
     domain: DmHeaderPageDomain;
-    messageDialogBoxService: MessageDialogBoxAngularService;
+    messageDialogBoxService: MessageDialogBoxService;
     uiRouter: UIRouter;
     vari: any[];
     
     constructor(dmHeaderPageService: DmHeaderPageService, dataService: DataService,
-                dmHeaderPageDomain: DmHeaderPageDomain, messageDialogBoxService: MessageDialogBoxAngularService,
+                dmHeaderPageDomain: DmHeaderPageDomain, messageDialogBoxService: MessageDialogBoxService,
                 uiRouter: UIRouter, tipSharedService: TipSharedService) {
         super("dmHeaderPage", dataService, uiRouter, dmHeaderPageDomain, tipSharedService);
 

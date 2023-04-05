@@ -24,7 +24,6 @@ import { ContractFindFormComponent } from 'src/sm_client/app/components/common/f
   })
 export class ProjectToPlanApprovalRelationQuery extends BaseComponentController implements OnInit, OnDestroy {
     projectToPlanApprovalRelationQueryService: ProjectToPlanApprovalRelationQueryService;
-    dataService: DataService;
     vari: any[];
     domain: ProjectToPlanApprovalRelationDomain;
     messageDialogBoxService: MessageDialogBoxService;
@@ -41,7 +40,7 @@ export class ProjectToPlanApprovalRelationQuery extends BaseComponentController 
         super("projectToPlanApprovalRelationQuery", dataService, uiRouter, projectToPlanApprovalRelationDomain, tipSharedService);
 
         this.projectToPlanApprovalRelationQueryService = projectToPlanApprovalRelationQueryService;
-        this.dataService = dataService;
+        this.dataService = tipSharedService.angularDataService;
         this.domain = projectToPlanApprovalRelationDomain;
         this.messageDialogBoxService = messageDialogBoxService;
         this.uiRouter = uiRouter;

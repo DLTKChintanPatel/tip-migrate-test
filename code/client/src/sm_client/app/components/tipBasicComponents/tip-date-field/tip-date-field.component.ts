@@ -86,7 +86,7 @@ export class TipDateFieldComponent implements OnInit, OnDestroy, OnChanges {
     if (this.vari) {
       this.setMinMaxForDateBoxConfiguration();
     }
-    this.toDeregister = this.tipSharedService.rootScope.$on('LANGUAGE_READY', () => {
+    this.toDeregister = this.tipSharedService.appDomain.on('LANGUAGE_READY').subscribe(() => {
       this.vari = this.dataService.returnLanguage();
       this.setMinMaxForDateBoxConfiguration();
     });

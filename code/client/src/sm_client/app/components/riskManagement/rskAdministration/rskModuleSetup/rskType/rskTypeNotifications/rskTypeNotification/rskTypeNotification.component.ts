@@ -6,7 +6,7 @@ import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService
 import { RskTypeDomain } from "../../rskType.domain";
 import { RskTypeService } from "../../rskType.svc";
 import { RskTypeCommonController } from "../../rskTypeCommon.controller";
-import { RskTypeNotificationService } from "./rskTypeNotification.svc";
+import { RskTypeNotificationService } from "./rskTypenotification.service";
 
 @Component({
     selector: 'rsk-type-notifications-notification',

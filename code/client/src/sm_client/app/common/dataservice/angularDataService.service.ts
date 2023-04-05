@@ -2,7 +2,6 @@
 'use strict';
 import { Injectable } from '@angular/core';
 import $log from 'hlog';
-import DataService from './dataService';
 import { HttpClient, HttpErrorResponse, HttpHeaders, HttpResponse } from '@angular/common/http';
 import { tap, catchError, map } from 'rxjs/operators';
 import { hideModal, showModal } from '../../utils/htmlComponentUtils'
@@ -1094,7 +1093,6 @@ import { NcTypeObjectResponseDTO } from './dto/ncTypeObjectResponseDTO.model';
 import { GetNcProcessReportListResponseDTO } from './dto/getNcProcessReportListResponseDTO.model';
 import { GetDispositionCodeListResponseDTO } from './dto/getDispositionCodeListResponseDTO.model';
 import { BaseNonconformanceDTO } from './dto/baseNonconformanceDTO.model';
-import BaseDto from './dataTransferObject/baseDto';
 import { PurchasingDetailRequestDTO } from './dto/purchasingDetailRequestDTO.model';
 import { PurchasingDetailResponseDTO } from './dto/purchasingDetailResponseDTO.model';
 import { NcCostPopupRequestDTO } from './dto/ncCostPopupRequestDTO.model';
@@ -1870,7 +1868,6 @@ import {NonconformListByWorkorderResponseDTO} from "./dto/nonconformListByWorkor
 import {UpperLowerPartRevResponseDTO} from "./dto/upperLowerPartRevResponseDTO.model";
 import {TcGetResponseDTO} from "./dto/tcGetResponseDTO.model";
 import {TcGetLowerRequestDTO} from "./dto/tcGetLowerRequestDTO.model";
-import NonconformanceListRequestDto from "./dataTransferObject/nonconformanceListRequestDto";
 import {NonconformanceListRequestDTO} from "./dto/nonconformanceListRequestDTO.model";
 import {NonconformanceListResponseDTO} from "./dto/nonconformanceListResponseDTO.model";
 import {SpcSetupListRequestDTO} from "./dto/spcSetupListRequestDTO.model";
@@ -2639,6 +2636,12 @@ import { AddMaterialAllocationToGridRequestDTO } from './dto/addMaterialAllocati
 import { AddMaterialAllocationToGridResponseDTO } from './dto/addMaterialAllocationToGridResponseDTO.model';
 import { DeleteMaterialAllocationRequestDTO } from './dto/deleteMaterialAllocationRequestDTO.model';
 import { SaveMaterialAllocationRequestDTO } from './dto/saveMaterialAllocationRequestDTO.model';
+import { GtPwadminRequestDTO } from './dto/gtPwadminRequestDTO.model';
+import { GtPwadminResponseDTO } from './dto/gtPwadminResponseDTO.model';
+import { GtMenuItemAccessRequestDTO } from './dto/gtMenuItemAccessRequestDTO.model';
+import { MenuItemAccessMapRespDTO } from './dto/menuItemAccessMapRespDTO.model';
+import { UpdateLanguagePreferanceRequestDTO } from './dto/updateLanguagePreferanceRequestDTO.model';
+import { UpdateLanguagePreferanceResponseDTO } from './dto/updateLanguagePreferanceResponseDTO.model';
 import { GtIntervalResultRequestDTO } from './dto/gtIntervalResultRequestDTO.model';
 import { GtIntervalResultResponseListDTO } from './dto/gtIntervalResultResponseListDTO.model';
 import { SaveGtIntervalResultRequestDTO } from './dto/saveGtIntervalResultRequestDTO.model';
@@ -2820,6 +2823,15 @@ import { TestInspectDefectCodeListRequestDTO } from './dto/testInspectDefectCode
 import { TestInspectDefectCodeResponseDTO } from './dto/testInspectDefectCodeResponseDTO.model';
 import { TestInspectSerialResponseDTO } from './dto/testInspectSerialResponseDTO.model';
 import { TestInspectSerialRequestDTO } from './dto/testInspectSerialRequestDTO.model';
+import { RestService } from './restService.service';
+import { UserLoginResponseDTO } from './dto/userLoginResponseDTO.model';
+import { UserLoginRequestDTO } from './dto/userLoginRequestDTO.model';
+import { setDefaultBURequestDTO } from './dto/setDefaultBURequestDTO.model';
+import { setDefaultBUResponseDTO } from './dto/setDefaultBUResponseDTO.model';
+import { UserChangePasswordRequestDTO } from './dto/userChangePasswordRequestDTO.model';
+import { UserChangePasswordResponseDTO } from './dto/userChangePasswordResponseDTO.model';
+import { OtherUserChangePasswordRequestDTO } from './dto/otherUserChangePasswordRequestDTO.model';
+import { User } from '../user/user';
 
 
 const HTTP = new WeakMap();
@@ -2830,14 +2842,12 @@ const Q = new WeakMap();
 
 export class AngularDataService {
     serverIpAddress: string;
-    dataService: DataService;
     gridLayoutConfigCache: any = {};
-    xhr: number;
+    xhr: number = 0;
     startMs: number;
     chData: ComplaintHandlingDTO = {};
     mruMapLoaded: boolean = false;
     mruMap: Map<string, string[]> = new Map();
-    //TODO: migration: Check the type
     selectedWorkOrderData: ShopFloorWorkOrderItem;
     ncData: NonconformanceDTO;
     currentOperationInfo: ShopFloorOperationInfo;
@@ -2847,58 +2857,119 @@ export class AngularDataService {
     customElementIdCache: any;
     systemDelimiter: string;
 
-    constructor(private http: HttpClient, dataService: DataService) {
-        this.dataService = dataService;
+    deleteOnUnload: boolean;
+    languageObject: any;
+
+    loadingVisible: boolean;
+    pollForLoggedInUsersTimeout: number;
+    lastUserActivity: number;
+    API_BASE_URL: string;
+    sessionTimeout: number;
+    dateCalibration: number;
+    user: User; 
+    directoryHandle: any;
+    savedFiles: any[];
+    editedFiles: any[];
+    lastUserActivityUpdated: number;
+    vari: any;
+    listDelimiters: any;
+
+    constructor(private http: HttpClient, private restService: RestService) {
         this.http = http;
         this.customElementIdCache = {};
         this.systemDelimiter = '';
+        this.deleteOnUnload = true;
+        this.API_BASE_URL = restService.getUrl();
     }
 
     getBaseApiUrl() {
-        return this.dataService.API_BASE_URL;
+        return this.restService.getUrl();
     }
 
     getPollForLoggedInUsersTimeout() {
-        return this.dataService.pollForLoggedInUsersTimeout;
+        return this.pollForLoggedInUsersTimeout;
     }
 
-    getLanguage() {
-        return this.dataService.vari;
+    enableLanguages(language: UpdateLanguagePreferanceRequestDTO) {
+        return this.doPut<UpdateLanguagePreferanceResponseDTO>('setAvailableLanguages', language);
+    }
+
+    getEnabledLanguages(user: GetLanguagePreferanceRequestDTO) {
+        return this.doPut<LanguageResponseDTO>('getLanguagePreferance', user);
+    }
+
+    updateLanguagePreferanceToDB(language: UpdateLanguagePreferanceRequestDTO) {
+        let lang = {
+            "language": language
+        };
+        let requestObj = { "loginId": this.getUser().getUserData().loginId, "language": JSON.stringify(lang) };
+        return this.doPut<UpdateLanguagePreferanceResponseDTO>('updateLanguagePreferance', requestObj);
+    }
+
+    setLanguage(lang) {
+        // alert("ds  "+lang);
+        this.languageObject = lang;
+    }
+
+    getLanguageListFromServer() {
+        return this.doPut<LanguageResponseDTO>('getLanguages', {});
     }
 
     returnLanguage(){
-        return this.dataService.returnLanguage();
+        return this.languageObject;
+    }
+
+    setUser(user: User) {
+        this.user = user;
     }
 
     getUser() {
-        return this.dataService.getUser();
+        return this.user;
     }
 
     getDefinedDownloadDirectoryHandle() {
-        return this.dataService.directoryHandle;
+        return this.directoryHandle;
     }
 
     setDefinedDownloadDirectoryHandle(directoryHandle) {
-        return this.dataService.directoryHandle = directoryHandle;
+        return this.directoryHandle = directoryHandle;
+    }
+
+    deleteFilesFromDirectory() {
+        let savedFiles = this.savedFiles;
+        this.savedFiles = [];
+        this.editedFiles = [];
+        return Promise.all(savedFiles.map(item => {
+            return this.directoryHandle.removeEntry(item.filename).then(() => {
+            }, () => {
+            });
+        }));
+    }
+
+    deleteEditedFilesFromDirectory() {
+        let editedFiles = this.editedFiles;
+        this.savedFiles = this.savedFiles.filter(aFile => editedFiles.findIndex(otherFile => otherFile.filename == aFile.filename) == -1);
+        this.editedFiles = [];
+        return Promise.all(editedFiles.map(item => {
+            return this.directoryHandle.removeEntry(item.filename).then(() => {
+            }, () => {
+            });
+        }));
     }
 
     getEditedFilesInDefinedDownloadDirectory() {
-        return this.dataService.editedFiles;
-    }
-
-    deleteEditedFilesFromDirectory () {
-        return this.dataService.deleteEditedFilesFromDirectory();
+        return this.editedFiles;
     }
 
     getSavedFilesInDefinedDownloadDirectory() {
-        return this.dataService.savedFiles;
+        return this.savedFiles;
     }
 
     setSavedFilesInDefinedDownloadDirectory(savedFiles) {
-        this.dataService.savedFiles = savedFiles;
+        this.savedFiles = savedFiles;
     }
     setEditedFilesInDefinedDownloadDirectory(editedFiles) {
-        this.dataService.editedFiles = editedFiles;
+        this.editedFiles = editedFiles;
     }
 
     preProcessPutRequest(queryData, hideLoadPanel: boolean) {
@@ -2931,7 +3002,7 @@ export class AngularDataService {
                 console.error('Server Request Error Response: ', response);
                 console.info('response: ', response.statusText);
                 if (response.status == 401 || response.statusText == 'Unauthorized') {
-                    let vari = this.getLanguage();
+                    let vari = this.getLanguageObject();
                     if (!vari || !vari[0]) {
                         vari = [];
                         vari.push({ "LOGIN_EXPIRED_RELOGIN": "Invalid login id or Password or Access" });
@@ -2942,6 +3013,10 @@ export class AngularDataService {
                 return throwError(response);
             }),
         );
+    }
+
+    getLanguageObject() {
+        return this.languageObject;
     }
 
     getDummyObservable<T>() {
@@ -3061,28 +3136,342 @@ export class AngularDataService {
             )
     }
 
-    updateLoggedInUsers() {
-        this.dataService.updateLoggedInUsers("ServiceCall");
+    updateLoggedInUsers(api: string = "ServiceCall", bypassTime: boolean = false) {
+        this.getDateCalibration().then(dateCalibration => {
+            this.lastUserActivity = dateCalibration + new Date().getTime();
+            if ((this.lastUserActivity - this.lastUserActivityUpdated < this.getUserActivityCheckInterval()) && !bypassTime) {
+                return;
+            }
+            if (this.getUser() == undefined) {
+                return;
+            }
+            if (this.getUser().getUserData() == undefined) {
+                return;
+            }
+            if (this.getUser().getUserData().loginId == undefined) {
+                return;
+            }
+            if ((this.getUser().getUserData().businessUnit == undefined)) {
+                return;
+            } else {
+                let loginId = this.getUser().getUserData().loginId;
+                let businessUnit = this.getUser().getUserData().businessUnit;
+                let params: LoggedInUsersRequestDTO = {
+                    "loginId":      loginId,
+                    "businessUnit": businessUnit,
+                    "api":          api
+                };
+                let queryUrl = this.API_BASE_URL + "saveOrUpdateLoggedInUsers";
+                let queryParams = JSON.stringify(params);
+                this.lastUserActivityUpdated = this.lastUserActivity;
+                //$log.info('DataService::doPut Url and parameters: ', [ url, queryData ]);
+                const putObservable = this.http.put<void>(queryUrl, queryParams);
+                return firstValueFrom(this.processPutResponse(putObservable, false, () => {}).pipe(map(response => response))).then(() => {
+                    }, response => {
+                    $log.error('Server Request Error: ', response);
+                    $log.info('response: ', response.statusText);
+                    if (response.status == 401 || response.statusText == 'Unauthorized') {
+                        if (!this.vari || !this.vari[0]) {
+                            this.vari = [];
+                            this.vari.push({ "LOGIN_EXPIRED_RELOGIN": "Invalid login id or Password or Access" });
+                        }
+                        showModal('#loggedoutMessage'); //Modal will redirect user to home.html
+                    }
+                });
+            }
+        });
     }
 
-    updateRequests(hideLoadPanel: boolean | null) {
-        this.dataService.updateRequests(hideLoadPanel);
+    updateRequests(hideLoadPanel: boolean) {
+        if (this.isUndefinedOrNull(hideLoadPanel) || hideLoadPanel == false) {
+            this.xhr++;
+            this.showLoadPanel();
+        }
+    }
+
+    updateResponses(hideLoadPanel: boolean) {
+        if (this.isUndefinedOrNull(hideLoadPanel) || hideLoadPanel == false) {
+            this.xhr--;
+            if (this.xhr < 0) {
+                this.xhr = 0;
+            }
+            if (this.xhr == 0) {
+                this.hideLoadPanel();
+            }
+        }
+    }
+
+    showLoadPanel() {
+        this.loadingVisible = true;
+    }
+
+    hideLoadPanel() {
+        this.loadingVisible = false;
+    }
+
+    forceHideLoadingModal() {
+        this.xhr = 0;
+        this.updateResponses(false);
     }
 
     detectNewUserLogin() {
-        this.dataService.detectNewUserLogin();
+        let firstLoginUser = window.localStorage.getItem('loginId');
+
+        if (this.getUser() && firstLoginUser != this.getUser().getLoginId()) {
+            showModal('#newuserDetectMessage');
+        }
     }
 
-    updateResponses(hideLoadPanel: boolean | null) {
-        this.dataService.updateReponses(hideLoadPanel);
+    updateSessionTimeout(inactiveUserTime: number = null) {
+        clearTimeout(this.sessionTimeout);
+        if (this.getUser() && this.getUser().getUserData() && this.getUser().getUserData().setupObj) {
+            if (inactiveUserTime == null) {
+                inactiveUserTime = 1000 * 60 * (this.getInactiveUserTime() - .5);
+            }
+            this.sessionTimeout = setTimeout(() => {
+                this.getLastActivityTime("ServiceCall").then(time => {
+                    if (time == null || time <= (this.lastUserActivity + 1000)) {
+                        showModal('#timeoutWarning');
+                    } else if (time != null) {
+                        this.lastUserActivity = time;
+                        this.getDateCalibration().then(dateCalibration => {
+                            let currentTime = new Date().getTime() + dateCalibration;
+                            this.updateSessionTimeout((1000 * 60 * (this.getInactiveUserTime() - .5)) - (currentTime - time));
+                        });
+                    }
+                });
+            }, inactiveUserTime);
+        }
     }
 
-    updateSessionTimeout() {
-        this.dataService.updateSessionTimout();
+    getDateCalibration() {
+        if (this.dateCalibration == null) {
+            let url = this.API_BASE_URL + "getCurrentDBDate";
+            let params = {};
+            let queryJson = JSON.stringify(params);
+            return firstValueFrom(this.getCurrentDBTime()).then(data => { 
+                this.dateCalibration = new Date(data.currentDate).getTime() - new Date().getTime();
+                return this.dateCalibration;
+            });
+        } else {
+            return Promise.resolve(this.dateCalibration);
+        }
     }
 
-    pollForLoggedInUsers() {
-        this.dataService.pollForLoggedInUsers("ServiceCall");
+    // If inactive user time is set to 0 in DB then get the default inactive user time (120 minutes)
+    getInactiveUserTime() {
+        let inactiveUserTime = 120;
+        let dbInactiveUserTime = this.getUser().getUserData().setupObj.inactiveUserTime;
+        if (dbInactiveUserTime && dbInactiveUserTime > 0) {
+            inactiveUserTime = dbInactiveUserTime;
+        }
+        return inactiveUserTime;
+    }
+
+    pollForLoggedInUsers(api?: string) {
+        this.pollForLoggedInUsersTimeout = setTimeout(() => {
+            this.getLastActivityTime(api).then(time => {
+                if (time != null) {
+                    if (time > this.lastUserActivity) {
+                        this.lastUserActivity = time;
+                        this.updateSessionTimeout();
+                    }
+                    this.pollForLoggedInUsers(api);
+                } else {
+                    clearTimeout(this.pollForLoggedInUsersTimeout);
+                    this.pollForLoggedInUsersTimeout = null;
+                }
+            });
+        }, this.getUserActivityCheckInterval());
+    }
+
+    getUserActivityCheckInterval() {
+        return 60 * 1000;
+        // if (this.getUser() && this.getUser().getUserData() && this.getUser().getUserData().setupObj && this.getUser().getUserData().setupObj.inactiveUserTime < 25) {
+        //     //If global product parameter timeout is less than 25 then reduce the activityCheckInterval
+        //     this.activityCheckInterval = this.getUser().getUserData().setupObj.inactiveUserTime / 2;
+        // }
+        // return this.activityCheckInterval * 60 * 1000;
+    }
+
+    getLastActivityTime(api?: string) {
+        let url = this.API_BASE_URL + "getLoggedInUsersList";
+        if (this.getUser() && this.getUser().getUserData() && this.getUser().getUserData().loginId && this.getUser().getUserData().businessUnit) {
+            let loginId = this.getUser().getUserData().loginId;
+            let businessUnit = this.getUser().getUserData().businessUnit;
+            let params: LoggedInUsersRequestDTO = {
+                "loginId":      loginId,
+                "businessUnit": businessUnit,
+                "api":          api,
+                "showAllBu":    true
+            };
+            let queryJson = JSON.stringify(params);
+            const putObservable = this.http.put<LoggedInUsersResponseDTO>(url, queryJson, { observe: 'response'});
+            return firstValueFrom(this.processPutResponse(putObservable, false, () => {}).pipe(map(response => response.body))).then(data => {
+                let actualLastActive: number = this.lastUserActivity;
+                data.loggedInUsersList.forEach(item => {
+                    if (item.loginId == this.getUser().getUserData().loginId) {
+                        let lastActive = new Date(item.lastActive).getTime();
+                        if (lastActive > actualLastActive) {
+                            actualLastActive = lastActive;
+                        }
+                    }
+                });
+                return actualLastActive;
+            }, response => {
+                $log.error('Server Request Error: ', response);
+                $log.info('response: ', response.statusText);
+                if (response.status == 401 || response.statusText == 'Unauthorized') {
+                    if (!this.languageObject || !this.languageObject[0]) {
+                        this.languageObject = [];
+                        this.languageObject.push({ "LOGIN_EXPIRED_RELOGIN": "Invalid login id or Password or Access" });
+                    }
+                    showModal('#loggedoutMessage'); //Modal will redirect user to home.html
+                }
+                return null;
+            });
+        } else {
+            return Promise.resolve(null);
+        }
+    }
+
+    logout(loginId, businessUnit, loginSessionID, sync) {
+        window.localStorage.removeItem('ssoapproverlogin');
+        window.localStorage.removeItem('moduleSn');
+        window.localStorage.removeItem('ncType');
+        window.localStorage.removeItem('businessUnit');
+        window.localStorage.removeItem('groupId');
+        window.localStorage.removeItem('responsibleForAppr');
+        window.localStorage.removeItem('ncApprPk');
+        window.localStorage.removeItem('asmntOrder');
+        window.localStorage.removeItem('revision');
+        window.localStorage.removeItem('markNoNaAppr');
+        window.localStorage.removeItem('apprGroup');
+        window.localStorage.removeItem('userChanged');
+        window.localStorage.removeItem('approvalStatus');
+        window.localStorage.removeItem('moduleName');
+        window.localStorage.removeItem('dmApprPk');
+        window.localStorage.removeItem('docRev');
+        window.localStorage.removeItem('approvedBy');
+        window.localStorage.removeItem('presp');
+        window.localStorage.removeItem('asmntOrder');
+        window.localStorage.removeItem('approvalStatus');
+        window.localStorage.removeItem('isNew');
+        window.localStorage.removeItem('groupId');
+        window.localStorage.removeItem('caType');
+        window.localStorage.removeItem('caWhoResp');
+        window.localStorage.removeItem('caApprPk');
+        window.localStorage.removeItem('isInsert');
+        window.localStorage.removeItem('chsn');
+        window.localStorage.removeItem('chType');
+        window.localStorage.removeItem('chWhoResp');
+        window.localStorage.removeItem('chApprPk');
+        window.localStorage.removeItem('password');
+        window.localStorage.removeItem('newpassword');
+        window.localStorage.removeItem('confirmpassword');
+        window.localStorage.removeItem('chgPwNextLogin');
+        window.localStorage.removeItem('loginIdToChangePassword');
+        window.localStorage.removeItem('loginIdModify');
+        window.localStorage.removeItem('ncNumber');
+        if (sync) { //Force the call to be a synchronous call to server to workaround the page closing.  Used on onbeforeUnload event.
+            return this.doSyncPut<UserLoginResponseDTO>('iframe/logout', { "loginId": loginId, "businessUnit": businessUnit, "loginSessionID": loginSessionID });
+        } else {
+            return this.doPut<UserLoginResponseDTO>('iframe/logout', { "loginId": loginId, "businessUnit": businessUnit, "loginSessionID": loginSessionID });
+        }
+    }
+    springLogout(sync?) {
+        window.localStorage.removeItem('ssoapproverlogin');
+        window.localStorage.removeItem('moduleSn');
+        window.localStorage.removeItem('ncType');
+        window.localStorage.removeItem('businessUnit');
+        window.localStorage.removeItem('groupId');
+        window.localStorage.removeItem('responsibleForAppr');
+        window.localStorage.removeItem('ncApprPk');
+        window.localStorage.removeItem('asmntOrder');
+        window.localStorage.removeItem('revision');
+        window.localStorage.removeItem('markNoNaAppr');
+        window.localStorage.removeItem('apprGroup');
+        window.localStorage.removeItem('userChanged');
+        window.localStorage.removeItem('approvalStatus');
+        window.localStorage.removeItem('moduleName');
+        window.localStorage.removeItem('dmApprPk');
+        window.localStorage.removeItem('docRev');
+        window.localStorage.removeItem('approvedBy');
+        window.localStorage.removeItem('presp');
+        window.localStorage.removeItem('asmntOrder');
+        window.localStorage.removeItem('approvalStatus');
+        window.localStorage.removeItem('isNew');
+        window.localStorage.removeItem('groupId');
+        window.localStorage.removeItem('caType');
+        window.localStorage.removeItem('caWhoResp');
+        window.localStorage.removeItem('caApprPk');
+        window.localStorage.removeItem('isInsert');
+        window.localStorage.removeItem('chsn');
+        window.localStorage.removeItem('chType');
+        window.localStorage.removeItem('chWhoResp');
+        window.localStorage.removeItem('chApprPk');
+        window.localStorage.removeItem('password');
+        window.localStorage.removeItem('newpassword');
+        window.localStorage.removeItem('confirmpassword');
+        window.localStorage.removeItem('chgPwNextLogin');
+        window.localStorage.removeItem('loginIdToChangePassword');
+        window.localStorage.removeItem('loginIdModify');
+        window.localStorage.removeItem('ncNumber');
+        if (sync) { //Force the call to be a synchronous call to server to workaround the page closing.  Used on onbeforeUnload event.
+            this.doSyncPut<void>('j_spring_security_logout', {});
+        } else {
+            return this.doPut<void>('j_spring_security_logout', {});
+        }
+    }
+    
+    deleteLoggedInUsers(loginId, businessUnit, sync?) {
+        window.localStorage.removeItem('ssoapproverlogin');
+        window.localStorage.removeItem('moduleSn');
+        window.localStorage.removeItem('ncType');
+        window.localStorage.removeItem('businessUnit');
+        window.localStorage.removeItem('groupId');
+        window.localStorage.removeItem('responsibleForAppr');
+        window.localStorage.removeItem('ncApprPk');
+        window.localStorage.removeItem('asmntOrder');
+        window.localStorage.removeItem('revision');
+        window.localStorage.removeItem('markNoNaAppr');
+        window.localStorage.removeItem('apprGroup');
+        window.localStorage.removeItem('userChanged');
+        window.localStorage.removeItem('approvalStatus');
+        window.localStorage.removeItem('moduleName');
+        window.localStorage.removeItem('dmApprPk');
+        window.localStorage.removeItem('docRev');
+        window.localStorage.removeItem('approvedBy');
+        window.localStorage.removeItem('presp');
+        window.localStorage.removeItem('asmntOrder');
+        window.localStorage.removeItem('approvalStatus');
+        window.localStorage.removeItem('isNew');
+        window.localStorage.removeItem('groupId');
+        window.localStorage.removeItem('caType');
+        window.localStorage.removeItem('caWhoResp');
+        window.localStorage.removeItem('caApprPk');
+        window.localStorage.removeItem('isInsert');
+        window.localStorage.removeItem('chsn');
+        window.localStorage.removeItem('chType');
+        window.localStorage.removeItem('chWhoResp');
+        window.localStorage.removeItem('chApprPk');
+        window.localStorage.removeItem('password');
+        window.localStorage.removeItem('newpassword');
+        window.localStorage.removeItem('confirmpassword');
+        window.localStorage.removeItem('chgPwNextLogin');
+        window.localStorage.removeItem('loginIdToChangePassword');
+        window.localStorage.removeItem('loginIdModify');
+        window.localStorage.removeItem('ncNumber');
+        let params: LoggedInUsersRequestDTO = {
+            "loginId":      loginId,
+            "businessUnit": businessUnit
+        };
+        //return this.doSyncPut('/deleteLoggedInUsers', params);
+        if (sync) { //Force the call to be a synchronous call to server to workaround the page closing.  Used on onbeforeUnload event.
+            return this.doSyncPut<void>('deleteLoggedInUsers', params);
+        } else {
+            return this.doPut<void>('deleteLoggedInUsers', params);
+        }
     }
 
     isUndefinedOrNull(obj) {
@@ -3186,35 +3575,18 @@ export class AngularDataService {
         $log.info('DataService::doGet and parameters: ', [ url, queryData ]);
         this.updateRequests(hideLoadPanel);
         const queryJson = JSON.stringify(queryData);
-        return firstValueFrom(this.http.get<any>(url, {params: queryData})).then((data: any) => {
-            this.updateReponses(hideLoadPanel);
-            return data;
+        return HTTP.get(this).get(url, queryJson).then(data => {
+            this.updateResponses(hideLoadPanel);
+            return data.data;
         }, response => {
             $log.error('Server Request Error: ', response);
             $log.info('response: ', response.statusText);
             if (response.status == 401 || response.statusText == 'Unauthorized') {
                 showModal('#loggedoutMessage') //Modal will redirect user to home.html
             }
-            this.updateReponses(hideLoadPanel);
-            return Promise.reject(response);
+            this.updateResponses(hideLoadPanel);
+            return Q.get(this).reject(response);
         });
-    }
-
-
-    updateReponses(hideLoadPanel?: boolean) {
-        if (this.isUndefinedOrNull(hideLoadPanel) || ( hideLoadPanel == false)) {
-            this.xhr--;
-            if (this.xhr < 0) {
-                this.xhr = 0;
-            }
-            if (this.xhr == 0) {
-                this.hideLoadPanel();
-            }
-        }
-    }
-
-    hideLoadPanel() {
-        hideModal("#myLoadPanel");
     }
 
     initStartMs() {
@@ -3223,6 +3595,10 @@ export class AngularDataService {
 
     getStartMs() {
         return this.startMs;
+    }
+
+    getListDelimiters() {
+        return this.listDelimiters;
     }
 
 
@@ -3255,7 +3631,7 @@ export class AngularDataService {
         return this.doPut<ActionCodeListResponseDTO>('cm/listActionCodes', params);
     }
 
-    saveOrUpdateActionCode(params : ActionCodeUpdateRequestDTO) {
+    saveOrUpdateActionCode(params: ActionCodeUpdateRequestDTO) {
         return this.doPut<ActionCodeUpdateResponseDTO>('cm/updateSaveActionCode', params);
     }
 
@@ -3348,11 +3724,11 @@ export class AngularDataService {
         return this.doPut<ComplaintCodeUpdateResponseDTO>("cm/updateSaveComplaintCode", params);
     }
 
-    saveUpdateDesignAuthority(params : DesignAuthorityUpdateRequestDTO) {
+    saveUpdateDesignAuthority(params: DesignAuthorityUpdateRequestDTO) {
         return this.doPut<DesignAuthorityUpdateResponseDTO>('cm/updateSaveDesignAuthority', params);
     }
 
-    getDesignAuthorityList(params : DesignAuthorityListRequestDTO) {
+    getDesignAuthorityList(params: DesignAuthorityListRequestDTO) {
         return this.doPut<DesignAuthorityListResponseDTO>('cm/getDesignAuthorityList', params);
     }
 
@@ -3432,19 +3808,19 @@ export class AngularDataService {
         return this.doPut<EndUsePartModelUpdateResponseDTO>("cm/updateSaveEndUsePartModel", params);
     }
 
-    getEndUsePartModelList(params : EndUsePartModelListRequestDTO) {
+    getEndUsePartModelList(params: EndUsePartModelListRequestDTO) {
         return this.doPut<EndUsePartModelListResponseDTO>('cm/getEndUsePartModelList', params);
     }
 
-    massUpdateEndUsePartModelLoginIdRel(params : MassUpdateEndUsePartModelLoginRelRequestDTO) {
+    massUpdateEndUsePartModelLoginIdRel(params: MassUpdateEndUsePartModelLoginRelRequestDTO) {
         return this.doPut<MassUpdateEndUsePartModelLoginIdRelResponseDTO>('cm/massUdpateEndUsePartModelLoginIdRel', params);
     }
 
-    getEndUsePartModelLoginIdRelationList(params : EndUsePartModelLoginIdRelationListingRequestDTO) {
+    getEndUsePartModelLoginIdRelationList(params: EndUsePartModelLoginIdRelationListingRequestDTO) {
         return this.doPut<EndUsePartModelLoginIdRelationListResponseDTO>('cm/listEndUsePartModelLoginIdRelations', params);
     }
 
-    getLoginIdList(params : FindFormLoginIdRequestDTO) {
+    getLoginIdList(params: FindFormLoginIdRequestDTO) {
         return this.doPut<FindFormLoginIdResponseDTO>('find/getLoginIdList', params);
     }
 
@@ -3682,7 +4058,7 @@ export class AngularDataService {
         return this.doPut<GetPersonnelTitleDTO>('saveOrUpdateTitleOccupationData', params);
     }
 
-    getProjectList(params : FindFormProjectListRequestDTO) {
+    getProjectList(params: FindFormProjectListRequestDTO) {
         return this.doPut<FindFormProjectListResponseDTO>('find/getProjectCodesPerModule', params).pipe(map(response => response.body));
     }
 
@@ -3805,7 +4181,7 @@ export class AngularDataService {
         return this.doPut<CaTaskPlanTemplateDTO>('ca/getCaTaskPlanTemplateList', params).pipe(map(response => response.body));
     }
 
-    getLocationList(params : FindFormLocationCodeRequestDTO) {
+    getLocationList(params: FindFormLocationCodeRequestDTO) {
         return this.doPut<LocationCodeResponseListDTO>('find/getLocationCodesPerModule', params).pipe(map(response => response.body));
     }
 
@@ -3817,7 +4193,7 @@ export class AngularDataService {
         return this.doPut<ProgramCodeListResponseDTO>('find/getProgramCodesPerModule', params).pipe(map(response => response.body));
     }
 
-    getDepartmentList(params : FindFormDepartmentListRequestDTO) {
+    getDepartmentList(params: FindFormDepartmentListRequestDTO) {
         return this.doPut<FindFormDepartmentListResponseDTO>('find/getDepartmentNumber', params).pipe(map(response => response.body));
     }
 
@@ -3960,11 +4336,11 @@ export class AngularDataService {
         return this.doPut<GetProcessCodesResponseDTO>('find/getProcessCodeListPerModule', params).pipe(map(response => response.body));
     }
 
-    getPoNumberList(params : FindFormPoListRequestDTO) {
+    getPoNumberList(params: FindFormPoListRequestDTO) {
         return this.doPut<FindFormPoListResponseDTO>('find/getPoNumberPerModule', params).pipe(map(response => response.body));
     }
 
-    getStandardTextListForCa(params : StandardTextListRequestDTO) {
+    getStandardTextListForCa(params: StandardTextListRequestDTO) {
         return this.doPut<StandardTextListResponseDTO>('cm/getStandardTextListForCa', params).pipe(map(response => response.body));
     }
 
@@ -4044,11 +4420,11 @@ export class AngularDataService {
         return this.doPut<PersonnelIdFindFormResponseListDTO>('find/getPersonnelIdList', params).pipe(map(response => response.body));
     }
 
-    getConsumableInventoryList(params : GtInventoryListRequestDTO) {
+    getConsumableInventoryList(params: GtInventoryListRequestDTO) {
         return this.doPut<GtInventoryListResponseDTO>('gt/getConsumableInventoryList', params).pipe(map(response => response.body));
     }
 
-    getConsumableInventoryListCM(params : GtInventoryListRequestDTO) {
+    getConsumableInventoryListCM(params: GtInventoryListRequestDTO) {
         return this.doPut<GtInventoryListResponseDTO>('gt/getConsumableInventoryList', params);
     }
 
@@ -4064,40 +4440,40 @@ export class AngularDataService {
         return this.doPut<GtConsumablesListResponseDTO>('gt/getConsumableItemList', params);
     }
 
-    findDispositionCodeList(params : FindFormDispositionCodeRequestDTO) {
+    findDispositionCodeList(params: FindFormDispositionCodeRequestDTO) {
         return this.doPut<FindFormDispositionResponseDTO>('find/getDispositionCode', params).pipe(map(response => response.body));
     }
 
-    findRepairOrderList(params : FindFormRepairOrderRequestDTO) {
+    findRepairOrderList(params: FindFormRepairOrderRequestDTO) {
         return this.doPut<FindFormRepairOrderResponseDTO>('find/getRepairOrder', params).pipe(map(response => response.body));
     }
 
-    getRiCommonCriteriaList(params : RiCommonCritQueryRequestDTO) {
+    getRiCommonCriteriaList(params: RiCommonCritQueryRequestDTO) {
         return this.doPut<RiCommonCritListResponseDTO>("ri/commonCriteriaQuery", params).pipe(map(response => response.body));
     }
 
-    findCommonCriteriaAmList(params : FindFormCommonCriteriaRequestDTO) {
+    findCommonCriteriaAmList(params: FindFormCommonCriteriaRequestDTO) {
         return this.doPut<FindFormAmCommonCriteriaResponseDTO>('find/getAmCommonCriteriaList', params).pipe(map(response => response.body));
     }
 
-    findCommonCriteriaIpList(params : FindFormIpCommonCriteriaRequestDTO) {
+    findCommonCriteriaIpList(params: FindFormIpCommonCriteriaRequestDTO) {
         return this.doPut<FindFormIpCommonCriteriaResponseDTO>('find/getIpCommonCriteriaList', params).pipe(map(response => response.body));
     }
 
-    findCommonCriteriaList(params : GtCommCritRequestDTO) {
+    findCommonCriteriaList(params: GtCommCritRequestDTO) {
         return this.doPut<GtCommCritResponseDTO>('cm/getCommonCalibration', params).pipe(map(response => response.body));
     }
 
-    getManufacturingPlanList (params : ManufacturingPlanListRequestDTO) {
+    getManufacturingPlanList (params: ManufacturingPlanListRequestDTO) {
         return this.doPut<ManufacturingPlanListResponseDTO>('gd/getManufacturingPlanList', params).pipe(map(response => response.body));
     }
 
 
-    findNonconformanceListFindForm(params : FindFormNCRequestDTO) {
+    findNonconformanceListFindForm(params: FindFormNCRequestDTO) {
         return this.doPut<FindFormNCResponseDTO>('find/getNonconformanceList', params).pipe(map(response => response.body));
     }
 
-    findFormGetComplaintList(params : ComplaintFindFormRequestDTO) {
+    findFormGetComplaintList(params: ComplaintFindFormRequestDTO) {
         return this.doPut<ComplaintFindFormResponseDTO>('find/getComplaintList', params).pipe(map(response => response.body));
     }
 
@@ -4121,7 +4497,7 @@ export class AngularDataService {
         return this.doPut<DmTaskCodeResponseDTO>("dm/getDMTaskCode", params);
     }
 
-    getAuditListFindForm(params : AuditFindFormRequestDTO) {
+    getAuditListFindForm(params: AuditFindFormRequestDTO) {
         return this.doPut<AuditFindFormResponseDTO>('find/getAuditListForFindForm', params).pipe(map(response => response.body));
     }
 
@@ -4307,29 +4683,30 @@ export class AngularDataService {
         } else {
             return of({});
         }
-    }
+    }    
 
-    getGridLayoutConfigList(params: GetGridLayoutRequestDTO) {
-
-        if (params.screenName) {
+    
+    getGridLayoutConfigList(user, gridName: string, whereFrom?: string) {
+        let params: GetGridLayoutRequestDTO = {
+            "loginId":      user ? user.getLoginId() : null,
+            "moduleId":     'WEB',
+            "screenName":   gridName,
+            "businessUnit": user ? user.getUserData().businessUnit : null,
+            "whereFrom":    whereFrom
+        };
+        if (gridName) {
             let key = JSON.stringify(params);
             if (this.gridLayoutConfigCache[key]) {
-               return of(lodash.cloneDeep(this.gridLayoutConfigCache[key]))
+                return Promise.resolve(lodash.clone(this.gridLayoutConfigCache[key]));
             } else {
-               return this.doPut<GridConfigListDTO>('getGridConfigList', params, true).pipe(
-                    map(response => {
-                        return response.body;
-                    }),
-                    map(data => {
-                        this.gridLayoutConfigCache[key] = data.gridConfigs;
-                        return data.gridConfigs;
-                    })
-                );
+                return firstValueFrom(this.doPut<GridConfigListDTO>('getGridConfigList', params, true).pipe(map(response => response.body))).then(result => {
+                    this.gridLayoutConfigCache[key] = result.gridConfigs;
+                    return lodash.clone(result.gridConfigs);
+                });
             }
         } else {
-            return of();
+            return Promise.resolve(null);
         }
-        return of();
     }
 
     deleteGridLayoutCofig(params: GridConfigDeleteRequestDTO) {
@@ -4343,15 +4720,15 @@ export class AngularDataService {
         return this.getMemo(memoRequestDto).pipe(map(response => response.body));
     }
 
-    findAlternatePartList(params : FindFormAltItemRequestDTO) {
+    findAlternatePartList(params: FindFormAltItemRequestDTO) {
         return this.doPut<FindFormAltItemResponseDTO>('find/getAlternatePart', params).pipe(map(response => response.body));
     }
 
-    findInventoryItemNumberList(params : TCMInventoryFindFormQueryRequestDTO) {
+    findInventoryItemNumberList(params: TCMInventoryFindFormQueryRequestDTO) {
         return this.doPut<TCMInventoryListFindFormResponseDTO>('tcm/TcmInventoryListFindForm', params).pipe(map(response => response.body));
     }
 
-    getInventoryStatusByStatusType(params : TcmInventoryStatusByStatusTypeRequestDTO) {
+    getInventoryStatusByStatusType(params: TcmInventoryStatusByStatusTypeRequestDTO) {
         return this.doPut<TcmInventoryStatusByStatusTypeResponseDTO>("tcm/getInventoryStatusByStatusType", params).pipe(map(response => response.body));
     }
     getNotificationTemplates(params: GetNotificationTemplateRequestDTO) {
@@ -4366,50 +4743,50 @@ export class AngularDataService {
         return this.doPut<ItemMasterHoldResponseDTO>('getItemMasterOnHold', params).pipe(map(response => response.body));
     }
 
-    saveUpdateChangeClassification(params : ChangeClassificationUpdateRequestDTO) {
+    saveUpdateChangeClassification(params: ChangeClassificationUpdateRequestDTO) {
         return this.doPut<ChangeClassificationUpdateResponseDTO>('cm/updateSaveChangeClassification', params);
     }
 
-    getChangeClassificationList(params : ChangeClassificationListRequestDTO) {
+    getChangeClassificationList(params: ChangeClassificationListRequestDTO) {
         return this.doPut<ChangeClassificationListResponseDTO>('cm/getChangeClassificationList', params);
     }
-  saveUpdateChangePriority(params : ChangePriorityUpdateRequestDTO ) {
+  saveUpdateChangePriority(params: ChangePriorityUpdateRequestDTO ) {
         return this.doPut<ChangePriorityUpdateResponseDTO>('cm/updateSaveChangePriority', params);
     }
 
-    getChangePriorityList(params : ChangePriorityListRequestDTO ) {
+    getChangePriorityList(params: ChangePriorityListRequestDTO ) {
         return this.doPut<ChangePriorityListResponseDTO>('cm/getChangePriorityList', params);
     }
 
-    saveOrUpdateEventLocation(params : EventLocationUpdateRequestDTO) {
+    saveOrUpdateEventLocation(params: EventLocationUpdateRequestDTO) {
         return this.doPut<EventLocationUpdateResponseDTO>('cm/updateSaveEventLocation', params);
     }
 
-    getEventLocationListForCodeMaintenance(params : EventLocationListRequestDTO) {
+    getEventLocationListForCodeMaintenance(params: EventLocationListRequestDTO) {
         return this.doPut<EventLocationListResponseDTO>('cm/getEventLocationList', params);
     }
 
-    getManufacturerSiteListForCodeMaintenance(params : ManufacturerSiteListRequestDTO) {
+    getManufacturerSiteListForCodeMaintenance(params: ManufacturerSiteListRequestDTO) {
         return this.doPut<ManufacturerSiteListResponseDTO>('cm/getManufacturerSiteList', params);
     }
 
-    saveOrUpdateManufacturerSite(params : ManufacturerSiteUpdateRequestDTO) {
+    saveOrUpdateManufacturerSite(params: ManufacturerSiteUpdateRequestDTO) {
         return this.doPut<ManufacturerSiteUpdateResponseDTO>('cm/updateSaveManufacturerSite', params);
     }
 
-    getSourceCodeList(params : SourceCodeListRequestDTO) {
+    getSourceCodeList(params: SourceCodeListRequestDTO) {
         return this.doPut<SourceCodeListResponseDTO>('cm/getSourceCodeList', params);
     }
 
-    updateSaveSourceCode(params : SourceCodeUpdateRequestDTO) {
+    updateSaveSourceCode(params: SourceCodeUpdateRequestDTO) {
         return this.doPut<SourceCodeUpdateResponseDTO>('cm/updateSaveSourceCode', params);
     }
 
-    saveOrUpdateClauseCode(params : ClauseCodeUpdateRequestDTO) {
+    saveOrUpdateClauseCode(params: ClauseCodeUpdateRequestDTO) {
         return this.doPut<ClauseCodeUpdateResponseDTO>('cm/updateSaveClauseCode', params);
     }
 
-    deleteOrReactivateClauseCode(params : ClauseCodeDeleteOrReactivateRequestDTO) {
+    deleteOrReactivateClauseCode(params: ClauseCodeDeleteOrReactivateRequestDTO) {
         return this.doPut<BaseDTO>('cm/deleteOrReactivateClauseCode', params);
     }
  getCaHumanFactoryCategoryListByQuery(params: CaHumanFactoryCategoryListRequestDTO) {
@@ -4622,15 +4999,15 @@ export class AngularDataService {
         return this.doPut<SfeWorkOrderPriorityListResponseDTO>('cm/getSfeWorkOrderPriorityList', params);
     }
 
-    updateSaveRskPotentialAreasOfImpactRecord(params : PotentialAreasOfImpactSaveUpdateRequestDTO) {
+    updateSaveRskPotentialAreasOfImpactRecord(params: PotentialAreasOfImpactSaveUpdateRequestDTO) {
         return this.doPut<PotentialAreasOfImpactSaveUpdateResponseDTO>('rsk/saveUpdateRskPotentialAreasOfImpactRecord', params);
     }
 
-    getQICCodesList(params : CodeRequestDTO) {
+    getQICCodesList(params: CodeRequestDTO) {
         return this.doPut<SrQICCodeListingResponseDTO>('configuration/qicCodes/list', params);
     }
 
-    createQICCode(params : CodeCreateRequestDTO) {
+    createQICCode(params: CodeCreateRequestDTO) {
         return this.doPut<CodeUpdateResponseDTO>('configuration/qicCodes/create', params);
     }
 
@@ -4646,35 +5023,35 @@ export class AngularDataService {
         return this.doPut<FactoryOperationDataResponseDTO>('ncGeneral/saveFactoryToOperationCode', params);
     }
 
-    updateQICCode(params : CodeUpdateRequestDTO) {
+    updateQICCode(params: CodeUpdateRequestDTO) {
         return this.doPut<CodeUpdateResponseDTO>('configuration/qicCodes/update', params);
     }
 
-    reactivateQICCode(params : CodeUpdateRequestDTO) {
+    reactivateQICCode(params: CodeUpdateRequestDTO) {
         return this.doPut<CodeUpdateResponseDTO>('configuration/qicCodes/reactivate', params);
     }
 
-    deleteQICCodes(params : CodeUpdateRequestDTO) {
+    deleteQICCodes(params: CodeUpdateRequestDTO) {
         return this.doPut<CodeUpdateResponseDTO>('configuration/qicCodes/delete', params);
     }
 
-    createCapability(params : CodeCreateRequestDTO) {
+    createCapability(params: CodeCreateRequestDTO) {
         return this.doPut<CodeUpdateResponseDTO>('configuration/capability/create', params);
     }
 
-    getCapabilityCodeList(params : CapabilityCodesListRequestDTO) {
+    getCapabilityCodeList(params: CapabilityCodesListRequestDTO) {
         return this.doPut<CapabilityCodesListResponseDTO>('cm/getCapabilityCodeList', params);
     }
 
-    updateCapability(params : CodeUpdateRequestDTO) {
+    updateCapability(params: CodeUpdateRequestDTO) {
         return this.doPut<CodeUpdateResponseDTO>('configuration/capability/update', params);
     }
 
-    deleteCapability(params : CodeUpdateRequestDTO) {
+    deleteCapability(params: CodeUpdateRequestDTO) {
         return this.doPut<CodeUpdateResponseDTO>('configuration/capability/delete', params);
     }
 
-    reactivateCapability(params : CodeUpdateRequestDTO) {
+    reactivateCapability(params: CodeUpdateRequestDTO) {
         return this.doPut<CodeUpdateResponseDTO>('configuration/capability/reactivate', params);
     }
 
@@ -4682,7 +5059,7 @@ export class AngularDataService {
         return this.doPut<GetChVoidComplaintResponsetDTO>('ch/getVoidComplaintList', params);
     }
 
-    getSupplierTypeList(params : CodeRequestDTO) {
+    getSupplierTypeList(params: CodeRequestDTO) {
         return this.doPut<SupplierTypeListingResponseDTO>('configuration/supplierType/list', params);
     } 
 
@@ -4690,27 +5067,27 @@ export class AngularDataService {
         return this.doPut<ResultDTO>('ca/voidCorrectiveAction', params);
     }
 
-    createSupplierType(params : CodeCreateRequestDTO) {
+    createSupplierType(params: CodeCreateRequestDTO) {
         return this.doPut<CodeUpdateResponseDTO>('configuration/supplierType/create', params);
     }
 
-    updateSupplierType(params : CodeUpdateRequestDTO) {
+    updateSupplierType(params: CodeUpdateRequestDTO) {
         return this.doPut<CodeUpdateResponseDTO>('configuration/supplierType/update', params);
     }
 
-    reactivateSupplierType(params : CodeUpdateRequestDTO) {
+    reactivateSupplierType(params: CodeUpdateRequestDTO) {
         return this.doPut<CodeUpdateResponseDTO>('configuration/supplierType/reactivate', params);
     }
 
-    deleteSupplierType(params : CodeUpdateRequestDTO) {
+    deleteSupplierType(params: CodeUpdateRequestDTO) {
         return this.doPut<CodeUpdateResponseDTO>('configuration/supplierType/delete', params);
     }
 
-    getSurveyApprovalClass(params : CodeRequestDTO ) {
+    getSurveyApprovalClass(params: CodeRequestDTO ) {
         return this.doPut<SurveyApprovalListingResponseDTO>('configuration/surveyApproval/list', params);
     }
 
-    updateSurveyApprovalClass(params : CodeUpdateRequestDTO ) {
+    updateSurveyApprovalClass(params: CodeUpdateRequestDTO ) {
         return this.doPut<CodeUpdateResponseDTO>('configuration/surveyApproval/update', params);
     }
 
@@ -4718,7 +5095,7 @@ export class AngularDataService {
         return this.doPut<FactoryListResponseDTO>('ncGeneral/getFactoryList', params);
     }
 
-    createSurveyApprovalClass(params : CodeCreateRequestDTO) {
+    createSurveyApprovalClass(params: CodeCreateRequestDTO) {
         return this.doPut<CodeUpdateResponseDTO>('configuration/surveyApproval/create', params);
     }
 
@@ -4726,11 +5103,11 @@ export class AngularDataService {
         return this.doPut<BaseDTO>('ch/voidChIdentificationStatus', params);
     }
 
-    reactivateSurveyApprovalClass(params : CodeUpdateRequestDTO) {
+    reactivateSurveyApprovalClass(params: CodeUpdateRequestDTO) {
         return this.doPut<CodeUpdateResponseDTO>('configuration/surveyApproval/reactivate', params);
     }
 
-    deleteSurveyApprovalClass(params : CodeUpdateRequestDTO) {
+    deleteSurveyApprovalClass(params: CodeUpdateRequestDTO) {
         return this.doPut<CodeUpdateResponseDTO>('configuration/surveyApproval/delete', params);
     }
 
@@ -5084,39 +5461,39 @@ export class AngularDataService {
         return this.doPut<BaseDTO>('apq/delete', params);
     }
 
-    getSupplierStatusList(params : CodeRequestDTO) {
+    getSupplierStatusList(params: CodeRequestDTO) {
         return this.doPut<SupplierStatusCodesListResponseDTO>('configuration/supplierStatus/list', params);
     }
 
-    createSupplierStatus(params : SupplierStatusCreateRequestDTO) {
+    createSupplierStatus(params: SupplierStatusCreateRequestDTO) {
         return this.doPut<CodeUpdateResponseDTO>('configuration/supplierStatus/create', params);
     }
 
-    updateSupplierStatus(params : SupplierStatusCodeUpdateRequestDTO) {
+    updateSupplierStatus(params: SupplierStatusCodeUpdateRequestDTO) {
         return this.doPut<CodeUpdateResponseDTO>('configuration/supplierStatus/update', params);
     }
 
-    reactivateSupplierStatus(params : SupplierStatusCodeUpdateRequestDTO) {
+    reactivateSupplierStatus(params: SupplierStatusCodeUpdateRequestDTO) {
         return this.doPut<CodeUpdateResponseDTO>('configuration/supplierStatus/reactivate', params);
     }
 
-    deleteSupplierStatus(params : SupplierStatusCodeUpdateRequestDTO) {
+    deleteSupplierStatus(params: SupplierStatusCodeUpdateRequestDTO) {
         return this.doPut<CodeUpdateResponseDTO>('configuration/supplierStatus/delete', params);
     }
 
-    deleteOrReactivateKeywordRecord(params : KeywordRequestDTO ) {
+    deleteOrReactivateKeywordRecord(params: KeywordRequestDTO ) {
         return this.doPut<KeywordResponseDTO>('dm/deleteKeywordRecord', params);
     }
 
-    saveKeywodFormView(params : KeywordRequestDTO ) {
+    saveKeywodFormView(params: KeywordRequestDTO ) {
         return this.doPut<KeywordResponseDTO>('dm/updateKeyword', params);
     }
 
-    saveUpdateAssetStatus(params : AssetStatusRequestDTO) {
+    saveUpdateAssetStatus(params: AssetStatusRequestDTO) {
         return this.doPut<AssetStatusResponseDTO>('cm/saveOrUpdateAssetStatusQueryScreen', params);
     }
 
-    deleteAssetStatus(params : AssetStatusRequestDTO ) {
+    deleteAssetStatus(params: AssetStatusRequestDTO ) {
         return this.doPut<AssetStatusResponseDTO>("cm/deleteAssetStatusQueryScreen", params);
     }
 
@@ -5470,31 +5847,31 @@ export class AngularDataService {
         return this.doPut<SampleMethodUpdateResponseDTO>('cm/updateSaveSampleMethod', params);
     }
 
-    getRiMaintainLocByInspList(params : RiMaintainLocByInspListRequestDTO) {
+    getRiMaintainLocByInspList(params: RiMaintainLocByInspListRequestDTO) {
         return this.doPut<RiMaintainLocByInspListResponseDTO>('ri/getRiMaintainLocByInspList', params);
     }
 
-    updateRiRecordLocation(params : RiRecordLocationUpdateRequestDTO) {
+    updateRiRecordLocation(params: RiRecordLocationUpdateRequestDTO) {
         return this.doPut<RiRecordLocationUpdateResponseDTO>('ri/updateRiRecordLocation', params);
     }
 
-    updateSaveApqProcessReportRecord(params : ApqProcessReportUpdateSaveRequestDTO) {
+    updateSaveApqProcessReportRecord(params: ApqProcessReportUpdateSaveRequestDTO) {
         return this.doPut<ApqProcessReportUpdateSaveResponseDTO>('apq/updateSaveApqProcessReportRecord', params);
     }
 
-    deleteApqProcessReportRecord(params : ApqProcessReportDeleteRequestDTO) {
+    deleteApqProcessReportRecord(params: ApqProcessReportDeleteRequestDTO) {
         return this.doPut<BaseDTO>('apq/deleteApqProcessReportRecord', params);
     }
 
-    getProcessListForProcessToCommonRel(params : GetAmProccessCodeListRequestDTO ) {
+    getProcessListForProcessToCommonRel(params: GetAmProccessCodeListRequestDTO ) {
         return this.doPut<GetAmProccessCodeListResponseDTO>('audit/getProcessCodeListForProcessCodesToCommonCritRel', params);
     }
 
-    saveProcessToCommonCritData(params : AmProcessToCritSaveOrUpdateRequestDTO ) {
+    saveProcessToCommonCritData(params: AmProcessToCritSaveOrUpdateRequestDTO ) {
         return this.doPut<AmProcessToCritSaveOrUpdateRequestDTO>('audit/amProcessToCommonCritSaveOrUpdate', params);
     }
 
-    getAmProcessToCommonCriteriaList(params : GetAmProcessCodesToCommonCritListRequestDTO ) {
+    getAmProcessToCommonCriteriaList(params: GetAmProcessCodesToCommonCritListRequestDTO ) {
         return this.doPut<GetAmProcessCodesToCommonCritListResponseDTO>('audit/getAmProcessToCommonCritRelList', params);
     }
    getAuditTypeViewList(params: ViewableAuditTypeListRequestDTO) {
@@ -5668,39 +6045,39 @@ export class AngularDataService {
     getAllChTypeList(params: ChTypeListRequestDTO) {
         return this.doPut<ChTypeListResponseDTO>('ch/getAllChTypeList', params);
     }
- getCmProcessReportList(params : BaseRequestDTO) {
+ getCmProcessReportList(params: BaseRequestDTO) {
         return this.doPut<CmProcessReportListResponseDTO>('cm/getCmProcessReportList', params);
     }
 
-    updateSaveCmProcessReportRecord(params : CmProcessReportUpdateSaveRequestDTO) {
+    updateSaveCmProcessReportRecord(params: CmProcessReportUpdateSaveRequestDTO) {
         return this.doPut<CmProcessReportUpdateSaveResponseDTO>('cm/updateSaveCmProcessReportRecord', params);
     }
 
-    deleteCmProcessReportRecord(params : CmProcessReportDeleteRequestDTO ) {
+    deleteCmProcessReportRecord(params: CmProcessReportDeleteRequestDTO ) {
         return this.doPut<BaseDTO>('cm/deleteCmProcessReportRecord', params);
     }
 
-    getFmeProcessReportList(params : BaseRequestDTO ) {
+    getFmeProcessReportList(params: BaseRequestDTO ) {
         return this.doPut<FmeProcessReportListResponseDTO>('fme/getFmeProcessReportList', params);
     }
 
-    updateSaveFmeProcessReportRecord(params : FmeProcessReportUpdateSaveRequestDTO ) {
+    updateSaveFmeProcessReportRecord(params: FmeProcessReportUpdateSaveRequestDTO ) {
         return this.doPut<FmeProcessReportUpdateSaveResponseDTO>('fme/updateSaveFmeProcessReportRecord', params);
     }
 
-    deleteFmeProcessReportRecord(params : FmeProcessReportDeleteRequestDTO ) {
+    deleteFmeProcessReportRecord(params: FmeProcessReportDeleteRequestDTO ) {
         return this.doPut<BaseDTO>('fme/deleteFmeProcessReportRecord', params);
     }
 
-    getRskProcessReportList(params : BaseRequestDTO ) {
+    getRskProcessReportList(params: BaseRequestDTO ) {
         return this.doPut<RskProcessReportListResponseDTO>('rsk/getRskProcessReportList', params);
     }
 
-    updateSaveRskProcessReportRecord(params : RskProcessReportUpdateSaveRequestDTO ) {
+    updateSaveRskProcessReportRecord(params: RskProcessReportUpdateSaveRequestDTO ) {
         return this.doPut<RskProcessReportUpdateSaveResponseDTO>('rsk/updateSaveRskProcessReportRecord', params);
     }
 
-    deleteRskProcessReportRecord(params : RskProcessReportDeleteRequestDTO ) {
+    deleteRskProcessReportRecord(params: RskProcessReportDeleteRequestDTO ) {
         return this.doPut<BaseDTO>('rsk/deleteRskProcessReportRecord', params);
     }
 
@@ -5708,15 +6085,15 @@ export class AngularDataService {
         return this.doPut<SnProcReportTypeListDTO>('sn/getSnProcReportTypeList');
     }
 
-    saveUpdateDelSnProcessRptType(params : SnProcReportTypeSaveUpdateDeleteRequestDTO ) {
+    saveUpdateDelSnProcessRptType(params: SnProcReportTypeSaveUpdateDeleteRequestDTO ) {
         return this.doPut<SnProcReportTypeSaveUpdateDeleteRequestDTO>('sn/saveUpdateDelSnProcRptType', params);
     }
 
-    getChProcessReportList(params : ChProcessReportListRequestDTO ) {
+    getChProcessReportList(params: ChProcessReportListRequestDTO ) {
         return this.doPut<ChProcessReportListResponseDTO>('ch/getChProcessReportList', params);
     }
 
-    updateSaveChProcessReport(params : ChProcessReportUpdateSaveRequestDTO ) {
+    updateSaveChProcessReport(params: ChProcessReportUpdateSaveRequestDTO ) {
         return this.doPut<ChProcessReportUpdateSaveResponseDTO>('ch/updateSaveChProcessReport', params);
     }
 
@@ -5849,11 +6226,11 @@ export class AngularDataService {
         return this.doPut<BaseDTO>('saveCustomLanguageProperties', params);
     }
 
-    getCaProcessReportList(params :  CaProcessReportRequestDTO ) {
+    getCaProcessReportList(params:  CaProcessReportRequestDTO ) {
         return this.doPut<CaProcessReportListResponseDTO>('ca/getCaProcessReportList', params);
     }
 
-    getCaTypeReportTypeRelList(params :  CaReportTypeRelRequestDTO ) {
+    getCaTypeReportTypeRelList(params:  CaReportTypeRelRequestDTO ) {
         return this.doPut<CaReportTypeRelResponseDTO>('ca/getCaTypeReportTypeRelList', params);
     }
 
@@ -5873,19 +6250,19 @@ export class AngularDataService {
         return this.doPut<BaseDTO>('subscription/updateCaSubscriptionRelation', params);
     }
 
-    deleteCaProcessReportRecord(params : CaProcessReportRequestDTO) {
+    deleteCaProcessReportRecord(params: CaProcessReportRequestDTO) {
         return this.doPut<BaseDTO>('ca/deleteCaProcessReportRecord', params);
     }
 
-    updateSaveCaProcessReportRecord(params : CaProcessReportUpdateSaveRequestDTO ) {
+    updateSaveCaProcessReportRecord(params: CaProcessReportUpdateSaveRequestDTO ) {
         return this.doPut<CaProcessReportUpdateSaveResponseDTO>('ca/updateSaveCaProcessReportRecord', params);
     }
 
-    getNcProcessReportTypeList(params : BaseRequestDTO ) {
+    getNcProcessReportTypeList(params: BaseRequestDTO ) {
         return this.doPut<NcProcessReportTypeListResponseDTO>('nc/getNcProcessReportTypeList', params);
     }
 
-    saveUpdateNcProcessReportType(params : NcProcessReportTypeRequestDTO ) {
+    saveUpdateNcProcessReportType(params: NcProcessReportTypeRequestDTO ) {
         return this.doPut<NcProcessReportTypeResponseDTO>('nc/saveUpdateNcProcessReportType', params);
     }
     getSupplierSiteCodes(params: SupplierSiteCodesRequestDTO) {
@@ -6252,7 +6629,7 @@ export class AngularDataService {
 
     getStandardClosureData() {
         let params: StandardClosureRequestDTO = {
-            "businessUnit": this.dataService.getUser().getUserData().businessUnit,
+            "businessUnit": this.getUser().getUserData().businessUnit,
         };
         return this.doPut<StandardClosureResponseDTO>('getStandardClosure', params, true);
     }
@@ -6386,7 +6763,7 @@ export class AngularDataService {
     }
 
     validateNcWorkFlow(params: BaseNonconformanceDTO) {
-        return this.doPut<BaseDto>('nc/validateNcWorkFlow', params);
+        return this.doPut<BaseDTO>('nc/validateNcWorkFlow', params);
     }
 
     getPurchasingDetailForByReceiver(params: PurchasingDetailRequestDTO) {
@@ -6421,7 +6798,7 @@ export class AngularDataService {
     }
 
     updateNcPhysicalAccountability(params: NcMultipleNcsnRequestDTO) {
-        return this.doPut<BaseDto>('nc/updatePhysicalAccountability', params);
+        return this.doPut<BaseDTO>('nc/updatePhysicalAccountability', params);
     }
 
     getCauseCodesForNcType(params: SimpleCodeRequestDTO) {
@@ -6590,8 +6967,8 @@ export class AngularDataService {
 
     getStandardDispData(useNcFactoryRelationship: boolean, factoryCode: string) {
         const params: StandardDispRequestDTO = {
-            "businessUnit":             this.dataService.getUser().getUserData().businessUnit,
-            "masterBusinessUnit":       this.dataService.getUser().getUserData().masterBusinessUnit,
+            "businessUnit":             this.getUser().getUserData().businessUnit,
+            "masterBusinessUnit":       this.getUser().getUserData().masterBusinessUnit,
             "useNcFactoryRelationship": useNcFactoryRelationship,
             "factoryCode":              factoryCode
         };
@@ -6599,7 +6976,7 @@ export class AngularDataService {
     }
 
     updateNcTraceQty(params: UpdateTraceableQtyRequestDTO) {
-        return this.doPut<BaseDto>("nc/updateNcTraceQty", params);
+        return this.doPut<BaseDTO>("nc/updateNcTraceQty", params);
     }
 
     getNcTraceableHistory(params: NcTraceableHistoryRequestDTO) {
@@ -6772,19 +7149,19 @@ export class AngularDataService {
     }
 
     /// SI > Log Events
-    createLogEvent (params : CreateLogEventRequestDTO ) {
+    createLogEvent (params: CreateLogEventRequestDTO ) {
         return this.doPut<BaseDTO>('cm/createLogEvent', params);
     }
 
-    getLogEventSummaryList (params : LogEventSummaryListRequestDTO) {
+    getLogEventSummaryList (params: LogEventSummaryListRequestDTO) {
         return this.doPut<LogEventSummaryListResponseDTO>('cm/getLogEventSummaryList', params);
     }
 
-    getEventAuditAtRevision (params : EventAuditAtRevisionRequestDTO) {
+    getEventAuditAtRevision (params: EventAuditAtRevisionRequestDTO) {
         return this.doPut<EventAuditAtRevisionResponseDTO>('cm/getEventAuditAtRevision', params);
     }
 
-    getLogEventList (params : LogEventListRequestDTO) {
+    getLogEventList (params: LogEventListRequestDTO) {
         return this.doPut<LogEventListResponseDTO>('cm/getLogEventList', params);
     }
 
@@ -6836,27 +7213,27 @@ export class AngularDataService {
         return this.doPut<EventUpdateResponseDTO>('cm/updateSaveEvent', params);
     }
 
-    getEventSegmentRelList (params : GetEventSegmentRelListRequestDTO ) {
+    getEventSegmentRelList (params: GetEventSegmentRelListRequestDTO ) {
         return this.doPut<GetEventSegmentRelListResponseDTO>('cm/getEventSegmentRelList', params);
     }
 
-    saveUpdateEventSegmentRel (params : SaveUpdateEventSegmentRelRequestDTO) {
+    saveUpdateEventSegmentRel (params: SaveUpdateEventSegmentRelRequestDTO) {
         return this.doPut<GetEventSegmentRelListResponseDTO>('cm/saveUpdateEventSegmentRel', params);
     }
 
-    getEventSegmentRelParts (params : GetEventSegmentRelPartsRequestDTO ) {
+    getEventSegmentRelParts (params: GetEventSegmentRelPartsRequestDTO ) {
         return this.doPut<GetEventSegmentRelPartsResponseDTO>('cm/getEventSegmentRelParts', params);
     }
 
-    getEventPartNumberRelList (params : GetEventPartNumberRelListRequestDTO) {
+    getEventPartNumberRelList (params: GetEventPartNumberRelListRequestDTO) {
         return this.doPut<GetEventPartNumberRelListResponseDTO>('cm/getEventPartNumberRelList', params);
     }
 
-    saveUpdateEventPartNumberRel (params : SaveUpdateEventPartNumberRelRequestDTO ) {
+    saveUpdateEventPartNumberRel (params: SaveUpdateEventPartNumberRelRequestDTO ) {
         return this.doPut<GetEventPartNumberRelListResponseDTO>('cm/saveUpdateEventPartNumberRel', params);
     }
 
-    getEventAudit (params : EventListRequestDTO ) {
+    getEventAudit (params: EventListRequestDTO ) {
         return this.doPut<EventAuditListResponseDTO>('cm/getEventAudit', params);
     }
 
@@ -7467,20 +7844,20 @@ export class AngularDataService {
 
 
 
-    getPartGroupToCommonCriteriaList(params : PartGroupToCommonCriteriaRequestDTO) {
+    getPartGroupToCommonCriteriaList(params: PartGroupToCommonCriteriaRequestDTO) {
         return this.doPut<PartGroupToCommonCriteriaListResponseDTO>('getPartGroupToCommonCriteriaList', params);
     }
-    getPartGroupToCommonCriteria(params : PartGroupToCommonCriteriaRequestDTO) {
+    getPartGroupToCommonCriteria(params: PartGroupToCommonCriteriaRequestDTO) {
         return this.doPut<PartGroupToCommonCriteriaResponseDTO>('getPartGroupToCommonCriteria', params);
     }
-    saveOrUpdatePartGroupToCommonCriteria(params : PartGroupToCommonCriteriaRequestDTO) {
+    saveOrUpdatePartGroupToCommonCriteria(params: PartGroupToCommonCriteriaRequestDTO) {
         return this.doPut<BaseDTO>('createOrUpdatePartGroupToCommonCriteria', params);
     }
-    saveMultiplePartGroupToCommonCriteria(params : PartGroupToCommonCriteriaListRequestDTO) {
+    saveMultiplePartGroupToCommonCriteria(params: PartGroupToCommonCriteriaListRequestDTO) {
         return this.doPut<BaseDTO>('insertMultiplePartGroupToCommonCriteria', params);
     }
 
-    deletePartGroupToCommonCriteria(params : PartGroupToCommonCriteriaRequestDTO) {
+    deletePartGroupToCommonCriteria(params: PartGroupToCommonCriteriaRequestDTO) {
         return this.doPut<BaseDTO>('deletePartGroupToCommonCriteria', params);
     }
 
@@ -8184,7 +8561,7 @@ export class AngularDataService {
         return this.doPut<GtRRValuesDTO>('gt/saveGtRRValues', params);
     }
 
-    addOperationCodeToPlan(params : AddOperationCodeToPlanRequestDTO) {
+    addOperationCodeToPlan(params: AddOperationCodeToPlanRequestDTO) {
         return this.doPut<AddOperationCodeToPlanResponseDTO>('gd/addOperationCodeToPlan', params);
     }
 
@@ -8192,35 +8569,35 @@ export class AngularDataService {
         return this.doPut<OperationCodeAuditTrailResponseDTO>('getOperationCodeAuditTrail', params);
     }
 
-    copyOperationCode(params : CopyOperationCodeRequestDTO) {
+    copyOperationCode(params: CopyOperationCodeRequestDTO) {
         return this.doPut<SaveOperationCodeResponseDTO>('copyOperationCode', params);
     }
 
-    saveOrUpdateOperationCodeData(params : SaveOperationCodeDataRequestDTO) {
+    saveOrUpdateOperationCodeData(params: SaveOperationCodeDataRequestDTO) {
         return this.doPut<SaveOperationCodeResponseDTO>('saveOrUpdateOperationCodeData', params);
     }
 
-    getRouteCodeRemplateAndOpenWOWaitingOperationRouting(params : OpenWOWaitingOperationRoutingRecordAndRouteCodeTemplateRequestDTO) {
+    getRouteCodeRemplateAndOpenWOWaitingOperationRouting(params: OpenWOWaitingOperationRoutingRecordAndRouteCodeTemplateRequestDTO) {
         return this.doPut<RouteCodeTemplateAndOpenWOWaitingOperationRoutingRecordListResponseDTO>('sf/getRouteCodeRemplateAndOpenWOWaitingOperationRouting', params);
     }
 
-    updateRouteCodeTemplateList(params : RouteCodeTemplateListUpdateDTO) {
+    updateRouteCodeTemplateList(params: RouteCodeTemplateListUpdateDTO) {
         return this.doPut<RouteCodeTemplateListUpdateDTO>('sf/updateRouteCodeTemplateList', params);
     }
 
-    updateOpenWOWithOperationRoutingRecords(params : OpenWOWithWaitingOperationRoutingRecordsUpdateDTO) {
+    updateOpenWOWithOperationRoutingRecords(params: OpenWOWithWaitingOperationRoutingRecordsUpdateDTO) {
         return this.doPut<OpenWOWithWaitingOperationRoutingRecordsUpdateDTO>('sf/updateOpenWOWithOperationRoutingRecords', params);
     }
 
-    getOpCriteriaReqToolList(params : OpCriteriaReqToolListRequestDTO) {
+    getOpCriteriaReqToolList(params: OpCriteriaReqToolListRequestDTO) {
         return this.doPut<OpCriteriaReqToolListResponseDTO>('op/getOpCriteriaReqToolList', params);
     }
 
-    getOperationTimeLapseData(params : GetOperationTimeLapseRequestDTO) {
+    getOperationTimeLapseData(params: GetOperationTimeLapseRequestDTO) {
         return this.doPut<CreateOperationTimeLapseResponseDTO>('dataCapture/getOperationTimeLapseList', params);
     }
 
-    getOperationSkillRelationList(params : OperationSkillAndDefectRelationRequestDTO) {
+    getOperationSkillRelationList(params: OperationSkillAndDefectRelationRequestDTO) {
         return this.doPut<OperationSkillRelationListResponseDTO>('getOperationSkillRelationList', params);
     }
 
@@ -8233,23 +8610,23 @@ export class AngularDataService {
         delete this.customElementIdCache[key];
     }
 
-    saveOperationTimeLapseData(params : CreateOperationTimeLapseRequestDTO) {
+    saveOperationTimeLapseData(params: CreateOperationTimeLapseRequestDTO) {
         return this.doPut<CreateOperationTimeLapseResponseDTO>('dataCapture/createOrUpdateOperationTimeLapse', params);
     }
 
-    getRoutingOpCodes(params : RoutingOpRequestDTO) {
+    getRoutingOpCodes(params: RoutingOpRequestDTO) {
         return this.doPut<RoutingOpResponseDTO>('getRoutingOpCodes', params);
     }
 
-    validateAssetNumberOrFamily(params : CustomElementCreateRequestDTO) {
+    validateAssetNumberOrFamily(params: CustomElementCreateRequestDTO) {
         return this.doPut<BaseDTO>('sn/dataCapture/validateAssetNumberOrFamily', params);
     }
 
-    getOperationCodeByPlanAndOperation(params : MfgPlanApplyRoutingStepsRequestDTO) {
+    getOperationCodeByPlanAndOperation(params: MfgPlanApplyRoutingStepsRequestDTO) {
         return this.doPut<SavePlanApprovalCommentsRequestDTO>("gd/getOperationCodeByPlanAndOperation", params);
     }
 
-    getOperationDefectRelationList(params : OperationSkillAndDefectRelationRequestDTO) {
+    getOperationDefectRelationList(params: OperationSkillAndDefectRelationRequestDTO) {
         return this.doPut<OperationDefectRelationListResponseDTO>('getOperationDefectRelationList', params);
     }
 
@@ -8680,7 +9057,7 @@ export class AngularDataService {
     saveRiCriteriaRecord(params: SaveDeleteRiSpecCritRequestDTO) {
         return this.doPut<SaveDeleteRiSpecCritRequestDTO>('ri/saveDeleteRiSpecificCriteria', params);
     }
-    getSavedCustomElementDataForRi(params : RiCustomDataGetRequestDTO ) {
+    getSavedCustomElementDataForRi(params: RiCustomDataGetRequestDTO ) {
         return this.doPut<RiCustomDataGetResponseDTO>('ri/dataCapture/getSavedData', params);
     }
 
@@ -9068,7 +9445,7 @@ export class AngularDataService {
         return this.doPut<FmeTypeResponseDTO>('fme/getFmeTypeList', params);
     }
 
-    getMRUList(mapname: string): string[] {
+    getMRUList(mapname?: string): string[] {
         if (!this.mruMapLoaded) {
             this.readMRUItems().then(() => {
                 if (mapname) {
@@ -10132,7 +10509,7 @@ export class AngularDataService {
         return this.doPut<NonconformanceListResponseDTO>('getOpenNcData', params, true);
     }
 
-    saveOrUpdateSpcSession(params : SpcSessionUpdateRequestDTO) {
+    saveOrUpdateSpcSession(params: SpcSessionUpdateRequestDTO) {
         return this.doPut<SpcSessionUpdateResponseDTO>('spc/updateSaveSession', params);
     }
 
@@ -10283,11 +10660,11 @@ export class AngularDataService {
         return this.doPut<CharManagementQueryResponseDTO>("queryCharManagement", params);
     }
 
-    getServerIpInfo(params : BaseRequestDTO = { "businessUnit": this.getUser().getUserData().businessUnit }) {
+    getServerIpInfo(params: BaseRequestDTO = { "businessUnit": this.getUser().getUserData().businessUnit }) {
         return this.doPut<ServerIpResponseDTO>("getServerIp", params);
     }
 
-    getCharManagementPartNumbers(params : CharManagementDataRequestDTO) {
+    getCharManagementPartNumbers(params: CharManagementDataRequestDTO) {
         return this.doPut<CharManagementPartNumbersDTO>("getCharManagementPartNumbers", params);
     }
 
@@ -10641,7 +11018,7 @@ export class AngularDataService {
             return this.doPut<GSetupDTO>("gSetup/get", params);
     }
 
-    updateGSetup(params : GSetupDTO ) {
+    updateGSetup(params: GSetupDTO ) {
         return this.doPut<GSetupDTO>("gSetup/update", params);
     }
 
@@ -11946,15 +12323,15 @@ getSecGrpToRskTypeRelList(params: SecGrpRelListRequestDTO) {
         return this.doPut<GtMasterUsageResponseListDTO>("gt/getGtMasterUsage", params);
     }
 
-    getTraceableIndenturedLists(params : TraceableIndenturedListsRequestDTO) {
+    getTraceableIndenturedLists(params: TraceableIndenturedListsRequestDTO) {
         return this.doPut<TraceableIndenturedListsResponseDTO>('getTraceableIndenturedLists', params);
     }
 
-    getTcManageIndentureList(params : TraceableIndenturedViewRequestDTO) {
+    getTcManageIndentureList(params: TraceableIndenturedViewRequestDTO) {
         return this.doPut<TraceableIndenturedViewResponseDTO>('getTraceableIndenturedView', params);
     }
 
-    updateGSerialAssign(params : updateGSerialAssignRequestDTO ) {
+    updateGSerialAssign(params: updateGSerialAssignRequestDTO ) {
         return this.doPut<updateGSerialAssignResponse>('serial/updateGSerialAssign', params);
     }
 
@@ -12304,6 +12681,69 @@ getSecGrpToRskTypeRelList(params: SecGrpRelListRequestDTO) {
 
     getTmEmptToSkillHistoryList(params: SkillRelationListByPersonnelCommonRequestDTO) {
         return this.doPut<EmployeeToSkillRelationHistoryResponseDTO>('tm/tmEmptToSkillHistoryList', params);
+    }
+    getUserFavorites(params: UserSettingsRequestDTO) {
+        return this.doPut<UserSettingsResponseDTO>('web/getUserFavorites', params).pipe(map(response => response.body));
+    }
+
+    getGtMenuItemAccess(params: GtMenuItemAccessRequestDTO) {
+        return this.doPut<MenuItemAccessMapRespDTO>("getGtMenuItemAccess", params).pipe(map(response => response.body));
+    }
+
+    getGtPwadmin(params: GtPwadminRequestDTO) {
+        return this.doPut<GtPwadminResponseDTO>("gt/getGtPwadmin", params).pipe(map(response => response.body));
+    }
+
+    getSFEPwAdminApp(params: pwAdminRequestDTO) {
+        return this.doPut<sfePwAdminResponseDTO>('sf/pwAdmin', params).pipe(map(response => response.body));
+    }
+
+    getUserFromServer() {
+        return this.doPut<UserLoginResponseDTO>('sqm/getUser', {});
+    }
+
+    getUserFromServerWhenChangeBusinessUnit(params: UserLoginRequestDTO) {
+        return this.doPut<UserLoginResponseDTO>('sqm/getUser', params);
+    }
+
+    getLanguage(language: getLanguageRequestDTO) {
+        return this.doPut<Object>('iframe/getLangProps', language);
+    }
+
+    checkWhoRespInternal(params: UserLoginRequestDTO) {
+        return this.doPut<boolean>('checkWhoRespInternal', params).pipe(map(response => response.body));
+    }
+
+    setDefaultBusinessUnit(BUInfo: setDefaultBURequestDTO) {
+        return this.doPut<setDefaultBUResponseDTO>('setDefaultBU', BUInfo).pipe(map(response => response.body));
+    }
+
+    saveUserPref(params: UserSettingsRequestDTO) {
+        return this.doPut<UserSettingsResponseDTO>('web/setUserPreferences', params).pipe(map(response => response.body));
+    }
+
+    changePassword(userInfo: UserChangePasswordRequestDTO) {
+        return this.doPut<UserChangePasswordResponseDTO>('changePassword', userInfo).pipe(map(response => response.body));
+    }
+
+    changeOtherPassword(userInfo: OtherUserChangePasswordRequestDTO) {
+        return this.doPut<UserChangePasswordResponseDTO>('changeOtherUserPassword', userInfo).pipe(map(response => response.body));
+    }
+
+    supervisorAuthenticateForSamlUsers(params: SupervisorAuthenticateRequestDTO) {
+        return this.doPut<SupervisorAuthenticateResponseDTO>('sf/supervisorValidateForSamlUsers', params).pipe(map(response => response.body));
+    }
+
+    loginSuccess(loginId: string, businessUnit: string) {
+        let params: UserLoginRequestDTO = {
+            "loginId":      loginId,
+            "businessUnit": businessUnit
+        };
+        return this.doPut<UserLoginResponseDTO>('loginSuccess', params);
+    }
+
+    saveUserFavorites(params: UserSettingsRequestDTO) {
+        return this.doPut<UserSettingsResponseDTO>('web/setUserFavorites', params).pipe(map(response => response.body));
     }
 
     getServerLogs(params: ServerLogRequestDTO) {

@@ -16,8 +16,8 @@ import { IpTypeSaveDeleteRequestDTO } from 'src/sm_client/app/common/dataservice
 import { IpTypeBaseRequestDTO } from 'src/sm_client/app/common/dataservice/dto/ipTypeBaseRequestDTO.model';
 import { OperationStatusListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/operationStatusListRequestDTO.model';
 import { TipAttachmentBarComponent } from '../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
-import { LocalizationServiceType } from 'src/sm_client/app/common/localizationServiceAngular/localizationService.type';
-import { LocalizationService } from 'src/sm_client/app/common/localizationServiceAngular/localizationService';
+import { LocalizationServiceType } from 'src/sm_client/app/common/localizationService/localizationService.type';
+import { LocalizationService } from 'src/sm_client/app/common/localizationService/localizationService';
 @Component({
 	selector: 'ip-type-params',
     templateUrl: './ipTypeParams.html'
@@ -85,7 +85,7 @@ export class IpTypeParams extends IpTypeParamsCommonController implements OnInit
         }
 
         this.subscribeToEventQueueService(this.domain, "LANGUAGE_READY", () => {
-            this.vari = this.tipSharedService.dataService.returnLanguage();
+            this.vari = this.tipSharedService.angularDataService.returnLanguage();
         });
 
         this.getOperationStatusList();

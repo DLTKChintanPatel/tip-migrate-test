@@ -15,8 +15,7 @@ import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService
 import { dateToFrmtDateDetailed } from 'src/sm_client/app/utils/dateUtils';
 import { hideModal, showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
 import { GRID_CONTAINERS_GENERIC_NAMES, MESSAGE_DIALOG_BOX } from '../../../common/enums-angular';
-import { gridGetSelectedRowKeys, gridDoubleClick } from '../../../grid/grid.controller';
-import { GridComponent } from '../../../tipBasicComponents/grid/grid.component';
+import { GridComponent, gridDoubleClick } from '../../../tipBasicComponents/grid/grid.component';
 import { TipGridConfig } from '../../../tipBasicComponents/grid/grid.types';
 import { ShopFloorExecutionDomain } from '../../shopFloorExecution.domain';
 import { ShopFloorExecutionService } from '../../shopFloorExecution.service';

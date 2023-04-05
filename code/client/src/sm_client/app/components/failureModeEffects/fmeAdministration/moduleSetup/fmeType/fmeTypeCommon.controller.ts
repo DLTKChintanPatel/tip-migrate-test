@@ -4,8 +4,8 @@ import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService
 import { FmeTypeDomain } from './fmeType.domain';
 import { FmeTypeService } from "./fmeType.service";
 import BaseComponentController, { CleanUpEvents, StateTransitionInfo } from 'src/sm_client/app/components/baseComponent.controller';
-import { LocalizationServiceType } from 'src/sm_client/app/common/localizationServiceAngular/localizationService.type';
-import { LocalizationService } from 'src/sm_client/app/common/localizationServiceAngular/localizationService';
+import { LocalizationServiceType } from 'src/sm_client/app/common/localizationService/localizationService.type';
+import { LocalizationService } from 'src/sm_client/app/common/localizationService/localizationService';
 import { FmeType } from 'src/sm_client/app/common/dataservice/domain/fmeType.model';
 import { GetNotificationTemplateRequestDTO } from './../../../../../common/dataservice/dto/getNotificationTemplateRequestDTO.model';
 import { GNotificationTemplate } from './../../../../../common/dataservice/domain/gNotificationTemplate.model';
@@ -114,7 +114,7 @@ export class FmeTypeCommonController extends BaseComponentController {
         if (!isFound) {
             this.domain.currentSelectedRecord[field] = "";
             this.dataModified();
-            this.tipSharedService.messageDialogBoxAngularService.show(this.getVariMessage('INVALID_NOTIFICATION_TEMPLATE'), this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
+            this.tipSharedService.messageDialogBoxService.show(this.getVariMessage('INVALID_NOTIFICATION_TEMPLATE'), this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
                 setTimeout(() => {
                     $(`#${field}`).trigger("focus");     
                 }, 0);
@@ -135,7 +135,7 @@ export class FmeTypeCommonController extends BaseComponentController {
             };
             this.fmeTypeService.getNotificationTemplates(params).subscribe(data => {
                 if (data.message) {
-                    this.tipSharedService.messageDialogBoxAngularService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
+                    this.tipSharedService.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
                     this.templateList = data.notificationTemplateList ? data.notificationTemplateList : [];
                     this.checkTemplateExist(field);
@@ -171,7 +171,7 @@ export class FmeTypeCommonController extends BaseComponentController {
                 if (shouldPreventStateChange) {
                     if (!this.domain.saveDataWarningModalActive) {
                         this.domain.saveDataWarningModalActive = true;
-                        this.tipSharedService.messageDialogBoxAngularService.show(this.getVariMessage("SAVE_DATA_WARNING"), this.enums.MESSAGE_DIALOG_BOX.OK)
+                        this.tipSharedService.messageDialogBoxService.show(this.getVariMessage("SAVE_DATA_WARNING"), this.enums.MESSAGE_DIALOG_BOX.OK)
                             .then(() => this.domain.saveDataWarningModalActive = false);
                     }
                     doLogout = false; 

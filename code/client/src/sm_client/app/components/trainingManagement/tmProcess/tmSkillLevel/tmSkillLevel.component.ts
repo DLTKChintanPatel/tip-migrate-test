@@ -19,6 +19,7 @@ import { TipGridConfig } from '../../../tipBasicComponents/grid/grid.types';
 import { GInspSkillLevelAudit } from 'src/sm_client/app/common/dataservice/domain/gInspSkillLevelAudit.model';
 import $log from 'hlog';
 import { GridHelper } from '../../../tipBasicComponents/grid/gridHelper.util';
+import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 
 @Component({
 	selector: 'tm-skill-level',
@@ -26,7 +27,7 @@ import { GridHelper } from '../../../tipBasicComponents/grid/gridHelper.util';
   })
 export class TmSkillLevel extends TmSkillLevelCommonController implements OnInit, OnDestroy{
     tmSkillLevelService: TmSkillLevelService;
-    dataService: DataService;
+    dataService: AngularDataService;
     vari: any[];
     skillLevelHistoryListGridContainer: GRID_CONTAINERS_GENERIC_NAMES;
     skillLevelHistoryListGenericName: GRID_CONTAINERS_GENERIC_NAMES;
@@ -44,7 +45,7 @@ export class TmSkillLevel extends TmSkillLevelCommonController implements OnInit
         super("tmSkillLevel", tmSkillLevelDomain, tipSharedService, tmSkillLevelService);
 
         this.domain = tmSkillLevelDomain;
-        this.dataService = tipSharedService.dataService;
+        this.dataService = tipSharedService.angularDataService;
         this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
         this.tmSkillLevelService = tmSkillLevelService;
         this.uiRouter = tipSharedService.uiRouter;

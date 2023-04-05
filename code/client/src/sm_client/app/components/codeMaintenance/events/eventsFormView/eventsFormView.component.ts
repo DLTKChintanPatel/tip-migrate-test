@@ -12,7 +12,7 @@ import {DOMAIN_EVENT_TYPES, GRID_CONTAINERS_GENERIC_NAMES, MESSAGE_DIALOG_BOX} f
 import {EventsCommonController} from "../eventsCommon.controller";
 import {TipGridConfig} from "../../../tipBasicComponents/grid/grid.types";
 import {GridComponent} from "../../../tipBasicComponents/grid/grid.component";
-import {MessageDialogBoxAngularService} from "../../../messageDialogBoxAngular/messageDialogBoxAngular.service";
+import MessageDialogBoxService from "../../../messageDialogBox/messageDialogBox.service";
 import {GridHelper} from "../../../tipBasicComponents/grid/gridHelper.util";
 import {EventListRequestDTO} from "../../../../common/dataservice/dto/eventListRequestDTO.model";
 import {SnEventHist} from "../../../../common/dataservice/domain/snEventHist.model";
@@ -27,7 +27,7 @@ import {dateToFrmtDateDetailedWithoutAmPm} from 'src/sm_client/app/utils/dateUti
 export class EventsFormViewComponent extends EventsCommonController implements OnInit, OnDestroy, AfterViewInit {
     eventsFormViewService: EventsFormViewService;
     domain: EventsDomain;
-    messageDialogBoxService: MessageDialogBoxAngularService;
+    messageDialogBoxService: MessageDialogBoxService;
     record: any;
 
     auditGridListContainer: string;
@@ -50,8 +50,8 @@ export class EventsFormViewComponent extends EventsCommonController implements O
 
         this.eventsFormViewService = eventsFormViewService;
         this.domain = eventsDomain;
-        this.dataService = tipSharedService.dataService;
-        this.messageDialogBoxService = tipSharedService.messageDialogBoxAngularService;
+        this.dataService = tipSharedService.angularDataService;
+        this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
         this.record = {};
     }
 

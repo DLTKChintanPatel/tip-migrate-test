@@ -12,7 +12,7 @@ import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService
 import { dateToFrmtDate, dateToFrmtDateDetailed, frmtDateToDate } from "src/sm_client/app/utils/dateUtils";
 import { hideModal, showModal } from "src/sm_client/app/utils/htmlComponentUtils";
 import { GRID_CONTAINERS_GENERIC_NAMES, INFO_DRILLDOWN_TYPE, MESSAGE_DIALOG_BOX } from "../../../common/enums-angular";
-import { MessageDialogBoxAngularService } from "../../../messageDialogBoxAngular/messageDialogBoxAngular.service";
+import MessageDialogBoxService from "../../../messageDialogBox/messageDialogBox.service";
 import { TipGridConfig } from "../../../tipBasicComponents/grid/grid.types";
 import { TipAttachmentBarComponent, TipAttachmentSettings } from "../../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
 import { GtProcessDomain } from "../../gtProcess.domain";
@@ -35,7 +35,7 @@ import { MemoRequestDTO } from 'src/sm_client/app/common/dataservice/dto/memoReq
 import { Subscription } from 'rxjs';
 import { LinkedNcCreationParams, LinkedNcCreationParentRecordType, LinkedNcEmittedEventsType, TipLinkedNcCreationPromptComponent } from '../../../tipProcessComponents/linkedNcCreationPrompt/linkedNcCreationPrompt.component';
 import dxDataGrid from 'devextreme/ui/data_grid';
-import { NotificationService } from 'src/sm_client/app/common/notification/notification.svc';
+import { NotificationService } from 'src/sm_client/app/common/notification/notification.service';
 import { AssetNumberFindFormComponent, AssetNumberFindFormResponseType } from '../../../common/findFormAngular/assetNumberFindForm/assetNumberFindForm.component';
 import { GtCalibStdToolSaveUpdateRequestDTO } from 'src/sm_client/app/common/dataservice/dto/gtCalibStdToolSaveUpdateRequestDTO.model';
 import { CleanUpEvents, StateTransitionInfo } from '../../../baseComponent.controller';
@@ -63,7 +63,7 @@ import { uiLayoutUtils } from 'src/sm_client/app/utils/uiLayoutUtils';
 })
 
 export class GtProcessCaliResultsComponent extends GtResultsCommonController implements OnInit, OnDestroy, AfterViewInit {
-    messageDialogBoxService: MessageDialogBoxAngularService;
+    messageDialogBoxService: MessageDialogBoxService;
     historyList: StandardToolUsedHistoryObj[];
     loadDataFlag: boolean;
     @ViewChild('stdToolNum') stdToolNumDataGrid: GridComponent;
@@ -127,7 +127,7 @@ export class GtProcessCaliResultsComponent extends GtResultsCommonController imp
         public domain: GtProcessDomain, public tipSharedService: TipSharedService, public notificationService: NotificationService) {
         super("gtProcessCaliResults", domain, gtResultsService, tipSharedService, gtProcessService, notificationService);
 
-        this.messageDialogBoxService = this.tipSharedService.messageDialogBoxAngularService;
+        this.messageDialogBoxService = this.tipSharedService.messageDialogBoxService;
     }
 
     ngOnInit(): void {

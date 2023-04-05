@@ -19,19 +19,18 @@ import { GenericCodeMaintenanceHeaderButtonRowComponent } from 'src/sm_client/ap
   })
 export class TmJobToSkill extends BaseComponentController implements OnInit, OnDestroy{
     tmJobToSkillService: TmJobToSkillService;
-    dataService: DataService;
     vari: any[];
     domain: TmJobToSkillDomain;
     uiRouter: UIRouter;
 	@ViewChild(GenericCodeMaintenanceHeaderButtonRowComponent) headerButtonRowComponent: GenericCodeMaintenanceHeaderButtonRowComponent;
 
-    constructor(tmJobToSkillService: TmJobToSkillService, dataService: DataService,
+    constructor(tmJobToSkillService: TmJobToSkillService,
         tmJobToSkillDomain: TmJobToSkillDomain,
         uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("tmJobToSkill", dataService, uiRouter, tmJobToSkillDomain, tipSharedService);
+        super("tmJobToSkill", tipSharedService.dataService, uiRouter, tmJobToSkillDomain, tipSharedService);
 
         this.domain = tmJobToSkillDomain;
-        this.dataService = dataService;
+        this.dataService = tipSharedService.angularDataService;
         this.userData = this.dataService.getUser().getUserData();
         this.tmJobToSkillService = tmJobToSkillService;
         this.vari = this.dataService.returnLanguage();

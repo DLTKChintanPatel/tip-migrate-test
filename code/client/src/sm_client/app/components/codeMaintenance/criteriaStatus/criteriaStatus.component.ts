@@ -38,7 +38,7 @@ export class CriteriaStatus extends CriteriaStatusCommonController implements On
         this.vari = this.dataService.returnLanguage();
         this.uiRouter = uiRouter;
 
-        if (!tipSharedService.rootScope.previousState.includes("app.codemaintenance.criteriastatus")) {
+        if (!tipSharedService.stateInfoService.getPreviousState().includes("app.codemaintenance.criteriastatus")) {
             this.domain.clear();
         }
     }

@@ -20,6 +20,7 @@ import { DxHtmlEditorComponent } from 'devextreme-angular';
 import { dateToFrmtDateDetailed } from 'src/sm_client/app/utils/dateUtils';
 import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent } from 'src/sm_client/app/utils/dxUtils/dxHtmlUtils';
 import lodash from 'lodash';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 
 @Component({
     selector: 'tm-skill-level-detail',
@@ -27,7 +28,7 @@ import lodash from 'lodash';
 })
 export class TmSkillLevelDetail extends TmSkillLevelCommonController implements OnInit, OnDestroy, AfterViewInit {
     tmSkillLevelDetailService: TmSkillLevelDetailService;
-    dataService: DataService;
+    dataService: AngularDataService;
     domain: TmSkillLevelDomain;
     messageDialogBoxService: MessageDialogBoxService;
     uiRouter: UIRouter;
@@ -46,7 +47,7 @@ export class TmSkillLevelDetail extends TmSkillLevelCommonController implements 
 
         this.tmSkillLevelDetailService = tmSkillLevelDetailService;
         this.domain = tmSkillLevelDomain;
-        this.dataService = tipSharedService.dataService;
+        this.dataService = tipSharedService.angularDataService;
         this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
     }
 

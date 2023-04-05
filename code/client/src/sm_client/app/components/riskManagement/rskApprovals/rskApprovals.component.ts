@@ -13,7 +13,7 @@ import { RskApprovalListSaveRequestDTO } from 'src/sm_client/app/common/dataserv
 import { RskApprovalsCreateOrUpdateRequestDTO } from 'src/sm_client/app/common/dataservice/dto/rskApprovalsCreateOrUpdateRequestDTO.model';
 import { RskApprovalsListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/rskApprovalsListRequestDTO.model';
 import { ValidateApprovedGrpRequestDTO } from 'src/sm_client/app/common/dataservice/dto/validateApprovedGrpRequestDTO.model';
-import { NotificationService } from 'src/sm_client/app/common/notification/notification.svc';
+import { NotificationService } from 'src/sm_client/app/common/notification/notification.service';
 import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent } from 'src/sm_client/app/utils/dxUtils/dxHtmlUtils';

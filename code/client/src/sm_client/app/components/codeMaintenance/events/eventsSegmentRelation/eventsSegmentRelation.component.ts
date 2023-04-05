@@ -12,7 +12,7 @@ import {
     GetEventSegmentRelListRequestDTO
 } from "../../../../common/dataservice/dto/getEventSegmentRelListRequestDTO.model";
 import {EventSegmentRelDTO} from "../../../../common/dataservice/dto/eventSegmentRelDTO.model";
-import {MessageDialogBoxAngularService} from "../../../messageDialogBoxAngular/messageDialogBoxAngular.service";
+import MessageDialogBoxService from "../../../messageDialogBox/messageDialogBox.service";
 import {
     GetEventSegmentRelPartsRequestDTO
 } from "../../../../common/dataservice/dto/getEventSegmentRelPartsRequestDTO.model";
@@ -49,7 +49,7 @@ export class EventsSegmentRelationComponent extends EventsCommonController imple
     dataLoading: boolean;
     isScreenReadOnly: boolean;
 
-    messageDialogBoxService: MessageDialogBoxAngularService;
+    messageDialogBoxService: MessageDialogBoxService;
 
     @ViewChild('segmentRelationGrid') segmentRelationDataGrid: GridComponent;
     @ViewChild('partsRelationModalGrid') partRelationDataGrid: GridComponent;
@@ -59,7 +59,7 @@ export class EventsSegmentRelationComponent extends EventsCommonController imple
         super("eventsSegmentRelation", eventsDomain, tipSharedService);
         this.eventsSegmentRelationService = eventsSegmentRelationService;
         this.domain = eventsDomain;
-        this.messageDialogBoxService = tipSharedService.messageDialogBoxAngularService;
+        this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
     }
 
     ngOnInit(): void {
@@ -420,7 +420,7 @@ export class EventsSegmentRelationComponent extends EventsCommonController imple
                 $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.isDataModified && transitionInfo.goingToState != transitionInfo.leavingState) {
                     let warningMessage = this.vari[0].SAVE_DATA_WARNING;
-                    this.tipSharedService.messageDialogBoxAngularService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                    this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                     return false;
                 }
                 break;

@@ -93,7 +93,7 @@ export class InternalCustSerialNumRelQuery extends InternalCustSerialNumRelCommo
         this.workOrderMRUValues = this.dataService.getMRUList("workOrderMRU");
         this.customerNumberMRUValues = this.dataService.getMRUList("customerNumberMRU");
         this.findFormLoaded = {};
-        if (!this.tipSharedService.rootScope.previousState.includes('internalcustserialnumrel')) {
+        if (!this.tipSharedService.stateInfoService.getPreviousState().includes('internalcustserialnumrel')) {
             this.initializeVariables();
         }
     }

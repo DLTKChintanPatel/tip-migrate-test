@@ -7,7 +7,7 @@ import DataService from "src/sm_client/app/common/dataservice/dataService";
 import { WarehouseCommonController } from "../warehouseCommon.controller";
 import { WarehouseDomain } from "../warehouse.domain";
 import { WarehousePartNumberService } from "./warehousePartNumber.service";
-import { MessageDialogBoxAngularService } from "../../../messageDialogBoxAngular/messageDialogBoxAngular.service";
+import MessageDialogBoxService from "../../../messageDialogBox/messageDialogBox.service";
 import { MESSAGE_DIALOG_BOX } from "../../../common/enums-angular";
 import DataSource from "devextreme/data/data_source";
 import { map } from "rxjs/operators";
@@ -28,7 +28,7 @@ export class WarehousePartNumber extends WarehouseCommonController implements On
     warehousePartNumberService: WarehousePartNumberService;
     dataService: DataService;
     domain: WarehouseDomain;
-    messageDialogBoxAngularService: MessageDialogBoxAngularService;
+    messageDialogBoxService: MessageDialogBoxService;
     uiRouter: UIRouter;
     vari: any[];
 
@@ -46,12 +46,12 @@ export class WarehousePartNumber extends WarehouseCommonController implements On
     currentSelectedRecord: any;
 
     constructor(warehousePartNumberService: WarehousePartNumberService, dataService: DataService, warehouseDomain: WarehouseDomain,
-                messageDialogBoxAngularService: MessageDialogBoxAngularService, uiRouter: UIRouter, tipSharedService: TipSharedService) {
+                messageDialogBoxService: MessageDialogBoxService, uiRouter: UIRouter, tipSharedService: TipSharedService) {
         super("warehousePartNumber", dataService, uiRouter, warehouseDomain, tipSharedService);
         this.warehousePartNumberService = warehousePartNumberService;
         this.dataService = dataService;
         this.domain = warehouseDomain;
-        this.messageDialogBoxAngularService = messageDialogBoxAngularService;
+        this.messageDialogBoxService = messageDialogBoxService;
         this.uiRouter = uiRouter;
         this.vari = this.dataService.languageObject;
     }
@@ -100,7 +100,7 @@ export class WarehousePartNumber extends WarehouseCommonController implements On
         this.warehousePartNumberService.getWareHousePartNumberRelation(params).subscribe(data => {
             if (data.message) {
                 this.warningMessage = data.message;
-                this.messageDialogBoxAngularService.show(this.warningMessage, MESSAGE_DIALOG_BOX.OK);
+                this.messageDialogBoxService.show(this.warningMessage, MESSAGE_DIALOG_BOX.OK);
             } else {
                 if (data.warehouseItemRelationList) {
                     let modifiedData = data.warehouseItemRelationList.map(row => {
@@ -280,7 +280,7 @@ export class WarehousePartNumber extends WarehouseCommonController implements On
                 this.domain.clearFlags();
             } else {
                 this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
-                this.messageDialogBoxAngularService.show(this.warningMessage, MESSAGE_DIALOG_BOX.OK);
+                this.messageDialogBoxService.show(this.warningMessage, MESSAGE_DIALOG_BOX.OK);
             }
         });
     }
@@ -318,7 +318,7 @@ export class WarehousePartNumber extends WarehouseCommonController implements On
             showModal('#partNumberRelationMassUpdateModal');
         } else {
             this.warningMessage = this.vari[0].SELECT_AT_LEAST_ONE_ITEM_FORM_MASS_UPDATE;
-            this.messageDialogBoxAngularService.show(this.warningMessage, MESSAGE_DIALOG_BOX.OK);
+            this.messageDialogBoxService.show(this.warningMessage, MESSAGE_DIALOG_BOX.OK);
         }
     }
 
@@ -357,7 +357,7 @@ export class WarehousePartNumber extends WarehouseCommonController implements On
                 });
             } else {
                 this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
-                this.messageDialogBoxAngularService.show(this.warningMessage, MESSAGE_DIALOG_BOX.OK);
+                this.messageDialogBoxService.show(this.warningMessage, MESSAGE_DIALOG_BOX.OK);
             }
         });
     }

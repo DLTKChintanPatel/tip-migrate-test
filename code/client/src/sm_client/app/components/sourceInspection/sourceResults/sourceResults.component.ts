@@ -146,7 +146,7 @@ export class SourceResultsComponent extends SourceInspectionCommonController imp
            
         } else {
             
-            this.tipSharedService.rootScope.$on('LANGUAGE_READY',  ()  => {
+            this.subscribeToEventQueueService(this.tipSharedService.appDomain, 'LANGUAGE_READY', ()  => {
                 this.vari = this.dataService.returnLanguage();
                 
             });
@@ -174,7 +174,7 @@ export class SourceResultsComponent extends SourceInspectionCommonController imp
     }
 
     ngAfterViewInit(): void {
-        this.sourceResultsGridHelper = new GridHelper(this.tipSharedService.dataService, this.sourceResultsGridContainer,
+        this.sourceResultsGridHelper = new GridHelper(this.tipSharedService.angularDataService, this.sourceResultsGridContainer,
             this.sourceResultsGenericName, this.sourceResultsGridComponent.getGridInstance());
         this.sourceResultsGridConfig = this.listGridConfig();
         this.setEditorConfig();
@@ -524,7 +524,7 @@ export class SourceResultsComponent extends SourceInspectionCommonController imp
                     this.getAvailableNcCriteria();
                     if (this.failedCriteria.length > 0) {
                         let warningMessage = " There are available defect criteria, would you like to create a Nonconformance?";
-                        this.tipSharedService.messageDialogBoxAngularService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(res => {
+                        this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(res => {
                             if(res == this.enums.MESSAGE_DIALOG_BOX.NO) {
                                 this.clickCreateNcQuestionCancel();
                             } else {
@@ -759,11 +759,11 @@ export class SourceResultsComponent extends SourceInspectionCommonController imp
             }, 0);
             if (someCriteriaFailed) {
                 this.warningMessage = this.warningMessage.concat("\nPlease review and correct before attempting a completion.");
-                this.tipSharedService.messageDialogBoxAngularService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
 
             } else if (someCriteriaHasWarning) {
                 this.warningMessage = this.warningMessage.concat("\nSelecting OK will complete the inspection, while Cancel will allow correcting before attempting the completion");
-                this.tipSharedService.messageDialogBoxAngularService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OKCANCEL).then(res => {
+                this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OKCANCEL).then(res => {
                     if(res == this.enums.MESSAGE_DIALOG_BOX.CANCEL) {
                         this.clickInspectionCompleteConfirmCancel();
                     } else {
@@ -777,11 +777,11 @@ export class SourceResultsComponent extends SourceInspectionCommonController imp
                 this.warningMessage = validationMessage;
                 if (this.data.riSetup.reqInspectorRemarks.toUpperCase() == "P") {
                     this.warningMessage = this.warningMessage.concat("\nPlease review and correct before attempting a completion.");
-                    this.tipSharedService.messageDialogBoxAngularService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                    this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
 
                 } else {
                     this.warningMessage = this.warningMessage.concat("\nSelecting OK will complete the inspection, while Cancel will allow correcting before attempting the completion");
-                    this.tipSharedService.messageDialogBoxAngularService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OKCANCEL).then(res => {
+                    this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OKCANCEL).then(res => {
                         if(res == this.enums.MESSAGE_DIALOG_BOX.CANCEL) {
                             this.clickInspectionCompleteConfirmCancel();
                         } else {
@@ -1128,7 +1128,7 @@ export class SourceResultsComponent extends SourceInspectionCommonController imp
                 this.warningMessage = "Warning. Criteria ".concat(rowData.critCode)
                     .concat(" has other Criteria Code line item(s) which need to be completed first.  Criteria parameters are enabled for Criteria Code(s) ")
                     .concat(incompleteCrit.join(","));
-                this.tipSharedService.messageDialogBoxAngularService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
 
             }
         }
@@ -1300,7 +1300,7 @@ export class SourceResultsComponent extends SourceInspectionCommonController imp
                             this.currentRowIsReadOnly = true;
                             this.resultAttachSettings.isViewOnly = true; //TODO: Work around until Attachment bar uses ng-disable.
                             this.warningMessage = "You have not been assigned the required Skill Level (".concat((rowData as any).skillLevel).concat(") or the required Skill Level has expired.");
-                            this.tipSharedService.messageDialogBoxAngularService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                            this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
 
                             //e.cancel = true;
                         }
@@ -1784,7 +1784,7 @@ export class SourceResultsComponent extends SourceInspectionCommonController imp
                 }, 100);
             }
             this.criteriaErrorModalAllowsUserToContinue = allowUserToContinue;
-            this.tipSharedService.messageDialogBoxAngularService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+            this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
 
         }
         $log.info("Changed Row data", e.key);
@@ -2075,7 +2075,7 @@ export class SourceResultsComponent extends SourceInspectionCommonController imp
                     });
                     if (!hasSkill) {
                         this.warningMessage = "You have not been assigned the required Skill Level (".concat(rowData.skillLevel).concat(") or the required Skill Level has expired.");
-                        this.tipSharedService.messageDialogBoxAngularService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                        this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
 
                     
                         e.cancel = true;
@@ -2094,7 +2094,7 @@ export class SourceResultsComponent extends SourceInspectionCommonController imp
                 this.resultAttachSettings.isViewOnly = true; //TODO: Work around until Attachment bar uses ng-disable.
                 $log.info('You do not have the security authorization to edit inspection lines with a Criteria Status considered Complete');
                 this.warningMessage = 'You do not have the security authorization to edit inspection lines with a Criteria Status considered Complete. Please contact your System Administrator.';
-                this.tipSharedService.messageDialogBoxAngularService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
 
             } else {
                 if (this.currentRowIsReadOnly) {
@@ -2282,14 +2282,14 @@ export class SourceResultsComponent extends SourceInspectionCommonController imp
                     $log.info(`Record Locked : ${data.message}`);
                     this.warningMessage = data.message;
                     this.recordIsLocked = true;
-                    this.tipSharedService.messageDialogBoxAngularService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                    this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
                     //If no criteria was loaded or any other server info/warning then display a message.
                     this.recordIsLocked = true;
                     $log.info('Server INFO/Warning message:', data.message);
                     this.warningMessage = data.message;
                    
-                    this.tipSharedService.messageDialogBoxAngularService.
+                    this.tipSharedService.messageDialogBoxService.
                     show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
                         this.WarnAndNavToList();
                     });
@@ -2540,7 +2540,7 @@ export class SourceResultsComponent extends SourceInspectionCommonController imp
         if (this.siConfigData.dfltContact2) {
             this.errorMessage = this.errorMessage + " " + this.siConfigData.dfltContact2;
         }
-        this.tipSharedService.messageDialogBoxAngularService.show(this.errorMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+        this.tipSharedService.messageDialogBoxService.show(this.errorMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
         this.setScreenViewOnly();
     }
 
@@ -2548,7 +2548,7 @@ export class SourceResultsComponent extends SourceInspectionCommonController imp
     setScreenViewOnly() {
         if (this.data.message) {
             this.warningMessage = this.data.message;
-            this.tipSharedService.messageDialogBoxAngularService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+            this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
 
         } else {
             this.recordIsViewOnly = true;
@@ -2576,7 +2576,7 @@ export class SourceResultsComponent extends SourceInspectionCommonController imp
             this.sourceResultsService.getSupplierDefaultContacts(params).subscribe(data => {
                 if (data.message) {
                     this.warningMessage = this.vari[0].VIEW_PERSON_APPR_GRP;
-                    this.tipSharedService.messageDialogBoxAngularService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                    this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
 
                 } else {
                     if (data.contactList.length > 0) {
@@ -2601,7 +2601,7 @@ export class SourceResultsComponent extends SourceInspectionCommonController imp
         if (!isNullOrEmpty(this.siResultsData.risn) && this.siResultsData.risn != 0) {
             if (this.userData.restrictSupplier && this.defaultContacts.length == 0) {
                 this.warningMessage = this.vari[0].NO_CONTACT_FOR_REASSIGN;
-                this.tipSharedService.messageDialogBoxAngularService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
 
             } else {
                
@@ -2611,7 +2611,7 @@ export class SourceResultsComponent extends SourceInspectionCommonController imp
             }
         } else {
             this.warningMessage = this.vari[0].SAVE_BEFORE_REASSIGN;
-            this.tipSharedService.messageDialogBoxAngularService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+            this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
 
         }
     }
@@ -2629,19 +2629,19 @@ export class SourceResultsComponent extends SourceInspectionCommonController imp
                 $log.info("message: " + data.message);
                 if (data.message) {
                     this.warningMessage = this.vari[0][data.message];
-                    this.tipSharedService.messageDialogBoxAngularService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                    this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
 
                 } else {
                     this.domain.siInitData.riRecord = data.siRecords;
                     super.setHeaderInfo(data.siRecords);
                     this.warningMessage = this.vari[0].RECORD_REASSIGNED + " " + data.siRecords.whoResp;
-                    this.tipSharedService.messageDialogBoxAngularService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                    this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
 
                 }
             });
         } else {
             this.warningMessage = this.vari[0].SAVE_BEFORE_REASSIGN;
-            this.tipSharedService.messageDialogBoxAngularService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+            this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
 
         }
     }
@@ -2730,7 +2730,7 @@ export class SourceResultsComponent extends SourceInspectionCommonController imp
                 $log.info('Received: ', data);
                 if (data.message) {
                     this.warningMessage = this.vari[0][data.message];
-                    this.tipSharedService.messageDialogBoxAngularService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                    this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
 
                 } else {
                     this.standardTextGridData = data.standardTexts;

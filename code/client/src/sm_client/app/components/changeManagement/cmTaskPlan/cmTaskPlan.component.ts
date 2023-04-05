@@ -2,7 +2,7 @@
 import $log from 'hlog';
 import lodash from 'lodash';
 import { OnInit, OnDestroy, AfterViewInit, ViewChild, Component } from '@angular/core';
-import { NotificationService } from 'src/sm_client/app/common/notification/notification.svc';
+import { NotificationService } from 'src/sm_client/app/common/notification/notification.service';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { ChangeManagementDomain, ExtendedCmRecord } from '../changeManagement.domain';
 import { ChangeManagementService } from '../changeManagement.svc';

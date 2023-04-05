@@ -1,13 +1,12 @@
 import { OnDestroy, AfterViewInit, ViewChild, Component } from '@angular/core';
 import { OnInit } from '@angular/core';
 import $log from 'hlog';
-import { gridDoubleClick } from '../../../../grid/grid.controller';
 import { TmSetupCommonController } from '../tmSetupCommon.controller';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { ExtendedTmSetup, TmSetupDomain } from '../tmSetup.domain';
 import { TmSetupListService } from './tmSetupList.service';
 import { GridHelper } from 'src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util';
-import { GridComponent } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
+import { GridComponent, gridDoubleClick } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
 import { TipGridDataSource } from 'src/sm_client/app/components/tipBasicComponents/grid/gridDataSource.util';
 import lodash from 'lodash';
 import { TipGridConfig } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
@@ -36,7 +35,7 @@ export class TmSetupList extends TmSetupCommonController implements OnInit, OnDe
 
         this.tmSetupListService = tmSetupListService;
         this.domain = tmSetupDomain;
-
+        this.dataService = tipSharedService.angularDataService;
     }
     ngOnInit(): void {
         super.onInit();
@@ -81,7 +80,7 @@ export class TmSetupList extends TmSetupCommonController implements OnInit, OnDe
             this.domain.setCurrentRecordIndex.bind(this.domain),
         );
 
-        if (this.domain.originalGridData && this.domain.originalGridData.length > 0 && this.tipSharedService.rootScope.previousState.includes("tmsetup")) {
+        if (this.domain.originalGridData && this.domain.originalGridData.length > 0 && this.tipSharedService.stateInfoService.getPreviousState().includes("tmsetup")) {
             this.listGridData = this.domain.originalGridData;
             this.gridDataSource.refreshMapSource();
             this.gridListConfig = this.getListGridConfigs();

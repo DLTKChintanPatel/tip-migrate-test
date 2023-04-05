@@ -26,6 +26,7 @@ export class TmSetupEscalation extends TmSetupCommonController implements OnInit
         super('tmSetupEscalation', tmSetupDomain, tipSharedService);
         this.tmSetupEscalationService = tmSetupEscalationService;
         this.domain = tmSetupDomain;
+        this.dataService = tipSharedService.angularDataService;
     }
     ngOnInit(): void {
         super.onInit();

@@ -10,14 +10,13 @@ import { ViewAllocationsService } from "./viewAllocations.service";
 export class ViewAllocationsCommonController extends BaseComponentController {
     uiRouter: UIRouter;
     messageDialogBoxService: MessageDialogBoxService;
-    dataService: DataService;
     constructor(public name: string,
         public domain: ViewAllocationsDomain,  tipSharedService: TipSharedService,
         public viewAllocationsService: ViewAllocationsService) {
         super(name, tipSharedService.dataService, tipSharedService.uiRouter, domain, tipSharedService);
         this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
         this.uiRouter = tipSharedService.uiRouter;
-        this.dataService = tipSharedService.dataService;
+        this.dataService = tipSharedService.angularDataService;
     }
     
     prevRecord() {

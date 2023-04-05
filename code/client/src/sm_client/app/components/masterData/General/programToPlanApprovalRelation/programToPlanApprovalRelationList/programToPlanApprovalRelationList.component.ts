@@ -20,7 +20,6 @@ import { ProgramToPlanApprovalRelationListService } from './programToPlanApprova
 export class ProgramToPlanApprovalRelationList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
     programToPlanApprovalRelationListService: ProgramToPlanApprovalRelationListService;
     domain: ProgramToPlanApprovalRelationDomain;
-    dataService: DataService;
     vari: any[];
     gridInfo: CodeMaintenanceGridInfo<GProgramCode> = {};
     messageDialogBoxService: MessageDialogBoxService;
@@ -37,7 +36,7 @@ export class ProgramToPlanApprovalRelationList extends BaseComponentController i
         this.gridInfo.gridContainer = GRID_CONTAINERS_GENERIC_NAMES.PROGRAM_TO_PLAN_APPROVAL_GRID_CONTAINER;
         this.gridInfo.gridGenericName = GRID_CONTAINERS_GENERIC_NAMES.PROGRAM_TO_PLAN_APPROVAL_GRID_GENERIC_NAME;
         this.domain = programToPlanApprovalRelationDomain;
-        this.dataService = dataService;
+        this.dataService = tipSharedService.angularDataService;
         this.vari = this.dataService.languageObject;
     }
 

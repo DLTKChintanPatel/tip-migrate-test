@@ -39,7 +39,7 @@ export class BinLocation extends BinLocationCommonController implements OnInit, 
 
         this.setAccess();
   
-        tipSharedService.rootScope.$on('UPDATE_LANG', () => {
+        this.subscribeToEventQueueService(tipSharedService.appDomain, 'UPDATE_LANG', () => {
             this.vari = this.dataService.returnLanguage();
         });
 

@@ -25,7 +25,7 @@ export class PlanningApprovalTypeListComponent extends PlanningApprovalTypeCommo
 	planningApprovalTypeGridConfig: TipGridConfig<GPlanningApprovalType>;
 
     constructor(private planningApprovalTypeListService: PlanningApprovalTypeListService,
-        dataService: DataService, planningApprovalTypeDomain: PlanningApprovalTypeDomain,
+        planningApprovalTypeDomain: PlanningApprovalTypeDomain,
         uiRouter: UIRouter, tipSharedService: TipSharedService) {
         super("planningApprovalTypeList", dataService, uiRouter, planningApprovalTypeDomain, tipSharedService);
         this.planningApprovalTypeGridContainer =  this.enums.GRID_CONTAINERS_GENERIC_NAMES.PLANNING_APPROVAL_TYPE_GRID_CONTAINER;

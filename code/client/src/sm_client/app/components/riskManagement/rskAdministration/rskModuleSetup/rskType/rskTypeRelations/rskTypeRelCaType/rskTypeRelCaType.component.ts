@@ -69,7 +69,7 @@ export class RskTypeRelCaType extends RskTypeCommonController implements OnInit,
         this.setEditingAccess();
 
         this.subscribeToEventQueueService(this.domain, "LANGUAGE_READY", () => {
-            this.vari = this.tipSharedService.dataService.returnLanguage();
+            this.vari = this.tipSharedService.angularDataService.returnLanguage();
             this.gridConfig = this.getGridConfig();
         });
         

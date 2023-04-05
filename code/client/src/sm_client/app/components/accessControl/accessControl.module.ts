@@ -7,7 +7,7 @@ import { AcWorkDayModule } from "./acAdministration/acProductSetup/acWorkDay/acW
 import { ImportExportBuSettingsModule } from "./acAdministration/acProductSetup/importExportBuSettings/importExportBuSettings.module";
 import { BusinessUnitSetupModule } from "./businessUnitSetup/businessUnitSetup.module";
 import { LoginIdModule } from "./loginId/loginId.module";
-import { MenuItemAccessModule } from "./menuItemAccessAngular/menuItemAccess.module";
+import { MenuItemAccessModule } from "./menuItemAccess/menuItemAccess.module";
 import {
     GlobalProductParametersModule
 } from "./acAdministration/acProductSetup/globalProductParameters/globalProductParameters.module";

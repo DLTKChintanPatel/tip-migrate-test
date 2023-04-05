@@ -56,7 +56,7 @@ export class GridView extends PurchasingDetailCommonController implements OnInit
         this.uiRouter = uiRouter;
         this.vari = this.dataService.languageObject;
         this.purchasingDetailService = purchasingDetailService;
-        this.fromName = tipSharedService.rootScope.previousState;
+        this.fromName = tipSharedService.stateInfoService.getPreviousState();
         $log.info("previous state: " + this.fromName);
         this.selectMode = 'single';
         this.routeCode = "";

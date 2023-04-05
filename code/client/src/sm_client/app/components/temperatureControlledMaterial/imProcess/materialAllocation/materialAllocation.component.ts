@@ -5,7 +5,7 @@ import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService
 import { ExtdActiveWorkOrderResponseDTO, ExtdAddMaterialAllocationToGridResponseDTO, ExtdGetMaterialAllocationListResponseDTO, ExtdMaterialAllocationDTO, ExtdMaterialAllocationWorkOrderDTO, MaterialAllocationDomain } from './materialAllocation.domain';
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { GRID_CONTAINERS_GENERIC_NAMES, MESSAGE_DIALOG_BOX } from '../../../common/enums-angular';
-import { MessageDialogBoxAngularService } from '../../../messageDialogBoxAngular/messageDialogBoxAngular.service';
+import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import { BaseRequestDTO } from 'src/sm_client/app/common/dataservice/dto/baseRequestDTO.model';
 import { ImSetup } from 'src/sm_client/app/common/dataservice/domain/imSetup.model';
 import lodash from 'lodash';
@@ -34,7 +34,7 @@ import { ItemMasterDTO } from 'src/sm_client/app/common/dataservice/dto/itemMast
 import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
 import { WorkOrderFindFormComponent, WorkOrderFindFormEvent } from '../../../common/findFormAngular/workOrderFindForm/workOrderFindForm.component';
 import { InventoryItemNumberFindFormComponent, InventoryItemNumberFindFormEvent } from '../../../common/findFormAngular/inventoryItemNumberFindForm/inventoryItemNumberFindForm.component';
-import { MaterialExpirationWarningMessagesComponent } from '../../../common/materialExpirationWarningMessagesAngular/materialExpirationWarningMessages.component';
+import { MaterialExpirationWarningMessagesComponent } from '../../../common/materialExpirationWarningMessages/materialExpirationWarningMessages.component';
 import { TipTwoPaneFormComponent, TipTwoPaneFormParamType } from '../../../common/tipTwoPaneForm/tipTwoPaneForm.component';
 import { TipDownloadFileComponent } from '../../../tipBasicComponents/tip-download-file/tip-download-file.component';
 import { InfoDrillDownType } from 'src/sm_client/app/common/dataservice/dto/infoDrilldownRequestDTO.model';
@@ -75,7 +75,7 @@ export class MaterialAllocation extends BaseComponentController implements OnIni
     scrapped: any;
     lowerItemMaster: ItemMasterDTO;
     resultsAttachSettings: TipAttachmentSettings;
-    messageDialogBoxService: MessageDialogBoxAngularService;
+    messageDialogBoxService: MessageDialogBoxService;
     tcmSetup: ImSetup;
     
     dupliInvMatGridHelper: GridHelper;
@@ -117,7 +117,7 @@ export class MaterialAllocation extends BaseComponentController implements OnIni
     constructor(private materialAllocationService: MaterialAllocationService, public domain: MaterialAllocationDomain, public tipSharedService: TipSharedService) {
         super('materialAllocation', tipSharedService.dataService, tipSharedService.uiRouter, domain, tipSharedService);
         
-        this.messageDialogBoxService = this.tipSharedService.messageDialogBoxAngularService;
+        this.messageDialogBoxService = this.tipSharedService.messageDialogBoxService;
     }
 
     ngOnInit(): void {

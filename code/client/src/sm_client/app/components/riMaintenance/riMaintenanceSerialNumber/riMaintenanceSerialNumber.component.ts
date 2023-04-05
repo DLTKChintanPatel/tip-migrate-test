@@ -2,7 +2,6 @@
 'use strict';
 import $log from 'hlog';
 
-import GridController from '../../grid/grid.controller';
 import { RiMaintenanceCommonController } from '../riMaintenanceCommon.controller';
 import { Component, ElementRef, EventEmitter, Input, OnDestroy, OnInit, Output, ViewChild } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';

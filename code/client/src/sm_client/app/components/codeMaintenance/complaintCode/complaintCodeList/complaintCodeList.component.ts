@@ -1,7 +1,6 @@
 // LINT_TAG 8DC2ED06BDC7D44DC4796E030BAA71C1E12301ADC00C600E1FC521533CF098DC
 'use strict';
 import $log from 'hlog';
-import { gridDoubleClick } from './../../../grid/grid.controller';
 import {ComplaintCodeListService} from "./complaintCodeList.service";
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import DataService from "../../../../common/dataservice/dataService";
@@ -10,7 +9,7 @@ import MessageDialogBoxService from "../../../messageDialogBox/messageDialogBox.
 import {UIRouter} from "@uirouter/angular";
 import {AfterViewInit, Component, Inject, OnDestroy, OnInit, ViewChild} from "@angular/core";
 import {TipGridColumn, TipGridConfig} from "../../../tipBasicComponents/grid/grid.types";
-import {GridComponent} from "../../../tipBasicComponents/grid/grid.component";
+import {GridComponent, gridDoubleClick} from "../../../tipBasicComponents/grid/grid.component";
 import {GridHelper} from "../../../tipBasicComponents/grid/gridHelper.util";
 import {GRID_CONTAINERS_GENERIC_NAMES} from "../../../common/enums-angular";
 import {ComplaintCodeCommonController} from "../complaintCodeCommon.controller";

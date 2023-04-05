@@ -2,7 +2,7 @@
 'use strict';
 
 import { Component, OnDestroy, OnInit, ViewChild, AfterViewInit } from '@angular/core';
-import { NotificationService } from '../../common/notification/notification.svc';
+import { NotificationService } from '../../common/notification/notification.service';
 import { TipSharedService } from '../../sharedTools/tipSharedService.service';
 import NonconformanceDomain from './nonconformance.domain';
 import NonconformanceService from './nonconformance.service';
@@ -228,8 +228,8 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
         public nonconformanceService: NonconformanceService) {
 		super('nonconformance', domain, tipSharedService, notificationService, nonconformanceService);
 
-        this.vari = this.tipSharedService.dataService.returnLanguage();
-        this.userData = this.tipSharedService.dataService.getUser().getUserData();
+        this.vari = this.tipSharedService.angularDataService.returnLanguage();
+        this.userData = this.tipSharedService.angularDataService.getUser().getUserData();
         this.updateNcTabUrls();
 
         this.notificationService = notificationService;
@@ -268,8 +268,8 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
         }
 
         this.partNumberMRUValues = this.tipSharedService.dataService.getMRUList("partNumberMRU");
-		this.tipSharedService.rootScope.$on('UPDATE_LANG', () => {
-            this.vari = this.tipSharedService.dataService.returnLanguage();
+		this.subscribeToEventQueueService(this.tipSharedService.appDomain, 'UPDATE_LANG', () => {
+            this.vari = this.tipSharedService.angularDataService.returnLanguage();
         });
 		this.subscribeToEventQueueService(this.domain, "CUSTOM_DATE_TIME_MODIFIED", () => {
 			this.dataModified();
@@ -288,19 +288,19 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
             this.domain.clearProcessReportTypeLists();
         }
 
-        this.tipSharedService.rootScope.$on('UPDATE_LANG', () => {
-            this.vari = this.tipSharedService.dataService.returnLanguage();
+        this.subscribeToEventQueueService(this.tipSharedService.appDomain, 'UPDATE_LANG', () => {
+            this.vari = this.tipSharedService.angularDataService.returnLanguage();
         });
 
-        this.tipSharedService.rootScope.$on('CUSTOM_DATE_TIME_MODIFIED', () => {
+        this.subscribeToEventQueueService(this.tipSharedService.appDomain, 'CUSTOM_DATE_TIME_MODIFIED', () => {
             this.dataModified();
         });
     }
     
     ngAfterViewInit() {
-        this.ncTypeListGridHelper = new GridHelper(this.tipSharedService.dataService, this.ncTypeListGridContainer, this.ncTypeListGenericName, this.ncTypeGrid.getGridInstance());
-        this.purchasingDetailGridHelper = new GridHelper(this.tipSharedService.dataService, this.purchasingDetailGridContainer, this.purchasingDetailGenericName, this.purchasingDetailGrid.getGridInstance());
-        this.ncLetterListGridHelper = new GridHelper(this.tipSharedService.dataService, this.ncLetterListGridContainer, this.ncLetterListGenericName, this.ncLetterListGrid.getGridInstance());
+        this.ncTypeListGridHelper = new GridHelper(this.tipSharedService.angularDataService, this.ncTypeListGridContainer, this.ncTypeListGenericName, this.ncTypeGrid.getGridInstance());
+        this.purchasingDetailGridHelper = new GridHelper(this.tipSharedService.angularDataService, this.purchasingDetailGridContainer, this.purchasingDetailGenericName, this.purchasingDetailGrid.getGridInstance());
+        this.ncLetterListGridHelper = new GridHelper(this.tipSharedService.angularDataService, this.ncLetterListGridContainer, this.ncLetterListGenericName, this.ncLetterListGrid.getGridInstance());
         this.setEditorConfigDocRev();
     }
 

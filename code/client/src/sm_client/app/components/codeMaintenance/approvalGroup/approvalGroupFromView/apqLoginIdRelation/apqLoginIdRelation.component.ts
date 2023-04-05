@@ -83,7 +83,7 @@ export class ApqLoginIdRelationComponent extends ApprovalGroupCommonController i
         this.onConstructor();
 
         this.subscribeToEventQueueService(this.domain, "LANGUAGE_READY", () => {
-            this.vari = this.tipSharedService.dataService.returnLanguage();
+            this.vari = this.tipSharedService.angularDataService.returnLanguage();
             this.gridConfig = this.getGridConfig();
         });
         
@@ -346,7 +346,7 @@ export class ApqLoginIdRelationComponent extends ApprovalGroupCommonController i
         }
 
         if ( !isNullOrEmpty( loginId )) {
-            let userData = this.tipSharedService.dataService.getUser().getUserData();
+            let userData = this.tipSharedService.angularDataService.getUser().getUserData();
             let params: InfoDrilldownRequestDTO = {
                 "drilldownValue": loginId,
                 "businessUnit":   userData.businessUnit,

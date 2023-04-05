@@ -13,6 +13,7 @@ import { TipTreeListConfig } from '../../tipBasicComponents/tip-tree-list/tip-tr
 import { Ca6MPopupDTO } from 'src/sm_client/app/common/dataservice/dto/ca6MPopupDTO.model';
 import { Ca6MPopup } from 'src/sm_client/app/common/dataservice/domain/ca6MPopup.model';
 import { hideModal, showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 
 @Component({
     selector: 'tip-ca6m-popup',
@@ -20,7 +21,7 @@ import { hideModal, showModal } from 'src/sm_client/app/utils/htmlComponentUtils
 })
 export class Ca6mPopUpComponent implements OnInit, AfterViewInit {
     @Input() lang: any;
-    dataService: DataService;
+    dataService: AngularDataService;
     userData: any;
     vari: any[];
     enums: Enums;
@@ -54,7 +55,7 @@ export class Ca6mPopUpComponent implements OnInit, AfterViewInit {
     @ViewChild('ca6mPopUpAddCodesGridTree') popUpAddCodesGridTreeListComponent: TipTreeListComponent;   
     
     constructor(public ca6mPopUpService: Ca6mPopUpService, public tipSharedService: TipSharedService) {   
-        this.dataService = tipSharedService.dataService;
+        this.dataService = tipSharedService.angularDataService;
         this.name = 'ca6mPopUp';
 
         this.enums = new Enums();
@@ -143,7 +144,7 @@ export class Ca6mPopUpComponent implements OnInit, AfterViewInit {
     }
 
     showWarningMessage(msg: string) {        
-        return this.tipSharedService.messageDialogBoxAngularService.show(this.vari[0][msg] ? this.vari[0][msg] : msg, this.enums.MESSAGE_DIALOG_BOX.OK);
+        return this.tipSharedService.messageDialogBoxService.show(this.vari[0][msg] ? this.vari[0][msg] : msg, this.enums.MESSAGE_DIALOG_BOX.OK);
     }
 
     getPopupData() {

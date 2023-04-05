@@ -20,7 +20,6 @@ import BaseComponentController from 'src/sm_client/app/components/baseComponent.
   })
 export class ProgramToPlanApprovalRelationQuery extends BaseComponentController implements OnInit, OnDestroy {
     programToPlanApprovalRelationQueryService: ProgramToPlanApprovalRelationQueryService;
-    dataService: DataService;
     vari: any[];
     domain: ProgramToPlanApprovalRelationDomain;
     messageDialogBoxService: MessageDialogBoxService;
@@ -34,7 +33,7 @@ export class ProgramToPlanApprovalRelationQuery extends BaseComponentController 
         uiRouter : UIRouter, tipSharedService: TipSharedService ) {
         super("programToPlanApprovalRelationQuery", dataService, uiRouter, programToPlanApprovalRelationDomain, tipSharedService);
         this.programToPlanApprovalRelationQueryService = programToPlanApprovalRelationQueryService;
-        this.dataService = dataService;
+        this.dataService = tipSharedService.angularDataService;
         this.domain = programToPlanApprovalRelationDomain;
         this.messageDialogBoxService = messageDialogBoxService;
         this.vari = this.dataService.languageObject;

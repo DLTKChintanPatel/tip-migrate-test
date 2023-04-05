@@ -42,7 +42,7 @@ import { showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
         super.setAccess();
 
        
-        tipSharedService.rootScope.$on('UPDATE_LANG', () => {
+        this.subscribeToEventQueueService(tipSharedService.appDomain, 'UPDATE_LANG', () => {
             this.vari = this.dataService.returnLanguage();
         });
     }

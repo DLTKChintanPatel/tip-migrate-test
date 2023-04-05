@@ -13,14 +13,13 @@ import {CustomerMasterSavePartNumberRelRequestDTO} from "../../../../common/data
 import {CustomerMasterDeletePartNumberRelRequestDTO} from "../../../../common/dataservice/dto/customerMasterDeletePartNumberRelRequestDTO.model";
 import {GridHelper} from "../../../tipBasicComponents/grid/gridHelper.util";
 import {TipGridConfig} from "../../../tipBasicComponents/grid/grid.types";
-import {GridComponent} from "../../../tipBasicComponents/grid/grid.component";
+import {GridComponent, gridDoubleClick} from "../../../tipBasicComponents/grid/grid.component";
 import {SerialNumberRangeRequestDTO} from "../../../../common/dataservice/dto/serialNumberRangeRequestDTO.model";
 import {LazyLoadedChildHelper} from "../../../../sharedTools/LazyLoadedChildHelper";
 import {PartNumberFindFormComponent} from "../../../common/findFormAngular/partNumberFindForm/partNumberFindForm.component";
 import {PartFamilyFindFormComponent} from "../../../common/findFormAngular/partFamilyFindForm/partFamilyFindForm.component";
 import {CustomerPartNumberRelDTO} from "../../../../common/dataservice/dto/customerPartNumberRelDTO.model";
 import {isObjectNullOrEmpty} from "../../../../utils/objectUtils";
-import {gridDoubleClick} from "../../../grid/grid.controller";
 import {ItemMasterDTO} from "../../../../common/dataservice/dto/itemMasterDTO.model";
 
 @Component({

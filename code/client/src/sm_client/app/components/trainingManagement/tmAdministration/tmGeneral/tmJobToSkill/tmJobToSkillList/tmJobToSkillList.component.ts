@@ -21,15 +21,14 @@ import { TmJobCode } from 'src/sm_client/app/common/dataservice/domain/tmJobCode
 export class TmJobToSkillList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
     tmJobToSkillListService: TmJobToSkillListService;
     domain: TmJobToSkillDomain;
-    dataService: DataService;
     vari: any[];
     gridInfo: CodeMaintenanceGridInfo<TmJobCode> = {};
     @ViewChild(GenericCodeMaintenanceListComponent) codeMaintenanceListComponent: GenericCodeMaintenanceListComponent;
 
-    constructor(tmJobToSkillListService: TmJobToSkillListService, dataService: DataService,
+    constructor(tmJobToSkillListService: TmJobToSkillListService,
         tmJobToSkillDomain: TmJobToSkillDomain, 
         uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("tmJobToSkillList", dataService, uiRouter, tmJobToSkillDomain, tipSharedService);
+        super("tmJobToSkillList", tipSharedService.dataService, uiRouter, tmJobToSkillDomain, tipSharedService);
 
         this.tmJobToSkillListService = tmJobToSkillListService;
 
@@ -38,7 +37,7 @@ export class TmJobToSkillList extends BaseComponentController implements OnInit,
         this.gridInfo.gridGenericName = GRID_CONTAINERS_GENERIC_NAMES.TM_JOB_TO_SKILL_LIST_GENERIC_NAME;
 
         this.domain = tmJobToSkillDomain;
-        this.dataService = dataService;
+        this.dataService = tipSharedService.angularDataService;
 
         this.vari = this.dataService.languageObject;
     }

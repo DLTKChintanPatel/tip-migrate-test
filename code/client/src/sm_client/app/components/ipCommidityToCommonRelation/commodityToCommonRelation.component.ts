@@ -35,7 +35,7 @@ export class CommodityToCommonRelation extends IpCommodityToCommonRelationContro
         this.vari = this.dataService.returnLanguage();
         this.uiRouter = uiRouter;
 
-        tipSharedService.rootScope.$on('UPDATE_LANG', () => {
+        this.subscribeToEventQueueService(tipSharedService.appDomain, 'UPDATE_LANG', () => {
             this.vari = this.dataService.returnLanguage();
         });
     }

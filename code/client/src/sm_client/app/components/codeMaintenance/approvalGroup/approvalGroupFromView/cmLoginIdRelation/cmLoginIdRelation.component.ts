@@ -82,7 +82,7 @@ export class CmLoginIdRelationComponent extends ApprovalGroupCommonController im
         this.onConstructor();
 
         this.subscribeToEventQueueService(this.domain, "LANGUAGE_READY", () => {
-            this.vari = this.tipSharedService.dataService.returnLanguage();
+            this.vari = this.tipSharedService.angularDataService.returnLanguage();
             this.gridConfig = this.getGridConfig();
         });
         
@@ -345,7 +345,7 @@ export class CmLoginIdRelationComponent extends ApprovalGroupCommonController im
         }
 
         if ( !isNullOrEmpty( loginId )) {
-            let userData = this.tipSharedService.dataService.getUser().getUserData();
+            let userData = this.tipSharedService.angularDataService.getUser().getUserData();
             let params: InfoDrilldownRequestDTO = {
                 "drilldownValue": loginId,
                 "businessUnit":   userData.businessUnit,

@@ -1,16 +1,27 @@
 import {BrowserModule} from '@angular/platform-browser';
 import {NgModule} from '@angular/core';
+import { FormsModule } from "@angular/forms";
 import {UIRouterUpgradeModule} from '@uirouter/angular-hybrid';
 import {UpgradeModule} from '@angular/upgrade/static';
-import { FormsModule } from '@angular/forms';
 import { ComponentModule } from './components/components.module';
-import { commonAJSProviders, rootScopeProvider, sharedAJSProviders } from './common/ajs-upgraded-providers';
 import { CommonModule } from '@angular/common';
 import { HttpClientModule } from '@angular/common/http';
 import { httpInterceptorProviders} from './common/dataservice/http-interceptor-providers'
 import { ModalModule } from 'ngx-bootstrap/modal';
+import { MessageDialogBoxModule } from './components/messageDialogBox/messageDialogBox.module';
+import { AssetTypeStockRoomSelectModule } from './components/common/findFormAngular/assetTypeStockRoomSelect/assetTypeStockRoomSelect.module';
+import { TipSfeClockModule } from './components/common/tipSfeClockAngular/tipSfeClock.module';
+import { DxHtmlEditorModule, DxLoadPanelModule } from 'devextreme-angular';
+import { TipTreeListModule } from './components/tipBasicComponents/tip-tree-list/tip-tree-list.module';
+import { TipAttachmentBarModule } from './components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.module';
+import AppComponent from './app.component';
 import { setTheme } from 'ngx-bootstrap/utils';
-import { MessageDialogBoxAngularModule } from './components/messageDialogBoxAngular/messageDialogBoxAngular.module';
+import { OperationFindFormModule } from './components/common/findFormAngular/operationFindForm/operationFindForm.module';
+import { TipDownloadFileModule } from './components/tipBasicComponents/tip-download-file/tip-download-file.module';
+import { UIRouterModule } from '@uirouter/angular';
+import { appState } from './app.state';
+import { commonAJSProviders } from './common/ajs-upgraded-providers';
+import { TipSfeMultiOpClockModule } from './components/common/tipSfeMultiOpClock/tipSfeMultiOpClock.module';
 
 @NgModule({
   imports: [
@@ -21,15 +32,24 @@ import { MessageDialogBoxAngularModule } from './components/messageDialogBoxAngu
     CommonModule,
     FormsModule,
     ComponentModule,
-    MessageDialogBoxAngularModule,
+    MessageDialogBoxModule,
+    AssetTypeStockRoomSelectModule,
+    TipSfeClockModule,
+    TipSfeMultiOpClockModule,
+    TipTreeListModule,
+    TipAttachmentBarModule,
+    OperationFindFormModule,
+    TipDownloadFileModule,
+    DxLoadPanelModule,
+    DxHtmlEditorModule,
     ModalModule.forRoot(),
+    UIRouterModule.forRoot({ states: [ appState ]})
   ],
   providers: [
-    rootScopeProvider, 
-    ...commonAJSProviders,
-    ...sharedAJSProviders,
     httpInterceptorProviders
-  ]
+  ],
+  bootstrap: [AppComponent],
+  declarations: [AppComponent]
 })
 
 export class AppNgModule {

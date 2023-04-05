@@ -2,7 +2,7 @@
 'use strict';
 import $log from 'hlog';
 import { openEmailReport } from './../common/emailReport/emailReport.controller';
-import { NotificationService } from '../../common/notification/notification.svc';
+import { NotificationService } from '../../common/notification/notification.service';
 import { ReceivingInspectionService } from './receivingInspection.service';
 import { ReceivingInspectionDomain } from './receivingInspection.domain';
 import { TipSharedService } from '../../sharedTools/tipSharedService.service';
@@ -230,7 +230,7 @@ import { TipAttachmentBarComponent } from '../tipBasicComponents/tip-attachment-
             for (let i = 0; i < selectedElements.length; i++) {
                 let duplicateElement = this.domain.lookUpUIElementById[selectedElements[i].elementId];
                 if (duplicateElement) {
-                   this.tipSharedService.messageDialogBoxAngularService.show(this.vari[0].DUPLICATE_DATA_SEGMENT_IN_TAB, this.enums.MESSAGE_DIALOG_BOX.OK);
+                   this.tipSharedService.messageDialogBoxService.show(this.vari[0].DUPLICATE_DATA_SEGMENT_IN_TAB, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
                     let newElementToAdd = lodash.cloneDeep(selectedElements[i]);
                     // newElementToAdd.isRequired = 'T';
@@ -375,7 +375,7 @@ import { TipAttachmentBarComponent } from '../tipBasicComponents/tip-attachment-
                 let message = data.message;
                 if (message) {
                     this.warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
-                    this.tipSharedService.messageDialogBoxAngularService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                    this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
                     this.customDataDivArray = [];
                     if (data.elements && data.elements.length > 0) {
@@ -428,7 +428,7 @@ import { TipAttachmentBarComponent } from '../tipBasicComponents/tip-attachment-
                 let message = data.message;
                 if ( message ) {
                     this.warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
-                   this.tipSharedService.messageDialogBoxAngularService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                   this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
                     if ( data.customElementsData && data.customElementsData.length > 0) {
                         uiLayoutUtils.setEmptyDataSourceIfNullAndDefaultValues( data.customElementsData );
@@ -532,7 +532,7 @@ import { TipAttachmentBarComponent } from '../tipBasicComponents/tip-attachment-
                     let message = data.message;
                     if (message) {
                         this.warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
-                        this.tipSharedService.messageDialogBoxAngularService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                        this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                     }
                     resolve([]);
                 });
@@ -662,7 +662,7 @@ import { TipAttachmentBarComponent } from '../tipBasicComponents/tip-attachment-
             this.receivingInspectionService.updateRecordsToElementsRelation(params).subscribe(data => {
                 let message = data.message;
                 if (message) {
-                    this.tipSharedService.messageDialogBoxAngularService.show(this.vari[0][message] ? this.vari[0][message] : message, this.enums.MESSAGE_DIALOG_BOX.OK);
+                    this.tipSharedService.messageDialogBoxService.show(this.vari[0][message] ? this.vari[0][message] : message, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
                     //
                     this.isCustomElementUpdated = false;
@@ -772,7 +772,7 @@ import { TipAttachmentBarComponent } from '../tipBasicComponents/tip-attachment-
                     if ( result.lockStatus.lockedBy == this.userData.loginId) {
                         this.domain.recordLockStatusMessage = this.generateRecordLockInfoMessage(result.lockStatus);
                         if (result.lockStatus.lockedInOtherSession === 'T') {
-                            return this.tipSharedService.messageDialogBoxAngularService.show("LOCKED_BY_SAME_USER_IN_OTHER_SESSION_DO_YOU_WANT_TO_CONTINUE", this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
+                            return this.tipSharedService.messageDialogBoxService.show("LOCKED_BY_SAME_USER_IN_OTHER_SESSION_DO_YOU_WANT_TO_CONTINUE", this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
                                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                                     return this.updateRecordLockWithNewSession("RI", lockSn).then(() => {
                                         return result.lockStatus;
@@ -814,7 +814,7 @@ import { TipAttachmentBarComponent } from '../tipBasicComponents/tip-attachment-
                 } else if ( result.isLocked && result.lockedBy == this.userData.loginId) {
                     this.domain.recordLockStatusMessage = this.generateRecordLockInfoMessage(result);
                     if (result.lockedInOtherSession === 'T') {
-                        return this.tipSharedService.messageDialogBoxAngularService.show("LOCKED_BY_SAME_USER_IN_OTHER_SESSION_DO_YOU_WANT_TO_CONTINUE", this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
+                        return this.tipSharedService.messageDialogBoxService.show("LOCKED_BY_SAME_USER_IN_OTHER_SESSION_DO_YOU_WANT_TO_CONTINUE", this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
                             if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                                 return this.updateRecordLockWithNewSession("RI", lockSn).then(() => {
                                     return result;
@@ -842,13 +842,13 @@ import { TipAttachmentBarComponent } from '../tipBasicComponents/tip-attachment-
             let message = this.generateRecordLockInfoMessage(data);
             this.domain.recordLockStatusMessage = lodash.cloneDeep(message);
             this.domain.lockedByOther = true;
-           this.tipSharedService.messageDialogBoxAngularService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
+           this.tipSharedService.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
             });
         } else if (data.isLocked && data.lockedBy == this.userData.loginId) {
             this.domain.recordLockStatusMessage = this.generateRecordLockInfoMessage(data);
             this.handleRecordLockForSameUserOnNotificationArrived(data, "RI", {
                 "showPromptIfLockedInOtherSession": true,
-                "messageDialogBoxService":         this.tipSharedService.messageDialogBoxAngularService,
+                "messageDialogBoxService":         this.tipSharedService.messageDialogBoxService,
                 "handleLockInSameSession":          () => {
                     this.updateLockStatus(data.lockSn, false);
                 },
@@ -867,7 +867,7 @@ import { TipAttachmentBarComponent } from '../tipBasicComponents/tip-attachment-
 
     openSaveCancelWarningModal() {
         this.warningMessage = this.vari[0].SAVE_DATA_WARNING;
-       this.tipSharedService.messageDialogBoxAngularService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+       this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
     }
 
     valueChanged() {
@@ -1036,7 +1036,7 @@ import { TipAttachmentBarComponent } from '../tipBasicComponents/tip-attachment-
                 } else {
                     this.warningMessage = message;
                 }
-               this.tipSharedService.messageDialogBoxAngularService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then(response => {
+               this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then(response => {
                     if (response == this.enums.MESSAGE_DIALOG_BOX.OK) {
                         reject(response);
                     }
@@ -1075,7 +1075,7 @@ import { TipAttachmentBarComponent } from '../tipBasicComponents/tip-attachment-
                     this.domain.savedDataConfirmMsgs = [];
                     this.warningMessage = errorMsg;
                     this.isModifyKeyDataOkClicked = false;
-                   this.tipSharedService.messageDialogBoxAngularService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then(response => {
+                   this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then(response => {
                         if (response == this.enums.MESSAGE_DIALOG_BOX.OK) {
                             reject(response);
                         }
@@ -1120,7 +1120,7 @@ import { TipAttachmentBarComponent } from '../tipBasicComponents/tip-attachment-
                 createWarningMessage = createWarningMessage.replace("%1%", messageToReplace);
                 this.confirmMessage = createWarningMessage;
                 this.messageKey = ekey;
-               this.tipSharedService.messageDialogBoxAngularService.show(this.confirmMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
+               this.tipSharedService.messageDialogBoxService.show(this.confirmMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
                     if (response == this.enums.MESSAGE_DIALOG_BOX.NO) {
                         reject(response);
                     } else {
@@ -1264,7 +1264,7 @@ import { TipAttachmentBarComponent } from '../tipBasicComponents/tip-attachment-
     }
 
     showWarningMessage(msg, decision) {
-        return this.tipSharedService.messageDialogBoxAngularService.show(this.getVariMessage(msg), decision);
+        return this.tipSharedService.messageDialogBoxService.show(this.getVariMessage(msg), decision);
     }
 
     getInstructionMemoText(mtsn, critCode, critRev, critType, critSN, critBU): Promise<string> {
@@ -1337,7 +1337,7 @@ import { TipAttachmentBarComponent } from '../tipBasicComponents/tip-attachment-
         params.calculatedShelfLifeExpirationDate = dateToFrmtDate(params.calculatedShelfLifeExpirationDate);
         return firstValueFrom(this.receivingInspectionService.updateRiIdentificationRecord(params)).then(data => {
             if (data.message) {
-                return this.tipSharedService.messageDialogBoxAngularService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK).then(result => false);
+                return this.tipSharedService.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK).then(result => false);
             } else {
                 this.domain.riIdentRec = lodash.cloneDeep(this.domain.modifiedRiIdentRec);
                 return true;
@@ -1362,7 +1362,7 @@ import { TipAttachmentBarComponent } from '../tipBasicComponents/tip-attachment-
             if (data && data) {
                 if (data.message) {
                     this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
-                   this.tipSharedService.messageDialogBoxAngularService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                   this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else if (data.recordLock) {
                     this.updateLockStatus(data.recordLock.lockSn);
                 }
@@ -1389,7 +1389,7 @@ import { TipAttachmentBarComponent } from '../tipBasicComponents/tip-attachment-
             data = data;
             if (data.message) {
                 let message = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
-               this.tipSharedService.messageDialogBoxAngularService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK);
+               this.tipSharedService.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
                 this.domain.riPwadmin = data.riPwadmin;
             }
@@ -1404,7 +1404,7 @@ import { TipAttachmentBarComponent } from '../tipBasicComponents/tip-attachment-
         };
         this.receivingInspectionService.getItemMaster(params).subscribe(data => {
             if (data.message) {
-               this.tipSharedService.messageDialogBoxAngularService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
+               this.tipSharedService.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
             } else if (data.itemMaster && data.flowableCustomElements && data.flowableCustomElements.length > 0) {
                 this.flowItemMasterCustomDataToRiRec(data.flowableCustomElements);
             }
@@ -1472,7 +1472,7 @@ import { TipAttachmentBarComponent } from '../tipBasicComponents/tip-attachment-
     }
 
     takeConfirmationToOpenTraceableElementSelectModal() {
-        return this.tipSharedService.messageDialogBoxAngularService
+        return this.tipSharedService.messageDialogBoxService
             .show(this.getVariMessage("THIS_INSPECTION_CURRENTLY_TRACEABLE_ELEMENT_CONTROLLED_DO_YOU_WISH_TO_CONTINUE"), this.enums.MESSAGE_DIALOG_BOX.YESNO)
             .then(res => res == this.enums.MESSAGE_DIALOG_BOX.YES);
     }
@@ -1562,7 +1562,7 @@ import { TipAttachmentBarComponent } from '../tipBasicComponents/tip-attachment-
             }
             this.domain.modifiedRiIdentRec.userAcceptedWarnings = [];
             //angular.element('#riinspwarningmodal').modal('show');
-            this.tipSharedService.messageDialogBoxAngularService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then((res:any)=>{
+            this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then((res:any)=>{
                 if(res.OK){
                     this.warningClickOk();
                 }
@@ -1610,7 +1610,7 @@ import { TipAttachmentBarComponent } from '../tipBasicComponents/tip-attachment-
                 this.domain.savedDataConfirmMsgs = [];
                 this.warningMessage = errorMsg;
             // angular.element('#riinspwarningmodal').modal('show');
-            this.tipSharedService.messageDialogBoxAngularService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then((res:any)=>{
+            this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then((res:any)=>{
                 if(res.OK){
                     this.warningClickOk();
                 }

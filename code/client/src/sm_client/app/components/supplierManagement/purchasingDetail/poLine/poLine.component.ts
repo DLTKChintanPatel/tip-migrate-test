@@ -17,7 +17,7 @@ import { TipZoomMemoFormComponent, ZoomElementDataType } from "src/sm_client/app
 import { TipQaUiEvent } from "src/sm_client/app/components/tipBasicComponents/tip-qa-ui/tip-qa-ui.types";
 import { TipAttachmentSettings } from "src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
 import { TipQaUiComponent } from "src/sm_client/app/components/tipBasicComponents/tip-qa-ui/tip-qa-ui.component";
-import { MessageDialogBoxAngularService } from "src/sm_client/app/components/messageDialogBoxAngular/messageDialogBoxAngular.service";
+import MessageDialogBoxService from "src/sm_client/app/components/messageDialogBox/messageDialogBox.service";
 import { PurchasingDetailClauseListResponseDTO } from "src/sm_client/app/common/dataservice/dto/purchasingDetailClauseListResponseDTO.model";
 
 @Component({
@@ -28,7 +28,7 @@ export class PoLine extends PurchasingDetailCommonController implements OnInit, 
     poLineService: PoLineService;
     dataService: DataService;
     domain: PurchasingDetailDomain;
-    messageDialogBoxAngularService: MessageDialogBoxAngularService;
+    messageDialogBoxService: MessageDialogBoxService;
     uiRouter: UIRouter;
     vari: any[];
     purchasingDetailService: PurchasingDetailService;
@@ -58,13 +58,13 @@ export class PoLine extends PurchasingDetailCommonController implements OnInit, 
     @ViewChildren(TipQaUiComponent) elementComponentList!: QueryList<TipQaUiComponent>;
 
     constructor(poLineService: PoLineService, dataService: DataService, purchasingDetailDomain: PurchasingDetailDomain,
-                messageDialogBoxAngularService: MessageDialogBoxAngularService, uiRouter: UIRouter, tipSharedService: TipSharedService,
+                messageDialogBoxService: MessageDialogBoxService, uiRouter: UIRouter, tipSharedService: TipSharedService,
                 purchasingDetailService: PurchasingDetailService) {
         super("poLine", dataService, uiRouter, purchasingDetailDomain, tipSharedService, purchasingDetailService);
         this.poLineService = poLineService;
         this.dataService = dataService;
         this.domain = purchasingDetailDomain;
-        this.messageDialogBoxAngularService = messageDialogBoxAngularService;
+        this.messageDialogBoxService = messageDialogBoxService;
         this.uiRouter = uiRouter;
         this.vari = this.dataService.languageObject;
         this.selectedClauseNote = {};
@@ -492,14 +492,14 @@ export class PoLine extends PurchasingDetailCommonController implements OnInit, 
             let found = this.purchasingDetailService.currentPOLine.shipments.find(element => element.shipmentNumber === params.shipmentNum);
             if (!found) {
                 let warningMessage = this.vari[0].PLEASE_ENTER_A_VALID_SHIPMENT_NUMBER;
-                this.messageDialogBoxAngularService.show(this.getVariMessage(warningMessage), this.enums.MESSAGE_DIALOG_BOX.OK);
+                this.messageDialogBoxService.show(this.getVariMessage(warningMessage), this.enums.MESSAGE_DIALOG_BOX.OK);
                 return ;
             }
         }
         self.purchasingDetailService.createClause(params).subscribe(response => {
             if (response != null) {
                 if (response.message) {
-                    this.messageDialogBoxAngularService.show(this.getVariMessage(response.message), this.enums.MESSAGE_DIALOG_BOX.OK);
+                    this.messageDialogBoxService.show(this.getVariMessage(response.message), this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
                     // save to model
                     dataGrid.saveEditData();
@@ -548,7 +548,7 @@ export class PoLine extends PurchasingDetailCommonController implements OnInit, 
                 $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.purchasingDetailService.canSave && transitionInfo.goingToState != transitionInfo.leavingState) {
                     let warningMessage = this.vari[0].SAVE_DATA_WARNING;
-                    this.messageDialogBoxAngularService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                    this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                     return false;
                 }
                 break;

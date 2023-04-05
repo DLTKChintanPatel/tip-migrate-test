@@ -2,7 +2,7 @@ import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from '@angular
 import { NonconformanceCommonController } from '../nonconformanceCommon.controller';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import NonconformanceDomain from '../nonconformance.domain';
-import { NotificationService } from 'src/sm_client/app/common/notification/notification.svc';
+import { NotificationService } from 'src/sm_client/app/common/notification/notification.service';
 import { NcListService } from './ncList.service';
 import NonconformanceService from '../nonconformance.service';
 import $log from 'hlog'
@@ -31,7 +31,7 @@ import { CleanUpEvents, StateTransitionInfo } from '../../baseComponent.controll
 import { MassReassCommForNcCaComponent } from '../../common/massReassCommForNcCaAngular/massReassCommForNcCa.component';
 import { MassRecordLockRequestDTO } from "src/sm_client/app/common/dataservice/dto/massRecordLockRequestDTO.model";
 import { listNullOrEmpty } from "src/sm_client/app/utils/listUtils";
-import { CopyMultiNcFormComponent } from '../../common/copyMultiNcFormAngular/copyMultiNcForm.component';
+import { CopyMultiNcFormComponent } from '../../common/copyMultiNcForm/copyMultiNcForm.component';
 import { TipConditionFormatComponent } from '../../tipBasicComponents/tip-condition-format/tip-condition-format.component';
 import { ConditionFormatColumn, ConditionFormatEvent } from '../../tipBasicComponents/tip-condition-format/tip-condition-format.types';
 import { CONDITIONAL_FORMAT_COLUMN_MAP, CONDITIONAL_FORMAT_MODULE_NAMES } from '../../tipBasicComponents/tip-condition-format/tip-condition-format.enums';
@@ -168,7 +168,7 @@ export class NcListComponent extends NonconformanceCommonController implements O
             "addCol":       this.addCol
         };
         this.gridCanExport = false;
-        this.userData = this.tipSharedService.dataService.getUser().getUserData();
+        this.userData = this.tipSharedService.angularDataService.getUser().getUserData();
         this.domain.setIsStateFromNcUIConfig(false);
         this.hidePhysicalAccountability = true;
         this.disablePhysicalAccountability = true;
@@ -205,12 +205,12 @@ export class NcListComponent extends NonconformanceCommonController implements O
     }
 
     ngAfterViewInit(): void {
-        this.ncListGridHelper = new GridHelper(this.tipSharedService.dataService, this.ncListGridContainer, this.ncListGenericName, this.ncListGrid.getGridInstance());
+        this.ncListGridHelper = new GridHelper(this.tipSharedService.angularDataService, this.ncListGridContainer, this.ncListGenericName, this.ncListGrid.getGridInstance());
         if (this.vari) {
             this.ncListGridConfig = this.listGetGridConfig();
         } else {
-            this.tipSharedService.rootScope.$on('LANGUAGE_READY', () => {
-                this.vari = this.tipSharedService.dataService.returnLanguage();
+            this.subscribeToEventQueueService(this.tipSharedService.appDomain, 'LANGUAGE_READY', () => {
+                this.vari = this.tipSharedService.angularDataService.returnLanguage();
                 this.ncListGridConfig = this.listGetGridConfig();
             });
         }
@@ -221,7 +221,7 @@ export class NcListComponent extends NonconformanceCommonController implements O
             this.loadSfeQuery(this.domain.externalDomain.selectedWorkOrderData);
         }
 
-        this.pivotGridHelper = new TipPivotGridHelper(this.tipSharedService.dataService, this.pivotGridContainer, this.pivotGridGenericName, this.pivotGridComponent.getPivotInstance());
+        this.pivotGridHelper = new TipPivotGridHelper(this.tipSharedService.angularDataService, this.pivotGridContainer, this.pivotGridGenericName, this.pivotGridComponent.getPivotInstance());
         
         this.ncListGridData = [];
         this.activate();

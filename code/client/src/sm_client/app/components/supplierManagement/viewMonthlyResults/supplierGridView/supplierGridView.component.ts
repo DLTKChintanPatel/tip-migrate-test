@@ -45,7 +45,7 @@ export class SupplierGridView extends ViewMonthlyResultsCommonController impleme
         this.vari = this.dataService.languageObject;
         this.viewMonthlyResultsService = viewMonthlyResultsService;
 
-        this.fromName = tipSharedService.rootScope.previousState;
+        this.fromName = tipSharedService.stateInfoService.getPreviousState();
         $log.info("previous state: " + this.fromName);
         this.gridContainer = "supplierGridViewGridView";
     }

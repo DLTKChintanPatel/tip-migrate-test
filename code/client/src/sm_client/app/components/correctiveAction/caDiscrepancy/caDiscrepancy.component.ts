@@ -6,7 +6,7 @@ import lodash from "lodash";
 import { CaLineAny, CaLineItem, CorrectiveActionCommonController } from "../correctiveActionCommon.controller";
 import { CaData, CorrectiveActionDomain, ExtendedCaRecord } from "../correctiveAction.domain";
 import { CaTypeDomain } from "../caAdministration/caModuleSetup/caType/caType.domain";
-import { NotificationService } from "../../../common/notification/notification.svc";
+import { NotificationService } from "../../../common/notification/notification.service";
 import { CorrectiveActionService } from "../correctiveAction.service";
 import { CaPwadmin } from "../../../common/dataservice/domain/caPwadmin.model";
 import { CaDiscrepancyService } from "./caDiscrepancy.service";
@@ -29,9 +29,8 @@ import { MemoRequestDTO } from "src/sm_client/app/common/dataservice/dto/memoReq
 import { stripTagsAndWhitespaceFromHTML } from "src/sm_client/app/utils/stringUtils";
 import { AcIds } from "src/sm_client/app/common/dataservice/domain/AcIds.model";
 import { TipGridConfig } from "../../tipBasicComponents/grid/grid.types";
-import { GridComponent } from "../../tipBasicComponents/grid/grid.component";
+import { GridComponent, getGridInstance } from "../../tipBasicComponents/grid/grid.component";
 import { GridHelper } from "../../tipBasicComponents/grid/gridHelper.util";
-import { gridDoubleClick } from "../../grid/grid.controller";
 import { GStandardText } from "src/sm_client/app/common/dataservice/domain/gStandardText.model";
 import { DxHtmlEditorComponent } from "devextreme-angular";
 import { TipQaUiComponent } from "../../tipBasicComponents/tip-qa-ui/tip-qa-ui.component";
@@ -128,7 +127,8 @@ export class CaDiscrepancyComponent extends CorrectiveActionCommonController imp
 		this.caPwadmin = this.domain.getCaPwadmin();
 		this.caRecord = this.caData.caResults;
 		this.caTypeDomain = caTypeDomain;
-		this.userData = this.tipSharedService.dataService.getUser().getUserData();
+		this.dataService = tipSharedService.angularDataService;
+		this.userData = this.tipSharedService.angularDataService.getUser().getUserData();
 		this.caLineItem = {};
 		this.currentLetterScope.letterHighest = 'A';
 	}
@@ -200,7 +200,7 @@ export class CaDiscrepancyComponent extends CorrectiveActionCommonController imp
 	}
 
 	ngAfterViewInit(): void {
-		this.caTypeListGridHelper = new GridHelper(this.tipSharedService.dataService, this.caTypeListGridContainer, this.caTypeListConfigGenericName, this.caTypeUpdateListGrid.getGridInstance());
+		this.caTypeListGridHelper = new GridHelper(this.tipSharedService.angularDataService, this.caTypeListGridContainer, this.caTypeListConfigGenericName, this.caTypeUpdateListGrid.getGridInstance());
 		if (this.tipSharedService.stateInfoService.getCurrentState().includes('catypeuiconfig')) {
 			this.setLanguageFromUiConfiguration();
 		}
@@ -223,7 +223,7 @@ export class CaDiscrepancyComponent extends CorrectiveActionCommonController imp
 
 	activate(): void {
 		super.activate();
-		this.userData = this.dataService.getUser().getUserData();
+		this.userData = this.tipSharedService.angularDataService.getUser().getUserData();
 		this.initAttachmentBars();
 		this.initUISortingOptions();
 		this.loadCADiscrepancyData();
@@ -2456,10 +2456,9 @@ export class CaDiscrepancyComponent extends CorrectiveActionCommonController imp
 			copyAttachmentsDTO.copyToAttachmentDTO.rStatus = "A";
 			copyAttachmentsDTO.copyToAttachmentDTO.businessUnit = this.discrepancyAttachSettings.businessUnit;
 			copyAttachmentsDTO.copyToAttachmentDTO.attachmentGrp = this.discrepancyAttachSettings.attachmentGrp;
-
-			responsePromise = this.dataService.copyAttachments(copyAttachmentsDTO)
+			responsePromise = firstValueFrom(this.dataService.copyAttachments(copyAttachmentsDTO))
 				.then(result => {
-					this.caLineItem.attachmentGrp = this.discrepancyAttachSettings.attachmentGrp = result.data;
+					this.caLineItem.attachmentGrp = this.discrepancyAttachSettings.attachmentGrp = result;
 					this.caLineItem.isAttachmentRevised = 'T';
 				});
 		}

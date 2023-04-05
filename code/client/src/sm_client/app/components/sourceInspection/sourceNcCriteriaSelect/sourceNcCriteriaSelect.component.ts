@@ -108,7 +108,7 @@ export class SourceNcCriteriaSelectComponent extends SourceInspectionCommonContr
             this.gridConfiguration = this.getGridConfiguration();
         } else {
            
-            this.tipSharedService.rootScope.$on('LANGUAGE_READY', () => {
+            this.subscribeToEventQueueService(this.tipSharedService.appDomain, 'LANGUAGE_READY', () => {
                 this.vari = this.dataService.returnLanguage();
                 this.gridConfiguration = this.getGridConfiguration();
             });
@@ -321,7 +321,7 @@ export class SourceNcCriteriaSelectComponent extends SourceInspectionCommonContr
             this.sourceNcCriteriaSelectService.getIPInstructionsTextList(insturctionsListRequest).subscribe(data =>{
                 if (data.message) {
                     this.warningMessage = data.message;
-                    this.tipSharedService.messageDialogBoxAngularService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK)
+                    this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK)
                     .then(() => {
                         this.clickHideWarning();
                     });
@@ -635,7 +635,7 @@ export class SourceNcCriteriaSelectComponent extends SourceInspectionCommonContr
                     if(!this.warningMessage) {
                         this.warningMessage = "";
                     }
-                    this.tipSharedService.messageDialogBoxAngularService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                    this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
                     let reqParams = {
                         "ncnumber":       data.nonconformance.ncnumber,
@@ -650,7 +650,7 @@ export class SourceNcCriteriaSelectComponent extends SourceInspectionCommonContr
                         .subscribe(ncData => {
                             if (ncData.message) {
                                 this.warningMessage = ncData.message;
-                                this.tipSharedService.messageDialogBoxAngularService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                                this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                             } else {
                                 this.sourceNcCriteriaSelectService.setNcData(ncData);
                                 this.ncRecord = ncData.ncRecord;

@@ -38,7 +38,7 @@ import { DefectLocationUpdateRequestDTO } from 'src/sm_client/app/common/dataser
         this.messageDialogBoxService = messageDialogBoxService;
         this.uiRouter = uiRouter;
 
-        if (!tipSharedService.rootScope.previousState.includes("app.codemaintenance.defectlocation")) {
+        if (!tipSharedService.stateInfoService.getPreviousState().includes("app.codemaintenance.defectlocation")) {
             this.domain.clear();
         }
     }

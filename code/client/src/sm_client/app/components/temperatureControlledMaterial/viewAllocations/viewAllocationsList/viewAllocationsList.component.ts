@@ -117,7 +117,7 @@ export class ViewAllocationsList extends ViewAllocationsCommonController impleme
             this.viewAllocationsGridConfig = this.getListGridConfig();
             this.matAllocOvrrideGridConfig = this.getMaterialExpirViewOverrideGridConfig(this);
         } else {
-            this.tipSharedService.rootScope.$on( 'LANGUAGE_READY', () => {
+            this.subscribeToEventQueueService(this.tipSharedService.appDomain, 'LANGUAGE_READY', () => {
                 this.vari = this.dataService.returnLanguage();
                 this.viewAllocationsGridConfig = this.getListGridConfig();
                 this.matAllocOvrrideGridConfig = this.getMaterialExpirViewOverrideGridConfig(this);

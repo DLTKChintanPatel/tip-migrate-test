@@ -37,7 +37,7 @@ export class ProcessCodeQuery extends ProcessCodeCommonController implements OnI
         this.uiRouter = uiRouter;
         this.vari = this.dataService.languageObject;
 
-        if(!tipSharedService.rootScope.previousState.includes('app.codemaintenance.processcode')) {
+        if(!tipSharedService.stateInfoService.getPreviousState().includes('app.codemaintenance.processcode')) {
             this.domain.clear();
         }
     }

@@ -147,8 +147,8 @@ export class OperationCodeComponent extends  BaseComponentController implements 
         this.operationCodeAuditTrailListGridContainer = GRID_CONTAINERS_GENERIC_NAMES.OPERATION_CODE_AUDIT_TRAIL_CONTAINER;
         this.operationCodeAuditTrailListGenericName = GRID_CONTAINERS_GENERIC_NAMES.OPERATION_CODE_AUDIT_TRAIL_GENERIC_NAME;
 
-        if (!(this.tipSharedService.rootScope.previousState == 'app.masterdata.mdmanufacturingplan.mdmanufacturingplanoperationcode'
-            || this.tipSharedService.rootScope.previousState == 'app.operationcode')) {
+        if (!(this.tipSharedService.stateInfoService.getPreviousState() == 'app.masterdata.mdmanufacturingplan.mdmanufacturingplanoperationcode'
+            || this.tipSharedService.stateInfoService.getPreviousState() == 'app.operationcode')) {
             this.getSfeSetup();
         }
     }

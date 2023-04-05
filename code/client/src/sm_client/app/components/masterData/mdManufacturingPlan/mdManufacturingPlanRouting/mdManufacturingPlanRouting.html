@@ -122,12 +122,12 @@
                     <div id="historyRouteCode" class="tab-pane fade in active">
                         <div class="row">
                             <div class="col-sm-12">
-                                <tip-grid-angular #historyRouteCodeGrid
+                                <tip-grid #historyRouteCodeGrid
                                     [gridContainer]="historyRouteCodeGridContainer"
                                     [gridConfig]="historyRouteCodeGridConfig"
                                     [results]="historyRouteCodeGridData"
                                     >
-                                </tip-grid-angular>
+                                </tip-grid>
                             </div>
                         </div>
                     </div>
@@ -136,12 +136,12 @@
                     <div id="historyOpSteps" class="tab-pane">
                         <div class="row">
                             <div class="col-sm-12">
-                                <tip-grid-angular #historyOpStepGrid
+                                <tip-grid #historyOpStepGrid
                                     [gridContainer]="historyOpStepsGridContainer"
                                     [gridConfig]="historyOpStepsGridConfig"
                                     [results]="historyOpStepsGridData"
                                     >
-                                </tip-grid-angular>
+                                </tip-grid>
                             </div>
                         </div>
                     </div>
@@ -175,13 +175,13 @@
                 </div>
             </div>
             <div class="modal-body">
-                <tip-grid-angular #selectRouteStepGrid
+                <tip-grid #selectRouteStepGrid
                     [gridContainer]="selectRouteStepsGridContainer"
                     [gridConfig]="selectRouteStepsGridConfig"
                     [stateGenericName]="selectRouteStepsGridGenericName"
                     [results]="selectRouteStepsGridData"
                     >
-                </tip-grid-angular>
+                </tip-grid>
             </div>
             <div class="modal-footer">
                 <button type="button" class="btn btn-primary" data-dismiss="modal" [disabled] = "enableEditOption">{{vari[0].CANCEL}}</button>

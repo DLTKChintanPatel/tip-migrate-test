@@ -28,7 +28,7 @@ export class BinLocationQuery extends BinLocationCommonController implements OnI
         this.domain = binLocationDomain;
         this.messageDialogBoxService = messageDialogBoxService;
 
-        tipSharedService.rootScope.$on( 'RECORD_CHANGED', function ( event, arg ) {
+        this.subscribeToEventQueueService(tipSharedService.appDomain,  'RECORD_CHANGED', ()=> {
             $log.info( 'recordChanged' );
         } );
     }

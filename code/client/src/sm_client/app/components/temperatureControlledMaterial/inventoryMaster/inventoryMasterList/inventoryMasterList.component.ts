@@ -113,12 +113,12 @@ export class InventoryMasterListComponent extends InventoryMasterCommonControlle
 
     ngAfterViewInit(): void {
         this.onAfterViewInit();
-        this.inventoryMasterListGridHelper = new GridHelper(this.tipSharedService.dataService, 
+        this.inventoryMasterListGridHelper = new GridHelper(this.tipSharedService.angularDataService, 
             this.inventoryMasterListGridContainer, 
             this.inventoryMasterListGenericName, 
             this.inventoryMasterListGridComponent.getGridInstance());
 
-        this.inventoryMasterMassListGridHelper = new GridHelper(this.tipSharedService.dataService,
+        this.inventoryMasterMassListGridHelper = new GridHelper(this.tipSharedService.angularDataService,
             this.inventoryMasterMassListGridContainer,
             this.inventoryMasterMassListGenericName,
             this.inventoryMasterMassListGridComponent.getGridInstance());

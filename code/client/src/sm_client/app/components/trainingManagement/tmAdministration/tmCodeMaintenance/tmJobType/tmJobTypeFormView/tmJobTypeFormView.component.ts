@@ -20,7 +20,6 @@ import { dateToFrmtDateDetailedWithoutAmPm } from '../../../../../../utils/dateU
 
   export class TmJobTypeFormView extends TmJobTypeCommonController implements OnInit, OnDestroy {
     tmJobTypeFormViewService: TmJobTypeFormViewService;
-    dataService: DataService;
     domain: TmJobTypeDomain;
     messageDialogBoxService: MessageDialogBoxService;
     uiRouter: UIRouter;
@@ -30,12 +29,12 @@ import { dateToFrmtDateDetailedWithoutAmPm } from '../../../../../../utils/dateU
     segmentRecord: any;
     viewOnly: boolean;
     dataChanged: boolean;
-    constructor(tmJobTypeFormViewService: TmJobTypeFormViewService, dataService: DataService,
+    constructor(tmJobTypeFormViewService: TmJobTypeFormViewService,
         tmJobTypeDomain: TmJobTypeDomain, messageDialogBoxService: MessageDialogBoxService,
         uiRouter: UIRouter, tipSharedService: TipSharedService) {
-        super("tmJobTypeFormView",tmJobTypeFormViewService, dataService, messageDialogBoxService,uiRouter, tmJobTypeDomain, tipSharedService);
+        super("tmJobTypeFormView",tmJobTypeFormViewService, messageDialogBoxService,uiRouter, tmJobTypeDomain, tipSharedService);
         this.tmJobTypeFormViewService = tmJobTypeFormViewService;
-        this.dataService = dataService;
+        this.dataService = tipSharedService.angularDataService;
         this.domain = tmJobTypeDomain;
         this.messageDialogBoxService = messageDialogBoxService;
         this.userData = this.dataService.getUser().getUserData();
@@ -54,7 +53,7 @@ import { dateToFrmtDateDetailedWithoutAmPm } from '../../../../../../utils/dateU
     }
     ngOnInit(): void {
         super.onInit();
-        this.tipSharedService.rootScope.$on('LANGUAGE_READY', () => {
+        this.subscribeToEventQueueService(this.tipSharedService.appDomain, 'LANGUAGE_READY', () => {
             this.vari = this.dataService.returnLanguage();
         });
 

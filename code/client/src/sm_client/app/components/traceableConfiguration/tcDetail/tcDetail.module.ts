@@ -13,7 +13,7 @@ import { SerialAssignFindFormModule } from "../../common/findFormAngular/serialA
 import { WorkOrderFindFormModule } from "../../common/findFormAngular/workOrderFindForm/workOrderFindForm.module";
 import { TipZoomMemoFormModule } from "../../common/tipZoomMemoForm/tipZoomMemoForm.module";
 
-import { TipUidFormModule } from "../../common/uidFormAngular/tipUidForm.module";
+import { TipUidFormModule } from "../../common/uidForm/tipUidForm.module";
 import { GridModule } from "../../tipBasicComponents/grid/grid.module";
 import { TipAdminUiDrawerModule } from "../../tipBasicComponents/tip-admin-ui-drawer/tip-admin-ui-drawer.module";
 import { TipAttachmentBarModule } from "../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.module";

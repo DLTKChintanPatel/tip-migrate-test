@@ -21,6 +21,7 @@ import { SkillLevelFindFormComponent, SkillLevelFindFormEvent } from 'src/sm_cli
 import { ValueChangedEvent } from 'devextreme/ui/text_box';
 import { TmJobCodeToSkillLevelRelationDetailsDTO } from 'src/sm_client/app/common/dataservice/dto/tmJobCodeToSkillLevelRelationDetailsDTO.model';
 import { SaveJobCodeToSkillRelRequestDTO } from 'src/sm_client/app/common/dataservice/dto/saveJobCodeToSkillRelRequestDTO.model';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 
 
 
@@ -32,7 +33,7 @@ import { SaveJobCodeToSkillRelRequestDTO } from 'src/sm_client/app/common/datase
 })
 export class TmJobToSkillRelation extends BaseComponentController implements OnInit, OnDestroy {
     tmJobToSkillRelationService: TmJobToSkillRelationService;
-    dataService: DataService;
+    dataService: AngularDataService;
     domain: TmJobToSkillDomain;
     messageDialogBoxService: MessageDialogBoxService;
     uiRouter: UIRouter;
@@ -55,14 +56,14 @@ export class TmJobToSkillRelation extends BaseComponentController implements OnI
     moduleType: string;
     multipleRecordsInsert: boolean;
 
-    constructor(tmJobToSkillRelationService: TmJobToSkillRelationService, dataService: DataService,
+    constructor(tmJobToSkillRelationService: TmJobToSkillRelationService,
         tmJobToSkillDomain: TmJobToSkillDomain, messageDialogBoxService: MessageDialogBoxService,
         uiRouter: UIRouter, tipSharedService: TipSharedService) {
-        super("tmJobToSkillRelation", dataService, uiRouter, tmJobToSkillDomain, tipSharedService);
+        super("tmJobToSkillRelation", tipSharedService.dataService, uiRouter, tmJobToSkillDomain, tipSharedService);
 
         this.tmJobToSkillRelationService = tmJobToSkillRelationService;
         this.domain = tmJobToSkillDomain;
-        this.dataService = dataService;
+        this.dataService = tipSharedService.angularDataService;
         this.messageDialogBoxService = messageDialogBoxService;
         this.moduleType = "TM";
 

@@ -68,7 +68,7 @@ export class RiMaintenanceClauseCodeComponent extends RiMaintenanceCommonControl
        let self_ = this;
        
        this.subscribeToEventQueueService(this.domain, "LANGUAGE_READY", (event) => {
-           self_.vari = this.tipSharedService.dataService.returnLanguage();
+           self_.vari = this.tipSharedService.angularDataService.returnLanguage();
        });
       
        this.subscribeToEventQueueService(this.domain, "RI_MAINTENANCE_RECORD_CHANGED", (event) => {
@@ -267,7 +267,7 @@ export class RiMaintenanceClauseCodeComponent extends RiMaintenanceCommonControl
                 if ( data.message ) {
                     this.warningMessage = data.message;
                     // angular.element( "#riMaintenanceClauseCodeWarningModal" ).modal( "show" );
-                this.tipSharedService.messageDialogBoxAngularService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK)
+                this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK)
                 } else {
                     this.domain.currentClauseCodeIndex = 0;
                     if ( data.relationList ) {

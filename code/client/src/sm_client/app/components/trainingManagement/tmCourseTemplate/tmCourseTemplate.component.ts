@@ -18,11 +18,11 @@ import { isNullOrEmptyString } from 'src/sm_client/app/utils/objectUtils';
 })
 
 export class TmCourseTemplate extends TmCourseTemplateCommonController implements OnInit, OnDestroy {
-    constructor(public dataService: DataService, 
-        public domain: TmCourseTemplateDomain,
+    constructor( public domain: TmCourseTemplateDomain,
         public uiRouter: UIRouter, public tipSharedService: TipSharedService,
         public tmCourseTemplateService: TmCourseTemplateService) {
-        super("tmCourseTemplate", dataService, uiRouter, domain, tipSharedService, tmCourseTemplateService);
+        super("tmCourseTemplate", uiRouter, domain, tipSharedService, tmCourseTemplateService);
+        this.dataService = tipSharedService.angularDataService;
     }
 
     ngOnInit(): void {

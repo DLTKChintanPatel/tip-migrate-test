@@ -41,10 +41,11 @@ export class TmCourseTemplateCourse extends TmCourseTemplateCommonController imp
     @ViewChild("coursePurposeAttachment") coursePurposeAttachmentComponent: TipAttachmentBarComponent;
     coursePurposeAttachmentSettings: TipAttachmentSettings;
 
-    constructor(private tmCourseTemplateCourseService: TmCourseTemplateCourseService, public dataService: DataService,
+    constructor(private tmCourseTemplateCourseService: TmCourseTemplateCourseService,
         public uiRouter: UIRouter, public domain: TmCourseTemplateDomain, 
         public tipSharedService: TipSharedService, public tmCourseTemplateService: TmCourseTemplateService) {
-        super("tmCourseTemplateCourse", dataService, uiRouter, domain, tipSharedService, tmCourseTemplateService);
+        super("tmCourseTemplateCourse", uiRouter, domain, tipSharedService, tmCourseTemplateService);
+        this.dataService = tipSharedService.angularDataService;
     }
 
     ngOnInit(): void {

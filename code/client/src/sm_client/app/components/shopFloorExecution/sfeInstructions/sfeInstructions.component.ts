@@ -144,7 +144,7 @@ export class SfeInstructionsComponent extends ShopFloorExecutionCommonController
         })
 
         if ( !this.vari ) {
-            this.tipSharedService.rootScope.$on( 'LANGUAGE_READY', function () {
+            this.subscribeToEventQueueService(this.tipSharedService.appDomain, 'LANGUAGE_READY', ()=> {
                 self.vari = self.dataService.returnLanguage();
             } );
         }
@@ -175,7 +175,7 @@ export class SfeInstructionsComponent extends ShopFloorExecutionCommonController
 
     ngAfterViewInit(): void {
         this.initAttach();
-        this.dataSegmentSupOverrideGridHelper = new GridHelper(this.tipSharedService.dataService, this.dataSegmentSupOverrideViewOverrideGridContainer, this.dataSegmentSupOverrideGridGenericName,
+        this.dataSegmentSupOverrideGridHelper = new GridHelper(this.tipSharedService.angularDataService, this.dataSegmentSupOverrideViewOverrideGridContainer, this.dataSegmentSupOverrideGridGenericName,
             this.dataSegmentSupOverrideDataGrid.getGridInstance());
         this.materialExpirViewOverrideGridConfig = this.getMaterialExpirViewOverrideGridConfig(this, this.dataSegmentSupOverrideViewOverrideGridContainer);
         this.activate();
@@ -671,7 +671,7 @@ export class SfeInstructionsComponent extends ShopFloorExecutionCommonController
             customDataCalElements.forEach(customDataCalcElement => {
                 customDataCalcElement.dataGrid = findDataGridByContainerName(this.domain.customDataCalcDataGridsOnInstruction, this.customDataCalcGridContainer + customDataCalcElement.elementId.toString());
                 if (customDataCalcElement.dataGrid) {
-                    this.customDataCalcGridHelper.set(customDataCalcElement.elementId, new GridHelper(this.tipSharedService.dataService, 
+                    this.customDataCalcGridHelper.set(customDataCalcElement.elementId, new GridHelper(this.tipSharedService.angularDataService, 
                         this.customDataCalcGridContainer + customDataCalcElement.elementId.toString(), this.customDataCalcGridGenericName + customDataCalcElement.elementId.toString(), 
                         customDataCalcElement.dataGrid.getGridInstance()));
                     this.domain.customElementGridComponents.set(customDataCalcElement.elementId, customDataCalcElement.dataGrid);
@@ -684,7 +684,7 @@ export class SfeInstructionsComponent extends ShopFloorExecutionCommonController
                 timeLapseElement.dataGrid = findDataGridByContainerName(this.domain.sfeTimeLapseInfoDataGridsOnInstruction, 
                     this.sfeTimeLapseInfoGridContainer + timeLapseElement.elementId.toString());
                 if (timeLapseElement.dataGrid) {
-                    this.sfeTimeLapseInfoGridHelper.set(timeLapseElement.elementId, new GridHelper(this.tipSharedService.dataService, 
+                    this.sfeTimeLapseInfoGridHelper.set(timeLapseElement.elementId, new GridHelper(this.tipSharedService.angularDataService, 
                         this.sfeTimeLapseInfoGridContainer + timeLapseElement.elementId.toString(), this.sfeTimeLapseInfoGridGenericName, 
                         timeLapseElement.dataGrid.getGridInstance()));
                 }

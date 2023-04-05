@@ -1,5 +1,5 @@
 import { AfterViewInit, Component, OnDestroy, OnInit, QueryList, ViewChild, ViewChildren } from "@angular/core";
-import { NotificationService } from "src/sm_client/app/common/notification/notification.svc";
+import { NotificationService } from "src/sm_client/app/common/notification/notification.service";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import { ComplaintHandlingDomain } from "../complaintHandling.domain";
 import { ComplaintHandlingService } from "../complaintHandling.service";
@@ -256,7 +256,7 @@ export class ChIdentificationComponent extends ComplaintHandlingCommonController
 
         this.activate();
 
-        this.tipSharedService.rootScope.$on('LANGUAGE_READY', function () {
+        this.subscribeToEventQueueService(this.tipSharedService.appDomain, 'LANGUAGE_READY', () => {
             self.vari = self.dataService.returnLanguage();
         });
 
@@ -286,7 +286,7 @@ export class ChIdentificationComponent extends ComplaintHandlingCommonController
     }
 
     ngAfterViewInit(): void {
-        this.traceBySerialGridHelper = new GridHelper(this.tipSharedService.dataService, this.traceBySerialGridContainer, this.traceBySerialGridGenericName,
+        this.traceBySerialGridHelper = new GridHelper(this.tipSharedService.angularDataService, this.traceBySerialGridContainer, this.traceBySerialGridGenericName,
             this.traceBySerialDataGrid.getGridInstance());
         if (this.domain.isFromChUIConfig && this.userData.isWebAdmin) {
             this.adminUiDrawer.handleAdminUIPaneOpenClose("CHIdentificationParentId", false);

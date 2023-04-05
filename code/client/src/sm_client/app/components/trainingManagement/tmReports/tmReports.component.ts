@@ -10,6 +10,7 @@ import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.ser
 import { GenericCodeMaintenanceHeaderButtonRowComponent } from '../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceHeaderButtonRow/genericCodeMaintenanceHeaderButtonRow.component';
 import { TmReportsService } from './tmReports.service';
 import { TmReportsCommonController } from './tmReportsCommon.controller';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 
 
 @Component({
@@ -18,19 +19,19 @@ import { TmReportsCommonController } from './tmReportsCommon.controller';
   })
 export class TmReports extends TmReportsCommonController implements OnInit, OnDestroy{
     tmReportsService: any;
-    dataService: DataService;
+    dataService: AngularDataService;
     vari: any[];
     domain: TmReportsDomain;
     uiRouter: UIRouter;
 	@ViewChild(GenericCodeMaintenanceHeaderButtonRowComponent) headerButtonRowComponent: GenericCodeMaintenanceHeaderButtonRowComponent;
 
-    constructor(tmReportsService: TmReportsService, dataService: DataService,
+    constructor(tmReportsService: TmReportsService,
         tmReportsDomain: TmReportsDomain, messageDialogBoxService: MessageDialogBoxService,
         uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super('tmReports',tmReportsService, dataService, messageDialogBoxService, uiRouter, tmReportsDomain, tipSharedService);
+        super('tmReports',tmReportsService, messageDialogBoxService, uiRouter, tmReportsDomain, tipSharedService);
 
         this.domain = tmReportsDomain;
-        this.dataService = dataService;
+        this.dataService = tipSharedService.angularDataService;
         this.userData = this.dataService.getUser().getUserData();
         this.vari = this.dataService.returnLanguage();
     }

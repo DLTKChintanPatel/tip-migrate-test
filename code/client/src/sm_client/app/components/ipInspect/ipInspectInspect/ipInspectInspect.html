@@ -17,7 +17,7 @@
         </div>
         <div class="row" [hidden]="instructionsExpanded || resultRemarksExpanded">
             <div class="col-xs-12">
-                <tip-grid-angular
+                <tip-grid
                     #ipInspectInspectionGrid
                     [gridContainer]= "ipInspectInspectionGridContainer"
                     [gridConfig]= "ipInspectInspectionGridConfig"
@@ -33,7 +33,7 @@
                         {templateName: 'gdtPrimaryTemplate', template: gdtPrimaryTemplate},
                     ]"
                     >
-                </tip-grid-angular>
+                </tip-grid>
             </div>
         </div>
         <div style="display: flex; justify-content: center;" [hidden]="instructionsExpanded || resultRemarksExpanded">
@@ -162,14 +162,14 @@
             </div>
             <div class="modal-body">
                 <div class="row margin-btn-rows">
-                     <tip-grid-angular
+                     <tip-grid
                          #ipFaiDetailGrid
                         [gridContainer]= "ipFaiDetailGridContainer"
                         [gridConfig]= "ipFaiDetailGridConfig"
                         [results]= "ipFaiDetailGridData"
                         [lang]= "vari[0]"
                         >
-                    </tip-grid-angular>
+                    </tip-grid>
                 </div>
                 <div class="row margin-btn-rows">
                     <div class="slimAttachmentBar col-md-12 col-sm-12" id="faiTextArea" >
@@ -353,13 +353,13 @@
 
             </div>
             <div class="modal-body">
-                 <tip-grid-angular
+                 <tip-grid
                      #customDataCalcGrid
                      [gridContainer]="customDataCalcGridContainer"
                      [gridConfig]="customDataCalcGridConfig"
                      [results]="customDataCalcGridData"
                      [lang]= "vari[0]"
-                 ></tip-grid-angular>
+                 ></tip-grid>
             </div>
             <div class="modal-footer">
             </div>

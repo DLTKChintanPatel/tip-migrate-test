@@ -3,9 +3,6 @@
 import $log from 'hlog';
 import lodash from 'lodash';
 
-import GridController from '../../grid/grid.controller';
-import { getGridInstance, gridDoubleClick, getToolBarConfig,
-    initGridStateStoring, getAllSortOptions } from '../../grid/grid.controller';
 import { openAssetNumberFindForm } from '../../common/assetNumberFindForm/assetNumberFindForm.controller';
 import { runClockOn } from '../../common/sfeClock/sfeClock.controller';
 import { AfterViewInit, Component, ElementRef, OnDestroy, OnInit, ViewChild } from '@angular/core';
@@ -21,7 +18,7 @@ import { isNullOrUndefined, objectIsEmpty } from 'src/sm_client/app/utils/object
 import { AssetNumberFindFormComponent } from '../../common/findFormAngular/assetNumberFindForm/assetNumberFindForm.component';
 import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
 import { TipGridDataSource } from '../../tipBasicComponents/grid/gridDataSource.util';
-import { GridComponent } from '../../tipBasicComponents/grid/grid.component';
+import { GridComponent, gridDoubleClick } from '../../tipBasicComponents/grid/grid.component';
 import { GridHelper } from '../../tipBasicComponents/grid/gridHelper.util';
 import { QueryBuilderQueryType, QueryParamsType, QuerySourceType } from '../../tipBasicComponents/query-builder/query-builder.types';
 import DataSource from 'devextreme/data/data_source';
@@ -419,7 +416,7 @@ export class TcList extends TraceableConfigurationCommonController  implements O
                     if (message) {
                         this.warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
                         //angular.element('#warningMessageTcList').modal('show');
-                        this.tipSharedService.messageDialogBoxAngularService.show(this.warningMessage,this.enums.MESSAGE_DIALOG_BOX.OK);
+                        this.tipSharedService.messageDialogBoxService.show(this.warningMessage,this.enums.MESSAGE_DIALOG_BOX.OK);
                         this.domain.tcList = [];
                         this.loadMapSource();
                     } else {
@@ -441,7 +438,7 @@ export class TcList extends TraceableConfigurationCommonController  implements O
                     let message = data.message;
                     if (message && !this.isMessageTypeInfo(message, data.messageType)) {
                         this.warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
-                        this.tipSharedService.messageDialogBoxAngularService.show(this.warningMessage,this.enums.MESSAGE_DIALOG_BOX.OK);
+                        this.tipSharedService.messageDialogBoxService.show(this.warningMessage,this.enums.MESSAGE_DIALOG_BOX.OK);
                     } else {
                         this.domain.tcList = data.tcList;
                         this.domain.tcSelectedRow = {};

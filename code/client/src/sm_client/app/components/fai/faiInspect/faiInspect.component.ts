@@ -6,7 +6,7 @@ import { Component, OnDestroy, OnInit, ViewChild, AfterViewInit, ViewChildren, Q
 import { FaiCommonController } from '../faiCommon.controller';
 import { FaiService } from '../fai.service';
 import { FaiDomain } from '../fai.domain';
-import { NotificationService } from 'src/sm_client/app/common/notification/notification.svc';
+import { NotificationService } from 'src/sm_client/app/common/notification/notification.service';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { TipAttachmentBarComponent, TipAttachmentSettings } from '../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
 import { dateToFrmtDateDetailed } from "src/sm_client/app/utils/dateUtils";
@@ -932,7 +932,7 @@ export class FaiInspectComponent extends FaiCommonController implements OnInit, 
     }
 
     showWarningDialogOk(message: string) {
-        this.tipSharedService.messageDialogBoxAngularService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
+        this.tipSharedService.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
             this.warningClickOk();
             return;
         })

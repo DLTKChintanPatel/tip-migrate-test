@@ -1171,7 +1171,7 @@ class DataService {
         window.localStorage.removeItem('loginIdModify');
         window.localStorage.removeItem('ncNumber');
         if (sync) { //Force the call to be a synchronous call to server to workaround the page closing.  Used on onbeforeUnload event.
-            this.doSyncPut('j_spring_security_logout', {});
+            return this.doSyncPut('j_spring_security_logout', {});
         } else {
             return this.doPut('j_spring_security_logout', {});
         }

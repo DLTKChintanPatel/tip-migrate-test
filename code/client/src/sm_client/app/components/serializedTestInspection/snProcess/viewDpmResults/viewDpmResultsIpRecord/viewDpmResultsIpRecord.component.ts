@@ -9,7 +9,7 @@ import BaseComponentController from "src/sm_client/app/components/baseComponent.
 import lodash from "lodash";
 import { TipGridConfig } from "src/sm_client/app/components/tipBasicComponents/grid/grid.types";
 import { GridComponent } from "src/sm_client/app/components/tipBasicComponents/grid/grid.component";
-import { MessageDialogBoxAngularService } from "src/sm_client/app/components/messageDialogBoxAngular/messageDialogBoxAngular.service";
+import MessageDialogBoxService from "src/sm_client/app/components/messageDialogBox/messageDialogBox.service";
 import { MESSAGE_DIALOG_BOX } from "src/sm_client/app/components/common/enums-angular";
 import { IpRecordsByDpmSnRequestDTO } from "src/sm_client/app/common/dataservice/dto/ipRecordsByDpmSnRequestDTO.model";
 import { IpRecord } from "src/sm_client/app/common/dataservice/domain/ipRecord.model";
@@ -24,7 +24,7 @@ export class ViewDpmResultsIpRecord extends BaseComponentController implements O
     viewDpmResultsIpRecordService: ViewDpmResultsIpRecordService;
     dataService: DataService;
     domain: ViewDpmResultsDomain;
-    messageDialogBoxAngularService: MessageDialogBoxAngularService;
+    messageDialogBoxService: MessageDialogBoxService;
     uiRouter: UIRouter;
     vari: any[];
     viewDpmResultsIpRecordGridContainer: string;
@@ -35,12 +35,12 @@ export class ViewDpmResultsIpRecord extends BaseComponentController implements O
     gridHelper: GridHelper;
 
     constructor(viewDpmResultsIpRecordService: ViewDpmResultsIpRecordService, dataService: DataService, viewDpmResultsDomain: ViewDpmResultsDomain,
-                messageDialogBoxAngularService: MessageDialogBoxAngularService, uiRouter: UIRouter, tipSharedService: TipSharedService) {
+                messageDialogBoxService: MessageDialogBoxService, uiRouter: UIRouter, tipSharedService: TipSharedService) {
         super("viewDpmResultsIpRecord", dataService, uiRouter, viewDpmResultsDomain, tipSharedService);
         this.viewDpmResultsIpRecordService = viewDpmResultsIpRecordService;
         this.dataService = dataService;
         this.domain = viewDpmResultsDomain;
-        this.messageDialogBoxAngularService = messageDialogBoxAngularService;
+        this.messageDialogBoxService = messageDialogBoxService;
         this.uiRouter = uiRouter;
         this.vari = this.dataService.languageObject;
         this.viewDpmResultsIpRecordGridContainer = this.enums.GRID_CONTAINERS_GENERIC_NAMES.VIEW_DPM_RESULTS_IP_RECORD_LIST_GRID_CONTAINER;
@@ -96,7 +96,7 @@ export class ViewDpmResultsIpRecord extends BaseComponentController implements O
             this.viewDpmResultsIpRecordService.getInspectionRecordsList(params).subscribe(data =>{
                 if (data.message) {
                     this.warningMessage = data.message;
-                    this.messageDialogBoxAngularService.show(this.warningMessage, MESSAGE_DIALOG_BOX.OK);
+                    this.messageDialogBoxService.show(this.warningMessage, MESSAGE_DIALOG_BOX.OK);
                 } else {
                     this.viewDpmResultsIpRecord = data.ipRecordList || [];
                 }

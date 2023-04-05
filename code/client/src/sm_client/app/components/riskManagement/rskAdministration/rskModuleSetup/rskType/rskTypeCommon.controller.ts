@@ -9,8 +9,8 @@ import { MESSAGE_DIALOG_BOX } from 'src/sm_client/app/components/common/enums-an
 import dxDataGrid from 'devextreme/ui/data_grid';
 import { GNotificationTemplate } from 'src/sm_client/app/common/dataservice/domain/gNotificationTemplate.model';
 import { GetNotificationTemplateRequestDTO } from 'src/sm_client/app/common/dataservice/dto/getNotificationTemplateRequestDTO.model';
-import { LocalizationService } from 'src/sm_client/app/common/localizationServiceAngular/localizationService';
-import { LocalizationServiceType } from 'src/sm_client/app/common/localizationServiceAngular/localizationService.type';
+import { LocalizationService } from 'src/sm_client/app/common/localizationService/localizationService';
+import { LocalizationServiceType } from 'src/sm_client/app/common/localizationService/localizationService.type';
 
 export class RskTypeCommonController extends BaseComponentController {
     templateList: GNotificationTemplate[];
@@ -64,7 +64,7 @@ export class RskTypeCommonController extends BaseComponentController {
     }
 
     showMessage(message: string, decision: string): Promise<string> {
-        return this.tipSharedService.messageDialogBoxAngularService.show(this.getVariMessage(message), decision);
+        return this.tipSharedService.messageDialogBoxService.show(this.getVariMessage(message), decision);
     }
 
     setAccess(): void {

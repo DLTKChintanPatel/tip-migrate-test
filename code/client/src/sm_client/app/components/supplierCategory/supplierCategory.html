@@ -470,13 +470,13 @@
                                     <label class="sr-cat-header-fontsize wrap-lablel" style="width:105px" attr.title="{{vari[0].SCALE_FACTOR}}" (focus)="helpModalListener(vari[0].SCALE_FACTOR, 'Scale_Factors', '02a1cf8edbe4b78dfeeb122dc9b28a330f103c0eb691e61a11f4b9f6fce64034:57')" >{{vari[0].SCALE_FACTOR}}</label>
                                     <hr class="sqm-hr">
                                 </div>
-                            <tip-grid-angular #recDeliveryGrid
+                            <tip-grid #recDeliveryGrid
                                 [gridContainer]="recDeliveryGridContainer"
                                 [gridConfig]="recDeliveryScaleGridConfig"
                                 [results]="recDeliveryScaleData"
                                 [stateGenericName]="recDeliveryGridGenericName"
                                 [lang]="vari[0]">
-                            </tip-grid-angular>
+                            </tip-grid>
                             </div>
                         </div>
                         </div>
@@ -503,14 +503,14 @@
                     <label class="sr-cat-header-fontsize wrap-lablel" style="width:200px" attr.title="{{vari[0].DISPOSITION_SCALE_FACTORS}}">{{vari[0].DISPOSITION_SCALE_FACTORS}}</label>
                     <hr class="sqm-hr">
                     <label attr.title="{{vari[0].USE_NC_DISPOSITION_SCALE_FACTORS}}" ><input type="checkbox" class="sqm-checkbox" [(ngModel)]="useNcScales" tipTrueFalseValue trueValue ="T" falseValue ="F" [disabled]="domain.isSrSetupReadOnly" (ngModelChange)="updateField()" (focus)="helpModalListener(vari[0].USE_NC_DISPOSITION_SCALE_FACTORS, 'Use_NC_Scales_for_Calculations', '02a1cf8edbe4b78dfeeb122dc9b28a330f103c0eb691e61a11f4b9f6fce64034:58')"/>{{vari[0].USE_NC_DISPOSITION_SCALE_FACTORS}}</label>
-                    <tip-grid-angular #ncScaleGrid
+                    <tip-grid #ncScaleGrid
                         [gridContainer]="ncScaleGridContainer"
                         [gridConfig]="ncScaleGridConfig"
                         [results]="ncScaleData"
                         [stateGenericName]="ncScaleGridGenericName"
                         [gridHelper]="ncScaleGridHelper"
                         [lang]="vari[0]">
-                    </tip-grid-angular>
+                    </tip-grid>
                 </div>
                 <div class="col-md-7 col-sm-12"> 
                     <div class="row">
@@ -821,14 +821,14 @@
                                     <label class="sr-cat-header-fontsize wrap-lablel" style="width:100px;" attr.title="{{vari[0].SCALE_FACTOR}}" (focus)="helpModalListener(vari[0].SCALE_FACTOR, 'Scale_Factors', '02a1cf8edbe4b78dfeeb122dc9b28a330f103c0eb691e61a11f4b9f6fce64034:102')" >{{vari[0].SCALE_FACTOR}}</label>
                                     <hr class="sqm-hr">
                                 </div>
-                            <tip-grid-angular #poDeliveryGrid
+                            <tip-grid #poDeliveryGrid
                                 [gridContainer]="poDeliveryGridContainer"
                                 [gridConfig]="poDeliveryGridConfig"
                                 [results]="poDeliveryScaleData"
                                 [stateGenericName]="poDeliveryGridGenericName"
                                 [gridHelper]="poDeliveryGridHelper"
                                 [lang]="vari[0]">
-                            </tip-grid-angular>
+                            </tip-grid>
                             </div>
                         </div>
                         </div>
@@ -855,14 +855,14 @@
                     </div>
                     <div class="row">
                         <div class="col-sm-12 col-md-12">
-                         <tip-grid-angular #qicWeightsGrid
+                         <tip-grid #qicWeightsGrid
                             [gridContainer]="qicWeightsGridContainer"
                             [gridConfig]="qicWeightsGridConfig"
                             [results]="qicWeightsData"
                             [stateGenericName]="qicWeightsGridGenericName"
                             [gridHelper]="qicWeightsGridHelper"
                             [lang]="vari[0]">
-                        </tip-grid-angular>
+                        </tip-grid>
                         </div>
                     </div>
                     <div style="float:right" class="equal-margin">
@@ -911,7 +911,7 @@
     <div id="history" class="tabcontent white-bk" [hidden]="uiConfigTabActive">
         <div class="row equal-margin">   
             <div class="col-md-12 col-sm-12">
-                <tip-grid-angular #historyGrid
+                <tip-grid #historyGrid
                     [gridContainer]="historyGridContainer"
                     [gridConfig]="historyGridConfig"
                     [results]="historyGridData"
@@ -924,7 +924,7 @@
                         {templateName: 'defaultInternalContact2ViewTemplate', template: defaultInternalContact2ViewTemplate},
                     ]"
                     [lang]="vari[0]">
-                </tip-grid-angular>
+                </tip-grid>
             </div>
         </div>
         <div class="row equal-margin">
@@ -974,14 +974,14 @@
     <div id="list" class="tabcontent white-bk" style="padding:20px" [hidden]="uiConfigTabActive">
         <div class="row equal-margin">   
             <div class="col-md-12 col-sm-12">
-                <tip-grid-angular #categoryListGrid
+                <tip-grid #categoryListGrid
                     [gridContainer]="categoryListGridContainer"
                     [gridConfig]="categoryListGridConfig"
                     [results]="domain.originalCategoryListGridData"
                     [stateGenericName]="categoryListGridGenericName"
                     [gridHelper]="categoryListGridHelper"
                     [lang]="vari[0]">
-                </tip-grid-angular>
+                </tip-grid>
             </div>
         </div>
     </div>

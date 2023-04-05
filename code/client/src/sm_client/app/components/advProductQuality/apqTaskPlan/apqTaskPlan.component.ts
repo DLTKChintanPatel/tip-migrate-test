@@ -3,7 +3,7 @@ import { UIRouter } from "@uirouter/core";
 import lodash from "lodash";
 import $log from 'hlog';
 import DataService from "src/sm_client/app/common/dataservice/dataService";
-import { NotificationService } from "src/sm_client/app/common/notification/notification.svc";
+import { NotificationService } from "src/sm_client/app/common/notification/notification.service";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import { GridComponent } from "../../tipBasicComponents/grid/grid.component";
 import { TipGridConfig } from "../../tipBasicComponents/grid/grid.types";

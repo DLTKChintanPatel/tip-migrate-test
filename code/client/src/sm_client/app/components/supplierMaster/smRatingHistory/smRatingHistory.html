@@ -2,7 +2,7 @@
     <div id="SMRatingHistoryParentId" class="white-bk" *ngIf="!showRatingHistoryDetailView">
         <div class="row">
         </div>
-        <tip-grid-angular
+        <tip-grid
             #smRatingHistoryGrid
             [gridContainer]="smRatingHistoryGridContainer" 
             [gridConfig]="smRatingHistoryGridConfig"
@@ -10,7 +10,7 @@
             [stateGenericName]="smRatingHistGenericName" 
             [gridHelper]="smRatingHistoryGridHelper"
             [lang]="vari[0]">
-        </tip-grid-angular>  
+        </tip-grid>  
         <div style="clear: both;"></div>
     </div>
 

@@ -16,6 +16,7 @@ import { GRID_CONTAINERS_GENERIC_NAMES } from 'src/sm_client/app/components/comm
 import { GInspSkillLevel } from 'src/sm_client/app/common/dataservice/domain/gInspSkillLevel.model';
 import { TmSkillLevelCommonController } from '../tmSkillLevelCommonController';
 import { TmSkillLevelService } from '../tmSkillLevel.service';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 
 @Component({
 	selector: 'tm-skill-level-list',
@@ -24,7 +25,7 @@ import { TmSkillLevelService } from '../tmSkillLevel.service';
 export class TmSkillLevelList extends TmSkillLevelCommonController implements OnInit, OnDestroy, AfterViewInit {
     tmSkillLevelListService: TmSkillLevelListService;
     domain: TmSkillLevelDomain;
-    dataService: DataService;
+    dataService: AngularDataService;
     vari: any[];
     gridInfo: CodeMaintenanceGridInfo<GInspSkillLevel> = {};
     @ViewChild(GenericCodeMaintenanceListComponent) codeMaintenanceListComponent: GenericCodeMaintenanceListComponent;
@@ -40,7 +41,7 @@ export class TmSkillLevelList extends TmSkillLevelCommonController implements On
         this.gridInfo.gridGenericName = GRID_CONTAINERS_GENERIC_NAMES.TM_SKILL_LEVEL_LIST_GENERIC_NAME;
 
         this.domain = tmSkillLevelDomain;
-        this.dataService = tipSharedService.dataService;
+        this.dataService = tipSharedService.angularDataService;
 
         this.vari = this.dataService.languageObject;
     }

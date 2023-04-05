@@ -83,10 +83,10 @@ export class LoginIdListComponent extends LoginIdCommonController implements OnI
     }
 
     ngAfterViewInit(): void {
-        this.gridHelper = new GridHelper(this.tipSharedService.dataService, this.loginIdListGridContainer, this.loginIdListGenericName, this.dataGrid.getGridInstance());
+        this.gridHelper = new GridHelper(this.tipSharedService.angularDataService, this.loginIdListGridContainer, this.loginIdListGenericName, this.dataGrid.getGridInstance());
         this.loginIdListGridConfig = this.listGetGridConfig();
 
-        this.pivotGridHelper = new TipPivotGridHelper(this.tipSharedService.dataService, this.pivotGridContainer, this.pivotGridGenericName, this.pivotGridComponent.getPivotInstance());
+        this.pivotGridHelper = new TipPivotGridHelper(this.tipSharedService.angularDataService, this.pivotGridContainer, this.pivotGridGenericName, this.pivotGridComponent.getPivotInstance());
         this.pivotGridConfig = this.setPivotGridConfig();
     
     }
