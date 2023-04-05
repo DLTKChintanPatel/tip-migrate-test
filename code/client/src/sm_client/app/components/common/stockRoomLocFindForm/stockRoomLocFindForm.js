@@ -11,7 +11,7 @@ import stockRoomLocFindFormComponent from './stockRoomLocFindForm.component';
 import infoDrilldownForm from '../../common/infoDrilldownForm/infoDrilldownForm';
 
 let stockRoomLocFindFormModule = angular.module('stockroomlocfindform', [
-    'ui.router', 'ui.bootstrap', 'app.common', 'ui.sortable', 'attachmentBar', 'documentBar', 'infodrilldownform'
+    'ui.router', 'ui.bootstrap', 'app.common', 'ui.sortable', 'attachmentBar', 'documentBar', infoDrilldownForm.name
 ])
     .directive('tipstockroomlocfindform', stockRoomLocFindFormComponent);
 

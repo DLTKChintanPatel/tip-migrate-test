@@ -1,5 +1,5 @@
 import { Ng2StateDeclaration } from "@uirouter/angular";
-import { TcDetail } from "../../../traceableConfigurationAngular/tcDetail/tcDetail.component";
+import { TcDetail } from "../../../traceableConfiguration/tcDetail/tcDetail.component";
 
 export const sfeTcDetailState: Ng2StateDeclaration = {
   name: 'app.shopfloorexecution.sfetraceableconfiguration.sfetcdetail',

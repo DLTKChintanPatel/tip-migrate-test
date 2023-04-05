@@ -19,7 +19,7 @@ import spcPastResultDetailsStandalone from '../../statisticalProcessControl/spcP
 // import PartNumberFindForm from '../../../common/partNumberFindForm/partNumberFindForm';
 
 let ipInspectResult = angular.module('ipinspectresult', [
-    'ui.router', 'dx', 'ngSanitize', 'app.common', 'grid', 'infodrilldownform', MemoTextFindForm.name, spcPastResultDetailsStandalone.name, uidForm.name
+    'ui.router', 'dx', 'ngSanitize', 'app.common', 'grid', infoDrilldownForm.name, MemoTextFindForm.name, spcPastResultDetailsStandalone.name, uidForm.name
 ])
     .config(($stateProvider, $urlRouterProvider)=>{
         $urlRouterProvider.otherwise('/');

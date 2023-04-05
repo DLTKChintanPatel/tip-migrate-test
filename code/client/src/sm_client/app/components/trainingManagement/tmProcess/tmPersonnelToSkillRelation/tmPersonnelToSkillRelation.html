@@ -1,11 +1,12 @@
+<!-- ignore-html-conversion -->
 <div class="page-bar">
     <ul class="page-breadcrumb">
         <li>
-            <a ui-sref="app.dashboard">{{vm.vari[0].HOME}}</a>
+            <a uiSref="app.dashboard">{{vari[0].HOME}}</a>
             <i class="fa fa-circle"></i>
         </li>
         <li>
-            <a ui-sref="app.trainingmanagement.tmpersonneltoskillrelation.tmpersonneltoskillrelationlist">{{vm.vari[0].PERSONNEL_TO_SKILL_RELATION}}</a>
+            <a uiSref="app.trainingmanagement.tmpersonneltoskillrelation.tmpersonneltoskillrelationlist">{{vari[0].PERSONNEL_TO_SKILL_RELATION}}</a>
         </li>
     </ul>
 </div>
@@ -15,57 +16,62 @@
         <div class="col-md-7 col-sm-12">
             <div class="row margin-btn-rows">
                 <div class="col-md-3 col-sm-6">
-                    <label >{{ vm.vari[0].LOGIN_ID}}</label>
+                    <label >{{ vari[0].LOGIN_ID}}</label>
                 </div>
                 <div class="col-md-3 col-sm-6 ">
-                    <input type="text" ng-model="vm.domain.selectedListRow.loginId" class="form-control" ng-disabled="true" name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].LOGIN_ID, 'Login_ID', 'bae03b7eab1ba9f8b2dc722e01b56b3fdf948f6de913fc0a911147512c59c6d0:0')">
+                    <input type="text" [(ngModel)]="domain.selectedListRow.loginId" class="form-control" [disabled]="true" name="none" autocomplete="off" 
+                        (focus)="helpModalListener(vari[0].LOGIN_ID, 'Login_ID', 'bae03b7eab1ba9f8b2dc722e01b56b3fdf948f6de913fc0a911147512c59c6d0:0')">
                 </div>
                 <div class="col-md-3 col-sm-6">
-                    <label >{{ vm.vari[0].PERSONNEL_ID}}</label>
+                    <label >{{ vari[0].PERSONNEL_ID}}</label>
                 </div>
                 <div class="col-md-3 col-sm-6 ">
-                    <input type="text" ng-model="vm.domain.selectedListRow.personnelId" class="form-control" ng-disabled="true" name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].PERSONNEL_ID, 'Personnel_ID', 'bae03b7eab1ba9f8b2dc722e01b56b3fdf948f6de913fc0a911147512c59c6d0:1')">
+                    <input type="text" [(ngModel)]="domain.selectedListRow.personnelId" class="form-control" [disabled]="true" name="none" autocomplete="off" 
+                        (focus)="helpModalListener(vari[0].PERSONNEL_ID, 'Personnel_ID', 'bae03b7eab1ba9f8b2dc722e01b56b3fdf948f6de913fc0a911147512c59c6d0:1')">
                 </div>
             </div>
             <div class="row margin-btn-rows">
                 <div class="col-md-3 col-sm-6">
-                    <label >{{ vm.vari[0].SUPERVISOR}}</label>
+                    <label >{{ vari[0].SUPERVISOR}}</label>
                 </div>
                 <div class="col-md-3 col-sm-6 ">
-                    <input type="text" ng-model="vm.domain.selectedListRow.supervisor" class="form-control" ng-disabled="true" name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].SUPERVISOR, 'Supervisor', 'bae03b7eab1ba9f8b2dc722e01b56b3fdf948f6de913fc0a911147512c59c6d0:2')">
+                    <input type="text" [(ngModel)]="domain.selectedListRow.supervisor" class="form-control" [disabled]="true" name="none" autocomplete="off" 
+                        (focus)="helpModalListener(vari[0].SUPERVISOR, 'Supervisor', 'bae03b7eab1ba9f8b2dc722e01b56b3fdf948f6de913fc0a911147512c59c6d0:2')">
                 </div>
                 <div class="col-md-3 col-sm-6">
-                    <label >{{ vm.vari[0].BUSINESS_UNIT}}</label>
+                    <label >{{ vari[0].BUSINESS_UNIT}}</label>
                 </div>
                 <div class="col-md-3 col-sm-6 ">
-                    <input type="text" ng-model="vm.domain.selectedListRow.businessUnit" class="form-control" ng-disabled="true" name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].BUSINESS_UNIT, 'Business_Unit', 'bae03b7eab1ba9f8b2dc722e01b56b3fdf948f6de913fc0a911147512c59c6d0:3')">
+                    <input type="text" [(ngModel)]="domain.selectedListRow.businessUnit" class="form-control" [disabled]="true" name="none" autocomplete="off" 
+                        (focus)="helpModalListener(vari[0].BUSINESS_UNIT, 'Business_Unit', 'bae03b7eab1ba9f8b2dc722e01b56b3fdf948f6de913fc0a911147512c59c6d0:3')">
                 </div>
             </div>
             <div class="row margin-btn-rows">
                 <div class="col-md-3 col-sm-6">
-                    <label >{{ vm.vari[0].NAME}}</label>
+                    <label >{{ vari[0].NAME}}</label>
                 </div>
                 <div class="col-md-3 col-sm-6 ">
-                    <input type="text" ng-model="vm.domain.selectedListRow.firstname" class="form-control" ng-disabled="true" name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].NAME, 'Name', 'bae03b7eab1ba9f8b2dc722e01b56b3fdf948f6de913fc0a911147512c59c6d0:4')">
+                    <input type="text" [(ngModel)]="domain.selectedListRow.firstname" class="form-control" [disabled]="true" name="none" autocomplete="off" 
+                        (focus)="helpModalListener(vari[0].NAME, 'Name', 'bae03b7eab1ba9f8b2dc722e01b56b3fdf948f6de913fc0a911147512c59c6d0:4')">
                 </div>
                 <div class="col-md-3 col-sm-6 ">
-                    <input type="text" ng-model="vm.domain.selectedListRow.lastname" class="form-control" ng-disabled="true" name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].NAME, 'Name', 'bae03b7eab1ba9f8b2dc722e01b56b3fdf948f6de913fc0a911147512c59c6d0:5')">
+                    <input type="text" [(ngModel)]="domain.selectedListRow.lastname" class="form-control" [disabled]="true" name="none" autocomplete="off" 
+                        (focus)="helpModalListener(vari[0].NAME, 'Name', 'bae03b7eab1ba9f8b2dc722e01b56b3fdf948f6de913fc0a911147512c59c6d0:5')">
                 </div>
             </div>
         </div>
         <div class=" col-md-5  col-sm-12">
             <div class="row margin-btn-rows">
                 <div class="col-md-12 col-sm-12">
-                            <!-- ||  vm.domain.selectedListRow.rstatus == 'I' || !vm.domain.selectedListRow || !(vm.domain.selectedListRow.typeRev > 0) || vm.domain.selectedListRow.businessUnit != vm.userData.businessUnit -->
-                    <button class="btn" title="Beginning" ng-disabled="!vm.allowPrev()" ng-click="vm.firstRecord()"><i class="glyphicon glyphicon-step-backward noMargin"></i></button>
-                    <button class="btn" title="Back" ng-disabled="!vm.allowPrev()" ng-click="vm.prevRecord()"><i class="glyphicon glyphicon-backward noMargin"></i></button>
-                    <button class="btn" title="Forward" ng-disabled="!vm.allowNext()" ng-click="vm.nextRecord()"><i class="glyphicon glyphicon-forward noMargin"></i></button>
-                    <button class="btn" title="End"  ng-disabled="!vm.allowNext()" ng-click="vm.lastRecord()"><i class="glyphicon glyphicon-step-forward noMargin"></i></button>
+                    <button class="btn" title="Beginning" [disabled]="!allowPrev()" (click)="firstRecord()"><i class="glyphicon glyphicon-step-backward noMargin"></i></button>
+                    <button class="btn" title="Back" [disabled]="!allowPrev()" (click)="prevRecord()"><i class="glyphicon glyphicon-backward noMargin"></i></button>
+                    <button class="btn" title="Forward" [disabled]="!allowNext()" (click)="nextRecord()"><i class="glyphicon glyphicon-forward noMargin"></i></button>
+                    <button class="btn" title="End" [disabled]="!allowNext()" (click)="lastRecord()"><i class="glyphicon glyphicon-step-forward noMargin"></i></button>
                     <!-- <button class="btn" title="New" ng-click="vm.createNewRecord()" ng-disabled="!vm.checkSaveDataFlag()  || vm.domain.accessType !='E' || vm.domain.selectedListRow.rstatus == 'I'" ><i class="glyphicon glyphicon-plus noMargin"></i></button>
                     <button class="btn" title="Delete" ng-click="vm.deleteWarning()"  ng-disabled="vm.domain.deleteDisable || vm.domain.accessType !='E' ||vm.domain.selectedListRow.rstatus == 'I' || !vm.domain.selectedListRow || vm.domain.selectedListRow.riMasterPk == 0" ><i class="glyphicon glyphicon-minus noMargin"></i></button>
                     <button class="btn" title="Save" ng-click="vm.saveDataToDb(false, false)" ng-disabled="vm.checkSaveDataFlag() || vm.domain.accessType !='E' || vm.domain.selectedListRow.rstatus == 'I'" ><i class="glyphicon glyphicon-ok noMargin"></i></button>
                     <button class="btn" title="Cancel" ng-mousedown="vm.cancelEdit()" ng-disabled="vm.checkSaveDataFlag() || vm.domain.accessType !='E' || vm.domain.selectedListRow.rstatus == 'I'" ><i class="glyphicon glyphicon-remove noMargin"></i></button>                      
-                    <button class="btn btn-md" title="Reactivate" ng-click="vm.saveDataToDb(false, true)" ng-hide="vm.domain.selectedListRow.rstatus != 'I' || vm.domain.accessType !='E' " >{{vm.vari[0].REACTIVATE}}</button>                       -->
+                    <button class="btn btn-md" title="Reactivate" ng-click="vm.saveDataToDb(false, true)" ng-hide="vm.domain.selectedListRow.rstatus != 'I' || vm.domain.accessType !='E' " >{{vm.vari[0].REACTIVATE}}</button> -->
                 </div>
             </div>
         </div>
@@ -74,22 +80,22 @@
     
 <div class="Header-drawable-wrapper">
     <ul class="nav nav-tabs" role="tablist">
-        <!--<li id="riMasterQuery" role="presentation" ui-sref-active="active" style="max-width:10em">
-            <a id="tab_1" ng-attr-title="{{vm.vari[0].QUERY}}" class="inner_tab wrap-lablel" ui-sref="app.trainingmanagement.tmpersonneltoskillrelation.tmpersonneltoskillrelationquery" aria-controls="tab_disposition"
+        <!--<li id="riMasterQuery" role="presentation" uiSrefActive="active" style="max-width:10em">
+            <a id="tab_1" attr.title="{{vari[0].QUERY}}" class="inner_tab wrap-lablel" uiSref="app.trainingmanagement.tmpersonneltoskillrelation.tmpersonneltoskillrelationquery" aria-controls="tab_disposition"
                 role="tab">
-                {{vm.vari[0].QUERY}}
+                {{vari[0].QUERY}}
             </a>
         </li>-->
-        <li id="riMasterList" role="presentation" ui-sref-active="active" style="max-width:10em">
-            <a id="tab_2" ng-attr-title="{{vm.vari[0].PERSONNEL_LIST}}" class="inner_tab wrap-lablel" ui-sref="app.trainingmanagement.tmpersonneltoskillrelation.tmpersonneltoskillrelationlist" aria-controls="tab_disposition"
+        <li id="riMasterList" role="presentation" uiSrefActive="active" style="max-width:10em">
+            <a id="tab_2" attr.title="{{vari[0].PERSONNEL_LIST}}" class="inner_tab wrap-lablel" uiSref="app.trainingmanagement.tmpersonneltoskillrelation.tmpersonneltoskillrelationlist" aria-controls="tab_disposition"
                 role="tab">
-                {{vm.vari[0].PERSONNEL_LIST}}
+                {{vari[0].PERSONNEL_LIST}}
             </a>
         </li>
-        <li id="riMasterSkipLot" role="presentation" ui-sref-active="active" style="max-width:18em">
-            <a id="tab_3" ng-attr-title="{{vm.vari[0].SKILLS_RELATION}}" class="inner_tab wrap-lablel" ui-sref="app.trainingmanagement.tmpersonneltoskillrelation.tmskillrelationlist" aria-controls="tab_disposition"
+        <li id="riMasterSkipLot" role="presentation" uiSrefActive="active" style="max-width:18em">
+            <a id="tab_3" attr.title="{{vari[0].SKILLS_RELATION}}" class="inner_tab wrap-lablel" uiSref="app.trainingmanagement.tmpersonneltoskillrelation.tmskillrelationlist" aria-controls="tab_disposition"
                 role="tab">
-                {{vm.vari[0].SKILLS_RELATION}}
+                {{vari[0].SKILLS_RELATION}}
             </a>
         </li>
     </ul>
@@ -103,10 +109,10 @@
     <div class="modal-dialog" role="document" style="margin-top: 160px;">
         <div class="modal-content">
             <div class="modal-body" style="white-space:pre-line;">
-                {{vm.warningMessage}}
+                {{warningMessage}}
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-primary" data-dismiss="modal" ng-attr-title="{{vm.vari[0].OK}}" ng-click="vm.preventWarningMessageClickOk()"><div class="fixed-length" >{{vm.vari[0].OK}}</div></button>
+                <button type="button" class="btn btn-primary" data-dismiss="modal" attr.title="{{vari[0].OK}}"><div class="fixed-length" >{{vari[0].OK}}</div></button>
             </div>
         </div>
     </div>
@@ -117,11 +123,11 @@
     <div class="modal-dialog" role="document" style="margin-top: 160px;">
         <div class="modal-content">
             <div class="modal-body" style="white-space:pre-line;">
-                {{vm.warningYesNoMessage}}
+                {{warningYesNoMessage}}
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-default" data-dismiss="modal" ng-attr-title="{{vm.vari[0].NO}}" ng-click="vm.softWarningMessageClickNo()"><div class="fixed-length" >{{vm.vari[0].NO}}</div></button>
-                <button type="button" class="btn btn-primary" data-dismiss="modal" ng-attr-title="{{vm.vari[0].YES}}" ng-click="vm.softWarningMessageClickYes()"><div class="fixed-length" >{{vm.vari[0].YES}}</div></button>
+                <button type="button" class="btn btn-default" data-dismiss="modal" attr.title="{{vari[0].NO}}"><div class="fixed-length" >{{vari[0].NO}}</div></button>
+                <button type="button" class="btn btn-primary" data-dismiss="modal" attr.title="{{vari[0].YES}}" (click)="softWarningMessageClickYes()"><div class="fixed-length" >{{vari[0].YES}}</div></button>
             </div>
         </div>
     </div>

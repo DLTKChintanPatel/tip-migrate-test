@@ -19,7 +19,7 @@ import { TipAttachmentBarModule } from "../../../tipBasicComponents/tip-attachme
 import { TipDownloadFileModule } from "../../../tipBasicComponents/tip-download-file/tip-download-file.module";
 import { TipQaUiModule } from "../../../tipBasicComponents/tip-qa-ui/tip-qa-ui.module";
 import { TipUiSortableModule } from "../../../tipBasicComponents/tip-ui-sortable/tip-ui-sortable.module";
-import { DeviceApprovalModule } from "../../../traceableConfigurationAngular/deviceApproval/deviceApproval.module";
+import { DeviceApprovalModule } from "../../../traceableConfiguration/deviceApproval/deviceApproval.module";
 import { sfeTcDetailState } from "./sfeTcDetail.state";
 
 @NgModule({

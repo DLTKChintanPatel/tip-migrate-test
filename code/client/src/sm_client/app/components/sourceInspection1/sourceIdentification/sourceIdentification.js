@@ -11,7 +11,7 @@ import sourceIdentificationService from './sourceIdentification.svc';
 import infoDrilldownForm from '../../common/infoDrilldownForm/infoDrilldownForm';
 
 let sourceIdentification = angular.module('sourceIdentification', [
-	'ui.router','dx','ngSanitize','app.common', 'grid', 'infodrilldownform'
+	'ui.router','dx','ngSanitize','app.common', 'grid', infoDrilldownForm.name
 ])
     .config(($stateProvider, $urlRouterProvider)=>{
         $urlRouterProvider.otherwise('/');

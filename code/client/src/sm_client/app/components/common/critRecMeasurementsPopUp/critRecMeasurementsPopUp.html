@@ -1,105 +1,105 @@
-
-<div class="modal2" id="critRecMeasurementPopUp" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+<!-- --ignore-html-conversion -->
+<div class="modal2" #critRecMeasurementPopUp id="critRecMeasurementPopUp" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
     <div class="modal-dialog" role="document" style="width: 75%;top:-60px">
         <div class="modal-content">
             <div class="modal-header">
-                <h5 class="modal-title text-center">{{vm.vari[0].RECORD_MEASUREMENT}}</h5>
+                <h5 class="modal-title text-center">{{vari[0].RECORD_MEASUREMENT}}</h5>
             </div>
             <div class="modal-body">
                 <div class="row">
                     <div class="col-md-6">
-                        <div style="height:400px;"> 
-                            <button class="btn btn-md btn-sm btn-default" ng-click="vm.zoomOut()" ng-disabled="vm.zoom <= 1"><i class="fa fa-search-minus noMargin"></i></button> 
-                            <button class="btn btn-md btn-sm btn-default" ng-click="vm.zoomIn()" ng-disabled=""><i class="fa fa-search-plus noMargin"></i></button>
+                        <div style="height:400px;">
+                            <button class="btn btn-md btn-sm btn-default" (click)="zoomOut()" [disabled]="zoom <= 1"><i class="fa fa-search-minus noMargin"></i></button>
+                            <button class="btn btn-md btn-sm btn-default" (click)="zoomIn()" [disabled]=""><i class="fa fa-search-plus noMargin"></i></button>
                             <!--image-->
-                            <div id="ipImageDiv" style='height:390px; overflow: hidden; width:100%'>
-                                <div id='ipInspectionImageDiv' style='display:inline-block;width:100%; height:inherit' > 
-                                    <img ng-src="data:image/*;base64,{{vm.attachment}}" id="ipInspectionImage" style="height:inherit;display: block; margin-left: auto;margin-right: auto; height: 300px;" />
+                            <div  #ipImageDiv id="ipImageDiv" style='height:390px; overflow: hidden; width:100%'>
+                                <div id='ipInspectionImageDiv' style='display:inline-block;width:100%; height:inherit' >
+                                    <img [src]="imageUrl" id="ipInspectionImage" style="height:inherit;display: block; margin-left: auto;margin-right: auto; height: 300px;" />
                                 </div>
                             </div>
                         </div>
                     </div>
                     <div class="col-md-6">
                         <div class="row">
-                            <label>{{vm.vari[0].MEASUREMENTS}}</label>
+                            <label>{{vari[0].MEASUREMENTS}}</label>
                         </div>
                         <div class="row">
                             <div class="col-sm-6">
-                                <label>{{vm.vari[0].X_DIM}}</label>
+                                <label>{{vari[0].X_DIM}}</label>
                             </div>
                             <div class="col-sm-6">
-                                <label>{{vm.vari[0].Y_DIM}}</label>
-                            </div>
-                        </div>
-                        <div class="row">
-                            <div class="col-sm-6">
-                                <div class="col-sm-5">
-                                    <label>{{vm.vari[0].MIN}}:</label>
-                                </div>
-                                <div class="col-sm-7">
-                                    <input type="text" size="10" validate-number ng-model="vm.charDimData.dimXMin" readonly/>
-                                </div>
-                            </div>
-                            <div class="col-sm-6">
-                                <div class="col-sm-5">
-                                    <label>{{vm.vari[0].MIN}}:</label>
-                                </div>
-                                <div class="col-sm-7">
-                                    <input type="text" size="10" validate-number ng-model="vm.charDimData.dimYMin" readonly/>
-                                </div>
+                                <label>{{vari[0].Y_DIM}}</label>
                             </div>
                         </div>
                         <div class="row">
                             <div class="col-sm-6">
                                 <div class="col-sm-5">
-                                    <label>{{vm.vari[0].W_MAX}}:</label>
+                                    <label>{{vari[0].MIN}}:</label>
                                 </div>
                                 <div class="col-sm-7">
-                                    <input type="text" size="10" validate-number ng-model="vm.charDimData.dimXMax" readonly/>
+                                    <input type="text" size="10" validateNumber [(ngModel)]="charDimData.dimXMin" readonly/>
                                 </div>
                             </div>
                             <div class="col-sm-6">
                                 <div class="col-sm-5">
-                                    <label>{{vm.vari[0].W_MAX}}:</label>
+                                    <label>{{vari[0].MIN}}:</label>
                                 </div>
                                 <div class="col-sm-7">
-                                    <input type="text" size="10" validate-number ng-model="vm.charDimData.dimYMax" readonly/>
+                                    <input type="text" size="10" validateNumber [(ngModel)]="charDimData.dimYMin" readonly/>
                                 </div>
                             </div>
                         </div>
                         <div class="row">
                             <div class="col-sm-6">
                                 <div class="col-sm-5">
-                                    <label>{{vm.vari[0].ACTUAL_X}}:</label>
+                                    <label>{{vari[0].W_MAX}}:</label>
                                 </div>
                                 <div class="col-sm-7">
-                                    <input type="text" size="10" validate-number ng-model="vm.charDimData.actualX" ng-change="vm.actualChanged();"/>
+                                    <input type="text" size="10" validateNumber [(ngModel)]="charDimData.dimXMax" readonly/>
                                 </div>
                             </div>
                             <div class="col-sm-6">
                                 <div class="col-sm-5">
-                                    <label>{{vm.vari[0].ACTUAL_Y}}:</label>
+                                    <label>{{vari[0].W_MAX}}:</label>
                                 </div>
                                 <div class="col-sm-7">
-                                    <input type="text" size="10" validate-number ng-model="vm.charDimData.actualY" ng-change="vm.actualChanged();"/>
+                                    <input type="text" size="10" validateNumber [(ngModel)]="charDimData.dimYMax" readonly/>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-sm-6">
+                                <div class="col-sm-5">
+                                    <label>{{vari[0].ACTUAL_X}}:</label>
+                                </div>
+                                <div class="col-sm-7">
+                                    <input type="text" size="10" validateNumber [(ngModel)]="charDimData.actualX" (change)="actualChanged();"/>
+                                </div>
+                            </div>
+                            <div class="col-sm-6">
+                                <div class="col-sm-5">
+                                    <label>{{vari[0].ACTUAL_Y}}:</label>
+                                </div>
+                                <div class="col-sm-7">
+                                    <input type="text" size="10" validateNumber [(ngModel)]="charDimData.actualY" (change)="actualChanged();"/>
                                 </div>
                             </div>
                         </div>
                         <div class="row" style="margin-top: 160px;">
                             <div class="col-sm-12">
-                                <label>{{vm.vari[0].TRUE_POSITION_OF_HOLE}}:</label>
+                                <label>{{vari[0].TRUE_POSITION_OF_HOLE}}:</label>
                             </div>
                             <div class="col-sm-12">
-                                <input type="text" validate-number ng-model="vm.charDimData.truePosition" readonly/>
+                                <input type="text" validateNumber [(ngModel)]="charDimData.truePosition" readonly/>
                             </div>
                         </div>
                     </div>
                 </div>
             </div>
-            
+
             <div class="modal-footer">
-                <button type="button" class="btn btn-default" ng-click="vm.clearClicked()">{{vm.vari[0].CLEAR}}</button>
-                <button type="button" class="btn btn-default" ng-click="vm.okClicked()" data-dismiss="modal">{{vm.vari[0].OK}}</button>
+                <button type="button" class="btn btn-default" (click)="clearClicked()">{{vari[0].CLEAR}}</button>
+                <button type="button" class="btn btn-default" (click)="okClicked()" data-dismiss="modal">{{vari[0].OK}}</button>
             </div>
         </div>
     </div>

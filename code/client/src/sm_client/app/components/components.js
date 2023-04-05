@@ -39,7 +39,7 @@ import './snTestInspectionTracebleConfigMaintenance/snTestInspTcMaintenance';
 // import './documentViewer/documentViewer';
 // import './traceableConfiguration/traceableConfiguration';
 // import tcSessionVariables from './traceableConfiguration/tcSessionVariables1/tcSessionVariables';
-import './traceableConfiguration/traceConfigMassDataEntry/traceConfigMassDataEntry';
+//import './traceableConfiguration/traceConfigMassDataEntry/traceConfigMassDataEntry';
 import './masterData/masterData';
 //import './operationToCommonRelation/operationToCommonRelation';
 //import './partGroupToCommonRelation/partGroupToCommonRelation';
@@ -62,7 +62,7 @@ import './accessControl/accessControl';
 // import './codeMaintenance/dmType/dmType';
 import './trainingManagement/trainingManagement';
 // import './trainingManagement/tmProcess/tmSkillLevel/tmSkillLevel';
-import './trainingManagement/tmProcess/tmPersonnelToSkillRelation/tmPersonnelToSkillRelation';
+// import './trainingManagement/tmProcess/tmPersonnelToSkillRelation/tmPersonnelToSkillRelation';
 import './auditAdministration/amCommonCriteria/amCommonCriteria';
 // import './auditAdministration/auditObjectiveComments/auditObjectiveComments';
 // import './auditAdministration/amPassFailCode/amPassFailCode';
@@ -122,7 +122,7 @@ import './codeMaintenance/gtInTransaction/gtInTransaction';
 // import './ipInspect/ipReport/ipFai/ipFai';
 // import './ipInspect/ipReport/firstPassYield/firstPassYield';
 //Module specific angular modules
-import temperatureControlledMaterial from './temperatureControlledMaterial/temperatureControllerMaterial';
+// import temperatureControlledMaterial from './temperatureControlledMaterial/temperatureControllerMaterial';
 // import caNotificationTemplate fro./correctiveAction/caAdministration/caNotificationTemplate1/caNotificationTemplateate";
 // import ncNotificationTemplate from "./nonconformance/ncAdministration/ncNotificationTemplate1/ncNotificationTemplate";
 // import gtNotificationTemplate from "./gageAndTool/common/gtNotificationTemplate/gtNotificationTemplate";
@@ -261,7 +261,7 @@ export default angular.module('app.components', [
     // 'app.chlettertype',
     // 'app.chreports',
     // 'app.tmskilllevel',
-    'app.tmpersonneltoskillrelation',
+    // 'app.tmpersonneltoskillrelation',
     // chEscalation.name,
     //'app.dmheaderpage',
     // 'workordertraveller',
@@ -274,11 +274,11 @@ export default angular.module('app.components', [
     //'app.traceelementstatus',
     // 'app.internalcustserialnumrel',
     //recordToolUsage.name,
-    temperatureControlledMaterial.name,
+    // temperatureControlledMaterial.name,
     //recordToolUsage.name,
     //issuedToUpdate.name,
     "app.serialnumassignments",
-    "app.traceconfigmassdataentry",
+    //"app.traceconfigmassdataentry",
     // riSkipLotGeneral.name,
     // "app.fracas",
     // ncNotificationTemplate.name,

@@ -14,7 +14,7 @@ import loginIdFindForm from '../../../../common/loginIdFindForm/loginIdFindForm'
 import infoDrilldownForm from '../../../../common/infoDrilldownForm/infoDrilldownForm';
 
 let fmeLoginIdRelation = angular.module('fmeLoginIdRelation', [
-    'ui.router', 'dx', 'ngSanitize', 'app.common', 'grid', 'loginidfindform', 'infodrilldownform'
+    'ui.router', 'dx', 'ngSanitize', 'app.common', 'grid', 'loginidfindform', infoDrilldownForm.name
 ])
     .config(($stateProvider, $urlRouterProvider)=>{
         $urlRouterProvider.otherwise('/');
