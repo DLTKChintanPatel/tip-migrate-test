@@ -40,6 +40,8 @@ import {getDefaultHtmlEditorConfig, setHtmlConfigToComponent } from "src/sm_clie
 import { ReassigneeFindFormComponent } from "../../common/findFormAngular/reassigneeFindForm/reassigneeFindForm.component";
 import { LazyLoadedChildHelper } from "src/sm_client/app/sharedTools/LazyLoadedChildHelper";
 import { Ca6mPopUpComponent } from "../ca6mPopUp/ca6mPopUp.component";
+import { SupplierRecoveryDocTypeResponseDTO } from "src/sm_client/app/common/dataservice/dto/supplierRecoveryDocTypeResponseDTO.model";
+import { CaSupplierRecoveryPopUpComponent, CaSupRecPopUpInitParamType } from "../caSupplierRecoveryPopUp/caSupplierRecoveryPopUp.component";
 
 
 @Component({
@@ -100,6 +102,8 @@ export class CaDiscrepancyComponent extends CorrectiveActionCommonController imp
 	@ViewChild('caTypeUpdateListGrid') caTypeUpdateListGrid: GridComponent;
 	@ViewChild(TipAdminUiDrawerComponent) adminUiDrawer: TipAdminUiDrawerComponent;
 	@ViewChild(TipZoomMemoFormComponent) zoomMemoForm: TipZoomMemoFormComponent;
+	caSupplierRecoveryPopupCodes: SupplierRecoveryDocTypeResponseDTO[];
+	caSupplierRecoveryPopUpLoaded: boolean;
 	@ViewChild(DataSegmentFindFormComponent) set dataSegmentFindFormInit(element: DataSegmentFindFormComponent) {
 		this.dataSegmentFindForm.componentSetter(element)
 	}
@@ -112,6 +116,7 @@ export class CaDiscrepancyComponent extends CorrectiveActionCommonController imp
     @ViewChild(Ca6mPopUpComponent) set ca6mPopUpFindFormInit(element: Ca6mPopUpComponent) {
         this.ca6mPopUpFindForm.componentSetter(element);
     }
+	@ViewChild(CaSupplierRecoveryPopUpComponent) caSupplierRecoveryPopUpComponent: CaSupplierRecoveryPopUpComponent;
 
 	constructor(public domain: CorrectiveActionDomain, public tipSharedService: TipSharedService,
 		public notificationService: NotificationService, public caTypeDomain: CaTypeDomain,
@@ -1243,7 +1248,7 @@ export class CaDiscrepancyComponent extends CorrectiveActionCommonController imp
 			caType.typeStyle === 'T' ? this.lookUpUIElementById.get("descriptionText").displayLabelID = "D2_DISCREPANCY_DESCRIPTION" : this.lookUpUIElementById.get("descriptionText").displayLabelID = "DISCREPANCY_DESCRIPTION";
 
 			this.setElementState("descriptionText", "F", "O", caType.mustEnterDiscrepancyDesc == "P" ? "T" : "F", this.caType.editDiscDescOnDiscrepTab);
-			this.setElementState("d2ProblemDefined", "F", this.caType.typeStyle == "T" ? "O" : "D", "F");
+			this.setElementState("d2ProblemDefined", "F", this.caType.typeStyle == "T" ? "O" : "D", this.caType.typeStyle == "T" ? "T" : "F");
 			this.setElementState("dateContainmentDue", this.caPwadmin?.allowDateContainEdit == "F" ? "T" : "F", "O", "F");
 			this.setElementState("caCategory", caType.lockCategoryFld, caType.categoryValidate, caType.fillCatNew, this.caType.editCatOnDiscrepTab);
 			this.setElementState("processCode", caType.lockProcessFld, caType.processValidate, caType.fillPcNew, this.caType.editProcessOnDiscrepTab);
@@ -2632,11 +2637,6 @@ export class CaDiscrepancyComponent extends CorrectiveActionCommonController imp
     showDispPopUp() {
         if (this.caData.caTypes.typeDisPopup != null && this.caData.caTypes.typeDisPopup > 0) {
             if (this.caData.caTypes.typeDisPopup == 81) {
-                // setTimeout(() => {
-				// 	showModal('#ca6mPopUpForm');
-                //     openCa6mPopUp(this, false);
-                // }, 0);
-
 				let params = {
                     "isStatusViewOnly": this.isStatusViewOnly,
                     "caRecord": this.caRecord,
@@ -2647,25 +2647,28 @@ export class CaDiscrepancyComponent extends CorrectiveActionCommonController imp
                     element.openCa6mPopUp(params);
                  });
             }
-            // if (this.caData.caTypes.typeDisPopup == 78) {
-            //     let params = {
-            //         "casn":         this.caLineItem.casn,
-            //         "caLetter":     this.caLineItem.caLetter,
-            //         "businessUnit": this.caLineItem.businessUnit
-            //     };
-            //     this.dataService.getCaSupplierRecoveryDocumentTypes(params).then(data => {
-            //         if (data.data.message) {
-            //             this.showWarningMessage(data.data.message);
-            //         } else {
-            //             this.caSupplierRecoveryPopupCodes = data.data.documentTypeList;
-            //             this.caSupplierRecoveryPopUpLoaded = true;
-            //             setTimeout(() => {
-			// 				showModal('#caSupplierRecoveryPopUpForm');
-            //                 openCaSupplierRecoveryPopUp(this, false);
-            //             }, 0);
-            //         }
-            //     });
-            // }
+            if (this.caData.caTypes.typeDisPopup == 78) {
+                let params = {
+                    "casn":         this.caLineItem.casn,
+                    "caLetter":     this.caLineItem.caLetter,
+                    "businessUnit": this.caLineItem.businessUnit
+                };
+                this.tipSharedService.angularDataService.getCaSupplierRecoveryDocumentTypes(params).subscribe(data => {
+                    if (data.message) {
+                        this.showWarningMessage(data.message);
+                    } else {
+                        this.caSupplierRecoveryPopupCodes = data.documentTypeList;
+                        this.caSupplierRecoveryPopUpLoaded = true;
+						let popUpParam: CaSupRecPopUpInitParamType = {
+							caSupplierRecoveryPopupCodes: this.caSupplierRecoveryPopupCodes,
+							caLineItem: this.caLineItem,
+							caRecord: this.caRecord,
+							isStatusViewOnly: this.isStatusViewOnly,
+						}
+						this.caSupplierRecoveryPopUpComponent.showCaSupplierRecoveryPopUp(popUpParam);
+                    }
+                });
+            }
         }
     }
 

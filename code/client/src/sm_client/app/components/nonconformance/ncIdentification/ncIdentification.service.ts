@@ -242,6 +242,11 @@ export class NcIdentificationService {
             },
             {
                 "alignment": 'center',
+                "dataField": 'siteCode',
+                "caption":   lang["SITE_CODE"],
+            },
+            {
+                "alignment": 'center',
                 "dataField": 'inspBy',
                 "caption":   lang["INSPECTED_BY"],
             },

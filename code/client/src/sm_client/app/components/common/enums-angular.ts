@@ -627,6 +627,10 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
     TM_JOB_TO_SKILL_RELATION_GRID_CONTAINER = 'tmJobCodeToSkillRelListGridContainer',
     TM_JOB_TO_SKILL_RELATION_GRID_GENERIC_NAME = 'tmJobCodeToSkillRelListGridGenericName',
 
+    // Tm Personnel To Skill Rel Grid
+    TM_PERSONNEL_TO_SKILL_REL_GRID_CONTAINER = 'tmPersonnelToSkilRelGridContainer',
+    TM_PERSONNEL_TO_SKILL_REL_LIST_GENERIC_NAME = 'tmPersonnelToSkilRelGridGenericName',
+
   // AM Specific Criteria
   AM_SPECIFIC_CRITERIA_LIST_GRID_CONTAINER = "amSpecificCriteriaListGridContainer",
   AM_SPECIFIC_CRITERIA_LIST_GENERIC_NAME = "amSpecificCriteriaList",
@@ -1527,12 +1531,35 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
   MASS_UPDATE_WO_WORK_INSTRUCTION_GRID_CONTAINER = "massUpdateWoWorkInstructionGridContainer",
   MASS_UPDATE_WO_OPERATION_STEPS_WORK_INSTRUCTION_GRID_CONTAINER = "massUpdateWoOperationStepsWorkInstructionGridContainer",
 
+  
+  // procedure Code action
+  PROCEDURE_CODE_LIST_GENERIC_NAME = "procedureCodeListGenericName",
+  PROCEDURE_CODE_LIST_GRID_CONTAINER = "procedureCodeGridContainer",
 
+  GT_PREVIEW_CRIT_GRID_CONTAINER = "gtPreviewCritGridContainer",
+  GT_PREVIEW_CRIT_GRID_GENERIC_NAME = "gtPreviewCritGridGenericName",
+
+  GT_TOOL_CRITERIA_GRID_CONTAINER = 'gtToolCriteriaGridContainer',
+  GT_TOOL_CRITERIA_GENERIC_NAME = 'gtToolCriteriaGenericName',
+  GT_REQUIRED_TOOL_LISTING_GRID_CONTAINER = 'gtRequiredToolListingGridContainer',
+  // GT Process -> List
+  GT_PROCESS_LIST_GRID_CONTAINER = 'gtProcessListGridContainer',
+  GT_PROCESS_LIST_GENERIC_NAME = 'gtProcessList',
+  
+  GT_STD_TOOL_NUM_CONTAINER = "stdToolNumGridContainer",
+  GT_STD_TOOL_NUM_GENERIC_NAME = "stdToolNumGenericName",
+  GT_CALIB_STD_TOOL_NUM_HISTORY_LIST_GRID_CONTAINER = "gtCalibStdToolNumHistGridContainer",
+  GT_CALIB_STD_TOOL_NUM_HISTORY_LIST_GENERIC_NAME = "gtCalibStdToolNumHistListGenericName",
+  MAINT_SCHEDULING_CONTAINER = "maintSchedulingContainer",
+  MAINT_SCHEDULING_GENERIC_NAME = "maintSchedulingGenericName",
+
+  
  //Ip inspection maintenance
  IP_MAIN_LIST_GRID_CONTAINER = 'ipMainListGridContainer',
  IP_MAIN_LIST_GRID_GENERIC_NAME = 'ipMainListGridGenericName',
  IP_MAIN_SERIAL_GRID_CONTAINER = 'ipMainSerialGridContainer',
  IP_MAIN_SERIAL_GRID_GENERIC_NAME = 'ipMainSerialGridGenericName',
+
 //RI Audit Trail
   RI_IDENT_AUDIT_GRID_CONTAINER = "riIdentAuditGridContainer",
   RI_IDENT_AUDIT_GENERIC_NAME = "riIdentAuditGenericName",
@@ -1687,6 +1714,28 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
   SUPPLIER_MASTER_AUDIT_TRAIL_UPPER_LIST_GENERIC_NAME = 'smAuditTrailUpperListGenericName',
   SUPPLIER_MASTER_AUDIT_TRAIL_LOWER_LIST_GRID_CONTAINER = 'smAuditTrailLowerListGridContainer',
   SUPPLIER_MASTER_AUDIT_TRAIL_LOWER_LIST_GENERIC_NAME = 'smAuditTrailLowerListGenericName',
+
+  // Popup 78 - Supplier Recovery
+  POP_UP_78_SUPPLIER_RECOVERY_CONTAINER = "caSupplierRecoveryContainer",
+  POP_UP_78_SUPPLIER_RECOVERY_GENERIC_NAME = "caSupplierRecoveryGenericName",
+
+  /** DM VIEWER GRID CONFIG */
+  DV_LIST_GRID_CONTAINER = "dvListGridContainer",
+  DV_LIST_GENERIC_NAME = "dvListGenericName",
+
+  
+  DM_VIEWR_BUSINESS_UNIT_GRID_CONTAINER = "dmViewertBusinessunitListGridContainer",
+
+  
+  //Tcm Host Inventory
+  TCM_HOST_INVENTORY_LIST_GRID_CONTAINER = "tcmHostInventoryGridContainer",
+  TCM_HOST_INVENTORY_LIST_GRID_GENERIC_NAME = "tcmHostInventoryGridGenericName",
+
+  // TM > Personnel To Skill Relation
+  TM_TEST_RESULT_GRID_CONTAINER = "tmTestResultListGridContainer",
+  TM_TEST_RESULT_GRID_GENERIC_NAME = "tmTestResultListGenericName",
+  TM_EMP_TO_SKILL_HIST_GRID_CONTAINER = "tmEmpToSkillHistListGridContainer",
+  TM_EMP_TO_SKILL_HIST_GRID_GENERIC_NAME = "tmEmpToSkillHistListGenericName",
 }
 
 export enum FIND_FORM_USE_CASES {
@@ -1847,4 +1896,80 @@ export enum VALIDATION_TYPE {
   'VALIDATION' = 'V',
   'NULL_ALLOW' = 'N',
   'DISABLED' =   'D',
-}
+};
+
+export const gtProcessChoice = [
+  {
+      "key":     "C",
+      "display": "CALIBRATION_STATUS"
+  },
+  {
+      "key":     "P",
+      "display": "PREVENTIVE_MAINTENANCE_STATUS"
+  }
+];
+
+export const gtCalibrationChoice = [
+  {
+      "key":     "W",
+      "display": "WAITING_CALIBRATION"
+  },
+  {
+      "key":     "S",
+      "display": "STARTED_CALIBRATION"
+  },
+  {
+      "key":     "C",
+      "display": "COMPLETED_CALIBRATION"
+  }
+];
+
+export const gtPmChoice = [
+  {
+      "key":     "W",
+      "display": "WAITING_PM"
+  },
+  {
+      "key":     "S",
+      "display": "STARTED_PM"
+  },
+  {
+      "key":     "C",
+      "display": "COMPLETED_PM"
+  }
+];
+
+export const gtPmType = [
+  {
+      "key":     "New Article",
+      "display": "NEW_ARTICLE"
+  },
+  {
+      "key":     "Weekly",
+      "display": "WEEKLY"
+  },
+  {
+      "key":     "Monthly",
+      "display": "MONTHLY"
+  },
+  {
+      "key":     "Quarterly",
+      "display": "QUARTERLY"
+  },
+  {
+      "key":     "Semi-Annual",
+      "display": "SEMI_ANNUAL"
+  },
+  {
+      "key":     "Annual",
+      "display": "ANNUAL"
+  },
+  {
+      "key":     "Uses",
+      "display": "USES"
+  },
+  {
+      "key":     "Interval",
+      "display": "INTERVAL"
+  }
+];

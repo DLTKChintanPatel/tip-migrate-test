@@ -58,6 +58,14 @@
         </div>
         <div class="row margin-btn-rows">
             <div class="col-sm-3">
+                <label for="Receiver">{{lang.SITE_CODE}}</label>
+            </div>
+            <div class="col-sm-9 input-group add-on">
+                <input type="text" class="form-control input-sm " [readonly]="true"  [(ngModel)]="findFormData.siteCode"  name="none" autocomplete="off"/>
+            </div>
+        </div>
+        <div class="row margin-btn-rows">
+            <div class="col-sm-3">
                 <label for="Receiver">{{lang.INSPECTED_BY}}</label>
             </div>
             <div class="col-sm-9 input-group add-on">

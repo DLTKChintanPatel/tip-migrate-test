@@ -41,6 +41,7 @@ import { SaveGtTransactionInTransferInRequestDTO } from 'src/sm_client/app/commo
 import { SaveGtTransactionInByEmployeeRequestDTO } from 'src/sm_client/app/common/dataservice/dto/saveGtTransactionInByEmployeeRequestDTO.model';
 import { SaveGtTransactionInFromCustomerRequestDTO } from 'src/sm_client/app/common/dataservice/dto/saveGtTransactionInFromCustomerRequestDTO.model';
 import dxDataGrid from 'devextreme/ui/data_grid';
+import { MaintenanceDetailsComponent } from '../../../common/maintenanceDetails-angular/maintenanceDetails.component';
 
 @Component({
     selector: 'check-in-trnasaction',
@@ -75,6 +76,12 @@ export class CheckInTransactionComponent extends CheckInTransactionCommonControl
     @ViewChild(AssetNumberFindFormComponent) set assetNumberFindFormInit(element: AssetNumberFindFormComponent) {
         this.assetNumberFindFormComponent.componentSetter(element);
     }
+
+    maintenanceDetailsComponent = new LazyLoadedChildHelper<MaintenanceDetailsComponent>();
+    @ViewChild(MaintenanceDetailsComponent) set maintenanceDetailsInit(element: MaintenanceDetailsComponent) {
+        this.maintenanceDetailsComponent.componentSetter(element);
+    }
+
     constructor(public checkInTransactionService: CheckInTransactionService, public domain: CheckInTransactionDomain, public tipSharedService: TipSharedService) {
         super('checkInTransaction', checkInTransactionService, domain, tipSharedService);
         this.messageDialogBoxService = this.tipSharedService.messageDialogBoxService;
@@ -139,6 +146,10 @@ export class CheckInTransactionComponent extends CheckInTransactionCommonControl
             this.domain.currentSelectedRecord = {};
         });
 
+        this.subscribeToEventQueueService(this.domain, 'SHOW_MAINTENANCE_DETAIL', () => {
+            this.maintenanceDetails();
+        })
+
         if (this.name == 'checkInTransaction') {
             this.getCurrentLoggedInUserData();
         }
@@ -160,9 +171,6 @@ export class CheckInTransactionComponent extends CheckInTransactionCommonControl
         gridConfig['columns'] = this.checkInTransactionService.getPreventDefaultColumns(this.vari[0]);
         gridConfig['columnAutoWidth'] = true;
         gridConfig['wordWrapEnabled'] = true;
-        gridConfig['bindingOptions'] =  {
-            "dataSource": 'vm.results'
-        };
         gridConfig['height'] = 200;
         gridConfig.onContentReady = (e) => {
             $log.info('onContentReady', e);
@@ -725,7 +733,9 @@ export class CheckInTransactionComponent extends CheckInTransactionCommonControl
             } else {
                 this.domain.preventDefaultGridData = data.gtPreventMaintenanceList.filter(item => item.pmType == 'Interval');
                 if (this.domain.preventDefaultGridData.length == 1) {
-                    openMaintenanceDetails(this, this.domain.preventDefaultGridData[0]);
+                    this.maintenanceDetailsComponent.loadComponent().then(component => {
+                        component.showMaintenanceDetails(this.domain.preventDefaultGridData[0], true);
+                    });
                 } else {
                     showModal('preventDefaultModal');
                 }
@@ -737,7 +747,9 @@ export class CheckInTransactionComponent extends CheckInTransactionCommonControl
         let dataGrid: dxDataGrid = this.preventDefaultGridComponent.getGridInstance();
         let selectedRows: GtType[] = dataGrid.getSelectedRowsData();
         if (selectedRows && selectedRows[0]) {
-            openMaintenanceDetails(this, selectedRows[0]);
+            this.maintenanceDetailsComponent.loadComponent().then(component => {
+                component.showMaintenanceDetails(this.domain.preventDefaultGridData[0], true);
+            });
         }
     }
 

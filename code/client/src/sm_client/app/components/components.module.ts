@@ -150,8 +150,12 @@ import { SourceInspectionModule } from "./sourceInspection/sourceInspection.modu
 import { GtMasterModule } from "./codeMaintenance/gtMaster/gtMaster.module";
 import { TraceableConfigurationModule } from "./traceableConfigurationAngular/traceableConfiguration.module";
 import { SupplierMasterModule } from "./supplierMaster/supplierMaster.module";
+import { DocumentViewerModule } from "./documentViewer/documentViewer.module";
+import { UnauthorizedDocumentViewerModule } from "./unAuthorized/dmViewer/dmViewer.module";
+import { TmPersonnelToSkillRelationModule } from "./trainingManagement/tmProcess/tmPersonnelToSkillRelation/tmPersonnelToSkillRelation.module";
 import { TransferModule } from "./transfer/transfer.module";
 
+import { GtProcessModule } from "./gtProcess/gtProcess.module";
 @NgModule({
   imports: [
     BrowserModule,
@@ -296,19 +300,24 @@ import { TransferModule } from "./transfer/transfer.module";
     ProgramToNcrApprovalRelationModule,
     ProjectToNcrApprovalRelationModule,
     IpMainModule,
+
     ViewDpmResultsModule,
     TraceableElementTransactionsModule,
     RiFaiModule,
     TraceElementStatusModule,
     SpecificCalibrationModule,
     SnParamsModule,
-    SourceInspectionModule,
+  SourceInspectionModule,
     LogEventsModule,
     GtMasterModule,
+    TmPersonnelToSkillRelationModule,
     TraceableConfigurationModule,
     SupplierCategoryModule,
     SupplierMasterModule,
-    TransferModule
+    TransferModule,
+    DocumentViewerModule,
+    UnauthorizedDocumentViewerModule,
+    GtProcessModule,
   ],
   entryComponents: []
 })

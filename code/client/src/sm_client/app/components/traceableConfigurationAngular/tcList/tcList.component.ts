@@ -17,7 +17,7 @@ import { TraceableConfigurationDomain } from '../traceableConfiguration.domain';
 import { TipGridConfig } from '../../tipBasicComponents/grid/grid.types';
 import { TraceableConfigurationCommonController } from '../traceableConfigurationCommon';
 import { firstValueFrom } from 'src/sm_client/app/utils/observableUtils';
-import { isNullOrUndefined } from 'src/sm_client/app/utils/objectUtils';
+import { isNullOrUndefined, objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
 import { AssetNumberFindFormComponent } from '../../common/findFormAngular/assetNumberFindForm/assetNumberFindForm.component';
 import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
 import { TipGridDataSource } from '../../tipBasicComponents/grid/gridDataSource.util';
@@ -100,7 +100,7 @@ export class TcList extends TraceableConfigurationCommonController  implements O
 
        if (this.domain.tcListLoadedFromSFE != this.domain.isShopFloorTc) {
            this.domain.tcList = [];
-           this.domain.tcSelectedRow = null;
+           this.domain.tcSelectedRow = {};
            this.domain.allSelectedListRows = [];
            this.domain.currentRecordIndex = -1;
            this.domain.tcListLoadedFromSFE = this.domain.isShopFloorTc;
@@ -345,7 +345,7 @@ export class TcList extends TraceableConfigurationCommonController  implements O
                 self.domain.currentRecordIndex = self.domain.currentGridResults.indexOf(e.selectedRowsData[0]);
                 self.domain.tcSelectedRow = self.domain.currentGridResults[self.domain.currentRecordIndex];
             } else {
-                self.domain.tcSelectedRow = null;
+                self.domain.tcSelectedRow = {};
                 self.domain.currentRecordIndex = -1;
             }
         };
@@ -363,7 +363,7 @@ export class TcList extends TraceableConfigurationCommonController  implements O
                     this.domain.tcSelectedRow = this.domain.currentGridResults[this.domain.currentRecordIndex];
                     this.domain.partNumberList = [];
                     this.domain.partList = [];
-                    if (this.domain.tcSelectedRow) {
+                    if (!objectIsEmpty(this.domain.tcSelectedRow)) {
                         this.domain.partNumberList.push(this.domain.tcSelectedRow.ulPartNumber);
                         this.domain.partList.push({
                             "partNo":   this.domain.tcSelectedRow.ulPartNumber,
@@ -412,7 +412,7 @@ export class TcList extends TraceableConfigurationCommonController  implements O
                     "businessUnit": this.userData.businessUnit
                 };
                 this.tcListService.getTraceableConfigList(wparams).subscribe(data => {
-                    this.domain.tcSelectedRow = null;
+                    this.domain.tcSelectedRow = {};
                     this.domain.allSelectedListRows = [];
                     this.domain.currentRecordIndex = -1;
                     let message = data.message;
@@ -424,7 +424,7 @@ export class TcList extends TraceableConfigurationCommonController  implements O
                         this.loadMapSource();
                     } else {
                         this.domain.tcList = data.tcList;
-                        this.domain.tcSelectedRow = null;
+                        this.domain.tcSelectedRow = {};
                         this.domain.allSelectedListRows = [];
                         this.domain.currentRecordIndex = -1;
                         this.firstLoad = true;
@@ -444,7 +444,7 @@ export class TcList extends TraceableConfigurationCommonController  implements O
                         this.tipSharedService.messageDialogBoxAngularService.show(this.warningMessage,this.enums.MESSAGE_DIALOG_BOX.OK);
                     } else {
                         this.domain.tcList = data.tcList;
-                        this.domain.tcSelectedRow = null;
+                        this.domain.tcSelectedRow = {};
                         this.domain.allSelectedListRows = [];
                         this.domain.currentRecordIndex = -1;
                         this.firstLoad = true;
@@ -704,7 +704,7 @@ export class TcList extends TraceableConfigurationCommonController  implements O
     disableMassCompletion() {
         return (this.isScreenViewOnly || this.isNullOrUndefined(this.domain.allSelectedListRows) || this.domain.allSelectedListRows.length == 0
             || !this.enableMassCompletionBasedOnPartNumAndTraceByInventory()
-            || (!this.domain.tcSelectedRow || this.domain.tcSelectedRow.rstatus == 'D'));
+            || (objectIsEmpty(this.domain.tcSelectedRow) || this.domain.tcSelectedRow.rstatus == 'D'));
     }
 
     enableMassCompletionBasedOnPartNumAndTraceByInventory() {
@@ -768,7 +768,7 @@ export class TcList extends TraceableConfigurationCommonController  implements O
     }
 
     clearGridSelection() {
-        this.domain.tcSelectedRow = null;
+        this.domain.tcSelectedRow = {};
         this.domain.currentRecordIndex = -1;
         this.domain.allSelectedListRows = [];
         let dataGrid = this.dataGrid.getGridInstance();
