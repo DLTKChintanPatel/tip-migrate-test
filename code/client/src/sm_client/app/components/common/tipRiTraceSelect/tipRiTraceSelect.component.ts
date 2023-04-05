@@ -1,7 +1,6 @@
 import { AfterViewInit, Component, ElementRef, EventEmitter, Input, OnInit, Output, ViewChild } from '@angular/core';
 import { GridComponent, gridDoubleClick } from '../../tipBasicComponents/grid/grid.component';
 import { TipGridColumn, TipGridConfig } from '../../tipBasicComponents/grid/grid.types';
-import Enums from '../enums';
 import $log from 'hlog';
 import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
@@ -9,6 +8,7 @@ import { RiRecordRequestDTO } from 'src/sm_client/app/common/dataservice/dto/riR
 import { TipRiTraceSelectService } from './tipRiTraceSelect.service';
 import { GetRiTransactListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/getRiTransactListRequestDTO.model';
 import { RiTransact } from 'src/sm_client/app/common/dataservice/domain/riTransact.model';
+import { Enums } from '../enums-angular';
 
 @Component({
   selector: 'tip-ri-trace-select',

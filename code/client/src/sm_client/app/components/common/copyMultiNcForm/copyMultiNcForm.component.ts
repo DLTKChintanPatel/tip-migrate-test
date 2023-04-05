@@ -67,6 +67,7 @@ import { FindSupplierRecordDataDTO } from 'src/sm_client/app/common/dataservice/
 import { GProgramCode } from 'src/sm_client/app/common/dataservice/domain/gProgramCode.model';
 import { GProcessCode } from 'src/sm_client/app/common/dataservice/domain/gProcessCode.model';
 import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
+import {Enums} from '../enums-angular';
 
 @Component({
     selector: 'tip-copy-multi-nc-form',

@@ -5,7 +5,7 @@ import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { TipTreeListComponent } from '../../tipBasicComponents/tip-tree-list/tip-tree-list.component';
 import { GRID_CONTAINERS_GENERIC_NAMES } from '../../common/enums-angular';
-import Enums from '../../common/enums-angular';
+import { Enums } from '../../common/enums-angular';
 import { Ca6mPopUpService } from './ca6mPopUp.service';
 import { Ca6MPopupDataDTO } from 'src/sm_client/app/common/dataservice/dto/ca6MPopupDataDTO.model';
 import { CaClsLetterRequestDTO } from 'src/sm_client/app/common/dataservice/dto/caClsLetterRequestDTO.model';
