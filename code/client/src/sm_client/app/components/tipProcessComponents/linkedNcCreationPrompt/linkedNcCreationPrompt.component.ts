@@ -1,6 +1,5 @@
 import {AfterViewInit, Component, ElementRef, EventEmitter, Input, OnInit, Output, ViewChild} from '@angular/core';
 import {TipGridColumn, TipGridConfig} from '../../tipBasicComponents/grid/grid.types';
-import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
 import Enums from '../../common/enums';
 import {AngularDataService} from '../../../common/dataservice/angularDataService.service';
 import {GridComponent, gridDoubleClick} from "../../tipBasicComponents/grid/grid.component";
@@ -36,6 +35,7 @@ import {Nonconform} from "../../../common/dataservice/domain/nonconform.model";
 import {ChSerialEvaluation} from "../../../common/dataservice/domain/chSerialEvaluation.model";
 import { ChEvaluationDTO } from 'src/sm_client/app/common/dataservice/dto/chEvaluationDTO.model';
 import { ExtendedChRecordType } from '../../complaintHandling/complaintHandlingCommon.controller';
+import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
 
 export type LinkedNcCreationParams = {
     parentLines?: LinkedNcCreationLineLetterType[];

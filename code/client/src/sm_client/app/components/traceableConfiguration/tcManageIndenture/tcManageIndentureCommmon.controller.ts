@@ -35,7 +35,7 @@ export class TcManageIndentureCommmonController extends BaseComponentController 
     }
 
     showWarningMessage(msg: string) {
-        return this.tipSharedService.messageDialogBoxAngularService.show(this.getVariMessage(msg), this.enums.MESSAGE_DIALOG_BOX.OK);
+        return this.tipSharedService.messageDialogBoxService.show(this.getVariMessage(msg), this.enums.MESSAGE_DIALOG_BOX.OK);
     }
 
     moveToRelatedScreenOnGridClick(recordSn, moduleName) : void {

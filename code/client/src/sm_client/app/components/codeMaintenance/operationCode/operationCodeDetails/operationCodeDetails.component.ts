@@ -780,7 +780,7 @@ export class OperationCodeDetailsComponent extends OperationCodeCommonController
         } else {
             if ( !this.operationRecord || !this.operationRecord.operationCode ) {
                 this.warningMessage = this.vari[0].ENTER_OPERATION_CODE;
-                this.messageDialogBoxService.show(this.warningMessage, MESSAGE_DIALOG_BOX.OK);
+                this.messageDialogBoxService.show(this.warningMessage);
                // angular.element( "#operationCodeDetailsWarningModal" ).modal( "show" );
             }
         }

@@ -8,7 +8,7 @@ import { AttachmentRequestDTO } from "src/sm_client/app/common/dataservice/dto/a
 import { ServerLogRequestDTO } from "src/sm_client/app/common/dataservice/dto/serverLogRequestDTO.model";
 import BaseComponentController from "src/sm_client/app/components/baseComponent.controller";
 import { GRID_CONTAINERS_GENERIC_NAMES, LOGGING_LEVEL, MESSAGE_DIALOG_BOX } from "src/sm_client/app/components/common/enums-angular";
-import { MessageDialogBoxAngularService } from "src/sm_client/app/components/messageDialogBoxAngular/messageDialogBoxAngular.service";
+import { MessageDialogBoxService } from "src/sm_client/app/components/messageDialogBox/messageDialogBox.service";
 import { GridComponent } from "src/sm_client/app/components/tipBasicComponents/grid/grid.component";
 import { TipGridConfig } from "src/sm_client/app/components/tipBasicComponents/grid/grid.types";
 import { TipAttachmentBarComponent, TipAttachmentSettings } from "src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
@@ -26,7 +26,7 @@ import { ServerLogMaintenanceService } from "./serverLogMaintenance.service";
 export class ServerLogMaintenance extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
     serverLogMaintenanceService: ServerLogMaintenanceService;
     dataService: DataService;
-    messageDialogBoxService: MessageDialogBoxAngularService;
+    messageDialogBoxService: MessageDialogBoxService;
     uiRouter: UIRouter;
     vari: any[];
     serverLogGridContainer: string;
@@ -52,7 +52,7 @@ export class ServerLogMaintenance extends BaseComponentController implements OnI
     @ViewChild('commentsAttachment') emailAttachmentBarComponent: TipAttachmentBarComponent;
     @ViewChild('viewLogModal', { static: false }) viewLogModal: ElementRef;
     constructor(serverLogMaintenanceService: ServerLogMaintenanceService,
-                messageDialogBoxService: MessageDialogBoxAngularService, uiRouter: UIRouter, tipSharedService: TipSharedService) {
+                messageDialogBoxService: MessageDialogBoxService, uiRouter: UIRouter, tipSharedService: TipSharedService) {
         super("serverLogMaintenance", tipSharedService.dataService, uiRouter, null, tipSharedService);
         
         this.serverLogMaintenanceService = serverLogMaintenanceService;
