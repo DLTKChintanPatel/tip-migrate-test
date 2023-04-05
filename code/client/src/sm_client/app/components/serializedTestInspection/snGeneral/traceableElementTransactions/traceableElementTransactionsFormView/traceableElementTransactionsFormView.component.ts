@@ -260,10 +260,10 @@ export class TraceableElementTransactionsFormView extends BaseComponentControlle
 
         this.isFromSfe = this.tipSharedService.stateInfoService.stateInfo.currentState.includes("sfetransaction");
 
-        this.historyListGridContainer = this.enums.TRACE_ELEMENT_TRANS_HISTORY_LIST_GRID_CONTAINER;
-        this.historyListGenericName = this.enums.TRACE_ELEMENT_TRANS_HISTORY_LIST_GENERIC_NAME;
-        this.sfeTimeLapseInfoGridContainer = this.enums.SFE_TIME_LAPSE_INFO_GRID_CONTAINER;
-        this.sfeTimeLapseInfoGridGenericName = this.enums.SFE_TIME_LAPSE_INFO_GRID_GENERIC_NAME;
+        this.historyListGridContainer = this.enums.GRID_CONTAINERS_GENERIC_NAMES.TRACE_ELEMENT_TRANS_HISTORY_LIST_GRID_CONTAINER;
+        this.historyListGenericName = this.enums.GRID_CONTAINERS_GENERIC_NAMES.TRACE_ELEMENT_TRANS_HISTORY_LIST_GENERIC_NAME;
+        this.sfeTimeLapseInfoGridContainer = this.enums.GRID_CONTAINERS_GENERIC_NAMES.SFE_TIME_LAPSE_INFO_GRID_CONTAINER;
+        this.sfeTimeLapseInfoGridGenericName = this.enums.GRID_CONTAINERS_GENERIC_NAMES.SFE_TIME_LAPSE_INFO_GRID_GENERIC_NAME;
         this.shopToolsGridContainer = "shopToolsGridContainer";
         this.historyList = [];
         this.shopToolsGridData = [];
@@ -956,8 +956,8 @@ export class TraceableElementTransactionsFormView extends BaseComponentControlle
                         element.sampleQty = sampleSize;
                     }
                     element.showSpcDataEntryGrid = element.showSpcDataEntryGrid || false;
-                    element.spcDataEntryListContainer = this.enums.SPC_DATA_ENTRY_LIST_CONTAINER + element.label;
-                    element.spcDataEntryGenericName = this.enums.SPC_DATA_ENTRY_GENERIC_NAME + element.label;
+                    element.spcDataEntryListContainer = this.enums.GRID_CONTAINERS_GENERIC_NAMES.SPC_DATA_ENTRY_LIST_CONTAINER + element.label;
+                    element.spcDataEntryGenericName = this.enums.GRID_CONTAINERS_GENERIC_NAMES.SPC_DATA_ENTRY_GENERIC_NAME + element.label;
                     element.spcDataEntryList = element.spcDataEntryList || [];
                     element.spcDataEntryListConfig = GridComponent.getGridDefaultConfig(element.spcDataEntryListContainer);
                     element.spcDataEntryCanEdit = this.sfeDomain.currentOperationInfo.woOperationStepRecord.operationStatus != 'C';

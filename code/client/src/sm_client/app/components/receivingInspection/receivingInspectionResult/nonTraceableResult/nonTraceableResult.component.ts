@@ -151,10 +151,10 @@ export class NonTraceableResult extends RIResultController implements OnInit, On
         super.ngOnInit();
         this.previousState = this.tipSharedService.stateInfoService.getPreviousState();
         this.canCreateConfig = false;
-        this.RINonTraceableResultGridContainer = this.enums.RI_NON_TRACEABLE_RESULT_LIST_GRID_CONTAINER;
-        this.RINonTraceableResultGenericName = this.enums.RI_NON_TRACEABLE_RESULT_LIST_GENERIC_NAME;
+        this.RINonTraceableResultGridContainer = this.enums.GRID_CONTAINERS_GENERIC_NAMES.RI_NON_TRACEABLE_RESULT_LIST_GRID_CONTAINER;
+        this.RINonTraceableResultGenericName = this.enums.GRID_CONTAINERS_GENERIC_NAMES.RI_NON_TRACEABLE_RESULT_LIST_GENERIC_NAME;
         let self = this;
-        this.selectBOMPartRevContainer = this.enums.SELECT_BOM_PART_REVISION_CONTAINER;
+        this.selectBOMPartRevContainer = this.enums.GRID_CONTAINERS_GENERIC_NAMES.SELECT_BOM_PART_REVISION_CONTAINER;
         
         if (!this.domain.modifiedRiIdentRec) {
             this.domain.modifiedRiIdentRec = {};

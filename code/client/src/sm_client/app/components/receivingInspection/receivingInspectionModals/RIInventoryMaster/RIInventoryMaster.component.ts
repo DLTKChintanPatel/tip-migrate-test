@@ -31,7 +31,7 @@ export class RIInventoryMaster extends BaseComponentController implements OnInit
      
     }
     ngOnInit(): void {
-        this.riInventoryListGridContainer = this.enums.RI_INVENTORY_LIST_GRID_CONTAINER;
+        this.riInventoryListGridContainer = this.enums.GRID_CONTAINERS_GENERIC_NAMES.RI_INVENTORY_LIST_GRID_CONTAINER;
     }
     ngOnDestroy(): void {
         super.onDestroy();

@@ -61,10 +61,10 @@ export class TipOperationUpdateFormComponent implements OnInit, AfterViewInit {
   }
 
   ngOnInit(): void {
-    this.routeCodeTemplateListGridContainer = this.enums.ROUTE_CODE_TEMPLATE_CONTAINER;
-    this.routeCodeTemplateListGenericName = this.enums.ROUTE_CODE_TEMPLATE_GENERIC_NAME;
-    this.openWorkOrderListGridContainer = this.enums.OPEN_WORK_ORDER_CONTAINER;
-    this.openWorkOrderListGenericName = this.enums.OPEN_WORK_ORDER_GENERIC_NAME;
+    this.routeCodeTemplateListGridContainer = this.enums.GRID_CONTAINERS_GENERIC_NAMES.ROUTE_CODE_TEMPLATE_CONTAINER;
+    this.routeCodeTemplateListGenericName = this.enums.GRID_CONTAINERS_GENERIC_NAMES.ROUTE_CODE_TEMPLATE_GENERIC_NAME;
+    this.openWorkOrderListGridContainer = this.enums.GRID_CONTAINERS_GENERIC_NAMES.OPEN_WORK_ORDER_CONTAINER;
+    this.openWorkOrderListGenericName = this.enums.GRID_CONTAINERS_GENERIC_NAMES.OPEN_WORK_ORDER_GENERIC_NAME;
   }
 
   ngAfterViewInit(): void {

@@ -83,8 +83,8 @@ export class InternalCustSerialNumRelFormView extends InternalCustSerialNumRelCo
 
     ngOnInit(): void {
         super.onInit();
-        this.historyListGridContainer = this.enums.INTERNAL_CUST_SN_REL_HISTORY_LIST_GRID_CONTAINER;
-        this.historyListGenericName = this.enums.INTERNAL_CUST_SN_REL_HISTORY_LIST_GENERIC_NAME;
+        this.historyListGridContainer = this.enums.GRID_CONTAINERS_GENERIC_NAMES.INTERNAL_CUST_SN_REL_HISTORY_LIST_GRID_CONTAINER;
+        this.historyListGenericName = this.enums.GRID_CONTAINERS_GENERIC_NAMES.INTERNAL_CUST_SN_REL_HISTORY_LIST_GENERIC_NAME;
         this.historyList = [];
         this.fromModule = "SN";
         this.customerNumberMRUValues = this.angularDataService.getMRUList("customerNumberMRU");

@@ -354,14 +354,14 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
            this.domain.fullView = true;
        }
 
-       this.tcLowerAuditGridContainer = this.enums.TC_LOWER_AUDIT_GRID_CONTAINER;
-       this.tcLowerAuditGridGenericName = this.enums.TC_LOWER_AUDIT_GRID_GENERIC_NAME;
+       this.tcLowerAuditGridContainer = this.enums.GRID_CONTAINERS_GENERIC_NAMES.TC_LOWER_AUDIT_GRID_CONTAINER;
+       this.tcLowerAuditGridGenericName = this.enums.GRID_CONTAINERS_GENERIC_NAMES.TC_LOWER_AUDIT_GRID_GENERIC_NAME;
 
-       this.tcLowerLevelGridContainer = this.enums.TC_LOWER_LEVEL_GRID_CONTAINER;
-       this.tcLowerLevelConfigGenericName = this.enums.TC_LOWER_LEVEL_GRID_GENERIC_NAME;
+       this.tcLowerLevelGridContainer = this.enums.GRID_CONTAINERS_GENERIC_NAMES.TC_LOWER_LEVEL_GRID_CONTAINER;
+       this.tcLowerLevelConfigGenericName = this.enums.GRID_CONTAINERS_GENERIC_NAMES.TC_LOWER_LEVEL_GRID_GENERIC_NAME;
 
-       this.tcUpperLevelAuditGridContainer = this.enums.TC_UPPER_LEVEL_GRID_CONTAINER;
-       this.tcUpperLevelAuditGridGenericName = this.enums.TC_UPPER_LEVEL_GRID_GENERIC_NAME;
+       this.tcUpperLevelAuditGridContainer = this.enums.GRID_CONTAINERS_GENERIC_NAMES.TC_UPPER_LEVEL_GRID_CONTAINER;
+       this.tcUpperLevelAuditGridGenericName = this.enums.GRID_CONTAINERS_GENERIC_NAMES.TC_UPPER_LEVEL_GRID_GENERIC_NAME;
 
        this.deviceApprovalListGridContainer = 'deviceApprovalListGridContainer';
        this.deviceApprovalListGridGenericName = 'deviceApprovalListGridGenericName';    

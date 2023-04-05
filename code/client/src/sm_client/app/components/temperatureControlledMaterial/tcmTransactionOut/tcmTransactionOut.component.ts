@@ -35,6 +35,7 @@ import { GetInventoryRecordForTransactionOutResponseDTO } from 'src/sm_client/ap
 import { GetInventoryRecordForTransactionOutRequestDTO } from 'src/sm_client/app/common/dataservice/dto/getInventoryRecordForTransactionOutRequestDTO.model';
 import { SupervisorAuthenticateRequestDTO } from 'src/sm_client/app/common/dataservice/dto/supervisorAuthenticateRequestDTO.model';
 import { MaterialExpirSupOverride } from 'src/sm_client/app/common/dataservice/domain/materialExpirSupOverride.model';
+import { GRID_CONTAINERS_GENERIC_NAMES } from '../../common/enums-angular';
 
 interface IMInventoryTransactionExtendedDTO extends IMInventoryTransactionRecordDTO {
     id?: number;
@@ -150,13 +151,13 @@ export class TcmTransactionOutComponent extends BaseComponentController implemen
         this.nextId = 1;
         this.screenReadOnly = this.getUserAccessTypeValue('TCMfrmTransactionOut998') == 'V';
         this.transactionGridData = [];
-        this.tcmTransactionOutGridContainer = this.enums.TCM_TRANSACTION_OUT_GRID_CONTAINER;
+        this.tcmTransactionOutGridContainer = GRID_CONTAINERS_GENERIC_NAMES.TCM_TRANSACTION_OUT_GRID_CONTAINER;
         this.tempInventoryGridData = [];
         this.materialExpirSupOverrides = [];
-        this.tcmFilteredWorkOrderBomGridContainer = this.enums.TCM_FILTERED_WORK_ORDER_BOM_GRID_CONTAINER;
+        this.tcmFilteredWorkOrderBomGridContainer = GRID_CONTAINERS_GENERIC_NAMES.TCM_FILTERED_WORK_ORDER_BOM_GRID_CONTAINER;
         this.currentSelectedTcmBomRecord = {};
         this.tcmFilteredWorkOrderBomList = [];
-        this.availableMaterialGridContainer = this.enums.AVAILABLE_MATERIAL_GRID_CONTAINER;
+        this.availableMaterialGridContainer = GRID_CONTAINERS_GENERIC_NAMES.AVAILABLE_MATERIAL_GRID_CONTAINER;
         this.currentSelectedAvailableMaterialRecord = {};
         this.availableMaterialList = [];
         this.availableMaterialAvailableQty = 0;
@@ -439,7 +440,7 @@ export class TcmTransactionOutComponent extends BaseComponentController implemen
     getInventoryStatusByStatusType() {
         let params: TcmInventoryStatusByStatusTypeRequestDTO = {
             "businessUnit": this.userData.businessUnit,
-            "statusType":   this.enums.INVENTORY_STATUS_TYPES.OUT
+            "statusType":   this.enums.GRID_CONTAINERS_GENERIC_NAMES.INVENTORY_STATUS_TYPES.OUT
         };
         this.tipSharedService.angularDataService.getInventoryStatusByStatusType(params).subscribe(data => {
             if (data.message) {

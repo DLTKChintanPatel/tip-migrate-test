@@ -21,7 +21,7 @@ import { GridHelper } from '../../tipBasicComponents/grid/gridHelper.util';
 import { hideModal, showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
 import { firstValueFrom } from 'src/sm_client/app/utils/observableUtils';
 import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
-import { WorkOrderFindFormComponent } from '../../common/findFormAngular/workOrderFindForm/workOrderFindForm.component';
+import { WorkOrderFindFormComponent, WorkOrderFindFormEvent } from '../../common/findFormAngular/workOrderFindForm/workOrderFindForm.component';
 import { InventoryItemNumberFindFormComponent } from '../../common/findFormAngular/inventoryItemNumberFindForm/inventoryItemNumberFindForm.component';
 import { AssetNumberFindFormComponent, AssetNumberFindFormResponseType } from '../../common/findFormAngular/assetNumberFindForm/assetNumberFindForm.component';
 import { GtMaster } from 'src/sm_client/app/common/dataservice/domain/gtMaster.model';
@@ -116,8 +116,8 @@ export class TcmTransactionInComponent extends BaseComponentController implement
     @ViewChild(GridComponent) tcmTransactionInGridComponent: GridComponent;
     @ViewChild('resultsAttachment') resultsAttachmentBarComponent: TipAttachmentBarComponent;
     workOrderFindForm = new LazyLoadedChildHelper<WorkOrderFindFormComponent>();
-    @ViewChild(WorkOrderFindFormComponent) set workOrderFindFormInit(e: WorkOrderFindFormComponent) {
-        this.workOrderFindForm.componentSetter(e);
+    @ViewChild(WorkOrderFindFormComponent) set workOrderFindFormInit(element: WorkOrderFindFormComponent) {
+        this.workOrderFindForm.componentSetter(element);
     }
 
     inventoryItemNumberFindForm = new LazyLoadedChildHelper<InventoryItemNumberFindFormComponent>();
@@ -158,8 +158,8 @@ export class TcmTransactionInComponent extends BaseComponentController implement
         this.storageLocMRUValues = this.tipSharedService.angularDataService.getMRUList("storageLocMRU");
         this.nextId = 1;
         this.transactionGridData = [];
-        this.gridListContainer = this.enums.TCM_TRANSACTION_IN_GRID_CONTAINER;
-        this.gridListGenericName = this.enums.TCM_TRANSACTION_IN_GRID_GENERIC_NAME;
+        this.gridListContainer = this.enums.GRID_CONTAINERS_GENERIC_NAMES.TCM_TRANSACTION_IN_GRID_CONTAINER;
+        this.gridListGenericName = this.enums.GRID_CONTAINERS_GENERIC_NAMES.TCM_TRANSACTION_IN_GRID_GENERIC_NAME;
         this.screenReadOnly = this.getUserAccessTypeValue('TCMfrmTransactionIn998') == 'V';
         this.getInventoryStatusByStatusType();
         this.getInventoryOutStatusByStatusType();
@@ -276,7 +276,7 @@ export class TcmTransactionInComponent extends BaseComponentController implement
     getInventoryStatusByStatusType() {
         let params: TcmInventoryStatusByStatusTypeRequestDTO = {
             "businessUnit": this.userData.businessUnit,
-            "statusType":   this.enums.INVENTORY_STATUS_TYPES.IN
+            "statusType":   this.enums.GRID_CONTAINERS_GENERIC_NAMES.INVENTORY_STATUS_TYPES.IN
         };
         this.tipSharedService.angularDataService.getInventoryStatusByStatusType(params).subscribe(data => {
             if (data.message) {
@@ -295,7 +295,7 @@ export class TcmTransactionInComponent extends BaseComponentController implement
     getInventoryOutStatusByStatusType() {
         let params: TcmInventoryStatusByStatusTypeRequestDTO = {
             "businessUnit": this.userData.businessUnit,
-            "statusType":   this.enums.INVENTORY_STATUS_TYPES.OUT
+            "statusType":   this.enums.GRID_CONTAINERS_GENERIC_NAMES.INVENTORY_STATUS_TYPES.OUT
         };
         this.tipSharedService.angularDataService.getInventoryStatusByStatusType(params).subscribe(data => {
             if (data.message) {
@@ -911,17 +911,16 @@ export class TcmTransactionInComponent extends BaseComponentController implement
     }
 
     openWorkOrderFindForm() {
-        // this.findFormLoaded.tipWorkOrderFindForm = true;
-        // setTimeout(() => {
-        //     openWorkOrderFindForm(this, null, null, null, true);
-        // }, 0);
-        //TODO:  have to implement after completing Work Order Find Form 
+        this.workOrderFindForm.loadComponent()
+            .then(element => {
+                element.showFindForm(false, false, 'parent');
+            })
     }
 
-    // selectWorkOrderFind(data) {
-    //     this.setParamsAndFetchTransactionList(data);
-    //     hideModal('#WorkOrderFind');
-    // }
+    selectWorkOrderFindClickOK(data: WorkOrderFindFormEvent) {
+        let list: GetInventoryRecordForTransactionOutRequestDTO = lodash.cloneDeep(data);
+        this.setParamsAndFetchTransactionList([list]);
+    }
 
     clearWorkOrder() {
         this.currentRecord.workOrder = '';

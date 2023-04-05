@@ -94,7 +94,7 @@ export class SmRatingHistoryComponent extends SupplierMasterCommonController imp
     ngOnInit(): void {
         super.onInit();
         this.smRatingHistoryGridContainer = 'smRatingHistoryGridContainer';
-        this.smRatingHistGenericName = this.enums.SUPPLIER_MASTER_RATINGHIST_GENERIC_NAME;
+        this.smRatingHistGenericName = this.enums.GRID_CONTAINERS_GENERIC_NAMES.SUPPLIER_MASTER_RATINGHIST_GENERIC_NAME;
         this.suppliermasterSelectedRow = this.domain.getSmRecord();
         if (!this.domain.accessMap.tsRatingHistory7) {
             // should never get here as this tab should have been hidden

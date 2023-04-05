@@ -17,6 +17,7 @@ import { RelationTabInterface } from 'src/sm_client/app/interfaces/relationTabIn
 import { GenericRelationTabUtils } from 'src/sm_client/app/components/common/genericRelationTabUtils/genericRelationTab.utils';
 import { TipGridConfig } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
 import { TaskPlanTemplateFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/taskPlanTemplateFindForm/taskPlanTemplateFindForm.component';
+import { GRID_CONTAINERS_GENERIC_NAMES } from 'src/sm_client/app/components/common/enums-angular';
 
 @Component({
     selector: 'apq-type-rel-task-plan-template',
@@ -55,8 +56,8 @@ export class ApqTypeRelTaskPlanTemplate extends ApqTypeCommonController implemen
         this.fromModule = "APQ";
         this.gridData = [];
         this.selectedRelation = {};
-        this.gridContainer = this.enums.APQ_TYPE_REL_TASK_PLAN_TEMPLATE_GRID_CONTAINER;
-        this.gridContainerGenericName = this.enums.APQ_TYPE_REL_TASK_PLAN_TEMPLATE_GENERIC_NAME;
+        this.gridContainer = GRID_CONTAINERS_GENERIC_NAMES.APQ_TYPE_REL_TASK_PLAN_TEMPLATE_GRID_CONTAINER;
+        this.gridContainerGenericName = GRID_CONTAINERS_GENERIC_NAMES.APQ_TYPE_REL_TASK_PLAN_TEMPLATE_GENERIC_NAME;
         this.selectedRelationIndex = 0;
         this.isCreatingNewRelation = false;
         this.domain.relationDataEdited = false;

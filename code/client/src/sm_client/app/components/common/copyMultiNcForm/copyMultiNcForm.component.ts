@@ -1855,8 +1855,8 @@ export class CopyMultiNcFormComponent implements OnInit, AfterViewInit {
     }
 
     loadPurchasingDetailGrid() {
-        this.purchasingDetailGridContainer = this.enums.PURCHASING_DETAILS_FOR_NC_CONTAINER_2;
-        this.purchasingDetailGenericName = this.enums.PURCHASING_DETAILS_FOR_NC_GENERIC_NAME_2;
+        this.purchasingDetailGridContainer = this.enums.GRID_CONTAINERS_GENERIC_NAMES.PURCHASING_DETAILS_FOR_NC_CONTAINER_2;
+        this.purchasingDetailGenericName = this.enums.GRID_CONTAINERS_GENERIC_NAMES.PURCHASING_DETAILS_FOR_NC_GENERIC_NAME_2;
         this.purchasingDetailGridConfig = this.getPuchasingDetailGridConfig();
     }
 

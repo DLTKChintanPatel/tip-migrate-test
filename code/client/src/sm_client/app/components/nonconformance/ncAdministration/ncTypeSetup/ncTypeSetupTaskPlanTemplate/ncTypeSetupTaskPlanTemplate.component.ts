@@ -78,10 +78,10 @@ export class NcTypeSetupTaskPlanTemplate extends NcTypeSetupCommonController imp
         super.onInit();
         this.gridData = [];
         this.selectedRelation = {};
-        this.gridContainer = this.enums.TASK_PLAN_TEMPLATE_NC_TYPE_LIST_GRID_CONTAINER;
-        this.gridContainerGenericName = this.enums.TASK_PLAN_TEMPLATE_NC_TYPE_LIST_GRID_GENERIC_NAME;
-        this.taskPlanTemplateUpperGridContainer = this.enums.TASK_PLAN_TEMPLATE_UPPER_GRID_CONTAINER;
-        this.taskPlanTemplateLowerGridContainer = this.enums.TASK_PLAN_TEMPLATE_LOWER_GRID_CONTAINER;
+        this.gridContainer = this.enums.GRID_CONTAINERS_GENERIC_NAMES.TASK_PLAN_TEMPLATE_NC_TYPE_LIST_GRID_CONTAINER;
+        this.gridContainerGenericName = this.enums.GRID_CONTAINERS_GENERIC_NAMES.TASK_PLAN_TEMPLATE_NC_TYPE_LIST_GRID_GENERIC_NAME;
+        this.taskPlanTemplateUpperGridContainer = this.enums.GRID_CONTAINERS_GENERIC_NAMES.TASK_PLAN_TEMPLATE_UPPER_GRID_CONTAINER;
+        this.taskPlanTemplateLowerGridContainer = this.enums.GRID_CONTAINERS_GENERIC_NAMES.TASK_PLAN_TEMPLATE_LOWER_GRID_CONTAINER;
         
         
         this.selectedRelationIndex = 0;

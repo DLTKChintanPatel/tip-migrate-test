@@ -116,12 +116,12 @@ export class NcListComponent extends NonconformanceCommonController implements O
     
 
         this.ncListGridContainer = 'ncListGridContainer';
-        this.ncListGenericName = this.enums.NONCONFORMANCE_LIST_GENERIC_NAME;
+        this.ncListGenericName = this.enums.GRID_CONTAINERS_GENERIC_NAMES.NONCONFORMANCE_LIST_GENERIC_NAME;
         this.internalUserOrAdmin = this.userData.restrictSupplier == null;
         this.ncPwAdmin = this.domain.pwAdmin;
         this.domain.setProcessEnabled(false);
-        this.pivotGridContainer = this.enums.NC_LIST_PIVOT_CONTAINER;
-        this.pivotGridGenericName = this.enums.NC_LIST_PIVOT_GENERIC_NAME;
+        this.pivotGridContainer = this.enums.GRID_CONTAINERS_GENERIC_NAMES.NC_LIST_PIVOT_CONTAINER;
+        this.pivotGridGenericName = this.enums.GRID_CONTAINERS_GENERIC_NAMES.NC_LIST_PIVOT_GENERIC_NAME;
 
         // Need to handle loading of grid differently when we're in sfeNonconformance vs nonconformance.
         //   In sfeNonconformance we want to load all NC's with the WO # on the current SFE WorkOrder.

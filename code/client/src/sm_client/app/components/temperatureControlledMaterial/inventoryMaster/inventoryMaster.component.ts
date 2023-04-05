@@ -26,6 +26,7 @@ import { TipAuditTrailComponent } from '../../tipProcessComponents/tip-audit-tra
 import { CopyInventoryRecordDTO } from 'src/sm_client/app/common/dataservice/dto/copyInventoryRecordDTO.model';
 import { BaseRequestDTO } from 'src/sm_client/app/common/dataservice/dto/baseRequestDTO.model';
 import { RIIdentificationRequestDTO } from 'src/sm_client/app/common/dataservice/dto/rIIdentificationRequestDTO.model';
+import { GRID_CONTAINERS_GENERIC_NAMES } from '../../common/enums-angular';
 
 const DECIMAL_POINT_LIMIT_FOR_INITIAL_QTY = 4;
 
@@ -80,8 +81,8 @@ export class InventoryMasterComponent extends InventoryMasterCommonController im
         this.domain.allAttachmentBarSettingsComponent = [];
         this.domain.supplierRestrictionObj = this.getSupplierRestrictionInformation();
         this.domain.supplierRestricted = this.domain.supplierRestrictionObj.supplierRestricted;
-        this.inventoryMasterListGridContainer = this.enums.INVENTORY_MASTER_LIST_GRID_CONTAINER;
-        this.copyRecordGeneratorGridContainer = this.enums.COPY_RECORD_GENERATOR_GRID_CONTAINER;
+        this.inventoryMasterListGridContainer = GRID_CONTAINERS_GENERIC_NAMES.INVENTORY_MASTER_LIST_GRID_CONTAINER;
+        this.copyRecordGeneratorGridContainer = GRID_CONTAINERS_GENERIC_NAMES.COPY_RECORD_GENERATOR_GRID_CONTAINER;
         
         if (!this.vari) {
             this.initLanguage();
@@ -202,18 +203,18 @@ export class InventoryMasterComponent extends InventoryMasterCommonController im
                 } else {
                     this.domain.allInventoryStatusList = data.inventoryStatusList ? data.inventoryStatusList : [];
                     this.domain.activeStatuses = this.domain.allInventoryStatusList
-                        .filter(row => row.status == this.enums.INVENTORY_STATUS_TYPES.INV)
+                        .filter(row => row.status == this.enums.GRID_CONTAINERS_GENERIC_NAMES.INVENTORY_STATUS_TYPES.INV)
                         .map(row => row.title)
                         .sort();
                     this.domain.statusListForChangeStatus = this.domain.allInventoryStatusList
-                        .filter(row => row.status != this.enums.INVENTORY_STATUS_TYPES.OUT)
+                        .filter(row => row.status != this.enums.GRID_CONTAINERS_GENERIC_NAMES.INVENTORY_STATUS_TYPES.OUT)
                         .map(row => row.title)
                         .sort();
                     this.domain.allInventoryStatusListForChangeStatus = this.domain.allInventoryStatusList
                         .map(row => row.title)
                         .sort();
                     this.domain.outStatusListForChangeStatus = this.domain.allInventoryStatusList
-                        .filter(row => row.status == this.enums.INVENTORY_STATUS_TYPES.OUT)
+                        .filter(row => row.status == this.enums.GRID_CONTAINERS_GENERIC_NAMES.INVENTORY_STATUS_TYPES.OUT)
                         .map(row => row.title)
                         .sort();
                 }

@@ -43,7 +43,7 @@ export class Receipts extends PurchasingDetailCommonController implements OnInit
         this.vari = this.angularDataService.languageObject;
         this.receiptsList = this.purchasingDetailService.currentPOLine ? this.purchasingDetailService.currentPOLine.receipts : [];
         this.gridContainer = 'gridContainer';
-        this.purchaseReceiptsGenericName = this.enums.SUPPLIER_PURCHASE_RECEIPT_GENERIC_NAME;
+        this.purchaseReceiptsGenericName = this.enums.GRID_CONTAINERS_GENERIC_NAMES.SUPPLIER_PURCHASE_RECEIPT_GENERIC_NAME;
         let self = this;
 
         this.subscribeToEventQueueService(this.domain, 'UPDATE_LANG', () => {

@@ -44,7 +44,7 @@ export class ByCommodityCode extends ViewMonthlyResultsCommonController implemen
         this.vari = this.angularDataService.languageObject;
 
         this.gridContainer = "byCommodityCodeGridView";
-        this.viewMonthCommodityGenericName = this.enums.SUPPLIER_VIEWMONTH_BYCOMMODITY_GENERIC_NAME;
+        this.viewMonthCommodityGenericName = this.enums.GRID_CONTAINERS_GENERIC_NAMES.SUPPLIER_VIEWMONTH_BYCOMMODITY_GENERIC_NAME;
 
         this.displayCommodityCode = '';
         let self = this;

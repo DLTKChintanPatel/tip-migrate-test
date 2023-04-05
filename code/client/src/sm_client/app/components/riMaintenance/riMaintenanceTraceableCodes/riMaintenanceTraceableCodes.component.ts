@@ -69,8 +69,8 @@ export class ReceivingInspectionTraceableCodes extends  RiMaintenanceCommonContr
         this.fromState = this.stateParams.fromState;
         this.firstLoad = false;
         this.qyeryButton = false;
-        this.riMaintenanceTraceableCodesListGridContainer = this.enums.RI_MAINTENANCE_TRACEABLE_CODE_LIST_GRID_CONTAINER;
-        this.riMaintenanceTraceableCodesListGenericName = this.enums.RI_MAINTENANCE_TRACEABLE_CODE_LIST_GENERIC_NAME;
+        this.riMaintenanceTraceableCodesListGridContainer = this.enums.GRID_CONTAINERS_GENERIC_NAMES.RI_MAINTENANCE_TRACEABLE_CODE_LIST_GRID_CONTAINER;
+        this.riMaintenanceTraceableCodesListGenericName = this.enums.GRID_CONTAINERS_GENERIC_NAMES.RI_MAINTENANCE_TRACEABLE_CODE_LIST_GENERIC_NAME;
         this.domain.currentSelectedTraceableCode = null;
         this.domain.currentTraceableCodesIndex = 0;
         this.editedTraceableCode = null;

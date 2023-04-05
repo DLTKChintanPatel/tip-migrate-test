@@ -81,7 +81,7 @@ export class PoLine extends PurchasingDetailCommonController implements OnInit, 
         });
         $log.info('this.poLineService.clauseList :' + this.purchasingDetailService.clauseList);
         this.gridContainer = 'gridContainer';
-        this.purchasePOLineGenericName = this.enums.SUPPLIER_PURCHASE_CLAUSE_GENERIC_NAME;
+        this.purchasePOLineGenericName = this.enums.GRID_CONTAINERS_GENERIC_NAMES.SUPPLIER_PURCHASE_CLAUSE_GENERIC_NAME;
         this.MIN_MEASUREMENT = 0;
         this.MAX_MEASUREMENT = 9999999999;
     }

@@ -1626,7 +1626,7 @@ export class IpCommonCriteriaDetail extends IpCommonCriteriaController implement
                 "operationCode": ""
             };
             this.ipCommonCriteriaDetailService.getInspectMachineFuncResponse(url, params).then(data=>{
-                if (data.message) {
+                if (data && data.message) {
                     this.tipSharedService.messageDialogBoxService.show(this.vari[0].CONNECTION_FAILED + "\n " + data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
                     this.tipSharedService.messageDialogBoxService.show(this.vari[0].CONNECTION_SUCCESS, this.enums.MESSAGE_DIALOG_BOX.OK);

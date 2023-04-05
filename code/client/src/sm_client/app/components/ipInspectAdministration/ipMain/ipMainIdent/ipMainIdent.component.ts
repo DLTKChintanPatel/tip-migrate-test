@@ -679,7 +679,7 @@ export class IpMainIdentComponent extends IpMainCommonController implements OnIn
         this.inspectionIdentProcessCodeGridConfig = this.getInspectionIdentProcessCodeConfig();
     }
 
-    getInspectionIdentProcessCodeConfig(): TipGridConfig<any> {
+    getInspectionIdentProcessCodeConfig(): TipGridConfig<IpRecordToProcDTO> {
         let gridConfig = GridComponent.getGridDefaultConfig(this.inspectionIdentProcessCodeGridContainer); //Load default config from Grid Component
         gridConfig.columns = this.ipMainIdentService.getInspectionIdentProcessCodeColumns(this.vari[0]);
         gridConfig.height = 400;

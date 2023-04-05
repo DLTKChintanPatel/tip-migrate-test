@@ -17,6 +17,7 @@ import { GenericRelationTabUtils } from '../../../../../../common/genericRelatio
 import { ValueChangedEvent } from 'devextreme/ui/text_box';
 import { CaTypeRelCorrectiveActionService } from './caTypeRelCorrectiveAction.service';
 import { CaCodeFindFormComponent } from '../../../../../../common/findFormAngular/caCodeFindForm/caCodeFindForm.component';
+import { GRID_CONTAINERS_GENERIC_NAMES } from 'src/sm_client/app/components/common/enums-angular';
 
 @Component({
 	selector: 'ca-type-rel-corrective-action',
@@ -58,7 +59,7 @@ export class CaTypeRelCorrectiveAction extends CaTypeCommonController implements
 		this.gridData = [];
 		this.selectedRelation = {};
 		this.gridContainer = "caTypeRelCorrectiveAction";
-		this.gridContainerGenericName = this.enums.CA_TYPE_REL_CORRECTIVE_ACTION_GENERIC_NAME;
+		this.gridContainerGenericName = GRID_CONTAINERS_GENERIC_NAMES.CA_TYPE_REL_CORRECTIVE_ACTION_GENERIC_NAME;
 		this.selectedRelationIndex = 0;
 		this.isCreatingNewRelation = false;
 		this.domain.relationDataEdited = false;

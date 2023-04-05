@@ -53,8 +53,8 @@ export class RiMaintenanceList extends RiMaintenanceCommonController implements 
     }
 
     ngOnInit(): void {
-        this.riMaintenanceGridContainer = this.enums.RI_MAINTENANCE_LIST_GRID_CONTAINER;
-        this.riMaintenanceGenericName = this.enums.RI_MAINTENANCE_LIST_GENERIC_NAME;
+        this.riMaintenanceGridContainer = this.enums.GRID_CONTAINERS_GENERIC_NAMES.RI_MAINTENANCE_LIST_GRID_CONTAINER;
+        this.riMaintenanceGenericName = this.enums.GRID_CONTAINERS_GENERIC_NAMES.RI_MAINTENANCE_LIST_GENERIC_NAME;
         this.savedQuery = null;
 
         this.addCol = {};

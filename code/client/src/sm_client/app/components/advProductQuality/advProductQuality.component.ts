@@ -115,8 +115,8 @@ export class AdvProductQualityComponent extends AdvProductQualityCommonControlle
         this.apqProcessReportTypeList = null;
         this.domain.allAttachmentBarSettings = [];
         this.domain.supplierRestrictionObj = this.getSupplierRestrictionInformation();
-        this.apqTypeListGridContainer = this.enums.SELECT_APQ_TYPE_LIST_GRID_CONTAINER;
-        this.apqTypeListConfigGenericName = this.enums.SELECT_APQ_TYPE_LIST_GRID_GENERIC_NAME;
+        this.apqTypeListGridContainer = this.enums.GRID_CONTAINERS_GENERIC_NAMES.SELECT_APQ_TYPE_LIST_GRID_CONTAINER;
+        this.apqTypeListConfigGenericName = this.enums.GRID_CONTAINERS_GENERIC_NAMES.SELECT_APQ_TYPE_LIST_GRID_GENERIC_NAME;
     }
 
     ngOnInit(): void {

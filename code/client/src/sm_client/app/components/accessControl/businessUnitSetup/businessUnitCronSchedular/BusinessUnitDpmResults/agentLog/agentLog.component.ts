@@ -18,6 +18,7 @@ import { UpdateAgentStatusViewRequestDTO } from "src/sm_client/app/common/datase
 import { AgentProcessRequestDTO } from "src/sm_client/app/common/dataservice/dto/agentProcessRequestDTO.model";
 import { AgentLogDTO } from "src/sm_client/app/common/dataservice/dto/agentLogDTO.model";
 import { BusinessUnitDpmResultsCommonController } from "../businessUnitDpmResultsCommon.controller";
+import { GRID_CONTAINERS_GENERIC_NAMES } from "src/sm_client/app/components/common/enums-angular";
 
 
 const SERVICE_TYPE = 'CRONS';
@@ -71,8 +72,8 @@ export class AgentLogComponent extends BusinessUnitDpmResultsCommonController im
 
         this.agentLogList = [];
         this.userData = this.angularDataService.getUser().getUserData();
-        this.gridAgentLogContainer = this.enums.AGENT_LOG_GRID_CONTAINER;
-        this.gridAgentLogGenericName = this.enums.AGENT_LOG_GRID_GENERIC_NAME;
+        this.gridAgentLogContainer =GRID_CONTAINERS_GENERIC_NAMES.AGENT_LOG_GRID_CONTAINER;
+        this.gridAgentLogGenericName =GRID_CONTAINERS_GENERIC_NAMES.AGENT_LOG_GRID_GENERIC_NAME;
         this.configAgentGrid();
        
     }

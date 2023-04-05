@@ -43,8 +43,8 @@ export class ViewDpmResultsIpRecord extends BaseComponentController implements O
         this.messageDialogBoxService = messageDialogBoxService;
         this.uiRouter = uiRouter;
         this.vari = this.angularDataService.languageObject;
-        this.viewDpmResultsIpRecordGridContainer = this.enums.VIEW_DPM_RESULTS_IP_RECORD_LIST_GRID_CONTAINER;
-        this.viewDpmResultsIpRecordGenericName = this.enums.VIEW_DPM_RESULTS_IP_RECORD_LIST_GENERIC_NAME;
+        this.viewDpmResultsIpRecordGridContainer = this.enums.GRID_CONTAINERS_GENERIC_NAMES.VIEW_DPM_RESULTS_IP_RECORD_LIST_GRID_CONTAINER;
+        this.viewDpmResultsIpRecordGenericName = this.enums.GRID_CONTAINERS_GENERIC_NAMES.VIEW_DPM_RESULTS_IP_RECORD_LIST_GENERIC_NAME;
         this.viewDpmResultsIpRecord = [];
     }
 

@@ -52,8 +52,8 @@ export class NcTypeSetupDefectCodeRelation extends NcTypeSetupCommonController i
         super.onInit();
         this.gridData = [];
         this.selectedRelation = {};
-        this.gridContainer = this.enums.DEFECT_CODE_NC_TYPE_LIST_GRID_CONTAINER;
-        this.gridContainerGenericName = this.enums.DEFECT_CODE_NC_TYPE_LIST_GRID_GENERIC_NAME;
+        this.gridContainer = this.enums.GRID_CONTAINERS_GENERIC_NAMES.DEFECT_CODE_NC_TYPE_LIST_GRID_CONTAINER;
+        this.gridContainerGenericName = this.enums.GRID_CONTAINERS_GENERIC_NAMES.DEFECT_CODE_NC_TYPE_LIST_GRID_GENERIC_NAME;
         this.selectedRelationIndex = 0;
         this.isCreatingNewRelation = false;
         this.domain.relationDataEdited = false;

@@ -11,6 +11,7 @@ import { NotificationService } from "src/sm_client/app/common/notification/notif
 import { LazyLoadedChildHelper } from "src/sm_client/app/sharedTools/LazyLoadedChildHelper";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent } from "src/sm_client/app/utils/dxUtils/dxHtmlUtils";
+import { GRID_CONTAINERS_GENERIC_NAMES } from "../../common/enums-angular";
 import { TipInfoDrilldownComponent } from "../../common/tipInfoDrilldown/tipInfoDrilldown.component";
 import { GridComponent } from "../../tipBasicComponents/grid/grid.component";
 import { TipGridConfig } from "../../tipBasicComponents/grid/grid.types";
@@ -48,8 +49,8 @@ export class ApqActionHistoryComponent extends AdvProductQualityCommonController
         public advProductQualityService: AdvProductQualityService,
         private apqActionHistoryService: ApqActionHistoryService) {
         super( 'apqActionHistory', angularDataService, uiRouter, domain, tipSharedService, notificationService, advProductQualityService);
-        this.apqActionHistoryGridContainer = this.enums.APQ_ACTION_HISTORY_GRID_CONTAINER;
-        this.apqActionHistoryGenericName = this.enums.APQ_ACTION_HISTORY_GENERIC_NAME;
+        this.apqActionHistoryGridContainer = GRID_CONTAINERS_GENERIC_NAMES.APQ_ACTION_HISTORY_GRID_CONTAINER;
+        this.apqActionHistoryGenericName = GRID_CONTAINERS_GENERIC_NAMES.APQ_ACTION_HISTORY_GENERIC_NAME;
         this.apqActionHistoryData = [];
         this.departmentMap = new Map();
     }

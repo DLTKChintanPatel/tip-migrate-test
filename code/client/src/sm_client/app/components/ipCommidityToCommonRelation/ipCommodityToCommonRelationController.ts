@@ -5,7 +5,6 @@ import { IpCommodityToCommonRelationDomain } from "./commodityToCommonRelation.d
 import {UIRouter} from '@uirouter/angular';
 import { firstValueFrom } from "../../utils/observableUtils";
 import { CommodityToCommonRelationService } from "./commodityToCommonRelation.service";
-import { DOMAIN_EVENT_TYPES } from "../common/enums-angular";
 
 
 export class IpCommodityToCommonRelationController extends BaseComponentController {

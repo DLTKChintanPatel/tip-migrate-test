@@ -45,7 +45,7 @@ export class ByPartNumber extends ViewMonthlyResultsCommonController implements 
         this.vari = this.angularDataService.languageObject;
 
         this.gridContainer = "byPartNumberGridView";
-        this.viewMonthByPartGenericName = this.enums.SUPPLIER_VIEWMONTH_BYPART_GENERIC_NAME;
+        this.viewMonthByPartGenericName = this.enums.GRID_CONTAINERS_GENERIC_NAMES.SUPPLIER_VIEWMONTH_BYPART_GENERIC_NAME;
         this.displayPartNumber = '';
         let self = this;
         this.subscribeToEventQueueService(this.domain, 'UPDATE_LANG', () => {

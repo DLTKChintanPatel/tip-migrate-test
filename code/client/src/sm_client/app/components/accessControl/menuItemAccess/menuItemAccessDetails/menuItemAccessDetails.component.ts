@@ -105,8 +105,8 @@ export class MenuItemAccessDetails extends MenuItemAccessCommonController implem
         this.unChangedMenuItemAccessData = [];
         this.currentGridResults = [];
         this.menuItemAccessListGridCanEdit = true;
-        this.menuItemAccessListGridContainer = this.enums.MENU_ITEM_ACCESS_GRID_CONTAINER;
-        this.menuItemAccessListGenericName = this.enums.MENU_ITEM_ACCESS_GENERIC_NAME;
+        this.menuItemAccessListGridContainer = this.enums.GRID_CONTAINERS_GENERIC_NAMES.MENU_ITEM_ACCESS_GRID_CONTAINER;
+        this.menuItemAccessListGenericName = this.enums.GRID_CONTAINERS_GENERIC_NAMES.MENU_ITEM_ACCESS_GENERIC_NAME;
         this.currentSelectedMenuItemAccessRecord = null;
         this.currentRecordIndex = 0;
         this.menuTypeDefinition = {

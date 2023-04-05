@@ -78,8 +78,8 @@ export class SupplierQueryComponent extends SupplierMasterCommonController imple
         let self = this;
         this.smListGridData = [];
         this.loadPivotGrid = true;
-        this.pivotGridContainer = this.enums.SUPPLIER_MASTER_LIST_PIVOT_CONTAINER;
-        this.pivotGridGenericName = this.enums.SUPPLIER_MASTER_LIST_PIVOT_GENERIC_NAME;
+        this.pivotGridContainer = this.enums.GRID_CONTAINERS_GENERIC_NAMES.SUPPLIER_MASTER_LIST_PIVOT_CONTAINER;
+        this.pivotGridGenericName = this.enums.GRID_CONTAINERS_GENERIC_NAMES.SUPPLIER_MASTER_LIST_PIVOT_GENERIC_NAME;
         this.counter = 1;
 
         this.gridCanEdit = true;

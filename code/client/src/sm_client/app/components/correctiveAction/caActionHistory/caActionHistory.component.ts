@@ -17,6 +17,7 @@ import { TipAttachmentBarSaveAttachmentGrpEvent } from "../../tipBasicComponents
 import { GridComponent } from "../../tipBasicComponents/grid/grid.component";
 import { CleanUpEvents, StateTransitionInfo } from "../../baseComponent.controller";
 import { generateRecordLockInfoMessage } from "../../../utils/recordLockUtils";
+import { GRID_CONTAINERS_GENERIC_NAMES } from "../../common/enums-angular";
 
 @Component({
 	selector: 'ca-action-history',
@@ -50,8 +51,8 @@ export class CaActionHistoryComponent extends CorrectiveActionCommonController i
 		private caActionHistoryService: CaActionHistoryService) {
 		super('caActionHistory', domain, tipSharedService, notificationService, correctiveActionService);
 
-		this.caActionHistoryGridContainer = this.enums.CORRECTIVE_ACTION_ACTION_HISTORY_GRID_CONTAINER;
-		this.caActionHistoryGenericName = this.enums.CORRECTIVE_ACTION_ACTION_HISTORY_GENERIC_NAME;
+		this.caActionHistoryGridContainer = GRID_CONTAINERS_GENERIC_NAMES.CORRECTIVE_ACTION_ACTION_HISTORY_GRID_CONTAINER;
+		this.caActionHistoryGenericName = GRID_CONTAINERS_GENERIC_NAMES.CORRECTIVE_ACTION_ACTION_HISTORY_GENERIC_NAME;
 		this.caActionHistoryData = [];
 	}
 

@@ -17,6 +17,7 @@ import CaTypeCommonController from '../caTypeCommonController';
 import { CaTypeService } from '../caType.service';
 import { CaTypeListService } from './caTypeList.service';
 import { CaTypeDomain } from '../caType.domain';
+import { GRID_CONTAINERS_GENERIC_NAMES } from 'src/sm_client/app/components/common/enums-angular';
 
 @Component({
 	selector: 'ca-type-list',
@@ -51,8 +52,8 @@ export class CaTypeList extends CaTypeCommonController implements OnInit, OnDest
     ngOnInit(): void {
         super.onInit();
         this.userData = this.angularDataService.getUser().getUserData();
-        this.caTypeListGridContainer = this.enums.CA_TYPE_LIST_GRID_CONTAINER;
-        this.caTypeListGenericName = this.enums.CA_TYPE_LIST_GRID_GENERIC_NAME;
+        this.caTypeListGridContainer = GRID_CONTAINERS_GENERIC_NAMES.CA_TYPE_LIST_GRID_CONTAINER;
+        this.caTypeListGenericName = GRID_CONTAINERS_GENERIC_NAMES.CA_TYPE_LIST_GRID_GENERIC_NAME;
         
         this.subscribeToEventQueueService(this.domain, "CA_TYPE_RECORD_CHANGED", () => {
             this.changeSelectedRow();

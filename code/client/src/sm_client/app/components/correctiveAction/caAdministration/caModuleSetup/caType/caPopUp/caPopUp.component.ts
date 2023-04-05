@@ -100,7 +100,7 @@ export class CaTypeCaPopUp extends CaTypeCommonController implements OnInit, OnD
     ngOnInit(): void {
         super.onInit();
         this.ca6mPopUpGridContainer = 'ca6mPopUpGridContainer';
-        this.caSupplierRecoveryContainer = this.enums.POP_UP_78_SUPPLIER_RECOVERY_CONTAINER;
+        this.caSupplierRecoveryContainer = this.enums.GRID_CONTAINERS_GENERIC_NAMES.POP_UP_78_SUPPLIER_RECOVERY_CONTAINER;
         this.caSupplierRecoveryGridConfig = this.getCaSupplierRecoveryPopUpGridConfig();
         this.ca6mPopUpGridConfig = this.getCa6mPopUpGridConfig();
     }

@@ -62,7 +62,7 @@ export class GridView extends PurchasingDetailCommonController implements OnInit
         this.routeCode = "";
         this.inspectionRequired = null;
         this.gridContainer = 'gridViewContainer';
-        this.purchaseGridGenericName = this.enums.SUPPLIER_PURCHASE_GRID_GENERIC_NAME;
+        this.purchaseGridGenericName = this.enums.GRID_CONTAINERS_GENERIC_NAMES.SUPPLIER_PURCHASE_GRID_GENERIC_NAME;
         let self = this;
         this.massUpdateRecords = [];
         this.routeCodeList = this.purchasingDetailService.routeCodeList;

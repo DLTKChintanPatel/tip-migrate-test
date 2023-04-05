@@ -123,8 +123,8 @@ export class RIResultController extends ReceivingInspectionCommonController impl
         this.isInspectionComplete = true;
         this.findFormLoaded = {};
         this.resultAcceptedWarnings = [];
-        this.failedCriteriaListGridContainer = this.enums.FAILED_CRITERIA_LIST_GRID_CONTAINER;
-        this.failedCriteriaGenericName = this.enums.FAILED_CRITERIA_GENERIC_NAME;
+        this.failedCriteriaListGridContainer = this.enums.GRID_CONTAINERS_GENERIC_NAMES.FAILED_CRITERIA_LIST_GRID_CONTAINER;
+        this.failedCriteriaGenericName = this.enums.GRID_CONTAINERS_GENERIC_NAMES.FAILED_CRITERIA_GENERIC_NAME;
         this.failedCriteriaListGridConfig = this.getFailedCriteriaListGridConfigs();
         this.failedCriteriaListGridHelper = new GridHelper(this.angularDataService, this.failedCriteriaListGridContainer, this.failedCriteriaGenericName, null);
         this.failedCriteriaListGridData = [];
@@ -134,7 +134,7 @@ export class RIResultController extends ReceivingInspectionCommonController impl
 
         this.quantities = {};
         this.previousQuantity = {};
-        this.inventoryGridContainer = this.enums.FAILED_RI_COMPLETE_INVENTORY_GRID_CONTAINER;
+        this.inventoryGridContainer = this.enums.GRID_CONTAINERS_GENERIC_NAMES.FAILED_RI_COMPLETE_INVENTORY_GRID_CONTAINER;
         this.faiPartTypes = [ {
             "id":   'D',
             "name": this.vari[0].DETAIL

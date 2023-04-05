@@ -308,9 +308,9 @@ export class IpInspectComponent extends IpInspectCommonController  implements On
             }
         });
 
-        this.ipTraceGridContainer = this.enums.IP_TRACEABLE_GRID_CONTAINER;
-        this.ipTraceGenericName = this.enums.IP_TRACEABLE_GRID_GENERIC_NAME;
-        this.gridContainer = this.enums.IP_LIST_GRID_CONTAINER;
+        this.ipTraceGridContainer = this.enums.GRID_CONTAINERS_GENERIC_NAMES.IP_TRACEABLE_GRID_CONTAINER;
+        this.ipTraceGenericName = this.enums.GRID_CONTAINERS_GENERIC_NAMES.IP_TRACEABLE_GRID_GENERIC_NAME;
+        this.gridContainer = this.enums.GRID_CONTAINERS_GENERIC_NAMES.IP_LIST_GRID_CONTAINER;
         this.ipTraceGridCanEdit = true;
 
         this.getNcPwAdmin();

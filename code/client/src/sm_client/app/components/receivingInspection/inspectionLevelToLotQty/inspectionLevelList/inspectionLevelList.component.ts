@@ -52,8 +52,8 @@ export class InspectionLevelList extends InspectionLevelToLotQtyCommonController
     ngOnInit(): void {
         super.onInit();
 
-        this.inspectionLevelListGridContainer = "ri" + this.enums.INSPECTION_LEVEL_LIST_GRID_CONTAINER;
-        this.inspectionLevelListGenericName = "ri" + this.enums.INSPECTION_LEVEL_LIST_GENERIC_NAME;
+        this.inspectionLevelListGridContainer = "ri" + this.enums.GRID_CONTAINERS_GENERIC_NAMES.INSPECTION_LEVEL_LIST_GRID_CONTAINER;
+        this.inspectionLevelListGenericName = "ri" + this.enums.GRID_CONTAINERS_GENERIC_NAMES.INSPECTION_LEVEL_LIST_GENERIC_NAME;
         this.domain.inspectionLevelGridData = [];
         let self = this;
 

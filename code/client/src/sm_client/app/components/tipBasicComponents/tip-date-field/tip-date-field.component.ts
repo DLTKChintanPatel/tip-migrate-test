@@ -3,7 +3,7 @@ import { ValueChangedEvent } from 'devextreme/ui/date_box';
 import moment from 'moment';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
-import Enums from '../../common/enums';
+import Enums from '../../common/enums-angular';
 import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
 type AllowedTypes = 'date' | 'datetime'
 

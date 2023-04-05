@@ -51,9 +51,7 @@ export class BusinessUnitOracleInterfaceComponent extends BusinessUnitSetupCommo
            this.enableWarehouseItemRelModified = false;
         });
 
-    //     this.subscribeToEventQueueService(this.domain,'$stateChangeStart',  (event, toState, toParams, fromState, fromParams) {
-    //        self.changeState(event);
-    //    }); to do
+
       
     
     }

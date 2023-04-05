@@ -17,6 +17,7 @@ import { ValueChangedEvent } from 'devextreme/ui/text_box';
 import { CaTypeRelDefectLocationService } from './caTypeRelDefectLocation.service';
 import { CaTypeDefectLocRelDTO } from 'src/sm_client/app/common/dataservice/dto/caTypeDefectLocRelDTO.model';
 import { DefectLocationFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/defectLocationFindForm/defectLocationFindForm.component';
+import { GRID_CONTAINERS_GENERIC_NAMES } from 'src/sm_client/app/components/common/enums-angular';
 
 @Component({
     selector: 'ca-type-rel-defect-location',
@@ -58,7 +59,7 @@ export class CaTypeRelDefectLocation extends CaTypeCommonController implements O
         this.gridData = [];
         this.selectedRelation = {};
         this.gridContainer = "caTypeRelDefectLocation";
-        this.gridContainerGenericName = this.enums.CA_TYPE_REL_DEFECT_LOC_GENERIC_NAME;
+        this.gridContainerGenericName = GRID_CONTAINERS_GENERIC_NAMES.CA_TYPE_REL_DEFECT_LOC_GENERIC_NAME;
         this.selectedRelationIndex = 0;
         this.isCreatingNewRelation = false;
         this.domain.relationDataEdited = false;

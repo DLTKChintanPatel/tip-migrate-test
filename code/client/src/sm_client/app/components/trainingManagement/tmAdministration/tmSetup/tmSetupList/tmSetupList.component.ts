@@ -40,8 +40,8 @@ export class TmSetupList extends TmSetupCommonController implements OnInit, OnDe
     ngOnInit(): void {
         super.onInit();
         
-        this.gridListContainer = this.enums.TM_SETUP_LIST_GRID_CONTAINER;
-        this.gridListGenericName = this.enums.TM_SETUP_LIST_GRID_GENERIC_NAME;
+        this.gridListContainer = this.enums.GRID_CONTAINERS_GENERIC_NAMES.TM_SETUP_LIST_GRID_CONTAINER;
+        this.gridListGenericName = this.enums.GRID_CONTAINERS_GENERIC_NAMES.TM_SETUP_LIST_GRID_GENERIC_NAME;
         this.listGridData = [];
         this.stateParams = this.tipSharedService.uiRouter.globals.params;
         if (this.stateParams && this.stateParams.accessType) {

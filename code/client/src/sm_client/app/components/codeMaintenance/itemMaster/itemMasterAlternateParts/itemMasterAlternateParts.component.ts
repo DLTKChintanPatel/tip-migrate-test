@@ -14,6 +14,7 @@ import {
     GetItemMasterQueryResponseObject
 } from "../../../../common/dataservice/dto/getItemMasterQueryResponseObject.model";
 import {isObjectNullOrEmpty} from "../../../../utils/objectUtils";
+import { GRID_CONTAINERS_GENERIC_NAMES } from '../../../common/enums-angular';
 
 @Component({
     selector: 'item-master-alternate-parts',
@@ -46,8 +47,8 @@ export class ItemMasterAlternateParts extends ItemMasterCommonController impleme
 
     ngOnInit(): void {
         super.onInit();
-        this.alternatePartsListGridContainer = this.enums.ALTERNATE_PARTS_LIST_GRID_CONTAINER;
-        this.alternatePartsListGenericName = this.enums.ALTERNATE_PARTS_LIST_GENERIC_NAME;
+        this.alternatePartsListGridContainer = GRID_CONTAINERS_GENERIC_NAMES.ALTERNATE_PARTS_LIST_GRID_CONTAINER;
+        this.alternatePartsListGenericName = GRID_CONTAINERS_GENERIC_NAMES.ALTERNATE_PARTS_LIST_GENERIC_NAME;
         this.alternatePartsList = [];
 
         this.subscribeToEventQueueService(this.domain, "RECORD_CHANGED_OR_SAVED_OR_CANCELED", () => {

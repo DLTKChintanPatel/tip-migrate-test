@@ -5365,7 +5365,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
         this.includeInstructions = window.localStorage.getItem('includeInstructions') == "false" ? false : true;
         this.includeTimeCharges = window.localStorage.getItem('includeTimeCharges') == "false" ? false : true;
         this.domain.opGridContainer = 'sfeOperationsGridContainer';
-        this.domain.sfeOperationsGenericName = this.enums.SFE_OPERATIONS_LIST_GENERIC_NAME;
+        this.domain.sfeOperationsGenericName = this.enums.GRID_CONTAINERS_GENERIC_NAMES.SFE_OPERATIONS_LIST_GENERIC_NAME;
         this.loadOperationsList();
         this.domain.travelerReportGridConfig = this.getTravelerReportGridConfig();
         showModal('#travelerReportModal');
@@ -9477,8 +9477,8 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
                 this.domain.groupManagementWoGridData.forEach(row => {
                     let statusObj = {
                         "stepSn": row.minStepSn,
-                        "status": row.groupStatus == "O" && row.operationStatus != "C" ? this.enums.GROUP_MANAGEMENT_VALIDATION_NOT_STARTED
-                            : this.enums.GROUP_MANGEMENT_VALIDATION_COMPLETED,
+                        "status": row.groupStatus == "O" && row.operationStatus != "C" ? this.enums.GRID_CONTAINERS_GENERIC_NAMES.GROUP_MANAGEMENT_VALIDATION_NOT_STARTED
+                            : this.enums.GRID_CONTAINERS_GENERIC_NAMES.GROUP_MANGEMENT_VALIDATION_COMPLETED,
                         "warningMsg":           "",
                         "failureMsg":           "",
                         "sfeWorkOrderGroupsPk": row.sfeWorkOrderGroupsPk
