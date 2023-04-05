@@ -34,7 +34,7 @@ import { hideModal, showModal } from 'src/sm_client/app/utils/htmlComponentUtils
 import { DeleteGtProcessRowRequestDTO } from 'src/sm_client/app/common/dataservice/dto/deleteGtProcessRowRequestDTO.model';
 import { CleanUpEvents, StateTransitionInfo } from '../../baseComponent.controller';
 import { TipAuditTrailComponent } from '../../tipProcessComponents/tip-audit-trail/tip-audit-trail.component';
-import { NotificationService } from 'src/sm_client/app/common/notification/notification.svc';
+import { NotificationService } from 'src/sm_client/app/common/notification/notification.service';
 import { firstValueFrom } from 'src/sm_client/app/utils/observableUtils';
 import { gtToolCriteriaDTO } from 'src/sm_client/app/common/dataservice/dto/gtToolCriteriaDTO.model';
 import { GtResultToolUsage } from 'src/sm_client/app/common/dataservice/domain/gtResultToolUsage.model';

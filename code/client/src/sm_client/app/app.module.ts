@@ -11,7 +11,6 @@ import { ModalModule } from 'ngx-bootstrap/modal';
 import { MessageDialogBoxModule } from './components/messageDialogBox/messageDialogBox.module';
 import { AssetTypeStockRoomSelectModule } from './components/common/findFormAngular/assetTypeStockRoomSelect/assetTypeStockRoomSelect.module';
 import { TipSfeClockModule } from './components/common/tipSfeClockAngular/tipSfeClock.module';
-import { TipSfeMultiOpClockModule } from './components/common/tipSfeMultiOpClockAngular/tipSfeMultiOpClock.module';
 import { DxHtmlEditorModule, DxLoadPanelModule } from 'devextreme-angular';
 import { TipTreeListModule } from './components/tipBasicComponents/tip-tree-list/tip-tree-list.module';
 import { TipAttachmentBarModule } from './components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.module';
@@ -21,6 +20,8 @@ import { OperationFindFormModule } from './components/common/findFormAngular/ope
 import { TipDownloadFileModule } from './components/tipBasicComponents/tip-download-file/tip-download-file.module';
 import { UIRouterModule } from '@uirouter/angular';
 import { appState } from './app.state';
+import { commonAJSProviders } from './common/ajs-upgraded-providers';
+import { TipSfeMultiOpClockModule } from './components/common/tipSfeMultiOpClock/tipSfeMultiOpClock.module';
 
 @NgModule({
   imports: [
@@ -39,7 +40,6 @@ import { appState } from './app.state';
     TipAttachmentBarModule,
     OperationFindFormModule,
     TipDownloadFileModule,
-    TipSfeMultiOpClockModule,
     DxLoadPanelModule,
     DxHtmlEditorModule,
     ModalModule.forRoot(),

@@ -1,5 +1,5 @@
 import lodash from "lodash";
-import { NotificationService } from "../../common/notification/notification.svc";
+import { NotificationService } from "../../common/notification/notification.service";
 import { TipSharedService } from "../../sharedTools/tipSharedService.service";
 import BaseComponentController from "../baseComponent.controller";
 import MessageDialogBoxService from "../messageDialogBox/messageDialogBox.service";

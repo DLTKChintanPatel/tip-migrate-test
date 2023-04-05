@@ -9,7 +9,7 @@ import {UIRouter} from '@uirouter/angular';
 import {GRID_CONTAINERS_GENERIC_NAMES} from "../../../../../common/enums-angular";
 import { AngularDataService } from "../../../../../../common/dataservice/angularDataService.service";
 import {TipGridConfig} from "../../../../../tipBasicComponents/grid/grid.types";
-import {GridComponent, getGridInstance} from "../../../../../tipBasicComponents/grid/grid.component";
+import {GridComponent, getGridInstance, gridDoubleClick} from "../../../../../tipBasicComponents/grid/grid.component";
 import {GridHelper} from "../../../../../tipBasicComponents/grid/gridHelper.util";
 import {TipGridDataSource} from "../../../../../tipBasicComponents/grid/gridDataSource.util";
 import {CaProcessReportTypeCommonController} from "../caProcessReportTypeCommon.controller";

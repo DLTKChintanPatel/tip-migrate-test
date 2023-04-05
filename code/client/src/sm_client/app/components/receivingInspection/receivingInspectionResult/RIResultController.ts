@@ -13,7 +13,7 @@ import { uiLayoutUtils } from 'src/sm_client/app/utils/uiLayoutUtils';
 import { ReceivingInspectionService } from '../receivingInspection.service';
 import { ReceivingInspectionDomain } from '../receivingInspection.domain';
 import { RiParametersDomain } from '../../riAdministration/riParameters/riParameters.domain';
-import { NotificationService } from 'src/sm_client/app/common/notification/notification.svc';
+import { NotificationService } from 'src/sm_client/app/common/notification/notification.service';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { TipQaUiElement } from '../../tipBasicComponents/tip-qa-ui/tip-qa-ui.types';
 import { TipAttachmentSettings } from '../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
@@ -34,7 +34,7 @@ import { AttachmentCopyRequestDTO } from 'src/sm_client/app/common/dataservice/d
 import { MemoTextFindFormComponent } from '../../common/findFormAngular/memoTextFindForm/memoTextFindForm.component';
 import { TipZoomMemoFormComponent, ZoomElementDataType } from '../../common/tipZoomMemoForm/tipZoomMemoForm.component';
 import { LinkedNcCreationParams, TipLinkedNcCreationPromptComponent } from '../../tipProcessComponents/linkedNcCreationPrompt/linkedNcCreationPrompt.component';
-import { SpcPastResultsDetailsStandaloneComponent, StandaloneSpcPastResultDetailParams } from '../../statisticalProcessControl/spcProcess/spcPastResultsAngular/spcPastResultsDetails/spcPastResultsDetailsStandalone.component';
+import { SpcPastResultsDetailsStandaloneComponent, StandaloneSpcPastResultDetailParams } from '../../statisticalProcessControl/spcProcess/spcPastResults/spcPastResultsDetails/spcPastResultsDetailsStandalone.component';
 import { RiNcHistory } from '../receivingInspectionModals/RiNcHistory/RiNcHistory.component';
 
 // For handling the common functionality

@@ -4,7 +4,7 @@ import lodash from 'lodash';
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
 import { GtMasterCommonController } from "../gtMasterCommon.controller";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
-import { NotificationService } from "src/sm_client/app/common/notification/notification.svc";
+import { NotificationService } from "src/sm_client/app/common/notification/notification.service";
 import { GtMasterService } from "../gtMaster.service";
 import { ExtendedGtMaster, GtMasterDomain } from "../gtMaster.domain";
 import { GtMasterGridViewService } from "./gtMasterGridview.service";

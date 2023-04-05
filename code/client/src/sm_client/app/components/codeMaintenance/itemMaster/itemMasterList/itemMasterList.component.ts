@@ -37,7 +37,7 @@ import {
 } from "../../../../common/dataservice/dto/saveItemMasterMassUpdateRequestDTO.model";
 import {dateToFrmtDate} from "../../../../utils/dateUtils";
 import {showModal} from "../../../../utils/htmlComponentUtils";
-import {MessageDialogBoxService} from "../../../messageDialogBox/messageDialogBox.service";
+import MessageDialogBoxService from "../../../messageDialogBox/messageDialogBox.service";
 import {getBUObjectRequestDTO} from "../../../../common/dataservice/dto/getBUObjectRequestDTO.model";
 import {BusinessUnitDTO} from "../../../../common/dataservice/dto/businessUnitDTO.model";
 import {

@@ -5,7 +5,7 @@ import $log from 'hlog';
 import lodash from "lodash";
 import { CorrectiveActionCommonController } from "../correctiveActionCommon.controller";
 import { CaData, CorrectiveActionDomain, ExtendedCaRecord } from "../correctiveAction.domain";
-import { NotificationService } from "src/sm_client/app/common/notification/notification.svc";
+import { NotificationService } from "src/sm_client/app/common/notification/notification.service";
 import { CorrectiveActionService } from "../correctiveAction.service";
 import { CaIdentificationService } from "./caIdentification.service";
 import { CaTypeDomain } from "../caAdministration/caModuleSetup/caType/caType.domain";

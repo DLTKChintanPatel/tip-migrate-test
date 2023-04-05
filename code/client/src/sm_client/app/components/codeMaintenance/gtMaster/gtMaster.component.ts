@@ -5,7 +5,7 @@ import { Component, DoCheck, OnDestroy, OnInit, ViewChild } from "@angular/core"
 import { GtMasterCommonController } from "./gtMasterCommon.controller";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import { GtMasterService } from "./gtMaster.service";
-import { NotificationService } from "src/sm_client/app/common/notification/notification.svc";
+import { NotificationService } from "src/sm_client/app/common/notification/notification.service";
 import { ExtendedGtMaster, GtMasterDomain } from "./gtMaster.domain";
 import { hideModal, showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
 import { firstValueFrom } from 'src/sm_client/app/utils/observableUtils';

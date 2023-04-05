@@ -8,7 +8,7 @@ import {RiParametersService} from './riParameters.service';
 import {RiParametersDomain} from './riParameters.domain';
 import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
 import { RiParametersCommonController } from './riParametersCommon.controller';
-import { LocalizationService } from 'src/sm_client/app/common/localizationServiceAngular/localizationService';
+import { LocalizationService } from 'src/sm_client/app/common/localizationService/localizationService';
 import lodash from 'lodash';
 import { RISetupRequestDTO } from 'src/sm_client/app/common/dataservice/dto/rISetupRequestDTO.model';
 import { TipAttachmentBarComponent } from '../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';

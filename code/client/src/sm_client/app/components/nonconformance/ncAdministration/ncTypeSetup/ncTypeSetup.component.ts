@@ -14,8 +14,8 @@ import { NcTypeSetupCommonController } from './ncTypeSetupCommonController';
 import { NcTypeExtDTO } from 'src/sm_client/app/common/dataservice/dto/ncTypeExtDTO.model';
 import { NcTypeHistDTO } from 'src/sm_client/app/common/dataservice/dto/ncTypeHistDTO.model';
 import { TipAttachmentBarComponent } from '../../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
-import { LocalizationService } from 'src/sm_client/app/common/localizationServiceAngular/localizationService';
-import { LocalizationServiceType } from 'src/sm_client/app/common/localizationServiceAngular/localizationService.type';
+import { LocalizationService } from 'src/sm_client/app/common/localizationService/localizationService';
+import { LocalizationServiceType } from 'src/sm_client/app/common/localizationService/localizationService.type';
 
 @Component({
 	selector: 'nc-type-setup',

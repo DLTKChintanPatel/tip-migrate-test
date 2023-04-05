@@ -21,7 +21,7 @@ import workInstructionSpecificInstructions from './workInstructionSpecificInstru
 import workInstructionSpecificCriteria from './workInstructionSpecificCriteria/workInstructionSpecificCriteria';
 import massUpdateWorkOrder from './workInstructionModals/massUpdateWorkOrder/massUpdateWorkOrder';
 import massUpdateRoute from './workInstructionModals/massUpdateRoute/massUpdateRoute';
-import traceableConfiguration from "../traceableConfiguration/traceableConfiguration";
+import traceableConfiguration from "../traceableConfigurationAngularJs/traceableConfiguration";
 import workOrderApproval from '../workInstruction/workOrderApproval/workOrderApproval';
 import workOrderStepRelation from './workOrderStepRelation/workOrderStepRelation';
 import stepOrderFindForm from "../common/stepOrderFindForm/stepOrderFindForm";

@@ -15,8 +15,8 @@ import { ApqTypeDomain } from './apqType.domain';
 import ApqTypeCommonController from './apqTypeCommonController';
 import { dateToFrmtDateDetailedWithoutAmPm } from '../../../../../utils/dateUtils';
 import { isObjectNullOrEmpty, isNullOrEmpty } from '../../../../../utils/objectUtils';
-import { LocalizationService } from 'src/sm_client/app/common/localizationServiceAngular/localizationService';
-import { LocalizationServiceType } from 'src/sm_client/app/common/localizationServiceAngular/localizationService.type';
+import { LocalizationService } from 'src/sm_client/app/common/localizationService/localizationService';
+import { LocalizationServiceType } from 'src/sm_client/app/common/localizationService/localizationService.type';
 
 @Component({
 	selector: 'apq-type',

@@ -6,7 +6,7 @@ import lodash from "lodash";
 import { CaLineAny, CaLineItem, CorrectiveActionCommonController } from "../correctiveActionCommon.controller";
 import { CaData, CorrectiveActionDomain, ExtendedCaRecord } from "../correctiveAction.domain";
 import { CaTypeDomain } from "../caAdministration/caModuleSetup/caType/caType.domain";
-import { NotificationService } from "../../../common/notification/notification.svc";
+import { NotificationService } from "../../../common/notification/notification.service";
 import { CorrectiveActionService } from "../correctiveAction.service";
 import { CaPwadmin } from "../../../common/dataservice/domain/caPwadmin.model";
 import { CaDiscrepancyService } from "./caDiscrepancy.service";

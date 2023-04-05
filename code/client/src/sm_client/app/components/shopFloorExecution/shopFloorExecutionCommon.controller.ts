@@ -47,7 +47,7 @@ import { GSerialAssign } from "../../common/dataservice/domain/gSerialAssign.mod
 import { GetGSerialAssignRecordsRequestDTO } from "../../common/dataservice/dto/getGSerialAssignRecordsRequestDTO.model";
 import { GetCustomDataCalcRunTimeDataForSnRequestDTO } from "../../common/dataservice/dto/getCustomDataCalcRunTimeDataForSnRequestDTO.model";
 import { SnCustDataCalcHistDTO } from "../../common/dataservice/dto/snCustDataCalcHistDTO.model";
-import { NotificationService } from "../../common/notification/notification.svc";
+import { NotificationService } from "../../common/notification/notification.service";
 import { GetSfeBatchRecordsRequestDTO } from "../../common/dataservice/dto/getSfeBatchRecordsRequestDTO.model";
 import { TimeLapseOperationDataResponseDTO } from "../../common/dataservice/dto/timeLapseOperationDataResponseDTO.model";
 import { TimeLapseBatchSelectListRecordDTO } from "../../common/dataservice/dto/timeLapseBatchSelectListRecordDTO.model";

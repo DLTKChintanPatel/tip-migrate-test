@@ -2,10 +2,10 @@ import { Component, Input } from "@angular/core";
 
 @Component({
     selector: 'new-user-detect-and-logout',
-    templateUrl: './newUserAndLogout.html',
+    templateUrl: './newUserDetectAndLogout.html',
 })
 
-export class NewUserAndLogout {
+export class NewUserDetectAndLogoutComponent {
     @Input() scope: any;
 
     constructor() {

@@ -12,7 +12,7 @@ import {GridComponent} from "../../../tipBasicComponents/grid/grid.component";
 import {LazyLoadedChildHelper} from "../../../../sharedTools/LazyLoadedChildHelper";
 import {CustomerPartNumberRelDTO} from "../../../../common/dataservice/dto/customerPartNumberRelDTO.model";
 import {isNullOrEmpty, isNullOrEmptyString, isObjectNullOrEmpty} from "../../../../utils/objectUtils";
-import {MessageDialogBoxService} from "../../../messageDialogBox/messageDialogBox.service";
+import MessageDialogBoxService from "../../../messageDialogBox/messageDialogBox.service";
 import {TipUiSortableOptions} from "../../../tipBasicComponents/tip-ui-sortable/tip-ui-sortable.component";
 import {
     TipQaDropDownSelectOptions,
@@ -834,7 +834,7 @@ export class ItemMasterPartNumber extends ItemMasterCommonController implements 
     /**Set screen in view only mode */
     setScreenViewOnly(canEditThisStatus) : void {
         let combinedArrayOfAllSection = [this.generalView, this.revisionView, this.durationView, this.traceView, this.extraView, this.temperatureControlView, this.fleetManagementView, this.adminDrawerView];
-        super.setScreenViewOnly(combinedArrayOfAllSection);
+        uiLayoutUtils.setScreenViewOnly(combinedArrayOfAllSection);
     }
 
     isElementValid(element) : void {

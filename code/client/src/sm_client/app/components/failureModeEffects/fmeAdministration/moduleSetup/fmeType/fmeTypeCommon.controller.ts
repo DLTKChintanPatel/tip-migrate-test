@@ -4,8 +4,8 @@ import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService
 import { FmeTypeDomain } from './fmeType.domain';
 import { FmeTypeService } from "./fmeType.service";
 import BaseComponentController, { CleanUpEvents, StateTransitionInfo } from 'src/sm_client/app/components/baseComponent.controller';
-import { LocalizationServiceType } from 'src/sm_client/app/common/localizationServiceAngular/localizationService.type';
-import { LocalizationService } from 'src/sm_client/app/common/localizationServiceAngular/localizationService';
+import { LocalizationServiceType } from 'src/sm_client/app/common/localizationService/localizationService.type';
+import { LocalizationService } from 'src/sm_client/app/common/localizationService/localizationService';
 import { FmeType } from 'src/sm_client/app/common/dataservice/domain/fmeType.model';
 import { GetNotificationTemplateRequestDTO } from './../../../../../common/dataservice/dto/getNotificationTemplateRequestDTO.model';
 import { GNotificationTemplate } from './../../../../../common/dataservice/domain/gNotificationTemplate.model';

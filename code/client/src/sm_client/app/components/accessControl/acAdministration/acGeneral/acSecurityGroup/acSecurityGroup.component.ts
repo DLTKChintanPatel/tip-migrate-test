@@ -13,8 +13,8 @@ import MessageDialogBoxService from '../../../../messageDialogBox/messageDialogB
 import { map } from 'rxjs/operators';
 import { Component, OnDestroy, OnInit } from '@angular/core';
 import { SecurityGroupSaveRequestDTO } from '../../../../../common/dataservice/dto/securityGroupSaveRequestDTO.model';
-import { LocalizationServiceType } from '../../../../../common/localizationServiceAngular/localizationService.type';
-import { LocalizationService } from '../../../../../common/localizationServiceAngular/localizationService';
+import { LocalizationServiceType } from '../../../../../common/localizationService/localizationService.type';
+import { LocalizationService } from '../../../../../common/localizationService/localizationService';
 
 
 @Component({

@@ -3538,7 +3538,7 @@
                                     [(settings)]="instructionAttachSettings"
                                 ></tip-attachment-bar>
                                 <div *ngFor="let item of instructionImage">
-                                    <tipzoomzoomimage fieldname="item.critAttachPk" visableimage="item.attachment" lang="vari[0]" pagescope="vm"></tipzoomzoomimage>
+                                    <tip-zoom-zoom-image [fieldname]="item.critAttachPk" [visableimage]="item.attachment" [lang]="vari[0]"></tip-zoom-zoom-image>
                                 </div>
                             </div>
                         </div>
