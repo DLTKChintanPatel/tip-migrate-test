@@ -11,7 +11,7 @@ import machineCodeFindFormComponent from './machineCodeFindForm.component';
 import infoDrilldownForm from '../infoDrilldownForm/infoDrilldownForm';
 
 let machineCodeFindFormModule = angular.module('machinecodefindform', [
-    'ui.router', 'ui.bootstrap', 'app.common', 'ui.sortable', 'attachmentBar', 'documentBar', 'infodrilldownform'
+    'ui.router', 'ui.bootstrap', 'app.common', 'ui.sortable', 'attachmentBar', 'documentBar', infoDrilldownForm.name
 ])
     .directive('tipmachinecodefindform', machineCodeFindFormComponent);
 

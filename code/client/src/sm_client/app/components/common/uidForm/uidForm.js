@@ -7,7 +7,7 @@ import * as jQuery from 'jquery';
 import * as Globalize from 'jquery/globalize';
 import * as dx from 'devextreme/dist/js/dx.all';
 import Grid from '../../grid/grid';
-import uidFormComponent from './uidForm.component';
+import uidFormComponent from './tipUidForm.module';
 import supplierFindForm from '../supplierFindForm/supplierFindForm';
 import customerFindForm from '../customerFindForm/customerFindForm';
 

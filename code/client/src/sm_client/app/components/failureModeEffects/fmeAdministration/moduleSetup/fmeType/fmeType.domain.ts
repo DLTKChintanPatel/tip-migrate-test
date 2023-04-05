@@ -1,5 +1,5 @@
 import { FmeTypeExtendedType } from './fmeTypeCommon.controller';
-import { LocalizationService } from './../../../../../common/localizationServiceAngular/localizationService';
+import { LocalizationService } from '../../../../../common/localizationService/localizationService';
 import DataSource from 'devextreme/data/data_source';
 import { TipAttachmentBarComponent } from './../../../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
 import { Injectable } from "@angular/core";

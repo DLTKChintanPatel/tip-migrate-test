@@ -10,8 +10,8 @@ import { IpTypeParamsService } from './ipTypeParams.service';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { StateInfoService } from 'src/sm_client/app/common/stateInfoService/stateInfoService.service';
 import { TipAttachmentBarComponent } from '../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
-import { LocalizationService } from 'src/sm_client/app/common/localizationServiceAngular/localizationService';
-import { LocalizationServiceType } from 'src/sm_client/app/common/localizationServiceAngular/localizationService.type';
+import { LocalizationService } from 'src/sm_client/app/common/localizationService/localizationService';
+import { LocalizationServiceType } from 'src/sm_client/app/common/localizationService/localizationService.type';
 
 //Place any required functionality for ipTypeParams state in IpTypeParamsController, not here.
 export class IpTypeParamsCommonController extends BaseComponentController {

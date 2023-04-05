@@ -2818,6 +2818,9 @@ import { PersonnelToSkillRelationQueryResponseDTO } from './dto/personnelToSkill
 import { PersonnelToSkillRelationSaveUpdateDelRequestDTO } from './dto/personnelToSkillRelationSaveUpdateDelRequestDTO.model';
 import { SkillsTestResultsResponseDTO } from './dto/skillsTestResultsResponseDTO.model';
 import { EmployeeToSkillRelationHistoryResponseDTO } from './dto/employeeToSkillRelationHistoryResponseDTO.model';
+import { ServerLogResponseDTO } from './dto/serverLogResponseDTO.model';
+import { ServerLogRequestDTO } from './dto/serverLogRequestDTO.model';
+import { EmailWithAttachmentSendDTO } from './dto/emailWithAttachmentSendDTO.model';
 import { RestService } from './restService.service';
 import { UserLoginResponseDTO } from './dto/userLoginResponseDTO.model';
 import { UserLoginRequestDTO } from './dto/userLoginRequestDTO.model';
@@ -3570,18 +3573,35 @@ export class AngularDataService {
         $log.info('DataService::doGet and parameters: ', [ url, queryData ]);
         this.updateRequests(hideLoadPanel);
         const queryJson = JSON.stringify(queryData);
-        return HTTP.get(this).get(url, queryJson).then(data => {
-            this.updateResponses(hideLoadPanel);
-            return data.data;
+        return firstValueFrom(this.http.get<any>(url, {params: queryData})).then((data: any) => {
+            this.updateReponses(hideLoadPanel);
+            return data;
         }, response => {
             $log.error('Server Request Error: ', response);
             $log.info('response: ', response.statusText);
             if (response.status == 401 || response.statusText == 'Unauthorized') {
                 showModal('#loggedoutMessage') //Modal will redirect user to home.html
             }
-            this.updateResponses(hideLoadPanel);
-            return Q.get(this).reject(response);
+            this.updateReponses(hideLoadPanel);
+            return Promise.reject(response);
         });
+    }
+
+
+    updateReponses(hideLoadPanel?: boolean) {
+        if (this.isUndefinedOrNull(hideLoadPanel) || ( hideLoadPanel == false)) {
+            this.xhr--;
+            if (this.xhr < 0) {
+                this.xhr = 0;
+            }
+            if (this.xhr == 0) {
+                this.hideLoadPanel();
+            }
+        }
+    }
+
+    hideLoadPanel() {
+        hideModal("#myLoadPanel");
     }
 
     initStartMs() {
@@ -12664,69 +12684,6 @@ getSecGrpToRskTypeRelList(params: SecGrpRelListRequestDTO) {
 
     getTmEmptToSkillHistoryList(params: SkillRelationListByPersonnelCommonRequestDTO) {
         return this.doPut<EmployeeToSkillRelationHistoryResponseDTO>('tm/tmEmptToSkillHistoryList', params);
-    }
-    getUserFavorites(params: UserSettingsRequestDTO) {
-        return this.doPut<UserSettingsResponseDTO>('web/getUserFavorites', params).pipe(map(response => response.body));
-    }
-
-    getGtMenuItemAccess(params: GtMenuItemAccessRequestDTO) {
-        return this.doPut<MenuItemAccessMapRespDTO>("getGtMenuItemAccess", params).pipe(map(response => response.body));
-    }
-
-    getGtPwadmin(params: GtPwadminRequestDTO) {
-        return this.doPut<GtPwadminResponseDTO>("gt/getGtPwadmin", params).pipe(map(response => response.body));
-    }
-
-    getSFEPwAdminApp(params: pwAdminRequestDTO) {
-        return this.doPut<sfePwAdminResponseDTO>('sf/pwAdmin', params).pipe(map(response => response.body));
-    }
-
-    getUserFromServer() {
-        return this.doPut<UserLoginResponseDTO>('sqm/getUser', {});
-    }
-
-    getUserFromServerWhenChangeBusinessUnit(params: UserLoginRequestDTO) {
-        return this.doPut<UserLoginResponseDTO>('sqm/getUser', params);
-    }
-
-    getLanguage(language: getLanguageRequestDTO) {
-        return this.doPut<Object>('iframe/getLangProps', language);
-    }
-
-    checkWhoRespInternal(params: UserLoginRequestDTO) {
-        return this.doPut<boolean>('checkWhoRespInternal', params).pipe(map(response => response.body));
-    }
-
-    setDefaultBusinessUnit(BUInfo: setDefaultBURequestDTO) {
-        return this.doPut<setDefaultBUResponseDTO>('setDefaultBU', BUInfo).pipe(map(response => response.body));
-    }
-
-    saveUserPref(params: UserSettingsRequestDTO) {
-        return this.doPut<UserSettingsResponseDTO>('web/setUserPreferences', params).pipe(map(response => response.body));
-    }
-
-    changePassword(userInfo: UserChangePasswordRequestDTO) {
-        return this.doPut<UserChangePasswordResponseDTO>('changePassword', userInfo).pipe(map(response => response.body));
-    }
-
-    changeOtherPassword(userInfo: OtherUserChangePasswordRequestDTO) {
-        return this.doPut<UserChangePasswordResponseDTO>('changeOtherUserPassword', userInfo).pipe(map(response => response.body));
-    }
-
-    supervisorAuthenticateForSamlUsers(params: SupervisorAuthenticateRequestDTO) {
-        return this.doPut<SupervisorAuthenticateResponseDTO>('sf/supervisorValidateForSamlUsers', params).pipe(map(response => response.body));
-    }
-
-    loginSuccess(loginId: string, businessUnit: string) {
-        let params: UserLoginRequestDTO = {
-            "loginId":      loginId,
-            "businessUnit": businessUnit
-        };
-        return this.doPut<UserLoginResponseDTO>('loginSuccess', params);
-    }
-
-    saveUserFavorites(params: UserSettingsRequestDTO) {
-        return this.doPut<UserSettingsResponseDTO>('web/setUserFavorites', params).pipe(map(response => response.body));
     }
 }
 

@@ -11,7 +11,7 @@ import criteriaClassCodeFindFormComponent from './criteriaClassCodeFindForm.comp
 import infoDrilldownForm from '../infoDrilldownForm/infoDrilldownForm';
 
 let criteriaClassCodeFindFormModule = angular.module('criteriaclasscodefindform', [
-    'ui.router', 'ui.bootstrap', 'app.common', 'ui.sortable', 'attachmentBar', 'documentBar', 'infodrilldownform'
+    'ui.router', 'ui.bootstrap', 'app.common', 'ui.sortable', 'attachmentBar', 'documentBar', infoDrilldownForm.name
 ])
     .directive('tipcriteriaclasscodefindform', criteriaClassCodeFindFormComponent);
 

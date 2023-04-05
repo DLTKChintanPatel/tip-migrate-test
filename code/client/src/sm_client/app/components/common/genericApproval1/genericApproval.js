@@ -15,7 +15,7 @@ import gaApprovalsService from './genericApproval.svc';
 import messageDialogBox from "../../messageDialogBox/messageDialogBox";
 
 let gaApprovals = angular.module('gaApprovals', [
-    'ui.router', 'dx', 'ngSanitize', 'app.common', 'grid', 'reassigneefindform', 'infodrilldownform',
+    'ui.router', 'dx', 'ngSanitize', 'app.common', 'grid', 'reassigneefindform', infoDrilldownForm.name,
     messageDialogBox.name
 ])
     // .config(($stateProvider, $urlRouterProvider)=>{

@@ -11,7 +11,7 @@ import criticalityCodeFindFormComponent from './criticalityCodeFindForm.componen
 import infoDrilldownForm from '../../common/infoDrilldownForm/infoDrilldownForm';
 
 let criticalityCodeFindFormModule = angular.module('criticalitycodefindform', [
-    'ui.router', 'ui.bootstrap', 'app.common', 'ui.sortable', 'attachmentBar', 'documentBar', 'infodrilldownform'
+    'ui.router', 'ui.bootstrap', 'app.common', 'ui.sortable', 'attachmentBar', 'documentBar', infoDrilldownForm.name
 ])
 .directive('tipcriticalitycodefindform', criticalityCodeFindFormComponent);
 

@@ -2,25 +2,25 @@
     <div class="modal-dialog" role="document" style="margin-top: 90px; width: 830px;">
         <div class="modal-content">
             <div class="modal-header">
-                <h4 class="modal-title text-center">{{vm.vari[0].INVENTORY_ITEM_EXPIRATION_VALIDATION_WARNINGS}}</h4>
+                <h4 class="modal-title text-center">{{vari[0].INVENTORY_ITEM_EXPIRATION_VALIDATION_WARNINGS}}</h4>
             </div>
             <div class="modal-body">
                 <div class="row margin-btn-rows">
                     <div class="col-sm-12">
-                        <tipgrid
-                            gridcontainer="vm.transactionInAndOutWarningListGridContainer"
-                            gridconfig="vm.transactionInAndOutWarningListGridConfig" 
-                            results="vm.transactionInAndOutWarningListGridData">
-                        </tipgrid>
+                        <tip-grid-angular
+                            [gridContainer]="transactionInAndOutWarningListGridContainer"
+                            [gridConfig]="transactionInAndOutWarningListGridConfig" 
+                            [results]="transactionInAndOutWarningListGridData">
+                        </tip-grid-angular>
                     </div>
                 </div>
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-primary" data-dismiss="modal" ng-disabled="!vm.allowContinue" title="{{ vm.vari[0].OK }}" ng-click="vm.okClicked()">
-                    <div class="fixed-length" style="width: 60px;">{{ vm.vari[0].OK }}</div>
+                <button type="button" class="btn btn-primary" data-dismiss="modal" [disabled]="!allowContinue" title="{{ vari[0].OK }}" (click)="okClicked()">
+                    <div class="fixed-length" style="width: 60px;">{{ vari[0].OK }}</div>
                 </button>
-                <button type="button" class="btn btn-primary" data-dismiss="modal" title="{{ vm.vari[0].CANCEL }}">
-                    <div class="fixed-length" style="width: 60px;">{{ vm.vari[0].CANCEL }}</div>
+                <button type="button" class="btn btn-primary" data-dismiss="modal" title="{{ vari[0].CANCEL }}">
+                    <div class="fixed-length" style="width: 60px;">{{ vari[0].CANCEL }}</div>
                 </button>
             </div>
         </div>

@@ -31,7 +31,7 @@ export class LogEventsLogEvent extends LogEventsCommonController implements OnIn
     gridInfo: CodeMaintenanceGridInfo<SnLogEventDTO> = {};
     logEventsGridSettings: any;
 
-    @ViewChild(GridComponent) dataGrid: GridComponent;
+    @ViewChild("logEventsDataGrid") dataGrid: GridComponent;
 
     constructor(logEventsLogEventService : LogEventsLogEventService,
         logEventsDomain : LogEventsDomain,tipSharedService: TipSharedService) {
@@ -63,6 +63,7 @@ export class LogEventsLogEvent extends LogEventsCommonController implements OnIn
     }
 
     ngAfterViewInit() {
+        this.setupGrid();
     }
 
     setupGrid(): void {
@@ -109,7 +110,7 @@ export class LogEventsLogEvent extends LogEventsCommonController implements OnIn
             });
         } else {
             this.domain.originalLogEventGridData = [];
-            this.setupGrid();
+            //this.setupGrid();
         }
     }
 

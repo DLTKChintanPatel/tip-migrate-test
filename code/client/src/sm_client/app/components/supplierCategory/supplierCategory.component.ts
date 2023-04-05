@@ -16,8 +16,8 @@ import { hideModal, openTabFunction, showModal } from 'src/sm_client/app/utils/h
 import dxHtmlEditor, { Properties } from 'devextreme/ui/html_editor';
 import { MemoRequestDTO } from 'src/sm_client/app/common/dataservice/dto/memoRequestDTO.model';
 import { GridHelper } from '../tipBasicComponents/grid/gridHelper.util';
-import { LocalizationServiceType } from '../../common/localizationServiceAngular/localizationService.type';
-import { LocalizationService } from '../../common/localizationServiceAngular/localizationService';
+import { LocalizationServiceType } from '../../common/localizationService/localizationService.type';
+import { LocalizationService } from '../../common/localizationService/localizationService';
 import { DuplicateSrCategoryResponseDTO } from '../../common/dataservice/dto/duplicateSrCategoryResponseDTO.model';
 import { SrCategoryRequestDTO } from '../../common/dataservice/dto/srCategoryRequestDTO.model';
 import { SrCategoryResponseDTO } from '../../common/dataservice/dto/srCategoryResponseDTO.model';
