@@ -7,7 +7,6 @@ import { Observable } from 'rxjs';
 import { map } from 'rxjs/operators';
 import lodash from 'lodash';
 import { DxHtmlEditorComponent } from 'devextreme-angular';
-import Enums from '../enums';
 import DataService from 'src/sm_client/app/common/dataservice/dataService';
 import MessageDialogBoxService from 'src/sm_client/app/components/messageDialogBox/messageDialogBox.service';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
@@ -67,6 +66,7 @@ import { FindSupplierRecordDataDTO } from 'src/sm_client/app/common/dataservice/
 import { GProgramCode } from 'src/sm_client/app/common/dataservice/domain/gProgramCode.model';
 import { GProcessCode } from 'src/sm_client/app/common/dataservice/domain/gProcessCode.model';
 import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
+import {Enums} from '../enums-angular';
 
 @Component({
     selector: 'tip-copy-multi-nc-form',

@@ -1041,7 +1041,7 @@ class BaseComponentController {
                 this.tipSharedService.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
                 let ldata = JSON.parse(data.ldata);
-                if (ldata && ldata.panelState == COLLAPSIBLE_PANEL_STATExxx.EXPANDED) {
+                if (ldata && ldata.panelState == this.enums.COLLAPSIBLE_PANEL_STATE.EXPANDED) {
                     ($(collapsibleDivId) as any).collapse('show');
                 } else {
                     ($(collapsibleDivId) as any).collapse('hide');
@@ -1053,9 +1053,9 @@ class BaseComponentController {
     collapsiblePanelStateChanged(collapsibleDivId: string, genericName: string) {
         let panelLastStateWasExpanded = ($(collapsibleDivId) as any).is(":visible");
         if ( panelLastStateWasExpanded ) {
-            this.tipSharedService.angularDataService.setCollapsiblePanelStateSettings(this.userData.loginId, genericName, { "panelState": COLLAPSIBLE_PANEL_STATExxx.COLLAPSED });
+            this.tipSharedService.angularDataService.setCollapsiblePanelStateSettings(this.userData.loginId, genericName, { "panelState": this.enums.COLLAPSIBLE_PANEL_STATE.COLLAPSED });
         } else {
-            this.tipSharedService.angularDataService.setCollapsiblePanelStateSettings(this.userData.loginId, genericName, { "panelState": COLLAPSIBLE_PANEL_STATExxx.EXPANDED });
+            this.tipSharedService.angularDataService.setCollapsiblePanelStateSettings(this.userData.loginId, genericName, { "panelState": this.enums.COLLAPSIBLE_PANEL_STATE.EXPANDED });
         }
     }
 
