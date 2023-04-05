@@ -8631,9 +8631,10 @@ class ShopFloorExecutionController extends ComponentController {
                 let promise1 = this.loadCustomElements(groupManagementInfo, customDTO);
                 let promise2 = this.getBatchInfo(groupManagementInfo);
                 Promise.all([ promise1, promise2 ]).then(data => {
-                    this.getSavedElementsData(null, groupManagementInfo);
-                    this.loadUILayout(groupManagementInfo);
-                    this.materialExpirSupOverrides = [];
+                    this.getSavedElementsData(null, groupManagementInfo).then(() => {
+                        this.loadUILayout(groupManagementInfo);
+                        this.materialExpirSupOverrides = [];
+                    });
                 });
                 this.scope.$broadcast('BATCH_RECORD_CANCELED');
             });
