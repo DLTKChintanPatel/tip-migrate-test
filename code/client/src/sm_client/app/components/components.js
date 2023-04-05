@@ -39,7 +39,7 @@ import './snTestInspectionTracebleConfigMaintenance/snTestInspTcMaintenance';
 // import './documentViewer/documentViewer';
 // import './traceableConfiguration/traceableConfiguration';
 // import tcSessionVariables from './traceableConfiguration/tcSessionVariables1/tcSessionVariables';
-import './traceableConfiguration/traceConfigMassDataEntry/traceConfigMassDataEntry';
+//import './traceableConfiguration/traceConfigMassDataEntry/traceConfigMassDataEntry';
 import './masterData/masterData';
 //import './operationToCommonRelation/operationToCommonRelation';
 //import './partGroupToCommonRelation/partGroupToCommonRelation';
@@ -48,7 +48,7 @@ import './masterData/masterData';
 // import serialAssign from './serialAssign/serialAssign';
 // import './codeMaintenance/dataSegment/dataSegment';
 // import './codeMaintenance/approvalGroup/approvalGroup';
-import './workInstruction/workInstruction';
+//import './workInstruction/workInstruction';
 import './accessControl/accessControl';
 // import './accessControl/acAdministration/acGeneral/massDocReassignment/massDocReassignment';
 //import './receivingInspection/receivingInspection';
@@ -278,7 +278,7 @@ export default angular.module('app.components', [
     //recordToolUsage.name,
     //issuedToUpdate.name,
     "app.serialnumassignments",
-    "app.traceconfigmassdataentry",
+    //"app.traceconfigmassdataentry",
     // riSkipLotGeneral.name,
     // "app.fracas",
     // ncNotificationTemplate.name,

@@ -2816,6 +2816,10 @@ import { EmployeeToSkillRelationHistoryResponseDTO } from './dto/employeeToSkill
 import { ServerLogResponseDTO } from './dto/serverLogResponseDTO.model';
 import { ServerLogRequestDTO } from './dto/serverLogRequestDTO.model';
 import { EmailWithAttachmentSendDTO } from './dto/emailWithAttachmentSendDTO.model';
+import { TestInspectDefectCodeListRequestDTO } from './dto/testInspectDefectCodeListRequestDTO.model';
+import { TestInspectDefectCodeResponseDTO } from './dto/testInspectDefectCodeResponseDTO.model';
+import { TestInspectSerialResponseDTO } from './dto/testInspectSerialResponseDTO.model';
+import { TestInspectSerialRequestDTO } from './dto/testInspectSerialRequestDTO.model';
 import { CustomElementCreateResponseDTO } from './dto/customElementCreateResponseDTO.model';
 import { CustomElementDeleteReactivateRequestDTO } from './dto/customElementDeleteReactivateRequestDTO.model';
 import { CustomElementDeleteReactivateResponseDTO } from './dto/customElementDeleteReactivateResponseDTO.model';
@@ -12241,6 +12245,14 @@ getSecGrpToRskTypeRelList(params: SecGrpRelListRequestDTO) {
         return this.doPut<CaSupplierRecoveryDataDTO>("ca/saveCaSupplierRecoveryPopupData", params).pipe(map(response => response.body));
     }
 
+   getDefectCodeListByOperation(params: TestInspectDefectCodeListRequestDTO) {
+        return this.doPut<TestInspectDefectCodeResponseDTO>('testInspect/getDefectCodeListByOperation', params);
+    }
+
+    getTestInspectionSetup(params: TestInspectCreateSetupRequestDTO) {
+        return this.doPut<TestInspectCreateSetupResponseDTO>('testInspect/getTestInspectSetup', params);
+    }
+
     getCaSupplierRecoveryPopupData(params: CaClsLetterRequestDTO) {
         return this.doPut<CaSupplierRecoveryDataDTO>("ca/getCaSupplierRecoveryPopupData", params).pipe(map(response => response.body));
     }
@@ -12301,6 +12313,10 @@ getSecGrpToRskTypeRelList(params: SecGrpRelListRequestDTO) {
         return this.doPut<TcmHostInventoryListResponseDTO>('tcm/getHostInventoryList', params);
     }
 
+    getTestInspectSerialAssign(params: TestInspectSerialRequestDTO) {
+        return this.doPut<TestInspectSerialResponseDTO>('testInspect/getTestInspectSerialAssign', params);
+    }
+
     queryPersonnelToSkillRel(params: QueryRequestDTO) {
         return this.doPut<PersonnelToSkillRelationQueryResponseDTO>('tm/queryPersonnelToSkillRel', params);
     }
@@ -12325,7 +12341,7 @@ getSecGrpToRskTypeRelList(params: SecGrpRelListRequestDTO) {
         return this.doPut<ServerLogResponseDTO>('getServerLogs', params);
     }
 
-    getServerLogsForEmail(params: ServerLogRequestDTO) {
+   getServerLogsForEmail(params: ServerLogRequestDTO) {
         return this.doPut<AttachmentResponseDTO>('getServerLogsForEmail', params);
     }
 
