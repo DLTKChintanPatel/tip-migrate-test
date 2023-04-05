@@ -198,7 +198,6 @@ export class TestInspectCreateComponent extends TestInspectCommonController impl
     }
     @ViewChild("standardRemarkAttachmentComponent") standardRemarkAttachmentComponent: TipAttachmentBarComponent;
     @ViewChild("resultAttachmentComponent") resultAttachmentComponent: TipAttachmentBarComponent;
-    @ViewChild("instructionAttachComponent") instructionAttachComponent: TipAttachmentBarComponent;
     @ViewChild(TipDownloadFileComponent) tipDownloadFileComponent: TipDownloadFileComponent;
     @ViewChild('multiDefectGrid') multiDefectDataGrid: GridComponent;
     @ViewChild('shopToolsGrid ') shopToolsDataGrid: GridComponent;
@@ -256,7 +255,7 @@ export class TestInspectCreateComponent extends TestInspectCommonController impl
         } else {
             this.inspectionViewOnly = false;
         }
-        this.initAttachSettingsObjects();
+        
         this.loadSnSetup();
     }
 
@@ -265,7 +264,7 @@ export class TestInspectCreateComponent extends TestInspectCommonController impl
     }
 
     ngAfterViewInit(): void {
-
+        this.initAttachSettingsObjects();
     }
 
     initMiscProperties(): void {
