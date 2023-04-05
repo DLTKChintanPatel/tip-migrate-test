@@ -1,7 +1,6 @@
 // LINT_TAG 45E0522481E5C0549F5967AE763A4B771E57DF7DAB125828D0E8FF8EEF05D423
 
 import { Injectable } from '@angular/core';
-import $log from 'hlog';
 import { EventQueueService } from '../../appEvent/event.queue.service';
 
 export type DashboardtDomainEventType = "RECORD_CHANGED" 

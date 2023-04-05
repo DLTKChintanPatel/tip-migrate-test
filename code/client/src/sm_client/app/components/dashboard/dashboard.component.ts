@@ -20,7 +20,7 @@ import {
     ViewChild,
     ViewChildren,
 } from "@angular/core";
-import DashboardDomain from "./dashboard.domain";
+import { DashboardDomain } from "./dashboard.domain";
 import { TipSharedService } from "../../sharedTools/tipSharedService.service";
 import { AngularDataService } from "../../common/dataservice/angularDataService.service";
 import { MessageDialogBoxAngularService } from "../messageDialogBoxAngular/messageDialogBoxAngular.service";
