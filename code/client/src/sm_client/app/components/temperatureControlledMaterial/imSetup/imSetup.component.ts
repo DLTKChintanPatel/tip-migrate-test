@@ -23,7 +23,7 @@ export class ImSetup extends ImSetupCommonController implements OnInit, OnDestro
         super("imSetup", imSetupDomain, tipSharedService);
 
         this.domain = imSetupDomain;
-        this.userData = this.dataService.getUser().getUserData();
+        this.userData = this.angularDataService.getUser().getUserData();
         this.imSetupService = imSetupService;
         this.tipSharedService = tipSharedService;
     }

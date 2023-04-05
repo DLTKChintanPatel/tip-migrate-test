@@ -3,7 +3,7 @@
 
 import { Component, OnDestroy, OnInit, Inject, ViewChild, AfterViewInit } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import DataService from '../../../../common/dataservice/dataService';
+import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import { TempEmptyCodeMaintenanceListService } from './tempEmptyCodeMaintenanceList.service';
 import {TempEmptyCodeMaintenanceDomain, TempEmptyCodeMaintenanceDomainEventTypes} from '../tempEmptyCodeMaintenance.domain';
 import {UIRouter} from '@uirouter/angular';
@@ -22,14 +22,14 @@ import { TempEmptyModel } from 'src/sm_client/app/common/dataservice/domain/temp
 export class TempEmptyCodeMaintenanceList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
     tempEmptyCodeMaintenanceListService: TempEmptyCodeMaintenanceListService;
     domain: TempEmptyCodeMaintenanceDomain;
-    dataService: DataService;
+    angularDataService: AngularDataService;
     vari: any[];
     gridInfo: CodeMaintenanceGridInfo<TempEmptyModel> = {};
     @ViewChild(GenericCodeMaintenanceListComponent) codeMaintenanceListComponent: GenericCodeMaintenanceListComponent;
 
     constructor(tempEmptyCodeMaintenanceListService: TempEmptyCodeMaintenanceListService, 
             tempEmptyCodeMaintenanceDomain: TempEmptyCodeMaintenanceDomain, tipSharedService: TipSharedService) {
-        super("tempEmptyCodeMaintenanceList", tipSharedService.dataService, tipSharedService.uiRouter, tempEmptyCodeMaintenanceDomain, tipSharedService);
+        super("tempEmptyCodeMaintenanceList", tipSharedService.angularDataService, tipSharedService.uiRouter, tempEmptyCodeMaintenanceDomain, tipSharedService);
 
         this.tempEmptyCodeMaintenanceListService = tempEmptyCodeMaintenanceListService;
 
@@ -38,9 +38,9 @@ export class TempEmptyCodeMaintenanceList extends BaseComponentController implem
         this.gridInfo.gridGenericName = GRID_CONTAINERS_GENERIC_NAMES.TEMP_EMPTY_CODE_MAINTENANCE_GRID_GENERIC_NAME;
 
         this.domain = tempEmptyCodeMaintenanceDomain;
-        this.dataService = tipSharedService.dataService;
+        this.angularDataService = tipSharedService.angularDataService;
 
-        this.vari = this.dataService.languageObject;
+        this.vari = this.angularDataService.languageObject;
     }
     
     ngOnInit(): void {
@@ -49,7 +49,7 @@ export class TempEmptyCodeMaintenanceList extends BaseComponentController implem
     
     ngAfterViewInit() {
         // This prepares and return all necessary info needed for the code maintenance grid, check the method for parameters and return infos.
-        this.gridInfo = GenericCodeMaintenanceUtils.prepareDefaultCodeMaintenanceGrid<TempEmptyModel, TempEmptyCodeMaintenanceDomainEventTypes>(this.gridInfo, this.dataService, this.domain,
+        this.gridInfo = GenericCodeMaintenanceUtils.prepareDefaultCodeMaintenanceGrid<TempEmptyModel, TempEmptyCodeMaintenanceDomainEventTypes>(this.gridInfo, this.angularDataService, this.domain,
             this.codeMaintenanceListComponent.changeSelectedRow.bind(this.codeMaintenanceListComponent), 
             this.tempEmptyCodeMaintenanceListService.getListGridColumns(this.vari[0]), 
             this.codeMaintenanceListComponent.navToTab.bind(this.codeMaintenanceListComponent));

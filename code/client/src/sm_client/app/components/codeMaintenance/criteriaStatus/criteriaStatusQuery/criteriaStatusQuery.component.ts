@@ -3,7 +3,7 @@
 import $log from 'hlog';
 import { Component, Inject, OnInit, OnDestroy } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import DataService from '../../../../common/dataservice/dataService';
+import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import { UIRouter } from '@uirouter/angular';
 import { CriteriaStatusQueryService } from './criteriaStatusQuery.service';
 import { CriteriaStatusDomain } from '../criteriaStatus.domain';
@@ -21,16 +21,16 @@ import { GOperationStatus } from '../../../../common/dataservice/domain/gOperati
   })
 export class CriteriaStatusQuery extends CriteriaStatusCommonController implements OnInit, OnDestroy {
     criteriaStatusQueryService: CriteriaStatusQueryService;
-    dataService: DataService;
+    angularDataService: AngularDataService;
     vari: any[];
     domain: CriteriaStatusDomain;
     messageDialogBoxService: MessageDialogBoxService;
     uiRouter: UIRouter;
 
-    constructor(criteriaStatusQueryService: CriteriaStatusQueryService, dataService: DataService, 
+    constructor(criteriaStatusQueryService: CriteriaStatusQueryService, angularDataService: AngularDataService, 
         criteriaStatusDomain: CriteriaStatusDomain, messageDialogBoxService: MessageDialogBoxService, 
         uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("criteriaStatusQuery", dataService, uiRouter, criteriaStatusDomain, tipSharedService);
+        super("criteriaStatusQuery", angularDataService, uiRouter, criteriaStatusDomain, tipSharedService);
 
         this.criteriaStatusQueryService = criteriaStatusQueryService;
         this.domain = criteriaStatusDomain;

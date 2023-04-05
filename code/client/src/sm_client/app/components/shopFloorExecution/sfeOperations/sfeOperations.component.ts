@@ -57,7 +57,7 @@ export class SfeOperationsComponent extends ShopFloorExecutionCommonController i
             // this.sfeOperationsGridConfig = this.listGetGridConfig(this);
         } else {
             this.subscribeToEventQueueService(this.tipSharedService.appDomain, 'LANGUAGE_READY', ()=> {
-                this.vari = this.dataService.returnLanguage();
+                this.vari = this.angularDataService.returnLanguage();
                 // self.sfeOperationsGridConfig = self.listGetGridConfig(self);
             } );
         }

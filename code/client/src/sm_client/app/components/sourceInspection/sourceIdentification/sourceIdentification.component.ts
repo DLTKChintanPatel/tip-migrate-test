@@ -691,7 +691,7 @@ export class SourceIdentificationComponent extends SourceInspectionCommonControl
     viewInfoDrilldown(value: string, caption: string, type: InfoDrillDownType): void {
         //caption is the title for said drilldown
         if (!isNullOrEmpty(value) && type != null) {
-            let userData = this.dataService.getUser().getUserData();
+            let userData = this.angularDataService.getUser().getUserData();
             let params: InfoDrilldownRequestDTO = {
                 "drilldownValue": value,
                 "businessUnit":   userData.businessUnit,

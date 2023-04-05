@@ -1,7 +1,7 @@
 import { Component, EventEmitter, Input, OnInit, Output, ViewChild, AfterViewInit } from '@angular/core';
 import { TipGridColumn, TipGridConfig } from '../../../tipBasicComponents/grid/grid.types';
 import { FindFormGridUtils } from '../genericFindForm/findFormGrid/findFormGrid.utils';
-import DataService from '../../../../common/dataservice/dataService';
+import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import Enums from '../../enums';
 import { FindFormGridInfo } from '../genericFindForm/findForm.types';
@@ -27,7 +27,7 @@ export class OperationFindFormComponent implements OnInit {
     @Output() onOkClicked= new EventEmitter<OperationFindFormEvent>();
     multiSelect: boolean = false;
     findForm: FindFormDataType;
-    dataService: DataService;
+    angularDataService: AngularDataService;
     angularDataService: AngularDataService;
     userData: any;
     messageDialogBoxService: MessageDialogBoxService;
@@ -45,13 +45,13 @@ export class OperationFindFormComponent implements OnInit {
     fixedAppliesTo?: boolean;
     @ViewChild(MfgPlanFindFormComponent ) mfgPlanFindFormComponent  : MfgPlanFindFormComponent ;
     
-	constructor(dataService: DataService, messageDialogBoxService: MessageDialogBoxService, angularDataService: AngularDataService) {
+	constructor(angularDataService: AngularDataService, messageDialogBoxService: MessageDialogBoxService, angularDataService: AngularDataService) {
 		this.findForm = {}
-        this.dataService = dataService;
-        this.userData = dataService.getUser().getUserData();
+        this.angularDataService = angularDataService;
+        this.userData = angularDataService.getUser().getUserData();
         this.messageDialogBoxService = messageDialogBoxService;
         this.angularDataService = angularDataService;
-        this.ocMRU = this.dataService.getMRUList( "operationMRU" );
+        this.ocMRU = this.angularDataService.getMRUList( "operationMRU" );
         this.setupDone = false;
         this.disableAllAppliesToFields = false;
 	}
@@ -81,16 +81,16 @@ export class OperationFindFormComponent implements OnInit {
 
     setup () {
         // this.saveQueryFindForm.initializeFindFormSaveQuery("findForm");
-        this.userData = this.dataService.getUser().getUserData();
+        this.userData = this.angularDataService.getUser().getUserData();
         this.methodTypes = [];
         if (!this.lang) {
-            this.lang = this.dataService.returnLanguage();
+            this.lang = this.angularDataService.returnLanguage();
         }
         this.findForm = {};
 
         if ( !this.setupDone ) {
 
-            this.ocMRU = this.dataService.getMRUList( "operationMRU" );
+            this.ocMRU = this.angularDataService.getMRUList( "operationMRU" );
             this.addOperationMethodOption("","");
             this.addOperationMethodOption("I",  this.lang.IP_INSPECTION)
             this.addOperationMethodOption("S", this.lang.SIMPLE_PF_INSPECT);
@@ -322,11 +322,11 @@ export class OperationFindFormComponent implements OnInit {
         this.gridInfo.gridData = [];
        
         if (this.findForm.operationCode) {
-            this.dataService.addMRUEntry("operationMRU", this.findForm.operationCode);
+            this.angularDataService.addMRUEntry("operationMRU", this.findForm.operationCode);
         }
 
             let params = {
-                "businessUnit":           this.dataService.getUser().getUserData().businessUnit,
+                "businessUnit":           this.angularDataService.getUser().getUserData().businessUnit,
                 "operationCode":          this.findForm.operationCode,
                 "operationDesc":          this.findForm.operationDesc,
                 "planNumber":             this.findForm.planNumber,

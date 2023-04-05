@@ -2,7 +2,7 @@
 'use strict';
 import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import DataService from '../../../common/dataservice/dataService';
+import { AngularDataService } from '../../../common/dataservice/angularDataService.service';
 
 import {UIRouter} from '@uirouter/angular';
 import {AmEscalationService} from './amEscalation.service';
@@ -18,25 +18,25 @@ import { CODE_MAINTENANCE_TABS, MESSAGE_DIALOG_BOX } from '../../common/enums-an
   })
 export class AmEscalation extends BaseComponentController implements OnInit, OnDestroy{
     amEscalationService: AmEscalationService;
-    dataService: DataService;
+    angularDataService: AngularDataService;
     vari: any[];
     domain: AmEscalationDomain;
     uiRouter: UIRouter;
 	@ViewChild(GenericCodeMaintenanceHeaderButtonRowComponent) headerButtonRowComponent: GenericCodeMaintenanceHeaderButtonRowComponent;
 
-    constructor(amEscalationService: AmEscalationService, dataService: DataService,
+    constructor(amEscalationService: AmEscalationService, angularDataService: AngularDataService,
         amEscalationDomain: AmEscalationDomain,
         uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("amEscalation", dataService, uiRouter, amEscalationDomain, tipSharedService);
+        super("amEscalation", angularDataService, uiRouter, amEscalationDomain, tipSharedService);
 
         this.domain = amEscalationDomain;
-        this.dataService = dataService;
-        this.userData = this.dataService.getUser().getUserData();
+        this.angularDataService = angularDataService;
+        this.userData = this.angularDataService.getUser().getUserData();
         this.amEscalationService = amEscalationService;
-        this.vari = this.dataService.returnLanguage();
+        this.vari = this.angularDataService.returnLanguage();
 
         this.subscribeToEventQueueService(this.tipSharedService.appDomain, 'UPDATE_LANG', () => {
-            this.vari = this.dataService.returnLanguage();
+            this.vari = this.angularDataService.returnLanguage();
         });
     }
 

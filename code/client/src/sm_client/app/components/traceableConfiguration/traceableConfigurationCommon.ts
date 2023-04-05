@@ -38,7 +38,7 @@ export class TraceableConfigurationCommonController extends BaseComponentControl
     disableDeviceHistoryReportOpt: boolean;
     constructor ( name, public domain: TraceableConfigurationDomain,public  traceableConfigurationService: TraceableConfigurationService, public tipSharedService: TipSharedService ) {
        
-        super( name,tipSharedService.dataService,tipSharedService.uiRouter,  domain, tipSharedService );
+        super( name,tipSharedService.angularDataService,tipSharedService.uiRouter,  domain, tipSharedService );
         this.activate();
         if( this.userData.moduleId == this.enums.MODULE_NAME.SFE ){
             //TODO
@@ -733,7 +733,7 @@ export class TraceableConfigurationCommonController extends BaseComponentControl
 
     prepParamsForReport() {
         if (this.processReport.partNumber) {
-            this.dataService.addMRUEntry('partNumberMRU', this.processReport.partNumber);
+            this.angularDataService.addMRUEntry('partNumberMRU', this.processReport.partNumber);
         }
         let params = {
             ...this.processReport,

@@ -5,7 +5,7 @@ import { UIRouter } from '@uirouter/core';
 import $log from 'hlog';
 import lodash from 'lodash';
 import { AngularDataService } from '../../../../../common/dataservice/angularDataService.service';
-import DataService from '../../../../../common/dataservice/dataService';
+import { AngularDataService } from '../../../../../common/dataservice/angularDataService.service';
 import BaseComponentController from '../../../../baseComponent.controller';
 import { MdManufacturingPlanDomain } from '../../mdManufacturingPlan.domain';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
@@ -32,8 +32,8 @@ export class MdManufacturingPlanRoutingRouteComponent extends BaseComponentContr
     messageDialogBoxService: MessageDialogBoxService;
     focusId: string;
 
-    constructor(mdManufacturingPlanRoutingRouteService : MdManufacturingPlanRoutingRouteService, dataService : DataService,  mdManufacturingPlanDomain: MdManufacturingPlanDomain, uiRouter : UIRouter, tipSharedService: TipSharedService, angularDataService: AngularDataService, mdManufacturingPlanRoutingComponent : MdManufacturingPlanRoutingComponent) {
-        super("MdManufacturingPlanRoutingRoute", dataService, uiRouter, mdManufacturingPlanDomain,  tipSharedService);
+    constructor(mdManufacturingPlanRoutingRouteService : MdManufacturingPlanRoutingRouteService, angularDataService : AngularDataService,  mdManufacturingPlanDomain: MdManufacturingPlanDomain, uiRouter : UIRouter, tipSharedService: TipSharedService, angularDataService: AngularDataService, mdManufacturingPlanRoutingComponent : MdManufacturingPlanRoutingComponent) {
+        super("MdManufacturingPlanRoutingRoute", angularDataService, uiRouter, mdManufacturingPlanDomain,  tipSharedService);
    
         this.mdManufacturingPlanRoutingRouteService = mdManufacturingPlanRoutingRouteService;
         this.mdManufacturingPlanRoutingComponent = mdManufacturingPlanRoutingComponent;

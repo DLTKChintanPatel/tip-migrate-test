@@ -462,7 +462,7 @@ export class CheckInTransactionComponent extends CheckInTransactionCommonControl
             if (this.domain.screenName == "FromCustomer") {
                 this.domain.selectedRows.forEach(row => {
                     if (row.customerNumber) {
-                        this.tipSharedService.dataService.addMRUEntry( "customerNumberMRU", row.customerNumber);
+                        this.tipSharedService.angularDataService.addMRUEntry( "customerNumberMRU", row.customerNumber);
                     }
                 });
             }

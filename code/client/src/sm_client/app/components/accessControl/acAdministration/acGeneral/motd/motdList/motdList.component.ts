@@ -50,7 +50,7 @@ export class MotdList extends MotdCommonController implements OnInit, OnDestroy,
     
     ngAfterViewInit(): void {
         this.domain.dataGrid = this.dataGrid;
-        this.gridHelper = new GridHelper(this.dataService, this.motdListGridContainer, this.motdListGridGenericName, this.dataGrid.getGridInstance());
+        this.gridHelper = new GridHelper(this.angularDataService, this.motdListGridContainer, this.motdListGridGenericName, this.dataGrid.getGridInstance());
         this.gridDataSource = new TipGridDataSource(
             this.domain.getOriginalGridData.bind(this.domain),
             this.domain.getCurrentMotdGridResults.bind(this.domain),

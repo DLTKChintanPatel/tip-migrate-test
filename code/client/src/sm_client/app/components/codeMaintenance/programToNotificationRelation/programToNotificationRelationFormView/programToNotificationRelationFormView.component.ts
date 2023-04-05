@@ -71,7 +71,7 @@ export class ProgramToNotificationRelationFormViewComponent extends ProgramToNot
     }
 
     ngAfterViewInit() {
-        this.programToNotificationRelationGridHelper = new GridHelper(this.dataService, this.programToNotificationRelationGridContainer, this.programToNotificationRelationGridGenericName, this.dataGrid.getGridInstance());
+        this.programToNotificationRelationGridHelper = new GridHelper(this.angularDataService, this.programToNotificationRelationGridContainer, this.programToNotificationRelationGridGenericName, this.dataGrid.getGridInstance());
         this.loadGridConfigAndData();
     }
 

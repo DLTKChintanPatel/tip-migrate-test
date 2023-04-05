@@ -2,7 +2,6 @@
 import { Injectable } from "@angular/core";
 import { map } from "rxjs/operators";
 import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
-import DataService from "src/sm_client/app/common/dataservice/dataService";
 import { BaseRequestDTO } from "src/sm_client/app/common/dataservice/dto/baseRequestDTO.model";
 import { GetInventoryRecordForTransactionOutRequestDTO } from "src/sm_client/app/common/dataservice/dto/getInventoryRecordForTransactionOutRequestDTO.model";
 import { GetInventoryRecordForTransactionOutResponseDTO } from "src/sm_client/app/common/dataservice/dto/getInventoryRecordForTransactionOutResponseDTO.model";
@@ -16,7 +15,7 @@ import { TipGridColumn } from "../../tipBasicComponents/grid/grid.types";
     providedIn: 'root'
 })
 export class TcmTransactionOutService {
-    constructor(private angularDataService: AngularDataService, private dataService: DataService){}
+    constructor(private angularDataService: AngularDataService){}
 
     getAllocationStatusList(params: TCMAllocationStatusListRequestDTO) {
         return this.angularDataService.getAllocationStatusList(params).pipe(

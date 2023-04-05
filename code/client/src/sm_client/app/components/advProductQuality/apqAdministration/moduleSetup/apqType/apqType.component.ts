@@ -5,7 +5,7 @@
 import lodash from 'lodash';
 import { Component, OnDestroy, OnInit } from '@angular/core';
 import { UIRouter } from '@uirouter/angular';
-import DataService from 'src/sm_client/app/common/dataservice/dataService';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import MessageDialogBoxService from 'src/sm_client/app/components/messageDialogBox/messageDialogBox.service';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { saveAttachmentBars, cancelAttachmentBars } from '../../../../attachmentBar/attachmentBar';
@@ -30,13 +30,13 @@ export class ApqType extends ApqTypeCommonController implements OnInit, OnDestro
     messageDialogBoxService: MessageDialogBoxService;
     useHistory: boolean | null;
     domain: ApqTypeDomain;
-    dataService: DataService;
+    angularDataService: AngularDataService;
 
     constructor(apqTypeService: ApqTypeService, apqTypeDomain: ApqTypeDomain, 
             uiRouter: UIRouter, tipSharedService: TipSharedService) {
         super("apqType", apqTypeService, apqTypeDomain, uiRouter, tipSharedService);
         this.domain = apqTypeDomain;
-        this.dataService = tipSharedService.dataService;
+        this.angularDataService = tipSharedService.angularDataService;
         this.angularDataService = tipSharedService.angularDataService;
         this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
         this.apqTypeService = apqTypeService;
@@ -59,12 +59,12 @@ export class ApqType extends ApqTypeCommonController implements OnInit, OnDestro
     activate() {
         super.activate();
         if (!this.uiRouter.globals.current.name.includes('app.apqtype.apqtypeuiconfig')) {
-            this.domain.localizationService = this.createLocalizationService(this.dataService);
+            this.domain.localizationService = this.createLocalizationService(this.angularDataService);
             this.domain.localizationService.initialize(true);
         }
     }
 
-    createLocalizationService(dataService) {
+    createLocalizationService(angularDataService) {
         let options: LocalizationServiceType = {
             "labelEditEnabled":     this.isUiLabelEditEnabled(),
             "exceptionOccurred":    (message) => this.showWarningMessage(message),

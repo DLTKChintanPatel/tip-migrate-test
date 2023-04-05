@@ -139,7 +139,7 @@ export class SmCommodityComponent extends SupplierMasterCommonController impleme
     }
 
     ngAfterViewInit(): void {
-        this.smCommodityGridHelper = new GridHelper(this.dataService, this.smCommodityGridContainer, this.smCommodityGenericName, this.smCommodityGrid.getGridInstance());
+        this.smCommodityGridHelper = new GridHelper(this.angularDataService, this.smCommodityGridContainer, this.smCommodityGenericName, this.smCommodityGrid.getGridInstance());
         this.loadData().then(() => {
             this.smCommodityGridConfig = this.getListGridConfig();
         });

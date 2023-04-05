@@ -133,7 +133,7 @@ export class RiMaintenanceComponent extends RiMaintenanceCommonController implem
         }
 
         this.subscribeToEventQueueService(this.domain, "UPDATE_LANG", (event) => {
-            this.vari = this.dataService.returnLanguage();
+            this.vari = this.angularDataService.returnLanguage();
         });
 
 

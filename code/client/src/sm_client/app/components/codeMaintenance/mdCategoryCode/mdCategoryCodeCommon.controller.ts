@@ -1,5 +1,5 @@
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import DataService from '../../../common/dataservice/dataService';
+import { AngularDataService } from '../../../common/dataservice/angularDataService.service';
 
 import {UIRouter} from '@uirouter/angular';
 import {MDCategoryCodeDomain} from './mdCategoryCode.domain';
@@ -14,8 +14,8 @@ export class MDCategoryCodeCommonController extends BaseComponentController {
     mdCategoryCodeService: any;
     domain: MDCategoryCodeDomain;
  
-    constructor(name: string,mdCategoryCodeService: any, dataService: DataService, messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, mdCategoryCodeDomain: MDCategoryCodeDomain, tipSharedService: TipSharedService) {
-        super(name, dataService, uiRouter, mdCategoryCodeDomain, tipSharedService);
+    constructor(name: string,mdCategoryCodeService: any, angularDataService: AngularDataService, messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, mdCategoryCodeDomain: MDCategoryCodeDomain, tipSharedService: TipSharedService) {
+        super(name, angularDataService, uiRouter, mdCategoryCodeDomain, tipSharedService);
         this.domain = mdCategoryCodeDomain;
         this.mdCategoryCodeService = mdCategoryCodeService;
         this.messageDialogBoxService = messageDialogBoxService;

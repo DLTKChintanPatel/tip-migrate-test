@@ -1,7 +1,7 @@
 import { Component, EventEmitter, Input, OnInit, Output, ViewChild} from '@angular/core';
 import { TipGridColumn } from '../../../tipBasicComponents/grid/grid.types';
 import { FindFormGridUtils } from '../genericFindForm/findFormGrid/findFormGrid.utils';
-import DataService from '../../../../common/dataservice/dataService';
+import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import Enums from '../../enums';
 import { FindFormGridInfo } from '../genericFindForm/findForm.types';
@@ -27,7 +27,7 @@ export class CommonCriteriaFindFormComponent implements OnInit {
     @Output() onOkClicked= new EventEmitter<CommonCriteriaFindFormEvent>();
     multiSelect: boolean = false;
     findFormData: FindFormDataType;
-    dataService: DataService;
+    angularDataService: AngularDataService;
     angularDataService: AngularDataService;
     userData: any;
     messageDialogBoxService: MessageDialogBoxService;
@@ -38,10 +38,10 @@ export class CommonCriteriaFindFormComponent implements OnInit {
     commonCriteriaMRUValues?: string[];
     moduleType?: string;
     addedColumns?: boolean;
-	constructor(dataService: DataService, messageDialogBoxService: MessageDialogBoxService, angularDataService: AngularDataService) {
+	constructor(angularDataService: AngularDataService, messageDialogBoxService: MessageDialogBoxService, angularDataService: AngularDataService) {
 		this.findFormData = {}
-        this.dataService = dataService;
-        this.userData = dataService.getUser().getUserData();
+        this.angularDataService = angularDataService;
+        this.userData = angularDataService.getUser().getUserData();
         this.messageDialogBoxService = messageDialogBoxService;
         this.angularDataService = angularDataService;
 	}
@@ -49,7 +49,7 @@ export class CommonCriteriaFindFormComponent implements OnInit {
     ngOnInit(): void {
         this.prepareGridInfo();
         this.addedColumns = false;
-        this.commonCriteriaMRUValues = this.dataService.getMRUList( "commonCriteriaMRU" );
+        this.commonCriteriaMRUValues = this.angularDataService.getMRUList( "commonCriteriaMRU" );
     }
 
     prepareGridInfo() {
@@ -136,7 +136,7 @@ export class CommonCriteriaFindFormComponent implements OnInit {
             } );
         } else if (this.moduleType == 'IP') {
             if ( this.findFormData.critCode ) {
-                this.dataService.addMRUEntry( "commonCriteriaMRU", this.findFormData.critCode );
+                this.angularDataService.addMRUEntry( "commonCriteriaMRU", this.findFormData.critCode );
             }
             let params : FindFormIpCommonCriteriaRequestDTO = {
                 "critCode":       this.findFormData.critCode,
@@ -155,7 +155,7 @@ export class CommonCriteriaFindFormComponent implements OnInit {
             } );
         } else {
             if ( this.findFormData.critCode ) {
-                this.dataService.addMRUEntry( "commonCriteriaMRU", this.findFormData.critCode );
+                this.angularDataService.addMRUEntry( "commonCriteriaMRU", this.findFormData.critCode );
             }
             let params : GtCommCritRequestDTO = {
                 "critCode":       this.findFormData.critCode,

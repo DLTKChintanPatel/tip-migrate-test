@@ -83,7 +83,7 @@ export class RiMaintenanceList extends RiMaintenanceCommonController implements 
 
     ngAfterViewInit(): void {
         this.domain.dataGrid = this.dataGrid;
-        this.riMaintenanceListGridHelper = new GridHelper(this.dataService, this.riMaintenanceGridContainer, 
+        this.riMaintenanceListGridHelper = new GridHelper(this.angularDataService, this.riMaintenanceGridContainer, 
             this.riMaintenanceGenericName, this.dataGrid.getGridInstance());
         this.domain.riMaintenanceListGridDataSource = new TipGridDataSource(
             this.domain.getOriginalGridData.bind(this.domain),

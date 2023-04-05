@@ -3,7 +3,7 @@
 import $log from 'hlog';
 import lodash from 'lodash';
 import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
-import DataService from '../../../../common/dataservice/dataService';
+import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import { StateOrName, UIRouter } from '@uirouter/core';
 import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
@@ -27,7 +27,7 @@ import DataSource from 'devextreme/data/data_source';
 })
 export class SpecificInstructionListComponent extends BaseComponentController implements OnInit, OnDestroy {
     specificInstructionListService: SpecificInstructionListService;
-    dataService: DataService;
+    angularDataService: AngularDataService;
     domain: SpecificInstructionDomain;
     tipSharedService: TipSharedService;
     angularDataService: AngularDataService;
@@ -46,11 +46,11 @@ export class SpecificInstructionListComponent extends BaseComponentController im
     specificInstructionListGridCanEdit: boolean;
     specificInstructionGridHelper: any;
     
-    constructor(specificInstructionListService: SpecificInstructionListService, dataService: DataService , specificInstructionDomain: SpecificInstructionDomain, mdManufacturingPlanDomain: MdManufacturingPlanDomain, tipSharedService: TipSharedService, uiRouter: UIRouter, angularDataService: AngularDataService, specificInstructionComponent: SpecificInstructionComponent) {
-        super("specificinstructionlist", dataService, uiRouter, specificInstructionDomain,  tipSharedService);
+    constructor(specificInstructionListService: SpecificInstructionListService, angularDataService: AngularDataService , specificInstructionDomain: SpecificInstructionDomain, mdManufacturingPlanDomain: MdManufacturingPlanDomain, tipSharedService: TipSharedService, uiRouter: UIRouter, angularDataService: AngularDataService, specificInstructionComponent: SpecificInstructionComponent) {
+        super("specificinstructionlist", angularDataService, uiRouter, specificInstructionDomain,  tipSharedService);
         super.activate();
         this.specificInstructionListService = specificInstructionListService;
-        this.dataService = dataService;
+        this.angularDataService = angularDataService;
         this.domain = specificInstructionDomain;
         this.tipSharedService = tipSharedService;
         this.angularDataService = angularDataService;
@@ -133,7 +133,7 @@ export class SpecificInstructionListComponent extends BaseComponentController im
     }
 
     ngAfterViewInit(): void{
-      this.specificInstructionGridHelper = new GridHelper(this.dataService, this.specificInstructionListGridContainer, this.specificInstructionListGenericName, this.specificInstructionListGridComponent.getGridInstance());
+      this.specificInstructionGridHelper = new GridHelper(this.angularDataService, this.specificInstructionListGridContainer, this.specificInstructionListGenericName, this.specificInstructionListGridComponent.getGridInstance());
       this.loadData();
     }
     canEditSpecificInstruction() {

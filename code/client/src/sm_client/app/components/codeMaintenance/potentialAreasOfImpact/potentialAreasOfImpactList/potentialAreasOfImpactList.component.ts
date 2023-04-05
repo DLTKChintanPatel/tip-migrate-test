@@ -3,7 +3,7 @@
 
 import { Component, OnDestroy, OnInit, Inject, ViewChild, AfterViewInit } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import DataService from '../../../../common/dataservice/dataService';
+import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import { PotentialAreasOfImpactListService } from './potentialAreasOfImpactList.service';
 import {PotentialAreasOfImpactDomain, PotentialAreasOfImpactDomainEventTypes} from '../potentialAreasOfImpact.domain';
 import {UIRouter} from '@uirouter/angular';
@@ -22,15 +22,15 @@ import {RskPotAreaOfImpact} from "../../../../common/dataservice/domain/rskPotAr
 export class PotentialAreasOfImpactList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
     potentialAreasOfImpactListService: PotentialAreasOfImpactListService;
     domain: PotentialAreasOfImpactDomain;
-    dataService: DataService;
+    angularDataService: AngularDataService;
     vari: any[];
     gridInfo: CodeMaintenanceGridInfo<RskPotAreaOfImpact> = {};
     @ViewChild(GenericCodeMaintenanceListComponent) codeMaintenanceListComponent: GenericCodeMaintenanceListComponent;
 
-    constructor(potentialAreasOfImpactListService: PotentialAreasOfImpactListService, dataService: DataService,
+    constructor(potentialAreasOfImpactListService: PotentialAreasOfImpactListService, angularDataService: AngularDataService,
         potentialAreasOfImpactDomain: PotentialAreasOfImpactDomain, 
         uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("potentialAreasOfImpactList", dataService, uiRouter, potentialAreasOfImpactDomain, tipSharedService);
+        super("potentialAreasOfImpactList", angularDataService, uiRouter, potentialAreasOfImpactDomain, tipSharedService);
 
         this.potentialAreasOfImpactListService = potentialAreasOfImpactListService;
 
@@ -38,9 +38,9 @@ export class PotentialAreasOfImpactList extends BaseComponentController implemen
         this.gridInfo.gridGenericName = GRID_CONTAINERS_GENERIC_NAMES.POTENTIAL_AREAS_OF_IMPACT_GRID_GENERIC_NAME;
 
         this.domain = potentialAreasOfImpactDomain;
-        this.dataService = dataService;
+        this.angularDataService = angularDataService;
 
-        this.vari = this.dataService.languageObject;
+        this.vari = this.angularDataService.languageObject;
     }
     
     ngOnInit(): void {
@@ -48,7 +48,7 @@ export class PotentialAreasOfImpactList extends BaseComponentController implemen
     }
     
     ngAfterViewInit() {
-        this.gridInfo = GenericCodeMaintenanceUtils.prepareDefaultCodeMaintenanceGrid<RskPotAreaOfImpact, PotentialAreasOfImpactDomainEventTypes>(this.gridInfo, this.dataService, this.domain,
+        this.gridInfo = GenericCodeMaintenanceUtils.prepareDefaultCodeMaintenanceGrid<RskPotAreaOfImpact, PotentialAreasOfImpactDomainEventTypes>(this.gridInfo, this.angularDataService, this.domain,
             this.codeMaintenanceListComponent.changeSelectedRow.bind(this.codeMaintenanceListComponent), 
             this.potentialAreasOfImpactListService.getListGridColumns(this.vari[0]), 
             this.codeMaintenanceListComponent.navToTab.bind(this.codeMaintenanceListComponent));

@@ -9,7 +9,7 @@ import {DocumentViewerDomain} from '../documentViewer.domain';
 import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
 import { GRID_CONTAINERS_GENERIC_NAMES, MESSAGE_DIALOG_BOX } from '../../common/enums-angular';
 import BaseComponentController from '../../baseComponent.controller';
-import DataService from 'src/sm_client/app/common/dataservice/dataService';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { GenericCodeMaintenanceQueryComponent } from '../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQuery.component';
 import { DMDocumentQueryRequestDTO } from 'src/sm_client/app/common/dataservice/dto/dmDocumentQueryRequestDTO.model';
 import lodash from 'lodash';
@@ -47,7 +47,7 @@ import { triStateCheckBoxToggled } from 'src/sm_client/app/utils/dxUtils/dxCheck
   })
 export class DocumentViewerQuery extends BaseComponentController implements OnInit, OnDestroy {
     documentViewerQueryService: DocumentViewerQueryService;
-    dataService: DataService;
+    angularDataService: AngularDataService;
     vari: any[];
     domain: DocumentViewerDomain;
     messageDialogBoxService: MessageDialogBoxService;
@@ -117,14 +117,14 @@ export class DocumentViewerQuery extends BaseComponentController implements OnIn
 
     constructor(documentViewerQueryService: DocumentViewerQueryService, 
             documentViewerDomain: DocumentViewerDomain, tipSharedService: TipSharedService) {
-        super("documentViewerQuery", tipSharedService.dataService, tipSharedService.uiRouter, documentViewerDomain, tipSharedService);
+        super("documentViewerQuery", tipSharedService.angularDataService, tipSharedService.uiRouter, documentViewerDomain, tipSharedService);
         
         this.documentViewerQueryService = documentViewerQueryService;
-        this.dataService = tipSharedService.dataService;7
+        this.angularDataService = tipSharedService.angularDataService;7
         this.domain = documentViewerDomain;
         this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
         this.uiRouter = tipSharedService.uiRouter;
-        this.vari = this.dataService.languageObject;
+        this.vari = this.angularDataService.languageObject;
         this.dmViewerBusinessUnitListGridContainer = GRID_CONTAINERS_GENERIC_NAMES.DM_VIEWR_BUSINESS_UNIT_GRID_CONTAINER;
 
     }
@@ -136,9 +136,9 @@ export class DocumentViewerQuery extends BaseComponentController implements OnIn
         this.activate();
         this.domain.supplierRestrictionObj = this.getSupplierRestrictionInformation();
         if (this.userData) {
-            this.partNumberMRUValues = this.dataService.getMRUList("partNumberMRU");
-            this.dmNumberMRUValues = this.dataService.getMRUList("dmNumberMRU");
-            this.customerNumberMRUValues = this.dataService.getMRUList("customerNumberMRU");
+            this.partNumberMRUValues = this.angularDataService.getMRUList("partNumberMRU");
+            this.dmNumberMRUValues = this.angularDataService.getMRUList("dmNumberMRU");
+            this.customerNumberMRUValues = this.angularDataService.getMRUList("customerNumberMRU");
         }
         this.getDmTypeListForDMViewerQuery();
     }
@@ -154,7 +154,7 @@ export class DocumentViewerQuery extends BaseComponentController implements OnIn
 
     activate(): void {
         super.activate();
-        this.userData = this.dataService.getUser() ? this.dataService.getUser().getUserData() :  null;
+        this.userData = this.angularDataService.getUser() ? this.angularDataService.getUser().getUserData() :  null;
         if (this.domain.getDmPwadmin()) {
             this.dmPwadmin = this.domain.getDmPwadmin();
         } else {
@@ -187,13 +187,13 @@ export class DocumentViewerQuery extends BaseComponentController implements OnIn
     queryApply(): void {
         if (this.userData) {
             if (this.domain.queryData.partNumber) {
-                this.dataService.addMRUEntry('partNumberMRU', this.domain.queryData.partNumber);
+                this.angularDataService.addMRUEntry('partNumberMRU', this.domain.queryData.partNumber);
             }
             if (this.domain.queryData.dmDocumentNumber) {
-                this.dataService.addMRUEntry('dmNumberMRU', this.domain.queryData.dmDocumentNumber);
+                this.angularDataService.addMRUEntry('dmNumberMRU', this.domain.queryData.dmDocumentNumber);
             }
             if (this.domain.queryData.customer) {
-                this.dataService.addMRUEntry('customerNumberMRU', this.domain.queryData.customer);
+                this.angularDataService.addMRUEntry('customerNumberMRU', this.domain.queryData.customer);
             }
         }
         let params = this.setBaseParams();

@@ -1,7 +1,7 @@
 // LINT_TAG 1B6D4FABD525FDD847D2564C228297CB21D298A2B0D16345F977231F75F1989A
 'use strict';
 import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
-import DataService from '../../../common/dataservice/dataService';
+import { AngularDataService } from '../../../common/dataservice/angularDataService.service';
 
 import {UIRouter} from '@uirouter/angular';
 import {EnvironmentService} from './environment.service';
@@ -18,24 +18,24 @@ import { EnvironmentUpdateRequestDTO } from '../../../common/dataservice/dto/env
   })
 export class Environment extends BaseComponentController implements OnInit, OnDestroy{
     environmentService: EnvironmentService;
-    dataService: DataService;
+    angularDataService: AngularDataService;
     vari: any[];
     domain: EnvironmentDomain;
     messageDialogBoxService: MessageDialogBoxService;
     uiRouter: UIRouter;
 	@ViewChild(GenericCodeMaintenanceHeaderButtonRowComponent) headerButtonRowComponent: GenericCodeMaintenanceHeaderButtonRowComponent;
 
-    constructor(environmentService: EnvironmentService, dataService: DataService,
+    constructor(environmentService: EnvironmentService, angularDataService: AngularDataService,
         environmentDomain: EnvironmentDomain, messageDialogBoxService: MessageDialogBoxService,
         uiRouter : UIRouter, @Inject('$rootScope') rootScope: any) {
-        super("environment", dataService, uiRouter, environmentDomain, rootScope);
+        super("environment", angularDataService, uiRouter, environmentDomain, rootScope);
 
         this.domain = environmentDomain;
-        this.dataService = dataService;
+        this.angularDataService = angularDataService;
         this.messageDialogBoxService = messageDialogBoxService;
-        this.userData = this.dataService.getUser().getUserData();
+        this.userData = this.angularDataService.getUser().getUserData();
         this.environmentService = environmentService;
-        this.vari = this.dataService.returnLanguage();
+        this.vari = this.angularDataService.returnLanguage();
         this.uiRouter = uiRouter;
     }
 

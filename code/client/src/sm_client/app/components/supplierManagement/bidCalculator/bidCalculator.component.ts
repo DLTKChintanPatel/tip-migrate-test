@@ -59,14 +59,14 @@ export class BidCalculatorComponent extends BaseComponentController implements O
         bidCalculatorDomain: BidCalculatorDomain,
         tipSharedService: TipSharedService,
     ) {
-        super('bidCalculator', tipSharedService.dataService, tipSharedService.uiRouter, bidCalculatorDomain, tipSharedService);
+        super('bidCalculator', tipSharedService.angularDataService, tipSharedService.uiRouter, bidCalculatorDomain, tipSharedService);
 
         this.domain = bidCalculatorDomain;
         this.bidCalculatorService = bidCalculatorService;
         this.uiRouter = tipSharedService.uiRouter;
     }
     ngAfterViewInit(): void {
-        this.gridHelper = new GridHelper(this.dataService, this.gridContainer, this.gridContainerGenericName, this.dataGrid.getGridInstance());
+        this.gridHelper = new GridHelper(this.angularDataService, this.gridContainer, this.gridContainerGenericName, this.dataGrid.getGridInstance());
         this.gridConfig = this.listGridConfig();
     }
     ngOnInit(): void {
@@ -81,12 +81,12 @@ export class BidCalculatorComponent extends BaseComponentController implements O
             this.gridConfig = this.listGridConfig();
         } else {
             this.subscribeToEventQueueService(this.domain, 'LANGUAGE_READY', ()=>{
-                this.vari = this.dataService.returnLanguage();
+                this.vari = this.angularDataService.returnLanguage();
                 this.gridConfig = this.listGridConfig();
             });
         }
         this.subscribeToEventQueueService(this.domain, 'UPDATE_LANG', ()=>{
-            this.vari = this.dataService.returnLanguage();
+            this.vari = this.angularDataService.returnLanguage();
             this.gridConfig = this.listGridConfig();
         });
     }

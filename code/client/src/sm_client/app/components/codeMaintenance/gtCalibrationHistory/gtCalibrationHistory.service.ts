@@ -2,20 +2,20 @@
 'use strict';
 import { Injectable } from '@angular/core';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
-import DataService from 'src/sm_client/app/common/dataservice/dataService';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 
 @Injectable({
   providedIn: 'root',
 })
 
 export class GtCalibrationHistoryService {
-  constructor(private dataService: DataService) {}
+  constructor(private angularDataService: AngularDataService) {}
 
   getMRUList(mapName: string) {
-    return this.dataService.getMRUList(mapName);
+    return this.angularDataService.getMRUList(mapName);
   }
 
   addMRUEntry(mapName: string, entry: string) {
-    return this.dataService.addMRUEntry(mapName, entry);
+    return this.angularDataService.addMRUEntry(mapName, entry);
   }
 }

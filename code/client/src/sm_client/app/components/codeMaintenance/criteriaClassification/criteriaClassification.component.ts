@@ -4,7 +4,7 @@ import { Component, Inject, OnDestroy, OnInit } from '@angular/core';
 // import $log from 'hlog';
 import { CriteriaClassificationCommonController } from './criteriaClassificationCommon.controller'
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import DataService from '../../../common/dataservice/dataService';
+import { AngularDataService } from '../../../common/dataservice/angularDataService.service';
 import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
 import {UIRouter} from '@uirouter/angular';
 import  { CriteriaClassificationService } from './criteriaClassification.service'
@@ -20,7 +20,7 @@ import lodash from "lodash"
   export class CriteriaClassification extends CriteriaClassificationCommonController implements OnInit, OnDestroy {
 
     domain: CriteriaClassificationDomain;
-    dataService: DataService;
+    angularDataService: AngularDataService;
     vari: any[];
     messageDialogBoxService: MessageDialogBoxService;
     uiRouter: UIRouter;
@@ -28,20 +28,20 @@ import lodash from "lodash"
     criteriaClassificationService: CriteriaClassificationService;
 
     
-    constructor(criteriaClassificationService: CriteriaClassificationService, dataService: DataService, criteriaClassificationDomain: CriteriaClassificationDomain, messageDialogBoxService: MessageDialogBoxService, uiRouter: UIRouter, tipSharedService: TipSharedService) {
-        super('criteriaClassification', dataService, uiRouter, criteriaClassificationDomain, tipSharedService);
+    constructor(criteriaClassificationService: CriteriaClassificationService, angularDataService: AngularDataService, criteriaClassificationDomain: CriteriaClassificationDomain, messageDialogBoxService: MessageDialogBoxService, uiRouter: UIRouter, tipSharedService: TipSharedService) {
+        super('criteriaClassification', angularDataService, uiRouter, criteriaClassificationDomain, tipSharedService);
         this.domain = criteriaClassificationDomain;
-        this.dataService = dataService;
-        this.userData = this.dataService.getUser().getUserData();
+        this.angularDataService = angularDataService;
+        this.userData = this.angularDataService.getUser().getUserData();
         this.criteriaClassificationService = criteriaClassificationService;
-        this.vari = this.dataService.returnLanguage();
+        this.vari = this.angularDataService.returnLanguage();
         this.messageDialogBoxService = messageDialogBoxService;
 
         super.activate();
         super.setAccess();
 
         this.subscribeToEventQueueService(tipSharedService.appDomain, 'UPDATE_LANG', () => {
-            this.vari = this.dataService.returnLanguage();
+            this.vari = this.angularDataService.returnLanguage();
         });
     }
 

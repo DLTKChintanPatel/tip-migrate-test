@@ -627,7 +627,7 @@ export class InventoryMasterComponent extends InventoryMasterCommonController im
 
     validateRequalificationData(record: TcmInventoryRequalificationType) {
         const validationPromise = new Promise<any>((resolve, reject) => {
-            this.tipSharedService.dataService.getCurrentDBTime().then(result => result.data).then(timeData => {
+            this.tipSharedService.angularDataService.getCurrentDBTime().subscribe(timeData => {
                 let date = frmtDateToDateWithoutTime(timeData.currentDate);
                 if (!record.requalifiedBy) {
                     let warningMessage = this.vari[0].ENTER_VALID_LOGIN_ID;

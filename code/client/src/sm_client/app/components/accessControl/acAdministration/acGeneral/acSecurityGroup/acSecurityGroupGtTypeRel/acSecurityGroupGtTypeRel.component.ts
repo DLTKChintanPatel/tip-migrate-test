@@ -3,7 +3,7 @@
 import $log from 'hlog';
 import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { AcSecurityGroupGtTypeRelService } from './acSecurityGroupGtTypeRel.service';
-import DataService from '../../../../../../common/dataservice/dataService';
+import { AngularDataService } from '../../../../../../common/dataservice/angularDataService.service';
 import { AcSecurityGroupDomain } from '../acSecurityGroup.domain';
 import { UIRouter } from '@uirouter/core';
 import { TipSharedService } from '../../../../../../sharedTools/tipSharedService.service';
@@ -51,9 +51,9 @@ export class AcSecurityGroupGtTypeRelComponent extends BaseComponentController i
     selectedRow: any;
     stockRoomList: any;
 
-    constructor(acSecurityGroupGtTypeRelService : AcSecurityGroupGtTypeRelService, dataService: DataService, acSecurityGroupDomain: AcSecurityGroupDomain, uiRouter: UIRouter, tipSharedService: TipSharedService, angularDataService: AngularDataService, acSecurityGroupComponent: AcSecurityGroupComponent){
-        super("acSecurityGroupGtTypeRel", dataService, uiRouter, acSecurityGroupDomain,  tipSharedService);
-        this.dataService = dataService;
+    constructor(acSecurityGroupGtTypeRelService : AcSecurityGroupGtTypeRelService, angularDataService: AngularDataService, acSecurityGroupDomain: AcSecurityGroupDomain, uiRouter: UIRouter, tipSharedService: TipSharedService, angularDataService: AngularDataService, acSecurityGroupComponent: AcSecurityGroupComponent){
+        super("acSecurityGroupGtTypeRel", angularDataService, uiRouter, acSecurityGroupDomain,  tipSharedService);
+        this.angularDataService = angularDataService;
         this.domain = acSecurityGroupDomain;
         this.acSecurityGroupGtTypeRelService = acSecurityGroupGtTypeRelService;
         this.angularDataService = angularDataService;

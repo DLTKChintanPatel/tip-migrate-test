@@ -21,7 +21,7 @@ export class RiCommonCriteriaCommonController extends BaseComponentController {
     constructor(public name: string, public domain: RiCommonCriteriaDomain, 
         public tipSharedService: TipSharedService, public riCommonCriteriaService: RiCommonCriteriaService) {
 		
-        super(name, tipSharedService.dataService, tipSharedService.uiRouter, domain, tipSharedService);
+        super(name, tipSharedService.angularDataService, tipSharedService.uiRouter, domain, tipSharedService);
 
         this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
 

@@ -67,7 +67,7 @@ export class DmReleasedDocumentComponent extends DmProcessCommonController imple
             }
         });
         this.subscribeToEventQueueService(this.tipSharedService.appDomain, 'LANGUAGE_READY', () => {
-            this.vari = this.dataService.returnLanguage();
+            this.vari = this.angularDataService.returnLanguage();
         });
         this.subscribeToEventQueueService(this.domain, "SELECTED_ROW_CHANGED", () => {
             this.uiRouter.stateService.go(this.stateName, {}, { "reload": this.stateName });

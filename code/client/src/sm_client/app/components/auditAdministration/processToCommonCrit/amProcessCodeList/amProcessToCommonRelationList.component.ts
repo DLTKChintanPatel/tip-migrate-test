@@ -3,7 +3,7 @@
 
 import { Component, OnDestroy, OnInit, ViewChild, AfterViewInit } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import DataService from '../../../../common/dataservice/dataService';
+import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import { AmProcessToCommonRelationListService } from './amProcessToCommonRelationList.service';
 import {AmProcessToCommonRelationDomain, ProcessToCommonRelationDomainEventTypes} from '../amProcessToCommonRelation.domain';
 import {UIRouter} from '@uirouter/angular';
@@ -23,15 +23,15 @@ import BaseComponentController from "../../../baseComponent.controller";
 export class ProcessToCommonRelationList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
     processToCommonRelationListService: AmProcessToCommonRelationListService;
     domain: AmProcessToCommonRelationDomain;
-    dataService: DataService;
+    angularDataService: AngularDataService;
     vari: any[];
     gridInfo: CodeMaintenanceGridInfo<GProcessCode> = {};
     @ViewChild(GenericCodeMaintenanceListComponent) codeMaintenanceListComponent: GenericCodeMaintenanceListComponent;
 
-    constructor(processToCommonRelationListService: AmProcessToCommonRelationListService, dataService: DataService,
+    constructor(processToCommonRelationListService: AmProcessToCommonRelationListService, angularDataService: AngularDataService,
                 processToCommonRelationDomain: AmProcessToCommonRelationDomain, messageDialogBoxService: MessageDialogBoxService,
                 uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("processToCommonRelationList", dataService, uiRouter, processToCommonRelationDomain, tipSharedService);
+        super("processToCommonRelationList", angularDataService, uiRouter, processToCommonRelationDomain, tipSharedService);
 
         this.processToCommonRelationListService = processToCommonRelationListService;
 
@@ -39,9 +39,9 @@ export class ProcessToCommonRelationList extends BaseComponentController impleme
         this.gridInfo.gridGenericName = GRID_CONTAINERS_GENERIC_NAMES.PROCESS_TO_COMMON_RELATION_GRID_GENERIC_NAME;
 
         this.domain = processToCommonRelationDomain;
-        this.dataService = dataService;
+        this.angularDataService = angularDataService;
 
-        this.vari = this.dataService.languageObject;
+        this.vari = this.angularDataService.languageObject;
     }
     
     ngOnInit(): void {
@@ -49,7 +49,7 @@ export class ProcessToCommonRelationList extends BaseComponentController impleme
     }
     
     ngAfterViewInit() {
-        this.gridInfo = GenericCodeMaintenanceUtils.prepareDefaultCodeMaintenanceGrid<GProcessCode, ProcessToCommonRelationDomainEventTypes>(this.gridInfo, this.dataService, this.domain,
+        this.gridInfo = GenericCodeMaintenanceUtils.prepareDefaultCodeMaintenanceGrid<GProcessCode, ProcessToCommonRelationDomainEventTypes>(this.gridInfo, this.angularDataService, this.domain,
             this.codeMaintenanceListComponent.changeSelectedRow.bind(this.codeMaintenanceListComponent), 
             this.processToCommonRelationListService.getListGridColumns(this.vari[0]), 
             this.codeMaintenanceListComponent.navToTab.bind(this.codeMaintenanceListComponent));

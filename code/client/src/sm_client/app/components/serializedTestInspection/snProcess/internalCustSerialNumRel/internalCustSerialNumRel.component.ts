@@ -29,7 +29,7 @@ export class InternalCustSerialNumRel extends InternalCustSerialNumRelCommonCont
        super.onInit();
         this.getPwadmin();
         this.domain.allAttachmentBarSettings = [];
-        this.userData = this.dataService.getUser().getUserData();
+        this.userData = this.angularDataService.getUser().getUserData();
         this.validateUnAuthorizedAccess('SNfrmSNInternal5');
     }
 
@@ -59,7 +59,7 @@ export class InternalCustSerialNumRel extends InternalCustSerialNumRelCommonCont
             $log.info( "saveDataToDb" );
             if (this.domain.selectedListRow) {
                 if (this.domain.selectedListRow.customerNumber) {
-                    this.dataService.addMRUEntry('customerNumberMRU', this.domain.selectedListRow.customerNumber);
+                    this.angularDataService.addMRUEntry('customerNumberMRU', this.domain.selectedListRow.customerNumber);
                 }
                 this.domain.selectedListRow.commentsText = this.removeHeadAndBodyTagsFromHTML(this.domain.selectedListRow.commentsText);
                 let params = {

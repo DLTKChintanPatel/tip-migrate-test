@@ -6,7 +6,7 @@ import {MESSAGE_DIALOG_BOX} from '../../../../../components/common/enums-angular
 
 import { Component, OnInit, OnDestroy, Inject} from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import DataService from '../../../../../common/dataservice/dataService';
+import { AngularDataService } from '../../../../../common/dataservice/angularDataService.service';
 import {UIRouter} from '@uirouter/angular';
 import MessageDialogBoxService from '../../../../messageDialogBox/messageDialogBox.service';
 import { PlanningTypeDomain } from '../planningType.domain';
@@ -29,11 +29,11 @@ export class PlanningTypeQuery extends PlanningTypeCommonController implements O
         planningTypeDomain: PlanningTypeDomain, messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, tipSharedService: TipSharedService) {
         super("planningTypeQuery",planningTypeQueryService,messageDialogBoxService, uiRouter, planningTypeDomain, tipSharedService);
         this.planningTypeQueryService = planningTypeQueryService;
-        this.dataService = tipSharedService.angularDataService;
+        this.angularDataService = tipSharedService.angularDataService;
         this.domain = planningTypeDomain;
         this.messageDialogBoxService = messageDialogBoxService;
         this.uiRouter = uiRouter;
-        this.vari = this.dataService.languageObject;
+        this.vari = this.angularDataService.languageObject;
         this.setAccess();
     }
     ngOnDestroy(): void {

@@ -3,7 +3,7 @@
 import $log from 'hlog';
 import moment from 'moment';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import DataService from '../../../../common/dataservice/dataService';
+import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import lodash from 'lodash';
 import { UIRouter } from '@uirouter/core';
@@ -23,22 +23,22 @@ import { dateToFrmtDateDetailed } from '../../../../utils/dateUtils';
 
 export class RecordLockQuery extends RecordLockCommonController implements OnInit, OnDestroy {
     recordLockQueryService: RecordLockQueryService;
-    dataService: DataService;
+    angularDataService: AngularDataService;
     domain: RecordLockDomain;
     messageDialogBoxService: MessageDialogBoxService;
     uiRouter: UIRouter;
     vari: any[];
-    constructor(recordLockQueryService: RecordLockQueryService, dataService: DataService,
+    constructor(recordLockQueryService: RecordLockQueryService, angularDataService: AngularDataService,
         recordLockDomain: RecordLockDomain, messageDialogBoxService: MessageDialogBoxService,
         uiRouter: UIRouter, tipSharedService: TipSharedService){
-        super('recordLockQuery', dataService, uiRouter, recordLockDomain, tipSharedService);
+        super('recordLockQuery', angularDataService, uiRouter, recordLockDomain, tipSharedService);
         
         this.recordLockQueryService = recordLockQueryService;
-        this.dataService = dataService;
+        this.angularDataService = angularDataService;
         this.domain = recordLockDomain;
         this.messageDialogBoxService = messageDialogBoxService;
         this.uiRouter = uiRouter;
-        this.vari = this.dataService.languageObject;
+        this.vari = this.angularDataService.languageObject;
 
         if(!tipSharedService.stateInfoService.getPreviousState().includes('app.codemaintenance.recordlock')) {
             this.domain.clear();

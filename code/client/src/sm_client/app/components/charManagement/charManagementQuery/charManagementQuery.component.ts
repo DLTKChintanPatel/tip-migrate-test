@@ -8,7 +8,7 @@ import { CharManagementQueryService } from './charManagementQuery.service';
 import {CharManagementDomain} from '../charManagement.domain';
 import { CharManagementCommonController } from '../charManagementCommon.controller';
 import { CharManagementQueryRequestDTO } from 'src/sm_client/app/common/dataservice/dto/charManagementQueryRequestDTO.model';
-import DataService from 'src/sm_client/app/common/dataservice/dataService';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { GenericCodeMaintenanceQueryComponent } from '../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQuery.component';
 import { CODE_MAINTENANCE_TABS } from '../../common/enums-angular';
 import { CharManagementService } from '../charManagement.service';
@@ -22,7 +22,7 @@ import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.ser
   })
 export class CharManagementQuery extends CharManagementCommonController implements OnInit, OnDestroy {
     charManagementQueryService: CharManagementQueryService;
-    dataService: DataService;
+    angularDataService: AngularDataService;
     vari: any[];
     domain: CharManagementDomain;
     messageDialogBoxService: MessageDialogBoxService;
@@ -36,11 +36,11 @@ export class CharManagementQuery extends CharManagementCommonController implemen
         super("charManagementQuery", charManagementService, tipSharedService.uiRouter, charManagementDomain, tipSharedService);
         
         this.charManagementQueryService = charManagementQueryService;
-        this.dataService = tipSharedService.dataService;
+        this.angularDataService = tipSharedService.angularDataService;
         this.domain = charManagementDomain;
         this.messageDialogBoxService = tipSharedService.messageDialogBoxService;;
         this.uiRouter = tipSharedService.uiRouter;
-        this.vari = this.dataService.languageObject;
+        this.vari = this.angularDataService.languageObject;
     }
 
     ngOnInit(): void {

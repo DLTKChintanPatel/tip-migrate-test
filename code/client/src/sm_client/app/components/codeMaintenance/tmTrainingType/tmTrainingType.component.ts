@@ -2,7 +2,7 @@
 'use strict';
 import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import DataService from '../../../common/dataservice/dataService';
+import { AngularDataService } from '../../../common/dataservice/angularDataService.service';
 
 import {UIRouter} from '@uirouter/angular';
 import {TmTrainingTypeService} from './tmTrainingType.service';
@@ -21,28 +21,28 @@ import lodash from 'lodash';
   })
 export class TmTrainingType extends BaseComponentController implements OnInit, OnDestroy{
     tmTrainingTypeService: TmTrainingTypeService;
-    dataService: DataService;
+    angularDataService: AngularDataService;
     vari: any[];
     domain: TmTrainingTypeDomain;
     messageDialogBoxService: MessageDialogBoxService;
     uiRouter: UIRouter;
 	@ViewChild(GenericCodeMaintenanceHeaderButtonRowComponent) headerButtonRowComponent: GenericCodeMaintenanceHeaderButtonRowComponent;
 
-    constructor(tmTrainingTypeService: TmTrainingTypeService, dataService: DataService,
+    constructor(tmTrainingTypeService: TmTrainingTypeService, angularDataService: AngularDataService,
         tmTrainingTypeDomain: TmTrainingTypeDomain, messageDialogBoxService: MessageDialogBoxService,
         uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("tmTrainingType", dataService, uiRouter, tmTrainingTypeDomain, tipSharedService);
+        super("tmTrainingType", angularDataService, uiRouter, tmTrainingTypeDomain, tipSharedService);
 
         this.domain = tmTrainingTypeDomain;
-        this.dataService = dataService;
+        this.angularDataService = angularDataService;
         this.messageDialogBoxService = messageDialogBoxService;
-        this.userData = this.dataService.getUser().getUserData();
+        this.userData = this.angularDataService.getUser().getUserData();
         this.tmTrainingTypeService = tmTrainingTypeService;
-        this.vari = this.dataService.returnLanguage();
+        this.vari = this.angularDataService.returnLanguage();
         this.uiRouter = uiRouter;
 
         this.subscribeToEventQueueService(this.tipSharedService.appDomain, 'UPDATE_LANG', () => {
-            this.vari = this.dataService.returnLanguage();
+            this.vari = this.angularDataService.returnLanguage();
         });
     }
 

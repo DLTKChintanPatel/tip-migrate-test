@@ -2,7 +2,7 @@
 'use strict';
 import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import DataService from '../../../common/dataservice/dataService';
+import { AngularDataService } from '../../../common/dataservice/angularDataService.service';
 import {UIRouter} from '@uirouter/angular';
 import {GtPMScheduleService} from './gtPMSchedule.service';
 import BaseComponentController from '../../baseComponent.controller';
@@ -87,9 +87,9 @@ export class GtPMSchedule extends BaseComponentController implements OnInit, OnD
 
     @ViewChild(TipDownloadFileComponent) tipDownloadFileComponent: TipDownloadFileComponent;
     
-    constructor(private gtPMScheduleService: GtPMScheduleService, dataService: DataService,
+    constructor(private gtPMScheduleService: GtPMScheduleService, angularDataService: AngularDataService,
         uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("gtPMSchedule", dataService, uiRouter, null, tipSharedService);
+        super("gtPMSchedule", angularDataService, uiRouter, null, tipSharedService);
     }
 
     ngOnInit(): void {

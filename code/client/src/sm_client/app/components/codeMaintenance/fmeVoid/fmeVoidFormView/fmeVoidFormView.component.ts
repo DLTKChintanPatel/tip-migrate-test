@@ -1,7 +1,7 @@
 // LINT_TAG 73044CD61BB74194453CFAE70F8D74A9F5A086960EAC24EE9166F255294B933F
 import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import DataService from '../../../../common/dataservice/dataService';
+import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import { UIRouter } from '@uirouter/angular';
 import { FmeVoidFormViewService } from './fmeVoidFormView.service';
 import { FmeVoidDomain } from '../fmeVoid.domain';
@@ -26,7 +26,7 @@ import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent } from 'src/sm_cli
 })
 export class FmeVoidFormView extends BaseComponentController implements OnInit, OnDestroy {
     fmeVoidFormViewService: FmeVoidFormViewService;
-    dataService: DataService;
+    angularDataService: AngularDataService;
     domain: FmeVoidDomain;
     messageDialogBoxService: MessageDialogBoxService;
     uiRouter: UIRouter;
@@ -42,14 +42,14 @@ export class FmeVoidFormView extends BaseComponentController implements OnInit, 
     lookUpUIElementById: any;
     commentsAttachSettings: { isViewOnly: boolean; moduleType: string; canInsertAttachment: boolean; maxAttachmentSize: number; allowProprietary: boolean; canShowProprietary: boolean; businessUnit: string; attachmentGrp: number; viewingDoc: boolean; };
 
-    constructor(fmeVoidFormViewService: FmeVoidFormViewService, dataService: DataService,
+    constructor(fmeVoidFormViewService: FmeVoidFormViewService, angularDataService: AngularDataService,
         fmeVoidDomain: FmeVoidDomain, messageDialogBoxService: MessageDialogBoxService,
         uiRouter: UIRouter, tipSharedService: TipSharedService) {
-        super("fmeVoidFormView", dataService, uiRouter, fmeVoidDomain, tipSharedService);
+        super("fmeVoidFormView", angularDataService, uiRouter, fmeVoidDomain, tipSharedService);
 
         this.fmeVoidFormViewService = fmeVoidFormViewService;
         this.domain = fmeVoidDomain;
-        this.dataService = dataService;
+        this.angularDataService = angularDataService;
         this.messageDialogBoxService = messageDialogBoxService;
         this.query = {};
     }

@@ -1,7 +1,7 @@
 import { Component, EventEmitter, Input, OnInit, Output, ViewChild, AfterViewInit } from '@angular/core';
 import { TipGridColumn, TipGridConfig } from '../../../tipBasicComponents/grid/grid.types';
 import { FindFormGridUtils } from '../genericFindForm/findFormGrid/findFormGrid.utils';
-import DataService from '../../../../common/dataservice/dataService';
+import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import Enums from '../../enums';
 import { FindFormGridInfo } from '../genericFindForm/findForm.types';
@@ -25,7 +25,7 @@ export class SerialAssignFindFormComponent implements OnInit {
     @Output() onOkClicked= new EventEmitter<SerialAssignFindFormEventType>();
     multiSelect: boolean = false;
     findForm: FindFormDataType;
-    dataService: DataService;
+    angularDataService: AngularDataService;
     angularDataService: AngularDataService;
     userData: any;
     messageDialogBoxService: MessageDialogBoxService;
@@ -40,14 +40,14 @@ export class SerialAssignFindFormComponent implements OnInit {
     isPnDisabled: boolean = false;
     isWoDisabled: boolean = false;
     
-	constructor(dataService: DataService, messageDialogBoxService: MessageDialogBoxService, angularDataService: AngularDataService) {
+	constructor(angularDataService: AngularDataService, messageDialogBoxService: MessageDialogBoxService, angularDataService: AngularDataService) {
 		this.findForm = {}
-        this.dataService = dataService;
-        this.userData = dataService.getUser().getUserData();
+        this.angularDataService = angularDataService;
+        this.userData = angularDataService.getUser().getUserData();
         this.messageDialogBoxService = messageDialogBoxService;
         this.angularDataService = angularDataService;
-        this.partNumberMRUValues = this.dataService.getMRUList("partNumberMRU");
-        this.workOrderMRUValues = this.dataService.getMRUList("workOrderMRU");
+        this.partNumberMRUValues = this.angularDataService.getMRUList("partNumberMRU");
+        this.workOrderMRUValues = this.angularDataService.getMRUList("workOrderMRU");
 	}
 
     ngOnInit(): void {
@@ -134,10 +134,10 @@ export class SerialAssignFindFormComponent implements OnInit {
         this.gridInfo.gridData = [];
 
         if ( this.findForm.workOrder ) {
-            this.dataService.addMRUEntry( "workOrderMRU", this.findForm.workOrder );
+            this.angularDataService.addMRUEntry( "workOrderMRU", this.findForm.workOrder );
         }
         if ( this.findForm.partNumber ) {
-            this.dataService.addMRUEntry( "partNumberMRU", this.findForm.partNumber );
+            this.angularDataService.addMRUEntry( "partNumberMRU", this.findForm.partNumber );
         }
 
         let params = {

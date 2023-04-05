@@ -2,7 +2,6 @@ import { Injectable } from "@angular/core";
 import { Observable } from "rxjs";
 import { map } from "rxjs/operators";
 import { AngularDataService } from "../../common/dataservice/angularDataService.service";
-import DataService from "../../common/dataservice/dataService";
 import { BaseRequestDTO } from "../../common/dataservice/dto/baseRequestDTO.model";
 import { BaseSupplierRequestDTO } from "../../common/dataservice/dto/baseSupplierRequestDTO.model";
 import { CodeRequestDTO } from "../../common/dataservice/dto/codeRequestDTO.model";
@@ -22,7 +21,7 @@ import { SupplierSiteCodeRequestDTO } from "../../common/dataservice/dto/supplie
     providedIn: "root"
 })
 export class SupplierMasterService {
-    constructor ( private dataService: DataService, private angularDataService: AngularDataService ) {
+    constructor (private angularDataService: AngularDataService ) {
     }
 
     getSrSetup(params: SrCategoryRequestDTO) {

@@ -20,7 +20,7 @@ export class BusinessUnitAutoSamplingCommonController extends BaseComponentContr
 
     constructor(name: string, public businessUnitAutoSamplingService: BusinessUnitAutoSamplingService,
        public domain: BusinessUnitAutoSamplingDomain,public businessSetupDomain: BusinessUnitSetupDomain, tipSharedService: TipSharedService) {
-            super(name, tipSharedService.dataService, tipSharedService.uiRouter, domain, tipSharedService);
+            super(name, tipSharedService.angularDataService, tipSharedService.uiRouter, domain, tipSharedService);
 
         }
 

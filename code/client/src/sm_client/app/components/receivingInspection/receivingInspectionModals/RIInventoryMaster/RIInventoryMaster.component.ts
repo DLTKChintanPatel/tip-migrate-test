@@ -25,7 +25,7 @@ export class RIInventoryMaster extends BaseComponentController implements OnInit
     @ViewChild(GridComponent) dataGrid: GridComponent;
     @ViewChild('riinventorymastermodal', { static: false }) riinventorymastermodal: ElementRef;
     constructor(public riInventoryMasterService: RIInventoryMasterService, public domain: ReceivingInspectionDomain, tipSharedService: TipSharedService) {
-        super("RIInventoryMaster", tipSharedService.dataService, tipSharedService.uiRouter, domain, tipSharedService);
+        super("RIInventoryMaster", tipSharedService.angularDataService, tipSharedService.uiRouter, domain, tipSharedService);
     
        
      

@@ -2,7 +2,7 @@ import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from "@angular
 import { UIRouter } from "@uirouter/core";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import MessageDialogBoxService from "src/sm_client/app/components/messageDialogBox/messageDialogBox.service";
-import DataService from "src/sm_client/app/common/dataservice/dataService";
+import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
 import $log from 'hlog';
 import { GageRRCommonController } from "../gageRRCommon.controller";
 import { GageRRDomain, GageRRDomainEventTypes } from "../gageRR.domain";
@@ -19,7 +19,7 @@ import { GenericCodeMaintenanceListComponent } from "src/sm_client/app/component
 
 export class GageRRList extends GageRRCommonController implements OnInit, OnDestroy, AfterViewInit{
     gageRRListService: GageRRListService;
-    dataService: DataService;
+    angularDataService: AngularDataService;
     domain: GageRRDomain;
     messageDialogBoxService: MessageDialogBoxService;
     uiRouter: UIRouter;
@@ -28,22 +28,22 @@ export class GageRRList extends GageRRCommonController implements OnInit, OnDest
 
     @ViewChild(GenericCodeMaintenanceListComponent) codeMaintenanceListComponent: GenericCodeMaintenanceListComponent;
 
-    constructor(gageRRListService: GageRRListService, dataService: DataService, gageRRDomain: GageRRDomain,
+    constructor(gageRRListService: GageRRListService, angularDataService: AngularDataService, gageRRDomain: GageRRDomain,
                 messageDialogBoxService: MessageDialogBoxService, uiRouter: UIRouter, tipSharedService: TipSharedService) {
-        super("gageRRList", dataService, uiRouter, gageRRDomain, tipSharedService);
+        super("gageRRList", angularDataService, uiRouter, gageRRDomain, tipSharedService);
         this.gageRRListService = gageRRListService;
-        this.dataService = dataService;
+        this.angularDataService = angularDataService;
         this.domain = gageRRDomain;
         this.messageDialogBoxService = messageDialogBoxService;
         this.uiRouter = uiRouter;
-        this.vari = this.dataService.languageObject;
+        this.vari = this.angularDataService.languageObject;
 
         this.gridInfo.gridContainer = this.enums.GAGE_R_R_LIST_GRID_CONTAINER;
         this.gridInfo.gridGenericName = this.enums.GAGE_R_R_LIST_GENERIC_NAME;
     }
 
     ngAfterViewInit(): void {
-        this.gridInfo = GenericCodeMaintenanceUtils.prepareDefaultCodeMaintenanceGrid<GageRRAnalysisObjDTO, GageRRDomainEventTypes>(this.gridInfo, this.dataService, this.domain,
+        this.gridInfo = GenericCodeMaintenanceUtils.prepareDefaultCodeMaintenanceGrid<GageRRAnalysisObjDTO, GageRRDomainEventTypes>(this.gridInfo, this.angularDataService, this.domain,
             this.codeMaintenanceListComponent.changeSelectedRow.bind(this.codeMaintenanceListComponent), 
             this.gageRRListService.getListGridColumns(this.vari[0]), 
             this.codeMaintenanceListComponent.navToTab.bind(this.codeMaintenanceListComponent));

@@ -47,7 +47,7 @@ export class GtResultsCommonController extends GtProcessCommonController {
     
     constructor(public name: string, public domain: GtProcessDomain, public gtResultsService: GtResultsService,
         public tipSharedService: TipSharedService, public gtProcessService: GtProcessService, public notificationService: NotificationService) {
-        super(name, tipSharedService.dataService, tipSharedService.uiRouter, tipSharedService, gtProcessService, domain, notificationService);
+        super(name, tipSharedService.angularDataService, tipSharedService.uiRouter, tipSharedService, gtProcessService, domain, notificationService);
 
     }
 

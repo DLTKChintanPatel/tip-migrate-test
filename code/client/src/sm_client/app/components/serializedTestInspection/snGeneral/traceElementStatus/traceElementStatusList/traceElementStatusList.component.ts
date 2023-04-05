@@ -5,7 +5,7 @@ import { Component, OnDestroy, OnInit, Inject, ViewChild, AfterViewInit } from '
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { TraceElementStatusListService } from './traceElementStatusList.service';
 import {TraceElementStatusDomain, TraceElementStatusDomainEventTypes} from '../traceElementStatus.domain';
-import DataService from 'src/sm_client/app/common/dataservice/dataService';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { GenericCodeMaintenanceListComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceList/genericCodeMaintenanceList.component';
 import BaseComponentController from 'src/sm_client/app/components/baseComponent.controller';
 import { CodeMaintenanceGridInfo } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.types';
@@ -20,14 +20,14 @@ import { TraceElementQueryResponseObj } from 'src/sm_client/app/common/dataservi
 export class TraceElementStatusList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
     traceElementStatusListService: TraceElementStatusListService;
     domain: TraceElementStatusDomain;
-    dataService: DataService;
+    angularDataService: AngularDataService;
     vari: any[];
     gridInfo: CodeMaintenanceGridInfo<TraceElementQueryResponseObj> = {};
     @ViewChild(GenericCodeMaintenanceListComponent) codeMaintenanceListComponent: GenericCodeMaintenanceListComponent;
 
     constructor(traceElementStatusListService: TraceElementStatusListService, 
             traceElementStatusDomain: TraceElementStatusDomain, tipSharedService: TipSharedService) {
-        super("traceElementStatusList", tipSharedService.dataService, tipSharedService.uiRouter, traceElementStatusDomain, tipSharedService);
+        super("traceElementStatusList", tipSharedService.angularDataService, tipSharedService.uiRouter, traceElementStatusDomain, tipSharedService);
 
         this.traceElementStatusListService = traceElementStatusListService;
 
@@ -35,9 +35,9 @@ export class TraceElementStatusList extends BaseComponentController implements O
         this.gridInfo.gridGenericName = GRID_CONTAINERS_GENERIC_NAMES.TRACE_ELEMENT_STATUS_GRID_GENERIC_NAME;
 
         this.domain = traceElementStatusDomain;
-        this.dataService = tipSharedService.dataService;
+        this.angularDataService = tipSharedService.angularDataService;
 
-        this.vari = this.dataService.languageObject;
+        this.vari = this.angularDataService.languageObject;
     }
     
     ngOnInit(): void {
@@ -45,7 +45,7 @@ export class TraceElementStatusList extends BaseComponentController implements O
     }
     
     ngAfterViewInit() {
-        this.gridInfo = GenericCodeMaintenanceUtils.prepareDefaultCodeMaintenanceGrid<TraceElementQueryResponseObj, TraceElementStatusDomainEventTypes>(this.gridInfo, this.dataService, this.domain,
+        this.gridInfo = GenericCodeMaintenanceUtils.prepareDefaultCodeMaintenanceGrid<TraceElementQueryResponseObj, TraceElementStatusDomainEventTypes>(this.gridInfo, this.angularDataService, this.domain,
             this.codeMaintenanceListComponent.changeSelectedRow.bind(this.codeMaintenanceListComponent), 
             this.traceElementStatusListService.getListGridColumns(this.vari[0]), 
             this.codeMaintenanceListComponent.navToTab.bind(this.codeMaintenanceListComponent));

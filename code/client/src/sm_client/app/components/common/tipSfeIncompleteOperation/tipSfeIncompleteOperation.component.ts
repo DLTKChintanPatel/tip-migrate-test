@@ -4,7 +4,7 @@ import $log from 'hlog';
 import lodash from 'lodash';
 import { OnInit, AfterViewInit, Component, ElementRef, Input, ViewChild, Output } from '@angular/core';
 import { AngularDataService } from '../../../common/dataservice/angularDataService.service';
-import DataService from '../../../common/dataservice/dataService';
+import { AngularDataService } from '../../../common/dataservice/angularDataService.service';
 import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
 import { GridComponent } from '../../tipBasicComponents/grid/grid.component';
 import { TipGridColumn, TipGridConfig } from '../../tipBasicComponents/grid/grid.types';
@@ -18,14 +18,14 @@ export class TipSfeIncompleteOperationComponent implements OnInit, AfterViewInit
     @Input() gridId: string;
     @Input() gridData: any[];
 
-    dataService: DataService;
+    angularDataService: AngularDataService;
     angularDataService: AngularDataService;
     messageDialogBoxService: MessageDialogBoxService;
     gridContainer: string;
     gridListConfig: TipGridConfig<any>;
 
-	constructor(dataService: DataService, messageDialogBoxService: MessageDialogBoxService, angularDataService: AngularDataService) {
-        this.dataService = dataService;
+	constructor(angularDataService: AngularDataService, messageDialogBoxService: MessageDialogBoxService, angularDataService: AngularDataService) {
+        this.angularDataService = angularDataService;
 		this.angularDataService = angularDataService;
 		this.messageDialogBoxService = messageDialogBoxService;
     }

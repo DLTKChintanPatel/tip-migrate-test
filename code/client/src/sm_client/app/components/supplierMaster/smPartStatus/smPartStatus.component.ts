@@ -141,7 +141,7 @@ export class SmPartStatusComponent extends SupplierMasterCommonController implem
     }
 
     ngAfterViewInit(): void {
-        this.smPartStatusGridHelper = new GridHelper(this.dataService, this.smPartStatusGridContainer, this.smPartStatusGenericName, this.smPartStatusGrid.getGridInstance());
+        this.smPartStatusGridHelper = new GridHelper(this.angularDataService, this.smPartStatusGridContainer, this.smPartStatusGenericName, this.smPartStatusGrid.getGridInstance());
         this.loadData().then(() => {
             this.smPartStatusGridConfig = this.getListGridConfig();
         });

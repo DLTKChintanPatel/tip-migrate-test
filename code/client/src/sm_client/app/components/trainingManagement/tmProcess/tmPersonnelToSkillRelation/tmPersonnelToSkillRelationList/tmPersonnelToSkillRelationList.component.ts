@@ -83,13 +83,13 @@ export class TmPersonnelToSkillRelationListComponent extends TmPersonnelToSkillR
     }
 
     ngAfterViewInit(): void {
-        this.tmPersonnelToSkillRelationListGridHelper = new GridHelper(this.dataService, this.tmPersonnelToSkillRelationListGridContainer, this.tmPersonnelToSkillRelationListGenericName, this.tmPersonnelToSkillRelationListGrid.getGridInstance());
+        this.tmPersonnelToSkillRelationListGridHelper = new GridHelper(this.angularDataService, this.tmPersonnelToSkillRelationListGridContainer, this.tmPersonnelToSkillRelationListGenericName, this.tmPersonnelToSkillRelationListGrid.getGridInstance());
 
         if ( this.vari ) {
             this.tmPersonnelToSkillRelationListGridConfig = this.listGetGridConfig();
         } else {
             this.subscribeToEventQueueService(this.tipSharedService.appDomain, 'LANGUAGE_READY', () => {
-                this.vari = this.dataService.returnLanguage();
+                this.vari = this.angularDataService.returnLanguage();
                 this.tmPersonnelToSkillRelationListGridConfig = this.listGetGridConfig();
             });
         }

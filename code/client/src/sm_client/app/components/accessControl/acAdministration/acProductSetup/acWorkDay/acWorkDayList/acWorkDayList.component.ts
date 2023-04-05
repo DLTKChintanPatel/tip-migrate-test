@@ -3,7 +3,7 @@
 
 import { Component, OnDestroy, OnInit, Inject, ViewChild, AfterViewInit, EventEmitter, Output } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import DataService from '../../../../../../common/dataservice/dataService';
+import { AngularDataService } from '../../../../../../common/dataservice/angularDataService.service';
 import { AcWorkDayListService } from './acWorkDayList.service';
 import {AcWorkDayDomain, AcWorkDayDomainEventTypes} from '../acWorkDay.domain';
 import {UIRouter} from '@uirouter/angular';
@@ -26,7 +26,7 @@ import MessageDialogBoxService from 'src/sm_client/app/components/messageDialogB
 export class AcWorkDayList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
     acWorkDayListService: AcWorkDayListService;
     domain: AcWorkDayDomain;
-    dataService: DataService;
+    angularDataService: AngularDataService;
     vari: any[];
     dateStart: string;
     dateEnd: string;
@@ -34,10 +34,10 @@ export class AcWorkDayList extends BaseComponentController implements OnInit, On
     gridInfo: CodeMaintenanceGridInfo<TempEmptyModel> = {};
     @ViewChild(GenericCodeMaintenanceListComponent) codeMaintenanceListComponent: GenericCodeMaintenanceListComponent;
 
-    constructor(acWorkDayListService: AcWorkDayListService, dataService: DataService,
+    constructor(acWorkDayListService: AcWorkDayListService, angularDataService: AngularDataService,
         acWorkDayDomain: AcWorkDayDomain, messageDialogBoxService: MessageDialogBoxService,
         uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("acWorkDayList", dataService, uiRouter, acWorkDayDomain, tipSharedService);
+        super("acWorkDayList", angularDataService, uiRouter, acWorkDayDomain, tipSharedService);
 
         this.acWorkDayListService = acWorkDayListService;
 
@@ -46,10 +46,10 @@ export class AcWorkDayList extends BaseComponentController implements OnInit, On
         this.gridInfo.gridGenericName = GRID_CONTAINERS_GENERIC_NAMES.AC_WORK_DAY_GRID_GENERIC_NAME;
 
         this.domain = acWorkDayDomain;
-        this.dataService = dataService;
+        this.angularDataService = angularDataService;
         this.messageDialogBoxService = messageDialogBoxService;
 
-        this.vari = this.dataService.languageObject;
+        this.vari = this.angularDataService.languageObject;
     }
     
     ngOnInit(): void {
@@ -59,7 +59,7 @@ export class AcWorkDayList extends BaseComponentController implements OnInit, On
     
     ngAfterViewInit() {
         // This prepares and return all necessary info needed for the code maintenance grid, check the method for parameters and return infos.
-        this.gridInfo = GenericCodeMaintenanceUtils.prepareDefaultCodeMaintenanceGrid<TempEmptyModel, AcWorkDayDomainEventTypes>(this.gridInfo, this.dataService, this.domain,
+        this.gridInfo = GenericCodeMaintenanceUtils.prepareDefaultCodeMaintenanceGrid<TempEmptyModel, AcWorkDayDomainEventTypes>(this.gridInfo, this.angularDataService, this.domain,
             this.codeMaintenanceListComponent.changeSelectedRow.bind(this.codeMaintenanceListComponent), 
             this.acWorkDayListService.getListGridColumns(this.vari[0]), 
             this.codeMaintenanceListComponent.navToTab.bind(this.codeMaintenanceListComponent));

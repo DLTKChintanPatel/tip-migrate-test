@@ -12,7 +12,7 @@ export class EventsCommonController extends BaseComponentController {
     uiRouter: UIRouter;
     domain: EventsDomain;
     constructor(name: string, eventsDomain: EventsDomain, tipSharedService: TipSharedService) {
-        super(name, tipSharedService.dataService, tipSharedService.uiRouter, eventsDomain, tipSharedService);
+        super(name, tipSharedService.angularDataService, tipSharedService.uiRouter, eventsDomain, tipSharedService);
         this.domain = eventsDomain;
         this.setAccess();
     }

@@ -3,7 +3,7 @@
 
 import { Component, OnInit, OnDestroy, Inject, ViewChild} from '@angular/core';
 import { TipSharedService } from '../../../../../app/sharedTools/tipSharedService.service';
-import DataService from '../../../../common/dataservice/dataService';
+import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import {UIRouter} from '@uirouter/angular';
 import { FmeVoidQueryService } from './fmeVoidQuery.service';
 import {FmeVoidDomain} from '../fmeVoid.domain';
@@ -22,7 +22,7 @@ import Enums from '../../../common/enums';
   })
 export class FmeVoidQuery extends BaseComponentController implements OnInit, OnDestroy {
     fmeVoidQueryService: FmeVoidQueryService;
-    dataService: DataService;
+    angularDataService: AngularDataService;
     vari: any[];
     domain: FmeVoidDomain;
     messageDialogBoxService: MessageDialogBoxService;
@@ -34,16 +34,16 @@ export class FmeVoidQuery extends BaseComponentController implements OnInit, OnD
     lookUpUIElementById: any;
     criticalView: TipQaUiElement[];
 
-    constructor(fmeVoidQueryService: FmeVoidQueryService, dataService: DataService, 
+    constructor(fmeVoidQueryService: FmeVoidQueryService, angularDataService: AngularDataService, 
         fmeVoidDomain: FmeVoidDomain, messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("fmeVoidQuery", dataService, uiRouter, fmeVoidDomain, tipSharedService);
+        super("fmeVoidQuery", angularDataService, uiRouter, fmeVoidDomain, tipSharedService);
         
         this.fmeVoidQueryService = fmeVoidQueryService;
-        this.dataService = dataService;
+        this.angularDataService = angularDataService;
         this.domain = fmeVoidDomain;
         this.messageDialogBoxService = messageDialogBoxService;
         this.uiRouter = uiRouter;
-        this.vari = this.dataService.languageObject;
+        this.vari = this.angularDataService.languageObject;
     }
 
     ngOnInit(): void {

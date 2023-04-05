@@ -4,7 +4,7 @@ import $log from 'hlog';
 import lodash from 'lodash';
 import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import DataService from '../../../../common/dataservice/dataService';
+import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 
 import {UIRouter} from '@uirouter/angular';
 import BaseComponentController from '../../../baseComponent.controller';
@@ -123,8 +123,8 @@ export class OperationCustomDataCaptureComponent extends OperationCodeCommonCont
    // @ViewChild('testGrid') customDataCalcDataGrid: GridComponent;
 
 
-    constructor(operationCustomDataCaptureService : OperationCustomDataCaptureService, dataService : DataService, operationcodedomain : OperationCodeDomain, messageDialogBoxService : MessageDialogBoxService, uiRouter: UIRouter, tipSharedService: TipSharedService, angularDataService : AngularDataService ) {
-        super("operationCustomDataCapture", dataService, uiRouter, operationcodedomain,  tipSharedService);
+    constructor(operationCustomDataCaptureService : OperationCustomDataCaptureService, angularDataService : AngularDataService, operationcodedomain : OperationCodeDomain, messageDialogBoxService : MessageDialogBoxService, uiRouter: UIRouter, tipSharedService: TipSharedService, angularDataService : AngularDataService ) {
+        super("operationCustomDataCapture", angularDataService, uiRouter, operationcodedomain,  tipSharedService);
     
         super.activate();
         this.operationCustomDataCaptureService = operationCustomDataCaptureService;
@@ -207,8 +207,8 @@ export class OperationCustomDataCaptureComponent extends OperationCodeCommonCont
     }
 
     ngAfterViewInit(): void {
-        this.gridHelper = new GridHelper(this.dataService, this.pieceLevelDataCaptureGridContainer, this.pieceLevelElementsConfigGenericName, this.pieceLevelDataCaptureGrid.getGridInstance());
-       // this.customDataCalcGridHelper = new GridHelper(this.dataService, this.customDataCalcGridContainer, this.customDataCalcGridGenericName, this.customDataCalcDataGrid.getGridInstance());
+        this.gridHelper = new GridHelper(this.angularDataService, this.pieceLevelDataCaptureGridContainer, this.pieceLevelElementsConfigGenericName, this.pieceLevelDataCaptureGrid.getGridInstance());
+       // this.customDataCalcGridHelper = new GridHelper(this.angularDataService, this.customDataCalcGridContainer, this.customDataCalcGridGenericName, this.customDataCalcDataGrid.getGridInstance());
         this.loadPieceLevelDataCaptureGrid();
         if (this.domain.currentSelectedOperationRecord.goperationPk) {
 
@@ -914,7 +914,7 @@ export class OperationCustomDataCaptureComponent extends OperationCodeCommonCont
     //     } else if (this.segmentRecord.assetInputType === "assetFamily") {
     //         params.assetFamily = this.segmentRecord.assetFamily;
     //     }
-    //     this.dataService.createOrUpdateCustomElement(params).then(data => {
+    //     this.angularDataService.createOrUpdateCustomElement(params).then(data => {
     //         let message = data.data.message;
     //         if (message) {
     //             this.warningMessage = this.vari[0][message] ? this.vari[0][message] : message;

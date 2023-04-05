@@ -5,7 +5,7 @@ import { DxHtmlEditorComponent } from "devextreme-angular";
 import { ValueChangedEvent } from "devextreme/ui/filter_builder";
 import lodash from "lodash";
 import { AngularDataService } from "../../common/dataservice/angularDataService.service";
-import DataService from "../../common/dataservice/dataService";
+import { AngularDataService } from "../../common/dataservice/angularDataService.service";
 import { ChType } from "../../common/dataservice/domain/ChType.model";
 import { GSubscriptionIdent } from "../../common/dataservice/domain/gSubscriptionIdent.model";
 import { ChProcessReportRequestDTO } from "../../common/dataservice/dto/chProcessReportRequestDTO.model";
@@ -60,7 +60,7 @@ import { TipLinkedNcCreationPromptComponent } from "../tipProcessComponents/link
 })
 export class ComplaintHandlingComponent extends ComplaintHandlingCommonController implements OnInit, OnDestroy, AfterViewInit {
 
-    dataService: DataService;
+    angularDataService: AngularDataService;
     angularDataService: AngularDataService;
     messageDialogBoxService: MessageDialogBoxService;
     stateInfoService: StateInfoService;
@@ -160,7 +160,7 @@ export class ComplaintHandlingComponent extends ComplaintHandlingCommonControlle
 
         super("complainthandling", domain, tipSharedService, notificationService, complainthandlingservice, chTypeDomain);
         this.angularDataService = tipSharedService.angularDataService;
-        this.dataService = tipSharedService.dataService;
+        this.angularDataService = tipSharedService.angularDataService;
         this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
         this.stateInfoService = tipSharedService.stateInfoService;
         this.domain.thisContext = this;
@@ -219,11 +219,11 @@ export class ComplaintHandlingComponent extends ComplaintHandlingCommonControlle
     }
 
     initializeGridHelpers(): void {
-        this.chTypeListGridHelper = new GridHelper(this.dataService, this.chTypeListGridContainer, this.chTypeListGenericName, 
+        this.chTypeListGridHelper = new GridHelper(this.angularDataService, this.chTypeListGridContainer, this.chTypeListGenericName, 
             this.chTypeDataGrid.getGridInstance());
-        this.chSubscriptionGridHelper = new GridHelper(this.dataService, this.chSubscriptionGridContainer, this.chSubscriptionGridGenericName, 
+        this.chSubscriptionGridHelper = new GridHelper(this.angularDataService, this.chSubscriptionGridContainer, this.chSubscriptionGridGenericName, 
             this.chSubscriptionDataGrid.getGridInstance());
-        this.chKeyDataGridHelper = new GridHelper(this.dataService, this.keyDataGridContainer, this.keyDataGridGenericName, 
+        this.chKeyDataGridHelper = new GridHelper(this.angularDataService, this.keyDataGridContainer, this.keyDataGridGenericName, 
             this.chKeyDataGrid.getGridInstance());
     }
 
@@ -284,7 +284,7 @@ export class ComplaintHandlingComponent extends ComplaintHandlingCommonControlle
     //             "securityGroups": this.userData.securityGroups,
     //             "isChViewOnly":   row.isChViewOnly
     //         };
-    //         return this.dataService.getChRecord(request);
+    //         return this.angularDataService.getChRecord(request);
     //     }
     // }
 
@@ -499,7 +499,7 @@ export class ComplaintHandlingComponent extends ComplaintHandlingCommonControlle
     // }
 
     // constructDownloadForm() {
-    //     this.API_BASE_URL = this.dataService.API_BASE_URL;
+    //     this.API_BASE_URL = this.angularDataService.API_BASE_URL;
     //     var url = this.API_BASE_URL + 'ch/getReport';
     //     var form = document.createElement("form");
     //     form.method = "POST";

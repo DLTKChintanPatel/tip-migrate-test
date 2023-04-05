@@ -3,7 +3,7 @@
 
 import { Component, OnInit, OnDestroy, Inject, ViewChild} from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import DataService from '../../../../../../common/dataservice/dataService';
+import { AngularDataService } from '../../../../../../common/dataservice/angularDataService.service';
 import {UIRouter} from '@uirouter/angular';
 import { ContractToLocationRelationQueryService } from './contractToLocationRelationQuery.service';
 import {ContractToLocationRelationDomain} from '../contractToLocationRelation.domain';
@@ -22,7 +22,7 @@ import { ContractToLocationRelationService } from '../contractToLocationRelation
   })
 export class ContractToLocationRelationQuery extends ContractToLocationRelationCommonController implements OnInit, OnDestroy {
     contractToLocationRelationQueryService: ContractToLocationRelationQueryService;
-    dataService: DataService;
+    angularDataService: AngularDataService;
     vari: any[];
     domain: ContractToLocationRelationDomain;
     messageDialogBoxService: MessageDialogBoxService;
@@ -32,17 +32,17 @@ export class ContractToLocationRelationQuery extends ContractToLocationRelationC
     @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;
     @ViewChild(ContractFindFormComponent) contractFindFormComponent: ContractFindFormComponent;
 
-    constructor(contractToLocationRelationQueryService: ContractToLocationRelationQueryService, dataService: DataService, 
+    constructor(contractToLocationRelationQueryService: ContractToLocationRelationQueryService, angularDataService: AngularDataService, 
         contractToLocationRelationDomain: ContractToLocationRelationDomain, messageDialogBoxService: MessageDialogBoxService, 
         uiRouter : UIRouter, tipSharedService: TipSharedService, contractToLocationRelationService: ContractToLocationRelationService) {
-        super("contractToLocationRelationQuery", contractToLocationRelationService, dataService, messageDialogBoxService, 
+        super("contractToLocationRelationQuery", contractToLocationRelationService, angularDataService, messageDialogBoxService, 
             uiRouter, contractToLocationRelationDomain, tipSharedService);
         this.contractToLocationRelationQueryService = contractToLocationRelationQueryService;
-        this.dataService = dataService;
+        this.angularDataService = angularDataService;
         this.domain = contractToLocationRelationDomain;
         this.messageDialogBoxService = messageDialogBoxService;
         this.uiRouter = uiRouter;
-        this.vari = this.dataService.languageObject;
+        this.vari = this.angularDataService.languageObject;
     }
 
     ngOnInit(): void {

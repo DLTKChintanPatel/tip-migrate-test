@@ -1,7 +1,7 @@
 'use strict';
 import $log from 'hlog';
 import { AfterViewInit, Component, ElementRef, EventEmitter, Input, OnInit, Output, ViewChild } from "@angular/core";
-import DataService from "src/sm_client/app/common/dataservice/dataService";
+import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import { makeModalResizableAndDraggable, showModal } from "src/sm_client/app/utils/htmlComponentUtils";
 import { TipGridColumn, TipGridConfig } from "../../tipBasicComponents/grid/grid.types";
@@ -16,7 +16,7 @@ export class MaterialExpirationWarningMessagesComponent implements OnInit, After
     @Output() onOverrideClicked = new EventEmitter<any>();
     @Output() onCancelClicked = new EventEmitter<any[]>();
     name: string;
-    dataService: DataService;
+    angularDataService: AngularDataService;
     materialExpirationWarningMessagesListGridContainer: string;
     userData: any;
     vari: any;
@@ -32,10 +32,10 @@ export class MaterialExpirationWarningMessagesComponent implements OnInit, After
     ngOnInit(): void {
         this.thisScope = this;
         this.name = 'materialExpirationWarningMessages';
-        this.dataService = this.tipSharedService.dataService;
+        this.angularDataService = this.tipSharedService.angularDataService;
         this.materialExpirationWarningMessagesListGridContainer = 'materialExpirationWarningMessagesListGridContainer';
-        this.userData = this.dataService.getUser().getUserData();
-        this.vari = this.dataService.returnLanguage();
+        this.userData = this.angularDataService.getUser().getUserData();
+        this.vari = this.angularDataService.returnLanguage();
         this.materialExpirationWarningMessagesListGridData = [];
     }
 

@@ -2,7 +2,7 @@ import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from "@angular
 import { UIRouter } from "@uirouter/core";
 import $log from 'hlog';
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
-import DataService from "src/sm_client/app/common/dataservice/dataService";
+import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
 import { ViewMonthlyResultsCommonController } from "../viewMonthlyResultsCommon.controller";
 import { ViewMonthlyResultsDomain } from "../viewMonthlyResults.domain";
 import { SupplierGridViewService } from "./supplierGridView.service";
@@ -19,7 +19,7 @@ import { SupplierMonthlyResult } from "src/sm_client/app/common/dataservice/doma
 })
 export class SupplierGridView extends ViewMonthlyResultsCommonController implements OnInit, OnDestroy, AfterViewInit{
     supplierGridViewService: SupplierGridViewService;
-    dataService: DataService;
+    angularDataService: AngularDataService;
     domain: ViewMonthlyResultsDomain;
 
     uiRouter: UIRouter;
@@ -33,15 +33,15 @@ export class SupplierGridView extends ViewMonthlyResultsCommonController impleme
     viewMonthlyResultsService: ViewMonthlyResultsService
     fromName: string;
 
-    constructor(supplierGridViewService: SupplierGridViewService, dataService: DataService, viewMonthlyResultsDomain: ViewMonthlyResultsDomain,
+    constructor(supplierGridViewService: SupplierGridViewService, angularDataService: AngularDataService, viewMonthlyResultsDomain: ViewMonthlyResultsDomain,
                 uiRouter: UIRouter, tipSharedService: TipSharedService, 
                 viewMonthlyResultsService: ViewMonthlyResultsService) {
-        super("supplierGridView", dataService, uiRouter, viewMonthlyResultsDomain, tipSharedService, viewMonthlyResultsService);
+        super("supplierGridView", angularDataService, uiRouter, viewMonthlyResultsDomain, tipSharedService, viewMonthlyResultsService);
         this.supplierGridViewService = supplierGridViewService;
-        this.dataService = dataService;
+        this.angularDataService = angularDataService;
         this.domain = viewMonthlyResultsDomain;
         this.uiRouter = uiRouter;
-        this.vari = this.dataService.languageObject;
+        this.vari = this.angularDataService.languageObject;
         this.viewMonthlyResultsService = viewMonthlyResultsService;
 
         this.fromName = tipSharedService.stateInfoService.getPreviousState();
@@ -61,8 +61,9 @@ export class SupplierGridView extends ViewMonthlyResultsCommonController impleme
         });
 
         if ( !this.viewMonthlyResultsService.listLoaded || !this.fromName.startsWith("app.suppliermanagement.viewmonthlyresults") ) {
-            $log.info("suppliers: " + this.dataService.getUser().getUserData().suppliers.length);
-            this.viewMonthlyResultsService.getDefaultResultsData(this.dataService.getUser().getUserData().suppliers);
+            $log.info("suppliers: " + this.angularDataService.getUser().getUserData().suppliers.size);
+            let suppliers = [...this.angularDataService.getUser().getUserData().suppliers];
+            this.viewMonthlyResultsService.getDefaultResultsData(suppliers);
         }
     }
 
@@ -71,20 +72,20 @@ export class SupplierGridView extends ViewMonthlyResultsCommonController impleme
     }
 
     ngAfterViewInit() {
-        this.gridHelper = new GridHelper(this.dataService, this.gridContainer, this.supplierViewMonthListGenericName, this.dataGrid.getGridInstance());
+        this.gridHelper = new GridHelper(this.angularDataService, this.gridContainer, this.supplierViewMonthListGenericName, this.dataGrid.getGridInstance());
 
         let self = this;
         if (this.vari) {
             this.gridConfig = this.listGridConfig(this.vari);
         } else {
             this.subscribeToEventQueueService(this.domain, 'LANGUAGE_READY', () => {
-                self.vari = self.dataService.returnLanguage();
+                self.vari = self.angularDataService.returnLanguage();
                 self.gridConfig = self.listGridConfig(self.vari);
             });
         }
 
         this.subscribeToEventQueueService(this.domain, 'UPDATE_LANG', () => {
-            self.vari = self.dataService.returnLanguage();
+            self.vari = self.angularDataService.returnLanguage();
             self.gridConfig = self.listGridConfig(self.vari);
         });
   

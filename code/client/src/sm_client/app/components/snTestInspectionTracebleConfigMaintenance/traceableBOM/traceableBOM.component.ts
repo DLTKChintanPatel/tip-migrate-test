@@ -84,7 +84,7 @@ export class TraceableBOMComponent extends TraceableBOMCommonController implemen
         this.traceableBOMLowerHistoryGenericName = GRID_CONTAINERS_GENERIC_NAMES.TRACEABLE_BOM_LOWER_HISTORY_GRID_GENERIC_NAME;
 
         this.subscribeToEventQueueService(tipSharedService.appDomain, 'UPDATE_LANG', () => {
-            this.vari = this.dataService.returnLanguage();
+            this.vari = this.angularDataService.returnLanguage();
         });
 
       
@@ -111,10 +111,10 @@ export class TraceableBOMComponent extends TraceableBOMCommonController implemen
 
         this.setAttachmentAndEditor();
 
-        this.traceableBOMUppderHistoryGridHelper = new GridHelper(this.dataService, this.traceableBOMUpperHistoryGridContainer, this.traceableBOMUpperHistoryGenericName, this.traceableBOMUppderHistoryDataGrid.getGridInstance());
+        this.traceableBOMUppderHistoryGridHelper = new GridHelper(this.angularDataService, this.traceableBOMUpperHistoryGridContainer, this.traceableBOMUpperHistoryGenericName, this.traceableBOMUppderHistoryDataGrid.getGridInstance());
         this.upperHistoryGridConfig = this.getUpperAuditTrailGridConfig();
 
-        this.traceableBOMLowerHistoryGridHelper = new GridHelper(this.dataService, this.traceableBOMLowerHistoryGridContainer, this.traceableBOMLowerHistoryGenericName, this.traceableBOMLowerHistoryDataGrid.getGridInstance());
+        this.traceableBOMLowerHistoryGridHelper = new GridHelper(this.angularDataService, this.traceableBOMLowerHistoryGridContainer, this.traceableBOMLowerHistoryGenericName, this.traceableBOMLowerHistoryDataGrid.getGridInstance());
         this.lowerHistoryGridConfig = this.getLowerAuditTrailGridConfig();
 
     }
@@ -542,10 +542,10 @@ export class TraceableBOMComponent extends TraceableBOMCommonController implemen
                
                 let updateMRU = this.domain.newRecord || this.domain.modKeyData || this.domain.copyUlsn;
                 if (this.domain.currentSelectedRecord.workOrder && updateMRU) {
-                    this.dataService.addMRUEntry('workOrderMRU', this.domain.currentSelectedRecord.workOrder);
+                    this.angularDataService.addMRUEntry('workOrderMRU', this.domain.currentSelectedRecord.workOrder);
                 }
                 if (this.domain.currentSelectedRecord.ulPartNumber && updateMRU) {
-                    this.dataService.addMRUEntry('partNumberMRU', this.domain.currentSelectedRecord.ulPartNumber);
+                    this.angularDataService.addMRUEntry('partNumberMRU', this.domain.currentSelectedRecord.ulPartNumber);
                 }
     
                 let params: TcBOMUpdateRequestDTO = {

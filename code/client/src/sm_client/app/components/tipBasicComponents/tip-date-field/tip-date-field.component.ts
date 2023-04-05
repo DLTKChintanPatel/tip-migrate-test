@@ -2,7 +2,7 @@ import { Component, EventEmitter, Inject, Input, OnChanges, OnDestroy, OnInit, O
 import { ValueChangedEvent } from 'devextreme/ui/date_box';
 import moment from 'moment';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import DataService from 'src/sm_client/app/common/dataservice/dataService';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import Enums from '../../common/enums';
 import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
 type AllowedTypes = 'date' | 'datetime'
@@ -75,10 +75,10 @@ export class TipDateFieldComponent implements OnInit, OnDestroy, OnChanges {
   vari: any;
   enums: any;
   toDeregister: any;
-  constructor(private dataService: DataService,
+  constructor(private angularDataService: AngularDataService,
     private messageDialogBoxService: MessageDialogBoxService,
     private tipSharedService: TipSharedService) {
-    this.vari = this.dataService.returnLanguage();
+    this.vari = this.angularDataService.returnLanguage();
     this.enums = new Enums();
   }
 
@@ -87,7 +87,7 @@ export class TipDateFieldComponent implements OnInit, OnDestroy, OnChanges {
       this.setMinMaxForDateBoxConfiguration();
     }
     this.toDeregister = this.tipSharedService.appDomain.on('LANGUAGE_READY').subscribe(() => {
-      this.vari = this.dataService.returnLanguage();
+      this.vari = this.angularDataService.returnLanguage();
       this.setMinMaxForDateBoxConfiguration();
     });
   }

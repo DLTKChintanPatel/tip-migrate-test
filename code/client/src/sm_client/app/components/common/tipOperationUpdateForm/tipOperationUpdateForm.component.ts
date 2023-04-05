@@ -8,7 +8,7 @@ import Enums from '../enums';
 import { TipOperationUpdateFormService } from './tipOperationUpdateForm.service';
 import $log from 'hlog';
 import { GridHelper } from '../../tipBasicComponents/grid/gridHelper.util';
-import DataService from 'src/sm_client/app/common/dataservice/dataService';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { RouteCodeTemplateListUpdateDTO } from 'src/sm_client/app/common/dataservice/dto/routeCodeTemplateListUpdateDTO.model';
 import { GOperation } from 'src/sm_client/app/common/dataservice/domain/gOperation.model';
 
@@ -23,7 +23,7 @@ export class TipOperationUpdateFormComponent implements OnInit, AfterViewInit {
   @ViewChild('updateOperationCodeModal', { static: false }) updateOperationCodeModal: ElementRef;
   @ViewChild('operationCodeNoChangesWarningModal', { static: false }) operationCodeNoChangesWarningModal: ElementRef;
   
-  dataService: DataService;
+  angularDataService: AngularDataService;
   enums: Enums;
   warningMessage : string;
   tipOperationUpdateFormService: TipOperationUpdateFormService;
@@ -49,8 +49,8 @@ export class TipOperationUpdateFormComponent implements OnInit, AfterViewInit {
   routeCodeTemplateListGridData: RouteCodeTemplateResponseDTO[];
   @ViewChild(GridComponent) routeCodeTemplateDataGrid: GridComponent;
 
-  constructor(tipOperationUpdateFormService: TipOperationUpdateFormService, dataService: DataService) {
-    this.dataService = dataService;
+  constructor(tipOperationUpdateFormService: TipOperationUpdateFormService, angularDataService: AngularDataService) {
+    this.angularDataService = angularDataService;
     this.tipOperationUpdateFormService = tipOperationUpdateFormService;
     this.enums = new Enums();
     this.routeCodeTemplateListGridData = [];
@@ -68,8 +68,8 @@ export class TipOperationUpdateFormComponent implements OnInit, AfterViewInit {
   }
 
   ngAfterViewInit(): void {
-    this.openWorkOrderGridHelper = new GridHelper(this.dataService, this.openWorkOrderListGridContainer, this.openWorkOrderListGenericName, this.openWorkOrderDataGrid.getGridInstance());
-    this.routeCodeTemplateGridHelper = new GridHelper(this.dataService, this.routeCodeTemplateListGridContainer, this.routeCodeTemplateListGenericName, this.routeCodeTemplateDataGrid.getGridInstance());
+    this.openWorkOrderGridHelper = new GridHelper(this.angularDataService, this.openWorkOrderListGridContainer, this.openWorkOrderListGenericName, this.openWorkOrderDataGrid.getGridInstance());
+    this.routeCodeTemplateGridHelper = new GridHelper(this.angularDataService, this.routeCodeTemplateListGridContainer, this.routeCodeTemplateListGenericName, this.routeCodeTemplateDataGrid.getGridInstance());
   }
 
   getRouteCodeRemplateAndOpenWOWaitingOperationRouting () {
@@ -529,7 +529,7 @@ export class TipOperationUpdateFormComponent implements OnInit, AfterViewInit {
       }
       let numberOfSelectedRecords = params.openWOWaitingOperationRoutingList.length;
       if ( numberOfSelectedRecords > 0 ) {
-          this.dataService.updateOpenWOWithOperationRoutingRecords( params ).then( data =>{
+          this.angularDataService.updateOpenWOWithOperationRoutingRecords( params ).then( data =>{
               if ( data.data.message ) {
                   this.hideUpdateOperationCodeModal();
                   this.warningMessage = data.data.message;

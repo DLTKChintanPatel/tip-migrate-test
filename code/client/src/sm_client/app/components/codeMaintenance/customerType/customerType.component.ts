@@ -6,7 +6,7 @@ import { UIRouter } from '@uirouter/core';
 
 import lodash from 'lodash';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import DataService from '../../../common/dataservice/dataService';
+import { AngularDataService } from '../../../common/dataservice/angularDataService.service';
 import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
 import { CustomerTypeCommonController } from './customerTypeCommon.controller';
 import { CustomerTypeService } from './customerType.service';
@@ -21,23 +21,23 @@ import { CustomerTypeUpdateRequestDTO } from '../../../common/dataservice/dto/cu
 
 export class CustomerType extends CustomerTypeCommonController implements OnInit, OnDestroy {
     customerTypeService: CustomerTypeService;
-    dataService: DataService;
+    angularDataService: AngularDataService;
     domain: CustomerTypeDomain;
     messageDialogBoxService: MessageDialogBoxService;
     uiRouter: UIRouter;
     vari: any[];
     confirmDelete: any;
-    constructor(customerTypeService: CustomerTypeService, dataService: DataService,
+    constructor(customerTypeService: CustomerTypeService, angularDataService: AngularDataService,
         customerTypeDomain: CustomerTypeDomain, messageDialogBoxService: MessageDialogBoxService,
         uiRouter: UIRouter, tipSharedService: TipSharedService){
-            super('customerType', dataService, uiRouter, customerTypeDomain, tipSharedService);
+            super('customerType', angularDataService, uiRouter, customerTypeDomain, tipSharedService);
 
             this.customerTypeService = customerTypeService;
-            this.dataService = dataService;
+            this.angularDataService = angularDataService;
             this.domain = customerTypeDomain;
             this.messageDialogBoxService = messageDialogBoxService;
             this.uiRouter = uiRouter;
-            this.vari = this.dataService.languageObject;
+            this.vari = this.angularDataService.languageObject;
             
             if (this.userData.restrictCustomer) {
                 this.uiRouter.stateService.go( 'error', { "data": this.getVariMessage('ACCESS_NOT_PERMITTED_WITH_CUSTOMER_RESTRICTED_ACCESS') } );

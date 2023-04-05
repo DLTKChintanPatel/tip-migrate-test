@@ -66,7 +66,7 @@ export class FmeActionHistoryComponent extends FailureModeEffectsCommonControlle
     }
 
     ngAfterViewInit(): void {
-        this.fmeActionHistoryGridHelper = new GridHelper(this.dataService, this.fmeActionHistoryGridContainer, this.fmeActionHistoryGenericName, this.fmeActionHistoryGrid.getGridInstance());
+        this.fmeActionHistoryGridHelper = new GridHelper(this.angularDataService, this.fmeActionHistoryGridContainer, this.fmeActionHistoryGenericName, this.fmeActionHistoryGrid.getGridInstance());
         this.fmeActionHistoryGridConfig = this.getActionHistoryGridConfig();
         this.setEditorConfig();
 

@@ -2,7 +2,7 @@ import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from "@angular
 import { UIRouter } from "@uirouter/core";
 import lodash from "lodash";
 import $log from 'hlog';
-import DataService from "src/sm_client/app/common/dataservice/dataService";
+import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
 import { NotificationService } from "src/sm_client/app/common/notification/notification.service";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import { GridComponent } from "../../tipBasicComponents/grid/grid.component";
@@ -122,12 +122,12 @@ export class ApqTaskPlanComponent extends AdvProductQualityCommonController impl
     @ViewChild('taskDescriptionAttachmentComponent') taskDescriptionAttachmentComponent: TipAttachmentBarComponent;
     @ViewChild('taskResultAttachmentComponent') taskResultAttachmentComponent: TipAttachmentBarComponent;
     
-    constructor(public dataService: DataService, public uiRouter: UIRouter,
+    constructor(public angularDataService: AngularDataService, public uiRouter: UIRouter,
         public domain: AdvProductQualityDomain, public tipSharedService: TipSharedService,
         public notificationService: NotificationService,
         public advProductQualityService: AdvProductQualityService,
         private apqTaskPlanService: ApqTaskPlanService) {
-        super( 'apqTaskPlan', dataService, uiRouter, domain, tipSharedService, notificationService, advProductQualityService);
+        super( 'apqTaskPlan', angularDataService, uiRouter, domain, tipSharedService, notificationService, advProductQualityService);
 
         this.apqTaskPlanGridContainer = this.enums.APQ_TASK_PLAN_GRID_CONTAINER;
         this.apqTaskPlanGridGenericName = this.enums.APQ_TASK_PLAN_GRID_GENERIC_NAME;
@@ -172,7 +172,7 @@ export class ApqTaskPlanComponent extends AdvProductQualityCommonController impl
     }
 
     ngAfterViewInit(): void {
-        this.apqTaskPlanGridHelper = new GridHelper(this.dataService, this.apqTaskPlanGridContainer, this.apqTaskPlanGridGenericName, this.apqTaskPlanGrid.getGridInstance());
+        this.apqTaskPlanGridHelper = new GridHelper(this.angularDataService, this.apqTaskPlanGridContainer, this.apqTaskPlanGridGenericName, this.apqTaskPlanGrid.getGridInstance());
         this.setEditorConfigTaskCodeText();
         this.setEditorConfigTaskDescription();
         this.setEditorConfigForTaskResults();

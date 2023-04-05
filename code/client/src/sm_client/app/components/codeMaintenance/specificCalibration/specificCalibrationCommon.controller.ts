@@ -7,8 +7,8 @@ import { SpecificCalibrationService } from "./specificCalibration.service";
 export class SpecificCalibrationCommonController extends BaseComponentController {
     messageDialogBoxService: MessageDialogBoxService;
     constructor(name: string, public specificCalibrationService: SpecificCalibrationService, public domain: SpecificCalibrationDomain, public tipSharedService: TipSharedService) {
-        super(name, tipSharedService.dataService, tipSharedService.uiRouter, domain, tipSharedService);
-        this.messageDialogBoxService = this.tipSharedService.messageDialogBoxService;
+        super(name, tipSharedService.angularDataService, tipSharedService.uiRouter, domain, tipSharedService);
+        this.messageDialogBoxService = this.tipSharedService.messageDialogBoxAngularService;
     }
 
     onInit(): void {

@@ -1,5 +1,4 @@
 import { Component, EventEmitter, Input, OnInit, Output, ViewChild, ElementRef } from '@angular/core';
-import DataService from '../../../common/dataservice/dataService';
 import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
 import { AngularDataService } from '../../../common/dataservice/angularDataService.service';
 import lodash from 'lodash';
@@ -20,7 +19,6 @@ export class FindFormSaveQueryComponent extends BaseComponentController implemen
     @Output() OnSaveQueryChange = new EventEmitter<any[]>();
     multiSelect: boolean = false;
     findFormData: FindFormDataType;
-    dataService: DataService;
     angularDataService: AngularDataService;
     userData: any;
     messageDialogBoxService: MessageDialogBoxService;
@@ -41,12 +39,12 @@ export class FindFormSaveQueryComponent extends BaseComponentController implemen
     hasSecGroups: boolean;
     warningMessage: string;
 
-	constructor(dataService: DataService, messageDialogBoxService: MessageDialogBoxService, angularDataService: AngularDataService) {
+	constructor(angularDataService: AngularDataService, messageDialogBoxService: MessageDialogBoxService) {
 
-        super('savequery', dataService, null, null, null);
+        super('savequery', angularDataService, null, null, null);
 		this.findFormData = {}
-        this.dataService = dataService;
-        this.userData = dataService.getUser().getUserData();
+        this.angularDataService = angularDataService;
+        this.userData = angularDataService.getUser().getUserData();
         this.messageDialogBoxService = messageDialogBoxService;
         this.angularDataService = angularDataService;
 	}
@@ -59,7 +57,7 @@ export class FindFormSaveQueryComponent extends BaseComponentController implemen
         this.configName = "";
         this.canEdit = false;
         this.isPublic = false; //default value may need to be changed
-        this.userData = this.dataService.getUser().getUserData();
+        this.userData = this.angularDataService.getUser().getUserData();
         this.queryInfos = [];
         this.securityGroups = [];
         this.settingPkToQueryMap = {};
@@ -72,14 +70,7 @@ export class FindFormSaveQueryComponent extends BaseComponentController implemen
             };
             this.securityGroups.push(element);
         }
-        const params = {
-            "loginId":       this.userData.loginId,
-            "moduleId":     'WEB',
-            "screenName":   this.findFormName,
-            "businessUnit": this.userData.businessUnit,
-            "whereFrom":    "findFormSaveQuery"
-        };
-        this.angularDataService.getGridLayoutConfigList(params).subscribe((data: any) => {
+        this.angularDataService.getGridLayoutConfigList(this.angularDataService.getUser(), this.findFormName, "findFormSaveQuery").then((data: any) => {
             if (data) {
                 //Create a configuration list to display in dropdown list
                 for (let i = 0; i < data.length; i++) {
@@ -164,7 +155,7 @@ export class FindFormSaveQueryComponent extends BaseComponentController implemen
             return;
         }
         //Save the settings in database
-        this.angularDataService.updateGridLayoutConfig(this.dataService.getUser() ? this.dataService.getUser() : this.dataService.getUser(), this.findFormName,
+        this.angularDataService.updateGridLayoutConfig(this.angularDataService.getUser() ? this.angularDataService.getUser() : this.angularDataService.getUser(), this.findFormName,
             this.currentSelectedQuery.gUserSettingPk, this.configName, lData, this.isPublic, securityGroups, "findFormSaveQuery").subscribe(result => {
             if (!result.message && result.success) {
                 let newConfig = {

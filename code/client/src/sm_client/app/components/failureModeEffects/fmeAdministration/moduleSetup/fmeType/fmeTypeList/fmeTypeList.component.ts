@@ -55,7 +55,7 @@ export class FmeTypeListComponent extends FmeTypeCommonController implements OnI
     }
 
     ngAfterViewInit(): void {
-        this.fmeTypeListGridHelper = new GridHelper(this.dataService, this.fmeTypeListGridContainer, this.fmeTypeListGenericName, this.fmeTypeListGrid.getGridInstance());
+        this.fmeTypeListGridHelper = new GridHelper(this.angularDataService, this.fmeTypeListGridContainer, this.fmeTypeListGenericName, this.fmeTypeListGrid.getGridInstance());
         this.gridListConfig = this.getFmeTypeListCurrentGridConfig();
     }
 

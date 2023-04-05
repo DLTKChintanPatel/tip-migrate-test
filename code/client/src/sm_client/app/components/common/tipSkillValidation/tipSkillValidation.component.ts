@@ -3,7 +3,7 @@ import $log from 'hlog';
 import lodash from 'lodash';
 import { OnInit, AfterViewInit, Component, ElementRef, Input, Output, ViewChild, EventEmitter } from '@angular/core';
 import { AngularDataService } from '../../../common/dataservice/angularDataService.service';
-import DataService from '../../../common/dataservice/dataService';
+import { AngularDataService } from '../../../common/dataservice/angularDataService.service';
 import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
 import { makeModalResizableAndDraggable, showModal, hideModal } from '../../../utils/htmlComponentUtils';
 import { TipGridColumn, TipGridConfig } from '../../tipBasicComponents/grid/grid.types';
@@ -31,7 +31,7 @@ export class TipSkillValidationComponent implements OnInit, AfterViewInit {
     @ViewChild("skillLevelModal") skillLevelModalComponent: ElementRef;
     @ViewChild("supervisorOverride") supervisorOverrideComponent: ElementRef;
     @ViewChild(TipInfoDrilldownComponent) infoDrilldown: TipInfoDrilldownComponent;
-    dataService: DataService;
+    angularDataService: AngularDataService;
     angularDataService: AngularDataService;
     messageDialogBoxService: MessageDialogBoxService;
     skillValidationGridContainer: string;
@@ -54,21 +54,21 @@ export class TipSkillValidationComponent implements OnInit, AfterViewInit {
     authenticateWarningMessage: string;
     skillLevelOverrideListData: GSkillLevelOverride[];
 
-    constructor(dataService: DataService, messageDialogBoxService: MessageDialogBoxService, angularDataService: AngularDataService) {
-        this.dataService = dataService;
+    constructor(angularDataService: AngularDataService, messageDialogBoxService: MessageDialogBoxService, angularDataService: AngularDataService) {
+        this.angularDataService = angularDataService;
         this.angularDataService = angularDataService;
         this.messageDialogBoxService = messageDialogBoxService;
-        USER.set(this, dataService.getUser());
+        USER.set(this, angularDataService.getUser());
 
         this.skillValidationGridContainer = GRID_CONTAINERS_GENERIC_NAMES.SKILL_VALIDATION_LIST_GRID_CONTAINER;
         this.skillValidationGenericName = GRID_CONTAINERS_GENERIC_NAMES.SKILL_VALIDATION_GENERIC_NAME;
-        this.vari = this.dataService.returnLanguage();
+        this.vari = this.angularDataService.returnLanguage();
         this.initAttachmentBars();
     }
 
     ngOnInit(): void {
-        this.userData = this.dataService.getUser().getUserData();
-        this.vari = this.dataService.languageObject;
+        this.userData = this.angularDataService.getUser().getUserData();
+        this.vari = this.angularDataService.languageObject;
 
         $("#supervisorOverrideId").keyup((event) => {
             let currentlyFocusedId = document?.activeElement?.id;
@@ -164,7 +164,7 @@ export class TipSkillValidationComponent implements OnInit, AfterViewInit {
                                             "mtsn": this.skillLevelOverrideListData[0].overrideMtsn,
                                             "businessUnit": this.skillLevelOverrideListData[0].businessUnit
                                         };
-                                        this.dataService.getMemoText(params1).then(data => {
+                                        this.angularDataService.getMemoText(params1).then(data => {
                                             overrideCommentsText = data.data.text;
                                         });
                                         let skillLevelValidationResponse: SkillLevelValidationResponse = {

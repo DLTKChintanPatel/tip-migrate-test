@@ -3,7 +3,7 @@
 
 import { Component, OnInit, OnDestroy, Inject, ViewChild} from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import DataService from '../../../../common/dataservice/dataService';
+import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import {UIRouter} from '@uirouter/angular';
 import { ProcedureCodeQueryService } from './procedureCodeQuery.service';
 import {ProcedureCodeDomain} from '../procedureCode.domain';
@@ -20,7 +20,7 @@ import { triStateCheckBoxToggled } from 'src/sm_client/app/utils/dxUtils/dxCheck
   })
 export class ProcedureCodeQuery extends BaseComponentController implements OnInit, OnDestroy {
     procedureCodeQueryService: ProcedureCodeQueryService;
-    dataService: DataService;
+    angularDataService: AngularDataService;
     vari: any[];
     domain: ProcedureCodeDomain;
     messageDialogBoxService: MessageDialogBoxService;
@@ -29,17 +29,17 @@ export class ProcedureCodeQuery extends BaseComponentController implements OnIni
 
     @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;
 
-    constructor(procedureCodeQueryService: ProcedureCodeQueryService, dataService: DataService, 
+    constructor(procedureCodeQueryService: ProcedureCodeQueryService, angularDataService: AngularDataService, 
         procedureCodeDomain: ProcedureCodeDomain, messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, tipSharedService: TipSharedService,angularDataService: AngularDataService) {
-        super("procedureCodeQuery", dataService, uiRouter, procedureCodeDomain, tipSharedService);
+        super("procedureCodeQuery", angularDataService, uiRouter, procedureCodeDomain, tipSharedService);
         
         this.procedureCodeQueryService = procedureCodeQueryService;
-        this.dataService = dataService;
+        this.angularDataService = angularDataService;
         this.domain = procedureCodeDomain;
         this.messageDialogBoxService = messageDialogBoxService;
         this.uiRouter = uiRouter;
         this.angularDataService = angularDataService;
-        this.vari = this.dataService.languageObject;
+        this.vari = this.angularDataService.languageObject;
     }
 
     ngOnInit(): void {

@@ -376,7 +376,7 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
 
 	activate(): void {
 		super.activate();
-		this.userData = this.dataService.getUser().getUserData();
+		this.userData = this.angularDataService.getUser().getUserData();
 		this.loadDataBasedOnPreviousState();
 		this.lookUp = {};
 		this.caRecord = {};
@@ -4029,7 +4029,7 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
 
 	updateDataBasedOnCaType(caType: CaType, caLineDList: CalineD[]) {
         let defer = $.Deferred();
-        this.tipSharedService.dataService.getCurrentDBTime().then(data => {
+        this.tipSharedService.angularDataService.getCurrentDBTime().then(data => {
             data = data.data;
             if (data.currentDate) {
                 if (caType.defaultContainDays) {
@@ -4038,7 +4038,7 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
                         "indexDate":    data.currentDate,
                         "offset":       caType.defaultContainDays
                     };
-                    this.tipSharedService.dataService.getNextDateInRange( params )
+                    this.tipSharedService.angularDataService.getNextDateInRange( params )
                         .then( data => {
                             data = data.data;
                             this.updateContainementDate(data.nextDateInRange, caLineDList);

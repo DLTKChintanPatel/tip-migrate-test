@@ -1,6 +1,6 @@
 'use strict';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import DataService from '../../../../../common/dataservice/dataService';
+import { AngularDataService } from '../../../../../common/dataservice/angularDataService.service';
 
 import {UIRouter} from '@uirouter/angular';
 import MessageDialogBoxService from '../../../../messageDialogBox/messageDialogBox.service';
@@ -17,9 +17,9 @@ export class ContractToProgramRelationCommonController extends BaseComponentCont
     contractToProgramRelationService: ContractToProgramRelationService;
     domain: ContractToProgramRelationDomain;
 
-    constructor(name: string, contractToProgramRelationService: any, dataService: DataService, messageDialogBoxService: MessageDialogBoxService, 
+    constructor(name: string, contractToProgramRelationService: any, angularDataService: AngularDataService, messageDialogBoxService: MessageDialogBoxService, 
         uiRouter : UIRouter, contractToProgramRelationDomain: ContractToProgramRelationDomain, tipSharedService: TipSharedService) {
-        super(name, dataService, uiRouter, contractToProgramRelationDomain, tipSharedService);
+        super(name, angularDataService, uiRouter, contractToProgramRelationDomain, tipSharedService);
         this.domain = contractToProgramRelationDomain;
         this.contractToProgramRelationService = contractToProgramRelationService;
         this.messageDialogBoxService = messageDialogBoxService;

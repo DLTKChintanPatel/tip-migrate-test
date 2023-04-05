@@ -6,7 +6,6 @@ import $log from 'hlog';
 import lodash from 'lodash';
 import { map } from 'rxjs/operators';
 import { AngularDataService } from '../../../../../../common/dataservice/angularDataService.service';
-import DataService from '../../../../../../common/dataservice/dataService';
 import { SecGrpToAmTypeRelSaveRequestDTO } from '../../../../../../common/dataservice/dto/secGrpToAmTypeRelSaveRequestDTO.model';
 import { TipSharedService } from '../../../../../../sharedTools/tipSharedService.service';
 import { dateToFrmtDate } from '../../../../../../utils/dateUtils';
@@ -24,7 +23,6 @@ import { AcSecurityGroupAmTypeRelService } from './acSecurityGroupAmTypeRel.serv
     templateUrl: './acSecurityGroupAmTypeRel.html',
 })
 export class AcSecurityGroupAmTypeRelComponent extends BaseComponentController implements OnInit, OnDestroy{
-    dataService: DataService;
     domain: AcSecurityGroupDomain;
     acSecurityGroupAmTypeRelService: AcSecurityGroupAmTypeRelService;
     angularDataService: AngularDataService;
@@ -48,9 +46,9 @@ export class AcSecurityGroupAmTypeRelComponent extends BaseComponentController i
     selectedRelation: any;
     selectedRelationCopy: any;
 
-    constructor(acSecurityGroupAmTypeRelService : AcSecurityGroupAmTypeRelService, dataService: DataService, acSecurityGroupDomain: AcSecurityGroupDomain, uiRouter: UIRouter, tipSharedService: TipSharedService, angularDataService: AngularDataService, acSecurityGroupComponent: AcSecurityGroupComponent){
-        super("acSecurityGroupAmTypeRel", dataService, uiRouter, acSecurityGroupDomain,  tipSharedService);
-        this.dataService = dataService;
+    constructor(acSecurityGroupAmTypeRelService : AcSecurityGroupAmTypeRelService, acSecurityGroupDomain: AcSecurityGroupDomain, uiRouter: UIRouter, tipSharedService: TipSharedService, angularDataService: AngularDataService, acSecurityGroupComponent: AcSecurityGroupComponent){
+        super("acSecurityGroupAmTypeRel", angularDataService, uiRouter, acSecurityGroupDomain,  tipSharedService);
+        this.angularDataService = angularDataService;
         this.domain = acSecurityGroupDomain;
         this.acSecurityGroupAmTypeRelService = acSecurityGroupAmTypeRelService;
         this.angularDataService = angularDataService;

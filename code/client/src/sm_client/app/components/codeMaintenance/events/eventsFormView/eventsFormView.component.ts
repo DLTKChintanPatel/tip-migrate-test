@@ -50,7 +50,7 @@ export class EventsFormViewComponent extends EventsCommonController implements O
 
         this.eventsFormViewService = eventsFormViewService;
         this.domain = eventsDomain;
-        this.dataService = tipSharedService.angularDataService;
+        this.angularDataService = tipSharedService.angularDataService;
         this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
         this.record = {};
     }
@@ -111,7 +111,7 @@ export class EventsFormViewComponent extends EventsCommonController implements O
     }
 
     setupGrid(): void {
-        this.gridHelper = new GridHelper(this.dataService, this.auditGridListContainer, this.auditGenericName, this.dataGrid.getGridInstance());
+        this.gridHelper = new GridHelper(this.angularDataService, this.auditGridListContainer, this.auditGenericName, this.dataGrid.getGridInstance());
         this.auditGridListConfig = this.getAuditListGridConfigs();
     }
 

@@ -1,7 +1,7 @@
 import { UIRouter } from "@uirouter/core";
 import lodash from "lodash";
 import $log from 'hlog'
-import DataService from "../../common/dataservice/dataService";
+import { AngularDataService } from "../../common/dataservice/angularDataService.service";
 import { NotificationService } from "../../common/notification/notification.service";
 import { TipSharedService } from "../../sharedTools/tipSharedService.service";
 import { isNullOrEmpty, objectIsEmpty } from "../../utils/objectUtils";
@@ -138,7 +138,7 @@ export class CorrectiveActionCommonController extends BaseComponentController {
     constructor(public name: string,
         public domain: CorrectiveActionDomain, public tipSharedService: TipSharedService,
         public notificationService: NotificationService, public correctiveActionService: CorrectiveActionService) {
-        super(name, tipSharedService.dataService, tipSharedService.uiRouter, domain, tipSharedService);
+        super(name, tipSharedService.angularDataService, tipSharedService.uiRouter, domain, tipSharedService);
 
         this.domain.userHasEditAccess = lodash.get(this, 'userData.menuAccessMap.CAfrmCaType416.accessType') == 'E';
     }
@@ -180,7 +180,7 @@ export class CorrectiveActionCommonController extends BaseComponentController {
     }
 
     getCaData(record?: CAListResultDTO) {
-        let userData = this.dataService.getUser().getUserData();
+        let userData = this.angularDataService.getUser().getUserData();
         let request = {
             "supplierNumber": userData.restrictSupplier,
             "siteCode": record?.siteCode,
@@ -628,7 +628,7 @@ export class CorrectiveActionCommonController extends BaseComponentController {
     //             "caLetter": caLetter,
     //             "businessUnit": this.domain.getCaRecord()?.businessUnit
     //         };
-    //         return this.dataService.getSavedCustomElementDataForCa(params).then(data => {
+    //         return this.angularDataService.getSavedCustomElementDataForCa(params).then(data => {
     //             data = data.data;
     //             let message = data.message;
     //             if (message) {
@@ -1579,7 +1579,7 @@ export class CorrectiveActionCommonController extends BaseComponentController {
     returnToParent() {
         let destination = this.domain.getCaReturnState();
         if (destination) {
-            this.dataService.setCaReturning(true);
+            this.angularDataService.setCaReturning(true);
             if (destination == "app.correctiveaction.caidentification") {
                 this.tipSharedService.uiRouter.stateService.go(destination, { "casn": this.domain.caReturnStateCasn }, { "reload": destination });
             } else {

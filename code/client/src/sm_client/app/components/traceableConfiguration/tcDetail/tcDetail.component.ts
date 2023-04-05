@@ -418,9 +418,9 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
        this.tiOnly = false;
        this.tiMissing = false;
        this.partNumFilter = '';
-       this.partNumberMRUValues = this.dataService.getMRUList( "partNumberMRU" );
-       this.workOrderMRUValues = this.dataService.getMRUList("workOrderMRU");
-       this.receiverNumberMRUValues = this.dataService.getMRUList( "receiverNumberMRU" );
+       this.partNumberMRUValues = this.angularDataService.getMRUList( "partNumberMRU" );
+       this.workOrderMRUValues = this.angularDataService.getMRUList("workOrderMRU");
+       this.receiverNumberMRUValues = this.angularDataService.getMRUList( "receiverNumberMRU" );
        this.warningMessage = "";
        this.warningMessageYesNo = "";
 
@@ -611,7 +611,7 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
  }
 
     populateDataSource(){
-        this.tcLowerLevelListGridHelper = new GridHelper(this.dataService, this.tcLowerLevelGridContainer, this.tcLowerLevelConfigGenericName, this.tcLowerLevelGrid.getGridInstance());
+        this.tcLowerLevelListGridHelper = new GridHelper(this.angularDataService, this.tcLowerLevelGridContainer, this.tcLowerLevelConfigGenericName, this.tcLowerLevelGrid.getGridInstance());
         this.domain.tcLowerLevelListGridDataSource = new TipGridDataSource(
             this.domain.getLowerLevelOriginalGridData.bind(this.domain),
             this.domain.getLowerLevelCurrentGridResults.bind(this.domain),
@@ -3789,13 +3789,13 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
             }
             let updateOperation = this.modifyTcRecord.ulOperation != this.snUpperLevel.ulOperation;
             if (this.modifyTcRecord.workOrder) {
-                this.dataService.addMRUEntry('workOrderMRU', this.modifyTcRecord.workOrder);
+                this.angularDataService.addMRUEntry('workOrderMRU', this.modifyTcRecord.workOrder);
             }
             if (this.modifyTcRecord.ulPartNumber) {
-                this.dataService.addMRUEntry('partNumberMRU', this.modifyTcRecord.ulPartNumber);
+                this.angularDataService.addMRUEntry('partNumberMRU', this.modifyTcRecord.ulPartNumber);
             }
             if (this.modifyTcRecord.ulReceiverNumber) {
-                this.dataService.addMRUEntry('receiverNumberMRU', this.modifyTcRecord.ulReceiverNumber);
+                this.angularDataService.addMRUEntry('receiverNumberMRU', this.modifyTcRecord.ulReceiverNumber);
             }
             this.clickSave(this.modifyTcRecord).then(() => {
                 if (updateOperation) {
@@ -4360,13 +4360,13 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
             return;
         }
         if (this.newTcRecord.workOrder) {
-            this.dataService.addMRUEntry('workOrderMRU', this.newTcRecord.workOrder);
+            this.angularDataService.addMRUEntry('workOrderMRU', this.newTcRecord.workOrder);
         }
         if (this.newTcRecord.ulPartNumber) {
-            this.dataService.addMRUEntry('partNumberMRU', this.newTcRecord.ulPartNumber);
+            this.angularDataService.addMRUEntry('partNumberMRU', this.newTcRecord.ulPartNumber);
         }
         if (this.newTcRecord.ulReceiverNumber) {
-            this.dataService.addMRUEntry('receiverNumberMRU', this.newTcRecord.ulReceiverNumber);
+            this.angularDataService.addMRUEntry('receiverNumberMRU', this.newTcRecord.ulReceiverNumber);
         }
         let params = this.newTcRecord;
         params.configEffDate = params.configEffDate ? dateToFrmtDate(params.configEffDate) : null,

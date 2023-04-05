@@ -3,7 +3,7 @@
 
 import { Component, OnDestroy, OnInit, Inject, ViewChild, AfterViewInit } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import DataService from '../../../../common/dataservice/dataService';
+import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import { RepairListService } from './repairList.service';
 import {RepairDomain, RepairDomainEventTypes} from '../repair.domain';
 import {UIRouter} from '@uirouter/angular';
@@ -23,15 +23,15 @@ import { GtRepairCdResponseDTO } from 'src/sm_client/app/common/dataservice/dto/
 export class RepairList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
     repairListService: RepairListService;
     domain: RepairDomain;
-    dataService: DataService;
+    angularDataService: AngularDataService;
     vari: any[];
     gridInfo: CodeMaintenanceGridInfo<GtRepairCdResponseDTO> = {};
     @ViewChild(GenericCodeMaintenanceListComponent) codeMaintenanceListComponent: GenericCodeMaintenanceListComponent;
 
-    constructor(repairListService: RepairListService, dataService: DataService,
+    constructor(repairListService: RepairListService, angularDataService: AngularDataService,
         repairDomain: RepairDomain, 
         uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("repairList", dataService, uiRouter, repairDomain, tipSharedService);
+        super("repairList", angularDataService, uiRouter, repairDomain, tipSharedService);
 
         this.repairListService = repairListService;
 
@@ -40,9 +40,9 @@ export class RepairList extends BaseComponentController implements OnInit, OnDes
         this.gridInfo.gridGenericName = GRID_CONTAINERS_GENERIC_NAMES.REPAIR_GRID_GENERIC_NAME;
 
         this.domain = repairDomain;
-        this.dataService = dataService;
+        this.angularDataService = angularDataService;
 
-        this.vari = this.dataService.languageObject;
+        this.vari = this.angularDataService.languageObject;
     }
     
     ngOnInit(): void {
@@ -51,7 +51,7 @@ export class RepairList extends BaseComponentController implements OnInit, OnDes
     
     ngAfterViewInit() {
         // This prepares and return all necessary info needed for the code maintenance grid, check the method for parameters and return infos.
-        this.gridInfo = GenericCodeMaintenanceUtils.prepareDefaultCodeMaintenanceGrid<GtRepairCdResponseDTO, RepairDomainEventTypes>(this.gridInfo, this.dataService, this.domain,
+        this.gridInfo = GenericCodeMaintenanceUtils.prepareDefaultCodeMaintenanceGrid<GtRepairCdResponseDTO, RepairDomainEventTypes>(this.gridInfo, this.angularDataService, this.domain,
             this.codeMaintenanceListComponent.changeSelectedRow.bind(this.codeMaintenanceListComponent), 
             this.repairListService.getListGridColumns(this.vari[0]), 
             this.codeMaintenanceListComponent.navToTab.bind(this.codeMaintenanceListComponent));

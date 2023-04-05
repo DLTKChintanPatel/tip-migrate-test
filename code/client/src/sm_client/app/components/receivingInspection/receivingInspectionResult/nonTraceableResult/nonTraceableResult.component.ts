@@ -217,10 +217,10 @@ export class NonTraceableResult extends RIResultController implements OnInit, On
 
     ngAfterViewInit(): void {
         this.getRIResultAttachmentSettings();
-        this.RINonTraceableResultGridHelper = new GridHelper(this.dataService, this.RINonTraceableResultGridContainer, 
+        this.RINonTraceableResultGridHelper = new GridHelper(this.angularDataService, this.RINonTraceableResultGridContainer, 
             this.RINonTraceableResultGenericName, this.RINonTraceableResultGrid.getGridInstance());
         
-        this.failedCriteriaListGridHelper = new GridHelper(this.dataService, this.failedCriteriaListGridContainer, 
+        this.failedCriteriaListGridHelper = new GridHelper(this.angularDataService, this.failedCriteriaListGridContainer, 
             this.failedCriteriaGenericName, this.failedCriteriaListGrid.getGridInstance());
         
         if (this.uiRouter.globals.params && this.uiRouter.globals.params.ncsn > 0 
@@ -937,7 +937,7 @@ export class NonTraceableResult extends RIResultController implements OnInit, On
             "businessUnit": this.userData.businessUnit,
             "riRecordPk":   this.domain.currentSelectedRI.riRecordPk
         };
-        this.dataService.getAssociatedSupplierSubtiersList(prevAssociatedSubtiersRequestDTO)
+        this.angularDataService.getAssociatedSupplierSubtiersList(prevAssociatedSubtiersRequestDTO)
             .then(data => {
                 if (data.message) {
                     this.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
@@ -1336,7 +1336,7 @@ export class NonTraceableResult extends RIResultController implements OnInit, On
         let params = {
             "loginId": this.userData.loginId,
         };
-        return this.dataService.getUserPref(params).then(result => {
+        return this.angularDataService.getUserPref(params).then(result => {
             if (result.data.ldata) {
                 let userPrefdata = JSON.parse(result.data.ldata);
                 this.enableDefaultOperationCodeForNewTC = userPrefdata.enableDefaultOperationCodeForNewTC;

@@ -22,7 +22,7 @@ export class BusinessUnitDpmResultsCommonController extends BaseComponentControl
 
     constructor(name: string,public  businessUnitDpmResultsService: BusinessUnitDpmResultsService, 
         public domain: BusinessUnitDpmResultsDomain, public businessSetupDomain: BusinessUnitSetupDomain,tipSharedService: TipSharedService ) {
-        super(name, tipSharedService.dataService, tipSharedService.uiRouter, domain, tipSharedService);
+        super(name, tipSharedService.angularDataService, tipSharedService.uiRouter, domain, tipSharedService);
     }
 
     initializeComponent(): void {

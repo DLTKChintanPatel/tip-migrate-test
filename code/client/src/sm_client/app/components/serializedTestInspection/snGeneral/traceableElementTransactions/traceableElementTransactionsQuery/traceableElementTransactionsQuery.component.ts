@@ -7,7 +7,7 @@ import $log from 'hlog';
 import {UIRouter} from '@uirouter/angular';
 import { TraceableElementTransactionsQueryService } from './traceableElementTransactionsQuery.service';
 import {TraceableElementTransactionsDomain} from '../traceableElementTransactions.domain';
-import DataService from 'src/sm_client/app/common/dataservice/dataService';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import BaseComponentController from 'src/sm_client/app/components/baseComponent.controller';
 import { GenericCodeMaintenanceQueryComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQuery.component';
 import { CODE_MAINTENANCE_TABS, MESSAGE_DIALOG_BOX } from 'src/sm_client/app/components/common/enums-angular';
@@ -41,7 +41,7 @@ import { SupplierNameRequestDTO } from 'src/sm_client/app/common/dataservice/dto
   })
 export class TraceableElementTransactionsQuery extends BaseComponentController implements OnInit, OnDestroy {
     traceableElementTransactionsQueryService: TraceableElementTransactionsQueryService;
-    dataService: DataService;
+    angularDataService: AngularDataService;
     vari: any[];
     domain: TraceableElementTransactionsDomain;
     messageDialogBoxService: MessageDialogBoxService;
@@ -128,24 +128,24 @@ export class TraceableElementTransactionsQuery extends BaseComponentController i
 
     constructor(traceableElementTransactionsQueryService: TraceableElementTransactionsQueryService, 
             traceableElementTransactionsDomain: TraceableElementTransactionsDomain, tipSharedService: TipSharedService) {
-        super("traceableElementTransactionsQuery", tipSharedService.dataService, tipSharedService.uiRouter, traceableElementTransactionsDomain, tipSharedService);
+        super("traceableElementTransactionsQuery", tipSharedService.angularDataService, tipSharedService.uiRouter, traceableElementTransactionsDomain, tipSharedService);
         this.traceableElementTransactionsQueryService = traceableElementTransactionsQueryService;
-        this.dataService = tipSharedService.dataService;
+        this.angularDataService = tipSharedService.angularDataService;
         this.domain = traceableElementTransactionsDomain;
         this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
         this.uiRouter = tipSharedService.uiRouter;
-        this.vari = this.dataService.languageObject;
+        this.vari = this.angularDataService.languageObject;
     }
 
     ngOnInit(): void {
         super.onInit();
         this.domain.accessType = this.userData?.menuAccessMap?.SNfrmSnTransHist214?.accessType;
-        this.userData = this.dataService.getUser().getUserData();
-        this.partNumberMRUValues = this.dataService.getMRUList("partNumberMRU");
-        this.workOrderMRUValues = this.dataService.getMRUList("workOrderMRU");
-        this.workCenterMRUValues = this.dataService.getMRUList("workCenterMRU");
-        this.ncNumberMRUValues = this.dataService.getMRUList("ncNumberMRU");
-        this.supplierMRUValues = this.dataService.getMRUList("supplierMRU");
+        this.userData = this.angularDataService.getUser().getUserData();
+        this.partNumberMRUValues = this.angularDataService.getMRUList("partNumberMRU");
+        this.workOrderMRUValues = this.angularDataService.getMRUList("workOrderMRU");
+        this.workCenterMRUValues = this.angularDataService.getMRUList("workCenterMRU");
+        this.ncNumberMRUValues = this.angularDataService.getMRUList("ncNumberMRU");
+        this.supplierMRUValues = this.angularDataService.getMRUList("supplierMRU");
         var self = this;
         this.subscribeToEventQueueService(this.domain, 'tip:logout', () => {
             $log.info("traceableElementTransactionsQuery tip:logout");
@@ -162,7 +162,7 @@ export class TraceableElementTransactionsQuery extends BaseComponentController i
         });
 
         this.subscribeToEventQueueService(this.domain, 'LANGUAGE_READY', ()=> {
-            this.vari = this.dataService.returnLanguage();
+            this.vari = this.angularDataService.returnLanguage();
         });
 
         if (!this.tipSharedService.stateInfoService.getPreviousState().includes('traceableelementtransactions')) {
@@ -181,25 +181,25 @@ export class TraceableElementTransactionsQuery extends BaseComponentController i
 
     queryData(){
         if (this.domain.queryData.workOrder) {
-            this.dataService.addMRUEntry('workOrderMRU', this.domain.queryData.workOrder);
+            this.angularDataService.addMRUEntry('workOrderMRU', this.domain.queryData.workOrder);
         }
         if (this.domain.queryData.partNumber) {
-            this.dataService.addMRUEntry('partNumberMRU', this.domain.queryData.partNumber);
+            this.angularDataService.addMRUEntry('partNumberMRU', this.domain.queryData.partNumber);
         }
         if (this.domain.queryData.workCenter) {
-            this.dataService.addMRUEntry('workCenterMRU', this.domain.queryData.workCenter);
+            this.angularDataService.addMRUEntry('workCenterMRU', this.domain.queryData.workCenter);
         }
         if (this.domain.queryData.ncNumber) {
-            this.dataService.addMRUEntry('ncNumberMRU', this.domain.queryData.ncNumber);
+            this.angularDataService.addMRUEntry('ncNumberMRU', this.domain.queryData.ncNumber);
         }
         if (this.domain.queryData.supplier) {
-            this.dataService.addMRUEntry('supplierMRU', this.domain.queryData.supplier);
+            this.angularDataService.addMRUEntry('supplierMRU', this.domain.queryData.supplier);
         }
         if (this.domain.queryData.prevWorkOrder) {
-            this.dataService.addMRUEntry('workOrderMRU', this.domain.queryData.prevWorkOrder);
+            this.angularDataService.addMRUEntry('workOrderMRU', this.domain.queryData.prevWorkOrder);
         }
         if (this.domain.queryData.component) {
-            this.dataService.addMRUEntry('partNumberMRU', this.domain.queryData.component);
+            this.angularDataService.addMRUEntry('partNumberMRU', this.domain.queryData.component);
         }
         let params:TraceElemTransactionsQueryRequestDTO = {
             "businessUnit":                this.userData.businessUnit,

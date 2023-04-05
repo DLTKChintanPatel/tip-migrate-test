@@ -5,7 +5,7 @@ import { UIRouter } from '@uirouter/angular';
 import { CharManagementFormViewService } from './charManagementFormView.service';
 import { CharManagementDomain } from '../charManagement.domain';
 import $log from 'hlog';
-import DataService from 'src/sm_client/app/common/dataservice/dataService';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import lodash from 'lodash';
 import { CharManagementCommonController } from '../charManagementCommon.controller';
 import { frmtDateToDateWithoutTime } from 'src/sm_client/app/utils/dateUtils';
@@ -52,7 +52,7 @@ import { GAqlSample } from 'src/sm_client/app/common/dataservice/domain/GAqlSamp
 })
 export class CharManagementFormView extends CharManagementCommonController implements OnInit, OnDestroy {
     charManagementFormViewService: CharManagementFormViewService;
-    dataService: DataService;
+    angularDataService: AngularDataService;
     domain: CharManagementDomain;
     messageDialogBoxService: MessageDialogBoxService;
     uiRouter: UIRouter;
@@ -249,12 +249,12 @@ export class CharManagementFormView extends CharManagementCommonController imple
 
         this.charManagementFormViewService = charManagementFormViewService;
         this.domain = charManagementDomain;
-        this.dataService = tipSharedService.dataService;
-        this.messageDialogBoxService = tipSharedService.messageDialogBoxService;;
+        this.angularDataService = tipSharedService.angularDataService;
+        this.messageDialogBoxService = tipSharedService.messageDialogBoxAngularService;;
         $log.info("CharManagementFormViewController");
         this.charManagementFormViewService = charManagementFormViewService;
         this.charManagementDomain = charManagementDomain;
-        this.dataService = tipSharedService.dataService;
+        this.angularDataService = tipSharedService.angularDataService;
         this.toggledOverlay = false;
         this.pageChanging = false;
     }
@@ -332,7 +332,7 @@ export class CharManagementFormView extends CharManagementCommonController imple
         this.charMangementCritListContainer = GRID_CONTAINERS_GENERIC_NAMES.CHAR_MANAGEMENT_CRIT_LIST_CONTAINER;
         this.charMangementCritListGenericName = GRID_CONTAINERS_GENERIC_NAMES.CHAR_MANAGEMENT_CRIT_LIST_GENERIC_NAME;
         this.partNumPartRevGridContainer = GRID_CONTAINERS_GENERIC_NAMES.PART_NUM_PART_REV_CONTAINER;
-        this.charMangementCritListGridHelper = new GridHelper(this.dataService, this.charMangementCritListContainer, 
+        this.charMangementCritListGridHelper = new GridHelper(this.angularDataService, this.charMangementCritListContainer, 
             this.charMangementCritListGenericName, this.charMangementCritListDataGrid.getGridInstance());
         this.charMangementCritListConfig = this.getCharManagementCritListGridConfigs();
         this.partNumPartRevGridConfig = this.getPartNumPartRevGridConfig();

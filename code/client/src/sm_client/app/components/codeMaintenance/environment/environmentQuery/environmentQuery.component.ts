@@ -3,7 +3,7 @@
 
 import $log from 'hlog';
 import { Component, OnInit, OnDestroy, Inject, ViewChild} from '@angular/core';
-import DataService from '../../../../common/dataservice/dataService';
+import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import {UIRouter} from '@uirouter/angular';
 import { EnvironmentQueryService } from './environmentQuery.service';
 import {EnvironmentDomain} from '../environment.domain';
@@ -18,7 +18,7 @@ import { GenericCodeMaintenanceQueryComponent } from '../../genericCodeMaintenan
   })
 export class EnvironmentQuery extends BaseComponentController implements OnInit, OnDestroy {
     environmentQueryService: EnvironmentQueryService;
-    dataService: DataService;
+    angularDataService: AngularDataService;
     vari: any[];
     domain: EnvironmentDomain;
     messageDialogBoxService: MessageDialogBoxService;
@@ -27,16 +27,16 @@ export class EnvironmentQuery extends BaseComponentController implements OnInit,
 
     @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;
 
-    constructor(environmentQueryService: EnvironmentQueryService, dataService: DataService, 
+    constructor(environmentQueryService: EnvironmentQueryService, angularDataService: AngularDataService, 
         environmentDomain: EnvironmentDomain, messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, @Inject('$rootScope') rootScope: any) {
-        super("environmentQuery", dataService, uiRouter, environmentDomain, rootScope);
+        super("environmentQuery", angularDataService, uiRouter, environmentDomain, rootScope);
         
         this.environmentQueryService = environmentQueryService;
-        this.dataService = dataService;
+        this.angularDataService = angularDataService;
         this.domain = environmentDomain;
         this.messageDialogBoxService = messageDialogBoxService;
         this.uiRouter = uiRouter;
-        this.vari = this.dataService.languageObject;
+        this.vari = this.angularDataService.languageObject;
     }
 
     ngOnInit(): void {

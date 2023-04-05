@@ -6,7 +6,7 @@ import $log from 'hlog';
 import lodash from 'lodash';
 import { PartNumberFindFormComponent, PartNumberFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/partNumberFindForm/partNumberFindForm.component';
 import { ExportLicenseCommonController } from '../exportLicenseCommon.controller';
-import DataService from 'src/sm_client/app/common/dataservice/dataService';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { ExportLicenseDomain } from '../exportLicense.domain';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import { TipGridConfig } from '../../../tipBasicComponents/grid/grid.types';
@@ -28,7 +28,7 @@ import { GItemMaster } from 'src/sm_client/app/common/dataservice/domain/gItemMa
     templateUrl: './exportLicensePartNumberRel.html'
 })
 export class ExportLicensePartNumberRel extends ExportLicenseCommonController implements OnInit, OnDestroy {
-    dataService: DataService;
+    angularDataService: AngularDataService;
     domain: ExportLicenseDomain;
     messageDialogBoxService: MessageDialogBoxService;
     uiRouter: UIRouter;
@@ -79,7 +79,7 @@ export class ExportLicensePartNumberRel extends ExportLicenseCommonController im
         super("exportLicensePartNumberRel", exportLicensePartNumberRelDomain, tipSharedService, exportLicensePartNumberRelService);
 
         this.domain = exportLicensePartNumberRelDomain;
-        this.dataService = tipSharedService.dataService;
+        this.angularDataService = tipSharedService.angularDataService;
         this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
         this.multiSelectPartNumberFindForm = false;
         this.partNumberRelationList = [];
@@ -117,11 +117,11 @@ export class ExportLicensePartNumberRel extends ExportLicenseCommonController im
     }
 
     ngAfterViewInit() {
-        this.partNumberRelationListGridHelper = new GridHelper(this.dataService, this.partNumberRelationListGridContainer, 
+        this.partNumberRelationListGridHelper = new GridHelper(this.angularDataService, this.partNumberRelationListGridContainer, 
                 this.partNumberRelationListGenericName, this.dataGrid.getGridInstance());
-        this.lowerPartNumberRelationListGridHelper = new GridHelper(this.dataService, this.lowerPartNumberRelationListGridContainer, 
+        this.lowerPartNumberRelationListGridHelper = new GridHelper(this.angularDataService, this.lowerPartNumberRelationListGridContainer, 
                 this.lowerPartNumberRelationListGenericName, this.dataGridLower.getGridInstance());
-        this.bomPartRevListGridHelper = new GridHelper(this.dataService, this.bomPartRevListGridContainer, 
+        this.bomPartRevListGridHelper = new GridHelper(this.angularDataService, this.bomPartRevListGridContainer, 
                 this.bomPartRevListGenericName, this.dataGridBom.getGridInstance());
         this.loadGridConfig();
         this.loadAllGridData();

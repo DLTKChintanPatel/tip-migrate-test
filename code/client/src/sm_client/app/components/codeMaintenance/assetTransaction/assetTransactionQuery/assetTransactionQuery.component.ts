@@ -5,7 +5,7 @@ import { StateParams, UIRouter } from '@uirouter/core';
 import $log from 'hlog';
 import { map } from 'rxjs/operators';
 import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
-import DataService from '../../../../common/dataservice/dataService';
+import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import { TipSharedService } from '../../../../sharedTools/tipSharedService.service';
 import { frmtDateToDate } from '../../../../utils/dateUtils';
 import { showModal } from '../../../../utils/htmlComponentUtils';
@@ -39,7 +39,7 @@ export class AssetTransactionQueryComponent extends BaseComponentController impl
     domain: AssetTransactionDomain;
     angularDataService: AngularDataService;
     uiRouter: UIRouter;
-    dataService: DataService;
+    angularDataService: AngularDataService;
     tipSharedService: TipSharedService;
     workOrderMRUValues: string[];
     assetTransactionComponent: AssetTransactionComponent;
@@ -71,15 +71,15 @@ export class AssetTransactionQueryComponent extends BaseComponentController impl
     flag_chkInStkRoom: boolean;
     flag_chkOutStkRoom: boolean;
 
-    constructor(assetTransactionQueryService: AssetTransactionQueryService, dataService: DataService, assetTransactionDomain: AssetTransactionDomain, uiRouter: UIRouter, tipSharedService: TipSharedService, angularDataService: AngularDataService, assetTransactionService: AssetTransactionService, assetTransactionComponent: AssetTransactionComponent){
-        super("assetTransactionQuery", dataService, uiRouter, assetTransactionDomain,  tipSharedService);
+    constructor(assetTransactionQueryService: AssetTransactionQueryService, angularDataService: AngularDataService, assetTransactionDomain: AssetTransactionDomain, uiRouter: UIRouter, tipSharedService: TipSharedService, angularDataService: AngularDataService, assetTransactionService: AssetTransactionService, assetTransactionComponent: AssetTransactionComponent){
+        super("assetTransactionQuery", angularDataService, uiRouter, assetTransactionDomain,  tipSharedService);
         this.fromState = this.uiRouter.globals.params.fromState;
         this.assetTransactionQueryService = assetTransactionQueryService;
         this.assetTransactionService = assetTransactionService;
         this.domain = assetTransactionDomain;
         this.angularDataService = angularDataService;
         this.uiRouter = uiRouter;
-        this.dataService = dataService;
+        this.angularDataService = angularDataService;
         this.tipSharedService = tipSharedService;
         this.assetTransactionComponent = assetTransactionComponent;
 

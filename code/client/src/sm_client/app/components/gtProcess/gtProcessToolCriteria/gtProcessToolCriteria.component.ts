@@ -7,7 +7,7 @@ import {UIRouter} from '@uirouter/angular';
 import { GtProcessToolCriteriaService } from './gtProcessToolCriteria.service';
 import {GtProcessDomain} from '../gtProcess.domain';
 import moment from 'moment';
-import DataService from 'src/sm_client/app/common/dataservice/dataService';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { saveAttachmentBars} from '../../attachmentBar/attachmentBar';
 import $log from 'hlog';
 import { GenericCodeMaintenanceQueryComponent } from '../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQuery.component';
@@ -49,7 +49,7 @@ import { CritAssetUsageEntryComponent } from '../../common/findFormAngular/critA
   })
 export class GtProcessToolCriteria extends GtProcessCommonController implements OnInit, OnDestroy {
     gtProcessToolCriteriaService: GtProcessToolCriteriaService;
-    dataService: DataService;
+    angularDataService: AngularDataService;
     vari: any[];
     domain: GtProcessDomain;
     messageDialogBoxService: MessageDialogBoxService;
@@ -143,14 +143,14 @@ export class GtProcessToolCriteria extends GtProcessCommonController implements 
     constructor(gtProcessToolCriteriaService: GtProcessToolCriteriaService, 
             gtProcessDomain: GtProcessDomain, tipSharedService: TipSharedService,
             gtProcessService: GtProcessService, public notificationService: NotificationService) {
-        super("gtProcessToolCriteria", tipSharedService.dataService, tipSharedService.uiRouter, tipSharedService,  gtProcessService, gtProcessDomain,notificationService);
+        super("gtProcessToolCriteria", tipSharedService.angularDataService, tipSharedService.uiRouter, tipSharedService,  gtProcessService, gtProcessDomain,notificationService);
         
         this.gtProcessToolCriteriaService = gtProcessToolCriteriaService;
-        this.dataService = tipSharedService.dataService;
+        this.angularDataService = tipSharedService.angularDataService;
         this.domain = gtProcessDomain;
         this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
         this.uiRouter = tipSharedService.uiRouter;
-        this.vari = this.dataService.languageObject;
+        this.vari = this.angularDataService.languageObject;
     }
 
     ngOnInit(): void {
@@ -194,7 +194,7 @@ export class GtProcessToolCriteria extends GtProcessCommonController implements 
     }
 
     ngAfterViewInit() : void {
-        this.gtToolCriteriaGridDataGridHelper = new GridHelper(this.dataService, this.gtToolCriteriaGridContainer, 
+        this.gtToolCriteriaGridDataGridHelper = new GridHelper(this.angularDataService, this.gtToolCriteriaGridContainer, 
             this.gtToolCriteriaGenericName, this.gtToolCriteriaGrid.getGridInstance());
         this.gtToolCriteriaGridConfig = this.getGridConfig(this.vari[0]);
         this.activateCal(this);
@@ -1284,7 +1284,7 @@ export class GtProcessToolCriteria extends GtProcessCommonController implements 
                     "toolCriteria": this.gtToolCriteriaGridData,
                     "businessUnit": this.domain.gtSelectRow.businessUnit,
                 };
-                this.dataService.saveUpdateGtProcess( insert ).then( data =>{
+                this.angularDataService.saveUpdateGtProcess( insert ).then( data =>{
                     data = data.data;
                     if ( data.message ) {
                         this.domain.ipInspectMessage = data.message;

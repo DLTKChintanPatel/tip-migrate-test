@@ -9,7 +9,7 @@ import { PartCriticalityCodeFormViewService } from './partCriticalityCodeFormVie
 import { MESSAGE_DIALOG_BOX } from '../../../../components/common/enums-angular';
 import lodash from 'lodash';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import DataService from '../../../../common/dataservice/dataService'; 
+import { AngularDataService } from '../../../../common/dataservice/angularDataService.service'; 
 import { PartCriticalityCodeDomain } from '../partCriticalityCode.domain';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import { PartCriticalityUpdateRequestDTO } from '../../../../common/dataservice/dto/partCriticalityUpdateRequestDTO.model';
@@ -21,22 +21,22 @@ import { PartCriticalityUpdateRequestDTO } from '../../../../common/dataservice/
 
 export class PartCriticalityCodeFormView extends PartCriticalityCodeCommonController implements OnInit, OnDestroy {
     partCriticalityCodeFormViewService: PartCriticalityCodeFormViewService;
-    dataService: DataService;
+    angularDataService: AngularDataService;
     domain: PartCriticalityCodeDomain;
     messageDialogBoxService: MessageDialogBoxService;
     uiRouter: UIRouter;
     vari: any[];
     record: any;
-    constructor(partCriticalityCodeFormViewService: PartCriticalityCodeFormViewService, dataService: DataService, partCriticalityCodeDomain: PartCriticalityCodeDomain, 
+    constructor(partCriticalityCodeFormViewService: PartCriticalityCodeFormViewService, angularDataService: AngularDataService, partCriticalityCodeDomain: PartCriticalityCodeDomain, 
         messageDialogBoxService: MessageDialogBoxService, uiRouter: UIRouter, tipSharedService: TipSharedService) {
-        super("partCriticalityCodeFormView", dataService, uiRouter, partCriticalityCodeDomain, tipSharedService);
+        super("partCriticalityCodeFormView", angularDataService, uiRouter, partCriticalityCodeDomain, tipSharedService);
         
         this.partCriticalityCodeFormViewService = partCriticalityCodeFormViewService;
-        this.dataService = dataService;
+        this.angularDataService = angularDataService;
         this.domain = partCriticalityCodeDomain;
         this.messageDialogBoxService = messageDialogBoxService;
         this.uiRouter = uiRouter;
-        this.vari = this.dataService.languageObject;
+        this.vari = this.angularDataService.languageObject;
 
         if (this.domain.newRecord) {
             this.changeRecordTo(this.getNewPartCriticalityCodeRecord());

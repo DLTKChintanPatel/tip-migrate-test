@@ -3,7 +3,7 @@
 
 import { Component, OnInit, OnDestroy, ViewChild} from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import DataService from '../../../../../common/dataservice/dataService';
+import { AngularDataService } from '../../../../../common/dataservice/angularDataService.service';
 import {UIRouter} from '@uirouter/angular';
 import { RiMaintainLocByInspectionQueryService } from './riMaintainLocByInspectionQuery.service';
 import {RiMaintainLocByInspectionDomain} from '../riMaintainLocByInspection.domain';
@@ -27,7 +27,7 @@ import {SupplierNameRequestDTO} from "../../../../../common/dataservice/dto/supp
   })
 export class RiMaintainLocByInspectionQuery extends BaseComponentController implements OnInit, OnDestroy {
     riMaintainLocByInspectionQueryService: RiMaintainLocByInspectionQueryService;
-    dataService: DataService;
+    angularDataService: AngularDataService;
     vari: any[];
     domain: RiMaintainLocByInspectionDomain;
     messageDialogBoxService: MessageDialogBoxService;
@@ -51,29 +51,29 @@ export class RiMaintainLocByInspectionQuery extends BaseComponentController impl
     @ViewChild(WarehouseFindFormComponent) warehouseFindFormComponent: WarehouseFindFormComponent;
     @ViewChild(FactoryFindFormComponent) factoryFindFormComponent: FactoryFindFormComponent;
 
-    constructor(riMaintainLocByInspectionQueryService: RiMaintainLocByInspectionQueryService, dataService: DataService, 
+    constructor(riMaintainLocByInspectionQueryService: RiMaintainLocByInspectionQueryService, angularDataService: AngularDataService, 
         riMaintainLocByInspectionDomain: RiMaintainLocByInspectionDomain, messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("riMaintainLocByInspectionQuery", dataService, uiRouter, riMaintainLocByInspectionDomain, tipSharedService);
+        super("riMaintainLocByInspectionQuery", angularDataService, uiRouter, riMaintainLocByInspectionDomain, tipSharedService);
         
         this.riMaintainLocByInspectionQueryService = riMaintainLocByInspectionQueryService;
-        this.dataService = dataService;
+        this.angularDataService = angularDataService;
         this.domain = riMaintainLocByInspectionDomain;
         this.messageDialogBoxService = messageDialogBoxService;
         this.uiRouter = uiRouter;
-        this.vari = this.dataService.languageObject;
+        this.vari = this.angularDataService.languageObject;
     }
 
     ngOnInit(): void {
         super.onInit();
         this.siteCodes = [''];
         this.updateSiteCode();
-        this.partNumberMRUValues = this.dataService.getMRUList('partNumberMRU');
-        this.supplierMRUValues = this.dataService.getMRUList('supplierMRU');
-        this.poNumberMRUValues = this.dataService.getMRUList('poNumberMRU');
-        this.locationMRUValues = this.dataService.getMRUList('locationMRU');
-        this.warehouseMRUValues = this.dataService.getMRUList('warehouseMRU');
-        this.factoryCodeMRUValues = this.dataService.getMRUList('factoryCodeMRU');
-        this.receiverNumberMRUValues = this.dataService.getMRUList('receiverNumberMRU');
+        this.partNumberMRUValues = this.angularDataService.getMRUList('partNumberMRU');
+        this.supplierMRUValues = this.angularDataService.getMRUList('supplierMRU');
+        this.poNumberMRUValues = this.angularDataService.getMRUList('poNumberMRU');
+        this.locationMRUValues = this.angularDataService.getMRUList('locationMRU');
+        this.warehouseMRUValues = this.angularDataService.getMRUList('warehouseMRU');
+        this.factoryCodeMRUValues = this.angularDataService.getMRUList('factoryCodeMRU');
+        this.receiverNumberMRUValues = this.angularDataService.getMRUList('receiverNumberMRU');
     }
 
     ngOnDestroy(): void {
@@ -111,25 +111,25 @@ export class RiMaintainLocByInspectionQuery extends BaseComponentController impl
 
     updateMRUs () {
         if (this.domain.queryData.partNumber) {
-            this.dataService.addMRUEntry('partNumberMRU', this.domain.queryData.partNumber);
+            this.angularDataService.addMRUEntry('partNumberMRU', this.domain.queryData.partNumber);
         }
         if (this.domain.queryData.supplier) {
-            this.dataService.addMRUEntry('supplierMRU', this.domain.queryData.supplier);
+            this.angularDataService.addMRUEntry('supplierMRU', this.domain.queryData.supplier);
         }
         if (this.domain.queryData.poNumber) {
-            this.dataService.addMRUEntry('poNumberMRU', this.domain.queryData.poNumber);
+            this.angularDataService.addMRUEntry('poNumberMRU', this.domain.queryData.poNumber);
         }
         if (this.domain.queryData.location) {
-            this.dataService.addMRUEntry('locationMRU', this.domain.queryData.location);
+            this.angularDataService.addMRUEntry('locationMRU', this.domain.queryData.location);
         }
         if (this.domain.queryData.warehouse) {
-            this.dataService.addMRUEntry('warehouseMRU', this.domain.queryData.warehouse);
+            this.angularDataService.addMRUEntry('warehouseMRU', this.domain.queryData.warehouse);
         }
         if (this.domain.queryData.factoryCode) {
-            this.dataService.addMRUEntry('factoryCodeMRU', this.domain.queryData.factoryCode);
+            this.angularDataService.addMRUEntry('factoryCodeMRU', this.domain.queryData.factoryCode);
         }
         if (this.domain.queryData.receiverNum) {
-            this.dataService.addMRUEntry('receiverNumberMRU', this.domain.queryData.receiverNum);
+            this.angularDataService.addMRUEntry('receiverNumberMRU', this.domain.queryData.receiverNum);
         }
     }
 

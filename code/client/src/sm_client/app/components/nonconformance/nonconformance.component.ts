@@ -267,7 +267,7 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
             this.updateNcTabUrls(true);
         }
 
-        this.partNumberMRUValues = this.tipSharedService.dataService.getMRUList("partNumberMRU");
+        this.partNumberMRUValues = this.tipSharedService.angularDataService.getMRUList("partNumberMRU");
 		this.subscribeToEventQueueService(this.tipSharedService.appDomain, 'UPDATE_LANG', () => {
             this.vari = this.tipSharedService.angularDataService.returnLanguage();
         });
@@ -1020,8 +1020,8 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
     }
 
     childNcCreationDone() {
-        this.tipSharedService.dataService.nonconformSavedData.childNcCreating = false;
-        this.tipSharedService.uiRouter.stateService.go(this.tipSharedService.dataService.nonconformSavedData.previousState);
+        this.tipSharedService.angularDataService.nonconformSavedData.childNcCreating = false;
+        this.tipSharedService.uiRouter.stateService.go(this.tipSharedService.angularDataService.nonconformSavedData.previousState);
     }
 
     setRecord(record): void {
@@ -2403,7 +2403,7 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
     
     saveNcType(): Promise<boolean> {
         let params = this.ncTypeSetupDomain.getSaveNcTypeReqDto();
-        return this.tipSharedService.dataService.saveOrUpdateNcType(params).then(data => {
+        return this.tipSharedService.angularDataService.saveOrUpdateNcType(params).then(data => {
             if (data.message) {
                 this.tipSharedService.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
                 return false;
@@ -3054,7 +3054,7 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
         if (element.elementType == 'datetimewithstamp') {
             if (!element.dataSource[element.bindValue]) {
                 //Stamp
-                this.tipSharedService.dataService.getCurrentDBTime().then(result => {
+                this.tipSharedService.angularDataService.getCurrentDBTime().then(result => {
                     element.dataSource[element.bindValue] = frmtDateToDate(result.data.currentDate, true);
                     this.domain.dispatchEvent('CUSTOM_DATE_TIME_MODIFIED');
                 });

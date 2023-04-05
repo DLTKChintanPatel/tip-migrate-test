@@ -2,7 +2,7 @@
 'use strict';
 import { Injectable } from '@angular/core';
 import { map } from 'rxjs/operators';
-import DataService from 'src/sm_client/app/common/dataservice/dataService';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { SupplierSiteCodesRequestDTO } from 'src/sm_client/app/common/dataservice/dto/supplierSiteCodesRequestDTO.model';
 import { AngularDataService } from '../../../common/dataservice/angularDataService.service';
 
@@ -12,14 +12,14 @@ import { AngularDataService } from '../../../common/dataservice/angularDataServi
 
 export class GtAssetsCurrentlyInUseService {
 
-  constructor(private dataService: DataService, private angularDataService: AngularDataService) {}
+  constructor(private angularDataService: AngularDataService, private angularDataService: AngularDataService) {}
 
   getMRUList(mapName: string) {
-    return this.dataService.getMRUList(mapName);
+    return this.angularDataService.getMRUList(mapName);
   }
 
   addMRUEntry(mapName: string, entry: string) {
-    return this.dataService.addMRUEntry(mapName, entry);
+    return this.angularDataService.addMRUEntry(mapName, entry);
   }
 
   getSupplierSiteCodes(params: SupplierSiteCodesRequestDTO) {

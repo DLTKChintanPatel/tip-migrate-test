@@ -30,7 +30,7 @@ import { dateToFrmtDateDetailed, dateToFrmtDateDetailedCorrectHours, frmtDateToD
 import { RecordLockingRequestDTO } from '../common/dataservice/dto/recordLockingRequestDTO.model';
 import { AppDomain } from '../app.domain';
 import { AngularDataService } from '../common/dataservice/angularDataService.service';
-import DataService from '../common/dataservice/dataService';
+import { AngularDataService } from '../common/dataservice/angularDataService.service';
 
 
 export type StateTransitionInfo = {
@@ -74,12 +74,12 @@ class BaseComponentController {
     workOrderStatusList: any;
     workOrderStatusListWithEmptyString: any;
     appDomain: AppDomain;
-    dataService: AngularDataService;
+    angularDataService: AngularDataService;
 
-    constructor(public name: string, oldDataService: DataService, public uiRouter: UIRouter,
+    constructor(public name: string, oldDataService: AngularDataService, public uiRouter: UIRouter,
         domain: DomainInterface|null, public tipSharedService: TipSharedService) {
-        this.dataService = tipSharedService.angularDataService;
-        USER.set(this, this.dataService.getUser());
+        this.angularDataService = tipSharedService.angularDataService;
+        USER.set(this, this.angularDataService.getUser());
         this.initialize();
         this.stateTransitionList = [ "app.ipinspection.ipinspectiondetail", "app.nonconformance.nccreate", "app.nonconformance.ncclosure", "app.nonconformance.ncdispositionmanager", "app.nonconformance.nctaskplan", "app.traceableconfiguration.tcdetail" ];
         this.stateToList = [ "app.transfer", "app.dashboard", /*"app.auditscheduling",*/ "app.auditprocessing", "app.correctiveaction", "app.nonconformance.nclist", "app.auditprocess.auditlist", "app.ipinspection.ipinspectionlist", "app.wostatus", "app.processmonthlyresults", "app.suppliermaster.supplierquery" ];
@@ -92,7 +92,7 @@ class BaseComponentController {
         this.appDomain = this.tipSharedService?.appDomain;
         this.eventQueueServiceSubscriptions = [];
         //Added to clear domain on business Unit change
-        this.userData = this.dataService.getUser() ? this.dataService.getUser().getUserData() : null;
+        this.userData = this.angularDataService.getUser() ? this.angularDataService.getUser().getUserData() : null;
         if (domain) {
             if (this.userData) {
                 if(domain.shouldClear(this.userData)) {
@@ -100,7 +100,7 @@ class BaseComponentController {
                 }
             }
         }
-        this.vari = this.dataService.returnLanguage();
+        this.vari = this.angularDataService.returnLanguage();
         if (!this.vari) {
            this.initLanguage();
         }
@@ -132,8 +132,8 @@ class BaseComponentController {
 
         this.beforeunloadHandler = () => {
             $log.info("CAPTURED beforeUnload event.");
-            if (this.dataService.deleteOnUnload) {
-                this.dataService.deleteFilesFromDirectory();
+            if (this.angularDataService.deleteOnUnload) {
+                this.angularDataService.deleteFilesFromDirectory();
             }
             this.cleanup("tip:download");
         };
@@ -204,12 +204,12 @@ class BaseComponentController {
     }
 
     initLanguage() {
-        if (!this.dataService.returnLanguage()) {
-            let hasLangObj = this.dataService.getUser() ?  this.dataService.getUser().getUserData().hasLangObj : false;
-            if (!hasLangObj || (!this.dataService.getUser() && !this.hasLanguageLoadedForUnAuthenticated)) {
-                let loginId = this.dataService.getUser() ? this.dataService.getUser().getUserData().loginId : null;
-                let loginIdObj = { "loginId": loginId, "authenticated": !!this.dataService.getUser() };
-                this.dataService.getLanguagePreferanceFromDB(loginIdObj)
+        if (!this.angularDataService.returnLanguage()) {
+            let hasLangObj = this.angularDataService.getUser() ?  this.angularDataService.getUser().getUserData().hasLangObj : false;
+            if (!hasLangObj || (!this.angularDataService.getUser() && !this.hasLanguageLoadedForUnAuthenticated)) {
+                let loginId = this.angularDataService.getUser() ? this.angularDataService.getUser().getUserData().loginId : null;
+                let loginIdObj = { "loginId": loginId, "authenticated": !!this.angularDataService.getUser() };
+                this.angularDataService.getLanguagePreferanceFromDB(loginIdObj)
                     .pipe(map(response => response.body))
                     .subscribe(result => {
                         let tempLData = null;
@@ -228,13 +228,13 @@ class BaseComponentController {
                         };
                         this.locale = selectedLanguage;
                         tempLData = { "workorder": [], "language": selectedLanguage };
-                        this.dataService.getLanguage(langObj)
+                        this.angularDataService.getLanguage(langObj)
                             .pipe(map(response => response.body))
                             .subscribe(resultLang => {
                                 this.language = resultLang;
-                                this.dataService.setLanguage(this.language); //alert("usersvc",this.language);
-                                if (this.dataService.getUser()) {
-                                    this.dataService.getUser().getUserData().hasLangObj = true;
+                                this.angularDataService.setLanguage(this.language); //alert("usersvc",this.language);
+                                if (this.angularDataService.getUser()) {
+                                    this.angularDataService.getUser().getUserData().hasLangObj = true;
                                 } else {
                                     this.hasLanguageLoadedForUnAuthenticated = true;
                                 }
@@ -250,7 +250,7 @@ class BaseComponentController {
 
     waitForLanguage(loop) {
         $log.info("waitForLanguage", loop);
-        if (!this.dataService.returnLanguage() && loop < 20) {
+        if (!this.angularDataService.returnLanguage() && loop < 20) {
             setTimeout(() => {
                 this.waitForLanguage(++loop);
             }, 100);
@@ -264,7 +264,7 @@ class BaseComponentController {
     }
 
     setLanguage() {
-        this.vari = this.dataService.returnLanguage();
+        this.vari = this.angularDataService.returnLanguage();
     }
 
     objectIsNullOrEmpty(obj) {
@@ -396,7 +396,7 @@ class BaseComponentController {
     }
 
     springlogout() {
-        this.dataService.springLogout().subscribe(() => {
+        this.angularDataService.springLogout().subscribe(() => {
             let link = window.location.href;
             if (link.includes("/sfe/")) {
                 window.location.replace("./../sfe/login.html");
@@ -414,8 +414,8 @@ class BaseComponentController {
         $log.info("Component Logout");
         let user = this.getUser();
         if (dologout) {
-            this.dataService.deleteLoggedInUsers(user.getLoginId(), user.getBusinessUnit(), true);
-            this.dataService.logout(user.getLoginId(), user.getBusinessUnit(), user.getLoginSessionID(), true);
+            this.angularDataService.deleteLoggedInUsers(user.getLoginId(), user.getBusinessUnit(), true);
+            this.angularDataService.logout(user.getLoginId(), user.getBusinessUnit(), user.getLoginSessionID(), true);
             if (this && this.userData && this.userData.samlUser) {
                 this.samlUserLogout();
             }
@@ -453,6 +453,37 @@ class BaseComponentController {
     saveUILayout(params: SaveLayoutRequestDTO) {
         return firstValueFrom(this.tipSharedService.angularDataService.saveUILayout(params)).then(result => result.body);
     }
+
+    //Grid stuff
+    onGridConfigDeleteClick(gridContainer, confirm, pageScope, gridColumns) {
+        let self = pageScope;
+        hideModal('#' + gridContainer + 'DeletePrompt');
+        if (!confirm &&  self.gridConfigList[gridContainer].length > 0 && self.selectedGridLayoutConfig[gridContainer] && self.selectedGridLayoutConfig[gridContainer].configPk) {
+            this.warningMessage = this.vari[0].DELETE_CONFIG_WARN;
+            showModal('#' + gridContainer + 'DeletePrompt');
+            this.selectedGridColumnsWithOriginalOrder = gridColumns;
+            return;
+        }
+        if (self.selectedGridLayoutConfig[gridContainer] && self.selectedGridLayoutConfig[gridContainer].configPk && !self.selectedGridLayoutConfig[gridContainer].canEdit && self.gridConfigList[gridContainer].length > 0) {
+            $log.warn('You can not delete this public config.');
+            this.warningMessage = this.lang.CAN_NOT_DELETE_WARN;
+            showModal('#' + gridContainer + 'Warn');
+            return;
+        }
+        if (self.selectedGridLayoutConfig[gridContainer] && self.selectedGridLayoutConfig[gridContainer].configPk) {
+            self.angularDataService.deleteGridLayoutCofig(self.selectedGridLayoutConfig[gridContainer].configPk).then(result => {
+                if (!result.data.message) {
+                    self.gridConfigList[gridContainer] = self.gridConfigList[gridContainer].filter(function (el) {
+                        return el.value !== self.selectedGridLayoutConfig[gridContainer].configPk;
+                    });
+                    self.selectBoxInstance[gridContainer].option("items", self.gridConfigList[gridContainer]);
+                    delete self.configListMap[gridContainer][self.selectedGridLayoutConfig[gridContainer].configPk];
+                    self.mapSecurityGroupAndSelectGridLayoutConfig(gridContainer);
+                    self.restoreOriginalGridConfig(gridContainer);
+                }
+            });
+        }
+    }
 /**
  * @deprecated
  *
@@ -460,6 +491,218 @@ class BaseComponentController {
  */
     isNullOrEmptyZeroAsNotNull(field) {
         return field == undefined || field == null || field === "";
+    }
+
+    restoreOriginalGridConfig(gridContainer) {
+        let dataGrid = getGridInstance(gridContainer);
+        if (!dataGrid) {
+            return;
+        }
+
+        let columns = [];
+        if (this.selectedGridColumnsWithOriginalOrder && this.selectedGridColumnsWithOriginalOrder.length > 0) {
+            columns = this.selectedGridColumnsWithOriginalOrder;
+        } else {
+            columns = dataGrid.option("columns");
+        }
+
+        dataGrid.beginUpdate();
+        dataGrid.clearGrouping();
+        dataGrid.clearSorting();
+        dataGrid.clearFilter();
+
+        let columnSize = columns.length;
+        for (let columnIndex = 0; columnIndex < columnSize; columnIndex++) {
+            dataGrid.columnOption(columns[columnIndex].dataField, "visibleIndex", columnIndex);
+            dataGrid.columnOption(columns[columnIndex].dataField, "visible", true);
+        }
+        let visibleColumns = dataGrid.getVisibleColumns();
+        dataGrid.option().customizeColumns(visibleColumns);
+        dataGrid.option("columns", visibleColumns);
+
+        dataGrid.endUpdate();
+        dataGrid.refresh();
+    }
+
+    onInitializedGridConfigList(gridContainer, genericConfigName, configList, instance) {
+        this.gridConfigList[gridContainer] = configList;
+        this.configListMap[gridContainer] = {};
+        this.angularDataService.getGridLayoutConfigList(this.getUser(), genericConfigName).then(data => {
+            if (data) {
+                this.userData = this.angularDataService.getUser().getUserData();
+                //Create a configuration list to display in dropdown list
+                for (var i = 0; i < data.length; i++) {
+                    this.gridConfigList[gridContainer].push({ "value": data[i].gUserSettingsPk, "text": data[i].configName });
+                }
+                //Create map of grid config list where id is primary key of gUserSettings and value is grid config object
+                this.tempLayoutArray = data;
+                for (let j = 0; j < this.tempLayoutArray.length; j++) {
+                    this.tempLayoutArray[j].ldata = JSON.parse(this.tempLayoutArray[j].ldata);
+                    let canEdit = true;
+                    let secGroupCount = 0;
+                    for (var securityGroup in this.tempLayoutArray[j].securityGroups) {
+                        for (let k = 0; k < this.userData.secGrpToGridConfig.length; k++) {
+                            if (this.tempLayoutArray[j].securityGroups[securityGroup] === this.userData.secGrpToGridConfig[k].securityGroup && this.userData.secGrpToGridConfig[k].alllowMaintainPublicGrid) {
+                                secGroupCount++;
+                            }
+                        }
+                    }
+                    if (this.tempLayoutArray[j].securityGroups && secGroupCount !== this.tempLayoutArray[j].securityGroups.length) {
+                        canEdit = false;
+                    }
+                    this.tempLayoutArray[j].canEdit = canEdit;
+                    this.configListMap[gridContainer][this.tempLayoutArray[j].gUserSettingsPk] = this.tempLayoutArray[j];
+                }
+            }
+        });
+
+        this.selectBoxInstance[gridContainer] = instance;
+        this.mapSecurityGroupAndSelectGridLayoutConfig(gridContainer);
+    }
+
+    mapSecurityGroupAndSelectGridLayoutConfig(gridContainer) {
+        //Create a map of security group associated to login id and mark value to true if grid config applies to that securtiy group
+        this.securityGroups[gridContainer] = {};
+        this.selectedGridLayoutConfig[gridContainer] = {};
+        if (this.userData) {
+            for (let i = 0; i < this.userData.secGrpToGridConfig.length; i++) {
+                if (this.userData.secGrpToGridConfig[i].alllowMaintainPublicGrid) {
+                    let index = this.selectedGridLayoutConfig[gridContainer].securityGroups ? this.selectedGridLayoutConfig[gridContainer].securityGroups.indexOf(this.userData.secGrpToGridConfig[i].securityGroup) : -1;
+                    let isEnabled = (index < 0) ? false : true;
+                    let securityGroup = this.userData.secGrpToGridConfig[i].securityGroup;
+                    this.securityGroups[gridContainer][securityGroup] = isEnabled;
+
+                    //Allow user to select grid config as public if permitted
+                    this.selectedGridLayoutConfig[gridContainer].canEdit = true;
+                }
+            }
+        }
+        this.selectedGridLayoutConfig[gridContainer].hasSecGroups = !angular.equals(this.securityGroups[gridContainer], {});
+    }
+
+    onValueChangedGridConfig(gridContainer, gridInstance, selectedValue) {
+        this.selectedGridLayoutConfig[gridContainer].configPk = this.configListMap[gridContainer][selectedValue].gUserSettingsPk;
+        this.selectedGridLayoutConfig[gridContainer].configName = this.configListMap[gridContainer][selectedValue].configName;
+        this.selectedGridLayoutConfig[gridContainer].isPublic = this.configListMap[gridContainer][selectedValue].isPublic;
+        this.selectedGridLayoutConfig[gridContainer].securityGroups = this.configListMap[gridContainer][selectedValue].securityGroups;
+        this.selectedGridLayoutConfig[gridContainer].canEdit = this.configListMap[gridContainer][selectedValue].canEdit;
+        //Create a map of security group associated to login id and mark value to true if grid config applies to that securtiy group
+        this.securityGroups[gridContainer] = {};
+        for (var i = 0; i < this.userData.securityGroups.length; i++) {
+            if (this.userData.secGrpToGridConfig[i].alllowMaintainPublicGrid) {
+                let index = this.selectedGridLayoutConfig[gridContainer].securityGroups ? this.selectedGridLayoutConfig[gridContainer].securityGroups.indexOf(this.userData.secGrpToGridConfig[i].securityGroup) : -1;
+                let isEnabled = (index < 0) ? false : true;
+                let securityGroup = this.userData.secGrpToGridConfig[i].securityGroup;
+                this.securityGroups[gridContainer][securityGroup] = isEnabled;
+            }
+        }
+        this.selectedGridLayoutConfig[gridContainer].hasSecGroups = !angular.equals(this.securityGroups[gridContainer], {});
+        //Get the grid config from map
+        gridInstance.state(this.configListMap[gridContainer][selectedValue].ldata);
+    }
+
+    saveGridConfigOkClick(confirm, gridContainer, genericConfigName, pageScope, pivot) {
+        hideModal('#' + gridContainer + 'Config');
+        hideModal('#' + gridContainer + 'SavePrompt');
+        let self = pageScope;
+        let overWriteConfigPk = null;
+        for (let config in self.configListMap[gridContainer]) {
+            if (self.configListMap[gridContainer][config].configName === self.selectedGridLayoutConfig[gridContainer].configName) {
+                if (!confirm) {
+                    this.warningMessage = this.lang.CONFIG_OVERWRITE_WARN;
+                    showModal('#' + gridContainer + 'SavePrompt');
+                    return;
+                } else {
+                    if (!self.configListMap[gridContainer][config].canEdit) {
+                        this.warningMessage = this.lang.CAN_NOT_CHANGE_WARN;
+                        showModal('#' + gridContainer + 'Warn');
+                        return;
+                    } else {
+                        overWriteConfigPk = config;
+                    }
+                }
+            }
+        }
+        let gridSetting = {};
+        if (pivot) {
+            gridSetting = pivot.pivotgridfieldchooser.dataSource.state();
+        } else {
+            gridSetting = getGridInstance(gridContainer).state();
+        }
+        //Create list of security group in which grid config is set as public
+        let securityGroups = [];
+        for (var element in self.securityGroups[gridContainer]) {
+            if (self.securityGroups[gridContainer][element]) {
+                securityGroups.push(element);
+            }
+        }
+        if (self.selectedGridLayoutConfig[gridContainer].isPublic && securityGroups.length == 0) {
+            this.warningMessage = this.lang.SELECT_SECURITY_GROUP;
+            showModal('#' + gridContainer + 'Warn');
+            return;
+        }
+        let configPk = self.selectedGridLayoutConfig[gridContainer].configPk || overWriteConfigPk;
+        //Save the settings in database
+        self.angularDataService.updateGridLayoutCofig(self.getUser(), genericConfigName, configPk, self.selectedGridLayoutConfig[gridContainer].configName, gridSetting, self.selectedGridLayoutConfig[gridContainer].isPublic, securityGroups).then(result => {
+            if (!result.data.message && result.data.success) {
+                let newConfig = {
+                    "configName":      self.selectedGridLayoutConfig[gridContainer].configName,
+                    "gUserSettingsPk": result.data.gUserSettingsPk,
+                    "isPublic":        self.selectedGridLayoutConfig[gridContainer].isPublic,
+                    "ldata":           gridSetting,
+                    "canEdit":         self.selectedGridLayoutConfig[gridContainer].canEdit,
+                    "securityGroups":  securityGroups
+                };
+                //Update the map with changed configuration
+                delete self.configListMap[gridContainer][result.data.gUserSettingsPk];
+                self.configListMap[gridContainer][result.data.gUserSettingsPk] = newConfig;
+                self.selectedGridLayoutConfig[gridContainer].configPk = result.data.gUserSettingsPk;
+
+                //If created config is new then add it in dropdown selection list
+                let found = false;
+                for (var elem in self.gridConfigList[gridContainer]) {
+                    if (self.gridConfigList[gridContainer][elem].value === self.selectedGridLayoutConfig[gridContainer].configPk) {
+                        found = true;
+                    }
+                }
+                if (!found) {
+                    self.gridConfigList[gridContainer].push({
+                        "value": self.selectedGridLayoutConfig[gridContainer].configPk,
+                        "text":  self.selectedGridLayoutConfig[gridContainer].configName
+                    });
+                }
+                if (!found || confirm) {
+                    //Update the selectbox datasource
+                    self.selectBoxInstance[gridContainer].option("items", self.gridConfigList[gridContainer]);
+                    //Set current config as active in select box
+                    self.selectBoxInstance[gridContainer].option("value", self.selectedGridLayoutConfig[gridContainer].configPk);
+                }
+            }
+        });
+    }
+
+    flashSelectedGridConfig(gridContainer, pageScope) {
+        let self = pageScope;
+        let newConfig = {
+            "configName":   "",
+            "configPk":     0,
+            "canEdit":      true,
+            "hasSecGroups": true
+        };
+        //Update the map with changed configuration
+        delete self.configListMap[gridContainer][newConfig.configPk];
+        self.configListMap[gridContainer][newConfig.configPk] = newConfig;
+        self.selectedGridLayoutConfig[gridContainer] = angular.copy(newConfig);
+
+        self.gridConfigList[gridContainer] = self.gridConfigList[gridContainer].filter(function(x) {
+            if (x.value !== newConfig.configPk) {
+                return x;
+            }
+        });
+        //Update the selectbox datasource
+        self.selectBoxInstance[gridContainer].option("items", self.gridConfigList[gridContainer]);
+        //Set current config as active in select box
+        self.selectBoxInstance[gridContainer].option("value", self.selectedGridLayoutConfig[gridContainer].configPk);
     }
 
     saveTreeListConfigOkClick(confirm, gridContainer, genericConfigName, pageScope) {
@@ -496,7 +739,7 @@ class BaseComponentController {
             return;
         }
         //Save the settings in database
-        self.dataService.updateGridLayoutCofig(self.getUser(), genericConfigName, self.selectedGridLayoutConfig[gridContainer].configPk, self.selectedGridLayoutConfig[gridContainer].configName, gridSetting, self.selectedGridLayoutConfig[gridContainer].isPublic, securityGroups).then(result => {
+        self.angularDataService.updateGridLayoutCofig(self.getUser(), genericConfigName, self.selectedGridLayoutConfig[gridContainer].configPk, self.selectedGridLayoutConfig[gridContainer].configName, gridSetting, self.selectedGridLayoutConfig[gridContainer].isPublic, securityGroups).then(result => {
             if (!result.data.message && result.data.success) {
                 let newConfig = {
                     "configName":      self.selectedGridLayoutConfig[gridContainer].configName,
@@ -813,7 +1056,7 @@ class BaseComponentController {
                 "rStatus":      'A',
                 "mtsn":         mtsn
             };
-            const result = await firstValueFrom(this.dataService.getMemoText( params ).pipe(map(response => response.body)));
+            const result = await firstValueFrom(this.angularDataService.getMemoText( params ).pipe(map(response => response.body)));
             if(result) {
                 return result
             }
@@ -842,7 +1085,7 @@ class BaseComponentController {
             copyAttachmentsDTO.copyToAttachmentDTO.businessUnit = destBusinessUnit;
             copyAttachmentsDTO.copyToAttachmentDTO.attachmentGrp = 0;
 
-            const result = await firstValueFrom(this.dataService.copyAttachments( copyAttachmentsDTO ));
+            const result = await firstValueFrom(this.angularDataService.copyAttachments( copyAttachmentsDTO ));
             if(result) {
                 return result
             }
@@ -897,19 +1140,19 @@ class BaseComponentController {
 
     updateLanguageListener() {
         this.subscribeToEventQueueService(this.appDomain, 'UPDATE_LANG', () => {
-            this.vari = this.dataService.returnLanguage();
+            this.vari = this.angularDataService.returnLanguage();
         });
     }
 
     updateUserData(BU) {
 
-        // let userDatas = this.dataService.getUser().getUserData();
+        // let userDatas = this.angularDataService.getUser().getUserData();
         // userDatas.businessUnit = BU;
-        // this.dataService.getDefaultVNumbers().then(data => {
+        // this.angularDataService.getDefaultVNumbers().then(data => {
         //     $log.info("vnumbers: " + data.data.vnumbers);
         //     userDatas.suppliers = data.data.vnumbers;
         // });
-        // console.log("Updated User Data", this.dataService.getUser().getUserData());
+        // console.log("Updated User Data", this.angularDataService.getUser().getUserData());
         // MYSCOPE.get(this).$broadcast('CLEANGRID');
     }
 
@@ -959,7 +1202,7 @@ class BaseComponentController {
             "lockSN":       sn,
             "moduleCode":   moduleCode
         };
-        return firstValueFrom(this.dataService.recordLockStatus(params).pipe(map(response => response.body)));
+        return firstValueFrom(this.angularDataService.recordLockStatus(params).pipe(map(response => response.body)));
     }
 
     handleRecordLockForSameUserOnNotificationArrived(data, moduleCode, {
@@ -1124,7 +1367,7 @@ class BaseComponentController {
                 "loginId":      whoResp,
                 "businessUnit": businessUnit
             };
-            const result = await firstValueFrom(this.dataService.checkWhoRespInternal(params));
+            const result = await firstValueFrom(this.angularDataService.checkWhoRespInternal(params));
             if (result) {
                 let isValid = this.userData.suppliers.indexOf(supplier) > -1;
                 if (isValid && siteCodeEnabled == 'T') {

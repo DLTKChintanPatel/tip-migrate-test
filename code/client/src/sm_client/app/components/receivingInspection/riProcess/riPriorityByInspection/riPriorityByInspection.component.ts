@@ -2,7 +2,7 @@
 'use strict';
 import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import DataService from '../../../../common/dataservice/dataService';
+import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 
 import {UIRouter} from '@uirouter/angular';
 import {RiPriorityByInspectionService} from './riPriorityByInspection.service';
@@ -18,7 +18,7 @@ import { CODE_MAINTENANCE_TABS, DOMAIN_EVENT_TYPES, MESSAGE_DIALOG_BOX } from '.
   })
 export class RiPriorityByInspection extends BaseComponentController implements OnInit, OnDestroy{
     riPriorityByInspectionService: RiPriorityByInspectionService;
-    dataService: DataService;
+    angularDataService: AngularDataService;
     vari: any[];
     domain: RiPriorityByInspectionDomain;
     messageDialogBoxService: MessageDialogBoxService;
@@ -26,17 +26,17 @@ export class RiPriorityByInspection extends BaseComponentController implements O
 	@ViewChild(GenericCodeMaintenanceHeaderButtonRowComponent) headerButtonRowComponent: GenericCodeMaintenanceHeaderButtonRowComponent;
 
     fromEscalation?: boolean = false;
-    constructor(riPriorityByInspectionService: RiPriorityByInspectionService, dataService: DataService,
+    constructor(riPriorityByInspectionService: RiPriorityByInspectionService, angularDataService: AngularDataService,
         riPriorityByInspectionDomain: RiPriorityByInspectionDomain, messageDialogBoxService: MessageDialogBoxService,
         uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("riPriorityByInspection", dataService, uiRouter, riPriorityByInspectionDomain, tipSharedService);
+        super("riPriorityByInspection", angularDataService, uiRouter, riPriorityByInspectionDomain, tipSharedService);
 
         this.domain = riPriorityByInspectionDomain;
-        this.dataService = dataService;
+        this.angularDataService = angularDataService;
         this.messageDialogBoxService = messageDialogBoxService;
-        this.userData = this.dataService.getUser().getUserData();
+        this.userData = this.angularDataService.getUser().getUserData();
         this.riPriorityByInspectionService = riPriorityByInspectionService;
-        this.vari = this.dataService.returnLanguage();
+        this.vari = this.angularDataService.returnLanguage();
         this.uiRouter = uiRouter;
     }
 

@@ -145,7 +145,7 @@ export class TcmTransactionInComponent extends BaseComponentController implement
     constructor(private tcmTransactionInService: TcmTransactionInService,
         public domain: TcmTransactionInDomain,
         public tipSharedService: TipSharedService) {
-        super('tcmTransactionIn', tipSharedService.dataService, tipSharedService.uiRouter, domain, tipSharedService);
+        super('tcmTransactionIn', tipSharedService.angularDataService, tipSharedService.uiRouter, domain, tipSharedService);
     }
 
     ngOnInit(): void {
@@ -154,8 +154,8 @@ export class TcmTransactionInComponent extends BaseComponentController implement
         if (!this.vari) {
             this.initLanguage();
         }
-        this.workOrderMRUValues = this.tipSharedService.dataService.getMRUList("workOrderMRU");
-        this.storageLocMRUValues = this.tipSharedService.dataService.getMRUList("storageLocMRU");
+        this.workOrderMRUValues = this.tipSharedService.angularDataService.getMRUList("workOrderMRU");
+        this.storageLocMRUValues = this.tipSharedService.angularDataService.getMRUList("storageLocMRU");
         this.nextId = 1;
         this.transactionGridData = [];
         this.gridListContainer = this.enums.TCM_TRANSACTION_IN_GRID_CONTAINER;
@@ -175,7 +175,7 @@ export class TcmTransactionInComponent extends BaseComponentController implement
     }
     
     ngAfterViewInit(): void {
-        this.transactionInGridHelper = new GridHelper(this.dataService, this.gridListContainer, this.gridListGenericName, this.tcmTransactionInGridComponent.getGridInstance());
+        this.transactionInGridHelper = new GridHelper(this.angularDataService, this.gridListContainer, this.gridListGenericName, this.tcmTransactionInGridComponent.getGridInstance());
         this.gridListConfig = this.getListGridConfig();
         this.initAttachmentBars();
 
@@ -525,7 +525,7 @@ export class TcmTransactionInComponent extends BaseComponentController implement
 
     submitTransactions(validateAssetNumber = true) {
         if (this.currentRecord.toolNum) {
-            this.tipSharedService.dataService.addMRUEntry('storageLocMRU', this.currentRecord.toolNum);
+            this.tipSharedService.angularDataService.addMRUEntry('storageLocMRU', this.currentRecord.toolNum);
         }
         if (!this.validateTransactionStatus()) {
             return;
@@ -664,7 +664,7 @@ export class TcmTransactionInComponent extends BaseComponentController implement
                     }, 0);
                 } else if (this.currentRecord.transactionType == 'WorkOrder' && fieldName == 'workOrder') {
                     if (this.currentRecord.workOrder) {
-                        this.tipSharedService.dataService.addMRUEntry('workOrderMRU', this.currentRecord.workOrder);
+                        this.tipSharedService.angularDataService.addMRUEntry('workOrderMRU', this.currentRecord.workOrder);
                     }
                     this.reloadForWorkOrder();
                 }

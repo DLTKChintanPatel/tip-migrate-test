@@ -1,6 +1,5 @@
 import { Component, ElementRef, EventEmitter, Input, OnInit, Output, ViewChild } from '@angular/core';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
-import DataService from 'src/sm_client/app/common/dataservice/dataService';
 import { AmProcessReportDTO } from 'src/sm_client/app/common/dataservice/dto/amProcessReportDTO.model';
 import { BaseReportDTO } from 'src/sm_client/app/common/dataservice/dto/baseReportDTO.model';
 import { CaReportRequestDTO } from 'src/sm_client/app/common/dataservice/dto/caReportRequestDTO.model';
@@ -46,9 +45,8 @@ export class TipEmailReportComponent implements OnInit {
   private emailClassAndParams: EmailClassParamsType;
 
   constructor(private angularDataService: AngularDataService,
-    private messageDialogBoxService: MessageDialogBoxService,
-    private dataService: DataService) {
-    this.userData = this.dataService.getUser().getUserData();
+    private messageDialogBoxService: MessageDialogBoxService) {
+    this.userData = this.angularDataService.getUser().getUserData();
   }
 
   ngOnInit(): void {

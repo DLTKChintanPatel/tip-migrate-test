@@ -114,7 +114,7 @@ export class GenericHistory implements AfterViewInit {
                     e.component.selectRowsByIndexes([0]);
                 }
             }
-            this.tipSharedService.dataService.hideLoadPanel();
+            this.tipSharedService.angularDataService.hideLoadPanel();
         };
         gridConfig.onSelectionChanged = ( e ) => {
             $log.info( 'onSelectionChanged', e );

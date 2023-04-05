@@ -17,13 +17,13 @@ export class ProcedureToCommonRelationCommonController extends BaseComponentCont
     domain: ProcedureToCommonRelationDomain;
 
     constructor(name: string, procedureToCommonRelationService: any, procedureToCommonRelationDomain: ProcedureToCommonRelationDomain, tipSharedService: TipSharedService) {
-        super(name, tipSharedService.dataService, tipSharedService.uiRouter, procedureToCommonRelationDomain, tipSharedService);
+        super(name, tipSharedService.angularDataService, tipSharedService.uiRouter, procedureToCommonRelationDomain, tipSharedService);
         this.domain = procedureToCommonRelationDomain;
         this.procedureToCommonRelationService = procedureToCommonRelationService;
-        this.dataService = tipSharedService.dataService;
+        this.angularDataService = tipSharedService.angularDataService;
         this.uiRouter = tipSharedService.uiRouter;
         this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
-        this.vari = this.dataService.languageObject;
+        this.vari = this.angularDataService.languageObject;
     }
     
    getProcedureCodeRelData(procedureData: GtCommCodeReponseDTO) {

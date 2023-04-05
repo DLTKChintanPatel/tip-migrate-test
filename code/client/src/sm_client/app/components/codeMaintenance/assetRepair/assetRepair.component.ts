@@ -3,7 +3,7 @@
 import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import BaseComponentController from '../../baseComponent.controller';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import DataService from '../../../common/dataservice/dataService';
+import { AngularDataService } from '../../../common/dataservice/angularDataService.service';
 import {UIRouter} from '@uirouter/angular';
 import {AssetRepairService} from './assetRepair.service';
 import {AssetRepairDomain} from './assetRepair.domain';
@@ -21,22 +21,22 @@ import { dateToFrmtDate } from 'src/sm_client/app/utils/dateUtils';
 
 export class AssetRepair extends BaseComponentController implements OnInit, OnDestroy{
     assetRepairService: AssetRepairService;
-    dataService: DataService;
+    angularDataService: AngularDataService;
     vari: any[];
     domain: AssetRepairDomain;
     messageDialogBoxService: MessageDialogBoxService;
     uiRouter: UIRouter;
 	@ViewChild(GenericCodeMaintenanceHeaderButtonRowComponent) headerButtonRowComponent: GenericCodeMaintenanceHeaderButtonRowComponent;
 
-    constructor(assetRepairService: AssetRepairService, dataService: DataService, assetRepairDomain: AssetRepairDomain, messageDialogBoxService: MessageDialogBoxService,
+    constructor(assetRepairService: AssetRepairService, angularDataService: AngularDataService, assetRepairDomain: AssetRepairDomain, messageDialogBoxService: MessageDialogBoxService,
         uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super('assetRepair', dataService, uiRouter, assetRepairDomain, tipSharedService);
+        super('assetRepair', angularDataService, uiRouter, assetRepairDomain, tipSharedService);
         this.domain = assetRepairDomain;
-        this.dataService = dataService;
+        this.angularDataService = angularDataService;
         this.messageDialogBoxService = messageDialogBoxService;
-        this.userData = this.dataService.getUser().getUserData();
+        this.userData = this.angularDataService.getUser().getUserData();
         this.assetRepairService = assetRepairService;
-        this.vari = this.dataService.returnLanguage();
+        this.vari = this.angularDataService.returnLanguage();
         this.uiRouter = uiRouter;
         if (!tipSharedService.stateInfoService.getPreviousState().includes("app.assetrepair")) {
             this.domain.clear();

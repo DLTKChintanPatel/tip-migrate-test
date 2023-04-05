@@ -123,7 +123,7 @@ export class CaCauseCorrectiveActionComponent extends CorrectiveActionCommonCont
 		this.caPwadmin = this.domain.getCaPwadmin();
 		this.caRecord = this.caData.caResults;
 		this.caTypeDomain = caTypeDomain;
-        this.dataService = tipSharedService.angularDataService;
+        this.angularDataService = tipSharedService.angularDataService;
 		this.userData = this.tipSharedService.angularDataService.getUser().getUserData();
 		this.internalUser = (this.userData.restrictSupplier == null ? true : false);
 		this.caLineItem = {};
@@ -2272,7 +2272,7 @@ export class CaCauseCorrectiveActionComponent extends CorrectiveActionCommonCont
             copyAttachmentsDTO.copyToAttachmentDTO.businessUnit = this.causeAttachSettings.businessUnit;
             copyAttachmentsDTO.copyToAttachmentDTO.attachmentGrp = this.causeAttachSettings.attachmentGrp;
 
-            this.dataService.copyAttachments( copyAttachmentsDTO )
+            this.angularDataService.copyAttachments( copyAttachmentsDTO )
                 .then( result => {
                     this.caLineItem.attachGrpCause = this.causeAttachSettings.attachmentGrp = result.data;
                     this.caLineItem.isCauseAttachmentRevised = 'T';

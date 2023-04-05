@@ -62,7 +62,7 @@ export class ApprovalGroupListComponent extends ApprovalGroupCommonController im
         this.domain.deleteDisable = true;
         this.domain.saveDataDisable = true;
         this.subscribeToEventQueueService(this.tipSharedService.appDomain, 'LANGUAGE_READY',  ( event ) => {
-            this.vari = this.dataService.returnLanguage();
+            this.vari = this.angularDataService.returnLanguage();
             this.approvalGroupListGridConfig = this.listGetGridConfig();
         });
         this.mapSource = new DataSource({

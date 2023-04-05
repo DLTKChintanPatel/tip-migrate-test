@@ -5,7 +5,7 @@ import { Component, OnInit, OnDestroy, AfterViewInit, Inject, ViewChild } from '
 import { UIRouter } from '@uirouter/angular';
 
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import DataService from '../../../../common/dataservice/dataService';
+import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import { CustomerTypeDomain } from '../customerType.domain';
 import { CustomerTypeCommonController } from '../customerTypeCommon.controller';
@@ -23,7 +23,7 @@ import { GRID_CONTAINERS_GENERIC_NAMES } from '../../../common/enums-angular';
 
 export class CustomerTypeList extends CustomerTypeCommonController implements OnInit, OnDestroy, AfterViewInit {
     customerTypeListService: CustomerTypeListService;
-    dataService: DataService;
+    angularDataService: AngularDataService;
     domain: CustomerTypeDomain;
     messageDialogBoxService: MessageDialogBoxService;
     uiRouter: UIRouter;
@@ -35,17 +35,17 @@ export class CustomerTypeList extends CustomerTypeCommonController implements On
     customerTypeGridDataSource: TipGridDataSource<any>;
     customerTypeGridHelper: GridHelper;
     @ViewChild(GridComponent) dataGrid: GridComponent;
-    constructor(customerTypeListService: CustomerTypeListService, dataService: DataService,
+    constructor(customerTypeListService: CustomerTypeListService, angularDataService: AngularDataService,
         customerTypeDomain: CustomerTypeDomain, messageDialogBoxService: MessageDialogBoxService,
         uiRouter: UIRouter, tipSharedService: TipSharedService) {
-        super('customerTypeList', dataService, uiRouter, customerTypeDomain, tipSharedService);
+        super('customerTypeList', angularDataService, uiRouter, customerTypeDomain, tipSharedService);
         
         this.customerTypeListService = customerTypeListService;
-        this.dataService = dataService;
+        this.angularDataService = angularDataService;
         this.domain = customerTypeDomain;
         this.messageDialogBoxService = messageDialogBoxService;
         this.uiRouter = uiRouter;
-        this.vari = this.dataService.languageObject;
+        this.vari = this.angularDataService.languageObject;
 
         this.customerTypeListGridContainer = GRID_CONTAINERS_GENERIC_NAMES.CH_CUSTOMER_TYPE_LIST_GRID_CONTAINER;
         this.customerTypeListGridGenericName = GRID_CONTAINERS_GENERIC_NAMES.CH_CUSTOMER_TYPE_LIST_GRID_GENERIC_NAME;
@@ -64,7 +64,7 @@ export class CustomerTypeList extends CustomerTypeCommonController implements On
 
     ngAfterViewInit(): void {
         this.domain.dataGrid = this.dataGrid;
-        this.customerTypeGridHelper = new GridHelper(this.dataService, this.customerTypeListGridContainer, this.customerTypeListGridGenericName, this.dataGrid.getGridInstance());
+        this.customerTypeGridHelper = new GridHelper(this.angularDataService, this.customerTypeListGridContainer, this.customerTypeListGridGenericName, this.dataGrid.getGridInstance());
         this.customerTypeGridDataSource = new TipGridDataSource(
             this.domain.getOriginalGridData.bind(this.domain),
             this.domain.getCurrentGridResults.bind(this.domain),

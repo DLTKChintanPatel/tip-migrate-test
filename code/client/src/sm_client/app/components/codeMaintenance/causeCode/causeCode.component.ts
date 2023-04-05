@@ -3,7 +3,7 @@
 import $log from 'hlog';
 import { Component, Inject, OnDestroy, OnInit } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import DataService from '../../../common/dataservice/dataService';
+import { AngularDataService } from '../../../common/dataservice/angularDataService.service';
 
 import {UIRouter} from '@uirouter/angular';
 import {CauseCodeService} from './causeCode.service';
@@ -22,21 +22,21 @@ import { InterfaceProfileRequestDTO } from 'src/sm_client/app/common/dataservice
   })
 export class CauseCode extends CauseCodeCommonController implements OnInit, OnDestroy{
     domain : CauseCodeDomain;
-    dataService : DataService;
+    angularDataService : AngularDataService;
     causeCodeService : CauseCodeService;
     vari : any[];
     messageDialogBoxService : MessageDialogBoxService;
     uiRouter : UIRouter;
 
-    constructor(causeCodeService: CauseCodeService, dataService: DataService,
+    constructor(causeCodeService: CauseCodeService, angularDataService: AngularDataService,
         causeCodeDomain: CauseCodeDomain, messageDialogBoxService: MessageDialogBoxService,
         uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("causeCode", dataService, uiRouter, causeCodeDomain, tipSharedService);
+        super("causeCode", angularDataService, uiRouter, causeCodeDomain, tipSharedService);
         this.domain = causeCodeDomain;
-        this.dataService = dataService;
+        this.angularDataService = angularDataService;
         this.causeCodeService = causeCodeService;
-        this.userData = this.dataService.getUser().getUserData();
-        this.vari = this.dataService.returnLanguage();
+        this.userData = this.angularDataService.getUser().getUserData();
+        this.vari = this.angularDataService.returnLanguage();
         this.messageDialogBoxService = messageDialogBoxService;
         this.uiRouter = uiRouter;
 

@@ -135,7 +135,7 @@ export class GtMasterGridViewComponent extends GtMasterCommonController implemen
             "addCol":       this.domain.addCol
         };
 
-        this.partNumberMRUValues = this.tipSharedService.dataService.getMRUList("partNumberMRU");
+        this.partNumberMRUValues = this.tipSharedService.angularDataService.getMRUList("partNumberMRU");
         this.routingListGridData = [];
         if (this.domain.originalGridData) {
             this.routingListGridData = this.domain.originalGridData;
@@ -391,7 +391,7 @@ export class GtMasterGridViewComponent extends GtMasterCommonController implemen
 
     massUpdateClickOk() {
         if (this.massUpdatePartNumber) {
-            this.tipSharedService.dataService.addMRUEntry('partNumberMRU', this.massUpdatePartNumber);
+            this.tipSharedService.angularDataService.addMRUEntry('partNumberMRU', this.massUpdatePartNumber);
         }
         let params: GTMasterMassUpdateRequestDTO = {
             "selectedGtMasters": this.selectedGtMasters ? this.selectedGtMasters.map(gtMasters => {

@@ -4,7 +4,7 @@ import { Component, Inject, OnDestroy, OnInit } from '@angular/core';
 import $log from 'hlog';
 import { ApprRejectCommonController } from './apprRejectCommon.controller'
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import DataService from '../../../common/dataservice/dataService';
+import { AngularDataService } from '../../../common/dataservice/angularDataService.service';
 import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
 import {UIRouter} from '@uirouter/angular';
 import  { ApprRejectService } from './apprReject.service'
@@ -18,20 +18,20 @@ import lodash from "lodash"
  export class ApprReject extends ApprRejectCommonController implements OnInit, OnDestroy {
    
     domain: ApprRejectDomain;
-    dataService: DataService;
+    angularDataService: AngularDataService;
     vari: any[];
     messageDialogBoxService: MessageDialogBoxService;
     uiRouter: UIRouter;
     userData: any;
     apprRejectService: ApprRejectService;
    
-    constructor(apprRejectService: ApprRejectService, dataService: DataService, apprRejectDomain: ApprRejectDomain, messageDialogBoxService: MessageDialogBoxService, uiRouter: UIRouter, tipSharedService: TipSharedService) {
-        super('apprReject', dataService, uiRouter, apprRejectDomain, tipSharedService);
+    constructor(apprRejectService: ApprRejectService, angularDataService: AngularDataService, apprRejectDomain: ApprRejectDomain, messageDialogBoxService: MessageDialogBoxService, uiRouter: UIRouter, tipSharedService: TipSharedService) {
+        super('apprReject', angularDataService, uiRouter, apprRejectDomain, tipSharedService);
         this.domain = apprRejectDomain;
-        this.dataService = dataService;
-        this.userData = this.dataService.getUser().getUserData();
+        this.angularDataService = angularDataService;
+        this.userData = this.angularDataService.getUser().getUserData();
         this.apprRejectService = apprRejectService;
-        this.vari = this.dataService.returnLanguage();
+        this.vari = this.angularDataService.returnLanguage();
         this.messageDialogBoxService = messageDialogBoxService;
 
         super.activate();
@@ -39,7 +39,7 @@ import lodash from "lodash"
 
        
         this.subscribeToEventQueueService(tipSharedService.appDomain, 'UPDATE_LANG', () => {
-            this.vari = this.dataService.returnLanguage();
+            this.vari = this.angularDataService.returnLanguage();
         });
     }
 
@@ -100,7 +100,7 @@ import lodash from "lodash"
         };
         params.apprReject.rStatus = rStatus;
 
-        this.dataService.updateSaveApprReject( params )
+        this.angularDataService.updateSaveApprReject( params )
             .then( data => {
                 $log.info( 'apprReject: ', data );
                 if ( data.data.message ) {

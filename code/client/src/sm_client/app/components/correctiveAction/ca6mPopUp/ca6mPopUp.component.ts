@@ -2,7 +2,7 @@ import { CaLineItem } from './../correctiveActionCommon.controller';
 import { ExtendedCaRecord } from './../correctiveAction.domain';
 import { AfterViewInit, Component, OnInit, ViewChild, Input } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import DataService from 'src/sm_client/app/common/dataservice/dataService';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { TipTreeListComponent } from '../../tipBasicComponents/tip-tree-list/tip-tree-list.component';
 import { GRID_CONTAINERS_GENERIC_NAMES } from '../../common/enums-angular';
 import Enums from '../../common/enums';
@@ -21,7 +21,7 @@ import { AngularDataService } from 'src/sm_client/app/common/dataservice/angular
 })
 export class Ca6mPopUpComponent implements OnInit, AfterViewInit {
     @Input() lang: any;
-    dataService: AngularDataService;
+    angularDataService: AngularDataService;
     userData: any;
     vari: any[];
     enums: Enums;
@@ -55,7 +55,7 @@ export class Ca6mPopUpComponent implements OnInit, AfterViewInit {
     @ViewChild('ca6mPopUpAddCodesGridTree') popUpAddCodesGridTreeListComponent: TipTreeListComponent;   
     
     constructor(public ca6mPopUpService: Ca6mPopUpService, public tipSharedService: TipSharedService) {   
-        this.dataService = tipSharedService.angularDataService;
+        this.angularDataService = tipSharedService.angularDataService;
         this.name = 'ca6mPopUp';
 
         this.enums = new Enums();
@@ -64,8 +64,8 @@ export class Ca6mPopUpComponent implements OnInit, AfterViewInit {
     }
     
     ngOnInit(): void {
-        this.userData = this.dataService.getUser().getUserData();
-        this.vari = this.dataService.returnLanguage();
+        this.userData = this.angularDataService.getUser().getUserData();
+        this.vari = this.angularDataService.returnLanguage();
         this.initialize();
     }
     

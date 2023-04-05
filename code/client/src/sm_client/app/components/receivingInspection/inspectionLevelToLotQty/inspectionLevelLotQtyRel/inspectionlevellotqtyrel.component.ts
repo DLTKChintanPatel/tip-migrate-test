@@ -1,7 +1,7 @@
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
 import { UIRouter } from "@uirouter/core";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
-import DataService from "src/sm_client/app/common/dataservice/dataService";
+import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
 import $log from 'hlog';
 import { InspectionLevelToLotQtyCommonController } from "../inspectionLevelToLotQtyCommon.controller";
 import { InspectionLevelToLotQtyDomain } from "../inspectionLevelToLotQty.domain";
@@ -23,7 +23,7 @@ import { GetInspToLotQtyListRequestDTO } from "src/sm_client/app/common/dataserv
 
 export class Inspectionlevellotqtyrel extends InspectionLevelToLotQtyCommonController implements OnInit, OnDestroy, AfterViewInit{
     inspectionLevelLotQtyRelService: InspectionlevellotqtyrelService;
-    dataService: DataService;
+    angularDataService: AngularDataService;
     domain: InspectionLevelToLotQtyDomain;
     messageDialogBoxService: MessageDialogBoxService;
     uiRouter: UIRouter;
@@ -43,15 +43,15 @@ export class Inspectionlevellotqtyrel extends InspectionLevelToLotQtyCommonContr
     isFilteredOrSorted: any;
     mapSource: any;
 
-    constructor(inspectionLevelLotQtyRelService: InspectionlevellotqtyrelService, dataService: DataService, inspectionLevelToLotQtyDomain: InspectionLevelToLotQtyDomain,
+    constructor(inspectionLevelLotQtyRelService: InspectionlevellotqtyrelService, angularDataService: AngularDataService, inspectionLevelToLotQtyDomain: InspectionLevelToLotQtyDomain,
                 messageDialogBoxService: MessageDialogBoxService, uiRouter: UIRouter, tipSharedService: TipSharedService) {
-        super("inspectionlevellotqtyrel", dataService, uiRouter, inspectionLevelToLotQtyDomain, tipSharedService);
+        super("inspectionlevellotqtyrel", angularDataService, uiRouter, inspectionLevelToLotQtyDomain, tipSharedService);
         this.inspectionLevelLotQtyRelService = inspectionLevelLotQtyRelService;
-        this.dataService = dataService;
+        this.angularDataService = angularDataService;
         this.domain = inspectionLevelToLotQtyDomain;
         this.messageDialogBoxService = messageDialogBoxService;
         this.uiRouter = uiRouter;
-        this.vari = this.dataService.languageObject;
+        this.vari = this.angularDataService.languageObject;
     }
 
     ngOnInit(): void {
@@ -69,7 +69,7 @@ export class Inspectionlevellotqtyrel extends InspectionLevelToLotQtyCommonContr
 
     ngAfterViewInit(): void {
         let self = this;
-        this.gridHelper = new GridHelper(this.dataService, this.inspectionLevelLotQtyRelListGridContainer, this.inspectionLevelLotQtyRelListGenericName, this.dataGrid.getGridInstance());
+        this.gridHelper = new GridHelper(this.angularDataService, this.inspectionLevelLotQtyRelListGridContainer, this.inspectionLevelLotQtyRelListGenericName, this.dataGrid.getGridInstance());
         this.inspectionLevelLotQtyRelListGridConfig = this.getLotQtyRelCurrentGridConfig();
         this.loadLotQtyRelList();
         this.subscribeToEventQueueService(this.domain, 'INSPECTION_LEVEL_RECORD_CHANGED', ()=> {

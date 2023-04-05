@@ -7,7 +7,7 @@ import BaseComponentController from '../../../baseComponent.controller';
 import { UIRouter } from '@uirouter/angular';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { IpLotCertificationLetterService } from './ipLotCertificationLetter.service';
-import DataService from '../../../../common/dataservice/dataService';
+import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import { IpRecordRequestDTO } from '../../../../common/dataservice/dto/ipRecordRequestDTO.model';
 import { isNullOrEmpty } from '../../../../utils/objectUtils';
@@ -25,15 +25,15 @@ export class IpLotCertificationLetter extends BaseComponentController implements
 
     @ViewChild(TipDownloadFileComponent) tipDownloadReportComponent: TipDownloadFileComponent;
 
-    constructor(ipLotCertificationLetterService: IpLotCertificationLetterService, dataService: DataService, 
+    constructor(ipLotCertificationLetterService: IpLotCertificationLetterService, angularDataService: AngularDataService, 
         messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("iplotcertificationletter", dataService, uiRouter, null, tipSharedService);
+        super("iplotcertificationletter", angularDataService, uiRouter, null, tipSharedService);
           
-        this.dataService = dataService;
+        this.angularDataService = angularDataService;
         this.ipLotCertificationLetterService = ipLotCertificationLetterService;
         this.messageDialogBoxService = messageDialogBoxService;
-        this.userData = this.dataService.getUser().getUserData();
-        this.vari = this.dataService.returnLanguage();
+        this.userData = this.angularDataService.getUser().getUserData();
+        this.vari = this.angularDataService.returnLanguage();
         let self = this;
     }
 

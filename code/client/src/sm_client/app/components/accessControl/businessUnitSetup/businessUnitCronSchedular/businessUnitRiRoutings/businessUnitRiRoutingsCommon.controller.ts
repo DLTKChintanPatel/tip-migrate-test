@@ -22,7 +22,7 @@ export class BusinessUnitRiRoutingsCommonController extends BaseComponentControl
     constructor(name: string,public  businessUnitRiRoutingsService: BusinessUnitRiRoutingsService,
         public domain: BusinessUnitRiRoutingsDomain,public businessSetupDomain: BusinessUnitSetupDomain,
         tipSharedService: TipSharedService) {
-        super(name, tipSharedService.dataService, tipSharedService.uiRouter, domain, tipSharedService);
+        super(name, tipSharedService.angularDataService, tipSharedService.uiRouter, domain, tipSharedService);
 
     }
 

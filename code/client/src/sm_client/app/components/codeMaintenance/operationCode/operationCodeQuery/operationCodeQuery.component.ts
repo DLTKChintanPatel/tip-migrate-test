@@ -4,7 +4,7 @@
 import $log from 'hlog';
 import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import DataService from '../../../../common/dataservice/dataService';
+import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import lodash from 'lodash';
 import {any, UIRouter} from '@uirouter/angular';
 
@@ -30,7 +30,7 @@ import { GenericCodeMaintenanceFormViewComponent } from '../../genericCodeMainte
 export class OperationCodeQueryComponent extends BaseComponentController implements OnInit, OnDestroy {
 
     operationCodeQueryService : OperationCodeQueryService;
-    dataService : DataService;
+    angularDataService : AngularDataService;
     vari : any[];
     domain : OperationCodeDomain;
     messageDialogBoxService : MessageDialogBoxService;
@@ -95,8 +95,8 @@ export class OperationCodeQueryComponent extends BaseComponentController impleme
     nmpOptions: { id: string; name: any; }[];
     
 
-    constructor(operationCodeQueryService : OperationCodeQueryService, dataService : DataService, operationcodedomain : OperationCodeDomain, messageDialogBoxService : MessageDialogBoxService, uiRouter: UIRouter, tipSharedService: TipSharedService, angularDataService : AngularDataService ) {
-        super("operationCodeQuery", dataService, uiRouter, operationcodedomain,  tipSharedService);
+    constructor(operationCodeQueryService : OperationCodeQueryService, angularDataService : AngularDataService, operationcodedomain : OperationCodeDomain, messageDialogBoxService : MessageDialogBoxService, uiRouter: UIRouter, tipSharedService: TipSharedService, angularDataService : AngularDataService ) {
+        super("operationCodeQuery", angularDataService, uiRouter, operationcodedomain,  tipSharedService);
         super.activate();
         this.operationCodeQueryService = operationCodeQueryService;
       //  this.dataSegmentService = datasegmentservice;

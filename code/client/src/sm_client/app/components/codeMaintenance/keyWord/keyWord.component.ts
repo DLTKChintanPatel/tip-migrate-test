@@ -2,7 +2,7 @@
 'use strict';
 import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import DataService from '../../../common/dataservice/dataService';
+import { AngularDataService } from '../../../common/dataservice/angularDataService.service';
 
 import {UIRouter} from '@uirouter/angular';
 import {KeyWordService} from './keyWord.service';
@@ -19,24 +19,24 @@ import {KeywordRequestDTO} from "../../../common/dataservice/dto/keywordRequestD
   })
 export class KeyWord extends BaseComponentController implements OnInit, OnDestroy{
     keyWordService: KeyWordService;
-    dataService: DataService;
+    angularDataService: AngularDataService;
     vari: any[];
     domain: KeyWordDomain;
     messageDialogBoxService: MessageDialogBoxService;
     uiRouter: UIRouter;
 	@ViewChild(GenericCodeMaintenanceHeaderButtonRowComponent) headerButtonRowComponent: GenericCodeMaintenanceHeaderButtonRowComponent;
 
-    constructor(keyWordService: KeyWordService, dataService: DataService,
+    constructor(keyWordService: KeyWordService, angularDataService: AngularDataService,
         keyWordDomain: KeyWordDomain, messageDialogBoxService: MessageDialogBoxService,
         uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("keyWord", dataService, uiRouter, keyWordDomain, tipSharedService);
+        super("keyWord", angularDataService, uiRouter, keyWordDomain, tipSharedService);
 
         this.domain = keyWordDomain;
-        this.dataService = dataService;
+        this.angularDataService = angularDataService;
         this.messageDialogBoxService = messageDialogBoxService;
-        this.userData = this.dataService.getUser().getUserData();
+        this.userData = this.angularDataService.getUser().getUserData();
         this.keyWordService = keyWordService;
-        this.vari = this.dataService.returnLanguage();
+        this.vari = this.angularDataService.returnLanguage();
         this.uiRouter = uiRouter;
     }
 

@@ -2,7 +2,7 @@
 'use strict';
 import $log from 'hlog';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import DataService from '../../../../common/dataservice/dataService';
+import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import { UIRouter } from '@uirouter/core';
 import { Component, OnDestroy, OnInit, Inject } from '@angular/core';
@@ -19,22 +19,22 @@ import { CustomerTypeListRequestDTO } from '../../../../common/dataservice/dto/c
 
 export class CustomerTypeQuery extends CustomerTypeCommonController implements OnInit, OnDestroy {
     customerTypeQueryService: CustomerTypeQueryService;
-    dataService: DataService;
+    angularDataService: AngularDataService;
     domain: CustomerTypeDomain;
     messageDialogBoxService: MessageDialogBoxService;
     uiRouter: UIRouter;
     vari: any[];
-    constructor(customerTypeQueryService: CustomerTypeQueryService, dataService: DataService,
+    constructor(customerTypeQueryService: CustomerTypeQueryService, angularDataService: AngularDataService,
         customerTypeDomain: CustomerTypeDomain, messageDialogBoxService: MessageDialogBoxService,
         uiRouter: UIRouter, tipSharedService: TipSharedService){
-        super('customerTypeQuery', dataService, uiRouter, customerTypeDomain, tipSharedService);
+        super('customerTypeQuery', angularDataService, uiRouter, customerTypeDomain, tipSharedService);
         
         this.customerTypeQueryService = customerTypeQueryService;
-        this.dataService = dataService;
+        this.angularDataService = angularDataService;
         this.domain = customerTypeDomain;
         this.messageDialogBoxService = messageDialogBoxService;
         this.uiRouter = uiRouter;
-        this.vari = this.dataService.languageObject;
+        this.vari = this.angularDataService.languageObject;
 
         if(!tipSharedService.stateInfoService.getPreviousState().includes('app.codemaintenance.customertype')) {
             this.domain.clear();

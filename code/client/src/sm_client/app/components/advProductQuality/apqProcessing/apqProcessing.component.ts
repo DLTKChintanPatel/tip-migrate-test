@@ -2,7 +2,7 @@ import { AfterViewInit, Component, OnDestroy, OnInit, QueryList, ViewChild, View
 import { UIRouter } from "@uirouter/core";
 import $log from 'hlog';
 import lodash from "lodash";
-import DataService from "src/sm_client/app/common/dataservice/dataService";
+import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
 import { ApqRecord } from "src/sm_client/app/common/dataservice/domain/apqRecord.model";
 import { ApqTaskPlan } from "src/sm_client/app/common/dataservice/domain/apqTaskPlan.model";
 import { ApqCreateOrUpdateRequestDTO } from "src/sm_client/app/common/dataservice/dto/apqCreateOrUpdateRequestDTO.model";
@@ -75,13 +75,13 @@ export class ApqProcessingComponent extends AdvProductQualityCommonController im
         this.dataSegmentFindForm.componentSetter(element)
     }
     @ViewChild(TipZoomMemoFormComponent) zoomMemoForm: TipZoomMemoFormComponent;
-    constructor(public dataService: DataService, public uiRouter: UIRouter,
+    constructor(public angularDataService: AngularDataService, public uiRouter: UIRouter,
         public domain: AdvProductQualityDomain, public tipSharedService: TipSharedService,
         public notificationService: NotificationService,
         public advProductQualityService: AdvProductQualityService,
         private apqProcessingService: ApqProcessingService,
         public apqTypeDomain: ApqTypeDomain) {
-        super( 'apqProcessing', dataService, uiRouter, domain, tipSharedService, notificationService, advProductQualityService);
+        super( 'apqProcessing', angularDataService, uiRouter, domain, tipSharedService, notificationService, advProductQualityService);
         this.isFromUIConfig = false;
         this.domain.currentTab = this.name;
         this.thisContext = this;
@@ -647,7 +647,7 @@ export class ApqProcessingComponent extends AdvProductQualityCommonController im
         if (this.apqRecord.riskCompleted == 'F') {
             this.apqRecord.dateRiskCompleted = null;
         } else {
-            this.dataService.getCurrentDBTime()
+            this.angularDataService.getCurrentDBTime()
                 .then(result => result.data)
                 .then(data => {
                     if (data.currentDate) {

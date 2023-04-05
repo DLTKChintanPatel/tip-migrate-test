@@ -12,7 +12,7 @@ import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.
 
 import $log from 'hlog';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import DataService from '../../../../common/dataservice/dataService';
+import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 
 @Component({
     selector: 'machine-code-query',
@@ -21,22 +21,22 @@ import DataService from '../../../../common/dataservice/dataService';
 
 export class MachineCodeQuery extends MachineCodeCommonController implements OnInit, OnDestroy{
     machineCodeQueryService: MachineCodeQueryService;
-    dataService: DataService;
+    angularDataService: AngularDataService;
     domain: MachineCodeDomain;
     messageDialogBoxService: MessageDialogBoxService;
     uiRouter: UIRouter;
     vari: any[];
-    constructor(machineCodeQueryService: MachineCodeQueryService, dataService: DataService,
+    constructor(machineCodeQueryService: MachineCodeQueryService, angularDataService: AngularDataService,
         machineCodeQueryDomain: MachineCodeDomain, messageDialogBoxService: MessageDialogBoxService,
         uiRouter: UIRouter, tipSharedService: TipSharedService){
-        super('machineCodeQuery', dataService, uiRouter, machineCodeQueryDomain, tipSharedService);
+        super('machineCodeQuery', angularDataService, uiRouter, machineCodeQueryDomain, tipSharedService);
 
         this.machineCodeQueryService = machineCodeQueryService;
-        this.dataService = dataService;
+        this.angularDataService = angularDataService;
         this.domain = machineCodeQueryDomain;
         this.messageDialogBoxService = messageDialogBoxService;
         this.uiRouter = uiRouter;
-        this.vari = this.dataService.languageObject;
+        this.vari = this.angularDataService.languageObject;
 
         if(!tipSharedService.stateInfoService.getPreviousState().includes('app.codemaintenance.machinecode')) {
             this.domain.clear();

@@ -6,7 +6,7 @@ import $log from 'hlog';
 import { objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import BaseComponentController, { StateTransitionInfo } from 'src/sm_client/app/components/baseComponent.controller';
-import DataService from 'src/sm_client/app/common/dataservice/dataService';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { GenericCodeMaintenanceFormViewComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceFormView/genericCodeMaintenanceFormView.component';
 import MessageDialogBoxService from 'src/sm_client/app/components/messageDialogBox/messageDialogBox.service';
 import { LoginIdFindFormComponent, LoginIdFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/loginIdFindForm/loginIdFindForm.component';
@@ -29,7 +29,7 @@ import { GtPreventMaintenanceRequestDTO } from 'src/sm_client/app/common/dataser
     templateUrl: './gtEscalationFormView.html'
 })
 export class GtEscalationFormView extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
-    dataService: DataService;
+    angularDataService: AngularDataService;
     domain: GtEscalationDomain;
     uiRouter: UIRouter;
     record: GtMasterResponseDTO;
@@ -51,21 +51,21 @@ export class GtEscalationFormView extends BaseComponentController implements OnI
     findFormOpenFrom: string;
     gridIndex: number;
 
-    constructor(private gtEscalationFormViewService: GtEscalationFormViewService, dataService: DataService,
+    constructor(private gtEscalationFormViewService: GtEscalationFormViewService, angularDataService: AngularDataService,
         gtEscalationDomain: GtEscalationDomain, private messageDialogBoxService: MessageDialogBoxService,
         uiRouter: UIRouter, tipSharedService: TipSharedService) {
-        super("gtEscalationFormView", dataService, uiRouter, gtEscalationDomain, tipSharedService)
+        super("gtEscalationFormView", angularDataService, uiRouter, gtEscalationDomain, tipSharedService)
 
         
         this.preventiveMaintenanceGridContainer = GRID_CONTAINERS_GENERIC_NAMES.GT_PREVENTIVE_MAINTENANCE_GRID_CONTAINER;
         this.preventiveMaintenanceGridGenericName = GRID_CONTAINERS_GENERIC_NAMES.GT_PREVENTIVE_MAINTENANCE_GRID_GENERIC_NAME;
         this.domain = gtEscalationDomain;
-        this.dataService = dataService;
+        this.angularDataService = angularDataService;
         this.record = {};
     }
 
     ngAfterViewInit(): void {
-        this.preventiveMaintenanceGridHelper = new GridHelper(this.dataService, this.preventiveMaintenanceGridContainer, this.preventiveMaintenanceGridGenericName, this.dataGrid.getGridInstance());
+        this.preventiveMaintenanceGridHelper = new GridHelper(this.angularDataService, this.preventiveMaintenanceGridContainer, this.preventiveMaintenanceGridGenericName, this.dataGrid.getGridInstance());
         this.preventiveMaintenanceGridConfig = this.getGtPreventiveMaintenanceGridConfig();
     }
 

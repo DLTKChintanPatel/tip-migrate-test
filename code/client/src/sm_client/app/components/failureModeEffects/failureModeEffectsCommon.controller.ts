@@ -54,7 +54,7 @@ export class FailureModeEffectsCommonController extends BaseComponentController 
         public domain: FailureModeEffectsDomain,
         public tipSharedService: TipSharedService,
         public notificationService: NotificationService) {
-        super(name, tipSharedService.dataService, tipSharedService.uiRouter, domain, tipSharedService);
+        super(name, tipSharedService.angularDataService, tipSharedService.uiRouter, domain, tipSharedService);
 
         this.messageDialogBoxService = this.tipSharedService.messageDialogBoxService;
         this.BROADCAST_MESSAGES = {

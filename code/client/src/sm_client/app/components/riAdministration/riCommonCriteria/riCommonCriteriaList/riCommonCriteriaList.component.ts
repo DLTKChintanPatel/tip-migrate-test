@@ -34,7 +34,7 @@ export class RiCommonCriteriaList extends RiCommonCriteriaCommonController imple
 	public riCommonCriteriaListService: RiCommonCriteriaListService, public riCommonCriteriaService: RiCommonCriteriaService) {
 		super("riCommonCriteriaList", domain, tipSharedService, riCommonCriteriaService);
 
-		this.userData = this.dataService.getUser().getUserData();
+		this.userData = this.angularDataService.getUser().getUserData();
     }
 	
 	ngOnInit(): void {
@@ -47,7 +47,7 @@ export class RiCommonCriteriaList extends RiCommonCriteriaCommonController imple
         this.repaintGrid = false;
 		if(!this.vari) {
 			this.subscribeToEventQueueService(this.tipSharedService.appDomain, 'LANGUAGE_READY', () => {
-				this.vari = this.dataService.returnLanguage();
+				this.vari = this.angularDataService.returnLanguage();
 				this.riCommonCriteriaListGridConfig = this.listGetGridConfig();
 			} );
 		}
@@ -63,7 +63,7 @@ export class RiCommonCriteriaList extends RiCommonCriteriaCommonController imple
 		super.onDestroy();
 	}
 	ngAfterViewInit(): void {
-        this.riCommonCritGridHelper = new GridHelper(this.dataService, this.riCommonCriteriaListGridContainer, 
+        this.riCommonCritGridHelper = new GridHelper(this.angularDataService, this.riCommonCriteriaListGridContainer, 
 		this.riCommonCriteriaListGenericName, this.riCommonCritGrid.getGridInstance());
 		this.riCommonCriteriaListGridConfig = this.listGetGridConfig();
 		this.gridDataSource = new TipGridDataSource(

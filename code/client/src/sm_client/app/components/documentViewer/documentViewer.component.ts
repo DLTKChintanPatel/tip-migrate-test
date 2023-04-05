@@ -2,7 +2,7 @@
 'use strict';
 import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import DataService from '../../common/dataservice/dataService';
+import { AngularDataService } from '../../common/dataservice/angularDataService.service';
 import $log from 'hlog';
 import {UIRouter} from '@uirouter/angular';
 import {DocumentViewerService} from './documentViewer.service';
@@ -19,7 +19,7 @@ import { AngularDataService } from '../../common/dataservice/angularDataService.
   })
 export class DocumentViewer extends BaseComponentController implements OnInit, OnDestroy{
     documentViewerService: DocumentViewerService;
-    dataService: DataService;
+    angularDataService: AngularDataService;
     angularDataService: AngularDataService;
     vari: any[];
     domain: DocumentViewerDomain;
@@ -30,10 +30,10 @@ export class DocumentViewer extends BaseComponentController implements OnInit, O
 
     constructor(documentViewerService: DocumentViewerService,
         documentViewerDomain: DocumentViewerDomain, tipSharedService: TipSharedService) {
-        super("documentViewer", tipSharedService.dataService, tipSharedService.uiRouter, documentViewerDomain, tipSharedService);
+        super("documentViewer", tipSharedService.angularDataService, tipSharedService.uiRouter, documentViewerDomain, tipSharedService);
 
         this.domain = documentViewerDomain;
-        this.dataService = tipSharedService.dataService;
+        this.angularDataService = tipSharedService.angularDataService;
         this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
         this.documentViewerService = documentViewerService;
         this.vari = this.tipSharedService.angularDataService.getLanguage();

@@ -1,7 +1,7 @@
 // LINT_TAG 73044CD61BB74194453CFAE70F8D74A9F5A086960EAC24EE9166F255294B933F
 import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import DataService from '../../../../common/dataservice/dataService';
+import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import { UIRouter } from '@uirouter/angular';
 import { RskVoidFormViewService } from './rskVoidFormView.service';
 import { RskVoidDomain } from '../rskVoid.domain';
@@ -26,7 +26,7 @@ import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent } from 'src/sm_cli
 })
 export class RskVoidFormView extends BaseComponentController implements OnInit, OnDestroy {
     rskVoidFormViewService: RskVoidFormViewService;
-    dataService: DataService;
+    angularDataService: AngularDataService;
     domain: RskVoidDomain;
     messageDialogBoxService: MessageDialogBoxService;
     uiRouter: UIRouter;
@@ -41,14 +41,14 @@ export class RskVoidFormView extends BaseComponentController implements OnInit, 
     lookUpUIElementById: any;
     commentsAttachSettings: { isViewOnly: boolean; moduleType: string; canInsertAttachment: boolean; maxAttachmentSize: number; allowProprietary: boolean; canShowProprietary: boolean; businessUnit: string; attachmentGrp: number; viewingDoc: boolean; };
 
-    constructor(rskVoidFormViewService: RskVoidFormViewService, dataService: DataService,
+    constructor(rskVoidFormViewService: RskVoidFormViewService, angularDataService: AngularDataService,
         rskVoidDomain: RskVoidDomain, messageDialogBoxService: MessageDialogBoxService,
         uiRouter: UIRouter, tipSharedService: TipSharedService) {
-        super("rskVoidFormView", dataService, uiRouter, rskVoidDomain, tipSharedService);
+        super("rskVoidFormView", angularDataService, uiRouter, rskVoidDomain, tipSharedService);
 
         this.rskVoidFormViewService = rskVoidFormViewService;
         this.domain = rskVoidDomain;
-        this.dataService = dataService;
+        this.angularDataService = angularDataService;
         this.messageDialogBoxService = messageDialogBoxService;
         this.query = {};
     }

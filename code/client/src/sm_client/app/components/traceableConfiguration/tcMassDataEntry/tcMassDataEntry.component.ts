@@ -96,7 +96,7 @@ export class TcMassDataEntry extends TraceableConfigurationCommonController impl
         this.tiMissing = false;
         this.partNumFilter = '';
 
-        this.partNumberMRUValues = this.dataService.getMRUList("partNumberMRU");
+        this.partNumberMRUValues = this.angularDataService.getMRUList("partNumberMRU");
 
      
 
@@ -136,7 +136,7 @@ export class TcMassDataEntry extends TraceableConfigurationCommonController impl
     }
     ngAfterViewInit(): void {
         
-        this.massEntryGridHelper = new GridHelper(this.dataService, this.tcLowerLevelGridContainer, this.tcLowerLevelConfigGenericName, this.dataGrid.getGridInstance());
+        this.massEntryGridHelper = new GridHelper(this.angularDataService, this.tcLowerLevelGridContainer, this.tcLowerLevelConfigGenericName, this.dataGrid.getGridInstance());
         this.massEntrytGridDataSource = new TipGridDataSource(
             this.domain.getOriginalMassEntryListGridResults.bind(this.domain),
             this.domain.getCurrentMassEntryListGridResults.bind(this.domain),
@@ -439,7 +439,7 @@ export class TcMassDataEntry extends TraceableConfigurationCommonController impl
             ];
         }
         if ( self.partNumFilter ) {
-            self.dataService.addMRUEntry('partNumberMRU', self.partNumFilter);
+            self.angularDataService.addMRUEntry('partNumberMRU', self.partNumFilter);
             partFilter = [ "llPartNumber", self.partNumFilter ];
         }
 

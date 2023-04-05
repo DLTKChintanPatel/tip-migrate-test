@@ -4,7 +4,7 @@
 import BaseComponentController from '../../baseComponent.controller';
 import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { MdManufacturingPlanService } from './mdManufacturingPlan.service';
-import DataService from '../../../common/dataservice/dataService';
+import { AngularDataService } from '../../../common/dataservice/angularDataService.service';
 import { MdManufacturingPlanDomain } from './mdManufacturingPlan.domain';
 
 import { UIRouter } from '@uirouter/core';
@@ -56,11 +56,11 @@ export class MdManufacturingPlanComponent extends BaseComponentController implem
     @ViewChild(FindFormComponent) findFormComponent : FindFormComponent;
     API_BASE_URL: any;
 
-    constructor(mdManufacturingPlanService : MdManufacturingPlanService, dataService : DataService,  mdManufacturingPlanDomain: MdManufacturingPlanDomain, uiRouter : UIRouter, tipSharedService: TipSharedService, angularDataService: AngularDataService) {
-       super("mdmanufacturingplan", dataService, uiRouter, mdManufacturingPlanDomain,  tipSharedService);
+    constructor(mdManufacturingPlanService : MdManufacturingPlanService, angularDataService : AngularDataService,  mdManufacturingPlanDomain: MdManufacturingPlanDomain, uiRouter : UIRouter, tipSharedService: TipSharedService, angularDataService: AngularDataService) {
+       super("mdmanufacturingplan", angularDataService, uiRouter, mdManufacturingPlanDomain,  tipSharedService);
         this.domain = mdManufacturingPlanDomain;
        
-        this.dataService = dataService;
+        this.angularDataService = angularDataService;
         this.angularDataService = angularDataService;
         this.userData = this.angularDataService.getUser().getUserData();
         this.mdManufacturingPlanService = mdManufacturingPlanService;
@@ -111,7 +111,7 @@ export class MdManufacturingPlanComponent extends BaseComponentController implem
     }
 
     ngAfterViewInit(): void {
-        this.mfgPlanGridHelper = new GridHelper(this.dataService, this.domain.mfgPlanReportOpStepGridContainer, this.domain.mfgPlanReportOpStepGridGenericName, this.mfgPlanReportGrid.getGridInstance());
+        this.mfgPlanGridHelper = new GridHelper(this.angularDataService, this.domain.mfgPlanReportOpStepGridContainer, this.domain.mfgPlanReportOpStepGridGenericName, this.mfgPlanReportGrid.getGridInstance());
     }
 
     loadPlanningTypeList() {

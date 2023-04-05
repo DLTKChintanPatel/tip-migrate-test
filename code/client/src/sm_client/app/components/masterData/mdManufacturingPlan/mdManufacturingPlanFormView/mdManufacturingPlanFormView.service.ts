@@ -5,7 +5,7 @@ import $log from 'hlog';
 import lodash from 'lodash';
 import { map } from 'rxjs/operators';
 import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
-import DataService from '../../../../common/dataservice/dataService';
+import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import { TipGridColumn } from '../../../tipBasicComponents/grid/grid.types';
 
 @Injectable({
@@ -34,8 +34,8 @@ export class MdManufacturingPlanFormViewService {
         return this.angularDataService.getManufacturingPlanAudits(params).pipe(map(response => response.body ));
     }
 
-    getMRUList(name: string, dataService: DataService) {
-        return dataService.getMRUList(name);
+    getMRUList(name: string, angularDataService: AngularDataService) {
+        return angularDataService.getMRUList(name);
       }
 
     getAuditTrailListGridColumns(lang: Map<string, string>) {

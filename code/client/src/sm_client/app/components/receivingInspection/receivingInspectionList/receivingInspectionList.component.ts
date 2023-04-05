@@ -154,7 +154,7 @@ export class ReceivingInspectionList extends ReceivingInspectionCommonController
     }
 
     ngAfterViewInit(): void {
-        this.receivingInspectionGridHelper = new GridHelper(this.dataService, this.receivingInspectionGridContainer, 
+        this.receivingInspectionGridHelper = new GridHelper(this.angularDataService, this.receivingInspectionGridContainer, 
             this.receivingInspectionGenericName, this.dataGrid.getGridInstance());
         
         this.mapSource = new DataSource( {

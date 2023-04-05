@@ -93,7 +93,7 @@ export class CustomerMasterPartNumber extends CustomerMasterCommonController imp
     }
 
     setupGrid() : void {
-        this.gridHelper = new GridHelper(this.dataService, this.gridListContainer, this.gridListGenericName, this.dataGrid.getGridInstance());
+        this.gridHelper = new GridHelper(this.angularDataService, this.gridListContainer, this.gridListGenericName, this.dataGrid.getGridInstance());
         this.gridListConfig = this.getListGridConfigs();
     }
 

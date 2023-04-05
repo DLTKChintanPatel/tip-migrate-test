@@ -1,7 +1,7 @@
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
 import { UIRouter } from "@uirouter/core";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
-import DataService from "src/sm_client/app/common/dataservice/dataService";
+import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
 import $log from 'hlog';
 import { ViewDpmResultsDomain } from "../viewDpmResults.domain";
 import { ViewDpmResultsIpRecordService } from "./viewDpmResultsIpRecord.service";
@@ -22,7 +22,7 @@ import { GridHelper } from "src/sm_client/app/components/tipBasicComponents/grid
 
 export class ViewDpmResultsIpRecord extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit{
     viewDpmResultsIpRecordService: ViewDpmResultsIpRecordService;
-    dataService: DataService;
+    angularDataService: AngularDataService;
     domain: ViewDpmResultsDomain;
     messageDialogBoxService: MessageDialogBoxService;
     uiRouter: UIRouter;
@@ -34,15 +34,15 @@ export class ViewDpmResultsIpRecord extends BaseComponentController implements O
     @ViewChild(GridComponent) dataGrid: GridComponent;
     gridHelper: GridHelper;
 
-    constructor(viewDpmResultsIpRecordService: ViewDpmResultsIpRecordService, dataService: DataService, viewDpmResultsDomain: ViewDpmResultsDomain,
+    constructor(viewDpmResultsIpRecordService: ViewDpmResultsIpRecordService, angularDataService: AngularDataService, viewDpmResultsDomain: ViewDpmResultsDomain,
                 messageDialogBoxService: MessageDialogBoxService, uiRouter: UIRouter, tipSharedService: TipSharedService) {
-        super("viewDpmResultsIpRecord", dataService, uiRouter, viewDpmResultsDomain, tipSharedService);
+        super("viewDpmResultsIpRecord", angularDataService, uiRouter, viewDpmResultsDomain, tipSharedService);
         this.viewDpmResultsIpRecordService = viewDpmResultsIpRecordService;
-        this.dataService = dataService;
+        this.angularDataService = angularDataService;
         this.domain = viewDpmResultsDomain;
         this.messageDialogBoxService = messageDialogBoxService;
         this.uiRouter = uiRouter;
-        this.vari = this.dataService.languageObject;
+        this.vari = this.angularDataService.languageObject;
         this.viewDpmResultsIpRecordGridContainer = this.enums.VIEW_DPM_RESULTS_IP_RECORD_LIST_GRID_CONTAINER;
         this.viewDpmResultsIpRecordGenericName = this.enums.VIEW_DPM_RESULTS_IP_RECORD_LIST_GENERIC_NAME;
         this.viewDpmResultsIpRecord = [];
@@ -71,13 +71,13 @@ export class ViewDpmResultsIpRecord extends BaseComponentController implements O
     }
 
     ngAfterViewInit(): void {
-        this.gridHelper = new GridHelper(this.dataService, this.viewDpmResultsIpRecordGridContainer, this.viewDpmResultsIpRecordGenericName, this.dataGrid.getGridInstance());
+        this.gridHelper = new GridHelper(this.angularDataService, this.viewDpmResultsIpRecordGridContainer, this.viewDpmResultsIpRecordGenericName, this.dataGrid.getGridInstance());
         let self = this;
         if ( this.vari ) {
             this.viewDpmResultsIpRecordGridConfig = this.listGetGridConfig();
         } else {
             this.subscribeToEventQueueService(this.domain, 'LANGUAGE_READY', ()=> {
-                self.vari = self.dataService.returnLanguage();
+                self.vari = self.angularDataService.returnLanguage();
                 self.viewDpmResultsIpRecordGridConfig = self.listGetGridConfig();
             } );
         }

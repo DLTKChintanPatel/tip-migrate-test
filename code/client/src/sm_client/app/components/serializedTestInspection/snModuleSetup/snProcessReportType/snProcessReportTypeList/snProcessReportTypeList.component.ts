@@ -7,7 +7,7 @@ import { SnProcessReportTypeListService } from './snProcessReportTypeList.servic
 import {SnProcessReportTypeDomain} from '../snProcessReportType.domain';
 import {UIRouter} from '@uirouter/angular';
 import {GRID_CONTAINERS_GENERIC_NAMES} from "../../../../common/enums-angular";
-import DataService from "../../../../../common/dataservice/dataService";
+import { AngularDataService } from "../../../../../common/dataservice/angularDataService.service";
 import {TipGridConfig} from "../../../../tipBasicComponents/grid/grid.types";
 import {GridComponent, gridDoubleClick} from "../../../../tipBasicComponents/grid/grid.component";
 import {GridHelper} from "../../../../tipBasicComponents/grid/gridHelper.util";
@@ -24,7 +24,7 @@ import lodash from "lodash";
 export class SnProcessReportTypeList extends SnProcessReportTypeCommonController implements OnInit, OnDestroy, AfterViewInit {
     snProcessReportTypeListService: SnProcessReportTypeListService;
     domain: SnProcessReportTypeDomain;
-    dataService: DataService;
+    angularDataService: AngularDataService;
     uiRouter: UIRouter;
     vari: any[]
 
@@ -35,17 +35,17 @@ export class SnProcessReportTypeList extends SnProcessReportTypeCommonController
     snProcessReportTypeGridHelper: GridHelper;
     snProcessReportTypeGridDataSource: TipGridDataSource<any>;
 
-    constructor(snProcessReportTypeListService: SnProcessReportTypeListService, dataService: DataService,
+    constructor(snProcessReportTypeListService: SnProcessReportTypeListService, angularDataService: AngularDataService,
                 snProcessReportTypeDomain: SnProcessReportTypeDomain, messageDialogBoxService: MessageDialogBoxService,
                 uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("snProcessReportTypeList", dataService, snProcessReportTypeDomain, messageDialogBoxService, uiRouter, tipSharedService);
+        super("snProcessReportTypeList", angularDataService, snProcessReportTypeDomain, messageDialogBoxService, uiRouter, tipSharedService);
 
         this.snProcessReportTypeListService = snProcessReportTypeListService;
-        this.dataService = dataService;
+        this.angularDataService = angularDataService;
         this.domain = snProcessReportTypeDomain;
         this.messageDialogBoxService = messageDialogBoxService;
         this.uiRouter = uiRouter;
-        this.vari = this.dataService.languageObject;
+        this.vari = this.angularDataService.languageObject;
 
         this.gridListContainer = GRID_CONTAINERS_GENERIC_NAMES.SN_PROCESS_REPORT_TYPE_LIST_GRID_CONTAINER;
         this.gridListGenericName = GRID_CONTAINERS_GENERIC_NAMES.SN_PROCESS_REPORT_TYPE_LIST_GRID_GENERIC_NAME;
@@ -61,7 +61,7 @@ export class SnProcessReportTypeList extends SnProcessReportTypeCommonController
 
     ngAfterViewInit() {
         this.domain.dataGrid = this.dataGrid;
-        this.snProcessReportTypeGridHelper = new GridHelper(this.dataService, this.gridListContainer, this.gridListGenericName, this.dataGrid.getGridInstance());
+        this.snProcessReportTypeGridHelper = new GridHelper(this.angularDataService, this.gridListContainer, this.gridListGenericName, this.dataGrid.getGridInstance());
         this.getSnProcessReportTypeList();
     }
 

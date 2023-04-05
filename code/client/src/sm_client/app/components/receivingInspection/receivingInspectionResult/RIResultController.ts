@@ -126,7 +126,7 @@ export class RIResultController extends ReceivingInspectionCommonController impl
         this.failedCriteriaListGridContainer = this.enums.FAILED_CRITERIA_LIST_GRID_CONTAINER;
         this.failedCriteriaGenericName = this.enums.FAILED_CRITERIA_GENERIC_NAME;
         this.failedCriteriaListGridConfig = this.getFailedCriteriaListGridConfigs();
-        this.failedCriteriaListGridHelper = new GridHelper(this.dataService, this.failedCriteriaListGridContainer, this.failedCriteriaGenericName, null);
+        this.failedCriteriaListGridHelper = new GridHelper(this.angularDataService, this.failedCriteriaListGridContainer, this.failedCriteriaGenericName, null);
         this.failedCriteriaListGridData = [];
         this.riCritRequiredToolsList = [];
         this.riCriteriaRecordList = [];
@@ -271,7 +271,7 @@ export class RIResultController extends ReceivingInspectionCommonController impl
                 "businessUnit": this.userData.businessUnit,
                 "inspOrigin":   this.domain.currentSelectedRI.inspOrigin
             };
-            this.dataService.getRiCritRequiredToolsValidationData(params).then(result => {
+            this.angularDataService.getRiCritRequiredToolsValidationData(params).then(result => {
                 let data = result.data;
                 if (data.message) {
                     this.showWarningMessage(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
@@ -523,7 +523,7 @@ export class RIResultController extends ReceivingInspectionCommonController impl
     }
 
     getTcmInventoryListForRiTransacts(params) {
-        return this.dataService.getTcmInventoryListForRiTransacts(params).then( result => result.data);
+        return this.angularDataService.getTcmInventoryListForRiTransacts(params).then( result => result.data);
     }
 
     inspectionComplete(ignoreRequiredToolValidation?: boolean) {
@@ -835,7 +835,7 @@ export class RIResultController extends ReceivingInspectionCommonController impl
                                         "loginid":      this.spcSetup.riEmailRecipient,
                                         "businessUnit": this.userData.businessUnit
                                     };
-                                    this.dataService.getLoginIdQueryResult(params_).then(result => result.data).then(data_ => {
+                                    this.angularDataService.getLoginIdQueryResult(params_).then(result => result.data).then(data_ => {
                                         if (data_.message) {
                                             reject(data_.message);
                                             return;

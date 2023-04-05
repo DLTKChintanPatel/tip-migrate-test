@@ -237,7 +237,7 @@ export class RiAssociatedSubTierSuppliersListing  extends  ReceivingInspectionCo
                 "supplierNumList": [ ... new Set(subTierList) ],
                 "businessUnit":    this.userData.businessUnit
             };
-            return this.dataService.validateGVendor(params).then(data => {
+            return this.angularDataService.validateGVendor(params).then(data => {
                 if (data.data.suppliers != null && data.data.suppliers.length > 0) {
                     riSubTierList.forEach(item => {
                         let supplier = data.data.suppliers.filter(item2 => item2.vnumber === item.supplierNumber).shift();

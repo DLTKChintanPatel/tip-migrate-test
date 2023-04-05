@@ -63,7 +63,7 @@ export class SnParamsValidation extends SnParamsCommonController implements OnIn
 
         this.manageScreenAccess();
         this.subscribeToEventQueueService(this.domain, "LANGUAGE_READY", () => {
-            this.vari = this.dataService.returnLanguage();
+            this.vari = this.angularDataService.returnLanguage();
         });
 		this.subscribeToEventQueueService(this.domain, "RECORD_CHANGED_OR_SAVED_OR_CANCELED", () => {
             this.manageScreenAccess();

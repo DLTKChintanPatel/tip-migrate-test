@@ -64,7 +64,7 @@ export class AmTypeListComponent extends AmTypeCommonController implements OnIni
     }
 
     ngAfterViewInit(): void {
-        this.amTypeListGridHelper = new GridHelper(this.dataService, this.amTypeListGridContainer, this.amTypeListGenericName, this.amTypeListGrid.getGridInstance());
+        this.amTypeListGridHelper = new GridHelper(this.angularDataService, this.amTypeListGridContainer, this.amTypeListGenericName, this.amTypeListGrid.getGridInstance());
         this.gridListConfig = this.getAmTypeListCurrentGridConfig();
 
         this.loadAuditTypeListGridData().then(() => {

@@ -2,7 +2,6 @@ import { map } from 'rxjs/operators';
 import $log from 'hlog';
 import { Injectable } from "@angular/core";
 import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
-import DataService from 'src/sm_client/app/common/dataservice/dataService';
 import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
 import { MESSAGE_DIALOG_BOX } from '../../common/enums-angular';
 import { UIRouter } from '@uirouter/core';
@@ -34,7 +33,6 @@ import { TipAttachmentBarComponent } from '../../tipBasicComponents/tip-attachme
 
 export class PurchasingDetailService {
     angularDataService: AngularDataService;
-    dataService: DataService
     shipFirst: boolean;
     shipPrev: boolean;
     shipNext: boolean;
@@ -81,10 +79,10 @@ export class PurchasingDetailService {
     newRouteCode: any;
     newPlanningStatus: any; 
   
-    constructor(angularDataService: AngularDataService, dataService: DataService, messageDialogBoxService: MessageDialogBoxService, uiRouter: UIRouter) {
+    constructor(angularDataService: AngularDataService, messageDialogBoxService: MessageDialogBoxService, uiRouter: UIRouter) {
         this.angularDataService = angularDataService;
-        this.dataService = dataService;
-        this.vari = this.dataService.languageObject;
+        this.angularDataService = angularDataService;
+        this.vari = this.angularDataService.languageObject;
         this.messageDialogBoxService = messageDialogBoxService;
         this.uiRouter = uiRouter;
         this.purchaseData = {};
@@ -164,7 +162,7 @@ export class PurchasingDetailService {
     }
 
     getPwAdmin() {
-        let userData = this.dataService.getUser().getUserData();
+        let userData = this.angularDataService.getUser().getUserData();
         if (this.objectIsEmpty(this.riPwAdmin)) {
             let params: pwAdminRequestDTO = {
                 "loginId":      userData.loginId,
@@ -187,7 +185,7 @@ export class PurchasingDetailService {
     }
 
     getRiSetupData () {
-        let userData = this.dataService.getUser().getUserData();
+        let userData = this.angularDataService.getUser().getUserData();
         let params: SiCreateBeginRequestDTO = {
             "businessUnit": userData.businessUnit
         };
@@ -251,7 +249,7 @@ export class PurchasingDetailService {
 
     getPurchaseData() {
         let params: PurchasingDetailListRequestDTO = this.mapToQueryFields();
-        let userData = this.dataService.getUser().getUserData();
+        let userData = this.angularDataService.getUser().getUserData();
         if (userData.restrictSupplier && userData.suppliers) {
             params.supplierSiteCodeMap = userData.supplierSiteCodeMap;
             params.manageSupplierBySiteCode = userData.businessUnitObj.activateSupplierBySiteCode == 'T' ? true : false;
@@ -387,7 +385,7 @@ export class PurchasingDetailService {
     }
 
     resetPurchaseDataFilters() {
-        let userData = this.dataService.getUser().getUserData();
+        let userData = this.angularDataService.getUser().getUserData();
         this.purchaseData = {};
         //Main Page Variables
         this.purchaseData.poNumber = "";
@@ -487,7 +485,7 @@ export class PurchasingDetailService {
     }
 
     getParamBase() {
-        let userData = this.dataService.getUser().getUserData();
+        let userData = this.angularDataService.getUser().getUserData();
         let activeStatus = 'A';
         if (!this.purchaseData.activeStatus) {
             activeStatus = 'I';

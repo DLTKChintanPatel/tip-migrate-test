@@ -427,7 +427,7 @@ export class AuditIdentificationComponent extends AuditProcessCommonController i
         this.setCommodityCodeListGridAndData();
         this.setPartGroupListGridAndData();
         this.setPartNumberListGridAndData();
-        this.supplierMRUValues = this.tipSharedService.dataService.getMRUList("supplierMRU");
+        this.supplierMRUValues = this.tipSharedService.angularDataService.getMRUList("supplierMRU");
     }
 
     cleanup(eventType?: CleanUpEvents, transitionInfo?: StateTransitionInfo) {
@@ -2627,7 +2627,7 @@ export class AuditIdentificationComponent extends AuditProcessCommonController i
         }
 
         if (this.setParams.supplier) {
-            this.tipSharedService.dataService.addMRUEntry('supplierMRU', this.setParams.supplier);
+            this.tipSharedService.angularDataService.addMRUEntry('supplierMRU', this.setParams.supplier);
         }
         let params: AuditInitiateRequestDTO = {
             "amsn":         this.auditIdentificationData.amRecord.amsn,

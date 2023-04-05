@@ -1,7 +1,7 @@
 'use strict';
 import $log from 'hlog';
 import { Component, OnInit, OnDestroy, ViewChild} from '@angular/core';
-import DataService from '../../../../common/dataservice/dataService';
+import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import {UIRouter} from '@uirouter/angular';
 import { RiSpecificCriteriaQueryService } from './riSpecificCriteriaQuery.service';
 import {RiSpecificCriteriaDomain} from '../riSpecificCriteria.domain';
@@ -27,7 +27,7 @@ import { SkillLevelFindFormComponent, SkillLevelFindFormEvent } from '../../../c
 	templateUrl: './riSpecificCriteriaQuery.html'
   })
 export class RiSpecificCriteriaQuery extends RiSpecificCriteriaCommonController implements OnInit, OnDestroy {
-    dataService: DataService;
+    angularDataService: AngularDataService;
     vari: any[];
     domain: RiSpecificCriteriaDomain;
     riSpecificCriteriaQueryService: RiSpecificCriteriaQueryService;
@@ -67,13 +67,13 @@ export class RiSpecificCriteriaQuery extends RiSpecificCriteriaCommonController 
         super("riSpecificCriteriaQuery", riSpecificCriteriaDomain, tipSharedService, riSpecificCriteriaQueryService);
         this.riSpecificCriteriaQueryService = riSpecificCriteriaQueryService;
         this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
-        this.dataService = tipSharedService.dataService;
+        this.angularDataService = tipSharedService.angularDataService;
         this.domain = riSpecificCriteriaDomain;
         this.uiRouter = tipSharedService.uiRouter;
-        this.vari = this.dataService.languageObject;
-        this.domain.partNumberMRUValues = this.dataService.getMRUList("partNumberMRU");
-        this.domain.customerNumberMRUValues = this.dataService.getMRUList("customerNumberMRU");
-        this.domain.supplierMRUValues = this.dataService.getMRUList("supplierMRU");
+        this.vari = this.angularDataService.languageObject;
+        this.domain.partNumberMRUValues = this.angularDataService.getMRUList("partNumberMRU");
+        this.domain.customerNumberMRUValues = this.angularDataService.getMRUList("customerNumberMRU");
+        this.domain.supplierMRUValues = this.angularDataService.getMRUList("supplierMRU");
         // this.critStatusArray = [ '', 'A', 'W', 'N' ];
         this.accountabilityArray = [ "", "C", "P", "F", "A" ];
     }
@@ -88,13 +88,13 @@ export class RiSpecificCriteriaQuery extends RiSpecificCriteriaCommonController 
 
     queryData(){
         if (this.domain.queryData.partNumber) {
-            this.dataService.addMRUEntry('partNumberMRU', this.domain.queryData.partNumber);
+            this.angularDataService.addMRUEntry('partNumberMRU', this.domain.queryData.partNumber);
         }
         if (this.domain.queryData.customer) {
-            this.dataService.addMRUEntry('customerNumberMRU', this.domain.queryData.customer);
+            this.angularDataService.addMRUEntry('customerNumberMRU', this.domain.queryData.customer);
         }
         if (this.domain.queryData.supplierNumber) {
-            this.dataService.addMRUEntry('customerNumberMRU', this.domain.queryData.supplierNumber);
+            this.angularDataService.addMRUEntry('customerNumberMRU', this.domain.queryData.supplierNumber);
         }
         let queryDataCopy = lodash.cloneDeep(this.domain.queryData);
         this.convertDataForServer(queryDataCopy);

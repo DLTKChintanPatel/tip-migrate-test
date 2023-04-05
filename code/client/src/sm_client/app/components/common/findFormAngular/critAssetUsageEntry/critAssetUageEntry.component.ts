@@ -3,7 +3,7 @@ import { UIRouter } from '@uirouter/core';
 import $log from 'hlog';
 import { of } from 'rxjs';
 import { map } from 'rxjs/operators';
-import DataService from 'src/sm_client/app/common/dataservice/dataService';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { RiCritRequiredTools } from 'src/sm_client/app/common/dataservice/domain/riCritRequiredTools.model';
 import { RiCriteriaMultiReqToolListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/riCriteriaMultiReqToolListRequestDTO.model';
 import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
@@ -26,7 +26,7 @@ export class CritAssetUsageEntryComponent extends BaseComponentController implem
     @Input() inspectionData: any;
     @Input() riToolUsageData: any;
     @Input() selectedCriteria: any;
-    dataService: DataService;
+    angularDataService: AngularDataService;
     messageDialogBoxService: MessageDialogBoxService;
     uiRouter: UIRouter;
     tipSharedService: TipSharedService;
@@ -77,17 +77,17 @@ export class CritAssetUsageEntryComponent extends BaseComponentController implem
         this.assetNumberFindForm.componentSetter(e);
     }
 
-    constructor(dataService: DataService, messageDialogBoxService: MessageDialogBoxService, uiRouter: UIRouter,
+    constructor(angularDataService: AngularDataService, messageDialogBoxService: MessageDialogBoxService, uiRouter: UIRouter,
         tipSharedService: TipSharedService, critAssetUsageEntryService: CritAssetUsageEntryService) { 
-        super('assetUsageEntry', dataService, uiRouter, null, tipSharedService);
-        this.dataService = dataService;
+        super('assetUsageEntry', angularDataService, uiRouter, null, tipSharedService);
+        this.angularDataService = angularDataService;
         this.uiRouter = uiRouter;
         this.tipSharedService = tipSharedService;
         this.messageDialogBoxService = messageDialogBoxService;
         this.critAssetUsageEntryService = critAssetUsageEntryService;
         this.name = 'assetUsageEntry';
-        this.userData = this.dataService.getUser().getUserData();
-        this.vari = this.dataService.returnLanguage();
+        this.userData = this.angularDataService.getUser().getUserData();
+        this.vari = this.angularDataService.returnLanguage();
     }
 
     ngOnInit(): void {
@@ -112,7 +112,7 @@ export class CritAssetUsageEntryComponent extends BaseComponentController implem
 
     ngAfterViewInit(): void {
         this.setup();
-        this.assetsRecordedHistoryGridHelper = new GridHelper(this.dataService, this.assetsRecordedHistoryGridContainer, this.assetsRecordedHistoryGenericName, this.assetsRecordedHistoryDataGrid.getGridInstance());
+        this.assetsRecordedHistoryGridHelper = new GridHelper(this.angularDataService, this.assetsRecordedHistoryGridContainer, this.assetsRecordedHistoryGenericName, this.assetsRecordedHistoryDataGrid.getGridInstance());
 
     }
 

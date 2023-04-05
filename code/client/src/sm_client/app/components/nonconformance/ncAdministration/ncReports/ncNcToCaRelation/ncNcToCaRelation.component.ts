@@ -7,7 +7,7 @@ import {NcNcToCaRelationService} from './ncNcToCaRelation.service';
 import { LocationFindFormComponent, LocationFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/locationFindForm/locationFindForm.component';
 import { PartNumberFindFormComponent, PartNumberFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/partNumberFindForm/partNumberFindForm.component';
 import { ProcessFindFormComponent, ProcessFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/processFindForm/processFindForm.component';
-import DataService from 'src/sm_client/app/common/dataservice/dataService';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { GenericCodeMaintenanceHeaderButtonRowComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceHeaderButtonRow/genericCodeMaintenanceHeaderButtonRow.component';
 import MessageDialogBoxService from 'src/sm_client/app/components/messageDialogBox/messageDialogBox.service';
 import { NcReportsDomain } from '../ncReports.domain';
@@ -24,7 +24,7 @@ import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedC
   })
 export class NcNcToCaRelation extends NcReportsCommonController implements OnInit, OnDestroy{
     ncNcToCaRelationService: NcNcToCaRelationService;
-    dataService: DataService;
+    angularDataService: AngularDataService;
     vari: any[];
     domain: NcReportsDomain;
     messageDialogBoxService: MessageDialogBoxService;
@@ -56,23 +56,23 @@ export class NcNcToCaRelation extends NcReportsCommonController implements OnIni
         partNumber?: boolean,
     } = {};
 
-    constructor(ncNcToCaRelationService: NcNcToCaRelationService, dataService: DataService,
+    constructor(ncNcToCaRelationService: NcNcToCaRelationService, angularDataService: AngularDataService,
         ncReportsDomain: NcReportsDomain, messageDialogBoxService: MessageDialogBoxService,
         uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("ncNcToCaRelation", ncNcToCaRelationService, dataService, messageDialogBoxService, uiRouter, ncReportsDomain, tipSharedService);
+        super("ncNcToCaRelation", ncNcToCaRelationService, angularDataService, messageDialogBoxService, uiRouter, ncReportsDomain, tipSharedService);
 
         this.domain = ncReportsDomain;
-        this.dataService = dataService;
+        this.angularDataService = angularDataService;
         this.messageDialogBoxService = messageDialogBoxService;
-        this.userData = this.dataService.getUser().getUserData();
+        this.userData = this.angularDataService.getUser().getUserData();
         this.ncNcToCaRelationService = ncNcToCaRelationService;
-        this.vari = this.dataService.returnLanguage();
+        this.vari = this.angularDataService.returnLanguage();
         this.uiRouter = uiRouter;
 
         this.record = {};
-        this.userData = this.dataService.getUser().getUserData();
-        this.partNumberMRUValues = this.dataService.getMRUList("partNumberMRU");
-        this.ncNumberMRUValues = this.dataService.getMRUList("ncNumberMRU");
+        this.userData = this.angularDataService.getUser().getUserData();
+        this.partNumberMRUValues = this.angularDataService.getMRUList("partNumberMRU");
+        this.ncNumberMRUValues = this.angularDataService.getMRUList("ncNumberMRU");
         this.activate();
         this.resetFields();
     }
@@ -102,10 +102,10 @@ export class NcNcToCaRelation extends NcReportsCommonController implements OnIni
 
     prepParamsForReport () {
         if (this.record.partNumber) {
-            this.dataService.addMRUEntry('partNumberMRU', this.record.partNumber);
+            this.angularDataService.addMRUEntry('partNumberMRU', this.record.partNumber);
         }
         if (this.record.ncNumber) {
-            this.dataService.addMRUEntry('ncNumberMRU', this.record.ncNumber);
+            this.angularDataService.addMRUEntry('ncNumberMRU', this.record.ncNumber);
         }
         let params : any = {};
         params.businessUnit = this.userData.businessUnit;

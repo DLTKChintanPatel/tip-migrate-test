@@ -4,7 +4,7 @@
 import $log from 'hlog';
 import { Component, OnInit, OnDestroy, Inject, ViewChild} from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import DataService from '../../../../common/dataservice/dataService';
+import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import {UIRouter} from '@uirouter/angular';
 import { ActionQueryService } from './actionQuery.service';
 import {ActionDomain} from '../action.domain';
@@ -20,7 +20,7 @@ import { triStateCheckBoxToggled } from '../../../../utils/dxUtils/dxCheckboxUti
   })
 export class ActionQuery extends BaseComponentController implements OnInit, OnDestroy {
     actionQueryService: ActionQueryService;
-    dataService: DataService;
+    angularDataService: AngularDataService;
     vari: any[];
     domain: ActionDomain;
     messageDialogBoxService: MessageDialogBoxService;
@@ -29,16 +29,16 @@ export class ActionQuery extends BaseComponentController implements OnInit, OnDe
 
     @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;
 
-    constructor(actionQueryService: ActionQueryService, dataService: DataService, 
+    constructor(actionQueryService: ActionQueryService, angularDataService: AngularDataService, 
         actionDomain: ActionDomain, messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("actionQuery", dataService, uiRouter, actionDomain, tipSharedService);
+        super("actionQuery", angularDataService, uiRouter, actionDomain, tipSharedService);
         
         this.actionQueryService = actionQueryService;
-        this.dataService = dataService;
+        this.angularDataService = angularDataService;
         this.domain = actionDomain;
         this.messageDialogBoxService = messageDialogBoxService;
         this.uiRouter = uiRouter;
-        this.vari = this.dataService.languageObject;
+        this.vari = this.angularDataService.languageObject;
     }
 
     ngOnInit(): void {

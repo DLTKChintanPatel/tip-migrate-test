@@ -6,7 +6,6 @@ import $log from 'hlog';
 import lodash from 'lodash';
 import { map } from 'rxjs/operators';
 import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
-import DataService from '../../../../common/dataservice/dataService';
 import { CaType } from '../../../../common/dataservice/domain/caType.model';
 import { CalineDListDTO } from '../../../../common/dataservice/dto/calineDListDTO.model';
 import { SpcPointDTO } from '../../../../common/dataservice/dto/spcPointDTO.model';
@@ -28,22 +27,21 @@ import { SpcPastResultsService } from './spcPastResults.service';
 })
 export class SpcPastResultsComponent extends BaseComponentController implements OnInit, OnDestroy {
     spcPastResultsService: SpcPastResultsService;
-    dataService: DataService;
+    angularDataService: AngularDataService;
     domain: SpcPastResultsDomain;
     messageDialogBoxService: MessageDialogBoxService;
     spcPartResultsCaTypeGridContainer: string;
-    angularDataService: AngularDataService;
     tipSharedService : TipSharedService;
     caTypeListGridConfig: TipGridConfig<any>;
     caTypeListGridData: CaType[] ;
     @ViewChild('spcPartResultGridComponent') spcPartResultGridComponent: GridComponent;
     setup: any;
 
-    constructor(spcPastResultsService : SpcPastResultsService, dataService: DataService, spcPastResultsDomain: SpcPastResultsDomain, uiRouter: UIRouter, tipSharedService: TipSharedService, angularDataService: AngularDataService){
-        super("spcPastResults", dataService, uiRouter, spcPastResultsDomain,  tipSharedService);
+    constructor(spcPastResultsService : SpcPastResultsService, spcPastResultsDomain: SpcPastResultsDomain, uiRouter: UIRouter, tipSharedService: TipSharedService, angularDataService: AngularDataService){
+        super("spcPastResults", angularDataService, uiRouter, spcPastResultsDomain,  tipSharedService);
         
         this.spcPastResultsService = spcPastResultsService;
-        this.dataService = dataService;
+        this.angularDataService = angularDataService;
         this.domain = spcPastResultsDomain;
         this.tipSharedService = tipSharedService;
         this.messageDialogBoxService = this.tipSharedService.messageDialogBoxService;
@@ -51,13 +49,13 @@ export class SpcPastResultsComponent extends BaseComponentController implements 
         this.spcPartResultsCaTypeGridContainer = "spcPartResultsCaTypeGridContainer";
         this.userData = this.angularDataService.getUser().getUserData();
         this.vari = this.angularDataService.returnLanguage();
-        if (!this.dataService.getCaReturning() && !this.tipSharedService.stateInfoService.getPreviousState().includes("app.statisticalprocesscontrol.spcpastresults")) {
+        if (!this.angularDataService.getCaReturning() && !this.tipSharedService.stateInfoService.getPreviousState().includes("app.statisticalprocesscontrol.spcpastresults")) {
             this.domain.clear();
         }
         super.activate();
 
         setTimeout(() => {
-            this.dataService.setCaReturning(false);
+            this.angularDataService.setCaReturning(false);
         }, 0);
 
         this.domain.readOnly = !this.userData.menuAccessMap.SPCfrmSpcPastResults302 || this.userData.menuAccessMap.SPCfrmSpcPastResults302.accessType !== 'E' || this.userData.businessUnitObj.buIsMasterBu !== 'F';
@@ -382,8 +380,8 @@ export class SpcPastResultsComponent extends BaseComponentController implements 
                         },
                         "riskInitiated": false
                     };
-                    //               this.dataService.setCaData(data);
-                    // this.dataService.setCaReturnState(this.$state.current.name);
+                    //               this.angularDataService.setCaData(data);
+                    // this.angularDataService.setCaReturnState(this.$state.current.name);
                     this.angularDataService.saveCaDiscrepancy(params_).pipe(map(response => response.body )).subscribe(() => {
                         this.uiRouter.stateService.go('app.correctiveaction.caidentification', { "caParams": data, "caReturnState": this.uiRouter.globals.current.name});
                     });

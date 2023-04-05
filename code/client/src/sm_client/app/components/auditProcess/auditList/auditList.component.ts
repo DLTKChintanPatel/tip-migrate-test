@@ -110,7 +110,7 @@ export class AuditListComponent extends AuditProcessCommonController implements 
                 this.activate();
             } else {
                 this.subscribeToEventQueueService(this.tipSharedService.appDomain, 'LANGUAGE_READY', () => {
-                    this.vari = this.dataService.returnLanguage();
+                    this.vari = this.angularDataService.returnLanguage();
                     this.activate();
                 });
             }

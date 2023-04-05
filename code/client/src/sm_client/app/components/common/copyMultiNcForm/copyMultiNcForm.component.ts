@@ -8,7 +8,7 @@ import { map } from 'rxjs/operators';
 import lodash from 'lodash';
 import { DxHtmlEditorComponent } from 'devextreme-angular';
 import Enums from '../enums';
-import DataService from 'src/sm_client/app/common/dataservice/dataService';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import MessageDialogBoxService from 'src/sm_client/app/components/messageDialogBox/messageDialogBox.service';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
@@ -77,7 +77,7 @@ export class CopyMultiNcFormComponent implements OnInit, AfterViewInit {
     @Input() parentScope: any;
     @Output() onCancelClicked = new EventEmitter<any[]>();
     name: string;
-    dataService: DataService;
+    angularDataService: AngularDataService;
     angularDataService: AngularDataService;
     messageDialogBoxService: MessageDialogBoxService;
     userData: any;
@@ -223,18 +223,18 @@ export class CopyMultiNcFormComponent implements OnInit, AfterViewInit {
     ngOnInit(): void {
         this.thisScope = this;
         this.name = 'copyMultiNcForm';
-        this.dataService = this.tipSharedService.dataService;
         this.angularDataService = this.tipSharedService.angularDataService;
-        this.userData = this.dataService.getUser().getUserData();
+        this.angularDataService = this.tipSharedService.angularDataService;
+        this.userData = this.angularDataService.getUser().getUserData();
         this.messageDialogBoxService = this.tipSharedService.messageDialogBoxService;
         this.enums = new Enums();
 
-        this.workOrderMRUValues = this.dataService.getMRUList("workOrderMRU");
-        this.partNumberMRUValues = this.dataService.getMRUList("partNumberMRU");
-        this.customerNumberMRUValues = this.dataService.getMRUList("customerNumberMRU");
-        this.receiverNumberMRUValues = this.dataService.getMRUList("receiverNumberMRU");
-        this.workCenterMRUValues = this.dataService.getMRUList("workCenterMRU");
-        this.supplierMRUValues = this.dataService.getMRUList("supplierMRU");
+        this.workOrderMRUValues = this.angularDataService.getMRUList("workOrderMRU");
+        this.partNumberMRUValues = this.angularDataService.getMRUList("partNumberMRU");
+        this.customerNumberMRUValues = this.angularDataService.getMRUList("customerNumberMRU");
+        this.receiverNumberMRUValues = this.angularDataService.getMRUList("receiverNumberMRU");
+        this.workCenterMRUValues = this.angularDataService.getMRUList("workCenterMRU");
+        this.supplierMRUValues = this.angularDataService.getMRUList("supplierMRU");
         this.enums = new Enums();
         this.copyMultiNcListGridContainer = 'copyMultiNcListGridContainer';
         this.copyMultiNcListLineGridContainer = 'copyMultiNcListLineGridContainer';
@@ -744,25 +744,25 @@ export class CopyMultiNcFormComponent implements OnInit, AfterViewInit {
         // validate
         let request: NonconformanceDTO = this.buildTrialReq();
         if (request.workOrder) {
-            this.dataService.addMRUEntry("workOrderMRU", request.workOrder);
+            this.angularDataService.addMRUEntry("workOrderMRU", request.workOrder);
         }
         if (request.ncPn) {
-            this.dataService.addMRUEntry("partNumberMRU", request.ncPn);
+            this.angularDataService.addMRUEntry("partNumberMRU", request.ncPn);
         }
         if (request.customerNumber) {
-            this.dataService.addMRUEntry("customerNumberMRU", request.customerNumber);
+            this.angularDataService.addMRUEntry("customerNumberMRU", request.customerNumber);
         }
         if (request.ncRecNum) {
-            this.dataService.addMRUEntry("receiverNumberMRU", request.ncRecNum);
+            this.angularDataService.addMRUEntry("receiverNumberMRU", request.ncRecNum);
         }
         if (request.workCenter) {
-            this.dataService.addMRUEntry("workCenterMRU", request.workCenter);
+            this.angularDataService.addMRUEntry("workCenterMRU", request.workCenter);
         }
         if (request.ncSupplier) {
-            this.dataService.addMRUEntry("supplierMRU", request.ncSupplier);
+            this.angularDataService.addMRUEntry("supplierMRU", request.ncSupplier);
         }
 
-        this.dataService.nonconformanceCreate(request).then(data => {
+        this.angularDataService.nonconformanceCreate(request).then(data => {
             $log.info("nonconformanceCreate", data);
             if (data.data.message) {
                 this.handleValidationErrors(data.data.message);
@@ -926,7 +926,7 @@ export class CopyMultiNcFormComponent implements OnInit, AfterViewInit {
                     "businessUnit": this.userData.businessUnit,
                     "isNcViewOnly": true
                 };
-                this.dataService.getNonConformance(params).then(data => {
+                this.angularDataService.getNonConformance(params).then(data => {
                     $log.info("getNonConformance", data);
                     if (data.data.message) {
                         this.warningMessage = this.getVariMessage(data.data.message);

@@ -8,7 +8,7 @@ export class LogEventsCommonController extends BaseComponentController {
     uiRouter: UIRouter;
 
     constructor(name: string, logEventsDomain: LogEventsDomain, tipSharedService: TipSharedService) {
-        super(name, tipSharedService.dataService, tipSharedService.uiRouter, logEventsDomain, tipSharedService);
+        super(name, tipSharedService.angularDataService, tipSharedService.uiRouter, logEventsDomain, tipSharedService);
         this.domain = logEventsDomain;
         this.uiRouter = tipSharedService.uiRouter;
 

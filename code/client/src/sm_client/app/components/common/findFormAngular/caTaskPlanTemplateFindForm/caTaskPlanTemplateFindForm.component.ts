@@ -1,7 +1,7 @@
 import { Component, EventEmitter, Input, OnInit, Output, ViewChild, AfterViewInit } from '@angular/core';
 import { TipGridColumn, TipGridConfig } from '../../../tipBasicComponents/grid/grid.types';
 import { FindFormGridUtils } from '../genericFindForm/findFormGrid/findFormGrid.utils';
-import DataService from '../../../../common/dataservice/dataService';
+import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import Enums from '../../enums';
 import { FindFormGridInfo } from '../genericFindForm/findForm.types';
@@ -29,10 +29,10 @@ export class CaTaskPlanTemplateFindFormComponent implements OnInit {
     caTaskPlanTemplateMRUValues: string[];
     caTaskPlanTemplateLowerData: CaTaskPlanTemplateLowerDTO[][];
     
-	constructor(private dataService: DataService, private messageDialogBoxService: MessageDialogBoxService, private angularDataService: AngularDataService) {
+	constructor(private angularDataService: AngularDataService, private messageDialogBoxService: MessageDialogBoxService, private angularDataService: AngularDataService) {
 		this.findFormData = {}
-        this.userData = dataService.getUser().getUserData();
-        this.caTaskPlanTemplateMRUValues = this.dataService.getMRUList("caTaskPlanTemplateMRU");
+        this.userData = angularDataService.getUser().getUserData();
+        this.caTaskPlanTemplateMRUValues = this.angularDataService.getMRUList("caTaskPlanTemplateMRU");
 	}
 
     ngOnInit(): void {
@@ -141,7 +141,7 @@ export class CaTaskPlanTemplateFindFormComponent implements OnInit {
     findCaTaskPlanTemplate() {
         this.caTaskPlanTemplateUpperGridInfo.gridData = [];
         if (this.findFormData.templateName) {
-            this.dataService.addMRUEntry("caTaskPlanTemplateMRU", this.findFormData.templateName);
+            this.angularDataService.addMRUEntry("caTaskPlanTemplateMRU", this.findFormData.templateName);
         }
         let params = {
             "templateName": this.findFormData.templateName || null,

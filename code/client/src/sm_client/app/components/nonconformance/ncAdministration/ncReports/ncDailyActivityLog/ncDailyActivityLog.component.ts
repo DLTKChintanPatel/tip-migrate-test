@@ -7,7 +7,7 @@ import {UIRouter} from '@uirouter/angular';
 import angular from 'angular';
 import lodash from 'lodash';
 import moment from 'moment';
-import DataService from 'src/sm_client/app/common/dataservice/dataService';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { NCDailyActivityLogRequestDTO } from 'src/sm_client/app/common/dataservice/dto/nCDailyActivityLogRequestDTO.model';
 import { GenericCodeMaintenanceHeaderButtonRowComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceHeaderButtonRow/genericCodeMaintenanceHeaderButtonRow.component';
 import { openContractFindForm } from 'src/sm_client/app/components/common/contractFindForm/contractFindForm.controller';
@@ -41,7 +41,7 @@ import { NcDailyActivityLogService } from './ncDailyActivityLog.service';
   })
 export class NcDailyActivityLog extends NcReportsCommonController implements OnInit, OnDestroy{
     ncDailyActivityLogService: NcDailyActivityLogService;
-    dataService: DataService;
+    angularDataService: AngularDataService;
     vari: any[];
     domain: NcReportsDomain;
     messageDialogBoxService: MessageDialogBoxService;
@@ -84,24 +84,24 @@ export class NcDailyActivityLog extends NcReportsCommonController implements OnI
     partNumberMRUValues: string[];
     ncTypes: string[];
 
-    constructor(ncDailyActivityLogService: NcDailyActivityLogService, dataService: DataService,
+    constructor(ncDailyActivityLogService: NcDailyActivityLogService, angularDataService: AngularDataService,
         ncReportsDomain: NcReportsDomain, messageDialogBoxService: MessageDialogBoxService,
         uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("ncDailyActivityLog", ncDailyActivityLogService, dataService,  messageDialogBoxService, uiRouter, ncReportsDomain, tipSharedService);
+        super("ncDailyActivityLog", ncDailyActivityLogService, angularDataService,  messageDialogBoxService, uiRouter, ncReportsDomain, tipSharedService);
 
         this.domain = ncReportsDomain;
-        this.dataService = dataService;
+        this.angularDataService = angularDataService;
         this.messageDialogBoxService = messageDialogBoxService;
-        this.userData = this.dataService.getUser().getUserData();
+        this.userData = this.angularDataService.getUser().getUserData();
         this.ncDailyActivityLogService = ncDailyActivityLogService;
-        this.vari = this.dataService.returnLanguage();
+        this.vari = this.angularDataService.returnLanguage();
         this.uiRouter = uiRouter;
     }
 
     ngOnInit(): void {
         super.onInit();
         this.record = {};
-        this.partNumberMRUValues = this.dataService.getMRUList("partNumberMRU");
+        this.partNumberMRUValues = this.angularDataService.getMRUList("partNumberMRU");
         this.activate();
         this.resetFields();
     }
@@ -138,7 +138,7 @@ export class NcDailyActivityLog extends NcReportsCommonController implements OnI
 
     prepParamsForReport () {
         if (this.record.partNumber) {
-            this.dataService.addMRUEntry('partNumberMRU', this.record.partNumber);
+            this.angularDataService.addMRUEntry('partNumberMRU', this.record.partNumber);
         }
         let params : NCDailyActivityLogRequestDTO = {};
         //params.casn = this.casn;

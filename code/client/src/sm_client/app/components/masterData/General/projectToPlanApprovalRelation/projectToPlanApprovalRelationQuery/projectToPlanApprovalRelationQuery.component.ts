@@ -9,7 +9,7 @@ import {ProjectToPlanApprovalRelationDomain} from '../projectToPlanApprovalRelat
 import MessageDialogBoxService from "../../../../messageDialogBox/messageDialogBox.service";
 import BaseComponentController from "../../../../baseComponent.controller";
 import {GenericCodeMaintenanceQueryComponent} from "../../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQuery.component";
-import DataService from "../../../../../common/dataservice/dataService";
+import { AngularDataService } from "../../../../../common/dataservice/angularDataService.service";
 import {CODE_MAINTENANCE_TABS} from "../../../../common/enums-angular";
 import { GetContractRequestDTO } from 'src/sm_client/app/common/dataservice/dto/getContractRequestDTO.model';
 import lodash from 'lodash';
@@ -35,16 +35,16 @@ export class ProjectToPlanApprovalRelationQuery extends BaseComponentController 
     @ViewChild(ProjectFindFormComponent) projectFindFormComponent: ProjectFindFormComponent;
     @ViewChild(ContractFindFormComponent) contractFindFormComponent: ContractFindFormComponent;
 
-    constructor(projectToPlanApprovalRelationQueryService: ProjectToPlanApprovalRelationQueryService, dataService: DataService,
+    constructor(projectToPlanApprovalRelationQueryService: ProjectToPlanApprovalRelationQueryService, angularDataService: AngularDataService,
         projectToPlanApprovalRelationDomain: ProjectToPlanApprovalRelationDomain, messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("projectToPlanApprovalRelationQuery", dataService, uiRouter, projectToPlanApprovalRelationDomain, tipSharedService);
+        super("projectToPlanApprovalRelationQuery", angularDataService, uiRouter, projectToPlanApprovalRelationDomain, tipSharedService);
 
         this.projectToPlanApprovalRelationQueryService = projectToPlanApprovalRelationQueryService;
-        this.dataService = tipSharedService.angularDataService;
+        this.angularDataService = tipSharedService.angularDataService;
         this.domain = projectToPlanApprovalRelationDomain;
         this.messageDialogBoxService = messageDialogBoxService;
         this.uiRouter = uiRouter;
-        this.vari = this.dataService.languageObject;
+        this.vari = this.angularDataService.languageObject;
     }
 
     ngOnInit(): void {

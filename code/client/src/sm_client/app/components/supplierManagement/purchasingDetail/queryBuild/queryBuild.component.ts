@@ -1,7 +1,7 @@
 import { Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
 import { UIRouter } from "@uirouter/core";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
-import DataService from "src/sm_client/app/common/dataservice/dataService";
+import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
 import { PurchasingDetailCommonController } from "../purchasingDetailCommon.controller";
 import { PurchasingDetailDomain } from "../purchasingDetail.domain";
 import { QueryBuildService } from "./queryBuild.service";
@@ -25,7 +25,7 @@ import MessageDialogBoxService from "src/sm_client/app/components/messageDialogB
 
 export class QueryBuild extends PurchasingDetailCommonController implements OnInit, OnDestroy{
     queryBuildService: QueryBuildService;
-    dataService: DataService;
+    angularDataService: AngularDataService;
     domain: PurchasingDetailDomain;
     messageDialogBoxService: MessageDialogBoxService;
     uiRouter: UIRouter;
@@ -71,28 +71,28 @@ export class QueryBuild extends PurchasingDetailCommonController implements OnIn
         this.partCriticalityFindForm.componentSetter(element);
     }
 
-    constructor(queryBuildService: QueryBuildService, dataService: DataService, purchasingDetailDomain: PurchasingDetailDomain,
+    constructor(queryBuildService: QueryBuildService, angularDataService: AngularDataService, purchasingDetailDomain: PurchasingDetailDomain,
         messageDialogBoxService: MessageDialogBoxService, uiRouter: UIRouter, tipSharedService: TipSharedService,
                 purchasingDetailService: PurchasingDetailService) {
-        super("queryBuild", dataService, uiRouter, purchasingDetailDomain, tipSharedService, purchasingDetailService);
+        super("queryBuild", angularDataService, uiRouter, purchasingDetailDomain, tipSharedService, purchasingDetailService);
         this.queryBuildService = queryBuildService;
-        this.dataService = dataService;
+        this.angularDataService = angularDataService;
         this.domain = purchasingDetailDomain;
         this.messageDialogBoxService = messageDialogBoxService;
         this.uiRouter = uiRouter;
-        this.vari = this.dataService.languageObject;
+        this.vari = this.angularDataService.languageObject;
         this.purchasingDetailService = purchasingDetailService;
         this.siteCodeArray = [];
         this.purchaseData = this.purchasingDetailService.purchaseData;
-        this.partNumberMRUValues = this.dataService.getMRUList("partNumberMRU");
-        this.supplierMRUValues = this.dataService.getMRUList("supplierMRU");
-        this.commodityCodeMRUValues = this.dataService.getMRUList("commodityCodeMRU");
+        this.partNumberMRUValues = this.angularDataService.getMRUList("partNumberMRU");
+        this.supplierMRUValues = this.angularDataService.getMRUList("supplierMRU");
+        this.commodityCodeMRUValues = this.angularDataService.getMRUList("commodityCodeMRU");
         let self = this;
         if (this.vari) {
             this.setLanguageAfterInit();
         } else {
             this.subscribeToEventQueueService(this.domain, 'LANGUAGE_READY', () => {
-                self.vari = self.dataService.returnLanguage();
+                self.vari = self.angularDataService.returnLanguage();
                 self.setLanguageAfterInit();
             });
         }
@@ -147,13 +147,13 @@ export class QueryBuild extends PurchasingDetailCommonController implements OnIn
 
     getQueryData() {
         if (this.purchaseData.partNumSearch) {
-            this.dataService.addMRUEntry('partNumberMRU', this.purchaseData.partNumSearch);
+            this.angularDataService.addMRUEntry('partNumberMRU', this.purchaseData.partNumSearch);
         }
         if (this.purchaseData.supplierSearch) {
-            this.dataService.addMRUEntry('supplierMRU', this.purchaseData.supplierSearch);
+            this.angularDataService.addMRUEntry('supplierMRU', this.purchaseData.supplierSearch);
         }
         if (this.purchaseData.commodityCode) {
-            this.dataService.addMRUEntry('commodityCodeMRU', this.purchaseData.commodityCode);
+            this.angularDataService.addMRUEntry('commodityCodeMRU', this.purchaseData.commodityCode);
         }
         this.purchasingDetailService.opLineIndex = -1;
         this.purchasingDetailService.origPoLine = null;
@@ -170,7 +170,7 @@ export class QueryBuild extends PurchasingDetailCommonController implements OnIn
     }
 
     getParamBase() {
-        let userData = this.dataService.getUser().getUserData();
+        let userData = this.angularDataService.getUser().getUserData();
         return {
             "loginId":      userData.loginId,
             "businessUnit": userData.businessUnit,

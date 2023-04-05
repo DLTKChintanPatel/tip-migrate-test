@@ -60,7 +60,7 @@ export class SnParamsHistList extends SnParamsCommonController implements OnInit
 		super.onDestroy();
 	}
 	ngAfterViewInit(): void {
-		this.gridHelper = new GridHelper(this.dataService, this.snParamsListGridContainer, this.snParamsListGenericName, this.dataGrid.getGridInstance());
+		this.gridHelper = new GridHelper(this.angularDataService, this.snParamsListGridContainer, this.snParamsListGenericName, this.dataGrid.getGridInstance());
         this.gridDataSource = new TipGridDataSource(
             this.domain.getSnParamsGridData.bind(this.domain),
             this.domain.getCurrentGridResults.bind(this.domain),

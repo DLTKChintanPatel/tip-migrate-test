@@ -2,7 +2,7 @@
 
 import $log from 'hlog';
 import { OnInit, OnDestroy, Component } from '@angular/core';
-import DataService from '../../../common/dataservice/dataService';
+import { AngularDataService } from '../../../common/dataservice/angularDataService.service';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { environment } from 'src/environments/environment';
 import { TipHelpModalService } from './tipHelpModal.service';
@@ -14,7 +14,7 @@ import { TipHelpModalService } from './tipHelpModal.service';
 export class TipHelpModalComponent implements OnInit, OnDestroy {
     vari: any;
     userData: any;
-    dataService: DataService;
+    angularDataService: AngularDataService;
     angularDataService: AngularDataService;
     tipHelpModalService: TipHelpModalService;
     fileHelpPage: any; 
@@ -22,8 +22,8 @@ export class TipHelpModalComponent implements OnInit, OnDestroy {
     modalName: string; // used in the modal template and service
     disableMoreInfoButton: boolean; // used in the modal template and service
 
-	constructor(dataService: DataService, angularDataService: AngularDataService, tipHelpModalService: TipHelpModalService) {
-		this.dataService = dataService;
+	constructor(angularDataService: AngularDataService, angularDataService: AngularDataService, tipHelpModalService: TipHelpModalService) {
+		this.angularDataService = angularDataService;
         this.angularDataService = angularDataService;
         this.tipHelpModalService = tipHelpModalService;
 	}
@@ -31,10 +31,10 @@ export class TipHelpModalComponent implements OnInit, OnDestroy {
     ngOnInit(): void {
         $log.info('TipHelpModal On Init');
         if (!this.userData) {
-            this.userData = this.dataService.getUser().getUserData();
+            this.userData = this.angularDataService.getUser().getUserData();
         }
         if (!this.vari) {
-            this.vari = this.dataService.returnLanguage();
+            this.vari = this.angularDataService.returnLanguage();
         }
     }
 

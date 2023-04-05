@@ -5,7 +5,7 @@ import { Component, OnInit, OnDestroy, AfterViewInit, Inject, ViewChild } from '
 import { UIRouter } from '@uirouter/angular';
 
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import DataService from '../../../../common/dataservice/dataService';
+import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import {RecordLockDomain} from '../recordLock.domain';
 import { RecordLockCommonController } from '../recordLockCommon.controller';
@@ -23,7 +23,7 @@ import { GRID_CONTAINERS_GENERIC_NAMES } from '../../../common/enums-angular';
 
 export class RecordLockList extends RecordLockCommonController implements OnInit, OnDestroy, AfterViewInit {
     recordLockListService: RecordLockListService;
-    dataService: DataService;
+    angularDataService: AngularDataService;
     domain: RecordLockDomain;
     messageDialogBoxService: MessageDialogBoxService;
     uiRouter: UIRouter;
@@ -35,17 +35,17 @@ export class RecordLockList extends RecordLockCommonController implements OnInit
     recordLockGridDataSource: TipGridDataSource<any>;
     recordLockGridHelper: GridHelper;
     @ViewChild(GridComponent) dataGrid: GridComponent;
-    constructor(recordLockListService: RecordLockListService, dataService: DataService,
+    constructor(recordLockListService: RecordLockListService, angularDataService: AngularDataService,
         recordLockDomain: RecordLockDomain, messageDialogBoxService: MessageDialogBoxService,
         uiRouter: UIRouter, tipSharedService: TipSharedService) {
-        super('recordLockList', dataService, uiRouter, recordLockDomain, tipSharedService);
+        super('recordLockList', angularDataService, uiRouter, recordLockDomain, tipSharedService);
         
         this.recordLockListService = recordLockListService;
-        this.dataService = dataService;
+        this.angularDataService = angularDataService;
         this.domain = recordLockDomain;
         this.messageDialogBoxService = messageDialogBoxService;
         this.uiRouter = uiRouter;
-        this.vari = this.dataService.languageObject;
+        this.vari = this.angularDataService.languageObject;
 
         this.recordLockListGridContainer = GRID_CONTAINERS_GENERIC_NAMES.AC_RECORD_LOCK_LIST_GRID_CONTAINER;
         this.recordLockListGridGenericName = GRID_CONTAINERS_GENERIC_NAMES.MD_AC_RECORD_LOCK_LIST_GRID_GENERIC_NAME;
@@ -67,7 +67,7 @@ export class RecordLockList extends RecordLockCommonController implements OnInit
 
     ngAfterViewInit(): void {
         this.domain.dataGrid = this.dataGrid;
-        this.recordLockGridHelper = new GridHelper(this.dataService, this.recordLockListGridContainer, this.recordLockListGridGenericName, this.dataGrid.getGridInstance());
+        this.recordLockGridHelper = new GridHelper(this.angularDataService, this.recordLockListGridContainer, this.recordLockListGridGenericName, this.dataGrid.getGridInstance());
         this.recordLockGridDataSource = new TipGridDataSource(
             this.domain.getOriginalGridData.bind(this.domain),
             this.domain.getCurrentGridResults.bind(this.domain),

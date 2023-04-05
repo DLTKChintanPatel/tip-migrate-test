@@ -44,7 +44,7 @@ export class AmCommodityQuery extends AmCommodityToCommoncritCommonController im
 
     query() {
         if (this.commodityCode) {
-            this.dataService.addMRUEntry('commodityCodeMRU', this.commodityCode);
+            this.angularDataService.addMRUEntry('commodityCodeMRU', this.commodityCode);
         }
         let params = {
             "description":            this.description,

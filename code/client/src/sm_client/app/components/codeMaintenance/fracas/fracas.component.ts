@@ -2,7 +2,7 @@
 'use strict';
 import $log from 'hlog';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import DataService from "../../../common/dataservice/dataService";
+import { AngularDataService } from "../../../common/dataservice/angularDataService.service";
 import {FracasDomain} from "./fracas.domain";
 import {FracasService} from "./fracas.service";
 import MessageDialogBoxService from "../../messageDialogBox/messageDialogBox.service";
@@ -19,18 +19,18 @@ import {FracasIdentifierRequestDTO} from "../../../common/dataservice/dto/fracas
 
 export class Fracas extends FracasCommonController implements OnInit, OnDestroy {
     fracasService: FracasService;
-    dataService: DataService;
+    angularDataService: AngularDataService;
     domain: FracasDomain;
     messageDialogBoxService: MessageDialogBoxService;
     uiRouter: UIRouter;
     vari: any[];
-    constructor(fracasService: FracasService, dataService: DataService, fracasDomain: FracasDomain,
+    constructor(fracasService: FracasService, angularDataService: AngularDataService, fracasDomain: FracasDomain,
                 messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("fracas", dataService, uiRouter, fracasDomain, messageDialogBoxService, tipSharedService);
+        super("fracas", angularDataService, uiRouter, fracasDomain, messageDialogBoxService, tipSharedService);
         this.domain = fracasDomain;
-        this.dataService = dataService;
-        this.userData = this.dataService.getUser().getUserData();
-        this.vari = this.dataService.returnLanguage();
+        this.angularDataService = angularDataService;
+        this.userData = this.angularDataService.getUser().getUserData();
+        this.vari = this.angularDataService.returnLanguage();
         this.messageDialogBoxService = messageDialogBoxService;
         this.fracasService = fracasService;
 

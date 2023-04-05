@@ -1,6 +1,6 @@
 'use strict';
 
-import DataService from "src/sm_client/app/common/dataservice/dataService";
+import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
 import { UIRouter } from "@uirouter/core";
 import BaseComponentController from "src/sm_client/app/components/baseComponent.controller";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
@@ -12,7 +12,7 @@ import { RskReportsService } from "../../riskManagement/rskReports/rskReports.se
 export class RskReportsCommonController extends BaseComponentController {
     domain: RskReportsDomain;
     constructor(name: string, private rskReportsService: RskReportsService, uiRouter: UIRouter, rskReportsDomain: RskReportsDomain, tipSharedService: TipSharedService) {
-        super(name, tipSharedService.dataService, uiRouter, rskReportsDomain, tipSharedService);
+        super(name, tipSharedService.angularDataService, uiRouter, rskReportsDomain, tipSharedService);
 
         this.domain = rskReportsDomain;
     }

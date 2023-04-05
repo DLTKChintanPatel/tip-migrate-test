@@ -1,6 +1,6 @@
 // LINT_TAG 73044CD61BB74194453CFAE70F8D74A9F5A086960EAC24EE9166F255294B933F
 import {AfterViewInit, Component, Inject, OnDestroy, OnInit, ViewChild} from '@angular/core';
-import DataService from '../../../../common/dataservice/dataService';
+import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import { UIRouter } from '@uirouter/angular';
 import { RiClauseFormViewService } from './riClauseFormView.service';
 import { RiClauseDomain } from '../riClause.domain';
@@ -26,7 +26,7 @@ import {MemoRequestDTO} from "../../../../common/dataservice/dto/memoRequestDTO.
 })
 export class RiClauseFormView extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
     riClauseFormViewService: RiClauseFormViewService;
-    dataService: DataService;
+    angularDataService: AngularDataService;
     domain: RiClauseDomain;
     messageDialogBoxService: MessageDialogBoxService;
     uiRouter: UIRouter;
@@ -43,14 +43,14 @@ export class RiClauseFormView extends BaseComponentController implements OnInit,
     @ViewChild("clauseAttachment") clauseAttachmentBar: TipAttachmentBarComponent;
     @ViewChild("clauseHtmlEditor") clauseHtmlEditorComponent: DxHtmlEditorComponent;
 
-    constructor(riClauseFormViewService: RiClauseFormViewService, dataService: DataService,
+    constructor(riClauseFormViewService: RiClauseFormViewService, angularDataService: AngularDataService,
         riClauseDomain: RiClauseDomain, messageDialogBoxService: MessageDialogBoxService,
         uiRouter: UIRouter, tipSharedService: TipSharedService) {
-        super("riClauseFormView", dataService, uiRouter, riClauseDomain, tipSharedService)
+        super("riClauseFormView", angularDataService, uiRouter, riClauseDomain, tipSharedService)
 
         this.riClauseFormViewService = riClauseFormViewService;
         this.domain = riClauseDomain;
-        this.dataService = dataService;
+        this.angularDataService = angularDataService;
         this.messageDialogBoxService = messageDialogBoxService;
         this.record = {};
 

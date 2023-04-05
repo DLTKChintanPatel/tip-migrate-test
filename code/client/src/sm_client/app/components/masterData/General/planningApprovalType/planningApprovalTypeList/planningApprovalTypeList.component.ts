@@ -2,7 +2,7 @@ import { AfterViewInit, Component, Inject, OnDestroy, OnInit, ViewChild } from "
 import { UIRouter } from "@uirouter/core";
 import dxDataGrid from "devextreme/ui/data_grid";
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import DataService from "src/sm_client/app/common/dataservice/dataService";
+import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
 import { GPlanningApprovalType } from "src/sm_client/app/common/dataservice/domain/gPlanningApprovalType.model";
 import { GridComponent, gridDoubleClick } from "src/sm_client/app/components/tipBasicComponents/grid/grid.component";
 import { TipGridConfig } from "src/sm_client/app/components/tipBasicComponents/grid/grid.types";
@@ -30,7 +30,7 @@ export class PlanningApprovalTypeListComponent extends PlanningApprovalTypeCommo
         super("planningApprovalTypeList", uiRouter, planningApprovalTypeDomain, tipSharedService);
         this.planningApprovalTypeGridContainer =  this.enums.PLANNING_APPROVAL_TYPE_GRID_CONTAINER;
         this.planningApprovalTypeGridGenericName = this.enums.PLANNING_APPROVAL_TYPE_GRID_GENERIC_NAME;
-        this.dataService = tipSharedService.angularDataService;
+        this.angularDataService = tipSharedService.angularDataService;
     }
 
 	ngOnInit(): void {
@@ -38,7 +38,7 @@ export class PlanningApprovalTypeListComponent extends PlanningApprovalTypeCommo
 	}
     
     ngAfterViewInit() {
-        this.planningApprovalTypeGridHelper = new GridHelper(this.dataService, this.planningApprovalTypeGridContainer, this.planningApprovalTypeGridGenericName, this.getGridInstance());
+        this.planningApprovalTypeGridHelper = new GridHelper(this.angularDataService, this.planningApprovalTypeGridContainer, this.planningApprovalTypeGridGenericName, this.getGridInstance());
         this.planningApprovalTypeGridDataSource = new TipGridDataSource(
             this.domain.getGridData.bind(this.domain),
             this.domain.getVisibleItems.bind(this.domain),

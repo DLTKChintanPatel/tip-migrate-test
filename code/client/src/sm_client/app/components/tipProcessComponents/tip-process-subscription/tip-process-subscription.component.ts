@@ -2,7 +2,6 @@ import { Component, Input, OnInit, ViewChild } from "@angular/core";
 import DataSource from "devextreme/data/data_source";
 import lodash from "lodash";
 import $log from 'hlog';
-import DataService from "src/sm_client/app/common/dataservice/dataService";
 import Enums from "../../common/enums";
 import MessageDialogBoxService from "../../messageDialogBox/messageDialogBox.service";
 import { GridComponent } from "../../tipBasicComponents/grid/grid.component";

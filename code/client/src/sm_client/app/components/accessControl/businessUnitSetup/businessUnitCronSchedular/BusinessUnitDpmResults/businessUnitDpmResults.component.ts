@@ -27,7 +27,7 @@ export class BusinessUnitDpmResultsComponent extends BaseComponentController imp
 
     constructor(private businessUnitDpmResultsService: BusinessUnitDpmResultsService, 
         public domain: BusinessUnitDpmResultsDomain,public businessSetupDomain: BusinessUnitSetupDomain, tipSharedService: TipSharedService) {
-            super("businessUnitDpmResults", tipSharedService.dataService, tipSharedService.uiRouter, domain, 
+            super("businessUnitDpmResults", tipSharedService.angularDataService, tipSharedService.uiRouter, domain, 
             tipSharedService);
         }
 
@@ -36,7 +36,7 @@ export class BusinessUnitDpmResultsComponent extends BaseComponentController imp
         super.onInit();
         this.onConstructor();
         this.subscribeToEventQueueService(this.businessSetupDomain, 'UPDATE_LANG',  () => {
-            this.vari = this.dataService.returnLanguage();
+            this.vari = this.angularDataService.returnLanguage();
         });
        
         this.subscribeToEventQueueService(this.businessSetupDomain, 'RECORD_CHANGED', () => {

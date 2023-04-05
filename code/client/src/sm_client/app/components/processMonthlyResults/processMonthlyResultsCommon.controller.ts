@@ -31,7 +31,7 @@ export class ProcessMonthlyResultsCommonController extends BaseComponentControll
 
 
     constructor(name: string, processMonthlyResultsDomain: ProcessMonthlyResultsDomain, tipSharedService: TipSharedService) {
-        super(name, tipSharedService.dataService, tipSharedService.uiRouter, processMonthlyResultsDomain, tipSharedService);
+        super(name, tipSharedService.angularDataService, tipSharedService.uiRouter, processMonthlyResultsDomain, tipSharedService);
         this.domain = processMonthlyResultsDomain;
         this.setAccess();
 
@@ -46,9 +46,9 @@ export class ProcessMonthlyResultsCommonController extends BaseComponentControll
         this.toDateData = null;
         this.fromDateFormat = "";
         this.toDateFormat = "";
-        this.partNumberMRUValues = this.dataService.getMRUList("partNumberMRU");
-        this.supplierMRUValues = this.dataService.getMRUList("supplierMRU");
-        this.commodityCodeMRUValues = this.dataService.getMRUList("commodityCodeMRU");
+        this.partNumberMRUValues = this.angularDataService.getMRUList("partNumberMRU");
+        this.supplierMRUValues = this.angularDataService.getMRUList("supplierMRU");
+        this.commodityCodeMRUValues = this.angularDataService.getMRUList("commodityCodeMRU");
 
 
         if (this.userData.restrictSupplier && name === 'processmonthlyresults') {
@@ -102,7 +102,7 @@ export class ProcessMonthlyResultsCommonController extends BaseComponentControll
 
     clickCalculate(paramasFromRatingHistoryTab) : void {
         if (this.validateRequestData(paramasFromRatingHistoryTab)) {
-            let userData = this.dataService.getUser().getUserData();
+            let userData = this.angularDataService.getUser().getUserData();
             let params : SupplierPerformanceRequestDTO;
             if (paramasFromRatingHistoryTab) {
                 params = paramasFromRatingHistoryTab;
@@ -110,13 +110,13 @@ export class ProcessMonthlyResultsCommonController extends BaseComponentControll
                 params.debugMode = false;
             } else {
                 if (this.domain.partNumber) {
-                    this.dataService.addMRUEntry('partNumberMRU', this.domain.partNumber);
+                    this.angularDataService.addMRUEntry('partNumberMRU', this.domain.partNumber);
                 }
                 if (this.domain.supplier) {
-                    this.dataService.addMRUEntry('supplierMRU', this.domain.supplier);
+                    this.angularDataService.addMRUEntry('supplierMRU', this.domain.supplier);
                 }
                 if (this.domain.commodityCode) {
-                    this.dataService.addMRUEntry('commodityCodeMRU', this.domain.commodityCode);
+                    this.angularDataService.addMRUEntry('commodityCodeMRU', this.domain.commodityCode);
                 }
                 params = {
                     "businessUnit":          userData.businessUnit,

@@ -1,7 +1,7 @@
 import { Component, EventEmitter, Input, OnInit, Output, ViewChild, AfterViewInit } from '@angular/core';
 import { TipGridColumn, TipGridConfig } from '../../../tipBasicComponents/grid/grid.types';
 import { FindFormGridUtils } from '../genericFindForm/findFormGrid/findFormGrid.utils';
-import DataService from '../../../../common/dataservice/dataService';
+import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import Enums from '../../enums';
 import { FindFormGridInfo } from '../genericFindForm/findForm.types';
@@ -23,7 +23,7 @@ export class SupplierFindFormComponent implements OnInit {
     @Output() onCancelClicked= new EventEmitter<any>();
     multiSelect: boolean = false;
     findFormData: FindFormDataType;
-    dataService: DataService;
+    angularDataService: AngularDataService;
     angularDataService: AngularDataService;
     userData: any;
     messageDialogBoxService: MessageDialogBoxService;
@@ -36,16 +36,16 @@ export class SupplierFindFormComponent implements OnInit {
     parentScope?: any;
     readOnlySupplierAndSite: boolean;
     supplierMRUValues: string[];
-	constructor(dataService: DataService, messageDialogBoxService: MessageDialogBoxService, angularDataService: AngularDataService) {
+	constructor(angularDataService: AngularDataService, messageDialogBoxService: MessageDialogBoxService, angularDataService: AngularDataService) {
         this.findFormData = {}
-        this.dataService = dataService;
-        this.userData = dataService.getUser().getUserData();
+        this.angularDataService = angularDataService;
+        this.userData = angularDataService.getUser().getUserData();
         this.messageDialogBoxService = messageDialogBoxService;
         this.angularDataService = angularDataService;
 
         this.mfgReadOnly = false;
         this.readOnlySupplierAndSite = false;
-        this.supplierMRUValues = this.dataService.getMRUList("supplierMRU");
+        this.supplierMRUValues = this.angularDataService.getMRUList("supplierMRU");
 	}
 
     ngOnInit(): void {
@@ -121,7 +121,7 @@ export class SupplierFindFormComponent implements OnInit {
             this.findFormData.dateLastSurvayedTo = this.findFormData.dateLastSurvayedFrom;
         }
         if (this.findFormData.supplier) {
-            this.dataService.addMRUEntry('supplierMRU', this.findFormData.supplier);
+            this.angularDataService.addMRUEntry('supplierMRU', this.findFormData.supplier);
         }
         this.gridInfo.gridData = [];
         let params : FindSupplierRequestDTO = {

@@ -2832,6 +2832,7 @@ import { UserChangePasswordRequestDTO } from './dto/userChangePasswordRequestDTO
 import { UserChangePasswordResponseDTO } from './dto/userChangePasswordResponseDTO.model';
 import { OtherUserChangePasswordRequestDTO } from './dto/otherUserChangePasswordRequestDTO.model';
 import { User } from '../user/user';
+import { SetGridLayoutResponseDTO } from './dto/setGridLayoutResponseDTO.model';
 
 
 const HTTP = new WeakMap();
@@ -2976,7 +2977,7 @@ export class AngularDataService {
         let queryJson = JSON.stringify(queryData);
         this.updateLoggedInUsers();
 
-        // console.info('DataService::doPut Url and parameters: ', [ url, queryData ]);
+        // console.info('AngularDataService::doPut Url and parameters: ', [ url, queryData ]);
 
         this.updateRequests(hideLoadPanel);
         this.detectNewUserLogin();
@@ -3029,7 +3030,7 @@ export class AngularDataService {
     doSyncPut<T>(api: string, queryData?: any, hideLoadPanel: boolean = false) {
         const url = this.getBaseApiUrl() + api;
         const queryJson = JSON.stringify(queryData);
-        $log.info('DataService::doSyncPut Url and parameters: ', [ url, queryData ]);
+        $log.info('AngularDataService::doSyncPut Url and parameters: ', [ url, queryData ]);
         this.updateRequests(hideLoadPanel);
         $.ajax({
             "type":     'PUT',
@@ -3067,7 +3068,7 @@ export class AngularDataService {
 
             const putObservable = this.http.put<T>(url, queryJson, { observe: 'response', headers: customHeader });
             return this.processPutResponse(putObservable, hideLoadPanel, () => {
-                console.info('DataService::doPut Url and ms: ', [url, new Date().getTime() - ms]);
+                console.info('AngularDataService::doPut Url and ms: ', [url, new Date().getTime() - ms]);
             })
         });
     }
@@ -3082,7 +3083,7 @@ export class AngularDataService {
 
             const putObservable = this.http.put(url, queryJson, { observe: 'response', headers: customHeader, responseType: 'blob' });
             return this.processPutResponse(putObservable, hideLoadPanel, () => {
-                console.info('DataService::doPut Url and ms: ', [url, new Date().getTime() - ms]);
+                console.info('AngularDataService::doPut Url and ms: ', [url, new Date().getTime() - ms]);
             })
         });
     }
@@ -3092,7 +3093,7 @@ export class AngularDataService {
         this.updateLoggedInUsers();
 
         let ms = new Date().getTime();
-        $log.info('DataService::uploadFileMultipart Url and parameters: ', [ url ]);
+        $log.info('AngularDataService::uploadFileMultipart Url and parameters: ', [ url ]);
 
         this.updateRequests(hideLoadPanel);
         this.detectNewUserLogin();
@@ -3120,7 +3121,7 @@ export class AngularDataService {
         return this.http.post<T>(url, formData, {headers: headers, observe: "response"})
             .pipe(
                 tap(data => {
-                    $log.info('DataService::uploadFileMultipart Url and ms: ', [ url, new Date().getTime() - ms ]);
+                    $log.info('AngularDataService::uploadFileMultipart Url and ms: ', [ url, new Date().getTime() - ms ]);
                     this.updateResponses(hideLoadPanel);
                     return data;
                 }),
@@ -3164,7 +3165,7 @@ export class AngularDataService {
                 let queryUrl = this.API_BASE_URL + "saveOrUpdateLoggedInUsers";
                 let queryParams = JSON.stringify(params);
                 this.lastUserActivityUpdated = this.lastUserActivity;
-                //$log.info('DataService::doPut Url and parameters: ', [ url, queryData ]);
+                //$log.info('AngularDataService::doPut Url and parameters: ', [ url, queryData ]);
                 const putObservable = this.http.put<void>(queryUrl, queryParams);
                 return firstValueFrom(this.processPutResponse(putObservable, false, () => {}).pipe(map(response => response))).then(() => {
                     }, response => {
@@ -3572,7 +3573,7 @@ export class AngularDataService {
 
     doGetFromExternalUrl(api?: string, queryData?: any, hideLoadPanel?: boolean) {
         const url = api + '?' + $.param(queryData);
-        $log.info('DataService::doGet and parameters: ', [ url, queryData ]);
+        $log.info('AngularDataService::doGet and parameters: ', [ url, queryData ]);
         this.updateRequests(hideLoadPanel);
         const queryJson = JSON.stringify(queryData);
         return HTTP.get(this).get(url, queryJson).then(data => {
@@ -12760,6 +12761,69 @@ getSecGrpToRskTypeRelList(params: SecGrpRelListRequestDTO) {
 
     deleteServerLogEmailAttachments(params: AttachmentRequestDTO, hideLoadPanel: boolean) {
         return this.doPut<BaseDTO>('deleteServerLogEmailAttachments', params, hideLoadPanel);
+    }
+
+    setGridLayout(user, gridName: string, configName: string, gridSetting) {
+        if (gridName && user) {
+            let gridSettingDeepCopy = lodash.cloneDeep(gridSetting);
+            if (gridSettingDeepCopy.selectedRowKeys) {
+                delete gridSettingDeepCopy.selectedRowKeys;
+            }
+            if (gridSettingDeepCopy.filterValue) {
+                delete gridSettingDeepCopy.filterValue;
+            }
+            if (gridSettingDeepCopy.columns) {
+                for (let i = 0; i < gridSettingDeepCopy.columns.length; i++) {
+                    if (gridSettingDeepCopy.columns[i].filterValues) {
+                        delete gridSettingDeepCopy.columns[i].filterValues;
+                    }
+                    if (gridSettingDeepCopy.columns[i].sortIndex) {
+                        delete gridSettingDeepCopy.columns[i].sortIndex;
+                    }
+                    if (gridSettingDeepCopy.columns[i].sortOrder) {
+                        delete gridSettingDeepCopy.columns[i].sortOrder;
+                    }
+                }
+            }
+            let settings = JSON.stringify(gridSettingDeepCopy);
+
+            const params: GridLayoutDTO = {
+                "loginId":    user.getLoginId(),
+                "moduleId":   'WEB',
+                "screenName": gridName,
+                "configName": configName,
+                "ldata":      settings
+            };
+
+            this.gridLayoutConfigCache = {};
+            return firstValueFrom(this.doPut<SetGridLayoutResponseDTO>('setGridLayout', params, true).pipe(map(response => response.body)));
+        } else {
+            return new Promise((resolve, reject) => {
+                resolve({});
+            });
+        }
+    }
+
+    updateGridLayoutCofig(user, gridName: string, gUserSettingsPk: number, configName: string, gridSetting, isPublic: boolean, securityGroups: string[], whereFrom?: string) {
+        if (gridSetting.selectedRowKeys) {
+            delete gridSetting.selectedRowKeys;
+        }
+        let settings = JSON.stringify(gridSetting);
+        const params: GridConfigDTO = {
+            "loginId":         user.getLoginId(),
+            "businessUnit":    user.getUserData().businessUnit,
+            "screenName":      gridName,
+            "gUserSettingsPk": gUserSettingsPk,
+            "configName":      configName,
+            "ldata":           settings,
+            "isPublic":        isPublic,
+            "securityGroups":  securityGroups,
+            "whereFrom":       whereFrom
+        };
+        this.gridLayoutConfigCache = {};
+        return this.doPut<GridConfigUpdateResponseDTO>('updateGridLayout', params, true).pipe(
+            map(response => response.body)
+        );
     }
 }
 

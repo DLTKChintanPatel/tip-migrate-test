@@ -118,7 +118,7 @@ export class ReceivingInspectionTraceableCodes extends  RiMaintenanceCommonContr
             this.activate();
         } else {
             this.subscribeToEventQueueService(this.domain, "LANGUAGE_READY", (event) => {
-                this.vari = this.dataService.returnLanguage();
+                this.vari = this.angularDataService.returnLanguage();
                 this.activate();
          });
         }
@@ -133,7 +133,7 @@ export class ReceivingInspectionTraceableCodes extends  RiMaintenanceCommonContr
         super.onDestroy();
     }
     ngAfterViewInit(): void {
-        this.gridHelper = new GridHelper(this.dataService, this.riMaintenanceTraceableCodesListGridContainer, this.riMaintenanceTraceableCodesListGenericName, this.dataGrid.getGridInstance());
+        this.gridHelper = new GridHelper(this.angularDataService, this.riMaintenanceTraceableCodesListGridContainer, this.riMaintenanceTraceableCodesListGenericName, this.dataGrid.getGridInstance());
         this.gridDataSource = new TipGridDataSource(
             this.domain.getOriginalTraceableGridData.bind(this.domain),
             this.domain.getCurrentTraceableGridResults.bind(this.domain),

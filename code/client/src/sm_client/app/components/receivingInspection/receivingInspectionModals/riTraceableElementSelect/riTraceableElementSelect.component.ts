@@ -61,7 +61,7 @@ export class RiTraceableElementSelect extends ReceivingInspectionCommonControlle
     }
     
     ngAfterViewInit(): void {
-        this.riTraceableElementSelectGridHelper = new GridHelper(this.dataService, this.riTraceableElementSelectGridContainer, 
+        this.riTraceableElementSelectGridHelper = new GridHelper(this.angularDataService, this.riTraceableElementSelectGridContainer, 
             this.riTraceableElementSelectGridGenericName, this.dataGrid.getGridInstance());
         this.loadTraceableElementGrid();
     }

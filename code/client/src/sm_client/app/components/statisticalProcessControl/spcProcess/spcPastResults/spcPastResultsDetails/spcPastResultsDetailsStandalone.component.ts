@@ -5,7 +5,6 @@ import { UIRouter } from '@uirouter/core';
 import $log from 'hlog';
 import lodash from 'lodash';
 import { AngularDataService } from '../../../../../common/dataservice/angularDataService.service';
-import DataService from '../../../../../common/dataservice/dataService';
 import { TipSharedService } from '../../../../../sharedTools/tipSharedService.service';
 import { showModal } from '../../../../../utils/htmlComponentUtils';
 import { SpcPastResultsDomain } from '../spcPastResults.domain';
@@ -18,9 +17,9 @@ import { SpcPastResultsDetailsService } from './spcPastResultsDetails.service';
 })
 export class SpcPastResultsDetailsStandaloneComponent extends SpcPastResultsDetailsComponent {
     showWorkCenter: boolean;
-    constructor(spcPastResultsDetailsService : SpcPastResultsDetailsService, dataService: DataService, spcPastResultsDomain: SpcPastResultsDomain, uiRouter: UIRouter, tipSharedService: TipSharedService, angularDataService: AngularDataService){
+    constructor(spcPastResultsDetailsService : SpcPastResultsDetailsService, spcPastResultsDomain: SpcPastResultsDomain, uiRouter: UIRouter, tipSharedService: TipSharedService, angularDataService: AngularDataService){
         spcPastResultsDomain.standalone = true;
-        super(spcPastResultsDetailsService, dataService, spcPastResultsDomain, uiRouter,  tipSharedService, angularDataService);
+        super(spcPastResultsDetailsService, angularDataService, spcPastResultsDomain, uiRouter,  tipSharedService, angularDataService);
 
     }
 

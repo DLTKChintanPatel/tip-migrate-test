@@ -56,7 +56,7 @@ export class TraceableConfiguration extends TraceableConfigurationCommonControll
         this.domain.reportTypeList = [];
         this.findFormLoaded = {};
         this.getReportTypeList();
-        this.partNumberMRUValues = this.dataService.getMRUList("partNumberMRU");
+        this.partNumberMRUValues = this.angularDataService.getMRUList("partNumberMRU");
 
     }
     ngOnDestroy(): void {

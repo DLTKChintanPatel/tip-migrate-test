@@ -5,7 +5,7 @@ import lodash from 'lodash';
 import { Component, ElementRef, OnDestroy, OnInit, Renderer2, ViewChild } from '@angular/core';
 import BaseComponentController from '../../../baseComponent.controller';
 import { SpecificInstructionDetailsService } from './specificInstructionDetails.service';
-import DataService from '../../../../common/dataservice/dataService';
+import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import { SpecificInstructionDomain } from '../specificInstruction.domain';
 import { MdManufacturingPlanDomain } from '../../../masterData/mdManufacturingPlan/mdManufacturingPlan.domain';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
@@ -36,7 +36,7 @@ import DataSource from 'devextreme/data/data_source';
 })
 export class SpecificInstructionDetailsComponent extends BaseComponentController implements OnInit, OnDestroy {
     specificInstructionDetailsService: SpecificInstructionDetailsService;
-    dataService: DataService;
+    angularDataService: AngularDataService;
     domain: SpecificInstructionDomain;
     mdManufacturingPlanDomain: MdManufacturingPlanDomain;
     angularDataService: AngularDataService;
@@ -116,13 +116,13 @@ export class SpecificInstructionDetailsComponent extends BaseComponentController
     
     
 
-    constructor(specificInstructionDetailsService: SpecificInstructionDetailsService, dataService: DataService , specificInstructionDomain: SpecificInstructionDomain, mdManufacturingPlanDomain: MdManufacturingPlanDomain, tipSharedService: TipSharedService, uiRouter: UIRouter, angularDataService: AngularDataService, specificInstructionComponent: SpecificInstructionComponent, renderer : Renderer2) {
-        super("specificinstructiondetails", dataService, uiRouter, specificInstructionDomain,  tipSharedService);
+    constructor(specificInstructionDetailsService: SpecificInstructionDetailsService, angularDataService: AngularDataService , specificInstructionDomain: SpecificInstructionDomain, mdManufacturingPlanDomain: MdManufacturingPlanDomain, tipSharedService: TipSharedService, uiRouter: UIRouter, angularDataService: AngularDataService, specificInstructionComponent: SpecificInstructionComponent, renderer : Renderer2) {
+        super("specificinstructiondetails", angularDataService, uiRouter, specificInstructionDomain,  tipSharedService);
     
         super.activate();
         this.specificInstructionDetailsService = specificInstructionDetailsService;
         this.domain = specificInstructionDomain;
-        this.dataService = dataService;
+        this.angularDataService = angularDataService;
         this.domain.reactivateDisable = false;
         this.mdManufacturingPlanDomain = mdManufacturingPlanDomain;
         this.uiRouter = uiRouter;
@@ -254,8 +254,8 @@ export class SpecificInstructionDetailsComponent extends BaseComponentController
     }
 
     ngAfterViewInit(): void{
-        this.specificInstructionAuditListHelper = new GridHelper(this.dataService, this.specificInstructionAuditTrailListGridContainer, this.specificInstructionAuditTrailListGenericName, this.specificInstructionAuditListComponent.getGridInstance());
-        this.opCodeCustomDataCalcGridHelper = new GridHelper(this.dataService, this.customDataCalcGridContainer, this.customDataCalcGridGenericName, this.customDataCalcGridComponent.getGridInstance());
+        this.specificInstructionAuditListHelper = new GridHelper(this.angularDataService, this.specificInstructionAuditTrailListGridContainer, this.specificInstructionAuditTrailListGenericName, this.specificInstructionAuditListComponent.getGridInstance());
+        this.opCodeCustomDataCalcGridHelper = new GridHelper(this.angularDataService, this.customDataCalcGridContainer, this.customDataCalcGridGenericName, this.customDataCalcGridComponent.getGridInstance());
         this.initializeCustomVariable();
     }
 

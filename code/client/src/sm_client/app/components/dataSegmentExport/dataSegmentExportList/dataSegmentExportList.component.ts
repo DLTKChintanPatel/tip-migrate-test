@@ -56,7 +56,7 @@ export class DataSegmentExportListComponent extends DataSegmentExportCommonContr
     }
 
     ngAfterViewInit(): void {
-        this.dataSegmentExportListGridHelper = new GridHelper(this.dataService, this.dataSegmentExportGridListContainer, this.dataSegmentExportListGridGenericName, this.dataSegmentExportListGrid.getGridInstance());
+        this.dataSegmentExportListGridHelper = new GridHelper(this.angularDataService, this.dataSegmentExportGridListContainer, this.dataSegmentExportListGridGenericName, this.dataSegmentExportListGrid.getGridInstance());
         this.gridListConfig = this.getListGridConfigs();
     }
 
