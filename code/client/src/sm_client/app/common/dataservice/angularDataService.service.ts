@@ -2808,10 +2808,18 @@ import { GtCalibStdToolSaveUpdateRequestDTO } from './dto/gtCalibStdToolSaveUpda
 import { GtUpdateCaliResultsRequestDTO } from './dto/gtUpdateCaliResultsRequestDTO.model';
 import { GtProcCalibResultsResponseDTO } from './dto/gtProcCalibResultsResponseDTO.model';
 import { GtPrevMaintSchedulingResponseDTO } from './dto/gtPrevMaintSchedulingResponseDTO.model';
+import { TcmHostInventoryListResponseDTO } from './dto/tcmHostInventoryListResponseDTO.model';
 import { PersonnelToSkillRelationQueryResponseDTO } from './dto/personnelToSkillRelationQueryResponseDTO.model';
 import { PersonnelToSkillRelationSaveUpdateDelRequestDTO } from './dto/personnelToSkillRelationSaveUpdateDelRequestDTO.model';
 import { SkillsTestResultsResponseDTO } from './dto/skillsTestResultsResponseDTO.model';
 import { EmployeeToSkillRelationHistoryResponseDTO } from './dto/employeeToSkillRelationHistoryResponseDTO.model';
+import { ServerLogResponseDTO } from './dto/serverLogResponseDTO.model';
+import { ServerLogRequestDTO } from './dto/serverLogRequestDTO.model';
+import { EmailWithAttachmentSendDTO } from './dto/emailWithAttachmentSendDTO.model';
+import { TestInspectDefectCodeListRequestDTO } from './dto/testInspectDefectCodeListRequestDTO.model';
+import { TestInspectDefectCodeResponseDTO } from './dto/testInspectDefectCodeResponseDTO.model';
+import { TestInspectSerialResponseDTO } from './dto/testInspectSerialResponseDTO.model';
+import { TestInspectSerialRequestDTO } from './dto/testInspectSerialRequestDTO.model';
 
 
 const HTTP = new WeakMap();
@@ -3178,9 +3186,9 @@ export class AngularDataService {
         $log.info('DataService::doGet and parameters: ', [ url, queryData ]);
         this.updateRequests(hideLoadPanel);
         const queryJson = JSON.stringify(queryData);
-        return HTTP.get(this).get(url, queryJson).then(data => {
+        return firstValueFrom(this.http.get<any>(url, {params: queryData})).then((data: any) => {
             this.updateReponses(hideLoadPanel);
-            return data.data;
+            return data;
         }, response => {
             $log.error('Server Request Error: ', response);
             $log.info('response: ', response.statusText);
@@ -3188,9 +3196,10 @@ export class AngularDataService {
                 showModal('#loggedoutMessage') //Modal will redirect user to home.html
             }
             this.updateReponses(hideLoadPanel);
-            return Q.get(this).reject(response);
+            return Promise.reject(response);
         });
     }
+
 
     updateReponses(hideLoadPanel?: boolean) {
         if (this.isUndefinedOrNull(hideLoadPanel) || ( hideLoadPanel == false)) {
@@ -12205,6 +12214,14 @@ getSecGrpToRskTypeRelList(params: SecGrpRelListRequestDTO) {
         return this.doPut<CaSupplierRecoveryDataDTO>("ca/saveCaSupplierRecoveryPopupData", params).pipe(map(response => response.body));
     }
 
+   getDefectCodeListByOperation(params: TestInspectDefectCodeListRequestDTO) {
+        return this.doPut<TestInspectDefectCodeResponseDTO>('testInspect/getDefectCodeListByOperation', params);
+    }
+
+    getTestInspectionSetup(params: TestInspectCreateSetupRequestDTO) {
+        return this.doPut<TestInspectCreateSetupResponseDTO>('testInspect/getTestInspectSetup', params);
+    }
+
     getCaSupplierRecoveryPopupData(params: CaClsLetterRequestDTO) {
         return this.doPut<CaSupplierRecoveryDataDTO>("ca/getCaSupplierRecoveryPopupData", params).pipe(map(response => response.body));
     }
@@ -12261,6 +12278,14 @@ getSecGrpToRskTypeRelList(params: SecGrpRelListRequestDTO) {
         return this.doPut<GtPrevMaintSchedulingResponseDTO>('gt/getGtPmSchedulingList', params);
     }
 
+    getHostInventoryList(params: QueryRequestDTO) {
+        return this.doPut<TcmHostInventoryListResponseDTO>('tcm/getHostInventoryList', params);
+    }
+
+    getTestInspectSerialAssign(params: TestInspectSerialRequestDTO) {
+        return this.doPut<TestInspectSerialResponseDTO>('testInspect/getTestInspectSerialAssign', params);
+    }
+
     queryPersonnelToSkillRel(params: QueryRequestDTO) {
         return this.doPut<PersonnelToSkillRelationQueryResponseDTO>('tm/queryPersonnelToSkillRel', params);
     }
@@ -12279,6 +12304,22 @@ getSecGrpToRskTypeRelList(params: SecGrpRelListRequestDTO) {
 
     getTmEmptToSkillHistoryList(params: SkillRelationListByPersonnelCommonRequestDTO) {
         return this.doPut<EmployeeToSkillRelationHistoryResponseDTO>('tm/tmEmptToSkillHistoryList', params);
+    }
+
+    getServerLogs(params: ServerLogRequestDTO) {
+        return this.doPut<ServerLogResponseDTO>('getServerLogs', params);
+    }
+
+   getServerLogsForEmail(params: ServerLogRequestDTO) {
+        return this.doPut<AttachmentResponseDTO>('getServerLogsForEmail', params);
+    }
+
+    sendServerLogEmail(params: EmailWithAttachmentSendDTO) {
+        return this.doPut<BaseDTO>('sendServerLogEmail', params);
+    }
+
+    deleteServerLogEmailAttachments(params: AttachmentRequestDTO, hideLoadPanel: boolean) {
+        return this.doPut<BaseDTO>('deleteServerLogEmailAttachments', params, hideLoadPanel);
     }
 }
 

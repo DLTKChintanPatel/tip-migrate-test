@@ -1,7 +1,7 @@
 import { AfterViewInit, Component, OnDestroy, OnInit, QueryList, ViewChild, ViewChildren } from '@angular/core';
 import { ShopFloorExecutionCommonController, TRANSPARENT_IMAGE } from './shopFloorExecutionCommon.controller';
 import { NotificationService } from '../../common/notification/notification.svc';
-import tcDetailService from '../traceableConfiguration/tcDetail/tcDetail.svc';
+import {TcDetailService} from '../traceableConfiguration/tcDetail/tcDetail.service';
 import { ShopFloorExecutionService } from "./shopFloorExecution.service";
 import { TipSharedService } from '../../sharedTools/tipSharedService.service';
 import { GRID_CONTAINERS_GENERIC_NAMES, INFO_DRILLDOWN_TYPE, ITEM_MASTER_HOLD, MESSAGE_DIALOG_BOX } from "../common/enums-angular";
@@ -609,7 +609,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
 
 
     constructor(shopfloorexecutiondomain: ShopFloorExecutionDomain, shopFloorExecutionService: ShopFloorExecutionService, 
-            tipSharedService: TipSharedService, private tcDetailService: tcDetailService, notificationService: NotificationService) {
+            tipSharedService: TipSharedService, private tcDetailService: TcDetailService, notificationService: NotificationService) {
         super("shopFloorExecution", shopfloorexecutiondomain, tipSharedService, shopFloorExecutionService);
         $log.info("shopFloorExecution");
         this.domain = shopfloorexecutiondomain;
@@ -4576,7 +4576,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
             "workOrder":               this.domain.selectedWorkOrderData.workOrder,
             "lowerLevelElementIdList": this.lowerLevelCustomElementIds
         };
-        return this.tcDetailService.filterTraceableConfiguration(params).then(data => {
+        return firstValueFrom(this.tcDetailService.filterTraceableConfiguration(params)).then(data => {
             $log.info("getTcLowerLevelList: ", data);
             let message = data.message;
             if (message) {
@@ -4972,9 +4972,9 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
             let rowdata: SfeTcLowerLevel = {};
             e.component.byKey(e.key).then(result => {
                 rowdata = result;
-                let promise1 = Promise.resolve([]);
-                let promise2 = Promise.resolve([]);
-                let promise3 = Promise.resolve([]);
+                let promise1:Promise<any> = Promise.resolve([]);
+                let promise2: Promise<any> = Promise.resolve([]);
+                let promise3: Promise<any> = Promise.resolve([]);
                 if (!this.skipDupRowValidation) {
                     if ((rowdata.llSerialNumber) && (rowdata.llSerialNumber.trim())) { //JPC 8/2/16 ID#32909
                         promise1 = this.tcDetailService.checkDoubles(rowdata).then(rtn => {
@@ -5209,7 +5209,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
     actuallyUpdateRows(upperLevels: any[]): void {
         if (upperLevels.length > 0) {
             this.serializeDateBeforeUpdatingLowerLevel(upperLevels[0].lowerConfigurationList);
-            this.tcDetailService.updateTcLowerLevel(upperLevels[0]).then(data => {
+            this.tcDetailService.updateTcLowerLevel(upperLevels[0]).subscribe(data => {
                 if (data.message) {
                     this.messageDialogBoxService.show(this.getVariMessage(data.message), MESSAGE_DIALOG_BOX.OK);
                 } else {
@@ -5239,7 +5239,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
             if (upperLevelTextReqDto.mtsn != null && upperLevelTextReqDto.mtsn != 0
                 && !lowerLevelData.llcustTextLoaded) {
                 this.tcDetailService.getMemoText(upperLevelTextReqDto)
-                    .then(data => {
+                    .subscribe(data => {
                         this.lowerLevelComments = data.text;
                         lowerLevelData.llcustText = data.text;
                         lowerLevelData.llcustTextLoaded = true;
@@ -11090,12 +11090,15 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
             this.tcWorkOrderMap.set(workOrder.workOrder, workOrder);
             this.tcMultipleWorkOrders.push(workOrder);
         });
-        let oneOrMoreWorkOrderHasOpenTc = newWorkOrders.length == 0 || await this.loadOpenTraceableConfigurationsForWorkOrders(newWorkOrders);
-        if (!oneOrMoreWorkOrderHasOpenTc) {
-            this.messageDialogBoxService.show(this.getVariMessage("NO_MATCHING_OPEN_TRACEABLE_CONFIGURATION_RECORD_FOUND"), MESSAGE_DIALOG_BOX.OK);
-        } else {
-            this.handleUpdatedTcLowerLevelList();
-        }
+        this.loadOpenTraceableConfigurationsForWorkOrders(newWorkOrders).then( data => {
+            let oneOrMoreWorkOrderHasOpenTc = newWorkOrders.length == 0 || data;
+            if (!oneOrMoreWorkOrderHasOpenTc) {
+                this.messageDialogBoxService.show(this.getVariMessage("NO_MATCHING_OPEN_TRACEABLE_CONFIGURATION_RECORD_FOUND"), MESSAGE_DIALOG_BOX.OK);
+            } else {
+                this.handleUpdatedTcLowerLevelList();
+            }
+
+        });
     }
 
     /**
@@ -11104,7 +11107,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
      * @returns false if none of the work orders has any active open traceable configurations
      * Otherwise will return true
      */
-    async loadOpenTraceableConfigurationsForWorkOrders(workOrders: SfeWorkOrderDTO[]): Promise<boolean> {
+     loadOpenTraceableConfigurationsForWorkOrders(workOrders: SfeWorkOrderDTO[]): Promise<boolean> {
         let oneOrMoreWorkOrderHasOpenTc = false;
         for (let workOrder of workOrders) {
             let params: any = {
@@ -11112,18 +11115,20 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
                 "businessUnit":                   this.userData.businessUnit,
                 "excludeCompletedConfigurations": true
             };
-            const data = await this.tcDetailService.filterTraceableConfiguration(params);
-            if (!data.message && data.itemList) {
-                const hasTc = data.itemList.filter(item => item && item.lowerConfigurationList && item.lowerConfigurationList.length).length;
-                if (hasTc) {
-                    this.tcDetailService.updateTcDetailData(data.itemList, this, workOrder, true);
-                    this.addCustomElementDataToLowerLevelRecords();
-                    this.addCustomElementColumnsToLowerLevelGrid();
-                    oneOrMoreWorkOrderHasOpenTc = true;
+            return firstValueFrom(this.tcDetailService.filterTraceableConfiguration(params)).then(data =>{
+                if (!data.message && data.itemList) {
+                    const hasTc = data.itemList.filter(item => item && item.lowerConfigurationList && item.lowerConfigurationList.length).length;
+                    if (hasTc) {
+                        this.tcDetailService.updateTcDetailData(data.itemList, this, workOrder, true);
+                        this.addCustomElementDataToLowerLevelRecords();
+                        this.addCustomElementColumnsToLowerLevelGrid();
+                        oneOrMoreWorkOrderHasOpenTc = true;
+                    }
                 }
-            }
+            
+               return oneOrMoreWorkOrderHasOpenTc;
+            });
         }
-        return oneOrMoreWorkOrderHasOpenTc;
     }
 
     //Moving time lapse batch select grid columns to controller
@@ -11437,8 +11442,8 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
             "businessUnit": this.currentLowerRecord.businessUnit
         };
         if (!this.snUpperLevelMap.has(this.currentLowerRecord.llUlsn)) {
-            this.tcDetailService.getTraceableConfig(params).then(data => {
-                if (data.mesasge) {
+            this.tcDetailService.getTraceableConfig(params).subscribe(data => {
+                if (data.message) {
                     this.messageDialogBoxService.show(this.getVariMessage(data.message), MESSAGE_DIALOG_BOX.OK);
                 } else {
                     this.snUpperLevelMap.set(data.snUpperLevel.ulsn, data.snUpperLevel.ulRev);
@@ -11545,7 +11550,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
             "screenName":   "tcDetail"
         };
         // TODO Migration Need to update after Tc Detail Service is migrated
-        return this.tcDetailService.getAllCustomElements(params).then(data => {
+        return firstValueFrom(this.tcDetailService.getAllCustomElements(params)).then(data => {
             if (data.message) {
                 this.messageDialogBoxService.show(this.getVariMessage(data.message), MESSAGE_DIALOG_BOX.OK);
             } else {

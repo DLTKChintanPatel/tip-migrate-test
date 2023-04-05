@@ -1327,6 +1327,19 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
   ITEM_MASTER_PIVOT_CONTAINER = "itemMasterPivotContainer",
   ITEM_MASTER_PIVOT_GENERIC_NAME = "itemMasterPivotGenName",
 
+  // TC > Manage Indenture
+  TC_MI_DM_LIST_GRID_CONTAINER = "tcManageIndentureDmListGridContainer",
+  TC_MI_DM_LIST_GENERIC_NAME = "tcManageIndentureDmListGenericName",
+  TC_MI_IP_LIST_GRID_CONTAINER = "tcManageIndentureIpListGridContainer",
+  TC_MI_IP_LIST_GENERIC_NAME = "tcManageIndentureIpListGenericName",
+  TC_MI_NC_LIST_GRID_CONTAINER = "tcManageIndentureNcListGridContainer",
+  TC_MI_NC_LIST_GENERIC_NAME = "tcManageIndentureNcListGenericName",
+  TC_MI_RI_LIST_GRID_CONTAINER = "tcManageIndentureRiListGridContainer",
+  TC_MI_RI_LIST_GENERIC_NAME = "tcManageIndentureRiListGenericName",
+  TC_MI_TI_LIST_GRID_CONTAINER = "tcManageIndentureTiListGridContainer",
+  TC_MI_TI_LIST_GENERIC_NAME = "tcManageIndentureTiListGenericName",
+  TC_MI_ROUTING_LIST_GRID_CONTAINER = "tcManageIndentureRoutingListGridContainer",
+  TC_MI_ROUTING_LIST_GENERIC_NAME = "tcManageIndentureRoutingListGenericName",
 
   // SI -> Log Events
   LOG_EVENTS_GRID_CONTAINER = "logEventsGridContainer",
@@ -1531,7 +1544,7 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
   MASS_UPDATE_WO_WORK_INSTRUCTION_GRID_CONTAINER = "massUpdateWoWorkInstructionGridContainer",
   MASS_UPDATE_WO_OPERATION_STEPS_WORK_INSTRUCTION_GRID_CONTAINER = "massUpdateWoOperationStepsWorkInstructionGridContainer",
 
-  
+
   // procedure Code action
   PROCEDURE_CODE_LIST_GENERIC_NAME = "procedureCodeListGenericName",
   PROCEDURE_CODE_LIST_GRID_CONTAINER = "procedureCodeGridContainer",
@@ -1545,7 +1558,7 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
   // GT Process -> List
   GT_PROCESS_LIST_GRID_CONTAINER = 'gtProcessListGridContainer',
   GT_PROCESS_LIST_GENERIC_NAME = 'gtProcessList',
-  
+
   GT_STD_TOOL_NUM_CONTAINER = "stdToolNumGridContainer",
   GT_STD_TOOL_NUM_GENERIC_NAME = "stdToolNumGenericName",
   GT_CALIB_STD_TOOL_NUM_HISTORY_LIST_GRID_CONTAINER = "gtCalibStdToolNumHistGridContainer",
@@ -1553,7 +1566,7 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
   MAINT_SCHEDULING_CONTAINER = "maintSchedulingContainer",
   MAINT_SCHEDULING_GENERIC_NAME = "maintSchedulingGenericName",
 
-  
+
  //Ip inspection maintenance
  IP_MAIN_LIST_GRID_CONTAINER = 'ipMainListGridContainer',
  IP_MAIN_LIST_GRID_GENERIC_NAME = 'ipMainListGridGenericName',
@@ -1627,7 +1640,7 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
   SPECIFIC_CALIBRATION_COPY_WIZ_CURR_SELECT_GENERIC_NAME = 'specificCalibrationCopyWizCurrSelectGenericName',
   SPECIFIC_CALIBRATION_COPY_WIZ_PREV_DATA_GRID_CONTAINER = 'specificCalibrationCopyWizPrevDataGridContainer',
   SPECIFIC_CALIBRATION_COPY_WIZ_PREV_DATA_GENERIC_NAME = 'specificCalibrationCopyWizPrevDataGenericName',
- 
+
  // TCM > Material Allocation
   MATERIAL_ALLOCATION_UPPER_GRID = 'materialAllocationUpperGrid',
   MATERIAL_ALLOCATION_LOWER_GRID = 'materialAllocationLowerGrid',
@@ -1640,7 +1653,7 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
   SN_PARAMS_TRACEABLE_REPORT_GRID_CONTAINER = "snParametersTraceableReportGridContainer",
   SN_PARAMS_TRACEABLE_REPORT_GRID_GENERIC_NAME = "snParametersTraceableReportGridGenericName",
 
-  
+
   NC_SERIAL_LIST_GRID_CONTAINER = 'ncSerialListGridContainer',
   NC_SERIAL_LIST_GRID_GENERIC_NAME = "ncSerialList",
   EXPORT_IMPORT_LOG_GRID_CONTAINER = "exportImportLogGridContainer",
@@ -1723,14 +1736,30 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
   DV_LIST_GRID_CONTAINER = "dvListGridContainer",
   DV_LIST_GENERIC_NAME = "dvListGenericName",
 
-  
+
   DM_VIEWR_BUSINESS_UNIT_GRID_CONTAINER = "dmViewertBusinessunitListGridContainer",
+
+
+  //Tcm Host Inventory
+  TCM_HOST_INVENTORY_LIST_GRID_CONTAINER = "tcmHostInventoryGridContainer",
+  TCM_HOST_INVENTORY_LIST_GRID_GENERIC_NAME = "tcmHostInventoryGridGenericName",
 
   // TM > Personnel To Skill Relation
   TM_TEST_RESULT_GRID_CONTAINER = "tmTestResultListGridContainer",
   TM_TEST_RESULT_GRID_GENERIC_NAME = "tmTestResultListGenericName",
   TM_EMP_TO_SKILL_HIST_GRID_CONTAINER = "tmEmpToSkillHistListGridContainer",
   TM_EMP_TO_SKILL_HIST_GRID_GENERIC_NAME = "tmEmpToSkillHistListGenericName",
+
+  // Traceable Configuration Event Type List Grid
+  TC_EVENT_TYPE_LIST_GRID_CONTAINER = 'tcEventTypeListGridContainer',
+  TC_EVENT_TYPE_LIST_GENERIC_NAME = 'tcEventTypeListGenericName',
+
+  // Manage indenture
+  TC_MANAGE_INDENTURE_CONTAINER = 'tcManageIndentureContainer',
+  TC_MANAGE_INDENTURE_GENERIC_NAME = 'tcManageIndentureGenericName',
+
+  // AC > SErver Log Maintenance
+  SERVER_LOG_MAINTENANCE_GRID_CONTAINER = "serverLogMaintenaceGridContainer",
 }
 
 export enum FIND_FORM_USE_CASES {
@@ -1821,6 +1850,13 @@ export const frequencyTypeList: BasicDropdownElement[] = [ {
   "id":   'Y',
   "name": 'Year'
 } ];
+
+export enum LOGGING_LEVEL  {
+  DEBUG = "DEBUG",
+  INFO  = "INFO",
+  ERROR = "ERROR",
+  TRACE = "TRACE"
+}
 
 export enum SUPPLIER_PERFORMANCE_ACTIVITY_TYPE {
     NONE = "N",

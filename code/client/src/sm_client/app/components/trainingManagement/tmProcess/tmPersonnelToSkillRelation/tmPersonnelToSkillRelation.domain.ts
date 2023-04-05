@@ -4,8 +4,16 @@ import { EventQueueService } from "src/sm_client/app/appEvent/event.queue.servic
 import { QueryBuilderField, QueryBuilderQueryType } from '../../../tipBasicComponents/query-builder/query-builder.types';
 import { PersonnelToSkillRelationObject } from 'src/sm_client/app/common/dataservice/dto/personnelToSkillRelationObject.model';
 import { TipAttachmentBarComponent, TipAttachmentSettings } from '../../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
+import { TmPwadmin } from 'src/sm_client/app/common/dataservice/domain/tmPwadmin.model';
+import { SkillRelationRecord } from 'src/sm_client/app/common/dataservice/dto/skillRelationRecord.model';
 
-export type TmPersonnelToSkillRelationDomainEventType = "RECORD_CHANGED_OR_SAVED_OR_CANCELED" | "PREP_QUERYBUILDER";
+export type TmPersonnelToSkillRelationDomainEventType = "RECORD_CHANGED_OR_SAVED_OR_CANCELED";
+
+export interface ExtendedPersonnelToSkillRelationObject extends PersonnelToSkillRelationObject {
+    skillLevel?: string;
+    trainingType?: string;
+    skillClass?: string;
+}
 
 @Injectable({
     providedIn: 'root'
@@ -19,23 +27,22 @@ export class TmPersonnelToSkillRelationDomain extends EventQueueService<TmPerson
     saveDataDisable: boolean;
     dataChanged: boolean;
     queryObject: {};
-    mapSource: any[];
-    tmPersonnelToSkillRelGridData: PersonnelToSkillRelationObject[];
-    selectedListRow: any;
-    originalRecord: any;
+    tmPersonnelToSkillRelGridData: ExtendedPersonnelToSkillRelationObject[];
+    selectedListRow: ExtendedPersonnelToSkillRelationObject;
+    originalRecord: ExtendedPersonnelToSkillRelationObject;
     currentTmPersonalToSkillRelationRecordIndex: number;
     currentRecordIndex: number;
-    currentGridResults: any[];
-    tmPwadmin: any;
+    currentGridResults: ExtendedPersonnelToSkillRelationObject[];
+    tmPwadmin: TmPwadmin;
     allAttachmentBarSettings: TipAttachmentSettings[];
     allAttachmentBarComponents: TipAttachmentBarComponent[];
     gridSettings: any;
-    startMs: any;
+    startMs: number;
     accessType: string;
     addCol: {[key: string]: QueryBuilderField;};
     qfQuery: QueryBuilderQueryType;
-    modifiedCritRecord: PersonnelToSkillRelationObject;
-    tmSkillRelationListData: any;
+    modifiedCritRecord: ExtendedPersonnelToSkillRelationObject;
+    tmSkillRelationListData: SkillRelationRecord[];
 
     constructor() {
         super();
@@ -46,7 +53,6 @@ export class TmPersonnelToSkillRelationDomain extends EventQueueService<TmPerson
         this.saveDataDisable = true;
         this.dataChanged = false;
         this.queryObject = {};
-        this.mapSource = [];
         this.tmPersonnelToSkillRelGridData = [];
         this.selectedListRow = {};
         this.originalRecord = null;
@@ -71,7 +77,6 @@ export class TmPersonnelToSkillRelationDomain extends EventQueueService<TmPerson
     }
 
     clear() {
-        this.mapSource = [];
         this.tmPersonnelToSkillRelGridData = [];
         this.selectedListRow = {};
         this.originalRecord = null;
@@ -85,7 +90,7 @@ export class TmPersonnelToSkillRelationDomain extends EventQueueService<TmPerson
         return this.selectedListRow;
     }
 
-    setSelectedListRow(selectedListRow) {
+    setSelectedListRow(selectedListRow: ExtendedPersonnelToSkillRelationObject) {
         this.originalRecord = lodash.cloneDeep(selectedListRow);
         this.selectedListRow = selectedListRow;
     }
@@ -94,7 +99,7 @@ export class TmPersonnelToSkillRelationDomain extends EventQueueService<TmPerson
         return this.currentGridResults;
     }
 
-    setCurrentGridResults(data) {
+    setCurrentGridResults(data: ExtendedPersonnelToSkillRelationObject[]) {
         this.currentGridResults = data;
     }
 }

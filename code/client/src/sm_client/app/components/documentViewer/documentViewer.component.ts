@@ -10,6 +10,8 @@ import {DocumentViewerDomain} from './documentViewer.domain';
 import BaseComponentController from '../baseComponent.controller';
 import { GenericCodeMaintenanceHeaderButtonRowComponent } from '../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceHeaderButtonRow/genericCodeMaintenanceHeaderButtonRow.component';
 import { MessageDialogBoxAngularService } from '../messageDialogBoxAngular/messageDialogBoxAngular.service';
+import lodash from 'lodash';
+import { AngularDataService } from '../../common/dataservice/angularDataService.service';
 
 @Component({
 	selector: 'document-viewer',
@@ -18,6 +20,7 @@ import { MessageDialogBoxAngularService } from '../messageDialogBoxAngular/messa
 export class DocumentViewer extends BaseComponentController implements OnInit, OnDestroy{
     documentViewerService: DocumentViewerService;
     dataService: DataService;
+    angularDataService: AngularDataService;
     vari: any[];
     domain: DocumentViewerDomain;
     messageDialogBoxService: MessageDialogBoxAngularService;
@@ -32,9 +35,11 @@ export class DocumentViewer extends BaseComponentController implements OnInit, O
         this.domain = documentViewerDomain;
         this.dataService = tipSharedService.dataService;
         this.messageDialogBoxService = tipSharedService.messageDialogBoxAngularService;
-        this.userData = this.dataService.getUser().getUserData();
         this.documentViewerService = documentViewerService;
-        this.vari = this.dataService.returnLanguage();
+        this.vari = this.tipSharedService.angularDataService.getLanguage();
+        if(lodash.isEmpty(this.vari)) {
+            this.initLanguage();
+        }
         this.uiRouter = tipSharedService.uiRouter;
 
     }
@@ -42,9 +47,11 @@ export class DocumentViewer extends BaseComponentController implements OnInit, O
     ngOnInit(): void {
         super.onInit();
         super.activate();
-        this.domain.onBusinessUnitUpdated(this.userData);
+        if(!lodash.isEmpty(this.userData)) {
+            this.domain.onBusinessUnitUpdated(this.userData);
+        }
         this.getPwadmin();
-        if (this.userData && this.userData.dmViewerOnly) {
+        if (!lodash.isEmpty(this.userData) && this.userData.dmViewerOnly) {
             $("#stickySidebar").hide();
             $('#pageContent').addClass("no-margin");
         }
@@ -55,7 +62,7 @@ export class DocumentViewer extends BaseComponentController implements OnInit, O
     }
 
     getPwadmin(): void {
-        if (this.userData) {
+        if (!lodash.isEmpty(this.userData)) {
             let params = {
                 "loginId":      this.userData.loginId,
                 "businessUnit": this.userData.businessUnit

@@ -10,7 +10,7 @@ import Grid from '../../grid/grid';
 import skillValidationComponent from './skillValidation.component';
 
 let skillValidationModule = angular.module('skillvalidation', [
-    'ui.router', 'ui.bootstrap', 'app.common', 'ui.sortable', 'attachmentBar', 'documentBar', 'infodrilldownform'
+    'ui.router', 'ui.bootstrap', 'app.common', 'ui.sortable', 'attachmentBar', 'documentBar', infoDrilldownForm.name
 ])
 .directive('tipskillvalidation', skillValidationComponent);
 

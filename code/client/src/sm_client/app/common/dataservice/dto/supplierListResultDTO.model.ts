@@ -3,7 +3,7 @@ export interface SupplierListResultDTO {
     supplier?: string;
     supplierName?: string;
     supplierStatus?: string;
-    // MRP_Status?: string;
+    MRP_Status?: string;
     mrp_Status?: string;
     parentSupplierID?: string;
     lastReceipt?: string;

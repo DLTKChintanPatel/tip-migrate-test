@@ -148,13 +148,14 @@ import { SpecificCalibrationModule } from "./codeMaintenance/specificCalibration
 import { SnParamsModule } from "./serializedTestInspection/snModuleSetup/snParamsAngular/snParams.module";
 import { SourceInspectionModule } from "./sourceInspection/sourceInspection.module";
 import { GtMasterModule } from "./codeMaintenance/gtMaster/gtMaster.module";
-import { TraceableConfigurationModule } from "./traceableConfigurationAngular/traceableConfiguration.module";
+import { TraceableConfigurationModule } from "./traceableConfiguration/traceableConfiguration.module";
 import { SupplierMasterModule } from "./supplierMaster/supplierMaster.module";
 import { DocumentViewerModule } from "./documentViewer/documentViewer.module";
 import { UnauthorizedDocumentViewerModule } from "./unAuthorized/dmViewer/dmViewer.module";
 import { TmPersonnelToSkillRelationModule } from "./trainingManagement/tmProcess/tmPersonnelToSkillRelation/tmPersonnelToSkillRelation.module";
 
 import { GtProcessModule } from "./gtProcess/gtProcess.module";
+import { TestInspectModule } from "./serializedTestInspection/TestInspect/testInspect.module";
 @NgModule({
   imports: [
     BrowserModule,
@@ -316,6 +317,7 @@ import { GtProcessModule } from "./gtProcess/gtProcess.module";
     DocumentViewerModule,
     UnauthorizedDocumentViewerModule,
     GtProcessModule,
+    TestInspectModule
   ],
   entryComponents: []
 })

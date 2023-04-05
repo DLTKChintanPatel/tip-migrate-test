@@ -2,6 +2,7 @@ import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService
 import BaseComponentController from "../../../baseComponent.controller";
 import { TmPersonnelToSkillRelationDomain } from "./tmPersonnelToSkillRelation.domain";
 import { TmPersonnelToSkillRelationService } from "./tmPersonnelToSkillRelation.service";
+import { objectIsEmpty } from "src/sm_client/app/utils/objectUtils";
 
 export class TmPersonnelToSkillRelationCommonController extends BaseComponentController {
     constructor(public name: string, 
@@ -13,7 +14,7 @@ export class TmPersonnelToSkillRelationCommonController extends BaseComponentCon
 
     isTmSkillRelationByPersonnelViewOnly() {
         let isViewOnly = false;
-        if (this.domain.accessType != 'E' || !this.domain.selectedListRow || this.domain.selectedListRow.businessUnit != this.userData.businessUnit) {
+        if (this.domain.accessType != 'E' || objectIsEmpty(this.domain.selectedListRow) || this.domain.selectedListRow.businessUnit != this.userData.businessUnit) {
             isViewOnly = true;
         }
         return isViewOnly;

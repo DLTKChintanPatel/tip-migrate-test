@@ -3,10 +3,11 @@ import lodash from 'lodash';
 import { AfterViewInit, Component, OnDestroy, OnInit } from "@angular/core";
 import { TmPersonnelToSkillRelationCommonController } from "./tmPersonnelToSkillRelationCommon.controller";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
-import { TmPersonnelToSkillRelationDomain } from "./tmPersonnelToSkillRelation.domain";
+import { ExtendedPersonnelToSkillRelationObject, TmPersonnelToSkillRelationDomain } from "./tmPersonnelToSkillRelation.domain";
 import { TmPersonnelToSkillRelationService } from "./tmPersonnelToSkillRelation.service";
 import { MessageDialogBoxAngularService } from '../../../messageDialogBoxAngular/messageDialogBoxAngular.service';
 import { showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
+import { BaseRequestDTO } from 'src/sm_client/app/common/dataservice/dto/baseRequestDTO.model';
 
 @Component({
     selector: 'tm-personnel-to-skill-relation',
@@ -14,8 +15,8 @@ import { showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
 })
 export class TmPersonnelToSkillRelationComponent extends TmPersonnelToSkillRelationCommonController implements OnInit, OnDestroy, AfterViewInit {
     messageDialogBoxService: MessageDialogBoxAngularService;
-    warningYesNoMessage: any;
-    softWarningMessageClickYes: () => void;
+    warningYesNoMessage: string;
+    softWarningMessageClickYes: Function;
 
     constructor(public tmPersonnelToSkillRelationService: TmPersonnelToSkillRelationService, 
         public domain: TmPersonnelToSkillRelationDomain, 
@@ -39,19 +40,6 @@ export class TmPersonnelToSkillRelationComponent extends TmPersonnelToSkillRelat
         this.tipSharedService.rootScope.$on('UPDATE_LANG', () => {
             this.vari = this.tipSharedService.angularDataService.returnLanguage();
         });
-        // $scope.$on('tip:logout', ( ) => {
-        //     $log.info("TmClassSchedulingController tip:logout");
-        //     this.removeOrAddListeners(false);
-        //     var doLogout = this.cleanup("tip:logout");
-        //     if ( angular.isUndefined(doLogout) ) {
-        //         doLogout = true;
-        //     }
-        //     if (doLogout) {
-        //         this.logout(true);
-        //     } else {
-        //         this.springlogout();
-        //     }
-        // });
 
         this.loadTmPwAdmin();
         super.activate();
@@ -67,15 +55,15 @@ export class TmPersonnelToSkillRelationComponent extends TmPersonnelToSkillRelat
     
     loadTmPwAdmin() {
         if (!this.domain.tmPwadmin || !this.domain.tmPwadmin.businessUnit) {
-            let params = {
+            let params: BaseRequestDTO = {
                 "businessUnit": this.userData.businessUnit
             };
-            this.dataService.getTmPwadmin(params).then(data =>{
-                if (data.data.message) {
-                    this.warningMessage = data.data.message;
+            this.tmPersonnelToSkillRelationService.getTmPwadmin(params).subscribe(data =>{
+                if (data.message) {
+                    this.warningMessage = data.message;
                     showModal("#tmPersonnelToSkillRelParentWarningModal");
                 } else {
-                    this.domain.tmPwadmin = data.data.tmPwadmin;
+                    this.domain.tmPwadmin = data.tmPwadmin;
                 }
             });
         }
@@ -85,7 +73,7 @@ export class TmPersonnelToSkillRelationComponent extends TmPersonnelToSkillRelat
         return this.domain.saveDataDisable;
     }
 
-    setRecord (record) {
+    setRecord(record: ExtendedPersonnelToSkillRelationObject) {
         // this.domain.modifiedCritRecord = null;
         this.domain.selectedListRow = record;
         this.domain.originalRecord = lodash.cloneDeep(this.domain.selectedListRow);
