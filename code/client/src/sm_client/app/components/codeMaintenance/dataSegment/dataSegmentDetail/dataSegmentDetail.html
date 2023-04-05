@@ -444,8 +444,10 @@
                         [gridHelper]="recordAssetGroupGridHelper"
                         [lang]="vari[0]"
                         [templates]="[
-                            {templateName: 'recordAssetGroupsAssetValueViewTemplate', template: recordAssetGroupsAssetValueViewTemplate},
-                            {templateName: 'recordAssetGroupsAssetValueEditTemplate', template: recordAssetGroupsAssetValueEditTemplate},
+                            {templateName: 'recordAssetGroupsAssetNumberViewTemplate', template: recordAssetGroupsAssetNumberViewTemplate},
+                            {templateName: 'recordAssetGroupsAssetNumberEditTemplate', template: recordAssetGroupsAssetNumberEditTemplate},
+                            {templateName: 'recordAssetGroupsAssetFamilyViewTemplate', template: recordAssetGroupsAssetFamilyViewTemplate},
+                            {templateName: 'recordAssetGroupsAssetFamilyEditTemplate', template: recordAssetGroupsAssetFamilyEditTemplate},
                         ]"
                     ></tip-grid-angular>
                 </div>
@@ -720,7 +722,45 @@
     </div>
 </ng-template>
 
-<ng-template #recordAssetGroupsAssetValueViewTemplate let-options="options">
+<ng-template #recordAssetGroupsAssetNumberViewTemplate let-options="options">
+    <div class="cell-findform-editbox">
+        {{options.data.assetValue}}
+        <i class="fa fa-ellipsis-v pull-right cell-findform"
+            (click)="openAssetNumberFindForm(options.data.rowId)"></i>
+    </div>
+</ng-template>
+<ng-template #recordAssetGroupsAssetNumberEditTemplate let-options="options" class="cell-findform-editbox">
+    <div class="cell-findform-editbox">
+        <dx-text-box [value]="options.data.assetValue" [maxLength]="8"
+            [inputAttr]="{'style': 'text-transform: uppercase'}"
+            (onValueChanged)="validateAssetValue($event, options.data.rowId)">
+        </dx-text-box>
+        <i class="fa fa-ellipsis-v pull-right form-control-feedback" 
+            style="pointer-events: auto;cursor: pointer;margin-top: 5px; width: 20.57px; height: 25.74px; padding-right: 6px"
+            (click)="openAssetNumberFindForm(options.data.rowId)"></i>
+    </div>
+</ng-template>
+
+<ng-template #recordAssetGroupsAssetFamilyViewTemplate let-options="options">
+    <div class="cell-findform-editbox">
+        {{options.data.assetValue}}
+        <i class="fa fa-ellipsis-v pull-right cell-findform"
+            (click)="openAssetFamilyFindForm(options.data.rowId)"></i>
+    </div>
+</ng-template>
+<ng-template #recordAssetGroupsAssetFamilyEditTemplate let-options="options" class="cell-findform-editbox">
+    <div class="cell-findform-editbox">
+        <dx-text-box [value]="options.data.assetValue" [maxLength]="8"
+            [inputAttr]="{'style': 'text-transform: uppercase'}"
+            (onValueChanged)="validateAssetValue($event, options.data.rowId)">
+        </dx-text-box>
+        <i class="fa fa-ellipsis-v pull-right form-control-feedback" 
+            style="pointer-events: auto;cursor: pointer;margin-top: 5px; width: 20.57px; height: 25.74px; padding-right: 6px"
+            (click)="openAssetFamilyFindForm(options.data.rowId)"></i>
+    </div>
+</ng-template>
+
+<!-- <ng-template #recordAssetGroupsAssetValueViewTemplate let-options="options">
     <div class="cell-findform-editbox">
         {{options.data.assetValue}}
         <span *ngIf="!domain.viewOnly && !screenIsViewOnly">
@@ -730,9 +770,8 @@
                 class="fa fa-ellipsis-v pull-right cell-findform" (click)="openAssetFamilyFindForm(options.data.rowId)"></i>
         </span>
     </div>
-</ng-template>
-
-<ng-template #recordAssetGroupsAssetValueEditTemplate let-options="options">
+</ng-template> -->
+<!-- <ng-template #recordAssetGroupsAssetValueEditTemplate let-options="options">
     <div class="cell-findform-editbox">
         <dx-text-box [value]="options.data.assetValue" [maxLength]="20"
             (onValueChanged)="validateAssetValue($event.value, $event.previousValue, options.data.rowId)"
@@ -751,7 +790,7 @@
             </i>
         </span>
     </div>
-</ng-template>
+</ng-template> -->
 
 <!-- 
     ! ngIf really necessary here?!

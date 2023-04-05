@@ -1996,7 +1996,7 @@ export class DataSegmentDetail extends DataSegmentCommonController implements On
 
     setAssetInputLabel() {
         this.showRecordAssetGroupGrid = (this.segmentRecord.assetInputType == 'assetNumber' || this.segmentRecord.assetInputType == 'assetFamily');
-        let dataGrid = this.recordAssetGroupsGridComponent.getGridInstance();
+        let dataGrid = this.recordAssetGroupsGridComponent?.getGridInstance();
         if (dataGrid) {
             if (this.segmentRecord.assetInputType == 'assetNumber') {
                 dataGrid.columnOption("assetValue", "caption", this.vari[0].ASSET_NUMBER_TO_CAPTURE);
@@ -2179,8 +2179,24 @@ export class DataSegmentDetail extends DataSegmentCommonController implements On
                 "dataField":    'assetValue',
                 "allowEditing": !this.domain.viewOnly && !this.screenIsViewOnly,
                 "caption":      lang['ASSET_NUMBER_TO_CAPTURE'],
-                "cellTemplate": "recordAssetGroupsAssetValueViewTemplate",
-                "editCellTemplate": "recordAssetGroupsAssetValueEditTemplate"
+                "cellTemplate": ()=>{
+                    if (!this.domain.viewOnly && !this.screenIsViewOnly ) {
+                        if (this.segmentRecord && this.segmentRecord.assetInputType === 'assetNumber') {
+                            return 'recordAssetGroupsAssetNumberViewTemplate';
+                        } else if (this.segmentRecord && this.segmentRecord.assetInputType === 'assetFamily') {
+                            return 'recordAssetGroupsAssetFamilyViewTemplate';
+                        }
+                    }
+                },
+                "editCellTemplate": ()=>{
+                    if (!this.domain.viewOnly) {
+                        if (this.segmentRecord && this.segmentRecord.assetInputType === 'assetNumber') {
+                            return 'recordAssetGroupsAssetNumberEditTemplate';
+                        } else if (this.segmentRecord && this.segmentRecord.assetInputType === 'assetFamily') {
+                            return 'recordAssetGroupsAssetFamilyEditTemplate';
+                        }
+                    }
+                },
             },
             {
                 "alignment":          'center',
@@ -2329,7 +2345,9 @@ export class DataSegmentDetail extends DataSegmentCommonController implements On
         }
     }
 
-    validateAssetValue(assetValue, previousValue, rowId) {
+    validateAssetValue(e: ValueChangedEvent, rowId) {
+        let assetValue = e.value;
+        let previousValue = e.previousValue;
         let params: CustomElementCreateRequestDTO = {
             "businessUnit": this.userData.businessUnit,
             "elementType":  "recordAsset"
