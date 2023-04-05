@@ -881,9 +881,9 @@ export class MdRoutingOpStepComponent extends BaseComponentController implements
                     let cellvalue = (data.opControlInspection == 'T' || data.opControlInspection == true) ? true : false;
                     return cellvalue;
                 },
-                "setCellValue": function (rowData, value) {
+               "setCellValue": function (rowData, value, currentRowData) {
                     let newValue = (value == true ? 'T' : 'F');
-                    this.defaultSetCellValue(rowData, newValue);
+                    this.defaultSetCellValue(rowData, newValue, currentRowData);
                 }
             },
             {
@@ -896,9 +896,9 @@ export class MdRoutingOpStepComponent extends BaseComponentController implements
                     let cellvalue = (data.opControlManufacturing == 'T' || data.opControlManufacturing == true) ? true : false;
                     return cellvalue;
                 },
-                "setCellValue": function (rowData, value) {
+               "setCellValue": function (rowData, value, currentRowData) {
                     let newValue = (value == true ? 'T' : 'F');
-                    this.defaultSetCellValue(rowData, newValue);
+                    this.defaultSetCellValue(rowData, newValue, currentRowData);
                 }
             },
             {
@@ -911,9 +911,9 @@ export class MdRoutingOpStepComponent extends BaseComponentController implements
                     let cellvalue = (data.opControlOsp == 'T' || data.opControlOsp == true) ? true : false;
                     return cellvalue;
                 },
-                "setCellValue": function (rowData, value) {
+               "setCellValue": function (rowData, value, currentRowData) {
                     let newValue = (value == true ? 'T' : 'F');
-                    this.defaultSetCellValue(rowData, newValue);
+                    this.defaultSetCellValue(rowData, newValue, currentRowData);
                 }
             },
             {

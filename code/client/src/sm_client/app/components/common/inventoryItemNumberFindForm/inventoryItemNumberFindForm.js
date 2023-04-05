@@ -11,7 +11,7 @@ import inventoryItemNumberFindFormComponent from './inventoryItemNumberFindForm.
 import infoDrilldownForm from '../../common/infoDrilldownForm/infoDrilldownForm';
 
 let inventoryItemNumberFindFormModule = angular.module('inventoryitemnumberfindform', [
-    'ui.router', 'ui.bootstrap', 'app.common', 'ui.sortable', 'attachmentBar', 'documentBar', 'infodrilldownform'
+    'ui.router', 'ui.bootstrap', 'app.common', 'ui.sortable', 'attachmentBar', 'documentBar', infoDrilldownForm.name
 ])
     .directive('tipinventoryitemnumberfindform', inventoryItemNumberFindFormComponent);
 

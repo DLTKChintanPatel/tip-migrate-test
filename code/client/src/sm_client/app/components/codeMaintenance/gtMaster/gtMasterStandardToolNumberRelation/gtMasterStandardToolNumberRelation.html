@@ -1,22 +1,23 @@
+<!-- ignore-html-conversion -->
 <div class="white-bk">
     <div class="row">
         <div class="col-xs-4 col-md-4 col-sm-4 col-lg-4">
-            <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'" ng-model="vm.domain.gtMaster.calStandard" ng-disabled="vm.tabViewOnly || vm.domain.isGtMasterRecReadOnly "
-            ng-change="vm.updateStdAssetToolNum()" ng-focus="vm.helpModalListener(vm.vari[0].STANDARD_TOOL_NUMBER, 'Standard_Tool_Number', 'aa57c109b6664d13d0f9d4841f532b095acf1ddf8022025cc8b3f2fa7e2f6c87:0')" >
-            <label>{{vm.vari[0].STANDARD_TOOL_NUMBER}}</label>
+            <input type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F" [(ngModel)]="domain.gtMaster.calStandard" [disabled]="tabViewOnly || domain.isGtMasterRecReadOnly "
+            (ngModelChange)="updateStdAssetToolNum()" (focus)="helpModalListener(vari[0].STANDARD_TOOL_NUMBER, 'Standard_Tool_Number', 'aa57c109b6664d13d0f9d4841f532b095acf1ddf8022025cc8b3f2fa7e2f6c87:0')" >
+            <label>{{vari[0].STANDARD_TOOL_NUMBER}}</label>
         </div>
         <div class="col-xs-4 col-md-4 col-sm-4 col-lg-4">
-            <button class="btn btn-md btn-sm btn-primary ng-binding" ng-disabled="(vm.relationDataEdited == true) || vm.tabViewOnly || vm.domain.isGtMasterRecReadOnly " ng-click="vm.openAssetNumberFindForm()">{{vm.vari[0].INSERT_MULTIPLE}}</button>
+            <button class="btn btn-md btn-sm btn-primary ng-binding" [disabled]="(relationDataEdited == true) || tabViewOnly || domain.isGtMasterRecReadOnly " (click)="openAssetNumberFindForm()">{{vari[0].INSERT_MULTIPLE}}</button>
         </div>
         <div class="col-xs-4 col-md-4 col-sm-4 col-lg-4">
-            <button class="btn" title="New" ng-disabled="vm.domain.recordEdited || vm.relationDataEdited == true || vm.tabViewOnly || vm.domain.isGtMasterRecReadOnly || !vm.useAsStandardToolNum" ng-hide="vm.domain.currentSelectedRecord.status == 'I'"
-                ng-click="vm.addStandardToolNum()"><i class="glyphicon glyphicon-plus noMargin"></i></button>
-            <button class="btn" title="Delete" ng-disabled="vm.domain.recordEdited || vm.tabViewOnly || vm.domain.isGtMasterRecReadOnly || !vm.useAsStandardToolNum || vm.relationDataEdited == true"
-                ng-hide="vm.domain.currentSelectedRecord.status == 'I'" ng-click="vm.deleteStandardToolNumData()"><i class="glyphicon glyphicon-minus noMargin"></i></button>
-            <button class="btn" title="Save" ng-disabled="!vm.domain.saveDataDisable || vm.tabViewOnly || vm.relationDataEdited == false || vm.disSaveCancleBtn()" 
-                ng-hide="vm.domain.currentSelectedRecord.status == 'I'" ng-click="vm.saveStandardToolNum()"><i class="glyphicon glyphicon-ok noMargin"></i></button>
-            <button class="btn" title="Cancel" ng-disabled="!vm.domain.saveDataDisable || vm.tabViewOnly || vm.relationDataEdited == false || vm.disSaveCancleBtn()"
-                ng-hide="vm.domain.currentSelectedRecord.status == 'I'" ng-click="vm.rowCancelChanges()"><i class="glyphicon glyphicon-remove noMargin"></i></button>
+            <button class="btn" title="New" [disabled]="domain.recordEdited || relationDataEdited == true || tabViewOnly || domain.isGtMasterRecReadOnly || !useAsStandardToolNum" [hidden]="domain.currentSelectedRecord.rstatus == 'I'"
+                (click)="addStandardToolNum()"><i class="glyphicon glyphicon-plus noMargin"></i></button>
+            <button class="btn" title="Delete" [disabled]="domain.recordEdited || tabViewOnly || domain.isGtMasterRecReadOnly || !useAsStandardToolNum || relationDataEdited == true"
+                [hidden]="domain.currentSelectedRecord.rstatus == 'I'" (click)="deleteStandardToolNumData()"><i class="glyphicon glyphicon-minus noMargin"></i></button>
+            <button class="btn" title="Save" [disabled]="!domain.saveDataDisable || tabViewOnly || relationDataEdited == false || disSaveCancleBtn()" 
+                [hidden]="domain.currentSelectedRecord.rstatus == 'I'" (click)="saveStandardToolNum()"><i class="glyphicon glyphicon-ok noMargin"></i></button>
+            <button class="btn" title="Cancel" [disabled]="!domain.saveDataDisable || tabViewOnly || relationDataEdited == false || disSaveCancleBtn()"
+                [hidden]="domain.currentSelectedRecord.rstatus == 'I'" (click)="rowCancelChanges()"><i class="glyphicon glyphicon-remove noMargin"></i></button>
         </div>
     </div>
 </div>
@@ -24,48 +25,44 @@
 <div class="white-bk" style="padding:20px">
     <div class="row">
         <div class="col-xs-12">
-            <tipgrid gridcontainer="vm.gridStandardListContainer"
-            gridconfig="vm.gridStandardListConfig"
-            stategenericname="vm.gridListGenericName"
-            selectedgridlayoutconfig="vm.selectedGridLayoutConfig[vm.gridStandardListContainer]"
-            results="vm.standardToolNumListGridData"
-            gridcanedit="vm.gridCanEdit"
-            securitygroups= "vm.securityGroups"
-            savestate="vm.saveGridConfigOkClick"
-            deletestate="vm.onGridConfigDeleteClick"
-            lang="vm.vari[0]"
-            pagescope="vm"></tipgrid>
+            <tip-grid-angular
+                [gridContainer]="gridStandardListContainer" 
+                [gridConfig]="gridStandardListConfig" 
+                [results]="standardToolNumListGridData"
+                [stateGenericName]="gridListGenericName"
+                [gridHelper]="gridStandardListGridHelper"
+                [lang]="vari[0]"
+                [templates]="[
+                    {templateName: 'stdToolNumViewTemplate', template: stdToolNumViewTemplate},
+                    {templateName: 'stdToolNumEditTemplate', template: stdToolNumEditTemplate},
+                ]">
+            </tip-grid-angular>
         </div>
     </div>
 </div>
 
-<!-- General Warning -->
-<div class="modal" id="gtMasterStandardToolWarningModal" tabindex="-1" role="dialog" data-backdrop="static">
-    <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">
-        <div class="modal-content">
-            <div class="modal-body">
-                {{vm.warningMessage}}
-            </div>
-            <div class="modal-footer">
-                <button type="button" class="btn-sm btn-primary" data-dismiss="modal">{{vm.vari[0].OK}}</button>
-            </div>
-        </div>
+<ng-template #stdToolNumViewTemplate let-options="options">
+    <div class="cell-findform-editbox">
+        {{options.data.stdToolNum}}
+        <i *ngIf="options.data.businessUnit == userData.businessUnit && !domain.isGtMasterRecReadOnly"
+            class="fa fa-ellipsis-v pull-right"
+            (click)="openGridAssetNumberFindForm(options.rowIndex)"></i>
     </div>
-</div>
+</ng-template>
 
-<!-- General routing yes model -->
-<div class="modal" id="yesNoStandardToolNumWarningModal" tabindex="-1" role="dialog" data-backdrop="static">
-    <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">
-        <div class="modal-content">
-            <div class="modal-body">
-                {{vm.warningMessage}}
-            </div>
-            <div class="modal-footer">
-                <button type="button" class="btn-sm btn-primary" data-dismiss="modal">{{vm.vari[0].NO}}</button>
-                <button type="button" class="btn-sm btn-primary" ng-click="vm.modelClickYes()" data-dismiss="modal">{{vm.vari[0].YES}}</button>
-            </div>
-        </div>
+<ng-template #stdToolNumEditTemplate let-options="options">
+    <div class="cell-findform-editbox">
+        <dx-text-box 
+            [value]="options.value" 
+            [inputAttr]="{'style': 'text-transform: uppercase'}"
+            (onValueChanged)="onStdToolNumValueChanged($event, options)">
+        </dx-text-box>
+        <i *ngIf="options.data.businessUnit == userData.businessUnit && !domain.isGtMasterRecReadOnly" 
+            class="fa fa-ellipsis-v pull-right form-control-feedback"
+            style="pointer-events: auto;cursor: pointer;margin-top: 5px; width: 20.57px; height: 25.74px; padding-right: 6px"
+            (click)="openGridAssetNumberFindForm(options.rowIndex)">
+        </i>
     </div>
-</div>
+</ng-template>
 
-<tipassetnumberfindform lang="vm.vari[0]" ng-if="vm.findFormLoaded.assetNumberFindForm" pagescope="vm"></tipassetnumberfindform>
+<tip-asset-number-find-form [lang]="vari[0]" *ngIf="assetNumberFindForm.componentLoaded" (onOkClicked)="assetNumberFindFormGridClickOK($event)"></tip-asset-number-find-form>

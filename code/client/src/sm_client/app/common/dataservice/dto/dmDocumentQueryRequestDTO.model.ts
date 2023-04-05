@@ -39,4 +39,5 @@ export interface DMDocumentQueryRequestDTO {
     authenticated?: boolean;
     businessUnits?: string[];
     supplierSiteCodeMap?: any;
+    fromDmViewer?: boolean;
 }

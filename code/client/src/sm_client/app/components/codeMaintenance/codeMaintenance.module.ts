@@ -126,6 +126,8 @@ import { CustomerMasterModule } from "./customerMaster/customerMaster.module";
 import { PartGroupModule } from "./partGroup/partGroup.module";
 import { SpecificInstructionModule } from "./specificInstruction/specificInstruction.module";
 import { LoggedInUsersModule } from "../accessControl/acAdministration/acGeneral/loggedInUsers/loggedInUsers.module";
+import { EventsModule } from "./events/events.module";
+import { DataSegmentModule } from "./dataSegment/dataSegment.module";
 
 @NgModule({
   imports: [
@@ -251,9 +253,11 @@ import { LoggedInUsersModule } from "../accessControl/acAdministration/acGeneral
     SampleMethodToSampleSizeModule,
     ProgramToNotificationRelationModule,
     AssetRepairModule,
+    EventsModule,
     CustomerMasterModule,
     PartGroupModule,
-    SpecificInstructionModule
+    SpecificInstructionModule,
+    DataSegmentModule
   ],
   entryComponents: []
 })

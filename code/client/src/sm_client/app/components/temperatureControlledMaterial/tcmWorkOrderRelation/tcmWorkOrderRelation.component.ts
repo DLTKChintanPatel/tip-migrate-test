@@ -12,7 +12,7 @@ import { dateToFrmtDateDetailed } from 'src/sm_client/app/utils/dateUtils';
 import { KeyDownEvent } from 'devextreme/ui/text_box';
 import { openWorkOrderFindForm } from '../../common/workOrderFindForm/workOrderFindForm.controller';
 import { LazyLoadedChildHelper } from './../../../sharedTools/LazyLoadedChildHelper';
-import { WorkOrderFindFormComponent } from './../../common/findFormAngular/workOrderFindForm/workOrderFindForm.component';
+import { WorkOrderFindFormComponent, WorkOrderFindFormEvent } from './../../common/findFormAngular/workOrderFindForm/workOrderFindForm.component';
 import { TCMWOValidateRequestDTO } from './../../../common/dataservice/dto/tCMWOValidateRequestDTO.model';
 import { TCMWOPatchRelationsRequestDTO } from './../../../common/dataservice/dto/tCMWOPatchRelationsRequestDTO.model';
 
@@ -377,7 +377,7 @@ export class TcmWorkOrderRelationComponent extends TcmWorkOrderRelationCommonCon
         this.domain.dispatchEvent("NEW_QUERY");
     }
 
-    selectParentWorkOrderFind(data) {
+    selectParentWorkOrderFind(data: WorkOrderFindFormEvent) {
         this.domain.currentInputField.parentWorkOrder = data.workOrder;
     }
     selectChildWorkOrderFind(data) {

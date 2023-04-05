@@ -7,6 +7,7 @@ import { AuditCompletionReportModule } from "./auditCompletionReport/auditComple
 import { AuditScheduleCalendarReportModule } from "./auditScheduleCalendarReport/auditScheduleCalendarReport.module";
 import { AmToCaRelationReportModule } from "./amToCaRelationReport/amToCaRelationReport.module";
 import { AmTypeModule } from "./amType/amType.module";
+import { AmCommodityToCommonRealtionModule } from "./commodityToCommonCrit/amCommodityToCommonRelation.module";
 
 
 @NgModule({
@@ -18,7 +19,8 @@ import { AmTypeModule } from "./amType/amType.module";
     AuditScheduleReportModule,
     AuditScheduleCalendarReportModule,
     AmToCaRelationReportModule,
-    AmTypeModule
+    AmTypeModule,
+    AmCommodityToCommonRealtionModule
   ],
   entryComponents: []
 })

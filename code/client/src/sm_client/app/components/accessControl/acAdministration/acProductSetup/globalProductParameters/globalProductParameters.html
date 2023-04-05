@@ -1,87 +1,36 @@
+<!-- --ignore-html-conversion -->
 <div class="white-bk">
     <div class="row ">
         <div class="col-md-8">
             <div class="col-md-3">
-                <label>{{vm.vari[0].GLOBAL_PRODUCT_PARAMETERS}}</label>
+                <label>{{vari[0].GLOBAL_PRODUCT_PARAMETERS}}</label>
             </div>
             <div class="col-md-3">
-                <label>{{vm.vari[0].REVISION}}</label>
-                <input type="text" class="form-control" ng-model="vm.domain.currentSelectedRecord.gsetupSn" readonly name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].REVISION, 'Revision', '56695b1751ab1a6601f7ca1e71fcffaa9700b182c9642ffe9b16daa1451552a6:0')">
+                <label>{{vari[0].REVISION}}</label>
+                <input type="text" class="form-control" [(ngModel)]="domain.currentSelectedRecord.gsetupSn" readonly name="none" autocomplete="off" (focus)="helpModalListener(vari[0].REVISION, 'Revision', '56695b1751ab1a6601f7ca1e71fcffaa9700b182c9642ffe9b16daa1451552a6:0')">
             </div>
             <div class="col-md-3">
-                <label>{{vm.vari[0].DATE_REVISED}}</label>
-                <input type="text" class="form-control" ng-model="vm.domain.currentSelectedRecord.revisionDate" readonly name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].DATE_REVISED, 'Date_Revised_or_Date_Reviewed', '56695b1751ab1a6601f7ca1e71fcffaa9700b182c9642ffe9b16daa1451552a6:1')">
+                <label>{{vari[0].DATE_REVISED}}</label>
+                <input type="text" class="form-control" [(ngModel)]="domain.currentSelectedRecord.revisionDate" readonly name="none" autocomplete="off" (focus)="helpModalListener(vari[0].DATE_REVISED, 'Date_Revised_or_Date_Reviewed', '56695b1751ab1a6601f7ca1e71fcffaa9700b182c9642ffe9b16daa1451552a6:1')">
             </div>
             <div class="col-md-3">
-                <label>{{vm.vari[0].REVISED_BY}}</label>
-                <input type="text" class="form-control" ng-model="vm.domain.currentSelectedRecord.revisedBy" readonly name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].REVISED_BY, 'Revised_By_or_Reviewed_By', '56695b1751ab1a6601f7ca1e71fcffaa9700b182c9642ffe9b16daa1451552a6:2')">
+                <label>{{vari[0].REVISED_BY}}</label>
+                <input type="text" class="form-control" [(ngModel)]="domain.currentSelectedRecord.revisedBy" readonly name="none" autocomplete="off" (focus)="helpModalListener(vari[0].REVISED_BY, 'Revised_By_or_Reviewed_By', '56695b1751ab1a6601f7ca1e71fcffaa9700b182c9642ffe9b16daa1451552a6:2')">
             </div>
         </div>
         <div class="col-md-4">
             <div class="pull-right">
-                <button class="btn" ng-attr-title="{{vm.vari[0].HISTORY}}" ng-if="!vm.domain.historyVisible" ng-disabled="!vm.domain.saveDataDisable" ng-click="vm.showHistory()" ng-hide="vm.userData.consolidatedSecurityGroup.allowAcAuditTrail === 'F'">{{vm.vari[0].HISTORY}}</button>
-                <button class="btn" ng-attr-title="{{vm.vari[0].CURRENT}}" ng-if="vm.domain.historyVisible" ng-disabled="!vm.domain.saveDataDisable" ng-click="vm.showCurrent()">{{vm.vari[0].CURRENT}}</button>
-                <button class="btn" title="Beginning" ng-if="vm.domain.historyVisible" ng-disabled="!vm.allowPrev()" ng-click="vm.firstRecord()"><i class="glyphicon glyphicon-step-backward noMargin"></i></button>
-                <button class="btn" title="Back" ng-if="vm.domain.historyVisible" ng-disabled="!vm.allowPrev()" ng-click="vm.prevRecord()"><i class="glyphicon glyphicon-backward noMargin"></i></button>
-                <button class="btn" title="Forward" ng-if="vm.domain.historyVisible" ng-disabled="!vm.allowNext()" ng-click="vm.nextRecord()"><i class="glyphicon glyphicon-forward noMargin"></i></button>
-                <button class="btn" title="End" ng-if="vm.domain.historyVisible" ng-disabled="!vm.allowNext()" ng-click="vm.lastRecord()"><i class="glyphicon glyphicon-step-forward noMargin"></i></button>
-                <button class="btn" ng-attr-title="{{vm.vari[0].SAVE}}" ng-disabled="vm.domain.saveDataDisable || vm.domain.viewOnly" ng-click="vm.saveData()"><i class="glyphicon glyphicon-ok noMargin"></i></button>
-                <button class="btn" ng-attr-title="{{vm.vari[0].CANCEL}}" ng-disabled="vm.domain.saveDataDisable || vm.domain.viewOnly" ng-mousedown="vm.cancelData()"><i class="glyphicon glyphicon-remove noMargin"></i></button>
+                <button class="btn" attr.title="{{vari[0].HISTORY}}" *ngIf="!domain.historyVisible" [disabled]="!domain.saveDataDisable" (click)="showHistory()" [hidden]="userData.consolidatedSecurityGroup.allowAcAuditTrail === 'F'">{{vari[0].HISTORY}}</button>
+                <button class="btn" attr.title="{{vari[0].CURRENT}}" *ngIf="domain.historyVisible" [disabled]="!domain.saveDataDisable" (click)="showCurrent()">{{vari[0].CURRENT}}</button>
+                <button class="btn" title="Beginning" *ngIf="domain.historyVisible" [disabled]="!allowPrev()" (click)="firstRecord()"><i class="glyphicon glyphicon-step-backward noMargin"></i></button>
+                <button class="btn" title="Back" *ngIf="domain.historyVisible" [disabled]="!allowPrev()" (click)="prevRecord()"><i class="glyphicon glyphicon-backward noMargin"></i></button>
+                <button class="btn" title="Forward" *ngIf="domain.historyVisible" [disabled]="!allowNext()" (click)="nextRecord()"><i class="glyphicon glyphicon-forward noMargin"></i></button>
+                <button class="btn" title="End" *ngIf="domain.historyVisible" [disabled]="!allowNext()" (click)="lastRecord()"><i class="glyphicon glyphicon-step-forward noMargin"></i></button>
+                <button class="btn" attr.title="{{vari[0].SAVE}}" [disabled]="domain.saveDataDisable || domain.viewOnly" (click)="saveData()"><i class="glyphicon glyphicon-ok noMargin"></i></button>
+                <button class="btn" attr.title="{{vari[0].CANCEL}}" [disabled]="domain.saveDataDisable || domain.viewOnly" (mousedown)="cancelData()"><i class="glyphicon glyphicon-remove noMargin"></i></button>
             </div>
         </div>
     </div>
 </div>
-<div class="Header-drawable-wrapper">
-    <div class="row">
-        <div class="col-md-12">
-            <ul class="nav nav-tabs" role="tablist">
-                <li id="query" role="presentation" ui-sref-active="active" style="max-width:18em">
-                    <a id="tab_0" ng-attr-title="{{vm.vari[0].ACTIVATION}}" class="inner_tab wrap-lablel" ui-sref="app.accesscontrol.globalproductparameters.globalproductparametersactivation"
-                        aria-controls="" role="tab">
-                        {{vm.vari[0].ACTIVATION}}
-                    </a>
-                </li>
-                <li id="list" role="presentation" ui-sref-active="active" style="max-width:18em">
-                    <a ng-attr-title="{{vm.vari[0].COMPANY_SETUP}}" class="inner_tab wrap-lablel" ui-sref="app.accesscontrol.globalproductparameters.globalproductparameterscompanysetup"
-                        aria-controls="" role="tab">
-                        {{vm.vari[0].COMPANY_SETUP}}
-                    </a>
-                </li>
-                <li id="securityView" role="presentation" ui-sref-active="active" style="max-width:18em">
-                    <a ng-attr-title="{{vm.vari[0].PASSWORD_REQUIREMENTS}}" class="inner_tab wrap-lablel" ui-sref="app.accesscontrol.globalproductparameters.globalproductparameterspasswordrequirements"
-                        aria-controls="" role="tab">
-                        {{vm.vari[0].PASSWORD_REQUIREMENTS}}
-                    </a>
-                </li>
-                <li id="comments" role="presentation" ui-sref-active="active" style="max-width:18em">
-                    <a ng-attr-title="{{vm.vari[0].COMMENTS}}" class="inner_tab wrap-lablel" ui-sref="app.accesscontrol.globalproductparameters.globalproductparameterscomment"
-                        aria-controls="" role="tab">
-                        {{vm.vari[0].COMMENTS}}
-                    </a>
-                </li>
-                <li id="history" role="presentation" ui-sref-active="active" style="max-width:18em" ng-if="vm.domain.historyVisible">
-                    <a ng-attr-title="{{vm.vari[0].HISTORY}}" class="inner_tab wrap-lablel" ui-sref="app.accesscontrol.globalproductparameters.globalproductparametershistory"
-                        aria-controls="" role="tab">
-                        {{vm.vari[0].HISTORY}}
-                    </a>
-                </li>
-            </ul>
-        </div>
-    </div>
-    <ui-view></ui-view>
-</div>
-
-<!-- Delete Warning -->
-<div class="modal" id="globalProductParametersWarningDelete" tabindex="-1" role="dialog" data-backdrop="static">
-    <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">
-        <div class="modal-content">
-            <div class="modal-body">
-                {{vm.warningMessage}}
-            </div>
-            <div class="modal-footer">
-                <button type="button" class="btn-sm btn-primary" data-dismiss="modal">{{vm.vari[0].NO}}</button>
-                <button type="button" class="btn-sm btn-primary" data-dismiss="modal" ng-click="vm.deleteSecurityGroup()">{{vm.vari[0].YES}}</button>
-            </div>
-        </div>
-    </div>
-</div>
+<tip-code-maintenance-tabs [lang]="vari[0]" [tabInfoList]="domain.getTabInfoList()">
+</tip-code-maintenance-tabs>

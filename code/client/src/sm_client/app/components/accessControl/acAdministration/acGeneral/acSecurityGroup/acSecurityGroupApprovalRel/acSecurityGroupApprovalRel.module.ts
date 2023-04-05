@@ -5,7 +5,7 @@
  import { FormsModule } from "@angular/forms";
  import { UIRouterModule } from "@uirouter/angular";
  import { GridModule } from "../../../../../tipBasicComponents/grid/grid.module";
- import { FindFormModule } from "../../../../../common/findFormAngular/findForm/findForm.module";
+ import { FindFormModule } from "../../../../../common/findFormAngular/genericFindForm/findForm.module";
  import { AcSecurityGroupApprovalRelComponent } from "./acSecurityGroupApprovalRel.component";
  import { acSecurityGroupApprovalRelState } from "./acSecurityGroupApprovalRel.state";
  import { TipAttributeDirectivesModule } from "../../../../../../common/tipAttributeDirectives/tipAttributeDirectives.module";

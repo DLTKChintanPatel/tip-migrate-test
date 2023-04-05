@@ -1,28 +1,29 @@
+<!-- ignore-html-conversion -->
 <div class="white-bk">
     <div class="row">
         <div class="col-xs-4 col-md-4 col-sm-4 col-lg-4">
-            <label>{{vm.vari[0].ASSET_NUMBER_TO_STOCK_ROOM_LOCATION_RELATION}}</label>
-            <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'"  
-                ng-disabled="vm.isGtMasterDisabled() || vm.originalGridData.length > 0 || vm.relationDataEdited"
-                ng-model="vm.domain.gtMaster.useAssetStockLocRel" ng-click="vm.useAssetToStockLocRelCheckBoxClick()">
+            <label>{{vari[0].ASSET_NUMBER_TO_STOCK_ROOM_LOCATION_RELATION}}</label>
+            <input type="checkbox" tipTrueFalseValue  trueValue="T" falseValue="F" 
+                [disabled]="isGtMasterDisabled() || originalGridData.length > 0 || relationDataEdited"
+                [(ngModel)]="domain.gtMaster.useAssetStockLocRel" (click)="useAssetToStockLocRelCheckBoxClick()">
         </div>
         <div class="col-xs-4 col-md-4 col-sm-4 col-lg-4">
-            <button class="btn btn-md btn-sm btn-primary ng-binding" ng-disabled="vm.isGtMasterDisabled() || vm.domain.gtMaster.useAssetStockLocRel != 'T' || !vm.domain.saveDataDisable || vm.relationDataEdited"
-                    ng-click="vm.openStockRoomLocationFindForm(null, true)">{{vm.vari[0].INSERT_MULTIPLE}}</button>
+            <button class="btn btn-md btn-sm btn-primary ng-binding" [disabled]="isGtMasterDisabled() || domain.gtMaster.useAssetStockLocRel != 'T' || !domain.saveDataDisable || relationDataEdited"
+                    (click)="openStockRoomLocationFindForm(null, true)">{{vari[0].INSERT_MULTIPLE}}</button>
         </div>
         <div class="col-xs-4 col-md-4 col-sm-4 col-lg-4">
-            <button class="btn" title="Beginning" ng-disabled="!vm.allowPrev()" ng-click="vm.firstRecord()"><i class="glyphicon glyphicon-step-backward noMargin"></i></button>
-            <button class="btn" title="Back" ng-disabled="!vm.allowPrev()" ng-click="vm.prevRecord()"><i class="glyphicon glyphicon-backward noMargin"></i></button>
-            <button class="btn" title="Forward" ng-disabled="!vm.allowNext()" ng-click="vm.nextRecord()"><i class="glyphicon glyphicon-forward noMargin"></i></button>
-            <button class="btn" title="End" ng-disabled="!vm.allowNext()" ng-click="vm.lastRecord()"><i class="glyphicon glyphicon-step-forward noMargin"></i></button>
-            <button class="btn" title="New" ng-disabled="vm.isGtMasterDisabled() || !vm.domain.saveDataDisable || vm.relationDataEdited"
-                    ng-hide="vm.domain.currentSelectedRecord.status == 'I'" ng-click="vm.addStockRoomLocationRelation()"><i class="glyphicon glyphicon-plus noMargin"></i></button>
-            <button class="btn" title="Delete" ng-disabled="vm.isGtMasterDisabled() || !vm.domain.saveDataDisable ||  vm.relationDataEdited || vm.domain.gtMaster.useAssetStockLocRel != 'T' || vm.currentStockLocationSelectedRecord == null"
-                    ng-hide="vm.domain.currentSelectedRecord.status == 'I'" ng-click="vm.deleteStockRoomLocationRelWarning()"><i class="glyphicon glyphicon-minus noMargin"></i></button>
-            <button class="btn" title="Save" ng-disabled="vm.isGtMasterDisabled() || !vm.domain.saveDataDisable || !vm.relationDataEdited"
-                    ng-hide="vm.domain.currentSelectedRecord.status == 'I'" ng-click="!vm.domain.currentSelectedRecord || vm.saveStockRoomLocationRel()"><i class="glyphicon glyphicon-ok noMargin"></i></button>
-            <button class="btn" title="Cancel" ng-disabled="vm.isGtMasterDisabled() || !vm.domain.saveDataDisable || !vm.relationDataEdited"
-                    ng-hide="vm.domain.currentSelectedRecord.status == 'I'" ng-click="vm.rowCancelChanges()"><i class="glyphicon glyphicon-remove noMargin"></i></button>
+            <button class="btn" title="Beginning" [disabled]="!allowPrev()" (click)="firstRecord()"><i class="glyphicon glyphicon-step-backward noMargin"></i></button>
+            <button class="btn" title="Back" [disabled]="!allowPrev()" (click)="prevRecord()"><i class="glyphicon glyphicon-backward noMargin"></i></button>
+            <button class="btn" title="Forward" [disabled]="!allowNext()" (click)="nextRecord()"><i class="glyphicon glyphicon-forward noMargin"></i></button>
+            <button class="btn" title="End" [disabled]="!allowNext()" (click)="lastRecord()"><i class="glyphicon glyphicon-step-forward noMargin"></i></button>
+            <button class="btn" title="New" [disabled]="isGtMasterDisabled() || !domain.saveDataDisable || relationDataEdited"
+                    [hidden]="domain.currentSelectedRecord.rstatus == 'I'" (click)="addStockRoomLocationRelation()"><i class="glyphicon glyphicon-plus noMargin"></i></button>
+            <button class="btn" title="Delete" [disabled]="isGtMasterDisabled() || !domain.saveDataDisable ||  relationDataEdited || domain.gtMaster.useAssetStockLocRel != 'T' || currentStockLocationSelectedRecord == null"
+                    [hidden]="domain.currentSelectedRecord.rstatus == 'I'" (click)="deleteStockRoomLocationRelWarning()"><i class="glyphicon glyphicon-minus noMargin"></i></button>
+            <button class="btn" title="Save" [disabled]="isGtMasterDisabled() || !domain.saveDataDisable || !relationDataEdited"
+                    [hidden]="domain.currentSelectedRecord.rstatus == 'I'" (click)="!domain.currentSelectedRecord || saveStockRoomLocationRel()"><i class="glyphicon glyphicon-ok noMargin"></i></button>
+            <button class="btn" title="Cancel" [disabled]="isGtMasterDisabled() || !domain.saveDataDisable || !relationDataEdited"
+                    [hidden]="domain.currentSelectedRecord.rstatus == 'I'" (click)="rowCancelChanges()"><i class="glyphicon glyphicon-remove noMargin"></i></button>
         </div>
     </div>
 </div>
@@ -30,50 +31,58 @@
 <div class="white-bk" style="padding:20px">
     <div class="row">
         <div class="col-xs-12">
-            <tipgrid gridcontainer="vm.assetToStockRoomLocationGridContainer"
-                     gridconfig="vm.assetToStockRoomLocationGridConfig"
-                     stategenericname="vm.assetToStockRoomLocationGridGenericName"
-                     selectedgridlayoutconfig="vm.selectedGridLayoutConfig[vm.gridStandardListContainer]"
-                     results="vm.originalGridData"
-                     gridcanedit="vm.gridCanEdit"
-                     securitygroups= "vm.securityGroups"
-                     savestate="vm.saveGridConfigOkClick"
-                     deletestate="vm.onGridConfigDeleteClick"
-                     lang="vm.vari[0]"
-                     pagescope="vm"></tipgrid>
+            <tip-grid-angular 
+                [gridContainer]="assetToStockRoomLocationGridContainer"
+                [gridConfig]="assetToStockRoomLocationGridConfig"
+                [stateGenericName]="assetToStockRoomLocationGridGenericName"
+                [results]="originalGridData"
+                [gridHelper]="assetToStockRoomLocationGridHelper"
+                [lang]="vari[0]"
+                [templates]="[
+                    {
+                        templateName: 'locationViewTemplate',
+                        template: locationViewTemplate
+                    },
+                    {
+                        templateName: 'locationEditTemplate',
+                        template: locationEditTemplate
+                    }
+                ]">
+            </tip-grid-angular>
         </div>
     </div>
 </div>
-
 
 <!-- General Warning -->
 <div class="modal" id="gtMasterStockRoomLocationWarningModal" tabindex="-1" role="dialog" data-backdrop="static">
     <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">
         <div class="modal-content">
             <div class="modal-body">
-                {{vm.warningMessage}}
+                {{warningMessage}}
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn-sm btn-primary" data-dismiss="modal">{{vm.vari[0].OK}}</button>
+                <button type="button" class="btn-sm btn-primary" data-dismiss="modal">{{vari[0].OK}}</button>
             </div>
         </div>
     </div>
 </div>
 
-<!-- General routing yes model -->
-<div class="modal" id="yesNoStandardToolNumWarningModal" tabindex="-1" role="dialog" data-backdrop="static">
-    <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">
-        <div class="modal-content">
-            <div class="modal-body">
-                {{vm.warningMessage}}
-            </div>
-            <div class="modal-footer">
-                <button type="button" class="btn-sm btn-primary" data-dismiss="modal">{{vm.vari[0].NO}}</button>
-                <button type="button" class="btn-sm btn-primary" ng-click="vm.modelClickYes()" data-dismiss="modal">{{vm.vari[0].YES}}</button>
-            </div>
-        </div>
+<ng-template #locationViewTemplate let-options="options">
+    <div class="cell-findform-editbox">
+        {{options.value}}
+        <i class="fa fa-ellipsis-v pull-right cell-findform" *ngIf="!domain.isGtMasterRecReadOnly && gridCanEdit" (click)="openStockRoomLocationFindForm(options.rowIndex, false)"></i>   
     </div>
-</div>
+</ng-template>
+
+<ng-template #locationEditTemplate let-options="options">
+    <div class="cell-findform-editbox">
+        <dx-text-box [value]="options.data.location"
+            [inputAttr]="{'style': 'text-transform: uppercase'}" (onValueChanged)="onLocationValueChanged($event, options)">
+        </dx-text-box>
+        <i class="fa fa-ellipsis-v pull-right form-control-feedback" style="pointer-events: auto;cursor: pointer;margin-top: 5px; width:10px;"
+            (click)="openStockRoomLocationFindForm(options.rowIndex, false)"></i> 
+    </div>
+</ng-template>
 
 
-<tipstockroomlocfindform pagescope="vm" lang="vm.vari[0]"></tipstockroomlocfindform>
+<tip-stock-room-loc-find-form [lang]="vari[0]" *ngIf="stockRoomLocFindForm.componentLoaded" (onOkClicked)="stockRoomLocFindFormGridClickOK($event)"></tip-stock-room-loc-find-form>

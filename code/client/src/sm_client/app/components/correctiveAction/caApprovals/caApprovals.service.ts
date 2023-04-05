@@ -96,9 +96,9 @@ export class CaApprovalsService {
                 //     let cellvalue = (data.approvalStatus == 'N/A') ? true : false;
                 //     return cellvalue;
                 // },
-                // setCellValue: function (rowData, value) {
+                // setCellValue: function (rowData, value, currentRowData) {
                 //     var newValue = (value == true ? 'N/A' : null);
-                //     this.defaultSetCellValue(rowData, newValue);
+                //     this.defaultSetCellValue(rowData, newValue, currentRowData);
                 // },
                 // width: '10%'
             },

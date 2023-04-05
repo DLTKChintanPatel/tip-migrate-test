@@ -6,4 +6,5 @@ export interface QuerySetupResponseDTO extends BaseDTO {
     operations?: Array<QueryOperationDTO>;
     fields?: Array<QFieldDTO>;
     quickFields?: Array<QFieldDTO>;
+    specialHandlingMaps: Map<string, string>;
 }

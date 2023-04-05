@@ -8,7 +8,7 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
     COUNTRY_CODE_GRID_CONTAINER = "countryCodeGridContainer",
     COUNTRY_CODE_GRID_GENERIC_NAME = "countryCodeGridGenericName",
 
-    
+
     // AC-> Logged In Users
     LOGGED_IN_USERS_GRID_CONTAINER = 'loggedInUsersGridContainer',
     LOGGED_IN_USERS_GRID_GENERIC_NAME = 'loggedInUsersGridGenericName',
@@ -479,6 +479,10 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
     CA_VOID_GRID_CONTAINER = 'caVoidCorrectiveActionListGridContainer',
     CA_VOID_GRID_GENERIC_NAME = 'caVoidCorrectiveActionListGridGenericName',
 
+    // Ca > Ca6mPopUp
+    CA6M_POPUP_GRID_CONTAINER = 'ca6mPopUpGridContainer',
+    CA6M_POPUP_ADD_CODES_GRID_CONTAINER = 'ca6mPopUpAddCodesGridContainer',
+
     // RSK Void
     RSK_VOID_LIST_GRID_CONTAINER = 'rskVoidGridContainer',
     RSK_VOID_LIST_GENERIC_NAME = "rskVoidListGenericName",
@@ -622,6 +626,10 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
     // Tm Job Code Relation List
     TM_JOB_TO_SKILL_RELATION_GRID_CONTAINER = 'tmJobCodeToSkillRelListGridContainer',
     TM_JOB_TO_SKILL_RELATION_GRID_GENERIC_NAME = 'tmJobCodeToSkillRelListGridGenericName',
+
+    // Tm Personnel To Skill Rel Grid
+    TM_PERSONNEL_TO_SKILL_REL_GRID_CONTAINER = 'tmPersonnelToSkilRelGridContainer',
+    TM_PERSONNEL_TO_SKILL_REL_LIST_GENERIC_NAME = 'tmPersonnelToSkilRelGridGenericName',
 
   // AM Specific Criteria
   AM_SPECIFIC_CRITERIA_LIST_GRID_CONTAINER = "amSpecificCriteriaListGridContainer",
@@ -873,6 +881,12 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
   TRACEABLE_BOM_UPPER_LIST_GRID_GENERIC_NAME = "traceableBOMUpperListGridGenericName",
   TRACEABLE_BOM_LOWER_REL_GRID_CONTAINER = "traceableBOMLowerRelGridContainer",
   TRACEABLE_BOM_LOWER_REL_GRID_GENERIC_NAME = "traceableBOMLowerRelGridGenericName",
+
+  //Global Product Parameters
+  GLOBAL_PRODUCT_PARAMETERS_REVISION_HISTORY_GRID_CONTAINER = "globalProductParametersHistoryContainer",
+  GLOBAL_PRODUCT_PARAMETERS_REVISION_HISTORY_GRID_GENERIC_NAME = "globalProductParametersHistoryGenericName",
+  ENABLE_MODULE_LIST_GRID_CONTAINER = "enabledModulesListGridContainer",
+  ENABLE_MODULE_LIST_GRID_GENERIC_NAME = "enabledModulesListGridGenericName",
 
   //SM > Letter Distribution
   SUPPLIER_LETTER_DISTRIBUTION_GRID_CONTAINER = "smLetterDistributionGridContainer",
@@ -1272,7 +1286,25 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
     // Select BOM part revision container
     SELECT_BOM_PART_REVISION_CONTAINER = 'selectBomPartRevisionContainer',
     SELECT_BOM_PART_REVISION_GRID_GENERIC_NAME = "selectBomPartRevisionGridGenericName",
+  // Events List grid
+  EVENTS_LIST_GRID_CONTAINER = "eventsListGridContainer",
+  EVENTS_LIST_GENERIC_NAME = "eventsListGenericName",
 
+  // Events Audit List grid
+  EVENTS_AUDIT_LIST_GRID_CONTAINER = "eventsAuditListGridContainer",
+  EVENTS_AUDIT_LIST_GENERIC_NAME = "eventsAuditListGenericName",
+
+  // Event Part Number Relation List grid
+  EVENT_PART_NUMBER_REL_LIST_GRID_CONTAINER = "eventPartNumberRelListGridContainer",
+  EVENT_PART_NUMBER_REL_LIST_GENERIC_NAME = "eventPartNumberRelListGenericName",
+
+  // Event Segment Relation List grid
+  EVENT_SEGMENT_REL_LIST_GRID_CONTAINER = "eventSegmentRelListGridContainer",
+  EVENT_SEGMENT_REL_LIST_GENERIC_NAME = "eventSegmentRelListGenericName",
+
+  // Event Segment Relation Related Part Number List grid
+  EVENT_SEGMENT_REL_PARTS_LIST_GRID_CONTAINER = "eventSegmentRelPartsListGridContainer",
+  EVENT_SEGMENT_REL_PARTS_LIST_GENERIC_NAME = "eventSegmentRelPartsListGenericName",
 
   // FME Grid List
   FME_TYPE_LIST_GRID_CONTAINER = "fmeTypeListGridContainer",
@@ -1295,6 +1327,34 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
   ITEM_MASTER_PIVOT_CONTAINER = "itemMasterPivotContainer",
   ITEM_MASTER_PIVOT_GENERIC_NAME = "itemMasterPivotGenName",
 
+  // TC > Manage Indenture
+  TC_MI_DM_LIST_GRID_CONTAINER = "tcManageIndentureDmListGridContainer",
+  TC_MI_DM_LIST_GENERIC_NAME = "tcManageIndentureDmListGenericName",
+  TC_MI_IP_LIST_GRID_CONTAINER = "tcManageIndentureIpListGridContainer",
+  TC_MI_IP_LIST_GENERIC_NAME = "tcManageIndentureIpListGenericName",
+  TC_MI_NC_LIST_GRID_CONTAINER = "tcManageIndentureNcListGridContainer",
+  TC_MI_NC_LIST_GENERIC_NAME = "tcManageIndentureNcListGenericName",
+  TC_MI_RI_LIST_GRID_CONTAINER = "tcManageIndentureRiListGridContainer",
+  TC_MI_RI_LIST_GENERIC_NAME = "tcManageIndentureRiListGenericName",
+  TC_MI_TI_LIST_GRID_CONTAINER = "tcManageIndentureTiListGridContainer",
+  TC_MI_TI_LIST_GENERIC_NAME = "tcManageIndentureTiListGenericName",
+  TC_MI_ROUTING_LIST_GRID_CONTAINER = "tcManageIndentureRoutingListGridContainer",
+  TC_MI_ROUTING_LIST_GENERIC_NAME = "tcManageIndentureRoutingListGenericName",
+
+  // SI -> Log Events
+  LOG_EVENTS_GRID_CONTAINER = "logEventsGridContainer",
+  LOG_EVENTS_GRID_GENERIC_NAME = "logEventsGridGenericName",
+  LOG_EVENTS_LOG_EVENT_LIST_GRID_CONTAINER = "logEventsLogEventsGridContainer",
+  LOG_EVENTS_LOG_EVENT_LIST_GENERIC_NAME = "logEventsLogEventsGridGenericName",
+
+  // Log Events Header Interval Control List Grid
+  HEADER_INTERVAL_CONTROL_LIST_GRID_CONTAINER = 'headerIntervalControlListGridContainer',
+  HEADER_INTERVAL_CONTROL_LIST_GRID_GENERIC_NAME = 'headerIntervalControlListGridGenericName',
+
+  // Event Type List Grid
+  EVENT_TYPE_LIST_GRID_CONTAINER = 'eventTypeListGridContainer',
+  EVENT_TYPE_LIST_GRID_GENERIC_NAME = 'eventTypeListGridGenericName',
+
   // RI -> Common Criteria
     RI_COMMON_COMMODITY_REL_LIST_GRID_CONTAINER = "riCommonCommodityRelListGridContainer",
     RI_COMMON_COMMODITY_REL_LIST_GENERIC_NAME = "riCommonCommodityRelListGenericName",
@@ -1306,7 +1366,7 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
     RI_COMMON_CRIT_LIST_GENERIC_NAME = "riCommonCriteriaListGenericName",
     RI_COMMON_CRITERIA_HISTORY_LIST_GRID_CONTAINER = "riCommonCriteriaHistListGridContainer",
     RI_COMMON_CRITERIA_HISTORY_LIST_GENERIC_NAME = "riCommonCriteriaHistListGenericName",
-    
+
 
   // RSK Process
   RISK_MANAGEMENT_LIST_GRID_CONTAINER = "rskListGridContainer",
@@ -1348,9 +1408,13 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
   GT_ASSET_TRANS_GRID_CONTAINER = 'gtAssetTransGridContainter',
   GT_ASSET_TRANS_GENERIC_NAME = 'gtAssetTransactionsList',
 
+  // GT gtMaster > Revision History
+  GT_MASTER_REVISION_LIST_GRID_CONTAINER = 'gtMasterRevisionHistoryListGridContainer',
+  GT_MASTER_REVISION_LIST_GENERIC_NAME = 'gtMasterRevisionHistoryList',
+
   SUPPLIER_RECOVERY_GRID_CONTAINER = 'gridContainer',
   SUPPLIER_RECOVERY_GRID_GENERIC_NAME = 'supplierrecovery',
-  
+
   // SPC Data Entry constants
   SPC_DATA_ENTRY_LIST_CONTAINER = "spcDataEntryListContainer",
   SPC_DATA_ENTRY_GENERIC_NAME = "spcDataEntryGenericName",
@@ -1360,7 +1424,7 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
   GT_TYPE_LIST_GRID_GENERIC_NAME = "gtTypeListGridGenericName",
   GT_TYPE_HISTORY_LIST_GRID_CONTAINER = "gtTypeHistoryListGridContainer",
   GT_TYPE_HISTORY_LIST_GRID_GENERIC_NAME = "gtTypeHistoryListGridGenericName",
-  
+
    // GT -> Transaction In (Tree List)
   GT_IN_FROM_CUSTOMER_TREE_LIST_CONTAINER = "gtInFromCustomerTreeListContainer",
   GT_IN_FROM_SUPPLIER_TREE_LIST_CONTAINER = "gtInFromSupplierTreeListContainer",
@@ -1373,11 +1437,11 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
   //Security Group Maintenance
   AC_SECURITY_GROUP_GRID_CONTAINER = "acSecurityGroupGridContainer",
   AC_SECURITY_GROUP_GRID_GENERIC_NAME = "acSecurityGroupList",
-  
+
     // SFE traceability Bom Grid
     SFE_TRACEABILITY_BOM_GRID_CONTAINER = "sfeTraceabilityBomGridContainer",
     SFE_TRACEABILITY_BOM_GRID_GENERIC_NAME = "sfeTraceabilityBomGridGenericName",
-    
+
 
     // SFE Action Items History List
     ACTION_ITEMS_HISTORY_GRID_CONTAINER = "actionItemHistoryListGridContainer",
@@ -1401,7 +1465,7 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
   // RSK Approvals
   RSK_APPROVALS_GRID_CONTAINER = "rskApprovalsGridContainer",
   RSK_APPROVALS_GRID_GENERIC_NAME = "rskApprovalsGridGenericName",
-  
+
   // RSK Action History
   RSK_ACTION_HISTORY_GRID_CONTAINER = "rskActionHistoryGridContainer",
   RSK_ACTION_HISTORY_GENERIC_NAME = "rskActionHistoryGenericName",
@@ -1480,12 +1544,35 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
   MASS_UPDATE_WO_WORK_INSTRUCTION_GRID_CONTAINER = "massUpdateWoWorkInstructionGridContainer",
   MASS_UPDATE_WO_OPERATION_STEPS_WORK_INSTRUCTION_GRID_CONTAINER = "massUpdateWoOperationStepsWorkInstructionGridContainer",
 
-  
+
+  // procedure Code action
+  PROCEDURE_CODE_LIST_GENERIC_NAME = "procedureCodeListGenericName",
+  PROCEDURE_CODE_LIST_GRID_CONTAINER = "procedureCodeGridContainer",
+
+  GT_PREVIEW_CRIT_GRID_CONTAINER = "gtPreviewCritGridContainer",
+  GT_PREVIEW_CRIT_GRID_GENERIC_NAME = "gtPreviewCritGridGenericName",
+
+  GT_TOOL_CRITERIA_GRID_CONTAINER = 'gtToolCriteriaGridContainer',
+  GT_TOOL_CRITERIA_GENERIC_NAME = 'gtToolCriteriaGenericName',
+  GT_REQUIRED_TOOL_LISTING_GRID_CONTAINER = 'gtRequiredToolListingGridContainer',
+  // GT Process -> List
+  GT_PROCESS_LIST_GRID_CONTAINER = 'gtProcessListGridContainer',
+  GT_PROCESS_LIST_GENERIC_NAME = 'gtProcessList',
+
+  GT_STD_TOOL_NUM_CONTAINER = "stdToolNumGridContainer",
+  GT_STD_TOOL_NUM_GENERIC_NAME = "stdToolNumGenericName",
+  GT_CALIB_STD_TOOL_NUM_HISTORY_LIST_GRID_CONTAINER = "gtCalibStdToolNumHistGridContainer",
+  GT_CALIB_STD_TOOL_NUM_HISTORY_LIST_GENERIC_NAME = "gtCalibStdToolNumHistListGenericName",
+  MAINT_SCHEDULING_CONTAINER = "maintSchedulingContainer",
+  MAINT_SCHEDULING_GENERIC_NAME = "maintSchedulingGenericName",
+
+
  //Ip inspection maintenance
  IP_MAIN_LIST_GRID_CONTAINER = 'ipMainListGridContainer',
  IP_MAIN_LIST_GRID_GENERIC_NAME = 'ipMainListGridGenericName',
  IP_MAIN_SERIAL_GRID_CONTAINER = 'ipMainSerialGridContainer',
  IP_MAIN_SERIAL_GRID_GENERIC_NAME = 'ipMainSerialGridGenericName',
+
 //RI Audit Trail
   RI_IDENT_AUDIT_GRID_CONTAINER = "riIdentAuditGridContainer",
   RI_IDENT_AUDIT_GENERIC_NAME = "riIdentAuditGenericName",
@@ -1493,7 +1580,7 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
   // RI Transaction Audit constants
   RI_TRANSACT_AUDIT_GRID_CONTAINER = "riTransactAuditGridContainer",
   RI_TRANSACT_AUDIT_GENERIC_NAME = "riTransactAuditGenericName",
-   
+
   //RI Traceability
   RI_ADD_REMOVE_TRACEABILITY_GRID_CONTAINER = 'RIAddRemoveTraceabilityGridContainer',
   RI_ADD_REMOVE_TRACEABILITY_SERIALIZED_GENERIC_NAME = 'RIAddRemoveTraceabilityGridGenericNameSerialized',
@@ -1523,10 +1610,159 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
   RI_FAI_COMP_ASSIGNED__GRID_GENERIC_NAME = "riFaiCompAssignedGridGenericName",
 
   SELECT_BOM_PART_REVISION = "selectBomPartRevision",
-  
+
   //SI -> View DPM Results
   VIEW_DPM_RESULTS_GRID_CONTAINER = "viewDpmResultsListGridContainer",
   VIEW_DPM_RESULTS_GRID_GENERIC_NAME = "viewDpmResultsListGenericName",
+
+  //SI -> Traceable Element Transactions
+  TRACEABLE_ELEMENT_TRANSACTIONS_GRID_CONTAINER = 'transGridContainer',
+  TRACEABLE_ELEMENT_TRANSACTIONS_GRID_GENERIC_NAME = 'sfetransactions',
+
+// RI > First Article Inspection
+  FAI_LIST_GRID_CONTAINER = 'faiGridContainer',
+  FAI_LIST_GRID_GENERIC_NAME = 'failist',
+  RI_FAI_LIST_GRID_CONTAINER = 'riFaiGridContainer',
+  RI_FAI_LIST_GRID_GENERIC_NAME = 'rifailist',
+
+  //SI -> Traceable Element Status
+  TRACE_ELEMENT_STATUS_GRID_CONTAINER = "traceElementStatusGridContainer",
+  TRACE_ELEMENT_STATUS_GRID_GENERIC_NAME = "traceElementStatusGenericName",
+
+
+  SPECIFIC_CALIBRATION_HISTORY_LIST_GRID_CONTAINER = 'specificCalibrationHistoryListGridContainer',
+  SPECIFIC_CALIBRATION_HISTORY_LIST_GENERIC_NAME = 'specificCalibrationHistoryListGenericName',
+
+  // Specific Calibration Copy Wizard Grids
+  SPECIFIC_CALIBRATION_COPY_WIZ_LIST_GRID_CONTAINER = 'specificCalibrationCopyWizListGridContainer',
+  SPECIFIC_CALIBRATION_COPY_WIZ_LIST_GENERIC_NAME = 'specificCalibrationCopyWizListGenericName',
+  SPECIFIC_CALIBRATION_COPY_WIZ_CURR_SELECT_GRID_CONTAINER = 'specificCalibrationCopyWizCurrSelectGridContainer',
+  SPECIFIC_CALIBRATION_COPY_WIZ_CURR_SELECT_GENERIC_NAME = 'specificCalibrationCopyWizCurrSelectGenericName',
+  SPECIFIC_CALIBRATION_COPY_WIZ_PREV_DATA_GRID_CONTAINER = 'specificCalibrationCopyWizPrevDataGridContainer',
+  SPECIFIC_CALIBRATION_COPY_WIZ_PREV_DATA_GENERIC_NAME = 'specificCalibrationCopyWizPrevDataGenericName',
+
+ // TCM > Material Allocation
+  MATERIAL_ALLOCATION_UPPER_GRID = 'materialAllocationUpperGrid',
+  MATERIAL_ALLOCATION_LOWER_GRID = 'materialAllocationLowerGrid',
+  DUPLICATE_INVENTORY_FOR_MAT_ALLOC_GRID_CONTAINER = 'duplicateInventoryForMatAllocGridContainer',
+  DUPLICATE_INVENTORY_FOR_MAT_ALLOC_GRID_GENERIC_NAME = 'duplicateInventoryForMatAllocGridGenericName',
+
+  // SN Parameters grid
+  SN_PARAMS_LIST_GRID_CONTAINER = "snParametersListGridContainer",
+  SN_PARAMS_LIST_GRID_GENERIC_NAME = "snParametersListGridGenericName",
+  SN_PARAMS_TRACEABLE_REPORT_GRID_CONTAINER = "snParametersTraceableReportGridContainer",
+  SN_PARAMS_TRACEABLE_REPORT_GRID_GENERIC_NAME = "snParametersTraceableReportGridGenericName",
+
+
+  NC_SERIAL_LIST_GRID_CONTAINER = 'ncSerialListGridContainer',
+  NC_SERIAL_LIST_GRID_GENERIC_NAME = "ncSerialList",
+  EXPORT_IMPORT_LOG_GRID_CONTAINER = "exportImportLogGridContainer",
+
+  SOURCE_INSPECTION_LIST_GENERIC_NAME = "siList",
+
+  // GT grids
+  GT_MASTER_LIST_GRID_CONTAINER = 'gtMasterListGridContainer',
+  GT_MASTER_LIST_GENERIC_NAME = 'gtMasterList',
+
+  GT_MASTER_LIST_PIVOT_CONTAINER = 'gtMasterListPivotContainer',
+  GT_MASTER_LIST_PIVOT_GENERIC_NAME = 'gtMasterListPivotGenericName',
+
+  GT_MASTER_ASSET_TO_STOCK_ROOM_RELATION_GRID_CONTAINER = 'gtMasterAssetToStockRoomLocationGridContainer',
+  GT_MASTER_ASSET_TO_STOCK_ROOM_RELATION_GRID_GENERIC_NAMER = 'gtMasterAssetToStockRoomLocationGridGenericName',
+
+  GT_MASTER_TEST_LIST_GRID_CONTAINER = 'gtMasterTestListGridContainer',
+  GT_MASTER_TEST_LIST_GENERIC_NAME = 'gtMasterTestList',
+
+  GT_MASTER_STANDARD_GRID_CONTAINER = 'gtMasterStandardListGridContainer',
+  GT_MASTER_STANDARD_GENERIC_NAME = 'gtMasterStandardList',
+
+  TEST_STATION_AUDIT_TRAIL_CONTAINER = 'testStationAuditTrailGridContainer',
+  TEST_STATION_AUDIT_TRAIL_GENERIC_NAME = 'testStationAuditTrailGenericName',
+  GT_TOOL_USAGE_LIST_GRID_CONTAINER = 'gtToolUsageListGridContainer',
+  GT_TOOL_USAGE_LIST_GENERIC_NAME = 'gtToolUsageListGridGenericName',
+   
+  DATAMANAGER_GRID_GENERIC_NAME = 'datamanagergrid',
+  CHARTWIZARD_GRID_GENERIC_NAME = 'chartwizardgrid',
+
+  // Supplier Category
+  SUPPLIER_CATEGORY_LIST_GRID_CONTAINER = 'supplierCategoryListGridContainer',
+  SUPPLIER_CATEGORY_LIST_GRID_GENERIC_NAME = 'supplierCategoryListGridGenericName',
+  REC_DELIVERY_GRID_CONTAINER = 'recDeliveryGridContainer',
+  REC_DELIVERY_GRID_GENERIC_NAME = 'recDeliveryGridGenericName',
+  NC_SCALE_GRID_CONTAINER = 'ncScaleGridContainer',
+  NC_SCALE_GRID_GENERIC_NAME = 'ncScaleGridGenericName',
+  PO_DELIVERY_GRID_CONTAINER = 'poDeliveryGridContainer',
+  PO_DELIVERY_GRID_GENERIC_NAME = 'poDeliveryGridGenericName',
+  QIC_WEIGHTS_GRID_CONTAINER = 'qicWeightsGridContainer',
+  QIC_WEIGHTS_GRID_GENERIC_NAME = 'qicWeightsGridGenericName',
+  SUPPLIER_CATEGORY_HISTORY_GRID_CONTAINER = 'supplierCategoryHistoryGridContainer',
+  SUPPLIER_CATEGORY_HISTORY_GRID_GENERIC_NAME = 'supplierCategoryHistoryGridGenericName',
+
+  // Supplier Master
+  SUPPLIER_MASTER_LIST_CONTAINER = "smListGridContainer",
+  SUPPLIER_MASTER_QUERY_GENERIC_NAME_SITE_MANAGED = "smSupMasterListSiteManaged",
+  SUPPLIER_MASTER_QUERY_GENERIC_NAME_NON_SITE_MANAGED = "smSupMasterListNotSiteManaged",
+  SUPPLIER_MASTER_STATUS_UPDATE_GRID_CONTAINER = "smStatusUpdateGridContainer",
+  SUPPLIER_MASTER_STATUS_UPDATE_GENERIC_NAME = "smStatusUpdateGenericName",
+  SUPPLIER_MASTER_PART_STATUS_GRID_CONTAINER = 'smPartStatusGridContainer',
+  SUPPLIER_MASTER_PART_STATUS_GENERIC_NAME = 'smPartStatusGenericName',
+  SUPPLIER_MASTER_PART_CERT_GRID_CONTAINER = 'smPartCertificationGridContainer',
+  SUPPLIER_MASTER_PART_CERT_GENERIC_NAME = 'smPartCertificationGenericName',
+  PART_LIST_GRID_CONTAINER = 'partListGridContainer',
+  PART_LIST_GENERIC_NAME = 'partListGenericName',
+  SUPPLIER_MASTER_COMMODITY_GRID_CONTAINER = 'smCommodityGridContainer',
+  SUPPLIER_MASTER_COMMODITY_GENERIC_NAME = 'smCommodityGenericName',
+  SUPPLIER_MASTER_PROCESS_CAPABILITY_GRID_CONTAINER = 'smProcessCapabilityGridContainer',
+  SUPPLIER_MASTER_PROCESS_CAPABILITY_GENERIC_NAME = 'smProcessCapabilityGenericName',
+  PROCESS_CODES_SELECT_GRID_CONTAINER = 'processCodesSelectGridContainer',
+  PROCESS_CODES_SELECT_GENERIC_NAME = 'processCodesSelectGenericName',
+  SUPPLIER_MASTER_QUALITATIVE_GRID_CONTAINER = 'smQualitativeGridContainer',
+  SUPPLIER_MASTER_QUALITATIVE_GENERIC_NAME = 'smQualitativeGenericName',
+  SUPPLIER_MASTER_QUALITATIVE_AUDIT_GRID_CONTAINER = 'smQualitativeAuditGridContainer',
+  SUPPLIER_MASTER_QUALITATIVE_AUDIT_GENERIC_NAME = 'smQualitativeAuditGenericName',
+  SUPPLIER_MASTER_ASSOCIATED_DOCUMENTS_GRID_CONTAINER = 'smAssociatedDocumentsGridContainer',
+  SUPPLIER_MASTER_ASSOCIATED_DOCUMENTS_GENERIC_NAME = 'smAssociatedDocumentsGenericName',
+  SUPPLIER_MASTER_DOCUMENTS_SUBMITAL_GRID_CONTAINER = 'smDocumentsSubmittalGridContainer',
+  SUPPLIER_MASTER_DOCUMENTS_SUBMITAL_GENERIC_NAME = 'smDocumentsSubmittalGenericName',
+  SUPPLIER_MASTER_ASSOCIATED_SUBTIERS_GRID_CONTAINER = 'smAssociatedSubtiersGridContainer',
+  SUPPLIER_MASTER_ASSOCIATED_SUBTIERS_GENERIC_NAME = 'smAssociatedSubtiersGenericName',
+  SUPPLIER_MASTER_AUDIT_TRAIL_UPPER_LIST_GRID_CONTAINER = 'smAuditTrailUpperListGridContainer',
+  SUPPLIER_MASTER_AUDIT_TRAIL_UPPER_LIST_GENERIC_NAME = 'smAuditTrailUpperListGenericName',
+  SUPPLIER_MASTER_AUDIT_TRAIL_LOWER_LIST_GRID_CONTAINER = 'smAuditTrailLowerListGridContainer',
+  SUPPLIER_MASTER_AUDIT_TRAIL_LOWER_LIST_GENERIC_NAME = 'smAuditTrailLowerListGenericName',
+
+  // Popup 78 - Supplier Recovery
+  POP_UP_78_SUPPLIER_RECOVERY_CONTAINER = "caSupplierRecoveryContainer",
+  POP_UP_78_SUPPLIER_RECOVERY_GENERIC_NAME = "caSupplierRecoveryGenericName",
+
+  /** DM VIEWER GRID CONFIG */
+  DV_LIST_GRID_CONTAINER = "dvListGridContainer",
+  DV_LIST_GENERIC_NAME = "dvListGenericName",
+
+
+  DM_VIEWR_BUSINESS_UNIT_GRID_CONTAINER = "dmViewertBusinessunitListGridContainer",
+
+
+  //Tcm Host Inventory
+  TCM_HOST_INVENTORY_LIST_GRID_CONTAINER = "tcmHostInventoryGridContainer",
+  TCM_HOST_INVENTORY_LIST_GRID_GENERIC_NAME = "tcmHostInventoryGridGenericName",
+
+  // TM > Personnel To Skill Relation
+  TM_TEST_RESULT_GRID_CONTAINER = "tmTestResultListGridContainer",
+  TM_TEST_RESULT_GRID_GENERIC_NAME = "tmTestResultListGenericName",
+  TM_EMP_TO_SKILL_HIST_GRID_CONTAINER = "tmEmpToSkillHistListGridContainer",
+  TM_EMP_TO_SKILL_HIST_GRID_GENERIC_NAME = "tmEmpToSkillHistListGenericName",
+
+  // Traceable Configuration Event Type List Grid
+  TC_EVENT_TYPE_LIST_GRID_CONTAINER = 'tcEventTypeListGridContainer',
+  TC_EVENT_TYPE_LIST_GENERIC_NAME = 'tcEventTypeListGenericName',
+
+  // Manage indenture
+  TC_MANAGE_INDENTURE_CONTAINER = 'tcManageIndentureContainer',
+  TC_MANAGE_INDENTURE_GENERIC_NAME = 'tcManageIndentureGenericName',
+
+  // AC > SErver Log Maintenance
+  SERVER_LOG_MAINTENANCE_GRID_CONTAINER = "serverLogMaintenaceGridContainer",
 }
 
 export enum FIND_FORM_USE_CASES {
@@ -1618,6 +1854,13 @@ export const frequencyTypeList: BasicDropdownElement[] = [ {
   "name": 'Year'
 } ];
 
+export enum LOGGING_LEVEL  {
+  DEBUG = "DEBUG",
+  INFO  = "INFO",
+  ERROR = "ERROR",
+  TRACE = "TRACE"
+}
+
 export enum SUPPLIER_PERFORMANCE_ACTIVITY_TYPE {
     NONE = "N",
     RECEIVE = "R",
@@ -1687,4 +1930,80 @@ export enum VALIDATION_TYPE {
   'VALIDATION' = 'V',
   'NULL_ALLOW' = 'N',
   'DISABLED' =   'D',
-}
+};
+
+export const gtProcessChoice = [
+  {
+      "key":     "C",
+      "display": "CALIBRATION_STATUS"
+  },
+  {
+      "key":     "P",
+      "display": "PREVENTIVE_MAINTENANCE_STATUS"
+  }
+];
+
+export const gtCalibrationChoice = [
+  {
+      "key":     "W",
+      "display": "WAITING_CALIBRATION"
+  },
+  {
+      "key":     "S",
+      "display": "STARTED_CALIBRATION"
+  },
+  {
+      "key":     "C",
+      "display": "COMPLETED_CALIBRATION"
+  }
+];
+
+export const gtPmChoice = [
+  {
+      "key":     "W",
+      "display": "WAITING_PM"
+  },
+  {
+      "key":     "S",
+      "display": "STARTED_PM"
+  },
+  {
+      "key":     "C",
+      "display": "COMPLETED_PM"
+  }
+];
+
+export const gtPmType = [
+  {
+      "key":     "New Article",
+      "display": "NEW_ARTICLE"
+  },
+  {
+      "key":     "Weekly",
+      "display": "WEEKLY"
+  },
+  {
+      "key":     "Monthly",
+      "display": "MONTHLY"
+  },
+  {
+      "key":     "Quarterly",
+      "display": "QUARTERLY"
+  },
+  {
+      "key":     "Semi-Annual",
+      "display": "SEMI_ANNUAL"
+  },
+  {
+      "key":     "Annual",
+      "display": "ANNUAL"
+  },
+  {
+      "key":     "Uses",
+      "display": "USES"
+  },
+  {
+      "key":     "Interval",
+      "display": "INTERVAL"
+  }
+];

@@ -1,11 +1,12 @@
+<!-- --ignore-html-conversion -->
 <div class=" white-bk" style="padding:20px">
     <div class="row margin-btn-rows">
         <div class="col-md-12">
             <div class="row">
                 <div class="col-xs-12 col-md-12" style="padding-top:10px">
-                    <div class="tipitem margin-betn-divs" style="border:0px" ng-model="vm.generalFields">
-                        <div class="form-group col-xs-4" ng-repeat="element in vm.generalFields">
-                            <tipqaui element="element" lang="vm.vari[0]"></tipqaui>
+                    <div class="tipitem margin-betn-divs" style="border:0px" [(ngModel)]="generalFields">
+                        <div name="generalFields" class="form-group col-xs-4" *ngFor="let element of generalFields">
+                            <tip-qa-ui [element]="element" [lang]="vari[0]"></tip-qa-ui>
                         </div>
                     </div>
                 </div>
@@ -14,44 +15,45 @@
     </div>
     <div class="row margin-btn-rows" >
         <div class="col-md-12">
-            <button type="button" class="btn btn-primary" ng-click="vm.openMaintenanceDetails()" ng-disabled="vm.screenIsReadOnly() || !vm.domain.gtSelectRow || !vm.isIntervalRowSelected() || vm.domain.recordEdited || vm.domain.gtSelectRow.inspStatus == 'C'"> {{vm.vari[0].MAINTENANCE_DETAILS}} </button>
-            <button type="button" class="btn btn-primary" ng-disabled="vm.screenIsReadOnly() || vm.domain.gtSelectRow.inspStatus == 'C'" ng-click="vm.validateBeforeCompletion()"> {{vm.vari[0].PM_COMPLETE}} </button>
-            <button type="button" class="btn btn-primary" ng-disabled="!vm.allowGenerateNc() || vm.screenIsReadOnly() || vm.domain.gtSelectRow.inspStatus == 'C'" ng-click="vm.generateNc()"> {{vm.vari[0].GENERATE_NC}} </button>
-            <button type="button" class="btn btn-primary" ng-click="vm.openStandardRemarks()" ng-disabled="vm.isReadOnlyOrNoEditClsAccess()"> {{vm.vari[0].STANDARD_COMMENT}} </button>
+            <button type="button" class="btn btn-primary" (click)="openMaintenanceDetails()" [disabled]="screenIsReadOnly() || !domain.gtSelectRow || !isIntervalRowSelected() || domain.recordEdited || domain.gtSelectRow.inspStatus == 'C'"> {{vari[0].MAINTENANCE_DETAILS}} </button>
+            <button type="button" class="btn btn-primary" [disabled]="screenIsReadOnly() || domain.gtSelectRow.inspStatus == 'C'" (click)="validateBeforeCompletion()"> {{vari[0].PM_COMPLETE}} </button>
+            <button type="button" class="btn btn-primary" [disabled]="!allowGenerateNc() || screenIsReadOnly() || domain.gtSelectRow.inspStatus == 'C'" (click)="generateNc()"> {{vari[0].GENERATE_NC}} </button>
+            <button type="button" class="btn btn-primary" (click)="openStandardRemarks()" [disabled]="isReadOnlyOrNoEditClsAccess()"> {{vari[0].STANDARD_COMMENT}} </button>
         </div>
     </div>
     <div class="row margin-btn-rows">
         <div class="col-md-12">
             <fieldset class="scheduler-border">
-                <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].MAINTENANCE_SCHEDULING}}">{{vm.vari[0].MAINTENANCE_SCHEDULING}}</legend>
-                <tipgrid gridcontainer="vm.maintSchedulingContainer" gridconfig="vm.maintSchedulingGridConfig"
-                    results="vm.maintSchedulingGridData" stategenericname="vm.maintSchedulingGenericName"
-                    selectedgridlayoutconfig="vm.selectedGridLayoutConfig[vm.maintSchedulingContainer]"
-                    lang="vm.vari[0]" securitygroups="vm.securityGroups" savestate="vm.saveGridConfigOkClick"
-                    deletestate="vm.onGridConfigDeleteClick" pagescope="vm">
-                </tipgrid>       
+                <legend class="scheduler-border" attr.title="{{vari[0].MAINTENANCE_SCHEDULING}}">{{vari[0].MAINTENANCE_SCHEDULING}}</legend>
+                <tip-grid-angular #maintScheduling
+                    [gridContainer]="maintSchedulingContainer"
+                    [gridConfig]="maintSchedulingGridConfig"
+                    [results]="maintSchedulingGridData"
+                    [stateGenericName]="maintSchedulingGenericName"
+                    [lang]="vari[0]">
+                </tip-grid-angular>       
             </fieldset>
         </div>
     </div>
     <div class="row margin-btn-rows">
         <div class="col-md-12">
             <fieldset class="scheduler-border">
-                <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].STANDARD_TOOL_NUMBERS}}">{{vm.vari[0].STANDARD_TOOL_NUMBERS}}</legend>
+                <legend class="scheduler-border" attr.title="{{vari[0].STANDARD_TOOL_NUMBERS}}">{{vari[0].STANDARD_TOOL_NUMBERS}}</legend>
                 <div class="row">
                     <div class="col-md-12">
-                        <button class="btn btn-md btn-default" ng-hide="vm.userData.consolidatedSecurityGroup.allowAcAuditTrail === 'F'" ng-click="vm.openStdToolNumAuditTrail()" ng-disabled = "vm.isReadOnlyOrNoEditClsAccess() || !vm.domain.gtSelectRow.businessUnit">{{vm.vari[0].AUDIT_TRAIL}}</button>
-                        <button class="btn btn-md btn-default" ng-click="vm.openAssetNumberFindFormModalMutiple()" ng-disabled="vm.isReadOnlyOrNoEditClsAccess()">{{vm.vari[0].INSERT_MULTIPLE}}</button>
+                        <button class="btn btn-md btn-default" [hidden]="userData.consolidatedSecurityGroup.allowAcAuditTrail === 'F'" (click)="openStdToolNumAuditTrail(parentScope)" [disabled] = "isReadOnlyOrNoEditClsAccess() || !domain.gtSelectRow.businessUnit">{{vari[0].AUDIT_TRAIL}}</button>
+                        <button class="btn btn-md btn-default" (click)="openAssetNumberFindFormModalMutiple()" [disabled]="isReadOnlyOrNoEditClsAccess()">{{vari[0].INSERT_MULTIPLE}}</button>
                         <div class="pull-right">
-                            <button class="btn" ng-attr-title="{{vm.vari[0].NEW}}" ng-disabled="vm.isReadOnlyOrNoEditClsAccess()" ng-click="vm.addSingleToolRecord()">
+                            <button class="btn" attr.title="{{vari[0].NEW}}" [disabled]="isReadOnlyOrNoEditClsAccess()" (click)="addSingleToolRecord()">
                                 <i class="glyphicon glyphicon-plus noMargin"></i>
                             </button>
-                            <button class="btn" ng-attr-title="{{vm.vari[0].DELETE}}" ng-disabled="vm.isReadOnlyOrNoEditClsAccess()" ng-click="vm.deleteTool()">
+                            <button class="btn" attr.title="{{vari[0].DELETE}}" [disabled]="isReadOnlyOrNoEditClsAccess()" (click)="deleteTool()">
                                 <i class="glyphicon glyphicon-minus noMargin"></i>
                             </button>
-                            <button class="btn" ng-attr-title="{{vm.vari[0].SAVE}}" ng-disabled="!vm.gridDataModified" ng-click="vm.saveToolGridData()">
+                            <button class="btn" attr.title="{{vari[0].SAVE}}" [disabled]="!gridDataModified" (click)="saveToolGridData()">
                                 <i class="glyphicon glyphicon-ok noMargin"></i>
                             </button>
-                            <button class="btn" ng-attr-title="{{vm.vari[0].CANCEL}}" ng-disabled="!vm.gridDataModified" ng-mousedown="vm.cancelToolGridEdit()">
+                            <button class="btn" attr.title="{{vari[0].CANCEL}}" [disabled]="!gridDataModified" (mousedown)="cancelToolGridEdit()">
                                 <i class="glyphicon glyphicon-remove noMargin"></i>
                             </button>
                         </div>
@@ -59,12 +61,18 @@
                 </div>
                 <div class="row">
                     <div class="col-md-12">
-                        <tipgrid gridcontainer="vm.stdToolNumGridContainer" gridconfig="vm.stdToolNumGridConfig"
-                            results="vm.stdToolNumGridData" stategenericname="vm.stdToolNumGenericName"
-                            selectedgridlayoutconfig="vm.selectedGridLayoutConfig[vm.stdToolNumGridContainer]"
-                            lang="vm.vari[0]" securitygroups="vm.securityGroups" savestate="vm.saveGridConfigOkClick"
-                            deletestate="vm.onGridConfigDeleteClick" pagescope="vm">
-                        </tipgrid>
+                        <tip-grid-angular #stdToolNum
+                            [gridContainer]="stdToolNumGridContainer"
+                            [gridConfig]="stdToolNumGridConfig"
+                            [results]="stdToolNumGridData"
+                            [stateGenericName]="stdToolNumGenericName"
+                            [lang]="vari[0]"
+                            [gridHelper]="stdToolNumGridHelper"
+                            [templates]="[
+                                {templateName: 'assetNumberViewTemplate', template: assetNumberViewTemplate},
+                                {templateName: 'assetNumberEditTemplate', template: assetNumberEditTemplate}
+                            ]">
+                        </tip-grid-angular>
                     </div>
                 </div>
             </fieldset>
@@ -72,23 +80,32 @@
     </div>
     <div class="row margin-btn-rows">
         <div class="col-md-12">
-            <label>{{ vm.vari[0].INSPECTORS_REMARKS }}</label>
-            <div id="inspRemarksContainer" dx-html-editor="vm.getEditorConfig()"></div>
-            <attachmentbar class="dropdown" settings="vm.inspectorsRemarksSettings" save-parent="vm.inspectorsRemarksSaveEvent(attachmentGrp)"> </attachmentbar>
+            <label>{{ vari[0].INSPECTORS_REMARKS }}</label>
+            <dx-html-editor #inspRemarkContainer
+                [(value)]="currentPrevMaintRec.remarkText"
+                [readOnly]="isReadOnlyOrNoEditClsAccess()"
+                [disabled]="false">
+            </dx-html-editor>
+
+            <tip-attachment-bar #inspectorsRemarks
+                class="dropdown"
+                [vari]="vari"
+                [(settings)]="inspectorsRemarksSettings"
+                (saveAttachmentGrp)="inspectorsRemarksSaveEvent($event)">
+            </tip-attachment-bar>
         </div>
     </div>
 </div>
 
-<tiplinkednccreationprompt lang='vm.vari[0]' ng-if="vm.findFormLoaded.linkedNcCreationPrompt" pagescope='vm'></tiplinkednccreationprompt>
-<tipmemotextfindform lang='vm.vari[0]' pagescope='vm'></tipmemotextfindform>
-<tipstandardtextfindform lang='vm.vari[0]' ng-if="vm.findFormLoaded.standardTextFindForm" pagescope='vm'></tipstandardtextfindform>
-<tipassetnumberfindform lang='vm.vari[0]' ng-if="vm.findFormLoaded.assetNumberFindForm" pagescope='vm'></tipassetnumberfindform>
-<tiplocationfindform lang='vm.vari[0]' ng-if="vm.findFormLoaded.locationFindForm" pagescope='vm'></tiplocationfindform>
-<tipsupplierfindform lang="vm.vari[0]" ng-if="vm.findFormLoaded.supplierFindForm" pagescope="vm"></tipsupplierfindform>
-<maintenancedetails lang="vm.vari[0]" ng-if="vm.findFormLoaded.maintenanceDetails" pagescope="vm"></maintenancedetails>
-<tipinfodrilldownform lang="vm.vari[0]" pagescope="vm"></tipinfodrilldownform>
+<tip-linked-nc-creation-prompt [lang]='vari[0]' *ngIf="linkedNcCreationPrompt.componentLoaded" (createLinkedNcCallback)="createLinkedNcCallback($event)"></tip-linked-nc-creation-prompt>
+<tip-standard-text-find-form [lang]='vari[0]' [businessUnit]="userData.businessUnit" [module]="'appliesToGtResult'" *ngIf="standardTextFindFormComponent.componentLoaded" (onOkClicked)="standardTextFindFormGridClickOK($event)"></tip-standard-text-find-form>
+<tip-asset-number-find-form [lang]='vari[0]' *ngIf="assetNumberFindFormComponent.componentLoaded" (onOkClicked)="assetNumberFindFormGridClickOK($event)"></tip-asset-number-find-form>
+<tip-location-find-form [lang]='vari[0]' *ngIf="locationFindFormComponent.componentLoaded" (onOkClicked)="locationFindFormGridClickOK($event)"></tip-location-find-form>
+<tip-supplier-find-form [lang]="vari[0]" ng-if="supplierFindFormComponent.componentLoaded" (onOkClicked)="supplierFindFormGridClickOK($event)"></tip-supplier-find-form>
+<tip-maintenance-details *ngIf="maintenanceDetails.componentLoaded" (onSaveClicked)="maintenanceDetailCallback($event)"></tip-maintenance-details>
+<tip-info-drill-down [lang]="vari[0]" *ngIf="infoDrillDownComponent.componentLoaded"></tip-info-drill-down>
 <!-- Reassign and Find Assignee model -->
-<tipreassigneefindform lang='vm.vari[0]' pagescope='vm' ng-if="vm.findFormLoaded.reassigneeFindForm"></tipreassigneefindform>
+<tip-reassignee-find-form [lang]='vari[0]' *ngIf="reassigneeFindFormComponent.componentLoaded" fromModuleScreen="GT_PROCESS" [parentScope]="parentScope" (onReassign)="setValueFromAssigneeFindForm($event)"></tip-reassignee-find-form>
 
 
 <!-- General warning modal -->
@@ -96,10 +113,14 @@
     <div class="modal-dialog" role="document" style="margin-top: 160px;">
         <div class="modal-content">
             <div class="modal-body" style="white-space:pre-line;">
-                {{vm.warningMessage}}
+                {{warningMessage}}
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-primary" data-dismiss="modal" ng-click="vm.warningClickOk()" ng-attr-title="{{vm.vari[0].OK }}"><div class="fixed-length" style="width: 30px;">{{vm.vari[0].OK }}</div></button>
+                <button type="button" class="btn btn-primary" data-dismiss="modal" (click)="warningClickOk()" attr.title="{{vari[0].OK }}">
+                    <div class="fixed-length" style="width: 30px;">
+                        {{vari[0].OK }}
+                    </div>
+                </button>
             </div>
         </div>
     </div>
@@ -110,11 +131,19 @@
     <div class="modal-dialog" role="document" style="margin-top: 160px;">
         <div class="modal-content">
             <div class="modal-body" style="white-space:pre-line;">
-                {{vm.warningYesNoMessage}}
+                {{warningYesNoMessage}}
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-default" data-dismiss="modal" ng-click="vm.warningYesNoClickNo()" ng-attr-title="{{vm.vari[0].NO }}"><div class="fixed-length" style="width: 30px;">{{vm.vari[0].NO }}</div></button>
-                <button type="button" class="btn btn-primary" data-dismiss="modal" ng-click="vm.warningYesNoClickYes()" ng-attr-title="{{vm.vari[0].OK }}"><div class="fixed-length" style="width: 30px;">{{vm.vari[0].OK }}</div></button>
+                <button type="button" class="btn btn-default" data-dismiss="modal" (click)="warningYesNoClickNo()" attr.title="{{vari[0].NO }}">
+                    <div class="fixed-length" style="width: 30px;">
+                        {{vari[0].NO }}
+                    </div>
+                </button>
+                <button type="button" class="btn btn-primary" data-dismiss="modal" (click)="warningYesNoClickYes()" attr.title="{{vari[0].OK }}">
+                    <div class="fixed-length" style="width: 30px;">
+                        {{vari[0].OK }}
+                    </div>
+                </button>
             </div>
         </div>
     </div>
@@ -125,11 +154,19 @@
     <div class="modal-dialog" role="document" style="margin-top: 160px;">
         <div class="modal-content">
             <div class="modal-body" style="white-space:pre-line;">
-                {{vm.warningYesNoMessage2}}
+                {{warningYesNoMessage2}}
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-default" data-dismiss="modal" ng-click="vm.warningYesNoClickNo2()" ng-attr-title="{{vm.vari[0].NO }}"><div class="fixed-length" style="width: 30px;">{{vm.vari[0].NO }}</div></button>
-                <button type="button" class="btn btn-primary" data-dismiss="modal" ng-click="vm.warningYesNoClickYes2()" ng-attr-title="{{vm.vari[0].OK }}"><div class="fixed-length" style="width: 30px;">{{vm.vari[0].OK }}</div></button>
+                <button type="button" class="btn btn-default" data-dismiss="modal" (click)="warningYesNoClickNo2()" attr.title="{{vari[0].NO }}">
+                    <div class="fixed-length" style="width: 30px;">
+                        {{vari[0].NO }}
+                    </div>
+                </button>
+                <button type="button" class="btn btn-primary" data-dismiss="modal" (click)="warningYesNoClickYes2()" attr.title="{{vari[0].OK }}">
+                    <div class="fixed-length" style="width: 30px;">
+                        {{vari[0].OK }}
+                    </div>
+                </button>
             </div>
         </div>
     </div>
@@ -140,44 +177,60 @@
     <div class="modal-dialog modal-lg" role="document" style="margin-top: 160px;">
         <div class="modal-content">
             <div class="modal-header">
-                <h5 class="modal-title">{{vm.vari[0].GT_CALIBRATION_STD_TOOL_NUM_HISTORY}}</h5>
+                <h5 class="modal-title">{{vari[0].GT_CALIBRATION_STD_TOOL_NUM_HISTORY}}</h5>
             </div>
             <div class="modal-body" >
                     <div class="row margin-btn-rows">   
                         <div class="col-md-2 col-sm-6 col-xs-6">
-                            <label>{{vm.vari[0].ASSET_NUMBER}}</label>
+                            <label>{{vari[0].ASSET_NUMBER}}</label>
                         </div>
                         <div class="col-md-4 col-sm-6 col-xs-6">
-                            <input type="text" class="form-control" ng-model="vm.domain.gtSelectRow.toolNum" readonly name="none" autocomplete="off">
+                            <input type="text" name="toolNum" class="form-control" [(ngModel)]="domain.gtSelectRow.toolNum" readonly name="none" autocomplete="off">
                         </div>
                         <div class="col-md-2 col-sm-6 col-xs-6">
-                            <label>{{vm.vari[0].DESCRIPTION}}</label>
+                            <label>{{vari[0].DESCRIPTION}}</label>
                         </div>
                         <div class="col-md-4 col-sm-6 col-xs-6">
-                            <input type="text" class="form-control" ng-model="vm.domain.gtSelectRow.toolNumDesc" readonly name="none" autocomplete="off">
+                            <input type="text" name="toolNumDesc" class="form-control" [(ngModel)]="domain.gtSelectRow.toolNumDesc" readonly name="none" autocomplete="off">
                         </div>
                     </div>  
                 <div class="row margin-btn-rows">   
                     <div class="col-md-12 col-sm-12 col-xs-12">
-                        <tipgrid 
-                            gridcontainer= "vm.historyListGridContainer" 
-                            gridconfig= "vm.stdToolNumHistoryListGridConfig" 
-                            results= "vm.historyList" 
-                            gridcanedit= "false"
-                            stategenericname= "vm.historyListGenericName"
-                            selectedgridlayoutconfig= "vm.selectedGridLayoutConfig[vm.historyListGridContainer]" 
-                            lang= "vm.vari[0]"
-                            securitygroups= "vm.securityGroups"
-                            savestate= "vm.saveGridConfigOkClick"
-                            deletestate= "vm.onGridConfigDeleteClick"
-                            pagescope= "vm">
-                        </tipgrid>
+                        <tip-grid-angular #historyDataGrid
+                            [gridContainer]= "historyListGridContainer"
+                            [gridConfig]= "stdToolNumHistoryListGridConfig"
+                            [results]= "historyList"
+                            [stateGenericName]= "historyListGenericName"
+                            [lang]= "vari[0]">
+                        </tip-grid-angular>
                     </div>
                 </div>
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-primary" data-dismiss="modal" ng-attr-title="{{vm.vari[0].OK}}"><div class="fixed-length" style="width: 30px;">{{vm.vari[0].OK}}</div></button>
+                <button type="button" class="btn btn-primary" data-dismiss="modal" attr.title="{{vari[0].OK}}">
+                    <div class="fixed-length" style="width: 30px;">
+                        {{vari[0].OK}}
+                    </div>
+                </button>
             </div>
         </div>
     </div>
 </div>
+
+<ng-template #assetNumberViewTemplate let-options="options">
+    <div class="cell-findform-editbox">
+        {{options.value}}
+        <i class="fa fa-ellipsis-v absolute-icon-middle-right"
+            (click)="openAssetNumberFindFormModal(options.rowIndex)"></i>
+    </div>
+</ng-template>
+
+<ng-template #assetNumberEditTemplate let-options="options" class="cell-findform-editbox">
+    <div class="cell-findform-editbox">
+        <dx-text-box [value]="options.data.toolNum" [maxLength]="8" (onValueChanged)="onAssetNumberValueChanged($event, options)"
+            [inputAttr]="{'style': 'text-transform: uppercase'}">
+        </dx-text-box>
+        <i class="fa fa-ellipsis-v absolute-icon-middle-right"
+            (click)="openAssetNumberFindFormModal(options.rowIndex)"></i>
+    </div>
+</ng-template>

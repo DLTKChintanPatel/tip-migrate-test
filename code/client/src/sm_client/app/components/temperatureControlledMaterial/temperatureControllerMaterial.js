@@ -9,9 +9,9 @@ import angular from 'angular';
 // import workorderRelation from './tcmWorkOrderRelation/tcmWorkOrderRelation';
 // import tcmTransactionOut from './tcmTransactionOut/tcmTransactionOut';
 // import tcmTransactionIn from './tcmTransactionIn/tcmTransactionIn';
-import materialAllocation from './imProcess/materialAllocation/materialAllocation';
+// import materialAllocation from './imProcess/materialAllocation/materialAllocation.state';
 // import tcmNotificationTemplate from './tcmNotificationTemplate/tcmNotificationTemplate';
-import tcmHostInventory from './tcmHostInventory/tcmHostInventory';
+// import tcmHostInventory from './tcmHostInventory/tcmHostInventory.state';
 
 let temperatureControllerMaterial = angular.module('app.temperaturecontrollermaterial', [
     //imSetup.name,
@@ -19,8 +19,8 @@ let temperatureControllerMaterial = angular.module('app.temperaturecontrollermat
     // workorderRelation.name,
     // tcmTransactionOut.name,
     // tcmTransactionIn.name,
-    materialAllocation.name,
+    // materialAllocation.name,
     //tcmNotificationTemplate.name,
-    tcmHostInventory.name
+    // tcmHostInventory.name
 ]);
 export default temperatureControllerMaterial;

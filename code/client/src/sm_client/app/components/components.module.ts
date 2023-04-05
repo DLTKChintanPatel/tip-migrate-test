@@ -124,9 +124,14 @@ import { AssetTransactionModule } from "./codeMaintenance/assetTransaction/asset
 import { GtTypeModule } from "./codeMaintenance/gtType/gtType.module";
 import { RiMaintenanceModule } from "./riMaintenance/riMaintenance.module";
 import { ShopFloorExecutionModule } from "./shopFloorExecution/shopFloorExecution.module";
+import { TraceElementStatusModule } from "./serializedTestInspection/snGeneral/traceElementStatus/traceElementStatus.module";
+import { SupplierCategoryModule } from "./supplierCategory/supplierCategory.module";
+
+import { WorkInstructionModule } from "./workInstruction/workInstruction.module";
 
 import { CheckOutTransactionModule } from "./gageAndTool/process/transactions/checkOutTransaction/checkOutTransaction.module";
 import { RskTypeModule } from "./riskManagement/rskAdministration/rskModuleSetup/rskType/rskType.module";
+import { LogEventsModule } from "./logEvents/logEvents.module";
 import { SerialAssignModule } from "./serialAssign/serialAssign.module";
 import { FaiModule } from "./fai/fai.module";
 import { ConfigurationInterfaceModule } from "./configurationInterface/configurationInterface.module";
@@ -138,7 +143,21 @@ import { ProjectToNcrApprovalRelationModule } from "./nonconformance/ncAdministr
 import { IpMainModule } from "./ipInspectAdministration/ipMain/ipMain.module";
 import { ViewDpmResultsModule } from "./serializedTestInspection/snProcess/viewDpmResults/viewDpmResults.module";
 import { LoggedInUsersModule } from "./accessControl/acAdministration/acGeneral/loggedInUsers/loggedInUsers.module";
-
+import { TraceableElementTransactionsModule } from "./serializedTestInspection/snGeneral/traceableElementTransactions/traceableElementTransactions.module";
+import { RiFaiModule } from "./riAdministration/riFai/riFai.module";
+import { SpecificCalibrationModule } from "./codeMaintenance/specificCalibration/specificCalibration.module";
+//import { TraceableConfigurationModule } from "./traceableConfiguration/traceableConfiguration.module";
+import { SnParamsModule } from "./serializedTestInspection/snModuleSetup/snParamsAngular/snParams.module";
+import { SourceInspectionModule } from "./sourceInspection/sourceInspection.module";
+import { GtMasterModule } from "./codeMaintenance/gtMaster/gtMaster.module";
+import { TraceableConfigurationModule } from "./traceableConfiguration/traceableConfiguration.module";
+import { SupplierMasterModule } from "./supplierMaster/supplierMaster.module";
+import { DocumentViewerModule } from "./documentViewer/documentViewer.module";
+import { UnauthorizedDocumentViewerModule } from "./unAuthorized/dmViewer/dmViewer.module";
+import { TmPersonnelToSkillRelationModule } from "./trainingManagement/tmProcess/tmPersonnelToSkillRelation/tmPersonnelToSkillRelation.module";
+import { DashboardModule } from "./dashboard/dashboard.module";
+import { GtProcessModule } from "./gtProcess/gtProcess.module";
+import { TestInspectModule } from "./serializedTestInspection/TestInspect/testInspect.module";
 @NgModule({
   imports: [
     BrowserModule,
@@ -272,6 +291,7 @@ import { LoggedInUsersModule } from "./accessControl/acAdministration/acGeneral/
     AssetTransactionModule,
     RskTypeModule,
     GtTypeModule,
+    WorkInstructionModule,
     RiMaintenanceModule,
     CheckOutTransactionModule,
     SerialAssignModule,
@@ -284,7 +304,24 @@ import { LoggedInUsersModule } from "./accessControl/acAdministration/acGeneral/
     ProjectToNcrApprovalRelationModule,
     IpMainModule,
 
-    ViewDpmResultsModule
+    ViewDpmResultsModule,
+    TraceableElementTransactionsModule,
+    RiFaiModule,
+    TraceElementStatusModule,
+    SpecificCalibrationModule,
+    SnParamsModule,
+  SourceInspectionModule,
+    LogEventsModule,
+    GtMasterModule,
+    TmPersonnelToSkillRelationModule,
+    TraceableConfigurationModule,
+    SupplierCategoryModule,
+    SupplierMasterModule,
+    DocumentViewerModule,
+    UnauthorizedDocumentViewerModule,
+    GtProcessModule,
+    DashboardModule,
+    TestInspectModule
   ],
   entryComponents: []
 })

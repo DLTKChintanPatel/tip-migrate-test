@@ -43,7 +43,8 @@ export type CheckInTransactionDomainEventTypes =
     'UPDATE_LANG' |
     'GT_TRANSACTION_DATA_FETCHED' |
     'GT_CANCEL_TRANSACTION_CHECK_IN' |
-    'CLEAR_IN_FROM_SUPPLIER_ITEM_SPECIFIC_DATA'
+    'CLEAR_IN_FROM_SUPPLIER_ITEM_SPECIFIC_DATA' |
+    'SHOW_MAINTENANCE_DETAIL'
     ;
 
 export type ListRequestDTO = 
@@ -189,6 +190,8 @@ export class CheckInTransactionDomain extends EventQueueService<CheckInTransacti
     currentSelectedKey: string;
     currentCustomerFindFormField: string;
     currentName: string;
+    defaultCriticalityCode: string;
+    defaultPriority: number;
 
     constructor() {
         super();

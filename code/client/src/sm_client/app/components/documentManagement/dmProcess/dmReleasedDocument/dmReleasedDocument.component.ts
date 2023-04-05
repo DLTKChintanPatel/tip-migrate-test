@@ -169,7 +169,8 @@ export class DmReleasedDocumentComponent extends DmProcessCommonController imple
             "docRev": data.docRev,
             "fileName": data.fileName,
             "businessUnit": data.businessUnit,
-            "useDmDocument": true 
+            "useDmDocument": true,
+            "checkForCustomerRelation":true,
         };
         this.tipDownloadFileComponent.downloadFileFromServer({method: "POST", name: 'downloadDMDocument', fields: downloadFileParams});
     }

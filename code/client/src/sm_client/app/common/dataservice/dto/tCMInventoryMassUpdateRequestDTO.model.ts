@@ -11,4 +11,6 @@ export interface TCMInventoryMassUpdateRequestDTO extends BaseRequestDTO {
     remainingRoomMinutesUpdate?: number;
     massUpdateType?: string;
     commentUpdated?: boolean;
+    preReleaseNumber?: string;
+    clearPreReleaseNumber?: string;
 }

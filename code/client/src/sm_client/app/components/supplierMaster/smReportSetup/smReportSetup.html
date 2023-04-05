@@ -1,77 +1,117 @@
+<!-- --ignore-html-conversion -->
 <div role="tabpanel" class="tab-pane active" id="tab_identification">
     <div id="SMReportSetupParentId" class="white-bk">
-        <div class="row" ng-hide="!vm.isFromSupplierCategoryUIConfig">
+        <div class="row" [hidden]="!isFromSupplierCategoryUIConfig">
             <div class="col-sm-12">
                 <div class="pull-right">
-                    <button ng-hide="!vm.userData.isWebAdmin || vm.supplierCategoryDomain.isSrSetupReadOnly" class="btn btn-sm btn-primary" type="button" name="button"
-                        ng-click="vm.addDataSegment()">{{vm.vari[0].ADD_DATA_SEGMENT}}
+                    <button [hidden]="!userData.isWebAdmin || supplierCategoryDomain.isSrSetupReadOnly" class="btn btn-sm btn-primary" type="button" name="button"
+                        (click)="addDataSegment()">{{vari[0].ADD_DATA_SEGMENT}}
                     </button>
                 </div>
             </div>
         </div>
-        <tipadminuidrawer ng-show="vm.isFromSupplierCategoryUIConfig && vm.userData.isWebAdmin" 
-            sortable-obptions="vm.sortableOptionsSMDrawer" 
-            elements-array="vm.adminDrawerView" 
-            lang="vm.vari[0]" 
-            is-visible="true">
-        </tipadminuidrawer>
+        <tip-admin-ui-drawer 
+            connectWith="#SMReportSetupParentId .tipitem"
+            [elementsArray]="adminDrawerView"
+            [isVisible]="true"
+            [lang]="vari[0]"
+            *ngIf="isFromSupplierCategoryUIConfig && userData.isWebAdmin"
+            [sortableOptions]="sortableOptionsSMDrawer">
+        </tip-admin-ui-drawer>
         <div class="row">
             <div class="col-md-12">
-                <fieldset class="scheduler-border tipitem" ui-sortable="vm.sortableOptionsCriticalView" ng-model="vm.criticalView">
-                    <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].RATING_LETTER_CONTACT}}">{{vm.vari[0].RATING_LETTER_CONTACT}}</legend>
-                    <div ng-class="{'form-group col-xs-12 col-sm-6 col-md-6': element.width == null && element.isVisible,'form-group {{element.width}}': element.width != null && element.isVisible}" ng-if="element.isVisible" ng-repeat="element in vm.criticalView">
-                        <tipqaui element="element" lang="vm.vari[0]"></tipqaui>
-                    </div>
-                    <div style="clear: both;"></div>
+                <fieldset class="scheduler-border tipitem">
+                    <legend class="scheduler-border" attr.title="{{vari[0].RATING_LETTER_CONTACT}}">{{vari[0].RATING_LETTER_CONTACT}}</legend>
+                    <tip-ui-sortable
+                        connectWith="#SMReportSetupParentId .tipitem" 
+                        [(list)]="criticalView"
+                        className="row tipitem"
+                        [options]="sortableOptionsCriticalView"
+                        *ngIf="isFromSupplierCategoryUIConfig || (criticalView && criticalView.length > 0)">
+                        <div *ngFor="let element of criticalView"
+                            class="tip-ui-sortable-item"
+                            [ngClass]="{'form-group col-xs-12 col-sm-6 col-md-4 col-lg-3': element.isVisible}" >
+                            <tip-qa-ui [lang]="vari[0]" [element]="element"></tip-qa-ui>
+                        </div>
+                        <div style="clear: both;"></div>
+                    </tip-ui-sortable>
                 </fieldset>
             </div>
         </div> 
         <div class="row">
             <div class="col-md-5">
-                <fieldset class="scheduler-border tipitem" ui-sortable="vm.sortableOptionTargetView" ng-model="vm.targetView">
-                    <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].TARGET}}">{{vm.vari[0].TARGET}}</legend>
-                    <div ng-class="{'form-group col-xs-12 col-sm-12 col-md-12': element.width == null && element.isVisible,'form-group {{element.width}}': element.width != null && element.isVisible}" ng-if="element.isVisible" ng-repeat="element in vm.targetView">
-                        <tipqaui element="element" lang="vm.vari[0]"></tipqaui>
-                    </div>
-                    <div style="clear: both;"></div>
+                <fieldset class="scheduler-border tipitem">
+                    <legend class="scheduler-border" attr.title="{{vari[0].TARGET}}">{{vari[0].TARGET}}</legend>
+                    <tip-ui-sortable
+                        connectWith="#SMReportSetupParentId .tipitem"
+                        [(list)]="targetView"
+                        className="row tipitem"
+                        [options]="sortableOptionTargetView"
+                        *ngIf="isFromSupplierCategoryUIConfig || (targetView && targetView.length > 0)">
+                        <div *ngFor="let element of targetView"
+                            class="tip-ui-sortable-item"
+                            [ngClass]="{'form-group col-xs-12 col-sm-6 col-md-4 col-lg-3': element.isVisible}" >
+                        <tip-qa-ui [lang]="vari[0]" [element]="element"></tip-qa-ui>
+                        </div>
+                        <div style="clear: both;"></div>
+                    </tip-ui-sortable>  
                 </fieldset>
             </div>
             <div class="col-md-3">
-                <div class="tipitem margin-betn-divs" ui-sortable="vm.sortableOptionPrintView" ng-model="vm.printView">
-                    <div ng-class="{'form-group col-xs-12 col-sm-12 col-md-12': element.width == null && element.isVisible,'form-group {{element.width}}': element.width != null && element.isVisible}" ng-if="element.isVisible" ng-repeat="element in vm.printView">
-                        <tipqaui element="element" lang="vm.vari[0]"></tipqaui>
-                    </div>
-                    <div style="clear: both;"></div>
-                </div>
+                <tip-ui-sortable
+                    connectWith="#SMReportSetupParentId .tipitem" 
+                    [(list)]="printView"
+                    [options]="sortableOptionPrintView"
+                    className="row tipitem"
+                    *ngIf="isFromSupplierCategoryUIConfig || (printView && printView.length > 0)">
+                    <div *ngFor="let element of printView"
+                        class="tip-ui-sortable-item"
+                        [ngClass]="{'form-group col-xs-12 col-sm-6 col-md-4 col-lg-3': element.isVisible}" >
+                        <tip-qa-ui [lang]="vari[0]" [element]="element"></tip-qa-ui>
+                        </div>
+                        <div style="clear: both;"></div>
+                </tip-ui-sortable>
             </div>
             <div class="col-md-4">
-                <fieldset class="scheduler-border tipitem" ui-sortable="vm.sortableOptionDestinationView" ng-model="vm.destinationView">
-                    <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].DESTINATION}}">{{vm.vari[0].DESTINATION}}</legend>
-                    <div ng-class="{'form-group col-xs-12 col-sm-12 col-md-12': element.width == null && element.isVisible,'form-group {{element.width}}': element.width != null && element.isVisible}" ng-if="element.isVisible" ng-repeat="element in vm.destinationView">
-                        <tipqaui element="element" lang="vm.vari[0]"></tipqaui>
-                    </div>
-                    <div style="clear: both;"></div>
+                <fieldset class="scheduler-border tipitem">
+                    <legend class="scheduler-border" attr.title="{{vari[0].DESTINATION}}">{{vari[0].DESTINATION}}</legend>
+                    <tip-ui-sortable
+                        connectWith="#SMReportSetupParentId .tipitem" 
+                        [(list)]="destinationView"
+                        [options]="sortableOptionDestinationView"
+                        className="row tipitem"
+                        *ngIf="isFromSupplierCategoryUIConfig || (destinationView && destinationView.length > 0)">
+                        <div *ngFor="let element of destinationView"
+                            class="tip-ui-sortable-item"
+                            [ngClass]="{'form-group col-xs-12 col-sm-6 col-md-4 col-lg-3': element.isVisible}" >
+                        <tip-qa-ui [lang]="vari[0]" [element]="element"></tip-qa-ui>
+                        </div>
+                        <div style="clear: both;"></div>
+                    </tip-ui-sortable>
                 </fieldset>
             </div>
         </div> 
         <div class="row">
             <div class="col-md-12">
-                <fieldset class="scheduler-border tipitem" ui-sortable="vm.sortableOptionsRatingAlertView" ng-model="vm.ratingAlertView">
-                    <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].RATING_ALERT_NOTIFICATION_REPORT}}">{{vm.vari[0].RATING_ALERT_NOTIFICATION_REPORT}}</legend>
-                    <div ng-class="{'form-group col-xs-12 col-sm-6 col-md-6': element.width == null && element.isVisible,'form-group {{element.width}}': element.width != null && element.isVisible}" ng-if="element.isVisible" ng-repeat="element in vm.ratingAlertView">
-                        <tipqaui element="element" lang="vm.vari[0]"></tipqaui>
-                    </div>
-                    <div style="clear: both;"></div>
+                <fieldset class="scheduler-border tipitem" ui-sortable="sortableOptionsRatingAlertView" ng-model="ratingAlertView">
+                    <legend class="scheduler-border" attr.title="{{vari[0].RATING_ALERT_NOTIFICATION_REPORT}}">{{vari[0].RATING_ALERT_NOTIFICATION_REPORT}}</legend>
+                    <tip-ui-sortable
+                        connectWith="#SMReportSetupParentId .tipitem" 
+                        [(list)]="ratingAlertView"
+                        [options]="sortableOptionsCriticalView"
+                        className="row tipitem"
+                        *ngIf="isFromSupplierCategoryUIConfig || (ratingAlertView && ratingAlertView.length > 0)">
+                        <div *ngFor="let element of ratingAlertView"
+                                class="tip-ui-sortable-item"
+                                [ngClass]="{'form-group col-xs-12 col-sm-6 col-md-4 col-lg-3': element.isVisible}" >
+                        <tip-qa-ui [lang]="vari[0]" [element]="element"></tip-qa-ui>
+                        </div>
+                        <div style="clear: both;"></div>
+                    </tip-ui-sortable>
                 </fieldset>
             </div>
         </div>         
         <div class="fixed-footer-button">
-            <!-- <div class="div-display-inline"> 
-                <button class="btn btn-primary btn-md" type="button" name="button" ng-click="vm.saveData()" ng-hide="vm.setReportViewOnly">{{vm.vari[0].SAVE}}</button>
-            </div>
-            <div class="div-display-inline"> 
-                <button class="btn btn-primary btn-md" type="button" name="button" ng-click="" ng-hide="vm.setReportViewOnly">{{vm.vari[0].CANCEL}}</button>
-            </div> -->
         </div>
     </div>
 </div>
@@ -80,13 +120,13 @@
     <div class="modal-dialog" role="document" style="margin-top: 160px;">
         <div class="modal-content">
             <div class="modal-body" style="white-space:pre-line;">
-                {{vm.warningMessage}}
+                {{warningMessage}}
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-primary" ng-click="vm.clickedOk()" ng-attr-title="{{vm.vari[0].OK }}"><div class="fixed-length" style="width: 30px;">Ok</div></button>
+                <button type="button" class="btn btn-primary" (click)="clickedOk()" attr.title="{{vari[0].OK }}"><div class="fixed-length" style="width: 30px;">Ok</div></button>
             </div>
         </div>
     </div>
 </div>
-
-<tiploginidfindform lang='vm.vari[0]' pagescope='vm'></tiploginidfindform>
+<tip-data-segment-find-form [lang]="vari[0]" *ngIf="dataSegmentFindForm.componentLoaded" (onOkClicked)="dataSegmentFindFormGridClickOK($event)"></tip-data-segment-find-form>
+<tip-login-id-find-form [lang]="vari[0]" *ngIf="loginIdFindForm.componentLoaded" (onOkClicked)="loginIdFindFormGridClickOK($event)"></tip-login-id-find-form>

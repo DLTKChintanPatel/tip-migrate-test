@@ -16,6 +16,7 @@ import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedC
 import { AssetCriticalityFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/assetCriticalityFindForm/assetCriticalityFindForm.component';
 import { StockRoomFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/stockRoomFindForm/stockRoomFindForm.component';
 import { TipTreeListComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-tree-list/tip-tree-list.component';
+import { GtToolCriticalityRequestDTO } from '../../../../../../common/dataservice/dto/gtToolCriticalityRequestDTO.model';
 
 @Component({
     selector: 'check-in-transaction-by-employee',
@@ -28,7 +29,7 @@ export class CheckInTransactionByEmployeeComponent extends CheckInTransactionCom
     assetStatusCodeList: string[];
     assetCriticalityFindFormComponent = new LazyLoadedChildHelper<AssetCriticalityFindFormComponent>();
     stockRoomFindFormComponent = new LazyLoadedChildHelper<StockRoomFindFormComponent>();
-
+    
     @ViewChild(AssetCriticalityFindFormComponent) set assetCriticalityFindFormInit(element: AssetCriticalityFindFormComponent) {
         this.assetCriticalityFindFormComponent.componentSetter(element);
     }
@@ -63,7 +64,9 @@ export class CheckInTransactionByEmployeeComponent extends CheckInTransactionCom
         this.domain.parentIdExpr = 'testStationNum';
         this.priorityList = [ 0, 1, 2, 3, 4, 5, 6, 7, 8, 9 ];
         this.assetStatusList = [];
+        this.assetStatusCodeList = [];
         this.domain.currentName = "byEmployee";
+        this.domain.defaultPriority = 0;
     }
     ngOnDestroy(): void {
         super.onDestroy();
@@ -72,6 +75,51 @@ export class CheckInTransactionByEmployeeComponent extends CheckInTransactionCom
         this.domain.treeListComponent = this.treeListComponent;
         this.loadTreeList();
         this.loadAssetStatus();
+        this.getDefaultCriticalityAndPriority();
+    }
+
+    getDefaultCriticalityAndPriority() {
+        let params: GtToolCriticalityRequestDTO = {
+            "status":       "A",
+            "businessUnit": this.userData.businessUnit,
+            "isDefault":    "T"
+        }
+        this.checkInTransactionbyEmployeeService.listAssetCriticalityCode(params).subscribe( data => {
+            console.log( 'assetCriticalitCode:', data );
+            if (data && data.message) {
+                this.showWarningMessage(data.message);
+            } else {
+                if (data  && data.toolCriticalities && data.toolCriticalities.length > 0) {
+                    this.domain.defaultCriticalityCode = data.toolCriticalities[0].toolCriticalityCode;
+                    this.domain.defaultPriority = data.toolCriticalities[0].priority;                     
+                } else {
+                    this.domain.defaultCriticalityCode = null;
+                    this.domain.defaultPriority = 0;
+                }
+            }
+        });
+    }
+
+    getPriority() {
+        if (this.domain.currentSelectedRecord.toolCriticalityCode.length > 0) {
+            let params: GtToolCriticalityRequestDTO = {
+                "status":              "A",
+                "businessUnit":        this.userData.businessUnit,
+                "toolCriticalityCode": this.domain.currentSelectedRecord.toolCriticalityCode 
+            }
+            this.checkInTransactionbyEmployeeService.listAssetCriticalityCode(params).subscribe( data => {
+                console.log( 'assetCriticalitCode:', data );
+                if (data && data.message) {
+                    this.showWarningMessage(data.message);
+                } else {
+                    if (data  && data.toolCriticalities && data.toolCriticalities.length > 0) {
+                        this.domain.currentSelectedRecord.priority = data.toolCriticalities[0].priority;                     
+                    }
+                }
+            });
+        } else {
+            this.domain.currentSelectedRecord.priority = 0;
+        }
     }
 
     loadAssetStatus(): void {
@@ -83,7 +131,12 @@ export class CheckInTransactionByEmployeeComponent extends CheckInTransactionCom
                 this.showWarningMessage(data.message);
             } else {
                 this.assetStatusList = data.statusList ? data.statusList : [];
-                this.assetStatusCodeList = this.assetStatusList.map(row => row.gtStatusCode).sort();
+                let notAllowedStatuses = ['IC', 'IS', 'OC', 'OE', 'OS', 'TI', 'TO'];
+                this.assetStatusList.forEach(row => {                    
+                    if (notAllowedStatuses.indexOf(row.gtStatusCode) == -1) {
+                        this.assetStatusCodeList.push(row.gtStatusCode);
+                    }
+                });
             }
         });
     }
@@ -123,6 +176,7 @@ export class CheckInTransactionByEmployeeComponent extends CheckInTransactionCom
         if (data.length > 0) {
             this.domain.currentSelectedRecord.toolCriticalityCode = data[0].toolCriticalityCode;
             this.domain.currentSelectedRecord.assetCriticalityCode = data[0].toolCriticalityCode;
+            this.domain.currentSelectedRecord.priority = data[0].priority;
             this.valueChanged();
             hideModal('assetCriticalityFindFormQuery');
         }

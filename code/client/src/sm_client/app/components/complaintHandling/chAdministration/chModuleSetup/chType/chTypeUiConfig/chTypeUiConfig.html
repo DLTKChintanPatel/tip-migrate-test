@@ -1,17 +1,18 @@
+<!-- --ignore-html-conversion -->
 <div class="Header-drawable-wrapper">
-    <ul class="nav nav-tabs" role="tablist" style="padding-top:10px;">            
+    <ul class="nav nav-tabs" role="tablist" style="padding-top:10px;">
         <li id="identificationUiConfig" role="presentation" uiSrefActive="active" >
             <a id="tab_0" attr.title="{{vari[0].IDENTIFICATION}}" class="inner_tab wrap-lablel" uiSref="app.chtype.chtypeuiconfig.identification"
                 aria-controls="" role="tab">
                 {{vari[0].IDENTIFICATION}}
             </a>
-        </li>   
+        </li>
         <li id="productComplaintUiConfig" role="presentation" uiSrefActive="active" >
             <a id="tab_0" attr.title="{{vari[0].PRODUCT_COMPLAINT}}" class="inner_tab wrap-lablel" uiSref="app.chtype.chtypeuiconfig.productcomplaint"
                 aria-controls="" role="tab">
                 {{vari[0].PRODUCT_COMPLAINT}}
             </a>
-        </li>         
+        </li>
         <li id="evaluationUiConfig" role="presentation" uiSrefActive="active" >
             <a id="tab_0" attr.title="{{vari[0].EVALUATION}}" class="inner_tab wrap-lablel" uiSref="app.chtype.chtypeuiconfig.evaluation"
                 aria-controls="" role="tab">
@@ -30,9 +31,9 @@
                 {{vari[0].CLOSURE}}
             </a>
         </li>
-        <tip-language-options 
-            [localizationService]="domain.localizationService" 
-            [lang]="vari[0]" 
+        <tip-language-options
+            [localizationService]="domain.localizationService"
+            [lang]="vari[0]"
             [isVisible]="true"
             [className]="languageOptionClassName">
         </tip-language-options>

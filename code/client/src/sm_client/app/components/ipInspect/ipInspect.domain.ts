@@ -2,11 +2,10 @@
 'use strict';
 import lodash from 'lodash';
 
-import { ElementRef, Injectable } from "@angular/core";
+import { ElementRef, Injectable, QueryList } from "@angular/core";
 import { EventQueueService } from "../../appEvent/event.queue.service";
 import { TipAttachmentBarComponent, TipAttachmentSettings } from '../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
 import { LazyLoadedChildHelper } from '../../sharedTools/LazyLoadedChildHelper';
-import { SupplierRestrictionObj } from '../../types/tipBasicTypes';
 import { NcWorkFlowHoldStatusPromptComponent } from '../tipCommonComponents/nc-work-flow-hold-status-prompt/nc-work-flow-hold-status-prompt.component';
 import {IPInspectionResponseDTO} from "../../common/dataservice/dto/iPInspectionResponseDTO.model";
 import {InspectionCriteriaDTO} from "../../common/dataservice/dto/inspectionCriteriaDTO.model";
@@ -34,6 +33,10 @@ import { GridComponent } from '../tipBasicComponents/grid/grid.component';
 import { TipGridDataSource } from '../tipBasicComponents/grid/gridDataSource.util';
 import { BasicDropdownElement } from 'src/sm_client/app/types/tipBasicTypes';
 import { IpCritRequiredTools } from '../../common/dataservice/domain/ipCritRequiredTools.model';
+import { TipQaUiComponent } from '../tipBasicComponents/tip-qa-ui/tip-qa-ui.component';
+import { SfePwadmin } from '../../common/dataservice/domain/sfePwadmin.model';
+import { ShopFloorOperationInfo } from '../shopFloorExecution/shopFloorExecution.types';
+import { ShopFloorExecutionDomain } from '../shopFloorExecution/shopFloorExecution.domain';
 
 export type IpDomainEvents = "NC_RECORD_CHANGED" | "NC_RECORD_SAVE" | "CANCEL_DATA_ACTION_HISTORY" | "NC_RECORD_PROCESS" | "NC_MODIFY_KEY_DATA_UPDATED"
     | "CUSTOM_DATE_TIME_MODIFIED" | "UPDATE_STEP_NC_STATUS" | "RECORD_CHANGED_CHILD" | "RECORD_CHANGED" | "IP_RECORD_CHANGED" | "IP_RECORD_SAVE"
@@ -72,7 +75,7 @@ export interface IPInspectionResponseDTOExtended extends Omit<IPInspectionRespon
 export class IpInspectDomain extends EventQueueService<IpDomainEvents, any> implements DomainInterface {
 
     defaultIptype:BasicDropdownElement[];
-    externalDomain: any;
+    externalDomain: ShopFloorExecutionDomain;
     memoMap: Map<string, string>;
     showIpInspectHeader: boolean;
     isStateFromIpUIConfig: boolean;
@@ -147,7 +150,7 @@ export class IpInspectDomain extends EventQueueService<IpDomainEvents, any> impl
     currentOperationInfo: any;
     selectedWorkOrderData: any;
     selectedWorkOrderDatarouteRev: any;
-    sfePwAdmin: any; // Need to set type after SFE Domain migration
+    sfePwAdmin: SfePwadmin; 
     newNcFromIP: any;
     allAttachmentBars: TipAttachmentBarComponent[];
     savedDataConfirmMsgs: Array<string>[];
@@ -175,7 +178,7 @@ export class IpInspectDomain extends EventQueueService<IpDomainEvents, any> impl
     preventIPInspectionCreation: boolean;
     preventIPInspectionCompletion: boolean;
     clockState: any;
-    sfeOperation: any;
+    sfeOperation: ShopFloorOperationInfo;
     qfQuery: QueryBuilderQueryType;
     lastQuery: QueryBuilderQueryType;
     ipSkipLotModal: ElementRef;
@@ -185,6 +188,7 @@ export class IpInspectDomain extends EventQueueService<IpDomainEvents, any> impl
     dataGrid: GridComponent;
     gridSettings: any;
     ipInspectListGridDataSource: TipGridDataSource<IPInspectRecord>;
+    createElementComponentList!: QueryList<TipQaUiComponent>;
 
     constructor () {
         super();

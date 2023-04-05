@@ -378,7 +378,7 @@ export class ApqRiskStatusGanttChartComponent {
     filterTaskPlanRowsBasedOnDateRange() {
         this.startDateOfRange = this.startDateOfRange ? moment(this.startDateOfRange).startOf('day').toDate() : null;
         this.completionDateOfRange = this.completionDateOfRange ? moment(this.completionDateOfRange).endOf('day').toDate() : null;
-        let taskList: ApqGanttTask[] = lodash.get(this, 'ganttChartConfig.tasks.dataSource', []);
+        let taskList: any = lodash.get(this, 'ganttChartConfig.tasks.dataSource', []);
         taskList = lodash.cloneDeep(taskList);
         let filteredTaskPlans = [];
         for (let i = 0; i < taskList.length; i++) {

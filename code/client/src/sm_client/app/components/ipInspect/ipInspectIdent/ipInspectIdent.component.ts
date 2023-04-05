@@ -1,16 +1,8 @@
 // LINT_TAG 4A702D3599D768CEED83F9CFBD2B96EF7175F4AD614C4C51F8A20A92DBA4419C
 'use strict';
 import $log from 'hlog';
+import lodash from 'lodash';
 
-import { openWorkOrderFindForm } from '../../common/workOrderFindForm/workOrderFindForm.controller';
-import { openLocationFindForm } from '../../common/locationFindForm/locationFindForm.controller';
-import { openFactoryFindForm } from '../../common/factoryFindForm/factoryFindForm.controller';
-import { openWarehouseFindForm } from '../../common/warehouseFindForm/warehouseFindForm.controller';
-import { openZoomMemoForm } from '../../common/zoomMemoForm/zoomMemoForm.controller';
-import { saveAttachmentBars, cancelAttachmentBars } from '../../attachmentBar/attachmentBar';
-import lodash, { isNull } from 'lodash';
-
-import GridController from '../../grid/grid.controller';
 import {AfterViewInit, Component, ElementRef, OnDestroy, OnInit, ViewChild} from "@angular/core";
 import {TipSharedService} from "../../../sharedTools/tipSharedService.service";
 import {IpInspectIdentService} from "./ipInspectIdent.service";
@@ -32,7 +24,6 @@ import {AlternatePartFindFormComponent} from "../../common/findFormAngular/alter
 import {PartCriticalityFindFormComponent} from "../../common/findFormAngular/partCriticalityFindForm/partCriticalityFindForm.component";
 import {FracasIdentifierFindFormComponent} from "../../common/findFormAngular/fracasIdentifierFindForm/fracasIdentifierFindForm.component";
 import {TipInfoDrilldownComponent} from "../../common/tipInfoDrilldown/tipInfoDrilldown.component";
-import BaseComponentController from "../../baseComponent.controller";
 import {dateToFrmtDate, frmtDateToDate} from "../../../utils/dateUtils";
 import {DataSegmentFindFormComponent} from "../../common/findFormAngular/dataSegmentFindForm/dataSegmentFindForm.component";
 import {GridComponent} from "../../tipBasicComponents/grid/grid.component";
@@ -46,19 +37,16 @@ import {IpInspectCommonController} from "../ipInspectCommon.controller";
 import {uiLayoutUtils} from "../../../utils/uiLayoutUtils";
 import {WorkOrderFindFormComponent} from "../../common/findFormAngular/workOrderFindForm/workOrderFindForm.component";
 import {WarehouseFindFormComponent} from "../../common/findFormAngular/warehouseFindForm/warehouseFindForm.component";
-import factoryFindForm from "../../common/factoryFindForm/factoryFindForm";
 import {FactoryFindFormComponent} from "../../common/findFormAngular/factoryFindForm/factoryFindForm.component";
 import {IpInspectService} from "../ipInspect.service";
-import {openNcWorkflowHoldStatusPrompt} from "../../common/ncWorkFlowHoldStatusPrompt/ncWorkflowHoldStatusPrompt.controller";
 import {TipAuditTrailComponent} from "../../tipProcessComponents/tip-audit-trail/tip-audit-trail.component";
-import { BasicDropdownElement } from 'src/sm_client/app/types/tipBasicTypes';
-import { IPInspectionResponseDTO } from 'src/sm_client/app/common/dataservice/dto/iPInspectionResponseDTO.model';
 import {TipAdminUiDrawerComponent} from "../../tipBasicComponents/tip-admin-ui-drawer/tip-admin-ui-drawer.component";
 import {LocationFindFormComponent} from "../../common/findFormAngular/locationFindForm/locationFindForm.component";
-import {first} from "rxjs/operators";
 import { CustomElementGetRequestDTO } from 'src/sm_client/app/common/dataservice/dto/customElementGetRequestDTO.model';
 import { firstValueFrom } from 'src/sm_client/app/utils/observableUtils';
 import { TipZoomMemoFormComponent } from '../../common/tipZoomMemoForm/tipZoomMemoForm.component';
+import { TipAttachmentBarComponent } from '../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
+import { objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
 
 @Component({
     selector: 'ip-inspect-ident',
@@ -71,7 +59,6 @@ export class IpInspectIdent  extends IpInspectCommonController implements OnInit
     standardView: TipQaUiElement[] = [];
     receiving: boolean;
     updating: boolean;
-    //defaultIptype:BasicDropdownElement[];
     goingToStateWithoutSaving:string;
     sortableOptionsAdminDrawer: TipUiSortableOptions;
     sortableOptionsCriticalView: TipUiSortableOptions;
@@ -292,7 +279,7 @@ export class IpInspectIdent  extends IpInspectCommonController implements OnInit
     changeState () {
         this.domain.setFlagChange( false );
         if ( this.goingToStateWithoutSaving ) {
-            cancelAttachmentBars(this.domain.allAttachmentBarSettings).then(() => {
+            TipAttachmentBarComponent.cancelAttachmentBars(this.allCreateAttachmentBars).then(() => {
                 this.tipSharedService.uiRouter.stateService.go( this.goingToStateWithoutSaving, {} );
             });
         }
@@ -461,7 +448,7 @@ export class IpInspectIdent  extends IpInspectCommonController implements OnInit
                         if (this.canEditIP()) {
                             //Check the lock status, Subscribe to lock status update if record is unlock, make screen ready only if locked
                             this.checkRecordLockStatus(this.domain.inspectDetails.ipRec.ipsn).then( data => {
-                                if (!this.objectIsEmpty(data)) {
+                                if (!objectIsEmpty(data)) {
                                     if (data.message) {
                                         this.warningMessage = this.getVariMessage(data.message);
                                         this.tipSharedService.messageDialogBoxService.show(this.getVariMessage(this.warningMessage), this.enums.MESSAGE_DIALOG_BOX.OK);

@@ -21,6 +21,10 @@ import { GridComponent } from '../../../tipBasicComponents/grid/grid.component';
 import $log from 'hlog';
 import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
 import { TipAuditTrailComponent } from '../../../tipProcessComponents/tip-audit-trail/tip-audit-trail.component';
+import { CustomerFindFormComponent, CustomerFindFormEvent } from '../../../common/findFormAngular/customerFindForm/customerFindForm.component';
+import { SupplierFindFormComponent, SupplierFindFormEvent } from '../../../common/findFormAngular/supplierFindForm/supplierFindForm.component';
+import { DmCustomersDTO } from '../../../../common/dataservice/dto/dmCustomersDTO.model';
+import { DmSupplierDTO } from '../../../../common/dataservice/dto/dmSupplierDTO.model';
 
 @Component({
     templateUrl: './dmRelease.html',
@@ -45,8 +49,18 @@ export class DmRelease extends DmProcessCommonController implements OnInit, OnDe
 	@ViewChild('dmReleaseGrid') dataGrid: GridComponent;
 	@ViewChild("dmReleaseAttachment") dmReleaseAttachmentComponent: TipAttachmentBarComponent;
     auditTrailComponent = new LazyLoadedChildHelper<TipAuditTrailComponent>();
+    userData: any;
+    releaseScreenReadOnly: boolean;
     @ViewChild(TipAuditTrailComponent) set auditTrailComponentInit(element: TipAuditTrailComponent) {
         this.auditTrailComponent.componentSetter(element);
+    }
+    customerFindForm = new LazyLoadedChildHelper<CustomerFindFormComponent>();
+    @ViewChild(CustomerFindFormComponent) set customerFindFormInit(element: CustomerFindFormComponent) {
+        this.customerFindForm.componentSetter(element);
+    }
+    supplierFindForm = new LazyLoadedChildHelper<SupplierFindFormComponent>();
+    @ViewChild(SupplierFindFormComponent) set supplierFindFormInit(element: SupplierFindFormComponent) {
+        this.supplierFindForm.componentSetter(element);
     }
 	
 	constructor (private dmReleaseService: DmReleaseService, tipSharedService: TipSharedService,
@@ -472,7 +486,7 @@ export class DmRelease extends DmProcessCommonController implements OnInit, OnDe
                 "lastEscLoginid":    '',
                 "docRev":            this.domain.dmData.dmRecord.docRev,
                 "Status":            '',
-                "isVerified":        'T',
+                "isVerified":        'F',
                 "docReviewDate":     null
             };
         this.dmReleaseGridData.push(params);
@@ -575,6 +589,66 @@ export class DmRelease extends DmProcessCommonController implements OnInit, OnDe
                 element.showAuditTrail("DM", this.domain.dmData.dmRecord.dmsn, this.domain.dmData.dmRecord.businessUnit)
             })
     }
+
+    openCustomerFindForm(index: number): void {
+        this.gridKey = this.dmReleaseGridData[index];
+        this.customerFindForm.loadComponent().then(element => element.showFindForm());
+    }
+
+    customerFindFormGridClickOK(res: CustomerFindFormEvent) {
+
+        console.log("Here is the customer click ok==>", res);
+        if(res && res.length > 0){
+            this.notificationEdited = true;
+            this.gridKey.customer = res[0].customer;
+            this.gridKey.customerName = res[0].customerName;
+        }
+        
+        // this.gridData[this.selectedRelationIndex].customerNumber = res[0].customer;
+        // this.gridData[this.selectedRelationIndex].customerName = res[0].customerName;
+        // this.gridData[this.selectedRelationIndex].siteId = res[0].siteId;
+        // this.gridData[this.selectedRelationIndex].institution = res[0].institution;
+        // this.gridData[this.selectedRelationIndex].state = res[0].state;
+        // this.gridData[this.selectedRelationIndex].address1 = res[0].address1;
+        // this.gridData[this.selectedRelationIndex].address2 = res[0].address2;
+        // this.gridData[this.selectedRelationIndex].address3 = res[0].address3;
+        // this.gridData[this.selectedRelationIndex].address4 = res[0].address4;
+        // this.gridData[this.selectedRelationIndex].dateModified = dateToFrmtDate(this.todayDate);
+        // this.gridData[this.selectedRelationIndex].whoModified = this.userData.loginID;
+        // this.domain.relationDataEdited = true;
+    }
+
+    openSupplierFindForm(index: number): void {
+        this.gridKey = this.dmReleaseGridData[index];
+        this.supplierFindForm.loadComponent().then(element => element.showFindForm());
+    }
+
+    // approvalGroupClickOk(newResp: string) {
+    //     if (newResp) {
+    //         this.notificationEdited = true;
+    //         this.gridKey.approvalGroup = newResp;
+    //     }
+    // }
+
+    supplierFindFormGridClickOK(selectedRow: SupplierFindFormEvent) {
+
+       console.log("Here is the supplier click ok==>", selectedRow);
+       if(selectedRow && selectedRow.length > 0){
+        this.notificationEdited = true;
+        this.gridKey.supplier = selectedRow[0].supplierNumber;
+        this.gridKey.siteCode =  selectedRow[0].siteCode;
+        this.gridKey.supplierName = selectedRow[0].vName;
+       } 
+    }
+
+    showFindFormEllipsisCustomer(data: DmCustomersDTO): boolean {
+        return !(this.isStatusViewOnly || data.businessUnit !== this.userData.businessUnit);
+    }
+
+    showFindFormEllipsisSupplier(data: DmSupplierDTO): boolean {
+        return !(this.isStatusViewOnly || data.businessUnit !== this.userData.businessUnit);
+    }
+
 
 	cleanup(eventType?: CleanUpEvents, transitionInfo?: StateTransitionInfo): boolean {
         $log.info("cleanup eventType =" + eventType);

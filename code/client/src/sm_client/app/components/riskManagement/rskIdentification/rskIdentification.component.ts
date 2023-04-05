@@ -450,7 +450,7 @@ export class RskIdentificationComponent extends RiskManagementCommonController i
 
     /* Set all fields of the scrren in view only mode */
     setScreenViewOnly(): void {
-        super.setScreenViewOnly(this.getCombinedArrayOfAllSection());
+        uiLayoutUtils.setScreenViewOnly(this.getCombinedArrayOfAllSection());
     }
 
     initializeRskIdentificationFields(): void {
@@ -565,7 +565,7 @@ export class RskIdentificationComponent extends RiskManagementCommonController i
         });
     }
 
-    populateSupplierSiteCodes(supplierIsReadOnly: boolean): void {
+    populateSupplierSiteCodes(supplierIsReadOnly: any): void {
         if (this.rskRecord) {
             this.rskRecord.supplierList = [];
             this.rskRecord.siteCodeList = [];
@@ -592,11 +592,11 @@ export class RskIdentificationComponent extends RiskManagementCommonController i
         this.updateSiteCode(lodash.get(this, "lookUpUIElementById.siteCode.isReadOnly", false));
     }
 
-    updateSiteCode(siteCodeReadOnly: boolean): void {
+    updateSiteCode(siteCodeReadOnly: any): void {
         if (this.rskRecord) {
             if (this.userData.restrictSupplier && isNullOrEmptyZeroAsNotNull(this.rskRecord.siteCode)) {
-                let siteCodeList: string[] = [];
-                let rskSupplier = this.rskRecord.rskSupplier;
+                let siteCodeList: any[] = [];
+                let rskSupplier: string = this.rskRecord.rskSupplier;
                 siteCodeList = lodash.cloneDeep(this.userData.supplierSiteCodeMap[rskSupplier]);
                 if (siteCodeReadOnly) {
                     //Auto select the supplier if there is only one to select and then lock the field

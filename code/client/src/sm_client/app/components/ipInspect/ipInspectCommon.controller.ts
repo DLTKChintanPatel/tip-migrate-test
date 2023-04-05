@@ -1,25 +1,25 @@
 import lodash from "lodash";
 import { NotificationService } from "../../common/notification/notification.svc";
 import { TipSharedService } from "../../sharedTools/tipSharedService.service";
-import BaseComponentController, { AttachmentModuleName} from "../baseComponent.controller";
+import BaseComponentController from "../baseComponent.controller";
 import {IpInspectDomain} from "./ipInspect.domain";
 import { IpInspectService } from "./ipInspect.service";
 import $log from 'hlog';
 import {TipQaUiElement} from "../tipBasicComponents/tip-qa-ui/tip-qa-ui.types";
 import {
-    dateToFrmtDateDetailedCorrectHours,
-    frmtDateDetailedToDate,
+    dateToFrmtDateDetailed,
+    dateToFrmtDateDetailedWithoutAmPm,
     frmtDateToDate,
     frmtDateToDateWithoutTime
 } from "../../utils/dateUtils";
-import {cancelAttachmentBars, saveAttachmentBars} from "../attachmentBar/attachmentBar";
 import {TipAttachmentBarComponent, TipAttachmentSettings} from "../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
 import {IpTypeParamsDomain} from "../ipInspectAdministration/ipTypeParams/ipTypeParams.domain";
 import {
     isNullOrEmpty,
     isNullOrEmptyString,
     isNullOrEmptyZeroAsNotNull,
-    isNullOrUndefined, isObjectNullOrEmpty
+    isNullOrUndefined,
+    objectIsEmpty
 } from "../../utils/objectUtils";
 import {hideModal, showModal} from "../../utils/htmlComponentUtils";
 import {getGridInstance, GridComponent} from "../tipBasicComponents/grid/grid.component";
@@ -44,7 +44,6 @@ export class IpInspectCommonController extends BaseComponentController {
     isInitiating: boolean;
     hasCustomElement: boolean;
     validData:boolean;
-   // customElementData: any[];
     customDataDivArray: any[];
     operationFindFormParams: {};
     goingToStateWithoutSaving:string;
@@ -60,9 +59,9 @@ export class IpInspectCommonController extends BaseComponentController {
     createFail: boolean;
 
     tpTrans: any;
-    //defaultIptype: BasicDropdownElement[];
     validatingSKillLevelValueSn:any;
     allCreateAttachmentBarSettings: TipAttachmentSettings[];
+    allCreateAttachmentBars: TipAttachmentBarComponent[];
     ipType: any;
     workOrderModified: boolean;
     clockStatePromise: any;
@@ -109,10 +108,9 @@ export class IpInspectCommonController extends BaseComponentController {
         public ipTypeParamsDomain: IpTypeParamsDomain, public tipSharedService: TipSharedService, public notificationService: NotificationService) {
 
 		super(name, tipSharedService.dataService, tipSharedService.uiRouter, domain, tipSharedService);
-        //this.activate();
+        
         this.newRec = {};
         if ( this.userData.moduleId == this.enums.MODULE_NAME.SFE ) {
-            // tipSharedService.rootScope.$broadCast('SFE_SPLITTER_LOAD');
             domain.dispatchEvent('SFE_SPLITTER_LOAD');
         }
 	}
@@ -444,7 +442,7 @@ export class IpInspectCommonController extends BaseComponentController {
             returnVal = false;
         } else if ( this.domain.locus === 'SFE' ) {
             returnVal = this.domain.sfePwAdmin.shopFloorInspection === 'T' && !(this.domain.externalDomain
-                && (this.domain.externalDomain.sfeViewOnly || (!this.objectIsEmpty(this.domain.externalDomain.currentOperationInfo.woOperationStepRecord) && this.domain.externalDomain.readonlyOpSteps && this.domain.externalDomain.readonlyGroupOpStep))) && !this.domain.ncHoldStatusWorkflow;
+                && (this.domain.externalDomain.sfeViewOnly || (!objectIsEmpty(this.domain.externalDomain.currentOperationInfo.woOperationStepRecord) && this.domain.externalDomain.readonlyOpSteps && this.domain.externalDomain.readonlyGroupOpStep))) && !this.domain.ncHoldStatusWorkflow;
         } else if (this.domain.ncHoldStatusWorkflow) {
             returnVal = false;
         }
@@ -491,10 +489,10 @@ export class IpInspectCommonController extends BaseComponentController {
     }
 
     generateRecordLockInfoMessage(recordLockInfoObj) {
-        let message = !this.objectIsNullOrEmpty(recordLockInfoObj.recordLockMessage) ? this.getVariMessage(recordLockInfoObj.recordLockMessage) : this.vari[0].RECORD_LOCK_INFO_MESSAGE;
+        let message = !objectIsEmpty(recordLockInfoObj.recordLockMessage) ? this.getVariMessage(recordLockInfoObj.recordLockMessage) : this.vari[0].RECORD_LOCK_INFO_MESSAGE;
         message = message.replace('%1%', recordLockInfoObj.lockedBy);
         message = message.replace('%2%', recordLockInfoObj.lockedByName);
-        message = message.replace('%3%', dateToFrmtDateDetailedCorrectHours(frmtDateToDate(recordLockInfoObj.dateLocked)));
+        message = message.replace('%3%', dateToFrmtDateDetailed(frmtDateToDate(recordLockInfoObj.dateLocked)));
 
         return message;
     }
@@ -752,9 +750,8 @@ export class IpInspectCommonController extends BaseComponentController {
     warningClickOk () {
         this.doFocus();
         if ( this.createFail ) {
-            cancelAttachmentBars(this.allCreateAttachmentBarSettings).then(() => {
-               // angular.element( "#ipCreateModal" ).modal( "hide" );
-               hideModal(this.domain.ipCreateModal.nativeElement); // todo: Ask Arman
+            TipAttachmentBarComponent.cancelAttachmentBars(this.allCreateAttachmentBars).then(() => {
+               hideModal(this.domain.ipCreateModal.nativeElement);
             });
         }
     }
@@ -785,7 +782,6 @@ export class IpInspectCommonController extends BaseComponentController {
             return false;
         } else {
             $log.info( "showNextWarn-save: ", this.domain.ipDto );
-            // todo: (arman)
             this.saveFunc();
             return true;
         }
@@ -982,7 +978,7 @@ export class IpInspectCommonController extends BaseComponentController {
     changeState () {
         this.domain.setFlagChange( false );
         if ( this.goingToStateWithoutSaving ) {
-            cancelAttachmentBars(this.domain.allAttachmentBarSettings).then(() => {
+            TipAttachmentBarComponent.cancelAttachmentBars(this.domain.allAttachmentBars).then(() => {
                 this.tipSharedService.uiRouter.stateService.go( this.goingToStateWithoutSaving, {} );
             });
         }
@@ -1059,7 +1055,7 @@ export class IpInspectCommonController extends BaseComponentController {
                         case 'date':
                         case 'datetime':
                         case 'datetimewithstamp':
-                            data.dateValue = this.customElementData[key] ? frmtDateDetailedToDate( this.customElementData[key], true ) : null;
+                            data.dateValue = this.customElementData[key] ? dateToFrmtDateDetailedWithoutAmPm( this.customElementData[key], true ) : null;
                             break;
                         case 'timeControlled'://TODO
                             // data.startTime = this.customElementData[key + 'ev2']? this.frmtDateDetailedToDate( this.customElementData[key + 'ev2'], true ) : null;
@@ -1521,7 +1517,7 @@ export class IpInspectCommonController extends BaseComponentController {
         return gridConfig;
     }
     continueSaveNewIpRecord () {
-        saveAttachmentBars(this.allCreateAttachmentBarSettings).then(() => {
+        TipAttachmentBarComponent.saveAttachmentBars(this.allCreateAttachmentBars).then(() => {
             var self = this;
             let processCodeList = [];
             for ( let i = 0;i < this.inspectionProcessCodeGridData.length; i++ ) {
@@ -1933,6 +1929,7 @@ export class IpInspectCommonController extends BaseComponentController {
                     this.setConditionalAttributes( this.newRec, this.lookUpUIElementById );
                     this.setConditionalValues();
                     this.allCreateAttachmentBarSettings = this.getAllCreateAttachmentBarSettings();
+                    this.allCreateAttachmentBars = this.getAllCreateAttachmentBarComponents();
                     if (from != "faiCheckAdjust") {
                         this.faiCheckAdjust();
                     }
@@ -2705,6 +2702,10 @@ export class IpInspectCommonController extends BaseComponentController {
         return attachmentSettingsArray.filter(settings => settings);
     }
 
+    getAllCreateAttachmentBarComponents() {
+        return uiLayoutUtils.getAllAttachmentBarComponents(this.domain.createElementComponentList);
+    }
+
     getAttachmentSettings() {
         let attachmentSetting = {
             "isViewOnly":          false,
@@ -3006,7 +3007,7 @@ export class IpInspectCommonController extends BaseComponentController {
             if (this.domain.locus == "SFE") {
                 if (this.newRec && this.domain.externalDomain?.selectedWorkOrderData?.partIsOnHold == 'T') {
                     this.domain.itemMasterControlForm.loadComponent().then(element => {
-                        element.showFindForm(this.newRec.partNumber, null, true);
+                        element.getItemMasterHold(this.newRec.partNumber, null, true);
                     })
                 } else {
                     this.checkForWorkOrderLotCodeIntegration();
@@ -3279,7 +3280,7 @@ export class IpInspectCommonController extends BaseComponentController {
     operationStepChanged() {
         if (!(isNullOrEmpty(this.newRec.workOrder) || isNullOrEmpty(this.newRec.operationCode)
             || isNullOrEmpty(this.newRec.stepOrder) || isNullOrEmpty(this.newRec.stepOrderSub))) {
-            if (this.objectIsEmpty(this.domain.processCodeByOperationStep) ||
+            if (objectIsEmpty(this.domain.processCodeByOperationStep) ||
                 !(this.domain.processCodeByOperationStep.workOrder == this.newRec.workOrder
                     && this.domain.processCodeByOperationStep.operationCode == this.newRec.operationCode
                     && this.domain.processCodeByOperationStep.stepOrder == this.newRec.stepOrder
@@ -3311,7 +3312,7 @@ export class IpInspectCommonController extends BaseComponentController {
     }
 
     removeProcessCodeByPriorStep() {
-        if (!this.objectIsEmpty(this.domain.processCodeByOperationStep)) {
+        if (!objectIsEmpty(this.domain.processCodeByOperationStep)) {
             this.inspectionProcessCodeGridData = this.inspectionProcessCodeGridData.filter(record => this.domain.processCodeByOperationStep.processCode != record.processCode);
             this.domain.processCodeByOperationStep = null;
         }

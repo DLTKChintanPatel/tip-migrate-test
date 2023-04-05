@@ -1,13 +1,14 @@
 <div class="white-bk">
     <div class="row">
-        <div class='col-xs-12'>
-            <tipgrid 
-                gridcontainer="vm.specificListGridContainer" 
-                gridconfig="vm.specificListGridConfig" 
-                results="vm.specificListGridData"
-                lang= "vm.vari[0]"
-                pagescope= "vm">
-            </tipgrid>     
+        <div class='col-xs-12'>  
+            <tip-grid-angular #specificListGridComponent
+                [gridContainer]="specificListGridContainer" 
+                [gridConfig]="specificListGridConfig" 
+                [results]="specificListGridData"
+                [stateGenericName]="specificListGridGenericName"
+                [lang]="vari[0]"
+                >
+            </tip-grid-angular>  
         </div>
     </div>
 </div>
@@ -17,10 +18,10 @@
     <div class="modal-dialog" role="document" style="margin-top: 160px;">
         <div class="modal-content">
             <div class="modal-body" style="white-space:pre-line;">
-                {{vm.warningMessage}}
+                {{warningMessage}}
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-primary" data-dismiss="modal" ng-click="vm.warningOk()" ng-attr-title="{{vm.vari[0].OK }}"><div class="fixed-length" style="width: 30px;">{{vm.vari[0].OK }}</div></button>
+                <button type="button" class="btn btn-primary" data-dismiss="modal" attr.title="{{vari[0].OK }}"><div class="fixed-length" style="width: 30px;">{{vari[0].OK }}</div></button>
             </div>
         </div>
     </div>

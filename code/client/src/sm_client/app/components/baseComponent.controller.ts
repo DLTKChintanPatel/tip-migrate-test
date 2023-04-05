@@ -30,6 +30,7 @@ import { InterfaceProfileRequestDTO } from '../common/dataservice/dto/interfaceP
 import { InterfaceProfileListResponseDTO } from '../common/dataservice/dto/interfaceProfileListResponseDTO.model';
 import { dateToFrmtDateDetailed, dateToFrmtDateDetailedCorrectHours, frmtDateToDate } from '../utils/dateUtils';
 import { RecordLockingRequestDTO } from '../common/dataservice/dto/recordLockingRequestDTO.model';
+import { ValueChangedEvent } from 'devextreme/ui/check_box';
 
 
 export type StateTransitionInfo = {
@@ -73,8 +74,10 @@ class BaseComponentController {
     private eventQueueServiceSubscriptions: Subscription[];
     supplierRestrictionObj: SupplierRestrictionObj;
     lookUpMap: any;
+    workOrderStatusList: any;
+    workOrderStatusListWithEmptyString: any;
 
-    constructor(public name: string, public dataService: DataService, public uiRouter: UIRouter, 
+    constructor(public name: string, public dataService: DataService, public uiRouter: UIRouter,
         domain: DomainInterface|null, public tipSharedService: TipSharedService) {
         USER.set(this, dataService.getUser());
         this.initialize();
@@ -89,7 +92,7 @@ class BaseComponentController {
         this.rootScope = this.tipSharedService?.rootScope;
         this.eventQueueServiceSubscriptions = [];
         //Added to clear domain on business Unit change
-        this.userData = dataService.getUser().getUserData();
+        this.userData = dataService.getUser() ? dataService.getUser().getUserData() : null;
         if (domain) {
             if (this.userData) {
                 if(domain.shouldClear(this.userData)) {
@@ -479,7 +482,7 @@ class BaseComponentController {
     }
 /**
  * @deprecated
- * 
+ *
  * Try to use the util method instead
  */
     isNullOrEmptyZeroAsNotNull(field) {
@@ -854,8 +857,55 @@ class BaseComponentController {
         return keyValuePair;
     }
 
-    cleanHelpTimer(timer) {
-        clearTimeout(timer);
+    cleanHelpTimer(timer?: any) {
+        // clearTimeout(timer);
+        /**
+         * this function was added here under TWJ-7891
+         * the original definition was in components.controller.js
+         * we are currently not sure where the "timer" is actually being initialized
+         * commented the function call to avoid unwanted behavior
+         */
+    }
+    openHelpInfo(helpId?: string, self_?: any) {
+        /**
+         * this function was originally defined in component.controller.js
+         * but has been commented out three years ago.
+         * currently we are not sure about its required functionality
+         */
+    }
+    /**
+     * Following function handles the DX-Check-Box events
+     * and toggles to the appropriate value/state.
+     ** this function was previously defined in component.controller.js
+     * @param {*} e - value changed event
+     */
+    checkBoxToggled(e: any) { //ValueChangedEvent
+        $log.info(e);
+        if (e.value == undefined || !e.event) {
+            /**
+             * Return - in this case, else we get into a loop
+             *  and go out of stack.
+             */
+            return;
+        }
+        if (e.previousValue) {
+            /** Handles the case when the previous value is true */
+            ($("#" + e.element.context.id) as any).dxCheckBox({
+                "value": false
+            });
+        } else {
+            if (e.previousValue === false) {
+                /** Handles the case when the previous value is defined and is false */
+                ($("#" + e.element.context.id) as any).dxCheckBox({
+                    "value": undefined
+                });
+            } else {
+                /** Handles the case when the previous value is undefined */
+                ($("#" + e.element.context.id) as any).dxCheckBox({
+                    "value": true
+                });
+            }
+        }
     }
 
     setVisibility(gridContainer, dataField, shouldDisplay) {
@@ -902,7 +952,7 @@ class BaseComponentController {
     }
 
     /**
-     *  @deprecated 
+     *  @deprecated
      * Instead use the util method
     */
     isNullOrUndefined(field) {
@@ -910,7 +960,7 @@ class BaseComponentController {
     }
 
     /**
-     *  @deprecated 
+     *  @deprecated
      * Instead use the util method
     */
     isNullOrEmpty(field) {
@@ -1177,7 +1227,7 @@ class BaseComponentController {
     }
 
     // Record Lock
-    
+
 
     fetchRecordLockStatus(sn, moduleCode) {
         let params = {
@@ -1429,7 +1479,7 @@ class BaseComponentController {
     }
 
     getBUIntegratedInterfaceInfo(mrpType: string): Promise<boolean> {
-     
+
         if (!this.userData.interfaceProfileListForCurrentBU) {
             let response = this.getBUIntegratedInterfaceInfoFromDBPromise();
             return  firstValueFrom(response).then(data => {
@@ -1724,6 +1774,11 @@ class BaseComponentController {
         }
     }
 
+    setMegaColor(color) {
+        let root = document.querySelector(':root');
+        //root.style.setProperty('--mega-color', color);
+    }
+
     updateRecordLockWithNewSession(moduleCode: string, lockSn: number, {
         updateMethod,
         messageDialogBoxService
@@ -1781,6 +1836,50 @@ class BaseComponentController {
             argValue = finalData;
         }
         return argValue;
+    }
+
+    initializeWorkOrderStatuseLists() {
+        this.workOrderStatusList = [
+            {
+                "key":     "REL",
+                "display": this.vari[0].RELEASED
+            },
+            {
+                "key":     "WIP",
+                "display": this.vari[0].STARTED
+            },
+            {
+                "key":     "CLS",
+                "display": this.vari[0].CANCELLED
+            },
+            {
+                "key":     "CMP",
+                "display": this.vari[0].COMPLETE
+            }
+        ];
+
+        this.workOrderStatusListWithEmptyString = [
+            {
+                "key":     "",
+                "display": ""
+            },
+            {
+                "key":     "REL",
+                "display": this.vari[0].RELEASED
+            },
+            {
+                "key":     "WIP",
+                "display": this.vari[0].STARTED
+            },
+            {
+                "key":     "CLS",
+                "display": this.vari[0].CANCELLED
+            },
+            {
+                "key":     "CMP",
+                "display": this.vari[0].COMPLETE
+            }
+        ];
     }
 
 }

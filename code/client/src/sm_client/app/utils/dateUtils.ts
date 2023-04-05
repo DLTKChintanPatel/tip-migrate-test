@@ -3,7 +3,7 @@ import moment from "moment";
 /** Convert string date into javascript object */
 export function frmtDateToDate(strDate, ignoreSeconds?: boolean) {
     if (strDate) {
-        let date = new Date(strDate);
+        let date = getNewDate(strDate);
         if (ignoreSeconds) {
             date.setSeconds(0);
         }
@@ -16,7 +16,7 @@ export function frmtDateToDate(strDate, ignoreSeconds?: boolean) {
 /** Convert string date into javascript object without time*/
 export function frmtDateToDateWithoutTime(strDate) {
     if (strDate) {
-        let date = new Date(strDate);
+        let date = getNewDate(strDate);
         date.setHours(0, 0, 0, 0);
         return date;
     } else {
@@ -27,7 +27,7 @@ export function frmtDateToDateWithoutTime(strDate) {
 /** Convert date object into mm/dd/yyyy format */
 export function dateToFrmtDate(dateObj) {
     if (dateObj) {
-        let date = new Date(dateObj);
+        let date = getNewDate(dateObj);
         return moment(date).format("MM/DD/YYYY")
     } else {
         return null;
@@ -37,7 +37,7 @@ export function dateToFrmtDate(dateObj) {
 //Convert date object into yyyy-mm-dd
 export function dateToFrmtDateYyyyMmDd(dateObj) {
     if (dateObj) {
-        let date = new Date(dateObj);
+        let date = getNewDate(dateObj);
         
         return moment(date).format("YYYY-MM-DD")
     } else {
@@ -48,7 +48,7 @@ export function dateToFrmtDateYyyyMmDd(dateObj) {
 //Convert date object into detailed date string (mm/dd/yyy hh:mm:ss am/pm)
 export function dateToFrmtDateDetailed(dateObj) {
     if (dateObj) {
-        let date = new Date(dateObj);
+        let date = getNewDate(dateObj);
         return moment(date).format("MM/DD/YYYY hh:mm:ss a");
     }
     return null;
@@ -65,7 +65,7 @@ export function dateToFrmtDateDetailedCorrectHours(dateObj) {
 //Convert date object into detailed date string (mm/dd/yyy HH:mm:ss)
 export function dateToFrmtDateDetailedWithoutAmPm(dateObj, includeMilliSeconds?: boolean) {
     if (dateObj) {
-        let date = new Date(dateObj);
+        let date = getNewDate(dateObj);
         let format = "MM/DD/YYYY HH:mm:ss";
         if(includeMilliSeconds) {
             format += ".SSS"
@@ -89,4 +89,11 @@ export function frmtDateDetailedToDate(dateObj, ignoreMilliSeconds?: boolean) {
     } else {
         return null;
     }
+}
+
+export function getNewDate(dateObj) {
+    if (typeof dateObj === 'string') {
+        return new Date(dateObj.replace(/-/g, '\/').replace(/T.+/, ''));
+    }
+    return new Date(dateObj);
 }

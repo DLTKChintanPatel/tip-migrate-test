@@ -2,9 +2,8 @@
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
-import { saveAttachmentBars, cancelAttachmentBars } from '../attachmentBar/attachmentBar'; // Use Migrated function
 
-import { Component, OnDestroy, OnInit, ViewChild, AfterViewInit, ElementRef } from '@angular/core';
+import { Component, OnDestroy, OnInit, ViewChild, AfterViewInit, ElementRef, ViewChildren, QueryList } from '@angular/core';
 import { IpInspectCommonController } from './ipInspectCommon.controller';
 import { TipSharedService } from '../../sharedTools/tipSharedService.service';
 import { IpInspectDomain } from './ipInspect.domain';
@@ -18,16 +17,15 @@ import { TipGridColumn, TipGridConfig } from '../tipBasicComponents/grid/grid.ty
 import { IpTypeParamsDomain } from '../ipInspectAdministration/ipTypeParams/ipTypeParams.domain';
 import { GridComponent, getGridInstance, gridGetRowIndexByKey, gridDeleteRow, gridSaveEditData } from '../tipBasicComponents/grid/grid.component';
 import { uiLayoutUtils } from "src/sm_client/app/utils/uiLayoutUtils";
-import { TipAttachmentSettings } from '../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
+import { TipAttachmentBarComponent } from '../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
 import { showModal, hideModal } from 'src/sm_client/app/utils/htmlComponentUtils';
-import { dateToFrmtDateDetailed, frmtDateToDate, frmtDateToDateWithoutTime } from 'src/sm_client/app/utils/dateUtils';
+import { dateToFrmtDateDetailed, frmtDateToDate } from 'src/sm_client/app/utils/dateUtils';
 import { buildfailedOpCode, sortSerialNum } from '../../utils/tipUtils';
 import { TipZoomMemoFormComponent } from '../common/tipZoomMemoForm/tipZoomMemoForm.component';
 import { firstValueFrom } from '../../utils/observableUtils';
-import { isNullOrEmpty, isNullOrEmptyString, isNullOrUndefined } from '../../utils/objectUtils';
+import { isNullOrEmpty, objectIsEmpty } from '../../utils/objectUtils';
 import { TipTwoPaneFormComponent } from '../common/tipTwoPaneForm/tipTwoPaneForm.component';
 import { ProcessFindFormComponent } from '../common/findFormAngular/processFindForm/processFindForm.component';
-import { LazyLoadedChildHelper } from '../../sharedTools/LazyLoadedChildHelper';
 import { PartNumberFindFormComponent } from '../common/findFormAngular/partNumberFindForm/partNumberFindForm.component';
 import { FactoryFindFormComponent } from '../common/findFormAngular/factoryFindForm/factoryFindForm.component';
 import { LocationFindFormComponent } from '../common/findFormAngular/locationFindForm/locationFindForm.component';
@@ -40,23 +38,20 @@ import { OperationFindFormComponent } from '../common/findFormAngular/operationF
 import { WorkCenterFindFormComponent } from '../common/findFormAngular/workCenterFindForm/workCenterFindForm.component';
 import { ProgramFindFormComponent } from '../common/findFormAngular/programFindForm/programFindForm.component';
 import { ContractFindFormComponent } from '../common/findFormAngular/contractFindForm/contractFindForm.component';
-import { AttachmentCopyRequestDTO } from '../../common/dataservice/dto/attachmentCopyRequestDTO.model';
 import { getSerialsFromFile } from '../../utils/fileReadUtils';
 import { NcCustomElementDataDTO } from '../../common/dataservice/dto/ncCustomElementDataDTO.model';
 import { IpFirstReceipt } from '../../common/dataservice/domain/ipFirstReceipt.model';
 import { TipDownloadFileComponent } from '../tipBasicComponents/tip-download-file/tip-download-file.component';
 import DataSource from 'devextreme/data/data_source';
-import { IpSkipLot } from '../../common/dataservice/domain/ipSkipLot.model';
 import { NcWorkFlowHoldStatusPromptComponent } from '../tipCommonComponents/nc-work-flow-hold-status-prompt/nc-work-flow-hold-status-prompt.component';
 import { StepOrderFindFormComponent } from '../common/findFormAngular/stepOrderFindForm/stepOrderFindForm.component';
 import { TipEmailReportComponent } from '../tipBasicComponents/tip-email-report/tip-email-report.component';
 import { ItemMasterControlFindFormComponent } from '../common/findFormAngular/itemMasterControlForm/itemMasterControlForm.component';
 import { TipSfeClockComponent } from '../common/tipSfeClockAngular/tipSfeClock.component';
-import { CustomElementGetRequestDTO } from '../../common/dataservice/dto/customElementGetRequestDTO.model';
-import { IpCustomDataGetRequestDTO } from '../../common/dataservice/dto/ipCustomDataGetRequestDTO.model';
 import { pwAdminRequestDTO } from '../../common/dataservice/dto/pwAdminRequestDTO.model';
 import { IpReverseRequestDTO } from '../../common/dataservice/dto/ipReverseRequestDTO.model';
 import { IpModifyKeyDataRequestDTO } from '../../common/dataservice/dto/ipModifyKeyDataRequestDTO.model';
+import { TipQaUiComponent } from '../tipBasicComponents/tip-qa-ui/tip-qa-ui.component';
 @Component({
 	selector: 'ip-inspect',
 	templateUrl: './ipInspect.html'
@@ -123,6 +118,7 @@ export class IpInspectComponent extends IpInspectCommonController  implements On
     firstKeyResultLoad: boolean;
     keyDataMapSource: DataSource;
     keyDataGridConfig: TipGridConfig<any>;
+    ipTabUrlMap: Map<string, string> = new Map();
 
 
     @ViewChild('historyModal') historyModal: ElementRef;
@@ -206,6 +202,7 @@ export class IpInspectComponent extends IpInspectCommonController  implements On
     @ViewChild(TipSfeClockComponent) set tipSfeClockInit(element: TipSfeClockComponent) {
         this.domain.tipSfeClockComponent.componentSetter(element);
     }
+    @ViewChildren(TipQaUiComponent) localCreateElementComponentList!: QueryList<TipQaUiComponent>;
     assigned: string[];
 
 
@@ -218,6 +215,7 @@ export class IpInspectComponent extends IpInspectCommonController  implements On
         this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
         this.uiRouter = tipSharedService.uiRouter;
         this.stateInfoService = tipSharedService.stateInfoService;
+        this.updateIpTabUrls();
     }
 
     ngOnInit(): void {
@@ -236,7 +234,10 @@ export class IpInspectComponent extends IpInspectCommonController  implements On
         this.savingNewIpRecord = false;
         this.findFormLoaded = {};
         this.domain.isShopFloorIP = ( this.stateInfoService.getCurrentState().includes( 'shopfloorexecution' ) );
-        this.domain.IPAccess = this.isDisabledFromSFE() ? 'V' : lodash.get(this, 'userData.menuAccessMap.IPfrmIpInspect4.accessType');
+        if (this.domain.isShopFloorIP) {
+            this.updateIpTabUrls(true);
+        }
+        this.domain.IPAccess = lodash.get(this, 'userData.menuAccessMap.IPfrmIpInspect4.accessType');
         this.disableIncludeInspectionCriteria = false;
         this.disableIncludeDetailedManagementResult = false;
         this.disableMeasurements = false;
@@ -332,6 +333,7 @@ export class IpInspectComponent extends IpInspectCommonController  implements On
         this.domain.ipCreateModal = this.ipCreateModal;
         this.domain.ipTraceabilityModal = this.ipTraceabilityModal;
         this.domain.ipSkipLotModal = this.ipSkipLotModal;
+        this.domain.createElementComponentList = this.localCreateElementComponentList;
     }
 
     ngOnDestroy(): void {
@@ -347,7 +349,7 @@ export class IpInspectComponent extends IpInspectCommonController  implements On
         //         this.parentScope.createIPInspect();
         //         this.domain.ignoreUrl = true;
         //     }
-        // } else if (this.parentScope && !this.objectIsEmpty(this.userData.userParameters)) {
+        // } else if (this.parentScope && !objectIsEmpty(this.userData.userParameters)) {
         //     this.parentScope.createIPInspect();
         // }
     }
@@ -418,14 +420,14 @@ export class IpInspectComponent extends IpInspectCommonController  implements On
     }
 
     saveIpChanges () {
-        saveAttachmentBars(this.domain.allAttachmentBarSettings).then(() => {
+        TipAttachmentBarComponent.saveAttachmentBars(this.domain.allAttachmentBars).then(() => {
             this.saveFunc = this.saveIpChanges;
             this.domain.dispatchEvent('IP_RECORD_SAVE');
         });
     }
 
     cancelIpChanges () {
-        cancelAttachmentBars(this.domain.allAttachmentBarSettings).then(() => {
+        TipAttachmentBarComponent.cancelAttachmentBars(this.domain.allAttachmentBars).then(() => {
             this.isInitiating = false;
             this.domain.dispatchEvent( 'IP_RECORD_CANCEL' );
         });
@@ -488,6 +490,7 @@ export class IpInspectComponent extends IpInspectCommonController  implements On
                     this.setConditionalAttributes( this.newRec, this.lookUpUIElementById );
                     this.setConditionalValues();
                     this.allCreateAttachmentBarSettings = this.getAllCreateAttachmentBarSettings();
+                    this.allCreateAttachmentBars = this.getAllCreateAttachmentBarComponents();
                     if (from != "faiCheckAdjust") {
                         this.faiCheckAdjust();
                     }
@@ -961,7 +964,7 @@ export class IpInspectComponent extends IpInspectCommonController  implements On
                 this.newRec.typeCode = this.userData.businessUnitObj.ipTypeCodeDefault;
             }
 
-            if (this.userData.userParameters != null && !this.objectIsEmpty(this.userData.userParameters)) {//Autocreate IP
+            if (this.userData.userParameters != null && !objectIsEmpty(this.userData.userParameters)) {//Autocreate IP
                 for (let key in this.userData.userParameters) {
                     if (key == 'serials') {
                         this.newRec.serialList = this.userData.userParameters[key].split(";");
@@ -1368,20 +1371,6 @@ export class IpInspectComponent extends IpInspectCommonController  implements On
         ];
 
         return columns;
-    }
-
-
-
-    fullScreenModal () {
-        if ( ($('pageContent') as any).hasClass( "no-margin" ) ) {
-            ($('stickySidebar') as any).show();
-            ($('shopFloorUiTop') as any).show();
-            ($('pageContent') as any).removeClass( "no-margin" );
-        } else {
-            ($('stickySidebar') as any).hide();
-            ($('shopFloorUiTop') as any).hide();
-            ($('pageContent') as any).addClass( "no-margin" );
-        }
     }
 
 
@@ -1798,7 +1787,7 @@ export class IpInspectComponent extends IpInspectCommonController  implements On
 
     //Initiate IP
     initiateIPModal() {
-        saveAttachmentBars(this.domain.allAttachmentBars).then(() => {
+        TipAttachmentBarComponent.saveAttachmentBars(this.domain.allAttachmentBars).then(() => {
             this.domain.processCodeByOperationStep = null;
             this.inspectionProcessCodeGridData = [];
             this.lockRecord();
@@ -1816,7 +1805,7 @@ export class IpInspectComponent extends IpInspectCommonController  implements On
     }
 
     createIpCancel() {
-        cancelAttachmentBars(this.allCreateAttachmentBarSettings).then(() => {
+        TipAttachmentBarComponent.cancelAttachmentBars(this.allCreateAttachmentBars).then(() => {
             this.isInitiating = false;
         });
     }
@@ -2445,7 +2434,7 @@ export class IpInspectComponent extends IpInspectCommonController  implements On
                     });
                     this.keyDataGridConfig = this.getKeyDataGridConfig();
                     showModal(this.modifyKeyDataModal.nativeElement);
-                } else if (this.objectIsEmpty(data) || (data.isLocked && data.lockedBy != this.userData.loginId)) {
+                } else if (objectIsEmpty(data) || (data.isLocked && data.lockedBy != this.userData.loginId)) {
                     this.messageDialogBoxService.show("UNABLE_TO_GET_LOCK", this.enums.MESSAGE_DIALOG_BOX.OK);
                 }
             });
@@ -2553,4 +2542,11 @@ export class IpInspectComponent extends IpInspectCommonController  implements On
         }
     }
 
- }
+    updateIpTabUrls(fromSfe: boolean = false): void {
+        this.ipTabUrlMap.set("ipListing", fromSfe ? "app.shopfloorexecution.sfeipinspect.sfeipinspectlist" : "app.ipinspect.ipinspectlist"); 
+        this.ipTabUrlMap.set("ipIdentification", fromSfe ? "app.shopfloorexecution.sfeipinspect.sfeipinspectident" : "app.ipinspect.ipinspectident"); 
+        this.ipTabUrlMap.set("ipInspection", fromSfe ? "app.shopfloorexecution.sfeipinspect.sfeipinspectinspect" : "app.ipinspect.ipinspectinspect"); 
+        this.ipTabUrlMap.set("ipResult", fromSfe ? "app.shopfloorexecution.sfeipinspect.sfeipinspectresult" : "app.ipinspect.ipinspectresult"); 
+    }
+
+}

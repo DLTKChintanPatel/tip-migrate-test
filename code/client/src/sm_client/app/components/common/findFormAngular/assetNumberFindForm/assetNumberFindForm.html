@@ -76,6 +76,18 @@
                         </span>
                     </div>
                 </div>
+                <div class="row margin-btn-rows" ng-if="!vm.isForTransfer">
+                    <div class="col-sm-3">
+                        <label>{{lang.LOCATION_CODE}}</label>
+                    </div>
+                    <div class="col-sm-9 input-group add-on">
+                        <input type="text" capitalize="true" class="form-control" [(ngModel)]="findFormData.locationCode"  name="none" autocomplete="off"/>
+                        <span class="form-control-feedback" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);"
+                            (click)="openLocationFindForm()">
+                            <i class="fa fa-ellipsis-v"></i>
+                        </span>
+                    </div>
+                </div>
                 <div class="row margin-btn-rows" *ngIf="!isForTransfer">
                     <div class="col-sm-3">
                         <label>{{lang.STOCK_ROOM_LOCATION}}</label>
