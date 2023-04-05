@@ -214,6 +214,8 @@ export class WorkOrderStepRelationComponent extends WorkInstructionCommonControl
                 "dataField":    'operationStatus',
                 "caption":      lang.OPERATION_STATUS,
                 "cellTemplate": function (container, options) {
+                    self.checkAndAddReadOnlyToCellTemplate(self, container, options, false);
+                    container = $(container);
                     if (options.data.operationStatus == "W") {
                         if (options.data.launchExternalType == "P") {
                             container.addClass('tip-light-gray-background');
@@ -225,7 +227,6 @@ export class WorkOrderStepRelationComponent extends WorkInstructionCommonControl
                     } else if (options.data.operationStatus == "S") {
                         container.addClass('tip-yellow-background');
                     }
-                    self.checkAndAddReadOnlyToCellTemplate(self, container, options, false);
                     if (options.data.operationStatus  && options.data.operationStatus == "W") {
                         if (options.data.launchExternalType == "P") {
                             container[0].innerText = lang.PARENT_OPERATION;
@@ -1080,7 +1081,7 @@ export class WorkOrderStepRelationComponent extends WorkInstructionCommonControl
                         container.append(options.data.alternateGrp);
                         let additionalCondition = (self.domain.workInstructions.selectedWo.planNumber !== 0 && options.data.altOperation !== 'Y')
                             || self.domain.workInstructions.selectedWo.planNumber === 0;
-                        self.checkAndAddReadOnlyToCellTemplate(self, container, options, additionalCondition);
+                        //self.checkAndAddReadOnlyToCellTemplate(self, container, options, additionalCondition);
                     };
                 }
                 if (col.dataField === 'opControlOsp') {
@@ -1216,8 +1217,13 @@ export class WorkOrderStepRelationComponent extends WorkInstructionCommonControl
         if (!self.canEditOpStep(self, options.data) || additionalCondition) {
             container.classList.addClass('readonly');
         } else {
-            container.classList.removeClass('readonly');
+            container.classList.remove('readonly');
         }
+    }
+
+    
+    showFindFormEllipses(options: any): boolean {
+        return options.data.businessUnit == this.userData.businessUnit && !this.isScreenReadOnly
     }
 
     openOperationFindForm(index) {

@@ -10,12 +10,14 @@ import { WorkOrderStepWorkOrderApprovalModule } from "./workOrderStepWorkOrderAp
 import { WorkOrderStepSpecificInstructionsModule } from "./workOrderStepSpecificInstructions/workOrderStepSpecificInstructions.module";
 import {WorkOrderStepSpecificCriteriaModule } from "./workOrderStepSpecificCriteria/workOrderStepSpecificCriteria.module";
 import { TipAttachmentBarModule } from "../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.module";
+import { AngularSplitModule } from "angular-split";
 
 @NgModule({
     imports: [
       CommonModule,
       FormsModule,
       GridModule,
+      AngularSplitModule,
       //child modules
       WorkOrderStepWorkOrderApprovalModule,
       WorkOrderStepSpecificInstructionsModule,

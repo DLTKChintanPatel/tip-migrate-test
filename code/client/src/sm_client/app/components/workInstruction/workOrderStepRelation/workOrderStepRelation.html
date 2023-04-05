@@ -13,7 +13,8 @@
         </button>
     </div>
 </div>
-
+<as-split direction="horizontal">
+    <as-split-area minSize="10" [order]="0">
 <!-- <tip-splitter orientation="horizontal" pagescope="vm" id="workOrderStepSplitter" after-drag="afterSplitterDrag()"> -->
     <!-- <tip-pane min-size="0"> -->
         <div id="operationStepsView" style="height:100%;z-index: 1;overflow-x: hidden;transition: 0.5s;">
@@ -100,8 +101,10 @@
                 </div>
             </div>
         </div>
+    </as-split-area>
     <!-- </tip-pane>
     <tip-pane min-size="10"> -->
+    <as-split-area minSize="10" [order]="2">
         <div class="Header-drawable-wrapper">
             <ul class="nav nav-tabs" role="tablist">
                 <li id="workInstructionSpecificInstructions" role="presentation" uiSrefActive="{'active': 'app.workinstruction.workordersteprelation.workorderstepspecificinstructions.**'}" style="max-width:18em">
@@ -121,8 +124,10 @@
             </ul>
             <ui-view></ui-view>
         </div>
+    </as-split-area>
    <!-- </tip-pane> -->
 <!-- </tip-splitter> -->
+</as-split>
 
 
 <!-- General routing Warning -->

@@ -169,33 +169,33 @@
     <div class="row"> 
         <div class="col-sm-12">
             <ul class="nav nav-tabs" role="tablist">
-                <li id="workInstructionQuery" role="presentation" uiSref-active="active" style="max-width:18em">
+                <li id="workInstructionQuery" role="presentation" uiSrefActive="active" style="max-width:18em">
                     <a id="sfe_workinstruction_query" attr.title="{{vari[0].QUERY}}" class="inner_tab wrap-lablel" uiSref="app.workinstruction.workinstructionquery"
                         aria-controls="tab_disposition" role="tab">
                         {{vari[0].QUERY}}
                     </a>
                 </li>
-                <li id="workInstructionList" role="presentation" uiSref-active="active" style="max-width:18em">
+                <li id="workInstructionList" role="presentation" uiSrefActive="active" style="max-width:18em">
                     <a id="sfe_workinstruction_list" attr.title="{{vari[0].LIST}}" class="inner_tab wrap-lablel" uiSref="app.workinstruction.workinstructionlist"
                         aria-controls="tab_disposition" role="tab">
                         {{vari[0].LIST}}
                     </a>
                 </li>
-                <li id="workInstructionOperationStepRelation" role="presentation" uiSref-active="{'active': 'app.workinstruction.workinstructionsteprelation.workinstructionstepspecificinstructions.**'}" style="max-width:18em" [hidden]="domain.workInstructions.queryType != 'routing'">
+                <li id="workInstructionOperationStepRelation" role="presentation" uiSrefActive="{'active': 'app.workinstruction.workinstructionsteprelation.workinstructionstepspecificinstructions.**'}" style="max-width:18em" [hidden]="domain.workInstructions.queryType != 'routing'">
                     <a id="sfe_workinstruction_operationsteprelation" attr.title="{{vari[0].OPERATION_STEP_RELATION}}" class="inner_tab wrap-lablel" uiSref="app.workinstruction.workinstructionsteprelation.workinstructionstepspecificinstructions.workinstructionstepspecificinstructionslist"
                         aria-controls="tab_disposition"
                         role="tab">
                         {{vari[0].WORK_INSTRUCTIONS}}
                     </a>
                 </li>
-                <li id="workOrderOperationStepRelation" role="presentation" uiSref-active="{'active': 'app.workinstruction.workordersteprelation.workorderstepspecificinstructions.**'}" style="max-width:18em" [hidden]="domain.workInstructions.queryType != 'workOrder'">
+                <li id="workOrderOperationStepRelation" role="presentation" uiSrefActive="{'active': 'app.workinstruction.workordersteprelation.workorderstepspecificinstructions.**'}" style="max-width:18em" [hidden]="domain.workInstructions.queryType != 'workOrder'">
                     <a id="sfe_workorder_operationsteprelation" attr.title="'Work Order Operation Step Relation'" class="inner_tab wrap-lablel" uiSref="app.workinstruction.workordersteprelation.workorderstepspecificinstructions.workorderstepspecificinstructionslist"
                         aria-controls="tab_disposition"
                         role="tab">
                         {{vari[0].WORK_INSTRUCTIONS}}
                     </a> 
                 </li>
-                <li id="workOrderApproval" role="presentation" uiSref-active="active" style="max-width:18em" [hidden]="domain.workInstructions.disallowApprove">
+                <li id="workOrderApproval" role="presentation" uiSrefActive="active" style="max-width:18em" [hidden]="domain.workInstructions.disallowApprove">
                     <a id="sfe_workinstruction_workorderapproval" attr.title="{{vari[0].WORK_ORDER_APPROVAL}}" class="inner_tab wrap-lablel" uiSref="app.workinstruction.workorderapproval"
                        aria-controls="tab_disposition"
                        role="tab">

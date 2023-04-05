@@ -130,7 +130,7 @@ export class WorkInstructionCommonController extends  BaseComponentController  {
     }
 
     getSpecificInstructionList (selectedOpStep) {
-        if (this.objectIsEmpty(selectedOpStep)) {
+        if (selectedOpStep == null || this.objectIsEmpty(selectedOpStep)) {
             return;
         }
         this.clearSpecificInstructionDomain();
