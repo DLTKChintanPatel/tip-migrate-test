@@ -101,7 +101,7 @@ export class RskListComponent extends RiskManagementCommonController implements 
         if (this.vari) {
             this.rskListGridConfig = this.getListGridConfig(this.vari);
         } else {
-            this.tipSharedService.rootScope.$on('LANGUAGE_READY', () => {
+            this.subscribeToEventQueueService(this.tipSharedService.appDomain, 'LANGUAGE_READY', () => {
                 this.vari = this.tipSharedService.angularDataService.returnLanguage();
                 this.rskListGridConfig = this.getListGridConfig(this.vari);
             });

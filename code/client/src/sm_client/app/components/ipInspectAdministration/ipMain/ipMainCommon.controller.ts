@@ -115,7 +115,7 @@ export class IpMainCommonController extends BaseComponentController {
     }
 
     deleteIP(): void {
-        this.tipSharedService.messageDialogBoxAngularService.show(this.vari[0].DELETE_RECORD_CONFIRM, this.enums.MESSAGE_DIALOG_BOX.YESNO).then((result) => {
+        this.tipSharedService.messageDialogBoxService.show(this.vari[0].DELETE_RECORD_CONFIRM, this.enums.MESSAGE_DIALOG_BOX.YESNO).then((result) => {
             if (result == this.enums.MESSAGE_DIALOG_BOX.YES) {
                 this.deleteOrReactivateIP();
             }
@@ -129,7 +129,7 @@ export class IpMainCommonController extends BaseComponentController {
         };
         this.ipMainService.deleteIpRecord(params).subscribe(data => {
             if (data.message) {
-                this.tipSharedService.messageDialogBoxAngularService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
+                this.tipSharedService.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
                 this.removeFromGrid();
             }
@@ -176,7 +176,7 @@ export class IpMainCommonController extends BaseComponentController {
         this.ipMainService.getIPTypeList().subscribe(data => {
             if (data.message) {
                 let warningMessage = this.getVariMessage(data.message);
-                this.tipSharedService.messageDialogBoxAngularService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
                 this.domain.ipTypes = data.types;
             }
@@ -192,7 +192,7 @@ export class IpMainCommonController extends BaseComponentController {
             this.ipMainService.getIpInspectionDetails(params).subscribe(data => {
                 if (data.message) {
                     let warningMessage = this.getVariMessage(data.message);
-                    this.tipSharedService.messageDialogBoxAngularService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                    this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
                     this.domain.inspectDetails = data as IPInspectionResponseDTO;
 
@@ -229,7 +229,7 @@ export class IpMainCommonController extends BaseComponentController {
             this.ipMainService.getWorkOrderSerialList(params).subscribe(data => {
                 if (data.message) {
                     let warningMessage = this.getVariMessage(data.message);
-                    this.tipSharedService.messageDialogBoxAngularService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                    this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
                     this.scrapStatusBySerial = data.serialList;
                     this.domain.serialNumbers = Object.keys(data.serialList);
@@ -241,7 +241,7 @@ export class IpMainCommonController extends BaseComponentController {
     reverseIP(): void {
         if (this.domain.inspectDetails.ipRec && this.domain.inspectDetails.ipRec.ipRecordPk) {
             if (this.domain.inspectDetails.ipRec.inspStatus == "C") {
-                this.tipSharedService.messageDialogBoxAngularService.show("DO_YOU_WANT_TO_REVERSE_IP_TO_A_STARTED_STATUS", this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
+                this.tipSharedService.messageDialogBoxService.show("DO_YOU_WANT_TO_REVERSE_IP_TO_A_STARTED_STATUS", this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
                     if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                         this.statusChange("S");
                     }
@@ -250,11 +250,11 @@ export class IpMainCommonController extends BaseComponentController {
             } else if (this.domain.inspectDetails.ipRec.inspStatus == "S") {
                 if (this.domain.inspectDetails.ipRec.qtyAccepted > 0 || this.domain.inspectDetails.ipRec.qtyScrap > 0 || this.domain.inspectDetails.ipRec.qtyMrb > 0) {
                     let warningMessage = this.vari[0].QUANTITY_OPEN_MUST_BE_EQUAL_TO_INSPECTION_QTY;
-                    this.tipSharedService.messageDialogBoxAngularService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                    this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                     return;
                 } else if (this.domain.inspectDetails.ipRec.qtyAccepted == 0 && this.domain.inspectDetails.ipRec.qtyScrap == 0 && this.domain.inspectDetails.ipRec.qtyMrb == 0) {
                     let warningMessage = this.vari[0].REVERSE_TO_W_WARNING;
-                    this.tipSharedService.messageDialogBoxAngularService.show("REVERSE_TO_W_WARNING", this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
+                    this.tipSharedService.messageDialogBoxService.show("REVERSE_TO_W_WARNING", this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
                         if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                             this.statusChange("W");
                         }
@@ -275,7 +275,7 @@ export class IpMainCommonController extends BaseComponentController {
             this.ipMainService.reverseInspectionRecord(params).subscribe(data =>{
                 if (data.message) {
                     let warningMessage = data.message;
-                    this.tipSharedService.messageDialogBoxAngularService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                    this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
                     if (this.tipSharedService.uiRouter.stateService.current.name.includes("shopfloorexecution.sfeipinspect")) {
                         this.tipSharedService.uiRouter.stateService.go( "app.shopfloorexecution.sfeipinspect.sfeipinspectident", {},  { "reload": 'app.shopfloorexecution.sfeipinspect.sfeipinspectident' } );

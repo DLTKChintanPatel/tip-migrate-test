@@ -108,7 +108,7 @@ export default class IpDefaultCriteria extends BaseComponentController implement
         this.initAttachmentBars();
         this.activate();
 
-        tipSharedService.rootScope.$on('UPDATE_LANG', () => {
+        this.subscribeToEventQueueService(tipSharedService.appDomain, 'UPDATE_LANG', () => {
             this.vari = this.dataService.returnLanguage();
         });
 

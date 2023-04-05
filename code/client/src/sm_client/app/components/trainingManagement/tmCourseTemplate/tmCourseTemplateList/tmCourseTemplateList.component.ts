@@ -73,7 +73,7 @@ export class TmCourseTemplateList extends TmCourseTemplateCommonController imple
         if ( this.vari ) {
             this.tmCourseTemplateGridConfig = this.getListGridConfig();
         } else {
-            this.tipSharedService.rootScope.$on( 'LANGUAGE_READY', () => {
+            this.subscribeToEventQueueService(this.tipSharedService.appDomain, 'LANGUAGE_READY', () => {
                 this.vari = this.dataService.returnLanguage();
                 this.tmCourseTemplateGridConfig = this.getListGridConfig();
             } );

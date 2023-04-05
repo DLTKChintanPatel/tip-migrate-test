@@ -92,7 +92,7 @@ export class NcActionHistoryComponent extends NonconformanceCommonController imp
         if (this.vari) {
             this.ncActionHistoryGridConfig = this.getActionHistoryGridConfig();
         } else {
-            this.tipSharedService.rootScope.$on('LANGUAGE_READY', () => {
+            this.subscribeToEventQueueService(this.tipSharedService.appDomain, 'LANGUAGE_READY', () => {
                 this.vari = this.tipSharedService.angularDataService.returnLanguage();
                 this.ncActionHistoryGridConfig = this.getActionHistoryGridConfig();
             });

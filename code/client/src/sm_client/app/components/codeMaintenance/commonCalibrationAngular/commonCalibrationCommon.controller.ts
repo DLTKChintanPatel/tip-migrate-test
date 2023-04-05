@@ -10,6 +10,6 @@ export class CommonCalibrationCommonController extends BaseComponentController {
     }
 
     showWarningMessage(msg: string, decision: string) {
-        return this.tipSharedService.messageDialogBoxAngularService.show(this.getVariMessage(msg), decision);
+        return this.tipSharedService.messageDialogBoxService.show(this.getVariMessage(msg), decision);
     }
 }

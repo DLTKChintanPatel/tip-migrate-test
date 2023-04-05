@@ -132,13 +132,13 @@ export class SfeQueryBuilderComponent extends BaseComponentController implements
         if (this.vari) {
             this.initData();
         } else {
-            this.tipSharedService.rootScope.$on('LANGUAGE_READY', () => {
+            this.subscribeToEventQueueService(this.tipSharedService.appDomain, 'LANGUAGE_READY', () => {
                 this.vari = this.dataService.returnLanguage();
                 this.initData();
             });
         }
 
-        this.tipSharedService.rootScope.$on('UPDATE_LANG', () => {
+        this.subscribeToEventQueueService(this.tipSharedService.appDomain, 'UPDATE_LANG', () => {
             this.vari = this.dataService.returnLanguage();
             this.lang = this.vari[0];
             this.initData();

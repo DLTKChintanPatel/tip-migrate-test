@@ -268,7 +268,7 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
         }
 
         this.partNumberMRUValues = this.tipSharedService.dataService.getMRUList("partNumberMRU");
-		this.tipSharedService.rootScope.$on('UPDATE_LANG', () => {
+		this.subscribeToEventQueueService(this.tipSharedService.appDomain, 'UPDATE_LANG', () => {
             this.vari = this.tipSharedService.angularDataService.returnLanguage();
         });
 		this.subscribeToEventQueueService(this.domain, "CUSTOM_DATE_TIME_MODIFIED", () => {
@@ -288,11 +288,11 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
             this.domain.clearProcessReportTypeLists();
         }
 
-        this.tipSharedService.rootScope.$on('UPDATE_LANG', () => {
+        this.subscribeToEventQueueService(this.tipSharedService.appDomain, 'UPDATE_LANG', () => {
             this.vari = this.tipSharedService.angularDataService.returnLanguage();
         });
 
-        this.tipSharedService.rootScope.$on('CUSTOM_DATE_TIME_MODIFIED', () => {
+        this.subscribeToEventQueueService(this.tipSharedService.appDomain, 'CUSTOM_DATE_TIME_MODIFIED', () => {
             this.dataModified();
         });
     }

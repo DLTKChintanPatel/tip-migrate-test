@@ -180,7 +180,7 @@ export class NcTaskPlanComponent extends NonconformanceCommonController implemen
 		if (this.vari) {
             this.activate();
         } else {
-            this.tipSharedService.rootScope.$on('LANGUAGE_READY', () => {
+            this.subscribeToEventQueueService(this.tipSharedService.appDomain, 'LANGUAGE_READY', () => {
                 this.vari = this.tipSharedService.angularDataService.returnLanguage();
                 this.activate();
             });

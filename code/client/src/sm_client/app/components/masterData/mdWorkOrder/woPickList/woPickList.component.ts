@@ -64,7 +64,7 @@ export class WOPickListComponent extends MdWorkOrderCommonController implements 
         if ( this.vari ) {
             this.woPickListGridConfig = this.listGetGridConfig( );
         } else {
-            this.tipSharedService.rootScope.$on( 'LANGUAGE_READY', () => {
+            this.subscribeToEventQueueService(this.tipSharedService.appDomain,  'LANGUAGE_READY', () => {
                 this.vari = this.dataService.returnLanguage();
                 this.woPickListGridConfig = this.listGetGridConfig();
             } );

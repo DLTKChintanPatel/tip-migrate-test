@@ -23,7 +23,7 @@ export class ApprovalGroupCommonController extends BaseComponentController {
 
     super.activate();
 
-    this.tipSharedService.rootScope.$on('UPDATE_LANG', (event, arg) => {
+    this.subscribeToEventQueueService(this.tipSharedService.appDomain, 'UPDATE_LANG', () => {
         this.vari = this.dataService.returnLanguage();
     });
    }

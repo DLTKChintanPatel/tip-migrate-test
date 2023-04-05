@@ -12,7 +12,7 @@ import { map } from 'rxjs/operators';
 import { TipAttachmentSettings } from '../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { SrCategoryRequestDTO } from 'src/sm_client/app/common/dataservice/dto/srCategoryRequestDTO.model';
-import { MessageDialogBoxAngularService } from '../../messageDialogBoxAngular/messageDialogBoxAngular.service';
+import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
 import dxDataGrid, { Column, Row } from 'devextreme/ui/data_grid';
 import { BaseSupplierHistoryListResponseDTO } from 'src/sm_client/app/common/dataservice/dto/baseSupplierHistoryListResponseDTO.model';
 import { firstValueFrom } from 'src/sm_client/app/utils/observableUtils';
@@ -77,7 +77,7 @@ export class SupplierMasterAuditTrailComponent implements OnInit, AfterViewInit 
     @ViewChild('lowerListGrid') lowerListGrid: GridComponent;
     @ViewChild(TipDownloadFileComponent) tipDownloadFileComponent: TipDownloadFileComponent;
     angularDataService: AngularDataService;
-    messageDialogBoxAngularService: MessageDialogBoxAngularService
+    messageDialogBoxService: MessageDialogBoxService
     upperListGridContainer: GRID_CONTAINERS_GENERIC_NAMES;
     upperListGenericName: GRID_CONTAINERS_GENERIC_NAMES;
     upperListGridConfig: TipGridConfig<upperListDTO>;
@@ -107,7 +107,7 @@ export class SupplierMasterAuditTrailComponent implements OnInit, AfterViewInit 
     
     constructor(public tipSharedService: TipSharedService) {
         this.angularDataService = tipSharedService.angularDataService;
-        this.messageDialogBoxAngularService = tipSharedService.messageDialogBoxAngularService;
+        this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
     }
 
     ngOnInit(): void {
@@ -392,7 +392,7 @@ export class SupplierMasterAuditTrailComponent implements OnInit, AfterViewInit 
         };
         const data: SrPnCertParamsResponseDTO = await firstValueFrom(this.angularDataService.getPnCertParams(request).pipe(map(response => response.body)));
         if (data.message) {
-            this.messageDialogBoxAngularService.show(this.getVariMessage(data.message), MESSAGE_DIALOG_BOX.OK);
+            this.messageDialogBoxService.show(this.getVariMessage(data.message), MESSAGE_DIALOG_BOX.OK);
             return false;
         } else {
             this.isSkipLotEnabled = (data.useInSkipLot == 'T' && data.skipLotUseSupplier == 'T') ? true : false;
@@ -407,7 +407,7 @@ export class SupplierMasterAuditTrailComponent implements OnInit, AfterViewInit 
         };
         const data: BaseSupplierHistoryListResponseDTO = await firstValueFrom(this.angularDataService.getSupplierAuditList(params));
         if (data.message) {
-            this.messageDialogBoxAngularService.show(this.getVariMessage(data.message), MESSAGE_DIALOG_BOX.OK);
+            this.messageDialogBoxService.show(this.getVariMessage(data.message), MESSAGE_DIALOG_BOX.OK);
             return false;
         } else {
             this.upperListGridData = data.historyRecordList;
@@ -469,7 +469,7 @@ export class SupplierMasterAuditTrailComponent implements OnInit, AfterViewInit 
         }
         const data: BaseSupplierHistoryListResponseDTO = await dataPromise;
         if (data.message) {
-            this.messageDialogBoxAngularService.show(this.getVariMessage(data.message), MESSAGE_DIALOG_BOX.OK);
+            this.messageDialogBoxService.show(this.getVariMessage(data.message), MESSAGE_DIALOG_BOX.OK);
         } else {
             this.lowerListGridData = data.historyRecordList;
             this.currentSelectedLowerRow = this.lowerListGridData[0];

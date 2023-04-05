@@ -93,7 +93,7 @@ export class ChActionHistoryComponent extends ComplaintHandlingCommonController 
             if ( this.vari ) {
                 this.chActionHistoryGridConfig = this.getActionHistoryGridConfig();
             } else {
-                this.tipSharedService.rootScope.$on( 'LANGUAGE_READY', () => {
+                this.subscribeToEventQueueService(this.tipSharedService.appDomain,  'LANGUAGE_READY', () => {
                     this.vari = this.tipSharedService.angularDataService.returnLanguage();
                     this.chActionHistoryGridConfig = this.getActionHistoryGridConfig();
                 } );
@@ -114,9 +114,9 @@ export class ChActionHistoryComponent extends ComplaintHandlingCommonController 
         if ( this.vari ) {
             this.chActionHistoryGridConfig = this.getActionHistoryGridConfig();
         } else {
-            this.tipSharedService.rootScope.$on( 'LANGUAGE_READY', function () {
+            this.subscribeToEventQueueService(this.tipSharedService.appDomain,  'LANGUAGE_READY', ()=> {
                 this.vari = this.tipSharedService.angularDataService.returnLanguage();
-                this.chApprovalsGridConfig = this.getActionHistoryGridConfig();
+                this.chActionHistoryGridConfig = this.getActionHistoryGridConfig();
             } );
         }
         this.subscribeToEventQueueService(this.domain, 'CH_RECORD_CHANGED', () => {

@@ -180,7 +180,7 @@ export class GtMasterIdentificationComponent extends GtMasterCommonController im
             this.tipSharedService.uiRouter.stateService.go(this.stateName, {}, { "reload": this.stateName });
         } );
 
-        this.tipSharedService.rootScope.$on( 'LANGUAGE_READY', () => {
+        this.subscribeToEventQueueService(this.tipSharedService.appDomain, 'LANGUAGE_READY', () => {
             this.vari = this.tipSharedService.angularDataService.returnLanguage();
         });
         

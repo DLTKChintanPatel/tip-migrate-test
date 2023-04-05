@@ -30,7 +30,7 @@ import { RecordLockStatusDTO } from "../../common/dataservice/dto/recordLockStat
 import { RecordLockInfo, createRecordLockSubscriptionTopic, generateRecordLockInfoMessage } from "../../utils/recordLockUtils";
 import { ValueChangedEvent } from "devextreme/ui/html_editor";
 import { hideModal, openTabFunction, showModal } from "../../utils/htmlComponentUtils";
-import { MessageDialogBoxAngularService } from "../messageDialogBoxAngular/messageDialogBoxAngular.service";
+import MessageDialogBoxService from "../messageDialogBox/messageDialogBox.service";
 import { dateToFrmtDate, frmtDateToDate } from "../../utils/dateUtils";
 import { UpdateWorkOrderOperationStepsRequestDTO } from "../../common/dataservice/dto/updateWorkOrderOperationStepsRequestDTO.model";
 import { TipQaDropDownSelectOptions, TipQaUiElementId } from "../tipBasicComponents/tip-qa-ui/tip-qa-ui.types";
@@ -114,7 +114,7 @@ import { BatchInformationForWorkOrdersRequestDTO } from "../../common/dataservic
 
 export const TRANSPARENT_IMAGE = "R0lGODlhAQABAPAAAP///wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw==";
 export class ShopFloorExecutionCommonController extends BaseComponentController {
-    messageDialogBoxService: MessageDialogBoxAngularService;
+    messageDialogBoxService: MessageDialogBoxService;
     angularDataService: AngularDataService;
     completeOperationStartTime: Date;
     isStepAlreadyReversedFromComplete: boolean;
@@ -285,7 +285,7 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
     constructor(public name: string, public domain: ShopFloorExecutionDomain, public tipSharedService: TipSharedService, 
         public shopFloorExecutionService: ShopFloorExecutionService) {
         super(name, tipSharedService.dataService, tipSharedService.uiRouter, domain, tipSharedService);
-            this.messageDialogBoxService = tipSharedService.messageDialogBoxAngularService;
+            this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
             this.angularDataService = tipSharedService.angularDataService;
     }
     

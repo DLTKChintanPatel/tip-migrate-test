@@ -88,7 +88,7 @@ export class FaiQueryComponent extends FaiCommonController implements OnInit, On
                 } else {
                     this.warningMessage = data.message;
                 }
-                this.tipSharedService.messageDialogBoxAngularService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
                 this.domain.ipSetup = data.ipSetup;
             }
@@ -101,7 +101,7 @@ export class FaiQueryComponent extends FaiCommonController implements OnInit, On
                 } else {
                     this.warningMessage = data.message;
                 }
-                this.tipSharedService.messageDialogBoxAngularService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
                 this.domain.ipPwadmin = data.ipPwadmin;
             }
@@ -114,7 +114,7 @@ export class FaiQueryComponent extends FaiCommonController implements OnInit, On
                 } else {
                     this.warningMessage = data.message;
                 }
-                this.tipSharedService.messageDialogBoxAngularService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
                 this.domain.ipTypes = data.types;
                 this.domain.processTypesForFAI();
@@ -593,7 +593,7 @@ export class FaiQueryComponent extends FaiCommonController implements OnInit, On
                 } else {
                     this.warningMessage = data.message;
                 }
-                this.tipSharedService.messageDialogBoxAngularService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
                 this.domain.faiListData = data.faiList;
                 this.domain.selectedRow = null;

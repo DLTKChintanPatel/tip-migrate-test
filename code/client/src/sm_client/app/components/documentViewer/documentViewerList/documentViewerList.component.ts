@@ -13,7 +13,7 @@ import { GenericCodeMaintenanceUtils } from '../../codeMaintenance/genericCodeMa
 import { GenericCodeMaintenanceListComponent } from '../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceList/genericCodeMaintenanceList.component';
 import { GRID_CONTAINERS_GENERIC_NAMES, MESSAGE_DIALOG_BOX } from '../../common/enums-angular';
 import { DmTypeRequestDTO } from 'src/sm_client/app/common/dataservice/dto/dmTypeRequestDTO.model';
-import { MessageDialogBoxAngularService } from '../../messageDialogBoxAngular/messageDialogBoxAngular.service';
+import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
 import { DmType } from 'src/sm_client/app/common/dataservice/domain/dmType.model';
 import { dateToFrmtDate } from 'src/sm_client/app/utils/dateUtils';
 import { TipDownloadFileComponent } from '../../tipBasicComponents/tip-download-file/tip-download-file.component';
@@ -41,7 +41,7 @@ export class DocumentViewerList extends BaseComponentController implements OnIni
     documentViewerListService: DocumentViewerListService;
     domain: DocumentViewerDomain;
     dataService: DataService;
-    messageDialogBoxService: MessageDialogBoxAngularService;
+    messageDialogBoxService: MessageDialogBoxService;
     vari: any[];
     gridInfo: CodeMaintenanceGridInfo<DmDocumentResultDTO> = {};
     chartWidth: string = "col-md-12";
@@ -64,7 +64,7 @@ export class DocumentViewerList extends BaseComponentController implements OnIni
         super("documentViewerList", tipSharedService.dataService, tipSharedService.uiRouter, documentViewerDomain, tipSharedService);
 
         this.documentViewerListService = documentViewerListService;
-        this.messageDialogBoxService = tipSharedService.messageDialogBoxAngularService;
+        this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
 
         // Add your grid container and generic name.
         this.gridInfo.gridContainer = GRID_CONTAINERS_GENERIC_NAMES.DV_LIST_GRID_CONTAINER;
@@ -84,7 +84,7 @@ export class DocumentViewerList extends BaseComponentController implements OnIni
         if (this.vari) {
             this.initiateGrid();
         } else {
-            this.tipSharedService.rootScope.$on('LANGUAGE_READY', () => {
+            this.subscribeToEventQueueService(this.tipSharedService.appDomain, 'LANGUAGE_READY', () => {
                 this.vari = this.dataService.returnLanguage();
                 this.initiateGrid();
             });

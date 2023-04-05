@@ -37,7 +37,7 @@ import {
 } from "../../../../common/dataservice/dto/saveItemMasterMassUpdateRequestDTO.model";
 import {dateToFrmtDate} from "../../../../utils/dateUtils";
 import {showModal} from "../../../../utils/htmlComponentUtils";
-import {MessageDialogBoxAngularService} from "../../../messageDialogBoxAngular/messageDialogBoxAngular.service";
+import MessageDialogBoxService from "../../../messageDialogBox/messageDialogBox.service";
 import {getBUObjectRequestDTO} from "../../../../common/dataservice/dto/getBUObjectRequestDTO.model";
 import {BusinessUnitDTO} from "../../../../common/dataservice/dto/businessUnitDTO.model";
 import {
@@ -52,7 +52,7 @@ import lodash from 'lodash';
 })
 export class ItemMasterList extends ItemMasterCommonController implements OnInit, OnDestroy, AfterViewInit {
     itemMasterListService: ItemMasterListService;
-    messageDialogBoxService: MessageDialogBoxAngularService;
+    messageDialogBoxService: MessageDialogBoxService;
     domain: ItemMasterDomain;
 
     countryCode: string;
@@ -124,7 +124,7 @@ export class ItemMasterList extends ItemMasterCommonController implements OnInit
         super("itemMasterList", itemMasterDomain, tipSharedService);
 
         this.itemMasterListService = itemMasterListService;
-        this.messageDialogBoxService = tipSharedService.messageDialogBoxAngularService;
+        this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
         this.domain = itemMasterDomain;
     }
 

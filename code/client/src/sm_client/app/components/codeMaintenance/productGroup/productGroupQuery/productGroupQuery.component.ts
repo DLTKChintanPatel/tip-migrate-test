@@ -30,7 +30,7 @@ export class ProductGroupQuery extends ProductGroupCommonController implements O
         this.messageDialogBoxService = messageDialogBoxService;
 
 
-        tipSharedService.rootScope.$on( 'RECORD_CHANGED', function ( event, arg ) {
+        this.subscribeToEventQueueService(tipSharedService.appDomain,  'RECORD_CHANGED', ()=> {
             $log.info( 'recordChanged' );
         } );
     }

@@ -124,7 +124,7 @@ export class RiNcHistory extends  ReceivingInspectionCommonController implements
 
     showWarningMessages(message) {
         message = this.vari[0][message] ? this.vari[0][message] : message;
-        return this.tipSharedService.messageDialogBoxAngularService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK);
+        return this.tipSharedService.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK);
     }
 
     openRiNcHistoryModal() {

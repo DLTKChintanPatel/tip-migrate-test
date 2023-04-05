@@ -44,7 +44,7 @@ export class TraceableConfigurationCommonController extends BaseComponentControl
             //TODO
            //this.scope.$emit('SFE_SPLITTER_LOAD');
         }
-        this.messageDialogBoxService =  this.tipSharedService.messageDialogBoxAngularService;
+        this.messageDialogBoxService =  this.tipSharedService.messageDialogBoxService;
     }
     activate () {
         super.activate();
@@ -65,7 +65,7 @@ export class TraceableConfigurationCommonController extends BaseComponentControl
                 let message = data.message;
                 if ( message ) {
                     self.warningMessage = self.vari[0][message] ? self.vari[0][message] : message;
-                    this.tipSharedService.messageDialogBoxAngularService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                    this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
                     self.domain.snSetup = data.snSetup;
                     if ( this.domain.externalDomain ) {
@@ -91,7 +91,7 @@ export class TraceableConfigurationCommonController extends BaseComponentControl
                 let message = data.message;
                 if ( message ) {
                     let warningMessage = this.getVariMessage(message);
-                    this.tipSharedService.messageDialogBoxAngularService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                    this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
                     this.domain.snPwadmin = data.snPwadmin;
                     if ( this.domain.externalDomain ) {
@@ -219,7 +219,7 @@ export class TraceableConfigurationCommonController extends BaseComponentControl
                             } );
                         } else {
                             //angular.element( '#warningMessageTcDetail' ).modal( 'show' );
-                            this.tipSharedService.messageDialogBoxAngularService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                            this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                             setTimeout(() => {}, 0);
                             // reject( self.warningMessage );
                         }
@@ -254,7 +254,7 @@ export class TraceableConfigurationCommonController extends BaseComponentControl
                 if ( lowerQaConfList.length > 0 ) {
                     if (!failSilent) {
                         self.warningMessage = self.vari[0].QA_NOT_CONFIRMED;
-                        self.tipSharedService.messageDialogBoxAngularService.show(self.warningMessage, self.enums.MESSAGE_DIALOG_BOX.OK);
+                        self.tipSharedService.messageDialogBoxService.show(self.warningMessage, self.enums.MESSAGE_DIALOG_BOX.OK);
                         // reject( self.warningMessage );
                     } else {
                         resolve(false);
@@ -290,7 +290,7 @@ export class TraceableConfigurationCommonController extends BaseComponentControl
                     if (!failSilent) {
                         self.warningMessage = self.vari[0].DESIGN_AND_BUILD_REV_MISMATCH;
                         self.warningMessage = self.warningMessage.replace( "%1%", elementList );
-                        self.tipSharedService.messageDialogBoxAngularService.show(self.warningMessage, self.enums.MESSAGE_DIALOG_BOX.OK);
+                        self.tipSharedService.messageDialogBoxService.show(self.warningMessage, self.enums.MESSAGE_DIALOG_BOX.OK);
                         // reject( self.warningMessage );
                     } else {
                         resolve(false);
@@ -354,7 +354,7 @@ export class TraceableConfigurationCommonController extends BaseComponentControl
                         if (data.message) {
                             self.warningMessage = data.message;
                            
-                            self.tipSharedService.messageDialogBoxAngularService.show(self.warningMessage, self.enums.MESSAGE_DIALOG_BOX.OK);
+                            self.tipSharedService.messageDialogBoxService.show(self.warningMessage, self.enums.MESSAGE_DIALOG_BOX.OK);
                         } else if ( data.lowerLevelCompleted == true ) {
                             resolve( true );
                         } else {
@@ -373,7 +373,7 @@ export class TraceableConfigurationCommonController extends BaseComponentControl
                             } else {
                                 self.warningMessage = self.vari[0].TC_LL_TC_NOT_COMPLETED;
                                 self.warningMessage = self.warningMessage.replace( "%1%", data.records );
-                                self.tipSharedService.messageDialogBoxAngularService.show(self.warningMessage, self.enums.MESSAGE_DIALOG_BOX.OK);
+                                self.tipSharedService.messageDialogBoxService.show(self.warningMessage, self.enums.MESSAGE_DIALOG_BOX.OK);
                                 // reject( self.warningMessage );
                             }
                         }
@@ -493,7 +493,7 @@ export class TraceableConfigurationCommonController extends BaseComponentControl
             };
             this.traceableConfigurationService.findAssetNumberList(params).subscribe(data => {
                 if (data.message) {
-                    this.tipSharedService.messageDialogBoxAngularService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
+                    this.tipSharedService.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
                     return;
                 }
                 let valid = (data.gtMasterList && data.gtMasterList.length > 0);
@@ -540,7 +540,7 @@ export class TraceableConfigurationCommonController extends BaseComponentControl
     }
 
     showWarningMessage(messageKey) {
-        return this.tipSharedService.messageDialogBoxAngularService.show(this.getVariMessage(messageKey), this.enums.MESSAGE_DIALOG_BOX.OK);
+        return this.tipSharedService.messageDialogBoxService.show(this.getVariMessage(messageKey), this.enums.MESSAGE_DIALOG_BOX.OK);
     }
 
     
@@ -550,7 +550,7 @@ export class TraceableConfigurationCommonController extends BaseComponentControl
             $log.info('getClockState: ', data);
             if (data.message) {
                 self.warningMessage = self.getVariMessage(data.message);
-                this.tipSharedService.messageDialogBoxAngularService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
                 self.domain.sfeClockState = data.clock;
                 self.domain.externalDomain.sfeClockState = data.clock;
@@ -720,7 +720,7 @@ export class TraceableConfigurationCommonController extends BaseComponentControl
         this.traceableConfigurationService.getValidationResultForUpplorLevel(params).subscribe( data => {
             if (data.message) {
                 this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
-              this.tipSharedService.messageDialogBoxAngularService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+              this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
                 if (this.validateReportRequestData()) {
                     this.domain.tipDownloadFileComponent.downloadFileFromServer({method: 'POST', name: 'tc/getConfigurationOrHistoryReport', fields: this.prepParamsForReport()});
@@ -810,7 +810,7 @@ export class TraceableConfigurationCommonController extends BaseComponentControl
                     data = data;
                     if (data.message) {
                         this.warningMessage = this.getVariMessage(data.message);
-                        this.tipSharedService.messageDialogBoxAngularService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                        this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                     } else {
                         this.domain.gtLocationList = data.gtLocationList;
                         this.domain.gtLocationList.unshift({});
@@ -879,7 +879,7 @@ export class TraceableConfigurationCommonController extends BaseComponentControl
     //     this.traceableConfigurationService.getValidationResultForUpplorLevel(params).subscribe( data => {
     //         if (data.message) {
     //             this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
-    //           this.tipSharedService.messageDialogBoxAngularService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+    //           this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
     //         } else {
     //             if (this.validateReportRequestData()) {
     //                 this.domain.tipDownloadFileComponent.downloadFileFromServer({method:'POST',name:'tc/getConfigurationOrHistoryReport', fields: this.prepParamsForReport()});

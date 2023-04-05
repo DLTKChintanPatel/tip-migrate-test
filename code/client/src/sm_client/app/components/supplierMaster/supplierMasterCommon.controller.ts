@@ -2,7 +2,7 @@ import lodash from "lodash";
 import { NotificationService } from "../../common/notification/notification.svc";
 import { TipSharedService } from "../../sharedTools/tipSharedService.service";
 import BaseComponentController from "../baseComponent.controller";
-import { MessageDialogBoxAngularService } from "../messageDialogBoxAngular/messageDialogBoxAngular.service";
+import MessageDialogBoxService from "../messageDialogBox/messageDialogBox.service";
 import { SupplierMasterService } from "./supplierMaster.svc";
 import { SupplierListResultDTOExt, SupplierMasterDomainNew } from "./supplierMasterNew.domain";
 import $log from 'hlog';
@@ -40,7 +40,7 @@ export interface SrCategoryList extends SrCategoryDTO {
 }
 
 export class SupplierMasterCommonController extends BaseComponentController {
-    messageDialogBoxService: MessageDialogBoxAngularService;
+    messageDialogBoxService: MessageDialogBoxService;
     currentSupplier: SupplierListResultDTOExt;
     activateBySiteCode: boolean;
     siteCodes: string[];
@@ -63,7 +63,7 @@ export class SupplierMasterCommonController extends BaseComponentController {
         super(name, tipSharedService.dataService, tipSharedService.uiRouter, domain, tipSharedService);
         this.dataService = tipSharedService.dataService;
         this.uiRouter = tipSharedService.uiRouter;
-        this.messageDialogBoxService = tipSharedService.messageDialogBoxAngularService;
+        this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
         this.tipSharedService = tipSharedService;
         this.buildAccessMap();
         this.angularDataService = tipSharedService.angularDataService;

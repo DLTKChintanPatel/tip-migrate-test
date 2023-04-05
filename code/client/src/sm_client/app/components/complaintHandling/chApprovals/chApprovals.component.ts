@@ -131,7 +131,7 @@ export class ChApprovalsComponent extends ComplaintHandlingCommonController impl
         this.chPwAdmin = this.domain.getPwadmin();
 
         let self = this;
-        this.tipSharedService.rootScope.$on('LANGUAGE_READY', function () {
+        this.subscribeToEventQueueService(this.tipSharedService.appDomain, 'LANGUAGE_READY', ()=> {
             self.vari = self.tipSharedService.dataService.returnLanguage();
             self.chApprovalsGridConfig = self.getApprovalsGridConfig();
         });
@@ -166,7 +166,7 @@ export class ChApprovalsComponent extends ComplaintHandlingCommonController impl
         if ( this.vari ) {
             this.chApprovalsGridConfig = this.getApprovalsGridConfig();
         } else {
-            this.tipSharedService.rootScope.$on( 'LANGUAGE_READY', function () {
+            this.subscribeToEventQueueService(this.tipSharedService.appDomain,  'LANGUAGE_READY', ()=> {
                 this.vari = this.tipSharedService.angularDataService.returnLanguage();
                 this.chApprovalsGridConfig = this.getApprovalsGridConfig();
             } );

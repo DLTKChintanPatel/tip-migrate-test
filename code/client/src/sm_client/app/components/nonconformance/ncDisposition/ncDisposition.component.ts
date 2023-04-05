@@ -419,11 +419,11 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
             this.setLanguageFromUiConfiguration();
         });
 
-		this.tipSharedService.rootScope.$on('LANGUAGE_READY', () => {
+		this.subscribeToEventQueueService(this.tipSharedService.appDomain, 'LANGUAGE_READY', () => {
             this.vari = this.tipSharedService.angularDataService.returnLanguage();
         });
 
-		this.tipSharedService.rootScope.$on('ESCAPE_PRESSED_MODAL_CLOSED', () => {
+		this.subscribeToEventQueueService(this.tipSharedService.appDomain, 'ESCAPE_PRESSED_MODAL_CLOSED', () => {
             if (this.taskTemplateModalOpened) {
                 this.taskTemplateModalOpened = false;
                 this.moveToTaskPlan();

@@ -96,7 +96,7 @@ export class OutByEmployeeComponent extends CheckOutTransactionCommonController 
         this.domain.treeNodesByToolNum = new Map<string, GtTransUseInfoObj>();
         this.domain.childList = new Map<string, GtTransUseInfoObj[]>();
         this.domain.visited = new Map<string, boolean>();
-        this.messageDialogBoxService = this.tipSharedService.messageDialogBoxAngularService;
+        this.messageDialogBoxService = this.tipSharedService.messageDialogBoxService;
         this.domain.header = {};
         this.domain.header.loginId = this.userData.loginId;
         this.domain.requestingEmployee = {};

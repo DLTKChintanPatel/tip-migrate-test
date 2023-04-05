@@ -67,7 +67,7 @@ export class MenuItemAccess extends MenuItemAccessCommonController implements On
             .subscribe(data => {
                 if (data.message) {
                     let warningMessage = data.message;
-                    this.tipSharedService.messageDialogBoxAngularService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                    this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 }
                 this.domain.gtTool.init(data, this);
             });
@@ -96,7 +96,7 @@ export class MenuItemAccess extends MenuItemAccessCommonController implements On
             .subscribe(data => {
                 if (data.message) {
                     let warningMessage = data.message;
-                    this.tipSharedService.messageDialogBoxAngularService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                    this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
                     if (data.moduleList) {
                         this.domain.moduleList = data.moduleList;
@@ -152,12 +152,12 @@ export class MenuItemAccess extends MenuItemAccessCommonController implements On
         } else {
             warningMessage = this.vari[0].PLEASE_SAVE_OR_CANCEL_YOUR_CHANGES_BEFORE_CONTINUING;
         }
-        this.tipSharedService.messageDialogBoxAngularService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+        this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
     }
 
     showWarningForModuleSelect() {
         let warningMessage = this.vari[0].PREVENT_UM_0007;
-        this.tipSharedService.messageDialogBoxAngularService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+        this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
     }
 
     prevRecord() {

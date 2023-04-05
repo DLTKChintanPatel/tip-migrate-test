@@ -213,7 +213,7 @@ export class NcClosureComponent extends NonconformanceCommonController implement
             this.adminUiDrawer.handleAdminUIPaneOpenClose("NCClosureId", false);
         }
 
-		this.tipSharedService.rootScope.$on('LANGUAGE_READY', () => {
+		this.subscribeToEventQueueService(this.tipSharedService.appDomain, 'LANGUAGE_READY', () => {
             this.vari = this.tipSharedService.angularDataService.returnLanguage();
             this.serialAssignGridConfig = this.getSerialAssignGridConfig();
         });

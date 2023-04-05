@@ -93,7 +93,7 @@ export class SnParams extends SnParamsCommonController implements OnInit, OnDest
         if (this.domain.selectedListRow && this.domain.selectedListRow.snsetupSn > 0) {
             if (this.domain.selectedListRow.isActive == 'F') {
                 let warningMessage = this.vari[0].DO_YOU_WISH_TO_REVERT;
-                this.tipSharedService.messageDialogBoxAngularService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then( response => {
+                this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then( response => {
                     if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                         this.dataChanged();
                     }
@@ -127,7 +127,7 @@ export class SnParams extends SnParamsCommonController implements OnInit, OnDest
         if (this.domain.selectedListRow ) {
             if (this.domain.selectedListRow.snsetupSn > 0) {
                 let warningMessage = this.vari[0].DO_YOU_WISH_TO_UPDATE_SNSETUP;
-                this.tipSharedService.messageDialogBoxAngularService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then( response => {
+                this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then( response => {
                     if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                         this.saveDataToDb();
                     }
@@ -137,7 +137,7 @@ export class SnParams extends SnParamsCommonController implements OnInit, OnDest
             }
         } else {
             let warningMessage = this.vari[0].PLEASER_SELECT_A_RECORD_BEFORE_SAVING;
-            this.tipSharedService.messageDialogBoxAngularService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+            this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
         }
     }
 
@@ -152,7 +152,7 @@ export class SnParams extends SnParamsCommonController implements OnInit, OnDest
                 this.snParamsService.updateSnSetup(params).subscribe(data =>{
                     if (data.message) {
                         let warningMessage = this.getVariMessage(data.message);
-                        this.tipSharedService.messageDialogBoxAngularService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                        this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                     } else {
                         if (data.snSetupRecord) {
                             this.resetFlags();

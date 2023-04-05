@@ -121,7 +121,7 @@ export class CaActionHistoryComponent extends CorrectiveActionCommonController i
 		if (this.vari) {
 			this.caActionHistoryGridConfig = this.getActionHistoryGridConfig();
 		} else {
-			this.tipSharedService.rootScope.$on('LANGUAGE_READY', () => {
+			this.subscribeToEventQueueService(this.tipSharedService.appDomain, 'LANGUAGE_READY', () => {
 				this.vari = this.tipSharedService.angularDataService.returnLanguage();
 				this.caActionHistoryGridConfig = this.getActionHistoryGridConfig();
 			});

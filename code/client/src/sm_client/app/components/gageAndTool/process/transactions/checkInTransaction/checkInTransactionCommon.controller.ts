@@ -6,7 +6,7 @@ import { MemoRequestDTO } from "src/sm_client/app/common/dataservice/dto/memoReq
 import BaseComponentController from "src/sm_client/app/components/baseComponent.controller"
 import { MESSAGE_DIALOG_BOX } from "src/sm_client/app/components/common/enums-angular";
 import { AssetNumberFindFormComponent } from "src/sm_client/app/components/common/findFormAngular/assetNumberFindForm/assetNumberFindForm.component";
-import { MessageDialogBoxAngularService } from "src/sm_client/app/components/messageDialogBoxAngular/messageDialogBoxAngular.service";
+import MessageDialogBoxService from "src/sm_client/app/components/messageDialogBox/messageDialogBox.service";
 import { TipTreeListComponent } from "src/sm_client/app/components/tipBasicComponents/tip-tree-list/tip-tree-list.component";
 import { TipTreeListColumn, TipTreeListConfig } from "src/sm_client/app/components/tipBasicComponents/tip-tree-list/tip-tree-list.types";
 import { LazyLoadedChildHelper } from "src/sm_client/app/sharedTools/LazyLoadedChildHelper";
@@ -20,7 +20,7 @@ import { CheckInTransactionService } from "./checkInTransaction.service";
     providedIn: 'root',
 })
 export class CheckInTransactionCommonController extends BaseComponentController {
-    messageDialogBoxAngularService: MessageDialogBoxAngularService;
+    messageDialogBoxService: MessageDialogBoxService;
     toolNumbers: string[];
     @ViewChild(TipTreeListComponent) treeListComponent: TipTreeListComponent;
 
@@ -31,7 +31,7 @@ export class CheckInTransactionCommonController extends BaseComponentController 
 
     constructor(name: string, public checkInTransactionService: CheckInTransactionService, public domain: CheckInTransactionDomain, public tipSharedService: TipSharedService) {
         super(name, tipSharedService.dataService, tipSharedService.uiRouter, domain, tipSharedService);
-        this.messageDialogBoxAngularService = this.tipSharedService.messageDialogBoxAngularService;
+        this.messageDialogBoxService = this.tipSharedService.messageDialogBoxService;
     }
     onInit(): void {
         this.domain.selectAll = false;
@@ -66,7 +66,7 @@ export class CheckInTransactionCommonController extends BaseComponentController 
     }
 
     showWarningMessage(message: string): any {
-        return this.messageDialogBoxAngularService.show(this.getVariMessage(message), MESSAGE_DIALOG_BOX.OK);
+        return this.messageDialogBoxService.show(this.getVariMessage(message), MESSAGE_DIALOG_BOX.OK);
     }
 
     convertStringToDateForListData(dateFields: string[]): void {
@@ -243,7 +243,7 @@ export class CheckInTransactionCommonController extends BaseComponentController 
 
             this.checkInTransactionService.getMemoText(getOutMtsnParams).subscribe( data => {
                 if (data.message) {
-                    this.messageDialogBoxAngularService.show(this.getVariMessage(data.message), MESSAGE_DIALOG_BOX.OK);
+                    this.messageDialogBoxService.show(this.getVariMessage(data.message), MESSAGE_DIALOG_BOX.OK);
                 } else {
                     this.domain.commentsOutMemoText = data.memoHtml;
                 }
@@ -317,7 +317,7 @@ export class CheckInTransactionCommonController extends BaseComponentController 
     }
 
     removeTransaction(): void {
-        this.messageDialogBoxAngularService.show(this.getVariMessage('DELETE_SELECTED_ASSET_NUMBERS_FROM_LIST'), MESSAGE_DIALOG_BOX.YESNO).then(res => {
+        this.messageDialogBoxService.show(this.getVariMessage('DELETE_SELECTED_ASSET_NUMBERS_FROM_LIST'), MESSAGE_DIALOG_BOX.YESNO).then(res => {
             if (res == MESSAGE_DIALOG_BOX.YES) {
                 this.removeTransactionFromCheckIn();
             }

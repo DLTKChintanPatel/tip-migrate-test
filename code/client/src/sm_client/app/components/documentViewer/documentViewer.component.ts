@@ -9,7 +9,7 @@ import {DocumentViewerService} from './documentViewer.service';
 import {DocumentViewerDomain} from './documentViewer.domain';
 import BaseComponentController from '../baseComponent.controller';
 import { GenericCodeMaintenanceHeaderButtonRowComponent } from '../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceHeaderButtonRow/genericCodeMaintenanceHeaderButtonRow.component';
-import { MessageDialogBoxAngularService } from '../messageDialogBoxAngular/messageDialogBoxAngular.service';
+import MessageDialogBoxService from '../messageDialogBox/messageDialogBox.service';
 import lodash from 'lodash';
 import { AngularDataService } from '../../common/dataservice/angularDataService.service';
 
@@ -23,7 +23,7 @@ export class DocumentViewer extends BaseComponentController implements OnInit, O
     angularDataService: AngularDataService;
     vari: any[];
     domain: DocumentViewerDomain;
-    messageDialogBoxService: MessageDialogBoxAngularService;
+    messageDialogBoxService: MessageDialogBoxService;
     uiRouter: UIRouter;
     userData: any;
 	@ViewChild(GenericCodeMaintenanceHeaderButtonRowComponent) headerButtonRowComponent: GenericCodeMaintenanceHeaderButtonRowComponent;
@@ -34,7 +34,7 @@ export class DocumentViewer extends BaseComponentController implements OnInit, O
 
         this.domain = documentViewerDomain;
         this.dataService = tipSharedService.dataService;
-        this.messageDialogBoxService = tipSharedService.messageDialogBoxAngularService;
+        this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
         this.documentViewerService = documentViewerService;
         this.vari = this.tipSharedService.angularDataService.getLanguage();
         if(lodash.isEmpty(this.vari)) {

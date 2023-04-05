@@ -12,7 +12,7 @@ import DataService from 'src/sm_client/app/common/dataservice/dataService';
 import { GenericCodeMaintenanceQueryComponent } from '../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQuery.component';
 import { CODE_MAINTENANCE_TABS } from '../../common/enums-angular';
 import { CharManagementService } from '../charManagement.service';
-import { MessageDialogBoxAngularService } from '../../messageDialogBoxAngular/messageDialogBoxAngular.service';
+import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
 
 
 
@@ -25,7 +25,7 @@ export class CharManagementQuery extends CharManagementCommonController implemen
     dataService: DataService;
     vari: any[];
     domain: CharManagementDomain;
-    messageDialogBoxService: MessageDialogBoxAngularService;
+    messageDialogBoxService: MessageDialogBoxService;
     uiRouter: UIRouter;
 
     @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;
@@ -38,7 +38,7 @@ export class CharManagementQuery extends CharManagementCommonController implemen
         this.charManagementQueryService = charManagementQueryService;
         this.dataService = tipSharedService.dataService;
         this.domain = charManagementDomain;
-        this.messageDialogBoxService = tipSharedService.messageDialogBoxAngularService;;
+        this.messageDialogBoxService = tipSharedService.messageDialogBoxService;;
         this.uiRouter = tipSharedService.uiRouter;
         this.vari = this.dataService.languageObject;
     }

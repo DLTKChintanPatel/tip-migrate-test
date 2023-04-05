@@ -86,7 +86,7 @@ export class InventoryMasterComponent extends InventoryMasterCommonController im
         if (!this.vari) {
             this.initLanguage();
         }
-        tipSharedService.rootScope.$on('UPDATE_LANG', () => {
+        this.subscribeToEventQueueService(tipSharedService.appDomain, 'UPDATE_LANG', () => {
             this.vari = this.tipSharedService.angularDataService.returnLanguage();
         });
     }

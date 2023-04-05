@@ -141,7 +141,7 @@ export class DeviceApproval extends TraceableConfigurationCommonController imple
             if (data.message) {
                 this.warningMessageDeviceAppr = data.message;
                 
-                this.tipSharedService.messageDialogBoxAngularService.show(this.warningMessageDeviceAppr, this.enums.MESSAGE_DIALOG_BOX.OK);
+                this.tipSharedService.messageDialogBoxService.show(this.warningMessageDeviceAppr, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
                 this.snSetupObj = data.snSetup;
             }

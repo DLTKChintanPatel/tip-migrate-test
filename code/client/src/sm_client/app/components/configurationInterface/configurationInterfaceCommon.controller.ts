@@ -33,7 +33,7 @@ export class ConfigurationInterfaceCommonController extends BaseComponentControl
         this.screenIsViewOnly = !this.userData.menuAccessMap.ACtsAcBumInterface487 || this.userData.menuAccessMap.ACtsAcBumInterface487.accessType != 'E';
 
 
-        tipSharedService.rootScope.$on('UPDATE_LANG',  (event, arg) => {
+        this.subscribeToEventQueueService(tipSharedService.appDomain, 'UPDATE_LANG', () => {
             this.vari = this.dataService.returnLanguage();
         })
      
@@ -92,7 +92,7 @@ export class ConfigurationInterfaceCommonController extends BaseComponentControl
     }
 
     showWarningMessage(message: string) {
-        return this.tipSharedService.messageDialogBoxAngularService.show(this.getVariMessage(message), this.enums.MESSAGE_DIALOG_BOX.OK);
+        return this.tipSharedService.messageDialogBoxService.show(this.getVariMessage(message), this.enums.MESSAGE_DIALOG_BOX.OK);
     }
 
     clickAgent(agent: ExtAgentInfoDTO) {

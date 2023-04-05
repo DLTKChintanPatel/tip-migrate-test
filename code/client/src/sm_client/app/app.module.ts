@@ -4,12 +4,11 @@ import { FormsModule } from "@angular/forms";
 import {UIRouterUpgradeModule} from '@uirouter/angular-hybrid';
 import {UpgradeModule} from '@angular/upgrade/static';
 import { ComponentModule } from './components/components.module';
-import { commonAJSProviders, rootScopeProvider, sharedAJSProviders } from './common/ajs-upgraded-providers';
 import { CommonModule } from '@angular/common';
 import { HttpClientModule } from '@angular/common/http';
 import { httpInterceptorProviders} from './common/dataservice/http-interceptor-providers'
 import { ModalModule } from 'ngx-bootstrap/modal';
-import { MessageDialogBoxAngularModule } from './components/messageDialogBoxAngular/messageDialogBoxAngular.module';
+import { MessageDialogBoxModule } from './components/messageDialogBox/messageDialogBox.module';
 import { AssetTypeStockRoomSelectModule } from './components/common/findFormAngular/assetTypeStockRoomSelect/assetTypeStockRoomSelect.module';
 import { TipSfeClockModule } from './components/common/tipSfeClockAngular/tipSfeClock.module';
 import { TipSfeMultiOpClockModule } from './components/common/tipSfeMultiOpClockAngular/tipSfeMultiOpClock.module';
@@ -32,7 +31,7 @@ import { appState } from './app.state';
     CommonModule,
     FormsModule,
     ComponentModule,
-    MessageDialogBoxAngularModule,
+    MessageDialogBoxModule,
     AssetTypeStockRoomSelectModule,
     TipSfeClockModule,
     TipSfeMultiOpClockModule,
@@ -47,9 +46,6 @@ import { appState } from './app.state';
     UIRouterModule.forRoot({ states: [ appState ]})
   ],
   providers: [
-    rootScopeProvider, 
-    ...commonAJSProviders,
-    ...sharedAJSProviders,
     httpInterceptorProviders
   ],
   bootstrap: [AppComponent],

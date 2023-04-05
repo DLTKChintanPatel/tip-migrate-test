@@ -30,7 +30,7 @@ export class TcSessionVariables extends BaseComponentController implements OnIni
      constructor(dataService: DataService,private tcSessionVariablesService: TcSessionVariablesService, uiRouter: UIRouter, tipSharedService: TipSharedService) {
         super('tcSessionVariables', dataService, uiRouter, null, tipSharedService);
 
-        this.tipSharedService.rootScope.$on('UPDATE_LANG', () => {
+        this.subscribeToEventQueueService(this.tipSharedService.appDomain, 'UPDATE_LANG', () => {
             this.vari = this.dataService.returnLanguage();
         });
 

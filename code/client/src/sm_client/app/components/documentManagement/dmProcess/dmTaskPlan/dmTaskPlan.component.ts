@@ -163,7 +163,7 @@ export class DmTaskPlanComponent extends DmProcessCommonController implements On
 		if (this.vari) {
             this.activate();
         } else {
-            this.tipSharedService.rootScope.$on('LANGUAGE_READY',() => {
+            this.subscribeToEventQueueService(this.tipSharedService.appDomain, 'LANGUAGE_READY', () => {
                 this.vari = this.dataService.returnLanguage();
                 this.activate();
             });

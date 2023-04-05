@@ -127,7 +127,7 @@ export class ApqListComponent extends AdvProductQualityCommonController implemen
         if ( this.vari ) {
             this.apqListGridConfig = this.getListGridConfig(this.vari);
         } else {
-            this.tipSharedService.rootScope.$on( 'LANGUAGE_READY', () => {
+            this.subscribeToEventQueueService(this.tipSharedService.appDomain, 'LANGUAGE_READY', () => {
                 this.vari = this.dataService.returnLanguage();
                 this.apqListGridConfig = this.getListGridConfig(this.vari);
             } );

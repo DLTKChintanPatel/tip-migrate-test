@@ -29,7 +29,7 @@ export class TmPersonnelTypeQuery extends TmPersonnelTypeCommonController implem
         this.domain = tmPersonnelTypeDomain;
         this.messageDialogBoxService = messageDialogBoxService;
 
-        tipSharedService.rootScope.$on( 'RECORD_CHANGED', function ( event, arg ) {
+        this.subscribeToEventQueueService(tipSharedService.appDomain, 'RECORD_CHANGED', ()=> {
             $log.info( 'recordChanged' );
         } );
     }

@@ -165,7 +165,7 @@ export class CalculateSrComponent extends BusinessUnitSrMonthlyResultCommonContr
         if (this.TSrMonthlyResultOptions.MonthBtns == "trbRange" &&
              ((this.startYYYY == null || this.startYYYY == undefined || this.startYYYY < 1900) || (this.endYYYY == null || this.endYYYY == undefined || this.endYYYY < 1900) || (this.startMM == null || this.startMM == undefined || this.startMM < 1 || this.startMM > 12) || (this.endMM == null || this.endMM == undefined || this.endMM < 1 || this.endMM > 12)
              || ((this.endYYYY - this.startYYYY) * 12 + (this.endMM - this.startMM) + 1) <= 0)) {
-            this.tipSharedService.messageDialogBoxAngularService.show(this.vari[0].ENTER_VALID_DATE_RANGE, this.enums.MESSAGE_DIALOG_BOX.OK);
+            this.tipSharedService.messageDialogBoxService.show(this.vari[0].ENTER_VALID_DATE_RANGE, this.enums.MESSAGE_DIALOG_BOX.OK);
             return;
         }
         let agentOptionsJson = {};
@@ -217,7 +217,7 @@ export class CalculateSrComponent extends BusinessUnitSrMonthlyResultCommonContr
             .subscribe(data => {
                 if (data.message) {
                    let warningMessage = data.message;
-                   this.tipSharedService.messageDialogBoxAngularService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                   this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
                     this.domain.recordEdited = false;
                     this.domain.agentData = data.agentInfo ? data.agentInfo : {};
@@ -296,7 +296,7 @@ export class CalculateSrComponent extends BusinessUnitSrMonthlyResultCommonContr
                 let supplierList = data.gVendorDataList;
                 if (data.message) {
                     let warningMessage = data.message;
-                    this.tipSharedService.messageDialogBoxAngularService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                    this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
 
                 } else if (supplierList && supplierList.length > 0) {
                     this.TSrMonthlyResultOptions.SiteCode = supplierList[0].siteCode;

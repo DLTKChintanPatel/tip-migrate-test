@@ -118,10 +118,10 @@ export class IpMainListComponent extends IpMainCommonController implements OnIni
         }
         this.ipMainListService.queryIpList(params).subscribe(data => {
             if (data.message && data.messageType != "INFO") {
-                this.tipSharedService.messageDialogBoxAngularService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
+                this.tipSharedService.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
                 if (data.message) {
-                    this.tipSharedService.messageDialogBoxAngularService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
+                    this.tipSharedService.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
                 }
                 this.domain.ipMaintenanceListGridData = data.records;
                 this.domain.createMapSource();

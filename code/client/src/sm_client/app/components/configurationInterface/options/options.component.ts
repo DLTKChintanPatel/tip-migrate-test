@@ -391,7 +391,7 @@ export class OptionsComponent extends ConfigurationInterfaceCommonController imp
         if (this.currentBuRecord.sendOnlyCompletedReceiver == 'F') {
             let warningMessage = this.getVariMessage('SEND_ONLY_COMPLETED_RECEIVER_WARNING').replace('%1%', this.vari[0].SEND_ONLY_COMPLETED_RECEIVER);
             
-            this.tipSharedService.messageDialogBoxAngularService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(res => {
+            this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(res => {
                 if(res == this.enums.MESSAGE_DIALOG_BOX.YES) {
                     this.clickWarningYes();
                 } else {
@@ -528,7 +528,7 @@ export class OptionsComponent extends ConfigurationInterfaceCommonController imp
         this.optionsService.getStgTableColumnsAndActiveDirMapping(params).subscribe((data) => {
             if (data.message) {
                 let warningMessage = this.getVariMessage(data.message);
-                this.tipSharedService.messageDialogBoxAngularService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
                 this.interfaceAgentOptionsData.ActiveDirDatabaseFieldMapForPersonnel = data.activeDirectoryAndDatabaseFieldMapList;
             }
@@ -543,7 +543,7 @@ export class OptionsComponent extends ConfigurationInterfaceCommonController imp
         this.optionsService.testActiveDirectoryConnection(params).subscribe(data => {
             if (data.message) {
                 this.warningMessage = this.getVariMessage(data.message);
-                this.tipSharedService.messageDialogBoxAngularService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
             }
         });
     }

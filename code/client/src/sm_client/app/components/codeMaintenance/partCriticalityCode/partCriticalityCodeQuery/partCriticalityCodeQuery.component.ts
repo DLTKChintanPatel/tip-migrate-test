@@ -35,7 +35,7 @@ export class PartCriticalityCodeQuery extends PartCriticalityCodeCommonControlle
         this.uiRouter = uiRouter;
         this.vari = this.dataService.languageObject
 
-        if(!tipSharedService.rootScope.previousState.includes('app.codemaintenance.partcriticalitycode')) {
+        if(!tipSharedService.stateInfoService.getPreviousState().includes('app.codemaintenance.partcriticalitycode')) {
             this.domain.clear();
         }
     }
