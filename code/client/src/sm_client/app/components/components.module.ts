@@ -152,8 +152,7 @@ import { TraceableConfigurationModule } from "./traceableConfigurationAngular/tr
 import { SupplierMasterModule } from "./supplierMaster/supplierMaster.module";
 import { DocumentViewerModule } from "./documentViewer/documentViewer.module";
 import { UnauthorizedDocumentViewerModule } from "./unAuthorized/dmViewer/dmViewer.module";
-import { DashboardModule } from "./dashboardAngular/dashboard.module";
-import { SfeDashboardModule } from "./sfeDashboard/angular/sfeDashboard/sfeDashboard.module";
+import { DashboardModule } from "./dashboard/dashboard.module";
 
 import { GtProcessModule } from "./gtProcess/gtProcess.module";
 @NgModule({
@@ -317,7 +316,6 @@ import { GtProcessModule } from "./gtProcess/gtProcess.module";
     UnauthorizedDocumentViewerModule,
     GtProcessModule,
     DashboardModule,
-    SfeDashboardModule
   ],
   entryComponents: []
 })

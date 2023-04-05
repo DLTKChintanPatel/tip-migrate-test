@@ -4,9 +4,9 @@ import { UIRouterModule } from "@uirouter/angular";
 import { GenericCodeMaintenanceTabsModule } from "src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceTabs/genericCodeMaintenanceTabs.module";
 import { sfeDashboardState } from './sfeDashboard.state';
 import { SfeDashboard } from "./sfeDashboard.component";
-import { SkillPersonnelFindFormModule } from "../../../common/findFormAngular/skillPersonnelFindForm/skillPersonnelFindForm.module";
-import { TipInfoDrilldownModule } from "../../../common/tipInfoDrilldown/tipInfoDrilldown.module";
-import { GridModule } from "../../../tipBasicComponents/grid/grid.module";
+import { SkillPersonnelFindFormModule } from "../common/findFormAngular/skillPersonnelFindForm/skillPersonnelFindForm.module";
+import { TipInfoDrilldownModule } from "../common/tipInfoDrilldown/tipInfoDrilldown.module";
+import { GridModule } from "../tipBasicComponents/grid/grid.module";
 
 
 @NgModule({
