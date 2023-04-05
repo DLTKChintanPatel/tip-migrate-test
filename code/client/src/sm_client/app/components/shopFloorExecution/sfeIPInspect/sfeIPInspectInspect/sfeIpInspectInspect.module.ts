@@ -12,7 +12,7 @@ import {CommonCriteriaFindFormModule} from "../../../common/findFormAngular/comm
 import {TipAttachmentBarModule} from "../../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.module";
 import {GridModule} from "../../../tipBasicComponents/grid/grid.module";
 import {DxHtmlEditorModule} from "devextreme-angular";
-import { CritRecMeasurementPopUpModule } from "../../../common/critRecMeasurementsPopUpAngular/critRecMeasurementsPopUp.module";
+import { CritRecMeasurementPopUpModule } from "../../../common/critRecMeasurementsPopUp/critRecMeasurementsPopUp.module";
 import { sfeIpInspectInspectState } from "./sfeIpInspectInspect.state";
 
 

@@ -3,7 +3,7 @@ import { NgModule } from "@angular/core";
 import { FormsModule } from "@angular/forms";
 import { UIRouterModule } from "@uirouter/angular";
 import { DxCheckBoxModule } from "devextreme-angular";
-import { CopyMultiNcFormModule } from "../../../common/copyMultiNcFormAngular/copyMultiNcForm.module";
+import { CopyMultiNcFormModule } from "../../../common/copyMultiNcForm/copyMultiNcForm.module";
 import { LocationFindFormModule } from "../../../common/findFormAngular/locationFindForm/locationFindForm.module";
 import { LoginIdFindFormModule } from "../../../common/findFormAngular/loginIdFindForm/loginIdFindForm.module";
 import { MassReassCommForNcCaModule } from "../../../common/massReassCommForNcCaAngular/massReassCommForNcCa.module";

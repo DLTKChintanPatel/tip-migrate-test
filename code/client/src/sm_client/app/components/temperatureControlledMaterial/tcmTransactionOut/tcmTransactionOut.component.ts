@@ -17,7 +17,7 @@ import { GLocationCodes } from 'src/sm_client/app/common/dataservice/domain/gLoc
 import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
 import { WorkOrderFindFormComponent, WorkOrderFindFormEvent } from '../../common/findFormAngular/workOrderFindForm/workOrderFindForm.component';
 import { InventoryItemNumberFindFormComponent } from '../../common/findFormAngular/inventoryItemNumberFindForm/inventoryItemNumberFindForm.component';
-import { MaterialExpirationWarningMessagesComponent } from '../../common/materialExpirationWarningMessagesAngular/materialExpirationWarningMessages.component';
+import { MaterialExpirationWarningMessagesComponent } from '../../common/materialExpirationWarningMessages/materialExpirationWarningMessages.component';
 import { hideModal, showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
 import { TipInfoDrilldownComponent } from '../../common/tipInfoDrilldown/tipInfoDrilldown.component';
 import { InfoDrillDownType } from 'src/sm_client/app/common/dataservice/dto/infoDrilldownRequestDTO.model';

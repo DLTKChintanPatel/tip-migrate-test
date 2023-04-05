@@ -7,7 +7,7 @@ import { FormsModule } from "@angular/forms";
 import { InventoryItemNumberFindFormModule } from "../../common/findFormAngular/inventoryItemNumberFindForm/inventoryItemNumberFindForm.module";
 import { WorkOrderFindFormModule } from "../../common/findFormAngular/workOrderFindForm/workOrderFindForm.module";
 import { GridModule } from "../../tipBasicComponents/grid/grid.module";
-import { MaterialExpirationWarningMessagesModule } from "../../common/materialExpirationWarningMessagesAngular/materialExpirationWarningMessages.module";
+import { MaterialExpirationWarningMessagesModule } from "../../common/materialExpirationWarningMessages/materialExpirationWarningMessages.module";
 import { TipAttachmentBarModule } from "../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.module";
 import { TipInfoDrilldownModule } from "../../common/tipInfoDrilldown/tipInfoDrilldown.module";
 import { TipDownloadFileModule } from "../../tipBasicComponents/tip-download-file/tip-download-file.module";

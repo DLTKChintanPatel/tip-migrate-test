@@ -19,7 +19,7 @@ import { TipInfoDrilldownModule } from "../common/tipInfoDrilldown/tipInfoDrilld
 import { TipZoomMemoFormModule } from "../common/tipZoomMemoForm/tipZoomMemoForm.module";
 import { InventoryItemNumberFindFormModule } from "../common/findFormAngular/inventoryItemNumberFindForm/inventoryItemNumberFindForm.module";
 import { ItemMasterControlFindFormModule } from "../common/findFormAngular/itemMasterControlForm/itemMasterControlForm.module";
-import { MaterialExpirationWarningMessagesModule } from "../common/materialExpirationWarningMessagesAngular/materialExpirationWarningMessages.module";
+import { MaterialExpirationWarningMessagesModule } from "../common/materialExpirationWarningMessages/materialExpirationWarningMessages.module";
 import { AssetNumberFindFormModule } from "../common/findFormAngular/assetNumberFindForm/assetNumberFindForm.module";
 import { TipRiTraceSelectModule } from "../common/tipRiTraceSelect/tipRiTraceSelect.module";
 import { NcWorkFlowHoldStatusPromptModule } from "../tipCommonComponents/nc-work-flow-hold-status-prompt/nc-work-flow-hold-status-prompt.module";
