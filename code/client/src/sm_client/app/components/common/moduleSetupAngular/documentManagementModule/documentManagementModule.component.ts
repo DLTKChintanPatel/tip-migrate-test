@@ -52,9 +52,7 @@ export interface dmPwadminExtended extends Omit<DmPwadmin, dmPwadminBooleanKeys>
     selector: 'document-management-module',
     templateUrl: './documentManagementModule.html'
 })
-
 export class DocumentManagementModuleComponent {
-
     @Input() lang: any;
     userData: any;
     vari: any;
@@ -73,16 +71,12 @@ export class DocumentManagementModuleComponent {
         this.userData = this.dataService.getUser().getUserData();
         this.vari = this.dataService.returnLanguage();
         this.documentManagementModuleService = documentManagementModuleService;
-
         if (this.userData.menuAccessMap.ACfrmAcAccessSetup318.accessType == "E") {
             this.viewOnlyUser = false;
         } else {
             this.viewOnlyUser = true;
         }
-
     }
-
-    
 
     processDataFromResponse(data) {
         data.dmPwadmin.alwReassign = data.dmPwadmin.alwReassign == 'T' ? true : false;
@@ -103,7 +97,6 @@ export class DocumentManagementModuleComponent {
         data.dmPwadmin.alwProcessRptPrint = data.dmPwadmin.alwProcessRptPrint == 'T' ? true : false;
         data.dmPwadmin.alwObsoleteDocPrint = data.dmPwadmin.alwObsoleteDocPrint == 'T' ? true : false;
         data.dmPwadmin.alwSupersededDocPrint = data.dmPwadmin.alwSupersededDocPrint == 'T' ? true : false;
-
         return data;
     }
 
@@ -131,27 +124,24 @@ export class DocumentManagementModuleComponent {
         return documentManagement;
     }
 
-    allowSubscribeAllLoginUpdated() {
+    allowSubscribeAllLoginUpdated(): void {
         if (this.documentManagement) {
             this.documentManagement.allowSubscribeOwnLogin = this.documentManagement.allowSubscribeAllLogin ? false : this.documentManagement.allowSubscribeOwnLogin;
         }
     }
 
-    allowSubscribeOwnLoginUpdated() {
+    allowSubscribeOwnLoginUpdated(): void {
         if (this.documentManagement) {
             this.documentManagement.allowSubscribeAllLogin = this.documentManagement.allowSubscribeOwnLogin ? false : this.documentManagement.allowSubscribeAllLogin;
         }
     }
 
-    initializeData() {
+    initializeData(): void {
         let params = {
             "securityGroup": this.parentScope.domain.currentSelectedSecurityGroupRecord.securityGroup,
             "businessUnit": this.userData.businessUnit,
             "moduleType": this.parentScope.domain.currentSelectedModule
         };
-
-        
-
         this.documentManagementModuleService.getModuleSetupDataForDM(params).subscribe(data => {
             if (data) {
                 data.dmPwadmin = data.dmPwadmin;
@@ -160,7 +150,6 @@ export class DocumentManagementModuleComponent {
                 showModal('#documentManagementModule');
             }
         });
-
     }
 
     performUpdate() {
@@ -168,17 +157,12 @@ export class DocumentManagementModuleComponent {
         let params = {
             "dmPwadmin": requestdocumentManagement
         };
-
-        
-
         this.documentManagementModuleService.saveOrUpdateDocumentManagementModule(params)
             .subscribe(data => {
                 if (data) {
                     hideModal("#documentManagementModule");
                 }
             });
-
-
     }
 
     openDocumentManagementModule(param) {

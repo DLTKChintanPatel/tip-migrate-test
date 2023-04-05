@@ -13,11 +13,8 @@ import { AccessControlModuleService } from "./accessControlModule.service";
     selector: 'access-control-module',
     templateUrl: './accessControlModule.html'
 })
-
 export class AccessControlModuleComponent {
-
     @Input() lang: any;
-
     userData: any;
     vari: any;
     viewOnlyUser: boolean;
@@ -30,14 +27,12 @@ export class AccessControlModuleComponent {
     selectedModule: string;
 
     constructor(accessControlModuleService: AccessControlModuleService, 
-        angularDataService: AngularDataService) {
-        
+        angularDataService: AngularDataService) {      
         this.name = 'accessControlModule';
         this.accessControlModuleService = accessControlModuleService;
         this.dataService = angularDataService;
         this.userData = this.dataService.getUser().getUserData();
         this.vari = this.dataService.returnLanguage();
-
         if (this.userData.menuAccessMap.ACfrmAcAccessSetup318.accessType == "E") {
             this.viewOnlyUser = false;
         } else {
@@ -45,15 +40,12 @@ export class AccessControlModuleComponent {
         }
     }
 
-    
-
     initializeData(): void {
         let params = {
             "securityGroup": this.securityGroup,
             "businessUnit": this.userData.businessUnit,
              "moduleType":this.selectedModule
         };
-
         this.accessControlModuleService.getModuleSetupData(params).subscribe(data =>{
             if(!data.message){
                 this.accessControl = data.acPwadmin;
@@ -67,7 +59,6 @@ export class AccessControlModuleComponent {
         let params = {
             "acPwadmin": this.accessControl
         };
-
         this.accessControlModuleService.saveOrUpdateAccessControlModule(params)
         .subscribe(data=>{
             if(data){
@@ -75,8 +66,6 @@ export class AccessControlModuleComponent {
             }
         });
     }
-
-
 
     configureSchemaChanged(): void {
         this.accessControl.alwApplyView = 'F';
@@ -92,7 +81,6 @@ export class AccessControlModuleComponent {
 }
 
 export type acPwadminBooleanKeys = 'alwApprScheduleRecPurge' | 'alwFullOrLimitedLoginEdit' ;
-
 export interface acPwadminExtended extends Omit<AcPwadmin, acPwadminBooleanKeys> {
    alwApprScheduleRecPurge?: boolean | string;
    alwFullOrLimitedLoginEdit?: number;

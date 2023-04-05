@@ -5,7 +5,6 @@ import { AngularDataService } from 'src/sm_client/app/common/dataservice/angular
 @Injectable({
     providedIn: 'root',
 })
-
 export class ChangeManagementModuleService{
     angularDataService: AngularDataService;
 
@@ -22,5 +21,4 @@ export class ChangeManagementModuleService{
         return this.angularDataService.saveOrUpdateChangeManagementModule(params)
             .pipe(map(response => response.body));
     }
-
 }

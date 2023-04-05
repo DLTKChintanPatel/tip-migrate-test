@@ -1,17 +1,18 @@
 <!-- --ignore-html-conversion -->
 <style>
-    .module-setup fieldset{
-    padding: 4px;
-}
-.module-setup fieldset legend{
-    margin-bottom: 4px;
-    font-size: 18px;
-    font-weight: bold;
-}
+    .module-setup fieldset {
+        padding: 4px;
+    }
+    .module-setup fieldset legend {
+        margin-bottom: 4px;
+        font-size: 18px;
+        font-weight: bold;
+    }
 </style>
-<div class="modal" id="advProductQualityModule" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+<div class="modal" id="advProductQualityModule" tabindex="-1" role="dialog" data-backdrop="static"
+    aria-labelledby="myModalLabel">
     <div class="modal-dialog modal-lg" role="document" style="margin-top: 90px;">
-        <div class="modal-content" *ngIf = 'advProductQuality'>
+        <div class="modal-content" *ngIf='advProductQuality'>
             <div class="modal-header">
                 <h3 class="modal-title text-center">{{vari[0].ADVANCED_PRODUCT_QUALITY_SETUP}}</h3>
             </div>
@@ -19,15 +20,11 @@
                 <fieldset>
                     <legend>{{vari[0].GENERAL_APQ_SETUP}}</legend>
                     <div>
-                        
                         <div class="row">
                             <div class="col-sm-6">
                                 <label>
-                                    <!--
-                                    <div dx-check-box="{value: true, bindingOptions: {disabled: 'vm.viewOnlyUser'}}" ng-model="vm.advProductQuality.modSpecificMotd"></div>
-                                    -->
-
-                                    <dx-check-box (value) = 'true' [(ngModel)] = 'advProductQuality.modSpecificMotd'  [disabled]="viewOnlyUser" ></dx-check-box>
+                                    <dx-check-box (value)='true' [(ngModel)]='advProductQuality.modSpecificMotd'
+                                        [disabled]="viewOnlyUser"></dx-check-box>
                                     {{vari[0].MAINTAIN_MODULE_SPECIFIC_MESSAGE_OF_THE_DAY}}
                                 </label>
                             </div>
@@ -35,42 +32,32 @@
                         <div class="row">
                             <div class="col-sm-6">
                                 <label>
-                                    <!--
-                                    <div dx-check-box="{value: true, bindingOptions: {disabled: 'vm.viewOnlyUser'}}" ng-model="vm.advProductQuality.allowDocumentCreation"></div>
-                                    -->
-                                    <dx-check-box (value) = 'true' [(ngModel)] = 'advProductQuality.allowDocumentCreation'  [disabled]="viewOnlyUser" ></dx-check-box>
+                                    <dx-check-box (value)='true' [(ngModel)]='advProductQuality.allowDocumentCreation'
+                                        [disabled]="viewOnlyUser"></dx-check-box>
                                     {{vari[0].ALLOW_CREATION_OF_APQ_DOCUMENTS}}
-                                    
                                 </label>
                             </div>
                         </div>
-                        
-                        
                         <div class="row">
                             <div class="col-sm-6">
                                 <label>
-                                    <!--
-                                    <div dx-check-box="{value: false, bindingOptions: {disabled: 'vm.viewOnlyUser'}}" ng-model="vm.advProductQuality.allowPerformTaskApproval"></div>
-                                    -->
-                                    <dx-check-box (value) = 'false' [(ngModel)] = 'advProductQuality.allowPerformTaskApproval'  [disabled]="viewOnlyUser" ></dx-check-box>
+                                    <dx-check-box (value)='false'
+                                        [(ngModel)]='advProductQuality.allowPerformTaskApproval'
+                                        [disabled]="viewOnlyUser"></dx-check-box>
                                     {{vari[0].ALLOW_PERFORM_TASK_APPROVAL}}
                                 </label>
                             </div>
                         </div>
-                        
                     </div>
                 </fieldset>
-
-                
-                
                 <fieldset>
                     <legend>{{vari[0].APPROVALS_TAB_SHEET_LOCATED_IN_PROCESS_MENU_ITEM}}</legend>
                     <div>
                         <div class="row">
                             <div class="col-sm-6">
                                 <label>
-                
-                                    <dx-check-box (value) = 'false' [(ngModel)] = 'advProductQuality.alwApprGroupAdd'  [disabled]="viewOnlyUser" ></dx-check-box>
+                                    <dx-check-box (value)='false' [(ngModel)]='advProductQuality.alwApprGroupAdd'
+                                        [disabled]="viewOnlyUser"></dx-check-box>
                                     {{vari[0].ALLOW_REQUIREMENTS_TO_BE_ADDED}}
                                 </label>
                             </div>
@@ -78,24 +65,22 @@
                         <div class="row">
                             <div class="col-sm-6">
                                 <label>
-                                    
-                                    <dx-check-box (value) = 'true' [(ngModel)] = 'advProductQuality.apprOverride'  [disabled]="viewOnlyUser" ></dx-check-box>
+                                    <dx-check-box (value)='true' [(ngModel)]='advProductQuality.apprOverride'
+                                        [disabled]="viewOnlyUser"></dx-check-box>
                                     {{vari[0].ALLOW_APPROVAL_OVERRIDE_TO_MARK_AS_NOT_APPLICABLE}}
                                 </label>
                             </div>
                         </div>
                     </div>
                 </fieldset>
-
-                
                 <fieldset>
                     <legend>{{vari[0].ADV_PRODUCT_QUALITY_PRIVILEGE_AFTER_DATA_IS_PROCESSED}}</legend>
                     <div>
                         <div class="row">
                             <div class="col-sm-6">
                                 <label>
-                                    <dx-check-box (value) = 'true' [(ngModel)] = 'advProductQuality.alwReassign'  [disabled]="viewOnlyUser" ></dx-check-box>
-                                    
+                                    <dx-check-box (value)='true' [(ngModel)]='advProductQuality.alwReassign'
+                                        [disabled]="viewOnlyUser"></dx-check-box>
                                     {{vari[0].ALLOW_REASSIGN}}
                                 </label>
                             </div>
@@ -103,7 +88,8 @@
                         <div class="row">
                             <div class="col-sm-6">
                                 <label>
-                                    <dx-check-box (value) = 'true' [(ngModel)] = 'advProductQuality.alwRvrsRvsOther'  [disabled]="viewOnlyUser" ></dx-check-box>
+                                    <dx-check-box (value)='true' [(ngModel)]='advProductQuality.alwRvrsRvsOther'
+                                        [disabled]="viewOnlyUser"></dx-check-box>
                                     {{vari[0].ALLOW_REVERSE_REVISE_FOR_STATUSES_OTHER_THAN_CLOSED}}
                                 </label>
                             </div>
@@ -111,7 +97,8 @@
                         <div class="row">
                             <div class="col-sm-6">
                                 <label>
-                                    <dx-check-box (value) = 'true' [(ngModel)] = 'advProductQuality.alwRvrsRvsCls'  [disabled]="viewOnlyUser" ></dx-check-box>
+                                    <dx-check-box (value)='true' [(ngModel)]='advProductQuality.alwRvrsRvsCls'
+                                        [disabled]="viewOnlyUser"></dx-check-box>
                                     {{vari[0].ALLOW_REVERSE_REVISE_FOR_STATUS_OF_CLOSED}}
                                 </label>
                             </div>
@@ -119,20 +106,21 @@
                         <div class="row">
                             <div class="col-sm-6">
                                 <label>
-                                    <dx-check-box (value) = 'false' [(ngModel)] = 'advProductQuality.allowReassignEmailCc'  [disabled]="viewOnlyUser" ></dx-check-box>
+                                    <dx-check-box (value)='false' [(ngModel)]='advProductQuality.allowReassignEmailCc'
+                                        [disabled]="viewOnlyUser"></dx-check-box>
                                     {{vari[0].ALLOW_SELECTION_OF_CC_EMAIL_LOGIN_ID_WHEN_REASSIGNING_A_DOCUMENT}}
                                 </label>
                             </div>
                         </div>
                     </div>
                 </fieldset>
-
                 <fieldset>
                     <legend>{{vari[0].ALLOW_PROCESS_FROM_STATUS}}</legend>
                     <div class="row">
                         <div class="col-sm-6">
                             <label>
-                                <dx-check-box (value) = 'true' [(ngModel)] = 'advProductQuality.allowProcNew'  [disabled]="viewOnlyUser" ></dx-check-box>
+                                <dx-check-box (value)='true' [(ngModel)]='advProductQuality.allowProcNew'
+                                    [disabled]="viewOnlyUser"></dx-check-box>
                                 {{vari[0].ALLOW_PROCESS_FROM_NEW}}
                             </label>
                         </div>
@@ -140,7 +128,8 @@
                     <div class="row">
                         <div class="col-sm-6">
                             <label>
-                                <dx-check-box (value) = 'true' [(ngModel)] = 'advProductQuality.allowProcWcl'  [disabled]="viewOnlyUser" ></dx-check-box>
+                                <dx-check-box (value)='true' [(ngModel)]='advProductQuality.allowProcWcl'
+                                    [disabled]="viewOnlyUser"></dx-check-box>
                                 {{vari[0].ALLOW_PROCESS_FROM_WCL}}
                             </label>
                         </div>
@@ -148,23 +137,21 @@
                     <div class="row">
                         <div class="col-sm-6">
                             <label>
-                                <dx-check-box (value) = 'true' [(ngModel)] = 'advProductQuality.allowProcWp'  [disabled]="viewOnlyUser" ></dx-check-box>
+                                <dx-check-box (value)='true' [(ngModel)]='advProductQuality.allowProcWp'
+                                    [disabled]="viewOnlyUser"></dx-check-box>
                                 {{vari[0].ALLOW_PROCESS_FROM_WP}}
                             </label>
                         </div>
                     </div>
                 </fieldset>
-
                 <fieldset>
                     <legend>{{vari[0].ALLOW_USERS_TO_SUBSCRIBE_TO_DOCUMENTS}}</legend>
                     <div class="row">
                         <div class="col-sm-6">
                             <label>
-                                <!--
-                                 todo: check onValueChanged
-                                <div dx-check-box="{value: true, onValueChanged: vm.allowSubscribeOwnLoginUpdated, bindingOptions: {disabled: 'vm.viewOnlyUser'}}" ng-model="vm.advProductQuality.allowSubscribeOwnLogin"></div>
-                                -->
-                                <dx-check-box (value) = 'true' (change) = 'allowSubscribeOwnLoginUpdated()' [(ngModel)] = 'advProductQuality.allowSubscribeOwnLogin'  [disabled]="viewOnlyUser" ></dx-check-box>
+                                <dx-check-box (value)='true' (change)='allowSubscribeOwnLoginUpdated()'
+                                    [(ngModel)]='advProductQuality.allowSubscribeOwnLogin'
+                                    [disabled]="viewOnlyUser"></dx-check-box>
                                 {{vari[0].ALLOW_SUBSCRIPTION_OF_DOCUMENTS_TO_CURRENTLY_LOGGED_IN_USER_ONLY}}
                             </label>
                         </div>
@@ -172,31 +159,24 @@
                     <div class="row">
                         <div class="col-sm-6">
                             <label>
-                                
-                                <!--
-                                <div dx-check-box="{value: true, onValueChanged: vm.allowSubscribeAllLoginUpdated, bindingOptions: {disabled: 'vm.viewOnlyUser'}}" ng-model="vm.advProductQuality.allowSubscribeAllLogin"></div>
-                                -->
-                                
-                                <dx-check-box (value) = 'true' (change)="allowSubscribeAllLoginUpdated()" [(ngModel)] = 'advProductQuality.allowSubscribeAllLogin'  [disabled]="viewOnlyUser" ></dx-check-box>
+                                <dx-check-box (value)='true' (change)="allowSubscribeAllLoginUpdated()"
+                                    [(ngModel)]='advProductQuality.allowSubscribeAllLogin'
+                                    [disabled]="viewOnlyUser"></dx-check-box>
                                 {{vari[0].ALLOW_SUBSCRIPTION_OF_DOCUMENTS_TO_ANY_LOGIN_ID}}
                             </label>
                         </div>
                     </div>
                 </fieldset>
-
-            
-            
-
-            
                 <div class="row">
                     <div class="col-sm-6 text-right">
-                        <button id="okButton" type="button" [disabled]="viewOnlyUser" class="btn btn-primary" (click)="performUpdate()" attr.title="{{vari[0].OK}}"> {{vari[0].OK }} </button>
+                        <button id="okButton" type="button" [disabled]="viewOnlyUser" class="btn btn-primary"
+                            (click)="performUpdate()" attr.title="{{vari[0].OK}}"> {{vari[0].OK }} </button>
                     </div>
                     <div class="col-sm-6">
-                        <button type="button" class="btn btn-default" data-dismiss="modal" attr.title="{{vari[0].CANCEL}}"> {{vari[0].CANCEL}} </button>
+                        <button type="button" class="btn btn-default" data-dismiss="modal"
+                            attr.title="{{vari[0].CANCEL}}"> {{vari[0].CANCEL}} </button>
                     </div>
                 </div>
-            
             </div>
         </div>
     </div>

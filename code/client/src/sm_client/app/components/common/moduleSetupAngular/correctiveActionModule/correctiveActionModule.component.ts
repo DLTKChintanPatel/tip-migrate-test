@@ -48,15 +48,11 @@ export interface caPwadminEXtended extends Omit<CaPwadmin, caPwadminBooleanKeys>
     modSpecificMotd?: boolean | string;
 }
 
-
 @Component({
     selector: 'corrective-action-module',
     templateUrl: './correctiveActionModule.html'
 })
-
-
 export class CorrectiveActionModuleComponent {
-
     @Input() lang: any;
     userData: any;
     vari: any;
@@ -68,8 +64,7 @@ export class CorrectiveActionModuleComponent {
     correctiveAction: caPwadminEXtended;
 
     constructor(correctiveActionModuleService: CorrectiveActionModuleService,
-        angularDataService: AngularDataService
-    ) {
+        angularDataService: AngularDataService) {
         this.name = 'correctiveActionModule';
         this.dataService = angularDataService;
         this.userData = this.dataService.getUser().getUserData();
@@ -81,9 +76,6 @@ export class CorrectiveActionModuleComponent {
             this.viewOnlyUser = true;
         }
     }
-
-
-    
 
     processDataFromResponse(data) {
         data.caPwadmin.apprOverride = data.caPwadmin.apprOverride == 'T' ? true : false;
@@ -121,7 +113,6 @@ export class CorrectiveActionModuleComponent {
         data.caPwadmin.allowDateResponseEdit = data.caPwadmin.allowDateResponseEdit == 'T' ? true : false;
         data.caPwadmin.allowDateExtendedEdit = data.caPwadmin.allowDateExtendedEdit == 'T' ? true : false;
         data.caPwadmin.allowDateActionEdit = data.caPwadmin.allowDateActionEdit == 'T' ? true : false;
-
         return data;
     }
 
@@ -166,26 +157,19 @@ export class CorrectiveActionModuleComponent {
         return correctiveAction;
     }
 
-    initializeData() {
-
+    initializeData(): void {
         let params = {
             "securityGroup": this.parentScope.domain.currentSelectedSecurityGroupRecord.securityGroup,
             "businessUnit": this.userData.businessUnit,
             "moduleType": this.parentScope.domain.currentSelectedModule
         };
-
-        
-
         this.correctiveActionModuleService.getModuleSetupDataForCA(params).subscribe(data => {
-            console.log(params);
-            console.log(data);
             if (data) {
                 data = this.processDataFromResponse(data);
                 this.correctiveAction = data.caPwadmin;
                 showModal("#correctiveActionModule");
             }
         });
-
     }
 
     performUpdate() {
@@ -193,9 +177,6 @@ export class CorrectiveActionModuleComponent {
         let params = {
             "caPwadmin": requestcorrectiveAction
         };
-
-        
-
         this.correctiveActionModuleService.saveOrUpdateCorrectiveActionModule(params)
             .subscribe(data => {
                 if (data) {
@@ -203,7 +184,6 @@ export class CorrectiveActionModuleComponent {
                 }
             });
     }
-
 
     allowSubscribeAllLoginUpdated() {
         if (this.correctiveAction) {

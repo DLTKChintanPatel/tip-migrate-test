@@ -45,11 +45,8 @@ export interface cmPwadminExtended extends Omit<CmPwadmin, cmPwadminBooleanKeys>
     selector: 'change-management-module',
     templateUrl: './changeManagementModule.html'
 })
-
 export class ChangeManagementModuleComponent {
-
     @Input() lang: any;
-
     userData: any;
     vari: any;
     viewOnlyUser: boolean;
@@ -76,7 +73,6 @@ export class ChangeManagementModuleComponent {
         } else {
             this.viewOnlyUser = true;
         }
-
         this.dataToConvert = [
             "modSpecificMotd",
             "allowDocumentCreation",
@@ -95,39 +91,15 @@ export class ChangeManagementModuleComponent {
         ];
     }
 
-
-
-    
-
     processDataFromResponse(data) {
         if (data && data.cmPwadmin) {
             this.dataToConvert.forEach(x => data.cmPwadmin[x] = data.cmPwadmin[x] == "T");
-            /*
-            for(var element of this.dataToConvert){
-                if(data.cmPwadmin[element] == "T"){
-                    data.cmPwadmin[element] = true;
-                }else{
-                    data.cmPwadmin[element] = false;
-                }
-            }
-            */
         }
         return data;
     }
 
     processRequestForSave(changeManagement) {
         this.dataToConvert.forEach(x => changeManagement[x] = changeManagement[x] ? "T" : "F");
-        
-        /*
-        for(var element of this.dataToConvert){
-            if(changeManagement[element] == "T"){
-                changeManagement[element] = true;
-            }else{
-                changeManagement[element] = false;
-            }
-        }
-        */
-        
         if (!changeManagement.securityGroup) {
             changeManagement.securityGroup = this.parentScope.domain.currentSelectedSecurityGroupRecord.securityGroup;
         }
@@ -137,16 +109,12 @@ export class ChangeManagementModuleComponent {
         return changeManagement;
     }
 
-    initializeData() {
-
+    initializeData(): void {
         let params = {
             "securityGroup": this.parentScope.domain.currentSelectedSecurityGroupRecord.securityGroup,
             "businessUnit": this.userData.businessUnit,
-            //"moduleType":    parentScope.domain.currentSelectedModule
-            "moduleType": "CM"
+            "moduleType":    this.parentScope.domain.currentSelectedModule
         };
-
-        
 
         this.changeManagementModuleService.getModuleSetupDataForCM(params).subscribe(data => {
             console.log('data: '+data);
@@ -160,8 +128,6 @@ export class ChangeManagementModuleComponent {
                 }
             }
         });
-
-
     }
 
     performUpdate() {
@@ -169,7 +135,6 @@ export class ChangeManagementModuleComponent {
             "cmPwadmin": this.processRequestForSave(lodash.cloneDeep(this.changeManagement)),
             "businessUnit": this.userData.businessUnit
         };
-
         this.changeManagementModuleService.saveOrUpdateChangeManagementModule(params)
             .subscribe(data => {
                 if (data) {

@@ -48,14 +48,11 @@ export interface chPwadminExtended extends Omit<ChPwadmin, chPwadminBooleanKeys>
     modSpecificMotd?: boolean | string;
 }
 
-
 @Component({
     selector: 'complaint-handling-module',
     templateUrl: './complaintHandlingModule.html'
 })
-
 export class ComplaintHandlingModuleComponent {
-
     @Input() lang: any;
     userData: any;
     vari: any;
@@ -73,16 +70,12 @@ export class ComplaintHandlingModuleComponent {
         this.userData = this.dataService.getUser().getUserData();
         this.vari = this.dataService.returnLanguage();
         this.complaintHandlingModuleService = complaintHandlingModuleService;
-
         if (this.userData.menuAccessMap.ACfrmAcAccessSetup318.accessType == "E") {
             this.viewOnlyUser = false;
         } else {
             this.viewOnlyUser = true;
         }
     }
-
-
-    
 
     processDataFromResponse(data) {
         data.chPwadmin.modSpecificMotd = data.chPwadmin.modSpecificMotd == 'T' ? true : false;
@@ -135,13 +128,7 @@ export class ComplaintHandlingModuleComponent {
             "securityGroup": this.parentScope.domain.currentSelectedSecurityGroupRecord.securityGroup,
             "businessUnit": this.userData.businessUnit,
             "moduleType": this.parentScope.domain.currentSelectedModule
-            //"moduleType": 'CH'
         };
-
-        console.log(params);
-
-        
-
         this.complaintHandlingModuleService.getModuleSetupDataForCH(params).subscribe(data => {
             if (data) {
                 data = this.processDataFromResponse(data);
@@ -149,7 +136,6 @@ export class ComplaintHandlingModuleComponent {
                 showModal('#complaintHandlingModule');
             }
         });
-
     }
 
     performUpdate() {
@@ -157,9 +143,6 @@ export class ComplaintHandlingModuleComponent {
         let params = {
             "chPwadmin": requestcomplaintHandling
         };
-
-        
-
         this.complaintHandlingModuleService.saveOrUpdateComplaintHandlingModule(params)
             .subscribe(data => {
                 if (data) {

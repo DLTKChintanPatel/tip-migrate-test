@@ -5,7 +5,6 @@ import { AngularDataService } from "src/sm_client/app/common/dataservice/angular
 @Injectable({
     providedIn: 'root',
 })
-
 export class ComplaintHandlingModuleService{
     angularDataService: AngularDataService;
 
@@ -22,5 +21,4 @@ export class ComplaintHandlingModuleService{
         return this.angularDataService.saveOrUpdateComplaintHandlingModule(params)
             .pipe(map(response => response.body));
     }
-
 }

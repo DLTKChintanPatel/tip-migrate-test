@@ -46,9 +46,7 @@ export interface apqPwadminExtended extends Omit<ApqPwadmin, apqPwadminBooleanKe
     selector: 'adv-product-quality-module',
     templateUrl: './advProductQualityModule.html'
 })
-
 export class AdvProductQualityModuleComponent {
-
     @Input() lang: any;
     userData: any;
     vari: any;
@@ -61,20 +59,17 @@ export class AdvProductQualityModuleComponent {
     advProductQuality: apqPwadminExtended;
 
     constructor(advProductQualityModuleService: AdvProductQualityModuleService,
-        angularDataService: AngularDataService
-    ) {
+        angularDataService: AngularDataService) {
         this.name = 'advProductQualityModule';
         this.dataService = angularDataService;
         this.userData = this.dataService.getUser().getUserData();
         this.vari = this.dataService.returnLanguage();
         this.advProductQualityModuleService = advProductQualityModuleService;
-
         if (this.userData.menuAccessMap.ACfrmAcAccessSetup318.accessType == "E") {
             this.viewOnlyUser = false;
         } else {
             this.viewOnlyUser = true;
         }
-
         this.dataToConvert = [
             "modSpecificMotd",
             "allowDocumentCreation",
@@ -93,16 +88,13 @@ export class AdvProductQualityModuleComponent {
         ];
     }
 
-    
-
     processDataFromResponse(data) {
         this.dataToConvert.forEach(x => data.apqPwadmin[x] = data.apqPwadmin[x] == "T");
         return data;
     }
 
     processRequestForSave(advProductQuality) {
-        this.dataToConvert.forEach(x => advProductQuality[x] = advProductQuality[x] ? "T" : "F");
-        
+        this.dataToConvert.forEach(x => advProductQuality[x] = advProductQuality[x] ? "T" : "F");       
         if (!advProductQuality.securityGroup) {
             this.advProductQuality.securityGroup = this.parentScope.domain.currentSelectedSecurityGroupRecord.securityGroup;
         }
@@ -112,17 +104,13 @@ export class AdvProductQualityModuleComponent {
         return advProductQuality;
     }
 
-    initializeData() {
+    initializeData(): void {
         this.advProductQuality = {};
         let params = {
             "securityGroup": this.parentScope.domain.currentSelectedSecurityGroupRecord.securityGroup,
             "businessUnit": this.userData.businessUnit,
             "moduleType": this.parentScope.domain.currentSelectedModule
-            //"moduleType": "APQ"
         };
-
-        
-
         this.advProductQualityModuleService.getModuleSetupData(params).subscribe(data => {
             if (data) {
                 data = this.processDataFromResponse(data);
@@ -132,13 +120,10 @@ export class AdvProductQualityModuleComponent {
         });
     }
 
-    performUpdate() {
+    performUpdate(): void {
         let params = {
             "apqPwadmin": this.processRequestForSave(lodash.cloneDeep(this.advProductQuality))
         };
-
-        
-
         this.advProductQualityModuleService.saveOrUpdateAdvProductQualityModule(params)
             .subscribe(data => {
                 if (data) {

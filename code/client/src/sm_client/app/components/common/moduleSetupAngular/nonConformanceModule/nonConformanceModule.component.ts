@@ -5,13 +5,13 @@ import { Component, Input } from '@angular/core';
 import $log from 'hlog';
 import lodash from "lodash";
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
-import { NcPwadmin } from 'src/sm_client/app/common/dataservice/domain/ncPwadmin.model';
+import { NcPwadmin } from 'src/sm_client/app/common/dataservice/domain/ncPwAdmin.model';
 import { hideModal, showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import { MESSAGE_DIALOG_BOX } from '../../enums-angular';
 import { NonConformanceModuleService } from './nonConformanceModule.service';
 
-export type ncPwadminBooleanKeys = 'allowCompleteBesidesAssign' |
+export type ncPwAdminBooleanKeys = 'allowCompleteBesidesAssign' |
     'allowConfigUpdate' |
     'allowCopyNc' |
     'allowDocumentCreation' |
@@ -68,7 +68,7 @@ export type ncPwadminBooleanKeys = 'allowCompleteBesidesAssign' |
     'sprvsrApprReq' |
     'useTemplates';
 
-export interface ncPwadminExtended extends Omit<NcPwadmin, ncPwadminBooleanKeys> {
+export interface ncPwAdminExtended extends Omit<NcPwadmin, ncPwAdminBooleanKeys> {
     allowCompleteBesidesAssign?: boolean | string;
     allowConfigUpdate?: boolean | string;
     allowCopyNc?: boolean | string;
@@ -144,7 +144,7 @@ export class NonConformanceModuleComponent {
     dataService: AngularDataService;
     nonConformanceModuleService: NonConformanceModuleService;
     messageDialogBoxService: any;
-    nonConformance: ncPwadminExtended;
+    nonConformance: ncPwAdminExtended;
 
     constructor(angularDataService: AngularDataService,
         nonConformanceModuleService: NonConformanceModuleService,
@@ -166,67 +166,67 @@ export class NonConformanceModuleComponent {
     
 
     processDataFromResponse(data) {
-        data.ncPwadmin.modSpecificMotd = data.ncPwadmin.modSpecificMotd == 'T' ? true : false;
-        data.ncPwadmin.allowDocumentCreation = data.ncPwadmin.allowDocumentCreation == 'T' ? true : false;
-        data.ncPwadmin.sprvsrApprReq = data.ncPwadmin.sprvsrApprReq == 'T' ? true : false;
-        data.ncPwadmin.allowFracasReporting = data.ncPwadmin.allowFracasReporting == 'T' ? true : false;
-        data.ncPwadmin.useTemplates = data.ncPwadmin.useTemplates == 'T' ? true : false;
-        data.ncPwadmin.allowPhysicalAccountProcess = data.ncPwadmin.allowPhysicalAccountProcess == 'T' ? true : false;
-        data.ncPwadmin.allowLinkIpToNc = data.ncPwadmin.allowLinkIpToNc == 'T' ? true : false;
-        data.ncPwadmin.allowMarkDispActionComp = data.ncPwadmin.allowMarkDispActionComp == 'T' ? true : false;
-        data.ncPwadmin.allowUserHoldNc = data.ncPwadmin.allowUserHoldNc == 'T' ? true : false;
-        data.ncPwadmin.allowConfigUpdate = data.ncPwadmin.allowConfigUpdate == 'T' ? true : false;
-        data.ncPwadmin.allowEarlyEditWclComments = data.ncPwadmin.allowEarlyEditWclComments == 'T' ? true : false;
-        data.ncPwadmin.allowEarlyEditWcaComments = data.ncPwadmin.allowEarlyEditWcaComments == 'T' ? true : false;
-        data.ncPwadmin.allowViewWdPriorToWcl = data.ncPwadmin.allowViewWdPriorToWcl == 'T' ? true : false;
-        data.ncPwadmin.allowMarkDispInspectComp = data.ncPwadmin.allowMarkDispInspectComp == 'T' ? true : false;
-        data.ncPwadmin.alwApprGroupAdd = data.ncPwadmin.alwApprGroupAdd == 'T' ? true : false;
-        data.ncPwadmin.apprOverride = data.ncPwadmin.apprOverride == 'T' ? true : false;
-        data.ncPwadmin.alwReassign = data.ncPwadmin.alwReassign == 'T' ? true : false;
-        data.ncPwadmin.alwEditWoRev = data.ncPwadmin.alwEditWoRev == 'T' ? true : false;
-        data.ncPwadmin.alwEditWoRevCls = data.ncPwadmin.alwEditWoRevCls == 'T' ? true : false;
-        data.ncPwadmin.alwRvrsRvsOther = data.ncPwadmin.alwRvrsRvsOther == 'T' ? true : false;
-        data.ncPwadmin.alwRvrsRvsCls = data.ncPwadmin.alwRvrsRvsCls == 'T' ? true : false;
-        data.ncPwadmin.alwClearIfRvrs = data.ncPwadmin.alwClearIfRvrs == 'T' ? true : false;
-        data.ncPwadmin.allowReassignEmailCc = data.ncPwadmin.allowReassignEmailCc == 'T' ? true : false;
-        data.ncPwadmin.allowMaintainPriority = data.ncPwadmin.allowMaintainPriority == 'T' ? true : false;
-        data.ncPwadmin.allowEditKeyData = data.ncPwadmin.allowEditKeyData == 'T' ? true : false;
-        data.ncPwadmin.alwProcessRptPrint = data.ncPwadmin.alwProcessRptPrint == 'T' ? true : false;
-        data.ncPwadmin.alwProcessGridExport = data.ncPwadmin.alwProcessGridExport == 'T' ? true : false;
-        data.ncPwadmin.allowViewPurchDetailsBtn = data.ncPwadmin.allowViewPurchDetailsBtn == 'T' ? true : false;
-        data.ncPwadmin.allowMassComments = data.ncPwadmin.allowMassComments == 'T' ? true : false;
-        data.ncPwadmin.allowMultipleNc = data.ncPwadmin.allowMultipleNc == 'T' ? true : false;
-        data.ncPwadmin.allowSplitNcFromCreate = data.ncPwadmin.allowSplitNcFromCreate == 'T' ? true : false;
-        data.ncPwadmin.allowMassEmail = data.ncPwadmin.allowMassEmail == 'T' ? true : false;
-        data.ncPwadmin.allowMassProcess = data.ncPwadmin.allowMassProcess == 'T' ? true : false;
-        data.ncPwadmin.allowSplitNcFromDisp = data.ncPwadmin.allowSplitNcFromDisp == 'T' ? true : false;
-        data.ncPwadmin.allowMassReverse = data.ncPwadmin.allowMassReverse == 'T' ? true : false;
-        data.ncPwadmin.allowCopyNc = data.ncPwadmin.allowCopyNc == 'T' ? true : false;
-        data.ncPwadmin.allowProcPre = data.ncPwadmin.allowProcPre == 'T' ? true : false;
-        data.ncPwadmin.allowProcWca = data.ncPwadmin.allowProcWca == 'T' ? true : false;
-        data.ncPwadmin.allowProcDis = data.ncPwadmin.allowProcDis == 'T' ? true : false;
-        data.ncPwadmin.allowProcWcl = data.ncPwadmin.allowProcWcl == 'T' ? true : false;
-        data.ncPwadmin.allowSubscribeOwnLogin = data.ncPwadmin.allowSubscribeOwnLogin == 'T' ? true : false;
-        data.ncPwadmin.allowSubscribeAllLogin = data.ncPwadmin.allowSubscribeAllLogin == 'T' ? true : false;
-        data.ncPwadmin.allowEditTaskPlanReq = data.ncPwadmin.allowEditTaskPlanReq == 'T' ? true : false;
-        data.ncPwadmin.allowRemoveTaskComplete = data.ncPwadmin.allowRemoveTaskComplete == 'T' ? true : false;
-        data.ncPwadmin.allowMarkTaskComplete = data.ncPwadmin.allowMarkTaskComplete == 'T' ? true : false;
-        data.ncPwadmin.allowMarkInspectComplete = data.ncPwadmin.allowMarkInspectComplete == 'T' ? true : false;
-        data.ncPwadmin.allowTaskPlanSequence = data.ncPwadmin.allowTaskPlanSequence == 'T' ? true : false;
-        data.ncPwadmin.allowTaskEditOutOfSeq = data.ncPwadmin.allowTaskEditOutOfSeq == 'T' ? true : false;
-        data.ncPwadmin.allowEditDescTaskPlanTemp = data.ncPwadmin.allowEditDescTaskPlanTemp == 'T' ? true : false;
-        data.ncPwadmin.allowEditDescTaskPlan = data.ncPwadmin.allowEditDescTaskPlan == 'T' ? true : false;
-        data.ncPwadmin.allowCompleteBesidesAssign = data.ncPwadmin.allowCompleteBesidesAssign == 'T' ? true : false;
-        data.ncPwadmin.allowEditAssignedTo = data.ncPwadmin.allowEditAssignedTo == 'T' ? true : false;
-        data.ncPwadmin.allowEditKeyTaskData = data.ncPwadmin.allowEditKeyTaskData == 'T' ? true : false;
-        if (!data.ncPwadmin.allowEditInvestigation) data.ncPwadmin.allowEditInvestigation = 0;
-        if (!data.ncPwadmin.allowTaskPlanWoSkill) data.ncPwadmin.allowTaskPlanWoSkill = 2;
-        if (data.ncPwadmin.ncPwadminExt) {
-            data.ncPwadmin.allowModifyNcWorkflow = data.ncPwadmin.ncPwadminExt.allowModifyNcWorkflow === 'T' ? true : false;
-            data.ncPwadmin.ncPwadminExtPk = data.ncPwadmin.ncPwadminExt.ncPwadminPk;
+        data.ncPwAdmin.modSpecificMotd = data.ncPwAdmin.modSpecificMotd == 'T' ? true : false;
+        data.ncPwAdmin.allowDocumentCreation = data.ncPwAdmin.allowDocumentCreation == 'T' ? true : false;
+        data.ncPwAdmin.sprvsrApprReq = data.ncPwAdmin.sprvsrApprReq == 'T' ? true : false;
+        data.ncPwAdmin.allowFracasReporting = data.ncPwAdmin.allowFracasReporting == 'T' ? true : false;
+        data.ncPwAdmin.useTemplates = data.ncPwAdmin.useTemplates == 'T' ? true : false;
+        data.ncPwAdmin.allowPhysicalAccountProcess = data.ncPwAdmin.allowPhysicalAccountProcess == 'T' ? true : false;
+        data.ncPwAdmin.allowLinkIpToNc = data.ncPwAdmin.allowLinkIpToNc == 'T' ? true : false;
+        data.ncPwAdmin.allowMarkDispActionComp = data.ncPwAdmin.allowMarkDispActionComp == 'T' ? true : false;
+        data.ncPwAdmin.allowUserHoldNc = data.ncPwAdmin.allowUserHoldNc == 'T' ? true : false;
+        data.ncPwAdmin.allowConfigUpdate = data.ncPwAdmin.allowConfigUpdate == 'T' ? true : false;
+        data.ncPwAdmin.allowEarlyEditWclComments = data.ncPwAdmin.allowEarlyEditWclComments == 'T' ? true : false;
+        data.ncPwAdmin.allowEarlyEditWcaComments = data.ncPwAdmin.allowEarlyEditWcaComments == 'T' ? true : false;
+        data.ncPwAdmin.allowViewWdPriorToWcl = data.ncPwAdmin.allowViewWdPriorToWcl == 'T' ? true : false;
+        data.ncPwAdmin.allowMarkDispInspectComp = data.ncPwAdmin.allowMarkDispInspectComp == 'T' ? true : false;
+        data.ncPwAdmin.alwApprGroupAdd = data.ncPwAdmin.alwApprGroupAdd == 'T' ? true : false;
+        data.ncPwAdmin.apprOverride = data.ncPwAdmin.apprOverride == 'T' ? true : false;
+        data.ncPwAdmin.alwReassign = data.ncPwAdmin.alwReassign == 'T' ? true : false;
+        data.ncPwAdmin.alwEditWoRev = data.ncPwAdmin.alwEditWoRev == 'T' ? true : false;
+        data.ncPwAdmin.alwEditWoRevCls = data.ncPwAdmin.alwEditWoRevCls == 'T' ? true : false;
+        data.ncPwAdmin.alwRvrsRvsOther = data.ncPwAdmin.alwRvrsRvsOther == 'T' ? true : false;
+        data.ncPwAdmin.alwRvrsRvsCls = data.ncPwAdmin.alwRvrsRvsCls == 'T' ? true : false;
+        data.ncPwAdmin.alwClearIfRvrs = data.ncPwAdmin.alwClearIfRvrs == 'T' ? true : false;
+        data.ncPwAdmin.allowReassignEmailCc = data.ncPwAdmin.allowReassignEmailCc == 'T' ? true : false;
+        data.ncPwAdmin.allowMaintainPriority = data.ncPwAdmin.allowMaintainPriority == 'T' ? true : false;
+        data.ncPwAdmin.allowEditKeyData = data.ncPwAdmin.allowEditKeyData == 'T' ? true : false;
+        data.ncPwAdmin.alwProcessRptPrint = data.ncPwAdmin.alwProcessRptPrint == 'T' ? true : false;
+        data.ncPwAdmin.alwProcessGridExport = data.ncPwAdmin.alwProcessGridExport == 'T' ? true : false;
+        data.ncPwAdmin.allowViewPurchDetailsBtn = data.ncPwAdmin.allowViewPurchDetailsBtn == 'T' ? true : false;
+        data.ncPwAdmin.allowMassComments = data.ncPwAdmin.allowMassComments == 'T' ? true : false;
+        data.ncPwAdmin.allowMultipleNc = data.ncPwAdmin.allowMultipleNc == 'T' ? true : false;
+        data.ncPwAdmin.allowSplitNcFromCreate = data.ncPwAdmin.allowSplitNcFromCreate == 'T' ? true : false;
+        data.ncPwAdmin.allowMassEmail = data.ncPwAdmin.allowMassEmail == 'T' ? true : false;
+        data.ncPwAdmin.allowMassProcess = data.ncPwAdmin.allowMassProcess == 'T' ? true : false;
+        data.ncPwAdmin.allowSplitNcFromDisp = data.ncPwAdmin.allowSplitNcFromDisp == 'T' ? true : false;
+        data.ncPwAdmin.allowMassReverse = data.ncPwAdmin.allowMassReverse == 'T' ? true : false;
+        data.ncPwAdmin.allowCopyNc = data.ncPwAdmin.allowCopyNc == 'T' ? true : false;
+        data.ncPwAdmin.allowProcPre = data.ncPwAdmin.allowProcPre == 'T' ? true : false;
+        data.ncPwAdmin.allowProcWca = data.ncPwAdmin.allowProcWca == 'T' ? true : false;
+        data.ncPwAdmin.allowProcDis = data.ncPwAdmin.allowProcDis == 'T' ? true : false;
+        data.ncPwAdmin.allowProcWcl = data.ncPwAdmin.allowProcWcl == 'T' ? true : false;
+        data.ncPwAdmin.allowSubscribeOwnLogin = data.ncPwAdmin.allowSubscribeOwnLogin == 'T' ? true : false;
+        data.ncPwAdmin.allowSubscribeAllLogin = data.ncPwAdmin.allowSubscribeAllLogin == 'T' ? true : false;
+        data.ncPwAdmin.allowEditTaskPlanReq = data.ncPwAdmin.allowEditTaskPlanReq == 'T' ? true : false;
+        data.ncPwAdmin.allowRemoveTaskComplete = data.ncPwAdmin.allowRemoveTaskComplete == 'T' ? true : false;
+        data.ncPwAdmin.allowMarkTaskComplete = data.ncPwAdmin.allowMarkTaskComplete == 'T' ? true : false;
+        data.ncPwAdmin.allowMarkInspectComplete = data.ncPwAdmin.allowMarkInspectComplete == 'T' ? true : false;
+        data.ncPwAdmin.allowTaskPlanSequence = data.ncPwAdmin.allowTaskPlanSequence == 'T' ? true : false;
+        data.ncPwAdmin.allowTaskEditOutOfSeq = data.ncPwAdmin.allowTaskEditOutOfSeq == 'T' ? true : false;
+        data.ncPwAdmin.allowEditDescTaskPlanTemp = data.ncPwAdmin.allowEditDescTaskPlanTemp == 'T' ? true : false;
+        data.ncPwAdmin.allowEditDescTaskPlan = data.ncPwAdmin.allowEditDescTaskPlan == 'T' ? true : false;
+        data.ncPwAdmin.allowCompleteBesidesAssign = data.ncPwAdmin.allowCompleteBesidesAssign == 'T' ? true : false;
+        data.ncPwAdmin.allowEditAssignedTo = data.ncPwAdmin.allowEditAssignedTo == 'T' ? true : false;
+        data.ncPwAdmin.allowEditKeyTaskData = data.ncPwAdmin.allowEditKeyTaskData == 'T' ? true : false;
+        if (!data.ncPwAdmin.allowEditInvestigation) data.ncPwAdmin.allowEditInvestigation = 0;
+        if (!data.ncPwAdmin.allowTaskPlanWoSkill) data.ncPwAdmin.allowTaskPlanWoSkill = 2;
+        if (data.ncPwAdmin.ncPwAdminExt) {
+            data.ncPwAdmin.allowModifyNcWorkflow = data.ncPwAdmin.ncPwAdminExt.allowModifyNcWorkflow === 'T' ? true : false;
+            data.ncPwAdmin.ncPwAdminExtPk = data.ncPwAdmin.ncPwAdminExt.ncPwAdminPk;
         } else {
-            data.ncPwadmin.allowModifyNcWorkflow = 'T';
-            data.ncPwadmin.ncPwadminExtPk = 0;
+            data.ncPwAdmin.allowModifyNcWorkflow = 'T';
+            data.ncPwAdmin.ncPwAdminExtPk = 0;
         }
         return data;
     }
@@ -289,11 +289,11 @@ export class NonConformanceModuleComponent {
         nonConformance.allowEditInvestigation = nonConformance.allowEditInvestigation;
         if (!nonConformance.securityGroup) nonConformance.securityGroup = this.parentScope.domain.currentSelectedSecurityGroupRecord.securityGroup;
         if (!nonConformance.businessUnit) nonConformance.businessUnit = this.userData.businessUnit;
-        nonConformance.ncPwadminExt = {
+        nonConformance.ncPwAdminExt = {
             'businessUnit': nonConformance.businessUnit,
             'securityGroup': nonConformance.securityGroup,
             'allowModifyNcWorkflow': nonConformance.allowModifyNcWorkflow ? 'T' : 'F',
-            'ncPwadminPk': nonConformance.ncPwadminExtPk
+            'ncPwAdminPk': nonConformance.ncPwAdminExtPk
         };
         return nonConformance;
     }
@@ -312,11 +312,11 @@ export class NonConformanceModuleComponent {
             if (data.message) {
                 this.messageDialogBoxService.show(data.message, MESSAGE_DIALOG_BOX.OK);
             } else {
-                if (data["ncPwadmin"] == null) {
-                    data["ncPwadmin"] = {};
+                if (data["ncPwAdmin"] == null) {
+                    data["ncPwAdmin"] = {};
                 }
                 data = this.processDataFromResponse(data);
-                this.nonConformance = data["ncPwadmin"];
+                this.nonConformance = data["ncPwAdmin"];
             }
         });
 

@@ -5,7 +5,6 @@ import { AngularDataService } from "src/sm_client/app/common/dataservice/angular
 @Injectable({
     providedIn: 'root',
 })
-
 export class  CorrectiveActionModuleService{
     angularDataService: AngularDataService;
 
@@ -23,5 +22,4 @@ export class  CorrectiveActionModuleService{
         return this.angularDataService.saveOrUpdateCorrectiveActionModule(params)
             .pipe(map(response => response.body));
     }
-
 }

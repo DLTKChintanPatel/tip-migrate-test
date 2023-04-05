@@ -6,11 +6,10 @@
             <div class="modal-header">
                 <h5 class="modal-title text-center">{{ vari[0].ACCESS_CONTROL_SETUP }}</h5>
             </div>
-            <div class="modal-body" >
+            <div class="modal-body">
                 <div style="border: 1px solid #e2e0e1; padding: 10px;">
                     <label class="wrap-lablel equal-margin">{{ vari[0].LOGIN_ID_SETUP_EDIT_CAPABILITY }}</label>
-                    <div class="row equal-margin" *ngIf = 'accessControl'>
-                        
+                    <div class="row equal-margin" *ngIf='accessControl'>
                         <div class="col-sm-7">
                             <label><input type="radio" [disabled]="viewOnlyUser" name="radioGroup"
                                     [(ngModel)]="accessControl.alwFullOrLimitedLoginEdit" [value]="0" />{{
@@ -21,15 +20,13 @@
                                     [(ngModel)]="accessControl.alwFullOrLimitedLoginEdit" [value]="1" />{{
                                 vari[0].FULL_ACCESS }}</label>
                         </div>
-                        
                     </div>
-
                 </div>
                 <br>
-                <div style="border: 1px solid #e2e0e1; padding: 10px;" >
+                <div style="border: 1px solid #e2e0e1; padding: 10px;">
                     <label class="wrap-lablel equal-margin">{{ vari[0].INTEGRATION }}</label>
                     <div class="row equal-margin">
-                        <div class="col-sm-8" *ngIf = "accessControl">
+                        <div class="col-sm-8" *ngIf="accessControl">
                             <label><span><input type="checkbox" [disabled]="viewOnlyUser"
                                         [(ngModel)]="accessControl.alwAddEditInterfaceProfile" tipTrueFalseValue
                                         trueValue="T"
@@ -37,7 +34,7 @@
                                 }} </label>
                         </div>
                     </div>
-                    <div class="row equal-margin" *ngIf = "accessControl">
+                    <div class="row equal-margin" *ngIf="accessControl">
                         <div class="col-sm-8">
                             <label><span><input type="checkbox" [disabled]="viewOnlyUser"
                                         [(ngModel)]="accessControl.alwDeleteInterfaceProfile" tipTrueFalseValue
@@ -46,7 +43,7 @@
                             </label>
                         </div>
                     </div>
-                    <div class="row equal-margin" *ngIf = "accessControl">
+                    <div class="row equal-margin" *ngIf="accessControl">
                         <div class="col-sm-8">
                             <label><span><input type="checkbox" [disabled]="viewOnlyUser"
                                         [(ngModel)]="accessControl.alwAccessConfigureSchema"
@@ -55,7 +52,7 @@
                             </label>
                         </div>
                     </div>
-                    <div class="row equal-margin" *ngIf = "accessControl">
+                    <div class="row equal-margin" *ngIf="accessControl">
                         <div class="col-sm-1"></div>
                         <div class="col-sm-8">
                             <label><span><input type="checkbox"
@@ -64,7 +61,7 @@
                                         falseValue="F"></span>&nbsp;{{vari[0].ALLOW_USER_TO_APPLY_VIEW }} </label>
                         </div>
                     </div>
-                    <div class="row equal-margin" *ngIf = "accessControl">
+                    <div class="row equal-margin" *ngIf="accessControl">
                         <div class="col-sm-1"></div>
                         <div class="col-sm-8">
                             <label><span><input type="checkbox"
@@ -76,17 +73,14 @@
                         </div>
                     </div>
                 </div>
-                <div class="row equal-margin" *ngIf = "accessControl">
+                <div class="row equal-margin" *ngIf="accessControl">
                     <div class="col-sm-8">
-                        
-                        
-
-                        <dx-check-box [(value)]="accessControl.alwApprScheduleRecPurge" [disabled]="viewOnlyUser"  >
+                        <dx-check-box [(value)]="accessControl.alwApprScheduleRecPurge" [disabled]="viewOnlyUser">
                         </dx-check-box>
                         <label>{{ vari[0].ALLOW_TO_SCHEDULE_AND_APPROVE_RECORDS_FOR_PURGE }}</label>
                     </div>
                 </div>
-                <div class="row equal-margin" *ngIf = "accessControl">
+                <div class="row equal-margin" *ngIf="accessControl">
                     <div class="col-sm-8">
                         <label><span><input type="checkbox" [disabled]="viewOnlyUser"
                                     [(ngModel)]="accessControl.interfaceAgentAdministrator" tipTrueFalseValue

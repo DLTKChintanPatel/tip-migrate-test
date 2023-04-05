@@ -20,6 +20,5 @@ import { CorrectiveActionModuleComponent } from "./correctiveActionModule.compon
     ]
 })
 
-
 class CorrectiveActionModuleModule { }
 export {CorrectiveActionModuleModule }

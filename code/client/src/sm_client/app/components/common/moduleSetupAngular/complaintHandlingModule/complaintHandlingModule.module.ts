@@ -20,6 +20,5 @@ import { ComplaintHandlingModuleComponent } from "./complaintHandlingModule.comp
     ]
 })
 
-
 class ComplaintHandlingModuleModule { }
 export {ComplaintHandlingModuleModule }

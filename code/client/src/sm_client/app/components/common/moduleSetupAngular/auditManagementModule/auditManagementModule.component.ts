@@ -1,6 +1,5 @@
 // LINT_TAG DEDC34F669AA9CC64A2D5493215E7E686F5E532D25674C4A6CDAEED9556F0FB5
 'use strict';
-
 import { Component, Input } from "@angular/core";
 import lodash from "lodash";
 import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
@@ -25,7 +24,6 @@ export type amPwadminKeys =
     'allowAuditApprove' |
     'allowAuditUnapprove' |
     'alwCreateSchedAudit';
-
 export interface amPwadminExtended extends Omit<AmPwadmin, amPwadminKeys> {
     modSpecificMotd?: boolean | string;
     editCompletedAudit?: boolean | string;
@@ -49,9 +47,7 @@ export interface amPwadminExtended extends Omit<AmPwadmin, amPwadminKeys> {
     selector: 'audit-management-Module',
     templateUrl: './auditManagementModule.html'
 })
-
 export class AuditManagementModuleComponent {
-
     @Input() lang: any;
     userData: any;
     vari: any;
@@ -61,7 +57,6 @@ export class AuditManagementModuleComponent {
     dataService: AngularDataService;
     auditManagementModuleService: AuditManagementModuleService;
     auditManagement: amPwadminExtended;
-
 
     constructor(angularDataService: AngularDataService,
         auditManagementModuleService: AuditManagementModuleService) {
@@ -76,8 +71,6 @@ export class AuditManagementModuleComponent {
             this.viewOnlyUser = true;
         }
     }
-
-    
 
     processDataFromResponse(data) {
         if (data.amPwadmin) {
@@ -130,12 +123,8 @@ export class AuditManagementModuleComponent {
         let params = {
             "securityGroup": this.parentScope.domain.currentSelectedSecurityGroupRecord.securityGroup,
             "businessUnit": this.userData.businessUnit,
-            "moduleType": this.parentScope.domain.currentSelectedModule
-            //"moduleType": "AM"
+            "moduleType": this.parentScope.domain.currentSelectedModule           
         };
-
-        
-
         this.auditManagementModuleService.getModuleSetupDataForAM(params).subscribe(data => {
             if (data) {
                 data = this.processDataFromResponse(data);
@@ -150,8 +139,6 @@ export class AuditManagementModuleComponent {
         let params = {
             "amPwadmin": requestauditManagement
         };
-
-
         this.auditManagementModuleService.saveOrUpdateAuditManagementModule(params)
             .subscribe(data => {
                 if (data) {

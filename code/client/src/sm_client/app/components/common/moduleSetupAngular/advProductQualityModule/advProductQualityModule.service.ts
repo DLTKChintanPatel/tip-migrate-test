@@ -5,7 +5,6 @@ import { AngularDataService } from "src/sm_client/app/common/dataservice/angular
 @Injectable({
     providedIn: 'root',
 })
-
 export class AdvProductQualityModuleService{
     angularDataService: AngularDataService;
 
@@ -22,5 +21,4 @@ export class AdvProductQualityModuleService{
         return this.angularDataService.saveOrUpdateAdvProductQualityModule(params)
             .pipe(map(response => response.body));
     }
-
 }
