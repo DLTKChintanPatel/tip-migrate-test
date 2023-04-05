@@ -61,8 +61,9 @@ export class SupplierGridView extends ViewMonthlyResultsCommonController impleme
         });
 
         if ( !this.viewMonthlyResultsService.listLoaded || !this.fromName.startsWith("app.suppliermanagement.viewmonthlyresults") ) {
-            $log.info("suppliers: " + this.angularDataService.getUser().getUserData().suppliers.length);
-            this.viewMonthlyResultsService.getDefaultResultsData(this.angularDataService.getUser().getUserData().suppliers);
+            $log.info("suppliers: " + this.angularDataService.getUser().getUserData().suppliers.size);
+            let suppliers = [...this.angularDataService.getUser().getUserData().suppliers];
+            this.viewMonthlyResultsService.getDefaultResultsData(suppliers);
         }
     }
 

@@ -47,7 +47,7 @@ export class VmrQueryBuild extends ViewMonthlyResults implements OnInit, OnDestr
     constructor(vmrQueryBuildService: VmrQueryBuildService, angularDataService: AngularDataService, viewMonthlyResultsDomain: ViewMonthlyResultsDomain,
                 messageDialogBoxService: MessageDialogBoxService, uiRouter: UIRouter, tipSharedService: TipSharedService, 
                 viewMonthlyResultsService: ViewMonthlyResultsService) {
-        super(viewMonthlyResultsService, angularDataService, viewMonthlyResultsDomain, messageDialogBoxAngularService, uiRouter, tipSharedService)
+        super(viewMonthlyResultsService, angularDataService, viewMonthlyResultsDomain, messageDialogBoxService, uiRouter, tipSharedService)
         this.vmrQueryBuildService = vmrQueryBuildService;
         this.angularDataService = angularDataService;
         this.domain = viewMonthlyResultsDomain;
@@ -68,7 +68,8 @@ export class VmrQueryBuild extends ViewMonthlyResults implements OnInit, OnDestr
         });
 
         if ( !this.userCanEdit ) {
-            this.viewMonthlyResultsService.getDefaultResultsData(this.angularDataService.getUser().getUserData().suppliers);
+            let suppliers: string[] = [...this.angularDataService.getUser().getUserData().suppliers];
+            this.viewMonthlyResultsService.getDefaultResultsData(suppliers);
         }
 
         this.getSetupData();

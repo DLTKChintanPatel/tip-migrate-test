@@ -7,7 +7,6 @@ import DataSource from 'devextreme/data/data_source';
 import dxDataGrid from 'devextreme/ui/data_grid';
 import $log from 'hlog';
 import { AngularDataService } from '../../../common/dataservice/angularDataService.service';
-import { AngularDataService } from '../../../common/dataservice/angularDataService.service';
 import { InfoDrillDownType } from '../../../common/dataservice/dto/infoDrilldownRequestDTO.model';
 import { LazyLoadedChildHelper } from '../../../sharedTools/LazyLoadedChildHelper';
 import { TipSharedService } from '../../../sharedTools/tipSharedService.service';
@@ -73,14 +72,13 @@ export class SupplierRecoveryComponent extends BaseComponentController implement
     }
     @ViewChild('specRemarkTextContainer') specRemarkTextContainer: DxHtmlEditorComponent;
 
-    constructor(supplierRecoveryService: SupplierRecoveryService, angularDataService: AngularDataService, supplierRecoveryDomain: SupplierRecoveryDomain, uiRouter: UIRouter, tipSharedService: TipSharedService, angularDataService: AngularDataService, supplierMasterDomain: SupplierMasterDomainNew){
+    constructor(supplierRecoveryService: SupplierRecoveryService, supplierRecoveryDomain: SupplierRecoveryDomain, uiRouter: UIRouter, tipSharedService: TipSharedService, angularDataService: AngularDataService, supplierMasterDomain: SupplierMasterDomainNew){
         super("supplierRecovery", angularDataService, uiRouter, supplierRecoveryDomain,  tipSharedService);
         this.domain = supplierRecoveryDomain;
         this.supplierMasterDomain = supplierMasterDomain;
         this.angularDataService = angularDataService;
         this.tipSharedService = tipSharedService;
         this.supplierRecoveryService = supplierRecoveryService;
-        this.angularDataService = angularDataService;
         this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
         this.uiRouter = uiRouter;
         this.vari = this.angularDataService.returnLanguage();
@@ -403,7 +401,7 @@ export class SupplierRecoveryComponent extends BaseComponentController implement
         let userData = this.angularDataService.getUser().getUserData();
         if ( userData.suppliers ) {
             let params = this.getParamBase();
-            params.supplierList =  userData.suppliers;
+            params.supplierList = [...userData.suppliers];
             this.loadData(params);
         }
     }

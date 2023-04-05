@@ -4,7 +4,6 @@ import $log from 'hlog';
 import BaseComponentController from '../../../../../baseComponent.controller';
 import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { AcSecurityGroupChTypeRelService } from './acSecurityGroupChTypeRel.service';
-import { AngularDataService } from '../../../../../../common/dataservice/angularDataService.service';
 import { AcSecurityGroupDomain } from '../acSecurityGroup.domain';
 import { UIRouter } from '@uirouter/core';
 import { TipSharedService } from '../../../../../../sharedTools/tipSharedService.service';
@@ -24,7 +23,6 @@ import { firstValueFrom } from '../../../../../../utils/observableUtils';
     templateUrl: './acSecurityGroupChTypeRel.html',
 })
 export class AcSecurityGroupChTypeRelComponent extends BaseComponentController implements OnInit, OnDestroy {
-    angularDataService : AngularDataService;
     domain: AcSecurityGroupDomain;
     acSecurityGroupChTypeRelService: AcSecurityGroupChTypeRelService;
     angularDataService: AngularDataService;
@@ -48,7 +46,7 @@ export class AcSecurityGroupChTypeRelComponent extends BaseComponentController i
     selectedRelation: any;
     selectedRelationCopy: any;
 
-    constructor(acSecurityGroupChTypeRelService : AcSecurityGroupChTypeRelService, angularDataService: AngularDataService, acSecurityGroupDomain: AcSecurityGroupDomain, uiRouter: UIRouter, tipSharedService: TipSharedService, angularDataService: AngularDataService, acSecurityGroupComponent: AcSecurityGroupComponent){
+    constructor(acSecurityGroupChTypeRelService : AcSecurityGroupChTypeRelService, acSecurityGroupDomain: AcSecurityGroupDomain, uiRouter: UIRouter, tipSharedService: TipSharedService, angularDataService: AngularDataService, acSecurityGroupComponent: AcSecurityGroupComponent){
         super("acSecurityGroupChTypeRel", angularDataService, uiRouter, acSecurityGroupDomain,  tipSharedService);
         this.angularDataService = angularDataService;
         this.domain = acSecurityGroupDomain;

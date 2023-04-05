@@ -5,7 +5,6 @@ import { Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
 import { UIRouter } from "@uirouter/core";
 import lodash from "lodash";
 import { AngularDataService } from "../../../../../../common/dataservice/angularDataService.service";
-import { AngularDataService } from "../../../../../../common/dataservice/angularDataService.service";
 import { GetActiveTypeListRequestDTO } from "../../../../../../common/dataservice/dto/getActiveTypeListRequestDTO.model";
 import { SecGrpRelListRequestDTO } from "../../../../../../common/dataservice/dto/secGrpRelListRequestDTO.model";
 import { SecGrpToApqTypeRelSaveRequestDTO } from "../../../../../../common/dataservice/dto/secGrpToApqTypeRelSaveRequestDTO.model";
@@ -45,7 +44,7 @@ export class AcSecurityGroupApqTypeRelComponent extends BaseComponentController 
     selectedRelation: any;
     selectedRelationCopy: any;
 
-    constructor(acSecurityGroupApqTypeRelService : AcSecurityGroupApqTypeRelService, angularDataService: AngularDataService, acSecurityGroupDomain: AcSecurityGroupDomain, uiRouter: UIRouter, tipSharedService: TipSharedService, angularDataService: AngularDataService, acSecurityGroupComponent: AcSecurityGroupComponent){
+    constructor(acSecurityGroupApqTypeRelService : AcSecurityGroupApqTypeRelService, acSecurityGroupDomain: AcSecurityGroupDomain, uiRouter: UIRouter, tipSharedService: TipSharedService, angularDataService: AngularDataService, acSecurityGroupComponent: AcSecurityGroupComponent){
         super("acSecurityGroupApqTypeRel", angularDataService, uiRouter, acSecurityGroupDomain,  tipSharedService);
         this.acSecurityGroupApqTypeRelService = acSecurityGroupApqTypeRelService;
         this.acSecurityGroupComponent = acSecurityGroupComponent;

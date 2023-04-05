@@ -3,7 +3,6 @@
 import $log from 'hlog';
 import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import BaseComponentController from '../baseComponent.controller';
-import { AngularDataService } from '../../common/dataservice/angularDataService.service';
 import { SerialAssignDomain } from './serialAssign.domain';
 import { SerialAssignService } from './serialAssign.service';
 import { UIRouter } from '@uirouter/core';
@@ -164,7 +163,7 @@ export class SerialAssignComponent extends BaseComponentController implements On
     zoomElement: any;
     lookupParams: any;
    
-    constructor(serialAssignService : SerialAssignService, angularDataService: AngularDataService, serialAssignDomain: SerialAssignDomain, uiRouter: UIRouter, tipSharedService: TipSharedService, angularDataService: AngularDataService){
+    constructor(serialAssignService : SerialAssignService, angularDataService: AngularDataService, serialAssignDomain: SerialAssignDomain, uiRouter: UIRouter, tipSharedService: TipSharedService){
         super("serialAssign", angularDataService, uiRouter, serialAssignDomain,  tipSharedService);
    
        // this.fromState = $stateParams.fromState;

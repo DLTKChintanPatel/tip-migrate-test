@@ -5,7 +5,6 @@ import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { UIRouter } from '@uirouter/core';
 import lodash from 'lodash';
 import { AngularDataService } from '../../../../../../common/dataservice/angularDataService.service';
-import { AngularDataService } from '../../../../../../common/dataservice/angularDataService.service';
 import { SecGrpToFmeTypeRelSaveRequestDTO } from '../../../../../../common/dataservice/dto/secGrpToFmeTypeRelSaveRequestDTO.model';
 import { TipSharedService } from '../../../../../../sharedTools/tipSharedService.service';
 import { firstValueFrom } from '../../../../../../utils/observableUtils';
@@ -42,7 +41,7 @@ export class AcSecurityGroupFmeTypeRelComponent extends BaseComponentController 
     selectedRelation: any;
     selectedRelationCopy: any;
 
-    constructor(acSecurityGroupFmETypeRelService : AcSecurityGroupFmeTypeRelService, angularDataService: AngularDataService, acSecurityGroupDomain: AcSecurityGroupDomain, uiRouter: UIRouter, tipSharedService: TipSharedService, angularDataService: AngularDataService, acSecurityGroupComponent: AcSecurityGroupComponent){
+    constructor(acSecurityGroupFmETypeRelService : AcSecurityGroupFmeTypeRelService, acSecurityGroupDomain: AcSecurityGroupDomain, uiRouter: UIRouter, tipSharedService: TipSharedService, angularDataService: AngularDataService, acSecurityGroupComponent: AcSecurityGroupComponent){
         super("acSecurityGroupFmeTypeRel", angularDataService, uiRouter, acSecurityGroupDomain,  tipSharedService);
         this.domain = acSecurityGroupDomain;
         this.acSecurityGroupFmETypeRelService = acSecurityGroupFmETypeRelService;

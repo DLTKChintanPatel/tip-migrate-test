@@ -6,7 +6,6 @@ import $log from 'hlog';
 import lodash from 'lodash';
 import { map } from 'rxjs/operators';
 import { AngularDataService } from '../../../../../../common/dataservice/angularDataService.service';
-import { AngularDataService } from '../../../../../../common/dataservice/angularDataService.service';
 import { GSecToApprGrp } from '../../../../../../common/dataservice/domain/gSecToApprGrp.model';
 import { SecGrpToApprRelSaveRequestDTO } from '../../../../../../common/dataservice/dto/secGrpToApprRelSaveRequestDTO.model';
 import { TipSharedService } from '../../../../../../sharedTools/tipSharedService.service';
@@ -51,7 +50,7 @@ export class AcSecurityGroupApprovalRelComponent extends BaseComponentController
     gridKey: any;
     fromModuleScreen: string;
     
-    constructor(acSecurityGroupApprovalRelService : AcSecurityGroupApprovalRelService, angularDataService: AngularDataService, acSecurityGroupDomain: AcSecurityGroupDomain, uiRouter: UIRouter, tipSharedService: TipSharedService, angularDataService: AngularDataService, acSecurityGroupComponent: AcSecurityGroupComponent){
+    constructor(acSecurityGroupApprovalRelService : AcSecurityGroupApprovalRelService, acSecurityGroupDomain: AcSecurityGroupDomain, uiRouter: UIRouter, tipSharedService: TipSharedService, angularDataService: AngularDataService, acSecurityGroupComponent: AcSecurityGroupComponent){
         super("acSecurityGroupApprovalRel", angularDataService, uiRouter, acSecurityGroupDomain,  tipSharedService);
 
         this.angularDataService = angularDataService;

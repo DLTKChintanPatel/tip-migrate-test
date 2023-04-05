@@ -5,7 +5,6 @@ import supplierFindForm from '../supplierFindForm/supplierFindForm';
 import { Component, Input, OnInit, ViewChild } from '@angular/core';
 import { AngularDataService } from '../../../common/dataservice/angularDataService.service';
 import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
-import { AngularDataService } from '../../../common/dataservice/angularDataService.service';
 import { GRID_CONTAINERS_GENERIC_NAMES } from '../enums-angular';
 import { TipSharedService } from '../../../sharedTools/tipSharedService.service';
 import { TipGridColumn, TipGridConfig } from '../../tipBasicComponents/grid/grid.types';
@@ -35,7 +34,6 @@ export class TipUidFormComponent implements OnInit {
     serialNumberListGridContainer: string;
     tipSharedService: TipSharedService;
     messageDialogBoxService: MessageDialogBoxService;
-    angularDataService: AngularDataService;
     vari: any;
     form: any;
     gVendor: any;
@@ -70,7 +68,7 @@ export class TipUidFormComponent implements OnInit {
     multiSelect: boolean;
     isScreenViewOnly: boolean;
     
-    constructor(angularDataService: AngularDataService, messageDialogBoxService: MessageDialogBoxService, angularDataService: AngularDataService, tipSharedService: TipSharedService) {
+    constructor(messageDialogBoxService: MessageDialogBoxService, angularDataService: AngularDataService, tipSharedService: TipSharedService) {
         this.name = 'uidForm';
         this.angularDataService = angularDataService;
         this.serialNumberListGridContainer = GRID_CONTAINERS_GENERIC_NAMES.UID_FORM_SERIAL_NUMBER_LIST_GRID_CONTAINER;
