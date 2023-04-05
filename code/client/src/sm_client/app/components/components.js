@@ -19,7 +19,6 @@ import './serializedTestInspection/snGeneral/serialNumAssignments/serialNumAssig
 // import './nonconformance/ncAdministration/ncTypeSetup/ncTypeSetup';
 // import './complaintHandling/complaintHandling';
 import './transfer/transfer';
-import './dashboard/dashboard';
 // import './auditProcess/auditProcess';
 import './codeMaintenance/codeMaintenance';
 //import './codeMaintenance/operationCodeOld/operationCode';
@@ -32,8 +31,6 @@ import './auditAdministration/auditAdministration';
 //import './processMonthlyResults/processMonthlyResults';
 // import './shopFloorExecution/shopFloorExecution';
 import './supplierManagement/supplierManagement';
-import './dashboard/dataManager/dataManager';
-import './dashboard/chartWizard/chartWizard';
 // import './fai/fai';
 import './snTestInspectionTracebleConfigMaintenance/snTestInspTcMaintenance';
 // import './documentViewer/documentViewer';
@@ -136,7 +133,6 @@ import './codeMaintenance/gtInTransaction/gtInTransaction';
 //import aqpReports from './advProductQuality/apqReports/apqReports';
 import apqEscalation from './advProductQuality/apqAdministration/apqGeneral/apqEscalation/apqEscalation';
 // import ipSkipLot from './ipInspectAdministration/ipSkipLot/ipSkipLot';
-import './sfeDashboard/sfeDashboard';
 //import rskReports from './riskManagement/rskReports/rskReports';
 // import failureModeEffects from './failureModeEffects/failureModeEffects';
 // import fmeType from './failureModeEffects/fmeAdministration/moduleSetup/fmeType/fmeType';
@@ -171,7 +167,6 @@ export default angular.module('app.components', [
     // 'app.auditprocess',
     // 'app.auditscheduling',
     //'app.operationcode',
-    'dashboard',
     'transfer',
     'app.codemaintenance',
     'app.auditadministration',
@@ -180,10 +175,7 @@ export default angular.module('app.components', [
     //'app.processmonthlyresults',
     'app.suppliermanagement',
     'ui.bootstrap',
-    'dataManager',
-    'chartWizard',
     // 'app.shopfloorexecution',
-    'app.sfedashboard',
     stepOrderFindFormModule.name, // added to ignore stepOrderFindFormModule not found in ipInspect
     // 'app.fai',
     // serialAssign.name,

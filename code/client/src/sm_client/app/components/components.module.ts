@@ -153,7 +153,7 @@ import { SupplierMasterModule } from "./supplierMaster/supplierMaster.module";
 import { DocumentViewerModule } from "./documentViewer/documentViewer.module";
 import { UnauthorizedDocumentViewerModule } from "./unAuthorized/dmViewer/dmViewer.module";
 import { TmPersonnelToSkillRelationModule } from "./trainingManagement/tmProcess/tmPersonnelToSkillRelation/tmPersonnelToSkillRelation.module";
-
+import { DashboardModule } from "./dashboard/dashboard.module";
 import { GtProcessModule } from "./gtProcess/gtProcess.module";
 import { TestInspectModule } from "./serializedTestInspection/TestInspect/testInspect.module";
 @NgModule({
@@ -317,6 +317,7 @@ import { TestInspectModule } from "./serializedTestInspection/TestInspect/testIn
     DocumentViewerModule,
     UnauthorizedDocumentViewerModule,
     GtProcessModule,
+    DashboardModule,
     TestInspectModule
   ],
   entryComponents: []

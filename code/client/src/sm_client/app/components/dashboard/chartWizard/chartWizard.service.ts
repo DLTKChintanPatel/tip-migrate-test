@@ -1,17 +1,69 @@
-// LINT_TAG 7243D8A916FDA368286655E42EA852CDCB4393981E55403433FF991B5341CD89
-'use strict';
-import $log from 'hlog';
-import lodash from 'lodash';
+import { Injectable } from "@angular/core";
+import { map } from "rxjs/operators";
+import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
+import { DashboardQueryDTO } from "src/sm_client/app/common/dataservice/dto/dashboardQueryDTO.model";
+import { TipGridColumn } from "../../tipBasicComponents/grid/grid.types";
 
 
-class ChartWizardService {
+@Injectable({
+    providedIn: 'root'
+})
+export class ChartWizardService {
 
-    constructor(dataService) {
-        this.dataservice = dataService;
+    constructor(private angularDataService: AngularDataService) {}
+
+    getCharts(params: DashboardQueryDTO) {
+        return this.angularDataService.getCharts(params).pipe(
+            map(response => response.body)
+        )
+    }
+
+    getQueries() {
+        return this.angularDataService.getQueries().pipe(
+            map(response => response.body)
+        )
+    }
+
+    getQueryDetails(params: DashboardQueryDTO) {
+        return this.angularDataService.getQueryDetails(params).pipe(
+            map(response => response.body)
+        )
+    }
+
+    getFieldsForQueryType(params: DashboardQueryDTO) {
+        return this.angularDataService.getFieldsForQueryType(params).pipe(
+            map(response => response.body)
+        )
+    }
+
+    deactivateChart(params: DashboardQueryDTO) {
+        return this.angularDataService.deactivateChart(params).pipe(
+            map(response => response.body)
+        )
+    }
+
+   
+
+    getChart(params: DashboardQueryDTO) {
+        return this.angularDataService.getChart(params).pipe(
+            map(response => response.body)
+        )
+    }
+
+    saveChart(params: DashboardQueryDTO) {
+        return this.angularDataService.saveChart(params).pipe(
+            map(response => response.body)
+        )
+    }
+
+    updateChart(params: DashboardQueryDTO) {
+        return this.angularDataService.updateChart(params).pipe(
+            map(response => response.body)
+        )
     }
 
     getChartWizardGridColumns(lang){
-        let columns = [
+        let columns: TipGridColumn[] = [
             {
                 dataField: "rStatus",
                 width: 35,
@@ -83,11 +135,4 @@ class ChartWizardService {
        ];
        return columns;
     }
-
-    static factory(dataService) {
-        return new ChartWizardService(dataService);
-    }
 }
-
-ChartWizardService.factory.$inject = ['dataService'];
-export default ChartWizardService;

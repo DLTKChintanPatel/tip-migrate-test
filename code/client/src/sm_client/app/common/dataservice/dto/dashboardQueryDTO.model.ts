@@ -1,4 +1,6 @@
-import { BaseDTO } from '../dto/baseDTO.model';
+import { BaseDTO } from "./baseDTO.model";
+
+
 export interface DashboardQueryDTO extends BaseDTO {
     active?: boolean;
     displayType?: string;

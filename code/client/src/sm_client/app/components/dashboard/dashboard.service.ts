@@ -1,88 +1,136 @@
-// LINT_TAG 7D685135E5CA96391FAA3407FA1A92C917475B49E135A2FB39D54DFA4C961EB2
-'use strict';
-import $log from 'hlog';
+import { Injectable } from '@angular/core';
+import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
+import DataService from '../../common/dataservice/dataService';
 import lodash from 'lodash';
+import { showModal } from '../../utils/htmlComponentUtils';
+import { TipGridColumn } from '../tipBasicComponents/grid/grid.types';
+import { map } from 'rxjs/operators';
+import { DashboardCountRequestDTO } from '../../common/dataservice/dto/dashboardCountRequestDTO.model';
+import { DashboardQueryDTO } from '../../common/dataservice/dto/dashboardQueryDTO.model';
+import { DashboardUserTrendDeleteRequestDTO } from '../../common/dataservice/dto/dashboardUserTrendDeleteRequestDTO.model';
+import { DashboardUserTrendInsertRequestDTO } from '../../common/dataservice/dto/dashboardUserTrendInsertRequestDTO.model';
+import { ModuleSetupRequestDTO } from '../../common/dataservice/dto/moduleSetupRequestDTO.model';
+import { RefreshDataRequestDTO } from '../../common/dataservice/dto/refreshDataRequestDTO.model';
+import { ReorderDashboardTrendRequestDTO } from '../../common/dataservice/dto/reorderDashboardTrendRequestDTO.model';
+import { SaveChartOrdersInGDashboardUserWebRequestDTO } from '../../common/dataservice/dto/saveChartOrdersInGDashboardUserWebRequestDTO.model';
+import { SFSWorkListQueryRequestDTO } from '../../common/dataservice/dto/sFSWorkListQueryRequestDTO.model';
+import { SQMDashboardPrefsDTO } from '../../common/dataservice/dto/sQMDashboardPrefsDTO.model';
+import { SupervisedLoginIdRequestDTO } from '../../common/dataservice/dto/supervisedLoginIdRequestDTO.model';
+import { SupplierDashboardRequestDTO } from '../../common/dataservice/dto/supplierDashboardRequestDTO.model';
+import { WorkOrderSerialsAndStatusRequestDTO } from '../../common/dataservice/dto/workOrderSerialsAndStatusRequestDTO.model';
+import { TipSharedService } from '../../sharedTools/tipSharedService.service';
 
-class DashboardService {
-    constructor(dataService) {
-        this.dataservice = dataService;
+@Injectable({
+    providedIn: 'root'
+})
+
+export class DashboardService {
+    dashboardGridData: any[];
+    constructor(private tipSharedService: TipSharedService, private angularDataService: AngularDataService, private dataservice: DataService) {}
+
+    getSupplierDashboard(params: SupplierDashboardRequestDTO) {
+        return this.angularDataService.getSupplierDashboard(params).pipe(
+            map(response => response.body)
+        )
     }
 
-    getSupplierDashboard(params) {
-        return this.dataservice.getSupplierDashboard(params).then(result => result.data);
-    }
-
-    getData(params) {
+    getData(params: SFSWorkListQueryRequestDTO) {
         console.log("dashboard svc called");
-        return this.dataservice.dashboardGet(params).then(result => result.data);
+        return this.angularDataService.dashboardGet(params).pipe(
+            map(response => response.body)
+        );
     }
 
-    getSerials(params) {
+    getSerials(params: WorkOrderSerialsAndStatusRequestDTO) {
         console.log("getSerials svc called");
-        return this.dataservice.getDashboardSerials(params).then(result => result.data);
+        return this.angularDataService.getDashboardSerials(params).pipe(
+            map(response => response.body)
+        );
     }
 
-    getDashboardPreferences(params) {
-        return this.dataservice.getDashboardPreferences(params).then(result => result.data);
+    getDashboardPreferences(params: DashboardQueryDTO) {
+        return this.angularDataService.getDashboardPreferences(params).pipe(
+            map(response => response.body)
+        );
     }
 
-    updateDashboardPrefs(params) {
-        return this.dataservice.updateDashboardPrefs(params).then(result => result.data);
+    updateDashboardPrefs(params: SQMDashboardPrefsDTO) {
+        return this.angularDataService.updateDashboardPrefs(params).pipe(
+            map(response => response.body)
+        );
     }
 
-    // No Use case found
     getDataForDashboardQuery(params) {
-        return this.dataservice.getDataForDashboardQuery(params).then(result => result.data);
+        return this.angularDataService.getDataForDashboardQuery(params).pipe(
+            map(response => response.body)
+        );
     }
 
-    loadCharts(params) {
+    loadCharts(params: DashboardQueryDTO) {
         console.log("dashboardsvc:: loadcharts:: ", params);
-        return this.dataservice.loadCharts(params);
+        return this.angularDataService.loadCharts(params);
     }
 
-    //No Use case found
-    deleteChart(params) {
-        return this.dataservice.removeChart(params);
+    deleteChart(params: DashboardQueryDTO) {
+        return this.angularDataService.deleteChart(params); // TODO: check
     }
 
-    getActionCountData(params) {
-        return this.dataservice.getActionCountData(params).then(result => result.data);
+    getActionCountData(params: DashboardCountRequestDTO) {
+        return this.angularDataService.getActionCountData(params).pipe(
+            map(response => response.body)
+        );
     }
 
-    getDataForDashboardChart(params, hideLoadPanel) {
-        return this.dataservice.getDataForDashboardChart(params, hideLoadPanel).then(result => result.data);
+    getDataForDashboardChart(params: DashboardQueryDTO, hideLoadPanel?: boolean) {
+        return this.angularDataService.getDataForDashboardChart(params, hideLoadPanel).pipe(
+            map(response => response.body)
+        );
     }
 
-    getAllChartsForUserType(params) {
-        return this.dataservice.getAllChartsForUserType(params);
+    getAllChartsForUserType(params: DashboardQueryDTO) {
+        return this.angularDataService.getAllChartsForUserType(params);
     }
 
-    getDashboardPreferencesForUserType(params) {
-        return this.dataservice.getDashboardPreferencesForUserType(params).then(result => result.data);
+    getDashboardPreferencesForUserType(params: DashboardQueryDTO) {
+        return this.angularDataService.getDashboardPreferencesForUserType(params).pipe(
+            map(response => response.body)
+        );
     }
 
-    assignChartToDashboard(params) {
-        return this.dataservice.assignChartToDashboard(params).then(result => result.data);
+    assignChartToDashboard(params: DashboardQueryDTO) {
+        return this.angularDataService.assignChartToDashboard(params).pipe(
+            map(response => response.body)
+        );
     }
 
-    addChartToDashboard(params) {
-        return this.dataservice.addChartToDashboard(params).then(result => result.data);
+    addChartToDashboard(params: DashboardQueryDTO) {
+        return this.angularDataService.addChartToDashboard(params).pipe(
+            map(response => response.body)
+        );
     }
 
-    removeChartFromDashboard(params) {
-        return this.dataservice.removeChartFromDashboard(params).then(result => result.data);
+    removeChartFromDashboard(params: DashboardQueryDTO) {
+        return this.angularDataService.removeChartFromDashboard(params).pipe(
+            map(response => response.body)
+        );
     }
 
     getAllCharts(params) {
-        return this.dataservice.getAllCharts(params).then(result => result.data);
+        return this.angularDataService.getAllCharts(params).pipe(
+            map(response => response.body)
+        );
     }
 
-    getDrillDownData(params) {
-        return this.dataservice.getDrillDownData(params).then(result => result.data);
+    getDrillDownData(params: DashboardQueryDTO) {
+        return this.angularDataService.getDrillDownData(params).pipe(
+            map(response => response.body)
+        );
     }
 
-    getSupervisedLoginIdList(params) {
-        return this.dataservice.getSupervisedLoginIdList(params).then(result => result.data);
+    getSupervisedLoginIdList(params: SupervisedLoginIdRequestDTO) {
+        return this.angularDataService.getSupervisedLoginIdList(params).pipe(
+            map(response => response.body)
+        );
     }
 
     navigateToScreen(self, businessUnit, navigateToState, params) {
@@ -90,10 +138,11 @@ class DashboardService {
         let menuItem = lodash.get(params, 'menuAccessMap');
         let haveAccessPermission = this.checkNavigatePermissionToState(self, menuAccessMap, menuItem);
         if (businessUnit === self.userData.businessUnit && haveAccessPermission) {
-            self.$state.go(navigateToState, { "data": { "params": params } } );
+            this.tipSharedService.uiRouter.stateService.go(navigateToState, { "data": { "params": params } } );
         } else if (businessUnit === self.userData.businessUnit && !haveAccessPermission) {
             self.warningMessage = self.vari[0].NO_ACCESS;
-            angular.element('#warningMess').modal('show');
+            // angular.element('#warningMess').modal('show');
+            showModal('#warningMess');
             return;
         } else {
             this.emitChangeBusinessUnitTo(self, businessUnit, navigateToState, params);
@@ -101,7 +150,7 @@ class DashboardService {
     }
 
     emitChangeBusinessUnitTo(self, toBusinessUnit, navigateToState, params) {
-        self.scope.$emit("CHANGE_BUSINESS_UNIT_TO", {
+        self.domain.dispatchEvent("CHANGE_BUSINESS_UNIT_TO", {
             "toBusinessUnit":          toBusinessUnit,
             "navigateToState":         navigateToState,
             "navigateWithStateParams": { "data": { "params": params } }
@@ -133,7 +182,7 @@ class DashboardService {
     getActionCountGridColumns(self) {
         var lang = self.vari[0];
         let thisSvc = this;
-        let columns = [
+        let columns: TipGridColumn[] = [
             {
                 "alignment": 'center',
                 "dataField": 'loginid',
@@ -154,7 +203,7 @@ class DashboardService {
                         $('<i/>')
                             .addClass('glyphicon glyphicon-info-sign pull-right')
                             .attr('style', 'cursor: pointer')
-                            .click(function () {
+                            .on("click", () => {
                                 let navigateToState = 'app.workinstruction.workinstructionquery';
                                 options.data.menuAccessMap = 'SFEfrmSfeWorkInstructions822';
                                 thisSvc.navigateToScreen(self, options.data.businessUnit, navigateToState, options.data);
@@ -174,7 +223,7 @@ class DashboardService {
                         $('<i/>')
                             .addClass('glyphicon glyphicon-info-sign pull-right')
                             .attr('style', 'cursor: pointer')
-                            .click(function () {
+                            .on("click", () => {
                                 //Do something with options.data;
                                 let params = {
                                     "queryType": "NC"
@@ -199,9 +248,9 @@ class DashboardService {
                                         }
                                     ]
                                 };
-                                params.conditions = JSON.stringify(cond);
+                                params["conditions"] = JSON.stringify(cond);
                                 let navigateToState = 'app.nonconformance.nclist';
-                                params.menuAccessMap = 'NCfrmNcProcess65';
+                                params["menuAccessMap"] = 'NCfrmNcProcess65';
                                 thisSvc.navigateToScreen(self, options.data.businessUnit, navigateToState, params);
                             })
                             .appendTo(container);
@@ -218,7 +267,7 @@ class DashboardService {
                         $('<i/>')
                             .addClass('glyphicon glyphicon-info-sign pull-right')
                             .attr('style', 'cursor: pointer')
-                            .click(function () {
+                            .on("click", () => {
                                 //Do something with options.data;
                                 let params = {
                                     "queryType": "NC"
@@ -242,9 +291,9 @@ class DashboardService {
                                         }
                                     ]
                                 };
-                                params.conditions = JSON.stringify(cond);
+                                params["conditions"] = JSON.stringify(cond);
                                 let navigateToState = 'app.nonconformance.nclist';
-                                params.menuAccessMap = 'NCfrmNcProcess65';
+                                params["menuAccessMap"] = 'NCfrmNcProcess65';
                                 thisSvc.navigateToScreen(self, options.data.businessUnit, navigateToState, params);
                             })
                             .appendTo(container);
@@ -261,7 +310,7 @@ class DashboardService {
                         $('<i/>')
                             .addClass('glyphicon glyphicon-info-sign pull-right')
                             .attr('style', 'cursor: pointer')
-                            .click(function () {
+                            .on("click", () => {
                                 //Do something with options.data;
                                 let params = {
                                     "queryType": "NC"
@@ -286,9 +335,9 @@ class DashboardService {
                                         }
                                     ]
                                 };
-                                params.conditions = JSON.stringify(cond);
+                                params["conditions"] = JSON.stringify(cond);
                                 let navigateToState = 'app.nonconformance.nclist';
-                                params.menuAccessMap = 'NCfrmNcProcess65';
+                                params["menuAccessMap"] = 'NCfrmNcProcess65';
                                 thisSvc.navigateToScreen(self, options.data.businessUnit, navigateToState, params);
                             })
                             .appendTo(container);
@@ -305,7 +354,7 @@ class DashboardService {
                         $('<i/>')
                             .addClass('glyphicon glyphicon-info-sign pull-right')
                             .attr('style', 'cursor: pointer')
-                            .click(function () {
+                            .on("click", () => {
                                 //Do something with options.data;
                                 let params = {
                                     "queryType": "CA"
@@ -330,9 +379,9 @@ class DashboardService {
                                         }
                                     ]
                                 };
-                                params.conditions = JSON.stringify(cond);
+                                params["conditions"] = JSON.stringify(cond);
                                 let navigateToState = 'app.correctiveaction.calist';
-                                params.menuAccessMap = 'CAfrmCaProcess1';
+                                params["menuAccessMap"] = 'CAfrmCaProcess1';
                                 thisSvc.navigateToScreen(self, options.data.businessUnit, navigateToState, params);
                             })
                             .appendTo(container);
@@ -349,7 +398,7 @@ class DashboardService {
                         $('<i/>')
                             .addClass('glyphicon glyphicon-info-sign pull-right')
                             .attr('style', 'cursor: pointer')
-                            .click(function () {
+                            .on("click", () => {
                                 //Do something with options.data;
                                 let params = {
                                     "queryType": "CA"
@@ -373,9 +422,9 @@ class DashboardService {
                                         }
                                     ]
                                 };
-                                params.conditions = JSON.stringify(cond);
+                                params["conditions"] = JSON.stringify(cond);
                                 let navigateToState = 'app.correctiveaction.calist';
-                                params.menuAccessMap = 'CAfrmCaProcess1';
+                                params["menuAccessMap"] = 'CAfrmCaProcess1';
                                 thisSvc.navigateToScreen(self, options.data.businessUnit, navigateToState, params);
                             })
                             .appendTo(container);
@@ -392,7 +441,7 @@ class DashboardService {
                         $('<i/>')
                             .addClass('glyphicon glyphicon-info-sign pull-right')
                             .attr('style', 'cursor: pointer')
-                            .click(function () {
+                            .on("click", () => {
                                 //Do something with options.data;
                                 let params = {
                                     "queryType": "CA"
@@ -417,9 +466,9 @@ class DashboardService {
                                         }
                                     ]
                                 };
-                                params.conditions = JSON.stringify(cond);
+                                params["conditions"] = JSON.stringify(cond);
                                 let navigateToState = 'app.correctiveaction.calist';
-                                params.menuAccessMap = 'CAfrmCaProcess1';
+                                params["menuAccessMap"] = 'CAfrmCaProcess1';
                                 thisSvc.navigateToScreen(self, options.data.businessUnit, navigateToState, params);
                             })
                             .appendTo(container);
@@ -436,7 +485,7 @@ class DashboardService {
                         $('<i/>')
                             .addClass('glyphicon glyphicon-info-sign pull-right')
                             .attr('style', 'cursor: pointer')
-                            .click(function () {
+                            .on("click", () => {
                                 //Do something with options.data;
                                 let params = {
                                     "queryType": "CH"
@@ -461,9 +510,9 @@ class DashboardService {
                                         }
                                     ]
                                 };
-                                params.conditions = JSON.stringify(cond);
+                                params["conditions"] = JSON.stringify(cond);
                                 let navigateToState = 'app.complainthandling.chlist';
-                                params.menuAccessMap = 'CHfrmChProcess502';
+                                params["menuAccessMap"] = 'CHfrmChProcess502';
                                 thisSvc.navigateToScreen(self, options.data.businessUnit, navigateToState, params);
                             })
                             .appendTo(container);
@@ -480,7 +529,7 @@ class DashboardService {
                         $('<i/>')
                             .addClass('glyphicon glyphicon-info-sign pull-right')
                             .attr('style', 'cursor: pointer')
-                            .click(function () {
+                            .on("click", () => {
                                 //Do something with options.data;
                                 let params = {
                                     "queryType": "CH"
@@ -504,9 +553,9 @@ class DashboardService {
                                         }
                                     ]
                                 };
-                                params.conditions = JSON.stringify(cond);
+                                params["conditions"] = JSON.stringify(cond);
                                 let navigateToState = 'app.complainthandling.chlist';
-                                params.menuAccessMap = 'CHfrmChProcess502';
+                                params["menuAccessMap"] = 'CHfrmChProcess502';
                                 thisSvc.navigateToScreen(self, options.data.businessUnit, navigateToState, params);
                             })
                             .appendTo(container);
@@ -523,7 +572,7 @@ class DashboardService {
                         $('<i/>')
                             .addClass('glyphicon glyphicon-info-sign pull-right')
                             .attr('style', 'cursor: pointer')
-                            .click(function () {
+                            .on("click",() => {
                                 //Do something with options.data;
                                 let params = {
                                     "queryType": "AM"
@@ -543,9 +592,9 @@ class DashboardService {
                                         }
                                     ]
                                 };
-                                params.conditions = JSON.stringify(cond);
+                                params["conditions"] = JSON.stringify(cond);
                                 let navigateToState = 'app.auditprocess.auditlist';
-                                params.menuAccessMap = 'AMfrmAMAudit384';
+                                params["menuAccessMap"] = 'AMfrmAMAudit384';
                                 thisSvc.navigateToScreen(self, options.data.businessUnit, navigateToState, params);
                             })
                             .appendTo(container);
@@ -562,7 +611,7 @@ class DashboardService {
                         $('<i/>')
                             .addClass('glyphicon glyphicon-info-sign pull-right')
                             .attr('style', 'cursor: pointer')
-                            .click(function () {
+                            .on("click", () => {
                                 //Do something with options.data;
                                 let params = {
                                     "queryType": "DM"
@@ -582,9 +631,9 @@ class DashboardService {
                                         }
                                     ]
                                 };
-                                params.conditions = JSON.stringify(cond);
+                                params["conditions"] = JSON.stringify(cond);
                                 let navigateToState = 'app.documentmanagement.dmprocess.dmlist';
-                                params.menuAccessMap = 'DMfrmDmProcess646';
+                                params["menuAccessMap"] = 'DMfrmDmProcess646';
                                 thisSvc.navigateToScreen(self, options.data.businessUnit, navigateToState, params);
                             })
                             .appendTo(container);
@@ -601,7 +650,7 @@ class DashboardService {
                         $('<i/>')
                             .addClass('glyphicon glyphicon-info-sign pull-right')
                             .attr('style', 'cursor: pointer')
-                            .click(function () {
+                            .on("click", () => {
                                 //Do something with options.data;
                                 let params = {
                                     "queryType": "DM"
@@ -625,9 +674,9 @@ class DashboardService {
                                         }
                                     ]
                                 };
-                                params.conditions = JSON.stringify(cond);
+                                params["conditions"] = JSON.stringify(cond);
                                 let navigateToState = 'app.documentmanagement.dmprocess.dmlist';
-                                params.menuAccessMap = 'DMfrmDmProcess646';
+                                params["menuAccessMap"] = 'DMfrmDmProcess646';
                                 thisSvc.navigateToScreen(self, options.data.businessUnit, navigateToState, params);
                             })
                             .appendTo(container);
@@ -644,7 +693,7 @@ class DashboardService {
                         $('<i/>')
                             .addClass('glyphicon glyphicon-info-sign pull-right')
                             .attr('style', 'cursor: pointer')
-                            .click(function () {
+                            .on("click", () => {
                                 //Do something with options.data;
                                 let params = {
                                     "queryType": "DM"
@@ -669,9 +718,9 @@ class DashboardService {
                                         }
                                     ]
                                 };
-                                params.conditions = JSON.stringify(cond);
+                                params["conditions"] = JSON.stringify(cond);
                                 let navigateToState = 'app.documentmanagement.dmprocess.dmlist';
-                                params.menuAccessMap = 'DMfrmDmProcess646';
+                                params["menuAccessMap"] = 'DMfrmDmProcess646';
                                 thisSvc.navigateToScreen(self, options.data.businessUnit, navigateToState, params);
                             })
                             .appendTo(container);
@@ -688,13 +737,13 @@ class DashboardService {
                         $('<i/>')
                             .addClass('glyphicon glyphicon-info-sign pull-right')
                             .attr('style', 'cursor: pointer')
-                            .click(function () {
+                            .on("click", () => {
                                 //Do something with options.data;
                                 let params = {
                                     "queryType": "dashboard"
                                 };
                                 let navigateToState = 'app.masterdata.mdmanufacturingplan.mdmanufacturingplanlist';
-                                params.menuAccessMap = 'SFEfrmManufacturingPlan822';
+                                params["menuAccessMap"] = 'SFEfrmManufacturingPlan822';
                                 thisSvc.navigateToScreen(self, options.data.businessUnit, navigateToState, params);
                             })
                             .appendTo(container);
@@ -711,7 +760,7 @@ class DashboardService {
                         $('<i/>')
                             .addClass('glyphicon glyphicon-info-sign pull-right')
                             .attr('style', 'cursor: pointer')
-                            .click(function () {
+                            .on("click", () => {
                                 let params = {
                                     "queryType": "APQ"
                                 };
@@ -735,9 +784,9 @@ class DashboardService {
                                         }
                                     ]
                                 };
-                                params.conditions = JSON.stringify(cond);
+                                params["conditions"] = JSON.stringify(cond);
                                 let navigateToState = 'app.advproductquality.apqlist';
-                                params.menuAccessMap = 'APQfrmApqProcess1075';
+                                params["menuAccessMap"] = 'APQfrmApqProcess1075';
                                 thisSvc.navigateToScreen(self, options.data.businessUnit, navigateToState, params);
                             })
                             .appendTo(container);
@@ -755,7 +804,7 @@ class DashboardService {
                         $('<i/>')
                             .addClass('glyphicon glyphicon-info-sign pull-right')
                             .attr('style', 'cursor: pointer')
-                            .click(function () {
+                            .on("click", () => {
                                 let params = {
                                     "queryType": "APQ"
                                 };
@@ -778,9 +827,9 @@ class DashboardService {
                                         }
                                     ]
                                 };
-                                params.conditions = JSON.stringify(cond);
+                                params["conditions"] = JSON.stringify(cond);
                                 let navigateToState = 'app.advproductquality.apqlist';
-                                params.menuAccessMap = 'APQfrmApqProcess1075';
+                                params["menuAccessMap"] = 'APQfrmApqProcess1075';
                                 thisSvc.navigateToScreen(self, options.data.businessUnit, navigateToState, params);
                             })
                             .appendTo(container);
@@ -797,7 +846,7 @@ class DashboardService {
                         $('<i/>')
                             .addClass('glyphicon glyphicon-info-sign pull-right')
                             .attr('style', 'cursor: pointer')
-                            .click(function () {
+                            .on("click", () => {
                                 let params = {
                                     "queryType": "APQ"
                                 };
@@ -825,10 +874,10 @@ class DashboardService {
                                         }
                                     ]
                                 };
-                                params.conditions = JSON.stringify(cond);
+                                params["conditions"] = JSON.stringify(cond);
                                 let navigateToState = 'app.advproductquality.apqlist';
-                                params.menuAccessMap = 'APQfrmApqProcess1075';
-                                params.taskPlanQuery = true;
+                                params["menuAccessMap"] = 'APQfrmApqProcess1075';
+                                params["taskPlanQuery"] = true;
                                 thisSvc.navigateToScreen(self, options.data.businessUnit, navigateToState, params);
                             })
                             .appendTo(container);
@@ -845,7 +894,7 @@ class DashboardService {
                         $('<i/>')
                             .addClass('glyphicon glyphicon-info-sign pull-right')
                             .attr('style', 'cursor: pointer')
-                            .click(function () {
+                            .on("click", () => {
                                 let params = {
                                     "queryType": "RSK"
                                 };
@@ -869,9 +918,9 @@ class DashboardService {
                                         }
                                     ]
                                 };
-                                params.conditions = JSON.stringify(cond);
+                                params["conditions"] = JSON.stringify(cond);
                                 let navigateToState = 'app.riskmanagement.rsklist';
-                                params.menuAccessMap = 'RSKfrmRskProcess1114';
+                                params["menuAccessMap"] = 'RSKfrmRskProcess1114';
                                 thisSvc.navigateToScreen(self, options.data.businessUnit, navigateToState, params);
                             })
                             .appendTo(container);
@@ -888,7 +937,7 @@ class DashboardService {
                         $('<i/>')
                             .addClass('glyphicon glyphicon-info-sign pull-right')
                             .attr('style', 'cursor: pointer')
-                            .click(function () {
+                            .on("click", () => {
                                 let params = {
                                     "queryType": "RSK"
                                 };
@@ -911,9 +960,9 @@ class DashboardService {
                                         }
                                     ]
                                 };
-                                params.conditions = JSON.stringify(cond);
+                                params["conditions"] = JSON.stringify(cond);
                                 let navigateToState = 'app.riskmanagement.rsklist';
-                                params.menuAccessMap = 'RSKfrmRskProcess1114';
+                                params["menuAccessMap"] = 'RSKfrmRskProcess1114';
                                 thisSvc.navigateToScreen(self, options.data.businessUnit, navigateToState, params);
                             })
                             .appendTo(container);
@@ -930,7 +979,7 @@ class DashboardService {
                         $('<i/>')
                             .addClass('glyphicon glyphicon-info-sign pull-right')
                             .attr('style', 'cursor: pointer')
-                            .click(function () {
+                            .on("click", () => {
                                 let params = {
                                     "queryType": "RSK"
                                 };
@@ -958,9 +1007,9 @@ class DashboardService {
                                         }
                                     ]
                                 };
-                                params.conditions = JSON.stringify(cond);
+                                params["conditions"] = JSON.stringify(cond);
                                 let navigateToState = 'app.riskmanagement.rsklist';
-                                params.menuAccessMap = 'RSKfrmRskProcess1114';
+                                params["menuAccessMap"] = 'RSKfrmRskProcess1114';
                                 thisSvc.navigateToScreen(self, options.data.businessUnit, navigateToState, params);
                             })
                             .appendTo(container);
@@ -977,7 +1026,7 @@ class DashboardService {
                         $('<i/>')
                             .addClass('glyphicon glyphicon-info-sign pull-right')
                             .attr('style', 'cursor: pointer')
-                            .click(function () {
+                            .on("click", () => {
                                 let params = {
                                     "queryType": "FME"
                                 };
@@ -1001,9 +1050,9 @@ class DashboardService {
                                         }
                                     ]
                                 };
-                                params.conditions = JSON.stringify(cond);
+                                params["conditions"] = JSON.stringify(cond);
                                 let navigateToState = 'app.failuremodeeffects.fmelist';
-                                params.menuAccessMap = 'FMEfrmFmeProcess1098';
+                                params["menuAccessMap"] = 'FMEfrmFmeProcess1098';
                                 thisSvc.navigateToScreen(self, options.data.businessUnit, navigateToState, params);
                             })
                             .appendTo(container);
@@ -1020,7 +1069,7 @@ class DashboardService {
                         $('<i/>')
                             .addClass('glyphicon glyphicon-info-sign pull-right')
                             .attr('style', 'cursor: pointer')
-                            .click(function () {
+                            .on("click", () => {
                                 let params = {
                                     "queryType": "FME"
                                 };
@@ -1043,9 +1092,9 @@ class DashboardService {
                                         }
                                     ]
                                 };
-                                params.conditions = JSON.stringify(cond);
+                                params["conditions"] = JSON.stringify(cond);
                                 let navigateToState = 'app.failuremodeeffects.fmelist';
-                                params.menuAccessMap = 'FMEfrmFmeProcess1098';
+                                params["menuAccessMap"] = 'FMEfrmFmeProcess1098';
                                 thisSvc.navigateToScreen(self, options.data.businessUnit, navigateToState, params);
                             })
                             .appendTo(container);
@@ -1062,7 +1111,7 @@ class DashboardService {
                         $('<i/>')
                             .addClass('glyphicon glyphicon-info-sign pull-right')
                             .attr('style', 'cursor: pointer')
-                            .click(function () {
+                            .on("click", () => {
                                 let params = {
                                     "queryType": "FME"
                                 };
@@ -1090,9 +1139,9 @@ class DashboardService {
                                         }
                                     ]
                                 };
-                                params.conditions = JSON.stringify(cond);
+                                params["conditions"] = JSON.stringify(cond);
                                 let navigateToState = 'app.failuremodeeffects.fmelist';
-                                params.menuAccessMap = 'FMEfrmFmeProcess1098';
+                                params["menuAccessMap"] = 'FMEfrmFmeProcess1098';
                                 thisSvc.navigateToScreen(self, options.data.businessUnit, navigateToState, params);
                             })
                             .appendTo(container);
@@ -1109,7 +1158,7 @@ class DashboardService {
                         $('<i/>')
                             .addClass('glyphicon glyphicon-info-sign pull-right')
                             .attr('style', 'cursor: pointer')
-                            .click(function () {
+                            .on("click", () => {
                                 let params = {
                                     "queryType": "CM"
                                 };
@@ -1133,9 +1182,9 @@ class DashboardService {
                                         }
                                     ]
                                 };
-                                params.conditions = JSON.stringify(cond);
+                                params["conditions"] = JSON.stringify(cond);
                                 let navigateToState = 'app.changemanagement.cmlist';
-                                params.menuAccessMap = 'CMfrmCmProcess1130';
+                                params["menuAccessMap"] = 'CMfrmCmProcess1130';
                                 thisSvc.navigateToScreen(self, options.data.businessUnit, navigateToState, params);
                             })
                             .appendTo(container);
@@ -1153,7 +1202,7 @@ class DashboardService {
                         $('<i/>')
                             .addClass('glyphicon glyphicon-info-sign pull-right')
                             .attr('style', 'cursor: pointer')
-                            .click(function () {
+                            .on("click", () => {
                                 let params = {
                                     "queryType": "CM"
                                 };
@@ -1176,9 +1225,9 @@ class DashboardService {
                                         }
                                     ]
                                 };
-                                params.conditions = JSON.stringify(cond);
+                                params["conditions"] = JSON.stringify(cond);
                                 let navigateToState = 'app.changemanagement.cmlist';
-                                params.menuAccessMap = 'CMfrmCmProcess1130';
+                                params["menuAccessMap"] = 'CMfrmCmProcess1130';
                                 thisSvc.navigateToScreen(self, options.data.businessUnit, navigateToState, params);
                             })
                             .appendTo(container);
@@ -1195,7 +1244,7 @@ class DashboardService {
                         $('<i/>')
                             .addClass('glyphicon glyphicon-info-sign pull-right')
                             .attr('style', 'cursor: pointer')
-                            .click(function () {
+                            .on("click", () => {
                                 let params = {
                                     "queryType": "CM"
                                 };
@@ -1223,9 +1272,9 @@ class DashboardService {
                                         }
                                     ]
                                 };
-                                params.conditions = JSON.stringify(cond);
+                                params["conditions"] = JSON.stringify(cond);
                                 let navigateToState = 'app.changemanagement.cmlist';
-                                params.menuAccessMap = 'CMfrmCmProcess1130';
+                                params["menuAccessMap"] = 'CMfrmCmProcess1130';
                                 thisSvc.navigateToScreen(self, options.data.businessUnit, navigateToState, params);
                             })
                             .appendTo(container);
@@ -1242,7 +1291,7 @@ class DashboardService {
                         $('<i/>')
                             .addClass('glyphicon glyphicon-info-sign pull-right')
                             .attr('style', 'cursor: pointer')
-                            .click(function () {
+                            .on("click", () => {
                                 let params = {
                                     "loginId":           options.data.loginid,
                                     "isActionItemQuery": true,
@@ -1250,7 +1299,7 @@ class DashboardService {
                                     "QEChoice":          "NO_COND"
                                 };
                                 let navigateToState = 'app.shopfloorexecution.sfelist';
-                                params.menuAccessMap = 'SFEfrmSfeProcess822';
+                                params["menuAccessMap"] = 'SFEfrmSfeProcess822';
                                 thisSvc.navigateToScreen(self, options.data.businessUnit, navigateToState, params);
                             })
                             .appendTo(container);
@@ -1290,7 +1339,7 @@ class DashboardService {
                         $('<i/>')
                             .addClass('glyphicon glyphicon-info-sign pull-right')
                             .attr('style', 'cursor: pointer')
-                            .click(function () {
+                            .on("click", () => {
                                 let navigateToState = 'app.workinstruction.workinstructionquery';
                                 options.data.menuAccessMap = 'SFEfrmSfeWorkInstructions822';
                                 thisSvc.navigateToScreen(self, options.data.businessUnit, navigateToState, options.data);
@@ -1310,7 +1359,7 @@ class DashboardService {
                         $('<i/>')
                             .addClass('glyphicon glyphicon-info-sign pull-right')
                             .attr('style', 'cursor: pointer')
-                            .click(function () {
+                            .on("click", () => {
                                 //Do something with options.data;
                                 let params = {
                                     "queryType": "NC"
@@ -1335,9 +1384,9 @@ class DashboardService {
                                         }
                                     ]
                                 };
-                                params.conditions = JSON.stringify(cond);
+                                params["conditions"] = JSON.stringify(cond);
                                 let navigateToState = 'app.nonconformance.nclist';
-                                params.menuAccessMap = 'NCfrmNcProcess65';
+                                params["menuAccessMap"] = 'NCfrmNcProcess65';
                                 thisSvc.navigateToScreen(self, options.data.businessUnit, navigateToState, params);
                             })
                             .appendTo(container);
@@ -1354,7 +1403,7 @@ class DashboardService {
                         $('<i/>')
                             .addClass('glyphicon glyphicon-info-sign pull-right')
                             .attr('style', 'cursor: pointer')
-                            .click(function () {
+                            .on("click", () => {
                                 //Do something with options.data;
                                 let params = {
                                     "queryType": "NC"
@@ -1378,9 +1427,9 @@ class DashboardService {
                                         }
                                     ]
                                 };
-                                params.conditions = JSON.stringify(cond);
+                                params["conditions"] = JSON.stringify(cond);
                                 let navigateToState = 'app.nonconformance.nclist';
-                                params.menuAccessMap = 'NCfrmNcProcess65';
+                                params["menuAccessMap"] = 'NCfrmNcProcess65';
                                 thisSvc.navigateToScreen(self, options.data.businessUnit, navigateToState, params);
                             })
                             .appendTo(container);
@@ -1397,7 +1446,7 @@ class DashboardService {
                         $('<i/>')
                             .addClass('glyphicon glyphicon-info-sign pull-right')
                             .attr('style', 'cursor: pointer')
-                            .click(function () {
+                            .on("click", () => {
                                 //Do something with options.data;
                                 let params = {
                                     "queryType": "NC"
@@ -1422,9 +1471,9 @@ class DashboardService {
                                         }
                                     ]
                                 };
-                                params.conditions = JSON.stringify(cond);
+                                params["conditions"] = JSON.stringify(cond);
                                 let navigateToState = 'app.nonconformance.nclist';
-                                params.menuAccessMap = 'NCfrmNcProcess65';
+                                params["menuAccessMap"] = 'NCfrmNcProcess65';
                                 thisSvc.navigateToScreen(self, options.data.businessUnit, navigateToState, params);
                             })
                             .appendTo(container);
@@ -1441,7 +1490,7 @@ class DashboardService {
                         $('<i/>')
                             .addClass('glyphicon glyphicon-info-sign pull-right')
                             .attr('style', 'cursor: pointer')
-                            .click(function () {
+                            .on("click", () => {
                                 //Do something with options.data;
                                 let params = {
                                     "queryType": "CA"
@@ -1466,9 +1515,9 @@ class DashboardService {
                                         }
                                     ]
                                 };
-                                params.conditions = JSON.stringify(cond);
+                                params["conditions"] = JSON.stringify(cond);
                                 let navigateToState = 'app.correctiveaction.calist';
-                                params.menuAccessMap = 'CAfrmCaProcess1';
+                                params["menuAccessMap"] = 'CAfrmCaProcess1';
                                 thisSvc.navigateToScreen(self, options.data.businessUnit, navigateToState, params);
                             })
                             .appendTo(container);
@@ -1485,7 +1534,7 @@ class DashboardService {
                         $('<i/>')
                             .addClass('glyphicon glyphicon-info-sign pull-right')
                             .attr('style', 'cursor: pointer')
-                            .click(function () {
+                            .on("click", () => {
                                 //Do something with options.data;
                                 let params = {
                                     "queryType": "CA"
@@ -1509,9 +1558,9 @@ class DashboardService {
                                         }
                                     ]
                                 };
-                                params.conditions = JSON.stringify(cond);
+                                params["conditions"] = JSON.stringify(cond);
                                 let navigateToState = 'app.correctiveaction.calist';
-                                params.menuAccessMap = 'CAfrmCaProcess1';
+                                params["menuAccessMap"] = 'CAfrmCaProcess1';
                                 thisSvc.navigateToScreen(self, options.data.businessUnit, navigateToState, params);
                             })
                             .appendTo(container);
@@ -1528,7 +1577,7 @@ class DashboardService {
                         $('<i/>')
                             .addClass('glyphicon glyphicon-info-sign pull-right')
                             .attr('style', 'cursor: pointer')
-                            .click(function () {
+                            .on("click", () => {
                                 //Do something with options.data;
                                 let params = {
                                     "queryType": "CA"
@@ -1553,9 +1602,9 @@ class DashboardService {
                                         }
                                     ]
                                 };
-                                params.conditions = JSON.stringify(cond);
+                                params["conditions"] = JSON.stringify(cond);
                                 let navigateToState = 'app.correctiveaction.calist';
-                                params.menuAccessMap = 'CAfrmCaProcess1';
+                                params["menuAccessMap"] = 'CAfrmCaProcess1';
                                 thisSvc.navigateToScreen(self, options.data.businessUnit, navigateToState, params);
                             })
                             .appendTo(container);
@@ -1572,7 +1621,7 @@ class DashboardService {
                         $('<i/>')
                             .addClass('glyphicon glyphicon-info-sign pull-right')
                             .attr('style', 'cursor: pointer')
-                            .click(function () {
+                            .on("click", () => {
                                 //Do something with options.data;
                                 let params = {
                                     "queryType": "CH"
@@ -1597,9 +1646,9 @@ class DashboardService {
                                         }
                                     ]
                                 };
-                                params.conditions = JSON.stringify(cond);
+                                params["conditions"] = JSON.stringify(cond);
                                 let navigateToState = 'app.complainthandling.chlist';
-                                params.menuAccessMap = 'CHfrmChProcess502';
+                                params["menuAccessMap"] = 'CHfrmChProcess502';
                                 thisSvc.navigateToScreen(self, options.data.businessUnit, navigateToState, params);
                             })
                             .appendTo(container);
@@ -1616,7 +1665,7 @@ class DashboardService {
                         $('<i/>')
                             .addClass('glyphicon glyphicon-info-sign pull-right')
                             .attr('style', 'cursor: pointer')
-                            .click(function () {
+                            .on("click", () => {
                                 //Do something with options.data;
                                 let params = {
                                     "queryType": "CH"
@@ -1640,9 +1689,9 @@ class DashboardService {
                                         }
                                     ]
                                 };
-                                params.conditions = JSON.stringify(cond);
+                                params["conditions"] = JSON.stringify(cond);
                                 let navigateToState = 'app.complainthandling.chlist';
-                                params.menuAccessMap = 'CHfrmChProcess502';
+                                params["menuAccessMap"] = 'CHfrmChProcess502';
                                 thisSvc.navigateToScreen(self, options.data.businessUnit, navigateToState, params);
                             })
                             .appendTo(container);
@@ -1659,7 +1708,7 @@ class DashboardService {
                         $('<i/>')
                             .addClass('glyphicon glyphicon-info-sign pull-right')
                             .attr('style', 'cursor: pointer')
-                            .click(function () {
+                            .on("click", () => {
                                 //Do something with options.data;
                                 let params = {
                                     "queryType": "AM"
@@ -1679,9 +1728,9 @@ class DashboardService {
                                         }
                                     ]
                                 };
-                                params.conditions = JSON.stringify(cond);
+                                params["conditions"] = JSON.stringify(cond);
                                 let navigateToState = 'app.auditprocess.auditlist';
-                                params.menuAccessMap = 'AMfrmAMAudit384';
+                                params["menuAccessMap"] = 'AMfrmAMAudit384';
                                 thisSvc.navigateToScreen(self, options.data.businessUnit, navigateToState, params);
                             })
                             .appendTo(container);
@@ -1698,7 +1747,7 @@ class DashboardService {
                         $('<i/>')
                             .addClass('glyphicon glyphicon-info-sign pull-right')
                             .attr('style', 'cursor: pointer')
-                            .click(function () {
+                            .on("click", () => {
                                 //Do something with options.data;
                                 let params = {
                                     "queryType": "DM"
@@ -1718,9 +1767,9 @@ class DashboardService {
                                         }
                                     ]
                                 };
-                                params.conditions = JSON.stringify(cond);
+                                params["conditions"] = JSON.stringify(cond);
                                 let navigateToState = 'app.documentmanagement.dmprocess.dmlist';
-                                params.menuAccessMap = 'DMfrmDmProcess646';
+                                params["menuAccessMap"] = 'DMfrmDmProcess646';
                                 thisSvc.navigateToScreen(self, options.data.businessUnit, navigateToState, params);
                             })
                             .appendTo(container);
@@ -1737,7 +1786,7 @@ class DashboardService {
                         $('<i/>')
                             .addClass('glyphicon glyphicon-info-sign pull-right')
                             .attr('style', 'cursor: pointer')
-                            .click(function () {
+                            .on("click", () => {
                                 //Do something with options.data;
                                 let params = {
                                     "queryType": "DM"
@@ -1761,9 +1810,9 @@ class DashboardService {
                                         }
                                     ]
                                 };
-                                params.conditions = JSON.stringify(cond);
+                                params["conditions"] = JSON.stringify(cond);
                                 let navigateToState = 'app.documentmanagement.dmprocess.dmlist';
-                                params.menuAccessMap = 'DMfrmDmProcess646';
+                                params["menuAccessMap"] = 'DMfrmDmProcess646';
                                 thisSvc.navigateToScreen(self, options.data.businessUnit, navigateToState, params);
                             })
                             .appendTo(container);
@@ -1780,7 +1829,7 @@ class DashboardService {
                         $('<i/>')
                             .addClass('glyphicon glyphicon-info-sign pull-right')
                             .attr('style', 'cursor: pointer')
-                            .click(function () {
+                            .on("click", () => {
                                 //Do something with options.data;
                                 let params = {
                                     "queryType": "DM"
@@ -1805,9 +1854,9 @@ class DashboardService {
                                         }
                                     ]
                                 };
-                                params.conditions = JSON.stringify(cond);
+                                params["conditions"] = JSON.stringify(cond);
                                 let navigateToState = 'app.documentmanagement.dmprocess.dmlist';
-                                params.menuAccessMap = 'DMfrmDmProcess646';
+                                params["menuAccessMap"] = 'DMfrmDmProcess646';
                                 thisSvc.navigateToScreen(self, options.data.businessUnit, navigateToState, params);
                             })
                             .appendTo(container);
@@ -1844,13 +1893,13 @@ class DashboardService {
                         $('<i/>')
                             .addClass('glyphicon glyphicon-info-sign pull-right')
                             .attr('style', 'cursor: pointer')
-                            .click(function () {
+                            .on("click", () => {
                                 //Do something with options.data;
                                 let params = {
                                     "queryType": "dashboard"
                                 };
                                 let navigateToState = 'app.masterdata.mdmanufacturingplan.mdmanufacturingplanlist';
-                                params.menuAccessMap = 'SFEfrmManufacturingPlan822';
+                                params["menuAccessMap"] = 'SFEfrmManufacturingPlan822';
                                 thisSvc.navigateToScreen(self, options.data.businessUnit, navigateToState, params);
                             })
                             .appendTo(container);
@@ -1867,7 +1916,7 @@ class DashboardService {
                         $('<i/>')
                             .addClass('glyphicon glyphicon-info-sign pull-right')
                             .attr('style', 'cursor: pointer')
-                            .click(function () {
+                            .on("click", () => {
                                 let params = {
                                     "queryType": "APQ"
                                 };
@@ -1891,9 +1940,9 @@ class DashboardService {
                                         }
                                     ]
                                 };
-                                params.conditions = JSON.stringify(cond);
+                                params["conditions"] = JSON.stringify(cond);
                                 let navigateToState = 'app.advproductquality.apqlist';
-                                params.menuAccessMap = 'APQfrmApqProcess1075';
+                                params["menuAccessMap"] = 'APQfrmApqProcess1075';
                                 thisSvc.navigateToScreen(self, options.data.businessUnit, navigateToState, params);
                             })
                             .appendTo(container);
@@ -1910,7 +1959,7 @@ class DashboardService {
                         $('<i/>')
                             .addClass('glyphicon glyphicon-info-sign pull-right')
                             .attr('style', 'cursor: pointer')
-                            .click(function () {
+                            .on("click", () => {
                                 let params = {
                                     "queryType": "APQ"
                                 };
@@ -1933,9 +1982,9 @@ class DashboardService {
                                         }
                                     ]
                                 };
-                                params.conditions = JSON.stringify(cond);
+                                params["conditions"] = JSON.stringify(cond);
                                 let navigateToState = 'app.advproductquality.apqlist';
-                                params.menuAccessMap = 'APQfrmApqProcess1075';
+                                params["menuAccessMap"] = 'APQfrmApqProcess1075';
                                 thisSvc.navigateToScreen(self, options.data.businessUnit, navigateToState, params);
                             })
                             .appendTo(container);
@@ -1952,7 +2001,7 @@ class DashboardService {
                         $('<i/>')
                             .addClass('glyphicon glyphicon-info-sign pull-right')
                             .attr('style', 'cursor: pointer')
-                            .click(function () {
+                            .on("click", () => {
                                 let params = {
                                     "queryType": "APQ"
                                 };
@@ -1976,10 +2025,10 @@ class DashboardService {
                                         }
                                     ]
                                 };
-                                params.conditions = JSON.stringify(cond);
+                                params["conditions"] = JSON.stringify(cond);
                                 let navigateToState = 'app.advproductquality.apqlist';
-                                params.menuAccessMap = 'APQfrmApqProcess1075';
-                                params.taskPlanQuery = true;
+                                params["menuAccessMap"] = 'APQfrmApqProcess1075';
+                                params["taskPlanQuery"] = true;
                                 thisSvc.navigateToScreen(self, options.data.businessUnit, navigateToState, params);
                             })
                             .appendTo(container);
@@ -1996,7 +2045,7 @@ class DashboardService {
                         $('<i/>')
                             .addClass('glyphicon glyphicon-info-sign pull-right')
                             .attr('style', 'cursor: pointer')
-                            .click(function () {
+                            .on("click", () => {
                                 let params = {
                                     "queryType": "RSK"
                                 };
@@ -2020,9 +2069,9 @@ class DashboardService {
                                         }
                                     ]
                                 };
-                                params.conditions = JSON.stringify(cond);
+                                params["conditions"] = JSON.stringify(cond);
                                 let navigateToState = 'app.riskmanagement.rsklist';
-                                params.menuAccessMap = 'RSKfrmRskProcess1114';
+                                params["menuAccessMap"] = 'RSKfrmRskProcess1114';
                                 thisSvc.navigateToScreen(self, options.data.businessUnit, navigateToState, params);
                             })
                             .appendTo(container);
@@ -2039,7 +2088,7 @@ class DashboardService {
                         $('<i/>')
                             .addClass('glyphicon glyphicon-info-sign pull-right')
                             .attr('style', 'cursor: pointer')
-                            .click(function () {
+                            .on("click", () => {
                                 let params = {
                                     "queryType": "RSK"
                                 };
@@ -2062,9 +2111,9 @@ class DashboardService {
                                         }
                                     ]
                                 };
-                                params.conditions = JSON.stringify(cond);
+                                params["conditions"] = JSON.stringify(cond);
                                 let navigateToState = 'app.riskmanagement.rsklist';
-                                params.menuAccessMap = 'RSKfrmRskProcess1114';
+                                params["menuAccessMap"] = 'RSKfrmRskProcess1114';
                                 thisSvc.navigateToScreen(self, options.data.businessUnit, navigateToState, params);
                             })
                             .appendTo(container);
@@ -2081,7 +2130,7 @@ class DashboardService {
                         $('<i/>')
                             .addClass('glyphicon glyphicon-info-sign pull-right')
                             .attr('style', 'cursor: pointer')
-                            .click(function () {
+                            .on("click", () => {
                                 let params = {
                                     "queryType": "RSK"
                                 };
@@ -2109,9 +2158,9 @@ class DashboardService {
                                         }
                                     ]
                                 };
-                                params.conditions = JSON.stringify(cond);
+                                params["conditions"] = JSON.stringify(cond);
                                 let navigateToState = 'app.riskmanagement.rsklist';
-                                params.menuAccessMap = 'RSKfrmRskProcess1114';
+                                params["menuAccessMap"] = 'RSKfrmRskProcess1114';
                                 thisSvc.navigateToScreen(self, options.data.businessUnit, navigateToState, params);
                             })
                             .appendTo(container);
@@ -2122,13 +2171,14 @@ class DashboardService {
                 "alignment":    'center',
                 "dataField":    'fmeAssignedCount',
                 "caption":      lang.FME_ASSIGNED,
-                "cellTemplate": (container, options) => {
+                "cellTemplate":  (cellTemplate, options) => {
+                    let container = $(cellTemplate);
                     container.append(options.data.fmeAssignedCount);
                     if (options.data.fmeAssignedCount > 0) {
                         $('<i/>')
                             .addClass('glyphicon glyphicon-info-sign pull-right')
                             .attr('style', 'cursor: pointer')
-                            .click(function () {
+                            .on("click", () => {
                                 let params = {
                                     "queryType": "FME"
                                 };
@@ -2152,9 +2202,9 @@ class DashboardService {
                                         }
                                     ]
                                 };
-                                params.conditions = JSON.stringify(cond);
+                                params["conditions"] = JSON.stringify(cond);
                                 let navigateToState = 'app.failuremodeeffects.fmelist';
-                                params.menuAccessMap = 'FMEfrmFmeProcess1098';
+                                params["menuAccessMap"] = 'FMEfrmFmeProcess1098';
                                 thisSvc.navigateToScreen(self, options.data.businessUnit, navigateToState, params);
                             })
                             .appendTo(container);
@@ -2165,13 +2215,14 @@ class DashboardService {
                 "alignment":    'center',
                 "dataField":    'fmeApprCount',
                 "caption":      lang.FME_APPR,
-                "cellTemplate": (container, options) => {
+                "cellTemplate":  (cellTemplate, options) => {
+                    let container = $(cellTemplate);
                     container.append(options.data.fmeApprCount);
                     if (options.data.fmeApprCount > 0) {
                         $('<i/>')
                             .addClass('glyphicon glyphicon-info-sign pull-right')
                             .attr('style', 'cursor: pointer')
-                            .click(function () {
+                            .on("click", () => {
                                 let params = {
                                     "queryType": "FME"
                                 };
@@ -2194,9 +2245,9 @@ class DashboardService {
                                         }
                                     ]
                                 };
-                                params.conditions = JSON.stringify(cond);
+                                params["conditions"] = JSON.stringify(cond);
                                 let navigateToState = 'app.failuremodeeffects.fmelist';
-                                params.menuAccessMap = 'FMEfrmFmeProcess1098';
+                                params["menuAccessMap"] = 'FMEfrmFmeProcess1098';
                                 thisSvc.navigateToScreen(self, options.data.businessUnit, navigateToState, params);
                             })
                             .appendTo(container);
@@ -2207,13 +2258,14 @@ class DashboardService {
                 "alignment":    'center',
                 "dataField":    'fmeTaskCount',
                 "caption":      lang.FME_TASKS,
-                "cellTemplate": (container, options) => {
+                "cellTemplate":  (cellTemplate, options) => {
+                    let container = $(cellTemplate);
                     container.append(options.data.fmeTaskCount);
                     if (options.data.fmeTaskCount > 0) {
                         $('<i/>')
                             .addClass('glyphicon glyphicon-info-sign pull-right')
                             .attr('style', 'cursor: pointer')
-                            .click(function () {
+                            .on("click", () => {
                                 let params = {
                                     "queryType": "FME"
                                 };
@@ -2241,9 +2293,9 @@ class DashboardService {
                                         }
                                     ]
                                 };
-                                params.conditions = JSON.stringify(cond);
+                                params["conditions"] = JSON.stringify(cond);
                                 let navigateToState = 'app.failuremodeeffects.fmelist';
-                                params.menuAccessMap = 'FMEfrmFmeProcess1098';
+                                params["menuAccessMap"] = 'FMEfrmFmeProcess1098';
                                 thisSvc.navigateToScreen(self, options.data.businessUnit, navigateToState, params);
                             })
                             .appendTo(container);
@@ -2254,13 +2306,14 @@ class DashboardService {
                 "alignment":    'center',
                 "dataField":    'cmAssignedCount',
                 "caption":      lang.CM_ASSIGNED,
-                "cellTemplate": (container, options) => {
+                "cellTemplate":  (cellTemplate, options) => {
+                    let container = $(cellTemplate);
                     container.append(options.data.cmAssignedCount);
                     if (options.data.cmAssignedCount > 0) {
                         $('<i/>')
                             .addClass('glyphicon glyphicon-info-sign pull-right')
                             .attr('style', 'cursor: pointer')
-                            .click(function () {
+                            .on("click", () => {
                                 let params = {
                                     "queryType": "CM"
                                 };
@@ -2284,9 +2337,9 @@ class DashboardService {
                                         }
                                     ]
                                 };
-                                params.conditions = JSON.stringify(cond);
+                                params["conditions"] = JSON.stringify(cond);
                                 let navigateToState = 'app.changemanagement.cmlist';
-                                params.menuAccessMap = 'CMfrmCmProcess1130';
+                                params["menuAccessMap"] = 'CMfrmCmProcess1130';
                                 thisSvc.navigateToScreen(self, options.data.businessUnit, navigateToState, params);
                             })
                             .appendTo(container);
@@ -2297,13 +2350,14 @@ class DashboardService {
                 "alignment":    'center',
                 "dataField":    'cmApprCount',
                 "caption":      lang.CM_APPR,
-                "cellTemplate": (container, options) => {
+                "cellTemplate":  (cellTemplate, options) => {
+                    let container = $(cellTemplate);
                     container.append(options.data.cmApprCount);
                     if (options.data.cmApprCount > 0) {
                         $('<i/>')
                             .addClass('glyphicon glyphicon-info-sign pull-right')
                             .attr('style', 'cursor: pointer')
-                            .click(function () {
+                            .on("click", () => {
                                 let params = {
                                     "queryType": "CM"
                                 };
@@ -2326,9 +2380,9 @@ class DashboardService {
                                         }
                                     ]
                                 };
-                                params.conditions = JSON.stringify(cond);
+                                params["conditions"] = JSON.stringify(cond);
                                 let navigateToState = 'app.changemanagement.cmlist';
-                                params.menuAccessMap = 'CMfrmCmProcess1130';
+                                params["menuAccessMap"] = 'CMfrmCmProcess1130';
                                 thisSvc.navigateToScreen(self, options.data.businessUnit, navigateToState, params);
                             })
                             .appendTo(container);
@@ -2339,13 +2393,14 @@ class DashboardService {
                 "alignment":    'center',
                 "dataField":    'cmTaskCount',
                 "caption":      lang.CM_TASKS,
-                "cellTemplate": (container, options) => {
+                "cellTemplate":  (cellTemplate, options) => {
+                    let container = $(cellTemplate);
                     container.append(options.data.cmTaskCount);
                     if (options.data.cmTaskCount > 0) {
                         $('<i/>')
                             .addClass('glyphicon glyphicon-info-sign pull-right')
                             .attr('style', 'cursor: pointer')
-                            .click(function () {
+                            .on("click", () => {
                                 let params = {
                                     "queryType": "CM"
                                 };
@@ -2369,9 +2424,9 @@ class DashboardService {
                                         }
                                     ]
                                 };
-                                params.conditions = JSON.stringify(cond);
+                                params["conditions"] = JSON.stringify(cond);
                                 let navigateToState = 'app.changemanagement.cmlist';
-                                params.menuAccessMap = 'CMfrmCmProcess1130';
+                                params["menuAccessMap"] = 'CMfrmCmProcess1130';
                                 thisSvc.navigateToScreen(self, options.data.businessUnit, navigateToState, params);
                             })
                             .appendTo(container);
@@ -2382,13 +2437,14 @@ class DashboardService {
                 "alignment":    'center',
                 "dataField":    'sfeWitnessCount',
                 "caption":      lang.SFE_WITNESS,
-                "cellTemplate": (container, options) => {
+                "cellTemplate": (cellTemplate, options) => {
+                    let container = $(cellTemplate);
                     container.append(options.data.sfeWitnessCount);
                     if (options.data.sfeWitnessCount > 0) {
                         $('<i/>')
                             .addClass('glyphicon glyphicon-info-sign pull-right')
                             .attr('style', 'cursor: pointer')
-                            .click(function () {
+                            .on("click", () => {
                                 let params = {
                                     "approvalGroup":   options.data.approvalGroup,
                                     "isWitnessQuery":  true,
@@ -2396,7 +2452,7 @@ class DashboardService {
                                     "QEChoice":        "NO_COND"
                                 };
                                 let navigateToState = 'app.shopfloorexecution.sfelist';
-                                params.menuAccessMap = 'SFEfrmSfeProcess822';
+                                params["menuAccessMap"] = 'SFEfrmSfeProcess822';
                                 thisSvc.navigateToScreen(self, options.data.businessUnit, navigateToState, params);
                             })
                             .appendTo(container);
@@ -2412,13 +2468,14 @@ class DashboardService {
                 "alignment":    'center',
                 "dataField":    'sfeActionItemCount',
                 "caption":      lang.SFE_ACTION_ITEM,
-                "cellTemplate": (container, options) => {
+                "cellTemplate": (cellTemplate, options) => {
+                    let container = $(cellTemplate);
                     container.append(options.data.sfeActionItemCount);
                     if (options.data.sfeActionItemCount > 0) {
                         $('<i/>')
                             .addClass('glyphicon glyphicon-info-sign pull-right')
                             .attr('style', 'cursor: pointer')
-                            .click(function () {
+                            .on("click", () => {
                                 let params = {
                                     "loginId":                           options.data.loginid,
                                     "approvalGroup":                     options.data.approvalGroup,
@@ -2428,7 +2485,7 @@ class DashboardService {
                                     "QEChoice":                          "NO_COND"
                                 };
                                 let navigateToState = 'app.shopfloorexecution.sfelist';
-                                params.menuAccessMap = 'SFEfrmSfeProcess822';
+                                params["menuAccessMap"] = 'SFEfrmSfeProcess822';
                                 thisSvc.navigateToScreen(self, options.data.businessUnit, navigateToState, params);
                             })
                             .appendTo(container);
@@ -2441,7 +2498,7 @@ class DashboardService {
     }
     //
     getOpListGridColumns(lang) {
-        let columns = [
+        let columns: TipGridColumn[] = [
             {
                 "alignment": 'center',
                 "dataField": 'workOrder',
@@ -2475,14 +2532,15 @@ class DashboardService {
             {
                 "alignment": 'center',
                 "dataField": 'startTime',
-                "dataType":  'text',
+                "dataType":  'string',
                 "caption":   lang.START_TIME
             },
             {
                 "alignment":    'center',
                 "dataField":    'duration',
                 "caption":      'Time Remaining (Mins)',
-                "cellTemplate": function (container, options) {
+                "cellTemplate":  (cellTemplate, options) => {
+                    let container = $(cellTemplate);
                     if (options.data.duration <= 0) {
                         container.addClass('tip-red-background');
                     } else if (options.data.duration <= 20) {
@@ -3284,7 +3342,7 @@ class DashboardService {
 
     getTrendGridColumns(self) {
         var lang = self.vari[0];
-        let columns = [
+        let columns: TipGridColumn[] = [
             {
                 "alignment": 'center',
                 "dataField": 'displayOrder',
@@ -3294,7 +3352,8 @@ class DashboardService {
                 "alignment":    'center',
                 "dataField":    'description',
                 "caption":      lang.DESCRIPTION,
-                "cellTemplate": (container, options) => {
+                "cellTemplate": (cellTemplate, options) => {
+                    const container = $(cellTemplate);
                     if (options.data.description) {
                         container.append(`${options.data.description} `);
                     } else {
@@ -3304,7 +3363,7 @@ class DashboardService {
                         $('<i/>')
                             .addClass('glyphicon glyphicon-info-sign pull-right')
                             .attr('style', 'cursor: pointer')
-                            .click(function () {
+                            .on("click", () => {
                                 self.drillDownClicked(options.data);
                             })
                             .appendTo(container);
@@ -3315,7 +3374,8 @@ class DashboardService {
                 "alignment":    'center',
                 "dataField":    'value',
                 "caption":      lang.VALUE_ELEMENT,
-                "cellTemplate": function (container, options) {
+                "cellTemplate": (cellTemplate, options) => {
+                    let container = $(cellTemplate);
                     // container[0].innerText = Number(options.data.measure).toFixed(options.data.minimumDecimalPrecision == null ? 2 : options.data.minimumDecimalPrecision);
                     container[0].innerText = options.data.value;
                     if ((options.data.alertLow != null && options.data.value < options.data.alertLow)
@@ -3356,7 +3416,8 @@ class DashboardService {
                 "alignment":    'center',
                 "dataField":    'trend',
                 "caption":      lang.TREND,
-                "cellTemplate": (container, options) => {
+                "cellTemplate": (cellTemplate, options) => {
+                    let container = $(cellTemplate);
                     if (options.data.trendHigh != null && options.data.slope > options.data.trendHigh) {
                         container.append('<i class="glyphicon glyphicon-arrow-up"></i>');
                     } else if (options.data.trendLow != null && options.data.slope < options.data.trendLow) {
@@ -3410,21 +3471,27 @@ class DashboardService {
         return columns;
     }
 
-    getDashboardTrendData(params) {
-        return this.dataservice.getDashboardTrendData(params).then(result => result.data);
+    getDashboardTrendData(params: DashboardCountRequestDTO) {
+        return this.angularDataService.getDashboardTrendData(params).pipe(
+            map(response => response.body)
+        );
     }
 
-    deleteDashboardTrendRow(params) {
-        return this.dataservice.deleteDashboardTrendRow(params).then(result => result.data);
+    deleteDashboardTrendRow(params: DashboardUserTrendDeleteRequestDTO) {
+        return this.angularDataService.deleteDashboardTrendRow(params).pipe(
+            map(response => response.body)
+        );
     }
 
     getDashboardConfigListForCreate() {
-        return this.dataservice.getDashboardConfigListForCreate().then(result => result.data);
+        return this.angularDataService.getDashboardConfigListForCreate().pipe(
+            map(response => response.body)
+        );
     }
 
     getSelectConfigGridColumns(self) {
         var lang = self.vari[0];
-        let columns = [
+        let columns: TipGridColumn[] = [
             {
                 "alignment": 'center',
                 "dataField": 'description',
@@ -3437,7 +3504,7 @@ class DashboardService {
     getWorkOrderCallBoard(self) {
         let lang = self.vari[0];
         let thisSvc = this;
-        let columns = [
+        let columns: TipGridColumn[] = [
             {
                 "alignment": 'center',
                 "dataField": 'approvalGroup',
@@ -3452,13 +3519,14 @@ class DashboardService {
                 "alignment":    'center',
                 "dataField":    'sfeInspectionCount',
                 "caption":      lang.SFE_INSPECTION,
-                "cellTemplate": (container, options) => {
+                "cellTemplate": (cellTemplate, options) => {
+                    const container = $(cellTemplate);
                     container.append(options.data.sfeInspectionCount);
                     if (options.data.sfeInspectionCount > 0) {
                         $('<i/>')
                             .addClass('glyphicon glyphicon-info-sign pull-right')
                             .attr('style', 'cursor: pointer')
-                            .click(function () {
+                            .on("click", () => {
                                 let params = {
                                     "approvalGroup":     options.data.approvalGroup,
                                     "isInspectionQuery": true,
@@ -3466,7 +3534,7 @@ class DashboardService {
                                     "QEChoice":          "NO_COND"
                                 };
                                 let navigateToState = 'app.shopfloorexecution.sfelist';
-                                params.menuAccessMap = 'SFEfrmSfeProcess822';
+                                params["menuAccessMap"] = 'SFEfrmSfeProcess822';
                                 thisSvc.navigateToScreen(self, options.data.businessUnit, navigateToState, params);
                             })
                             .appendTo(container);
@@ -3477,20 +3545,28 @@ class DashboardService {
         return columns;
     }
 
-    insertDashboardTrendRow(params) {
-        return this.dataservice.insertDashboardTrendRow(params).then(result => result.data);
+    insertDashboardTrendRow(params: DashboardUserTrendInsertRequestDTO) {
+        return this.angularDataService.insertDashboardTrendRow(params).pipe(
+            map(response => response.body)
+        );
     }
 
-    reorderDashboardTrendRows(params) {
-        return this.dataservice.reorderDashboardTrendRows(params).then(result => result.data);
+    reorderDashboardTrendRows(params: ReorderDashboardTrendRequestDTO) {
+        return this.angularDataService.reorderDashboardTrendRows(params).pipe(
+            map(response => response.body)
+        );
     }
 
-    getApprovalGroupGridData(params) {
-        return this.dataservice.getActionCountsForApporvalGroup(params).then(result => result.data);
+    getApprovalGroupGridData(params: DashboardCountRequestDTO) {
+        return this.angularDataService.getActionCountsForApporvalGroup(params).pipe(
+            map(response => response.body)
+        );
     }
 
-    refreshParticularTrendData(params) {
-        return this.dataservice.refreshTrendData(params).then(result => result.data);
+    refreshParticularTrendData(params: RefreshDataRequestDTO) {
+        return this.angularDataService.refreshTrendData(params).pipe(
+            map(response => response.body)
+        );
     }
 
     getUniqueColumnInfoToNavigate(drilldownTable) {
@@ -3545,15 +3621,15 @@ class DashboardService {
         }
     }
 
-    saveChartOrdersForDashboard(params) {
-        return this.dataservice.saveChartOrdersForDashboard(params).then(data => data.data);
+    saveChartOrdersForDashboard(params: SaveChartOrdersInGDashboardUserWebRequestDTO) {
+        return this.angularDataService.saveChartOrdersForDashboard(params).pipe(
+            map(response => response.body)
+        );
     }
-    //
-    static factory(dataService) {
-        // http://www.sitepoint.com/writing-angularjs-apps-using-es6/
-        return new DashboardService(dataService);
+
+    getDashboardModuleSetupData(params: ModuleSetupRequestDTO) {
+        return this.angularDataService.getDashboardModuleSetupData(params).pipe(
+            map(response => response.body)
+        )
     }
 }
-
-DashboardService.factory.$inject = [ 'dataService' ];
-export default DashboardService;

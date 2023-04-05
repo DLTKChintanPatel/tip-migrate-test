@@ -2597,8 +2597,6 @@ import { TraceableConfigurationPickListRequestDTO } from './dto/traceableConfigu
 import { TraceableConfigurationLowerLevelAuditTrailRepsonseDTO } from './dto/traceableConfigurationLowerLevelAuditTrailRepsonseDTO.model copy';
 import { TraceableConfigurationUpperLevelAuditTrailRequestDTO } from './dto/traceableConfigurationUpperLevelAuditTrailRequestDTO.model copy';
 import { TcGetLowerAuditRequestDTO } from './dto/tcGetLowerAuditRequestDTO.model';
-import { TraceableIndenturedViewRequestDTO } from './dto/traceableIndenturedViewRequestDTO.model';
-import { TraceableIndenturedViewResponseDTO } from './dto/traceableIndenturedViewResponseDTO.model';
 import { traceableConfigurationCompleteRequestDTO } from './dto/traceableConfigurationCompleteRequestDTO.model';
 import { TraceableConfigurationUpdateLowerLevelRequestDTO } from './dto/traceableConfigurationUpdateLowerLevelRequestDTO.model';
 import { StandaloneTcCreateRequestDTO } from './dto/standaloneTcCreateRequestDTO.model';
@@ -2659,12 +2657,18 @@ import { SFSWorkListQueryRequestDTO } from './dto/sFSWorkListQueryRequestDTO.mod
 import { SFSWorkListQueryResponseDTO } from './dto/sFSWorkListQueryResponseDTO.model';
 import { WorkOrderSerialsAndStatusRequestDTO } from './dto/workOrderSerialsAndStatusRequestDTO.model';
 import { WorkOrderSerialsAndStatusResponseDTO } from './dto/workOrderSerialsAndStatusResponseDTO.model';
+import { AllowedBusinessUnitList } from './dto/allowedBusinessUnitList.model';
+import { ColumnListResponseDTO } from './dto/columnListResponseDTO.model';
 import { DashboardQueryDTO } from './dto/dashboardQueryDTO.model';
 import { ChartDTO } from './dto/chartDTO.model';
 import { SQMDashboardPrefsDTO } from './dto/sQMDashboardPrefsDTO.model';
 import { UserSavedQueryResponseDTO } from './dto/userSavedQueryResponseDTO.model';
 import { DashboardCountRequestDTO } from './dto/dashboardCountRequestDTO.model';
 import { DashboardCountResponseDTO } from './dto/dashboardCountResponseDTO.model';
+import { DefaultDashboardNotificationTemplateDTO } from './dto/defaultDashboardNotificationTemplateDTO.model';
+import { TestQueryRequestDTO } from './dto/testQueryRequestDTO.model';
+import { TestQueryResponseDTO } from './dto/testQueryResponseDTO.model';
+import { GDashboardConfigWebQuery } from './util/gDashboardConfigWebQuery.model';
 import { DashboardResponseDTO } from './dto/dashboardResponseDTO.model';
 import { DashboardDrillDownDTO } from './dto/dashboardDrillDownDTO.model';
 import { SupervisedLoginIdRequestDTO } from './dto/supervisedLoginIdRequestDTO.model';
@@ -2715,6 +2719,8 @@ import { InspToLotQtySaveOrUpdateRequestDTO } from './dto/inspToLotQtySaveOrUpda
 import {TraceableIndenturedListsRequestDTO} from "./dto/traceableIndenturedListsRequestDTO.model";
 import {updateGSerialAssignRequestDTO} from "./dto/updateGSerialAssignRequestDTO.model";
 import {updateGSerialAssignResponse} from "./dto/updateGSerialAssignResponse.model";
+import {TraceableIndenturedViewRequestDTO} from "./dto/traceableIndenturedViewRequestDTO.model";
+import {TraceableIndenturedViewResponseDTO} from "./dto/traceableIndenturedViewResponseDTO.model";
 import {TraceableIndenturedListsResponseDTO} from "./dto/traceableIndenturedListsResponseDTO.model";
 import { DuplicateSrCategoryResponseDTO } from './dto/duplicateSrCategoryResponseDTO.model';
 import { SrCategoryRequestDTO } from './dto/srCategoryRequestDTO.model';
@@ -2820,7 +2826,21 @@ import { TestInspectDefectCodeListRequestDTO } from './dto/testInspectDefectCode
 import { TestInspectDefectCodeResponseDTO } from './dto/testInspectDefectCodeResponseDTO.model';
 import { TestInspectSerialResponseDTO } from './dto/testInspectSerialResponseDTO.model';
 import { TestInspectSerialRequestDTO } from './dto/testInspectSerialRequestDTO.model';
-
+import { QFieldDTO } from './dto/qFieldDTO.model';
+import { GDashboardConfigListForCreateResponseDTO } from './dto/gDashboardConfigListForCreateResponseDTO.model';
+import { DashboardUserTrendInsertRequestDTO } from './dto/dashboardUserTrendInsertRequestDTO.model';
+import { RefreshDataRequestDTO } from './dto/refreshDataRequestDTO.model';
+import { ReorderDashboardTrendRequestDTO } from './dto/reorderDashboardTrendRequestDTO.model';
+import { SaveChartOrdersInGDashboardUserWebRequestDTO } from './dto/saveChartOrdersInGDashboardUserWebRequestDTO.model';
+import { MdPwadminResponseDTO } from './dto/mdPwadminResponseDTO.model';
+import { SFEDashboardOperatorRequestDTO } from './dto/sFEDashboardOperatorRequestDTO.model';
+import { SFEDashboardOperatorResponseDTO } from './dto/sFEDashboardOperatorResponseDTO.model';
+import { SFEDashboardRecentActivityRequestDTO } from './dto/sFEDashboardRecentActivityRequestDTO.model';
+import { SFEDashboardRecentActivityResponseDTO } from './dto/sFEDashboardRecentActivityResponseDTO.model';
+import { SFEDashboardNcActivityResponseDTO } from './dto/sFEDashboardNcActivityResponseDTO.model';
+import { SFEDashboardSkillsResponseDTO } from './dto/sFEDashboardSkillsResponseDTO.model';
+import { SFEDashboardWorkAssignmentsResponseDTO } from './dto/sFEDashboardWorkAssignmentsResponseDTO.model';
+import { SFEDashboardSaveOperatorRequestDTO } from './dto/sFEDashboardSaveOperatorRequestDTO.model';
 
 const HTTP = new WeakMap();
 const Q = new WeakMap();
@@ -11867,7 +11887,7 @@ getSecGrpToRskTypeRelList(params: SecGrpRelListRequestDTO) {
     }
 
     getDashboardConfigListForCreate() {
-        return this.doPut('dashboard/getDashboardConfigListForCreate');
+        return this.doPut<GDashboardConfigListForCreateResponseDTO>('dashboard/getDashboardConfigListForCreate');
     }
 
     saveCopyWizardGtMasterRecords(params: CopyWizardGtmasterRecordsSaveRequestDTO) {
@@ -12320,6 +12340,123 @@ getSecGrpToRskTypeRelList(params: SecGrpRelListRequestDTO) {
 
     deleteServerLogEmailAttachments(params: AttachmentRequestDTO, hideLoadPanel: boolean) {
         return this.doPut<BaseDTO>('deleteServerLogEmailAttachments', params, hideLoadPanel);
+    }
+
+    getAllowedbusinessUnitList(params: BaseRequestDTO) {
+        return this.doPut<AllowedBusinessUnitList>('bu/getBusinessUnitHistory', params);
+    }
+
+    testQuery(params: TestQueryRequestDTO) {
+        return this.doPut<TestQueryResponseDTO>('dashboard/testQuery', params);
+    }
+
+    testDefinedQuery(params: GDashboardConfigWebQuery) {
+        return this.doPut<TestQueryResponseDTO>('dashboard/testDefinedQuery', params);
+    }
+
+    getColumnListForFreeForm(params: DashboardQueryDTO) {
+        return this.doPut<ColumnListResponseDTO>('dashboard/getColumnList', params);
+    }
+
+    getDefaultDashboardEmailTemplate(params: BaseRequestDTO) {
+        return this.doPut<DefaultDashboardNotificationTemplateDTO>('dashboard/getDefaultDashboardEmailTemplate', params);
+    }
+
+    getQueries() {
+        return this.doPut<DashboardResponseDTO[]>("dashboard/getQueries", {});
+    }
+
+    getQueryDetails(params: DashboardQueryDTO) {
+        return this.doPut<DashboardResponseDTO>("dashboard/getQuery", params);
+    }
+
+    getDataManagerDataSources() {
+        return this.doPut<DashboardResponseDTO>("dashboard/queryTypes", {});
+    }
+
+    getOperatorsForQueryType(params: QuerySetupRequestDTO) {
+        return this.doPut<QuerySetupResponseDTO>("query/getQuerySetup", params);
+    }
+
+    getCharts(params: DashboardQueryDTO) {
+        return this.doPut<DashboardResponseDTO[]>('dashboard/getCharts', params);
+    }
+
+    getFieldsForQueryType(params: DashboardQueryDTO) {
+        return this.doPut<QFieldDTO[]>("dashboard/getFieldsForQueryType", params);
+    }
+
+
+    deactivateChart(params: DashboardQueryDTO) {
+        return this.doPut<boolean>("dashboard/disableChart", params);
+    }
+
+    getChart(params: DashboardQueryDTO) {
+        return this.doPut<DashboardResponseDTO>("dashboard/getChart", params);
+    }
+
+    saveChart(params: DashboardQueryDTO) {
+        return this.doPut<boolean>("dashboard/saveChart", params);
+    }
+
+    updateChart(params: DashboardQueryDTO) {
+        return this.doPut<boolean>("dashboard/updateChart", params);
+    }
+
+    insertDashboardTrendRow(params: DashboardUserTrendInsertRequestDTO) {
+        return this.doPut<DashboardTrendDataListResponseDTO>('dashboard/insertDashboardTrendRow', params);
+    }
+
+    reorderDashboardTrendRows(params: ReorderDashboardTrendRequestDTO) {
+        return this.doPut<DashboardTrendDataListResponseDTO>('dashboard/reorderDashboardTrendRows', params);
+    }
+
+    getActionCountsForApporvalGroup(params: DashboardCountRequestDTO) {
+        return this.doPut<DashboardCountResponseDTO>('dashboard/getActionCountsForApprovalGroup', params);
+    }
+
+    refreshTrendData(params: RefreshDataRequestDTO) {
+        return this.doPut<DashboardTrendDataListResponseDTO>('dashboard/refreshTrendData', params);
+    }
+
+    saveChartOrdersForDashboard(params: SaveChartOrdersInGDashboardUserWebRequestDTO) {
+        return this.doPut<BaseDTO>('dashboard/saveChartOrdersInGDashboardUserWeb', params);
+    }
+
+    getDataForDashboardQuery(params) {
+        return this.doPut('dashboard/refreshChartData', params);
+    }
+
+    deleteChart(params: DashboardQueryDTO) {
+        return this.doPut<boolean>("dashboard/removeChartFromDashboard", params, true); // should be doPost
+    }
+
+    getDashboardModuleSetupData(params: ModuleSetupRequestDTO) {
+        return this.doPut<MdPwadminResponseDTO>('getmodulesetupdata', params);
+    }
+
+    getOperatorStatus(params: SFEDashboardOperatorRequestDTO) {
+        return this.doPut<SFEDashboardOperatorResponseDTO>('SFEDashboard/getOperatorStatus', params);
+    }
+
+    getOperatorRecentActivity(params: SFEDashboardRecentActivityRequestDTO) {
+        return this.doPut<SFEDashboardRecentActivityResponseDTO>('SFEDashboard/getOperatorRecentActivity', params);
+    }
+
+    getOperatorNcActivity(params: SFEDashboardRecentActivityRequestDTO) {
+        return this.doPut<SFEDashboardNcActivityResponseDTO>('SFEDashboard/getOperatorNcActivity', params);
+    }
+
+    getOperatorSkills(params: SFEDashboardRecentActivityRequestDTO) {
+        return this.doPut<SFEDashboardSkillsResponseDTO>('SFEDashboard/getOperatorSkills', params);
+    }
+
+    getWorkAssignments(params: SFEDashboardOperatorRequestDTO) {
+        return this.doPut<SFEDashboardWorkAssignmentsResponseDTO>('SFEDashboard/getWorkAssignments', params);
+    }
+
+    saveSfeOperator(params: SFEDashboardSaveOperatorRequestDTO) {
+        return this.doPut<BaseDTO>('SFEDashboard/saveSfeOperator', params);
     }
 }
 
