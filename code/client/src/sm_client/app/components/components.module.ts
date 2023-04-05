@@ -155,6 +155,7 @@ import { UnauthorizedDocumentViewerModule } from "./unAuthorized/dmViewer/dmView
 import { TmPersonnelToSkillRelationModule } from "./trainingManagement/tmProcess/tmPersonnelToSkillRelation/tmPersonnelToSkillRelation.module";
 
 import { GtProcessModule } from "./gtProcess/gtProcess.module";
+import { TestInspectModule } from "./serializedTestInspection/TestInspect/testInspect.module";
 @NgModule({
   imports: [
     BrowserModule,
@@ -316,6 +317,7 @@ import { GtProcessModule } from "./gtProcess/gtProcess.module";
     DocumentViewerModule,
     UnauthorizedDocumentViewerModule,
     GtProcessModule,
+    TestInspectModule
   ],
   entryComponents: []
 })

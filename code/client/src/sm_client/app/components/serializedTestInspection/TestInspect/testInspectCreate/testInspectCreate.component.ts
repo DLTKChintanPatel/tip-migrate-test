@@ -1,46 +1,242 @@
-// LINT_TAG AD49669BA4D7D6B8A141D3AE4012C7983DAE971310F19F8493D2B1C9B0CA8E4
-'use strict';
-import $log from 'hlog';
-import TestInspectController from "../testInspect.Controller";
-import { openWorkOrderFindForm } from "../../../common/workOrderFindForm/workOrderFindForm.controller";
-import GridController, { getGridInstance } from "../../../grid/grid.controller";
-import moment from 'moment';
-import { openWorkOrderOperationStepsFindForm } from "../../../common/workOrderOperationStepsFindForm/workOrderOperationStepsFindForm.controller";
-import { openPartNumberFindForm } from "../../../common/partNumberFindForm/partNumberFindForm.controller";
-import { openOperationFindForm } from '../../../common/operationFindForm/operationFindForm.controller';
-// import { openUidForm } from '../../../common/uidForm/uidForm.controller';
-import { openAssetNumberFindForm } from '../../../common/assetNumberFindForm/assetNumberFindForm.controller';
-import { openWorkCenterFindForm } from '../../../common/workCenterFind/workCenterFind.controller';
-import { openNcWorkflowHoldStatusPrompt } from '../../../common/ncWorkflowHoldStatusPrompt/ncWorkflowHoldStatusPrompt.controller';
-import { saveAttachmentBars, cancelAttachmentBars } from '../../../attachmentBar/attachmentBar';
-import { downloadFileFromServer } from '../../../common/downloadFile/downloadFile.controller';
-import lodash from 'lodash';
+import { OnInit, OnDestroy, AfterViewInit, ViewChild, Component } from "@angular/core";
+import lodash from "lodash";
+import moment from "moment";
+import $log from "hlog";
+import { GetGSerialAssignRecordsRequestDTO } from "src/sm_client/app/common/dataservice/dto/getGSerialAssignRecordsRequestDTO.model";
+import { SupplierFromReceiverRequestDTO } from "src/sm_client/app/common/dataservice/dto/supplierFromReceiverRequestDTO.model";
+import { SupplierSiteCodesRequestDTO } from "src/sm_client/app/common/dataservice/dto/supplierSiteCodesRequestDTO.model";
+import { TestInspectionCSVGenerateRequestDTO } from "src/sm_client/app/common/dataservice/dto/testInspectionCSVGenerateRequestDTO.model";
+import { TestInspectSaveRequestDTO } from "src/sm_client/app/common/dataservice/dto/testInspectSaveRequestDTO.model";
+import { TestInspectValidationRequestDTO } from "src/sm_client/app/common/dataservice/dto/testInspectValidationRequestDTO.model";
+import { NotificationService } from "src/sm_client/app/common/notification/notification.svc";
+import { LazyLoadedChildHelper } from "src/sm_client/app/sharedTools/LazyLoadedChildHelper";
+import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
+import { hideModal, showModal } from "src/sm_client/app/utils/htmlComponentUtils";
+import { isNullOrEmpty, isNullOrUndefined } from "src/sm_client/app/utils/objectUtils";
+import { TestInspectCreateSetupRequestDTO } from "../../../../common/dataservice/dto/testInspectCreateSetupRequestDTO.model";
+import { TestInspectDefectCodeListRequestDTO } from "../../../../common/dataservice/dto/testInspectDefectCodeListRequestDTO.model";
+import { INFO_DRILLDOWN_TYPE, MESSAGE_DIALOG_BOX } from "../../../common/enums-angular";
+import { WorkOrderFindFormComponent, WorkOrderFindFormEvent } from "../../../common/findFormAngular/workOrderFindForm/workOrderFindForm.component";
+import { SfeTestInspCreateSetup, ValidateToolNumberPromiseType } from "../../../shopFloorExecution/shopFloorExecution.types";
+import { GridComponent } from "../../../tipBasicComponents/grid/grid.component";
+import { TipAttachmentBarComponent, TipAttachmentSettings } from "../../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
+import { TipDownloadFileComponent } from "../../../tipBasicComponents/tip-download-file/tip-download-file.component";
+import { TestInspectDomain } from "../testInspect.domain";
+import { TestInspectCommonController } from "../testInspectCommon.controller";
+import { TestInspectCreateService } from "./testInspectCreate.svc";
+import { OpenNcSnListRequestDTO } from "src/sm_client/app/common/dataservice/dto/openNcSnListRequestDTO.model";
+import { WorkOrderSnOperationsListRequestDTO } from "src/sm_client/app/common/dataservice/dto/workOrderSnOperationsListRequestDTO.model";
+import { WorkOrderSnOperationsDTO } from "src/sm_client/app/common/dataservice/dto/workOrderSnOperationsDTO.model";
+import { SFEToolUsageRequestDTO } from "src/sm_client/app/common/dataservice/dto/sFEToolUsageRequestDTO.model";
+import { TipGridConfig } from "../../../tipBasicComponents/grid/grid.types";
+import { SFEToolUsageDTO } from "src/sm_client/app/common/dataservice/dto/sFEToolUsageDTO.model";
+import { ComponentPartFromBOMRequestDTO } from "src/sm_client/app/common/dataservice/dto/componentPartFromBOMRequestDTO.model";
+import { ComponentRefDesFromBOMRequestDTO } from "src/sm_client/app/common/dataservice/dto/componentRefDesFromBOMRequestDTO.model";
+import { CellPreparedEvent } from "devextreme/ui/data_grid";
+import { ValidatePNReqestDTO } from "src/sm_client/app/common/dataservice/dto/validatePNReqestDTO.model";
+import { firstValueFrom } from "src/sm_client/app/utils/observableUtils";
+import { Observable } from "rxjs";
+import { SFEToolUsageSaveResponseDTO } from "src/sm_client/app/common/dataservice/dto/sFEToolUsageSaveResponseDTO.model";
+import { AssetNumberFindFormComponent, AssetNumberFindFormResponseType } from "../../../common/findFormAngular/assetNumberFindForm/assetNumberFindForm.component";
+import { CaVoidDTO } from "src/sm_client/app/common/dataservice/dto/caVoidDTO.model";
+import { SupervisorAuthenticateRequestDTO } from "src/sm_client/app/common/dataservice/dto/supervisorAuthenticateRequestDTO.model";
+import { TestInspectSerialRequestDTO } from "src/sm_client/app/common/dataservice/dto/testInspectSerialRequestDTO.model";
+import { OperationFindFormComponent } from "../../../common/findFormAngular/operationFindForm/operationFindForm.component";
+import { WorkOrderOperationStepsFindFormComponent } from "../../../common/findFormAngular/workOrderOperationStepsFindForm/workOrderOperationStepsFindForm.component";
+import { OperationCodeRequestDTO } from "src/sm_client/app/common/dataservice/dto/operationCodeRequestDTO.model";
+import { PartNumberFindFormComponent, PartNumberFindFormEvent } from "../../../common/findFormAngular/partNumberFindForm/partNumberFindForm.component";
+import { FindPartNumberRequestDTO } from "src/sm_client/app/common/dataservice/dto/findPartNumberRequestDTO.model";
+import { SfeFindWorkOrderListRequestDTO } from "src/sm_client/app/common/dataservice/dto/sfeFindWorkOrderRequestDTO.model";
+import { WorkCenterFindFormComponent, WorkCenterFindFormEvent } from "../../../common/findFormAngular/workCenterFindForm/workCenterFindForm.component";
+import { NcWorkflowHoldStatusRequestDTO } from "src/sm_client/app/common/dataservice/dto/ncWorkflowHoldStatusRequestDTO.model";
+import { NcWorkFlowHoldStatusPromptComponent } from "../../../tipCommonComponents/nc-work-flow-hold-status-prompt/nc-work-flow-hold-status-prompt.component";
+import { CleanUpEvents, StateTransitionInfo } from "../../../baseComponent.controller";
+import { InfoDrilldownRequestDTO } from "src/sm_client/app/common/dataservice/dto/infoDrilldownRequestDTO.model";
+import { TipInfoDrilldownComponent } from "../../../common/tipInfoDrilldown/tipInfoDrilldown.component";
+import { SnRefDesignatorDTO } from "src/sm_client/app/common/dataservice/dto/snRefDesignatorDTO.model";
+import { ComponentPartFromBOMDTO } from "src/sm_client/app/common/dataservice/dto/componentPartFromBOMDTO.model";
 
-class TetsInspectionCreateController extends TestInspectController {
-    constructor(testInspectCreateService, dataService, $state, testinpectdomain, $stateParams, $location, $q, $scope, $timeout, restService, messageDialogBoxService) {
-        super('testinspectcreate', dataService, testinpectdomain, testInspectCreateService, $state, $stateParams, $q, $scope);
-        this.vari = this.dataService.returnLanguage();
+@Component({
+    selector: 'test-inspect-create',
+    templateUrl: './testInspectCreate.html'
+})
+export class TestInspectCreateComponent extends TestInspectCommonController implements OnInit, OnDestroy, AfterViewInit {
+    findFormLoaded: {
+        assetNumber?: boolean;
+        workCenter?: boolean;
+    } = {}
+    tiBOMGridContainer: string;
+    tiBOMPartRevGridContainer: string;
+    showCustom: boolean;
+    shopDataDisabled: boolean;
+    isOperationFail: boolean;
+    shopToolsGridData: any[];
+    dataObject: any & SfeTestInspCreateSetup;
+    partNumberMRUValues: any;
+    workOrderMRUValues: any;
+    supplierMRUValues: any;
+    isMultiple: boolean;
+    multiDefectGridContainer: string;
+    shopToolsGridContainer: string;
+    standardTextGridContainer: string;
+    multiDefectGridCanEdit: boolean;
+    testAccess: any;
+    hasCanceledAttachmentBars: boolean;
+    isAfterNcCreation: boolean;
+    inspectionViewOnly: boolean;
+    readOnlyPasswordField: boolean;
+    allSelected: boolean;
+    allowSubmit: boolean;
+    isSerialized: boolean;
+    standardRemarkModalValue: string;
+    tiToolUsageGridConfiguration: any;
+    parentSerialNumber: string;
+    isRetest: boolean;
+    uniqueId: number;
+    siteCodesList: string[];
+    lastSupplier: string;
+    focusId: string;
+    BOMRefDesList: SnRefDesignatorDTO[];
+    BOMPartRev: any;
+    BOMPartRevList: ComponentPartFromBOMDTO[];
+    tiBomRefDesSubmitFn: string;
+    tiBomPartRevisionSubmitFn: string;
+    tiRefDesRowSelected: string | boolean;
+    tiPartRevSelected: string;
+    fromGridRefDes: string;
+    fromGridPartRev: string;
+    needsFailChain: boolean;
+    warningMessOkEvent: any;
+    dateCodeEntry: any;
+    currentDateCodeEntry: any;
+    validations: any;
+    componentDetails: any;
+    componentItem: any;
+    toolNumEntry: any;
+    instructionAttachSettings: TipAttachmentSettings;
+    resultAttachSettings: any;
+    standardRemarkAttachSettings: TipAttachmentSettings;
+    disabledNCCreate: boolean;
+    disallowDefectFreeComments: boolean;
+    recordIsViewOnly: boolean;
+    BOMulPartRev: any;
+    showImgPlus: boolean;
+    showSingleMultiple: boolean;
+    hideWorkOrderPartRev: any;
+    hidePartRevision: any;
+    hideSingle: boolean;
+    allowPrintLabel: boolean;
+    hideComponentdetail: boolean;
+    forceCompDetail: string;
+    hideGetSupplierBtn: boolean;
+    hideDateCodeEntry: boolean;
+    multiDefectGridConfig: any;
+    tiBOMRefDesGridConfiguration: any;
+    tiBOMPartRevGridConfiguration: any;
+    ncCreationDone: boolean;
+    operation: any;
+    workOrder: any;
+    $stateParams: any;
+    lastWorkOrder: any;
+    lastPartNumber: any;
+    validationWarningMessage: any;
+    supplierNumberField: boolean;
+    lastOperationCode: any;
+    validRtn: any;
+    isToolsValidationFail: any;
+    skipPartValidation: any;
+    skipSupplierValidation: any;
+    disableRetestCheckbox: boolean;
+    hasDestroyedSerial: boolean;
+    serialNumbers: string[];
+    assignedSerialNumbers: string[];
+    scrapStatusBySerial: any;
+    serialNumbersClickOK: any;
+    allocateSerialNumbersCompletions: any;
+    disOkButton: boolean;
+    disableStandardRemarkButton: boolean;
+    openNcSnList: any[];
+    routeRev: any;
+    additionalDataMessage: string;
+    disableStartingSN: boolean;
+    shopToolsGridConfig: any;
+    selectedRowPartNumber: any;
+    partNumberField: boolean;
+    gridInstanceTemp: any;
+    standardTextGridConfig: any;
+    standardTextGridData: any;
+    BOMPartNumber: any;
+    partNumberList: any;
+    workOrderList: any;
+    workOrderFindFormComponent = new LazyLoadedChildHelper<WorkOrderFindFormComponent>();
+    @ViewChild(WorkOrderFindFormComponent) set workOrderFindFormComponentInit(element: WorkOrderFindFormComponent) {
+        this.workOrderFindFormComponent.componentSetter(element);
+    }
+    operationFindForm = new LazyLoadedChildHelper<OperationFindFormComponent>();
+    @ViewChild(OperationFindFormComponent) set operationFindFormComponentInit(element: OperationFindFormComponent) {
+        this.operationFindForm.componentSetter(element);
+    }
+    workOrderOperationStepFind = new LazyLoadedChildHelper<WorkOrderOperationStepsFindFormComponent>();
+    @ViewChild(WorkOrderOperationStepsFindFormComponent) set workOrderOperationStepFindComponentInit(element: WorkOrderOperationStepsFindFormComponent) {
+        this.workOrderOperationStepFind.componentSetter(element);
+    }
+    partNumberFindFormComponent = new LazyLoadedChildHelper<PartNumberFindFormComponent>();
+    @ViewChild(PartNumberFindFormComponent) set partNumberFindFormComponentInit(element: PartNumberFindFormComponent) {
+        this.partNumberFindFormComponent.componentSetter(element);
+    }
+    ncWorkFlowStatus = new LazyLoadedChildHelper<NcWorkFlowHoldStatusPromptComponent>();
+    @ViewChild(NcWorkFlowHoldStatusPromptComponent) set ncWorkFlowStatusInit(element: NcWorkFlowHoldStatusPromptComponent) {
+        this.ncWorkFlowStatus.componentSetter(element);
+    }
+    workCenterFindFormComponent = new LazyLoadedChildHelper<WorkCenterFindFormComponent>();
+    @ViewChild(WorkCenterFindFormComponent) set workCenterFindFormComponentComponentInit(element: WorkCenterFindFormComponent) {
+        this.workCenterFindFormComponent.componentSetter(element);
+    }
+    assetNumberFindFormComponent = new LazyLoadedChildHelper<AssetNumberFindFormComponent>();
+    @ViewChild(AssetNumberFindFormComponent) set assetNumberFindFormComponentComponentInit(element: AssetNumberFindFormComponent) {
+        this.assetNumberFindFormComponent.componentSetter(element);
+    }
+    @ViewChild("standardRemarkAttachmentComponent") standardRemarkAttachmentComponent: TipAttachmentBarComponent;
+    @ViewChild("resultAttachmentComponent") resultAttachmentComponent: TipAttachmentBarComponent;
+    @ViewChild(TipDownloadFileComponent) tipDownloadFileComponent: TipDownloadFileComponent;
+    @ViewChild('multiDefectGrid') multiDefectDataGrid: GridComponent;
+    @ViewChild('shopToolsGrid ') shopToolsDataGrid: GridComponent;
+    @ViewChild('tiBOMGrid') tiBOMGrid: GridComponent;
+    @ViewChild('tiBOMPartRevGrid ') tiBOMPartRevGrid: GridComponent;
+    infoDrillDownComponent = new LazyLoadedChildHelper<TipInfoDrilldownComponent>();
+    @ViewChild(TipInfoDrilldownComponent) set infoDrillDownComponentInit(element: TipInfoDrilldownComponent) {
+        this.infoDrillDownComponent.componentSetter(element);
+    }
+    operationFindFormParams: any = {};
+    lookUpParams: any = {};
+    inspectionQuantity: number;
+    constructor( public domain: TestInspectDomain, public tipSharedService: TipSharedService, public testInspectCreateService: TestInspectCreateService,
+        public notificationService: NotificationService) {
+        super('testInspectCreate', domain, tipSharedService, notificationService);
+        this.domain.setUserData(this.userData);
+    }
+
+    ngOnInit(): void {
+        super.onInit();
+        this.shopDataDisabled = false;
+        this.isOperationFail = false;
+        this.inspectionQuantity = 0;
         this.shopToolsGridData = [];
-        this.domain = testinpectdomain;
-        this.timeout = $timeout;
-        this.$stateParams = $stateParams;
         this.dataObject = {};
-        this.findFormLoaded = {};
-        this.userData = this.dataService.getUser().getUserData();
-        this.partNumberMRUValues = this.dataService.getMRUList("partNumberMRU");
-        this.workOrderMRUValues = this.dataService.getMRUList("workOrderMRU");
-        this.supplierMRUValues = this.dataService.getMRUList("supplierMRU");
+        this.showCustom = false;
+        this.userData = this.angularDataService.getUser().getUserData();
+        this.partNumberMRUValues = this.angularDataService.getMRUList("partNumberMRU");
+        this.workOrderMRUValues = this.angularDataService.getMRUList("workOrderMRU");
+        this.supplierMRUValues = this.angularDataService.getMRUList("supplierMRU");
         this.dataObject.defectCodeList = [];
         this.isMultiple = false;
-        this.restService = restService;
-        this.testInspectService = testInspectCreateService;
         this.multiDefectGridContainer = 'multiDefectGridContainer';
         this.shopToolsGridContainer = "shopToolsGridContainer";
         this.standardTextGridContainer = 'standardTextGridContainer';
+        this.tiBOMGridContainer = 'tiBOMGridContainer'; 
+        this.tiBOMPartRevGridContainer = 'tiBOMPartRevGridContainer';
         this.shopToolsGridData = [];
         this.multiDefectGridCanEdit = true;
-        this.$q = $q;
-        this.messageDialogBoxService = messageDialogBoxService;
         this.validateUnAuthorizedAccess('SNfrmSnTestInsp5');
         this.initProperties();
         this.initMiscObjects();
@@ -53,44 +249,28 @@ class TetsInspectionCreateController extends TestInspectController {
         } else {
             this.inspectionViewOnly = false;
         }
-        this.initAttachSettingsObjects();
-
-        $scope.$on( 'tip:logout', () => {
-            $log.info( "testInspectCreate tip:logout" );
-            this.removeOrAddListeners( false );
-            var doLogout = this.cleanup( "tip:logout" );
-            if ( angular.isUndefined( doLogout ) ) {
-                doLogout = true;
-            }
-            if ( doLogout ) {
-                this.logout( true );
-            } else {
-                this.springlogout();
-            }
-        } );
-
+        
         this.loadSnSetup();
     }
 
-    loadSnSetup() {
-        this.dataService.getSnSetup().then(results => {
-            let data = results.data;
-            if (data.snSetup) {
-                this.domain.snSetup = data.snSetup;
-            }
-        });
+    ngOnDestroy(): void {
+        super.onDestroy();
     }
 
-    initProperties() {
+    ngAfterViewInit(): void {
+        this.initAttachSettingsObjects();
+    }
+
+    initMiscProperties(): void {
         this.dataObject = {};
-        this.dataObject.loginId = this.userData.loginId;
-        this.readOnlyPasswordField = true;
-        this.dataObject.isPass = true;
         this.allSelected = false;
         this.allowSubmit = false;
+        this.dataObject.serialNumberList = [""];
         this.dataObject.selectedSerials = [];
         this.dataObject.component = [];
-        this.dataObject.defectCodeList = [];
+        this.dataObject.snSetup = {};
+        this.dataObject.gWorkOrders = {};
+        this.dataObject.operationCustomPopup = {};
         this.isMultiple = false;
         this.isSerialized = false;
         this.dataObject.inspQty = null;
@@ -105,7 +285,69 @@ class TetsInspectionCreateController extends TestInspectController {
         this.BOMRefDesList = null;
         this.BOMPartRev = null;
         this.BOMPartRevList = null;
-        this.tiBomRefDesSubmitFn = 'vm.componentRefDesModalSubmit()';
+        this.tiRefDesRowSelected = false;
+        this.fromGridRefDes = 'false';
+        this.fromGridPartRev = 'false';
+        this.needsFailChain = false;
+        this.dateCodeEntry = {};
+        this.currentDateCodeEntry = {};
+        this.assignedSerialNumbers = [];
+    }
+
+    loadSnSetup(): void {
+        this.testInspectCreateService.getSnSetup().subscribe(results => {
+            let data = results;
+            if (data.snSetup) {
+                this.domain.snSetup = data.snSetup;
+            }
+        });
+    }
+
+    refDesignatorExit(): void {
+        // Functionality is not implemented. Added for support of HTML.
+    }
+
+    modalResponseYes(): void {
+        // Do Nothing.
+    }
+
+    clickCancelBOMRevision(): void {
+        // Do Nothing.
+    }
+
+    clearStandardRemarkModalValue(): void {
+        // Do nothing.
+    }
+
+    initProperties(): void {
+        this.dataObject = {};
+        this.dataObject.loginId = this.userData.loginId;
+        this.readOnlyPasswordField = true;
+        this.dataObject.isPass = true;
+        this.allSelected = false;
+        this.allowSubmit = false;
+        this.dataObject.serialNumberList = [""];
+        this.dataObject.selectedSerials = [];
+        this.dataObject.component = [];
+        this.dataObject.snSetup = {};
+        this.dataObject.gWorkOrders = {};
+        this.dataObject.operationCustomPopup = {};
+        this.isMultiple = false;
+        this.isMultiple = false;
+        this.isSerialized = false;
+        this.dataObject.inspQty = null;
+        this.standardRemarkModalValue = null;
+        this.tiToolUsageGridConfiguration = null;
+        this.parentSerialNumber = null;
+        this.isRetest = false;
+        this.uniqueId = 0;
+        this.siteCodesList = [ "", " ", "  " ];
+        this.lastSupplier = null;
+        this.focusId = null;
+        this.BOMRefDesList = null;
+        this.BOMPartRev = null;
+        this.BOMPartRevList = null;
+        this.tiBomRefDesSubmitFn = 'componentRefDesModalSubmit()';
         this.tiBomPartRevisionSubmitFn = 'componentPartRevModalSubmit()';
         this.tiRefDesRowSelected = 'false';
         this.tiPartRevSelected = 'false';
@@ -118,21 +360,23 @@ class TetsInspectionCreateController extends TestInspectController {
         this.dataObject.inspQty = 0;
         this.dataObject.defectQty = 0;
         this.toggleSerialWorkOrder(true);
-        this.validations = this.testInspectService.getValidationOjbect();
+        this.validations = this.testInspectCreateService.getValidationOjbect();
         this.dataObject.defectCodeList = [ { "defectCode": '0', "defLongDesc": 'No Defect', "forceFailChain": 'F' } ];
         this.dataObject.selectedDefectCode = JSON.stringify({ "defectCode": '0', "defLongDesc": 'No Defect', "forceFailChain": 'F' });
         this.dataObject.defectCodeDesc = 'No Defect';
     }
 
-    initMiscObjects() {
-        let miscObjects = this.testInspectService.getMiscObjects();
+    
+
+    initMiscObjects(): void {
+        let miscObjects = this.testInspectCreateService.getMiscObjects();
         this.componentDetails = miscObjects.componentDetails;
         this.componentItem = miscObjects.componentItem;
         this.toolNumEntry = miscObjects.toolNumEntry;
     }
 
-    initAttachSettingsObjects() {
-        let attachSettings = this.testInspectService.getAttachSettings(this.inspectionViewOnly);
+    initAttachSettingsObjects(): void {
+        let attachSettings = this.testInspectCreateService.getAttachSettings(this.inspectionViewOnly);
         this.instructionAttachSettings = attachSettings.instructionAttachSettings;
         this.resultAttachSettings = attachSettings.resultAttachSettings;
         this.standardRemarkAttachSettings = attachSettings.standardRemarkAttachSettings;
@@ -141,9 +385,13 @@ class TetsInspectionCreateController extends TestInspectController {
             this.resultAttachSettings,
             this.standardRemarkAttachSettings
         ];
+        this.domain.allAttachmentBarComponents = [
+            this.standardRemarkAttachmentComponent,
+            this.resultAttachmentComponent,
+        ];
     }
 
-    resultToggle(selected) {
+    resultToggle(selected: string): void {
         if (selected === "Pass") {
             this.dataObject.selectedDefectCode = JSON.stringify({ "defectCode": '0', "defLongDesc": 'No Defect' });
             this.dataObject.defectCodeDesc = 'No Defect';
@@ -159,16 +407,16 @@ class TetsInspectionCreateController extends TestInspectController {
         this.resultAttachSettings.isViewOnly = this.disallowDefectFreeComments || this.recordIsViewOnly || this.inspectionViewOnly;
     }
 
-    defectToggle(e) {
+    defectToggle(e): void {
         this.dataObject.isSingleOrMultipleDefect = e;
     }
 
-    loadData() {
-        let params = {
+    loadData(): void {
+        let params: TestInspectCreateSetupRequestDTO = {
             'businessUnit': this.userData.businessUnit,
         };
-        this.dataService.getTestInspectionSetup(params).then(results => {
-            let data = results.data;
+        this.testInspectCreateService.getTestInspectionSetup(params).subscribe(results => {
+            let data = results;
             this.dataObject.defectCodeList = data.defectCodeList;
             this.dataObject.standardRemarksList = data.standardRemarksList;
             this.dataObject.snSetup = data.snSetup;
@@ -176,10 +424,12 @@ class TetsInspectionCreateController extends TestInspectController {
             if (data.defectCodeList.length > 0) {
                 this.dataObject.selectedDefectCode = JSON.stringify(data.defectCodeList[0]);
                 this.selectDefectCode();
+            } else {
+                this.setupRedborders();
             }
             // this.isSerialized = data.isSerialized;
             this.showImgPlus = data.snSetup.usingSpecInstructions !== "F";
-            this.showSingleMultiple = data.snSetup.allowMultipleTiEntry === "T" && !data.isFailChain;
+            this.showSingleMultiple = data.snSetup.allowMultipleTiEntry === "T";
             this.hideWorkOrderPartRev = data.snSetup.showWoInfoOnInspection === 'F' || this.dataObject.isFailChain;
             this.hidePartRevision = data.snSetup.showItemMasterPartRev === 'F' || this.dataObject.isFailChain;
             this.hideSingle = data.snSetup.disableCompDetails === "T" && data.snSetup.forceCompDetailsByDefect === "F" && data.snSetup.reqCnfmDfctInfo === "F";
@@ -193,10 +443,10 @@ class TetsInspectionCreateController extends TestInspectController {
             this.setupAttachBars(this.resultAttachSettings);
             this.setupAttachBars(this.standardRemarkAttachSettings);
             this.updateDataGripdDefectCodeDropDown();
-            this.tiBOMRefDesGridConfiguration = this.testInspectService.gettiBOMRefDesGridConfiguration(this);
-            this.tiBOMPartRevGridConfiguration = this.testInspectService.gettiBOMPartRevGridConfiguration(this);
-            if (this.$state.previousState.name.includes("app.nonconformance") ||
-                this.$state.previousState.name.includes("app.testinspect.testinspectnccreate")) {
+            this.tiBOMRefDesGridConfiguration = this.gettiBOMRefDesGridConfiguration();
+            this.tiBOMPartRevGridConfiguration = this.gettiBOMPartRevGridConfiguration();
+            if (this.uiRouter.globals.current.name.includes("app.nonconformance") ||
+                this.uiRouter.globals.current.name.includes("app.testinspect.testinspectnccreate")) {
                 this.componentDetails = this.domain.currentTestInspection.componentDetails;
                 this.dataObject = this.domain.currentTestInspection.dataObject;
                 this.ncCreationDone = true;
@@ -204,7 +454,7 @@ class TetsInspectionCreateController extends TestInspectController {
                 // this.isMultiple = this.domain.isMultiple;
                 this.workOrder = this.domain.workOrder;
 
-                if (!this.isNullOrUndefined(this.$stateParams.ncsn)
+                if (!isNullOrUndefined(this.$stateParams.ncsn)
                     && this.$stateParams.ncsn > 0) {
                     this.dataObject.ncsn = this.$stateParams.ncsn;
                     this.isAfterNcCreation = true;
@@ -219,13 +469,52 @@ class TetsInspectionCreateController extends TestInspectController {
         });
     }
 
-    resetDefaultFlagsAfterNcCreation() {
+    gettiBOMRefDesGridConfiguration() {
+        $log.info('gettiBOMRefDesGridConfiguration');
+        let gridConfig = GridComponent.getGridDefaultConfig();
+        gridConfig.columns = [
+            {
+                "alignment":    "center",
+                "allowEditing": false,
+                "caption":      'Reference Designator',
+                "dataField":    'llRefDesignator'
+            } ];
+        gridConfig.onSelectionChanged = (e) => {
+            $log.info('onSelectionChanged', e);
+            this.tiRefDesRowSelected = lodash.isObject(e) && lodash.isObject(e.selectedRowsData[0]);
+        };
+        return gridConfig;
+    }
+
+    gettiBOMPartRevGridConfiguration() {
+        $log.info('gettiBOMPartRevGridConfiguration');
+        let gridConfig = GridComponent.getGridDefaultConfig();
+        gridConfig.columns = [
+            {
+                "alignment":    'center',
+                "caption":      'Part Rev',
+                "allowEditing": false,
+                "dataField":    'partRev'
+            }, {
+                "alignment":    'center',
+                "caption":      'Part Number',
+                "allowEditing": false,
+                "dataField":    'partNumber'
+            } ];
+        gridConfig.onSelectionChanged = (e) => {
+            $log.info('onSelectionChanged', e);
+            this.tiRefDesRowSelected = lodash.isObject(e) && lodash.isObject(e.selectedRowsData[0]);
+        };
+        return gridConfig;
+    }
+
+    resetDefaultFlagsAfterNcCreation(): void {
         this.dataObject.isPass = true;
         this.isMultiple = false;
         this.dataObject.defectQty = 0;
     }
 
-    setupAttachBars(settings) {
+    setupAttachBars(settings): void {
         let user = this.getUser();
         let userData = user.getUserData();
         settings.canInsertAttachment = (userData.businessUnitObj.attachmentInsert === "T");
@@ -237,67 +526,65 @@ class TetsInspectionCreateController extends TestInspectController {
         }
     }
 
-    queryWorkOrder() {
-        this.findFormLoaded.workOrderFindForm = true;
-        this.timeout(() => {
-            angular.element('#WorkOrderFind').modal('show');
-            openWorkOrderFindForm(this);
-        }, 0);
+    queryWorkOrder(): void {
+        this.workOrderFindFormComponent.loadComponent().then(element => {
+            element.showFindForm();
+        });
     }
 
-    selectWorkOrderFind (data) {
-        angular.element('#WorkOrderFind').modal('hide');
-        this.workOrder = data;
-        this.dataObject.workOrder = data.workOrder;
-        this.dataObject.workOrderpartRevision = data.partRevision;
-        this.lastWorkOrder = this.dataObject.workOrder;
-        this.dataObject.partNumber = data.partNumber;
-        this.dataObject.itemMasterPartRev = data.partRevision;
-        this.lastPartNumber = this.dataObject.partNumber;
-        // this.openWorkOrderOperationStepFindForm();
+    selectWorkOrderFind (selectedRow: WorkOrderFindFormEvent): void {
+        if(selectedRow) {
+            this.workOrder = selectedRow;
+            this.dataObject.workOrder = selectedRow.workOrder;
+            this.dataObject.workOrderpartRevision = selectedRow.partRevision;
+            this.lastWorkOrder = this.dataObject.workOrder;
+            this.dataObject.partNumber = selectedRow.partNumber;
+            this.dataObject.itemMasterPartRev = selectedRow.partRevision;
+            this.lastPartNumber = this.dataObject.partNumber;
+        }
     }
 
-    toggleSerialWorkOrder(value) {
+    toggleSerialWorkOrder(value: boolean): void {
         this.dataObject.isSerialOnly = value;
     }
 
-    clickSelectSite() {
+    clickSelectSite(): void {
         if (this.componentDetails.supplier && this.componentDetails.supplier.length > 0 && this.componentDetails.supplier !== this.lastSupplier) {
             this.setSiteCodes();
         }
     }
 
-    setSiteCodes(selectSiteCode) {
+    setSiteCodes(selectSiteCode?: string): void {
         this.lastSupplier = this.componentDetails.supplier;
-        let parms = {
+        let parms: SupplierSiteCodesRequestDTO = {
             "supplier":           this.componentDetails.supplier,
             "businessUnit":       this.userData.businessUnit,
             "masterBusinessUnit": this.userData.masterBusinessUnit
         };
-        this.dataService.getSupplierSiteCodes(parms).then((results) => {
-            this.siteCodesList = results.data.siteCodes || [];
+        this.testInspectCreateService.getSupplierSiteCodes(parms).subscribe((results) => {
+            this.siteCodesList = results.siteCodes || [];
             if (results.message) {
                 if (results.message === "Invalid Supplier") {
                     if (this.dataObject.snSetup.supplierValidate === 'V' || this.dataObject.snSetup.supplierValidate === 'N') {
                         this.validationWarningMessage = this.vari[0].ENTER_VALID_SUPPLIER_SITECODE;
                         this.componentDetails.supplier = "";
                         this.supplierNumberField = true;
-                        angular.element('#validationWarningMess').modal('show');
-                        angular.element('#validationWarningMess').on('hidden.bs.modal', (e) => {
-                            $('#supplier').focus();
+                        this.showOkWarningMessageForTestInspCret(this.validationWarningMessage, () => {
+                            this.warningResponse();
+                            this.doFocus('supplier'); 
                         });
                     }
                     if (this.dataObject.snSetup.supplierValidate === 'L') {
                         this.validationWarningMessage = this.vari[0].YES_NO_SUPPLIER_SITECODE;
                         this.supplierNumberField = true;
-                        angular.element('#validationWarningMessYesNo').modal('show');
+                        showModal('#validationWarningMessYesNo');
                     }
                 } else {
                     this.validationWarningMessage = results.message;
                     this.supplierNumberField = true;
-                    angular.element('#validationWarningMess').modal('show');
-                    angular.element('#validationWarningMess').on('hidden.bs.modal', (e) => {
-                        $('#supplier').focus();
+                    this.showOkWarningMessageForTestInspCret(this.validationWarningMessage, () => {
+                        this.warningResponse();
+                        this.doFocus('supplier'); 
                     });
                 }
             } else {
@@ -311,35 +598,59 @@ class TetsInspectionCreateController extends TestInspectController {
         });
     }
 
-    getDefectCodeList() {
+    showOkWarningMessageForTestInspCret(message: string, onOkClick?: Function) {
+        this.messageDialogBoxService.show(this.getVariMessage(message), MESSAGE_DIALOG_BOX.OK).then( () => {
+            if(onOkClick) {
+                onOkClick();
+            }
+            if (this.isToolsValidationFail) {
+                showModal("#shopDataModal");
+                this.isToolsValidationFail = false;
+            }
+        })
+    }
+
+    warningResponse(gridInstance?: any): void {
+        // Found no use case so far.
+    }
+
+    componentPartRevModalSubmit(): void {
+        // Nothing to Implement.
+    }
+
+    gridPartRevModalSubmit(): void {
+        // Nothing to Implement.
+    }
+
+    getDefectCodeList(): void {
         if (this.dataObject.operationCode && this.dataObject.operationCode !== this.lastOperationCode) {
             let self = this;
-            let params = {
+            let params: TestInspectDefectCodeListRequestDTO = {
                 'snSetup':            this.dataObject.snSetup,
                 'businessUnit':       this.userData.businessUnit,
                 'operationCode':      this.dataObject.operationCode,
                 'masterBusinessUnit': this.userData.masterBusinessUnit,
                 'goperationHistPk':   this.dataObject.goperationHistPk
             };
-            this.dataService.getDefectCodeListByOperation(params).then(data => {
-                if (data.data.message) {
-                    this.warningMessage = data.data.message;
-                    angular.element('#warningMess').modal('show');
+            this.testInspectCreateService.getDefectCodeListByOperation(params).subscribe(data => {
+                if (data.message) {
+                    this.warningMessage = data.message;
+                    this.showOkWarningMessageForTestInspCret(this.warningMessage);
                 } else {
-                    self.dataObject.defectCodeList = data.data.defectCodesList;
-                    self.operation = data.data.gOperation;
+                    self.dataObject.defectCodeList = data.defectCodesList;
+                    self.operation = data.gOperation;
                     this.updateDataGripdDefectCodeDropDown();
                     if (self.dataObject.defectCodeList.length > 0) {
                         this.dataObject.selectedDefectCode = JSON.stringify(self.dataObject.defectCodeList[0]);
                         this.selectDefectCode();
                     } else {
-                        let params1 = {
+                        let params1: TestInspectCreateSetupRequestDTO = {
                             'businessUnit': this.userData.businessUnit,
                         };
-                        this.dataService.getTestInspectionSetup(params1).then(results => {
-                            this.dataObject.defectCodeList = results.data.defectCodeList;
-                            if (results.data.defectCodeList.length > 0) {
-                                this.dataObject.selectedDefectCode = JSON.stringify(results.data.defectCodeList[0]);
+                        this.testInspectCreateService.getTestInspectionSetup(params1).subscribe(results => {
+                            this.dataObject.defectCodeList = results.defectCodeList;
+                            if (results.defectCodeList.length > 0) {
+                                this.dataObject.selectedDefectCode = JSON.stringify(results.defectCodeList[0]);
                                 this.selectDefectCode();
                             }
                         });
@@ -350,25 +661,25 @@ class TetsInspectionCreateController extends TestInspectController {
         }
     }
 
-    okButtonClick() {
+    okButtonClick(): void {
         if (this.isMultiple) {
-            getGridInstance(this.multiDefectGridContainer).saveEditData();
+            this.multiDefectDataGrid.getGridInstance().saveEditData();
         }
         if (this.isMissingCompSNPNForFailChain()) {
             this.warningMessage = 'The selected defect code requires a fail chain.  Component serial or part numbers are missing and are required to continue.';
-            angular.element('#warningMess').modal('show');
+            this.showOkWarningMessageForTestInspCret(this.warningMessage);
         } else if (this.warnAboutMultipleSerialsForFailChain()) {
             this.warningMessage = 'The defect code selected requires that a fail chain be generated, however, a fail chain transaction cannot be generated on more than one serial number. If a failure chain is needed, then perform this operation on a single serial number.';
-            angular.element('#warningMess').modal('show');
+            this.showOkWarningMessageForTestInspCret(this.warningMessage);
         } else if (!this.dataObject.inspQty) {
             this.warningMessage = this.vari[0].INSP_QTY_CAN_NOT_BE_BLANK_OR_ZERO;
-            angular.element('#warningMess').modal('show');
+            this.showOkWarningMessageForTestInspCret(this.warningMessage);
         } else {
             this.preDoTestInspectComplete();
         }
     }
 
-    isMissingCompSNPNForFailChain() {
+    isMissingCompSNPNForFailChain(): boolean {
         let missing = false;
         if (this.isNeedsFailChain()) {
             let componentArr = this.dataObject.component;
@@ -380,69 +691,69 @@ class TetsInspectionCreateController extends TestInspectController {
         return missing;
     }
 
-    isNeedsFailChain() {
+    isNeedsFailChain(): boolean {
         return (this.dataObject.selectedSerials && this.dataObject.selectedSerials.length === 1 && this.getDefectsForceFailChain());
     }
 
-    warnAboutMultipleSerialsForFailChain() {
+    warnAboutMultipleSerialsForFailChain(): boolean {
         return (this.dataObject.selectedSerials && this.dataObject.selectedSerials.length > 1 && this.getDefectsForceFailChain());
     }
 
-    getDefectsForceFailChain() {
+    getDefectsForceFailChain(): boolean {
         if (this.isMultiple) {
             return this.dataObject.component.some(item => item.failChainRequired);
         } else {
-            let tempCode = angular.fromJson(this.dataObject.selectedDefectCode);
+            let tempCode =  this.dataObject.selectedDefectCode;
             return tempCode && tempCode.forceFailChain === 'T';
         }
     }
 
-    preDoTestInspectComplete() {
-        let params = this.setBaseParams();
-        this.dataService.validateTestInspect(params).then(validRtn => {
+    preDoTestInspectComplete(): void {
+        let params: TestInspectValidationRequestDTO = this.setBaseParams();
+        this.testInspectCreateService.validateTestInspect(params).subscribe(validRtn => {
             this.validRtn = validRtn;
-            this.isToolsValidationFail = validRtn.data.toolsValidationFail ? validRtn.data.toolsValidationFail : false;
-            if (!validRtn.data.validated && (validRtn.data.message == "SERIAL_NUM_CANNOT_BE_TRANSACTED")) {
+            this.isToolsValidationFail = validRtn.toolsValidationFail ? validRtn.toolsValidationFail : false;
+            if (!validRtn.validated && (validRtn.message == "SERIAL_NUM_CANNOT_BE_TRANSACTED")) {
                 let stringOfFailedSerials = "";
-                for (let i = 0; i < validRtn.data.failedSerialNumList.length; i++) {
-                    stringOfFailedSerials = stringOfFailedSerials + " " + validRtn.data.failedSerialNumList[i];
+                for (let i = 0; i < validRtn.failedSerialNumList.length; i++) {
+                    stringOfFailedSerials = stringOfFailedSerials + " " + validRtn.failedSerialNumList[i];
                 }
                 this.warningMessage = this.vari[0].SERIAL_NUM_CANNOT_BE_TRANSACTED;
                 this.warningMessage = this.warningMessage.replace("%1%", stringOfFailedSerials);
-                angular.element('#warningMess').modal('show');
-            } else if (validRtn.data.validated && validRtn.data.askToContinue) {
-                this.warningMessage = validRtn.data.message + "\rDo you wish to continue?";
+                showModal('#warningMess');
+            } else if (validRtn.validated && validRtn.askToContinue) {
+                this.warningMessage = validRtn.message + "\rDo you wish to continue?";
                 this.warningMessOkEvent = this.pre2DoTestInspectComplete;
-                angular.element('#warningMessYesNo').modal('show');
-            } else if (!validRtn.data.validated) {
-                this.warningMessage = validRtn.data.message.includes("YES_NO") ? this.vari[0][validRtn.data.message] : validRtn.data.message;
+                showModal('#warningMessYesNo');
+            } else if (!validRtn.validated) {
+                this.warningMessage = validRtn.message.includes("YES_NO") ? this.vari[0][validRtn.message] : validRtn.message;
                 if (this.warningMessage.includes("?")) {
                     this.warningMessOkEvent = this.pre2DoTestInspectComplete;
-                    angular.element('#warningMessYesNo').modal('show');
+                    showModal('#warningMessYesNo');
                 } else {
-                    angular.element('#warningMess').modal('show');
+                    showModal('#warningMess');
                 }
-            } else if (validRtn.data.message && validRtn.data.messageType == 'ERROR') {
-                this.warningMessage = validRtn.data.message;
-                angular.element('#warningMess').modal('show');
+            } else if (validRtn.message && validRtn.messageType == 'ERROR') {
+                this.warningMessage = validRtn.message;
+                showModal('#warningMess');
             } else {
                 this.pre2DoTestInspectComplete();
             }
         });
     }
 
-    setBaseParams() {
+    setBaseParams(): TestInspectValidationRequestDTO {
         let componentArr = this.dataObject.component;
         if (!this.isMultiple) {
-            let selectedDefectCode = JSON.parse(this.dataObject.selectedDefectCode);
+            let selectedDefectCode = this.dataObject.selectedDefectCode;
             this.componentDetails.defectCode = selectedDefectCode ? selectedDefectCode.defectCode : null;
             this.componentDetails.defectQty = this.dataObject.defectQty;
             componentArr = [ this.componentDetails ];
             if (this.componentDetails.partNumber) {
-                this.dataService.addMRUEntry('partNumberMRU', this.componentDetails.partNumber);
+                this.angularDataService.addMRUEntry('partNumberMRU', this.componentDetails.partNumber);
             }
             if (this.componentDetails.supplier) {
-                this.dataService.addMRUEntry('supplierMRU', this.componentDetails.supplier);
+                this.angularDataService.addMRUEntry('supplierMRU', this.componentDetails.supplier);
             }
         }
         componentArr.forEach(row => {
@@ -463,10 +774,10 @@ class TetsInspectionCreateController extends TestInspectController {
         });
 
         if (this.dataObject.partNumber) {
-            this.dataService.addMRUEntry('partNumberMRU', this.dataObject.partNumber);
+            this.angularDataService.addMRUEntry('partNumberMRU', this.dataObject.partNumber);
         }
         if (this.dataObject.workOrder) {
-            this.dataService.addMRUEntry('workOrderMRU', this.dataObject.workOrder);
+            this.angularDataService.addMRUEntry('workOrderMRU', this.dataObject.workOrder);
         }
 
         this.dataObject.inspPartRevision = this.dataObject.inspPartRevision ? this.dataObject.inspPartRevision.toUpperCase() : "";
@@ -494,13 +805,13 @@ class TetsInspectionCreateController extends TestInspectController {
         };
     }
 
-    pre2DoTestInspectComplete() {
-        saveAttachmentBars(this.domain.allAttachmentBarSettings).then(() => {
-            if ((this.validRtn.data.createNc || this.getDefectsForceNC()) && !this.ncCreationDone) {
-                if (this.validRtn.data.message && !this.validRtn.data.askToContinue) { //A message about Class K / Excessive Rework / Delidding Nonconformance needed.
-                    this.warningMessage = this.validRtn.data.message;
+    pre2DoTestInspectComplete(): void {
+        TipAttachmentBarComponent.saveAttachmentBars(this.domain.allAttachmentBarComponents).then(() => {
+            if ((this.validRtn.createNc || this.getDefectsForceNC()) && !this.ncCreationDone) {
+                if (this.validRtn.message && !this.validRtn.askToContinue) { //A message about Class K / Excessive Rework / Delidding Nonconformance needed.
+                    this.warningMessage = this.validRtn.message;
                     this.warningMessOkEvent = this.doCreateNC;
-                    angular.element('#warningMess').modal('show');
+                    this.showOkWarningMessageForTestInspCret(this.warningMessage, this.doCreateNC);
                 } else {
                     this.doCreateNC();
                 }
@@ -510,7 +821,7 @@ class TetsInspectionCreateController extends TestInspectController {
         });
     }
 
-    doTestInspectComplete() {
+    doTestInspectComplete(): void {
         this.needsFailChain = this.isNeedsFailChain();
         let customPopupRevision = 0;
         if (this.dataObject.operationCustomPopup) {
@@ -518,7 +829,7 @@ class TetsInspectionCreateController extends TestInspectController {
         }
         let params = this.setBaseParams();
         let extendParms = {
-            "loginId":             this.dataService.getUser().getLoginId(),
+            "loginId":             this.angularDataService.getUser().getLoginId(),
             "ncsn":                this.dataObject.ncsn,
             "workCenter":          "",
             "specialInstructions": this.dataObject.specialInstructions,
@@ -538,15 +849,15 @@ class TetsInspectionCreateController extends TestInspectController {
             // "customElementsData": this.getCustomElementDataToSave(),
             "operator":            this.dataObject.loginId
         };
-        let fullParams = angular.merge(params, extendParms);
+        let fullParams: TestInspectSaveRequestDTO = lodash.merge(params, extendParms);
         this.saveTestInspect(fullParams);
     }
 
-    saveTestInspect(params) {
-        this.dataService.saveTestInspect(params).then(response => {
-            response = response.data;
+    saveTestInspect(params: TestInspectSaveRequestDTO) {
+        this.testInspectCreateService.saveTestInspect(params).subscribe(response => {
+            response = response;
             let woCloseVerificationMsgPromise = Promise.resolve(this.enums.MESSAGE_DIALOG_BOX.OK);
-            if (response && response && !this.isNullOrEmpty(response.woCloseVerificationMsg)) {
+            if (response && response && !isNullOrEmpty(response.woCloseVerificationMsg)) {
                 woCloseVerificationMsgPromise = this.messageDialogBoxService.show(response.woCloseVerificationMsg, this.enums.MESSAGE_DIALOG_BOX.OK);
             }
             woCloseVerificationMsgPromise.then(modalEndAction => {
@@ -554,7 +865,7 @@ class TetsInspectionCreateController extends TestInspectController {
                 if (this.needsFailChain) { //TI record needs to generate a Fail Chain (FC)
                     if (this.isMultiple && !this.dataObject.isMultipleDefectFC) { //Multiple Defects and the parent can have multiple child FCs. Here we setup the first FC and the list of defects to generate the rest.
                         this.dataObject.isMultipleDefectFC = true;
-                        this.dataObject.multipleDefectFCList = angular.copy(this.dataObject.component.filter(item => item.failChainRequired));
+                        this.dataObject.multipleDefectFCList = lodash.cloneDeep(this.dataObject.component.filter(item => item.failChainRequired));
                         this.dataObject.multipleDefectFailureParentSN = response.failureSn;
                         this.dataObject.failureParent = this.dataObject.multipleDefectFailureParentSN;
                         this.dataObject.multipleDefectFailureParentSerialNumber = this.dataObject.selectedSerials[0]; //Only 1 serial number in a Fail Chain.
@@ -657,30 +968,30 @@ class TetsInspectionCreateController extends TestInspectController {
         });
     }
 
-    showCompletionModal() {
+    showCompletionModal(): void {
         this.validationWarningMessage = this.vari[0].RECORD_UPDATED_SUCCESSFULLY;
         setTimeout(()=>{
-            angular.element("#validationWarningMess").modal("show");
+            showModal("#validationWarningMess");
         }, 1000);
     }
 
-    getDefectsForceNC() {
+    getDefectsForceNC(): boolean {
         if (this.isMultiple) {
             return this.dataObject.component.some(item => item.ncRequired);
         } else {
-            let tempCode = angular.fromJson(this.dataObject.selectedDefectCode);
+            let tempCode =  this.dataObject.selectedDefectCode;
             return tempCode && tempCode.forceNcCreation === 'T';
         }
     }
 
-    showSerials() {
+    showSerials(): void {
         this.loadSerials();
         //angular.element("#serialCompletionModal").modal("show");
     }
 
-    getSelectedSerials() {
+    getSelectedSerials(): void {
         if (this.dataObject.startingSerial && this.dataObject.startingSerial != null && this.dataObject.startingSerial != "" && this.dataObject.workOrder && this.dataObject.workOrder != null && this.dataObject.workOrder != "") {
-            let params = {
+            let params: GetGSerialAssignRecordsRequestDTO = {
                 "workOrder":      this.dataObject.workOrder,
                 "businessUnit":   this.userData.businessUnit,
                 "operation":      this.dataObject.operationCode,
@@ -691,23 +1002,23 @@ class TetsInspectionCreateController extends TestInspectController {
                 "partNumber":     this.dataObject.partNumber
             };
 
-            this.dataService.getGSerialAssignRecords(params).then(data => {
-                if (data.data.message) {
-                    this.warningMessage = data.data.message;
-                    angular.element("#warningMess").modal("show");
+            this.testInspectCreateService.getGSerialAssignRecords(params).subscribe(data => {
+                if (data.message) {
+                    this.warningMessage = data.message;
+                    this.showOkWarningMessageForTestInspCret(this.warningMessage);
                 } else {
-                    if (data.data.gSerialSelectedList) {
-                        this.dataObject.selectedSerials = data.data.gSerialSelectedList;
+                    if (data.gSerialSelectedList) {
+                        this.dataObject.selectedSerials = data.gSerialSelectedList;
                         this.dataObject.inspQty = this.dataObject.selectedSerials.length;
                         let reinspect = false;
-                        if (!data.data.gSerialUnassigned) {
-                            data.data.gSerialUnassigned = [];
+                        if (!data.gSerialUnassigned) {
+                            data.gSerialUnassigned = [];
                         }
                         if (!this.dataObject.selectedSerials) {
                             this.dataObject.selectedSerials = [];
                         }
-                        for (let i = 0; i < data.data.gSerialSelectedList.length; i++) {
-                            if (!data.data.gSerialUnassigned.includes(data.data.gSerialSelectedList[i])) {
+                        for (let i = 0; i < data.gSerialSelectedList.length; i++) {
+                            if (!data.gSerialUnassigned.includes(data.gSerialSelectedList[i])) {
                                 reinspect = true;
                             }
                         }
@@ -729,7 +1040,7 @@ class TetsInspectionCreateController extends TestInspectController {
     }
 
     loadSerials() {
-        let params = {
+        let params: GetGSerialAssignRecordsRequestDTO = {
             "workOrder":    this.dataObject.workOrder,
             "businessUnit": this.userData.businessUnit,
             "operation":    this.dataObject.operationCode,
@@ -737,22 +1048,22 @@ class TetsInspectionCreateController extends TestInspectController {
             "subStepOrder": this.dataObject.stepOrderSub,
         };
 
-        this.dataService.getGSerialAssignRecords(params).then(data => {
-            if (data.data.message) {
-                this.warningMessage = data.data.message;
-                angular.element("#warningMess").modal("show");
+        this.testInspectCreateService.getGSerialAssignRecords(params).subscribe(data => {
+            if (data.message) {
+                this.warningMessage = data.message;
+                this.showOkWarningMessageForTestInspCret(this.warningMessage);
             } else {
-                angular.element("#serialCompletionModal").modal("show");
+                showModal("#serialCompletionModal");
             }
             this.hasDestroyedSerial = false;
-            if (data.data.serializedWorkOrder == true) {
+            if (data.serializedWorkOrder == true) {
                 this.isSerialized = true;
                 this.serialNumbers = [];
                 this.assignedSerialNumbers = [];
-                this.serialNumbers = data.data.gSerialUnassigned;
+                this.serialNumbers = data.gSerialUnassigned;
                 this.scrapStatusBySerial = {};
-                for (let key in data.data.gSerialAssignList) {
-                    this.scrapStatusBySerial[data.data.gSerialAssignList[key].serialnum] = data.data.gSerialAssignList[key].isScrapped;
+                for (let key in data.gSerialAssignList) {
+                    this.scrapStatusBySerial[data.gSerialAssignList[key].serialnum] = data.gSerialAssignList[key].isScrapped;
                 }
                 for (let key in this.scrapStatusBySerial) {
                     this.hasDestroyedSerial = this.hasDestroyedSerial ? this.hasDestroyedSerial : this.scrapStatusBySerial[key];
@@ -760,7 +1071,7 @@ class TetsInspectionCreateController extends TestInspectController {
                 this.serialNumbersClickOK = this.allocateSerialNumbersCompletions;
                 if (this.serialNumbers && this.serialNumbers.length > 0) {
                     if (this.serialNumbers.length == 1) {
-                        this.assignedSerialNumbers = angular.copy(this.serialNumbers);
+                        this.assignedSerialNumbers = lodash.cloneDeep(this.serialNumbers);
                         this.serialNumbers.splice(0);
                     }
                 }
@@ -785,24 +1096,24 @@ class TetsInspectionCreateController extends TestInspectController {
         });
     }
 
-    clickGetSupplierFromReceiver() {
+    clickGetSupplierFromReceiver(): void {
         if (this.componentDetails.serialNumber && this.componentDetails.serialNumber.length > 0 && this.componentDetails.partNumber && this.componentDetails.partNumber.length > 0) {
-            let params = {
+            let params: SupplierFromReceiverRequestDTO = {
                 "serialnum":    this.componentDetails.serialNumber.toUpperCase(),
                 "partNumber":   this.componentDetails.partNumber.toUpperCase(),
                 "businessUnit": this.userData.businessUnit
             };
-            this.dataService.getSupplierFromReceiver(params).then(results => {
-                this.componentDetails.supplier = results.data.supplier;
-                this.setSiteCodes(results.data.siteCode);
+            this.testInspectCreateService.getSupplierFromReceiver(params).subscribe(results => {
+                this.componentDetails.supplier = results.supplier;
+                this.setSiteCodes(results.siteCode);
             });
         } else {
             this.warningMessage = "You must enter both a Component Part Number and Component Serial Number to be able to pull in a Supplier and Supplier Site from a matching Receiver Number.";
-            angular.element('#warningMess').modal('show');
+            this.showOkWarningMessageForTestInspCret(this.warningMessage);
         }
     }
 
-    clearPartial() {
+    clearPartial(): void {
         //     $log.info('Reset Partial Data');
         //clearing fields one by one. commented out lines are fields,
         //this.dataObject.loginId; //operator
@@ -845,7 +1156,8 @@ class TetsInspectionCreateController extends TestInspectController {
         //TODO clearing dateCodeEntry, clear other values once this is saved properly.
         this.currentDateCodeEntry = {};
     }
-    clearAll() {
+
+    clearAll(): void {
         this.clearPartial();
         this.dataObject.loginId = this.userData.loginId;//set to current user
         this.dataObject.password = "";
@@ -860,7 +1172,7 @@ class TetsInspectionCreateController extends TestInspectController {
         this.clearComponents();
     }
 
-    clearComponents() {
+    clearComponents(): void {
         this.componentDetails.partNumber = null;
         this.componentDetails.serialNumber = null;
         this.componentDetails.refDesignator = null;
@@ -877,13 +1189,13 @@ class TetsInspectionCreateController extends TestInspectController {
         this.dataObject.component = [];
     }
 
-    okButtonDisable() {
+    okButtonDisable(): boolean {
         return !this.dataObject.workOrder || !this.dataObject.operationCode || !this.dataObject.partNumber;
     }
 
-    selectDefectCode() {
+    selectDefectCode(): void {
         //$log.info("selectDefectCode::dataObject.selectedDefectCode", angular.fromJson(this.dataObject.selectedDefectCode));
-        let tempCode = angular.fromJson(this.dataObject.selectedDefectCode);
+        let tempCode = this.dataObject.selectedDefectCode;
         if (tempCode) {
             this.dataObject.defectCodeDesc = tempCode.defLongDesc;
         } else {
@@ -899,7 +1211,7 @@ class TetsInspectionCreateController extends TestInspectController {
         this.setStandardButton(tempCode);
     }
 
-    setupRedborders(selectedDefect) {
+    setupRedborders(selectedDefect?: any): void {
         this.validations.inspPartRev.required = this.dataObject.snSetup.showInspectionPartRev === "T";
         this.validations.comSupplier.required = this.dataObject.snSetup.supplierValidate === "V";
         this.validations.comSiteCode.required = (this.dataObject.snSetup.supplierValidate === "V" && this.userData.businessUnitObj.activateSupplierBySiteCode === 'T');
@@ -918,8 +1230,8 @@ class TetsInspectionCreateController extends TestInspectController {
     }
 
     //settings that need the selected defect for correct calculations
-    setVisibleComponent(selectedDefect) {
-        let compDefect = false;
+    setVisibleComponent(selectedDefect: any): void {
+        let compDefect: boolean = false;
         if (selectedDefect) {
             compDefect = selectedDefect.componentDefect === "F";
         }
@@ -927,8 +1239,8 @@ class TetsInspectionCreateController extends TestInspectController {
             this.dataObject.snSetup.reqCnfmDfctInfo === "F" && compDefect;
     }
 
-    setStandardButton(selectedDefect) {
-        let compDefect = false;
+    setStandardButton(selectedDefect: any): void {
+        let compDefect: boolean = false;
         if (selectedDefect) {
             compDefect = selectedDefect.defectCode === "0";
         }
@@ -936,8 +1248,9 @@ class TetsInspectionCreateController extends TestInspectController {
     }
 
     printLabel() {
-        this.messageDialogBoxService.show(this.getVariMessage('CSV_CREATED'), this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
-            downloadFileFromServer('POST', 'sn/downloadCSV', this.prepParamsForReport());
+        this.messageDialogBoxService.show(this.getVariMessage('CSV_CREATED'), MESSAGE_DIALOG_BOX.OK).then(() => {
+            this.tipDownloadFileComponent.downloadFileFromServer({method: "POST", name: 'sn/downloadCSV', fields: this.prepParamsForReport()}); 
+
         });
     }
 
@@ -973,41 +1286,33 @@ class TetsInspectionCreateController extends TestInspectController {
     //     });
     // }
 
-    prepParamsForReport() {
-        let params = {};
+    prepParamsForReport(): TestInspectionCSVGenerateRequestDTO {
+        let params: TestInspectionCSVGenerateRequestDTO = {};
         params.operator = this.dataObject.loginId ? this.dataObject.loginId : "";
         params.operationCode = this.dataObject.operationCode ? this.dataObject.operationCode : "";
         params.serialNumber = (this.dataObject.serialNumberList && this.dataObject.startingSerial ) ? this.dataObject.startingSerial : "";
         params.partNumber = this.dataObject.partNumber ? this.dataObject.partNumber : "";
-        params.defectCode = JSON.parse(this.dataObject.selectedDefectCode).defectCode ? JSON.parse(this.dataObject.selectedDefectCode).defectCode : "";
-        params.defectDesc = JSON.parse(this.dataObject.selectedDefectCode).defLongDesc ? JSON.parse(this.dataObject.selectedDefectCode).defLongDesc : "";
-        params.retest = this.isRetest;
+        params.defectCode = this.dataObject.selectedDefectCode.defectCode ? this.dataObject.selectedDefectCode.defectCode : "";
+        params.defectDesc = this.dataObject.selectedDefectCode.defLongDesc ? this.dataObject.selectedDefectCode.defLongDesc : "";
+        params.retest = this.isRetest ? "T" : "F";
         params.comments = this.dataObject.resultRemarks ? this.dataObject.resultRemarks : "";
 
         return params;
     }
 
-    createTimeStamp() {
-        let currentTime = moment().format("MMM DD, YYYY") + " at " + moment().format("h:mm:ss A");
-        let userData = super.getUser().getUserData();
-        let timeStamp = userData.firstName + ' ' + userData.lastName + ' ' + currentTime;
-        let input = document.getElementById("resultsMemo");
+    createTimeStamp(): void {
+        $log.info('createTimeStamp()');
+        let currentTime: string = moment().format("MMM DD, YYYY") + " at " + moment().format("h:mm:ss A");
 
-        if (input === undefined) {
+        let userData: any = super.getUser().getUserData();
+        let timeStamp: string = userData.firstName + ' ' + userData.lastName + ' ' + currentTime;
+        let input: HTMLTextAreaElement = document.getElementById("resultsMemo") as HTMLTextAreaElement;
+
+        if (input == undefined) {
             return;
         }
-        let scrollPos = input.scrollTop;
-        let pos = 0; // holds current cursor position
-        let browser = ((input.selectionStart || input.selectionStart == "0") ?
-            "ff" : (document.selection ? "ie" : false));
-        if (browser == "ie") { // pre IE9
-            input.focus();
-            let range = document.selection.createRange();
-            range.moveStart("character", -input.value.length);
-            pos = range.text.length;
-        } else {
-            pos = input.selectionStart;
-        }
+        let scrollPos: number = input.selectionStart;
+        let pos: number = 0; // holds current cursor position
 
         // if the text in this.resultRemarks does not have a line break
         // at the end, put one there.
@@ -1018,57 +1323,50 @@ class TetsInspectionCreateController extends TestInspectController {
                 pos++; // add 1 to the cursor position for the line break
             }
         }
-        var front = remarks ? remarks.substring(0, pos) : ''; // text before the cursor (plus \n)
-        var back = remarks ? remarks.substring(pos, remarks.length) : ''; // text after the cursor
+        let front: string = remarks ? remarks.substring(0, pos) : ''; // text before the cursor (plus \n)
+        let back: string = remarks ? remarks.substring(pos, remarks.length) : ''; // text after the cursor
         input.value = front + timeStamp + "\n" + back; // new text with time stamp
 
         pos = pos + timeStamp.length;
-        if (browser == "ie") { // pre IE9
-            input.focus();
-            let range = document.selection.createRange();
-            range.moveStart("character", -input.value.length);
-            range.moveStart("character", pos);
-            range.moveEnd("character", 0);
-            range.select();
-        } else {
-            // put cursor at next position after time stamp
-            input.selectionStart = pos + 1;
-            input.selectionEnd = pos + 1;
-            input.focus();
-        }
+        
+        // put cursor at next position after time stamp
+        input.selectionStart = pos + 1;
+        input.selectionEnd = pos + 1;
+        input.focus();
         input.scrollTop = scrollPos;
-        // $log.info(angular.element(input).val());
         this.dataObject.resultRemarks = input.value || '';
     }
 
-    launchTcDetail() {
+    launchTcDetail(): void {
         if (this.isMultiple) {
-            getGridInstance(this.multiDefectGridContainer).saveEditData();
+            this.multiDefectDataGrid.getGridInstance().saveEditData();
         }
         let params = {
             "fromState": 'app.testinspect.testinspectcreate',
             "serials":   this.dataObject.selectedSerials
         };
-        this.$state.go('app.traceableconfiguration.tclist', { "data": params });
+        $log.info('navigateToTCList');
+        this.uiRouter.stateService.go('app.traceableconfiguration.tclist', { "data": params });
     }
-    navToTCDetail() {
+
+    navToTCDetail(): void {
         this.launchTcDetail();
     }
 
-    hideSerialBtn() {
+    hideSerialBtn(): boolean {
         return !this.dataObject.workOrder || !this.dataObject.operationCode;
     }
 
-    clickSubmitSN(allowOpenNc) {
+    clickSubmitSN(allowOpenNc: boolean = false): void {
         this.dataObject.serialNumberList = this.assignedSerialNumbers;
         this.openNcSnList = [];
-        let params = {
+        let params: OpenNcSnListRequestDTO = {
             "workOrder":     this.dataObject.workOrder,
             "businessUnit":  this.userData.businessUnit,
             "serialNumbers": this.dataObject.serialNumberList,
         };
-        this.dataService.getOpenNcSnList(params).then(result => {
-            this.openNcSnList = result.data.openNcList;
+        this.testInspectCreateService.getOpenNcSnList(params).subscribe(result => {
+            this.openNcSnList = result.openNcList;
             if (this.openNcSnList && this.openNcSnList.length == 0) {
                 //if no openSn, just complete
                 if (this.dataObject.serialNumberList) {
@@ -1078,17 +1376,17 @@ class TetsInspectionCreateController extends TestInspectController {
                 //if warn is true and allowOpen is true, display warning modal to decide if they proceed.
                 if (this.operation.warnOfOpenNc == "T" && this.operation.allowProWOpennc == "T" && !allowOpenNc) {
                     this.warningMessage = this.vari[0].WARN_MSG_WHEN_OPEN_NC.replace("%1%", this.openNcSnList.toString());
-                    angular.element("#openNCSNproceedModal").modal("show");
+                    showModal("#openNCSNproceedModal");
                 }   // eslint-disable-line
                 //if warn is true allowOpen is false, show "not allowed" modal
                 else if (this.operation.warnOfOpenNc == "T" && this.operation.allowProWOpennc == "F") {
                     this.warningMessage = this.vari[0].PREVENT_PROCESS_OPEN_NC_SN.replace("%1%", this.openNcSnList.toString());
-                    angular.element("#openNCSNNotAllowedModal").modal("show");
+                    showModal("#openNCSNNotAllowedModal");
                 }  // eslint-disable-line
                 //if allowOpen is still false show "not allowed" modal
                 else if (this.domain.operation.warnOfOpenNc == "F" && this.operation.allowProWOpennc == "F") {
                     this.warningMessage = this.vari[0].PREVENT_PROCESS_OPEN_NC_SN.replace("%1%", this.openNcSnList.toString());
-                    angular.element("#openNCSNNotAllowedModal").modal("show");
+                    showModal("#openNCSNNotAllowedModal");
                 }  // eslint-disable-line
                 //if warn is false, and allow is true, just do it.
                 else if ((this.operation.warnOfOpenNc == "F" && this.operation.allowProWOpennc == "T") || allowOpenNc) {
@@ -1100,9 +1398,9 @@ class TetsInspectionCreateController extends TestInspectController {
         });
     }
 
-    checkforNotCompeteSnOperations(serialNumberList) {
+    checkforNotCompeteSnOperations(serialNumberList: string[]): void {
         if ("T" == this.operation.preventIfPriorIncomplete) {
-            let openParams = {
+            let openParams: WorkOrderSnOperationsListRequestDTO = {
                 "workOrder":     this.dataObject.workOrder,
                 "routeRev":      this.routeRev,
                 "businessUnit":  this.userData.businessUnit,
@@ -1112,11 +1410,11 @@ class TetsInspectionCreateController extends TestInspectController {
                 "stepOrderSub":  this.dataObject.stepOrderSub,
             };
 
-            this.dataService.getNotCompleteSnOperations(openParams).then(result => {
+            this.testInspectCreateService.getNotCompleteSnOperations(openParams).subscribe(result => {
                 this.warningMessage = "";
                 this.additionalDataMessage = "";
-                if (result.data.snOperationList.length > 0) {
-                    var snOpList = this.sortSerialNum(result.data.snOperationList);
+                if (result.snOperationList.length > 0) {
+                    var snOpList = this.sortSerialNum(result.snOperationList);
                     for (var i = 0; i < snOpList.length; i++) {//go through the list
                         var serialNum = snOpList[i].serialNum;
                         var serialNumOpList = snOpList[i].operationList.length > 0 ? snOpList[i].operationList : null;
@@ -1145,7 +1443,7 @@ class TetsInspectionCreateController extends TestInspectController {
                     }
                     if (this.additionalDataMessage != "") {
                         this.warningMessage += this.vari[0].SN_OPERATIONS_NOT_COMPLETED;
-                        angular.element("#notCompleteSnOperations").modal("show");
+                        showModal("#notCompleteSnOperations");
                     }
                     this.selectedSerialNumberListUpdate(serialNumberList);
                 } else {
@@ -1157,7 +1455,7 @@ class TetsInspectionCreateController extends TestInspectController {
         }
     }
 
-    selectedSerialNumberListUpdate(selectedSerialNumbers) {
+    selectedSerialNumberListUpdate(selectedSerialNumbers: string[]): void {
         this.dataObject.inspQty = selectedSerialNumbers.length;
         if (this.dataObject.inspQty > 0) {
             this.disableStartingSN = true;
@@ -1168,11 +1466,11 @@ class TetsInspectionCreateController extends TestInspectController {
         }
 
         this.setRetestReinspect(this.dataObject.selectedSerials);
-        angular.element('#serialCompletionModal').modal('hide');
+        hideModal('#serialCompletionModal');
     }
 
-    sortSerialNum(snOpList) {
-        snOpList.sort(function (a, b) {
+    sortSerialNum(snOpList: WorkOrderSnOperationsDTO[]): WorkOrderSnOperationsDTO[] {
+        snOpList.sort( (a, b) => {
             if (a.serialNum < b.serialNum) {
                 return -1;
             }
@@ -1183,9 +1481,9 @@ class TetsInspectionCreateController extends TestInspectController {
         return snOpList;
     }
 
-    shopData() {
+    shopData(): void {
         if (this.dataObject && this.dataObject.workOrder) {
-            let params = {
+            let params: SFEToolUsageRequestDTO = {
                 "operationCode": this.dataObject.operationCode,
                 "stepOrder":     this.dataObject.stepOrder,
                 "stepOrderSub":  this.dataObject.stepOrderSub,
@@ -1193,15 +1491,15 @@ class TetsInspectionCreateController extends TestInspectController {
                 "workOrder":     this.dataObject.workOrder,
                 "businessUnit":  this.userData.businessUnit
             };
-            this.dataService.getShopRecordToolsData(params)
-                .then(data => {
-                    if (data.data.message) {
-                        this.warningMessage = data.data.message;
-                        angular.element("#warningMess").modal("show");
+            this.testInspectCreateService.getShopRecordToolsData(params)
+                .subscribe(data => {
+                    if (data.message) {
+                        this.warningMessage = data.message;
+                        showModal("#warningMess");
                     } else {
-                        angular.element("#shopDataModal").modal("show");
-                        if (data.data.sfeToolUsage) {
-                            this.shopToolsGridData = data.data.sfeToolUsage;
+                        showModal("#shopDataModal");
+                        if (data.sfeToolUsage) {
+                            this.shopToolsGridData = data.sfeToolUsage;
                         } else {
                             this.shopToolsGridData = [];
                         }
@@ -1209,38 +1507,22 @@ class TetsInspectionCreateController extends TestInspectController {
                     }
                 });
         } else {
-            angular.element("#shopDataModal").modal("show");
+            showModal("#shopDataModal");
             this.shopToolsGridData = [];
             this.shopToolsGridConfig = this.getShopToolsGridConfig();
         }
     }
 
-    getShopToolsGridConfig() {
-        let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
-        gridConfig.columns = this.getShopDataCollectionGridColumns(this.vari[0]);
+    getShopToolsGridConfig(): TipGridConfig<SFEToolUsageDTO> {
+        let gridConfig = GridComponent.getGridDefaultConfig(this.shopToolsGridContainer); //Load default config from Grid Component
+        gridConfig.columns = this.testInspectCreateService.getShopDataCollectionGridColumns(this.vari[0]);
         gridConfig.onRowClick = (e) => {
-            console.log("row click");
+            $log.info('onRowClick', e);
         };
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.height = 300;
         return gridConfig;
-    }
-
-    getShopDataCollectionGridColumns(lang) {
-        let columns = [
-            {
-                "alignment": 'center',
-                "dataField": 'toolNum',
-                "caption":   lang.TOOL_NUMBER
-            },
-            {
-                "alignment": 'center',
-                "dataField": 'toolNumDesc',
-                "caption":   lang.DESCRIPTION
-            },
-        ];
-        return columns;
     }
 
     navigateToCreateNC(ncCreateObj, nonconformanceListDto, ncSerial, ipStateData, fromState) {
@@ -1249,11 +1531,11 @@ class TetsInspectionCreateController extends TestInspectController {
         this.saveCurrentState();
         //this.saveCurrentState();
         $log.info('navigateToCreateNC', [ ncCreateObj, nonconformanceListDto, ncSerial, ipStateData, fromState ]);
-        this.$state.go('app.testinspect.testinspectnccreate', { "data": params });
+        this.uiRouter.stateService.go('app.testinspect.testinspectnccreate', { "data": params });
     }
 
-    saveCurrentState() {
-        let dataObj = angular.copy(this.dataObject);
+    saveCurrentState(): void {
+        let dataObj = lodash.cloneDeep(this.dataObject);
         let param = {
             "componentDetails": this.componentDetails,
             "dataObject":       dataObj
@@ -1292,7 +1574,7 @@ class TetsInspectionCreateController extends TestInspectController {
                     "defectQty":                row.defectQty,
                     "snSpecialInstructionText": this.dataObject.snSpecialInstructionHtmlText,
                     "resultRemarks":            this.dataObject.resultRemarks,
-                    "loginId":                  this.dataService.getUser().getLoginId(),
+                    "loginId":                  this.angularDataService.getUser().getLoginId(),
                     "partNumber":               row.partNumber,
                     "serialNumber":             row.serialNumber,
                     "refDesignator":            row.refDesignator,
@@ -1301,24 +1583,24 @@ class TetsInspectionCreateController extends TestInspectController {
                     "isNcRequired":             row.isNcRequired
                 };
                 if (param.isNcRequired == true) {
-                    defects.push(this.testInspectService.createNCDefectRecord(param));
+                    defects.push(this.createNCDefectRecord(param));
                 }
             });
         } else {
             let param = {
                 "serials":                  this.dataObject.selectedSerials,
-                "defectCode":               JSON.parse(this.dataObject.selectedDefectCode).defectCode,
+                "defectCode":               this.dataObject.selectedDefectCode.defectCode,
                 "defectQty":                this.dataObject.defectQty,
                 "snSpecialInstructionText": this.dataObject.snSpecialInstructionHtmlText,
                 "resultRemarks":            this.dataObject.resultRemarks,
-                "loginId":                  this.dataService.getUser().getLoginId(),
+                "loginId":                  this.angularDataService.getUser().getLoginId(),
                 "partNumber":               this.componentDetails.partNumber,
                 "serialNumber":             this.componentDetails.serialNumber,
                 "refDesignator":            this.componentDetails.refDesignator,
                 "supplier":                 this.componentDetails.supplier,
                 "siteCode":                 this.componentDetails.siteCode
             };
-            defects.push(this.testInspectService.createNCDefectRecord(param));
+            defects.push(this.createNCDefectRecord(param));
         }
 
         let nonconformanceListDto = {
@@ -1351,51 +1633,80 @@ class TetsInspectionCreateController extends TestInspectController {
         // }
     }
 
-    createNC() {
-        let params = this.setBaseParams();
+    createNCDefectRecord(params): any {
+        return {
+            "critCode":        null,
+            "critSN":          null,
+            "critType":        null,
+            "defectCode":      params.defectCode,
+            "failQty":         params.defectQty,
+            "instructions":    params.snSpecialInstructionText,
+            "defectLocation":  "",
+            "remarks":         params.resultRemarks,
+            "measurementText": "",
+            "loginId":         params.loginId,
+            "modLinkFrom":     "SN",
+            "modLinkSn":       0,
+            "serials":         params.serials,
+            "componentPart":   params.partNumber,
+            "componentSerial": params.serialNumber,
+            "refDesignator":   params.refDesignator,
+            "supplier":        params.supplier,
+            "siteCode":        params.siteCode
+        };
+    }
 
-        this.dataService.validateTestInspect(params).then(validRtn => {
-            if (!validRtn.data.validated) {
-                this.warningMessage = this.getVariMessage(validRtn.data.message);
-                if (validRtn.data.message == "YES_NO_VARIABLE") {
-                    this.warningMessage = this.warningMessage.replace("%1%", this.getVariMessage(validRtn.data.failedField));
-                    this.warningMessOkEvent = this.doCreateNC;
-                    angular.element('#warningMessYesNo').modal('show');
-                } else {
-                    angular.element('#warningMess').on('hidden.bs.modal', (e) => { });
-                    angular.element('#warningMess').modal('show');
-                }
-            } else if (validRtn.data.validated && validRtn.data.askToContinue) {
-                this.warningMessage = this.getVariMessage(validRtn.data.message) + "\r Do you wish to continue?";
-                this.warningMessOkEvent = this.doCreateNC;
-                angular.element('#warningMessYesNo').modal('show');
-            } else if (validRtn.data.message && validRtn.data.messageType == 'ERROR') {
-                this.warningMessage = this.getVariMessage(validRtn.data.message);
-                angular.element('#warningMess').modal('show');
+    createNC(): void {
+        let params: TestInspectValidationRequestDTO = this.setBaseParams();
+
+        this.testInspectCreateService.validateTestInspect(params).subscribe(validRtn => {
+            if (!validRtn.validated) {
+                this.warningMessage = validRtn.message;
+                this.showOkWarningMessageForTestInspCret(this.warningMessage);
+            } else if (validRtn.validated && validRtn.askToContinue) {
+                this.warningMessage = validRtn.message + "\r Do you wish to continue?";
+                this.showYesNoWarningMessageForTestInspCret(this.warningMessage, this.doCreateNC.bind(this))
+            } else if (validRtn.message && validRtn.messageType == 'ERROR') {
+                this.warningMessage = validRtn.message;
+                this.showOkWarningMessageForTestInspCret(this.warningMessage);
             } else {
                 this.doCreateNC();
             }
         });
     }
 
-    getGridConfiguration() {
-        let self = this;
+    showYesNoWarningMessageForTestInspCret(message: string, onYesClick: Function, onNoClick?: Function): void {
+        this.messageDialogBoxService.show(this.getVariMessage(message), MESSAGE_DIALOG_BOX.YESNO).then( res => {
+            if(res == MESSAGE_DIALOG_BOX.YES) {
+                if(onYesClick) {
+                    onYesClick();
+                }
+            } else {
+                if(onNoClick) {
+                    onNoClick();
+                }
+                if (this.isToolsValidationFail) {
+                    showModal("#shopDataModal");
+                    this.isToolsValidationFail = false;
+                }
+            }
+        })
+    }
+
+    getGridConfiguration(): TipGridConfig<any> {
+        $log.info('getGridConfiguration');
         let data = this.dataObject;
-        let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
-        gridConfig.columns = this.testInspectService.getMultDefectColumns(this.vari[0], data);
+
+        let gridConfig = GridComponent.getGridDefaultConfig(this.multiDefectGridContainer); //Load default config from Grid Component
+        gridConfig.columns = this.testInspectCreateService.getMultDefectColumns(this.vari[0], data);
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
+        gridConfig.allowColumnResizing = true;
+        gridConfig.allowColumnReordering = true;
+        gridConfig.rowAlternationEnabled = true;
         gridConfig.editing = {
-            //mode: 'row',
             "mode":                  'batch',
-            "allowColumnResizing":   true,
-            "allowColumnReordering": true,
-            "columnAutoWidth":       false,
-            "rowAlternationEnabled": true,
-        };
-        gridConfig.bindingOptions = {
-            "dataSource":            'vm.results',
-            'editing.allowUpdating': 'vm.gridcanedit',
+            'allowUpdating':        this.multiDefectGridCanEdit,
         };
         gridConfig.selection = {
             "mode": 'single'
@@ -1423,14 +1734,9 @@ class TetsInspectionCreateController extends TestInspectController {
         };
         gridConfig.height = 250;
         gridConfig.onEditingStart = (e) => {
-            //  $log.info('onEditingStart');
-            // let keys =  getGridInstance(this.multiDefectGridContainer).getSelectedRowKeys()[0]
-            // if (keys !== e.key) {
-            //     this.saveGridRowChanges();
-            // }
-            //&& keys !== e.key
+            $log.info('onEditingStart');
             if (e.key) {
-                getGridInstance(this.multiDefectGridContainer).selectRows(e.key);
+                this.multiDefectDataGrid.getGridInstance().selectRows(e.key, false);
             }
         };
 
@@ -1438,7 +1744,7 @@ class TetsInspectionCreateController extends TestInspectController {
     }
 
     cellPrepared(e) {
-        e.cellElement.mousemove(() => {
+        $(e.cellElement).on("mousemove",() => {
             if (e.rowType == 'data' && e.column.dataField == 'defectCode') {
                 let found = false;
                 let tooltip = "";
@@ -1474,6 +1780,7 @@ class TetsInspectionCreateController extends TestInspectController {
         //     };
         // }
     }
+
     editorPrepared(e) {
         if (e.parentType == 'dataRow' && e.dataField == 'defectCode') {
             e.editorElement.dxSelectBox('instance').option('onValueChanged', (evt) => {
@@ -1501,8 +1808,8 @@ class TetsInspectionCreateController extends TestInspectController {
         // a modal dialog will prompt the user to select one from a list.
         if (e.parentType == 'dataRow' && e.dataField == 'partNumber' && this.dataObject.snSetup.useRefdesigCompFromBom === 'T') {
             e.editorElement.dxTextBox('instance').option('onValueChanged', (evt) => {
-                let key = getGridInstance(this.multiDefectGridContainer).getSelectedRowKeys()[0];
-                key.partNumber = evt.value;
+                let key = this.multiDefectDataGrid.getGridInstance().getSelectedRowKeys();
+                key[0].partNumber = evt.value;
                 if ((!e.row.data.refDesignator) && (evt.value)) {
                     this.setGridRefDesFromBOM(e);
                 }
@@ -1512,8 +1819,8 @@ class TetsInspectionCreateController extends TestInspectController {
         // a modal dialog will prompt the user to select one from a list.
         if (e.parentType == 'dataRow' && e.dataField == 'refDesignator' && this.dataObject.snSetup.useRefdesigCompFromBom === 'T') {
             e.editorElement.dxTextBox('instance').option('onValueChanged', (evt) => {
-                let key = getGridInstance(this.multiDefectGridContainer).getSelectedRowKeys()[0];
-                key.refDesignator = evt.value;
+                let key = this.multiDefectDataGrid.getGridInstance().getSelectedRowKeys();
+                key[0].refDesignator = evt.value;
                 if ((!e.row.data.partNumber) && (evt.value)) {
                     this.setGridPartFromBOM(e);
                 }
@@ -1521,53 +1828,107 @@ class TetsInspectionCreateController extends TestInspectController {
         }
     }
 
-    newCopiedItem(toCopy) {
+    setGridPartFromBOM(e): void {
+        if (e.row.data.refDesignator) {
+            let qryParams: ComponentPartFromBOMRequestDTO = {
+                "serialnum":     this.dataObject.selectedSerials.length === 0 ? '' : this.dataObject.selectedSerials[0],
+                "partNumber":    this.dataObject.partNumber,
+                "partRev":       '',
+                "businessUnit":  this.angularDataService.getUser().getUserData().businessUnit,
+                "refDesignator": e.row.data.refDesignator ? e.row.data.refDesignator.toUpperCase() : ""
+            };
+            this.testInspectCreateService.getComponentPartFromBOM(qryParams).subscribe(data => {
+                if (data && data.componentParts && data.componentParts.length != 0) {
+                    if (data.componentParts.length == 1) {
+                        let keys = this.multiDefectDataGrid.getGridInstance().getSelectedRowKeys();
+                        if (keys[0]) {
+                            keys[0].partNumber = data.componentParts[0].partNumber;
+                        }
+                    } else {
+                        this.fromGridPartRev = 'true';
+                        this.initializePartRevision();
+                        this.BOMPartRevList = data.componentParts;
+                        this.tiBOMPartRevGrid.getGridInstance().option('dataSource', this.BOMPartRevList); 
+                        showModal("#tiBomPartRevision");
+                    }
+                }
+            });
+        }
+    }
+
+    setGridRefDesFromBOM(e): void {
+        let qryParams: ComponentRefDesFromBOMRequestDTO = {
+            "partNumber":   this.dataObject.partNumber,
+            "component":    e.row.data.partNumber ? e.row.data.partNumber.toUpperCase() : "",
+            "businessUnit": this.angularDataService.getUser().getUserData().businessUnit
+        };
+        this.fromGridRefDes = 'true';
+        this.testInspectCreateService.getComponentRefDesFromBOM(qryParams).subscribe(data => {
+            if (data.snRefDesignators && data.snRefDesignators.length !== 0) {
+                if (data.snRefDesignators.length == 1) {
+                    this.setGridRefDesignator(qryParams.component);
+                } else {
+                    this.initializeRefDesModal(qryParams.component);
+                    this.BOMRefDesList = data.snRefDesignators;
+                    this.refDesGrid().option('dataSource', this.BOMRefDesList);
+                    showModal("#tiBomRefDes");
+                }
+            }
+        });
+    }
+
+    initializePartRevision(): void {
+        this.BOMPartRevList = [];
+        this.tiPartRevSelected = 'false';
+    }
+
+    newCopiedItem(toCopy): void {
         this.uniqueId += 1;
-        let newCopy = angular.copy(toCopy);
+        let newCopy = lodash.cloneDeep(toCopy);
         newCopy.uniqueId = this.uniqueId;
         return newCopy;
     }
 
-    addRowToGrid(item) {
+    addRowToGrid(item): void {
         this.dataObject.component.push(item);
         if (item) {
             if (item.ncRequired == true) {
-                getGridInstance(this.multiDefectGridContainer).columnOption("isNcRequired", "allowEditing", false);
+                this.multiDefectDataGrid.getGridInstance().columnOption("isNcRequired", "allowEditing", false);
             } else {
-                getGridInstance(this.multiDefectGridContainer).columnOption("isNcRequired", "allowEditing", true);
+                this.multiDefectDataGrid.getGridInstance().columnOption("isNcRequired", "allowEditing", true);
             }
         }
-        getGridInstance(this.multiDefectGridContainer).clearSelection();
-        let pageNum = Math.ceil(this.dataObject.component.length / getGridInstance(this.multiDefectGridContainer).pageSize()) - 1;
-        getGridInstance(this.multiDefectGridContainer).pageIndex(pageNum);
-        getGridInstance(this.multiDefectGridContainer).selectRows(getGridInstance(this.multiDefectGridContainer).keyOf(item));
+        this.multiDefectDataGrid.getGridInstance().clearSelection();
+        let pageNum = Math.ceil(this.dataObject.component.length / this.multiDefectDataGrid.getGridInstance().pageSize()) - 1;
+        this.multiDefectDataGrid.getGridInstance().pageIndex(pageNum);
+        this.multiDefectDataGrid.getGridInstance().selectRows(this.multiDefectDataGrid.getGridInstance().keyOf(item), false);
     }
 
-    clickDefectPlus() {
+    clickDefectPlus(): void {
         //this.saveGridRowChanges();
         this.addRowToGrid(this.newCopiedItem(this.componentItem));
     }
 
-    validatePartNumber(e) {
+    validatePartNumber(e?: CellPreparedEvent<any, any>): Promise<any> {
         if ((this.dataObject.snSetup.componentValidate === 'L' || this.dataObject.snSetup.componentValidate === 'V' || this.dataObject.snSetup.componentValidate === 'N') && (this.componentDetails.partNumber || this.selectedRowPartNumber)) {
-            let qryParams = {
+            let qryParams: ValidatePNReqestDTO = {
                 "partNumber": this.componentDetails.partNumber ? this.componentDetails.partNumber : this.selectedRowPartNumber
             };
             this.lastPartNumber = qryParams.partNumber;
-            return this.dataService.checkPartNumber(qryParams).then(data => {
-                if (data.data.message) {
-                    this.validationWarningMessage = this.getVariMessage(data.data.message);
+            return firstValueFrom(this.testInspectCreateService.checkPartNumber(qryParams)).then(data => {
+                if (data.message) {
+                    this.validationWarningMessage = this.getVariMessage(data.message);
                     this.componentDetails.partNumber = "";
                     if (this.selectedRowPartNumber) {
                         e.data.partNumber = "";
                         e.component.cancelEditData();
                     }
                     this.partNumberField = false;
-                    angular.element('#validationWarningMess').modal('show');
-                    angular.element('#validationWarningMess').on('hidden.bs.modal', () => {
-                        $('#partNumber').focus();
+                    this.showOkWarningMessageForTestInspCret(this.validationWarningMessage, () => {
+                        this.warningResponse();
+                        this.doFocus('partNumber'); 
                     });
-                } else if (!data.data.isValid && (this.dataObject.snSetup.componentValidate == 'V' || this.dataObject.snSetup.componentValidate == 'N')) {
+                } else if (!data.isValid && (this.dataObject.snSetup.componentValidate == 'V' || this.dataObject.snSetup.componentValidate == 'N')) {
                     this.validationWarningMessage = this.vari[0].ENTER_VALID_PART_NUMBER;
                     this.componentDetails.partNumber = "";
                     if (this.selectedRowPartNumber) {
@@ -1575,65 +1936,65 @@ class TetsInspectionCreateController extends TestInspectController {
                         e.component.cancelEditData();
                     }
                     this.partNumberField = false;
-                    angular.element('#validationWarningMess').modal('show');
-                    angular.element('#validationWarningMess').on('hidden.bs.modal', () => {
-                        $('#partNumber').focus();
+                    this.showOkWarningMessageForTestInspCret(this.validationWarningMessage, () => {
+                        this.warningResponse();
+                        this.doFocus('partNumber'); 
                     });
-                } else if (!data.data.isValid && this.dataObject.snSetup.componentValidate == 'L') {
+                } else if (!data.isValid && this.dataObject.snSetup.componentValidate == 'L') {
                     this.gridInstanceTemp = e;
                     this.validationWarningMessage = this.vari[0].YES_NO_PART_NUMBER;
-                    angular.element('#validationWarningMessYesNo').modal('show');
+                    showModal('#validationWarningMessYesNo');                    
                     this.partNumberField = true;
                 }
             });
         }
     }
 
-    clickDefectMinus() {
+    clickDefectMinus(): void {
         $log.info("clickDefectMinus");
-        let keys = getGridInstance(this.multiDefectGridContainer).getSelectedRowKeys();
+
+        let keys = this.multiDefectDataGrid.getGridInstance().getSelectedRowKeys(); 
         if (keys[0]) {
-            getGridInstance(this.multiDefectGridContainer).deleteRow(getGridInstance(this.multiDefectGridContainer).getRowIndexByKey(keys[0]));
+            this.multiDefectDataGrid.getGridInstance().deleteRow(this.multiDefectDataGrid.getGridInstance().getRowIndexByKey(keys[0]));
         }
-        getGridInstance(this.multiDefectGridContainer).saveEditData();
+        this.multiDefectDataGrid.getGridInstance().saveEditData();
     }
 
-    createNCButtonClick() {
+    createNCButtonClick(): void {
         $log.info("createNCButtonClick");
         if (this.isMultiple) {
-            getGridInstance(this.multiDefectGridContainer).saveEditData();
+            this.multiDefectDataGrid.getGridInstance().saveEditData();
         }
         this.createNC();
     }
 
-    saveResultAttachments(attachmentGrp) {
+    saveResultAttachments(attachmentGrp): void {
         $log.info('saveResultAttachments');
         this.dataObject.resultAttachmentGrp = attachmentGrp;
     }
 
-    addTool() { //Validate entered Tool Number and save.
+    addTool(): void { //Validate entered Tool Number and save.
         if (this.toolNumEntry.toolNum && !this.toolNumEntry.toolBeingValidated) {
             this.toolNumEntry.toolNum = lodash.toUpper(this.toolNumEntry.toolNum);
             this.validateAndSaveToolNumberEntry();
         }
     }
 
-    validateAndSaveToolNumberEntry() {
+    validateAndSaveToolNumberEntry(): void {
         //Check for duplicate entry for this operation.
         this.toolNumEntry.toolBeingValidated = true;
         this.validateToolNumber(this.toolNumEntry.toolNum, this.shopToolsGridData, this.dataObject.snSetup.gageValidate).then(validation => {
             this.toolNumEntry.toolNumDesc = validation.toolNumDesc;
-            $('#txtToolNumber').focus();
+            this.doFocus('txtToolNumber');
             this.focusId = "txtToolNumber";
             if (!validation.validated) {
                 this.toolNumEntry.toolBeingValidated = false;
                 let str = this.getVariMessage(validation.message);
                 this.warningMessage = str.replace("%1%", this.vari[0].TOOL_NUMBER + " " + this.toolNumEntry.toolNum);
                 if (validation.askToContinue) {
-                    this.warningMessOkEvent = this.saveToolNumEntered;
-                    angular.element('#warningMessYesNo').modal('show');
+                    this.showYesNoWarningMessageForTestInspCret(this.warningMessage, () => this.saveToolNumEntered(this.toolNumEntry, this.shopToolsGridData));
                 } else {
-                    angular.element('#warningMess').modal('show');
+                    this.showOkWarningMessageForTestInspCret(this.warningMessage);
                     this.toolNumEntry.toolNum = "";
                     this.toolNumEntry.toolNumDesc = "";
                 }
@@ -1643,60 +2004,43 @@ class TetsInspectionCreateController extends TestInspectController {
         });
     }
 
-    validateToolNumber(toolNum, toolUsage, gageValidate) {
-        var deferred = this.$q.defer();
-        let validation = {};
-        const dupExits = toolUsage.some(row => {
-            return (row.toolNum === toolNum);
-        });
-
-        if (dupExits) {
-            validation.validated = false;
-            validation.message = "The Asset Number " + toolNum + ", has already been entered.";
-            validation.askToContinue = false;
-            validation.toolNumDesc = "";
-            deferred.resolve(validation);
-        } else {
-            this.doToolValidation(toolNum, gageValidate).then(result => {
-                deferred.resolve(result);
+    validateToolNumber(toolNum: string, toolUsage: SFEToolUsageDTO[], gageValidate: string): Promise<ValidateToolNumberPromiseType> {
+        return new Promise(resolve => {
+            let validation: ValidateToolNumberPromiseType = {};
+            const dupExits = toolUsage.some(row => {
+                return (row.toolNum === toolNum);
             });
-        }
-        return deferred.promise;
-    }
-
-    openAssetNumberFindForm() {
-        if (!this.toolNumEntry.toolBeingValidated) {
-            this.findFormLoaded.assetNumberFindForm = true;
-            this.timeout(() => {
-                angular.element('#assetNumberQuery').modal('show');
-                openAssetNumberFindForm(this, false, null, null);
-            }, 0);
-        }
-    }
-
-    assetNumberFindFormGridClickOK(dataList, multiple) {
-        if (dataList && dataList.length > 0) {
-            this.toolNumEntry.toolNum = dataList[0].toolNum;
-        }
-        angular.element('#assetNumberQuery').modal('hide');
-    }
-
-    doToolValidation(toolNum, gageValidate) {
-        //call server to validate tool and skill.
-        return this.dataService.validateToolNumber(toolNum, gageValidate).then(result => {
-            return { "validated": result.data.validated, "message": result.data.message, "askToContinue": result.data.askToContinue, "toolNumDesc": result.data.toolNumDesc };
+    
+            if (dupExits) {
+                validation.validated = false;
+                validation.message = "The Asset Number " + toolNum + ", has already been entered.";
+                validation.askToContinue = false;
+                validation.toolNumDesc = "";
+                resolve(validation);
+            } else {
+                this.doToolValidation(toolNum, gageValidate).then(result => {
+                    resolve(result);
+                });
+            }
         });
     }
 
-    saveToolNumEntered(toolNumEntry, shopToolsGridData) {
+    doToolValidation(toolNum: string, gageValidate: string): Promise<ValidateToolNumberPromiseType> {
+        //call server to validate tool and skill.
+        return firstValueFrom(this.testInspectCreateService.validateToolNumber(toolNum, gageValidate)).then(result => {
+            return { "validated": result.validated, "message": result.message, "askToContinue": result.askToContinue, "toolNumDesc": result.toolNumDesc };
+        });
+    }
+
+    saveToolNumEntered(toolNumEntry: any, shopToolsGridData: SFEToolUsageDTO[]) {
         //add tool to grid.
         let self = this;
-        let newTool = {
+        let newTool: SFEToolUsageDTO = {
             "moduleSn":        0,
             "module":          "SN",
             "toolNum":         toolNumEntry.toolNum,
             "loginid":         this.userData.loginId,
-            "dateUsed":        0,
+            "dateUsed":        null,
             "businessUnit":    this.userData.businessUnit,
             "partNumber":      this.dataObject.partNumber,
             "workOrder":       this.dataObject.workOrder,
@@ -1707,26 +2051,24 @@ class TetsInspectionCreateController extends TestInspectController {
         };
         $log.info('New Tool entered. ', newTool);
         //Save to database
-        return this.saveTool(newTool).then(result => {
+        return firstValueFrom(this.saveTool(newTool)).then(result => {
             if (result.sfeToolUsageDTO) {
-                self.shopToolsGridData.push(result.sfeToolUsageDTO);
+                shopToolsGridData.push(result.sfeToolUsageDTO);
             }
         }).then(() => {
-            //angular.element('#shopToolsGridContainer').dxDataGrid('instance').refresh();
             this.toolNumEntry.toolBeingValidated = false;
-            $('#txtToolNumber').focus();
+            this.doFocus('txtToolNumber');
             this.toolNumEntry.toolNum = ""; //clear tool entered so the user can scan another tool.
             this.toolNumEntry.toolNumDesc = "";
         });
     }
 
-    saveTool(sfeToolUsageRec) {
-        return this.dataService.sfeSaveTool(sfeToolUsageRec).then(result => result.data);
+    saveTool(sfeToolUsageRec: SFEToolUsageDTO): Observable<SFEToolUsageSaveResponseDTO> {
+        return this.testInspectCreateService.sfeSaveTool(sfeToolUsageRec);
     }
 
-    deleteTool() {
-        let self = this;
-        let dataGrid = getGridInstance(self.shopToolsGridContainer);
+    deleteTool(): void {
+        let dataGrid = this.shopToolsDataGrid.getGridInstance();
         let rows = dataGrid.getSelectedRowKeys();
         let toolRow = rows[0];
         if (toolRow) {
@@ -1735,7 +2077,7 @@ class TetsInspectionCreateController extends TestInspectController {
     }
 
     deleteToolData(toolNum, shopToolsGridData) {
-        let index = -1;
+        let index: number = -1;
         for (let i = 0; (i < shopToolsGridData.length) && (index == -1); i++) {
             if (shopToolsGridData[i].toolNum === toolNum) {
                 index = i;
@@ -1743,38 +2085,39 @@ class TetsInspectionCreateController extends TestInspectController {
         }
 
         if (index > -1) {
-            let params = {
+            let params: SFEToolUsageDTO = {
                 "toolNum":      shopToolsGridData[index].toolNum,
                 "operation":    this.dataObject.operationCode,
                 "stepOrder":    this.dataObject.stepOrder,
                 "stepOrderSub": this.dataObject.stepOrderSub,
                 "businessUnit": this.userData.businessUnit
             };
-            this.dataService.sfeDeleteTool(params).then(result => result.data); //Delete from database.
+            this.testInspectCreateService.sfeDeleteTool(params).subscribe(result => result); //Delete from database.
             shopToolsGridData.splice(index, 1); //Delete tool from tool storage array.
         }
     }
+
     showStandardText() {
         this.standardTextGridConfig = this.geStandardTextGridConfig();
         this.standardTextGridData = this.dataObject.standardRemarksList;
-        angular.element('#standardTextSelect').modal('show');
+        showModal('#standardTextSelect');
     }
 
-    geStandardTextGridConfig() {
-        let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
-        gridConfig.columns = this.testInspectService.getStandardRemarkColumns(this.vari[0]);
+    geStandardTextGridConfig(): TipGridConfig<any> {
+        let gridConfig = GridComponent.getGridDefaultConfig(this.standardTextGridContainer); //Load default config from Grid Component
+        gridConfig.columns = this.testInspectCreateService.getStandardRemarkColumns(this.vari[0]);
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
             $log.info('onContentReady', e);
             superOnContentReady(e);
-            e.component.selectRowsByIndexes(0);
+            e.component.selectRowsByIndexes([0]);
         };
         gridConfig.paging = {
             "pageSize": 3
         };
         gridConfig.onSelectionChanged = (e) => {
             $log.info('onSelectionChanged', e);
-            if (angular.isObject(e) && angular.isObject(e.selectedRowsData[0])) {
+            if (lodash.isObject(e) && lodash.isObject(e.selectedRowsData[0])) {
                 this.getStandardRemarkMemo(e.selectedRowsData[0]);
             }
         };
@@ -1784,49 +2127,74 @@ class TetsInspectionCreateController extends TestInspectController {
         return gridConfig;
     }
 
-    getStandardRemarkMemo(selectedRowData) {
-        let parms = {
-            "rStatus":      'A',
-            "mtsn":         selectedRowData.standardTextMtsn,
-            "moduleType":   'G',
-            "businessUnit": selectedRowData.businessUnit  //JPC 3/8/16 Standard Remarks can be lbu or mbu.
-        };
-        $log.info('TestInspectCreateController::getStandardRemarkMemo()', angular.toJson(selectedRowData));
-        this.dataService.getStandardRemarkMemo(parms)
-            .then(data => {
-                this.standardRemarkModalValue = (data.data.text || '');
+    getStandardRemarkMemo(selectedRowData: any): void {
+        this.testInspectCreateService.getStandardRemarkMemo(selectedRowData)
+            .subscribe(data => {
+                this.standardRemarkModalValue = (data.text || '');
             });
         this.standardRemarkAttachSettings.attachmentGrp = selectedRowData.attachmentGrp || 0;
     }
 
-    appendStandardRemarkModalValue() {
+    appendStandardRemarkModalValue(): void {
         this.dataObject.resultRemarks = (this.dataObject.resultRemarks || '') + '\n' + (this.standardRemarkModalValue || '');
         if (this.standardRemarkAttachSettings.attachmentGrp != 0) {
-            this.testInspectService.appendStandardRemarkModalValue(this.standardRemarkAttachSettings, this.resultAttachSettings, this.dataObject.resultAttachmentGrp);
+            this.testInspectCreateService.appendStandardRemarkModalValue(this.standardRemarkAttachSettings, this.resultAttachSettings, this.dataObject.resultAttachmentGrp);
         }
     }
 
-    copyDefectButtonClick() {
+    copyDefectButtonClick(): void {
         $log.info("copyDefectButtonClick");
         this.saveGridRowChanges();
-        let keys = getGridInstance(this.multiDefectGridContainer).getSelectedRowKeys();
+        let keys = this.multiDefectDataGrid.getGridInstance().getSelectedRowKeys();
         if (keys[0]) {
             this.addRowToGrid(this.newCopiedItem(keys[0]));
         }
     }
 
-    saveGridRowChanges() {
+    saveGridRowChanges(): void {
         //First save puts the data into the grid object 2nd save happens after any case changes are made.
-        getGridInstance(this.multiDefectGridContainer).saveEditData();
-        let keys = getGridInstance(this.multiDefectGridContainer).getSelectedRowKeys();
+        this.multiDefectDataGrid.getGridInstance().saveEditData();//! TODO Migrate Latter
+        let keys = this.multiDefectDataGrid.getGridInstance().getSelectedRowKeys();
         if (keys[0]) {
-            this.testInspectService.defectToCase(keys[0]);
-            getGridInstance(this.multiDefectGridContainer).saveEditData();
+            this.defectToCase(keys[0]);
+            this.multiDefectDataGrid.getGridInstance().saveEditData();//! TODO Migrate Latter
         }
     }
 
-    manageAssignedUnassignedSerials(arrayFrom, arrayTo, selectedOpts) {
-        let selectedSerials = [];
+    defectToCase(item: any) {
+        if (item.refDesignator) {
+            item.refDesignator = item.refDesignator.toUpperCase();
+        }
+        if (item.partNumber) {
+            item.partNumber = item.partNumber.toUpperCase();
+        }
+        if (item.serialNumber) {
+            item.serialNumber = item.serialNumber.toUpperCase();
+        }
+        if (item.lotCode) {
+            item.lotCode = item.lotCode.toUpperCase();
+        }
+        if (item.heatCode) {
+            item.heatCode = item.heatCode.toUpperCase();
+        }
+        if (item.dateCode) {
+            item.dateCode = item.dateCode.toUpperCase();
+        }
+        if (item.supplier) {
+            item.supplier = item.supplier.toUpperCase();
+        }
+        if (item.traceCode) {
+            item.traceCode = item.traceCode.toUpperCase();
+        }
+        if (item.siteCode) {
+            item.siteCode = item.siteCode.toUpperCase();
+        }
+        if (item.operatorResponsible) {
+            item.operatorResponsible = item.operatorResponsible.toLowerCase();
+        }
+    }
+
+    manageAssignedUnassignedSerials(arrayFrom: string[], arrayTo: string[], selectedOpts: JQuery<HTMLOptionElement>): void {
         if (selectedOpts) {
             for (let i = 0; i < selectedOpts.length; i++) {
                 let elementIndex = arrayFrom.indexOf(selectedOpts[i].value);
@@ -1844,28 +2212,29 @@ class TetsInspectionCreateController extends TestInspectController {
         }
     }
 
-    snCompletionRight() {
-        var selectedOpts = $('#unassignedSerial option:selected');
+    snCompletionRight(): void {
+        let selectedOpts: JQuery<HTMLOptionElement> = $('#unassignedSerial option:selected');
         this.manageAssignedUnassignedSerials(this.serialNumbers, this.assignedSerialNumbers, selectedOpts);
     }
 
-    snCompletionRightAll() {
-        var selectedOpts = $('#unassignedSerial option:enabled');
+    snCompletionRightAll(): void {
+        let selectedOpts: JQuery<HTMLOptionElement> = $('#unassignedSerial option:enabled');
         this.manageAssignedUnassignedSerials(this.serialNumbers, this.assignedSerialNumbers, selectedOpts);
     }
 
-    snCompletionLeft() {
-        var selectedOpts = $('#assignedSerial option:selected');
+    snCompletionLeft(): void {
+        let selectedOpts: JQuery<HTMLOptionElement> = $('#assignedSerial option:selected');
         this.manageAssignedUnassignedSerials(this.assignedSerialNumbers, this.serialNumbers, selectedOpts);
     }
 
-    snCompletionLeftAll() {
-        var selectedOpts = $('#assignedSerial option');
+    snCompletionLeftAll(): void {
+        let selectedOpts: JQuery<HTMLOptionElement> = $('#assignedSerial option');
         this.manageAssignedUnassignedSerials(this.assignedSerialNumbers, this.serialNumbers, selectedOpts);
     }
-    inputSerial() {
-        var found = false;
-        var selectedOpts = $('#assignedSerial option');
+
+    inputSerial(): void {
+        let found: boolean = false;
+        let selectedOpts: JQuery<HTMLOptionElement> = $('#assignedSerial option');
         for (var i = 0; i < selectedOpts.length; i++) {
             if (selectedOpts[i].value == $('#inputAssignedSerial').val()) {
                 this.manageAssignedUnassignedSerialsInput(this.assignedSerialNumbers, this.serialNumbers, selectedOpts[i]);
@@ -1884,9 +2253,9 @@ class TetsInspectionCreateController extends TestInspectController {
         }
     }
 
-    manageAssignedUnassignedSerialsInput(arrayFrom, arrayTo, selectedOpts) {
+    manageAssignedUnassignedSerialsInput(arrayFrom: string[], arrayTo: string[], selectedOpts: HTMLOptionElement): void {
         if (selectedOpts) {
-            let elementIndex = arrayFrom.indexOf(selectedOpts.value);
+            let elementIndex: number = arrayFrom.indexOf(selectedOpts.value);
             if (elementIndex > -1) {
                 arrayTo.push(arrayFrom[elementIndex]);
                 arrayFrom.splice(elementIndex, 1);
@@ -1894,21 +2263,21 @@ class TetsInspectionCreateController extends TestInspectController {
         }
     }
 
-    defaultWarningOkEvent() { }
+    defaultWarningOkEvent(): void { }
 
-    warningMessOkClick() {
+    warningMessOkClick(): void {
         this.warningMessOkEvent(this.toolNumEntry, this.shopToolsGridData);
         this.warningMessOkEvent = this.defaultWarningOkEvent;
     }
 
-    warningMessNoClick() {
+    warningMessNoClick(): void {
         if (this.isToolsValidationFail) {
-            angular.element("#shopDataModal").modal("show");
+            showModal("#shopDataModal");
         }
     }
 
-    updateDataGripdDefectCodeDropDown() {
-        let dataGrid = getGridInstance(this.multiDefectGridContainer);
+    updateDataGripdDefectCodeDropDown(): void {
+        let dataGrid = this.multiDefectDataGrid.getGridInstance();
         let dataSource = dataGrid.getDataSource() ? dataGrid.getDataSource().items() : [];
         dataGrid.beginUpdate();
         dataGrid.columnOption('defectCode', 'lookup.dataSource', this.dataObject.defectCodeList);
@@ -1917,29 +2286,30 @@ class TetsInspectionCreateController extends TestInspectController {
         dataGrid.endUpdate();
     }
 
-    updatePartNumber(partNumber) {
+    updatePartNumber(partNumber: string): void {
         this.componentDetails.partNumber = partNumber;
     }
 
-    updateSerialNumber(serialNumber) {
+    updateSerialNumber(serialNumber: string): void {
         this.componentDetails.serialNumber = serialNumber;
     }
 
-    openDateCodeEntry() {
-        this.currentDateCodeEntry = angular.copy(this.dateCodeEntry);
+    openDateCodeEntry(): void {
+        this.currentDateCodeEntry = lodash.cloneDeep(this.dateCodeEntry);
     }
 
-    saveDateCodeEntry() {
+    saveDateCodeEntry(): void {
         if (this.currentDateCodeEntry.partNumber) {
-            this.dataService.addMRUEntry('partNumberMRU', this.currentDateCodeEntry.partNumber);
+            this.angularDataService.addMRUEntry('partNumberMRU', this.currentDateCodeEntry.partNumber);
         }
-        this.dateCodeEntry = angular.copy(this.currentDateCodeEntry);
-    }
-    resetDateCodeEntry() {
-        this.currentDateCodeEntry = angular.copy(this.dateCodeEntry);
+        this.dateCodeEntry = lodash.cloneDeep(this.currentDateCodeEntry);
     }
 
-    loginIdFieldChange() {
+    resetDateCodeEntry(): void {
+        this.currentDateCodeEntry = lodash.cloneDeep(this.dateCodeEntry);
+    }
+
+    loginIdFieldChange(): void {
         if (this.dataObject.loginId === "") {
             this.dataObject.password = "";
         }
@@ -1950,22 +2320,20 @@ class TetsInspectionCreateController extends TestInspectController {
         }
     }
 
-    validateLoginPwd() {
+    validateLoginPwd(): void {
+        this.warningMessage = "";
         if (this.dataObject.loginId && this.dataObject.password) {
-            let params = {
+            let params: SupervisorAuthenticateRequestDTO = {
                 "loginId":  this.dataObject.loginId,
                 "password": this.dataObject.password
             };
-            this.dataService.supervisorAuthenticate(params).then(data => {
-                if (data.data.message == "INVALID_LOGIN_PASS") {
+            this.testInspectCreateService.supervisorAuthenticate(params).subscribe(data => {
+                if (data.message == "INVALID_LOGIN_PASS") {
                     this.warningMessage = this.vari[0].INVALID_LOGIN_PASS;
-                    angular.element('#warningMess').modal('show');
-                } else if (data.data.message == "CONTACT_SYSTEM_ADMIN") {
+                } else if (data.message == "CONTACT_SYSTEM_ADMIN") {
                     this.warningMessage = this.vari[0].CONTACT_SYSTEM_ADMIN;
-                    angular.element('#warningMess').modal('show');
-                } else if (data.data.message) {
-                    this.warningMessage = data.data.message;
-                    angular.element('#warningMess').modal('show');
+                } else if (data.message) {
+                    this.warningMessage = data.message;
                 } else {
                     this.readOnlyPasswordField = true;
                 }
@@ -1973,12 +2341,14 @@ class TetsInspectionCreateController extends TestInspectController {
         } else {
             if (!this.readOnlyPasswordField) {
                 this.warningMessage = this.vari[0].INVALID_LOGIN_PASS;
-                angular.element('#warningMess').modal('show');
             }
+        }
+        if(this.warningMessage) {
+            this.showOkWarningMessageForTestInspCret(this.warningMessage);
         }
     }
 
-    partNumberExit() {
+    partNumberExit(): void {
         $log.info("partNumberExit");
         if (this.componentDetails.partNumber && this.componentDetails.partNumber.length > 0 && this.componentDetails.partNumber !== this.lastPartNumber) {
             this.validatePartNumber();
@@ -1987,17 +2357,17 @@ class TetsInspectionCreateController extends TestInspectController {
         }
     }
 
-    setComponentRefDesFromBOM() {
+    setComponentRefDesFromBOM(): Promise<any> {
         if ((this.componentDetails.partNumber)
             && (!this.componentDetails.refDesignator)
             && (this.dataObject.snSetup.useRefdesigCompFromBom === 'T')) {
-            let qryParams = {
+            let qryParams: ComponentRefDesFromBOMRequestDTO = {
                 "partNumber":   this.componentDetails.partNumber,
                 "component":    this.componentDetails.partNumber ? this.componentDetails.partNumber.toUpperCase() : "",
-                "businessUnit": this.dataService.getUser().getUserData().businessUnit
+                "businessUnit": this.angularDataService.getUser().getUserData().businessUnit
             };
             this.fromGridRefDes = 'false';
-            return this.testInspectService.getComponentRefDesFromBOM(qryParams).then(data => {
+            return firstValueFrom(this.testInspectCreateService.getComponentRefDesFromBOM(qryParams)).then(data => {
                 if (data.snRefDesignators && data.snRefDesignators.length !== 0) {
                     if (data.snRefDesignators.length == 1) {
                         this.componentDetails.refDesignator = data.snRefDesignators[0].llRefDesignator;
@@ -2005,7 +2375,7 @@ class TetsInspectionCreateController extends TestInspectController {
                         this.initializeRefDesModal(this.componentDetails.partNumber);
                         this.BOMRefDesList = data.snRefDesignators;
                         this.refDesGrid().option('dataSource', this.BOMRefDesList);
-                        angular.element("#tiBomRefDes").modal("show");
+                        showModal("#tiBomRefDes");
                     }
                 }
             });
@@ -2013,10 +2383,10 @@ class TetsInspectionCreateController extends TestInspectController {
     }
 
     refDesGrid() {
-        return $('#tiBOMGridContainer').dxDataGrid('instance');
+        return this.tiBOMGrid.getGridInstance();
     }
 
-    initializeRefDesModal(partNumber) {
+    initializeRefDesModal(partNumber: string): void {
         this.BOMRefDesList = [];
         this.tiRefDesRowSelected = 'false';
         this.BOMPartNumber = partNumber;
@@ -2029,30 +2399,31 @@ class TetsInspectionCreateController extends TestInspectController {
             let selectedRow = this.refDesGrid().getRowIndexByKey(keys[0]);
             this.componentDetails.refDesignator = this.refDesGrid().cellValue(selectedRow, 'llRefDesignator');
         }
-        angular.element('#tiBomRefDes').modal('hide');
+        hideModal("#tiBomRefDes");
     }
 
-    gridRefDesModalSubmit() {
+    gridRefDesModalSubmit(): void {
         $log.info("gridRefDesModalSubmit");
-        angular.element('#tiBomRefDes').modal('hide');
+        hideModal("#tiBomRefDes");
         let keys = this.refDesGrid().getSelectedRowKeys(); // selected keys from modal grid
         if (keys[0]) {
             this.setGridRefDesignator(keys[0].llRefDesignator);
         }
     }
-    setGridRefDesignator(refDes) {
-        let gridKeys = getGridInstance(this.multiDefectGridContainer).getSelectedRowKeys(); // selected keys from primary grid
+
+    setGridRefDesignator(refDes: any): void {
+        let gridKeys = this.multiDefectDataGrid.getGridInstance().getSelectedRowKeys(); // selected keys from primary grid
         if (refDes && gridKeys[0]) {
             gridKeys[0].refDesignator = refDes;
         }
     }
 
-    clickCancelBOMRef() {
+    clickCancelBOMRef(): void {
         $log.info("clickCancelBOMRef");
-        angular.element('#tiBomRefDes').modal('hide');
+        hideModal("#tiBomRefDes");
     }
 
-    clearPopups() {
+    clearPopups(): void {
         if (this.dataObject.operationCustomPopup && this.dataObject.operationCustomPopup.numericFields) {
             this.dataObject.operationCustomPopup.numericFields.forEach(function (item) {
                 item.value = null;
@@ -2077,9 +2448,9 @@ class TetsInspectionCreateController extends TestInspectController {
         };
     }
 
-    setRetestReinspect(serials) {
+    setRetestReinspect(serials: any): void {
         if (this.dataObject.snSetup) {
-            this.testInspectService.setRetestReinspect(serials, this.dataObject.snSetup.setRetstReinspct, this.dataObject).then(result => {
+            this.testInspectCreateService.setRetestReinspect(serials, this.dataObject.snSetup.setRetstReinspct, this.dataObject).then(result => {
                 this.isRetest = result;
             });
         } else {
@@ -2087,22 +2458,22 @@ class TetsInspectionCreateController extends TestInspectController {
         }
     }
 
-    getWorkOrder() {
+    getWorkOrder(): void {
         if ((this.dataObject.startingSerial && this.dataObject.snSetup.snUniqueOrSnPn == 'S') || (this.dataObject.startingSerial && this.dataObject.partNumber)) {
-            let params = {
+            let params: TestInspectSerialRequestDTO = {
                 'serialNumber': this.dataObject.startingSerial,
                 'partNumber':   this.dataObject.partNumber,
                 'businessUnit': this.userData.businessUnit
             };
-            this.dataService.getTestInspectSerialAssign(params)
-                .then(results => {
-                    let data = results.data;
+            this.testInspectCreateService.getTestInspectSerialAssign(params)
+                .subscribe(results => {
+                    let data = results;
                     if (data.message) {
                         this.warningMessage = data.message;
-                        angular.element('#warningMess').modal('show');
+                        showModal('#warningMess');
                     } else if (!data.gSerialAssign || !data.gWorkOrders) {
                         this.validationWarningMessage = "No valid Work Order found for matching Serial Number and Part Number";
-                        angular.element("#validationWarningMess").modal("show");
+                        showModal("#validationWarningMess");
                     } else {
                         this.workOrder = data.gWorkOrders;
                         this.dataObject.workOrder = data.gWorkOrders.workOrder;
@@ -2116,28 +2487,25 @@ class TetsInspectionCreateController extends TestInspectController {
         }
     }
 
-    openOperationFindForm() {
+    openOperationFindForm(): void {
         if (this.dataObject.workOrder) {
             this.openWorkOrderOperationStepFindForm();
         } else {
             this.openOperationCodeFindForm();
         }
     }
+    
+    openOperationCodeFindForm (): void {
+        this.operationFindFormParams = {
+            appliesTo: ["APPLIES_TO_ROUTING"],
+        };
 
-    openOperationCodeFindForm() {
-        this.findFormLoaded.operationFindForm = true;
-        this.timeout(() => {
-            let findFormParams = {};
-            findFormParams.appliesTo = [ "APPLIES_TO_ROUTING" ];
-            openOperationFindForm(this, findFormParams);
-            this.timeout(() => {
-                angular.element("#OperationFind").modal("show");
-            }, 0);
-        }, 0);
+        this.operationFindForm.loadComponent().then(element => {
+            element.showFindForm();
+        });
     }
 
-    selectOperationFind(selectRow) {
-        angular.element("#OperationFind").modal("hide");
+    selectOperationFind(selectRow): void {
         if (selectRow && selectRow.length > 0) {
             if (selectRow[0].appliesToRouting == 'T') {
                 this.dataObject.operationCode = selectRow[0].operationCode;
@@ -2148,27 +2516,24 @@ class TetsInspectionCreateController extends TestInspectController {
         }
     }
 
-    openWorkOrderOperationStepFindForm() {
+    openWorkOrderOperationStepFindForm(): void {
         if (this.dataObject.workOrder) {
-            this.findFormLoaded.workOrderOperationStepsFindForm = true;
-            this.timeout(() => {
-                angular.element('#workOrderOperationStepsQuery').modal('show');
-                let lookUpParams = {
-                    'workOrder': this.dataObject.workOrder
-                };
-                openWorkOrderOperationStepsFindForm(this, false, lookUpParams);
-            }, 0);
+            this.lookUpParams = {
+                'workOrder': this.dataObject.workOrder
+            };
+            this.workOrderOperationStepFind.loadComponent().then(element => {
+                element.showFindForm(this.lookUpParams);
+            });
         }
     }
 
-    workOrderOperationStepsFindFormGridClickOK(selectedData) {
-        angular.element('#workOrderOperationStepsQuery').modal('hide');
+    workOrderOperationStepsGridClickOK(selectedData): void {
         if (selectedData && selectedData.length > 0) {
-            let params = {
+            let params: OperationCodeRequestDTO = {
                 "operation":    selectedData[0].operationCode,
                 "businessUnit": this.userData.businessUnit
             };
-            this.dataService.getOperation(params).then(result => result.data).then(data => {
+            this.testInspectCreateService.getOperation(params).subscribe(data => {
                 if (data && !data.message) {
                     if (data.appliesToRouting == 'T') {
                         let selectedOperation = selectedData[0];
@@ -2184,33 +2549,33 @@ class TetsInspectionCreateController extends TestInspectController {
         }
     }
 
-    operationCodeBlurred () {
+    operationCodeBlurred (): void {
         if (this.dataObject.operationCode) {
-            let params = {
+            let params: OperationCodeRequestDTO = {
                 "operation":    this.dataObject.operationCode,
                 "businessUnit": this.userData.businessUnit
             };
-            this.dataService.getOperation(params).then(result => result.data).then(data => {
+            this.testInspectCreateService.getOperation(params).subscribe(data => {
                 if (data && !data.message) {
                     if (data.appliesToRouting == 'T') {
                         this.getDefectCodeList();
                     } else {
                         this.messageDialogBoxService.show(this.getVariMessage('OP_NOT_APPLICABLE_TO_SERIALIZED_TEST_INSPECTION'), this.enums.MESSAGE_DIALOG_BOX.OK).then(choice => {
-                            this.timeout(() => {
-                                $('#operationCode').focus();
+                            setTimeout(() => {
+                                this.doFocus("operationCode");
                             }, 100);
                         });
                     }
                 } else if (data && data.message) {
                     this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK).then(choice => {
-                        this.timeout(() => {
-                            $('#operationCode').focus();
+                        setTimeout(() => {
+                            this.doFocus("operationCode");
                         }, 100);
                     });
                 } else {
                     this.messageDialogBoxService.show(this.getVariMessage('ENTER_VALID_OPERATION'), this.enums.MESSAGE_DIALOG_BOX.OK).then(choice => {
-                        this.timeout(() => {
-                            $('#operationCode').focus();
+                        setTimeout(() => {
+                            this.doFocus("operationCode");
                         }, 100);
                     });
                 }
@@ -2218,15 +2583,13 @@ class TetsInspectionCreateController extends TestInspectController {
         }
     }
 
-    openPartFindForm () {
-        this.findFormLoaded.partNumberFindForm = true;
-        this.timeout(() => {
-            openPartNumberFindForm( this, true );
-        }, 0);
+    openPartFindForm(): void {
+        this.partNumberFindFormComponent.loadComponent().then(component => {
+            component.showFindForm();
+        });
     }
 
-    partNumberFindFormGridClickOK ( rowData ) {
-        angular.element( '#partNumberQuery' ).modal( 'hide' );
+    partNumberFindFormGridClickOK ( rowData: PartNumberFindFormEvent ) {
         if (rowData && rowData[0] && rowData[0].partNumber &&  rowData[0].partNumber !== this.lastPartNumber) {
             this.dataObject.partNumber = rowData[0].partNumber;
             this.dataObject.itemMasterPartRev = rowData[0].partRevision;
@@ -2235,54 +2598,54 @@ class TetsInspectionCreateController extends TestInspectController {
         }
     }
 
-    getPartNumber() {
+    getPartNumber(): void {
         if (this.dataObject.partNumber) {
-            let params = {
+            let params: FindPartNumberRequestDTO = {
                 "businessUnit": this.userData.businessUnit,
                 "altMfgPart":   null,
                 "isTypeAhead":  false,
                 "partNumber":   this.dataObject.partNumber
             };
-            this.dataService.getPartNumberList(params)
-                .then(data => {
-                    if (data.data.message) {
-                        this.validationWarningMessage = data.data.message;
+            this.testInspectCreateService.getPartNumberList(params)
+                .subscribe(data => {
+                    if (data.message) {
+                        this.validationWarningMessage = data.message;
                         this.dataObject.partNumber = null;
-                        angular.element('#validationWarningMess').modal('show');
+                        showModal('#validationWarningMess');
                     } else {
-                        this.partNumberList = data.data.gItemMasterList;
+                        this.partNumberList = data.gItemMasterList;
                         this.populatePartNumberFields();
                     }
                 });
         }
     }
 
-    validateWorkOrder() {
+    validateWorkOrder(): void {
         if (this.dataObject.workOrder) {
-            let params = {
+            let params: SfeFindWorkOrderListRequestDTO = {
                 "businessUnit": this.userData.businessUnit,
                 "workOrder":    this.dataObject.workOrder
             };
-            this.dataService.findWorkOrderList(params)
-                .then(data => {
-                    if (data.data.message) {
-                        this.validationWarningMessage =  this.getVariMessage(data.data.message);
+            this.testInspectCreateService.findWorkOrderList(params)
+                .subscribe(data => {
+                    if (data.message) {
+                        this.validationWarningMessage =  this.getVariMessage(data.message);
                         this.dataObject.workOrder = null;
-                        angular.element('#validationWarningMess').modal('show');
+                        showModal('#validationWarningMess');
                     } else {
-                        this.workOrderList = data.data.list;
+                        this.workOrderList = data.list;
                         this.populateWorkOrderFields();
                     }
                 });
         }
     }
 
-    populateWorkOrderFields() {
+    populateWorkOrderFields(): void {
         let workOrderRecord = this.workOrderList.find( record =>  record.workOrder === this.dataObject.workOrder);
         if (!workOrderRecord) {
             this.validationWarningMessage = this.vari[0].WORK_ORDER_NOT_FOUND;
             this.dataObject.workOrder = null;
-            angular.element('#validationWarningMess').modal('show');
+            showModal('#validationWarningMess');
         } else {
             this.dataObject.workOrderpartRevision = workOrderRecord.partRevision;
             this.workOrder = workOrderRecord;
@@ -2295,36 +2658,47 @@ class TetsInspectionCreateController extends TestInspectController {
         }
     }
 
-    validateInspQty() {
+    validateInspQty(): void {
         if (this.workOrder && this.dataObject.inspQty > this.workOrder.orderQty) {
             this.warningMessage = this.vari[0].INSP_QTY_GREATER_THAN_WO_QTY;
-            angular.element('#warningMess').modal('show');
+            showModal('#warningMess');
             this.dataObject.inspQty = this.workOrder.orderQty;
         }
     }
 
-    populatePartNumberFields() {
+    populatePartNumberFields(): void {
         let partNumberRecord = this.partNumberList.find(record => record.partNumber === this.dataObject.partNumber);
         if (!partNumberRecord) {
             this.validationWarningMessage = this.vari[0].RECORD_NOT_FOUND;
             this.dataObject.partNumber = null;
-            angular.element('#validationWarningMess').modal('show');
+            showModal('#validationWarningMess');
         } else {
             this.dataObject.itemMasterPartRev = partNumberRecord.partRevision;
             this.getWorkOrder();
         }
     }
 
-    openWorkCenterFindFormModal() {
-        this.findFormLoaded.workCenterFindForm = true;
-        this.timeout(() => {
-            openWorkCenterFindForm(this);
-        }, 0);
+    openAssetNumberFindForm(): void {
+        this.assetNumberFindFormComponent.loadComponent().then(component => {
+            component.showFindForm();
+        });
     }
 
-    workCenterFindFormGridClickOK(selectedRow) {
-        if (selectedRow && selectedRow.workCenter) {
-            this.dataObject.workCenter = selectedRow.workCenter;
+    assetNumberFindFormGridClickOK(rows: AssetNumberFindFormResponseType): void {
+        if (rows.selectedRows && rows.selectedRows.length > 0) {
+            this.toolNumEntry.toolNum = rows.selectedRows[0].toolNum;
+        }
+    }
+
+    openWorkCenterFindFormModal (): void {
+        this.workCenterFindFormComponent.loadComponent().then(component => {
+            component.showFindForm();
+        });
+    }
+
+    workCenterFindFormGridClickOK(selectedRows: WorkCenterFindFormEvent): void {
+        if (selectedRows && selectedRows[0].workCenter) {
+            this.dataObject.workCenter = selectedRows[0].workCenter;
         }
     }
 
@@ -2377,53 +2751,64 @@ class TetsInspectionCreateController extends TestInspectController {
     //     }
     // }
 
-    clickSubmitSNBeforeValidation() {
+    clickSubmitSNBeforeValidation(): void {
         this.checkSerialsForNcHoldStatusWorkflow().then(() => {
             this.clickSubmitSN();
         });
     }
 
-    checkSerialsForNcHoldStatusWorkflow() {
-        let deferred = this.$q.defer();
-        let params = {
-            "workOrder":     this.dataObject.workOrder,
-            "operationCode": this.dataObject.operationCode,
-            "stepOrder":     this.dataObject.stepOrder,
-            "stepOrderSub":  this.dataObject.stepOrderSub,
-            "serialList":    this.assignedSerialNumbers,
-            "moduleType":    "TI",
-            "businessUnit":  this.userData.businessUnit
-        };
-        this.findFormLoaded.ncWorkflowHoldStatusPrompt = true;
-        this.timeout(() => {
-            openNcWorkflowHoldStatusPrompt(this, params, deferred);
-        }, 0);
-        return deferred.promise;
+    checkSerialsForNcHoldStatusWorkflow(): Promise<void> {
+        return new Promise<void>(resolve => {
+            let params: NcWorkflowHoldStatusRequestDTO = {
+                "workOrder":     this.dataObject.workOrder,
+                "operationCode": this.dataObject.operationCode,
+                "stepOrder":     this.dataObject.stepOrder,
+                "stepOrderSub":  this.dataObject.stepOrderSub,
+                "serialList":    this.assignedSerialNumbers,
+                "moduleType":    "TI",
+                "businessUnit":  this.userData.businessUnit
+            };
+            return this.ncWorkFlowStatus.loadComponent().then(element => {
+                return element.openNcWorkflowHoldStatusPrompt(params);
+            });
+        });
     }
 
-    ncWorkFlowHoldStatusPromptOkClicked() {
-        this.timeout(() => {
-            this.findFormLoaded.ncWorkflowHoldStatusPrompt = false;
-        }, 0);
+    viewInfoDrilldown(fieldData: string, caption: string, type: number, fieldData2?: string): void {
+        if (!isNullOrEmpty(fieldData) && type != null) {
+            this.infoDrillDownComponent.loadComponent()
+                .then(element => {
+                    let params: InfoDrilldownRequestDTO = {
+                        "drilldownValue":  fieldData,
+                        "drilldownValue2": fieldData2,
+                        "businessUnit":    this.userData.businessUnit,
+                        "drilldownType":   type
+                    };
+                    element.showInfoDrilldown(caption, params);
+                });
+        }
     }
 
-    cleanup ( eventType, event ) {
+    openUidForm(): void {
+        // Not Implemented. Added for Place holder.
+    }
+
+    cleanup(eventType?: CleanUpEvents, transitionInfo?: StateTransitionInfo) { 
         $log.info( "cleanup eventType =" + eventType );
         var doLogout = true;
         switch ( eventType ) {
             case "stateChange":
                 super.cleanup();
-                $log.info( "goingtostate=", super.getGoingToState() );
                 if (!this.hasCanceledAttachmentBars) {
-                    event.preventDefault();
-                    let goingToState = super.getGoingToState();
-                    let goingToStateParams = super.getGoingToStateParams();
-                    cancelAttachmentBars(this.domain.allAttachmentBarSettings).then(() => {
+                    let goingToState = transitionInfo.goingToState;
+                    let goingToStateParams = transitionInfo.goingToStateParams;
+                    TipAttachmentBarComponent.cancelAttachmentBars(this.domain.allAttachmentBarComponents).then(() => {
                         this.hasCanceledAttachmentBars = true;
-                        this.$state.go(goingToState, goingToStateParams);
+                        this.uiRouter.stateService.go(goingToState, goingToStateParams);
                     });
+                    return false;
                 } else {
-                    this.timeout(() => {
+                    setTimeout(() => {
                         this.hasCanceledAttachmentBars = false;
                     }, 0);
                 }
@@ -2441,8 +2826,6 @@ class TetsInspectionCreateController extends TestInspectController {
                 doLogout = false;
                 break;
         }
-        return doLogout;
+        return true;
     }
 }
-
-export default TetsInspectionCreateController;
