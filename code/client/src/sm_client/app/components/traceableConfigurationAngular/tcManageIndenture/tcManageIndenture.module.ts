@@ -15,8 +15,6 @@ import {TcManageIndentureRiModule} from "./tcManageIndentureRi/tcManageIndenture
 import {TcManageIndentureTiModule} from "./tcManageIndentureTi/tcManageIndentureTi.module";
 import {TcManageIndentureConfigModule} from "./tcManageIndentureConfig/tcManageIndentureConfig.module";
 import {TcManageIndentureRoutingModule} from "./tcManageIndentureRouting/tcManageIndentureRouting.module";
-import {TcManageIndentureLogEventsModule} from "./tcManageIndentureLogEvents/tcManageIndentureLogEvents.module";
-import {TcManageIndentureViewEventModule} from "./tcManageIndentureViewEvent/tcManageIndentureViewEvent.module";
 import {TipNodeViewModule} from "../../tipBasicComponents/tip-node-view/tip-node-view.module";
 import { TipDownloadFileModule } from "../../tipBasicComponents/tip-download-file/tip-download-file.module";
 
@@ -37,8 +35,6 @@ import { TipDownloadFileModule } from "../../tipBasicComponents/tip-download-fil
         TcManageIndentureConfigModule,
         TcManageIndentureRoutingModule,
         TipNodeViewModule,
-        //TcManageIndentureLogEventsModule,
-        //TcManageIndentureViewEventModule,
         UIRouterModule.forChild({
             states: [
                 tcManageIndentureState

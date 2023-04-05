@@ -628,7 +628,7 @@ export class TcManageIndentureConfigComponent extends TcManageIndentureCommmonCo
         ];
     }
 
-    dataModified() {
+    dataModified() : void {
         this.domain.isConfigUpdating = true;
     }
 }
