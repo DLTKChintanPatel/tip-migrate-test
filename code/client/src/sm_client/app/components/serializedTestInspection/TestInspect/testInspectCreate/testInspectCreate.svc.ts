@@ -23,7 +23,6 @@ import { WorkOrderSnOperationsListRequestDTO } from "src/sm_client/app/common/da
 import { firstValueFrom } from "src/sm_client/app/utils/observableUtils";
 import { TestInspectCreateSetupRequestDTO } from "../../../../common/dataservice/dto/testInspectCreateSetupRequestDTO.model";
 import { TestInspectDefectCodeListRequestDTO } from "../../../../common/dataservice/dto/testInspectDefectCodeListRequestDTO.model";
-import { SfeTestInspCreateSetup } from "../../../shopFloorExecution/shopFloorExecution.types";
 import { TipGridColumn } from "../../../tipBasicComponents/grid/grid.types";
 
 @Injectable({

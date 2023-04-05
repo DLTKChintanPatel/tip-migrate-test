@@ -6,6 +6,6 @@ export const testInspectionNcCreateState: Ng2StateDeclaration = {
     url:  '/testinspectnccreate',
     component: SfeTestInspectNcCreateComponent,
     params: {
-      "accessType": null
+      
     },
   };

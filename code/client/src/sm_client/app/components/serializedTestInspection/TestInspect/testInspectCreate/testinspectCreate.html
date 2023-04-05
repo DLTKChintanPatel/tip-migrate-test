@@ -11,11 +11,11 @@
                 <div id="resultFilter">
                     <label class="radio-inline">
                         <input type="radio" name="inlineRadioOptions" id="pass" [(ngModel)]="dataObject.isPass" [disabled]="inspectionViewOnly"
-                               value="true" (click)="resultToggle('Pass')" (focus)="helpModalListener(vari[0].PASS_FAIL_CB, 'Pass_Fail_CB')"> {{vari[0].PASS}}
+                               [value]="true" (click)="resultToggle('Pass')" (focus)="helpModalListener(vari[0].PASS_FAIL_CB, 'Pass_Fail_CB')"> {{vari[0].PASS}}
                     </label>
                     <label class="radio-inline">
                         <input type="radio" name="inlineRadioOptions" id="fail" [(ngModel)]="dataObject.isPass" [disabled]="inspectionViewOnly"
-                               value="false" (click)="resultToggle('Fail')" (focus)="helpModalListener(vari[0].PASS_FAIL_CB, 'Pass_Fail_CB')"> {{vari[0].FAIL}}
+                               [value]="false" (click)="resultToggle('Fail')" (focus)="helpModalListener(vari[0].PASS_FAIL_CB, 'Pass_Fail_CB')"> {{vari[0].FAIL}}
                     </label>
                 </div>
             </div>
@@ -823,10 +823,10 @@
 </div>
 
 <tip-work-order-find-form [lang]="vari[0]" style="z-index: 1070;" *ngIf="workOrderFindFormComponent.componentLoaded" (onOkClicked)="selectWorkOrderFind($event)"></tip-work-order-find-form>
-<tip-asset-number-find-form [lang]="vari[0]" *ngIf="findFormLoaded.assetNumber" (onOkClicked)="assetNumberFindFormGridClickOK($event)"></tip-asset-number-find-form>
+<tip-asset-number-find-form [lang]="vari[0]" *ngIf="assetNumberFindFormComponent.componentLoaded" (onOkClicked)="assetNumberFindFormGridClickOK($event)"></tip-asset-number-find-form>
 <tip-operation-find-form [lang]="vari[0]" [lookupParams]="operationFindFormParams" *ngIf="operationFindForm.componentLoaded" style="z-index: 1090;" (onOkClicked)="selectOperationFind($event)"></tip-operation-find-form>
 <tip-work-order-operation-steps-find-form [lang]="vari[0]" [lookupParams]="lookUpParams" *ngIf="workOrderOperationStepFind.componentLoaded" style="z-index: 1090;" (onOkClicked)="workOrderOperationStepsGridClickOK($event)"></tip-work-order-operation-steps-find-form>
 <tip-part-number-find-form *ngIf="partNumberFindFormComponent.componentLoaded" [lang]="vari[0]" (onOkClicked)="partNumberFindFormGridClickOK($event)"></tip-part-number-find-form>
-<tip-work-center-find-form [lang]="vari[0]" *ngIf="findFormLoaded.workCenter" (onOkClicked)="workCenterFindFormGridClickOK($event)"></tip-work-center-find-form>
+<tip-work-center-find-form [lang]="vari[0]" *ngIf="workCenterFindFormComponent.componentLoaded" (onOkClicked)="workCenterFindFormGridClickOK($event)"></tip-work-center-find-form>
 <nc-work-flow-hold-status-prompt [lang]="vari" *ngIf="ncWorkFlowStatus.componentLoaded"></nc-work-flow-hold-status-prompt>
 <tip-info-drill-down [lang]="vari[0]" *ngIf="infoDrillDownComponent.componentLoaded"></tip-info-drill-down>

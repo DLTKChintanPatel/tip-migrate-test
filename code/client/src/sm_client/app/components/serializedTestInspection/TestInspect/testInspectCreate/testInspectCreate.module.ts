@@ -15,6 +15,7 @@ import { GridModule } from "../../../tipBasicComponents/grid/grid.module";
 import { TipAttachmentBarModule } from "../../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.module";
 import { TipDownloadFileModule } from "../../../tipBasicComponents/tip-download-file/tip-download-file.module";
 import { NcWorkFlowHoldStatusPromptModule } from "../../../tipCommonComponents/nc-work-flow-hold-status-prompt/nc-work-flow-hold-status-prompt.module";
+import { TestInspectionNcCreateModule } from "../testInspectNcCreate/testInspectNcCreate.module";
 import { TestInspectCreateComponent } from "./testInspectCreate.component";
 import { testInspectCreateState } from "./testInspectCreate.state";
 
@@ -35,6 +36,7 @@ import { testInspectCreateState } from "./testInspectCreate.state";
         NcWorkFlowHoldStatusPromptModule,
         DxHtmlEditorModule,
         TipInfoDrilldownModule,
+        TestInspectionNcCreateModule,
         UIRouterModule.forChild({
           states: [
             testInspectCreateState
