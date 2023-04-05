@@ -436,7 +436,7 @@
             </div>
             <div class="row" [hidden]="!showRecordAssetGroupGrid">
                 <div class="col-sm-12">
-                    <tip-grid-angular
+                    <tip-grid-angular #recordAssetGroupsGrid12
                         [gridContainer]="recordAssetGroupsGridContainer"
                         [gridConfig]="recordAssetGroupsGridConfig"
                         [results]="domain.recordAssetGroupsGridData"
@@ -476,7 +476,7 @@
                                 </button>
                             </div>
                             <div class='col-xs-12 margin-btn-rows'>
-                                <tip-grid-angular
+                                <tip-grid-angular #timeLapseEventListGrid
                                     [gridContainer]="timeLapseEventListGridConainer"
                                     [gridConfig]="timeLapseEventListGridConfig"
                                     [results]="timeLapseEventListData"
@@ -551,7 +551,7 @@
                                             </div>
                                             <div class="row margin-btn-rows">
                                                 <div class='col-xs-12'>
-                                                    <tip-grid-angular
+                                                    <tip-grid-angular #invItemNumberGrid
                                                         [gridContainer]="invItemNumberGridContainer"
                                                         [gridConfig]="invItemNumberGridConfig"
                                                         [results]="invItemNumberGridData"
@@ -584,7 +584,7 @@
                         </div>
                         <div class="row margin-btn-rows">
                             <div class='col-xs-12'>
-                                <tip-grid-angular
+                                <tip-grid-angular #customDataCalcGrid
                                     [gridContainer]="customDataCalcGridContainer"
                                     [gridConfig]="customDataCalcGridConfig"
                                     [results]="domain.customDataCalcGridData"
@@ -598,7 +598,7 @@
                     </div>
                 </div>
                 <div class="row equal-margin" *ngIf="selectedElementType?.id != 'spcDataEntry' && segmentRecord?.dataCaptureLevel == 'P'">
-                    <tip-grid-angular
+                    <tip-grid-angular #pieceLevelDataCaptureGrid
                         [gridContainer]="pieceLevelDataCaptureGridContainer"
                         [gridConfig]="pieceLevelElementsGridConfig"
                         [results]="pieceLevelElementsGridData"
@@ -697,7 +697,7 @@
                 {{vari[0].AUDIT_TRAIL}}
             </div>
             <div class="modal-body">
-                <tip-grid-angular
+                <tip-grid-angular #dataSegmentHistoryGrid
                     [gridContainer]="dataSegmentHistoryGridContainer"
                     [gridConfig]="dataSegmentHistoryGridConfig"
                     [results]="dataSegmentHistoryData"
