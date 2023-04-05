@@ -152,6 +152,7 @@ import { TraceableConfigurationModule } from "./traceableConfigurationAngular/tr
 import { SupplierMasterModule } from "./supplierMaster/supplierMaster.module";
 import { DocumentViewerModule } from "./documentViewer/documentViewer.module";
 import { UnauthorizedDocumentViewerModule } from "./unAuthorized/dmViewer/dmViewer.module";
+import { TmPersonnelToSkillRelationModule } from "./trainingManagement/tmProcess/tmPersonnelToSkillRelation/tmPersonnelToSkillRelation.module";
 
 import { GtProcessModule } from "./gtProcess/gtProcess.module";
 @NgModule({
@@ -308,6 +309,7 @@ import { GtProcessModule } from "./gtProcess/gtProcess.module";
   SourceInspectionModule,
     LogEventsModule,
     GtMasterModule,
+    TmPersonnelToSkillRelationModule,
     TraceableConfigurationModule,
     SupplierCategoryModule,
     SupplierMasterModule,

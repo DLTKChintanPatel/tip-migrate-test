@@ -627,6 +627,10 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
     TM_JOB_TO_SKILL_RELATION_GRID_CONTAINER = 'tmJobCodeToSkillRelListGridContainer',
     TM_JOB_TO_SKILL_RELATION_GRID_GENERIC_NAME = 'tmJobCodeToSkillRelListGridGenericName',
 
+    // Tm Personnel To Skill Rel Grid
+    TM_PERSONNEL_TO_SKILL_REL_GRID_CONTAINER = 'tmPersonnelToSkilRelGridContainer',
+    TM_PERSONNEL_TO_SKILL_REL_LIST_GENERIC_NAME = 'tmPersonnelToSkilRelGridGenericName',
+
   // AM Specific Criteria
   AM_SPECIFIC_CRITERIA_LIST_GRID_CONTAINER = "amSpecificCriteriaListGridContainer",
   AM_SPECIFIC_CRITERIA_LIST_GENERIC_NAME = "amSpecificCriteriaList",
@@ -1734,6 +1738,18 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
 
 
   DM_VIEWR_BUSINESS_UNIT_GRID_CONTAINER = "dmViewertBusinessunitListGridContainer",
+
+
+  //Tcm Host Inventory
+  TCM_HOST_INVENTORY_LIST_GRID_CONTAINER = "tcmHostInventoryGridContainer",
+  TCM_HOST_INVENTORY_LIST_GRID_GENERIC_NAME = "tcmHostInventoryGridGenericName",
+
+  // TM > Personnel To Skill Relation
+  TM_TEST_RESULT_GRID_CONTAINER = "tmTestResultListGridContainer",
+  TM_TEST_RESULT_GRID_GENERIC_NAME = "tmTestResultListGenericName",
+  TM_EMP_TO_SKILL_HIST_GRID_CONTAINER = "tmEmpToSkillHistListGridContainer",
+  TM_EMP_TO_SKILL_HIST_GRID_GENERIC_NAME = "tmEmpToSkillHistListGenericName",
+
   // Traceable Configuration Event Type List Grid
   TC_EVENT_TYPE_LIST_GRID_CONTAINER = 'tcEventTypeListGridContainer',
   TC_EVENT_TYPE_LIST_GENERIC_NAME = 'tcEventTypeListGenericName',
