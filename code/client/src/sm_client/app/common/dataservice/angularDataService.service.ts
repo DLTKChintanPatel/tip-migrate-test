@@ -3182,9 +3182,9 @@ export class AngularDataService {
         $log.info('DataService::doGet and parameters: ', [ url, queryData ]);
         this.updateRequests(hideLoadPanel);
         const queryJson = JSON.stringify(queryData);
-        return firstValueFrom(this.http.get<any>(url, {params: queryData})).then((data: any) => {
+        return HTTP.get(this).get(url, queryJson).then(data => {
             this.updateReponses(hideLoadPanel);
-            return data;
+            return data.data;
         }, response => {
             $log.error('Server Request Error: ', response);
             $log.info('response: ', response.statusText);
@@ -3192,10 +3192,9 @@ export class AngularDataService {
                 showModal('#loggedoutMessage') //Modal will redirect user to home.html
             }
             this.updateReponses(hideLoadPanel);
-            return Promise.reject(response);
+            return Q.get(this).reject(response);
         });
     }
-
 
     updateReponses(hideLoadPanel?: boolean) {
         if (this.isUndefinedOrNull(hideLoadPanel) || ( hideLoadPanel == false)) {
