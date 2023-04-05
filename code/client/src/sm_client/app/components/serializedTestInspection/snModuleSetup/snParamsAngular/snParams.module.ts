@@ -12,6 +12,7 @@ import { SnParamsDeviceApprModule } from "./snParamsDeviceAppr/snParamsDeviceApp
 import { SnParamsTestInspectionModule } from "./snParamsTestInspection/snParamsTestInspection.module";
 import { SnParamsOperationRoutesModule } from "./snParamsOperationRoutes/snParamsOperationRoutes.module";
 import { SnParamsCommentsModule } from "./snParamsComments/snParamsComments.module";
+import { UiConfigurationModule } from "./snParamsUiConfig/uiConfiguration.module";
 
 @NgModule({
   imports: [
@@ -30,7 +31,7 @@ import { SnParamsCommentsModule } from "./snParamsComments/snParamsComments.modu
     SnParamsTestInspectionModule,
     SnParamsOperationRoutesModule,
     SnParamsCommentsModule,
-    // SnParamsUiConfigModule,
+    UiConfigurationModule,
   ],
   declarations: [ SnParams ],
   entryComponents: []

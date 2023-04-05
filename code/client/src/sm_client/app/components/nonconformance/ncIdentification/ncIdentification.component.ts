@@ -5352,7 +5352,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
 
     openNcReceiverFindForm(): void {
         this.receiverFindForm.loadComponent().then(element => {
-            element.showFindForm(this);
+            element.showFindForm(this, null, false, this.ncRecord.ncSupplier, this.ncRecord.siteCode)
         });
     }
 
@@ -5854,7 +5854,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
     addNewReceivers(): void {
         hideModal("#associatedReceiverModal");
         this.receiverFindForm.loadComponent().then(element => {
-            element.showFindForm(this);
+            element.showFindForm(this, null, false, this.ncRecord.ncSupplier, this.ncRecord.siteCode)
         });
     }
 
