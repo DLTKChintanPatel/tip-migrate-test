@@ -1,7 +1,7 @@
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild} from "@angular/core";
 import lodash from "lodash";
 import { NcAging } from "src/sm_client/app/common/dataservice/domain/ncAging.model";
-import { NotificationService } from "src/sm_client/app/common/notification/notification.svc";
+import { NotificationService } from "src/sm_client/app/common/notification/notification.service";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import { generateRecordLockInfoMessage } from "src/sm_client/app/utils/recordLockUtils";
 import { GridComponent } from "../../tipBasicComponents/grid/grid.component";
@@ -92,7 +92,7 @@ export class NcActionHistoryComponent extends NonconformanceCommonController imp
         if (this.vari) {
             this.ncActionHistoryGridConfig = this.getActionHistoryGridConfig();
         } else {
-            this.tipSharedService.rootScope.$on('LANGUAGE_READY', () => {
+            this.subscribeToEventQueueService(this.tipSharedService.appDomain, 'LANGUAGE_READY', () => {
                 this.vari = this.tipSharedService.angularDataService.returnLanguage();
                 this.ncActionHistoryGridConfig = this.getActionHistoryGridConfig();
             });

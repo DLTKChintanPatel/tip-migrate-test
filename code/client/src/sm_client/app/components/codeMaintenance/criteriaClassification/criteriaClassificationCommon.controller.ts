@@ -22,7 +22,7 @@ export class CriteriaClassificationCommonController extends BaseComponentControl
         this.criticalityCodeList = ['', 'Major', 'Minor', 'Critical'];
        
 
-        tipSharedService.rootScope.$on('UPDATE_LANG', function (event, arg) {
+        this.subscribeToEventQueueService(tipSharedService.appDomain, 'UPDATE_LANG', ()=> {
             this.vari = this.dataService.returnLanguage();
         });
 

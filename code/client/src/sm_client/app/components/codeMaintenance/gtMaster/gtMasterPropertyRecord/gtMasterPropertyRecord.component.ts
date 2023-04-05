@@ -5,7 +5,7 @@ import { AfterViewInit, Component, OnDestroy, OnInit, QueryList, ViewChild, View
 import { GtMasterPropertyRecordService } from "./gtMasterPropertyRecord.service";
 import { GtMasterService } from "../gtMaster.service";
 import { GtMasterDomain } from "../gtMaster.domain";
-import { NotificationService } from "src/sm_client/app/common/notification/notification.svc";
+import { NotificationService } from "src/sm_client/app/common/notification/notification.service";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import { GtMasterCommonController } from "../gtMasterCommon.controller";
 import { TipUiSortableOptions } from '../../../tipBasicComponents/tip-ui-sortable/tip-ui-sortable.component';
@@ -125,7 +125,7 @@ export class GtMasterPropertyRecordComponent extends GtMasterCommonController im
             this.tipSharedService.uiRouter.stateService.go(this.stateName, {}, { "reload": this.stateName });
         } );
 
-        this.tipSharedService.rootScope.$on( 'LANGUAGE_READY', () => {
+        this.subscribeToEventQueueService(this.tipSharedService.appDomain, 'LANGUAGE_READY', () => {
             this.vari = this.tipSharedService.angularDataService.returnLanguage();
         });
 

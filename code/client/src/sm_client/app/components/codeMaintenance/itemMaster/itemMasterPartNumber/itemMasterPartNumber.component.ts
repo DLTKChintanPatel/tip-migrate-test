@@ -12,7 +12,7 @@ import {GridComponent} from "../../../tipBasicComponents/grid/grid.component";
 import {LazyLoadedChildHelper} from "../../../../sharedTools/LazyLoadedChildHelper";
 import {CustomerPartNumberRelDTO} from "../../../../common/dataservice/dto/customerPartNumberRelDTO.model";
 import {isNullOrEmpty, isNullOrEmptyString, isObjectNullOrEmpty} from "../../../../utils/objectUtils";
-import {MessageDialogBoxAngularService} from "../../../messageDialogBoxAngular/messageDialogBoxAngular.service";
+import MessageDialogBoxService from "../../../messageDialogBox/messageDialogBox.service";
 import {TipUiSortableOptions} from "../../../tipBasicComponents/tip-ui-sortable/tip-ui-sortable.component";
 import {
     TipQaDropDownSelectOptions,
@@ -93,7 +93,7 @@ type keyValueType = {
 })
 export class ItemMasterPartNumber extends ItemMasterCommonController implements OnInit, OnDestroy, AfterViewInit {
     domain: ItemMasterDomain;
-    messageDialogBoxService: MessageDialogBoxAngularService;
+    messageDialogBoxService: MessageDialogBoxService;
     itemMasterPartNumberService: ItemMasterPartNumberService;
 
     isFromUIConfig: boolean;
@@ -224,7 +224,7 @@ export class ItemMasterPartNumber extends ItemMasterCommonController implements 
         super("itemMasterPartNumber", itemMasterDomain, tipSharedService);
         this.itemMasterPartNumberService = itemMasterPartNumberService;
         this.domain = itemMasterDomain;
-        this.messageDialogBoxService = tipSharedService.messageDialogBoxAngularService;
+        this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
         this.stateInfoService = tipSharedService.stateInfoService;
         this.itemmasteruiconfigdomain = itemmasteruiconfigdomain;
         this.acsecuritygroupdomain = acsecuritygroupdomain;
@@ -834,7 +834,7 @@ export class ItemMasterPartNumber extends ItemMasterCommonController implements 
     /**Set screen in view only mode */
     setScreenViewOnly(canEditThisStatus) : void {
         let combinedArrayOfAllSection = [this.generalView, this.revisionView, this.durationView, this.traceView, this.extraView, this.temperatureControlView, this.fleetManagementView, this.adminDrawerView];
-        super.setScreenViewOnly(combinedArrayOfAllSection);
+        uiLayoutUtils.setScreenViewOnly(combinedArrayOfAllSection);
     }
 
     isElementValid(element) : void {
@@ -3384,7 +3384,7 @@ export class ItemMasterPartNumber extends ItemMasterCommonController implements 
                 $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.isDataModified || this.domain.modifiedItemMasterRecord || (this.isFromUIConfig && (this.itemmasteruiconfigdomain.uiConfigEdited || this.acsecuritygroupdomain.isLanguageEdited())) && transitionInfo.goingToState != transitionInfo.leavingState) {
                     let warningMessage = this.vari[0].SAVE_DATA_WARNING;
-                    this.tipSharedService.messageDialogBoxAngularService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                    this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                     return false;
                 } else if (!this.isFromUIConfig) {
                     this.updateDomainItemMasterObjectOnTabChange();

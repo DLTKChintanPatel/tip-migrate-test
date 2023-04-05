@@ -195,13 +195,13 @@ export class QueryBuilderComponent extends BaseComponentController implements On
         if (this.vari) {
             this.buildRelations();
         } else {
-            this.tipSharedService.rootScope.$on('LANGUAGE_READY', () => {
+            this.subscribeToEventQueueService(this.tipSharedService.appDomain, 'LANGUAGE_READY', () => {
                 this.vari = this.dataService.returnLanguage();
                 this.buildRelations();
             });
         }
 
-        this.tipSharedService.rootScope.$on('UPDATE_LANG', () => {
+        this.subscribeToEventQueueService(this.tipSharedService.appDomain, 'UPDATE_LANG', () => {
             this.vari = this.dataService.returnLanguage();
             this.lang = this.vari[0];
             this.buildRelations();

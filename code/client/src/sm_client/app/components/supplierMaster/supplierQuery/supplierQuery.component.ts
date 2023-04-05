@@ -1,5 +1,5 @@
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
-import { NotificationService } from "src/sm_client/app/common/notification/notification.svc";
+import { NotificationService } from "src/sm_client/app/common/notification/notification.service";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import { QueryBuilderConfig, QueryBuilderField, QueryParamsType, QuerySourceType } from "../../tipBasicComponents/query-builder/query-builder.types";
 import { SupplierMasterService } from "../supplierMaster.svc";
@@ -119,12 +119,12 @@ export class SupplierQueryComponent extends SupplierMasterCommonController imple
         if (this.vari) {
             this.smListGridConfig = this.getListGridConfig();
         } else {
-            this.tipSharedService.rootScope.$on('LANGUAGE_READY', () => {
+            this.subscribeToEventQueueService(this.tipSharedService.appDomain, 'LANGUAGE_READY', () => {
                 this.vari = this.dataService.returnLanguage();
                 this.smListGridConfig = this.getListGridConfig();
             });
         }
-        this.tipSharedService.rootScope.$on('UPDATE_LANG', () => {
+        this.subscribeToEventQueueService(this.tipSharedService.appDomain, 'UPDATE_LANG', () => {
             this.vari = this.dataService.returnLanguage();
             this.smListGridConfig = this.getListGridConfig();
         });

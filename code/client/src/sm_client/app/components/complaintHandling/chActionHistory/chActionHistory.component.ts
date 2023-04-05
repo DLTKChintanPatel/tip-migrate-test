@@ -4,7 +4,7 @@ import $log from 'hlog';
 import { ChActionHistoryService } from './chActionHistory.service';
 import { ComplaintHandlingDomain } from '../complaintHandling.domain';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { NotificationService } from 'src/sm_client/app/common/notification/notification.svc';
+import { NotificationService } from 'src/sm_client/app/common/notification/notification.service';
 import { ChTypeDomain } from '../chAdministration/chModuleSetup/chType/chType.domain';
 import { ComplaintHandlingService } from '../complaintHandling.service';
 import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
@@ -93,7 +93,7 @@ export class ChActionHistoryComponent extends ComplaintHandlingCommonController 
             if ( this.vari ) {
                 this.chActionHistoryGridConfig = this.getActionHistoryGridConfig();
             } else {
-                this.tipSharedService.rootScope.$on( 'LANGUAGE_READY', () => {
+                this.subscribeToEventQueueService(this.tipSharedService.appDomain,  'LANGUAGE_READY', () => {
                     this.vari = this.tipSharedService.angularDataService.returnLanguage();
                     this.chActionHistoryGridConfig = this.getActionHistoryGridConfig();
                 } );
@@ -114,9 +114,9 @@ export class ChActionHistoryComponent extends ComplaintHandlingCommonController 
         if ( this.vari ) {
             this.chActionHistoryGridConfig = this.getActionHistoryGridConfig();
         } else {
-            this.tipSharedService.rootScope.$on( 'LANGUAGE_READY', function () {
+            this.subscribeToEventQueueService(this.tipSharedService.appDomain,  'LANGUAGE_READY', ()=> {
                 this.vari = this.tipSharedService.angularDataService.returnLanguage();
-                this.chApprovalsGridConfig = this.getActionHistoryGridConfig();
+                this.chActionHistoryGridConfig = this.getActionHistoryGridConfig();
             } );
         }
         this.subscribeToEventQueueService(this.domain, 'CH_RECORD_CHANGED', () => {

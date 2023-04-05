@@ -30,7 +30,7 @@ export class TaskCodeQuery extends TaskCodeCommonController implements OnInit, O
         this.domain = taskCodeDomain;
         this.messageDialogBoxService = messageDialogBoxService;
 
-        tipSharedService.rootScope.$on( 'RECORD_CHANGED', function ( event, arg ) {
+        this.subscribeToEventQueueService(tipSharedService.appDomain, 'RECORD_CHANGED', ()=> {
             $log.info( 'recordChanged' );
         } );
     }

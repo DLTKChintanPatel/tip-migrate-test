@@ -2,7 +2,7 @@
 'use strict';
 
 import { Component, OnDestroy, OnInit, ViewChild, AfterViewInit } from '@angular/core';
-import { NotificationService } from '../../common/notification/notification.svc';
+import { NotificationService } from '../../common/notification/notification.service';
 import { TipSharedService } from '../../sharedTools/tipSharedService.service';
 import NonconformanceDomain from './nonconformance.domain';
 import NonconformanceService from './nonconformance.service';
@@ -268,7 +268,7 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
         }
 
         this.partNumberMRUValues = this.tipSharedService.dataService.getMRUList("partNumberMRU");
-		this.tipSharedService.rootScope.$on('UPDATE_LANG', () => {
+		this.subscribeToEventQueueService(this.tipSharedService.appDomain, 'UPDATE_LANG', () => {
             this.vari = this.tipSharedService.angularDataService.returnLanguage();
         });
 		this.subscribeToEventQueueService(this.domain, "CUSTOM_DATE_TIME_MODIFIED", () => {
@@ -288,11 +288,11 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
             this.domain.clearProcessReportTypeLists();
         }
 
-        this.tipSharedService.rootScope.$on('UPDATE_LANG', () => {
+        this.subscribeToEventQueueService(this.tipSharedService.appDomain, 'UPDATE_LANG', () => {
             this.vari = this.tipSharedService.angularDataService.returnLanguage();
         });
 
-        this.tipSharedService.rootScope.$on('CUSTOM_DATE_TIME_MODIFIED', () => {
+        this.subscribeToEventQueueService(this.tipSharedService.appDomain, 'CUSTOM_DATE_TIME_MODIFIED', () => {
             this.dataModified();
         });
     }

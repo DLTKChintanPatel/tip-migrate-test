@@ -13,13 +13,13 @@ import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService
 import { QueryBuilderConfig, QueryBuilderField, QueryBuilderQueryType, QueryParamsType } from '../../tipBasicComponents/query-builder/query-builder.types';
 import { triStateCheckBoxToggled } from 'src/sm_client/app/utils/dxUtils/dxCheckboxUtils';
 import { UIRouter } from '@uirouter/core';
-import { MessageDialogBoxAngularService } from '../../messageDialogBoxAngular/messageDialogBoxAngular.service';
+import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
 import { ReceivingInspectionCommonController } from '../receivingInspectionCommonController';
 import { ReceivingInspectionService } from '../receivingInspection.service';
 import { ReceivingInspectionDomain } from '../receivingInspection.domain';
 import DataSource from 'devextreme/data/data_source';
 import { ReceivingInspectionListService } from './receivingInspectionList.service';
-import { NotificationService } from 'src/sm_client/app/common/notification/notification.svc';
+import { NotificationService } from 'src/sm_client/app/common/notification/notification.service';
 import { TipPivotGridConfig } from '../../tipBasicComponents/tip-pivot-grid/tip-pivot-grid.types';
 import { TipPivotGridHelper } from '../../tipBasicComponents/tip-pivot-grid/tip-pivot-grid-helper';
 import PivotGridDataSource from 'devextreme/ui/pivot_grid/data_source';
@@ -42,7 +42,7 @@ export class ReceivingInspectionList extends ReceivingInspectionCommonController
     savedQuery: QueryBuilderQueryType;
     qfQuery: QueryBuilderQueryType;
     angularDataService: AngularDataService;
-    messageDialogBoxService: MessageDialogBoxAngularService;
+    messageDialogBoxService: MessageDialogBoxService;
     stateInfoService: StateInfoService;
     addCol: {[key: string]: QueryBuilderField;};
     queryArg: QueryBuilderConfig;
@@ -83,7 +83,7 @@ export class ReceivingInspectionList extends ReceivingInspectionCommonController
 		super('receivingInspectionList', receivingInspectionService, domain, notificationService, tipSharedService, true);
 
         this.angularDataService = tipSharedService.angularDataService;
-        this.messageDialogBoxService = tipSharedService.messageDialogBoxAngularService;
+        this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
         this.uiRouter = tipSharedService.uiRouter;
         this.stateInfoService = tipSharedService.stateInfoService;
     }

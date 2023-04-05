@@ -4,7 +4,7 @@ import lodash from 'lodash';
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
 import { GtMasterCommonController } from "../gtMasterCommon.controller";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
-import { NotificationService } from "src/sm_client/app/common/notification/notification.svc";
+import { NotificationService } from "src/sm_client/app/common/notification/notification.service";
 import { GtMasterService } from "../gtMaster.service";
 import { GtMasterDomain } from "../gtMaster.domain";
 import { GtMasterTestStationService } from "./gtMasterTestStation.service";
@@ -692,7 +692,7 @@ export class GtMasterTestStationComponent extends GtMasterCommonController imple
             this.LocationGridkey = dataGrid.getKeyByRowIndex(rowIndex);
             this.setSubToolNumData(this.assetNumberList[index]);
         } else {
-            this.tipSharedService.messageDialogBoxAngularService.show(this.getVariMessage("PLEASE_ENTER_A_VALID_ASSET_NUMBER"), this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
+            this.tipSharedService.messageDialogBoxService.show(this.getVariMessage("PLEASE_ENTER_A_VALID_ASSET_NUMBER"), this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
                 dataGrid.focus(cellElement);
                 dataGrid.editCell(rowIndex, "subToolNum");
             });

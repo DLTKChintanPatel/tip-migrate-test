@@ -23,7 +23,7 @@ import critRecMeasurementsPopUp  from '../../common/critRecMeasurementsPopUp/cri
 import critAssetUsageEntry  from '../../common/critAssetUsageEntry/critAssetUsageEntry';
 
 let ipInspectInspect = angular.module('ipinspectinspect', [
-    'ui.router', 'dx', 'ngSanitize', 'app.common', 'grid', 'commoncriteriafindform', 'memotextfindform', 'infodrilldownform', skillValidation.name, assetNumberFindForm.name,
+    'ui.router', 'dx', 'ngSanitize', 'app.common', 'grid', 'commoncriteriafindform', 'memotextfindform', infoDrilldownForm.name, skillValidation.name, assetNumberFindForm.name,
     messageDialogBox.name, skillLevelOverride.name, critRecMeasurementsPopUp.name, critAssetUsageEntry.name
 ])
     .config(($stateProvider, $urlRouterProvider)=>{

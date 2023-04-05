@@ -1,6 +1,5 @@
 import {AfterViewInit, Component, ElementRef, EventEmitter, Input, OnInit, Output, ViewChild} from '@angular/core';
 import {TipGridColumn, TipGridConfig} from '../../tipBasicComponents/grid/grid.types';
-import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
 import Enums from '../../common/enums';
 import {AngularDataService} from '../../../common/dataservice/angularDataService.service';
 import {GridComponent, gridDoubleClick} from "../../tipBasicComponents/grid/grid.component";
@@ -36,7 +35,7 @@ import {Nonconform} from "../../../common/dataservice/domain/nonconform.model";
 import {ChSerialEvaluation} from "../../../common/dataservice/domain/chSerialEvaluation.model";
 import { ChEvaluationDTO } from 'src/sm_client/app/common/dataservice/dto/chEvaluationDTO.model';
 import { ExtendedChRecordType } from '../../complaintHandling/complaintHandlingCommon.controller';
-import {MessageDialogBoxAngularService} from "../../messageDialogBoxAngular/messageDialogBoxAngular.service";
+import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
 
 export type LinkedNcCreationParams = {
     parentLines?: LinkedNcCreationLineLetterType[];
@@ -130,7 +129,7 @@ export class TipLinkedNcCreationPromptComponent implements OnInit, AfterViewInit
 
     angularDataService: AngularDataService;
     userData: any;
-    messageDialogBoxService: MessageDialogBoxAngularService;
+    messageDialogBoxService: MessageDialogBoxService;
     uiRouter: UIRouter;
     stateInfoService: StateInfoService;
     currentStateName: string;
@@ -184,7 +183,7 @@ export class TipLinkedNcCreationPromptComponent implements OnInit, AfterViewInit
 
 	constructor(tipSharedService: TipSharedService) {
         this.userData = tipSharedService.dataService.getUser().getUserData();
-        this.messageDialogBoxService = tipSharedService.messageDialogBoxAngularService;
+        this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
         this.angularDataService = tipSharedService.angularDataService;
         this.uiRouter = tipSharedService.uiRouter;
         this.stateInfoService = tipSharedService.stateInfoService;

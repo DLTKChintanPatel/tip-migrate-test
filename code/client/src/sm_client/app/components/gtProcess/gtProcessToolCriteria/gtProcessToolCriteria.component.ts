@@ -27,14 +27,14 @@ import { CommonCriteriaFindFormComponent, CommonCriteriaFindFormEvent } from '..
 import { AssetNumberFindFormComponent, AssetNumberFindFormResponseType } from '../../common/findFormAngular/assetNumberFindForm/assetNumberFindForm.component';
 import { TipSkillValidationComponent } from '../../common/tipSkillValidation/tipSkillValidation.component';
 import { TipSkillLevelOverrideComponent } from '../../common/tipSkillLevelOverride/tipSkillLevelOverride.component';
-import { MessageDialogBoxAngularService } from '../../messageDialogBoxAngular/messageDialogBoxAngular.service';
+import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
 import { DxHtmlEditorComponent } from 'devextreme-angular';
 import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent } from 'src/sm_client/app/utils/dxUtils/dxHtmlUtils';
 import { hideModal, showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
 import { DeleteGtProcessRowRequestDTO } from 'src/sm_client/app/common/dataservice/dto/deleteGtProcessRowRequestDTO.model';
 import { CleanUpEvents, StateTransitionInfo } from '../../baseComponent.controller';
 import { TipAuditTrailComponent } from '../../tipProcessComponents/tip-audit-trail/tip-audit-trail.component';
-import { NotificationService } from 'src/sm_client/app/common/notification/notification.svc';
+import { NotificationService } from 'src/sm_client/app/common/notification/notification.service';
 import { firstValueFrom } from 'src/sm_client/app/utils/observableUtils';
 import { gtToolCriteriaDTO } from 'src/sm_client/app/common/dataservice/dto/gtToolCriteriaDTO.model';
 import { GtResultToolUsage } from 'src/sm_client/app/common/dataservice/domain/gtResultToolUsage.model';
@@ -52,7 +52,7 @@ export class GtProcessToolCriteria extends GtProcessCommonController implements 
     dataService: DataService;
     vari: any[];
     domain: GtProcessDomain;
-    messageDialogBoxService: MessageDialogBoxAngularService;
+    messageDialogBoxService: MessageDialogBoxService;
     uiRouter: UIRouter;
     
 
@@ -148,7 +148,7 @@ export class GtProcessToolCriteria extends GtProcessCommonController implements 
         this.gtProcessToolCriteriaService = gtProcessToolCriteriaService;
         this.dataService = tipSharedService.dataService;
         this.domain = gtProcessDomain;
-        this.messageDialogBoxService = tipSharedService.messageDialogBoxAngularService;
+        this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
         this.uiRouter = tipSharedService.uiRouter;
         this.vari = this.dataService.languageObject;
     }

@@ -23,7 +23,7 @@ import { uiLayoutUtils } from 'src/sm_client/app/utils/uiLayoutUtils';
 import { dateToFrmtDateDetailed} from 'src/sm_client/app/utils/dateUtils';
 import { TipUiSortableOptions } from '../../tipBasicComponents/tip-ui-sortable/tip-ui-sortable.component';
 import { hideModal, showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
-import { MessageDialogBoxAngularService } from '../../messageDialogBoxAngular/messageDialogBoxAngular.service';
+import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
 import { SrReceiver } from 'src/sm_client/app/common/dataservice/domain/srReceiver.model';
 
 @Component({
@@ -32,7 +32,7 @@ import { SrReceiver } from 'src/sm_client/app/common/dataservice/domain/srReceiv
 })
 export class RiMaintenanceDateDetail extends RiMaintenanceCommonController implements OnInit, OnDestroy, AfterViewInit {
     angularDataService: AngularDataService;
-    messageDialogBoxAngularService: MessageDialogBoxAngularService;
+    messageDialogBoxService: MessageDialogBoxService;
     stateInfoService: StateInfoService;
     uiRouter: UIRouter;
     @ViewChild(GridComponent) dataGrid: GridComponent;
@@ -71,7 +71,7 @@ export class RiMaintenanceDateDetail extends RiMaintenanceCommonController imple
 		super('riMaintenanceDateDetail', receivingMaintenanceService, domain, tipSharedService);
 
         this.angularDataService = tipSharedService.angularDataService;
-        this.messageDialogBoxAngularService = tipSharedService.messageDialogBoxAngularService;
+        this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
         this.uiRouter = tipSharedService.uiRouter;
         this.stateInfoService = tipSharedService.stateInfoService;
     }
@@ -541,7 +541,7 @@ export class RiMaintenanceDateDetail extends RiMaintenanceCommonController imple
                 showModal(this.deleteCommentsModal.nativeElement);
                 return;
             }
-            this.messageDialogBoxAngularService.show(this.vari[0].DELETE_RECORD_CONFIRM, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
+            this.messageDialogBoxService.show(this.vari[0].DELETE_RECORD_CONFIRM, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                     let params = {
                         "srReceiverRecord": this.currentSelectedDateDetail,
@@ -638,7 +638,7 @@ export class RiMaintenanceDateDetail extends RiMaintenanceCommonController imple
             };
             this.riMaintenanceDateDetailService.saveRiComment(params).subscribe(data => {
                 if (data.message) {
-                    this.messageDialogBoxAngularService.show(this.vari[0][data.message] ? this.vari[0][data.message] : data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
+                    this.messageDialogBoxService.show(this.vari[0][data.message] ? this.vari[0][data.message] : data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
                     this.domain.riCommentOld = this.domain.modifiedRiIdentRec.riRecord.riComment;
                     this.domain.modifiedRiIdentRec.riRecord.auditCommentsMtsn = data.auditCommentsMtsn;
@@ -660,7 +660,7 @@ export class RiMaintenanceDateDetail extends RiMaintenanceCommonController imple
         this.getUsedLotQty();
         if (this.usedLotQty > this.domain.modifiedRiIdentRec.riRecord.lotQty) {
             this.warningMessage = this.vari[0].LOT_QUANTITY_SUM_WARNING;
-            this.messageDialogBoxAngularService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+            this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
             return true;
         }
     }
@@ -675,7 +675,7 @@ export class RiMaintenanceDateDetail extends RiMaintenanceCommonController imple
     }
 
     handleSaveError(message) {
-        this.messageDialogBoxAngularService.show(this.vari[0][message] ? this.vari[0][message] : message, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
+        this.messageDialogBoxService.show(this.vari[0][message] ? this.vari[0][message] : message, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
             if (message == 'PLEASE_ENTER_A_DATE_SCHEDULED_BEFORE_CONTINUING') {
                 this.editCellInCurrentRow('scheduleDate');
             } else if (message == 'PLEASE_ENTER_A_DATE_ORIGINALLY_PROMISED_BEFORE_CONTINUING') {

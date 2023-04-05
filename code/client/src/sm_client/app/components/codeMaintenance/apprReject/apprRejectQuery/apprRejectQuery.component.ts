@@ -30,7 +30,7 @@ export class ApprRejectQuery extends ApprRejectCommonController implements OnIni
         this.messageDialogBoxService = messageDialogBoxService;
 
 
-        tipSharedService.rootScope.$on( 'RECORD_CHANGED', function ( event, arg ) {
+        this.subscribeToEventQueueService(tipSharedService.appDomain, 'RECORD_CHANGED', ()=> {
             $log.info( 'recordChanged' );
         } );
     }

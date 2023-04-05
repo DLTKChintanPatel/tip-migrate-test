@@ -7,7 +7,7 @@ import { FmeListService } from "./fmeList.service";
 import { FailureModeEffectsDomain } from "../failureModeEffects.domain";
 import { FailureModeEffectsService } from "../failureModeEffects.service";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
-import { NotificationService } from "src/sm_client/app/common/notification/notification.svc";
+import { NotificationService } from "src/sm_client/app/common/notification/notification.service";
 import { QueryBuilderConfig, QueryBuilderField, QueryBuilderQueryType, QueryParamsType } from '../../tipBasicComponents/query-builder/query-builder.types';
 import { TipGridConfig } from '../../tipBasicComponents/grid/grid.types';
 import DataSource from 'devextreme/data/data_source';
@@ -116,7 +116,7 @@ export class FmeListComponent extends FailureModeEffectsCommonController impleme
         if ( this.vari ) {
             this.fmeListGridConfig = this.getListGridConfig(this.vari);
         } else {
-            this.tipSharedService.rootScope.$on( 'LANGUAGE_READY', () => {
+            this.subscribeToEventQueueService(this.tipSharedService.appDomain, 'LANGUAGE_READY', () => {
                 this.vari = this.tipSharedService.angularDataService.returnLanguage();
                 this.fmeListGridConfig = this.getListGridConfig(this.vari);
             } );

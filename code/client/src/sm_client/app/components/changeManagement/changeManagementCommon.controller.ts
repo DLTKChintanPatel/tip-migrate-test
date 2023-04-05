@@ -9,7 +9,7 @@ import { ElementSpecificDataDTO } from "../../common/dataservice/dto/elementSpec
 import { EnableCustomDataCaptureRequestDTO } from "../../common/dataservice/dto/enableCustomDataCaptureRequestDTO.model";
 import { RecordLockingRequestDTO } from "../../common/dataservice/dto/recordLockingRequestDTO.model";
 import { RecordLockStatusDTO } from "../../common/dataservice/dto/recordLockStatusDTO.model";
-import { NotificationService } from "../../common/notification/notification.svc";
+import { NotificationService } from "../../common/notification/notification.service";
 import { TipSharedService } from "../../sharedTools/tipSharedService.service";
 import { dateToFrmtDateDetailedWithoutAmPm, frmtDateToDate } from "../../utils/dateUtils";
 import { showModal } from "../../utils/htmlComponentUtils";
@@ -82,7 +82,7 @@ export class ChangemanagementCommonController extends BaseComponentController {
     }
     
     isComingFromDifferentScreen(): boolean {
-        return !this.rootScope.previousState.includes('app.changemanagement');
+        return !this.tipSharedService.stateInfoService.getPreviousState().includes('app.changemanagement');
     }
 
     isHeaderScreen(): boolean {
@@ -105,7 +105,7 @@ export class ChangemanagementCommonController extends BaseComponentController {
     }
 
     navigateToIdentification (stateParams = {}, alternateBroadcastMessage : CmDomainEvents = null) {
-        if (objectIsEmpty(stateParams) && this.rootScope.currentState.includes('app.changemanagement.cmidentification')) {
+        if (objectIsEmpty(stateParams) && this.tipSharedService.stateInfoService.getCurrentState().includes('app.changemanagement.cmidentification')) {
             if (alternateBroadcastMessage) {
                 this.domain.dispatchEvent( alternateBroadcastMessage );
             }

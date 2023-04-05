@@ -24,7 +24,7 @@ import { RiSetup } from 'src/sm_client/app/common/dataservice/domain/riSetup.mod
 import { GSampleLevels } from 'src/sm_client/app/common/dataservice/domain/GSampleLevels.model';
 import { GSamplePlans } from 'src/sm_client/app/common/dataservice/domain/GSamplePlans.model';
 import { TipAttachmentBarComponent, TipAttachmentSettings } from '../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
-import { LocalizationService } from 'src/sm_client/app/common/localizationServiceAngular/localizationService';
+import { LocalizationService } from 'src/sm_client/app/common/localizationService/localizationService';
 import { RiPwadmin } from 'src/sm_client/app/common/dataservice/domain/riPwadmin.model';
 import { GAutoLevel } from 'src/sm_client/app/common/dataservice/domain/gAutoLevel.model';
 import { GOperationStatus } from 'src/sm_client/app/common/dataservice/domain/gOperationStatus.model';

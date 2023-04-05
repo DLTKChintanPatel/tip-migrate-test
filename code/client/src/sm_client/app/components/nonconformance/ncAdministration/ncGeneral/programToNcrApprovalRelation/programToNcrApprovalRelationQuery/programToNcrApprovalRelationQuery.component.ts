@@ -11,7 +11,7 @@ import DataService from 'src/sm_client/app/common/dataservice/dataService';
 import BaseComponentController from 'src/sm_client/app/components/baseComponent.controller';
 import { GenericCodeMaintenanceQueryComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQuery.component';
 import { CODE_MAINTENANCE_TABS, MESSAGE_DIALOG_BOX } from 'src/sm_client/app/components/common/enums-angular';
-import { MessageDialogBoxAngularService } from 'src/sm_client/app/components/messageDialogBoxAngular/messageDialogBoxAngular.service';
+import MessageDialogBoxService from 'src/sm_client/app/components/messageDialogBox/messageDialogBox.service';
 import { ProgramFindFormComponent, ProgramFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/programFindForm/programFindForm.component';
 import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
 import { ProgramListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/programListRequestDTO.model';
@@ -27,7 +27,7 @@ export class ProgramToNcrApprovalRelationQuery extends BaseComponentController i
     dataService: DataService;
     vari: any[];
     domain: ProgramToNcrApprovalRelationDomain;
-    messageDialogBoxService: MessageDialogBoxAngularService;
+    messageDialogBoxService: MessageDialogBoxService;
     uiRouter: UIRouter;
     
     programFindForm = new LazyLoadedChildHelper<ProgramFindFormComponent>();
@@ -43,7 +43,7 @@ export class ProgramToNcrApprovalRelationQuery extends BaseComponentController i
         this.programToNcrApprovalRelationQueryService = programToNcrApprovalRelationQueryService;
         this.dataService = tipSharedService.dataService;
         this.domain = programToNcrApprovalRelationDomain;
-        this.messageDialogBoxService = tipSharedService.messageDialogBoxAngularService;
+        this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
     }
 
     ngOnInit(): void {

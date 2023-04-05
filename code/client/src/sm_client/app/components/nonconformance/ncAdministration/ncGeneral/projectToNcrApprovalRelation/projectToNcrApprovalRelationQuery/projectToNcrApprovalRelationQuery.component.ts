@@ -15,7 +15,7 @@ import lodash from 'lodash';
 import { ProjectListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/projectListRequestDTO.model';
 import { ProjectFindFormComponent, ProjectFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/projectFindForm/projectFindForm.component';
 import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
-import { MessageDialogBoxAngularService } from 'src/sm_client/app/components/messageDialogBoxAngular/messageDialogBoxAngular.service';
+import MessageDialogBoxService from 'src/sm_client/app/components/messageDialogBox/messageDialogBox.service';
 
 
 @Component({
@@ -27,7 +27,7 @@ export class ProjectToNcrApprovalRelationQuery extends BaseComponentController i
     dataService: DataService;
     vari: any[];
     domain: ProjectToNcrApprovalRelationDomain;
-    messageDialogBoxService: MessageDialogBoxAngularService;
+    messageDialogBoxService: MessageDialogBoxService;
     uiRouter: UIRouter;
     
     projectFindForm = new LazyLoadedChildHelper<ProjectFindFormComponent>();
@@ -43,7 +43,7 @@ export class ProjectToNcrApprovalRelationQuery extends BaseComponentController i
         this.projectToNcrApprovalRelationQueryService = projectToNcrApprovalRelationQueryService;
         this.dataService = tipSharedService.dataService;
         this.domain = projectToNcrApprovalRelationDomain;
-        this.messageDialogBoxService = tipSharedService.messageDialogBoxAngularService;
+        this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
         this.uiRouter = tipSharedService.uiRouter;
     }
 

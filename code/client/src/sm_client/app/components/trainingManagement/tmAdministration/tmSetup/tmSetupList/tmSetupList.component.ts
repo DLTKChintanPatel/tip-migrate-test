@@ -80,7 +80,7 @@ export class TmSetupList extends TmSetupCommonController implements OnInit, OnDe
             this.domain.setCurrentRecordIndex.bind(this.domain),
         );
 
-        if (this.domain.originalGridData && this.domain.originalGridData.length > 0 && this.tipSharedService.rootScope.previousState.includes("tmsetup")) {
+        if (this.domain.originalGridData && this.domain.originalGridData.length > 0 && this.tipSharedService.stateInfoService.getPreviousState().includes("tmsetup")) {
             this.listGridData = this.domain.originalGridData;
             this.gridDataSource.refreshMapSource();
             this.gridListConfig = this.getListGridConfigs();

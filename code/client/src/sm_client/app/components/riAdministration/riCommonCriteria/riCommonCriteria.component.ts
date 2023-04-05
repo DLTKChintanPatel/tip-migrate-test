@@ -38,7 +38,7 @@ export class RiCommonCriteria extends RiCommonCriteriaCommonController implement
             this.initLanguage();
         }
         this.domain.requiredToolsList = [];
-		this.tipSharedService.rootScope.$on('LANGUAGE_READY',() => {
+		this.subscribeToEventQueueService(this.tipSharedService.appDomain, 'LANGUAGE_READY', () => {
             this.vari = this.dataService.returnLanguage();
         });
         this.getRiSetup();

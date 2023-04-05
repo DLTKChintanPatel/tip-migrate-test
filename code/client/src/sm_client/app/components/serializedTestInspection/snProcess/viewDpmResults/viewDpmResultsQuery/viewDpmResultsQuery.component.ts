@@ -13,7 +13,7 @@ import { GenericCodeMaintenanceQueryComponent } from 'src/sm_client/app/componen
 import { CODE_MAINTENANCE_TABS, MESSAGE_DIALOG_BOX } from 'src/sm_client/app/components/common/enums-angular';
 import lodash from 'lodash';
 import { dateToFrmtDate } from 'src/sm_client/app/utils/dateUtils';
-import { MessageDialogBoxAngularService } from 'src/sm_client/app/components/messageDialogBoxAngular/messageDialogBoxAngular.service';
+import MessageDialogBoxService from 'src/sm_client/app/components/messageDialogBox/messageDialogBox.service';
 import { PartGroupFindFormComponent, PartGroupFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/partGroupFindForm/partGroupFindForm.component';
 import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
 import { OperationFindFormComponent, OperationFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/operationFindForm/operationFindForm.component';
@@ -29,7 +29,7 @@ export class ViewDpmResultsQuery extends BaseComponentController implements OnIn
     dataService: DataService;
     vari: any[];
     domain: ViewDpmResultsDomain;
-    messageDialogBoxAngularService: MessageDialogBoxAngularService;
+    messageDialogBoxService: MessageDialogBoxService;
     uiRouter: UIRouter;
     partNumberMRUValues: Map<string, string>;
     lookupParams: any;
@@ -58,7 +58,7 @@ export class ViewDpmResultsQuery extends BaseComponentController implements OnIn
         this.viewDpmResultsQueryService = viewDpmResultsQueryService;
         this.dataService = tipSharedService.dataService;
         this.domain = viewDpmResultsDomain;
-        this.messageDialogBoxAngularService = tipSharedService.messageDialogBoxAngularService;
+        this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
         this.uiRouter = tipSharedService.uiRouter;
         this.vari = this.dataService.languageObject;
 
@@ -89,7 +89,7 @@ export class ViewDpmResultsQuery extends BaseComponentController implements OnIn
             this.vari = this.dataService.returnLanguage();
         });
 
-        if (!this.tipSharedService.rootScope.previousState.includes('viewdpmresults')) {
+        if (!this.tipSharedService.stateInfoService.getPreviousState().includes('viewdpmresults')) {
             this.clearScreen();
         }
 
@@ -122,7 +122,7 @@ export class ViewDpmResultsQuery extends BaseComponentController implements OnIn
         this.viewDpmResultsQueryService.getViewDpmResultsQueryResult(params).subscribe(data =>{
             if (data.message && !this.isMessageTypeInfo(data.message, data.messageType)) {
                 this.warningMessage = data.message;
-                this.messageDialogBoxAngularService.show(this.warningMessage, MESSAGE_DIALOG_BOX.OK);
+                this.messageDialogBoxService.show(this.warningMessage, MESSAGE_DIALOG_BOX.OK);
             } else {
                 this.domain.clear();
                 this.domain.originalGridData = data.viewDpmResultsList || [];

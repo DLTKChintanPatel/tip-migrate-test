@@ -34,7 +34,7 @@ export class WorkShift extends WorkShiftCommonController implements OnInit, OnDe
         this.vari = this.dataService.returnLanguage();
         console.log("WorkShift:", this);
 
-		if (!tipSharedService.rootScope.previousState.includes("app.codemaintenance.workshift")) {
+		if (!tipSharedService.stateInfoService.getPreviousState().includes("app.codemaintenance.workshift")) {
             this.domain.clear();
         }
         // this.showTest = false;

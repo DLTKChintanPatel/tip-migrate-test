@@ -16,7 +16,7 @@ import PivotGridDataSource from 'devextreme/ui/pivot_grid/data_source';
 import { TipPivotGridHelper } from '../../tipBasicComponents/tip-pivot-grid/tip-pivot-grid-helper';
 import { TipPivotGridConfig } from '../../tipBasicComponents/tip-pivot-grid/tip-pivot-grid.types';
 import { AuditListResultDTO } from 'src/sm_client/app/common/dataservice/dto/auditListResultDTO.model';
-import { NotificationService } from 'src/sm_client/app/common/notification/notification.svc';
+import { NotificationService } from 'src/sm_client/app/common/notification/notification.service';
 
 @Component({
     selector: 'audit-list',
@@ -109,7 +109,7 @@ export class AuditListComponent extends AuditProcessCommonController implements 
             if (this.vari) {
                 this.activate();
             } else {
-                this.tipSharedService.rootScope.$on( 'LANGUAGE_READY', () => {
+                this.subscribeToEventQueueService(this.tipSharedService.appDomain, 'LANGUAGE_READY', () => {
                     this.vari = this.dataService.returnLanguage();
                     this.activate();
                 });

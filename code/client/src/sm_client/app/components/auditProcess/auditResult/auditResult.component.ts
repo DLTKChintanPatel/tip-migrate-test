@@ -28,7 +28,7 @@ import { TipGridConfig } from '../../tipBasicComponents/grid/grid.types';
 import { objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
 import { AuditIdentificationResponseDTO } from 'src/sm_client/app/common/dataservice/dto/auditIdentificationResponseDTO.model';
 import { ReassignFindFormReassignEvent, ReassigneeFindFormComponent } from '../../common/findFormAngular/reassigneeFindForm/reassigneeFindForm.component';
-import { NotificationService } from 'src/sm_client/app/common/notification/notification.svc';
+import { NotificationService } from 'src/sm_client/app/common/notification/notification.service';
 import { CleanUpEvents, StateTransitionInfo } from '../../baseComponent.controller';
 import { firstValueFrom } from 'src/sm_client/app/utils/observableUtils';
 import { TipAttachmentSettings } from '../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
@@ -328,7 +328,7 @@ export class AuditResultComponent extends AuditProcessCommonController implement
         if (this.vari) {
             this.activate();
         } else {
-            this.tipSharedService.rootScope.$on('LANGUAGE_READY', () => {
+            this.subscribeToEventQueueService(this.tipSharedService.appDomain, 'LANGUAGE_READY', () => {
                 this.vari = this.tipSharedService.angularDataService.returnLanguage();
                 this.activate();
             });

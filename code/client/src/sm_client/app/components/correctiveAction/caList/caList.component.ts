@@ -7,7 +7,7 @@ import { CorrectiveActionCommonController } from '../correctiveActionCommon.cont
 import { CorrectiveActionDomain } from '../correctiveAction.domain';
 import { CorrectiveActionService } from '../correctiveAction.service';
 import { TipSharedService } from '../../../sharedTools/tipSharedService.service';
-import { NotificationService } from '../../../common/notification/notification.svc';
+import { NotificationService } from '../../../common/notification/notification.service';
 import { UIRouter } from '@uirouter/core';
 import { TipGridColumn, TipGridConfig } from '../../tipBasicComponents/grid/grid.types';
 import DataSource from 'devextreme/data/data_source';
@@ -161,7 +161,7 @@ export class CaListComponent extends CorrectiveActionCommonController implements
         if (this.vari) {
             this.caListGridConfig = this.getListGridConfig(this.vari);
         } else {
-            this.tipSharedService.rootScope.$on('LANGUAGE_READY', () => {
+            this.subscribeToEventQueueService(this.tipSharedService.appDomain, 'LANGUAGE_READY', () => {
                 this.vari = this.dataService.returnLanguage();
                 this.caListGridConfig = this.getListGridConfig(this.vari);
             });

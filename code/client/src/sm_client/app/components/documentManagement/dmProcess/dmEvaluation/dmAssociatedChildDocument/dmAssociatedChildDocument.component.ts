@@ -82,7 +82,7 @@ export class DmAssociatedChildDocument extends DmProcessCommonController impleme
         this.stateName = this.tipSharedService.stateInfoService.getCurrentState();
         this.setEditingAccess();
 
-        this.tipSharedService.rootScope.$on('LANGUAGE_READY', () => {
+        this.subscribeToEventQueueService(this.tipSharedService.appDomain, 'LANGUAGE_READY', () => {
             this.vari = this.dataService.returnLanguage();
             this.gridConfig = this.getGridConfig();
         });

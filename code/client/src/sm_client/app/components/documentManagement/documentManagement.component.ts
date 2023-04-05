@@ -16,7 +16,7 @@ export class DocumentManagement extends DocumentManagementController implements 
     constructor(dataService: DataService,private domain: DocumentManagementDomain,private documentManagementService: DocumentManagementService, uiRouter: UIRouter, tipSharedService: TipSharedService ) {
         super('documentManagement', dataService, uiRouter, tipSharedService);
 
-        tipSharedService.rootScope.$on('UPDATE_LANG', () => {
+        this.subscribeToEventQueueService(tipSharedService.appDomain, 'UPDATE_LANG', () => {
             this.vari = this.dataService.returnLanguage();
         });
     }

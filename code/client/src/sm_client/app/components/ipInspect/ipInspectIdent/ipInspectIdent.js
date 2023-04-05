@@ -34,7 +34,7 @@ let IpInspectIdent = angular.module( 'ipinspectident', [
     'ui.router', 'dx', 'ngSanitize', 'app.common', 'grid', 'programfindform', 'loginidfindform',
     'partnumberfindform', 'commodityfindform', 'partgroupfindform', 'productgroupfindform',
     'productsubgroupfindform', 'customerfindform', 'workorderfindform', WorkCenterFindForm.name,
-    'projectfindform', 'contractfindform', 'infodrilldownform', 'datasegmentfindform',
+    'projectfindform', 'contractfindform', infoDrilldownForm.name, 'datasegmentfindform',
     alternatePartFindForm.name, fracasIdentifierFindForm.name
 ] )
     .config( ( $stateProvider, $urlRouterProvider )=>{

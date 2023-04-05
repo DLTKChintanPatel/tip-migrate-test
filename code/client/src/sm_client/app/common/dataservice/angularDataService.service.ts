@@ -1093,7 +1093,6 @@ import { NcTypeObjectResponseDTO } from './dto/ncTypeObjectResponseDTO.model';
 import { GetNcProcessReportListResponseDTO } from './dto/getNcProcessReportListResponseDTO.model';
 import { GetDispositionCodeListResponseDTO } from './dto/getDispositionCodeListResponseDTO.model';
 import { BaseNonconformanceDTO } from './dto/baseNonconformanceDTO.model';
-import BaseDto from './dataTransferObject/baseDto';
 import { PurchasingDetailRequestDTO } from './dto/purchasingDetailRequestDTO.model';
 import { PurchasingDetailResponseDTO } from './dto/purchasingDetailResponseDTO.model';
 import { NcCostPopupRequestDTO } from './dto/ncCostPopupRequestDTO.model';
@@ -1869,7 +1868,6 @@ import {NonconformListByWorkorderResponseDTO} from "./dto/nonconformListByWorkor
 import {UpperLowerPartRevResponseDTO} from "./dto/upperLowerPartRevResponseDTO.model";
 import {TcGetResponseDTO} from "./dto/tcGetResponseDTO.model";
 import {TcGetLowerRequestDTO} from "./dto/tcGetLowerRequestDTO.model";
-import NonconformanceListRequestDto from "./dataTransferObject/nonconformanceListRequestDto";
 import {NonconformanceListRequestDTO} from "./dto/nonconformanceListRequestDTO.model";
 import {NonconformanceListResponseDTO} from "./dto/nonconformanceListResponseDTO.model";
 import {SpcSetupListRequestDTO} from "./dto/spcSetupListRequestDTO.model";
@@ -2818,6 +2816,13 @@ import { PersonnelToSkillRelationQueryResponseDTO } from './dto/personnelToSkill
 import { PersonnelToSkillRelationSaveUpdateDelRequestDTO } from './dto/personnelToSkillRelationSaveUpdateDelRequestDTO.model';
 import { SkillsTestResultsResponseDTO } from './dto/skillsTestResultsResponseDTO.model';
 import { EmployeeToSkillRelationHistoryResponseDTO } from './dto/employeeToSkillRelationHistoryResponseDTO.model';
+import { ServerLogResponseDTO } from './dto/serverLogResponseDTO.model';
+import { ServerLogRequestDTO } from './dto/serverLogRequestDTO.model';
+import { EmailWithAttachmentSendDTO } from './dto/emailWithAttachmentSendDTO.model';
+import { TestInspectDefectCodeListRequestDTO } from './dto/testInspectDefectCodeListRequestDTO.model';
+import { TestInspectDefectCodeResponseDTO } from './dto/testInspectDefectCodeResponseDTO.model';
+import { TestInspectSerialResponseDTO } from './dto/testInspectSerialResponseDTO.model';
+import { TestInspectSerialRequestDTO } from './dto/testInspectSerialRequestDTO.model';
 import { RestService } from './restService.service';
 import { UserLoginResponseDTO } from './dto/userLoginResponseDTO.model';
 import { UserLoginRequestDTO } from './dto/userLoginRequestDTO.model';
@@ -6758,7 +6763,7 @@ export class AngularDataService {
     }
 
     validateNcWorkFlow(params: BaseNonconformanceDTO) {
-        return this.doPut<BaseDto>('nc/validateNcWorkFlow', params);
+        return this.doPut<BaseDTO>('nc/validateNcWorkFlow', params);
     }
 
     getPurchasingDetailForByReceiver(params: PurchasingDetailRequestDTO) {
@@ -6793,7 +6798,7 @@ export class AngularDataService {
     }
 
     updateNcPhysicalAccountability(params: NcMultipleNcsnRequestDTO) {
-        return this.doPut<BaseDto>('nc/updatePhysicalAccountability', params);
+        return this.doPut<BaseDTO>('nc/updatePhysicalAccountability', params);
     }
 
     getCauseCodesForNcType(params: SimpleCodeRequestDTO) {
@@ -6971,7 +6976,7 @@ export class AngularDataService {
     }
 
     updateNcTraceQty(params: UpdateTraceableQtyRequestDTO) {
-        return this.doPut<BaseDto>("nc/updateNcTraceQty", params);
+        return this.doPut<BaseDTO>("nc/updateNcTraceQty", params);
     }
 
     getNcTraceableHistory(params: NcTraceableHistoryRequestDTO) {
@@ -12586,6 +12591,14 @@ getSecGrpToRskTypeRelList(params: SecGrpRelListRequestDTO) {
         return this.doPut<CaSupplierRecoveryDataDTO>("ca/saveCaSupplierRecoveryPopupData", params).pipe(map(response => response.body));
     }
 
+   getDefectCodeListByOperation(params: TestInspectDefectCodeListRequestDTO) {
+        return this.doPut<TestInspectDefectCodeResponseDTO>('testInspect/getDefectCodeListByOperation', params);
+    }
+
+    getTestInspectionSetup(params: TestInspectCreateSetupRequestDTO) {
+        return this.doPut<TestInspectCreateSetupResponseDTO>('testInspect/getTestInspectSetup', params);
+    }
+
     getCaSupplierRecoveryPopupData(params: CaClsLetterRequestDTO) {
         return this.doPut<CaSupplierRecoveryDataDTO>("ca/getCaSupplierRecoveryPopupData", params).pipe(map(response => response.body));
     }
@@ -12644,6 +12657,10 @@ getSecGrpToRskTypeRelList(params: SecGrpRelListRequestDTO) {
 
     getHostInventoryList(params: QueryRequestDTO) {
         return this.doPut<TcmHostInventoryListResponseDTO>('tcm/getHostInventoryList', params);
+    }
+
+    getTestInspectSerialAssign(params: TestInspectSerialRequestDTO) {
+        return this.doPut<TestInspectSerialResponseDTO>('testInspect/getTestInspectSerialAssign', params);
     }
 
     queryPersonnelToSkillRel(params: QueryRequestDTO) {
@@ -12727,6 +12744,22 @@ getSecGrpToRskTypeRelList(params: SecGrpRelListRequestDTO) {
 
     saveUserFavorites(params: UserSettingsRequestDTO) {
         return this.doPut<UserSettingsResponseDTO>('web/setUserFavorites', params).pipe(map(response => response.body));
+    }
+
+    getServerLogs(params: ServerLogRequestDTO) {
+        return this.doPut<ServerLogResponseDTO>('getServerLogs', params);
+    }
+
+   getServerLogsForEmail(params: ServerLogRequestDTO) {
+        return this.doPut<AttachmentResponseDTO>('getServerLogsForEmail', params);
+    }
+
+    sendServerLogEmail(params: EmailWithAttachmentSendDTO) {
+        return this.doPut<BaseDTO>('sendServerLogEmail', params);
+    }
+
+    deleteServerLogEmailAttachments(params: AttachmentRequestDTO, hideLoadPanel: boolean) {
+        return this.doPut<BaseDTO>('deleteServerLogEmailAttachments', params, hideLoadPanel);
     }
 }
 

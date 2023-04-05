@@ -9,7 +9,7 @@ import { AdvProductQualityDomain } from '../advProductQuality.domain';
 import { AdvProductQualityCommonController } from '../advProductQualityCommon.controller';
 import { UIRouter } from '@uirouter/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { NotificationService } from 'src/sm_client/app/common/notification/notification.svc';
+import { NotificationService } from 'src/sm_client/app/common/notification/notification.service';
 import { TipGridColumn, TipGridConfig } from '../../tipBasicComponents/grid/grid.types';
 import DataSource from 'devextreme/data/data_source';
 import { GridComponent } from '../../tipBasicComponents/grid/grid.component';
@@ -127,7 +127,7 @@ export class ApqListComponent extends AdvProductQualityCommonController implemen
         if ( this.vari ) {
             this.apqListGridConfig = this.getListGridConfig(this.vari);
         } else {
-            this.tipSharedService.rootScope.$on( 'LANGUAGE_READY', () => {
+            this.subscribeToEventQueueService(this.tipSharedService.appDomain, 'LANGUAGE_READY', () => {
                 this.vari = this.dataService.returnLanguage();
                 this.apqListGridConfig = this.getListGridConfig(this.vari);
             } );

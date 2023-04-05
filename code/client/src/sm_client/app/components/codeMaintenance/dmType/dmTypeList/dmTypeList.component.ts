@@ -64,7 +64,7 @@ export class DmTypeList extends DmTypeCommonController implements OnInit, OnDest
 	}
 
     getDMTypeList(): void {
-        if (!this.domain.dmTypeListGridData || this.domain.dmTypeListGridData.length == 0 || !this.tipSharedService.rootScope.previousState.includes("app.dmtype")) {
+        if (!this.domain.dmTypeListGridData || this.domain.dmTypeListGridData.length == 0 || !this.tipSharedService.stateInfoService.getPreviousState().includes("app.dmtype")) {
 			let params = {
 				"businessUnit": this.userData.businessUnit
 			};
