@@ -1,49 +1,58 @@
+<!-- --ignore-html-conversion -->
 <div class="white-bk">
     <div class="row">
         <div class="col-xs-12">
             <button type="button" class="btn btn-default pull-right" 
-                ng-disabled="vm.isReadOnly || !vm.isModuleSelected()" 
-                ng-click="vm.openEmailSendingModal()"
-                >{{vm.vari[0].EMAIL}}</button>
+                [disabled]="isReadOnly || !isModuleSelected()" 
+                (click)="openEmailSendingModal()"
+                >{{vari[0].EMAIL}}</button>
         </div>
     </div>
     <div class="row">
         <div class="col-xs-12">
-            <tipgrid 
-                gridcontainer="vm.serverLogGridContainer" 
-                gridconfig="vm.serverLogGridConfig"
-                result ="vm.dataSource" 
-                lang="vm.vari[0]">
-            </tipgrid>
+            <!-- <tipgrid 
+                gridcontainer="serverLogGridContainer" 
+                gridconfig="serverLogGridConfig"
+                result ="dataSource" 
+                lang="vari[0]">
+            </tipgrid> -->
+            <div class="col-xs-12">
+                <tip-grid-angular 
+                    [gridContainer]="serverLogGridContainer"
+                    [gridConfig]="serverLogGridConfig"
+                    [results]="dataSource"
+                    [lang]="vari[0]">
+                </tip-grid-angular>
         </div>
     </div>
 </div>
 
 <!-- View Log Modal -->
-<div class="modal" id="viewLogModal" tabindex="-1" role="dialog" data-backdrop="static">
+<div class="modal" #viewLogModal tabindex="-1" role="dialog" data-backdrop="static">
     <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px; width: 70%;">
         <div class="modal-content">
+            <div class="modal-header"></div>
             <div class="modal-body">
                 <div class="row">
                     <div class="col-md-2" style="padding-top:8px">
                         <label class="wrap-lablel"
-                            ng-attr-title="{{vm.vari[0].MODULE}}">{{vm.vari[0].MODULE}}</label>
+                            attr.title="{{vari[0].MODULE}}">{{vari[0].MODULE}}</label>
                     </div>
                     <div class="col-md-3">
-                        <input class="form-control" ng-disabled="true"
-                            ng-model="vm.logResponse.module" />
+                        <input class="form-control" [disabled]="true"
+                            [(ngModel)]="logResponse.module" name="logResponse.module" />
                     </div>
                     <div class="col-md-3" style="padding-top:8px">
                         <label class="wrap-lablel"
-                            ng-attr-title="{{vm.vari[0].LOGGING_LEVEL}}">{{vm.vari[0].LOGGING_LEVEL}}</label>
+                            attr.title="{{vari[0].LOGGING_LEVEL}}">{{vari[0].LOGGING_LEVEL}}</label>
                     </div>
                     <div class="col-md-2">
-                        <input class="form-control" ng-disabled="true"
-                            ng-model="vm.logResponse.logLevel" />
+                        <input class="form-control" [disabled]="true"
+                            [(ngModel)]="logResponse.logLevel" name="logResponse.logLevel" />
                     </div>
                     <div class="col-md-2">
                         <button class="btn btn-sm btn-default pull-right" 
-                        ng-click="vm.refreshLogs()" ng-attr-title="{{vm.vari[0].REFRESH}}">
+                        (click)="refreshLogs()" attr.title="{{vari[0].REFRESH}}">
                         <i class="fa fa-refresh"></i></button>
                     </div>
                 </div>
@@ -51,18 +60,18 @@
                 <div class="row">
                     <div class="col-md-12">
                         <label class="wrap-lablel"
-                            ng-attr-title="{{vm.vari[0].LOG}}">{{vm.vari[0].LOG}}</label>
+                            attr.title="{{vari[0].LOG}}">{{vari[0].LOG}}</label>
                     </div>
                 </div>
                 <div class="row" style="padding-top:8px">
                     <div class="col-md-12" style="overflow-y:auto; height:650px;">
-                        <pre>{{vm.logResponse.logMsg}}</pre>
+                        <pre>{{logResponse.logMsg}}</pre>
                     </div>
                 </div>
             </div>
             <div class="modal-footer">
                 <button type="button" class="btn btn-sm btn-primary"
-                    ng-click="vm.viewLogModalHide()">{{vm.vari[0].CLOSE}}</button>
+                    (click)="viewLogModalHide()">{{vari[0].CLOSE}}</button>
             </div>
         </div>
     </div>
@@ -75,67 +84,76 @@
         <form name="emailTemplate">
             <div class="modal-content">
                 <div class="modal-header">
-                    {{vm.vari[0].EMAIL_LOGS}}
+                    {{vari[0].EMAIL_LOGS}}
                 </div>
                 <div class="modal-body" style="height: 500px;">
                     <div class="row">
                         <div class="col-md-2 text-right" style="line-height: 34px">
-                            <label>{{vm.vari[0].TO_EMAIL}}</label>
+                            <label>{{vari[0].TO_EMAIL}}</label>
                         </div>
                         <div class="col-md-4" style="padding-left: 0px">
-                            <input type="text" class="form-control"
-                            ng-model="vm.currentSelectedTemplate.emailTo"
+                            <input type="text" class="form-control" name="currentSelectedTemplate.emailTo"
+                            [(ngModel)]="currentSelectedTemplate.emailTo"
                             name="emailTo" maxlength="100"/>
                         </div>
                     </div>
                     <div class="row">
                         <div class="col-md-2 text-right" style="line-height: 34px">
-                            <label>{{vm.vari[0].CC_EMAIL}}</label>
+                            <label>{{vari[0].CC_EMAIL}}</label>
                         </div>
                         <div class="col-md-4" style="padding-left: 0px">
-                            <input type="text" class="form-control"
-                            ng-model="vm.currentSelectedTemplate.emailCc"
+                            <input type="text" class="form-control"name="currentSelectedTemplate.emailCc"
+                            [(ngModel)]="currentSelectedTemplate.emailCc"
                             name="emailCc" maxlength="100"/>
                         </div>
                     </div>
                     <div class="row">
                         <div class="col-md-2 text-right" style="line-height: 34px">
-                            <label>{{vm.vari[0].FROM_EMAIL}}</label>
+                            <label>{{vari[0].FROM_EMAIL}}</label>
                         </div>
                         <div class="col-md-4" style="padding-left: 0px">
-                            <input type="text" class="form-control"
-                            ng-model="vm.currentSelectedTemplate.emailFrom"
+                            <input type="text" class="form-control" name="currentSelectedTemplate.emailFrom"
+                            [(ngModel)]="currentSelectedTemplate.emailFrom"
                             name="emailFrom" maxlength="100"/>
                         </div>
                     </div>
                     <div class="row">
                         <div class="col-md-2 text-right" style="line-height: 34px">
-                            <label>{{vm.vari[0].SUBJECT}}</label>
+                            <label>{{vari[0].SUBJECT}}</label>
                         </div>
                         <div class="col-md-10" style="padding-left: 0px">
-                            <input id="emailsubject" maxlength="255" type="text" class="form-control"
-                                ng-model="vm.currentSelectedTemplate.emailSubject" />
+                            <input id="emailsubject" maxlength="255" type="text" class="form-control" name="currentSelectedTemplate.emailSubject"
+                                [(ngModel)]="currentSelectedTemplate.emailSubject" />
                         </div>
                     </div>
-                    <div id="emailSendingEditor" class="margin-btn-rows" dx-html-editor="vm.getEmailEditorConfig()"></div>
+                    <div id="emailSendingEditor" class="margin-btn-rows">
+                        <dx-html-editor #commentsHtmlEditor
+                            [(value)]="currentSelectedTemplate.emailBody"
+                            [readOnly]="false"
+                            [disabled]="false"
+                        ></dx-html-editor>
+                    </div>
                     <div class="row">
                         <div class="col-sm-12">
-                            <attachmentbar class="dropup" settings="vm.emailAttachmentSettings"></attachmentbar>
+                            <tip-attachment-bar #commentsAttachment
+                                [vari]="vari"
+                                [(settings)]="emailAttachmentSettings"
+                            ></tip-attachment-bar>
                         </div>
                     </div>
                 </div>
                 <div class="modal-footer text-center">
                     <button type="button" class="btn btn-default pull-right" 
-                        ng-click="vm.cancelEmailSending()"
-                        ng-keydown="vm.keydownFromModal($event)" 
-                        save-parent="vm.saveAttachment(attachmentGrp)"
+                        (click)="cancelEmailSending()"
+                        (keydown)="keydownFromModal($event)" 
+                        save-parent="saveAttachment(attachmentGrp)"
                         data-dismiss="modal">
-                        {{vm.vari[0].CANCEL}}
+                        {{vari[0].CANCEL}}
                     </button>
                     <button type="button" class="btn btn-default pull-right" 
-                        ng-click="vm.sendEmail()"
+                        (click)="sendEmail()"
                         data-dismiss="modal">
-                        {{vm.vari[0].SEND}}
+                        {{vari[0].SEND}}
                     </button>
                 </div>
             </div>

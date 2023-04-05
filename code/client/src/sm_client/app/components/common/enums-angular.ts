@@ -1757,6 +1757,9 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
   // Manage indenture
   TC_MANAGE_INDENTURE_CONTAINER = 'tcManageIndentureContainer',
   TC_MANAGE_INDENTURE_GENERIC_NAME = 'tcManageIndentureGenericName',
+
+  // AC > SErver Log Maintenance
+  SERVER_LOG_MAINTENANCE_GRID_CONTAINER = "serverLogMaintenaceGridContainer",
 }
 
 export enum FIND_FORM_USE_CASES {
@@ -1847,6 +1850,13 @@ export const frequencyTypeList: BasicDropdownElement[] = [ {
   "id":   'Y',
   "name": 'Year'
 } ];
+
+export enum LOGGING_LEVEL  {
+  DEBUG = "DEBUG",
+  INFO  = "INFO",
+  ERROR = "ERROR",
+  TRACE = "TRACE"
+}
 
 export enum SUPPLIER_PERFORMANCE_ACTIVITY_TYPE {
     NONE = "N",
