@@ -32,7 +32,7 @@ let IpMaintenanceIdent = angular.module( 'ipmaintenanceident', [
     'ui.router', 'dx', 'ngSanitize', 'app.common', 'grid', 'programfindform', 'loginidfindform',
     'partnumberfindform', 'commodityfindform', 'partgroupfindform', 'productgroupfindform',
     'productsubgroupfindform', 'customerfindform', 'workorderfindform', WorkCenterFindForm.name,
-    'projectfindform', 'contractfindform', 'infodrilldownform','datasegmentfindform', ProcessCodeFindForm.name
+    'projectfindform', 'contractfindform', infoDrilldownForm.name,'datasegmentfindform', ProcessCodeFindForm.name
 ] )
     .config( ( $stateProvider, $urlRouterProvider )=>{
         $urlRouterProvider.otherwise( '/' );

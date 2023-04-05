@@ -15,7 +15,7 @@ import messageDialogBox from '../../messageDialogBox/messageDialogBox';
 
 let reassigneeFindFormModule = angular.module('reassigneefindform', [
     'ui.router', 'ui.bootstrap', 'app.common', 'ui.sortable', 'attachmentBar', 'documentBar',
-    'infodrilldownform',
+    infoDrilldownForm.name,
     commodityFindForm.name,
     modelNumberFindForm.name,
     messageDialogBox.name

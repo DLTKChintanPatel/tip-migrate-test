@@ -7,6 +7,7 @@ import { TcDetailModule } from "./tcDetail/tcDetail.module";
 import { TcListModule } from "./tcList/tcList.module";
 import { TraceableConfiguration } from "./traceableConfiguration.component";
 import { TraceableConfigurationState } from "./traceableConfiguration.state";
+import { TcManageIndentureModule } from "./tcManageIndenture/tcManageIndenture.module";
 
 
 
@@ -17,6 +18,7 @@ import { TraceableConfigurationState } from "./traceableConfiguration.state";
     TcListModule,
     TcDetailModule,
     TipDownloadFileModule,
+    TcManageIndentureModule,
     UIRouterModule.forChild({
         states: [
             TraceableConfigurationState

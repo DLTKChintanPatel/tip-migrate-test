@@ -36,12 +36,12 @@ import {TipAttributeDirectivesModule} from "../../../common/tipAttributeDirectiv
         }),
         TipAttributeDirectivesModule,
     ],
+    exports: [
+        LogEventsViewEventComponent
+    ],
     declarations: [
         LogEventsViewEventComponent
     ],
-    exports: [
-        LogEventsViewEventComponent
-    ]
 })
 
 class LogEventsViewEventModule{ }

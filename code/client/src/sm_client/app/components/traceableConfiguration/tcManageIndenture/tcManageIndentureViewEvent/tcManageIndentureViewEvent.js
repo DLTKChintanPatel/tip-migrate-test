@@ -4,9 +4,9 @@ import angular from 'angular';
 import 'angular-ui';
 import 'angular-ui-router';
 import 'angular-sanitize';
-//import logEventsViewEventService from '../../../logEvents/logEventsViewEvent/logEventsViewEvent.svc';
-//import controller from '../../../logEvents/logEventsViewEvent/logEventsViewEvent.controller';
-//import template from '../../../logEvents/logEventsViewEvent/logEventsViewEvent.html-modified.js';
+// import logEventsViewEventService from '../../../logEvents/logEventsViewEvent/logEventsViewEvent.svc';
+// import controller from '../../../logEvents/logEventsViewEvent/logEventsViewEvent.controller';
+// import template from '../../../logEvents/logEventsViewEvent/logEventsViewEvent.html-modified.js';
 //import logEventsDomain from '../../../logEvents/logEvents.domain';
 //import eventsDomain from './../../../codeMaintenance/events/events.domain';
 let tcManageIndentureViewEventComponent = function() {
@@ -34,10 +34,9 @@ let tcManageIndentureViewEvent = angular.module( 'tcmanageindentureviewevent', [
                 "template": '<tcmanageindentureviewevent></tcmanageindentureviewevent>'
             } );
     } )
-    .directive( 'tcmanageindentureviewevent', tcManageIndentureViewEventComponent );
-    //.factory( 'logeventsdomain', logEventsDomain.factory )
-    //.factory( 'eventsdomain', eventsDomain.factory )
-    //.factory( 'logEventsViewEventService', logEventsViewEventService.factory );
-    //TODO migration: need to add migrated logEvents domain
+    .directive( 'tcmanageindentureviewevent', tcManageIndentureViewEventComponent )
+    // .factory( 'logeventsdomain', logEventsDomain.factory )
+    // .factory( 'eventsdomain', eventsDomain.factory )
+    // .factory( 'logEventsViewEventService', logEventsViewEventService.factory );
 
 export default tcManageIndentureViewEvent;
