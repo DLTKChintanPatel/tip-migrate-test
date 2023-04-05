@@ -6,7 +6,7 @@ import {GridHelper} from "../../../tipBasicComponents/grid/gridHelper.util";
 import {TipGridConfig} from "../../../tipBasicComponents/grid/grid.types";
 import {GridComponent} from "../../../tipBasicComponents/grid/grid.component";
 import {LazyLoadedChildHelper} from "../../../../sharedTools/LazyLoadedChildHelper";
-import {MessageDialogBoxService} from "../../../messageDialogBox/messageDialogBox.service";
+import MessageDialogBoxService from "../../../messageDialogBox/messageDialogBox.service";
 import {EventsCommonController} from "../eventsCommon.controller";
 import {EventsPartNumberRelationService} from "./eventsPartNumberRelation.service";
 import {EventsDomain} from "../events.domain";

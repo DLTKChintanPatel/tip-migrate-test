@@ -12,7 +12,7 @@ import {DOMAIN_EVENT_TYPES, GRID_CONTAINERS_GENERIC_NAMES, MESSAGE_DIALOG_BOX} f
 import {EventsCommonController} from "../eventsCommon.controller";
 import {TipGridConfig} from "../../../tipBasicComponents/grid/grid.types";
 import {GridComponent} from "../../../tipBasicComponents/grid/grid.component";
-import {MessageDialogBoxService} from "../../../messageDialogBox/messageDialogBox.service";
+import MessageDialogBoxService from "../../../messageDialogBox/messageDialogBox.service";
 import {GridHelper} from "../../../tipBasicComponents/grid/gridHelper.util";
 import {EventListRequestDTO} from "../../../../common/dataservice/dto/eventListRequestDTO.model";
 import {SnEventHist} from "../../../../common/dataservice/domain/snEventHist.model";

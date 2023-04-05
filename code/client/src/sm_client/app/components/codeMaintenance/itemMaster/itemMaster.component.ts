@@ -18,7 +18,7 @@ import {
     frmtDateToDate
 } from "../../../utils/dateUtils";
 import $log from "hlog";
-import {MessageDialogBoxService} from "../../messageDialogBox/messageDialogBox.service";
+import MessageDialogBoxService from "../../messageDialogBox/messageDialogBox.service";
 import {SaveItemMasterRequestDTO} from "../../../common/dataservice/dto/saveItemMasterRequestDTO.model";
 import lodash from "lodash";
 import {showModal} from "../../../utils/htmlComponentUtils";

@@ -13,7 +13,7 @@ import {LazyLoadedChildHelper} from "../../../../sharedTools/LazyLoadedChildHelp
 import {
     DataSegmentFindFormComponent
 } from "../../../common/findFormAngular/dataSegmentFindForm/dataSegmentFindForm.component";
-import {MessageDialogBoxService} from "../../../messageDialogBox/messageDialogBox.service";
+import MessageDialogBoxService from "../../../messageDialogBox/messageDialogBox.service";
 import {
     SaveUpdateRelatedSegmentRequestDTO
 } from "../../../../common/dataservice/dto/saveUpdateRelatedSegmentRequestDTO.model";

@@ -1,5 +1,5 @@
 'use strict';
-import { Inject, Injectable } from '@angular/core';
+import { Injectable } from '@angular/core';
 import { UIRouter } from '@uirouter/core';
 import lodash from 'lodash';
 import { AngularDataService } from '../dataservice/angularDataService.service';
@@ -16,7 +16,7 @@ export type StateInfo = {
 export class StateInfoService {
     stateInfo : StateInfo;
     deregisterTransitionOnSuccess: Function;
-    constructor(private uiRouter: UIRouter, private angularDataService: AngularDataService, @Inject('$rootScope') private rootScope: any) {
+    constructor(private uiRouter: UIRouter, private angularDataService: AngularDataService) {
         this.registerDefaultTransitionSuccess();
     }
 
@@ -37,22 +37,15 @@ export class StateInfoService {
                 currentStateParams: transition.to().params
             }
             this.setTransitionInfo(stateTransitionInfoOnSuccess);
-            this.updateRootScope(stateTransitionInfoOnSuccess);
             this.angularDataService.updateLoggedInUsers();
         });
     }
 
     getCurrentState() {
-        return lodash.get(this.stateInfo,"currentState", this.rootScope.currentState);
+        return lodash.get(this.stateInfo,"currentState", null);
     }
 
     getPreviousState() {
-        return lodash.get(this.stateInfo,"previousState", this.rootScope.previousState);
-    }
-
-    // TODO Migration: Will be removed after fully migrated
-    updateRootScope(stateInfo: StateInfo) {
-        this.rootScope.currentState = stateInfo.currentState;
-        this.rootScope.previousState = stateInfo.previousState;
+        return lodash.get(this.stateInfo,"previousState", null);
     }
 }
