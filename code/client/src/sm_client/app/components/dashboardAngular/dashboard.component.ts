@@ -95,7 +95,7 @@ export class DashboardComponent
 
     sfeDashboardGridCanEdit: boolean;
     sfeDashboardGridCanDelete: boolean;
-    currentSelectedActionCountGridRow: any = {};
+    currentSelectedActionCountGridRow: DashboardActionCountDTO = {};
     reqLoginId: string;
     viewSupervised: boolean;
     approvalGroupAssginedGridData: DashboardApprGrpCountDTO[];

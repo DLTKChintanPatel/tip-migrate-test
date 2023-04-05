@@ -111,7 +111,7 @@ export class ChartWizardComponent extends BaseComponentController implements OnI
         gridConfig.columnAutoWidth = true;
         gridConfig.editing = {
             "allowAdding": false,
-            "allowUpdating": true,
+            "allowUpdating": false,
             "allowDeleting": true
         }
 
@@ -121,7 +121,6 @@ export class ChartWizardComponent extends BaseComponentController implements OnI
         gridConfig.paging = {
             "pageSize": 15
         };
-        // gridConfig.toolbarOptions = {}; to do
         gridConfig.onCellClick =  (clickedCell) => {
             if (typeof clickedCell.data === "undefined" || (clickedCell.column.dataField !== "actionDeactivate" && clickedCell.column.dataField !== "actionEdit")) {
                 return;
@@ -154,11 +153,6 @@ export class ChartWizardComponent extends BaseComponentController implements OnI
                 "chartId": this.lastClickedCell.data.chartId
             })
             .subscribe(data => {
-                // if (data && data.message) {
-                //     this.tipSharedService.uiRouter.stateService.go('error', { "data": data.message });
-                // } else {
-                //     this.loadChartWizardGrid(); // to do
-                // }
                 this.loadChartWizardGrid();
             }, err => {
                 this.loadChartWizardGrid();
