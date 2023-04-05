@@ -15,6 +15,7 @@ import { TipGridDataSource } from '../../tipBasicComponents/grid/gridDataSource.
 import { GridHelper } from '../../tipBasicComponents/grid/gridHelper.util';
 import { GridComponent } from '../../tipBasicComponents/grid/grid.component';
 import { uiLayoutUtils } from 'src/sm_client/app/utils/uiLayoutUtils';
+import { GRID_CONTAINERS_GENERIC_NAMES } from '../../common/enums-angular';
 @Component({
 	selector: 'tc-mass-datae-ntry',
     templateUrl: './tcMassDataEntry.html'
@@ -60,8 +61,8 @@ export class TcMassDataEntry extends TraceableConfigurationCommonController impl
        
         var self = this;
 
-        this.tcLowerLevelGridContainer = this.enums.TC_LOWER_LEVEL_GRID_CONTAINER;
-        this.tcLowerLevelConfigGenericName = this.enums.TC_LOWER_LEVEL_GRID_GENERIC_NAME;
+        this.tcLowerLevelGridContainer = GRID_CONTAINERS_GENERIC_NAMES.TC_LOWER_LEVEL_GRID_CONTAINER;
+        this.tcLowerLevelConfigGenericName = GRID_CONTAINERS_GENERIC_NAMES.TC_LOWER_LEVEL_GRID_GENERIC_NAME;
 
         this.snUpperLevelFilter = {
             "ulLotCode":        null,

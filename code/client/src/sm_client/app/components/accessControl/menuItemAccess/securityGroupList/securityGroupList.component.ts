@@ -46,8 +46,8 @@ export class SecurityGroupList extends MenuItemAccessCommonController implements
         this.domain.isCopyHeaderDisable = true;
         this.domain.reactivateDisable = true;
         this.domain.auditTrailDisable = true;
-        this.securityGroupListGridContainer = this.enums.SECURITY_GROUP_LIST_GRID_CONTAINER;
-        this.securityGroupListGenericName = this.enums.SECURITY_GROUP_LIST_GENERIC_NAME;
+        this.securityGroupListGridContainer = this.enums.GRID_CONTAINERS_GENERIC_NAMES.SECURITY_GROUP_LIST_GRID_CONTAINER;
+        this.securityGroupListGenericName = this.enums.GRID_CONTAINERS_GENERIC_NAMES.SECURITY_GROUP_LIST_GENERIC_NAME;
         this.securityGroupListGridCanEdit = false;
         
         this.domain.isCreatingNewSecurityGroup = false;

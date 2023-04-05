@@ -288,8 +288,8 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
         this.screenPermWca = (this.userData.menuAccessMap.NCtsCauseCorrect349 && this.userData.menuAccessMap.NCtsCauseCorrect349.accessType == 'E');
         this.screenPermWd = (this.userData.menuAccessMap.NCtsDisposition349 && this.userData.menuAccessMap.NCtsDisposition349.accessType == 'E');
 
-        this.llBomListGridContainer = this.enums.LL_BOM_LIST_GRID_CONTAINER;
-        this.llBomListGenericName = this.enums.LL_BOM_LIST_GENERIC_NAME;
+        this.llBomListGridContainer = this.enums.GRID_CONTAINERS_GENERIC_NAMES.LL_BOM_LIST_GRID_CONTAINER;
+        this.llBomListGenericName = this.enums.GRID_CONTAINERS_GENERIC_NAMES.LL_BOM_LIST_GENERIC_NAME;
         this.ncLineItem = {};
 
         this.ncData = {};
@@ -3741,12 +3741,12 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
         this.multiSelectFindForm = false;
         this.newRec = 0;
 
-        this.popUp75SerialNumContainer = this.enums.POP_UP_75_SERIAL_NUM_CONTAINER;
+        this.popUp75SerialNumContainer = this.enums.GRID_CONTAINERS_GENERIC_NAMES.POP_UP_75_SERIAL_NUM_CONTAINER;
         this.popUp75SerialNumGridConfig = this.getPopup75SerialNumGridConfig();
         this.popUp75SerialNumList = [];
 
-        this.popUp75PnContainer = this.enums.POP_UP_75_PN_CONTAINER;
-        this.popUp75PnGenericName = this.enums.POP_UP_75_PN_GENERIC_NAME;
+        this.popUp75PnContainer = this.enums.GRID_CONTAINERS_GENERIC_NAMES.POP_UP_75_PN_CONTAINER;
+        this.popUp75PnGenericName = this.enums.GRID_CONTAINERS_GENERIC_NAMES.POP_UP_75_PN_GENERIC_NAME;
         this.popUp75PnGridConfig = this.getPopup75PnGridConfig();
 
         this.loadPopup75PnData();
@@ -4285,8 +4285,8 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
     openTraceableHistory(serialList: NcSerialMaster[]): void {
         this.ncTraceableHistoryFilterPart = false;
         this.ncTraceableHistoryFilterDisp = false;
-        this.ncTraceableHistoryGridContainer = this.enums.NC_TRACEABLE_HISTORY_GRID_CONTAINER;
-        this.ncTraceableHistoryGenericName = this.enums.NC_TRACEABLE_HISTORY_GRID_GENERIC_NAME;
+        this.ncTraceableHistoryGridContainer = this.enums.GRID_CONTAINERS_GENERIC_NAMES.NC_TRACEABLE_HISTORY_GRID_CONTAINER;
+        this.ncTraceableHistoryGenericName = this.enums.GRID_CONTAINERS_GENERIC_NAMES.NC_TRACEABLE_HISTORY_GRID_GENERIC_NAME;
         this.ncTraceableHistoryGridConfig = this.getNcTraceableHistoryGridConfigs(this.ncTraceableHistoryGridContainer);
         let sn = [];
         let lotCode = [];
@@ -4976,7 +4976,7 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
         if (this.ncLineItem && (this.ncLineItem.referenceDesignator || this.ncLineItem.dispPn || this.ncLineItem.dispPnSn)) {
             ($('#subAssayCollapse') as any).collapse('show');
         } else {
-            this.getCollapsiblePanelState('#subAssayCollapse', this.enums.NC_DISCREPANCY_SUBASSY_PANEL);
+            this.getCollapsiblePanelState('#subAssayCollapse', this.enums.GRID_CONTAINERS_GENERIC_NAMES.NC_DISCREPANCY_SUBASSY_PANEL);
         }
     }
 

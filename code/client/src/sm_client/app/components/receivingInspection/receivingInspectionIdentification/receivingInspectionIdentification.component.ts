@@ -166,7 +166,7 @@ export class ReceivingInspectionIdentification extends ReceivingInspectionCommon
         this.isFieldsReadOnly = this.domain.isScreenReadOnly || this.objectIsEmpty(this.domain.currentSelectedRI) || this.getInspStatus() == 'W' || !this.editAccessBasedOnModuleSetup || this.domain.readOnlyRiRecord ||
                                 (this.domain.currentSelectedRI.inspStatus == "C" && this.domain.riPwAdmin.editClosedInsp == 'F');
 
-        this.RIIdentDeliveryDateDetailGridContainer = this.enums.RI_IDENT_DELIVERY_DATE_DETAIL_GRID_CONTAINER;
+        this.RIIdentDeliveryDateDetailGridContainer = this.enums.GRID_CONTAINERS_GENERIC_NAMES.RI_IDENT_DELIVERY_DATE_DETAIL_GRID_CONTAINER;
         
 
         this.subscribeToEventQueueService(this.domain, 'RECEIVING_INSPECTION_RECORD_CHANGED', () => {

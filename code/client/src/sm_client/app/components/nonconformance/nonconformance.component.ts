@@ -233,8 +233,8 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
         this.updateNcTabUrls();
 
         this.notificationService = notificationService;
-        this.ncTypeListGridContainer = this.enums.NC_TYPE_LIST_GRID_CONTAINER;
-        this.ncTypeListGenericName = this.enums.NC_TYPE_LIST_GRID_GENERIC_NAME;
+        this.ncTypeListGridContainer = this.enums.GRID_CONTAINERS_GENERIC_NAMES.NC_TYPE_LIST_GRID_CONTAINER;
+        this.ncTypeListGenericName = this.enums.GRID_CONTAINERS_GENERIC_NAMES.NC_TYPE_LIST_GRID_GENERIC_NAME;
         this.ncCaTypeGridContainer = "ncCaTypeGridContainer";
         this.ncSubscriptionGridContainer = 'ncSubscriptionGridContainer';
         this.keyDataGridContainer = 'keyDataGridContainer';
@@ -2525,8 +2525,8 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
         this.ncDispInst = "";
         this.ncLetterListGridData = [];
         this.currentSelectedNcLetter = null;
-        this.ncLetterListGridContainer = this.enums.NCLETTER_LIST_CONTAINER;
-        this.ncLetterListGenericName = this.enums.NCLETTER_LIST_GENERIC_NAME;
+        this.ncLetterListGridContainer = this.enums.GRID_CONTAINERS_GENERIC_NAMES.NCLETTER_LIST_CONTAINER;
+        this.ncLetterListGenericName = this.enums.GRID_CONTAINERS_GENERIC_NAMES.NCLETTER_LIST_GENERIC_NAME;
         this.ncLetterListGridConfig = this.getNcLetterListGridConfig();
         this.setNcLetterModalEditorConfig();
         if (this.domain.ncData) {
@@ -2893,8 +2893,8 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
     }
 
     loadPurchasingDetailGrid() {
-        this.purchasingDetailGridContainer = this.enums.PURCHASING_DETAILS_FOR_NC_CONTAINER;
-        this.purchasingDetailGenericName = this.enums.PURCHASING_DETAILS_FOR_NC_GENERIC_NAME;
+        this.purchasingDetailGridContainer = this.enums.GRID_CONTAINERS_GENERIC_NAMES.PURCHASING_DETAILS_FOR_NC_CONTAINER;
+        this.purchasingDetailGenericName = this.enums.GRID_CONTAINERS_GENERIC_NAMES.PURCHASING_DETAILS_FOR_NC_GENERIC_NAME;
         this.purchasingDetailGridConfig = this.getPuchasingDetailGridConfig();
     }
 

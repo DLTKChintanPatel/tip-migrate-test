@@ -18,6 +18,7 @@ import { CaTypeRelStandardTextService } from './caTypeRelStandardText.service';
 import { CaProcessReport } from 'src/sm_client/app/common/dataservice/domain/caProcessReport.model';
 import { CaStdTextsFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/caStdTextsFindForm/caStdTextsFindForm.component';
 import { CaTypeStdLnRelDTO } from 'src/sm_client/app/common/dataservice/dto/caTypeStdLnRelDTO.model';
+import { GRID_CONTAINERS_GENERIC_NAMES } from 'src/sm_client/app/components/common/enums-angular';
 
 @Component({
     selector: 'ca-type-rel-standard-text',
@@ -59,8 +60,8 @@ export class CaTypeRelStandardText extends CaTypeCommonController implements OnI
         this.parentScope = this;
         this.gridData = [];
         this.selectedRelation = {};
-        this.gridContainer = this.enums.CA_TYPE_REL_STANDARD_TEXT_LIST_GRID_CONTAINER;
-        this.gridContainerGenericName = this.enums.CA_TYPE_REL_STANDARD_TEXT_LIST_GRID_GENERIC_NAME;
+        this.gridContainer =  GRID_CONTAINERS_GENERIC_NAMES.CA_TYPE_REL_STANDARD_TEXT_LIST_GRID_CONTAINER;
+        this.gridContainerGenericName =  GRID_CONTAINERS_GENERIC_NAMES.CA_TYPE_REL_STANDARD_TEXT_LIST_GRID_GENERIC_NAME;
         this.selectedRelationIndex = 0;
         this.isCreatingNewRelation = false;
         this.domain.relationDataEdited = false;

@@ -42,6 +42,7 @@ import { ApqTypeTaskPlanTempRelDTO } from "src/sm_client/app/common/dataservice/
 import { ValueChangedEvent } from "devextreme/ui/text_box";
 import { ValueChangedEvent as NumberBoxValueChangedEvent } from "devextreme/ui/number_box";
 import { LazyLoadedChildHelper } from "src/sm_client/app/sharedTools/LazyLoadedChildHelper";
+import { GRID_CONTAINERS_GENERIC_NAMES } from "../../common/enums-angular";
 
 @Component({
     templateUrl: "./apqTaskPlan.html",
@@ -129,11 +130,11 @@ export class ApqTaskPlanComponent extends AdvProductQualityCommonController impl
         private apqTaskPlanService: ApqTaskPlanService) {
         super( 'apqTaskPlan', dataService, uiRouter, domain, tipSharedService, notificationService, advProductQualityService);
 
-        this.apqTaskPlanGridContainer = this.enums.APQ_TASK_PLAN_GRID_CONTAINER;
-        this.apqTaskPlanGridGenericName = this.enums.APQ_TASK_PLAN_GRID_GENERIC_NAME;
-        this.apqTaskCodeGridContainer = this.enums.APQ_TASK_CODE_GRID_CONTAINER;
-        this.taskPlanTemplateUpperGridContainer = this.enums.APQ_TASK_PLAN_TEMPLATE_UPPER_GRID_CONTAINER;
-        this.taskPlanTemplateLowerGridContainer = this.enums.APQ_TASK_PLAN_TEMPLATE_LOWER_GRID_CONTAINER;
+        this.apqTaskPlanGridContainer = GRID_CONTAINERS_GENERIC_NAMES.APQ_TASK_PLAN_GRID_CONTAINER;
+        this.apqTaskPlanGridGenericName = GRID_CONTAINERS_GENERIC_NAMES.APQ_TASK_PLAN_GRID_GENERIC_NAME;
+        this.apqTaskCodeGridContainer = GRID_CONTAINERS_GENERIC_NAMES.APQ_TASK_CODE_GRID_CONTAINER;
+        this.taskPlanTemplateUpperGridContainer = GRID_CONTAINERS_GENERIC_NAMES.APQ_TASK_PLAN_TEMPLATE_UPPER_GRID_CONTAINER;
+        this.taskPlanTemplateLowerGridContainer = GRID_CONTAINERS_GENERIC_NAMES.APQ_TASK_PLAN_TEMPLATE_LOWER_GRID_CONTAINER;
         this.taskPlanTemplateUpper = [];
         this.apqTypeTaskPlanTempRelList = [];
         this.currentSelectedRecordApqType = null;

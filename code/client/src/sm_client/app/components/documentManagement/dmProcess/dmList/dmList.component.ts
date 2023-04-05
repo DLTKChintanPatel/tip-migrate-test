@@ -60,11 +60,11 @@ export class DmList extends  DmProcessCommonController implements OnInit, OnDest
     ngOnInit(): void {
         super.onInit();
         this.dmListGridContainer = 'dmListGridContainer';
-        this.dmListGenericName = this.enums.DOCUMENT_MANAGMENT_LIST_GENERIC_NAME;
+        this.dmListGenericName = this.enums.GRID_CONTAINERS_GENERIC_NAMES.DOCUMENT_MANAGMENT_LIST_GENERIC_NAME;
         this.qyeryButton = false;
         this.disObsoleteBtn(true);
-        this.pivotGridContainer = this.enums.DM_LIST_PIVOT_CONTAINER;
-        this.pivotGridGenericName = this.enums.DM_LIST_PIVOT_GENERIC_NAME;
+        this.pivotGridContainer = this.enums.GRID_CONTAINERS_GENERIC_NAMES.DM_LIST_PIVOT_CONTAINER;
+        this.pivotGridGenericName = this.enums.GRID_CONTAINERS_GENERIC_NAMES.DM_LIST_PIVOT_GENERIC_NAME;
         this.loadPivotGrid = true;
         this.stateParams = this.tipSharedService.uiRouter.globals.params;
         this.domain.sName = this.tipSharedService.uiRouter.globals.current.name;

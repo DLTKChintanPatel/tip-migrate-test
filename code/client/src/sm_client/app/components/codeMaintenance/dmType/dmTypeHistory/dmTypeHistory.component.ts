@@ -38,8 +38,8 @@ export class DmTypeHistory extends DmTypeCommonController implements OnInit, OnD
     }
 	ngOnInit(): void {
 		super.onInit();
-		this.dmTypeHistoryListGridContainer = this.enums.DM_TYPE_HISTORY_LIST_GRID_CONTAINER;
-        this.dmTypeHistoryListGenericName = this.enums.DM_TYPE_HISTORY_LIST_GRID_GENERIC_NAME;
+		this.dmTypeHistoryListGridContainer = this.enums.GRID_CONTAINERS_GENERIC_NAMES.DM_TYPE_HISTORY_LIST_GRID_CONTAINER;
+        this.dmTypeHistoryListGenericName = this.enums.GRID_CONTAINERS_GENERIC_NAMES.DM_TYPE_HISTORY_LIST_GRID_GENERIC_NAME;
 
         this.dmTypeHistoryList = [];
 		this.subscribeToEventQueueService(this.domain, "LANGUAGE_READY", () => {

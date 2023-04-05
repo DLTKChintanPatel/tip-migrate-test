@@ -55,8 +55,8 @@ export class NcTypeSetupNcTypeList extends NcTypeSetupCommonController implement
     ngOnInit(): void {
         super.onInit();
         this.userData = this.angularDataService.getUser().getUserData();
-        this.ncTypeListGridContainer = this.enums.NC_TYPE_LIST_GRID_CONTAINER;
-        this.ncTypeListGenericName = this.enums.NC_TYPE_LIST_GRID_GENERIC_NAME;
+        this.ncTypeListGridContainer = this.enums.GRID_CONTAINERS_GENERIC_NAMES.NC_TYPE_LIST_GRID_CONTAINER;
+        this.ncTypeListGenericName = this.enums.GRID_CONTAINERS_GENERIC_NAMES.NC_TYPE_LIST_GRID_GENERIC_NAME;
         
         this.subscribeToEventQueueService(this.domain, "RECORD_CHANGED", () => {
             this.changeSelectedRow();

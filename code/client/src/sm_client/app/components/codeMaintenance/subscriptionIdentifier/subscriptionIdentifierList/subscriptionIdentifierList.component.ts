@@ -40,8 +40,8 @@ export class SubscriptionIdentifierList extends SubscriptionIdentifierCommonCont
         this.domain = subscriptionIdentifierDomain;
         this.messageDialogBoxService = messageDialogBoxService;
         this.uiRouter = uiRouter;
-        this.subscriptionIdentifierGridContainer = this.enums.SUBSCRIPTION_IDENTIFIER_LIST_GRID_CONTAINER;
-        this.subscriptionIdentifierGenericName = this.enums.SUBSCRIPTION_IDENTIFIER_LIST_GENERIC_NAME;
+        this.subscriptionIdentifierGridContainer = this.enums.GRID_CONTAINERS_GENERIC_NAMES.SUBSCRIPTION_IDENTIFIER_LIST_GRID_CONTAINER;
+        this.subscriptionIdentifierGenericName = this.enums.GRID_CONTAINERS_GENERIC_NAMES.SUBSCRIPTION_IDENTIFIER_LIST_GENERIC_NAME;
     }
 
     ngOnInit(): void {

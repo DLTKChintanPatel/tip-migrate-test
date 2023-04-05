@@ -20,6 +20,7 @@ import { isNullOrEmptyString } from 'src/sm_client/app/utils/objectUtils';
 import { showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
 import { LocationFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/locationFindForm/locationFindForm.component';
 import { ReassigneeFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/reassigneeFindForm/reassigneeFindForm.component';
+import { GRID_CONTAINERS_GENERIC_NAMES } from 'src/sm_client/app/components/common/enums-angular';
 
 @Component({
     selector: 'nc-type-setup-approval',
@@ -67,8 +68,8 @@ export class NcTypeSetupApprovalGroup extends NcTypeSetupCommonController implem
         this.parentScope = this;
         this.gridData = [];
         this.selectedRelation = {};
-        this.gridContainer = this.enums.APPROVAL_GROUP_NC_TYPE_LIST_GRID_CONTAINER;
-        this.gridContainerGenericName = this.enums.APPROVAL_GROUP_NC_TYPE_LIST_GRID_GENERIC_NAME;
+        this.gridContainer = GRID_CONTAINERS_GENERIC_NAMES.APPROVAL_GROUP_NC_TYPE_LIST_GRID_CONTAINER;
+        this.gridContainerGenericName = GRID_CONTAINERS_GENERIC_NAMES.APPROVAL_GROUP_NC_TYPE_LIST_GRID_GENERIC_NAME;
         this.selectedRelationIndex = 0;
         this.isCreatingNewRelation = false;
         this.domain.relationDataEdited = false;

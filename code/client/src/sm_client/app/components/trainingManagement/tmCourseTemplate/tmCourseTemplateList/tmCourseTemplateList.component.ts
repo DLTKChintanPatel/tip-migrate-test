@@ -16,6 +16,7 @@ import { GridHelper } from '../../../tipBasicComponents/grid/gridHelper.util';
 import { TipGridConfig } from '../../../tipBasicComponents/grid/grid.types';
 import { TmCourseTemplateResponseDTO } from 'src/sm_client/app/common/dataservice/dto/tmCourseTemplateResponseDTO.model';
 import { TmCourseTemplates } from 'src/sm_client/app/common/dataservice/domain/tmCourseTemplates.model';
+import { GRID_CONTAINERS_GENERIC_NAMES } from '../../../common/enums-angular';
 
 @Component({
     selector: 'tm-course-template-list',
@@ -31,13 +32,13 @@ export class TmCourseTemplateList extends TmCourseTemplateCommonController imple
     tmCourseTemplateRowData: TmCourseTemplates;
     @ViewChild(GridComponent) tmCourseTemplateListGrid: GridComponent;
 
-    constructor(private tmCourseTemplateListService: TmCourseTemplateListSerivce,
+    constructor(private tmCourseTemplateListService: TmCourseTemplateListSerivce, public dataService: DataService, 
         public uiRouter: UIRouter, public domain: TmCourseTemplateDomain, 
         public tipSharedService: TipSharedService, public tmCourseTemplateService: TmCourseTemplateService) {
-        super("tmCourseTemplateList", uiRouter, domain, tipSharedService, tmCourseTemplateService);
-        this.dataService = tipSharedService.angularDataService;
-        this.tmCourseTemplateGridContainer = this.enums.TM_COURSE_TEMPLATE_LIST_GRID_CONTAINER;
-        this.tmCourseTemplateGenericName = this.enums.TM_COURSE_TEMPLATE_LIST_GENERIC_NAME;
+        super("tmCourseTemplateList", dataService, uiRouter, domain, tipSharedService, tmCourseTemplateService);
+        
+        this.tmCourseTemplateGridContainer = GRID_CONTAINERS_GENERIC_NAMES.TM_COURSE_TEMPLATE_LIST_GRID_CONTAINER;
+        this.tmCourseTemplateGenericName = GRID_CONTAINERS_GENERIC_NAMES.TM_COURSE_TEMPLATE_LIST_GENERIC_NAME;
         this.mapSource = null;
         if (!this.domain.originalGridData) {
             this.domain.originalGridData = [];
@@ -73,7 +74,7 @@ export class TmCourseTemplateList extends TmCourseTemplateCommonController imple
         if ( this.vari ) {
             this.tmCourseTemplateGridConfig = this.getListGridConfig();
         } else {
-            this.subscribeToEventQueueService(this.tipSharedService.appDomain, 'LANGUAGE_READY', () => {
+            this.tipSharedService.rootScope.$on( 'LANGUAGE_READY', () => {
                 this.vari = this.dataService.returnLanguage();
                 this.tmCourseTemplateGridConfig = this.getListGridConfig();
             } );

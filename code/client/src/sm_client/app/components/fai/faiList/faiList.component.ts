@@ -33,8 +33,8 @@ export class FaiListComponent extends FaiCommonController implements OnInit, OnD
             public notificationService: NotificationService) {
         super('faiList', faiService, domain, tipSharedService, notificationService);
 
-        this.gridContainer = this.enums.FAI_LIST_GRID_CONTAINER;
-        this.faiListGridName = this.enums.FAI_LIST_GRID_GENERIC_NAME;
+        this.gridContainer = this.enums.GRID_CONTAINERS_GENERIC_NAMES.FAI_LIST_GRID_CONTAINER;
+        this.faiListGridName = this.enums.GRID_CONTAINERS_GENERIC_NAMES.FAI_LIST_GRID_GENERIC_NAME;
 
         this.domain.mapSource = new DataSource({
             "store":    this.domain.faiListData,

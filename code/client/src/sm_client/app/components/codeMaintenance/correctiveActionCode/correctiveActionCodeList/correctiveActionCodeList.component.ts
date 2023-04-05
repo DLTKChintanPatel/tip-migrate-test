@@ -40,8 +40,8 @@ export class CorrectiveActionCodeList extends CorrectiveActionCodeCommonControll
         this.domain = correctiveActionCodeDomain;
         this.messageDialogBoxService = messageDialogBoxService;
         this.uiRouter = uiRouter;
-        this.gridListGenericName = this.enums.MD_CORRECTIVE_ACTION_LIST_GENERIC_NAME;
-        this.gridListContainer = this.enums.MD_CORRECTIVE_ACTION_LIST_GRID_CONTAINER;
+        this.gridListGenericName = this.enums.GRID_CONTAINERS_GENERIC_NAMES.MD_CORRECTIVE_ACTION_LIST_GENERIC_NAME;
+        this.gridListContainer = this.enums.GRID_CONTAINERS_GENERIC_NAMES.MD_CORRECTIVE_ACTION_LIST_GRID_CONTAINER;
     }
 
     ngOnInit(): void {

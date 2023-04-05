@@ -103,15 +103,15 @@ export class IpInspectListComponent extends IpInspectCommonController implements
         this.selectedPartOnHold = false;
         this.results = null;
         this.disabledMessage = null;
-        this.pivotGridContainer = this.enums.IP_INSPECT_LIST_PIVOT_CONTAINER;
-        this.pivotGridGenericName = this.enums.IP_INSPECT_LIST_PIVOT_GENERIC_NAME;
+        this.pivotGridContainer = this.enums.GRID_CONTAINERS_GENERIC_NAMES.IP_INSPECT_LIST_PIVOT_CONTAINER;
+        this.pivotGridGenericName = this.enums.GRID_CONTAINERS_GENERIC_NAMES.IP_INSPECT_LIST_PIVOT_GENERIC_NAME;
 
         if (this.tipSharedService.stateInfoService.stateInfo?.currentStateParams) {
             this.passedQuery = this.tipSharedService.stateInfoService.stateInfo.currentStateParams;
         }
 
-        this.gridContainer = this.enums.IP_LIST_GRID_CONTAINER;
-        this.ipListGenericName = this.enums.IP_LIST_GRID_GENERIC_NAME;
+        this.gridContainer = this.enums.GRID_CONTAINERS_GENERIC_NAMES.IP_LIST_GRID_CONTAINER;
+        this.ipListGenericName = this.enums.GRID_CONTAINERS_GENERIC_NAMES.IP_LIST_GRID_GENERIC_NAME;
         
         $log.info( "locus: ", this.domain.locus );
         if ( this.domain.isShopFloorIP ) {

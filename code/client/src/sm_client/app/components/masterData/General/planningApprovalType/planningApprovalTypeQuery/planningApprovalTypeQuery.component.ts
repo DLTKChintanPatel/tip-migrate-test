@@ -71,7 +71,7 @@ export class PlanningApprovalTypeQueryComponent extends PlanningApprovalTypeComm
                     }
 
                     //Move to list
-                    this.domain.formMode = this.enums.FROM_MODE_BROWSE;
+                    this.domain.formMode = this.enums.GRID_CONTAINERS_GENERIC_NAMES.FROM_MODE_BROWSE;
                     this.uiRouter.stateService.go('app.planningapprovaltype.planningapprovaltypelist');
                 }
             });

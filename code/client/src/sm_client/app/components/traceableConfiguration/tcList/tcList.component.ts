@@ -81,11 +81,11 @@ export class TcList extends TraceableConfigurationCommonController  implements O
        
        this.domain.clear();
        
-       this.tcListGridContainer = this.enums.TC_LIST_GRID_CONTAINER;
-       this.tcListConfigGenericName = this.enums.TC_LIST_GRID_GENERIC_NAME;
-       this.tcCompletionApprovalGridContainer = this.enums.TC_LIST_GRID_CONTAINER;
-       this.tcCompletionApprovalGridGenericName = this.enums.TC_LIST_GRID_GENERIC_NAME;
-       this.messageDialogBoxService = this.tipSharedService.messageDialogBoxService;
+       this.tcListGridContainer = this.enums.GRID_CONTAINERS_GENERIC_NAMES.TC_LIST_GRID_CONTAINER;
+       this.tcListConfigGenericName = this.enums.GRID_CONTAINERS_GENERIC_NAMES.TC_LIST_GRID_GENERIC_NAME;
+       this.tcCompletionApprovalGridContainer = this.enums.GRID_CONTAINERS_GENERIC_NAMES.TC_LIST_GRID_CONTAINER;
+       this.tcCompletionApprovalGridGenericName = this.enums.GRID_CONTAINERS_GENERIC_NAMES.TC_LIST_GRID_GENERIC_NAME;
+       this.messageDialogBoxService = this.tipSharedService.messageDialogBoxAngularService;
        let stateParams = this.tipSharedService.uiRouter.globals.params;
        if (stateParams && stateParams.accessType) {
            this.domain.accessType = stateParams.accessType;

@@ -41,8 +41,8 @@ export class RiskAssessmentLevelList extends RiskAssessmentLevelCommonController
         this.domain = riskAssessmentLevelDomain;
         this.messageDialogBoxService = messageDialogBoxService;
         this.uiRouter = uiRouter;
-        this.mdRiskAssessmentLevelListGenericName = this.enums.RISK_ASSESSMENT_GRID_GENERIC_NAME;
-        this.mdRiskAssessmentLevelListGridContainer = this.enums.RISK_ASSESSMENT_GRID_CONTAINER;
+        this.mdRiskAssessmentLevelListGenericName = this.enums.GRID_CONTAINERS_GENERIC_NAMES.RISK_ASSESSMENT_GRID_GENERIC_NAME;
+        this.mdRiskAssessmentLevelListGridContainer = this.enums.GRID_CONTAINERS_GENERIC_NAMES.RISK_ASSESSMENT_GRID_CONTAINER;
     }
 
     ngAfterViewInit(): void {

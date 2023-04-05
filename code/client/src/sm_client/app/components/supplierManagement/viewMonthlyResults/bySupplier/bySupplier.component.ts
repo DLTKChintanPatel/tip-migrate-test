@@ -42,7 +42,7 @@ export class BySupplier extends ViewMonthlyResultsCommonController implements On
         this.vari = this.dataService.languageObject;
 
         this.gridContainer = "bySupplierGridView";
-        this.viewMonthBySupGenericName = this.enums.SUPPLIER_VIEWMONTH_BYSUPPLIER_GENERIC_NAME;
+        this.viewMonthBySupGenericName = this.enums.GRID_CONTAINERS_GENERIC_NAMES.SUPPLIER_VIEWMONTH_BYSUPPLIER_GENERIC_NAME;
 
         let self = this;
         this.subscribeToEventQueueService(this.domain, 'UPDATE_LANG', () =>{

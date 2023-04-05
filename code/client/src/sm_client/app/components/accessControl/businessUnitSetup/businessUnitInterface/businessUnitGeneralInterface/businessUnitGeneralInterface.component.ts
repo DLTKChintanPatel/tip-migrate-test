@@ -374,7 +374,7 @@ export class BusinessUnitGeneralInterfaceComponent extends  BusinessUnitInterfac
             if (params.timeZoneInfo) {
                 params.timeZoneId = params.timeZoneInfo.zoneId;
             }
-            params.notifiTemplt = this.enums.DEFAULT_ERROR_NOTIFICATION_TEMPLATE_FOR_INTERFACE;
+            params.notifiTemplt = this.enums.GRID_CONTAINERS_GENERIC_NAMES.DEFAULT_ERROR_NOTIFICATION_TEMPLATE_FOR_INTERFACE;
             this.businessUnitGeneralInterfaceService.saveInterFaceProfile(params).subscribe(data => {
                 if (data.message) {
                     let warningMessage = this.getVariMessage(data.message);

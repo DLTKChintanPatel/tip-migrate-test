@@ -16,6 +16,7 @@ import { GenericRelationTabUtils } from 'src/sm_client/app/components/common/gen
 import { TipGridConfig } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
 import { firstValueFrom } from 'src/sm_client/app/utils/observableUtils';
 import { CauseCodeFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/causeCodeFindForm/causeCodeFindForm.component';
+import { GRID_CONTAINERS_GENERIC_NAMES } from 'src/sm_client/app/components/common/enums-angular';
 
 @Component({
     selector: 'nc-type-setup-cause-code-relation',
@@ -52,8 +53,8 @@ export class NcTypeSetupCauseCodeRelation extends NcTypeSetupCommonController im
         super.onInit();
         this.gridData = [];
         this.selectedRelation = {};
-        this.gridContainer = this.enums.CAUSE_CODE_NC_TYPE_LIST_GRID_CONTAINER;
-        this.gridContainerGenericName = this.enums.CAUSE_CODE_NC_TYPE_LIST_GRID_GENERIC_NAME;
+        this.gridContainer = GRID_CONTAINERS_GENERIC_NAMES.CAUSE_CODE_NC_TYPE_LIST_GRID_CONTAINER;
+        this.gridContainerGenericName = GRID_CONTAINERS_GENERIC_NAMES.CAUSE_CODE_NC_TYPE_LIST_GRID_GENERIC_NAME;
         this.selectedRelationIndex = 0;
         this.isCreatingNewRelation = false;
         this.domain.relationDataEdited = false;

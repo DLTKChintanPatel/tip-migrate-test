@@ -12,6 +12,7 @@ import DataSource from "devextreme/data/data_source";
 import { TipGridConfig } from "src/sm_client/app/components/tipBasicComponents/grid/grid.types";
 import { ViewMonthlyResultsService } from "../viewMonthlyResults.service";
 import { SupplierMonthlyResult } from "src/sm_client/app/common/dataservice/domain/supplierMonthlyResult.model";
+import { GRID_CONTAINERS_GENERIC_NAMES } from "../../../common/enums-angular";
 
 @Component({
     selector: 'supplier-grid-view',
@@ -51,7 +52,7 @@ export class SupplierGridView extends ViewMonthlyResultsCommonController impleme
 
     ngOnInit(): void {
         super.onInit();
-        this.supplierViewMonthListGenericName = this.enums.SUPPLIER_VIEWMONTH_LIST_GENERIC_NAME;
+        this.supplierViewMonthListGenericName = GRID_CONTAINERS_GENERIC_NAMES.SUPPLIER_VIEWMONTH_LIST_GENERIC_NAME;
 
         $log.info("listLoaded: " + this.viewMonthlyResultsService.listLoaded);
 

@@ -87,8 +87,8 @@ export class PartGroupClauseCodeRelation extends PartGroupCommonController imple
 
     ngOnInit(): void {
         super.onInit();
-        this.partGroupClauseCodeRelationListGridContainer = this.enums.PART_GROUP_CLAUSE_CODE_RELATION_LIST_GRID_CONTAINER;
-        this.partGroupClauseCodeRelationListGenericName = this.enums.PART_GROUP_CLAUSE_CODE_RELATION_LIST_GENERIC_NAME;
+        this.partGroupClauseCodeRelationListGridContainer = this.enums.GRID_CONTAINERS_GENERIC_NAMES.PART_GROUP_CLAUSE_CODE_RELATION_LIST_GRID_CONTAINER;
+        this.partGroupClauseCodeRelationListGenericName = this.enums.GRID_CONTAINERS_GENERIC_NAMES.PART_GROUP_CLAUSE_CODE_RELATION_LIST_GENERIC_NAME;
         this.loadData();
         this.subscribeToEventQueueService(this.domain,  'LANGUAGE_READY', () => {
             this.vari = this.dataService.returnLanguage();

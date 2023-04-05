@@ -64,8 +64,8 @@ export class WarehousePartNumber extends WarehouseCommonController implements On
         super.onInit();
         this.massUpdate = {};
 
-        this.warehouseGridContainer = this.enums.WAREHOUSE_PART_NUMBER_LIST_GRID_CONTAINER;
-        this.warehouseGenericName = this.enums.WAREHOUSE_PART_NUMBER_LIST_GENERIC_NAME;
+        this.warehouseGridContainer = this.enums.GRID_CONTAINERS_GENERIC_NAMES.WAREHOUSE_PART_NUMBER_LIST_GRID_CONTAINER;
+        this.warehouseGenericName = this.enums.GRID_CONTAINERS_GENERIC_NAMES.WAREHOUSE_PART_NUMBER_LIST_GENERIC_NAME;
 
         let self = this;
         this.domain.defaultItemType = 'E';

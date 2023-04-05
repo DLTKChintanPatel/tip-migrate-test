@@ -201,8 +201,8 @@ export class IpInspectInspect extends IpInspectCommonController implements OnIni
         this.ipInspectInspectionGridGenericName = 'ipInspectInspectionGridGenericName';
         this.ipFaiDetailGridContainer = 'ipFaiDetailGridContainer';
         this.ipToolUsageGridContainer = 'ipToolUsageGridContainer';
-        this.RIToolListingGridContainer = this.enums.RI_TOOL_USAGE_GRID_CONTAINER;
-        this.RIToolUsageGridGenericName = this.enums.RI_TOOL_USAGE_GRID_GENERIC_NAME;
+        this.RIToolListingGridContainer = this.enums.GRID_CONTAINERS_GENERIC_NAMES.RI_TOOL_USAGE_GRID_CONTAINER;
+        this.RIToolUsageGridGenericName = this.enums.GRID_CONTAINERS_GENERIC_NAMES.RI_TOOL_USAGE_GRID_GENERIC_NAME;
         this.domain.selectedCriteria = {} as InspectionCriteriaDTO;
         this.domain.selectedRowIndex = 0;
         this.reqToolListingData = [];

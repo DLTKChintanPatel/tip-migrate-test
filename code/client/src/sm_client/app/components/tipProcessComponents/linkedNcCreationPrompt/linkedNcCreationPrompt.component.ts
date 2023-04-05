@@ -1,6 +1,6 @@
 import {AfterViewInit, Component, ElementRef, EventEmitter, Input, OnInit, Output, ViewChild} from '@angular/core';
 import {TipGridColumn, TipGridConfig} from '../../tipBasicComponents/grid/grid.types';
-import Enums from '../../common/enums';
+import Enums from '../../common/enums-angular';
 import {AngularDataService} from '../../../common/dataservice/angularDataService.service';
 import {GridComponent, gridDoubleClick} from "../../tipBasicComponents/grid/grid.component";
 import {NclineListDTO} from "../../../common/dataservice/dto/nclineListDTO.model";

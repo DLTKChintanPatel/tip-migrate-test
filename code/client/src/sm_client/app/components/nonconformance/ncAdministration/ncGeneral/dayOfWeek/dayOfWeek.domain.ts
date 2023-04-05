@@ -3,7 +3,7 @@
 import $log from 'hlog';
 import { Injectable } from '@angular/core';
 import { EventQueueService } from '../../../../../appEvent/event.queue.service';
-// import Enums from '../../../../common/enums';
+// import Enums from '../../../../common/enums-angular';
 
 const AP = new WeakMap();
 

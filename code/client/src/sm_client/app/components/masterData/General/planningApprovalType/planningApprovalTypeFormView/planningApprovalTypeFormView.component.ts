@@ -22,6 +22,7 @@ import lodash from 'lodash'
 import { dateToFrmtDateDetailedWithoutAmPm } from 'src/sm_client/app/utils/dateUtils';
 import { ValueChangedEvent } from 'devextreme/ui/text_box';
 import { ReassigneeFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/reassigneeFindForm/reassigneeFindForm.component';
+import { GRID_CONTAINERS_GENERIC_NAMES } from 'src/sm_client/app/components/common/enums-angular';
 
 interface EditablePlanningApprovalType extends Omit<GPlanningApprovalType, 'requireCompleteCm'> {
 	requireCompleteCm?: boolean | TipBooleanType
@@ -78,12 +79,12 @@ export class PlanningApprovalTypeFormViewComponent extends PlanningApprovalTypeC
 		};
 
 		//BROWSE MODE
-		if (this.domain.formMode != this.enums.FROM_MODE_NEW) {
+		if (this.domain.formMode != this.enums.GRID_CONTAINERS_GENERIC_NAMES.FROM_MODE_NEW) {
 			this.setFormBrowseMode();
 		}
 
 		//NEW MODE
-		if (this.domain.formMode == this.enums.FROM_MODE_NEW) {
+		if (this.domain.formMode == this.enums.GRID_CONTAINERS_GENERIC_NAMES.FROM_MODE_NEW) {
 			this.setFormNewMode();
 		}
 
@@ -138,19 +139,19 @@ export class PlanningApprovalTypeFormViewComponent extends PlanningApprovalTypeC
 	}
 
 	valueChanged() {
-		if (this.domain.formMode == this.enums.FROM_MODE_BROWSE) {
+		if (this.domain.formMode == GRID_CONTAINERS_GENERIC_NAMES.FROM_MODE_BROWSE) {
 			this.setFormEditMode();
-		} else if (this.domain.formMode == this.enums.FROM_MODE_EDIT) {
+		} else if (this.domain.formMode == GRID_CONTAINERS_GENERIC_NAMES.FROM_MODE_EDIT) {
 			//Not doing anyting
 
-		} else if (this.domain.formMode == this.enums.FROM_MODE_NEW) {
+		} else if (this.domain.formMode == GRID_CONTAINERS_GENERIC_NAMES.FROM_MODE_NEW) {
 			//Not doing anyting
 		}
 	}
 
 	setFormBrowseMode() {
 		if (objectIsEmpty(this.domain.currentSelectedRecord)) {
-			this.formMode = this.enums.FROM_MODE_BROWSE;
+			this.formMode = GRID_CONTAINERS_GENERIC_NAMES.FROM_MODE_BROWSE;
 			this.setDefaultPlanApproval();
 			this.domain.setBrowseModeBtnState();
 			this.resetBtnState(false);
@@ -169,8 +170,8 @@ export class PlanningApprovalTypeFormViewComponent extends PlanningApprovalTypeC
 		this.disabledState.revisedBy = true,
 		this.disabledState.dateModified = true,
 		this.disabledState.businessUnit = true;
-		this.domain.formMode = this.enums.FROM_MODE_BROWSE;
-		this.formMode = this.enums.FROM_MODE_BROWSE;
+		this.domain.formMode = GRID_CONTAINERS_GENERIC_NAMES.FROM_MODE_BROWSE;
+		this.formMode = GRID_CONTAINERS_GENERIC_NAMES.FROM_MODE_BROWSE;
 		
 		this.domain.setBrowseModeBtnState();
 		this.resetBtnState(false);
@@ -179,7 +180,7 @@ export class PlanningApprovalTypeFormViewComponent extends PlanningApprovalTypeC
 
 	setFormEditMode() {
 		this.domain.setEditModeBtnState();
-		this.domain.formMode = this.enums.FROM_MODE_EDIT;
+		this.domain.formMode = GRID_CONTAINERS_GENERIC_NAMES.FROM_MODE_EDIT;
 	}
 
 	setFormNewMode() {
@@ -211,13 +212,13 @@ export class PlanningApprovalTypeFormViewComponent extends PlanningApprovalTypeC
 		let saveParam = {
 			"approvalType": lodash.cloneDeep(this.record) as GPlanningApprovalType,
 			"businessUnit": this.userData.businessUnit,
-			"isNew": this.domain.formMode == this.enums.FROM_MODE_NEW
+			"isNew": this.domain.formMode == GRID_CONTAINERS_GENERIC_NAMES.FROM_MODE_NEW
 		};
 
-		if (this.domain.formMode == this.enums.FROM_MODE_EDIT
+		if (this.domain.formMode == GRID_CONTAINERS_GENERIC_NAMES.FROM_MODE_EDIT
 			&& !this.validateEditedRecord()) {
 			return;
-		} else if (this.domain.formMode == this.enums.FROM_MODE_NEW
+		} else if (this.domain.formMode == GRID_CONTAINERS_GENERIC_NAMES.FROM_MODE_NEW
 			&& !this.validateNewRecord()) {
 			return;
 		}
@@ -235,13 +236,13 @@ export class PlanningApprovalTypeFormViewComponent extends PlanningApprovalTypeC
 							this.focusPlanningApprovalType();
 						});
 				} else {
-					if (this.domain.formMode == this.enums.FROM_MODE_NEW) {
+					if (this.domain.formMode == this.enums.GRID_CONTAINERS_GENERIC_NAMES.FROM_MODE_NEW) {
 						this.domain.recordInserted(data.gplanningApprovalType);
 					} else {
 						this.domain.recordUpdated(data.gplanningApprovalType);
 					}
 					//Browse State
-					this.domain.formMode == this.enums.FROM_MODE_BROWSE;
+					this.domain.formMode == this.enums.GRID_CONTAINERS_GENERIC_NAMES.FROM_MODE_BROWSE;
 					this.domain.setBrowseModeBtnState();
 					this.setFormBrowseMode();
 				}
@@ -271,8 +272,8 @@ export class PlanningApprovalTypeFormViewComponent extends PlanningApprovalTypeC
 
 	/*Start Approval Grid*/
 	setupApprovalGrid() {
-		this.gridListContainer = this.enums.APPROVAL_GROUP_RELATION_GRID_CONTAINER;
-		this.genericName = this.enums.APPROVAL_GROUP_RELATION_GRID_GENERIC_NAME;
+		this.gridListContainer = GRID_CONTAINERS_GENERIC_NAMES.APPROVAL_GROUP_RELATION_GRID_CONTAINER;
+		this.genericName = GRID_CONTAINERS_GENERIC_NAMES.APPROVAL_GROUP_RELATION_GRID_GENERIC_NAME;
 		this.resetApprovalsDomain();
 	}
 
@@ -295,7 +296,7 @@ export class PlanningApprovalTypeFormViewComponent extends PlanningApprovalTypeC
 		gridConfig.onRowInserting = (e) => {
 			e.cancel = this.saveApprovalRecord(e.data)
 				.then(() => {
-					this.formMode = this.enums.FROM_MODE_BROWSE;
+					this.formMode = this.enums.GRID_CONTAINERS_GENERIC_NAMES.FROM_MODE_BROWSE;
 				});
 		};
 
@@ -338,8 +339,8 @@ export class PlanningApprovalTypeFormViewComponent extends PlanningApprovalTypeC
 		//Selection Handle/Double click editing***
 		gridConfig.onSelectionChanged = (e) => {
 			//Do not select/edit another row if there is already a row editing
-			if (this.formMode == this.enums.FROM_MODE_EDIT ||
-				this.formMode == this.enums.FROM_MODE_NEW) {
+			if (this.formMode == this.enums.GRID_CONTAINERS_GENERIC_NAMES.FROM_MODE_EDIT ||
+				this.formMode == this.enums.GRID_CONTAINERS_GENERIC_NAMES.FROM_MODE_NEW) {
 				var selectedRows = e.selectedRowKeys;
 				e.component.deselectRows(selectedRows);
 			}
@@ -349,8 +350,8 @@ export class PlanningApprovalTypeFormViewComponent extends PlanningApprovalTypeC
 				return;
 			} else if (e.data) {
 				//Do not select/edit another row if there is already a row editing
-				if (this.formMode == this.enums.FROM_MODE_EDIT ||
-					this.formMode == this.enums.FROM_MODE_NEW || this.record.rStatus == "I") {
+				if (this.formMode == this.enums.GRID_CONTAINERS_GENERIC_NAMES.FROM_MODE_EDIT ||
+					this.formMode == this.enums.GRID_CONTAINERS_GENERIC_NAMES.FROM_MODE_NEW || this.record.rStatus == "I") {
 					return;
 				}
 
@@ -429,7 +430,7 @@ export class PlanningApprovalTypeFormViewComponent extends PlanningApprovalTypeC
 	}
 
 	newRecord() {
-		this.formMode = this.enums.FROM_MODE_NEW;
+		this.formMode = this.enums.GRID_CONTAINERS_GENERIC_NAMES.FROM_MODE_NEW;
 		this.currentSelectedRecord = {
 			"approvalGroup": '',
 			"asmntOrder": null,
@@ -444,7 +445,7 @@ export class PlanningApprovalTypeFormViewComponent extends PlanningApprovalTypeC
 	}
 
 	cancelChange() {
-		if (this.formMode == this.enums.FROM_MODE_EDIT) {
+		if (this.formMode == this.enums.GRID_CONTAINERS_GENERIC_NAMES.FROM_MODE_EDIT) {
 			this.currentSelectedRecord.approvalGroup
 				= this.oldDataForCancel.approvalGroup;
 			this.currentSelectedRecord.asmntOrder
@@ -453,7 +454,7 @@ export class PlanningApprovalTypeFormViewComponent extends PlanningApprovalTypeC
 		let datagrid = this.getGridInstance();
 		datagrid.cancelEditData();
 
-		this.formMode = this.enums.FROM_MODE_BROWSE;
+		this.formMode = this.enums.GRID_CONTAINERS_GENERIC_NAMES.FROM_MODE_BROWSE;
 
 		setTimeout(() => {
 			this.setApprovalsBrowseModeBtnState();
@@ -468,10 +469,10 @@ export class PlanningApprovalTypeFormViewComponent extends PlanningApprovalTypeC
 		datagrid.saveEditData().then((e) => {
 			//We need to additionaly handle update here,
 			//because onRowUpdating will not fire bacase of custom edit template
-			if (that.formMode == that.enums.FROM_MODE_EDIT) {
+			if (that.formMode == GRID_CONTAINERS_GENERIC_NAMES.FROM_MODE_EDIT) {
 				that.saveApprovalRecord()
 					.then(() => {
-						this.formMode = that.enums.FROM_MODE_BROWSE;
+						this.formMode = GRID_CONTAINERS_GENERIC_NAMES.FROM_MODE_BROWSE;
 					})
 					.catch(() => {
 						datagrid.editRow(this.currentRecordIndex);
@@ -493,7 +494,7 @@ export class PlanningApprovalTypeFormViewComponent extends PlanningApprovalTypeC
 			"planApprTypeApprGrpList": []
 		};
 
-		if (this.formMode == this.enums.FROM_MODE_NEW) {
+		if (this.formMode == this.enums.GRID_CONTAINERS_GENERIC_NAMES.FROM_MODE_NEW) {
 			let apprGrp = data;
 			apprGrp.planningApprovalType = this.record.planningApprovalType;
 			apprGrp.businessUnit = this.userData.businessUnit;
@@ -504,10 +505,10 @@ export class PlanningApprovalTypeFormViewComponent extends PlanningApprovalTypeC
 			saveParam.planApprTypeApprGrpList = [this.visibleItems[this.currentRecordIndex]];
 		}
 
-		if (this.formMode == this.enums.FROM_MODE_EDIT
+		if (this.formMode == this.enums.GRID_CONTAINERS_GENERIC_NAMES.FROM_MODE_EDIT
 			&& !this.validateApprovalEditedRecord()) {
 			return;
-		} else if (this.formMode == this.enums.FROM_MODE_NEW
+		} else if (this.formMode == this.enums.GRID_CONTAINERS_GENERIC_NAMES.FROM_MODE_NEW
 			&& !this.validateApprovalNewRecord()) {
 			return;
 		}
@@ -625,13 +626,13 @@ export class PlanningApprovalTypeFormViewComponent extends PlanningApprovalTypeC
 	}
 	/* Button States*/
 	setApprovalsBrowseModeBtnState() {
-		this.formMode == this.enums.FROM_MODE_BROWSE;
+		this.formMode == this.enums.GRID_CONTAINERS_GENERIC_NAMES.FROM_MODE_BROWSE;
 
 		let index = this.currentRecordIndex;
 
 		if (this.visibleItems.length > 1) {
 			this.disableBtn = {
-				"New": this.isReadOnly() || (this.domain.formMode == this.enums.FROM_MODE_NEW),
+				"New": this.isReadOnly() || (this.domain.formMode == this.enums.GRID_CONTAINERS_GENERIC_NAMES.FROM_MODE_NEW),
 
 				"Delete": (this.visibleItems.length == 0)
 					|| (this.currentRecordIndex == -1)
@@ -642,7 +643,7 @@ export class PlanningApprovalTypeFormViewComponent extends PlanningApprovalTypeC
 			};
 		} else {
 			this.disableBtn = {
-				"New": this.isReadOnly(this.currentSelectedRecord) || (this.domain.formMode == this.enums.FROM_MODE_NEW) || !this.currentSelectedRecord || !Boolean(this.currentSelectedRecord.planningApprovalType),
+				"New": this.isReadOnly(this.currentSelectedRecord) || (this.domain.formMode == this.enums.GRID_CONTAINERS_GENERIC_NAMES.FROM_MODE_NEW) || !this.currentSelectedRecord || !Boolean(this.currentSelectedRecord.planningApprovalType),
 				"Delete": (this.visibleItems.length == 0)
 					|| (this.currentRecordIndex == -1)
 					|| this.isReadOnly(this.currentSelectedRecord),
@@ -668,13 +669,13 @@ export class PlanningApprovalTypeFormViewComponent extends PlanningApprovalTypeC
 		let dataGrid = this.getGridInstance();
 		dataGrid.selectRows(row, false);
 		this.setApprovalsBrowseModeBtnState();
-		this.formMode = this.enums.FROM_MODE_BROWSE;
+		this.formMode = this.enums.GRID_CONTAINERS_GENERIC_NAMES.FROM_MODE_BROWSE;
 	}
 
 	gridValueChanged(field, value) {
 		this.setOriginalApprovalGroupRelRecord();
-		if (this.formMode == this.enums.FROM_MODE_BROWSE) {
-			this.formMode = this.enums.FROM_MODE_EDIT;
+		if (this.formMode == this.enums.GRID_CONTAINERS_GENERIC_NAMES.FROM_MODE_BROWSE) {
+			this.formMode = this.enums.GRID_CONTAINERS_GENERIC_NAMES.FROM_MODE_EDIT;
 		}
 		if (this.currentSelectedRecord) {
 			this.currentSelectedRecord[field] = value;
@@ -685,8 +686,8 @@ export class PlanningApprovalTypeFormViewComponent extends PlanningApprovalTypeC
 	}
 
 	gridKeyDown(field, value) {
-		if (this.formMode == this.enums.FROM_MODE_BROWSE)
-			this.formMode = this.enums.FROM_MODE_EDIT;
+		if (this.formMode == this.enums.GRID_CONTAINERS_GENERIC_NAMES.FROM_MODE_BROWSE)
+			this.formMode = this.enums.GRID_CONTAINERS_GENERIC_NAMES.FROM_MODE_EDIT;
 		setTimeout(() => {
 			this.setApprovalsEditModeBtnState();
 		}, 0);
@@ -703,15 +704,15 @@ export class PlanningApprovalTypeFormViewComponent extends PlanningApprovalTypeC
 		if (data) {
 			this.setOriginalApprovalGroupRelRecord();
 			let dxdatagrid = this.getGridInstance();
-			if (this.formMode != this.enums.FROM_MODE_NEW) {
+			if (this.formMode != this.enums.GRID_CONTAINERS_GENERIC_NAMES.FROM_MODE_NEW) {
 				this.currentSelectedRecord = dxdatagrid.getKeyByRowIndex(this.openFindFormIndex);
 				this.currentSelectedRecord.approvalGroup = data;
 			}
 			this.currentRecordIndex = this.openFindFormIndex;
 			this.customEditField.approvalGroup = data;
 			dxdatagrid.cellValue(this.currentRecordIndex, 'approvalGroup', data);
-			if (this.formMode == this.enums.FROM_MODE_BROWSE) {
-				this.formMode = this.enums.FROM_MODE_EDIT;
+			if (this.formMode == this.enums.GRID_CONTAINERS_GENERIC_NAMES.FROM_MODE_BROWSE) {
+				this.formMode = this.enums.GRID_CONTAINERS_GENERIC_NAMES.FROM_MODE_EDIT;
 			}
 			setTimeout(() => {
 				this.setApprovalsEditModeBtnState();
@@ -727,14 +728,14 @@ export class PlanningApprovalTypeFormViewComponent extends PlanningApprovalTypeC
 	}
 
 	setOriginalApprovalGroupRelRecord() {
-		if (this.formMode != this.enums.FROM_MODE_EDIT && this.currentSelectedRecord) {
+		if (this.formMode != this.enums.GRID_CONTAINERS_GENERIC_NAMES.FROM_MODE_EDIT && this.currentSelectedRecord) {
 			this.oldDataForCancel = angular.copy(this.currentSelectedRecord);
 		}
 	}
 
 	isValidForEditingApprovalGroup(index, isNewlyInsertedRow) {
-		return !this.readOnly && ((this.formMode == this.enums.FROM_MODE_NEW && isNewlyInsertedRow)
-			|| (this.formMode != this.enums.FROM_MODE_NEW && (this.formMode == this.enums.FROM_MODE_BROWSE || this.currentRecordIndex == index)));
+		return !this.readOnly && ((this.formMode == this.enums.GRID_CONTAINERS_GENERIC_NAMES.FROM_MODE_NEW && isNewlyInsertedRow)
+			|| (this.formMode != this.enums.GRID_CONTAINERS_GENERIC_NAMES.FROM_MODE_NEW && (this.formMode == this.enums.GRID_CONTAINERS_GENERIC_NAMES.FROM_MODE_BROWSE || this.currentRecordIndex == index)));
 	}
 
 	cleanup(eventType, event) {

@@ -47,8 +47,8 @@ export class PurchasingDetail extends PurchasingDetailCommonController implement
         this.messageDialogBoxService = messageDialogBoxService;
         this.uiRouter = uiRouter;
         this.vari = this.dataService.languageObject;
-        this.poAuditGridContainer = this.enums.PO_AUDIT_GRID_CONTAINER;
-        this.poAuditGenericName = this.enums.PO_AUDIT_GENERIC_NAME;
+        this.poAuditGridContainer = this.enums.GRID_CONTAINERS_GENERIC_NAMES.PO_AUDIT_GRID_CONTAINER;
+        this.poAuditGenericName = this.enums.GRID_CONTAINERS_GENERIC_NAMES.PO_AUDIT_GENERIC_NAME;
         this.poAuditGridData = [];
         this.currentShipmentIndex = 0;
         this.purchaseData = this.purchasingDetailService.purchaseData;

@@ -32,8 +32,8 @@ export class FmeTypeListComponent extends FmeTypeCommonController implements OnI
         public tipSharedService: TipSharedService, public fmeTypeService: FmeTypeService) {
         super("fmeTypeList", domain, tipSharedService, fmeTypeService);
         
-        this.fmeTypeListGridContainer = this.enums.FME_TYPE_LIST_GRID_CONTAINER;
-        this.fmeTypeListGenericName = this.enums.FME_TYPE_LIST_GRID_GENERIC_NAME;
+        this.fmeTypeListGridContainer = this.enums.GRID_CONTAINERS_GENERIC_NAMES.FME_TYPE_LIST_GRID_CONTAINER;
+        this.fmeTypeListGenericName = this.enums.GRID_CONTAINERS_GENERIC_NAMES.FME_TYPE_LIST_GRID_GENERIC_NAME;
         
         this.isFilteredOrSorted = false;
         this.loadData();

@@ -40,8 +40,8 @@ export class WorkCenterList extends WorkCenterCommonController implements OnInit
         this.domain = workCenterDomain;
         this.messageDialogBoxService = messageDialogBoxService;
         this.uiRouter = uiRouter;
-        this.gridListGenericName = this.enums.WORK_CENTER_LIST_GENERIC_NAME;
-        this.gridListContainer = this.enums.WORK_CENTER_LIST_GRID_CONTAINER;
+        this.gridListGenericName = this.enums.GRID_CONTAINERS_GENERIC_NAMES.WORK_CENTER_LIST_GENERIC_NAME;
+        this.gridListContainer = this.enums.GRID_CONTAINERS_GENERIC_NAMES.WORK_CENTER_LIST_GRID_CONTAINER;
     }
 
     ngAfterViewInit(): void {
