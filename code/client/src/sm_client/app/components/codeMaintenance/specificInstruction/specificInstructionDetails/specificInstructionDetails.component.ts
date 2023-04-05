@@ -1597,14 +1597,14 @@ export class SpecificInstructionDetailsComponent extends BaseComponentController
 		                <label>{{vari[0].REQUIRED}}</label>
                     </div>
                     <div class='col-xs-12' >
-                        <tip-grid-angular #customDataCalcGridComponent
+                        <tip-grid #customDataCalcGridComponent
                             [gridContainer]="customDataCalcGridContainer"
                             [gridconfig]="customDataCalcGridConfig"
                             [stateGenericName]="customDataCalcGridGenericName"
                             [results]="customDataCalcGridData[element.elementId]"
                             [lang]= "vari[0]"
                             >
-                        </tip-grid-angular>
+                        </tip-grid>
                     </div>
                 </div>
             </div>
@@ -1617,14 +1617,14 @@ export class SpecificInstructionDetailsComponent extends BaseComponentController
                         <div class="col-sm-8 col-xs-8"><input type="text" class="form-control" [(ngModel)]="element.label" readonly/></div>
                     </div>
                     <div class='col-xs-12 margin-btn-rows'>
-                        <tip-grid-angular #timeLapseEventListGridComponent
+                        <tip-grid #timeLapseEventListGridComponent
                             [gridContainer]= "element.timeLapseEventListGridConainer" 
                             [gridConfig]= "element.timeLapseEventListGridConfig" 
                             [results]= "element.attributes" 
                             [stateGenericName]= "element.timeLapseEventListGenericName"
                             [lang]= "vari[0]"
                             >
-                        </tip-grid-angular>
+                        </tip-grid>
                     </div>
                 </div>
             </div>

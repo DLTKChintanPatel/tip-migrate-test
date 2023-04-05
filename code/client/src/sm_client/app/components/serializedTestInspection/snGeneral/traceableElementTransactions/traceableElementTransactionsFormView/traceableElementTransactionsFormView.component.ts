@@ -1275,7 +1275,7 @@ export class TraceableElementTransactionsFormView extends BaseComponentControlle
             <div class="row" style="padding-top: 5px;">
                 <div class='col-xs-12 col-sm-12 margin-btn-rows'>
                     <!--+ element.id-->
-                    <tip-grid-angular #sfeTimeLapseInfoDataGrid
+                    <tip-grid #sfeTimeLapseInfoDataGrid
                         [gridContainer]="sfeTimeLapseInfoGridContainer + element.id"
                         [gridConfig]="timeLapseInfoGridConfig"
                         [results]="timeLapseInfoGridDataCollection[element.id]" 
@@ -1283,7 +1283,7 @@ export class TraceableElementTransactionsFormView extends BaseComponentControlle
                         [lang]="vari[0]"
                         [gridHelper]="sfeTimeLapseInfoGridHelper"
                     >
-                    </tip-grid-angular>
+                    </tip-grid>
                 </div>
             </div>
         </div>`;

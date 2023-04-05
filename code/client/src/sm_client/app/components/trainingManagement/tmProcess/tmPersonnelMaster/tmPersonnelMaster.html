@@ -76,14 +76,14 @@
             <div class="modal-body" >
                 <div class="row margin-btn-rows">   
                     <div class="col-md-12 col-sm-12 col-xs-12" *ngIf="showTmPmAuditModal">
-                        <tip-grid-angular 
+                        <tip-grid 
                             [gridContainer]="tmPmHistoryListGridContainer" 
                             [gridConfig]="tmPmHistoryListGridConfig" 
                             [results]="tmPmHistoryList" 
                             [stateGenericName]="tmPmHistoryListGenericName"
                             [gridHelper]="tmPmHistoryListGridHelper"
                             [lang]= "vari[0]">
-                        </tip-grid-angular>
+                        </tip-grid>
                     </div>
                 </div>
                 <div class="row margin-btn-rows" *ngIf="commentSectionShow">   

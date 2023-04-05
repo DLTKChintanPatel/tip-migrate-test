@@ -332,13 +332,13 @@
                 </div>
                 <div class="row">
                     <div class="col-sm-12">
-                        <tip-grid-angular 
+                        <tip-grid 
                             #traceByLotGrid
                             [gridContainer]="traceByLotGridContainer"
                             [gridConfig]="traceByLotGridConfig"
                             [lang]="vari[0]"
                             [results]="traceByLotGridData"
-                        ></tip-grid-angular>
+                        ></tip-grid>
                     </div>
                 </div>
             </div>
@@ -454,13 +454,13 @@
                         </div>
                     </div>
                     <div class="col-md-4 col-sm-4">
-                        <tip-grid-angular 
+                        <tip-grid 
                             #traceBySerialGrid
                             [gridContainer]="traceBySerialGridContainer"
                             [gridConfig]="traceBySerialGridConfig"
                             [lang]="vari[0]"
                             [results]="traceBySerialGridData">
-                        </tip-grid-angular>
+                        </tip-grid>
                     </div>
                 </div>
             </div>
@@ -510,13 +510,13 @@
                 </div>
                 <div class="row">
                     <div class="col-md-12 col-sm-12">
-                        <tip-grid-angular 
+                        <tip-grid 
                             #associatedReceiversGrid
                             [gridContainer]="associatedReceiversGridContainer"
                             [gridConfig]="associatedReceiversGridConfig"
                             [lang]="vari[0]"
                             [results]="associatedReceiversGridData">
-                        </tip-grid-angular>
+                        </tip-grid>
                     </div>
                 </div>
             </div>
@@ -568,13 +568,13 @@
                         <div class="row">
                             <div class="col-sm-12">
                                 <span>{{vari[0].UNASSIGNED}}</span>
-                                <tip-grid-angular 
+                                <tip-grid 
                                     #traceGrid
                                     [gridContainer]="traceGridContainer"
                                     [gridConfig]="traceGridConfig"
                                     [lang]="vari[0]"
                                     [results]="traceGridData">
-                                </tip-grid-angular>
+                                </tip-grid>
                             </div>
                         </div>
                     </div>
@@ -598,13 +598,13 @@
                         <div class="row">
                             <div class="col-sm-12">
                                 <span>{{vari[0].ASSIGNED}}</span>
-                                <tip-grid-angular 
+                                <tip-grid 
                                     #assignGrid
                                     [gridContainer]="assignGridContainer"
                                     [gridConfig]="assignGridConfig"
                                     [lang]="vari[0]"
                                     [results]="assignGridData">
-                                </tip-grid-angular>
+                                </tip-grid>
                             </div>
                         </div>
                     </div>
@@ -693,13 +693,13 @@
                 <label> {{vari[0].SELECT_A_LETTER_TO_APPY_QTY_ANDASSOCIATED_TRACEABILITY}}</label>
                 <div class="row margin-btn-rows">
                     <div class="col-sm-12">
-                        <tip-grid-angular 
+                        <tip-grid 
                             #ncLetterListGrid
                             [gridContainer]="selectNcLetterContainer"
                             [gridConfig]="selectNcLetterGridConfig"
                             [lang]="vari[0]"
                             [results]="ncLetterListGridData">
-                        </tip-grid-angular>
+                        </tip-grid>
                     </div>
                 </div>
             </div>
@@ -758,13 +758,13 @@
 
                 <div class="row margin-btn-rows">
                     <div class="col-sm-12">
-                        <tip-grid-angular 
+                        <tip-grid 
                             #associatedWoListGrid
                             [gridContainer]="associatedWoListGridContainer"
                             [gridConfig]="associatedWoListGridConfig"
                             [lang]="vari[0]"
                             [results]="associatedWoListGridData">
-                        </tip-grid-angular>
+                        </tip-grid>
                     </div>
                 </div>
             </div>
@@ -818,7 +818,7 @@
                     <div class="col-sm-12">
                         <div class="row">
                             <div class="col-sm-12">
-                                <tip-grid-angular
+                                <tip-grid
                                     #ncTypeUpdateListGrid
                                     [gridContainer]="ncTypeUpdateListGridContainer"
                                     [stateGenericName]="ncTypeListGenericName"
@@ -826,7 +826,7 @@
                                     [gridHelper]="ncTypeListGridHelper"
                                     [lang]="vari[0]"
                                     [results]="ncTypeListGridData"
-                                ></tip-grid-angular>
+                                ></tip-grid>
                             </div>
                         </div>
                     </div>
@@ -853,7 +853,7 @@
                         <div class="row">
                             <div class="col-sm-12">
                                 
-                                <tip-grid-angular
+                                <tip-grid
                                     #ncSerialListGrid
                                     [gridContainer]="ncSerialListGridContainer"
                                     [stateGenericName]="ncSerialListGenericName"
@@ -861,7 +861,7 @@
                                     [gridHelper]="ncSerialListGridHelper"
                                     [lang]="vari[0]"
                                     [results]="ncSerialListGridData"
-                                ></tip-grid-angular>
+                                ></tip-grid>
                             </div>
                         </div>
                     </div>

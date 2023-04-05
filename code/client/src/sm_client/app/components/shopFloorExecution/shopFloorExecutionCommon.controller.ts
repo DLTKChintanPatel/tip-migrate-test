@@ -9038,14 +9038,14 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
         </div>
         <div class="row margin-btn-rows" *ngIf="element.elementType === 'customDataCalculation'" >
             <div class='col-xs-12 margin-btn-rows' style="height: 400px">
-                    <tip-grid-angular #customDataCalcInstGridOnGroup
+                    <tip-grid #customDataCalcInstGridOnGroup
                         [gridContainer]="customDataCalcGridContainer + element.id" 
                         [gridConfig]="customDataCalcGridConfig"
                         [results]="customDataCalcGridData.get(element.id)" 
                         [stateGenericName]="customDataCalcGridGenericName + element.id" 
                         [gridHelper]="customDataCalcGridHelper.get(element.id)"
                         [lang]="vari[0]">
-                    </tip-grid-angular>
+                    </tip-grid>
             </div>
         </div>
         <div class="margin-btn-rows" style="margin:5px;" *ngIf="element.elementType === 'timeLapseEvent'">
@@ -9126,14 +9126,14 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
             <div class="row" style="padding-top: 5px;">
                 <div class='col-xs-12 col-sm-12 margin-btn-rows'>
                     <!--+ element.id-->
-                    <tip-grid-angular #sfeTimeLapseGridOnGroup
+                    <tip-grid #sfeTimeLapseGridOnGroup
                         [gridContainer]="sfeTimeLapseInfoGridContainer + element.id"
                         [gridConfig]="timeLapseInfoGridConfig"
                         [results]="timeLapseInfoGridDataCollection.get(element.id)" 
                         [stateGenericName]="sfeTimeLapseInfoGridGenericName" 
                         [gridHelper]="sfeTimeLapseInfoGridHelper.get(element.id)"
                         [lang]="vari[0]">
-                    </tip-grid-angular>
+                    </tip-grid>
                 </div>
             </div>
         </div>`;
