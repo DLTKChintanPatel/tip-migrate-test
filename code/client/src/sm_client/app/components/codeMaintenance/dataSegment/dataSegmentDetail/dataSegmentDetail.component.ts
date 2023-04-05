@@ -40,6 +40,7 @@ import { TipQaUiElement } from '../../../tipBasicComponents/tip-qa-ui/tip-qa-ui.
 export class DataSegmentDetail extends DataSegmentCommonController implements OnInit, OnDestroy, AfterViewInit {
     currentInvItemNumberSelectedRecord: TCMInventoryRecordDTO;
     customDataCalcGridInstance: dxDataGrid<any, any>;
+    customDataCaptureView: TipQaUiElement[] = [];
     dataSegmentDetailService: DataSegmentDetailService;
     dataSegmentHistoryData: CustomElementDTO[];
     dataSegmentService: DataSegmentService;
@@ -136,15 +137,10 @@ export class DataSegmentDetail extends DataSegmentCommonController implements On
     assetNumberGroupGrid: any[];
     assetFamilyGroupGrid: any[];
     previewElement: any;
-    selectedElementId: any = {}; //! one usage here, but no one is setting its value
-    updatedRecordAssetRow: any; //! only one usage at l-2005, setting it to null
-    //newCustomRowData: any;
-    //newDataSegmentRecord: any;
-    //record: any; //! ony usage was in initialization
-    sortableOptionsCustomDataCaptureView: any; //! no usage, only initialized
-    customDataCaptureView: TipQaUiElement[] = [];
-    segmentElementType: any; //! only one usage here, setting it to null
-    // newRecordAssetGroupsRow: any;
+    selectedElementId: any = {};
+    updatedRecordAssetRow: any;
+    sortableOptionsCustomDataCaptureView: any;
+    segmentElementType: any;
 
     assetNumberFindFormComponent = new LazyLoadedChildHelper<AssetNumberFindFormComponent>();
     @ViewChild(AssetNumberFindFormComponent) set assetNumberFindFormInit(element: AssetNumberFindFormComponent) {
@@ -202,9 +198,6 @@ export class DataSegmentDetail extends DataSegmentCommonController implements On
         this.initializeVariables();
         this.loadData();
         this.filterSegmentTypeList();
-        // if($stateParams.initNew) {
-        //     self.initNew();
-        // }
         if(this.uiRouter.globals.params['initNew']){
             this.initNew();
         }
@@ -220,21 +213,27 @@ export class DataSegmentDetail extends DataSegmentCommonController implements On
     configureGrids(): void {
         if(this.customDataCalcGridComponent){
             this.customDataCalGridHelper        = new GridHelper(this.dataService, this.customDataCalcGridContainer, this.customDataCalGridGenericName, this.customDataCalcGridComponent.getGridInstance());
+            this.customDataCalcGridConfig = this.getCustomDataCalcGridConfig();
         }
-        this.invItemNumberGridHelper        = new GridHelper(this.dataService, this.invItemNumberGridContainer, this.invItemNumberGridGenericName, this.invItemNumberGridComponent.getGridInstance());
-        this.pieceLevelElementsGridHelper   = new GridHelper(this.dataService, this.pieceLevelDataCaptureGridContainer, this.pieceLevelElementsGridGenericName, this.pieceLevelElementsGridComponent.getGridInstance());
-        this.recordAssetGroupGridHelper     = new GridHelper(this.dataService, this.recordAssetGroupsGridContainer, this.recordAssetGroupsGridGenericName, this.recordAssetGroupsGridComponent.getGridInstance());
-        this.timeLapseEventListGridHelper   = new GridHelper(this.dataService, this.timeLapseEventListGridConainer, this.timeLapseEventListGenericName, this.timeLapseEventListGridComponent.getGridInstance());
-
-        this.customDataCalcGridConfig = this.getCustomDataCalcGridConfig();
-        this.invItemNumberGridConfig = this.getListInvItemNumberGridConfig(this);
-        this.recordAssetGroupsGridConfig = this.getRecordAssetGroupsGridConfig(this);
+        if(this.invItemNumberGridHelper){
+            this.invItemNumberGridHelper        = new GridHelper(this.dataService, this.invItemNumberGridContainer, this.invItemNumberGridGenericName, this.invItemNumberGridComponent.getGridInstance());
+            this.invItemNumberGridConfig = this.getListInvItemNumberGridConfig(this);
+        }
+        if(this.pieceLevelElementsGridHelper){
+            this.pieceLevelElementsGridHelper   = new GridHelper(this.dataService, this.pieceLevelDataCaptureGridContainer, this.pieceLevelElementsGridGenericName, this.pieceLevelElementsGridComponent.getGridInstance());
+        }
+        if(this.recordAssetGroupGridHelper){
+            this.recordAssetGroupGridHelper     = new GridHelper(this.dataService, this.recordAssetGroupsGridContainer, this.recordAssetGroupsGridGenericName, this.recordAssetGroupsGridComponent.getGridInstance());
+            this.recordAssetGroupsGridConfig = this.getRecordAssetGroupsGridConfig(this);
+        }
+        if(this.timeLapseEventListGridHelper){
+            this.timeLapseEventListGridHelper   = new GridHelper(this.dataService, this.timeLapseEventListGridConainer, this.timeLapseEventListGenericName, this.timeLapseEventListGridComponent.getGridInstance());
+        }
 
         this.loadTimeLapseEventListGrid();
     }
 
     initializeVariables(){
-        //this.record = {};
         this.customDataCalcGridContainer = "dataSegmentCustomDataGridContainer";
         this.editCustomDataRow = false;
         this.dataSegmentHistoryGridContainer = this.enums.DATA_SEGMENT_HISTORY_GRID_CONTAINER;
@@ -2032,16 +2031,11 @@ export class DataSegmentDetail extends DataSegmentCommonController implements On
     }
 
     openAssetFamilyFindForm(rowId: number) {
-        this.findFormLoaded.tipAssetFamilyFindForm = true; //! move this inside then?
+        this.findFormLoaded.tipAssetFamilyFindForm = true;
         this.assetFamilyFindFormComponent.loadComponent().then(component=>{
             this.updatedRecordAssetRowIndex = this.domain.recordAssetGroupsGridData.findIndex(row => row.rowId == rowId);
             component.showFindForm();
         });
-        // this.timeout(() => {
-        //     this.updatedRecordAssetRowIndex = this.domain.recordAssetGroupsGridData.findIndex(row => row.rowId == rowId);
-        //     angular.element( '#assetFamilyQuery' ).modal( 'show' );
-        //     openAssetFamilyFindForm(this);
-        // }, 0);
     }
 
     assetFamilyFindFormGridClickOK(selectedRows: AssetFamilyFindFormEvent) {
@@ -2055,16 +2049,11 @@ export class DataSegmentDetail extends DataSegmentCommonController implements On
     }
 
     openAssetNumberFindForm(rowId: number) {
-        this.findFormLoaded.tipAssetNumberFindForm = true; //! move this inside then?
+        this.findFormLoaded.tipAssetNumberFindForm = true;
         this.assetNumberFindFormComponent.loadComponent().then(component =>{
             this.updatedRecordAssetRowIndex = this.domain.recordAssetGroupsGridData.findIndex(row => row.rowId == rowId);
             component.showFindForm();
         });
-        // this.timeout(() => {
-        //     this.updatedRecordAssetRowIndex = this.domain.recordAssetGroupsGridData.findIndex(row => row.rowId == rowId);
-        //     showModal('#assetNumberQuery');
-        //     openAssetNumberFindForm(this);
-        // }, 0);
     }
 
     assetNumberFindFormGridClickOK(rows: AssetNumberFindFormResponseType) {
@@ -2190,28 +2179,10 @@ export class DataSegmentDetail extends DataSegmentCommonController implements On
                                     ((this.segmentRecord && this.segmentRecord.assetInputType === 'assetNumber')? 
                                         'recordAssetGroupsAssetNumberViewTemplate': 'recordAssetGroupsAssetFamilyViewTemplate' )
                                     : '',
-                // ()=>{
-                //     if (!this.domain.viewOnly && !this.screenIsViewOnly ) {
-                //         if (this.segmentRecord && this.segmentRecord.assetInputType === 'assetNumber') {
-                //             return 'recordAssetGroupsAssetNumberViewTemplate';
-                //         } else if (this.segmentRecord && this.segmentRecord.assetInputType === 'assetFamily') {
-                //             return 'recordAssetGroupsAssetFamilyViewTemplate';
-                //         }
-                //     }
-                // },
                 "editCellTemplate": (!this.domain.viewOnly)? 
                                         ((this.segmentRecord && this.segmentRecord.assetInputType === 'assetNumber')? 
                                             'recordAssetGroupsAssetNumberEditTemplate': 'recordAssetGroupsAssetFamilyEditTemplate' )
                                         : '',
-                // ()=>{
-                //     if (!this.domain.viewOnly) {
-                //         if (this.segmentRecord && this.segmentRecord.assetInputType === 'assetNumber') {
-                //             return 'recordAssetGroupsAssetNumberEditTemplate';
-                //         } else if (this.segmentRecord && this.segmentRecord.assetInputType === 'assetFamily') {
-                //             return 'recordAssetGroupsAssetFamilyEditTemplate';
-                //         }
-                //     }
-                // },
             },
             {
                 "alignment":          'center',
@@ -2318,7 +2289,7 @@ export class DataSegmentDetail extends DataSegmentCommonController implements On
     }
 
     addNewRecordAssetGroup() {
-        let newRecordAssetGroupsRow: any = {}; //* no usage outside this function, made it local
+        let newRecordAssetGroupsRow: any = {};
         this.updatedRecordAssetRowIndex = -1;
         var gridData = lodash.cloneDeep(this.domain.recordAssetGroupsGridData);
         var highestGroup = 0;
