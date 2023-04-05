@@ -4,7 +4,7 @@ import { Component, Input } from "@angular/core";
     selector: 'clock-on-off-handler',
     templateUrl: './clockONOFFhandler.html',
 })
-export class ClockONOFFhandler {
+export class ClockONOFFhandlerComponent {
     @Input() scope: any;
 
     constructor() {
