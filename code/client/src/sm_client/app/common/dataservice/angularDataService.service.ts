@@ -12649,6 +12649,10 @@ saveOrUpdateAccessControlModule(params) {
     saveOrUpdateSerialNumberModule(params) {
         return this.doPut('saveserialnumbermoduledata', params);
     }
+
+    getTraceElemTransactionsQueryResult(params: TraceElemTransactionsQueryRequestDTO) {
+        return this.doPut<TraceElemTransactionsQueryResponseDTO>('sn/getTraceElemTransactionsQueryResult', params);
+    }
 }
 
 
