@@ -834,7 +834,7 @@ export class ItemMasterPartNumber extends ItemMasterCommonController implements 
     /**Set screen in view only mode */
     setScreenViewOnly(canEditThisStatus) : void {
         let combinedArrayOfAllSection = [this.generalView, this.revisionView, this.durationView, this.traceView, this.extraView, this.temperatureControlView, this.fleetManagementView, this.adminDrawerView];
-        super.setScreenViewOnly(combinedArrayOfAllSection);
+        uiLayoutUtils.setScreenViewOnly(combinedArrayOfAllSection);
     }
 
     isElementValid(element) : void {

@@ -8,7 +8,7 @@ import * as Globalize from 'jquery/globalize';
 import * as dx from 'devextreme/dist/js/dx.all';
 import Grid from '../../../grid/grid';
 import TreeList from '../../../treeList/treeList';
-import tcManageIndentureService from '../../../traceableConfiguration/tcManageIndenture/tcManageIndenture.svc';
+import tcManageIndentureService from '../../../traceableConfiguration/tcManageIndenture/tcManageIndenture.service';
 import tcManageIndentureIp from './sfeTcManageIndentureIp/sfeTcManageIndentureIp';
 import tcManageIndentureNc from './sfeTcManageIndentureNc/sfeTcManageIndentureNc';
 import tcManageIndentureRi from './sfeTcManageIndentureRi/sfeTcManageIndentureRi';
@@ -18,7 +18,7 @@ import tcManageIndentureRouting from './sfeTcManageIndentureRouting/sfeTcManageI
 import tcManageIndentureConfig from './sfeTcManageIndentureConfig/sfeTcManageIndentureConfig';
 
 import template from './sfeTcManageIndenture.html-modified.js';
-import controller from '../../../traceableConfiguration/tcManageIndenture/tcManageIndenture.controller';
+import controller from '../../../traceableConfiguration/tcManageIndenture/tcManageIndenture.component';
 
 import sfeTcDetail from '../sfeTcDetail/sfeTcDetail'
 

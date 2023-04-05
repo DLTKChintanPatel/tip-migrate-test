@@ -6,7 +6,7 @@ import * as jQuery from 'jquery';
 import * as Globalize from 'jquery/globalize';
 import * as dx from 'devextreme/dist/js/dx.all';
 import Grid from '../../../../grid/grid';
-import tcManageIndentureTiService from '../../../../traceableConfiguration/tcManageIndenture/tcManageIndentureTi/tcManageIndentureTi.svc';
+import tcManageIndentureTiService from '../../../../traceableConfiguration/tcManageIndenture/tcManageIndentureTi/tcManageIndentureTi.service';
 
 import template from '../../../../traceableConfiguration/tcManageIndenture/tcManageIndentureTi/tcManageIndentureTi.html-modified.js';
 import controller from '../../../../traceableConfiguration/tcManageIndenture/tcManageIndentureTi/tcManageIndentureTi.controller';

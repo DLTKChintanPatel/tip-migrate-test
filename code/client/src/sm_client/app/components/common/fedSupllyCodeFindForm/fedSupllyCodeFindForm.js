@@ -11,7 +11,7 @@ import fedSupplyCodeFindFormComponent from './fedSupllyCodeFindForm.component';
 import infoDrilldownForm from '../../common/infoDrilldownForm/infoDrilldownForm';
 
 let fedSupplyCodeFindFormModule = angular.module('tipfedsupplycodefindform', [
-    'ui.router', 'ui.bootstrap', 'app.common', 'ui.sortable', 'attachmentBar', 'documentBar', 'infodrilldownform'
+    'ui.router', 'ui.bootstrap', 'app.common', 'ui.sortable', 'attachmentBar', 'documentBar', infoDrilldownForm.name
 ])
     .directive('tipfedsupplycodefindform', fedSupplyCodeFindFormComponent);
 

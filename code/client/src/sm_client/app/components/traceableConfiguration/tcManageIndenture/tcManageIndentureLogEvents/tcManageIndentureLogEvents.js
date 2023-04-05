@@ -8,7 +8,7 @@ import 'angular-sanitize';
 //import controller from '../../../logEvents/logEventsLogEvent/logEventsLogEvent.controller';
 //import template from '../../../logEvents/logEventsLogEvent/logEventsLogEvent.html-modified.js';
 //import logEventsDomain from '../../../logEvents/logEvents.domain';
-//import eventsDomain from './../../../codeMaintenance/events/events.domain';
+//import eventsDomain from '../../../codeMaintenance/events/events.domain';
 
 let logEventsLogEventComponent = function() {
     return {
@@ -35,10 +35,8 @@ let tcmanageindenturelogevents = angular.module( 'tcmanageindenturelogevents', [
                 "template": '<tcmanageindenturelogevents></tcmanageindenturelogevents>'
             } );
     } )
-    //TODO migration: need to add migrated logEvents domain
-    .directive( 'tcmanageindenturelogevents', logEventsLogEventComponent );
+    .directive( 'tcmanageindenturelogevents', logEventsLogEventComponent )
     //.factory( 'logeventsdomain', logEventsDomain.factory )
     //.factory( 'eventsdomain', eventsDomain.factory )
     //.factory( 'logEventsLogEventService', logEventsLogEventService.factory );
-
 export default tcmanageindenturelogevents;

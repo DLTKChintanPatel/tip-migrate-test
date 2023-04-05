@@ -198,7 +198,7 @@ export const CONDITIONAL_FORMAT_COLUMN_MAP: Map<string, Map<string, ConditionFor
         ["dateCured", dateCured]
         ])
     ],
-    ["FLEET_MANAGEMENT", new Map([
+    ["FM", new Map([
         ["segmentName", segmentName],
         ["segmentType", segmentType],
         ["intervalHours", intervalHours],
