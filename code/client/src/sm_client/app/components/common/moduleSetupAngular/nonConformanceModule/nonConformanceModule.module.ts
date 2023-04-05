@@ -20,6 +20,5 @@ import { NonConformanceModuleComponent } from "./nonConformanceModule.component"
     ]
 })
 
-
 class NonConformanceModuleModule { }
 export {NonConformanceModuleModule }

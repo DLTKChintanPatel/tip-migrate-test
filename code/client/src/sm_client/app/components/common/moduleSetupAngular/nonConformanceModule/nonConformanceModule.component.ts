@@ -126,15 +126,11 @@ export interface ncPwAdminExtended extends Omit<NcPwadmin, ncPwAdminBooleanKeys>
     useTemplates?: boolean | string;
 }
 
-
-
 @Component({
     selector: 'non-conformance-module',
     templateUrl: './nonConformanceModule.html'
 })
-
 export class NonConformanceModuleComponent {
-
     @Input() lang: any;
     userData: any;
     vari: any;
@@ -155,8 +151,6 @@ export class NonConformanceModuleComponent {
         this.userData = this.dataService.getUser().getUserData();
         this.vari = this.dataService.returnLanguage();
         this.nonConformanceModuleService = nonConformanceModuleService;
-
-
         if (this.userData.menuAccessMap.ACfrmAcAccessSetup318.accessType == "E") {
             this.viewOnlyUser = false;
         } else {
@@ -164,7 +158,6 @@ export class NonConformanceModuleComponent {
         }
     }
     
-
     processDataFromResponse(data) {
         data.ncPwAdmin.modSpecificMotd = data.ncPwAdmin.modSpecificMotd == 'T' ? true : false;
         data.ncPwAdmin.allowDocumentCreation = data.ncPwAdmin.allowDocumentCreation == 'T' ? true : false;
@@ -298,16 +291,12 @@ export class NonConformanceModuleComponent {
         return nonConformance;
     }
 
-    initializeData() {
-
+    initializeData(): void {
         let params = {
             "securityGroup": this.parentScope.domain.currentSelectedSecurityGroupRecord.securityGroup,
             "businessUnit": this.userData.businessUnit,
             "moduleType": this.parentScope.domain.currentSelectedModule
         };
-
-        
-
         this.nonConformanceModuleService.getModuleSetupDataForNC(params).subscribe(data => {
             if (data.message) {
                 this.messageDialogBoxService.show(data.message, MESSAGE_DIALOG_BOX.OK);
@@ -319,39 +308,34 @@ export class NonConformanceModuleComponent {
                 this.nonConformance = data["ncPwAdmin"];
             }
         });
-
-
     }
 
-    allowSubscribeAllLoginUpdated() {
+    allowSubscribeAllLoginUpdated():void {
         if (this.nonConformance) {
             this.nonConformance.allowSubscribeOwnLogin = this.nonConformance.allowSubscribeAllLogin ? false : this.nonConformance.allowSubscribeOwnLogin;
         }
     }
 
-    allowSubscribeOwnLoginUpdated() {
+    allowSubscribeOwnLoginUpdated():void {
         if (this.nonConformance) {
             this.nonConformance.allowSubscribeAllLogin = this.nonConformance.allowSubscribeOwnLogin ? false : this.nonConformance.allowSubscribeAllLogin;
         }
     }
 
-    performUpdate() {
+    performUpdate():void {
         let requestNonConformance = this.processRequestForSave(lodash.cloneDeep(this.nonConformance));
         let params = {
             "ncPwadmin": requestNonConformance
         };
-
-        
         this.nonConformanceModuleService.saveOrUpdateNonConformanceModule(params)
         .subscribe(data => {
             if (data) {
                 hideModal("#nonConformanceModule");
             }
         });
-
     }
 
-    openNonConformanceModule(param) {
+    openNonConformanceModule(param):void {
         this.parentScope = param;
         showModal("#nonConformanceModule");
         this.initializeData();

@@ -60,9 +60,7 @@ export interface ipPwadminExtended extends Omit<IpPwadmin, ipPwadminBooleanKeys>
     selector: 'in-process-inspection-module',
     templateUrl: './inProcessInspectionModule.html'
 })
-
 export class InProcessInspectionModuleComponent {
-
     @Input() lang: any;
     userData: any;
     vari: any;
@@ -80,15 +78,12 @@ export class InProcessInspectionModuleComponent {
         this.userData = this.dataService.getUser().getUserData();
         this.vari = this.dataService.returnLanguage();
         this.inProcessInspectionModuleService = inProcessInspectionModuleService;
-
         if (this.userData.menuAccessMap.ACfrmAcAccessSetup318.accessType == "E") {
             this.viewOnlyUser = false;
         } else {
             this.viewOnlyUser = true;
         }
     }
-
-
 
     processDataFromResponse(data) {
         data.ipPwadmin.modSpecificHlp = data.ipPwadmin.modSpecificHlp == 'T' ? true : false;
@@ -113,7 +108,6 @@ export class InProcessInspectionModuleComponent {
         data.ipPwadmin.allowIpCriteriaImport = data.ipPwadmin.allowIpCriteriaImport == 'T' ? true : false;
         data.ipPwadmin.allowIpResultsImport = data.ipPwadmin.allowIpResultsImport == 'T' ? true : false;
         data.ipPwadmin.allowInspDelete = data.ipPwadmin.allowInspDelete == 'T' ? true : false;
-
         return data;
     }
 
@@ -145,15 +139,12 @@ export class InProcessInspectionModuleComponent {
         return inProcessInspection;
     }
 
-    initializeData() {
-
+    initializeData(): void {
         let params = {
             "securityGroup": this.parentScope.domain.currentSelectedSecurityGroupRecord.securityGroup,
             "businessUnit": this.userData.businessUnit,
             "moduleType": this.parentScope.domain.currentSelectedModule
         };
-
-
         this.inProcessInspectionModuleService.getModuleSetupDataForIP(params).subscribe(data => {
             if (data) {
                 data.ipPwadmin = data.ipPwadmin;
@@ -164,14 +155,11 @@ export class InProcessInspectionModuleComponent {
         });
     }
 
-    performUpdate() {
+    performUpdate(): void {
         let requestinProcessInspection = this.processRequestForSave(lodash.cloneDeep(this.inProcessInspection));
         let params = {
             "ipPwadmin": requestinProcessInspection
         };
-
-
-
         this.inProcessInspectionModuleService.saveOrUpdateInProcessInspectionModule(params)
             .subscribe(data => {
                 if (data) {
@@ -180,7 +168,7 @@ export class InProcessInspectionModuleComponent {
             });
     }
 
-    lotResultTabOptionChanged() {
+    lotResultTabOptionChanged(): void {
         if (!this.inProcessInspection.editClosedInsp) {
             this.inProcessInspection.allowEditClsInspCrit = false;
             this.inProcessInspection.editClosedQty = false;
@@ -188,7 +176,7 @@ export class InProcessInspectionModuleComponent {
         }
     }
 
-    openInProcessInspectionModule(param) {
+    openInProcessInspectionModule(param): void {
         this.parentScope = param;
         this.initializeData();
     }

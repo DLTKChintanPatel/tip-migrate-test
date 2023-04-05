@@ -46,9 +46,7 @@ export interface fmePwadminExtended extends Omit<FmePwadmin, fmePwadminBooleanKe
     selector: 'failure-mode-effects-module',
     templateUrl: './failureModeEffectsModule.html'
 })
-
 export class FailureModeEffectsModuleComponent {
-
     @Input() lang: any;
     userData: any;
     vari: any;
@@ -60,22 +58,18 @@ export class FailureModeEffectsModuleComponent {
     dataToConvert: string[];
     failureModeEffects: fmePwadminExtended;
 
-
     constructor(angulearDataService: AngularDataService,
         failureModeEffectsModuleService: FailureModeEffectsModuleService) {
         this.name = 'failureModeEffectsModule';
         this.dataService = angulearDataService;
-
         this.userData = this.dataService.getUser().getUserData();
         this.vari = this.dataService.returnLanguage();
         this.failureModeEffectsModuleService = failureModeEffectsModuleService;
-
         if (this.userData.menuAccessMap.ACfrmAcAccessSetup318.accessType == "E") {
             this.viewOnlyUser = false;
         } else {
             this.viewOnlyUser = true;
         }
-
         this.dataToConvert = [
             "modSpecificMotd",
             "allowDocumentCreation",
@@ -94,8 +88,6 @@ export class FailureModeEffectsModuleComponent {
             "alwOverrideCaReq"
         ];
     }
-
-    
 
     processDataFromResponse(data) {
         this.dataToConvert.forEach(x => {
@@ -117,7 +109,7 @@ export class FailureModeEffectsModuleComponent {
         return failureModeEffects;
     }
 
-    initializeData() {
+    initializeData(): void {
         this.failureModeEffects = {};
         let params = {
             "securityGroup": this.parentScope.domain.currentSelectedSecurityGroupRecord.securityGroup,
@@ -136,12 +128,10 @@ export class FailureModeEffectsModuleComponent {
         });
     }
 
-    performUpdate() {
+    performUpdate(): void {
         let params = {
             "fmePwadmin": this.processRequestForSave(lodash.cloneDeep(this.failureModeEffects))
         };
-        
-
         this.failureModeEffectsModuleService.saveOrUpdateFailureModeEffectsModule(params)
             .subscribe(data => {
                 if (data) {
@@ -150,19 +140,19 @@ export class FailureModeEffectsModuleComponent {
             });
     }
 
-    allowSubscribeAllLoginUpdated() {
+    allowSubscribeAllLoginUpdated(): void {
         if (this.failureModeEffects) {
             this.failureModeEffects.allowSubscribeOwnLogin = this.failureModeEffects.allowSubscribeAllLogin ? false : this.failureModeEffects.allowSubscribeOwnLogin;
         }
     }
 
-    allowSubscribeOwnLoginUpdated() {
+    allowSubscribeOwnLoginUpdated(): void {
         if (this.failureModeEffects) {
             this.failureModeEffects.allowSubscribeAllLogin = this.failureModeEffects.allowSubscribeOwnLogin ? false : this.failureModeEffects.allowSubscribeAllLogin;
         }
     }
 
-    openFailureModeEffectsModule(params) {
+    openFailureModeEffectsModule(params): void {
         this.parentScope = params;
         this.initializeData();
     }

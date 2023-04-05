@@ -1,18 +1,20 @@
+<!-- --ignore-html-conversion -->
 <style>
     .module-setup {
         margin: 0px 15px;
     }
-    .module-setup fieldset{
+    .module-setup fieldset {
         padding: 15px;
     }
 </style>
-<div class="modal" id="masterDataModule" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+<div class="modal" id="masterDataModule" tabindex="-1" role="dialog" data-backdrop="static"
+    aria-labelledby="myModalLabel">
     <div class="modal-dialog" role="document" style="margin-top: 90px;">
         <div class="modal-content">
             <div class="modal-header">
                 <h5 class="modal-title text-center">{{ vari[0].MANUFACTURING_PLAN }}</h5>
             </div>
-            <div class="modal-body module-setup" *ngIf = 'accessControl'>
+            <div class="modal-body module-setup" *ngIf='accessControl'>
                 <!-- <div class="row equal-margin">
                     <label>
                         <div dx-check-box="{value: false}" ng-model="vm.accessControl.alwEditMfgPlan"></div>
@@ -39,25 +41,25 @@
                 </div> -->
                 <div class="row equal-margin">
                     <label>
-                        <dx-check-box (value) = 'false' [(ngModel)] = 'accessControl.alwEditWorkOrder'  ></dx-check-box>
+                        <dx-check-box (value)='false' [(ngModel)]='accessControl.alwEditWorkOrder'></dx-check-box>
                         {{ vari[0].ALLOW_USER_TO_MODIFY_WORK_ORDER_OPERATIONS_FROM_THE_WORK_INSTRUCTION_MENU_SCREEN }}
                     </label>
                 </div>
-
                 <div class="row equal-margin">
                     <div class="col-md-12">
                         <fieldset class="scheduler-border">
                             <legend class="scheduler-border"><b> {{vari[0].APPROVALS_TAB}} </b></legend>
-                            
                             <div class="row equal-margin">
                                 <label>
-                                    <dx-check-box (value) = 'false' [(ngModel)] = 'accessControl.alwAddRequirement'  ></dx-check-box>
+                                    <dx-check-box (value)='false'
+                                        [(ngModel)]='accessControl.alwAddRequirement'></dx-check-box>
                                     {{ vari[0].ALLOW_REQUIREMENTS_TO_BE_ADDED }}
                                 </label>
                             </div>
                             <div class="row equal-margin">
                                 <label>
-                                    <dx-check-box (value) = 'false' [(ngModel)] = 'accessControl.allowApprovalOverride'  ></dx-check-box>
+                                    <dx-check-box (value)='false'
+                                        [(ngModel)]='accessControl.allowApprovalOverride'></dx-check-box>
                                     {{ vari[0].ALLOW_APPROVAL_OVERRIDE_TO_MARK_AS_NOT_APPLICABLE }}
                                 </label>
                             </div>
@@ -66,10 +68,12 @@
                 </div>
                 <div class="row equal-margin">
                     <div class="col-sm-6 text-right">
-                        <button id="okButton" type="button" class="btn btn-primary" (click)="performUpdate()" attr.title="{{vari[0].OK}}">{{ vari[0].OK }}</button>
+                        <button id="okButton" type="button" class="btn btn-primary" (click)="performUpdate()"
+                            attr.title="{{vari[0].OK}}">{{ vari[0].OK }}</button>
                     </div>
                     <div class="col-sm-6">
-                        <button type="button" class="btn btn-default" data-dismiss="modal" attr.title="{{vari[0].CANCEL}}">{{vari[0].CANCEL }}</button>
+                        <button type="button" class="btn btn-default" data-dismiss="modal"
+                            attr.title="{{vari[0].CANCEL}}">{{vari[0].CANCEL }}</button>
                     </div>
                 </div>
             </div>

@@ -20,6 +20,5 @@ import { InProcessInspectionModuleComponent } from "./inProcessInspectionModule.
     ]
 })
 
-
 class InProcessInspectionModuleModule { }
 export {InProcessInspectionModuleModule }

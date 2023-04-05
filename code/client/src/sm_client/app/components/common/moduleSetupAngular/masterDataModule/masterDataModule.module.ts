@@ -20,6 +20,5 @@ import { MasterDataModuleComponent } from "./masterDataModule.component";
     ]
 })
 
-
 class MasterDataModuleModule { }
 export {MasterDataModuleModule }

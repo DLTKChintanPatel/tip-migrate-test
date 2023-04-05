@@ -22,5 +22,4 @@ export class NonConformanceModuleService{
         return this.angularDataService.saveOrUpdateNonConformanceModule(params)
             .pipe(map(response => response.body));
     }
-
 }

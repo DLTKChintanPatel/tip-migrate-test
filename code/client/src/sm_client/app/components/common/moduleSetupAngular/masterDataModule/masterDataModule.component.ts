@@ -23,9 +23,7 @@ export interface mdPwadminExtended extends Omit<MdPwadmin, mdPwadminBooleanKeys>
     selector: 'master-data-module',
     templateUrl: './masterDataModule.html'
 })
-
 export class MasterDataModuleComponent {
-
     @Input() lang: any;
     userData: any;
     vari: any;
@@ -47,14 +45,12 @@ export class MasterDataModuleComponent {
 
     
 
-    initializeData() {
+    initializeData(): void {
         let params = {
             "securityGroup":this. parentScope.domain.currentSelectedSecurityGroupRecord.securityGroup,
             "businessUnit": this.userData.businessUnit,
             "moduleType": 'MD'
         };
-
-        
 
         this.masterDataModuleService.getModuleSetupDataForMD(params).subscribe(data => {
             if (data) {
@@ -65,10 +61,9 @@ export class MasterDataModuleComponent {
                 
             }
         });
-
     }
 
-    performUpdate() {
+    performUpdate(): void {
         let request: mdPwadminExtended = {};
         // request.alwEditMfgPlan = this.accessControl.alwEditMfgPlan == true ? 'T' : 'F';
         // request.alwPriorRlsPlan = this.accessControl.alwPriorRlsPlan == true ? 'T' : 'F';
@@ -78,15 +73,11 @@ export class MasterDataModuleComponent {
         request.allowApprovalOverride = this.accessControl.allowApprovalOverride == true ? 'T' : 'F';
         request.alwEditWorkOrder = this.accessControl.alwEditWorkOrder == true ? 'T' : 'F';
         request.mdPwadminPk = this.accessControl.mdPwadminPk;
-
         let params = {
             "mdPwadmin": request,
             "securityGroup": this.parentScope.domain.currentSelectedSecurityGroupRecord.securityGroup,
             "businessUnit": this.userData.businessUnit
         };
-
-        
-        
         this.masterDataModuleService.saveOrUpdatemasterDataModule(params)
             .subscribe(data => {
                 if (data) {
@@ -95,7 +86,7 @@ export class MasterDataModuleComponent {
             });
     }
 
-    openMasterDataModule(param) {
+    openMasterDataModule(param):void {
         this.parentScope = param;
         showModal("#masterDataModule");
         this.initializeData();

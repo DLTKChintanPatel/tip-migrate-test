@@ -61,9 +61,7 @@ export interface gtPwadminExtended extends Omit<GtPwadmin, gtPwadminKeys> {
     selector: 'gage-and-tool-module',
     templateUrl: './gageAndToolModule.html'
 })
-
 export class GageAndToolModuleComponent {
-
     @Input() lang: any;
     userData: any;
     vari: any;
@@ -78,19 +76,15 @@ export class GageAndToolModuleComponent {
         gageAndToolModuleService: GageAndToolModuleService) {
         this.name = 'gageAndToolModule';
         this.dataService = angularDataService;
-
         this.userData = this.dataService.getUser().getUserData();
         this.vari = this.dataService.returnLanguage();
         this.gageAndToolModuleService = gageAndToolModuleService;
-
         if (this.userData.menuAccessMap.ACfrmAcAccessSetup318.accessType == "E") {
             this.viewOnlyUser = false;
         } else {
             this.viewOnlyUser = true;
         }
     }
-
-    
 
     processDataFromResponse(data) {
         data.gtPwadmin.allowCalibrationInspection = data.gtPwadmin.allowCalibrationInspection == 'T' ? true : false;
@@ -141,21 +135,17 @@ export class GageAndToolModuleComponent {
         gageAndTool.modSpecificHlp = gageAndTool.modSpecificHlp == true ? 'T' : 'F';
         gageAndTool.modSpecificMotd = gageAndTool.modSpecificMotd == true ? 'T' : 'F';
         gageAndTool.stkRoomChecking = gageAndTool.stkRoomChecking == true ? 'T' : 'F';
-
         if (!gageAndTool.businessUnit) gageAndTool.businessUnit = this.userData.businessUnit;
         return gageAndTool;
     }
 
-    initializeData() {
+    initializeData(): void {
         this.gageAndTool = {};
         let params = {
             "businessUnit": this.userData.businessUnit,
             "moduleType": this.parentScope.domain.currentSelectedModule,
             "acGtsn": this.parentScope.domain.gtTool.menuGtAccessRecord.acGtsn
         };
-
-        
-
         this.gageAndToolModuleService.getModuleSetupDataForGT(params).subscribe(data => {
             if (data) {
                 data.gtPwadmin = data.gtPwadmin;
@@ -164,27 +154,23 @@ export class GageAndToolModuleComponent {
                 showModal("#gageAndToolModule");
             }
         });
-
     }
 
-    performUpdate() {
+    performUpdate(): void {
         let requestgageAndTool = this.processRequestForSave(lodash.cloneDeep(this.gageAndTool));
         let params = {
             "gtPwadmin": requestgageAndTool,
             "acGtsn": this.parentScope.domain.gtTool.menuGtAccessRecord.acGtsn
         };
-
-        
         this.gageAndToolModuleService.saveOrUpdateGageAndToolModule(params)
             .subscribe(data => {
                 if (data) {
                     hideModal('#gageAndToolModule');
                 }
             });
-
     }
 
-    checkAndOrChangeAllowEditRecalcDueDate() {
+    checkAndOrChangeAllowEditRecalcDueDate(): void {
         let isAllowMaintainRecalcStatusChangingToFalse = this.gageAndTool.allowMaintainRecalcStatus;
         // When ng-Click on checkbox is called, the previous value still persists.
         // So, when ALLOW_USER_TO_MAINTAIN_GT_MASTER_WITH_RECALCULATE_CALIBRATION_DUE_TOOL_STATUS
@@ -194,12 +180,10 @@ export class GageAndToolModuleComponent {
         }
     }
 
-
-    openGageAndToolModule(param) {
+    openGageAndToolModule(param): void {
         this.parentScope = param;
         this.initializeData();
     }
-
 }
 
 

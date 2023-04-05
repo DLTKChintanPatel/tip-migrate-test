@@ -152,7 +152,7 @@ export class DocumentManagementModuleComponent {
         });
     }
 
-    performUpdate() {
+    performUpdate(): void {
         let requestdocumentManagement = this.processRequestForSave(lodash.cloneDeep(this.documentManagement));
         let params = {
             "dmPwadmin": requestdocumentManagement
@@ -165,11 +165,10 @@ export class DocumentManagementModuleComponent {
             });
     }
 
-    openDocumentManagementModule(param) {
+    openDocumentManagementModule(param): void {
         this.parentScope = param;
         this.initializeData();
     }
-
 }
 
 

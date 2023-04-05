@@ -15,8 +15,7 @@
             <div class="modal-header">
                 <h3 class="modal-title text-center">{{vari[0].FAILURE_MODE_EFFECTS_SETUP}}</h3>
             </div>
-            <div class="modal-body module-setup" *ngIf = 'failureModeEffects' >
-                
+            <div class="modal-body module-setup" *ngIf = 'failureModeEffects' >              
                 <fieldset>
                     <legend>{{vari[0].GENERAL_SETUP}}</legend>
                     <div>
@@ -28,11 +27,8 @@
                                 </label>
                             </div>
                             <div class="col-sm-6">
-                                <label>
-                                    
-
-                                    <dx-check-box (value) = 'true' [(ngModel)] = 'failureModeEffects.allowDocumentCreation'  [disabled]="viewOnlyUser" ></dx-check-box>
-                                    
+                                <label>   
+                                    <dx-check-box (value) = 'true' [(ngModel)] = 'failureModeEffects.allowDocumentCreation'  [disabled]="viewOnlyUser" ></dx-check-box>                                   
                                     {{vari[0].ALLOW_CREATION_OF_FME_DOCUMENTS}}
                                 </label>
                             </div>
@@ -47,15 +43,13 @@
                         </div>
                     </div>
                 </fieldset>
-
                 <fieldset>
                     <legend>{{vari[0].APPROVALS_TAB_SHEET_LOCATED_IN_PROCESS_MENU_ITEM}}</legend>
                     <div>
                         <div class="row">
                             <div class="col-sm-6">
                                 <label>
-                                    <dx-check-box (value) = 'true' [(ngModel)] = 'failureModeEffects.alwApprGroupAdd'  [disabled]="viewOnlyUser" ></dx-check-box>
-                                    
+                                    <dx-check-box (value) = 'true' [(ngModel)] = 'failureModeEffects.alwApprGroupAdd'  [disabled]="viewOnlyUser" ></dx-check-box>                                   
                                     {{vari[0].ALLOW_REQUIREMENTS_TO_BE_ADDED}}
                                 </label>
                             </div>
@@ -68,21 +62,18 @@
                         </div>
                     </div>
                 </fieldset>
-
                 <fieldset>
                     <legend>{{vari[0].FME_ACTION_PRIVILEGE_AFTER_DATA_IS_PROCESSED}}</legend>
                     <div>
                         <div class="row">
                             <div class="col-sm-6">
                                 <label>
-                                    <dx-check-box (value) = 'true' [(ngModel)] = 'failureModeEffects.alwReassign'  [disabled]="viewOnlyUser" ></dx-check-box>
-                                    
+                                    <dx-check-box (value) = 'true' [(ngModel)] = 'failureModeEffects.alwReassign'  [disabled]="viewOnlyUser" ></dx-check-box>                                    
                                     {{vari[0].ALLOW_REASSIGN}}
                                 </label>
                             </div>
                             <div class="col-sm-6">
-                                <label>
-                                    
+                                <label>                                   
                                     <dx-check-box (value) = 'true' [(ngModel)] = 'failureModeEffects.alwRvrsRvsOther'  [disabled]="viewOnlyUser" ></dx-check-box>
                                     {{vari[0].ALLOW_REVERSE_REVISE_FOR_STATUSES_OTHER_THAN_CLOSED}}
                                 </label>
@@ -90,16 +81,13 @@
                         </div>
                         <div class="row">
                             <div class="col-sm-6">
-                                <label>
-                                    
-                                    <dx-check-box (value) = 'true' [(ngModel)] = 'failureModeEffects.alwRvrsRvsCls'  [disabled]="viewOnlyUser" ></dx-check-box>
-                                    
+                                <label>                                    
+                                    <dx-check-box (value) = 'true' [(ngModel)] = 'failureModeEffects.alwRvrsRvsCls'  [disabled]="viewOnlyUser" ></dx-check-box>                                   
                                     {{vari[0].ALLOW_REVERSE_REVISE_FOR_STATUS_OF_CLOSED}}
                                 </label>
                             </div>
                             <div class="col-sm-6">
-                                <label>
-                                    
+                                <label>                                   
                                     <dx-check-box (value) = 'true' [(ngModel)] = 'failureModeEffects.allowReassignEmailCc'  [disabled]="viewOnlyUser" ></dx-check-box>
                                     {{vari[0].ALLOW_SELECTION_OF_CC_EMAIL_LOGIN_ID_WHEN_REASSIGNING_A_DOCUMENT}}
                                 </label>
@@ -107,7 +95,6 @@
                         </div>
                     </div>
                 </fieldset>
-
                 <fieldset>
                     <legend>{{vari[0].ALLOW_PROCESS_FROM_STATUS}}</legend>
                     <div class="row">
@@ -132,15 +119,13 @@
                             </label>
                         </div>
                         <div class="col-sm-6">
-                            <label>
-                                
+                            <label>                               
                                 <dx-check-box (value) = 'true' [(ngModel)] = 'failureModeEffects.alwOverrideCaReq'  [disabled]="viewOnlyUser" ></dx-check-box>
                                 {{vari[0].ALLOW_USER_TO_OVERRIDE_FME_TYPE_CA_REQUIRED_SETTING_FOR_ASSOCIATED_RPN_VALUE}}
                             </label>
                         </div>
                     </div>
                 </fieldset>
-
                 <fieldset>
                     <legend>{{vari[0].ALLOW_USERS_TO_SUBSCRIBE_TO_DOCUMENTS}}</legend>
                     <div class="row">
@@ -158,8 +143,6 @@
                         </div>
                     </div>
                 </fieldset>
-            
-
                 <!-- <fieldset> pre commented 
                     <legend>{{vm.vari[0].TASK_PLANS}}</legend>
                     <div class="row">
@@ -170,9 +153,7 @@
                             </label>
                         </div>
                     </div>
-                </fieldset> -->
-
-                
+                </fieldset> -->               
                 <div class="row">
                     <div class="col-sm-6 text-right">
                         <button id="okButton" type="button" [disabled]="viewOnlyUser" class="btn btn-primary" (click)="performUpdate()" attr.title="{{vari[0].OK}}"> {{vari[0].OK }} </button>
@@ -180,8 +161,7 @@
                     <div class="col-sm-6">
                         <button type="button" class="btn btn-default" data-dismiss="modal" attr.title="{{vari[0].CANCEL}}"> {{vari[0].CANCEL}} </button>
                     </div>
-                </div>
-                
+                </div>               
             </div>
         </div>
     </div>

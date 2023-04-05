@@ -20,6 +20,5 @@ import { FailureModeEffectsModuleComponent } from "./failureModeEffectsModule.co
     ]
 })
 
-
 class FailureModeEffectsModuleModule { }
 export {FailureModeEffectsModuleModule }

@@ -20,6 +20,5 @@ import { DocumentManagementModuleComponent } from "./documentManagementModule.co
     ]
 })
 
-
 class DocumentManagementModuleModule { }
 export {DocumentManagementModuleModule }
