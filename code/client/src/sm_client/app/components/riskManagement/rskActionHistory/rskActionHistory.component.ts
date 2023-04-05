@@ -63,7 +63,7 @@ export class RskActionHistoryComponent extends RiskManagementCommonController im
     }
 
     ngAfterViewInit(): void {
-        this.rskActionHistoryGridHelper = new GridHelper(this.dataService, this.rskActionHistoryGridContainer, this.rskActionHistoryGenericName, this.rskActionHistoryGrid.getGridInstance());
+        this.rskActionHistoryGridHelper = new GridHelper(this.angularDataService, this.rskActionHistoryGridContainer, this.rskActionHistoryGenericName, this.rskActionHistoryGrid.getGridInstance());
         this.rskActionHistoryGridConfig = this.getActionHistoryGridConfig();
         this.setEditorConfig();
         this.activate();

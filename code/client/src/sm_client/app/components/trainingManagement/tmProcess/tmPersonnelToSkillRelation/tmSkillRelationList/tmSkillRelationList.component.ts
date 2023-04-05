@@ -141,11 +141,11 @@ export class TmSkillRelationListComponent extends TmPersonnelToSkillRelationComm
     }
 
     ngAfterViewInit(): void {
-        this.tmSkillRelationListGridHelper = new GridHelper(this.tipSharedService.dataService, this.tmSkillRelationListGridContainer, 
+        this.tmSkillRelationListGridHelper = new GridHelper(this.tipSharedService.angularDataService, this.tmSkillRelationListGridContainer, 
             this.tmSkillRelationListGenericName, this.tmSkillRelationListGridComponent.getGridInstance())
-        this.tmTestResultListGridHelper = new GridHelper(this.tipSharedService.dataService, this.tmTestResultListGridContainer, 
+        this.tmTestResultListGridHelper = new GridHelper(this.tipSharedService.angularDataService, this.tmTestResultListGridContainer, 
             this.tmTestResultListGenericName , this.tmTestResultListGridComponent.getGridInstance())
-        this.tmEmpToSkillHistListGridHelper = new GridHelper(this.tipSharedService.dataService, this.tmEmpToSkillHistListGridContainer, 
+        this.tmEmpToSkillHistListGridHelper = new GridHelper(this.tipSharedService.angularDataService, this.tmEmpToSkillHistListGridContainer, 
             this.tmEmpToSkillHistListGenericName, this.tmEmpToSkillHistListGridComponent.getGridInstance())
         this.getEditorConfigForComments();
         this.getEditorConfigForCommentsAudit();
@@ -154,7 +154,7 @@ export class TmSkillRelationListComponent extends TmPersonnelToSkillRelationComm
             this.tmTestResultListGridConfig = this.testResultGetGridConfig();
         } else {
             this.subscribeToEventQueueService(this.tipSharedService.appDomain, 'LANGUAGE_READY', () => {
-                this.vari = this.tipSharedService.dataService.returnLanguage();
+                this.vari = this.tipSharedService.angularDataService.returnLanguage();
                 this.tmSkillRelationListGridConfig = this.listGetGridConfig();
                 this.tmTestResultListGridConfig = this.testResultGetGridConfig();
             });

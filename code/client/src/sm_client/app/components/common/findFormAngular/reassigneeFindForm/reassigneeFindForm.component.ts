@@ -2,7 +2,7 @@ import $log from 'hlog';
 import { Component, EventEmitter, Input, OnInit, Output, ViewChild, AfterViewInit, ElementRef } from '@angular/core';
 import { TipGridColumn } from '../../../tipBasicComponents/grid/grid.types';
 import { FindFormGridUtils } from '../genericFindForm/findFormGrid/findFormGrid.utils';
-import DataService from '../../../../common/dataservice/dataService';
+import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import Enums from '../../enums';
 import { FindFormGridInfo } from '../genericFindForm/findForm.types';
@@ -39,7 +39,7 @@ export class ReassigneeFindFormComponent implements OnInit {
     @Output() onReassign= new EventEmitter<ReassignParams>();
     multiSelect: boolean = false;
     assigneeFindForm: PersonApprGrpFindFormDataType;
-    dataService: DataService;
+    angularDataService: AngularDataService;
     angularDataService: AngularDataService;
     userData: any;
     messageDialogBoxService: MessageDialogBoxService;
@@ -87,19 +87,19 @@ export class ReassigneeFindFormComponent implements OnInit {
     personAndApprovalOnlyFindForm: boolean;
     vari: any;
     
-	constructor(dataService: DataService, messageDialogBoxService: MessageDialogBoxService, angularDataService: AngularDataService) {
+	constructor(angularDataService: AngularDataService, messageDialogBoxService: MessageDialogBoxService, angularDataService: AngularDataService) {
 		this.assigneeFindForm = {}
-        this.dataService = dataService;
-        this.userData = dataService.getUser().getUserData();
+        this.angularDataService = angularDataService;
+        this.userData = angularDataService.getUser().getUserData();
         this.messageDialogBoxService = messageDialogBoxService;
         this.angularDataService = angularDataService;
         this.searchBy = 'person';
         this.hideSearchOn = false;
-        this.vari = this.dataService.returnLanguage();
-        this.loginIdMRUValues = this.dataService.getMRUList("loginIdMRU");
-        this.approvalGroupMRUValues = this.dataService.getMRUList("approvalGroupMRU");
-        this.commodityCodeMRUValues = this.dataService.getMRUList("commodityCodeMRU");
-        this.endUsePartNumMRUValues = this.dataService.getMRUList("endUsePartNumMRU");
+        this.vari = this.angularDataService.returnLanguage();
+        this.loginIdMRUValues = this.angularDataService.getMRUList("loginIdMRU");
+        this.approvalGroupMRUValues = this.angularDataService.getMRUList("approvalGroupMRU");
+        this.commodityCodeMRUValues = this.angularDataService.getMRUList("commodityCodeMRU");
+        this.endUsePartNumMRUValues = this.angularDataService.getMRUList("endUsePartNumMRU");
         this.enums = new Enums();
 	}
 
@@ -225,7 +225,7 @@ export class ReassigneeFindFormComponent implements OnInit {
         let self = this;
         mruValues.forEach(function(value,key){
             if (value) {
-                self.dataService.addMRUEntry(key,value);
+                self.angularDataService.addMRUEntry(key,value);
             }
         });
     }

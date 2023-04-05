@@ -70,7 +70,7 @@ export class ItemMasterAlternateParts extends ItemMasterCommonController impleme
     }
 
     setupGrid(): void {
-        this.gridHelper = new GridHelper(this.dataService, this.alternatePartsListGridContainer, this.alternatePartsListGenericName, this.alternatePartsDataGrid.getGridInstance());
+        this.gridHelper = new GridHelper(this.angularDataService, this.alternatePartsListGridContainer, this.alternatePartsListGenericName, this.alternatePartsDataGrid.getGridInstance());
         this.alternatePartsListGridConfig = this.listGetGridConfig();
     }
 

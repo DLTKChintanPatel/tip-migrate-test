@@ -18,7 +18,7 @@ import { CAListResultDTO } from '../../../common/dataservice/dto/cAListResultDTO
 import { firstValueFrom } from '../../../utils/observableUtils';
 import dxDataGrid, { RowPreparedEvent } from 'devextreme/ui/data_grid';
 import { QueryRequestDTO } from '../../../common/dataservice/dto/queryRequestDTO.model';
-import DataService from '../../../common/dataservice/dataService';
+import { AngularDataService } from '../../../common/dataservice/angularDataService.service';
 import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
 import { MassReassCommForNcCaComponent } from '../../common/massReassCommForNcCaAngular/massReassCommForNcCa.component';
 import { TipConditionFormatComponent } from '../../tipBasicComponents/tip-condition-format/tip-condition-format.component';
@@ -91,7 +91,7 @@ export class CaListComponent extends CorrectiveActionCommonController implements
 
         this.caListService = caListService;
         this.caListGridContainer = 'caListGridContainer';
-        this.dataService = tipSharedService.angularDataService;
+        this.angularDataService = tipSharedService.angularDataService;
         this.caListConfigGenericName = this.enums.CORRECTIVE_ACTION_LIST_GENERIC_NAME;
         this.firstLoad = true;
         this.caListGridData = [];
@@ -157,12 +157,12 @@ export class CaListComponent extends CorrectiveActionCommonController implements
     }
 
     ngAfterViewInit(): void {
-        this.caListGridHelper = new GridHelper(this.dataService, this.caListGridContainer, this.caListConfigGenericName, this.caListGrid.getGridInstance());
+        this.caListGridHelper = new GridHelper(this.angularDataService, this.caListGridContainer, this.caListConfigGenericName, this.caListGrid.getGridInstance());
         if (this.vari) {
             this.caListGridConfig = this.getListGridConfig(this.vari);
         } else {
             this.subscribeToEventQueueService(this.tipSharedService.appDomain, 'LANGUAGE_READY', () => {
-                this.vari = this.dataService.returnLanguage();
+                this.vari = this.angularDataService.returnLanguage();
                 this.caListGridConfig = this.getListGridConfig(this.vari);
             });
         }
@@ -612,7 +612,7 @@ export class CaListComponent extends CorrectiveActionCommonController implements
 
     cancelMassReassComm() {
         this.paramsForRecLock.operationType = "UNLOCK";
-        this.dataService.massLockRecords(this.paramsForRecLock);
+        this.angularDataService.massLockRecords(this.paramsForRecLock);
     }
 
     massCommentsReassignEnable(): boolean {

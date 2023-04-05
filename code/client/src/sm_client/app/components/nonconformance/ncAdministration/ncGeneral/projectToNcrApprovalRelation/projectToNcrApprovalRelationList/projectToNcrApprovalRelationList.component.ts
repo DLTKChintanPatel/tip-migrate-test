@@ -5,7 +5,7 @@ import { Component, OnDestroy, OnInit, ViewChild, AfterViewInit } from '@angular
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { ProjectToNcrApprovalRelationListService } from './projectToNcrApprovalRelationList.service';
 import {ProjectToNcrApprovalRelationDomain, ProjectToNcrApprovalRelationDomainEventTypes} from '../projectToNcrApprovalRelation.domain';
-import DataService from 'src/sm_client/app/common/dataservice/dataService';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import BaseComponentController from 'src/sm_client/app/components/baseComponent.controller';
 import { CodeMaintenanceGridInfo } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.types';
 import { GenericCodeMaintenanceUtils } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.utils';
@@ -20,14 +20,14 @@ import { NcGeneralProjectDataDTO } from 'src/sm_client/app/common/dataservice/dt
 export class ProjectToNcrApprovalRelationList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
     projectToNcrApprovalRelationListService: ProjectToNcrApprovalRelationListService;
     domain: ProjectToNcrApprovalRelationDomain;
-    dataService: DataService;
+    angularDataService: AngularDataService;
     vari: any[];
     gridInfo: CodeMaintenanceGridInfo<NcGeneralProjectDataDTO> = {};
     @ViewChild(GenericCodeMaintenanceListComponent) codeMaintenanceListComponent: GenericCodeMaintenanceListComponent;
 
     constructor(projectToNcrApprovalRelationListService: ProjectToNcrApprovalRelationListService, 
             projectToNcrApprovalRelationDomain: ProjectToNcrApprovalRelationDomain, tipSharedService: TipSharedService) {
-        super("projectToNcrApprovalRelationList", tipSharedService.dataService, tipSharedService.uiRouter, projectToNcrApprovalRelationDomain, tipSharedService);
+        super("projectToNcrApprovalRelationList", tipSharedService.angularDataService, tipSharedService.uiRouter, projectToNcrApprovalRelationDomain, tipSharedService);
 
         this.projectToNcrApprovalRelationListService = projectToNcrApprovalRelationListService;
 
@@ -36,9 +36,9 @@ export class ProjectToNcrApprovalRelationList extends BaseComponentController im
         this.gridInfo.gridGenericName = GRID_CONTAINERS_GENERIC_NAMES.PROJECT_TO_NCR_APPROVAL_RELATION_GRID_GENERIC_NAME;
 
         this.domain = projectToNcrApprovalRelationDomain;
-        this.dataService = tipSharedService.dataService;
+        this.angularDataService = tipSharedService.angularDataService;
 
-        this.vari = this.dataService.languageObject;
+        this.vari = this.angularDataService.languageObject;
     }
     
     ngOnInit(): void {
@@ -47,7 +47,7 @@ export class ProjectToNcrApprovalRelationList extends BaseComponentController im
     
     ngAfterViewInit() {
         // This prepares and return all necessary info needed for the code maintenance grid, check the method for parameters and return infos.
-        this.gridInfo = GenericCodeMaintenanceUtils.prepareDefaultCodeMaintenanceGrid<NcGeneralProjectDataDTO, ProjectToNcrApprovalRelationDomainEventTypes>(this.gridInfo, this.dataService, this.domain,
+        this.gridInfo = GenericCodeMaintenanceUtils.prepareDefaultCodeMaintenanceGrid<NcGeneralProjectDataDTO, ProjectToNcrApprovalRelationDomainEventTypes>(this.gridInfo, this.angularDataService, this.domain,
             this.codeMaintenanceListComponent.changeSelectedRow.bind(this.codeMaintenanceListComponent), 
             this.projectToNcrApprovalRelationListService.getListGridColumns(this.vari[0]), 
             this.codeMaintenanceListComponent.navToTab.bind(this.codeMaintenanceListComponent));

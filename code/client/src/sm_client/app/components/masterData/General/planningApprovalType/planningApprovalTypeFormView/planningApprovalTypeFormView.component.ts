@@ -9,7 +9,7 @@ import { PlanningApprovalTypeFormViewService } from './planningApprovalTypeFormV
 import MessageDialogBoxService from 'src/sm_client/app/components/messageDialogBox/messageDialogBox.service';
 import { UIRouter } from '@uirouter/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import DataService from 'src/sm_client/app/common/dataservice/dataService';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { PlanningApprovalTypeDomain } from '../planningApprovalType.domain';
 import { GPlanningApprovalType } from 'src/sm_client/app/common/dataservice/domain/gPlanningApprovalType.model';
 import { TipBooleanType } from 'src/sm_client/app/types/tipBasicTypes';
@@ -65,7 +65,7 @@ export class PlanningApprovalTypeFormViewComponent extends PlanningApprovalTypeC
 		super("planningApprovalTypeFormView", uiRouter, planningApprovalTypeDomain, tipSharedService);
 
 		this.readOnly = this.domain.screenIsViewOnly;
-        this.dataService = tipSharedService.angularDataService;
+        this.angularDataService = tipSharedService.angularDataService;
 		this.setDefaultPlanApproval();
 
 		this.disabledState = {

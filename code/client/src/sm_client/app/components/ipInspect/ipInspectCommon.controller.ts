@@ -107,7 +107,7 @@ export class IpInspectCommonController extends BaseComponentController {
     constructor(public name: string, public domain: IpInspectDomain, public ipInspectService: IpInspectService,
         public ipTypeParamsDomain: IpTypeParamsDomain, public tipSharedService: TipSharedService, public notificationService: NotificationService) {
 
-		super(name, tipSharedService.dataService, tipSharedService.uiRouter, domain, tipSharedService);
+		super(name, tipSharedService.angularDataService, tipSharedService.uiRouter, domain, tipSharedService);
         
         this.newRec = {};
         if ( this.userData.moduleId == this.enums.MODULE_NAME.SFE ) {
@@ -809,7 +809,7 @@ export class IpInspectCommonController extends BaseComponentController {
                 "lockSN":       lockSn,
                 "moduleCode":   "IP"
             };
-            return this.dataService.lockRecord(params).then( result => {
+            return this.angularDataService.lockRecord(params).then( result => {
                 if (result && result.data && result.data.lockStatus) {
                     if (result.data.lockStatus.lockedBy == this.userData.loginId) {
                         this.domain.recordLockStatusMessage = this.generateRecordLockInfoMessage(result.data.lockStatus);

@@ -3,7 +3,7 @@
 import $log from 'hlog';
 import { AfterViewInit, Component, ElementRef, Input, ViewChild } from '@angular/core';
 import { AngularDataService } from '../../../common/dataservice/angularDataService.service';
-import DataService from '../../../common/dataservice/dataService';
+import { AngularDataService } from '../../../common/dataservice/angularDataService.service';
 import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
 import { objectIsEmpty, isNullOrEmpty } from '../../../utils/objectUtils';
 import Enums from '../enums';
@@ -22,7 +22,7 @@ export class TipInfoDrilldownComponent implements AfterViewInit {
 	@Input() ignoreDrag: boolean = false;
 	@Input() ignoreResize: boolean = false;
 	@ViewChild('infoDrilldownModal', { static: false }) infoDrilldownModal: ElementRef;
-    dataService: DataService;
+    angularDataService: AngularDataService;
     angularDataService: AngularDataService;
     messageDialogBoxService: MessageDialogBoxService;
     userData: any;
@@ -30,11 +30,11 @@ export class TipInfoDrilldownComponent implements AfterViewInit {
     formCaption: string;
     warningMessage: string;
 
-	constructor(dataService: DataService, messageDialogBoxService: MessageDialogBoxService, angularDataService: AngularDataService) {
-		this.dataService = dataService;
+	constructor(angularDataService: AngularDataService, messageDialogBoxService: MessageDialogBoxService, angularDataService: AngularDataService) {
+		this.angularDataService = angularDataService;
 		this.angularDataService = angularDataService;
 		this.messageDialogBoxService = messageDialogBoxService;
-        this.userData = dataService.getUser().getUserData();
+        this.userData = angularDataService.getUser().getUserData();
     }
 
 	ngAfterViewInit(): void {

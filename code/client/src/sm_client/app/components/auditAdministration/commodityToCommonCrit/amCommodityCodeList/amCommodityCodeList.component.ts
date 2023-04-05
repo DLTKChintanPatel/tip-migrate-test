@@ -55,7 +55,7 @@ export class AmCommodityCodeList extends AmCommodityToCommoncritCommonController
     }
     ngAfterViewInit(): void {
         this.gridHelper = new GridHelper(
-            this.tipSharedService.dataService,
+            this.tipSharedService.angularDataService,
             this.amCommodityCodeListGridContainer,
             this.amCommodityCodeListGenericName,
             this.dataGrid.getGridInstance()

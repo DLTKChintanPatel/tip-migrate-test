@@ -2,7 +2,7 @@ import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from "@angular
 import { UIRouter } from "@uirouter/core";
 import $log from 'hlog';
 import lodash from "lodash";
-import DataService from "../../common/dataservice/dataService";
+import { AngularDataService } from "../../common/dataservice/angularDataService.service";
 import { NotificationService } from "../../common/notification/notification.svc";
 import { TipSharedService } from "../../sharedTools/tipSharedService.service";
 import { hideModal, showModal } from "../../utils/htmlComponentUtils";
@@ -137,7 +137,7 @@ export class CorrectiveActionComponent extends CorrectiveActionCommonController 
             businessUnit: this.userData.businessUnit
         };
 	    this.domain.allAttachmentBarSettings = [];
-        this.dataService = tipSharedService.angularDataService;
+        this.angularDataService = tipSharedService.angularDataService;
         this.thisContext = this;
 		this.domain.supplierRestrictionObj = this.getSupplierRestrictionInformation();
 		this.okAction = () => {
@@ -157,8 +157,8 @@ export class CorrectiveActionComponent extends CorrectiveActionCommonController 
     }
 
     ngAfterViewInit(): void {
-        this.caSubscriptionListGridHelper = new GridHelper(this.dataService, this.caSubscriptionGridContainer, this.caSubscriptionGridGenericName, this.caSubscriptionGrid.getGridInstance())
-        this.caTypeListGridHelper = new GridHelper(this.dataService, this.caTypeListGridContainer, this.caTypeListConfigGenericName, this.caTypeGrid.getGridInstance())
+        this.caSubscriptionListGridHelper = new GridHelper(this.angularDataService, this.caSubscriptionGridContainer, this.caSubscriptionGridGenericName, this.caSubscriptionGrid.getGridInstance())
+        this.caTypeListGridHelper = new GridHelper(this.angularDataService, this.caTypeListGridContainer, this.caTypeListConfigGenericName, this.caTypeGrid.getGridInstance())
         this.caSubscriptionListGridConfig = this.getCaSubscriptionGridConfig();
         this.setEditorConfigDocRev();
     }
@@ -1069,7 +1069,7 @@ export class CorrectiveActionComponent extends CorrectiveActionCommonController 
 
     setGridHelper() {
         if(this.caSubscriptionGrid && !this.caSubscriptionListGridHelper) {
-            this.caSubscriptionListGridHelper = new GridHelper(this.dataService,
+            this.caSubscriptionListGridHelper = new GridHelper(this.angularDataService,
                 this.caSubscriptionGridContainer, this.caSubscriptionGridGenericName,
                 this.caSubscriptionGrid.getGridInstance());
         }

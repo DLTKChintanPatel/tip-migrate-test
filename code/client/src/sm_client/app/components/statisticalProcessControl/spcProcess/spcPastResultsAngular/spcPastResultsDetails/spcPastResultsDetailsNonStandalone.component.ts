@@ -4,7 +4,7 @@ import { Component, OnDestroy, OnInit } from '@angular/core';
 import { UIRouter } from '@uirouter/core';
 import $log from 'hlog';
 import { AngularDataService } from '../../../../../common/dataservice/angularDataService.service';
-import DataService from '../../../../../common/dataservice/dataService';
+import { AngularDataService } from '../../../../../common/dataservice/angularDataService.service';
 import { TipSharedService } from '../../../../../sharedTools/tipSharedService.service';
 import { SpcPastResultsDomain } from '../spcPastResults.domain';
 import { SpcPastResultsDetailsComponent } from './spcPastResultsDetails.component';
@@ -16,8 +16,8 @@ import { SpcPastResultsDetailsService } from './spcPastResultsDetails.service';
 // })
 // export class SpcPastResultsDetailsNonStandaloneComponent extends SpcPastResultsDetailsComponent implements OnInit, OnDestroy {
     
-//     constructor(spcPastResultsDetailsService : SpcPastResultsDetailsService, dataService: DataService, spcPastResultsDomain: SpcPastResultsDomain, uiRouter: UIRouter, tipSharedService: TipSharedService, angularDataService: AngularDataService){
-//         super(spcPastResultsDetailsService, dataService, spcPastResultsDomain, uiRouter,  tipSharedService, angularDataService);
+//     constructor(spcPastResultsDetailsService : SpcPastResultsDetailsService, angularDataService: AngularDataService, spcPastResultsDomain: SpcPastResultsDomain, uiRouter: UIRouter, tipSharedService: TipSharedService, angularDataService: AngularDataService){
+//         super(spcPastResultsDetailsService, angularDataService, spcPastResultsDomain, uiRouter,  tipSharedService, angularDataService);
     
 //     }
 

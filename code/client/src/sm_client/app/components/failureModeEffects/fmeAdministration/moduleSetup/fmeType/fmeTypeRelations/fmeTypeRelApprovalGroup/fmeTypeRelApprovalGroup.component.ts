@@ -84,7 +84,7 @@ export class FmeTypeRelApprovalGroupComponent extends FmeTypeCommonController im
     }
 
     ngAfterViewInit() {
-        this.gridHelper = new GridHelper(this.dataService, this.gridContainer, this.gridContainerGenericName, this.dataGrid.getGridInstance());
+        this.gridHelper = new GridHelper(this.angularDataService, this.gridContainer, this.gridContainerGenericName, this.dataGrid.getGridInstance());
         this.gridConfig = this.getGridConfig();
         this.loadGridData();
     }

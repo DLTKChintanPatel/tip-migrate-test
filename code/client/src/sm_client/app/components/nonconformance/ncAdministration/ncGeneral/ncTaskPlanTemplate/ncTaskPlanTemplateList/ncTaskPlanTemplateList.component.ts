@@ -1,7 +1,7 @@
 'use strict';
 import { Component, OnDestroy, OnInit, ViewChild, AfterViewInit } from '@angular/core';
 import { UIRouter } from '@uirouter/core';
-import DataService from 'src/sm_client/app/common/dataservice/dataService';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { NcTaskPlanTemplateUpper } from 'src/sm_client/app/common/dataservice/domain/ncTaskPlanTemplateUpper.model';
 import BaseComponentController from 'src/sm_client/app/components/baseComponent.controller';
 import { CodeMaintenanceGridInfo } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.types';
@@ -20,25 +20,25 @@ import { NcTaskPlanTemplateListService } from './ncTaskPlanTemplateList.service'
 export class NcTaskPlanTemplateList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
     ncTaskPlanTemplateListService: NcTaskPlanTemplateListService;
     domain: NcTaskPlanTemplateDomain;
-    dataService: DataService;
+    angularDataService: AngularDataService;
     vari: any[];
     gridInfo: CodeMaintenanceGridInfo<NcTaskPlanTemplateUpper> = {};
     messageDialogBoxService: MessageDialogBoxService;
 
     @ViewChild(GenericCodeMaintenanceListComponent) codeMaintenanceListComponent: GenericCodeMaintenanceListComponent;
 
-    constructor(ncTaskPlanTemplateListService: NcTaskPlanTemplateListService, dataService: DataService,
+    constructor(ncTaskPlanTemplateListService: NcTaskPlanTemplateListService, angularDataService: AngularDataService,
         ncTaskPlanTemplateDomain: NcTaskPlanTemplateDomain, messageDialogBoxService: MessageDialogBoxService,
         uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("ncTaskPlanTemplateList", dataService, uiRouter, ncTaskPlanTemplateDomain, tipSharedService);
+        super("ncTaskPlanTemplateList", angularDataService, uiRouter, ncTaskPlanTemplateDomain, tipSharedService);
 
         this.ncTaskPlanTemplateListService = ncTaskPlanTemplateListService;
         this.messageDialogBoxService = messageDialogBoxService;
         this.gridInfo.gridContainer = GRID_CONTAINERS_GENERIC_NAMES.NC_TASK_TEMPLATE_UPPER_LIST_GRID_CONTAINER;
         this.gridInfo.gridGenericName = GRID_CONTAINERS_GENERIC_NAMES.NC_TASK_TEMPLATE_UPPER_LIST_GENERIC_NAME;
         this.domain = ncTaskPlanTemplateDomain;
-        this.dataService = dataService;
-        this.vari = this.dataService.languageObject;
+        this.angularDataService = angularDataService;
+        this.vari = this.angularDataService.languageObject;
     }
 
     ngOnInit(): void {
@@ -46,7 +46,7 @@ export class NcTaskPlanTemplateList extends BaseComponentController implements O
     }
     
     ngAfterViewInit() {
-        this.gridInfo = GenericCodeMaintenanceUtils.prepareDefaultCodeMaintenanceGrid<NcTaskPlanTemplateUpper, NcTaskPlanTemplateDomainEventTypes>(this.gridInfo, this.dataService, this.domain,
+        this.gridInfo = GenericCodeMaintenanceUtils.prepareDefaultCodeMaintenanceGrid<NcTaskPlanTemplateUpper, NcTaskPlanTemplateDomainEventTypes>(this.gridInfo, this.angularDataService, this.domain,
             this.codeMaintenanceListComponent.changeSelectedRow.bind(this.codeMaintenanceListComponent),
             this.ncTaskPlanTemplateListService.getListGridColumns(this.vari[0]),
             this.codeMaintenanceListComponent.navToTab.bind(this.codeMaintenanceListComponent));

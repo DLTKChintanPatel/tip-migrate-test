@@ -1,4 +1,3 @@
-import DataService from './dataservice/dataService';
 import MessageDialogBoxService from '../components/messageDialogBox/messageDialogBox.service';
 
 //import PartGroupDomain from '../components/codeMaintenance/partGroup/partGroup.domain';
@@ -18,7 +17,6 @@ export function getService <T> (serviceName: string, service: T) {
   }
 }
 
-export const dataServiceProvider = getService('dataService', DataService);
 export const messageDialogBoxServiceProvider = getService('messageDialogBoxService', MessageDialogBoxService);
 export const notificationServiceProvider = getService('notificationService', NotificationService);
 

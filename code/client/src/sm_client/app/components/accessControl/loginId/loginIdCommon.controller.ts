@@ -30,7 +30,7 @@ export class LoginIdCommonController extends BaseComponentController {
     modifyPassModalPassFieldChanged: boolean;
 
     constructor(name: string, public loginIdService: LoginIdService, public domain: LoginIdDomain, tipSharedService: TipSharedService) {
-        super(name, tipSharedService.dataService, tipSharedService.uiRouter, domain, tipSharedService);
+        super(name, tipSharedService.angularDataService, tipSharedService.uiRouter, domain, tipSharedService);
 
         this.domain.isScreenReadOnly = false;
         this.domain.allAttachmentBarComponents = [];
@@ -402,7 +402,7 @@ export class LoginIdCommonController extends BaseComponentController {
             currentBusinessUnitToSave = lodash.cloneDeep(this.domain.currentBusinessUnitDetail);
 
             if (currentBusinessUnitToSave.restrictCustomer) {
-                this.dataService.addMRUEntry('customerNumberMRU', currentBusinessUnitToSave.restrictCustomer);
+                this.angularDataService.addMRUEntry('customerNumberMRU', currentBusinessUnitToSave.restrictCustomer);
             }
         }
 
@@ -872,7 +872,7 @@ export class LoginIdCommonController extends BaseComponentController {
                 window.open("../saml/login", '_blank');
                 showModal("#newuserDetectMessage");
             } else {
-                this.dataService.changeOtherPassword(this.modifyPassword).then(result => {
+                this.angularDataService.changeOtherPassword(this.modifyPassword).then(result => {
                     let message = result.data.message;
                     console.log(message);
                     if (message == "SUCCESS") {

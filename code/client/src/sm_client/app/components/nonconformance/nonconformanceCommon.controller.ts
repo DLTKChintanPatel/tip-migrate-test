@@ -203,7 +203,7 @@ export class NonconformanceCommonController extends BaseComponentController {
 	constructor(public name: string, public domain: NonconformanceDomain, public tipSharedService: TipSharedService,
 		public notificationService: NotificationService, public nonconformanceService: NonconformanceService) {
 		
-			super(name, tipSharedService.dataService, tipSharedService.uiRouter, domain, tipSharedService);
+			super(name, tipSharedService.angularDataService, tipSharedService.uiRouter, domain, tipSharedService);
 
 	}
 
@@ -212,7 +212,7 @@ export class NonconformanceCommonController extends BaseComponentController {
         this.getPwAdmin();
         
         if (!this.domain.startMs) {
-            this.domain.startMs = this.tipSharedService.dataService.getStartMs();
+            this.domain.startMs = this.tipSharedService.angularDataService.getStartMs();
         }
         this.domain.allAttachmentBarComponents = [];
         this.domain.updateTcModalRecord = {};
@@ -670,7 +670,7 @@ export class NonconformanceCommonController extends BaseComponentController {
             this.dataModified();
         }
         let params = { ...this.popup67Obj };
-        this.tipSharedService.dataService.updateNcCostPopupData(params)
+        this.tipSharedService.angularDataService.updateNcCostPopupData(params)
             .then(data => {
                 $log.info('popUp75PnList: ', data);
                 if (data.data.message) {
@@ -1716,7 +1716,7 @@ export class NonconformanceCommonController extends BaseComponentController {
     async okClickedOnUpdateTcModal(): Promise<void> {
         if (this.isFieldsArePopulatedForAssociatedUpdateOptions()) {
             if (this.domain.updateTcModalRecord.replacePartNumber) {
-                this.tipSharedService.dataService.addMRUEntry('partNumberMRU', this.domain.updateTcModalRecord.replacePartNumber);
+                this.tipSharedService.angularDataService.addMRUEntry('partNumberMRU', this.domain.updateTcModalRecord.replacePartNumber);
             }
             let isSuccess = true;
             if (this.domain.updateTcModalRecord.updateOption != "doNotUpdate") {

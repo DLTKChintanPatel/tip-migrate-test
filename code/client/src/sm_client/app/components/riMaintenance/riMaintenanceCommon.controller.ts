@@ -47,7 +47,7 @@ export class RiMaintenanceCommonController extends BaseComponentController {
    
     constructor(name, public receivingInspectionService: ReceivingMaintenanceService,
         public riMaintenanceDomain: RiMaintenanceDomain, public tipSharedService: TipSharedService) {
-        super(name, tipSharedService.dataService, tipSharedService.uiRouter, riMaintenanceDomain, tipSharedService);
+        super(name, tipSharedService.angularDataService, tipSharedService.uiRouter, riMaintenanceDomain, tipSharedService);
         this.domain= riMaintenanceDomain;
         this.riMaintenanceService= receivingInspectionService;
         this.currentKeyDataResults =  [];

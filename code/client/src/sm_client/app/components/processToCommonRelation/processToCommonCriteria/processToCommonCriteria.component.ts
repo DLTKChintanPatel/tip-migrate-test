@@ -1,7 +1,7 @@
 // LINT_TAG 73044CD61BB74194453CFAE70F8D74A9F5A086960EAC24EE9166F255294B933F
 import { AfterViewInit, Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import DataService from '../../../common/dataservice/dataService';
+import { AngularDataService } from '../../../common/dataservice/angularDataService.service';
 import { UIRouter } from '@uirouter/angular';
 import { ProcessToCommonCriteriaService } from './processToCommonCriteria.service';
 import { ProcessToCommonRelationDomain } from '../processToCommonRelation.domain';
@@ -29,7 +29,7 @@ import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedC
 })
 export class ProcessToCommonCriteria extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
     processToCommonCriteriaService: ProcessToCommonCriteriaService;
-    dataService: DataService;
+    angularDataService: AngularDataService;
     domain: ProcessToCommonRelationDomain;
     messageDialogBoxService: MessageDialogBoxService;
     uiRouter: UIRouter;
@@ -64,11 +64,11 @@ export class ProcessToCommonCriteria extends BaseComponentController implements 
 
     constructor(processToCommonCriteriaService: ProcessToCommonCriteriaService,
         processToCommonRelationDomain: ProcessToCommonRelationDomain, tipSharedService: TipSharedService) {
-        super("processToCommonRelationFormView", tipSharedService.dataService, tipSharedService.uiRouter, processToCommonRelationDomain, tipSharedService);
+        super("processToCommonRelationFormView", tipSharedService.angularDataService, tipSharedService.uiRouter, processToCommonRelationDomain, tipSharedService);
 
         this.processToCommonCriteriaService = processToCommonCriteriaService;
         this.domain = processToCommonRelationDomain;
-        this.dataService = tipSharedService.dataService;
+        this.angularDataService = tipSharedService.angularDataService;
         this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
     }
 
@@ -86,7 +86,7 @@ export class ProcessToCommonCriteria extends BaseComponentController implements 
     }
 
     ngAfterViewInit(): void {
-        this.ipProcessToCommonRelationGridListHelper = new GridHelper(this.dataService, this.ipProcessToCommonRelationGridContainer, 
+        this.ipProcessToCommonRelationGridListHelper = new GridHelper(this.angularDataService, this.ipProcessToCommonRelationGridContainer, 
             this.ipProcessToCommonRelationGridGenericName, this.dataGrid.getGridInstance());
         this.loadGridConfigAndData();
     }

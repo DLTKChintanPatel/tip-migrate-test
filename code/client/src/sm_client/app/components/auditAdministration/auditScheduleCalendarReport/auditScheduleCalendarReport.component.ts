@@ -2,7 +2,7 @@ import { Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
 import { UIRouter } from "@uirouter/core";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import MessageDialogBoxService from "../../messageDialogBox/messageDialogBox.service";
-import DataService from "src/sm_client/app/common/dataservice/dataService";
+import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
 import $log from 'hlog';
 import { AuditScheduleCalendarReportCommonController } from "./auditScheduleCalendarReportCommon.controller";
 import { AuditScheduleCalendarReportDomain } from "./auditScheduleCalendarReport.domain";
@@ -30,7 +30,7 @@ import { SupplierFindFormComponent } from "../../common/findFormAngular/supplier
 
 export class AuditScheduleCalendarReport extends AuditScheduleCalendarReportCommonController implements OnInit, OnDestroy{
     auditScheduleCalendarReportService: AuditScheduleCalendarReportService;
-    dataService: DataService;
+    angularDataService: AngularDataService;
     domain: AuditScheduleCalendarReportDomain;
     messageDialogBoxService: MessageDialogBoxService;
     uiRouter: UIRouter;
@@ -52,16 +52,16 @@ export class AuditScheduleCalendarReport extends AuditScheduleCalendarReportComm
     @ViewChild(ProcessFindFormComponent) processFindForm: ProcessFindFormComponent;
     @ViewChild(ProgramFindFormComponent) programFindForm: ProgramFindFormComponent;
 
-    constructor(auditScheduleCalendarReportService: AuditScheduleCalendarReportService, dataService: DataService, auditScheduleCalendarReportDomain: AuditScheduleCalendarReportDomain,
+    constructor(auditScheduleCalendarReportService: AuditScheduleCalendarReportService, angularDataService: AngularDataService, auditScheduleCalendarReportDomain: AuditScheduleCalendarReportDomain,
                 messageDialogBoxService: MessageDialogBoxService, uiRouter: UIRouter, tipSharedService: TipSharedService) {
-        super("auditScheduleCalendarReport", dataService, uiRouter, auditScheduleCalendarReportDomain, tipSharedService);
+        super("auditScheduleCalendarReport", angularDataService, uiRouter, auditScheduleCalendarReportDomain, tipSharedService);
         
         this.auditScheduleCalendarReportService = auditScheduleCalendarReportService;
-        this.dataService = dataService;
+        this.angularDataService = angularDataService;
         this.domain = auditScheduleCalendarReportDomain;
         this.messageDialogBoxService = messageDialogBoxService;
         this.uiRouter = uiRouter;
-        this.vari = this.dataService.languageObject;
+        this.vari = this.angularDataService.languageObject;
 
         this.record = {};
         this.record.waitingAudit = true;
@@ -74,9 +74,9 @@ export class AuditScheduleCalendarReport extends AuditScheduleCalendarReportComm
         fromDate.setDate(fromDate.getDate() - 365);
         this.record.dateCreatedFrom = fromDate;
         this.siteCodeList = [];
-        this.userData = this.dataService.getUser().getUserData();
-        this.partNumberMRUValues = this.dataService.getMRUList("partNumberMRU");
-        this.supplierMRUValues = this.dataService.getMRUList("supplierMRU");
+        this.userData = this.angularDataService.getUser().getUserData();
+        this.partNumberMRUValues = this.angularDataService.getMRUList("partNumberMRU");
+        this.supplierMRUValues = this.angularDataService.getMRUList("supplierMRU");
         this.activate();
         this.domain.supplierRestrictionObj = this.getSupplierRestrictionInformation();
     }
@@ -172,10 +172,10 @@ export class AuditScheduleCalendarReport extends AuditScheduleCalendarReportComm
     triggerReport() {
         this.fillUpFromToDatesIfNull(this.record, "dateCreatedFrom", "dateCreatedTo");
         if (this.record.partNumber) {
-            this.dataService.addMRUEntry('partNumberMRU', this.record.partNumber);
+            this.angularDataService.addMRUEntry('partNumberMRU', this.record.partNumber);
         }
         if (this.record.supplier) {
-            this.dataService.addMRUEntry('supplierMRU', this.record.supplier);
+            this.angularDataService.addMRUEntry('supplierMRU', this.record.supplier);
         }
         let month = this.monthDiff(this.record.dateCreatedFrom, this.record.dateCreatedTo);
         console.log(month);

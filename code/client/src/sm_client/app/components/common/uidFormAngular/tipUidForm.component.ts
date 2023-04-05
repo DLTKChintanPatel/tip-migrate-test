@@ -3,7 +3,7 @@
 import $log from 'hlog';
 import supplierFindForm from '../supplierFindForm/supplierFindForm';
 import { Component, Input, OnInit, ViewChild } from '@angular/core';
-import DataService from '../../../common/dataservice/dataService';
+import { AngularDataService } from '../../../common/dataservice/angularDataService.service';
 import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
 import { AngularDataService } from '../../../common/dataservice/angularDataService.service';
 import { GRID_CONTAINERS_GENERIC_NAMES } from '../enums-angular';
@@ -31,7 +31,7 @@ export class TipUidFormComponent implements OnInit {
      @Input() lang: any;
     // @Input() parentScope: any;
     name: string;
-    dataService: DataService;
+    angularDataService: AngularDataService;
     serialNumberListGridContainer: string;
     tipSharedService: TipSharedService;
     messageDialogBoxService: MessageDialogBoxService;
@@ -70,9 +70,9 @@ export class TipUidFormComponent implements OnInit {
     multiSelect: boolean;
     isScreenViewOnly: boolean;
     
-    constructor(dataService: DataService, messageDialogBoxService: MessageDialogBoxService, angularDataService: AngularDataService, tipSharedService: TipSharedService) {
+    constructor(angularDataService: AngularDataService, messageDialogBoxService: MessageDialogBoxService, angularDataService: AngularDataService, tipSharedService: TipSharedService) {
         this.name = 'uidForm';
-        this.dataService = dataService;
+        this.angularDataService = angularDataService;
         this.serialNumberListGridContainer = GRID_CONTAINERS_GENERIC_NAMES.UID_FORM_SERIAL_NUMBER_LIST_GRID_CONTAINER;
         this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
         this.angularDataService = angularDataService;
@@ -251,7 +251,7 @@ export class TipUidFormComponent implements OnInit {
     }
 
     // constructDownloadForm () {
-    //     this.API_BASE_URL = this.dataService.API_BASE_URL;
+    //     this.API_BASE_URL = this.angularDataService.API_BASE_URL;
     //     var url = this.API_BASE_URL + 'generateUidLabel';
     //     var form = document.createElement( "form" );
     //     form.method = "POST";

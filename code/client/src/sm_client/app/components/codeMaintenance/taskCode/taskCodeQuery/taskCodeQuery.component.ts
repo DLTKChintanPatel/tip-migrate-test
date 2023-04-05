@@ -5,7 +5,7 @@ import { TaskCodeCommonController } from '../taskCodeCommon.controller';
 import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import {  TaskCodeQueryService } from './taskCodeQuery.service';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import DataService from 'src/sm_client/app/common/dataservice/dataService';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { TaskCodeDomain } from '../taskCode.domain';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import {UIRouter} from '@uirouter/angular';
@@ -23,8 +23,8 @@ export class TaskCodeQuery extends TaskCodeCommonController implements OnInit, O
     @ViewChild(SkillLevelFindFormComponent) skillLevelFindFormComponent: SkillLevelFindFormComponent;
     
 
-    constructor(taskCodeQueryService:  TaskCodeQueryService, dataService: DataService, taskCodeDomain: TaskCodeDomain, messageDialogBoxService: MessageDialogBoxService, uiRouter: UIRouter, tipSharedService: TipSharedService) {
-        super('taskCodeQuery', dataService, uiRouter, taskCodeDomain, tipSharedService);
+    constructor(taskCodeQueryService:  TaskCodeQueryService, angularDataService: AngularDataService, taskCodeDomain: TaskCodeDomain, messageDialogBoxService: MessageDialogBoxService, uiRouter: UIRouter, tipSharedService: TipSharedService) {
+        super('taskCodeQuery', angularDataService, uiRouter, taskCodeDomain, tipSharedService);
 
         this.taskCodeQueryService = taskCodeQueryService;
         this.domain = taskCodeDomain;

@@ -30,7 +30,7 @@ export class CheckInTransactionCommonController extends BaseComponentController 
     }
 
     constructor(name: string, public checkInTransactionService: CheckInTransactionService, public domain: CheckInTransactionDomain, public tipSharedService: TipSharedService) {
-        super(name, tipSharedService.dataService, tipSharedService.uiRouter, domain, tipSharedService);
+        super(name, tipSharedService.angularDataService, tipSharedService.uiRouter, domain, tipSharedService);
         this.messageDialogBoxService = this.tipSharedService.messageDialogBoxService;
     }
     onInit(): void {

@@ -1,6 +1,6 @@
 import { Component, OnInit} from "@angular/core";
 
-import DataService from "src/sm_client/app/common/dataservice/dataService";
+import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
 import { BsModalRef, BsModalService } from "ngx-bootstrap/modal";
 import { MESSAGE_DIALOG_BOX } from "../common/enums-angular";
 import { Subject } from "rxjs";
@@ -26,11 +26,11 @@ export class MessageDialogBox implements OnInit {
     isHtmlMessage: boolean;
     message: string;
     onClose: Subject<string>;
-    dataService: DataService;
+    angularDataService: AngularDataService;
 
     constructor(public bsModalService: BsModalService, public tipSharedService: TipSharedService, public bsModalRef: BsModalRef) {
-        this.dataService = this.tipSharedService.dataService;
-        this.vari = this.dataService.languageObject;
+        this.angularDataService = this.tipSharedService.angularDataService;
+        this.vari = this.angularDataService.languageObject;
     }
 
     ngOnInit(): void {

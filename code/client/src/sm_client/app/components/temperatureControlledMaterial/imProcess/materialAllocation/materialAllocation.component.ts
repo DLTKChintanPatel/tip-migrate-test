@@ -115,7 +115,7 @@ export class MaterialAllocation extends BaseComponentController implements OnIni
     }
 
     constructor(private materialAllocationService: MaterialAllocationService, public domain: MaterialAllocationDomain, public tipSharedService: TipSharedService) {
-        super('materialAllocation', tipSharedService.dataService, tipSharedService.uiRouter, domain, tipSharedService);
+        super('materialAllocation', tipSharedService.angularDataService, tipSharedService.uiRouter, domain, tipSharedService);
         
         this.messageDialogBoxService = this.tipSharedService.messageDialogBoxService;
     }
@@ -138,7 +138,7 @@ export class MaterialAllocation extends BaseComponentController implements OnIni
         this.duplicateInventoryForMatAllocGridGenericName = GRID_CONTAINERS_GENERIC_NAMES.DUPLICATE_INVENTORY_FOR_MAT_ALLOC_GRID_GENERIC_NAME;
         this.duplicateInventoryModalGridData = [];
         this.domain.totalQtyToAllocate = 0;
-        this.workOrderMRUValues = this.dataService.getMRUList("workOrderMRU");
+        this.workOrderMRUValues = this.angularDataService.getMRUList("workOrderMRU");
 
         $(document).ready(() => {
             $("#supervisorOverride").keyup((event) => {
@@ -164,10 +164,10 @@ export class MaterialAllocation extends BaseComponentController implements OnIni
     }
     
     ngAfterViewInit(): void {
-        this.dupliInvMatGridHelper = new GridHelper(this.dataService, this.duplicateInventoryForMatAllocGridContainer, this.duplicateInventoryForMatAllocGridGenericName, 
+        this.dupliInvMatGridHelper = new GridHelper(this.angularDataService, this.duplicateInventoryForMatAllocGridContainer, this.duplicateInventoryForMatAllocGridGenericName, 
             this.dupliInvForMatAllocdataGrid.getGridInstance());
-        this.upperGridHelper = new GridHelper(this.dataService, this.upperGridContainer, this.upperGridGenericName, this.upperListdataGrid.getGridInstance());
-        this.lowerGridHelper = new GridHelper(this.dataService, this.lowerGridContainer, this.lowerGridGenericName, this.lowerListdataGrid.getGridInstance());
+        this.upperGridHelper = new GridHelper(this.angularDataService, this.upperGridContainer, this.upperGridGenericName, this.upperListdataGrid.getGridInstance());
+        this.lowerGridHelper = new GridHelper(this.angularDataService, this.lowerGridContainer, this.lowerGridGenericName, this.lowerListdataGrid.getGridInstance());
 
         this.duplicateInventoryModalGridConfig = this.getDuplicateInventoryWarningGridConfig();
         this.upperGridConfig = this.getListUpperGridConfig();
@@ -438,7 +438,7 @@ export class MaterialAllocation extends BaseComponentController implements OnIni
     keypressOnWorkOrder(keyEvent: any): void {
         if (keyEvent.keyCode == 13 || keyEvent.keyCode == 9) {
             if (this.submitData.workOrder.workOrder) {
-                this.dataService.addMRUEntry('workOrderMRU', this.submitData.workOrder.workOrder);
+                this.angularDataService.addMRUEntry('workOrderMRU', this.submitData.workOrder.workOrder);
             }
             this.getUpperGridDataList();
         }

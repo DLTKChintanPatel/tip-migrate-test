@@ -3,7 +3,6 @@ import { Injectable } from '@angular/core';
 import lodash from 'lodash'
 import { map } from 'rxjs/operators';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
-import DataService from 'src/sm_client/app/common/dataservice/dataService';
 import { ApplyDMTemplateRequestDTO } from 'src/sm_client/app/common/dataservice/dto/applyDMTemplateRequestDTO.model';
 import { AttachmentRequestDTO } from 'src/sm_client/app/common/dataservice/dto/attachmentRequestDTO.model';
 import { AttachmentResponseDTO } from 'src/sm_client/app/common/dataservice/dto/attachmentResponseDTO.model';
@@ -25,11 +24,11 @@ const ONE_MEGABYTE = 1048576;
 })
 export class TipAttachmentBarService {
   enums = new Enums();
-  constructor(private http: HttpClient, private dataService: DataService, private angularDataService: AngularDataService, private messageDialogBoxService: MessageDialogBoxService) {
+  constructor(private http: HttpClient, private angularDataService: AngularDataService, private messageDialogBoxService: MessageDialogBoxService) {
   }
 
   getBaseApiUrl() {
-    return this.dataService.API_BASE_URL;
+    return this.angularDataService.API_BASE_URL;
   }
 
   getAttachmentList(queryData: AttachmentRequestDTO) {
@@ -426,7 +425,7 @@ export class TipAttachmentBarService {
     attachmentUploadDTO.docViewed = "F";
     attachmentUploadDTO.reuseAttachGrp = settings.reuseAttachGrp ? settings.reuseAttachGrp : false;
 
-    return this.updateAttachmentWithMultipart(attachmentFile, attachmentUploadDTO) // using dataService to enable the loading screen
+    return this.updateAttachmentWithMultipart(attachmentFile, attachmentUploadDTO) // using angularDataService to enable the loading screen
       .then(response => {
         if (response.body.attachmentGrp != null && response.body.attachmentGrp > 0) {
           attachmentUploadDTO.atSn = response.body.atSn;

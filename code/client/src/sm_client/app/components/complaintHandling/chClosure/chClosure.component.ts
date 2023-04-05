@@ -1069,7 +1069,7 @@ export class ChClosureComponent extends ComplaintHandlingCommonController implem
                 "siteCode":     this.isNullOrEmpty( this.chRecord.siteCode ) ? this.userData.businessUnitObj.defaultSiteCode : this.chRecord.siteCode,
                 "businessUnit": this.chRecord.businessUnit
             };
-            this.dataService.getSupplierDefaultContacts( params ).then( data =>{
+            this.angularDataService.getSupplierDefaultContacts( params ).then( data =>{
                 if ( data.data.message ) {
                     this.warningMessage = this.vari[0].VIEW_PERSON_APPR_GRP;
                     this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);

@@ -1,6 +1,5 @@
 import angular from "angular";
 import { hideModal, showModal } from "../../../../../sm_client/app/utils/htmlComponentUtils";
-import DataService from "../../../../../sm_client/app/common/dataservice/dataService";
 import $log from 'hlog'
 import dxDataGrid from 'devextreme/ui/data_grid';
 import CustomStore from "devextreme/data/custom_store"
@@ -40,23 +39,23 @@ export class TipDxListHelper {
     warningMessage: string;
     selectedGridColumnsWithOriginalOrder: any;
 
-    constructor(private dataService: DataService, container: string, genericConfigName: string, instance: dxDataGrid | dxTreeList| dxPivotGrid) {
+    constructor(private angularDataService: AngularDataService, container: string, genericConfigName: string, instance: dxDataGrid | dxTreeList| dxPivotGrid) {
         this.container = container;
         this.genericConfigName = genericConfigName;
         this.instance = instance;
-        const vari = dataService.returnLanguage();
+        const vari = angularDataService.returnLanguage();
         if(vari) {
             this.lang = vari[0];
         }
         this.configList = [];
         this.configListMap = new Map();
-        this.userData = dataService.getUser() ? dataService.getUser().getUserData() : null;
+        this.userData = angularDataService.getUser() ? angularDataService.getUser().getUserData() : null;
         this.securityGroups = {};
         this.selectedLayoutConfig = {}
     }
 
     getUser() {
-        return this.dataService.getUser();
+        return this.angularDataService.getUser();
     }
 
     getCustomStore() {
@@ -71,10 +70,10 @@ export class TipDxListHelper {
             "savingTimeout": 5000,
             "type": 'custom',
             "customLoad": () => {
-                return !objectIsEmpty(predefinedState) ? Promise.resolve(predefinedState): this.dataService.getGridLayout(this.dataService.getUser(), this.genericConfigName, null);
+                return !objectIsEmpty(predefinedState) ? Promise.resolve(predefinedState): this.angularDataService.getGridLayout(this.angularDataService.getUser(), this.genericConfigName, null);
             },
             "customSave": (e) => {
-                return this.dataService.setGridLayout(this.dataService.getUser(), this.genericConfigName, null, e);
+                return this.angularDataService.setGridLayout(this.angularDataService.getUser(), this.genericConfigName, null, e);
             }
         };
         return config;
@@ -191,8 +190,8 @@ export class TipDxListHelper {
             return;
         }
         if (this.selectedLayoutConfig && this.selectedLayoutConfig.configPk) {
-            this.dataService.deleteGridLayoutCofig(this.selectedLayoutConfig.configPk).then(result => {
-                if (!result.data.message) {
+            this.angularDataService.deleteGridLayoutCofig(this.selectedLayoutConfig.configPk).subscribe(result => {
+                if (!result.message) {
                     this.configList = this.configList.filter((el) => {
                         return el.value !== this.selectedLayoutConfig.configPk;
                     });
@@ -258,9 +257,9 @@ export class TipDxListHelper {
         this.selectBoxInstance = selectBoxInstance;
         this.configList = configList;
         this.configListMap.clear();
-        this.dataService.getGridLayoutConfigList(this.getUser(), this.genericConfigName).then(data => {
+        this.angularDataService.getGridLayoutConfigList(this.getUser(), this.genericConfigName).then(data => {
             if (data) {
-                this.userData = this.dataService.getUser().getUserData();
+                this.userData = this.angularDataService.getUser().getUserData();
                 //Create a configuration list to display in dropdown list
                 for (let i = 0; i < data.length; i++) {
                     let listItem = this.configList.filter(config => config.value === data[i].gUserSettingsPk);
@@ -381,20 +380,21 @@ export class TipDxListHelper {
         }
         let configPk = this.selectedLayoutConfig.configPk || overWriteConfigPk;
         //Save the settings in database
-        this.dataService.updateGridLayoutCofig(this.getUser(), this.genericConfigName, configPk, this.selectedLayoutConfig.configName, gridSetting, this.selectedLayoutConfig.isPublic, securityGroups).then(result => {
-            if (!result.data.message && result.data.success) {
+        this.angularDataService.updateGridLayoutCofig(this.getUser(), this.genericConfigName, configPk, this.selectedLayoutConfig.configName, gridSetting, this.selectedLayoutConfig.isPublic, securityGroups)
+            .subscribe(result => {
+            if (!result.message && result.success) {
                 let newConfig = {
                     "configName":      this.selectedLayoutConfig.configName,
-                    "gUserSettingsPk": result.data.gUserSettingsPk,
+                    "gUserSettingsPk": result.gUserSettingsPk,
                     "isPublic":        this.selectedLayoutConfig.isPublic,
                     "ldata":           gridSetting,
                     "canEdit":         this.selectedLayoutConfig.canEdit,
                     "securityGroups":  securityGroups
                 };
                 //Update the map with changed configuration
-                this.configListMap.delete(result.data.gUserSettingsPk);
-                this.configListMap.set(result.data.gUserSettingsPk, newConfig);
-                this.selectedLayoutConfig.configPk = result.data.gUserSettingsPk;
+                this.configListMap.delete(result.gUserSettingsPk);
+                this.configListMap.set(result.gUserSettingsPk, newConfig);
+                this.selectedLayoutConfig.configPk = result.gUserSettingsPk;
 
                 //If created config is new then add it in dropdown selection list
                 let found = false;

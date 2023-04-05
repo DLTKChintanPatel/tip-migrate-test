@@ -138,7 +138,7 @@ export class ChangeManagementComponent extends ChangemanagementCommonController 
     }
 
     ngAfterViewInit(): void {
-        this.cmTypeListGridHelper = new GridHelper(this.dataService, this.cmTypeListGridContainer, this.cmTypeListConfigGenericName, this.cmTypeGrid.getGridInstance())
+        this.cmTypeListGridHelper = new GridHelper(this.angularDataService, this.cmTypeListGridContainer, this.cmTypeListConfigGenericName, this.cmTypeGrid.getGridInstance())
         this.cmTypeListGridConfig = this.getCmTypeListGridConfig();
         this.setEditorConfigDocRev()
     }

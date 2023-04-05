@@ -1,7 +1,7 @@
 'use strict';
 import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import DataService from '../../../../../../common/dataservice/dataService';
+import { AngularDataService } from '../../../../../../common/dataservice/angularDataService.service';
 import { UIRouter } from '@uirouter/angular';
 import CaTypeCommonController from '../caTypeCommonController';
 import { CaTypeService } from '../caType.service';
@@ -20,7 +20,7 @@ export class CaTypeComments extends CaTypeCommonController implements OnInit, On
 	caTypeCommentsService: CaTypeCommentsService;
 	caTypeService: CaTypeService;
 	domain: CaTypeDomain;
-	dataService: DataService;
+	angularDataService: AngularDataService;
 
 	@ViewChild("caTypeCommentsEditor") caTypeCommentsEditorComponent: DxHtmlEditorComponent;
 	caTypeAttachmentSettings: TipAttachmentSettings;
@@ -32,7 +32,7 @@ export class CaTypeComments extends CaTypeCommonController implements OnInit, On
 		caTypeDomain: CaTypeDomain, caTypeService: CaTypeService, uiRouter: UIRouter, tipSharedService: TipSharedService) {
 		super("catypecomments", caTypeService, caTypeDomain, uiRouter, tipSharedService);
 		this.caTypeCommentsService = caTypeCommentsService;
-		this.dataService = tipSharedService.dataService;
+		this.angularDataService = tipSharedService.angularDataService;
 		this.domain = caTypeDomain;
 	}
 

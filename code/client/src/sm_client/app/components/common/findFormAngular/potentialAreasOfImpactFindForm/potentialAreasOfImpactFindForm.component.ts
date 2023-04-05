@@ -1,7 +1,7 @@
 import { Component, EventEmitter, Input, OnInit, Output, ViewChild, AfterViewInit } from '@angular/core';
 import { TipGridColumn, TipGridConfig } from '../../../tipBasicComponents/grid/grid.types';
 import { FindFormGridUtils } from '../genericFindForm/findFormGrid/findFormGrid.utils';
-import DataService from '../../../../common/dataservice/dataService';
+import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import Enums from '../../enums';
 import { FindFormGridInfo } from '../genericFindForm/findForm.types';
@@ -25,10 +25,10 @@ export class PotentialAreasOfImpactFindFormComponent implements OnInit {
     @ViewChild(FindFormGridComponent) findFormGridComponent : FindFormGridComponent;
     potentialAreasOfImpactMRUValues: string[];
     
-	constructor(private dataService: DataService, private messageDialogBoxService: MessageDialogBoxService, private angularDataService: AngularDataService) {
+	constructor(private angularDataService: AngularDataService, private messageDialogBoxService: MessageDialogBoxService, private angularDataService: AngularDataService) {
 		this.findFormData = {}
-        this.userData = dataService.getUser().getUserData();
-        this.potentialAreasOfImpactMRUValues = this.dataService.getMRUList("potentialAreasOfImpactMRU");
+        this.userData = angularDataService.getUser().getUserData();
+        this.potentialAreasOfImpactMRUValues = this.angularDataService.getMRUList("potentialAreasOfImpactMRU");
 	}
 
     ngOnInit(): void {
@@ -69,7 +69,7 @@ export class PotentialAreasOfImpactFindFormComponent implements OnInit {
     findPotentialAreasOfImpact() {
         this.gridInfo.gridData = [];
         if ( this.findFormData.potentialAreasOfImpact ) {
-            this.dataService.addMRUEntry( "potentialAreasOfImpactMRU", this.findFormData.potentialAreasOfImpact );
+            this.angularDataService.addMRUEntry( "potentialAreasOfImpactMRU", this.findFormData.potentialAreasOfImpact );
         }
         let params = {
             "potAreaOfImpactName": this.findFormData.potentialAreasOfImpact,

@@ -2,7 +2,7 @@
 'use strict';
 import { Component, ElementRef, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import DataService from '../../../common/dataservice/dataService';
+import { AngularDataService } from '../../../common/dataservice/angularDataService.service';
 import {UIRouter} from '@uirouter/angular';
 import {GtAssetsCurrentlyInUseService} from './gtAssetsCurrentlyInUse.service';
 import BaseComponentController from '../../baseComponent.controller';
@@ -118,9 +118,9 @@ export class GtAssetsCurrentlyInUse extends BaseComponentController implements O
     }
     @ViewChild(TipDownloadFileComponent) tipDownLoadFileComponent: TipDownloadFileComponent;
     
-    constructor(private gtAssetsCurrentlyInUseService: GtAssetsCurrentlyInUseService, dataService: DataService,
+    constructor(private gtAssetsCurrentlyInUseService: GtAssetsCurrentlyInUseService, angularDataService: AngularDataService,
         uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("gtAssetsCurrentlyInUse", dataService, uiRouter, null, tipSharedService);
+        super("gtAssetsCurrentlyInUse", angularDataService, uiRouter, null, tipSharedService);
     }
 
     ngOnInit(): void {

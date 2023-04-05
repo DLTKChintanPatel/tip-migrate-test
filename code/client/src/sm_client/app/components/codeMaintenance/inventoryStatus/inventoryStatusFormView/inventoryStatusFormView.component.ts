@@ -1,7 +1,7 @@
 // LINT_TAG 73044CD61BB74194453CFAE70F8D74A9F5A086960EAC24EE9166F255294B933F
 import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { TipSharedService } from '../../../../../app/sharedTools/tipSharedService.service';
-import DataService from '../../../../common/dataservice/dataService';
+import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import { UIRouter } from '@uirouter/angular';
 import { InventoryStatusFormViewService } from './inventoryStatusFormView.service';
 import { InventoryStatusDomain } from '../inventoryStatus.domain';
@@ -21,7 +21,7 @@ import { dateToFrmtDateDetailed } from 'src/sm_client/app/utils/dateUtils';
 })
 export class InventoryStatusFormView extends BaseComponentController implements OnInit, OnDestroy {
     inventoryStatusFormViewService: InventoryStatusFormViewService;
-    dataService: DataService;
+    angularDataService: AngularDataService;
     domain: InventoryStatusDomain;
     messageDialogBoxService: MessageDialogBoxService;
     uiRouter: UIRouter;
@@ -42,14 +42,14 @@ export class InventoryStatusFormView extends BaseComponentController implements 
     defaultForTraceConfig: boolean;
     preventUseExpiredMaterial: boolean;
 
-    constructor(inventoryStatusFormViewService: InventoryStatusFormViewService, dataService: DataService,
+    constructor(inventoryStatusFormViewService: InventoryStatusFormViewService, angularDataService: AngularDataService,
         inventoryStatusDomain: InventoryStatusDomain, messageDialogBoxService: MessageDialogBoxService,
         uiRouter: UIRouter, tipSharedService: TipSharedService) {
-        super("inventoryStatusFormView", dataService, uiRouter, inventoryStatusDomain, tipSharedService);
+        super("inventoryStatusFormView", angularDataService, uiRouter, inventoryStatusDomain, tipSharedService);
 
         this.inventoryStatusFormViewService = inventoryStatusFormViewService;
         this.domain = inventoryStatusDomain;
-        this.dataService = dataService;
+        this.angularDataService = angularDataService;
         this.messageDialogBoxService = messageDialogBoxService;
         this.record = {};
     }

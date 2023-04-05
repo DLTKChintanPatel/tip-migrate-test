@@ -160,8 +160,8 @@ export class GtProcessCaliResultsComponent extends GtResultsCommonController imp
         super.onDestroy();
     }
     ngAfterViewInit(): void {
-        this.stdToolNumGridHelper = new GridHelper(this.tipSharedService.dataService, this.stdToolNumGridContainer, this.stdToolNumGenericName, this.stdToolNumDataGrid.getGridInstance());
-        this.auditListGridHelper = new GridHelper(this.tipSharedService.dataService, this.historyListGridContainer, this.historyListGenericName, this.stdToolNumHistoryDataGrid.getGridInstance());
+        this.stdToolNumGridHelper = new GridHelper(this.tipSharedService.angularDataService, this.stdToolNumGridContainer, this.stdToolNumGenericName, this.stdToolNumDataGrid.getGridInstance());
+        this.auditListGridHelper = new GridHelper(this.tipSharedService.angularDataService, this.historyListGridContainer, this.historyListGenericName, this.stdToolNumHistoryDataGrid.getGridInstance());
         if ( this.vari ) {
             this.stdToolNumGridConfig = this.getListGridConfig();
         } else {

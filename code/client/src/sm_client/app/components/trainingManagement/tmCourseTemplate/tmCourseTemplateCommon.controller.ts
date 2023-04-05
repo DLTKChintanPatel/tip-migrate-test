@@ -1,5 +1,5 @@
 import { UIRouter } from "@uirouter/core";
-import DataService from "src/sm_client/app/common/dataservice/dataService";
+import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import BaseComponentController from "../../baseComponent.controller";
 import { TmCourseTemplateDomain } from "./tmCourseTemplate.domain";
@@ -9,6 +9,6 @@ export class TmCourseTemplateCommonController extends BaseComponentController {
     constructor(public name: string, public uiRouter: UIRouter,
         public domain: TmCourseTemplateDomain, public tipSharedService: TipSharedService,
         public tmCourseTemplateService: TmCourseTemplateService) {
-        super(name, tipSharedService.dataService, uiRouter, domain, tipSharedService);
+        super(name, tipSharedService.angularDataService, uiRouter, domain, tipSharedService);
     }
 }

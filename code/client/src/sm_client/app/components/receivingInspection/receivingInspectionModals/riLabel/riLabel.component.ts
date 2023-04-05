@@ -46,7 +46,7 @@ export class RiLabel extends  ReceivingInspectionCommonController implements OnI
         super.onDestroy();
     }
     ngAfterViewInit(): void {
-        this.gridHelper = new GridHelper(this.dataService, this.riPrintSerialLabelGridContainer, this.riPrintSerialLabelGenericName, this.dataGrid.getGridInstance());
+        this.gridHelper = new GridHelper(this.angularDataService, this.riPrintSerialLabelGridContainer, this.riPrintSerialLabelGenericName, this.dataGrid.getGridInstance());
     }
 
     createRiLabels(serialList?) {

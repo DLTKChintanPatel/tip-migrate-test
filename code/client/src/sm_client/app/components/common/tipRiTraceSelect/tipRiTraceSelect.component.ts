@@ -4,7 +4,7 @@ import { TipGridColumn, TipGridConfig } from '../../tipBasicComponents/grid/grid
 import Enums from '../enums';
 import $log from 'hlog';
 import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
-import DataService from 'src/sm_client/app/common/dataservice/dataService';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { RiRecordRequestDTO } from 'src/sm_client/app/common/dataservice/dto/riRecordRequestDTO.model';
 import { TipRiTraceSelectService } from './tipRiTraceSelect.service';
 import { GetRiTransactListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/getRiTransactListRequestDTO.model';
@@ -30,9 +30,9 @@ export class TipRiTraceSelectComponent implements OnInit, AfterViewInit {
     receiverNum: string;
     userData: any;
 
-    constructor(messageDialogBoxService: MessageDialogBoxService, dataService: DataService, tipRiTraceSelectService: TipRiTraceSelectService) { 
+    constructor(messageDialogBoxService: MessageDialogBoxService, angularDataService: AngularDataService, tipRiTraceSelectService: TipRiTraceSelectService) { 
         this.messageDialogBoxService = messageDialogBoxService;
-        this.userData = dataService.getUser().getUserData();
+        this.userData = angularDataService.getUser().getUserData();
         this.tipRiTraceSelectService = tipRiTraceSelectService;
         this.enums = new Enums();
     }

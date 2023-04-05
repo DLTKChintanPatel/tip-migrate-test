@@ -2,7 +2,7 @@
 import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import $log from 'hlog';
 import lodash from 'lodash';
-import DataService from '../../../../common/dataservice/dataService';
+import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import { UIRouter } from '@uirouter/core';
 import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
@@ -40,11 +40,11 @@ export class SpecificInstructionQueryComponent extends BaseComponentController i
     @ViewChild(RouteCodeFindFormComponent) routeCodeFindFormComponent : RouteCodeFindFormComponent;
     findFormParams: any;
 
-    constructor(specificInstructionQueryService: SpecificInstructionQueryService, dataService: DataService, specificInstructionDomain: SpecificInstructionDomain, uiRouter: UIRouter, tipSharedService: TipSharedService, angularDataService: AngularDataService, mdManufactruingPlanDomain : MdManufacturingPlanDomain, specificInstructionComponent: SpecificInstructionComponent){
-        super("specificinstructionquery", dataService, uiRouter, specificInstructionDomain,  tipSharedService);
+    constructor(specificInstructionQueryService: SpecificInstructionQueryService, angularDataService: AngularDataService, specificInstructionDomain: SpecificInstructionDomain, uiRouter: UIRouter, tipSharedService: TipSharedService, angularDataService: AngularDataService, mdManufactruingPlanDomain : MdManufacturingPlanDomain, specificInstructionComponent: SpecificInstructionComponent){
+        super("specificinstructionquery", angularDataService, uiRouter, specificInstructionDomain,  tipSharedService);
             super.activate();
             this.specificInstructionQueryService = specificInstructionQueryService;
-            this.dataService = dataService;
+            this.angularDataService = angularDataService;
             this.angularDataService = angularDataService;
             this.uiRouter = uiRouter;
             this.tipSharedService = tipSharedService;
@@ -57,8 +57,8 @@ export class SpecificInstructionQueryComponent extends BaseComponentController i
             this.domain.auditTrailDisable = true;
             this.domain.isCreatingNewSpecificInstruction = false;
             this.vari = this.angularDataService.returnLanguage();
-            this.partNumberMRUValues = this.dataService.getMRUList("partNumberMRU");
-            this.workOrderMRUValues = this.dataService.getMRUList("workOrderMRU");
+            this.partNumberMRUValues = this.angularDataService.getMRUList("partNumberMRU");
+            this.workOrderMRUValues = this.angularDataService.getMRUList("workOrderMRU");
             this.specificInstructionComponent = specificInstructionComponent;
             this.mdManufacturingPlanDomain = mdManufactruingPlanDomain;
             let self = this;

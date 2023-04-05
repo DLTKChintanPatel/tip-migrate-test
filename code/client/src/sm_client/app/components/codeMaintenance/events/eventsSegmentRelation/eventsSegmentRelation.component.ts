@@ -100,8 +100,8 @@ export class EventsSegmentRelationComponent extends EventsCommonController imple
     }
 
     setupGrid(): void {
-        this.segRelationGridHelper = new GridHelper(this.dataService, this.eventSegmentRelListGridContainer, this.eventSegmentRelListGenericName, this.segmentRelationDataGrid.getGridInstance());
-        this.partRelationGridHelper = new GridHelper(this.dataService, this.eventSegmentRelPartsListGridContainer, this.eventSegmentRelPartsListGenericName, this.partRelationDataGrid.getGridInstance());
+        this.segRelationGridHelper = new GridHelper(this.angularDataService, this.eventSegmentRelListGridContainer, this.eventSegmentRelListGenericName, this.segmentRelationDataGrid.getGridInstance());
+        this.partRelationGridHelper = new GridHelper(this.angularDataService, this.eventSegmentRelPartsListGridContainer, this.eventSegmentRelPartsListGenericName, this.partRelationDataGrid.getGridInstance());
         this.eventSegmentRelListGridConfig = this.listGetGridConfig();
         this.eventSegmentRelPartsListGridConfig = this.relPartsListGetGridConfig();
     }

@@ -282,7 +282,7 @@ export class TraceableResult extends RIResultController implements OnInit, OnDes
         }
         this.loadRIResultUILayout();
 
-        this.RITraceableResultGridHelper = new GridHelper(this.dataService, this.RITraceableResultGridContainer, this.RITraceableResultGenericName, this.traceableResultDataGrid.getGridInstance());
+        this.RITraceableResultGridHelper = new GridHelper(this.angularDataService, this.RITraceableResultGridContainer, this.RITraceableResultGenericName, this.traceableResultDataGrid.getGridInstance());
         this.riTraceableResultGridDataSource = new TipGridDataSource(
             this.domain.getOriginalRiTraceableResultList.bind(this.domain),
             this.domain.getCurrentRiTraceableResultList.bind(this.domain),

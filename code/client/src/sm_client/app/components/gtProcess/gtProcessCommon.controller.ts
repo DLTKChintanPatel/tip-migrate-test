@@ -1,7 +1,7 @@
 
 import { StateParams, UIRouter } from '@uirouter/core';
 import lodash from 'lodash';
-import DataService from '../../common/dataservice/dataService';
+import { AngularDataService } from '../../common/dataservice/angularDataService.service';
 import $log from 'hlog';
 import { GetAssetStatusListRequestDTO } from '../../common/dataservice/dto/getAssetStatusListRequestDTO.model';
 import { GtTypeGetRequestDTO } from '../../common/dataservice/dto/gtTypeGetRequestDTO.model';
@@ -70,8 +70,8 @@ export class GtProcessCommonController extends BaseComponentController {
     procedureCodeGridGridHelper: GridHelper;
     gtPreviewCritGridGenericName: GRID_CONTAINERS_GENERIC_NAMES;
  
-    constructor(name: string, dataService: DataService, uiRouter : UIRouter, tipSharedService: TipSharedService,public gtProcessService: GtProcessService,gtProcessDomain : GtProcessDomain,public notificationService: NotificationService) {
-        super(name, dataService, uiRouter, null, tipSharedService);
+    constructor(name: string, angularDataService: AngularDataService, uiRouter : UIRouter, tipSharedService: TipSharedService,public gtProcessService: GtProcessService,gtProcessDomain : GtProcessDomain,public notificationService: NotificationService) {
+        super(name, angularDataService, uiRouter, null, tipSharedService);
         this.domain = gtProcessDomain;
     }
 

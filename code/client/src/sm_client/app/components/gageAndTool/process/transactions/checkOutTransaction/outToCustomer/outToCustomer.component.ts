@@ -74,7 +74,7 @@ export class OutToCustomerComponent extends CheckOutTransactionCommonController 
         this.domain.outToCustomerInfo.dateOfExpectedReturn = this.domain.dateOfExpectedReturn ? dateToFrmtDate(this.domain.dateOfExpectedReturn) : null;
         this.domain.outToCustomerInfo.sendNotifToProgram = (this.domain.gtSetup && this.domain.gtSetup.sendProgramNotification == 'T') ? true : false;
         this.domain.outToCustomerInfo.dateSent = dateToFrmtDate(this.domain.transactionDate);
-        this.customerNumberMRUValues = this.dataService.getMRUList("customerNumberMRU");
+        this.customerNumberMRUValues = this.angularDataService.getMRUList("customerNumberMRU");
         this.infoDrillDownCustomerType = INFO_DRILLDOWN_TYPE.CUSTOMER;
 
         this.subscribeToEventQueueService(this.domain, 'DATE_OF_EXPECTED_RETURN', () => {

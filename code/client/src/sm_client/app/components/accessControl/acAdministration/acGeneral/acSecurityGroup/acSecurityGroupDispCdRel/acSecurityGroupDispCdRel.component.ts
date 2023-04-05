@@ -6,7 +6,7 @@ import $log from 'hlog';
 import lodash from 'lodash';
 import { map } from 'rxjs/operators';
 import { AngularDataService } from '../../../../../../common/dataservice/angularDataService.service';
-import DataService from '../../../../../../common/dataservice/dataService';
+import { AngularDataService } from '../../../../../../common/dataservice/angularDataService.service';
 import { GSecToDisCdRel } from '../../../../../../common/dataservice/domain/gSecToDisCdRel.model';
 import { SecGrpToDispCdRelDTO } from '../../../../../../common/dataservice/dto/secGrpToDispCdRelDTO.model';
 import { SecGrpToDispCdRelSaveRequestDTO } from '../../../../../../common/dataservice/dto/secGrpToDispCdRelSaveRequestDTO.model';
@@ -51,9 +51,9 @@ export class AcSecurityGroupDispCdRelComponent extends BaseComponentController i
     selectedRelationCopy: any;
     gridKey: any;
     
-    constructor(acSecurityGroupDispCdRelService : AcSecurityGroupDispCdRelService, dataService: DataService, acSecurityGroupDomain: AcSecurityGroupDomain, uiRouter: UIRouter, tipSharedService: TipSharedService, angularDataService: AngularDataService, acSecurityGroupComponent: AcSecurityGroupComponent){
-        super("acSecurityGroupDispCdRel", dataService, uiRouter, acSecurityGroupDomain,  tipSharedService);
-        this.dataService = dataService;
+    constructor(acSecurityGroupDispCdRelService : AcSecurityGroupDispCdRelService, angularDataService: AngularDataService, acSecurityGroupDomain: AcSecurityGroupDomain, uiRouter: UIRouter, tipSharedService: TipSharedService, angularDataService: AngularDataService, acSecurityGroupComponent: AcSecurityGroupComponent){
+        super("acSecurityGroupDispCdRel", angularDataService, uiRouter, acSecurityGroupDomain,  tipSharedService);
+        this.angularDataService = angularDataService;
         this.domain = acSecurityGroupDomain;
         this.acSecurityGroupDispCdRelService = acSecurityGroupDispCdRelService;
         this.angularDataService = angularDataService;

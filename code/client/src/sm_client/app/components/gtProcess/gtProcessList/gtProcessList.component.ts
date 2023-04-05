@@ -57,7 +57,7 @@ export class GtProcessListComponent extends GtProcessCommonController implements
 
     constructor ( public gtProcessListService: GtProcessListService, public gtProcessService: GtProcessService,
         public domain: GtProcessDomain, public tipSharedService: TipSharedService, public notificationService: NotificationService) {
-        super("gtProcessList", tipSharedService.dataService, tipSharedService.uiRouter, tipSharedService, gtProcessService, domain, notificationService);
+        super("gtProcessList", tipSharedService.angularDataService, tipSharedService.uiRouter, tipSharedService, gtProcessService, domain, notificationService);
     }
 
     ngOnInit(): void {
@@ -129,7 +129,7 @@ export class GtProcessListComponent extends GtProcessCommonController implements
     }
     ngAfterViewInit(): void {
         this.domain.gtProcessDataGrid = this.gtProcessDataGrid;
-        this.gtProcessGridHelper = new GridHelper(this.tipSharedService.dataService, this.gtProcessGridContainer, this.gtProcessGenericName, this.gtProcessDataGrid.getGridInstance());
+        this.gtProcessGridHelper = new GridHelper(this.tipSharedService.angularDataService, this.gtProcessGridContainer, this.gtProcessGenericName, this.gtProcessDataGrid.getGridInstance());
         this.gtProcessGridConfig = this.getGridConfig(this);
     }
 

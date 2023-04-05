@@ -7,7 +7,6 @@ import { TmSkillLevelDomain } from '../tmSkillLevel.domain';
 import $log from 'hlog';
 import { objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
 import { TmSkillLevelCommonController } from '../tmSkillLevelCommonController';
-import DataService from 'src/sm_client/app/common/dataservice/dataService';
 import { CleanUpEvents, StateTransitionInfo } from 'src/sm_client/app/components/baseComponent.controller';
 import { GenericCodeMaintenanceFormViewComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceFormView/genericCodeMaintenanceFormView.component';
 import { DOMAIN_EVENT_TYPES, MESSAGE_DIALOG_BOX } from 'src/sm_client/app/components/common/enums-angular';
@@ -28,7 +27,7 @@ import { AngularDataService } from 'src/sm_client/app/common/dataservice/angular
 })
 export class TmSkillLevelDetail extends TmSkillLevelCommonController implements OnInit, OnDestroy, AfterViewInit {
     tmSkillLevelDetailService: TmSkillLevelDetailService;
-    dataService: AngularDataService;
+    angularDataService: AngularDataService;
     domain: TmSkillLevelDomain;
     messageDialogBoxService: MessageDialogBoxService;
     uiRouter: UIRouter;
@@ -47,7 +46,7 @@ export class TmSkillLevelDetail extends TmSkillLevelCommonController implements 
 
         this.tmSkillLevelDetailService = tmSkillLevelDetailService;
         this.domain = tmSkillLevelDomain;
-        this.dataService = tipSharedService.angularDataService;
+        this.angularDataService = tipSharedService.angularDataService;
         this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
     }
 

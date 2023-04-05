@@ -4,7 +4,7 @@ import $log from 'hlog';
 import lodash from 'lodash';
 import { Component, OnDestroy, OnInit, ViewChild, AfterViewInit } from '@angular/core';
 import { UIRouter } from '@uirouter/angular';
-import DataService from '../../../../common/dataservice/dataService';
+import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { GridComponent } from '../../../tipBasicComponents/grid/grid.component';
@@ -31,7 +31,7 @@ export class IpTypeParamsList extends IpTypeParamsCommonController implements On
     ipTypeParamsGridDataSource: TipGridDataSource<IpType>;
     domain: IpTypeParamsDomain;
     ipTypeParamsGridHelper: GridHelper;
-    dataService: DataService;
+    angularDataService: AngularDataService;
     uiRouter: UIRouter;
     messageDialogBoxService: MessageDialogBoxService;
     @ViewChild(GridComponent) dataGrid: GridComponent;
@@ -45,7 +45,7 @@ export class IpTypeParamsList extends IpTypeParamsCommonController implements On
         ipTypeParamsService: IpTypeParamsService, public tipSharedService: TipSharedService) {
         super("ipTypeParamsList", ipTypeParamsService, ipTypeParamsDomain, tipSharedService);
         this.ipTypeParamsListService = ipTypeParamsListService;
-        this.dataService = tipSharedService.dataService;
+        this.angularDataService = tipSharedService.angularDataService;
         this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
         this.domain = ipTypeParamsDomain;
         this.uiRouter = tipSharedService.uiRouter;
@@ -53,7 +53,7 @@ export class IpTypeParamsList extends IpTypeParamsCommonController implements On
 
     ngOnInit(): void {
         super.onInit();
-        this.userData = this.dataService.getUser().getUserData();
+        this.userData = this.angularDataService.getUser().getUserData();
 
         this.ipTypeParamsListGridContainer = this.enums.IP_SETUP_TYPE_LIST_GRID_CONTAINER;
         this.ipTypeParamsListGenericName = this.enums.IP_SETUP_TYPE_LIST_GRID_GENERIC_NAME;
@@ -77,7 +77,7 @@ export class IpTypeParamsList extends IpTypeParamsCommonController implements On
     
     ngAfterViewInit() {
         this.domain.dataGrid = this.dataGrid;
-        this.ipTypeParamsGridHelper = new GridHelper(this.dataService, this.ipTypeParamsListGridContainer, this.ipTypeParamsListGenericName, this.dataGrid.getGridInstance());
+        this.ipTypeParamsGridHelper = new GridHelper(this.angularDataService, this.ipTypeParamsListGridContainer, this.ipTypeParamsListGenericName, this.dataGrid.getGridInstance());
         this.domain.ipTypeParamsGridDataSource = new TipGridDataSource(
             this.domain.getOriginalGridData.bind(this.domain),
             this.domain.getCurrentGridResults.bind(this.domain),

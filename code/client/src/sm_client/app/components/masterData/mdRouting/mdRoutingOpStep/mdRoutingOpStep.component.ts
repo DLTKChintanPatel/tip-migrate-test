@@ -6,7 +6,7 @@ import $log from 'hlog';
 import lodash from 'lodash';
 import { map } from 'rxjs/operators';
 import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
-import DataService from '../../../../common/dataservice/dataService';
+import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import { TipSharedService } from '../../../../sharedTools/tipSharedService.service';
 import { showModal } from '../../../../utils/htmlComponentUtils';
 import BaseComponentController from '../../../baseComponent.controller';
@@ -56,11 +56,11 @@ export class MdRoutingOpStepComponent extends BaseComponentController implements
     gridKey: any;
     opFindFormParams: any;
 
-    constructor(mdRoutingOpStepService : MdRoutingOpStepService, dataService: DataService, mdRoutingDomain: MdRoutingDomain, uiRouter: UIRouter, tipSharedService: TipSharedService, angularDataService: AngularDataService, mdRoutingComponent: MdRoutingComponent){
-        super("mdRoutingOpStep", dataService, uiRouter, mdRoutingDomain,  tipSharedService);
+    constructor(mdRoutingOpStepService : MdRoutingOpStepService, angularDataService: AngularDataService, mdRoutingDomain: MdRoutingDomain, uiRouter: UIRouter, tipSharedService: TipSharedService, angularDataService: AngularDataService, mdRoutingComponent: MdRoutingComponent){
+        super("mdRoutingOpStep", angularDataService, uiRouter, mdRoutingDomain,  tipSharedService);
         this.domain = mdRoutingDomain;
         // this.$stateParams = $stateParams;
-        this.dataService = dataService;
+        this.angularDataService = angularDataService;
         this.messageDialogBoxService = this.tipSharedService.messageDialogBoxService;
         this.angularDataService = angularDataService;
         this.mdRoutingComponent = mdRoutingComponent;
@@ -154,7 +154,7 @@ export class MdRoutingOpStepComponent extends BaseComponentController implements
     }
 
     ngAfterViewInit(): void{
-        this.opStepGridHelper = new GridHelper(this.dataService, this.gridListContainer, this.opStepListGenericName, this.opStepGridListComponent.getGridInstance());
+        this.opStepGridHelper = new GridHelper(this.angularDataService, this.gridListContainer, this.opStepListGenericName, this.opStepGridListComponent.getGridInstance());
     }
 
     updateColumnEditOption(self, dataGrid) {

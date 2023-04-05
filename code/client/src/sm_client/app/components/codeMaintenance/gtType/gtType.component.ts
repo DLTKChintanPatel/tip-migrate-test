@@ -28,9 +28,9 @@ export class GtType extends GtTypeCommonController implements OnInit, OnDestroy 
     constructor(domain: GtTypeDomain, public tipSharedService: TipSharedService, gtTypeService: GtTypeService) {
         super("gtType", domain, tipSharedService, gtTypeService);
 
-        this.dataService = tipSharedService.dataService;
-        this.userData = this.dataService.getUser().getUserData();
-        this.vari = this.dataService.returnLanguage();
+        this.angularDataService = tipSharedService.angularDataService;
+        this.userData = this.angularDataService.getUser().getUserData();
+        this.vari = this.angularDataService.returnLanguage();
         this.gtTypeListGridContainer = GRID_CONTAINERS_GENERIC_NAMES.GT_TYPE_LIST_GRID_CONTAINER;
         this.gtTypeListGenericName = GRID_CONTAINERS_GENERIC_NAMES.GT_TYPE_LIST_GRID_GENERIC_NAME;
         this.domain.allAttachmentBarComponent = [];

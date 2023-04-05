@@ -65,7 +65,7 @@ export class CmActionHistoryComponent extends ChangemanagementCommonController i
     }
 
     ngAfterViewInit(): void {
-        this.cmActionHistoryGridHelper = new GridHelper(this.dataService, this.cmActionHistoryGridContainer, this.cmActionHistoryGenericName, this.cmActionHistoryGrid.getGridInstance());
+        this.cmActionHistoryGridHelper = new GridHelper(this.angularDataService, this.cmActionHistoryGridContainer, this.cmActionHistoryGenericName, this.cmActionHistoryGrid.getGridInstance());
         this.cmActionHistoryGridConfig = this.getActionHistoryGridConfig();
         this.setEditorConfig();
 

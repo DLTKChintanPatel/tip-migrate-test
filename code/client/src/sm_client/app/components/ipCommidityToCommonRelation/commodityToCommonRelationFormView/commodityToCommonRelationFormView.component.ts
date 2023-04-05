@@ -14,7 +14,7 @@ import { OperationFindFormComponent } from '../../common/findFormAngular/operati
 import { WarehouseFindFormComponent } from '../../common/findFormAngular/warehouseFindForm/warehouseFindForm.component';
 import { CommonCriteriaFindFormComponent } from '../../common/findFormAngular/commonCriteriaFindForm/commonCriteriaFindForm.component';
 import { GOperation } from 'src/sm_client/app/common/dataservice/domain/gOperation.model';
-import DataService from 'src/sm_client/app/common/dataservice/dataService';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { IpCommodityToCommonRelationDomain } from '../commodityToCommonRelation.domain';
 import { IpCommodityToCommonRelationController } from '../ipCommodityToCommonRelationController';
 import { ValueChangedEvent } from 'devextreme/ui/text_box';
@@ -29,7 +29,7 @@ import { CommodityToCommonRelationService } from '../commodityToCommonRelation.s
 })
 export class CommodityToCommonCriteria extends IpCommodityToCommonRelationController implements OnInit, OnDestroy {
     commodityToCommonCriteriaService: CommodityToCommonCriteriaService;
-    dataService: DataService;
+    angularDataService: AngularDataService;
     domain: IpCommodityToCommonRelationDomain;
     uiRouter: UIRouter;
     readOnly: boolean;
@@ -55,13 +55,13 @@ export class CommodityToCommonCriteria extends IpCommodityToCommonRelationContro
     @ViewChild(WarehouseFindFormComponent) wareHouseFindFormComponent: WarehouseFindFormComponent;
     @ViewChild(CommonCriteriaFindFormComponent) commonCriteriaFindFormComponent: CommonCriteriaFindFormComponent;
 
-    constructor(commodityToCommonCriteriaService: CommodityToCommonCriteriaService, dataService: DataService,
+    constructor(commodityToCommonCriteriaService: CommodityToCommonCriteriaService, angularDataService: AngularDataService,
         commodityToCommonRelationDomain: IpCommodityToCommonRelationDomain,
         uiRouter: UIRouter, tipSharedService: TipSharedService, commodityToCommonRelationService: CommodityToCommonRelationService) {
-        super("commodityToCommonRelationFormView", commodityToCommonRelationService, dataService, uiRouter, commodityToCommonRelationDomain, tipSharedService);
+        super("commodityToCommonRelationFormView", commodityToCommonRelationService, angularDataService, uiRouter, commodityToCommonRelationDomain, tipSharedService);
         this.commodityToCommonCriteriaService = commodityToCommonCriteriaService;
         this.domain = commodityToCommonRelationDomain;
-        this.dataService = dataService;
+        this.angularDataService = angularDataService;
         this.activate();
     
     }
@@ -88,7 +88,7 @@ export class CommodityToCommonCriteria extends IpCommodityToCommonRelationContro
     }
 
     ngAfterViewInit() {
-        this.gridListHelper = new GridHelper(this.dataService, this.gridListContainer, this.gridListGenericName, this.dataGrid.getGridInstance());
+        this.gridListHelper = new GridHelper(this.angularDataService, this.gridListContainer, this.gridListGenericName, this.dataGrid.getGridInstance());
         this.gridListConfig = this.commodityToCommonCriteriaSetGridConfig();
         this.loadData();
     }

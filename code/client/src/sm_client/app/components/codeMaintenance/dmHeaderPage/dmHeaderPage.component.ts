@@ -3,7 +3,7 @@
 import { Component, OnDestroy, OnInit, Inject, ViewChild, AfterViewInit } from '@angular/core';
 import BaseComponentController from '../../baseComponent.controller';
 import { DmHeaderPageService } from './dmHeaderPage.service';
-import DataService from '../../../common/dataservice/dataService';
+import { AngularDataService } from '../../../common/dataservice/angularDataService.service';
 import { DmHeaderPageDomain } from './dmHeaderPage.domain';
 import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
 import {UIRouter} from '@uirouter/angular';
@@ -19,23 +19,23 @@ import { CleanUpEvents, StateTransitionInfo } from 'src/sm_client/app/components
 
 export class DmHeaderPage extends BaseComponentController implements OnInit, OnDestroy {
     dmHeaderPageService: DmHeaderPageService;
-    dataService: DataService;
+    angularDataService: AngularDataService;
     domain: DmHeaderPageDomain;
     messageDialogBoxService: MessageDialogBoxService;
     uiRouter: UIRouter;
     vari: any[];
     
-    constructor(dmHeaderPageService: DmHeaderPageService, dataService: DataService,
-                dmHeaderPageDomain: DmHeaderPageDomain, messageDialogBoxService: MessageDialogBoxService,
+    constructor(dmHeaderPageService: DmHeaderPageService, angularDataService: AngularDataService,
+                dmHeaderPageDomain: DmHeaderPageDomain, messageDialogBoxService: MessageDialogBoxAngularService,
                 uiRouter: UIRouter, tipSharedService: TipSharedService) {
-        super("dmHeaderPage", dataService, uiRouter, dmHeaderPageDomain, tipSharedService);
+        super("dmHeaderPage", angularDataService, uiRouter, dmHeaderPageDomain, tipSharedService);
 
         this.dmHeaderPageService = dmHeaderPageService;
-        this.dataService = dataService;
+        this.angularDataService = angularDataService;
         this.domain = dmHeaderPageDomain;
         this.messageDialogBoxService = messageDialogBoxService;
-        this.userData = this.dataService.getUser().getUserData();
-        this.vari = this.dataService.returnLanguage();
+        this.userData = this.angularDataService.getUser().getUserData();
+        this.vari = this.angularDataService.returnLanguage();
     }
 
     ngOnInit(): void {

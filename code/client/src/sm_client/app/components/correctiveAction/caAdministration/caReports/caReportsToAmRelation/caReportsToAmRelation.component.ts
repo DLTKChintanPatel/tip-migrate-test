@@ -2,7 +2,7 @@
 'use strict';
 import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { UIRouter } from '@uirouter/core';
-import DataService from 'src/sm_client/app/common/dataservice/dataService';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { CAToAMRelationRequestDTO } from 'src/sm_client/app/common/dataservice/dto/cAToAMRelationRequestDTO.model';
 import { LocationFindFormComponent, LocationFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/locationFindForm/locationFindForm.component';
 import { PartNumberFindFormComponent, PartNumberFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/partNumberFindForm/partNumberFindForm.component';
@@ -44,10 +44,10 @@ export class CaReportsToAmRelation extends CaReportsCommonController implements 
     
     @ViewChild(TipDownloadFileComponent) tipDownLoadFileComponent: TipDownloadFileComponent;
     
-    constructor(private caReportsToAmRelationService: CaReportsToAmRelationService, dataService: DataService,
+    constructor(private caReportsToAmRelationService: CaReportsToAmRelationService, angularDataService: AngularDataService,
         caReportsDomain: CaReportsDomain, messageDialogBoxService: MessageDialogBoxService,
         uiRouter : UIRouter, tipSharedService: TipSharedService, caReportsSevice: CaReportsService) {
-        super("caReportsToAmRelation", caReportsSevice, dataService, messageDialogBoxService, uiRouter, caReportsDomain, tipSharedService);
+        super("caReportsToAmRelation", caReportsSevice, angularDataService, messageDialogBoxService, uiRouter, caReportsDomain, tipSharedService);
 
         this.domain = caReportsDomain;
     }

@@ -2,7 +2,7 @@ import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from "@angular
 import { UIRouter } from "@uirouter/core";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import MessageDialogBoxService from "src/sm_client/app/components/messageDialogBox/messageDialogBox.service";
-import DataService from "src/sm_client/app/common/dataservice/dataService";
+import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
 import $log from 'hlog';
 import { PartGroupDomain } from "../partGroup.domain";
 import { PartGroupClauseCodeRelationService } from "./partGroupClauseCodeRelation.service";
@@ -29,7 +29,7 @@ import { PartGroupClauseCodeRelationDTO } from "src/sm_client/app/common/dataser
 
 export class PartGroupClauseCodeRelation extends PartGroupCommonController implements OnInit, OnDestroy, AfterViewInit{
     partGroupClauseCodeRelationService: PartGroupClauseCodeRelationService;
-    dataService: DataService;
+    angularDataService: AngularDataService;
     domain: PartGroupDomain;
     messageDialogBoxService: MessageDialogBoxService;
     uiRouter: UIRouter;
@@ -58,15 +58,15 @@ export class PartGroupClauseCodeRelation extends PartGroupCommonController imple
     @ViewChild("clauseCodeToolbar") clauseCodeToolbar: TipAttachmentBarComponent;
     @ViewChild("clauseCodeNotesContainer") clauseCodeNotesContainer: DxHtmlEditorComponent;
 
-    constructor(partGroupClauseCodeRelationService: PartGroupClauseCodeRelationService, dataService: DataService, partGroupDomain: PartGroupDomain,
+    constructor(partGroupClauseCodeRelationService: PartGroupClauseCodeRelationService, angularDataService: AngularDataService, partGroupDomain: PartGroupDomain,
                 messageDialogBoxService: MessageDialogBoxService, uiRouter: UIRouter, tipSharedService: TipSharedService) {
-        super("partGroupClauseCodeRelation", dataService, uiRouter, partGroupDomain, tipSharedService);
+        super("partGroupClauseCodeRelation", angularDataService, uiRouter, partGroupDomain, tipSharedService);
         this.partGroupClauseCodeRelationService = partGroupClauseCodeRelationService;
-        this.dataService = dataService;
+        this.angularDataService = angularDataService;
         this.domain = partGroupDomain;
         this.messageDialogBoxService = messageDialogBoxService;
         this.uiRouter = uiRouter;
-        this.vari = this.dataService.languageObject;
+        this.vari = this.angularDataService.languageObject;
         this.warningMessage = "";
         this.partGroupClauseCodeRelationListData = [];
         this.activeClauseList = [];
@@ -80,7 +80,7 @@ export class PartGroupClauseCodeRelation extends PartGroupCommonController imple
     }
 
     ngAfterViewInit(): void {
-        this.partGroupClauseCodeRelationGridHelper = new GridHelper(this.dataService, this.partGroupClauseCodeRelationListGridContainer, this.partGroupClauseCodeRelationListGenericName, this.dataGrid.getGridInstance());
+        this.partGroupClauseCodeRelationGridHelper = new GridHelper(this.angularDataService, this.partGroupClauseCodeRelationListGridContainer, this.partGroupClauseCodeRelationListGenericName, this.dataGrid.getGridInstance());
         this.partGroupClauseCodeRelationDataGrid = this.dataGrid;
         this.setEditorConfig();
     }
@@ -91,10 +91,10 @@ export class PartGroupClauseCodeRelation extends PartGroupCommonController imple
         this.partGroupClauseCodeRelationListGenericName = this.enums.PART_GROUP_CLAUSE_CODE_RELATION_LIST_GENERIC_NAME;
         this.loadData();
         this.subscribeToEventQueueService(this.domain,  'LANGUAGE_READY', () => {
-            this.vari = this.dataService.returnLanguage();
+            this.vari = this.angularDataService.returnLanguage();
         } );
         this.subscribeToEventQueueService(this.domain, 'UPDATE_LANG', () => {
-            this.vari = this.dataService.returnLanguage();
+            this.vari = this.angularDataService.returnLanguage();
         } );
         this.subscribeToEventQueueService(this.domain, 'RECORD_CHANGED', () => {
             this.loadPartGroupClauseCodeRelationList();
@@ -133,7 +133,7 @@ export class PartGroupClauseCodeRelation extends PartGroupCommonController imple
     }
 
     getClauseList() {
-        let userData = this.dataService.getUser().getUserData();
+        let userData = this.angularDataService.getUser().getUserData();
         let params: PurchasingDetailClauseListRequestDTO = {
             "loginId":            userData.loginId,
             "businessUnit":       userData.businessUnit,
@@ -276,7 +276,7 @@ export class PartGroupClauseCodeRelation extends PartGroupCommonController imple
                         "businessUnit": keyData.businessUnit
                     };
                     if (memoRequestDto.mtsn != null && memoRequestDto.mtsn != 0) {
-                        this.dataService.getMemo(memoRequestDto)
+                        this.angularDataService.getMemo(memoRequestDto)
                             .then(data => {
                                 this.clauseCodeCommentsModel = data.data.memoHtml;
                             });

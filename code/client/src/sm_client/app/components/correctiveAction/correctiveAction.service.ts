@@ -3,7 +3,7 @@
 import { Injectable } from "@angular/core";
 import { map } from "rxjs/operators";
 import { AngularDataService } from "../../common/dataservice/angularDataService.service";
-import DataService from "../../common/dataservice/dataService";
+import { AngularDataService } from "../../common/dataservice/angularDataService.service";
 import { BaseRequestDTO } from "../../common/dataservice/dto/baseRequestDTO.model";
 import { TipGridColumn } from "../tipBasicComponents/grid/grid.types";
 import { CorrectiveActionRequestDTO } from "../../common/dataservice/dto/correctiveActionRequestDTO.model";
@@ -31,7 +31,7 @@ import { PortalRequestDTO } from "../../common/dataservice/dto/portalRequestDTO.
 
 export class CorrectiveActionService {
 
-    constructor ( private dataService: DataService, private angularDataService: AngularDataService ) {
+    constructor ( private angularDataService: AngularDataService, private angularDataService: AngularDataService ) {
     }
 
     getCaRecord ( params: CorrectiveActionRequestDTO ) {
@@ -79,7 +79,7 @@ export class CorrectiveActionService {
     }
 
     getCaTypeList () {
-        let userData = this.dataService.getUser().getUserData();
+        let userData = this.angularDataService.getUser().getUserData();
         let params: BaseRequestDTO = {
             "businessUnit": userData.businessUnit
         };

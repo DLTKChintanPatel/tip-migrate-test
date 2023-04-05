@@ -3,7 +3,7 @@ import { UIRouter } from "@uirouter/core";
 import $log from 'hlog';
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import MessageDialogBoxService from "src/sm_client/app/components/messageDialogBox/messageDialogBox.service";
-import DataService from "src/sm_client/app/common/dataservice/dataService";
+import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
 import { PurchasingDetailCommonController } from "../purchasingDetailCommon.controller";
 import { PurchasingDetailDomain } from "../purchasingDetail.domain";
 import { GridViewService } from "./gridView.service";
@@ -22,7 +22,7 @@ import { PurchasingDetailListResponseDTO } from "src/sm_client/app/common/datase
 })
 export class GridView extends PurchasingDetailCommonController implements OnInit, OnDestroy, AfterViewInit{
     gridViewService: GridViewService;
-    dataService: DataService;
+    angularDataService: AngularDataService;
     domain: PurchasingDetailDomain;
     messageDialogBoxService: MessageDialogBoxService;
     uiRouter: UIRouter;
@@ -45,16 +45,16 @@ export class GridView extends PurchasingDetailCommonController implements OnInit
     @ViewChild('massUpdate', { static: false }) massUpdate: ElementRef;
     planningStatus: string;
 
-    constructor(gridViewService: GridViewService, dataService: DataService, purchasingDetailDomain: PurchasingDetailDomain,
+    constructor(gridViewService: GridViewService, angularDataService: AngularDataService, purchasingDetailDomain: PurchasingDetailDomain,
                 messageDialogBoxService: MessageDialogBoxService, uiRouter: UIRouter, tipSharedService: TipSharedService,
                 purchasingDetailService: PurchasingDetailService) {
-        super("gridView", dataService, uiRouter, purchasingDetailDomain, tipSharedService, purchasingDetailService);
+        super("gridView", angularDataService, uiRouter, purchasingDetailDomain, tipSharedService, purchasingDetailService);
         this.gridViewService = gridViewService;
-        this.dataService = dataService;
+        this.angularDataService = angularDataService;
         this.domain = purchasingDetailDomain;
         this.messageDialogBoxService = messageDialogBoxService;
         this.uiRouter = uiRouter;
-        this.vari = this.dataService.languageObject;
+        this.vari = this.angularDataService.languageObject;
         this.purchasingDetailService = purchasingDetailService;
         this.fromName = tipSharedService.stateInfoService.getPreviousState();
         $log.info("previous state: " + this.fromName);
@@ -68,15 +68,15 @@ export class GridView extends PurchasingDetailCommonController implements OnInit
         this.routeCodeList = this.purchasingDetailService.routeCodeList;
         this.purchasingDetailService.multipleSelection = false;
         this.subscribeToEventQueueService(this.domain, 'UPDATE_LANG', () => {
-            self.vari = self.dataService.returnLanguage();
+            self.vari = self.angularDataService.returnLanguage();
         });
         this.subscribeToEventQueueService(this.domain, 'RECORD_DELETED', () => {
             self.createMapSource();
         });
         $log.info('gvc:poLineList-' + this.purchasingDetailService.poLineList.length);
         if ( !this.purchasingDetailService.listLoaded || !this.fromName.startsWith("app.suppliermanagement.purchasingdetail") ) {
-            $log.info("suppliers: " + this.dataService.getUser().getUserData().suppliers.length);
-            this.purchasingDetailService.getDefaultPurchaseData(this.dataService.getUser().getUserData());
+            $log.info("suppliers: " + this.angularDataService.getUser().getUserData().suppliers.length);
+            this.purchasingDetailService.getDefaultPurchaseData(this.angularDataService.getUser().getUserData());
         }
         this.createMapSource();
         this.purchasingDetailService.firstLoad = true;
@@ -96,13 +96,13 @@ export class GridView extends PurchasingDetailCommonController implements OnInit
     }
 
     ngAfterViewInit() {
-        this.gridHelper = new GridHelper(this.dataService, this.gridContainer, this.purchaseGridGenericName, this.dataGrid.getGridInstance());
+        this.gridHelper = new GridHelper(this.angularDataService, this.gridContainer, this.purchaseGridGenericName, this.dataGrid.getGridInstance());
         let self = this;
         if (this.vari) {
             this.gridConfig = this.listGridConfig(this.vari);
         } else {
             this.subscribeToEventQueueService(this.domain, 'LANGUAGE_READY', () => {
-                self.vari = self.dataService.returnLanguage();
+                self.vari = self.angularDataService.returnLanguage();
                 self.gridConfig = self.listGridConfig(self.vari);
             });
         }
@@ -216,8 +216,8 @@ export class GridView extends PurchasingDetailCommonController implements OnInit
     refreshData() {
         $log.info('refresh Data');
         if ( !this.purchasingDetailService.listLoaded || !this.fromName.startsWith("app.suppliermanagement.purchasingdetail") ) {
-            $log.info("suppliers: " + this.dataService.getUser().getUserData().suppliers.length);
-            this.purchasingDetailService.getDefaultPurchaseData(this.dataService.getUser().getUserData());
+            $log.info("suppliers: " + this.angularDataService.getUser().getUserData().suppliers.length);
+            this.purchasingDetailService.getDefaultPurchaseData(this.angularDataService.getUser().getUserData());
         } else {
             this.purchasingDetailService.getPurchaseData();
         }

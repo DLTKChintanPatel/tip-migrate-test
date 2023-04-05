@@ -163,8 +163,8 @@ export class GtProcessPmResultsComponent extends GtResultsCommonController imple
     }
 
     ngAfterViewInit(): void {
-        this.stdToolNumGridHelper = new GridHelper(this.tipSharedService.dataService, this.stdToolNumGridContainer, this.stdToolNumGenericName, this.stdToolNumDataGrid.getGridInstance());
-        this.auditListGridHelper = new GridHelper(this.tipSharedService.dataService, this.historyListGridContainer, this.historyListGenericName, this.historyDataGrid.getGridInstance());
+        this.stdToolNumGridHelper = new GridHelper(this.tipSharedService.angularDataService, this.stdToolNumGridContainer, this.stdToolNumGenericName, this.stdToolNumDataGrid.getGridInstance());
+        this.auditListGridHelper = new GridHelper(this.tipSharedService.angularDataService, this.historyListGridContainer, this.historyListGenericName, this.historyDataGrid.getGridInstance());
         if (this.vari) {
             this.stdToolNumGridConfig = this.getListGridConfig(this);
             this.maintSchedulingGridConfig = this.getMaintScheGridConfig();

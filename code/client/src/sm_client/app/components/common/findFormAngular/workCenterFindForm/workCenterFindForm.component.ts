@@ -1,7 +1,7 @@
 import { Component, EventEmitter, Input, OnInit, Output, ViewChild, AfterViewInit } from '@angular/core';
 import { TipGridColumn, TipGridConfig } from '../../../tipBasicComponents/grid/grid.types';
 import { FindFormGridUtils } from '../genericFindForm/findFormGrid/findFormGrid.utils';
-import DataService from '../../../../common/dataservice/dataService';
+import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import Enums from '../../enums';
 import { FindFormGridInfo } from '../genericFindForm/findForm.types';
@@ -21,7 +21,7 @@ export class WorkCenterFindFormComponent implements OnInit {
     @Output() onCancelClicked = new EventEmitter<any>();
     multiSelect: boolean = false;
     findFormData: FindFormDataType;
-    dataService: DataService;
+    angularDataService: AngularDataService;
     angularDataService: AngularDataService;
     userData: any;
     messageDialogBoxService: MessageDialogBoxService;
@@ -30,14 +30,14 @@ export class WorkCenterFindFormComponent implements OnInit {
     @ViewChild(FindFormGridComponent) findFormGridComponent : FindFormGridComponent;
     
     workCenterMRUValues?: string[];
-	constructor(dataService: DataService, messageDialogBoxService: MessageDialogBoxService, angularDataService: AngularDataService) {
+	constructor(angularDataService: AngularDataService, messageDialogBoxService: MessageDialogBoxService, angularDataService: AngularDataService) {
 		this.findFormData = {}
-        this.dataService = dataService;
-        this.userData = dataService.getUser().getUserData();
+        this.angularDataService = angularDataService;
+        this.userData = angularDataService.getUser().getUserData();
         this.messageDialogBoxService = messageDialogBoxService;
         this.angularDataService = angularDataService;
 
-        this.workCenterMRUValues = this.dataService.getMRUList("workCenterMRU");
+        this.workCenterMRUValues = this.angularDataService.getMRUList("workCenterMRU");
 	}
 
     ngOnInit(): void {
@@ -81,7 +81,7 @@ export class WorkCenterFindFormComponent implements OnInit {
     findWorkCenter() {
         // Add query method here
         if (this.findFormData.workCenter) {
-            this.dataService.addMRUEntry('workCenterMRU', this.findFormData.workCenter);
+            this.angularDataService.addMRUEntry('workCenterMRU', this.findFormData.workCenter);
         }
 
         this.gridInfo.gridData = [];

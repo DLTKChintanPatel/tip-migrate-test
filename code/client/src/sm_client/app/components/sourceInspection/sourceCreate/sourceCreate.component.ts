@@ -120,7 +120,7 @@ export class SourceCreateComponent extends BaseComponentController implements On
 
     
     constructor(public sourceCreateService: SourceCreateService, tipSharedService: TipSharedService)  {
-        super("sourceCreate", tipSharedService.dataService, tipSharedService.uiRouter, null, tipSharedService);
+        super("sourceCreate", tipSharedService.angularDataService, tipSharedService.uiRouter, null, tipSharedService);
     }
 
 
@@ -136,16 +136,16 @@ export class SourceCreateComponent extends BaseComponentController implements On
 
     onConstructor(): void {
        
-        this.vari = this.dataService.returnLanguage();
+        this.vari = this.angularDataService.returnLanguage();
         this.initPromises = [ this.getPwadmin(), this.riSetupData() ];
         this.internalUser = (this.userData.restrictSupplier == null ? true : false);
        
         this.clear();
-        this.partNumberMRUValues = this.dataService.getMRUList("partNumberMRU");
-        this.supplierMRUValues = this.dataService.getMRUList("supplierMRU");
+        this.partNumberMRUValues = this.angularDataService.getMRUList("partNumberMRU");
+        this.supplierMRUValues = this.angularDataService.getMRUList("supplierMRU");
  
         this.subscribeToEventQueueService(this.tipSharedService.appDomain, 'UPDATE_LANG', () => {
-            this.vari = this.dataService.returnLanguage();
+            this.vari = this.angularDataService.returnLanguage();
         });
     }
 
@@ -501,10 +501,10 @@ export class SourceCreateComponent extends BaseComponentController implements On
 
     siDbCreate() {
         if (this.siPoPartNumber) {
-            this.dataService.addMRUEntry('partNumberMRU', this.siPoPartNumber);
+            this.angularDataService.addMRUEntry('partNumberMRU', this.siPoPartNumber);
         }
         if (this.supplier) {
-            this.dataService.addMRUEntry('supplierMRU', this.supplier);
+            this.angularDataService.addMRUEntry('supplierMRU', this.supplier);
         }
         let params = {
             "supplier":        this.supplier,

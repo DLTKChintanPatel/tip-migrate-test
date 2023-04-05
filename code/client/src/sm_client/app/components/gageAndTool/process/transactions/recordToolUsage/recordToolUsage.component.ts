@@ -4,7 +4,7 @@ import { Component, OnDestroy, OnInit, Inject, ViewChild, AfterViewInit } from '
 import BaseComponentController from '../../../../baseComponent.controller';
 import { UIRouter } from '@uirouter/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import DataService from '../../../../../common/dataservice/dataService';
+import { AngularDataService } from '../../../../../common/dataservice/angularDataService.service';
 import MessageDialogBoxService from '../../../../messageDialogBox/messageDialogBox.service';
 import { RecordToolUsageService } from './recordToolUsage.service';
 import { RecordToolUsageDomain } from './recordToolUsage.domain';
@@ -32,7 +32,7 @@ export class RecordToolUsage extends BaseComponentController implements OnInit, 
     recordToolUsageService: RecordToolUsageService;
     domain: RecordToolUsageDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    dataService: DataService;
+    angularDataService: AngularDataService;
     vari: any[];
     recordToolUsageGridContainer: string;
 	recordToolUsageGridGenericName: string;
@@ -55,17 +55,17 @@ export class RecordToolUsage extends BaseComponentController implements OnInit, 
     @ViewChild(StepOrderFindFormComponent) stepOrderFindFormComponent: StepOrderFindFormComponent;
     @ViewChild(GridComponent) recordToolUsageDataGrid: GridComponent;
 
-    constructor(recordToolUsageService: RecordToolUsageService, dataService: DataService, recordToolUsageDomain: RecordToolUsageDomain, 
+    constructor(recordToolUsageService: RecordToolUsageService, angularDataService: AngularDataService, recordToolUsageDomain: RecordToolUsageDomain, 
         messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("recordToolUsage", dataService, uiRouter, recordToolUsageDomain, tipSharedService);
+        super("recordToolUsage", angularDataService, uiRouter, recordToolUsageDomain, tipSharedService);
         this.domain = recordToolUsageDomain;
-        this.dataService = dataService;
-        this.vari = this.dataService.languageObject;
+        this.angularDataService = angularDataService;
+        this.vari = this.angularDataService.languageObject;
         this.messageDialogBoxService = messageDialogBoxService;
         this.recordToolUsageService = recordToolUsageService;
         this.recordToolUsageGridContainer = GRID_CONTAINERS_GENERIC_NAMES.RECORD_TOOL_USAGE_GRID_CONTAINER;
         this.recordToolUsageGridGenericName = GRID_CONTAINERS_GENERIC_NAMES.RECORD_TOOL_USAGE_GRID_GENERIC_NAME;
-        this.userData = this.dataService.getUser().getUserData();
+        this.userData = this.angularDataService.getUser().getUserData();
     }
 
     ngOnInit(): void {
@@ -79,7 +79,7 @@ export class RecordToolUsage extends BaseComponentController implements OnInit, 
         this.selectedRecordTool = {};
         this.selectMultipleRecordTool = false;
         
-        this.domain.workOrderMRUValues = this.dataService.getMRUList('workOrderMRU');
+        this.domain.workOrderMRUValues = this.angularDataService.getMRUList('workOrderMRU');
         this.findFormLoaded = {};
         //this.watchGtData();
         
@@ -87,7 +87,7 @@ export class RecordToolUsage extends BaseComponentController implements OnInit, 
     }
 
     ngAfterViewInit() {
-        this.recordToolUsageGridHelper = new GridHelper(this.dataService, this.recordToolUsageGridContainer, 
+        this.recordToolUsageGridHelper = new GridHelper(this.angularDataService, this.recordToolUsageGridContainer, 
             this.recordToolUsageGridGenericName, this.getGridInstance());
         this.loadGridData();
     }
@@ -252,7 +252,7 @@ export class RecordToolUsage extends BaseComponentController implements OnInit, 
         if (this.selectedRecordTool.toolNumber) {
             if (!this.gridAssetList.includes(this.selectedRecordTool.toolNumber)) {
                 if (this.domain.workOrder) {
-                    this.dataService.addMRUEntry('workOrderMRU', this.domain.workOrder);
+                    this.angularDataService.addMRUEntry('workOrderMRU', this.domain.workOrder);
                 }
                 let params: SaveUpdateRecordToolUsagesRequestDTO = {
                     "workOrder":     this.domain.workOrder,

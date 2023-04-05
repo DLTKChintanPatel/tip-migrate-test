@@ -7,7 +7,7 @@ import { TraceElementStatusDomain } from '../traceElementStatus.domain';
 import $log from 'hlog';
 import { objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
 import BaseComponentController, { CleanUpEvents, StateTransitionInfo } from 'src/sm_client/app/components/baseComponent.controller';
-import DataService from 'src/sm_client/app/common/dataservice/dataService';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { GenericCodeMaintenanceFormViewComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceFormView/genericCodeMaintenanceFormView.component';
 import { MESSAGE_DIALOG_BOX } from 'src/sm_client/app/components/common/enums-angular';
 import lodash from 'lodash';
@@ -33,7 +33,7 @@ import { GetTraceStatusInternCustSnRelHistRequestDTO } from 'src/sm_client/app/c
 })
 export class TraceElementStatusFormView extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
     traceElementStatusFormViewService: TraceElementStatusFormViewService;
-    dataService: DataService;
+    angularDataService: AngularDataService;
     domain: TraceElementStatusDomain;
     messageDialogBoxService: MessageDialogBoxService;
     uiRouter: UIRouter;
@@ -84,20 +84,20 @@ export class TraceElementStatusFormView extends BaseComponentController implemen
 
     constructor(traceElementStatusFormViewService: TraceElementStatusFormViewService,
             traceElementStatusDomain: TraceElementStatusDomain, tipSharedService: TipSharedService) {
-        super("traceElementStatusFormView", tipSharedService.dataService, tipSharedService.uiRouter, traceElementStatusDomain, tipSharedService);
+        super("traceElementStatusFormView", tipSharedService.angularDataService, tipSharedService.uiRouter, traceElementStatusDomain, tipSharedService);
 
         this.traceElementStatusFormViewService = traceElementStatusFormViewService;
         this.domain = traceElementStatusDomain;
-        this.dataService = tipSharedService.dataService;
+        this.angularDataService = tipSharedService.angularDataService;
         this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
         this.domain.originalSelectedRecord = {};
 
         this.historyListGridContainer = this.enums.INTERNAL_CUST_SN_REL_HISTORY_LIST_GRID_CONTAINER;
         this.historyListGenericName = this.enums.INTERNAL_CUST_SN_REL_HISTORY_LIST_GENERIC_NAME;
         this.historyList = [];
-        this.partNumberMRUValues = this.dataService.getMRUList("partNumberMRU");
-        this.workOrderMRUValues = this.dataService.getMRUList("workOrderMRU");
-        this.workCenterMRUValues = this.dataService.getMRUList("workCenterMRU");
+        this.partNumberMRUValues = this.angularDataService.getMRUList("partNumberMRU");
+        this.workOrderMRUValues = this.angularDataService.getMRUList("workOrderMRU");
+        this.workCenterMRUValues = this.angularDataService.getMRUList("workCenterMRU");
 
         var self = this;
 
@@ -116,7 +116,7 @@ export class TraceElementStatusFormView extends BaseComponentController implemen
         });
 
         this.subscribeToEventQueueService(this.domain, 'LANGUAGE_READY', ()=> {
-            self.vari = self.dataService.returnLanguage();
+            self.vari = self.angularDataService.returnLanguage();
         } );
 
         this.subscribeToEventQueueService(this.domain, 'RECORD_CHANGED_OR_SAVED_OR_CANCELED', ()=> {
@@ -131,7 +131,7 @@ export class TraceElementStatusFormView extends BaseComponentController implemen
     }
 
     ngAfterViewInit(): void {
-        this.gridHelper = new GridHelper(this.dataService, this.historyListGridContainer, this.historyListGenericName, this.dataGrid.getGridInstance());
+        this.gridHelper = new GridHelper(this.angularDataService, this.historyListGridContainer, this.historyListGenericName, this.dataGrid.getGridInstance());
     }
 
     ngOnInit(): void {

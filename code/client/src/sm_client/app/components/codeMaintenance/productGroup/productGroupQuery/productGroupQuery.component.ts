@@ -5,7 +5,7 @@ import { ProductGroupCommonController } from '../productGroupCommon.controller';
 import { Component, Inject, OnDestroy, OnInit } from '@angular/core';
 import {  PoductGroupQueryService } from './productGroupQuery.service';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import DataService from 'src/sm_client/app/common/dataservice/dataService';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { ProductGroupDomain } from '../productGroup.domain';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import {UIRouter} from '@uirouter/angular';
@@ -22,8 +22,8 @@ export class ProductGroupQuery extends ProductGroupCommonController implements O
     domain: ProductGroupDomain;
     messageDialogBoxService: MessageDialogBoxService;
 
-    constructor(productGroupQueryService:  PoductGroupQueryService, dataService: DataService, productGroupDomain: ProductGroupDomain, messageDialogBoxService: MessageDialogBoxService, uiRouter: UIRouter, tipSharedService: TipSharedService) {
-        super('productGroupQuery', dataService, uiRouter, productGroupDomain, tipSharedService);
+    constructor(productGroupQueryService:  PoductGroupQueryService, angularDataService: AngularDataService, productGroupDomain: ProductGroupDomain, messageDialogBoxService: MessageDialogBoxService, uiRouter: UIRouter, tipSharedService: TipSharedService) {
+        super('productGroupQuery', angularDataService, uiRouter, productGroupDomain, tipSharedService);
 
         this.productGroupQueryService = productGroupQueryService;
         this.domain = productGroupDomain;

@@ -71,7 +71,7 @@ export class TcmWorkOrderRelationListComponent extends TcmWorkOrderRelationCommo
     }
 
     ngAfterViewInit(): void {
-        this.tcmWorkOrderRelationListGridHelper = new GridHelper(this.dataService, this.gridListContainer, this.gridListGenericName, this.tcmWorkOrderRelationListGrid.getGridInstance());
+        this.tcmWorkOrderRelationListGridHelper = new GridHelper(this.angularDataService, this.gridListContainer, this.gridListGenericName, this.tcmWorkOrderRelationListGrid.getGridInstance());
         this.gridListConfig = this.listGetGridConfig();
     }
 

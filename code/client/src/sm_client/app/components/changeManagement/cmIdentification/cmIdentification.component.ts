@@ -508,7 +508,7 @@ export class CmIdentificationComponent extends ChangemanagementCommonController 
 
     setDefaultValues(): void {
         if (this.domain.isCmCreating) {
-            this.dataService.getCurrentDBTime()
+            this.angularDataService.getCurrentDBTime()
                 .then(result => result.data)
                 .then(data => {
                     if (data.currentDate) {

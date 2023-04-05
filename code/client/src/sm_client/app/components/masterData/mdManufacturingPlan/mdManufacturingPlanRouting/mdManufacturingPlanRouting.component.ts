@@ -5,7 +5,7 @@ import { UIRouter } from '@uirouter/core';
 import $log from 'hlog';
 import lodash from 'lodash';
 import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
-import DataService from '../../../../common/dataservice/dataService';
+import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import BaseComponentController from '../../../baseComponent.controller';
 import { MdManufacturingPlanDomain } from '../mdManufacturingPlan.domain';
 import { getUserDecisionOnFromHostValue, MdManufacturingPlanRoutingService, getDefaultCopySetpsAsHostObj} from './mdManufacturingPlanRouting.service';
@@ -73,8 +73,8 @@ export class MdManufacturingPlanRoutingComponent extends BaseComponentController
     @ViewChild(OperationFindFormComponent)  operationFindFormComponent : OperationFindFormComponent;
     @ViewChild(MassUpdateWorkOrderComponent) massUpdateWorkOrderComponent : MassUpdateWorkOrderComponent;
 
-    constructor(mdManufacturingPlanRoutingService : MdManufacturingPlanRoutingService, dataService : DataService,  mdManufacturingPlanDomain: MdManufacturingPlanDomain, uiRouter : UIRouter, tipSharedService: TipSharedService, angularDataService: AngularDataService) {
-        super("mdmanufacturingplanrouting", dataService, uiRouter, mdManufacturingPlanDomain,  tipSharedService);
+    constructor(mdManufacturingPlanRoutingService : MdManufacturingPlanRoutingService, angularDataService : AngularDataService,  mdManufacturingPlanDomain: MdManufacturingPlanDomain, uiRouter : UIRouter, tipSharedService: TipSharedService, angularDataService: AngularDataService) {
+        super("mdmanufacturingplanrouting", angularDataService, uiRouter, mdManufacturingPlanDomain,  tipSharedService);
         this.mdManufacturingPlanRoutingService = mdManufacturingPlanRoutingService;
         this.domain = mdManufacturingPlanDomain;
         this.continueModelGen = [];
@@ -158,7 +158,7 @@ export class MdManufacturingPlanRoutingComponent extends BaseComponentController
     }
 
     ngAfterViewInit(): void {
-        this.selectRouteStepGridHelper = new GridHelper(this.dataService, this.selectRouteStepsGridContainer, this.selectRouteStepsGridGenericName, this.selectRouteStepGrid.getGridInstance());
+        this.selectRouteStepGridHelper = new GridHelper(this.angularDataService, this.selectRouteStepsGridContainer, this.selectRouteStepsGridGenericName, this.selectRouteStepGrid.getGridInstance());
     }
 
     getManufacturingPlanRouteCodeData() {

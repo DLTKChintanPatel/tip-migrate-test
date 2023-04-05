@@ -1,5 +1,5 @@
 import { Component, ElementRef, EventEmitter, Input, OnInit, Output, ViewChild } from '@angular/core';
-import DataService from '../../../../common/dataservice/dataService';
+import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import Enums from '../../enums';
 import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
@@ -36,10 +36,10 @@ export class ItemMasterControlFindFormComponent implements OnInit {
 	@ViewChild('showControlMessage', { static: false }) controlMessageElement: ElementRef;
     @ViewChild(TipInfoDrilldownComponent) infoDrilldown: TipInfoDrilldownComponent;
     
-	constructor(private dataService: DataService, private messageDialogBoxService: MessageDialogBoxService, private angularDataService: AngularDataService) {
+	constructor(private angularDataService: AngularDataService, private messageDialogBoxService: MessageDialogBoxService, private angularDataService: AngularDataService) {
 		this.itemMasterHoldData = {}
 		this.itemMasterHoldTmpData = {}
-        this.userData = dataService.getUser().getUserData();
+        this.userData = angularDataService.getUser().getUserData();
         this.enums = new Enums();
 	}
 

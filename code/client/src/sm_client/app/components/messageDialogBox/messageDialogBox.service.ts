@@ -2,7 +2,7 @@ import { first, map } from 'rxjs/operators';
 import { Injectable } from "@angular/core";
 import { BsModalRef, BsModalService, ModalOptions } from 'ngx-bootstrap/modal';
 
-import DataService from '../../common/dataservice/dataService';
+import { AngularDataService } from '../../common/dataservice/angularDataService.service';
 import { MessageDialogBox } from './messageDialogBox.component';
 import { AngularDataService } from '../../common/dataservice/angularDataService.service';
 
@@ -14,14 +14,14 @@ export default class MessageDialogBoxService {
     
     bsModalRef?: BsModalRef;
     vari: any[];
-    constructor(public modalService: BsModalService, public dataService: DataService, public angularDataService: AngularDataService) {
+    constructor(public modalService: BsModalService, public angularDataService: AngularDataService, public angularDataService: AngularDataService) {
     }
 
     show(key, modalMode, modalHeader?, { isHtmlMessage, onModalReady } = { "isHtmlMessage": false,"onModalReady": null }) : Promise<string> {
         return new Promise<string>((resolve) => {
             let modalMessage: string = key.trim();
             if (!this.vari || this.vari.length <= 0) {
-                this.vari = this.dataService.returnLanguage();
+                this.vari = this.angularDataService.returnLanguage();
             }
             if (this.vari[0][modalMessage]) {
                 modalMessage = this.vari[0][modalMessage];

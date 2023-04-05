@@ -21,12 +21,12 @@ export class IpMainCommonController extends BaseComponentController {
 
     constructor(name: string,private ipMainService: IpMainService,public domain: IpMainDomain, tipSharedService) {
 
-        super(name, tipSharedService.dataService, tipSharedService.uiRouter, domain, tipSharedService);
+        super(name, tipSharedService.angularDataService, tipSharedService.uiRouter, domain, tipSharedService);
 
     
-        this.vari = this.dataService.returnLanguage();
+        this.vari = this.angularDataService.returnLanguage();
     
-        this.userData = this.dataService.getUser().getUserData();
+        this.userData = this.angularDataService.getUser().getUserData();
         this.domain.readOnly = this.userData.menuAccessMap.IPfrmIpRecord121.accessType !== 'E';
         if (this.domain.ipTypes.length == 0) {
             this.getIPTypeList();

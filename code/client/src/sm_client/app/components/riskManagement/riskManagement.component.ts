@@ -124,7 +124,7 @@ export class RiskManagementComponent extends RiskManagementCommonController impl
     }
 
     ngAfterViewInit(): void {
-        this.rskTypeListGridHelper = new GridHelper(this.dataService, this.rskTypeListGridContainer, this.rskTypeListConfigGenericName, this.rskTypeGrid.getGridInstance());
+        this.rskTypeListGridHelper = new GridHelper(this.angularDataService, this.rskTypeListGridContainer, this.rskTypeListConfigGenericName, this.rskTypeGrid.getGridInstance());
         this.rskTypeListGridConfig = this.getRskTypeListGrid();
         this.setEditorConfigDocRev();
     }

@@ -1,6 +1,6 @@
 import { Component, OnDestroy, OnInit } from "@angular/core";
 import { UIRouter } from "@uirouter/angular";
-import DataService from "../../common/dataservice/dataService";
+import { AngularDataService } from "../../common/dataservice/angularDataService.service";
 import { TipSharedService } from "../../sharedTools/tipSharedService.service";
 import BaseComponentController from "../baseComponent.controller";
 
@@ -13,11 +13,11 @@ export class ErrorComponent extends BaseComponentController implements OnInit, O
 
     error: string;
 
-    constructor(dataService: DataService, uiRouter: UIRouter, tipSharedService: TipSharedService) {
-        super('error', dataService, uiRouter, null, tipSharedService);
+    constructor(angularDataService: AngularDataService, uiRouter: UIRouter, tipSharedService: TipSharedService) {
+        super('error', angularDataService, uiRouter, null, tipSharedService);
 
         this.subscribeToEventQueueService(tipSharedService.appDomain, 'UPDATE_LANG', () => {
-            this.vari = this.dataService.returnLanguage();
+            this.vari = this.angularDataService.returnLanguage();
         });
     }
 

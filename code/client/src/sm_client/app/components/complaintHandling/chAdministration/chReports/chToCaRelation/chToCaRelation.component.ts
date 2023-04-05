@@ -1,6 +1,6 @@
 import { Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
 import { UIRouter } from "@uirouter/core";
-import DataService from "src/sm_client/app/common/dataservice/dataService";
+import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import { ChReportsDomain } from "../chReports.domain";
 import { ChToCaRelationService } from "./chToCaRelation.service";
@@ -34,8 +34,8 @@ export class ChToCaRelation extends ChReportsCommonController implements OnInit,
         }
     }
 
-    constructor(chToCaRelationService: ChToCaRelationService, dataService: DataService, uiRouter: UIRouter, chReportsDomain: ChReportsDomain, chReportsService: ChReportsService, tipSharedService: TipSharedService) {
-        super('chToCaRelation', dataService, chReportsService, uiRouter, chReportsDomain, tipSharedService);
+    constructor(chToCaRelationService: ChToCaRelationService, angularDataService: AngularDataService, uiRouter: UIRouter, chReportsDomain: ChReportsDomain, chReportsService: ChReportsService, tipSharedService: TipSharedService) {
+        super('chToCaRelation', angularDataService, chReportsService, uiRouter, chReportsDomain, tipSharedService);
 
         this.chToCaRelationService = chToCaRelationService;
         this.domain = chReportsDomain;

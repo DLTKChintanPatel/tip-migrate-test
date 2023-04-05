@@ -69,8 +69,8 @@ export class SfeOrderStatusComponent extends ShopFloorExecutionCommonController 
 
 
     ngOnInit(): void {
-        this.dataService = this.tipSharedService.dataService;
-        this.userData = this.dataService.getUser().getUserData();
+        this.angularDataService = this.tipSharedService.angularDataService;
+        this.userData = this.angularDataService.getUser().getUserData();
         this.initializeGridContainerAndGenericNames();
         this.initializeGridData();
         this.showCurrentOperationSelected = false;

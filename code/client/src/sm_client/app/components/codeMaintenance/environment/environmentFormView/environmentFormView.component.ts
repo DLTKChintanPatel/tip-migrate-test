@@ -1,6 +1,6 @@
 // LINT_TAG 73044CD61BB74194453CFAE70F8D74A9F5A086960EAC24EE9166F255294B933F
 import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
-import DataService from '../../../../common/dataservice/dataService';
+import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import { UIRouter } from '@uirouter/angular';
 import { EnvironmentFormViewService } from './environmentFormView.service';
 import { EnvironmentDomain } from '../environment.domain';
@@ -20,7 +20,7 @@ import { EnvironmentUpdateRequestDTO } from '../../../../common/dataservice/dto/
 })
 export class EnvironmentFormView extends BaseComponentController implements OnInit, OnDestroy {
     environmentFormViewService: EnvironmentFormViewService;
-    dataService: DataService;
+    angularDataService: AngularDataService;
     domain: EnvironmentDomain;
     messageDialogBoxService: MessageDialogBoxService;
     uiRouter: UIRouter;
@@ -31,14 +31,14 @@ export class EnvironmentFormView extends BaseComponentController implements OnIn
 
     @ViewChild(GenericCodeMaintenanceFormViewComponent) codeMaintenanceFormViewComponent: GenericCodeMaintenanceFormViewComponent;
 
-    constructor(environmentFormViewService: EnvironmentFormViewService, dataService: DataService,
+    constructor(environmentFormViewService: EnvironmentFormViewService, angularDataService: AngularDataService,
         environmentDomain: EnvironmentDomain, messageDialogBoxService: MessageDialogBoxService,
         uiRouter: UIRouter, @Inject('$rootScope') rootScope: any) {
-        super("environmentFormView", dataService, uiRouter, environmentDomain, rootScope)
+        super("environmentFormView", angularDataService, uiRouter, environmentDomain, rootScope)
 
         this.environmentFormViewService = environmentFormViewService;
         this.domain = environmentDomain;
-        this.dataService = dataService;
+        this.angularDataService = angularDataService;
         this.messageDialogBoxService = messageDialogBoxService;
         this.record = {};
     }

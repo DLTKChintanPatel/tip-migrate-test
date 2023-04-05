@@ -22,7 +22,7 @@ export class BusinessUnitLaborDataSyncCommonController extends BaseComponentCont
     constructor(name: string,public  businessUnitLaborDataSyncService: BusinessUnitLaborDataSyncService,
         public domain: BusinessUnitLaborDataSyncDomain,public businessSetupDomain: BusinessUnitSetupDomain,
         tipSharedService: TipSharedService) {
-        super(name, tipSharedService.dataService, tipSharedService.uiRouter, domain, tipSharedService);
+        super(name, tipSharedService.angularDataService, tipSharedService.uiRouter, domain, tipSharedService);
 
     }
 

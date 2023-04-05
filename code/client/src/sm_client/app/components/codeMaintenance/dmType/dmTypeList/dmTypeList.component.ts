@@ -48,7 +48,7 @@ export class DmTypeList extends DmTypeCommonController implements OnInit, OnDest
 		super.onDestroy();
 	}
 	ngAfterViewInit(): void {
-		this.gridHelper = new GridHelper(this.dataService, this.dmTypeListGridContainer, this.dmTypeListGenericName, this.dataGrid.getGridInstance());
+		this.gridHelper = new GridHelper(this.angularDataService, this.dmTypeListGridContainer, this.dmTypeListGenericName, this.dataGrid.getGridInstance());
         this.gridDataSource = new TipGridDataSource(
             this.domain.getOriginalGridData.bind(this.domain),
             this.domain.getCurrentDmTypeGridResults.bind(this.domain),

@@ -617,7 +617,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
         this.domain.serialNumbers = null;
         this.serialNumbersGridData = [];
         this.pieceLevelDataCaptureGridContainer = GRID_CONTAINERS_GENERIC_NAMES.PIECE_LEVEL_DATA_CAPTURE_GRID;
-        this.dataService = tipSharedService.dataService;
+        this.angularDataService = tipSharedService.angularDataService;
         this.notificationService = notificationService;
         this.sfeRequiredToolListingGridContainer = GRID_CONTAINERS_GENERIC_NAMES.SFE_REQUIRED_TOOL_LISTING_GRID_CONTAINER;
         this.sfeRequiredToolListingGridGenericName = GRID_CONTAINERS_GENERIC_NAMES.SFE_REQUIRED_TOOL_LISTING_GRID_GENERIC_NAME;
@@ -695,8 +695,8 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
         }
         this.sfeEntryStateParams = this.tipSharedService.uiRouter.globals.params.data;
         this.disableTraceabilityModalDragging();
-        this.vari = this.dataService.returnLanguage();
-        this.userData = this.dataService.getUser().getUserData();
+        this.vari = this.angularDataService.returnLanguage();
+        this.userData = this.angularDataService.getUser().getUserData();
         if (!this.userData.businessUnitObj.gBusinessUnitExt) {
             this.userData.businessUnitObj.gBusinessUnitExt = {};
         }
@@ -746,7 +746,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
             }
         } else {
             this.subscribeToEventQueueService(this.tipSharedService.appDomain, 'LANGUAGE_READY', () => {
-                this.vari = this.dataService.returnLanguage();
+                this.vari = this.angularDataService.returnLanguage();
                 if (this.domain.QEChoices.length == 0) {
                     this.buildQuickEntry(this.vari[0]);
                 }
@@ -779,7 +779,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
         
         // TODO Migration: Need to change these broadcasts using rootscope. We may need to create a global event service
         this.subscribeToEventQueueService(this.tipSharedService.appDomain, 'UPDATE_LANG', () => {
-            this.vari = this.dataService.returnLanguage();
+            this.vari = this.angularDataService.returnLanguage();
             this.buildQuickEntry(this.vari[0]);
         });
         
@@ -800,7 +800,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
         });
 
         this.subscribeToEventQueueService(this.tipSharedService.appDomain, "USER_DATA_CHANGED_DUE_TO_BU_CHANGE", () => {
-            this.userData = this.dataService.getUser().getUserData();
+            this.userData = this.angularDataService.getUser().getUserData();
         });
         
 

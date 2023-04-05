@@ -2,7 +2,7 @@
 'use strict';
 import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import DataService from '../../../common/dataservice/dataService';
+import { AngularDataService } from '../../../common/dataservice/angularDataService.service';
 
 import {UIRouter} from '@uirouter/angular';
 import {SfeWorkOrderPriorityDomain} from './sfeWorkOrderPriority.domain';
@@ -18,28 +18,28 @@ import { SfeWorkOrderPriorityService } from './sfeWorkOrderPriority.service';
   })
 export class SfeWorkOrderPriority extends BaseComponentController implements OnInit, OnDestroy{
     sfeWorkOrderPriorityService: SfeWorkOrderPriorityService;
-    dataService: DataService;
+    angularDataService: AngularDataService;
     vari: any[];
     domain: SfeWorkOrderPriorityDomain;
     messageDialogBoxService: MessageDialogBoxService;
     uiRouter: UIRouter;
 	@ViewChild(GenericCodeMaintenanceHeaderButtonRowComponent) headerButtonRowComponent: GenericCodeMaintenanceHeaderButtonRowComponent;
 
-    constructor(sfeWorkOrderPriorityService: SfeWorkOrderPriorityService, dataService: DataService,
+    constructor(sfeWorkOrderPriorityService: SfeWorkOrderPriorityService, angularDataService: AngularDataService,
         sfeWorkOrderPriorityDomain: SfeWorkOrderPriorityDomain, messageDialogBoxService: MessageDialogBoxService,
         uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("sfeWorkOrderPriority", dataService, uiRouter, sfeWorkOrderPriorityDomain, tipSharedService);
+        super("sfeWorkOrderPriority", angularDataService, uiRouter, sfeWorkOrderPriorityDomain, tipSharedService);
 
         this.domain = sfeWorkOrderPriorityDomain;
-        this.dataService = dataService;
+        this.angularDataService = angularDataService;
         this.messageDialogBoxService = messageDialogBoxService;
-        this.userData = this.dataService.getUser().getUserData();
+        this.userData = this.angularDataService.getUser().getUserData();
         this.sfeWorkOrderPriorityService = sfeWorkOrderPriorityService;
-        this.vari = this.dataService.returnLanguage();
+        this.vari = this.angularDataService.returnLanguage();
         this.uiRouter = uiRouter;
 
         this.subscribeToEventQueueService(this.tipSharedService.appDomain, 'UPDATE_LANG', () => {
-            this.vari = this.dataService.returnLanguage();
+            this.vari = this.angularDataService.returnLanguage();
         });
     }
 

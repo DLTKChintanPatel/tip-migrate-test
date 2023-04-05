@@ -23,7 +23,7 @@ export class IpTypeParamsCommonController extends BaseComponentController {
 
     constructor(name: string, public ipTypeParamsService: IpTypeParamsService, ipTypeParamsDomain: IpTypeParamsDomain, 
         tipSharedService: TipSharedService) {
-        super(name, tipSharedService.dataService, tipSharedService.uiRouter, ipTypeParamsDomain, tipSharedService);
+        super(name, tipSharedService.angularDataService, tipSharedService.uiRouter, ipTypeParamsDomain, tipSharedService);
         this.domain = ipTypeParamsDomain;
         this.angularDataService = tipSharedService.angularDataService;
         this.messageDialogBoxService = tipSharedService.messageDialogBoxService;

@@ -64,7 +64,7 @@ export class SecurityGroupList extends MenuItemAccessCommonController implements
     ngAfterViewInit(): void {
 
         this.domain.dataGrid = this.dataGrid;
-        this.securityGroupGridHelper = new GridHelper(this.dataService, this.securityGroupListGridContainer, this.securityGroupListGenericName, this.dataGrid.getGridInstance());
+        this.securityGroupGridHelper = new GridHelper(this.angularDataService, this.securityGroupListGridContainer, this.securityGroupListGenericName, this.dataGrid.getGridInstance());
         this.domain.securityGroupGridDataSource = new TipGridDataSource(
             this.domain.getOriginalGridData.bind(this.domain),
             this.domain.getCurrentGridResults.bind(this.domain),

@@ -2,7 +2,7 @@
 'use strict';
 import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import DataService from '../../../common/dataservice/dataService';
+import { AngularDataService } from '../../../common/dataservice/angularDataService.service';
 
 import {UIRouter} from '@uirouter/angular';
 import {FmeVoidService} from './fmeVoid.service';
@@ -18,24 +18,24 @@ import { CODE_MAINTENANCE_TABS, MESSAGE_DIALOG_BOX } from '../../common/enums-an
   })
 export class FmeVoid extends BaseComponentController implements OnInit, OnDestroy{
     fmeVoidService: FmeVoidService;
-    dataService: DataService;
+    angularDataService: AngularDataService;
     vari: any[];
     domain: FmeVoidDomain;
     messageDialogBoxService: MessageDialogBoxService;
     uiRouter: UIRouter;
 	@ViewChild(GenericCodeMaintenanceHeaderButtonRowComponent) headerButtonRowComponent: GenericCodeMaintenanceHeaderButtonRowComponent;
 
-    constructor(fmeVoidService: FmeVoidService, dataService: DataService,
+    constructor(fmeVoidService: FmeVoidService, angularDataService: AngularDataService,
         fmeVoidDomain: FmeVoidDomain, messageDialogBoxService: MessageDialogBoxService,
         uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("fmeVoid", dataService, uiRouter, fmeVoidDomain, tipSharedService);
+        super("fmeVoid", angularDataService, uiRouter, fmeVoidDomain, tipSharedService);
 
         this.domain = fmeVoidDomain;
-        this.dataService = dataService;
+        this.angularDataService = angularDataService;
         this.messageDialogBoxService = messageDialogBoxService;
-        this.userData = this.dataService.getUser().getUserData();
+        this.userData = this.angularDataService.getUser().getUserData();
         this.fmeVoidService = fmeVoidService;
-        this.vari = this.dataService.returnLanguage();
+        this.vari = this.angularDataService.returnLanguage();
         this.uiRouter = uiRouter;
     }
 

@@ -83,7 +83,7 @@ export class TraceableBOMLowerRelComponent extends TraceableBOMCommonController 
     }
 
     ngAfterViewInit(): void {
-        this.gridHelper = new GridHelper(this.dataService, this.gridContainer, this.gridGenericName, this.dataGrid.getGridInstance());
+        this.gridHelper = new GridHelper(this.angularDataService, this.gridContainer, this.gridGenericName, this.dataGrid.getGridInstance());
         this.gridConfig = this.getTraceableBOMLowerRelGridConfig();
         this.setEditorAndAttachment();
     }

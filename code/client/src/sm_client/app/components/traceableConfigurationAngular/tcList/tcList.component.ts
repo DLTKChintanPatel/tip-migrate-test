@@ -124,7 +124,7 @@ export class TcList extends TraceableConfigurationCommonController  implements O
            
        } else {
            this.subscribeToEventQueueService(this.domain, "LANGUAGE_READY", (event) => {
-               self.vari = self.dataService.returnLanguage();
+               self.vari = self.angularDataService.returnLanguage();
                self.tcListGridConfig = self.getListGridConfig();
            });
    
@@ -192,8 +192,8 @@ export class TcList extends TraceableConfigurationCommonController  implements O
        super.onDestroy();
     }
     ngAfterViewInit(): void {
-        this.tcListGridHelper = new GridHelper(this.dataService, this.tcListGridContainer, this.tcListConfigGenericName, this.dataGrid.getGridInstance());
-        this.approvalGridHelper = new GridHelper(this.dataService, this.tcCompletionApprovalGridContainer, this.tcCompletionApprovalGridGenericName, this.approvalDataGrid.getGridInstance());
+        this.tcListGridHelper = new GridHelper(this.angularDataService, this.tcListGridContainer, this.tcListConfigGenericName, this.dataGrid.getGridInstance());
+        this.approvalGridHelper = new GridHelper(this.angularDataService, this.tcCompletionApprovalGridContainer, this.tcCompletionApprovalGridGenericName, this.approvalDataGrid.getGridInstance());
         this.tcListGridDataSource = new TipGridDataSource(
             this.domain.getOriginalTcListGridResults.bind(this.domain),
             this.domain.getCurrentTcListGridResults.bind(this.domain),

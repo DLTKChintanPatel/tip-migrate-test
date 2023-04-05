@@ -31,7 +31,7 @@ export class OperationToCommonList extends BaseComponentController implements On
     operationToCommonListGridConfig:  TipGridConfig<GOperation>;
     @ViewChild(GridComponent) dataGrid: GridComponent;
     constructor ( operationToCommonListService:OperationToCommonListService , operationtocommonrelationdomain: OperationToCommonRelationDomain, tipSharedService: TipSharedService) {
-        super( 'operationToCommonList', tipSharedService.tipHelpModalService.dataService,
+        super( 'operationToCommonList', tipSharedService.tipHelpModalService.angularDataService,
               tipSharedService.uiRouter, operationtocommonrelationdomain, tipSharedService);
         super.activate();
         this.operationToCommonListService = operationToCommonListService;
@@ -60,7 +60,7 @@ export class OperationToCommonList extends BaseComponentController implements On
 
     ngAfterViewInit(): void {
 
-        this.ipOperationToCommRelGridHelper = new GridHelper(this.dataService,this.operationToCommonListGridContainer, this.operationToCommonListGenericName, this.dataGrid.getGridInstance());
+        this.ipOperationToCommRelGridHelper = new GridHelper(this.angularDataService,this.operationToCommonListGridContainer, this.operationToCommonListGenericName, this.dataGrid.getGridInstance());
         this.ipOperationToCommRelGridDataSource = new TipGridDataSource(
             this.domain.getOriginalOperationToCommonGridList.bind(this.domain),
             this.domain.getCurrentOperationToCommonGridList.bind(this.domain),

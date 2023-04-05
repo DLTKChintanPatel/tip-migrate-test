@@ -1,7 +1,7 @@
 // LINT_TAG 73044CD61BB74194453CFAE70F8D74A9F5A086960EAC24EE9166F255294B933F
 import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import DataService from '../../../../common/dataservice/dataService';
+import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import { UIRouter } from '@uirouter/angular';
 import { CapabilityCodeFormViewService } from './capabilityCodeFormView.service';
 import { CapabilityCodeDomain } from '../capabilityCode.domain';
@@ -19,7 +19,7 @@ import { CodeUpdateRequestDTO } from "../../../../common/dataservice/dto/codeUpd
 })
 export class CapabilityCodeFormView extends BaseComponentController implements OnInit, OnDestroy {
     capabilityCodeFormViewService: CapabilityCodeFormViewService;
-    dataService: DataService;
+    angularDataService: AngularDataService;
     domain: CapabilityCodeDomain;
     messageDialogBoxService: MessageDialogBoxService;
     uiRouter: UIRouter;
@@ -30,14 +30,14 @@ export class CapabilityCodeFormView extends BaseComponentController implements O
 
     @ViewChild(GenericCodeMaintenanceFormViewComponent) codeMaintenanceFormViewComponent: GenericCodeMaintenanceFormViewComponent;
 
-    constructor(capabilityCodeFormViewService: CapabilityCodeFormViewService, dataService: DataService,
+    constructor(capabilityCodeFormViewService: CapabilityCodeFormViewService, angularDataService: AngularDataService,
         capabilityCodeDomain: CapabilityCodeDomain, messageDialogBoxService: MessageDialogBoxService,
         uiRouter: UIRouter, tipSharedService: TipSharedService) {
-        super("capabilityCodeFormView", dataService, uiRouter, capabilityCodeDomain, tipSharedService);
+        super("capabilityCodeFormView", angularDataService, uiRouter, capabilityCodeDomain, tipSharedService);
 
         this.capabilityCodeFormViewService = capabilityCodeFormViewService;
         this.domain = capabilityCodeDomain;
-        this.dataService = dataService;
+        this.angularDataService = angularDataService;
         this.messageDialogBoxService = messageDialogBoxService;
         this.record = {};
     }

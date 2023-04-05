@@ -5,7 +5,7 @@ import { Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
 import { UIRouter } from "@uirouter/core";
 import lodash from "lodash";
 import { AngularDataService } from "../../../../../../common/dataservice/angularDataService.service";
-import DataService from "../../../../../../common/dataservice/dataService";
+import { AngularDataService } from "../../../../../../common/dataservice/angularDataService.service";
 import { SecGrpToCmTypeRelDTO } from "../../../../../../common/dataservice/dto/secGrpToCmTypeRelDTO.model";
 import { SecGrpToCmTypeRelSaveRequestDTO } from "../../../../../../common/dataservice/dto/secGrpToCmTypeRelSaveRequestDTO.model";
 import { TipSharedService } from "../../../../../../sharedTools/tipSharedService.service";
@@ -43,8 +43,8 @@ export class AcSecurityGroupCmTypeRelComponent extends BaseComponentController i
     selectedRelation: any;
     selectedRelationCopy: any;
 
-    constructor(acSecurityGroupCmTypeRelService : AcSecurityGroupCmTypeRelService, dataService: DataService, acSecurityGroupDomain: AcSecurityGroupDomain, uiRouter: UIRouter, tipSharedService: TipSharedService, angularDataService: AngularDataService, acSecurityGroupComponent: AcSecurityGroupComponent){
-        super("acSecurityGroupCmTypeRel", dataService, uiRouter, acSecurityGroupDomain,  tipSharedService);
+    constructor(acSecurityGroupCmTypeRelService : AcSecurityGroupCmTypeRelService, angularDataService: AngularDataService, acSecurityGroupDomain: AcSecurityGroupDomain, uiRouter: UIRouter, tipSharedService: TipSharedService, angularDataService: AngularDataService, acSecurityGroupComponent: AcSecurityGroupComponent){
+        super("acSecurityGroupCmTypeRel", angularDataService, uiRouter, acSecurityGroupDomain,  tipSharedService);
         this.domain = acSecurityGroupDomain;
         this.acSecurityGroupCmTypeRelService = acSecurityGroupCmTypeRelService;
         this.secGrpToCmTypeRelationGridData = [];

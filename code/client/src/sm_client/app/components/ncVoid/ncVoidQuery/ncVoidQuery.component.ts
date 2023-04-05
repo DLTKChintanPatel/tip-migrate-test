@@ -4,7 +4,7 @@
 import $log from 'hlog';
 import { Component, OnInit, OnDestroy, Inject, ViewChild} from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import DataService from '../../../common/dataservice/dataService';
+import { AngularDataService } from '../../../common/dataservice/angularDataService.service';
 import {UIRouter} from '@uirouter/angular';
 import { NcVoidQueryService } from './ncVoidQuery.service';
 import {NcVoidDomain} from '../ncVoid.domain';
@@ -30,7 +30,7 @@ import { uiLayoutUtils } from '../../../utils/uiLayoutUtils';
   })
 export class NcVoidQuery extends BaseComponentController implements OnInit, OnDestroy {
     ncVoidQueryService: NcVoidQueryService;
-    dataService: DataService;
+    angularDataService: AngularDataService;
     vari: any[];
     domain: NcVoidDomain;
     messageDialogBoxService: MessageDialogBoxService;
@@ -47,16 +47,16 @@ export class NcVoidQuery extends BaseComponentController implements OnInit, OnDe
     @ViewChild(ReassigneeFindFormComponent) reassigneeFindFormComponent: ReassigneeFindFormComponent;
 
     criticalView?: TipQaUiElement[];
-    constructor(ncVoidQueryService: NcVoidQueryService, dataService: DataService, 
+    constructor(ncVoidQueryService: NcVoidQueryService, angularDataService: AngularDataService, 
         ncVoidDomain: NcVoidDomain, messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("ncVoidQuery", dataService, uiRouter, ncVoidDomain, tipSharedService);
+        super("ncVoidQuery", angularDataService, uiRouter, ncVoidDomain, tipSharedService);
         
         this.ncVoidQueryService = ncVoidQueryService;
-        this.dataService = dataService;
+        this.angularDataService = angularDataService;
         this.domain = ncVoidDomain;
         this.messageDialogBoxService = messageDialogBoxService;
         this.uiRouter = uiRouter;
-        this.vari = this.dataService.languageObject;
+        this.vari = this.angularDataService.languageObject;
         
         
         this.domain.queryData.statusList = this.buildStatusList();

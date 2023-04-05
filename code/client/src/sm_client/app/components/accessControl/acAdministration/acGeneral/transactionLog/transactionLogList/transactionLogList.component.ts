@@ -3,7 +3,7 @@
 
 import { Component, OnDestroy, OnInit, Inject, ViewChild, AfterViewInit } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import DataService from '../../../../../../common/dataservice/dataService';
+import { AngularDataService } from '../../../../../../common/dataservice/angularDataService.service';
 import { TransactionLogListService } from './transactionLogList.service';
 import {TransactionLogDomain, TransactionLogDomainEventTypes} from '../transactionLog.domain';
 import {UIRouter} from '@uirouter/angular';
@@ -22,15 +22,15 @@ import { TempEmptyModel } from 'src/sm_client/app/common/dataservice/domain/temp
 export class TransactionLogList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
     transactionLogListService: TransactionLogListService;
     domain: TransactionLogDomain;
-    dataService: DataService;
+    angularDataService: AngularDataService;
     vari: any[];
     gridInfo: CodeMaintenanceGridInfo<TempEmptyModel> = {};
     @ViewChild(GenericCodeMaintenanceListComponent) codeMaintenanceListComponent: GenericCodeMaintenanceListComponent;
 
-    constructor(transactionLogListService: TransactionLogListService, dataService: DataService,
+    constructor(transactionLogListService: TransactionLogListService, angularDataService: AngularDataService,
         transactionLogDomain: TransactionLogDomain, 
         uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("transactionLogList", dataService, uiRouter, transactionLogDomain, tipSharedService);
+        super("transactionLogList", angularDataService, uiRouter, transactionLogDomain, tipSharedService);
 
         this.transactionLogListService = transactionLogListService;
 
@@ -39,9 +39,9 @@ export class TransactionLogList extends BaseComponentController implements OnIni
         this.gridInfo.gridGenericName = GRID_CONTAINERS_GENERIC_NAMES.TRANSACTION_LOG_GRID_GENERIC_NAME;
 
         this.domain = transactionLogDomain;
-        this.dataService = dataService;
+        this.angularDataService = angularDataService;
 
-        this.vari = this.dataService.languageObject;
+        this.vari = this.angularDataService.languageObject;
     }
     
     ngOnInit(): void {
@@ -50,7 +50,7 @@ export class TransactionLogList extends BaseComponentController implements OnIni
     
     ngAfterViewInit() {
         // This prepares and return all necessary info needed for the code maintenance grid, check the method for parameters and return infos.
-        this.gridInfo = GenericCodeMaintenanceUtils.prepareDefaultCodeMaintenanceGrid<TempEmptyModel, TransactionLogDomainEventTypes>(this.gridInfo, this.dataService, this.domain,
+        this.gridInfo = GenericCodeMaintenanceUtils.prepareDefaultCodeMaintenanceGrid<TempEmptyModel, TransactionLogDomainEventTypes>(this.gridInfo, this.angularDataService, this.domain,
             this.codeMaintenanceListComponent.changeSelectedRow.bind(this.codeMaintenanceListComponent), 
             this.transactionLogListService.getListGridColumns(this.vari[0]), 
             this.codeMaintenanceListComponent.navToTab.bind(this.codeMaintenanceListComponent));

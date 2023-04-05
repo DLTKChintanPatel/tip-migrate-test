@@ -24,7 +24,7 @@ export class RiCommonCriteriaReview extends  RiCommonCriteriaCommonController im
 		super.onInit();
 		
         this.subscribeToEventQueueService(this.tipSharedService.appDomain, 'LANGUAGE_READY', () => {
-            this.vari = this.dataService.returnLanguage();
+            this.vari = this.angularDataService.returnLanguage();
         } );
         this.subscribeToEventQueueService(this.domain, 'CRIT_RECORD_CHANGED_OR_SAVED_OR_CANCELED', () => {
             this.isDataModified = false;
@@ -42,7 +42,7 @@ export class RiCommonCriteriaReview extends  RiCommonCriteriaCommonController im
     loadDataOnScreen(): void {
         this.dataLoading = true;
         if (this.domain.selectedListRow && this.domain.selectedListRow.riCommCritPk && this.domain.selectedListRow.riCommCritPk > 0) {
-            this.dateApproved = this.dataService.dateToFrmtDateDetailed(this.domain.selectedListRow.dateApproved);
+            this.dateApproved = this.angularDataService.dateToFrmtDateDetailed(this.domain.selectedListRow.dateApproved);
             this.getRequiredToolsGridList(this.domain.selectedListRow);
         }
         this.manageScreenAccess();

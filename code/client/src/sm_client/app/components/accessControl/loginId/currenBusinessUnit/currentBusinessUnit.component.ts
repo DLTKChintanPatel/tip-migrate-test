@@ -132,7 +132,7 @@ export class CurrentBusinessUnitComponent extends LoginIdCommonController implem
         } else {
             this.isScreenReadOnly = true;
         }
-        this.customerNumberMRUValues = this.dataService.getMRUList("customerNumberMRU");
+        this.customerNumberMRUValues = this.angularDataService.getMRUList("customerNumberMRU");
         if (!this.domain.currentSelectedLoginIdDetail.loginid || this.domain.currentSelectedLoginIdRecord.loginid != this.domain.currentSelectedLoginIdDetail.loginid) {
             this.loadLoginIdDetails();
         }

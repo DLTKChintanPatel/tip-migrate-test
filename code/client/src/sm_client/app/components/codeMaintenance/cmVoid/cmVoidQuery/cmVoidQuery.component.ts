@@ -3,7 +3,7 @@
 
 import { Component, OnInit, OnDestroy, Inject, ViewChild} from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import DataService from '../../../../common/dataservice/dataService';
+import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import {UIRouter} from '@uirouter/angular';
 import { CmVoidQueryService } from './cmVoidQuery.service';
 import {CmVoidDomain} from '../cmVoid.domain';
@@ -26,7 +26,7 @@ import Enums from '../../../common/enums';
   })
 export class CmVoidQuery extends BaseComponentController implements OnInit, OnDestroy {
     cmVoidQueryService: CmVoidQueryService;
-    dataService: DataService;
+    angularDataService: AngularDataService;
     vari: any[];
     domain: CmVoidDomain;
     messageDialogBoxService: MessageDialogBoxService;
@@ -41,16 +41,16 @@ export class CmVoidQuery extends BaseComponentController implements OnInit, OnDe
     lookUpUIElementById: any;
     criticalView: TipQaUiElement[];
 
-    constructor(cmVoidQueryService: CmVoidQueryService, dataService: DataService, 
+    constructor(cmVoidQueryService: CmVoidQueryService, angularDataService: AngularDataService, 
         cmVoidDomain: CmVoidDomain, messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("cmVoidQuery", dataService, uiRouter, cmVoidDomain, tipSharedService);
+        super("cmVoidQuery", angularDataService, uiRouter, cmVoidDomain, tipSharedService);
         
         this.cmVoidQueryService = cmVoidQueryService;
-        this.dataService = dataService;
+        this.angularDataService = angularDataService;
         this.domain = cmVoidDomain;
         this.messageDialogBoxService = messageDialogBoxService;
         this.uiRouter = uiRouter;
-        this.vari = this.dataService.languageObject;
+        this.vari = this.angularDataService.languageObject;
     }
 
     ngOnInit(): void {

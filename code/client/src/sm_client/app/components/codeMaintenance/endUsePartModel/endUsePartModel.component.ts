@@ -4,7 +4,7 @@ import $log from 'hlog';
 import { EndUsePartModelService } from './endUsePartModel.service'
 import { EndUsePartModelCommonController } from './endUsePartModelCommon.controller';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import DataService from '../../../common/dataservice/dataService';
+import { AngularDataService } from '../../../common/dataservice/angularDataService.service';
 import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
 import {UIRouter} from '@uirouter/angular';
 import { EndUsePartModelDomain } from './endUsePartModel.domain';
@@ -18,23 +18,23 @@ import { objectIsEmpty } from '../../../utils/objectUtils'
   })
 export class EndUsePartModel extends EndUsePartModelCommonController implements OnInit, OnDestroy {
     endUsePartModelService: EndUsePartModelService;
-    dataService: DataService;
+    angularDataService: AngularDataService;
     messageDialogBoxService: MessageDialogBoxService;
     uiRouter: UIRouter;
 
-    constructor(endUsePartModelService: EndUsePartModelService, dataService: DataService,
+    constructor(endUsePartModelService: EndUsePartModelService, angularDataService: AngularDataService,
         endUsePartModelDomain: EndUsePartModelDomain, messageDialogBoxService: MessageDialogBoxService,
         uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("endUsePartModel", dataService, uiRouter, endUsePartModelDomain, tipSharedService, messageDialogBoxService);
+        super("endUsePartModel", angularDataService, uiRouter, endUsePartModelDomain, tipSharedService, messageDialogBoxService);
         this.domain = endUsePartModelDomain;
-        this.dataService = dataService;
-        this.userData = this.dataService.getUser().getUserData();
+        this.angularDataService = angularDataService;
+        this.userData = this.angularDataService.getUser().getUserData();
         this.endUsePartModelService = endUsePartModelService;
         this.messageDialogBoxService = messageDialogBoxService;
-        this.vari = this.dataService.returnLanguage();
+        this.vari = this.angularDataService.returnLanguage();
         
         this.subscribeToEventQueueService(tipSharedService.appDomain, 'UPDATE_LANG', () => {
-            this.vari = this.dataService.returnLanguage();
+            this.vari = this.angularDataService.returnLanguage();
         });
 
         this.domain.screenReadOnly = true;

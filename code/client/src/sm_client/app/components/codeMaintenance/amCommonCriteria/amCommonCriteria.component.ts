@@ -2,7 +2,7 @@
 'use strict';
 import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import DataService from '../../../common/dataservice/dataService';
+import { AngularDataService } from '../../../common/dataservice/angularDataService.service';
 
 import {UIRouter} from '@uirouter/angular';
 import {AmCommonCriteriaService} from './amCommonCriteria.service';
@@ -19,28 +19,28 @@ import { AuditCommonCriteriaUpdateRequestDTO } from 'src/sm_client/app/common/da
   })
 export class AmCommonCriteria extends BaseComponentController implements OnInit, OnDestroy{
     amCommonCriteriaService: AmCommonCriteriaService;
-    dataService: DataService;
+    angularDataService: AngularDataService;
     vari: any[];
     domain: AmCommonCriteriaDomain;
     messageDialogBoxService: MessageDialogBoxService;
     uiRouter: UIRouter;
 	@ViewChild(GenericCodeMaintenanceHeaderButtonRowComponent) headerButtonRowComponent: GenericCodeMaintenanceHeaderButtonRowComponent;
 
-    constructor(amCommonCriteriaService: AmCommonCriteriaService, dataService: DataService,
+    constructor(amCommonCriteriaService: AmCommonCriteriaService, angularDataService: AngularDataService,
         amCommonCriteriaDomain: AmCommonCriteriaDomain, messageDialogBoxService: MessageDialogBoxService,
         uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("amCommonCriteria", dataService, uiRouter, amCommonCriteriaDomain, tipSharedService);
+        super("amCommonCriteria", angularDataService, uiRouter, amCommonCriteriaDomain, tipSharedService);
 
         this.domain = amCommonCriteriaDomain;
-        this.dataService = dataService;
+        this.angularDataService = angularDataService;
         this.messageDialogBoxService = messageDialogBoxService;
-        this.userData = this.dataService.getUser().getUserData();
+        this.userData = this.angularDataService.getUser().getUserData();
         this.amCommonCriteriaService = amCommonCriteriaService;
-        this.vari = this.dataService.returnLanguage();
+        this.vari = this.angularDataService.returnLanguage();
         this.uiRouter = uiRouter;
 
         this.subscribeToEventQueueService(this.tipSharedService.appDomain, 'UPDATE_LANG', () => {
-            this.vari = this.dataService.returnLanguage();
+            this.vari = this.angularDataService.returnLanguage();
         });
     }
 

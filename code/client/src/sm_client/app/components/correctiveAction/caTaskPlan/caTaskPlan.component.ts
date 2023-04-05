@@ -139,7 +139,7 @@ export class CaTaskPlanComponent extends CorrectiveActionCommonController implem
 		this.caPwadmin = this.domain.getCaPwadmin();
 		this.caRecord = this.caData.caResults;
 		this.caTypeDomain = caTypeDomain;
-		this.dataService = tipSharedService.angularDataService;
+		this.angularDataService = tipSharedService.angularDataService;
 		this.userData = this.tipSharedService.angularDataService.getUser().getUserData();
 		this.internalUser = (this.userData.restrictSupplier == null ? true : false);
 		this.caLineItem = {};
@@ -857,7 +857,7 @@ export class CaTaskPlanComponent extends CorrectiveActionCommonController implem
                 copyAttachmentsDTO.copyToAttachmentDTO.rStatus = "A";
                 copyAttachmentsDTO.copyToAttachmentDTO.businessUnit = self.userData.businessUnit;
                 copyAttachmentsDTO.copyToAttachmentDTO.attachmentGrp = 0;
-                let promise = self.dataService.copyAttachments( copyAttachmentsDTO )
+                let promise = self.angularDataService.copyAttachments( copyAttachmentsDTO )
                     .subscribe( result => {
                         rowData.attachGrpTaskPlan = result;
                     } );

@@ -87,7 +87,7 @@ export class InternalCustSerialNumRelFormView extends InternalCustSerialNumRelCo
         this.historyListGenericName = this.enums.INTERNAL_CUST_SN_REL_HISTORY_LIST_GENERIC_NAME;
         this.historyList = [];
         this.fromModule = "SN";
-        this.customerNumberMRUValues = this.dataService.getMRUList("customerNumberMRU");
+        this.customerNumberMRUValues = this.angularDataService.getMRUList("customerNumberMRU");
 
         this.stdTextElement = {
             "id":            "tastdtext",
@@ -110,7 +110,7 @@ export class InternalCustSerialNumRelFormView extends InternalCustSerialNumRelCo
         this.setCommentsTextEditor();
         this.initAttachmentBars();
         this.domain.internalCustRelAttachmentBarComponent = this.internalCustRelAttachments;
-        this.internalCustSnRelHistoryListGridHelper = new GridHelper(this.dataService, this.historyListGridContainer,
+        this.internalCustSnRelHistoryListGridHelper = new GridHelper(this.angularDataService, this.historyListGridContainer,
             this.historyListGenericName, this.dataGrid.getGridInstance());
     }
 

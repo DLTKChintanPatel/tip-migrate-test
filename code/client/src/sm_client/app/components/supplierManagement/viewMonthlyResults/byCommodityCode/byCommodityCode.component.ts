@@ -2,7 +2,7 @@ import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from "@angular
 import { UIRouter } from "@uirouter/core";
 import $log from 'hlog';
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
-import DataService from "src/sm_client/app/common/dataservice/dataService";
+import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
 import { ViewMonthlyResultsCommonController } from "../viewMonthlyResultsCommon.controller";
 import { ViewMonthlyResultsDomain } from "../viewMonthlyResults.domain";
 import { ByCommodityCodeService } from "./byCommodityCode.service";
@@ -18,7 +18,7 @@ import { SupplierRating } from "src/sm_client/app/common/dataservice/domain/supp
 })
 export class ByCommodityCode extends ViewMonthlyResultsCommonController implements OnInit, OnDestroy, AfterViewInit{
     byCommodityCodeService: ByCommodityCodeService;
-    dataService: DataService;
+    angularDataService: AngularDataService;
     domain: ViewMonthlyResultsDomain;
     uiRouter: UIRouter;
     vari: any[];
@@ -34,14 +34,14 @@ export class ByCommodityCode extends ViewMonthlyResultsCommonController implemen
     gridHelper: GridHelper;
     @ViewChild(GridComponent) dataGrid: GridComponent;
 
-    constructor(byCommodityCodeService: ByCommodityCodeService, dataService: DataService, viewMonthlyResultsDomain: ViewMonthlyResultsDomain,
+    constructor(byCommodityCodeService: ByCommodityCodeService, angularDataService: AngularDataService, viewMonthlyResultsDomain: ViewMonthlyResultsDomain,
                 uiRouter: UIRouter, tipSharedService: TipSharedService, viewMonthlyResultsService: ViewMonthlyResultsService) {
-        super("byCommodityCode", dataService, uiRouter, viewMonthlyResultsDomain, tipSharedService, viewMonthlyResultsService);
+        super("byCommodityCode", angularDataService, uiRouter, viewMonthlyResultsDomain, tipSharedService, viewMonthlyResultsService);
         this.byCommodityCodeService = byCommodityCodeService;
-        this.dataService = dataService;
+        this.angularDataService = angularDataService;
         this.domain = viewMonthlyResultsDomain;
         this.uiRouter = uiRouter;
-        this.vari = this.dataService.languageObject;
+        this.vari = this.angularDataService.languageObject;
 
         this.gridContainer = "byCommodityCodeGridView";
         this.viewMonthCommodityGenericName = this.enums.SUPPLIER_VIEWMONTH_BYCOMMODITY_GENERIC_NAME;
@@ -49,18 +49,18 @@ export class ByCommodityCode extends ViewMonthlyResultsCommonController implemen
         this.displayCommodityCode = '';
         let self = this;
         this.subscribeToEventQueueService(this.domain, 'UPDATE_LANG', () => {
-            self.vari = self.dataService.returnLanguage();
+            self.vari = self.angularDataService.returnLanguage();
         });  
     }
 
     ngAfterViewInit(): void {
-        this.gridHelper = new GridHelper(this.dataService, this.gridContainer, this.viewMonthCommodityGenericName, this.dataGrid.getGridInstance());
+        this.gridHelper = new GridHelper(this.angularDataService, this.gridContainer, this.viewMonthCommodityGenericName, this.dataGrid.getGridInstance());
         let self = this;
         if (this.vari) {
             this.gridConfig = this.listGridConfig(this.vari);
         } else {
             this.subscribeToEventQueueService(this.domain, 'LANGUAGE_READY', () => {
-                self.vari = self.dataService.returnLanguage();
+                self.vari = self.angularDataService.returnLanguage();
                 self.gridConfig = self.listGridConfig(self.vari);
             });
         }

@@ -161,7 +161,7 @@ export class DefaultCalibrationDetail extends DefaultCalibrationCommonController
     }
 
     ngAfterViewInit() {
-        this.defaultCalibrationGridHelper = new GridHelper(this.dataService, this.defaultCalibrationListGridContainer, this.defaultCalibrationHistoryListGenericName, this.defaultCalibrationDetailDataGrid.getGridInstance());
+        this.defaultCalibrationGridHelper = new GridHelper(this.angularDataService, this.defaultCalibrationListGridContainer, this.defaultCalibrationHistoryListGenericName, this.defaultCalibrationDetailDataGrid.getGridInstance());
         this.defaultCalibrationGridConfig = this.listGetGridConfig();
 
         this.initAttachmentBars();

@@ -130,7 +130,7 @@ export class ItemMaster extends ItemMasterCommonController implements OnInit, On
     }
 
     setupGrid(): void {
-        this.gridHelper = new GridHelper(this.dataService, this.updateTcBomGridContainer, this.updateTcBomGridGenericName, this.tcBomDataGrid.getGridInstance());
+        this.gridHelper = new GridHelper(this.angularDataService, this.updateTcBomGridContainer, this.updateTcBomGridGenericName, this.tcBomDataGrid.getGridInstance());
         this.gridDataSource = new TipGridDataSource(
             this.domain.getUpdateTcBomLowerList.bind(this.domain),
             this.domain.getUpdateTcBomListGridDataResult.bind(this.domain),

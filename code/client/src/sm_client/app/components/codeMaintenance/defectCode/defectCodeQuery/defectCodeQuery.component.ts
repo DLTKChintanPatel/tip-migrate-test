@@ -3,7 +3,7 @@
 import $log from 'hlog';
 import { Component, Inject, OnInit, OnDestroy } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import DataService from '../../../../common/dataservice/dataService';
+import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import { UIRouter } from '@uirouter/angular';
 import { DefectCodeQueryService } from './defectCodeQuery.service';
 import { DefectCodeDomain } from '../defectCode.domain';
@@ -20,16 +20,16 @@ import { DefectCodeFindFormRequestDTO } from '../../../../common/dataservice/dto
   })
 export class DefectCodeQuery extends DefectCodeCommonController implements OnInit, OnDestroy {
     defectCodeQueryService: DefectCodeQueryService;
-    dataService: DataService;
+    angularDataService: AngularDataService;
     vari: any[];
     domain: DefectCodeDomain;
     messageDialogBoxService: MessageDialogBoxService;
     uiRouter: UIRouter;
 
-    constructor(defectCodeQueryService: DefectCodeQueryService, dataService: DataService, 
+    constructor(defectCodeQueryService: DefectCodeQueryService, angularDataService: AngularDataService, 
         defectCodeDomain: DefectCodeDomain, messageDialogBoxService: MessageDialogBoxService, 
         uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("defectCodeQuery", dataService, uiRouter, defectCodeDomain, tipSharedService);
+        super("defectCodeQuery", angularDataService, uiRouter, defectCodeDomain, tipSharedService);
 
         this.defectCodeQueryService = defectCodeQueryService;
         this.domain = defectCodeDomain;

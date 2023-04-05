@@ -5,7 +5,7 @@ import { TmPersonnelTypeCommonController } from '../tmPersonnelTypeCommon.contro
 import { Component, Inject, OnDestroy, OnInit } from '@angular/core';
 import {  TmPersonnelTypeQueryService } from './tmPersonnelTypeQuery.service';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import DataService from '../../../../../../common/dataservice/dataService';
+import { AngularDataService } from '../../../../../../common/dataservice/angularDataService.service';
 import { TmPersonnelTypeDomain } from '../tmPersonnelType.domain';
 import MessageDialogBoxService from '../../../../../messageDialogBox/messageDialogBox.service';
 import {UIRouter} from '@uirouter/angular';
@@ -24,7 +24,7 @@ export class TmPersonnelTypeQuery extends TmPersonnelTypeCommonController implem
    
     constructor(tmPersonnelTypeQueryService: TmPersonnelTypeQueryService, tmPersonnelTypeDomain: TmPersonnelTypeDomain, messageDialogBoxService: MessageDialogBoxService, uiRouter: UIRouter, tipSharedService: TipSharedService) {
         super('tmPersonnelTypeQueryService', uiRouter, tmPersonnelTypeDomain, tipSharedService);
-        this.dataService = tipSharedService.angularDataService;
+        this.angularDataService = tipSharedService.angularDataService;
         this.tmPersonnelTypeQueryService = tmPersonnelTypeQueryService;
         this.domain = tmPersonnelTypeDomain;
         this.messageDialogBoxService = messageDialogBoxService;

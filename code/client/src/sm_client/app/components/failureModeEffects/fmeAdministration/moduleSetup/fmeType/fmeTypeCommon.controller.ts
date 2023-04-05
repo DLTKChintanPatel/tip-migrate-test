@@ -23,7 +23,7 @@ export class FmeTypeCommonController extends BaseComponentController {
 
     constructor(public name: string, public domain: FmeTypeDomain, 
         public tipSharedService: TipSharedService, public fmeTypeService: FmeTypeService) {
-        super(name, tipSharedService.dataService, tipSharedService.uiRouter, domain, tipSharedService);
+        super(name, tipSharedService.angularDataService, tipSharedService.uiRouter, domain, tipSharedService);
     }
 
     activate() {

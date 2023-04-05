@@ -3,7 +3,7 @@
 import lodash from 'lodash';
 import { Component, OnDestroy, OnInit } from '@angular/core';
 import { UIRouter } from '@uirouter/angular';
-import DataService from 'src/sm_client/app/common/dataservice/dataService';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import MessageDialogBoxService from 'src/sm_client/app/components/messageDialogBox/messageDialogBox.service';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { saveAttachmentBars, cancelAttachmentBars } from '../../../../attachmentBar/attachmentBar';
@@ -27,13 +27,13 @@ export class CaType extends CaTypeCommonController implements OnInit, OnDestroy 
     messageDialogBoxService: MessageDialogBoxService;
     useHistory: boolean | null;
     domain: CaTypeDomain;
-    dataService: DataService;
+    angularDataService: AngularDataService;
 
     constructor(caTypeService: CaTypeService, caTypeDomain: CaTypeDomain, 
             uiRouter: UIRouter, tipSharedService: TipSharedService) {
         super("caType", caTypeService, caTypeDomain, uiRouter, tipSharedService);
         this.domain = caTypeDomain;
-        this.dataService = tipSharedService.dataService;
+        this.angularDataService = tipSharedService.angularDataService;
         this.angularDataService = tipSharedService.angularDataService;
         this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
         this.caTypeService = caTypeService;
@@ -55,12 +55,12 @@ export class CaType extends CaTypeCommonController implements OnInit, OnDestroy 
 	activate() {
         super.activate();
         if (!this.uiRouter.globals.current.name.includes('app.catype.catypeuiconfig')) {
-            this.domain.localizationService = this.createLocalizationService(this.dataService);
+            this.domain.localizationService = this.createLocalizationService(this.angularDataService);
             this.domain.localizationService.initialize(true);
         }
     }
 
-	createLocalizationService(dataService) {
+	createLocalizationService(angularDataService) {
         let options: LocalizationServiceType = {
             "labelEditEnabled":     this.isUiLabelEditEnabled(),
             "exceptionOccurred":    (message) => this.showWarningMessage(message),

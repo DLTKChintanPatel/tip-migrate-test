@@ -1,7 +1,7 @@
 import { Component, EventEmitter, Input, OnInit, Output, ViewChild} from '@angular/core';
 import { TipGridColumn } from '../../../tipBasicComponents/grid/grid.types';
 import { FindFormGridUtils } from '../genericFindForm/findFormGrid/findFormGrid.utils';
-import DataService from '../../../../common/dataservice/dataService';
+import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import Enums from '../../enums';
 import { FindFormGridInfo } from '../genericFindForm/findForm.types';
@@ -21,7 +21,7 @@ export class PoNumberFindFormComponent implements OnInit {
     @Output() onOkClicked= new EventEmitter<PoNumberFindFormEvent>();
     multiSelect: boolean = false;
     findFormData: FindFormDataType;
-    dataService: DataService;
+    angularDataService: AngularDataService;
     angularDataService: AngularDataService;
     userData: any;
     messageDialogBoxService: MessageDialogBoxService;
@@ -40,10 +40,10 @@ export class PoNumberFindFormComponent implements OnInit {
     readOnlySupplierAndSite: boolean;
     isSupplierSiteReadOnly: boolean;
     auxillaryDataLoaded: boolean = false;
-	constructor(dataService: DataService, messageDialogBoxService: MessageDialogBoxService, angularDataService: AngularDataService) {
+	constructor(angularDataService: AngularDataService, messageDialogBoxService: MessageDialogBoxService, angularDataService: AngularDataService) {
 		this.findFormData = {}
-        this.dataService = dataService;
-        this.userData = dataService.getUser().getUserData();
+        this.angularDataService = angularDataService;
+        this.userData = angularDataService.getUser().getUserData();
         this.messageDialogBoxService = messageDialogBoxService;
         this.angularDataService = angularDataService;
 	}
@@ -55,14 +55,14 @@ export class PoNumberFindFormComponent implements OnInit {
     loadAuxillaryData() {
         if(!this.auxillaryDataLoaded) {
             this.auxillaryDataLoaded = true;
-            this.poNumberMRUValues = this.dataService.getMRUList('poNumberMRU');
-            this.releaseNumberMRUValues = this.dataService.getMRUList('releaseNumbersMRU');
-            this.poLineNumberMRUValues = this.dataService.getMRUList('poLineNumberMRU');
-            this.partNumberMRUValues = this.dataService.getMRUList('partNumberMRU');
-            this.supplierMRUValues = this.dataService.getMRUList('supplierMRU');
-            this.partGroupMRUValues = this.dataService.getMRUList('partGroupMRU');
-            this.commodityCodeMRUValues = this.dataService.getMRUList('commodityCodeMRU');
-            this.siteCodeMRUValues = this.dataService.getMRUList('siteCodeMRU');
+            this.poNumberMRUValues = this.angularDataService.getMRUList('poNumberMRU');
+            this.releaseNumberMRUValues = this.angularDataService.getMRUList('releaseNumbersMRU');
+            this.poLineNumberMRUValues = this.angularDataService.getMRUList('poLineNumberMRU');
+            this.partNumberMRUValues = this.angularDataService.getMRUList('partNumberMRU');
+            this.supplierMRUValues = this.angularDataService.getMRUList('supplierMRU');
+            this.partGroupMRUValues = this.angularDataService.getMRUList('partGroupMRU');
+            this.commodityCodeMRUValues = this.angularDataService.getMRUList('commodityCodeMRU');
+            this.siteCodeMRUValues = this.angularDataService.getMRUList('siteCodeMRU');
         }
     }
 
@@ -131,28 +131,28 @@ export class PoNumberFindFormComponent implements OnInit {
     queryFindFormData() {
         this.gridInfo.gridData = [];
         if (this.findFormData.poNumber) {
-            this.dataService.addMRUEntry('poNumberMRU', this.findFormData.poNumber);
+            this.angularDataService.addMRUEntry('poNumberMRU', this.findFormData.poNumber);
         }
         if (this.findFormData.releaseNumber) {
-            this.dataService.addMRUEntry('releaseNumbersMRU', this.findFormData.releaseNumber);
+            this.angularDataService.addMRUEntry('releaseNumbersMRU', this.findFormData.releaseNumber);
         }
         if (this.findFormData.poLineNumber) {
-            this.dataService.addMRUEntry('poLineNumberMRU', this.findFormData.poLineNumber);
+            this.angularDataService.addMRUEntry('poLineNumberMRU', this.findFormData.poLineNumber);
         }
         if (this.findFormData.partNumber) {
-            this.dataService.addMRUEntry('partNumberMRU', this.findFormData.partNumber);
+            this.angularDataService.addMRUEntry('partNumberMRU', this.findFormData.partNumber);
         }
         if (this.findFormData.supplier) {
-            this.dataService.addMRUEntry('supplierMRU', this.findFormData.supplier);
+            this.angularDataService.addMRUEntry('supplierMRU', this.findFormData.supplier);
         }
         if (this.findFormData.partGroup) {
-            this.dataService.addMRUEntry('partGroupMRU', this.findFormData.partGroup);
+            this.angularDataService.addMRUEntry('partGroupMRU', this.findFormData.partGroup);
         }
         if (this.findFormData.commodityCode) {
-            this.dataService.addMRUEntry('commodityCodeMRU', this.findFormData.commodityCode);
+            this.angularDataService.addMRUEntry('commodityCodeMRU', this.findFormData.commodityCode);
         }
         if (this.findFormData.siteCode) {
-            this.dataService.addMRUEntry('siteCodeMRU', this.findFormData.siteCode);
+            this.angularDataService.addMRUEntry('siteCodeMRU', this.findFormData.siteCode);
         }
         if ( this.userData.restrictSupplier ) {
             this.findFormData.supplier = this.userData.restrictSupplier;

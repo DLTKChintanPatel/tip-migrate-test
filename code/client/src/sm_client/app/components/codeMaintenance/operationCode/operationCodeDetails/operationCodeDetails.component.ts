@@ -17,7 +17,7 @@ import { GridHelper } from '../../../tipBasicComponents/grid/gridHelper.util';
 import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import { map } from 'rxjs/operators';
 import BaseComponentController from '../../../baseComponent.controller';
-import DataService from '../../../../common/dataservice/dataService';
+import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import { OpCritRequiredTools } from '../../../../common/dataservice/domain/opCritRequiredTools.model';
 import { MdManufacturingPlanDomain } from '../../../masterData/mdManufacturingPlan/mdManufacturingPlan.domain';
 import { GOperation } from '../../../../common/dataservice/domain/gOperation.model';
@@ -106,8 +106,8 @@ export class OperationCodeDetailsComponent extends OperationCodeCommonController
     parentScope: OperationCodeDetailsComponent;
     moduleType: string;
 
-    constructor(operationCodeDetailsService : OperationCodeDetailsService, dataService : DataService, operationcodedomain : OperationCodeDomain, messageDialogBoxService : MessageDialogBoxService, uiRouter: UIRouter, tipSharedService : TipSharedService, angularDataService : AngularDataService, mdManufacturingPlanDomain : MdManufacturingPlanDomain ) {
-        super("operationCodeDetails", dataService, uiRouter, operationcodedomain, tipSharedService);   
+    constructor(operationCodeDetailsService : OperationCodeDetailsService, angularDataService : AngularDataService, operationcodedomain : OperationCodeDomain, messageDialogBoxService : MessageDialogBoxService, uiRouter: UIRouter, tipSharedService : TipSharedService, angularDataService : AngularDataService, mdManufacturingPlanDomain : MdManufacturingPlanDomain ) {
+        super("operationCodeDetails", angularDataService, uiRouter, operationcodedomain, tipSharedService);   
    
         super.activate();
         this.operationCodeDetailsService = operationCodeDetailsService;
@@ -189,8 +189,8 @@ export class OperationCodeDetailsComponent extends OperationCodeCommonController
     }
 
     ngAfterViewInit(): void {
-      //  this.gridHelperAuditTrail = new GridHelper(this.dataService, this.operationCodeAuditTrailListGridContainer, this.operationCodeAuditTrailListGenericName, this.operationCodeAuditTrailListGrid.getGridInstance());
-        this.gridHelperRequiredTools = new GridHelper(this.dataService, this.requiredToolsGridContainer, this.requiredToolsGenericName, this.operationCodeRequiredToolsGrid.getGridInstance());
+      //  this.gridHelperAuditTrail = new GridHelper(this.angularDataService, this.operationCodeAuditTrailListGridContainer, this.operationCodeAuditTrailListGenericName, this.operationCodeAuditTrailListGrid.getGridInstance());
+        this.gridHelperRequiredTools = new GridHelper(this.angularDataService, this.requiredToolsGridContainer, this.requiredToolsGenericName, this.operationCodeRequiredToolsGrid.getGridInstance());
         this.requiredToolsGridConfig = this.requiredToolsListGridConfig(this);
        
     }
@@ -809,7 +809,7 @@ export class OperationCodeDetailsComponent extends OperationCodeCommonController
                     "routeCodeTemplateList": [ this.mdManufacturingPlanDomain.currentSelectedRecord ],
                     "operationRecord":       operationRecord
                 };
-                this.dataService.updateRouteCodeTemplateList( params ).then( data =>{
+                this.angularDataService.updateRouteCodeTemplateList( params ).then( data =>{
                     if ( data.data.message ) {
                         this.messageDialogBoxService.show(this.getVariMessage(data.data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
                     }

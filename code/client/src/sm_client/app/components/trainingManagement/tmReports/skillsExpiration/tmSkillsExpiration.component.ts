@@ -1,7 +1,6 @@
 // LINT_TAG 73044CD61BB74194453CFAE70F8D74A9F5A086960EAC24EE9166F255294B933F
 import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import DataService from '../../../../common/dataservice/dataService';
 import { UIRouter } from '@uirouter/angular';
 import { TmSkillsExpirationService } from './tmSkillsExpiration.service';
 import { TmReportsDomain } from '../tmReports.domain';
@@ -24,7 +23,7 @@ import { AngularDataService } from 'src/sm_client/app/common/dataservice/angular
 })
 export class TmSkillsExpiration extends TmReportsCommonController implements OnInit, OnDestroy {
     tmSkillsExpirationService: TmSkillsExpirationService;
-    dataService: AngularDataService;
+    angularDataService: AngularDataService;
     domain: TmReportsDomain;
     messageDialogBoxService: MessageDialogBoxService;
     uiRouter: UIRouter;
@@ -46,7 +45,7 @@ export class TmSkillsExpiration extends TmReportsCommonController implements OnI
         super('tmSkillsExpiration',tmSkillsExpirationService, messageDialogBoxService, uiRouter, tmReportsDomain, tipSharedService);
         this.tmSkillsExpirationService = tmSkillsExpirationService;
         this.domain = tmReportsDomain;
-        this.dataService = tipSharedService.angularDataService;
+        this.angularDataService = tipSharedService.angularDataService;
         this.messageDialogBoxService = messageDialogBoxService;
         this.record = {};
     }

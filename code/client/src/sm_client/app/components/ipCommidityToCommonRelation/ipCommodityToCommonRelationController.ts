@@ -1,4 +1,4 @@
-import DataService from "../../common/dataservice/dataService";
+import { AngularDataService } from "../../common/dataservice/angularDataService.service";
 import { TipSharedService } from "../../sharedTools/tipSharedService.service";
 import BaseComponentController from "../baseComponent.controller";
 import { IpCommodityToCommonRelationDomain } from "./commodityToCommonRelation.domain";
@@ -14,8 +14,8 @@ export class IpCommodityToCommonRelationController extends BaseComponentControll
     ipCommodityToCommonRelationService: CommodityToCommonRelationService;
     
 
-    constructor(name: string,ipCommodityToCommonRelationService: CommodityToCommonRelationService | null, dataService: DataService, uiRouter: UIRouter, domain: IpCommodityToCommonRelationDomain, tipSharedService: TipSharedService,    ) {
-        super(name, dataService, uiRouter, domain, tipSharedService);
+    constructor(name: string,ipCommodityToCommonRelationService: CommodityToCommonRelationService | null, angularDataService: AngularDataService, uiRouter: UIRouter, domain: IpCommodityToCommonRelationDomain, tipSharedService: TipSharedService,    ) {
+        super(name, angularDataService, uiRouter, domain, tipSharedService);
         this.ipCommodityToCommonRelationService = ipCommodityToCommonRelationService;
     }
 

@@ -47,7 +47,7 @@ export class RiSpecificCriteriaUsage extends RiSpecificCriteriaCommonController 
         super.onDestroy();
     }
     ngAfterViewInit() {
-        this.riSpecificCriteriaUsageGridHelper = new GridHelper(this.dataService, this.riSpecificCriteriaUsageGridContainer, 
+        this.riSpecificCriteriaUsageGridHelper = new GridHelper(this.angularDataService, this.riSpecificCriteriaUsageGridContainer, 
             this.riSpecificCriteriaUsageGenericName, this.dataGrid.getGridInstance());
         this.riSpecificCriteriaUsageListGridConfig = this.getRiSpecificCriteriaUsageGridConfig();
         this.loadListData(this.domain.getCurrentSelectedRecord());

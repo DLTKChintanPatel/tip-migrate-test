@@ -15,7 +15,7 @@ export class GtProcessPmResult extends GtProcessCommonController implements OnIn
 
     constructor(gtProcessDomain: GtProcessDomain, tipSharedService: TipSharedService,
             gtProcessService: GtProcessService, notificationService: NotificationService) {
-        super("gtProcessPmResult", tipSharedService.dataService, tipSharedService.uiRouter,  tipSharedService, gtProcessService, gtProcessDomain, notificationService);
+        super("gtProcessPmResult", tipSharedService.angularDataService, tipSharedService.uiRouter,  tipSharedService, gtProcessService, gtProcessDomain, notificationService);
     }
 
     ngOnInit(): void {

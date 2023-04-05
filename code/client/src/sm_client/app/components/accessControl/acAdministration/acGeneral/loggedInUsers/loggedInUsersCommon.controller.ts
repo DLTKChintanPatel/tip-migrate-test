@@ -6,7 +6,7 @@ export class LoggedInUsersCommonController extends BaseComponentController{
     domain: LoggedInUsersDomain;
 
     constructor(name: string, loggedInUsersDomain:LoggedInUsersDomain , tipSharedService: TipSharedService) {
-        super(name, tipSharedService.dataService, tipSharedService.uiRouter, loggedInUsersDomain, tipSharedService);
+        super(name, tipSharedService.angularDataService, tipSharedService.uiRouter, loggedInUsersDomain, tipSharedService);
         this.domain = loggedInUsersDomain;
     }
 

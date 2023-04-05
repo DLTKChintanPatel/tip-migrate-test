@@ -145,7 +145,7 @@ export class CmTaskPlanComponent extends ChangemanagementCommonController implem
     }
 
     ngAfterViewInit(): void {
-        this.cmTaskPlanGridHelper = new GridHelper(this.dataService, this.cmTaskPlanGridContainer, this.cmTaskPlanGridGenericName, this.cmTaskPlanGrid.getGridInstance());
+        this.cmTaskPlanGridHelper = new GridHelper(this.angularDataService, this.cmTaskPlanGridContainer, this.cmTaskPlanGridGenericName, this.cmTaskPlanGrid.getGridInstance());
         this.setEditorConfigTaskCodeText();
         this.setEditorConfigTaskDescription();
         this.setEditorConfigForTaskResults();

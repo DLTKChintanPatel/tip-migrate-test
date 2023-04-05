@@ -4,7 +4,7 @@ import {UIRouter} from '@uirouter/angular';
 import {CaEscalationDomain} from './caEscalation.domain';
 import { CaEscalationService } from './caEscalation.service';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import DataService from 'src/sm_client/app/common/dataservice/dataService';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import MessageDialogBoxService from 'src/sm_client/app/components/messageDialogBox/messageDialogBox.service';
 import { GenericCodeMaintenanceHeaderButtonRowComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceHeaderButtonRow/genericCodeMaintenanceHeaderButtonRow.component';
 import BaseComponentController from 'src/sm_client/app/components/baseComponent.controller';
@@ -21,11 +21,11 @@ export class CaEscalation extends BaseComponentController implements OnInit, OnD
     constructor(private caEscalationService: CaEscalationService,
         caEscalationDomain: CaEscalationDomain, private messageDialogBoxService: MessageDialogBoxService,
         uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("caEscalation", tipSharedService.dataService, uiRouter, caEscalationDomain, tipSharedService);
+        super("caEscalation", tipSharedService.angularDataService, uiRouter, caEscalationDomain, tipSharedService);
         this.domain = caEscalationDomain;
-        this.dataService =  tipSharedService.angularDataService;
-        this.userData = this.dataService.getUser().getUserData();
-        this.vari = this.dataService.returnLanguage();
+        this.angularDataService =  tipSharedService.angularDataService;
+        this.userData = this.angularDataService.getUser().getUserData();
+        this.vari = this.angularDataService.returnLanguage();
     }
 
     ngOnInit(): void {

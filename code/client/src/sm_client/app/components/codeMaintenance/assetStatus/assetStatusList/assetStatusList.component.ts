@@ -3,7 +3,7 @@
 
 import { Component, OnDestroy, OnInit, Inject, ViewChild, AfterViewInit } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import DataService from '../../../../common/dataservice/dataService';
+import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import { AssetStatusListService } from './assetStatusList.service';
 import {AssetStatusDomain, AssetStatusDomainEventTypes} from '../assetStatus.domain';
 import {UIRouter} from '@uirouter/angular';
@@ -22,15 +22,15 @@ import { AssetStatusResponseDTO } from 'src/sm_client/app/common/dataservice/dto
 export class AssetStatusList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
     assetStatusListService: AssetStatusListService;
     domain: AssetStatusDomain;
-    dataService: DataService;
+    angularDataService: AngularDataService;
     vari: any[];
     gridInfo: CodeMaintenanceGridInfo<AssetStatusResponseDTO> = {};
     @ViewChild(GenericCodeMaintenanceListComponent) codeMaintenanceListComponent: GenericCodeMaintenanceListComponent;
 
-    constructor(assetStatusListService: AssetStatusListService, dataService: DataService,
+    constructor(assetStatusListService: AssetStatusListService, angularDataService: AngularDataService,
         assetStatusDomain: AssetStatusDomain, 
         uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("assetStatusList", dataService, uiRouter, assetStatusDomain, tipSharedService);
+        super("assetStatusList", angularDataService, uiRouter, assetStatusDomain, tipSharedService);
 
         this.assetStatusListService = assetStatusListService;
 
@@ -38,9 +38,9 @@ export class AssetStatusList extends BaseComponentController implements OnInit, 
         this.gridInfo.gridGenericName = GRID_CONTAINERS_GENERIC_NAMES.ASSET_STATUS_GRID_GENERIC_NAME;
 
         this.domain = assetStatusDomain;
-        this.dataService = dataService;
+        this.angularDataService = angularDataService;
 
-        this.vari = this.dataService.languageObject;
+        this.vari = this.angularDataService.languageObject;
     }
     
     ngOnInit(): void {
@@ -48,7 +48,7 @@ export class AssetStatusList extends BaseComponentController implements OnInit, 
     }
     
     ngAfterViewInit() {
-        this.gridInfo = GenericCodeMaintenanceUtils.prepareDefaultCodeMaintenanceGrid<AssetStatusResponseDTO, AssetStatusDomainEventTypes>(this.gridInfo, this.dataService, this.domain,
+        this.gridInfo = GenericCodeMaintenanceUtils.prepareDefaultCodeMaintenanceGrid<AssetStatusResponseDTO, AssetStatusDomainEventTypes>(this.gridInfo, this.angularDataService, this.domain,
             this.codeMaintenanceListComponent.changeSelectedRow.bind(this.codeMaintenanceListComponent), 
             this.assetStatusListService.getListGridColumns(this.vari[0]), 
             this.codeMaintenanceListComponent.navToTab.bind(this.codeMaintenanceListComponent));

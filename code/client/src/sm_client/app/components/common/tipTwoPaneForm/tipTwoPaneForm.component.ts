@@ -4,7 +4,7 @@ import $log from 'hlog';
 import lodash from 'lodash';
 import { OnInit, Component, ElementRef, Input, ViewChild, Output, EventEmitter } from '@angular/core';
 import { AngularDataService } from '../../../common/dataservice/angularDataService.service';
-import DataService from '../../../common/dataservice/dataService';
+import { AngularDataService } from '../../../common/dataservice/angularDataService.service';
 import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
 import { showModal, hideModal } from '../../../utils/htmlComponentUtils';
 
@@ -17,7 +17,7 @@ export class TipTwoPaneFormComponent implements OnInit {
 	@Input() lang: any;
     @Output() onOkClicked= new EventEmitter();
 	@ViewChild('twoPaneForm', { static: false }) twoPaneForm: ElementRef;
-    dataService: DataService;
+    angularDataService: AngularDataService;
     angularDataService: AngularDataService;
     messageDialogBoxService: MessageDialogBoxService;
     userData: any;
@@ -33,15 +33,15 @@ export class TipTwoPaneFormComponent implements OnInit {
     scrapStatusBySerial: any[];
     hasDestroyedSerial: boolean;
 
-	constructor(dataService: DataService, messageDialogBoxService: MessageDialogBoxService, 
+	constructor(angularDataService: AngularDataService, messageDialogBoxService: MessageDialogBoxService, 
         angularDataService: AngularDataService) {
-		this.dataService = dataService;
+		this.angularDataService = angularDataService;
 		this.angularDataService = angularDataService;
 		this.messageDialogBoxService = messageDialogBoxService;
     }
 
     ngOnInit(): void {
-        this.userData = this.dataService.getUser().getUserData();
+        this.userData = this.angularDataService.getUser().getUserData();
     }
 
     moveItems ( arrayFrom, arrayTo, selectedOpts ) {

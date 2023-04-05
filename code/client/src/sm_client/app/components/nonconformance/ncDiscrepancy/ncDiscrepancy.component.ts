@@ -323,9 +323,9 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
         this.internalUser = this.userData.restrictSupplier ? false : true;
         this.hasDependency = true;
         if (this.siState == "app.sourceinspection.sourcenccriteriaselect" || this.siState == "app.shopfloorexecution.sfetestinspect.sfetestinspectnccreate" || this.siState == "app.testinspect.testinspectnccreate") {
-            this.domain.setNcData(this.tipSharedService.dataService.getNcData());
+            this.domain.setNcData(this.tipSharedService.angularDataService.getNcData());
             this.domain.setSiStateData(this.siState);
-            this.domain.setSelectedListRow(this.tipSharedService.dataService.getNcData().ncRecord);
+            this.domain.setSelectedListRow(this.tipSharedService.angularDataService.getNcData().ncRecord);
             this.domain.selectedListRow.isNcViewOnly = false;
         } else if (this.tipSharedService.stateInfoService.getPreviousState() == "app.shopfloorexecution.sfeipinspect.sfeipinspectresult" || this.tipSharedService.stateInfoService.getPreviousState() == "app.ipinspect.ipinspectresult") {
             this.domain.setNcData(this.stateParams.ncData);
@@ -1783,7 +1783,7 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
                     "referenceDesignator": this.ncLineItem.referenceDesignator,
                     "businessUnit":        this.ncRecord.businessUnit
                 };
-                this.tipSharedService.dataService.getTraceableBOMDrilldown(params).then(result => {
+                this.tipSharedService.angularDataService.getTraceableBOMDrilldown(params).then(result => {
                     let data = result.data;
                     if (data.message) {
                         this.focusId = null;
@@ -2048,12 +2048,12 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
                         this.ncType = data.ncType;
                         this.domain.setNcType(this.ncType);
                         this.domain.ncTypeObject = this.ncType;
-                        this.tipSharedService.dataService.nonconformSavedData.tempNcType = this.ncType;
-                        this.tipSharedService.dataService.nonconformSavedData.tempNcData = this.ncData;
-                        this.tipSharedService.dataService.nonconformSavedData.tempNcData.ncLetter = this.ncLineItem.ncLetter;
-                        this.tipSharedService.dataService.nonconformSavedData.tempNcData.lineNumber = this.ncLineItem.lineNumber;
-                        this.tipSharedService.dataService.nonconformSavedData.childNcCreating = true;
-                        this.tipSharedService.dataService.nonconformSavedData.previousState = this.tipSharedService.stateInfoService.getCurrentState();
+                        this.tipSharedService.angularDataService.nonconformSavedData.tempNcType = this.ncType;
+                        this.tipSharedService.angularDataService.nonconformSavedData.tempNcData = this.ncData;
+                        this.tipSharedService.angularDataService.nonconformSavedData.tempNcData.ncLetter = this.ncLineItem.ncLetter;
+                        this.tipSharedService.angularDataService.nonconformSavedData.tempNcData.lineNumber = this.ncLineItem.lineNumber;
+                        this.tipSharedService.angularDataService.nonconformSavedData.childNcCreating = true;
+                        this.tipSharedService.angularDataService.nonconformSavedData.previousState = this.tipSharedService.stateInfoService.getCurrentState();
                         this.domain.stateToReturn = this.tipSharedService.stateInfoService.getCurrentState();
                         this.navigateToIdentification(null, true);
                     }
@@ -2163,12 +2163,12 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
             if (pass) {
                 this.domain.setNcType(ncType);
                 this.domain.ncTypeObject = ncType;
-                this.tipSharedService.dataService.nonconformSavedData.tempNcType = this.ncType;
-                this.tipSharedService.dataService.nonconformSavedData.tempNcData = this.ncData;
-                this.tipSharedService.dataService.nonconformSavedData.tempNcData.ncLetter = this.ncLineItem.ncLetter;
-                this.tipSharedService.dataService.nonconformSavedData.tempNcData.lineNumber = this.ncLineItem.lineNumber;
-                this.tipSharedService.dataService.nonconformSavedData.childNcCreating = true;
-                this.tipSharedService.dataService.nonconformSavedData.previousState = this.tipSharedService.stateInfoService.getCurrentState();
+                this.tipSharedService.angularDataService.nonconformSavedData.tempNcType = this.ncType;
+                this.tipSharedService.angularDataService.nonconformSavedData.tempNcData = this.ncData;
+                this.tipSharedService.angularDataService.nonconformSavedData.tempNcData.ncLetter = this.ncLineItem.ncLetter;
+                this.tipSharedService.angularDataService.nonconformSavedData.tempNcData.lineNumber = this.ncLineItem.lineNumber;
+                this.tipSharedService.angularDataService.nonconformSavedData.childNcCreating = true;
+                this.tipSharedService.angularDataService.nonconformSavedData.previousState = this.tipSharedService.stateInfoService.getCurrentState();
                 this.domain.stateToReturn = this.tipSharedService.stateInfoService.getCurrentState();
                 this.navigateToIdentification(null, true);
             }
@@ -3620,7 +3620,7 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
                             return false;
                         }
                     }
-                    this.tipSharedService.dataService.nonconformSavedData.childNcCreating = false;
+                    this.tipSharedService.angularDataService.nonconformSavedData.childNcCreating = false;
                     super.cleanup();
                     $log.info("goingtostate=", transitionInfo.goingToState);
                     let isFromSfeIp = this.domain.previousState && this.domain.previousState == "/sfeipinspectresult";
@@ -3934,7 +3934,7 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
             "isDeleting":             true
         };
         params.ncTracePopupDetailInfo.push(this.selectedRelation);
-        this.tipSharedService.dataService.saveUpdateNcPopup75DetailData(params).then(data => {
+        this.tipSharedService.angularDataService.saveUpdateNcPopup75DetailData(params).then(data => {
             if (data.data.message) {
                 let warningMessage = data.data.message;
                 this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
@@ -3971,7 +3971,7 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
                 "businessUnit":           this.popup75ObjHeader.businessUnit,
                 "isDeleting":             false
             };
-            this.tipSharedService.dataService.saveUpdateNcPopup75DetailData(params).then(result => {
+            this.tipSharedService.angularDataService.saveUpdateNcPopup75DetailData(params).then(result => {
                 if (result.data.message) {
                     if (result.data.message == "PLEASE_ENTER_VALID_PART_NUMBER") {
                         let warningMessage = this.vari[0].PLEASE_ENTER_VALID_PART_NUMBER;

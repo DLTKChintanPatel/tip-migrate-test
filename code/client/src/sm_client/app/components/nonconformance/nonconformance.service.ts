@@ -3,7 +3,7 @@
 
 import { Injectable } from "@angular/core";
 import { AngularDataService } from "../../common/dataservice/angularDataService.service";
-import DataService from "../../common/dataservice/dataService";
+import { AngularDataService } from "../../common/dataservice/angularDataService.service";
 import { map } from "rxjs/operators";
 import { NcTypeRequestDTO } from "../../common/dataservice/dto/ncTypeRequestDTO.model";
 import { NcReverseRequestDTO } from "../../common/dataservice/dto/ncReverseRequestDTO.model";
@@ -47,11 +47,11 @@ import { PortalRequestDTO } from "../../common/dataservice/dto/portalRequestDTO.
     providedIn: "root"
 })
 export class NonconformanceService {
-    constructor(private dataService: DataService, private angularDataService: AngularDataService) {
+    constructor(private angularDataService: AngularDataService, private angularDataService: AngularDataService) {
     }
 
     getNcTypeList(modLinkFrom?: string, typeSrClass?: string) {
-        let userData = this.dataService.getUser().getUserData();
+        let userData = this.angularDataService.getUser().getUserData();
         let request: NcTypeRequestDTO = {
             "businessUnit": userData.businessUnit,
             "modLinkFrom":  modLinkFrom ? modLinkFrom : "NC",

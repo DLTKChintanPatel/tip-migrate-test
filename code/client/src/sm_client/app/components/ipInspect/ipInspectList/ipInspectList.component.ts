@@ -151,7 +151,7 @@ export class IpInspectListComponent extends IpInspectCommonController implements
         }
 
         this.subscribeToEventQueueService(this.domain, 'LANGUAGE_READY', () => {
-            this.vari = this.dataService.returnLanguage();
+            this.vari = this.angularDataService.returnLanguage();
             this.ipInspectListGridConfig = this.getListGridConfig( this.vari[0] );
             this.getGridData();
         });
@@ -168,7 +168,7 @@ export class IpInspectListComponent extends IpInspectCommonController implements
     ngAfterViewInit(): void {
         this.loadPivotGrid = true;
         this.domain.dataGrid = this.dataGrid;
-        this.ipInspectListGridHelper = new GridHelper(this.dataService, this.gridContainer, this.ipListGenericName, this.dataGrid.getGridInstance());
+        this.ipInspectListGridHelper = new GridHelper(this.angularDataService, this.gridContainer, this.ipListGenericName, this.dataGrid.getGridInstance());
         this.domain.ipInspectListGridDataSource = new TipGridDataSource(
             this.domain.getOriginalGridData.bind(this.domain),
             this.domain.getCurrentGridResults.bind(this.domain),

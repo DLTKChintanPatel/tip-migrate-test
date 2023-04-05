@@ -95,7 +95,7 @@ export class RskApprovalsComponent extends RiskManagementCommonController implem
     }
 
     ngAfterViewInit(): void {
-        this.rskApprovalsGridHelper = new GridHelper(this.dataService, this.rskApprovalsGridContainer, this.rskApprovalsGridGenericName, this.rskApprovalsGrid.getGridInstance());
+        this.rskApprovalsGridHelper = new GridHelper(this.angularDataService, this.rskApprovalsGridContainer, this.rskApprovalsGridGenericName, this.rskApprovalsGrid.getGridInstance());
         this.rskApprovalsGridConfig = this.getApprovalsGridConfig();
         this.setEditorConfigForComments(this.instructionsMemo);
         this.setEditorConfigForComments(this.instructionsMemoForModal);

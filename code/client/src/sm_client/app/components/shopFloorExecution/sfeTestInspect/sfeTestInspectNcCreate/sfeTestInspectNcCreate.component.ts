@@ -62,7 +62,7 @@ export class SfeTestInspectNcCreateComponent extends ShopFloorExecutionCommonCon
 		super.onInit();
 		this.entryStateParams = this.uiRouter.globals.params.data;
 		this.siRecordData = this.uiRouter.globals.params.data.nonconformanceListDto;
-        this.userData = this.dataService.getUser().getUserData();
+        this.userData = this.angularDataService.getUser().getUserData();
         this.serialNums =  this.uiRouter.globals.params.data.nonconformanceListDto.defects[0].serials;
         this.createDefectList(this.siRecordData.defects[0]);
         this.sourceNcGridContainer = 'sourceNcGridContainer';
@@ -75,7 +75,7 @@ export class SfeTestInspectNcCreateComponent extends ShopFloorExecutionCommonCon
 
         if (!this.vari) {
 			this.subscribeToEventQueueService(this.domain, 'LANGUAGE_READY', () => {
-                this.vari = this.dataService.returnLanguage();
+                this.vari = this.angularDataService.returnLanguage();
             });
         }
 	}
@@ -358,7 +358,7 @@ export class SfeTestInspectNcCreateComponent extends ShopFloorExecutionCommonCon
 								this.showWarningMessageOk(ncData.message);
                             } else {
                                 this.domain.preventOpStepSelectionChangeDueToLinkedNCInProgress = true; // User should not be able to change the Op Step selection until the 'Done' button is clicked from NC screen.
-                                this.dataService.setNcData(ncData);
+                                this.angularDataService.setNcData(ncData);
                                 this.ncRecord = ncData.ncRecord;
                                 this.domain.dispatchEvent("UPDATE_STEP_NC_STATUS"); 
                                 this.uiRouter.stateService.go('app.shopfloorexecution.sfenonconformance.sfencdiscrepancy');

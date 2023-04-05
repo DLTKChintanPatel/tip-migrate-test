@@ -22,7 +22,7 @@ export class SpcParameters extends SpcParametersCommonController implements OnIn
         super("SpcParameters", spcParametersDomain, tipSharedService);
 
         this.domain = spcParametersDomain;
-        this.userData = this.dataService.getUser().getUserData();
+        this.userData = this.angularDataService.getUser().getUserData();
         this.spcParametersService = spcParametersService;
         this.tipSharedService = tipSharedService;
     }

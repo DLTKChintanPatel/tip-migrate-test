@@ -75,7 +75,7 @@ export class CaTypeRelCauseCode extends CaTypeCommonController implements OnInit
 	}
 
 	ngAfterViewInit() {
-		this.gridHelper = new GridHelper(this.dataService, this.gridContainer, this.gridContainerGenericName, this.dataGrid.getGridInstance());
+		this.gridHelper = new GridHelper(this.angularDataService, this.gridContainer, this.gridContainerGenericName, this.dataGrid.getGridInstance());
 		this.loadGridData();
 	}
 

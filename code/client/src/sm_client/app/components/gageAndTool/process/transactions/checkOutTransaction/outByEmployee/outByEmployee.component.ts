@@ -107,8 +107,8 @@ export class OutByEmployeeComponent extends CheckOutTransactionCommonController 
         this.domain.employeeCheckedOutTempList = [];
         this.domain.outByEmployeeInfo.dateTaken = dateToFrmtDate(this.domain.transactionDate);
         this.domain.outByEmployeeInfo.dateOfExpectedReturn = this.domain.dateOfExpectedReturn ? dateToFrmtDate(this.domain.dateOfExpectedReturn) : null;
-        this.workOrderMRUValues = this.dataService.getMRUList("workOrderMRU");
-        this.workCenterMRUValues = this.dataService.getMRUList("workCenterMRU");
+        this.workOrderMRUValues = this.angularDataService.getMRUList("workOrderMRU");
+        this.workCenterMRUValues = this.angularDataService.getMRUList("workCenterMRU");
         this.employeeCheckedOutGridContainer = 'employeeCheckedOutGridContainer';
         this.printSelection = "A";
 

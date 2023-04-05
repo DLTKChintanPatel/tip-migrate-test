@@ -4,7 +4,7 @@
 
 import { Component, OnDestroy, OnInit, Inject, ViewChild, AfterViewInit } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import DataService from '../../../../../common/dataservice/dataService';
+import { AngularDataService } from '../../../../../common/dataservice/angularDataService.service';
 import { PlanningTypeDomain } from '../planningType.domain';
 import MessageDialogBoxService from '../../../../messageDialogBox/messageDialogBox.service';
 import {  GridComponent } from '../../../../tipBasicComponents/grid/grid.component';
@@ -48,8 +48,8 @@ export class PlanningTypeList extends PlanningTypeCommonController implements On
         this.originalGridData = [];
         this.domain = planningTypeDomain;
         this.uiRouter = uiRouter;
-        this.dataService = tipSharedService.angularDataService;
-        this.vari = this.dataService.languageObject;
+        this.angularDataService = tipSharedService.angularDataService;
+        this.vari = this.angularDataService.languageObject;
         this.setAccess();
     }
     ngOnDestroy(): void {
@@ -64,7 +64,7 @@ export class PlanningTypeList extends PlanningTypeCommonController implements On
 
     ngAfterViewInit() {
         this.domain.dataGrid = this.dataGrid;
-        this.planningTypeGridHelper = new GridHelper(this.dataService, this.planningTypeListGridContainer, this.planningTypeListGenericName, this.dataGrid.getGridInstance());
+        this.planningTypeGridHelper = new GridHelper(this.angularDataService, this.planningTypeListGridContainer, this.planningTypeListGenericName, this.dataGrid.getGridInstance());
         this.originalGridDataSource = new TipGridDataSource(
             this.domain.getOriginalGridData.bind(this.domain),
             this.domain.getOriginalGridDataResults.bind(this.domain),

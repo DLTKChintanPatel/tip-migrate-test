@@ -5,7 +5,7 @@ import $log from 'hlog';
 import lodash from 'lodash';
 import { OnInit, AfterViewInit, Component, ElementRef, Input, ViewChild, Output, EventEmitter } from '@angular/core';
 import { AngularDataService } from '../../../common/dataservice/angularDataService.service';
-import DataService from '../../../common/dataservice/dataService';
+import { AngularDataService } from '../../../common/dataservice/angularDataService.service';
 import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
 import { showModal, hideModal } from '../../../utils/htmlComponentUtils';
 import { firstValueFrom } from '../../../utils/observableUtils';
@@ -39,7 +39,7 @@ export class TipSfeClockComponent implements OnInit, AfterViewInit {
     
 	@ViewChild(NonconformanceFindFormComponent) nonconformanceFindForm: NonconformanceFindFormComponent;
 
-    dataService: DataService;
+    angularDataService: AngularDataService;
     angularDataService: AngularDataService;
     messageDialogBoxService: MessageDialogBoxService;
     userData: any;
@@ -94,11 +94,11 @@ export class TipSfeClockComponent implements OnInit, AfterViewInit {
     operationInfo: any;
     workOrderInfo: any;
 
-	constructor(dataService: DataService, messageDialogBoxService: MessageDialogBoxService, angularDataService: AngularDataService) {
-        this.dataService = dataService;
+	constructor(angularDataService: AngularDataService, messageDialogBoxService: MessageDialogBoxService, angularDataService: AngularDataService) {
+        this.angularDataService = angularDataService;
 		this.angularDataService = angularDataService;
 		this.messageDialogBoxService = messageDialogBoxService;
-        this.userData = dataService.getUser().getUserData();
+        this.userData = angularDataService.getUser().getUserData();
     }
     
     ngOnInit(): void {

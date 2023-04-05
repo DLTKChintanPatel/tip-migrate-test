@@ -83,7 +83,7 @@ export class RiMaintenanceClauseCodeComponent extends RiMaintenanceCommonControl
     ngAfterViewInit(): void {
         this.initializeAttachment();
         this.getEditorConfig();
-        this.gridHelper = new GridHelper(this.dataService, this.riMaintenanceClauseCodeListGridContainer, this.riMaintenanceClauseCodeListGenericName, this.dataGrid.getGridInstance());
+        this.gridHelper = new GridHelper(this.angularDataService, this.riMaintenanceClauseCodeListGridContainer, this.riMaintenanceClauseCodeListGenericName, this.dataGrid.getGridInstance());
         this.domain.gridDataSource = new TipGridDataSource(
             this.domain.getOriginalClauseCodeGridData.bind(this.domain),
             this.domain.getCurrentClauseCodeGridResults.bind(this.domain),

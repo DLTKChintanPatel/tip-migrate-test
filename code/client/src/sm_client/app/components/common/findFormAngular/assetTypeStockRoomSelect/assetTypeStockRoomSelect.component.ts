@@ -4,7 +4,7 @@ import { Component, EventEmitter, Input, OnInit, Output, ViewChild, AfterViewIni
 import { TipGridColumn, TipGridConfig } from '../../../tipBasicComponents/grid/grid.types';
 import { FindFormGridUtils } from '../genericFindForm/findFormGrid/findFormGrid.utils';
 import { any, UIRouter } from '@uirouter/angular';
-import DataService from '../../../../common/dataservice/dataService';
+import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import { FindFormComponent } from '../genericFindForm/findForm.component';
 import { FindFormGridInfo } from '../genericFindForm/findForm.types';
@@ -25,7 +25,7 @@ export class AssetTypeStockRoomSelectComponent implements OnInit {
     @ViewChild('assetTypeStockRoomSelect', { static: false }) assetTypeStockRoomSelect: ElementRef;
     @ViewChild(FindFormGridComponent) findFormGridComponent: FindFormGridComponent;
     multiSelect: boolean = false;
-    dataService: DataService;
+    angularDataService: AngularDataService;
     angularDataService: AngularDataService;
     userData: any;
     vari: any[];
@@ -37,18 +37,18 @@ export class AssetTypeStockRoomSelectComponent implements OnInit {
     selectedRow: any;
     isOKDisabled: boolean;
 
-    constructor(dataService: DataService, messageDialogBoxService: MessageDialogBoxService, angularDataService: AngularDataService, uiRouter: UIRouter) {
+    constructor(angularDataService: AngularDataService, messageDialogBoxService: MessageDialogBoxService, angularDataService: AngularDataService, uiRouter: UIRouter) {
         this.selectedRow = {};
-        this.dataService = dataService;
+        this.angularDataService = angularDataService;
         this.uiRouter = uiRouter;
         this.angularDataService = angularDataService;
-        this.userData = dataService.getUser().getUserData();
+        this.userData = angularDataService.getUser().getUserData();
         this.messageDialogBoxService = messageDialogBoxService;
         this.gridInfo.gridData = [];
     }
 
     ngOnInit(): void {
-        this.userData = this.dataService.getUser().getUserData();
+        this.userData = this.angularDataService.getUser().getUserData();
     }
 
     ngAfterViewInit(): void {

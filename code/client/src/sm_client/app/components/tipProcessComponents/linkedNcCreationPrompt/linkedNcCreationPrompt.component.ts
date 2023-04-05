@@ -183,7 +183,7 @@ export class TipLinkedNcCreationPromptComponent implements OnInit, AfterViewInit
     @ViewChild('ncTypeListGrid') ncTypeListGrid: GridComponent;
 
 	constructor(tipSharedService: TipSharedService) {
-        this.userData = tipSharedService.dataService.getUser().getUserData();
+        this.userData = tipSharedService.angularDataService.getUser().getUserData();
         this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
         this.angularDataService = tipSharedService.angularDataService;
         this.uiRouter = tipSharedService.uiRouter;

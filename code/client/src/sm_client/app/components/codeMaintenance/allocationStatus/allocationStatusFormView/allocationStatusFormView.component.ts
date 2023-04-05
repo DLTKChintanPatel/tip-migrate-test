@@ -1,7 +1,7 @@
 // LINT_TAG 73044CD61BB74194453CFAE70F8D74A9F5A086960EAC24EE9166F255294B933F
 import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import DataService from '../../../../common/dataservice/dataService';
+import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import { UIRouter } from '@uirouter/angular';
 import { AllocationStatusFormViewService } from './allocationStatusFormView.service';
 import { AllocationStatusDomain } from '../allocationStatus.domain';
@@ -19,7 +19,7 @@ import { dateToFrmtDateDetailed } from 'src/sm_client/app/utils/dateUtils';
 })
 export class AllocationStatusFormView extends BaseComponentController implements OnInit, OnDestroy {
     allocationStatusFormViewService: AllocationStatusFormViewService;
-    dataService: DataService;
+    angularDataService: AngularDataService;
     domain: AllocationStatusDomain;
     messageDialogBoxService: MessageDialogBoxService;
     uiRouter: UIRouter;
@@ -30,14 +30,14 @@ export class AllocationStatusFormView extends BaseComponentController implements
 
     @ViewChild(GenericCodeMaintenanceFormViewComponent) codeMaintenanceFormViewComponent: GenericCodeMaintenanceFormViewComponent;
 
-    constructor(allocationStatusFormViewService: AllocationStatusFormViewService, dataService: DataService,
+    constructor(allocationStatusFormViewService: AllocationStatusFormViewService, angularDataService: AngularDataService,
         allocationStatusDomain: AllocationStatusDomain, messageDialogBoxService: MessageDialogBoxService,
         uiRouter: UIRouter, tipSharedService: TipSharedService) {
-        super("allocationStatusFormView", dataService, uiRouter, allocationStatusDomain, tipSharedService);
+        super("allocationStatusFormView", angularDataService, uiRouter, allocationStatusDomain, tipSharedService);
 
         this.allocationStatusFormViewService = allocationStatusFormViewService;
         this.domain = allocationStatusDomain;
-        this.dataService = dataService;
+        this.angularDataService = angularDataService;
         this.messageDialogBoxService = messageDialogBoxService;
         this.record = {};
     }

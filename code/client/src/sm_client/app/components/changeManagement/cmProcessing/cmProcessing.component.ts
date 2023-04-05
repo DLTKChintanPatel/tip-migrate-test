@@ -1396,7 +1396,7 @@ export class CmProcessingComponent extends ChangemanagementCommonController impl
 
     initCmProcessingGrid(): void {
         if (this.showCmProcessingGrid()) {
-            this.cmProcessingGridHelper = new GridHelper(this.dataService, this.cmProcessingGridContainer, this.cmProcessingGridGenericName, this.cmProcessingGrid.getGridInstance());
+            this.cmProcessingGridHelper = new GridHelper(this.angularDataService, this.cmProcessingGridContainer, this.cmProcessingGridGenericName, this.cmProcessingGrid.getGridInstance());
             this.cmProcessingGridConfig = this.getCmProcessingGridConfig();
             this.cmProcessingGridData = [];
             this.clearGridSelection();

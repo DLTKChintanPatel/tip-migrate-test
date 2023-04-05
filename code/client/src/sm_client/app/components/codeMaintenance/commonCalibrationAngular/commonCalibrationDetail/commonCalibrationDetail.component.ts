@@ -150,8 +150,8 @@ export class CommonCalibrationDetailComponent extends CommonCalibrationCommonCon
     }
 
     ngAfterViewInit(): void {
-        this.commonCalibrationHistoryListGridHelper = new GridHelper(this.dataService, this.commonCalibrationHistoryListGridContainer, this.commonCalibrationHistoryListGenericName, this.auditDataGrid.getGridInstance());
-        this.requiredToolsGridHelper = new GridHelper(this.dataService, this.requiredToolsGridContainer, this.requiredToolsGenericName, this.requiredToolsDataGrid.getGridInstance());
+        this.commonCalibrationHistoryListGridHelper = new GridHelper(this.angularDataService, this.commonCalibrationHistoryListGridContainer, this.commonCalibrationHistoryListGenericName, this.auditDataGrid.getGridInstance());
+        this.requiredToolsGridHelper = new GridHelper(this.angularDataService, this.requiredToolsGridContainer, this.requiredToolsGenericName, this.requiredToolsDataGrid.getGridInstance());
         this.requiredToolsGridConfig = this.requiredToolsListGridConfig();
         this.setInstructionEditorConfig();
         this.setAuditEditorConfig();

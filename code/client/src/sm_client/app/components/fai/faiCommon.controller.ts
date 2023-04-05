@@ -25,7 +25,7 @@ export class FaiCommonController extends BaseComponentController {
         public domain: FaiDomain,
         public tipSharedService: TipSharedService,
         public notificationService: NotificationService) {
-        super(name, tipSharedService.dataService, tipSharedService.uiRouter, domain, tipSharedService);
+        super(name, tipSharedService.angularDataService, tipSharedService.uiRouter, domain, tipSharedService);
     }
 
     setCurrentRecordFromSelected () {

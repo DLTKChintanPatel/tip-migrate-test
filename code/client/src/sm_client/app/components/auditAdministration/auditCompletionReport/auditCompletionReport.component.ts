@@ -5,7 +5,7 @@ import MessageDialogBoxService from "../../messageDialogBox/messageDialogBox.ser
 import { AuditCompletionReportService } from "./auditCompletionReport.service";
 import { AuditCompletionReportDomain } from "./auditCompletionReport.domain";
 import { AuditCompletionReportCommonController } from "./auditCompletionReportCommon.controller";
-import DataService from "src/sm_client/app/common/dataservice/dataService";
+import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
 import $log from 'hlog';
 
 import { SupplierFindFormComponent } from "../../common/findFormAngular/supplierFindForm/supplierFindForm.component";
@@ -29,7 +29,7 @@ import { dateToFrmtDate } from "src/sm_client/app/utils/dateUtils";
 
 export class AuditCompletionReport extends AuditCompletionReportCommonController implements OnInit, OnDestroy{
     auditCompletionReportService: AuditCompletionReportService;
-    dataService: DataService;
+    angularDataService: AngularDataService;
     domain: AuditCompletionReportDomain;
     messageDialogBoxService: MessageDialogBoxService;
     uiRouter: UIRouter;
@@ -51,16 +51,16 @@ export class AuditCompletionReport extends AuditCompletionReportCommonController
     @ViewChild(ProcessFindFormComponent) processFindForm: ProcessFindFormComponent;
     @ViewChild(ProgramFindFormComponent) programFindForm: ProgramFindFormComponent;
 
-    constructor(auditCompletionReportService: AuditCompletionReportService, dataService: DataService, auditScheduleReportDomain: AuditCompletionReportDomain,
+    constructor(auditCompletionReportService: AuditCompletionReportService, angularDataService: AngularDataService, auditScheduleReportDomain: AuditCompletionReportDomain,
                 messageDialogBoxService: MessageDialogBoxService, uiRouter: UIRouter, tipSharedService: TipSharedService) {
-        super("auditCompletionReport", dataService, uiRouter, auditScheduleReportDomain, tipSharedService);
+        super("auditCompletionReport", angularDataService, uiRouter, auditScheduleReportDomain, tipSharedService);
         
         this.auditCompletionReportService = auditCompletionReportService;
-        this.dataService = dataService;
+        this.angularDataService = angularDataService;
         this.domain = auditScheduleReportDomain;
         this.messageDialogBoxService = messageDialogBoxService;
         this.uiRouter = uiRouter;
-        this.vari = this.dataService.languageObject;
+        this.vari = this.angularDataService.languageObject;
 
         this.record = {}; 
         this.record.reportOption = "S";
@@ -71,9 +71,9 @@ export class AuditCompletionReport extends AuditCompletionReportCommonController
         fromDate.setDate(fromDate.getDate() - 180);
         this.record.dateCreatedFrom = fromDate;
         this.domain.supplierRestrictionObj = this.getSupplierRestrictionInformation();
-        this.userData = this.dataService.getUser().getUserData();
-        this.partNumberMRUValues = this.dataService.getMRUList("partNumberMRU");
-        this.supplierMRUValues = this.dataService.getMRUList("supplierMRU");
+        this.userData = this.angularDataService.getUser().getUserData();
+        this.partNumberMRUValues = this.angularDataService.getMRUList("partNumberMRU");
+        this.supplierMRUValues = this.angularDataService.getMRUList("supplierMRU");
         this.activate();
     }
 
@@ -148,10 +148,10 @@ export class AuditCompletionReport extends AuditCompletionReportCommonController
             return ;
         }
         if (this.record.partNumber) {
-            this.dataService.addMRUEntry('partNumberMRU', this.record.partNumber);
+            this.angularDataService.addMRUEntry('partNumberMRU', this.record.partNumber);
         }
         if (this.record.supplier) {
-            this.dataService.addMRUEntry('supplierMRU', this.record.supplier);
+            this.angularDataService.addMRUEntry('supplierMRU', this.record.supplier);
         }
         this.downloadReport();
     }

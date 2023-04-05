@@ -4,7 +4,7 @@ import { AfterViewInit, Component, Inject, OnDestroy, OnInit, ViewChild } from '
 import { UIRouter } from '@uirouter/core';
 import $log from 'hlog';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import DataService from 'src/sm_client/app/common/dataservice/dataService';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { GRiskAssessmentLevel } from 'src/sm_client/app/common/dataservice/domain/gRiskAssessmentLevel.model';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import { GridComponent, gridDoubleClick } from '../../../tipBasicComponents/grid/grid.component';
@@ -21,7 +21,7 @@ import { RiskAssessmentLevelListService } from './riskAssessmentLevelList.servic
 })
 export class RiskAssessmentLevelList extends RiskAssessmentLevelCommonController implements OnInit, OnDestroy, AfterViewInit {
     riskAssessmentLevelListService: RiskAssessmentLevelListService;
-    dataSerice: DataService;
+    dataSerice: AngularDataService;
     domain: RiskAssessmentLevelDomain;
     messageDialogBoxService: MessageDialogBoxService;
     uiRouter: UIRouter;
@@ -33,11 +33,11 @@ export class RiskAssessmentLevelList extends RiskAssessmentLevelCommonController
     mdRiskAssessmentLevelListGridContainer: string;
     mdRiskAssessmentLevelGridData: GRiskAssessmentLevel [];
 
-    constructor(riskAssessmentLevelListService: RiskAssessmentLevelListService, dataService: DataService, riskAssessmentLevelDomain: RiskAssessmentLevelDomain,
+    constructor(riskAssessmentLevelListService: RiskAssessmentLevelListService, angularDataService: AngularDataService, riskAssessmentLevelDomain: RiskAssessmentLevelDomain,
         messageDialogBoxService: MessageDialogBoxService, uiRouter: UIRouter, tipSharedService: TipSharedService) {
-        super('riskAssessmentLevelList', dataService, uiRouter, riskAssessmentLevelDomain, tipSharedService);
+        super('riskAssessmentLevelList', angularDataService, uiRouter, riskAssessmentLevelDomain, tipSharedService);
         this.riskAssessmentLevelListService = riskAssessmentLevelListService;
-        this.dataService = dataService;
+        this.angularDataService = angularDataService;
         this.domain = riskAssessmentLevelDomain;
         this.messageDialogBoxService = messageDialogBoxService;
         this.uiRouter = uiRouter;
@@ -47,7 +47,7 @@ export class RiskAssessmentLevelList extends RiskAssessmentLevelCommonController
 
     ngAfterViewInit(): void {
         this.domain.dataGrid = this.dataGrid;
-        this.riskAssessmentLevelGridHelper = new GridHelper(this.dataService, this.mdRiskAssessmentLevelListGridContainer, this.mdRiskAssessmentLevelListGenericName, this.dataGrid.getGridInstance());
+        this.riskAssessmentLevelGridHelper = new GridHelper(this.angularDataService, this.mdRiskAssessmentLevelListGridContainer, this.mdRiskAssessmentLevelListGenericName, this.dataGrid.getGridInstance());
         this.riskAssessmentLevelGridDataSource = new TipGridDataSource(
             this.domain.getOriginalGridData.bind(this.domain),
             this.domain.getCurrentRiskAssessmentLevelGridResults.bind(this.domain),

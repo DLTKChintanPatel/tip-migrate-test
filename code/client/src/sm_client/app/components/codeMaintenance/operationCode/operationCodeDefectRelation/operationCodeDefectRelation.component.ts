@@ -16,7 +16,7 @@ import { GridHelper } from '../../../tipBasicComponents/grid/gridHelper.util';
 import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import { map } from 'rxjs/operators';
 import BaseComponentController from '../../../baseComponent.controller';
-import DataService from '../../../../common/dataservice/dataService';
+import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import { OperationDefectRelationDTO } from '../../../../common/dataservice/dto/operationDefectRelationDTO.model';
 import { DefectCodeFindFormComponent } from '../../../common/findFormAngular/defectCodeFindForm/defectCodeFindForm.component';
 
@@ -42,8 +42,8 @@ export class OperationCodeDefectRelationComponent extends OperationCodeCommonCon
     @ViewChild('defectRelationSetGrid') defectRelationSetGrid: GridComponent;
     messageDialogBoxService: MessageDialogBoxService;
     
-    constructor(operationCodeDefectRelationService : OperationCodeDefectRelationService, dataService : DataService, operationcodedomain : OperationCodeDomain, messageDialogBoxService : MessageDialogBoxService, uiRouter: UIRouter, tipSharedService : TipSharedService, angularDataService : AngularDataService ) {
-        super("operationCodeDefectRelation", dataService, uiRouter, operationcodedomain, tipSharedService);   
+    constructor(operationCodeDefectRelationService : OperationCodeDefectRelationService, angularDataService : AngularDataService, operationcodedomain : OperationCodeDomain, messageDialogBoxService : MessageDialogBoxService, uiRouter: UIRouter, tipSharedService : TipSharedService, angularDataService : AngularDataService ) {
+        super("operationCodeDefectRelation", angularDataService, uiRouter, operationcodedomain, tipSharedService);   
         super.activate();
         this.operationCodeDefectRelationService = operationCodeDefectRelationService;
         this.domain = operationcodedomain;
@@ -85,7 +85,7 @@ export class OperationCodeDefectRelationComponent extends OperationCodeCommonCon
     }
 
     ngAfterViewInit(): void {
-        this.gridHelper = new GridHelper(this.dataService, this.operationCodeDefectRelationListGridContainer, this.operationCodeDefectRelationListGenericName, this.defectRelationSetGrid.getGridInstance());
+        this.gridHelper = new GridHelper(this.angularDataService, this.operationCodeDefectRelationListGridContainer, this.operationCodeDefectRelationListGenericName, this.defectRelationSetGrid.getGridInstance());
         this.loadData();
     }
 

@@ -5,7 +5,7 @@ import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from "@angular
 import { UIRouter } from "@uirouter/core";
 import { TmCourseTemplateDomain } from "../tmCourseTemplate.domain";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
-import DataService from "src/sm_client/app/common/dataservice/dataService";
+import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
 import { TmCourseTemplateCommonController } from "../tmCourseTemplateCommon.controller";
 import { TmCourseTemplateService } from "../tmCourseTemplate.service";
 import { TmCourseTemplateListSerivce } from "./tmCourseTemplateList.service";
@@ -35,7 +35,7 @@ export class TmCourseTemplateList extends TmCourseTemplateCommonController imple
         public uiRouter: UIRouter, public domain: TmCourseTemplateDomain, 
         public tipSharedService: TipSharedService, public tmCourseTemplateService: TmCourseTemplateService) {
         super("tmCourseTemplateList", uiRouter, domain, tipSharedService, tmCourseTemplateService);
-        this.dataService = tipSharedService.angularDataService;
+        this.angularDataService = tipSharedService.angularDataService;
         this.tmCourseTemplateGridContainer = this.enums.TM_COURSE_TEMPLATE_LIST_GRID_CONTAINER;
         this.tmCourseTemplateGenericName = this.enums.TM_COURSE_TEMPLATE_LIST_GENERIC_NAME;
         this.mapSource = null;
@@ -68,13 +68,13 @@ export class TmCourseTemplateList extends TmCourseTemplateCommonController imple
     }
 
     ngAfterViewInit(): void {
-        this.tmCourseTemplateListGridHelper = new GridHelper(this.dataService, 
+        this.tmCourseTemplateListGridHelper = new GridHelper(this.angularDataService, 
             this.tmCourseTemplateGridContainer, this.tmCourseTemplateGenericName, this.tmCourseTemplateListGrid.getGridInstance());
         if ( this.vari ) {
             this.tmCourseTemplateGridConfig = this.getListGridConfig();
         } else {
             this.subscribeToEventQueueService(this.tipSharedService.appDomain, 'LANGUAGE_READY', () => {
-                this.vari = this.dataService.returnLanguage();
+                this.vari = this.angularDataService.returnLanguage();
                 this.tmCourseTemplateGridConfig = this.getListGridConfig();
             } );
         }

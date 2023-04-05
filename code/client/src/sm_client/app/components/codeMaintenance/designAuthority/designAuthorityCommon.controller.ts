@@ -1,5 +1,5 @@
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import DataService from '../../../common/dataservice/dataService';
+import { AngularDataService } from '../../../common/dataservice/angularDataService.service';
 import { UIRouter } from '@uirouter/angular';
 import { DesignAuthorityDomain } from './designAuthority.domain';
 import BaseComponentController from '../../baseComponent.controller';
@@ -8,8 +8,8 @@ import BaseComponentController from '../../baseComponent.controller';
 export class DesignAuthorityCommonController extends BaseComponentController {
     domain: DesignAuthorityDomain;
 
-    constructor(name: string, dataService: DataService, uiRouter : UIRouter, designAuthorityDomain: DesignAuthorityDomain, tipSharedService: TipSharedService) {
-        super(name, dataService, uiRouter, designAuthorityDomain, tipSharedService);
+    constructor(name: string, angularDataService: AngularDataService, uiRouter : UIRouter, designAuthorityDomain: DesignAuthorityDomain, tipSharedService: TipSharedService) {
+        super(name, angularDataService, uiRouter, designAuthorityDomain, tipSharedService);
 
         this.domain = designAuthorityDomain;
     }

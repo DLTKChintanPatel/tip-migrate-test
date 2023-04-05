@@ -4,7 +4,7 @@ import $log from 'hlog';
 import {ProgramCodeCommonController} from "../programCodeCommon.controller";
 import {AfterViewInit, Component, Inject, OnDestroy, OnInit, ViewChild} from "@angular/core";
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import DataService from "../../../../common/dataservice/dataService";
+import { AngularDataService } from "../../../../common/dataservice/angularDataService.service";
 import {UIRouter} from "@uirouter/angular";
 import {ProgramCodeDomain} from "../programCode.domain";
 import MessageDialogBoxService from "../../../messageDialogBox/messageDialogBox.service";
@@ -22,7 +22,7 @@ import {GRID_CONTAINERS_GENERIC_NAMES} from "../../../common/enums-angular";
 
 export class ProgramCodeList extends ProgramCodeCommonController implements OnInit, OnDestroy, AfterViewInit {
     programCodeListService: ProgramCodeListService;
-    dataService: DataService;
+    angularDataService: AngularDataService;
     domain: ProgramCodeDomain;
     messageDialogBoxService: MessageDialogBoxService;
     uiRouter: UIRouter;
@@ -34,9 +34,9 @@ export class ProgramCodeList extends ProgramCodeCommonController implements OnIn
     @ViewChild(GridComponent) dataGrid: GridComponent;
     programCodeGridHelper: GridHelper;
     programCodeGridDataSource: TipGridDataSource<any>;
-    constructor(programCodeListService : ProgramCodeListService, dataService: DataService, uiRouter : UIRouter,
+    constructor(programCodeListService : ProgramCodeListService, angularDataService: AngularDataService, uiRouter : UIRouter,
                 tipSharedService: TipSharedService, programCodeDomain: ProgramCodeDomain, messageDialogBoxService: MessageDialogBoxService) {
-        super("programCodeList", dataService, uiRouter, programCodeDomain, messageDialogBoxService, tipSharedService);
+        super("programCodeList", angularDataService, uiRouter, programCodeDomain, messageDialogBoxService, tipSharedService);
         this.programCodeListService = programCodeListService;
         this.domain = programCodeDomain;
 
@@ -62,7 +62,7 @@ export class ProgramCodeList extends ProgramCodeCommonController implements OnIn
 
     ngAfterViewInit() {
         this.domain.dataGrid = this.dataGrid;
-        this.programCodeGridHelper = new GridHelper(this.dataService, this.gridListContainer, this.gridListGenericName, this.dataGrid.getGridInstance());
+        this.programCodeGridHelper = new GridHelper(this.angularDataService, this.gridListContainer, this.gridListGenericName, this.dataGrid.getGridInstance());
         this.programCodeGridDataSource = new TipGridDataSource(
             this.domain.getOriginalGridData.bind(this.domain),
             this.domain.getOriginalGridDataResults.bind(this.domain),

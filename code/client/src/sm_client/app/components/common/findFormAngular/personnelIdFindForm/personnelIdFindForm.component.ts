@@ -1,7 +1,7 @@
 import { Component, EventEmitter, Input, OnInit, Output, ViewChild, AfterViewInit, Inject } from '@angular/core';
 import { TipGridColumn, TipGridConfig } from '../../../tipBasicComponents/grid/grid.types';
 import { FindFormGridUtils } from '../genericFindForm/findFormGrid/findFormGrid.utils';
-import DataService from '../../../../common/dataservice/dataService';
+import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import Enums from '../../enums';
 import { FindFormGridInfo } from '../genericFindForm/findForm.types';
@@ -22,7 +22,7 @@ export class PersonnelIdFindFormComponent implements OnInit {
     @Output() onOkClicked= new EventEmitter<PersonnelIdFindFormEvent>();
     multiSelect: boolean = false;
     findForm: PersonnelIdFindFormDataType;
-    dataService: DataService;
+    angularDataService: AngularDataService;
     angularDataService: AngularDataService;
     userData: any;
     messageDialogBoxService: MessageDialogBoxService;
@@ -34,10 +34,10 @@ export class PersonnelIdFindFormComponent implements OnInit {
     isInstructor: boolean;
     stateInfoService: StateInfoService;
     
-	constructor(dataService: DataService, messageDialogBoxService: MessageDialogBoxService, angularDataService: AngularDataService, stateInfoService: StateInfoService) {
+	constructor(angularDataService: AngularDataService, messageDialogBoxService: MessageDialogBoxService, angularDataService: AngularDataService, stateInfoService: StateInfoService) {
 		this.findForm = {}
-        this.dataService = dataService;
-        this.userData = dataService.getUser().getUserData();
+        this.angularDataService = angularDataService;
+        this.userData = angularDataService.getUser().getUserData();
         this.messageDialogBoxService = messageDialogBoxService;
         this.angularDataService = angularDataService;
         this.stateInfoService = stateInfoService;
@@ -45,7 +45,7 @@ export class PersonnelIdFindFormComponent implements OnInit {
 
     ngOnInit(): void {
         this.prepareGridInfo();
-        this.supplierMRUValues = this.dataService.getMRUList("supplierMRU");
+        this.supplierMRUValues = this.angularDataService.getMRUList("supplierMRU");
         this.ignoreFld = "";
         if (lodash.get(this.stateInfoService.getTransitionInfo(),"currentState","").includes("app.accesscontrol.loginid")) {
             this.ignoreFld = "LOGINID";

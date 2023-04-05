@@ -4,7 +4,7 @@ import { UIRouter } from '@uirouter/core';
 import $log from 'hlog';
 import lodash from 'lodash';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import DataService from 'src/sm_client/app/common/dataservice/dataService';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { GWorkCenter } from 'src/sm_client/app/common/dataservice/domain/gWorkCenter.model';
 import { objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
@@ -18,7 +18,7 @@ import { WorkCenterFormViewService } from './workCenterFormView.service';
   })
 export class WorkCenterFormView extends WorkCenterCommonController implements OnInit, OnDestroy {
     workCenterFormViewService: WorkCenterFormViewService;
-    dataSerice: DataService;
+    dataSerice: AngularDataService;
     domain: WorkCenterDomain;
     messageDialogBoxService: MessageDialogBoxService;
     uiRouter: UIRouter;
@@ -27,16 +27,16 @@ export class WorkCenterFormView extends WorkCenterCommonController implements On
     newRecord: GWorkCenter;
     readOnly: boolean;
 
-    constructor(workCenterFormViewService: WorkCenterFormViewService, dataService: DataService, workCenterDomain: WorkCenterDomain,
+    constructor(workCenterFormViewService: WorkCenterFormViewService, angularDataService: AngularDataService, workCenterDomain: WorkCenterDomain,
         messageDialogBoxService: MessageDialogBoxService, uiRouter: UIRouter, tipSharedService: TipSharedService) {
-        super('workCenterFormView', dataService, uiRouter, workCenterDomain, tipSharedService);
+        super('workCenterFormView', angularDataService, uiRouter, workCenterDomain, tipSharedService);
         this.workCenterFormViewService = workCenterFormViewService;
-        this.dataService = dataService;
+        this.angularDataService = angularDataService;
         this.domain = workCenterDomain;
         this.messageDialogBoxService = messageDialogBoxService;
         this.uiRouter = uiRouter;
 
-        this.workCenterMRUValues = this.dataService.getMRUList("workCenterMRU");
+        this.workCenterMRUValues = this.angularDataService.getMRUList("workCenterMRU");
         this.setCurrentRecord();
     }
 
@@ -100,7 +100,7 @@ export class WorkCenterFormView extends WorkCenterCommonController implements On
         };
 
         if (this.domain.newRecord && record.workCenter) {
-            this.dataService.addMRUEntry('workCenterMRU', record.workCenter);
+            this.angularDataService.addMRUEntry('workCenterMRU', record.workCenter);
         }
 
         this.workCenterFormViewService.saveUpdateWorkCenter( params ).toPromise()

@@ -83,7 +83,7 @@ export class MenuItemAccessDetails extends MenuItemAccessCommonController implem
     ngOnInit(): void {
         super.onInit();
         super.activate();
-        this.vari = this.dataService.returnLanguage();
+        this.vari = this.angularDataService.returnLanguage();
         if (!this.vari) {
             setTimeout(()=>{
                 this.initLanguage();
@@ -134,7 +134,7 @@ export class MenuItemAccessDetails extends MenuItemAccessCommonController implem
     }
     
     ngAfterViewInit(): void {
-        this.menuItemAccessGridHelper = new GridHelper(this.dataService, this.menuItemAccessListGridContainer, this.menuItemAccessListGenericName, this.dataGrid.getGridInstance());
+        this.menuItemAccessGridHelper = new GridHelper(this.angularDataService, this.menuItemAccessListGridContainer, this.menuItemAccessListGenericName, this.dataGrid.getGridInstance());
         this.menuItemAccessGridDataSource = new TipGridDataSource(
             this.getOriginalGridData.bind(this),
             this.getCurrentGridResults.bind(this),

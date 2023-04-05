@@ -60,8 +60,8 @@ export class SupplierMasterCommonController extends BaseComponentController {
 
     constructor(public name: string, public domain: SupplierMasterDomainNew, public tipSharedService: TipSharedService,
         public notificationService: NotificationService, public supplierMasterService: SupplierMasterService) {
-        super(name, tipSharedService.dataService, tipSharedService.uiRouter, domain, tipSharedService);
-        this.dataService = tipSharedService.dataService;
+        super(name, tipSharedService.angularDataService, tipSharedService.uiRouter, domain, tipSharedService);
+        this.angularDataService = tipSharedService.angularDataService;
         this.uiRouter = tipSharedService.uiRouter;
         this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
         this.tipSharedService = tipSharedService;
@@ -757,7 +757,7 @@ export class SupplierMasterCommonController extends BaseComponentController {
     }
 
     getSRCategoryList(): Promise<SrCategoryListResponseDTO> {
-        let userData = this.dataService.getUser().getUserData();
+        let userData = this.angularDataService.getUser().getUserData();
         let request = {
             "businessUnit": userData.businessUnit,
             "loginId":      this.userData.loginId

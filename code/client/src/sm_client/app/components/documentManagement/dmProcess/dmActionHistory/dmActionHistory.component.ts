@@ -82,7 +82,7 @@ export class DmActionHistory extends DmProcessCommonController implements OnInit
         } else {
             if ( !this.vari ) {
                this.subscribeToEventQueueService(this.domain, 'LANGUAGE_READY',  () => {
-                    this.vari = this.dataService.returnLanguage();
+                    this.vari = this.angularDataService.returnLanguage();
                     this.dmActionHistoryGridConfig = this.getActionHistoryGridConfig();
                 } );
             }
@@ -100,13 +100,13 @@ export class DmActionHistory extends DmProcessCommonController implements OnInit
     }
 
     ngAfterViewInit(): void {
-        this.gridHelper = new GridHelper(this.dataService, this.dmActionHistoryGridContainer, this.dmActionHistoryGenericName, this.dataGrid.getGridInstance());
+        this.gridHelper = new GridHelper(this.angularDataService, this.dmActionHistoryGridContainer, this.dmActionHistoryGenericName, this.dataGrid.getGridInstance());
         if (listNullOrEmpty(this.userData.suppliers)) {
             if (this.vari) {
                 this.dmActionHistoryGridConfig = this.getActionHistoryGridConfig();
             } else {
                 this.subscribeToEventQueueService(this.tipSharedService.appDomain, 'LANGUAGE_READY', () => {
-                    this.vari = this.dataService.returnLanguage();
+                    this.vari = this.angularDataService.returnLanguage();
                     this.dmActionHistoryGridConfig = this.getActionHistoryGridConfig( );
                 } );
             }

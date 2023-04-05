@@ -4,7 +4,7 @@ import $log from 'hlog';
 import BaseComponentController from '../../../baseComponent.controller';
 import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { MdManufacturingPlanListService } from './mdManufacturingPlanList.service';
-import DataService from '../../../../common/dataservice/dataService';
+import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import { MdManufacturingPlanDomain } from '../mdManufacturingPlan.domain';
 import { UIRouter } from '@uirouter/core';
 import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
@@ -36,9 +36,9 @@ export class MdManufacturingPlanListComponent extends BaseComponentController im
     @ViewChild('mfgPlanListGrid') mfgPlanListGrid: GridComponent;
     mdManufacturingPlanComponent : MdManufacturingPlanComponent;
 
-    constructor(mdManufacturingPlanService : MdManufacturingPlanListService, dataService : DataService,  mdManufacturingPlanDomain: MdManufacturingPlanDomain, uiRouter : UIRouter, tipSharedService: TipSharedService, angularDataService: AngularDataService, mdManufacturingPlanComponent: MdManufacturingPlanComponent) {
-        super("mdManufacturingPlanList", dataService, uiRouter, mdManufacturingPlanDomain,  tipSharedService);
-        this.dataService = dataService;
+    constructor(mdManufacturingPlanService : MdManufacturingPlanListService, angularDataService : AngularDataService,  mdManufacturingPlanDomain: MdManufacturingPlanDomain, uiRouter : UIRouter, tipSharedService: TipSharedService, angularDataService: AngularDataService, mdManufacturingPlanComponent: MdManufacturingPlanComponent) {
+        super("mdManufacturingPlanList", angularDataService, uiRouter, mdManufacturingPlanDomain,  tipSharedService);
+        this.angularDataService = angularDataService;
         this.domain = mdManufacturingPlanDomain;
         this.mdManufacturingPlanListService = mdManufacturingPlanService;
         this.angularDataService = angularDataService;
@@ -103,7 +103,7 @@ export class MdManufacturingPlanListComponent extends BaseComponentController im
     }
 
     ngAfterViewInit(): void {
-        this.mfgPlanGridListHelper = new GridHelper(this.dataService, this.gridListContainer, this.gridListGenericName , this.mfgPlanListGrid.getGridInstance());
+        this.mfgPlanGridListHelper = new GridHelper(this.angularDataService, this.gridListContainer, this.gridListGenericName , this.mfgPlanListGrid.getGridInstance());
         this.gridListConfig = this.getListGridConfigs(this);
     }
 

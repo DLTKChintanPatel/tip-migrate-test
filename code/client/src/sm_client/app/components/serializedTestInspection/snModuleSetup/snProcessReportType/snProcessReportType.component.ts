@@ -5,7 +5,7 @@ import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService
 import {UIRouter} from '@uirouter/angular';
 import {SnProcessReportTypeService} from './snProcessReportType.service';
 import {SnProcessReportTypeDomain} from './snProcessReportType.domain';
-import DataService from "../../../../common/dataservice/dataService";
+import { AngularDataService } from "../../../../common/dataservice/angularDataService.service";
 import MessageDialogBoxService from "../../../messageDialogBox/messageDialogBox.service";
 import {SnProcessReportTypeCommonController} from "./snProcessReportTypeCommon.controller";
 import {SnProcReportTypeSaveUpdateDeleteRequestDTO} from "../../../../common/dataservice/dto/snProcReportTypeSaveUpdateDeleteRequestDTO.model";
@@ -16,23 +16,23 @@ import {SnProcReportTypeSaveUpdateDeleteRequestDTO} from "../../../../common/dat
   })
 export class SnProcessReportType extends SnProcessReportTypeCommonController implements OnInit, OnDestroy{
     snProcessReportTypeService: SnProcessReportTypeService;
-    dataService: DataService;
+    angularDataService: AngularDataService;
     vari: any[];
     domain: SnProcessReportTypeDomain;
     messageDialogBoxService: MessageDialogBoxService;
     uiRouter: UIRouter;
 
-    constructor(snProcessReportTypeService: SnProcessReportTypeService, dataService: DataService,
+    constructor(snProcessReportTypeService: SnProcessReportTypeService, angularDataService: AngularDataService,
                 snProcessReportTypeDomain: SnProcessReportTypeDomain, messageDialogBoxService: MessageDialogBoxService,
                 uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("snProcessReportType", dataService, snProcessReportTypeDomain, messageDialogBoxService, uiRouter, tipSharedService);
+        super("snProcessReportType", angularDataService, snProcessReportTypeDomain, messageDialogBoxService, uiRouter, tipSharedService);
 
         this.domain = snProcessReportTypeDomain;
-        this.dataService = dataService;
+        this.angularDataService = angularDataService;
         this.messageDialogBoxService = messageDialogBoxService;
-        this.userData = this.dataService.getUser().getUserData();
+        this.userData = this.angularDataService.getUser().getUserData();
         this.snProcessReportTypeService = snProcessReportTypeService;
-        this.vari = this.dataService.returnLanguage();
+        this.vari = this.angularDataService.returnLanguage();
         this.uiRouter = uiRouter;
     }
 

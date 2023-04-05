@@ -22,7 +22,7 @@ export class BusinessUnitSrMonthlyResultCommonController extends BaseComponentCo
     constructor(name: string,public  businessUnitSrMonthlyResultService: BusinessUnitSrMonthlyResultService,
         public domain: BusinessUnitSrMonthlyResultDomain,public businessSetupDomain: BusinessUnitSetupDomain,
         tipSharedService: TipSharedService) {
-        super(name, tipSharedService.dataService, tipSharedService.uiRouter, domain, tipSharedService);
+        super(name, tipSharedService.angularDataService, tipSharedService.uiRouter, domain, tipSharedService);
 
     }
 

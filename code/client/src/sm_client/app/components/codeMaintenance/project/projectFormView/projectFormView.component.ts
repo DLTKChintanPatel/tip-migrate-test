@@ -2,7 +2,7 @@
 'use strict';
 import { Component, Inject, OnDestroy, OnInit } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import DataService from '../../../../common/dataservice/dataService';
+import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import { UIRouter } from '@uirouter/angular';
 import { ProjectFormViewService } from './projectFormView.service';
 import { ProjectDomain } from '../project.domain';
@@ -22,7 +22,7 @@ import { dateToFrmtDateDetailedWithoutAmPm } from '../../../../utils/dateUtils';
 
   export class ProjectFormView extends ProjectCommonController implements OnInit, OnDestroy {
     projectFormViewService: ProjectFormViewService;
-    dataService: DataService;
+    angularDataService: AngularDataService;
     domain: ProjectDomain;
     messageDialogBoxService: MessageDialogBoxService;
     uiRouter: UIRouter;
@@ -33,12 +33,12 @@ import { dateToFrmtDateDetailedWithoutAmPm } from '../../../../utils/dateUtils';
     viewOnly: boolean;
     dataChanged: boolean;
     focusId: string;
-    constructor(projectFormViewService: ProjectFormViewService, dataService: DataService,
+    constructor(projectFormViewService: ProjectFormViewService, angularDataService: AngularDataService,
         projectDomain: ProjectDomain, messageDialogBoxService: MessageDialogBoxService,
         uiRouter: UIRouter, tipSharedService: TipSharedService) {
-        super("projectFormView",projectFormViewService, dataService, messageDialogBoxService,uiRouter, projectDomain, tipSharedService);
+        super("projectFormView",projectFormViewService, angularDataService, messageDialogBoxService,uiRouter, projectDomain, tipSharedService);
         this.projectFormViewService = projectFormViewService;
-        this.dataService = dataService;
+        this.angularDataService = angularDataService;
         this.domain = projectDomain;
         this.messageDialogBoxService = messageDialogBoxService;
         let newProjectRecord = {
@@ -63,7 +63,7 @@ import { dateToFrmtDateDetailedWithoutAmPm } from '../../../../utils/dateUtils';
     ngOnInit(): void {
         super.onInit();
         this.subscribeToEventQueueService(this.tipSharedService.appDomain, 'LANGUAGE_READY', () => {
-            this.vari = this.dataService.returnLanguage();
+            this.vari = this.angularDataService.returnLanguage();
         });
         let newProjectRecord = {
             "businessUnit":    this.userData.businessUnit,

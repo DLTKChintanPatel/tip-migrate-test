@@ -1,5 +1,5 @@
 import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
-import DataService from '../../../../common/dataservice/dataService';
+import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import { UIRouter } from '@uirouter/angular';
 import { AssetClassificationFormViewService } from './assetClassificationFormView.service';
 import { AssetClassificationDomain } from '../assetClassification.domain';
@@ -16,7 +16,7 @@ import { GtToolClass } from 'src/sm_client/app/common/dataservice/domain/gtToolC
     templateUrl: './assetClassificationFormView.html'
 })
 export class AssetClassificationFormView extends BaseComponentController implements OnInit, OnDestroy {
-    dataService: DataService;
+    angularDataService: AngularDataService;
     domain: AssetClassificationDomain;
     uiRouter: UIRouter;
     record: GtToolClass;
@@ -24,13 +24,13 @@ export class AssetClassificationFormView extends BaseComponentController impleme
     readOnly: boolean;
     @ViewChild(GenericCodeMaintenanceFormViewComponent) codeMaintenanceFormViewComponent: GenericCodeMaintenanceFormViewComponent;
 
-    constructor(private assetClassificationFormViewService: AssetClassificationFormViewService, dataService: DataService,
+    constructor(private assetClassificationFormViewService: AssetClassificationFormViewService, angularDataService: AngularDataService,
         assetClassificationDomain: AssetClassificationDomain, private messageDialogBoxService: MessageDialogBoxService,
         uiRouter: UIRouter, tipSharedService: TipSharedService) {
-        super("assetClassificationFormView", dataService, uiRouter, assetClassificationDomain, tipSharedService)
+        super("assetClassificationFormView", angularDataService, uiRouter, assetClassificationDomain, tipSharedService)
 
         this.domain = assetClassificationDomain;
-        this.dataService = dataService;
+        this.angularDataService = angularDataService;
         this.record = {};
     }
 

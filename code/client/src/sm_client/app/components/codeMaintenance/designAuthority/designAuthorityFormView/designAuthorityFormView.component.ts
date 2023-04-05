@@ -5,7 +5,7 @@ import { Component, OnInit, OnDestroy, Inject} from '@angular/core';
 import { UIRouter } from "@uirouter/angular";
 import { DesignAuthorityFormViewService } from './designAuthorityFormView.service';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import DataService from 'src/sm_client/app/common/dataservice/dataService';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { DesignAuthorityDomain } from '../designAuthority.domain';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import { DesignAuthorityCommonController } from '../designAuthorityCommon.controller';
@@ -22,7 +22,7 @@ import { objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
 })
 export class DesignAuthorityFormView extends DesignAuthorityCommonController implements OnInit, OnDestroy {
     designAuthorityFormViewService: DesignAuthorityFormViewService;
-    dataService: DataService;
+    angularDataService: AngularDataService;
     domain: DesignAuthorityDomain;
     messageDialogBoxService: MessageDialogBoxService;
     uiRouter: UIRouter;
@@ -31,15 +31,15 @@ export class DesignAuthorityFormView extends DesignAuthorityCommonController imp
     newRecord: GDesignAuthority;
     readOnly: boolean;
 
-    constructor(designAuthorityFormViewService: DesignAuthorityFormViewService, dataService: DataService, designAuthorityDomain: DesignAuthorityDomain, messageDialogBoxService: MessageDialogBoxService, uiRouter: UIRouter, tipSharedService: TipSharedService) {
-        super('designAuthorityFormView', dataService, uiRouter, designAuthorityDomain, tipSharedService);
+    constructor(designAuthorityFormViewService: DesignAuthorityFormViewService, angularDataService: AngularDataService, designAuthorityDomain: DesignAuthorityDomain, messageDialogBoxService: MessageDialogBoxService, uiRouter: UIRouter, tipSharedService: TipSharedService) {
+        super('designAuthorityFormView', angularDataService, uiRouter, designAuthorityDomain, tipSharedService);
 
         this.designAuthorityFormViewService = designAuthorityFormViewService;
-        this.dataService = dataService;
+        this.angularDataService = angularDataService;
         this.domain = designAuthorityDomain;
         this.messageDialogBoxService = messageDialogBoxService;
         this.uiRouter = uiRouter;
-        this.vari = this.dataService.languageObject;
+        this.vari = this.angularDataService.languageObject;
 
         this.setCurrentRecord();
     }

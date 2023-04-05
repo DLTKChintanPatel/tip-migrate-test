@@ -5,7 +5,7 @@ import { ApprRejectCommonController } from '../apprRejectCommon.controller';
 import { Component, Inject, OnDestroy, OnInit } from '@angular/core';
 import {  ApprRejectQueryService } from './apprRejectQuery.service';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import DataService from 'src/sm_client/app/common/dataservice/dataService';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { ApprRejectDomain } from '../apprReject.domain';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import {UIRouter} from '@uirouter/angular';
@@ -22,8 +22,8 @@ export class ApprRejectQuery extends ApprRejectCommonController implements OnIni
     domain: ApprRejectDomain;
     messageDialogBoxService: MessageDialogBoxService;
 
-    constructor(apprRejectQueryService:  ApprRejectQueryService, dataService: DataService, apprRejectDomain: ApprRejectDomain, messageDialogBoxService: MessageDialogBoxService, uiRouter: UIRouter, tipSharedService: TipSharedService) {
-        super('apprRejectQuery', dataService, uiRouter, apprRejectDomain, tipSharedService);
+    constructor(apprRejectQueryService:  ApprRejectQueryService, angularDataService: AngularDataService, apprRejectDomain: ApprRejectDomain, messageDialogBoxService: MessageDialogBoxService, uiRouter: UIRouter, tipSharedService: TipSharedService) {
+        super('apprRejectQuery', angularDataService, uiRouter, apprRejectDomain, tipSharedService);
 
         this.apprRejectQueryService = apprRejectQueryService;
         this.domain = apprRejectDomain;

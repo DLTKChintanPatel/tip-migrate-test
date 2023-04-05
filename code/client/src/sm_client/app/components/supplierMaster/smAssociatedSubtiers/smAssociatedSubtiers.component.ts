@@ -135,7 +135,7 @@ export class SmAssociatedSubtiersComponent extends SupplierMasterCommonControlle
     }
 
     ngAfterViewInit(): void {
-        this.smAssociatedSubtiersGridHelper = new GridHelper(this.dataService, this.smAssociatedSubtiersGridContainer, this.smAssociatedSubtiersGenericName, this.smAssociatedSubtiersGrid.getGridInstance());
+        this.smAssociatedSubtiersGridHelper = new GridHelper(this.angularDataService, this.smAssociatedSubtiersGridContainer, this.smAssociatedSubtiersGenericName, this.smAssociatedSubtiersGrid.getGridInstance());
         this.smAssociatedSubtiersGridConfig = this.getListGridConfig();
     }
 

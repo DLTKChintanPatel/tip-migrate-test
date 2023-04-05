@@ -3,7 +3,7 @@
 
 import { Component, OnDestroy, OnInit, Inject, ViewChild, AfterViewInit } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import DataService from '../../../../common/dataservice/dataService';
+import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import { AuditObjectiveCommentsListService } from './auditObjectiveCommentsList.service';
 import { AuditObjectiveCommentsDomain, AuditObjectiveCommentsDomainEventTypes } from '../auditObjectiveComments.domain';
 import { UIRouter } from '@uirouter/angular';
@@ -21,15 +21,15 @@ import { AmObjComments } from '../../../../common/dataservice/domain/amObjCommen
 export class AuditObjectiveCommentsList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
     auditObjectiveCommentsListService: AuditObjectiveCommentsListService;
     domain: AuditObjectiveCommentsDomain;
-    dataService: DataService;
+    angularDataService: AngularDataService;
     vari: any[];
     gridInfo: CodeMaintenanceGridInfo<AmObjComments> = {};
     @ViewChild(GenericCodeMaintenanceListComponent) codeMaintenanceListComponent: GenericCodeMaintenanceListComponent;
 
-    constructor(auditObjectiveCommentsListService: AuditObjectiveCommentsListService, dataService: DataService,
+    constructor(auditObjectiveCommentsListService: AuditObjectiveCommentsListService, angularDataService: AngularDataService,
         auditObjectiveCommentsDomain: AuditObjectiveCommentsDomain,
         uiRouter: UIRouter, tipSharedService: TipSharedService) {
-        super("auditObjectiveCommentsList", dataService, uiRouter, auditObjectiveCommentsDomain, tipSharedService);
+        super("auditObjectiveCommentsList", angularDataService, uiRouter, auditObjectiveCommentsDomain, tipSharedService);
 
         this.auditObjectiveCommentsListService = auditObjectiveCommentsListService;
 
@@ -38,9 +38,9 @@ export class AuditObjectiveCommentsList extends BaseComponentController implemen
         this.gridInfo.gridGenericName = GRID_CONTAINERS_GENERIC_NAMES.AUDIT_OBJECTIVE_COMMENTS_GRID_GENERIC_NAME;
 
         this.domain = auditObjectiveCommentsDomain;
-        this.dataService = dataService;
+        this.angularDataService = angularDataService;
 
-        this.vari = this.dataService.languageObject;
+        this.vari = this.angularDataService.languageObject;
     }
 
     ngOnInit(): void {
@@ -49,7 +49,7 @@ export class AuditObjectiveCommentsList extends BaseComponentController implemen
 
     ngAfterViewInit() {
         // This prepares and return all necessary info needed for the code maintenance grid, check the method for parameters and return infos.
-        this.gridInfo = GenericCodeMaintenanceUtils.prepareDefaultCodeMaintenanceGrid<AmObjComments, AuditObjectiveCommentsDomainEventTypes>(this.gridInfo, this.dataService, this.domain,
+        this.gridInfo = GenericCodeMaintenanceUtils.prepareDefaultCodeMaintenanceGrid<AmObjComments, AuditObjectiveCommentsDomainEventTypes>(this.gridInfo, this.angularDataService, this.domain,
             this.codeMaintenanceListComponent.changeSelectedRow.bind(this.codeMaintenanceListComponent),
             this.auditObjectiveCommentsListService.getListGridColumns(this.vari[0]),
             this.codeMaintenanceListComponent.navToTab.bind(this.codeMaintenanceListComponent));

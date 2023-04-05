@@ -33,12 +33,12 @@ export class SupplierMasterComponent extends SupplierMasterCommonController impl
 
     ngOnInit(): void {
         super.onInit();
-        this.vari = this.dataService.returnLanguage();
+        this.vari = this.angularDataService.returnLanguage();
         if (!this.vari) {
             this.initLanguage();
         }
         this.domain.allAttachmentBarSettings = [];
-        this.userData = this.dataService.getUser().getUserData();
+        this.userData = this.angularDataService.getUser().getUserData();
         this.activateBySiteCode = this.userData.businessUnitObj.activateSupplierBySiteCode == 'T' ? true : false;
         super.activate();
 
@@ -49,7 +49,7 @@ export class SupplierMasterComponent extends SupplierMasterCommonController impl
 
     ngAfterViewInit(): void {
         this.subscribeToEventQueueService(this.tipSharedService.appDomain, 'UPDATE_LANG', () => {
-            this.vari = this.dataService.returnLanguage();
+            this.vari = this.angularDataService.returnLanguage();
         });
     }
 

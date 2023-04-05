@@ -145,7 +145,7 @@ export class SfeInstructionsComponent extends ShopFloorExecutionCommonController
 
         if ( !this.vari ) {
             this.subscribeToEventQueueService(this.tipSharedService.appDomain, 'LANGUAGE_READY', ()=> {
-                self.vari = self.dataService.returnLanguage();
+                self.vari = self.angularDataService.returnLanguage();
             } );
         }
 

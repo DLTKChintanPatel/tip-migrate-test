@@ -168,7 +168,7 @@ export class SourceInspectionComponent extends SourceInspectionCommonController 
         this.lang = this.vari[0];
         this.internalUser = (this.userData.restrictSupplier == null ? true : false);
         // this.siInspection = siInspection;
-        // this.labels = this.dataService.returnLanguage()[0];
+        // this.labels = this.angularDataService.returnLanguage()[0];
         if (!this.vari) {
             this.initLanguage();
         }
@@ -200,7 +200,7 @@ export class SourceInspectionComponent extends SourceInspectionCommonController 
 
 
         this.subscribeToEventQueueService(this.tipSharedService.appDomain, 'UPDATE_LANG', () => {
-            this.vari = this.dataService.returnLanguage();
+            this.vari = this.angularDataService.returnLanguage();
         });
 
         this.poDetailAttachSettings = {
@@ -999,7 +999,7 @@ export class SourceInspectionComponent extends SourceInspectionCommonController 
     }
 
     constructDownloadForm() {
-        this.API_BASE_URL = this.dataService.API_BASE_URL;
+        this.API_BASE_URL = this.angularDataService.API_BASE_URL;
         var url = this.API_BASE_URL + 'si/getReport';
         var form = document.createElement("form");
         form.method = "POST";

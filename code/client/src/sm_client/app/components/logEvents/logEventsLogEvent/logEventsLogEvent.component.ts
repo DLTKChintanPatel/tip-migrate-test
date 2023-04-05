@@ -39,7 +39,7 @@ export class LogEventsLogEvent extends LogEventsCommonController implements OnIn
 
         this.logEventsLogEventService = logEventsLogEventService;
         this.domain = logEventsDomain;
-        this.vari = this.dataService.languageObject;
+        this.vari = this.angularDataService.languageObject;
 
         this.gridInfo.gridContainer = GRID_CONTAINERS_GENERIC_NAMES.LOG_EVENTS_LOG_EVENT_LIST_GRID_CONTAINER;
         this.gridInfo.gridGenericName = GRID_CONTAINERS_GENERIC_NAMES.LOG_EVENTS_LOG_EVENT_LIST_GENERIC_NAME;
@@ -66,7 +66,7 @@ export class LogEventsLogEvent extends LogEventsCommonController implements OnIn
     }
 
     setupGrid(): void {
-        this.gridInfo.gridHelper = new GridHelper(this.dataService, this.gridInfo.gridContainer, this.gridInfo.gridGenericName, this.dataGrid.getGridInstance());
+        this.gridInfo.gridHelper = new GridHelper(this.angularDataService, this.gridInfo.gridContainer, this.gridInfo.gridGenericName, this.dataGrid.getGridInstance());
         this.gridInfo.gridDataSource = new TipGridDataSource(
             this.domain.getOriginalLogEventGridData.bind(this.domain),
             this.domain.getCurrentLogEventGridResults.bind(this.domain),

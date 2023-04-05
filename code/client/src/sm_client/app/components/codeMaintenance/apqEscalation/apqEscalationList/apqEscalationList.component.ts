@@ -3,7 +3,7 @@
 
 import { Component, OnDestroy, OnInit, Inject, ViewChild, AfterViewInit } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import DataService from '../../../../common/dataservice/dataService';
+import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import { ApqEscalationListService } from './apqEscalationList.service';
 import {ApqEscalationDomain, ApqEscalationDomainEventTypes} from '../apqEscalation.domain';
 import {UIRouter} from '@uirouter/angular';
@@ -23,15 +23,15 @@ import { gridDoubleClick } from '../../../tipBasicComponents/grid/grid.component
 export class ApqEscalationList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
     apqEscalationListService: ApqEscalationListService;
     domain: ApqEscalationDomain;
-    dataService: DataService;
+    angularDataService: AngularDataService;
     vari: any[];
     gridInfo: CodeMaintenanceGridInfo<ApqRecord> = {};
     @ViewChild(GenericCodeMaintenanceListComponent) codeMaintenanceListComponent: GenericCodeMaintenanceListComponent;
 
-    constructor(apqEscalationListService: ApqEscalationListService, dataService: DataService,
+    constructor(apqEscalationListService: ApqEscalationListService, angularDataService: AngularDataService,
         apqEscalationDomain: ApqEscalationDomain, 
         uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("apqEscalationList", dataService, uiRouter, apqEscalationDomain, tipSharedService);
+        super("apqEscalationList", angularDataService, uiRouter, apqEscalationDomain, tipSharedService);
 
         this.apqEscalationListService = apqEscalationListService;
 
@@ -40,9 +40,9 @@ export class ApqEscalationList extends BaseComponentController implements OnInit
         this.gridInfo.gridGenericName = GRID_CONTAINERS_GENERIC_NAMES.APQ_ESCALATION_GRID_GENERIC_NAME;
 
         this.domain = apqEscalationDomain;
-        this.dataService = dataService;
+        this.angularDataService = angularDataService;
 
-        this.vari = this.dataService.languageObject;
+        this.vari = this.angularDataService.languageObject;
     }
     
     ngOnInit(): void {
@@ -51,7 +51,7 @@ export class ApqEscalationList extends BaseComponentController implements OnInit
     
     ngAfterViewInit() {
         // This prepares and return all necessary info needed for the code maintenance grid, check the method for parameters and return infos.
-        this.gridInfo = GenericCodeMaintenanceUtils.prepareDefaultCodeMaintenanceGrid<ApqRecord, ApqEscalationDomainEventTypes>(this.gridInfo, this.dataService, this.domain,
+        this.gridInfo = GenericCodeMaintenanceUtils.prepareDefaultCodeMaintenanceGrid<ApqRecord, ApqEscalationDomainEventTypes>(this.gridInfo, this.angularDataService, this.domain,
             this.codeMaintenanceListComponent.changeSelectedRow.bind(this.codeMaintenanceListComponent), 
             this.apqEscalationListService.getListGridColumns(this.vari[0]), 
             this.codeMaintenanceListComponent.navToTab.bind(this.codeMaintenanceListComponent));

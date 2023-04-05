@@ -89,7 +89,7 @@ export class RITraceability extends  ReceivingInspectionCommonController impleme
     }
 
     ngAfterViewInit(): void {
-        this.gridHelper = new GridHelper(this.dataService, this.riTraceabilityGridContainer, this.RIAddRemoveTraceabilityGridGenericNameSerialized, this.dataGrid.getGridInstance());
+        this.gridHelper = new GridHelper(this.angularDataService, this.riTraceabilityGridContainer, this.RIAddRemoveTraceabilityGridGenericNameSerialized, this.dataGrid.getGridInstance());
     }
 
     populateGridIfMultipleShipment() {  //Populate the grid with host number so quantity gets delivered to host correctly, If user want to split the qty within a host order number then it can be done in RI Result screen
@@ -145,7 +145,7 @@ export class RITraceability extends  ReceivingInspectionCommonController impleme
                         'receiverNum':  this.domain.modifiedRiIdentRec.riRecord.receiverNum,
                         'businessUnit': this.domain.modifiedRiIdentRec.riRecord.businessUnit
                     };
-                    promise = this.dataService.getRiTransactList(params).then(result => result.data).then(data => {
+                    promise = this.angularDataService.getRiTransactList(params).then(result => result.data).then(data => {
                         this.domain.modifiedRiIdentRec.transactList = data.riTransactList;
                         this.riTraceGridData = data.riTransactList;
                     });

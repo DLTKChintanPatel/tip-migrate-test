@@ -2015,7 +2015,7 @@ export class IpInspectComponent extends IpInspectCommonController  implements On
     //                 "ipRecordPkList": ipRecordPkList
     //             };
 
-    //             this.dataService.getIpOfflineInspectionDetailList(params).then( data =>{
+    //             this.angularDataService.getIpOfflineInspectionDetailList(params).then( data =>{
     //                 if ( data.data.message ) {
     //                     this.warningMessage = data.data.message;
     //                     angular.element( '#warningMess' ).modal( 'show' );

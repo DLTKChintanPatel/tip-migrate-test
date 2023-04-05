@@ -130,9 +130,9 @@ export class TcmTransactionOutComponent extends BaseComponentController implemen
     constructor(private tcmTransactionOutService: TcmTransactionOutService, 
         public domain: TcmTransactionOutDomain, 
         public tipSharedService: TipSharedService) {
-        super('tcmTransactionOut', tipSharedService.dataService, tipSharedService.uiRouter, domain, tipSharedService);
+        super('tcmTransactionOut', tipSharedService.angularDataService, tipSharedService.uiRouter, domain, tipSharedService);
         this.messageDialogBoxService = this.tipSharedService.messageDialogBoxService;
-        this.dataService = this.tipSharedService.angularDataService;
+        this.angularDataService = this.tipSharedService.angularDataService;
         this.uiRouter = this.tipSharedService.uiRouter;
         this.hideWorkOrderRefresh = true;
         this.islocateMaterialDisabled = true;
@@ -142,9 +142,9 @@ export class TcmTransactionOutComponent extends BaseComponentController implemen
         if (!this.vari) {
             this.initLanguage();
         }
-        this.workOrderMRUValues = this.dataService.getMRUList("workOrderMRU");
+        this.workOrderMRUValues = this.angularDataService.getMRUList("workOrderMRU");
         this.subscribeToEventQueueService(this.tipSharedService.appDomain, 'UPDATE_LANG', () => {
-            this.vari = this.dataService.returnLanguage();
+            this.vari = this.angularDataService.returnLanguage();
         });
 
         this.nextId = 1;
@@ -678,7 +678,7 @@ export class TcmTransactionOutComponent extends BaseComponentController implemen
                     }, 0);
                 } else if (this.currentRecord.transactionType == 'WorkOrder' && fieldName == 'workOrder') {
                     if (this.currentRecord.workOrder) {
-                        this.dataService.addMRUEntry('workOrderMRU', this.currentRecord.workOrder);
+                        this.angularDataService.addMRUEntry('workOrderMRU', this.currentRecord.workOrder);
                     }
                     this.reloadForWorkOrder();
                 }

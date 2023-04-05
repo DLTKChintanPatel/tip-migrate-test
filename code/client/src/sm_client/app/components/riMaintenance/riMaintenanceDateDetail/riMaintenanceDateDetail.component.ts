@@ -123,7 +123,7 @@ export class RiMaintenanceDateDetail extends RiMaintenanceCommonController imple
             this.initializeUILayout();
         });
         this.subscribeToEventQueueService(this.domain, 'LANGUAGE_READY', () => {
-            this.vari = this.dataService.returnLanguage();
+            this.vari = this.angularDataService.returnLanguage();
             this.activate();
         });
 

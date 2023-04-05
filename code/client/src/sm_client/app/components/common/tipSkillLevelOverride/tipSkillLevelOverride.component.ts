@@ -2,7 +2,7 @@
 import $log from 'hlog';
 import { OnInit, AfterViewInit, Component, ElementRef, Input, Output, ViewChild, EventEmitter } from '@angular/core';
 import { AngularDataService } from '../../../common/dataservice/angularDataService.service';
-import DataService from '../../../common/dataservice/dataService';
+import { AngularDataService } from '../../../common/dataservice/angularDataService.service';
 import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
 import { makeModalResizableAndDraggable, showModal, hideModal } from '../../../utils/htmlComponentUtils';
 import { TipGridConfig } from '../../tipBasicComponents/grid/grid.types';
@@ -31,7 +31,7 @@ export class TipSkillLevelOverrideComponent implements OnInit, AfterViewInit {
     skillLevelOverrideListGridConfig: TipGridConfig<any>;
     skillLevelOverrideAttachSettings?: TipAttachmentSettings;
     skillLevelOverrideGridDataSource: TipGridDataSource<any>;
-    dataService: DataService;
+    angularDataService: AngularDataService;
     angularDataService: AngularDataService;
     messageDialogBoxService: MessageDialogBoxService;
     vari: any[];
@@ -42,22 +42,22 @@ export class TipSkillLevelOverrideComponent implements OnInit, AfterViewInit {
     sn: number;
     enums: Enums;
 
-    constructor(tipSkillLevelOverrideService: TipSkillLevelOverrideService, dataService: DataService, messageDialogBoxService: MessageDialogBoxService, angularDataService: AngularDataService) {
-		this.dataService = dataService;
+    constructor(tipSkillLevelOverrideService: TipSkillLevelOverrideService, angularDataService: AngularDataService, messageDialogBoxService: MessageDialogBoxService, angularDataService: AngularDataService) {
+		this.angularDataService = angularDataService;
 		this.angularDataService = angularDataService;
 		this.messageDialogBoxService = messageDialogBoxService;
         this.tipSkillLevelOverrideService = tipSkillLevelOverrideService;
-        USER.set(this, dataService.getUser());
+        USER.set(this, angularDataService.getUser());
 
         this.skillLevelOverrideListGridContainer = GRID_CONTAINERS_GENERIC_NAMES.SKILL_LEVEL_OVERRIDE_LIST_GRID_CONTAINER;
         this.skillLevelOverrideGenericName = GRID_CONTAINERS_GENERIC_NAMES.SKILL_LEVEL_OVERRIDE_GENERIC_NAME;
 
         this.initAttachmentBars();
-        this.vari = this.dataService.languageObject;
+        this.vari = this.angularDataService.languageObject;
     }
 
     ngOnInit(): void {
-        this.userData = this.dataService.getUser().getUserData();
+        this.userData = this.angularDataService.getUser().getUserData();
     }
 
     ngAfterViewInit(): void {

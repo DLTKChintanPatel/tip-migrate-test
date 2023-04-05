@@ -24,7 +24,7 @@ class ApqTypeCommonController extends BaseComponentController {
 
     constructor(name: string, apqTypeService: ApqTypeService, apqTypeDomain: ApqTypeDomain, 
         uiRouter: UIRouter, tipSharedService: TipSharedService) {
-        super(name, tipSharedService.dataService, uiRouter, apqTypeDomain, tipSharedService);
+        super(name, tipSharedService.angularDataService, uiRouter, apqTypeDomain, tipSharedService);
         this.apqTypeService = apqTypeService;
         this.domain = apqTypeDomain;
         this.angularDataService = tipSharedService.angularDataService;

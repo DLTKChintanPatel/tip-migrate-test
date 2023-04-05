@@ -6,7 +6,7 @@ import $log from 'hlog';
 import lodash from 'lodash';
 import { map } from 'rxjs/operators';
 import { AngularDataService } from '../../../../../../common/dataservice/angularDataService.service';
-import DataService from '../../../../../../common/dataservice/dataService';
+import { AngularDataService } from '../../../../../../common/dataservice/angularDataService.service';
 import { TipSharedService } from '../../../../../../sharedTools/tipSharedService.service';
 import BaseComponentController from '../../../../../baseComponent.controller';
 import MessageDialogBoxService from '../../../../../messageDialogBox/messageDialogBox.service';
@@ -26,16 +26,16 @@ export class ItemMasterUiConfigComponent extends BaseComponentController impleme
     domain: AcSecurityGroupDomain;
     languageOptionClassName: string;
 
-    constructor(acSecurityGroupService : AcSecurityGroupService, dataService: DataService, acSecurityGroupDomain: AcSecurityGroupDomain, uiRouter: UIRouter, tipSharedService: TipSharedService, angularDataService: AngularDataService, itemmasteruiconfigdomain: ItemMasterUiConfigDomain){
-        super("acSecurityGroupItemMaster", dataService, uiRouter, acSecurityGroupDomain,  tipSharedService);
+    constructor(acSecurityGroupService : AcSecurityGroupService, angularDataService: AngularDataService, acSecurityGroupDomain: AcSecurityGroupDomain, uiRouter: UIRouter, tipSharedService: TipSharedService, angularDataService: AngularDataService, itemmasteruiconfigdomain: ItemMasterUiConfigDomain){
+        super("acSecurityGroupItemMaster", angularDataService, uiRouter, acSecurityGroupDomain,  tipSharedService);
         this.domain = acSecurityGroupDomain;
         this.acSecurityGroupDomain = acSecurityGroupDomain;
         this.itemmasteruiconfigdomain = itemmasteruiconfigdomain;
         this.angularDataService = angularDataService;
         // this.itemmasteruiconfigservice = itemmasteruiconfigservice;
-        this.dataService = dataService;
-        this.userData = this.dataService.getUser().getUserData();
-        this.vari = this.dataService.returnLanguage();
+        this.angularDataService = angularDataService;
+        this.userData = this.angularDataService.getUser().getUserData();
+        this.vari = this.angularDataService.returnLanguage();
         this.messageDialogBoxService = this.tipSharedService.messageDialogBoxService;
         this.itemmasteruiconfigdomain.securityGroupRecord = this.acSecurityGroupDomain.currentSelectedRecord;
         this.itemmasteruiconfigdomain.securityGroup = this.acSecurityGroupDomain.currentSelectedRecord.securityGroup;
@@ -229,7 +229,7 @@ export class ItemMasterUiConfigComponent extends BaseComponentController impleme
     //         "businessUnit": this.itemmasteruiconfigdomain.uiConfig.businessUnit,
     //         "typeCode":     this.itemmasteruiconfigdomain.uiConfig.typeCode,
     //     };
-    //     this.dataService.deleteUiConfig(params).then(data =>{
+    //     this.angularDataService.deleteUiConfig(params).then(data =>{
     //         if (data.data.message) {
     //             if (data.data.message == "NC_TYPE_NOT_FOUND") {
     //                 this.warningMessage = this.vari[0][data.data.message];
@@ -309,7 +309,7 @@ export class ItemMasterUiConfigComponent extends BaseComponentController impleme
     //         let params = {
     //             "businessUnit": this.itemmasteruiconfigdomain.uiConfig.businessUnit
     //         };
-    //         this.dataService.getNcProcessReportTypeRecordsList(params).then(data =>{
+    //         this.angularDataService.getNcProcessReportTypeRecordsList(params).then(data =>{
     //             if (data.data.message) {
     //                 this.warningMessage = data.data.message;
     //                 angular.element( "#parentWarningMess" ).modal( "show" );

@@ -7,7 +7,7 @@ import $log from 'hlog';
 import lodash from 'lodash';
 import { map } from 'rxjs/operators';
 import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
-import DataService from '../../../../common/dataservice/dataService';
+import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import { TipSharedService } from '../../../../sharedTools/tipSharedService.service';
 import { frmtDateToDate } from '../../../../utils/dateUtils';
 import { showModal, hideModal } from '../../../../utils/htmlComponentUtils';
@@ -41,8 +41,8 @@ export class AssetTransactionGridviewComponent extends BaseComponentController i
     routingListGridHelper: GridHelper;
     @ViewChild('routingListGridComponent') routingListGridComponent: GridComponent;
    
-    constructor(assetTransactionGridviewService: AssetTransactionGridviewService, dataService: DataService, assetTransactionDomain: AssetTransactionDomain, uiRouter: UIRouter, tipSharedService: TipSharedService, angularDataService: AngularDataService, assetTransactionService: AssetTransactionService, assetTransactionComponent: AssetTransactionComponent){
-        super("assetTransactiongridview", dataService, uiRouter, assetTransactionDomain,  tipSharedService);
+    constructor(assetTransactionGridviewService: AssetTransactionGridviewService, angularDataService: AngularDataService, assetTransactionDomain: AssetTransactionDomain, uiRouter: UIRouter, tipSharedService: TipSharedService, angularDataService: AngularDataService, assetTransactionService: AssetTransactionService, assetTransactionComponent: AssetTransactionComponent){
+        super("assetTransactiongridview", angularDataService, uiRouter, assetTransactionDomain,  tipSharedService);
         this.fromState = this.uiRouter.globals.params.fromState;
         this.assetTransactionGridViewService = assetTransactionGridviewService;
         this.assetTransactionservice = assetTransactionService;
@@ -100,7 +100,7 @@ export class AssetTransactionGridviewComponent extends BaseComponentController i
     }
   
     ngAfterViewInit(): void{
-        this.routingListGridHelper = new GridHelper(this.dataService, this.gridListContainer, this.gridListGenericName, this.routingListGridComponent.getGridInstance());
+        this.routingListGridHelper = new GridHelper(this.angularDataService, this.gridListContainer, this.gridListGenericName, this.routingListGridComponent.getGridInstance());
         this.gridListConfig = this.getListGridConfigs(this);
     }
 

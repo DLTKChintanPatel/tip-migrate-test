@@ -4,7 +4,7 @@ import $log from 'hlog';
 import lodash from 'lodash';
 import { ValueChangedEvent } from 'devextreme/ui/text_box';
 import { UIRouter } from '@uirouter/core';
-import DataService from 'src/sm_client/app/common/dataservice/dataService';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { DOMAIN_EVENT_TYPES, GRID_CONTAINERS_GENERIC_NAMES, MESSAGE_DIALOG_BOX } from 'src/sm_client/app/components/common/enums-angular';
 import MessageDialogBoxService from 'src/sm_client/app/components/messageDialogBox/messageDialogBox.service';
 import { GridComponent } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
@@ -51,14 +51,14 @@ export class ProgramToPlanApprovalRelationFormView extends BaseComponentControll
     programToPlanApprovalRelGridGenericName: GRID_CONTAINERS_GENERIC_NAMES;
     @ViewChild(LoginIdFindFormComponent) loginIdFindFormComponent: LoginIdFindFormComponent;
 
-    constructor(programToPlanApprovalRelationFormViewService: ProgramToPlanApprovalRelationFormViewService, dataService: DataService,
+    constructor(programToPlanApprovalRelationFormViewService: ProgramToPlanApprovalRelationFormViewService, angularDataService: AngularDataService,
         programToPlanApprovalRelationDomain: ProgramToPlanApprovalRelationDomain, messageDialogBoxService: MessageDialogBoxService,
         uiRouter: UIRouter, tipSharedService: TipSharedService) {
-        super("programToPlanApprovalRelationFormView", dataService, uiRouter, programToPlanApprovalRelationDomain, tipSharedService);
+        super("programToPlanApprovalRelationFormView", angularDataService, uiRouter, programToPlanApprovalRelationDomain, tipSharedService);
 
         this.programToPlanApprovalRelationFormViewService = programToPlanApprovalRelationFormViewService;
         this.domain = programToPlanApprovalRelationDomain;
-        this.dataService = tipSharedService.angularDataService;
+        this.angularDataService = tipSharedService.angularDataService;
         this.messageDialogBoxService = messageDialogBoxService;
         this.multiSelectFormViewFindForm = false;
         this.relationDataEdited = false;
@@ -89,7 +89,7 @@ export class ProgramToPlanApprovalRelationFormView extends BaseComponentControll
     }
 
     ngAfterViewInit() {
-        this.programToPlanApprovalRelGridHelper = new GridHelper(this.dataService, this.programToPlanApprovalRelGridContainer, 
+        this.programToPlanApprovalRelGridHelper = new GridHelper(this.angularDataService, this.programToPlanApprovalRelGridContainer, 
                 this.programToPlanApprovalRelGridGenericName, this.dataGrid.getGridInstance());
         this.loadGridConfigAndData();
     }

@@ -76,13 +76,13 @@ export class DeviceApproval extends TraceableConfigurationCommonController imple
         this.deviceApprHistGridContainer = "deviceApprHistGridContainer";
         this.deviceApprHistGridData = [];
         this.upperLevelIndex = 0;
-        this.partNumberMRUValues = this.dataService.getMRUList("partNumberMRU");
+        this.partNumberMRUValues = this.angularDataService.getMRUList("partNumberMRU");
         this.setWarningVisitedFlags();
 
         if ( !this.vari ) {
             
             this.subscribeToEventQueueService(this.domain, "LANGUAGE_READY", (event) => {
-                     this.vari = this.dataService.returnLanguage();
+                     this.vari = this.angularDataService.returnLanguage();
                 this.setApproveDeviceHistoryButtonLabel(this.deviceApproved);
             });
      

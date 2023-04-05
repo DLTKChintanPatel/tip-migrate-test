@@ -52,7 +52,7 @@ export class ApprGrpRelationOverviewComponent extends ApprovalGroupCommonControl
 
     onConstructor() {
    
-        this.userData = this.dataService.getUser().getUserData();
+        this.userData = this.angularDataService.getUser().getUserData();
         this.apprGrpRelationOverviewGridData = [];
         this.gridListContainer = 'gridListContainer';
         this.gridListGenericName = "gridListGeneric"

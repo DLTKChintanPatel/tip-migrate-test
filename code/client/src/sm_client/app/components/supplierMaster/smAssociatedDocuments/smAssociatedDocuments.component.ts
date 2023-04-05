@@ -159,8 +159,8 @@ export class SmAssociatedDocumentsComponent extends SupplierMasterCommonControll
     }
 
     ngAfterViewInit(): void {
-        this.smAssociatedDocumentsGridHelper = new GridHelper(this.dataService, this.smAssociatedDocumentsGridContainer, this.smAssociatedDocumentsGenericName, this.smAssociatedDocumentsGrid.getGridInstance());
-        this.smDocumentsSubmittalGridHelper = new GridHelper(this.dataService, this.smDocumentsSubmittalGridContainer, this.smDocumentsSubmittalGenericName, this.smDocumentsSubmittalGrid.getGridInstance());
+        this.smAssociatedDocumentsGridHelper = new GridHelper(this.angularDataService, this.smAssociatedDocumentsGridContainer, this.smAssociatedDocumentsGenericName, this.smAssociatedDocumentsGrid.getGridInstance());
+        this.smDocumentsSubmittalGridHelper = new GridHelper(this.angularDataService, this.smDocumentsSubmittalGridContainer, this.smDocumentsSubmittalGenericName, this.smDocumentsSubmittalGrid.getGridInstance());
         this.smAssociatedDocumentsGridConfig = this.getListGridConfig();
         this.smDocumentsSubmittalGridConfig = this.getDocumentsSubmittalListGridConfig();
     }

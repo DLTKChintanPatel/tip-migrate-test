@@ -1,6 +1,6 @@
 'use strict';
 import { Component, OnDestroy, OnInit, ViewChild, AfterViewInit } from '@angular/core';
-import DataService from '../../../../common/dataservice/dataService';
+import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import { AssetCategoryListService } from './assetCategoryList.service';
 import {AssetCategoryDomain, AssetCategoryDomainEventTypes} from '../assetCategory.domain';
 import {UIRouter} from '@uirouter/angular';
@@ -19,15 +19,15 @@ import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService
 export class AssetCategoryList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
     assetCategoryListService: AssetCategoryListService;
     domain: AssetCategoryDomain;
-    dataService: DataService;
+    angularDataService: AngularDataService;
     vari: any[];
     gridInfo: CodeMaintenanceGridInfo<GtCategoryResponseDTO> = {};
     @ViewChild(GenericCodeMaintenanceListComponent) codeMaintenanceListComponent: GenericCodeMaintenanceListComponent;
 
-    constructor(assetCategoryListService: AssetCategoryListService, dataService: DataService,
+    constructor(assetCategoryListService: AssetCategoryListService, angularDataService: AngularDataService,
         assetCategoryDomain: AssetCategoryDomain, 
         uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("assetCategoryList", dataService, uiRouter, assetCategoryDomain, tipSharedService);
+        super("assetCategoryList", angularDataService, uiRouter, assetCategoryDomain, tipSharedService);
 
         this.assetCategoryListService = assetCategoryListService;
 
@@ -35,9 +35,9 @@ export class AssetCategoryList extends BaseComponentController implements OnInit
         this.gridInfo.gridGenericName = GRID_CONTAINERS_GENERIC_NAMES.ASSET_CATEGORY_LIST_GENERIC_NAME;
 
         this.domain = assetCategoryDomain;
-        this.dataService = dataService;
+        this.angularDataService = angularDataService;
 
-        this.vari = this.dataService.languageObject;
+        this.vari = this.angularDataService.languageObject;
     }
     
     ngOnInit(): void {
@@ -46,7 +46,7 @@ export class AssetCategoryList extends BaseComponentController implements OnInit
     
     ngAfterViewInit() {
         // This prepares and return all necessary info needed for the code maintenance grid, check the method for parameters and return infos.
-        this.gridInfo = GenericCodeMaintenanceUtils.prepareDefaultCodeMaintenanceGrid<GtCategoryResponseDTO, AssetCategoryDomainEventTypes>(this.gridInfo, this.dataService, this.domain,
+        this.gridInfo = GenericCodeMaintenanceUtils.prepareDefaultCodeMaintenanceGrid<GtCategoryResponseDTO, AssetCategoryDomainEventTypes>(this.gridInfo, this.angularDataService, this.domain,
             this.codeMaintenanceListComponent.changeSelectedRow.bind(this.codeMaintenanceListComponent), 
             this.assetCategoryListService.getListGridColumns(this.vari[0]), 
             this.codeMaintenanceListComponent.navToTab.bind(this.codeMaintenanceListComponent));

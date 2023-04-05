@@ -5,7 +5,7 @@ import $log from 'hlog';
 import lodash from 'lodash';
 import { Component, OnDestroy, OnInit, ViewChild, AfterViewInit } from '@angular/core';
 import { UIRouter } from '@uirouter/angular';
-import DataService from '../../../../../../common/dataservice/dataService';
+import { AngularDataService } from '../../../../../../common/dataservice/angularDataService.service';
 import MessageDialogBoxService from '../../../../../messageDialogBox/messageDialogBox.service';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { GridComponent } from '../../../../../tipBasicComponents/grid/grid.component';
@@ -33,7 +33,7 @@ export class ApqTypeList extends ApqTypeCommonController implements OnInit, OnDe
     domain: ApqTypeDomain;
     apqTypeListCurrentGridConfig: TipGridConfig<any>;
     apqTypeGridHelper: GridHelper;
-    dataService: DataService;
+    angularDataService: AngularDataService;
     uiRouter: UIRouter;
     vari: any[];
     userData: any;
@@ -44,14 +44,14 @@ export class ApqTypeList extends ApqTypeCommonController implements OnInit, OnDe
         apqTypeDomain: ApqTypeDomain, apqTypeService: ApqTypeService, uiRouter : UIRouter, tipSharedService: TipSharedService) {
         super("apqTypeList", apqTypeService, apqTypeDomain, uiRouter, tipSharedService);
         this.apqTypeListService = apqTypeListService;
-        this.dataService = tipSharedService.dataService;
+        this.angularDataService = tipSharedService.angularDataService;
         this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
         
     }
 
     ngOnInit(): void {
         super.onInit();
-        this.userData = this.dataService.getUser().getUserData();
+        this.userData = this.angularDataService.getUser().getUserData();
         this.apqTypeListGridContainer = this.enums.APQ_TYPE_LIST_GRID_CONTAINER;
         this.apqTypeListGenericName = this.enums.APQ_TYPE_LIST_GRID_GENERIC_NAME;
         
@@ -68,7 +68,7 @@ export class ApqTypeList extends ApqTypeCommonController implements OnInit, OnDe
     
     ngAfterViewInit() {
         this.domain.dataGrid = this.dataGrid;
-        this.apqTypeGridHelper = new GridHelper(this.dataService, this.apqTypeListGridContainer, this.apqTypeListGenericName, this.dataGrid.getGridInstance());
+        this.apqTypeGridHelper = new GridHelper(this.angularDataService, this.apqTypeListGridContainer, this.apqTypeListGenericName, this.dataGrid.getGridInstance());
         this.domain.apqTypeGridDataSource = new TipGridDataSource(
             this.domain.getOriginalGridData.bind(this.domain),
             this.domain.getCurrentApqTypeGridResults.bind(this.domain),

@@ -179,8 +179,8 @@ export class SmPartCertificationComponent extends SupplierMasterCommonController
     }
 
     ngAfterViewInit(): void {
-        this.smPartCertificationGridHelper = new GridHelper(this.dataService, this.smPartCertificationGridContainer, this.smPartCertificationGenericName, this.smPartCertificationGrid.getGridInstance());
-        this.partListGridHelper = new GridHelper(this.dataService, this.partListGridContainer, this.partListGenericName, this.partListGrid.getGridInstance());
+        this.smPartCertificationGridHelper = new GridHelper(this.angularDataService, this.smPartCertificationGridContainer, this.smPartCertificationGenericName, this.smPartCertificationGrid.getGridInstance());
+        this.partListGridHelper = new GridHelper(this.angularDataService, this.partListGridContainer, this.partListGenericName, this.partListGrid.getGridInstance());
         this.setEditorConfig();
         this.loadData().then(() => {
             this.smPartCertificationGridConfig = this.getPartCertGridConfig();

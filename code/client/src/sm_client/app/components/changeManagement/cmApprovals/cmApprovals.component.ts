@@ -98,7 +98,7 @@ export class CmApprovalsComponent extends ChangemanagementCommonController imple
     }
 
     ngAfterViewInit(): void {
-        this.cmApprovalsGridHelper = new GridHelper(this.dataService, this.cmApprovalsGridContainer, this.cmApprovalsGridGenericName, this.cmApprovalsGrid.getGridInstance());
+        this.cmApprovalsGridHelper = new GridHelper(this.angularDataService, this.cmApprovalsGridContainer, this.cmApprovalsGridGenericName, this.cmApprovalsGrid.getGridInstance());
         this.cmApprovalsGridConfig = this.getApprovalsGridConfig();
         this.setEditorConfigForComments(this.instructionsMemo);
         this.setEditorConfigForComments(this.instructionsMemoForModal);

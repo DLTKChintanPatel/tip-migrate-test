@@ -142,7 +142,7 @@ export class SmRatingHistoryComponent extends SupplierMasterCommonController imp
     }
 
     ngAfterViewInit(): void {
-        this.smRatingHistoryGridHelper = new GridHelper(this.dataService, this.smRatingHistoryGridContainer, this.smRatingHistGenericName, this.smRatingHistoryGrid.getGridInstance());
+        this.smRatingHistoryGridHelper = new GridHelper(this.angularDataService, this.smRatingHistoryGridContainer, this.smRatingHistGenericName, this.smRatingHistoryGrid.getGridInstance());
         this.smRatingHistoryGridConfig = this.getRatingHistoryGridConfig();
         this.loadRatingHistoryGrid();
 

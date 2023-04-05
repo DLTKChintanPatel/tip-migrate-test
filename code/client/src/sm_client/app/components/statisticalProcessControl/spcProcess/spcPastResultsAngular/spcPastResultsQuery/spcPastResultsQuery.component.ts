@@ -5,7 +5,7 @@ import { UIRouter } from '@uirouter/core';
 import $log from 'hlog';
 import lodash from 'lodash';
 import { AngularDataService } from '../../../../../common/dataservice/angularDataService.service';
-import DataService from '../../../../../common/dataservice/dataService';
+import { AngularDataService } from '../../../../../common/dataservice/angularDataService.service';
 import { TipSharedService } from '../../../../../sharedTools/tipSharedService.service';
 import { dateToFrmtDate } from '../../../../../utils/dateUtils';
 import { hideModal, showModal } from '../../../../../utils/htmlComponentUtils';
@@ -30,7 +30,7 @@ export class SpcPastResultsQueryComponent extends BaseComponentController implem
     spcPastResultsQueryService: SpcPastResultsQueryService;
     angularDataService: AngularDataService;
     domain: SpcPastResultsDomain;
-    dataService: DataService;
+    angularDataService: AngularDataService;
     partNumberMRUValues: string[];
     workOrderMRUValues: any;
     workCenterMRUValues: string[];
@@ -46,17 +46,17 @@ export class SpcPastResultsQueryComponent extends BaseComponentController implem
     opFindParams: any;
 
     
-    constructor(spcPastResultsQueryService : SpcPastResultsQueryService, dataService: DataService, spcPastResultsDomain: SpcPastResultsDomain, uiRouter: UIRouter, tipSharedService: TipSharedService, angularDataService: AngularDataService){
-        super("spcPastResultsQuery", dataService, uiRouter, spcPastResultsDomain,  tipSharedService);
+    constructor(spcPastResultsQueryService : SpcPastResultsQueryService, angularDataService: AngularDataService, spcPastResultsDomain: SpcPastResultsDomain, uiRouter: UIRouter, tipSharedService: TipSharedService, angularDataService: AngularDataService){
+        super("spcPastResultsQuery", angularDataService, uiRouter, spcPastResultsDomain,  tipSharedService);
         this.spcPastResultsQueryService = spcPastResultsQueryService;
         this.angularDataService = angularDataService;
         this.domain = spcPastResultsDomain;
-        this.dataService = dataService;
+        this.angularDataService = angularDataService;
         this.tipSharedService = tipSharedService;
         this.messageDialogBoxService = this.tipSharedService.messageDialogBoxService;
-        this.partNumberMRUValues = this.dataService.getMRUList("partNumberMRU");
-        this.workOrderMRUValues = this.dataService.getMRUList("workOrderMRU");
-        this.workCenterMRUValues = this.dataService.getMRUList("workCenterMRU");
+        this.partNumberMRUValues = this.angularDataService.getMRUList("partNumberMRU");
+        this.workOrderMRUValues = this.angularDataService.getMRUList("workOrderMRU");
+        this.workCenterMRUValues = this.angularDataService.getMRUList("workCenterMRU");
         let self = this;
     }
 
@@ -78,13 +78,13 @@ export class SpcPastResultsQueryComponent extends BaseComponentController implem
     query() {
         $log.info( 'query' );
         if (this.domain.query.workOrder) {
-            this.dataService.addMRUEntry('workOrderMRU', this.domain.query.workOrder);
+            this.angularDataService.addMRUEntry('workOrderMRU', this.domain.query.workOrder);
         }
         if (this.domain.query.partNumber) {
-            this.dataService.addMRUEntry('partNumberMRU', this.domain.query.partNumber);
+            this.angularDataService.addMRUEntry('partNumberMRU', this.domain.query.partNumber);
         }
         if (this.domain.query.workCenter) {
-            this.dataService.addMRUEntry('workCenterMRU', this.domain.query.workCenter);
+            this.angularDataService.addMRUEntry('workCenterMRU', this.domain.query.workCenter);
         }
         let params = lodash.cloneDeep(this.domain.query);
         params.businessUnit = this.userData.businessUnit;

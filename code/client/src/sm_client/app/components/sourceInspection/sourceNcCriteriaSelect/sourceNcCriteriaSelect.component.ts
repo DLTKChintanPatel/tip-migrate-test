@@ -108,7 +108,7 @@ export class SourceNcCriteriaSelectComponent extends SourceInspectionCommonContr
         } else {
            
             this.subscribeToEventQueueService(this.tipSharedService.appDomain, 'LANGUAGE_READY', () => {
-                this.vari = this.dataService.returnLanguage();
+                this.vari = this.angularDataService.returnLanguage();
                 this.gridConfiguration = this.getGridConfiguration();
             });
         }
@@ -340,7 +340,7 @@ export class SourceNcCriteriaSelectComponent extends SourceInspectionCommonContr
             this.entryStateParams.saveInspectionRowRequestDTO.isCriteriaRowSaving = false;
             this.entryStateParams.saveInspectionRowRequestDTO.isSaving = true;
             this.entryStateParams.saveInspectionRowRequestDTO.isCompleting = true;
-            this.dataService.saveInspection(this.entryStateParams.saveInspectionRowRequestDTO, true);  //Don't wait for this to finish.
+            this.angularDataService.saveInspection(this.entryStateParams.saveInspectionRowRequestDTO, true);  //Don't wait for this to finish.
         }
         let serials = [];
         this.selectedCriteria.forEach(row =>{
@@ -451,7 +451,7 @@ export class SourceNcCriteriaSelectComponent extends SourceInspectionCommonContr
         };
         
         if (this.processMode == "update") {
-        //   super.updateNC(defects, traceableElements, nonconformanceListDto, this.ncStatus, this.ncNumber, this.siRecordData.businessUnit, this.dataService.getUser().getLoginId(), this.siRecordData.ipsn, this.entryStateParams);  // During migration we did not find this method.
+        //   super.updateNC(defects, traceableElements, nonconformanceListDto, this.ncStatus, this.ncNumber, this.siRecordData.businessUnit, this.angularDataService.getUser().getLoginId(), this.siRecordData.ipsn, this.entryStateParams);  // During migration we did not find this method.
         } else {
             this.createNc();
            
@@ -651,7 +651,7 @@ export class SourceNcCriteriaSelectComponent extends SourceInspectionCommonContr
                                 this.warningMessage = ncData.message;
                                 this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                             } else {
-                                this.dataService.setNcData(ncData);
+                                this.angularDataService.setNcData(ncData);
                                 this.ncRecord = ncData.ncRecord;
                                 this.tipSharedService.uiRouter.stateService.go('app.nonconformance.ncdiscrepancy');
                             }

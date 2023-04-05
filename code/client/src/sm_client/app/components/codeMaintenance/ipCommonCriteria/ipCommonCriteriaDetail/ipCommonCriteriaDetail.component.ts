@@ -1,7 +1,7 @@
 import { Component, OnInit, OnDestroy, ViewChild } from "@angular/core";
 import { UIRouter } from "@uirouter/core";
 import lodash from "lodash";
-import DataService from "src/sm_client/app/common/dataservice/dataService";
+import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
 import { LazyLoadedChildHelper } from "src/sm_client/app/sharedTools/LazyLoadedChildHelper";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import { hideModal, showModal } from "src/sm_client/app/utils/htmlComponentUtils";
@@ -147,9 +147,9 @@ export class IpCommonCriteriaDetail extends IpCommonCriteriaController implement
         this.infoDrillDown.componentSetter(element);
     }
 
-    constructor(ipCommonCriteriaDetailService: IpCommonCriteriaDetailService, dataService: DataService,
+    constructor(ipCommonCriteriaDetailService: IpCommonCriteriaDetailService, angularDataService: AngularDataService,
         uiRouter: UIRouter, ipCommonCriteriaDomain: IpCommonCriteriaDomain, tipSharedService: TipSharedService, ipCommonCriteriaService: IpCommonCriteriaService) {
-        super("ipCommonCriteriaDetail", dataService, uiRouter, ipCommonCriteriaDomain, tipSharedService, ipCommonCriteriaService); 
+        super("ipCommonCriteriaDetail", angularDataService, uiRouter, ipCommonCriteriaDomain, tipSharedService, ipCommonCriteriaService); 
 
         this.ipCommonCriteriaDetailService  = ipCommonCriteriaDetailService;
         this.ipCommonCriteriaDomain = ipCommonCriteriaDomain;
@@ -214,13 +214,13 @@ export class IpCommonCriteriaDetail extends IpCommonCriteriaController implement
     }
 
     ngAfterViewInit() {
-        this.ipCommonCritHistGridHelper = new GridHelper(this.dataService, this.ipCommonCriteriaHistoryListGridContainer, this.ipCommonCriteriaHistoryListGenericName, this.ipCommonCritHistDataGrid.getGridInstance());
+        this.ipCommonCritHistGridHelper = new GridHelper(this.angularDataService, this.ipCommonCriteriaHistoryListGridContainer, this.ipCommonCriteriaHistoryListGenericName, this.ipCommonCritHistDataGrid.getGridInstance());
         this.ipCommonCriteriaHistoryListGridConfig = this.listGetGridConfig();
 
-        this.requiredToolsGridHelper = new GridHelper(this.dataService, this.requiredToolsGridContainer, this.requiredToolsGenericName, this.requiredToolsDataGrid.getGridInstance());
+        this.requiredToolsGridHelper = new GridHelper(this.angularDataService, this.requiredToolsGridContainer, this.requiredToolsGenericName, this.requiredToolsDataGrid.getGridInstance());
         this.requiredToolsGridConfig = this.requiredToolsListGridConfig();
 
-        this.customDataCalcGridHelper = new GridHelper(this.dataService, this.customDataCalcGridContainer, this.customDataCalcGridGenericName, this.customDataCalcDataGrid.getGridInstance());
+        this.customDataCalcGridHelper = new GridHelper(this.angularDataService, this.customDataCalcGridContainer, this.customDataCalcGridGenericName, this.customDataCalcDataGrid.getGridInstance());
         this.customDataCalcGridConfig = this.getCustomDataCalcGridConfig();
 
         this.initAttachmentBars();

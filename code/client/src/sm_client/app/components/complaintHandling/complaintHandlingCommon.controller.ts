@@ -96,7 +96,7 @@ export class ComplaintHandlingCommonController extends BaseComponentController {
 
     constructor(public name: string, public domain: ComplaintHandlingDomain, public tipSharedService: TipSharedService, public notificationService: NotificationService, 
         public complainthandlingservice: ComplaintHandlingService, public chTypeDomain: ChTypeDomain) {
-            super(name, tipSharedService.dataService, tipSharedService.uiRouter, domain, tipSharedService);
+            super(name, tipSharedService.angularDataService, tipSharedService.uiRouter, domain, tipSharedService);
             this.stateInfoService = tipSharedService.stateInfoService;
             this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
     }
@@ -774,7 +774,7 @@ export class ComplaintHandlingCommonController extends BaseComponentController {
     //         "businessUnit": this.userData.businessUnit
     //     };
        
-    //     return this.dataService.saveUpdateChType(params).then(data => {
+    //     return this.angularDataService.saveUpdateChType(params).then(data => {
     //         if (data.data.message) {
     //             this.messageDialogBoxService.show(this.getVariMessage(data.data.message), MESSAGE_DIALOG_BOX.OK);
     //             return false;
@@ -1258,7 +1258,7 @@ export class ComplaintHandlingCommonController extends BaseComponentController {
         if (element.elementType == 'datetimewithstamp') {
             if (!element.dataSource[element.bindValue]) {
                 //Stamp
-                this.dataService.getCurrentDBTime().then(result => {
+                this.angularDataService.getCurrentDBTime().then(result => {
                     element.dataSource[element.bindValue] = frmtDateToDate(result.data.currentDate, true);
                     this.domain.dispatchEvent("CUSTOM_DATE_TIME_MODIFIED");
                 });

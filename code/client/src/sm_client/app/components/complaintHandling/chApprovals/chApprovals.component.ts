@@ -132,7 +132,7 @@ export class ChApprovalsComponent extends ComplaintHandlingCommonController impl
 
         let self = this;
         this.subscribeToEventQueueService(this.tipSharedService.appDomain, 'LANGUAGE_READY', ()=> {
-            self.vari = self.tipSharedService.dataService.returnLanguage();
+            self.vari = self.tipSharedService.angularDataService.returnLanguage();
             self.chApprovalsGridConfig = self.getApprovalsGridConfig();
         });
 

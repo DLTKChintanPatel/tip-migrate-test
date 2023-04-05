@@ -24,7 +24,7 @@ class CaTypeCommonController extends BaseComponentController {
 
     constructor(name: string, caTypeService: CaTypeService, caTypeDomain: CaTypeDomain, 
         uiRouter: UIRouter, tipSharedService: TipSharedService) {
-        super(name, tipSharedService.dataService, uiRouter, caTypeDomain, tipSharedService);
+        super(name, tipSharedService.angularDataService, uiRouter, caTypeDomain, tipSharedService);
         this.caTypeService = caTypeService;
         this.domain = caTypeDomain;
         this.angularDataService = tipSharedService.angularDataService;

@@ -4,7 +4,7 @@ import {WorkShiftCommonController} from "./workShiftCommon.controller";
 import {Component, Inject, OnDestroy, OnInit} from "@angular/core";
 import {WorkShiftService} from "./workShift.service";
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import DataService from "../../../common/dataservice/dataService";
+import { AngularDataService } from "../../../common/dataservice/angularDataService.service";
 import {UIRouter} from "@uirouter/angular";
 import lodash from 'lodash';
 import {WorkShiftDomain} from "./workShift.domain";
@@ -18,20 +18,20 @@ import {WorkShiftUpdateRequestDTO} from "../../../common/dataservice/dto/workShi
 
 export class WorkShift extends WorkShiftCommonController implements OnInit, OnDestroy{
 	workShiftService: WorkShiftService;
-    dataService: DataService;
+    angularDataService: AngularDataService;
     domain: WorkShiftDomain;
     messageDialogBoxService: MessageDialogBoxService;
     vari: any[];
 	// showTest: boolean;
-	constructor(workShiftService : WorkShiftService, dataService: DataService, uiRouter : UIRouter,
+	constructor(workShiftService : WorkShiftService, angularDataService: AngularDataService, uiRouter : UIRouter,
 			tipSharedService: TipSharedService, workShiftDomain: WorkShiftDomain, messageDialogBoxService: MessageDialogBoxService) {
-		super('workShift', dataService, uiRouter, workShiftDomain, messageDialogBoxService, tipSharedService);
+		super('workShift', angularDataService, uiRouter, workShiftDomain, messageDialogBoxService, tipSharedService);
         this.workShiftService = workShiftService;
-        this.dataService = dataService;
+        this.angularDataService = angularDataService;
 		this.domain = workShiftDomain;
         this.messageDialogBoxService = messageDialogBoxService;
-        this.userData = this.dataService.getUser().getUserData();
-        this.vari = this.dataService.returnLanguage();
+        this.userData = this.angularDataService.getUser().getUserData();
+        this.vari = this.angularDataService.returnLanguage();
         console.log("WorkShift:", this);
 
 		if (!tipSharedService.stateInfoService.getPreviousState().includes("app.codemaintenance.workshift")) {
@@ -204,7 +204,7 @@ export class WorkShift extends WorkShiftCommonController implements OnInit, OnDe
     //     angular.element("#testConversion").modal("hide");
     //     let params = {};
     //     params.filePath = this.filePath;
-    //     this.dataService.testConversion(params).then( result => {
+    //     this.angularDataService.testConversion(params).then( result => {
     //         let data = result.data;
     //         if (data.message) {
     //             this.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);

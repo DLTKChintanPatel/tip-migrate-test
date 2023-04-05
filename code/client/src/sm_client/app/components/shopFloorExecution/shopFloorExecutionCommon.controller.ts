@@ -284,7 +284,7 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
     
     constructor(public name: string, public domain: ShopFloorExecutionDomain, public tipSharedService: TipSharedService, 
         public shopFloorExecutionService: ShopFloorExecutionService) {
-        super(name, tipSharedService.dataService, tipSharedService.uiRouter, domain, tipSharedService);
+        super(name, tipSharedService.angularDataService, tipSharedService.uiRouter, domain, tipSharedService);
             this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
             this.angularDataService = tipSharedService.angularDataService;
     }
@@ -8045,7 +8045,7 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
             "savingTimeout": 5000,
             "type":          'custom',
             "customLoad":   () => {
-                return this.dataService.getGridLayout(this.getUser(), this.pieceLevelElementsConfigGenericName, null);
+                return this.angularDataService.getGridLayout(this.getUser(), this.pieceLevelElementsConfigGenericName, null);
             }
         };
         gridConfig['filterRow'] = {

@@ -2,7 +2,7 @@ import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from "@angular
 import { UIRouter } from "@uirouter/core";
 import lodash from "lodash";
 import $log from 'hlog';
-import DataService from "../../common/dataservice/dataService";
+import { AngularDataService } from "../../common/dataservice/angularDataService.service";
 import { NotificationService } from "../../common/notification/notification.svc";
 import { TipSharedService } from "../../sharedTools/tipSharedService.service";
 import { hideModal, showModal } from "../../utils/htmlComponentUtils";
@@ -103,11 +103,11 @@ export class AdvProductQualityComponent extends AdvProductQualityCommonControlle
         parentType?: any;
     } = {}
     thisContext: any;
-    constructor(public dataService: DataService, public uiRouter: UIRouter,
+    constructor(public angularDataService: AngularDataService, public uiRouter: UIRouter,
         public domain: AdvProductQualityDomain, public tipSharedService: TipSharedService,
         public notificationService: NotificationService,
         public advProductQualityService: AdvProductQualityService) {
-        super('advproductquality', dataService, uiRouter, domain, tipSharedService, notificationService, advProductQualityService);
+        super('advproductquality', angularDataService, uiRouter, domain, tipSharedService, notificationService, advProductQualityService);
         this.thisContext = this;
         this.domain.setUserData(this.userData);
         this.nextTaskAfterApprovalGroupFindFormClickOk = ""; // this property defines the next task to be done after createApqApprovalGroup method called in this class
@@ -137,7 +137,7 @@ export class AdvProductQualityComponent extends AdvProductQualityCommonControlle
     }
 
     ngAfterViewInit(): void {
-        this.apqTypeListGridHelper = new GridHelper(this.dataService, this.apqTypeListGridContainer, this.apqTypeListConfigGenericName, this.apqTypeGrid.getGridInstance())
+        this.apqTypeListGridHelper = new GridHelper(this.angularDataService, this.apqTypeListGridContainer, this.apqTypeListConfigGenericName, this.apqTypeGrid.getGridInstance())
         this.apqTypeListGridConfig = this.getApqTypeListGrid();
         this.setEditorConfigDocRev()
     }

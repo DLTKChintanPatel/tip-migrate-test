@@ -2,7 +2,7 @@
 'use strict';
 import { Component, OnInit, OnDestroy, Inject, ViewChild} from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import DataService from '../../../../common/dataservice/dataService';
+import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import {UIRouter} from '@uirouter/angular';
 import { AssetRepairQueryService } from './assetRepairQuery.service';
 import { AssetRepairDomain } from '../assetRepair.domain';
@@ -28,7 +28,7 @@ import { triStateCheckBoxToggled, prepareCheckboxParams } from '../../../../../.
 
 export class AssetRepairQuery extends BaseComponentController implements OnInit, OnDestroy {
     assetRepairQueryService: AssetRepairQueryService;
-    dataService: DataService;
+    angularDataService: AngularDataService;
     vari: any[];
     domain: AssetRepairDomain;
     messageDialogBoxService: MessageDialogBoxService;
@@ -43,9 +43,9 @@ export class AssetRepairQuery extends BaseComponentController implements OnInit,
     @ViewChild(CategoryCodeFindFormComponent) categoryFindFormComponent: CategoryCodeFindFormComponent;
     @ViewChild(PoNumberFindFormComponent) poNumberFindForm: PoNumberFindFormComponent;
     
-    constructor(assetRepairQueryService: AssetRepairQueryService, dataService: DataService, assetRepairDomain: AssetRepairDomain, 
+    constructor(assetRepairQueryService: AssetRepairQueryService, angularDataService: AngularDataService, assetRepairDomain: AssetRepairDomain, 
         messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("assetRepairQuery", dataService, uiRouter, assetRepairDomain, tipSharedService);
+        super("assetRepairQuery", angularDataService, uiRouter, assetRepairDomain, tipSharedService);
         this.assetRepairQueryService = assetRepairQueryService;
         this.domain = assetRepairDomain;
         this.messageDialogBoxService = messageDialogBoxService;
@@ -58,7 +58,7 @@ export class AssetRepairQuery extends BaseComponentController implements OnInit,
             console.log( 'recordChanged' );
         });
 
-        this.workOrderMRUValues = this.dataService.getMRUList("workOrderMRU");
+        this.workOrderMRUValues = this.angularDataService.getMRUList("workOrderMRU");
     }
 
     ngOnDestroy(): void {
@@ -146,7 +146,7 @@ export class AssetRepairQuery extends BaseComponentController implements OnInit,
     queryData() {
         console.log( 'queryData' );
         if (this.domain.queryData.workOrder) {
-            this.dataService.addMRUEntry('workOrderMRU', this.domain.queryData.workOrder);
+            this.angularDataService.addMRUEntry('workOrderMRU', this.domain.queryData.workOrder);
         }
         let repairStartDate = dateToFrmtDate(this.domain.queryData.repairStartDate);
         let repairEndDate = dateToFrmtDate(this.domain.queryData.repairEndDate);

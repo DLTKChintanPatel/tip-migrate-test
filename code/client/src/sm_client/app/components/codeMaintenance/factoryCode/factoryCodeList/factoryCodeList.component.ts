@@ -6,7 +6,7 @@ import { TipGridConfig } from '../../../tipBasicComponents/grid/grid.types';
 import { AfterViewInit, Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { FactoryCodeListService } from './factoryCodeList.service';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import DataService from '../../../../common/dataservice/dataService';
+import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import {FactoryCodeDomain} from '../factoryCode.domain';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import { UIRouter } from '@uirouter/core';
@@ -22,7 +22,7 @@ import { GRID_CONTAINERS_GENERIC_NAMES } from '../../../common/enums-angular';
 
 export class FactoryCodeList extends FactoryCodeCommonController implements OnInit, OnDestroy, AfterViewInit {
     factoryCodeListService: FactoryCodeListService;
-    dataService: DataService;
+    angularDataService: AngularDataService;
     domain: FactoryCodeDomain;
     messageDialogBoxService: MessageDialogBoxService;
     uiRouter: UIRouter;
@@ -34,17 +34,17 @@ export class FactoryCodeList extends FactoryCodeCommonController implements OnIn
     factoryCodeGridDataSource: TipGridDataSource<any>;
     factoryCodeGridHelper: GridHelper;
     @ViewChild(GridComponent) dataGrid: GridComponent;
-    constructor(factoryCodeListService: FactoryCodeListService, dataService: DataService,
+    constructor(factoryCodeListService: FactoryCodeListService, angularDataService: AngularDataService,
         factoryCodeDomain: FactoryCodeDomain, messageDialogBoxService: MessageDialogBoxService,
         uiRouter: UIRouter, tipSharedService: TipSharedService) {
-        super('factoryCodeList', dataService, uiRouter, factoryCodeDomain, tipSharedService);
+        super('factoryCodeList', angularDataService, uiRouter, factoryCodeDomain, tipSharedService);
         
         this.factoryCodeListService = factoryCodeListService;
-        this.dataService = dataService;
+        this.angularDataService = angularDataService;
         this.domain = factoryCodeDomain;
         this.messageDialogBoxService = messageDialogBoxService;
         this.uiRouter = uiRouter;
-        this.vari = this.dataService.languageObject;
+        this.vari = this.angularDataService.languageObject;
 
         this.factoryCodeGridContainer = GRID_CONTAINERS_GENERIC_NAMES.FACTORY_CODE_GRID_CONTAINER;
         this.factoryCodeGridGenericName = GRID_CONTAINERS_GENERIC_NAMES.FACTORY_CODE_GRID_GENERIC_NAME;
@@ -66,7 +66,7 @@ export class FactoryCodeList extends FactoryCodeCommonController implements OnIn
 
     ngAfterViewInit(): void {
         this.domain.dataGrid = this.dataGrid;
-        this.factoryCodeGridHelper = new GridHelper(this.dataService, this.factoryCodeGridContainer, this.factoryCodeGridGenericName, this.dataGrid.getGridInstance());
+        this.factoryCodeGridHelper = new GridHelper(this.angularDataService, this.factoryCodeGridContainer, this.factoryCodeGridGenericName, this.dataGrid.getGridInstance());
         this.factoryCodeGridDataSource = new TipGridDataSource(
             this.domain.getOriginalGridData.bind(this.domain),
             this.domain.getCurrentFactoryCodeGridResults.bind(this.domain),

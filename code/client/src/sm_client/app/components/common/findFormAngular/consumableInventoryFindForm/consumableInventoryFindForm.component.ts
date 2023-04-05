@@ -1,7 +1,7 @@
 import { Component, EventEmitter, Input, OnInit, Output, ViewChild } from '@angular/core';
 import { TipGridColumn } from '../../../tipBasicComponents/grid/grid.types';
 import { FindFormGridUtils } from '../genericFindForm/findFormGrid/findFormGrid.utils';
-import DataService from '../../../../common/dataservice/dataService';
+import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import Enums from '../../enums';
 import { FindFormGridInfo } from '../genericFindForm/findForm.types';
@@ -22,7 +22,7 @@ export class ConsumableInventoryFindFormComponent implements OnInit {
     @Output() onOkClicked= new EventEmitter<GtInventory[]>();
     multiSelect: boolean = false;
     findFormData: FindFormDataType;
-    dataService: DataService;
+    angularDataService: AngularDataService;
     angularDataService: AngularDataService;
     userData: any;
     messageDialogBoxService: MessageDialogBoxService;
@@ -32,17 +32,17 @@ export class ConsumableInventoryFindFormComponent implements OnInit {
 
     qtyOnHandGreaterThanZero: boolean;
     consumableInventoryMRUList: string[];
-	constructor(dataService: DataService, messageDialogBoxService: MessageDialogBoxService, angularDataService: AngularDataService) {
+	constructor(angularDataService: AngularDataService, messageDialogBoxService: MessageDialogBoxService, angularDataService: AngularDataService) {
 		this.findFormData = {}
-        this.dataService = dataService;
-        this.userData = dataService.getUser().getUserData();
+        this.angularDataService = angularDataService;
+        this.userData = angularDataService.getUser().getUserData();
         this.messageDialogBoxService = messageDialogBoxService;
         this.angularDataService = angularDataService;
 	}
 
     ngOnInit(): void {
         this.prepareGridInfo();
-        this.consumableInventoryMRUList = this.dataService.getMRUList("consumableInventoryMRU");
+        this.consumableInventoryMRUList = this.angularDataService.getMRUList("consumableInventoryMRU");
         this.qtyOnHandGreaterThanZero = this.qtyOnHand ? this.qtyOnHand : false;
     }
 
@@ -102,7 +102,7 @@ export class ConsumableInventoryFindFormComponent implements OnInit {
     queryFindFormData() {
         this.gridInfo.gridData = [];
         if (this.findFormData.itemNumber) {
-            this.dataService.addMRUEntry("consumableInventoryMRU", this.findFormData.itemNumber);
+            this.angularDataService.addMRUEntry("consumableInventoryMRU", this.findFormData.itemNumber);
         }
         let params : GtInventoryListRequestDTO = {
             ...this.findFormData,

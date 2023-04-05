@@ -2501,7 +2501,7 @@ export class GtMasterIdentificationComponent extends GtMasterCommonController im
     }
 
     constructDownloadCvsForm (rows) {
-        this.API_BASE_URL = this.dataService.API_BASE_URL;
+        this.API_BASE_URL = this.angularDataService.API_BASE_URL;
         var url = this.API_BASE_URL + 'gt/downloadTransactionOutCSV';
         var form = document.createElement( "form" );
         form.target = '_blank';
@@ -2547,7 +2547,7 @@ export class GtMasterIdentificationComponent extends GtMasterCommonController im
     }
 
     constructDownloadForm (rows) {
-        this.API_BASE_URL = this.dataService.API_BASE_URL;
+        this.API_BASE_URL = this.angularDataService.API_BASE_URL;
         var url = this.API_BASE_URL + 'gt/downloadTransactionOutPDF';
         var form = document.createElement( "form" );
         form.target = '_blank';

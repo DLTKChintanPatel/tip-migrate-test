@@ -284,7 +284,7 @@ export class LoginIdProjectAccessComponent extends LoginIdCommonController imple
                 const newProjectAccess = {
                     "project":        data.project,
                     "contract":       data.contract,
-                    "whoModified":    this.dataService.getUser().getUserData().loginId,
+                    "whoModified":    this.angularDataService.getUser().getUserData().loginId,
                     "dateModified":   dateToFrmtDateDetailed(result.currentDate),
                     "priorityRating": data.priorityRating,
                     "new":            true,

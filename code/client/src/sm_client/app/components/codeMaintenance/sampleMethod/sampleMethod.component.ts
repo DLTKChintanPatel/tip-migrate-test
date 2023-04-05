@@ -2,7 +2,7 @@
 'use strict';
 import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import DataService from '../../../common/dataservice/dataService';
+import { AngularDataService } from '../../../common/dataservice/angularDataService.service';
 
 import {UIRouter} from '@uirouter/angular';
 import {SampleMethodService} from './sampleMethod.service';
@@ -19,24 +19,24 @@ import { SampleMethodUpdateRequestDTO } from 'src/sm_client/app/common/dataservi
   })
 export class SampleMethod extends BaseComponentController implements OnInit, OnDestroy{
     sampleMethodService: SampleMethodService;
-    dataService: DataService;
+    angularDataService: AngularDataService;
     vari: any[];
     domain: SampleMethodDomain;
     messageDialogBoxService: MessageDialogBoxService;
     uiRouter: UIRouter;
 	@ViewChild(GenericCodeMaintenanceHeaderButtonRowComponent) headerButtonRowComponent: GenericCodeMaintenanceHeaderButtonRowComponent;
 
-    constructor(sampleMethodService: SampleMethodService, dataService: DataService,
+    constructor(sampleMethodService: SampleMethodService, angularDataService: AngularDataService,
         sampleMethodDomain: SampleMethodDomain, messageDialogBoxService: MessageDialogBoxService,
         uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("sampleMethod", dataService, uiRouter, sampleMethodDomain, tipSharedService);
+        super("sampleMethod", angularDataService, uiRouter, sampleMethodDomain, tipSharedService);
 
         this.domain = sampleMethodDomain;
-        this.dataService = dataService;
+        this.angularDataService = angularDataService;
         this.messageDialogBoxService = messageDialogBoxService;
-        this.userData = this.dataService.getUser().getUserData();
+        this.userData = this.angularDataService.getUser().getUserData();
         this.sampleMethodService = sampleMethodService;
-        this.vari = this.dataService.returnLanguage();
+        this.vari = this.angularDataService.returnLanguage();
     }
 
     ngOnInit(): void {

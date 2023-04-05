@@ -56,7 +56,7 @@ export  class InternalCustSerialNumRelList extends InternalCustSerialNumRelCommo
     }
 
     ngAfterViewInit(): void {
-        this.internalCustSerialNumRelGridHelper = new GridHelper(this.dataService, this.internalCustSerialNumRelListGridContainer, this.internalCustSerialNumRelListGenericName, this.dataGrid.getGridInstance());
+        this.internalCustSerialNumRelGridHelper = new GridHelper(this.angularDataService, this.internalCustSerialNumRelListGridContainer, this.internalCustSerialNumRelListGenericName, this.dataGrid.getGridInstance());
         this.internalCustSerialNumRelGridDataSource = new TipGridDataSource(
             this.domain.getOriginalGridData.bind(this.domain),
             this.domain.getCurrentGridResults.bind(this.domain),

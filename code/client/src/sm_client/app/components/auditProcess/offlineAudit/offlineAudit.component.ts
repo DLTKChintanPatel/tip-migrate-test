@@ -31,7 +31,7 @@ export class OfflineAuditComponent extends AuditProcessCommonController implemen
             public notificationService: NotificationService) {
     
         super('offlineAudit', auditProcessService, domain, tipSharedSevice, notificationService);
-        this.userData = this.dataService.getUser().getUserData();
+        this.userData = this.angularDataService.getUser().getUserData();
         this.isRecordViewOnly = false;
         this.amsn = this.domain.getAuditIdentificationParams().amsn;
     }

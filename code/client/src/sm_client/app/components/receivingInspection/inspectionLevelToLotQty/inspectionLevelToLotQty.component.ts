@@ -1,7 +1,7 @@
 import { Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
 import { UIRouter } from "@uirouter/core";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
-import DataService from "src/sm_client/app/common/dataservice/dataService";
+import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
 import $log from 'hlog';
 import { InspectionLevelToLotQtyCommonController } from "./inspectionLevelToLotQtyCommon.controller";
 import { InspectionLevelToLotQtyDomain } from "./inspectionLevelToLotQty.domain";
@@ -15,20 +15,20 @@ import lodash from "lodash";
 
 export class InspectionLevelToLotQty extends InspectionLevelToLotQtyCommonController implements OnInit, OnDestroy{
     inspectionLevelToLotQtyService: InspectionLevelToLotQtyService;
-    dataService: DataService;
+    angularDataService: AngularDataService;
     domain: InspectionLevelToLotQtyDomain;
     uiRouter: UIRouter;
     vari: any[];
 
-    constructor(inspectionLevelToLotQtyService: InspectionLevelToLotQtyService, dataService: DataService, inspectionLevelToLotQtyDomain: InspectionLevelToLotQtyDomain,
+    constructor(inspectionLevelToLotQtyService: InspectionLevelToLotQtyService, angularDataService: AngularDataService, inspectionLevelToLotQtyDomain: InspectionLevelToLotQtyDomain,
                 uiRouter: UIRouter, tipSharedService: TipSharedService) {
-        super("inspectionLevelToLotQty", dataService, uiRouter, inspectionLevelToLotQtyDomain, tipSharedService);
+        super("inspectionLevelToLotQty", angularDataService, uiRouter, inspectionLevelToLotQtyDomain, tipSharedService);
         
         this.inspectionLevelToLotQtyService = inspectionLevelToLotQtyService;
-        this.dataService = dataService;
+        this.angularDataService = angularDataService;
         this.domain = inspectionLevelToLotQtyDomain;
         this.uiRouter = uiRouter;
-        this.vari = this.dataService.languageObject;
+        this.vari = this.angularDataService.languageObject;
     }
 
     ngOnInit(): void {
@@ -41,7 +41,7 @@ export class InspectionLevelToLotQty extends InspectionLevelToLotQtyCommonContro
         let self = this;
     
         this.subscribeToEventQueueService(this.domain, 'UPDATE_LANG', () => {
-            self.vari = self.dataService.returnLanguage();
+            self.vari = self.angularDataService.returnLanguage();
         });
 
         this.subscribeToEventQueueService(this.domain, 'tip:logout', (event) => {

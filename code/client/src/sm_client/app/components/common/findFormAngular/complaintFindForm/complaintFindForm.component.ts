@@ -1,7 +1,7 @@
 import { Component, EventEmitter, Input, OnInit, Output, ViewChild, AfterViewInit } from '@angular/core';
 import { TipGridColumn, TipGridConfig } from '../../../tipBasicComponents/grid/grid.types';
 import { FindFormGridUtils } from '../genericFindForm/findFormGrid/findFormGrid.utils';
-import DataService from '../../../../common/dataservice/dataService';
+import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import Enums from '../../enums';
 import lodash from 'lodash';
@@ -28,7 +28,7 @@ export class ComplaintFindFormComponent implements OnInit {
     @Output() onOkClicked= new EventEmitter<any[]>();
     multiSelect: boolean = false;
     findFormData: FindFormDataType;
-    dataService: DataService;
+    angularDataService: AngularDataService;
     angularDataService: AngularDataService;
     userData: any;
     messageDialogBoxService: MessageDialogBoxService;
@@ -43,14 +43,14 @@ export class ComplaintFindFormComponent implements OnInit {
     
     partNumberMRUValues?: string[];
     chNumberMRUValues?: string[];
-	constructor(dataService: DataService, messageDialogBoxService: MessageDialogBoxService, angularDataService: AngularDataService) {
+	constructor(angularDataService: AngularDataService, messageDialogBoxService: MessageDialogBoxService, angularDataService: AngularDataService) {
 		this.findFormData = {}
-        this.dataService = dataService;
-        this.userData = dataService.getUser().getUserData();
+        this.angularDataService = angularDataService;
+        this.userData = angularDataService.getUser().getUserData();
         this.messageDialogBoxService = messageDialogBoxService;
         this.angularDataService = angularDataService;
-        this.partNumberMRUValues = this.dataService.getMRUList("partNumberMRU");
-        this.chNumberMRUValues = this.dataService.getMRUList("chNumberMRU");
+        this.partNumberMRUValues = this.angularDataService.getMRUList("partNumberMRU");
+        this.chNumberMRUValues = this.angularDataService.getMRUList("chNumberMRU");
 	}
 
     ngOnInit(): void {
@@ -137,10 +137,10 @@ export class ComplaintFindFormComponent implements OnInit {
         dateModifiedTo = dateModifiedTo ? moment(new Date(dateModifiedTo)).add(1, 'days').subtract(1, 'second').toString() : undefined;
 
         if (this.findFormData.partNumber) {
-            this.dataService.addMRUEntry("partNumberMRU", this.findFormData.partNumber);
+            this.angularDataService.addMRUEntry("partNumberMRU", this.findFormData.partNumber);
         }
         if (this.findFormData.chnumber) {
-            this.dataService.addMRUEntry("chNumberMRU", this.findFormData.chnumber);
+            this.angularDataService.addMRUEntry("chNumberMRU", this.findFormData.chnumber);
         }
 
         this.gridInfo.gridData = [];

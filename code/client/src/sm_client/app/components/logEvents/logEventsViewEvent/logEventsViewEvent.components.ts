@@ -21,7 +21,7 @@ import {
     frmtDateToDate
 } from "src/sm_client/app/utils/dateUtils";
 import { TipUiSortableOptions } from "../../tipBasicComponents/tip-ui-sortable/tip-ui-sortable.component";
-import DataService from "../../../common/dataservice/dataService";
+import { AngularDataService } from "../../../common/dataservice/angularDataService.service";
 import { LazyLoadedChildHelper } from "../../../sharedTools/LazyLoadedChildHelper";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import { showModal, hideModal } from "src/sm_client/app/utils/htmlComponentUtils";
@@ -61,7 +61,7 @@ interface LooseObject {
 
 export class LogEventsViewEventComponent extends LogEventsCommonController implements OnInit, OnDestroy, AfterViewInit {
     logEventsViewEventService : LogEventsViewEventService;
-    dataService : DataService;
+    angularDataService : AngularDataService;
     vari: any[];
     domain: LogEventsDomain;
     uiRouter: UIRouter;
@@ -136,8 +136,8 @@ export class LogEventsViewEventComponent extends LogEventsCommonController imple
         super("logEventsViewEvent", logEventsDomain, tipSharedService );
         this.logEventsViewEventService = logEventsViewEventService;
         this.domain = logEventsDomain;
-        this.dataService = tipSharedService.dataService;
-        this.vari = this.dataService.returnLanguage();
+        this.angularDataService = tipSharedService.angularDataService;
+        this.vari = this.angularDataService.returnLanguage();
         this.uiRouter = tipSharedService.uiRouter;
         this.eventsDomain = eventsDomain;
     }

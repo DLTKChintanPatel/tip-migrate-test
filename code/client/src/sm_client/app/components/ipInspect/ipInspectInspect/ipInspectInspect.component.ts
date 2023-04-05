@@ -315,7 +315,7 @@ export class IpInspectInspect extends IpInspectCommonController implements OnIni
             this.attachmentBarSetup();
             this.getEditorConfigForIns();
             this.getEditorConfigForResult()
-            this.ipInspectInspectionGridHelper = new GridHelper(this.dataService,this.ipInspectInspectionGridContainer, this.ipInspectInspectionGridGenericName, this.dataGrid.getGridInstance());
+            this.ipInspectInspectionGridHelper = new GridHelper(this.angularDataService,this.ipInspectInspectionGridContainer, this.ipInspectInspectionGridGenericName, this.dataGrid.getGridInstance());
             this.ipOperationToCommRelGridDataSource = new TipGridDataSource(
             this.domain.getOriginalInspectionGridDataList.bind(this.domain),
             this.domain.getCurrentInspectionGridDataList.bind(this.domain),

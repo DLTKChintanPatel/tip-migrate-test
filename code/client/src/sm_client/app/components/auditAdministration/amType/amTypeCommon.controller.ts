@@ -15,7 +15,7 @@ import { LocalizationService } from './../../../common/localizationServiceAngula
 export class AmTypeCommonController extends BaseComponentController {
     constructor(public name: string, public domain: AmTypeDomain, 
         public tipSharedService: TipSharedService, public amTypeService: AmTypeService) {
-        super(name, tipSharedService.dataService, tipSharedService.uiRouter, domain, tipSharedService);
+        super(name, tipSharedService.angularDataService, tipSharedService.uiRouter, domain, tipSharedService);
     }
 
     setScreenAccess() {
