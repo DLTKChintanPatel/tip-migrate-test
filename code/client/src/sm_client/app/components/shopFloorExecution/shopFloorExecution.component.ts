@@ -1,6 +1,6 @@
 import { AfterViewInit, Component, OnDestroy, OnInit, QueryList, ViewChild, ViewChildren } from '@angular/core';
 import { ShopFloorExecutionCommonController, TRANSPARENT_IMAGE } from './shopFloorExecutionCommon.controller';
-import { NotificationService } from '../../common/notification/notification.svc';
+import { NotificationService } from '../../common/notification/notification.service';
 import tcDetailService from '../traceableConfiguration/tcDetail/tcDetail.svc';
 import { ShopFloorExecutionService } from "./shopFloorExecution.service";
 import { TipSharedService } from '../../sharedTools/tipSharedService.service';
@@ -33,7 +33,7 @@ import { GridHelper } from '../tipBasicComponents/grid/gridHelper.util';
 import { ShopFloorExecutionDomain } from './shopFloorExecution.domain';
 import { TipInfoDrilldownComponent } from '../common/tipInfoDrilldown/tipInfoDrilldown.component';
 import { InventoryItemNumberFindFormComponent, InventoryItemNumberFindFormEvent } from '../common/findFormAngular/inventoryItemNumberFindForm/inventoryItemNumberFindForm.component';
-import { MaterialExpirationWarningMessagesComponent } from '../common/materialExpirationWarningMessagesAngular/materialExpirationWarningMessages.component';
+import { MaterialExpirationWarningMessagesComponent } from '../common/materialExpirationWarningMessages/materialExpirationWarningMessages.component';
 import { AssetNumberFindFormComponent, AssetNumberFindFormResponseType } from '../common/findFormAngular/assetNumberFindForm/assetNumberFindForm.component';
 import { NcWorkFlowHoldStatusPromptComponent } from '../tipCommonComponents/nc-work-flow-hold-status-prompt/nc-work-flow-hold-status-prompt.component';
 import { ReassigneeFindFormComponent } from '../common/findFormAngular/reassigneeFindForm/reassigneeFindForm.component';

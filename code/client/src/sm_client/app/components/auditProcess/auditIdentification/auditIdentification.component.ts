@@ -45,7 +45,7 @@ import { CriteriaDetailsResponseDTO } from 'src/sm_client/app/common/dataservice
 import { SaveAuditRequestDTO } from 'src/sm_client/app/common/dataservice/dto/saveAuditRequestDTO.model';
 import { AuditIdentificationRequestDTO } from 'src/sm_client/app/common/dataservice/dto/auditIdentificationRequestDTO.model';
 import { InfoDrillDownType } from 'src/sm_client/app/common/dataservice/dto/infoDrilldownRequestDTO.model';
-import { NotificationService } from 'src/sm_client/app/common/notification/notification.svc';
+import { NotificationService } from 'src/sm_client/app/common/notification/notification.service';
 import { TipQaUiComponent } from '../../tipBasicComponents/tip-qa-ui/tip-qa-ui.component';
 import { FindFormProjectListRequestDTO } from './../../../common/dataservice/dto/findFormProjectListRequestDTO.model';
 import { ReassignAuditRequestDTO } from './../../../common/dataservice/dto/reassignAuditRequestDTO.model';

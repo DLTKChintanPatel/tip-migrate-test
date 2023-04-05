@@ -9,7 +9,7 @@ import DataService from 'src/sm_client/app/common/dataservice/dataService';
 import { isNullOrEmpty } from "src/sm_client/app/utils/objectUtils";
 import { ApqRecord } from 'src/sm_client/app/common/dataservice/domain/apqRecord.model';
 import { ApqCreateOrUpdateRequestDTO } from 'src/sm_client/app/common/dataservice/dto/apqCreateOrUpdateRequestDTO.model';
-import { NotificationService } from 'src/sm_client/app/common/notification/notification.svc';
+import { NotificationService } from 'src/sm_client/app/common/notification/notification.service';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { uiLayoutUtils } from 'src/sm_client/app/utils/uiLayoutUtils';
 import { DataSegmentFindFormComponent } from '../../common/findFormAngular/dataSegmentFindForm/dataSegmentFindForm.component';

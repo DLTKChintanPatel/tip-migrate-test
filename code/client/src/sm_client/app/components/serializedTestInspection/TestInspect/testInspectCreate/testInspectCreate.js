@@ -14,7 +14,7 @@ import ncWorkflowHoldStatusPromptModule from '../../../common/ncWorkflowHoldStat
 let testInspectCreateModule = angular.module('testinspectcreate', [
     'attachmentBar',
     'ui.router',
-    'infodrilldownform',
+    infoDrilldownForm.name,
     'sfeclock',
     assetNumberFindForm.name,
     messageDialogBox.name,

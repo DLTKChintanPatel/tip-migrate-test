@@ -3,7 +3,7 @@ import { UIRouter } from "@uirouter/core";
 import lodash from "lodash";
 import $log from 'hlog';
 import DataService from "../../common/dataservice/dataService";
-import { NotificationService } from "../../common/notification/notification.svc";
+import { NotificationService } from "../../common/notification/notification.service";
 import { TipSharedService } from "../../sharedTools/tipSharedService.service";
 import { hideModal, showModal } from "../../utils/htmlComponentUtils";
 import { isNullOrEmpty, objectIsEmpty } from "../../utils/objectUtils";

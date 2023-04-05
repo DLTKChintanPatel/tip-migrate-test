@@ -3,7 +3,7 @@ import { Component, OnDestroy, OnInit} from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { GtProcessDomain } from '../gtProcess.domain';
 import { GtProcessCommonController } from '../gtProcessCommon.controller';
-import { NotificationService } from 'src/sm_client/app/common/notification/notification.svc';
+import { NotificationService } from 'src/sm_client/app/common/notification/notification.service';
 import { GtProcessService } from '../gtProcess.service';
 
 

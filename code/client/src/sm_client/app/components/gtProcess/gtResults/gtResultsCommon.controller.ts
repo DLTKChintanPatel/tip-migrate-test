@@ -13,7 +13,7 @@ import { GtCalResultExt, GtProcessDomain } from "../gtProcess.domain";
 import { GtProcessService } from "../gtProcess.service";
 import { GtProcessCommonController } from "../gtProcessCommon.controller";
 import { GtResultsService } from "./gtResults.service";
-import { NotificationService } from 'src/sm_client/app/common/notification/notification.svc';
+import { NotificationService } from 'src/sm_client/app/common/notification/notification.service';
 import { StandardToolUsedObj } from 'src/sm_client/app/common/dataservice/dto/standardToolUsedObj.model';
 import { GtProcCalibPmResultsRequestDTO } from 'src/sm_client/app/common/dataservice/dto/gtProcCalibPmResultsRequestDTO.model';
 import { GtCalResultRequestDTO } from 'src/sm_client/app/common/dataservice/dto/gtCalResultRequestDTO.model';

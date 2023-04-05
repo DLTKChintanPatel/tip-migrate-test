@@ -23,7 +23,7 @@ import { firstValueFrom } from '../../utils/observableUtils';
 import { GtProcessDomain } from './gtProcess.domain';
 import { DownloadAttachmentHttpParams } from '../tipBasicComponents/tip-download-file/tip-download-file.component';
 import { GridHelper } from '../tipBasicComponents/grid/gridHelper.util';
-import { NotificationService } from '../../common/notification/notification.svc';
+import { NotificationService } from '../../common/notification/notification.service';
 import { GtPreventMaintenance } from '../../common/dataservice/domain/gtPreventMaintenance.model';
 import MessageDialogBoxService from '../messageDialogBox/messageDialogBox.service';
 import { TipGridConfig } from '../tipBasicComponents/grid/grid.types';

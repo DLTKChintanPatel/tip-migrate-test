@@ -13,7 +13,7 @@ import { GridComponent, gridDoubleClick } from '../tipBasicComponents/grid/grid.
 import { TipAuditTrailComponent } from '../tipProcessComponents/tip-audit-trail/tip-audit-trail.component';
 import { TipDownloadFileComponent } from './../tipBasicComponents/tip-download-file/tip-download-file.component';
 import { TipEmailReportComponent } from './../tipBasicComponents/tip-email-report/tip-email-report.component';
-import { NotificationService } from '../../common/notification/notification.svc';
+import { NotificationService } from '../../common/notification/notification.service';
 import { AuditListResponseDTO } from '../../common/dataservice/dto/auditListResponseDTO.model';
 import { TipGridConfig } from '../tipBasicComponents/grid/grid.types';
 import { AmType } from '../../common/dataservice/domain/amType.model';

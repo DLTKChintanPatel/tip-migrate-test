@@ -19,7 +19,7 @@ import { ReceivingInspectionService } from '../receivingInspection.service';
 import { ReceivingInspectionDomain } from '../receivingInspection.domain';
 import DataSource from 'devextreme/data/data_source';
 import { ReceivingInspectionListService } from './receivingInspectionList.service';
-import { NotificationService } from 'src/sm_client/app/common/notification/notification.svc';
+import { NotificationService } from 'src/sm_client/app/common/notification/notification.service';
 import { TipPivotGridConfig } from '../../tipBasicComponents/tip-pivot-grid/tip-pivot-grid.types';
 import { TipPivotGridHelper } from '../../tipBasicComponents/tip-pivot-grid/tip-pivot-grid-helper';
 import PivotGridDataSource from 'devextreme/ui/pivot_grid/data_source';

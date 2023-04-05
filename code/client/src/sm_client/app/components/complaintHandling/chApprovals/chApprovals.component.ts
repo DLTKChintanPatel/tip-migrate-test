@@ -39,7 +39,7 @@ import { ComplaintHandlingDomain } from "../complaintHandling.domain";
 import { ComplaintHandlingService } from "../complaintHandling.service";
 import { ComplaintHandlingCommonController } from "../complaintHandlingCommon.controller";
 import { ChApprovalsService } from "./chApprovals.service";
-import { NotificationService } from 'src/sm_client/app/common/notification/notification.svc';
+import { NotificationService } from 'src/sm_client/app/common/notification/notification.service';
 import { ChIdentification } from 'src/sm_client/app/common/dataservice/domain/chIdentification.model';
 
 @Component({

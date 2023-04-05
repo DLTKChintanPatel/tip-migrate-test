@@ -10,7 +10,7 @@ import itemMasterControlFormComponent from './itemMasterControlForm.component';
 import infoDrilldownForm from '../../common/infoDrilldownForm/infoDrilldownForm';
 
 let itemMasterControlFormModule = angular.module('itemmastercontrolform', [
-    'ui.router', 'ui.bootstrap', 'app.common', 'ui.sortable', 'attachmentBar', 'documentBar', 'infodrilldownform'
+    'ui.router', 'ui.bootstrap', 'app.common', 'ui.sortable', 'attachmentBar', 'documentBar', infoDrilldownForm.name
 ])
 .directive('tipitemmastercontrolform', itemMasterControlFormComponent);
 

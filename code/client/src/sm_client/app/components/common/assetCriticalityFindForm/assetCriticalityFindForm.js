@@ -9,7 +9,7 @@ import Grid from '../../grid/grid';
 import assetCriticalityFindFormComponent from './assetCriticalityFindForm.component';
 
 let assetCriticalityFindFormModule = angular.module('tipassetcriticalityfindform', [
-    'ui.router', 'ui.bootstrap', 'app.common', 'ui.sortable', 'attachmentBar', 'documentBar', 'infodrilldownform'
+    'ui.router', 'ui.bootstrap', 'app.common', 'ui.sortable', 'attachmentBar', 'documentBar', infoDrilldownForm.name
 ])
     .directive('tipassetcriticalityfindform', assetCriticalityFindFormComponent);
 

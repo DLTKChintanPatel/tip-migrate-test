@@ -34,7 +34,7 @@ import { ItemMasterDTO } from 'src/sm_client/app/common/dataservice/dto/itemMast
 import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
 import { WorkOrderFindFormComponent, WorkOrderFindFormEvent } from '../../../common/findFormAngular/workOrderFindForm/workOrderFindForm.component';
 import { InventoryItemNumberFindFormComponent, InventoryItemNumberFindFormEvent } from '../../../common/findFormAngular/inventoryItemNumberFindForm/inventoryItemNumberFindForm.component';
-import { MaterialExpirationWarningMessagesComponent } from '../../../common/materialExpirationWarningMessagesAngular/materialExpirationWarningMessages.component';
+import { MaterialExpirationWarningMessagesComponent } from '../../../common/materialExpirationWarningMessages/materialExpirationWarningMessages.component';
 import { TipTwoPaneFormComponent, TipTwoPaneFormParamType } from '../../../common/tipTwoPaneForm/tipTwoPaneForm.component';
 import { TipDownloadFileComponent } from '../../../tipBasicComponents/tip-download-file/tip-download-file.component';
 import { InfoDrillDownType } from 'src/sm_client/app/common/dataservice/dto/infoDrilldownRequestDTO.model';

@@ -50,7 +50,7 @@ export class EventsFormViewComponent extends EventsCommonController implements O
 
         this.eventsFormViewService = eventsFormViewService;
         this.domain = eventsDomain;
-        this.dataService = tipSharedService.dataService;
+        this.dataService = tipSharedService.angularDataService;
         this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
         this.record = {};
     }

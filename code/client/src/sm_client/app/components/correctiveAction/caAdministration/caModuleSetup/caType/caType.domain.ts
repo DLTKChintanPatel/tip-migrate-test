@@ -4,7 +4,7 @@ import { Injectable } from '@angular/core';
 import {EventQueueService} from 'src/sm_client/app/appEvent/event.queue.service';
 import { TipGridDataSource } from '../../../../tipBasicComponents/grid/gridDataSource.util';
 import { RelationTabDomainInterface } from 'src/sm_client/app/interfaces/relationTabInterfaces/relationTabDomain.interface';
-import { LocalizationService } from 'src/sm_client/app/common/localizationServiceAngular/localizationService';
+import { LocalizationService } from 'src/sm_client/app/common/localizationService/localizationService';
 import { CaTypeHist } from '../../../../../common/dataservice/domain/caTypeHist.model';
 import { CaType } from '../../../../../common/dataservice/domain/caType.model';
 import DataSource from 'devextreme/data/data_source';

@@ -14,8 +14,8 @@ import { TipAuditTrailModule } from "../../tipProcessComponents/tip-audit-trail/
 import { TipSfeClockModule } from "../../common/tipSfeClockAngular/tipSfeClock.module";
 import { TipQaUiModule } from "../../tipBasicComponents/tip-qa-ui/tip-qa-ui.module";
 import { TipDownloadFileModule } from "../../tipBasicComponents/tip-download-file/tip-download-file.module";
-import { TipUidFormModule } from "../../common/uidFormAngular/tipUidForm.module";
-import { SpcPastResultsStandaloneModule } from "../../statisticalProcessControl/spcProcess/spcPastResultsAngular/spcPastResultsDetails/spcPastResultsDetails.standalone.module";
+import { TipUidFormModule } from "../../common/uidForm/tipUidForm.module";
+import { SpcPastResultsStandaloneModule } from "../../statisticalProcessControl/spcProcess/spcPastResults/spcPastResultsDetails/spcPastResultsDetails.standalone.module";
 
 
 @NgModule({

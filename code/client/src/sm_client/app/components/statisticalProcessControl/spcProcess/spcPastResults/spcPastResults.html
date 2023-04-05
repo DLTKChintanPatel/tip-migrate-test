@@ -1,66 +1,67 @@
+<!-- --ignore-html-conversion -->
 <div class="white-bk">
     <div class="row margin-btn-rows">
         <div class="col-md-9 col-sm-9">
             <div class="row" style="margin-top: 10px;">
                 <div class="col-sm-2 text-right">
-                    <label >{{vm.vari[0].WORK_ORDER}}</label>
+                    <label >{{vari[0].WORK_ORDER}}</label>
                 </div>
                 <div class="col-sm-2">
-                    <input type="text" class="form-control" ng-model="vm.domain.currentSelectedRecord.workOrder" readonly name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].WORK_ORDER, 'Work_Order', 'b6fbd5f34f9ce537e3157f33cd3cae06eaf0d1a86f0b4f09be1cb22ab96b3555:0')">
+                    <input type="text" class="form-control" [(ngModel)]="domain.currentSelectedRecord.workOrder" readonly name="none" autocomplete="off" (focus)="helpModalListener(vari[0].WORK_ORDER, 'Work_Order', 'b6fbd5f34f9ce537e3157f33cd3cae06eaf0d1a86f0b4f09be1cb22ab96b3555:0')">
                 </div>
                 <div class="col-sm-2 text-right">
-                    <label >{{vm.vari[0].MACHINE_CODE}}</label>
+                    <label >{{vari[0].MACHINE_CODE}}</label>
                 </div>
                 <div class="col-sm-2">
-                    <input type="text" class="form-control" ng-model="vm.domain.currentSelectedRecord.machine" readonly name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].MACHINE_CODE, 'Machine_Code', 'b6fbd5f34f9ce537e3157f33cd3cae06eaf0d1a86f0b4f09be1cb22ab96b3555:1')">
+                    <input type="text" class="form-control" [(ngModel)]="domain.currentSelectedRecord.machine" readonly name="none" autocomplete="off" (focus)="helpModalListener(vari[0].MACHINE_CODE, 'Machine_Code', 'b6fbd5f34f9ce537e3157f33cd3cae06eaf0d1a86f0b4f09be1cb22ab96b3555:1')">
                 </div>
                 <div class="col-sm-2 text-right">
-                    <label >{{vm.vari[0].CRITERIA_CODE}}</label>
+                    <label >{{vari[0].CRITERIA_CODE}}</label>
                 </div>
                 <div class="col-sm-2">
-                    <input type="text" class="form-control" ng-model="vm.domain.currentSelectedRecord.critCode" readonly name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].CRITERIA_CODE, 'Criteria_Code', 'b6fbd5f34f9ce537e3157f33cd3cae06eaf0d1a86f0b4f09be1cb22ab96b3555:2')">
+                    <input type="text" class="form-control" [(ngModel)]="domain.currentSelectedRecord.critCode" readonly name="none" autocomplete="off" (focus)="helpModalListener(vari[0].CRITERIA_CODE, 'Criteria_Code', 'b6fbd5f34f9ce537e3157f33cd3cae06eaf0d1a86f0b4f09be1cb22ab96b3555:2')">
                 </div>
             </div>
             <div class="row" style="margin-top: 10px;">
                 <div class="col-sm-2 text-right">
-                    <label >{{vm.vari[0].PART_NUMBER}}</label>
+                    <label >{{vari[0].PART_NUMBER}}</label>
                 </div>
                 <div class="col-sm-2">
-                    <input type="text" class="form-control" ng-model="vm.domain.currentSelectedRecord.partNumber" readonly name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].PART_NUMBER, 'Part_Number', 'b6fbd5f34f9ce537e3157f33cd3cae06eaf0d1a86f0b4f09be1cb22ab96b3555:3')">
+                    <input type="text" class="form-control" [(ngModel)]="domain.currentSelectedRecord.partNumber" readonly name="none" autocomplete="off" (focus)="helpModalListener(vari[0].PART_NUMBER, 'Part_Number', 'b6fbd5f34f9ce537e3157f33cd3cae06eaf0d1a86f0b4f09be1cb22ab96b3555:3')">
                 </div>
                 <div class="col-sm-2 text-right">
-                    <label >{{vm.vari[0].PART_REVISION}}</label>
+                    <label >{{vari[0].PART_REVISION}}</label>
                 </div>
                 <div class="col-sm-2">
-                    <input type="text" class="form-control" maxlength = "20" ng-model="vm.domain.currentSelectedRecord.partRevision" readonly name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].PART_REVISION, 'Part_Revision', 'b6fbd5f34f9ce537e3157f33cd3cae06eaf0d1a86f0b4f09be1cb22ab96b3555:4')">
+                    <input type="text" class="form-control" maxlength = "20" [(ngModel)]="domain.currentSelectedRecord.partRevision" readonly name="none" autocomplete="off" (focus)="helpModalListener(vari[0].PART_REVISION, 'Part_Revision', 'b6fbd5f34f9ce537e3157f33cd3cae06eaf0d1a86f0b4f09be1cb22ab96b3555:4')">
                 </div>
             </div>
             <div class="row" style="margin-top: 10px;">
                 <div class="col-sm-2 text-right">
-                    <label >{{vm.vari[0].OPERATION_CODE}}</label>
+                    <label >{{vari[0].OPERATION_CODE}}</label>
                 </div>
                 <div class="col-sm-2">
-                    <input type="text" class="form-control" ng-model="vm.domain.currentSelectedRecord.operationCode" readonly name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].SUB_STEP_ORDER, 'Step_Order_Sub_Step_Order', 'b6fbd5f34f9ce537e3157f33cd3cae06eaf0d1a86f0b4f09be1cb22ab96b3555:7')">
+                    <input type="text" class="form-control" [(ngModel)]="domain.currentSelectedRecord.operationCode" readonly name="none" autocomplete="off" (focus)="helpModalListener(vari[0].SUB_STEP_ORDER, 'Step_Order_Sub_Step_Order', 'b6fbd5f34f9ce537e3157f33cd3cae06eaf0d1a86f0b4f09be1cb22ab96b3555:7')">
                 </div>
                 <div class="col-sm-2 text-right">
-                    <label >{{vm.vari[0].WORK_CENTER}}</label>
+                    <label >{{vari[0].WORK_CENTER}}</label>
                 </div>
                 <div class="col-sm-2">
-                    <input type="text" class="form-control" ng-model="vm.domain.currentSelectedRecord.workCenter" readonly name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].WORK_CENTER, 'Work_Center', 'b6fbd5f34f9ce537e3157f33cd3cae06eaf0d1a86f0b4f09be1cb22ab96b3555:7')">
+                    <input type="text" class="form-control" [(ngModel)]="domain.currentSelectedRecord.workCenter" readonly name="none" autocomplete="off" (focus)="helpModalListener(vari[0].WORK_CENTER, 'Work_Center', 'b6fbd5f34f9ce537e3157f33cd3cae06eaf0d1a86f0b4f09be1cb22ab96b3555:7')">
                 </div>
             </div>
             <div class="row" style="margin-top: 10px;">
                 <div class="col-sm-2 text-right">
-                    <label >{{vm.vari[0].SPC_SESSION}}</label>
+                    <label >{{vari[0].SPC_SESSION}}</label>
                 </div>
                 <div class="col-sm-2">
-                    <input type="text" class="form-control" ng-model="vm.domain.currentSelectedRecord.sessionSn" readonly name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].SPC_SESSION, 'SPC_Session', 'b6fbd5f34f9ce537e3157f33cd3cae06eaf0d1a86f0b4f09be1cb22ab96b3555:8')">
+                    <input type="text" class="form-control" [(ngModel)]="domain.currentSelectedRecord.sessionSn" readonly name="none" autocomplete="off" (focus)="helpModalListener(vari[0].SPC_SESSION, 'SPC_Session', 'b6fbd5f34f9ce537e3157f33cd3cae06eaf0d1a86f0b4f09be1cb22ab96b3555:8')">
                 </div>
                 <div class="col-sm-2 text-right">
-                    <label>{{vm.vari[0].EMPLOYEE}}</label>
+                    <label>{{vari[0].EMPLOYEE}}</label>
                 </div>
                 <div class="col-sm-2">
-                    <input type="text" class="form-control" ng-model="vm.domain.currentSelectedRecord.employee" readonly name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].EMPLOYEE, 'Employee')">
+                    <input type="text" class="form-control" [(ngModel)]="domain.currentSelectedRecord.employee" readonly name="none" autocomplete="off" (focus)="helpModalListener(vari[0].EMPLOYEE, 'Employee')">
                 </div>
             </div>
         </div>
@@ -68,17 +69,17 @@
             <div class="row">
                 <div class="col-sm-12">
                     <div class="pull-right">
-                        <button class="btn" title="Beginning" ng-disabled="!vm.allowFirstRecord()" ng-click="vm.firstRecord()"><i class="glyphicon glyphicon-step-backward noMargin"></i></button>
-                        <button class="btn" title="Back" ng-disabled="!vm.allowPrevRecord()" ng-click="vm.prevRecord()"><i class="glyphicon glyphicon-backward noMargin"></i></button>
-                        <button class="btn" title="Forward" ng-disabled="!vm.allowNextRecord()" ng-click="vm.nextRecord()"><i class="glyphicon glyphicon-forward noMargin"></i></button>
-                        <button class="btn" title="End" ng-disabled="!vm.allowLastRecord()" ng-click="vm.lastRecord()"><i class="glyphicon glyphicon-step-forward noMargin"></i></button>
+                        <button class="btn" title="Beginning" [disabled]="!allowFirstRecord()" (click)="firstRecord()"><i class="glyphicon glyphicon-step-backward noMargin"></i></button>
+                        <button class="btn" title="Back" [disabled]="!allowPrevRecord()" (click)="prevRecord()"><i class="glyphicon glyphicon-backward noMargin"></i></button>
+                        <button class="btn" title="Forward" [disabled]="!allowNextRecord()" (click)="nextRecord()"><i class="glyphicon glyphicon-forward noMargin"></i></button>
+                        <button class="btn" title="End" [disabled]="!allowLastRecord()" (click)="lastRecord()"><i class="glyphicon glyphicon-step-forward noMargin"></i></button>
                     </div>
                 </div>
             </div>
             <div class="row" style="margin-top: 5px;">
                 <div class="col-sm-12">
                     <div class="pull-right">
-                        <button class="btn btn-md btn-primary" ng-click="vm.createCa()" ng-disabled="vm.domain.caPwadmin.allowDocumentCreation != 'T' || !vm.domain.sessionAvailable || vm.domain.readOnly">{{vm.vari[0].CREATE_CA}}</button>
+                        <button class="btn btn-md btn-primary" (click)="createCa()" [disabled]="domain.caPwadmin.allowDocumentCreation != 'T' || !domain.sessionAvailable || domain.readOnly">{{vari[0].CREATE_CA}}</button>
                     </div>
                 </div>
             </div>
@@ -88,22 +89,22 @@
 <div id="print-view-container">
     <div class="Header-drawable-wrapper">
         <ul class="nav nav-tabs" role="tablist">
-            <li role="presentation" ui-sref-active="active">
-                <a id="tab_7_spc_past_results_query" ng-attr-title="{{vm.vari[0].QUERY}}" class="inner_tab wrap-lablel" ui-sref="app.statisticalprocesscontrol.spcpastresults.spcpastresultsquery" aria-controls="tab_disposition"
+            <li role="presentation" uiSrefActive="active">
+                <a id="tab_7_spc_past_results_query" attr.title="{{vari[0].QUERY}}" class="inner_tab wrap-lablel" uiSref="app.statisticalprocesscontrol.spcpastresults.spcpastresultsquery" aria-controls="tab_disposition"
                     role="tab">
-                    {{vm.vari[0].QUERY}}
+                    {{vari[0].QUERY}}
                 </a>
             </li>
-            <li role="presentation" ui-sref-active="active">
-                <a id="tab_7_spc_past_results_list" ng-attr-title="{{vm.vari[0].LIST}}" class="inner_tab wrap-lablel" ui-sref="app.statisticalprocesscontrol.spcpastresults.spcpastresultslist" aria-controls="tab_disposition"
+            <li role="presentation" uiSrefActive="active">
+                <a id="tab_7_spc_past_results_list" attr.title="{{vari[0].LIST}}" class="inner_tab wrap-lablel" uiSref="app.statisticalprocesscontrol.spcpastresults.spcpastresultslist" aria-controls="tab_disposition"
                     role="tab">
-                    {{vm.vari[0].LIST}}
+                    {{vari[0].LIST}}
                 </a>
             </li>
-            <li role="presentation" ui-sref-active="active">
-                <a id="tab_7_spc_past_results_detail" ng-attr-title="{{vm.vari[0].SPC_PAST_RESULTS}}" class="inner_tab wrap-lablel" ui-sref="app.statisticalprocesscontrol.spcpastresults.spcpastresultsdetails" aria-controls="tab_disposition"
+            <li role="presentation" uiSrefActive="active">
+                <a id="tab_7_spc_past_results_detail" attr.title="{{vari[0].SPC_PAST_RESULTS}}" class="inner_tab wrap-lablel" uiSref="app.statisticalprocesscontrol.spcpastresults.spcpastresultsdetails" aria-controls="tab_disposition"
                     role="tab">
-                    {{vm.vari[0].SPC_PAST_RESULTS}}
+                    {{vari[0].SPC_PAST_RESULTS}}
                 </a>
             </li>
         </ul>
@@ -116,18 +117,22 @@
         <div class="modal-content">
             <div class="modal-header">
                 <div class="col-sm-6">
-                    <h4 class="modal-title">{{vm.vari[0].CREATE_CA}}</h4>
+                    <h4 class="modal-title">{{vari[0].CREATE_CA}}</h4>
                 </div>
                 <div class="col-sm-6">
                     <div class="pull-right">
-                        <button class="btn btn-md btn-primary" data-dismiss="modal">{{vm.vari[0].CANCEL}}</button>
-                        <button class="btn btn-md btn-primary" data-dismiss="modal" ng-click="vm.selectedCaType()">{{vm.vari[0].OK}}</button>
+                        <button class="btn btn-md btn-primary" data-dismiss="modal">{{vari[0].CANCEL}}</button>
+                        <button class="btn btn-md btn-primary" data-dismiss="modal" (click)="selectedCaType()">{{vari[0].OK}}</button>
                     </div>
                 </div>
             </div>
             <div class="modal-body">
                 <div class='col-sm-12'>
-                    <tipgrid gridcontainer="vm.spcPartResultsCaTypeGridContainer" gridconfig="vm.caTypeListGridConfig" results="vm.caTypeListGridData"></tipgrid> 
+                <tip-grid-angular #spcPartResultGridComponent
+                    [gridContainer]="spcPartResultsCaTypeGridContainer" 
+                    [gridConfig]="caTypeListGridConfig" 
+                    [results]="caTypeListGridData">
+                </tip-grid-angular> 
                 </div>
                 <div style="clear: both;"></div>
             </div>

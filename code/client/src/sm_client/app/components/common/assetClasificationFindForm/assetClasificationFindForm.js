@@ -11,7 +11,7 @@ import assetClasificationFindFormComponent from './assetClasificationFindForm.co
 import infoDrilldownForm from '../../common/infoDrilldownForm/infoDrilldownForm';
 
 let assetClassifictaionFindFormModule = angular.module('tipassetClassifictaionfindform', [
-    'ui.router', 'ui.bootstrap', 'app.common', 'ui.sortable', 'attachmentBar', 'documentBar', 'infodrilldownform'
+    'ui.router', 'ui.bootstrap', 'app.common', 'ui.sortable', 'attachmentBar', 'documentBar', infoDrilldownForm.name
 ])
     .directive('tipassetClasificationfindform', assetClasificationFindFormComponent);
 

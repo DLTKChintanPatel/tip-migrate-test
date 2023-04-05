@@ -1,4 +1,4 @@
-// LINT_TAG 5FE7C10288AEFE5C5B241554F713605032349F8A64E877104D774CFDFD4BE1A9
+// LINT_TAG 7AAEC33A4D9F7EB0778B322C890B1497FE9BBADA4D35882C74F201B53E7554D2
 'use strict';
 import $log from 'hlog';
 import SpcPastResultsDetailsNonStandaloneController from '../spcPastResults.controller';
@@ -93,7 +93,8 @@ class SpcPastResultsDetailsController extends SpcPastResultsDetailsNonStandalone
 
     populateSubgroupData() {
         // TWJ-9463 filter out subgroups by workcenter
-        if (this.domain.currentSelectedRecord && this.domain.currentSelectedRecord.workCenter) {
+        if(this.domain.currentSelectedRecord && this.domain.currentSelectedRecord.workCenter)
+        {
             for (let i = 0; i < this.domain.originalData.length; i++) {
                 if (this.domain.currentSelectedRecord && this.domain.currentSelectedRecord.critSn) {
                     if (this.domain.originalData[i].critSn === this.domain.currentSelectedRecord.critSn &&
@@ -118,7 +119,7 @@ class SpcPastResultsDetailsController extends SpcPastResultsDetailsNonStandalone
     }
 
     populatePointData() {
-        if (this.domain.currentSelectedRecord && this.domain.currentSelectedRecord.workCenter) {
+        if(this.domain.currentSelectedRecord && this.domain.currentSelectedRecord.workCenter) {
             for (let i = 0; i < this.domain.points.length; i++) {
                 if (this.domain.currentSelectedRecord && this.domain.currentSelectedRecord.critSn) {
                     if (this.domain.points[i].critSn === this.domain.currentSelectedRecord.critSn &&

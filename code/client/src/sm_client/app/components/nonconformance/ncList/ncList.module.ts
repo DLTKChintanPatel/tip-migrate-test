@@ -11,7 +11,7 @@ import { TipPivotGridModule } from "../../tipBasicComponents/tip-pivot-grid/tip-
 import { NcListComponent } from "./ncList.component";
 import { ncListState } from "./ncList.state";
 import { MassReassCommForNcCaModule } from "../../common/massReassCommForNcCaAngular/massReassCommForNcCa.module";
-import { CopyMultiNcFormModule } from "../../common/copyMultiNcFormAngular/copyMultiNcForm.module";
+import { CopyMultiNcFormModule } from "../../common/copyMultiNcForm/copyMultiNcForm.module";
 import { TipConditionFormatModule } from "../../tipBasicComponents/tip-condition-format/tip-condition-format.module";
 
 @NgModule({

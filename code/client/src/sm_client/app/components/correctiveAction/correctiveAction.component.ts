@@ -3,7 +3,7 @@ import { UIRouter } from "@uirouter/core";
 import $log from 'hlog';
 import lodash from "lodash";
 import DataService from "../../common/dataservice/dataService";
-import { NotificationService } from "../../common/notification/notification.svc";
+import { NotificationService } from "../../common/notification/notification.service";
 import { TipSharedService } from "../../sharedTools/tipSharedService.service";
 import { hideModal, showModal } from "../../utils/htmlComponentUtils";
 import { TipInfoDrilldownComponent } from "../common/tipInfoDrilldown/tipInfoDrilldown.component";

@@ -17,8 +17,11 @@ import {GridModule} from "../../tipBasicComponents/grid/grid.module";
         }),
         GridModule,
     ],
+    exports: [
+        LogEventsLogEvent
+    ],
     declarations: [LogEventsLogEvent]
-  })
+})
 
 class LogEventsLogEventModule { }
 export { LogEventsLogEventModule }

@@ -23,7 +23,7 @@ import { PartNumberFindFormComponent } from "../common/findFormAngular/partNumbe
 import { OperationFindFormComponent } from "../common/findFormAngular/operationFindForm/operationFindForm.component";
 import { TipInfoDrilldownComponent } from "../common/tipInfoDrilldown/tipInfoDrilldown.component";
 import { InventoryItemNumberFindFormComponent } from "../common/findFormAngular/inventoryItemNumberFindForm/inventoryItemNumberFindForm.component";
-import { MaterialExpirationWarningMessagesComponent } from "../common/materialExpirationWarningMessagesAngular/materialExpirationWarningMessages.component";
+import { MaterialExpirationWarningMessagesComponent } from "../common/materialExpirationWarningMessages/materialExpirationWarningMessages.component";
 import { AssetNumberFindFormComponent } from "../common/findFormAngular/assetNumberFindForm/assetNumberFindForm.component";
 import { NcWorkFlowHoldStatusPromptComponent } from "../tipCommonComponents/nc-work-flow-hold-status-prompt/nc-work-flow-hold-status-prompt.component";
 import { ReassigneeFindFormComponent } from "../common/findFormAngular/reassigneeFindForm/reassigneeFindForm.component";
