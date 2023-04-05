@@ -165,7 +165,7 @@ export class TraceableElementTransactionsQuery extends BaseComponentController i
             this.vari = this.dataService.returnLanguage();
         });
 
-        if (!this.tipSharedService.rootScope.previousState.includes('traceableelementtransactions')) {
+        if (!this.tipSharedService.stateInfoService.getPreviousState().includes('traceableelementtransactions')) {
             this.initializeVariables();
         }
         this.initializeWorkOrderStatuseLists();

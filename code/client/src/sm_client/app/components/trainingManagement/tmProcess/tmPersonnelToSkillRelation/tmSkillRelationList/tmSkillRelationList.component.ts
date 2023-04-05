@@ -153,7 +153,7 @@ export class TmSkillRelationListComponent extends TmPersonnelToSkillRelationComm
             this.tmSkillRelationListGridConfig = this.listGetGridConfig();
             this.tmTestResultListGridConfig = this.testResultGetGridConfig();
         } else {
-            this.tipSharedService.rootScope.$on('LANGUAGE_READY', () => {
+            this.subscribeToEventQueueService(this.tipSharedService.appDomain, 'LANGUAGE_READY', () => {
                 this.vari = this.tipSharedService.dataService.returnLanguage();
                 this.tmSkillRelationListGridConfig = this.listGetGridConfig();
                 this.tmTestResultListGridConfig = this.testResultGetGridConfig();

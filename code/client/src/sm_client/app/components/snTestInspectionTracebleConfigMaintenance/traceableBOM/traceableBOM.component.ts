@@ -83,7 +83,7 @@ export class TraceableBOMComponent extends TraceableBOMCommonController implemen
         this.traceableBOMLowerHistoryGridContainer = GRID_CONTAINERS_GENERIC_NAMES.TRACEABLE_BOM_LOWER_HISTORY_GRID_CONTAINER;
         this.traceableBOMLowerHistoryGenericName = GRID_CONTAINERS_GENERIC_NAMES.TRACEABLE_BOM_LOWER_HISTORY_GRID_GENERIC_NAME;
 
-        tipSharedService.rootScope.$on('UPDATE_LANG', () => {
+        this.subscribeToEventQueueService(tipSharedService.appDomain, 'UPDATE_LANG', () => {
             this.vari = this.dataService.returnLanguage();
         });
 

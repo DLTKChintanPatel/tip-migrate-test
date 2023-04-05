@@ -21,7 +21,7 @@ export class IpGlobalParams extends IpGlobalParamsController implements OnInit, 
         this.domain = domain;
         this.ipGlobalParamsService = ipGlobalParamsService;
 
-        tipSharedService.rootScope.$on('UPDATE_LANG', () => {
+        this.subscribeToEventQueueService(tipSharedService.appDomain, 'UPDATE_LANG', () => {
             this.vari = this.dataService.returnLanguage();
         });
 

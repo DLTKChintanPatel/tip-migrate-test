@@ -89,7 +89,7 @@ export class ViewDpmResultsQuery extends BaseComponentController implements OnIn
             this.vari = this.dataService.returnLanguage();
         });
 
-        if (!this.tipSharedService.rootScope.previousState.includes('viewdpmresults')) {
+        if (!this.tipSharedService.stateInfoService.getPreviousState().includes('viewdpmresults')) {
             this.clearScreen();
         }
 

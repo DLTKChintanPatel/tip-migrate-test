@@ -377,7 +377,7 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
             this.process();
         });
 
-		this.tipSharedService.rootScope.$on('LANGUAGE_READY', () => {
+		this.subscribeToEventQueueService(this.tipSharedService.appDomain, 'LANGUAGE_READY', () => {
             this.vari = this.tipSharedService.angularDataService.returnLanguage();
         });
 

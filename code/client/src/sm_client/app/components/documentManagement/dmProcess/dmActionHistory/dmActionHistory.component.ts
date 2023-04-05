@@ -79,7 +79,7 @@ export class DmActionHistory extends DmProcessCommonController implements OnInit
         this.currentActionHistoryComments = '';
         this.screenIsViewOnly = true;
         if ( this.userData.suppliers && this.userData.suppliers.length > 0 ) {
-            this.uiRouter.stateService.go( this.tipSharedService.rootScope.previousState  ); 
+            this.uiRouter.stateService.go( this.tipSharedService.stateInfoService.getPreviousState() ); 
         } else {
             if ( !this.vari ) {
                this.subscribeToEventQueueService(this.domain, 'LANGUAGE_READY',  () => {
@@ -106,7 +106,7 @@ export class DmActionHistory extends DmProcessCommonController implements OnInit
             if (this.vari) {
                 this.dmActionHistoryGridConfig = this.getActionHistoryGridConfig();
             } else {
-                this.tipSharedService.rootScope.$on( 'LANGUAGE_READY', () => {
+                this.subscribeToEventQueueService(this.tipSharedService.appDomain, 'LANGUAGE_READY', () => {
                     this.vari = this.dataService.returnLanguage();
                     this.dmActionHistoryGridConfig = this.getActionHistoryGridConfig( );
                 } );

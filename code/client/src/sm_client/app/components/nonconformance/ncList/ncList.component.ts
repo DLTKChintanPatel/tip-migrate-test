@@ -209,7 +209,7 @@ export class NcListComponent extends NonconformanceCommonController implements O
         if (this.vari) {
             this.ncListGridConfig = this.listGetGridConfig();
         } else {
-            this.tipSharedService.rootScope.$on('LANGUAGE_READY', () => {
+            this.subscribeToEventQueueService(this.tipSharedService.appDomain, 'LANGUAGE_READY', () => {
                 this.vari = this.tipSharedService.angularDataService.returnLanguage();
                 this.ncListGridConfig = this.listGetGridConfig();
             });

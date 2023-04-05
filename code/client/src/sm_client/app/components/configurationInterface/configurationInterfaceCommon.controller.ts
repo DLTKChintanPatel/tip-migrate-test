@@ -33,7 +33,7 @@ export class ConfigurationInterfaceCommonController extends BaseComponentControl
         this.screenIsViewOnly = !this.userData.menuAccessMap.ACtsAcBumInterface487 || this.userData.menuAccessMap.ACtsAcBumInterface487.accessType != 'E';
 
 
-        tipSharedService.rootScope.$on('UPDATE_LANG',  (event, arg) => {
+        this.subscribeToEventQueueService(tipSharedService.appDomain, 'UPDATE_LANG', () => {
             this.vari = this.dataService.returnLanguage();
         })
      

@@ -106,7 +106,7 @@ export class QueryBuild extends PurchasingDetailCommonController implements OnIn
         //     }
         // }
         this.supplierChanged();
-        if (!tipSharedService.rootScope.previousState.includes("app.suppliermanagement.purchasingdetail")) {
+        if (!tipSharedService.stateInfoService.getPreviousState().includes("app.suppliermanagement.purchasingdetail")) {
             this.purchasingDetailService.routeCodeList = [];
             this.purchasingDetailService.clauseList = [];
         }

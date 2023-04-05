@@ -116,7 +116,7 @@ export class FmeListComponent extends FailureModeEffectsCommonController impleme
         if ( this.vari ) {
             this.fmeListGridConfig = this.getListGridConfig(this.vari);
         } else {
-            this.tipSharedService.rootScope.$on( 'LANGUAGE_READY', () => {
+            this.subscribeToEventQueueService(this.tipSharedService.appDomain, 'LANGUAGE_READY', () => {
                 this.vari = this.tipSharedService.angularDataService.returnLanguage();
                 this.fmeListGridConfig = this.getListGridConfig(this.vari);
             } );

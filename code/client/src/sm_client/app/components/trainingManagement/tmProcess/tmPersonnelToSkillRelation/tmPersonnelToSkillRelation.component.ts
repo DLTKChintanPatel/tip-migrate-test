@@ -37,7 +37,7 @@ export class TmPersonnelToSkillRelationComponent extends TmPersonnelToSkillRelat
         if (!this.vari) {
             this.initLanguage();
         }
-        this.tipSharedService.rootScope.$on('UPDATE_LANG', () => {
+        this.subscribeToEventQueueService(this.tipSharedService.appDomain, 'UPDATE_LANG', () => {
             this.vari = this.tipSharedService.angularDataService.returnLanguage();
         });
 

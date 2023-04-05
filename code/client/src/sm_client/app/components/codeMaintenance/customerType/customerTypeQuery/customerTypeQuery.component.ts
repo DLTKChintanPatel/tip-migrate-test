@@ -36,7 +36,7 @@ export class CustomerTypeQuery extends CustomerTypeCommonController implements O
         this.uiRouter = uiRouter;
         this.vari = this.dataService.languageObject;
 
-        if(!tipSharedService.rootScope.previousState.includes('app.codemaintenance.customertype')) {
+        if(!tipSharedService.stateInfoService.getPreviousState().includes('app.codemaintenance.customertype')) {
             this.domain.clear();
         }
     }

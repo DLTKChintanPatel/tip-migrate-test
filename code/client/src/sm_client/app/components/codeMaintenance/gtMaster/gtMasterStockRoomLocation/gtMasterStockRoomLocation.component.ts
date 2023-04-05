@@ -79,7 +79,7 @@ export class GtMasterStockRoomLocationComponent extends GtMasterCommonController
         this.gridCanEdit = !this.domain.viewOnly;
         this.gridSettings = {};
         this.originalGridData = [];
-        this.tipSharedService.rootScope.$on( 'LANGUAGE_READY', () => {
+        this.subscribeToEventQueueService(this.tipSharedService.appDomain, 'LANGUAGE_READY', () => {
             this.vari = this.tipSharedService.angularDataService.returnLanguage();
         });
 

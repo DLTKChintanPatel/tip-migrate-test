@@ -136,7 +136,7 @@ export class NcApprovalsComponent extends NonconformanceCommonController impleme
 		if (this.vari) {
 			this.ncApprovalsGridConfig = this.getApprovalsGridConfig();
 		} else {
-			this.tipSharedService.rootScope.$on('LANGUAGE_READY', () => {
+			this.subscribeToEventQueueService(this.tipSharedService.appDomain, 'LANGUAGE_READY', () => {
 				this.vari = this.tipSharedService.angularDataService.returnLanguage();
 				this.ncApprovalsGridConfig = this.getApprovalsGridConfig();
 			});

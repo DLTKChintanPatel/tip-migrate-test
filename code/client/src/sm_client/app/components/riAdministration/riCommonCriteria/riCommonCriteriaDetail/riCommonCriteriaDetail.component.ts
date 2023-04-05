@@ -187,7 +187,7 @@ export class RiCommonCriteriaDetail extends RiCommonCriteriaCommonController imp
             "save":   true,
             "cancel": true
         };
-		this.tipSharedService.rootScope.$on('LANGUAGE_READY',() =>{
+		this.subscribeToEventQueueService(this.tipSharedService.appDomain, 'LANGUAGE_READY', () => {
 			this.vari = this.dataService.returnLanguage();
 		} );
 		this.subscribeToEventQueueService(this.domain, 'CREATE_NEW_CRIT', () =>{

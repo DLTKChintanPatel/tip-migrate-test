@@ -37,7 +37,7 @@ export class LoginIdCommonController extends BaseComponentController {
         this.domain.cantAddNewLoginId = !(this.userCanEditPage('ACfrmLoginIdSetup318') && this.userCanEditPage('ACtsFormView319') && this.userCanEditPage('ACtsAccessControlPrivileges319') && this.userCanEditPage('ACtsSecurityGroups319'));
         this.hasSavedAttachmentBars = false;
 
-        tipSharedService.rootScope.$on('UPDATE_LANG', () => {
+        this.subscribeToEventQueueService(tipSharedService.appDomain, 'UPDATE_LANG', () => {
             this.vari = this.loginIdService.returnLanguage();
         });
 
@@ -46,7 +46,7 @@ export class LoginIdCommonController extends BaseComponentController {
         }
 
 
-        tipSharedService.rootScope.$on('BUSINESS_UNIT_CHANGED', (event, arg) => {
+        this.subscribeToEventQueueService(tipSharedService.appDomain, 'BUSINESS_UNIT_CHANGED', () => {
             this.userData = this.loginIdService.getUser().getUserData();
             this.domain.onBusinessUnitUpdated(this.userData);
         });

@@ -320,7 +320,7 @@ export class PurchasingDetail extends PurchasingDetailCommonController implement
             if (this.purchasingDetailService.opLineIndex > 0) {
                 this.purchasingDetailService.opLineIndex -= 1;
             } else {
-                if(this.tipSharedService.rootScope.currentState.indexOf('gridview') == -1) {
+                if(this.tipSharedService.stateInfoService.getCurrentState().indexOf('gridview') == -1) {
                     this.purchasingDetailService.sortedFilteredGpoLineList.splice(0, 1);
                 }
             }
@@ -335,7 +335,7 @@ export class PurchasingDetail extends PurchasingDetailCommonController implement
             this.getPurchaseLineData(rowData);
             this.purchasingDetailService.origPoLine = lodash.cloneDeep(rowData);
             this.purchasingDetailService.currentPOLine = rowData;
-            if(this.tipSharedService.rootScope.currentState.indexOf('gridview') == -1) {
+            if(this.tipSharedService.stateInfoService.getCurrentState().indexOf('gridview') == -1) {
                 this.dataGrid.getGridInstance().selectRows(rowData, false);
             }
         } else {
