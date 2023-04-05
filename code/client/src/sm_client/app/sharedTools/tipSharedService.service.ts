@@ -1,4 +1,3 @@
-import AngularDataService from 'src/sm_client/app/common/dataservice/angularDataService';
 import { Injectable, Inject } from '@angular/core';
 import { UIRouter } from '@uirouter/angular';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
@@ -27,7 +26,7 @@ export class TipSharedService {
    */
     constructor(public angularDataService: AngularDataService, @Inject('$rootScope') public rootScope: any, 
       public  uiRouter : UIRouter, 
-      public angularDataService: AngularDataService, public tipHelpModalService: TipHelpModalService,
+      public tipHelpModalService: TipHelpModalService,
       public stateInfoService: StateInfoService,
       public messageDialogBoxService: MessageDialogBoxService, 
       public appDomain: AppDomain) {

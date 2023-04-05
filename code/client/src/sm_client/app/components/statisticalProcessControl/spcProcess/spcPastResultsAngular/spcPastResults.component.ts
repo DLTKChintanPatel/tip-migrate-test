@@ -6,7 +6,6 @@ import $log from 'hlog';
 import lodash from 'lodash';
 import { map } from 'rxjs/operators';
 import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
-import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import { CaType } from '../../../../common/dataservice/domain/caType.model';
 import { CalineDListDTO } from '../../../../common/dataservice/dto/calineDListDTO.model';
 import { SpcPointDTO } from '../../../../common/dataservice/dto/spcPointDTO.model';
@@ -32,14 +31,13 @@ export class SpcPastResultsComponent extends BaseComponentController implements 
     domain: SpcPastResultsDomain;
     messageDialogBoxService: MessageDialogBoxService;
     spcPartResultsCaTypeGridContainer: string;
-    angularDataService: AngularDataService;
     tipSharedService : TipSharedService;
     caTypeListGridConfig: TipGridConfig<any>;
     caTypeListGridData: CaType[] ;
     @ViewChild('spcPartResultGridComponent') spcPartResultGridComponent: GridComponent;
     setup: any;
 
-    constructor(spcPastResultsService : SpcPastResultsService, angularDataService: AngularDataService, spcPastResultsDomain: SpcPastResultsDomain, uiRouter: UIRouter, tipSharedService: TipSharedService, angularDataService: AngularDataService){
+    constructor(spcPastResultsService : SpcPastResultsService, spcPastResultsDomain: SpcPastResultsDomain, uiRouter: UIRouter, tipSharedService: TipSharedService, angularDataService: AngularDataService){
         super("spcPastResults", angularDataService, uiRouter, spcPastResultsDomain,  tipSharedService);
         
         this.spcPastResultsService = spcPastResultsService;

@@ -4,7 +4,6 @@ import lodash from 'lodash';
 import moment from 'moment';
 import angular from 'angular';
 import { ShopFloorExecutionCommonController } from '../../shopFloorExecutionCommon.controller';
-import angularDataService from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { ShopFloorExecutionDomain } from '../../shopFloorExecution.domain';
 import { ShopFloorExecutionService } from '../../shopFloorExecution.service';

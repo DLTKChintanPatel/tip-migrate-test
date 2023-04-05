@@ -5,7 +5,6 @@ import { UIRouter } from '@uirouter/core';
 import $log from 'hlog';
 import lodash from 'lodash';
 import { AngularDataService } from '../../../../../common/dataservice/angularDataService.service';
-import { AngularDataService } from '../../../../../common/dataservice/angularDataService.service';
 import { TipSharedService } from '../../../../../sharedTools/tipSharedService.service';
 import { dateToFrmtDate } from '../../../../../utils/dateUtils';
 import { hideModal, showModal } from '../../../../../utils/htmlComponentUtils';
@@ -30,7 +29,6 @@ export class SpcPastResultsQueryComponent extends BaseComponentController implem
     spcPastResultsQueryService: SpcPastResultsQueryService;
     angularDataService: AngularDataService;
     domain: SpcPastResultsDomain;
-    angularDataService: AngularDataService;
     partNumberMRUValues: string[];
     workOrderMRUValues: any;
     workCenterMRUValues: string[];
@@ -46,7 +44,7 @@ export class SpcPastResultsQueryComponent extends BaseComponentController implem
     opFindParams: any;
 
     
-    constructor(spcPastResultsQueryService : SpcPastResultsQueryService, angularDataService: AngularDataService, spcPastResultsDomain: SpcPastResultsDomain, uiRouter: UIRouter, tipSharedService: TipSharedService, angularDataService: AngularDataService){
+    constructor(spcPastResultsQueryService : SpcPastResultsQueryService, spcPastResultsDomain: SpcPastResultsDomain, uiRouter: UIRouter, tipSharedService: TipSharedService, angularDataService: AngularDataService){
         super("spcPastResultsQuery", angularDataService, uiRouter, spcPastResultsDomain,  tipSharedService);
         this.spcPastResultsQueryService = spcPastResultsQueryService;
         this.angularDataService = angularDataService;

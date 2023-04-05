@@ -1,7 +1,6 @@
 import { Component, EventEmitter, Input, OnInit, Output, ViewChild, AfterViewInit } from '@angular/core';
 import { TipGridColumn, TipGridConfig } from '../../../tipBasicComponents/grid/grid.types';
 import { FindFormGridUtils } from '../genericFindForm/findFormGrid/findFormGrid.utils';
-import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import Enums from '../../enums';
 import { FindFormGridInfo } from '../genericFindForm/findForm.types';
@@ -25,7 +24,7 @@ export class ManufacturerFindFormComponent implements OnInit {
     @ViewChild(FindFormComponent) findFormComponent : FindFormComponent;
     @ViewChild(FindFormGridComponent) findFormGridComponent : FindFormGridComponent;
     
-	constructor(private angularDataService: AngularDataService, private messageDialogBoxService: MessageDialogBoxService, private angularDataService: AngularDataService) {
+	constructor(private messageDialogBoxService: MessageDialogBoxService, private angularDataService: AngularDataService) {
 		this.findFormData = {}
         this.userData = angularDataService.getUser().getUserData();
 	}

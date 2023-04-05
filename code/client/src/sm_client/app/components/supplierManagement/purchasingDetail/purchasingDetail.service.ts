@@ -2,7 +2,6 @@ import { map } from 'rxjs/operators';
 import $log from 'hlog';
 import { Injectable } from "@angular/core";
 import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
-import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
 import { MESSAGE_DIALOG_BOX } from '../../common/enums-angular';
 import { UIRouter } from '@uirouter/core';
@@ -34,7 +33,6 @@ import { TipAttachmentBarComponent } from '../../tipBasicComponents/tip-attachme
 
 export class PurchasingDetailService {
     angularDataService: AngularDataService;
-    angularDataService: AngularDataService
     shipFirst: boolean;
     shipPrev: boolean;
     shipNext: boolean;
@@ -81,7 +79,7 @@ export class PurchasingDetailService {
     newRouteCode: any;
     newPlanningStatus: any; 
   
-    constructor(angularDataService: AngularDataService, angularDataService: AngularDataService, messageDialogBoxService: MessageDialogBoxService, uiRouter: UIRouter) {
+    constructor(angularDataService: AngularDataService, messageDialogBoxService: MessageDialogBoxService, uiRouter: UIRouter) {
         this.angularDataService = angularDataService;
         this.angularDataService = angularDataService;
         this.vari = this.angularDataService.languageObject;

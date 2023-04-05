@@ -5,7 +5,6 @@ import { UIRouter } from '@uirouter/core';
 import $log from 'hlog';
 import lodash from 'lodash';
 import { AngularDataService } from '../../../../../common/dataservice/angularDataService.service';
-import { AngularDataService } from '../../../../../common/dataservice/angularDataService.service';
 import { TipSharedService } from '../../../../../sharedTools/tipSharedService.service';
 import BaseComponentController from '../../../../baseComponent.controller';
 import { GridComponent, gridDoubleClick } from '../../../../tipBasicComponents/grid/grid.component';
@@ -28,7 +27,7 @@ export class SpcPastResultsListComponent extends BaseComponentController impleme
     spcPastResultsGridHelper : GridHelper;
     spcPastResultsRowData: any;
 
-    constructor(spcPastResultsListService : SpcPastResultsListService, angularDataService: AngularDataService, spcPastResultsDomain: SpcPastResultsDomain, uiRouter: UIRouter, tipSharedService: TipSharedService, angularDataService: AngularDataService){
+    constructor(spcPastResultsListService : SpcPastResultsListService, spcPastResultsDomain: SpcPastResultsDomain, uiRouter: UIRouter, tipSharedService: TipSharedService, angularDataService: AngularDataService){
         super("spcPastResultsList", angularDataService, uiRouter, spcPastResultsDomain,  tipSharedService);
         
         this.spcPastResultsListService = spcPastResultsListService;

@@ -5,7 +5,6 @@ import { UIRouter } from "@uirouter/core";
 import { DxHtmlEditorComponent } from "devextreme-angular";
 import { map } from "rxjs/operators";
 import { AngularDataService } from "../../../../../common/dataservice/angularDataService.service";
-import { AngularDataService } from "../../../../../common/dataservice/angularDataService.service";
 import { SFEInstructionDataResponseDTO } from "../../../../../common/dataservice/dto/sFEInstructionDataResponseDTO.model";
 import { TipSharedService } from "../../../../../sharedTools/tipSharedService.service";
 import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent } from "../../../../../utils/dxUtils/dxHtmlUtils";
@@ -24,7 +23,6 @@ let parentScope = {};
 export class MassUpdateWorkOrderComponent implements OnInit{
     angularDataService: AngularDataService;
     userData: any;
-    angularDataService: AngularDataService;
     vari: any;
     messageDialogBoxService: any;
     tipSharedService: TipSharedService;
@@ -56,7 +54,7 @@ export class MassUpdateWorkOrderComponent implements OnInit{
     newRouteCodeRev: any;
 
 
-    constructor(angularDataService: AngularDataService, uiRouter: UIRouter, tipSharedService: TipSharedService, angularDataService: AngularDataService){
+    constructor(uiRouter: UIRouter, tipSharedService: TipSharedService, angularDataService: AngularDataService){
         this.angularDataService = angularDataService;
         this.angularDataService = angularDataService;
         this.userData = this.angularDataService.getUser().getUserData();

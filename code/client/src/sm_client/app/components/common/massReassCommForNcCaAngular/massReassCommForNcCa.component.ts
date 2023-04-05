@@ -6,7 +6,6 @@ import { Component, OnInit, AfterViewInit, ViewChild, ElementRef, Input, Output,
 import { map } from 'rxjs/operators'; 
 import { DxHtmlEditorComponent } from 'devextreme-angular';
 import { ValueChangedEvent } from 'devextreme/ui/text_box';
-import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import MessageDialogBoxService from 'src/sm_client/app/components/messageDialogBox/messageDialogBox.service';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
@@ -27,7 +26,6 @@ export class MassReassCommForNcCaComponent implements OnInit, AfterViewInit {
     @Input() lang: any;
     @Output() onCancelClicked = new EventEmitter<any[]>();
     name: string;
-    angularDataService: AngularDataService;
     angularDataService: AngularDataService;
     messageDialogBoxService: MessageDialogBoxService;
     documentsListContainer: string;

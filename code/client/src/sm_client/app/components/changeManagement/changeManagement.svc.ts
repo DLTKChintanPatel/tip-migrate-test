@@ -1,7 +1,6 @@
 import { Injectable } from "@angular/core";
 import { map } from "rxjs/operators";
 import { AngularDataService } from "../../common/dataservice/angularDataService.service";
-import { AngularDataService } from "../../common/dataservice/angularDataService.service";
 import { BaseRequestDTO } from "../../common/dataservice/dto/baseRequestDTO.model";
 import { ChangeManagementRequestDTO } from "../../common/dataservice/dto/changeManagementRequestDTO.model";
 import { CmCreateOrUpdateRequestDTO } from "../../common/dataservice/dto/cmCreateOrUpdateRequestDTO.model";
@@ -21,7 +20,7 @@ import { TipGridColumn } from "../tipBasicComponents/grid/grid.types";
     providedIn: "root"
 })
 export class ChangeManagementService {
-    constructor ( private angularDataService: AngularDataService, private angularDataService: AngularDataService ) {
+    constructor ( private angularDataService: AngularDataService ) {
         
     }
 

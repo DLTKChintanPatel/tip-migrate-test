@@ -1,6 +1,5 @@
 import { map } from 'rxjs/operators';
 import { Injectable } from "@angular/core";
-import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
 import lodash from 'lodash';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
@@ -17,7 +16,6 @@ import { SrCategoryDTO } from 'src/sm_client/app/common/dataservice/dto/srCatego
 })
 export class ViewMonthlyResultsService {
     angularDataService: AngularDataService;
-    angularDataService: AngularDataService
     messageDialogBoxService: MessageDialogBoxService;
     resultsFilters: any;
     supplierType: SrVendorType;
@@ -38,7 +36,7 @@ export class ViewMonthlyResultsService {
     listLoaded: boolean;
     multipleSelection: boolean;
     
-    constructor(angularDataService: AngularDataService, angularDataService: AngularDataService, messageDialogBoxService: MessageDialogBoxService) {
+    constructor(angularDataService: AngularDataService, messageDialogBoxService: MessageDialogBoxService) {
         this.angularDataService = angularDataService;
         this.angularDataService = angularDataService;
         this.messageDialogBoxService = messageDialogBoxService;
