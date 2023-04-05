@@ -22,6 +22,8 @@ import { OperationFindFormModule } from './components/common/findFormAngular/ope
 import { TipDownloadFileModule } from './components/tipBasicComponents/tip-download-file/tip-download-file.module';
 import { UIRouterModule } from '@uirouter/angular';
 import { appState } from './app.state';
+import { TipMenuItemComponentsModule } from './common/html/TipMenuItemComponents.module';
+import { NgMultiSelectDropDownModule } from 'ng-multiselect-dropdown';
 
 @NgModule({
   imports: [
@@ -31,6 +33,7 @@ import { appState } from './app.state';
     UIRouterUpgradeModule,
     CommonModule,
     FormsModule,
+    NgMultiSelectDropDownModule,
     ComponentModule,
     MessageDialogBoxAngularModule,
     AssetTypeStockRoomSelectModule,
@@ -43,6 +46,7 @@ import { appState } from './app.state';
     TipSfeMultiOpClockModule,
     DxLoadPanelModule,
     DxHtmlEditorModule,
+    TipMenuItemComponentsModule,
     ModalModule.forRoot(),
     UIRouterModule.forRoot({ states: [ appState ]})
   ],
