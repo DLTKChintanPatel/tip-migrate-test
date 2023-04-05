@@ -102,7 +102,7 @@ export class CmListComponent extends ChangemanagementCommonController implements
         if (this.vari) {
             this.cmListGridConfig = this.getListGridConfig(this.vari);
         } else {
-            this.tipSharedService.rootScope.$on('LANGUAGE_READY', () => {
+            this.subscribeToEventQueueService(this.tipSharedService.appDomain, 'LANGUAGE_READY', () => {
                 this.vari = this.tipSharedService.angularDataService.returnLanguage();
                 this.cmListGridConfig = this.getListGridConfig(this.vari);
             });

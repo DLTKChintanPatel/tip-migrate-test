@@ -219,7 +219,7 @@ export class DmParentDocumentComponent extends DmProcessCommonController impleme
         this.domain.updateDmType = this.updateDMType.bind(this);
         this.domain.openZoomMemoForm = this.openZoomMemoForm.bind(this);
         
-        this.tipSharedService.rootScope.$on('LANGUAGE_READY', function () {
+        this.subscribeToEventQueueService(this.tipSharedService.appDomain, 'LANGUAGE_READY', () => {
             this.vari = this.dataService.returnLanguage();
         });
         this.subscribeToEventQueueService(this.domain, "DM_PROCESS_SAVE", () => {

@@ -144,7 +144,7 @@ export class SourceCreateComponent extends BaseComponentController implements On
         this.partNumberMRUValues = this.dataService.getMRUList("partNumberMRU");
         this.supplierMRUValues = this.dataService.getMRUList("supplierMRU");
  
-        this.tipSharedService.rootScope.$on('UPDATE_LANG', (event, arg) => {
+        this.subscribeToEventQueueService(this.tipSharedService.appDomain, 'UPDATE_LANG', () => {
             this.vari = this.dataService.returnLanguage();
         });
     }

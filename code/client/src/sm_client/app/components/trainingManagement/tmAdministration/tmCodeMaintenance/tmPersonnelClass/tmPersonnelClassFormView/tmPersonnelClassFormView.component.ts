@@ -59,7 +59,7 @@ import { dateToFrmtDateDetailedWithoutAmPm } from '../../../../../../utils/dateU
     }
     ngOnInit(): void {
         super.onInit();
-        this.tipSharedService.rootScope.$on('LANGUAGE_READY', () => {
+        this.subscribeToEventQueueService(this.tipSharedService.appDomain, 'LANGUAGE_READY', () => {
             this.vari = this.dataService.returnLanguage();
         });
 

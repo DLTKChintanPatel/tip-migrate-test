@@ -189,7 +189,7 @@ export class ChClosureComponent extends ComplaintHandlingCommonController implem
         var displayAdminPane = false;
         this.adminUiDrawer.handleAdminUIPaneOpenClose("CHClosureId", displayAdminPane);
 
-        this.tipSharedService.rootScope.$on('LANGUAGE_READY', () => {
+        this.subscribeToEventQueueService(this.tipSharedService.appDomain, 'LANGUAGE_READY', () => {
             this.vari = this.tipSharedService.angularDataService.returnLanguage();
         });
 

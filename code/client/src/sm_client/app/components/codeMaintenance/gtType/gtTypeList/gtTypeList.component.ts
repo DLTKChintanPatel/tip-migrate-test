@@ -66,7 +66,7 @@ export class GtTypeList extends GtTypeCommonController implements OnInit, OnDest
 	}
 
     getGTTypeList(): void {
-        if (!this.domain.gtTypeListGridData || this.domain.gtTypeListGridData.length == 0 || !this.tipSharedService.rootScope.previousState.includes("app.gttype")) {
+        if (!this.domain.gtTypeListGridData || this.domain.gtTypeListGridData.length == 0 || !this.tipSharedService.stateInfoService.getPreviousState().includes("app.gttype")) {
 			let params: GtTypeRequestDTO = {
 				businessUnit: this.userData.businessUnit
 			};

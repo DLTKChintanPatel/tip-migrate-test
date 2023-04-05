@@ -162,7 +162,7 @@ export class CaApprovalsComponent extends CorrectiveActionCommonController imple
 		if (this.vari) {
 			this.caApprovalsGridConfig = this.getApprovalsGridConfig();
 		} else {
-			this.tipSharedService.rootScope.$on('LANGUAGE_READY', () => {
+			this.subscribeToEventQueueService(this.tipSharedService.appDomain, 'LANGUAGE_READY', () => {
 				this.vari = this.tipSharedService.angularDataService.returnLanguage();
 				this.caApprovalsGridConfig = this.getApprovalsGridConfig();
 			});

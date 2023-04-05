@@ -46,7 +46,7 @@ export class RiCommonCriteriaList extends RiCommonCriteriaCommonController imple
         this.qyeryButton = false;
         this.repaintGrid = false;
 		if(!this.vari) {
-			this.tipSharedService.rootScope.$on('LANGUAGE_READY',() =>{
+			this.subscribeToEventQueueService(this.tipSharedService.appDomain, 'LANGUAGE_READY', () => {
 				this.vari = this.dataService.returnLanguage();
 				this.riCommonCriteriaListGridConfig = this.listGetGridConfig();
 			} );

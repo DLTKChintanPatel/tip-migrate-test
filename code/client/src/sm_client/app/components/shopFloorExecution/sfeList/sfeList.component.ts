@@ -153,7 +153,7 @@ export class SfeListComponent extends ShopFloorExecutionCommonController impleme
             this.domain.infoWORoute.gridConfig = this.listGetGridConfig("SFE_WO_ROUTE");
             this.domain.setQueryType(origQueryType);
         } else {
-            this.tipSharedService.rootScope.$on('LANGUAGE_READY', () => {
+            this.subscribeToEventQueueService(this.tipSharedService.appDomain, 'LANGUAGE_READY', () => {
                 this.vari = this.dataService.returnLanguage();
                 let origQueryType = this.domain.getQueryType();
                 this.domain.setQueryType("SFE_WO");

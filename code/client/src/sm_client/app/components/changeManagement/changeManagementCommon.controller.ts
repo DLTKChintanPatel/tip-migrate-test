@@ -82,7 +82,7 @@ export class ChangemanagementCommonController extends BaseComponentController {
     }
     
     isComingFromDifferentScreen(): boolean {
-        return !this.rootScope.previousState.includes('app.changemanagement');
+        return !this.tipSharedService.stateInfoService.getPreviousState().includes('app.changemanagement');
     }
 
     isHeaderScreen(): boolean {
@@ -105,7 +105,7 @@ export class ChangemanagementCommonController extends BaseComponentController {
     }
 
     navigateToIdentification (stateParams = {}, alternateBroadcastMessage : CmDomainEvents = null) {
-        if (objectIsEmpty(stateParams) && this.rootScope.currentState.includes('app.changemanagement.cmidentification')) {
+        if (objectIsEmpty(stateParams) && this.tipSharedService.stateInfoService.getCurrentState().includes('app.changemanagement.cmidentification')) {
             if (alternateBroadcastMessage) {
                 this.domain.dispatchEvent( alternateBroadcastMessage );
             }

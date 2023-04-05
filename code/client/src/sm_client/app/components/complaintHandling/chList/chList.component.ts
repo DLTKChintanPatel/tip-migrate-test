@@ -173,7 +173,7 @@ export class ChListComponent extends ComplaintHandlingCommonController implement
         if (this.vari) {
             this.chListGridConfig = this.listGetGridConfig();
         } else {
-            this.tipSharedService.rootScope.$on('LANGUAGE_READY', () => {
+            this.subscribeToEventQueueService(this.tipSharedService.appDomain, 'LANGUAGE_READY', () => {
                 this.vari = this.tipSharedService.angularDataService.returnLanguage();
                 this.chListGridConfig = this.listGetGridConfig();
             });

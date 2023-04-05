@@ -84,7 +84,7 @@ export class DocumentViewerList extends BaseComponentController implements OnIni
         if (this.vari) {
             this.initiateGrid();
         } else {
-            this.tipSharedService.rootScope.$on('LANGUAGE_READY', () => {
+            this.subscribeToEventQueueService(this.tipSharedService.appDomain, 'LANGUAGE_READY', () => {
                 this.vari = this.dataService.returnLanguage();
                 this.initiateGrid();
             });

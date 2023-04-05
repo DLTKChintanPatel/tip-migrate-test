@@ -143,7 +143,7 @@ export class TcmTransactionOutComponent extends BaseComponentController implemen
             this.initLanguage();
         }
         this.workOrderMRUValues = this.dataService.getMRUList("workOrderMRU");
-        this.tipSharedService.rootScope.$on('UPDATE_LANG', function () {
+        this.subscribeToEventQueueService(this.tipSharedService.appDomain, 'UPDATE_LANG', () => {
             this.vari = this.dataService.returnLanguage();
         });
 

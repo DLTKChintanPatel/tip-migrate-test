@@ -82,7 +82,7 @@ export class CurrentBusinessUnitComponent extends LoginIdCommonController implem
     constructor(public currentBusinessUnitService: CurrentBusinessUnitService, public domain: LoginIdDomain, tipSharedService: TipSharedService, loginIdService: LoginIdService) {
         super("currentBusinessUnit", loginIdService, domain, tipSharedService);
 
-        tipSharedService.rootScope.$on('UPDATE_LANG', () => {
+        this.subscribeToEventQueueService(tipSharedService.appDomain, 'UPDATE_LANG', () => {
             this.vari = this.loginIdService.returnLanguage();
         });
 

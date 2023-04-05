@@ -46,7 +46,7 @@ export class TraceableElementTransactions extends BaseComponentController implem
     ngOnInit(): void {
         super.onInit();
         this.domain.onBusinessUnitUpdated(this.userData);
-        this.domain.isShopFloorTransaction = this.tipSharedService.rootScope.currentState.includes('shopfloorexecution');
+        this.domain.isShopFloorTransaction = this.tipSharedService.stateInfoService.getCurrentState().includes('shopfloorexecution');
         this.domain.updateTabInfo();
         this.domain.allAttachmentBarSettings = [];
         this.activate();

@@ -117,7 +117,7 @@ export class TraceElementStatusQuery extends BaseComponentController implements 
             this.vari = this.dataService.returnLanguage();
         });
 
-        if (!this.tipSharedService.rootScope.previousState.includes('traceelementstatus')) {
+        if (!this.tipSharedService.stateInfoService.getPreviousState().includes('traceelementstatus')) {
             this.initializeVariables();
         }
         this.initializeWorkOrderStatuseLists();

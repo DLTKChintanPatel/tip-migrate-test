@@ -684,7 +684,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
         this.domain.secondPaneVisible = true;
         this.currentStateName = this.tipSharedService.stateInfoService.getCurrentState();
         this.domain.onBusinessUnitUpdated(this.userData);
-        this.tipSharedService.rootScope.$on('UPDATED_INSPECTION_FOR_OPERATION',() => {
+        this.subscribeToEventQueueService(this.tipSharedService.appDomain, 'UPDATED_INSPECTION_FOR_OPERATION', () => {
             this.loadWoOperationsList(this.domain.selectedWorkOrderData);
         });
         this.activate();
@@ -745,7 +745,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
                 this.buildQuickEntry(this.vari[0]);
             }
         } else {
-            this.tipSharedService.rootScope.$on('LANGUAGE_READY',() => {
+            this.subscribeToEventQueueService(this.tipSharedService.appDomain, 'LANGUAGE_READY', () => {
                 this.vari = this.dataService.returnLanguage();
                 if (this.domain.QEChoices.length == 0) {
                     this.buildQuickEntry(this.vari[0]);
@@ -778,7 +778,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
         this.domain.setRecordDataCapture = this.setRecordDataCapture.bind(this);
         
         // TODO Migration: Need to change these broadcasts using rootscope. We may need to create a global event service
-        this.tipSharedService.rootScope.$on('UPDATE_LANG',() => {
+        this.subscribeToEventQueueService(this.tipSharedService.appDomain, 'UPDATE_LANG', () => {
             this.vari = this.dataService.returnLanguage();
             this.buildQuickEntry(this.vari[0]);
         });
@@ -787,24 +787,24 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
             this.loadWoOperationsList(this.domain.selectedWorkOrderData);
         });
 
-        this.tipSharedService.rootScope.$on('REFRESH_CURRENT_DATA',() => {
+        this.subscribeToEventQueueService(this.tipSharedService.appDomain, 'REFRESH_CURRENT_DATA', () => {
             this.refreshCurrentData();
         });
 
-        this.tipSharedService.rootScope.$on('UPDATE_OP_STATUS',() => {
+        this.subscribeToEventQueueService(this.tipSharedService.appDomain, 'UPDATE_OP_STATUS', () => {
             this.startOperationIfNotStarted();
         });
 
-        this.tipSharedService.rootScope.$on('IP_INSP_CREATED_UPDATE_OP_STATUS',() => {
+        this.subscribeToEventQueueService(this.tipSharedService.appDomain, 'IP_INSP_CREATED_UPDATE_OP_STATUS', () => {
             this.startOperationIfNotStarted();
         });
 
-        this.tipSharedService.rootScope.$on("USER_DATA_CHANGED_DUE_TO_BU_CHANGE",() => {
+        this.subscribeToEventQueueService(this.tipSharedService.appDomain, "USER_DATA_CHANGED_DUE_TO_BU_CHANGE", () => {
             this.userData = this.dataService.getUser().getUserData();
         });
         
 
-        this.tipSharedService.rootScope.$on('TAKE_CONFIRMATION_TO_CLOSE_WORK_ORDER',() => {
+        this.subscribeToEventQueueService(this.tipSharedService.appDomain, 'TAKE_CONFIRMATION_TO_CLOSE_WORK_ORDER', () => {
             let woOperationStepRecord = lodash.get(this.domain, 'currentOperationInfo.woOperationStepRecord');
             this.takeConfirmationToCloseWO(woOperationStepRecord);
         });

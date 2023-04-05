@@ -302,7 +302,7 @@ export class AuditIdentificationComponent extends AuditProcessCommonController i
         if (this.domain.getAuditIdentificationParams().auditTypeCode) {
             this.loadUILayoutIdentification(this.domain.getAuditIdentificationParams().auditTypeCode, this.domain.getAuditIdentificationParams().auditTypeRev);
         }
-        this.tipSharedService.rootScope.$on('LANGUAGE_READY', () => {
+        this.subscribeToEventQueueService(this.tipSharedService.appDomain, 'LANGUAGE_READY', () => {
             this.vari = this.tipSharedService.angularDataService.returnLanguage();
         });
         this.domain.supplierRestrictionObj = this.getSupplierRestrictionInformation();
